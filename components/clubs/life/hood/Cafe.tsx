@@ -11,6 +11,7 @@ import {sayOf} from '@/lib/life/hood/rumbleTable'
 import {hoodWord as w} from '@/lib/life/hood/words'
 import {rootOf, RoundDialog, type Journal} from './ClubBreak'
 import type {MapView} from './cafeMap'
+import {Icon} from './Icons'
 import css from './Cafe.module.css'
 
 type Room = Journal & {things?: HoodThings; club: string; age: number; seed: string; at: CafeThing; reduced?: boolean; face: string | null; cue: (n: string) => void; onAlbum: (() => void) | null; tallies: {quiz: string; paper: string; road: string}; back: () => void}
@@ -62,7 +63,7 @@ export function CafeRoom({things, club, year = null, age, seed, at, reduced, fac
         {STOPS.map((q, i) => <i key={i} className={css.snap} style={{insetInlineStart: `${q.at}%`}} aria-hidden/>)}
       </div>
     </div>
-    <header className={css.top}><button type="button" className={`${css.round} min-h-tap`} aria-label={w('hood.break.close')} onClick={back}>×</button></header>
+    <header className={css.top}><button type="button" className={`${css.round} min-h-tap`} aria-label={w('hood.break.close')} onClick={back}><Icon n="close" /></button></header>
     {stop === 2 && line && <p className={css.said} role="status" key={line}>{face && <img src={face} alt=""/>}<span>{line}</span></p>}
     <nav dir="ltr" className={css.dots} aria-label={w('hood.cafe.room')}>{STOPS.map((q, i) => <button type="button" className="min-h-tap" key={i} aria-current={i === stop} aria-label={q.things.map(k => w(`hood.cafe.thing.${k}`)).join(', ')} onClick={() => swipe(i, !reduced)}><i/></button>)}</nav>
     {round && <RoundDialog {...journal} year={year} colour={things?.wing?.primary} round={round} shelf={things?.shelf ?? {club}} name={things?.wing?.name ?? club} crest={things?.crest ?? null} reduced={reduced} back={done}/>}
@@ -77,7 +78,7 @@ function Sheet({k, onBack, top, children, className = ''}: {k: string; onBack: (
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { const d = ref.current!; d.showModal(); return () => d.close() }, [])
   return <dialog ref={ref} dir={way()} data-life={`cafe-${k}`} className={`${css.sheet} ${className}`} aria-label={w(`hood.cafe.thing.${k}`)} onCancel={e => { e.preventDefault(); e.stopPropagation(); onBack() }}>
-    <header className={css.bar}><button type="button" className={`${css.round} min-h-tap`} aria-label={w('hood.break.close')} onClick={onBack}>×</button>{top}</header>
+    <header className={css.bar}><button type="button" className={`${css.round} min-h-tap`} aria-label={w('hood.break.close')} onClick={onBack}><Icon n="close" /></button>{top}</header>
     {children}
   </dialog>
 }

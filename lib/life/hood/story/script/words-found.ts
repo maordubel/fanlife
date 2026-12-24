@@ -58,8 +58,8 @@ export const FOUND_WORDS: Record<string, string> = {
   'story.keep.hall-key': 'The hall key', 'story.keep.three-yeses-in-ink': 'Three yeses, in ink', 'story.keep.the-first-whistle': 'The first whistle', 'story.promise.open-tuesday': 'Open the hall on Tuesday',
 
   /* the two acts */
-  'story.act.pocket-check.title': 'The door', 'story.act.pocket-check.goal': 'Keys, two tickets, the card', 'story.act.pocket-check.goal.fourth': 'One place left in the pocket', 'story.act.pocket-check.how': 'Drag what you need into the coat pocket. Tap a thing in the pocket to take it out.',
+  'story.act.pocket-check.title': 'The door', 'story.act.pocket-check.goal': 'Keys, two tickets, the card', 'story.act.pocket-check.goal.fourth': 'One place left in the pocket',
   'story.act.pocket-check.hint': '“Keys. Tickets. Right.”', 'story.act.pocket-check.tap': 'Next thing', 'story.act.pocket-check.meter': 'Packed', 'story.act.pocket-check.scene': 'A hall table and a coat by the door',
-  'story.act.three-yeses.title': 'The table', 'story.act.three-yeses.goal': 'A yes for every job', 'story.act.three-yeses.goal.ask': 'Who is free that evening?', 'story.act.three-yeses.how': 'Drag a job to a person. They say yes only if their evening fits.',
+  'story.act.three-yeses.title': 'The table', 'story.act.three-yeses.goal': 'A yes for every job', 'story.act.three-yeses.goal.ask': 'Who is free that evening?',
   'story.act.three-yeses.hint': '“Look at the dots. Tuesday first.”', 'story.act.three-yeses.tap': 'Ask the right one', 'story.act.three-yeses.meter': 'Yeses', 'story.act.three-yeses.scene': 'A table with three jobs and three volunteers',
 }

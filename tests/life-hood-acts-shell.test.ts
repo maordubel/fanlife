@@ -83,8 +83,8 @@ describe('the shell: countdown, stars, HUD', () => {
       expect(HANDS_WORDS[`story.act.${a}.stat`], a).toBeTruthy()
       expect(Object.keys(HANDS_WORDS).some(k => k.startsWith(`story.act.${a}.story.`)), a).toBe(true)
     }
-    for (const k of ['play', 'watch', 'go', 'retry', 'kicker', 'streak', 'count', 'progress', 'secs', 'stars']) expect(`story.act.shell.${k}` in STORY_WORDS, k).toBe(true)
-    for (const t of ['clean', 'scrappy', 'missed']) { expect(`story.act.verdict.${t}` in STORY_WORDS).toBe(true); expect(`story.act.story.${t}` in STORY_WORDS).toBe(true) }
+    for (const k of ['play', 'go', 'retry', 'streak', 'count', 'progress', 'secs', 'stars']) expect(`story.act.shell.${k}` in STORY_WORDS, k).toBe(true)
+    for (const t of ['clean', 'scrappy', 'missed']) { expect(`story.act.tier.${t}` in STORY_WORDS).toBe(true); expect(`story.act.story.${t}` in STORY_WORDS).toBe(true) }
   })
 })
 

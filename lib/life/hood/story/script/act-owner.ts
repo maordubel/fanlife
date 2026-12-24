@@ -22,7 +22,7 @@ export function missionActs(): {mission: string; age: number; act: ActId}[] {
   const out: {mission: string; age: number; act: ActId}[] = []
   for (const m of SCRIPT_MISSIONS) {
     const seen = new Set<ActId>()
-    for (const a of m.approaches) for (const st of a.steps) if (st.do === 'talk') { const act = actAfterSay(st.say); if (act && !seen.has(act)) { seen.add(act); out.push({mission: m.id, age: m.age ?? 0, act}) } }
+    for (const st of [...m.approaches.flatMap(a => a.steps), ...[m.converge].flat()]) if (st?.do === 'talk') { const act = actAfterSay(st.say); if (act && !seen.has(act)) { seen.add(act); out.push({mission: m.id, age: m.age ?? 0, act}) } }
   }
   return out.map((x, i) => ({x, i})).sort((a, b) => a.x.age - b.x.age || a.i - b.i).map(({x}) => x)
 }

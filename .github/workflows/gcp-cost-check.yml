@@ -1,6 +1,7 @@
 name: Google Cloud · free tier check
 
-# Every morning: is anything on Google Cloud set to bill? Reads only. A red run is mailed by GitHub (rule cloud-free-tier).
+# Every morning: images no live service runs are deleted, then: is anything on Google Cloud set to bill? A branch only reads.
+# A red run is mailed by GitHub (rule cloud-free-tier).
 on:
   schedule:
     - cron: '12 4 * * *' # 06:12 Athens (winter)
@@ -28,7 +29,15 @@ jobs:
           workload_identity_provider: ${{ steps.cfg.outputs.workloadIdentityProvider }}
           service_account: ${{ steps.cfg.outputs.serviceAccount }}
       - uses: google-github-actions/setup-gcloud@v2
+      - name: Old images
+        if: github.ref == 'refs/heads/main'
+        env:
+          P: ${{ steps.cfg.outputs.project }}
+          R: ${{ steps.cfg.outputs.region }}
+          REPO: ${{ steps.cfg.outputs.repository }}
+        run: bash scripts/cloudrun/free-tier.sh sweep
       - name: Free tier
+        if: always()
         env:
           P: ${{ steps.cfg.outputs.project }}
           R: ${{ steps.cfg.outputs.region }}

@@ -111,11 +111,11 @@ describe('the acts', () => {
 
   it('every word an act shows exists, every sound has a sample, and the card writes no colour of its own', () => {
     for (const id of ACTS) {
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
+      for (const k of ['title', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
       const s = newAct(id, {seed: 1})
       const w = actWords(s); expect(w.goal in STORY_WORDS, w.goal).toBe(true); expect(w.hint in STORY_WORDS, w.hint).toBe(true)
     }
-    for (const k of ['story.act.packet-open.goal.sort', 'story.act.packet-open.hint.sort', 'story.act.terrace-echo.goal.answer', 'story.act.terrace-echo.goal.rest', 'story.act.radio-dial.hint.mum', 'story.act.first-touch.goal.shoot', 'story.act.done', 'story.act.carry-on', 'story.act.leave']) expect(k in STORY_WORDS, k).toBe(true)
+    for (const k of ['story.act.packet-open.goal.sort', 'story.act.packet-open.hint.sort', 'story.act.terrace-echo.goal.answer', 'story.act.terrace-echo.goal.rest', 'story.act.radio-dial.hint.mum', 'story.act.first-touch.goal.shoot', 'story.act.carry-on', 'story.act.leave']) expect(k in STORY_WORDS, k).toBe(true)
     // every act sound is one of the game's named sounds (the type holds it; this holds the buzzing ones too)
     for (const k of Object.keys(ACT_BUZZ)) expect(k in SFX, k).toBe(true)
     const src = readFileSync('components/clubs/life/hood/ActCard.tsx', 'utf8')

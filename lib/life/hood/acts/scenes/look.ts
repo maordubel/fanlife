@@ -14,7 +14,7 @@ export const LOOK = {
   chrome: '#c8ccd2', chromeDark: '#5d636c', chromeHi: '#f4f6f8',
   paper: '#efe5d3', paperShade: '#cdbfa8', paperDark: '#9c8f7a', inkDark: '#1f1b18', inkBlue: '#24406e', stampRed: '#b3321f',
   glow: '#ff8a3d', glowSoft: '#ffb27f', glowDeep: '#c4521c', dialFace: '#3a1d0e',
-  copper: '#b4623a', copperHi: '#e39a72', silver: '#bfc3c8', silverHi: '#eef0f2', washer: '#8d949c',
+  copper: '#b4623a', copperHi: '#e39a72', orange: '#d8742c', silver: '#bfc3c8', silverHi: '#eef0f2', washer: '#8d949c',
   foil: '#8e99a8', foilHi: '#e4e9ef', foilDark: '#4c5562',
   skin: '#d39a70', skinShade: '#a8724e', skinHi: '#efc3a0', nail: '#e9c7b4',
   fabric: '#c9cfd8', fabricShade: '#8f98a6', denim: '#2f4566', wool: '#7a2a22', leather: '#5a3420',

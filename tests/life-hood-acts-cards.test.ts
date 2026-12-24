@@ -52,7 +52,7 @@ describe('the cards’ acts: shared rules', () => {
 
   it('every word an act shows exists, every sound is a named sound, and the scene writes no colour of its own', () => {
     for (const id of CARD_ACTS) {
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
+      for (const k of ['title', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
       for (const p of CARD_PHASES[id]) for (const k of ['goal', 'hint']) expect(`story.act.${id}.${k}.${p}` in STORY_WORDS, `${id}.${k}.${p}`).toBe(true)
       for (const v of CARD_VARIANTS[id]) { const w = actWords(newAct(id, {seed: 1, v})); expect(w.goal in STORY_WORDS, w.goal).toBe(true); expect(w.hint in STORY_WORDS, w.hint).toBe(true) }
     }
@@ -153,7 +153,7 @@ describe('the cards’ acts: the real verbs', () => {
     expect([0, 1, 2].map(n => k.items.filter(x => x.kind === n).length)).toEqual([2, 2, 2])
     for (let i = 0; i < 6; i++) actTap(k)
     expect(actResult(k)).toMatchObject({grade: 'clean', flags: {'script:OPEN:pairs': 'paired'}})
-    for (const [id, v] of [['kit-detective', 'match'], ['programme-hunt', 'page']] as const) for (const w of ['do', 'touch', 'how', 'scene', 'detail']) expect(`story.act.${id}.${v}.${w}` in STORY_WORDS, `${id}.${v}.${w}`).toBe(true)
+    for (const [id, v] of [['kit-detective', 'match'], ['programme-hunt', 'page']] as const) for (const w of ['do', 'touch', 'scene', 'detail']) expect(`story.act.${id}.${v}.${w}` in STORY_WORDS, `${id}.${v}.${w}`).toBe(true)
   })
 
   it('phone call: each hole turned round to the stop dials its digit; the right number early is early', () => {

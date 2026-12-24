@@ -252,7 +252,7 @@ describe('the paths\' acts', () => {
       expect(actEffects('m', r).some(e => 'flag' in e && e.flag === 'act:m')).toBe(true)
       const m = actMeter(s); expect(m >= 0 && m <= 1, id).toBe(true)
       const w = actWords(s)
-      for (const k of [w.goal, w.hint, ...['title', 'how', 'scene', 'meter', 'tap'].map(x => `story.act.${id}.${x}`)]) expect(k in STORY_WORDS, k).toBe(true)
+      for (const k of [w.goal, w.hint, ...['title', 'scene', 'meter', 'tap'].map(x => `story.act.${id}.${x}`)]) expect(k in STORY_WORDS, k).toBe(true)
       // left alone, it still ends: no act holds him longer than a minute
       const idle = newAct(id as ActId, {seed: 9}); for (let i = 0; i < 61 * 20 && !actDone(idle); i++) actStep(idle, 0.05)
       expect(actDone(idle), `${id} idle`).toBe(true)

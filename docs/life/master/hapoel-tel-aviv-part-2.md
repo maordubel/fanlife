@@ -1,5 +1,1058 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 36 (2014) · The guarantee `arc-c-guarantee`
+
+*Small job · Adult · given by Batya (as Efi) at The corner · any day · 14:00 (midday)*
+
+**Open when:** after “It used to be here”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A small job of the street.
+- **Who wants what:** Batya gives it: “The association wants a name on the guarantee. A person, not a club. Yet.”
+- **What changes:** the life remembers `script:ARC-C:guarantee-lived`
+- **Playable action:** He plays “The guarantee”: Take the pen. Before it: talk to Batya.
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2014. Slate: on Geula · midday · 14:00 · 2014.
+- **Blocking:** Batya at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The clerk turns the paper round to face you.”). During “The guarantee” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Tell them at home tonight → no line: the aftermath card says it · Keep it to yourself → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “The association wants a name on the guarantee. A person, not a club. Yet.” · need: Batya asks it · collision “The clerk turns the paper round to face you.” · approaches: 1 step in the first way · play: The guarantee: Take the pen · complication: Tell them at home tonight / Keep it to yourself · payoff the aftermath card · aftermath: the life remembers `script:ARC-C:guarantee-lived`
+
+**The offer**
+
+> **Batya:** “The association wants a name on the guarantee. A person, not a club. Yet.”
+
+- If he comes back while it is open — Batya: “The office. The paper.”
+- When it is done — Batya: “Your name is on it. Nobody asked if you could pay.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Sign it** `sign`
+   1. Talk to Batya (Home): Batya: “Here. Your full name. The line under the stamp.”
+      - **Mini-game on this line:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace along the line or swipe down to decline. Move steadily across the signature line. Keep the pen close to the guide. A downward swipe puts it away.
+   - **What this way changes:** the life remembers `script:ARC-C:at-the-desk`
+
+2. **Ask what it means first** `ask`
+   1. Talk to Batya (Home): Batya: “It means if it goes wrong, it’s you. It won’t.”
+      - **Mini-game on this line:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace along the line or swipe down to decline. Move steadily across the signature line. Keep the pen close to the guide. A downward swipe puts it away.
+   - **What this way changes:** the life remembers `script:ARC-C:asked` · Batya +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “The clerk turns the paper round to face you.”
+
+- **Tell them at home tonight** `tell-home` → the life remembers `script:ARC-C:told-home` · Dad +1 (bond)
+- **Keep it to yourself** `keep-it` → the life remembers `script:ARC-C:kept-quiet`
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Now it’s real. Now we need a crest.”
+
+**Aftermath**
+
+> A club that does not exist yet has a person behind it.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:ARC-C:guarantee-lived`
+
+### Age 36–48 (2014) · It has to hold tomorrow `yosef-tomorrow`
+
+*Conversation · with Yosef (the voice of the stand) · The workshop · played once; a person offers at most one a week*
+
+*Source: GOLD-02:yosef, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#N02, the-worker:lib/life/content/screenplay/scenes.json#Z03*
+
+**Open when:** after the conversation “Somebody who comes at eight”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Yosef: To hear whether the crew carries on when he stops.
+- **What changes:** You told him the truth: both. It’s on the page. · One promise with a name and a date. You asked for it. · A fan, not a committee. He was glad.
+- **Playable action:** He chooses: “Both.” / Ask for one concrete thing with a name and a date / Say you’ll stay a fan, not a committee
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2014. Slate: on Yaavets · midday · 14:00 · 2014.
+- **Blocking:** Yosef at The workshop: Waits with his back to them for two beats; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Yosef and him, a two-shot at the hook. Close: on the turning point (“Do you want us to grow, or to stay the same?”), and on every line the script marks close. Hold on Yosef after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 2 lines, on the last one; leaving is always open.
+- **Outcome reaction:** “Both.” → Yosef: “Well, at least we’ve found the problem.” · Ask for one concrete thing with a name and a date → Yosef: “A name and a date. Good. That’s how it holds.” · Say you’ll stay a fan, not a committee → Yosef: “Then stay. Committees come and go.”
+- **Handoff back to gameplay:** the mini-game “The guarantee”. Then control returns in the street at The workshop.
+- **Contract (§4):** hook “Everyone remembers a different start. Fine. Now it has to hold tomorrow too.” · need: Yosef wants: To hear whether the crew carries on when he stops. · collision “Do you want us to grow, or to stay the same?” · approaches: 3 answers · play: the conversation · complication: “Both.” / Ask for one concrete thing with a name and a date / Say you’ll stay a fan, not a committee · payoff “Well, at least we’ve found the problem.” · aftermath: You told him the truth: both. It’s on the page. · One promise with a name and a date. You asked for it. · A fan, not a committee. He was glad.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “You told him the truth: both. It’s on the page.” Or: “A fan, not a committee. He was glad.”*
+
+> **Yosef:** “Everyone remembers a different start. Fine. Now it has to hold tomorrow too.”
+> **Yosef:** *(close)* “Do you want us to grow, or to stay the same?”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **“Both.”** `both` — only when after the conversation “Somebody who comes at eight”
+  > **Yosef:** “Well, at least we’ve found the problem.”
+  > *He laughs. Then he writes “both” at the top of the page and underlines it.*
+  - **What stays:** “You told him the truth: both. It’s on the page.” · later he is greeted: “He taps the word “both” on his notebook.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Ask for one concrete thing with a name and a date** `name`
+  > **Yosef:** “A name and a date. Good. That’s how it holds.”
+  - **What stays:** “One promise with a name and a date. You asked for it.” · later he is greeted: “He shows you the date, kept.”
+  - **Effects:** fondness +1 · trust +3
+  - **Mini-game:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace along the line or swipe down to decline. Move steadily across the signature line. Keep the pen close to the guide. A downward swipe puts it away.
+
+- **Say you’ll stay a fan, not a committee** `fan`
+  > **Yosef:** “Then stay. Committees come and go.”
+  - **What stays:** “A fan, not a committee. He was glad.” · later he is greeted: “He waves you to the stand, not the meeting.”
+  - **Effects:** fondness +1 · trust +1
+
+### Age 36–41 (2014) · Quiet `nico-quiet`
+
+*Conversation · with Nico (the partner across the border) · The club office · played once; a person offers at most one a week*
+
+*Source: GOLD-02:nico, GX-ARC:payoff*
+
+**Open when:** after the conversation “Who’s the guest”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); warmth. A conversation that leaves something behind.
+- **Who wants what:** Nico: A friend in you who also knows how to be quiet.
+- **What changes:** You hummed it back. · Your scarf is across the border now. · Quiet together. Enough.
+- **Playable action:** He chooses: Hum it back / Give him your scarf / Just sit
+- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2014. Slate: on Hazak · midday · 14:00 · 2014.
+- **Blocking:** Nico at The club office: Checks what he understood with an example; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Nico and him, a two-shot at the hook. Close: on the turning point (“(he hums your song, the slow one, in his accent)”). Hold on Nico after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 2 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Hum it back → “Two men humming a terrace song, not in tune. Lina laughs till she cries.” · Give him your scarf → “He puts it on wrong. You fix it. He doesn’t take it off.” · Just sit → “Quiet. It is enough.”
+- **Handoff back to gameplay:** the mini-game “From your hand to theirs”. Then control returns in the street at The club office.
+- **Contract (§4):** hook “His last night in town. Nobody knows what to say in which language.” · need: Nico wants: A friend in you who also knows how to be quiet. · collision “(he hums your song, the slow one, in his accent)” · approaches: 3 answers · play: the conversation · complication: Hum it back / Give him your scarf / Just sit · payoff “Two men humming a terrace song, not in tune. Lina laughs till she cries.” · aftermath: You hummed it back. · Your scarf is across the border now. · Quiet together. Enough.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Nico will remember what you do next. For years.*
+
+> *His last night in town. Nobody knows what to say in which language.*
+> **Nico:** *(warm)* “(he hums your song, the slow one, in his accent)”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Hum it back** `hum` — only when after the conversation “Who’s the guest”
+  > *Two men humming a terrace song, not in tune. Lina laughs till she cries.*
+  - **What stays:** “You hummed it back.” · later he is greeted: “He hums the first bar on the phone.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Give him your scarf** `scarf`
+  > *He puts it on wrong. You fix it. He doesn’t take it off.*
+  - **What stays:** “Your scarf is across the border now.” · later he is greeted: “He sends a photo: your scarf at his ground.”
+  - **Effects:** the life remembers `gave:scarf-abroad` · fondness +3 · trust +2
+  - **Mini-game:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs.
+
+- **Just sit** `silence`
+  > *Quiet. It is enough.*
+  - **What stays:** “Quiet together. Enough.” · later he is greeted: “He sits beside you without a word.”
+  - **Effects:** fondness +1 · trust +1
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `nic-scarf` · Nico · after “scarf”: “Your scarf is on the hook by my door. I touch it on the way out. I don’t know why. I do know why.”
+
+### Age 36–41 (2014) · Where she stopped `tamar-finished`
+
+*Conversation · with Tamar (a friend outside football) · The quiet square · played once; a person offers at most one a week*
+
+*Source: GOLD-02:tamar, GX-ARC:payoff*
+
+**Open when:** after the conversation “The rest of the time”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Tamar: For you to tell her one thing that didn’t happen in the stand.
+- **What changes:** Forty pages, one night, one call. · After the match. And the next. · She read it aloud. A kid stopped to listen.
+- **Playable action:** He chooses: Read all forty pages, that night / Read it after the match / Ask her to read it aloud to you
+- **Establishing shot:** Wide on The quiet square (HaKovshim on HaKovshim), midday, 14:00, 2014. Slate: HaKovshim on HaKovshim · midday · 14:00 · 2014.
+- **Blocking:** Tamar at The quiet square: Has a story she never finds the moment to finish; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Tamar and him, a two-shot at the hook. Close: on the turning point (“You remember the story I never finished? I finished it. It’s forty pa…”), and on every line the script marks close. Hold on Tamar after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Read all forty pages, that night → “You read it in one go. You ring her at one in the morning. She was waiting.” · Read it after the match → “After the match, then after the next. She asks once.” · Ask her to read it aloud to you → “She reads it on the bench by the court. A kid with a ball stops to listen.”
+- **Handoff back to gameplay:** Control returns in the street at The quiet square; the next person with something for him is marked.
+- **Contract (§4):** hook “You remember the story I never finished? I finished it. It’s forty pages. You’re the firs…” · need: Tamar wants: For you to tell her one thing that didn’t happen in the stand. · collision “You remember the story I never finished? I finished it. It’s forty pages. You’re the firs…” · approaches: 3 answers · play: the conversation · complication: Read all forty pages, that night / Read it after the match / Ask her to read it aloud to you · payoff “You read it in one go. You ring her at one in the morning. She was waiting.” · aftermath: Forty pages, one night, one call. · After the match. And the next. · She read it aloud. A kid stopped to listen.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Tamar will remember what you do next. For years.*
+
+> **Tamar:** *(close)* “You remember the story I never finished? I finished it. It’s forty pages. You’re the first.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Read all forty pages, that night** `read` — only when after the conversation “The rest of the time”
+  > *You read it in one go. You ring her at one in the morning. She was waiting.*
+  - **What stays:** “Forty pages, one night, one call.” · later he is greeted: “She hands you the next draft first.”
+  - **Effects:** fondness +3 · trust +2
+
+- **Read it after the match** `match`
+  > *After the match, then after the next. She asks once.*
+  - **What stays:** “After the match. And the next.” · later he is greeted: “She asks, once, if you finished.”
+  - **Effects:** trust -1
+
+- **Ask her to read it aloud to you** `ask`
+  > *She reads it on the bench by the court. A kid with a ball stops to listen.*
+  - **What stays:** “She read it aloud. A kid stopped to listen.” · later he is greeted: “She points at the bench: ours.”
+  - **Effects:** fondness +2 · trust +2
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `tam-read` · Tamar · after “read”: “You read all forty pages in one night. I know because you texted at three. I’m writing the next forty.”
+
+### Age 36–48 (2014) · The scarf doesn’t choose for him `w-l09`
+
+*THE WORKER conversation · Home · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#L09, the-worker:docs/life/SCREENPLAY-2000-2026.md#L09*
+
+**Open when:** is close to The little one.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Nobody gives it: the place does.
+- **What changes:** Your choice. It stays with this life. · It cost something between you.
+- **Playable action:** He chooses: Choose his event and rearrange the other commitments / Find a split that works without promising the impossible / Admit I won’t make it this time and hear the disappointment
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2014. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2014.
+- **Blocking:** The scene is Home itself; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: him alone in the place, the picture telling it. Close: on the turning point (“I know what there is on Saturday.”). Hold on the listener after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Choose his event and rearrange the other commitments → The little one: “You’re really coming?” · Find a split that works without promising the impossible → The little one: “Will you be there for my part?” · Admit I won’t make it this time and hear the disappointment → The little one: “I wanted you to be there.”
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “I want you to come and watch me.” · need: the giver asks it · collision “I know what there is on Saturday.” · approaches: 3 answers · play: the conversation · complication: Choose his event and rearrange the other commitments / Find a split that works without promising the impossible / Admit I won’t make it this time and hear the disappointment · payoff “You’re really coming?” · aftermath: Your choice. It stays with this life. · It cost something between you.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “It cost something between you.”*
+
+> **The little one:** “I want you to come and watch me.”
+> **Pogi:** “When?”
+> **The little one:** “On Saturday.”
+> **Pogi:** “On Saturday there’s—”
+> **The little one:** “I know what there is on Saturday.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Choose his event and rearrange the other commitments** `1`
+  > **The little one:** “You’re really coming?”
+  > **Pogi:** “Yes. I wrote down your time, not just theirs.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:child_interest` = respected
+
+- **Find a split that works without promising the impossible** `2`
+  > **The little one:** “Will you be there for my part?”
+  > **Pogi:** “I checked. Yes. Then I’ll leave.”
+  > **The little one:** “Then fine.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:child_interest` = coordinated
+
+- **Admit I won’t make it this time and hear the disappointment** `3`
+  > **The little one:** “I wanted you to be there.”
+  > **Pogi:** “I know. I won’t say it doesn’t matter.”
+  - **What stays:** “It cost something between you.”
+  - **Effects:** The little one -1 (bond) · the life remembers `w:child_event` = missed
+
+---
+
+## Age 37 · 2015
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 37 (2015) · His Stories `dads-stories`
+
+*Small job · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
+- **Who wants what:** Dad gives it: “I keep telling the same stories. Somebody ought to keep them.”
+- **What changes:** keeps “Dad’s stories, kept” in the Box
+- **Playable action:** He plays “The loupe”: Find the odd seam. Before it: fetch paper at Kiosk corner.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2015. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2015.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The loupe” the camera does not move: precision input.
+- **Important prop:** Dad’s stories, kept · paper · battery
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
+- **Outcome reaction:** the aftermath card says what stayed
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “I keep telling the same stories. Somebody ought to keep them.” · need: Dad asks it · collision none written · approaches: 1 step in the first way · play: The loupe: Find the odd seam · complication: none · payoff the aftermath card · aftermath: keeps “Dad’s stories, kept” in the Box
+
+**The offer**
+
+> **Dad:** “I keep telling the same stories. Somebody ought to keep them.”
+
+- If he comes back while it is open — Dad: “The stories. Before I forget the good bits.”
+- When it is done — Dad: “There. Now they’re yours to get wrong.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Write them down** `write-them`
+   1. Fetch paper at Kiosk corner — objective: “Take the papers”
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot. Scene: Old prints and a glass loupe on a table.
+   - **What this way changes:** Dad +2 (bond)
+
+2. **Record them** `tape-them`
+   1. Fetch battery at Kiosk corner — objective: “Pick up the batteries”
+   2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
+   - **What this way changes:** Dad +2 (bond)
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “And then. No, wait. Start again. It was raining.”
+
+**Aftermath**
+
+> His voice, kept. Every exaggeration intact.
+
+- **What is true afterwards, whatever he chose:** keeps “Dad’s stories, kept” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.keep.dads-stories`: “Dad’s stories, kept”
+
+### Age 37 (2015) · Small enough to sew `hall-small-to-sew`
+
+*Road scene · Adult · given by Batya (as Efi) at School · any day · 07:35 (morning)*
+
+**Open when:** after “You’re on air”; the club’s track is open; not after “Handed On”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A step on a road of his own.
+- **Who wants what:** Batya gives it: “Turn the two pieces. It has to fit on a shirt.”
+- **What changes:** Batya +1 (bond)
+- **Playable action:** He plays “The pull”: Pull the print clean. Before it: fetch paper at Kiosk corner → talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2015. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2015.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Small enough to sew, or fine enough to love?”). During “The pull” the camera does not move: precision input.
+- **Important prop:** paper
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** The bold one → no line: the aftermath card says it · The fine one → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Turn the two pieces. It has to fit on a shirt.” · need: Batya asks it · collision “Small enough to sew, or fine enough to love?” · approaches: 2 steps in the first way · play: The pull: Pull the print clean · complication: The bold one / The fine one · payoff the aftermath card · aftermath: Batya +1 (bond)
+
+**The offer**
+
+> **Batya:** “Turn the two pieces. It has to fit on a shirt.”
+
+- If he comes back while it is open — Batya: “The workshop. Stencils.”
+- When it is done — Batya: “Step back till you can read it.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Work the stencil** `stencil`
+   1. Fetch paper at Kiosk corner — objective: “Take the papers”
+   2. Talk to Batya (Home): Batya: “Shrink it. Fabric eats detail.”
+      - **Mini-game on this line:** “The pull” (`print-room`) — Pull the print clean. How: Pull the bar straight down at a steady speed. Start near the top and drag down without rushing or drifting sideways. Make another pass over pale patches.
+   - **What this way changes:** nothing material
+
+2. **Step back with the others** `step-back`
+   1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+      - **Mini-game opens here:** “The mosaic” (`tifo-mosaic`) — Match the plan. How: Tap the big tiles to copy the small pattern. Each tap flips one tile. Match all sixteen to the sample. Watch for gusts that change a tile you already fixed. Scene: A grid of cards and the plan beside it.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “Small enough to sew, or fine enough to love?”
+
+- **The bold one** `bold` → the life remembers `script:HALL.05:crest` = bold · keeps “The bold print” in the Box
+- **The fine one** `fine` → the life remembers `script:HALL.05:crest` = fine · keeps “The first sketch” in the Box
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “A first try. The real one comes later.”
+
+**Aftermath**
+
+> A first mark, yours, and nobody calls it final.
+
+- **What is true afterwards, whatever he chose:** Batya +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.s.hall-small-to-sew.back`: “From here. Can you still read it?”
+
+### Age 37 (2015) · The empty corner `return-empty-corner`
+
+*Road scene · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Open when:** not after “Their Saturday”; any of: the road “Taking a step back” is open / the road “Taking a step back” is open / the road “Returned supporter” is open / the road “Returned supporter” is open / the road “Family first” is open / the road “Family first” is open / the road “Distance and return” is open / the road “Distance and return” is open / the life remembers `story:mate-drifted` / the life remembers `story:route:far`.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Dad gives it: “I’m eating at home. Turn the volume down.”
+- **What changes:** nothing material: what he chose is remembered
+- **Playable action:** He plays “The call”: Ring before the coat goes on. Before it: fetch phonecard at Kiosk corner.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2015. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2015.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He’s not at the vendor’s corner. He picks up.”). During “The call” the camera does not move: precision input.
+- **Important prop:** phonecard
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Visit on a weekday → no line: the aftermath card says it · Ask about next Saturday → no line: the aftermath card says it · End it quietly → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “I’m eating at home. Turn the volume down.” · need: Dad asks it · collision “He’s not at the vendor’s corner. He picks up.” · approaches: 1 step in the first way · play: The call: Ring before the coat goes on · complication: Visit on a weekday / Ask about next Saturday / End it quietly · payoff the aftermath card · aftermath: remembered by the life
+
+**The offer**
+
+> **Dad:** “I’m eating at home. Turn the volume down.”
+
+- If he comes back while it is open — Dad: “Ring him.”
+- When it is done — Dad: “When you come, bring the paper. Folded in four.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Ring him** `the-call`
+   1. Fetch phonecard at Kiosk corner — objective: “Get a phonecard”
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
+   - **What this way changes:** nothing material
+
+2. **Go back to the corner first** `the-corner`
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go. Scene: Your row on the terrace, and the whole end around it.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “He’s not at the vendor’s corner. He picks up.”
+
+- **Visit on a weekday** `weekday` → the life remembers `script:RETURN.01:next` = weekday · Dad +2 (bond) · the road “Returned supporter” is open — opens: “The second lid” (home-second-lid), “The empty corner” (return-empty-corner)
+- **Ask about next Saturday** `saturday` → the life remembers `script:RETURN.01:next` = saturday · promise “next saturday”: made · the road “Returned supporter” is open — opens: “The second lid” (home-second-lid), “The empty corner” (return-empty-corner)
+- **End it quietly** `quiet` → the life remembers `script:RETURN.01:next` = quiet
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Come by. Any day.”
+
+**Aftermath**
+
+> Somebody else stands on his corner now. His number is on your fridge, in Mum’s handwriting.
+
+- **What is true afterwards, whatever he chose:** nothing material
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.s.return-empty-corner.call`: “Hello? Let me turn it down.”
+
+### Age 37 (2015) · Second instalment `sponsor-second`
+
+*Road scene · Adult · given by Batya at School · any day · 07:35 (morning)*
+
+**Open when:** after “The patch”; the life remembers `script:SPONSOR.01:agreed`; not after “Handed On”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Batya gives it: “Pay on the date. Then leave the room.”
+- **What changes:** nothing material: what he chose is remembered
+- **Playable action:** He plays “The guarantee”: Take the pen. Before it: fetch money at Home → talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2015. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2015.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The coach picks the team. You’re still in the room.”). During “The guarantee” the camera does not move: precision input.
+- **Important prop:** money
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Pay and step out → no line: the aftermath card says it · Try to pick the team → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Pay on the date. Then leave the room.” · need: Batya asks it · collision “The coach picks the team. You’re still in the room.” · approaches: 2 steps in the first way · play: The guarantee: Take the pen · complication: Pay and step out / Try to pick the team · payoff the aftermath card · aftermath: remembered by the life
+
+**The offer**
+
+> **Batya:** “Pay on the date. Then leave the room.”
+
+- If he comes back while it is open — Batya: “The board. The date.”
+- When it is done — Batya: “The team’s not yours to pick.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Pay on the date** `on-the-date`
+   1. Fetch money at Home — objective: “Fetch the money from your drawer”
+   2. Talk to Batya (Home): Batya: “On time. Thank you. Now go.”
+      - **Mini-game on this line:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace along the line or swipe down to decline. Move steadily across the signature line. Keep the pen close to the guide. A downward swipe puts it away.
+   - **What this way changes:** nothing material
+
+2. **Step outside before selection** `step-outside`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close to Dad. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together. Scene: A foreign stadium concourse, loud and packed. Dad walks a step behind..
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “The coach picks the team. You’re still in the room.”
+
+- **Pay and step out** `pay-and-go` → the life remembers `script:SPONSOR.02:board` = independent · -2 coins · keeps “The sleeve patch” in the Box
+- **Try to pick the team** `pick-the-team` → the life remembers `script:SPONSOR.02:board` = closed
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “A sponsor who leaves the room. Rare.”
+
+**Aftermath**
+
+> A sleeve bought, and the board still free.
+
+- **What is true afterwards, whatever he chose:** nothing material
+
+### Age 37–39 (2015) · The boy doesn’t have to miss it `w-n05`
+
+*THE WORKER conversation · with Efi (the older boy from the hall) · The workshop · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#N05, the-worker:docs/life/SCREENPLAY-2000-2026.md#N05*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Efi: The second the hall empties and you hear only soles.
+- **What changes:** They will remember it · Something for the Box. · It cost something between you. · They will remember it.
+- **Playable action:** He chooses: Tell a short memory, then let him choose where to stand / Insist only on how it used to be / Keep the comparison to myself and start a new ritual
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2015. Slate: on Yaavets · midday · 14:00 · 2015.
+- **Blocking:** Efi at The workshop: Checks the work before he hands over a key; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Yes. You deserve to.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** New hall first memory
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Tell a short memory, then let him choose where to stand → Metuki: “So where do we stand today?” · Insist only on how it used to be → Efi: “Are you showing him a hall or checking if he deserves it?” · Keep the comparison to myself and start a new ritual → Efi: “Before a game we meet here?”
+- **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
+- **Contract (§4):** hook “We’ll have a place here.” · need: Efi wants: The second the hall empties and you hear only soles. · collision “Yes. You deserve to.” · approaches: 3 answers · play: the conversation · complication: Tell a short memory, then let him choose where to stand / Insist only on how it used to be / Keep the comparison to myself and start a new ritual · payoff “So where do we stand today?” · aftermath: They will remember it · Something for the Box. · It cost something between you. · They will remember it.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “They will remember it · Something for the Box.” Or “They will remember it.”*
+
+> **Efi:** “We’ll have a place here.”
+> **Pogi:** “It’s not Ussishkin.”
+> **Efi:** “I didn’t say it was Ussishkin.”
+> **Metuki:** “Am I allowed to love it without passing a test?”
+> **Pogi:** “Yes. You deserve to.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Tell a short memory, then let him choose where to stand** `1`
+  > **Metuki:** “So where do we stand today?”
+  > **Pogi:** “Let’s find out.”
+  - **What stays:** “They will remember it · Something for the Box.”
+  - **Effects:** keeps “New hall first memory” in the Box · Metuki: fondness 1, trust 0
+
+- **Insist only on how it used to be** `2`
+  > **Efi:** “Are you showing him a hall or checking if he deserves it?”
+  > **Pogi:** “I got a bit carried away.”
+  - **What stays:** “It cost something between you.”
+  - **Effects:** the life remembers `w:new_hall_gatekeeping` · Metuki: fondness -1, trust 0
+
+- **Keep the comparison to myself and start a new ritual** `3`
+  > **Efi:** “Before a game we meet here?”
+  > **Pogi:** “Yes. We’ll set something of our own.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** the life remembers `w:new_hall_ritual` · fondness +1
+
+---
+
+## Age 38 · 2016
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 38 (2016) · What is left now `f22-left`
+
+*Shared chapter · Adult · given by Ofir at Home · any day · 18:10 (sunset)*
+
+**Open when:** after “It used to be here”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Ofir gives it: “The whole kiosk has a plan for the club. No two agree. What about you?”
+- **What changes:** keeps “The list” in the Box · the life remembers `script:F22:name` = signed (when the life remembers `script:F22:small` = did) · Batya +1 (bond)
+- **Playable action:** He plays “The crowd”: Find him. Before it: reach The corner → talk to Ofir.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2016. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2016.
+- **Blocking:** Ofir at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The kiosk asks a small thing: sign the sheet. Your name, in the windo…”). During “The crowd” the camera does not move: precision input.
+- **Important prop:** The list
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Do the thing he asked → no line: the aftermath card says it · Stay, take nothing on → no line: the aftermath card says it · Say no, clearly → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “The whole kiosk has a plan for the club. No two agree. What about you?” · need: Ofir asks it · collision “The kiosk asks a small thing: sign the sheet. Your name, in the window, for the whole str…” · approaches: 2 steps in the first way · play: The crowd: Find him · complication: Do the thing he asked / Stay, take nothing on / Say no, clearly · payoff the aftermath card · aftermath: keeps “The list” in the Box · the life remembers `script:F22:name` = signed (when the life remembers `script:F22:small` = did) · Batya +1 (bond)
+
+**The offer**
+
+> **Ofir:** “The whole kiosk has a plan for the club. No two agree. What about you?”
+
+- If he comes back while it is open — Ofir: “Come and hear what they’re saying about the club, or stay in. Either.”
+- When it is done — Ofir: “Everybody has a plan. The sheet needs names.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Meet the group** `group`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
+   2. Talk to Ofir (The corner): Ofir: “We’re all here. That’s something.”
+   - **What this way changes:** the life remembers `script:F22:night` = group · Ofir +2 (bond)
+
+2. **Talk to someone close** `home`
+   1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
+   - **What this way changes:** the life remembers `script:F22:night` = home · Batya +2 (bond)
+
+3. **Switch it all off tonight** `off`
+   1. Talk to Batya (Home): Batya: “Switch it off? The radio’s on the phone-in. Find the music.”
+      - **Mini-game on this line:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady.
+   - **What this way changes:** the life remembers `script:F22:night` = off
+
+**The turn (told as it happens, after his first step)**
+
+> “The kiosk asks a small thing: sign the sheet. Your name, in the window, for the whole street.”
+
+- **Do the thing he asked** `do` → the life remembers `script:F22:small` = did · Rafi +2 (bond) · reputation +1 · Rachel -1 (bond)
+- **Stay, take nothing on** `stay` → the life remembers `script:F22:small` = stayed · Rafi +1 (bond)
+- **Say no, clearly** `no` → the life remembers `script:F22:small` = declined · Rafi -1 (bond) · Rachel +1 (bond)
+
+**The last word (on the last step, asked by Rachel)**
+
+> “Mum at the kitchen table: how much of you does it get now?”
+
+- **Keep your pace** `same` → the life remembers `script:F22:room` = same · Rachel +2 (bond)
+- **Less, but stay in touch** `less` → the life remembers `script:F22:room` = less · Rachel +1 (bond)
+- **Say you are taking a break** `pause` → the life remembers `script:F22:room` = pause · the life remembers `script:route:distance`
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Lights off. It’ll still be there tomorrow.”
+
+**Aftermath**
+
+> There is still a match on Saturday. You know now how much of you goes with it.
+
+- **What is true afterwards, whatever he chose:** keeps “The list” in the Box · the life remembers `script:F22:name` = signed (when the life remembers `script:F22:small` = did) · Batya +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.f22-left.offer.found`: “The green bench is outside the kiosk now. Everyone’s on it, talking about the club’s trouble.”
+- `story.s.f22-left.home`: “Sit. Tea first, the club after.”
+
+### Age 38 (2016) · Their Saturday `their-saturday`
+
+*Chapter · Adult · given by Batya at School · any day · 07:35 (morning)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Batya gives it: “Your little one has a match of their own on Saturday. Same time as yours. They asked if…”
+- **What changes:** the life remembers `story:watched-theirs` · keeps “A photo from a touchline” in the Box
+- **Playable action:** He plays “Sightlines”: Let every small one see. Before it: reach The pitch.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2016. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2016.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Before every kick they look along the touchline for you.”). During “Sightlines” the camera does not move: precision input.
+- **Important prop:** A photo from a touchline · battery
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Wave so they can see you → no line: the aftermath card says it · Shout their name, far too loudly → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Your little one has a match of their own on Saturday. Same time as yours. They asked if…” · need: Batya asks it · collision “Before every kick they look along the touchline for you.” · approaches: 1 step in the first way · play: Sightlines: Let every small one see · complication: Wave so they can see you / Shout their name, far too loudly · payoff the aftermath card · aftermath: the life remembers `story:watched-theirs` · keeps “A photo from a touchline” in the Box
+
+**The offer**
+
+> **Batya:** “Your little one has a match of their own on Saturday. Same time as yours. They asked if you’re coming. I said I’d ask.”
+
+- If he comes back while it is open — Batya: “Saturday. Theirs or yours.”
+- When it is done — Batya: “They looked for you. They found you.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Go to theirs** `go-to-theirs`
+   1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
+      - **Mini-game opens here:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Tap two fans to swap them. Put kids in front. Arrange each column from shortest in front to tallest behind. Watch for late arrivals who block someone’s view. Scene: Terrace steps, tall and small people, the pitch beyond.
+   - **What this way changes:** The little one +2 (bond)
+
+2. **Theirs, with a radio in one ear** `radio-in-one-ear`
+   1. Fetch battery at Kiosk corner — objective: “Pick up the batteries”
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down. Scene: Coins on a window sill under a price card.
+   - **What this way changes:** The little one +1 (bond) · reputation +1
+
+3. **Ask Dad to go to theirs for you** `swap-with-dad`
+   1. Talk to Dad (Home): Dad: “I’ll go. I’ll stand in the cold for them. I did it for you.”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
+   - **What this way changes:** Dad +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “Before every kick they look along the touchline for you.”
+
+- **Wave so they can see you** `wave` → The little one +1 (bond)
+- **Shout their name, far too loudly** `their-name` → The little one +2 (bond) · reputation -1
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Same time next week. Bring the loud voice. Actually, don’t.”
+
+**Aftermath**
+
+> Mud to the knees. They don’t ask how your match ended. It takes you till dinner to remember you had one.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:watched-theirs` · keeps “A photo from a touchline” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.child.their-saturday`: “Don’t wave. Just watch.”
+- `story.gold.their-saturday.their-name`: “Big night. Bring the little one. Shout their name as loud as you like tonight: nobody will hear it but them.”
+- `story.gold.their-saturday.wave`: “Big night. Bring the little one. They still look along the touchline for you: tonight let them find you on the terrace.”
+
+### Age 38 (2016) · Sixteen `hall-sixteen`
+
+*Road scene · Adult · given by Batya (as Efi) at School · any day · 07:35 (morning)*
+
+**Open when:** after “Small enough to sew”; the club’s track is open; not after “Handed On”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Batya gives it: “Sixteen shirts on the table. Which week were these?”
+- **What changes:** the life remembers `script:HALL:founded` · Batya +2 (bond)
+- **Playable action:** He plays “The real one”: Find the real shirt. Before it: reach School → talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2016. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2016.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Two photos. One of the first week, one of later.”). During “The real one” the camera does not move: precision input.
+- **Important prop:** cloth
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Name the first week → no line: the aftermath card says it · Keep the receipt → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Sixteen shirts on the table. Which week were these?” · need: Batya asks it · collision “Two photos. One of the first week, one of later.” · approaches: 2 steps in the first way · play: The real one: Find the real shirt · complication: Name the first week / Keep the receipt · payoff the aftermath card · aftermath: the life remembers `script:HALL:founded` · Batya +2 (bond)
+
+**The offer**
+
+> **Batya:** “Sixteen shirts on the table. Which week were these?”
+
+- If he comes back while it is open — Batya: “The table. The shirts.”
+- When it is done — Batya: “Sixteen is enough.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Lay them out on the table** `the-table`
+   1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+   2. Talk to Batya (Home): Batya: “This one or that one? Look at the collar.”
+      - **Mini-game on this line:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle.
+   - **What this way changes:** nothing material
+
+2. **Bring the cloth for the first week** `the-week`
+   1. Fetch cloth at Home — objective: “Fetch the cloth”
+      - **Mini-game opens here:** “The rail” (`shirt-memory`) — Remember the rail. How: Look at the rail, then turn two at a time. Every shirt has one twin: same cut, same colour. A pair stays up, a wrong pair folds back. Tap to turn a shirt. Scene: Dad’s cupboard, his shirts on the rail, each one twice..
+   2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “Two photos. One of the first week, one of later.”
+
+- **Name the first week** `the-week` → the life remembers `script:HALL.06:kit` = first-week
+- **Keep the receipt** `receipt` → the life remembers `script:HALL.06:kit` = keepsake · keeps “The first receipt” in the Box
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Doors open. Whistle in five.”
+
+**Aftermath**
+
+> The first week has a shirt and a photo of its own.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:HALL:founded` · Batya +2 (bond)
+
+### Age 38 (2016) · The quiet supporter `return-quiet`
+
+*Road scene · Adult · given by Dad at The ground · matchday · 16:50 (afternoon)*
+
+**Open when:** not after “Their Saturday”; any of: after “The empty corner” / the road “Regular supporter” is open / the road “Regular supporter” is open / the road “Family-stand regular” is open / the road “Family-stand regular” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off; patience. A step on a road of his own.
+- **Who wants what:** Dad gives it: “Half a sandwich. Pick an end.”
+- **What changes:** the road “Regular supporter” is open — opens: “The quiet supporter” (return-quiet) · the road “Family-stand regular” is open — opens: “The quiet supporter” (return-quiet)
+- **Playable action:** He plays “The door”: Keys, two tickets, the card. Before it: fetch sandwich at Kiosk corner.
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2016. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2016.
+- **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Two rows argue about the weather. The boy next to you watches your sa…”). During “The door” the camera does not move: precision input.
+- **Important prop:** sandwich
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Swap halves with him → no line: the aftermath card says it · Share with the next seat → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “Half a sandwich. Pick an end.” · need: Dad asks it · collision “Two rows argue about the weather. The boy next to you watches your sandwich. Your half.” · approaches: 1 step in the first way · play: The door: Keys, two tickets, the card · complication: Swap halves with him / Share with the next seat · payoff the aftermath card · aftermath: the road “Regular supporter” is open — opens: “The quiet supporter” (return-quiet) · the road “Family-stand regular” is open — opens: “The quiet supporter” (return-quiet)
+
+**The offer**
+
+> **Dad:** “Half a sandwich. Pick an end.”
+
+- If he comes back while it is open — Dad: “The step.”
+- When it is done — Dad: “No speeches today.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Unwrap the sandwich** `the-sandwich`
+   1. Fetch sandwich at Kiosk corner — objective: “Pick up something to eat”
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
+   - **What this way changes:** nothing material
+
+2. **Sit on the step** `the-step`
+   1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
+      - **Mini-game opens here:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go. Scene: Your row on the terrace, and the whole end around it.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “Two rows argue about the weather. The boy next to you watches your sandwich. Your half.”
+
+- **Swap halves with him** `swap` → the life remembers `script:RETURN.02:half` = swapped · Dad +2 (bond) · promise “next saturday”: kept (when promise “next saturday”: made)
+- **Share with the next seat** `share` → the life remembers `script:RETURN.02:half` = shared · Batya +1 (bond)
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Same next week.”
+
+**Aftermath**
+
+> An ordinary Saturday, the best kind.
+
+- **What is true afterwards, whatever he chose:** the road “Regular supporter” is open — opens: “The quiet supporter” (return-quiet) · the road “Family-stand regular” is open — opens: “The quiet supporter” (return-quiet)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.s.return-quiet.sandwich`: “Crust end’s mine. Always was.”
+- `story.s.return-quiet.step`: “Sit. Let them argue.”
+
+### Age 38 (2016) · A badge and seven shirts `arc-c-crest`
+
+*Small job · Adult · given by Batya (as Efi) at The corner · any day · 14:00 (midday)*
+
+**Open when:** after “The guarantee”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A small job of the street.
+- **Who wants what:** Batya gives it: “Three drawings on the table. One goes on the shirt. Then the shirts.”
+- **What changes:** the life remembers `script:ARC-C:founded-kit`
+- **Playable action:** He plays “Seven shirts and a badge”: A sketch onto the shirt. Before it: talk to Batya.
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2016. Slate: on Geula · midday · 14:00 · 2016.
+- **Blocking:** Batya at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The local radio is reading out the registration. It wasn’t meant to b…”). During “Seven shirts and a badge” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Put it on the website tonight → no line: the aftermath card says it · Pin it on the wall first → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “Three drawings on the table. One goes on the shirt. Then the shirts.” · need: Batya asks it · collision “The local radio is reading out the registration. It wasn’t meant to be out yet.” · approaches: 1 step in the first way · play: Seven shirts and a badge: A sketch onto the shirt · complication: Put it on the website tonight / Pin it on the wall first · payoff the aftermath card · aftermath: the life remembers `script:ARC-C:founded-kit`
+
+**The offer**
+
+> **Batya:** “Three drawings on the table. One goes on the shirt. Then the shirts.”
+
+- If he comes back while it is open — Batya: “The table. The crest.”
+- When it is done — Batya: “A crest, and seven shirts in a box.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Choose the crest yourself** `sketches`
+   1. Talk to Batya (Home): Batya: “Hold it up to the shirt. Does it look like us?”
+      - **Mini-game on this line:** “Seven shirts and a badge” (`crest-kit`) — A sketch onto the shirt. How: Tap a crest, then tap the shirt. Choose a sketch and place it on the shirt. Tap to silence the radio. Take the seven shirts off the rail, and look at the last badge.
+   - **What this way changes:** the life remembers `script:ARC-C:sketched`
+
+2. **Put it to the others** `vote`
+   1. Talk to Ofir (The corner): Ofir: “Show of hands. The wheel or the star.”
+      - **Mini-game on this line:** “Seven shirts and a badge” (`crest-kit`) — A sketch onto the shirt. How: Tap a crest, then tap the shirt. Choose a sketch and place it on the shirt. Tap to silence the radio. Take the seven shirts off the rail, and look at the last badge.
+   - **What this way changes:** the life remembers `script:ARC-C:voted` · Ofir +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “The local radio is reading out the registration. It wasn’t meant to be out yet.”
+
+- **Put it on the website tonight** `website` → the life remembers `script:ARC-C:website`
+- **Pin it on the wall first** `wall` → the life remembers `script:ARC-C:on-the-wall`
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Training is Tuesday. Bring the box.”
+
+**Aftermath**
+
+> Seven shirts. Somebody will wear one of these for the first time.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:ARC-C:founded-kit`
+
+### Age 38–48 (2016) · Her plans `melanie-plans`
+
+*Conversation · with Melanie (a woman with her own plans) · The quiet square · played once; a person offers at most one a week*
+
+*Source: GOLD-02:melanie, GX-ARC:payoff*
+
+**Open when:** after the conversation “Not a picture of you”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Melanie: For the evening she planned to count as much as any match.
+- **What changes:** You wished her well. One postcard, kept. · You helped her pack. · You asked. She went anyway, rightly.
+- **Playable action:** He chooses: Wish her well, and mean it / Help her pack / Ask her to stay
+- **Establishing shot:** Wide on The quiet square (HaKovshim on HaKovshim), midday, 14:00, 2016. Slate: HaKovshim on HaKovshim · midday · 14:00 · 2016.
+- **Blocking:** Melanie at The quiet square: Sits a minute in an empty hall after everyone leaves; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Melanie and him, a two-shot at the hook. Close: on the turning point (“I’m leaving for a year. Work. I’m not asking you anything. I’m tellin…”), and on every line the script marks close. Hold on Melanie after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** A postcard home
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Wish her well, and mean it → “She hugs you, briefly. She sends one postcard. You keep it.” · Help her pack → “Three boxes, labelled. She labels yours “the one who helped”.” · Ask her to stay → Melanie: “You don’t get to ask that.”
+- **Handoff back to gameplay:** the mini-game “The first shift”. Then control returns in the street at The quiet square.
+- **Contract (§4):** hook “I’m leaving for a year. Work. I’m not asking you anything. I’m telling you because you’re…” · need: Melanie wants: For the evening she planned to count as much as any match. · collision “I’m leaving for a year. Work. I’m not asking you anything. I’m telling you because you’re…” · approaches: 3 answers · play: the conversation · complication: Wish her well, and mean it / Help her pack / Ask her to stay · payoff “She hugs you, briefly. She sends one postcard. You keep it.” · aftermath: You wished her well. One postcard, kept. · You helped her pack. · You asked. She went anyway, rightly.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Melanie will remember what you do next. For years.*
+
+> **Melanie:** *(close)* “I’m leaving for a year. Work. I’m not asking you anything. I’m telling you because you’re the one who puts the phone down.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Wish her well, and mean it** `wish`
+  > *She hugs you, briefly. She sends one postcard. You keep it.*
+  - **What stays:** “You wished her well. One postcard, kept.” · later he is greeted: “Her postcard is on your fridge.”
+  - **Effects:** keeps “A postcard home” in the Box · fondness +2 · trust +2
+
+- **Help her pack** `help`
+  > *Three boxes, labelled. She labels yours “the one who helped”.*
+  - **What stays:** “You helped her pack.” · later he is greeted: “She sends a photo of the boxes, arrived.”
+  - **Effects:** fondness +2 · trust +1
+  - **Mini-game:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand.
+
+- **Ask her to stay** `ask`
+  > **Melanie:** “You don’t get to ask that.”
+  - **What stays:** “You asked. She went anyway, rightly.” · later he is greeted: “She waves, from a distance.”
+  - **Effects:** fondness -1
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `mel-wish` · Melanie · after “wish”: “Arrived. New city, no team yet, nobody in [colour]. I walked past a ground today and thought of you shouting.”
+
+### Age 38–48 (2016) · The first leaflet `dor-leaflet`
+
+*Conversation · with Dor (the one who kept the first leaflet) · The quiet square · played once; a person offers at most one a week*
+
+*Source: GOLD-02:dor, GX-ARC:payoff*
+
+**Open when:** after the conversation “Don’t speak for me”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); a smile. A conversation that leaves something behind.
+- **Who wants what:** Dor: A protest that connects people without eating all their time.
+- **What changes:** The first leaflet, framed, wrong date and all. · You tried to fix it. She stopped you, rightly. · A new leaflet, for somebody to keep.
+- **Playable action:** He chooses: Frame it, wrong date and all / Correct the date in pen / Write a new one together
+- **Establishing shot:** Wide on The quiet square (HaKovshim on HaKovshim), midday, 14:00, 2016. Slate: HaKovshim on HaKovshim · midday · 14:00 · 2016.
+- **Blocking:** Dor at The quiet square: Keeps a copy of the first leaflet even after the wording changes; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Dor and him, a two-shot at the hook. Close: on the turning point (“(a yellowed leaflet, folded in four) The first one. I kept it. Your h…”). Hold on Dor after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** The first leaflet, wrong date and all
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Frame it, wrong date and all → “Behind glass, the wrong date, both your names.” · Correct the date in pen → Dor: “Don’t you dare.” · Write a new one together → “A new leaflet, the right date this time. Somebody will keep it.”
+- **Handoff back to gameplay:** the mini-game “Make it fit”. Then control returns in the street at The quiet square.
+- **Contract (§4):** hook “(a yellowed leaflet, folded in four) The first one. I kept it. Your handwriting on the ba…” · need: Dor wants: A protest that connects people without eating all their time. · collision “(a yellowed leaflet, folded in four) The first one. I kept it. Your handwriting on the ba…” · approaches: 3 answers · play: the conversation · complication: Frame it, wrong date and all / Correct the date in pen / Write a new one together · payoff “Behind glass, the wrong date, both your names.” · aftermath: The first leaflet, framed, wrong date and all. · You tried to fix it. She stopped you, rightly. · A new leaflet, for somebody to keep.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Whatever you say now, Dor will bring it up again. Count on it.*
+
+> **Dor:** *(smile)* “(a yellowed leaflet, folded in four) The first one. I kept it. Your handwriting on the back. You wrote the date wrong.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Frame it, wrong date and all** `frame`
+  > *Behind glass, the wrong date, both your names.*
+  - **What stays:** “The first leaflet, framed, wrong date and all.” · later he is greeted: “She points at the frame on her wall.”
+  - **Effects:** keeps “The first leaflet, wrong date and all” in the Box · fondness +2 · trust +2
+
+- **Correct the date in pen** `fix`
+  > **Dor:** “Don’t you dare.”
+  - **What stays:** “You tried to fix it. She stopped you, rightly.” · later he is greeted: “She hides the leaflet when you come, laughing.”
+  - **Effects:** fondness +1 · trust +1
+
+- **Write a new one together** `new`
+  > *A new leaflet, the right date this time. Somebody will keep it.*
+  - **What stays:** “A new leaflet, for somebody to keep.” · later he is greeted: “She hands you a pen.”
+  - **Effects:** fondness +2 · trust +2
+  - **Mini-game:** “Make it fit” (`fanzine-deadline`) — Fit the column, keep the source. How: Swipe out spare lines. Keep the source. Swipe across a line to remove it, or tap once to select and again to cut. Keep the source intact as new lines arrive.
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `dor-frame` · Dor · after “frame”: “Wrong date and all, it’s on our wall. People ask about it. I tell them the whole story.”
+
+### Age 38–40 (2016) · The same gate, another way `w-n06`
+
+*THE WORKER conversation · with Dad · Home · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#N06, the-worker:docs/life/SCREENPLAY-2000-2026.md#N06*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Dad gives it: “Where do we leave from?”
+- **What changes:** They will remember it. · They will remember it · You lived it at home. · You were there.
+- **Playable action:** He chooses: Plan a route and a fallback and lead Dad / Watch at home with Dad this time / Go on my own and tell Kobi beforehand
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2016. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2016.
+- **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“I am. I’m only asking again.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Plan a route and a fallback and lead Dad → Dad: “Not bad.” · Watch at home with Dad this time → Dad: “No traffic jams in the living room.” · Go on my own and tell Kobi beforehand → Dad: “Fine. Tell me what it was like getting there.”
+- **Handoff back to gameplay:** the mini-game “Run for the bus”. Then control returns in the street at Home.
+- **Contract (§4):** hook “Where do we leave from?” · need: Dad asks it · collision “I am. I’m only asking again.” · approaches: 3 answers · play: the conversation · complication: Plan a route and a fallback and lead Dad / Watch at home with Dad this time / Go on my own and tell Kobi beforehand · payoff “Not bad.” · aftermath: They will remember it. · They will remember it · You lived it at home. · You were there.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “They will remember it.” Or: “You were there.”*
+
+> **Dad:** “Where do we leave from?”
+> **Pogi:** “This time I checked.”
+> **Dad:** “I checked once too.”
+> **Pogi:** “Then let me, once.”
+> **Dad:** “I am. I’m only asking again.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Plan a route and a fallback and lead Dad** `1`
+  > **Dad:** “Not bad.”
+  > **Pogi:** “Save the compliment for the end.”
+  > **Dad:** “By the end I’ll forget I meant it.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** fondness +1 · trust +1
+  - **Mini-game:** “Run for the bus” (`four-journeys`) — Run. Catch the bus before it goes. How: Hold to sprint. Let go to breathe. Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on.
+
+- **Watch at home with Dad this time** `2`
+  > **Dad:** “No traffic jams in the living room.”
+  > **Pogi:** “Except on the way to the kitchen.”
+  - **What stays:** “They will remember it · You lived it at home.”
+  - **Effects:** fondness +1 · he lived the night: home
+
+- **Go on my own and tell Kobi beforehand** `3`
+  > **Dad:** “Fine. Tell me what it was like getting there.”
+  > **Pogi:** “And if I’m late?”
+  > **Dad:** “Tell it shorter.”
+  - **What stays:** “You were there.”
+  - **Effects:** the life remembers `w:temporary_home` = solo · he lived the night: inside
+
 ### Age 38–40 (2016) · What actually happened `w-p01`
 
 *THE WORKER conversation · with Ofir · The corner · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
@@ -20,7 +1073,7 @@
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Check the information before passing it on → Freddy: “This is known. That isn’t yet.” · Talk to Kobi before getting into the details → Dad: “I’m here.” · Shut off the news for tonight and come back tomorrow → Amit: “I’ll only send you what’s been confirmed.”
-- **Handoff back to gameplay:** the mini-game “Sort it out”. Then control returns in the street at The corner.
+- **Handoff back to gameplay:** the mini-game “Written or spoken”. Then control returns in the street at The corner.
 - **Contract (§4):** hook “They’re saying there’s no team.” · need: Ofir asks it · collision “And I want to know who you ring when there’s no air.” · approaches: 3 answers · play: the conversation · complication: Check the information before passing it on / Talk to Kobi before getting into the details / Shut off the news for tonight and come back tomorrow · payoff “This is known. That isn’t yet.” · aftermath: Your choice. It stays with this life. · They will remember it.
 
 **The scene, word for word**
@@ -40,7 +1093,7 @@
   > **Pogi:** “Then I don’t present the second as fact.”
   - **What stays:** “Your choice. It stays with this life.”
   - **Effects:** the life remembers `w:crisis_info` = verified
-  - **Mini-game:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top.
+  - **Mini-game:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead.
 
 - **Talk to Kobi before getting into the details** `2`
   > **Dad:** “I’m here.”
@@ -95,12 +1148,12 @@
 
 1. **Take the shutters** `shutters`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: Glass to the left pallet, cans to the right, on his beat. Then drag the wages into three piles. Scene: A stockroom, crates coming off a van, then an envelope of first wages on the table..
+      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand. Scene: A stockroom, crates coming off a van, then a foreman counting notes into an open hand..
    - **What this way changes:** the life remembers `script:FOUND:morning` = shutters
 
 2. **Carry the chairs in** `chairs`
    1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
-      - **Mini-game opens here:** “Arms full” (`shirt-rescue`) — Get the stain out. How: Rub the stain gently. Then swipe across to fold. Scene: An old shirt with a stain.
+      - **Mini-game opens here:** “Arms full” (`shirt-rescue`) — Carry the crates without dropping one. How: Hold to walk. Slide to the side it leans. Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop. Scene: A stack of crates in your arms, all the way to the stall.
    2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
    - **Challenge:** CARRY: no running with it; 2 knocks in the street is a slip.
    - **What this way changes:** the life remembers `script:FOUND:morning` = chairs · reputation +1
@@ -108,7 +1161,7 @@
 3. **Bring the helper you trained** `trained-hand` — open when: the life remembers `bio:hall`
    1. Talk to Batya (Home): Batya: “You taught me the chairs. I can open.”
    2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    - **What this way changes:** the life remembers `script:FOUND:morning` = trained · Batya +1 (bond)
 
 **The turn (told as it happens, after his first step)**
@@ -177,14 +1230,14 @@
 1. **Sit at the table and ask** `the-table`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
    2. Talk to Ofir (The corner): Ofir: “Write down who can do Tuesday. Then who can do the rest.”
-      - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits.
+      - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too.
    - **What this way changes:** the life remembers `script:FOUND:asked` = table
 
 2. **Ask each one on their own** `one-by-one`
    1. Talk to Rafi (Kiosk corner): Rafi: “The book stays open. Anyone can read it. That’s the rule.”
-      - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits.
+      - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too.
    2. Talk to Ofir (The corner): Ofir: “Write down who can do Tuesday. Then who can do the rest.”
-      - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits.
+      - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too.
    - **What this way changes:** the life remembers `script:FOUND:asked` = each · Rafi +1 (bond)
 
 **The turn (told as it happens, after his first step)**
@@ -245,19 +1298,19 @@
 1. **Check the kit is the real set** `the-kit`
    1. Fetch bag at Kiosk corner — objective: “Carry the bags”
    2. Talk to Ofir (The corner): Ofir: “Sixteen. Check them. A copy gets one thing wrong.”
-      - **Mini-game on this line:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one.
+      - **Mini-game on this line:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle.
    - **What this way changes:** the life remembers `script:FOUND:whistle` = kit
 
 2. **Put the team sheet on the door** `the-team-sheet`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top. Scene: A desk with two trays and a stack of cards.
+      - **Mini-game opens here:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead. Scene: A desk with two trays and a stack of cards.
    2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
    - **What this way changes:** the life remembers `script:FOUND:whistle` = sheet
 
 3. **Turn the key yourself** `turn-the-key` — open when: the life remembers `script:FOUND:steward`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
    2. Talk to Ofir (The corner): Ofir: “Your key. You kept it. Open up.”
-      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out.
+      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space.
    - **What this way changes:** the life remembers `script:FOUND:whistle` = key · promise “open tuesday”: kept (when promise “open tuesday”: made)
 
 **The turn (told as it happens, after his first step)**
@@ -329,7 +1382,7 @@
   > **Pogi:** “That I can help with.”
   - **What stays:** “Your choice. It stays with this life.”
   - **Effects:** the life remembers `w:shared_fund` = protected
-  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
+  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
 
 - **Move a sum from the tin without asking** `3`
   > **Amit:** “You can’t call it a donation if it’s my money too.”
@@ -358,7 +1411,7 @@
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Do three deliveries and make sure they arrived → Metuki: “I got the confirmations.” · Offer only one delivery I can keep → Metuki: “One real one beats three “roughly”.” · Say I can’t, and leave it to whoever’s free → Metuki: “Fine. Just mark it so I don’t count you.”
-- **Handoff back to gameplay:** the mini-game “The route”. Then control returns in the street at Travel hub.
+- **Handoff back to gameplay:** the mini-game “Run for the bus”. Then control returns in the street at Travel hub.
 - **Contract (§4):** hook “There are names here, not just sums.” · need: Metuki wants: For the list to serve the people in it. · collision “Three people, yes.” · approaches: 3 answers · play: the conversation · complication: Do three deliveries and make sure they arrived / Offer only one delivery I can keep / Say I can’t, and leave it to whoever’s free · payoff “I got the confirmations.” · aftermath: They will remember it. · Your choice. It stays with this life.
 
 **The scene, word for word**
@@ -379,7 +1432,7 @@
   > **Metuki:** “If you do the fourth tomorrow.”
   - **What stays:** “They will remember it.”
   - **Effects:** reputation +1 · fondness +1 · trust +1
-  - **Mini-game:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it.
+  - **Mini-game:** “Run for the bus” (`four-journeys`) — Run. Catch the bus before it goes. How: Hold to sprint. Let go to breathe. Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on.
 
 - **Offer only one delivery I can keep** `2`
   > **Metuki:** “One real one beats three “roughly”.”
@@ -440,7 +1493,7 @@
   > **Freddy:** “Yes. One doesn’t cancel the other.”
   - **What stays:** “Something for the Box.”
   - **Effects:** keeps “Table personal copy” in the Box · the life remembers `w:nine_points` = remembered
-  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Drag the frame to hold everyone. Press between blinks.
+  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Slide up to widen the frame. Tap the shutter once. Move sideways to centre everyone. Drag up to zoom out. Wait for open eyes before taking the only photograph.
 
 - **Take a friend out of the noise** `3`
   > **Ofir:** “I don’t want to hear one more rumour.”
@@ -488,7 +1541,7 @@
   > **Pogi:** “I’m not asking you to forget.”
   - **What stays:** “They will remember it · Put right.”
   - **Effects:** the life remembers `w:shared-tin` = 5000 · the life remembers `open:shared_money_misused` = false · fondness +1 · trust +1
-  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
+  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
 
 - **Agree to pay it back through two defined jobs** `2`
   > **Amit:** “I agree to that plan. Not to an open cheque.”
@@ -603,19 +1656,19 @@
 
 1. **Message him, if you can** `call`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
    - **What this way changes:** the life remembers `script:F23:absent` = reached
 
 2. **Be with those who came** `here`
    1. Talk to Ofir (The corner): Ofir: “We’re here. That counts.”
    2. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf. Scene: A crowd seen from inside it.
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
    - **What this way changes:** the life remembers `script:F23:absent` = company · Ofir +2 (bond)
 
 3. **Go on alone** `alone`
    1. Go to The corner (on Geula) — objective: “To the corner”
    2. Talk to Rafi (Kiosk corner): Rafi: “On your own? Look along the crowd. Someone came.”
-      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf.
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue.
    - **What this way changes:** the life remembers `script:F23:absent` = alone
 
 **The turn (told as it happens, after his first step)**
@@ -656,17 +1709,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); grief, kept quiet and never forced; the build toward kick-off. A chapter of the spine.
 - **Who wants what:** Dad gives it: “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…”
 - **What changes:** the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
-- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: reach Home → reach The ground.
+- **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: reach Home → reach The ground.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2018. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2018.
 - **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The seat beside you. His scarf in your hand. At home, he has the radi…”). During “One thing to give” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The seat beside you. His scarf in your hand. At home, he has the radi…”). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** The number off the seat beside you · scarf
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Lay the scarf on it → no line: the aftermath card says it · Give the seat to somebody → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…” · need: Dad asks it · collision “The seat beside you. His scarf in your hand. At home, he has the radio on.” · approaches: 2 steps in the first way · play: One thing to give: Choose one thing to give · complication: Lay the scarf on it / Give the seat to somebody · payoff the aftermath card · aftermath: the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
+- **Contract (§4):** hook “The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to lea…” · need: Dad asks it · collision “The seat beside you. His scarf in your hand. At home, he has the radio on.” · approaches: 2 steps in the first way · play: From your hand to theirs: Into the open hand · complication: Lay the scarf on it / Give the seat to somebody · payoff the aftermath card · aftermath: the life remembers `story:dad-steps` · keeps “The number off the seat beside you” in the Box
 
 **The offer**
 
@@ -679,19 +1732,19 @@
 
 1. **Leave his seat empty** `leave-it-empty`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** the life remembers `story:seat-beside` = empty
 
 2. **The little one sits there now** `the-little-one`
    1. Talk to Batya (Home): Batya: “Let the little one sit there. Seats like that should be warm.”
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press as the note hits the line. Hold to its end. Each note has a different length. Start as it meets the line, keep pressing and lift your finger at its tail. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    - **What this way changes:** the life remembers `story:seat-beside` = child · The little one +2 (bond)
 
 3. **Take his scarf off the hook** `his-scarf`
    1. Fetch scarf at Home — objective: “Fetch your scarf”
-      - **Mini-game opens here:** “The knot” (`lost-scarf`) — Round once, then pull down. How: Draw a loop round the knot, then pull down. Scene: A scarf in a hallway mirror.
+      - **Mini-game opens here:** “The knot” (`lost-scarf`) — Round once, then pull down. How: Circle the knot, then pull down. Trace a full circle around the middle without lifting your finger. Pull down to tighten, then help the kid with the next knot. Scene: A scarf in a hallway mirror.
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** the life remembers `story:seat-beside` = scarf · Dad +1 (bond)
 
@@ -753,18 +1806,18 @@
 1. **Look for a spot beside him** `step`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    2. Talk to Batya (Home): Batya: “Slide along. Not the front. Beside me.”
-      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Drag people between the steps until every small one can see.
+      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Tap two fans to swap them. Put kids in front. Arrange each column from shortest in front to tallest behind. Watch for late arrivals who block someone’s view.
    - **What this way changes:** the life remembers `script:F23:step` = looked
 
 2. **Go down to the front alone** `front`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
    2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** the life remembers `script:F23:step` = front
 
 3. **Take the old tub to her door** `tub`
    1. Fetch sandwich at Home — objective: “Pick up something to eat”
-      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
    - **What this way changes:** the life remembers `script:F24:door` = tub
 
 **The turn (told as it happens, after his first step)**
@@ -1033,7 +2086,7 @@
   > *A hundred names, no gatecrashers, the stand sings the chorus.*
   - **What stays:** “You ran the door. The stand sang the chorus.” · later he is greeted: “He puts you on every door now.”
   - **Effects:** fondness +2 · trust +2
-  - **Mini-game:** “Who was there” (`who-was-there`) — Everyone back where they stood. How: Look at the people while they stand there. Then drag every photo back to its place from memory.
+  - **Mini-game:** “Who was there” (`who-was-there`) — Everyone back where they stood. How: Remember the faces. Tap a photo, then its place. Look carefully before they walk off. Put the photos below back where each one stood.
 
 - **Leave the door to someone and dance** `dance`
   > *You dance badly for ninety minutes. They play the slow one for you.*
@@ -1044,7 +2097,7 @@
   > *A shaky recording, sent to six people who were left behind.*
   - **What stays:** “Six people heard it who couldn’t come.” · later he is greeted: “He thanks you for the recording.”
   - **Effects:** fondness +1 · trust +2
-  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Drag the frame to hold everyone. Press between blinks.
+  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Slide up to widen the frame. Tap the shutter once. Move sideways to centre everyone. Drag up to zoom out. Wait for open eyes before taking the only photograph.
 
 **Check-ins that answer this conversation (between scenes, one a day, read once)**
 
@@ -1103,7 +2156,7 @@
   > **Pogi:** “Tomorrow’s good.”
   - **What stays:** “Your choice. It stays with this life.”
   - **Effects:** the life remembers `w:return_invite` = call_only
-  - **Mini-game:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop.
+  - **Mini-game:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number.
 
 ### Age 40–42 (2018) · We went up, not back `w-r01`
 
@@ -1197,18 +2250,18 @@
 
 1. **His shirts first** `his-shirts`
    1. Fetch cloth at Home — objective: “Fetch the cloth”
-      - **Mini-game opens here:** “The rail” (`shirt-memory`) — Remember the rail. How: Look at the rail first, then turn two shirts at a time. A twin pair stays up; two that differ fold back. Scene: Dad’s cupboard, his shirts on the rail, each one twice..
+      - **Mini-game opens here:** “The rail” (`shirt-memory`) — Remember the rail. How: Look at the rail, then turn two at a time. Every shirt has one twin: same cut, same colour. A pair stays up, a wrong pair folds back. Tap to turn a shirt. Scene: Dad’s cupboard, his shirts on the rail, each one twice..
    - **What this way changes:** Dad +1 (bond)
 
 2. **The stubs in the drawer** `his-stubs`
    1. Fetch 2 × ticket at Home — objective: “Take the tickets”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
    - **What this way changes:** Dad +1 (bond)
 
 3. **The thing from his night** `his-night`
    1. Talk to Dad (Home): Dad: “Top shelf, at the back. You’ll know what it is.”
    2. Fetch scarf at Home — objective: “Fetch your scarf”
-      - **Mini-game opens here:** “The knot” (`lost-scarf`) — Round once, then pull down. How: Draw a loop round the knot, then pull down. Scene: A scarf in a hallway mirror.
+      - **Mini-game opens here:** “The knot” (`lost-scarf`) — Round once, then pull down. How: Circle the knot, then pull down. Trace a full circle around the middle without lifting your finger. Pull down to tighten, then help the kid with the next knot. Scene: A scarf in a hallway mirror.
    - **What this way changes:** Dad +1 (bond)
 
 **The turn (told as it happens, after his first step)**
@@ -1237,17 +2290,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A step on a road of his own.
 - **Who wants what:** Ofir gives it: ““You coming Saturday?” “Not this one.””
 - **What changes:** nothing material: what he chose is remembered
-- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: talk to Ofir.
+- **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: talk to Ofir.
 - **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2019. Slate: on Geula · midday · 14:00 · 2019.
 - **Blocking:** Ofir at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He waits for the reason.”). During “One thing to give” the camera does not move: precision input.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He waits for the reason.”). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Slow down → no line: the aftermath card says it · Take a stretch without matches → no line: the aftermath card says it · Don’t decide forever → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
-- **Contract (§4):** hook ““You coming Saturday?” “Not this one.”” · need: Ofir asks it · collision “He waits for the reason.” · approaches: 1 step in the first way · play: One thing to give: Choose one thing to give · complication: Slow down / Take a stretch without matches / Don’t decide forever · payoff the aftermath card · aftermath: remembered by the life
+- **Contract (§4):** hook ““You coming Saturday?” “Not this one.”” · need: Ofir asks it · collision “He waits for the reason.” · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: Slow down / Take a stretch without matches / Don’t decide forever · payoff the aftermath card · aftermath: remembered by the life
 
 **The offer**
 
@@ -1260,12 +2313,12 @@
 
 1. **Tell him at the stop** `the-stop`
    1. Talk to Ofir (The corner): Ofir: “Fine. Your seat stays.”
-      - **Mini-game on this line:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs.
+      - **Mini-game on this line:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs.
    - **What this way changes:** nothing material
 
 2. **Walk it off first** `a-short-walk`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
-      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -1380,18 +2433,18 @@
 1. **Start a project of your own** `project`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot. Scene: Old prints and a glass loupe on a table.
    - **What this way changes:** the life remembers `script:F24:day` = project · the life remembers `script:F24:made` = begun · leans toward the maker life — opens: “The banner room” (bio-maker), “One letter out” (display-one-letter), “One wall” (home-red-wall), “The back row sings late” (crowd-sings-late), “Who holds the edge” (r-ter-s1) and 1 more
 
 2. **Start a regular get-together** `meet`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
    2. Talk to Batya (Home): Batya: “Same time every week? I’ll bring the chairs.”
    - **What this way changes:** the life remembers `script:F24:day` = meeting · Batya +1 (bond)
 
 3. **Rest, and do one small thing** `rest`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
    - **What this way changes:** the life remembers `script:F24:day` = rest
 
 **The turn (told as it happens, after his first step)**
@@ -1455,26 +2508,26 @@
 
 1. **Hold a bucket at the gate** `the-bucket`
    1. Fetch 2 × tin at Kiosk corner — objective: “Pick up the collection tin”
-      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down. Scene: Coins on a window sill under a price card.
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** reputation +2
 
 2. **Speak at the meeting** `the-meeting`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “Make it fit” (`fanzine-deadline`) — Fit the column, keep the source. How: Swipe lines out until it fits. Keep the source line. Late lines keep coming. Scene: A column of lines, a box to fit, one marked source line.
+      - **Mini-game opens here:** “Make it fit” (`fanzine-deadline`) — Fit the column, keep the source. How: Swipe out spare lines. Keep the source. Swipe across a line to remove it, or tap once to select and again to cut. Keep the source intact as new lines arrive. Scene: A column of lines, a box to fit, one marked source line.
    2. Talk to Batya (Home): Batya: “Short, kind, true. Same as always.”
    - **What this way changes:** Batya +1 (bond)
 
 3. **Paint a banner that says we are still here** `the-banner`
    1. Fetch paint at Home — objective: “Get the paint”
    2. Fetch cloth at Home — objective: “Fetch the cloth”
-      - **Mini-game opens here:** “The hand press” (`press-night`) — (no goal line written). How: Lay it straight. Turn the wheel. Listen.
+      - **Mini-game opens here:** “The hand press” (`press-night`) — Fill a bag with paper snow. How: Draw circles. It hums when it is right. Push the sheet in straight, then circles: the wheel turns. A steady hand and she hums; too fast and she eats paper. A jam comes out slowly. At the end, cut downward.
    3. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** Ofir +1 (bond)
 
 4. **Keep the books, every coin written down** `the-books` — open when: the life remembers `story:route:member`
    1. Talk to Rafi (Kiosk corner): Rafi: “Every coin in, every coin out. Write it where anyone can read it.”
-      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Drag each slip to the tray that holds what it asks for, before the shift changes. Scene: A counter with three trays and order slips on a rail.
+      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Tap the tray with what they ordered. The slip shows the order. Tap its tray or drag the slip there. Clear new orders as they arrive. Scene: A counter with three trays and order slips on a rail.
    - **What this way changes:** reputation +2 · the life remembers `story:kept-the-books`
 
 **The turn (told as it happens, after his first step)**
@@ -1508,17 +2561,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
 - **Who wants what:** Batya gives it: “Three cards. Money for two.”
 - **What changes:** the road “Club owner, in pencil” is open — opens: “The number not on a shirt” (r-owner-s1)
-- **Playable action:** He plays “Sort it out”: Sort every card by the rule. Before it: talk to Batya.
+- **Playable action:** He plays “Written or spoken”: Sort every card by the rule. Before it: talk to Batya.
 - **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2020. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2020.
 - **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Travel, kit, cover. Only two.”). During “Sort it out” the camera does not move: precision input.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Travel, kit, cover. Only two.”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (4 answers); then the one last step.
 - **Outcome reaction:** Fund travel and cover → no line: the aftermath card says it · Fund kit and travel → no line: the aftermath card says it · Fund cover and kit → no line: the aftermath card says it · Decline the role → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
-- **Contract (§4):** hook “Three cards. Money for two.” · need: Batya asks it · collision “Travel, kit, cover. Only two.” · approaches: 1 step in the first way · play: Sort it out: Sort every card by the rule · complication: Fund travel and cover / Fund kit and travel / Fund cover and kit / Decline the role · payoff the aftermath card · aftermath: the road “Club owner, in pencil” is open — opens: “The number not on a shirt” (r-owner-s1)
+- **Contract (§4):** hook “Three cards. Money for two.” · need: Batya asks it · collision “Travel, kit, cover. Only two.” · approaches: 1 step in the first way · play: Written or spoken: Sort every card by the rule · complication: Fund travel and cover / Fund kit and travel / Fund cover and kit / Decline the role · payoff the aftermath card · aftermath: the road “Club owner, in pencil” is open — opens: “The number not on a shirt” (r-owner-s1)
 
 **The offer**
 
@@ -1531,13 +2584,13 @@
 
 1. **Lay the three cards out** `three-cards`
    1. Talk to Batya (Home): Batya: “Two of three. No reserve to hide behind.”
-      - **Mini-game on this line:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top.
+      - **Mini-game on this line:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead.
    - **What this way changes:** nothing material
 
 2. **Ask the one left out** `ask-the-lead`
    1. Talk to Ofir (The corner): Ofir: “Ask me. I’m right here.”
    2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -1591,12 +2644,12 @@
 
 1. **Help with the crates** `the-crates`
    1. Talk to Batya (Home): Batya: “Tell me. I’m curious.”
-      - **Mini-game on this line:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: Glass to the left pallet, cans to the right, on his beat. Then drag the wages into three piles.
+      - **Mini-game on this line:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand.
    - **What this way changes:** nothing material
 
 2. **Open an old box** `the-old-box`
    1. Fetch tin at Home — objective: “Pick up the collection tin”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -1654,7 +2707,7 @@
   > **Noam:** “Exactly.”
   - **What stays:** “Every song with where it came from.” · later he is greeted: “He shows you a new source he found.”
   - **Effects:** fondness +2 · trust +2
-  - **Mini-game:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches.
+  - **Mini-game:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot.
 
 - **Sing him the version you know** `sing`
   > *One word different. He gasps.*
@@ -1712,7 +2765,7 @@
   > **Maya:** “I’ll send only what we agreed.”
   - **What stays:** “One thing you could keep.” · later he is greeted: “She sends you one task, no more.”
   - **Effects:** fondness +1 · trust +2
-  - **Mini-game:** “The lost child” (`lost-child`) — Where do both sightings agree?. How: Read both sightings (tap them below). The place they share is where he is. Tap it once.
+  - **Mini-game:** “The lost child” (`lost-child`) — Where do both sightings agree?. How: Find the place named in both sightings. Compare the two witness cards below. Only one location is on both. Tap that place once to go there.
 
 - **“Not now.”** `not-now`
   > **Maya:** “That’s fine. There’s nothing to explain.”
@@ -1758,7 +2811,7 @@
   > **Michal:** “Now I know what I agreed to. And what not.”
   - **What stays:** “Written: who decides what.” · later he is greeted: “She hands you the agreed page.”
   - **Effects:** fondness +2 · trust +3
-  - **Mini-game:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace your name along the line. Or swipe down and put the pen down.
+  - **Mini-game:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace along the line or swipe down to decline. Move steadily across the signature line. Keep the pen close to the guide. A downward swipe puts it away.
 
 - **Start with one small project together** `trial`
   > **Michal:** “We’ll see how you work. Without me trusting you in advance.”
@@ -1819,7 +2872,7 @@
   > **Adam:** “Then what am I for?”
   - **What stays:** “You did his part. He asked what he’s for.” · later he is greeted: “He waits to be asked now.”
   - **Effects:** fondness -1 · trust -1
-  - **Mini-game:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: Glass to the left pallet, cans to the right, on his beat. Then drag the wages into three piles.
+  - **Mini-game:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand.
 
 ### Age 42–44 (2020) · A house with no noise outside `w-r03`
 
@@ -1862,7 +2915,7 @@
   > **Dad:** “I know. I wanted to see that you kept it.”
   - **What stays:** “They will remember it.”
   - **Effects:** the life remembers `w:home2020` = family · fondness +1
-  - **Mini-game:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop.
+  - **Mini-game:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number.
 
 - **Sort a collection and send a photo to a friend, with consent** `2`
   > **Noam:** “Write where each thing came from too.”
@@ -2046,12 +3099,12 @@
 
 1. **Sit at his table** `his-table`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Rebuild the goal with cups. Put back what he shoves. Then clink, or swipe down and go. Scene: A café table with cups, a salt shaker and a line drawn in spilt sugar. A rival fan leans in..
+      - **Mini-game opens here:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Remember the cups. Put each one back. Use two taps or drag a cup to its original position. Watch for a nudge. Tap when the glasses line up or swipe down to walk away. Scene: A café table with cups, a salt shaker and a line drawn in spilt sugar. A rival fan leans in..
    - **What this way changes:** nothing material
 
 2. **Bring something to share** `bring-something`
    1. Fetch sandwich at Kiosk corner — objective: “Pick up something to eat”
-      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out. Scene: A hall table and a coat by the door.
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    - **What this way changes:** nothing material
 
@@ -2145,7 +3198,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A shared chapter of every life.
 - **Who wants what:** Ofir gives it: “Out early? Me too. The match is hours away and the pitch is empty. Coming?”
 - **What changes:** the life remembers `script:F25:done`
-- **Playable action:** He plays “Nearest the wall”: Stop nearer the wall than his. Before it: reach The pitch → talk to Ofir.
+- **Playable action:** He plays “Nearest the wall”: Closest to the wall wins. Before it: reach The pitch → talk to Ofir.
 - **Establishing shot:** Wide on The pitch (on HaRav Kook), afternoon, 15:40, 2022. Slate: on HaRav Kook · afternoon · 15:40 · 2022.
 - **Blocking:** Ofir at The pitch; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The pitch (on HaRav Kook) at 15:40. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An argument about nothing: who scored that one, years ago.”). During “Nearest the wall” the camera does not move: precision input.
@@ -2155,7 +3208,7 @@
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Insist you were right → no line: the aftermath card says it · Agree, to keep sitting here → no line: the aftermath card says it · Check something you both have → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The pitch; the next person with something for him is marked.
-- **Contract (§4):** hook “Out early? Me too. The match is hours away and the pitch is empty. Coming?” · need: Ofir asks it · collision “An argument about nothing: who scored that one, years ago.” · approaches: 2 steps in the first way · play: Nearest the wall: Stop nearer the wall than his · complication: Insist you were right / Agree, to keep sitting here / Check something you both have · payoff the aftermath card · aftermath: the life remembers `script:F25:done`
+- **Contract (§4):** hook “Out early? Me too. The match is hours away and the pitch is empty. Coming?” · need: Ofir asks it · collision “An argument about nothing: who scored that one, years ago.” · approaches: 2 steps in the first way · play: Nearest the wall: Closest to the wall wins · complication: Insist you were right / Agree, to keep sitting here / Check something you both have · payoff the aftermath card · aftermath: the life remembers `script:F25:done`
 
 **The offer**
 
@@ -2168,20 +3221,20 @@
 
 1. **Join, no purpose** `join`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
-      - **Mini-game opens here:** “Nearest the wall” (`tile-flick`) — Stop nearer the wall than his. How: Aim at the target, then release. Flick up from the card: faster flick, further slide. Scene: Paving stones running up to a wall.
+      - **Mini-game opens here:** “Nearest the wall” (`tile-flick`) — Closest to the wall wins. How: Pull the cap back, then let go. The longer you pull, the further it slides. Nearest the wall takes the round, and every one of yours that beats his best counts. You can knock his away. Scene: Paving up to a wall, three bottle caps each.
    2. Talk to Ofir (The corner): Ofir: “Sit. Say nothing. Perfect.”
    - **What this way changes:** the life remembers `script:F25:hour` = joined · Ofir +2 (bond)
 
 2. **Suggest a quick game at the wall** `game`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    2. Talk to Ofir (The corner): Ofir: “Three squares on the wall. Loser buys.”
-      - **Mini-game on this line:** “The wall” (`penalty-wall`) — Hit the chalk squares. How: Press and drag to aim. The power swings: let go in the band.
+      - **Mini-game on this line:** “The wall” (`penalty-wall`) — One touch each, off the wall. How: Flick when the ball is at your foot. One touch each. The ball leaves the way your finger went: wide makes him run, the chalk square is a point by itself. First to five.
    - **What this way changes:** the life remembers `script:F25:hour` = game · Ofir +1 (bond)
 
 3. **Suggest somewhere else** `elsewhere`
    1. Talk to Ofir (The corner): Ofir: “Sit. Say nothing. Perfect.”
    2. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
-      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down. Scene: Coins on a window sill under a price card.
    - **What this way changes:** the life remembers `script:F25:hour` = elsewhere
 
 **The turn (told as it happens, after his first step)**
@@ -2242,19 +3295,19 @@
 
 1. **From the old step** `the-old-step`
    1. Talk to Rafi (Kiosk corner): Rafi: “Your old step is still there. Nobody stands on it. Go on.”
-      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
+      - **Mini-game opens here:** “The encore” (`encore-beat`) — Press on the line. How: Press as the note hits the line. Hold to its end. Each note has a different length. Start as it meets the line, keep pressing and lift your finger at its tail. Scene: A small stage, a band on its last song, the count in the drummer’s hand..
    2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** reputation +1
 
 2. **Down by the fence** `the-fence`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
-      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf. Scene: A crowd seen from inside it.
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
    - **What this way changes:** The little one +1 (bond)
 
 3. **Ring them when you lose them** `ring-them`
    1. Fetch phonecard at Kiosk corner — objective: “Get a phonecard”
-      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
    2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
    - **What this way changes:** The little one +1 (bond)
 
@@ -2316,24 +3369,24 @@
 
 1. **Check the coupons at the kiosk** `coupon`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Drag each one onto the pile it belongs to. Scene: Things on a table above two or three piles.
+      - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Tap an item, then tap its matching pile. Check the details on the objects. Pick an item and tap a destination. You can also drag it there. Scene: Things on a table above two or three piles.
    2. Talk to Rafi (Kiosk corner): Rafi: “Check these coupons against the paper for me. I pay by the pile. Don’t tell your father my eyes are going.”
    - **What this way changes:** Rafi +1 (bond)
 
 2. **A shift behind the counter** `shift`
    1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
-      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Drag each slip to the tray that holds what it asks for, before the shift changes. Scene: A counter with three trays and order slips on a rail.
+      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Tap the tray with what they ordered. The slip shows the order. Tap its tray or drag the slip there. Clear new orders as they arrive. Scene: A counter with three trays and order slips on a rail.
    2. Talk to Rafi (Kiosk corner): Rafi: “The only shift I’ve got is the big night’s. Take it or leave it.”
    - **What this way changes:** +2 coins
 
 3. **Borrow it** `loan`
    1. Talk to Ofir (The corner): Ofir: “Pay me back when you can. I know where you live.”
-      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money. Scene: Coins on a window sill under a price card.
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down. Scene: Coins on a window sill under a price card.
    - **What this way changes:** the life remembers `story:owe:crew` · Ofir +1 (bond)
 
 4. **Buy it at the window** `buy` — open when: holds at least 3 coins
    1. Talk to Rafi (Kiosk corner): Rafi: “One for the big one. Keep it somewhere dry.”
-      - **Mini-game opens here:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top. Scene: A desk with two trays and a stack of cards.
+      - **Mini-game opens here:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead. Scene: A desk with two trays and a stack of cards.
    - **What this way changes:** -3 coins
 
 **The one last step every way ends on:** Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
@@ -2355,17 +3408,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
 - **Who wants what:** Batya gives it: “Your dad will have it on from his chair. Who’s standing beside you?”
 - **What changes:** nothing material: what he chose is remembered
-- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: talk to Batya.
+- **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: talk to Batya.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2022. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2022.
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “One thing to give” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “Your dad will have it on from his chair. Who’s standing beside you?” · need: Batya asks it · collision none written · approaches: 1 step in the first way · play: One thing to give: Choose one thing to give · complication: none · payoff the aftermath card · aftermath: remembered by the life
+- **Contract (§4):** hook “Your dad will have it on from his chair. Who’s standing beside you?” · need: Batya asks it · collision none written · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: none · payoff the aftermath card · aftermath: remembered by the life
 
 **The offer**
 
@@ -2378,12 +3431,12 @@
 
 1. **Ask next door** `neighbour`
    1. Talk to Batya (Home): Batya: “Me? At my age? Go on, then.”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    - **What this way changes:** Batya +1 (bond)
 
 2. **Find your mate** `mate`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Drag a line through the crowd to the bus door. Missed it? Swipe up onto the other bus, or wait for a cab. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
+      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Steer through gaps toward the bus door. Drag toward an opening. Keep moving to the door. If the bus goes, swipe up for the other bus or wait for a taxi. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
    2. Talk to Ofir (The corner): Ofir: “Thought you’d never ask.”
    - **What this way changes:** Ofir +1 (bond)
 
@@ -2406,7 +3459,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
 - **Who wants what:** Batya gives it: “If it happens, something has to go up over this whole street. What have you got?”
 - **What changes:** nothing material: what he chose is remembered
-- **Playable action:** He plays “The banner”: Lift on “up”. Before it: fetch paint at Kiosk corner → fetch cloth at Home.
+- **Playable action:** He plays “The banner”: Raise it over the whole end. Before it: fetch paint at Kiosk corner → fetch cloth at Home.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2022. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2022.
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The banner” the camera does not move: precision input.
@@ -2416,7 +3469,7 @@
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “If it happens, something has to go up over this whole street. What have you got?” · need: Batya asks it · collision none written · approaches: 2 steps in the first way · play: The banner: Lift on “up” · complication: none · payoff the aftermath card · aftermath: remembered by the life
+- **Contract (§4):** hook “If it happens, something has to go up over this whole street. What have you got?” · need: Batya asks it · collision none written · approaches: 2 steps in the first way · play: The banner: Raise it over the whole end · complication: none · payoff the aftermath card · aftermath: remembered by the life
 
 **The offer**
 
@@ -2430,18 +3483,18 @@
 1. **Paint a flag** `flag`
    1. Fetch paint at Kiosk corner — objective: “Get the paint”
    2. Fetch cloth at Home — objective: “Fetch the cloth”
-      - **Mini-game opens here:** “The banner” (`banner-crew`) — Lift on “up”. How: Swipe up when the light peaks. Then drag against the wind. Scene: A banner on three poles in the wind.
+      - **Mini-game opens here:** “The banner” (`banner-crew`) — Raise it over the whole end. How: Pull down when the crew pulls. Three of you on the ropes. When they crouch and pull, swipe down with them and the banner climbs over the end. Pull off the beat and it goes crooked. Scene: A banner going up over the whole end.
    - **What this way changes:** reputation +1
 
 2. **Cut confetti** `confetti`
    1. Fetch 2 × paper at Kiosk corner — objective: “Take the papers”
    2. Fetch scissors at Home — objective: “Find the scissors”
-      - **Mini-game opens here:** “The mosaic” (`tifo-mosaic`) — Match the plan. How: Tap a card to flip it. The wind flips them back: beat it to the plan. Scene: A grid of cards and the plan beside it.
+      - **Mini-game opens here:** “The mosaic” (`tifo-mosaic`) — Match the plan. How: Tap the big tiles to copy the small pattern. Each tap flips one tile. Match all sixteen to the sample. Watch for gusts that change a tile you already fixed. Scene: A grid of cards and the plan beside it.
    - **What this way changes:** reputation +1
 
 3. **Get the radio working** `radio`
    1. Fetch 2 × battery at Kiosk corner — objective: “Pick up the batteries”
-      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Move through the dial until the signal comes through. Drag the dial along the bottom. Drag up above it to lift the aerial. Scene: A kitchen radio with an aerial and a dial.
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
    2. Talk to Batya (Home): Batya: “Batteries in, aerial up. There. It talks.”
    - **What this way changes:** Batya +1 (bond)
 
@@ -2464,17 +3517,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
 - **Who wants what:** Ofir gives it: “You still have my door key. I’ve been going in by the window.”
 - **What changes:** nothing material: what he chose is remembered
-- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: talk to Ofir.
+- **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: talk to Ofir.
 - **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2022. Slate: on Geula · midday · 14:00 · 2022.
 - **Blocking:** Ofir at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “One thing to give” the camera does not move: precision input.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
-- **Contract (§4):** hook “You still have my door key. I’ve been going in by the window.” · need: Ofir asks it · collision none written · approaches: 1 step in the first way · play: One thing to give: Choose one thing to give · complication: none · payoff the aftermath card · aftermath: remembered by the life
+- **Contract (§4):** hook “You still have my door key. I’ve been going in by the window.” · need: Ofir asks it · collision none written · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: none · payoff the aftermath card · aftermath: remembered by the life
 
 **The offer**
 
@@ -2487,12 +3540,12 @@
 
 1. **Tell the truth** `own-it`
    1. Talk to Ofir (The corner): Ofir: “You chose the match. You’d do it again. At least you said it to my face.”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    - **What this way changes:** Ofir +1 (bond)
 
 2. **Make it up to them** `make-it-up`
    1. Fetch sandwich at Kiosk corner — objective: “Pick up something to eat”
-      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out. Scene: A hall table and a coat by the door.
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
    - **What this way changes:** Ofir +2 (bond) · -1 coins
 
 **The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “Fine. You’re buying.”
@@ -2537,19 +3590,19 @@
 
 1. **Cover the shift** `cover`
    1. Talk to Rafi (Kiosk corner): Rafi: “Serve them. Don’t look at your phone.”
-      - **Mini-game on this line:** “The counter” (`late-shift`) — Match every order before handover. How: Drag each slip to the tray that holds what it asks for, before the shift changes.
+      - **Mini-game on this line:** “The counter” (`late-shift`) — Match every order before handover. How: Tap the tray with what they ordered. The slip shows the order. Tap its tray or drag the slip there. Clear new orders as they arrive.
    - **What this way changes:** the life remembers `script:F25:friday` = covered · promise “cup ticket”: made
 
 2. **Swap duties cleanly** `swap`
    1. Talk to Ofir (The corner): Ofir: “I’ll take tomorrow. Even.”
    2. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
-      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
    - **What this way changes:** the life remembers `script:F25:friday` = swapped · Ofir +1 (bond)
 
 3. **Go help with the gear instead** `gear`
    1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
    2. Talk to Ofir (The corner): Ofir: “On the four-count. Not like a counter-attack.”
-      - **Mini-game on this line:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends.
+      - **Mini-game on this line:** “The encore” (`encore-beat`) — Press on the line. How: Press as the note hits the line. Hold to its end. Each note has a different length. Start as it meets the line, keep pressing and lift your finger at its tail.
    - **What this way changes:** the life remembers `script:F26:evening` = gear · leans toward the music life — opens: “Soundcheck” (bio-music), “Two minutes to the encore” (home-encore), “The back row sings late” (crowd-sings-late), “Only a sketch” (r-create-s1)
 
 **The turn (told as it happens, after his first step)**
@@ -2607,12 +3660,12 @@
 
 1. **Stand by the empty spot** `the-spot`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag through the crowd to the terrace steps. Keep Dad beside you. Scene: A foreign stadium concourse, loud and packed. Dad walks a step behind..
+      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close to Dad. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together. Scene: A foreign stadium concourse, loud and packed. Dad walks a step behind..
    - **What this way changes:** nothing material
 
 2. **Walk past it** `walk-by`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** nothing material
 
@@ -2669,12 +3722,12 @@
 
 1. **Read the new board** `the-board`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
    - **What this way changes:** nothing material
 
 2. **Come in by the old gate** `the-gate`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Drag a line through the crowd to the bus door. Missed it? Swipe up onto the other bus, or wait for a cab. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
+      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Steer through gaps toward the bus door. Drag toward an opening. Keep moving to the door. If the bus goes, swipe up for the other bus or wait for a taxi. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** nothing material
 
@@ -2732,12 +3785,12 @@
 
 1. **Lay it out yourself** `curate`
    1. Talk to Rafi (Kiosk corner): Rafi: “Once it’s in the case, it stays. Think.”
-      - **Mini-game on this line:** “The exhibition” (`exhibition`) — Choose a thing. How: Drag each thing into a case. Once in, it stays.
+      - **Mini-game on this line:** “The exhibition” (`exhibition`) — Choose a thing. How: Tap an item, then an empty display case. Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final.
    - **What this way changes:** the life remembers `script:ARC-F:curator`
 
 2. **Ask the givers first** `givers`
    1. Talk to Batya (Home): Batya: “Ask them. They’ll tell you the whole story.”
-      - **Mini-game on this line:** “The exhibition” (`exhibition`) — Choose a thing. How: Drag each thing into a case. Once in, it stays.
+      - **Mini-game on this line:** “The exhibition” (`exhibition`) — Choose a thing. How: Tap an item, then an empty display case. Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final.
    - **What this way changes:** the life remembers `script:ARC-F:asked-givers` · Batya +1 (bond)
 
 **The turn (told as it happens, after his first step)**
@@ -2847,12 +3900,12 @@
 
 1. **Help clear the shelves** `help-clear`
    1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
-      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: Glass to the left pallet, cans to the right, on his beat. Then drag the wages into three piles. Scene: A stockroom, crates coming off a van, then an envelope of first wages on the table..
+      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand. Scene: A stockroom, crates coming off a van, then a foreman counting notes into an open hand..
    - **What this way changes:** Rafi +2 (bond)
 
 2. **Buy the last paper** `the-last-paper`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Drag each slip to the tray that holds what it asks for, before the shift changes. Scene: A counter with three trays and order slips on a rail.
+      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Tap the tray with what they ordered. The slip shows the order. Tap its tray or drag the slip there. Clear new orders as they arrive. Scene: A counter with three trays and order slips on a rail.
    - **What this way changes:** Rafi +1 (bond)
 
 **The one last step every way ends on:** Talk to Rafi (Kiosk corner): Rafi: “Back page first. I know. I always knew.”
@@ -2897,12 +3950,12 @@
 
 1. **Sketch what you saw** `sketch-it`
    1. Fetch paper at Kiosk corner — objective: “Take the papers”
-      - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Drag each one onto the pile it belongs to. Scene: Things on a table above two or three piles.
+      - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Tap an item, then tap its matching pile. Check the details on the objects. Pick an item and tap a destination. You can also drag it there. Scene: Things on a table above two or three piles.
    - **What this way changes:** nothing material
 
 2. **Fetch the record** `the-record`
    1. Talk to Batya (Home): Batya: “The record says otherwise. Look.”
-      - **Mini-game on this line:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top.
+      - **Mini-game on this line:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead.
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -2961,7 +4014,7 @@
   > *The bus joins on the second line. He records it all.*
   - **What stays:** “The old version, recorded on the bus.” · later he is greeted: “He plays you the recording, every time.”
   - **Effects:** fondness +3 · trust +2
-  - **Mini-game:** “Start the song” (`terrace-echo`) — Listen. How: Watch the banner pulse, then tap the same rhythm back in the gap.
+  - **Mini-game:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go.
 
 - **Bring your father to sing it** `dad`
   > *Dad sings it, slower, the old way. Noam cries.*
@@ -3010,7 +4063,7 @@
   > *He stands the whole ninety minutes. He says he’d forgotten the noise.*
   - **What stays:** “You took him back to a game after thirty years.” · later he is greeted: “She tells you he’s been to three since.”
   - **Effects:** fondness +3 · trust +2
-  - **Mini-game:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag through the crowd to the terrace steps. Keep Dad beside you.
+  - **Mini-game:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close to Dad. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together.
 
 - **Listen with him at his flat** `radio`
   > *His radio, your ears, his commentary on the commentary.*
@@ -3063,7 +4116,7 @@
   > **Michal:** “Fewer promises today, more room later.”
   - **What stays:** “A reserve kept. Fewer promises.” · later he is greeted: “She shows you the reserve, untouched.”
   - **Effects:** fondness +2 · trust +2
-  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
+  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
 
 - **Bring in a partner and write the real title** `partner`
   > **Michal:** “Partner. No inflating.”
@@ -3112,7 +4165,7 @@
   > **Adam:** “Not just how many got an answer. How many got it solved.”
   - **What stays:** “Solved, not answered. Your first goal.” · later he is greeted: “He sends you the “solved” number weekly.”
   - **Effects:** fondness +2 · trust +2
-  - **Mini-game:** “Sort it” (`kit-detective`) — Your coins from her change. How: Drag each one onto the pile it belongs to.
+  - **Mini-game:** “Sort it” (`kit-detective`) — Your coins from her change. How: Tap an item, then tap its matching pile. Check the details on the objects. Pick an item and tap a destination. You can also drag it there.
 
 - **Three goals, and you check each monthly** `three`
   > **Adam:** “You don’t hide behind the appointment. Good.”
@@ -3216,7 +4269,7 @@
   > **Pogi:** “Even you can’t correct that.”
   - **What stays:** “Something for the Box.”
   - **Effects:** keeps “Derby score memory” in the Box
-  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Drag the frame to hold everyone. Press between blinks.
+  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Slide up to widen the frame. Tap the shutter once. Move sideways to centre everyone. Drag up to zoom out. Wait for open eyes before taking the only photograph.
 
 - **Share the joy with someone who didn’t come** `2`
   > **Efi:** “Shall I put you on speaker?”
@@ -3354,7 +4407,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off; patience. A shared chapter of every life.
 - **Who wants what:** Ofir gives it: “The banner crew needs hands tonight. Just the one evening.”
 - **What changes:** keeps “The card for one evening” in the Box · the life remembers `script:F26:job` = handed-on (when the life remembers `script:F26:place` = helped) · the life remembers `script:F26:job` = taken-back (when the life remembers `script:F26:place` = reclaim) · Ofir +1 (bond)
-- **Playable action:** He plays “The banner”: Lift on “up”. Before it: talk to Ofir.
+- **Playable action:** He plays “The banner”: Raise it over the whole end. Before it: talk to Ofir.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2024. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2024.
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the gate, someone is already doing your old job. It is the boy who…”). During “The banner” the camera does not move: precision input.
@@ -3364,7 +4417,7 @@
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be in the crowd → no line: the aftermath card says it · Offer a small hand → no line: the aftermath card says it · Say you’d like to take it up again → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “The banner crew needs hands tonight. Just the one evening.” · need: Ofir asks it · collision “At the gate, someone is already doing your old job. It is the boy whose scarf you once ti…” · approaches: 1 step in the first way · play: The banner: Lift on “up” · complication: Be in the crowd / Offer a small hand / Say you’d like to take it up again · payoff the aftermath card · aftermath: keeps “The card for one evening” in the Box · the life remembers `script:F26:job` = handed-on (when the life remembers `script:F26:place` = helped) · the life remembers `script:F26:job` = taken-back (when the life remembers `script:F26:place` = reclaim) · Ofir +1 (bond)
+- **Contract (§4):** hook “The banner crew needs hands tonight. Just the one evening.” · need: Ofir asks it · collision “At the gate, someone is already doing your old job. It is the boy whose scarf you once ti…” · approaches: 1 step in the first way · play: The banner: Raise it over the whole end · complication: Be in the crowd / Offer a small hand / Say you’d like to take it up again · payoff the aftermath card · aftermath: keeps “The card for one evening” in the Box · the life remembers `script:F26:job` = handed-on (when the life remembers `script:F26:place` = helped) · the life remembers `script:F26:job` = taken-back (when the life remembers `script:F26:place` = reclaim) · Ofir +1 (bond)
 
 **The offer**
 
@@ -3377,17 +4430,17 @@
 
 1. **Say yes to the evening** `come`
    1. Talk to Ofir (The corner): Ofir: “On three, lift. Then keep it level.”
-      - **Mini-game on this line:** “The banner” (`banner-crew`) — Lift on “up”. How: Swipe up when the light peaks. Then drag against the wind.
+      - **Mini-game on this line:** “The banner” (`banner-crew`) — Raise it over the whole end. How: Pull down when the crew pulls. Three of you on the ropes. When they crouch and pull, swipe down with them and the banner climbs over the end. Pull off the beat and it goes crooked.
    - **What this way changes:** the life remembers `script:F26:answer` = come · Ofir +2 (bond) · promise “another saturday”: kept (when promise “another saturday”: made)
 
 2. **Come only for after** `after`
    1. Talk to Rafi (Kiosk corner): Rafi: “Late rush at the hatch. Count the float with me.”
-      - **Mini-game on this line:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
+      - **Mini-game on this line:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
    - **What this way changes:** the life remembers `script:F26:answer` = after · Ofir +1 (bond)
 
 3. **Say not this time** `not`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
    2. Talk to Batya (Home): Batya: “Not tonight? Fair. It’ll ask again.”
    - **What this way changes:** the life remembers `script:F26:answer` = declined
 
@@ -3447,18 +4500,18 @@
 
 1. **Show him the ground** `show-him`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf. Scene: A crowd seen from inside it.
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
    - **What this way changes:** Ofir +1 (bond)
 
 2. **Meet at the old wall first** `the-old-wall`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
    2. Talk to Rafi (Kiosk corner): Rafi: “Look who it is. Back page first, still?”
    - **What this way changes:** Rafi +1 (bond)
 
 3. **You are the one coming home: see her first** `coming-home` — open when: the life remembers `story:route:far`
    1. Talk to Batya (Home): Batya: “You came back. He kept you every back page. They’re in a pile.”
-      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Drag the loupe and rest it on what looks wrong. Then tap the kit that matches. Scene: Old prints and a glass loupe on a table.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot. Scene: Old prints and a glass loupe on a table.
    - **What this way changes:** Batya +2 (bond) · the life remembers `story:came-home`
 
 **The turn (told as it happens, after his first step)**
@@ -3692,7 +4745,7 @@
   > **Pogi:** “But here’s who’s here now.”
   - **What stays:** “They will remember it · Something for the Box.”
   - **Effects:** keeps “Eurocup photo” in the Box · fondness +1 · he lived the night: home
-  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Drag the frame to hold everyone. Press between blinks.
+  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Slide up to widen the frame. Tap the shutter once. Move sideways to centre everyone. Drag up to zoom out. Wait for open eyes before taking the only photograph.
 
 - **Go on the trip when there’s a budget and agreement** `2`
   > **Roma:** “Who’s responsible for getting back?”
@@ -3764,7 +4817,7 @@
   > **Dad:** “I want to.”
   - **What stays:** “Your choice. It stays with this life.”
   - **Effects:** the life remembers `w:finale_intent` · the life remembers `w:finale_needs_plan`
-  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
+  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
 
 ### Age 47–48 (2025) · You don’t promise before it’s settled `w-f00`
 
@@ -3806,7 +4859,7 @@
   > **Pogi:** “Settled now.”
   - **What stays:** “Your choice. It stays with this life.”
   - **Effects:** the life remembers `w:finale_funding` = shared_confirmed · the life remembers `w:travel_ready`
-  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
+  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
 
 - **Pay for the trip for both of us from money I can spare** `2`
   > **Dad:** “Thank you. Now no waving the receipt.”
@@ -4225,18 +5278,18 @@
 
 1. **Give it back to him, his way** `him`
    1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
-      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: Glass to the left pallet, cans to the right, on his beat. Then drag the wages into three piles. Scene: A stockroom, crates coming off a van, then an envelope of first wages on the table..
+      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand. Scene: A stockroom, crates coming off a van, then a foreman counting notes into an open hand..
    - **Challenge:** CARRY: no running with it; 2 knocks in the street is a slip.
    - **What this way changes:** the life remembers `script:F27:favour` = returned · Rafi +2 (bond)
 
 2. **Help someone else, and say where it began** `pass`
    1. Talk to Ofir (The corner): Ofir: “Tell him it started at the kiosk.”
-      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Drag each slip to the tray that holds what it asks for, before the shift changes. Scene: A counter with three trays and order slips on a rail.
+      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Tap the tray with what they ordered. The slip shows the order. Tap its tray or drag the slip there. Clear new orders as they arrive. Scene: A counter with three trays and order slips on a rail.
    - **What this way changes:** the life remembers `script:F27:favour` = passed · Rafi +1 (bond) · Ofir +1 (bond)
 
 3. **Say you can’t right now** `later`
    1. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
-      - **Mini-game opens here:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Rebuild the goal with cups. Put back what he shoves. Then clink, or swipe down and go. Scene: A café table with cups, a salt shaker and a line drawn in spilt sugar. A rival fan leans in..
+      - **Mini-game opens here:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Remember the cups. Put each one back. Use two taps or drag a cup to its original position. Watch for a nudge. Tap when the glasses line up or swipe down to walk away. Scene: A café table with cups, a salt shaker and a line drawn in spilt sugar. A rival fan leans in..
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    - **What this way changes:** the life remembers `script:F27:favour` = later · promise “the favour”: made
 
@@ -4280,17 +5333,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Batya gives it: “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.”
 - **What changes:** the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
-- **Playable action:** He plays “One thing to give”: Choose one thing to give. Before it: fetch scarf at Home.
+- **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: fetch scarf at Home.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2026. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2026.
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””). During “One thing to give” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** An empty space on the shelf · scarf
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Tell them, and give it → no line: the aftermath card says it · Say it can wait until they ask again → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.” · need: Batya asks it · collision “They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.”” · approaches: 1 step in the first way · play: One thing to give: Choose one thing to give · complication: Tell them, and give it / Say it can wait until they ask again · payoff the aftermath card · aftermath: the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
+- **Contract (§4):** hook “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.” · need: Batya asks it · collision “They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.”” · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: Tell them, and give it / Say it can wait until they ask again · payoff the aftermath card · aftermath: the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
 
 **The offer**
 
@@ -4303,7 +5356,7 @@
 
 1. **Start with the scarf** `the-scarf`
    1. Fetch scarf at Home — objective: “Fetch your scarf”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    - **What this way changes:** The little one +2 (bond)
 
 2. **Walk them past every place first** `walk-it-with-them`
@@ -4315,7 +5368,7 @@
 
 3. **Let them choose one thing** `let-them-choose`
    1. Talk to Batya (Home): Batya: “Let them pick. Your dad let you pick, once. You picked the noisy one.”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
    - **What this way changes:** Dad +2 (bond) · the life remembers `story:they-chose`
 
 **The turn (told as it happens, after his first step)**
@@ -4352,7 +5405,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
 - **Who wants what:** Dad gives it: “No steps tonight, a chair by the gate. And now no bus. Slow down. I’m not chasing the ba…”
 - **What changes:** keeps “The walk home at his pace” in the Box
-- **Playable action:** He plays “His hand”: (no goal line written). Before it: reach The ground → talk to Dad.
+- **Playable action:** He plays “His hand”: Get home on his hand. Before it: reach The ground → talk to Dad.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2026. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2026.
 - **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the crossing he stops for breath.”). During “His hand” the camera does not move: precision input.
@@ -4362,7 +5415,7 @@
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Sit on the bench a while → no line: the aftermath card says it · Ask him about the old days → no line: the aftermath card says it · Call for a ride → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “No steps tonight, a chair by the gate. And now no bus. Slow down. I’m not chasing the ba…” · need: Dad asks it · collision “At the crossing he stops for breath.” · approaches: 2 steps in the first way · play: His hand: (no goal line written) · complication: Sit on the bench a while / Ask him about the old days / Call for a ride · payoff the aftermath card · aftermath: keeps “The walk home at his pace” in the Box
+- **Contract (§4):** hook “No steps tonight, a chair by the gate. And now no bus. Slow down. I’m not chasing the ba…” · need: Dad asks it · collision “At the crossing he stops for breath.” · approaches: 2 steps in the first way · play: His hand: Get home on his hand · complication: Sit on the bench a while / Ask him about the old days / Call for a ride · payoff the aftermath card · aftermath: keeps “The walk home at his pace” in the Box
 
 **The offer**
 
@@ -4376,19 +5429,19 @@
 1. **Walk beside him** `walk`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    2. Talk to Dad (Home): Dad: “Not ahead. Not behind. Here.”
-      - **Mini-game opens here:** “His hand” (`dads-hand`, old) — (no goal line written). How: Keep a finger on the hands. Move them out of the way.
+      - **Mini-game opens here:** “His hand” (`dads-hand`, old) — Get home on his hand. How: Hold the two hands. Do not let go. Your finger holds the two hands. People come: take the hands to the other side, or up, over a small one. When it is quiet he talks. Lost him? Stay put, hand up.
    - **What this way changes:** the life remembers `script:F27:home` = walked
 
 2. **Wait at the stop with him** `wait`
    1. Go to The corner (on Geula) — objective: “To the corner”
    2. Talk to Dad (Home): Dad: “Not ahead. Not behind. Here.”
-      - **Mini-game opens here:** “His hand” (`dads-hand`, old) — (no goal line written). How: Keep a finger on the hands. Move them out of the way.
+      - **Mini-game opens here:** “His hand” (`dads-hand`, old) — Get home on his hand. How: Hold the two hands. Do not let go. Your finger holds the two hands. People come: take the hands to the other side, or up, over a small one. When it is quiet he talks. Lost him? Stay put, hand up.
    - **What this way changes:** the life remembers `script:F27:home` = waited
 
 3. **Ring the driver you once paid for** `the-cab` — open when: the life remembers `script:F11:fare-covered`
    1. Talk to Dad (Home): Dad: “Put your wallet away. I’ve waited years for this.”
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out. Scene: A hall table and a coat by the door.
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
    - **What this way changes:** the life remembers `script:F27:home` = cab · the life remembers `script:F27:fare-back`
 
 **The turn (told as it happens, after his first step)**
@@ -4544,7 +5597,7 @@
 - **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Give Dad the keepsake I chose from the box → Dad: “You remember this?” · Photograph whoever came with me → Dad: “Wait, I wasn’t looking yet.” · Put the phone down and be with him → Dad: “Are you all right?”
-- **Handoff back to gameplay:** the mini-game “One thing to give”. Then control returns in the street at Home.
+- **Handoff back to gameplay:** the mini-game “From your hand to theirs”. Then control returns in the street at Home.
 - **Contract (§4):** hook “So where are we going?” · need: Dad asks it · collision “Don’t start being Amit.” · approaches: 3 answers · play: the conversation · complication: Give Dad the keepsake I chose from the box / Photograph whoever came with me / Put the phone down and be with him · payoff “You remember this?” · aftermath: They will remember it · Something for the Box. · Something for the Box.
 
 **The scene, word for word**
@@ -4565,7 +5618,7 @@
   > **Dad:** “Then keep it. You’ve still got someone to tell.”
   - **What stays:** “They will remember it · Something for the Box.”
   - **Effects:** the life remembers `w:finale_gesture` = old_object · keeps “Finale memory” in the Box · fondness +1
-  - **Mini-game:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs.
+  - **Mini-game:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs.
 
 - **Photograph whoever came with me** `2`
   > **Dad:** “Wait, I wasn’t looking yet.”
@@ -4681,17 +5734,17 @@
 1. **Lend him your scarf** `lend`
    1. Fetch scarf at Home — objective: “Fetch your scarf”
    2. Talk to Batya (Home): Batya: “Lend it? He’ll wear it till it’s his. Watch him in the crowd.”
-      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf.
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue.
    - **What this way changes:** the life remembers `script:F28:bring` = lent · The little one +2 (bond) · the lent scarf is held by The little one
 
 2. **Give him something to keep** `give`
    1. Fetch sticker at Kiosk corner — objective: “Get the stickers”
-      - **Mini-game opens here:** “The packet” (`packet-open`) — Open it along the seam. How: Slide along the dotted seam. Tap a sticker to turn it, drag left for doubles, right for the page. Scene: A sealed sticker packet on a bench.
+      - **Mini-game opens here:** “The packet” (`packet-open`) — Open it along the seam. How: Slide slowly across the seam. Move sideways without tearing the foil. Tap a sticker to reveal it. Drag duplicates left and new stickers right. Scene: A sealed sticker packet on a bench.
    - **What this way changes:** the life remembers `script:F28:bring` = gave · The little one +3 (bond) · -1 coins
 
 3. **Tell him he needs nothing** `nothing`
    1. Talk to Batya (Home): Batya: “Nothing? Then hold his hand. And find him if he wanders.”
-      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf.
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue.
    - **What this way changes:** the life remembers `script:F28:bring` = nothing · The little one +2 (bond)
 
 **The turn (told as it happens, after his first step)**
@@ -4727,7 +5780,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Rafi gives it: “The shutters are down for good. One evening, though. Open it up for the lot of you.”
 - **What changes:** keeps “A key on a string” in the Box
-- **Playable action:** He plays “Arms full”: Get the stain out. Before it: fetch bag at Kiosk corner.
+- **Playable action:** He plays “Arms full”: Carry the crates without dropping one. Before it: fetch bag at Kiosk corner.
 - **Establishing shot:** Wide on Kiosk corner (SoGood on Luria), morning, 10:20. Slate: SoGood on Luria · morning · 10:20.
 - **Blocking:** Rafi at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Midnight. Somebody has to lock up.”). During “Arms full” the camera does not move: precision input.
@@ -4737,7 +5790,7 @@
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Give the key to the youngest → no line: the aftermath card says it · Stay last, like he did → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
-- **Contract (§4):** hook “The shutters are down for good. One evening, though. Open it up for the lot of you.” · need: Rafi asks it · collision “Midnight. Somebody has to lock up.” · approaches: 1 step in the first way · play: Arms full: Get the stain out · complication: Give the key to the youngest / Stay last, like he did · payoff the aftermath card · aftermath: keeps “A key on a string” in the Box
+- **Contract (§4):** hook “The shutters are down for good. One evening, though. Open it up for the lot of you.” · need: Rafi asks it · collision “Midnight. Somebody has to lock up.” · approaches: 1 step in the first way · play: Arms full: Carry the crates without dropping one · complication: Give the key to the youngest / Stay last, like he did · payoff the aftermath card · aftermath: keeps “A key on a string” in the Box
 
 **The offer**
 
@@ -4750,17 +5803,17 @@
 
 1. **Sweep it out first** `sweep-it-out`
    1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
-      - **Mini-game opens here:** “Arms full” (`shirt-rescue`) — Get the stain out. How: Rub the stain gently. Then swipe across to fold. Scene: An old shirt with a stain.
+      - **Mini-game opens here:** “Arms full” (`shirt-rescue`) — Carry the crates without dropping one. How: Hold to walk. Slide to the side it leans. Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop. Scene: A stack of crates in your arms, all the way to the stall.
    - **What this way changes:** Rafi +1 (bond)
 
 2. **Get the old radio going** `the-old-radio`
    1. Fetch battery at Kiosk corner — objective: “Pick up the batteries”
-      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Move through the dial until the signal comes through. Drag the dial along the bottom. Drag up above it to lift the aerial. Scene: A kitchen radio with an aerial and a dial.
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
    - **What this way changes:** reputation +1
 
 3. **Call them in, one by one** `call-them-in`
    1. Talk to Ofir (The corner): Ofir: “An evening? I’ll bring the chairs.”
-      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Put a finger in the hole and turn it round to the stop. Scene: A wall phone with a dial beside a calendar.
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
    2. Talk to Batya (Home): Batya: “I’ll bring the cake. Don’t argue.”
    - **What this way changes:** Ofir +1 (bond) · Batya +1 (bond)
 
@@ -4824,17 +5877,17 @@
 1. **Begin with the one you loved** `loved`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    2. Talk to Ofir (The corner): Ofir: “The old shirt’s in here. It’s seen better days. Gently.”
-      - **Mini-game on this line:** “Rolled cuffs” (`cuff-roll`) — Roll each cuff up three times. How: Swipe each cuff up in short, even rolls. Three on each side.
+      - **Mini-game on this line:** “Rolled cuffs” (`cuff-roll`) — Roll each cuff up three times. How: Swipe up a short distance on one sleeve. Roll each cuff three times. Start on the fabric and keep your strokes short and even on both sides.
    - **What this way changes:** the life remembers `script:F29:start` = loved · Ofir +2 (bond)
 
 2. **Begin with what is missing** `gap`
    1. Talk to Ofir (The corner): Ofir: “The old shirt’s in here. It’s seen better days. Gently.”
-      - **Mini-game on this line:** “Rolled cuffs” (`cuff-roll`) — Roll each cuff up three times. How: Swipe each cuff up in short, even rolls. Three on each side.
+      - **Mini-game on this line:** “Rolled cuffs” (`cuff-roll`) — Roll each cuff up three times. How: Swipe up a short distance on one sleeve. Roll each cuff three times. Start on the fabric and keep your strokes short and even on both sides.
    - **What this way changes:** the life remembers `script:F29:start` = gap · Ofir +1 (bond)
 
 3. **Close it and talk of something else** `close`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Drag down toward you when the light pulses. Scene: A stuck kitchen drawer.
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
    - **What this way changes:** the life remembers `script:F29:start` = closed
 
 **The turn (told as it happens, after his first step)**
@@ -4899,18 +5952,18 @@
 
 1. **Hand them out yourself** `hand-them-out`
    1. Fetch 2 × ticket at Home — objective: “Take the tickets”
-      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
    2. Talk to Ofir (The corner): Ofir: “You’re buying the pies, then.”
    - **What this way changes:** Ofir +1 (bond)
 
 2. **The young one from the pitch** `the-young-one`
    1. Fetch ticket at Home — objective: “Take the tickets”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    - **What this way changes:** The little one +1 (bond)
 
 3. **Meet at the corner, like always** `meet-at-the-corner`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Drag a line through the crowd to the bus door. Missed it? Swipe up onto the other bus, or wait for a cab. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
+      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Steer through gaps toward the bus door. Drag toward an opening. Keep moving to the door. If the bus goes, swipe up for the other bus or wait for a taxi. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
    - **What this way changes:** reputation +1
 
 **The turn (told as it happens, after his first step)**
@@ -4972,18 +6025,18 @@
 
 1. **Invite someone into the plan** `invite`
    1. Talk to Ofir (The corner): Ofir: “Bring the old shirt. Make sure it’s the real one.”
-      - **Mini-game on this line:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Drag the loupe over each shirt. Keep your eye on it when he shuffles. Tap the real one.
+      - **Mini-game on this line:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle.
    - **What this way changes:** the life remembers `script:F30:plan` = invite · Ofir +2 (bond)
 
 2. **A whole evening at home** `home`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    2. Talk to Ofir (The corner): Ofir: “An evening in. Count what’s in the jar first.”
-      - **Mini-game on this line:** “The window” (`coin-count`) — Coins in a row against the card. How: Drag each coin down onto the sill. A washer is not money.
+      - **Mini-game on this line:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
    - **What this way changes:** the life remembers `script:F30:plan` = home · +2 coins
 
 3. **An evening for yourself** `self`
    1. Talk to Rafi (Kiosk corner): Rafi: “Your own way, then. The last one that gets you there is at the corner. Run.”
-      - **Mini-game on this line:** “The last bus” (`last-bus`) — The last one still to leave. How: Run your finger down the times. Let go on the last one still running.
+      - **Mini-game on this line:** “Run for the bus” (`last-bus`) — Run. Catch the bus before it goes. How: Hold to sprint. Let go to breathe. Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on.
    - **What this way changes:** the life remembers `script:F30:plan` = self
 
 **The turn (told as it happens, after his first step)**
@@ -5021,17 +6074,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
 - **Who wants what:** Dad gives it: “Europe? At my age? They let dinosaurs through?”
 - **What changes:** keeps “Two tickets, side by side” in the Box
-- **Playable action:** He plays “Sort it out”: Sort every card by the rule. Before it: talk to Rafi.
+- **Playable action:** He plays “Written or spoken”: Sort every card by the rule. Before it: talk to Rafi.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10. Slate: on Shalom Aleichem · the gold hour · 18:10.
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The tunnel. Floodlights ahead. He breathes in.”). During “Sort it out” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The tunnel. Floodlights ahead. He breathes in.”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** Two tickets, side by side
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Step out at his pace → no line: the aftermath card says it · Go first and wave him on → no line: the aftermath card says it · Let your host lead the way → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “Europe? At my age? They let dinosaurs through?” · need: Dad asks it · collision “The tunnel. Floodlights ahead. He breathes in.” · approaches: 1 step in the first way · play: Sort it out: Sort every card by the rule · complication: Step out at his pace / Go first and wave him on / Let your host lead the way · payoff the aftermath card · aftermath: keeps “Two tickets, side by side” in the Box
+- **Contract (§4):** hook “Europe? At my age? They let dinosaurs through?” · need: Dad asks it · collision “The tunnel. Floodlights ahead. He breathes in.” · approaches: 1 step in the first way · play: Written or spoken: Sort every card by the rule · complication: Step out at his pace / Go first and wave him on / Let your host lead the way · payoff the aftermath card · aftermath: keeps “Two tickets, side by side” in the Box
 
 **The offer**
 
@@ -5044,18 +6097,18 @@
 
 1. **Get two seats together at the window** `window`
    1. Talk to Rafi (Kiosk corner): Rafi: “Two. Together. Aisle for him.”
-      - **Mini-game on this line:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top.
+      - **Mini-game on this line:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead.
    - **What this way changes:** the life remembers `script:F30:tickets` = window
 
 2. **Knock on his door with the tickets** `knock`
    1. Talk to Dad (Home): Dad: “Two tickets. You and me.”
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out. Scene: A hall table and a coat by the door.
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
    - **What this way changes:** the life remembers `script:F30:tickets` = knocked · Dad +1 (bond)
 
 3. **Ring the friend in their town** `host` — open when: the life remembers `script:F16:host`
    1. Talk to Batya (Home): Batya: “My door’s open. Bring your father.”
-      - **Mini-game on this line:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag through the crowd to the terrace steps. Keep Dad beside you.
+      - **Mini-game on this line:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close to Dad. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together.
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** the life remembers `script:F31:host` = greeted · Batya +1 (bond)
 
@@ -5105,7 +6158,7 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off; urgency. A shared chapter of every life.
 - **Who wants what:** Ofir gives it: “This is the match we picked. All of us, one gate, one song. You lead or I do?”
 - **What changes:** keeps “The evening we chose” in the Box
-- **Playable action:** He plays “Start the song”: Listen. Before it: fetch ticket at Home → talk to Ofir → reach The ground.
+- **Playable action:** He plays “Start the song”: Start it in your row, and bring the end with you. Before it: fetch ticket at Home → talk to Ofir → reach The ground.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50.
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The song starts, and all of them are looking at the pitch. You are lo…”). During “Start the song” the camera does not move: precision input.
@@ -5115,7 +6168,7 @@
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Stay inside it, with them → no line: the aftermath card says it · Capture one thing → no line: the aftermath card says it · Step away if you need to → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “This is the match we picked. All of us, one gate, one song. You lead or I do?” · need: Ofir asks it · collision “The song starts, and all of them are looking at the pitch. You are looking at them.” · approaches: 3 steps in the first way · play: Start the song: Listen · complication: Stay inside it, with them / Capture one thing / Step away if you need to · payoff the aftermath card · aftermath: keeps “The evening we chose” in the Box
+- **Contract (§4):** hook “This is the match we picked. All of us, one gate, one song. You lead or I do?” · need: Ofir asks it · collision “The song starts, and all of them are looking at the pitch. You are looking at them.” · approaches: 3 steps in the first way · play: Start the song: Start it in your row, and bring the end with you · complication: Stay inside it, with them / Capture one thing / Step away if you need to · payoff the aftermath card · aftermath: keeps “The evening we chose” in the Box
 
 **The offer**
 
@@ -5129,19 +6182,19 @@
 1. **Lead, the way you prepared** `lead`
    1. Fetch ticket at Home — objective: “Take the tickets”
    2. Talk to Ofir (The corner): Ofir: “Your end, your song. Start it.”
-      - **Mini-game on this line:** “Start the song” (`terrace-echo`) — Listen. How: Watch the banner pulse, then tap the same rhythm back in the gap.
+      - **Mini-game on this line:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go.
    3. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** the life remembers `script:F31:start` = led
 
 2. **Walk beside, let them choose** `beside`
    1. Talk to Ofir (The corner): Ofir: “I’ll pick the song. You keep the time.”
-      - **Mini-game on this line:** “Start the song” (`terrace-echo`) — Listen. How: Watch the banner pulse, then tap the same rhythm back in the gap.
+      - **Mini-game on this line:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go.
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** the life remembers `script:F31:start` = beside · Ofir +2 (bond)
 
 3. **Change the plan, for a real reason** `change`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Drag a job to a person. They say yes only if their evening fits. Scene: A table with three jobs and three volunteers.
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
    - **What this way changes:** the life remembers `script:F31:start` = changed
 
 **The turn (told as it happens, after his first step)**
@@ -5207,20 +6260,20 @@
 
 1. **Lead, the way you know** `lead`
    1. Talk to Ofir (The corner): Ofir: “Lead the song on the way, then. We’ll answer.”
-      - **Mini-game on this line:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends.
+      - **Mini-game on this line:** “The encore” (`encore-beat`) — Press on the line. How: Press as the note hits the line. Hold to its end. Each note has a different length. Start as it meets the line, keep pressing and lift your finger at its tail.
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    - **What this way changes:** the life remembers `script:F32:way` = led
 
 2. **Let the other choose** `let`
    1. Talk to Ofir (The corner): Ofir: “You choose. I’ve chosen enough roads.”
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Move through the dial until the signal comes through. Drag the dial along the bottom. Drag up above it to lift the aerial. Scene: A kitchen radio with an aerial and a dial.
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
    - **What this way changes:** the life remembers `script:F32:way` = let · Ofir +2 (bond)
 
 3. **Stay a moment longer** `linger`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    2. Talk to Ofir (The corner): Ofir: “The chalk squares are still on the old wall. One more go?”
-      - **Mini-game on this line:** “The wall” (`penalty-wall`) — Hit the chalk squares. How: Press and drag to aim. The power swings: let go in the band.
+      - **Mini-game on this line:** “The wall” (`penalty-wall`) — One touch each, off the wall. How: Flick when the ball is at your foot. One touch each. The ball leaves the way your finger went: wide makes him run, the chalk square is a point by itself. First to five.
    - **What this way changes:** the life remembers `script:F32:way` = lingered
 
 **The turn (told as it happens, after his first step)**
@@ -5258,17 +6311,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
 - **Who wants what:** Dad gives it: “Somebody at the door. Oh. It’s you.”
 - **What changes:** keeps “Two away tickets” in the Box
-- **Playable action:** He plays “Sort it out”: Sort every card by the rule. Before it: reach Home.
+- **Playable action:** He plays “Written or spoken”: Sort every card by the rule. Before it: reach Home.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10. Slate: on Shalom Aleichem · the gold hour · 18:10.
 - **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Saturday is somebody’s job too. Who covers yours?”). During “Sort it out” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Saturday is somebody’s job too. Who covers yours?”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** Two away tickets
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Ask someone to cover for you → no line: the aftermath card says it · Take the day, and pay for it → no line: the aftermath card says it · Nothing to cover. Pack a sandwich → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “Somebody at the door. Oh. It’s you.” · need: Dad asks it · collision “Saturday is somebody’s job too. Who covers yours?” · approaches: 1 step in the first way · play: Sort it out: Sort every card by the rule · complication: Ask someone to cover for you / Take the day, and pay for it / Nothing to cover. Pack a sandwich · payoff the aftermath card · aftermath: keeps “Two away tickets” in the Box
+- **Contract (§4):** hook “Somebody at the door. Oh. It’s you.” · need: Dad asks it · collision “Saturday is somebody’s job too. Who covers yours?” · approaches: 1 step in the first way · play: Written or spoken: Sort every card by the rule · complication: Ask someone to cover for you / Take the day, and pay for it / Nothing to cover. Pack a sandwich · payoff the aftermath card · aftermath: keeps “Two away tickets” in the Box
 
 **The offer**
 
@@ -5281,12 +6334,12 @@
 
 1. **Knock, and ask him to an away game** `knock`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “Sort it out” (`ticket-desk`) — Sort every card by the rule. How: Swipe each card left or right by the rule on top. Scene: A desk with two trays and a stack of cards.
+      - **Mini-game opens here:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead. Scene: A desk with two trays and a stack of cards.
    - **What this way changes:** the life remembers `script:LAST:asked` = close · Dad +2 (bond)
 
 2. **Wait, and knock a second time** `second-knock`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “One thing to give” (`keepsake-give`) — Choose one thing to give. How: Drag one thing into their hands and hold it there until it’s theirs. Scene: A shelf with a shirt, a scarf and a badge. Two open hands below..
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
    - **What this way changes:** the life remembers `script:LAST:asked` = distant · Dad +1 (bond)
 
 **The turn (told as it happens, after his first step)**
@@ -5360,14 +6413,14 @@
 
 2. **Wait at his pace** `his-pace`
    1. Talk to Dad (Home): Dad: “I’ve had longer to practise this bit.”
-      - **Mini-game on this line:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call.
+      - **Mini-game on this line:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call.
    2. Go to Travel hub (Elifelet on Simtat Shlush) — objective: “To the travel hub”
    - **What this way changes:** the life remembers `script:LAST:tunnel` = pace · Dad +1 (bond)
 
 3. **Let a younger fan see** `the-young-one`
    1. Go to Travel hub (Elifelet on Simtat Shlush) — objective: “To the travel hub”
    2. Talk to Dad (Home): Dad: “Let the kid in front. We know what it looks like.”
-      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Drag people between the steps until every small one can see.
+      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Tap two fans to swap them. Put kids in front. Arrange each column from shortest in front to tallest behind. Watch for late arrivals who block someone’s view.
    - **What this way changes:** the life remembers `script:LAST:tunnel` = gave-the-view · reputation +1
 
 **The turn (told as it happens, after his first step)**
@@ -5405,17 +6458,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Ofir gives it: “Walk back with me. The old way.”
 - **What changes:** the life remembers `story:life-written`
-- **Playable action:** He plays “The route”: Reach every stop in time. Before it: reach The ground → reach The pitch.
+- **Playable action:** He plays “Run for the bus”: Run. Catch the bus before it goes. Before it: reach The ground → reach The pitch.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30.
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. A kid stands there now, checking e…”). During “The route” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. A kid stands there now, checking e…”). During “Run for the bus” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a minute → no line: the aftermath card says it · Nod, and walk on → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “Walk back with me. The old way.” · need: Ofir asks it · collision “The corner where you first waited. A kid stands there now, checking every coat that goes…” · approaches: 2 steps in the first way · play: The route: Reach every stop in time · complication: Stop a minute / Nod, and walk on · payoff the aftermath card · aftermath: the life remembers `story:life-written`
+- **Contract (§4):** hook “Walk back with me. The old way.” · need: Ofir asks it · collision “The corner where you first waited. A kid stands there now, checking every coat that goes…” · approaches: 2 steps in the first way · play: Run for the bus: Run. Catch the bus before it goes · complication: Stop a minute / Nod, and walk on · payoff the aftermath card · aftermath: the life remembers `story:life-written`
 
 **The offer**
 
@@ -5428,13 +6481,13 @@
 
 1. **The route you learned at eight** `the-old-route`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
+      - **Mini-game opens here:** “Run for the bus” (`four-journeys`) — Run. Catch the bus before it goes. How: Hold to sprint. Let go to breathe. Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on. Scene: A street, and a bus about to leave.
    2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** Ofir +1 (bond)
 
 2. **Slowly, talking** `slowly`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
    2. Talk to Ofir (The corner): Ofir: “Remember when you couldn’t see over this wall?”
    3. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** Ofir +2 (bond)
@@ -5495,12 +6548,12 @@
 
 1. **Check your pockets twice** `check-twice`
    1. Talk to Dad (Home): Dad: “Keys. Tickets. The card. Then whatever else. Check twice.”
-      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out.
+      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space.
    - **What this way changes:** the life remembers `script:FAMEND:way` = checked
 
 2. **Travel light** `travel-light`
    1. Talk to Dad (Home): Dad: “Light, then. Keys, tickets, the card. Nothing that rattles.”
-      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Drag what you need into the coat pocket. Tap a thing in the pocket to take it out.
+      - **Mini-game on this line:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space.
    - **What this way changes:** the life remembers `script:FAMEND:way` = light
 
 **The turn (told as it happens, after his first step)**
@@ -8152,12 +9205,10 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.act`
 
-- `story.act.again`: “Again”
-- `story.act.ball-back.cut.1`: “The smallest one here”
-- `story.act.ball-back.cut.2`: “And the ball is with him”
+- `story.act.ball-back.cut.1`: “You’re the smallest here”
+- `story.act.ball-back.cut.2`: “And the ball is with you”
 - `story.act.ball-back.detail`: “Pull back and the way the ball will fly is drawn. One of ours shakes them off for two seconds and lifts an arm: put it in those hands. Quick, before the ring closes.”
-- `story.act.ball-back.how`: “Pull back. Aim at the raised arm. Let go.”
-- `story.act.ball-back.story.none`: “It rolled away from everybody. They laughed, and so did he.”
+- `story.act.ball-back.story.none`: “It rolled away from everybody. They laughed, and so did you.”
 - `story.act.ball-back.story.some`: “Nobody wrote it down. They looked over and pointed.”
 - `story.act.ball-back.title`: “The ball back”
 - `story.act.ball-back.touch`: “Pull back and let go, like a sling.”
@@ -8166,7 +9217,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cloth-roll.cut.1`: “One night, one cloth”
 - `story.act.cloth-roll.cut.2`: “Tomorrow it goes up”
 - `story.act.cloth-roll.detail`: “Your finger pulls him over the cloth and the picture wakes behind the roller. When it runs dry, pass by a bucket. Paint is wet for a while: a shoe on it stays.”
-- `story.act.cloth-roll.how`: “Roll it on. Load up. Keep off the wet paint.”
 - `story.act.cloth-roll.story.clean`: “Forty years from now somebody will still ask who painted that.”
 - `story.act.cloth-roll.story.patchy`: “There is a shoe in the corner. Everybody knows whose.”
 - `story.act.cloth-roll.title`: “The cloth on the floor”
@@ -8176,7 +9226,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.convoy-ride.cut.2`: “All of them”
 - `story.act.convoy-ride.cut.2.market`: “Hold on to something”
 - `story.act.convoy-ride.detail`: “Slide up and down for speed, sideways to steer. Tap for the horn. Pull away hard and the back of the convoy is lost; slow down, sound the horn, and it comes back.”
-- `story.act.convoy-ride.how`: “Slowly enough for the last one.”
 - `story.act.convoy-ride.story.all`: “Every one of them came in behind you. Nobody was left at a light.”
 - `story.act.convoy-ride.story.none`: “You got there first, and alone. That’s not a convoy.”
 - `story.act.convoy-ride.story.some`: “You brought most of them. The rest came by themselves, and said so.”
@@ -8194,7 +9243,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.cab-drag`: “Drag one to a seat”
 - `story.act.cue.cab-flag`: “Now drag the flag”
 - `story.act.cue.cab-go`: “Tap the driver: go!”
-- `story.act.cue.capo-drum`: “Lift when the ring closes”
+- `story.act.cue.capo-drum`: “Let go when the ring closes”
 - `story.act.cue.capo-hold`: “Hold to call”
 - `story.act.cue.capo-left`: “Drag left: they fade”
 - `story.act.cue.capo-right`: “Drag right: they fade”
@@ -8216,14 +9265,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.combo-shoot`: “shoot right →”
 - `story.act.cue.crate-cans`: “Cans →”
 - `story.act.cue.crate-glass`: “← Glass”
-- `story.act.cue.crate-pile`: “Choose a pay pile”
-- `story.act.cue.crate-split`: “Split the wages across three piles”
 - `story.act.cue.crate-stack`: “Stack gently before the next beat”
 - `story.act.cue.crest-place`: “Tap the shirt to place the crest”
-- `story.act.cue.crest-rack`: “Pick 16 shirts”
+- `story.act.cue.crest-rack`: “Seven shirts, off the rail”
 - `story.act.cue.crest-radio`: “Tap to silence the radio”
 - `story.act.cue.cuff`: “Short swipes up · [n] rolls”
-- `story.act.cue.desk`: “Sort the evidence”
+- `story.act.cue.desk`: “Written or only said?”
 - `story.act.cue.desk-spoken`: “Spoken →”
 - `story.act.cue.desk-written`: “← Written”
 - `story.act.cue.dial`: “Dial   [n]”
@@ -8245,14 +9292,48 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.eve-hot`: “It’s hot. Use the other one”
 - `story.act.cue.eve-leave`: “Swipe down: to the van”
 - `story.act.cue.eve-rocket`: “Swipe up: a rocket”
+- `story.act.cue.face-brow`: “The brow: hold it down”
+- `story.act.cue.face-keep`: “Too early. Hold until it passes”
+- `story.act.cue.face-last`: “Hold it. Or push the smile up and tell them”
+- `story.act.cue.face-lids`: “The eye is twitching: hold it still”
+- `story.act.cue.face-mouth`: “The corner of the mouth: hold it down”
+- `story.act.cue.face-up-brow`: “The head drops: push it up”
+- `story.act.cue.face-up-last`: “Push up. Or pull down and let them close”
+- `story.act.cue.face-up-lids`: “Push your eyes open”
+- `story.act.cue.face-up-mouth`: “A yawn: push it up”
 - `story.act.cue.fare`: “Paid [paid] of 2 · doors in [s] s”
+- `story.act.cue.flight-arch`: “Aim for the light”
+- `story.act.cue.flight-back`: “He’s one of them now. Or hold, and turn it back”
+- `story.act.cue.flight-bigger`: “Keep it down, and it grows”
+- `story.act.cue.flight-down`: “Swipe down”
+- `story.act.cue.flight-far`: “You’re losing them. Hold”
+- `story.act.cue.flight-friend`: “Flick a friend to close a side”
+- `story.act.cue.flight-grab`: “Any way at all. Pull!”
+- `story.act.cue.flight-hug`: “Shake it off, or hold and hug back”
+- `story.act.cue.flight-lace`: “The lace. Hold to tie it”
+- `story.act.cue.flight-last-bait`: “Left: the sea. Right: a door. Up: shout. Hold: stay”
+- `story.act.cue.flight-last-crowd`: “Up: the megaphone. Aside: after him”
+- `story.act.cue.flight-last-retell`: “Aside: his turn. Hold: finish it yourself”
+- `story.act.cue.flight-last-sound`: “Hold: tell him. Up: buy it. Aside: swap”
+- `story.act.cue.flight-last-yards`: “Up: her basket. Aside: the sheet. Hold: turn round”
+- `story.act.cue.flight-listen`: “Hold still and listen”
+- `story.act.cue.flight-pages`: “Two of them matter”
+- `story.act.cue.flight-ring`: “Which one rattles?”
+- `story.act.cue.flight-sheet`: “Down, and keep your finger there”
+- `story.act.cue.flight-shirt`: “Hold: turn the shirt inside out”
+- `story.act.cue.flight-side`: “Swipe aside”
+- `story.act.cue.flight-sign`: “Which way did he go?”
+- `story.act.cue.flight-step`: “The back step. Up, when it passes”
+- `story.act.cue.flight-throw`: “Let go, and it flies”
+- `story.act.cue.flight-up`: “Swipe up”
+- `story.act.cue.flight-ways`: “Over, between, or the road”
 - `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
 - `story.act.cue.football-last`: “Next goal wins · [n] in”
 - `story.act.cue.football-watch`: “Watch the ball”
 - `story.act.cue.frisk-back`: “Down the back”
 - `story.act.cue.frisk-belt`: “In the belt”
 - `story.act.cue.frisk-breathe`: “Breathe”
-- `story.act.cue.frisk-chest`: “Inside the jacket”
+- `story.act.cue.frisk-chest`: “Under the shirt”
 - `story.act.cue.frisk-groin`: “Down the front”
 - `story.act.cue.frisk-hold`: “Hold your breath!”
 - `story.act.cue.frisk-neck`: “Under the collar”
@@ -8273,6 +9354,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.hunt-knot`: “Hold the lens over the knot”
 - `story.act.cue.hunt-pick`: “Tap the matching shirt”
 - `story.act.cue.hunt-slip`: “Tap the slip with the same mark”
+- `story.act.cue.hush-breath`: “No word yet. Look at something first”
+- `story.act.cue.hush-hold`: “Finger down: he keeps it in”
+- `story.act.cue.hush-look`: “Slide very slowly: only his eyes”
+- `story.act.cue.hush-say`: “Let go, and he says it. Or don’t”
+- `story.act.cue.hush-steps`: “Steps. Don’t let go”
+- `story.act.cue.hush-still`: “Eyes on you. Rest”
 - `story.act.cue.kick-beaten`: “He got you. Your ball”
 - `story.act.cue.kick-build`: “Build power…”
 - `story.act.cue.kick-dive`: “His shot! Swipe where he looks”
@@ -8284,23 +9371,23 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.kick-stay`: “Stay”
 - `story.act.cue.kick-watch`: “Watch the ball”
 - `story.act.cue.kit-match`: “Same mark, same tray”
-- `story.act.cue.kit-pile`: “Tap the destination pile”
+- `story.act.cue.kit-pile`: “Tap the pile it goes to”
 - `story.act.cue.kit-shirts`: “Inspect the shirts · pick one”
 - `story.act.cue.kit-wages`: “Pick a payment, then a pile”
-- `story.act.cue.ledger-answered`: “← Answered”
-- `story.act.cue.ledger-confirm`: “Tap to confirm tomorrow”
-- `story.act.cue.ledger-open`: “Open →”
-- `story.act.cue.ledger-sort`: “Sort each objection”
+- `story.act.cue.level-down`: “Drag down: kneel”
+- `story.act.cue.level-look`: “Slide sideways: look round”
+- `story.act.cue.level-still`: “Keep the thumb still”
+- `story.act.cue.level-up`: “Drag up: stand”
 - `story.act.cue.mark-now`: “Now! Flick up”
 - `story.act.cue.mark-pin`: “Stay inside him”
 - `story.act.cue.mark-slide`: “Slide: stay in front”
 - `story.act.cue.mic-board`: “Tap when you see [n]”
 - `story.act.cue.mic-pull`: “Swipe down to take it back”
 - `story.act.cue.moves-draw`: “Draw the pass to his run”
-- `story.act.cue.moves-let`: “Lift: it goes your way”
+- `story.act.cue.moves-let`: “Let go: it flies your line”
 - `story.act.cue.moves-round`: “Draw it round him”
 - `story.act.cue.moves-shoot`: “Now! Draw the shot”
-- `story.act.cue.moves-through`: “Now! Draw it through”
+- `story.act.cue.moves-through`: “Now! Through ball to him”
 - `story.act.cue.note-keep`: “Keep holding…”
 - `story.act.cue.note-last`: “Last note”
 - `story.act.cue.note-press`: “Press now”
@@ -8313,6 +9400,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.pace-step`: “Step”
 - `story.act.cue.packet-reveal`: “Tap to reveal · ← double / new →”
 - `story.act.cue.packet-seam`: “Slowly slide along the seam →”
+- `story.act.cue.panes-last`: “All of them, now. Choose”
+- `story.act.cue.panes-seam`: “Drag a wall: that room gets you”
+- `story.act.cue.panes-send`: “Two at once. Hold a room: a friend goes”
 - `story.act.cue.paw-brush`: “Long strokes, head to tail”
 - `story.act.cue.paw-creep`: “Drag up, very slowly”
 - `story.act.cue.paw-hold`: “Hold still. He comes”
@@ -8403,9 +9493,15 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.stall-lift`: “Push up: open again”
 - `story.act.cue.swap-check`: “Check the back · ← return / take →”
 - `story.act.cue.swap-flick`: “Flick up for the next card”
-- `story.act.cue.swap-paste`: “Straighten the sticker, then release”
+- `story.act.cue.swap-paste`: “Straighten the sticker, then let go”
 - `story.act.cue.swap-pull`: “That face! Pull it down”
 - `story.act.cue.swap-throw`: “Flick it at the line”
+- `story.act.cue.throng-hold`: “Finger down. Hold on”
+- `story.act.cue.throng-keep`: “Keep holding”
+- `story.act.cue.throng-pull`: “Thumb in a gap, pull aside”
+- `story.act.cue.throng-scarf`: “Swipe down”
+- `story.act.cue.throng-snag`: “Lift your finger”
+- `story.act.cue.throng-song`: “Wait for their breath”
 - `story.act.cue.tifo`: “Copy the plan · [n] left”
 - `story.act.cue.toss-pull`: “Pull back, let go”
 - `story.act.cue.toss-wait`: “Wait for a raised arm”
@@ -8418,6 +9514,17 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.trial-right`: “Cut right →”
 - `story.act.cue.trial-sign`: “Trace the signature line”
 - `story.act.cue.trial-tackle`: “Tap when the ball is loose”
+- `story.act.cue.turn-carry`: “Finger down. Drag it left”
+- `story.act.cue.turn-fell`: “Touch it. Pick it up”
+- `story.act.cue.turn-lift`: “Now, up”
+- `story.act.cue.turn-loosen`: “Circle to the left, slowly”
+- `story.act.cue.turn-offer`: “Touch it and drag it right”
+- `story.act.cue.turn-palm`: “Press and stay”
+- `story.act.cue.turn-pick`: “Touch the one you want”
+- `story.act.cue.turn-set`: “Finger down. Drag it right”
+- `story.act.cue.turn-still`: “Let it hang still first”
+- `story.act.cue.turn-tighten`: “Circle to the right”
+- `story.act.cue.turn-wait`: “Keep holding. He’s coming”
 - `story.act.cue.up-point`: “Now touch it: point”
 - `story.act.cue.up-slide`: “Slide low: find the gap”
 - `story.act.cue.up-steady`: “Let go. Hold both legs”
@@ -8433,39 +9540,91 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.derby-eve.cut.1`: “They are all asleep”
 - `story.act.derby-eve.cut.2`: “Not for long”
 - `story.act.derby-eve.detail`: “Hold, count in your head, lift at three. Then left and right by turns; one alone gets hot. Swipe up for a rocket. Swipe down and everybody is in the van.”
-- `story.act.derby-eve.how`: “Start on time. Wake them all. Be gone before the blue light.”
 - `story.act.derby-eve.story.asleep`: “A few lights, one shoe out of a window. You laughed all the way home.”
 - `story.act.derby-eve.story.awake`: “The whole hotel was at the window. Tomorrow it still starts nil-nil.”
 - `story.act.derby-eve.story.caught`: “You stayed one minute too long. They kept the drum until morning.”
 - `story.act.derby-eve.title`: “Three in the morning”
 - `story.act.derby-eve.touch`: “Left: drum. Right: horn.”
 - `story.act.derby-eve.verb`: “Wake”
-- `story.act.done`: “Done”
-- `story.act.drawer.thing.badge`: “a little enamel badge”
-- `story.act.drawer.thing.pennant`: “a faded pennant”
-- `story.act.drawer.thing.photo`: “a creased photo”
-- `story.act.drawer.thing.stub`: “a ticket stub”
+- `story.act.eye-level.cut.1`: “A small hand in yours”
+- `story.act.eye-level.cut.1.third`: “Somebody else’s city”
+- `story.act.eye-level.cut.2`: “His shoes. Remember them”
+- `story.act.eye-level.cut.2.third`: “His shoes: brown, as ever”
+- `story.act.eye-level.cut.3`: “And then only heads”
+- `story.act.eye-level.cut.3.third`: “He was right behind us”
+- `story.act.eye-level.detail`: “Your thumb is how tall you are. Down: you see between the legs. Sideways: you look round. Keep still and you call his name. Up: you stand and see over the heads.”
+- `story.act.eye-level.story.bench`: “He was not alone for a minute. Somebody sat with him.”
+- `story.act.eye-level.story.brought`: “Somebody brought him to you by the hand. Once somebody carried you.”
+- `story.act.eye-level.story.eyes`: “You went down to him. He had not moved.”
+- `story.act.eye-level.story.stood`: “You stood still, and he found you. As it always was.”
+- `story.act.eye-level.story.sung`: “The whole end called his name. He thinks he has a song.”
+- `story.act.eye-level.story.whistle`: “He taught you that whistle for forty years. Tonight he answered it.”
+- `story.act.eye-level.title`: “Eye level”
+- `story.act.eye-level.title.third`: “The third time”
+- `story.act.eye-level.touch`: “Down: kneel. Sideways: look. Still: call.”
+- `story.act.eye-level.verb`: “Go down to his height”
 - `story.act.gate-flare.cut.1`: “He checks everyone”
 - `story.act.gate-flare.cut.2`: “One flare”
 - `story.act.gate-flare.cut.3`: “Where does it go?”
-- `story.act.gate-flare.detail`: “The steward searches everybody. Touch a place on yourself, swipe sideways to turn, then press Hide. In the search, hold your breath while his hands are on you.”
-- `story.act.gate-flare.how`: “Pick where it goes. Then hold your breath while they search you.”
+- `story.act.gate-flare.detail`: “He searches everybody. Watch two men go first: what his hands skip is safe. Touch it on yourself, swipe to turn, press Hide. In the search, hold your breath.”
 - `story.act.gate-flare.story.caught`: “Found at the gate. You heard the match from the back of a van.”
 - `story.act.gate-flare.story.passed`: “It got in. For one minute the whole end was the same colour.”
 - `story.act.gate-flare.title`: “Through the gate”
 - `story.act.gate-flare.touch`: “Touch a place on you. Swipe to turn around.”
 - `story.act.gate-flare.verb`: “Hide”
+- `story.act.hold-tongue.cut.1`: “Half a loaf. Half a knee.”
+- `story.act.hold-tongue.cut.1.board`: “Somebody is walking on you”
+- `story.act.hold-tongue.cut.1.dad`: “They all went home”
+- `story.act.hold-tongue.cut.1.ofir`: “The last light of the yard”
+- `story.act.hold-tongue.cut.1.scarf`: “The other half”
+- `story.act.hold-tongue.cut.2`: “And a clock that knows”
+- `story.act.hold-tongue.cut.2.board`: “And somebody was here first”
+- `story.act.hold-tongue.cut.2.dad`: “His hand did not”
+- `story.act.hold-tongue.cut.2.ofir`: “A red line on his wrist”
+- `story.act.hold-tongue.cut.2.scarf`: “And yours, under the coat”
+- `story.act.hold-tongue.detail`: “While your finger rests, he keeps it in. Slide it slowly: only his eyes move. Let go and he says what he was looking at. To hold on to the end is an answer too.”
+- `story.act.hold-tongue.story.board-ball`: “You held it with two hands in the dark. It weighed like something that matters.”
+- `story.act.hold-tongue.story.board-gap`: “He banged on the planks with both hands so that they would look at him. You didn’t look back.”
+- `story.act.hold-tongue.story.board-pal`: “He didn’t tell you his name. He told you his place in the line.”
+- `story.act.hold-tongue.story.board-seen`: “The old usher looked at the two of you for a long time. Then he punched you a ticket.”
+- `story.act.hold-tongue.story.board-silent`: “A ticket, a marble, a photo with a corner missing. Now two people know.”
+- `story.act.hold-tongue.story.dad-hand`: “He looked away. He said it was the sun.”
+- `story.act.hold-tongue.story.dad-pitch`: “He nodded, slowly, as if you had passed something he had to pass too.”
+- `story.act.hold-tongue.story.dad-scarf`: “Two people who didn’t say it, walking home with one scarf.”
+- `story.act.hold-tongue.story.dad-seen`: “The scarf fell. He picked it up and put it round you, twice.”
+- `story.act.hold-tongue.story.dad-silent`: “He never asked again. His hand stayed there all the way to the bus.”
+- `story.act.hold-tongue.story.kitchen-ball`: “Tomorrow he will pay for it. He won’t say a word to you about it, and that is worse.”
+- `story.act.hold-tongue.story.kitchen-clock`: “She had seen the trousers when you were still at the door.”
+- `story.act.hold-tongue.story.kitchen-knee`: “She sewed for ten minutes. You held the thread, and that was the whole punishment.”
+- `story.act.hold-tongue.story.kitchen-seen`: “The ball said it for you. It rolled out and stopped at her slipper.”
+- `story.act.hold-tongue.story.kitchen-silent`: “You didn’t say, she didn’t ask twice. She sewed the knee with you inside the trousers.”
+- `story.act.hold-tongue.story.ofir-ball`: “He took it on the chest, and it was over. For fourteen years.”
+- `story.act.hold-tongue.story.ofir-face`: “You gave him until tomorrow. He nodded like somebody who had got a year.”
+- `story.act.hold-tongue.story.ofir-mark`: “He almost told you. You saw how close it was.”
+- `story.act.hold-tongue.story.ofir-seen`: “You didn’t say you knew. Your foot did.”
+- `story.act.hold-tongue.story.ofir-silent`: “He waited for you to ask. You waited for him to say.”
+- `story.act.hold-tongue.story.scarf-half`: “She heard all of it, to the end. She never told Dad. That is a debt too.”
+- `story.act.hold-tongue.story.scarf-her`: “She had given him a plate as well. At that same table, on that same chair.”
+- `story.act.hold-tongue.story.scarf-plate`: “You ate all of it. She watched you, and she knew exactly what you were chewing.”
+- `story.act.hold-tongue.story.scarf-seen`: “She pulled the end of it, gently, until it lay beside the other one. It fitted.”
+- `story.act.hold-tongue.story.scarf-silent`: “She turned off the light. In the morning the half was folded on your bed.”
+- `story.act.hold-tongue.title`: “The silence”
+- `story.act.hold-tongue.title.board`: “Under the stand”
+- `story.act.hold-tongue.title.dad`: “Beside Dad”
+- `story.act.hold-tongue.title.ofir`: “What he didn’t say”
+- `story.act.hold-tongue.title.scarf`: “Half a scarf”
+- `story.act.hold-tongue.touch`: “Finger down: hold it in. Slide slowly: his eyes. Let go: he says it.”
+- `story.act.hold-tongue.verb`: “Hold it”
 - `story.act.leave`: “Leave”
 - `story.act.march-walk.cut.1`: “One drum”
 - `story.act.march-walk.cut.2`: “One street”
 - `story.act.march-walk.cut.2.dad`: “Everybody is so tall”
 - `story.act.march-walk.detail`: “Slow and steady keeps them together and brings people out. Stop at a red light. Past the hospital, hold your finger down: your hand goes up and they go quiet.”
-- `story.act.march-walk.how`: “You are the drum. They walk as you beat.”
 - `story.act.march-walk.story.full`: “You turned round at the gate and could not see the end of it.”
 - `story.act.march-walk.story.none`: “They never got there together. The drum was very lonely.”
 - `story.act.march-walk.story.some`: “Not the whole street. The ones who came are standing next to you.”
 - `story.act.march-walk.title`: “The walk up”
-- `story.act.march-walk.title.dad`: “Dad’s hand”
+- `story.act.march-walk.title.dad`: “Walking with Dad”
 - `story.act.march-walk.touch`: “Tap a slow walking beat.”
 - `story.act.march-walk.verb`: “Drum”
 - `story.act.react.clean.0`: “[who]: “Not a thing wrong. I’ll remember that.””
@@ -8477,6 +9636,76 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.run-for-it.cut.1`: “The ball is gone”
+- `story.act.run-for-it.cut.1.bait`: “They’re at the wrong house”
+- `story.act.run-for-it.cut.1.catch`: “It’s you in the paper”
+- `story.act.run-for-it.cut.1.crowd`: “Everybody is outside”
+- `story.act.run-for-it.cut.1.market`: “Your money is in that bag”
+- `story.act.run-for-it.cut.1.retell`: “They weren’t there”
+- `story.act.run-for-it.cut.1.sound`: “Somebody is playing it”
+- `story.act.run-for-it.cut.1.their-street`: “Look what you’re wearing”
+- `story.act.run-for-it.cut.2`: “Three of them. Big”
+- `story.act.run-for-it.cut.2.bait`: “They need somebody to follow”
+- `story.act.run-for-it.cut.2.catch`: “And they have it”
+- `story.act.run-for-it.cut.2.crowd`: “One of them limps”
+- `story.act.run-for-it.cut.2.market`: “The tickets are not”
+- `story.act.run-for-it.cut.2.retell`: “You were”
+- `story.act.run-for-it.cut.2.sound`: “Yours has a coin inside”
+- `story.act.run-for-it.cut.2.their-street`: “They already have”
+- `story.act.run-for-it.cut.3`: “You know these yards”
+- `story.act.run-for-it.cut.3.bait`: “Let it be you”
+- `story.act.run-for-it.cut.3.catch`: “Before the bell”
+- `story.act.run-for-it.cut.3.crowd`: “You know that walk”
+- `story.act.run-for-it.cut.3.market`: “He knows the market. You?”
+- `story.act.run-for-it.cut.3.retell`: “So get on the table”
+- `story.act.run-for-it.cut.3.sound`: “Nobody else knows that”
+- `story.act.run-for-it.cut.3.their-street`: “Six streets to the bus”
+- `story.act.run-for-it.detail`: “He runs by himself. Swipe aside to change lane, up to jump, down to slide. Each run has one thing more, and it tells you when.”
+- `story.act.run-for-it.story.basket`: “You left the yards by basket. She’ll tell it for years, and every year you’ll weigh less.”
+- `story.act.run-for-it.story.bell`: “They went out one by one. One stayed, because he was there.”
+- `story.act.run-for-it.story.bench`: “Two on one bench outside the office. By the end you’d told him all of it.”
+- `story.act.run-for-it.story.bought`: “You paid for your own drum. He counted the money twice and you let him.”
+- `story.act.run-for-it.story.closed`: “You closed both sides and touched nobody. He held the bag out himself.”
+- `story.act.run-for-it.story.decoy`: “The same size, the same skin. You shook it, and nothing rattled.”
+- `story.act.run-for-it.story.doors`: “You shouted, and the whole street came out in its vests.”
+- `story.act.run-for-it.story.exact`: “You told it as it was. Nobody laughed at the end, and that was better.”
+- `story.act.run-for-it.story.gone`: “He was still running.”
+- `story.act.run-for-it.story.half-scarf`: “Half a scarf in your hand and half in his. Both of you heard it tear.”
+- `story.act.run-for-it.story.headless`: “You got the page back without your head. You know whose knee it is.”
+- `story.act.run-for-it.story.home`: “He opened the door and stood in it. He never asked what you’d done.”
+- `story.act.run-for-it.story.limp`: “Behind the last arch it was him. He waited for you to say it first.”
+- `story.act.run-for-it.story.lion`: “From today there was a lion in the yards. Two of them swear they saw it.”
+- `story.act.run-for-it.story.mate`: “You stopped, and let him tell his half. It was the better half.”
+- `story.act.run-for-it.story.megaphone`: “You said a name from the roof of a car. In the back row somebody took his hat off.”
+- `story.act.run-for-it.story.melons`: “No money, no tickets, no coach. You got there on top of the melons.”
+- `story.act.run-for-it.story.money`: “It’s all back, to the last coin. The bag stays in the market.”
+- `story.act.run-for-it.story.part`: “Some of it came back. Somebody will have to listen on the radio.”
+- `story.act.run-for-it.story.pita`: “You lost him. You found a bench, half a sandwich, and somebody who also wasn’t dancing.”
+- `story.act.run-for-it.story.pledge`: “They kept your scarf, as a pledge. The house was quiet all night.”
+- `story.act.run-for-it.story.right-way`: “You turned it back to the right side, in the middle of their street.”
+- `story.act.run-for-it.story.sea`: “You went in up to your neck. They stood on the pier looking much too far out.”
+- `story.act.run-for-it.story.seam`: “A seam went. The hand that pulled it also picked you up.”
+- `story.act.run-for-it.story.seen`: “He has the picture. He looked at it, and then at you, for quite a while.”
+- `story.act.run-for-it.story.sheet`: “A sheet, three big ones inside it, and nobody saw which way you went.”
+- `story.act.run-for-it.story.silent`: “They walked you to the end of the street. Nobody said a word, and nobody touched you.”
+- `story.act.run-for-it.story.step`: “You caught the back step of a bus that had already gone. One of them waved.”
+- `story.act.run-for-it.story.stood`: “You turned round. Your friend’s knee was shaking, and he stood there anyway.”
+- `story.act.run-for-it.story.swapped`: “One drum for another. Only yours has something to say on the way home.”
+- `story.act.run-for-it.story.ten-steps`: “Ten steps, and then none. He let go of your shirt before you asked.”
+- `story.act.run-for-it.story.told`: “You told him where the coin came from. He gave it back and asked for nothing.”
+- `story.act.run-for-it.story.turned-back`: “You were too fast. When you looked round they were already on their way back.”
+- `story.act.run-for-it.story.whole`: “The page is yours, with your face on it. Tonight it goes on the wall.”
+- `story.act.run-for-it.title`: “Run for it”
+- `story.act.run-for-it.title.bait`: “Not that way”
+- `story.act.run-for-it.title.catch`: “The photo”
+- `story.act.run-for-it.title.crowd`: “A happy city”
+- `story.act.run-for-it.title.market`: “The bag”
+- `story.act.run-for-it.title.retell`: “As it happened”
+- `story.act.run-for-it.title.sound`: “After the drum”
+- `story.act.run-for-it.title.their-street`: “The wrong shirt”
+- `story.act.run-for-it.title.yards`: “Run for it”
+- `story.act.run-for-it.touch`: “Swipe aside, up, down”
+- `story.act.run-for-it.verb`: “Run”
 - `story.act.run.story.back`: “You heard it, and you turned round.”
 - `story.act.run.story.both`: “You went back, and you both made it. He won’t forget that.”
 - `story.act.run.story.first`: “You touched the line first. He says it doesn’t count.”
@@ -8498,7 +9727,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.set.shop`: “In the shop”
 - `story.act.set.street`: “In the street”
 - `story.act.set.workshop`: “In the workshop”
-- `story.act.shell.assist`: “Assist”
 - `story.act.shell.assist-aria`: “Assist · [what]”
 - `story.act.shell.balls`: “[n] balls left”
 - `story.act.shell.buttons`: “Play with buttons”
@@ -8506,8 +9734,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.shell.go`: “Go”
 - `story.act.shell.help-aria`: “Pause and show how to play”
 - `story.act.shell.how`: “How to play”
-- `story.act.shell.kicker`: “Your hands”
-- `story.act.shell.paused`: “Paused · how to play”
 - `story.act.shell.play`: “Play”
 - `story.act.shell.poster`: “Matchday · memories”
 - `story.act.shell.progress`: “[n]% there”
@@ -8521,47 +9747,164 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.shell.stars`: “[n] of 3 stars”
 - `story.act.shell.streak`: “×[n]”
 - `story.act.shell.versus`: “You [n], him [of]”
-- `story.act.shell.watch`: “Watch”
-- `story.act.shell.where`: “Where”
 - `story.act.shelter-shift.cut.1`: “Nobody goes near that one”
-- `story.act.shelter-shift.cut.2`: “He goes in anyway”
+- `story.act.shelter-shift.cut.2`: “You go in anyway”
 - `story.act.shelter-shift.detail`: “Drag up slowly: a step. The ring goes red? Finger off, look away. Hold your hand still and let him come. Then brush with the coat, and walk out together.”
-- `story.act.shelter-shift.how`: “Slowly. Stop when he stiffens. Let him come.”
 - `story.act.shelter-shift.story.none`: “Not today. Tomorrow a little nearer.”
-- `story.act.shelter-shift.story.some`: “He looked back once at the gate. So did the other one.”
+- `story.act.shelter-shift.story.some`: “You looked back once at the gate. So did he.”
 - `story.act.shelter-shift.title`: “The one in the corner”
 - `story.act.shelter-shift.touch`: “Slowly up. Lift your finger when he stiffens.”
 - `story.act.shelter-shift.verb`: “Go in quietly”
 - `story.act.stall-shift.cut.1`: “An hour to kick-off”
 - `story.act.stall-shift.cut.2`: “Everybody wants a scarf”
-- `story.act.stall-shift.detail`: “Slide each one what they asked for, then their change, coin by coin. The ring shows who is losing patience. When the man in the coat comes, pull the cloth down.”
-- `story.act.stall-shift.how`: “Slide it over. Count the change.”
+- `story.act.stall-shift.detail`: “Slide each one what they asked for, then the change, coin by coin. Whoever shifts his feet and looks down the road is about to go. A man in a coat? Pull the cloth down.”
 - `story.act.stall-shift.story.none`: “An empty tin, and tired feet. That is also a night’s work.”
-- `story.act.stall-shift.story.some`: “He counted it twice on the way home. It was his.”
+- `story.act.stall-shift.story.some`: “You counted it twice on the way home. It was yours.”
 - `story.act.stall-shift.title`: “The stall”
 - `story.act.stall-shift.touch`: “Slide it to whoever asked for it.”
 - `story.act.stall-shift.verb`: “Open up”
-- `story.act.story.clean`: “The story keeps it the way you did it.”
-- `story.act.story.missed`: “It slipped. The story goes on without it.”
-- `story.act.story.scrappy`: “It happened. The story remembers it rough at the edges.”
+- `story.act.story.clean`: “That’s how it happened, and that’s how it’ll be told.”
+- `story.act.story.missed`: “It didn’t come off. On we go.”
+- `story.act.story.scrappy`: “It happened. Not smooth, but it happened.”
+- `story.act.straight-face.cut.1`: “Everyone sings. For them”
+- `story.act.straight-face.cut.1.awake`: “You said you would wait up”
+- `story.act.straight-face.cut.1.bluff`: “One kiosk, and three want it”
+- `story.act.straight-face.cut.2`: “A night window is a mirror”
+- `story.act.straight-face.cut.2.awake`: “The glass sees you nod off”
+- `story.act.straight-face.cut.2.bluff`: “You only act like a buyer”
+- `story.act.straight-face.detail`: “It comes up by itself: a lip, a brow, a lid. Lay your thumb on it in the glass and hold until it passes. It only counts while they look. If they see it, the night turns.”
+- `story.act.straight-face.detail.awake`: “Lids, a yawn, a nodding head. Lay a thumb on it in the glass and keep pushing up. It only counts when the little one looks. Fall asleep, and the night goes another way.”
+- `story.act.straight-face.detail.bluff`: “The more is offered, the more your face wants to talk. Lay your thumb on it in the dark window and hold until it passes. It only counts while the other one is looking.”
+- `story.act.straight-face.story.away`: “He saw, and he turned his head. You got off one stop early, on your own.”
+- `story.act.straight-face.story.away.awake`: “The little one stopped asking. You both woke up when it was already day.”
+- `story.act.straight-face.story.away.bluff`: “He put on his coat and left. Your price stayed on the table, and so did the key.”
+- `story.act.straight-face.story.hand`: “A hand on the shoulder. “This is your stop, isn’t it?” It was a long walk back.”
+- `story.act.straight-face.story.hand.awake`: “A small hand on your shoulder kept you up. You never told who watched over who.”
+- `story.act.straight-face.story.hand.bluff`: “Then it’s yours,” he said, and patted your shoulder. You really bought a kiosk.”
+- `story.act.straight-face.story.held`: “You got off with them, and nobody knew. Except for one, and he is your friend now.”
+- `story.act.straight-face.story.held.awake`: “The key turned at first light. You were the one who said “shh, they’re asleep.””
+- `story.act.straight-face.story.held.bluff`: “He paid more than it is worth, thanks to your face. Behind the counter somebody is still quiet.”
+- `story.act.straight-face.story.laugh`: “You both burst out laughing. He never told the others why.”
+- `story.act.straight-face.story.laugh.awake`: “You both got the giggles at four in the morning, and after that nobody was tired.”
+- `story.act.straight-face.story.laugh.bluff`: “He laughed first. By midnight you were half and half, over one glass of tea.”
+- `story.act.straight-face.story.told`: “You said it out loud. It went quiet, then somebody laughed, and then the whole bus.”
+- `story.act.straight-face.story.told.awake`: “You let your eyes close at last. In the morning there was a blanket on you.”
+- `story.act.straight-face.story.told.bluff`: “You smiled and said “I’ll take it.” That was not the plan. Now you have a kiosk.”
+- `story.act.straight-face.title`: “Straight face”
+- `story.act.straight-face.title.awake`: “Eyes open”
+- `story.act.straight-face.title.bluff`: “What is it worth”
+- `story.act.straight-face.touch`: “Your thumb on whatever gives you away”
+- `story.act.straight-face.touch.awake`: “Your thumb on whatever falls, and push it up”
+- `story.act.straight-face.verb`: “Hold it”
+- `story.act.straight-face.verb.awake`: “Stay up”
 - `story.act.swap-wall.cut.1`: “Two packs, one missing man”
 - `story.act.swap-wall.cut.2`: “Whoever blinks first pays”
 - `story.act.swap-wall.detail`: “Flick your doubles past and watch their eyes. They say “got” even when they need it. The face slips? Pull that card down. Then three throws at the wall: nearest wins.”
-- `story.act.swap-wall.how`: “Flick through. Watch the face. Pull the right one.”
-- `story.act.swap-wall.story.none`: “They walked off with his best double. They always do.”
-- `story.act.swap-wall.story.some`: “Two new faces in the album. One of them cost him a lie.”
+- `story.act.swap-wall.story.none`: “They walked off with your best double. They always do.”
+- `story.act.swap-wall.story.some`: “Two new faces in the album. One of them cost somebody a lie.”
 - `story.act.swap-wall.title`: “Got, got, need”
 - `story.act.swap-wall.touch`: “Flick up for the next. Pull down to offer.”
 - `story.act.swap-wall.verb`: “Swap”
+- `story.act.three-windows.cut.1`: “Seven in the evening”
+- `story.act.three-windows.cut.1.four`: “Forty people, one gate”
+- `story.act.three-windows.cut.1.night`: “The third night”
+- `story.act.three-windows.cut.1.row`: “It all happens this week”
+- `story.act.three-windows.cut.1.week`: “Day one without sleep”
+- `story.act.three-windows.cut.2`: “Each of them said: only you”
+- `story.act.three-windows.cut.2.four`: “Four rooms, one week”
+- `story.act.three-windows.cut.2.night`: “A phone, a press, a child”
+- `story.act.three-windows.cut.2.row`: “Kick-off is at eight”
+- `story.act.three-windows.cut.2.week`: “Enough for one door only”
+- `story.act.three-windows.cut.3`: “And there is one of you”
+- `story.act.three-windows.cut.3.four`: “They all ask where you are”
+- `story.act.three-windows.cut.3.night`: “And one pair of hands”
+- `story.act.three-windows.cut.3.row`: “And the row has to be full”
+- `story.act.three-windows.cut.3.week`: “And the walls are closing”
+- `story.act.three-windows.detail`: “The rooms share one evening. Drag the wall between two, or tap a room: you go where it is widest. The others wait, and it shows. Hold a room and your friend goes there.”
+- `story.act.three-windows.story.all`: “They all came out and found each other on one step: the office, the coat and the empty chair. Somebody had cut a watermelon.”
+- `story.act.three-windows.story.all.four`: “Four rooms came out on the same beat. Forty people, and nobody was lost.”
+- `story.act.three-windows.story.all.night`: “By morning the phone was quiet, the paper was dry and the child was asleep. So were you, on the stairs.”
+- `story.act.three-windows.story.all.row`: “At kick-off the row was full. Nobody in it knew what that took.”
+- `story.act.three-windows.story.all.week`: “You looked each of them in the eye. Then you went home and slept in your shoes.”
+- `story.act.three-windows.story.bank`: “The numbers add up. You did not see one face all week.”
+- `story.act.three-windows.story.cards`: “Every card is on its seat, and you know who he was looking at.”
+- `story.act.three-windows.story.cloth`: “It is the best cloth you ever made. One of you is still out there looking for the gate.”
+- `story.act.three-windows.story.drum`: “You kept the beat. The rooms that could not hear it did what they could.”
+- `story.act.three-windows.story.home`: “You did up the top button. The rest of the evening managed without you.”
+- `story.act.three-windows.story.late`: “You ran between three doors and did not stand in any of them.”
+- `story.act.three-windows.story.late.four`: “Everybody got a minute of you. Nobody got you.”
+- `story.act.three-windows.story.late.night`: “The power went, the paper stuck, and somebody sat in the dark and waited for you to see.”
+- `story.act.three-windows.story.late.row`: “You were in your seat by eight. There was room on both sides.”
+- `story.act.three-windows.story.late.week`: “Seven days, and what you remember is the corridor.”
+- `story.act.three-windows.story.line`: “You put the phone down and saw the small suitcase. It is back in the cupboard.”
+- `story.act.three-windows.story.match`: “You sat in the chair he had kept. At home a coat was buttoned without you.”
+- `story.act.three-windows.story.mics`: “Everybody heard your sentence. The ones it was about heard it on the radio.”
+- `story.act.three-windows.story.own`: “The row did without you tonight. They moved up, left a place, and did not ask.”
+- `story.act.three-windows.story.paper`: “The paper came out on time. At home one window was still lit.”
+- `story.act.three-windows.story.pot`: “Soup for ten, the two of you. He told you at the last spoon.”
+- `story.act.three-windows.story.road`: “You went and brought him back. The rest got done without you, crooked and loud.”
+- `story.act.three-windows.story.sleep`: “You stayed until the breathing got slow. The press waited, and so did the bill.”
+- `story.act.three-windows.story.sofa`: “The sofa is in. He has no table yet, so you ate on it.”
+- `story.act.three-windows.story.team`: “You said it to them yourself, in the dressing room. In the morning they turned up.”
+- `story.act.three-windows.story.ward`: “You held somebody two hours old and did not think about the time.”
+- `story.act.three-windows.story.work`: “The report went out on time. The coat went back on its hook.”
+- `story.act.three-windows.title`: “Three windows”
+- `story.act.three-windows.title.four`: “Four rooms, one gate”
+- `story.act.three-windows.title.night`: “The third night”
+- `story.act.three-windows.title.row`: “The whole row”
+- `story.act.three-windows.title.week`: “Seven days awake”
+- `story.act.three-windows.touch`: “Drag a wall. The wide room gets you.”
+- `story.act.three-windows.verb`: “Go in”
+- `story.act.through-crowd.cut.1`: “Backs. Hundreds of them.”
+- `story.act.through-crowd.cut.1.against`: “All of them, coming this way”
+- `story.act.through-crowd.cut.1.legs`: “The whole end is moving”
+- `story.act.through-crowd.cut.2`: “One paper, folded in four”
+- `story.act.through-crowd.cut.2.against`: “The scarf goes inside”
+- `story.act.through-crowd.cut.2.legs`: “One bag that you know”
+- `story.act.through-crowd.cut.3`: “And you, behind all of them”
+- `story.act.through-crowd.cut.3.against`: “Your street is over there”
+- `story.act.through-crowd.cut.3.legs`: “And you, as high as a knee”
+- `story.act.through-crowd.detail`: “Put your thumb between two bodies and pull one aside, gently. The gap is open while you hold. Pull too far and he turns round. Stand still and the crowd takes you along.”
+- `story.act.through-crowd.story.across`: “You went through all of them. On the other side it was quiet.”
+- `story.act.through-crowd.story.before`: “You got to him before the goal. He did not look, he only made room.”
+- `story.act.through-crowd.story.carried`: “The street took you back one corner. You waited in a doorway till the song was gone.”
+- `story.act.through-crowd.story.goal`: “You were among strangers when it went in. Every one of them hugged you.”
+- `story.act.through-crowd.story.kept`: “You came out of it without your shoes, and you never lost sight of him.”
+- `story.act.through-crowd.story.lost`: “For one minute you were nobody’s. Then a hand came down through all of it.”
+- `story.act.through-crowd.story.over`: “A man you did not know held you up, and over all the heads Dad saw you.”
+- `story.act.through-crowd.title`: “Through the bodies”
+- `story.act.through-crowd.title.against`: “The upside-down city”
+- `story.act.through-crowd.title.legs`: “The wave”
+- `story.act.through-crowd.title.rows`: “Folded in four”
+- `story.act.through-crowd.touch`: “Thumb into the gap. Pull one body aside, and hold.”
+- `story.act.through-crowd.verb`: “Slip in”
 - `story.act.tier.clean`: “Clean”
-- `story.act.tier.clean.line`: “Not a thing wrong. That one stays with you.”
 - `story.act.tier.missed`: “Missed”
-- `story.act.tier.missed.line`: “Not this time. Go again, or let it go.”
 - `story.act.tier.scrappy`: “Scrappy”
-- `story.act.tier.scrappy.line`: “Done, not pretty. It counts.”
-- `story.act.verdict.clean`: “Not a thing wrong.”
-- `story.act.verdict.missed`: “Not this time. One more go?”
-- `story.act.verdict.scrappy`: “Done, not pretty. Beat it?”
+- `story.act.turn-and-take.cut.1`: “Last day in the old place”
+- `story.act.turn-and-take.cut.1.leak`: “A pipe went. Match tonight”
+- `story.act.turn-and-take.cut.1.up`: “Tomorrow we open”
+- `story.act.turn-and-take.cut.2`: “The van takes three”
+- `story.act.turn-and-take.cut.2.leak`: “Where’s it coming from?”
+- `story.act.turn-and-take.cut.2.up`: “This is what we saved”
+- `story.act.turn-and-take.cut.3`: “Whose comes first?”
+- `story.act.turn-and-take.cut.3.leak`: “Everywhere.”
+- `story.act.turn-and-take.cut.3.up`: “Is it straight?”
+- `story.act.turn-and-take.detail`: “Slow where it is rusty, quick once it is free. What you let go of falls, and everybody hears. The heavy one waits for more hands. A tap is a quarter turn.”
+- `story.act.turn-and-take.story.dad`: “Dad pushed the old seat with one hand. It held. Then he sat down.”
+- `story.act.turn-and-take.story.dry`: “The floor is wet, the pipe is not. They play here tonight.”
+- `story.act.turn-and-take.story.empty`: “The van went home empty. Nobody said a word on the way.”
+- `story.act.turn-and-take.story.floor`: “Morning got there first. You opened with half a wall, sitting on the floor.”
+- `story.act.turn-and-take.story.full`: “The van is full and the light is gone. What stayed on the wall stays there.”
+- `story.act.turn-and-take.story.hand`: “The bolt was gone, so it was your hand. You heard the whole match from there.”
+- `story.act.turn-and-take.story.plank`: “A plank on two tins, and the small one got there first. Best seat in the place.”
+- `story.act.turn-and-take.story.some`: “It got dark before the van was full. You took what you could carry.”
+- `story.act.turn-and-take.story.yard`: “Too much water. The match moved to the yard, under the lights of the cars.”
+- `story.act.turn-and-take.title`: “Take it with you”
+- `story.act.turn-and-take.title.leak`: “Water coming in”
+- `story.act.turn-and-take.title.up`: “The night before”
+- `story.act.turn-and-take.touch`: “Circle the bolt till it gives. Finger still down, carry it.”
+- `story.act.turn-and-take.verb`: “Turn”
 
 ### `story.act3d`
 
@@ -8577,6 +9920,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.bus.hint.door`: “Whoever you leave will remember it.”
 - `story.act3d.bus.hint.load`: “Big things first, soft things last.”
 - `story.act3d.bus.say.cake`: “That was my mother’s cake.”
+- `story.act3d.bus.say.driver`: “Quarter past, the door closes.”
 - `story.act3d.bus.say.end.kept`: “Everybody is on. Even him.”
 - `story.act3d.bus.say.end.left`: “He is still running. Do not look.”
 - `story.act3d.bus.say.first`: “You load. I will just talk.”
@@ -8604,10 +9948,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.cab.moan.him`: “Not beside him. Not tonight.”
 - `story.act3d.cab.moan.knee`: “Not on this knee!”
 - `story.act3d.cab.moan.legs`: “And my legs?”
-- `story.act3d.cab.moan.window`: “A window. Now. Or it is bad.”
+- `story.act3d.cab.moan.window`: “A window. Now. Or I’ll be sick.”
 - `story.act3d.cab.say.first`: “Four. Not one more. Quickly.”
 - `story.act3d.cab.say.left`: “Hey! And me?”
 - `story.act3d.cab.say.pool`: “Five? I did not see that.”
+- `story.act3d.cab.say.walk`: “I’ll walk. I know the way.”
 - `story.act3d.call.against`: “With the coat”
 - `story.act3d.call.alley`: “Shortcut!”
 - `story.act3d.call.allin`: “Like a glove”
@@ -8637,7 +9982,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.clean`: “Clean as a whistle”
 - `story.act3d.call.close`: “Too close!”
 - `story.act3d.call.coat`: “The coat!”
-- `story.act3d.call.conceded`: “In”
+- `story.act3d.call.conceded`: “He scored”
 - `story.act3d.call.corner`: “Corner shut”
 - `story.act3d.call.cut`: “Cut in two!”
 - `story.act3d.call.deadend`: “Dead end”
@@ -8652,12 +9997,39 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.empty`: “Nothing”
 - `story.act3d.call.exact`: “In the hands”
 - `story.act3d.call.eyes`: “The eyes!”
+- `story.act3d.call.face-held`: “Not a muscle”
 - `story.act3d.call.fined`: “He saw it all”
 - `story.act3d.call.fire`: “Light it!”
 - `story.act3d.call.first`: “First!”
 - `story.act3d.call.fits`: “It fits!”
 - `story.act3d.call.flagin`: “Over the knees”
 - `story.act3d.call.flagout`: “Out of the window!”
+- `story.act3d.call.flight-back`: “One turned back”
+- `story.act3d.call.flight-burst`: “Everywhere!”
+- `story.act3d.call.flight-collar`: “Your collar!”
+- `story.act3d.call.flight-cut-off`: “They knew that one”
+- `story.act3d.call.flight-heard`: “That one”
+- `story.act3d.call.flight-hug`: “Same to you”
+- `story.act3d.call.flight-jaw`: “Teeth!”
+- `story.act3d.call.flight-lace`: “The lace!”
+- `story.act3d.call.flight-lion`: “A lion?!”
+- `story.act3d.call.flight-loose`: “Loose!”
+- `story.act3d.call.flight-lost`: “Not that way”
+- `story.act3d.call.flight-near`: “That close”
+- `story.act3d.call.flight-note`: “That one’s yours”
+- `story.act3d.call.flight-other-drum`: “Not yours”
+- `story.act3d.call.flight-ours`: “It rattles!”
+- `story.act3d.call.flight-over`: “Up on the awnings”
+- `story.act3d.call.flight-page`: “That’s a piece of it”
+- `story.act3d.call.flight-quiet`: “Quiet here”
+- `story.act3d.call.flight-sheet`: “Right on them”
+- `story.act3d.call.flight-short`: “Short cut”
+- `story.act3d.call.flight-side`: “He’s got that side”
+- `story.act3d.call.flight-sign`: “He was here”
+- `story.act3d.call.flight-slipped`: “Out”
+- `story.act3d.call.flight-tied`: “Tied”
+- `story.act3d.call.flight-trip`: “Ow”
+- `story.act3d.call.flight-turned`: “Inside out”
 - `story.act3d.call.floor`: “On the floor”
 - `story.act3d.call.flowing`: “Like a pro”
 - `story.act3d.call.found`: “He found you”
@@ -8693,8 +10065,20 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.lastcall`: “Last chance!”
 - `story.act3d.call.late`: “Too late”
 - `story.act3d.call.late3`: “Late!”
-- `story.act3d.call.leftone`: “Without somebody”
+- `story.act3d.call.leftone`: “Somebody’s left”
 - `story.act3d.call.letgo`: “You let go”
+- `story.act3d.call.level.air`: “Only air”
+- `story.act3d.call.level.answer`: “He answered!”
+- `story.act3d.call.level.bench`: “Over there”
+- `story.act3d.call.level.brought`: “Found”
+- `story.act3d.call.level.eyes`: “There he is”
+- `story.act3d.call.level.gone`: “Gone”
+- `story.act3d.call.level.level`: “Eye level”
+- `story.act3d.call.level.note`: “That’s the one!”
+- `story.act3d.call.level.shoe`: “His shoe”
+- `story.act3d.call.level.stood`: “A hand”
+- `story.act3d.call.level.sung`: “Everybody!”
+- `story.act3d.call.level.twin`: “Not him”
 - `story.act3d.call.lost`: “One’s gone!”
 - `story.act3d.call.loud`: “Louder!”
 - `story.act3d.call.made`: “On the bus!”
@@ -8719,6 +10103,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.onemore`: “One more. Double”
 - `story.act3d.call.ontime`: “Before the teams come out”
 - `story.act3d.call.over`: “Under the bridge!”
+- `story.act3d.call.panes-dark`: “Lights out”
+- `story.act3d.call.panes-day`: “Another day”
+- `story.act3d.call.panes-last`: “All at once”
+- `story.act3d.call.panes-late`: “Too late”
+- `story.act3d.call.panes-laugh`: “They can’t stop”
+- `story.act3d.call.panes-saw`: “You noticed”
+- `story.act3d.call.panes-send`: “He is on it”
+- `story.act3d.call.panes-there`: “You came”
 - `story.act3d.call.pass`: “Found him!”
 - `story.act3d.call.passed`: “He is past”
 - `story.act3d.call.passedit`: “He watched it go by”
@@ -8779,11 +10171,29 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.squeezed`: “Doors shut. Barely”
 - `story.act3d.call.stands`: “It stands!”
 - `story.act3d.call.station`: “You stopped”
+- `story.act3d.call.steward`: “The steward has it”
 - `story.act3d.call.still`: “Still”
 - `story.act3d.call.tea`: “The tea!”
 - `story.act3d.call.theirs`: “To the wrong shirt”
 - `story.act3d.call.thelot`: “All yours”
 - `story.act3d.call.three`: “Now!”
+- `story.act3d.call.throng-across`: “Across”
+- `story.act3d.call.throng-dad`: “Dad”
+- `story.act3d.call.throng-found`: “Found”
+- `story.act3d.call.throng-free`: “Free”
+- `story.act3d.call.throng-goal`: “Goal!”
+- `story.act3d.call.throng-held`: “You held on”
+- `story.act3d.call.throng-scarf`: “The scarf is out”
+- `story.act3d.call.throng-seen`: “He saw you”
+- `story.act3d.call.throng-shoe`: “A shoe!”
+- `story.act3d.call.throng-snag`: “The scarf!”
+- `story.act3d.call.throng-swept.against`: “Carried back”
+- `story.act3d.call.throng-swept.legs`: “Carried along”
+- `story.act3d.call.throng-swept.rows`: “Carried along”
+- `story.act3d.call.throng-tuck`: “Hidden”
+- `story.act3d.call.throng-wrong.against`: “Pushed aside”
+- `story.act3d.call.throng-wrong.legs`: “Not his bag”
+- `story.act3d.call.throng-wrong.rows`: “Not that way”
 - `story.act3d.call.timid`: “Faster”
 - `story.act3d.call.told`: “He told you all of it”
 - `story.act3d.call.tooearly`: “Too early”
@@ -8812,14 +10222,18 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.woke`: “Shhh!”
 - `story.act3d.call.wrongdoor`: “Wrong door”
 - `story.act3d.capo.ctl.call`: “Call”
-- `story.act3d.capo.goal.call`: “Hold, and lift on the drum”
+- `story.act3d.capo.goal.call`: “Hold, and let go on the drum”
 - `story.act3d.capo.goal.done`: “Now you can turn round”
 - `story.act3d.capo.goal.goal`: “Do not look back”
 - `story.act3d.capo.goal.last`: “Last song. All of them”
+- `story.act3d.capo.goal.palm`: “Hold. Open palm, no voice”
 - `story.act3d.capo.goal.turn`: “One side is fading. Turn to them”
+- `story.act3d.capo.goal.word`: “Now let go on the drum”
+- `story.act3d.capo.goal.wrong`: “Wrong song. Turn to them”
 - `story.act3d.capo.hint`: “Fewer calls, on the drum.”
 - `story.act3d.capo.say.goal`: “Goal! We scored! Look at them!”
 - `story.act3d.capo.say.start`: “You face them. I have the drum.”
+- `story.act3d.capo.say.wrong`: “Wrong song! Stop them!”
 - `story.act3d.caps.ctl.push`: “Hold, let go”
 - `story.act3d.caps.goal.end`: “Caps up”
 - `story.act3d.caps.goal.his`: “His turn”
@@ -8839,10 +10253,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.caps.say.yours`: “Lucky wind.”
 - `story.act3d.carry.goal.done`: “Crates down”
 - `story.act3d.carry.goal.hold`: “Hold to walk”
-- `story.act3d.carry.goal.lean`: “It’s leaning — slide under it”
+- `story.act3d.carry.goal.lean`: “It’s leaning. Slide to that side”
 - `story.act3d.carry.goal.walk`: “Get the crates to the stall”
 - `story.act3d.carry.goal.wind`: “Wind! Keep it straight”
 - `story.act3d.carry.hint`: “Stop and let him pass. Slow on the wet.”
+- `story.act3d.carry.say.fall`: “Wood is wood. Show me the sleeve.”
+- `story.act3d.carry.say.home`: “Three more steps. I’ve got them.”
+- `story.act3d.carry.say.kerb`: “Kerb! Easy with the shirts!”
+- `story.act3d.carry.say.wet`: “It’s wet there. Slowly.”
 - `story.act3d.chant.ctl.left`: “Left”
 - `story.act3d.chant.ctl.mid`: “Middle”
 - `story.act3d.chant.ctl.right`: “Right”
@@ -8878,45 +10296,214 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.convoy.say.join2`: “Is that your barber?”
 - `story.act3d.convoy.say.tyres.left`: “At the tyres, left.”
 - `story.act3d.convoy.say.tyres.right`: “At the tyres, right.”
-- `story.act3d.do.alley-run`: “Bring them through, and what they carry”
-- `story.act3d.do.alley-run.friend`: “Get him in without a ticket”
-- `story.act3d.do.alley-run.pyro`: “Two boxes, two torches”
 - `story.act3d.do.ball-back`: “Give it back to ours, fast”
-- `story.act3d.do.banner-crew`: “Raise it over the whole end”
-- `story.act3d.do.bus-list`: “Everything in, and the right ones on”
-- `story.act3d.do.capo-lead`: “Keep the whole end singing”
 - `story.act3d.do.cloth-roll`: “Paint the cloth before morning”
 - `story.act3d.do.convoy-ride`: “Get there with all of them”
 - `story.act3d.do.convoy-ride.market`: “Remember the way he told you”
-- `story.act3d.do.dads-hand`: “Get home on his hand”
 - `story.act3d.do.derby-eve`: “Wake the hotel, and be gone”
-- `story.act3d.do.drive-dad`: “Get him there, and hear him out”
-- `story.act3d.do.first-touch`: “Draw the pass, then go”
-- `story.act3d.do.four-journeys`: “Run. Catch the bus before it goes”
-- `story.act3d.do.four-journeys.leave`: “Away from here”
-- `story.act3d.do.four-journeys.street`: “First to the chalk line on the corner”
+- `story.act3d.do.eye-level`: “Find him before the match does”
+- `story.act3d.do.eye-level.third`: “This time it is your father”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
-- `story.act3d.do.hold-result`: “Do not let him past”
-- `story.act3d.do.last-bus`: “Run. Catch the bus before it goes”
-- `story.act3d.do.last-bus.leave`: “Away from here”
-- `story.act3d.do.last-bus.street`: “First to the chalk line on the corner”
+- `story.act3d.do.hold-tongue`: “Mum asks. Don’t say it yet”
+- `story.act3d.do.hold-tongue.board`: “Not a word while they pass”
+- `story.act3d.do.hold-tongue.dad`: “He asks once. Take your time”
+- `story.act3d.do.hold-tongue.ofir`: “He is telling you something”
+- `story.act3d.do.hold-tongue.scarf`: “It’s under your coat. She asks”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
 - `story.act3d.do.march-walk.dad`: “Clap with the drum”
-- `story.act3d.do.mosaic-raise`: “Turn the whole end into your picture”
-- `story.act3d.do.on-shoulders`: “Show them their first match”
-- `story.act3d.do.one-taxi`: “Everybody in one cab, and the flag”
-- `story.act3d.do.penalty-wall`: “One touch each, off the wall”
-- `story.act3d.do.press-night`: “Fill a bag with paper snow”
-- `story.act3d.do.raid-slip`: “Get past the torch”
-- `story.act3d.do.roof-run`: “Bring the voice back”
+- `story.act3d.do.run-for-it`: “Get away through the yards”
+- `story.act3d.do.run-for-it.bait`: “Lead them away”
+- `story.act3d.do.run-for-it.catch`: “Get the paper back”
+- `story.act3d.do.run-for-it.crowd`: “Follow the man who limps”
+- `story.act3d.do.run-for-it.market`: “Catch the man with the bag”
+- `story.act3d.do.run-for-it.retell`: “Show them how it was”
+- `story.act3d.do.run-for-it.sound`: “Follow the drum”
+- `story.act3d.do.run-for-it.their-street`: “Get out of their street”
+- `story.act3d.do.run-for-it.yards`: “Get away through the yards”
 - `story.act3d.do.shelter-shift`: “Let the dog choose you”
-- `story.act3d.do.shirt-rescue`: “Carry the crates without dropping one”
 - `story.act3d.do.stall-shift`: “Sell the board before kick-off”
-- `story.act3d.do.storeroom-raid`: “Take their banner without a sound”
-- `story.act3d.do.street-football`: “Beat your mate, bins for posts”
+- `story.act3d.do.straight-face`: “Don’t let your face show it”
+- `story.act3d.do.straight-face.awake`: “Stay awake until the door”
+- `story.act3d.do.straight-face.bluff`: “Let your face give no price”
+- `story.act3d.do.straight-face.bus`: “Don’t let your face show it”
 - `story.act3d.do.swap-wall`: “Get the missing man off them”
-- `story.act3d.do.terrace-echo`: “Start it in your row, and bring the end with you”
-- `story.act3d.do.tile-flick`: “Closest to the wall wins”
+- `story.act3d.do.three-windows`: “Be in three places at once”
+- `story.act3d.do.three-windows.four`: “Keep all four rooms going”
+- `story.act3d.do.three-windows.night`: “Get the house to morning”
+- `story.act3d.do.three-windows.row`: “Be there for all of them”
+- `story.act3d.do.three-windows.week`: “Hold it for seven days”
+- `story.act3d.do.through-crowd`: “Find him among the backs”
+- `story.act3d.do.through-crowd.against`: “Get across, scarf hidden”
+- `story.act3d.do.through-crowd.legs`: “Follow Dad’s bag”
+- `story.act3d.do.through-crowd.rows`: “Find Dad’s newspaper”
+- `story.act3d.do.turn-and-take`: “Save three before dark”
+- `story.act3d.do.turn-and-take.leak`: “Stop the water by hand”
+- `story.act3d.do.turn-and-take.up`: “Put the place together”
+- `story.act3d.face.ctl.brow`: “Brow”
+- `story.act3d.face.ctl.let`: “Let it out”
+- `story.act3d.face.ctl.lids`: “Eyes”
+- `story.act3d.face.ctl.mouth`: “Mouth”
+- `story.act3d.face.goal.away`: “He saw. He looks away”
+- `story.act3d.face.goal.breath`: “Breathe. One more”
+- `story.act3d.face.goal.end`: “And that was that”
+- `story.act3d.face.goal.hand`: “He knows. A hand on you”
+- `story.act3d.face.goal.last`: “Hold it, or let it out”
+- `story.act3d.face.goal.last-awake`: “Hold on, or let them close”
+- `story.act3d.face.goal.laugh`: “You both crack up”
+- `story.act3d.face.goal.play`: “Hold what gives you away”
+- `story.act3d.face.goal.play-awake`: “Push up whatever falls”
+- `story.act3d.face.goal.play-bluff`: “Your face wants to talk”
+- `story.act3d.face.goal.show`: “They’re all behind you”
+- `story.act3d.face.goal.show-awake`: “It’s a long time till light”
+- `story.act3d.face.goal.show-bluff`: “He is about to offer”
+- `story.act3d.face.hint`: “Thumb on it, hold until it passes”
+- `story.act3d.face.hint-awake`: “Thumb on it, and keep pushing up”
+- `story.act3d.face.say.awake.1`: “Did you hear that?”
+- `story.act3d.face.say.awake.2`: “What time is it now?”
+- `story.act3d.face.say.awake.3`: “Is that them?”
+- `story.act3d.face.say.awake.4`: “Tell me about the match.”
+- `story.act3d.face.say.awake.5`: “Your eyes were closed.”
+- `story.act3d.face.say.awake.6`: “Are they still far?”
+- `story.act3d.face.say.awake.away`: “Fine. I’ll watch the door.”
+- `story.act3d.face.say.awake.big`: “The lamp went out!”
+- `story.act3d.face.say.awake.breath`: “It’s getting light.”
+- `story.act3d.face.say.awake.first`: “Are you awake?”
+- `story.act3d.face.say.awake.hand`: “Hey. You promised.”
+- `story.act3d.face.say.awake.held`: “You waited up? All night?”
+- `story.act3d.face.say.awake.last`: “The door! Are you awake?”
+- `story.act3d.face.say.awake.laugh`: “You snored! Sitting up!”
+- `story.act3d.face.say.awake.told`: “Shh. Let them sleep.”
+- `story.act3d.face.say.bluff.1`: “Fine. A bit more, then.”
+- `story.act3d.face.say.bluff.2`: “And if I pay tonight?”
+- `story.act3d.face.say.bluff.3`: “The roof leaks, you know.”
+- `story.act3d.face.say.bluff.4`: “You’re in a hurry. I can see.”
+- `story.act3d.face.say.bluff.5`: “Who sells papers these days?”
+- `story.act3d.face.say.bluff.6`: “More. And that’s a lot.”
+- `story.act3d.face.say.bluff.away`: “I need some air.”
+- `story.act3d.face.say.bluff.big`: “Double. Cash. Now.”
+- `story.act3d.face.say.bluff.breath`: “Breathe. He’s sweating too.”
+- `story.act3d.face.say.bluff.first`: “So you want it too.”
+- `story.act3d.face.say.bluff.hand`: “You want it more than I do.”
+- `story.act3d.face.say.bluff.held`: “You win. I’ll pay it.”
+- `story.act3d.face.say.bluff.last`: “Last word. Look at me.”
+- `story.act3d.face.say.bluff.laugh`: “You don’t have a penny!”
+- `story.act3d.face.say.bluff.told`: “You know what? I’ll take it.”
+- `story.act3d.face.say.bus.1`: “Why aren’t you singing?”
+- `story.act3d.face.say.bus.2`: “Which street, exactly?”
+- `story.act3d.face.say.bus.3`: “I know you from somewhere.”
+- `story.act3d.face.say.bus.4`: “Who did you come with?”
+- `story.act3d.face.say.bus.5`: “Start us a song. Go on.”
+- `story.act3d.face.say.bus.6`: “What’s so funny out there?”
+- `story.act3d.face.say.bus.away`: “I didn’t see a thing.”
+- `story.act3d.face.say.bus.big`: “Quiet! The radio… no. They scored.”
+- `story.act3d.face.say.bus.breath`: “Me neither. Keep singing.”
+- `story.act3d.face.say.bus.first`: “You’re new here. Where from?”
+- `story.act3d.face.say.bus.hand`: “Easy. Everybody has a home.”
+- `story.act3d.face.say.bus.held`: “Next time we sit together.”
+- `story.act3d.face.say.bus.last`: “Look at me. Whose are you?”
+- `story.act3d.face.say.bus.laugh`: “You’re not one of us, are you?”
+- `story.act3d.face.say.bus.told`: “Yours? No. The other ones.”
+- `story.act3d.flight.ctl.bigger`: “Bigger”
+- `story.act3d.flight.ctl.down`: “Slide”
+- `story.act3d.flight.ctl.friend-l`: “Friend, left”
+- `story.act3d.flight.ctl.friend-r`: “Friend, right”
+- `story.act3d.flight.ctl.hug`: “Hug back”
+- `story.act3d.flight.ctl.lace`: “Tie the lace”
+- `story.act3d.flight.ctl.left`: “Left”
+- `story.act3d.flight.ctl.listen`: “Listen”
+- `story.act3d.flight.ctl.right`: “Right”
+- `story.act3d.flight.ctl.shirt`: “Turn the shirt”
+- `story.act3d.flight.ctl.take`: “Take the sheet”
+- `story.act3d.flight.ctl.up`: “Jump”
+- `story.act3d.flight.goal.bait`: “Close enough to follow”
+- `story.act3d.flight.goal.bait.last`: “Far enough. Where to?”
+- `story.act3d.flight.goal.catch`: “Close on the paper”
+- `story.act3d.flight.goal.catch.last`: “It’s all over the ground”
+- `story.act3d.flight.goal.crowd`: “Keep him in sight”
+- `story.act3d.flight.goal.crowd.last`: “There he goes”
+- `story.act3d.flight.goal.market`: “Close on the bag”
+- `story.act3d.flight.goal.market.last`: “The bag burst”
+- `story.act3d.flight.goal.retell`: “Make them see it”
+- `story.act3d.flight.goal.retell.last`: “And how did it end?”
+- `story.act3d.flight.goal.sound`: “Where is it coming from?”
+- `story.act3d.flight.goal.sound.last`: “That’s your drum”
+- `story.act3d.flight.goal.their-street`: “Out of their street”
+- `story.act3d.flight.goal.their-street.last`: “The bus is moving”
+- `story.act3d.flight.goal.yards`: “Don’t let them reach you”
+- `story.act3d.flight.goal.yards.last`: “A wall. Now what?”
+- `story.act3d.flight.hint.bait`: “Too far and they turn back. Hold, and he stops to tie his lace.”
+- `story.act3d.flight.hint.catch`: “Flick a friend and he closes that side.”
+- `story.act3d.flight.hint.crowd`: “Two swipes out of a hug. Or hold, and hug back.”
+- `story.act3d.flight.hint.market`: “Flick a friend and he closes that side. Two at once, and there’s no way out.”
+- `story.act3d.flight.hint.retell`: “Keep your finger down and yesterday gets bigger.”
+- `story.act3d.flight.hint.sound`: “Hold still to listen. Yours has a second, small ring.”
+- `story.act3d.flight.hint.their-street`: “Hold still, once, and the shirt goes inside out. It costs a few metres.”
+- `story.act3d.flight.hint.yards`: “Under a sheet, keep your finger down. Let go and it flies at them.”
+- `story.act3d.flight.say.bait.go`: “That’s him. Come on.”
+- `story.act3d.flight.say.bait.last`: “Finished running?”
+- `story.act3d.flight.say.bait.look`: “Why does he keep stopping?”
+- `story.act3d.flight.say.bait.trip`: “Wait. I’m not a boy.”
+- `story.act3d.flight.say.catch.go`: “They’ve got the paper!”
+- `story.act3d.flight.say.catch.last`: “Get the pieces!”
+- `story.act3d.flight.say.catch.look`: “I’ll go round!”
+- `story.act3d.flight.say.catch.trip`: “Here! Over here!”
+- `story.act3d.flight.say.crowd.go`: “Come here, brother!”
+- `story.act3d.flight.say.crowd.last`: “Wait. Is that you?”
+- `story.act3d.flight.say.crowd.look`: “Somebody limping? That way.”
+- `story.act3d.flight.say.crowd.trip`: “Tonight you’re dancing!”
+- `story.act3d.flight.say.market.go`: “That’s him. With the bag!”
+- `story.act3d.flight.say.market.last`: “Ours are the old ones!”
+- `story.act3d.flight.say.market.look`: “Awnings! Go over!”
+- `story.act3d.flight.say.market.trip`: “Excuse me! Sorry!”
+- `story.act3d.flight.say.out.basket`: “Thirty kilos? I always said he doesn’t eat.”
+- `story.act3d.flight.say.out.bell`: “I believed you.”
+- `story.act3d.flight.say.out.bench`: “I got told off as well.”
+- `story.act3d.flight.say.out.bought`: “Sit down. We’ll talk price.”
+- `story.act3d.flight.say.out.closed`: “Here. Take it. I’ve got children too.”
+- `story.act3d.flight.say.out.decoy`: “It’s a nice drum. It isn’t ours.”
+- `story.act3d.flight.say.out.doors`: “Who’s shouting? What’s going on?”
+- `story.act3d.flight.say.out.exact`: “So that’s what happened.”
+- `story.act3d.flight.say.out.half-scarf`: “I didn’t mean to tear it.”
+- `story.act3d.flight.say.out.headless`: “That’s your knee. I’m sure of it.”
+- `story.act3d.flight.say.out.home`: “He’s in my house now. Good night.”
+- `story.act3d.flight.say.out.limp`: “Your leg still hurts in winter?”
+- `story.act3d.flight.say.out.lion`: “I saw it too! The lion!”
+- `story.act3d.flight.say.out.mate`: “And then I ran the other way!”
+- `story.act3d.flight.say.out.megaphone`: “Quiet! He wants to say something!”
+- `story.act3d.flight.say.out.melons`: “At least there’s something to eat.”
+- `story.act3d.flight.say.out.money`: “All of it. Count it again.”
+- `story.act3d.flight.say.out.part`: “It’s enough for one of us.”
+- `story.act3d.flight.say.out.pita`: “Sit. You’re blocking the noise.”
+- `story.act3d.flight.say.out.pledge`: “The scarf stays here until you answer.”
+- `story.act3d.flight.say.out.right-way`: “He’s mad. Let him through.”
+- `story.act3d.flight.say.out.sea`: “Is he... swimming?”
+- `story.act3d.flight.say.out.seam`: “Get up. My mother can sew that.”
+- `story.act3d.flight.say.out.seen`: “That’s you? You were there?”
+- `story.act3d.flight.say.out.sheet`: “It worked. They’re fighting a sheet!”
+- `story.act3d.flight.say.out.silent`: “You’re not from here.”
+- `story.act3d.flight.say.out.step`: “Next time wear a coat!”
+- `story.act3d.flight.say.out.stood`: “All right. Your ball’s by the gate.”
+- `story.act3d.flight.say.out.swapped`: “Mine sounds better anyway.”
+- `story.act3d.flight.say.out.ten-steps`: “Go home.”
+- `story.act3d.flight.say.out.told`: “Take it. Quick, before I regret.”
+- `story.act3d.flight.say.out.turned-back`: “No. No, this way. This way!”
+- `story.act3d.flight.say.out.whole`: “Look at your face!”
+- `story.act3d.flight.say.retell.go`: “Tell them! From the start!”
+- `story.act3d.flight.say.retell.last`: “Prove it!”
+- `story.act3d.flight.say.retell.look`: “And then? And then?”
+- `story.act3d.flight.say.retell.trip`: “That’s not how it was!”
+- `story.act3d.flight.say.sound.go`: “That’s ours. I’d know it anywhere.”
+- `story.act3d.flight.say.sound.last`: “Collection.”
+- `story.act3d.flight.say.sound.look`: “Quiet a second.”
+- `story.act3d.flight.say.sound.trip`: “Not now. Not now.”
+- `story.act3d.flight.say.their-street.go`: “Hey. What’s that shirt?”
+- `story.act3d.flight.say.their-street.last`: “Your bus. Run!”
+- `story.act3d.flight.say.their-street.look`: “Where did the shirt go?”
+- `story.act3d.flight.say.their-street.trip`: “Easy, he’s only little!”
+- `story.act3d.flight.say.yards.go`: “Right! Right!”
+- `story.act3d.flight.say.yards.last`: “I’ve got a basket up here.”
+- `story.act3d.flight.say.yards.look`: “Not that way, you two!”
+- `story.act3d.flight.say.yards.trip`: “He’s down! Come on!”
 - `story.act3d.frisk.ctl.breath`: “Hold”
 - `story.act3d.frisk.ctl.hide`: “Hide it”
 - `story.act3d.frisk.ctl.next`: “Next place”
@@ -8924,6 +10511,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.frisk.goal.pick`: “Where does it go?”
 - `story.act3d.frisk.goal.search`: “Hold your breath”
 - `story.act3d.frisk.goal.wait`: “Walk normally”
+- `story.act3d.frisk.goal.watch`: “Watch where his hands go”
 - `story.act3d.frisk.hint`: “Think where his hands never go.”
 - `story.act3d.frisk.say.arms`: “Arms out, please.”
 - `story.act3d.frisk.say.back`: “Down your back. Stand straight, then.”
@@ -8941,6 +10529,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.frisk.say.sleeve`: “Up the sleeve? Very magician.”
 - `story.act3d.frisk.say.sock`: “In the sock. My uncle did that.”
 - `story.act3d.frisk.say.sole`: “In the shoe? You’ll limp all night.”
+- `story.act3d.frisk.say.watch`: “Watch his hands first.”
 - `story.act3d.hand.ctl.go`: “Out of the way”
 - `story.act3d.hand.goal.done`: “Home”
 - `story.act3d.hand.goal.found`: “There he is”
@@ -8969,22 +10558,28 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.hand.tale.3`: “Do not tell Mum about the ice cream.”
 - `story.act3d.how.bus`: “Slide, turn, let go”
 - `story.act3d.how.cab`: “Drag them into the seats”
-- `story.act3d.how.capo`: “Turn, hold, lift on the drum”
+- `story.act3d.how.capo`: “Turn, hold, let go on the drum”
 - `story.act3d.how.caps`: “Pull the cap back, let go”
 - `story.act3d.how.carry`: “Hold to walk. Slide to steady the stack”
 - `story.act3d.how.chant`: “Drag up. Hold. Let go”
 - `story.act3d.how.cloth`: “Drag him over the cloth”
 - `story.act3d.how.convoy.market`: “He says the way once. Ride gently”
 - `story.act3d.how.convoy.parade`: “Your thumb is the throttle”
+- `story.act3d.how.face`: “Thumb on it. Hold until it passes.”
+- `story.act3d.how.face.awake`: “Thumb on it. Push up, keep pushing.”
+- `story.act3d.how.flight`: “He runs by himself. Swipe aside, up, down.”
 - `story.act3d.how.frisk`: “Pick where to hide it”
 - `story.act3d.how.hand`: “Keep your finger on the hands”
+- `story.act3d.how.hush`: “Hold it in. Look slowly. Let go, and he says it.”
 - `story.act3d.how.kick`: “Draw the ball’s way round him”
+- `story.act3d.how.level`: “Your thumb is your height. Down to kneel, sideways to look, still to call.”
 - `story.act3d.how.march.crew`: “Tap a slow, steady beat”
 - `story.act3d.how.march.dad`: “Clap when the drum does”
 - `story.act3d.how.march.fire`: “Slow beat. One light, near the gate”
 - `story.act3d.how.mark`: “Slide with him, flick to tackle”
 - `story.act3d.how.mosaic`: “Sweep your hand over them”
 - `story.act3d.how.moves`: “Draw the ball round them”
+- `story.act3d.how.panes`: “Drag a wall. Hold a room to send a friend”
 - `story.act3d.how.paw`: “Slowly, and let go when he stiffens”
 - `story.act3d.how.press`: “Straight in, then circles”
 - `story.act3d.how.rally`: “One touch: flick when it’s at your foot”
@@ -8999,9 +10594,68 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.sneak.slip`: “Near is quiet, far is loud”
 - `story.act3d.how.stall`: “Slide it over the board”
 - `story.act3d.how.swap`: “Flick up, pull down”
+- `story.act3d.how.throng`: “Thumb into a gap, pull aside, hold”
 - `story.act3d.how.toss`: “Pull back, let go”
+- `story.act3d.how.turn`: “Circle the bolt. Then carry, finger still down”
 - `story.act3d.how.up`: “Slide low to step, touch the pitch to point”
-- `story.act3d.how.wake`: “Lift at three. Then both thumbs”
+- `story.act3d.how.wake`: “Let go at three. Then both thumbs”
+- `story.act3d.hush.ans.board.ball`: “Two hands. It’s older than both of us.”
+- `story.act3d.hush.ans.board.gap`: “Go! The noise is on me.”
+- `story.act3d.hush.ans.board.pal`: “Fifth. Fifth on the bench. Come when I’m first.”
+- `story.act3d.hush.ans.board.seen`: “First time? Then sit. In a seat.”
+- `story.act3d.hush.ans.board.silent`: “You can keep quiet. Look what’s down here.”
+- `story.act3d.hush.ans.dad.hand`: “That sun. Right in the eyes.”
+- `story.act3d.hush.ans.dad.pitch`: “Good answer.”
+- `story.act3d.hush.ans.dad.scarf`: “I didn’t always say, either.”
+- `story.act3d.hush.ans.dad.seen`: “You’re shivering. Come here.”
+- `story.act3d.hush.ans.dad.silent`: “All right. Let’s go home.”
+- `story.act3d.hush.ans.kitchen.ball`: “Then he can come tomorrow and explain.”
+- `story.act3d.hush.ans.kitchen.clock`: “Go and wash.”
+- `story.act3d.hush.ans.kitchen.knee`: “Come here. And bring the needle.”
+- `story.act3d.hush.ans.kitchen.seen`: “And who’s our guest?”
+- `story.act3d.hush.ans.kitchen.silent`: “Sit. Give me that knee.”
+- `story.act3d.hush.ans.ofir.ball`: “Again.”
+- `story.act3d.hush.ans.ofir.face`: “Tomorrow. Right.”
+- `story.act3d.hush.ans.ofir.mark`: “Somebody big’s.”
+- `story.act3d.hush.ans.ofir.seen`: “You know already. Don’t you?”
+- `story.act3d.hush.ans.ofir.silent`: “Never mind.”
+- `story.act3d.hush.ans.scarf.half`: “From the beginning. And sit.”
+- `story.act3d.hush.ans.scarf.her`: “That you left the light on. And that he looked hungry too.”
+- `story.act3d.hush.ans.scarf.plate`: “Your rice. Eat.”
+- `story.act3d.hush.ans.scarf.seen`: “And what’s that under the coat?”
+- `story.act3d.hush.ans.scarf.silent`: “He ate here too. Go to bed.”
+- `story.act3d.hush.ask.board`: “I keep things here that nobody may find. Now you’re one of them.”
+- `story.act3d.hush.ask.dad`: “They asked you whose you are. So what did you say?”
+- `story.act3d.hush.ask.kitchen`: “How much was half a loaf?”
+- `story.act3d.hush.ask.ofir`: “Say somebody found something. Till when is it finding, and since when is it stealing?”
+- `story.act3d.hush.ask.scarf`: “Somebody was here. Very polite. He asked about a boy. Who is he?”
+- `story.act3d.hush.ctl.keep`: “Hold it in”
+- `story.act3d.hush.ctl.look`: “Look on”
+- `story.act3d.hush.ctl.say`: “Say it”
+- `story.act3d.hush.goal.after`: “It’s said”
+- `story.act3d.hush.goal.board`: “Quiet”
+- `story.act3d.hush.goal.dad`: “He asked you something”
+- `story.act3d.hush.goal.kitchen`: “She is waiting”
+- `story.act3d.hush.goal.ofir`: “He isn’t looking at you”
+- `story.act3d.hush.goal.quiet`: “Not a word”
+- `story.act3d.hush.goal.scarf`: “She already knows”
+- `story.act3d.hush.goal.seen`: “It showed”
+- `story.act3d.hush.hint`: “Move only while nobody is looking.”
+- `story.act3d.hush.say.board.ball`: “Can I hold it?”
+- `story.act3d.hush.say.board.gap`: “I’m going. Now!”
+- `story.act3d.hush.say.board.pal`: “Who are you?”
+- `story.act3d.hush.say.dad.hand`: “Yours.”
+- `story.act3d.hush.say.dad.pitch`: “Theirs.”
+- `story.act3d.hush.say.dad.scarf`: “I didn’t say.”
+- `story.act3d.hush.say.kitchen.ball`: “It isn’t mine. It’s my friend’s.”
+- `story.act3d.hush.say.kitchen.clock`: “There was a queue at the baker’s.”
+- `story.act3d.hush.say.kitchen.knee`: “They chased us. I fell with the bread.”
+- `story.act3d.hush.say.ofir.ball`: “Catch!”
+- `story.act3d.hush.say.ofir.face`: “Till tomorrow.”
+- `story.act3d.hush.say.ofir.mark`: “Depends whose it is.”
+- `story.act3d.hush.say.scarf.half`: “It’s mine. Both halves. I’ll tell you.”
+- `story.act3d.hush.say.scarf.her`: “What did you tell him?”
+- `story.act3d.hush.say.scarf.plate`: “No idea.”
 - `story.act3d.kick.goal.dive`: “His turn. Watch his eyes”
 - `story.act3d.kick.goal.goal`: “Score past him”
 - `story.act3d.kick.goal.goal.late`: “He’s quicker now. Bend it”
@@ -9018,12 +10672,71 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.kick.say.saved`: “Mine!”
 - `story.act3d.kick.say.three`: “Fine. Fine! That was good.”
 - `story.act3d.kick.say.you-saved`: “No way! All right, take one more.”
+- `story.act3d.level.ctl.call`: “Call him”
+- `story.act3d.level.ctl.down`: “Kneel”
+- `story.act3d.level.ctl.left`: “Look left”
+- `story.act3d.level.ctl.right`: “Look right”
+- `story.act3d.level.ctl.up`: “Stand up”
+- `story.act3d.level.ctl.whistle`: “Whistle”
+- `story.act3d.level.goal.back`: “Turn right round”
+- `story.act3d.level.goal.brown`: “Brown shoes. Go down”
+- `story.act3d.level.goal.end.bench`: “He was not alone”
+- `story.act3d.level.goal.end.brought`: “By the hand”
+- `story.act3d.level.goal.end.eyes`: “Here”
+- `story.act3d.level.goal.end.stood`: “A hand behind you”
+- `story.act3d.level.goal.end.sung`: “All of them, one name”
+- `story.act3d.level.goal.end.whistle`: “He answered”
+- `story.act3d.level.goal.eyes`: “Down to his eyes”
+- `story.act3d.level.goal.fingers`: “Two fingers. Keep still”
+- `story.act3d.level.goal.forty`: “Forty seconds. Find him”
+- `story.act3d.level.goal.forty.third`: “He always stays behind”
+- `story.act3d.level.goal.gone`: “His hand is gone”
+- `story.act3d.level.goal.heads`: “Only heads. Go down”
+- `story.act3d.level.goal.one`: “One small shoe. Keep still”
+- `story.act3d.level.goal.over`: “Stand up. Over the heads”
+- `story.act3d.level.goal.paper`: “A whistle. Where from?”
+- `story.act3d.level.goal.pick`: “His shoe”
+- `story.act3d.level.goal.shoes`: “His shoes. Look round”
+- `story.act3d.level.goal.still`: “Those shoes. Still, and call”
+- `story.act3d.level.goal.straight`: “Stand up straight”
+- `story.act3d.level.goal.there`: “There he is”
+- `story.act3d.level.goal.through`: “Through them”
+- `story.act3d.level.goal.two`: “Two eyes. Keep still, call”
+- `story.act3d.level.goal.whistle`: “His paper! Whistle back”
+- `story.act3d.level.goal.with`: “Hold his hand”
+- `story.act3d.level.hint`: “Whoever is lost and stands still is easy to find. If you go down to him.”
+- `story.act3d.level.hint.third`: “Down there every shoe is brown. He is taller than that.”
+- `story.act3d.level.say.air`: “That’s only spit. Again.”
+- `story.act3d.level.say.answer`: “That’s his! That’s Grandpa’s whistle!”
+- `story.act3d.level.say.back`: “Grandpa always goes backwards. Turn round.”
+- `story.act3d.level.say.brown`: “That’s not Grandpa. He does a double knot.”
+- `story.act3d.level.say.child`: “Here!”
+- `story.act3d.level.say.crowd`: “[All of them, his name]”
+- `story.act3d.level.say.dad`: “You stood still once. So will he.”
+- `story.act3d.level.say.end.bench`: “He took me for his son. I agreed.”
+- `story.act3d.level.say.end.brought`: “Found him for you. This one’s on me.”
+- `story.act3d.level.say.end.eyes`: “I stood still. Like you.”
+- `story.act3d.level.say.end.eyes.hand`: “You took ages. Can we go in?”
+- `story.act3d.level.say.end.stood`: “You stood still. Good boy.”
+- `story.act3d.level.say.end.sung`: “Did you hear? They sang my song!”
+- `story.act3d.level.say.end.whistle`: “Forty years I’ve been teaching you that.”
+- `story.act3d.level.say.mate`: “I’ll take the other side.”
+- `story.act3d.level.say.meet`: “My shoe went.”
+- `story.act3d.level.say.name.1`: “[His name. It goes up and stays up]”
+- `story.act3d.level.say.name.2`: “[His name again. A few turn round]”
+- `story.act3d.level.say.name.3`: “[Now ten of them are calling him]”
+- `story.act3d.level.say.shoe`: “That’s his.”
+- `story.act3d.level.say.spit`: “Not that way.”
+- `story.act3d.level.say.twin`: “This one’s mine. Same shoes, eh?”
+- `story.act3d.level.say.under`: “[A whistle does not get past the coats]”
+- `story.act3d.level.say.where`: “It’s me. Where are you?”
 - `story.act3d.march.ctl.beat`: “Beat”
 - `story.act3d.march.ctl.hush`: “Hand up”
 - `story.act3d.march.ctl.light`: “Light it”
+- `story.act3d.march.goal.alone`: “Keep it going”
 - `story.act3d.march.goal.dad`: “Clap with the drum”
 - `story.act3d.march.goal.fire`: “Light it when the gate is near”
-- `story.act3d.march.goal.hush`: “Hospital. Hold your hand up”
+- `story.act3d.march.goal.hush`: “Hospital. Hold a finger down”
 - `story.act3d.march.goal.red`: “Red light. Stop the drum”
 - `story.act3d.march.goal.walk`: “A slow, steady beat”
 - `story.act3d.march.hint`: “Faster is not louder.”
@@ -9031,6 +10744,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.march.say.dad`: “Hold my hand. Clap with everybody.”
 - `story.act3d.march.say.first`: “They walk like you drum. Don’t rush.”
 - `story.act3d.march.say.hush`: “The hospital. Quiet now.”
+- `story.act3d.march.say.listen`: “Go on. I’m listening.”
 - `story.act3d.march.say.more0`: “Look behind you. No, look!”
 - `story.act3d.march.say.more1`: “The whole building came down!”
 - `story.act3d.march.say.red`: “It’s red. Let them cross.”
@@ -9046,9 +10760,20 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.mark.goal.won`: “Away!”
 - `story.act3d.mark.hint`: “His body lies. The ball does not.”
 - `story.act3d.mark.say.coach`: “Do not dive in! Stay with him!”
+- `story.act3d.mark.say.count.1`: “One!”
+- `story.act3d.mark.say.count.10`: “Ten!”
+- `story.act3d.mark.say.count.2`: “Two!”
+- `story.act3d.mark.say.count.3`: “Three!”
+- `story.act3d.mark.say.count.4`: “Four!”
+- `story.act3d.mark.say.count.5`: “Five!”
+- `story.act3d.mark.say.count.6`: “Six!”
+- `story.act3d.mark.say.count.7`: “Seven!”
+- `story.act3d.mark.say.count.8`: “Eight!”
+- `story.act3d.mark.say.count.9`: “Nine!”
 - `story.act3d.mark.say.end.drawn`: “We all lost him. Come on.”
 - `story.act3d.mark.say.end.held`: “What a wall you are.”
 - `story.act3d.mark.say.mine`: “Mine!”
+- `story.act3d.mark.say.two`: “Two minutes! Stay up!”
 - `story.act3d.mosaic.ctl.tell`: “Tell him”
 - `story.act3d.mosaic.goal.fix`: “Tap the ones that are backwards”
 - `story.act3d.mosaic.goal.photo`: “Hold it for the photo”
@@ -9074,6 +10799,69 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.moves.say.saved`: “He read you.”
 - `story.act3d.moves.say.three`: “All of them now. Quick feet.”
 - `story.act3d.moves.say.two`: “They’ve put another one back.”
+- `story.act3d.panes.ctl.left`: “Room to the left”
+- `story.act3d.panes.ctl.right`: “Room to the right”
+- `story.act3d.panes.ctl.send`: “Send a friend”
+- `story.act3d.panes.goal.done`: “The evening is over”
+- `story.act3d.panes.goal.go`: “Somebody always gets less. Choose who”
+- `story.act3d.panes.goal.last`: “All of them, now. Choose”
+- `story.act3d.panes.goal.want`: “Somebody is calling. Give him room”
+- `story.act3d.panes.hint`: “The one who says nothing needs you too.”
+- `story.act3d.panes.say.all.four`: “Four rooms, one beat. Did you hear it?”
+- `story.act3d.panes.say.all.night`: “It’s morning. And everything’s still here.”
+- `story.act3d.panes.say.all.row`: “Move up. There’s one more.”
+- `story.act3d.panes.say.all.three`: “All of us on one step. Look.”
+- `story.act3d.panes.say.all.week`: “Seven days. Go to sleep.”
+- `story.act3d.panes.say.bank.end`: “I chose for you. Don’t ask me who.”
+- `story.act3d.panes.say.bank.there`: “Then you tell him. Not me.”
+- `story.act3d.panes.say.bank.want`: “There’s enough for one. Which one?”
+- `story.act3d.panes.say.cards.end`: “I dealt them wrong. I was looking.”
+- `story.act3d.panes.say.cards.there`: “Don’t look now. By the door.”
+- `story.act3d.panes.say.cards.want`: “Third time I’ve counted this pile.”
+- `story.act3d.panes.say.cloth.end`: “We painted it again. It’s worse.”
+- `story.act3d.panes.say.cloth.there`: “Now read it backwards.”
+- `story.act3d.panes.say.cloth.want`: “Who wrote it like that? Come and see!”
+- `story.act3d.panes.say.drum.end`: “I played until I couldn’t feel my hands.”
+- `story.act3d.panes.say.drum.there`: “There. Now it’s a heart.”
+- `story.act3d.panes.say.drum.want`: “I can’t hold the beat on my own.”
+- `story.act3d.panes.say.home.end`: “I did the top one by myself.”
+- `story.act3d.panes.say.home.there`: “You do the top one.”
+- `story.act3d.panes.say.home.want`: “Dad? I’ve got my coat on.”
+- `story.act3d.panes.say.line.end`: “I wanted to see if you’d notice.”
+- `story.act3d.panes.say.line.there`: “Put it down. Look at me a second.”
+- `story.act3d.panes.say.line.want`: “It’s for you. All night, for you.”
+- `story.act3d.panes.say.match.end`: “I told them all the chair was taken.”
+- `story.act3d.panes.say.match.there`: “Sit. Don’t talk. Sit.”
+- `story.act3d.panes.say.match.want`: “I’m keeping your chair! Where are you?”
+- `story.act3d.panes.say.mics.end`: “They wrote it without you.”
+- `story.act3d.panes.say.mics.there`: “Say it. Don’t read it.”
+- `story.act3d.panes.say.mics.want`: “They want a sentence. One.”
+- `story.act3d.panes.say.own.end`: “The light was on till late.”
+- `story.act3d.panes.say.own.there`: “You’re home? At this hour?”
+- `story.act3d.panes.say.paper.end`: “Half of it printed. Half the town knows.”
+- `story.act3d.panes.say.paper.there`: “Hold that side. Slowly.”
+- `story.act3d.panes.say.paper.want`: “It’s jammed again!”
+- `story.act3d.panes.say.pot.end`: “I put it in the freezer. All ten.”
+- `story.act3d.panes.say.pot.there`: “Don’t say anything. Eat.”
+- `story.act3d.panes.say.pot.want`: “Soup for ten. Don’t ask me why.”
+- `story.act3d.panes.say.road.end`: “I found it in the end. Shut.”
+- `story.act3d.panes.say.road.there`: “This way? I swear it moved.”
+- `story.act3d.panes.say.road.want`: “I’m by the bakery. Which one? No idea.”
+- `story.act3d.panes.say.sleep.end`: “I went back to bed by myself.”
+- `story.act3d.panes.say.sleep.there`: “Stay till I’m asleep.”
+- `story.act3d.panes.say.sleep.want`: “I heard something.”
+- `story.act3d.panes.say.sofa.end`: “It’s still on the stairs. I slept there.”
+- `story.act3d.panes.say.sofa.there`: “On three. No, after three.”
+- `story.act3d.panes.say.sofa.want`: “It’s stuck in the stairs. So am I.”
+- `story.act3d.panes.say.team.end`: “Nobody came down. So we went home.”
+- `story.act3d.panes.say.team.there`: “All right. Training’s at nine.”
+- `story.act3d.panes.say.team.want`: “We heard. Now you tell us.”
+- `story.act3d.panes.say.ward.end`: “You should have seen how small.”
+- `story.act3d.panes.say.ward.there`: “Here. Mind the head.”
+- `story.act3d.panes.say.ward.want`: “Any minute now, they said.”
+- `story.act3d.panes.say.work.end`: “I sent it without you. It’s fine.”
+- `story.act3d.panes.say.work.there`: “Good. Here. And here.”
+- `story.act3d.panes.say.work.want`: “It goes out tonight. Are you here?”
 - `story.act3d.paw.ctl.go`: “Gently”
 - `story.act3d.paw.goal.brush`: “Brush with the coat”
 - `story.act3d.paw.goal.end`: “He is still here”
@@ -9125,7 +10913,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.ride.goal.go`: “Push up, gently”
 - `story.act3d.ride.goal.hump`: “A bump. Take it slowly”
 - `story.act3d.ride.goal.soft`: “Keep the tea still. He is talking”
-- `story.act3d.ride.goal.station`: “He wants to stop here. Or drive on”
+- `story.act3d.ride.goal.station`: “He wants to stop here. Stop, or drive on?”
 - `story.act3d.ride.goal.stop`: “Two teas. No hurry”
 - `story.act3d.ride.hint`: “Whoever brakes early never has to brake hard.”
 - `story.act3d.ride.say.end.little`: “Next time I bring a lid.”
@@ -9176,15 +10964,18 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.roof.say.word`: “...Nobody’s waiting for me. Go.”
 - `story.act3d.roof.say.yours`: “Yours. My arm’s fine. It’s just yours.”
 - `story.act3d.rope.ctl.pull`: “Pull”
-- `story.act3d.rope.goal.crooked`: “Crooked — pull on time to level it”
+- `story.act3d.rope.goal.crooked`: “Crooked. Pull on time to level it”
 - `story.act3d.rope.goal.pull`: “Heave on the call”
 - `story.act3d.rope.goal.short`: “Not all the way”
+- `story.act3d.rope.goal.two`: “Hold both ropes”
 - `story.act3d.rope.goal.up`: “It’s up”
 - `story.act3d.rope.goal.wind`: “Gusts! Keep heaving”
 - `story.act3d.rope.hint`: “Watch their hands. Pull with them, not before.”
+- `story.act3d.rope.say.slip`: “It got away! Grab mine!”
+- `story.act3d.rope.say.start`: “And… pull!”
 - `story.act3d.run.ctl.back`: “Go back for him”
 - `story.act3d.run.ctl.sprint`: “Sprint”
-- `story.act3d.run.goal.alley`: “Alley open — cut through”
+- `story.act3d.run.goal.alley`: “Alley open. Cut through”
 - `story.act3d.run.goal.back`: “Go and get him”
 - `story.act3d.run.goal.breath`: “No breath. Walk it off”
 - `story.act3d.run.goal.door`: “Doors shut! Bang on them”
@@ -9207,34 +10998,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.say.stitch`: “Wait… I’ve got a stitch!”
 - `story.act3d.run.say.with`: “Together, then. Come on!”
 - `story.act3d.run.say.won`: “Too slow! Again?”
-- `story.act3d.score.bus`: “on board”
-- `story.act3d.score.cab`: “on the meter”
-- `story.act3d.score.capo`: “answers”
-- `story.act3d.score.caps`: “caps”
-- `story.act3d.score.carry`: “crates”
-- `story.act3d.score.chant`: “songs in a row”
-- `story.act3d.score.cloth`: “painted”
-- `story.act3d.score.convoy`: “riders”
-- `story.act3d.score.frisk`: “Calm”
-- `story.act3d.score.hand`: “heard”
-- `story.act3d.score.kick`: “hits”
-- `story.act3d.score.march`: “people”
-- `story.act3d.score.mark`: “stopped”
-- `story.act3d.score.mosaic`: “cards”
-- `story.act3d.score.moves`: “goals”
-- `story.act3d.score.paw`: “trust”
-- `story.act3d.score.press`: “sheets”
-- `story.act3d.score.rally`: “points”
-- `story.act3d.score.ride`: “stories”
-- `story.act3d.score.roof`: “heard”
-- `story.act3d.score.rope`: “in time”
-- `story.act3d.score.run`: “metres”
-- `story.act3d.score.sneak`: “through”
-- `story.act3d.score.stall`: “in the tin”
-- `story.act3d.score.swap`: “won”
-- `story.act3d.score.toss`: “in their hands”
-- `story.act3d.score.up`: “seen”
-- `story.act3d.score.wake`: “windows”
+- `story.act3d.score.face`: “held”
+- `story.act3d.score.flight`: “close ones”
+- `story.act3d.score.hush`: “seconds of silence”
+- `story.act3d.score.level`: “Found”
+- `story.act3d.score.panes`: “you came”
+- `story.act3d.score.throng`: “People passed”
 - `story.act3d.sneak.ctl.go`: “Now”
 - `story.act3d.sneak.ctl.throw`: “Throw”
 - `story.act3d.sneak.ctl.walk`: “Walk”
@@ -9246,6 +11015,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.sneak.goal.take`: “Take it. Stand still over it”
 - `story.act3d.sneak.hint`: “He always walks the same round. Watch it once.”
 - `story.act3d.sneak.say.bowl`: “Somebody feeds a cat here.”
+- `story.act3d.sneak.say.clink`: “The bag! Walk, don’t run.”
 - `story.act3d.sneak.say.cloth`: “A thread, caught in the hinge.”
 - `story.act3d.sneak.say.first`: “You first. We come when you say.”
 - `story.act3d.sneak.say.flour`: “Flour. It’s the baker’s.”
@@ -9256,6 +11026,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.sneak.say.open`: “One of these three. Look closely.”
 - `story.act3d.sneak.say.paint`: “White paint. Still wet.”
 - `story.act3d.sneak.say.pyro`: “Put it down slowly. Slowly!”
+- `story.act3d.sneak.say.walk`: “That’s you, son. Out we go.”
 - `story.act3d.stall.ctl.cloth`: “The cloth”
 - `story.act3d.stall.ctl.serve`: “Serve the next one”
 - `story.act3d.stall.goal.change`: “Now the change, coin by coin”
@@ -9266,16 +11037,16 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stall.goal.open`: “Gone. Lift the cloth”
 - `story.act3d.stall.goal.usual`: “The usual.” Remember?”
 - `story.act3d.stall.goal.wait`: “Here they come”
-- `story.act3d.stall.hint.cup`: “The shortest ring first.”
+- `story.act3d.stall.hint.cup`: “Whoever looks down the road goes first.”
 - `story.act3d.stall.hint.kiosk`: “Remember who took what.”
 - `story.act3d.stall.say.coat`: “The coat! Cover it!”
 - `story.act3d.stall.say.cup`: “You sell, I watch the corner.”
-- `story.act3d.stall.say.kiosk`: “The till is yours. Do not eat it.”
+- `story.act3d.stall.say.kiosk`: “The till is yours. And no snacking.”
 - `story.act3d.stat.bus`: “[n] on board, and the promised seat was kept”
 - `story.act3d.stat.bus.left`: “[n] on board. One of them ran after the bus”
 - `story.act3d.stat.cab`: “All [n] of them in, [of] on the meter”
 - `story.act3d.stat.cab.left`: “[n] in, and somebody on the pavement”
-- `story.act3d.stat.capo`: “[n] calls answered, the end at [of]%”
+- `story.act3d.stat.capo`: “They answered: [n] · the end at [of]%”
 - `story.act3d.stat.caps`: “[n]–[of] · best one [cm] cm off”
 - `story.act3d.stat.carry`: “[n] of [of] crates at the stall”
 - `story.act3d.stat.chant`: “[n] of [of] songs, the whole end”
@@ -9284,29 +11055,43 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.cloth.shoes`: “[n]% painted, shoe prints on it: [of]”
 - `story.act3d.stat.convoy`: “[n] of [of] at the gate together”
 - `story.act3d.stat.convoy.alone`: “You arrived alone”
+- `story.act3d.stat.face`: “You held [n] of [of]”
+- `story.act3d.stat.flight.class`: “Children in the room: [n]”
+- `story.act3d.stat.flight.clean`: “Not one stumble”
+- `story.act3d.stat.flight.trips`: “Stumbles: [n]”
 - `story.act3d.stat.frisk.calm`: “Not a drop of sweat”
 - `story.act3d.stat.frisk.caught`: “Stopped at the gate”
 - `story.act3d.stat.frisk.nervy`: “In, with your heart in your mouth”
-- `story.act3d.stat.hand`: “Never let go. [n] things only you heard”
-- `story.act3d.stat.hand.lost`: “Lost, and found. [n] things only you heard”
-- `story.act3d.stat.hand.old`: “He stopped [n] times. You waited every time”
+- `story.act3d.stat.hand`: “Never let go. Only you heard: [n] of [of]”
+- `story.act3d.stat.hand.lost`: “Lost, and found. Only you heard: [n] of [of]”
+- `story.act3d.stat.hand.old`: “Stops: [n]. You waited every time”
+- `story.act3d.stat.hush.seen`: “You kept quiet. It showed anyway”
+- `story.act3d.stat.hush.silent`: “[n] seconds, and not a word”
+- `story.act3d.stat.hush.spoke`: “[n] seconds before you said it”
 - `story.act3d.stat.kick.goal`: “[n] past him · best run [best]”
-- `story.act3d.stat.march`: “[n] people at the gate”
-- `story.act3d.stat.march.dad`: “[n] claps with the drum”
+- `story.act3d.stat.level`: “[n] seconds, and then his eyes”
+- `story.act3d.stat.level.bench`: “A bench, a lamp, two men”
+- `story.act3d.stat.level.brought`: “[n] seconds that felt like a season”
+- `story.act3d.stat.level.stood`: “You did not move. He did”
+- `story.act3d.stat.level.sung`: “One name, a whole end”
+- `story.act3d.stat.level.whistle`: “[n] seconds, two fingers, one answer”
+- `story.act3d.stat.march`: “People at the gate: [n]”
+- `story.act3d.stat.march.dad`: “Claps with the drum: [n]”
 - `story.act3d.stat.mark`: “[n] of [of] stopped, and the result held”
 - `story.act3d.stat.mark.friend`: “[n] of [of] stopped, and not all of them alone”
 - `story.act3d.stat.mark.goal`: “[n] of [of] stopped. One went in”
 - `story.act3d.stat.mosaic`: “[n]% of the cards were right”
-- `story.act3d.stat.moves`: “[n] goals from [of] moves”
-- `story.act3d.stat.paw`: “Scared him [of] times. He came anyway”
+- `story.act3d.stat.moves`: “Goals: [n] of [of]”
+- `story.act3d.stat.panes`: “You came [n] times out of [of]”
+- `story.act3d.stat.paw`: “Scares: [of]. He came anyway”
 - `story.act3d.stat.paw.gentle`: “Not one scare. He came by himself”
 - `story.act3d.stat.paw.max`: “He knew the step”
-- `story.act3d.stat.press`: “[n] good leaflets out of [of]”
+- `story.act3d.stat.press`: “Good leaflets: [n] of [of]”
 - `story.act3d.stat.rally`: “[n]–[of] · longest rally [long]”
 - `story.act3d.stat.ride`: “[n] of [of] stories, told to the end”
 - `story.act3d.stat.ride.station`: “[n] of [of] stories, and one stop he asked for”
 - `story.act3d.stat.roof`: “The building heard [n]% of it”
-- `story.act3d.stat.rope`: “[n] pulls on the call · [off] off it”
+- `story.act3d.stat.rope`: “On the call: [n] · off it: [off]”
 - `story.act3d.stat.run.both`: “Both of you on, [n] s to spare”
 - `story.act3d.stat.run.leave.back`: “You turned round”
 - `story.act3d.stat.run.leave.gone`: “You didn’t look back”
@@ -9324,12 +11109,23 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.sneak.raid.chased`: “Out, with them behind you”
 - `story.act3d.stat.sneak.raid.quiet`: “In and out, not a sound”
 - `story.act3d.stat.sneak.slip`: “Past the torch”
-- `story.act3d.stat.stall`: “[of] served, [n] in the tin”
-- `story.act3d.stat.stall.fined`: “[of] served, [n] left after the man in the coat”
-- `story.act3d.stat.swap`: “Won: [n] · given: [of]”
-- `story.act3d.stat.swap.wall`: “Won: [n], and the wall is his”
+- `story.act3d.stat.stall`: “Served: [of] · in the tin: [n]”
+- `story.act3d.stat.stall.fined`: “Served: [of] · [n] left after the man in the coat”
+- `story.act3d.stat.swap`: “You took: [n] · gave: [of]”
+- `story.act3d.stat.swap.wall`: “You took [n], and the wall”
+- `story.act3d.stat.throng`: “Went past [n]”
+- `story.act3d.stat.throng.across`: “Past [n] of them, and across”
+- `story.act3d.stat.throng.before`: “Past [n] backs, and there before the goal”
+- `story.act3d.stat.throng.carried`: “Past [n] of them, and one corner back”
+- `story.act3d.stat.throng.goal`: “Past [n] backs, with a goal on the way”
+- `story.act3d.stat.throng.kept`: “Past [n] pairs of legs, and you saw him all the way”
+- `story.act3d.stat.throng.lost`: “Past [n] pairs of legs. Lost, and found”
+- `story.act3d.stat.throng.over`: “Past [n] backs. He saw you first”
 - `story.act3d.stat.toss`: “[n] of [of] into their hands”
-- `story.act3d.stat.toss.goal`: “[n] of [of] into their hands, and a goal he never saw”
+- `story.act3d.stat.toss.goal`: “[n] of [of] into their hands, and a goal you never saw”
+- `story.act3d.stat.turn`: “[n] of 3 in the van”
+- `story.act3d.stat.turn.leak`: “Water up to [n] cm”
+- `story.act3d.stat.turn.up`: “[n] of 5 hang straight”
 - `story.act3d.stat.up`: “Saw [n] of [of], and the whole end go up”
 - `story.act3d.stat.up.missed`: “Saw [n] of [of]. The big one was behind a head”
 - `story.act3d.stat.wake`: “[n] of [of] windows awake”
@@ -9362,13 +11158,18 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.chant`: “Raise a part”
 - `story.act3d.tap.cloth`: “One more pass”
 - `story.act3d.tap.convoy`: “Let your mate set the pace”
+- `story.act3d.tap.face`: “Hold what shows”
+- `story.act3d.tap.flight`: “Tap: he does the next thing right”
 - `story.act3d.tap.frisk`: “Let your mate choose”
 - `story.act3d.tap.hand`: “Out of the way”
+- `story.act3d.tap.hush`: “Look, then say”
 - `story.act3d.tap.kick`: “Kick it for me”
+- `story.act3d.tap.level`: “Look for him”
 - `story.act3d.tap.march`: “Let your mate drum”
 - `story.act3d.tap.mark`: “Tackle”
 - `story.act3d.tap.mosaic`: “One more row”
 - `story.act3d.tap.moves`: “Play it for me”
+- `story.act3d.tap.panes`: “To whoever needs you”
 - `story.act3d.tap.paw`: “One slow step”
 - `story.act3d.tap.press`: “Work the press”
 - `story.act3d.tap.rally`: “Hit it for me”
@@ -9379,29 +11180,140 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.sneak`: “Follow your mate”
 - `story.act3d.tap.stall`: “Serve”
 - `story.act3d.tap.swap`: “Next card”
+- `story.act3d.tap.throng`: “Next gap”
 - `story.act3d.tap.toss`: “Throw”
+- `story.act3d.tap.turn`: “A quarter turn”
 - `story.act3d.tap.up`: “Show it”
 - `story.act3d.tap.wake`: “Let the others do it”
+- `story.act3d.throng.ctl.go`: “Through”
+- `story.act3d.throng.ctl.left`: “Left”
+- `story.act3d.throng.ctl.right`: “Right”
+- `story.act3d.throng.ctl.tuck`: “Let go”
+- `story.act3d.throng.goal.against`: “Now. They take a breath”
+- `story.act3d.throng.goal.done.across`: “Across”
+- `story.act3d.throng.goal.done.before`: “Beside him”
+- `story.act3d.throng.goal.done.carried`: “Let them go by”
+- `story.act3d.throng.goal.done.goal`: “Beside him”
+- `story.act3d.throng.goal.done.kept`: “There he is”
+- `story.act3d.throng.goal.done.lost`: “Found”
+- `story.act3d.throng.goal.done.over`: “He saw you”
+- `story.act3d.throng.goal.hold`: “Hold on”
+- `story.act3d.throng.goal.hush`: “Nobody is breathing”
+- `story.act3d.throng.goal.legs`: “After the bag”
+- `story.act3d.throng.goal.part`: “Where is he?”
+- `story.act3d.throng.goal.rows`: “Go to the folded paper”
+- `story.act3d.throng.goal.scarf`: “Swipe down: scarf inside”
+- `story.act3d.throng.goal.snag`: “Let go of the coat”
+- `story.act3d.throng.goal.song`: “They sing. Wait”
+- `story.act3d.throng.goal.turn`: “Too hard. He turned round”
+- `story.act3d.throng.hint.against`: “Somebody in every row looks at you kindly.”
+- `story.act3d.throng.hint.legs`: “There is more than one bag in here.”
+- `story.act3d.throng.hint.rows`: “His is folded. The open one is somebody else’s.”
+- `story.act3d.throng.say.against.1`: “Wrong way, friend.”
+- `story.act3d.throng.say.against.2`: “Easy. We are all going home.”
+- `story.act3d.throng.say.against.3`: “What have you got in there?”
+- `story.act3d.throng.say.big`: “Hey. Whose are you?”
+- `story.act3d.throng.say.carried`: “Stand here a minute. It will pass.”
+- `story.act3d.throng.say.end.before`: “You came.”
+- `story.act3d.throng.say.end.goal`: “Did you see it?”
+- `story.act3d.throng.say.end.kept`: “You saw me the whole time?”
+- `story.act3d.throng.say.end.lost`: “Got you. And one shoe.”
+- `story.act3d.throng.say.end.over`: “Best seat here, and he takes it.”
+- `story.act3d.throng.say.gift`: “Go on, son. Through here.”
+- `story.act3d.throng.say.legs.1`: “Hey! There is a kid down here.”
+- `story.act3d.throng.say.legs.2`: “Whose is this one?”
+- `story.act3d.throng.say.legs.3`: “Those are my trousers, sweetie.”
+- `story.act3d.throng.say.over`: “Whose kid is this? He is up here!”
+- `story.act3d.throng.say.rows.1`: “Easy, kid. The coat is new.”
+- `story.act3d.throng.say.rows.2`: “Where are you off to? Now?”
+- `story.act3d.throng.say.rows.3`: “Now? It is a corner!”
+- `story.act3d.throng.say.start`: “Hold on to me!”
 - `story.act3d.title.run`: “Run for the bus”
 - `story.act3d.toss.ctl.throw`: “Throw”
 - `story.act3d.toss.goal.done`: “Full time”
 - `story.act3d.toss.goal.free`: “One is alone. Now!”
-- `story.act3d.toss.goal.gate`: “Over the wall, into their hands”
+- `story.act3d.toss.goal.gate`: “He’s past. Behind his back!”
+- `story.act3d.toss.goal.gate.wait`: “Wait till he walks past”
 - `story.act3d.toss.goal.goal`: “Where is the other ball?”
 - `story.act3d.toss.goal.wait`: “Wait for the raised arm”
 - `story.act3d.toss.hint`: “Aim where they are running.”
+- `story.act3d.toss.hint.gate`: “Only the one he just passed is free.”
 - `story.act3d.toss.say.gate`: “Hey! Our ball! Over here!”
 - `story.act3d.toss.say.pitch`: “Fast, kid! To ours!”
-- `story.act3d.ui.again`: “Go again”
-- `story.act3d.ui.carry-on`: “Carry on”
-- `story.act3d.ui.go`: “Go!”
-- `story.act3d.ui.kicker`: “In the street”
-- `story.act3d.ui.label`: “The act, played in the street”
-- `story.act3d.ui.leave`: “Leave it”
-- `story.act3d.ui.ready`: “Ready”
-- `story.act3d.ui.stars`: “[n] of 3 stars”
-- `story.act3d.ui.streak`: “in a row”
-- `story.act3d.ui.time`: “Time”
+- `story.act3d.toss.say.steward`: “Not over my wall, champ.”
+- `story.act3d.turn.call.bell`: “It still rings”
+- `story.act3d.turn.call.crooked`: “Crooked”
+- `story.act3d.turn.call.dark`: “The lights went”
+- `story.act3d.turn.call.drop`: “Clang”
+- `story.act3d.turn.call.dry`: “It stopped”
+- `story.act3d.turn.call.free`: “It gives”
+- `story.act3d.turn.call.full`: “That’s three”
+- `story.act3d.turn.call.gone`: “It broke off”
+- `story.act3d.turn.call.night`: “It’s dark”
+- `story.act3d.turn.call.off`: “It’s out”
+- `story.act3d.turn.call.open`: “We’re open”
+- `story.act3d.turn.call.slip`: “It slipped”
+- `story.act3d.turn.call.straight`: “Straight”
+- `story.act3d.turn.call.tight`: “Tight”
+- `story.act3d.turn.call.together`: “Together”
+- `story.act3d.turn.call.under`: “Something under it”
+- `story.act3d.turn.call.woke`: “Another one”
+- `story.act3d.turn.call.wrong`: “The other way”
+- `story.act3d.turn.ctl.do`: “Do it”
+- `story.act3d.turn.ctl.next`: “Another one”
+- `story.act3d.turn.goal.bucket`: “Pass him the bucket”
+- `story.act3d.turn.goal.carry`: “Take it to the van”
+- `story.act3d.turn.goal.done`: “That’s it”
+- `story.act3d.turn.goal.drip`: “Get to a leak”
+- `story.act3d.turn.goal.fell`: “Pick it up”
+- `story.act3d.turn.goal.lift`: “Up, together”
+- `story.act3d.turn.goal.loosen`: “Loosen the bolt”
+- `story.act3d.turn.goal.offer`: “Take it from him”
+- `story.act3d.turn.goal.palm`: “Hand on the pipe. Stay”
+- `story.act3d.turn.goal.pick`: “Choose what to save”
+- `story.act3d.turn.goal.set`: “Take it to its place”
+- `story.act3d.turn.goal.tighten`: “Tighten the bolt”
+- `story.act3d.turn.goal.wait`: “Hold it till he comes”
+- `story.act3d.turn.hint`: “Slow on the rust. Lift your finger and it falls.”
+- `story.act3d.turn.say.ask`: “I go where the clock goes.”
+- `story.act3d.turn.say.bucket`: “Give it here. Go back.”
+- `story.act3d.turn.say.crooked`: “Crooked. It was always crooked.”
+- `story.act3d.turn.say.dark`: “Nobody move.”
+- `story.act3d.turn.say.dusk`: “Last one. I can hardly see you.”
+- `story.act3d.turn.say.end.clock`: “Come on. We’re late, me and the clock.”
+- `story.act3d.turn.say.end.dad`: “We’ll see if it holds.”
+- `story.act3d.turn.say.end.dry`: “It’ll dry by kick-off. Nearly.”
+- `story.act3d.turn.say.end.empty`: “Say something.”
+- `story.act3d.turn.say.end.floor`: “We’ll finish it after.”
+- `story.act3d.turn.say.end.full`: “Go. I’ll stay with it a bit.”
+- `story.act3d.turn.say.end.hand`: “I’ll shout you the score.”
+- `story.act3d.turn.say.end.plank`: “I’m first!”
+- `story.act3d.turn.say.end.some`: “It’s something.”
+- `story.act3d.turn.say.end.yard`: “Bring the cars round.”
+- `story.act3d.turn.say.fell`: “The whole street heard that.”
+- `story.act3d.turn.say.fell.up`: “Again!”
+- `story.act3d.turn.say.got`: “Got it.”
+- `story.act3d.turn.say.high`: “It’s over my shoes.”
+- `story.act3d.turn.say.home`: “Back where it was.”
+- `story.act3d.turn.say.made.bell`: “Mum’s pot. She knows. Nearly.”
+- `story.act3d.turn.say.made.board`: “Half a door. Now it’s a step.”
+- `story.act3d.turn.say.made.clock`: “A pot lid. Right twice a day.”
+- `story.act3d.turn.say.made.rail`: “A broomstick. Don’t lean on it.”
+- `story.act3d.turn.say.made.seat`: “A plank and two tins. It’s a seat.”
+- `story.act3d.turn.say.ready`: “On three.”
+- `story.act3d.turn.say.sheared`: “The thread’s gone. Use your hand.”
+- `story.act3d.turn.say.start.down`: “Three. The van won’t take more.”
+- `story.act3d.turn.say.start.leak`: “Shut one and the next one wakes up.”
+- `story.act3d.turn.say.start.up`: “This one first.”
+- `story.act3d.turn.say.stiff`: “That bolt was here before us.”
+- `story.act3d.turn.say.straight`: “Straight. Who taught you?”
+- `story.act3d.turn.say.under`: “Something was under it. With a rubber band.”
+- `story.act3d.turn.say.wait`: “Not alone. I’m coming.”
+- `story.act3d.turn.say.whose.bell`: “She rang it for every goal. Even theirs.”
+- `story.act3d.turn.say.whose.board`: “The step you always tripped on.”
+- `story.act3d.turn.say.whose.clock`: “Ten minutes slow. Don’t you dare fix it.”
+- `story.act3d.turn.say.whose.rail`: “We all leaned on that one. It’s heavy.”
+- `story.act3d.turn.say.whose.seat`: “Your dad’s seat. Everybody knows.”
 - `story.act3d.up.ctl.point`: “Point”
 - `story.act3d.up.goal.done`: “Down you come”
 - `story.act3d.up.goal.eyes`: “Hands on your eyes. Steady”
@@ -9437,8 +11349,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.wake.ctl.leave`: “Into the van”
 - `story.act3d.wake.ctl.rocket`: “Rocket”
 - `story.act3d.wake.ctl.start`: “Now”
-- `story.act3d.wake.goal.count`: “Lift at three o’clock”
-- `story.act3d.wake.goal.leave`: “Blue light. Go when you dare”
+- `story.act3d.wake.goal.count`: “Let go at exactly three”
+- `story.act3d.wake.goal.leave`: “Blue light. Go now, or one more second?”
 - `story.act3d.wake.goal.noise`: “Every window”
 - `story.act3d.wake.hint`: “Drum, horn, drum, horn.”
 - `story.act3d.wake.say.blue`: “Blue light. Blue light!”
@@ -9522,7 +11434,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.crate-shift.left`: “Somebody older carries them. He doesn’t look at you.”
 - `story.call.act.crate-shift.no`: “My back hurts”
 - `story.call.act.crate-shift.yes`: “Pass them down”
-- `story.call.act.crest-kit.ask`: “It needs a badge, and sixteen shirts. Will you draw it?”
+- `story.call.act.crest-kit.ask`: “It needs a badge, and seven shirts. Will you draw it?”
 - `story.call.act.crest-kit.left`: “They vote for a ball with wings.”
 - `story.call.act.crest-kit.no`: “I can’t draw”
 - `story.call.act.crest-kit.yes`: “I’ve got an idea”
@@ -9568,6 +11480,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.exhibition.left`: “The case stays half empty. People walk past it.”
 - `story.call.act.exhibition.no`: “I can’t”
 - `story.call.act.exhibition.yes`: “I’ll choose”
+- `story.call.act.eye-level.ask`: “He was here a second ago. Will you look for him?”
+- `story.call.act.eye-level.left`: “He comes back by himself. You count every minute until he does.”
+- `story.call.act.eye-level.no`: “He’ll come back here”
+- `story.call.act.eye-level.yes`: “Where did you see him?”
 - `story.call.act.fanzine-deadline.ask`: “It’s too long, and they print tonight. Will you cut it?”
 - `story.call.act.fanzine-deadline.left`: “It goes out too long. The best line is the one that fell off.”
 - `story.call.act.fanzine-deadline.no`: “Print it long”
@@ -9599,11 +11515,16 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.hold-result.left`: “You look at the floor until somebody touches your shoulder.”
 - `story.call.act.hold-result.no`: “I can’t look”
 - `story.call.act.hold-result.yes`: “Nothing gets past”
-- `story.call.act.keepsake-give.ask`: “One thing, from your hands to theirs. Which one?”
+- `story.call.act.hold-tongue.ask`: “Not a word about it. Can you do that?”
+- `story.call.act.hold-tongue.ask2`: “They’ll ask again. Can you still keep it in?”
+- `story.call.act.hold-tongue.left`: “You say something else, about the weather. Everybody looks at you.”
+- `story.call.act.hold-tongue.no`: “I’m no good at that”
+- `story.call.act.hold-tongue.yes`: “Not a word”
+- `story.call.act.keepsake-give.ask`: “One thing, from your hands to theirs. Will you?”
 - `story.call.act.keepsake-give.ask2`: “Words won’t do it. What will you give?”
 - `story.call.act.keepsake-give.left`: “You keep it in your pocket. It’s heavier on the way home.”
 - `story.call.act.keepsake-give.no`: “Not today”
-- `story.call.act.keepsake-give.yes`: “I know which”
+- `story.call.act.keepsake-give.yes`: “I’ll give it”
 - `story.call.act.kit-detective.ask`: “These got mixed up. Can you tell which goes with which?”
 - `story.call.act.kit-detective.ask2`: “Two of a kind, somewhere in there. Will you match them?”
 - `story.call.act.kit-detective.left`: “They go back in one box, all together.”
@@ -9618,10 +11539,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.late-shift.left`: “The line waits. Two of them go home without.”
 - `story.call.act.late-shift.no`: “Not my shift”
 - `story.call.act.late-shift.yes`: “I’ll take it”
-- `story.call.act.leaflet-ledger.ask`: “Who gets one, and who doesn’t? Will you keep the book?”
+- `story.call.act.leaflet-ledger.ask`: “Who gets one, and who doesn’t? Will you hand them out?”
 - `story.call.act.leaflet-ledger.left`: “They go to whoever shouts first.”
 - `story.call.act.leaflet-ledger.no`: “Somebody else”
-- `story.call.act.leaflet-ledger.yes`: “I’ll keep it”
+- `story.call.act.leaflet-ledger.yes`: “Give me the pile”
 - `story.call.act.lost-child.ask`: “A small one’s lost his people. Will you help him?”
 - `story.call.act.lost-child.left`: “A steward takes him. You look back twice.”
 - `story.call.act.lost-child.no`: “Ask a steward”
@@ -9690,6 +11611,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.roof-run.left`: “Nobody goes up. They wait for the paper to tell them.”
 - `story.call.act.roof-run.no`: “Not in this rain”
 - `story.call.act.roof-run.yes`: “I’m going up”
+- `story.call.act.run-for-it.ask`: “On three, and don’t look back. Ready?”
+- `story.call.act.run-for-it.ask2`: “Again with the running. Have you got the legs?”
+- `story.call.act.run-for-it.left`: “You stay by the wall and hear the steps go round the corner.”
+- `story.call.act.run-for-it.no`: “I’m not running”
+- `story.call.act.run-for-it.yes`: “Three!”
 - `story.call.act.shirt-memory.ask`: “Every shirt has its hook. Do you know which?”
 - `story.call.act.shirt-memory.left`: “They’re hung any old how. Nobody finds theirs for a week.”
 - `story.call.act.shirt-memory.no`: “I’ve lost count”
@@ -9707,6 +11633,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.sticker-triangle.left`: “You both walk off with the same doubles.”
 - `story.call.act.sticker-triangle.no`: “I’m keeping mine”
 - `story.call.act.sticker-triangle.yes`: “Show me yours”
+- `story.call.act.straight-face.ask`: “It’s all over your face. Can you hide it?”
+- `story.call.act.straight-face.ask2`: “You’re doing it again, with the mouth. Can you stop?”
+- `story.call.act.straight-face.left`: “You put a hand over your mouth and cough. It fools nobody.”
+- `story.call.act.straight-face.no`: “Let them see”
+- `story.call.act.straight-face.yes`: “What face?”
 - `story.call.act.street-football.ask`: “Two stones, one ball, and we’re one short. In?”
 - `story.call.act.street-football.left`: “They play without you. You hear every shout from the pavement.”
 - `story.call.act.street-football.no`: “Not today”
@@ -9716,11 +11647,21 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.terrace-echo.left`: “Somebody else starts it. It goes past you like a bus that didn’t stop.”
 - `story.call.act.terrace-echo.no`: “Not me”
 - `story.call.act.terrace-echo.yes`: “I’ll start it”
+- `story.call.act.three-windows.ask`: “They all want you tonight. Can you be everywhere?”
+- `story.call.act.three-windows.ask2`: “Everybody at once, again. Shall we try?”
+- `story.call.act.three-windows.left`: “You sit down in one place, and hear about the others tomorrow.”
+- `story.call.act.three-windows.no`: “One place, not more”
+- `story.call.act.three-windows.yes`: “I’ll try”
 - `story.call.act.three-yeses.ask`: “There’s a lot to do and a few who’d help. Will you ask them?”
 - `story.call.act.three-yeses.ask2`: “It needs a yes, more than one. Will you get it?”
 - `story.call.act.three-yeses.left`: “Nobody’s asked. Everybody thinks somebody else was.”
 - `story.call.act.three-yeses.no`: “Ask them yourself”
 - `story.call.act.three-yeses.yes`: “I’ll ask”
+- `story.call.act.through-crowd.ask`: “Nothing but backs in there. Can you get through?”
+- `story.call.act.through-crowd.ask2`: “It’s closed up again. Once more, through the middle?”
+- `story.call.act.through-crowd.left`: “It clears, in the end. By then there’s nothing left to see.”
+- `story.call.act.through-crowd.no`: “I’ll wait till it clears”
+- `story.call.act.through-crowd.yes`: “I’ll get through”
 - `story.call.act.ticket-desk.ask`: “It’s all in one pile. Will you put it in order?”
 - `story.call.act.ticket-desk.ask2`: “Which goes where? You’d know better than me.”
 - `story.call.act.ticket-desk.left`: “The pile stays a pile. One of them is never found.”
@@ -9738,6 +11679,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.touchline-mic.left`: “Somebody else speaks. He says it nearly right.”
 - `story.call.act.touchline-mic.no`: “Not my voice”
 - `story.call.act.touchline-mic.yes`: “Hand it over”
+- `story.call.act.turn-and-take.ask`: “Got a spanner here. Will you take the bolts?”
+- `story.call.act.turn-and-take.ask2`: “There’s another one stuck. Do you still have the hand for it?”
+- `story.call.act.turn-and-take.left`: “Somebody else turns them. He doesn’t know what they were holding.”
+- `story.call.act.turn-and-take.no`: “I can’t do this one”
+- `story.call.act.turn-and-take.yes`: “Give me the spanner”
 - `story.call.act.who-was-there.ask`: “Where did each one stand? Do you remember?”
 - `story.call.act.who-was-there.left`: “Nobody says. One place in the picture stays a question.”
 - `story.call.act.who-was-there.no`: “Not any more”

@@ -11,7 +11,7 @@ export function FullscreenRow({w}: {w: (k: string) => string}) {
   const toggle = () => { setNo(false); (on ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => setNo(true)) }
   return (
     <div className={css.lgRow} data-life="hood-fullscreen"><span>{w('hood.fs.title')}</span>
-      <button type="button" className="min-h-tap" aria-pressed={on} onClick={toggle}>{w(on ? 'hood.fs.off' : 'hood.fs.on')}</button>
+      <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" aria-pressed={on} onClick={toggle}>{w(on ? 'hood.fs.off' : 'hood.fs.on')}</button>
       {no && <span role="status">{w('hood.fs.no')}</span>}
     </div>
   )

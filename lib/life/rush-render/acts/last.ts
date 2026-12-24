@@ -10,6 +10,7 @@ import {BUS, BUS_NEAR, DOOR, queueAt, type Goods} from '@/lib/life/hood/acts3d/b
 import {UP} from '@/lib/life/hood/acts3d/shoulders'
 import type {End, SetId} from './set'
 import type {Bench} from './ultras'
+import {wristwatch} from './watch'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type LastKind = 'up' | 'ride' | 'bus'
@@ -103,7 +104,7 @@ export function createLast(o: {
   }
 
   /* ─── THE BUS ─── */
-  const B = groups.bus, lot = mk(gBox, o.stone, 'lot', B), coach = mk(gBox, o.paint, 'coach', B), lid = mk(gBox, o.paint, 'coach-lid', B), load = Object.fromEntries(GOODS.map(g => [g, inst(gBox, o.paint, 4, `load-${g}`, B)])) as Record<Goods, THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>>, cells = inst(gPlane, o.basic({color: '#ffffff', opacity: 0.42, side: THREE.DoubleSide}), 12, 'where', B, true), line = crowd(B, 10, {step: true}), feet = pools(24, B, 'feet', o.blob, false), marks = pools(3, B, 'marks', o.ring, false), keepSeat = facing(2, 'kept', B), blue = glows(4, B, 'ahead')
+  const B = groups.bus, lot = mk(gBox, o.stone, 'lot', B), coach = mk(gBox, o.paint, 'coach', B), lid = mk(gBox, o.paint, 'coach-lid', B), watch = mk(wristwatch(o.bench, o.chalk), o.paint, 'watch', B), load = Object.fromEntries(GOODS.map(g => [g, inst(gBox, o.paint, 4, `load-${g}`, B)])) as Record<Goods, THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>>, cells = inst(gPlane, o.basic({color: '#ffffff', opacity: 0.42, side: THREE.DoubleSide}), 12, 'where', B, true), line = crowd(B, 10, {step: true}), feet = pools(24, B, 'feet', o.blob, false), marks = pools(3, B, 'marks', o.ring, false), keepSeat = facing(2, 'kept', B), blue = glows(4, B, 'ahead')
   lot.receiveShadow = coach.receiveShadow = true; const all = Object.values(load)
   function drawBus(s: BusScene, f: ArenaFrame) {
     clear(cells, feet, marks, keepSeat, blue, ...all, ...line.step); lot.visible = !!lot.userData.in; coach.visible = !!coach.userData.in; lid.visible = !!lid.userData.in
@@ -121,6 +122,8 @@ export function createLast(o: {
     // the people: heads behind the windows, one more for each who went up; the rest of them on the pavement
     const body = (i: number, u: number, y: number, v: number, yaw: number, tint: string) => { const w = i % 4, im = line.step[w]; if (!im?.userData.in) return; const n = more(im, {u, y, v}, 0.98, yaw, 0, tint); if (n >= 0) line.go[w]?.setX(n, 0.02) }
     if (s.lid >= 1) { for (let i = 0; i < s.on; i++) body(i * 3 + 1, 3.15 + drove - i * 0.84, 0.94, 1.5, i % 2 ? 2.7 : -2.6, pick(i * 9 + 4)) }
+    // his watch, when the lid is down and he taps it
+    const wrist = f.cast.find(c => c.who === 'guard:1')?.pose.reachL; watch.visible = !!wrist; if (wrist) { watch.position.set(-wrist.u - 0.012, wrist.y - 0.008, wrist.v + 0.012); watch.rotation.set(0, 0.85, 0.35, 'YXZ') }
     if (s.phase === 'door') { for (let i = BUS_NEAR; i < Math.min(6, s.line); i++) { const {u, v} = queueAt(i); body(i + 2, u, 0, v, -Math.PI / 2 + 0.5, pick(i * 7 + 3)); more(feet, {u, y: 0.025, v}, 0.85) }
       // the step he stands before; the seat that was promised
       more(marks, {u: DOOR.u, y: 0.03, v: 0.35}, 1.05 + 0.35 * s.swipe, 0, 0, s.swipe < -0.15 ? o.warn : s.swipe > 0.15 ? o.accent : o.chalk, 0.9)

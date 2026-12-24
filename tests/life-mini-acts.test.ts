@@ -27,7 +27,7 @@ describe('the mini-games are registered, worded in three languages and opened by
     for (const id of MINI_ACTS) {
       expect(extraDef(id), id).not.toBeNull()
       expect(guide[id], id).toBeTruthy()
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene', 'do']) {
+      for (const k of ['title', 'tap', 'meter', 'scene', 'do']) {
         const key = `story.act.${id}.${k}`
         expect(HANDS_WORDS[key], key).toBeTruthy(); expect((he as Record<string, string>)[key], `he ${key}`).toBeTruthy(); expect((el as Record<string, string>)[key], `el ${key}`).toBeTruthy()
       }
@@ -52,7 +52,7 @@ describe('the mini-games are registered, worded in three languages and opened by
     expect(wayAct(kick, 'play')).toEqual({act: 'street-football', at: 0})
     expect(wayAct(kick, 'bring-all')).toEqual({act: 'street-football', at: 0})
     expect(kick.approaches.find(a => a.id === 'bring-all')!.steps[0]).toMatchObject({do: 'reach', at: 'pitch'})
-    expect(wayAct(bus, 'board')?.act).toBe('bus-fare'); expect(wayAct(bus, 'refuse')?.act).toBe('platform-run')
+    expect(wayAct(bus, 'board')?.act).toBe('bus-fare'); expect(wayAct(bus, 'refuse')?.act).toBe('find-my-people')
     expect(wayAct(rail, 'his-shirts')?.act).toBe('shirt-memory'); expect(wayAct(rail, 'his-stubs')?.act).toBe('drawer-pull')
   })
 })

@@ -13,6 +13,8 @@ import type {AccItem, Item, ShirtItem, Store} from '@/lib/life/hood/stores'
 import {checkout} from '@/lib/life/hood/stores'
 import {BLANK, PRINT_NAME_MAX, canPrint, cleanName, cleanNumber, type Print} from '@/lib/life/hood/print'
 import {CardBtn, LgCard} from './card/Card'
+import {Icon} from './Icons'
+import css from './hood.module.css'
 import st from './store.module.css'
 import type {SwapView} from '@/lib/life/hood/swapRoom'
 
@@ -57,9 +59,9 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
           <CardBtn quiet onClick={onClose} life="hood-shop-back">{w('hood.shop.back')}</CardBtn>
         </>}>
         <div className={st.inspect}>
-          <button type="button" className={st.step + ' min-h-tap'} aria-label={w('hood.shop.prev')} onClick={() => step(-1)}>‹</button>
+          <button type="button" className={st.step + ' min-h-tap'} aria-label={w('hood.shop.prev')} onClick={() => step(-1)}><Icon n="back" /></button>
           <Picture i={i} turned={turned} />
-          <button type="button" className={st.step + ' min-h-tap'} aria-label={w('hood.shop.next')} onClick={() => step(1)}>›</button>
+          <button type="button" className={st.step + ' min-h-tap'} aria-label={w('hood.shop.next')} onClick={() => step(1)}><Icon n="chevron" /></button>
         </div>
         <dl className={st.tag}>
           <div><dt>{w('hood.shop.tag.kind')}</dt><dd data-kind={i.type === 'shirt' ? i.kind : 'virtual'}>{w(i.type === 'shirt' ? `hood.shop.kind.${i.kind}` : 'hood.shop.kind.virtual')}</dd></div>
@@ -96,7 +98,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
           <input type="text" inputMode="text" autoCapitalize="characters" maxLength={PRINT_NAME_MAX} value={d.name} onChange={e => setDraft({...d, name: cleanName(e.target.value)})} data-life="hood-print-name" />
         </label>
         <div className={st.printField} role="group" aria-label={w('hood.print.number')}><span>{w('hood.print.number')}</span>
-          <span className={st.printStep}>
+          <span className={css.lgStep}>
             <button type="button" className="min-h-tap" aria-label={w('hood.print.less')} disabled={num === null} onClick={() => setDraft({...d, number: num === null || num <= 1 ? null : num - 1})}>−</button>
             <output aria-live="polite">{num ?? w('hood.print.none')}</output>
             <button type="button" className="min-h-tap" aria-label={w('hood.print.more')} disabled={num === 99} onClick={() => setDraft({...d, number: cleanNumber((num ?? 0) + 1)})}>+</button>

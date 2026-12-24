@@ -46,27 +46,27 @@ export function Cupboard({rounds, w, c, crest, art, links, onBuy, onFilm, onClos
             <i className={sc.doorL} aria-hidden="true" /><i className={sc.doorR} aria-hidden="true" />
             <h2>{w('hood.ward.title')}<small>{ward.lived > 0 ? w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.ward.kits')}<Icon n="chevron" /></a></h2>
             <i className={sc.bar} aria-hidden="true" />
-            <ul className={css.lgWardGrid + ' ' + sc.rail}>
+            <ul className={sc.rail}>
               {ward.owned.length === 0 && [0, 1, 2].map(n => <li key={`h${n}`} className={sc.ghost} aria-hidden="true"><Hanger /></li>)}
               {ward.owned.map(o => (
                 <li key={o.year} data-worn={o.worn ? 'true' : undefined} data-lucky={o.lucky ? 'true' : undefined} data-boxed={o.retired ? 'true' : undefined}>
                   <Hanger /><img src={o.src} alt="" loading="lazy" decoding="async" />
                   <b>{o.season}</b><small>{w(`hood.ward.how.${o.how}`)}</small>
                   {o.record.won + o.record.drew + o.record.lost > 0 && <small>{w('hood.ward.record', {won: String(o.record.won), drew: String(o.record.drew), lost: String(o.record.lost)})}</small>}
-                  {o.retired ? <><em>{w('hood.ward.boxed')}</em><button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => onAgain?.(o.year)}>{w('hood.ward.again')}</button></> : <>
-                    <button type="button" className={css.lgWardBtn + ' min-h-tap'} aria-pressed={o.worn} disabled={o.worn} onClick={() => onWear?.(o.year)}>{w(o.worn ? 'hood.ward.worn' : 'hood.ward.put')}</button>
-                    <button type="button" className={css.lgWardBtn + ' min-h-tap'} aria-pressed={o.lucky} onClick={() => onLucky?.(o.lucky ? null : o.year)}>{w(o.lucky ? 'hood.ward.lucky.off' : 'hood.ward.lucky.set')}</button>
+                  {o.retired ? <><em>{w('hood.ward.boxed')}</em><button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={() => onAgain?.(o.year)}>{w('hood.ward.again')}</button></> : <>
+                    <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" aria-pressed={o.worn} disabled={o.worn} onClick={() => onWear?.(o.year)}>{w(o.worn ? 'hood.ward.worn' : 'hood.ward.put')}</button>
+                    <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" aria-pressed={o.lucky} onClick={() => onLucky?.(o.lucky ? null : o.year)}>{w(o.lucky ? 'hood.ward.lucky.off' : 'hood.ward.lucky.set')}</button>
                     {o.lucky && <em>{w('hood.ward.lucky')}</em>}
-                    {ward.owned.filter(x => !x.retired).length > 1 && <button type="button" className={css.lgWardBtn + ' min-h-tap'} onClick={() => onRetire?.(o.year)}>{w('hood.ward.retire')}</button>}</>}
+                    {ward.owned.filter(x => !x.retired).length > 1 && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={() => onRetire?.(o.year)}>{w('hood.ward.retire')}</button>}</>}
                 </li>
               ))}
               {ward.missing.map(k => { const inWindow = kiosk?.kit.year === k.year
                 return <li key={`m${k.year}`} data-missing={inWindow ? undefined : 'true'} data-window={inWindow ? 'true' : undefined}><Hanger /><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b><small>{w(inWindow ? 'hood.ward.window' : 'hood.ward.missing')}</small>
-                  {inWindow && kiosk && <button type="button" className={css.lgWardBtn + ' min-h-tap'} disabled={!kiosk.can} onClick={() => onBuy(k.year)}>{kiosk.can ? w('hood.ward.buy', {n: String(kiosk.price)}) : w('hood.ward.window.short', {n: String(kiosk.price - c.money)})}</button>}</li> })}
+                  {inWindow && kiosk && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" disabled={!kiosk.can} onClick={() => onBuy(k.year)}>{kiosk.can ? w('hood.ward.buy', {n: String(kiosk.price)}) : w('hood.ward.window.short', {n: String(kiosk.price - c.money)})}</button>}</li> })}
             </ul>
             {ward.owned.length === 0 && <p className={sc.invite}>{w('hood.cup.rail.none')}</p>}
             {kiosk && !kiosk.can && <p className={css.lgCupHint}>{w('hood.cup.slip.hint')}</p>}
-            {realShop && onRealShop && <p className={css.lgCupHint}><button type="button" className={css.lgWardBtn + ' min-h-tap'} data-life="hood-real-shop" onClick={onRealShop}>{w('hood.shop.real')}<Icon n="chevron" /></button></p>}
+            {realShop && onRealShop && <p className={css.lgCupHint}><button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-life="hood-real-shop" onClick={onRealShop}>{w('hood.shop.real')}<Icon n="chevron" /></button></p>}
           </section>
         )}
         <div className={css.lgCupSide}>
@@ -78,8 +78,8 @@ export function Cupboard({rounds, w, c, crest, art, links, onBuy, onFilm, onClos
                   <li key={k.id}>
                     {art(k.id) ? <img src={art(k.id)!} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true"><Icon n={k.id === 'scarf' ? 'scarf' : 'ticket'} /></span>}
                     <div><b>{w(k.nameKey)}</b>{k.mended && <em className={css.lgCupNote}>{w('hood.cup.mended')}</em>}<Tag w={w} k={k} /><p>{w(k.lineKey)}</p>{k.momentKey && <p className={css.lgCupNote}>{w(k.momentKey)}</p>}
-                      {k.film && <button type="button" className={css.lgCupAgain + ' min-h-tap'} onClick={() => onFilm(k.film!)}><Icon n="chevron" />{w('hood.cup.again')}</button>}
-                      {canGive?.(k.id) && onGive && <button type="button" className={css.lgCupAgain + ' min-h-tap'} data-life="hood-give" onClick={() => onGive(k.id)}>{w('hood.give.btn')}</button>}</div>
+                      {k.film && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={() => onFilm(k.film!)}><Icon n="chevron" />{w('hood.cup.again')}</button>}
+                      {canGive?.(k.id) && onGive && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-life="hood-give" onClick={() => onGive(k.id)}>{w('hood.give.btn')}</button>}</div>
                   </li>
                 ))}
               </ul>

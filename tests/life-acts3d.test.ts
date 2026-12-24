@@ -5,14 +5,15 @@
  * the call and slips off it, the chant scores on the ring. Same seed, same act; the card's flag keys, unchanged.
  */
 import {describe, expect, it} from 'vitest'
+import {PLUGS, plugOf} from '@/lib/life/hood/acts3d/plugs'
 import {newAct3d, def3d, IN_WORLD, isInWorld, setOf, anchorFor, toWorld, toLocal, frameOf, lensOf, tierOf, type Act3dState} from '@/lib/life/hood/acts3d'
 import {hud3d, stat3d, story3d} from '@/lib/life/hood/acts3d/shell3d'
 import {SCRIPT_WORDS} from '@/lib/life/hood/story/script/words'
 import {storyWord} from '@/lib/life/hood/story/words'
 import {KICK3, dive, drawnWay, guessOf, kickInput, kickStart, strike, kickStep, kickTap, kickPlane, lateOn, type KickS} from '@/lib/life/hood/acts3d/kick'
-import {carryStart, carryStep, carryInput, carryTap, type CarryS} from '@/lib/life/hood/acts3d/carry'
+import {CARRY, carryStart, carryStep, carryInput, carryTap, homeWord, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {RUN, canFetch, fetchPal, runHold, runStart, runStep, stride, runTap, type RunS} from '@/lib/life/hood/acts3d/run'
-import {ropeStart, ropeStep, pull, beatOf, type RopeS} from '@/lib/life/hood/acts3d/rope'
+import {holdsTwo, loose, pull, beatOf, ROPE, ROPE_DEF, ropeInput, ropeStart, ropeStep, type RopeS} from '@/lib/life/hood/acts3d/rope'
 import {allUp, CHANT, chantInput, chantStart, chantStep, chantTap, ripe, waiting, type ChantS} from '@/lib/life/hood/acts3d/chant'
 import {rayAt, touchOn, glassOf} from '@/lib/life/hood/acts3d/project'
 import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
@@ -88,6 +89,12 @@ describe('acts3d · the carry', () => {
     expect(def3d('shirt-rescue').stars(b)).toBe(2); expect(def3d('shirt-rescue').result(b).tier).toBe('scrappy')
     expect(def3d('shirt-rescue').result(b).flags).toEqual({'script:shirt:rescued': 'saved'})
   })
+  it('the man of the stall talks him home: before every kerb, on the wet, and what a fallen crate is worth (the court, 10)', () => {
+    const s = carryStart({seed: 4, level: 0, act: 'shirt-rescue'}) as CarryS, D = def3d('shirt-rescue'), heard = new Set<string>()
+    run(s, 40, 1 / 60, i => { if (i % 30 === 0) carryTap(s); const w = homeWord(s), man = D.cast(s).find(c => c.who === 'guard:1')!; expect(man.at.v).toBeGreaterThan(CARRY.route); if (w) { heard.add(w); expect(D.say!(s)).toEqual({key: `story.act3d.carry.say.${w}`, who: 'guard:1'}) } })
+    expect([...heard].sort()).toEqual(['home', 'kerb', 'wet'])
+    const f = carryStart({seed: 4, level: 0, act: 'shirt-rescue'}) as CarryS; let said = false; carryInput(f, {k: 'down', p: {x: 0.5, y: 0.5}, t: 0}); run(f, 40, 1 / 60, () => { if (f.dropped && homeWord(f) === 'fall') said = true }); expect(said).toBe(true)
+  })
   it('a finger under the lean keeps it up (the hands push back)', () => {
     const s = carryStart({seed: 4, level: 0, act: 'shirt-rescue'}) as CarryS
     carryInput(s, {k: 'down', p: {x: 0.5, y: 0.5}, t: 0})
@@ -142,6 +149,22 @@ describe('acts3d · the rope and the chant', () => {
     const b = ropeStart({level: 0, act: 'banner-crew', seed: 1}); ropeStep(b, beatOf(b) * 0.5); pull(b)
     expect(b.off).toBe(1); expect(Math.abs(b.tilt)).toBeGreaterThan(0)
   })
+  it('a little over half way the boy next to him loses his rope: held, the banner waits; let go, that side falls (the court, 9)', () => {
+    const up = () => { const s = ropeStart({level: 0, act: 'banner-crew', seed: 1}); for (let g = 0; !s.slip && g < 4000; g++) { ropeStep(s, 1 / 60); if (s.phase < 1 / 60 / beatOf(s) * 1.5) pull(s) } return s }
+    const s = up(), h = s.h, on = (k: 'down' | 'move' | 'up', y = 0.4) => ropeInput(s, {k, p: {x: 0.5, y}, t: 0})
+    expect(h).toBeGreaterThanOrEqual(ROPE.slipAt); expect(loose(s)).toBe(true); expect(holdsTwo(s)).toBe(false); expect(ROPE_DEF.say!(s)).toEqual({key: 'story.act3d.rope.say.slip', who: 'mate'}); expect(ROPE_DEF.words(s).goal).toMatch(/two$/)
+    on('down'); expect(holdsTwo(s)).toBe(true)
+    // both ropes are in his hands: the boy has none
+    const his = ROPE_DEF.hero(s).pose, boy = ROPE_DEF.cast(s)[0]!.pose; expect(his.reachL!.u).toBeLessThan(his.reachR!.u - 0.5); expect(boy.reachR).toBeUndefined()
+    for (let t = 0; t < ROPE.twoS + 0.1; t += 1 / 60) ropeStep(s, 1 / 60)
+    expect(loose(s)).toBe(false); expect(s.h).toBeGreaterThan(h - 0.02); expect(ROPE_DEF.cast(s)[0]!.pose.reachR).toBeTruthy()
+    const b = up(), was = b.h, tilt = b.tilt; for (let t = 0; t < 3; t += 1 / 60) ropeStep(b, 1 / 60); expect(b.h).toBeLessThan(was - 0.1); expect(b.tilt).toBeLessThan(tilt - 0.3); expect(loose(b)).toBe(true)
+  })
+  it('the call is a voice and their shoulders: they come up before it, and it is said again to whoever lost it (the court, 9)', () => {
+    const s = ropeStart({level: 0, act: 'banner-crew', seed: 1}), y = (p: number) => { s.phase = p; return ROPE_DEF.cast(s)[1]!.pose.reachR!.y }
+    expect(ROPE_DEF.say!(s)).toEqual({key: 'story.act3d.rope.say.start', who: 'neighbour'}); expect(y(0.85)).toBeGreaterThan(y(0.4) + 0.1); expect(y(0)).toBeLessThan(y(0.4) - 0.3)
+    s.t = 9; expect(ROPE_DEF.say!(s)).toBeNull(); s.phase = 0.5; pull(s); expect(ROPE_DEF.say!(s)?.key).toBe('story.act3d.rope.say.start')
+  })
   /** he leads every song: up, across the end, held until the drum stops (or let go `early`), and left alone in the song `lazy` */
   const conduct = (o: {early?: boolean; lazy?: number; still?: boolean} = {}) => {
     const s = chantStart({level: 0, act: 'terrace-echo', seed: 1}) as ChantS; let k = 0
@@ -187,10 +210,10 @@ describe('acts3d · the rope and the chant', () => {
 
 describe('acts3d · the door the host uses', () => {
   it('every physical act is in the world; every act writes exactly the card version\'s flag keys', () => {
-    expect([...IN_WORLD].sort()).toEqual(['alley-run', 'ball-back', 'banner-crew', 'bus-list', 'capo-lead', 'cloth-roll', 'convoy-ride', 'dads-hand', 'derby-eve', 'drive-dad', 'first-touch', 'four-journeys', 'gate-flare', 'hold-result', 'last-bus', 'march-walk', 'mosaic-raise', 'on-shoulders', 'one-taxi', 'penalty-wall', 'press-night', 'raid-slip', 'roof-run', 'shelter-shift', 'shirt-rescue', 'stall-shift', 'storeroom-raid', 'street-football', 'swap-wall', 'terrace-echo', 'tile-flick'])
+    expect(IN_WORLD.filter(x => !PLUGS.some(p => p.id === x)).sort()).toEqual(['alley-run', 'ball-back', 'banner-crew', 'bus-list', 'capo-lead', 'cloth-roll', 'convoy-ride', 'dads-hand', 'derby-eve', 'drive-dad', 'first-touch', 'four-journeys', 'gate-flare', 'hold-result', 'last-bus', 'march-walk', 'mosaic-raise', 'on-shoulders', 'one-taxi', 'penalty-wall', 'press-night', 'raid-slip', 'roof-run', 'shelter-shift', 'shirt-rescue', 'stall-shift', 'storeroom-raid', 'street-football', 'swap-wall', 'terrace-echo', 'tile-flick'])
     expect(isInWorld('radio-dial')).toBe(false)
     // (the flare and the end's big nights were born in the world: no card version to agree with, `life-gate-flare`, `life-ultras`)
-    for (const id of IN_WORLD.filter(x => !['frisk', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo', 'stall', 'swap', 'toss', 'paw', 'hand', 'cab', 'mark', 'up', 'ride', 'bus', 'rally', 'moves', 'roof'].includes(def3d(x).kind) && !['alley-run', 'storeroom-raid'].includes(x))) {
+    for (const id of IN_WORLD.filter(x => !plugOf(def3d(x).kind) && !['frisk', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo', 'stall', 'swap', 'toss', 'paw', 'hand', 'cab', 'mark', 'up', 'ride', 'bus', 'rally', 'moves', 'roof'].includes(def3d(x).kind) && !['alley-run', 'storeroom-raid'].includes(x))) {
       const a = newAct3d(id, {seed: 21}), d = def3d(id)
       run(a, 60, 1 / 30, i => { if (i % 15 === 0) d.tap(a) })
       expect(a.done).toBe(true)
@@ -266,7 +289,7 @@ describe('acts3d · the door the host uses', () => {
       run(s, 60, 1 / 30, i => { const w = d.words(s), say = d.say?.(s); if (say) seen.add(say.key); seen.add(w.goal); seen.add(w.hint); if (i % 15 === 0) d.tap(s) })
       seen.add(d.words(s).goal)
       for (const k of seen) expect(keys.has(k), k).toBe(true)
-      expect(keys.has(`story.act3d.tap.${d.kind}`)).toBe(true); expect(keys.has(`story.act3d.score.${d.kind}`)).toBe(true)
+      expect(keys.has(`story.act3d.tap.${d.kind}`)).toBe(true)
     }
   })
 })

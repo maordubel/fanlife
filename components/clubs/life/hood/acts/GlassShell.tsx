@@ -45,6 +45,9 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   const title = w(`story.act.${act}.title`), stars = outcome && !outcome.none ? starsOf(outcome.tier) : 0, stat = outcome ? (outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})) : ''
   const live = phase === 'play', shown = controls.filter(c => c.thumb || buttons)
   const moves = cue.actions && (buttons || (!gesture && cue.actions.length === 1)) ? cue.actions : null
+  // a held button that is taken off the glass under his finger gets no release of its own: the hold is cancelled, never left on
+  const down = useRef(new Set<string>()), ids = shown.map(c => c.id).join(' ')
+  useEffect(() => { const here = ids.split(' '); for (const id of down.current) if (!here.includes(id)) { down.current.delete(id); onControl(id, false, true) } }, [ids]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className={css.shell} data-read={phase === 'intro' || phase === 'result' ? '' : undefined} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} aria-label={title}>
       <div className={css.field} data-life="act-field">
@@ -60,7 +63,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
             <Score w={w} hud={hud} streak={streak} reduced={reduced} />
             <button ref={help} type="button" className={css.icon + ' min-h-tap'} data-life="act-help" aria-label={w('story.act.shell.help-aria')} disabled={!live} onClick={() => flow.setPaused(true)}><b aria-hidden="true">?</b></button>
           </header>
-          <p className={css.coach} data-life="act-hint" data-on={live && (teach || buttons)} data-hot={!!cue.hot} key={cue.line}>{lined(cue.line, 24)}</p>
+          <p className={css.coach} data-life="act-hint" data-on={live && !!cue.line && (teach || buttons)} data-hot={!!cue.hot} key={cue.line}>{lined(cue.line, 24)}</p>
           <div className={css.hands} data-buttons={buttons}>
             {cue.value !== undefined && band && <div className={css.track} aria-hidden="true"><span style={{left: band[0] * 100 + '%', width: (band[1] - band[0]) * 100 + '%'}} /><b style={{left: Math.min(99, Math.max(1, cue.value * 100)) + '%'}} /></div>}
             {moves && <div className={css.moves} data-one={moves.length === 1} data-life="act-actions">{moves.map((a, i) => <button type="button" key={a} data-life={'act-move-' + i} data-hot={!!cue.hot} disabled={!live || cue.locked} onClick={() => onCommand(i)}>{a}</button>)}</div>}
@@ -69,7 +72,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
               {shown.map(c => (
                 <button key={c.id} type="button" className={css.ctl + ' min-h-tap'} data-life={`act-ctl-${c.id}`} data-big={!!c.hold} disabled={!live}
                   style={c.value === null ? undefined : {'--v': Math.min(1, Math.abs(c.value))} as CSSProperties} data-low={c.value !== null && c.value < 0.25}
-                  {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); onControl(c.id, true) }, onPointerUp: () => onControl(c.id, false), onPointerCancel: () => onControl(c.id, false, true), onContextMenu: (e: React.MouseEvent) => e.preventDefault()} : {onClick: () => onControl(c.id, true)})}><span>{c.label}</span></button>))}
+                  {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); down.current.add(c.id); onControl(c.id, true) }, onPointerUp: () => { down.current.delete(c.id); onControl(c.id, false) }, onPointerCancel: () => { down.current.delete(c.id); onControl(c.id, false, true) }, onContextMenu: (e: React.MouseEvent) => e.preventDefault()} : {onClick: () => onControl(c.id, true)})}><span>{c.label}</span></button>))}
             </div>
           </div>
         </div>
@@ -100,7 +103,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
       )}
       {flow.paused && <div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label={w('story.act.shell.how')} data-life="act-paused">
         <div data-read="">
-          <h2>{title}</h2><strong>{cue.line}</strong><p>{w(`story.act.${act}.detail`)}</p>
+          <h2>{title}</h2>{cue.line && <strong>{cue.line}</strong>}<p>{w(`story.act.${act}.detail`)}</p>
           {hint && hint !== cue.line && <p>{hint}</p>}
           <button type="button" className={css.go + ' min-h-tap'} autoFocus data-life="act-resume" onClick={() => { flow.setPaused(false); requestAnimationFrame(() => help.current?.focus()) }}><PlayIcon /><span>{w('story.act.shell.resume')}</span></button>
           <button type="button" className={css.flip + ' min-h-tap'} role="switch" aria-checked={buttons} data-life="act-buttons" onClick={flip}><span>{w('story.act.shell.buttons')}</span><i aria-hidden="true" /></button>

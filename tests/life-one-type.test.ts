@@ -21,7 +21,7 @@ describe('one type through the whole game', () => {
     expect(css).toMatch(/--lg-head: 'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head'/)
     expect(css).toMatch(/--mag-display: var\(--lg-head\)/)
     expect(css).toMatch(/\.lgRoot\.lgRoot :is\(h1, h2\) \{ font-family: var\(--lg-head\)/)
-    expect(css).toMatch(/data-lang='he'\] \{ font-synthesis: none/)
+    expect(css).toMatch(/\.lgRoot \{[^}]*font-synthesis: none/) // no alphabet's weight or slant is faked
   })
   it('letters every canvas from lib/life/type.ts: the close-ups, the signs in the street, the boards and the shared pictures', () => {
     const code = (d: string): string[] => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? code(p) : /\.tsx?$/.test(p) && p !== join('lib/life', 'type.ts') ? [p] : [] })

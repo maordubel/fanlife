@@ -15,8 +15,8 @@ const card = (id: string, w: Cw): Record<string, string> => ({
   ...(w.miss ? {[`story.miss.${id}`]: w.miss[0], [`story.miss.${id}.hint`]: w.miss[1]} : {}),
 })
 /** an act's fixed words and its goal and hint for every phase */
-const act = (id: string, w: {title: string; how: string; tap: string; meter: string; scene: string; goal: Record<string, string>; hint: Record<string, string>}): Record<string, string> => ({
-  [`story.act.${id}.title`]: w.title, [`story.act.${id}.how`]: w.how, [`story.act.${id}.tap`]: w.tap, [`story.act.${id}.meter`]: w.meter, [`story.act.${id}.scene`]: w.scene,
+const act = (id: string, w: {title: string; tap: string; meter: string; scene: string; goal: Record<string, string>; hint: Record<string, string>}): Record<string, string> => ({
+  [`story.act.${id}.title`]: w.title, [`story.act.${id}.tap`]: w.tap, [`story.act.${id}.meter`]: w.meter, [`story.act.${id}.scene`]: w.scene,
   ...Object.fromEntries(Object.entries(w.goal).map(([k, v]) => [`story.act.${id}.goal.${k}`, v])),
   ...Object.fromEntries(Object.entries(w.hint).map(([k, v]) => [`story.act.${id}.hint.${k}`, v])),
 })
@@ -184,20 +184,20 @@ export const CARD_WORDS: Record<string, string> = {
   'story.mem.card.fare-back': '“Wallet away. Years I’ve waited.”',
 
   /* the cards' acts: one goal, how to do it, a hint from inside the scene, the tap way */
-  ...act('kit-detective', {title: 'Sort it', how: 'Drag each one onto the pile it belongs to.', tap: 'Next one', meter: 'Sorted', scene: 'Things on a table above two or three piles',
+  ...act('kit-detective', {title: 'Sort it', tap: 'Next one', meter: 'Sorted', scene: 'Things on a table above two or three piles',
     goal: {coins: 'Your coins from her change', wages: 'The wage into three envelopes', shirts: 'Box, keep out, and one to give', tasks: 'A job for each of them before they go', match: 'Each one to its tray'},
     hint: {coins: '“The nicked ones are yours. The shiny ones are hers.”', wages: '“Two for the debt. Three for the shirt. The rest is yours.”', shirts: '“Only one goes into their hands. Make it the real one.”', tasks: '“Watch who keeps looking at the door.”', match: '“Same mark. Don’t think, look.”'}}),
-  ...act('sticker-triangle', {title: 'The swap', how: 'Choose what to offer, then inspect what you’ll get back. Swipe a sticker to turn it. Drag right to take it, left to hand it back. Then line up the last one and let go.', tap: 'Next', meter: 'Checked', scene: 'Stickers on a low wall, an album open',
+  ...act('sticker-triangle', {title: 'The swap', tap: 'Next', meter: 'Checked', scene: 'Stickers on a low wall, an album open',
     goal: {audit: 'Check every back before you swap', paste: 'Line it up, then let go'},
     hint: {audit: '“Smudged ink on the back is a fake.”', paste: '“Turn it till the edges sit square.”'}}),
-  ...act('tile-flick', {title: 'Nearest the wall', how: 'Aim at the target, then release. Flick up from the card: faster flick, further slide.', tap: 'Flick', meter: 'Flicks', scene: 'Paving stones running up to a wall',
-    goal: {tiles: 'Stop nearer the wall than his'}, hint: {tiles: '“Too hard and it folds on the wall. Half a flick.”'}}),
-  ...act('lost-scarf', {title: 'The knot', how: 'Draw a loop round the knot, then pull down.', tap: 'Loop', meter: 'Tied', scene: 'A scarf in a hallway mirror',
+  ...act('tile-flick', {title: 'Nearest the wall', tap: 'Push it for me', meter: 'The score between you', scene: 'Paving up to a wall, three bottle caps each',
+    goal: {tiles: 'Closest to the wall wins'}, hint: {tiles: 'Every one of yours nearer than his best counts.'}}),
+  ...act('lost-scarf', {title: 'The knot', tap: 'Loop', meter: 'Tied', scene: 'A scarf in a hallway mirror',
     goal: {mine: 'Round once, then pull down', kid: 'His too, before the shout'},
     hint: {mine: '“Round the knot, not through the middle.”', kid: '“Same loop. He’s watching how.”'}}),
-  ...act('programme-hunt', {title: 'The loupe', how: 'Drag the loupe and rest it on what looks wrong. Then tap the kit that matches.', tap: 'Warmer', meter: 'Found', scene: 'Old prints and a glass loupe on a table',
+  ...act('programme-hunt', {title: 'The loupe', tap: 'Move the glass closer', meter: 'Found', scene: 'Old prints and a glass loupe on a table',
     goal: {seam: 'Find the odd seam', pick: 'Which kit is it?', knot: 'Now the corner of the photo', line: 'Find the pencil mark', slip: 'Which slip has the same mark?'},
     hint: {seam: '“The stitch doubles somewhere. Slowly.”', pick: '“Same seam as the one you found.”', knot: '“Look at the necks in the corner.”', line: '“Slowly. Line by line.”', slip: '“The same one you just saw.”'}}),
-  ...act('phone-call', {title: 'The call', how: 'Put a finger in the hole and turn it round to the stop.', tap: 'Dial', meter: 'Dialled', scene: 'A wall phone with a dial beside a calendar',
+  ...act('phone-call', {title: 'The call', tap: 'Dial', meter: 'Dialled', scene: 'A wall phone with a dial beside a calendar',
     goal: {dial: 'Ring before the coat goes on'}, hint: {dial: '“The number on the calendar. All the way round each time.”'}}),
 }

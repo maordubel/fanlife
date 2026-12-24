@@ -43,7 +43,7 @@ describe('one family of screens', () => {
       const s = css(f)
       expect(s, f).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i)
       expect(s, f).not.toMatch(/(?:^|[;{\s])(?:left|right|margin-left|margin-right|padding-left|padding-right)\s*:/)
-      expect(s, f).toContain('prefers-reduced-motion')
+      if (/animation|transition/.test(s)) expect(s, f).toContain('prefers-reduced-motion')
     }
   })
   it('the accent comes from the club, never a fixed red', () => { expect(css('hood.module.css')).toMatch(/--lg-club: var\(--lg-hot, var\(--lg-accent\)\)/) })

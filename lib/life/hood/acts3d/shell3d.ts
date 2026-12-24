@@ -37,12 +37,13 @@ import {SIGHTS, type UpS} from './shoulders'
 import type {RideS} from './drive'
 import {BUS, type BusS} from './bus'
 import {heardOf, type RoofS} from './roof'
+import {plugOf} from './plugs'
 
 /** games with an end of their own (so many goes, or first to five): the limit is only a net under them, and no clock is shown */
-const UNHURRIED: ReadonlySet<string> = new Set(['rally', 'caps', 'moves'])
+const UNHURRIED: ReadonlySet<string> = new Set(['rally', 'caps', 'moves', 'roof'])
 
 export function hud3d(s: Act3dState): ShellHud {
-  const d = def3d(s.act), left = s.limit > 0 && !UNHURRIED.has(s.kind) ? Math.max(0, s.limit - s.t) : null
+  const d = def3d(s.act), left = s.limit > 0 && !UNHURRIED.has(s.kind) && !plugOf(s.kind)?.calm ? Math.max(0, s.limit - s.t) : null
   return {clock: left === null ? null : left / s.limit, secs: left === null ? null : Math.ceil(left), progress: d.meter(s), count: count3d(s), left: s.kind === 'kick' ? Math.max(0, (s as KickS).balls - (s as KickS).shots) : null,
     ...(s.kind === 'kick' ? {marks: marksOf(s as KickS)} : s.kind === 'moves' ? {marks: Array.from({length: MOVES.moves}, (_, i) => ((s as MovesS).log[i] === undefined ? 'left' as const : (s as MovesS).log[i] ? 'in' as const : 'out' as const))} : {}), ...(s.kind === 'rally' ? {versus: [(s as RallyS).mine, (s as RallyS).his] as [number, number]} : s.kind === 'caps' ? {versus: [...(s as CapsS).score] as [number, number]} : {}), ...(s.kind === 'run' ? {road: roadOf(s as RunS)} : {})}
 }
@@ -73,7 +74,7 @@ export function count3d(s: Act3dState): {n: number; of: number} | null {
     case 'up': return {n: (s as UpS).seen.length, of: SIGHTS.length}
     case 'ride': return {n: (s as RideS).heard.length, of: 5}
     case 'bus': { const x = s as BusS, load = x.phase === 'load' || x.phase === 'shut'; return load ? {n: x.packed.length, of: x.packed.length + x.left + x.queue.length + (x.inHand ? 1 : 0)} : {n: x.on.length, of: BUS.seats} }
-    default: return null
+    default: return plugOf(s.kind)?.count?.(s) ?? null
   }
 }
 /** the streak the HUD shows (good touches in a row) */
@@ -82,7 +83,8 @@ export function streak3d(s: Act3dState): number {
 }
 /** the one number that mattered */
 export function stat3d(s: Act3dState): {key: string; vars: Record<string, string>} {
-  const k = `story.act3d.stat.${s.kind}`
+  const k = `story.act3d.stat.${s.kind}`, own = plugOf(s.kind)
+  if (own) return own.stat(s)
   switch (s.kind) {
     case 'kick': { const x = s as KickS; return {key: `${k}.goal`, vars: {n: String(x.hits), best: String(x.best)}} }
     case 'carry': { const x = s as CarryS; return {key: k, vars: {n: String(x.crates), of: String(x.start)}} }

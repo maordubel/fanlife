@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {actDone, actInput, actResult, actStep, actTap, newAct} from '@/lib/life/hood/acts/acts'
 import {ARC_ACTS} from '@/lib/life/hood/acts/arc-ids'
-import {RAID, beamAt, inBeam, LOST, SIGN, signY, COMBO, CREST, type Raid, type Lost, type Combo, type Crest} from '@/lib/life/hood/acts/arcs'
+import {RAID, beamAt, inBeam, LOST, SIGN, signY, COMBO, CREST, LEDGER, lastShirt, rackAt, type Raid, type Lost, type Combo, type Crest, type Ledger} from '@/lib/life/hood/acts/arcs'
 import {ARCS} from '@/lib/life/hood/story/script/arcs'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {missionById} from '@/lib/life/hood/story/director'
@@ -29,7 +29,7 @@ describe('the arcs are in the life', () => {
   })
   it('every arc act ends by its tap way, with words and a story line', () => {
     for (const id of ARC_ACTS) {
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene', 'do']) expect(HANDS_WORDS[`story.act.${id}.${k}`], `${id}.${k}`).toBeTruthy()
+      for (const k of ['title', 'tap', 'meter', 'scene', 'do']) expect(HANDS_WORDS[`story.act.${id}.${k}`], `${id}.${k}`).toBeTruthy()
       const s = newAct(id as never, {seed: 4})
       for (let i = 0; i < 2400 && !actDone(s); i++) { if (i % 8 === 0) actTap(s); actStep(s, 0.05) }
       expect(actDone(s), id).toBe(true)
@@ -56,13 +56,19 @@ describe('the beats play as written', () => {
     const d = newAct('guarantee-sign' as never, {seed: 1}); swipe(d as never, at(0.5, 0.3), at(0.5, 0.7))
     expect(actResult(d).flags['script:F21:guarantee']).toBe('declined')
   })
-  it('C2 crest: a sketch on the shirt, the leak runs if not hushed, sixteen exactly', () => {
-    const s = newAct('crest-kit' as never, {seed: 1}) as unknown as Crest
-    actInput(s as never, {k: 'down', p: at(0.5, 0.8), t: 0}); actInput(s as never, {k: 'up', p: CREST.shirt, t: 50})
-    expect(s.crest).toBe('star'); expect(s.phase).toBe('radio')
-    actStep(s as never, CREST.radioS + 0.1); expect(s.hushed).toBe(false); expect(s.phase).toBe('rack')
-    for (let k = 0; k < 16; k++) actInput(s as never, {k: 'up', p: at(0.14 + (k % 6) * 0.145, 0.25 + Math.floor(k / 6) * 0.16), t: 0})
-    expect(actResult(s as never).flags).toMatchObject({'script:F22:crest': 'star', 'script:F22:leak': 'ran', 'script:F22:kit': 16})
+  it('C2 crest: a sketch on the shirt, the leak runs if not hushed, seven shirts, and the last badge is upside down (court 43)', () => {
+    const kit = (turn: boolean) => { const s = newAct('crest-kit' as never, {seed: 1}) as unknown as Crest
+      actInput(s as never, {k: 'down', p: at(0.5, 0.8), t: 0}); actInput(s as never, {k: 'up', p: CREST.shirt, t: 50})
+      expect(s.crest).toBe('star'); expect(s.phase).toBe('radio')
+      actStep(s as never, CREST.radioS + 0.1); expect(s.hushed).toBe(false); expect(s.phase).toBe('rack')
+      for (let k = 0; k < 7; k++) { expect(lastShirt(s)).toBe(false); actInput(s as never, {k: 'up', p: rackAt(k), t: 0}) }
+      // on its head, in front of him, and still his to turn
+      expect(lastShirt(s)).toBe(true); expect(s.turned).toBeNull(); expect(actDone(s as never)).toBe(false)
+      if (turn) actInput(s as never, {k: 'up', p: at(0.6, 0.4), t: 0})
+      for (let i = 0; i < 200 && !actDone(s as never); i++) actStep(s as never, 0.05)
+      expect(actDone(s as never)).toBe(true); return actResult(s as never).flags }
+    expect(kit(true)).toMatchObject({'script:F22:crest': 'star', 'script:F22:leak': 'ran', 'script:F22:kit': 7, 'script:F22:badge': 'turned'})
+    expect(kit(false)).toMatchObject({'script:F22:kit': 7, 'script:F22:badge': 'upside-down'})
   })
   it('D1 lost child: the one place both sightings name is where he is; the pick is final', () => {
     const s = newAct('lost-child' as never, {seed: 7}) as unknown as Lost
@@ -72,13 +78,13 @@ describe('the beats play as written', () => {
     actInput(s as never, {k: 'up', p: LOST.at[wrong], t: 0})
     expect(actResult(s as never).flags['script:JOB:child']).toBe('late'); expect(actDone(s as never)).toBe(true)
   })
-  it('E1 ledger: written honestly it is kept; an open objection marked answered is smoothing', () => {
-    const run = (honest: boolean) => { const s = newAct('leaflet-ledger' as never, {seed: 3}); for (let k = 0; k < 6; k++) actTap(s)
-      const x = s as unknown as {obs: {answered: boolean}[]}; x.obs[0]!.answered = false
-      for (const o of x.obs) swipe(s as never, at(0.5, 0.5), at(honest ? (o.answered ? 0.2 : 0.8) : 0.2, 0.5))
-      actInput(s, {k: 'up', p: at(0.5, 0.5), t: 0}); return actResult(s).flags }
-    expect(run(true)).toMatchObject({'script:ARC:ledger': 'kept', 'script:ARC:shift': true})
-    expect(run(false)['script:ARC:ledger']).toBe('smoothed')
+  it('E1 leaflets: the empty hand is the end, seen for a breath, with no ledger after it (court 43)', () => {
+    const s = newAct('leaflet-ledger' as never, {seed: 3}) as unknown as Ledger
+    for (let i = 0; i < 400 && s.phase === 'hand'; i++) { actStep(s as never, 0.05); const x = s.passers.find(q => q > 0.1 && q < 0.9); if (x !== undefined) actInput(s as never, {k: 'up', p: at(x, 0.5), t: 0}) }
+    expect(s.given).toBe(LEDGER.leaflets); expect(s.phase).toBe('empty'); expect(actDone(s as never)).toBe(false); expect(s.bk!.key).toBe('story.act.leaflet-ledger.bark.empty')
+    actInput(s as never, {k: 'up', p: at(s.passers.find(q => q > 0 && q < 1) ?? 0.5, 0.5), t: 0}); expect(s.given).toBe(LEDGER.leaflets)
+    actStep(s as never, LEDGER.breath + 0.1); expect(actDone(s as never)).toBe(true); expect(actResult(s as never)).toMatchObject({grade: 'clean', flags: {'script:ARC:pile': 'empty', 'script:ARC:leaflets': 6}})
+    const idle = newAct('leaflet-ledger' as never, {seed: 3}); actStep(idle, LEDGER.handS + 0.1); expect(actDone(idle)).toBe(true); expect(actResult(idle).flags['script:ARC:pile']).toBe('left')
   })
   it('F1 tournament: pass, one-two, shot, each swiped in its window; a late move breaks it (ONE-SHOT)', () => {
     const s = newAct('combo-two' as never, {seed: 1}) as unknown as Combo

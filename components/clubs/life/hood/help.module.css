@@ -1,15 +1,13 @@
 /* Pause → Help: topics as a list of tabs, challenge cards as tickets */
-.search input { inline-size: 100%; padding-inline: 12px; border: 1px solid var(--lg-line); border-radius: 6px; background: transparent; color: inherit; font: inherit; }
+.search input { inline-size: 100%; padding-inline: 12px; min-block-size: 48px; border: 1px solid var(--lg-line); border-radius: var(--r-3); background: transparent; color: inherit; font: inherit; }
 .topics { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
-.topic { inline-size: 100%; text-align: start; padding-inline: 14px; border: 0; border-block-end: 1px solid var(--lg-line); background: transparent; color: inherit; font: 700 1rem/1.2 inherit; }
 .none { opacity: .75; }
 .page { display: grid; gap: 12px; }
 .lines { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; }
 .cards { display: grid; gap: 10px; margin-block-start: 12px; }
-.card { padding: 12px; border: 1px solid var(--lg-line); border-radius: 6px; }
-.card h3 { margin: 0 0 6px; font-size: 1rem; }
+.card { padding: 14px; border-radius: var(--r-4); background: var(--lg-panel); box-shadow: var(--sh-panel); }
+.card h3 { margin: 0 0 6px; font-size: var(--fs-5); }
 .card dl { margin: 0; display: grid; gap: 2px; }
-.card dt { font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; margin-block-start: 6px; }
+.card dt { font-size: var(--fs-2); text-transform: uppercase; letter-spacing: var(--ls-label); opacity: .7; margin-block-start: 6px; }
 .card dd { margin: 0; }
-.more { margin-block-start: 8px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; padding-inline: 12px; }
 @media (min-width: 900px) { .topics { grid-template-columns: repeat(3, 1fr); } .cards { grid-template-columns: repeat(2, 1fr); } }

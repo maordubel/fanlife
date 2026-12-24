@@ -10,8 +10,9 @@
  *
  * Two of them have no bus. `street`: race you to the corner, a chalk line across the road, and nothing waits at the end but
  * him; he may still pull up with a stitch, and a race left for a friend is remembered as such. `leave`: he runs because he
- * wants to be gone, alone; half way somebody behind him cries out, no button and no line says so, and the same swipe down
- * that fetched a friend is what turns him round. Not hearing it is an answer too.
+ * wants to be gone, alone; half way somebody behind him cries out, and from there the road is empty and there is no sound. No button
+ * and no line says so: the first tap after it turns him round, or the swipe down that fetched a friend. Not hearing it is an
+ * answer too, and neither end has a mark out of three.
  */
 import type {ActCue} from '../acts/acts'
 import {burst, capped, clamp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type RunScene, type Stars} from './types'
@@ -47,9 +48,11 @@ export function runStart(o: {seed: number; level: number; act: RunS['act']; v?: 
   }
   // two alleys: a quicker line on the outside lane for a stretch (no obstacles in it)
   const alleys = [{v0: 16, v1: 30, lane: 0}, {v0: 40, v1: 54, lane: 2}]
-  const clear = obstacles.filter(ob => !alleys.some(a => ob.lane === a.lane && ob.v > a.v0 - 1 && ob.v < a.v1 + 1))
-  // the friend: on his heels to a bus, a step ahead in a race (and he does not always get his stitch), not there when he leaves alone
-  const pal: RunS['pal'] = way === 'street' ? {v: 1.4, u: 1.25, state: 'run', at: r() < 0.6 ? 38 + 8 * r() : 1e9, fetch: false} : {v: -1.2, u: -1.25, state: way === 'leave' ? 'left' : 'run', at: 0, fetch: false}
+  // (leaving: from the cry on there is nothing on the road but him)
+  if (way === 'leave') alleys.pop()
+  const clear = obstacles.filter(ob => (way !== 'leave' || ob.v < RUN.cry - 6) && !alleys.some(a => ob.lane === a.lane && ob.v > a.v0 - 1 && ob.v < a.v1 + 1))
+  // the friend: on his heels to a bus, beside him on the line in a race (and he does not always get his stitch), not there when he leaves alone
+  const pal: RunS['pal'] = way === 'street' ? {v: 0.12, u: 0.72, state: 'run', at: r() < 0.6 ? 38 + 8 * r() : 1e9, fetch: false} : {v: -1.2, u: -1.25, state: way === 'leave' ? 'left' : 'run', at: 0, fetch: false}
   return {act: o.act, kind: 'run', way, end: null, palIn: false, t: 0, done: false, lv: o.level, limit: RUN.limitS, assist: false, fx: [], seed: o.seed,
     v: 0, speed: RUN.jog, lane: 1, u: 0, hop: 0, taps: [], stumble: 0, obstacles: clear, alleys, inAlley: false, usedAlley: 0,
     breath: 1, held: false, winded: false, downT: 0, pal, bark: null, call: null,
@@ -78,7 +81,7 @@ export function runStep(s: RunS, dt: number): ActCue[] {
   // pace: hold to sprint and it burns breath; a tap is one stride; let go and he jogs it back (the tap way runs for him)
   const pressing = s.held || (!!s.swipe && s.t - s.downT > RUN.hold)
   const top = pal.state === 'with' ? RUN.pal.pair : RUN.max
-  if (s.breath <= 0 && !s.winded) { s.winded = true; say(s, 'breath'); ev.push('gauge-down') }
+  if (s.breath <= 0 && !s.winded) { s.winded = true; if (s.way !== 'leave') say(s, 'breath'); ev.push('gauge-down') }
   if (s.winded && s.breath >= RUN.wind) s.winded = false
   if (s.assist) { s.speed = top * 0.86 }
   else if (pressing && !s.winded) { s.speed = Math.min(top, s.speed + 8 * dt); s.breath = Math.max(0, s.breath - RUN.burn * (pal.state === 'with' ? 0.7 : 1) * dt) }
@@ -129,7 +132,7 @@ function palStep(s: RunS, dt: number): ActCue[] {
 function endStep(s: RunS): ActCue[] {
   if (s.way === 'bus') return busStep(s)
   if (s.way === 'leave') {
-    if (!s.bark && s.v >= RUN.cry) { say(s, 'cry'); return ['gauge-down'] }
+    if (!s.bark && s.v >= RUN.cry) { say(s, 'cry'); s.obstacles = []; return ['gauge-down'] }
     if (s.v < RUN.stop) return []
     s.end = 'gone'; s.done = true; return ['gauge-down']
   }
@@ -145,7 +148,7 @@ function backStep(s: RunS, dt: number): ActCue[] {
   if (s.v > 0.61) return []
   s.done = true; s.made = 'early'; return ['objective']
 }
-/** he can still hear it: from the cry on, until the street is behind him (the hand is the same swipe down; nothing on the glass says so) */
+/** he can still hear it: from the cry on, until the street is behind him (the first tap after it, or the swipe down; nothing on the glass says so) */
 export const canTurn = (s: Pick<RunS, 'way' | 'bark' | 'end' | 'done'>): boolean => s.way === 'leave' && !!s.bark && !s.end && !s.done
 
 /** can he still turn round for him? (the button is there only while it is true) */
@@ -180,7 +183,7 @@ export function runInput(s: RunS, i: {k: 'down' | 'move' | 'up'; p: {x: number; 
   if (i.k === 'move') { const mx = i.p.x - s.swipe.p.x, my = i.p.y - s.swipe.p.y; if (Math.hypot(mx, my) < 0.09) return []; s.swipe = {...s.swipe, p: i.p, moved: true}; return turn(s, mx, my) }
   if (s.swipe.moved) { s.swipe = null; return [] }
   const dx = i.p.x - s.swipe.p.x, dy = i.p.y - s.swipe.p.y, long = s.t - s.downT > RUN.hold; s.swipe = null
-  if (Math.hypot(dx, dy) < 0.05) return long ? [] : stride(s, i.t)
+  if (Math.hypot(dx, dy) < 0.05) return long ? [] : canTurn(s) && s.downT >= s.bark!.at ? fetchPal(s) : stride(s, i.t)
   return turn(s, dx, dy)
 }
 /** across is a lane, up a jump, down back for the friend */
@@ -200,7 +203,7 @@ export function stride(s: RunS, tMs: number): ActCue[] {
   return ['step']
 }
 /** the tap way: he runs on his own (a little under full pace) and steers himself round the bins */
-export function runTap(s: RunS): ActCue[] { if (s.done) return []; s.assist = true; return ['step'] }
+export function runTap(s: RunS): ActCue[] { if (s.done) return []; if (canTurn(s)) return fetchPal(s); s.assist = true; return ['step'] }
 
 export const runStars = (s: RunS): Stars => capped(s, (s.way === 'leave' ? (s.end === 'back' ? 3 : 1) : s.way === 'street' ? (s.end === 'together' ? 3 : s.end === 'first' ? (s.pal.state === 'left' ? 2 : 3) : s.end ? 2 : 0) : s.made ? (s.pal.state === 'with' ? 3 : s.made === 'early' ? (s.depart - s.t >= 3 ? 3 : 2) : 2) : s.pal.state === 'with' || s.v >= RUN.stop * 0.6 ? 1 : 0) as Stars)
 
@@ -227,12 +230,13 @@ export const RUN_DEF: Act3dDef<RunS> = {
   scene: s => ({k: 'run', lanes: RUN.lanes, obstacles: s.obstacles.map(o => ({at: {u: RUN.lanes[o.lane]!, y: 0, v: o.v}, kind: o.kind, hit: o.hit})),
     alleys: s.alleys.map(a => ({v0: a.v0, v1: a.v1, u: RUN.lanes[a.lane]!, open: true})), stop: RUN.stop,
     bus: s.way !== 'bus' ? null : {v: s.busV, u: RUN.busU, leaving: s.t >= s.depart, doors: s.t < s.depart || s.made === 'door'}, finish: s.way === 'bus' ? RUN.stop - RUN.busLen * 0.35 : s.way === 'street' ? RUN.stop : null} satisfies RunScene),
-  hero: s => ({at: {u: s.u, y: s.hop > 0 ? Math.sin((1 - s.hop / RUN.hopS) * Math.PI) * 0.45 : 0, v: s.v}, face: s.pal.fetch || s.end === 'back' ? Math.PI : 0, pose: s.way === 'leave' && s.done ? {speed: 0, crouch: s.end === 'back' ? 0.5 : 0, lookDown: s.end === 'back' ? 0.6 : 0.3, panting: true, mood: 'worried'} : s.done && s.end === 'second' ? {speed: 0, crouch: 0.3, panting: true, mood: 'laugh'} : s.done
+  hero: s => ({at: {u: s.u, y: s.hop > 0 ? Math.sin((1 - s.hop / RUN.hopS) * Math.PI) * 0.45 : 0, v: s.v}, face: s.pal.fetch || s.end === 'back' ? Math.PI : 0, pose: s.way === 'street' && !s.t ? {speed: 0, lean: 0.05, mood: 'smile'} : s.way === 'leave' && s.done ? {speed: 0, crouch: s.end === 'back' ? 0.5 : 0, lookDown: s.end === 'back' ? 0.6 : 0.3, panting: true, mood: 'worried'} : s.done && s.end === 'second' ? {speed: 0, crouch: 0.3, panting: true, mood: 'laugh'} : s.done
     ? {speed: 0, celebrate: !!s.made, knees: !s.made, panting: true, mood: s.made ? 'proud' : 'worried'}
     : {speed: s.stumble > 0 ? 1.5 : s.speed, effort: s.speed / RUN.max, panting: s.winded || s.breath < 0.35, lookDown: s.winded ? 0.5 : 0, mood: s.pal.state === 'with' ? 'smile' : 'worried'}}),
   cast: s => { const p = s.pal
     if (s.way === 'leave') return []
-    return [{who: 'mate', at: {u: p.u, y: 0, v: p.v}, face: 0, pose: s.done && p.state === 'with' ? {speed: 0, celebrate: !!s.made, panting: true, mood: s.made ? 'laugh' : 'smile'}
+    // (on the line, before anybody has said go: he is leaning over it already)
+    return [{who: 'mate', at: {u: p.u, y: 0, v: p.v}, face: 0, pose: s.way === 'street' && !s.t ? {speed: 0, lean: 0.42, effort: 0.5, mood: 'laugh'} : s.done && p.state === 'with' ? {speed: 0, celebrate: !!s.made, panting: true, mood: s.made ? 'laugh' : 'smile'}
       : s.palIn ? {speed: 0, celebrate: !!s.done, panting: true, mood: 'laugh'} : p.state === 'stitch' ? {speed: 0, crouch: 0.35, lookDown: 0.6, panting: true, mood: 'worried'} : {speed: p.state === 'with' ? s.speed : p.state === 'left' ? 1.4 : Math.min(RUN.pal.pace, s.speed), effort: 0.8, panting: true, mood: 'neutral'}}] },
   cam: (s, aspect) => { const k = clamp((s.speed - RUN.jog) / (RUN.max - RUN.jog)); const tall = aspect < 1; return {at: {u: s.u * 0.55 + 0.35, y: (tall ? 2.5 : 2.1) - 0.35 * k, v: s.v - (tall ? 4.9 : 4.2) + 0.5 * k - (s.pal.fetch || s.end === 'back' ? 3 : 0)}, look: {u: s.u * 0.5 + 0.2, y: tall ? 1.15 : 1.35, v: s.v + 7}, fov: (tall ? 62 : 50) + 15 * k, rate: 9} },
 }

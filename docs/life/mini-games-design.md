@@ -164,6 +164,79 @@ The script was read way by way on both pilots' lives (`lib/life/hood/story/way-a
 
 "Sort it" and "The loupe" were each written for one scene: his coins and her change, the seam in an old team photo. The same screen came up over a football coupon, a contract, a pile of keys. Now those two scenes keep their table, and every other line gets a plain one (`PLAIN` in `script/cards.ts`): cards with a ring, a cross or a triangle and a tray for each; a printed page with a small pencil mark on one line, and the slip that carries the same mark. Shapes, never only colours. The words on the screen follow the table.
 
+## The seven that came with the final script (wave 8)
+
+Each is one file of rules (`lib/life/hood/acts3d/<kind>.ts`) and one picture (`lib/life/rush-render/acts/<kind>.ts`), entered in the two `plugs.ts`. The variant is asked for by the script as `act/variant`; what is asked for by nobody plays nowhere.
+
+| Game | The hand | The camera | The meter in the world | Why it is fun |
+| --- | --- | --- | --- | --- |
+| The silence (`hold-tongue`) | A finger that RESTS holds the word in. A very slow slide moves only his eyes; letting go is speaking, and he says what he was looking at | One shot, at the height of a table, a board or a shoulder; it leans in while nobody speaks | The other one's gaze, which comes and goes, and the thing he hides, which comes out a little when he moves under it | Doing nothing is hard with a thumb, and every way out of it is a sentence |
+| Eye level (`eye-level`) | The thumb is his HEIGHT: down and he kneels, sideways he looks round, a thumb that keeps still calls the name | From 1.80 m, only heads; from 0.60 m, legs, shoes and light | How far the name carries, and the sound of one pair of shoes | The same crowd is two different places |
+| Turn and take (`turn-and-take`) | The thumb is the spanner: round, slowly while the bolt squeals, quickly once it gives; the thing drops into the same finger and is carried | At arm's length from the wall, then a step back to see what is no longer on it | The squeal, the light in the window, the water at his knees | Rust that gives way is the oldest pleasure there is, and only three things of five go in the van |
+| Three windows (`three-windows`) | The thumb has hold of the WALL between two rooms. A room that is widened gets him | A house with its front off, the whole evening on one glass | The people in the rooms: a pot, a coat, a ringing phone, an empty chair | He is always in the right place and always missing from two others |
+| Straight face (`straight-face`) | One thumb lies on the part of his own reflection that is giving him away, and holds it until it passes | His face in a dark window, the size of a face | The face itself, and the eyes of the one behind him in the same glass | Everybody has had to not laugh |
+| Run for it (`run-for-it`) | Aside is a lane, up is a jump, down is a slide, and each place has one verb of its own that is HELD | Behind him, low; once in every stretch it turns and looks at him from the front | Who is near, how near, and what his hand is doing | It answers while the finger is still moving, and nothing it was told is lost |
+
+### Where each one plays, how it differs, and what the story keeps
+
+| Asked for as | What is different there | The ends | What is remembered |
+| --- | --- | --- | --- |
+| `hold-tongue/kitchen` | A knee, half a loaf and a clock. The ball rolls | what he looked at when he spoke, or silence, or seen | `script:hold-tongue:end` (`<v>-<thing>`), `:way` spoke, silent or seen, `:held` seconds |
+| `hold-tongue/board` | Under the stand, feet overhead, dust at every goal | the friend, the gap, the ball | the same |
+| `hold-tongue/dad` | Beside his father, who does not look | the pitch, the hand, the scarf | the same, and `:faced` |
+| `hold-tongue/ofir` | A friend who waits for one sentence | the mark, the face, the ball | the same |
+| `hold-tongue/scarf` | Two halves of one scarf on a table | the half, the plate, her | the same |
+| `eye-level/father` | His own child, the way he was once lost. The answer is low | `eyes`, `sung`, `brought` | `script:eye-level:found`, `:hug`, `:shoe`, `:calls` |
+| `eye-level/third` | His father, at night, in another city. Down there every shoe is brown: the answer is a whistle over the heads | `whistle`, `stood`, `bench` | `:found`, `:whistled` |
+| `turn-and-take/down` | The old place, five things, a van for three | `full`, `some`, `empty` | one flag for every thing he took |
+| `turn-and-take/up` | The new wall, the things he saved, and a pot lid for what he did not | `dad`, `plank`, `floor` | `:straight`, what was made |
+| `turn-and-take/leak` | Clamps on a pipe, and water that rises | `dry`, `hand`, `yard` | `:leak` |
+| `three-windows/three` | Work, home, match; the goal comes as somebody goes quiet | the room he was in, `all`, `late` | `script:three-windows:out`, `:left` (who he did not come to), `:saw`, `:sent` |
+| `three-windows/four` | The week before: cloth, cards, road, drum | the same | the same |
+| `three-windows/night` | The third night of a founder; the lights go | the same | the same |
+| `three-windows/week` | Seven days of an owner, and the walls come in | the same | the same |
+| `three-windows/row` | Three who need him by eight, and then his own window opens | the same, and `own` | the same |
+| `straight-face/bus` | The other side's bus. The scarf is in the bag | `held`, `told`, `laugh`, `away`, `hand` | `script:straight-face:end`, `:after`, `:found` |
+| `straight-face/awake` | Turned over: everything falls, and the thumb pushes UP | the same five | the same |
+| `straight-face/bluff` | A kiosk for sale, and he acts the buyer | the same five | the same |
+| `run-for-it/yards` | Washing lines. Hold down and he takes the sheet with him | `sheet`, `basket`, `stood` | `script:run-for-it:end` |
+| `run-for-it/their-street` | Hold still and he turns his shirt inside out as he runs | `step`, `right-way`, `silent`, `seam` | the same |
+| `run-for-it/catch` | He is the one who runs after | `whole`, `headless`, `seen`, `bench` | the same |
+| `run-for-it/market` | A friend closes one side | `money`, `part`, `closed`, `melons` | the same |
+| `run-for-it/bait` | He slows, ties a lace, and lets them see him | `sea`, `home`, `doors`, `ten-steps`, `turned-back` | the same |
+| `run-for-it/crowd` | Everybody hugs; aside twice and he is out | `pita`, `limp`, `megaphone` | the same |
+| `run-for-it/sound` | He stops and listens for his own drum | `bought`, `swapped`, `told`, `decoy` | the same |
+| `run-for-it/retell` | The same moves on a table, told by somebody who exaggerates | `exact`, `lion`, `mate`, `bell` | the same |
+| `through-crowd/legs`, `rows`, `against` | below | below | below |
+
+### Through the bodies (`through-crowd`, kind `throng`)
+
+A crowd seen from inside, by somebody who is smaller than it or going the other way. Not a maze and not a runner: every row is two people, and one of them has to be asked, by hand, to let him past.
+
+| Game | The hand | The camera | The meter in the world | 3D or 2D | Why it is fun |
+| --- | --- | --- | --- | --- | --- |
+| Through the bodies | The thumb goes INTO the gap between two bodies and draws one of them aside like a curtain. The gap is open only while it is held, and he slips through as it opens. Too hard, and the man turns round. Stand still, and the crowd closes and takes him a little way with it. A tap opens the right gap by itself | Close behind his shoulder, at HIS height: coats and backs at eight, legs and bags at five, faces that come at him when he is grown. It leans in as a gap opens | The light. It comes through a gap exactly as wide as the gap is, and the thing he follows (a bag, a folded paper, the lamps of the crossing) is seen for a moment in it | 3D: the game is whether a body hides what is behind it. In 2D there is no behind | One hand that has to be firm and polite at the same time, and the second of light when it works |
+
+**The film.** Three shots, each on a beat, each with one short line: the place from where his eyes are, the one thing in it that he knows, his face. At the crossing the second shot is the hand over the scarf, and the third goes up and shows how long the street is. The ends are filmed too: his shoe on the earth with the two of them behind it; the two backs at the rail and the whole ground before them; the far pavement with the stream still going past behind him.
+
+**The song.** "Steps to the Terrace" carries all three. The place keeps its own sound over it: the crowd is a sound from another room while he is under the coats, one second of nothing before the goal, and then all of it.
+
+| Variant | Where in the script | What is different | The ends | What is remembered |
+| --- | --- | --- | --- | --- |
+| `legs` | Chapter 1, "The wave". He is five or six, a goal has gone in and the whole end moves | Trouser legs, coat hems, dust with the low sun in it. He follows his father's bag; another bag goes the wrong way. In the fourth row somebody stands on his scarf, and the thumb has to let go before it can go on | It always ends with one shoe gone and him found. `kept`: he never lost the bag, and his father turns round to him. `lost`: a big man holds the place open around him until his father comes | How many he passed, whether he still saw his father (`saw-him`), the shoe (`crowd:lost-shoes`) |
+| `rows` (default) | Chapter 6, "A newspaper folded in four" | Backs of standing men on concrete steps. One paper is held up folded, others are open and are not his. Then the hush, and the goal: everybody jumps and he has to HOLD ON | `before`: he is at his father's side when it goes in. `goal`: he held on through it and came out there. `over`: he let go, and it was over when he got there, a stranger's hand on his shoulder | Whether he held on (`held-on`), how many he passed |
+| `against` | Chapter 9, "The city upside down" | A night street with the other side's people coming at him. Their song shuts the gaps on its pulse and they open between the beats. His scarf is under his coat; a shoulder knocks it loose and it has to be pushed back | `across`: the far pavement, and the scarf comes out. `carried`: a street back, in a doorway, with somebody who let him in | Whether the scarf was seen (`scarf`), how many he passed |
+
+**What makes it rise.** The gaps narrow, the pull that is enough comes closer to the pull that is too much, the stream carries faster, and the thing he follows is seen less often. The seed sets who stands where, where the right gap is, who minds and who does not.
+
+**What is never in it.** Nobody pushes him, insults him or threatens him: a man who is pulled too hard turns his head and says a word. The strangers of the third variant wear nobody's colours, no club is named, and one of them lets him through.
+
+| Game | What was looked up | What was taken | What was left out |
+| --- | --- | --- | --- |
+| Through the bodies | The house's own crowds first: the comers of the hand game, the opening backs of the shoulders game, the terrace and the crowds of the bench | The idea that a body gives way and closes again, the year's walkers and jumpers, the end across the pitch, the night street and its crossing, the holdall, the folded paper and the scarf from the prop studio | A free walk through a crowd (a phone has no thumb left for the bodies), a map, a timer on the glass, a push button |
+
+**Which tool, and why.** The people who are near are the skinned cast, because a face that turns round is the whole penalty of the game; everybody behind them is the instanced crowd, because there are up to ninety of them and they are only backs. The ground, the light and the marks are the bench's film stock, so the bank, the steps and the street are lit like every other act. Three small things are built in code and not in Blender (the shoe, the open sheet, the end of the scarf): each is a few boxes, and each is seen for a second.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.

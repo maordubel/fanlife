@@ -7,7 +7,7 @@ import {describe, expect, it} from 'vitest'
 import {CLOTH, CLOTH_DEF, CLOTH_ROLL, POTS, covered, nextBare, onCloth, rollFlag, rollOf, type ClothS} from '@/lib/life/hood/acts3d/cloth'
 import {CARDS, MOSAIC, MOSAIC_DEF, MOSAIC_RAISE, cardPos, type MosaicS} from '@/lib/life/hood/acts3d/mosaic'
 import {PRESS, PRESS_DEF, PRESS_NIGHT, straight, voice, type PressS} from '@/lib/life/hood/acts3d/press'
-import {CAPO, CAPO_DEF, CAPO_LEAD, FACES, facing, loudness, offDrum, release, weakest, type CapoS} from '@/lib/life/hood/acts3d/capo'
+import {CAPO, CAPO_DEF, CAPO_LEAD, capoStart, capoStep, FACES, facing, lift, loudness, offDrum, palmFor, release, silence, turnTo, weakest, wrongSong, type CapoS} from '@/lib/life/hood/acts3d/capo'
 import {LIMIT, TALL, against, add, change, cleanText, copy, keep, opened, potsOf, pulled, remove, snap, starters, stroke, under, type Design, type Placed} from '@/lib/life/hood/studio'
 import {HIS_DISPLAY, drawsFirst} from '@/lib/life/hood/story/display'
 import {rowAt, SHAPES, SIZE} from '@/lib/life/hood/displayShare'
@@ -73,6 +73,20 @@ describe('LIFE · the one with his back to the pitch', () => {
   it('turning to the quiet side and landing on the drum holds the end; silence loses it', () => {
     for (const seed of SEEDS) { const idle = play<CapoS>(CAPO_DEF, CAPO_LEAD, seed), good = play<CapoS>(CAPO_DEF, CAPO_LEAD, seed, lead), taps = play<CapoS>(CAPO_DEF, CAPO_LEAD, seed, (s, i) => { if (i % 40 === 0) CAPO_DEF.tap(s) })
       expect(loudness(good)).toBeGreaterThan(loudness(idle) + 0.2); expect(CAPO_DEF.stars(good), String(seed)).toBe(3); expect(CAPO_DEF.stars(idle)).toBe(0); expect(CAPO_DEF.stars(taps)).toBeLessThanOrEqual(2) } })
+  it('one block starts the wrong song: he turns to it, his palm makes a second of nothing, and the right word goes out on the drum (the court, 40)', () => {
+    for (const seed of SEEDS) {
+      const s = capoStart({act: CAPO_LEAD, seed, level: 0}); while (!s.wrong) capoStep(s, 1 / 60)
+      const b = s.wrong.block, sc = () => CAPO_DEF.scene(s) as Extract<ReturnType<typeof CAPO_DEF.scene>, {k: 'capo'}>
+      expect(b).not.toBe(facing(s)); expect(CAPO_DEF.say!(s)?.key).toBe('story.act3d.capo.say.wrong'); expect(CAPO_DEF.words(s).goal).toMatch(/wrong$/)
+      while (facing(s) !== b) { turnTo(s, FACES[b]! < s.look ? 1 : -1); for (let i = 0; i < 20; i++) capoStep(s, 1 / 60) }
+      // let go too soon, and they sing on
+      lift(s, true); for (let i = 0; i < 40; i++) capoStep(s, 1 / 60); lift(s, false); expect(wrongSong(s)).toBe(true)
+      const was = s.landed; lift(s, true); let none = 0, drums = 0
+      while (palmFor(s)! < CAPO.palm) { const ev = capoStep(s, 1 / 60); if (silence(s)) { none++; drums += ev.filter(e => e === 'drum').length; expect(sc()).toMatchObject({lift: [0, 0, 0], roar: 0, window: 0, call: 0}) } }
+      expect(none).toBeGreaterThan(55); expect(drums).toBe(0); expect(CAPO_DEF.words(s).goal).toMatch(/word$/)
+      while (offDrum(s) > 0.05) capoStep(s, 1 / 60); lift(s, false); expect(wrongSong(s)).toBe(false); expect(s.landed).toBe(was + 1); expect(s.voice[b]).toBeGreaterThan(0.8)
+    }
+  })
   it('he faces one of three, and nobody walks into it: only the megaphone he was handed opens it', () => {
     FACES.forEach((look, i) => expect(facing({look})).toBe(i))
     for (const m of MISSIONS) for (const a of m.approaches) expect(wayAct(m, a.id)?.act).not.toBe(CAPO_LEAD)
