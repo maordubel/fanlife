@@ -7,6 +7,7 @@
  * over the bed's head, the scarf over the bed's foot, the shirt on the cupboard, the stubs on the wall by the bed. The
  * club's two colours come through the colour policy; the only letters are his own name. No face, no fact.
  */
+import {headFont} from '../../type'
 import * as THREE from 'three'
 import type {HomePlan} from '@/lib/life/hood/places/home'
 import type {RoomDress} from '@/lib/life/hood/room'
@@ -25,8 +26,8 @@ const nameTex = (name: string, club: string, second: string, w = 512, h = 160) =
   g.fillStyle = club; g.fillRect(0, 0, w, h); g.fillStyle = second; g.fillRect(0, h * 0.8, w, h * 0.1)
   const n = name.toUpperCase().slice(0, 14) || '·'
   g.fillStyle = '#fff6e6'; g.textAlign = 'center'; g.textBaseline = 'middle'
-  let px = Math.floor(h * 0.62); g.font = `900 ${px}px system-ui, sans-serif`
-  while (g.measureText(n).width > w * 0.86 && px > 20) { px -= 4; g.font = `900 ${px}px system-ui, sans-serif` }
+  let px = Math.floor(h * 0.62); g.font = headFont(px)
+  while (g.measureText(n).width > w * 0.86 && px > 20) { px -= 4; g.font = headFont(px) }
   // a little crooked: a child stitched it
   g.save(); g.translate(w / 2, h * 0.42); g.rotate(-0.025); g.fillText(n, 0, 0); g.restore()
 })

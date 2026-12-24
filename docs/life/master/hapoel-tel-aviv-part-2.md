@@ -4981,17 +4981,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
 - **Who wants what:** Ofir gives it: “Walking back? Same road as always.”
 - **What changes:** keeps “The road home” in the Box · the life remembers `script:F32:carried` = handed-on (when the life remembers `script:F32:stay` = handed) · the life remembers `script:F32:carried` = kept (when the life remembers `script:F32:stay` = kept) · Ofir +1 (bond)
-- **Playable action:** He plays “The route”: Reach every stop in time. Before it: talk to Ofir → reach Home.
+- **Playable action:** He plays “The encore”: Press on the line. Before it: talk to Ofir → reach Home.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30.
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At home, the things on the shelf. What stays with whom?”). During “The route” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At home, the things on the shelf. What stays with whom?”). During “The encore” the camera does not move: precision input.
 - **Important prop:** The road home
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Keep it, no need to pass it all on → no line: the aftermath card says it · Offer it to someone who wants it → no line: the aftermath card says it · Tell it, or not, without an object → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “Walking back? Same road as always.” · need: Ofir asks it · collision “At home, the things on the shelf. What stays with whom?” · approaches: 2 steps in the first way · play: The route: Reach every stop in time · complication: Keep it, no need to pass it all on / Offer it to someone who wants it / Tell it, or not, without an object · payoff the aftermath card · aftermath: keeps “The road home” in the Box · the life remembers `script:F32:carried` = handed-on (when the life remembers `script:F32:stay` = handed) · the life remembers `script:F32:carried` = kept (when the life remembers `script:F32:stay` = kept) · Ofir +1 (bond)
+- **Contract (§4):** hook “Walking back? Same road as always.” · need: Ofir asks it · collision “At home, the things on the shelf. What stays with whom?” · approaches: 2 steps in the first way · play: The encore: Press on the line · complication: Keep it, no need to pass it all on / Offer it to someone who wants it / Tell it, or not, without an object · payoff the aftermath card · aftermath: keeps “The road home” in the Box · the life remembers `script:F32:carried` = handed-on (when the life remembers `script:F32:stay` = handed) · the life remembers `script:F32:carried` = kept (when the life remembers `script:F32:stay` = kept) · Ofir +1 (bond)
 
 **The offer**
 
@@ -5004,7 +5004,7 @@
 
 1. **Lead, the way you know** `lead`
    1. Talk to Ofir (The corner): Ofir: “Lead the song on the way, then. We’ll answer.”
-      - **Mini-game on this line:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it.
+      - **Mini-game on this line:** “The encore” (`encore-beat`) — Press on the line. How: Press when the note reaches the line, let go when it ends.
    2. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
    - **What this way changes:** the life remembers `script:F32:way` = led
 
@@ -5203,17 +5203,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
 - **Who wants what:** Ofir gives it: “Walk back with me. The old way.”
 - **What changes:** the life remembers `story:life-written`
-- **Playable action:** He plays “His pace”: Step when his foot lands. Before it: reach The ground → reach The pitch.
+- **Playable action:** He plays “The route”: Reach every stop in time. Before it: reach The ground → reach The pitch.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30.
 - **Blocking:** Ofir at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. Somebody is waiting there now.”). During “His pace” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. Somebody is waiting there now.”). During “The route” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a minute → no line: the aftermath card says it · Nod, and walk on → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “Walk back with me. The old way.” · need: Ofir asks it · collision “The corner where you first waited. Somebody is waiting there now.” · approaches: 2 steps in the first way · play: His pace: Step when his foot lands · complication: Stop a minute / Nod, and walk on · payoff the aftermath card · aftermath: the life remembers `story:life-written`
+- **Contract (§4):** hook “Walk back with me. The old way.” · need: Ofir asks it · collision “The corner where you first waited. Somebody is waiting there now.” · approaches: 2 steps in the first way · play: The route: Reach every stop in time · complication: Stop a minute / Nod, and walk on · payoff the aftermath card · aftermath: the life remembers `story:life-written`
 
 **The offer**
 
@@ -5226,13 +5226,13 @@
 
 1. **The route you learned at eight** `the-old-route`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
+      - **Mini-game opens here:** “The route” (`four-journeys`) — Reach every stop in time. How: Draw the way through every stop before the clock runs out. A bus across your line cuts it. Scene: A map with stops and a clock.
    2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** Ofir +1 (bond)
 
 2. **Slowly, talking** `slowly`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Drag across the crowd. Tap him when you see his scarf. Scene: A crowd seen from inside it.
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap when his foot lands. Not before, not after. Then swipe up for the phone and call. Scene: A night road after the last bus. Two walkers, one slower..
    2. Talk to Ofir (The corner): Ofir: “Remember when you couldn’t see over this wall?”
    3. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** Ofir +2 (bond)
@@ -8178,6 +8178,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.run-door`: “Doors shut! Run and bang on them”
 - `story.act.cue.run-jump`: “Jump”
 - `story.act.cue.run-pal`: “He’s stopped. Back for him, or on?”
+- `story.act.cue.run-race`: “Hold to sprint. He’s ahead!”
 - `story.act.cue.run-run`: “Run”
 - `story.act.cue.scarf-circle`: “Draw a circle around the knot”
 - `story.act.cue.scarf-kid`: “Loop the kid’s scarf”
@@ -8274,7 +8275,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.run.story.back`: “You heard it, and you turned round.”
 - `story.act.run.story.both`: “You went back, and you both made it. He won’t forget that.”
+- `story.act.run.story.first`: “You touched the line first. He says it doesn’t count.”
+- `story.act.run.story.gone`: “You ran till the street was quiet. You had heard it.”
+- `story.act.run.story.second`: “He was sitting on the kerb when you got there, not even out of breath.”
+- `story.act.run.story.together`: “You went back for him, and nobody won. Best race you ever ran.”
 - `story.act.run.story.walked`: “It left without you two. You got there another way, together.”
 - `story.act.set.bus`: “At the bus stop”
 - `story.act.set.cafe`: “At the café”
@@ -8446,6 +8452,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.eyes`: “The eyes!”
 - `story.act3d.call.fined`: “He saw it all”
 - `story.act3d.call.fire`: “Light it!”
+- `story.act3d.call.first`: “First!”
 - `story.act3d.call.fits`: “It fits!”
 - `story.act3d.call.flagin`: “Over the knees”
 - `story.act3d.call.flagout`: “Out of the window!”
@@ -8558,6 +8565,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.saw.tray`: “That will be told at home”
 - `story.act3d.call.saw.walkout`: “They saw them come out”
 - `story.act3d.call.sawit`: “You saw it”
+- `story.act3d.call.second`: “Beaten!”
 - `story.act3d.call.seen`: “Seen!”
 - `story.act3d.call.shines`: “Look at him shine”
 - `story.act3d.call.shoe`: “A shoe in it”
@@ -8683,9 +8691,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.drive-dad`: “Get him there, and hear him out”
 - `story.act3d.do.first-touch`: “Draw the pass, then go”
 - `story.act3d.do.four-journeys`: “Run. Catch the bus before it goes”
+- `story.act3d.do.four-journeys.leave`: “Away from here”
+- `story.act3d.do.four-journeys.street`: “First to the chalk line on the corner”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.hold-result`: “Do not let him past”
 - `story.act3d.do.last-bus`: “Run. Catch the bus before it goes”
+- `story.act3d.do.last-bus.leave`: “Away from here”
+- `story.act3d.do.last-bus.street`: “First to the chalk line on the corner”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
 - `story.act3d.do.march-walk.dad`: “Clap with the drum”
 - `story.act3d.do.mosaic-raise`: “Turn the whole end into your picture”
@@ -8974,16 +8986,25 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.goal.back`: “Go and get him”
 - `story.act3d.run.goal.breath`: “No breath. Walk it off”
 - `story.act3d.run.goal.door`: “Doors shut! Bang on them”
+- `story.act3d.run.goal.first`: “First!”
 - `story.act3d.run.goal.gone`: “It’s gone”
+- `story.act3d.run.goal.leave`: “Run”
 - `story.act3d.run.goal.made`: “On the bus”
 - `story.act3d.run.goal.pal`: “He’s stopped. Go back, or go on?”
+- `story.act3d.run.goal.race`: “First to the line”
 - `story.act3d.run.goal.run`: “Catch the bus”
+- `story.act3d.run.goal.second`: “He beat you”
+- `story.act3d.run.goal.together`: “Together over the line”
 - `story.act3d.run.hint`: “Sprint, then let go before you run dry. The arrows are a shortcut.”
 - `story.act3d.run.say.back`: “What are you doing? Go!”
 - `story.act3d.run.say.breath`: “Breathe! It’s still there!”
+- `story.act3d.run.say.cry`: “Wait! Don’t go!”
+- `story.act3d.run.say.line`: “A draw. Nobody has to know.”
+- `story.act3d.run.say.lost`: “You started early!”
 - `story.act3d.run.say.on`: “Go! Hold the door for me!”
 - `story.act3d.run.say.stitch`: “Wait… I’ve got a stitch!”
 - `story.act3d.run.say.with`: “Together, then. Come on!”
+- `story.act3d.run.say.won`: “Too slow! Again?”
 - `story.act3d.score.bus`: “on board”
 - `story.act3d.score.cab`: “on the meter”
 - `story.act3d.score.capo`: “answers”
@@ -9085,8 +9106,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.roof`: “The building heard [n]% of it”
 - `story.act3d.stat.rope`: “[n] pulls on the call · [off] off it”
 - `story.act3d.stat.run.both`: “Both of you on, [n] s to spare”
+- `story.act3d.stat.run.leave.back`: “You turned round”
+- `story.act3d.stat.run.leave.gone`: “You didn’t look back”
 - `story.act3d.stat.run.made`: “On with [n] s to spare”
 - `story.act3d.stat.run.short`: “[n] m short”
+- `story.act3d.stat.run.street.first`: “First, by [n] m”
+- `story.act3d.stat.run.street.gone`: “Not to the line this time”
+- `story.act3d.stat.run.street.second`: “Second, by [n] m”
+- `story.act3d.stat.run.street.together`: “Side by side over the line”
 - `story.act3d.stat.run.walk`: “[n] m short, together”
 - `story.act3d.stat.sneak.empty`: “Empty hands”
 - `story.act3d.stat.sneak.friend`: “He’s in”

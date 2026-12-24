@@ -126,7 +126,7 @@ function Score({w, hud, streak, reduced}: {w: W; hud: ShellHud; streak: number; 
     </div>)
   if (hud.road) return (
     <div className={css.score} data-life="act-hud" data-kind="road" role="img" aria-label={w('story.act.shell.progress', {n: String(Math.round(hud.progress * 100))})}>
-      <span className={css.road} style={{'--me': hud.road.me, '--mate': hud.road.mate ?? 0} as CSSProperties}>{hud.road.mate !== null && <i data-who="mate" />}<i data-who="me" /><BusIcon /></span>
+      <span className={css.road} style={{'--me': hud.road.me, '--mate': hud.road.mate ?? 0} as CSSProperties}>{hud.road.mate !== null && <i data-who="mate" />}<i data-who="me" />{hud.road.bus ? <BusIcon /> : <FlagIcon />}</span>
     </div>)
   return (
     <div className={css.score} data-life="act-hud" data-kind="clock">
@@ -136,4 +136,5 @@ function Score({w, hud, streak, reduced}: {w: W; hud: ShellHud; streak: number; 
       {run}
     </div>)
 }
+const FlagIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h2v18H5zM8 4h11l-3 4 3 4H8z" fill="currentColor" /></svg>
 const BusIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v11h-2.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H3V6a2 2 0 0 1 2-2zm0 2.5V11h5.8V6.5zm8.2 0V11H19V6.5z" fill="currentColor" /></svg>

@@ -8,6 +8,7 @@
  * no trees where green is the rival's, a police light that is never the banned family, kit and
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
+import {headFont} from '../type'
 import {roomFloors} from '@/lib/life/hood/places/roomFloor'
 import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
 import * as THREE from 'three'
@@ -319,7 +320,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const signTex = (text: string, bg: string, fg: string, w = 512, h = 128) => keep(canvasTex(w, h, g => {
     g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'
     let size = h * 0.62
-    const f = (s: number) => `800 ${s}px 'Arial Narrow','Heebo','Fira Sans Condensed',system-ui,sans-serif`
+    const f = (s: number) => headFont(s)
     g.font = f(size)
     while (g.measureText(text).width > w * 0.88 && size > 10) { size -= 2; g.font = f(size) }
     g.fillText(text, w / 2, h / 2 + 2)
@@ -1206,7 +1207,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
 
   // things on the ground: each its own small object, turning, with a glow — the ones a step needs carry a thin light
   // (a club with no album wing: a disc in its colours on a card of the sticker's shape)
-  const stickerTex = keep(canvasTex(128, 180, (g, w, h) => { g.fillStyle = '#f3ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = skin.p; g.beginPath(); g.arc(w / 2, h / 2, w * 0.44, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.s; g.beginPath(); g.arc(w / 2, h / 2, w * 0.28, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.p; g.font = `900 ${w * 0.28}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(skin.initials ?? '', w / 2, h / 2 + 2) }))
+  const stickerTex = keep(canvasTex(128, 180, (g, w, h) => { g.fillStyle = '#f3ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = skin.p; g.beginPath(); g.arc(w / 2, h / 2, w * 0.44, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.s; g.beginPath(); g.arc(w / 2, h / 2, w * 0.28, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.p; g.font = headFont(w * 0.28); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(skin.initials ?? '', w / 2, h / 2 + 2) }))
   const scarfTex = keep(canvasTex(128, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? skin.s : skin.p; g.fillRect(i * w / 8, 0, w / 8, h) } }))
   const objOf = (k: PickupKind): THREE.Object3D => {
     const g = new THREE.Group()

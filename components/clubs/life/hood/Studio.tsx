@@ -11,7 +11,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {add, against, change, CLOTHS, cleanText, copy, handleAt, LIMIT, OBJECTS, PEOPLE, pulled, remove, SHAPES, snap, starters, stroke, TALL, toBack, toFront, under, type Cloth, type Design, type Placed, type StampId, type Thing} from '@/lib/life/hood/studio'
 import {boxOf, drawDesign, loadFigures, type Figures, type Paint} from '@/lib/life/hood/studioDraw'
-import {HEAD, loadHead} from './type'
+import {HEAD, loadHead} from '@/lib/life/type'
 import css from './Studio.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string

@@ -11,7 +11,7 @@
  * drawn page (rule two-logos: that badge only there).
  */
 import {useEffect, useRef, useState} from 'react'
-import {BODY, HEAD, loadHead} from './type'
+import {HEAD, bodyFont, headFont, loadHead} from '@/lib/life/type'
 import {END_CARD_INK} from '@/lib/life/hood/endCardInk'
 import type {EndCard as Model} from '@/lib/life/hood/story/ending'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
@@ -57,9 +57,9 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   // the stub: a paper slip with the club's scarf along its top, its foot torn off along the perforation
   const m = Math.round(w * 0.07), pad = m + 60, width = w - pad * 2, x = o.rtl ? w - pad : pad
   ctx.direction = o.rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'start'
-  const size = (text: string, from: number, face: string, max: number) => { let s = from, l: string[]; do { ctx.font = `600 ${s}px ${face}`; l = lines(ctx, text, width); s -= 4 } while (l.length > max && s > 34); return {l, s: s + 4} }
+  const size = (text: string, from: number, face: string, max: number) => { let s = from, l: string[]; do { ctx.font = headFont(s, face); l = lines(ctx, text, width); s -= 4 } while (l.length > max && s > 34); return {l, s: s + 4} }
   const said = size(o.line, tall ? 84 : 64, HEAD, tall ? 7 : 5), ask = size(o.ask, tall ? 104 : 80, HEAD, 2)
-  ctx.font = `600 38px ${BODY}`
+  ctx.font = bodyFont(38)
   const facts = [o.date, o.result, o.result?.includes(o.club) ? null : o.club].flatMap(f => (f ? lines(ctx, f, width) : []))
   const lh = said.s * 1.18, height = 44 + 110 + said.l.length * lh + 40 + facts.length * 56 + 90 + ask.l.length * ask.s * 1.12 + 70
   const top = Math.round((h - height) / 2), bottom = top + height, cut = bottom - 70 - ask.l.length * ask.s * 1.12 - 40
@@ -71,19 +71,19 @@ export async function paintEndCard(o: {format: Format; line: string; ask: string
   for (let i = m + 46; i < w - m - 30; i += 30) ctx.fillRect(i, cut - 2, 16, 4)
   ctx.restore()
   let y = top + 44 + 74
-  ctx.fillStyle = accent; ctx.font = `600 38px ${HEAD}`; ctx.fillText(o.kicker, x, y)
-  ctx.fillStyle = ink; ctx.font = `600 ${said.s}px ${HEAD}`; y += 36 + said.s * 0.86
+  ctx.fillStyle = accent; ctx.font = headFont(38); ctx.fillText(o.kicker, x, y)
+  ctx.fillStyle = ink; ctx.font = headFont(said.s); y += 36 + said.s * 0.86
   for (const l of said.l) { ctx.fillText(l, x, y); y += lh }
   // the night, as the archive records it, and the club
-  ctx.font = `600 38px ${BODY}`; y += 4
+  ctx.font = bodyFont(38); y += 4
   // a line without Hebrew letters keeps its own order, set from the same edge
   ctx.textAlign = o.rtl ? 'right' : 'left'
   for (const l of facts) { ctx.direction = o.rtl && /[\u0590-\u05ff]/.test(l) ? 'rtl' : 'ltr'; ctx.fillText(l, x, y); y += 56 }
   ctx.direction = o.rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'start'
   // the question on the part he tears off
-  ctx.fillStyle = accent; ctx.font = `600 ${ask.s}px ${HEAD}`; y = cut + 30 + ask.s * 0.92
+  ctx.fillStyle = accent; ctx.font = headFont(ask.s); y = cut + 30 + ask.s * 0.92
   for (const l of ask.l) { ctx.fillText(l, x, y); y += ask.s * 1.12 }
-  ctx.fillStyle = paper; ctx.font = `600 34px ${HEAD}`; ctx.textAlign = 'center'; ctx.fillText(o.brand, w / 2, Math.min(h - 26, bottom + 70))
+  ctx.fillStyle = paper; ctx.font = headFont(34); ctx.textAlign = 'center'; ctx.fillText(o.brand, w / 2, Math.min(h - 26, bottom + 70))
   return await new Promise(r => c.toBlob(b => r(b), 'image/png'))
 }
 

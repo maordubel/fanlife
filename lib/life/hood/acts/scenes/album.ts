@@ -8,6 +8,7 @@
  *     last one straight into its square on the page.
  * Same state and hit areas as the engine (`acts.ts` packet, `cards.ts` STK).
  */
+import {headFont} from '../../../type'
 import type {ActState, Packet} from '../acts'
 import {stickerX} from '../acts'
 import type {Stk} from '../cards'
@@ -59,7 +60,7 @@ export function sticker(g: G, x: number, y: number, w: number, o: {club: string;
     g.fillStyle = LOOK.paper
     g.fillRect(wx, wy, 26 * u, 16 * u)
     g.fillStyle = LOOK.inkDark
-    g.font = 'bold ' + (11 * u) + 'px monospace'
+    g.font = headFont((11 * u))
     g.textAlign = 'center'
     g.fillText(String(1 + Math.floor(hash(o.seed + 8) * 239)).padStart(3, '0'), wx + 13 * u, wy + 12 * u)
     const py = wy + wh + 6 * u
@@ -127,10 +128,10 @@ export const packetScene = {
       if (shot) texture(g, shot, x0, H * 0.33, x1 - x0, H * 0.11, 0.64)
       g.globalCompositeOperation = 'source-over'
       g.textAlign = 'center'; g.textBaseline = 'middle'
-      g.font = Math.round(41 * u) + 'px Anton, sans-serif'
+      g.font = headFont(Math.round(41 * u))
       g.fillStyle = LOOK.inkDark; g.fillText('FAN LIFE', W / 2, H * 0.387, W * 0.4)
       g.fillStyle = LOOK.white; g.fillText('FAN LIFE', W / 2 - 2 * u, H * 0.387 - 3 * u, W * 0.4)
-      g.font = Math.round(18 * u) + 'px Anton, sans-serif'; g.fillStyle = LOOK.paper
+      g.font = headFont(Math.round(18 * u)); g.fillStyle = LOOK.paper
       g.fillText(boardWord('hood.board.packet.football'), W * 0.304, H * 0.501, W * 0.3); g.fillText(boardWord('hood.board.packet.stickers'), W * 0.696, H * 0.501, W * 0.3)
       const shine = fx.reduced ? x0 : x0 + (s.seam || ((now * 0.32) % 1)) * (x1 - x0)
       g.fillStyle = lin(g, shine - 60 * u, top, shine + 60 * u, top + 44 * u, [[0, alpha(LOOK.paper, 0)], [0.48, alpha(LOOK.paper, 0.36)], [1, alpha(LOOK.paper, 0)]])

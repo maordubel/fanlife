@@ -297,7 +297,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'private', fx: [sf('F32', 'end', 'private')]},
       {id: 'look', fx: [sf('F32', 'end', 'looked')]}]},
     converge: talk('mate', s('f32-road', 'end')), aftermath: [{keep: 'the-road-home'}, {flag: 'script:F32:carried', v: 'handed-on', when: ['script:F32:stay', 'handed']}, {flag: 'script:F32:carried', v: 'kept', when: ['script:F32:stay', 'kept']}, {bond: 'mate', n: 1}],
-    acts: {[s('f32-road', 'lead')]: 'four-journeys', [s('f32-road', 'linger')]: 'penalty-wall'}},
+    acts: {[s('f32-road', 'lead')]: 'encore-beat', [s('f32-road', 'linger')]: 'penalty-wall'}},
 
   /* LAST.01 + LAST.02 — the knock: two away tickets, and the handover of whatever he does on Saturdays */
   {id: 'last-knock', scenes: ['LAST.01', 'LAST.02'], age: 60, giver: ['dad', 'dad'], place: 'home', day: 'any', after: 'f32-road', mood: 'slow', verbs: ['ticket-desk'], fail: 'none',

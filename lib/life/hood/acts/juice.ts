@@ -6,6 +6,7 @@
  * Pure and deterministic (a counter, no dice); `drawJuice` paints it over the act's own scene from the card's tokens.
  * Coordinates are 0..1 across the card.
  */
+import {headFont} from '../../type'
 import type {ActCue, Pt} from './acts'
 import type {Ink} from './registry'
 
@@ -112,14 +113,14 @@ export function drawJuice(g: CanvasRenderingContext2D, W: number, H: number, j: 
     const k = 1 + 0.35 * j.streakPop
     g.globalAlpha = 0.95; g.fillStyle = ink.accent
     for (let i = 0; i < Math.min(j.streak, 8); i++) { g.beginPath(); g.arc(16 + i * 12, H - 16, 4 * k, 0, Math.PI * 2); g.fill() }
-    g.font = `700 ${Math.round(22 * k)}px monospace`; g.textBaseline = 'middle'; g.textAlign = 'start'; g.fillStyle = ink.cream
+    g.font = headFont(Math.round(22 * k)); g.textBaseline = 'middle'; g.textAlign = 'start'; g.fillStyle = ink.cream
     g.fillText(String(j.streak), 16 + Math.min(j.streak, 8) * 12 + 6, H - 17)
   }
   // the last seconds: a border that pulses each second, and the count, big and faint
   if (o.left !== null && o.left <= JUICE.finalS && o.left > 0 && !j.stamp) {
     const f = o.left - Math.floor(o.left), p = o.reduced ? 0.6 : f
     g.globalAlpha = 0.35 + 0.55 * p; g.strokeStyle = ink.accent; g.lineWidth = 4 + 6 * p; g.strokeRect(2, 2, W - 4, H - 4)
-    g.globalAlpha = 0.12 + 0.18 * p; g.fillStyle = ink.cream; g.font = `700 ${Math.round(H * (0.32 + 0.08 * p))}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'
+    g.globalAlpha = 0.12 + 0.18 * p; g.fillStyle = ink.cream; g.font = headFont(Math.round(H * (0.32 + 0.08 * p))); g.textAlign = 'center'; g.textBaseline = 'middle'
     if (!o.shell) g.fillText(String(Math.ceil(o.left)), W / 2, H / 2)
   }
   if (j.flash > 0) { g.globalAlpha = j.flash * (o.reduced ? 0.12 : 0.22); g.fillStyle = ink.accent; g.fillRect(0, 0, W, H) }

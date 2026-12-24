@@ -84,7 +84,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
     ['steward-spots', '2', 23, NEIGHBOUR, 'ground', [['the-corridor', [go('ground'), t('neighbour', 'corridor')]], ['the-sign', [go('pitch'), go('ground')]]],
       [['legal', [sf('JOB06', 'spots', 'clear')]], ['squeeze', [sf('JOB06', 'spots', 'blocked')]]], [], 'four-sightlines', 'four-sightlines'],
     ['steward-escort', '3', 24, NEIGHBOUR, 'ground', [['the-meeting-point', [go('ground'), t('neighbour', 'escort')]], ['the-gate', [go('corner'), go('ground')]]],
-      [['walk-them', [sf('JOB06', 'escort', 'walked'), {rep: 2}]], ['point', [sf('JOB06', 'escort', 'pointed')]]], [keep('steward-bib')], 'find-my-people', 'four-journeys'],
+      [['walk-them', [sf('JOB06', 'escort', 'walked'), {rep: 2}]], ['point', [sf('JOB06', 'escort', 'pointed')]]], [keep('steward-bib')], 'find-my-people', 'concourse-walk'],
   ]),
   /* JOB12 · matchday travel coordinator (LOYAL.03, AWAY.01, then the last rider home) */
   ...career('JOB12', {first: 'away-the-list', until: UNTIL.life}, [

@@ -38,7 +38,7 @@ export type ShellHud = {clock: number | null; secs: number | null; progress: num
   /** him and whoever he plays against (acts3d/rally.ts, caps.ts) */
   versus?: [number, number]
   /** the road to the bus (acts3d/run.ts): how far he is, and the friend, 0..1 */
-  road?: {me: number; mate: number | null}}
+  road?: {me: number; mate: number | null; bus: boolean}}
 export function hudOf(s: ActState): ShellHud {
   const left = actLeft(s), total = left === null ? null : left + s.t
   return {clock: left === null || !total ? null : Math.max(0, Math.min(1, left / total)), secs: left === null ? null : Math.max(0, Math.ceil(left)), progress: Math.max(0, Math.min(1, actMeter(s))), count: countOf(s)}

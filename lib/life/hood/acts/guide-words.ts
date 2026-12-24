@@ -146,6 +146,7 @@ export const CUE_WORDS: Record<string, string> = {
   'story.act.cue.echo-sweep': 'Up, and across all of them',
   'story.act.cue.echo-hold': 'Hold them…',
   'story.act.cue.echo-go': 'Let go!',
+  'story.act.cue.run-race': 'Hold to sprint. He’s ahead!',
   'story.act.cue.run-dodge': 'Swipe to dodge · up to jump',
   'story.act.cue.kick-draw': 'Let go. It flies your line',
   'story.act.cue.kick-dive': 'His shot! Swipe where he looks',

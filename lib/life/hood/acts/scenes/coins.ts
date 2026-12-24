@@ -4,6 +4,7 @@
  * with the coins in it, and the stone sill at the bottom where he lays them in a row. A coin lifts with a shadow under
  * his finger and rings as it lands; the washer looks like money and is not. Same state and hit areas (`acts.ts`, COINS).
  */
+import {headFont} from '../../../type'
 import type {ActState, Coins} from '../acts'
 import {COINS, onSill} from '../acts'
 import type {Fx, Ink} from '../registry'
@@ -26,7 +27,7 @@ export const coinsScene = {
     const cx = W * 0.56, cy = H * 0.02, cw = W * 0.4, ch = wy * 0.8
     g.strokeStyle = alpha(LOOK.paperDark, 0.9); g.lineWidth = 2 * u; g.beginPath(); g.moveTo(cx + cw * 0.2, 0); g.lineTo(cx + cw * 0.2, cy); g.moveTo(cx + cw * 0.8, 0); g.lineTo(cx + cw * 0.8, cy); g.stroke()
     shade(g, 12, 6, 0.5); g.fillStyle = LOOK.paper; rr(g, cx, cy, cw, ch, 6 * u); g.fill(); noShadow(g)
-    g.fillStyle = LOOK.stampRed; g.font = `700 ${Math.round(ch * 0.5)}px Georgia, serif`; g.textAlign = 'start'; g.textBaseline = 'middle'; g.fillText(String(s.price), cx + 12 * u, cy + ch / 2)
+    g.fillStyle = LOOK.stampRed; g.font = headFont(Math.round(ch * 0.5)); g.textAlign = 'start'; g.textBaseline = 'middle'; g.fillText(String(s.price), cx + 12 * u, cy + ch / 2)
     const have = onSill(s), bw = (cw - 70 * u) / s.price
     for (let i = 0; i < s.price; i++) {
       const bx = cx + 56 * u + i * bw, by = cy + ch * 0.28, bh = ch * 0.44
@@ -67,9 +68,9 @@ export const coinsScene = {
       const sq = fx.at && Math.hypot(fx.at.x - c.p.x, fx.at.y - c.p.y) < 0.08 ? fx.pop : 0
       g.save(); g.translate(x, y); if (!fx.reduced) g.scale(1 + 0.15 * sq + 0.2 * land, 1 - 0.1 * sq + 0.2 * land); g.translate(-x, -y)
       coin(g, x, y, r, c.washer ? 'washer' : c.v === 2 ? 'silver' : 'copper', {lift: held ? 1 : 0, seed: c.id})
-      if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.55); g.font = `700 ${Math.round(r * 0.8)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), x + r * 0.05, y + r * 0.02) }
+      if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.55); g.font = headFont(Math.round(r * 0.8)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), x + r * 0.05, y + r * 0.02) }
       g.restore()
-      if (land > 0) { g.globalAlpha = land; g.fillStyle = ink.accent; g.font = `700 ${Math.round(42 * u)}px Georgia, serif`; g.textAlign = 'center'; g.fillText('+' + String(c.v), x, y - r - 30 * u * (1 - land)); g.globalAlpha = 1 }
+      if (land > 0) { g.globalAlpha = land; g.fillStyle = ink.accent; g.font = headFont(Math.round(42 * u)); g.textAlign = 'center'; g.fillText('+' + String(c.v), x, y - r - 30 * u * (1 - land)); g.globalAlpha = 1 }
     }
     // the washer goes back with a dull clink: a cross over it for a beat
     vignette(g, W, H, 0.45); grain(g, W, H, 0.04)

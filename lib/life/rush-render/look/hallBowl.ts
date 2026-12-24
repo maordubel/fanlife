@@ -1,3 +1,4 @@
+import {headFont} from '../../type'
 import * as T from 'three'
 import {aisleRows, bankSpan, bowlToWorld, e2Inside, e2Outside, fromLip, HALL, HALL_ARROW, HALL_FIXTURES, HALL_SHELL, hallCentre, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
 import {hallSeats, type HallSeat, type SeatPaint} from '../../hood/places/hallSeats'
@@ -321,24 +322,24 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const name=word(kit.name.toUpperCase())
   // a painted board: grey letters on white, no folds (the long board over E2, B 00:00) and the club's mark in its own ink
   const painted = (text:string,col:string,w:number,h:number,field='#efebe2')=>material({color:sheen,map:texture(cloth(w,h,c=>{ c.fillStyle=field;c.fillRect(0,0,w,h)
-    c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.font='900 '+Math.round(h*.62)+'px Arial';c.fillText(text,w/2,h*.54,w*.9) }))})
+    c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.font=headFont(Math.round(h*.62));c.fillText(text,w/2,h*.54,w*.9) }))})
   const place=painted(original && era>=1980 && era<=2006 ? 'USSISHKIN' : kit.name.toUpperCase(),'#77797d',1024,144), mark=painted(kit.initials,ink,512,160), inverse=painted(kit.name.toUpperCase(),paper,1024,128,ink)
   // An unplayed clock (no invented match result).
   const board = material({map:texture(cloth(768,304,c=>{
     c.fillStyle='#141617';c.fillRect(0,0,768,304)
     c.strokeStyle='#766e63';c.lineWidth=5;c.strokeRect(6,6,756,292)
-    c.textAlign='center'; c.fillStyle='#f9ebce'; c.font='bold 30px Arial'
+    c.textAlign='center'; c.fillStyle='#f9ebce'; c.font=headFont(30)
     const names=[kit.initials,'TIME','GUESTS']
     for(let i=0;i<3;i++) {
       const px=128+256*i
       c.fillText(names[i]!,px,55,218)
       c.fillStyle='#080809'; c.fillRect(px-108,78,216,123); c.fillStyle='#f9ebce'
-      c.font='bold 23px Arial';c.fillText(i===1?'01':'FOULS',px,246)
-      c.font='bold 30px Arial'
+      c.font=headFont(23);c.fillText(i===1?'01':'FOULS',px,246)
+      c.font=headFont(30)
     }
     c.fillStyle=packed?'#fd723c':'#352927'; c.shadowColor=packed?'#ff601b':'#241d1c';c.shadowBlur=10
-    c.font='bold 119px monospace';c.fillText('00',128,180);c.fillText('00',640,180)
-    c.font='bold 63px monospace';c.fillText(era<2000?'20:00':'10:00',384,166)
+    c.font=headFont(119);c.fillText('00',128,180);c.fillText('00',640,180)
+    c.font=headFont(63);c.fillText(era<2000?'20:00':'10:00',384,166)
     for (const x of [128,640]) for(let i=-2;i<=2;i++){c.beginPath();c.arc(x+i*29,271,6,0,pi*2);c.fill()}
   }))})
   // the four-sided board over the centre circle (owner, 17.12.2026; B 00:00, C 12:30): a pale strip over red digits, lowered
@@ -346,10 +347,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   { const q=F.scoreboard, y=packed?q.match:q.idle, w=q.w/2
     const face4=material({color:sheen,map:texture(cloth(620,424,c=>{
       c.fillStyle='#17181c';c.fillRect(0,0,620,424);c.fillStyle='#e9e4da';c.fillRect(0,0,620,70)
-      c.fillStyle=ink;c.font='900 50px Arial';c.textAlign='center';c.fillText(kit.initials,310,53,560)
+      c.fillStyle=ink;c.font=headFont(50);c.textAlign='center';c.fillText(kit.initials,310,53,560)
       c.fillStyle=packed?'#ff3b30':'#3a2527';c.shadowColor=packed?'#ff3b30':'#241d1c';c.shadowBlur=9
-      c.font='bold 76px monospace';c.fillText(era<2000?'20:00':'10:00',310,156)
-      c.font='bold 112px monospace';c.fillText('00',140,280);c.fillText('00',480,280);c.font='bold 70px monospace';c.fillText('1',310,272)
+      c.font=headFont(76);c.fillText(era<2000?'20:00':'10:00',310,156)
+      c.font=headFont(112);c.fillText('00',140,280);c.fillText('00',480,280);c.font=headFont(70);c.fillText('1',310,272)
       for (const x of [140,480]) for(let i=-2;i<=2;i++){c.beginPath();c.arc(x+i*34,350,8,0,pi*2);c.fill()}
     }))})
     box(q.u,y,0,q.w,q.h,q.w,'#1c1d21')
@@ -405,7 +406,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     const arrow=material({map:texture(cloth(256,192,c => {
       c.fillStyle='#e9e4da'; c.fillRect(0,0,256,192); c.fillStyle='#b3232b'
       c.beginPath(); c.moveTo(8,96); c.lineTo(62,30); c.lineTo(62,12); c.lineTo(248,12); c.lineTo(248,180); c.lineTo(62,180); c.lineTo(62,162); c.closePath(); c.fill()
-      c.fillStyle='#fbf6ec'; c.font='bold 44px Arial'; c.textAlign='center'
+      c.fillStyle='#fbf6ec'; c.font=headFont(44); c.textAlign='center'
       HALL_ARROW.forEach((w,i) => c.fillText(w,154,68+i*48,172)) })),color:dim?'#8a8f9c':'#ffffff'})
     panel(arrow,[e2Inside(dv)-.03,1.72,dv],.62,.46,-pi/2) }
 
@@ -485,7 +486,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
 
   const clock=material({map:texture(cloth(256,192,c=>{
     c.fillStyle='#100e0e'; c.fillRect(0,0,256,192)
-    c.font='bold 165px monospace';c.textAlign='center';c.shadowColor='#ea572c';c.shadowBlur=14
+    c.font=headFont(165);c.textAlign='center';c.shadowColor='#ea572c';c.shadowBlur=14
     c.fillStyle='#ff613b'; c.fillText(packed && !memory?(era<2000?'30':'24'):'– –',128,154)
   }))})
   for (const rim of F.rims) {
@@ -533,8 +534,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
           for(const k of [14,23,361,370]){c.fillStyle=paper;c.fillRect(k,0,4,384)}
           c.fillStyle='#221d19';c.beginPath();c.arc(192,-12,88,0,pi);c.fill()
           c.strokeStyle=paper;c.lineWidth=13;c.stroke()
-          c.textAlign='center';c.font='900 43px Arial';c.fillStyle=paper;c.fillText(kit.initials,192,132,260)
-          c.font='900 222px Arial';c.fillText(String(j+1),192,337)
+          c.textAlign='center';c.font=headFont(43);c.fillStyle=paper;c.fillText(kit.initials,192,132,260)
+          c.font=headFont(222);c.fillText(String(j+1),192,337)
         }))
         panel(material({map:jersey}),[x,y+.032,-8.35],.61,.64,0,-pi/2)
       }

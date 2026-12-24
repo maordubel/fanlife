@@ -15767,6 +15767,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.run-door`: “Doors shut! Run and bang on them”
 - `story.act.cue.run-jump`: “Jump”
 - `story.act.cue.run-pal`: “He’s stopped. Back for him, or on?”
+- `story.act.cue.run-race`: “Hold to sprint. He’s ahead!”
 - `story.act.cue.run-run`: “Run”
 - `story.act.cue.scarf-circle`: “Draw a circle around the knot”
 - `story.act.cue.scarf-kid`: “Loop the kid’s scarf”
@@ -15863,7 +15864,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.run.story.back`: “You heard it, and you turned round.”
 - `story.act.run.story.both`: “You went back, and you both made it. He won’t forget that.”
+- `story.act.run.story.first`: “You touched the line first. He says it doesn’t count.”
+- `story.act.run.story.gone`: “You ran till the street was quiet. You had heard it.”
+- `story.act.run.story.second`: “He was sitting on the kerb when you got there, not even out of breath.”
+- `story.act.run.story.together`: “You went back for him, and nobody won. Best race you ever ran.”
 - `story.act.run.story.walked`: “It left without you two. You got there another way, together.”
 - `story.act.set.bus`: “At the bus stop”
 - `story.act.set.cafe`: “At the café”
@@ -16035,6 +16041,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.eyes`: “The eyes!”
 - `story.act3d.call.fined`: “He saw it all”
 - `story.act3d.call.fire`: “Light it!”
+- `story.act3d.call.first`: “First!”
 - `story.act3d.call.fits`: “It fits!”
 - `story.act3d.call.flagin`: “Over the knees”
 - `story.act3d.call.flagout`: “Out of the window!”
@@ -16147,6 +16154,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.saw.tray`: “That will be told at home”
 - `story.act3d.call.saw.walkout`: “They saw them come out”
 - `story.act3d.call.sawit`: “You saw it”
+- `story.act3d.call.second`: “Beaten!”
 - `story.act3d.call.seen`: “Seen!”
 - `story.act3d.call.shines`: “Look at him shine”
 - `story.act3d.call.shoe`: “A shoe in it”
@@ -16272,9 +16280,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.drive-dad`: “Get him there, and hear him out”
 - `story.act3d.do.first-touch`: “Draw the pass, then go”
 - `story.act3d.do.four-journeys`: “Run. Catch the bus before it goes”
+- `story.act3d.do.four-journeys.leave`: “Away from here”
+- `story.act3d.do.four-journeys.street`: “First to the chalk line on the corner”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.hold-result`: “Do not let him past”
 - `story.act3d.do.last-bus`: “Run. Catch the bus before it goes”
+- `story.act3d.do.last-bus.leave`: “Away from here”
+- `story.act3d.do.last-bus.street`: “First to the chalk line on the corner”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
 - `story.act3d.do.march-walk.dad`: “Clap with the drum”
 - `story.act3d.do.mosaic-raise`: “Turn the whole end into your picture”
@@ -16563,16 +16575,25 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.goal.back`: “Go and get him”
 - `story.act3d.run.goal.breath`: “No breath. Walk it off”
 - `story.act3d.run.goal.door`: “Doors shut! Bang on them”
+- `story.act3d.run.goal.first`: “First!”
 - `story.act3d.run.goal.gone`: “It’s gone”
+- `story.act3d.run.goal.leave`: “Run”
 - `story.act3d.run.goal.made`: “On the bus”
 - `story.act3d.run.goal.pal`: “He’s stopped. Go back, or go on?”
+- `story.act3d.run.goal.race`: “First to the line”
 - `story.act3d.run.goal.run`: “Catch the bus”
+- `story.act3d.run.goal.second`: “He beat you”
+- `story.act3d.run.goal.together`: “Together over the line”
 - `story.act3d.run.hint`: “Sprint, then let go before you run dry. The arrows are a shortcut.”
 - `story.act3d.run.say.back`: “What are you doing? Go!”
 - `story.act3d.run.say.breath`: “Breathe! It’s still there!”
+- `story.act3d.run.say.cry`: “Wait! Don’t go!”
+- `story.act3d.run.say.line`: “A draw. Nobody has to know.”
+- `story.act3d.run.say.lost`: “You started early!”
 - `story.act3d.run.say.on`: “Go! Hold the door for me!”
 - `story.act3d.run.say.stitch`: “Wait… I’ve got a stitch!”
 - `story.act3d.run.say.with`: “Together, then. Come on!”
+- `story.act3d.run.say.won`: “Too slow! Again?”
 - `story.act3d.score.bus`: “on board”
 - `story.act3d.score.cab`: “on the meter”
 - `story.act3d.score.capo`: “answers”
@@ -16674,8 +16695,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.roof`: “The building heard [n]% of it”
 - `story.act3d.stat.rope`: “[n] pulls on the call · [off] off it”
 - `story.act3d.stat.run.both`: “Both of you on, [n] s to spare”
+- `story.act3d.stat.run.leave.back`: “You turned round”
+- `story.act3d.stat.run.leave.gone`: “You didn’t look back”
 - `story.act3d.stat.run.made`: “On with [n] s to spare”
 - `story.act3d.stat.run.short`: “[n] m short”
+- `story.act3d.stat.run.street.first`: “First, by [n] m”
+- `story.act3d.stat.run.street.gone`: “Not to the line this time”
+- `story.act3d.stat.run.street.second`: “Second, by [n] m”
+- `story.act3d.stat.run.street.together`: “Side by side over the line”
 - `story.act3d.stat.run.walk`: “[n] m short, together”
 - `story.act3d.stat.sneak.empty`: “Empty hands”
 - `story.act3d.stat.sneak.friend`: “He’s in”

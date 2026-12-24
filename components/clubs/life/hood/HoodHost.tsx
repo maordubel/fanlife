@@ -1,4 +1,5 @@
 'use client'
+import {facesReady} from '@/lib/life/type'
 import {streetIndex} from '@/lib/life/hood/district/streetIndex'
 import {StreetSignal} from './StreetSignal'
 import {LifeReport} from './LifeReport'
@@ -2062,7 +2063,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const sv = readSave(storeRef.current, club.id), openAge = bootAge({saved: sv?.story?.state.age, fresh: !sv || launchChoice?.go === 'new', now: ageNow.current })
     setLeftAge(sv && launchChoice?.go !== 'new' ? sv.story?.state.age ?? null : null)
     const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(lightStreet(qualityEff), heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
-    Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans]).then(async ([{createStage}, ok]) => {
+    Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans, facesReady()]).then(async ([{createStage}, ok]) => {
       if (!alive) return
       box('people', {ok}); setBootK(0.4)
       // Let the browser paint the loading status before synchronous scene assembly.

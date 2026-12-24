@@ -3,6 +3,7 @@
  * mosaic, the leaflets and the pictures he shares are all painted here, from the same record, at any size.
  * Colours: the club's pots, and the tones between two of them. No colour is written here.
  */
+import {headFont} from '../type'
 import {lightOf, TALL, type Design, type FigureId, type Placed, type ShapeId, type StampId} from './studio'
 
 export type Figures = Partial<Record<FigureId, {w: number; h: number; p: [string, string, string]}>>
@@ -29,7 +30,7 @@ const isShape = (id: StampId): id is ShapeId => id in SHAPE
 let ruler: CanvasRenderingContext2D | null = null
 const LETTER = 100
 /** how wide a word is for a letter of one: the face's own measure */
-export function measure(text: string, font: string): number { ruler ??= document.createElement('canvas').getContext('2d'); if (!ruler) return text.length * 0.5; ruler.font = `800 ${LETTER}px ${font}`; return Math.max(0.3, ruler.measureText(text).width / LETTER) }
+export function measure(text: string, font: string): number { ruler ??= document.createElement('canvas').getContext('2d'); if (!ruler) return text.length * 0.5; ruler.font = headFont(LETTER, font); return Math.max(0.3, ruler.measureText(text).width / LETTER) }
 /** how big a thing lies on the cloth */
 export function boxOf(t: Placed, p: Pick<Paint, 'figures' | 'font' | 'crest'>): {w: number; h: number} {
   if (t.k === 'word') { const em = t.s / measure(t.text, p.font); return {w: t.s * 1.02, h: em * (t.curve ? 1.7 : 1)} }
@@ -71,7 +72,7 @@ function stencil(ctx: CanvasRenderingContext2D, c: Cut, s: number, t: [string, s
 
 function word(ctx: CanvasRenderingContext2D, t: Extract<Placed, {k: 'word'}>, p: Paint, W: number) {
   const em = (t.s / measure(t.text, p.font)) * W, ink = p.pots[t.c] ?? p.pots[0]!, rim = lightOf(ink) > 0.5 ? ends(p.pots).dark : ends(p.pots).light
-  ctx.font = `800 ${em}px ${p.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.direction = p.rtl ? 'rtl' : 'ltr'; ctx.lineWidth = em * 0.13; ctx.strokeStyle = rim; ctx.fillStyle = ink
+  ctx.font = headFont(em, p.font); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.direction = p.rtl ? 'rtl' : 'ltr'; ctx.lineWidth = em * 0.13; ctx.strokeStyle = rim; ctx.fillStyle = ink
   if (!t.curve) { ctx.strokeText(t.text, 0, em * 0.35); ctx.fillText(t.text, 0, em * 0.35); return }
   // over an arc, letter by letter in the order the eye reads them (a right-to-left word is laid from its other end)
   const right = /[\u0590-\u06ff]/.test(t.text), ch = [...t.text], list = right ? ch.reverse() : ch, w = list.map(c => ctx.measureText(c).width), all = w.reduce((n, v) => n + v, 0), R = Math.max(all * 0.62, em * 1.6)

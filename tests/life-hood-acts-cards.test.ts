@@ -142,6 +142,8 @@ describe('the cards’ acts: the real verbs', () => {
     expect(actVariant('md20-bench', 'kit-detective')).toBe('match')
     // a story of the drama opens them with no mission: the plain table, never the scene of somebody else's card
     expect(actVariant(null, 'programme-hunt')).toBe('page')
+    // the run has a bus only where the words name one; one who walks away runs alone; else it is a race to the corner
+    expect(actVariant('bus-saturday', 'four-journeys')).toBeUndefined(); expect(actVariant('kiosk-shift', 'four-journeys')).toBe('street'); expect(actVariant('grounded', 'four-journeys')).toBe('leave')
     const s = newAct('programme-hunt', {seed: 4, v: 'page'}) as Of<'programme-hunt'>
     actInput(s, {k: 'down', p: {...s.spot}, t: 0}); run(s, 1)
     expect(s.phase).toBe('slip')

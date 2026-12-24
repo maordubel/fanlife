@@ -158,7 +158,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
   {id: 'sponsor-second', scenes: ['SPONSOR.02'], age: 37, giver: NEIGHBOUR, place: 'school', after: 'sponsor-patch', has: ['script:SPONSOR.01:agreed'], until: UNTIL.midlife, mood: 'slow', verbs: ['four-journeys'],
     ways: [['on-the-date', [get('home', 'money'), t('neighbour', 'date')]], ['step-outside', [go('school'), go('corner')]]],
     turn: [['pay-and-go', [sf('SPONSOR.02', 'board', 'independent'), {money: -2}, keep('sleeve-patch')]], ['pick-the-team', [sf('SPONSOR.02', 'board', 'closed')]]],
-    aftermath: [], acts: {date: 'four-journeys'}},
+    aftermath: [], acts: {date: 'guarantee-sign'}},
 
   /* ── LIFE · who comes home with you? (F14–F30): relocation, estrangement, hardship and repair, never a harm rewarded ── */
   {id: 'life-adaptor', scenes: ['LIFE.01'], age: 26, giver: DAD, place: 'home', open: ['story:route:far', ...openedBy('T21', 'R-ABROAD'), 'script:AWAY.03:host'], until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],

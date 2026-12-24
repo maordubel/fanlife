@@ -49,7 +49,7 @@ const HAND: Readonly<Record<string, string>> = {
   'f16-bigger/mine': 'fanzine-deadline drawer-pull', 'ul10-interview/correct': 'print-room', 'ul10-interview/accurate': 'fanzine-deadline', 'dads-hero/read-both': 'programme-hunt spot-the-shirt', 'the-far-job/tell-the-kiosk': 'programme-hunt coin-count',
   'draw-jackets-cup/the-bracket': 'programme-hunt kit-detective', 'aek-empty-side/mate': 'programme-hunt spot-the-shirt', 'hpt-clippings/ask-dad': 'programme-hunt tifo-mosaic', 'no-reserved-place/coming-home': 'programme-hunt keepsake-give',
   'dads-stories/write-them': 'programme-hunt ticket-desk', 'the-calendar/the-big-ones': 'programme-hunt drawer-pull', 'local-par/slip': 'programme-hunt ticket-desk', 'par-when-to-cheer/board': 'programme-hunt spot-the-shirt',
-  'zri-through-the-window/map': 'programme-hunt four-journeys', 'zri-through-the-window/ask': 'programme-hunt drawer-pull', 'raj-after-a-loss/pick-a-moment': 'programme-hunt drawer-pull',
+  'zri-through-the-window/map': 'programme-hunt chalk-goal', 'zri-through-the-window/ask': 'programme-hunt drawer-pull', 'raj-after-a-loss/pick-a-moment': 'programme-hunt drawer-pull',
   // chalk, and what is proved
   'par-after-the-lead/rub-out': 'chalk-goal', 'par-chalk/stones': 'chalk-goal tile-flick', 'par-empty-side/leave-room': 'chalk-goal ticket-desk', 'ata-first-page/draw': 'chalk-goal', 'raj-after-a-loss/let-dad': 'chalk-goal radio-dial',
   'drive-the-theory/quiz-me': 'ticket-desk three-yeses', 'midweek-game/ref-it': 'chalk-goal kit-detective', 'f21-place/both': 'chalk-goal ticket-desk', 'gang-results/test-him': 'kit-detective spot-the-shirt chalk-goal',
@@ -63,7 +63,7 @@ const HAND: Readonly<Record<string, string>> = {
   'dads-last-away/call-the-old-crew': 'phone-call', 'the-key/call-them-in': 'phone-call', 'nobody-went-home/ring-them': 'phone-call find-my-people', 'f23-not-kept/call': 'phone-call',
   'r-way-s3/the-phone': 'phone-call coin-count', 'pao-call-me/wait-call': 'phone-call radio-dial', 'fen-unsent/call-now': 'phone-call', 'street-taxi/call-home': 'phone-call coin-count', 'raj-two-sides/relay': 'phone-call',
   'fen-breaths/hand-the-line': 'phone-call keepsake-give', 'sponsor-second/step-outside': 'concourse-walk', 'hall-on-air/walking': 'phone-call four-journeys', 'away-the-list/both-riders': 'phone-call three-yeses',
-  'the-drift/his-door': 'phone-call four-journeys', 'ul08-loud-one/repair': 'three-yeses phone-call', 'ul08-loud-one/own': 'keepsake-give phone-call', 'r-abroad-s3/the-old-crowd': 'cup-table', 
+  'the-drift/his-door': 'phone-call', 'ul08-loud-one/repair': 'three-yeses phone-call', 'ul08-loud-one/own': 'keepsake-give phone-call', 'r-abroad-s3/the-old-crowd': 'cup-table', 
   'life-three-chairs/the-lift': 'phone-call find-my-people', 'r-abroad-s2/the-laptop': 'radio-dial phone-call', 'radio-aerial/fix': 'radio-dial drawer-pull', 'hall-on-air/stop': 'touchline-mic', 'player-recording/the-deck': 'radio-dial drawer-pull', 'radio-clean-channel/the-cable': 'radio-dial',
   'm16-twenty-seconds/cassette': 'radio-dial touchline-mic', 'aek-other-room/now': 'radio-dial phone-call', 'aek-other-room/verify': 'radio-dial keepsake-give', 'press-shorter/the-waveform': 'radio-dial fanzine-deadline', 'fen-side-a/cut': 'radio-dial one-exposure', 'fen-side-a/leave-room': 'radio-dial terrace-echo',
   'raj-changed-hand/record': 'radio-dial drawer-pull', 'fen-dads-side/neighbours': 'radio-dial keepsake-give', 'fen-dads-side/record': 'radio-dial programme-hunt', 'zri-six-marks/voice': 'radio-dial phone-call', 'local-par/turn-over': 'radio-dial drawer-pull', 'r-story-s4/the-tape': 'radio-dial drawer-pull',
@@ -72,11 +72,11 @@ const HAND: Readonly<Record<string, string>> = {
   'hall-the-door/bounce': 'penalty-wall street-football', 'm01-frequency/yard': 'street-football first-touch', 'm02-left-foot/wall': 'penalty-wall tile-flick', 'coach-rotate/the-shy-one': 'street-football penalty-wall',
   'pitch-with-them/the-long-ball': 'first-touch penalty-wall', 'f14-evening/stay': 'street-football first-touch dust-trials',
   // the walk, the road
-  'the-far-job/walk-the-streets': 'dads-pace four-journeys', 'r-reg-s3/walk-with-him': 'dads-pace four-journeys', 'the-older-lot/walk-them': 'dads-pace four-journeys', 'the-older-lot/tell-them': 'three-yeses find-my-people', 'school-run/the-long-way': 'dads-pace four-journeys', 'school-run/walk': 'four-journeys platform-run',
-  'r-dist-s1/a-short-walk': 'dads-pace four-journeys', 'r-comm-s4/walk-past': 'concourse-walk dads-pace', 'the-new-gate/the-old-way': 'four-journeys concourse-walk', 'loyal-waited/the-long-way': 'dads-pace four-journeys', 'no-reserved-place/the-old-wall': 'dads-pace find-my-people',
-  'coach-step-back/say-nothing': 'dads-pace find-my-people', 'hpt-but-we-won/lead': 'dads-pace concourse-walk', 'cup-the-final/the-short-cut': 'four-journeys', 'cup-school-bag/with-dad': 'four-journeys', 'grounded/the-window': 'four-journeys cuff-roll',
+  'the-far-job/walk-the-streets': 'dads-pace one-exposure chalk-goal lost-scarf', 'r-reg-s3/walk-with-him': 'dads-pace four-journeys', 'the-older-lot/walk-them': 'dads-pace four-journeys', 'the-older-lot/tell-them': 'three-yeses find-my-people', 'school-run/the-long-way': 'dads-pace four-journeys', 'school-run/walk': 'dads-pace concourse-walk',
+  'r-dist-s1/a-short-walk': 'dads-pace four-journeys', 'r-comm-s4/walk-past': 'concourse-walk dads-pace', 'the-new-gate/the-old-way': 'concourse-walk ticket-desk', 'loyal-waited/the-long-way': 'dads-pace four-journeys', 'no-reserved-place/the-old-wall': 'dads-pace find-my-people',
+  'coach-step-back/say-nothing': 'dads-pace find-my-people', 'hpt-but-we-won/lead': 'dads-pace concourse-walk', 'cup-the-final/the-short-cut': 'four-journeys', 'cup-school-bag/with-dad': 'dads-pace dads-hand concourse-walk', 'grounded/the-window': 'four-journeys cuff-roll',
   'travel-last-rider/the-last-stop': 'bus-fare platform-run dads-pace', 'raj-empty-bench/early-bus': 'bus-fare last-bus', 'away-exits/the-spot': 'concourse-walk find-my-people', 'steward-escort/the-gate': 'concourse-walk find-my-people', 'badge-duty/the-queue': 'concourse-walk find-my-people',
-  'drive-the-lights/to-the-ground': 'four-journeys concourse-walk', 'ul02-marker/went': 'four-journeys platform-run', 'loyal-paint/the-route': 'programme-hunt fanzine-deadline', 'away-abroad/drive-all-night': 'four-journeys programme-hunt',
+  'drive-the-lights/to-the-ground': 'drive-dad radio-dial', 'ul02-marker/went': 'four-journeys platform-run', 'loyal-paint/the-route': 'programme-hunt fanzine-deadline', 'away-abroad/drive-all-night': 'programme-hunt radio-dial',
   'f14-evening/go': 'find-my-people spot-the-shirt', 'f22-left/group': 'find-my-people one-exposure', 'f23-not-kept/here': 'find-my-people', 'the-end/lookout': 'spot-the-shirt find-my-people', 
   // the picture
   'photo-refusal/the-wide-one': 'one-exposure', 'photo-reunion/step-back': 'one-exposure find-my-people', 'f20-picture/wait': 'one-exposure find-my-people', 'f20-picture/pose': 'one-exposure spot-the-shirt', 'ata-third-drawing/three-views': 'one-exposure four-sightlines',
@@ -144,7 +144,7 @@ const HAND: Readonly<Record<string, string>> = {
   'r-ter-s5/the-long-way': 'dads-pace concourse-walk four-journeys', 'r-way-s2/count-again': 'find-my-people', 'r-way-s2/the-stop': 'keepsake-give four-journeys', 'r-way-s4/sit-down': 'cup-table radio-dial',
   'radio-aerial/swap': 'drawer-pull', 'radio-check/batteries': 'coin-count ticket-desk', 'radio-check/listen': 'radio-dial', 'radio-clean-channel/the-mic': 'radio-dial', 'radio-late-sub/the-board': 'touchline-mic',
   'radio-late-sub/the-clock': 'radio-dial four-sightlines', 'return-empty-corner/the-call': 'phone-call', 'return-quiet/the-step': 'four-sightlines terrace-echo', 'scout-bad-day/the-second-look': 'touchline-mic spot-the-shirt',
-  'six-short/car': 'cuff-roll', 'sponsor-second/on-the-date': 'four-journeys', 'stand-through-it/the-picture': 'one-exposure', 'steward-spots/the-sign': 'concourse-walk banner-crew',
+  'six-short/car': 'cuff-roll', 'sponsor-second/on-the-date': 'coin-count', 'stand-through-it/the-picture': 'one-exposure', 'steward-spots/the-sign': 'concourse-walk banner-crew',
   'street-five-marks/five-papers': 'programme-hunt ticket-desk', 'street-kiosk-quiz/the-hint': 'spot-the-shirt programme-hunt', 'street-kiosk-quiz/three-cards': 'kit-detective programme-hunt',
   'street-shutters/last-customer': 'late-shift coin-count', 'street-the-name/the-margin': 'fanzine-deadline ticket-desk', 'street-two-homes/pin-the-date': 'kit-detective chalk-goal', 'sunday-call/ring': 'phone-call',
   'sunday-table/dads-pace': 'dads-pace concourse-walk', 'sunday-table/three-seats': 'ticket-desk coin-count', 'the-banner/old-sheets': 'tifo-mosaic banner-crew', 'the-coupon/ask-dad': 'three-yeses',
@@ -157,7 +157,7 @@ const HAND: Readonly<Record<string, string>> = {
   'too-dear/the-pot': 'coin-count three-yeses', 'train-last-sub/find-dad': 'four-sightlines touchline-mic', 'train-third-run/two-bags': 'street-football penalty-wall',
   'train-two-names/dads-fence': 'four-sightlines touchline-mic', 'turn-boardroom/the-old-crew': 'find-my-people', 'turn-to-duty/face-him': 'cuff-roll keepsake-give',
   'turn-to-duty/two-shifts': 'late-shift crate-shift', 'ul02-marker/home': 'radio-dial drawer-pull phone-call', 'ul03-torn-scarf/return': 'lost-scarf keepsake-give', 'ul04-shove/beside': 'dads-pace concourse-walk',
-  'ul04-shove/distance': 'phone-call cuff-roll', 'ul04-shove/steward': 'find-my-people touchline-mic', 'ul05-banner/refuse': 'dads-pace four-journeys', 'ul05-banner/took-part': 'ticket-desk three-yeses',
+  'ul04-shove/distance': 'phone-call cuff-roll', 'ul04-shove/steward': 'find-my-people touchline-mic', 'ul05-banner/refuse': 'four-journeys', 'ul05-banner/took-part': 'ticket-desk three-yeses',
   'ul06-gate/accept': 'drawer-pull dads-pace', 'ul07-dads-car/own-it': 'keepsake-give ticket-desk', 'ul07-dads-car/quiet': 'dads-pace concourse-walk', 'ul07-dads-car/sit': 'lost-scarf',
   'ul08-loud-one/not-mine': 'ticket-desk three-yeses', 'ul09-split/match': 'terrace-echo four-sightlines', 'ul09-split/neutral': 'four-sightlines find-my-people', 'ul10-interview/read': 'ticket-desk drawer-pull',
   'monday-colours/under': 'cuff-roll pocket-check',
@@ -181,7 +181,7 @@ const HAND: Readonly<Record<string, string>> = {
   'f03-window/without': 'shirt-memory drawer-pull',
   'agent-last-chair/away-from-the-pen': 'shirt-rescue crate-shift',
   // from the review of the mini-games' own chat (24.12.2026), each read beside its line; the coupon is filled in one chapter and checked in the next
-  'md03-warmup/keeper': 'four-sightlines', 'the-only-bus/refuse': 'find-my-people', 'hta-cup-stall/hand-it-over': 'late-shift concourse-walk', 'the-road/the-fare': 'coin-count drawer-pull', 'life-tuesday/the-meal': 'cup-table keepsake-give', 'display-second-half/teach-the-signal': 'encore-beat', 'cel-postcard/mix': 'touchline-mic terrace-echo', 'par-you-explain/two-columns': 'fanzine-deadline',
+  'md03-warmup/keeper': 'four-sightlines', 'the-only-bus/refuse': 'find-my-people', 'hta-cup-stall/hand-it-over': 'late-shift concourse-walk', 'the-road/the-fare': 'coin-count drawer-pull', 'drive-the-retest/on-your-own': 'coin-count bus-fare phone-call', 'drive-the-street/the-long-way': 'drive-dad', 'display-lift-home/the-car': 'radio-dial phone-call', 'drive-the-test/dad-drives-you-there': 'dads-pace radio-dial', 'f21-place/listen': 'chalk-goal cup-table', 'local-zri/street': 'three-yeses find-my-people', 'the-box/walk-it': 'dads-pace concourse-walk', 'life-tuesday/the-meal': 'cup-table keepsake-give', 'display-second-half/teach-the-signal': 'encore-beat', 'cel-postcard/mix': 'touchline-mic terrace-echo', 'par-you-explain/two-columns': 'fanzine-deadline',
   'no-ticket-money/coupon': 'kit-detective', 'the-end-money/coupon': 'kit-detective', 'nobody-went-home-money/coupon': 'kit-detective',
 }
 
