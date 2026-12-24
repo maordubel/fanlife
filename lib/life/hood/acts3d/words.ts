@@ -408,7 +408,7 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act.mosaic-raise.touch': 'Sweep your hand over the end.',
   'story.act.mosaic-raise.detail': 'Sweep over the cards and they turn, row after row, until your picture stands. Some hold theirs backwards: tap them. When the wind takes a corner, rest your finger on it.',
   'story.act.mosaic-raise.story.matched': 'Not one hole in it. The whole ground stood up to look.',
-  'story.act.mosaic-raise.story.off': 'Three cards were wrong. In the photo it looks like a wink.',
+  'story.act.mosaic-raise.story.off': 'It did not quite come out. In the photo it looks like a wink.',
   'story.act.mosaic-raise.cut.1': 'Everybody holds one card',
   'story.act.mosaic-raise.cut.2': 'Only you see the picture',
   'story.act.press-night.title': 'The hand press',

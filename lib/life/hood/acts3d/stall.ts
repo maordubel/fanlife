@@ -77,7 +77,7 @@ export function stallStep(s: StallS, dt: number): ActCue[] {
   if (s.v === 'cup' && !s.man && s.men < 2 && s.t > (s.men ? 37 : 17) + 0.001) { s.man = {t0: s.t, caught: false}; s.men++; ev.push('whistle'); say(s, 'coat', false) }
   const u = manU(s)
   if (u !== null) { if (Math.abs(u) < STALL.sees && s.cloth < 0.75 && !s.man!.caught) { s.man!.caught = true; s.caught++; s.money = Math.max(0, s.money - 8); s.streak = 0; s.shut = true; s.grab = null; say(s, 'fined', false); ev.push('crowd-groan') } if (u > STALL.manU) { s.man = null; s.shut = false; ev.push('objective') } }
-  if (s.t >= s.limit || (!open && !s.buyers.length && !s.man)) { s.endT = s.t; s.shut = false; s.grab = null; say(s, 'sold', true); burst(s, 'confetti', {u: 0, y: 1.2, v: 0.6}, 16); ev.push('coins', 'clap') }
+  if (s.t >= s.limit || (!open && !s.buyers.length && !s.man)) { s.endT = s.t; s.shut = false; s.grab = null; if (stallStars(s) > 0) { say(s, 'sold', true); burst(s, 'confetti', {u: 0, y: 1.2, v: 0.6}, 16); ev.push('coins', 'clap') } }
   return ev
 }
 
@@ -152,7 +152,7 @@ export const STALL_DEF: Act3dDef<StallS> = {
     fly: s.fly.map(f => ({k: f.k, i: f.i, from: f.from, to: f.to, t: clamp((s.t - f.t0) / 0.26), back: f.back})), man: manU(s)}),
   hero: s => { const g = s.grab && s.grab.k !== 'cloth' ? s.grab : null, f = s.fly[s.fly.length - 1], live = f && !f.back && s.t - f.t0 < 0.3 ? f : null, over = s.cloth
     const R: L3 = g ? {u: g.p.u + 0.03, y: STALL.y + 0.08, v: Math.min(1.12, g.p.v - 0.05)} : live ? {u: live.to.u * 0.7, y: 1.02, v: 1.0} : {u: 0.4 - 0.05 * over, y: STALL.y + 0.05 + 0.1 * over, v: 0.4 + 0.5 * over}, L: L3 = {u: -0.4 + 0.05 * over, y: STALL.y + 0.05 + 0.1 * over, v: 0.4 + 0.5 * over}
-    return {at: {u: 0, y: 0, v: -0.1}, face: 0, pose: {speed: 0, lookDown: 0.2, mood: 'warm', grip: g ? 0.8 : 0.3, reachR: R, reachL: L, celebrate: s.endT >= 0 && s.t - s.endT > 0.5}} },
+    return {at: {u: 0, y: 0, v: -0.1}, face: 0, pose: {speed: 0, lookDown: s.endT >= 0 && !stallStars(s) ? 0.55 : 0.2, mood: s.endT >= 0 && !stallStars(s) ? 'worried' : 'warm', grip: g ? 0.8 : 0.3, reachR: R, reachL: L, celebrate: s.endT >= 0 && stallStars(s) > 0 && s.t - s.endT > 0.5}} },
   cast: s => { const u = manU(s); return [...s.buyers.map(b => buyerActor(s, b)), {who: 'mate', at: {u: -1.42, y: 0, v: 0.62}, face: -0.9, pose: {speed: 0, mood: s.man && !s.shut ? 'worried' : 'smile', gesture: s.man && !s.shut ? 'point' : null}},
     ...(u !== null ? [{who: 'guard:1', at: {u, y: 0, v: STALL.manV}, face: -Math.PI / 2 - (Math.abs(u) < 1.6 ? 0.7 * (1 - Math.abs(u) / 1.6) : 0), pose: {speed: Math.abs(u) < STALL.sees ? 1.1 : 1.5, mood: 'neutral' as const}}] : [])] },
   // his own eyes, a little higher: his hands on the board, their faces over it

@@ -41,7 +41,7 @@ export function pressStep(s: PressS, dt: number): ActCue[] {
       if (s.fed >= PRESS.sheets) { s.speed = 0; go(s, 'cut'); ev.push('objective'); s.call = {key: 'story.act3d.call.pile', at: s.t, good: true} }
       else if (s.fed === s.jamAt || s.heat >= 1) { if (s.heat >= 1) s.jamAt = -1; s.heat = 0.4; s.speed = 0; s.pulled = 0; go(s, 'jam'); ev.push('bounce'); s.call = {key: 'story.act3d.call.jam', at: s.t, good: false} } }
   }
-  if (s.phase === 'done' && s.phaseT > 0.5 && !s.waved) { s.waved = true; ev.push('clap'); burst(s, 'confetti', {u: 0, y: 1.9, v: 1}, 28) }
+  if (s.phase === 'done' && s.phaseT > 0.5 && !s.waved) { s.waved = true; if (!short(s)) { ev.push('clap'); burst(s, 'confetti', {u: 0, y: 1.9, v: 1}, 28) } }
   if (s.phase === 'done' && s.phaseT > 1.7) { s.done = true; ev.push('objective') }
   if (s.t >= s.limit && s.phase !== 'done') { go(s, 'done'); ev.push('whistle') }
   return ev
@@ -97,7 +97,7 @@ export const PRESS_DEF: Act3dDef<PressS> = {
   plane: () => null, score: () => 0, clock: () => 17 * 60 + 30,
   scene: s => ({k: 'press', phase: s.phase, sheet: {...s.sheet}, wheel: s.wheel, speed: s.speed, heat: s.heat, fed: s.fed, good: s.good, blots: s.blots, pulled: clamp(s.pulled / PRESS.jamPull), cuts: s.cuts, knife: Math.max(s.knife * 0.75, clamp(1 - (s.t - s.fallT) / 0.3)), throwT: s.phase === 'done' ? s.phaseT : -1, few: short(s) ? s.good : null}),
   hero: s => { const w = PRESS.wheel, a = s.wheel * Math.PI * 2, on = s.phase === 'turn', q = s.sheet
-    return {at: {u: on || s.phase === 'jam' ? 0.2 : 0, y: 0, v: 0.02}, face: on ? -0.12 : 0, pose: {speed: 0, lookDown: s.phase === 'done' ? 0 : 0.7, grip: 1, effort: on ? 0.3 : 0.1, mood: s.phase === 'done' ? 'laugh' : 'neutral', celebrate: s.phase === 'done' && s.phaseT > 0.45,
+    return {at: {u: on || s.phase === 'jam' ? 0.2 : 0, y: 0, v: 0.02}, face: on ? -0.12 : 0, pose: {speed: 0, lookDown: s.phase === 'done' ? (short(s) ? 0.45 : 0) : 0.7, grip: 1, effort: on ? 0.3 : 0.1, mood: s.phase === 'done' ? (short(s) ? 'worried' : 'laugh') : 'neutral', celebrate: s.phase === 'done' && !short(s) && s.phaseT > 0.45,
       ...(s.phase === 'done' ? {} : on ? {reachR: {u: w.u + 0.11, y: w.y + Math.cos(a) * 0.31, v: w.v - Math.sin(a) * 0.31}, reachL: {u: -0.3, y: PRESS.y + 0.12, v: 0.5}} : s.phase === 'jam' ? {reachR: {u: 0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}, reachL: {u: -0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}}
         : s.phase === 'cut' ? {reachR: {u: 0.78, y: PRESS.y + 0.34 - 0.26 * s.knife, v: 0.34}, reachL: {u: -0.24, y: PRESS.y + 0.09, v: 0.36}} : {reachR: {u: 0.24 + q.x, y: PRESS.y + 0.13, v: 0.1 + 0.32 * q.in}, reachL: {u: -0.24 + q.x, y: PRESS.y + 0.13, v: 0.1 + 0.32 * q.in}})}} },
   cast: s => [{who: 'mate', at: {u: -1.25, y: 0, v: 1.95}, face: Math.PI + 0.55, pose: short(s) ? {speed: 0, lookDown: 0.6, mood: 'worried' as const, grip: 1, ...sackHands(s.phaseT)} : {speed: 0, lookDown: s.phase === 'done' ? 0 : 0.5, mood: s.phase === 'jam' ? 'worried' : 'smile', celebrate: s.phase === 'done' && s.phaseT > 0.45, reachR: s.phase === 'turn' ? {u: -0.34, y: PRESS.y + 0.12, v: 1.62} : null}}],

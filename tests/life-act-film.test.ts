@@ -69,3 +69,14 @@ describe('a night that did not come out ends on its own picture', () => {
     const s = pressStart({act: 'print-room' as never, seed: 4, level: 1}); s.phase = 'done'; s.good = 3; expect(short(s)).toBe(true); const m = PRESS_DEF.cast!(s)[0]!; expect(m.pose.celebrate ?? false).toBe(false); expect(m.pose.reachL && m.pose.reachR).toBeTruthy()
     s.good = PRESS.sheets; expect(short(s)).toBe(false); expect(PRESS_DEF.cast!(s)[0]!.pose.reachL).toBeUndefined() })
 })
+
+describe('nobody cheers for what did not come off', () => {
+  for (const id of IN_WORLD) it(`${id}: left alone to its end, his arms stay down`, () => {
+    const d = def3d(id), s = newAct3d(id, {seed: 7}); let n = 0
+    while (!s.done && n++ < 60 * 240) d.step(s, 1 / 60)
+    if (!s.done || d.stars(s) > 0) return
+    // (the whole end may roar for a goal he had no hand in, and what flew then is the goal's; he and his own do not)
+    const up = [d.hero(s), ...d.cast?.(s) ?? []].filter(a => !((a as {who?: string}).who ?? '').startsWith('row:')).filter(a => a.pose.celebrate || a.pose.gesture === 'celebrate').map(a => (a as {who?: string}).who ?? 'hero')
+    expect(up).toEqual([]); expect(s.fx.filter(f => f.k === 'confetti' && s.t - f.t0 < 2.5).length).toBe(0)
+  })
+})
