@@ -16,7 +16,7 @@ export const PANATHINAIKOS: Track = {club: 'panathinaikos', key: 'pao', born: ti
     ways: [{id: 'start-again', steps: [get('home', 'paper'), t('dad')]}, {id: 'copy', steps: [t('dad')]}], choices: ['keep-page', 'throw-it']},
   // 7, the autumn after (chapter 5 of the approved story): an away night, the storm, one radio for the whole building, and
   // the last aerial two roofs away (acts3d/roof.ts)
-  {n: 'the-roof', year: 1985, giver: ['neighbour', 'neighbour'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial'], keep: null, flags: ['story:roof'], fail: 'none',
+  {n: 'the-roof', year: 1985, giver: ['neighbour', 'neighbour'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial'], keep: null, flags: ['story:roof'], fail: 'none', turnAfterGame: true, until: 11,
     ways: [{id: 'ladder', steps: [t('neighbour')]}, {id: 'tape', steps: [get('home', 'tape'), t('mate')]}], choices: ['tell', 'rain']},
   // 9: at the ground with Dad, the night the away defeat is turned round
   {n: 'first-to-see', year: 1987, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-sightlines', 'find-my-people'], keep: 'away-note', fail: 'missed-moment',

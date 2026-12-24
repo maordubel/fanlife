@@ -67,7 +67,7 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
   'pao-circle': {ways: {'start-again': 'A fresh page. Dad drew the circle; you wrote the rest.', copy: 'You copied Dad’s circle. He let you keep his pencil.'},
     back: {'keep-page': 'The page from the away night is in my pocket. One circle on it.', 'throw-it': 'I threw the page away. The neighbour kept a copy. I can’t forget that.'}},
   'pao-the-roof': {ways: {ladder: 'One hand on the ladder and one on the story. How it ended, nobody has said to this day.', tape: '{mate} counted to two hundred and forty. The last hundred with his eyes shut.'},
-    back: {tell: 'I told Mum about the roof. She sewed the knee and did not speak for two days.', rain: 'I said it was only the rain. She hung my trousers from the aerial.'}},
+    back: {tell: 'I told Mum about the roof. She dried my hair and did not speak for two days.', rain: 'I said it was only the rain. She hung my trousers from the aerial.'}},
   'pao-first-to-see': {ways: {rail: 'At the rail under Gate {ultras} before the start. A wall of green behind you.', rows: 'The note went down the rows and came back with every mark on it.'},
     missed: 'You were still on the Gate {ultras} stairs for the third. A man two rows down held up three fingers until you saw.',
     back: {'his-hand': 'I guided his hand to the circle. Tonight he guides nothing; he only watches.', 'whole-page': 'I gave him the whole page. He still keeps it in his coat.'}},

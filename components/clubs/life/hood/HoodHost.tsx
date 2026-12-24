@@ -1908,6 +1908,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (m) { let h = 0; for (const c of m.id) h = (h * 31 + c.charCodeAt(0)) >>> 0
       showBanner('minor', w(`story.act.react.${tier}.${h % 3}`, {who: namesRef.current[m.giver] ?? hoodWord(`hood.who.${m.giver}`)})) }
     if (pendingDone.current) window.setTimeout(() => afterwardRef.current(), 0)
+    // a turn that waited for this game is put to him now (story/play.ts → wantsComplication)
+    else if (m?.turnAfterGame) window.setTimeout(() => afterwardRef.current(), 900)
   }, [setPlay, cue, persist, showBanner, w])
   /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
   const missRetry = useCallback(() => {

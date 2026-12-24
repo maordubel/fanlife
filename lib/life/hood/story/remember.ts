@@ -100,6 +100,8 @@ export const GOLD_AFTER: readonly {mission: string; when: (s: S) => boolean; key
   {mission: 'their-first', when: s => met(s, 'photo:names', 'asked'), key: 'story.gold.flag.photo-names'},
   {mission: 'the-steps', when: s => !!s.flags['proof:witness'], key: 'story.gold.flag.proof-witness'},
   {mission: 'first-away', when: s => !!s.flags['rule:ring-home'], key: 'story.gold.flag.ring-home'},
+  // the big one from the roof (acts3d/roof.ts), at the club's next big night: he remembers how he was passed
+  ...['hta-how-many', 'pao-first-to-see'].flatMap(mission => ['owe', 'word', 'past'].map(v => ({mission, when: (s: S) => met(s, 'roof:deal', v), key: `story.mem.roof.${v}`}))),
 ]
 /** decision 8: the spare key on his ring offers the new gate's first day differently (after the life that left town) */
 const GOLD_LATE: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
@@ -266,7 +268,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'f11-last', when: is('script:F18:call', 'early'), key: 'story.mem.act.night-call'},
   // the story's own mini-games (acts/scenes: street football, the rail, the fare)
   ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: is('script:KID:street', v), key: `story.mem.act.street.${v}`}))),
-  ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: is('script:LATE:rail', v), key: `story.mem.act.rail.${v}`})),
+  // (the rail of that very cupboard: the stub card plays the same game at seven, and that one is not his to hum about)
+  ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: (s: S) => s.flags['script:dads-cupboard:act:LATE:rail'] === v, key: `story.mem.act.rail.${v}`})),
   ...(['on-time', 'last-second', 'missed'] as const).map(v => ({mission: 'the-only-bus', when: is('script:BUS:fare', v), key: `story.mem.act.fare.${v}`})),
   ...CARD_AFTER,
   {mission: 'f12-face', when: on('script:F01:thing'), key: 'story.mem.act.drawer.again'},
