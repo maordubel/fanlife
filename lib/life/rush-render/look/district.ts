@@ -994,9 +994,9 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         if(ath){fittings.push({x:door.x+side*13.65,y:.52,z:z+1.02,sx:18.4,sy:1.04,sz:.04});continue}
         for(let bay=0;bay<3;bay++){
           const x=door.x+side*(7.5+bay*6)
-          concrete.push({x,y:3.74,z:z+1.5,sx:5.98,sy:.23,sz:ath?1.75:2.55},
+          concrete.push({x,y:3.74,z:z+1.5,sx:5.98,sy:.23,sz:2.55},
             {x:x+side*2.85,y:1.83,z:z+1.25,sx:.32,sy:3.66,sz:.55})
-          fittings.push({x,y:3.48,z:z+(ath?2.36:2.76),sx:5.98,sy:.37,sz:.12},
+          fittings.push({x,y:3.48,z:z+2.76,sx:5.98,sy:.37,sz:.12},
             {x,y:.28,z:z+1.04,sx:5.85,sy:.56,sz:.15})
           lit.push({x,y:3.59,z:z+1.68,sx:2.1,sy:.065,sz:.22})
           if(!lite)for(let k=-5;k<=5;k++)fittings.push({x:x+k*.45,y:1.93,z:z+1.07,sx:.048,sy:2.8,sz:.085})

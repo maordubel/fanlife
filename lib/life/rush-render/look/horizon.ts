@@ -62,7 +62,7 @@ export function hillGrid(pts: readonly (readonly [number, number])[]): {x: numbe
     return (v(i, j) * (1 - s) + v(i + 1, j) * s) * (1 - t) + (v(i, j + 1) * (1 - s) + v(i + 1, j + 1) * s) * t }
   return Array.from({length: HILL_COLS + 1}, (_, c) => {
     const x = x0 + (x1 - x0) * c / HILL_COLS, w = (x1 - x0) / 5, round = (at(Math.max(x0, x - w / 3)) + at(x) * 2 + at(Math.min(x1, x + w / 3))) / 4
-    const edge = c === 0 || c === HILL_COLS, h = edge ? 0 : Math.max(0.4, round + (wood(c * 3.1) - 0.4) * high * 0.035)
+    const edge = c === 0 || c === HILL_COLS, h = edge ? 0 : Math.max(0.4, at(x), round) + wood(c * 3.1) * high * 0.025 // never under the drawn outline: the chapel, the cross stand on it
     return Array.from({length: HILL_ROWS + 1}, (_, r) => { const y = h * r / HILL_ROWS
       return {x, y, k: Math.min(1, Math.max(0, soft(x * 0.32, y * 0.5 + 9) * 0.75 + wood(c * 7.7 + r * 13.1) * 0.35)), rock: Math.max(0, Math.min(1, (y / high - 0.62) * 2.2)) * (soft(x * 0.5 + 40, y * 0.6) > 0.45 ? 1 : 0.25)} })
   })

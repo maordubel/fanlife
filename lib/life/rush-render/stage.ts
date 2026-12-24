@@ -84,7 +84,6 @@ import {dressSurface, loadScn, loadSurface, SCN, type SurfaceName} from './surfa
 import {loadProps, propCopy} from './props'
 import {dressDusk, dressSky, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
-import {lightAt as hourLit} from '@/lib/life/hood/daylight'
 import {createDetail, type Detail} from './look/detail'
 import {storyLook} from './human/storyLook'
 import {castWear} from './human/castWear'
@@ -543,7 +542,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({eye: cam, lit: () => hourLit(clock).lit, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, lit: () => day?.light.lit ?? 1, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
@@ -1680,7 +1679,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const J = (tmpl.userData as FigureData)
     let slotDirty = false; partN.fill(0); plainFar?.begin()
     if (plainFar) { lensNow()
-      const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); lensFar2 = f * f }
+      const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, scene.userData.air ?? (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); lensFar2 = f * f }
     // nobody walks between the lens and the one who speaks, or through a film's picture of two people: a passer-by who
     // would cross that line this frame is simply not in it (seen once: a stranger's head across Dad's first line)
     const lensTo = view.film ? view.film.hero : talkK > 0.4 && talkFace ? talkFace : null, lx0 = cam.position.x, lz0 = cam.position.z
@@ -1839,7 +1838,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       lensNow()
       carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; lampN = 0; carDirty = false; fleet()?.begin()
       if (laneFleet?.ready && duskDress?.cars) { duskDress.cars.hide(); duskDress.cars.at().forEach((c, i) => laneFleet.drive(nCars + i, c.x, c.z, c.ry)) }
-      { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
+      { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, scene.userData.air ?? (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
       level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
       if (level.hood) {
@@ -2017,7 +2016,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     // full ground looked pale and empty from the steps (24.12.2026). It lifts over seven metres of the way in.
     const air = scene.fog as THREE.FogExp2 | null, gst = level.hood?.stand
     if (air && gst) {
-      if (air.density !== airSet) airBase = air.density
+      // (how far things are drawn stays on the hour's own haze: `userData.air`)
+      if (air.density !== airSet) scene.userData.air = airBase = air.density
       const p = cam.position, k = Math.abs(p.x) < 80 && p.z > gst.pitch.z1 - 70 ? THREE.MathUtils.smoothstep(gst.wallZ + 1 - p.z, 0, 7) : 0
       air.density = airSet = airBase * (1 - .66 * k)
     }
@@ -2033,7 +2033,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       f.visible = true; f.position.set(px, f.position.y, pz); f.rotation.y = yaw; standers.add(f)
       pose(f, {speed: v, mood: i % 3 ? 'warm' : 'smile', joy: 0.6, speak: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 1 : 0, gesture: v === 0 && Math.sin(t * 0.5 + i) > 0.6 ? 'open' : null, lookY: Math.sin(t * 0.3 + i) * 0.3}, t, dt)
       return isDrawn(f)
-    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}))
+    } : undefined, (cam.getWorldDirection(eyeDir), {x: cam.position.x, z: cam.position.z, fx: eyeDir.x, fz: eyeDir.z, far: Math.min(280, 1.4 / Math.max(0.003, scene.userData.air ?? (scene.fog as THREE.FogExp2).density)), y: cam.position.y, reach: lensReach(cam.near)}))
     flat?.update(sim, t, dt, view.ending, view.outcome, {x: camPos.x, z: camPos.z, close: closeK})
     // stewards and the ground they can see
     if (level.place !== 'flat') level.patrols.forEach((p, i) => {
