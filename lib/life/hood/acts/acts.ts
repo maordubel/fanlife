@@ -26,7 +26,7 @@ import type {CardCue} from './cards'
 import type {Tier} from './juice'
 export type {Tier} from './juice'
 
-export type ActCue = 'static' | 'tune' | 'kick' | 'bounce' | 'clap' | 'tick' | 'coins' | 'page' | 'sticker' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'whistle' | 'gauge-down' | CardCue
+export type ActCue = 'static' | 'tune' | 'kick' | 'bounce' | 'clap' | 'tick' | 'coins' | 'page' | 'sticker' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'whistle' | 'gauge-down' | 'stamp-miss' | CardCue
 export type Pt = {x: number; y: number}
 export type ActInput = {k: 'down' | 'move' | 'up'; p: Pt; t: number}
 export type ActGrade = 'clean' | 'part'

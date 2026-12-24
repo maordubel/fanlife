@@ -22,6 +22,8 @@ import {loadProp, type PropId} from '../look/props'
 import {GATE_V} from '@/lib/life/hood/acts3d/frisk'
 import {createEnd, END, loadSet, painted} from './set'
 import {createUltras, isUltra} from './ultras'
+import {atTheEnd, createMatchday, isMatchday} from './matchday'
+import {displayArt} from '@/lib/life/hood/displayArt'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type Arena = {
@@ -258,13 +260,19 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const unit = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); const b = g.boundingBox!, c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); g.translate(-c.x, -c.y, -c.z); g.scale(1 / z.x, 1 / z.y, 1 / z.z); return g }
   // the ultras' four (ultras.ts): the alleys, the convoy, the walk, the hotel
   const ultras = createUltras({keep, root, lite: o.lite, year: o.year, cA, cB, accent, strong, bright, chalk: INK.chalk, paint: mPaint, stone: end.stone, basic, soft, blob, ring: ringTex, model: (path, then, second) => put1(path, (g, m, raw) => then(g, lift1(m), raw), second)})
-  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups} as const
+  // the matchday's four (matchday.ts): the cloth he paints, the mosaic, the press, the one who leads
+  const matchday = createMatchday({keep, lite: o.lite, bench: ultras.bench, end, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, paint: mPaint, stone: end.stone, basic, soft, blob, ring: ringTex, fallback: bannerTex.image as HTMLCanvasElement})
+  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups, ...matchday.groups} as const
+  // the cloth on the ropes is the one he made, once he has made one
+  let hung = 0, hisTex: THREE.CanvasTexture | null = null
+  const hang = () => { if (hung === displayArt.v) return; hung = displayArt.v; hisTex?.dispose(); hisTex = null; const c = displayArt.worn ?? displayArt.clean; if (c) { hisTex = new THREE.CanvasTexture(c); hisTex.colorSpace = THREE.SRGBColorSpace; hisTex.anisotropy = 4 } mBanner.map = hisTex ?? bannerTex }
   const asked = new Set<string>()
   let realBus = false, realStop = false, realStall = false, slab: THREE.Mesh | null = null
   const FLOOR = 0.19
   function need(k: ArenaFrame['scene']['k']) {
     if (k === 'rope' || k === 'chant' || k === 'frisk') end.need()
     if (isUltra(k)) { ultras.need(k); return }
+    if (isMatchday(k)) { matchday.need(k); return }
     if (asked.has(k) || typeof window === 'undefined') return
     asked.add(k)
     if (k === 'kick') {
@@ -456,16 +464,17 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /* ─── the frame ─── */
   /** the ultras' places are laid over whatever the far ground is there (the sea, the wet road) */
   const DECK = 1.4
+  const inRoom = (k: string) => isUltra(k) || isMatchday(k)
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
-  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : isUltra(f.scene.k) ? DECK : 0)
+  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? DECK : 0)
   const worldPose = (p: ArenaPose, f: ArenaFrame): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
     return {speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), reach: reach(p.reachR), reachL: reach(p.reachL), gaze: true}
   }
-  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y + (isUltra(f.scene.k) ? DECK : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
+  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y + (inRoom(f.scene.k) ? DECK : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
-    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : Promise.resolve(null) },
+    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : isMatchday(k) ? matchday.come(k).then(() => matchday.groups[k]) : Promise.resolve(null) },
     update(f, _dt, warmed) {
       if (!f) {
         // before the stage is warmed the props stay in the scene (so their programs are built with the street's), parked out of sight
@@ -479,17 +488,17 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       }
       root.visible = true; need(f.scene.k); root.position.y = lift(f)
       for (const [k, g] of Object.entries(groups)) g.visible = k === f.scene.k
-      end.group.visible = f.scene.k === 'chant' || f.scene.k === 'rope'
+      end.group.visible = f.scene.k === 'chant' || f.scene.k === 'rope' || atTheEnd(f.scene.k)
       outline.visible = fill.visible = f.scene.k === 'kick'
       switch (f.scene.k) {
         case 'kick': drawKick(f.scene, f); break
         case 'carry': drawCarry(f.scene); break
         case 'run': drawRun(f.scene, f); break
-        case 'rope': drawRope(f.scene, f); break
+        case 'rope': hang(); drawRope(f.scene, f); break
         case 'chant': drawChant(f.scene, f); break
         case 'spray': drawSpray(f.scene); break
         case 'frisk': drawFrisk(f.scene, f); break
-        default: drawWall(null); ultras.draw(f)
+        default: drawWall(null); if (isMatchday(f.scene.k)) matchday.draw(f); else ultras.draw(f)
       }
       drawFx(f)
     },
@@ -499,9 +508,10 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov - 3.5 * push, rate: f.cam.rate}
     },
     // the step he stands on in the end is his own floor
-    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : isUltra(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
+    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
     hold(f, grip) {
       if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }
+      if (isMatchday(f.scene.k)) { matchday.hold(f, grip); return }
       const s = f.scene, L = (g: THREE.Object3D, p: THREE.Vector3) => g.worldToLocal(p)
       if (s.k === 'frisk' && s.flare) {
         if (!grip(s.flare.by, 'r', palmA, axisA)) return
@@ -530,7 +540,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         beater.quaternion.setFromUnitVectors(UP, axisB); beater.position.copy(palmA).addScaledVector(axisB, 0.11)
       }
     },
-    dispose: () => { pieceTex?.dispose() },
+    dispose: () => { pieceTex?.dispose(); hisTex?.dispose() },
     actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f), who: c.who}))} },
   }
 }

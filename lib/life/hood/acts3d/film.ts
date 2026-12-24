@@ -122,6 +122,30 @@ export function entryOf(s: Act3dState): FilmShot[] {
       // and one watch
       shot(1.8, [v3(2.6, 1.45, 3.1), v3(1.42, 1.15, 1.3), 34], [v3(2.3, 1.4, 2.7), v3(1.42, 1.2, 1.3), 29], 'tick'),
     ]
+    case 'cloth': return [
+      // the cloth, from the floor: as long as a bus, and nothing on it
+      shot(2, [v3(-3.4, 2.6, -2.2), v3(0.3, 0, 6), 54], [v3(-2.4, 3.2, -2.6), v3(0.2, 0, 5.6), 52], 'heart'),
+      // and the roller, full
+      shot(1.8, [v3(2.0, 1.7, 2.4), v3(-0.1, 0.55, -0.3), 44], [v3(1.6, 1.6, 2.1), v3(-0.1, 0.6, -0.4), 38], 'tick'),
+    ]
+    case 'mosaic': return [
+      // the end, and every card in it still blank
+      shot(2, [v3(-5.6, 3.4, -9), v3(0.4, 4.0, 8), 50], [v3(-3.6, 3.0, -7.4), v3(0.2, 4.2, 8), 48], 'crowd-swell'),
+      // his two hands
+      shot(1.8, [v3(1.7, 1.5, 2.4), v3(0, 1.35, 0), 38], [v3(1.3, 1.5, 2.1), v3(0, 1.4, 0), 33], 'heart'),
+    ]
+    case 'press': return [
+      // the wheel, and nobody's hand on it yet
+      shot(1.8, [v3(1.7, 1.35, 0.1), v3(0.5, 1.2, 1.0), 38], [v3(1.45, 1.4, 0.15), v3(0.5, 1.22, 1.0), 32], 'tick'),
+      // two friends across a table
+      shot(2, [v3(1.8, 1.9, 2.9), v3(-0.3, 1.1, 0.8), 44], [v3(1.4, 1.75, 2.7), v3(-0.3, 1.15, 0.8), 41], 'heart'),
+    ]
+    case 'capo': return [
+      // the stand, from his eyes
+      shot(2, [v3(0.7, 2.6, -1.8), v3(0, 3.2, 8), 54], [v3(0.35, 2.5, -1.0), v3(0, 3.3, 8), 50], 'crowd-swell'),
+      // his face, and behind it the match he will not see
+      shot(1.8, [v3(0.9, 2.0, 2.9), v3(0, 1.9, 0.4), 38], [v3(0.55, 2.05, 2.5), v3(0, 1.95, 0.4), 32], 'drum'),
+    ]
     default: return []
   }
 }
@@ -155,6 +179,14 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'march') return good ? [shot(8, [at(0.7, 1.5, 3.2), at(0, 1.35, 0), 44], [at(0.2, 6.6, 9.4), at(0, 0.6, -5), 56])] : [shot(8, [at(-1, 1.7, -2.4), at(0, 1.2, 3), 46], [at(-1.5, 2.4, -5), at(0, 1, 4), 46])]
   // from the van's side: all of them, and behind them a hotel that nobody is asleep in; or the blue light on his face
   if (s.kind === 'wake') return !good || (s as WakeS).phase === 'caught' ? [shot(8, [at(-1.2, 1.5, 2.6), at(0, 1.4, 0), 42], [at(-1.8, 1.7, 3.8), at(0, 1.3, 0), 44])] : [shot(8, [v3(0.5, 1.5, -7.4), v3(1.2, 2.2, 2), 50], [v3(-0.4, 1.5, -9.4), v3(0.2, 6.6, HOTEL.v), 60])]
+  // from the lamp down: the whole of it, drying
+  if (s.kind === 'cloth') return [shot(8, [v3(1.1, 7.2, -2.6), v3(0, 0, 5), 50], good ? [v3(0, 13.2, -3.4), v3(0, 0, 5.4), 52] : [v3(0.6, 10.5, -3.6), v3(0, 0, 5), 52])]
+  // the photograph everybody keeps: from the pitch, a little up
+  if (s.kind === 'mosaic') return [shot(8, [v3(1.4, 2.6, -5.5), v3(0, 3.9, 8), 50], good ? [v3(-1.2, 6.4, -13.5), v3(0, 4.3, 8), 54] : [v3(3.4, 3.4, -9), v3(0.8, 4.0, 8), 50])]
+  // it comes down round the two of them
+  if (s.kind === 'press') return [shot(8, [v3(1.5, 1.35, 3.3), v3(-0.3, 1.35, 0.6), 46], good ? [v3(1.0, 1.0, 3.5), v3(-0.3, 1.7, 0.6), 52] : [v3(1.6, 1.9, 2.4), v3(0.2, 0.9, 0.9), 42])]
+  // his face, and then who he did it for
+  if (s.kind === 'capo') return good ? [shot(2.4, [v3(0.6, 2.1, 2.6), v3(0, 1.98, 0.4), 34], [v3(0.4, 2.15, 2.4), v3(0, 2.0, 0.4), 30]), shot(6, [v3(0.8, 2.7, -2.4), v3(0, 3, 7), 52], [v3(-0.6, 4.4, -7.5), v3(0, 3.2, 8), 56])] : [shot(8, [v3(-0.9, 2.5, -2.2), v3(0, 2.2, 3), 46], [v3(-1.5, 2.9, -5), v3(0, 1.8, 4), 48])]
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
@@ -180,6 +212,7 @@ export const SCORE: Readonly<Record<string, MusicTrack>> = {
   'street-football': 'street-match-point', 'penalty-wall': 'street-match-point', 'tile-flick': 'street-match-point', 'first-touch': 'street-match-point',
   'shirt-rescue': 'maps-of-copper-and-clay', 'banner-crew': 'steps-to-the-terrace', 'terrace-echo': 'street-match-point', 'gate-flare': 'hustle',
   'alley-run': 'hustle', 'raid-slip': 'hustle', 'storeroom-raid': 'hustle', 'convoy-ride': 'cobblestones-and-saltwater', 'march-walk': 'steps-to-the-terrace', 'derby-eve': 'cobblestone-pursuit',
+  'cloth-roll': 'maps-of-copper-and-clay', 'mosaic-raise': 'steps-to-the-terrace', 'press-night': 'hustle', 'capo-lead': 'street-match-point',
 }
 export const trackOf = (act: string): MusicTrack | null => SCORE[act] ?? null
 

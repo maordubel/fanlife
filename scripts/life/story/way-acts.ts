@@ -17,7 +17,7 @@ import {writeFileSync} from 'node:fs'
 import type {Mission} from '@/lib/life/hood/story/types'
 import {TRACKS} from '@/lib/life/hood/story/tracks'
 import {ACT_WINDOW, actRepeats, clubMissions, storyOrder} from '@/lib/life/hood/story/story-order'
-import {WHO_WAS_THERE, wayActBase} from '@/lib/life/hood/story/way-acts'
+import {IN_FULL, WHO_WAS_THERE, wayActBase} from '@/lib/life/hood/story/way-acts'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 
@@ -35,7 +35,7 @@ export function spread(): {map: Record<string, ActId>; orders: Record<string, Mi
   const add = (id: string, u: Unit, act: ActId) => { const had = units.get(u.key); if (had) { if (!had.nodes.includes(id)) had.nodes.push(id); if (had.pool.length > 1 && u.pool.length < 2) had.pool = u.pool } else { units.set(u.key, u); cur.set(u.key, act); base.set(u.key, act) } const l = of.get(id) ?? []; if (!l.includes(u.key)) l.push(u.key); of.set(id, l) }
   for (const m of all.values()) {
     of.set(m.id, of.get(m.id) ?? [])
-    for (const a of m.approaches) { const b = wayActBase(m, a.id); if (b) add(m.id, {key: `${m.id}/${a.id}`, pool: b.pool, nodes: [m.id]}, b.act) }
+    for (const a of m.approaches) { const b = wayActBase(m, a.id); if (b && !IN_FULL[`${m.id}/${a.id}`]) add(m.id, {key: `${m.id}/${a.id}`, pool: b.pool, nodes: [m.id]}, b.act) }
     for (const a of m.approaches) for (const s of a.steps) if (s.do === 'talk') {
       const x = actAfterSay(s.say); if (!x) continue
       add(m.id, {key: `line:${s.say}`, pool: [x], nodes: [m.id]}, x)

@@ -1,10 +1,10 @@
 /**
  * LIFE · stands the cast's far bodies in a moment of the game's own captured clips and writes them as plain, still models
  * for build.py (Blender reads neither meshopt nor a clip file without a skin).
- *   node pose.mjs <folder with @gltf-transform/core, extensions, meshoptimizer> <out folder>
+ *   node pose.mjs <folder with @gltf-transform/core, extensions, meshoptimizer> <out folder> [figures]
  */
 import fs from 'node:fs'; import path from 'node:path'; import {createRequire} from 'node:module'; import {pathToFileURL} from 'node:url'
-const [tools, OUT] = process.argv.slice(2), need = createRequire(path.resolve(tools, 'x.js')), im = n => import(pathToFileURL(need.resolve(n)).href)
+const [tools, OUT, WHAT] = process.argv.slice(2), need = createRequire(path.resolve(tools, 'x.js')), im = n => import(pathToFileURL(need.resolve(n)).href)
 const {NodeIO} = await im('@gltf-transform/core'), {ALL_EXTENSIONS} = await im('@gltf-transform/extensions'), {MeshoptDecoder} = await im('meshoptimizer')
 await MeshoptDecoder.ready; fs.mkdirSync(OUT, {recursive: true})
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder}), A = 'public/life/assets'
@@ -19,8 +19,11 @@ function sample(name, at) {
     const n = c.getTargetNode().getName(); (out.get(n) ?? out.set(n, {}).get(n))[c.getTargetPath()] = v.getElement(i, []) }
   return out
 }
-for (const body of BODIES) for (const [pose, [clip, at, top, topAt]] of Object.entries(POSES)) {
-  const doc = await io.read(`${A}/cast/${body}-lod1.glb`), root = doc.getRoot(), S = sample(clip, at)
+/** the studio's figures (figures.py): the near bodies, each in one moment · name → [body, clip, moment, the arms' clip, its moment] */
+const FIGURES = JSON.parse(fs.readFileSync(new URL('./figures.json', import.meta.url), 'utf8'))
+const JOBS = WHAT === 'figures' ? Object.entries(FIGURES).flatMap(([name, all]) => all.map((x, i) => [x[0], `${name}-${i}`, x.slice(1, 5), '', name])) : BODIES.flatMap(b => Object.entries(POSES).map(([p, x]) => [b, p, x, '-lod1', b]))
+for (const [body, pose, [clip, at, top, topAt], lod, out] of JOBS) {
+  const doc = await io.read(`${A}/cast/${body}${lod}.glb`), root = doc.getRoot(), S = sample(clip, at)
   if (top) for (const [n, v] of sample(top, topAt)) if (/arm|clavicle|hand|index|middle|ring|pinky|thumb/.test(n)) S.set(n, v)
   const hip = root.listNodes().find(n => n.getName() === 'pelvis'), h0 = hip.getTranslation(), clipHip = clips.getRoot().listNodes().find(n => n.getName() === 'pelvis')?.getTranslation()
   for (const n of root.listNodes()) { const p = S.get(n.getName()); if (!p) continue; if (p.rotation) n.setRotation(p.rotation) }
@@ -38,6 +41,6 @@ for (const body of BODIES) for (const [pose, [clip, at, top, topAt]] of Object.e
   for (const s of root.listSkins()) s.dispose()
   for (const e of root.listExtensionsUsed()) if (/meshopt|quantization/i.test(e.extensionName)) e.dispose()
   for (const m of root.listMeshes()) for (const pr of m.listPrimitives()) for (const k of pr.listSemantics()) { const a = pr.getAttribute(k); if (a.getNormalized()) { const f = new Float32Array(a.getCount() * a.getElementSize()); for (let i = 0; i < a.getCount(); i++) a.getElement(i, []).forEach((v, j) => { f[i * a.getElementSize() + j] = v }); a.setNormalized(false).setArray(f) } }
-  await io.write(path.join(OUT, `${body}-${pose}.glb`), doc)
+  await io.write(path.join(OUT, WHAT === 'figures' ? `${pose}.glb` : `${out}-${pose}.glb`), doc)
 }
-console.log('posed', BODIES.length * 2)
+console.log('posed', JOBS.length)

@@ -18,11 +18,13 @@ import {ALLEY_RUN, STOREROOM} from '../acts3d/sneak'
 import {CONVOY_RIDE} from '../acts3d/convoy'
 import {FIRE_AGE, MARCH_WALK} from '../acts3d/march'
 import {DERBY_EVE} from '../acts3d/wake'
+import {MOSAIC_RAISE} from '../acts3d/mosaic'
+import {PRESS_NIGHT} from '../acts3d/press'
 import {STANDING, TIRED_OF_ASKING, asksHim, noFlag} from './call'
 
 type S = Pick<StoryState, 'flags' | 'age'>
 const num = (v: unknown): number => Number(v ?? 0) || 0
-export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve'] as const
+export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve', 'press', 'display'] as const
 export type UltraJob = (typeof ULTRA_JOBS)[number]
 type Job = {act: ActId; v?: string; ages: readonly [number, number]; who: PersonId; /** burned only where and when terraces burned them */ fire?: true; ways: readonly string[]}
 
@@ -37,6 +39,10 @@ export const ULTRAS: Readonly<Record<UltraJob, Job>> = {
   // the scooters are driven: a grown man's licence
   convoy: {act: CONVOY_RIDE, ages: [18, 60], who: 'mate', ways: ['local-pao', 'away-the-list', 'away-abroad/drive-all-night']},
   market: {act: CONVOY_RIDE, v: 'market', ages: [18, 60], who: 'mate', ways: ['arc-a-drum', 'r-reg-s4']},
+  // the evening before a match: two friends and the old press, and tomorrow it snows (acts3d/press.ts)
+  press: {act: PRESS_NIGHT, ages: [14, 60], who: 'mate', ways: ['display-wrong-end', 'street-five-marks', 'print-line']},
+  // and the day itself: his own drawing, a card in every hand (acts3d/mosaic.ts)
+  display: {act: MOSAIC_RAISE, ages: [14, 60], who: 'mate', ways: ['display-second-half', 'hta-two-gates', 'pao-first-look', 'md14-three-rows', 'm19-ghost-hall']},
   eve: {act: DERBY_EVE, ages: [18, 60], who: 'mate', ways: ['m10-rival-bus', 'their-banner/the-decoy', 'intl-scarf']},
 }
 /** never before these years, whoever opens it */
