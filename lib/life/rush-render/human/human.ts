@@ -1048,7 +1048,7 @@ function ridesHands(h: Human, st: Pose, cy: NonNullable<Pose['cycle']>, R: Pose[
   if (h.rig && h.arms) { for (const s of SIDES) h.arms[s].shape = SHAPES.grip; fingers(h.rig, h.arms, ez, () => 0)
     // off it, his arms come down from the grips at an arm's own pace and his feet stand where the last one landed: no pop
     // (and getting on, they go to the grips from wherever they were, a pocket or a folded chest)
-    const mounting = (cy.on ?? 1) < 0.3; if (mounting) readRig(h.rig)
+    const mounting = (cy.on ?? 1) < 1; if (mounting) readRig(h.rig)
     remember(h.rig, h.arms, dt, live && mounting) }
   if (h.stance) { h.stance.w = 0; h.stance.set = false }
 }

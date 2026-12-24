@@ -13,7 +13,7 @@ describe('LIFE · the house round a place', () => {
       // three walls to the ground and the two corners beside the glass, and nothing of the house in front of his door or his glass
       expect(s.walls.filter(w => !w.y0)).toHaveLength(5)
       for (const w of s.walls) {
-        const puts = frontPieces(w, {town: ath ? 'ath' : 'tlv', year: 1989}); expect(puts.length, id).toBeGreaterThan(1)
+        const puts = frontPieces(w, {town: ath ? 'ath' : 'tlv', year: 1990}); expect(puts.length, id).toBeGreaterThan(1)
         for (const q of puts) { expect(q.y, `${id} ${q.m}`).toBeGreaterThanOrEqual(w.y0 ?? 0); expect(Number.isFinite(q.x + q.y + q.z)).toBe(true) }
         if (w.nz === -dir && w.L < 0.6) expect(Math.min(Math.abs(w.a.x - s.rect.x0), Math.abs(w.e.x - s.rect.x1)), id).toBeLessThan(0.01)
         else if (w.nz === -dir) expect(w.y0!, id).toBeGreaterThan(p.y + p.ceiling + 1)
