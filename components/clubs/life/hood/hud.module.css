@@ -344,3 +344,8 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
 [data-reduced='true'] .act:hover, [data-reduced='true'] .act:active, [data-reduced='true'] .act[data-press='true'] { transform: none !important; }
 [data-reduced='true'] .act[data-flash='true'] { outline: 2px solid var(--club-lit); outline-offset: 3px; }
 [data-reduced='true'] .act[data-deny='true'] { outline: 2px solid var(--deny); outline-offset: 3px; }
+
+/* ───── his first steps: the stick, Dad, the way to him and nothing else; the rest comes in when he has talked (owner, 20.12.2026) ───── */
+.mapBtn, .ride, .acts, .stub, .side { transition: opacity .7s var(--e-out), transform .7s var(--e-out); }
+.hud[data-first='true'] :is(.mapBtn, .ride, .stub), .hud[data-first='true'][data-near='false'] .acts, .hud[data-first='true'] .acts [data-act]:not([data-act='talk']) { opacity: 0; visibility: hidden; pointer-events: none; }
+.hud[data-first='true'] :is(.stub, .mapBtn), .hud[data-first='true'] .acts [data-act]:not([data-act='talk']) { display: none; }

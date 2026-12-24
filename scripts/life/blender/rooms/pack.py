@@ -1,6 +1,7 @@
 """LIFE · the rooms' kit, packed for the game: public/life/blender/rooms/ and its manifest.json.
 
   python3 scripts/life/blender/rooms/pack.py <bake folder> <ambientCG folder> <Poly Haven folder>
+  python3 scripts/life/blender/rooms/pack.py - <ambientCG folder> <Poly Haven folder> <set> [<set>...]   only these sets, added to what is there
 
 - the GLBs from shop.py, flat.py and tunnel.py, as they are (a few hundred KB, no texture inside);
 - each bake as a grey WebP (`<asset>-light.webp`: 1024 for LOD0, 512 for LOD1);
@@ -30,12 +31,14 @@ CC0 = {'licence': 'CC0 1.0', 'licenceUrl': 'https://creativecommons.org/publicdo
 SETS = {
     # name: (site, id, maps {kind: file}, metres per tile, target mean, saturation)
     'terrazzo-il': ('ambientCG', 'Tiles040', {'color': 'Tiles040_1K-JPG_Color.jpg', 'normal': 'Tiles040_1K-JPG_NormalGL.jpg', 'rough': 'Tiles040_1K-JPG_Roughness.jpg'}, 1.6, 0.6, 0.5),
-    'terrazzo-gr': ('ambientCG', 'Terrazzo005', {'color': 'Terrazzo005_1K-JPG_Color.jpg', 'normal': 'Terrazzo005_1K-JPG_NormalGL.jpg', 'rough': 'Terrazzo005_1K-JPG_Roughness.jpg'}, 1.2, 0.6, 0.6),
+    'terrazzo-gr': ('ambientCG', 'Terrazzo005', {'color': 'Terrazzo005_1K-JPG_Color.jpg', 'normal': 'Terrazzo005_1K-JPG_NormalGL.jpg', 'rough': 'Terrazzo005_1K-JPG_Roughness.jpg'}, 0.8, 0.6, 0.6),
     'tile': ('ambientCG', 'Tiles107', {'color': 'Tiles107_1K-JPG_Color.jpg', 'normal': 'Tiles107_1K-JPG_NormalGL.jpg', 'rough': 'Tiles107_1K-JPG_Roughness.jpg'}, 1.05, 0.85, 0.2),
     'concrete': ('ambientCG', 'Concrete031', {'color': 'Concrete031_1K-JPG_Color.jpg', 'normal': 'Concrete031_1K-JPG_NormalGL.jpg', 'rough': 'Concrete031_1K-JPG_Roughness.jpg'}, 2.0, 0.42, 0.3),
     'paint': ('ambientCG', 'Concrete034', {'color': 'Concrete034_1K-JPG_Color.jpg', 'normal': 'Concrete034_1K-JPG_NormalGL.jpg', 'rough': 'Concrete034_1K-JPG_Roughness.jpg'}, 2.0, 0.8, 0.1),
     'brick': ('ambientCG', 'Bricks059', {'color': 'Bricks059_1K-JPG_Color.jpg', 'normal': 'Bricks059_1K-JPG_NormalGL.jpg', 'rough': 'Bricks059_1K-JPG_Roughness.jpg'}, 1.3, 0.4, 0.8),
     'wood': ('Poly Haven', 'wood_cabinet_worn_long', {'color': 'wood_cabinet_worn_long_diff_1k.jpg', 'normal': 'wood_cabinet_worn_long_nor_gl_1k.jpg', 'rough': 'wood_cabinet_worn_long_rough_1k.jpg'}, 1.0, 0.42, 0.9),
+    'parquet': ('Poly Haven', 'herringbone_parquet', {'color': 'herringbone_parquet_diff_1k.jpg', 'normal': 'herringbone_parquet_nor_gl_1k.jpg', 'rough': 'herringbone_parquet_rough_1k.jpg'}, 2.4, 0.42, 0.75),
+    'oak': ('Poly Haven', 'wood_floor', {'color': 'wood_floor_diff_1k.jpg', 'normal': 'wood_floor_nor_gl_1k.jpg', 'rough': 'wood_floor_rough_1k.jpg'}, 1.7, 0.52, 0.7),
 }
 
 
@@ -67,8 +70,11 @@ def yellowish(im):
     return n / (64 * 64)
 
 
+ONLY = sys.argv[4:]
 files, sources, sets = [], {}, {}
 for name, (site, aid, maps, metres, mean, sat) in SETS.items():
+    if ONLY and name not in ONLY:
+        continue
     base = ACG / aid if site == 'ambientCG' else PH
     sources[aid] = src(site, aid)
     entry = {'source': aid, 'metres': metres, 'maps': {}}
@@ -90,6 +96,15 @@ for name, (site, aid, maps, metres, mean, sat) in SETS.items():
             entry['maps'].setdefault(kind, {})[px] = f['file']
             files.append(f)
     sets[name] = entry
+
+if ONLY:
+    m = json.loads((out / 'manifest.json').read_text())
+    new = {f['file'] for f in files}
+    m['sources'].update(sources), m['sets'].update(sets)
+    m['files'] = [f for f in m['files'] if f['file'] not in new] + files
+    (out / 'manifest.json').write_text(json.dumps(m, indent=1) + '\n')
+    print('packed', len(files), 'files', sum(f['bytes'] for f in files) // 1024, 'KB')
+    sys.exit()
 
 assets = {}
 for meta in sorted(BAKE.glob('*.json')):

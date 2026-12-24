@@ -886,43 +886,16 @@
 .lgBtn:not([disabled]):active { transform: scale(.97); }
 
 /* boot: the mark, how far, one true line to read */
-.lgBoot { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; align-content: center; gap: 18px; padding: 24px; background: radial-gradient(80% 50% at 50% 42%, var(--lg-navy-2), var(--lg-navy)); transition: opacity .6s; }
-.lgBoot img { inline-size: min(62vw, 300px); block-size: auto; animation: lgFade .8s both; }
-.lgBoot p { display: flex; align-items: center; gap: 10px; font-family: var(--lg-head); font-weight: 500; font-size: 1rem; text-transform: uppercase; color: var(--lg-cream); }
-.lgBootBar { inline-size: min(72vw, 320px); block-size: 10px; padding: 2px; border-radius: 5px; background: color-mix(in srgb, var(--lg-cream) 14%, transparent); overflow: hidden; }
-.lgBootBar i { display: block; block-size: 100%; inline-size: 100%; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--lg-club) 0 14px, var(--lg-cream) 14px 22px); transform-origin: 0 50%; transition: transform .25s ease-out; }
-.lgRoot[data-dir='rtl'] .lgBootBar i { transform-origin: 100% 50%; }
-.lgBoot .lgBootLore { display: block; max-inline-size: min(84vw, 28rem); min-block-size: 2.9em; text-align: center; font-family: var(--lg-body); font-weight: 400; font-size: 1rem; line-height: 1.45; text-transform: none; color: var(--lg-cream-dim); animation: lgFade .6s ease both; }
 
 /* the title: the mark and the line high in the middle, the street and the boy between, one call at the foot */
-.lgTitle { align-items: center; text-align: center; padding-block-start: calc(64px + var(--lg-safe-t)); }
-.lgTitleTop { position: absolute; inset-block-start: calc(14px + var(--lg-safe-t)); inset-inline: 18px; display: flex; justify-content: center; }
-.lgTitleTop .lgBrandMark { padding: 6px 14px 6px 8px; padding-inline: 8px 14px; border-radius: 999px; background: var(--lg-panel); box-shadow: var(--lg-panel-shadow); color: var(--lg-cream); }
-.lgWordmark { display: block; flex: none; inline-size: min(66vw, 300px, 40vh); aspect-ratio: 600 / 393; }
-.lgWordmark img { inline-size: 100%; block-size: 100%; display: block; object-fit: contain; filter: drop-shadow(0 8px 26px color-mix(in srgb, var(--life-scene-black) 65%, transparent)); }
-.lgTagline { max-inline-size: 18ch; margin-block: 8px 6px; font-size: clamp(1.75rem, 8vw, 2.75rem); line-height: 1.04; text-transform: uppercase; text-wrap: balance; text-shadow: 0 3px 14px color-mix(in srgb, var(--life-scene-black) 80%, transparent); }
-.lgTrue { max-inline-size: 34ch; font-size: 1rem; line-height: 1.4; color: var(--lg-cream); text-wrap: balance; text-shadow: 0 1px 8px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
 .lgClub { display: inline-flex; align-items: center; gap: 10px; margin-block: 14px; font-family: var(--lg-head); font-weight: 500; font-size: 1rem; text-transform: uppercase; color: var(--lg-cream); }
 .lgClub img { inline-size: 34px; block-size: 34px; object-fit: contain; }
-.lgMenu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; inline-size: min(100%, 27rem); }
-.lgTitle .lgClub { margin-block-start: auto; }
-.lgMenu > :first-child, .lgMenu > :last-child:nth-child(even), .lgName .lgMenu > * { grid-column: 1 / -1; }
-.lgTitle .lgMenu .lgBtn:not([data-primary='true']) { min-block-size: 52px; font-size: 1rem; justify-content: center; background: var(--lg-panel); box-shadow: var(--lg-panel-shadow); color: var(--lg-cream); }
-.lgTitle .lgMenu .lgBtn:not([data-primary='true']) svg { display: none; }
-.lgTitle .lgMenu .lgBtn[data-primary='true'] { min-block-size: 64px; justify-content: center; background: var(--lg-paper); color: var(--lg-ink); font-size: 1.5rem; box-shadow: inset 0 0 0 3px var(--lg-paper), inset 0 0 0 4.5px var(--lg-ink), 0 16px 34px -14px color-mix(in srgb, var(--life-scene-black) 90%, transparent); }
-.lgFoot { margin-block-start: 12px; min-block-size: 1.4em; font-size: .875rem; line-height: 1.4; color: var(--lg-cream-dim); }
+
+
 .lgCloudBtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 48px; padding-inline: 14px; border: 0; background: none; color: var(--lg-cream); font-size: .9375rem; text-decoration: underline; text-decoration-color: var(--lg-club-lit); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
 .lgCloudBtn svg { flex: none; inline-size: 16px; block-size: 16px; }
 .lgRoot[data-dir='rtl'] .lgCloudBtn svg { transform: scaleX(-1); }
 .lgCloudBtn[data-on='true'] { color: var(--lg-cream-dim); text-decoration: none; cursor: default; }
-
-/* the name */
-.lgName { justify-content: center; gap: 16px; background: color-mix(in srgb, var(--lg-navy) 72%, transparent); }
-.lgField { display: grid; gap: 8px; inline-size: min(100%, 27rem); }
-.lgField label { font-size: .9375rem; color: var(--lg-cream-dim); }
-.lgField input { inline-size: 100%; min-inline-size: 0; min-block-size: 64px; padding-inline: 18px; border: 0; border-radius: 12px; background: var(--lg-paper); color: var(--lg-ink); font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: 1.75rem; user-select: text; -webkit-user-select: text; }
-.lgField input::placeholder { color: color-mix(in srgb, var(--lg-ink) 62%, var(--lg-paper)); opacity: 1; }
-.lgField small { font-size: .875rem; color: var(--lg-cream-dim); }
 
 /* a story moment: the bars, the line inside the lower one, a small way out in the upper */
 .lgBarT, .lgBarB { position: absolute; inset-inline: 0; block-size: 13%; min-block-size: 76px; background: var(--life-scene-cinema-bar); }
@@ -981,25 +954,12 @@
 .lgCardStats small { font-size: .8125rem; color: color-mix(in srgb, var(--lg-ink) 74%, var(--lg-paper)); }
 .lgCardStats b { font-family: var(--lg-head); font-weight: var(--lg-head-w); font-size: 1.5rem; }
 
-@media (max-height: 700px) and (max-width: 899px) { .lgWordmark { inline-size: min(46vw, 200px); } .lgTagline { font-size: 1.5rem; } .lgTitle .lgMenu .lgBtn[data-primary='true'] { min-block-size: 56px; } }
 /* a phone on its side */
 @media (orientation: landscape) and (max-height: 520px) {
-  .lgTitle { display: grid; grid-template-columns: 1fr 1fr; align-content: center; justify-items: center; column-gap: 28px; padding-block-start: 14px; }
-  .lgTitle > :not(.lgMenu):not(.lgClub):not(.lgFoot):not(.lgCloudBtn) { grid-column: 1; }
-  .lgTitle > :is(.lgMenu, .lgClub, .lgFoot, .lgCloudBtn) { grid-column: 2; margin-block: 0 8px; }
-  .lgTitle > .lgClub { grid-row: 1; } .lgTitle > .lgMenu { grid-row: 2 / span 3; align-self: center; }
-  .lgTitleTop { display: none; }
-  .lgWordmark { inline-size: 30vh; }
   .lgPauseList { grid-template-columns: repeat(3, 1fr); inline-size: 100%; }
   .lgCineText { font-size: 1rem; }
 }
 @media (min-width: 900px) {
-  .lgTitle { padding-block-start: 74px; }
-  .lgWordmark { inline-size: min(400px, 38vh); }
-  .lgTagline { max-inline-size: none; font-size: 2.75rem; }
-  .lgTrue { max-inline-size: 60ch; font-size: 1.125rem; }
-  .lgMenu { inline-size: 32rem; }
-  .lgTitle .lgMenu .lgBtn[data-primary='true'] { font-size: 1.75rem; }
   .lgPause { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 6vw; align-items: start; }
   .lgPause > :not(.lgPauseList) { grid-column: 1; }
   .lgPauseHead { align-self: end; }
@@ -1008,8 +968,8 @@
   .lgHelpCols { grid-template-columns: 1fr 1fr; }
   .lgCineText { font-size: 1.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .lgBtn, .lgTile, .lgIconBtn, .lgSeg button, .lgCineText, .lgBoot *, .lgBootLore { animation: none; transition: none; } .lgBtn:active, .lgIconBtn:active { transform: none; } }
-.lgRoot[data-reduced='true'] :is(.lgBtn, .lgTile, .lgIconBtn, .lgCineText, .lgBootLore) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .lgBtn, .lgTile, .lgIconBtn, .lgSeg button, .lgCineText { animation: none; transition: none; } .lgBtn:active, .lgIconBtn:active { transform: none; } }
+.lgRoot[data-reduced='true'] :is(.lgBtn, .lgTile, .lgIconBtn, .lgCineText) { animation: none; transition: none; }
 
 /* tabs: one shape everywhere */
 .lgSetTabs { display: flex; flex-wrap: wrap; gap: 8px; }
