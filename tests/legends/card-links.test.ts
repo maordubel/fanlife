@@ -41,6 +41,6 @@ describe('a player\'s card carries his archive record and the doors to it (owner
   expect(personOfRecord(s.eid)).toBe(p.id);expect(recordFacts('no-such-record')).toBeNull()
  })
  it('the career page tells the cards which doors are open',()=>{
-  expect(readFileSync('app/all-football/legends/career/[id]/page.tsx','utf8')).toMatch(/LegendDoorsProvider doors=\{\{profiles:pr\.open,archives\}\}/)
+  expect(readFileSync('app/all-football/legends/career/[id]/page.tsx','utf8')).toMatch(/LegendDoorsProvider doors=\{\{profiles:pr\.open,archives,stickers\}\}/)
  })
 })
