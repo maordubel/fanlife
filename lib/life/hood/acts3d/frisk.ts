@@ -155,7 +155,7 @@ export function flareOf(s: FriskS): {at: L3; lit: number; big?: boolean; by: 'he
   if (s.phase === 'hide') { if (s.pt > 1.2) return null; const low = PLACE[s.pick!].y < 0.7, q = atBody(b.at, b.face, low ? {r: -0.16, y: 0.2, f: 0.4} : PLACE[s.pick!]); return {at: back({...q, y: q.y + 0.1 * (1 - ease((s.pt - 0.6) / 0.6))}), lit: 0, by: 'hero'} }
   // led away: it is in the steward's pocket, both his hands are on him
   if (s.phase === 'caught') { const h = stewardHand(s); return h ? {at: back({...h, y: h.y + 0.08}), lit: 0, by: 'steward'} : null }
-  if (s.phase === 'end') return {at: {u: 0.25, y: IN_END.y + 2.12 + 0.05 * Math.sin(s.t * 3), v: IN_END.v - 0.18}, lit: ease((s.pt - 0.9) / 0.5), big: true, by: 'hero'}
+  if (s.phase === 'end') return {at: {u: 0.25, y: IN_END.y + 2 + 0.05 * Math.sin(s.t * 3), v: IN_END.v - 0.18}, lit: ease((s.pt - 0.9) / 0.5), big: true, by: 'hero'}
   return null
 }
 function stewardHand(s: FriskS): L3 | null {
@@ -180,7 +180,7 @@ function steward(s: FriskS): Body {
 }
 
 export function friskHero(s: FriskS): ArenaActor {
-  if (s.phase === 'end') return {at: {...IN_END}, face: Math.PI, pose: {speed: 0, grip: 1, mood: 'laugh', joy: 1, reachR: {u: 0.25, y: IN_END.y + 2.02, v: IN_END.v - 0.18}, reachL: s.pt > 0.9 ? {u: -0.34, y: IN_END.y + 1.95, v: IN_END.v - 0.12} : null}}
+  if (s.phase === 'end') return {at: {...IN_END}, face: Math.PI, pose: {speed: 0, grip: 1, mood: 'laugh', joy: 1, reachR: {u: 0.25, y: IN_END.y + 1.9, v: IN_END.v - 0.18}, reachL: s.pt > 0.9 ? {u: -0.34, y: IN_END.y + 1.84, v: IN_END.v - 0.12} : null}}
   const b = body(s), at = back({u: b.at.u, y: 0, v: b.at.v}), to = (p: {r: number; y: number; f: number}) => back(atBody(b.at, b.face, p))
   // for his foot he goes all the way down (half a kneel puts the arm through the leg)
   const low = s.pick === 'sole' || s.pick === 'sock' ? 1.67 : 0

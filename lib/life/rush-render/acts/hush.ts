@@ -117,7 +117,7 @@ export function drawHush(o: PictureKit): ActPicture {
       const fall = J?.k === 'drip' ? (J.t % 0.7) / 0.7 : (f.t % 5) / 0.6; drop.visible = fall < 1 && !f.still; drop.position.set(-0.7, 1.09 - 0.2 * fall * fall, -1.17)
       // his half: at his coat it comes out as he shakes, down to nearly all of it; and then on the table, beside hers
       const h = f.hero.at, k = ramp(0, 1, s.laid), hem = 0.2 + 0.72 * Math.min(1, s.show) + 0.02 * Math.sin(f.t * 30) * s.trem, pull = s.end === 'scarf-seen' ? ramp(1, 2.6, s.pt) : 0, on = Math.max(k, pull)
-      his.position.set(THREE.MathUtils.lerp(-h.u - 0.05, -0.035, on), THREE.MathUtils.lerp(0.93, TABLE + 0.014, on) + 0.12 * Math.sin(Math.PI * on), THREE.MathUtils.lerp(h.v + 0.15, 0.53, on)); his.rotation.set(-Math.PI / 2 * on, 0, THREE.MathUtils.lerp(0.06 + 0.05 * Math.sin(f.t * 1.3) * (f.still ? 0 : 1), 0.42, on)); his.scale.set(THREE.MathUtils.lerp(0.62, 0.9, on), THREE.MathUtils.lerp(hem * 0.78, 0.78, on), 1)
+      his.position.set(THREE.MathUtils.lerp(-h.u - 0.15, -0.035, on), THREE.MathUtils.lerp(0.9, TABLE + 0.014, on) + 0.12 * Math.sin(Math.PI * on), THREE.MathUtils.lerp(h.v + 0.2, 0.53, on)); his.rotation.set(-Math.PI / 2 * on, 0, THREE.MathUtils.lerp(0.06 + 0.05 * Math.sin(f.t * 1.3) * (f.still ? 0 : 1), 0.42, on)); his.scale.set(THREE.MathUtils.lerp(0.62, 0.9, on), THREE.MathUtils.lerp(hem * 0.78, 0.78, on), 1)
     }}
   }
 

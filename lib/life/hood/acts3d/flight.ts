@@ -469,7 +469,7 @@ function hero(s: FlightS): ArenaActor {
   if (s.grab > 0) { pose.lean = -0.25; pose.mood = 'surprised'; pose.dive = 0.18 * Math.sin(s.t * 22) }
   if (s.hug) { pose.speed = 0; pose.lean = 0.06; pose.mood = s.hug.warm > 0.2 ? 'laugh' : 'surprised'; pose.dive = 0.16 * Math.sin(s.hug.shake * 2.4 + s.t * 9) * (s.hug.shake ? 1 : 0.3); if (s.hug.warm > 0.2) pose.celebrate = true }
   if (s.v === 'their-street' && on && s.turn < 1) { pose.gesture = 'lift'; pose.lookDown = 0.4 }
-  if (s.v === 'bait' && on && !air && !s.duck) { pose.speed = 0; pose.crouch = 0.85; pose.lookDown = 0.6; pose.lean = 0.3; pose.reachR = P(s.u + 0.08, s.base + 0.14, 0.3); pose.reachL = P(s.u - 0.08, s.base + 0.14, 0.3) }
+  if (s.v === 'bait' && on && !air && !s.duck) { pose.speed = 0; pose.knees = true; pose.lookDown = 0.6; pose.lean = 0.3; pose.reachR = P(s.u + 0.18, s.base + 0.12, 0.42); pose.reachL = P(s.u - 0.14, s.base + 0.1, 0.44) }
   if (s.v === 'sound' && s.listen > 0.3) { pose.speed = 0; pose.lean = 0.05; pose.panting = true; pose.gesture = null; pose.reachR = P(s.u + 0.16, 1.62, 0.02); pose.mood = 'neutral' }
   if (s.phase === 'last' && s.v === 'their-street' && s.pt > 5.4) { pose.effort = 0.1; pose.lean = 0; pose.mood = 'neutral'; if (s.big > 0) pose.gesture = 'lift' }
   return A(P(s.u, y, 0), s.v === 'bait' && on ? -0.35 : 0, pose)
@@ -487,7 +487,7 @@ function pack(s: FlightS): Cast[] {
   return who.slice(0, n).map((w, i) => {
     const [du, dv] = FAN[i]!, lost = s.v === 'their-street' && s.turn >= 1, v = -(Math.max(s.gap, 0.3) + 0.45 + dv * (s.grab > 0 ? 0.6 : 1) + 0.12 * Math.sin(s.t * 1.7 + i * 2)), j = theirHop(s, v), near = i === 0 && s.gap < 1.5 && s.blind <= 0, u = clear(s, (near ? s.u + du * 0.62 : s.u * 0.55 + du) + 0.14 * Math.sin(s.t * 1.3 + i * 2.2), v)
     const pose: ArenaPose = {speed: s.speed + 0.4, effort: 0.8, lean: 0.2, mood: s.blind > 0 ? 'surprised' : lost ? 'surprised' : 'neutral', crouch: j.duck ? 0.9 : j.y > s.base + 0.1 ? 0.4 : 0}
-    if (near) { pose.reachR = P(s.u - 0.05, s.base + 1.05, s.grab > 0 ? -0.1 : -0.28); pose.grip = s.grab > 0 ? 1 : 0.2; pose.lean = 0.34 }
+    if (near) { /* an arm's length toward his collar, and no further than an arm is */ const to = P(s.u - 0.05, s.base + 1.15, s.grab > 0 ? -0.1 : -0.28), far = Math.hypot(to.u - u, to.v - v), q = Math.min(1, 0.58 / Math.max(far, 0.01)); pose.reachR = P(lerp(u, to.u, q), to.y, lerp(v, to.v, q)); pose.grip = s.grab > 0 ? 1 : 0.2; pose.lean = 0.34 }
     if (s.blind > 0) { pose.reachR = P(u + 0.12, 1.5, v + 0.2); pose.reachL = P(u - 0.12, 1.5, v + 0.2); pose.lean = -0.1; pose.dive = 0.2 * Math.sin(s.t * 12 + i) }
     if (lost && i > 0) pose.lookDown = -0.1
     return C(w, P(u, j.y, v), lost ? 0.5 * Math.sin(s.t * 1.8 + i) : 0, pose)

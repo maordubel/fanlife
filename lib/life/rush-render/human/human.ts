@@ -45,6 +45,7 @@ import {layHold, newHold, type HoldIn, type HoldName} from './holds'
 import {readJoint, readRig, rigOf, type Rig} from './rig'
 import {CLIP_HOLD, lapAim, onSkirt} from './settle'
 import {newStance, stand, type Stance, seatFeet} from './stance'
+import {goToward, newToward, type Toward} from './toward'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -114,7 +115,7 @@ export type Human = {
   /** his light body (`<asset>-lod1.glb`, ~4k triangles) on his own bones, drawn instead of the full one past LOD_BODY metres on a phone */
   lod?: THREE.SkinnedMesh | null; lodOn?: boolean
   /** his skeleton as the hands and feet see it, his two arms and his feet on the ground (rig.ts, arms.ts, stance.ts) */
-  rig?: Rig | null; arms?: Arms; stance?: Stance
+  rig?: Rig | null; arms?: Arms; stance?: Stance; /** how he bends to what is further than his arm (toward.ts) */ toward?: Toward
   s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
@@ -148,6 +149,7 @@ const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / 
 function idleBeat(tp: number, phase: number, every: number, share: number) { const f = (tp / every + phase) % 1; return smooth(0, share * 0.25, f) * (1 - smooth(share * 0.75, share, f)) }
 /** an idle hand target on the body: metres on a 1.75 m man, scaled to him (`k`), in the root's frame (`sc` its scale) */
 function onBody(root: THREE.Object3D, out: THREE.Vector3, k: number, sc: number, x: number, y: number, z: number) { return root.localToWorld(out.set(x * k / sc, y * k / sc, z * k / sc)) }
+const REACH_R = new THREE.Vector3(), REACH_L = new THREE.Vector3(), REACHES: {l: THREE.Vector3 | null; r: THREE.Vector3 | null} = {l: null, r: null}
 const LEG = new THREE.Vector3()
 const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
@@ -555,7 +557,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     if(o.outfit){ /* the outfit has its own */ }
     else if(a.look)accessories(model,a.id,x.lite,period(a.id))
     else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
-    { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero)
+    { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
     h.root.add(model)
@@ -1151,6 +1153,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     readRig(rig)
     const onFeet = sit || kneel > 0 || kickClip || gest === 'kick' || st.stumble ? 0 : still
     stand(rig, h.stance!, h.root, onFeet > 0.35 ? 1 : 0, dt, live)
+    // what he reaches for is further than his arm: he bends to it (toward.ts), before the arms are laid
+    if (!st.ride && !(wired && HELD_FACE.eyes)) { REACHES.r = R ? h.model.worldToLocal(REACH_R.set(R.x, R.y, R.z)) : null; REACHES.l = L ? h.model.worldToLocal(REACH_L.set(L.x, L.y, L.z)) : null
+      if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live) }
     if (sit && !st.ride) { const down = h.acts.get('sit.full')?.w ?? 0; if (down > 0.6) seatFeet(rig, (down - 0.6) / 0.4) }
     // what the arms are doing: a gesture's own pose, then his idle's, then what his standing clip was drawn as
     const calm = still > 0.4 && !sit && !kneel
