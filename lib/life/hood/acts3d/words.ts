@@ -417,7 +417,7 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act.press-night.detail': 'Push the sheet in straight, then circles: the wheel turns. A steady hand and she hums; too fast and she eats paper. A jam comes out slowly. At the end, cut downward.',
   'story.act.press-night.story.clean': 'A bag full of it by midnight. Tomorrow it snows.',
   'story.act.press-night.story.patchy': 'Some came out smudged. From the stand nobody will see it. Tomorrow it snows.',
-  'story.act.press-night.story.uncut': 'All of it printed, none of it cut. Tomorrow the bag stays at home.',
+  'story.act.press-night.story.uncut': 'Nothing was cut in time. Tomorrow the bag stays at home.',
   'story.act.press-night.story.thin': 'Half came out smudged. Tomorrow a few will fly, not snow.',
   'story.act.press-night.cut.1': 'The night before',
   'story.act.press-night.cut.2': 'Two friends, one old machine',

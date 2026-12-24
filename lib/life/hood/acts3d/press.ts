@@ -82,7 +82,7 @@ export function pressTap(s: PressS): ActCue[] {
   if (s.phase === 'jam') { s.pulled += PRESS.jamPull / 3 + 0.001; return s.pulled >= PRESS.jamPull ? free(s) : ['tick'] }
   return cut(s)
 }
-/** the night ran out before the knife came down once: good sheets, and nothing in the sack */
+/** the night ran out before the knife came down once: whatever was printed, nothing is in the sack */
 const uncut = (s: Pick<PressS, 'phase' | 'cuts'>): boolean => s.phase === 'done' && s.cuts === 0
 /** the night ran out before the paper did: there is not enough to throw up, and his friend turns the sack over to see */
 export const short = (s: Pick<PressS, 'phase' | 'good' | 'cuts'>): boolean => s.phase === 'done' && (uncut(s) || s.good < PRESS.sheets * 0.5)
