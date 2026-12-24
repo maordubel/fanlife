@@ -1,3 +1,4 @@
+import {BAKED_STOCK} from '@/lib/life/hood/places/shopSet'
 import * as THREE from 'three'
 import {roomEnv} from './surfaces'
 import {wallArt} from './wallArt'
@@ -75,6 +76,14 @@ const tex = (url: string, srgb: boolean) => new Promise<THREE.Texture | null>(re
 
 /** `lit`: how bright the baked light reads (1: the median surface shows its own colour at ~0.8) */
 export const loadShopSet = (lite: boolean, lit = 1, red: string | null = null) => loadBakedSet('shop-fanlife', SHOP_SET_GROUPS, lite, lit, null, null, red)
+/** the bake's nameless shirts, stacks and caps come out of its `goods`: the shop's own stand there (places/shopSet.ts, look/shopGoods.ts) */
+function bareGoods(geo: THREE.BufferGeometry, world: THREE.Matrix4): void {
+  const P = geo.attributes.position!, I = geo.index; if (!I) return
+  const v = new THREE.Vector3(), keep: number[] = []
+  for (let i = 0; i < I.count; i += 3) { let x = 0, y = 0, z = 0; for (let q = 0; q < 3; q++) { v.fromBufferAttribute(P, I.getX(i + q)).applyMatrix4(world); x += v.x / 3; z += v.y / 3; y -= v.z / 3 }
+    if (!BAKED_STOCK.some(b => x > b[0] && x < b[1] && y > b[2] && y < b[3] && z > b[4] && z < b[5])) keep.push(I.getX(i), I.getX(i + 1), I.getX(i + 2)) }
+  geo.setIndex(keep)
+}
 /** the set was baked with FAN LIFE's red cloth on its shelves; where red is a rival's, the cloth is this club's own. The red
  *  of the bake (#c8102e) has more blue than green in it, the wood and the brick more green than blue: only the cloth turns */
 function clothOf(m: THREE.MeshBasicMaterial, hex: string): void {
@@ -149,6 +158,7 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     const name = (Array.isArray(src.material) ? src.material[0]! : src.material).name.replace(`${tag}.`, '')
     if (name === 'front') continue
     const geo = src.geometry
+    if (tag === 'shop-fanlife' && name === 'goods') bareGoods(geo, src.matrixWorld)
     owned.push(geo)
     tris += (geo.index ? geo.index.count : geo.attributes.position!.count) / 3
     let m: THREE.Material

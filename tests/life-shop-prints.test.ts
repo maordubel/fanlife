@@ -1,6 +1,8 @@
 import {existsSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {GROWN, PRINTS, PRINT_FROM, printFile, printOf, printTee, printWorn, printsFor, type PrintAsk} from '../lib/life/store/prints'
+import {shopPlan} from '../lib/life/hood/places/shop'
+import {BAKED_STOCK, SET_STOCK} from '../lib/life/hood/places/shopSet'
 import {ownedPrints, printFlag, shopWear, togglePrint, wornHat, wornPrint} from '../lib/life/hood/shopWear'
 
 const here = (f: string) => existsSync(`public${f}`)
@@ -57,5 +59,13 @@ describe('LIFE · the FAN LIFE shop’s own designs, worn', () => {
     const s = shopWear(printOf('the-jungle.sweat'), printOf('the-jungle.bucket'), null)!; expect(s.outfit).toMatchObject({only: true, print: 'the-jungle', hatPrint: 'the-jungle', hat: true})
     expect(shopWear(null, null, null)).toBeNull()
     expect(shopWear(null, printOf('the-jungle.bucket'), t)).toMatchObject({worn: t.worn, outfit: {hatPrint: 'the-jungle'}})
+  })
+  it('has a mirror and a counter to stand at in both shops (without the glass the picture stops in front of it)', () => {
+    for (const id of ['club', 'fanlife'] as const) for (const dir of [1, -1] as const) for (const kind of ['mirror', 'counter'] as const) expect(shopPlan(id, 0, 0, dir).things.some(t => t.kind === kind), `${id} ${kind}`).toBe(true)
+  })
+  it('fills the store’s rails, boards and shelves with places inside its walls, and leaves none of the bake’s nameless stock on them', () => {
+    for (const dir of [1, -1] as const) { const p = shopPlan('fanlife', 0, 0, dir), r = p.inner!; expect(p.stock!.places.length).toBeGreaterThan(100)
+      for (const s of p.stock!.places) { expect(s.world.x).toBeGreaterThan(r.x0); expect(s.world.x).toBeLessThan(r.x1); expect(s.world.z).toBeGreaterThan(r.z0); expect(s.world.z).toBeLessThan(r.z1) } }
+    for (const s of SET_STOCK) expect(BAKED_STOCK.some(b => s.x > b[0] && s.x < b[1] && s.y > b[2] && s.y < b[3]), `${s.kind} ${s.x} ${s.y}`).toBe(true)
   })
 })

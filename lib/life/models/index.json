@@ -9927,6 +9927,7 @@
     "lib/life/rush-render/look/roomKit.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/shirts.ts",
+    "lib/life/store/prints.ts",
     "lib/life/universal/ritual.ts",
     "lib/life/universal/skin.ts",
     "lib/life/work.ts"

@@ -12,7 +12,7 @@
  */
 import {READY} from '@/lib/life/hood/ready'
 import {followLens, type FollowLens, type Offset, type Rect} from './lens'
-import {SET, SET_AT, SET_SLOTS, SET_THINGS, setFrame, type SetSlot} from './shopSet'
+import {SET, SET_AT, SET_RAILS, SET_SLOTS, SET_STOCK, SET_THINGS, setFrame, type SetSlot, type SetStock} from './shopSet'
 
 export type ShopId = 'club' | 'fanlife'
 export type ShopRoom = 'entrance' | 'floor' | 'heritage' | 'counter' | 'fitting'
@@ -42,6 +42,7 @@ export type ShopPlan = {
   /** the FAN LIFE store: the Blender set stands here (look/shopSet.ts), turned to run in from the front */ set?: {x: number; turn: number}
   /** where he can walk and the lens may go: the set's own walls, inside the lot */ inner?: Rect
   /** where the shop's customers browse (the characters stand there; clear of the lanes' middles) */ browse?: {x: number; z: number; face: number}[]
+  /** the full rails, piles and shelves behind the slots, and the rails' bars (the same goods again: shopSet.ts) */ stock?: {places: (Omit<SetStock, 'y'> & {y: number; world: {x: number; z: number}})[]; bars: {x: number; y: number; z0: number; z1: number}[]}
   /** the goods' places, world metres (hood/shopSlots.ts reads them; at most 44) */ slots?: (Omit<SetSlot, 'stand'> & {stand: {x: number; z: number}})[]
 }
 
@@ -128,6 +129,7 @@ function onSet(p: ShopPlan, x0: number, frontZ: number, dir: 1 | -1): ShopPlan {
     counter: f.rect(1.85, 5.3, 8.2, SET.L - 0.05), fitting: f.rect(5.3, SET.W - 0.05, 8.2, SET.L - 0.05),
   }
   const slots = SET_SLOTS.map(s => ({...s, ...P(s.x, s.y), y: y + s.z, face: f.yaw(s.face), stand: P(s.stand.x, s.stand.y)}))
+  const stock: NonNullable<ShopPlan['stock']> = {places: SET_STOCK.map(s => ({...s, y: y + s.z, world: P(s.x, s.y), face: f.yaw(s.face)})), bars: SET_RAILS.map(r => { const a = P(r.x, r.y0), b = P(r.x, r.y1); return {x: a.x, y: y + r.z, z0: Math.min(a.z, b.z), z1: Math.max(a.z, b.z)} })}
   const hooks = SET_SLOTS.filter(s => s.kind === 'hang').map(s => ({...P(s.x, s.y), face: f.yaw(s.face)}))
   const out = f.yaw(Math.PI), inw = f.yaw(0)
   const stands = [{...P(1.2, 0.35), face: out}, {...P(SET.W - 1.2, 0.35), face: out}, {...P(3.78, 6.55), face: inw}]
@@ -135,7 +137,7 @@ function onSet(p: ShopPlan, x0: number, frontZ: number, dir: 1 | -1): ShopPlan {
   const work = P(1.4, 4.3), at = P(0.82, 4.3), eAt = P(1.0, 9.2), eWork = P(0.2, 9.2)
   const door = P((SET.door[0] + SET.door[1]) / 2, 0)
   const browse = [{...P(4.75, 2.3), face: f.yaw(Math.PI / 2)}, {...P(2.8, 4.7), face: f.yaw(-Math.PI / 2)}, {...P(3.78, 7.6), face: f.yaw(Math.PI)}]
-  return {...p, inner, rooms, things, spots, hooks, stands, slots, browse, set: f.place, door: {...door, w: SET.door[1] - SET.door[0]},
+  return {...p, inner, rooms, things, spots, hooks, stands, slots, stock, browse, set: f.place, door: {...door, w: SET.door[1] - SET.door[0]},
     floor: [f.rect(SET.door[0], SET.door[1], -0.8, 0.4), inner],
     clerk: {...at, face: f.yaw(Math.PI / 2), work: {...work, y: y + 0.9}},
     elder: {...eAt, face: Math.atan2(eWork.x - eAt.x, eWork.z - eAt.z), work: {...eWork, y: y + 1.6}},

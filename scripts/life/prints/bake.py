@@ -32,6 +32,12 @@ def photo(im, side=512):
     c = Image.new('RGB', (s, s), 'white'); c.paste(im.crop(box), (s // 2 - cx + box[0], s // 2 - cy + box[1])); return c.resize((side, side), Image.LANCZOS)
 
 BLANK = 'https://images-api.printify.com/mockup/6b0bfe213f5b22f96901f601/18540/102044/a.jpg?camera_label=front-2&s=1200'
+def clear(im):
+    """the white round a printed garment taken off, two pixels into the cloth, so no pale line shows round it on the hanger"""
+    m = im.convert('RGB'); key = (255, 0, 255)
+    for at in ((0, 0), (m.width - 1, 0), (0, m.height - 1), (m.width - 1, m.height - 1)): ImageDraw.floodfill(m, at, key, thresh=45)
+    a = ImageChops.difference(m, Image.new('RGB', m.size, key)).convert('L').point(lambda v: 255 if v else 0).filter(ImageFilter.MinFilter(5)); o = im.convert('RGBA'); o.putalpha(a); return o
+
 def hung(art, arm):
     """the printed tee without a person in it: the shop photographs it on a model, so the art goes on the shop's own blank tee"""
     t = get(BLANK, 'blank').convert('RGB'); on = ImageChops.difference(t, Image.new('RGB', t.size, 'white')).convert('L').point(lambda v: 255 if v > 6 else 0)
@@ -54,7 +60,7 @@ def full(id, d):
     save(art, id, 'body', 86); save(art.crop((200, 300, 602, 392)).resize((900, 206), Image.LANCZOS), id, 'collar')
     q = urllib.parse.urlencode({'src': D['store'] + d['art'], 'p': 'sleeve_left', 'w': 1000, 'h': 560, 'c': COL[d['subject']].lstrip('#'), 'v': 3})
     arm = get('https://fanlife.dubelteam.com/api/shop/pf-art?' + q, id + '-arm').convert('RGB'); save(arm.crop((0, 0, 1000, 511)).resize((800, 409), Image.LANCZOS), id, 'arm')
-    save(photo(hung(art, arm.crop((0, 0, 1000, 511)))), id, 'tee'); save(photo(get(D['store'] + d['bucket'], id + '-bucket')), id, 'bucket'); save(photo(whole(get(D['store'] + d['sweat'], id + '-sweat'))), id, 'sweat')
+    save(clear(photo(hung(art, arm.crop((0, 0, 1000, 511))))), id, 'tee'); save(clear(photo(get(D['store'] + d['bucket'], id + '-bucket'))), id, 'bucket'); save(clear(photo(whole(get(D['store'] + d['sweat'], id + '-sweat')))), id, 'sweat')
     mean = lambda im: '#%02x%02x%02x' % im.resize((1, 1), Image.BOX).getpixel((0, 0))
     return f"{id}: base {mean(art)} sleeve {mean(arm)}"
 
