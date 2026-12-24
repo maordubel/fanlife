@@ -154,9 +154,9 @@ export function createMatchday(o: {
   function drawCapo(s: CapoScene, f: ArenaFrame) {
     clear(waves, rings)
     const c = Math.cos(s.look), q = Math.sin(s.look), ahead = (d: number, y: number, side = 0): L3 => ({u: -q * d + side * c, y, v: 0.4 + c * d + side * q})
-    const weak = s.lift.indexOf(Math.min(...s.lift)); end.update({lift: s.lift, roar: s.roar, wait: s.lift[weak]! < 0.36 ? weak : null, dim: false, drum: s.beat < 0.16 ? 1 - s.beat / 0.16 : 0, showDrum: true, t: f.t, still: f.still})
-    // the drum, seen: a ring that closes on a ring, just past the mouth of the megaphone, only while he calls (or has not yet)
-    const at = ahead(3.4, 2.75), to = s.beat > 0.5 ? 1 - s.beat : 1, now = s.near > 1 - s.window * 2; more(rings, at, 0.86, s.look, 0, o.chalk, 0.42 + 0.4 * s.call); if (s.beat > 0.42 || now) more(rings, at, 0.86 + 2 * Math.min(0.5, to), s.look, 0, now ? o.accent : o.chalk, (now ? 1.2 : 0.5) * (0.4 + 0.6 * s.near))
+    const weak = s.lift.indexOf(Math.min(...s.lift)); end.update({lift: s.lift, roar: s.roar, wait: s.window && s.lift[weak]! < 0.36 ? weak : null, dim: false, drum: s.window && s.beat < 0.16 ? 1 - s.beat / 0.16 : 0, showDrum: true, t: f.t, still: f.still})
+    // the drum, seen: a ring that closes on a ring, just past the mouth of the megaphone, only while he calls (or has not yet); none in the second of nothing
+    const at = ahead(3.4, 2.75), to = s.beat > 0.5 ? 1 - s.beat : 1, now = s.near > 1 - s.window * 2; if (s.window) more(rings, at, 0.86, s.look, 0, o.chalk, 0.42 + 0.4 * s.call); if (s.window && (s.beat > 0.42 || now)) more(rings, at, 0.86 + 2 * Math.min(0.5, to), s.look, 0, now ? o.accent : o.chalk, (now ? 1.2 : 0.5) * (0.4 + 0.6 * s.near))
     if (s.call > 0.05) for (let i = 0; i < 3; i++) { const k = f.still ? (i + 1) / 3 : (f.t * 1.5 + i / 3) % 1; more(waves, ahead(0.9 + 3 * k, 2.12 + 0.35 * k), 0.4 + 1.5 * k, s.look, 0, o.accent, 0.5 * s.call * (1 - k)) }
     // and their answer, coming back at him
     if (s.answer) { const a = [0.72, 0, -0.72][s.answer.block]!, k = s.answer.k; for (let i = 0; i < 3; i++) { const d = 8 * (1 - k) + i * 0.7; more(waves, {u: -Math.sin(a) * d, y: 2.9, v: 0.4 + Math.cos(a) * d}, (s.answer.good ? 3 : 1.2) * (1 - 0.6 * k), a, 0, s.answer.good ? o.accent : o.chalk, (s.answer.good ? 0.55 : 0.25) * (1 - k)) } }

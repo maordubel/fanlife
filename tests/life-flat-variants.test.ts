@@ -81,7 +81,7 @@ const GOOD: Record<string, () => Hand> = {
   'packet-open/envelope': () => drags((s: {phase: keyof typeof OLD & string}) => ((s.phase as string) === 'read' ? null : [{...(OLD[s.phase] as {a: Pt}).a}, {...(OLD[s.phase] as {b: Pt}).b}]), 0.4),
   'keepsake-give/envelope': () => { let p: Pt | null = null; return (s: {p: Pt}, h) => { if (!p) { p = {...NOTE.rest}; h.down(p) } else if (p.y > NOTE.hand.y) { p.y -= 0.012; h.move(p) } } },
   'keepsake-give/megaphone': () => { let p: Pt | null = null; return (s: {tugs: number}, h) => { if (!p) { p = {...MEGA.rest}; h.down(p) } else if (p.y < 0.9) { p.y += 0.02; h.move(p) } else if (s.tugs >= 2) h.up(p) } },
-  'keepsake-give/keys': () => drags((s: {p: Pt}) => [{...s.p}, KEYS.palm], 1.6),
+  'keepsake-give/keys': () => drags((s: {p: Pt; kept: number | null}) => [{...s.p}, s.kept === null ? KEYS.pocket : KEYS.palm], 1.6),
   'keepsake-give/scarf': () => { let n = 0, p = {...KIN.rest}; return (_s: never, h) => { n++; if (n === 2) h.down(KIN.child); if (n === 20) h.down(p, 1); if (n > 20) { p = {x: p.x + (KIN.hands.x - p.x) * 0.1, y: p.y + (KIN.hands.y - p.y) * 0.1}; h.move(p, 1) } } },
 }
 /* ─────────── a keyboard ─────────── */
@@ -103,7 +103,7 @@ const BOARD: Record<string, () => Hand> = {
   'packet-open/envelope': () => every(20, h => h.key('open')),
   'keepsake-give/envelope': () => every(20, h => h.key('offer')),
   'keepsake-give/megaphone': () => { let on = false; return (s: {tugs: number}, h) => { if (!on) { on = true; h.key('back') } else if (s.tugs >= 2) h.key('back', false) } },
-  'keepsake-give/keys': () => every(12, h => h.key('give')),
+  'keepsake-give/keys': () => every(12, (h, s: {kept: number | null}) => h.key(s.kept === null ? 'keep' : 'give')),
   'keepsake-give/scarf': () => { let n = 0; return (_s: never, h) => { n++; if (n === 2) h.key('child'); if (n === 30) h.key('offer') } },
 }
 /** the one-touch way: a tap every so often; the two that are held are tapped when the coach says so */
@@ -127,7 +127,7 @@ const ENDS: Record<string, {good: string; idle: string; all: string[]}> = {
   'packet-open/envelope': {good: 'whole', idle: 'his', all: ['whole', 'torn', 'his']},
   'keepsake-give/envelope': {good: 'given', idle: 'quiet', all: ['given', 'quiet']},
   'keepsake-give/megaphone': {good: 'passed', idle: 'kept', all: ['passed', 'dropped', 'kept']},
-  'keepsake-give/keys': {good: 'all', idle: 'ring', all: ['all', 'one', 'ring']},
+  'keepsake-give/keys': {good: 'one', idle: 'ring', all: ['all', 'one', 'ring']},
   'keepsake-give/scarf': {good: 'half', idle: 'nod', all: ['half', 'sit', 'nod']},
 }
 const flagOf = (d: VariantDef) => `act:${d.id}:${d.v}`
@@ -204,9 +204,13 @@ describe('the ends that are not the good one', () => {
     expect(ends('keepsake-give/envelope', (s: {t: number; held: boolean}, h) => (s.held ? h.move({x: 0.5, y: 0.96}) : h.down(NOTE.rest))).out).toBe('quiet')
   })
   it('megaphone: let go before a hand is there, twice, and it falls', () => { expect(ends('keepsake-give/megaphone', drags((s: {p: Pt}) => (Math.abs(s.p.y - MEGA.rest.y) < 0.03 ? [MEGA.rest, {x: 0.5, y: 0.9}] : null), 1)).out).toBe('dropped') })
-  it('keys: seventeen, and only one of them may stay', () => {
-    const s = play(open('keepsake-give/keys'), every(10, h => h.key('keep')), 6).s as unknown as {n: number; kept: number}; expect(s.n).toBe(1)
-    let k = 0; const r = ends('keepsake-give/keys', every(10, h => h.key(k++ === 4 ? 'keep' : 'give'))); expect(r.out).toBe('one'); expect(actResult(r.s).grade).toBe('clean'); expect((r.s as unknown as {n: number}).n).toBe(17)
+  it('keys: the bunch goes over as one, and he takes one off to keep, only one (court 36)', () => {
+    type K = {kept: number | null; order: number[]; out: string | null; n: number}
+    const s = play(open('keepsake-give/keys'), every(10, h => h.key('keep')), 6).s as unknown as K; expect(s.kept).toBe(0); expect(s.order).not.toContain(0); expect(s.out).toBeNull()
+    // one draw to the right is all of them at once
+    const all = ends('keepsake-give/keys', every(10, h => h.key('give'))); expect(all.out).toBe('all'); expect(actResult(all.s).flags['act:keepsake-give:keys:kept']).toBe(0)
+    // the ones that turn out go round, the first door and the one that never opened anything among them
+    let k = 0; const last = ends('keepsake-give/keys', every(10, h => h.key(k++ < 4 ? 'turn' : k === 5 ? 'keep' : 'give'))); expect(last.out).toBe('one'); expect(actResult(last.s).flags['act:keepsake-give:keys:kept']).toBe(KEYS.of); expect(last.barks).toContain('story.act.keepsake-give.keys.bark.k.17')
   })
   it('scarf: the other hand can also ask him to sit; and with one thumb nobody gets lost', () => {
     let n = 0; expect(ends('keepsake-give/scarf', (_s: never, h) => { n++; if (n === 2) h.down(KIN.child); if (n === 15) h.down(KIN.seat, 1) }).out).toBe('sit')

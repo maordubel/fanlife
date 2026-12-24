@@ -19,11 +19,30 @@ async function read(body, pose) {
   for (let i = 1; i < P.length; i += 3) P[i] -= low
   return {P, N, T: f('TEXCOORD_0', 2), C: f('COLOR_0', 4), I: Uint32Array.from(p.getIndices().getArray()), im: p.getMaterial().getBaseColorTexture().getImage()}
 }
+/** what lies just under his hair or his shirt (the scalp, a waistband, an elbow) goes a centimetre and a half in: with this
+ *  few faces the two would cross, and the skin would show through the back of his head */
+async function under(X) {
+  const {data, info} = await sharp(Buffer.from(X.im)).removeAlpha().raw().toBuffer({resolveWithObject: true}), n = X.P.length / 3, kind = new Uint8Array(n), cell = new Map(), R = 0.026, key = (x, y, z) => `${Math.floor(x / R)},${Math.floor(y / R)},${Math.floor(z / R)}`
+  const head = i => X.P[i * 3 + 1] > 1.2
+  for (let i = 0; i < n; i++) {
+    const u = Math.min(info.width - 1, Math.max(0, Math.floor(X.T[i * 2] * info.width))), v = Math.min(info.height - 1, Math.max(0, Math.floor(X.T[i * 2 + 1] * info.height))), q = (v * info.width + u) * 3, cloth = X.C[i * 4] > 0.3 || X.C[i * 4 + 1] > 0.3
+    kind[i] = cloth ? 2 : head(i) && X.C[i * 4 + 2] < 0.3 && data[q] - data[q + 2] < 38 && data[q] < 140 ? 1 : 0
+    if (kind[i]) { const k = key(X.P[i * 3], X.P[i * 3 + 1], X.P[i * 3 + 2]); (cell.get(k) ?? cell.set(k, []).get(k)).push(i) }
+  }
+  const hid = []
+  for (let i = 0; i < n; i++) { if (kind[i] || X.C[i * 4 + 2] > 0.3) continue
+    const [x, y, z] = X.P.subarray(i * 3, i * 3 + 3), [a, b, c] = X.N.subarray(i * 3, i * 3 + 3); let over = 0
+    for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) for (const j of cell.get(key(x + dx * R, y + dy * R, z + dz * R)) ?? []) { const p = X.P[j * 3] - x, q = X.P[j * 3 + 1] - y, r = X.P[j * 3 + 2] - z; if (p * p + q * q + r * r < R * R && p * a + q * b + r * c > -0.004 && a * X.N[j * 3] + b * X.N[j * 3 + 1] + c * X.N[j * 3 + 2] > (kind[j] === 1 ? 0.2 : 0.5)) over++ }
+    if (over >= 3) hid.push(i) }
+  return hid
+}
+const tuck = (X, hid) => { for (const i of hid) for (let r = 0; r < 3; r++) X.P[i * 3 + r] -= 0.015 * X.N[i * 3 + r]; return X }
 for (const [era, bodies] of Object.entries(PERIODS)) {
   const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene('near')
   for (const [bi, body] of bodies.entries()) {
     const W = await Promise.all(['w0', 'w1', 'w2', 'w3'].map(k => read(body, k))), tex = doc.createTexture(body).setMimeType('image/webp').setImage(await sharp(Buffer.from(W[0].im)).resize(512, 512).webp({quality: 84}).toBuffer()), mat = doc.createMaterial(body).setBaseColorTexture(tex).setAlphaMode('MASK').setDoubleSided(true)
-    for (const [pose, X] of [['w0', W[0]], ['stand', await read(body, 'stand')], ['up', await read(body, 'up')]]) {
+    const step = await under(W[0]), still = await Promise.all(['stand', 'up'].map(async k => { const X = await read(body, k); return tuck(X, await under(X)) })); for (const w of W) tuck(w, step)
+    for (const [pose, X] of [['w0', W[0]], ['stand', still[0]], ['up', still[1]]]) {
       // the picture's seams, the way a face turns and what is cloth all weigh against a face being taken away
       const n = X.P.length / 3, at = new Float32Array(n * 6); for (let i = 0; i < n; i++) at.set([X.N[i * 3], X.N[i * 3 + 1], X.N[i * 3 + 2], X.C[i * 4], X.C[i * 4 + 2], X.T[i * 2]], i * 6)
       const [keep, err] = MeshoptSimplifier.simplifyWithAttributes(X.I, X.P, 3, at, 6, [0.35, 0.35, 0.35, 0.6, 0.6, 0.2], null, FACES * 3, 0.05, ['Prune']), map = new Map(), ix = new Uint16Array(keep.length); keep.forEach((v, i) => { if (!map.has(v)) map.set(v, map.size); ix[i] = map.get(v) })

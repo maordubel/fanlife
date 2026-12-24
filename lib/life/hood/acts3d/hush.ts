@@ -55,7 +55,7 @@ type Place = {who: string; /** the other's eyes; his own */ eyes: L3; hero: {at:
 export const PLACES: Readonly<Record<HushV, Place>> = {
   kitchen: {who: 'mum', eyes: p3(-0.36, 1.5, -0.55), hero: {at: p3(0.2, 0, 0), eye: 1.12, face: -0.05}, rest: p3(-0.36, 1.5, -0.55), hour: 17 * 60 + 50, len: 25, jolts: ['lid', 'lamp'],
     things: [{id: 'knee', at: p3(0.26, 0.38, 0.12)}, {id: 'ball', at: p3(-0.02, 0.12, 0.12)}, {id: 'clock', at: p3(0.32, 1.8, -1.3)}], lens: {at: p3(0, 1.02, 3), look: p3(0, 0.83, 0), fov: 40, rate: 2.4}},
-  board: {who: 'boy:0', eyes: p3(-0.25, 0.86, 0), hero: {at: p3(0.25, 0, 0), eye: 0.86, face: 0.8}, rest: p3(0, 1.42, 0), hour: 19 * 60 + 30, len: 28, jolts: ['coin', 'torch'],
+  board: {who: 'boy:0', eyes: p3(-0.31, 0.86, 0), hero: {at: p3(0.31, 0, 0), eye: 0.86, face: 0.8}, rest: p3(0, 1.42, 0), hour: 19 * 60 + 30, len: 28, jolts: ['coin', 'torch'],
     things: [{id: 'pal', at: p3(-0.25, 0.88, 0.05)}, {id: 'gap', at: p3(0.33, 1.38, -0.75)}, {id: 'ball', at: p3(-0.04, 0.2, 0.26)}], lens: {at: p3(0, 0.95, 2.65), look: p3(0, 0.79, 0), fov: 43, rate: 2.4}},
   dad: {who: 'dad', eyes: p3(-0.3, 1.66, 0.02), hero: {at: p3(0.22, 0, 0.06), eye: 1.12, face: 0.06}, rest: p3(-0.3, 1.66, 0.02), hour: 17 * 60 + 40, len: 27, jolts: ['lights', 'cup'],
     things: [{id: 'pitch', at: p3(0.26, 1.72, 0), to: p3(0.6, 0.5, 9)}, {id: 'hand', at: p3(0.03, 1, 0.08)}, {id: 'scarf', at: p3(0.33, 0.52, 0.2)}], lens: {at: p3(-0.02, 1.42, 3.1), look: p3(0, 1.1, 0), fov: 42, rate: 2.4}},
@@ -243,7 +243,7 @@ function cast(s: HushS): (Actor & {who: string})[] {
     return [{who: P.who, ...a}]
   }
   if (s.v === 'board') {
-    const a = make(p3(-0.25, -0.35, 0), 0.86, -0.8, p3(-0.04, 0.2, 0.34), {knees: true, crouch: 1, reachL: p3(-0.32, 0.36, 0.24), reachR: p3(-0.12, 0.36, 0.26), grip: 0.4}, s.phase === 'hold' ? 1 - 0.85 * s.turn : 1)
+    const a = make(p3(-0.31, -0.35, 0), 0.86, -0.8, p3(-0.04, 0.2, 0.34), {knees: true, crouch: 1, reachL: p3(-0.32, 0.36, 0.24), reachR: p3(-0.12, 0.36, 0.26), grip: 0.4}, s.phase === 'hold' ? 1 - 0.85 * s.turn : 1)
     // steps: his eyes go up to them, his hand goes out to your arm
     if (s.phase === 'hold') { a.pose.lookDown = lerp(a.pose.lookDown ?? 0, -0.45, s.turn); if (s.turn > 0.25) { a.pose.reachR = mix(p3(-0.12, 0.36, 0.26), p3(0.12, 0.55, 0.17), s.turn); a.pose.mood = 'worried' } }
     if (end === 'pal') a.pose.mood = k > 0 ? 'smile' : 'neutral'
@@ -429,7 +429,7 @@ const WORDS: PlugWords = {
 }
 export const HUSH_PLUG = plug<HushS>({
   id: HUSH_ID, kind: 'hush', home: 'home', family: 'find', calm: true, track: 'against-the-concrete-wall', demo: 2.6, words: WORDS, cancel: s => { s.hand = s.key = false; s.down = null; s.moved = 0; s.loose = -2 },
-  guide: ['Hold it', 'Finger down: hold it in. Slide slowly: his eyes. Let go: he says it.', 'While your finger rests, he keeps it in. Slide it very slowly and only his eyes move. Let go and he says it, and what he says is what he was looking at. Hold on to the end, and that is an answer too. A shaking finger shows on him, most of all while somebody is looking.'],
+  guide: ['Hold it', 'Finger down: hold it in. Slide slowly: his eyes. Let go: he says it.', 'While your finger rests, he keeps it in. Slide it slowly: only his eyes move. Let go and he says what he was looking at. To hold on to the end is an answer too.'],
   controls: [{id: 'keep', label: 'story.act3d.hush.ctl.keep', hold: true, keys: [' ']}, {id: 'look', label: 'story.act3d.hush.ctl.look', keys: ['ArrowRight', 'ArrowDown', 'd', 's']}, {id: 'say', label: 'story.act3d.hush.ctl.say', keys: ['Enter']}, {id: 'back', label: '', keys: ['ArrowLeft', 'ArrowUp', 'a', 'w']}],
   shows: (s, id) => s.phase === 'hold' && (id !== 'say' || s.look >= 0),
   press: (s, id, on) => {

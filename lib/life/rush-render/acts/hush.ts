@@ -183,7 +183,7 @@ export function drawHush(o: PictureKit): ActPicture {
   /* ─── the yard, the last of the light ─── */
   const yard = new THREE.Mesh()
   function schoolyard(): Set3 {
-    const g = new THREE.Group(); root.add(g); yard.name = 'acts3d-yard'; yard.material = film.stone; yard.receiveShadow = true; yard.rotation.y = Math.PI; yard.position.z = -2.2; yard.geometry = gBox; yard.visible = false; g.add(yard)
+    const g = new THREE.Group(); root.add(g); yard.name = 'acts3d-yard'; yard.material = film.stone; yard.receiveShadow = true; yard.rotation.y = Math.PI; yard.position.z = -2.2; if (!yard.userData.in) { yard.geometry = gBox; yard.visible = false } /* (it may have come before the first time it is drawn) */ g.add(yard)
     // two bags for a goal, thrown down where the bell found them
     const bag = (x: number, c: string, t: number) => [shape(new THREE.SphereGeometry(0.2, 18, 12).scale(1, 1.05, 0.62).rotateZ(t), x, 0.2, -1.78, c, 'cloth', 'day'), shape(new THREE.SphereGeometry(0.13, 14, 10).scale(1, 0.8, 0.5).rotateZ(t), x + 0.02, 0.14, -1.66, c, 'awning', 'day'), shape(new THREE.TorusGeometry(0.05, 0.01, 6, 16), x - 0.02, 0.42, -1.78, TOWN.dark, 'cloth', 'day')]
     mk(built(...bag(0.86, '#5f7482', 0.16), ...bag(-0.92, '#7a4b40', -0.12)), film.paint, 'bags', g)

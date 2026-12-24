@@ -63,7 +63,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
             <Score w={w} hud={hud} streak={streak} reduced={reduced} />
             <button ref={help} type="button" className={css.icon + ' min-h-tap'} data-life="act-help" aria-label={w('story.act.shell.help-aria')} disabled={!live} onClick={() => flow.setPaused(true)}><b aria-hidden="true">?</b></button>
           </header>
-          <p className={css.coach} data-life="act-hint" data-on={live && (teach || buttons)} data-hot={!!cue.hot} key={cue.line}>{lined(cue.line, 24)}</p>
+          <p className={css.coach} data-life="act-hint" data-on={live && !!cue.line && (teach || buttons)} data-hot={!!cue.hot} key={cue.line}>{lined(cue.line, 24)}</p>
           <div className={css.hands} data-buttons={buttons}>
             {cue.value !== undefined && band && <div className={css.track} aria-hidden="true"><span style={{left: band[0] * 100 + '%', width: (band[1] - band[0]) * 100 + '%'}} /><b style={{left: Math.min(99, Math.max(1, cue.value * 100)) + '%'}} /></div>}
             {moves && <div className={css.moves} data-one={moves.length === 1} data-life="act-actions">{moves.map((a, i) => <button type="button" key={a} data-life={'act-move-' + i} data-hot={!!cue.hot} disabled={!live || cue.locked} onClick={() => onCommand(i)}>{a}</button>)}</div>}
@@ -103,7 +103,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
       )}
       {flow.paused && <div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label={w('story.act.shell.how')} data-life="act-paused">
         <div data-read="">
-          <h2>{title}</h2><strong>{cue.line}</strong><p>{w(`story.act.${act}.detail`)}</p>
+          <h2>{title}</h2>{cue.line && <strong>{cue.line}</strong>}<p>{w(`story.act.${act}.detail`)}</p>
           {hint && hint !== cue.line && <p>{hint}</p>}
           <button type="button" className={css.go + ' min-h-tap'} autoFocus data-life="act-resume" onClick={() => { flow.setPaused(false); requestAnimationFrame(() => help.current?.focus()) }}><PlayIcon /><span>{w('story.act.shell.resume')}</span></button>
           <button type="button" className={css.flip + ' min-h-tap'} role="switch" aria-checked={buttons} data-life="act-buttons" onClick={flip}><span>{w('story.act.shell.buttons')}</span><i aria-hidden="true" /></button>

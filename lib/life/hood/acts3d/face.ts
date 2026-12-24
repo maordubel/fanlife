@@ -276,18 +276,18 @@ export const FACE_PLUG = plug<FaceS>({
     const p = worst(s)
     return p && !s.hold && s.passed < TEACH && showing(s, p) > 0.15 ? {line: L(`face-${up}${p}`), hot: true} : {line: ''}
   },
-  calm: true, stat: s => ({key: 'story.act3d.stat.face', vars: {n: String(s.passed), of: String(s.tried)}}), entry: faceEntry, exit: faceExit, track: 'hustle',
+  calm: true, stat: s => ({key: 'story.act3d.stat.face', vars: {n: String(s.passed), of: String(s.tried)}}), entry: faceEntry, exit: faceExit, track: 'maps-of-copper-and-clay',
   // the bus sings until the radio speaks, and holds its breath on the last question; the two rooms are quiet rooms
   air: (s, ph) => ({name: 'crowd-real-murmur', level: s.v !== 'bus' ? 0.015 : ph === 'result' ? 0.2 : s.phase === 'end' && s.way === 'told' ? 0.4 : isLast(s) || darkOf(s) > 0.4 ? 0.04 : 0.3}),
   demo: 0.8, mouth: who => (who === 'kid' ? 1.12 : who === 'guard:1' || who === 'mate' ? 1.42 : 1.86),
-  guide: ['Hold it', 'Your thumb on whatever gives you away', 'It comes up by itself: the corner of the mouth, a brow, a lid. Lay your thumb on it in the glass and hold until it passes. Let go too early and it comes back. It only counts while they are looking. If they see it, the night goes on another way.'],
+  guide: ['Hold it', 'Your thumb on whatever gives you away', 'It comes up by itself: a lip, a brow, a lid. Lay your thumb on it in the glass and hold until it passes. It only counts while they look. If they see it, the night turns.'],
   words: {
     'story.act.straight-face.title': 'Straight face', 'story.act.straight-face.title.awake': 'Eyes open', 'story.act.straight-face.title.bluff': 'What is it worth',
     'story.act.straight-face.cut.1': 'Everyone sings. For them', 'story.act.straight-face.cut.2': 'A night window is a mirror',
     'story.act.straight-face.cut.1.awake': 'You said you would wait up', 'story.act.straight-face.cut.2.awake': 'The glass sees you nod off',
     'story.act.straight-face.cut.1.bluff': 'One kiosk, and three want it', 'story.act.straight-face.cut.2.bluff': 'You only act like a buyer',
     'story.act.straight-face.verb.awake': 'Stay up', 'story.act.straight-face.touch.awake': 'Your thumb on whatever falls, and push it up',
-    'story.act.straight-face.detail.awake': 'Lids, a yawn, a nodding head. Lay your thumb on it in the glass, push up and keep pushing: it slides back. It only counts when the little one looks. Fall asleep, and the night goes on another way.',
+    'story.act.straight-face.detail.awake': 'Lids, a yawn, a nodding head. Lay a thumb on it in the glass and keep pushing up. It only counts when the little one looks. Fall asleep, and the night goes another way.',
     'story.act.straight-face.detail.bluff': 'The more is offered, the more your face wants to talk. Lay your thumb on it in the dark window and hold until it passes. It only counts while the other one is looking.',
     'story.act.straight-face.story.held': 'You got off with them, and nobody knew. Except for one, and he is your friend now.',
     'story.act.straight-face.story.told': 'You said it out loud. It went quiet, then somebody laughed, and then the whole bus.',

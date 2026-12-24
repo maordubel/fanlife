@@ -2544,7 +2544,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const mp: MusicPlace = musicPlace({inHome: !!h?.home && roomAt(h.home, sim.x, sim.z) !== null, inSchool: !!h?.yard && (inYard(h.yard, sim.x, sim.z) || schoolRoomAt(h.yard, sim.x, sim.z) !== null), inStand: !!h?.stand && (inStand(h.stand, sim.x, sim.z) || atBarrier(h.stand, sim.x, sim.z)), nearKiosk: atPlaceRef.current === 'kiosk'})
         const mu = direct({act: arenaRef.current ? trackOf(arenaRef.current.act) : null, place: mp, town: townOfClub(club.id), clock: clockRef.current, dayIx: dayIndex(ps.week, ps.day), matchday: ps.day === 6, mood: open ? moodOf({id: open.id, challenge: feelRef.current.ch?.c.kind ?? null}) : null, talking: scr === 'dialogue', moment: musicMoment(scr, !!dramaRef.current, endOpenRef.current), film: !!filmRef.current, crowd: Math.min(1, (sc.ground?.level ?? 0) * 2), covered: isFull(scr) || isCrane(scr), volume: musicVol.current, quiet: reducedRef.current})
         // (a film cut to a track of the owner's plays it itself, below, on every frame)
-        if (!(filmRef.current && !filmRef.current.reveal && filmHasScore(filmRef.current.id))) snd?.music(mu.track, mu.level, mu.fade)
+        if (!(filmRef.current && !filmRef.current.reveal && filmHasScore(filmRef.current.id))) { /* an act that asks for no sound at all (airOf level 0) stops the music inside the note */ const cut = arenaRef.current?.air?.level === 0; snd?.music(mu.track, cut ? 0 : mu.level, cut ? 0.06 : mu.fade) }
         surface = sc.floor
       }
       if (snd && playing && stepGap > 0) { stepIn -= real; if (stepIn <= 0) { stepIn = stepGap; snd.setSurface(surface); snd.play('step') } } else stepIn = 0.1

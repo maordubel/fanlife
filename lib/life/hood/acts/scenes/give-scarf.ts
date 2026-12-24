@@ -37,7 +37,9 @@ registerVariant<GiveScarf>({
     // it slipped: everything waits, and the first thing is to take it again
     if (s.grip <= 0) { s.slipped++; s.on = [null, null]; s.offer = 0; s.seat = 0; s.grip = 0.45; bark(s, 'slip'); return ['bounce'] }
     if (!has(s, 'scarf')) toward(s.scarf, KIN.rest, Math.min(1, dt * 7))
-    s.offer = has(s, 'scarf') && apart(s.scarf, KIN.hands) <= KIN.r ? s.offer + dt : Math.max(0, s.offer - dt * 0.6)
+    const near = has(s, 'scarf') && apart(s.scarf, KIN.hands) <= KIN.r, first = near && s.offer === 0
+    s.offer = near ? s.offer + dt : Math.max(0, s.offer - dt * 0.6)
+    if (first) return ['page']
     s.seat = has(s, 'seat') ? s.seat + dt : Math.max(0, s.seat - dt * 2)
     if (s.offer >= KIN.offerS) return half(s)
     if (s.seat >= KIN.offerS) return sit(s)

@@ -1,7 +1,8 @@
 /**
  * LIFE · the acts in the street — THE YARD'S THREE (mini-games wave 7): one touch against the bricks, bottle caps up to the
  * wall, the give and go between the jackets (`lib/life/hood/acts3d/{rally,caps,moves}.ts`). Built on the ultras' bench: the
- * schoolyard is one mesh from Blender, stood wherever a game wants its wall. No new light.
+ * schoolyard is one mesh from Blender, stood wherever a game wants its wall. No new light: after dark each wall has one warm
+ * lamp of its own, painted (`lampAt`), and the game is played inside what it lays on the bricks and on the ground.
  */
 import * as THREE from 'three'
 import type {ArenaFrame, CapsScene, L3, MovesScene, RallyScene} from '@/lib/life/hood/acts3d/types'
@@ -25,7 +26,7 @@ export function createYard(o: {
   keep: Keep; lite: boolean; bench: Bench; ball: THREE.Mesh; cA: string; cB: string; accent: string; chalk: string; dark: string; paint: THREE.Material; stone: THREE.Material
   basic: (p: THREE.MeshBasicMaterialParameters) => THREE.MeshBasicMaterial; blob: THREE.Texture; ring: THREE.Texture; soft: THREE.Texture
 }): Yard {
-  const {group, mk, inst, more, clear, sent, piece, part, built, pools, gBox, gPlane, gFlat, TOWN} = o.bench
+  const {group, mk, inst, more, clear, sent, piece, part, built, glows, pools, gBox, gPlane, gFlat, TOWN} = o.bench
   const groups = {rally: group('acts3d-rally'), caps: group('acts3d-caps'), moves: group('acts3d-moves')}
   const round = o.basic({color: o.dark, transparent: false}); round.depthWrite = true; const rounds = Object.values(groups).map(g => { const m = mk(gFlat, round, 'round', g); m.position.set(0, -0.3, 8); m.scale.set(140, 1, 140); return m })
   const PAINT = {...TOWN, track: '#85807d', worn: '#78736f', pane: '#5b6d82', leaf: '#3f5a3c', bark: '#5b4a3a', cloth: '#6b7f8c', paper: '#c9bfae'}
@@ -34,6 +35,14 @@ export function createYard(o: {
   const rolling = (parent: THREE.Object3D) => { const m = mk(o.ball.geometry, o.ball.material as THREE.Material, 'ball', parent), tail = inst(gPlane, o.basic({map: o.soft, color: '#ffffff', side: THREE.DoubleSide}), 10, 'ball-tail', parent, true); let was: L3 = {u: 0, y: 0, v: 0}; const past: L3[] = []
     return {to(p: L3, size: number, still: boolean) { const du = p.u - was.u, dv = p.v - was.v, d = Math.hypot(du, dv); was = {...p}; m.geometry = o.ball.geometry; m.material = o.ball.material; m.position.set(-p.u, p.y, p.v); m.scale.setScalar(size); if (d < 2) { m.rotation.x += (dv / 0.11) * 0.7; m.rotation.z += (du / 0.11) * 0.7 }
       past.push({...p}); if (past.length > 9) past.shift(); clear(tail); if (!still) past.slice(0, -1).forEach((q, i) => { const n = past[i + 1]!; if (Math.hypot(n.u - q.u, n.v - q.v) > 0.05) more(tail, q, 0.1 + 0.018 * i, 0, 0, o.chalk, 0.05 * i) }); sent(tail) }} }
+
+  // the lamp on the wall: an arm, a tin shade, what it lays on the bricks and before them. The light only adds, so by day it is out
+  const lampAt = (parent: THREE.Object3D, w: {v: number; y: number; /** how far out over the ground it reaches, and how strong there */ out: number; k: number; lift: number}) => {
+    const lamp = mk(built(part(new THREE.CylinderGeometry(0.018, 0.018, 0.5, 8).rotateX(Math.PI / 2).translate(0, 0.1, -0.25), TOWN.dark!), part(new THREE.CylinderGeometry(0.05, 0.2, 0.15, 18, 1, true).translate(0, 0.02, -0.5), '#4d5f5a'), part(new THREE.SphereGeometry(0.055, 12, 8).translate(0, -0.03, -0.5), '#fff0d2')), o.paint, 'wall-lamp', parent); lamp.position.set(0, w.y, w.v)
+    const lit = glows(2, parent, 'wall-lamp-light'), laid = pools(1, parent, 'wall-lamp-pool')
+    more(lit, {u: 0, y: w.y - 0.03, v: w.v - 0.56}, 0.6, 0, 0, TOWN.lamp, 0.6); more(lit, {u: 0, y: w.y * 0.62, v: w.v - 0.02}, [6.4, w.y * 1.5, 1], 0, 0, TOWN.lamp, 0.13); more(laid, {u: 0, y: w.lift, v: w.v - w.out * 0.46}, [7.2, 1, w.out], 0, 0, TOWN.lamp, w.k); sent(lit, laid)
+  }
+  lampAt(groups.rally, {v: RALLY.wallV, y: 2.98, out: RALLY.wallV - RALLY.feetV + 4, k: 0.26, lift: 0.019}); lampAt(groups.caps, {v: CAPS.wallV, y: 2.44, out: 4.6, k: 0.28, lift: 0.009}); lampAt(groups.moves, {v: MOVES.goalV + BEHIND, y: 2.98, out: 15, k: 0.2, lift: 0.019})
 
   /* ─── ONE TOUCH ─── */
   const R = groups.rally, court = mk(gBox, o.stone, 'yard', R), rBall = rolling(R), rFeet = pools(4, R, 'feet', o.blob, false), rings = pools(4, R, 'ball-ring', o.ring, false), marks = onWall(40, R, 'chalk'), thud = inst(gPlane, o.basic({map: o.ring, color: '#ffffff', side: THREE.DoubleSide}), 2, 'thud', R, true), fill = inst(gPlane, o.basic({map: o.soft, color: '#ffffff', side: THREE.DoubleSide}), 2, 'square', R, true)

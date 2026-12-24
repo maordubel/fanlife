@@ -2,7 +2,7 @@
 import {describe, expect, it} from 'vitest'
 import {ON_SHOULDERS, SIGHTS, UP, UP_DEF, backAt, open, sees, sightOf, upInput, upStep, upTap, type UpS} from '@/lib/life/hood/acts3d/shoulders'
 import {DRIVE_DAD, RIDE, RIDE_DEF, ahead, rideInput, rideStep, softFoot, type RideS} from '@/lib/life/hood/acts3d/drive'
-import {BUS, BUS_DEF, BUS_LIST, GOODS, answer, below, bestSpot, busInput, busStep, busTap, cellsOf, letGo, rest, turnIt, type BusS} from '@/lib/life/hood/acts3d/bus'
+import {BUS, BUS_DEF, BUS_LIST, GOODS, answer, below, bestSpot, busInput, busStep, busTap, cellsOf, letGo, onWatch, rest, turnIt, type BusS} from '@/lib/life/hood/acts3d/bus'
 import {IN_FULL_AT, wayAct} from '@/lib/life/hood/story/way-acts'
 import {missionById} from '@/lib/life/hood/story/director'
 
@@ -36,6 +36,11 @@ describe('the bus', () => {
   it('it falls to where there is something under it; heavy on the cake is a cake', () => { const s = bus(); s.inHand = {k: 'cake', turn: 0, x: 0, at: 0}; letGo(s); expect(s.packed[0]!.y).toBe(0); expect(rest(s, 'cooler', 0, 0)).toBe(1); expect(below(s, 'cooler', 0, 0, 1)).toHaveLength(1); s.inHand = {k: 'cooler', turn: 0, x: 0, at: 0}; letGo(s); expect(s.crunched).toBe(1) })
   it.each([1, 7, 31, 90])('all of it goes in, and the right ones get on (seed %i)', seed => { let n = 0; const s = run(bus(seed), busStep, x => { if (++n % 30 === 0) { x.assist = false; busTap(x); x.assist = false } }); expect(s.done).toBe(true); expect(s.left).toBe(0); expect(s.crunched).toBe(0); expect(s.late).toBe('on'); expect(s.on).toHaveLength(BUS.seats); expect(BUS_DEF.stars(s)).toBe(3) })
   it('the ones who came first fill it, and the promised one runs after it', () => { let n = 0; const s = run(bus(), busStep, x => { if (++n % 30) return; if (x.phase === 'load') { const b = bestSpot(x); if (b && x.inHand) { x.inHand.turn = b.turn; x.inHand.x = b.x } letGo(x) } else answer(x, true) }); expect(s.on).not.toContain('late'); expect(BUS_DEF.result(s).flags['bus:left-late']).toBe(true); expect(BUS_DEF.stars(s)).toBeLessThan(3) })
+  it('six things in twenty six seconds, then the driver’s watch, and only then the door (the court, 24)', () => {
+    for (const seed of [1, 7, 31, 90]) { const s = bus(seed); expect(s.queue.length + (s.inHand ? 1 : 0)).toBe(6); expect(BUS.loadS).toBe(26)
+      let watched = 0; run(s, busStep, x => { if (onWatch(x)) { watched += DT; expect(x.on).toEqual([]); expect(BUS_DEF.say!(x)).toEqual({key: 'story.act3d.bus.say.driver', who: 'guard:1'}); const d = BUS_DEF.cast(x).find(c => c.who === 'guard:1')!; if (x.phaseT < 3) expect(d.pose.reachL).toBeTruthy(); expect(Math.hypot(BUS_DEF.cam(x, 0.46).look.u - d.at.u)).toBeLessThan(0.3) } }, 45)
+      expect(watched).toBeGreaterThan(2); expect(s.phase).not.toBe('shut') }
+  })
   it('nobody touched it: it leaves half empty when the police do', () => { const s = run(bus(), busStep, () => {}); expect(s.done).toBe(true); expect(s.on).toEqual([]); expect(BUS_DEF.stars(s)).toBe(0) })
   it('a touch turns it, a slide moves it and lets go, a flick up lets him on', () => {
     const s = bus(); busStep(s, DT); const h = s.inHand!; busInput(s, {k: 'down', p: {x: 0.5, y: 0.5}, t: 0}); busInput(s, {k: 'up', p: {x: 0.5, y: 0.5}, t: 90}); expect(s.inHand!.turn).toBe(1); turnIt(s); expect(h.turn).toBe(2)

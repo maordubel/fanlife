@@ -70,7 +70,7 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
   if(kind==='press'){const x=state as unknown as PressS,v=voice(x);return x.phase==='done'?cue(''):cue(L(x.phase==='square'?'press-square':x.phase==='jam'?'press-jam':x.phase==='cut'?'press-cut':v==='fast'?'press-hot':v==='fine'?'press-good':'press-turn'),x.phase==='jam'||v==='fast')}
   if(kind==='stall'){const x=state as unknown as StallS,u=manU(x),near=u!==null&&u<STALL.sees,b=urgent(x);return cue(x.endT>=0?'':near?(x.shut?'':L('stall-cloth')):x.shut?L('stall-lift'):b?L(b.k==='pay'?'stall-coin':'stall-good'):'',near&&!x.shut)}
   if(kind==='swap'){const x=state as unknown as SwapS;return cue(x.phase==='riffle'?L(tell(x)>0?'swap-pull':'swap-flick'):x.phase==='wall'&&x.turn%2===1?L('swap-throw'):'',tell(x)>0)}
-  if(kind==='toss'){const x=state as unknown as TossS;return cue(x.phase==='held'||x.phase==='in'?L(x.v==='gate'||alone(x,x.free)>0?'toss-pull':'toss-wait'):'')}
+  if(kind==='toss'){const x=state as unknown as TossS;return cue(x.phase==='held'||x.phase==='in'?L(alone(x,x.free)>0?'toss-pull':'toss-wait'):'')}
   if(kind==='paw'){const x=state as unknown as PawS,stiff=x.phase==='near'&&x.v==='first'&&body(x)==='stiff';return cue(x.phase==='end'||(x.phase==='near'&&x.v==='max')?'':L(stiff?'paw-lift':x.phase==='near'?'paw-creep':x.phase==='hand'?'paw-hold':x.phase==='brush'?'paw-brush':'paw-walk'),stiff,x.phase==='hand'?x.held/PEN.holdS:undefined)}
   if(kind==='hand'){const x=state as unknown as HandS,c=coming(x),near=c&&c.v<6.5?c:null;return cue(x.phase==='lost'?L('hand-raise'):x.phase!=='walk'?'':!x.finger?L('hand-take'):x.stop?L('hand-still'):near&&!clearOf(x,near)?L(near.k==='small'?'hand-up':near.k==='left'?'hand-right':'hand-left'):L('hand-close'),x.phase==='lost'||!!(near&&!clearOf(x,near)))}
   if(kind==='cab'){const x=state as unknown as CabS;return cue(x.phase!=='load'?'':ready(x)&&!moans(x)?L('cab-go'):outside(x).length||x.held?L('cab-drag'):x.flag==='kerb'?L('cab-flag'):L('cab-go'),ready(x)&&!moans(x))}
@@ -107,7 +107,7 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
     case 'terrace-echo':{if((state as {kind?:string}).kind!=='chant')return cue(base);const c=state as ChantS;return cue(L(c.phase==='rest'?'echo-ready':ripe(c)?'echo-go':c.phase==='hold'?'echo-hold':c.round===0?'echo-turn':'echo-sweep'),ripe(c))}
     case 'last-bus':case 'four-journeys':{const r=state as RunS;return cue(L(r.pal.fetch?'run-back':r.winded?'run-breath':r.t>=r.depart?'run-door':canFetch(r)?'run-pal':r.way==='leave'?(r.v<14?'run':''):r.way==='street'&&r.v<5?'run-race':r.v>5&&r.v<15?'run-dodge':'run'),r.winded||canFetch(r),undefined,['←',L('run-jump'),'→'])}
     case 'shirt-rescue':return cue(Math.abs(s.tilt)<.12?L('carry-level'):s.tilt>0?L('carry-right'):L('carry-left'),Math.abs(s.tilt)<.12,1-Math.abs(s.tilt)/.62)
-    case 'banner-crew':{const f=callOff(state as RopeS);return cue(f<ROPE.window?L('rope-now'):L('rope-ring'),f<ROPE.window,1-f*2,[L('pull')])}
+    case 'banner-crew':{const f=callOff(state as RopeS);return cue(f<ROPE.window?L('rope-now'):L('rope-ring'),f<ROPE.window,undefined,[L('pull')])}
     case 'coin-count':{
       const money=state as {coins:{v:number;onSill:boolean}[];price:number}
       const paid=money.coins.reduce((sum,c)=>sum+(c.onSill?c.v:0),0)
@@ -129,7 +129,7 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
     case 'chalk-goal':case 'cup-table':return cue(p==='look'?L('rebuild-look'):p==='toast'?L('rebuild-toast'):selected?L('rebuild-spot'):L('rebuild-pick'))
     case 'dust-trials':return cue(p==='cones'?(s.sides[s.cone]==='L'?L('trial-left'):L('trial-right')):p==='tackle'?L('trial-tackle'):p==='fifty'?L('trial-fifty'):L('trial-sign'),p==='cones'&&Math.abs(s.pt-1.1-s.cone*1.05)<.3)
     case 'platform-run':return cue(p==='rival'?L('bus-rival'):p==='cab'?L('bus-cab'):base)
-    case 'crate-shift':return p==='split'?cue(selected?L('crate-pile'):L('crate-split')):cue(L('crate-stack'),false,undefined,[L('crate-glass'),L('crate-cans')])
+    case 'crate-shift':return p==='pay'?cue(''):cue(L('crate-stack'),false,undefined,[L('crate-glass'),L('crate-cans')])
     case 'touchline-mic':return cue(p==='board'?L('mic-board',{n:String(s.amit)}):p==='pull'?L('mic-pull'):base)
     case 'dads-pace':{const f=offset(s.pt,s.period);return p==='call'?cue(s.out?L('pace-call'):L('pace-phone')):cue(f*s.period<.2?L('pace-now'):L('pace-follow'),f*s.period<.2,1-f*2,[L('pace-step')])}
     case 'cuff-roll':return cue(L('cuff',{n:String((s.rolls[0]??0)+(s.rolls[1]??0))}))
@@ -138,7 +138,7 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
     case 'raid-slip':{const danger=inBeam(state as Raid);return cue(danger?L('raid-release'):L('raid-hold'),!danger,s.pos)}
     case 'drum-tempo':{const f=offset(s.tr.t,60/s.tr.bpm);return cue(s.tr.free?L('drum-listen'):L(f<.22?'drum-tap':'drum-switch',{row:L(['drum-left','drum-middle','drum-right'][s.tr.target]!)}),f<.22,1-2*f)}
     case 'crest-kit':return cue(p==='radio'?L('crest-radio'):p==='rack'?L('crest-rack'):selected?L('crest-place'):base)
-    case 'leaflet-ledger':return p==='log'?cue(L('ledger-sort'),false,undefined,[L('ledger-answered'),L('ledger-open')]):cue(p==='confirm'?L('ledger-confirm'):base)
+    case 'leaflet-ledger':return cue(p==='empty'?'':base)
     case 'combo-two':{const time=(s.at as unknown as number[])[s.k]??0,hot=Math.abs(time-t)<=COMBO.win;return cue(L(hot?'combo-now':'combo-ready',{move:L(['combo-pass','combo-return','combo-shoot'][s.k]??'combo-finish')}),hot,1-(time-t)/1.6,['←','↑','→'])}
     case 'shirt-memory':{const r=state as unknown as Rail;return r.t<RAIL.lookS?cue(L('rail-look'),true,1-r.t/RAIL.lookS):cue(r.open.length===1?L('rail-twin'):L('rail-turn'),false)}
     case 'bus-fare':{const b=state as unknown as Fare,left=doorsLeft(b);return cue(L('fare',{paid:String(paidOf(b)),fare:String(b.fare),s:String(Math.ceil(left))}),left<=FARE.goodS,paidOf(b)/b.fare)}

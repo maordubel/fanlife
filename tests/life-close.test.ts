@@ -1,8 +1,10 @@
 /** LIFE · close to somebody (mini-games wave 5): Dad's hand, one taxi, hold the result. Each has its own hand, a tap way, and two ways to end. */
 import {describe, expect, it} from 'vitest'
+import {createClose} from '@/lib/life/rush-render/acts/close'
+import {drawn, lifeBench} from './fixtures/life-bench'
 import {clearOf, coming, HAND, HAND_DEF, handInput, handStart, handStep, handTap, looking, type HandS} from '@/lib/life/hood/acts3d/hand'
 import {bestPlan, CAB, CAB_DEF, cabInput, cabStart, cabStep, cabTap, drop, fare, moanOf, moans, outside, pick, ready, seatAt, shut, type CabS} from '@/lib/life/hood/acts3d/cab'
-import {MARK, MARK_DEF, markInput, markStart, markStep, markTap, pinning, tackle, winnable, type MarkS} from '@/lib/life/hood/acts3d/mark'
+import {counted, MARK, MARK_DEF, markInput, markStart, markStep, markTap, pinning, tackle, WATCH, winnable, type MarkS} from '@/lib/life/hood/acts3d/mark'
 import {def3d, frameOf, IN_WORLD, setOf} from '@/lib/life/hood/acts3d/index'
 import {entryFilm, exitOf, SCORE} from '@/lib/life/hood/acts3d/film'
 import {actControl, controlsNow} from '@/lib/life/hood/acts/controls'
@@ -48,6 +50,22 @@ describe('hold the result', () => {
   it('a leg too early opens the way', () => { const s = markStart({act: ID.mark as never, seed: 2, level: 1}); while (s.phase !== 'come' || s.him.v - s.at.v > 2.4) { stay(s, s.him.u); markStep(s, DT) } while (winnable(s) || s.open > 0.3) markStep(s, DT); tackle(s); expect(s.phase).toBe('past'); expect(s.early).toBe(1) })
   it('a boy who stands still is walked past, and the ones that go in go in the net', () => { let goals = 0; for (let seed = 1; seed < 9; seed++) { const s = run(markStart({act: ID.mark as never, seed, level: 1}), markStep, x => { if (x.phase === 'past' && x.shot && !x.saved && x.phaseT > MARK.shotAt + MARK.flyS + 0.1) expect(x.ball.v).toBeLessThan(MARK.goalV + 1.8) }); expect(s.done).toBe(true); goals += s.goals; expect(MARK_DEF.stars(s)).toBeLessThan(3) } expect(goals).toBeGreaterThan(0) })
   it('against the line a friend comes and takes it', () => { let corners = 0; for (let seed = 1; seed < 12; seed++) { const s = run(markStart({act: ID.mark as never, seed, level: 1}), markStep, x => { stay(x, x.him.u - Math.sign(x.him.u) * 0.5); if (pinning(x)) stay(x, x.him.u - Math.sign(x.him.u) * 0.45) }); corners += s.corners } expect(corners).toBeGreaterThan(3) })
+  it('before the last one the lens goes to the watch, and they count him home from ten (the court, 27)', () => {
+    let held = 0
+    for (let seed = 1; seed < 9; seed++) { const heard: number[] = []; let looked = false, past = false, at = 0
+      const s = run(markStart({act: ID.mark as never, seed, level: 1}), markStep, x => { stay(x, x.him.u * 0.96); if (winnable(x) && x.open > 0.75 && x.n < MARK.attacks - 1) tackle(x); if (x.phase === 'past') past = true; const n = counted(x)
+        if (n) { expect(x.n).toBe(MARK.attacks - 1); if (heard.at(-1) !== n) heard.push(n); expect(MARK_DEF.say!(x)).toEqual({key: `story.act3d.mark.say.count.${n}`, who: 'row:0'}); expect(MARK_DEF.cast(x).find(c => c.who === 'row:0')!.pose.reachL).toBeTruthy(); at = x.t }
+        if (x.phase === 'set' && x.n === MARK.attacks - 1 && x.phaseT < 1) { looked = true; expect(MARK_DEF.cam(x, 0.46).look.u).toBeGreaterThan(4) } })
+      expect(looked).toBe(true); expect(s.done).toBe(true)
+      // nobody got through: every number was said, and the whistle came on the last of them
+      if (!past) { held++; expect(heard, `${seed}`).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]); expect(s.t - at).toBeLessThan(6) } }
+    expect(held).toBeGreaterThan(2)
+  })
+  it('one watch, on that wrist, only while there is something to count', () => {
+    const set = createClose(lifeBench()), s = markStart({act: ID.mark as never, seed: 3, level: 1}), at = (): ReturnType<typeof drawn> => { set.draw(frameOf(s, {x: 0, z: 0, yaw: 0} as never, {aspect: 0.46, still: false, entry: null, shake: {u: 0, y: 0}} as never)); return drawn(set.groups.mark) }
+    set.need('mark'); expect(at().has('acts3d-watch')).toBe(false)
+    run(s, markStep, x => { stay(x, x.him.u * 0.96); if (x.n === MARK.attacks - 1 && x.phase === 'set' && x.phaseT > 0.4 && x.phaseT < 0.4 + DT) { const w = at().get('acts3d-watch')!; expect(Math.hypot(w.x + WATCH.wrist.u, w.y - WATCH.wrist.y, w.z - WATCH.wrist.v)).toBeLessThan(0.05) } })
+  })
   it('a flick is a leg, a slide is his feet', () => { const s = markStart({act: ID.mark as never, seed: 2, level: 1}); while (s.phase !== 'come' || s.him.v - s.at.v > 2) { stay(s, s.him.u); markStep(s, DT) } markInput(s, {k: 'down', p: {x: 0.5, y: 0.7}, t: 0, aspect: 0.46}); markInput(s, {k: 'move', p: {x: 0.7, y: 0.7}, t: 60, aspect: 0.46}); expect(s.want).toBeGreaterThan(s.at.u); expect(s.lunge).toBe(0); markInput(s, {k: 'move', p: {x: 0.7, y: 0.4}, t: 110, aspect: 0.46}); expect(s.lunge).toBe(1) })
   it('the tap way finishes it', () => { const s = run(markStart({act: ID.mark as never, seed: 5, level: 1}), markStep, x => { if (Math.floor(x.t * 8) !== Math.floor((x.t - DT) * 8)) markTap(x) }); expect(MARK_DEF.stars(s)).toBeGreaterThan(0) })
 })

@@ -8,8 +8,10 @@ import * as THREE from 'three'
 import type {ArenaFrame, CabScene, HandScene, L3, MarkScene} from '@/lib/life/hood/acts3d/types'
 import {CAB} from '@/lib/life/hood/acts3d/cab'
 import {HAND} from '@/lib/life/hood/acts3d/hand'
+import {WATCH} from '@/lib/life/hood/acts3d/mark'
 import type {SetId} from './set'
 import type {Bench} from './ultras'
+import {wristwatch} from './watch'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type CloseKind = 'hand' | 'cab' | 'mark'
@@ -81,7 +83,12 @@ export function createClose(o: {
   }
 
   /* ─── THE LAST MINUTES ─── */
-  const M = groups.mark, pitch = mk(gBox, o.stone, 'field', M), ball = mk(o.ball.geometry, o.ball.material as THREE.Material, 'ball', M), parents = crowd(M, lite ? 5 : 8, {step: true, up: true}), soles = pools(20, M, 'feet', o.blob, false), rings = pools(6, M, 'ball-ring', o.ring, false), line = pools(3, M, 'the-line', o.ring, false); let roll = 0, was: L3 = {u: 0, y: 0, v: 0}
+  const M = groups.mark, pitch = mk(gBox, o.stone, 'field', M), ball = mk(o.ball.geometry, o.ball.material as THREE.Material, 'ball', M), parents = crowd(M, lite ? 5 : 8, {step: true, up: true}), soles = pools(20, M, 'feet', o.blob, false), rings = pools(6, M, 'ball-ring', o.ring, false), line = pools(3, M, 'the-line', o.ring, false)
+  // the one wristwatch: a strap, a pale face, two hands on it
+  const watch = mk(wristwatch(o.bench, o.chalk), o.paint, 'watch', M)
+  /** the five who lean in over it: where each stands from the one who wears it, and which way he looks */
+  const ROUND = [[-0.04, -0.52, 0.85], [-0.04, 0.52, 2.3], [0.48, -0.42, 0.95], [0.48, 0.42, 2.2], [0.78, 0.02, 1.57]] as const
+  let roll = 0, was: L3 = {u: 0, y: 0, v: 0}
   pitch.receiveShadow = true
   function drawMark(s: MarkScene, f: ArenaFrame) {
     clear(soles, rings, line, ...parents.step, ...parents.up); pitch.visible = !!pitch.userData.in
@@ -91,7 +98,10 @@ export function createClose(o: {
     if (s.phase === 'come') more(rings, {u: s.ball.u, y: 0.036, v: s.ball.v}, s.now ? 0.72 + (f.still ? 0 : 0.06 * Math.sin(f.t * 14)) : 1.5 - 0.75 * s.open, 0, 0, s.now ? o.accent : o.chalk, s.now ? 1 : 0.25 + 0.5 * s.open)
     // and the corner that is closing on him
     if (s.pin > 0.02) { const p = {u: Math.sign(s.him.u) * 3.35, y: 0.034, v: s.him.v}; more(line, p, 2.1, 0, 0, o.chalk, 0.6); more(line, p, 2.1 - 1.3 * s.pin, 0, 0, o.accent, 1) }
-    for (let i = 0; i < (lite ? 9 : 16); i++) { const w = i % 4, up = s.roar > 0.6 && parents.up[w]?.userData.in, im = (up ? parents.up : parents.step)[w]; if (!im?.userData.in) continue; const u = (i % 2 ? 1 : -1) * (4.7 + 0.7 * wob(i * 5)), v = 1 + i * 0.95 + 0.6 * wob(i), n = more(im, {u, y: up && !f.still ? 0.12 * Math.abs(Math.sin(f.t * 7 + i)) : 0, v}, 0.97, (u > 0 ? 1 : -1) * (Math.PI / 2 - 0.25), 0, pick(i * 3 + 1)); if (!up && n >= 0) parents.go[w]?.setX(n, 0.02); more(soles, {u, y: 0.028, v}, 0.85) }
+    for (let i = 0; i < (lite ? 9 : 16); i++) { const w = i % 4, up = s.roar > 0.6 && parents.up[w]?.userData.in, im = (up ? parents.up : parents.step)[w]; if (!im?.userData.in) continue; const u = (i % 2 ? 1 : -1) * (4.7 + 0.7 * wob(i * 5)), v = 1 + i * 0.95 + 0.6 * wob(i); if (u > 0 && Math.abs(v - WATCH.v) < 1.35) continue; const n = more(im, {u, y: up && !f.still ? 0.12 * Math.abs(Math.sin(f.t * 7 + i)) : 0, v}, 0.97, (u > 0 ? 1 : -1) * (Math.PI / 2 - 0.25), 0, pick(i * 3 + 1)); if (!up && n >= 0) parents.go[w]?.setX(n, 0.02); more(soles, {u, y: 0.028, v}, 0.85) }
+    ROUND.forEach(([du, dv, yaw], i) => { const w = (i + 1) % 4, im = parents.step[w]; if (!im?.userData.in) return; const at = {u: WATCH.u + du, y: 0, v: WATCH.v + dv}, n = more(im, at, 0.96, yaw, 0, pick(i * 5 + 2)); if (n >= 0) parents.go[w]?.setX(n, 0.02); more(soles, {...at, y: 0.028}, 0.85) })
+    // it is on his wrist, and only looked at when there is something to count
+    const arm = f.cast.find(c => c.who === 'row:0')?.pose.reachL; watch.visible = !!arm; if (arm) { watch.position.set(-arm.u - 0.014, arm.y - 0.01, arm.v - 0.015); watch.rotation.set(0, -0.85, 0.45, 'YXZ') }
     for (const g of parents.go) if (g) g.needsUpdate = true
     sent(soles, rings, line, ...parents.step, ...parents.up)
   }

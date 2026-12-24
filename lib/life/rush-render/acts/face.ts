@@ -25,7 +25,7 @@ const PANE: Readonly<Record<FaceWhere, {v: number; w: number; y0: number; y1: nu
 
 /** his face, as the act has it now: only what gives him away and what the thumb does to it is held, the rest is his own */
 function wire(s: FaceScene, t: number, still: boolean): void {
-  const row = HELD_FACE.row; row.fill(-1); HELD_FACE.left = 3; HELD_FACE.eyes = {y: s.eye.y, z: s.eye.v}; HELD_FACE.bare = s.v === 'bus'; HELD_FACE.eyeX = HELD_FACE.eyeY = 0
+  const row = HELD_FACE.row; row.fill(-1); HELD_FACE.left = 3; HELD_FACE.eyes = {y: s.eye.y, z: s.eye.v}; HELD_FACE.bare = s.v !== 'bluff'; HELD_FACE.eyeX = HELD_FACE.eyeY = 0
   if (s.phase !== 'play') return
   const set = (n: Unit, v: number) => { row[U[n]] = Math.max(row[U[n]]!, Math.max(0, v)) }, one = (n: 'mouthSmile' | 'cheekSquint' | 'mouthDimple' | 'eyeSquint' | 'mouthPress' | 'browOuterUp' | 'browDown' | 'eyeWide' | 'eyeBlink', side: number, v: number) => set(`${n}${side > 0 ? 'Left' : 'Right'}`, v)
   const {mouth: m, brow: b, lids: l} = s.show, grip = (p: Part) => (s.held === p ? s.grip : 0)
@@ -76,7 +76,7 @@ export function drawFace(o: PictureKit): ActPicture {
   // (its street side, for the end of it: bricks, a sill with a pot, shutters thrown open, a pipe)
   const slats = (u: number, at: {v: number; y0: number; y1: number}, thick: number, w: number, c: string) => [soft(w, at.y1 - at.y0 + 0.1, 0.03, 0.01, u, (at.y0 + at.y1) / 2, at.v + thick + 0.03, c, 'wood'), ...Array.from({length: 12}, (_, i) => box(w - 0.1, 0.03, 0.03, u, at.y0 + 0.04 + i * ((at.y1 - at.y0 - 0.08) / 11), at.v + thick + 0.05, c, 'wood'))]
   still(mk(built(...pierced({...PANE.awake, v: 0.785}, 4.6, -0.09, 4.2, 0.02, TOWN.brick!, 'brick'), box(9.2, 0.4, 0.05, 0, 0.1, 0.81, TOWN.concrete!, 'concrete'), soft(1.86, 0.07, 0.2, 0.015, 0, 0.8, 0.86, TOWN.concrete!, 'concrete'), ...slats(1.17, PANE.awake, 0.17, 0.68, '#5d7f86'), ...slats(-1.17, PANE.awake, 0.17, 0.68, '#5d7f86'), pole(0.04, 4.2, 1.95, 2, 0.87, '#8b8f90'), part(new THREE.CylinderGeometry(0.07, 0.05, 0.13, 14).translate(0.5, 0.9, 0.88), '#a8614b', 'concrete'), ...[0, 1, 2, 3, 4].map(i => part(new THREE.IcosahedronGeometry(0.055, 1).translate(0.5 + 0.05 * Math.cos(i * 1.26), 1.0 + 0.03 * (i % 2), 0.88 + 0.05 * Math.sin(i * 1.26)), '#4f6b45', 'leaf'))), o.stone, 'house', A))
-  const leaf = mk(built(part(new THREE.BoxGeometry(0.86, 2.08, 0.045).translate(0.43, 1.04, 0), '#8b8a80', 'door'), part(new THREE.SphereGeometry(0.03, 10, 8).translate(0.79, 1.02, 0.05), LOOK.brass, 'steel')), o.paint, 'door', A); leaf.position.set(-1.205, 0, -3.33)
+  const leaf = mk(built(part(new THREE.BoxGeometry(0.86, 2.08, 0.045).translate(0.43, 1.04, 0), '#8b8a80', 'door'), part(new THREE.BoxGeometry(0.13, 0.022, 0.022).translate(0.74, 0.94, 0.06), LOOK.steel, 'steel'), part(new THREE.BoxGeometry(0.035, 0.16, 0.012).translate(0.79, 0.94, 0.028), LOOK.steel, 'steel')), o.paint, 'door', A); leaf.position.set(-1.205, 0, -3.33)
   const hall = mk(gPlane, o.basic({color: LOOK.glowSoft, transparent: false, side: THREE.DoubleSide}), 'hall', A); hall.position.set(-0.775, 1.04, -4.5); hall.scale.set(1.5, 2.3, 1)
 
   /* ─── THE KIOSK FOR SALE: its back room, one bulb, a table with a key on it ─── */

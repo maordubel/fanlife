@@ -203,7 +203,7 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
   const retry = () => { st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
   const result = s.done ? d.result(s) : null
   const kind0 = s.kind
-  const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: !!plugOf(kind0)?.none?.(s) || (kind0 === 'frisk' && (s as FriskS).found) || (kind0 === 'wake' && (s as WakeS).phase === 'caught') || (kind0 === 'sneak' && (s as SneakS).lost)} : null
+  const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: !!plugOf(kind0)?.none?.(s) || (kind0 === 'frisk' && (s as FriskS).found) || (kind0 === 'run' && (s as RunS).way === 'leave') || (kind0 === 'wake' && (s as WakeS).phase === 'caught') || (kind0 === 'sneak' && (s as SneakS).lost)} : null
   // the shell's words, with the street's own intro (its kicker, and the act's goal as it is played here)
   const how = s.kind === 'sneak' ? 'sneak.' + (s as SneakS).job : s.kind === 'convoy' ? 'convoy.' + ((s as ConvoyS).market ? 'market' : 'parade') : s.kind === 'march' ? 'march.' + (s as MarchS).way : s.kind
   // the one the end asked leads it; everybody else starts it from his row, under its own name (story/call.ts)
@@ -224,6 +224,8 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
   const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + ((bark!.who === 'hero' && tall ? tall + 0.2 : undefined) ?? plugOf(kind)?.mouth?.(bark!.who) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark?.who === 'kid' ? 0.98 : 2)), v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ roofLine = kind === 'roof' && (s as RoofS).phase === 'line', heard = !feet && !roofLine && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > (cueUp ? 0.2 : 0.12) && mouth.y < 0.8
   // his head is at the top of the glass: the words go under the picture, never across it
   const under = roofLine || (!heard && !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y <= 0.2)
+  // somebody out of the picture is a voice: it has no tail (it would point at him), and it comes from the side they are on
+  const aside = !heard && !under && !feet && mouth?.front ? (mouth.x <= 0.02 ? '36%' : mouth.x >= 0.98 ? '64%' : null) : null
   const busLeft = kind === 'run' ? Math.max(0, (s as RunS).depart - s.t) : 0
   // the word stamped over the picture on a big moment, and how hard the road rushes past
   const last = (s as unknown as {call?: ActCall | null}).call ?? null, called = last && flow.phase === 'play' && !flow.paused && (s.done || s.t - last.at < 1.15) ? last : null
@@ -254,7 +256,7 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
         {kind === 'frisk' && friskDots(s as FriskS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.spot} data-on={d.on} style={{left: g.x * 100 + '%', top: g.y * 100 + '%'}} /> })}
         {kind === 'sneak' && sneakPins(s as SneakS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.hear} data-what={d.what} style={{left: `${Math.min(0.94, Math.max(0.06, g.x)) * 100}%`, top: `${Math.min(0.86, Math.max(0.1, g.y)) * 100}%`}}>{d.what === 'come' ? '' : d.what === 'hey' ? '!' : '?'}</span> })}
         {kind === 'wake' && (s as WakeS).phase === 'count' && <span className={css.count} data-dark={clockOf(s as WakeS) === null}>{clockOf(s as WakeS) ?? '·'}</span>}
-        {bark && <p className={css.say} key={bark.key} data-life="act-say" data-behind={!heard} data-feet={feet || undefined} data-under={under || undefined} style={heard ? {left: `${Math.min(0.67, Math.max(0.33, mouth!.x)) * 100}%`, top: `${mouth!.y * 100}%`} : undefined}>{w(bark.key)}</p>}
+        {bark && <p className={css.say} key={bark.key} data-life="act-say" data-behind={!heard} data-feet={feet || undefined} data-under={under || undefined} style={heard ? {left: `${Math.min(0.67, Math.max(0.33, mouth!.x)) * 100}%`, top: `${mouth!.y * 100}%`} : aside ? {left: aside} : undefined}>{w(bark.key)}</p>}
         {/* where the voice is: it is found with the thumb, and it does not stay */}
         {kind === 'roof' && (s as RoofS).phase === 'line' && (s as RoofS).swap <= 0 && <span className={css.voice} data-on={(s as RoofS).clear > 0.36} style={{left: (s as RoofS).spot.x * 100 + '%', top: (s as RoofS).spot.y * 100 + '%', '--k': String((s as RoofS).clear), '--arm': String(1 - (s as RoofS).tired)} as CSSProperties}><i /></span>}
         {busPin?.front && <span className={css.bus} style={{insetInlineStart: `${Math.min(0.9, Math.max(0.1, busPin.x)) * 100}%`, insetBlockStart: `${Math.min(0.7, Math.max(0.14, busPin.y)) * 100}%`}} data-late={busLeft <= 5}>{`0:${String(Math.ceil(busLeft)).padStart(2, '0')}`}</span>}

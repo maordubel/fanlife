@@ -84,7 +84,7 @@ export function folkAt(s: Room, f: LevelFolk, t: number, out: P2): P2 {
 /* ─── the lens: at his shoulder, at his own height ─── */
 const BACK = 2.02, SIDE = 0.62, LOW_BACK = 2.45
 /** who stands before him at the end, and how near */
-const FACE = {father: 0.8, third: 0.95} as const
+const FACE = {father: 0.8, third: 0.74} as const
 function lensFor(s: LevelS): Lens {
   const mid = go(s.at, s.yaw, FACE[s.v] / 2)
   if (s.phase === 'meet' || (s.phase === 'end' && (s.out === 'eyes' || s.out === 'whistle' || s.out === 'sung'))) { const y = s.v === 'third' ? 1.55 : 1.18; return {...mid, az: s.yaw - Math.PI / 2 - 0.42, r: s.v === 'third' ? 3.05 : 2.1, y, lu: mid.u, ly: y - (s.v === 'third' ? 0.14 : 0.2), lv: mid.v} }
@@ -256,9 +256,9 @@ function hero(s: LevelS): ArenaActor {
   if (s.shoe && s.phase !== 'end' && !pose.reachR && s.phase !== 'pick') { pose.reachR = before(0.24, lerp(1.02, 0.72, smooth(h)), 0.3); pose.grip = 0.6 }
   if (s.phase === 'end') {
     const k = smooth(s.phaseT / 0.7)
-    if (s.out === 'eyes' || s.out === 'sung') { if (s.hug) { pose.reachL = before(-0.13, 0.9, lerp(0.4, 0.66, k)); pose.reachR = before(0.13, 0.74, lerp(0.4, 0.64, k)); pose.lean = 0.12 * k; pose.joy = 1 } else pose.reachR = before(-0.12, 0.78, 0.52) }
+    if (s.out === 'eyes' || s.out === 'sung') { if (s.hug) { pose.reachL = before(-0.15, 0.92, lerp(0.38, 0.5, k)); pose.reachR = before(0.15, 0.76, lerp(0.38, 0.5, k)); pose.grip = 0.55 * k; pose.lean = 0.12 * k; pose.joy = 1 } else pose.reachR = before(-0.12, 0.78, 0.52) }
     else if (s.out === 'brought') pose.reachR = before(-0.1, 0.8, 0.55)
-    else if (s.out === 'whistle') { pose.reachR = before(0.2, 1.4, lerp(0.3, 0.78, k)); pose.mood = 'laugh' }
+    else if (s.out === 'whistle') { pose.reachR = before(0.19, 1.46, lerp(0.3, 0.62, k)); pose.grip = 0.5 * k; pose.mood = 'laugh' }
     else if (s.out === 'stood') pose.reachR = before(-0.22, 1.36, 0.12)
   }
   return {at: l3(at), face: yaw, pose}
@@ -285,7 +285,7 @@ function cast(s: LevelS): Cast[] {
       const back = smooth((s.phaseT - 0.3) / 1.8); put('dad', {u: lerp(-0.8, -1.9, back), v: lerp(0.35, -2.4, back)}, back > 0 ? 2.75 : 0.1, {speed: back > 0.02 && back < 0.98 ? 1.4 : 0, mood: 'warm', lookDown: 0.3, reachR: back > 0 ? null : {u: -0.62, y: 1.12, v: 0.72}, grip: 0.4}, false) }
     // the folded paper over all the heads
     if (s.leg === 2 && (s.phase === 'look' || s.out === 'whistle')) { const done = s.phase === 'meet' || over, w = s.phase === 'walk' ? smooth(s.phaseT / 1.9) : done ? 1 : 0, end = go(done ? at : s.to, m.yaw, FACE.third), p = w > 0 ? {u: lerp(m.at.u, end.u, w), v: lerp(m.at.v, end.v, w)} : m.at, f = m.yaw + Math.PI
-      put('dad', p, f, {speed: w > 0 && w < 1 ? 1.2 : 0, mood: over ? 'laugh' : 'smile', grip: 0.6, reachR: w > 0.4 ? (over ? by(p, f, 0.2, 1.36, lerp(0.3, 0.62, smooth(s.phaseT / 0.7))) : null) : by(p, f, 0.2 + 0.1 * Math.sin(s.t * 5), 2.04, 0.16)}, false) }
+      put('dad', p, f, {speed: w > 0 && w < 1 ? 1.2 : 0, mood: over ? 'laugh' : 'smile', grip: 0.6, reachR: w > 0.4 ? (over ? by(p, f, 0.19, 1.43, lerp(0.3, 0.6, smooth(s.phaseT / 0.7))) : null) : by(p, f, 0.2 + 0.1 * Math.sin(s.t * 5), 2.04, 0.16)}, false) }
     if (alone) { const a = lerp(2.6, 0.2, k), p = by(at, yaw, lerp(-1.3, -0.46, k), 0, -a); put('dad', p, yaw + 0.12, {speed: k < 0.96 ? 0.9 : 0, mood: 'warm', ...(over || k > 0.75 ? {reachR: by(at, yaw, -0.14, 1.46, -0.02)} : {})}, false) }
     if (s.out === 'bench') { const b = benchOf(s), f = Math.atan2(-(s.to.u - b.u), s.to.v - b.v); put('dad', l3(by(b, f, -0.36, 0, 0)), f, {sit: true, mood: over ? 'smile' : 'warm', lookDown: 0.1}, false); put('neighbour', l3(by(b, f, 0.36, 0, 0)), f, {sit: true, mood: 'warm'}, false) }
     if (over && !alone) put('mate', by(at, yaw, 1.05, 0, -0.5), yaw + 0.25, {speed: 0, mood: 'smile'}, false)
@@ -360,7 +360,7 @@ export const LEVEL_PLUG = plug<LevelS>({
   entry, exit, mouth: who => (who === 'kid' ? 1.42 : who === 'hero' ? 1.66 : 2),
   // from up there it is loud and it is nobody; down there it is far away, as if under water
   air: (s, phase) => (phase === 'intro' ? {name: 'crowd-real-murmur', level: 0.3} : phase === 'result' ? {name: 'crowd-real-after', level: 0.28} : s.out === 'sung' ? {name: 'crowd-real-build', level: 0.75} : {name: 'crowd-real-murmur', level: s.phase === 'meet' || s.phase === 'end' ? 0.08 : lerp(0.62, 0.12, smooth(s.h)) + 0.14 * s.worry}),
-  guide: ['Go down to his height', 'Down: kneel. Sideways: look. Still: call.', 'Your thumb is how tall you are. Drag down and you see between the legs; slide sideways to look round; keep still and you call his name. Drag up to stand and see over the heads.'],
+  guide: ['Go down to his height', 'Down: kneel. Sideways: look. Still: call.', 'Your thumb is how tall you are. Down: you see between the legs. Sideways: you look round. Keep still and you call his name. Up: you stand and see over the heads.'],
   def: {
     kind: 'level', start: levelStart, step: levelStep, input: levelInput, tap: levelTap, stars: levelStars, plane: () => null, score: s => s.leg, meter: s => clamp((s.out ? 3 : s.leg) / 3), clock: s => (s.v === 'third' ? 20 * 60 + 35 : 17 * 60 + 12),
     result: s => resultOf(levelStars(s), {'script:eye-level:found': s.out ?? (s.v === 'third' ? 'bench' : 'brought'), 'script:eye-level:hug': s.hug, 'script:eye-level:calls': s.called, ...(s.v === 'father' ? {'script:eye-level:shoe': s.shoe} : {'script:eye-level:whistled': s.out === 'whistle'})}),

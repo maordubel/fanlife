@@ -15,12 +15,12 @@
  *                               cab, five fans, one of them a kid with no money; seat three and put the fare on the dash.
  *   CONCOURSE WALK (M24 · F31)  the same crowd, abroad, with Dad: reach the terrace steps together, never a body apart.
  *   CRATE SHIFT (M12 · F13)     sort the crates to their pallets on the foreman's beat (a hurried swipe breaks glass), then
- *                               ONE-SHOT: split the first wages into three piles, the cab debt, the away shirt, the pocket.
+ *                               he counts the notes into the open palm. (What becomes of them: `kit-detective`, wages.)
  *   TOUCHLINE MIC (M16 · F17)   keep the mic in the producer's cue while the crowd shoves; then spot the number on the sub
  *                               board, call it live, and pull the mic back before the twenty seconds are up. ONE-SHOT.
  *   DAD'S PACE (M22 · F27)      step when his foot lands, not before, not after; then take the phone out and call a ride.
  *   CUFF ROLL (M03 · F03)       the family shirt's sleeves to your knees: three even rolls on each cuff before kick-off.
- *   KEEPSAKE GIVE (M13 · F14)   one of three things to the person in the room: hold it in their hands until it is theirs.
+ *   KEEPSAKE GIVE (M13 · F14)   the scene's one thing to the person in the room: hold it in that hand until it is theirs.
  *   ENCORE BEAT (M21 · F26)     press on the count and let go on the count: the band's last song, note for note.
  *
  * Same bar as every act: the real verb on touch, a TAP way that needs no timing, a meter, a hint per stage, a result the
@@ -314,13 +314,21 @@ function runDef(id: Run['act']) {
 runDef('platform-run')
 runDef('concourse-walk')
 
-/* ─────────── CRATE SHIFT · crates on the foreman's beat, then the envelope split ─────────── */
-export type Pile = 'debt' | 'shirt' | 'pocket'
-export type Crates = ExtraState & {act: 'crate-shift'; lv: number; phase: 'stack' | 'split'; pt: number; kinds: ('glass' | 'cans')[]; at: number; stacked: number; wrong: number; dropped: number; late: number; bills: (Pile | null)[]; held: number | null; billP: Pt | null; press: Press}
-export const CRATES = {beat: 1.25, n: 9, fast: 2.6, splitS: 10, bills: 6, piles: {debt: {x: 0.2, y: 0.8}, shirt: {x: 0.5, y: 0.8}, pocket: {x: 0.8, y: 0.8}} as const, limitS: 40} as const
-const PILES: Pile[] = ['debt', 'shirt', 'pocket']
+/* ─────────── CRATE SHIFT · crates on the foreman's beat, then he counts the notes into his palm (what he does with them is the kitchen table's: kit-detective, `wages`) ─────────── */
+export type Crates = ExtraState & {act: 'crate-shift'; lv: number; phase: 'stack' | 'pay'; pt: number; kinds: ('glass' | 'cans')[]; at: number; stacked: number; wrong: number; dropped: number; late: number; /** the notes in his palm */ paid: number; press: Press}
+export const CRATES = {beat: 1.25, n: 9, fast: 2.6, notes: 6, least: 3, noteS: 0.42, breath: 1.3, limitS: 40} as const
 export const crateBeat = (s: Crates) => CRATES.beat - 0.1 * s.lv
-function cratesSplit(s: Crates): ActCue[] { s.phase = 'split'; s.pt = 0; bark(s, 'wages'); return ['reveal'] }
+/** what he is paid: a note less for every crate of glass on the ground */
+export const crateWage = (s: Pick<Crates, 'dropped'>): number => Math.max(CRATES.least, CRATES.notes - s.dropped)
+function cratesPay(s: Crates): ActCue[] { s.phase = 'pay'; s.pt = 0; bark(s, 'wages'); return ['reveal'] }
+/** one more note into his palm; the last one closes the shift */
+function cratesNote(s: Crates): ActCue[] {
+  if (s.paid >= crateWage(s)) return []
+  s.paid++; s.pt = s.paid * CRATES.noteS
+  if (s.paid < crateWage(s)) return ['page']
+  if (s.dropped) bark(s, 'glass')
+  return ['coins', 'keep']
+}
 function crateSort(s: Crates, side: 'L' | 'R', speed: number): ActCue[] {
   if (s.phase !== 'stack' || s.at >= s.kinds.length) return []
   const k = s.kinds[s.at]!, want = k === 'glass' ? 'L' : 'R'
@@ -328,59 +336,41 @@ function crateSort(s: Crates, side: 'L' | 'R', speed: number): ActCue[] {
   if (k === 'glass' && speed > CRATES.fast) { s.dropped++; bark(s, 'drop'); ev.push('gauge-down') }
   else if (side === want) { s.stacked++; if (s.stacked % 3 === 0) bark(s, 'rhythm'); ev.push('tick') } else { s.wrong++; bark(s, 'wrong'); ev.push('bounce') }
   s.at++
-  if (s.at >= s.kinds.length) ev.push(...cratesSplit(s))
+  if (s.at >= s.kinds.length) ev.push(...cratesPay(s))
   return ev
 }
-function billTo(s: Crates, b: number, pile: Pile): ActCue[] {
-  if (s.bills[b] !== null) return []
-  s.bills[b] = pile
-  if (s.bills.every(x => x !== null)) { s.done = true; return ['coins', 'keep'] }
-  return ['coins']
-}
-const pileOf = (s: Crates): Pile => PILES.reduce((best, p) => (s.bills.filter(x => x === p).length > s.bills.filter(x => x === best).length ? p : best), 'debt' as Pile)
+const cratesClean = (s: Crates): boolean => s.dropped === 0 && s.wrong + s.late <= 1
 registerAct<Crates>({
   id: 'crate-shift', px: PORTRAIT,
-  start: o => { const r = seeded(o.seed); return {extra: true, act: 'crate-shift', t: 0, done: false, lv: o.level ?? 0, phase: 'stack', pt: 0, kinds: Array.from({length: CRATES.n}, () => (r() < 0.5 ? 'glass' : 'cans')), at: 0, stacked: 0, wrong: 0, dropped: 0, late: 0, bills: Array.from({length: CRATES.bills}, () => null), held: null, billP: null, press: null} },
+  start: o => { const r = seeded(o.seed); return {extra: true, act: 'crate-shift', t: 0, done: false, lv: o.level ?? 0, phase: 'stack', pt: 0, kinds: Array.from({length: CRATES.n}, () => (r() < 0.5 ? 'glass' : 'cans')), at: 0, stacked: 0, wrong: 0, dropped: 0, late: 0, paid: 0, press: null} },
   step: (s, dt) => {
     if (s.done) return []
     s.t += dt; s.pt += dt
-    const ev: ActCue[] = []
+    if (s.phase === 'pay') {
+      if (s.pt >= crateWage(s) * CRATES.noteS + CRATES.breath) { s.done = true; return [] }
+      return s.pt >= (s.paid + 1) * CRATES.noteS ? cratesNote(s) : []
+    }
     // the next crate comes off the van on the beat whether this one is down or not
-    if (s.phase === 'stack' && s.pt >= (s.at + 1) * crateBeat(s) + 0.6) { s.late++; s.at++; ev.push('gauge-down'); if (s.at >= s.kinds.length) ev.push(...cratesSplit(s)) }
-    // ONE-SHOT: what is not in a pile when the foreman turns back goes in the pocket
-    if (s.phase === 'split' && s.pt >= CRATES.splitS) { s.bills = s.bills.map(x => x ?? 'pocket'); s.done = true; ev.push('coins') }
-    if (s.t >= CRATES.limitS && !s.done) { s.bills = s.bills.map(x => x ?? 'pocket'); s.done = true }
-    return ev
+    if (s.pt < (s.at + 1) * crateBeat(s) + 0.6) return []
+    s.late++; s.at++
+    return ['gauge-down', ...(s.at >= s.kinds.length ? cratesPay(s) : [])]
   },
   input: (s, i) => {
-    if (s.done) return []
-    if (s.phase === 'stack') {
-      if (i.k === 'down') { s.press = {p: i.p, at: s.t}; return [] }
-      if (i.k !== 'up') return []
-      const sw = swipeOf(s.press, i.p), took = s.press ? Math.max(0.05, s.t - s.press.at) : 1; s.press = null
-      const side = sw && Math.abs(sw.dx) > 0.08 ? (sw.dx < 0 ? 'L' : 'R') : i.p.x < 0.5 ? 'L' : 'R'
-      return crateSort(s, side, sw ? sw.len / took : 0)
-    }
-    if (i.k === 'down') { const b = s.bills.findIndex((x, k) => x === null && Math.abs(i.p.x - (0.25 + k * 0.1)) < 0.05 && Math.abs(i.p.y - 0.4) < 0.1); s.held = b >= 0 ? b : null; s.billP = s.held !== null ? i.p : null; return s.held !== null ? ['page'] : [] }
-    if (i.k === 'move' && s.held !== null) { s.billP = i.p; return [] }
-    if (i.k === 'up' && s.held !== null) { const b = s.held; s.held = null; s.billP = null; const pile = PILES.find(p => dist(CRATES.piles[p], i.p) < 0.14); return pile ? billTo(s, b, pile) : ['bounce'] }
-    return []
+    // his palm is open and the foreman counts: there is nothing left to carry
+    if (s.done || s.phase === 'pay') return []
+    if (i.k === 'down') { s.press = {p: i.p, at: s.t}; return [] }
+    if (i.k !== 'up') return []
+    const sw = swipeOf(s.press, i.p), took = s.press ? Math.max(0.05, s.t - s.press.at) : 1; s.press = null
+    const side = sw && Math.abs(sw.dx) > 0.08 ? (sw.dx < 0 ? 'L' : 'R') : i.p.x < 0.5 ? 'L' : 'R'
+    return crateSort(s, side, sw ? sw.len / took : 0)
   },
-  // the tap way: the crate goes where its label says, gently; a bill goes to the piles in turn, the debt first
-  tap: s => {
-    if (s.done) return []
-    if (s.phase === 'stack') return crateSort(s, s.kinds[s.at] === 'glass' ? 'L' : 'R', 0)
-    const b = s.bills.findIndex(x => x === null)
-    return b >= 0 ? billTo(s, b, PILES[b % 3]!) : []
-  },
-  result: s => {
-    const debt = s.bills.filter(x => x === 'debt').length
-    return {grade: s.dropped === 0 && s.wrong + s.late <= 1 ? 'clean' : 'part', flags: {'script:F13:split': pileOf(s), 'script:F13:debt': debt >= 2 ? 'paid' : 'owed', 'script:F13:shirt': s.bills.filter(x => x === 'shirt').length >= 3 ? 'deposit' : 'short', 'script:F13:pocket': s.bills.filter(x => x === 'pocket').length, 'script:F13:dropped': s.dropped}, keep: null}
-  },
+  // the tap way: the crate goes where its label says, gently; then the next note is counted
+  tap: s => (s.done ? [] : s.phase === 'pay' ? cratesNote(s) : crateSort(s, s.kinds[s.at] === 'glass' ? 'L' : 'R', 0)),
+  result: s => ({grade: cratesClean(s) ? 'clean' : 'part', flags: {'script:F13:van': s.dropped ? 'glass' : cratesClean(s) ? 'whole' : 'behind', 'script:F13:dropped': s.dropped}, keep: null}),
   limit: () => CRATES.limitS,
-  tier: s => (s.dropped === 0 && s.wrong + s.late <= 1 ? 'clean' : s.stacked >= 5 ? 'scrappy' : 'missed'),
+  tier: s => (cratesClean(s) ? 'clean' : s.stacked >= 5 ? 'scrappy' : 'missed'),
   words: s => words('crate-shift', s.phase),
-  meter: s => (s.phase === 'stack' ? s.at / s.kinds.length : s.bills.filter(x => x !== null).length / s.bills.length),
+  meter: s => s.at / s.kinds.length,
 })
 
 /* ─────────── TOUCHLINE MIC · steady in the cue, the number on the board, the mic back in twenty ─────────── */
@@ -532,40 +522,46 @@ registerAct<Cuffs>({
   meter: s => (s.rolls[0] + s.rolls[1]) / (CUFFS.per * 2),
 })
 
-/* ─────────── KEEPSAKE GIVE · one thing into their hands, until it is theirs ─────────── */
+/* ─────────── KEEPSAKE GIVE · one thing into the hand of whoever is there, until it is theirs ─────────── */
 export type KeepKind = 'shirt' | 'scarf' | 'badge'
-export type Give = ExtraState & {act: 'keepsake-give'; lv: number; items: {k: KeepKind; home: Pt; p: Pt}[]; held: number | null; hold: number; gave: KeepKind | null}
-export const GIVE = {hands: {x: 0.5, y: 0.8}, r: 0.13, holdS: 0.9, limitS: 30} as const
+/** whose hand takes it: a child's two, or an old man's one */
+export type Taker = 'child' | 'old'
+export type Give = ExtraState & {act: 'keepsake-give'; lv: number; k: KeepKind; to: Taker; p: Pt; held: number | null; hold: number; gave: boolean; pt: number}
+export const GIVE = {home: {x: 0.5, y: 0.3}, hands: {x: 0.5, y: 0.8}, r: 0.13, holdS: 0.9, breath: 1.4, limitS: 30} as const
+const KEEPS: readonly KeepKind[] = ['shirt', 'scarf', 'badge'], TAKERS: readonly Taker[] = ['child', 'old']
+const giveIt = (s: Give): ActCue[] => { s.gave = true; s.pt = 0; s.held = null; s.p = {...GIVE.hands}; bark(s, `to.${s.to}`); return ['keep'] }
 registerAct<Give>({
   id: 'keepsake-give', px: PORTRAIT,
-  start: o => ({extra: true, act: 'keepsake-give', t: 0, done: false, lv: o.level ?? 0, items: (['shirt', 'scarf', 'badge'] as KeepKind[]).map((k, i) => { const home = {x: 0.22 + i * 0.28, y: 0.3}; return {k, home, p: {...home}} }), held: null, hold: 0, gave: null}),
+  // what is given and who takes it are the scene's: its name in `v` (`scarf-old`), else the life's seed; there is nothing to choose
+  start: o => ({extra: true, act: 'keepsake-give', t: 0, done: false, lv: o.level ?? 0, k: KEEPS.find(k => o.v?.startsWith(`${k}-`)) ?? KEEPS[o.seed % 3]!, to: TAKERS.find(k => o.v?.endsWith(`-${k}`)) ?? TAKERS[Math.floor(o.seed / 3) % 2]!, p: {...GIVE.home}, held: null, hold: 0, gave: false, pt: 0}),
   step: (s, dt) => {
     if (s.done) return []
-    s.t += dt
-    // ONE-SHOT: held in their hands long enough, it is theirs; there is no taking it back
-    if (s.held !== null && dist(s.items[s.held]!.p, GIVE.hands) < GIVE.r) { s.hold += dt; if (s.hold >= GIVE.holdS) { s.gave = s.items[s.held]!.k; s.done = true; return ['keep'] } } else s.hold = 0
-    if (s.t >= GIVE.limitS && !s.done) s.done = true
+    s.t += dt; s.pt += dt
+    // the hand closes and goes back with it, and that is seen before the card turns
+    if (s.gave) { if (s.pt >= GIVE.breath) s.done = true; return [] }
+    // ONE-SHOT: held in that hand long enough, it is theirs; there is no taking it back
+    if (s.held !== null && dist(s.p, GIVE.hands) < GIVE.r) { s.hold += dt; if (s.hold >= GIVE.holdS) return giveIt(s) } else s.hold = 0
+    if (s.t >= GIVE.limitS) s.done = true
     return []
   },
   input: (s, i) => {
-    if (s.done) return []
-    if (i.k === 'down') { const k = s.items.findIndex(q => dist(q.p, i.p) < 0.1); s.held = k >= 0 ? k : null; if (s.held !== null) bark(s, s.items[s.held]!.k); return s.held !== null ? ['page'] : [] }
-    if (i.k === 'move' && s.held !== null) { s.items[s.held]!.p = {...i.p}; return [] }
-    if (i.k === 'up' && s.held !== null) { const q = s.items[s.held]!; q.p = {...q.home}; s.held = null; s.hold = 0; return ['bounce'] }
+    if (s.done || s.gave) return []
+    if (i.k === 'down') { s.held = dist(s.p, i.p) < 0.14 ? 0 : null; if (s.held !== null) bark(s, s.k); return s.held !== null ? ['page'] : [] }
+    if (i.k === 'move' && s.held !== null) { s.p = {...i.p}; return [] }
+    if (i.k === 'up' && s.held !== null) { s.p = {...GIVE.home}; s.held = null; s.hold = 0; return ['bounce'] }
     return []
   },
-  // the tap way: the first thing on the shelf goes to their hands, and each tap holds it there a little longer
+  // the tap way: it goes to that hand, and each tap holds it there a little longer
   tap: s => {
-    if (s.done) return []
-    if (s.held === null) { s.held = 0; s.items[0]!.p = {...GIVE.hands}; return ['page'] }
-    s.hold += 0.35; if (s.hold >= GIVE.holdS) { s.gave = s.items[s.held]!.k; s.done = true; return ['keep'] }
-    return ['tick']
+    if (s.done || s.gave) return []
+    if (s.held === null) { s.held = 0; s.p = {...GIVE.hands}; return ['page'] }
+    s.hold += 0.35; return s.hold >= GIVE.holdS ? giveIt(s) : ['tick']
   },
-  result: s => ({grade: s.gave ? 'clean' : 'part', flags: {'script:F14:gave': s.gave ?? 'nothing'}, keep: null}),
+  result: s => ({grade: s.gave ? 'clean' : 'part', flags: {'script:F14:gave': s.gave ? s.k : 'nothing', 'script:F14:to': s.to}, keep: null}),
   limit: () => GIVE.limitS,
   tier: s => (s.gave ? 'clean' : 'scrappy'),
   words: s => words('keepsake-give', s.held !== null ? 'hold' : 'pick'),
-  meter: s => s.hold / GIVE.holdS,
+  meter: s => (s.gave ? 1 : s.hold / GIVE.holdS),
 })
 
 /* ─────────── ENCORE BEAT · press on the count, let go on the count ─────────── */

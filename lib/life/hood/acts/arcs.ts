@@ -5,16 +5,15 @@
  *   DRUM TEMPO (A2)               the terrace engine (`terrace.ts`) beside the drummer: tap the drum, face the far row
  *                                 that drifts (swipe), until the whole stand holds.
  *   GUARANTEE (C1, ONE-SHOT)      trace your name along the line of the guarantee, or put the pen down.
- *   CREST AND KIT (C2)            drop one of three sketches on the shirt, hush the leaked call on the radio, pick
- *                                 sixteen training shirts off the rack.
+ *   CREST AND KIT (C2)            drop one of three sketches on the shirt, hush the leaked call on the radio, take seven
+ *                                 shirts off the rail; the badge of the last one is sewn on upside down.
  *   LOST CHILD (D1, ONE-SHOT)     two sightings that disagree; the one detail they share is where the child is.
- *   LEAFLET LEDGER (E1)           hand out the leaflets to the ones who stop, write each objection where it belongs
- *                                 (answered or still open), confirm tomorrow's shift.
+ *   LEAFLET LEDGER (E1)           hand out the leaflets to the ones who slow down, until the hand is empty.
  *   COMBO TWO (F1, ONE-SHOT)      the three-move combination with your partner: pass, one-two, shot, each in its window.
  *   EXHIBITION (F2, ONE-SHOT)     every item into a case; a gifted one carries its giver's name; once in, it stays.
  * Same bar as every act: a real verb, a tap way, a meter, words per stage, banter, a result the story keeps. Pure.
  */
-import type {ActResult, Pt} from './acts'
+import type {ActCue, ActResult, Pt} from './acts'
 import {bark, registerAct, type ExtraState} from './registry'
 import {beatPhase, joinChant, keepBeat, newTerrace, stepTerrace, switchSection, unity, type Terrace} from '../terrace'
 
@@ -129,18 +128,29 @@ registerAct<Guarantee>({
 
 /* ─────────── CREST AND KIT ─────────── */
 export type CrestId = 'wheel' | 'star' | 'hands'
-export type Crest = ExtraState & {act: 'crest-kit'; phase: 'crest' | 'radio' | 'rack'; pt: number; crest: CrestId | null; held: CrestId | null; at: Pt | null; hushed: boolean | null; picked: boolean[]}
-export const CREST = {sketches: ['wheel', 'star', 'hands'] as const, shirt: {x: 0.5, y: 0.35}, radioS: 4, rack: 24, need: 16, limitS: 60} as const
+export type Crest = ExtraState & {act: 'crest-kit'; phase: 'crest' | 'radio' | 'rack'; pt: number; crest: CrestId | null; held: CrestId | null; at: Pt | null; hushed: boolean | null; picked: boolean[]; /** the last badge: null still upside down, true he turned it, false it went in the box as it is */ turned: boolean | null}
+export const CREST = {sketches: ['wheel', 'star', 'hands'] as const, shirt: {x: 0.5, y: 0.35}, radioS: 4, need: 7, turnS: 3, breath: 1.3, limitS: 60} as const
 export const sketchHome = (k: number): Pt => ({x: 0.2 + k * 0.3, y: 0.8})
-export const rackAt = (k: number): Pt => ({x: 0.14 + (k % 6) * 0.145, y: 0.25 + Math.floor(k / 6) * 0.16})
+/** seven shirts on two rails: four, and three under them */
+export const rackAt = (k: number): Pt => (k < 4 ? {x: 0.155 + k * 0.23, y: 0.3} : {x: 0.27 + (k - 4) * 0.23, y: 0.6})
+/** the seventh is off the rail, and its badge is on its head */
+export const lastShirt = (s: Pick<Crest, 'picked'>): boolean => s.picked.every(Boolean)
+function takeShirt(s: Crest, k: number): ActCue[] { s.picked[k] = true; if (!lastShirt(s)) return ['page']; s.pt = 0; bark(s, 'upside'); return ['reveal'] }
+function turnBadge(s: Crest): ActCue[] { if (s.turned !== null) return []; s.turned = true; s.pt = 0; bark(s, 'turned'); return ['sticker'] }
 registerAct<Crest>({
   id: 'crest-kit', px: PORTRAIT,
-  start: () => ({extra: true, act: 'crest-kit', t: 0, done: false, phase: 'crest', pt: 0, crest: null, held: null, at: null, hushed: null, picked: Array.from({length: CREST.rack}, () => false)}),
+  start: () => ({extra: true, act: 'crest-kit', t: 0, done: false, phase: 'crest', pt: 0, crest: null, held: null, at: null, hushed: null, picked: Array.from({length: CREST.need}, () => false), turned: null}),
   step: (s, dt) => {
     if (s.done) return []
     s.t += dt; s.pt += dt
     // the registration leaks on the local radio: hush it in time, or it runs
     if (s.phase === 'radio' && s.pt >= CREST.radioS) { s.hushed = false; s.phase = 'rack'; s.pt = 0; bark(s, 'leaked'); return ['static'] }
+    // the last badge: a breath to turn it; left alone it goes in the box on its head, and somebody will want that one
+    if (lastShirt(s)) {
+      if (s.turned === null && s.pt >= CREST.turnS) { s.turned = false; s.pt = 0; bark(s, 'as-is'); return ['page'] }
+      if (s.turned !== null && s.pt >= CREST.breath) { s.done = true; return ['keep'] }
+      return []
+    }
     if (s.t >= CREST.limitS) s.done = true
     return []
   },
@@ -154,23 +164,19 @@ registerAct<Crest>({
     }
     if (s.phase === 'radio') { if (i.k === 'up') { s.hushed = true; s.phase = 'rack'; s.pt = 0; bark(s, 'hushed'); return ['tick'] } return [] }
     if (i.k !== 'up') return []
-    const k = Array.from({length: CREST.rack}, (_, n) => n).find(n => dist(rackAt(n), i.p) < 0.06)
-    if (k === undefined) return []
-    s.picked[k] = !s.picked[k]
-    if (s.picked.filter(Boolean).length === CREST.need) { s.done = true; bark(s, 'sixteen'); return ['keep'] }
-    return ['page']
+    if (lastShirt(s)) return turnBadge(s)
+    const far = s.picked.map((on, n) => (on ? 9 : dist(rackAt(n), i.p))), k = far.indexOf(Math.min(...far))
+    return far[k]! < 0.14 ? takeShirt(s, k) : []
   },
   tap: s => {
     if (s.done) return []
     if (s.phase === 'crest') { s.crest = 'wheel'; s.phase = 'radio'; s.pt = 0; return ['sticker'] }
     if (s.phase === 'radio') { s.hushed = true; s.phase = 'rack'; s.pt = 0; return ['tick'] }
-    const k = s.picked.findIndex(p => !p); s.picked[k] = true
-    if (s.picked.filter(Boolean).length >= CREST.need) { s.done = true; return ['keep'] }
-    return ['page']
+    return lastShirt(s) ? turnBadge(s) : takeShirt(s, s.picked.findIndex(p => !p))
   },
-  result: (s): ActResult => ({grade: s.picked.filter(Boolean).length === CREST.need && s.hushed ? 'clean' : 'part', flags: {'script:F22:crest': s.crest ?? 'none', 'script:F22:leak': s.hushed ? 'hushed' : 'ran', 'script:F22:kit': s.picked.filter(Boolean).length}, keep: null}),
+  result: (s): ActResult => ({grade: lastShirt(s) && s.hushed ? 'clean' : 'part', flags: {'script:F22:crest': s.crest ?? 'none', 'script:F22:leak': s.hushed ? 'hushed' : 'ran', 'script:F22:kit': s.picked.filter(Boolean).length, 'script:F22:badge': s.turned ? 'turned' : lastShirt(s) ? 'upside-down' : 'none'}, keep: null}),
   limit: () => CREST.limitS,
-  tier: s => (!s.crest ? 'missed' : s.picked.filter(Boolean).length === CREST.need && s.hushed ? 'clean' : 'scrappy'),
+  tier: s => (!s.crest ? 'missed' : lastShirt(s) && s.hushed ? 'clean' : 'scrappy'),
   words: s => words('crest-kit', s.phase),
   meter: s => (s.phase === 'rack' ? s.picked.filter(Boolean).length / CREST.need : s.phase === 'radio' ? 1 - s.pt / CREST.radioS : 0),
 })
@@ -207,52 +213,35 @@ registerAct<Lost>({
 })
 
 /* ─────────── LEAFLET LEDGER ─────────── */
-export type Objection = {answered: boolean; to: 'answered' | 'open' | null}
-export type Ledger = ExtraState & {act: 'leaflet-ledger'; phase: 'hand' | 'log' | 'confirm'; pt: number; passers: number[]; given: number; obs: Objection[]; ob: number; confirmed: boolean; press: Press}
-export const LEDGER = {leaflets: 6, handS: 16, limitS: 60} as const
+export type Ledger = ExtraState & {act: 'leaflet-ledger'; phase: 'hand' | 'empty'; pt: number; passers: number[]; given: number}
+export const LEDGER = {leaflets: 6, handS: 18, breath: 2.2} as const
+/** one more leaflet goes; after the last his hand is still out, and there is nothing in it */
+function hand(s: Ledger): ActCue[] {
+  s.given++
+  if (s.given < LEDGER.leaflets) { if (s.given === 3) bark(s, 'taking'); return ['page'] }
+  s.phase = 'empty'; s.pt = 0; bark(s, 'empty'); return ['page', 'keep']
+}
 registerAct<Ledger>({
   id: 'leaflet-ledger', px: PORTRAIT,
-  start: o => { const r = seeded(o.seed); return {extra: true, act: 'leaflet-ledger', t: 0, done: false, phase: 'hand', pt: 0, passers: Array.from({length: 10}, (_, k) => -0.2 - k * 0.22 - r() * 0.1), given: 0, obs: Array.from({length: 4}, () => ({answered: r() < 0.5, to: null})), ob: 0, confirmed: false, press: null} },
+  start: o => { const r = seeded(o.seed); return {extra: true, act: 'leaflet-ledger', t: 0, done: false, phase: 'hand', pt: 0, passers: Array.from({length: 10}, (_, k) => -0.2 - k * 0.22 - r() * 0.1), given: 0} },
   step: (s, dt) => {
     if (s.done) return []
-    s.t += dt; s.pt += dt
-    if (s.phase === 'hand') { s.passers = s.passers.map(x => x + dt * 0.14); if (s.given >= LEDGER.leaflets || s.pt >= LEDGER.handS) { s.phase = 'log'; s.pt = 0; bark(s, 'objections'); return ['page'] } }
-    if (s.t >= LEDGER.limitS) s.done = true
+    s.t += dt; s.pt += dt; s.passers = s.passers.map(x => x + dt * 0.14)
+    if (s.pt >= (s.phase === 'empty' ? LEDGER.breath : LEDGER.handS)) s.done = true
     return []
   },
   input: (s, i) => {
-    if (s.done) return []
-    if (s.phase === 'hand') {
-      if (i.k !== 'up') return []
-      const k = s.passers.findIndex(x => Math.abs(x - i.p.x) < 0.08 && x > 0 && x < 1 && Math.abs(i.p.y - 0.5) < 0.15)
-      if (k < 0) return []
-      s.passers[k] = 2; s.given++; if (s.given === 3) bark(s, 'taking')
-      return ['page']
-    }
-    if (s.phase === 'log') {
-      if (i.k === 'down') { s.press = {p: i.p, at: s.t}; return [] }
-      if (i.k !== 'up' || !s.press) return []
-      const dx = i.p.x - s.press.p.x; s.press = null
-      if (Math.abs(dx) < 0.12) return []
-      const o = s.obs[s.ob]!; o.to = dx < 0 ? 'answered' : 'open'
-      if (o.to === 'answered' && !o.answered) bark(s, 'not-yet')
-      s.ob++; if (s.ob >= s.obs.length) { s.phase = 'confirm'; s.pt = 0 }
-      return ['page']
-    }
-    if (i.k === 'up') { s.confirmed = true; s.done = true; bark(s, 'tomorrow'); return ['keep'] }
-    return []
+    if (s.done || s.phase !== 'hand' || i.k !== 'up') return []
+    const k = s.passers.findIndex(x => Math.abs(x - i.p.x) < 0.08 && x > 0 && x < 1 && Math.abs(i.p.y - 0.5) < 0.15)
+    if (k < 0) return []
+    s.passers[k] = 2; return hand(s)
   },
-  tap: s => {
-    if (s.done) return []
-    if (s.phase === 'hand') { s.given++; if (s.given >= LEDGER.leaflets) { s.phase = 'log'; s.pt = 0 } return ['page'] }
-    if (s.phase === 'log') { const o = s.obs[s.ob]!; o.to = o.answered ? 'answered' : 'open'; s.ob++; if (s.ob >= s.obs.length) { s.phase = 'confirm'; s.pt = 0 } return ['page'] }
-    s.confirmed = true; s.done = true; return ['keep']
-  },
-  result: (s): ActResult => { const honest = s.obs.every(o => o.to === null || (o.to === 'answered') === o.answered); return {grade: honest && s.confirmed && s.given >= LEDGER.leaflets ? 'clean' : 'part', flags: {'script:ARC:ledger': honest ? 'kept' : 'smoothed', 'script:ARC:leaflets': s.given, 'script:ARC:shift': s.confirmed}, keep: null} },
-  limit: () => LEDGER.limitS,
-  tier: s => { const honest = s.obs.every(o => o.to === null || (o.to === 'answered') === o.answered); return honest && s.confirmed ? 'clean' : s.confirmed ? 'scrappy' : 'missed' },
+  tap: s => (s.done || s.phase !== 'hand' ? [] : hand(s)),
+  result: (s): ActResult => ({grade: s.given >= LEDGER.leaflets ? 'clean' : 'part', flags: {'script:ARC:pile': s.given >= LEDGER.leaflets ? 'empty' : 'left', 'script:ARC:leaflets': s.given}, keep: null}),
+  limit: () => LEDGER.handS + LEDGER.breath,
+  tier: s => (s.given >= LEDGER.leaflets ? 'clean' : s.given >= 3 ? 'scrappy' : 'missed'),
   words: s => words('leaflet-ledger', s.phase),
-  meter: s => (s.phase === 'hand' ? s.given / LEDGER.leaflets : s.phase === 'log' ? s.ob / s.obs.length : 1),
+  meter: s => s.given / LEDGER.leaflets,
 })
 
 /* ─────────── COMBO TWO ─────────── */

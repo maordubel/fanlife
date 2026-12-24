@@ -509,5 +509,5 @@ export const PANES_PLUG = plug<PanesS>({
   // the ground is heard as much as its room is wide; the other nights have only what is in them
   air: (s, phase) => { const n = night(s), i = n.rooms.findIndex(r => r.set === 'stand' || r.set === 'mics' || r.set === 'cloth'), w = s.w[i] ?? 0; return n.air <= 0 || i < 0 ? null : {name: phase === 'result' ? 'crowd-real-after' : s.roar > 0.3 ? 'crowd-real-build' : 'crowd-real-murmur', level: n.air * (0.3 + 0.7 * clamp((w - 0.15) / 0.4))} },
   mouth: who => (who === 'kid' ? 1.45 : who.startsWith('boy:') ? 1.95 : 2.02),
-  guide: ['Go in', 'Drag a wall. The wide room gets you.', 'The rooms share one evening. Drag the wall between two, or tap a room, and you go where it is widest. The others wait, and it shows on them. Hold a room and your friend goes there for a while.'],
+  guide: ['Go in', 'Drag a wall. The wide room gets you.', 'The rooms share one evening. Drag the wall between two, or tap a room: you go where it is widest. The others wait, and it shows. Hold a room and your friend goes there.'],
 })

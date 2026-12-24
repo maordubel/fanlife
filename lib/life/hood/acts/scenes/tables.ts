@@ -3,16 +3,17 @@
  * hatch, a plan of cards, a scarf's knot, crates off a van, a name on a line, a first kit, a glass case. The things are
  * real (`sprites.ts`, THE WORKER's props) or painted (`ground.ts`); the rules, hit areas and flags stay in the act's own file.
  */
-import {CREST, EXHIBIT, rackAt, SIGN, signY, sketchHome, slotAt, type Crest, type CrestId, type Exhibit, type Guarantee} from '../arcs'
-import {crateBeat, CRATES, cuffAt, CUFFS, GIVE, REBUILD, type Crates, type Cuffs, type Give, type PieceKind, type Rebuild} from '../bible'
+import {CREST, EXHIBIT, lastShirt, rackAt, SIGN, signY, sketchHome, slotAt, type Crest, type CrestId, type Exhibit, type Guarantee} from '../arcs'
+import {crateBeat, CRATES, crateWage, cuffAt, CUFFS, GIVE, REBUILD, type Crates, type Cuffs, type Give, type PieceKind, type Rebuild} from '../bible'
 import {boardWord as bw} from '../board-words'
 import {SCARF, type Scarf} from '../cards'
 import {squashed} from '../juice'
 import {COUNTER, MOSAIC, nextGust, type Counter, type Mosaic} from '../paths'
 import {chalkArrow, closing, clubOf, COATS, concrete, foot, lettering, photo, place, plank, scribble, shirt} from './ground'
 import type {Scene} from './index'
+import {ease, reach} from './kit'
 import {LOOK} from './look'
-import {alpha, beacon, disc, hash, lin, mix, noShadow, paper, rad, rr, shade, tabletop, TAU, texture, verdictMark, vignette, wood, type G} from './paint'
+import {alpha, beacon, disc, hash, lin, mix, noShadow, paper, rad, rr, shade, tabletop, TAU, texture, vignette, wood, type G} from './paint'
 import {prop, sprite, type SpriteId} from './sprites'
 
 const FULL = 720 / 900, TALL = 720 / 972
@@ -112,7 +113,7 @@ export const scarfScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   if (kid) { const left = Math.max(0, 1 - s.kidT / SCARF.kidS); g.lineWidth = 14; g.lineCap = 'round'; g.strokeStyle = alpha(LOOK.shadow, 0.5); g.beginPath(); g.moveTo(W * 0.25, H * 0.955); g.lineTo(W * 0.75, H * 0.955); g.stroke(); g.strokeStyle = left < 0.33 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.25, H * 0.955); g.lineTo(W * (0.25 + 0.5 * left), H * 0.955); g.stroke() }
 }}
 
-/** CRATE SHIFT: off the van on the beat: glass to the left, gently; cans to the right. Then the first wages on the crate */
+/** CRATE SHIFT: off the van on the beat: glass to the left, gently; cans to the right. Then the foreman counts the notes into his palm */
 export const cratesScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Crates, club = clubOf(ink); place(g, W, H, fx, 0.62)
   if (s.phase === 'stack') {
@@ -127,15 +128,15 @@ export const cratesScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
     const go = fx.reduced ? 0 : Math.sin(now * 5) * 8; chalkArrow(g, W * (k === 'glass' ? 0.12 : 0.88) + (k === 'glass' ? -go : go), H * 0.72, W * 0.06, k === 'glass' ? Math.PI : 0, LOOK.paper)
     g.lineWidth = 12; g.lineCap = 'round'; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.35, H * 0.63); g.lineTo(W * 0.65, H * 0.63); g.stroke(); g.strokeStyle = beat > 0.75 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.35, H * 0.63); g.lineTo(W * (0.35 + 0.3 * (1 - beat)), H * 0.63); g.stroke(); return
   }
-  wood(g, -20, H * 0.28, W + 40, H * 0.75, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight}); g.fillStyle = rad(g, W * 0.5, H * 0.5, 0, W * 0.8, [[0, alpha(LOOK.glowSoft, 0.26)], [1, alpha(LOOK.shadow, 0.45)]]); g.fillRect(-20, H * 0.28, W + 40, H * 0.75)
-  const at = CRATES.piles
-  // what he owes (a note), the shirt in the window, his own pocket
-  paper(g, W * at.debt.x, H * at.debt.y, W * 0.23, H * 0.17, {rot: -0.05}); scribble(g, W * (at.debt.x - 0.08), H * 0.755, W * 0.16, 3, H * 0.034, LOOK.stampRed, 4)
-  shirt(g, W * at.shirt.x, H * at.shirt.y, W * 0.27, club)
-  shade(g, 14, 6, 0.5); rr(g, W * (at.pocket.x - 0.115), H * 0.715, W * 0.23, H * 0.175, 22); g.fillStyle = lin(g, 0, H * 0.7, 0, H * 0.9, [[0, LOOK.coat1], [1, LOOK.coat3]]); g.fill(); noShadow(g); g.strokeStyle = LOOK.copperHi; g.lineWidth = 3; g.setLineDash([9, 7]); rr(g, W * (at.pocket.x - 0.102), H * 0.727, W * 0.204, H * 0.15, 16); g.stroke(); g.setLineDash([])
-  const bill = (x: number, y: number, rot: number, up: boolean) => { g.save(); g.translate(x, y); g.rotate(rot); shade(g, up ? 20 : 8, up ? 14 : 4, 0.5); rr(g, -W * 0.044, -H * 0.07, W * 0.088, H * 0.14, 5); g.fillStyle = lin(g, 0, -H * 0.07, 0, H * 0.07, [[0, LOOK.dustHi], [1, LOOK.dust]]); g.fill(); noShadow(g); g.strokeStyle = alpha(LOOK.dustDark, 0.8); g.lineWidth = 2; rr(g, -W * 0.037, -H * 0.063, W * 0.074, H * 0.126, 4); g.stroke(); disc(g, 0, 0, W * 0.021, alpha(LOOK.dustDark, 0.55)); g.restore() }
-  for (const p of ['debt', 'shirt', 'pocket'] as const) s.bills.filter(x => x === p).forEach((_, n) => bill(W * (at[p].x - 0.03 + n * 0.02), H * (at[p].y - 0.05 + n * 0.008), (hash(n + at[p].x * 9) - 0.5) * 0.7, false))
-  s.bills.forEach((x, n) => { if (x !== null) return; const held = n === s.held && s.billP, p = held ? s.billP! : {x: 0.25 + n * 0.1, y: 0.4}; bill(W * p.x, H * p.y, held ? 0 : (n - 2.5) * 0.07, !!held) })
+  // the van is empty: his open hand, the foreman's with the notes, and one note at a time between them (what the glass cost stays up there)
+  g.fillStyle = rad(g, W * 0.5, H * 0.5, 0, W * 0.9, [[0, alpha(LOOK.glowSoft, 0.24)], [1, alpha(LOOK.night, 0.55)]]); g.fillRect(-20, -20, W + 40, H + 40)
+  const from = {x: 0.66, y: 0.25}, palm = {x: 0.42, y: 0.68}, wage = crateWage(s), out = fx.reduced ? 0 : ease((s.pt - wage * CRATES.noteS) / 0.8), k = fx.reduced ? 0 : ease(s.pt / CRATES.noteS - s.paid)
+  const note = (x: number, y: number, rot: number, up: boolean) => { g.save(); g.translate(W * x, H * y); g.rotate(rot); shade(g, up ? 20 : 8, up ? 14 : 4, 0.5); rr(g, -W * 0.13, -H * 0.05, W * 0.26, H * 0.1, 6); g.fillStyle = lin(g, -W * 0.13, 0, W * 0.13, 0, [[0, LOOK.dustHi], [1, LOOK.dust]]); g.fill(); noShadow(g); g.strokeStyle = alpha(LOOK.dustDark, 0.8); g.lineWidth = 2; rr(g, -W * 0.118, -H * 0.041, W * 0.236, H * 0.082, 4); g.stroke(); disc(g, 0, 0, W * 0.03, alpha(LOOK.dustDark, 0.5)); g.restore() }
+  reach(g, 'palm', W * palm.x, H * palm.y, H * 0.56, 0.16, {sleeve: club})
+  for (let n = 0; n < s.paid; n++) note(palm.x + (hash(n * 3) - 0.5) * 0.06, palm.y - 0.02 - n * 0.006, -0.35 + (hash(n * 7) - 0.5) * 0.3, false)
+  reach(g, 'palm', W * from.x, H * (from.y - 0.4 * out), H * 0.5, Math.PI + 0.42, {sleeve: LOOK.coat4, flip: true})
+  for (let n = 0; n < CRATES.notes - s.paid - (s.paid < wage ? 1 : 0); n++) note(from.x + n * 0.006, from.y - 0.4 * out - n * 0.007, 0.5 + n * 0.03, false)
+  if (s.paid < wage) note(from.x + (palm.x - from.x) * k, from.y + (palm.y - 0.05 - from.y) * k - Math.sin(k * Math.PI) * 0.05, 0.5 - 0.85 * k, true)
 }}
 
 /** CUFFS: a shirt too big for him, held out by the arms; every swipe up rolls a turn */
@@ -161,7 +162,7 @@ export const cuffsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   wood(g, 0, H * 0.985, W, H * 0.015, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
 }}
 
-/** KEEPSAKE GIVE: three things on a shelf and somebody small with open hands */
+/** KEEPSAKE GIVE: one thing on a shelf, and whoever is there with an open hand */
 export function keepThing(g: G, k: string, x: number, y: number, h: number, club: string, gifted = false): void {
   if (k === 'shirt') shirt(g, x, y, h * 1.05, club)
   else if (k === 'scarf') { const w = h * 1.05, p = () => { g.beginPath(); g.moveTo(x - w * 0.5, y - h * 0.16); g.quadraticCurveTo(x, y + h * 0.14, x + w * 0.5, y - h * 0.16) }; knit(g, p, h * 0.27, club); knit(g, () => { g.beginPath(); g.moveTo(x - w * 0.44, y - h * 0.12); g.lineTo(x - w * 0.36, y + h * 0.42) }, h * 0.24, club); knit(g, () => { g.beginPath(); g.moveTo(x + w * 0.44, y - h * 0.12); g.lineTo(x + w * 0.36, y + h * 0.42) }, h * 0.24, club) }
@@ -173,14 +174,15 @@ export function keepThing(g: G, k: string, x: number, y: number, h: number, club
 export const giveScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Give, club = clubOf(ink), hx = W * GIVE.hands.x, hy = H * GIVE.hands.y; place(g, W, H, fx, 0.45)
   wood(g, W * 0.05, H * 0.385, W * 0.9, H * 0.035, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight}); g.fillStyle = lin(g, 0, H * 0.42, 0, H * 0.47, [[0, alpha(LOOK.shadow, 0.55)], [1, alpha(LOOK.shadow, 0)]]); g.fillRect(W * 0.05, H * 0.42, W * 0.9, H * 0.05)
-  sprite(g, 'f-lad', hx, H * 1.17, {h: H * 0.73, tint: s.gave ? club : LOOK.coat3})
+  const child = s.to === 'child', back = s.gave && !fx.reduced ? ease(s.pt / 0.9) : 0, dy = H * 0.07 * back
+  if (child) sprite(g, 'f-lad', hx, H * 1.12, {h: H * 0.66, tint: s.gave ? club : LOOK.coat3}); else sprite(g, 'f-old', hx, H * 0.83, {h: H * 0.42, tint: LOOK.coat3})
   // the table between them
   shade(g, 26, -10, 0.55); g.fillStyle = LOOK.woodDark; g.fillRect(-20, H * 0.735, W + 40, 14); noShadow(g); wood(g, 0, H * 0.735, W, H * 0.265, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
-  // the two hands held out under it, palms up
-  for (const m of [-1, 1] as const) { g.save(); g.translate(hx + m * W * 0.115, hy + H * 0.005); g.rotate(m * 0.42); g.scale(m, 0.8); shade(g, 16, 10, 0.5); sprite(g, 'palm-boy', 0, H * 0.17, {h: H * 0.34, rot: Math.PI}); noShadow(g); g.restore() }
-  if (s.held !== null && !s.gave) { beacon(g, hx, hy, W * GIVE.r * 0.9, now, LOOK.white, fx.reduced); if (s.hold > 0) { g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = LOOK.white; g.beginPath(); g.arc(hx, hy, W * 0.17, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, s.hold / GIVE.holdS)); g.stroke() } }
-  s.items.forEach((q, k) => { if (k !== s.held) keepThing(g, q.k, W * q.p.x, H * q.p.y, W * 0.2, club) })
-  if (s.held !== null) { const q = s.items[s.held]!; squashed(g, W * q.p.x, H * q.p.y, fx.pop, fx.reduced, () => keepThing(g, q.k, W * q.p.x, H * q.p.y, W * 0.24, club)) }
+  // a child asks with both hands, palms up; an old man puts out one, in its sleeve, and does not hurry
+  if (child) for (const m of [-1, 1] as const) { g.save(); g.translate(hx + m * W * 0.095, hy + H * 0.005 + dy); g.rotate(m * 0.42); g.scale(m, 0.8); shade(g, 16, 10, 0.5); sprite(g, 'palm-boy', 0, H * 0.14, {h: H * 0.28, rot: Math.PI}); noShadow(g); g.restore() }
+  else reach(g, 'palm', hx, hy + dy + (fx.reduced ? 0 : Math.sin(now * 5.2) * 1.6), H * 0.42, Math.PI - 0.12, {sleeve: LOOK.coat3})
+  if (s.held !== null) { beacon(g, hx, hy, W * GIVE.r * 0.9, now, LOOK.white, fx.reduced); if (s.hold > 0) { g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = LOOK.white; g.beginPath(); g.arc(hx, hy, W * 0.17, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, s.hold / GIVE.holdS)); g.stroke() } }
+  squashed(g, W * s.p.x, H * s.p.y + dy, s.held !== null ? fx.pop : 0, fx.reduced, () => keepThing(g, s.k, W * s.p.x, H * s.p.y + dy, W * (s.held !== null || s.gave ? 0.24 : 0.27), club))
 }}
 
 /** GUARANTEE: a page, a dotted line, his own hand. The ink stays */
@@ -194,7 +196,7 @@ export const signScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   if (s.ink < 0.05 && !s.done) { g.globalAlpha = 0.75; chalkArrow(g, W * 0.5, H * 0.81 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 2.5)) * 10), W * 0.035, Math.PI / 2, LOOK.inkDark); g.globalAlpha = 1 }
 }}
 
-/** THE FIRST KIT: three drawings and one shirt; the radio that must not say it yet; sixteen shirts off the rail */
+/** THE FIRST KIT: three drawings and one shirt; the radio that must not say it yet; seven shirts off the rail, the last badge on its head */
 export function crestMark(g: G, k: CrestId, x: number, y: number, r: number, c: string): void {
   g.save(); g.translate(x, y); g.fillStyle = c; g.strokeStyle = c; g.lineWidth = r * 0.2; g.lineCap = 'round'
   if (k === 'wheel') { g.beginPath(); g.arc(0, 0, r * 0.8, 0, TAU); g.stroke(); for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * TAU / 8); g.fillRect(-r * 0.13, -r * 1.08, r * 0.26, r * 0.32); g.fillRect(-r * 0.05, -r * 0.75, r * 0.1, r * 0.75); g.restore() } g.beginPath(); g.arc(0, 0, r * 0.24, 0, TAU); g.fill() }
@@ -205,9 +207,17 @@ export function crestMark(g: G, k: CrestId, x: number, y: number, r: number, c: 
 export const crestScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Crest, club = clubOf(ink); place(g, W, H, fx, 0.55)
   if (s.phase === 'rack') {
-    for (let r = 0; r < 4; r++) { g.fillStyle = lin(g, 0, H * (0.175 + r * 0.16), 0, H * (0.19 + r * 0.16), [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.fillRect(-20, H * (0.177 + r * 0.16), W + 40, 10) }
-    s.picked.forEach((on, k) => { const p = rackAt(k), y = H * (p.y + (on ? 0.012 : 0)); if (on) { g.fillStyle = alpha(LOOK.white, 0.16); rr(g, W * (p.x - 0.07), H * (p.y - 0.068), W * 0.14, H * 0.142, 10); g.fill() } g.save(); g.globalAlpha = on ? 1 : 0.62; shirt(g, W * p.x, y, W * 0.135, on ? club : mix(club, LOOK.concreteDark, 0.55)); g.restore(); lettering(g, String(k + 1), W * p.x, y + H * 0.012, W * 0.045, LOOK.paper, W * 0.07); if (on) { disc(g, W * (p.x + 0.045), H * (p.y - 0.05), W * 0.021, LOOK.paper); verdictMark(g, W * (p.x + 0.045), H * (p.y - 0.05), W * 0.018, true, club) } })
-    const n = s.picked.filter(Boolean).length; for (let k = 0; k < CREST.need; k++) disc(g, W * (0.5 + (k - 7.5) * 0.048), H * 0.885, W * 0.014, k < n ? club : alpha(LOOK.paper, 0.4)); return
+    const n = s.picked.filter(Boolean).length, worn = (x: number, y: number, w: number, head: number, c: string) => { shirt(g, x, y, w, c); g.save(); g.translate(x + w * 0.17, y - w * 0.14); g.rotate(head); disc(g, 0, 0, w * 0.11, LOOK.paper); crestMark(g, s.crest ?? 'wheel', 0, 0, w * 0.075, club); g.restore() }
+    if (lastShirt(s)) {
+      // the last one, held up to the light: he turns the badge the right way up, or it goes in the box as it is
+      const k = s.turned ? (fx.reduced ? 1 : ease(s.pt / 0.5)) : 0; g.fillStyle = rad(g, W * 0.5, H * 0.42, 0, W * 0.8, [[0, alpha(LOOK.glowSoft, 0.3)], [1, alpha(LOOK.night, 0.5)]]); g.fillRect(-20, -20, W + 40, H + 40)
+      worn(W * 0.5, H * 0.44, W * 0.78, Math.PI * (1 - k), club); if (s.turned === null) beacon(g, W * (0.5 + 0.78 * 0.17), H * 0.44 - W * 0.78 * 0.14, W * 0.1, now, LOOK.white, fx.reduced)
+    } else {
+      for (const y of [0.3, 0.6]) { g.fillStyle = lin(g, 0, H * (y - 0.1), 0, H * (y - 0.085), [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.fillRect(-20, H * (y - 0.098), W + 40, 11) }
+      // the hanger stays when the shirt has gone into the box
+      s.picked.forEach((on, k) => { const p = rackAt(k), x = W * p.x, y = H * p.y; g.strokeStyle = LOOK.steelHi; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, H * (p.y - 0.092)); g.lineTo(x, H * (p.y - 0.078)); if (on) { g.lineTo(x - W * 0.06, H * (p.y - 0.05)); g.lineTo(x + W * 0.06, H * (p.y - 0.05)); g.lineTo(x, H * (p.y - 0.078)) } g.stroke(); if (!on) worn(x, y, W * 0.21, 0, club) })
+    }
+    for (let k = 0; k < CREST.need; k++) disc(g, W * (0.5 + (k - 3) * 0.07), H * 0.885, W * 0.018, k < n ? club : alpha(LOOK.paper, 0.4)); return
   }
   shirt(g, W * CREST.shirt.x, H * (CREST.shirt.y + 0.02), W * 0.62, club)
   const cx = W * (CREST.shirt.x + 0.1), cy = H * (CREST.shirt.y - 0.045)

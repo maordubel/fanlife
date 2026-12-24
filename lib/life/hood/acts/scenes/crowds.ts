@@ -4,13 +4,14 @@
  * bodies are the street's own (`sprites.ts`); the rules, the hit areas and the flags stay in each act's own file.
  */
 import {beatPhase, unity} from '../../terrace'
-import {LOST, SPOTS, type Drum, type Ledger, type Lost, type Spot} from '../arcs'
+import {LEDGER, LOST, SPOTS, type Drum, type Ledger, type Lost, type Spot} from '../arcs'
 import {PACE, RUN, type Pace, type Run} from '../bible'
 import {boardWord as bw} from '../board-words'
 import {CROWD, crowdFace, type Crowd} from '../chapters2'
 import {isBlocked, STEPS, WITNESS, type Steps, type Witness} from '../paths'
-import {chalkArrow, closing, clubOf, COATS, concrete, FACES, farStand, foot, lettering, photo, pitch, place, plank, pavement, road, scribble, tread} from './ground'
+import {chalkArrow, closing, clubOf, COATS, concrete, FACES, farStand, foot, lettering, photo, pitch, place, pavement, road, tread} from './ground'
 import type {Scene} from './index'
+import {ease, reach} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, disc, hash, lin, noShadow, paper, rad, rr, shade, TAU, verdictMark, vignette} from './paint'
 import {prop, sprite, type SpriteId} from './sprites'
@@ -119,37 +120,21 @@ export const lostScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   })
 }}
 
-/** LEAFLET LEDGER: people going past on a pavement; then what they said, answered or still open; then tomorrow's shift */
+/** LEAFLET LEDGER: people going past on a pavement, a pile that gets thin, and then a hand with nothing in it */
 const WALKERS = ['w-man', 'w-mum', 'w-old', 'w-teen', 'w-big', 'w-girl'] as const
 const walk = (who: string, t: number, k = 0) => `${who}${Math.floor((t + k) * 5.2) % 4}` as SpriteId
 export const ledgerScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Ledger, club = clubOf(ink)
-  if (s.phase === 'hand') {
-    place(g, W, H, fx, 0.35); pavement(g, W, H, 0.5)
-    s.passers.forEach((x, k) => {
-      if (x <= -0.1 || x >= 1.12) return
-      const near = x > 0 && x < 1, m = W * 0.27, y = H * 0.79
-      foot(g, W * x, y, W * 0.12, 0.6); sprite(g, walk(WALKERS[k % 6]!, s.t, k * 0.17), W * x, y, {m, tint: COATS[k % 6]!})
-      if (near) { const lift = fx.reduced ? 0 : Math.sin(now * 4 + k) * 5; paper(g, W * x, H * 0.27 + lift, W * 0.075, W * 0.1, {rot: 0.1}); g.fillStyle = club; g.fillRect(W * (x - 0.026), H * 0.25 + lift, W * 0.052, W * 0.025) }
-    })
-    // what is left of the pile in his hand
-    for (let k = 0; k < 6 - s.given; k++) { paper(g, W * 0.5 + k * 5, H * 0.95 - k * 7, W * 0.36, H * 0.14, {rot: -0.08 + k * 0.01}); g.save(); g.translate(W * 0.5 + k * 5, H * 0.95 - k * 7); g.rotate(-0.08 + k * 0.01); g.fillStyle = club; g.fillRect(-W * 0.16, -H * 0.055, W * 0.32, H * 0.03); g.restore() }
-    return
-  }
-  g.fillStyle = lin(g, 0, 0, W, H, [[0, LOOK.woodLight], [0.5, LOOK.wood], [1, LOOK.woodDark]]); g.fillRect(-20, -20, W + 40, H + 40); g.fillStyle = rad(g, W * 0.5, H * 0.4, 0, W, [[0, alpha(LOOK.glowSoft, 0.28)], [1, alpha(LOOK.shadow, 0.5)]]); g.fillRect(-20, -20, W + 40, H + 40)
-  if (s.phase === 'log') {
-    for (const m of [0, 1]) { const x = W * (0.04 + m * 0.5), y = H * 0.64; plank(g, x, y, W * 0.42, H * 0.24); disc(g, x + W * 0.21, y + H * 0.115, W * 0.075, LOOK.paper); if (m) lettering(g, '?', x + W * 0.21, y + H * 0.12, W * 0.11, LOOK.stampRed, W * 0.1); else verdictMark(g, x + W * 0.21, y + H * 0.115, W * 0.06, true, LOOK.inkBlue)
-      s.obs.forEach((o, k) => { if ((o.to === 'answered') !== !m || o.to === null) return; paper(g, x + W * (0.1 + 0.06 * k), y - 4, W * 0.16, H * 0.05, {rot: (hash(k) - 0.5) * 0.3}) }) }
-    const o = s.obs[s.ob]; if (!o) return
-    paper(g, W * 0.5, H * 0.36, W * 0.74, H * 0.36, {rot: -0.02, lift: 0.4})
-    scribble(g, W * 0.2, H * 0.26, W * 0.6, 3, H * 0.045, LOOK.inkBlue, s.ob + 2)
-    g.save(); g.translate(W * 0.5, H * 0.45); g.rotate(-0.08); g.strokeStyle = o.answered ? LOOK.inkBlue : LOOK.stampRed; g.lineWidth = 7; rr(g, -W * 0.27, -H * 0.042, W * 0.54, H * 0.084, 8); g.stroke(); lettering(g, bw(o.answered ? 'hood.board.ledger.sent' : 'hood.board.ledger.none'), 0, 2, W * 0.062, o.answered ? LOOK.inkBlue : LOOK.stampRed, W * 0.5); g.restore()
-    const k = fx.reduced ? 0 : Math.sin(now * 3) * 6; chalkArrow(g, W * 0.1 - k, H * 0.36, W * 0.035, Math.PI, LOOK.paper); chalkArrow(g, W * 0.9 + k, H * 0.36, W * 0.035, 0, LOOK.paper); return
-  }
-  // tomorrow's shift: his name goes on the empty line
-  paper(g, W * 0.5, H * 0.48, W * 0.76, H * 0.72, {rot: 0.02}); g.fillStyle = club; g.fillRect(W * 0.17, H * 0.17, W * 0.66, H * 0.045)
-  for (let k = 0; k < 5; k++) { const y = H * (0.3 + k * 0.11); g.fillStyle = alpha(LOOK.inkDark, 0.35); g.fillRect(W * 0.2, y + H * 0.045, W * 0.6, 3); if (k !== 2 || s.confirmed) scribble(g, W * 0.24, y + H * 0.022, W * 0.36, 1, H * 0.05, LOOK.inkBlue, k + 5) }
-  if (!s.confirmed) beacon(g, W * 0.5, H * 0.545, W * 0.1, now, LOOK.stampRed, fx.reduced); sprite(g, 'pen', W * 0.62, H * 0.56, {h: H * 0.2})
+  place(g, W, H, fx, 0.35); pavement(g, W, H, 0.5)
+  s.passers.forEach((x, k) => {
+    if (x <= -0.1 || x >= 1.12) return
+    const near = s.phase === 'hand' && x > 0 && x < 1, m = W * 0.27, y = H * 0.79
+    foot(g, W * x, y, W * 0.12, 0.6); sprite(g, walk(WALKERS[k % 6]!, s.t, k * 0.17), W * x, y, {m, tint: COATS[k % 6]!})
+    if (near) { const lift = fx.reduced ? 0 : Math.sin(now * 4 + k) * 5; paper(g, W * x, H * 0.27 + lift, W * 0.075, W * 0.1, {rot: 0.1}); g.fillStyle = club; g.fillRect(W * (x - 0.026), H * 0.25 + lift, W * 0.052, W * 0.025) }
+  })
+  // the pile in his hand; when the last one has gone the hand is still out, open, and there is nothing in it
+  if (s.phase === 'empty') { reach(g, 'palm', W * 0.5, H * (0.82 - 0.04 * (fx.reduced ? 1 : ease(s.pt / 0.6))), H * 0.5, -0.08, {sleeve: LOOK.coat3}); return }
+  for (let k = 0; k < LEDGER.leaflets - s.given; k++) { paper(g, W * 0.5 + k * 5, H * 0.95 - k * 7, W * 0.36, H * 0.14, {rot: -0.08 + k * 0.01}); g.save(); g.translate(W * 0.5 + k * 5, H * 0.95 - k * 7); g.rotate(-0.08 + k * 0.01); g.fillStyle = club; g.fillRect(-W * 0.16, -H * 0.055, W * 0.32, H * 0.03); g.restore() }
 }}
 
 /** PLATFORM RUN and CONCOURSE WALK: a way through people crossing; the bus that will not wait; five fans and three seats */

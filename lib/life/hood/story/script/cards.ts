@@ -176,7 +176,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'repay', fx: [sf('F13', 'first', 'repaid'), promise('pay-back', 'kept', ['promise:pay-back', 'made'])]}, {id: 'shirt', fx: [sf('F13', 'first', 'shirt'), {keep: 'away-shirt-deposit'}]}, {id: 'pocket', fx: [sf('F13', 'first', 'pocket')]}],
     close: null, converge: talk('kiosk', s('m12-paycheck', 'end')),
     aftermath: [{money: 6}, sf('F13', 'first-wage')],
-    acts: {[s('m12-paycheck', 'wages')]: 'crate-shift'}},
+    acts: {[s('m12-paycheck', 'wages')]: 'crate-shift', [s('m12-paycheck', 'end')]: 'kit-detective'}, vary: {'kit-detective': 'wages'}},
   /* M13 · F14 — one chair too many: fold the shirts off it, and one goes into the other person's hands */
   {id: 'm13-one-chair', code: 'M13', scenes: ['M13', 'F14'], of: null, needs: {has: GROWN}, age: 24, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'slow', verbs: ['kit-detective'], fail: 'none',
     ways: [

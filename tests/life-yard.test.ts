@@ -1,5 +1,8 @@
 /** LIFE · the yard's three (mini-games wave 7): one touch, nearest the wall, the give and go. Each its own hand, a tap way, two ways to end. */
+import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
+import {createYard} from '@/lib/life/rush-render/acts/yard'
+import {lifeBench} from './fixtures/life-bench'
 import {dueIn, flick, myBall, RALLY, RALLY_DEF, rallyInput, rallyStart, rallyStep, rallyTap, type RallyS} from '@/lib/life/hood/acts3d/rally'
 import {CAPS, CAPS_DEF, capsHold, capsInput, capsStart, capsStep, capsTap, countEnd, gapOf, type Cap, type CapsS} from '@/lib/life/hood/acts3d/caps'
 import {along, bend, MOVES, MOVES_DEF, movesInput, movesStart, movesStep, movesTap, spotOf, wayOf, type MovesS} from '@/lib/life/hood/acts3d/moves'
@@ -55,6 +58,17 @@ describe('on the one engine', () => {
     while (!s.done && s.t < 200) { if (s.t > at) { at = s.t + (on ? 0.35 : 0.5); actControl(s as never, c.id, on = !on) } d.step(s, 1 / 30)
       for (const aspect of [0.46, 1.7]) { const f = frameOf(s, {x: 0, z: 0, yaw: 0} as never, {aspect, still: false, entry: null, shake: {u: 0, y: 0}} as never); expect(JSON.stringify(f)).not.toContain('null,null'); for (const a of [f.hero, ...f.cast]) for (const x of [a.at.u, a.at.y, a.at.v, a.face]) expect(Number.isFinite(x)).toBe(true); expect(Number.isFinite(f.cam.at.u + f.cam.at.y + f.cam.at.v + f.cam.fov)).toBe(true) } }
     expect(s.done).toBe(true)
+  })
+})
+describe('after dark (the court, 28)', () => {
+  it('each wall has its one lamp, and what it lays reaches from the bricks to where he plays', () => {
+    const yard = createYard(lifeBench())
+    for (const [k, wall, plays] of [['rally', RALLY.wallV, RALLY.feetV + 1], ['caps', CAPS.wallV, 1], ['moves', MOVES.goalV, MOVES.goalV - 8]] as const) {
+      const g = yard.groups[k], named = (n: string) => g.children.filter(c => c.name.includes(n)); expect(named('wall-lamp-light'), k).toHaveLength(1); expect(named('wall-lamp-pool'), k).toHaveLength(1)
+      const lamp = g.children.find(c => c.name === 'acts3d-wall-lamp')!; expect(lamp.position.z).toBeGreaterThanOrEqual(wall)
+      const pool = named('wall-lamp-pool')[0] as THREE.InstancedMesh, m = new THREE.Matrix4(), at = new THREE.Vector3(), size = new THREE.Vector3(); pool.getMatrixAt(0, m); m.decompose(at, new THREE.Quaternion(), size); pool.geometry.computeBoundingBox(); const half = (pool.geometry.boundingBox!.max.z - pool.geometry.boundingBox!.min.z) / 2 * size.z
+      expect(at.z - half, k).toBeLessThan(plays); expect(at.z + half, k).toBeGreaterThan(wall - 0.5); expect((pool.material as THREE.Material).blending).toBe(THREE.AdditiveBlending)
+    }
   })
 })
 describe('what a reviewer found by reading (24.12.2026)', () => {

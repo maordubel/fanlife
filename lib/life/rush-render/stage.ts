@@ -122,6 +122,7 @@ import {stickerFace} from './look/stickerFace'
 import {homePortal, rootFar} from './look/phoneCull'
 import {createLightKeeper} from './lightKeeper'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
+import {chalkMaterial, chalkRing} from './look/guide'
 
 export type Quality = 'high' | 'lite'
 export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
@@ -1185,7 +1186,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const beamTex = keep(canvasTex(16, 128, (g, w, h) => { const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h) }))
   const beacon = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.85, 0.85, 26, 20, 1, true)), keep(new THREE.MeshBasicMaterial({map: beamTex, color: tint.clone().multiplyScalar(1.4), transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false, fog: false})))
   beacon.position.y = 13; scene.add(beacon)
-  const halo = new THREE.Mesh(keep(new THREE.RingGeometry(0.82, 0.9, 48).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: tint.clone().multiplyScalar(1.8), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})))
+  const halo = new THREE.Mesh(keep(chalkRing(0.86, 0.045)), keep(chalkMaterial(0.8)))
   scene.add(halo)
   // the game marks (owner, 18.12.2026: "LIFE's own branding, GTA-style; two arrows to mark destinations"): over the next
   // place stands LIFE's own arrow, the word stacked into a red point aimed at it (public/life/ui/life-arrow.png); over
@@ -1255,14 +1256,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const gotSeen = level.pickups.map(() => false)
   const revealT: number[] = level.pickups.map(() => -1)
   const bursts = [0, 1, 2].map(() => {
-    const ring = new THREE.Mesh(keep(new THREE.RingGeometry(0.42, 0.5, 40).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: tint.clone().multiplyScalar(2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})))
+    const ring = new THREE.Mesh(keep(chalkRing(0.46, 0.035)), keep(chalkMaterial()))
     const flash = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: tint.clone().multiplyScalar(1.6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})))
     ring.visible = flash.visible = false; scene.add(ring, flash); dayFix(ring); dayFix(flash)
     return {ring, flash, t: 9}
   })
   // a knot of people singing: a ring on the ground that fills while you stand in it
   const ringMeshes = level.rings.map(r => {
-    const m = new THREE.Mesh(keep(new THREE.RingGeometry(r.r - 0.12, r.r, 40).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: C(skin.s).multiplyScalar(1.4), transparent: true, opacity: 0.7, depthWrite: false, toneMapped: false})))
+    const m = new THREE.Mesh(keep(chalkRing(r.r - 0.06, 0.05)), keep(chalkMaterial(0.8)))
     m.position.set(r.x, 0.03, r.z); scene.add(m)
     const fillM = new THREE.Mesh(keep(new THREE.CircleGeometry(r.r - 0.14, 40).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: C(skin.p).multiplyScalar(1.2), transparent: true, opacity: 0.4, depthWrite: false, toneMapped: false})))
     fillM.position.set(r.x, 0.025, r.z); fillM.scale.setScalar(0.001); scene.add(fillM); dayFix(m); dayFix(fillM)
@@ -1273,7 +1274,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const g = new THREE.Group(); g.position.set(n.x, 0, n.z); scene.add(g)
     const body = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.34, 0.3, 0.95, 16)), keep(std('#4a4f59', {metalness: 0.55, roughness: 0.45}))); body.position.y = 0.48; body.castShadow = !lite; g.add(body)
     const lid = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.37, 0.37, 0.06, 16)), keep(std('#3a3e47', {metalness: 0.6, roughness: 0.4}))); lid.position.y = 0.98; g.add(lid)
-    const wave = new THREE.Mesh(keep(new THREE.RingGeometry(0.6, 0.75, 40).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: '#f3efe6', transparent: true, opacity: 0, depthWrite: false}))); wave.position.y = 0.05; g.add(wave)
+    const wave = new THREE.Mesh(keep(chalkRing(0.68, 0.04)), keep(chalkMaterial(0))); wave.position.y = 0.05; g.add(wave)
     return {g, lid: lid as THREE.Object3D, wave}
   })
   // a good turn: a small boy alone, or a bag left on the pavement with its owner looking about
@@ -1354,7 +1355,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const roll = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.16, 1.15, 18).rotateZ(Math.PI / 2)), keep(std('#efe9de', {roughness: 0.8}))); roll.visible = false; scene.add(roll)
   // thrown things: a cup, a bottle-shaped plastic — drawn small and pale, never a weapon
   const throwsMesh = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.06, 0.05, 0.16, 8)), keep(std('#e8e3d8', {roughness: 0.5})), 12); throwsMesh.frustumCulled = false; scene.add(throwsMesh)
-  const marks = new THREE.InstancedMesh(keep(new THREE.RingGeometry(0.5, 0.62, 24).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: '#f3efe6', transparent: true, opacity: 0.55, depthWrite: false})), 12); marks.frustumCulled = false; scene.add(marks)
+  const marks = new THREE.InstancedMesh(keep(chalkRing(0.56, 0.04, 40)), keep(chalkMaterial(0.75)), 12); marks.frustumCulled = false; scene.add(marks)
 
   /* the stand behind the terrace: hundreds of bodies on rising tiers, in the club's colours, singing. Each tier's people
      are ONE merged geometry per pose, instanced — six draw calls for a full end — with vertex colours for skin, hair and

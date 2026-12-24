@@ -200,6 +200,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const posts = inst(gBin, mPaint, 2, 'acts3d-posts', kick)
   // the carry: the stack, the dropped ones, the kerbs, the wet patch, the stall and its chalk line
   const carry = new THREE.Group(); root.add(carry)
+  const sleeve = mk(built([{g: cy(0.05, 0.066, 0.26, 10).scale(1, 1, 0.42), c: cA, at: [0, -0.13, 0]}, {g: cy(0.067, 0.067, 0.035, 10).scale(1, 1, 0.42), c: cB, at: [0, -0.27, 0]}]), mPaint, 'acts3d-sleeve', carry)
   const crates = inst(gBox, mCrate, 6, 'acts3d-crates', carry), fallen = inst(gBox, mCrate, 6, 'acts3d-fallen', carry)
   const bumps = inst(film.built(part(new RoundedBoxGeometry(7, 0.07, 0.3, 2, 0.03), INK.kerb, 'concrete')), mPaint, 3, 'acts3d-bumps', carry), puddle = mk(gFlat, mWater, 'acts3d-wet', carry), stall = mk(gBox, mCrate, 'acts3d-stall', carry), line = mk(gFlat, basic({color: INK.chalk, opacity: 0.8}), 'acts3d-line', carry)
   // the run: the bins, the alleys' arrows, the bus, its door, the stop
@@ -253,8 +254,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   // the ultras' four (ultras.ts): the alleys, the convoy, the walk, the hotel
   const ultras = createUltras({keep, root, lite: o.lite, year: o.year, cA, cB, accent, strong, bright, chalk: INK.chalk, film, basic, soft, pool, blob, ring: ringTex, model: (path, then, second) => put1(path, (g, m, raw) => then(g, lift1(m), raw), second)})
   const {bench} = ultras
-  // the marks and the lamps of the acts made here, on the same bench: where the ball is to go, the crew's call at his hands, the lamp over a wall at night, the dark under what stands
-  const aim = bench.cues(1, kick, 'aim'), call = bench.cues(1, ropeG, 'call'), lampK = bench.pools(1, kick, 'lamplight'), washK = bench.glows(1, kick, 'wall-light', pool)
+  // the marks and the lamps of the acts made here, on the same bench: where the ball is to go, the lamp over a wall at night, the dark under what stands
+  const aim = bench.cues(1, kick, 'aim'), lampK = bench.pools(1, kick, 'lamplight'), washK = bench.glows(1, kick, 'wall-light', pool)
   const underC = bench.shades(14, carry, 'under'), underR = bench.shades(52, runG, 'under'), underF = bench.shades(12, friskG, 'under')
   // the matchday's four (matchday.ts): the cloth he paints, the mosaic, the press, the one who leads
   const matchday = createMatchday({keep, lite: o.lite, bench, end, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, paint: mPaint, stone: film.stone, basic, soft, blob, ring: ringTex, fallback: bannerTex.image as HTMLCanvasElement})
@@ -355,6 +356,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       place(crates, i, {u: s.hands.u + Math.sin(a) * r, y: s.hands.y + Math.cos(a) * r, v: s.hands.v}, [0.52, 0.3, 0.4], [0, 0, a])
     }
     done(crates, s.crates)
+    // a sleeve in the club's colour got out from under the top lid: it hangs straight whatever the stack does, and says which way is down
+    { const i = s.crates - 1, a = s.tilt * (1 + 0.12 * i), r = 0.17 + i * 0.302; sleeve.visible = i >= 0; sleeve.position.set(-(s.hands.u + Math.sin(a) * r + 0.2), s.hands.y + Math.cos(a) * r + 0.13, s.hands.v - 0.21); sleeve.rotation.set(0.1, 0, s.tilt * 0.35 + s.wind * 0.25) }
     if (s.dropped > lastFallen) { for (let k = lastFallen; k < s.dropped; k++) fallenAt.push({u: Math.sign(s.tilt || 1) * (0.8 + 0.2 * k), v: s.hands.v + 0.3, r: 0.6 + k}); lastFallen = s.dropped }
     fallenAt.forEach((c, i) => place(fallen, i, {u: c.u, y: 0.2, v: c.v}, [0.52, 0.3, 0.4], [0.3, c.r, 1.2]))
     done(fallen, fallenAt.length)
@@ -377,7 +380,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     // it leans on its springs as it pulls away
     // no bus: a race to a chalk line across the road, or nothing at all
     bus.visible = trim.visible = stop.visible = !!s.bus
-    if (!s.bus) { done(wheels, 0); door.visible = false; if (s.finish !== null) { place(arrows, a, {u: 0, y: 0.021, v: s.finish}, [5.4, 1, 0.22], [0, 0, 0]); done(arrows, a + 1) } return }
+    if (!s.bus) { done(wheels, 0); door.visible = false; if (s.finish !== null) { /* the line they start from, and the one they race to */ for (const v of [0.3, s.finish]) place(arrows, a++, {u: 0, y: 0.021, v}, [5.4, 1, 0.22], [0, 0, 0]); done(arrows, a) } return }
     const L = BUS_L, away = s.bus.v - s.stop
     bus.position.set(-s.bus.u, 1.95 + (f.still || !s.bus.leaving ? 0 : 0.015 * Math.sin(f.t * 22)), s.bus.v - L / 2); bus.rotation.x = f.still || away <= 0 ? 0 : -0.02 * Math.exp(-away * 0.25)
     trim.position.copy(bus.position); trim.rotation.copy(bus.rotation); if (realBus) { bus.position.y -= 1.95; bus.position.z -= 0.65 }
@@ -407,12 +410,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     }
     pos.needsUpdate = uv.needsUpdate = true; if (!o.lite || ++pieceTick % 2 === 0) gBanner.computeVertexNormals()
     end.update({lift: s.banner.h >= 1 ? [1, 1, 1] : [0.25 * s.pull, 0.25 * s.pull, 0.25 * s.pull], roar: 0.2 + 0.7 * s.banner.h, wait: null, dim: false, drum: 0, showDrum: false, t: f.t, still: f.still, under: h * BL * dz})
-    // the ropes: from each pair of hands over the front wall to the cloth's top edge
-    const hands = [f.hero, ...f.cast].map(a => ({r: a.pose.reachR ?? {u: a.at.u, y: 1.6, v: 0.4}, u: a.at.u}))
+    // the ropes: from each pair of hands over the front wall to the cloth's top edge (one that got away is in his other hand)
+    const hands = [f.hero, ...f.cast].map(a => ({r: a.pose.reachR ?? f.hero.pose.reachL ?? {u: a.at.u, y: 1.6, v: 0.4}, u: a.at.u}))
     hands.slice(0, 3).forEach((q, i) => { const u = q.u * 3.1, d = Math.max(0.05, h - s.banner.tilt * (u / BW) * 0.42 * Math.min(1, h * 2)) * BL; tops[i]!.set(-u, 2.75 + d * dy, END.v0 + d * dz); strand(i, palmA.set(-q.r.u, q.r.y, q.r.v), palmA, 0.16 * (1 - s.pull)) }); roped = Math.min(3, hands.length); ropes.done(roped * ROPE_SEG)
-    // the call: at his hands, closing as the crew bend to pull
-    const near = 1 - 2 * Math.min(s.beat, 1 - s.beat), hot = near > 1 - 2 * s.window, show = s.banner.h < 1
-    bench.clear(call); if (show) { const i = bench.more(call, f.hero.pose.reachR ?? {u: 0, y: 1.62, v: 0.49}, 1.2, Math.PI, 0, hot ? accent : INK.chalk, s.beat > 0.5 || hot ? 0.4 + 0.6 * near : 0.25); bench.close(call, i, s.beat > 0.5 ? Math.max(0.02, 1 - near) : 1) } bench.sent(call)
   }
   function drawFrisk(s: FriskScene, f: ArenaFrame) {
     const inside = s.set === 'end', fl = s.flare, lit = fl?.lit ?? 0

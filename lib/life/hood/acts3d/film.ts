@@ -15,7 +15,7 @@ import type {MusicTrack} from '../music'
 import type {SfxName} from '../sfx'
 import type {TossS} from './ballback'
 import type {HandS} from './hand'
-import type {CabS} from './cab'
+import {outside, type CabS} from './cab'
 import type {MarkS} from './mark'
 import type {UpS} from './shoulders'
 import type {RideS} from './drive'
@@ -31,7 +31,8 @@ import {CAPS} from './caps'
 import {MOVES} from './moves'
 import {HOTEL} from './wake'
 import {plugAct, plugOf} from './plugs'
-import type {MarchS} from './march'
+import {alone, type MarchS} from './march'
+import {silence, type CapoS} from './capo'
 import type {SneakS} from './sneak'
 import type {WakeS} from './wake'
 import type {ConvoyS} from './convoy'
@@ -76,8 +77,8 @@ export function entryOf(s: Act3dState): FilmShot[] {
       shot(1.9, [v3(1.5, 1.0, -3.2), v3(0, 0.95, 2.5), 48], [v3(1.0, 1.7, -4.2), v3(0, 0.7, 3.4), 50]),
     ]
     case 'run': return (s as RunS).way === 'street' ? [
-      // the chalk line across the road, a long way off; then the two of them, leaning into it
-      shot(1.7, [v3(-1.6, 0.35, RUN.stop + 3.4), v3(0.4, 0.6, RUN.stop - 6), 40], [v3(-1.1, 0.4, RUN.stop + 2.2), v3(0.2, 0.8, RUN.stop - 10), 38], 'step'),
+      // two pairs of shoes at a chalk line, and one of them has started already; then whose they are
+      shot(1.7, [v3(2.15, 0.28, 1.5), v3(0.36, 0.12, 0.08), 46], [v3(1.95, 0.24, 1.4), v3(0.36, 0.14, 0.1), 43], 'step'),
       shot(1.9, [v3(-1.5, 1.05, 4.6), v3(0.5, 1.15, 0.6), 44], [v3(0.9, 1.0, 4.2), v3(0.6, 1.2, 0.4), 42]),
     ] : (s as RunS).way === 'leave' ? [
       // his back, and the street ahead with nobody in it
@@ -300,6 +301,8 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'paw') return good ? [shot(8, [v3(1.0, 0.75, hero.v - 2.4), at(-0.2, 0.75, 0), 44], [v3(0.6, 0.85, hero.v - 3.2), at(-0.2, 0.85, 0), 46])] : [shot(8, [v3(1.6, 1.3, 0.6), v3(-0.4, 0.4, 3.4), 44], [v3(2.0, 1.9, -0.4), v3(-0.3, 0.4, 3.2), 48])]
   // his hand: from low, the two of them against the street lamps; or a boy who holds on with both
   if (s.kind === 'hand') return good ? [shot(8, [at(0.9, 0.95, -3.5), at(-0.3, 1.25, 1), 50], [at(0.4, 1.4, -4.8), at(-0.25, 1.25, 2), 50])] : [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.0, 1.5), at(-0.3, 0.95, 0), 34])]
+  // one of them is still on the pavement: from his shoes, up him, to his hands on his collar (he looks after the cab, and the lens stands where it went)
+  if (s.kind === 'cab' && !good && outside(s as CabS).length) { const p = outside(s as CabS)[0]!.at, to = (d: number, y: number) => v3(p.u + 0.81 * d, y, p.v - 0.59 * d); return [shot(7, [to(1.5, 0.24), to(0, 0.1), 40], [to(1.6, 1.42), to(0, 1.4), 38])] }
   // the cab goes; whoever is on the pavement watches it go
   if (s.kind === 'cab')  return good ? [shot(7, [v3(0.9, 1.95, -0.9 - (s as CabS).drove), v3(0, 1.0, 2.1 - (s as CabS).drove), 46], [v3(-0.5, 1.7, -0.5 - (s as CabS).drove), v3(0, 1.0, 2.2 - (s as CabS).drove), 44])] : [shot(8, [v3(0.6, 1.4, 2.8), v3(-1.9, 1.1, 0.9), 44], [v3(1.4, 2.4, 5.2), v3(-1.9, 0.9, 0.6), 48])]
   // the pitch goes quiet round him, or it does not
@@ -342,13 +345,13 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
  */
 export const SCORE: Readonly<Record<string, MusicTrack>> = {
   'last-bus': 'cobblestone-pursuit', 'four-journeys': 'cobblestones-and-saltwater',
-  'street-football': 'street-match-point', 'penalty-wall': 'hustle', 'tile-flick': 'maps-of-copper-and-clay', 'first-touch': 'cobblestones-and-saltwater',
-  'shirt-rescue': 'maps-of-copper-and-clay', 'banner-crew': 'steps-to-the-terrace', 'terrace-echo': 'street-match-point', 'gate-flare': 'hustle',
+  'street-football': 'street-match-point', 'penalty-wall': 'against-the-concrete-wall', 'tile-flick': 'maps-of-copper-and-clay', 'first-touch': 'cobblestones-and-saltwater',
+  'shirt-rescue': 'maps-of-copper-and-clay', 'banner-crew': 'steps-to-the-terrace', 'terrace-echo': 'street-match-point', 'gate-flare': 'cobblestone-pursuit',
   'alley-run': 'hustle', 'raid-slip': 'hustle', 'storeroom-raid': 'hustle', 'convoy-ride': 'cobblestones-and-saltwater', 'march-walk': 'steps-to-the-terrace', 'derby-eve': 'cobblestone-pursuit',
-  'cloth-roll': 'maps-of-copper-and-clay', 'mosaic-raise': 'steps-to-the-terrace', 'press-night': 'hustle', 'capo-lead': 'street-match-point',
-  'stall-shift': 'hustle', 'swap-wall': 'cobblestone-pursuit', 'ball-back': 'street-match-point', 'shelter-shift': 'maps-of-copper-and-clay',
+  'cloth-roll': 'maps-of-copper-and-clay', 'mosaic-raise': 'steps-to-the-terrace', 'press-night': 'cobblestone-pursuit', 'capo-lead': 'street-match-point',
+  'stall-shift': 'maps-of-copper-and-clay', 'swap-wall': 'cobblestone-pursuit', 'ball-back': 'street-match-point', 'shelter-shift': 'maps-of-copper-and-clay',
   'dads-hand': 'maps-of-copper-and-clay', 'one-taxi': 'cobblestones-and-saltwater', 'hold-result': 'street-match-point',
-  'on-shoulders': 'steps-to-the-terrace', 'drive-dad': 'maps-of-copper-and-clay', 'bus-list': 'hustle', 'roof-run': 'against-the-concrete-wall',
+  'on-shoulders': 'steps-to-the-terrace', 'drive-dad': 'maps-of-copper-and-clay', 'bus-list': 'cobblestones-and-saltwater', 'roof-run': 'against-the-concrete-wall',
 }
 export const trackOf = (act: string): MusicTrack | null => SCORE[act] ?? plugAct(act)?.track ?? null
 
@@ -382,7 +385,9 @@ export function airOf(s: Act3dState, phase: string): FilmAir | null {
   if (k === 'chant') { const c = s as ChantS; return phase === 'result' ? {name: 'crowd-real-after', level: 0.4} : {name: c.roar > 0.55 ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.12 + 0.6 * c.roar} }
   if (k === 'rope') return {name: phase === 'result' ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.36}
   // the street is as loud as he has made it, and it holds its breath past the hospital; the gate is where a convoy hears them
-  if (k === 'march') { const m = s as MarchS; return {name: phase === 'result' || m.over ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.04 + 0.5 * m.loud} }
+  if (k === 'march') { const m = s as MarchS; return {name: phase === 'result' || m.over ? 'crowd-real-build' : 'crowd-real-murmur', level: (0.04 + 0.5 * m.loud) * (alone(m) ? 0.25 : 1)} }
+  // no sound at all: under his palm, and from the cry on, when he is running away from it
+  if ((k === 'capo' && phase === 'play' && silence(s as CapoS)) || (k === 'run' && phase === 'play' && (s as RunS).way === 'leave' && (s as RunS).bark)) return {name: 'crowd-real-murmur', level: 0}
   if (k === 'convoy' && (s as ConvoyS).over) return {name: 'crowd-real-murmur', level: 0.4}
   return null
 }
