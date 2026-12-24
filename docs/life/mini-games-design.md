@@ -42,6 +42,10 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Back in play (`ballback.ts`) | pull back like a sling, the way is drawn in the air, let go | behind the smallest one in the ground | the raised hand, and the ring closing over it | 3D | one of ours is free for two seconds, and the goal comes from the other ball |
 | The one in the corner (`shelter.ts`) | drag up slowly; lift the finger when he stiffens; hold still; brush with the fur | low, at the dog's height | the dog's own body | 3D | here doing less is doing it right, and years later he knows the step |
 | The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
+| The café (`Cafe.tsx`, `cafe.ts`) | the finger moves the room; touch a thing and it is a game | from his chair, across the table | the slate over the counter: the evenings won | **2D picture made in 3D**: Blender lights the room once, so it opens at once on any phone, and small things stay easy to touch | nothing to read: the room is the menu |
+| The buzzer (`cafe.ts`) | one hand over one big button while the question is still being typed | the machine's screen, two hands under it | the two scores | **2D**: a question is read | to wait for one more word, or to hit before the friend does; his miss is a free answer |
+| The cuttings (`cafe.ts`) | lift the cutting and push it into the gap it belongs in | the string from top to bottom, his thumb below it | the string itself | **2D**: shirts and names must be seen flat | no date has to be known, only before and after; a wrong one walks to its own place |
+| The road board (`cafe.ts`) | the pin stands over the thumb; let go and it is in | the whole board, no names on it | kilometres | **2D**: a map | the thread from home to where they really went is drawn every time |
 | Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
 | Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
 
@@ -103,6 +107,26 @@ Each of the three takes the place of a tap that was already in the script; none 
 
 **Which tool, and why.** Blender: the cab with its roof off, its door, the pitch with the goal behind him. The hands are the engine's own IK on the cast's bodies, so the grip is a grip. The entry and the exit are the act's film (`film.ts`), cut on the owner's tracks. HyperFrames and VOX were not used here: nothing in the three is a title sequence or a recorded voice.
 
+## His turn to carry (wave 6)
+
+Three games of a grown man, `lib/life/hood/acts3d/{shoulders,drive,bus}.ts`, pictures in `lib/life/rush-render/acts/last.ts`.
+
+**On your shoulders** (`on-shoulders`, thirty four, `their-first`; his father stands beside him). *Touch:* two hands of one finger. Low on the glass it is his feet, and he steps to where a gap opens between the heads. On the pitch it is his arm, and the small one looks where he points. An arm that points does not hold a leg: he tips, and at the end of it there are two small hands over the eyes. *Fun:* six things happen, in no order he knows, and one of them is a man with a tray. *Remembered:* whatever the small one saw is what is told at home and years later (`shoulders:roar`, `shoulders:tray`, `shoulders:missed-it`).
+
+**The seat beside you** (`drive-dad`, thirty six, `dads-last-away`). *Touch:* the thumb is a foot, and everything is in the little. A full glass of tea stands between them. While it is still he talks; brake hard, it goes over and the story stops in the middle, and he does not start that one again. *The choice:* a stop he asks for, where he tells the one he never told, or their seats before the teams come out. Both are right. *Remembered:* each story heard to its end is kept (`ride:tale:*`), and the stop, or driving past it.
+
+**The bus** (`bus-list`, twenty three, `the-coach`; again whenever the crew asks). *Touch:* slide, turn, let go; then a flick up or aside. First its belly: nothing heavy on the cake. Then its door: more people than seats, and each one says his line. One seat is promised to somebody who is late, and the police start their engines. *Remembered:* who was left, by name, and the cake (`bus:left-late`, `bus:kept-seat`, `bus:young-one`, `bus:cake`).
+
+**Research.**
+
+| Game | What was read | What was taken | What was left out |
+|---|---|---|---|
+| On your shoulders | what people remember of a first match (wsc.co.uk, fourfourtwo.com, londonist.com, footyalmanac.com.au) | hardly ever the score: the steps, the noise, a man who dropped something, whose shoulders | a score for goals seen |
+| The seat beside you | what a passenger feels as smooth (kr-asia.com on one pedal braking, physicsforums.com on jerk) | it is not the speed but the change of it that spills; ease off early and you never brake hard | racing, overtaking, a fuel gauge |
+| The bus | packing games people call restful (Wilmot's Warehouse at gamedeveloper.com and epicgames.com, A Little to the Left at pcgamer.com, Packing Life at destructoid.com); what supporters' coaches ask of their riders (shrimperstrust.co.uk, villatrust.org.uk, nationalexpress.com) | a tight space and a soft, sure sound for each thing that settles; then the same feeling with people, where it stops being restful | a perfect score for neatness, drink on the coach |
+
+**Which tool, and why.** Blender: the coach, its lid and all that goes into it, the car from its back seat, the road and what stands on it. The backs on the step are the cast's own bodies, never the far crowd. The films in and out are the act's own (`film.ts`), cut on the owner's tracks. The six men's words are the script's. HyperFrames and VOX were not used: nothing here is a title sequence or a recorded voice.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
@@ -126,10 +150,24 @@ The song each game is directed to, and the film it is. The songs are references 
 | Dad's hand | "Father and Son", Cat Stevens | a small person in a film made of coats | from his height, and once, when the hand is gone, from behind his neck | Maps of Copper and Clay |
 | One taxi | "Road to Nowhere", Talking Heads | six people, one lift, one night | from above like a box being packed; at the end the lamp of the cab, small | Cobblestones and Saltwater |
 | Hold the result | "Eye of the Tiger", Survivor | the last round, and he is only the one who stands there | low at the feet, no music for the half second before the leg | Street Match Point |
-| Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
+| The bus | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend comes running at the very end | Hustle |
+| On your shoulders | "Isn't She Lovely", Stevie Wonder | a tower of two, in a sea of coats | from below nothing but backs, one cut, and everything | Steps to the Terrace |
+| The seat beside you | "Harvest Moon", Neil Young | two people looking the same way | long and wide on the road, close only on the glass | Maps of Copper and Clay |
 | The bikes, and the short cut through the market | "Lust for Life", Iggy Pop | the convoy | his hand on the throttle, then all of them behind it | Cobblestones and Saltwater |
 
 Each entry is cut on the beat of the track in the last column (`TEMPO` in `film.ts`), and each shot carries one short line that lands with the cut (`story.act.<id>.cut.<n>`). The opening and closing cuts of the cinema layer stay for the games that are not played in the street.
+
+## The café is one room (wave 6)
+
+The plan's café tables are things in one room: the slate asks who started, the screen has a goal to rebuild, under the cloth there is a man to guess (Blind Cow), the box takes a vote, the tactics board holds his all-time eleven, the album is the swap at the table's edge, the cards are Gate 9. They are the same rounds the missions already close with (`clubRounds.ts`), always of a year he has lived. Three are played only here: the buzzer, the cuttings and the road board.
+
+| Looked up | What was taken |
+|---|---|
+| Quiz machines in pubs ([Wikipedia: itbox](https://en.wikipedia.org/wiki/Itbox), [Vice: rise and fall of the pub quiz machine](https://vice.com/en/article/rise-and-fall-of-pub-quiz-machine)) | the machine, the big button and somebody beside you. The stake was left out: nothing here is bet, a won evening pays once a story day |
+| Timeline, the card game ([boardgaming.com](https://boardgaming.com/games/card-games/timeline-events), [GeekDad](https://geekdad.com/2017/01/timeline-gets-all-your-dates-in-a-row/)) | order, not dates: every one that hangs helps with the next, and it works for the son and for the father |
+| GeoGuessr ([Common Sense Education](https://www.commonsense.org/education/articles/a-deceptively-simple-game-that-teaches-students-how-to-ask-the-right-questions), [Frank Lantz](https://franklantz.substack.com/p/behold-the-world)) | a guess is never only wrong, it is so many kilometres wrong, and the answer is a place you want to tell somebody about |
+
+The room was modelled and lit in `scripts/life/blender/cafe/room.py` with the props the street already has: once with the wooden set over the counter (`then`, before 2006) and once with the flat screen (`now`). The club's cloths, pins, cards and paint are a mask the page colours, so one picture serves every club.
 
 ## The sets
 

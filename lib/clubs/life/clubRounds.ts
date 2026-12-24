@@ -8,6 +8,7 @@ import {clubPolls} from '../polls'
 import {ratedPool,rumbleFrom} from '../rumble'
 import {englishPlayer} from '../rumble-xi/names'
 import {enName} from '../english'
+import {roadBook} from './roads'
 import {dayOK,hash,type Ballot,type Sheet, type Clip, type Move, type Shelf} from '@/lib/life/hood/clubRounds'
 
 const key=(data:ClubData,id:string)=>createHash('sha256').update(data.identity.id+'|'+data.version+'|'+id).digest('hex').slice(0,24)
@@ -51,7 +52,7 @@ export function shelfFor(data:ClubData,allowed:(n:number)=>boolean):Shelf{
     return fromYear&&positions.length&&name?[{id,name,from:fromYear,roles:positions,mystery:subjects.has(id)}]:[]
   })
   const rumble=allowed(9)&&!!data.gates['royal-rumble']?.playable
-  return {men,polls,legends,shirts:allowed(5)&&!!data.gates.kits?.playable,rumble,...(rumble?{rumbleFrom:rumbleFrom(ratedPool(data))}:{}),lineups,club:data.identity.id,version:data.version,clips:clips.sort((a,b)=>b.day.localeCompare(a.day)),kits:allowed(6)&&allowed(5)&&data.gates.memory.playable,quiz:allowed(2)&&data.gates.trivia.playable}
+  return {roads:roadBook(data.identity.id),men,polls,legends,shirts:allowed(5)&&!!data.gates.kits?.playable,rumble,...(rumble?{rumbleFrom:rumbleFrom(ratedPool(data))}:{}),lineups,club:data.identity.id,version:data.version,clips:clips.sort((a,b)=>b.day.localeCompare(a.day)),kits:allowed(6)&&allowed(5)&&data.gates.memory.playable,quiz:allowed(2)&&data.gates.trivia.playable}
 }
 export function archiveMove(data:ClubData,id:string):Move|null{
   const goal=clubGoals(data).find(g=>key(data,g.id)===id)

@@ -17,6 +17,7 @@ import {flagsAsLived} from './script/act-owner'
 import {TRACK_MEMORIES} from './tracks/scenes'
 import {CANON_AFTER} from './canon'
 import {callFlag} from './call'
+import {tallyOf} from '../cafeTally'
 import {PAYOFF_AFTER, PAYOFF_MEMORIES} from './payoff'
 
 type S = Pick<StoryState, 'flags' | 'keeps'>
@@ -205,6 +206,20 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'no-reserved-place', when: on('taxi:all'), key: 'story.mem.close.taxi-all'},
   {mission: 'the-drift', when: on('mark:let-a-friend'), key: 'story.mem.close.a-friend-came'},
   {mission: 'own-seat', when: on('mark:conceded'), key: 'story.mem.close.we-all-lost-him'},
+  // his turn to carry (mini-games wave 6): the shoulders, the seat beside him, the bus
+  {mission: 'their-saturday', when: on('shoulders:roar'), key: 'story.mem.last.roar'},
+  {mission: 'their-saturday', when: on('shoulders:tray'), key: 'story.mem.last.tray'},
+  {mission: 'their-saturday', when: on('shoulders:missed-it'), key: 'story.mem.last.missed'},
+  {mission: 'dads-stories', when: on('ride:tale:4'), key: 'story.mem.last.station'},
+  {mission: 'dads-stories', when: on('ride:drove-on'), key: 'story.mem.last.drove-on'},
+  {mission: 'the-bucket', when: on('bus:kept-seat'), key: 'story.mem.last.kept-seat'},
+  {mission: 'the-bucket', when: on('bus:left-late'), key: 'story.mem.last.left-late'},
+  {mission: 'the-older-lot', when: on('bus:cake'), key: 'story.mem.last.cake'},
+  {mission: 'handed-on', when: on('bus:young-one'), key: 'story.mem.last.young'},
+  // the café's own games (cafe.ts): three evenings won there and somebody says it
+  {mission: 'dads-stories', when: s => tallyOf(s.flags['club:road']).w >= 3, key: 'story.mem.cafe.road'},
+  {mission: 'the-older-lot', when: s => tallyOf(s.flags['club:quiz']).w >= 3, key: 'story.mem.cafe.buzzer'},
+  {mission: 'handed-on', when: s => tallyOf(s.flags['club:paper']).w >= 3, key: 'story.mem.cafe.string'},
   {mission: 'dads-last-away', when: on('crew:day:convoy'), key: 'story.mem.ultra.convoy'},
   {mission: 'their-first', when: on('crew:day:eve'), key: 'story.mem.ultra.eve'},
   {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'quiet'), key: 'story.mem.ultra.raid.quiet'},

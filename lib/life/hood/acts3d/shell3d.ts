@@ -30,6 +30,9 @@ import type {PawS} from './shelter'
 import type {HandS} from './hand'
 import {fare, outside, type CabS} from './cab'
 import {MARK, type MarkS} from './mark'
+import {SIGHTS, type UpS} from './shoulders'
+import type {RideS} from './drive'
+import {BUS, type BusS} from './bus'
 
 export function hud3d(s: Act3dState): ShellHud {
   const d = def3d(s.act), left = s.limit > 0 ? Math.max(0, s.limit - s.t) : null
@@ -57,6 +60,9 @@ export function count3d(s: Act3dState): {n: number; of: number} | null {
     case 'hand': return {n: (s as HandS).tales, of: 3}
     case 'cab': { const x = s as CabS; return {n: x.all.length - outside(x).length, of: x.all.length} }
     case 'mark': { const x = s as MarkS; return {n: x.wins + x.corners, of: MARK.attacks} }
+    case 'up': return {n: (s as UpS).seen.length, of: SIGHTS.length}
+    case 'ride': return {n: (s as RideS).heard.length, of: 5}
+    case 'bus': { const x = s as BusS, load = x.phase === 'load' || x.phase === 'shut'; return load ? {n: x.packed.length, of: x.packed.length + x.left + x.queue.length + (x.inHand ? 1 : 0)} : {n: x.on.length, of: BUS.seats} }
     default: return null
   }
 }
@@ -87,6 +93,9 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'hand': { const x = s as HandS; return {key: x.v === 'old' ? `${k}.old` : x.slips ? `${k}.lost` : k, vars: {n: String(x.tales), of: '3'}} }
     case 'cab': { const x = s as CabS, out = outside(x).length; return {key: out ? `${k}.left` : k, vars: {n: String(x.all.length - out), of: String(fare(x))}} }
     case 'mark': { const x = s as MarkS; return {key: x.goals ? `${k}.goal` : x.corners ? `${k}.friend` : k, vars: {n: String(x.wins + x.corners), of: String(x.n)}} }
+    case 'up': { const x = s as UpS; return {key: x.seen.includes('roar') ? k : `${k}.missed`, vars: {n: String(x.seen.length), of: String(SIGHTS.length)}} }
+    case 'ride': { const x = s as RideS; return {key: x.station === 'stopped' ? `${k}.station` : k, vars: {n: String(x.heard.length), of: '5'}} }
+    case 'bus': { const x = s as BusS; return {key: x.late === 'on' ? k : `${k}.left`, vars: {n: String(x.on.length), of: String(x.packed.length)}} }
     case 'capo': { const x = s as CapoS; return {key: k, vars: {n: String(x.landed), of: String(Math.round(100 * loudness(x)))}} }
     default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
   }

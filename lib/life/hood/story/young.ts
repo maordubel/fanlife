@@ -67,7 +67,7 @@ export const YOUNG: Mission[] = ([
   {
     ...young, id: 'the-coach', age: 23, giver: 'kiosk', place: 'corner', day: 'matchday', template: 'away-day', fork: 'young-route',
     approaches: [
-      a('the-list', [go('corner')], [{bond: 'mate', n: 1}]),
+      a('the-list', [go('corner'), talk('mate', 'story.s.the-coach.mate')], [{bond: 'mate', n: 1}]),
       a('the-tin', [get('home', 'tin'), talk('kiosk', 'story.s.the-coach.kiosk')], [{bond: 'kiosk', n: 1}]),
       a('the-driver', [talk('neighbour', 'story.s.the-coach.neighbour')], [{bond: 'neighbour', n: 1}]),
     ],

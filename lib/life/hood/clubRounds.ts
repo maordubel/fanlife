@@ -11,7 +11,10 @@ export type Sheet = {day:string; name:string; q:SlipQuestion}
 export type Role='GK'|'DF'|'MF'|'FW'
 export type Man={id:string;name:string;from:number;roles:Role[];mystery:boolean}
 export type Ballot={id:string;prompt:string}
-export type Shelf = {men:Man[];polls:Ballot[];legends:boolean;rumble:boolean;/** the first year the café's table can be dealt from men who had arrived */rumbleFrom?:number|null;shirts:boolean;lineups:Sheet[]; club:string; version:string; clips:Clip[]; kits:boolean; quiz:boolean}
+/** the nights the club played abroad, for the café's board of the roads (lib/clubs/life/roads.ts) */
+export type Road = {id: string; y: number; vs: string; city: string; lat: number; lng: number; /** both names as a Hebrew reader knows them, when the record has them */ h?: readonly [vs: string, city: string]}
+export type RoadBook = {from: {lat: number; lng: number}; list: Road[]}
+export type Shelf = {roads?:RoadBook|null;men:Man[];polls:Ballot[];legends:boolean;rumble:boolean;/** the first year the café's table can be dealt from men who had arrived */rumbleFrom?:number|null;shirts:boolean;lineups:Sheet[]; club:string; version:string; clips:Clip[]; kits:boolean; quiz:boolean}
 export type Round = {kind:'legends';men:Man[]}|{kind:'cow';men:Man[];target:Man}|{kind:'vote';men:Man[];poll:Ballot}|{kind:'shirt';shirt:KitThing;q:SlipQuestion}|{kind:'rumble'}|{kind:'xi'; sheet:Sheet}|{kind:'goal'; clip:Clip}|{kind:'pairs'; shirts:KitThing[]}|{kind:'quiz'; q:SlipQuestion}
 /** the café's table is his from the year a whole one can be dealt without a man from the future */
 export const tableOpen=(shelf:Pick<Shelf,'rumble'|'rumbleFrom'>|null|undefined,year:number|null):boolean=>!!shelf?.rumble&&(year==null||shelf.rumbleFrom===undefined||(shelf.rumbleFrom!==null&&year>=shelf.rumbleFrom))
