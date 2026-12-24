@@ -25,7 +25,9 @@
 .quiet:disabled { opacity: .5; }
 
 /* ───── the hand ───── */
-.hand { position: sticky; inset-block-end: calc(-10px - var(--lg-safe-b, 0px)); z-index: 6; display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 16px; margin-inline: -18px; padding: 14px 18px calc(18px + var(--lg-safe-b, 0px)); border-block-start: 3px solid var(--lg-accent); background: linear-gradient(color-mix(in srgb, var(--lg-navy) 93%, transparent), var(--lg-navy)); box-shadow: 0 -18px 34px -14px color-mix(in srgb, var(--life-scene-black) 85%, transparent); animation: stIn .45s cubic-bezier(.2, .9, .2, 1) both; }
+.hand { position: sticky; inset-block-end: calc(-10px - var(--lg-safe-b, 0px)); z-index: 6; display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 18px; margin-inline: -18px; padding: 14px 18px calc(18px + var(--lg-safe-b, 0px)); border-block-start: 3px solid var(--lg-accent); background: var(--lg-navy); box-shadow: 0 -18px 34px -14px color-mix(in srgb, var(--life-scene-black) 85%, transparent); animation: stIn .45s cubic-bezier(.2, .9, .2, 1) both; }
+/* the stickers under the first one lean out towards the words: the words stand clear of them */
+.hand:has(.under) { gap: 30px; } .hand:has(.under) .go { padding-inline: 16px; } .hand:has(.under) .quiet { padding-inline: 11px; }
 .tray { position: relative; inline-size: 104px; aspect-ratio: 5 / 7; }
 .under, .backing, .sheet, .face { position: absolute; inset: 0; }
 .under { transform: translate(calc(var(--k) * 7px), calc(var(--k) * -5px)) rotate(calc(var(--k) * 5deg)); z-index: calc(2 - var(--k)); filter: brightness(calc(1 - var(--k) * .16)); }
@@ -71,6 +73,7 @@
 @media (min-width: 900px) {
   .found > span:first-child { inline-size: 132px; }
   .hand { position: static; grid-column: 3; grid-template-columns: 1fr; justify-items: center; gap: 14px; margin: 0; padding: 22px 18px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--lg-navy-3) 80%, transparent); box-shadow: inset 0 3px 0 var(--lg-accent); }
+  .hand:has(.under) { gap: 20px; }
   .tray { inline-size: 172px; }
   .say { justify-items: center; text-align: center; }
   .say b { justify-self: center; }

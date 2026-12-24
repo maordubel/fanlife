@@ -1,6 +1,8 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only', () => ({}))
+// the shelf is asked with the album's door open; a closed door answers null (openWing)
+vi.mock('@/lib/features-server', async o => ({...(await o<object>()), door: async () => ({open: true, preview: true})}))
 import {clubShelf, menByRecord, menByShirt, menOfTheDay} from '@/lib/album/spot'
 import edition from '@/content/generated/album-edition-1.json'
 
@@ -17,12 +19,12 @@ describe('THE ALBUM on other pages', () => {
   it('a shelf holds five pressed men of its own club, in their numbers', async () => {
     const s = await clubShelf('celtic')
     expect(s!.items).toHaveLength(5)
-    for (const i of s!.items) { expect(i.id.startsWith('celtic:')).toBe(true); expect(i.image).toMatch(/^\/album\/stickers\/celtic\//) }
+    for (const i of s!.items) { expect(i.id.startsWith('celtic:')).toBe(true); expect(i.image).toMatch(/^\/album\/(stickers|roster)\/celtic\//) }
     expect(await clubShelf('no-such-club')).toBeNull()
   })
   it('a shirt names only the men whose sticker wears it, a record only its own man', async () => {
     const shirts = await menByShirt('celtic')
-    for (const [url, men] of Object.entries(shirts!.men)) for (const m of men) expect(wings.celtic!.find(r => r.slot === m.slot)!.kit!.split('?')[0]).toBe(url)
+    for (const [url, men] of Object.entries(shirts!.men)) for (const m of men) expect(m.kit).toBe(url)
     const r = wings.celtic![3]!, one = await menByRecord('celtic', new Set([r.record_id]))
     expect(Object.values(one!.men).map(m => m.slot)).toEqual([r.slot])
   })

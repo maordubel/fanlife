@@ -526,5 +526,7 @@ export const addHoodWords = (w: Record<string, string>): void => { Object.assign
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = tr(key) ?? HOOD_WORDS[key] ?? key
-  return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
+  // inside a Hebrew line a season (1986–87) is one left-to-right thing, or it is read as 87–1986 (24.12.2026)
+  const rtl = /[\u0590-\u05ff]/.test(s)
+  return s.replace(/\{(\w+)\}/g, (_, k: string) => { const v = vars[k]; return v === undefined ? `{${k}}` : rtl && /^\d{4}[–-]\d{2,4}$/.test(v) ? `\u2066${v}\u2069` : v })
 }
