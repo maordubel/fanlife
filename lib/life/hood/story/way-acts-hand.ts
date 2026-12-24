@@ -174,7 +174,7 @@ const HAND: Readonly<Record<string, string>> = {
   'away-the-list/the-list': 'programme-hunt ticket-desk',
   'r-way-s1/the-board': 'programme-hunt fanzine-deadline',
   'street-taxi/the-signs': 'kit-detective programme-hunt',
-  'stp-ink-runs/stencil': 'print-room cloth-roll',
+  'stp-ink-runs/stencil': 'banner-crew',
   'cel-two-names/promised-seat': 'find-my-people lost-scarf',
   'r-ter-s4/the-sign': 'spot-the-shirt four-sightlines',
   'zri-which-cup/unpick': 'cuff-roll',

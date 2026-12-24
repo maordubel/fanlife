@@ -152,6 +152,8 @@ export const TRACK_FACTS: Readonly<Record<string, TrackFacts>> = {
   'aek-return-it': {},
   'aek-six-results': {comp: 'UEFA Champions League', scorers: [['Vasilis Tsiartas', 6], ['Christos Maladenis', 25], ['Demis Nikolaidis', 28]]},
   'pao-circle': {scorers: [['Dimitrios Saravakos', 50]]},
+  // filed under a later competition's name (the 1985 UEFA Cup), so no label is printed
+  'pao-the-roof': {scorers: [['Dimitrios Saravakos', 51]]},
   'pao-first-to-see': {scorers: [['Evangelos Vlachos', 22], ['Evangelos Vlachos', 37], ['Konstantinos Antoniou', 55], ['Konstantinos Mavridis', 65], ['Kostas Batsinilas', 82]]},
   // the row files the 1992 UEFA Cup night under the later competition's name, so no label is printed
   'pao-the-chair': {},
