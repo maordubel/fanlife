@@ -194,11 +194,12 @@ const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >=
 export const solidThings = (p: VenuePlan): (Rect & {h: number})[] => [...p.things.filter(t => SOLID.has(t.shape)), ...p.dress.flatMap(q => (q.rect ? [{...q.rect, h: q.h ?? 0.8}] : []))]
 /** a place's front is a wall, and so are its two corners, and he goes in and out by its door (the real cities draw a front and
  *  leave the ground under it open): where he is held beside the door, on whichever side of the wall he is, or null */
-export const FRONT_HOLD = 0.3, SIDE_HOLD = 0.15, CORNER = 1.6
+/** from the street he is held farther out than from the room: the painted wall stands 17 cm before the line, and with his back against it the lens looked from inside the house (review, 25.12.2026) */
+export const FRONT_HOLD = 0.3, STREET_HOLD = 0.55, SIDE_HOLD = 0.15, CORNER = 1.6
 export function frontHeld(p: Pick<VenuePlan, 'door' | 'lot' | 'frontZ' | 'dir' | 'rooms'>, x: number, z: number): {x: number; z: number} | null {
   if (p.rooms[0]?.open) return null
   const deep = (z - p.frontZ) * p.dir, wide = deep <= 0 ? SIDE_HOLD : 0 // (from the street the wall is as wide as its corners' hold, or he slips in between the two)
-  if (Math.abs(deep) < FRONT_HOLD && x >= p.lot.x0 - wide && x <= p.lot.x1 + wide && Math.abs(x - p.door.x) >= p.door.w / 2) return {x, z: p.frontZ + p.dir * (deep < 0 ? -FRONT_HOLD : FRONT_HOLD)}
+  if (deep > -STREET_HOLD && deep < FRONT_HOLD && x >= p.lot.x0 - wide && x <= p.lot.x1 + wide && Math.abs(x - p.door.x) >= p.door.w / 2) return {x, z: p.frontZ + p.dir * (deep < 0 ? -STREET_HOLD : FRONT_HOLD)}
   if (deep > 0 && deep < CORNER) for (const at of [p.lot.x0, p.lot.x1]) if (Math.abs(x - at) < SIDE_HOLD) return {x: at + (x < at ? -SIDE_HOLD : SIDE_HOLD), z}
   return null
 }

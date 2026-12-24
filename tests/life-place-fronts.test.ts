@@ -11,9 +11,9 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {openGround} from '@/lib/life/rush/sim'
 import {startHood, stepHood} from '@/lib/life/hood/run'
-import {heldAt, HOMES, homesShut} from '@/lib/life/hood/homesShown'
+import {DOOR_HOLD, heldAt, HOMES, homesShut} from '@/lib/life/hood/homesShown'
 import {outOfShut, restore, snapshot} from '@/lib/life/hood/save'
-import {frontHeld, inVenue, VENUES, venuePlan, type VenuePlan} from '@/lib/life/hood/places/venue'
+import {FRONT_HOLD, frontHeld, inVenue, STREET_HOLD, VENUES, venuePlan, type VenuePlan} from '@/lib/life/hood/places/venue'
 
 const HOUSES = VENUES.filter(v => v !== 'park'), INK: Ink = {p: '#c8201f', s: '#ffffff', gr: false}, PLAIN: Ink = {p: '#808080', s: '#909090', gr: false}
 /** a canvas that writes down what is painted on it */
@@ -112,6 +112,11 @@ describe('LIFE · a front is a wall (rule life-place-fronts §7)', () => {
           expect(inVenue(v, back.sim.x, back.sim.z), `${id} ${k} ${x} ${u}`).toBe(false); expect(openGround(lv, back.sim.x, back.sim.z)).toBe(true)
           const z = heldAt(v, back.sim.x, back.sim.z); if (z !== null) expect((z - v.frontZ) * v.dir, 'held on the street side').toBeLessThan(0) } }
     }
+  })
+  it('from the street he is held a step off the painted wall, so the lens has it behind him and not in front', () => {
+    const v = venuePlan('cafe', 100, 200, 1), x = v.lot.x0 + 0.6
+    expect(frontHeld(v, x, v.frontZ - 0.2)).toEqual({x, z: v.frontZ - STREET_HOLD}); expect(STREET_HOLD - 0.17).toBeGreaterThan(0.35)
+    expect(frontHeld(v, x, v.frontZ + 0.2)).toEqual({x, z: v.frontZ + FRONT_HOLD}); expect(DOOR_HOLD).toBe(STREET_HOLD)
   })
   it('no way in between a front and its corner', () => {
     const v = venuePlan('cafe', 100, 200, 1)
