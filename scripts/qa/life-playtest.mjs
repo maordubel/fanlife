@@ -37,14 +37,17 @@ try {
     await page.goto(`${base}/qa/life-world?club=${club}&start=play&quality=lite&city=1&filmrate=0`, {waitUntil: 'domcontentloaded', timeout: 300000})
     await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
     await sleep(6000)
-    const settle = async (tries = 40) => { for (let k = 0; k < tries; k++) {
+    const settle = async () => { for (let k = 0; k < 40; k++) {
       const o = await ev(() => ({sc: window.__hoodShell.screen, talk: !!document.querySelector('[data-life="hood-talk"]'), dlg: !!document.querySelector('[role="dialog"]:not([data-life="report-panel"])')}))
       if (o && o.sc === 'playing' && !o.talk && !o.dlg) return true
       await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume|leave/i.test(`${b.textContent || ''} ${b.getAttribute('aria-label') || ''}`)); b?.click() })
       if (o && o.sc === 'pause') await ev(() => window.__hoodShell.go({t: 'resume'}))
       await sleep(1200) } return false }
+    // the loading screen first, however long a busy runner takes over it: the count below is for what stands between it and the street
+    // (24.12.2026: the screen was still loading when the forty tries ran out, and every later check of that city passed)
+    await page.waitForFunction(() => window.__hoodShell.screen !== 'boot', null, {timeout: 600000, polling: 1000}).catch(() => {})
     // (a miss says what was on the glass)
-    check(club, 'reaches free play', await settle(75), {on: await ev(() => ({screen: window.__hoodShell.screen, dialog: document.querySelector('[role="dialog"]')?.getAttribute('data-life') ?? null, buttons: [...document.querySelectorAll('button')].filter(b => b.offsetParent).slice(0, 8).map(b => b.getAttribute('data-life') ?? b.textContent)}))})
+    check(club, 'reaches free play', await settle(), {on: await ev(() => ({screen: window.__hoodShell.screen, dialog: document.querySelector('[role="dialog"]')?.getAttribute('data-life') ?? null, buttons: [...document.querySelectorAll('button')].filter(b => b.offsetParent).slice(0, 8).map(b => b.getAttribute('data-life') ?? b.textContent)}))})
     await shot('0-start')
     // helpers in the page: the district's footprints, the sim, a walk by the real keys
     await ev(() => {
@@ -101,9 +104,9 @@ try {
     await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')); await sleep(9000)
     // (a busy runner opens it later than nine seconds: 23.12.2026, it was on the picture a moment after the look)
     // (set down at the pitch, its own talk can open between the look for one and the act, and hold the glass until he answers it, so the act
-    // never shows: answer it, and ask for the act again; 23.12.2026, Athens)
+    // never shows: answer it, and ask for the act again; 23.12.2026, Athens. A film of the street holds it the same way; 24.12.2026)
     for (let k = 0; k < 40 && !(await ev(() => !!window.__act3d?.frame())); k++) {
-      if (await ev(() => window.__hoodShell.screen === 'dialogue' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')) }
+      if (await ev(() => window.__hoodShell.screen !== 'playing' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')) }
       await sleep(1500) }
     const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {anchor: f.anchor, sim: {x: s.x, z: s.z}, open: window.__hood ? null : null} : null })
     const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null

@@ -69266,10 +69266,10 @@
   },
   "partizan-belgrade": {
    "quotaMode": "full",
-   "size": 624,
+   "size": 627,
    "quota": {
-    "1": 221,
-    "2": 218,
+    "1": 223,
+    "2": 219,
     "3": 125,
     "4": 50,
     "5": 10
@@ -74266,6 +74266,30 @@
      "assignment": "auto",
      "rationale": "score 0.004 (strength 55 · years 20 · goals 15 · terrace 10, parts on file only)",
      "reviewedAt": "2026-11-24"
+    },
+    "partizan-belgrade:daily-player-917da8985aae5962ca2f032f": {
+     "priceM": 2,
+     "priceTier": "REGULAR",
+     "locked": false,
+     "assignment": "new-member",
+     "rationale": "Daily research added a documented first-team player.",
+     "reviewedAt": "2026-12-24"
+    },
+    "partizan-belgrade:daily-player-106721430f5cdbb7f0daeadd": {
+     "priceM": 1,
+     "priceTier": "REST",
+     "locked": false,
+     "assignment": "new-member",
+     "rationale": "Daily research added a documented first-team player.",
+     "reviewedAt": "2026-12-24"
+    },
+    "partizan-belgrade:daily-player-8cf2a106a139a12f53d0164d": {
+     "priceM": 1,
+     "priceTier": "REST",
+     "locked": false,
+     "assignment": "new-member",
+     "rationale": "Daily research added a documented first-team player.",
+     "reviewedAt": "2026-12-24"
     }
    }
   }

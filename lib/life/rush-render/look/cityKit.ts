@@ -160,6 +160,11 @@ export function setCityPack(l: PackLoader | null) { PACKS.clear(); LOAD = l ?? f
 /** one download for the visit; one that failed is forgotten, so the next ask fetches again */
 const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOAD(lite).catch(() => null); const q = p; PACKS.set(lite, q); void q.then(r => { if (!r && PACKS.get(lite) === q) PACKS.delete(lite) }) } return p }
 
+/** the road picture's part with no patch and no crack in it (tiles.py `ground`: clear whichever way up the file is read), and where the patches show */
+export const ROAD_FREE = {x: .24, y: .68, w: .28, h: .63}
+const ROAD_PLAIN = `vec2 roadPlain(vec2 p) { vec2 q = p / vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}); return vec2(${ROAD_FREE.x}, ${ROAD_FREE.y}) + abs(fract(q * .5) * 2. - 1.) * vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}); }
+float roadMended(vec2 p) { return smoothstep(.38, .46, sin(p.x * 1.9 + 2. * sin(p.y * .7)) * sin(p.y * 2.3 + 2. * sin(p.x * .9))); }
+`
 /** a picture for the ground from the same set: `pave` (4 m) or `road` (8 m) */
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; /** or how often the picture repeats over the whole piece */ times?: [number, number]; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
@@ -175,12 +180,16 @@ export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road',
     put('map', 'col', true); put('normalMap', 'nr', false)
   } else { m.map = t('col', true); m.normalMap = t('nr', false); m.color.copy(to) }
   m.normalScale.setScalar(0.8); m.roughnessMap = null; m.userData.cityGround = true
-  // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes
-  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  // the same four metres never look the same twice: a slow stain over the paving, read from the picture's own small sizes.
+  // A road is worn grey with a mended patch here and there: its picture carries three patches in every eight metres, so most
+  // of it is read from the part with none (that part laid back and forth, its clouds evened out), and the patches show on about a fifth of it
+  m.onBeforeCompile = s => { s.fragmentShader = (name === 'road' ? s.fragmentShader.replace('#include <common>', '#include <common>\n' + ROAD_PLAIN)
+    .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('vNormalMapUv', 'roadPlain(vNormalMapUv)')) : s.fragmentShader).replace('#include <map_fragment>', `#include <map_fragment>
     #ifdef USE_MAP
-    { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, .62, 1.4); }
+    ${name === 'road' ? '{ vec2 q = roadPlain(vMapUv); vec3 worn = texture2D(map, q).rgb * mix(1., textureLod(map, q, 12.).g / max(texture2D(map, q, 5.).g, .01), .8); diffuseColor.rgb = diffuse * mix(worn, sampledDiffuseColor.rgb, roadMended(vMapUv)); }' : ''}
+    { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, ${name === 'pave' ? '.62, 1.4' : '.8, 1.2'}); }
     #endif`) }
-  m.customProgramCacheKey = () => 'life-city-ground-' + name; m.needsUpdate = true
+  m.customProgramCacheKey = () => 'life-city-ground-2-' + name; m.needsUpdate = true
 }
 
 async function fetchPack(lite: boolean): Promise<Pack | null> {
