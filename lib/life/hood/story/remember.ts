@@ -263,7 +263,7 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...(['careful', 'torn'] as const).map(v => ({mission: 'f06-envelope', when: is('script:F06:opened', v), key: `story.mem.act.packet.${v}`})),
   {mission: 'f07-holder', when: is('script:F06:opened', 'torn'), key: 'story.mem.act.packet.torn-later'},
   {mission: 'f09-place', when: s => ((s.flags['script:F09:echo'] as number) ?? 0) >= 2, key: 'story.mem.act.echo.in-time'},
-  {mission: 'f11-last', when: is('script:F11:timetable', 'read'), key: 'story.mem.act.timetable.read'},
+  {mission: 'f11-last', when: is('script:F18:call', 'early'), key: 'story.mem.act.night-call'},
   // the story's own mini-games (acts/scenes: street football, the rail, the fare)
   ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: is('script:KID:street', v), key: `story.mem.act.street.${v}`}))),
   ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: is('script:LATE:rail', v), key: `story.mem.act.rail.${v}`})),

@@ -57,9 +57,9 @@ const BEATS: Readonly<Record<BioId, {ways: [string, ReturnType<typeof go>[]][]; 
 
 /** each beat's real act, opened by its step line (`index.ts → actAfterSay`) */
 export const BIO_ACTS: Readonly<Record<string, import('./types').ActId>> = {
-  [sw('yard', 'trials')]: 'combo-two', [sw('kiosk', 'ledger')]: 'spot-the-shirt', [sw('kiosk', 'tin')]: 'spot-the-shirt', [sw('crew', 'follow')]: 'find-my-people',
-  [sw('maker', 'drum')]: 'tifo-mosaic', [sw('hall', 'chairs')]: 'four-sightlines', [sw('music', 'soundcheck')]: 'terrace-echo', [sw('away', 'manifest')]: 'last-bus',
-  [sw('family', 'step')]: 'radio-dial', [sw('family', 'table')]: 'radio-dial',
+  [sw('yard', 'trials')]: 'combo-two', [sw('kiosk', 'ledger')]: 'ticket-desk', [sw('kiosk', 'tin')]: 'packet-open', [sw('crew', 'follow')]: 'find-my-people',
+  [sw('maker', 'drum')]: 'encore-beat', [sw('hall', 'chairs')]: 'shirt-rescue', [sw('music', 'soundcheck')]: 'terrace-echo', [sw('away', 'manifest')]: 'ticket-desk',
+  [sw('family', 'step')]: 'four-sightlines', [sw('family', 'table')]: 'radio-dial',
 }
 
 /** the eight beats as small jobs: open only on a life that leans that way, once */

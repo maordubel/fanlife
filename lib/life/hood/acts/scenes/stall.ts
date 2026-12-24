@@ -111,6 +111,10 @@ export const kitScene = {
         if (i === 2) { shade(g, 20, 10, 0.55); g.fillStyle = club; rr(g, cx - pw * 0.42, cy - 60 * u, pw * 0.84, 130 * u, 8 * u); g.fill(); noShadow(g); g.fillStyle = LOOK.paper; g.fillRect(cx - 8 * u, cy - 60 * u, 16 * u, 130 * u); g.fillRect(cx - pw * 0.42, cy - 4 * u, pw * 0.84, 16 * u) }
         else if (i === 0) { shade(g, 20, 10, 0.55); g.fillStyle = mix(LOOK.paperDark, LOOK.wood, 0.4); rr(g, cx - pw * 0.42, cy - 60 * u, pw * 0.84, 130 * u, 6 * u); g.fill(); noShadow(g); g.strokeStyle = alpha(LOOK.inkDark, 0.4); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(cx - pw * 0.42, cy - 40 * u); g.lineTo(cx + pw * 0.42, cy - 40 * u); g.stroke() }
         else { g.strokeStyle = alpha(LOOK.paper, 0.4); g.setLineDash([10 * u, 8 * u]); g.lineWidth = 3 * u; rr(g, cx - pw * 0.42, cy - 60 * u, pw * 0.84, 130 * u, 10 * u); g.stroke(); g.setLineDash([]) }
+      } else if (s.v === 'match') {
+        // a tray for each mark, the mark itself painted on its lip
+        shade(g, 20, 10, 0.55); g.fillStyle = mix(LOOK.wood, LOOK.woodDark, 0.4); rr(g, cx - pw * 0.44, cy - 62 * u, pw * 0.88, 134 * u, 10 * u); g.fill(); noShadow(g)
+        g.fillStyle = mix(LOOK.woodLight, LOOK.paper, 0.2); rr(g, cx - pw * 0.38, cy - 50 * u, pw * 0.76, 110 * u, 6 * u); g.fill(); markOf(g, i, cx, cy + 6 * u, 34 * u, LOOK.inkDark)
       } else {
         // a volunteer: head and shoulders, the job cards he holds in front of him; gone when he leaves
         sprite(g, (['f-man', 'f-mum', 'f-old'] as const)[i % 3]!, cx, cy + 74 * u, {h: 196 * u, tint: COATS[i * 2]!, melt: true})
@@ -126,6 +130,7 @@ export const kitScene = {
       g.save(); g.translate(x, y); if (!fx.reduced) g.scale(1 + 0.15 * sq, 1 - 0.1 * sq); g.translate(-x, -y)
       if (s.v === 'coins') { coin(g, x, y, 30 * u, k.kind === 1 ? 'copper' : 'silver', {lift: held ? 1 : 0, seed: k.id}); if (k.kind === 1) { g.strokeStyle = LOOK.inkDark; g.lineWidth = 4 * u; g.beginPath(); g.moveTo(x + 14 * u, y - 18 * u); g.lineTo(x + 24 * u, y - 8 * u); g.stroke() } else { g.fillStyle = alpha(LOOK.white, 0.6 + 0.4 * Math.sin(now * 3 + k.id)); g.beginPath(); g.ellipse(x - 8 * u, y - 12 * u, 10 * u, 3 * u, -0.6, 0, TAU); g.fill() } }
       else if (s.v === 'wages') { paper(g, x, y, 110 * u, 56 * u, {color: mix(LOOK.feltLit, LOOK.paper, 0.45), rot: (hash(k.id) - 0.5) * 0.3, lift: held ? 1 : 0}); disc(g, x, y, 14 * u, alpha(LOOK.felt, 0.8)) }
+      else if (s.v === 'match') { paper(g, x, y, 92 * u, 108 * u, {rot: (hash(k.id) - 0.5) * 0.24, lift: held ? 1 : 0}); markOf(g, k.kind, x, y - 8 * u, 24 * u, LOOK.inkBlue); g.fillStyle = alpha(LOOK.inkDark, 0.35); g.fillRect(x - 28 * u, y + 28 * u, 56 * u, 4 * u); g.fillRect(x - 28 * u, y + 38 * u, 38 * u, 4 * u) }
       else if (s.v === 'shirts') shirt(g, x, y, 100 * u, {club, second: sec, sh: {stripes: 3, collar: 'round', badge: 'left'}, stitched: k.mark, lift: held ? 1 : 0})
       else { paper(g, x, y, 90 * u, 64 * u, {rot: (hash(k.id) - 0.5) * 0.3, lift: held ? 1 : 0}); for (let q = 0; q < 3; q++) { g.fillStyle = alpha(LOOK.inkBlue, 0.7); g.fillRect(x - 30 * u, y - 14 * u + q * 12 * u, (40 + hash(k.id + q) * 20) * u, 4 * u) } }
       g.restore()
@@ -134,11 +139,53 @@ export const kitScene = {
   },
 }
 
+/** the three marks things are paired by: a ring, a cross, a triangle (a shape each, never only a colour) */
+function markOf(g: G, k: number, x: number, y: number, r: number, color: string): void {
+  g.strokeStyle = color; g.lineWidth = Math.max(1.4, r * 0.2); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath()
+  if (k === 0) g.arc(x, y, r, 0, TAU)
+  else if (k === 1) { g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r) }
+  else { g.moveTo(x, y - r); g.lineTo(x + r, y + r * 0.8); g.lineTo(x - r, y + r * 0.8); g.closePath() }
+  g.stroke()
+}
+
+/** the page under the loupe: a printed sheet in columns, and the small pencil mark somebody left by one line */
+function pageScene(g: G, W: number, H: number, s: Hunt, ink: Ink, now: number, fx: Fx): void {
+  const u = W / 640, px = W * 0.06, py = H * 0.04, pw = W * 0.88, ph = H * 0.6
+  const sheet = () => {
+    g.fillStyle = mix(LOOK.paper, LOOK.paperShade, 0.35); g.fillRect(px, py, pw, ph)
+    g.fillStyle = alpha(LOOK.inkDark, 0.82); g.fillRect(px + 24 * u, py + 22 * u, pw * 0.62, 20 * u); g.fillRect(px + 24 * u, py + 50 * u, pw * 0.4, 9 * u)
+    g.fillStyle = alpha(LOOK.inkDark, 0.5); g.fillRect(px + 24 * u, py + 74 * u, pw - 48 * u, 2 * u)
+    const cw = (pw - 72 * u) / 3
+    for (let c = 0; c < 3; c++) for (let l = 0; l < 26; l++) {
+      const y = py + (90 + l * 15) * u; if (y > py + ph - 20 * u) break
+      g.fillStyle = alpha(LOOK.inkDark, 0.3 + hash(c * 31 + l) * 0.2); g.fillRect(px + 24 * u + c * (cw + 12 * u), y, cw * (hash(c * 7 + l * 3) < 0.2 ? 0.55 : 0.86 + hash(l + c) * 0.12), 5 * u)
+    }
+    markOf(g, s.correct, W * s.spot.x, H * s.spot.y, 5.5 * u, alpha(LOOK.inkBlue, 0.62))
+  }
+  shade(g, 30 * u, 16 * u, 0.55); g.fillStyle = LOOK.paper; g.fillRect(px - 4 * u, py - 4 * u, pw + 8 * u, ph + 8 * u); noShadow(g)
+  sheet()
+  // two slips below, a mark on each: one of them is the pencil's
+  for (const side of [0, 1] as const) {
+    const cx = W * (side ? 0.73 : 0.27), cy = H * 0.82
+    paper(g, cx, cy, W * 0.36, H * 0.2, {rot: side ? 0.04 : -0.04})
+    markOf(g, side, cx, cy, 34 * u, LOOK.inkDark)
+    if (s.phase === 'slip' && !s.done) beacon(g, cx, cy, 90 * u, now + side * 0.5, ink.accent, fx.reduced)
+    if (s.done && s.phase === 'slip' && side === s.correct) verdictMark(g, cx, cy, 34 * u, true, ink.accent)
+  }
+  if (s.phase === 'line' && !s.done) {
+    const warm = huntWarmth(s), beat = Math.max(0, 1 - s.beat * 3)
+    loupe(g, s.loupe.x * W, s.loupe.y * H, W * 0.13, 2.6, sheet, {pulse: beat * (0.3 + 0.7 * warm), color: warm > 0.6 ? ink.accent : LOOK.glow})
+    if (s.dwell > 0) { g.strokeStyle = ink.accent; g.lineWidth = 7 * u; g.beginPath(); g.arc(s.loupe.x * W, s.loupe.y * H, W * 0.155, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, s.dwell / 0.8)); g.stroke() }
+  }
+  vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
+}
+
 export const huntScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Hunt, u = W / 640, club = clubOf(ink)
     tabletop(g, W, H, {seed: 4, lamp: {x: 0.5, y: 0.35}})
+    if (s.v === 'page') { pageScene(g, W, H, s, ink, now, fx); return }
     // the programme open on the table: a sepia team photo filling its page
     const px = W * 0.06, py = H * 0.04, pw = W * 0.88, ph = H * 0.6
     const photo = () => {

@@ -256,7 +256,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/jug` | jug | any | every club | 2100 | 114 | 0.27 · 0.21 · 0.17 | partizan-belgrade, local, home |
 | `props/kettle` | kettle | any | every club | 5432 | 287 | 0.32 · 0.3 · 0.25 | home |
 | `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | home, where, worker-talks.gen +5 |
-| `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | venueDress, routes, grown +2 |
+| `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | venueDress, hapoel-tel-aviv, panathinaikos +4 |
 | `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | home, side, routesB +1 |
 | `props/lemon` | lemon | any | every club | 1600 | 207 | 0.07 · 0.1 · 0.07 | home |
 | `props/long-life-food` | long, life, food | any | every club | 1644 | 227 | 0.52 · 0.24 · 0.11 | **not named in code** |

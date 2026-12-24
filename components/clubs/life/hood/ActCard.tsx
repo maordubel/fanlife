@@ -28,13 +28,16 @@ import {drawJuice, juiceCues, juiceEnd, juiceStep, juiceTouch, newJuice, shakeAt
 import {extraDef, isExtra, type Fx, type Ink} from '@/lib/life/hood/acts/registry'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
+import {HANDS_WORDS} from '@/lib/life/hood/story/script/words-hands'
 import css from './hood.module.css'
 
 type W = (k: string, extra?: Record<string, string>) => string
 /** how many more goes an act offers after a scrappy or missed end */
 export const ACT_AGAIN = 2
 
-export function ActCard({w, act, seed, mode, v, level = 0, reduced = false, stage, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; /** where it is played (`acts/stage.ts → actStage`): the room behind it, in this club's own pictures */ stage?: ActStage; onDone: (r: ActResult) => void}) {
+export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false, stage, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; /** where it is played (`acts/stage.ts → actStage`): the room behind it, in this club's own pictures */ stage?: ActStage; onDone: (r: ActResult) => void}) {
+  // a plain table (`match`, `page`) says its own title, goal and guide
+  const w: W = (k, extra) => { const pre = `story.act.${act}.`, own = v && k.startsWith(pre) ? `${pre}${v}.${k.slice(pre.length)}` : ''; return say(own in HANDS_WORDS ? own : k, extra) }
   const grip=useRef<Grip>({})
   const cv = useRef<HTMLCanvasElement>(null), pic = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null)
   const scene = sceneOf(act), px = scene ? {w: SCENE_PX.w, h: Math.round(SCENE_PX.w / scene.aspect)} : extraDef(act)?.px ?? SCENE_PX

@@ -69,7 +69,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'change', fx: [sf('F16', 'end', 'changed'), {money: -2}]},
       {id: 'stay', fx: [sf('F16', 'end', 'abroad'), {flag: 'story:route:far'}, lean('away')]}]},
     converge: go('corner'), aftermath: [sf('F16', 'went-out')],
-    acts: {[s('f16-bigger', 'board')]: 'last-bus'}},
+    acts: {[s('f16-bigger', 'board')]: 'coin-count'}},
   /* F17 — almost */
   {id: 'f17-almost', scenes: ['F17-S1', 'F17-S4', 'F17-S2', 'F17-S3'], age: 28, giver: ['mate', 'mate'], place: 'ground', day: 'matchday', after: 'f16-bigger', mood: 'fast', verbs: ['four-journeys', 'four-sightlines', 'fanzine-deadline'], fail: 'soft',
     ways: [
@@ -253,7 +253,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
       {id: 'pass', fx: [sf('F29', 'fate', 'passed'), owner('page-piece', 'mate'), {bond: 'mate', n: 2}]},
       {id: 'carry', fx: [sf('F29', 'fate', 'carry'), {bond: 'mate', n: 1}]}]},
     converge: go('home'), aftermath: [{keep: 'the-open-page'}],
-    acts: {[s('f29-open-page', 'box')]: 'shirt-rescue'}},
+    acts: {[s('f29-open-page', 'box')]: 'cuff-roll'}},
   /* F30 — who holds the tickets */
   {id: 'f30-tickets', scenes: ['F30-S1', 'F30-S2', 'F30-S3'], age: 58, giver: ['mate', 'mate'], place: 'home', day: 'any', after: 'f29-open-page', mood: 'slow', verbs: ['banner-crew', 'four-journeys', 'kit-detective'], fail: 'none',
     ways: [

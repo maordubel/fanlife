@@ -23,6 +23,20 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.open-radio.c': [b('radio', 'cable.1', {as: 'radio', cut: true}), b('dad', 'cable.2', {as: 'shout', over: true, mood: 'surprised', gesture: 'point'}), b('dad', 'cable.3', {mood: 'worried'})],
   'story.s.open-radio.end': [b('dad', 'found.1', {as: 'whisper', mood: 'surprised', gesture: 'nod'}), b('dad', 'found.2', {mood: 'smile'}), b('hero', 'found.3', {shot: 'close'}), b('dad', 'found.4', {as: 'whisper', mood: 'proud', gesture: 'ruffle', shot: 'close'})],
 
+  /* ── the night on the roof (chapter 5): one radio, one building, and the only one light enough to climb. In both lives; Dad comes home wet in the first ── */
+  'story.m.hta-the-roof.offer': [b('radio', 'roof.1', {as: 'radio', cut: true}), b('neighbour', 'roof.2', {as: 'shout', over: true, mood: 'worried', gesture: 'open'}), b('neighbour', 'roof.3', {mood: 'worried', gesture: 'point'}), b('hero', 'roof.4', {shot: 'close'}), b('neighbour', 'roof.5', {mood: 'worried', gesture: 'shrug'}), b('neighbour', 'roof.6', {as: 'whisper', mood: 'smile', gesture: 'shoulder', shot: 'two'})],
+  'story.m.hta-the-roof.again': [b('neighbour', 'roof.again.1', {mood: 'worried', gesture: 'point'}), b('neighbour', 'roof.again.2', {mood: 'smile', gesture: 'shrug'})],
+  'story.s.hta-the-roof.ladder': [b('neighbour', 'roof.ladder.1', {mood: 'warm'}), b('hero', 'roof.ladder.2', {shot: 'close'}), b('neighbour', 'roof.ladder.3', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.s.hta-the-roof.tape': [b('mate', 'roof.tape.1', {as: 'whisper', mood: 'worried', gesture: 'shrug'}), b('hero', 'roof.tape.2', {}), b('mate', 'roof.tape.3', {mood: 'worried', gesture: 'point'})],
+  'story.s.hta-the-roof.end': [b('neighbour', 'roof.end.1', {mood: 'warm', gesture: 'shoulder'}), b('neighbour', 'roof.end.2', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
+  'story.m.hta-the-roof.c': [b('hero', 'roof.c.1', {as: 'thought', shot: 'close'}), b('dad', 'roof.c.2', {as: 'whisper', mood: 'smile', shot: 'two'})],
+  'story.m.pao-the-roof.offer': [b('radio', 'roof.1', {as: 'radio', cut: true}), b('neighbour', 'roof.2', {as: 'shout', over: true, mood: 'worried', gesture: 'open'}), b('neighbour', 'roof.3b', {mood: 'worried', gesture: 'point'}), b('hero', 'roof.4', {shot: 'close'}), b('neighbour', 'roof.5', {mood: 'worried', gesture: 'shrug'}), b('neighbour', 'roof.6', {as: 'whisper', mood: 'smile', gesture: 'shoulder', shot: 'two'})],
+  'story.m.pao-the-roof.again': [b('neighbour', 'roof.again.1', {mood: 'worried', gesture: 'point'}), b('neighbour', 'roof.again.2', {mood: 'smile', gesture: 'shrug'})],
+  'story.s.pao-the-roof.ladder': [b('neighbour', 'roof.ladder.1', {mood: 'warm'}), b('hero', 'roof.ladder.2', {shot: 'close'}), b('neighbour', 'roof.ladder.3', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.s.pao-the-roof.tape': [b('mate', 'roof.tape.1', {as: 'whisper', mood: 'worried', gesture: 'shrug'}), b('hero', 'roof.tape.2', {}), b('mate', 'roof.tape.3', {mood: 'worried', gesture: 'point'})],
+  'story.s.pao-the-roof.end': [b('neighbour', 'roof.end.1', {mood: 'warm', gesture: 'shoulder'}), b('neighbour', 'roof.end.2', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
+  'story.m.pao-the-roof.c': [b('hero', 'roof.mum.1', {as: 'thought', shot: 'close'}), b('hero', 'roof.mum.2', {as: 'thought'})],
+
   /* ── with Dad, on the way to a match (S1E3): two tickets, a hand, a place to meet, and the song that is already on ── */
   'story.m.the-way-in.offer': [b('dad', 'two.1', {mood: 'smile', gesture: 'give', prop: 'ticket'}), b('hero', 'two.2', {}), b('dad', 'two.3', {mood: 'smile', gesture: 'shrug'}), b('hero', 'two.4', {as: 'whisper', shot: 'close'}), b('dad', 'two.5', {mood: 'proud', gesture: 'shoulder', shot: 'two'})],
   'story.s.the-way-in.dad': [b('dad', 'road.1', {mood: 'warm', gesture: 'open'}), b('hero', 'road.2', {shot: 'close'}), b('dad', 'road.3', {mood: 'laugh', gesture: 'shoulder', shot: 'two'}), b('hero', 'road.4', {}), b('dad', 'road.5', {mood: 'neutral', gesture: 'point'}), b('dad', 'road.6', {as: 'shout', mood: 'laugh', gesture: 'cheer'})],

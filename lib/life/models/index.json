@@ -7406,6 +7406,8 @@
    "source": "https://polyhaven.com/a/wooden_ladder",
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/hood/story/tracks/hapoel-tel-aviv.ts",
+    "lib/life/hood/story/tracks/panathinaikos.ts",
     "lib/life/routes.ts",
     "lib/life/universal/screenplay/master/grown.ts",
     "lib/life/universal/screenplay/master/youth.ts",

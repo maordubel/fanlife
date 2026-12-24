@@ -99,7 +99,7 @@ export const CARDS: readonly Card[] = [
     turn: [{id: 'invite', fx: [sf('F01', 'witness', 'dad'), {bond: 'dad', n: 1}]}, {id: 'alone', fx: [sf('F01', 'witness', 'nobody')]}, {id: 'tell-mum', fx: [sf('F01', 'witness', 'mum'), lean('family')]}],
     close: null, converge: talk('dad', s('m05-gold', 'end')),
     aftermath: [{keep: 'first-stub'}],
-    acts: {[s('m05-gold', 'stash')]: 'ticket-desk', [s('m05-gold', 'ask')]: 'ticket-desk'}},
+    acts: {[s('m05-gold', 'stash')]: 'shirt-memory', [s('m05-gold', 'ask')]: 'drawer-pull'}},
   /* M06 · F02 — the double knot before kick-off, and the boy on the stairs who cannot make the loop stay */
   {id: 'm06-double-knot', code: 'M06', scenes: ['M06', 'F02-S1'], of: 'f02-colour', age: 7, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'fast', verbs: ['lost-scarf'], fail: 'none',
     ways: [
@@ -305,7 +305,7 @@ export const CARDS: readonly Card[] = [
     close: {who: 'mate', choices: [{id: 'their-story', fx: [sf('F29', 'page', 'theirs'), {bond: 'mate', n: 2}]}, {id: 'my-story', fx: [sf('F29', 'page', 'mine')]}, {id: 'leave-open', fx: [sf('F29', 'page', 'open')]}]},
     converge: talk('mate', s('m23-eye-level', 'end')),
     aftermath: [sf('F29', 'page-open')],
-    acts: {[s('m23-eye-level', 'kneel')]: 'one-exposure'}},
+    acts: {[s('m23-eye-level', 'kneel')]: 'four-sightlines'}},
   /* M24 · F30–F32 — two seats side by side, the tunnel at his pace, the nod for the song, the walk back */
   {id: 'm24-two-tickets', code: 'M24', scenes: ['M24', 'F30', 'F31', 'F32'], of: null, needs: {has: GROWN}, age: 58, giver: ['dad', 'dad'], place: 'home', day: 'any', mood: 'fast', verbs: ['ticket-desk', 'four-journeys'], fail: 'none',
     ways: [
@@ -341,7 +341,13 @@ export const cardOf = (id: string): Card | null => CARDS.find(c => c.id === id) 
 /** the act a card's step line opens (ours, the chapters' or the paths', by id) */
 const CARD_ACT_BY_SAY: ReadonlyMap<string, CardAct> = new Map(CARDS.flatMap(c => Object.entries(c.acts)))
 export const cardActAfterSay = (say: string | null | undefined): ActId | null => (say ? (CARD_ACT_BY_SAY.get(say) as ActId | undefined) ?? null : null)
-export const actVariant = (missionId: string | null | undefined, act: ActId): string | undefined => (missionId ? (cardOf(missionId)?.vary as Partial<Record<string, string>> | undefined)?.[act] : undefined)
+/** the two table games whose first table belongs to one scene (his coins and hers; the seam in the old photo): any other mission plays them on a plain table, so the screen never talks about things the story did not say */
+const PLAIN: Partial<Record<string, {v: string; own: string}>> = {'kit-detective': {v: 'match', own: 'm03-rafis-bank'}, 'programme-hunt': {v: 'page', own: 'm18-loupe'}}
+export const actVariant = (missionId: string | null | undefined, act: ActId): string | undefined => {
+  if (!missionId) return undefined
+  const own = (cardOf(missionId)?.vary as Partial<Record<string, string>> | undefined)?.[act], plain = PLAIN[act]
+  return own ?? (plain && plain.own !== missionId ? plain.v : undefined)
+}
 
 /** the cards that play one of the paths' acts */
 const PATH_CARDS = ['m05-gold', 'm07-chalk', 'm10-rival-bus', 'm11-wall', 'm15-espresso', 'm16-twenty-seconds', 'm20-barrys-step', 'm21-alexs-shift', 'm22-dads-pace', 'm23-eye-level', 'm24-two-tickets'] as const

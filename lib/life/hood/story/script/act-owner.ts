@@ -14,7 +14,7 @@ import {CARDS, actVariant} from './cards'
 import type {ActId} from './types'
 
 let owners: Map<string, string> | null = null
-/** the cards replay a chapter's scenes; they never own the chapter's keys by the scene (only by being first to write one) */
+/** the cards replay a chapter's scenes; a chapter that writes a key itself owns it before any card */
 const CARD_IDS = new Set(CARDS.map(c => c.id))
 
 /** the acts each mission's steps open, in the order the life meets the missions (by age, then as listed) */
@@ -42,6 +42,9 @@ export function actFlagOwners(): ReadonlyMap<string, string> {
   const scenes = new Map(SCRIPT_MISSIONS.map(m => [m.id, new Set((m.shared ?? []).map(sc => sc.split(/[-.]/)[0]!))]))
   const writes = missionActs().flatMap(({mission, act}) => keysOf(mission, act).map(k => ({mission, k})))
   for (const {mission, k} of writes) { const code = /^script:([^:]+):/.exec(k)?.[1]; if (code && scenes.get(mission)?.has(code) && !CARD_IDS.has(mission) && !owners.has(k)) owners.set(k, mission) }
+  // then the card whose own scene it is: its turn reads the key, so an earlier replay of the game never takes it (24.12.2026)
+  const cards = new Map(CARDS.map(c => [c.id as string, new Set(c.scenes.map(sc => sc.split(/[-.]/)[0]!))]))
+  for (const {mission, k} of writes) { const code = /^script:([^:]+):/.exec(k)?.[1]; if (code && cards.get(mission)?.has(code) && !owners.has(k)) owners.set(k, mission) }
   // then the first of a life to write it
   for (const {mission, k} of writes) if (!owners.has(k)) owners.set(k, mission)
   return owners

@@ -48,7 +48,7 @@ export const CARD_WORDS: Record<string, string> = {
     a: {stash: 'Carry it to a place yourself', 'ask-first': 'Ask him where his went first', pocket: 'Keep it in your shorts pocket'},
     c: 'His hand hovers. He waits to be asked in.', cc: {invite: 'Let him help', alone: 'Do it on your own', 'tell-mum': 'Tell Mum so it never gets washed'},
     after: 'Where it went decides who holds it out, years from now.',
-    s: {stash: '“By the dry edge. It tears like a bus ticket.”', ask: '“Mine went in that drawer. Still there.”', end: '“Safe. Don’t tell the washing machine.”'}}),
+    s: {stash: '“Hide it well. Then remember where. That’s the hard half.”', ask: '“Mine went in that drawer. Still there.”', end: '“Safe. Don’t tell the washing machine.”'}}),
   ...card('m06-double-knot', {title: 'Double knot before kick-off', offer: '“Move! By the time you’re dressed the season’s over!”', again: '“The scarf. Loop and pull. Then out.”', done: '“Finally. Run.”',
     a: {knot: 'Tie it properly at the mirror', mirror: 'Grab it and tie it on the way', bolt: 'Run with it loose'},
     c: 'On the stairs a smaller boy fights a hopeless knot. His dad is at work.', cc: {help: 'Tie his for him', show: 'Show him the loop and let him pull', go: 'Shout sorry and run'},
@@ -185,8 +185,8 @@ export const CARD_WORDS: Record<string, string> = {
 
   /* the cards' acts: one goal, how to do it, a hint from inside the scene, the tap way */
   ...act('kit-detective', {title: 'Sort it', how: 'Drag each one onto the pile it belongs to.', tap: 'Next one', meter: 'Sorted', scene: 'Things on a table above two or three piles',
-    goal: {coins: 'Your coins from her change', wages: 'The wage into three envelopes', shirts: 'Box, keep out, and one to give', tasks: 'A job for each of them before they go'},
-    hint: {coins: '“The nicked ones are yours. The shiny ones are hers.”', wages: '“Two for the debt. Three for the shirt. The rest is yours.”', shirts: '“Only one goes into their hands. Make it the real one.”', tasks: '“Watch who keeps looking at the door.”'}}),
+    goal: {coins: 'Your coins from her change', wages: 'The wage into three envelopes', shirts: 'Box, keep out, and one to give', tasks: 'A job for each of them before they go', match: 'Each one to its tray'},
+    hint: {coins: '“The nicked ones are yours. The shiny ones are hers.”', wages: '“Two for the debt. Three for the shirt. The rest is yours.”', shirts: '“Only one goes into their hands. Make it the real one.”', tasks: '“Watch who keeps looking at the door.”', match: '“Same mark. Don’t think, look.”'}}),
   ...act('sticker-triangle', {title: 'The swap', how: 'Choose what to offer, then inspect what you’ll get back. Swipe a sticker to turn it. Drag right to take it, left to hand it back. Then line up the last one and let go.', tap: 'Next', meter: 'Checked', scene: 'Stickers on a low wall, an album open',
     goal: {audit: 'Check every back before you swap', paste: 'Line it up, then let go'},
     hint: {audit: '“Smudged ink on the back is a fake.”', paste: '“Turn it till the edges sit square.”'}}),
@@ -196,8 +196,8 @@ export const CARD_WORDS: Record<string, string> = {
     goal: {mine: 'Round once, then pull down', kid: 'His too, before the shout'},
     hint: {mine: '“Round the knot, not through the middle.”', kid: '“Same loop. He’s watching how.”'}}),
   ...act('programme-hunt', {title: 'The loupe', how: 'Drag the loupe and rest it on what looks wrong. Then tap the kit that matches.', tap: 'Warmer', meter: 'Found', scene: 'Old prints and a glass loupe on a table',
-    goal: {seam: 'Find the odd seam', pick: 'Which kit is it?', knot: 'Now the corner of the photo'},
-    hint: {seam: '“The stitch doubles somewhere. Slowly.”', pick: '“Same seam as the one you found.”', knot: '“Look at the necks in the corner.”'}}),
+    goal: {seam: 'Find the odd seam', pick: 'Which kit is it?', knot: 'Now the corner of the photo', line: 'Find the pencil mark', slip: 'Which slip has the same mark?'},
+    hint: {seam: '“The stitch doubles somewhere. Slowly.”', pick: '“Same seam as the one you found.”', knot: '“Look at the necks in the corner.”', line: '“Slowly. Line by line.”', slip: '“The same one you just saw.”'}}),
   ...act('phone-call', {title: 'The call', how: 'Put a finger in the hole and turn it round to the stop.', tap: 'Dial', meter: 'Dialled', scene: 'A wall phone with a dial beside a calendar',
     goal: {dial: 'Ring before the coat goes on'}, hint: {dial: '“The number on the calendar. All the way round each time.”'}}),
 }

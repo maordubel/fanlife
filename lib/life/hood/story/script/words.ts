@@ -133,7 +133,7 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.act.packet-open.hint.peel': '“Slowly. Fast tears it.”', 'story.act.packet-open.hint.sort': '“Doubles left. New ones right.”', 'story.act.packet-open.tap': 'Next', 'story.act.packet-open.meter': 'Opened', 'story.act.packet-open.scene': 'A sealed sticker packet on a bench',
   'story.act.terrace-echo.title': 'Start the song', 'story.act.terrace-echo.goal.call': 'Listen', 'story.act.terrace-echo.goal.answer': 'Your turn', 'story.act.terrace-echo.goal.rest': 'Again', 'story.act.terrace-echo.how': 'Watch the banner pulse, then tap the same rhythm back in the gap.',
   'story.act.terrace-echo.hint': '“Count it in your feet. The hands follow.”', 'story.act.terrace-echo.tap': 'Sing along', 'story.act.terrace-echo.meter': 'Rounds', 'story.act.terrace-echo.scene': 'A banner on a concrete terrace',
-  'story.act.last-bus.title': 'The timetable', 'story.act.last-bus.goal': 'The last one still to leave', 'story.act.last-bus.how': 'Run your finger down the times. Let go on the last one still running.',
+  'story.act.last-bus.title': 'The last bus', 'story.act.last-bus.goal': 'The last one still to leave', 'story.act.last-bus.how': 'Run your finger down the times. Let go on the last one still running.',
   'story.act.last-bus.hint': '“Below the line is still tonight. The bottom one is the last.”', 'story.act.last-bus.tap': 'Next row', 'story.act.last-bus.meter': 'Read', 'story.act.last-bus.scene': 'A bus stop timetable at night',
   /* what an act leaves, said on the street afterwards */
   'story.act.drawer.thing.stub': 'a ticket stub', 'story.act.drawer.thing.badge': 'a little enamel badge', 'story.act.drawer.thing.photo': 'a creased photo', 'story.act.drawer.thing.pennant': 'a faded pennant',
@@ -143,7 +143,7 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.mem.act.drawer.again': 'You think of the thing in the drawer, the one that was there before you.',
   'story.mem.act.gap': 'The gap on the sill was a number, and you knew it.', 'story.mem.act.no-gap': 'The coins covered the card exactly. You counted twice to be sure.',
   'story.mem.act.packet.careful': 'Opened along the seam. The packet is in the album too.', 'story.mem.act.packet.torn': 'Torn open in one go. Half the wrapper is still in your pocket.', 'story.mem.act.packet.torn-later': 'He looked at your torn packet and smiled. He tears his too.',
-  'story.mem.act.echo.in-time': 'You answered the end in time. Somebody behind you nodded.', 'story.mem.act.timetable.read': 'You read the board right first time. That bench taught you timetables.',
+  'story.mem.act.echo.in-time': 'You answered the end in time. Somebody behind you nodded.', 'story.mem.act.night-call': 'You had the number right on the first ring, with frozen fingers. That night taught you who picks up.',
   /* MISSED IT and the slips */
   'story.miss.f03-window': 'The crates slid and the glass went.', 'story.miss.f03-window.hint': '“Heavy at the bottom. Walk, don’t run.”',
   'story.miss.f04-round': 'The gates were shut by the time you got there; you heard the end from the street.', 'story.miss.f04-round.hint': '“The yard can wait. The gate can’t.”',

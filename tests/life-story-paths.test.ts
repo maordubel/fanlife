@@ -17,6 +17,7 @@ import {extraDef} from '@/lib/life/hood/acts/registry'
 import {PATHS, PATH_SCENES, PATH_MISSIONS, pathByCode, pathOpen, pathProgress, pathRank, pathsOf, coveringToday, pathActs, pathActAfterSay, openFlag} from '@/lib/life/hood/story/script/paths'
 import {PATH_WORDS} from '@/lib/life/hood/story/script/words-paths'
 import {BIOS, SCRIPT_MISSIONS, actAfterSay, type ActId} from '@/lib/life/hood/story/script'
+import {ACTS} from '@/lib/life/hood/story/script/types'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {accept, applyEffects, endDay, isFinished, MISSIONS, missionById, newLife, nextMissions, resolve, SPINE} from '@/lib/life/hood/story/director'
 import {withTrack} from '@/lib/life/hood/story/tracks'
@@ -114,7 +115,8 @@ describe('the paths: every scene is a mission of the loop', () => {
   it('a line that opens an act opens one the game has (the paths\' own, or a registered one once it lands)', () => {
     for (const [line, act] of pathActs()) {
       expect(line in STORY_WORDS, line).toBe(true)
-      if (extraDef(act)) expect(actAfterSay(line)).toBe(act)
+      // the first seven (radio-dial, first-touch …) live in the script's own list, the rest are registered: both open from a line
+      if (extraDef(act) || (ACTS as readonly string[]).includes(act)) expect(actAfterSay(line)).toBe(act)
       else expect(pathActAfterSay(line), `${line} → ${act}`).toBeNull()
     }
     for (const id of PATH_ACTS) expect([...pathActs().values()], id).toContain(id)

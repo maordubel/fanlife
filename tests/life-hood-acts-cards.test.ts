@@ -19,6 +19,8 @@ const run = (s: ActState, sec: number, every?: () => void) => { for (let i = 0; 
 const drag = (s: ActState, from: Pt, to: Pt, ms = 400, t0 = 0, steps = 8) => { actInput(s, {k: 'down', p: from, t: t0}); for (let i = 1; i <= steps; i++) actInput(s, {k: 'move', p: {x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps}, t: t0 + ms * i / steps}); return actInput(s, {k: 'up', p: to, t: t0 + ms}) }
 const tapAt = (s: ActState, p: Pt) => { actInput(s, {k: 'down', p, t: 0}); return actInput(s, {k: 'up', p, t: 30}) }
 
+import {actVariant} from '@/lib/life/hood/story/script/cards'
+
 describe('the cards’ acts: shared rules', () => {
   it('are acts of the one registry, each with its variants, and never a second copy of a chapter’s act', () => {
     for (const id of CARD_ACTS) { expect(ACTS).toContain(id); expect(CARD_VARIANTS[id].length).toBeGreaterThan(0); expect(extraDef(id), id).not.toBeNull() }
@@ -131,6 +133,23 @@ describe('the cards’ acts: the real verbs', () => {
     tapAt(s, {x: s.correct ? 0.8 : 0.2, y: 0.8}); expect(s.phase).toBe('knot')
     actInput(s, {k: 'move', p: {...s.knot}, t: 0}); run(s, 1)
     expect(actResult(s).flags).toMatchObject({'script:F19:seam': 'second-look', 'script:F20:knot': 'found'})
+  })
+
+  it('a mission that is not the scene’s own plays the plain table: no coins, no shirts, no seam it never spoke of', () => {
+    expect(actVariant('m03-rafis-bank', 'kit-detective')).toBe('coins')
+    expect(actVariant('m18-loupe', 'programme-hunt')).toBeUndefined()
+    expect(actVariant('the-road', 'programme-hunt')).toBe('page')
+    expect(actVariant('md20-bench', 'kit-detective')).toBe('match')
+    const s = newAct('programme-hunt', {seed: 4, v: 'page'}) as Of<'programme-hunt'>
+    actInput(s, {k: 'down', p: {...s.spot}, t: 0}); run(s, 1)
+    expect(s.phase).toBe('slip')
+    tapAt(s, {x: s.correct ? 0.8 : 0.2, y: 0.8}); expect(actDone(s)).toBe(true)
+    expect(actResult(s)).toMatchObject({grade: 'clean', flags: {'script:OPEN:page': 'caught'}})
+    const k = newAct('kit-detective', {seed: 4, v: 'match'}) as Of<'kit-detective'>
+    expect([0, 1, 2].map(n => k.items.filter(x => x.kind === n).length)).toEqual([2, 2, 2])
+    for (let i = 0; i < 6; i++) actTap(k)
+    expect(actResult(k)).toMatchObject({grade: 'clean', flags: {'script:OPEN:pairs': 'paired'}})
+    for (const [id, v] of [['kit-detective', 'match'], ['programme-hunt', 'page']] as const) for (const w of ['do', 'touch', 'how', 'scene', 'detail']) expect(`story.act.${id}.${v}.${w}` in STORY_WORDS, `${id}.${v}.${w}`).toBe(true)
   })
 
   it('phone call: each hole turned round to the stop dials its digit; the right number early is early', () => {

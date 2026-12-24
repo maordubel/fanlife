@@ -146,7 +146,7 @@ describe('the close-up scenes', () => {
     }
   })
   it('the act variants draw on the same scene (kit detective on every table)', () => {
-    for (const v of ['coins', 'wages', 'shirts', 'tasks']) sceneOf('kit-detective')!.draw(fakeCtx(), 720, 900, newAct('kit-detective' as never, {seed: 2, v}), ink, 0.5, {pop: 0, at: null, reduced: false})
+    for (const v of ['coins', 'wages', 'shirts', 'tasks', 'match']) sceneOf('kit-detective')!.draw(fakeCtx(), 720, 900, newAct('kit-detective' as never, {seed: 2, v}), ink, 0.5, {pop: 0, at: null, reduced: false})
   })
   it('paints with no yellow: every warm colour of the look sits below the yellow band', () => {
     for (const [k, hex] of Object.entries(LOOK)) {

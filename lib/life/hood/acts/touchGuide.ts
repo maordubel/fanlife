@@ -111,10 +111,10 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
       return cue(L('coins',{paid:String(paid),price:String(money.price)}),paid>=money.price,paid/money.price)
     }
     case 'pocket-check':return cue(L('pocket'),false,s.items.filter(x=>x.in).length/5)
-    case 'kit-detective':return cue(selected?L('kit-pile'):s.v==='shirts'?L('kit-shirts'):s.v==='wages'?L('kit-wages'):base)
+    case 'kit-detective':return cue(selected?L('kit-pile'):s.v==='shirts'?L('kit-shirts'):s.v==='wages'?L('kit-wages'):s.v==='match'?L('kit-match'):base)
     case 'sticker-triangle':return cue(p==='paste'?L('swap-paste'):L('swap-check'))
     case 'lost-scarf':return cue(Math.abs(s.ang)>5.34?L('scarf-pull'):p==='kid'?L('scarf-kid'):L('scarf-circle'),Math.abs(s.ang)>5.34,Math.abs(s.ang)/5.34)
-    case 'programme-hunt':return cue(p==='pick'?L('hunt-pick'):p==='knot'?L('hunt-knot'):base)
+    case 'programme-hunt':return cue(p==='pick'?L('hunt-pick'):p==='slip'?L('hunt-slip'):p==='knot'?L('hunt-knot'):base)
     case 'phone-call':return cue(L('dial',{n:s.number.map((v,i)=>i<s.dialed.length?'✓':String(v)).join('  ·  ')}),false,undefined,['1','2','3','4','5','6','7','8','9','0'])
     case 'late-shift':return cue(L('tray'),false,undefined,[L('tray-left'),L('tray-centre'),L('tray-right')])
     case 'one-exposure':{const n=s.people.filter(x=>Math.abs(x-s.cx)<=s.w/2).length;return cue(n===s.people.length?L('photo-eyes'):L('photo-in',{n:String(n)}),n===s.people.length,n/s.people.length,[L('photo-wider'),L('photo-shoot')])}

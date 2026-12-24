@@ -159,6 +159,10 @@ The two dimensional games were drawn again as places, not boards (`lib/life/hood
 
 The script was read way by way on both pilots' lives (`lib/life/hood/story/way-acts-hand.ts`). A loan is coins, a call is a telephone, a name on a list is the desk, and a ball is where a ball is. Before, those moments took whatever was free at that place. Where two people were asked, the second now answers in his own words. No game comes back within three steps of the story, in any club.
 
+### Two games with a plain table (24.12.2026)
+
+"Sort it" and "The loupe" were each written for one scene: his coins and her change, the seam in an old team photo. The same screen came up over a football coupon, a contract, a pile of keys. Now those two scenes keep their table, and every other line gets a plain one (`PLAIN` in `script/cards.ts`): cards with a ring, a cross or a triangle and a tray for each; a printed page with a small pencil mark on one line, and the slip that carries the same mark. Shapes, never only colours. The words on the screen follow the table.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
@@ -188,6 +192,7 @@ The song each game is directed to, and the film it is. The songs are references 
 | The bus | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend comes running at the very end | Hustle |
 | On your shoulders | "Isn't She Lovely", Stevie Wonder | a tower of two, in a sea of coats | from below nothing but backs, one cut, and everything | Steps to the Terrace |
 | The seat beside you | "Harvest Moon", Neil Young | two people looking the same way | long and wide on the road, close only on the glass | Maps of Copper and Clay |
+| The roof | "Lux Aeterna", Clint Mansell (Requiem for a Dream) | everybody below and one sound that is gone | from the street up, the wind louder than the crowd; the station comes back before the picture does | Against the Concrete Wall |
 | The bikes, and the short cut through the market | "Lust for Life", Iggy Pop | the convoy | his hand on the throttle, then all of them behind it | Cobblestones and Saltwater |
 
 Each entry is cut on the beat of the track in the last column (`TEMPO` in `film.ts`), and each shot carries one short line that lands with the cut (`story.act.<id>.cut.<n>`). The opening and closing cuts of the cinema layer stay for the games that are not played in the street.

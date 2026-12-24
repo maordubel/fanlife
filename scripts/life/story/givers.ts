@@ -97,6 +97,8 @@ const PIN: Readonly<Record<string, string>> = {
   'crowd-shani', 'hpt-but-we-won': 'usher', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'neighbour', 'oly-unfold':
   'crowd-maya', 'pao-call-me': 'roma', 'pao-first-look': 'crowd-inbal', 'par-after-the-lead': 'rachel', 'r-comm-s1': 'crowd-inbal',
   'raj-empty-bench': 'rachel', 'raj-stamp': 'rachel', 'stp-backwards': 'amit', 'zri-two-witnesses': 'crowd-shani',
+  // who asks stays who asked when the games were matched to the lines (24.12.2026): a way's game never moves its person
+  'r-ter-s4': 'crowd-erez', 'away-exits': 'lina', 'display-wrong-end': 'crowd-dudu', 'home-second-lid': 'crowd-inbal', 'home-small-boots': 'asaf', 'm20-barrys-step': 'melanie', 'r-owner-s3': 'fan-azoulay', 'r-reg-s4': 'yosef', 'r-way-s4': 'uli', 'return-quiet': 'yevgeny', 'scout-bad-day': 'fan-erez-haifa', 'street-five-marks': 'amit', 'ul07-dads-car': 'liron', 'm09-wind': 'crowd-dudu', 'r-abroad-s2': 'roma', 'r-way-s2': 'metuki', 'radio-late-sub': 'crowd-inbal', 'cup-school-bag': 'amit', 'md03-warmup': 'coach', 'md16-whistle': 'keren', 'r-abroad-s3': 'freddy', 'street-shutters': 'teacher',
 }
 
 const words = (m: Mission): string => [m.id.replace(/-/g, ' '), STORY_WORDS[`story.m.${m.id}.title`], STORY_WORDS[`story.m.${m.id}.offer`], STORY_WORDS[`story.m.${m.id}.c`],

@@ -34,6 +34,9 @@ export const HANDS_WORDS: Record<string, string> = {
     'story.some': 'You caught the fake. The swap stays fair.', 'story.none': 'You took every card on trust. The album will tell.'}),
   ...act('coin-count', {do: 'Coins on the sill. Enough?', stat: '{n} of {of} counted',
     'story.some': 'Short. Now you know exactly how much.', 'story.none': 'It is all there. The shirt is yours.'}),
+  // the plain tables (story/script/cards.ts → PLAIN): `.match.*` and `.page.*` stand in for the act's own words
+  ...act('kit-detective', {'match.do': 'Same mark, same tray', 'match.touch': 'Tap a card, then the tray with its mark.', 'match.how': 'Drag each card onto the tray with the same mark.', 'match.scene': 'Cards on a table above three trays', 'match.detail': 'Every card carries a mark. Put it in the tray that carries the same one. You can tap or drag.', 'story.paired': 'Everything where it belongs.', 'story.mixed': 'A couple landed wrong. You put them right.'}),
+  ...act('programme-hunt', {'page.title': 'The small print', 'page.do': 'Find the pencil mark on the page', 'page.touch': 'Move the lens slowly. Hold it over the mark.', 'page.how': 'Drag the loupe and rest it on the pencil mark. Then tap the slip with the same mark.', 'page.scene': 'A printed page and a glass loupe on a table', 'page.detail': 'Somebody marked one line in pencil. Rest the lens over it, then choose the slip that carries the same mark.', 'story.caught': 'There it is, black on white.', 'story.caught-late': 'You read it twice. The second time it was clear.', 'story.slipped': 'The line slipped past you. Not this time.'}),
   ...act('kit-detective', {do: 'Sort each one to its pile', stat: '{n} in the wrong pile',
     'story.yes': 'Honest piles. Nobody is short-changed.', 'story.no': 'Mum’s change got mixed in. She will notice.',
     'story.paid': 'The debt is paid first. You sleep better.', 'story.owed': 'The debt waits another week.',
@@ -58,9 +61,9 @@ export const HANDS_WORDS: Record<string, string> = {
   ...act('fanzine-deadline', {do: 'Cut lines. Keep the source.', stat: '{n} lines, {of} fit',
     'story.kept': 'It fits, and the source stays in.', 'story.cut': 'You cut the source. Someone will ask where it came from.'}),
   // the intro's goal for the acts the other groups draw (six words at most; theirs win where they write one)
-  'story.act.first-touch.do': 'Give it, and go', 'story.act.terrace-echo.do': 'Clap it back in time', 'story.act.last-bus.do': 'Find tonight’s last bus',
-  'story.act.shirt-rescue.do': 'Scrub gently, then fold it', 'story.act.banner-crew.do': 'Keep the banner level', 'story.act.penalty-wall.do': 'One touch, first to five',
+  'story.act.first-touch.do': 'Give it, and go', 'story.act.terrace-echo.do': 'Get them all on their feet', 'story.act.last-bus.do': 'Catch the last one home',
+  'story.act.shirt-rescue.do': 'Carry them there, all of them', 'story.act.banner-crew.do': 'Pull together, get it up', 'story.act.penalty-wall.do': 'One touch, first to five',
   'story.act.find-my-people.do': 'Find your people', 'story.act.tile-flick.do': 'Flick it nearest the wall', 'story.act.lost-scarf.do': 'Loop, pull, tie it',
-  'story.act.four-journeys.do': 'Draw the way through', 'story.act.late-shift.do': 'Each slip to its tray', 'story.act.who-was-there.do': 'Remember who stood where',
+  'story.act.four-journeys.do': 'Get there in time', 'story.act.late-shift.do': 'Each slip to its tray', 'story.act.who-was-there.do': 'Remember who stood where',
   'story.act.tifo-mosaic.do': 'Match the plan', 'story.act.four-sightlines.do': 'Let every small one see',
 }

@@ -227,6 +227,8 @@ export const CUE_WORDS: Record<string, string> = {
   "story.act.cue.scarf-kid": "Loop the kid’s scarf",
   "story.act.cue.scarf-circle": "Draw a circle around the knot",
   "story.act.cue.hunt-pick": "Tap the matching shirt",
+  "story.act.cue.hunt-slip": "Tap the slip with the same mark",
+  "story.act.cue.kit-match": "Same mark, same tray",
   "story.act.cue.hunt-knot": "Hold the lens over the knot",
   "story.act.cue.dial": "Dial   {n}",
   "story.act.cue.tray": "Choose the matching tray",

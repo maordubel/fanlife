@@ -36,7 +36,7 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act.penalty-wall.story.some': 'You kept it alive. The wall remembers the thud of your ball.', 'story.act.penalty-wall.story.none': 'The chalk stays clean. He’ll give you another game.',
   'story.act.tile-flick.story.won': 'Yours stopped nearest. The other boy pays up.', 'story.act.tile-flick.story.bent': 'Too hard every time. The wall wins this one.', 'story.act.tile-flick.story.lost': 'His stopped nearer. He’ll remind you.',
   'story.act.first-touch.story.score': 'Between the jackets. They pick you first now.', 'story.act.first-touch.story.assist': 'He scored off your pass. He knows your name.', 'story.act.first-touch.story.recovered': 'Not today. You got the ball back, at least.',
-  'story.act.shirt-rescue.story.saved': 'The shirts got to the stall whole.', 'story.act.shirt-rescue.story.faded': 'Some went in the road. The stall takes what’s left.',
+  'story.act.shirt-rescue.story.saved': 'All of it got there whole.', 'story.act.shirt-rescue.story.faded': 'Some went in the road. You bring what’s left.',
   'story.act.last-bus.story.read': 'You made the last one home.', 'story.act.last-bus.story.guessed': 'It went without you. You got there another way.',
   'story.act.four-journeys.story.made': 'You made it on time.', 'story.act.four-journeys.story.late': 'Late. They started without you.',
   'story.act.banner-crew.story.level': 'It went up straight. The end saw it.', 'story.act.banner-crew.story.crooked': 'It went up crooked. It still went up.',

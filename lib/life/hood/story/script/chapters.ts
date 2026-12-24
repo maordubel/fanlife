@@ -194,7 +194,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {id: 'sleep', fx: [sf('F11', 'morning', 'later')]}]},
     converge: go('home'),
     aftermath: [{keep: 'night-ticket'}],
-    acts: {[s('f11-last', 'timetable')]: 'last-bus'}},
+    acts: {[s('f11-last', 'timetable')]: 'phone-call'}},
   /* F12 — the face on the wall */
   {id: 'f12-face', scenes: ['F12-S1', 'F12-S2', 'F12-S3'], age: 20, giver: ['mate', 'mate'], place: 'home', day: 'any', after: 'f11-last', mood: 'slow', verbs: ['one-exposure'], fail: 'none',
     ways: [
@@ -210,5 +210,5 @@ export const CHAPTERS: readonly Chapter[] = [
       {id: 'mine', fx: [sf('F12', 'said', 'kept')]}]},
     converge: talk('mate', s('f12-face', 'end')),
     aftermath: [sf('F12', 'done'), {flag: 'script:F12:dad-saw', v: 'kept', when: ['script:F12:item', 'wall']}, {flag: 'script:F12:dad-saw', v: 'given', when: ['script:F12:item', 'given']}, {bond: 'mate', n: 1}],
-    acts: {[s('f12-face', 'quiet')]: 'shirt-rescue'}},
+    acts: {[s('f12-face', 'quiet')]: 'drawer-pull'}},
 ]
