@@ -5,7 +5,7 @@
 .stop { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px; padding: 6px 10px; text-align: start;
   border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .95rem; }
 /* (the name is isolated, so the line takes the screen's direction, not the first letter's) */
-.sheet .stop > span { unicode-bidi: isolate; text-align: start; }
+.sheet .stops .stop > span { unicode-bidi: isolate; text-align: start; }
 .stop { cursor: pointer; transition: transform .12s ease, background-color .12s ease; }
 .stop:active { transform: scale(.98); background: color-mix(in srgb, var(--lg-accent) 18%, transparent); }
 .stop:focus-visible { border-color: var(--lg-accent); outline: none; }
