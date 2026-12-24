@@ -760,22 +760,22 @@
     }
    },
    {
-    "slot": 297,
-    "person_id": "pl_4444838214",
-    "record_id": "olympiacos:r26-elkaabi",
-    "name": "Ayoub El Kaabi",
-    "from": 2023,
-    "to": null,
+    "slot": 170,
+    "person_id": "pl_703c680f01",
+    "record_id": "olympiacos:wv-e72224e81c",
+    "name": "Javier Saviola",
+    "from": 2013,
+    "to": 2014,
     "pos": [
      "FW"
     ],
-    "kit": "/club-kits/olympiacos/svg/cof-k-63.svg",
-    "file": "/album/roster/olympiacos/pl_4444838214.webp",
-    "rev": "de04ac5a0b",
+    "kit": "/club-kits/olympiacos/svg/cof-k-29.svg",
+    "file": "/album/roster/olympiacos/pl_703c680f01.webp",
+    "rev": "3311842319",
     "source": {
-     "file": "Ayoub El Kaabi Section: Olympiacos FC No. FR18 / Prizm FIFA 2025-2026 (Panini) + variations",
+     "file": "Javier Saviola Section: Olympiacos FC No. 318 / UEFA Champions League 2013-2014 (Panini)",
      "via": "card",
-     "image": "cards/9c143e0413c5e91658a9969a.jpg"
+     "image": "cards/c7d7cb3cb3fd88911012e4ee.jpg"
     }
    },
    {

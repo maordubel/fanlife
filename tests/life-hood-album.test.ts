@@ -1,5 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {ALBUM_FROM_AGE, albumCount, albumPages, madeWhole, pageNow, pageOfCard, seasonLabel, afterFind, afterSwapDouble, doubleOf, doublesOf, findsOf, isDouble} from '@/lib/life/hood/album'
+import {parseSave} from '@/lib/life/hood/save'
+import {lifeMen} from '@/lib/clubs/life/things'
 import {cardFound, type CardThing, type HoodThings} from '@/lib/life/hood/things'
 
 const man = (id: string, from: number, to: number): CardThing => ({id, code: 'X', name: id.toUpperCase(), from, to, src: null, kit: null})
@@ -56,5 +58,11 @@ describe('LIFE · the album, a page to a season (lib/life/hood/album.ts)', () =>
     expect(doublesOf(flags)).toBe(0)
     const held = [{id: 'a'}, {id: 'b'}]
     expect([doubleOf(held, 3)?.id, doubleOf(held, 4)?.id, doubleOf([], 1)]).toEqual(['b', 'a', null])
+  })
+  it('a squad man found stays found: the save keeps every kind of sticker the street deals', () => {
+    const cards = lifeMen('hapoel-tel-aviv').map(c => c.id)
+    expect(cards.some(id => id.includes(':p:'))).toBe(true)
+    const kept = parseSave(JSON.stringify({v: 1, job: 'idle', cards}))
+    expect(kept?.cards).toEqual(cards)
   })
 })

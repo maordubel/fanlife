@@ -20,7 +20,9 @@ def revs():
         for club, rows in d['clubs'].items():
             for r in rows:
                 live = ROSTER.get(f"{club}:{r['person_id']}")
-                if live and live['file'] == r['file'] and live.get('rev') != r.get('rev'): r['rev'] = live['rev']; n += 1
+                if live and live['file'] == r['file'] and (live.get('rev'), live.get('source')) != (r.get('rev'), r.get('source')):
+                    r['rev'], r['source'] = live['rev'], live['source']; n += 1
+                    if live.get('portrait') == 'painted': r['portrait'] = 'painted'
         write(path, d); print(path, n, 'marks')
 
 

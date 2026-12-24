@@ -7,7 +7,7 @@ face pack), his free photograph, or his painted portrait. Of all his cards the o
 
 Usage: python3 scripts/album/press.py --pack DIR --out DIR [--keys club:slot,club:pl_x,life:club:eid] [--shard i/n]
                                       [--life DIR]        (what life-faces.py brought back)
-Writes OUT/<kind>/<club>/<file>.webp and OUT/log-<shard>.jsonl; `--adopt OUT [--refuse keys]` files them in public/ and the ledgers.
+Writes OUT/album/…/<file>.webp and OUT/log-<shard>.jsonl (it takes up where it stopped); a reviewer looks, then adopt.py files them.
 """
 import argparse, base64, csv, io, json, sys, time
 from collections import defaultdict
@@ -62,9 +62,9 @@ def jobs(pack, life, photos=None):
             key = f"{club}:{r['slot']}"
             led = ledger[key]
             j = {'key': key, 'kind': 'edition', 'club': club, 'row': r, 'kit': r.get('kit'), 'file': led['file']}
-            if led.get('portrait') == 'card':
+            if led.get('portrait') == 'card' and not (casting.get(key) or {}).get('none'):
                 j['pics'] = pics(club, r['name'], str(r.get('record_id') or ''), led.get('source'))
-            elif led.get('status') != 'photo' and (S.FACES_DIR / club / f"{r['slot']}.webp").exists():
+            elif (led.get('status') != 'photo' or (casting.get(key) or {}).get('none')) and (S.FACES_DIR / club / f"{r['slot']}.webp").exists():
                 j['pics'] = [(str(S.FACES_DIR / club / f"{r['slot']}.webp"), 'painted', 1)]
             else:                  # his free photograph, when the caller brought it; else he keeps the sticker he has
                 p = Path(photos or '-') / f"{club}__{r['slot']}.jpg"
@@ -72,6 +72,10 @@ def jobs(pack, life, photos=None):
             out.append(j)
     for key, r in roster.items():
         slot = int(r['code'].split(S.DASH)[1])
+        own = S.FACES_DIR / r['club'] / f'{slot}.webp'      # a namesake's card refused, his portrait painted
+        if (casting.get(key) or {}).get('none') and own.exists():
+            out.append({'key': key, 'kind': 'roster', 'club': r['club'], 'row': {**r, 'slot': slot}, 'kit': r['kit'], 'file': r['file'], 'pics': [(str(own), 'painted', 1)]})
+            continue
         out.append({'key': key, 'kind': 'roster', 'club': r['club'], 'row': {**r, 'slot': slot}, 'kit': r['kit'], 'file': r['file'], 'pics': pics(r['club'], r['name'], r['eid'], r.get('source'))})
     if life:
         men = {m['eid']: m for m in json.loads((GEN / 'album-life-men.json').read_text())['men']}
