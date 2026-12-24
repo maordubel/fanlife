@@ -138,6 +138,12 @@ function cap(m: Cloth, crown: THREE.Color, peak: THREE.Color): void {
   m.plain(8, 2, (s, t) => { const a = Math.PI * (0.1 + 0.8 * s), r = 0.09 + t * 0.085; return [Math.cos(a) * (0.09 + t * 0.005), 0.012 - t * 0.02 * Math.sin(a) , Math.sin(a) * r + t * 0.012] }, peak, true)
   m.box(-0.008, 0.008, 0.113, 0.121, -0.008, 0.008, peak)
 }
+/** a printed bucket hat: the crown, its flat top and the brim, each from its own part of the photograph */
+function bucket(m: Cloth, k: Cell): void {
+  const at = (s: number, v: number): [number, number] => { const a = Math.abs(((s * 2 + 0.5) % 1) * 2 - 1); return [k.u0 + (k.u1 - k.u0) * (0.24 + 0.52 * a), k.v0 + (k.v1 - k.v0) * v] }
+  const ring = (r0: number, y0: number, v0: number, r1: number, y1: number, v1: number, c: THREE.Color) => m.sheet(20, 2, (s, t) => { const a = s * Math.PI * 2, r = r0 + (r1 - r0) * t; return [Math.sin(a) * r, y0 + (y1 - y0) * t, Math.cos(a) * r * 1.08] }, (s, t) => at(s, v0 + (v1 - v0) * t), c)
+  ring(0.15, 0.004, 0.06, 0.098, 0.045, 0.34, WHITE); ring(0.098, 0.045, 0.4, 0.084, 0.125, 0.93, WHITE); ring(0.084, 0.125, 0.93, 0, 0.128, 0.7, new THREE.Color(0.94, 0.94, 0.94))
+}
 function scarf(m: Cloth, k: Cell, w: number, h: number): void {
   for (const sd of [1, -1]) m.sheet(4, 10, (s, t) => [(s - 0.5) * w, -h * (1 - t) * (sd > 0 ? 1 : 0.88), sd * (0.018 + 0.012 * Math.sin(t * 3)) + Math.sin(s * 9 + t * 4) * 0.006], (s, t) => [k.u0 + (k.u1 - k.u0) * s, k.v0 + (k.v1 - k.v0) * t], sd > 0 ? WHITE : new THREE.Color(0.8, 0.8, 0.8), sd < 0)
   m.sheet(2, 4, (s, t) => [(s - 0.5) * w, Math.sin(t * Math.PI) * 0.014, 0.018 - t * 0.036], (s) => [k.u0 + (k.u1 - k.u0) * s, k.v1 - 0.0005], WHITE)
@@ -153,6 +159,7 @@ function model(m: Cloth, good: FloorGood, k: Cell, c: GoodsColours, room: {kind:
   if (room.kind === 'fold') { pile(m, k, Math.min(0.42, room.w), 0.32, room.deep + 1, seed); return }
   if (f === 'scarf') { scarf(m, k, 0.17, room.h); return }
   if (f === 'cap' && !good.src) { cap(m, new THREE.Color(c.p), new THREE.Color(c.s)); return }
+  if (f === 'cap' && /\/bucket\./.test(good.src!)) { bucket(m, k); return }
   if (room.kind === 'frame') { const own = f === 'frame'
     if (own) { const s = fit(k, room.w, room.h), b = m.n; m.sheet(1, 1, (u, v) => [(u - 0.5) * s.w, (v - 0.5) * s.h, 0.026], (u, v) => [k.u0 + (k.u1 - k.u0) * u, k.v0 + (k.v1 - k.v0) * v], WHITE); m.box(-s.w / 2 + 0.004, s.w / 2 - 0.004, -s.h / 2 + 0.004, s.h / 2 - 0.004, 0, 0.024, ink); void b }
     else framed(m, k, f === 'poster' ? Math.min(room.w, room.h * k.ar + 0.02) : room.w, room.h, ink, f === 'poster' ? WHITE : new THREE.Color(c.tag), f === 'poster' ? 1 : 0.84)

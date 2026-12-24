@@ -3,6 +3,7 @@ import {describe, expect, it} from 'vitest'
 import {GROWN, PRINTS, PRINT_FROM, printFile, printOf, printTee, printWorn, printsFor, type PrintAsk} from '../lib/life/store/prints'
 import {shopPlan} from '../lib/life/hood/places/shop'
 import {BAKED_STOCK, SET_STOCK} from '../lib/life/hood/places/shopSet'
+import {commit, storeOf, type StoreCtx} from '../lib/life/hood/stores'
 import {ownedPrints, printFlag, shopWear, togglePrint, wornHat, wornPrint} from '../lib/life/hood/shopWear'
 
 const here = (f: string) => existsSync(`public${f}`)
@@ -67,5 +68,11 @@ describe('LIFE · the FAN LIFE shop’s own designs, worn', () => {
     for (const dir of [1, -1] as const) { const p = shopPlan('fanlife', 0, 0, dir), r = p.inner!; expect(p.stock!.places.length).toBeGreaterThan(100)
       for (const s of p.stock!.places) { expect(s.world.x).toBeGreaterThan(r.x0); expect(s.world.x).toBeLessThan(r.x1); expect(s.world.z).toBeGreaterThan(r.z0); expect(s.world.z).toBeLessThan(r.z1) } }
     for (const s of SET_STOCK) expect(BAKED_STOCK.some(b => s.x > b[0] && s.x < b[1] && s.y > b[2] && s.y < b[3]), `${s.kind} ${s.x} ${s.y}`).toBe(true)
+  })
+  it('is bought with pocket money, is his at the till, and nothing he cannot pay for or another club sells', () => {
+    const ward = {born: 1980, age: 30, keeps: [], flags: {}, bonds: {}, bought: []} as unknown as StoreCtx['ward'], c: StoreCtx = {clubId: 'panathinaikos', things: null, ward, money: 10, week: 1, day: 1, born: 1980, age: 30}
+    const store = storeOf('fanlife', c), out = commit(['fanlife:print:leoforos-78.sweat', 'fanlife:print:leoforos-78.bucket'], store, ward)!
+    expect(out.money).toBe(3); expect(ownedPrints(out.flags).map(o => o.ref).sort()).toEqual(['leoforos-78.bucket', 'leoforos-78.sweat'])
+    expect(commit(['fanlife:print:the-jungle.tee'], store, ward)).toBeNull(); expect(storeOf('club', c).prints).toEqual([])
   })
 })
