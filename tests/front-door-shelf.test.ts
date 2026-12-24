@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest'
-import {FRESH_MS,SITE_HOST,STALE_MS,makeShelf,shelfKey,shelvable,warmList} from '../deploy/space/proxy.mjs'
+import {FRESH_MS,OLDER_SCRIPT,olderBuild,SITE_HOST,STALE_MS,makeShelf,shelfKey,shelvable,warmList} from '../deploy/space/proxy.mjs'
 
 const get=(url:string,headers:Record<string,string>={})=>({method:'GET',url,headers:{accept:'text/html',host:'x.run.app','x-fanlife-host':'fanlife.dubelteam.com',...headers}})
 describe('the front door\'s page shelf (13.11.2026)',()=>{
@@ -26,6 +26,12 @@ describe('the front door\'s page shelf (13.11.2026)',()=>{
   expect(bot('/')).toBe(shelfKey(get('/')))
   expect(bot('/master/admin')).toBeNull();expect(bot('/',{cookie:'fan-life-admin=abc'})).toBeNull()
   expect(shelfKey(get('/',{range:'bytes=0-10'}))).toBeNull()                      // anyone else who asks for a piece still reaches the server
+ })
+ it('a page of a build whose files are gone reloads into the new one (24.12.2026)',()=>{
+  expect(olderBuild('GET','/_next/static/chunks/webpack-73c77b8ce45411c7.js?dpl=746eca9e73e8',404)).toBe(true)
+  expect(olderBuild('GET','/_next/static/chunks/webpack-73c77b8ce45411c7.js',200)).toBe(false)
+  for(const f of ['/_next/static/chunks/4821-73c77b8ce45411c7.js','/_next/static/css/87b43e0b065ae15c.css','/api/version'])expect(olderBuild('GET',f,404)).toBe(false)   // a lazy file must never reload a game that is being played
+  expect(()=>new Function(OLDER_SCRIPT)).not.toThrow()
  })
  it('shelves only a whole 200 page that set no cookie',()=>{
   expect(shelvable(200,{'content-type':'text/html; charset=utf-8'},1000)).toBe(true)
