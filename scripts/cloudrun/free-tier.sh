@@ -2,6 +2,8 @@
 # Google Cloud stays on the free tier (owner, 24.12.2026; docs/rules/cloud-free-tier.md).
 #   guard                      stops the job when automatic image scanning is on (0.26 USD for every image pushed)
 #   prune <package> <image>    deletes every image of one app except <image>, and is red when it may not
+#   sweep                      deletes every image that no live service runs and that is older than two hours
+#   sizes                      the stored images by app
 #   report                     red when scanning is on, a service keeps an instance warm, the images pass MAX_GB, or usage is red
 #   usage                      this month's Cloud Run seconds and requests against the free tier, red from USAGE_MAX percent
 # Reads P (project), R (region), REPO (repository).
@@ -45,6 +47,40 @@ prune() {
   echo "::notice title=Artifact Registry::$package: kept $live, deleted $n"
 }
 
+# the digests that serve traffic now, one a line; fails when a service cannot be read, so nothing is deleted on a guess
+in_use() {
+  local services rev digest
+  services=$(gcloud run services list --project "$P" --region "$R" --format json)
+  [ "$(jq length <<<"$services")" -gt 0 ] || return 1
+  for rev in $(jq -r '.[] | .status.latestReadyRevisionName, (.status.traffic[]? | select((.percent // 0) > 0) | .revisionName) | select(. != null)' <<<"$services" | sort -u); do
+    digest=$(gcloud run revisions describe "$rev" --project "$P" --region "$R" --format 'value(status.imageDigest)')
+    [[ "$digest" == *@sha256:* ]] || return 1
+    echo "${digest##*@}"
+  done
+}
+
+images() { gcloud artifacts docker images list "$BASE" --format json 2>/dev/null; }
+
+sweep() {
+  local live before n=0 pkg d all
+  live=$(in_use) && [ -n "$live" ] || { echo "::error title=Artifact Registry::the images in use were not read, nothing was deleted"; return 1; }
+  before=$(date -u -d '2 hours ago' +%Y-%m-%dT%H:%M:%S)
+  # twice, as in prune: the index first, then its parts; the parts of a live index are refused by the registry and stay
+  for _ in 1 2; do
+    all=$(images)
+    while read -r pkg d; do
+      [ -n "$d" ] || continue
+      grep -qxF "$d" <<<"$live" && continue
+      if gcloud artifacts docker images delete "$pkg@$d" --delete-tags --quiet 2>/tmp/ar.err; then n=$((n+1)); fi
+    done < <(jq -r --arg b "$before" '.[] | select(.createTime < $b) | "\(.package) \(.version)"' <<<"$all")
+  done
+  echo "::notice title=Artifact Registry::$(wc -l <<<"$live") images in use, deleted $n"
+}
+
+sizes() {
+  images | jq -r --arg base "$BASE/" 'group_by(.package)[] | "\(.[0].package | ltrimstr($base)): \(length) images, \([.[].metadata.imageSizeBytes | (tonumber? // 0)] | add / 1e8 | round / 10) GB"' || true
+}
+
 # month to date by service: <metric> → {"fanlife": 1234, ...}
 month_of() {
   curl -fsS -G -H "Authorization: Bearer $(gcloud auth print-access-token)" "https://monitoring.googleapis.com/v3/projects/$P/timeSeries" \
@@ -77,6 +113,7 @@ report() {
   guard || bad=1
   gb=$(repository | jq -r '((.sizeBytes // "0") | tonumber) / 1e9 * 10 | round / 10')
   echo "images: $gb GB (free: 0.5 GB, alarm above $MAX_GB GB)"
+  sizes
   if awk "BEGIN{exit !($gb > $MAX_GB)}"; then echo "::error title=Artifact Registry::$gb GB of images are stored"; bad=1; fi
   warm=$(gcloud run services list --project "$P" --region "$R" --format json \
     | jq -r '.[] | select(((.spec.template.metadata.annotations["autoscaling.knative.dev/minScale"] // .metadata.annotations["run.googleapis.com/minScale"] // "0") | tonumber) > 0) | .metadata.name')
