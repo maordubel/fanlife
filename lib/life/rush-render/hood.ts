@@ -194,9 +194,9 @@ export function dressHood(x: HoodCtx): HoodDress {
           const giver = live === p.id
           const hail = amb && p.id === 'kiosk' && amb.noticed.kiosk !== undefined && amb.t - amb.noticed.kiosk < 3.2
           const calls = !!amb?.captions.some(c => c.spot === p.id)
-          // he sees the boy coming and smiles; a wave from far off, open arms as he gets near
+          // he sees the boy coming and smiles; one hand calls him over, rests, calls again; open palms as he gets near
           pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
-            gesture: mv > 0.3 ? null : giver && d < 14 && d > 6.5 ? 'wave' : giver && d <= 6.5 && d > p.r ? 'lift' : hail ? 'lift' : null,
+            gesture: mv > 0.3 ? null : giver && d < 14 && d > 3.4 ? ((t * 0.15) % 1 < 0.45 ? 'wave' : null) : giver && d <= 3.4 && d > p.r ? 'open' : hail ? 'wave' : null,
             lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls ? 1 : 0}, t, dt)
         }
       }

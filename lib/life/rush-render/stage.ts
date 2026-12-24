@@ -1864,7 +1864,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (!n.fig.visible) return
       const live = sim.step === n.step
       const nh = lookAt(n.fig, Math.atan2(sim.x - n.x, sim.z - n.z), dt)
-      pose(n.fig, {speed: 0, wave: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 14, joy: 0.6, talk: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 3, scarfUp: st.group > 0 && Math.sin(t * 2.4 + n.step) > 0, lookY: nh}, t, dt)
+      // (he calls, he waits, he calls again; and nobody waves at somebody standing in front of him)
+      const dn = Math.hypot(sim.x - n.x, sim.z - n.z)
+      pose(n.fig, {speed: 0, wave: live && dn < 14 && dn > 2.8 && (t * 0.15 + n.step * 0.37) % 1 < 0.42, joy: 0.6, talk: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 3, scarfUp: st.group > 0 && Math.sin(t * 2.4 + n.step) > 0, lookY: nh}, t, dt)
       n.extra.forEach((f, k) => { if (f.visible) { const fh = lookAt(f, Math.atan2(sim.x - f.position.x, sim.z - f.position.z), dt); pose(f, {speed: 0, scarfUp: Math.sin(t * 2.4 + k) > -0.3, joy: 1, lookY: fh}, t, dt) } })
     })
     const stepT = view.ending ? null : stepTarget(level, sim), soft = !stepT && !!view.hood?.giver
