@@ -25,3 +25,13 @@ describe('LIFE · the house round a place', () => {
     expect(dressed).toBeGreaterThan(7)
   })
 })
+
+describe('LIFE · what is written over a door', () => {
+  it('is in the town\'s own language, and a home has a number and no board', async () => {
+    const {doorSign, HOME_PLACES} = await import('@/lib/life/hood/places/venueSigns')
+    for (const id of VENUES) {
+      if (HOME_PLACES.has(id)) { expect(doorSign('panathinaikos', id, 'x')).toBeNull(); continue }
+      expect(doorSign('panathinaikos', id, 'x'), id).toMatch(/^[Α-Ω ]+$/); expect(doorSign('hapoel-tel-aviv', id, 'x'), id).toMatch(/^[א-ת ]+$/); expect(doorSign('arsenal', id, 'The café')).toBe('The café')
+    }
+  })
+})

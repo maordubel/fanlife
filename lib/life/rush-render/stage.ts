@@ -2441,7 +2441,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // arm against its walls); the school, the shops and the places are bigger rooms and keep their sunk walls
       cutAway(schIn ? (schIn === 'class' ? 'class' : 'corridor') : 'off')
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn,false,cam.position,sim)
-      for (const [k, dv] of Object.entries(venueDress)) { dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim); if (venIn && k === venIn.id) dv?.outside(day ? day.dark : night) }
+      for (const [k, dv] of Object.entries(venueDress)) { dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim); if (venIn && k === venIn.id) { dv?.outside(day ? day.dark : night); dv?.evening(0) } else dv?.evening(day ? Math.min(1, day.light.lit) : night ? 1 : 0) }
       thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt)
       const roomFrames = Math.min(6, Math.max(0, dtReal * 60))
       if (shopIn || venIn) roomLight.color.lerp(roomTone.set(roomTones[shopIn || venIn!.id] ?? '#fff1dc'),1 - Math.pow(.87, roomFrames))
