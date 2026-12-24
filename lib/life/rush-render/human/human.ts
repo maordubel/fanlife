@@ -129,6 +129,8 @@ export type Troupe = {
   update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}, cam?: THREE.Camera): void
   /** the picture is behind the boot card (`true`, the start: a look goes on at once) or open (it waits for an unseen moment) */
   unseen(on: boolean): void
+  /** his look is on its way, or waits for a moment nobody sees */
+  coming(fig: THREE.Object3D): boolean
   /** the lens cut: every look that is waiting goes on in this frame */
   cut(): void
   /** resolves when every look asked for so far (or only `fig`'s) has arrived or failed; the boot card's gate waits on it (arrivals.ts) */
@@ -783,6 +785,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       inflight.set(p, h); void p.finally(() => inflight.delete(p))
     },
     unseen(on) { hidden = on },
+    coming(fig) { const h = humanOf(fig); return !!h && (waiting.has(h) || [...inflight.values()].includes(h)) },
     cut() { cutNow = true },
     async dressing(fig) { const only = fig ? humanOf(fig) : null
       // (a look that has just gone on asks for its shirt: the shirt is waited for too)

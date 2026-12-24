@@ -1168,6 +1168,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     __hoodEra: () => { const n: Record<string, number> = {}; scene.traverse(o => { const e = o.userData.era; for (const id of typeof e === 'string' ? [e] : Array.isArray(e) ? e as string[] : []) n[id] = (n[id] ?? 0) + 1 }); return {year: level.hood?.year ?? null, tags: n} },
     __hoodPlaces: () => placesDress?.probe() ?? null })
   const seeThrough: THREE.Object3D[] = []
+  /** an act's place is up before its people are shown: which act, how long is left to wait, frames it has been whole */
+  let setOf = '', setWait = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
@@ -1995,7 +1997,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     pedal(pedals, sim.ride ? sim.speed : 0, dt) // (before he is posed: his feet and the pedals are the same moment's)
     const film = level.hood ? view.film ?? null : null
     const af = level.hood && !film ? view.arena ?? null : null
-    arena?.update(af, dt, warmOn)
+    arena?.update(af, dt, warmOn); if (!af) setOf = ''
     { const fl = af && arena ? arena.floor(af) : null; if (fl !== actFloor) { actFloor = fl; for (const x of standers) stood.delete(x) } }
     // the act's own ground is his while he plays it: no parked car, cart or passer-by between the lens and the game
     if (af?.act !== stagedAct || af?.anchor !== stagedAt) { stagedAct = af?.act; stagedAt = af?.anchor; const an = af?.anchor, k = af?.scene.k ?? 'kick'
@@ -2163,6 +2165,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       rowFans.forEach(g => { g.visible = false })
       for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
       for (const [id, f] of named) if (f !== hero && f.visible && staged?.(f.position.x, f.position.z) && !wa.cast.some(c => c.who === id || named.get(c.who) === f)) { f.visible = false; aside.set(id, f) }
+      // the place first, then the people: while a table or a wall of it is still being compiled off the camera nobody stands
+      // in half a set (his mother sat at no table in the first picture, 24.12.2026); four seconds at most, once an act;
+      // and whoever has a face of her own is not shown in another's while hers is on its way
+      if (af.act !== setOf) { setOf = af.act; setWait = 4; setCalm = 0 }
+      if (setWait > 0) { let half = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh && !o.layers.isEnabled(0)) half = true })
+        for (const c of wa.cast) { const f = c.who === 'mum' || c.who === 'elder' ? named.get(c.who) : null; if (f && troupe?.coming(f)) half = true }
+        setWait -= dt; setCalm = half ? 0 : setCalm + 1; if (setCalm > 5) setWait = 0
+        if (half) { hero.visible = false; for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) f.visible = false } } }
       // what they hold goes into the hands as they are now (after the pose)
       arena.hold(af, (who, side, at, axis) => humanGrip(who === 'hero' ? hero : named.get(who), side, at, axis))
     } else if (!heroCar) {

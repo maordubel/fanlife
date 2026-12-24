@@ -52,6 +52,7 @@ describe('LIFE his mother is one woman',()=>{
     const stage=readFileSync('lib/life/rush-render/stage.ts','utf8'), host=readFileSync('components/clubs/life/hood/HoodHost.tsx','utf8')
     expect(stage.match(/role: 'mother'/g)).toHaveLength(1)
     expect(stage.match(/motherLook\(\)/g)!.length).toBeGreaterThanOrEqual(4)
+    expect(stage).toMatch(/c\.who === 'mum' \|\| c\.who === 'elder' \? named\.get\(c\.who\) : null; if \(f && troupe\?\.coming\(f\)\) half = true/)
     expect(host).toMatch(/speakerFace\(sp: string\)[^\n]*isMother\(sp\) \? faceOf\('mum'\)/)
     expect(host).toMatch(/speakerName\(sp: string\)[^\n]*isMother\(sp\) \?/)
   })
