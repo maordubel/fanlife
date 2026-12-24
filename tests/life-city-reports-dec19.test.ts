@@ -129,7 +129,7 @@ describe('the GIS audit (20.12.2026): doors, interaction points, walled-off stre
   const {cityLevel} = await import('@/lib/life/hood/district/level')
   const {onRoad} = await import('@/lib/life/hood/district/footprints')
   const {openGround} = await import('@/lib/life/rush/sim')
-  const {cumOf, beside, shelterOf} = await import('@/lib/life/hood/district/bus')
+  const {cumOf, shelterOf, wayAt} = await import('@/lib/life/hood/district/bus')
   const KNOWN: Record<string, {doorOnRoad: string[]; walledStreets: number[]; shelterWrongSide: number[]; shelterOnRoad: number[]; shelterNotWalkable: number[]}> = {
     'hapoel-tel-aviv': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
     'panathinaikos': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
@@ -160,7 +160,7 @@ describe('the GIS audit (20.12.2026): doors, interaction points, walled-off stre
     // 3. the shelters: on the real pole's side, off the asphalt, and somewhere he can stand
     const bus = D.bus!, cum = cumOf(bus.line)
     bus.stops.forEach((st, i) => {
-      const sh = shelterOf(bus, cum, i), p = beside(bus.line, cum, st.d, 0), q2 = beside(bus.line, cum, st.d + 1, 0)
+      const sh = shelterOf(bus, cum, i), p = wayAt(bus, cum, i), q2 = {x: p.x + Math.sin(p.ry), z: p.z + Math.cos(p.ry)}
       const side = (x: number, z: number) => (q2.x - p.x) * (z - p.z) - (q2.z - p.z) * (x - p.x)
       const off = Math.abs(side(st.at.x, st.at.z)) / (Math.hypot(q2.x - p.x, q2.z - p.z) || 1)
       if (st.osm && off >= 1.5 && Math.sign(side(sh.x, sh.z)) !== Math.sign(side(st.at.x, st.at.z))) expect(k.shelterWrongSide, `shelter of ${st.name} on the wrong side`).toContain(st.osm)

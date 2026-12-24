@@ -15,6 +15,7 @@ import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
 import {attention} from '../hood/district/direction'
 import {filmPose} from './filmPose'
 import {bikeScale, newPedals, pedal, wheels} from './wheels'
+import {MOUNT} from '../hood/riding'
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
@@ -41,7 +42,7 @@ import {dressCourt} from './look/court'
 import {dressPlaces, type Places} from './look/places'
 import {createFleet} from './look/fleet'
 import {createHomeLens} from './look/homeLens'
-import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type DistrictDress} from './look/district'
+import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type BusRide, type DistrictDress} from './look/district'
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {beaconNear, lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
@@ -65,7 +66,6 @@ import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
 import {hangAt, hangOver, overBus, roofsNear, type Hang} from '../hood/cinema/drone'
-import {cumOf} from '../hood/district/bus'
 import {pitchBodies, warmUpMen} from './look/pitchBodies'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
@@ -93,7 +93,7 @@ import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
-import {castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type HumanOptions, type Troupe} from './human/human'
+import {BESIDE, besideAt, castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type HumanOptions, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {createStreetOutfits, type Worn} from './streetOutfits'
 import {HAND_IDLES, IN_HAND, type Wearer} from '../wardrobe/types'
@@ -169,7 +169,7 @@ export type Stage = {
   setFamilyCar?(c: {x: number; z: number; heading: number; colour: string} | null, driving: boolean): void
   /** the city's bus while he rides it (look/district.ts): where it is on its line; null when he is off it */
   /** a game is being asked of him: its set is fetched and its programs built while he answers, so its first shot is whole */ actSoon?(kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']): void
-  setBusRide?(r: {u: number; back: boolean; k?: number} | null): void
+  setBusRide?(r: BusRide | null): void
   /** the city place the story points at now: its silhouette on the horizon is lit (look/horizon.ts) */
   cityFocus?(id: string | null): void
   /** QA: the city's horizon (what stands at which bearing) */
@@ -426,7 +426,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   }
 
   let wideCity: WideDress | null = null
-  let districtDress: DistrictDress | null = null, busRide: {u: number; back: boolean; k?: number} | null = null
+  let districtDress: DistrictDress | null = null, busRide: BusRide | null = null
   const duskBlocks: Block[] = [], duskFacades: THREE.MeshStandardMaterial[] = [], mainFronts: THREE.Object3D[] = []
   const addBuildings = (walk: number, from: number, to: number, gaps: number[]) => {
     const blocks: {x: number; z: number; w: number; h: number; c: string}[] = [], wins: {x: number; y: number; z: number; lit: boolean; warm: boolean; side: number}[] = []
@@ -1319,7 +1319,20 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const pedals = newPedals()
   let lean = 0, lastHeading = 0
   const bikeSize = () => bikeScale(heroBody(heroAgeNow()).height)
-  const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: pedals.push})
+  // getting on and off (hood/riding.ts MOUNT): how far he is on it (0 beside … 1 on), how fast he rides (0 … 1, up on the
+  // pedals), and where the bicycle stands from the sim's point, which is his feet: it goes under him, then the two drift back
+  // onto the point as they ride. `parked` is where he left it: it waits there
+  let mountK = 0, fastK = 0, riding = false, parked = false
+  const bikeOff = {x: 0, z: 0}
+  const besideHim = () => besideAt(mountK) * bikeSize()
+  const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: Math.max(pedals.push, 0.45 * fastK), on: mountK, stand: fastK})
+  const mountTick = (sim: {ride?: 'bike' | 'scooter'; speed: number; sprinting: boolean}, dt: number, h: number, snap: boolean) => {
+    const on = sim.ride === 'bike'
+    if (on && !riding && mountK === 0) { const s = snap ? 0 : BESIDE * bikeSize(); bikeOff.x = -Math.cos(h) * s; bikeOff.z = Math.sin(h) * s }
+    riding = on; mountK = snap ? (on ? 1 : 0) : Math.max(0, Math.min(1, mountK + (on ? dt / MOUNT.on : -dt / MOUNT.off)))
+    fastK += ((on && sim.sprinting && sim.speed > 5 && mountK === 1 ? 1 : 0) - fastK) * Math.min(1, dt * 5)
+    if (mountK === 1 || mountK === 0) { const k = Math.exp(-dt * Math.min(3, sim.speed * 0.9)); bikeOff.x *= k; bikeOff.z *= k }
+  }
   let heroCast = body0.cast
   if (!heroCar) scene.add(hero)
   // the near crowd as people: whoever comes within a few steps gets a body of his own (the troupe draws the nearest it can afford)
@@ -1580,7 +1593,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
-  let hang: {c: {x: number; z: number}; h: Hang} | null = null, busLen: number[] | null = null, busSeen = false
+  let hang: {c: {x: number; z: number}; h: Hang} | null = null, busSeen = false
   const lensAt = {x: 0, z: 0}
   let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
   // the player's own look (owner, 19.12.2026: "turn the view to look at a shop window"): a drag turns the lens round him
@@ -2142,7 +2155,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       arena.hold(af, (who, side, at, axis) => humanGrip(who === 'hero' ? hero : named.get(who), side, at, axis))
     } else if (!heroCar) {
       let shopAt: ReturnType<ShopScene['hero']> = null
-      hero.position.set(sim.x, hero.position.y, sim.z)
+      const wasOn = mountK; mountTick(sim, dt, hero.rotation.y, !!(reduced || view.film || view.arena || talkDir || view.ending || busRide || famDriving))
+      // off it: from here he walks from where he stands beside it
+      if (wasOn > 0 && mountK === 0) { const s = BESIDE * bikeSize(); parked = !!bicycle; bikeOff.x += Math.cos(hero.rotation.y) * s; bikeOff.z -= Math.sin(hero.rotation.y) * s }
+      const aside = mountK > 0 ? besideHim() : 0
+      hero.position.set(sim.x + bikeOff.x + Math.cos(hero.rotation.y) * aside, hero.position.y, sim.z + bikeOff.z - Math.sin(hero.rotation.y) * aside)
       // he turns the way he goes at a body's pace (the head gets there first, `pose`); in a conversation he turns to whoever he is talking to
       if (!level.hood || view.ending || view.brief) hero.rotation.y = heading
       else if (talkDir && talkFace) turnTo(hero, Math.atan2(talkFace.x - sim.x, talkFace.z - sim.z), dt, 7, 6)
@@ -2172,11 +2189,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           // our goal at the ground: the whole end goes up and he goes up with it, the scarf over his head (matchday audit 18.12.2026)
           // a match scene's thing held up (rule life-matchday-day A): the card down the row, the song he leads, the whistle, the arrival;
           // the flag and the card are drawn in his hand (held.ts), the scarf is his own
-          const hp = holdPose({roarK, raise: !!view.hood?.raise || surge.on, slow: sp < 0.6, stand: !!standDress, ride: !!sim.ride})
+          const hp = holdPose({roarK, raise: !!view.hood?.raise || surge.on, slow: sp < 0.6, stand: !!standDress, ride: !!sim.ride || mountK > 0})
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
-          else pose(hero, {cycle: sim.ride === 'bike' ? onBike() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: mountK > 0 ? onBike() : null, speed: sim.ride || mountK > 0 ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: mountK > 0 ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
@@ -2309,7 +2326,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       cam.fov += (50 - cam.fov) * Math.min(1, dt * 3)
     } else if (busRide && realCity && level.hood?.city?.district.bus) {
       // the drone over the bus: along the road, behind it and above it; it drops to the stop with the bus
-      const bus = level.hood.city.district.bus, v = overBus(bus.line, busLen ??= cumOf(bus.line), busRide.u, busRide.back, busRide.k ?? 0), first = !busSeen, e = first ? 1 : 1 - Math.exp(-4 * dt); busSeen = true
+      const v = overBus(busRide.line, busRide.cum, busRide.u, false, busRide.k ?? 0), first = !busSeen, e = first ? 1 : 1 - Math.exp(-4 * dt); busSeen = true
       camPos.lerp(tmp.set(v.at.x, v.at.y, v.at.z), e); camLook.lerp(tmp.set(v.look.x, v.look.y, v.look.z), e); cam.position.copy(camPos); cam.lookAt(camLook)
       cam.fov += (v.fov - cam.fov) * (first ? 1 : Math.min(1, dt * 3))
     } else if (view.brief) {
@@ -2729,23 +2746,27 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
     if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }
-    if (bicycle) bicycle.visible=false
+    // where he got off, it waits on its stand until he is far from it
+    if (bicycle) { bicycle.visible = parked && !view.film && !view.arena && Math.hypot(bicycle.position.x - cam.position.x, bicycle.position.z - cam.position.z) < 60; if (parked) bicycle.rotation.z += (-0.09 - bicycle.rotation.z) * Math.min(1, dt * 7) }
     hero.rotation.z = 0
     pets?.update({x: sim.x, z: sim.z, view: viewYaw()}, dt, sim.t)
     streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
     if (scooter) scooter.visible=false
-    if (sim.ride && hero.visible && !famDriving && !busRide && !view.film && !view.arena && !talkDir && !view.ending) {
-      const vehicle = sim.ride==='bike' ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
+    if ((sim.ride || mountK > 0) && hero.visible && !famDriving && !busRide && !view.film && !view.arena && !talkDir && !view.ending) {
+      const bike = sim.ride !== 'scooter' && mountK > 0, vehicle = bike ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
       if (!vehicle.parent) scene.add(vehicle)
       vehicle.visible=true
+      if (bike) parked = false
       vehicle.position.copy(hero.position); vehicle.position.y = stood.get(hero)?.y ?? 0
+      if (bike) { vehicle.position.x = sim.x + bikeOff.x; vehicle.position.z = sim.z + bikeOff.z }
       vehicle.rotation.y=hero.rotation.y; vehicle.rotation.z = 0
-      vehicle.scale.setScalar(sim.ride === 'bike' ? bikeSize() : heroAgeNow() < 13 ? .78 : 1)
+      vehicle.scale.setScalar(bike ? bikeSize() : heroAgeNow() < 13 ? .78 : 1)
       ;(vehicle.userData.turn as ((c: number, d: number) => void) | undefined)?.(pedals.crank, pedals.rolled / vehicle.scale.x)
       // he sits on it by himself (human.ts rideBike); the two lean into a turn as one, the way a rider's weight takes it
-      if (sim.ride === 'bike') { hero.position.y = vehicle.position.y; vehicle.rotation.z = lean; hero.rotation.z = lean }
+      // (riding fast it rocks under him against his feet)
+      if (bike) { hero.position.y = vehicle.position.y; vehicle.rotation.z = lean - Math.sin(pedals.crank) * 0.05 * fastK; hero.rotation.z = lean }
       if(sim.ride==='scooter') hero.position.y=(stood.get(hero)?.y ?? 0)+.15
     }
     if (famDriving || busRide) { hero.visible = false; hands.visible = false }

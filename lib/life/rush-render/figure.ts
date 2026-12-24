@@ -371,7 +371,7 @@ export type Pose = {
   speak?: number; /** he is in an act: nothing idle in his hands */ busy?: boolean; bend?: number; sit?: boolean; /** he was sitting before the picture opened: no sitting down is shown */ seated?: boolean; ride?: boolean; gaze?: boolean
   /** on a bicycle (the skinned people only; his root stands on the road under it): the pedals' turn (radians, the left one
    *  ahead at 0 and up at a quarter), the bike's size (wheels.ts bikeScale) and how hard he pushes (0 … 1) */
-  cycle?: {crank: number; size: number; push: number} | null
+  cycle?: {crank: number; size: number; push: number; /** getting on (0 beside it … 1 on it) */ on?: number; /** up on the pedals, riding fast (0 … 1) */ stand?: number} | null
   /** the skinned people only (`human/`): where the right and the left hand should arrive, in the world; down on one knee to a child (0 … 1) */
   reach?: {x: number; y: number; z: number} | null; reachL?: {x: number; y: number; z: number} | null; kneel?: number
   /** how far his fingers are closed (0 … 1; the skinned people only): round somebody's hand, a flare, a rope, a wrist, a stick */ grip?: number

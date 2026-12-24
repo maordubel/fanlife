@@ -1,4 +1,4 @@
-import {BUS,beside,busAt,cumOf,shelterOf} from './bus'
+import {BUS,cumOf,shelterOf,wayAt} from './bus'
 import {inPoly, type District} from './build'
 import type {Rect} from '@/lib/life/rush/level'
 type V={x:number;z:number}
@@ -301,11 +301,12 @@ export function placeShelters(d: District, stand?: (x: number, z: number) => boo
     const q = b.p[0]; return !!q && Math.abs(q.x - x) < 60 && Math.abs(q.z - z) < 60 && inPoly(b.p, {x, z}) })
   const shelters = bus.stops.map((st, i) => {
     if (only && !only.includes(i) && bus.shelters?.[i]) return bus.shelters[i]!
-    const p = busAt(bus.line, cum, st.d), nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
+    const p = wayAt(bus, cum, i), nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
     const lean = (st.at.x - p.x) * nx + (st.at.z - p.z) * nz, sides = Math.abs(lean) >= 1 ? [Math.sign(lean), -Math.sign(lean)] : [1, -1]
     const inside = (x: number, z: number) => x > d.bounds.x0 + 1 && x < d.bounds.x1 - 1 && z > d.bounds.z0 + 1 && z < d.bounds.z1 - 1
-    for (const s of sides) for (const du of [0, 3, -3, 6, -6, 10, -10]) {
-      const u = st.d + du, q = busAt(bus.line, cum, u), mx = Math.cos(q.ry), mz = -Math.sin(q.ry)
+    // (a stop off the home line may slide further along its road before it crosses to the other side)
+    for (const s of sides) for (const du of st.d === undefined ? [0, 3, -3, 6, -6, 10, -10, 14, -14, 18, -18, 23, -23, 28, -28] : [0, 3, -3, 6, -6, 10, -10]) {
+      const q = wayAt(bus, cum, i, du), mx = Math.cos(q.ry), mz = -Math.sin(q.ry)
       // out to the far kerb of a wide road (a stop on a median: Prof Koifman/Shenkar) on the pole's own side
       for (let off = 1.5; off <= 26; off += 0.5) { const x = q.x + mx * s * off, z = q.z + mz * s * off
         if (onRoad(probe, x, z, 1.2)) continue
@@ -314,7 +315,7 @@ export function placeShelters(d: District, stand?: (x: number, z: number) => boo
         if (stand && !stand(x, z)) continue
         return {x, z, ry: q.ry} }
     }
-    return beside(bus.line, cum, st.d, BUS.shelter)
+    return {x: p.x + nx * BUS.shelter, z: p.z + nz * BUS.shelter, ry: p.ry}
   })
   d.bus = {...bus, shelters}
 }

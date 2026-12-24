@@ -14,6 +14,7 @@
  * mapped place of that kind (its id kept), `design` = no such place mapped, so a building on the right street stands
  * in for it. Nothing is invented about a real place: a name is shown only when the map carries one.
  */
+import {coverMap, type Net, type NetStop} from './busNet'
 import {settleGround} from './groundPlot'
 
 export type OsmTags = Record<string, string>
@@ -39,6 +40,8 @@ export type Precinct = {at: V; reach: number; raised: Record<string, number>; le
 /** a real tree crown (the city's canopy survey): its middle and radius, metres */
 export type DTree = {x: number; z: number; r: number}
 export type DGreen = {id: number; kind: 'park' | 'pitch' | 'playground' | 'trees' | 'beach'; name: string | null; p: V[]}
+/** mapped stops whose own side of the road has no ground to wait on at the city's drawn size: another one serves there */
+const NO_ROOM = new Set([3182285710])
 /** Smolenskin, 84 m of side street in the north: the plot of Tel Aviv's hall */
 const HALL_STREET = 35193674
 
@@ -71,7 +74,7 @@ export type District = {
   /** the ground's real outline (its stadium), for its outside walls */
   groundShape?: V[] | null
   /** the bus: its way along real roads from home's quarter to the ground, and its real stops on it (owner, 17.12.2026: public transport, a short ride in the game) */
-  bus?: {line: V[]; stops: {name: string | null; osm: number | null; at: V; d: number}[]
+  bus?: {line: V[]; /** the stops of that line in their order, then the rest of the map's (busNet.ts) */ stops: NetStop[]; /** the roads a bus can take: a ride between any two stops runs along them */ net?: Net
     /** where each stop's shelter stands, set by the city (footprints.ts placeShelters): the real pole's side of the road, on its pavement */
     shelters?: (V & {ry: number})[]} | null
 }
@@ -530,7 +533,11 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
     const at = (u: number): V => { let i = 1; while (i < line.length - 1 && cum[i]! < u) i++; const a = line[i - 1]!, b = line[i]!, k = (u - cum[i - 1]!) / ((cum[i]! - cum[i - 1]!) || 1); return {x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k} }
     if (!stops.length || stops[0]!.d > 120) stops.unshift({name: null, osm: null, at: at(15), d: 15})
     if (total - stops[stops.length - 1]!.d > 120) stops.push({name: null, osm: null, at: at(total - 15), d: Math.round(total - 15)})
-    return {line: simplify(line, 0.8), stops}
+    const own = (id: number | null) => { const nm = osm.nodes.find(n => n.id === id)?.t.name; return nm ? {own: nm} : {} }
+    const {net, stops: whole} = coverMap({roads, walk: streets, line: stops.map(s => ({...s, ...own(s.osm), on: at(s.d)})),
+      mapped: osm.nodes.filter(n => n.t.highway === 'bus_stop' && !NO_ROOM.has(n.id)).map(n => ({name: n.t['name:en'] ?? n.t.name ?? null, own: n.t.name ?? null, osm: n.id, at: T(n.p)})),
+      inside: p => p.x > bounds.x0 + 4 && p.x < bounds.x1 - 4 && p.z > bounds.z0 + 4 && p.z < bounds.z1 - 4})
+    return {line: simplify(line, 0.8), stops: whole, net}
   })()
 
   // the real tree crowns along the walk (the city's canopy survey), each kept off the carriageway and out of the blocks

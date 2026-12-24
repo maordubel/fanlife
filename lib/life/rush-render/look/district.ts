@@ -16,6 +16,7 @@ import {standsIn, type District, type DBuilding} from '@/lib/life/hood/district/
 import {shedRoofs} from './shedRoofs'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
+import {busAt, lineStops, wayAt} from '../../hood/district/bus'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
 import {cutWay} from './cutWay'
 import {leoforosParts, leoforosSigns, wallSpots, type WallSpot} from './leoforosOutside'
@@ -177,7 +178,9 @@ export function cityGlowTexture(){
   return texture
 }
 
-export type DistrictDress = {/** the houses' own fronts are up (or will not come) */ fronts?: Promise<void>; setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the real cars, parked, driving and on the bus's line (fleet.ts) */ fleet: Fleet; /** what stands on the pavement (things.ts) */ things: StreetThings; /** the cars and the things at the detail this lens earns: once a frame, after the lens is placed */ view(cam: THREE.Camera): void; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: {u: number; back: boolean} | null, player?: V, delta?: number): void; /** small static batches leave the lens past the distance they read at (`update` does it from the player) */ cull(eye: V): void; dispose(): void}
+/** where the bus is while he rides it: its own road over the map (district/bus.ts → lineOf), the metres done, the lens's height */
+export type BusRide = {line: V[]; cum: number[]; u: number; k?: number}
+export type DistrictDress = {/** the houses' own fronts are up (or will not come) */ fronts?: Promise<void>; setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the real cars, parked, driving and on the bus's line (fleet.ts) */ fleet: Fleet; /** what stands on the pavement (things.ts) */ things: StreetThings; /** the cars and the things at the detail this lens earns: once a frame, after the lens is placed */ view(cam: THREE.Camera): void; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: BusRide | null, player?: V, delta?: number): void; /** small static batches leave the lens past the distance they read at (`update` does it from the player) */ cull(eye: V): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
@@ -1939,7 +1942,7 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
 
 
 /* ───────────── the bus: shelters at the real stops, and the bus itself running the line, stopping at each ───────────── */
-function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, ride: {u: number; back: boolean} | null) => void) | null {
+function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, ride: BusRide | null) => void) | null {
   const b = d.bus; if (!b || b.line.length < 2) return null
   const {keep, lite} = x
   const line = b.line, cum = [0]; for (let i = 1; i < line.length; i++) cum.push(cum[i - 1]! + Math.hypot(line[i]!.x - line[i - 1]!.x, line[i]!.z - line[i - 1]!.z))
@@ -1949,10 +1952,10 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
   // the shelters: on the real stop's kerb, a roof, a glass back, two posts, a bench and the stop's pole
   const roofs: Put[] = [], backs: Put[] = [], posts: Put[] = [], seats: Put[] = [], poles: Put[] = [], signs: Put[] = []
   const frames: {x: number; z: number; ry: number}[] = []
-  b.stops.forEach((st, i) => {
+  b.stops.forEach((_, i) => {
     // where the city set the shelter (the real pole's side, on its pavement: footprints.ts placeShelters); its back to the
     // buildings, its bench and pole toward the road
-    const p = at(st.d), sh = b.shelters?.[i], n0x = Math.cos(p.ry), n0z = -Math.sin(p.ry)
+    const p = wayAt(b, cum, i), sh = b.shelters?.[i], n0x = Math.cos(p.ry), n0z = -Math.sin(p.ry)
     const cx = sh ? sh.x : p.x + n0x * 6.5, cz = sh ? sh.z : p.z + n0z * 6.5, side = Math.sign((cx - p.x) * n0x + (cz - p.z) * n0z) || 1
     const nx = n0x * side, nz = n0z * side
     frames.push({x: cx, z: cz, ry: p.ry + (side < 0 ? Math.PI : 0)})
@@ -1986,7 +1989,7 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
   G.add(bus)
   // the year's real bus takes the drawn one's place; the drawn group goes on carrying where it is
   const line2 = FLEET.bus({body: x.banned('#ece6d8') ? '#8a8f99' : '#ece6d8', stripe: x.banned(stripe) ? '#8a8f99' : stripe, night: !!x.night}, () => { for (const c of [...bus.children]) c.removeFromParent() })
-  const stopsU = b.stops.map(s => s.d), V = 8.5, WAIT = 7
+  const stopsU = lineStops(b).map(s => s.d), V = 8.5, WAIT = 7
   // one round trip as a timetable: drive between stops, wait at each
   const legs: {u0: number; u1: number; t0: number; t1: number}[] = []
   let t = 0
@@ -1997,8 +2000,7 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
     const tt = ((now % period) + period) % period, l = legs.find(g => tt >= g.t0 && tt < g.t1) ?? legs[0]!
     const k = (tt - l.t0) / ((l.t1 - l.t0) || 1), e = k * k * (3 - 2 * k)
     // while he rides, the bus is his: wherever the ride has it
-    const u = ride ? ride.u : l.u0 + (l.u1 - l.u0) * e
-    const back = ride ? ride.back : l.u1 < l.u0, p = at(u), side = back ? -1 : 1, nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
+    const back = !ride && l.u1 < l.u0, p = ride ? busAt(ride.line, ride.cum, ride.u) : at(l.u0 + (l.u1 - l.u0) * e), side = back ? -1 : 1, nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
     bus.position.set(p.x + nx * 2.2 * side, 0, p.z + nz * 2.2 * side); bus.rotation.y = p.ry + (back ? Math.PI : 0)
     line2(bus.position.x, bus.position.z, bus.rotation.y)
   }

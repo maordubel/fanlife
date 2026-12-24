@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {behindFront, crossesLot, prepareFronts} from '@/lib/life/hood/district/footprints'
-import {beside,BUS,cumOf,rideFrom} from '@/lib/life/hood/district/bus'
+import {beside,BUS,cumOf,lineStops,rideFrom} from '@/lib/life/hood/district/bus'
 import {rides, fare, deadline} from '@/lib/life/hood/journey'
 import {routeTo} from '@/lib/life/hood/district'
 import type {Level} from '@/lib/life/rush/level'
@@ -34,8 +34,8 @@ describe('Street exploration',()=>{
       }
       expect(blocked,room.id).toBe(false)
     }
-    const bus=d.bus!, cum=cumOf(bus.line),last=bus.stops.length-1
-    for(const stop of bus.stops){
+    const bus=d.bus!, cum=cumOf(bus.line),last=lineStops(bus).length-1
+    for(const stop of lineStops(bus)){
       const p=beside(bus.line,cum,stop.d,BUS.shelter)
       expect(behindFront(d,p.x,p.z)).toBe(false)
     }
