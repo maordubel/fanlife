@@ -13,7 +13,8 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {farBodyGeometry, farBodyMaterial} from '../human/farBody'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s'
+export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s' | 'walk-80s' | 'walk-00s' | 'walk-20s'
+  | 'alley' | 'washing' | 'doorway' | 'nook' | 'doors' | 'store' | 'shelf' | 'shutter' | 'street' | 'stall' | 'hotel' | 'tabor' | 'roll' | 'bag' | 'box' | 'signal'
 export const setFile = (id: SetId): string => `/life/games/${id}.glb`
 const CACHE = new Map<SetId, Promise<THREE.Group | null>>()
 /** one download a piece for the visit; one that failed is asked for again the next time an act opens */
@@ -25,7 +26,7 @@ export function loadSet(id: SetId): Promise<THREE.Group | null> {
 /** the end's people wear the years: which of the three files */
 export const crowdOf = (year: number | null | undefined): SetId => ((year ?? 1995) < 1995 ? 'crowd-80s' : (year ?? 1995) < 2015 ? 'crowd-00s' : 'crowd-20s')
 
-const v4 = new THREE.Vector4()
+const v4 = new THREE.Vector4(), v3 = new THREE.Vector3()
 /** a mesh of a file as plain numbers in the act's frame (the models face away from us; the act's +v is the group's +z) */
 function flat(m: THREE.Mesh, turn: boolean, keys: readonly string[]): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry()
@@ -43,6 +44,36 @@ export function painted(root: THREE.Object3D, paint: Readonly<Record<string, str
     for (let i = 0; i < a.count; i++) a.setXYZ(i, a.getX(i) * c.r, a.getY(i) * c.g, a.getZ(i) * c.b)
     all.push(g) })
   const out = all.length ? mergeGeometries(all, false) : null; all.forEach(g => g.dispose()); return out
+}
+
+/** the crowd's own cloth: his top takes his shirt's colour and his scarf the club's second; a part of the end that sings is lit */
+export function crowdMaterial(keep: Keep, map: THREE.Texture | null, light: {value: THREE.Vector3}, scarf: {value: THREE.Color}, walks = false): THREE.MeshStandardMaterial {
+  const m = keep(new THREE.MeshStandardMaterial({map, roughness: 0.85}))
+  m.onBeforeCompile = sh => { sh.uniforms.uPart = light; sh.uniforms.uScarf = scarf
+    sh.vertexShader = 'attribute vec3 aMask;\nuniform vec3 uPart;\nuniform vec3 uScarf;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
+        #ifdef USE_INSTANCING_COLOR
+        vColor = mix(vec3(1.0), instanceColor.xyz, aMask.r) * mix(vec3(1.0), uScarf, aMask.b);
+        #endif
+        #ifdef USE_INSTANCING
+        float px = instanceMatrix[3].x;
+        vColor *= px > ${END.aisle.toFixed(1)} ? uPart.x : px < -${END.aisle.toFixed(1)} ? uPart.z : uPart.y;
+        #endif`)
+    // a person on his way: `aGo` (0 … 1, one step of each foot) between the four moments of it
+    if (walks) sh.vertexShader = 'attribute vec3 aStep1;\nattribute vec3 aStep2;\nattribute vec3 aStep3;\nattribute float aGo;\n' + sh.vertexShader.replace('#include <begin_vertex>', `float go = fract(aGo) * 4.0; vec3 transformed = go < 1.0 ? mix(position, aStep1, go) : go < 2.0 ? mix(aStep1, aStep2, go - 1.0) : go < 3.0 ? mix(aStep2, aStep3, go - 2.0) : mix(aStep3, position, go - 3.0);`) }
+  m.customProgramCacheKey = () => (walks ? 'life-end-walk' : 'life-end-crowd'); return m
+}
+/** the people of a file: who (0 … 3) in which pose, and the picture each wears */
+export function peopleOf(root: THREE.Object3D): {who: number; pose: string; geo: THREE.BufferGeometry; map: THREE.Texture | null}[] {
+  const out: {who: number; pose: string; geo: THREE.BufferGeometry; map: THREE.Texture | null}[] = []
+  root.traverse(q => { const m = q as THREE.Mesh; if (!m.isMesh) return
+    const hit = /(\d)-(stand|up|w\d|ride)/.exec(m.name) ?? /(\d)-(stand|up|w\d|ride)/.exec(m.parent?.name ?? ''); if (!hit) return
+    const x = flat(m, true, ['position', 'normal', 'uv', 'color']); x.setAttribute('aMask', x.getAttribute('color')); x.deleteAttribute('color')
+    // a step: the other three moments, as places of their own (the shader goes from one to the next)
+    const steps = m.geometry.morphAttributes.position as THREE.BufferAttribute[] | undefined
+    if (steps?.length === 3) { const at = x.getAttribute('position'), lin = new THREE.Matrix3().setFromMatrix4(m.matrixWorld), d = new THREE.Vector3()
+      steps.forEach((a, k) => { const o = new Float32Array(at.count * 3); for (let i = 0; i < at.count; i++) { d.fromBufferAttribute(a, i); if (!m.geometry.morphTargetsRelative) d.sub(v3.fromBufferAttribute(m.geometry.getAttribute('position') as THREE.BufferAttribute, i)); d.applyMatrix3(lin); o[i * 3] = at.getX(i) - d.x; o[i * 3 + 1] = at.getY(i) + d.y; o[i * 3 + 2] = at.getZ(i) - d.z } x.setAttribute(`aStep${k + 1}`, new THREE.BufferAttribute(o, 3)) }) }
+    out.push({who: Number(hit[1]), pose: hit[2]!, geo: x, map: (m.material as THREE.MeshStandardMaterial).map ?? null}) })
+  return out
 }
 
 /** the ground's numbers (`build.py`: W, V0, WALL, STEPS, RUN, RISE, AISLE) */
@@ -64,6 +95,8 @@ export function seats(lite: boolean, shirts: readonly string[]): Fan[] {
 
 export type End = {
   group: THREE.Group
+  /** the concrete's own grain: one material for every built ground */
+  stone: THREE.Material
   /** fetch it (the act's poster is up while it comes) */
   need(): void
   /** the crowd of the year is in (or could not be had) */
@@ -85,18 +118,7 @@ export function createEnd(o: {keep: Keep; lite: boolean; a: string; b: string; i
   const fans = seats(lite, [o.a, o.a, o.a, o.b, o.ink.chalk, o.ink.dark, '#4a4640', '#34405a'])
   const low = keep(farBodyGeometry()), lowMat = keep(farBodyMaterial())
   const light = {value: new THREE.Vector3(1, 1, 1)}, scarf = {value: new THREE.Color(o.b)}
-  const body = (map: THREE.Texture | null) => { const m = keep(new THREE.MeshStandardMaterial({map, roughness: 0.85}))
-    // his top takes his shirt's colour and his scarf the club's second; a part of the end that sings is lit
-    m.onBeforeCompile = sh => { sh.uniforms.uPart = light; sh.uniforms.uScarf = scarf
-      sh.vertexShader = 'attribute vec3 aMask;\nuniform vec3 uPart;\nuniform vec3 uScarf;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
-        #ifdef USE_INSTANCING_COLOR
-        vColor = mix(vec3(1.0), instanceColor.xyz, aMask.r) * mix(vec3(1.0), uScarf, aMask.b);
-        #endif
-        #ifdef USE_INSTANCING
-        float px = instanceMatrix[3].x;
-        vColor *= px > ${END.aisle.toFixed(1)} ? uPart.x : px < -${END.aisle.toFixed(1)} ? uPart.z : uPart.y;
-        #endif`) }
-    m.customProgramCacheKey = () => 'life-end-crowd'; return m }
+  const body = (map: THREE.Texture | null) => crowdMaterial(keep, map, light, scarf)
   const cap = [0, 1, 2, 3].map(w => Math.max(1, fans.filter(f => f.who === w).length))
   const mesh = (w: number, up: boolean) => { const im = new THREE.InstancedMesh(low, lowMat, cap[w]!); im.name = `acts3d-end-${w}${up ? '-up' : ''}`; im.count = 0; im.frustumCulled = false; im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap[w]! * 3), 3); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); group.add(im); return im }
   const down = [0, 1, 2, 3].map(w => mesh(w, false)), up = [0, 1, 2, 3].map(w => mesh(w, true))
@@ -114,15 +136,12 @@ export function createEnd(o: {keep: Keep; lite: boolean; a: string; b: string; i
     void loadSet('flag').then(g => { const x = g && painted(g, {cloth: '#ffffff', wood: '#4a3a2c'}); if (x) { flags.geometry = keep(x); flags.userData.in = true } })
     coming = loadSet(era).then(g => { if (!g || asked !== era) { if (!g) asked = ''; return }
       const mats = new Map<string, THREE.MeshStandardMaterial>()
-      g.traverse(q => { const m = q as THREE.Mesh; if (!m.isMesh) return
-        const hit = /(\d)-(stand|up)/.exec(m.name) ?? /(\d)-(stand|up)/.exec(m.parent?.name ?? ''); if (!hit) return
-        const x = flat(m, true, ['position', 'normal', 'uv', 'color']); x.setAttribute('aMask', x.getAttribute('color')); x.deleteAttribute('color')
-        const map = (m.material as THREE.MeshStandardMaterial).map ?? null, k = hit[1]!; let mt = mats.get(k); if (!mt) mats.set(k, mt = body(map))
-        const im = (hit[2] === 'up' ? up : down)[Number(k)]; if (im) { im.geometry = keep(x); (im as THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>).material = mt } }) })
+      for (const x of peopleOf(g)) { const im = (x.pose === 'up' ? up : down)[x.who]; if (!im) continue
+        let mt = mats.get(String(x.who)); if (!mt) mats.set(String(x.who), mt = body(x.map)); im.geometry = keep(x.geo); (im as THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>).material = mt } })
   }
   const lift = [0, 0, 0]
   return {
-    group, need, come: () => coming,
+    group, stone, need, come: () => coming,
     update(f) {
       const at = [0, 0, 0, 0], ut = [0, 0, 0, 0]
       for (let i = 0; i < 3; i++) { lift[i] = f.lift[i] ?? 0; const wait = f.wait === i && !f.still ? 0.35 + 0.35 * Math.sin(f.t * 7) : f.wait === i ? 0.5 : 0; light.value.setComponent(i, (f.dim ? 0.62 : 0.86) + 0.75 * Math.min(1, lift[i]! * 1.3) + wait + 0.12 * f.roar) }

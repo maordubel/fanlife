@@ -20,7 +20,7 @@ export type StandCtx = {
   /** the lens: who on the steps is near it is drawn whole (terracePeople.ts) */ eye?: THREE.Camera
   /** who a film has taken out of its picture; told how ready the ground is (0 not yet, 1 real people on the steps, 2 and the measured ground round them) */ hide?: () => import('./terracePeople').TerraceHide | null; peopled?: (how: 0 | 1 | 2) => void; /** no match today: the steps are empty (hood/groundDay.ts) */ quiet?: () => boolean
   field?: THREE.Group
-  standView?: () => 'family' | 'ultras'
+  standView?: () => 'family' | 'ultras'; /** flags on the end because of him (0..5) */ brought?: () => number
   pilotClub?: string
   calendar?: () => number | null; support?: () => Support; reduced?: boolean
   scene: THREE.Scene; plan: StandPlan; skin: VoxelSkin; lite: boolean; night: boolean; rnd: () => number

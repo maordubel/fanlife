@@ -512,6 +512,12 @@ const EN = {
   'story.mem.crew.drum': 'The one on the drum looks round for you before the first beat.',
   'story.mem.crew.care': 'An old dog at the square lifts his head at your step. Max.',
   'story.mem.crew.print': 'Somebody still has a copy from that night at the machine, folded in four.',
+  'story.mem.ultra.gear': 'The cloth you carried through the alley is patched now. It still goes up.',
+  'story.mem.ultra.friend': 'The one you got in without a ticket has a season card now. He buys the coffee.',
+  'story.mem.ultra.convoy': 'At a red light a man on an old scooter honks twice. He was the last one in your line.',
+  'story.mem.ultra.eve': 'Somebody at the gate swears the whole hotel was awake that night. You say nothing.',
+  'story.mem.ultra.raid.quiet': 'They still argue about who left the storeroom open. Nobody did.',
+  'story.mem.ultra.raid.chased': 'That alley got a new shutter. You know exactly why.',
 } as const
 
 export type ArcKey = keyof typeof EN

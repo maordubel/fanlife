@@ -151,6 +151,109 @@
    ]
   },
   {
+   "id": "games/alley",
+   "kind": "game",
+   "tags": [
+    "alley",
+    "street",
+    "night",
+    "walls",
+    "balcony",
+    "back street",
+    "hiding"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/alley.glb",
+   "phone": null,
+   "far": null,
+   "kb": 101,
+   "phoneKb": null,
+   "tris": 3222,
+   "farTris": null,
+   "draws": 10,
+   "size": [
+    5.91,
+    7.39,
+    12
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/bag",
+   "kind": "game",
+   "tags": [
+    "bag",
+    "holdall",
+    "gear",
+    "carry",
+    "supporters"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/bag.glb",
+   "phone": null,
+   "far": null,
+   "kb": 23,
+   "phoneKb": null,
+   "tris": 476,
+   "farTris": null,
+   "draws": 4,
+   "size": [
+    0.72,
+    0.56,
+    0.4
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/box",
+   "kind": "game",
+   "tags": [
+    "box",
+    "carton",
+    "carry",
+    "storeroom"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/box.glb",
+   "phone": null,
+   "far": null,
+   "kb": 7,
+   "phoneKb": null,
+   "tris": 34,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.45,
+    0.27,
+    0.32
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/look/venue.ts"
+   ]
+  },
+  {
    "id": "games/court",
    "kind": "game",
    "tags": [
@@ -182,6 +285,72 @@
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/doors",
+   "kind": "game",
+   "tags": [
+    "door",
+    "storeroom",
+    "wall",
+    "yard",
+    "night"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/doors.glb",
+   "phone": null,
+   "far": null,
+   "kb": 58,
+   "phoneKb": null,
+   "tris": 1596,
+   "farTris": null,
+   "draws": 10,
+   "size": [
+    14,
+    5.56,
+    12.4
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "games/doorway",
+   "kind": "game",
+   "tags": [
+    "door",
+    "doorway",
+    "alley",
+    "hiding place"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/doorway.glb",
+   "phone": null,
+   "far": null,
+   "kb": 13,
+   "phoneKb": null,
+   "tris": 110,
+   "farTris": null,
+   "draws": 5,
+   "size": [
+    0.72,
+    2.51,
+    1.91
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
    ]
   },
   {
@@ -248,6 +417,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/held.ts"
    ]
   },
@@ -281,7 +451,483 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/hotel",
+   "kind": "game",
+   "tags": [
+    "hotel",
+    "building",
+    "windows",
+    "night",
+    "derby"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/hotel.glb",
+   "phone": null,
+   "far": null,
+   "kb": 183,
+   "phoneKb": null,
+   "tris": 6540,
+   "farTris": null,
+   "draws": 12,
+   "size": [
+    44,
+    22.2,
+    29.7
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/nook",
+   "kind": "game",
+   "tags": [
+    "dumpster",
+    "bin",
+    "hiding place",
+    "alley",
+    "street"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/nook.glb",
+   "phone": null,
+   "far": null,
+   "kb": 15,
+   "phoneKb": null,
+   "tris": 158,
+   "farTris": null,
+   "draws": 6,
+   "size": [
+    1.17,
+    2.75,
+    2.28
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/roll",
+   "kind": "game",
+   "tags": [
+    "banner",
+    "cloth",
+    "roll",
+    "display",
+    "supporters"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/roll.glb",
+   "phone": null,
+   "far": null,
+   "kb": 17,
+   "phoneKb": null,
+   "tris": 304,
+   "farTris": null,
+   "draws": 4,
+   "size": [
+    1.84,
+    0.26,
+    0.27
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/figure.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/shelf",
+   "kind": "game",
+   "tags": [
+    "shelf",
+    "storeroom",
+    "boxes",
+    "furniture"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/shelf.glb",
+   "phone": null,
+   "far": null,
+   "kb": 21,
+   "phoneKb": null,
+   "tris": 402,
+   "farTris": null,
+   "draws": 5,
+   "size": [
+    1.9,
+    1.92,
+    0.6
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/look/shopGoods.ts",
+    "lib/life/rush-render/look/things.ts"
+   ]
+  },
+  {
+   "id": "games/shutter",
+   "kind": "game",
+   "tags": [
+    "shutter",
+    "garage door",
+    "storeroom",
+    "exit"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/shutter.glb",
+   "phone": null,
+   "far": null,
+   "kb": 15,
+   "phoneKb": null,
+   "tris": 404,
+   "farTris": null,
+   "draws": 2,
+   "size": [
+    5.9,
+    3.22,
+    0.1
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/look/flank.ts",
+    "lib/life/rush-render/look/roomKit.ts"
+   ]
+  },
+  {
+   "id": "games/signal",
+   "kind": "game",
+   "tags": [
+    "traffic light",
+    "signal",
+    "street",
+    "road"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/signal.glb",
+   "phone": null,
+   "far": null,
+   "kb": 9,
+   "phoneKb": null,
+   "tris": 90,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.42,
+    3.3,
+    0.38
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/look/horizon.ts"
+   ]
+  },
+  {
+   "id": "games/stall",
+   "kind": "game",
+   "tags": [
+    "market stall",
+    "market",
+    "fruit",
+    "awning",
+    "street"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/stall.glb",
+   "phone": null,
+   "far": null,
+   "kb": 74,
+   "phoneKb": null,
+   "tris": 2176,
+   "farTris": null,
+   "draws": 8,
+   "size": [
+    1.55,
+    2.55,
+    2.9
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/cine/ground.ts",
+    "lib/life/rush-render/look/townTable.ts"
+   ]
+  },
+  {
+   "id": "games/store",
+   "kind": "game",
+   "tags": [
+    "storeroom",
+    "room",
+    "warehouse",
+    "inside",
+    "rival"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/store.glb",
+   "phone": null,
+   "far": null,
+   "kb": 71,
+   "phoneKb": null,
+   "tris": 2142,
+   "farTris": null,
+   "draws": 9,
+   "size": [
+    6.4,
+    2.8,
+    15.05
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/street",
+   "kind": "game",
+   "tags": [
+    "street",
+    "road",
+    "houses",
+    "convoy",
+    "march",
+    "modular"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/street.glb",
+   "phone": null,
+   "far": null,
+   "kb": 98,
+   "phoneKb": null,
+   "tris": 2852,
+   "farTris": null,
+   "draws": 13,
+   "size": [
+    11.4,
+    9.36,
+    8.5
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/cine/crowd.ts",
+    "lib/life/rush-render/city.ts",
+    "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/tabor",
+   "kind": "game",
+   "tags": [
+    "drum",
+    "tabor",
+    "march",
+    "music",
+    "supporters"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/tabor.glb",
+   "phone": null,
+   "far": null,
+   "kb": 31,
+   "phoneKb": null,
+   "tris": 732,
+   "farTris": null,
+   "draws": 4,
+   "size": [
+    0.52,
+    0.3,
+    0.51
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/walk-00s",
+   "kind": "game",
+   "tags": [
+    "crowd",
+    "supporters",
+    "walking",
+    "riding",
+    "march",
+    "instanced"
+   ],
+   "from": 1995,
+   "to": 2014,
+   "town": null,
+   "club": null,
+   "file": "/life/games/walk-00s.glb",
+   "phone": null,
+   "far": null,
+   "kb": 142,
+   "phoneKb": null,
+   "tris": 4158,
+   "farTris": null,
+   "draws": 8,
+   "size": [
+    1.13,
+    1.84,
+    0.91
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
     "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/walk-20s",
+   "kind": "game",
+   "tags": [
+    "crowd",
+    "supporters",
+    "walking",
+    "riding",
+    "march",
+    "instanced"
+   ],
+   "from": 2015,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/walk-20s.glb",
+   "phone": null,
+   "far": null,
+   "kb": 140,
+   "phoneKb": null,
+   "tris": 4157,
+   "farTris": null,
+   "draws": 8,
+   "size": [
+    0.6,
+    1.84,
+    0.9
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/walk-80s",
+   "kind": "game",
+   "tags": [
+    "crowd",
+    "supporters",
+    "walking",
+    "riding",
+    "march",
+    "instanced"
+   ],
+   "from": null,
+   "to": 1994,
+   "town": null,
+   "club": null,
+   "file": "/life/games/walk-80s.glb",
+   "phone": null,
+   "far": null,
+   "kb": 145,
+   "phoneKb": null,
+   "tris": 4157,
+   "farTris": null,
+   "draws": 8,
+   "size": [
+    0.66,
+    1.84,
+    0.91
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/washing",
+   "kind": "game",
+   "tags": [
+    "washing line",
+    "laundry",
+    "balcony",
+    "alley",
+    "street"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/washing.glb",
+   "phone": null,
+   "far": null,
+   "kb": 12,
+   "phoneKb": null,
+   "tris": 232,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    5.91,
+    1.96,
+    9.52
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
    ]
   },
   {
@@ -458,7 +1104,9 @@
     "lib/life/hood/story/types.ts",
     "lib/life/hood/story/young.ts",
     "lib/life/rush-render/look/bloomfieldAsset.ts",
-    "lib/life/rush-render/look/bloomfieldOld.ts"
+    "lib/life/rush-render/look/bloomfieldOld.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
@@ -640,6 +1288,7 @@
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts"
    ]
   },
@@ -831,7 +1480,10 @@
     "lib/life/rush-render/human/kit.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/stage.ts",
-    "lib/life/types.ts"
+    "lib/life/types.ts",
+    "lib/life/wardrobe/pick.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
@@ -941,7 +1593,10 @@
     "lib/life/rush-render/human/kit.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/stage.ts",
-    "lib/life/types.ts"
+    "lib/life/types.ts",
+    "lib/life/wardrobe/pick.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
@@ -2241,7 +2896,8 @@
     "lib/life/rush-render/human/castWear.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/human/kit.ts",
-    "lib/life/rush-render/look/crowd.ts"
+    "lib/life/rush-render/look/crowd.ts",
+    "lib/life/rush-render/stage.ts"
    ]
   },
   {
@@ -2295,7 +2951,10 @@
     "lib/life/universal/content/night.ts",
     "lib/life/universal/content/ritual.ts",
     "lib/life/universal/types.ts",
-    "lib/life/universal/world.ts"
+    "lib/life/universal/world.ts",
+    "lib/life/wardrobe/pick.ts",
+    "lib/life/wardrobe/sets.ts",
+    "lib/life/wardrobe/types.ts"
    ]
   },
   {
@@ -3751,10 +4410,14 @@
    "usedIn": [
     "lib/life/activities.ts",
     "lib/life/gigs.ts",
+    "lib/life/hood/acts3d/convoy.ts",
+    "lib/life/hood/acts3d/sneak.ts",
+    "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/era.ts",
     "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/childhood.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/things.ts",
     "lib/life/rush-render/look/venue.ts",
@@ -3830,6 +4493,8 @@
     "lib/life/content/chapter2000bridge.ts",
     "lib/life/content/chapter2000double.ts",
     "lib/life/content/script.ts",
+    "lib/life/hood/acts3d/sneak.ts",
+    "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/city/aek-athens.ts",
     "lib/life/hood/city/atalanta.ts",
     "lib/life/hood/city/celtic.ts",
@@ -3851,6 +4516,8 @@
     "lib/life/hood/story/script/chapters.ts",
     "lib/life/hood/story/script/paths-routes.ts",
     "lib/life/hood/story/script/paths-young.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/rush-render/look/venue.ts",
     "lib/life/stickers.ts",
@@ -7835,6 +8502,7 @@
     "lib/life/generated/kitShirts.ts",
     "lib/life/hood/acts/scenes/radio.ts",
     "lib/life/hood/acts/stage.ts",
+    "lib/life/hood/acts3d/convoy.ts",
     "lib/life/hood/away/ground.ts",
     "lib/life/hood/bread.ts",
     "lib/life/hood/caption.ts",
@@ -8021,8 +8689,10 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/hood/acts3d/run.ts",
+    "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/era.ts",
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/things.ts",
     "lib/life/universal/content/ritual.ts",
@@ -8901,6 +9571,9 @@
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
    "usedIn": [
+    "lib/life/hood/acts3d/sneak.ts",
+    "lib/life/hood/acts3d/types.ts",
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/things.ts"
    ]
@@ -10195,6 +10868,7 @@
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
    "usedIn": [
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/fleet.ts"
    ]
   },
@@ -10255,6 +10929,7 @@
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
    "usedIn": [
+    "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/fleet.ts"
    ]
   },

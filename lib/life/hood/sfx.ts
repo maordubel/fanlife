@@ -10,6 +10,7 @@ export const SFX = {
   door: 'door', step: 'step', page: 'page', stamp: 'stamp', 'stamp-pass': 'stamp-pass', 'stamp-miss': 'stamp-miss', 'stamp-new': 'stamp-new',
   objective: 'objective', pickup: 'pickup', reveal: 'reveal', keep: 'keep', click: 'click', open: 'open', close: 'close', choice: 'choice',
   'gauge-up': 'gauge-up', 'gauge-down': 'gauge-down', tick: 'tick', bell: 'bell', 'school-bell': 'schoolbell', kick: 'kick', bounce: 'bounce',
+  drum: 'crew-drum', horn: 'crew-horn', beep: 'moto-horn', rocket: 'rocket',
   bus: 'bus', car: 'car', year: 'year', heart: 'heart', phone: 'phone-text', letter: 'letter', secret: 'secret',
 } as const
 export type SfxName = keyof typeof SFX
