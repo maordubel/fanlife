@@ -1,0 +1,812 @@
+[
+ {
+  "name": "390-he-two",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=the-way-in",
+  "lang": "he",
+  "screen": 2,
+  "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))",
+  "wait": 4500,
+  "talk": {
+   "say": {
+    "who": "dad",
+    "key": "story.s.the-way-in.dad"
+   },
+   "n": 5
+  },
+  "fatal": "TimeoutError: page.screenshot: Timeout 300000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+  "errors": []
+ },
+ {
+  "name": "390-he-choice",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&chapter=open-radio",
+  "lang": "he",
+  "screen": 2,
+  "js": "(p=>({x:p.x+.9,z:p.z+1.1,heading:Math.PI*1.2}))(H.level.hood.people.find(p=>p.id==='dad'))",
+  "wait": 4500,
+  "talk": {
+   "say": {
+    "who": "dad",
+    "offer": true
+   },
+   "n": 5
+  },
+  "fatal": "TimeoutError: page.screenshot: Timeout 300000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+  "errors": []
+ },
+ {
+  "name": "phone-he",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+  "screen": 2,
+  "lang": "he",
+  "js": "(p=>({x:p.hooks[1].x+Math.sin(p.hooks[1].face)*0.95,z:p.hooks[1].z+Math.cos(p.hooks[1].face)*0.95,heading:p.hooks[1].face+Math.PI}))(H.level.hood.shops.fanlife)",
+  "wait": 3000,
+  "steps": [
+   {
+    "js": "S.patch({age:22,money:30})",
+    "wait": 25000
+   },
+   {
+    "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+    "wait": 8000
+   },
+   {
+    "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+    "wait": 9000
+   },
+   {
+    "click": "[data-life=\"hood-floor-btn-arm-in\"]",
+    "wait": 6000
+   },
+   {
+    "click": "[data-life=\"hood-floor-btn-counter\"]",
+    "wait": 26000,
+    "shot": "4-till"
+   }
+  ],
+  "canvas": [
+   663,
+   1434
+  ],
+  "at": {
+   "x": 229.8049683701078,
+   "z": -1698.5819729802076,
+   "heading": 4.712392653589793
+  },
+  "gl": {
+   "failed": [],
+   "lateWarm": 316,
+   "warming": false,
+   "programs": 187,
+   "calls": 231,
+   "triangles": 410813,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 1.7,
+   "mirror": 1,
+   "textures": 571,
+   "geometries": 487,
+   "dry": true,
+   "wet": 0.22,
+   "cpu": 17.6,
+   "draw": 215.1,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 1.7
+   },
+   "lens": {
+    "x": 232.47,
+    "y": 2.12,
+    "z": -1698.64,
+    "near": 0.45,
+    "fov": 58,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "16:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/shop-fanlife.goods BufferGeometry 35778t",
+     "tris": 35778,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district/district-stadium-exterior/old-bloomfield-outside/rail-white-lite.trim BufferGeometry 170t x159",
+     "tris": 27030,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 26320t",
+     "tris": 26320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district/district-matchday/old-bloomfield-day/matchday-cart.day BufferGeometry 1776t x10",
+     "tris": 17760,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.fixtures BufferGeometry 15064t",
+     "tris": 15064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-18/Head BufferGeometry 14499t",
+     "tris": 14499,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x703",
+     "tris": 14060,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district/district-stadium-exterior/old-bloomfield-outside/out.trim BufferGeometry 13615t",
+     "tris": 13615,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/matchday-field/pitch-men BufferGeometry 647t x18",
+     "tris": 11646,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district/district-matchday/old-bloomfield-day/matchday-tub.day BufferGeometry 1648t x7",
+     "tris": 11536,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-goods-fanlife BufferGeometry 9638t",
+     "tris": 9638,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 86t x106",
+     "tris": 9116,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_young1-leaf BufferGeometry 92t x96",
+     "tris": 8832,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/mother/Head BufferGeometry 8712t",
+     "tris": 8712,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 8436t",
+     "tris": 8436,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-18/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 7356,
+     "n": 46,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-18/Hair BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/mother/Body BufferGeometry 6762t",
+     "tris": 6762,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 6114t",
+     "tris": 6114,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 5820,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/mother/Hair BufferGeometry 5352t",
+     "tris": 5352,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x25",
+     "tris": 4700,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x56",
+     "tris": 4368,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-18/Clothes/look-hta-pogi-18_Clothes_1 BufferGeometry 3812t",
+     "tris": 3812,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:2 BufferGeometry 1728t x2",
+     "tris": 3456,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district/district-stadium-exterior/old-bloomfield-outside/roof.trim BufferGeometry 3356t",
+     "tris": 3356,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-18/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "district/district-stadium-exterior/old-bloomfield-outside/terrace.trim BufferGeometry 3066t",
+     "tris": 3066,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/mother/Shoes BufferGeometry 2920t",
+     "tris": 2920,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2690t",
+     "tris": 2690,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district/district-stadium-exterior/old-bloomfield-outside/mast-old.trim BufferGeometry 2624t",
+     "tris": 2624,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-05:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-stadium-exterior/district-ground-kerb BoxGeometry 12t x47",
+     "tris": 2568,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2288t",
+     "tris": 2288,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/mother/Clothes/mother_Clothes_1 BufferGeometry 2216t",
+     "tris": 2216,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_small1-kit BufferGeometry 42t x52",
+     "tris": 2184,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 7356,
+     "n": 46,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 5820,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-stadium-exterior/district-ground-kerb BoxGeometry 12t x47",
+     "tris": 2568,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/matchday-field/Mesh BoxGeometry 12t",
+     "tris": 672,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-matchday/matchday-flags BoxGeometry 12t x4",
+     "tris": 108,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-matchday/matchday-flags-b BoxGeometry 12t x4",
+     "tris": 108,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x5",
+     "tris": 990,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/worker-places/hall-outside-ussishkin/Mesh PlaneGeometry 2t",
+     "tris": 4,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Group/Scene/outfit_sleeve BufferGeometry 280t",
+     "tris": 560,
+     "n": 2,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-07:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:2 BufferGeometry 1728t x2",
+     "tris": 3456,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-05:2 BufferGeometry 960t x1",
+     "tris": 960,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:beetle:2 BufferGeometry 1726t x1",
+     "tris": 1726,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-05:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x1",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x2",
+     "tris": 320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:pole:2 BufferGeometry 418t x2",
+     "tris": 836,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2690t",
+     "tris": 2690,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 2102t",
+     "tris": 2102,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 8436t",
+     "tris": 8436,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 6114t",
+     "tris": 6114,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2288t",
+     "tris": 2288,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 2128t",
+     "tris": 2128,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-sea BufferGeometry 178t",
+     "tris": 178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-playground BufferGeometry 27t",
+     "tris": 27,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pitch-end PlaneGeometry 2t",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pitch BufferGeometry 49t",
+     "tris": 49,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/district",
+     120
+    ],
+    [
+     "Scene/Mesh",
+     112
+    ],
+    [
+     "Group/Scene",
+     16
+    ],
+    [
+     "district/district-stadium-exterior",
+     10
+    ],
+    [
+     "Scene/matchday-field",
+     7
+    ],
+    [
+     "district/district-matchday",
+     5
+    ],
+    [
+     "Scene/worker-places",
+     4
+    ],
+    [
+     "Scene/look-hta-pogi-18",
+     4
+    ],
+    [
+     "Scene/Group",
+     3
+    ],
+    [
+     "Scene/mother",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/door-shop-fanlife",
+     2
+    ],
+    [
+     "worker-places/hall-outside-ussishkin",
+     2
+    ],
+    [
+     "Scene/stand-treads",
+     1
+    ],
+    [
+     "Scene/stand-nosing",
+     1
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "upperarm_l/lowerarm_l",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.shell",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.glass",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.fixtures",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.goods",
+     1
+    ],
+    [
+     "Scene/city-horizon",
+     1
+    ],
+    [
+     "Scene/shop-goods-fanlife",
+     1
+    ]
+   ]
+  },
+  "errors": [
+   "Error: page.evaluate: Error: nothing to press: [data-life=\"hood-floor-btn-arm-in\"]\n    at eval (eval at evaluate (:311:30), <anonymous>:1:59)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at ",
+   "Error: page.evaluate: Error: nothing to press: [data-life=\"hood-floor-btn-counter\"]\n    at eval (eval at evaluate (:311:30), <anonymous>:1:59)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at"
+  ]
+ },
+ {
+  "name": "desktop",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+  "w": 1366,
+  "h": 768,
+  "js": "(p=>({x:p.hooks[1].x+Math.sin(p.hooks[1].face)*0.95,z:p.hooks[1].z+Math.cos(p.hooks[1].face)*0.95,heading:p.hooks[1].face+Math.PI}))(H.level.hood.shops.fanlife)",
+  "wait": 3000,
+  "steps": [
+   {
+    "js": "S.patch({age:22,money:30})",
+    "wait": 50000
+   },
+   {
+    "js": "const p=H.level.hood.shops.fanlife,s=H.sim,q=p.hooks[1],f=q.face;s.x=q.x+Math.sin(f)*0.95;s.z=q.z+Math.cos(f)*0.95;s.heading=f+Math.PI",
+    "wait": 20000
+   },
+   {
+    "js": "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));setTimeout(()=>window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyE'})),150)",
+    "wait": 20000
+   },
+   {
+    "click": "[data-life=\"hood-floor-btn-arm-in\"]",
+    "wait": 12000
+   },
+   {
+    "click": "[data-life=\"hood-floor-btn-counter\"]",
+    "wait": 60000
+   },
+   {
+    "click": "[data-life=\"hood-floor-btn-pay\"]",
+    "wait": 15000
+   },
+   {
+    "click": "[data-life=\"hood-floor-btn-bagit\"]",
+    "wait": 25000,
+    "shot": "5-bag"
+   }
+  ],
+  "fatal": "TimeoutError: page.waitForFunction: Timeout 900000ms exceeded.",
+  "errors": []
+ },
+ {
+  "name": "1366-en-two",
+  "lang": "en",
+  "talk": [
+   {
+    "sig": "0|q0|0|The kitchen table.",
+    "ix": "0",
+    "words": [
+     "The kitchen table."
+    ],
+    "answers": [],
+    "cover": 1.4
+   },
+   {
+    "sig": "0|q0|0|The kitchen table.",
+    "ix": "0",
+    "words": [
+     "The kitchen table."
+    ],
+    "answers": [],
+    "cover": 1.4
+   },
+   {
+    "sig": "0|q0|0|The kitchen table.",
+    "ix": "0",
+    "words": [
+     "The kitchen table."
+    ],
+    "answers": [],
+    "cover": 1.4
+   },
+   {
+    "sig": "0|q0|0|The kitchen table.",
+    "ix": "0",
+    "words": [
+     "The kitchen table."
+    ],
+    "answers": [],
+    "cover": 1.5
+   }
+  ],
+  "errors": []
+ }
+]
