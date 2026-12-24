@@ -169,7 +169,7 @@ def light(rgb, skin, hair):
         a, b = ta * w, tb * w
     else:
         ang, ch = np.degrees(np.arctan2(mb, ma)), np.hypot(ma, mb)
-        A, C = np.clip(ang, 44, 66), np.clip(ch, 13, top)
+        A, C = np.clip(ang, 44, 66), np.clip(ch, 17, top)
         if ang < -90 or ang > 156:
             A = 55
         da, db = np.cos(np.radians(A)) * C - ma, np.sin(np.radians(A)) * C - mb
@@ -206,7 +206,7 @@ def quality(f, k, parts, inside):
     if t > .55:
         why.append('turned away')
     px = FACE / k
-    q *= np.interp(px, [22, 45, 90, 200], [.25, .6, .9, 1])
+    q *= np.interp(px, [22, 45, 90, 200], [.15, .42, .74, 1])         # a large clear face before anything else
     hat = parts[HAT].sum() / max(parts[HEAD].sum(0).sum(), 1)
     q *= 1 - min(.5, hat * 2.5)
     y0, y1, x0, x1 = round(SIDE * .45 - FACE * .3), round(SIDE * .45 + FACE * .45), round(SIDE / 2 - FACE * .28), round(SIDE / 2 + FACE * .28)
@@ -216,7 +216,7 @@ def quality(f, k, parts, inside):
         why.append('face covered')
     top = inside[round(SIDE * .45 - FACE * .95):round(SIDE * .45 - FACE * .5), round(SIDE / 2 - FACE * .3):round(SIDE / 2 + FACE * .3)]
     crown = float((top > 0).mean())                              # the crown of his head is on the picture
-    q *= np.interp(crown, [.2, .7, 1], [.45, .85, 1])
+    q *= np.interp(crown, [.15, .6, 1], [.55, .9, 1])
     return float(q), why
 
 
@@ -251,7 +251,9 @@ def head(card):
     skin, hair = parts[[1, 7, 8, 10]].sum(0), parts[HAIR] + parts[HAT] * .0
     rgb = light(rgb, np.clip(skin, 0, 1), np.clip(hair, 0, 1))
     # the head is its own parts
-    a = np.clip(parts[HEAD].sum(0), 0, 1)
+    ab = cv2.GaussianBlur(cv2.cvtColor(s['rgb'], cv2.COLOR_RGB2LAB), (0, 0), 3).astype(np.float32)[..., 1:] - 128
+    loud = np.hypot(ab[..., 0], ab[..., 1]) > 34      # a red seat, a green board above his hair is not his hat
+    a = np.clip(parts[HEAD].sum(0) - parts[HAT] * loud, 0, 1)
     solid = (a > .5).astype(np.uint8)
     solid = cv2.morphologyEx(solid, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     n, lab, st, _ = cv2.connectedComponentsWithStats(solid)

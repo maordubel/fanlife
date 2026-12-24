@@ -51,6 +51,8 @@ def main():
                     row.update(status='silhouette', portrait='painted', source=None, frame=None)
             elif r['title'] != 'photo':
                 row['source'] = {'file': r['title'], 'via': 'card', 'image': 'cards/' + pic.name}
+                if 'status' in row:                       # an edition man who had a painted portrait or a photograph
+                    row.update(status='photo', portrait='card', frame='club')
         dest = ROOT / 'public' / row['file'].lstrip('/')
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(out / row['file'].lstrip('/'), dest)

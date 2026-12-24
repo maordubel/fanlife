@@ -2,6 +2,22 @@
  "men": [
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_a403651950",
+   "eid": "hapoel-tel-aviv:p_a403651950",
+   "person_id": "pl_db8e74e9c8",
+   "name": "Moshe Polyakov",
+   "aliases": [
+    "משה פוליאקוב"
+   ],
+   "from": 1927,
+   "to": 1943,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_761c46b64a",
    "eid": "hapoel-tel-aviv:p_761c46b64a",
    "person_id": "pl_203d990c66",
@@ -43,22 +59,6 @@
    ],
    "from": 1927,
    "to": 1937,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_a403651950",
-   "eid": "hapoel-tel-aviv:p_a403651950",
-   "person_id": "pl_db8e74e9c8",
-   "name": "Moshe Polyakov",
-   "aliases": [
-    "משה פוליאקוב"
-   ],
-   "from": 1927,
-   "to": 1943,
    "pos": [
     "DF"
    ],
@@ -501,22 +501,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_b015646311",
-   "eid": "hapoel-tel-aviv:p_b015646311",
-   "person_id": "pl_9d4727c669",
-   "name": "Haim Hozbako",
-   "aliases": [
-    "חיים חוזבקו"
-   ],
-   "from": 1955,
-   "to": 1958,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_936c703295",
    "eid": "hapoel-tel-aviv:p_936c703295",
    "person_id": "pl_e7e0b8a4f1",
@@ -530,6 +514,22 @@
     "DF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b015646311",
+   "eid": "hapoel-tel-aviv:p_b015646311",
+   "person_id": "pl_9d4727c669",
+   "name": "Haim Hozbako",
+   "aliases": [
+    "חיים חוזבקו"
+   ],
+   "from": 1955,
+   "to": 1958,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -852,20 +852,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_a9f3874b86",
-   "eid": "hapoel-tel-aviv:p_a9f3874b86",
-   "person_id": "pl_bf83c146b2",
-   "name": "Avraham Friedrich",
-   "aliases": [
-    "אברהם פרידריך"
-   ],
-   "from": 1961,
-   "to": 1968,
-   "pos": [],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_2cd9d3a0a5",
    "eid": "hapoel-tel-aviv:p_2cd9d3a0a5",
    "person_id": "pl_5d1bb6f25e",
@@ -878,6 +864,20 @@
    "pos": [
     "MF"
    ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a9f3874b86",
+   "eid": "hapoel-tel-aviv:p_a9f3874b86",
+   "person_id": "pl_bf83c146b2",
+   "name": "Avraham Friedrich",
+   "aliases": [
+    "אברהם פרידריך"
+   ],
+   "from": 1961,
+   "to": 1968,
+   "pos": [],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
   },
   {
@@ -963,6 +963,22 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_ad4a8b0671",
+   "eid": "hapoel-tel-aviv:p_ad4a8b0671",
+   "person_id": "pl_bf01a75233",
+   "name": "Yaakov Rahminovich",
+   "aliases": [
+    "יעקב רחמינוביץ'"
+   ],
+   "from": 1967,
+   "to": 1980,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_491c4a7088",
    "eid": "hapoel-tel-aviv:p_491c4a7088",
    "person_id": "pl_d854768bb4",
@@ -975,22 +991,6 @@
    "pos": [
     "MF",
     "FW"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_ad4a8b0671",
-   "eid": "hapoel-tel-aviv:p_ad4a8b0671",
-   "person_id": "pl_bf01a75233",
-   "name": "Yaakov Rahminovich",
-   "aliases": [
-    "יעקב רחמינוביץ'"
-   ],
-   "from": 1967,
-   "to": 1980,
-   "pos": [
-    "DF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
   },
@@ -1074,6 +1074,20 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_72181cf8a0",
+   "eid": "hapoel-tel-aviv:p_72181cf8a0",
+   "person_id": "pl_d1ffbbb723",
+   "name": "Meir Brenner",
+   "aliases": [
+    "מאיר ברנר"
+   ],
+   "from": 1968,
+   "to": 1972,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_459f44d285",
    "eid": "hapoel-tel-aviv:p_459f44d285",
    "person_id": "pl_b80cc7b92c",
@@ -1086,20 +1100,6 @@
    "pos": [
     "FW"
    ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_72181cf8a0",
-   "eid": "hapoel-tel-aviv:p_72181cf8a0",
-   "person_id": "pl_d1ffbbb723",
-   "name": "Meir Brenner",
-   "aliases": [
-    "מאיר ברנר"
-   ],
-   "from": 1968,
-   "to": 1972,
-   "pos": [],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
   },
   {
@@ -1184,22 +1184,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_80250357d6",
-   "eid": "hapoel-tel-aviv:p_80250357d6",
-   "person_id": "pl_aa1c0241d9",
-   "name": "Amir Lieberman",
-   "aliases": [
-    "אמיר ליברמן"
-   ],
-   "from": 1975,
-   "to": 1981,
-   "pos": [
-    "FW"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1978-79-home.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_4b46fbda65",
    "eid": "hapoel-tel-aviv:p_4b46fbda65",
    "person_id": "pl_48510391e1",
@@ -1216,6 +1200,22 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_80250357d6",
+   "eid": "hapoel-tel-aviv:p_80250357d6",
+   "person_id": "pl_aa1c0241d9",
+   "name": "Amir Lieberman",
+   "aliases": [
+    "אמיר ליברמן"
+   ],
+   "from": 1975,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1978-79-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_6dbf159c8d",
    "eid": "hapoel-tel-aviv:p_6dbf159c8d",
    "person_id": "pl_08e19d686e",
@@ -1225,6 +1225,22 @@
    ],
    "from": 1977,
    "to": 1985,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_2f36be94d9",
+   "eid": "hapoel-tel-aviv:p_2f36be94d9",
+   "person_id": "pl_2bdac3c66a",
+   "name": "Eyal Eckstein",
+   "aliases": [
+    "אייל אקשטיין"
+   ],
+   "from": 1978,
+   "to": 1982,
    "pos": [
     "MF"
    ],
@@ -1248,22 +1264,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_2f36be94d9",
-   "eid": "hapoel-tel-aviv:p_2f36be94d9",
-   "person_id": "pl_2bdac3c66a",
-   "name": "Eyal Eckstein",
-   "aliases": [
-    "אייל אקשטיין"
-   ],
-   "from": 1978,
-   "to": 1982,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_29ba0c2a95",
    "eid": "hapoel-tel-aviv:p_29ba0c2a95",
    "person_id": "pl_b43985bad2",
@@ -1277,23 +1277,6 @@
     "MF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_9ce327b19f",
-   "eid": "hapoel-tel-aviv:p_9ce327b19f",
-   "person_id": "pl_06d50bb6ae",
-   "name": "Yaacov Buzaglo",
-   "aliases": [
-    "יעקב בוזגלו"
-   ],
-   "from": 1979,
-   "to": 1982,
-   "pos": [
-    "MF",
-    "FW"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1313,17 +1296,18 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_cd51742c62",
-   "eid": "hapoel-tel-aviv:p_cd51742c62",
-   "person_id": "pl_8d9c32aaf9",
-   "name": "Arie Ariel",
+   "key": "p_9ce327b19f",
+   "eid": "hapoel-tel-aviv:p_9ce327b19f",
+   "person_id": "pl_06d50bb6ae",
+   "name": "Yaacov Buzaglo",
    "aliases": [
-    "אריה אריאל"
+    "יעקב בוזגלו"
    ],
-   "from": 1980,
-   "to": 1981,
+   "from": 1979,
+   "to": 1982,
    "pos": [
-    "MF"
+    "MF",
+    "FW"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
   },
@@ -1361,6 +1345,22 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_cd51742c62",
+   "eid": "hapoel-tel-aviv:p_cd51742c62",
+   "person_id": "pl_8d9c32aaf9",
+   "name": "Arie Ariel",
+   "aliases": [
+    "אריה אריאל"
+   ],
+   "from": 1980,
+   "to": 1981,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_75ef40e9c5",
    "eid": "hapoel-tel-aviv:p_75ef40e9c5",
    "person_id": "pl_35b4912c11",
@@ -1394,22 +1394,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_ec8052f6ab",
-   "eid": "hapoel-tel-aviv:p_ec8052f6ab",
-   "person_id": "pl_5abe3c6a0c",
-   "name": "Moshe Pisanti",
-   "aliases": [
-    "משה פיזנטי"
-   ],
-   "from": 1982,
-   "to": 1984,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_d33d2b7eec",
    "eid": "hapoel-tel-aviv:p_d33d2b7eec",
    "person_id": "pl_a586937ee8",
@@ -1420,6 +1404,23 @@
    "from": 1982,
    "to": 1992,
    "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_8cca01eddc",
+   "eid": "hapoel-tel-aviv:p_8cca01eddc",
+   "person_id": "pl_7e085ebe24",
+   "name": "Rami Arma",
+   "aliases": [
+    "רמי ארמה"
+   ],
+   "from": 1982,
+   "to": 1992,
+   "pos": [
+    "DF",
     "MF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
@@ -1491,22 +1492,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_a82f4f89e9",
-   "eid": "hapoel-tel-aviv:p_a82f4f89e9",
-   "person_id": "pl_8d41305216",
-   "name": "Yom Tov Talias",
-   "aliases": [
-    "יום טוב טליאס"
-   ],
-   "from": 1985,
-   "to": 1985,
-   "pos": [
-    "GK"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_d41b1a477b",
    "eid": "hapoel-tel-aviv:p_d41b1a477b",
    "person_id": "pl_14ff822058",
@@ -1520,22 +1505,6 @@
     "DF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_a7bdc2d943",
-   "eid": "hapoel-tel-aviv:p_a7bdc2d943",
-   "person_id": "pl_8913e2a498",
-   "name": "David Pizanti",
-   "aliases": [
-    "דוד פיזנטי"
-   ],
-   "from": 1986,
-   "to": 1987,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1571,19 +1540,19 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_48448da21d",
-   "eid": "hapoel-tel-aviv:p_48448da21d",
-   "person_id": "pl_353778e465",
-   "name": "Eli Shechter",
+   "key": "p_a7bdc2d943",
+   "eid": "hapoel-tel-aviv:p_a7bdc2d943",
+   "person_id": "pl_8913e2a498",
+   "name": "David Pizanti",
    "aliases": [
-    "אלי שכטר"
+    "דוד פיזנטי"
    ],
-   "from": 1985,
-   "to": 1986,
+   "from": 1986,
+   "to": 1987,
    "pos": [
-    "MF"
+    "DF"
    ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg"
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1619,36 +1588,20 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_8cca01eddc",
-   "eid": "hapoel-tel-aviv:p_8cca01eddc",
-   "person_id": "pl_7e085ebe24",
-   "name": "Rami Arma",
+   "key": "p_3acb6dedd8",
+   "eid": "hapoel-tel-aviv:p_3acb6dedd8",
+   "person_id": "pl_9492bca5d4",
+   "name": "G. Herslikovich",
    "aliases": [
-    "רמי ארמה"
+    "גל הרשליקוביץ"
    ],
-   "from": 1982,
-   "to": 1992,
+   "from": 1987,
+   "to": 1994,
    "pos": [
     "DF",
     "MF"
    ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_96d00d5348",
-   "eid": "hapoel-tel-aviv:p_96d00d5348",
-   "person_id": "pl_0942ce78c9",
-   "name": "Felix Halfon",
-   "aliases": [
-    "פליקס חלפון"
-   ],
-   "from": 1988,
-   "to": 1999,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1668,19 +1621,19 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_3ade4c1df3",
-   "eid": "hapoel-tel-aviv:p_3ade4c1df3",
-   "person_id": "pl_a84549ae4c",
-   "name": "Alon Mizrahi",
+   "key": "p_96d00d5348",
+   "eid": "hapoel-tel-aviv:p_96d00d5348",
+   "person_id": "pl_0942ce78c9",
+   "name": "Felix Halfon",
    "aliases": [
-    "אלון מזרחי"
+    "פליקס חלפון"
    ],
-   "from": 1990,
-   "to": 1991,
+   "from": 1988,
+   "to": 1999,
    "pos": [
-    "FW"
+    "DF"
    ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1700,23 +1653,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_3acb6dedd8",
-   "eid": "hapoel-tel-aviv:p_3acb6dedd8",
-   "person_id": "pl_9492bca5d4",
-   "name": "G. Herslikovich",
-   "aliases": [
-    "גל הרשליקוביץ"
-   ],
-   "from": 1987,
-   "to": 1994,
-   "pos": [
-    "DF",
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_0694db8ed4",
    "eid": "hapoel-tel-aviv:p_0694db8ed4",
    "person_id": "pl_c85b0f3640",
@@ -1730,6 +1666,38 @@
     "FW"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_9499858769",
+   "eid": "hapoel-tel-aviv:p_9499858769",
+   "person_id": "pl_08d54e226c",
+   "name": "Israel Maya",
+   "aliases": [
+    "ישראל מאיה"
+   ],
+   "from": 1989,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_585fbc12eb",
+   "eid": "hapoel-tel-aviv:p_585fbc12eb",
+   "person_id": "pl_691d18659a",
+   "name": "Igor Shkvyrin",
+   "aliases": [
+    "איגור שקווירין"
+   ],
+   "from": 1992,
+   "to": 1994,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1765,36 +1733,19 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_3fc7f6fcf1",
-   "eid": "hapoel-tel-aviv:p_3fc7f6fcf1",
-   "person_id": "pl_3df2acd0aa",
-   "name": "Avi Azoulay",
+   "key": "p_e8a5d5b837",
+   "eid": "hapoel-tel-aviv:p_e8a5d5b837",
+   "person_id": "pl_5430d5afd8",
+   "name": "Alon Ofir",
    "aliases": [
-    "אבי אזולאי"
+    "אלון אופיר"
    ],
    "from": 1992,
-   "to": 1999,
+   "to": 1997,
    "pos": [
-    "DF",
     "MF"
    ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_585fbc12eb",
-   "eid": "hapoel-tel-aviv:p_585fbc12eb",
-   "person_id": "pl_691d18659a",
-   "name": "Igor Shkvyrin",
-   "aliases": [
-    "איגור שקווירין"
-   ],
-   "from": 1992,
-   "to": 1994,
-   "pos": [
-    "FW"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1811,6 +1762,23 @@
     "MF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3fc7f6fcf1",
+   "eid": "hapoel-tel-aviv:p_3fc7f6fcf1",
+   "person_id": "pl_3df2acd0aa",
+   "name": "Avi Azoulay",
+   "aliases": [
+    "אבי אזולאי"
+   ],
+   "from": 1992,
+   "to": 1999,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1843,38 +1811,6 @@
     "MF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_e61afd4200",
-   "eid": "hapoel-tel-aviv:p_e61afd4200",
-   "person_id": "pl_54afede0e7",
-   "name": "Ioan Marcu",
-   "aliases": [
-    "קונסטנטין מרקו"
-   ],
-   "from": 1993,
-   "to": 1994,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_e8a5d5b837",
-   "eid": "hapoel-tel-aviv:p_e8a5d5b837",
-   "person_id": "pl_5430d5afd8",
-   "name": "Alon Ofir",
-   "aliases": [
-    "אלון אופיר"
-   ],
-   "from": 1992,
-   "to": 1997,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1923,6 +1859,22 @@
     "MF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231946.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e948dc8f34",
+   "eid": "hapoel-tel-aviv:p_e948dc8f34",
+   "person_id": "pl_9709f7b3e1",
+   "name": "David Amsalem",
+   "aliases": [
+    "דוד אמסלם"
+   ],
+   "from": 1994,
+   "to": 1995,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -1999,22 +1951,6 @@
    ],
    "from": 1993,
    "to": 1996,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_e948dc8f34",
-   "eid": "hapoel-tel-aviv:p_e948dc8f34",
-   "person_id": "pl_9709f7b3e1",
-   "name": "David Amsalem",
-   "aliases": [
-    "דוד אמסלם"
-   ],
-   "from": 1994,
-   "to": 1995,
    "pos": [
     "DF"
    ],

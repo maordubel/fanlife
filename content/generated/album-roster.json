@@ -30786,6 +30786,455 @@
    },
    "file": "/album/roster/zrinjski-mostar/pl_f5f1ddb249.webp",
    "rev": "fcfdcd3d61"
+  },
+  "hapoel-tel-aviv:pl_b3a3feab54": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_b3a3feab54",
+   "eid": "hapoel-tel-aviv:p_4edb67e49d",
+   "name": "Nahman Castro",
+   "from": 1967,
+   "to": 1978,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–175",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_b3a3feab54.webp"
+  },
+  "hapoel-tel-aviv:pl_bf01a75233": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_bf01a75233",
+   "eid": "hapoel-tel-aviv:p_ad4a8b0671",
+   "name": "Yaakov Rahminovich",
+   "from": 1967,
+   "to": 1980,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–176",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_bf01a75233.webp"
+  },
+  "hapoel-tel-aviv:pl_e7e0b8a4f1": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_e7e0b8a4f1",
+   "eid": "hapoel-tel-aviv:p_936c703295",
+   "name": "Amatzia Levkovich",
+   "from": 1955,
+   "to": 1966,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–177",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_e7e0b8a4f1.webp"
+  },
+  "hapoel-tel-aviv:pl_2e63a1710d": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_2e63a1710d",
+   "eid": "hapoel-tel-aviv:p_967d4b240c",
+   "name": "Ahmed Mussa",
+   "from": 1986,
+   "to": 1993,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–178",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_2e63a1710d.webp"
+  },
+  "hapoel-tel-aviv:pl_d4413c4ee5": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_d4413c4ee5",
+   "eid": "hapoel-tel-aviv:p_af404e42dc",
+   "name": "Elior Barnes",
+   "from": 1985,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–179",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_d4413c4ee5.webp"
+  },
+  "hapoel-tel-aviv:pl_9492bca5d4": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_9492bca5d4",
+   "eid": "hapoel-tel-aviv:p_3acb6dedd8",
+   "name": "G. Herslikovich",
+   "from": 1987,
+   "to": 1994,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "code": "HTA–180",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_9492bca5d4.webp"
+  },
+  "hapoel-tel-aviv:pl_2ade8b62d5": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_2ade8b62d5",
+   "eid": "hapoel-tel-aviv:p_cd5e023a2e",
+   "name": "Ilan Shukron",
+   "from": 1985,
+   "to": 1990,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–181",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_2ade8b62d5.webp"
+  },
+  "hapoel-tel-aviv:pl_5b2a358f38": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_5b2a358f38",
+   "eid": "hapoel-tel-aviv:p_1033757525",
+   "name": "Kobi Segal",
+   "from": 1980,
+   "to": 1991,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–182",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_5b2a358f38.webp"
+  },
+  "hapoel-tel-aviv:pl_a586937ee8": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_a586937ee8",
+   "eid": "hapoel-tel-aviv:p_d33d2b7eec",
+   "name": "Rafi Shmuel",
+   "from": 1982,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–183",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_a586937ee8.webp"
+  },
+  "hapoel-tel-aviv:pl_7e085ebe24": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_7e085ebe24",
+   "eid": "hapoel-tel-aviv:p_8cca01eddc",
+   "name": "Rami Arma",
+   "from": 1982,
+   "to": 1992,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "code": "HTA–184",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_7e085ebe24.webp"
+  },
+  "hapoel-tel-aviv:pl_14ff822058": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_14ff822058",
+   "eid": "hapoel-tel-aviv:p_d41b1a477b",
+   "name": "Yehuda Amar",
+   "from": 1985,
+   "to": 1994,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–185",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_14ff822058.webp"
+  },
+  "hapoel-tel-aviv:pl_12781c8d1d": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_12781c8d1d",
+   "eid": "hapoel-tel-aviv:p_eabb2bc45d",
+   "name": "Yossi Zana",
+   "from": 1979,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–186",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_12781c8d1d.webp"
+  },
+  "hapoel-tel-aviv:pl_2bdac3c66a": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_2bdac3c66a",
+   "eid": "hapoel-tel-aviv:p_2f36be94d9",
+   "name": "Eyal Eckstein",
+   "from": 1978,
+   "to": 1982,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–187",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_2bdac3c66a.webp"
+  },
+  "hapoel-tel-aviv:pl_e716e4c71d": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_e716e4c71d",
+   "eid": "hapoel-tel-aviv:p_6827ecc242",
+   "name": "Meir Nahmias",
+   "from": 1980,
+   "to": 1985,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–188",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_e716e4c71d.webp"
+  },
+  "hapoel-tel-aviv:pl_d1dee78053": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_d1dee78053",
+   "eid": "hapoel-tel-aviv:p_54d8d9fd90",
+   "name": "Nimrod Dreyfus",
+   "from": 1972,
+   "to": 1982,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–189",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1978-79-home.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_d1dee78053.webp"
+  },
+  "hapoel-tel-aviv:pl_61160f5321": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_61160f5321",
+   "eid": "hapoel-tel-aviv:p_d1c100a162",
+   "name": "Dov Ramler",
+   "from": 1981,
+   "to": 1984,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "code": "HTA–190",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_61160f5321.webp"
+  },
+  "hapoel-tel-aviv:pl_c85b0f3640": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_c85b0f3640",
+   "eid": "hapoel-tel-aviv:p_0694db8ed4",
+   "name": "Moshe Eisenberg",
+   "from": 1991,
+   "to": 1992,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–191",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_c85b0f3640.webp"
+  },
+  "hapoel-tel-aviv:pl_49c9aa8699": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_49c9aa8699",
+   "eid": "hapoel-tel-aviv:p_5993128bae",
+   "name": "Avraham (Avi) Binyamin",
+   "from": 1968,
+   "to": 1971,
+   "pos": [
+    "GK"
+   ],
+   "code": "HTA–192",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_49c9aa8699.webp"
+  },
+  "hapoel-tel-aviv:pl_b5405fee33": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_b5405fee33",
+   "eid": "hapoel-tel-aviv:p_1114e68a4b",
+   "name": "George Borba",
+   "from": 1965,
+   "to": 1972,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–193",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_b5405fee33.webp"
+  },
+  "hapoel-tel-aviv:pl_d1ffbbb723": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_d1ffbbb723",
+   "eid": "hapoel-tel-aviv:p_72181cf8a0",
+   "name": "Meir Brenner",
+   "from": 1968,
+   "to": 1972,
+   "pos": [],
+   "code": "HTA–194",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_d1ffbbb723.webp"
+  },
+  "hapoel-tel-aviv:pl_9dadf9723e": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_9dadf9723e",
+   "eid": "hapoel-tel-aviv:p_f04c393b45",
+   "name": "Menahem Rosenstreich",
+   "from": 1963,
+   "to": 1970,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–195",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_9dadf9723e.webp"
+  },
+  "hapoel-tel-aviv:pl_e38831dfba": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_e38831dfba",
+   "eid": "hapoel-tel-aviv:p_a7e9317daf",
+   "name": "Michael Lapardon",
+   "from": 1973,
+   "to": 1976,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–196",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_e38831dfba.webp"
+  },
+  "hapoel-tel-aviv:pl_b1ce5cc660": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_b1ce5cc660",
+   "eid": "hapoel-tel-aviv:p_7a34e02f09",
+   "name": "Roni Calderon",
+   "from": 1968,
+   "to": 1973,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–197",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_b1ce5cc660.webp"
+  },
+  "hapoel-tel-aviv:pl_5d1bb6f25e": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_5d1bb6f25e",
+   "eid": "hapoel-tel-aviv:p_2cd9d3a0a5",
+   "name": "Shabi Ben Baruch",
+   "from": 1962,
+   "to": 1972,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–198",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_5d1bb6f25e.webp"
+  },
+  "hapoel-tel-aviv:pl_09bc2be55f": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_09bc2be55f",
+   "eid": "hapoel-tel-aviv:p_67db828630",
+   "name": "Ami Admoni",
+   "from": 1968,
+   "to": 1979,
+   "pos": [],
+   "code": "HTA–199",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_09bc2be55f.webp"
+  },
+  "hapoel-tel-aviv:pl_3eadfe0fc2": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_3eadfe0fc2",
+   "eid": "hapoel-tel-aviv:p_d5858e71c4",
+   "name": "Tamir Linhart",
+   "from": 1985,
+   "to": 1995,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–200",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_3eadfe0fc2.webp"
+  },
+  "hapoel-tel-aviv:pl_48510391e1": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_48510391e1",
+   "eid": "hapoel-tel-aviv:p_4b46fbda65",
+   "name": "Gabi Lasri",
+   "from": 1975,
+   "to": 1987,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–201",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_48510391e1.webp"
+  },
+  "hapoel-tel-aviv:pl_db8e74e9c8": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_db8e74e9c8",
+   "eid": "hapoel-tel-aviv:p_a403651950",
+   "name": "Moshe Polyakov",
+   "from": 1927,
+   "to": 1943,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–202",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_db8e74e9c8.webp"
+  },
+  "hapoel-tel-aviv:pl_691d18659a": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_691d18659a",
+   "eid": "hapoel-tel-aviv:p_585fbc12eb",
+   "name": "Igor Shkvyrin",
+   "from": 1992,
+   "to": 1994,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–203",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_691d18659a.webp"
+  },
+  "hapoel-tel-aviv:pl_5430d5afd8": {
+   "club": "hapoel-tel-aviv",
+   "person_id": "pl_5430d5afd8",
+   "eid": "hapoel-tel-aviv:p_e8a5d5b837",
+   "name": "Alon Ofir",
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–204",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg",
+   "source": null,
+   "file": "/album/roster/hapoel-tel-aviv/pl_5430d5afd8.webp"
   }
  },
  "failed": [

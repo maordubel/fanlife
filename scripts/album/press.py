@@ -26,11 +26,14 @@ CASTING = ROOT / 'content/manual/album-face-casting.json'   # a reviewer's word:
 FACEPACK = ROOT / 'content/manual/face-pack'
 
 
+SUPERGOL = 'supergol'
+
+
 def full(club, eid):
     return eid if eid.startswith(club + ':') else f'{club}:{eid}'
 
 
-def jobs(pack, life, photos=None):
+def jobs(pack, life, photos=None, supergol=None):
     """[{key, kind, club, row, kit, pics:[(path, title, weight)]}] for everything pressed"""
     edition = json.loads((GEN / 'album-edition-1.json').read_text())['wings']
     ledger = json.loads(S.LEDGER.read_text())['stickers']
@@ -38,20 +41,23 @@ def jobs(pack, life, photos=None):
     clubs = json.loads((GEN / 'album-clubs.json').read_text())
     casting = json.loads(CASTING.read_text())['cast'] if CASTING.exists() else {}
     by = defaultdict(list)
-    for d in (Path(pack), FACEPACK):
+    packs = [Path(pack), FACEPACK] + ([Path(supergol)] if supergol else [])
+    for d in packs:
         for r in csv.DictReader(open(d / 'index.csv', encoding='utf-8-sig')):
             if not r['image_file'] or not (d / r['image_file']).is_file():
                 continue
-            w = 1.0 if d == FACEPACK or any(x in r['card_title'].split('/')[0].lower() for x in C.club_words(r['club'], clubs.get(r['club'], {'name': ''})['name'])) else .72
+            w = 1.12 if d != packs[0] else 1.0 if any(x in r['card_title'].lower() for x in C.club_words(r['club'], clubs.get(r['club'], {'name': ''})['name'])) else .72
             for i in {full(r['club'], x.strip()) for x in r['database_ids'].split('|') if x.strip()}:
                 by[i].append((str(d / r['image_file']), r['card_title'], w))
+                if d in packs[2:]:
+                    by[r['club'], SUPERGOL, i].append(1)
             by[r['club'], r['player']].append((str(d / r['image_file']), r['card_title'], w))
 
     def pics(club, name, eid, src):
         cur = (src or {}).get('image')
-        out = {p: (p, t, w * (1.12 if cur and p.endswith(cur) else 1)) for p, t, w in (by.get(full(club, eid or '-')) or by.get((club, name)) or [])}
+        out = {p: (p, t, w * (1.05 if cur and p.endswith(cur) else 1)) for p, t, w in (by.get(full(club, eid or '-')) or by.get((club, name)) or [])}
         if cur and not any(p.endswith(cur) for p in out):
-            for d in (Path(pack), FACEPACK):
+            for d in packs:
                 if (d / cur).is_file():
                     out[str(d / cur)] = (str(d / cur), src['file'], 1.12)
         return sorted(out.values(), key=lambda x: -x[2])
@@ -62,7 +68,7 @@ def jobs(pack, life, photos=None):
             key = f"{club}:{r['slot']}"
             led = ledger[key]
             j = {'key': key, 'kind': 'edition', 'club': club, 'row': r, 'kit': r.get('kit'), 'file': led['file']}
-            if led.get('portrait') == 'card' and not (casting.get(key) or {}).get('none'):
+            if (led.get('portrait') == 'card' or by.get((club, SUPERGOL, full(club, r['record_id'])))) and not (casting.get(key) or {}).get('none'):
                 j['pics'] = pics(club, r['name'], str(r.get('record_id') or ''), led.get('source'))
             elif (led.get('status') != 'photo' or (casting.get(key) or {}).get('none')) and (S.FACES_DIR / club / f"{r['slot']}.webp").exists():
                 j['pics'] = [(str(S.FACES_DIR / club / f"{r['slot']}.webp"), 'painted', 1)]
@@ -81,11 +87,12 @@ def jobs(pack, life, photos=None):
         men = {m['eid']: m for m in json.loads((GEN / 'album-life-men.json').read_text())['men']}
         book = json.loads(LIFE.read_text())['stickers']
         nxt = {c: max([int(v['code'].split(S.DASH)[1]) for v in [*roster.values(), *book.values()] if v['club'] == c] or [36]) for c in clubs}
+        squad = {full(r['club'], r['eid']) for r in roster.values()}      # a real card arrived since: no painting beside it
         seen = {}
         for f in sorted(Path(life).rglob('*.json')):
             seen[json.loads(f.read_text())['eid']] = f
         for eid, m in men.items():
-            if eid not in seen:
+            if eid not in seen or eid in squad:
                 continue
             f, club = seen[eid], m['club']
             info = json.loads(f.read_text())
@@ -116,11 +123,12 @@ def main():
     ap.add_argument('--shard', default='0/1')
     ap.add_argument('--life')
     ap.add_argument('--photos')     # the edition's free photographs, <club>__<slot>.jpg
+    ap.add_argument('--supergol')   # the owner's Supergol cards cut by supergol.py: they come before a painted portrait
     ap.add_argument('--redo', action='store_true')
     a = ap.parse_args()
     from PIL import Image
     from playwright.sync_api import sync_playwright
-    todo, clubs = jobs(a.pack, a.life, a.photos)
+    todo, clubs = jobs(a.pack, a.life, a.photos, a.supergol)
     if a.keys:
         want = set(a.keys.split(','))
         todo = [j for j in todo if j['key'] in want]
