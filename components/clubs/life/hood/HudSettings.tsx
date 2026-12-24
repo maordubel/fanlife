@@ -28,7 +28,7 @@ export function HudSettings({w, p, onChange, part, onReplay}: {w: W; p: HudPrefs
       {part === 'access' && <Seg<HudText> id="hud-text" label={w('hud.set.text')} value={p.text} options={['s', 'm', 'l']} w={w} word={o => `hud.set.text.${o}`} onPick={v => onChange({...p, text: v})} />}
       {part === 'graphics' && <Seg<HudGlass> id="hud-glass" label={w('hud.set.glass')} value={p.glass} options={['clear', 'balanced', 'solid']} w={w} word={o => `hud.set.glass.${o}`} onPick={v => onChange({...p, glass: v})} />}
       {part === 'controls' && <Seg<HudTips> id="hud-tips" label={w('hud.set.tips')} value={p.tips} options={['on', 'off']} w={w} word={o => `hud.set.tips.${o}`} onPick={v => onChange({...p, tips: v})} />}
-      {part === 'controls' && onReplay && <div className={css.lgRow}><button type="button" className="min-h-tap" onClick={() => { onReplay(); setReplayed(true) }} data-life="hud-tips-replay">{w('hood.tips.replay')}</button>{replayed && <span role="status">{w('hood.tips.replayed')}</span>}</div>}
+      {part === 'controls' && onReplay && <div className={css.lgRow}><button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={() => { onReplay(); setReplayed(true) }} data-life="hud-tips-replay">{w('hood.tips.replay')}</button>{replayed && <span role="status">{w('hood.tips.replayed')}</span>}</div>}
       {part === 'controls' && <p className={css.lgNote}>{w('hud.set.note')}</p>}
     </section>
   )

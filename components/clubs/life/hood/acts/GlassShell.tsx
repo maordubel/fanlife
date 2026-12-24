@@ -45,6 +45,9 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   const title = w(`story.act.${act}.title`), stars = outcome && !outcome.none ? starsOf(outcome.tier) : 0, stat = outcome ? (outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})) : ''
   const live = phase === 'play', shown = controls.filter(c => c.thumb || buttons)
   const moves = cue.actions && (buttons || (!gesture && cue.actions.length === 1)) ? cue.actions : null
+  // a held button that is taken off the glass under his finger gets no release of its own: the hold is cancelled, never left on
+  const down = useRef(new Set<string>()), ids = shown.map(c => c.id).join(' ')
+  useEffect(() => { const here = ids.split(' '); for (const id of down.current) if (!here.includes(id)) { down.current.delete(id); onControl(id, false, true) } }, [ids]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className={css.shell} data-read={phase === 'intro' || phase === 'result' ? '' : undefined} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} aria-label={title}>
       <div className={css.field} data-life="act-field">
@@ -69,7 +72,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
               {shown.map(c => (
                 <button key={c.id} type="button" className={css.ctl + ' min-h-tap'} data-life={`act-ctl-${c.id}`} data-big={!!c.hold} disabled={!live}
                   style={c.value === null ? undefined : {'--v': Math.min(1, Math.abs(c.value))} as CSSProperties} data-low={c.value !== null && c.value < 0.25}
-                  {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); onControl(c.id, true) }, onPointerUp: () => onControl(c.id, false), onPointerCancel: () => onControl(c.id, false, true), onContextMenu: (e: React.MouseEvent) => e.preventDefault()} : {onClick: () => onControl(c.id, true)})}><span>{c.label}</span></button>))}
+                  {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); down.current.add(c.id); onControl(c.id, true) }, onPointerUp: () => { down.current.delete(c.id); onControl(c.id, false) }, onPointerCancel: () => { down.current.delete(c.id); onControl(c.id, false, true) }, onContextMenu: (e: React.MouseEvent) => e.preventDefault()} : {onClick: () => onControl(c.id, true)})}><span>{c.label}</span></button>))}
             </div>
           </div>
         </div>
@@ -126,7 +129,7 @@ function Score({w, hud, streak, reduced}: {w: W; hud: ShellHud; streak: number; 
     </div>)
   if (hud.road) return (
     <div className={css.score} data-life="act-hud" data-kind="road" role="img" aria-label={w('story.act.shell.progress', {n: String(Math.round(hud.progress * 100))})}>
-      <span className={css.road} style={{'--me': hud.road.me, '--mate': hud.road.mate ?? 0} as CSSProperties}>{hud.road.mate !== null && <i data-who="mate" />}<i data-who="me" /><BusIcon /></span>
+      <span className={css.road} style={{'--me': hud.road.me, '--mate': hud.road.mate ?? 0} as CSSProperties}>{hud.road.mate !== null && <i data-who="mate" />}<i data-who="me" />{hud.road.bus ? <BusIcon /> : <FlagIcon />}</span>
     </div>)
   return (
     <div className={css.score} data-life="act-hud" data-kind="clock">
@@ -136,4 +139,5 @@ function Score({w, hud, streak, reduced}: {w: W; hud: ShellHud; streak: number; 
       {run}
     </div>)
 }
+const FlagIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h2v18H5zM8 4h11l-3 4 3 4H8z" fill="currentColor" /></svg>
 const BusIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v11h-2.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H3V6a2 2 0 0 1 2-2zm0 2.5V11h5.8V6.5zm8.2 0V11H19V6.5z" fill="currentColor" /></svg>

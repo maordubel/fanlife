@@ -4,7 +4,7 @@
  * count), the icons, and the picture he saves of his moment. The frame itself is one for every act, in the street and on
  * the table alike: `GlassShell.tsx`. The pure half (timings, stars, stat, story line) is `lib/life/hood/acts/shell.ts`.
  */
-import {headFont} from '@/lib/life/type'
+import {headFont, loadHead} from '@/lib/life/type'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {COUNT, type ShellPhase} from '@/lib/life/hood/acts/shell'
 import type {Tier} from '@/lib/life/hood/acts/juice'
@@ -85,17 +85,19 @@ export function Moment({w, act, plate, title, stars, verdict, stat, className}: 
         await scene.decode()
         fill(scene, scene.naturalWidth, scene.naturalHeight)
       }
-      await document.fonts.ready
+      // a canvas paints with the faces that are here, so the poster's own words bring theirs first (`fonts.ready` says nothing of a face nobody asked for)
+      const FAN = 'FAN LIFE', SITE = 'FANLIFE.DUBELTEAM.COM', kicker = w('story.act.shell.poster').toUpperCase(), head = title.toUpperCase(), end = verdict.toUpperCase()
+      await loadHead(FAN + SITE + kicker + head + end + stat)
       g.fillStyle = paper; g.fillRect(0, 0, 1080, 1920)
       g.fillStyle = accent; g.fillRect(54, 100, 54, 12)
-      g.fillStyle = ink; g.font = headFont(58); g.fillText('FAN LIFE', 54, 185)
-      g.font = headFont(25); g.textAlign = 'right'; g.fillText(w('story.act.shell.poster').toUpperCase(), 1026, 178)
+      g.fillStyle = ink; g.font = headFont(58); g.fillText(FAN, 54, 185)
+      g.font = headFont(25); g.textAlign = 'right'; g.fillText(kicker, 1026, 178)
       g.drawImage(photo, 54, 220)
       const grad = g.createLinearGradient(0, 1095, 0, 1435)
       grad.addColorStop(0, 'transparent'); grad.addColorStop(1, ink)
       g.fillStyle = grad; g.fillRect(54, 1095, 972, 340)
-      g.fillStyle = paper; g.textAlign = 'left'; g.font = headFont(126); g.fillText(title.toUpperCase(), 90, 1382, 890)
-      g.fillStyle = ink; g.font = headFont(79); g.fillText(verdict.toUpperCase(), 54, 1563, 644)
+      g.fillStyle = paper; g.textAlign = 'left'; g.font = headFont(126); g.fillText(head, 90, 1382, 890)
+      g.fillStyle = ink; g.font = headFont(79); g.fillText(end, 54, 1563, 644)
       for (let j = 0; j < 3; j++) {
         g.beginPath()
         for (let k = 0; k < 10; k++) {
@@ -108,7 +110,7 @@ export function Moment({w, act, plate, title, stars, verdict, stat, className}: 
       g.font = headFont(42); g.fillStyle = ink; g.fillText(stat, 54, 1650, 955)
       g.setLineDash([12, 9]); g.lineWidth = 2; g.strokeStyle = ink
       g.beginPath(); g.moveTo(54, 1712); g.lineTo(1026, 1712); g.stroke()
-      g.font = headFont(27); g.fillText('FANLIFE.DUBELTEAM.COM', 54, 1780)
+      g.font = headFont(27); g.fillText(SITE, 54, 1780)
       for (let k = 0; k < 48; k++) g.fillRect(704 + k * 6.7, 1743, 1 + (k * 17 % 5), 46)
       const link = document.createElement('a')
       link.download = 'FanLife-' + act + '.png'

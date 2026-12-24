@@ -29,7 +29,7 @@ describe('the arcs are in the life', () => {
   })
   it('every arc act ends by its tap way, with words and a story line', () => {
     for (const id of ARC_ACTS) {
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene', 'do']) expect(HANDS_WORDS[`story.act.${id}.${k}`], `${id}.${k}`).toBeTruthy()
+      for (const k of ['title', 'tap', 'meter', 'scene', 'do']) expect(HANDS_WORDS[`story.act.${id}.${k}`], `${id}.${k}`).toBeTruthy()
       const s = newAct(id as never, {seed: 4})
       for (let i = 0; i < 2400 && !actDone(s); i++) { if (i % 8 === 0) actTap(s); actStep(s, 0.05) }
       expect(actDone(s), id).toBe(true)

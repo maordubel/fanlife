@@ -6,10 +6,11 @@
  * Scenes are portrait (4:5): the hands and the object fill a phone.
  * The story's own mini-games (`street-football.ts`, `shirt-memory.ts`, `bus-fare.ts`, ids in `../mini-ids.ts`) live in this
  * folder too but register themselves as whole acts (`registry.ts`, imported by `acts.ts`) and draw their own portrait
- * scene, so they are not in the table below.
+ * scene, so they are not in the table below. A variant of the final script (`variants.ts`) is drawn by its own hand, on
+ * the picture its act has here.
  */
 import type {ActState} from '../acts'
-import type {Fx, Ink} from '../registry'
+import {variantOf, type Fx, type Ink} from '../registry'
 import type {G} from './paint'
 import {radioScene} from './radio'
 import {phoneScene} from './phone'
@@ -52,5 +53,7 @@ const SCENES: Record<string, Scene> = {
   'chalk-goal': rebuildScene, 'cup-table': rebuildScene, 'late-shift': shiftScene, 'tifo-mosaic': mosaicScene, 'lost-scarf': scarfScene, 'crate-shift': cratesScene,
   'cuff-roll': cuffsScene, 'keepsake-give': giveScene, 'guarantee-sign': signScene, 'crest-kit': crestScene, exhibition: exhibitScene,
 }
+/** the same picture, for the scenes of the script that play this act by rules of their own */
+for (const sc of new Set(Object.values(SCENES))) { const base = sc.draw.bind(sc); sc.draw = (g, W, H, s, ink, now, fx) => { const own = variantOf(s); if (own) own.draw(g, W, H, s as never, ink, now, fx); else base(g, W, H, s, ink, now, fx) } }
 export const sceneOf = (act: string): Scene | null => SCENES[act] ?? null
 export const SCENE_ACTS = (): string[] => Object.keys(SCENES)

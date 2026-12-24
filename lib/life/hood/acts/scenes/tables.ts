@@ -90,7 +90,7 @@ export const mosaicScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx)
 }}
 
 /** LOST SCARF: his own hands' work: the loop round the knot, then the pull; then the boy on the stairs */
-function knit(g: G, path: () => void, w: number, club: string): void {
+export function knit(g: G, path: () => void, w: number, club: string): void {
   g.lineCap = 'butt'; g.lineJoin = 'round'; shade(g, 18, 10, 0.55); path(); g.lineWidth = w; g.strokeStyle = club; g.stroke(); noShadow(g)
   path(); g.lineWidth = w * 0.42; g.strokeStyle = LOOK.paper; g.setLineDash([w * 0.5, w * 0.95]); g.stroke(); g.setLineDash([])
   path(); g.lineWidth = w; g.strokeStyle = alpha(LOOK.shadow, 0.2); g.setLineDash([3, 5]); g.stroke(); g.setLineDash([])

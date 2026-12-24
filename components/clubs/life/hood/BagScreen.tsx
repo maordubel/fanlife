@@ -75,7 +75,7 @@ export function BagScreen({w, items, cards = [], cardsAll = 0, wing, accent, sec
           </div>
           {cardsAll > 0 && (
             <div className={css.lgCards} aria-label={w('hood.bag.cards', {n: String(cards.length), all: String(cardsAll)})}>
-              <div className={css.lgCardsHead}><b>{w('hood.bag.cards', {n: String(cards.length), all: String(cardsAll)})}</b>{onAlbum ? <button type="button" className={css.lgCardsLink + ' min-h-tap'} onClick={onAlbum}>{w('hood.album.open')}<Icon n="chevron" /></button> : <a className={css.lgCardsLink + ' min-h-tap'} href="/album">{w('hood.bag.album')}<Icon n="chevron" /></a>}</div>
+              <div className={css.lgCardsHead}><b>{w('hood.bag.cards', {n: String(cards.length), all: String(cardsAll)})}</b>{onAlbum ? <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={onAlbum}>{w('hood.album.open')}<Icon n="chevron" /></button> : <a className={css.lgBtn + ' min-h-tap'} data-size="s" href="/album">{w('hood.bag.album')}<Icon n="chevron" /></a>}</div>
               {cards.length === 0 ? <p className={css.lgCardsNone}>{w('hood.bag.cards.none')}</p> : (
                 <ul className={css.lgCardsRow}>
                   {cards.map(c => <li key={c.id} className={css.lgStickerCard} data-face={wing ? 'album' : undefined}>{wing ? <LifeSticker card={c} wing={wing} /> : c.src ? <img src={c.src} alt="" loading="lazy" decoding="async" /> : c.kit ? <img src={c.kit} alt="" data-kit="true" loading="lazy" decoding="async" /> : <span aria-hidden="true" />}<b>{c.name}</b><small>{c.code}</small></li>)}

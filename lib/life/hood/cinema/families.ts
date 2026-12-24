@@ -11,6 +11,8 @@
  * Pure data. The cut never waits on anything and never takes the controls: it plays over the act's first and last
  * moments (pointer events pass through it).
  */
+import {plugAct} from '../acts3d/plugs'
+
 export type Family = 'run' | 'find' | 'hands' | 'voice' | 'record'
 export const FAMILIES: readonly Family[] = ['run', 'find', 'hands', 'voice', 'record']
 
@@ -33,7 +35,7 @@ const BY_ACT: Readonly<Record<string, Family>> = {
 }
 
 /** the family of an act; an act nobody has filed plays as a close-up (hands), the quietest cut */
-export const familyOf = (act: string | null | undefined): Family => (act && BY_ACT[act]) || 'hands'
+export const familyOf = (act: string | null | undefined): Family => (act && (BY_ACT[act] ?? plugAct(act)?.family)) || 'hands'
 /** every act this file knows (the test holds it to the registry) */
 export const FILED_ACTS: readonly string[] = Object.keys(BY_ACT)
 

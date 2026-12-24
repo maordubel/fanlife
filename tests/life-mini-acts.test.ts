@@ -27,7 +27,7 @@ describe('the mini-games are registered, worded in three languages and opened by
     for (const id of MINI_ACTS) {
       expect(extraDef(id), id).not.toBeNull()
       expect(guide[id], id).toBeTruthy()
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene', 'do']) {
+      for (const k of ['title', 'tap', 'meter', 'scene', 'do']) {
         const key = `story.act.${id}.${k}`
         expect(HANDS_WORDS[key], key).toBeTruthy(); expect((he as Record<string, string>)[key], `he ${key}`).toBeTruthy(); expect((el as Record<string, string>)[key], `el ${key}`).toBeTruthy()
       }

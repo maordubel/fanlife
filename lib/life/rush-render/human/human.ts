@@ -13,7 +13,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {farFigure, type Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
-import {MOOD_ROWS, speak, U, UNITS} from './face'
+import {HELD_FACE, MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
 import {BIKE} from '../wheels'
@@ -933,6 +933,15 @@ function gripBars(h: Human, s: 'l' | 'r', w: number): void {
 }
 const LEGS = [['l', 1, 0], ['r', -1, Math.PI]] as const
 
+/** a lens stands close before his face (acts/face.ts): the body is moved under its own feet until his eyes are there, a boy's or a man's; before the hands reach */
+function toEyes(h: Human, at: {y: number; z: number}, k: number): void {
+  const l = h.b.eye_l, r = h.b.eye_r, m = h.model; if (!l || !r || !m) return
+  h.root.updateWorldMatrix(true, false); m.updateMatrixWorld(true)
+  h.root.worldToLocal(l.getWorldPosition(v1).lerp(r.getWorldPosition(v2), 0.5))
+  const q = m.userData.toEyes ? k : 1; m.userData.toEyes = true
+  m.position.x -= v1.x * q; m.position.y += (at.y / h.scale - v1.y) * q; m.position.z += (at.z / h.scale - v1.z) * q; HELD_FACE.raised = m.position.y * h.scale
+}
+
 function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void): void {
   if (h.classic && h.classic.visible && (h.classic.userData as {J?: unknown}).J) classicPose(h.classic, st, t, dt)
   if (!h.model || !h.mixer || !h.asset || !h.skinned) return
@@ -1076,7 +1085,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     heroCarriage(h, CIN, turnHero); turning = null }
   // the eyes get there before the head, and are never quite still
   if (live) { S.sac -= dt; if (S.sac < 0) { S.sac = 0.5 + Math.random() * (st.gaze ? 2.4 : 1.5); const r = st.gaze ? 0.12 : 0.45; S.sx = (Math.random() - 0.5) * 2 * r; S.sy = (Math.random() - 0.5) * r } }
-  const ex = clamp((st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
+  // the act where he holds his own face straight: a lens waits for his eyes, and parts of his face are held (face.ts HELD_FACE)
+  const wired = h.o.hero && HELD_FACE.left > 0; if (wired) HELD_FACE.left--
+  const ex = clamp((wired ? HELD_FACE.eyeX : st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(wired ? HELD_FACE.eyeY : st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
   turn(h, 'eye_l', ey, ex, 0); turn(h, 'eye_r', ey, ex, 0)
 
   /* hands that have somewhere to be */
@@ -1113,6 +1124,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (h.carries && !L && ikL < 0.01 && !sit && !kneel && !cheer && !cy && gest !== 'hold' && gest !== 'held') { const k = a.height * sc / 1.75; onBody(h.root, h.tL, k, sc, 0.255, 0.79, 0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving); ikL = 1 }
   if (cy) rideBike(h, cy)
   S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
+  if (wired && HELD_FACE.eyes) toEyes(h, HELD_FACE.eyes, ez(4)); else if (h.model.userData.toEyes) { h.model.userData.toEyes = false; h.model.position.set(0, 0, 0) }
+  for (const x of h.scarf ?? []) if (wired && HELD_FACE.bare) { x.userData.was ??= x.visible; x.visible = false } else if (x.userData.was !== undefined) { x.visible = x.userData.was as boolean; delete x.userData.was }
   if (S.ikR > 0.01 || S.ikL > 0.01) {
     h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
     if (S.ikR > 0.01) reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR), 0.985, st.hang)
@@ -1175,7 +1188,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     FACE[i] = v
   }
   if (sk > 0) { speak(FACE, t, S.seed, sk); mouthOpen += 0.2 }
-  for (let i = 0; i < FACE.length; i++) { const ch = h.morph[i]!; if (!ch.length) continue; const v = clamp(FACE[i]!, 0, 1); for (let k = 0; k < ch.length; k++) ch[k]!.inf[ch[k]!.i] = v }
+  if (wired) { for (let i = 0; i < FACE.length; i++) if (HELD_FACE.row[i]! >= 0) FACE[i] = HELD_FACE.row[i]!; mouthOpen = FACE[U.jawOpen]! }
+  for (let i = 0; i < FACE.length; i++) { const ch = h.morph[i]!; if (!ch.length) continue; const v = clamp(FACE[i]!, 0, wired ? 1.4 : 1); for (let k = 0; k < ch.length; k++) ch[k]!.inf[ch[k]!.i] = v }
   const teeth = mouthOpen > 0.06
   for (let i = 0; i < h.mouth.length; i++) h.mouth[i]!.visible = teeth
 

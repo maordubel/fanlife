@@ -1,11 +1,10 @@
 /*
  * LIFE · the play kit (docs/rules/life-visual-target.md, sections 6 and 7): the pieces a mini-game puts INTO the world.
- * A curved power meter by the hand, an aim path on the ground, a share over each section of the stand, a beat line with
- * its timing zones, a ring for the crowd's unity. Cream and the club's own colour only (Hapoel's is red). What moves is a custom property the
- * caller writes (`--aim`, `--zone`, `--v`, `--p`), so nothing here re-renders while he plays.
+ * A curved power meter by the hand, an aim path on the ground, a key's cap. Cream and the club's own colour only (Hapoel's
+ * is red). What moves is a custom property the caller writes (`--aim`, `--zone`), so nothing here re-renders while he plays.
  * Tokens only, logical properties only; geometry of a dial or a road does not turn with the language.
  */
-.panel { background: var(--lg-panel); color: var(--lg-cream); border-radius: var(--lg-panel-r); box-shadow: var(--lg-panel-shadow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.panel { background: var(--lg-panel); color: var(--lg-cream); border-radius: var(--r-4); box-shadow: var(--sh-panel); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 
 /* the arc: --aim -1..1 along it, --zone the share of the arc that counts, in the middle */
 .arc { display: block; direction: ltr; overflow: visible; }
@@ -26,41 +25,6 @@
 .pathDots { fill: none; stroke: var(--lg-cream); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: .1px 8px; }
 [data-in='true'] .pathFill { fill: color-mix(in srgb, var(--lg-club) 45%, transparent); }
 
-/* a share over a section */
-.share { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 48px; min-inline-size: 0; padding: 6px 12px; border: 0; border-radius: 10px; font-family: var(--lg-head); font-weight: 500; font-size: 1rem; line-height: 1.05; text-transform: uppercase; color: var(--lg-cream); cursor: pointer; transition: transform 110ms var(--lg-ease), box-shadow .2s; }
-.share > i { flex: none; inline-size: 12px; block-size: 12px; rotate: 45deg; border: 2px solid var(--lg-cream); background: linear-gradient(to top, var(--lg-cream) calc(var(--v, 0) * 100%), transparent 0); }
-.share b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.share[data-low='true'] > i { border-color: var(--lg-club-lit); background: var(--lg-club-lit); }
-.share[data-low='true'] b { text-decoration: underline; text-decoration-color: var(--lg-club-lit); text-decoration-thickness: 3px; text-underline-offset: 4px; }
-.share[aria-pressed='true'] { box-shadow: var(--lg-panel-shadow), 0 0 0 2.5px var(--lg-club-lit); }
-.share[aria-pressed='true']::after { content: ''; position: absolute; inset-block-start: 100%; inset-inline-start: 50%; translate: -50% 5px; border-inline: 7px solid transparent; border-block-start: 8px solid var(--lg-club-lit); }
-.share:active { transform: scale(.95); }
-
-/* the beat: four beats across, a zone round each, the marker --p (0..1) running through them */
-.beat { position: relative; display: block; block-size: 40px; padding-inline: 16px; border-radius: 999px; direction: ltr; }
-.beatIn { position: absolute; inset-block: 0; inset-inline: 18px; }
-.beatIn::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: calc(50% - 1px); block-size: 2px; background: color-mix(in srgb, var(--lg-cream) 34%, transparent); }
-.beatIn::after { content: ''; position: absolute; inset-inline: 0; inset-block: 13px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--lg-cream) 50%, transparent) 0 1.5px, transparent 1.5px 6.25%); }
-.beatIn > u { position: absolute; z-index: 1; inset-block: 5px; inset-inline-start: calc((var(--k) + .5) * 25%); inline-size: calc(var(--zone, .3) * 25%); translate: -50% 0; border-radius: 4px; background: color-mix(in srgb, var(--lg-club) 78%, transparent); border-inline: 2px solid var(--lg-club-lit); }
-.beatIn > i { position: absolute; z-index: 2; inset-block: 3px; inset-inline-start: calc(var(--p, 0) * 100%); inline-size: 4px; translate: -50% 0; border-radius: 3px; background: var(--lg-cream); box-shadow: 0 0 0 2px var(--lg-navy), 0 0 12px var(--lg-cream); }
-.beat[data-flash='hit'] { box-shadow: var(--lg-panel-shadow), 0 0 0 3px var(--lg-cream); }
-.beat[data-flash='miss'] { animation: kitNudge .16s linear; }
-
-/* the ring: a share as a circle, the number in it, its name beside it */
-.unity { display: inline-flex; align-items: center; gap: 12px; min-block-size: 64px; padding-block: 6px; padding-inline: 18px 8px; border-radius: 999px; font-family: var(--lg-head); font-weight: 500; font-size: 1rem; line-height: 1.1; text-transform: uppercase; }
-.unity > span { max-inline-size: 6.5rem; }
-.dial { position: relative; flex: none; inline-size: 60px; block-size: 60px; display: grid; place-items: center; }
-.dial svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-.dial circle { fill: none; stroke-width: 6; stroke: color-mix(in srgb, var(--lg-cream) 18%, transparent); }
-.dial circle + circle { stroke: var(--lg-cream); stroke-linecap: round; stroke-dasharray: calc(var(--v, 0) * 100px) 100px; transition: stroke-dasharray .25s linear; }
-.unity[data-low='true'] .dial circle + circle { stroke: var(--lg-club-lit); }
-.dial b { position: relative; font-weight: 600; font-variant-numeric: tabular-nums; }
-
 /* a key's cap: cream, on a desk only */
 .key { display: none; }
-@media (min-width: 900px) and (hover: hover) { .key { display: inline-grid; place-items: center; min-inline-size: 26px; block-size: 26px; padding-inline: 5px; border-radius: 6px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-body); font-weight: 700; font-size: .875rem; line-height: 1; } }
-
-@keyframes kitNudge { 50% { transform: translateX(4px); } }
-@media (max-width: 899px) { .share { font-size: .9375rem; padding: 6px 8px; gap: 6px; } .unity { min-block-size: 52px; font-size: .875rem; } .dial { inline-size: 48px; block-size: 48px; } }
-@media (prefers-reduced-motion: reduce) { .share, .beat, .dial circle + circle { animation: none !important; transition: none !important; } }
-[data-reduced='true'] :is(.share, .beat) { animation: none !important; transition: none !important; }
+@media (min-width: 900px) and (hover: hover) { .key { display: inline-grid; place-items: center; min-inline-size: 26px; block-size: 26px; padding-inline: 5px; border-radius: var(--r-2); background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-body); font-weight: var(--fw-strong); font-size: var(--fs-3); line-height: 1; } }

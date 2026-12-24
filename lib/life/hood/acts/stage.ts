@@ -21,6 +21,7 @@ import type {Mission} from '../story/types'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {eraOf, mayUse, type Era, type WorkerClass} from '../places/worker'
 import {IN_WORLD} from '../acts3d'
+import {plugAct} from '../acts3d/plugs'
 
 /** the sets an act is played on: the rooms and the open places of a life */
 export const SETS = ['home', 'flat', 'kiosk', 'school', 'pitch', 'ground', 'corner', 'street', 'bus', 'hall', 'shop', 'office', 'workshop', 'cafe'] as const
@@ -168,7 +169,7 @@ export function plateOf(set: SetId, room: RoomId, era: Era, club: string): Plate
 /** the act's stage: played where the story put it when it fits there, else in its own room */
 export function actStage(o: {act: string; place?: PlaceId | string | null; year?: number | null; club: string}): ActStage {
   const live = isLive(o.act), from = placeSet(o.place), placed = !!from && actFits(o.act, from)
-  const set: SetId = placed ? from! : ACT_HOME[o.act as ActId] ?? 'home'
+  const set: SetId = placed ? from! : ACT_HOME[o.act as ActId] ?? plugAct(o.act)?.home ?? 'home'
   const room = ROOM_OF[set]?.(o.act) ?? null, era = eraOf(o.year ?? null)
   const plate = live ? null : plateOf(set, room, era, o.club)
   return {act: o.act, set, room, era, plate: plate?.path ?? null, cls: plate?.cls ?? null, label: `story.act.set.${set}`, live, placed: placed || !from, hapoel: o.club === HAPOEL}

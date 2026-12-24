@@ -2226,11 +2226,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     throwsMesh.count = nThrow; marks.count = nThrow
     throwsMesh.instanceMatrix.needsUpdate = true; marks.instanceMatrix.needsUpdate = true
 
-    // lights follow him
-    key.position.set(sim.x - 12, 30, sim.z - 40); key.target.position.set(sim.x, 0, sim.z)
-    if (!night) key.position.set(sim.x + 20, 40, sim.z + 10)
-    if (dusk) key.position.set(sim.x - 10, 16, sim.z + 24)
-    if (day) key.position.set(sim.x + day.sun.x, day.sun.y, sim.z + day.sun.z)
+    // lights follow him: in an act they stand over the place it is played at (its body, or where he sits when he is not seen), not over the street he left
+    const playedAt = af && arena ? (['toss', 'stall', 'cab', 'ride'].includes(af.scene.k) ? af.anchor : hero.position) : null, lx = playedAt?.x ?? sim.x, lz = playedAt?.z ?? sim.z, ly = playedAt ? hero.position.y : 0
+    key.position.set(lx - 12, 30 + ly, lz - 40); key.target.position.set(lx, ly, lz)
+    if (!night) key.position.set(lx + 20, 40 + ly, lz + 10)
+    if (dusk) key.position.set(lx - 10, 16 + ly, lz + 24)
+    if (day) key.position.set(lx + day.sun.x, ly + day.sun.y, lz + day.sun.z)
     // the sun's shadow box moves in whole shadow-map texels (texel snapping): walking or riding, the edges of the
     // buildings' and the cars' shadows stand still instead of crawling (owner's list, 19.12.2026, after icurtis1/raycast-vehicle)
     { const cs = key.shadow.camera as THREE.OrthographicCamera, texel = (cs.right - cs.left) / key.shadow.mapSize.x
@@ -2244,11 +2245,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       districtDress?.setEvening?.(indoors ? 0 : evening)
       rim.color.set('#ffdfbf'); fill.color.set('#e5edff')
       rim.intensity = 2.5 + 1.8 * evening
-      fill.intensity = (indoors ? 3.8 : 2.8) + evening
-      rim.position.set(sim.x + 1.4, hero.position.y + 2.35, sim.z - 1.2)
-      fill.position.set(sim.x - 1.2, hero.position.y + 2.15, sim.z + 1.6)
+      fill.intensity = (indoors ? 3.8 : 2.8) + (playedAt ? 1.8 : 1) * evening
+      rim.position.set(lx + 1.4, hero.position.y + 2.35, lz - 1.2)
+      fill.position.set(lx - 1.2, hero.position.y + 2.15, lz + 1.6)
     } else {
-      rim.position.set(sim.x + 1.4, 2.2, sim.z - 1.2); fill.position.set(sim.x - 1.2, 1.8, sim.z + 1.6)
+      rim.position.set(lx + 1.4, ly + 2.2, lz - 1.2); fill.position.set(lx - 1.2, ly + 1.8, lz + 1.6)
     }
     if (lampLights.length) { const near = lampZ.filter(z => z < sim.z + 30).slice(0, lampLights.length / 2 + 1); lampLights.forEach((l, k) => { const z = near[Math.floor(k / 2)] ?? -9999; l.position.set((k % 2 ? 1 : -1) * (level.half - 0.2), 6, z) }) }
     towers.forEach((h, i) => h.scale.setScalar(70 + Math.sin(t * 0.7 + i) * 3))

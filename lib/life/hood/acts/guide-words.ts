@@ -5,6 +5,7 @@
  * to the screen in his own language (`i18n/he.json`, `i18n/el.json`). Pure data, no imports but the act ids.
  */
 import type {ActId} from '../story/script/types'
+import {PLUGS} from '../acts3d/plugs'
 
 export const guide = {
   'radio-dial': ["Tune","Slide the dial. Hold the aerial when the signal rises.","Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady."],
@@ -15,7 +16,7 @@ export const guide = {
   'terrace-echo': ["Lead", "Drag up to raise them. Hold. Let go.", "Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go."],
   'last-bus': ["Run", "Hold to sprint. Let go to breathe.", "Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on."],
   'spot-the-shirt': ["Inspect","Slide the lens over the shirts, then tap the real one.","Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle."],
-  'shirt-rescue': ["Balance","Hold to walk. Slide under the lean.","Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop."],
+  'shirt-rescue': ["Balance","Hold to walk. Slide to the side it leans.","Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop."],
   'banner-crew': ["Pull", "Pull down when the crew pulls.", "Three of you on the ropes. When they crouch and pull, swipe down with them and the banner climbs over the end. Pull off the beat and it goes crooked."],
   'penalty-wall': ["One touch", "Flick when the ball is at your foot.", "One touch each. The ball leaves the way your finger went: wide makes him run, the chalk square is a point by itself. First to five."],
   'find-my-people': ["Find","Pan across the crowd. Tap the matching scarf.","Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue."],
@@ -47,7 +48,7 @@ export const guide = {
   'cuff-roll': ["Roll","Swipe up a short distance on one sleeve.","Roll each cuff three times. Start on the fabric and keep your strokes short and even on both sides."],
   'keepsake-give': ["Give","Drag one keepsake to the hands and hold.","Choose carefully. Keep holding the item inside the hands until the ring fills. The gift stays with them."],
   'encore-beat': ["Play","Press as the note hits the line. Hold to its end.","Each note has a different length. Start as it meets the line, keep pressing and lift your finger at its tail."],
-  'raid-slip': ["Sneak", "Hold: he follows your finger.", "Close to him is a quiet step, far away is a run they can hear. Lift and he crouches. Tap the ground to throw a stone and turn a torch away."],
+  'raid-slip': ["Sneak", "Hold: he follows your finger.", "Close to him is a quiet step, far away is a run they can hear. Let go and he crouches. Tap the ground to throw a stone and turn a torch away."],
   'drum-tempo': ["Lead","Tap with the drum. Swipe to change sections.","Watch which row is losing the beat. Swipe toward it and tap in time. Hold the whole stand together for four beats."],
   'guarantee-sign': ["Trace","Trace along the line or swipe down to decline.","Move steadily across the signature line. Keep the pen close to the guide. A downward swipe puts it away."],
   'crest-kit': ["Design","Tap a crest, then tap the shirt.","Choose a sketch and place it on the shirt. Tap to silence the radio. Pick sixteen shirts from the rack."],
@@ -108,9 +109,9 @@ export const CUE_WORDS: Record<string, string> = {
   'story.act.cue.caps-let': 'Let go',
   'story.act.cue.moves-draw': 'Draw the pass to his run',
   'story.act.cue.moves-round': 'Draw it round him',
-  'story.act.cue.moves-let': 'Lift: it goes your way',
+  'story.act.cue.moves-let': 'Let go: it flies your line',
   'story.act.cue.moves-shoot': 'Now! Draw the shot',
-  'story.act.cue.moves-through': 'Now! Draw it through',
+  'story.act.cue.moves-through': 'Now! Through ball to him',
   'story.act.cue.mark-slide': 'Slide: stay in front',
   'story.act.cue.mark-now': 'Now! Flick up',
   'story.act.cue.mark-pin': 'Stay inside him',
@@ -133,7 +134,7 @@ export const CUE_WORDS: Record<string, string> = {
   'story.act.cue.roof-thumb': 'Thumb on the light',
   'story.act.cue.roof-follow': 'It moves. Go with it',
   'story.act.cue.capo-hold': 'Hold to call',
-  'story.act.cue.capo-drum': 'Lift when the ring closes',
+  'story.act.cue.capo-drum': 'Let go when the ring closes',
   'story.act.cue.capo-left': 'Drag left: they fade',
   'story.act.cue.capo-right': 'Drag right: they fade',
   "story.act.cue.radio-clear": "Clear signal · keep holding",
@@ -146,6 +147,7 @@ export const CUE_WORDS: Record<string, string> = {
   'story.act.cue.echo-sweep': 'Up, and across all of them',
   'story.act.cue.echo-hold': 'Hold them…',
   'story.act.cue.echo-go': 'Let go!',
+  'story.act.cue.run-race': 'Hold to sprint. He’s ahead!',
   'story.act.cue.run-dodge': 'Swipe to dodge · up to jump',
   'story.act.cue.kick-draw': 'Let go. It flies your line',
   'story.act.cue.kick-dive': 'His shot! Swipe where he looks',
@@ -171,7 +173,7 @@ export const CUE_WORDS: Record<string, string> = {
   'story.act.cue.frisk-hold': 'Hold your breath!',
   'story.act.cue.frisk-breathe': 'Breathe',
   'story.act.cue.frisk-sleeve': 'Up the sleeve',
-  'story.act.cue.frisk-chest': 'Inside the jacket',
+  'story.act.cue.frisk-chest': 'Under the shirt',
   'story.act.cue.frisk-belt': 'In the belt',
   'story.act.cue.frisk-groin': 'Down the front',
   'story.act.cue.frisk-pocket': 'In the pocket',
@@ -218,10 +220,10 @@ export const CUE_WORDS: Record<string, string> = {
   'story.act.cue.rope-ring': 'Wait for the crew',
   "story.act.cue.coins": "Tap real coins · {paid} / {price} on the sill",
   "story.act.cue.pocket": "Keys · 2 tickets · card · token",
-  "story.act.cue.kit-pile": "Tap the destination pile",
+  "story.act.cue.kit-pile": "Tap the pile it goes to",
   "story.act.cue.kit-shirts": "Inspect the shirts · pick one",
   "story.act.cue.kit-wages": "Pick a payment, then a pile",
-  "story.act.cue.swap-paste": "Straighten the sticker, then release",
+  "story.act.cue.swap-paste": "Straighten the sticker, then let go",
   "story.act.cue.swap-check": "Check the back · ← return / take →",
   "story.act.cue.scarf-pull": "Pull down to tie it ↓",
   "story.act.cue.scarf-kid": "Loop the kid’s scarf",
@@ -242,7 +244,7 @@ export const CUE_WORDS: Record<string, string> = {
   "story.act.cue.recall-place": "Tap the place you remember",
   "story.act.cue.recall-look": "Remember who stood where",
   "story.act.cue.recall-match": "Put a photo back in its place",
-  "story.act.cue.desk": "Sort the evidence",
+  "story.act.cue.desk": "Written or only said?",
   "story.act.cue.desk-written": "← Written",
   "story.act.cue.desk-spoken": "Spoken →",
   "story.act.cue.tifo": "Copy the plan · {n} left",
@@ -312,4 +314,4 @@ export const CUE_WORDS: Record<string, string> = {
 }
 
 /** the guide as words keys (`story.act.<id>.verb|touch|detail`) */
-export const GUIDE_WORDS: Record<string, string> = {...CUE_WORDS, ...Object.fromEntries(Object.entries(guide).flatMap(([id, [verb, touch, detail]]) => [[`story.act.${id}.verb`, verb], [`story.act.${id}.touch`, touch], [`story.act.${id}.detail`, detail]]))}
+export const GUIDE_WORDS: Record<string, string> = {...CUE_WORDS, ...Object.fromEntries(Object.entries({...guide, ...Object.fromEntries(PLUGS.map(p => [p.id, p.guide]))} as Record<string, readonly [string, string, string]>).flatMap(([id, [verb, touch, detail]]) => [[`story.act.${id}.verb`, verb], [`story.act.${id}.touch`, touch], [`story.act.${id}.detail`, detail]]))}

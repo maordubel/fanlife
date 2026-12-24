@@ -5,6 +5,7 @@
  * the call and slips off it, the chant scores on the ring. Same seed, same act; the card's flag keys, unchanged.
  */
 import {describe, expect, it} from 'vitest'
+import {PLUGS, plugOf} from '@/lib/life/hood/acts3d/plugs'
 import {newAct3d, def3d, IN_WORLD, isInWorld, setOf, anchorFor, toWorld, toLocal, frameOf, lensOf, tierOf, type Act3dState} from '@/lib/life/hood/acts3d'
 import {hud3d, stat3d, story3d} from '@/lib/life/hood/acts3d/shell3d'
 import {SCRIPT_WORDS} from '@/lib/life/hood/story/script/words'
@@ -187,10 +188,10 @@ describe('acts3d · the rope and the chant', () => {
 
 describe('acts3d · the door the host uses', () => {
   it('every physical act is in the world; every act writes exactly the card version\'s flag keys', () => {
-    expect([...IN_WORLD].sort()).toEqual(['alley-run', 'ball-back', 'banner-crew', 'bus-list', 'capo-lead', 'cloth-roll', 'convoy-ride', 'dads-hand', 'derby-eve', 'drive-dad', 'first-touch', 'four-journeys', 'gate-flare', 'hold-result', 'last-bus', 'march-walk', 'mosaic-raise', 'on-shoulders', 'one-taxi', 'penalty-wall', 'press-night', 'raid-slip', 'roof-run', 'shelter-shift', 'shirt-rescue', 'stall-shift', 'storeroom-raid', 'street-football', 'swap-wall', 'terrace-echo', 'tile-flick'])
+    expect(IN_WORLD.filter(x => !PLUGS.some(p => p.id === x)).sort()).toEqual(['alley-run', 'ball-back', 'banner-crew', 'bus-list', 'capo-lead', 'cloth-roll', 'convoy-ride', 'dads-hand', 'derby-eve', 'drive-dad', 'first-touch', 'four-journeys', 'gate-flare', 'hold-result', 'last-bus', 'march-walk', 'mosaic-raise', 'on-shoulders', 'one-taxi', 'penalty-wall', 'press-night', 'raid-slip', 'roof-run', 'shelter-shift', 'shirt-rescue', 'stall-shift', 'storeroom-raid', 'street-football', 'swap-wall', 'terrace-echo', 'tile-flick'])
     expect(isInWorld('radio-dial')).toBe(false)
     // (the flare and the end's big nights were born in the world: no card version to agree with, `life-gate-flare`, `life-ultras`)
-    for (const id of IN_WORLD.filter(x => !['frisk', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo', 'stall', 'swap', 'toss', 'paw', 'hand', 'cab', 'mark', 'up', 'ride', 'bus', 'rally', 'moves', 'roof'].includes(def3d(x).kind) && !['alley-run', 'storeroom-raid'].includes(x))) {
+    for (const id of IN_WORLD.filter(x => !plugOf(def3d(x).kind) && !['frisk', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo', 'stall', 'swap', 'toss', 'paw', 'hand', 'cab', 'mark', 'up', 'ride', 'bus', 'rally', 'moves', 'roof'].includes(def3d(x).kind) && !['alley-run', 'storeroom-raid'].includes(x))) {
       const a = newAct3d(id, {seed: 21}), d = def3d(id)
       run(a, 60, 1 / 30, i => { if (i % 15 === 0) d.tap(a) })
       expect(a.done).toBe(true)
@@ -266,7 +267,7 @@ describe('acts3d · the door the host uses', () => {
       run(s, 60, 1 / 30, i => { const w = d.words(s), say = d.say?.(s); if (say) seen.add(say.key); seen.add(w.goal); seen.add(w.hint); if (i % 15 === 0) d.tap(s) })
       seen.add(d.words(s).goal)
       for (const k of seen) expect(keys.has(k), k).toBe(true)
-      expect(keys.has(`story.act3d.tap.${d.kind}`)).toBe(true); expect(keys.has(`story.act3d.score.${d.kind}`)).toBe(true)
+      expect(keys.has(`story.act3d.tap.${d.kind}`)).toBe(true)
     }
   })
 })

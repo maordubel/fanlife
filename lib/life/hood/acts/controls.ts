@@ -31,8 +31,10 @@ import {markTap, sidestep, type MarkS} from '../acts3d/mark'
 import {upPoint, upStepSide, type UpS} from '../acts3d/shoulders'
 import {rideFoot, rideTap, type RideS} from '../acts3d/drive'
 import {BUS, answer, busTap, letGo, turnIt, wide, type BusS} from '../acts3d/bus'
-import {atToll, canLeave, canSwap, giveIt, leaveIt, roofRun, roofSide, settle, type RoofS} from '../acts3d/roof'
-import {canFetch, fetchPal, runHold, runInput, type RunS} from '../acts3d/run'
+import {atToll, canLeave, canSwap, giveIt, leaveIt, leap, roofRun, roofSide, settle, type RoofS} from '../acts3d/roof'
+import {plugAct, plugOf} from '../acts3d/plugs'
+import type {Act3dState} from '../acts3d/types'
+import {canFetch, canTurn, fetchPal, runHold, runInput, type RunS} from '../acts3d/run'
 
 export type Control = {id: string; label: string; hold?: boolean; keys: readonly string[]}
 /** one big button and a second for the choice of the moment: the run, and a kick for a player who cannot draw it */
@@ -65,7 +67,7 @@ const MARK_CTL: readonly Control[] = [{id: 'tackle', label: 'story.act3d.mark.ct
 const UP_CTL: readonly Control[] = [{id: 'point', label: 'story.act3d.up.ctl.point', hold: true, keys: [' ', 'Enter', 'ArrowUp']}, {id: 'left', label: '', keys: ['ArrowLeft', 'a']}, {id: 'right', label: '', keys: ['ArrowRight', 'd']}]
 const RIDE_CTL: readonly Control[] = [{id: 'gas', label: 'story.act3d.ride.ctl.gas', hold: true, keys: ['ArrowUp', 'w']}, {id: 'brake', label: 'story.act3d.ride.ctl.brake', hold: true, keys: ['ArrowDown', 's']}, {id: 'soft', label: 'story.act3d.ride.ctl.soft', keys: [' ', 'Enter']}]
 const BUS_CTL: readonly Control[] = [{id: 'next', label: 'story.act3d.bus.ctl.next', keys: ['Enter']}, {id: 'up', label: 'story.act3d.bus.ctl.turn', keys: ['ArrowUp', 'w']}, {id: 'down', label: 'story.act3d.bus.ctl.drop', keys: ['ArrowDown', 's', ' ']}, {id: 'left', label: '', keys: ['ArrowLeft', 'a']}, {id: 'right', label: '', keys: ['ArrowRight', 'd']}]
-const ROOF_CTL: readonly Control[] = [{id: 'owe', label: 'story.act3d.roof.ctl.owe', keys: ['1', 'e']}, {id: 'word', label: 'story.act3d.roof.ctl.word', keys: ['2', 'q']}, {id: 'swap', label: 'story.act3d.roof.ctl.swap', keys: ['Enter']}, {id: 'leave', label: 'story.act3d.roof.ctl.leave', keys: ['ArrowDown', 's']}, {id: 'run', label: 'story.act3d.roof.ctl.run', hold: true, keys: [' ', 'ArrowUp', 'w']}, {id: 'left', label: '', keys: ['ArrowLeft', 'a']}, {id: 'right', label: '', keys: ['ArrowRight', 'd']}]
+const ROOF_CTL: readonly Control[] = [{id: 'owe', label: 'story.act3d.roof.ctl.owe', keys: ['1', 'e']}, {id: 'word', label: 'story.act3d.roof.ctl.word', keys: ['2', 'q']}, {id: 'swap', label: 'story.act3d.roof.ctl.swap', keys: ['Enter']}, {id: 'past', label: 'story.act3d.roof.ctl.past', keys: ['3', 'r']}, {id: 'leave', label: 'story.act3d.roof.ctl.leave', keys: ['l', 'x']}, {id: 'run', label: 'story.act3d.roof.ctl.run', hold: true, keys: [' ']}, {id: 'up', label: '', keys: ['ArrowUp', 'w']}, {id: 'down', label: '', keys: ['ArrowDown', 's']}, {id: 'left', label: '', keys: ['ArrowLeft', 'a']}, {id: 'right', label: '', keys: ['ArrowRight', 'd']}]
 const CAPO_CTL: readonly Control[] = [{id: 'left', label: '←', keys: ['ArrowLeft', 'a']}, {id: 'call', label: 'story.act3d.capo.ctl.call', hold: true, keys: [' ', 'ArrowUp']}, {id: 'right', label: '→', keys: ['ArrowRight', 'd']}]
 export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   'radio-dial': [
@@ -78,10 +80,12 @@ export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   'alley-run': SNEAK_CTL, 'raid-slip': SNEAK_CTL, 'storeroom-raid': SNEAK_CTL, 'convoy-ride': CONVOY_CTL, 'march-walk': MARCH_CTL, 'derby-eve': WAKE_CTL,
   'cloth-roll': CLOTH_CTL, 'mosaic-raise': MOSAIC_CTL, 'press-night': PRESS_CTL, 'capo-lead': CAPO_CTL, 'stall-shift': STALL_CTL, 'swap-wall': SWAP_CTL, 'ball-back': TOSS_CTL, 'shelter-shift': PAW_CTL, 'dads-hand': HAND_CTL, 'one-taxi': CAB_CTL, 'hold-result': MARK_CTL, 'on-shoulders': UP_CTL, 'roof-run': ROOF_CTL, 'drive-dad': RIDE_CTL, 'bus-list': BUS_CTL,
 }
-export const controlsOf = (act: string): readonly Control[] => CONTROLS[act] ?? []
+export const controlsOf = (act: string): readonly Control[] => CONTROLS[act] ?? plugAct(act)?.controls ?? []
 
 /** a control pressed (`on`) or let go */
 export function actControl(s: ActState | {act: string; kind?: string}, id: string, on: boolean): ActCue[] {
+  const own = plugOf((s as {kind?: string}).kind)
+  if (own) return own.press(s as unknown as Act3dState, id, on)
   // the same controls on the act played in the street (acts3d: the kerb's kick)
   if ((s as {kind?: string}).kind === 'kick') { const k = s as unknown as KickS; return id === 'aim' ? (on ? kickAim(k) : []) : id === 'power' ? kickHold(k, on) : [] }
   if ((s as {kind?: string}).kind === 'chant') return on ? lead(s as unknown as ChantS, PARTS.indexOf(id as 'left') as Part) : []
@@ -107,13 +111,13 @@ export function actControl(s: ActState | {act: string; kind?: string}, id: strin
   if ((s as {kind?: string}).kind === 'up') return id === 'point' ? upPoint(s as unknown as UpS, on) : on ? upStepSide(s as unknown as UpS, id === 'left' ? -0.35 : 0.35) : []
   if ((s as {kind?: string}).kind === 'ride') return id === 'soft' ? (on ? rideTap(s as unknown as RideS) : []) : rideFoot(s as unknown as RideS, on ? (id === 'gas' ? 0.55 : -0.42) : 0)
   if ((s as {kind?: string}).kind === 'bus') { const x = s as unknown as BusS; if (!on) return []; if (id === 'next') return busTap(x); if (x.phase === 'door') return answer(x, id === 'up'); if (id === 'up') return turnIt(x); if (id === 'down') return letGo(x); const h = x.inHand; if (h) h.x = Math.max(0, Math.min(BUS.w - wide(h.k, h.turn), Math.round(h.x) + (id === 'left' ? -1 : 1))); return ['tick'] }
-  if ((s as {kind?: string}).kind === 'roof') { const x = s as unknown as RoofS; return id === 'run' ? roofRun(x, on) : !on ? [] : id === 'left' ? roofSide(x, -1) : id === 'right' ? roofSide(x, 1) : id === 'swap' ? giveIt(x) : id === 'leave' ? leaveIt(x) : atToll(x) ? settle(x, id === 'word' ? 'word' : 'owe') : [] }
+  if ((s as {kind?: string}).kind === 'roof') { const x = s as unknown as RoofS; return id === 'run' ? roofRun(x, on) : !on ? [] : id === 'left' ? roofSide(x, -1) : id === 'right' ? roofSide(x, 1) : id === 'up' || id === 'down' ? (x.phase === 'climb' ? (id === 'up' ? roofRun(x, true) : []) : x.phase === 'line' && x.thumb ? (x.thumb.y = Math.min(0.92, Math.max(0.08, x.thumb.y + (id === 'up' ? -0.08 : 0.08))), ['tick']) : []) : id === 'past' ? leap(x) : id === 'swap' ? giveIt(x) : id === 'leave' ? leaveIt(x) : atToll(x) ? settle(x, id === 'word' ? 'word' : 'owe') : [] }
   if ((s as {kind?: string}).kind === 'capo') { const x = s as unknown as CapoS; return id === 'call' ? lift(x, on) : on ? turnTo(x, id === 'left' ? -1 : 1) : [] }
   if ((s as {kind?: string}).kind === 'run') {
     const r = s as unknown as RunS
     if (id === 'sprint') return runHold(r, on)
     if (!on) return []
-    if (id === 'back') return fetchPal(r)
+    if (id === 'back' || id === 'down') return fetchPal(r)
     const to = id === 'left' ? {x: -0.2, y: 0} : id === 'right' ? {x: 0.2, y: 0} : {x: 0, y: -0.2}
     const was = r.swipe, ev = (runInput(r, {k: 'down', p: {x: 0, y: 0}, t: 0}), runInput(r, {k: 'up', p: to, t: 0})); r.swipe = was; return ev
   }
@@ -134,6 +138,8 @@ export function actControl(s: ActState | {act: string; kind?: string}, id: strin
 }
 /** what a control shows as it is held: the power so far (0 … 1), or the aim (−0.3 … 0.3), or nothing */
 export function controlValue(s: ActState | {act: string; kind?: string}, id: string): number | null {
+  const own = plugOf((s as {kind?: string}).kind)
+  if (own) return own.value?.(s as unknown as Act3dState, id) ?? null
   if ((s as {kind?: string}).kind === 'kick') { const k = s as unknown as KickS; return id === 'power' ? kickCharge(k) : id === 'aim' ? (k.uAim ?? 0) / 1.2 : null }
   if ((s as {kind?: string}).kind === 'caps') return id === 'push' ? chargeOf(s as unknown as CapsS) : null
   if ((s as {kind?: string}).kind === 'run') return id === 'sprint' ? (s as unknown as RunS).breath : null
@@ -150,8 +156,8 @@ const ultrasShow = (s: {kind?: string}, id: string): boolean => {
   if (s.kind === 'march') { const x = s as unknown as MarchS; return id === 'light' ? x.way === 'fire' && x.lit === null && !x.over : id !== 'hush' || x.way !== 'dad' }
   if (s.kind === 'wake') { const x = s as unknown as WakeS; return (id === 'start') === (x.phase === 'count') && (id !== 'rocket' || x.rockets.length < 5) }
   // what can be said now: to the one in his way, and up there with a tired arm
-  if (s.kind === 'roof') { const x = s as unknown as RoofS; return id === 'owe' || id === 'word' ? atToll(x) : id === 'swap' ? canSwap(x) : id === 'leave' ? canLeave(x) : x.phase === 'run' && !atToll(x) }
-  return true
+  if (s.kind === 'roof') { const x = s as unknown as RoofS; return id === 'owe' || id === 'word' || id === 'past' ? atToll(x) : id === 'swap' ? canSwap(x) : id === 'leave' ? canLeave(x) : x.phase === 'run' && !atToll(x) }
+  return plugOf(s.kind)?.shows(s as unknown as Act3dState, id) ?? true
 }
 /** the controls shown right now: going back for him is on the table only while he can still be reached */
-export const controlsNow = (s: {act: string; kind?: string}): readonly Control[] => controlsOf(s.act).filter(c => c.label && (c.id !== 'back' || canFetch(s as unknown as RunS)) && (s.kind !== 'frisk' || friskShows(s as unknown as FriskS, c.id)) && ultrasShow(s, c.id) && !(s.kind === 'kick' && (s as unknown as KickS).his))
+export const controlsNow = (s: {act: string; kind?: string}): readonly Control[] => controlsOf(s.act).filter(c => c.label && (c.id !== 'back' || canFetch(s as unknown as RunS) || canTurn(s as unknown as RunS)) && (s.kind !== 'frisk' || friskShows(s as unknown as FriskS, c.id)) && ultrasShow(s, c.id) && !(s.kind === 'kick' && (s as unknown as KickS).his))

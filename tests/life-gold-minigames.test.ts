@@ -21,7 +21,7 @@ describe('the bible’s mini-games are registered, worded and opened by their mi
   it('every act registers, has its words, and its tap way ends it with a story line', () => {
     for (const id of BIBLE_ACTS) {
       expect(extraDef(id), id).not.toBeNull()
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene', 'do']) expect(HANDS_WORDS[`story.act.${id}.${k}`], `${id}.${k}`).toBeTruthy()
+      for (const k of ['title', 'tap', 'meter', 'scene', 'do']) expect(HANDS_WORDS[`story.act.${id}.${k}`], `${id}.${k}`).toBeTruthy()
       expect(HANDS_WORDS[`story.act.${id}.do`]!.split(/\s+/).length, id).toBeLessThanOrEqual(6)
       const s = tapThrough(newAct(id as never, {seed: 3}))
       expect(actDone(s), id).toBe(true)

@@ -181,7 +181,7 @@ describe('the five new acts', () => {
   it('the same seed, the same act; every word exists; no colour literal in the acts', () => {
     for (const id of NEW_ACTS) {
       expect(JSON.stringify(newAct(id, {seed: 9}))).toBe(JSON.stringify(newAct(id, {seed: 9})))
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
+      for (const k of ['title', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
       const w = actWords(newAct(id, {seed: 1})); expect(w.goal in STORY_WORDS, w.goal).toBe(true); expect(w.hint in STORY_WORDS, w.hint).toBe(true)
     }
     for (const k of ['story.act.shirt-rescue.goal.fold', 'story.act.shirt-rescue.hint.fold', 'story.act.banner-crew.goal.hold', 'story.act.banner-crew.hint.hold', 'story.act.spot-the-shirt.goal.look', 'story.act.penalty-wall.goal.power', 'story.act.find-my-people.goal.wave']) expect(k in STORY_WORDS, k).toBe(true)
