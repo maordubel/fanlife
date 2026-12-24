@@ -31,7 +31,7 @@ describe('LIFE · shirts by their kit id (audit P1-03)', () => {
   })
   it('puts no earlier season’s shirt on a later squad’s card', () => {
     // squadCards reads a club's archive index; an unknown club has none and gives nothing, which is the known empty state
-    expect(squadCards('no-such-club', [], things.kits)).toEqual([])
+    expect(squadCards('no-such-club', [])).toEqual([])
   })
 })
 
