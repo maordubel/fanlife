@@ -52,7 +52,7 @@ jobs:
         if: steps.cfg.outputs.ready == 'true'
         env:
           NEXT_OUTPUT: standalone
-          NODE_OPTIONS: --max-old-space-size=6144
+          NODE_OPTIONS: --max-old-space-size=9216
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || 'https://afxpjfxwpdjvlmuoawda.supabase.co' }}
           # the project's public anon key — it ships in every browser bundle by design (RLS guards the data); a repository
           # variable overrides it. Without it the build fell back to the device-only preview: no accounts, no market.
