@@ -14,7 +14,7 @@ import type {ActId} from '../story/script/types'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -99,7 +99,14 @@ type CabSeat = 'front' | 'left' | 'mid' | 'right'
 export type CabScene = {k: 'cab'; v: 'first' | 'pool'; drove: number; squeeze: number; doors: number; flag: {k: 'kerb' | 'across' | 'out' | 'held'; at: L3}; over: CabSeat | null; held: L3 | null; free: readonly CabSeat[]; /** whoever sits badly */ sore: readonly L3[]; patience: number; fare: number; ready: boolean; feet: readonly {u: number; v: number}[]}
 /** one against one on their own pitch (mark.ts) */
 export type MarkScene = {k: 'mark'; phase: 'come' | 'won' | 'past' | 'corner' | 'set' | 'end'; ball: L3; open: number; now: boolean; at: {u: number; v: number}; him: {u: number; v: number}; pin: number; roar: number; goal: boolean}
-export type ArenaScene = HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+/** the first match, from up there (shoulders.ts): the backs in the way, what there is to see and how much of it he has seen */
+export type UpScene = {k: 'up'; phase: 'watch' | 'end'; u: number; tip: number; blind: number; backs: readonly {u: number; who: number; up: number}[]; sight: {k: 'walkout' | 'keeper' | 'tray' | 'corner' | 'miss' | 'roar'; u: number; v: number; t: number; got: number; open: number; shown: boolean} | null; point: {u: number; v: number} | null; look: {u: number; v: number}; roar: number; seen: number}
+/** the road to his last away (drive.ts), in the car's own frame: every distance is from the bonnet */
+export type RideScene = {k: 'ride'; phase: 'drive' | 'stop' | 'end'; x: number; v: number; a: number; foot: number; held: boolean; tea: number; full: number; calm: boolean; road: readonly {k: 'light' | 'hump'; d: number; red: boolean}[]; lorry: {d: number; brake: number} | null; station: number; home: number; tale: number | null}
+type Load = 'cooler' | 'drum' | 'poles' | 'scarves' | 'cake' | 'bag' | 'horn'
+/** the bus (bus.ts): its belly in cells, then its door */
+export type BusScene = {k: 'bus'; phase: 'load' | 'shut' | 'door' | 'go' | 'end'; pt: number; packed: readonly {k: Load; cells: readonly (readonly [number, number])[]; turn: number; x: number; y: number}[]; hand: {k: Load; cells: readonly (readonly [number, number])[]; turn: number; x: number} | null; ghost: {cells: readonly (readonly [number, number])[]; bad: boolean} | null; queue: readonly Load[]; crunch: number; seats: number; on: number; promised: boolean; line: number; swipe: number; police: number; lid: number}
+export type ArenaScene = UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId

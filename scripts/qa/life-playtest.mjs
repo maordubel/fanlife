@@ -134,14 +134,17 @@ try {
     await ev(() => { const s = window.__act3d.state(); window.__act3d.ff(6); s.owed = 0; s.his = {t: 0.5, look: 1, side: 1, dive: null, over: false, saved: false} })
     await sleep(500); await shot('6c-yard-his-turn'); await leave()
 
-    // 6d · the café's table: Gate 9 opens on the year he lives, against the friend
-    const sat = await ev(() => window.__hoodShell.venue?.('cafe.common-room.01')); await sleep(2500)
+    // 6d · the café: one room, everything in it a game; the cards on the table are Gate 9 on the year he lives, against the friend
+    const sat = await ev(() => window.__hoodShell.venue?.('cafe.common-room.01')); await sleep(2500); await shot('6d-cafe-room')
+    const room = await ev(() => ({things: [...document.querySelectorAll('[data-life="cafe-room"] [data-thing]')].map(b => { const r = b.getBoundingClientRect(); return {id: b.dataset.thing, w: Math.round(r.width), h: Math.round(r.height), name: b.textContent} }), broken: [...document.querySelectorAll('[data-life="cafe-room"] img')].filter(i => i.complete && !i.naturalWidth).length}))
+    check(club, 'the café: the room opens, its things are named and a hand high', room && room.things.length >= 6 && room.things.every(t => t.w >= 48 && t.h >= 48 && t.name) && room.broken === 0, room)
+    await ev(() => document.querySelector('[data-life="cafe-room"] [data-thing="rumble"]')?.click()); await sleep(2500)
     const table = await ev(() => { const f = document.querySelector('[data-life="club-break"] iframe'); return {src: f?.getAttribute('src') ?? null, tally: document.querySelector('[data-life="cafe-table"]')?.textContent ?? null} })
     if (table?.src) await page.frameLocator('[data-life="club-break"] iframe').locator('[data-testid="rumble"]').waitFor({timeout: 90000}).catch(() => {})
     const dealt = table?.src ? await page.frameLocator('[data-life="club-break"] iframe').locator('[data-testid="rumble"]').count() : 0
     await sleep(3000); await shot('6d-cafe')
     check(club, 'the café: the table deals on the year he lives, with the record on the board', sat && /year=\d{4}/.test(table?.src ?? '') && dealt === 1 && !!table.tally, {table, dealt})
-    await ev(() => document.querySelector('[data-life="club-break"] header button')?.click()); await sleep(1500); await settle()
+    await ev(() => document.querySelector('[data-life="club-break"] header button')?.click()); await sleep(600); await ev(() => document.querySelector('[data-life="cafe-room"] header button')?.click()); await sleep(1500); await settle()
 
     // 7 · the HUD: the job line and its way chip never overlap
     const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })

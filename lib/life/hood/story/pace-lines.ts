@@ -17,7 +17,6 @@ export const LINE_HOLDS: Readonly<Record<string, readonly number[]>> = {
   "bio-music/teardown": [1],
   "civic-leaflet/the-chairs": [1],
   "crowd-sings-late/the-rear": [0],
-  "dads-last-away/drive-him": [1],
   "display-one-letter/from-the-back": [0],
   "display-one-letter/swap-places": [1],
   "doc-screening/the-chairs": [1],

@@ -17,6 +17,12 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) it(`${club}: every ques
   const left = quiz.map(q => archiveShown(ask(q))).flatMap(q => [q.prompt, q.explain, ...q.options]).filter(s => /[A-Za-zÀ-ž]{2,}/.test(s.replace(OWN, '')))
   expect([...new Set(left)]).toEqual([])
 }, 180_000)
+for (const club of ['panathinaikos', 'aek-athens', 'olympiacos']) it(`${club}: every question of the archive is asked in Greek on a Greek screen, only names keep their letters`, async () => {
+  const c = await loadClub(club), quiz = lifeThings(c!.data, 1981).quiz!
+  setScreenLang('el', await loadLang('el'))
+  const left = quiz.map(q => archiveShown({id: q.id, prompt: q.prompt, options: [q.answer, ...q.wrong], explain: q.explain})).flatMap(q => [q.prompt, q.explain]).filter(s => !/[Α-Ωα-ω]{2,}/.test(s) || /\b(the|was|who|which|in|on|his|for|against|scored|home|away|shirt|win|draw|defeat|Cup)\b/.test(s))
+  expect([...new Set(left)]).toEqual([])
+}, 180_000)
 it('writes a date, a scoreline and a row of the archive in his language, and leaves English alone', async () => {
   const {slateDate} = await import('@/lib/life/watch'), {scoreShown, sidesShown, titleShown} = await import('@/lib/life/hood/i18n/archive')
   expect([slateDate('1986-05-24'), scoreShown('Rangers', 1, 2, 'Milan'), titleShown('Rangers 1-2 Milan')]).toEqual(['24 May 1986', 'Rangers 1–2 Milan', 'Rangers 1-2 Milan'])

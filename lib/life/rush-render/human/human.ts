@@ -311,7 +311,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const olderPortraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
   const period = (id:string) => {
     const y=x.year?.() ?? 1985
-    if(id==='look-hta-kobi'||id==='look-hta-rachel')return y>=2010 ? 2 : y>=1990 ? 1 : 0
+    if(id==='look-hta-kobi'||id==='look-hta-rachel')return y>=2006 ? 2 : y>=1990 ? 1 : 0
     return id==='look-hta-pogi-adult' && y>=2020 ? 2 : 0
   }
   const dressedAt=new WeakMap<Human,number>()

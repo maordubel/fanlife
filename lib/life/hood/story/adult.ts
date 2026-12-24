@@ -56,7 +56,7 @@ export const ADULT: Mission[] = ([
   {
     ...adult, id: 'dads-last-away', age: 36, giver: 'dad', place: 'corner', day: 'matchday', template: 'away-day',
     approaches: [
-      a('drive-him', [get('home', 'sandwich', 2), go('corner')], [{bond: 'dad', n: 2}]),
+      a('drive-him', [get('home', 'sandwich', 2), talk('dad', 'story.s.dads-last-away.drive')], [{bond: 'dad', n: 2}]),
       a('the-coach-like-before', [talk('kiosk', 'story.s.dads-last-away.kiosk')], [{bond: 'kiosk', n: 1}]),
       a('call-the-old-crew', [talk('mate', 'story.s.dads-last-away.mate')], [{bond: 'mate', n: 2}, {flag: 'story:mate', v: 'back'}]),
     ],

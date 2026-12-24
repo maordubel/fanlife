@@ -89,10 +89,8 @@ const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   'the-room/the-fanzine': {kind: 'play', skill: 'eye', at: 'kiosk'},
   // on his own
   'their-banner/the-storeroom': {kind: 'sneak', at: 'corner'},
-  'the-coach/the-list': {kind: 'play', skill: 'trip', at: 'corner'},
   'the-vote/count-hands': {kind: 'play', skill: 'count', at: 'school'},
   // his turn
-  'their-first/shoulders': {kind: 'play', skill: 'hold', at: 'ground', who: 'child'},
   'handed-on/walk-it-with-them': {kind: 'play', skill: 'pace', at: 'ground', who: 'child', points: ['pitch', 'school']},
   // small jobs and the week's work: a little play, never a chore
   'lost-ball/search': {kind: 'find'},
@@ -150,9 +148,7 @@ export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
   'the-end/paint-night': [{flag: 'story:tifo-crooked'}],
   'the-same-step/early': [{bond: 'dad', n: 1}],
   'the-room/the-fanzine': [{flag: 'story:cover-wrong-year'}],
-  'the-coach/the-list': [{flag: 'story:covered-fare'}],
   'the-vote/count-hands': [{flag: 'story:hand-up-early'}],
-  'their-first/shoulders': [{flag: 'story:set-them-down'}],
   'handed-on/walk-it-with-them': [{bond: 'child', n: 1}],
 }
 /** what a PLAY way's clean ending adds on top of `CLEAN.play` */
