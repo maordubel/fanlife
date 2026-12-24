@@ -5,15 +5,14 @@
  */
 export const ENTRY_WORDS: Record<string, string> = {
   // who you are
-  'story.entry.who.kicker': 'Chapter one · The morning after',
+  'story.entry.who.kicker': 'Chapter one · Two weeks later',
   'story.entry.who.when': 'Age {age} · {year} · {town}', 'story.entry.who.where': 'Age {age} · {town}', 'story.entry.who.age': 'Age {age}',
-  'story.entry.who.family': 'Dad is {dad}. Mum is {mum}. The club is {club}, and it always was.', 'story.entry.who.club': 'The club is {club}, and it always was.',
-  'story.entry.who.line': 'Last night you saw it from his shoulders. This morning the ticket is still in your fist.',
-  'story.entry.who.go': 'Wake up',
+  'story.entry.who.line': 'You still sleep with the ticket from that night. Today there is a match again.',
+  'story.entry.who.go': 'Go to him',
   // the first goal, one hint at a time
   'story.entry.call': '“{name}! Come here a second.”', 'story.entry.call.sub': 'Dad, from the front step',
-  'story.entry.hint.walk.touch': 'Push the circle. Walk to Dad.', 'story.entry.hint.walk.keys': 'WASD to walk. Go to Dad.',
-  'story.entry.hint.out': 'Dad is out on the front step. Through the door.', 'story.entry.hint.go': 'Follow the arrow to Dad',
+  'story.entry.hint.walk.touch': 'Move the circle to walk. Dad is waiting.', 'story.entry.hint.walk.keys': 'WASD to walk. Dad is waiting.',
+  'story.entry.hint.out': 'Dad is out on the front step. Through the door.', 'story.entry.hint.go': 'Straight on. Dad is right there.',
   'story.entry.hint.talk.touch': 'Tap Talk', 'story.entry.hint.talk.keys': 'Press E to talk',
   'story.entry.hint.done': 'That’s it. The street is yours.',
   // the chapter card's stamp
@@ -63,7 +62,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   // a life continued
   'story.entry.prev.kicker': 'Previously', 'story.entry.prev.line': '{title} · age {age}', 'story.entry.prev.now': 'Now: age {age}', 'story.entry.prev.go': 'Carry on',
   // the notebook: the life so far
-  'story.entry.life.title': 'Your life so far', 'story.entry.life.none': 'Nothing yet. It starts this morning.', 'story.entry.life.age': 'Age {age}', 'story.entry.life.ground': 'At the ground', 'story.entry.life.n': '{n} chapters',
+  'story.entry.life.title': 'Your life so far', 'story.entry.life.none': 'Nothing yet. It starts today.', 'story.entry.life.age': 'Age {age}', 'story.entry.life.ground': 'At the ground', 'story.entry.life.n': '{n} chapters',
   // the room says who he is (read by the renderer as the sign's letters only)
   'story.entry.room.door': '{name}’s room',
   // the same event, met a second time (remember.ts): the scarf and the shirt are already his

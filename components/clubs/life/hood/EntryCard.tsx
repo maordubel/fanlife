@@ -26,9 +26,9 @@ export function EntryCard({w, view, crest, onGo}: {w: W; view: EntryView; crest:
   )
 }
 
-/** one hint at a time, at the foot of the picture, gone the moment it is done (entry.ts → firstHint) */
-export function FirstHint({text, step, later, onLater}: {text: string; step: string; /** GOLD 27: "Show me later" */ later?: string; onLater?: () => void}) {
-  return <p key={step} className={css.hint} role="status" aria-live="polite" data-life="hood-first-hint" data-step={step}>{text}{later && onLater && <> <button type="button" className={'min-h-tap ' + css.later} onClick={onLater} data-life="hood-first-later">{later}</button></>}</p>
+/** one hint at a time, beside the thumb that does it (never over the boy or the one he walks to), gone the moment it is done (entry.ts → firstHint) */
+export function FirstHint({text, step, hand, later, onLater}: {text: string; step: string; /** which thumb has the stick (HudPrefs) */ hand?: string; /** GOLD 27: "Show me later" */ later?: string; onLater?: () => void}) {
+  return <p key={step} className={css.hint} role="status" aria-live="polite" data-life="hood-first-hint" data-step={step} data-hand={hand}>{text}{later && onLater && <button type="button" className={'min-h-tap ' + css.later} onClick={onLater} data-life="hood-first-later">{later}</button>}</p>
 }
 
 /** the notebook's page: the chapters he has lived, as stamped stubs (entry.ts → lifeSoFar) */

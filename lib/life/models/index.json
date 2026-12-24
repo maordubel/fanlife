@@ -2809,6 +2809,7 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
+    "app/qa/life-ui/UiQa.tsx",
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/characters.ts",
     "lib/life/content/chapter2007founding.ts",
@@ -2819,6 +2820,7 @@
     "lib/life/hood/looks.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/strut.ts",
+    "lib/life/hood/walk.ts",
     "lib/life/rush-render/cine/cine.ts",
     "lib/life/rush-render/cine/crowd.ts",
     "lib/life/rush-render/human/age.ts",

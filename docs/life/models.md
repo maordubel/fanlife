@@ -9,7 +9,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `assets/cast/boy` | boy | any | every club | 38632 | 1472 |  | chapter1986, flowArtSpec, strut +11 |
-| `assets/cast/father` | father | any | every club | 45488 | 2194 |  | HoodHost, characters, chapter2007founding +17 |
+| `assets/cast/father` | father | any | every club | 45488 | 2194 |  | UiQa, HoodHost, characters +19 |
 | `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | cine, castWear, human +6 |
 | `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | human, kit, life +5 |
 | `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, cine, castWear +6 |

@@ -9148,12 +9148,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.call.sub`: “Dad, from the front step”
 - `story.entry.changed`: “What changed”
 - `story.entry.hint.done`: “That’s it. The street is yours.”
-- `story.entry.hint.go`: “Follow the arrow to Dad”
+- `story.entry.hint.go`: “Straight on. Dad is right there.”
 - `story.entry.hint.out`: “Dad is out on the front step. Through the door.”
 - `story.entry.hint.talk.keys`: “Press E to talk”
 - `story.entry.hint.talk.touch`: “Tap Talk”
-- `story.entry.hint.walk.keys`: “WASD to walk. Go to Dad.”
-- `story.entry.hint.walk.touch`: “Push the circle. Walk to Dad.”
+- `story.entry.hint.walk.keys`: “WASD to walk. Dad is waiting.”
+- `story.entry.hint.walk.touch`: “Move the circle to walk. Dad is waiting.”
 - `story.entry.how.dad`: “Dad”
 - `story.entry.how.mate`: “Your mate”
 - `story.entry.how.mum`: “Mum”
@@ -9165,7 +9165,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.life.age`: “Age [age]”
 - `story.entry.life.ground`: “At the ground”
 - `story.entry.life.n`: “[n] chapters”
-- `story.entry.life.none`: “Nothing yet. It starts this morning.”
+- `story.entry.life.none`: “Nothing yet. It starts today.”
 - `story.entry.life.title`: “Your life so far”
 - `story.entry.prev.go`: “Carry on”
 - `story.entry.prev.kicker`: “Previously”
@@ -9177,11 +9177,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.stamp.town`: “Age [age] · Tel Aviv”
 - `story.entry.stamp.year`: “Age [age] · [year]”
 - `story.entry.who.age`: “Age [age]”
-- `story.entry.who.club`: “The club is Hapoel Tel Aviv, and it always was.”
-- `story.entry.who.family`: “Dad is Dad. Mum is Rachel. The club is Hapoel Tel Aviv, and it always was.”
-- `story.entry.who.go`: “Wake up”
-- `story.entry.who.kicker`: “Chapter one · The morning after”
-- `story.entry.who.line`: “Last night you saw it from his shoulders. This morning the ticket is still in your fist.”
+- `story.entry.who.go`: “Go to him”
+- `story.entry.who.kicker`: “Chapter one · Two weeks later”
+- `story.entry.who.line`: “You still sleep with the ticket from that night. Today there is a match again.”
 - `story.entry.who.when`: “Age [age] · [year] · Tel Aviv”
 - `story.entry.who.where`: “Age [age] · Tel Aviv”
 

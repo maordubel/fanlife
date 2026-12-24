@@ -105,7 +105,7 @@ try {
       await page.goto(`${base}/qa/life-world?start=${f.start ?? 'play'}&filmrate=0&${f.query}`, {waitUntil: 'domcontentloaded', timeout: 300000})
       await page.waitForFunction(() => !!window.__hood && !!window.__hoodShell, null, {timeout: 600000, polling: 1000})
       // the picture is up (the software renderer takes minutes on a desk): the stage reports, and the opening screen has gone
-      await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[role="status"][class*="lgBoot"]')].some(e => getComputedStyle(e).opacity !== '0'), null, {timeout: 900000, polling: 1500})
+      await page.waitForFunction(() => !!window.__hoodGl && ![...document.querySelectorAll('[data-life="hood-boot"]')].length, null, {timeout: 900000, polling: 1500})
       await sleep(6000)
       // plays the opening on by its own buttons, in any language, until what the frame is for is on the glass
       for (let k = 0; f.play && k < 90; k++) {
