@@ -16,7 +16,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
-concurrency: {group: album-faces, cancel-in-progress: false}
+# the edition's run commits, so one at a time; LIFE's only brings pictures back, so each list is its own
+concurrency: {group: "album-faces-${{ inputs.life || 'edition' }}", cancel-in-progress: false}
 env:
   LAB_IDS: hapoel-tel-aviv:1,hapoel-tel-aviv:2,hapoel-tel-aviv:3,hapoel-tel-aviv:4,olympiacos:2,aek-athens:2,celtic:2,atalanta:16
 jobs:
