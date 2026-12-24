@@ -67,9 +67,9 @@ function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: b
         p.copy(r.j[side === 'r' ? 'hand_r' : 'hand_l'].p); H.model!.localToWorld(p); const miss = p.distanceTo(new THREE.Vector3(-g.u, g.y, g.v))
         if (miss > REACH) out.off.add(`${key} ${miss.toFixed(2)} m from (${g.u.toFixed(2)}, ${g.y.toFixed(2)}, ${g.v.toFixed(2)})`)
       } })
-    // two people are two people: nobody stands inside another, and nobody's face is at another's lap
+    // two people are two people: nobody stands inside another, no two faces touch (one on another's knees in a full taxi may be near), and nobody's face is at another's lap
     for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) { const A = near[i]!, B = near[j]!, low = (x: typeof A, y: typeof A) => (x.up ? Math.abs(x.p.y - y.h.y) + Math.hypot(x.p.x - y.h.x, x.p.z - y.h.z) : 9)
-      for (const [what, bad] of [['in one place', !HUGS.has(id) && A.h.distanceTo(B.h) < 0.2], ['a face at a lap', Math.min(low(A, B), low(B, A)) < 0.48]] as const) { const key = `${A.w} and ${B.w}, ${what}.${phase}`; lap.set(key, bad ? (lap.get(key) ?? 0) + 1 : 0); if (lap.get(key)! >= HELD) out.off.add(key) } }
+      for (const [what, bad] of [['in one place', !HUGS.has(id) && A.h.distanceTo(B.h) < (id === 'one-taxi' ? 0.2 : 0.3)], ['a face at a lap', Math.min(low(A, B), low(B, A)) < 0.48]] as const) { const key = `${A.w} and ${B.w}, ${what}.${phase}`; lap.set(key, bad ? (lap.get(key) ?? 0) + 1 : 0); if (lap.get(key)! >= HELD) out.off.add(key) } }
   }
   return {lap: [...out.lap], off: [...out.off]}
 }

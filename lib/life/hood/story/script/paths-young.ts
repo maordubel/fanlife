@@ -182,7 +182,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
   {id: 'street-two-homes', scenes: ['STREET.06'], age: 33, giver: NEIGHBOUR, place: 'school', open: ['script:HOME.08:house', ...openedBy('T18', 'T23', 'T25')], until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
     ways: [['pin-the-date', [get('kiosk', 'paper'), t('neighbour', 'date')]], ['ask-them', [go('school'), t('neighbour', 'ask')]]],
     turn: [['attend', [sf('STREET.06', 'date', 'kept'), {flag: 'promise:their-day', v: 'kept'}, bond('child', 2)]], ['tell', [sf('STREET.06', 'date', 'told'), bond('child', 1)]], ['forget', [sf('STREET.06', 'date', 'forgot'), {flag: 'promise:their-day', v: 'broken'}]]],
-    aftermath: [], acts: {date: 'chalk-goal'}},
+    aftermath: []},
   {id: 'street-two-witnesses', scenes: ['STREET.07'], age: 29, giver: NEIGHBOUR, place: 'home', open: ['script:HOME.07:home', ...openedBy('T20')], until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
     ways: [['two-calendars', [get('kiosk', 'paper'), t('neighbour', 'calendars')]], ['a-quiet-meal', [go('home'), t('mate', 'meal')]]],
     turn: [['yes', [sf('STREET.07', 'together', 'married'), keep('two-rings')]], ['partners', [sf('STREET.07', 'together', 'partners')]], ['separate', [sf('STREET.07', 'together', 'separate')]]],

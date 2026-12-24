@@ -67,7 +67,7 @@ describe('a night that did not come out ends on its own picture', () => {
     const s = mosaicStart({act: 'tifo-mosaic' as never, seed: 4, level: 1}), w = upsideDown(s)!; expect(s.wrong.some(x => x.u === w.u && x.v === w.v)).toBe(true); expect(last(s).u).toBe(w.u); for (const x of s.wrong) x.fixed = 1; expect(upsideDown(s)).toBeNull() })
   it('the press: a sack turned over, held by two hands, and nothing thrown up', () => {
     const s = pressStart({act: 'print-room' as never, seed: 4, level: 1}); s.phase = 'done'; s.good = 3; expect(short(s)).toBe(true); const m = PRESS_DEF.cast!(s)[0]!; expect(m.pose.celebrate ?? false).toBe(false); expect(m.pose.reachL && m.pose.reachR).toBeTruthy()
-    s.good = PRESS.sheets; expect(short(s)).toBe(false); expect(PRESS_DEF.cast!(s)[0]!.pose.reachL).toBeUndefined() })
+    s.good = PRESS.sheets; s.cuts = 4; expect(short(s)).toBe(false); expect(PRESS_DEF.cast!(s)[0]!.pose.reachL).toBeUndefined() })
 })
 
 describe('nobody cheers for what did not come off', () => {

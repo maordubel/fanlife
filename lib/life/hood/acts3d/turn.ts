@@ -456,7 +456,7 @@ export const TURN_PLUG = plug<TurnS>({
   mouth: who => (who === 'kid' ? 1.4 : who === 'dad' ? 1.6 : 1.95),
   guide: ['Turn', 'Circle the bolt till it gives. Finger still down, carry it.', 'Slow where it is rusty, quick once it is free. What you let go of falls, and everybody hears. The heavy one waits for more hands. A tap is a quarter turn.'],
   words: {
-  'story.act.turn-and-take.title': 'Take it with you', 'story.act.turn-and-take.title.up': 'The night before', 'story.act.turn-and-take.title.leak': 'Water coming in', 'story.act.turn-and-take.cut.1': 'Last day in the old place',
+  'story.act.turn-and-take.title': 'Take it with you', 'story.act.turn-and-take.title.up': 'The night before', 'story.act.turn-and-take.title.leak': 'Water coming in', 'story.act.turn-and-take.cut.1': 'The old place, one last time',
   'story.act.turn-and-take.cut.2': 'The van takes three', 'story.act.turn-and-take.cut.3': '“Whose comes first?”', 'story.act.turn-and-take.cut.1.up': 'Tomorrow we open', 'story.act.turn-and-take.cut.2.up': 'This is what we saved',
   'story.act.turn-and-take.cut.3.up': '“Is it straight?”', 'story.act.turn-and-take.cut.1.leak': 'A pipe went. Match tonight', 'story.act.turn-and-take.cut.2.leak': '“Where’s it coming from?”', 'story.act.turn-and-take.cut.3.leak': '“Everywhere.”',
   'story.act.turn-and-take.story.full': 'The van is full and the light is gone. What stayed on the wall stays there.', 'story.act.turn-and-take.story.some': 'It got dark before the van was full. You took what you could carry.',

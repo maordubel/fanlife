@@ -104,6 +104,8 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
 /** the ultras' own sets (`rush-render/acts/ultras.ts`) stand in the same empty place: an alley, a storeroom, a road, a hotel */
 const OWN_SET: ReadonlySet<Kind> = new Set<Kind>(['sneak', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo', 'stall', 'swap', 'toss', 'paw', 'hand', 'cab', 'mark', 'up', 'ride', 'bus', 'rally', 'caps', 'moves', 'roof', ...PLUGS.map(p => p.kind)])
 export const TERRACE_AT: Anchor = {x: 900, z: 0, yaw: 0}
+/** the card names the mission's place only where the act is played there: a kitchen, a road or an alley of its own is told by the film's own line */
+export const placeSaid = (kind: Kind): boolean => !OWN_SET.has(kind)
 export const setOf = (kind: Kind): Anchor | null => (kind === 'chant' || kind === 'rope' || kind === 'frisk' || OWN_SET.has(kind) ? TERRACE_AT : null)
 
 

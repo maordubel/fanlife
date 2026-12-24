@@ -153,8 +153,7 @@ export const CARDS: readonly Card[] = [
     ],
     turn: [{id: 'board', fx: [sf('F10', 'rival-bus'), lean('away')]}, {id: 'refuse', fx: [sf('F10', 'loyal'), {rep: 1}]}, {id: 'fare', fx: [sf('F11', 'fare-covered'), {money: -2}]}],
     close: null, converge: talk('mate', s('m10-rival-bus', 'end')),
-    aftermath: [sf('F11', 'cab')],
-    acts: {[s('m10-rival-bus', 'crowd')]: 'platform-run'}},
+    aftermath: [sf('F11', 'cab')], acts: {}},
   /* M11 · F12 — the portrait after the defeat: straighten it and write on the back, or take it down */
   {id: 'm11-wall', code: 'M11', scenes: ['M11', 'F12-S2'], of: 'f12-face', age: 20, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'slow', verbs: ['one-exposure'], fail: 'none',
     ways: [

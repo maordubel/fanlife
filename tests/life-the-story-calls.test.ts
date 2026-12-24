@@ -41,6 +41,9 @@ describe('the story calls', () => {
     // (the cloth's own question fits what is left: a pair of hands on a side of it; and the raid's)
     const kin = Array.from(opened).filter(a => !OWN_CALL.has(a)); expect(kin.sort()).toEqual(['banner-crew', 'mosaic-raise', 'storeroom-raid'])
     for (const a of Array.from(OWN_CALL)) for (const t of [STORY_WORDS, he, el] as Record<string, string>[]) for (const k of ['ask', 'yes', 'no', 'left', ...(OWN_TWICE.has(a) ? ['ask2'] : [])]) expect(t[`story.call.act.${a}.${k}`]?.length ?? 0, `${a} ${k}`).toBeGreaterThan(1)
+    // the mission picks which of the two, so it may be the first time he is ever asked: the second one never says "again"
+    // (the encore is asked for once more by its nature, and has one question)
+    for (const [t, again] of [[STORY_WORDS, /\b(again|another|once more|still)\b/i], [he, /שוב|עוד פעם/], [el, /πάλι|ξανά|άλλη μία|ακόμα/i]] as [Record<string, string>, RegExp][]) for (const x of Array.from(OWN_TWICE)) expect(t[`story.call.act.${x}.ask2`], x).not.toMatch(again)
     // the same scene always asks the same; two scenes may ask it two ways
     const asks = new Set(['m1', 'm2', 'papers', 'the-road'].map(m => askKey('coin-count', m))); expect(asks.size).toBe(2); expect(askKey('coin-count', 'papers')).toBe(askKey('coin-count', 'papers'))
   })
