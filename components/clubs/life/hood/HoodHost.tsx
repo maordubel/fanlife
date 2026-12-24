@@ -2635,7 +2635,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the action bar: breath, a knock's wait, somebody in reach (read off the sim; the sim is not touched)
         if (tick % 2 === 0) { if (sim.stagger <= 0) knockOf.current = 0; else if (sim.stagger > knockOf.current) knockOf.current = sim.stagger; paintActions(hud.acts.current, {stamina: sim.stamina, stagger: sim.stagger, staggerOf: knockOf.current, sprinting: sim.sprinting, near: nearNow.current, eyes: camRef.current === 'eyes'}, (id, st) => w(touchRef.current ? 'hud.act.label.touch' : 'hud.act.label', {act: w(`hud.act.${id}`), state: w(`hud.state.${st}`), key: id === 'sprint' ? 'Shift' : id === 'cam' ? 'V' : id === 'talk' ? 'E' : id === 'map' ? 'M' : 'B'})) }
       }
-      const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film' || floorMoves(scr, floorBusy.current)
+      const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film' || /* the wall he sprays: its lens walks up to it */ scr === 'spray' || floorMoves(scr, floorBusy.current)
       const narrate = (nk: string) => { const tx = storyWord(nk as never, {}); setNarr({key: nk, text: tx}); /* a line stays for as long as it is said, then the picture is left alone */ window.setTimeout(() => setNarr(n => n?.key === nk ? null : n), (1.6 + tx.split(/\s+/).length * 0.42) * 1000); voiceSay.current(nk.endsWith('.dad') ? 'dad' : 'narrator', nk, tx) }
       // a film moment: the seconds are counted here, the frame is the stage's, the glass hears only of a new shot
       const fm = scr === 'film' ? filmRef.current : null

@@ -109,3 +109,10 @@ describe('every club has its wall', () => {
     expect(wallDue({place: 'corner', open: 'oly-unfold', flags: {}})).toBe(false)
   })
 })
+
+describe('the wall in the street', () => {
+  it('is a living picture: the seconds go on while he sprays, or the lens never reaches the wall (24.12.2026)', () => {
+    const live = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8').split('\n').find(l => l.includes('const live = playing ||'))!
+    expect(live).toContain("scr === 'spray'")
+  })
+})
