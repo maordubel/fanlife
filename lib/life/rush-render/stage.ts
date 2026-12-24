@@ -253,7 +253,7 @@ let addGen = 0
 { const P = THREE.Object3D.prototype as THREE.Object3D & {__lifeAdd?: boolean}
   if (!P.__lifeAdd) { const orig = P.add; P.add = function (this: THREE.Object3D, ...a: THREE.Object3D[]) { addGen++; return orig.apply(this, a) }; P.__lifeAdd = true } }
 
-export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -534,7 +534,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({eye: cam, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
@@ -1556,6 +1556,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null
   let actFar = false, filmed = false, wasFilm = false, gateMan: THREE.Group | null = null
+  const watchers: THREE.Group[] = []
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
@@ -1652,11 +1653,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       roarK += ((held ?? up) - roarK) * Math.min(1, dt * ((held ?? up) > 0.5 || held !== undefined ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, pf?.ball ?? null, cam.position.x) }
     duskDress?.matchday?.(!!view.hood?.matchday)
     districtDress?.matchday?.(!!view.hood?.matchday)
-    if (day) { day.set(clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
+    if (day) { day.set(view.arena?.clock ?? clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
     else if (--scanIn <= 0) { scanIn = 120; warmNew() }
     if (--propsIn <= 0) { propsIn = 12; propKeep.near(sim.x, sim.z) }
     detail?.update(cam.position)
-    horizon?.update(clock); horizon?.follow(cam.position.x, cam.position.z)
+    horizon?.update(view.arena?.clock ?? clock); horizon?.follow(cam.position.x, cam.position.z)
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0} : null
     t += dt
@@ -2017,7 +2018,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
     // the supporter
     const sp = sim.speed
     const tired = sim.stamina < 0.25
-    if (rowFans.size && !(af?.scene.k === 'chant' && af.scene.row)) rowFans.forEach(f => { f.visible = false })
+    if (rowFans.size && !(af && arena)) rowFans.forEach(f => { f.visible = false })
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
     for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who)
     if (filmSet) { const old = film?.cast.find(c => c.who === 'x-old'), p = old?.pose.handR; filmSet.visible = !!p; if (p) { filmSet.position.set(p.x, (named.get('x-old')?.position.y ?? 0) + p.y + 0.06, p.z); filmSet.rotation.set(0.12, old!.face, 0) } }
@@ -2088,6 +2089,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; terraceCa
       put(hero, wa.hero); hero.visible = true
       // the man at the gate: one body in a steward's bib, made the first time an act has a gate
       if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = troupe.make(castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
+      // the men with the torches: plain dark coats of nobody's colour, made the first time an act has one
+      for (const c of wa.cast) if (troupe && c.who.startsWith('guard:') && !named.has(c.who)) { const i = Number(c.who.slice(6)), g = troupe.make(castFor({female: false, grey: i === 1, heavy: i !== 1, pick: 5 + i}), {top: ['#2b2f38', '#3a332d', '#2c3633'][i % 3]!, pants: '#1d222b', height: 1.8 + 0.03 * i, scarf: null, rank: 2, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#2b2f38', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
+      for (const g of watchers) g.visible = false
+      rowFans.forEach(g => { g.visible = false })
       for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
       // what they hold goes into the hands as they are now (after the pose)
       arena.hold(af, (who, side, at, axis) => humanGrip(who === 'hero' ? hero : named.get(who), side, at, axis))

@@ -194,6 +194,13 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'nobody-went-home', when: on('crew:day:drum'), key: 'story.mem.crew.drum'},
   {mission: 'the-way-home', when: on('crew:day:care'), key: 'story.mem.crew.care'},
   {mission: 'the-vote', when: on('crew:day:print'), key: 'story.mem.crew.print'},
+  // what the end asked of him (story/ultras.ts): the alleys, the bikes, the hotel, and their storeroom
+  {mission: 'the-only-bus', when: s => Number(s.flags['ultras:gear'] ?? 0) > 0, key: 'story.mem.ultra.gear'},
+  {mission: 'no-reserved-place', when: s => Number(s.flags['ultras:friend'] ?? 0) > 0, key: 'story.mem.ultra.friend'},
+  {mission: 'dads-last-away', when: on('crew:day:convoy'), key: 'story.mem.ultra.convoy'},
+  {mission: 'their-first', when: on('crew:day:eve'), key: 'story.mem.ultra.eve'},
+  {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'quiet'), key: 'story.mem.ultra.raid.quiet'},
+  {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'chased'), key: 'story.mem.ultra.raid.chased'},
   // the friend he went back for on the run (acts3d/run.ts), and the table at the café (hood/rumbleTable.ts)
   {mission: 'the-new-gate', when: on('crew:run:back'), key: 'story.mem.crew.run'},
   {mission: 'no-reserved-place', when: s => typeof s.flags['club:rumble'] === 'string', key: 'story.mem.crew.rumble'},

@@ -18,16 +18,15 @@ const life = (club: string): Met[] => storyOrder(club).flatMap(m => m.approaches
 
 describe('LIFE · what the crew asks of him (mini-games wave 0)', () => {
   for (const club of PILOTS) {
+    // (the shelter is asked for at its bench; the walk up, the bikes and the alleys are played in the world: `life-ultras.test.ts`)
     it(`${club}: every game is met somewhere in the real story`, () => {
       const met = new Set(life(club).map(x => x.game))
-      expect(CREW_GAMES.filter(g => !met.has(g))).toEqual(['care'])
+      expect(CREW_GAMES.filter(g => !met.has(g))).toEqual(['march', 'convoy', 'alley', 'care'])
     })
     it(`${club}: an offer is true to his age and to the place`, () => {
       for (const x of life(club)) {
         expect(x.age, x.plan).toBeGreaterThanOrEqual(CREW_FITS[x.game].ages[0])
-        if (x.game === 'march') expect(['ground', 'corner'], x.plan).toContain(x.place)
         if (x.game === 'drum' || x.game === 'quiz') expect(x.place, x.plan).toBe('ground')
-        if (x.game === 'convoy') expect(x.age, x.plan).toBeGreaterThanOrEqual(18)
       }
     })
     it(`${club}: the corner wall is sprayed in his life, from the mission itself`, () => {

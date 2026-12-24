@@ -22,6 +22,10 @@ import {ghostHand, type ChantS} from '@/lib/life/hood/acts3d/chant'
 import {RUN, type RunS} from '@/lib/life/hood/acts3d/run'
 import {callOff, type RopeS} from '@/lib/life/hood/acts3d/rope'
 import {glassOf, touchOn} from '@/lib/life/hood/acts3d/project'
+import {sneakPins, type SneakS} from '@/lib/life/hood/acts3d/sneak'
+import type {ConvoyS} from '@/lib/life/hood/acts3d/convoy'
+import type {MarchS} from '@/lib/life/hood/acts3d/march'
+import {clockOf, type WakeS} from '@/lib/life/hood/acts3d/wake'
 import {hud3d, stat3d, story3d, streak3d} from '@/lib/life/hood/acts3d/shell3d'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {airOf, entryFilm as entryFilmOf, exitOf, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
@@ -44,7 +48,10 @@ const EXIT_WAIT = 0.7
 /** how many more goes an act offers after a result short of three stars */
 export const WORLD_AGAIN = 2
 /** how often the intro's demo presses the tap way (the act plays itself under the title) */
-const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4, spray: 1, /** the place is his to find: the title never plays it for him */ frisk: 1e9}
+const DEMO_TAP: Record<Act3dState['kind'], number> = {kick: 1.5, carry: 0.7, run: 0.5, rope: 0.9, chant: 0.4, spray: 1, /** the place is his to find: the title never plays it for him */ frisk: 1e9, sneak: 1.4, convoy: 1, march: 1, wake: 1}
+
+/** an act that comes back as another job has that job's own name and line */
+const VARIANT: Readonly<Record<string, string>> = {'sneak.pyro': 'pyro', 'sneak.friend': 'friend', 'convoy.market': 'market', 'march.dad': 'dad'}
 
 /** the shot the ghost finger shows, drawn as far as `k` (0..1; past 1 it holds) */
 function ghostLine(s: KickS, lens: ArenaCam, aspect: number, k: number): {x: number; y: number}[] {
@@ -148,7 +155,8 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   /** where the finger meets the act's aim plane, through the act's own (unshaken) lens */
   const aimOf = (p: {x: number; y: number}) => { const pl = d.plane(s); return pl ? touchOn(lens, aspect, p.x, p.y, pl) : null }
   const touch = (k: 'down' | 'move' | 'up', e: React.PointerEvent) => {
-    if (!playing || !e.isPrimary) return
+    // two thumbs only where the game has two things to hit (the drum and the horn)
+    if (!playing || (!e.isPrimary && s.kind !== 'wake')) return
     const p = pt(e)
     if (k === 'down') { e.currentTarget.setPointerCapture(e.pointerId); juiceTouch(juice.current, p) }
     if (k === 'move' && !e.buttons && e.pointerType !== 'touch') return
@@ -165,7 +173,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
       }
     }
     setFinger(k === 'up' ? null : p)
-    feel(d.input(s, {k, p, t: e.timeStamp, aim: aimOf(p), aspect}), 'touch', p)
+    feel(d.input(s, {k, p, t: e.timeStamp, aim: aimOf(p), aspect, id: e.pointerId}), 'touch', p)
   }
   const thumb=(i:number)=>{
     if(!playing)return
@@ -177,12 +185,12 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   const retry = () => { st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
   const result = s.done ? d.result(s) : null
   const kind0 = s.kind
-  const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: kind0 === 'frisk' && (s as FriskS).found} : null
+  const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: (kind0 === 'frisk' && (s as FriskS).found) || (kind0 === 'wake' && (s as WakeS).phase === 'caught') || (kind0 === 'sneak' && (s as SneakS).lost)} : null
   // the shell's words, with the street's own intro (its kicker, and the act's goal as it is played here)
-  const how = s.kind === 'kick' ? 'kick.' + (s as KickS).variant : s.kind
+  const how = s.kind === 'kick' ? 'kick.' + (s as KickS).variant : s.kind === 'sneak' ? 'sneak.' + (s as SneakS).job : s.kind === 'convoy' ? 'convoy.' + ((s as ConvoyS).market ? 'market' : 'parade') : s.kind === 'march' ? 'march.' + (s as MarchS).way : s.kind
   // the one the end asked leads it; everybody else starts it from his row, under its own name (story/call.ts)
   const leads = s.kind === 'chant' && (s as ChantS).lead
-  const sw: W = (key, extra) => leads && key === `story.act.${act}.title` ? w(`story.act.${act}.lead.title`) : leads && key === introGoalKey(act) ? w(`story.act.${act}.lead.do`) : key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : s.kind === 'run' && key === 'story.act.' + act + '.title' ? w('story.act3d.title.run') : key === introGoalKey(act) ? w(`story.act3d.do.${act}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : w(key, extra)
+  const sw: W = (key, extra) => leads && key === `story.act.${act}.title` ? w(`story.act.${act}.lead.title`) : leads && key === introGoalKey(act) ? w(`story.act.${act}.lead.do`) : key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : s.kind === 'run' && key === 'story.act.' + act + '.title' ? w('story.act3d.title.run') : key === introGoalKey(act) ? w(`story.act3d.do.${act}${VARIANT[how] ? '.' + VARIANT[how] : ''}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : (key === `story.act.${act}.title` || key === `story.act.${act}.cut.2`) && VARIANT[how] ? w(`${key}.${VARIANT[how]}`) : w(key, extra)
 
   // the pins over the street: the swipe's power against the band; the bus's clock; the stack's lean
   const kind = s.kind, power = kind === 'kick' ? (s as KickS).power : null
@@ -208,11 +216,11 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   return (
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
       <GlassShell w={sw} act={act} stage={stage} flow={flow} cue={cue} teach={teach} onCommand={thumb} band={shot?.variant === 'kerb' ? powerBand(shot) : undefined} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced}
-        playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={()=>{setFinger(null);if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}}} />}
-        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (c.id === 'power' && shot?.variant === 'kerb')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
+        playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={()=>{setFinger(null);if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}else if(s.kind==='sneak'){const q=s as SneakS;q.press=null;q.pull=null}else if(s.kind==='convoy')(s as ConvoyS).hand=null;else if(s.kind==='march')(s as MarchS).press=null;else if(s.kind==='wake')(s as WakeS).press={}}} />}
+        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (c.id === 'power' && shot?.variant === 'kerb')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
         onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
-        hint={playing ? w(d.words(s).goal) : null} line={flow.phase === 'intro' && shotOn.current >= 0 ? w(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />
+        hint={playing ? w(d.words(s).goal) : null} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />
       {/* the road rushing past: only as fast as he is */}
       {rush > 0.02 && <div className={css.rush} aria-hidden="true" style={{'--k': String(rush), '--a': `${Math.floor(life.current * 24) * 47 % 360}deg`} as CSSProperties} />}
       {called && <p className={css.splash} data-life="act-call" data-good={called.good} key={called.key + called.at} role="status"><span style={{'--n': w(called.key).length} as CSSProperties}>{w(called.key)}</span></p>}
@@ -223,6 +231,8 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
         {hand && <span className={css.fingertip} style={{left: hand.x * 100 + '%', top: hand.y * 100 + '%'}} />}
         {reticle?.front&&shot?.pickedAim&&<span className={css.reticle} data-set={!!shot?.pickedAim} style={{left:reticle.x*100+'%',top:reticle.y*100+'%'}}/>}
         {kind === 'frisk' && friskDots(s as FriskS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.spot} data-on={d.on} style={{left: g.x * 100 + '%', top: g.y * 100 + '%'}} /> })}
+        {kind === 'sneak' && sneakPins(s as SneakS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.hear} data-what={d.what} style={{left: `${Math.min(0.94, Math.max(0.06, g.x)) * 100}%`, top: `${Math.min(0.86, Math.max(0.1, g.y)) * 100}%`}}>{d.what === 'come' ? '' : d.what === 'hey' ? '!' : '?'}</span> })}
+        {kind === 'wake' && (s as WakeS).phase === 'count' && <span className={css.count} data-dark={clockOf(s as WakeS) === null}>{clockOf(s as WakeS) ?? '·'}</span>}
         {finger && power !== null && shot?.variant === 'kerb' && <span className={css.power} style={{insetInlineStart: `${finger.x * 100}%`, insetBlockStart: `${finger.y * 100}%`, '--p': String(power), '--lo': String(shot?powerBand(shot)[0]:KICK3.sweet[0]), '--hi': String(shot?powerBand(shot)[1]:KICK3.sweet[1])} as CSSProperties} data-good={shot && power >= powerBand(shot)[0] && power <= powerBand(shot)[1]}><i /></span>}
         {bark && <p className={css.say} key={bark.key} data-life="act-say" data-behind={!heard} data-feet={feet || undefined} style={heard ? {left: `${Math.min(0.67, Math.max(0.33, mouth!.x)) * 100}%`, top: `${mouth!.y * 100}%`} : undefined}>{w(bark.key)}</p>}
         {busPin?.front && <span className={css.bus} style={{insetInlineStart: `${Math.min(0.9, Math.max(0.1, busPin.x)) * 100}%`, insetBlockStart: `${Math.min(0.7, Math.max(0.14, busPin.y)) * 100}%`}} data-late={busLeft <= 5}>{`0:${String(Math.ceil(busLeft)).padStart(2, '0')}`}</span>}

@@ -327,6 +327,9 @@ export class LifeSound implements VoiceOut {
       }
       case 'crew-drum': this.tone(138, .22, .16, 'sine', -76); this.hiss(.045,.065,220,820,.65); break
       case 'crew-horn': this.tone(392,.18,.04,'sawtooth'); this.tone(493,.21,.03,'triangle'); break
+      // a moped's own horn: two short ones; a rocket: up, then the crack over the roofs (acts3d: the convoy, three in the morning)
+      case 'moto-horn': for (const d of [0, 0.15]) { this.tone(466, 0.1, 0.05, 'square', 0, d); this.tone(587, 0.1, 0.03, 'square', 0, d) } break
+      case 'rocket': this.hiss(0.9, 0.06, 900, 4200, 1.6); this.tone(92, 0.5, 0.2, 'sine', -50, 0.98); this.hiss(0.7, 0.14, 1800, 300, 0.6, 0.98); break
       case 'page': this.hiss(0.12, 0.05, 2600, 1400, 0.9); break
       case 'tick': this.tone(660, 0.06, 0.04, 'triangle'); break
       case 'door': this.tone(140, 0.16, 0.12, 'triangle', -50); this.hiss(0.14, 0.04, 500, 300, 1); break

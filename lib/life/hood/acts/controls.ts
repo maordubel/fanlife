@@ -10,6 +10,10 @@ import {kickAim, kickCharge, kickHold, type KickS} from '../acts3d/kick'
 import {pull, type RopeS} from '../acts3d/rope'
 import {lead, type ChantS, type Part} from '../acts3d/chant'
 import {friskHide, friskHold, friskNext, friskTurn, type FriskS} from '../acts3d/frisk'
+import {canCall, sneakKey, type SneakS} from '../acts3d/sneak'
+import {convoyKey, type ConvoyS} from '../acts3d/convoy'
+import {marchKey, type MarchS} from '../acts3d/march'
+import {wakeKey, type WakeS} from '../acts3d/wake'
 import {canFetch, fetchPal, runHold, runInput, type RunS} from '../acts3d/run'
 
 export type Control = {id: string; label: string; hold?: boolean; keys: readonly string[]}
@@ -22,6 +26,11 @@ const PARTS = ['left', 'mid', 'right'] as const
 const CHANT_CTL: readonly Control[] = [{id: 'left', label: 'story.act3d.chant.ctl.left', keys: ['ArrowLeft', 'a']}, {id: 'mid', label: 'story.act3d.chant.ctl.mid', keys: ['ArrowUp', ' ', 'w']}, {id: 'right', label: 'story.act3d.chant.ctl.right', keys: ['ArrowRight', 'd']}]
 const ROPE_CTL: readonly Control[] = [{id: 'pull', label: 'story.act3d.rope.ctl.pull', keys: [' ', 'ArrowDown', 's']}]
 const FRISK_CTL: readonly Control[] = [{id: 'turn', label: 'story.act3d.frisk.ctl.turn', keys: ['ArrowUp', 'ArrowDown', 't']}, {id: 'next', label: 'story.act3d.frisk.ctl.next', keys: ['ArrowRight', 'd']}, {id: 'prev', label: '', keys: ['ArrowLeft', 'a']}, {id: 'hide', label: 'story.act3d.frisk.ctl.hide', keys: ['Enter']}, {id: 'breath', label: 'story.act3d.frisk.ctl.breath', hold: true, keys: [' ']}]
+const ways = (hold: boolean): Control[] => ([['left', 'ArrowLeft', 'a'], ['right', 'ArrowRight', 'd'], ['up', 'ArrowUp', 'w'], ['down', 'ArrowDown', 's']] as const).map(([id, k, l]) => ({id, label: '', hold, keys: [k, l]}))
+const SNEAK_CTL: readonly Control[] = [{id: 'walk', label: 'story.act3d.sneak.ctl.walk', hold: true, keys: ['e']}, {id: 'throw', label: 'story.act3d.sneak.ctl.throw', keys: ['t']}, {id: 'go', label: 'story.act3d.sneak.ctl.go', keys: ['Enter', ' ']}, ...ways(true)]
+const CONVOY_CTL: readonly Control[] = [{id: 'gas', label: 'story.act3d.convoy.ctl.gas', hold: true, keys: ['ArrowUp', 'w']}, {id: 'brake', label: 'story.act3d.convoy.ctl.brake', hold: true, keys: ['ArrowDown', 's']}, {id: 'horn', label: 'story.act3d.convoy.ctl.horn', keys: [' ']}, {id: 'left', label: '←', hold: true, keys: ['ArrowLeft', 'a']}, {id: 'right', label: '→', hold: true, keys: ['ArrowRight', 'd']}]
+const MARCH_CTL: readonly Control[] = [{id: 'beat', label: 'story.act3d.march.ctl.beat', keys: [' ']}, {id: 'hush', label: 'story.act3d.march.ctl.hush', hold: true, keys: ['h', 'ArrowDown']}, {id: 'light', label: 'story.act3d.march.ctl.light', keys: ['ArrowUp', 'l']}]
+const WAKE_CTL: readonly Control[] = [{id: 'start', label: 'story.act3d.wake.ctl.start', keys: ['Enter']}, {id: 'drum', label: 'story.act3d.wake.ctl.drum', keys: ['ArrowLeft', 'a']}, {id: 'horn', label: 'story.act3d.wake.ctl.horn', keys: ['ArrowRight', 'd']}, {id: 'rocket', label: 'story.act3d.wake.ctl.rocket', keys: ['ArrowUp', 'w']}, {id: 'leave', label: 'story.act3d.wake.ctl.leave', keys: ['ArrowDown', 's']}]
 export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   'radio-dial': [
     {id: 'down', label: 'story.act.radio-dial.ctl.down', keys: ['ArrowLeft', 'ArrowDown']},
@@ -30,6 +39,7 @@ export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   ],
   'tile-flick': KICK_CTL, 'penalty-wall': KICK_CTL, 'first-touch': KICK_CTL, 'street-football': KICK_CTL,
   'last-bus': RUN_CTL, 'four-journeys': RUN_CTL, 'terrace-echo': CHANT_CTL, 'banner-crew': ROPE_CTL, 'gate-flare': FRISK_CTL,
+  'alley-run': SNEAK_CTL, 'raid-slip': SNEAK_CTL, 'storeroom-raid': SNEAK_CTL, 'convoy-ride': CONVOY_CTL, 'march-walk': MARCH_CTL, 'derby-eve': WAKE_CTL,
 }
 export const controlsOf = (act: string): readonly Control[] => CONTROLS[act] ?? []
 
@@ -40,6 +50,10 @@ export function actControl(s: ActState | {act: string; kind?: string}, id: strin
   if ((s as {kind?: string}).kind === 'chant') return on ? lead(s as unknown as ChantS, PARTS.indexOf(id as 'left') as Part) : []
   if ((s as {kind?: string}).kind === 'rope') return on ? pull(s as unknown as RopeS) : []
   if ((s as {kind?: string}).kind === 'frisk') { const r = s as unknown as FriskS; return id === 'breath' ? friskHold(r, on) : !on ? [] : id === 'turn' ? friskTurn(r) : id === 'hide' ? friskHide(r) : friskNext(r, id === 'prev' ? -1 : 1) }
+  if ((s as {kind?: string}).kind === 'sneak') return sneakKey(s as unknown as SneakS, id, on)
+  if ((s as {kind?: string}).kind === 'convoy') return convoyKey(s as unknown as ConvoyS, id, on)
+  if ((s as {kind?: string}).kind === 'march') return marchKey(s as unknown as MarchS, id, on)
+  if ((s as {kind?: string}).kind === 'wake') return on ? wakeKey(s as unknown as WakeS, id) : []
   if ((s as {kind?: string}).kind === 'run') {
     const r = s as unknown as RunS
     if (id === 'sprint') return runHold(r, on)
@@ -68,9 +82,18 @@ export function controlValue(s: ActState | {act: string; kind?: string}, id: str
   if ((s as {kind?: string}).kind === 'kick') { const k = s as unknown as KickS; return id === 'power' ? kickCharge(k) : id === 'aim' ? (k.uAim ?? 0) / 1.2 : null }
   if ((s as {kind?: string}).kind === 'run') return id === 'sprint' ? (s as unknown as RunS).breath : null
   if ((s as {kind?: string}).kind === 'frisk') return id === 'breath' ? (s as unknown as FriskS).breath : null
+  if ((s as {kind?: string}).kind === 'convoy') return id === 'gas' ? (s as unknown as ConvoyS).want / 13 : null
+  if ((s as {kind?: string}).kind === 'wake') { const x = s as unknown as WakeS; return id === 'drum' ? x.drum.heat : id === 'horn' ? x.horn.heat : null }
   if (s.act === 'tile-flick') { const t = s as unknown as Tile; return id === 'power' ? tilePower(t) : id === 'aim' ? (t.aim ?? 0) : null }
   return null
 }
 const friskShows = (s: FriskS, id: string): boolean => (id === 'breath' ? s.phase === 'search' : s.phase === 'pick' && (id !== 'hide' || !!s.pick))
+/** the ultras' games show only what can be done now: the call when somebody waits, the light when it is his to choose */
+const ultrasShow = (s: {kind?: string}, id: string): boolean => {
+  if (s.kind === 'sneak') { const x = s as unknown as SneakS; return id === 'go' ? canCall(x) || (x.phase === 'doors' && x.look !== null) : id === 'throw' ? x.phase === 'sneak' && x.stones > 0 : x.phase === 'sneak' }
+  if (s.kind === 'march') { const x = s as unknown as MarchS; return id === 'light' ? x.way === 'fire' && x.lit === null && !x.over : id !== 'hush' || x.way !== 'dad' }
+  if (s.kind === 'wake') { const x = s as unknown as WakeS; return (id === 'start') === (x.phase === 'count') && (id !== 'rocket' || x.rockets.length < 5) }
+  return true
+}
 /** the controls shown right now: going back for him is on the table only while he can still be reached */
-export const controlsNow = (s: {act: string; kind?: string}): readonly Control[] => controlsOf(s.act).filter(c => c.label && (c.id !== 'back' || canFetch(s as unknown as RunS)) && (s.kind !== 'frisk' || friskShows(s as unknown as FriskS, c.id)) && !(s.kind === 'kick' && (s as unknown as KickS).his))
+export const controlsNow = (s: {act: string; kind?: string}): readonly Control[] => controlsOf(s.act).filter(c => c.label && (c.id !== 'back' || canFetch(s as unknown as RunS)) && (s.kind !== 'frisk' || friskShows(s as unknown as FriskS, c.id)) && ultrasShow(s, c.id) && !(s.kind === 'kick' && (s as unknown as KickS).his))

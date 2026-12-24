@@ -100,6 +100,8 @@ export function terraceSeason(c: StandCtx) {
     }
     from.clear()
   }
+  let his=0
+  const HIS=[[1.9,4,2.1,3.6,1],[-1.9,4,2.1,3.7,-1],[7.4,5,2.3,3.9,1],[-7.2,5,2.3,3.8,-1],[.4,9,2.9,4.8,1]] as const
   const flags:T.Mesh<T.PlaneGeometry,T.MeshStandardMaterial>[]=[]
   const texture=document.createElement('canvas');texture.width=512;texture.height=320
   const fg=texture.getContext('2d')!
@@ -645,6 +647,8 @@ export function terraceSeason(c: StandCtx) {
     if(!endView && real){flag(-8.6,7,1.5,3.0,-1);flag(9.4,9,1.6,3.2,1)}
     if(endView && mode===1){flag(-3.9,7,2.46,3.95,1);flag(5.2,8,2.25,4.35,1);flag(-10,10,2.6,3.95,1)}
     if(endView && mode>=2){flag(-4.75,6,2.65,4.45,1);flag(4.7,8,2.95,4.6,1);flag(12.9,12,3.3,5,-1);flag(-12,10,3.1,4,1)}
+    // what he got through the alleys and led up the road himself stands among them, at the front where he can see it
+    if(endView)for(const [x,row,w,h,dir] of HIS.slice(0,his))flag(x,row,w,h,dir)
     edges(mode)
     warmUp()
     turfSheet.rotation.set(-pi/2,endView?pi/2:0,0,'YXZ')
@@ -664,8 +668,9 @@ export function terraceSeason(c: StandCtx) {
       const era=athens?Math.min(3,groundEra(year)):groundEra(year)
       const end=c.standView?.()==='ultras'
       const bowl=!!old?.show(year,end?'ultras':'family')
-      const rebuild=era!==epoch || end!==endView || bowl!==real
-      endView=end;real=bowl;yearNow=year
+      const mine=c.brought?.()??0
+      const rebuild=(end&&mine!==his) || era!==epoch || end!==endView || bowl!==real
+      endView=end;real=bowl;yearNow=year;his=mine
       if(rebuild)dress(era)
       // the measured ground is open to the real sky, and its fill is the masts' light: only while they are lit
       sky.visible=inside&&!real;fill.visible=inside&&(!real||!!old?.lit())
