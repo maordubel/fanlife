@@ -10,11 +10,16 @@ import { pathToFileURL } from 'node:url'
 
 /** One day longer than the edge keeps a page. Counted from the last moment a build was live, not from when it was built. */
 export const KEEP_MS = 8 * 86400_000
+/** The older files stay a small part of the image (free tier): about 11 MB a deploy, 3 MB compressed (measured 24.12.2026),
+ * so this holds a week at four deploys a day. When there are more, stylesheets go first and then the newest builds. */
+export const KEEP_BYTES = 300 * 1048576
+/** The desk is never kept at the edge (NEVER in worker.js), so its own page files are not carried. */
+const DESK = /^chunks\/app\/(master|qa|api)\//
 
 const list = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(dir, join(e.parentPath ?? e.path, e.name)).split(sep).join('/')) : [])
 const copy = (from, to) => { mkdirSync(dirname(to), { recursive: true }); copyFileSync(from, to) }
 
-export function keepStatic(staticDir, keptDir, now = Date.now()) {
+export function keepStatic(staticDir, keptDir, now = Date.now(), keepBytes = KEEP_BYTES) {
   const files = join(keptDir, 'files'), indexFile = join(keptDir, 'index.json')
   const { live = [], seen = {} } = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) : {}
   // the build this deploy replaces was live until now, however long ago it was built
@@ -23,17 +28,18 @@ export function keepStatic(staticDir, keptDir, now = Date.now()) {
   if (!fresh.length) throw new Error(`no build files in ${staticDir}`)
   const added = []
   let bytes = 0
-  for (const f of Object.keys(seen)) {
-    if (mine.has(f)) continue
-    if (now - seen[f] > KEEP_MS || !existsSync(join(files, f))) { rmSync(join(files, f), { force: true }); delete seen[f]; continue }
+  const css = (f) => (f.endsWith('.css') ? 1 : 0)
+  for (const f of Object.keys(seen).filter((k) => !mine.has(k)).sort((a, b) => css(b) - css(a) || seen[b] - seen[a])) {
+    const size = existsSync(join(files, f)) ? statSync(join(files, f)).size : Infinity
+    if (DESK.test(f) || now - seen[f] > KEEP_MS || bytes + size > keepBytes) { rmSync(join(files, f), { force: true }); delete seen[f]; continue }
     copy(join(files, f), join(staticDir, f))
-    bytes += statSync(join(files, f)).size
+    bytes += size
     added.push(f)
   }
   for (const f of fresh) { copy(join(staticDir, f), join(files, f)); seen[f] = now }
   writeFileSync(indexFile, JSON.stringify({ live: fresh, seen }))
   // a file only the replaced build had: production must still answer it after this deploy
-  const gone = live.filter((f) => !mine.has(f))
+  const gone = added.filter((f) => live.includes(f))
   return { build: fresh.length, added: added.length, bytes, probe: gone.find((f) => f.endsWith('.css')) ?? gone[0] ?? added[0] ?? '' }
 }
 

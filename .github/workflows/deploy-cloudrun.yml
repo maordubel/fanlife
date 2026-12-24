@@ -161,7 +161,7 @@ jobs:
           # a page the edge kept from the build before this one asks for that build's files: they must still answer
           F="${{ steps.bundle.outputs.probe }}"
           if [ -z "$F" ]; then echo "::warning title=Older builds' files::none kept yet, so a page of the build before this one has no files"; else
-            K=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/_next/static/$F?older=$WANT")
+            K=$(curl -g -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/_next/static/$F?older=$WANT")
             if [ "$K" = "200" ]; then echo "::notice title=Older builds' files::$F still answers 200"; else echo "::error title=Older builds' files::$F answers $K, so a page kept at the edge loses its styles"; bad=1; fi
           fi
           exit $bad

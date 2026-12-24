@@ -22,10 +22,10 @@ describe('a page of an older build keeps its files (scripts/cloudrun/keep-static
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'kept-')),kept=path.join(root,'kept')
   let n=0
   // one deploy: a new container with its own files, then the older ones laid beside them
-  const deploy=(files:Record<string,string>,now:number)=>{
+  const deploy=(files:Record<string,string>,now:number,cap?:number)=>{
    const dir=path.join(root,`build-${n++}`)
    for(const [f,b] of Object.entries(files)){fs.mkdirSync(path.dirname(path.join(dir,f)),{recursive:true});fs.writeFileSync(path.join(dir,f),b)}
-   const report=keepStatic(dir,kept,now)
+   const report=keepStatic(dir,kept,now,cap)
    return {report,read:(f:string)=>{try{return fs.readFileSync(path.join(dir,f),'utf8')}catch{return null}}}
   }
   return {deploy,KEEP_MS}
@@ -52,6 +52,15 @@ describe('a page of an older build keeps its files (scripts/cloudrun/keep-static
   const {deploy}=await setup()
   deploy({'chunks/x.js':'1'},0)
   expect(deploy({'chunks/x.js':'2'},DAY).read('chunks/x.js')).toBe('2')
+ })
+ it('past the size limit the stylesheets stay first, then the newest build; the desk\'s own files are not carried',async()=>{
+  const {deploy}=await setup()
+  deploy({'css/a.css':'AAAA','chunks/a.js':'aaaa','chunks/app/master/admin/page-1.js':'M'},0)
+  deploy({'css/b.css':'BBBB','chunks/b.js':'bbbb'},DAY)
+  const c=deploy({'css/c.css':'C'},2*DAY,12)
+  expect(['css/a.css','css/b.css','chunks/b.js'].map(c.read)).toEqual(['AAAA','BBBB','bbbb'])
+  expect(c.read('chunks/a.js')).toBeNull();expect(c.read('chunks/app/master/admin/page-1.js')).toBeNull()
+  expect(c.report).toMatchObject({added:3,bytes:12,probe:'css/b.css'})
  })
  it('the deploy lays them in the bundle, keeps them once live and checks one on production',()=>{
   const wf=readFileSync('.github/workflows/deploy-cloudrun.yml','utf8')
