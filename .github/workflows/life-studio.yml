@@ -77,5 +77,6 @@ jobs:
           find . -type f -size +95M -print -delete
           git init -q && git checkout -q -b "$B"
           git config user.name "life-studio" && git config user.email "actions@github.com"
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json # pictures, not a site: Vercel builds nothing from this branch
           git add -A && git commit -qm "studio ${GITHUB_SHA}" || exit 0
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$B"
