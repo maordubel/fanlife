@@ -25,6 +25,7 @@
    "skinned": true,
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/look/kioskDog.ts"
    ]
   },
@@ -247,10 +248,44 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/rush-render/look/venue.ts"
+   ]
+  },
+  {
+   "id": "games/bucket",
+   "kind": "game",
+   "tags": [
+    "bucket",
+    "paint",
+    "pot",
+    "banner"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/bucket.glb",
+   "phone": null,
+   "far": null,
+   "kb": 13,
+   "phoneKb": null,
+   "tris": 220,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.54,
+    0.36,
+    0.53
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/school.ts"
    ]
   },
   {
@@ -284,6 +319,38 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/crank",
+   "kind": "game",
+   "tags": [
+    "wheel",
+    "crank",
+    "printing press",
+    "hand"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/crank.glb",
+   "phone": null,
+   "far": null,
+   "kb": 25,
+   "phoneKb": null,
+   "tris": 532,
+   "farTris": null,
+   "draws": 4,
+   "size": [
+    0.22,
+    0.66,
+    0.66
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/acts/set.ts"
    ]
   },
@@ -456,6 +523,76 @@
    ]
   },
   {
+   "id": "games/guillotine",
+   "kind": "game",
+   "tags": [
+    "guillotine",
+    "paper cutter",
+    "printing",
+    "workshop"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/guillotine.glb",
+   "phone": null,
+   "far": null,
+   "kb": 8,
+   "phoneKb": null,
+   "tris": 62,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    1.63,
+    0.2,
+    0.06
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/hall",
+   "kind": "game",
+   "tags": [
+    "hall",
+    "workshop",
+    "gym",
+    "inside",
+    "painting",
+    "banner",
+    "night"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/hall.glb",
+   "phone": null,
+   "far": null,
+   "kb": 181,
+   "phoneKb": null,
+   "tris": 7214,
+   "farTris": null,
+   "draws": 10,
+   "size": [
+    13.2,
+    5.71,
+    17.2
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/flat.ts",
+    "lib/life/rush-render/look/home.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
    "id": "games/hotel",
    "kind": "game",
    "tags": [
@@ -486,6 +623,39 @@
    "usedIn": [
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/megaphone",
+   "kind": "game",
+   "tags": [
+    "megaphone",
+    "capo",
+    "leading",
+    "hand",
+    "chants"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/megaphone.glb",
+   "phone": null,
+   "far": null,
+   "kb": 21,
+   "phoneKb": null,
+   "tris": 428,
+   "farTris": null,
+   "draws": 4,
+   "size": [
+    0.42,
+    0.46,
+    0.5
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/set.ts"
    ]
   },
   {
@@ -522,6 +692,40 @@
    ]
   },
   {
+   "id": "games/press",
+   "kind": "game",
+   "tags": [
+    "printing press",
+    "printing",
+    "leaflets",
+    "workshop",
+    "night"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/press.glb",
+   "phone": null,
+   "far": null,
+   "kb": 36,
+   "phoneKb": null,
+   "tris": 932,
+   "farTris": null,
+   "draws": 7,
+   "size": [
+    3.4,
+    1.73,
+    2.27
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/school.ts"
+   ]
+  },
+  {
    "id": "games/roll",
    "kind": "game",
    "tags": [
@@ -554,6 +758,39 @@
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/figure.ts",
     "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/roller",
+   "kind": "game",
+   "tags": [
+    "roller",
+    "paint",
+    "tool",
+    "hand",
+    "banner"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/roller.glb",
+   "phone": null,
+   "far": null,
+   "kb": 10,
+   "phoneKb": null,
+   "tris": 124,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    1.07,
+    1.13,
+    1.38
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/set.ts"
    ]
   },
   {
@@ -1474,6 +1711,7 @@
     "lib/life/content/chapter1986.ts",
     "lib/life/flowArtSpec.ts",
     "lib/life/hood/strut.ts",
+    "lib/life/hood/studio.ts",
     "lib/life/hood/voice.ts",
     "lib/life/rush-render/human/age.ts",
     "lib/life/rush-render/human/human.ts",
@@ -2858,6 +3096,7 @@
     "lib/life/flowArtSpec.ts",
     "lib/life/hood/ambient.ts",
     "lib/life/hood/looks.ts",
+    "lib/life/hood/studio.ts",
     "lib/life/rush-render/cine/crowd.ts",
     "lib/life/rush-render/human/castWear.ts",
     "lib/life/rush-render/human/human.ts",
@@ -4066,6 +4305,7 @@
     "lib/life/hood/story/crew-offers.ts",
     "lib/life/hood/story/drama/players.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/hood/studio.ts",
     "lib/life/rush-render/cine/players.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/human/human.ts",
@@ -4503,6 +4743,7 @@
     "lib/life/hood/story/script/chapters.ts",
     "lib/life/hood/story/script/paths-routes.ts",
     "lib/life/hood/story/script/paths-young.ts",
+    "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/hallBowl.ts",
@@ -8347,6 +8588,7 @@
     "components/clubs/life/hood/HoodHost.tsx",
     "components/clubs/life/hood/MapScreen.tsx",
     "components/clubs/life/hood/MapWorld.tsx",
+    "components/clubs/life/hood/Studio.tsx",
     "components/fanlife/ShirtShelf.tsx",
     "components/fanlife/closet/ClosetBoard.tsx",
     "components/fanlife/market/ListingForm.tsx",
@@ -8588,6 +8830,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "components/clubs/life/hood/Studio.tsx",
     "lib/life/hood/acts3d/run.ts",
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
@@ -9843,6 +10086,7 @@
    "usedIn": [
     "components/clubs/life/hood/acts/theatre.ts",
     "lib/life/hood/journey.ts",
+    "lib/life/hood/studio.ts",
     "lib/life/rush-render/city.ts",
     "lib/life/rush-render/look/things.ts",
     "lib/life/rush-render/stage.ts",

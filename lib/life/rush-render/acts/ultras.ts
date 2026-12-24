@@ -18,8 +18,22 @@ import {crowdMaterial, crowdOf, loadSet, painted, peopleOf, type SetId} from './
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type UltraKind = 'sneak' | 'convoy' | 'march' | 'wake'
 export const isUltra = (k: string): k is UltraKind => k === 'sneak' || k === 'convoy' || k === 'march' || k === 'wake'
-type Grip = (who: string, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3) => boolean
+export type Grip = (who: string, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3) => boolean
+/** the bench these sets are built on: the matchday's four (matchday.ts) are built on the same one */
+export type Bench = {
+  group(name: string): THREE.Group
+  mk(g: THREE.BufferGeometry, m: THREE.Material, name: string, parent: THREE.Object3D): THREE.Mesh
+  inst(g: THREE.BufferGeometry, m: THREE.Material, n: number, name: string, parent: THREE.Object3D, tint?: boolean): THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>
+  more(im: THREE.InstancedMesh, p: L3, size?: number | readonly [number, number, number], yaw?: number, roll?: number, tint?: THREE.ColorRepresentation, k?: number, pitch?: number): number
+  clear(...all: THREE.InstancedMesh[]): void; sent(...all: THREE.InstancedMesh[]): void
+  piece(id: SetId, into: THREE.Mesh, paint?: Readonly<Record<string, string>>, gain?: Readonly<Record<string, number>>): Promise<void>
+  part(g: THREE.BufferGeometry, c: string): THREE.BufferGeometry; built(...parts: THREE.BufferGeometry[]): THREE.BufferGeometry
+  glows(n: number, parent: THREE.Object3D, name: string, map?: THREE.Texture): THREE.InstancedMesh; pools(n: number, parent: THREE.Object3D, name: string, map?: THREE.Texture, add?: boolean): THREE.InstancedMesh
+  drumOf(parent: THREE.Object3D): {skin: THREE.Mesh; stick: THREE.Mesh}; beat(g: THREE.Object3D, d: {skin: THREE.Mesh; stick: THREE.Mesh}, who: string, side: 'l' | 'r', grip: Grip): void
+  gBox: THREE.BufferGeometry; gPlane: THREE.BufferGeometry; gFlat: THREE.BufferGeometry; TOWN: Readonly<Record<string, string>>
+}
 export type Ultras = {
+  bench: Bench
   groups: Record<UltraKind, THREE.Group>
   need(k: UltraKind): void
   /** its place and its people are in (or could not be had) */
@@ -252,6 +266,7 @@ export function createUltras(o: {
     axisB.copy(d.skin.position).setY(d.skin.position.y + 0.02).sub(palmA).normalize(); d.stick.quaternion.setFromUnitVectors(UP, axisB); d.stick.position.copy(palmA).addScaledVector(axisB, 0.1)
   }
   return {
+    bench: {group, mk, inst, more, clear, sent, piece, part, built, glows, pools, drumOf, beat, gBox, gPlane, gFlat, TOWN},
     groups, need, come: k => { need(k); return asked.get(k) ?? Promise.resolve() },
     draw(f) { const s = f.scene; if (s.k === 'sneak') sneak(s, f); else if (s.k === 'convoy') convoy(s, f); else if (s.k === 'march') march(s, f); else if (s.k === 'wake') wake(s, f) },
     hold(f, grip) {

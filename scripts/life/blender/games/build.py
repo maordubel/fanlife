@@ -11,6 +11,8 @@ the models' index (docs/life/models.md) does not hold; everything else a game sh
             dark one (his); doors: the three doors of the raid; store: the storeroom, open on top; shelf, shutter
   street    eight metres of the road to the ground, with its fronts; stall: a market stall; hotel: the front, no glass (the
             windows are lit one by one); tabor: a drum on a strap; roll, bag, box: what is carried; signal: a traffic light
+  hall      the workshop under the stand: the floor a banner is painted on, the pots, the rolls, the lamps; roller, bucket
+  press     the hand press on its table, its crank and the knife that comes down on a pile; megaphone: the leader's
   walk-*    the people on their way: a step (its other three moments are shapes of the same mesh) and one on a saddle, a
             file a period
   crowd-*   the end's people, one file a period: four of the game's own bodies (the cast's far copies), each standing and
@@ -29,7 +31,7 @@ import bpy, bmesh
 from mathutils import Matrix, Vector
 
 OUT, CAST = sys.argv[1], sys.argv[2]
-ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else ['terrace', 'court', 'drum', 'flag', 'gate', 'flare', 'alley', 'washing', 'doorway', 'nook', 'doors', 'store', 'shelf', 'shutter', 'street', 'stall', 'hotel', 'tabor', 'roll', 'bag', 'box', 'signal', 'crowd', 'walk']
+ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else ['terrace', 'court', 'drum', 'flag', 'gate', 'flare', 'alley', 'washing', 'doorway', 'nook', 'doors', 'store', 'shelf', 'shutter', 'street', 'stall', 'hotel', 'tabor', 'roll', 'bag', 'box', 'signal', 'hall', 'roller', 'bucket', 'press', 'crank', 'guillotine', 'megaphone', 'crowd', 'walk']
 os.makedirs(OUT, exist_ok=True)
 rnd = random.Random(1923)
 TONE = {'concrete': .74, 'club': .9, 'steel': .8, 'grass': .8, 'track': .78, 'lamp': 1, 'line': .95, 'skin': .92, 'wood': .85, 'cloth': .95, 'dark': .6, 'glow': 1, 'label': .95, 'plaster': .86, 'brick': .8, 'door': .75, 'pane': .5, 'awning': .9, 'paper': .92, 'red': .9, 'pave': .84}
@@ -535,6 +537,102 @@ def signal():
 PERIODS = {'80s': ['look-fan-man-80s', 'look-fan-teen-80s', 'look-fan-older-80s', 'look-mother'], '00s': ['look-fan-man-00s', 'look-fan-teen-00s', 'look-fan-older-00s', 'look-mother'], '20s': ['look-fan-man-20s', 'look-fan-teen-20s', 'look-fan-older-20s', 'look-mother']}
 POSES = ('stand', 'up')
 FACES = 640
+
+
+# ── the workshop under the stand ── (acts3d/cloth.ts: HALL)
+def pot(b, x, y, z, m, r=.14, h=.3):
+    b.tube((x, y, z), (x, y, z + h), r, 'steel', 12); b.tube((x, y, z + h - .03), (x, y, z + h - .02), r * .93, m, 12, caps=True)
+    P = [Vector((x + math.cos(math.pi * k / 6) * r, y, z + h - .02 - math.sin(math.pi * k / 6) * r * .7)) for k in range(7)]
+    for p, q in zip(P, P[1:]): b.tube(p + Vector((0, -r - .01, 0)), q + Vector((0, -r - .01, 0)), .006, 'dark', 4)
+
+
+def hall():
+    fresh(); b = Build('hall'); X, Y0, Y1, H = 6.6, -3.2, 13.6, 3.2; r = random.Random(12)
+    for i in range(44):                                                 # the planks of an old gym
+        x0 = -X + i * .3; b.grid((x0, Y0, 0), (x0 + .292, Y0, 0), (x0 + .292, Y1, 0), (x0, Y1, 0), 1, 9, 'wood' if (i * 7) % 5 else 'door', 2)
+    b.grid((-X, Y0, -.01), (X, Y0, -.01), (X, Y1, -.01), (-X, Y1, -.01), 1, 1, 'dark')
+    for x in (-5.35, 5.35): b.box((x - .04, Y0, .002), (x + .04, Y1, .006), 'line', 8)
+    for s in (-1, 1):
+        x = s * X; pts = ((x, Y1, 0), (x, Y0, 0), (x, Y0, H), (x, Y1, H)) if s > 0 else ((x, Y0, 0), (x, Y1, 0), (x, Y1, H), (x, Y0, H)); b.grid(*pts, 34, 7, 'plaster')
+        b.box((min(x, x - s * .03), Y0, 0), (max(x, x - s * .03), Y1, 1.05), 'club', 30)
+        for y in (0, 4.6, 9.2, 13.2): b.box((min(x, x - s * .3), y, 0), (max(x, x - s * .3), y + .36, H + .3), 'concrete', 2)
+        for z in (.55, 1.0, 1.45, 1.9, 2.35): b.tube((x - s * .12, 1.0, z), (x - s * .12, 4.2, z), .025, 'wood', 6)          # the wall bars
+        for y in (1.0, 2.6, 4.2): b.box((min(x, x - s * .16), y - .04, .4), (max(x, x - s * .16), y + .04, 2.5), 'wood', 2)
+    b.grid((-X, Y1, 0), (X, Y1, 0), (X, Y1, H + 1.2), (-X, Y1, H + 1.2), 34, 9, 'plaster'); b.box((-X, Y1 - .03, 0), (X, Y1, 1.05), 'club', 30)
+    # the underside of the steps over the far end
+    for i in range(6): b.box((-X, Y1 - .4 - i * .8, H + .1 + i * .4), (X, Y1 + .4 - i * .8, H + .5 + i * .4), 'concrete', 12)
+    b.grid((-1.1, Y1 - .05, 0), (1.1, Y1 - .05, 0), (1.1, Y1 - .05, 2.3), (-1.1, Y1 - .05, 2.3), 2, 3, 'door'); b.box((-.03, Y1 - .08, 0), (.03, Y1 - .04, 2.3), 'dark'); b.box((-1.22, Y1 - .1, 2.3), (1.22, Y1, 2.42), 'line')
+    for s in (-1, 1):                                                   # old cloths on the far wall
+        b.grid((s * 3.9 - 1.5, Y1 - .06, 1.3), (s * 3.9 + 1.5, Y1 - .06, 1.3), (s * 3.9 + 1.5, Y1 - .06, 2.9), (s * 3.9 - 1.5, Y1 - .06, 2.9), 10, 6, 'club' if s < 0 else 'paper'); b.grid((s * 3.9 - 1.5, Y1 - .08, 1.95), (s * 3.9 + 1.5, Y1 - .08, 1.95), (s * 3.9 + 1.5, Y1 - .08, 2.25), (s * 3.9 - 1.5, Y1 - .08, 2.25), 10, 1, 'paper' if s < 0 else 'club')
+    # what they work with, along the walls: pots, rolls, a trestle, the ladder, the radio
+    for x, y, m in ((-5.9, 5.5, 'club'), (-5.6, 5.85, 'paper'), (-5.95, 6.2, 'dark'), (5.9, 7.4, 'club'), (5.62, 7.75, 'dark'), (5.9, 8.1, 'paper'), (5.75, 1.2, 'paper'), (-5.7, -.9, 'club')): pot(b, x, y, 0, m)
+    for i, z in enumerate((.13, .13, .36)): b.tube((-6.1 + (i % 2) * .28 + (.14 if i > 1 else 0), 7.6, z), (-6.1 + (i % 2) * .28 + (.14 if i > 1 else 0), 9.1, z), .125, 'paper' if i % 2 else 'club', 12, caps=True)
+    for y in (10.2, 11.6): b.tube((5.5, y, 0), (5.7, y, .78), .025, 'wood', 6); b.tube((6.2, y, 0), (6.0, y, .78), .025, 'wood', 6)
+    b.box((5.4, 9.9, .78), (6.3, 11.9, .82), 'wood', 4); b.box((5.65, 10.3, .82), (5.95, 10.75, 1.02), 'dark'); b.tube((5.72, 10.3, .92), (5.72, 10.29, .92), .06, 'steel', 10, caps=True); b.box((5.55, 11.1, .82), (6.1, 11.6, .9), 'paper')
+    for x in (-6.35, -5.95): b.tube((x, 11.2, 0), (x, 12.6, 2.7), .03, 'wood', 6)
+    for i in range(8): k = (i + 1) / 9; b.tube((-6.35, 11.2 + 1.4 * k, 2.7 * k), (-5.95, 11.2 + 1.4 * k, 2.7 * k), .018, 'wood', 5)
+    # two lamps on their wires
+    for x, y in ((-2.7, 9.8), (2.7, 9.8), (-2.7, 13.0), (2.7, 13.0)): b.tube((x, y, 2.75), (x, y, 4.4), .008, 'dark', 4); b.tube((x, y, 2.6), (x, y, 2.8), .24, 'steel', 14, .05); b.tube((x, y, 2.6), (x, y, 2.61), .16, 'lamp', 12, caps=True)
+    # drips nobody cleaned up
+    for i in range(46):
+        x, y, q = r.uniform(-X + .4, X - .4), r.uniform(Y0 + .4, Y1 - .4), r.uniform(.015, .07); b.tube((x, y, .001), (x, y, .004 + i * .00002), q, r.choice(['club', 'paper', 'dark', 'club']), 9, caps=True)
+    b.done(); export('hall')
+
+
+def roller():
+    """the long roller: the sleeve's middle at zero across x, the pole back toward him (y) and up"""
+    fresh(); b = Build('roller'); b.tube((-.5, 0, .07), (.5, 0, .07), .07, 'club', 16, caps=True); b.tube((-.53, 0, .07), (.53, 0, .07), .012, 'steel', 6)
+    b.tube((.53, 0, .07), (.53, -.12, .16), .012, 'steel', 6); b.tube((.53, -.12, .16), (0, -.2, .2), .012, 'steel', 6); b.tube((0, -.18, .19), (0, -1.3, 1.12), .018, 'wood', 8, caps=True); b.done(smooth=True, ao=False); export('roller')
+
+
+def bucket():
+    fresh(); b = Build('bucket'); b.tube((0, 0, 0), (0, 0, .34), .2, 'steel', 18, .25); b.tube((0, 0, .27), (0, 0, .275), .236, 'club', 18, caps=True); b.tube((0, 0, .33), (0, 0, .36), .262, 'steel', 18)
+    P = [Vector((math.cos(math.pi * k / 8) * .26, -.06 - math.sin(math.pi * k / 8) * .2, .35 - math.sin(math.pi * k / 8) * .12)) for k in range(9)]
+    for p, q in zip(P, P[1:]): b.tube(p, q, .008, 'dark', 5)
+    b.done(smooth=True, ao=False); export('bucket')
+
+
+# ── the hand press ── (acts3d/press.ts: PRESS) the sheet goes in from the near side, over the drum, and comes out at the back
+def press():
+    fresh(); b = Build('press')
+    b.box((-1.7, -.75, -.06), (1.7, 1.25, 0), 'wood', 8)
+    for x in (-1.55, 1.55):
+        for y in (-.62, 1.1): b.box((x - .05, y - .05, -.92), (x + .05, y + .05, -.06), 'wood', 2)
+    for s in (-1, 1):                                                   # its two cheeks, cast
+        x = s * .52; pr = [(-.42, 0), (.5, 0), (.44, .1), (.3, .2), (.24, .46), (.12, .6), (-.12, .6), (-.24, .46), (-.3, .2), (-.4, .1)]
+        for a, c in zip(pr, pr[1:] + pr[:1]): b.quad([(x - .03, a[0], a[1]), (x + .03, a[0], a[1]), (x + .03, c[0], c[1]), (x - .03, c[0], c[1])], 'dark')
+        for q in (-.03, .03): f = b.bm.faces.new([b.bm.verts.new((x + q, y, z)) for y, z in (pr if q > 0 else pr[::-1])]); f.material_index = b.slot('dark'); f.normal_update()
+        b.tube((x + s * .03, 0, .36), (x + s * .05, 0, .36), .07, 'steel', 12, caps=True)
+        for y in (-.3, .38): b.tube((x + s * .02, y, .05), (x + s * .045, y, .05), .025, 'steel', 8, caps=True)
+    b.tube((-.49, 0, .14), (.49, 0, .14), .075, 'steel', 16); b.tube((-.5, .2, .52), (.5, .2, .52), .045, 'club', 12); b.tube((-.5, 0, .6), (.5, 0, .6), .014, 'steel', 6)
+    b.box((-.46, -1.02, .1), (.46, -.1, .115), 'wood', 4); b.box((-.46, .14, .06), (.46, .86, .072), 'wood', 4)      # the board in, the board out
+    for x in (-.4, .4): b.box((x - .008, -1.0, .115), (x + .008, -.12, .119), 'line', 4)
+    for x, y, m in ((-1.35, .75, 'club'), (-1.08, .95, 'dark')): b.tube((x, y, 0), (x, y, .16), .1, 'steel', 12); b.tube((x, y, .155), (x, y, .158), .094, m, 12, caps=True)
+    b.box((-1.5, -.45, 0), (-1.02, .2, .2), 'paper', 3)
+    for i in range(7): b.box((-1.503, -.453, .02 + i * .028), (-1.017, .203, .023 + i * .028), 'dark')
+    b.tube((1.35, .95, 0), (1.35, .95, .03), .14, 'dark', 12, caps=True); b.tube((1.35, .95, .03), (1.35, .9, .62), .014, 'dark', 6); b.tube((1.35, .9, .62), (1.08, .62, .78), .014, 'dark', 6); b.tube((1.08, .62, .78), (.98, .52, .62), .05, 'club', 12, .13); b.tube((.985, .525, .635), (.98, .52, .628), .09, 'lamp', 12, caps=True)
+    b.done(); export('press')
+
+
+def crank():
+    """turns about x at zero"""
+    fresh(); b = Build('crank'); b.tube((-.02, 0, 0), (.05, 0, 0), .05, 'steel', 12, caps=True)
+    for i in range(5): a = i * 2 * math.pi / 5; b.tube((.02, 0, 0), (.02, math.cos(a) * .3, math.sin(a) * .3), .016, 'dark', 6)
+    for i in range(28): a0, a1 = i * math.pi / 14, (i + 1) * math.pi / 14; b.tube((.02, math.cos(a0) * .31, math.sin(a0) * .31), (.02, math.cos(a1) * .31, math.sin(a1) * .31), .02, 'club', 7)
+    b.tube((.02, 0, .31), (.2, 0, .31), .026, 'wood', 10, caps=True); b.done(smooth=True, ao=False); export('crank')
+
+
+def guillotine():
+    """the knife only: its edge at zero across x, its hinge at the far left"""
+    fresh(); b = Build('guillotine'); b.quad([(-.62, 0, 0), (.62, 0, 0), (.62, 0, .13), (-.62, 0, .09)], 'steel'); b.quad([(.62, .012, 0), (-.62, .012, 0), (-.62, .012, .09), (.62, .012, .13)], 'steel'); b.box((-.64, -.012, .08), (.66, .024, .14), 'dark', 3); b.tube((.66, .006, .11), (.98, .006, .17), .03, 'wood', 10, caps=True); b.done(ao=False); export('guillotine')
+
+
+def megaphone():
+    """the mouth of it at zero, the bell away (y), the grip under"""
+    fresh(); b = Build('megaphone'); P = [(-.02, .042), (.05, .05), (.16, .075), (.34, .13), (.46, .2), (.475, .212)]
+    for (y0, r0), (y1, r1) in zip(P, P[1:]): b.tube((0, y0, 0), (0, y1, 0), r0, 'club' if y0 == .34 else 'paper', 22, r1)
+    b.tube((0, .474, 0), (0, .3, 0), .205, 'dark', 22, .1); b.tube((0, .3, 0), (0, .301, 0), .1, 'steel', 18, caps=True); b.tube((0, -.021, 0), (0, -.02, 0), .04, 'dark', 14, caps=True)
+    b.tube((0, .1, -.04), (0, .07, -.25), .02, 'dark', 9, caps=True); b.tube((0, .02, -.06), (0, .16, -.07), .012, 'dark', 6); b.done(smooth=True, ao=False); export('megaphone')
 
 
 def crowd(): people(POSES, FACES, 'crowd-')

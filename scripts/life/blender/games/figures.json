@@ -1,0 +1,133 @@
+{
+ "up": [
+  [
+   "look-fan-man-20s",
+   "cheer",
+   0.55
+  ]
+ ],
+ "flagman": [
+  [
+   "look-fan-teen-20s",
+   "wave",
+   0.45
+  ]
+ ],
+ "hand": [
+  [
+   "look-father-90s",
+   "hold_hand_walk_adult",
+   0.3
+  ],
+  [
+   "look-hero-6",
+   "hold_hand_walk_child",
+   0.3
+  ]
+ ],
+ "shoulders": [
+  [
+   "look-father-20s",
+   "child_on_shoulders_carrier",
+   0.4
+  ],
+  [
+   "look-hero-6",
+   "child_on_shoulders_rider",
+   0.4,
+   "cheer",
+   0.55
+  ]
+ ],
+ "hug": [
+  [
+   "look-fan-man-00s",
+   "hug",
+   0.5
+  ],
+  [
+   "look-fan-teen-00s",
+   "hug_partner",
+   0.5
+  ]
+ ],
+ "old": [
+  [
+   "grandfather",
+   "lean_on_rail",
+   0.4
+  ]
+ ],
+ "mother": [
+  [
+   "look-mother",
+   "cheer",
+   0.6
+  ]
+ ],
+ "boy": [
+  [
+   "look-hero-12",
+   "cheer",
+   0.55
+  ]
+ ],
+ "leader": [
+  [
+   "look-fan-man-00s",
+   "put_scarf_on",
+   0.5
+  ]
+ ],
+ "drummer": [
+  [
+   "look-fan-man-20s",
+   "carry",
+   0.4
+  ]
+ ],
+ "striker": [
+  [
+   "look-hero-15",
+   "kick_ball",
+   0.45
+  ]
+ ],
+ "crowd": [
+  [
+   "look-fan-man-20s",
+   "cheer",
+   0.55
+  ],
+  [
+   "look-fan-teen-00s",
+   "cheer",
+   0.35
+  ],
+  [
+   "look-fan-older-00s",
+   "cheer",
+   0.6
+  ],
+  [
+   "look-fan-man-80s",
+   "cheer",
+   0.5
+  ],
+  [
+   "look-hero-12",
+   "cheer",
+   0.55
+  ],
+  [
+   "look-mother",
+   "cheer",
+   0.6
+  ],
+  [
+   "look-fan-teen-20s",
+   "wave",
+   0.45
+  ]
+ ]
+}

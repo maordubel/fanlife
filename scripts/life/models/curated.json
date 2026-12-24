@@ -26,6 +26,7 @@
   "games/doorway": {"tags": "door, doorway, alley, hiding place"},
   "games/doors": {"tags": "door, storeroom, wall, yard, night"},
   "games/shutter": {"tags": "shutter, garage door, storeroom, exit"},
+  "games/hall": {"tags": "hall, workshop, gym, inside, painting, banner, night"}, "games/roller": {"tags": "roller, paint, tool, hand, banner"}, "games/bucket": {"tags": "bucket, paint, pot, banner"}, "games/press": {"tags": "printing press, printing, leaflets, workshop, night"}, "games/crank": {"tags": "wheel, crank, printing press, hand"}, "games/guillotine": {"tags": "guillotine, paper cutter, printing, workshop"}, "games/megaphone": {"tags": "megaphone, capo, leading, hand, chants"},
   "games/store": {"tags": "storeroom, room, warehouse, inside, rival"},
   "games/shelf": {"tags": "shelf, storeroom, boxes, furniture"},
   "games/roll": {"tags": "banner, cloth, roll, display, supporters"},
