@@ -289,8 +289,8 @@ function scene(s: HushS): HushScene {
 /* ─── its film ─── */
 const shot = (s: number, a: [L3, L3, number], b: [L3, L3, number], cue?: SfxName): FilmShot => ({s, a: {at: a[0], look: a[1], fov: a[2]}, b: {at: b[0], look: b[1], fov: b[2]}, ...(cue ? {cue} : {})})
 const ENTRY: Readonly<Record<HushV, readonly FilmShot[]>> = {
-  // under the table first: a torn knee, a ball that should not be here. Then the wall
-  kitchen: [shot(1.9, [p3(0.34, 0.34, 1.75), p3(0.18, 0.3, 0.1), 34], [p3(0.2, 0.32, 1.6), p3(0.12, 0.26, 0.2), 32], 'bounce'), shot(1.9, [p3(-0.05, 1.45, 1.2), p3(0.2, 1.68, -1.2), 40], [p3(0, 1.42, 0.95), p3(0.24, 1.72, -1.2), 34], 'tick')],
+  // under the table first: a torn knee, a ball that should not be here (from the knee down: the lens never rests on his lap). Then the wall
+  kitchen: [shot(1.9, [p3(0.34, 0.3, 1.75), p3(0.2, 0.19, 0.1), 23], [p3(0.2, 0.28, 1.6), p3(0.15, 0.17, 0.2), 22], 'bounce'), shot(1.9, [p3(-0.05, 1.45, 1.2), p3(0.2, 1.68, -1.2), 40], [p3(0, 1.42, 0.95), p3(0.24, 1.72, -1.2), 34], 'tick')],
   // the steps from below, dust in the slits; then two boys and what is between their knees
   board: [shot(1.9, [p3(0.35, 0.5, 1.5), p3(-0.05, 1.6, -0.4), 46], [p3(0.1, 0.55, 1.4), p3(-0.2, 1.6, -0.4), 44], 'step'), shot(1.9, [p3(0.45, 0.45, 1.6), p3(-0.04, 0.3, 0.2), 34], [p3(0.2, 0.7, 1.95), p3(-0.06, 0.66, 0.05), 36])],
   // from behind them, everything that was; then the hand
