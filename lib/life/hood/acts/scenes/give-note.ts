@@ -11,7 +11,7 @@
 import type {ActCue, Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {place, scribble} from './ground'
-import {apart, clamp, ease, end, flags, fresh, holding, outro, over, reach, toward, type Played} from './kit'
+import {apart, clamp, ease, end, flags, fresh, holding, holds, outro, over, reach, toward, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, grain, hash, lin, mix, noShadow, paper, rad, rr, shade, TAU, vignette, type G} from './paint'
 import {sprite} from './sprites'
@@ -65,17 +65,17 @@ registerVariant<GiveNote>({
     // he comes closer when he gives his hand; when nobody speaks he turns round and walks to the fence
     const h = Y(0.86 - 0.3 * gone), x = X(0.5 + 0.02 * gone), y = Y(0.93 - 0.18 * gone)
     if (gone > 0.12) sprite(g, 'b-man2', x, Y(0.74 - 0.02 * gone), {h: Y(0.5 - 0.16 * gone), dark: mix(LOOK.night, LOOK.wool, 0.3)})
-    else { g.save(); shade(g, 40 * u, 0, 0.5); sprite(g, 'f-near', x, y, {h, tint: mix(LOOK.night, LOOK.coat3, 0.5)}); noShadow(g); sprite(g, 'f-near', x, y, {h, dark: LOOK.night, alpha: 0.52 - 0.2 * s.hand}); g.restore() }
-    g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, X(0.5), Y(0.2), 0, X(0.8), [[0, alpha(LOOK.skinHi, 0.42)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H); g.restore()
+    else { g.save(); shade(g, 40 * u, 0, 0.5); sprite(g, 'f-near', x, y, {h, tint: mix(LOOK.night, LOOK.coat3, 0.5)}); noShadow(g); sprite(g, 'f-near', x, y, {h, dark: LOOK.night, alpha: 0.44 - 0.2 * s.hand}); g.restore() }
+    g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, X(0.5), Y(0.2), 0, X(0.8), [[0, alpha(LOOK.skinHi, 0.12)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H); g.restore()
     for (const m of [0, 1]) { g.fillStyle = lin(g, m ? W : 0, 0, m ? X(0.84) : X(0.16), 0, [[0, LOOK.night], [1, mix(LOOK.night, LOOK.concreteDark, 0.6)]]); g.fillRect(m ? X(0.84) : 0, 0, X(0.16), H) } g.fillStyle = lin(g, 0, Y(0.68), 0, H, [[0, alpha(LOOK.night, 0)], [0.5, alpha(LOOK.night, 0.85)]]); g.fillRect(0, Y(0.68), W, Y(0.32))
     // the friend, at the edge of it, who looks at neither of them
-    sprite(g, 'f-man', X(0.01), Y(0.98), {h: Y(0.52), tint: LOOK.coat4, alpha: 0.95}); g.fillStyle = lin(g, 0, 0, X(0.3), 0, [[0, alpha(LOOK.night, 0.65)], [1, alpha(LOOK.night, 0)]]); g.fillRect(0, Y(0.45), X(0.3), Y(0.55))
+    sprite(g, 'f-man', X(0.01), Y(1.1), {h: Y(0.52), tint: LOOK.coat4, alpha: 0.95}); g.fillStyle = lin(g, 0, 0, X(0.3), 0, [[0, alpha(LOOK.night, 0.65)], [1, alpha(LOOK.night, 0)]]); g.fillRect(0, Y(0.45), X(0.3), Y(0.55))
     // his hand
     const take = given ? ease(k * 2.2) : 0; if (gone < 0.12) reach(g, 'palm', X(0.56 + 0.2 * (1 - ease(s.hand)) * (1 - take)), Y(0.505 - 0.1 * (1 - ease(s.hand)) + 0.02 * take), Y(0.44), -2.05 - 0.4 * (1 - s.hand), {sleeve: mix(LOOK.night, LOOK.coat3, 0.6), alpha: clamp(s.hand * 4 + take * 4)})
     // the place where it can be held out, and the envelope with everything still in it
     if (!s.out && s.held) { const near = apart(s.p, NOTE.hand) <= NOTE.r; g.strokeStyle = alpha(LOOK.paper, near ? 0 : 0.6); g.lineWidth = 5 * u; g.setLineDash([14, 12]); g.beginPath(); g.arc(X(NOTE.hand.x), Y(NOTE.hand.y), X(0.13), 0, TAU); g.stroke(); g.setLineDash([]); if (near || s.chest > 0) holding(g, X(s.p.x), Y(s.p.y), X(0.17), near ? s.hand : s.chest / NOTE.chestS, LOOK.white) }
     if (!s.held && !s.out) beacon(g, X(s.p.x), Y(s.p.y), X(0.13), now, LOOK.white, still)
-    const ex = X(s.p.x), ey = Y(s.p.y + (given ? 0.3 * take : s.out ? 0.05 : 0)); reach(g, 'palm', ex - X(0.13), ey + Y(0.05), Y(0.4), 0.5, {sleeve: LOOK.coat1, flip: true}); envelope(g, ex, ey, u, s.held ? 1.06 : 1, given ? 1 : 0.6)
+    const ex = X(s.p.x), ey = Y(s.p.y + (given ? 0.3 * take : s.out ? 0.05 : 0)); holds(g, 'pinch', ex - 52 * u, ey + 62 * u, Y(0.4), 0.42, () => envelope(g, ex, ey, u, s.held ? 1.06 : 1, given ? 1 : 0.6), {sleeve: LOOK.coat1, flip: true})
     if (given) { const nx = X(0.5 + 0.03 * take), ny = Y(0.47 - 0.06 * take); paper(g, nx, ny, 150 * u, 190 * u, {rot: 0.06, lift: 0.5}); g.save(); g.translate(nx, ny); g.rotate(0.06); scribble(g, -55 * u, -70 * u, 110 * u, 6, 25 * u, LOOK.inkBlue, 4); g.restore() }
     vignette(g, W, H, 0.42); grain(g, W, H, 0.03)
   },

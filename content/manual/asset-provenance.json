@@ -3983,15 +3983,16 @@
       "folder": "public/life/games",
       "match": [
         "hands.webp",
-        "hands-club.webp"
+        "hands-club.webp",
+        "grips.webp"
       ],
       "sourceUrl": "https://github.com/maordubel/fanlife/tree/main/scripts/life/blender/hands",
-      "sourceTitle": "scripts/life/blender/hands/hands.py + pack.py (bodies posed by scripts/life/blender/walk/pose.mjs), 24.12.2026",
+      "sourceTitle": "scripts/life/blender/hands/hands.py + pack.py + grips.py (bodies posed by scripts/life/blender/walk/pose.mjs), 24.12.2026",
       "treatment": [
         "bake"
       ],
       "confidence": 2,
-      "noteHe": "האנשים, הידיים והחפצים הקטנים של משחקי התקריב: הגופים של המשחק עצמו (public/life/assets/cast) בתנוחות שלו, מצולמים בבלנדר בריפו הזה. הגיליון השני מסמן מה בכל תמונה שייך למועדון (חולצה, צעיף, כובע)."
+      "noteHe": "האנשים, הידיים והחפצים הקטנים של משחקי התקריב: הגופים של המשחק עצמו (public/life/assets/cast) בתנוחות שלו, מצולמים בבלנדר בריפו הזה. הגיליון השני מסמן מה בכל תמונה שייך למועדון (חולצה, צעיף, כובע). השלישי הוא הידיים שמחזיקות: כל אחיזה בשתי שכבות, היד והאצבעות שעוברות מעל החפץ."
     },
     {
       "key": "kit-worn-book-2026-12-23",

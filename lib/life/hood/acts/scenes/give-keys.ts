@@ -10,7 +10,7 @@
 import {seeded, type ActCue, type Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {clubOf, place} from './ground'
-import {apart, clamp, ease, end, flags, fresh, outro, over, reach, toward, type Played} from './kit'
+import {apart, clamp, ease, end, flags, fresh, holds, outro, over, reach, toward, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, grain, hash, lin, mix, noShadow, rad, rr, shade, TAU, texture, vignette, type G} from './paint'
 import {sprite} from './sprites'
@@ -72,7 +72,7 @@ registerVariant<GiveKeys>({
     const X = (x: number) => x * W, Y = (y: number) => y * H, u = W / 720, still = fx.reduced, k = outro(s, KEYS.breath, still), cx = X(KEYS.ring.x), cy = Y(KEYS.ring.y), r = X(KEYS.ring.r)
     place(g, W, H, fx, 0.6, LOOK.room)
     // the one who gets them, standing close; the evening light of a hall that is empty
-    g.fillStyle = rad(g, X(0.6), Y(0.2), 0, X(0.9), [[0, alpha(LOOK.glowSoft, 0.26)], [1, alpha(LOOK.night, 0.35)]]); g.fillRect(0, 0, W, H); sprite(g, 'f-star', X(0.62), Y(1.2), {h: Y(1.02), tint: clubOf(ink), alpha: 0.9}); g.fillStyle = lin(g, 0, 0, 0, H, [[0, alpha(LOOK.night, 0.3)], [0.5, alpha(LOOK.night, 0.6)], [1, alpha(LOOK.night, 0.72)]]); g.fillRect(0, 0, W, H)
+    g.fillStyle = rad(g, X(0.6), Y(0.2), 0, X(0.9), [[0, alpha(LOOK.glowSoft, 0.26)], [1, alpha(LOOK.night, 0.35)]]); g.fillRect(0, 0, W, H); sprite(g, 'f-star', X(0.76), Y(1.34), {h: Y(1.02), tint: clubOf(ink), alpha: 0.9}); g.fillStyle = lin(g, 0, 0, 0, H, [[0, alpha(LOOK.night, 0.3)], [0.5, alpha(LOOK.night, 0.6)], [1, alpha(LOOK.night, 0.72)]]); g.fillRect(0, 0, W, H)
     // the pocket of his own jacket, and the open hand
     pocket(g, X(KEYS.pocket.x), Y(KEYS.pocket.y), u, s.kept !== null, !s.out && s.held && s.p.x < 0.5 - KEYS.flick)
     const over1 = s.held && s.p.x > 0.5 + KEYS.flick, gone = s.out ? ease(k * 2.4) : 0
@@ -80,11 +80,13 @@ registerVariant<GiveKeys>({
     // the ring with all that is on it: drawn to the right it goes with his finger, given it lies in her hand
     const drag = s.held ? Math.max(0, s.p.x - KEYS.next.x) : 0, small = 1 - 0.42 * gone, bx = cx + X(drag) + (X(KEYS.palm.x - 0.02) - cx - X(drag)) * gone, by = cy + Y(drag * 0.6) + (Y(KEYS.palm.y - 0.1) - cy - Y(drag * 0.6)) * gone
     const n = KEYS.of - (s.kept === null ? 0 : 1) - (s.out ? 0 : 1), now1 = keyNow(s), pull = s.held && s.p.x < KEYS.next.x && s.kept === null, sway = still || s.out ? 0 : Math.sin(now * 1.5) * 0.035
-    g.save(); g.translate(bx, by); g.scale(small, small)
+    // (it hangs from his own hand, that comes in from the side, until it is given)
+    const bunch = () => { g.save(); g.translate(bx, by); g.scale(small, small)
     for (let i = 0; i < n; i++) { const q = (now1 + 1 + i) % KEYS.of, a = Math.PI * 0.5 + (i - (n - 1) / 2) * 0.17; key(g, Math.cos(a) * r, Math.sin(a) * r, 150 * u, a - Math.PI / 2 + sway * (1 + hash(q)), q) }
     // the one that is turned out hangs in front, in the light; to the left it comes off alone
     if (!s.out && !pull) { const born = still ? 1 : ease((s.t - s.moved) / 0.22); key(g, 0, r, (150 + 110 * born) * u, (1 - born) * 0.8 + sway, now1, 0.5) }
-    shade(g, 10 * u, 8 * u, 0.6); g.strokeStyle = LOOK.chromeDark; g.lineWidth = 17 * u; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, r, 0.18, TAU - 0.1); g.stroke(); noShadow(g); g.strokeStyle = LOOK.chromeHi; g.lineWidth = 6 * u; g.beginPath(); g.arc(-2 * u, -3 * u, r, Math.PI * 0.9, Math.PI * 1.75); g.stroke(); g.restore()
+    shade(g, 10 * u, 8 * u, 0.6); g.strokeStyle = LOOK.chromeDark; g.lineWidth = 17 * u; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, r, 0.18, TAU - 0.1); g.stroke(); noShadow(g); g.strokeStyle = LOOK.chromeHi; g.lineWidth = 6 * u; g.beginPath(); g.arc(-2 * u, -3 * u, r, Math.PI * 0.9, Math.PI * 1.75); g.stroke(); g.restore() }
+    if (s.out) bunch(); else holds(g, 'pinch', bx - r - 6 * u, by + 34 * u, Y(0.42), 1.25, bunch, {sleeve: LOOK.coat3, flip: true})
     if (pull) key(g, X(s.p.x), Y(s.p.y - 0.11), 260 * u, (s.p.x - 0.5) * -1.3, now1, 0.7)
     else if (!s.out && !s.held) beacon(g, X(KEYS.next.x), Y(KEYS.next.y), X(0.12), now, LOOK.white, still)
     if (s.off && !still) { const z = (s.t - s.off.t) / 0.28; if (z < 1) key(g, X(s.off.from.x + (KEYS.pocket.x - s.off.from.x) * z), Y(s.off.from.y + (KEYS.pocket.y - s.off.from.y) * z - Math.sin(z * Math.PI) * 0.06), (260 - 170 * z) * u, -z * 3, s.kept ?? 0) }

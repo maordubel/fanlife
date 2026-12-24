@@ -11,7 +11,7 @@ import type {ActCue, Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {paintedWord} from '../variant-words'
 import {farStand, clubOf, lettering, place, scribble} from './ground'
-import {apart, clamp, ease, end, flags, fresh, outro, over, reach, type Played} from './kit'
+import {apart, clamp, ease, end, flags, fresh, outro, over, reach, pen, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, disc, grain, lin, noShadow, paper, rad, shade, tabletop, vignette} from './paint'
 import {sprite} from './sprites'
@@ -87,7 +87,7 @@ registerVariant<NoName>({
       const fx0 = X(s.pen.x), fy = Y(s.pen.y), strain = s.from && !still ? Math.sin(now * 40) * 2.4 * u * s.down : 0
       if (s.from && s.down > 0) { g.strokeStyle = alpha(LOOK.inkBlue, 0.5 * (1 - s.down)); g.lineWidth = 4 * u; g.beginPath(); g.moveTo(X(home(s).x), Y(NAMELESS.y)); g.lineTo(fx0, fy); g.stroke() }
       if (!s.from && !s.out) { beacon(g, fx0, fy, 34 * u, now, LOOK.stampRed, still); const q = still ? 0.5 : (now * 0.8) % 1; g.strokeStyle = alpha(LOOK.paper, 0.85 * (1 - q)); g.lineWidth = 8 * u; g.lineCap = 'round'; for (let i = 0; i < 2; i++) { const y = fy + (90 + 50 * q + i * 30) * u; g.beginPath(); g.moveTo(fx0 - 24 * u, y); g.lineTo(fx0, y + 22 * u); g.lineTo(fx0 + 24 * u, y); g.stroke() } }
-      shade(g, 14 * u, 10 * u, 0.5); sprite(g, 'pen', fx0 + X(0.115) + strain, fy + 6 * u, {h: Y(0.24)}); noShadow(g)
+      shade(g, 14 * u, 10 * u, 0.5); pen(g, fx0 + strain, fy + 6 * u, Y(0.24)); noShadow(g)
     }
     if (s.out === 'taken') { reach(g, 'palm', X(1.1 - 0.35 * ease(k * 2)), Y(0.4), Y(0.5), -Math.PI / 2, {sleeve: LOOK.coat2}); g.fillStyle = alpha(LOOK.night, 0.35 * k); g.fillRect(0, 0, W, H) }
     vignette(g, W, H, 0.42); grain(g, W, H, 0.03)

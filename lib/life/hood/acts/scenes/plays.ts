@@ -6,6 +6,7 @@ import {COMBO, type Combo} from '../arcs'
 import {boardShows, coneAt, ENCORE, fiftyY, MIC, TRIALS, trialsLoose, type Encore, type Mic, type Trials} from '../bible'
 import {closing, chalkArrow, clubOf, farStand, foot, lettering, paperName, pitch, place} from './ground'
 import type {Scene} from './index'
+import {holds} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, vignette, type G} from './paint'
 import {sprite, type SpriteId} from './sprites'
@@ -77,7 +78,7 @@ export const micScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     paper(g, W * 0.16, H * 0.55, W * 0.23, H * 0.15, {rot: -0.09, lift: 0.4}); lettering(g, String(s.amit), W * 0.16, H * 0.555, W * 0.13, LOOK.inkBlue, W * 0.2, {rot: -0.09})
     if (s.phase === 'pull') chalkArrow(g, W * 0.2, H * 0.8 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 18), W * 0.075, Math.PI / 2, LOOK.white)
   }
-  const x = hold ? s.mic.x : 0.78, y = hold ? s.mic.y : s.pulled ? 1.1 : 0.62; sprite(g, 'mic', W * x, H * y + W * 0.72, {h: W * 0.78, rot: hold ? (x - 0.5) * 0.4 : 0.2, tint: club})
+  const x = hold ? s.mic.x : 0.78, y = hold ? s.mic.y : s.pulled ? 1.1 : 0.62; const mr = hold ? (x - 0.5) * 0.4 : 0.2, md = W * 0.12, mc = H * y + W * 0.33; holds(g, 'grip', W * x - Math.sin(mr) * md, mc + Math.cos(mr) * md, W * 0.62, mr + 1.08, () => { sprite(g, 'mic', W * x, H * y + W * 0.72, {h: W * 0.78, rot: mr, tint: club}) }, {sleeve: LOOK.coat3, flip: true})
   // on air: the light goes down with the twenty seconds
   g.lineCap = 'round'; g.lineWidth = 12; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * 0.7, H * 0.965); g.stroke(); g.strokeStyle = MIC.live - s.t < 5 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * (0.3 + 0.4 * Math.max(0, 1 - s.t / MIC.live)), H * 0.965); g.stroke()
 }}

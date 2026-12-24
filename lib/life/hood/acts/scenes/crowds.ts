@@ -11,7 +11,7 @@ import {CROWD, crowdFace, type Crowd} from '../chapters2'
 import {isBlocked, STEPS, WITNESS, type Steps, type Witness} from '../paths'
 import {chalkArrow, closing, clubOf, COATS, concrete, FACES, farStand, foot, lettering, photo, pitch, place, pavement, road, tread} from './ground'
 import type {Scene} from './index'
-import {ease, reach} from './kit'
+import {ease, reach, wields} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, disc, hash, lin, noShadow, paper, rad, rr, shade, TAU, verdictMark, vignette} from './paint'
 import {prop, sprite, type SpriteId} from './sprites'
@@ -225,7 +225,7 @@ export const drumScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   g.fillStyle = lin(g, 0, H * 0.6, 0, H, [[0, alpha(LOOK.night, 0)], [0.35, LOOK.night]]); g.fillRect(-20, H * 0.6, W + 40, H * 0.42)
   const hit = near < 0.1 ? 1 - near / 0.1 : 0, y = H * 1.03; sprite(g, 'drum', W * 0.5, y, {h: H * 0.37, tint: club})
   closing(g, W * 0.5, H * 0.79, W * 0.11, near * 2, near < 0.13, ink)
-  sprite(g, 'stick', W * 0.68, H * (0.86 - 0.05 * (1 - hit)), {h: H * 0.27, rot: -0.7 - 0.3 * (1 - hit), flip: false})
+  const r = -0.7 - 0.3 * (1 - hit), sy = H * (0.86 - 0.05 * (1 - hit)), d = H * 0.045; wields(g, W * 0.68 - Math.sin(r) * d, sy - H * 0.135 + Math.cos(r) * d, W * 0.075, r - 0.5, () => { sprite(g, 'stick', W * 0.68, sy, {h: H * 0.27, rot: r}) })
   for (let k = 0; k < 3; k++) { rr(g, W * (0.18 + k * 0.32) - W * 0.1, H * 0.655, W * 0.2, 10, 5); g.fillStyle = alpha(LOOK.paper, 0.25); g.fill(); rr(g, W * (0.18 + k * 0.32) - W * 0.1, H * 0.655, Math.max(10, W * 0.2 * s.tr.sections[k]!.coh), 10, 5); g.fillStyle = club; g.fill() }
   if (s.done && unity(s.tr) > 0.6) beacon(g, W * 0.5, H * 0.79, W * 0.3, now, LOOK.paper, fx.reduced)
 }}

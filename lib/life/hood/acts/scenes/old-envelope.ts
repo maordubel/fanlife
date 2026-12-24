@@ -93,7 +93,7 @@ registerVariant<OldEnvelope>({
     if (ph === 'fold' || ph === 'read') { notes(g, X(0.24), Y(0.9), u); page(g, W, H, u, ph === 'read' ? 1 : s.k, ph === 'read' ? s.pt : 0) }
     if (ph !== 'read' && !s.mate) {
       const w = OLD[ph], px = X(w.a.x + (w.b.x - w.a.x) * s.k), py = Y(w.a.y + (w.b.y - w.a.y) * s.k)
-      if (s.from) thumb(g, px + shiver, py + 24 * u, 92 * u, ph === 'band' ? -0.25 : 0.1); else { beacon(g, px, py, 40 * u, now, LOOK.white, still); const a = Math.atan2(w.b.y - w.a.y, w.b.x - w.a.x), q = still ? 0.5 : (now * 0.6) % 1; g.strokeStyle = alpha(LOOK.white, 0.8 * (1 - q)); g.lineWidth = 8 * u; g.lineCap = 'round'; g.save(); g.translate(px, py); g.rotate(a); const d = (66 + 80 * q) * u; g.beginPath(); g.moveTo(d - 18 * u, -20 * u); g.lineTo(d, 0); g.lineTo(d - 18 * u, 20 * u); g.stroke(); g.restore() }
+      if (s.from) thumb(g, px + shiver, py + 24 * u, 92 * u, ph === 'band' ? -0.95 : -0.7); else { beacon(g, px, py, 40 * u, now, LOOK.white, still); const a = Math.atan2(w.b.y - w.a.y, w.b.x - w.a.x), q = still ? 0.5 : (now * 0.6) % 1; g.strokeStyle = alpha(LOOK.white, 0.8 * (1 - q)); g.lineWidth = 8 * u; g.lineCap = 'round'; g.save(); g.translate(px, py); g.rotate(a); const d = (66 + 80 * q) * u; g.beginPath(); g.moveTo(d - 18 * u, -20 * u); g.lineTo(d, 0); g.lineTo(d - 18 * u, 20 * u); g.stroke(); g.restore() }
     }
     if (s.mate && ph !== 'read') { const w = OLD[ph]; reach(g, 'palm', X(w.a.x + (w.b.x - w.a.x) * s.k) + 40 * u, Y(w.a.y + (w.b.y - w.a.y) * s.k) + 60 * u, Y(0.4), -0.9, {sleeve: LOOK.coat4}) }
     vignette(g, W, H, 0.42); grain(g, W, H, 0.03)

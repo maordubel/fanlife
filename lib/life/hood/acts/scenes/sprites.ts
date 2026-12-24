@@ -5,6 +5,7 @@
  * `drawImage` calls. Until a sheet is in, a sprite is simply not there; his clock waits for both (`warmSprites`, ActCard).
  */
 import ATLAS from './hands-atlas.json'
+import GRIPS from './grips-atlas.json'
 import type {G} from './paint'
 
 type Frame = readonly [x: number, y: number, w: number, h: number, metres: number, mid: number]
@@ -30,8 +31,14 @@ function sheet(path: string): HTMLImageElement | null {
     im.onerror = () => { setTimeout(() => sheets.delete(path), 1500) } }
   return im.complete && im.naturalWidth ? im : null
 }
-/** start both sheets on their way (the card asks while its intro is up); true once the people and the hands can be drawn */
-export const warmSprites = (): boolean => { const all = sheet('/life/games/hands.webp'), club = sheet('/life/games/hands-club.webp'); return !!all && !!club }
+/** start the sheets on their way (the card asks while its intro is up); true once the people and the hands can be drawn */
+export const warmSprites = (): boolean => { const all = sheet('/life/games/hands.webp'), club = sheet('/life/games/hands-club.webp'), grips = sheet('/life/games/grips.webp'); return !!all && !!club && !!grips }
+/** a hand that holds (scripts/life/blender/hands/grips.py), the middle of its palm on (0, 0); `on`: only the fingers that lie over the thing. `q`: canvas pixels for one of the sheet's */
+export type GripId = 'grip' | 'grip-boy' | 'pinch' | 'pinch-boy' | 'thumb'
+export function gripped(g: G, id: GripId, q: number, on = false): void {
+  const im = sheet('/life/games/grips.webp'), [x, y, w, h, mx, my] = (GRIPS as unknown as Record<string, readonly [number, number, number, number, number, number]>)[on ? `${id}-on` : id]!
+  if (im) g.drawImage(im, x, y, w, h, -mx * w * q, -my * h * q, w * q, h * q)
+}
 
 function cutOut(id: string, o: SpriteOpt): HTMLCanvasElement | null {
   const key = `${id}|${o.dark ?? ''}|${o.tint ?? ''}|${o.melt ? 1 : 0}`, had = cut.get(key)

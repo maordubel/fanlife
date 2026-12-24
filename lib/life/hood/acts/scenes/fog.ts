@@ -105,7 +105,7 @@ registerVariant<Fog>({
     s.marks.forEach((m, n) => { if (!m) return; const q = s.spots[n]!.p; if (thin > 0.6 && gone < 1) { g.strokeStyle = alpha(LOOK.paper, 0.75 * (1 - gone)); g.lineWidth = 4 * u; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(X(m.x), Y(m.y)); g.lineTo(X(q.x), Y(q.y) - X(0.03)); g.stroke(); g.setLineDash([]) } man(g, X(m.x), Y(m.y), u, 1 - gone, thin) })
     if (s.pen) man(g, X(s.pen.x), Y(s.pen.y), u, 1, 0)
     if (s.phase === 'own' && s.last) { g.fillStyle = rad(g, X(s.last.x), Y(s.last.y), 0, X(0.13), [[0, alpha(LOOK.white, 0.35)], [1, alpha(LOOK.white, 0)]]); g.fillRect(0, 0, W, Y(0.8)) }
-    if (s.phase === 'own' && !s.out && s.wiped < 0.2 && !still) { const q = (now * 0.5) % 1; thumb(g, X(0.22 + 0.56 * Math.abs(q * 2 - 1)), Y(0.6), X(0.1), 0.15) }
+    if (s.phase === 'own' && !s.out && s.wiped < 0.2 && !still) { const q = (now * 0.5) % 1; thumb(g, X(0.22 + 0.56 * Math.abs(q * 2 - 1)), Y(0.6), X(0.1), -0.7) }
     // the box: its window frame, the shelf, the red light that says everybody hears him
     shade(g, 16 * u, 0, 0.7); g.fillStyle = LOOK.woodDark; g.fillRect(0, 0, W, Y(0.022)); wood(g, 0, 0, X(0.035), Y(0.8), {vertical: true, seed: 2}); wood(g, X(0.965), 0, X(0.035), Y(0.8), {vertical: true, seed: 3}); noShadow(g)
     shade(g, 24 * u, -10 * u, 0.6); wood(g, 0, Y(FOG.deskY), W, Y(1 - FOG.deskY), {base: LOOK.table, light: LOOK.tableLit, seed: 6}); noShadow(g); texture(g, '/life/rush/tex/boards-albedo.webp', 0, Y(FOG.deskY), W, Y(1 - FOG.deskY), 0.4, 'overlay')

@@ -11,7 +11,7 @@
 import type {ActCue, Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {clubOf, place, tread} from './ground'
-import {apart, clamp, ease, end, flags, fresh, holding, outro, over, reach, toward, type Played} from './kit'
+import {apart, clamp, ease, end, flags, fresh, holding, holds, outro, over, reach, toward, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, grain, lin, mix, noShadow, rad, rr, shade, TAU, vignette} from './paint'
 import {sprite} from './sprites'
@@ -89,7 +89,7 @@ registerVariant<GiveScarf>({
     const back = s.out === 'half' ? ease((k - 0.35) / 0.35) : 0, sx = s.out === 'half' ? KIN.hands.x + (KIN.rest.x - KIN.hands.x) * back : s.scarf.x, sy = s.out === 'half' ? KIN.hands.y + (KIN.rest.y - KIN.hands.y) * back : s.scarf.y; if (!has(s, 'scarf') && !s.out && s.t > 1.5) beacon(g, X(sx), Y(sy), X(0.12), now, LOOK.white, still); keepThing(g, 'scarf', X(sx), Y(sy), X(has(s, 'scarf') ? 0.27 : 0.24), club)
     // the child, in front of him on the left, and two hands that are one thing in the middle of the picture
     const tug = s.grip < 0.4 && !still && !s.out ? Math.sin(now * 14) * 5 * u : 0, gap = (1 - s.grip) * X(0.075), hx = X(KIN.child.x), hy = Y(KIN.child.y); sprite(g, 'f-boy', X(0.1) - gap * 0.6 + tug, Y(0.86), {h: Y(0.3), tint: club}); g.fillStyle = lin(g, 0, Y(0.68), 0, H, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.7)]]); g.fillRect(0, Y(0.68), W, Y(0.32))
-    reach(g, 'palm', hx + 26 * u + gap, hy + 26 * u, Y(0.38), -0.5, {sleeve: LOOK.coat1, flip: true}); reach(g, 'palm-boy', hx - 14 * u - gap + tug, hy - 4 * u, Y(0.22), 0.55, {sleeve: club}); if (s.grip > 0.45) for (let i = 0; i < 4; i++) { rr(g, hx - 26 * u + i * 3 * u, hy - 30 * u + i * 24 * u, 76 * u, 22 * u, 11 * u); g.fillStyle = lin(g, 0, hy - 30 * u + i * 24 * u, 0, hy - 8 * u + i * 24 * u, [[0, LOOK.skinHi], [1, LOOK.skinShade]]); g.globalAlpha = clamp((s.grip - 0.45) * 5); g.fill(); g.globalAlpha = 1 }
+    const small = () => reach(g, 'palm-boy', hx - 14 * u - gap + tug, hy - 4 * u, Y(0.22), 0.55, {sleeve: club}); if (s.grip > 0.45) holds(g, 'grip', hx + 10 * u + gap, hy + 22 * u, Y(0.38), -0.62, small, {sleeve: LOOK.coat1}); else { reach(g, 'palm', hx + 26 * u + gap, hy + 26 * u, Y(0.38), -0.5, {sleeve: LOOK.coat1, flip: true}); small() }
     if (!s.out) holding(g, hx, hy, X(0.115), s.grip, s.grip < 0.4 ? LOOK.glow : LOOK.paper)
     // four in a row, and one of them does not know how to sit
     if (sat) { g.fillStyle = rad(g, X(0.7), Y(0.4), 0, X(0.9), [[0, alpha(LOOK.skinHi, 0.28 * sat)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H) }
