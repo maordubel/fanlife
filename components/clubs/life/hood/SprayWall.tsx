@@ -42,7 +42,7 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
   }
 
   useEffect(() => {
-    let raf = 0, prev = performance.now(), over = false
+    let raf = 0, prev = performance.now(), over = false, was = '', shown = '', n = 0
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches, soft = document.createElement('canvas'); soft.width = SPRAY_W; soft.height = SPRAY_H
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
     const brickA = tok('--lg-navy-2'), brickB = tok('--lg-navy-3'), mortar = tok('--lg-navy'), chalk = tok('--lg-cream')
@@ -81,7 +81,11 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
         if (go === 'next') { feel(nextCan(s)); finger.current = null }
         if (go === 'done') { back.current = now; finger.current = null }
       } else if (!over && now - back.current > (still ? 700 : BACK_MS)) { over = true; told.current(sprayResult(s), decalOf(s)); return }
-      draw(); setTick(t => (t + 1) % 1e6)
+      // the piece is drawn again only when something on it moved, every other picture (a phone's budget)
+      const busyNow = !!finger.current || auto.current !== null || performance.now() - popT.current < 520, sig = `${s.layer}${!!s.stencil}${s.covered}${back.current === null}${busyNow}`
+      if (sig !== was || (busyNow && ++n % 2 === 0)) draw()
+      const line = `${sig}${Math.round(s.can[s.layer]! * 40)}${s.shake < SPRAY.sputterBelow}${s.landT >= 0}`; if (line !== shown) { shown = line; setTick(t => (t + 1) % 1e6) }
+      was = sig
       if (world) {
         const r = box.current?.getBoundingClientRect(), f = pad.current?.getBoundingClientRect(), busy = !!finger.current || auto.current !== null
         if (r && r.height > 0) view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}}
