@@ -60,6 +60,11 @@
 .balls i[data-m='out']::before, .balls i[data-m='out']::after { content: ''; position: absolute; inset: 6px -1px; background: var(--lg-cream); transform: rotate(45deg); border-radius: var(--r-1); }
 .balls i[data-m='out']::after { transform: rotate(-45deg); }
 .pips i { inline-size: 12px; block-size: 20px; border-radius: var(--r-1); border: 2px solid var(--lg-cream); }
+/* the wall: three cans, the one in his hand taller; one that is up is full */
+.cans { display: flex; gap: 8px; align-items: end; }
+.cans i { inline-size: 14px; block-size: 24px; border-radius: var(--r-1); border: 2px solid var(--lg-cream); opacity: .5; }
+.cans i[data-on='true'] { opacity: 1; }
+.cans i[data-now='true'] { opacity: 1; block-size: 34px; }
 .pips i[data-on='true'] { background: var(--lg-accent); border-color: var(--lg-accent); }
 .road { position: relative; flex: 1 1 auto; max-inline-size: 420px; block-size: 6px; margin-inline: 12px 34px; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--lg-accent) calc(var(--me) * 100%), var(--edge) 0); }
 :dir(rtl) > .road { background: linear-gradient(270deg, var(--lg-accent) calc(var(--me) * 100%), var(--edge) 0); }

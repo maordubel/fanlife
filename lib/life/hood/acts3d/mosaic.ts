@@ -81,6 +81,8 @@ export function mosaicTap(s: MosaicS): ActCue[] {
   const w = s.wrong.find(q => !q.fixed); if (w) { s.hand = null; tell(s, w); return ['clap'] }
   return ['tick']
 }
+/** the one the picture ends on when it did not come out: a man who still holds his the wrong way round */
+export const upsideDown = (s: Pick<MosaicS, 'wrong'>): L3 | null => { const w = s.wrong.filter(x => !x.fixed).sort((a, b) => a.v - b.v || Math.abs(a.u) - Math.abs(b.u))[0]; return w ? {u: w.u, y: CARDS.y0 + (w.v - CARDS.v0) * CARDS.slope, v: w.v} : null }
 export const mosaicStars = (s: MosaicS): Stars => capped(s, (s.right >= 0.97 ? 3 : s.right >= 0.85 ? 2 : s.right >= 0.5 ? 1 : 0) as Stars)
 /** a ghost of a hand until he has touched it: across, and a row higher */
 export const mosaicGhost = (s: MosaicS): L3 | null => { if (s.touched || s.done) return null; const k = (s.t * 0.42) % 1, r = Math.floor(s.t * 0.42) % 3; return {u: -3.6 + 7.2 * (r % 2 ? 1 - k : k), y: CARDS.y0 + (2 + r * 2.6) * CARDS.slope, v: CARDS.v0 + 2 + r * 2.6} }

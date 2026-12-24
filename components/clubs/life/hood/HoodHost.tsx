@@ -237,7 +237,7 @@ import {freshAct, RECENT, recentOf, withRecent} from '@/lib/life/hood/story/fres
 import {gameAfterTalk, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
-import {reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
+import {designOf, reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
 import {decalFlag, sprayedFlag, wallDue} from '@/lib/life/hood/story/tracks'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {isYellowHex} from '@/lib/isYellow'
@@ -3425,7 +3425,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {cafeTable && <CafeRoom things={club.things ?? undefined} club={club.id} year={yearOf(club.born,age)} age={age} seed={cafeDay} at={cafeTable} reduced={reducedEff} save={saveRound} paid={play.state.flags['club:win']===cafeDay} rival={names.mate ?? hoodWord('hood.who.mate')} record={recordOf(play.state.flags)} face={faceOf('mate')} cue={cue}
         vote={String(play.state.flags['club:vote']??'')} team={String(play.state.flags['club:team']??'')} tallies={{quiz: String(play.state.flags['club:quiz']??''), paper: String(play.state.flags['club:paper']??''), road: String(play.state.flags['club:road']??'')}} back={() => setCafeTable(null)}
         onAlbum={club.things?.cards.length ? () => { setCafeTable(null); if (age >= ULTRAS.bar.ages[0] && age <= ULTRAS.bar.ages[1]) openScript(ultraTalk('bar')); else go({t: 'open', to: 'album'}) } : null} />}
-      {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
+      {screen === 'spray' && <SprayWall w={w} palette={sprayPal} design={designOf(playRef.current.plan?.split('/')[0])} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
       {firstLine && <div key={firstLine.id} className={css.lgFirst} role="status" data-life="hood-first" data-on={firstLine.key.slice(11)}><b>{w('hood.first.label')}</b><span>{w(firstLine.key)}</span><button type="button" className="min-h-tap" onClick={() => setFirstLine(null)}>{w('hood.first.close')}</button></div>}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}

@@ -84,7 +84,7 @@ export type ClothScene = {k: 'cloth'; seed: number; roller: {u: number; v: numbe
 /** the end as one picture (mosaic.ts): every card from its plain side (0) to its painted one (1) */
 export type MosaicScene = {k: 'mosaic'; card: Float32Array; wrong: readonly {u: number; v: number; fixed: number}[]; hand: {u: number; v: number} | null; gust: {u: number; v: number; k: number; held: number; saved: boolean} | null; flash: number; roar: number}
 /** the hand press on its table (press.ts) */
-export type PressScene = {k: 'press'; phase: 'square' | 'turn' | 'jam' | 'cut' | 'done'; sheet: {x: number; r: number; in: number}; wheel: number; speed: number; heat: number; fed: number; good: number; blots: number; pulled: number; cuts: number; knife: number; /** seconds since the paper went up, or -1 */ throwT: number}
+export type PressScene = {k: 'press'; phase: 'square' | 'turn' | 'jam' | 'cut' | 'done'; sheet: {x: number; r: number; in: number}; wheel: number; speed: number; heat: number; fed: number; good: number; blots: number; pulled: number; cuts: number; knife: number; /** seconds since the paper went up, or -1 */ throwT: number; /** too little was printed to throw up: how many; null: there was enough */ few: number | null}
 /** he faces the end with the megaphone (capo.ts) */
 export type CapoScene = {k: 'capo'; lift: readonly number[]; roar: number; look: number; face: 0 | 1 | 2; beat: number; near: number; window: number; call: number; answer: {block: 0 | 1 | 2; k: number; good: boolean} | null}
 /** the board he sells across (stall.ts): what is on it, what is in his hand, and what each of them is waiting for */

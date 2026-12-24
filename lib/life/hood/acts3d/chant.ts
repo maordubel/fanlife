@@ -149,7 +149,7 @@ export const CHANT_DEF: Act3dDef<ChantS> = {
       ...(!won && a > 0.03 ? {reachR: {u: 0.36 + l * 0.7, y: 0.95 + 0.98 * a, v: 0.42 - 0.12 * a}, reachL: {u: -0.36 + l * 0.7, y: 0.95 + 0.98 * a, v: 0.42 - 0.12 * a}} : {})}} },
   cast: s => { if (!s.lead) return [...rowFans(s), {who: 'mate', at: {...IN_ROW, u: -0.95}, face: Math.PI - 0.12, pose: {speed: 0, celebrate: s.lift[1] > 0.5, joy: s.roar, mood: s.roar > 0.5 ? 'laugh' : 'smile'}}]
     const hit = s.phase === 'hold' && !ripe(s) ? Math.abs(Math.sin(s.phaseT * 9)) : 0
-    return [{who: 'mate', at: {u: 1.35, y: 0, v: 1.1}, face: -0.05, pose: {speed: 0, effort: hit, joy: s.roar, mood: 'smile', grip: 1, reachR: {u: 1.5, y: 1.0 + 0.4 * (1 - hit), v: 1.5}, reachL: {u: 1.18, y: 1.4 - 0.35 * (1 - hit), v: 1.5}}}] },
+    return [{who: 'mate', at: {u: 1.35, y: 0, v: 1.1}, face: -0.05, pose: {speed: 0, effort: hit, joy: s.done && !s.inTime ? 1 : s.roar, mood: s.done && !s.inTime ? 'laugh' : 'smile', grip: 1, reachR: {u: 1.5, y: 1.0 + 0.4 * (1 - hit), v: 1.5}, reachL: {u: 1.18, y: 1.4 - 0.35 * (1 - hit), v: 1.5}}}] },
   // the lens rises with them
   cam: (s, aspect) => { const up = (s.lift[0] + s.lift[1] + s.lift[2]) / 3, tall = aspect < 1
     // in the row: in front of him, his face and the people round him; it backs off as they join, until the whole end is in it

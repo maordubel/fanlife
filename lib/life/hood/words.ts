@@ -206,9 +206,9 @@ const EN = {
   'hood.studio.share.go': 'Back to the end',
   'hood.studio.share.alt': 'Your display over the end',
   // end of the workshop
-  'hood.spray.kicker': 'The wall', 'hood.spray.goal.0': 'The outline first', 'hood.spray.goal.1': 'Now fill it', 'hood.spray.goal.2': 'A stroke of light across it', 'hood.spray.hint': '“Shake it till it rattles. Close is sharp, far is soft. Don’t stop on one spot.”',
-  'hood.spray.shake': 'Shake', 'hood.spray.card': 'Card', 'hood.spray.lift': 'Lift card', 'hood.spray.tap': 'Tap way', 'hood.spray.next': 'Next colour', 'hood.spray.done': 'Step back', 'hood.spray.near': 'Close', 'hood.spray.far': 'Far', 'hood.spray.distance': 'How far from the wall',
-  'hood.spray.can': 'Paint left', 'hood.spray.shaken': 'Shaken', 'hood.spray.wall': 'The wall, to spray on: drag to spray', 'hood.spray.place': 'Tap the wall to put the card down',
+  'hood.spray.kicker': 'The wall', 'hood.spray.goal.0': 'Spray along the chalk', 'hood.spray.goal.1': 'Now fill it', 'hood.spray.goal.2': 'Spray over the card', 
+  'hood.spray.shake': 'Shake', 'hood.spray.low': 'Shake the can', 'hood.spray.tap': 'Spray it for me', 
+  'hood.spray.wall': 'The wall, to spray on: drag to spray', 
   'hood.spray.react.clean': '“Look at that. They’ll all see it on the way up.”', 'hood.spray.react.clean.drips': '“It ran a bit. It looks better for it.”', 'hood.spray.react.part': '“Half done’s still ours. Leave it.”', 'hood.spray.react.part.drips': '“It’s running. Leave it, it’s ours.”', 'hood.spray.react.out': '“Out of paint already? It’s still a start.”',
   'hood.ind.trust.up': '+{n} trust with {who}', 'hood.ind.trust.down': '−{n} trust with {who}', 'hood.ind.keep': 'Into the Box: {thing}', 'hood.ind.gave': 'Given away: {thing}',
   'hood.ind.promise.made': 'Promise recorded', 'hood.ind.promise.kept': 'Promise kept', 'hood.ind.promise.broken': 'Promise broken', 'hood.ind.owner': '{thing} is {who}’s now',

@@ -33,6 +33,14 @@ const cellAt = (u: number, v: number): number => { const i = Math.floor((u + CLO
 export const onCloth = (u: number, v: number): boolean => cellAt(u, v) >= 0
 export const isWet = (s: Pick<ClothS, 'paint' | 't'>, u: number, v: number): boolean => { const c = cellAt(u, v); return c >= 0 && s.paint[c]! >= 0 && s.t - s.paint[c]! < ROLL.wet }
 export const covered = (s: Pick<ClothS, 'n'>): number => s.n / CELLS
+/** where it stayed white: the middle of the barest square metre and a half */
+export function bare(s: Pick<ClothS, 'paint'>): L3 {
+  let best = 0, at: L3 = {u: 0, y: 0, v: (CLOTH.v0 + CLOTH.v1) / 2}
+  for (let j = 2; j < CLOTH.rows - 2; j += 2) for (let i = 2; i < CLOTH.cols - 2; i += 2) { let n = 0
+    for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (s.paint[(j + y) * CLOTH.cols + i + x]! < 0) n++
+    if (n > best) { best = n; at = {u: (i + 0.5) * CELL.w - CLOTH.u, y: 0, v: CLOTH.v0 + (j + 0.5) * CELL.h} } }
+  return at
+}
 
 export function clothStart(o: {act: ClothS['act']; seed: number; level: number}): ClothS {
   const next = seeded(o.seed)
@@ -141,7 +149,8 @@ export const CLOTH_DEF: Act3dDef<ClothS> = {
   hero: s => { const walking = s.speed > 0.15, c = Math.cos(s.me.r), q = Math.sin(s.me.r)
     return {at: {u: s.me.u, y: 0, v: s.me.v}, face: s.me.r, pose: {speed: s.speed, effort: walking ? 0.4 : 0.1, lean: 0.1, grip: 1, mood: s.endT ? 'laugh' : 'neutral', celebrate: s.endT > 0 && covered(s) > 0.9,
       ...(s.endT ? {} : {reachR: {u: s.me.u - 0.2 * c + 0.22 * q, y: 1.0, v: s.me.v - 0.2 * q - 0.22 * c}, reachL: {u: s.me.u - 0.12 * c - 0.18 * q, y: 1.12, v: s.me.v - 0.12 * q + 0.18 * c}})}} },
-  cast: s => s.mates.map((m, i) => ({who: i ? 'neighbour' : 'mate', at: {u: m.u, y: 0, v: m.v}, face: m.r, pose: {speed: s.endT ? 0 : ROLL.mates, effort: 0.3, lookDown: 0.5, celebrate: s.endT > 0 && covered(s) > 0.9, mood: 'smile' as const}})),
+  // it dried with a white strip in it: they stand, and look at it, and one of them points
+  cast: s => s.endT > 0 && covered(s) < 0.85 ? s.mates.map((m, i) => { const b = bare(s); return {who: i ? 'neighbour' : 'mate', at: {u: m.u, y: 0, v: m.v}, face: Math.atan2(b.u - m.u, b.v - m.v), pose: {speed: 0, lookDown: 0.45, gesture: i ? null : 'point' as const, mood: 'worried' as const}} }) : s.mates.map((m, i) => ({who: i ? 'neighbour' : 'mate', at: {u: m.u, y: 0, v: m.v}, face: m.r, pose: {speed: s.endT ? 0 : ROLL.mates, effort: 0.3, lookDown: 0.5, celebrate: s.endT > 0 && covered(s) > 0.9, mood: 'smile' as const}})),
   // from over the door: all of the cloth is in it, and it does not move (the picture that wakes up is the game)
   cam: (_, aspect) => (aspect < 1 ? {at: {u: 0, y: 19.6, v: -5.4}, look: {u: 0, y: 0, v: 5.1}, fov: 55, rate: 4} : {at: {u: 0, y: 11.4, v: -5.2}, look: {u: 0, y: 0, v: 5.2}, fov: 46, rate: 4}),
 }

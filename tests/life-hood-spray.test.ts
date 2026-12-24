@@ -1,7 +1,7 @@
 /** LIFE · THE WALL: the graffiti piece is the real act (spray.ts) — and every club's track has its wall. */
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {SPRAY, SPRAY_FEEL, DECAL_RE, SPRAY_H, SPRAY_W, decalOf, designCells, newSpray, nextLayer, placeStencil, shake, sprayPalette, sprayResult, sprayStep, tapLayer, type SprayState} from '@/lib/life/hood/spray'
+import {SPRAY, SPRAY_FEEL, DECAL_RE, SPRAY_H, SPRAY_W, decalOf, designCells, designOf, layerCover, newSpray, nextCan, nextLayer, sprayFlow, placeStencil, shake, sprayPalette, sprayResult, sprayStep, tapLayer, type SprayState} from '@/lib/life/hood/spray'
 import {TRACKS, WALLS, wallDue, wallId} from '@/lib/life/hood/story/tracks'
 import {missionById} from '@/lib/life/hood/story/director'
 import {failOf} from '@/lib/life/hood/story/miss'
@@ -60,6 +60,16 @@ describe('the piece', () => {
     expect(['clean', 'part']).toContain(r.grade)
     // a full can at full pressure is a few seconds short of a quarter minute: three of them are the piece's half minute
     expect(SPRAY.canSeconds * 3).toBeGreaterThanOrEqual(20); expect(SPRAY.canSeconds * 3).toBeLessThanOrEqual(60)
+  })
+  it('a wall for somebody is a scarf, the wall of the end is the ring; both come up the tap way', () => {
+    expect(designOf('oly-wall')).toBe('scarf'); expect(designOf('the-wall')).toBe('ring'); expect(designOf(null)).toBe('ring')
+    for (const d of ['ring', 'scarf'] as const) { const s = newSpray(d); for (const l of [0, 1, 2] as const) { expect(designCells(l, d), d).toBeGreaterThan(10); if (l === 2) expect(s.stencil).not.toBeNull(); tapLayer(s); expect(layerCover(s, l), `${d} ${l}`).toBeGreaterThanOrEqual(SPRAY.enough); if (l < 2) nextCan(s) }
+      expect(sprayResult(s).grade, d).toBe('clean') }
+  })
+  it('it goes on by itself: a colour that is up brings the next can, the last one ends it, and an empty can never holds him', () => {
+    const s = newSpray('scarf'); expect(sprayFlow(s, 1)).toBeNull()
+    s.covered[0] = true; expect(sprayFlow(s, 0.1)).toBeNull(); expect(sprayFlow(s, 1)).toBe('next'); nextCan(s); expect(s.layer).toBe(1); expect(sprayFlow(s, 1)).toBeNull()
+    s.can[1] = 0; expect(sprayFlow(s, 1)).toBe('next'); nextCan(s); expect(s.stencil?.shape).toBe('bars'); s.covered[2] = true; expect(sprayFlow(s, 1)).toBe('done')
   })
   it('paint that ran out before the outline is the soft slip', () => {
     const s = newSpray(); shake(s, 1); for (let k = 0; k < 3000 && s.can[0]! > 0; k++) sprayStep(s, {dt: 1 / 60, at: {x: 2, y: 2}, dist: 1})

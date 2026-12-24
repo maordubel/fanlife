@@ -212,6 +212,8 @@ export function sprayCell(p: L3 | null, cols: number, rows: number): {x: number;
   const {u, y, w, h} = SPRAY3.piece, x = ((p.u - (u - w / 2)) / w) * cols, yy = ((y + h / 2 - p.y) / h) * rows
   return x < -2 || x > cols + 2 || yy < -2 || yy > rows + 2 ? null : {x: clamp(x, 0, cols - 0.01), y: clamp(yy, 0, rows - 0.01)}
 }
+/** the other way: a cell of the piece → where it is on the wall */
+export const sprayPoint = (c: {x: number; y: number}, cols: number, rows: number): L3 => { const {u, y, w, h} = SPRAY3.piece; return {u: u - w / 2 + (c.x / cols) * w, y: y + h / 2 - (c.y / rows) * h, v: sprayPlane.d} }
 /** the wall's frame: the piece on the bricks, him at it with the can up where his finger sprays */
 export function sprayFrame(o: {anchor: Anchor; aspect: number; center?: {x: number; y: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; t: number; still: boolean; entry: {k: number; from: L3} | null}): ArenaFrame {
   const cam = sprayLens(o.aspect, o.center), hand = o.aim ? {u: o.aim.u * 0.55, y: clamp(o.aim.y, 0.9, 2.1), v: SPRAY3.wallV - 0.75} : {u: 0.25, y: 1.25, v: 0.45}
