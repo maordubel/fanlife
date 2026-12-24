@@ -31,7 +31,7 @@ CC0 = {'licence': 'CC0 1.0', 'licenceUrl': 'https://creativecommons.org/publicdo
 SETS = {
     # name: (site, id, maps {kind: file}, metres per tile, target mean, saturation)
     'terrazzo-il': ('ambientCG', 'Tiles040', {'color': 'Tiles040_1K-JPG_Color.jpg', 'normal': 'Tiles040_1K-JPG_NormalGL.jpg', 'rough': 'Tiles040_1K-JPG_Roughness.jpg'}, 1.6, 0.6, 0.5),
-    'terrazzo-gr': ('ambientCG', 'Terrazzo005', {'color': 'Terrazzo005_1K-JPG_Color.jpg', 'normal': 'Terrazzo005_1K-JPG_NormalGL.jpg', 'rough': 'Terrazzo005_1K-JPG_Roughness.jpg'}, 1.2, 0.6, 0.6),
+    'terrazzo-gr': ('ambientCG', 'Terrazzo005', {'color': 'Terrazzo005_1K-JPG_Color.jpg', 'normal': 'Terrazzo005_1K-JPG_NormalGL.jpg', 'rough': 'Terrazzo005_1K-JPG_Roughness.jpg'}, 0.8, 0.6, 0.6),
     'tile': ('ambientCG', 'Tiles107', {'color': 'Tiles107_1K-JPG_Color.jpg', 'normal': 'Tiles107_1K-JPG_NormalGL.jpg', 'rough': 'Tiles107_1K-JPG_Roughness.jpg'}, 1.05, 0.85, 0.2),
     'concrete': ('ambientCG', 'Concrete031', {'color': 'Concrete031_1K-JPG_Color.jpg', 'normal': 'Concrete031_1K-JPG_NormalGL.jpg', 'rough': 'Concrete031_1K-JPG_Roughness.jpg'}, 2.0, 0.42, 0.3),
     'paint': ('ambientCG', 'Concrete034', {'color': 'Concrete034_1K-JPG_Color.jpg', 'normal': 'Concrete034_1K-JPG_NormalGL.jpg', 'rough': 'Concrete034_1K-JPG_Roughness.jpg'}, 2.0, 0.8, 0.1),

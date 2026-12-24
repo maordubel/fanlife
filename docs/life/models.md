@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-371 models. 88 of them are named by no file of the game's code: the first place to look for something new.
+371 models. 89 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -244,7 +244,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/fire-alarm` | fire, alarm | any | every club | 1623 | 225 | 0.1 · 0.14 · 0.03 | venueDress |
 | `props/fluorescent` | fluorescent | any | every club | 2143 | 216 | 0.91 · 0.04 · 0.65 | venueDress |
 | `props/folding-stool` | folding, stool | any | every club | 1800 | 259 | 0.53 · 0.44 · 0.55 | venueDress, district |
-| `props/food-cans` | food, cans | any | every club | 1348 | 219 | 0.14 · 0.08 · 0.05 | venueDress |
+| `props/food-cans` | food, cans | any | every club | 1348 | 219 | 0.14 · 0.08 · 0.05 | **not named in code** |
 | `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, shop, shopSet +19 |
 | `props/frame-fancy` | frame, fancy | any | every club | 938 | 273 | 0.6 · 0.46 · 0.02 | venueDress, home, venue |
 | `props/frame-hanging` | frame, hanging | any | every club | 1602 | 295 | 0.75 · 0.5 · 0.03 | venueDress, venue |

@@ -423,7 +423,8 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const lamp = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.26, 0.2, 16, 1, true)), keep(std(lk.warm ? '#d9c7a6' : '#e6e8ea', {side: THREE.DoubleSide, emissive: new THREE.Color(lk.warm ? '#ffcf91' : '#e8f0f6'), emissiveIntensity: 0.5})))
     lamp.position.set(mx, top - 0.55, mz); lamp.userData.role = 'cut'; scene.add(lamp); hung.push(lamp) } }
   { const shut = p.rooms.filter(r => !r.open), shade = contactShade(shut, [...p.things.filter(q => q.h > 0.3 && !/wall|window|door|clock/.test(q.shape)), ...p.dress.flatMap(q => q.rect ? [q.rect] : [])]
-      .filter(q => shut.some(r => q.x0 >= r.x0 - 0.1 && q.x1 <= r.x1 + 0.1 && q.z0 >= r.z0 - 0.1 && q.z1 <= r.z1 + 0.1)), y + 0.016, keep)
+      .filter(q => shut.some(r => q.x0 >= r.x0 - 0.1 && q.x1 <= r.x1 + 0.1 && q.z0 >= r.z0 - 0.1 && q.z1 <= r.z1 + 0.1)), y + 0.016, keep, {gaps: [{x0: p.door.x - p.door.w / 2, x1: p.door.x + p.door.w / 2, z0: fz - 0.5, z1: fz + 0.5},
+      ...p.rooms.slice(0, -1).map(r => { const e = d > 0 ? r.z1 : r.z0, dx = (L.x0 + L.x1) / 2; return {x0: dx - 0.8, x1: dx + 0.8, z0: e - 0.4, z1: e + 0.4} })]})
     if (shade) scene.add(shade) }
   if (balls.length) { const bm = keep(std('#efe8d8', {roughness: 0.8})), bg = keep(new THREE.IcosahedronGeometry(0.11, 1)); for (const b of balls) { const m = new THREE.Mesh(bg, bm); m.position.copy(b); scene.add(m) } }
   void second

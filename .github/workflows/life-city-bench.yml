@@ -15,7 +15,12 @@ on:
       # every file that lays a line into three's own shaders for the city: a bad one leaves the trees undrawn (24.12.2026)
       - 'lib/life/rush-render/look/city*.ts'
       - 'lib/life/rush-render/look/horizon.ts'
-      - 'lib/life/rush-render/look/bloomfieldAsset.ts'
+      - 'lib/life/rush-render/look/bloomfield*.ts'
+      - 'lib/life/rush-render/look/fleet.ts'
+      - 'lib/life/rush-render/look/vehicleFinish.ts'
+      - 'lib/life/rush-render/look/dusk.ts'
+      - 'lib/life/rush-render/look/flowStreet.ts'
+      - 'lib/life/rush-render/surfaces.ts'
       - 'lib/life/rush-render/look/town.ts'
       - 'lib/life/rush-render/look/props.ts'
       - 'lib/life/rush-render/look/wideCity.ts'

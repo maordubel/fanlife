@@ -187,7 +187,8 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: R.hall.z0, z1: p.door.z - 0.6}, y, top))
   cutWall(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z + 0.6, z1: R.hall.z1}, y, top))
   hang(put(paper, {x0: p.wallX - T, x1: p.wallX, z0: p.door.z - 0.6, z1: p.door.z + 0.6}, y + 2.15, top))
-  hang(put(keep(std('#efe9dc', {roughness: 0.95})), {x0: all.x0 - T, x1: R.hall.x1, z0: all.z0 - T, z1: all.z1 + T}, top, top + 0.1))  // the ceiling
+  // (it gives back a little of the room: the lamps stand above it, and its underside would be black at night)
+  hang(put(keep(std('#efe9dc', {roughness: 0.95, emissive: '#efe0d4', emissiveIntensity: 0.16})), {x0: all.x0 - T, x1: R.hall.x1, z0: all.z0 - T, z1: all.z1 + T}, top, top + 0.1))  // the ceiling
 
   /* what the plan stands in the rooms: furniture with legs, tops and backs, not blocks */
   const wood = (hex: string) => keep(std(hex, {roughness: 0.6}))

@@ -103,7 +103,7 @@
   },
   "terrazzo-gr": {
    "source": "Terrazzo005",
-   "metres": 1.2,
+   "metres": 0.8,
    "maps": {
     "color": {
      "1024": "terrazzo-gr-color-1024.webp",

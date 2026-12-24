@@ -6442,9 +6442,7 @@
     0.05
    ],
    "source": "https://polyhaven.com/a/russian_food_cans_01",
-   "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
-   ]
+   "usedIn": []
   },
   {
    "id": "props/frame",

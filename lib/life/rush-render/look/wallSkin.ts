@@ -34,7 +34,7 @@ export function wallSkin(std: (c: THREE.ColorRepresentation, o?: THREE.MeshStand
       if (room) {
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vWallH;').replace('#include <project_vertex>', '#include <project_vertex>\nvWallH = wallP.y;')
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vWallH;').replace('#include <map_fragment>', `#include <map_fragment>
-diffuseColor.rgb *= mix(0.74, 1.0, smoothstep(${(room.y - 0.05).toFixed(3)}, ${(room.y + 0.75).toFixed(3)}, vWallH)) * mix(0.8, 1.0, smoothstep(${(room.top + 0.02).toFixed(3)}, ${(room.top - 0.8).toFixed(3)}, vWallH));`)
+diffuseColor.rgb *= mix(0.74, 1.0, smoothstep(${(room.y - 0.05).toFixed(3)}, ${(room.y + 0.75).toFixed(3)}, vWallH)) * mix(0.8, 1.0, 1.0 - smoothstep(${(room.top - 0.8).toFixed(3)}, ${(room.top + 0.02).toFixed(3)}, vWallH));`)
       }
       sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
 vec4 wallP = vec4(position, 1.0);
