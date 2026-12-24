@@ -100,7 +100,9 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   // when he walks on (playtest r5: the corner's fan beside Ofir). The stranger steps back along the pavement instead.
   const room = (x: number, z: number): number => people.some(p => Math.hypot(p.x - x, p.z - z) < 1.8) ? z + 2.4 : z
   const stand = (x: number, z: number, o: Partial<Look> = {}) => standers.push({x, z: room(x, z), face: r() * 6.28, look: look(r, {kit: r() < 0.85, scarf: r() < 0.7, ...o}), role: 'fan'})
-  for (let i = 0; i < 26; i++) { const sd = r() < 0.5 ? -1 : 1; stand(sd * (1.7 + r() * 7.3), gateZ + 6 + r() * 9) }
+  { const from = standers.length
+    for (let i = 0; i < 26; i++) { const sd = r() < 0.5 ? -1 : 1; stand(sd * (1.7 + r() * 7.3), gateZ + 6 + r() * 9) }
+    for (const s of standers.slice(from)) s.crew = 'gate' }
   for (const c of crossings) for (const sd of [-1, 1]) { stand(sd * (walk - 1.6), c + 8.6 + r()); if (r() < 0.6) stand(sd * (walk + 2 + r() * 12), c + (r() < 0.5 ? -4.6 : 4.6)) }
   for (let i = 0; i < 5; i++) stand(school.x - 3 + i * 1.5 + r() * 0.6, school.z + 1.6 + r() * 1.5, {size: 0.78, kit: true})
   // the court beside the second side street (places/court.ts): the children who are always on it stand inside its lines
@@ -121,7 +123,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   /* the school behind its gate: the children in the yard at break (their own stream: nobody else on the street moves) */
   const yard = schoolPlan(school), yr = rng(seed ^ 6045697), yardFrom = standers.length
-  for (const k of yardChildren(yard, yr)) standers.push({x: k.x, z: k.z, face: k.face, look: look(yr, {size: k.size, kit: yr() < 0.5, scarf: false, cap: false, beard: false}), role: 'fan'})
+  for (const k of yardChildren(yard, yr)) standers.push({x: k.x, z: k.z, face: k.face, look: look(yr, {size: k.size, kit: yr() < 0.5, scarf: false, cap: false, beard: false}), role: 'fan', crew: 'yard'})
   const yardKids = standers.slice(yardFrom)
 
   /* the two shops on the street nearest the ground (places/shop.ts): the club's own and FAN LIFE's, walked into off the pavement */
@@ -164,7 +166,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   const meta: HoodMeta = {
     cast: castAt,
-    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), yardKids,
+    stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), crews: standers.filter(s => s.crew), yardKids,
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [
       {id: 'home', key: 'hood.place.home', x: door.x + 2, z: door.z, r: 14},

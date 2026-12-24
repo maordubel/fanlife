@@ -16,6 +16,7 @@ import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
+import {leoforosParts, leoforosSigns, wallSpots} from './leoforosOutside'
 import {districtGates, GROUND_SIDES, bearingIn, type StandGate} from '@/lib/life/hood/district/standGates'
 import {bloomfieldEra, groundEra} from '@/lib/life/hood/district/groundEra'
 import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
@@ -1048,6 +1049,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     const facade = (pos:number[],uv:number[],idx:number[],bottom:number,height:number,tile:number,only?:(a:V,b:V)=>boolean)=>{
       for(const {a,b,bottom:y,u,length} of frontage(closed,door,bottom)){
         if(only && !only(a,b)) continue
+        if(y>=height) continue // a low band never crosses a doorway: its lintel starts above the band
         const k=pos.length/3, l=u/tile, r=(u+length)/tile, v=(y-bottom)/tile, h=(height-bottom)/tile
         pos.push(a.x,y,a.z,b.x,y,b.z,b.x,height,b.z,a.x,height,a.z)
         uv.push(l,v,r,v,r,h,l,h)
@@ -1110,7 +1112,10 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         for (const y of [1.08, 0.22]) bar.push({x: bx, y, z: bz, ry: q.ry, sx: 0.05, sy: 0.05, sz: 6})
         for (let k = -6; k <= 6; k++) bar.push({x: bx + Math.sin(q.ry) * k * 0.48, y: 0.6, z: bz + Math.cos(q.ry) * k * 0.48, ry: q.ry, sx: 0.035, sy: k % 6 === 0 ? 1.2 : 0.86, sz: 0.035})
       }
-      batch(envelope, keep, box.clone(), std('#d2d0cb', {roughness: 0.95, map: x.cityTex?.(x.town === 'tlv' ? 'worker:panoBloomGate--tile' : 'concrete', 2, 1) ?? null}), pil, !lite, 'district-ground-pillars')
+      // (a pier is ten metres high and under one wide: the concrete repeats up it, or it is drawn out into the grain of a plank)
+      const pier = x.cityTex?.(x.town === 'tlv' ? 'worker:panoBloomGate--tile' : 'concrete', 2, 1) ?? null
+      if (pier && d.club === 'panathinaikos') pier.repeat.set(0.35, 3.6)
+      batch(envelope, keep, box.clone(), std(d.club === 'panathinaikos' ? '#cbcac6' : '#d2d0cb', {roughness: 0.95, map: pier}), pil, !lite, 'district-ground-pillars')
       // THE WORKER's walk under the stand (panoBloomWalk2, undercroft): each pillar's foot painted darker to head height
       batch(envelope, keep, box.clone(), std('#6f7072', {roughness: 0.9}), pil.map(p => ({...p, y: 0.95, rz: 0, sx: 1.02, sy: 1.9, sz: 1.02, x: p.x - Math.sin(p.rz ?? 0) * 0 })), false, 'district-ground-pillar-feet')
       // Leoforos: the stands' backs on Alexandras are a street wall of their own, the club's green steel gates and the shops
@@ -1139,24 +1144,30 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         }
         batch(envelope,keep,box.clone(),std('#c9c7bc'),beams,!lite,'leoforos-roof')
         batch(envelope,keep,box.clone(),std('#28553c'),edges,false,'leoforos-fascia')
-        const gates: Put[] = [], shut: Put[] = [], rail: Put[] = []; let n = 0
-        for (const q of every(closed, 7.5, 0)) {
-          const gate = n++ % 3 === 0, o = out(q)
-          if(atEntrance(q,door,2.4))continue
-          const bay = {x:q.x+q.nx*o*.1,z:q.z+q.nz*o*.1,ry:q.ry}
-          if(!gate) shut.push({...bay,y:1.4,sx:.12,sy:2.8,sz:4.2})
-          else {
-            gates.push({...bay,y:1.7,sx:.12,sy:3.4,sz:3})
-            if(!lite)for(let k=-4;k<=4;k++) rail.push({...bay,x:bay.x+q.nx*o*.09+Math.sin(q.ry)*k*.32,
-              z:bay.z+q.nz*o*.09+Math.cos(q.ry)*k*.32,y:1.65,sx:.08,sy:3.3,sz:.045})
-          }
-        }
+        // the gates, the shops under the stand, the writing on the wall (look/leoforosOutside.ts)
+        const rail: Put[] = []
+        const spots = wallSpots(closed, every(closed, 7.5, 0), out({nx: 0, nz: 0}), p => atEntrance(p, door, 0.4))
+        const parts = leoforosParts(spots, lite)
+        // the club's name over the two long backs
+        for (let i = 1; i < closed.length; i++) { const a = closed[i - 1]!, b = closed[i]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 65) continue
+          const o = out({nx: 0, nz: 0}); parts.signs.push({at: {x: (a.x + b.x) / 2, z: (a.z + b.z) / 2, ry: Math.atan2(b.x - a.x, b.z - a.z), out: {x: (b.z - a.z) / L * o, z: -(b.x - a.x) / L * o}}, u: 0, y: 8.4, w: 25.6, h: 2, off: 0.06, cell: 'name'}) }
         for(const q of every(closed,2,0)){
           const o=out(q), bay={x:q.x+q.nx*o*.15,z:q.z+q.nz*o*.15,ry:q.ry}
           rail.push({...bay,y:11.5,sx:.07,sy:1,sz:.07},{...bay,y:12,sx:.08,sy:.08,sz:2.05})
         }
-        batch(envelope, keep, box.clone(), std('#1f6a3c', {metalness: 0.35, roughness: 0.5}), gates, false, 'district-ground-gates')
-        batch(envelope, keep, box.clone(), std('#9a9da2', {metalness: 0.4, roughness: 0.6, map: x.cityTex?.('shutter', 1.5, 1) ?? null}), shut, false, 'district-ground-shops')
+        // the wall painted to the hip, worn through where shoulders pass
+        const dp: number[] = [], du: number[] = [], di: number[] = []
+        facade(dp, du, di, 0, 1.05, 2)
+        for (let i = 0; i < dp.length; i += 12) { const L = Math.hypot(dp[i + 3]! - dp[i]!, dp[i + 5]! - dp[i + 2]!) || 1, o = out({nx: 0, nz: 0}), nx = (dp[i + 5]! - dp[i + 2]!) / L * o * 0.03, nz = -(dp[i + 3]! - dp[i]!) / L * o * 0.03; for (let k = 0; k < 4; k++) { dp[i + k * 3]! += nx; dp[i + k * 3 + 2]! += nz } }
+        const dado = new THREE.Mesh(keep(geo(dp, du, di)), keep(new THREE.MeshStandardMaterial({color: '#74b189', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.85, side: THREE.DoubleSide})))
+        dado.name = 'leoforos-dado'; dado.receiveShadow = true; envelope.add(dado)
+        batch(envelope, keep, box.clone(), std('#2b7a4a', {metalness: 0.25, roughness: 0.55}), parts.steel, false, 'district-ground-gates')
+        batch(envelope, keep, box.clone(), std('#1f5c37', {metalness: 0.3, roughness: 0.45}), parts.bars, false, 'leoforos-gate-frames')
+        batch(envelope, keep, box.clone(), std('#b4b1a9', {roughness: 0.95}), parts.stone, !lite, 'leoforos-surrounds')
+        batch(envelope, keep, box.clone(), std('#9a9da2', {metalness: 0.4, roughness: 0.6, map: x.cityTex?.('shutter', 1.5, 1) ?? null}), parts.shutter, false, 'district-ground-shops')
+        batch(envelope, keep, box.clone(), std('#2b2f2d', {metalness: 0.5, roughness: 0.5}), parts.iron, false, 'leoforos-iron')
+        batch(envelope, keep, box.clone(), std('#f3e7d2', {roughness: 0.6, emissive: new THREE.Color('#ffd2b8'), emissiveIntensity: x.night ? 1.1 : 0.12}), parts.lamp, false, 'leoforos-lamps')
+        const signs = leoforosSigns(parts.signs, keep); if (signs) envelope.add(signs)
         batch(envelope, keep, box.clone(), std('#2a7a48', {metalness: 0.3, roughness: 0.5}), rail, false, 'district-ground-rail')
       }
       // the stand's own wall behind the pillars: worn stone, red steel doors, the blue-and-white kerb at the road (bloomOldGates;
@@ -1198,8 +1209,10 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     // green runs right up to the ground's wall)
     // (and Leoforos's: a flat lawn ran round its walls)
     if (d.club === 'panathinaikos' || (d.club === 'hapoel-tel-aviv' && !newFace)) {
+      // (Leoforos's map gives the pitch, not the walls: its paving goes round the walls drawn above)
+      const gs = d.club === 'panathinaikos' ? ring : mapped, spread = d.club === 'panathinaikos' ? 15 : 26
       const mx = gs.reduce((a, p) => a + p.x, 0) / gs.length, mz = gs.reduce((a, p) => a + p.z, 0) / gs.length
-      const edge = gs.map(p => { const L = Math.hypot(p.x - mx, p.z - mz), k = 1 + 26 / L; return {x: mx + (p.x - mx) * k, z: mz + (p.z - mz) * k} })
+      const edge = gs.map(p => { const L = Math.hypot(p.x - mx, p.z - mz), k = 1 + spread / L; return {x: mx + (p.x - mx) * k, z: mz + (p.z - mz) * k} })
       const tri = THREE.ShapeUtils.triangulateShape(edge.map(q => new THREE.Vector2(q.x, q.z)), []), ap = new THREE.Mesh(keep(geo(edge.flatMap(q => [q.x, 0.026, q.z]), edge.flatMap(q => [q.x / 8, q.z / 8]), tri.flatMap(([a, b, c]) => [a!, c!, b!]))),
         keep(new THREE.MeshStandardMaterial({color: '#c6c6c4', map: x.cityTex?.('asphalt', 7, 8) ?? null, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2})))
       ap.name = 'district-ground-forecourt'; ap.receiveShadow = true; envelope.add(ap)

@@ -113,6 +113,7 @@ import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
 import {OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
 import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} from '@/lib/life/hood/daylight'
 import {groundFull} from '@/lib/life/hood/groundDay'
+import {crewsNow} from '@/lib/life/hood/crews'
 import {cityAir, greenAt, roomKind, soundScene} from '@/lib/life/hood/soundScene'
 import {direct, moodOf, musicMoment, musicPlace, type MusicPlace} from '@/lib/life/hood/music'
 import {setSfxSink} from '@/lib/life/hood/sfx'
@@ -145,7 +146,7 @@ import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
 import {homeUse, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
 import {inYard, schoolRoomAt, schoolUse, type SchoolUse} from '@/lib/life/hood/places/school'
-import {SWAP_FLAG, deskIsHis, swapKey, swapState, yardOpen} from '@/lib/life/hood/school'
+import {SWAP_FLAG, deskIsHis, swapKey, swapState} from '@/lib/life/hood/school'
 import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {bridgeDue, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmHasScore, filmSays, filmScoreAt, filmShotAt, filmWith, isBridge, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
@@ -2435,9 +2436,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           { const ig = !!sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z)); setInGround(v => v === ig ? v : ig) }
           setStandZone(z0 => (z0 === z ? z0 : z)); if ((z === 'walkway' || !sp) && !walkInRef.current?.floor) walkInRef.current = null } }
       // after school hours nobody is in the yard: its children leave the level too (a stander is solid in the sim)
-      if (fno % 30 === 0 && level.hood?.yardKids?.length) { const kids = level.hood.yardKids, open = yardOpen(clockRef.current), here = level.standers.includes(kids[0]!)
-        if (!open && here) { const set = new Set(kids); for (let i = level.standers.length - 1; i >= 0; i--) if (set.has(level.standers[i]!)) level.standers.splice(i, 1) }
-        else if (open && !here) level.standers.push(...kids) }
+      if (fno % 30 === 0) { const now = crewsNow(level.standers, level.hood?.crews ?? [], {clock: clockRef.current, ground: groundFull({matchday: playRef.current.state.day === 6, clock: clockRef.current, live: !!liveM.current && liveM.current.t0 !== null, film: !!filmRef.current})}); if (now) level.standers.splice(0, level.standers.length, ...now) }
       // the first minutes (entry.ts): one hint at a time, from what he has done; gone once he has talked to whoever has the first goal
       if (fno % 6 === 0 && firstRef.current) { const f = firstRef.current, hp0 = level.hood?.home
         // (only the first offer's talk counts: a line on the way is not "he has talked")
@@ -3419,7 +3418,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {crewGame && level.hood?.city && <CrewDoor key={crewGame.game} game={crewGame.game} name={crewGame.name} city={club.id === 'panathinaikos' ? 'athens' : 'atlas'} club={clubShown(club.skin.name)} colour={club.skin.p} age={play.state.age} flags={play.state.flags} still={reducedEff} cue={cue}
         done={flags => { setCrewGame(null); if (Object.keys(flags).length) { const pl = playRef.current; setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...flags}}}); cue('keep'); window.setTimeout(persist, 0) } }} />}
       {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
-      {firstLine && <div key={firstLine.id} className={css.lgFirst} role="status" data-life="hood-first"><b>{w('hood.first.label')}</b><span>{w(firstLine.key)}</span><button type="button" className="min-h-tap" onClick={() => setFirstLine(null)}>{w('hood.first.close')}</button></div>}
+      {firstLine && <div key={firstLine.id} className={css.lgFirst} role="status" data-life="hood-first" data-on={firstLine.key.slice(11)}><b>{w('hood.first.label')}</b><span>{w(firstLine.key)}</span><button type="button" className="min-h-tap" onClick={() => setFirstLine(null)}>{w('hood.first.close')}</button></div>}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}
       {cloudOpen && <CloudCard w={w} onClose={() => setCloudOpen(false)} />}

@@ -95,7 +95,9 @@ export function dressThresholds(c: {
     const lampG = lampGlass.clone() as THREE.MeshBasicMaterial; keep(lampG)
     { const lb = new THREE.Mesh(box, lampBody); lb.scale.set(0.07, 0.05, 0.2); lb.position.set(0.1, H + 0.2, 0); g.add(lb)
       const lg = new THREE.Mesh(box, lampG); lg.scale.set(0.08, 0.055, 0.15); lg.position.set(0.12, H + 0.15, 0); g.add(lg) }
+    // the way-out patch LIGHTS the floor it lies on (floor × (1 + light)): added on top it washed the boards out to a white haze
     const poolM = glowMat('#ffc6a0'), spillM = glowMat('#dfe9f2')
+    spillM.blending = THREE.CustomBlending; spillM.blendSrc = THREE.DstColorFactor; spillM.blendDst = THREE.OneFactor; spillM.premultipliedAlpha = true
     const pool = new THREE.Mesh(quad, poolM); pool.scale.set(2.6, 1, Math.max(2.4, d.w + 1.2)); pool.position.set(1.1, 0.02, 0); pool.renderOrder = 2; g.add(pool)
     const spill = new THREE.Mesh(quad, spillM); spill.scale.set(2.4, 1, d.w + 0.8); spill.position.set(-1.0, 0.018, 0); spill.renderOrder = 2; g.add(spill)
     live.push({d, leaves, open: 0, sink: 0, pool, spill, poolM, spillM, lampG})
@@ -120,7 +122,7 @@ export function dressThresholds(c: {
         for (const lf of L.leaves) lf.pivot.scale.y = sy
         // the lamp and its pool as the street darkens; the way-out spill only while he is inside
         L.poolM.opacity = 0.22 * lit; L.lampG.color.setRGB(0.35 + 0.65 * lit, 0.3 + 0.58 * lit, 0.22 + 0.47 * lit)
-        L.spillM.color.set(lit > 0.5 ? '#ffd9a8' : '#dfe9f2'); L.spillM.opacity = 0.42 * ease(L.sink) * (dist < 14 ? 1 : 0)
+        L.spillM.color.set(lit > 0.5 ? '#ffd9a8' : '#dfe9f2'); L.spillM.opacity = 0.5 * ease(L.sink) * (dist < 14 ? 1 : 0)
         L.pool.visible = L.poolM.opacity > 0.01; L.spill.visible = L.spillM.opacity > 0.01
       }
     },

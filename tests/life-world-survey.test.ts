@@ -8,7 +8,7 @@ import {storyLevel} from '@/lib/life/hood/story/play'
 import {survey} from '../scripts/life/audit/world-survey'
 
 describe('LIFE · the district, surveyed', {timeout: 240_000}, () => {
-  for (const club of ['hapoel-tel-aviv', 'olympiacos']) it(`${club}: nothing he is sent to, nothing lying about, is out of reach`, () => {
+  for (const club of ['hapoel-tel-aviv', 'panathinaikos', 'olympiacos']) it(`${club}: nothing he is sent to, nothing lying about, is out of reach`, () => {
     const lv = hoodLevel({id: club, skin: {strings: {}}, cast: {}, born: 1977} as never, 3)
     const sl = storyLevel(lv)
     // every step of every mission, and every thing on the ground: what he is sent for and the stickers on the pavements

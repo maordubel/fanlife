@@ -175,7 +175,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/plants-pots` | plants, balcony, pavement | any | every club | 11999 | 792 | 1.33 · 0.95 · 0.91 | things |
 | `studio/street/plants-tins` | plants, balcony, pavement | any | every club | 12999 | 887 | 0.97 · 0.69 · 0.62 | things |
 | `studio/street/pole` | pole, pavement | any | every club | 1674 | 408 | 2.83 · 9.4 · 1.24 | chapter1993cup, era, worker-talks.gen +4 |
-| `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, shop, shopSlots +5 |
+| `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, shop, shopSlots +6 |
 | `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | theatre, journey, studio +5 |
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
 | `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
@@ -354,7 +354,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/crowd-00s` | crowd, supporters, terrace, matchday, instanced | 1995–2014 | every club | 5117 | 115 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-20s` | crowd, supporters, terrace, matchday, instanced | 2015– | every club | 5119 | 113 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
-| `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, set, ultras +1 |
+| `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, set, ultras +2 |
 | `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | set, bloomfieldOld |
 | `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 7654 | 236 | 43.7 · 11.53 · 45.94 | hallAsset |
 
