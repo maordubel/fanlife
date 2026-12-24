@@ -1111,7 +1111,10 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         for (const y of [1.08, 0.22]) bar.push({x: bx, y, z: bz, ry: q.ry, sx: 0.05, sy: 0.05, sz: 6})
         for (let k = -6; k <= 6; k++) bar.push({x: bx + Math.sin(q.ry) * k * 0.48, y: 0.6, z: bz + Math.cos(q.ry) * k * 0.48, ry: q.ry, sx: 0.035, sy: k % 6 === 0 ? 1.2 : 0.86, sz: 0.035})
       }
-      batch(envelope, keep, box.clone(), std('#d2d0cb', {roughness: 0.95, map: x.cityTex?.(x.town === 'tlv' ? 'worker:panoBloomGate--tile' : 'concrete', 2, 1) ?? null}), pil, !lite, 'district-ground-pillars')
+      // (a pier is ten metres high and under one wide: the concrete repeats up it, or it is drawn out into the grain of a plank)
+      const pier = x.cityTex?.(x.town === 'tlv' ? 'worker:panoBloomGate--tile' : 'concrete', 2, 1) ?? null
+      if (pier && d.club === 'panathinaikos') pier.repeat.set(0.35, 3.6)
+      batch(envelope, keep, box.clone(), std(d.club === 'panathinaikos' ? '#cbcac6' : '#d2d0cb', {roughness: 0.95, map: pier}), pil, !lite, 'district-ground-pillars')
       // THE WORKER's walk under the stand (panoBloomWalk2, undercroft): each pillar's foot painted darker to head height
       batch(envelope, keep, box.clone(), std('#6f7072', {roughness: 0.9}), pil.map(p => ({...p, y: 0.95, rz: 0, sx: 1.02, sy: 1.9, sz: 1.02, x: p.x - Math.sin(p.rz ?? 0) * 0 })), false, 'district-ground-pillar-feet')
       // Leoforos: the stands' backs on Alexandras are a street wall of their own, the club's green steel gates and the shops
@@ -1155,11 +1158,11 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         const dp: number[] = [], du: number[] = [], di: number[] = []
         facade(dp, du, di, 0, 1.05, 2)
         for (let i = 0; i < dp.length; i += 12) { const L = Math.hypot(dp[i + 3]! - dp[i]!, dp[i + 5]! - dp[i + 2]!) || 1, o = out({nx: 0, nz: 0}), nx = (dp[i + 5]! - dp[i + 2]!) / L * o * 0.03, nz = -(dp[i + 3]! - dp[i]!) / L * o * 0.03; for (let k = 0; k < 4; k++) { dp[i + k * 3]! += nx; dp[i + k * 3 + 2]! += nz } }
-        const dado = new THREE.Mesh(keep(geo(dp, du, di)), keep(new THREE.MeshStandardMaterial({color: '#4f8a63', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.85, side: THREE.DoubleSide})))
+        const dado = new THREE.Mesh(keep(geo(dp, du, di)), keep(new THREE.MeshStandardMaterial({color: '#74b189', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.85, side: THREE.DoubleSide})))
         dado.name = 'leoforos-dado'; dado.receiveShadow = true; envelope.add(dado)
-        batch(envelope, keep, box.clone(), std('#22613b', {metalness: 0.35, roughness: 0.55, map: x.cityTex?.('concrete', 1, 1) ?? null}), parts.steel, false, 'district-ground-gates')
-        batch(envelope, keep, box.clone(), std('#1a4c2f', {metalness: 0.4, roughness: 0.45}), parts.bars, false, 'leoforos-gate-frames')
-        batch(envelope, keep, box.clone(), std('#cfcabd', {roughness: 0.95, map: x.cityTex?.('concrete', 1, 1) ?? null}), parts.stone, !lite, 'leoforos-surrounds')
+        batch(envelope, keep, box.clone(), std('#2b7a4a', {metalness: 0.25, roughness: 0.55}), parts.steel, false, 'district-ground-gates')
+        batch(envelope, keep, box.clone(), std('#1f5c37', {metalness: 0.3, roughness: 0.45}), parts.bars, false, 'leoforos-gate-frames')
+        batch(envelope, keep, box.clone(), std('#b4b1a9', {roughness: 0.95}), parts.stone, !lite, 'leoforos-surrounds')
         batch(envelope, keep, box.clone(), std('#9a9da2', {metalness: 0.4, roughness: 0.6, map: x.cityTex?.('shutter', 1.5, 1) ?? null}), parts.shutter, false, 'district-ground-shops')
         batch(envelope, keep, box.clone(), std('#2b2f2d', {metalness: 0.5, roughness: 0.5}), parts.iron, false, 'leoforos-iron')
         batch(envelope, keep, box.clone(), std('#f3e7d2', {roughness: 0.6, emissive: new THREE.Color('#ffd9b0'), emissiveIntensity: x.night ? 1.1 : 0.12}), parts.lamp, false, 'leoforos-lamps')
