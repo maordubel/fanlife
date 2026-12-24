@@ -18,6 +18,12 @@
 .field { position: absolute; inset: 0; }
 .shell[data-phase='intro'] .field { inset-block-end: 34%; }
 .shell[data-phase='result'] .field { inset-block-end: 48%; }
+/* a close-up of the hands: the canvas is the whole phone; the picture he plays on is as wide as it, a little under the
+   middle (nearer the thumb, and the line above has its own air), and what it stands on runs past its edges */
+.board { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; background: var(--lg-navy); overflow: hidden; }
+.far { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+.board::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--lg-navy) 62%, transparent), transparent 24%, transparent 80%, color-mix(in srgb, var(--lg-navy) 60%, transparent)); }
+.near { position: relative; inset-block-start: max(0px, min(3cqh, calc((100cqh - 100cqw / var(--aspect)) / 2))); inline-size: min(100cqw, calc(100cqh * var(--aspect))); aspect-ratio: var(--aspect); touch-action: none; }
 .veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--lg-navy) 6%, color-mix(in srgb, var(--lg-navy) 88%, transparent) 34%, transparent 68%); animation: fade .35s both; }
 @keyframes fade { from { opacity: 0; } }
 
@@ -41,6 +47,10 @@
 .score em { position: absolute; inset-block-start: 50px; padding: 3px 12px; background: var(--lg-accent); color: var(--lg-on-accent); font: 400 1.05rem/1.2 var(--lg-head); letter-spacing: .04em; text-transform: uppercase; transform: skew(-9deg); animation: pop .35s var(--spring) both; }
 @keyframes pop { from { transform: scale(1.7); } }
 @keyframes beat { 50% { transform: scale(1.18); } }
+/* him against somebody: two numbers and a slash of chalk between them */
+.score[data-kind='versus'] > i { inline-size: 5px; block-size: 34px; background: var(--lg-cream); opacity: .55; transform: rotate(16deg); }
+.score[data-kind='versus'] strong[data-who='me'] { padding-inline: 10px; background: var(--lg-accent); color: var(--lg-on-accent); transform: skew(-9deg); }
+.score[data-kind='versus'] strong[data-who='him'] { padding-inline: 6px; }
 .balls, .pips { display: flex; gap: 6px; align-items: center; }
 /* ten balls still leave the two corners alone */
 .balls:has(> :nth-child(8)), .pips:has(> :nth-child(8)) { gap: 3px; zoom: .74; }
@@ -61,6 +71,7 @@
 
 /* the one line: big, on the picture, and gone when there is nothing to teach */
 .coach { position: absolute; inset-inline: var(--pad); inset-block-start: calc(var(--lg-safe-t, 0px) + 86px); margin: 0; text-align: center; text-wrap: balance; font: 400 clamp(1.45rem, 6.4vw, 2rem)/1.08 var(--lg-head); letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 2px 0 var(--lg-navy), 0 0 18px var(--lg-navy); opacity: 0; transition: opacity .25s; }
+.coach > span, .stat > span { display: block; }
 .coach[data-on='true'] { opacity: 1; animation: rise .3s var(--spring) both; }
 .coach[data-hot='true'] { inline-size: fit-content; margin-inline: auto; padding: 6px 16px 8px; background: var(--lg-accent); color: var(--lg-on-accent); text-shadow: none; transform: skew(-9deg); }
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }

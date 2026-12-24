@@ -21,7 +21,10 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Game | The hand | The camera | The meter in the world | 3D or 2D | Why it is fun |
 |---|---|---|---|---|---|
 | The run to the bus (`run.ts`) | hold to sprint, let go to breathe, tap to jump, one tap to go back for the friend | low behind him, pulls wide as he speeds | his breath round the button; the bus itself | 3D | speed, and one human choice in the middle |
-| Football in the yard (`kick.ts`) | draw the ball's way; dive when it is his turn | behind the ball, the goal open | balls left; the keeper's body | 3D, the line drawn flat on the glass | the ball goes exactly where the finger went |
+| Football in the street (`kick.ts`) | draw the ball's way; dive when it is his turn | behind the ball, the goal open | balls left; the keeper's body | 3D, the line drawn flat on the glass | the ball goes exactly where the finger went |
+| One touch (`rally.ts`) | flick when it is at his foot, the way you want it | behind the two of them, the wall ahead | the chalk lines on the bricks | 3D | the ball comes back faster, and his friend is running |
+| Nearest the wall (`caps.ts`) | pull the cap back, let go | low over the paving, then straight down to measure | the caps left; the distance in centimetres | 3D: the ground is the board | the last cap knocks his away |
+| Give and go (`moves.ts`) | draw the pass, run, draw the return | behind him, the whole yard ahead | the five moves | 3D, the line drawn flat on the glass | the yard slows down for exactly one touch |
 | The crates (`carry.ts`) | lean against the lean | over his shoulder, close | the stack | 3D | a heavy thing that nearly falls |
 | The banner (`rope.ts`) | swipe down when the crew pulls | rises with the cloth | the cloth over the end | 3D | many hands, one beat |
 | The song (`chant.ts`) | drag up and they get up with his hands, carry it across so nobody is left out, hold until the drum stops, let go | in the row: in front of his face, backing off as they join. Leading: behind him, the whole end over him | how much of the end is on its feet | 3D | his own arms move hundreds of people; there is no beat to hit |
@@ -127,6 +130,35 @@ Three games of a grown man, `lib/life/hood/acts3d/{shoulders,drive,bus}.ts`, pic
 
 **Which tool, and why.** Blender: the coach, its lid and all that goes into it, the car from its back seat, the road and what stands on it. The backs on the step are the cast's own bodies, never the far crowd. The films in and out are the act's own (`film.ts`), cut on the owner's tracks. The six men's words are the script's. HyperFrames and VOX were not used: nothing here is a title sequence or a recorded voice.
 
+## Three ball games that were one (wave 7)
+
+A wall, a yard and three bottle caps had been the same flick at the same goal. Each is now its own game, on the same bodies and the same yard: `lib/life/hood/acts3d/{rally,caps,moves}.ts`, pictures in `lib/life/rush-render/acts/yard.ts`. Football in the street (`kick.ts`) keeps the drawn shot and the turn in goal.
+
+**One touch** (`penalty-wall`; the two of you and a brick wall). *Touch:* a flick at the moment the ball reaches his foot; it leaves the way the finger went, and a wide angle comes back wide. *The pull:* each exchange is a little faster, and one chalk square on the bricks is a line by itself. First to five. *Remembered:* the longest run of touches.
+
+**Nearest the wall** (`tile-flick`; bottle caps on the paving). *Touch:* pull the cap back, see the chalk line, let go. *The choice, every push:* the wall, his cap out of the way, or yours left alone; sand holds a cap and wet stone lets it run. *Remembered:* how near, in centimetres.
+
+**Give and go** (`first-touch`; two against the yard). *Touch:* draw the pass round whoever stands in the way, run, and draw the return first time. The yard slows down for as long as the ball takes to reach a foot. *Remembered:* whose goals they were: a friend who scored from your pass says so.
+
+**Research.**
+
+| Game | What was looked up | What was taken |
+|---|---|---|
+| One touch | the one-touch wall game as it is played and coached ([The FA](https://www.thefa.com/news/2014/may/dust-of-your-boots-and-get-involved-with-reds-v-blues), [Lovell Soccer](https://blog.lovellsoccer.co.uk/?p=432)) | one touch each, the angle is the weapon, the pace climbs by itself |
+| Nearest the wall | [pitching pennies](https://en.wikipedia.org/wiki/Pitching_pennies), [the art of shooting a bottle cap](https://vault.si.com/vault/1981/04/06/the-art-of-shooting-a-bottle-cap-by-a-boy-who-capped-a-championship) | several ends, all of yours that are nearer than his best count, knocking off is fair |
+| Give and go | how children learn a first touch ([Soccer Coach Weekly](https://www.soccercoachweekly.net/coaching-advice/ask-scw/how-do-i-coach-better-first-touch), [FIFA Training Centre](https://www.fifatrainingcentre.com/en/practice/grassroots/grassroots-and-youth-football-essentials/grassroots-coaching-essentials/coaching-children-to-master-ball-control.php)) | look before it comes, move at once, the touch is already the next pass |
+| The feel of all three | [Principles of Virtual Sensation](https://www.gamedeveloper.com/design/principles-of-virtual-sensation), [great touchscreen controls](https://www.gamedeveloper.com/design/let-s-talk-about-touching-making-great-touchscreen-controls) | the finger never covers the ball, every touch answers in the same frame, late is forgiven more than early |
+
+**Which tool, and why.** Blender: the yard (bricks, paving, sand and wet stone, the goal of jackets), `scripts/life/blender/games/build.py`. The bodies, the kick and the run are LIFE's own rig. In and out are the act's films (`film.ts`), cut on the owner's tracks. HyperFrames and VOX were not used: nothing here is a title sequence or a recorded voice.
+
+## The games on a table and in a hand (wave 7)
+
+The two dimensional games were drawn again as places, not boards (`lib/life/hood/acts/scenes/`). They stay flat because the hand is on the thing: a sleeve, a coin, a dial or a drawer is nearer than any lens could stand. Whoever is across the table is a person cut out of our own cast (`scripts/life/blender/hands/`), with hands that hold what they hold. The canvas takes the whole phone; the line and the clock lie over it.
+
+## The line and its game (wave 7)
+
+The script was read way by way on both pilots' lives (`lib/life/hood/story/way-acts-hand.ts`). A loan is coins, a call is a telephone, a name on a list is the desk, and a ball is where a ball is. Before, those moments took whatever was free at that place. Where two people were asked, the second now answers in his own words. No game comes back within three steps of the story, in any club.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
@@ -134,7 +166,10 @@ The song each game is directed to, and the film it is. The songs are references 
 | Game | The song in the head | The film | What it does to the cut | What plays |
 |---|---|---|---|---|
 | The run to the bus | "Lust for Life", Iggy Pop | the opening run of Trainspotting | starts at speed, the camera low and shaking behind him, no quiet until the doors | Cobblestone Pursuit |
-| Football in the yard | "Seven Nation Army", The White Stripes | a western duel, two people and one ball | hold on the keeper, one beat of nothing, then the strike | Street Match Point |
+| Football in the street | "Seven Nation Army", The White Stripes | a western duel, two people and one ball | hold on the keeper, one beat of nothing, then the strike | Street Match Point |
+| One touch at the wall | "The Hustle", Van McCoy | table tennis filmed close: two faces and a sound | the cut lands on the thud, each exchange a little nearer | The Hustle |
+| Bottle caps | "The Good, the Bad and the Ugly", Ennio Morricone | the standoff, three to a side | hold still on the finger, one long slide, then the measuring from above | Maps of Copper and Clay |
+| Give and go | "Wannabe", Spice Girls | a two hander: nobody scores alone | the picture slows for exactly one touch and then runs | Cobblestones and Saltwater |
 | The crates | "Baby Elephant Walk", Henry Mancini | silent comedy: the waiter with the tower of plates | long takes, the lens tilts up the stack before it tips | Maps of Copper and Clay |
 | The banner | "Gonna Fly Now", Bill Conti | Rocky on the steps | every pull lifts the camera, the last one shows the whole end | Steps to the Terrace |
 | The song in the row, and leading the end | "We Will Rock You", Queen | one against a stadium that is waiting | two beats and a gap: the cut lands in the gap | Street Match Point, under the crowd |

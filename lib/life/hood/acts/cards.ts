@@ -1,7 +1,7 @@
 /**
  * LIFE · the hood — THE CARDS' ACTS: the mini-games the 24 playable mission cards name (M01–M24, the checklist's
  * "24 playable mission cards"), played as the real thing on touch, at the wall's level (`spray.ts`). Pure and
- * deterministic (a seed, no dice), registered with the act engine (`registry.ts`) and drawn by `cards-draw.ts`.
+ * deterministic (a seed, no dice), registered with the act engine (`registry.ts`) and drawn by `scenes/index.ts`.
  * Every act: one physical verb and one goal, 20–60 seconds (`limitS`, it always ends), a TAP way that needs no steady
  * hand or timing, a meter for every sound, an in-scene hint after a stall, and a result that is a flag the story reads
  * (`script:<scene>:<what>`, the same flags the shared chapters write), never a score on screen.
@@ -11,7 +11,6 @@ import type {SfxName} from '../sfx'
 import type {ActInput, ActResult, Pt} from './acts'
 import {seeded} from './acts'
 import {registerAct} from './registry'
-import {drawCard} from './cards-draw'
 import {CARD_VARIANTS, type CardActId} from './card-ids'
 
 /** the sounds the cards' acts ask for, beyond the first acts' own (every one a named sound of the game) */
@@ -187,7 +186,7 @@ const tileResult = (s: Tile): ActResult => ({grade: won(s) ? 'clean' : 'part', f
 
 /* ─────────── LOST SCARF · M06: a loop round the knot and a pull down; then the boy on the stairs, before the call goes ─────────── */
 export type Scarf = Core<'lost-scarf'> & {ang: number; lastA: number | null; from: Pt | null; tangles: number; mine: 'tight' | 'loose' | null; kid: 'tied' | 'left' | null; kidT: number}
-export const SCARF = {c: {x: 0.5, y: 0.45}, loop: 2 * Math.PI * 0.85, inner: 0.06, pull: 0.15, kidS: 12, limitS: 45} as const
+export const SCARF = {c: {x: 0.5, y: 0.53}, loop: 2 * Math.PI * 0.85, inner: 0.06, pull: 0.15, kidS: 12, limitS: 45} as const
 export const scarf = (): Scarf => ({extra: true, act: 'lost-scarf', v: 'knot', phase: 'mine', t: 0, done: false, ang: 0, lastA: null, from: null, tangles: 0, mine: null, kid: null, kidT: 0})
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 function knotDone(s: Scarf): Cue[] {
@@ -285,7 +284,7 @@ const dialTap = (s: Dial): Cue[] => (s.done ? [] : dialDigit(s, s.number[s.diale
 function dialStep(s: Dial, dt: number): Cue[] { if (s.done) return []; const was = s.t; s.t += dt; if (s.t >= DIAL.deadline) { s.call = 'missed'; s.done = true; return ['gauge-down'] } return s.t > DIAL.deadline - 6 && Math.floor(s.t) > Math.floor(was) ? ['tick'] : [] }
 const dialResult = (s: Dial): ActResult => ({grade: s.call === 'early' ? 'clean' : 'part', flags: {'script:F18:call': s.call ?? 'missed'}, keep: null})
 
-/* ─────────── registered with the act engine (`registry.ts`): the card plays them, `cards-draw.ts` paints them ─────────── */
+/* ─────────── registered with the act engine (`registry.ts`): the card plays them, `scenes/index.ts` paints them ─────────── */
 export type CardActState = Kit | Stk | Tile | Scarf | Hunt | Dial
 /** every phase an act can show (its words must all exist) */
 export const CARD_PHASES: Readonly<Record<CardActId, readonly string[]>> = {
@@ -294,7 +293,7 @@ export const CARD_PHASES: Readonly<Record<CardActId, readonly string[]>> = {
 /** the goal and the hint of the moment: `story.act.<act>.goal.<phase>` / `.hint.<phase>` (a phase is the variant when there is one step) */
 const cardWords = (s: {act: string; phase: string}) => ({goal: `story.act.${s.act}.goal.${s.phase}`, hint: `story.act.${s.act}.hint.${s.phase}`})
 type Def<S extends CardActState> = {start: (o: {seed: number; v?: string; level?: number}) => S; step: (s: S, dt: number) => Cue[]; input: (s: S, i: ActInput) => Cue[]; tap: (s: S) => Cue[]; result: (s: S) => ActResult; meter: (s: S) => number; limit: (s: S) => number; tier: (s: S) => 'scrappy' | 'missed'}
-const reg = <S extends CardActState>(id: CardActId, d: Def<S>) => registerAct<S>({id, ...d, words: cardWords, draw: drawCard})
+const reg = <S extends CardActState>(id: CardActId, d: Def<S>) => registerAct<S>({id, ...d, words: cardWords,})
 reg<Kit>('kit-detective', {limit: () => KIT.limitS, tier: s => (s.items.every(k => k.pile !== null) ? 'scrappy' : 'missed'), start: o => kit(o.seed, o.v, o.level ?? 0), step: kitStep, input: kitInput, tap: kitTap, result: kitResult, meter: s => s.items.filter(k => k.pile !== null).length / s.items.length})
 reg<Stk>('sticker-triangle', {limit: () => STK.limitS, tier: s => (s.done && s.phase === 'paste' ? 'scrappy' : 'missed'), start: o => sticker(o.seed, o.level ?? 0), step: stkStep, input: stkInput, tap: stkTap, result: stkResult, meter: s => (s.phase === 'paste' ? 0.5 + 0.5 * clamp(1 - Math.abs(s.angle) / 0.5) : 0.5 * s.cards.filter(c => c.took !== null).length / s.cards.length)})
 reg<Tile>('tile-flick', {limit: () => TILE.limitS, tier: s => (s.best !== null ? 'scrappy' : 'missed'), start: o => tile(o.seed, o.level ?? 0), step: tileStep, input: tileInput, tap: tileTap, result: tileResult, meter: s => s.flicks / TILE.flicks})

@@ -51,6 +51,7 @@
   "games/front": {"tags": "car, inside, dashboard, wheel, seats, road"}, "games/highway": {"tags": "road, highway, trees, poles, rail"},
   "games/lights": {"tags": "traffic light, road, junction"}, "games/hump": {"tags": "speed hump, road"},
   "games/lorry": {"tags": "lorry, truck, melons, road"}, "games/halt": {"tags": "road stop, station, hut, petrol, tea"},
+  "games/yard": {"tags": "yard, bricks, wall, paving, sand, wet stone, school, street, football"}, "games/jackets": {"tags": "jackets, goal, jumpers, football, yard"},
   "games/field": {"tags": "pitch, grass, football, goal, net, bench, club, neighbourhood"},
   "games/crowd-80s": {"tags": "crowd, supporters, terrace, matchday, instanced", "to": 1994},
   "games/crowd-00s": {"tags": "crowd, supporters, terrace, matchday, instanced", "from": 1995, "to": 2014},

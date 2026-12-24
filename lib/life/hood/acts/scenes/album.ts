@@ -13,6 +13,7 @@ import {stickerX} from '../acts'
 import type {Stk} from '../cards'
 import {STK, stkX} from '../cards'
 import type {Fx, Ink} from '../registry'
+import {clubOf} from './ground'
 import {LOOK} from './look'
 import {boardWord} from '../board-words'
 import {texture, alpha, disc, grain, hash, lin, mix, noShadow, rr, shade, tabletop, TAU, verdictMark, vignette, type G} from './paint'
@@ -86,7 +87,7 @@ function page(g: G, x: number, y: number, w: number, h: number, club: string, fi
 export const packetScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
-    const s = st as Packet, u = W / 640, club = ink.accent
+    const s = st as Packet, u = W / 640, club = clubOf(ink)
     tabletop(g, W, H, {cloth: true, lamp: {x: 0.5, y: 0.35}})
     if (!s.open) {
       // the packet: foil with the club's band, the seam dotted across its top; the flap curls back as the seam gives
@@ -180,7 +181,7 @@ export const packetScene = {
 export const swapScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
-    const s = st as Stk, u = W / 640, club = ink.accent
+    const s = st as Stk, u = W / 640, club = clubOf(ink)
     tabletop(g, W, H, {seed: 14, lamp: {x: 0.5, y: 0.3}})
     if (s.phase === 'audit') {
       // the other boy's hand of stickers fanned on the bench; the ones he has dealt with are gone (taken right, refused left)

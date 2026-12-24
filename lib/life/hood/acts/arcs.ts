@@ -14,18 +14,15 @@
  *   EXHIBITION (F2, ONE-SHOT)     every item into a case; a gifted one carries its giver's name; once in, it stays.
  * Same bar as every act: a real verb, a tap way, a meter, words per stage, banter, a result the story keeps. Pure.
  */
-import type {ActCue, ActResult, Pt} from './acts'
-import {bark, registerAct, type ExtraState, type Ink} from './registry'
-import {backdrop} from './bible'
+import type {ActResult, Pt} from './acts'
+import {bark, registerAct, type ExtraState} from './registry'
 import {beatPhase, joinChant, keepBeat, newTerrace, stepTerrace, switchSection, unity, type Terrace} from '../terrace'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
-const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); g.fill() }
 const words = (id: string, phase: string) => ({goal: `story.act.${id}.goal.${phase}`, hint: `story.act.${id}.hint.${phase}`})
 const PORTRAIT = {w: 720, h: 900} as const
-const bar = (g: CanvasRenderingContext2D, W: number, H: number, k: number, ink: Ink) => { g.fillStyle = ink.line; g.fillRect(W * 0.06, H * 0.965, W * 0.88, H * 0.012); g.fillStyle = ink.accent; g.fillRect(W * 0.06, H * 0.965, W * 0.88 * clamp(k), H * 0.012) }
 type Press = {p: Pt; at: number} | null
 
 /* ─────────── RAID SLIP ─────────── */
@@ -62,15 +59,6 @@ registerAct<Raid>({
   tier: s => (s.out === 'caught' ? 'missed' : s.out === 'slipped' ? 'clean' : 'scrappy'),
   words: s => words('raid-slip', s.holding ? 'creep' : 'wait'),
   meter: s => s.pos,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'bay', ink)
-    // the corridor runs up the card; the torch's cone sweeps it
-    g.fillStyle = ink.b2; g.fillRect(W * 0.38, H * 0.08, W * 0.24, H * 0.82)
-    const by = H * (0.9 - beamAt(s) * 0.82)
-    g.save(); g.globalAlpha = 0.45; g.fillStyle = ink.cream; g.beginPath(); g.moveTo(W * 0.95, H * 0.5); g.lineTo(W * 0.36, by - H * RAID.beamHalf * 0.82); g.lineTo(W * 0.36, by + H * RAID.beamHalf * 0.82); g.fill(); g.restore()
-    dot(g, W * 0.5, H * (0.9 - s.pos * 0.82), W * 0.035, s.out === 'caught' ? ink.dim : ink.accent)
-    bar(g, W, H, s.pos, ink)
-  },
 })
 
 /* ─────────── DRUM TEMPO ─────────── */
@@ -107,18 +95,6 @@ registerAct<Drum>({
   tier: s => (s.tr.done === 'full' ? 'clean' : unity(s.tr) > 0.6 ? 'scrappy' : 'missed'),
   words: s => words('drum-tempo', s.tr.free ? 'listen' : 'beat'),
   meter: s => unity(s.tr),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'stage', ink)
-    s.tr.sections.forEach((x, k) => {
-      const cx = W * (0.2 + k * 0.3), on = s.tr.target === k
-      g.fillStyle = on ? ink.b3 : ink.b2; g.fillRect(cx - W * 0.13, H * 0.18, W * 0.26, H * 0.5)
-      for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) dot(g, cx - W * 0.09 + c * W * 0.06 + x.err * W * 0.2, H * (0.62 - r * 0.07), W * 0.018 * (r / 6 < x.eng ? 1 : 0.5), r / 6 < x.eng ? ink.cream : ink.dim)
-      if (on) { g.fillStyle = ink.accent; g.fillRect(cx - W * 0.1, H * 0.7, W * 0.2, H * 0.012) }
-    })
-    const ph = beatPhase(s.tr)
-    dot(g, W * 0.5, H * 0.82, W * (0.06 + 0.03 * (1 - ph)), ink.accent)
-    bar(g, W, H, unity(s.tr), ink)
-  },
 })
 
 /* ─────────── GUARANTEE ─────────── */
@@ -149,24 +125,14 @@ registerAct<Guarantee>({
   tier: s => (s.out === 'signed' ? (s.err / Math.max(0.01, s.ink) < 0.03 ? 'clean' : 'scrappy') : 'scrappy'),
   words: s => words('guarantee-sign', s.ink > 0 ? 'ink' : 'pen'),
   meter: s => s.ink / SIGN.need,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'room', ink)
-    g.fillStyle = ink.cream; g.fillRect(W * 0.1, H * 0.16, W * 0.8, H * 0.66)
-    g.fillStyle = ink.bg; for (let k = 0; k < 7; k++) g.fillRect(W * 0.16, H * (0.22 + k * 0.045), W * (0.5 + (k % 3) * 0.1), H * 0.01)
-    g.strokeStyle = ink.dim; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath()
-    for (let x = SIGN.x0; x <= SIGN.x1; x += 0.01) { const y = signY(x); if (x === SIGN.x0) g.moveTo(W * x, H * y); else g.lineTo(W * x, H * y) } g.stroke(); g.setLineDash([])
-    g.strokeStyle = ink.accent; g.lineWidth = 4; g.beginPath(); const end = SIGN.x0 + (SIGN.x1 - SIGN.x0) * clamp(s.ink / SIGN.need)
-    for (let x = SIGN.x0; x <= end; x += 0.01) { const y = signY(x); if (x === SIGN.x0) g.moveTo(W * x, H * y); else g.lineTo(W * x, H * y) } g.stroke()
-    bar(g, W, H, s.ink / SIGN.need, ink)
-  },
 })
 
 /* ─────────── CREST AND KIT ─────────── */
 export type CrestId = 'wheel' | 'star' | 'hands'
 export type Crest = ExtraState & {act: 'crest-kit'; phase: 'crest' | 'radio' | 'rack'; pt: number; crest: CrestId | null; held: CrestId | null; at: Pt | null; hushed: boolean | null; picked: boolean[]}
 export const CREST = {sketches: ['wheel', 'star', 'hands'] as const, shirt: {x: 0.5, y: 0.35}, radioS: 4, rack: 24, need: 16, limitS: 60} as const
-const sketchHome = (k: number): Pt => ({x: 0.2 + k * 0.3, y: 0.8})
-const rackAt = (k: number): Pt => ({x: 0.14 + (k % 6) * 0.145, y: 0.25 + Math.floor(k / 6) * 0.16})
+export const sketchHome = (k: number): Pt => ({x: 0.2 + k * 0.3, y: 0.8})
+export const rackAt = (k: number): Pt => ({x: 0.14 + (k % 6) * 0.145, y: 0.25 + Math.floor(k / 6) * 0.16})
 registerAct<Crest>({
   id: 'crest-kit', px: PORTRAIT,
   start: () => ({extra: true, act: 'crest-kit', t: 0, done: false, phase: 'crest', pt: 0, crest: null, held: null, at: null, hushed: null, picked: Array.from({length: CREST.rack}, () => false)}),
@@ -207,18 +173,6 @@ registerAct<Crest>({
   tier: s => (!s.crest ? 'missed' : s.picked.filter(Boolean).length === CREST.need && s.hushed ? 'clean' : 'scrappy'),
   words: s => words('crest-kit', s.phase),
   meter: s => (s.phase === 'rack' ? s.picked.filter(Boolean).length / CREST.need : s.phase === 'radio' ? 1 - s.pt / CREST.radioS : 0),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'room', ink)
-    if (s.phase !== 'rack') {
-      g.fillStyle = ink.accent; g.fillRect(W * 0.3, H * 0.18, W * 0.4, H * 0.32)
-      if (s.crest) dot(g, W * CREST.shirt.x, H * CREST.shirt.y, W * 0.06, ink.cream)
-      CREST.sketches.forEach((c, k) => { const p = c === s.held && s.at ? s.at : sketchHome(k); if (c === s.crest) return; g.fillStyle = ink.cream; g.fillRect(W * (p.x - 0.08), H * (p.y - 0.06), W * 0.16, H * 0.12); dot(g, W * p.x, H * p.y, W * 0.035, ink.bg) })
-      if (s.phase === 'radio') { const k = 1 - s.pt / CREST.radioS; g.fillStyle = ink.b3; g.fillRect(W * 0.62, H * 0.58, W * 0.28, H * 0.14); g.fillStyle = ink.accent; g.fillRect(W * 0.62, H * 0.72, W * 0.28 * k, H * 0.01) }
-    } else {
-      for (let k = 0; k < CREST.rack; k++) { const p = rackAt(k); g.fillStyle = s.picked[k] ? ink.accent : ink.b3; g.fillRect(W * (p.x - 0.05), H * (p.y - 0.05), W * 0.1, H * 0.1) }
-    }
-    bar(g, W, H, s.phase === 'rack' ? s.picked.filter(Boolean).length / CREST.need : 0, ink)
-  },
 })
 
 /* ─────────── LOST CHILD ─────────── */
@@ -250,12 +204,6 @@ registerAct<Lost>({
   tier: s => (s.pick === s.truth ? 'clean' : s.pick ? 'scrappy' : 'missed'),
   words: () => words('lost-child', 'compare'),
   meter: s => (s.pick ? 1 : Math.min(1, s.read / 2) * 0.5),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'bay', ink)
-    for (const q of SPOTS) { const p = LOST.at[q], hit = s.pick === q; g.fillStyle = hit ? (q === s.truth ? ink.accent : ink.dim) : ink.b3; g.fillRect(W * (p.x - 0.18), H * (p.y - 0.1), W * 0.36, H * 0.2); g.fillStyle = ink.cream; g.font = `${Math.round(W * 0.04)}px sans-serif`; g.textAlign = 'center'; g.fillText(String(SPOTS.indexOf(q) + 1), W * p.x, H * p.y) }
-    // the two sightings, each a card with two marks
-    for (const [k, sg] of [s.a, s.b].entries()) { const x = 0.06 + k * 0.48; g.fillStyle = ink.cream; g.fillRect(W * x, H * 0.82, W * 0.42, H * 0.1); for (let j = 0; j < sg.length; j++) dot(g, W * (x + 0.1 + j * 0.2), H * 0.87, W * 0.03, ink.bg); g.fillStyle = ink.accent; for (const [j, q] of sg.entries()) { g.font = `${Math.round(W * 0.035)}px sans-serif`; g.fillText(String(SPOTS.indexOf(q) + 1), W * (x + 0.1 + j * 0.2), H * 0.875) } }
-  },
 })
 
 /* ─────────── LEAFLET LEDGER ─────────── */
@@ -305,14 +253,6 @@ registerAct<Ledger>({
   tier: s => { const honest = s.obs.every(o => o.to === null || (o.to === 'answered') === o.answered); return honest && s.confirmed ? 'clean' : s.confirmed ? 'scrappy' : 'missed' },
   words: s => words('leaflet-ledger', s.phase),
   meter: s => (s.phase === 'hand' ? s.given / LEDGER.leaflets : s.phase === 'log' ? s.ob / s.obs.length : 1),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'road', ink)
-    if (s.phase === 'hand') for (const x of s.passers) { if (x <= 0 || x >= 1) continue; dot(g, W * x, H * 0.5, W * 0.04, ink.cream) }
-    if (s.phase === 'log') { const o = s.obs[s.ob]; g.fillStyle = ink.cream; g.fillRect(W * 0.2, H * 0.35, W * 0.6, H * 0.2); if (o) dot(g, W * 0.5, H * 0.45, W * 0.03, o.answered ? ink.accent : ink.dim)
-      g.fillStyle = ink.b3; g.fillRect(W * 0.04, H * 0.62, W * 0.4, H * 0.2); g.fillRect(W * 0.56, H * 0.62, W * 0.4, H * 0.2) }
-    if (s.phase === 'confirm') { g.fillStyle = ink.accent; g.fillRect(W * 0.3, H * 0.45, W * 0.4, H * 0.1) }
-    bar(g, W, H, s.phase === 'hand' ? s.given / LEDGER.leaflets : s.ob / s.obs.length, ink)
-  },
 })
 
 /* ─────────── COMBO TWO ─────────── */
@@ -349,19 +289,13 @@ registerAct<Combo>({
   tier: s => (s.k >= 3 ? 'clean' : s.k >= 2 ? 'scrappy' : 'missed'),
   words: s => words('combo-two', s.k < 3 ? COMBO.moves[s.k]! : 'shot'),
   meter: s => s.k / 3,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'pitch', ink)
-    COMBO.moves.forEach((m, k) => { const near = Math.abs(s.t - s.at[k]!) <= COMBO.win && k === s.k; g.fillStyle = k < s.k ? ink.accent : near ? ink.cream : ink.b3; g.fillRect(W * (0.12 + k * 0.28), H * 0.2, W * 0.22, H * 0.12) })
-    dot(g, W * 0.3, H * 0.62, W * 0.04, ink.accent); dot(g, W * 0.7, H * 0.55, W * 0.04, ink.cream); dot(g, W * (0.3 + s.k * 0.15), H * (0.7 - s.k * 0.08), W * 0.02, ink.cream)
-    bar(g, W, H, s.k / 3, ink)
-  },
 })
 
 /* ─────────── EXHIBITION ─────────── */
 export type Piece = {k: string; gifted: boolean; slot: number | null; p: Pt; home: Pt}
 export type Exhibit = ExtraState & {act: 'exhibition'; items: Piece[]; held: number | null}
 export const EXHIBIT = {kinds: ['shirt', 'scarf', 'ticket', 'badge', 'photo'] as const, slots: 5, limitS: 45} as const
-const slotAt = (k: number): Pt => ({x: 0.14 + (k % 3) * 0.36, y: k < 3 ? 0.26 : 0.5})
+export const slotAt = (k: number): Pt => ({x: k < 3 ? 0.18 + k * 0.32 : 0.34 + (k - 3) * 0.32, y: k < 3 ? 0.21 : 0.49})
 registerAct<Exhibit>({
   id: 'exhibition', px: PORTRAIT,
   start: o => { const r = seeded(o.seed), g1 = Math.floor(r() * 5), g2 = (g1 + 2) % 5; return {extra: true, act: 'exhibition', t: 0, done: false, held: null, items: EXHIBIT.kinds.map((k, n) => { const home = {x: 0.12 + n * 0.19, y: 0.82}; return {k, gifted: n === g1 || n === g2, slot: null, p: {...home}, home} })} },
@@ -387,10 +321,4 @@ registerAct<Exhibit>({
   tier: s => (s.items.every(x => x.slot !== null) ? 'clean' : s.items.some(x => x.slot !== null) ? 'scrappy' : 'missed'),
   words: s => words('exhibition', s.held !== null ? 'place' : 'pick'),
   meter: s => s.items.filter(x => x.slot !== null).length / EXHIBIT.slots,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'room', ink)
-    for (let k = 0; k < EXHIBIT.slots; k++) { const p = slotAt(k); g.strokeStyle = ink.cream; g.lineWidth = 3; g.strokeRect(W * (p.x - 0.13), H * (p.y - 0.1), W * 0.26, H * 0.2) }
-    for (const q of s.items) { g.fillStyle = q.gifted ? ink.accent : ink.cream; g.fillRect(W * (q.p.x - 0.06), H * (q.p.y - 0.05), W * 0.12, H * 0.1); if (q.gifted) dot(g, W * (q.p.x + 0.05), H * (q.p.y - 0.05), W * 0.015, ink.cream) }
-    bar(g, W, H, s.items.filter(x => x.slot !== null).length / EXHIBIT.slots, ink)
-  },
 })

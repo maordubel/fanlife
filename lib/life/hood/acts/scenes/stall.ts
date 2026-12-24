@@ -15,14 +15,16 @@ import type {Spot, Shirt} from '../chapters2'
 import {SPOT, shirtX} from '../chapters2'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
-import {alpha, beacon, coin, disc, grain, hash, lin, mix, noShadow, paper, rad, rr, shade, tabletop, TAU, verdictMark, vignette, type G} from './paint'
+import {clubOf, COATS} from './ground'
+import {sprite} from './sprites'
+import {alpha, beacon, coin, disc, grain, hash, lin, mix, noShadow, paper, rad, rr, shade, tabletop, texture, TAU, verdictMark, vignette, type G} from './paint'
 
 /** a football shirt laid flat, `w` wide, centred: its stripes, its collar, its badge (`sharp` 0 blurred … 1 crisp) */
 export function shirt(g: G, x: number, y: number, w: number, o: {club: string; second: string; sh?: Shirt; sharp?: number; stitched?: boolean; lift?: number; dim?: boolean}): void {
   const h = w * 0.95, u = w / 200, sh = o.sh ?? {stripes: 3, collar: 'round', badge: 'left'}, sharp = o.sharp ?? 1
   g.save(); g.translate(x, y)
   shade(g, 14 + (o.lift ?? 0) * 26, 6 + (o.lift ?? 0) * 14, 0.5)
-  const body = () => { g.beginPath(); g.moveTo(-w * 0.28, -h * 0.5); g.lineTo(-w * 0.5, -h * 0.34); g.lineTo(-w * 0.4, -h * 0.1); g.lineTo(-w * 0.3, -h * 0.16); g.lineTo(-w * 0.3, h * 0.5); g.lineTo(w * 0.3, h * 0.5); g.lineTo(w * 0.3, -h * 0.16); g.lineTo(w * 0.4, -h * 0.1); g.lineTo(w * 0.5, -h * 0.34); g.lineTo(w * 0.28, -h * 0.5); g.quadraticCurveTo(0, -h * 0.42, -w * 0.28, -h * 0.5); g.closePath() }
+  const q = w / 100, body = () => { g.beginPath(); g.moveTo(-16 * q, -h * 0.5); g.quadraticCurveTo(0, -h * 0.4, 16 * q, -h * 0.5); g.lineTo(30 * q, -h * 0.45); g.quadraticCurveTo(41 * q, -h * 0.41, 50 * q, -h * 0.14); g.lineTo(34 * q, -h * 0.05); g.lineTo(29 * q, -h * 0.17); g.quadraticCurveTo(27 * q, h * 0.2, 30 * q, h * 0.5); g.quadraticCurveTo(0, h * 0.55, -30 * q, h * 0.5); g.quadraticCurveTo(-27 * q, h * 0.2, -29 * q, -h * 0.17); g.lineTo(-34 * q, -h * 0.05); g.lineTo(-50 * q, -h * 0.14); g.quadraticCurveTo(-41 * q, -h * 0.41, -30 * q, -h * 0.45); g.closePath() }
   body(); g.fillStyle = o.second; g.fill(); noShadow(g)
   g.save(); body(); g.clip()
   // the stripes in the club's colour: their count is one of the three details
@@ -30,8 +32,10 @@ export function shirt(g: G, x: number, y: number, w: number, o: {club: string; s
   g.globalAlpha = 0.35 + 0.65 * sharp
   for (let k = 0; k < n; k++) { g.fillStyle = o.club; g.fillRect(-w * 0.3 + k * 2 * sw, -h * 0.6, sw, h * 1.2) }
   g.globalAlpha = 1
-  g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, alpha(LOOK.shadow, 0.25)], [0.5, alpha(LOOK.white, 0.08)], [1, alpha(LOOK.shadow, 0.25)]]); g.fillRect(-w / 2, -h / 2, w, h)
-  for (let k = 0; k < 5; k++) { g.strokeStyle = alpha(LOOK.shadow, 0.12); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(-w * 0.3, -h * 0.2 + k * h * 0.15); g.quadraticCurveTo(0, -h * 0.16 + k * h * 0.15 + 8 * u, w * 0.3, -h * 0.2 + k * h * 0.15); g.stroke() }
+  g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, alpha(LOOK.shadow, 0.25)], [0.5, alpha(LOOK.white, 0.08)], [1, alpha(LOOK.shadow, 0.25)]]); g.fillRect(-w / 2, -h / 2, w, h * 1.05)
+  // two folds and the knit, the light from the left
+  for (const [a, b, c] of [[-0.2, 0.05, 0.3], [0.13, -0.08, 0.2], [0.2, 0.2, 0.42]] as const) { g.strokeStyle = alpha(LOOK.shadow, 0.22); g.lineWidth = 5 * u; g.beginPath(); g.moveTo(w * a, h * b); g.quadraticCurveTo(w * (a + 0.06), h * (b + c) / 2, w * (a - 0.03), h * (c + 0.12)); g.stroke() }
+  texture(g, '/life/town/tex/fabric/knit.webp', -w / 2, -h / 2, w, h * 1.05, 0.35, 'soft-light')
   g.restore()
   // the collar: a V or a round neck
   g.fillStyle = mix(o.second, LOOK.shadow, 0.25); g.strokeStyle = LOOK.inkDark; g.lineWidth = 2 * u
@@ -64,7 +68,7 @@ const second = (ink: Ink) => mix(ink.cream, LOOK.paper, 0.5)
 export const spotScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
-    const s = st as Spot, u = W / 640, club = ink.accent, sec = second(ink)
+    const s = st as Spot, u = W / 640, club = clubOf(ink), sec = second(ink)
     tabletop(g, W, H, {cloth: true, base: LOOK.cloth, lamp: {x: 0.5, y: 0.5}})
     // the stall's awning edge along the top
     for (let k = 0; k < 10; k++) { g.fillStyle = k % 2 ? LOOK.paper : LOOK.stampRed; g.beginPath(); g.moveTo(k * W / 10, 0); g.lineTo((k + 1) * W / 10, 0); g.lineTo((k + 1) * W / 10, 30 * u); g.quadraticCurveTo((k + 0.5) * W / 10, 50 * u, k * W / 10, 30 * u); g.fill() }
@@ -87,7 +91,7 @@ export const spotScene = {
 export const kitScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
-    const s = st as Kit, u = W / 640, club = ink.accent, sec = second(ink)
+    const s = st as Kit, u = W / 640, club = clubOf(ink), sec = second(ink)
     tabletop(g, W, H, {seed: 21, lamp: {x: 0.5, y: 0.3}})
     // the piles: real containers along the bottom
     for (let i = 0; i < s.piles; i++) {
@@ -109,9 +113,7 @@ export const kitScene = {
         else { g.strokeStyle = alpha(LOOK.paper, 0.4); g.setLineDash([10 * u, 8 * u]); g.lineWidth = 3 * u; rr(g, cx - pw * 0.42, cy - 60 * u, pw * 0.84, 130 * u, 10 * u); g.stroke(); g.setLineDash([]) }
       } else {
         // a volunteer: head and shoulders, the job cards he holds in front of him; gone when he leaves
-        const tone = [LOOK.skin, LOOK.skinShade, LOOK.skinHi][i % 3]!
-        shade(g, 16, 8, 0.5); g.fillStyle = [LOOK.denim, LOOK.wool, LOOK.leather][i % 3]!; rr(g, cx - pw * 0.36, cy - 10 * u, pw * 0.72, 120 * u, 40 * u); g.fill(); noShadow(g)
-        disc(g, cx, cy - 46 * u, 40 * u, tone); g.fillStyle = LOOK.inkDark; g.beginPath(); g.arc(cx, cy - 56 * u, 40 * u, Math.PI, TAU); g.fill()
+        sprite(g, (['f-man', 'f-mum', 'f-old'] as const)[i % 3]!, cx, cy + 74 * u, {h: 196 * u, tint: COATS[i * 2]!, melt: true})
         if (!gone && s.t > (s.leaveAt[i] ?? 999) - 6) { g.save(); g.globalAlpha = 0.6 + 0.4 * Math.sin(now * 8); g.strokeStyle = LOOK.stampRed; g.lineWidth = 4 * u; g.beginPath(); g.arc(cx, cy - 46 * u, 50 * u, 0, TAU); g.stroke(); g.restore() }
       }
       if (hot) { g.strokeStyle = alpha(ink.accent, 0.35 + 0.25 * Math.sin(now * 6)); g.lineWidth = 3 * u; g.setLineDash([10 * u, 8 * u]); rr(g, cx - W / s.piles * 0.46, (KIT.pileY - 0.04) * H, W / s.piles * 0.92, 0.22 * H, 14 * u); g.stroke(); g.setLineDash([]) }
@@ -135,7 +137,7 @@ export const kitScene = {
 export const huntScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
-    const s = st as Hunt, u = W / 640, club = ink.accent, sec = second(ink)
+    const s = st as Hunt, u = W / 640, club = clubOf(ink)
     tabletop(g, W, H, {seed: 4, lamp: {x: 0.5, y: 0.35}})
     // the programme open on the table: a sepia team photo filling its page
     const px = W * 0.06, py = H * 0.04, pw = W * 0.88, ph = H * 0.6
@@ -145,9 +147,10 @@ export const huntScene = {
       // two rows of players in the kit (back row standing, front row crouched)
       for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) {
         const x = px + pw * (0.12 + k * 0.152), y = py + ph * (r ? 0.68 : 0.42)
-        shirt(g, x, y, 80 * u, {club: mix(club, LOOK.paperDark, 0.45), second: mix(sec, LOOK.paperDark, 0.35), sh: {stripes: 3, collar: k % 2 ? 'v' : 'round', badge: 'left'}})
-        disc(g, x, y - 58 * u, 18 * u, mix(LOOK.skin, LOOK.paperDark, 0.4)); g.fillStyle = mix(LOOK.inkDark, LOOK.paperDark, 0.3); g.beginPath(); g.arc(x, y - 63 * u, 18 * u, Math.PI, TAU); g.fill()
+        sprite(g, (['f-teen', 'f-man', 'f-big', 'f-teen', 'f-old', 'f-man'] as const)[(k + r * 2) % 6]!, x, y + 52 * u, {h: 152 * u, tint: club, flip: (k + r) % 2 === 1})
       }
+      // printed long ago: the whole picture in one brown ink
+      g.save(); g.globalCompositeOperation = 'color'; g.fillStyle = alpha(LOOK.woodLight, 0.72); g.fillRect(px + 10 * u, py + 10 * u, pw - 20 * u, ph - 20 * u); g.restore()
       // the odd seam (a tiny stitched line of another cloth) and the knot in the corner: tiny, only the loupe shows them
       g.strokeStyle = s.correct === 0 ? mix(LOOK.inkBlue, LOOK.paperDark, 0.2) : mix(LOOK.stampRed, LOOK.paperDark, 0.2); g.lineWidth = 2 * u; g.setLineDash([3 * u, 2 * u])
       g.beginPath(); g.moveTo(W * s.spot.x - 9 * u, H * s.spot.y); g.lineTo(W * s.spot.x + 9 * u, H * s.spot.y + 3 * u); g.stroke(); g.setLineDash([])

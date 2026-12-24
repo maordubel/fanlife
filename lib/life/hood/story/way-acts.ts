@@ -27,6 +27,7 @@ import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from '../acts/stage'
 import {HTA_SCENE_ACTS, MD_SCENE_ACTS} from './matchday-day'
 import {SPREAD} from './way-acts-spread'
+import {lineActs} from './way-acts-hand'
 import {arrivalLine} from './title-night'
 import {isSprayWall} from './tracks/wall'
 
@@ -117,7 +118,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'md10-other-end': {listen: l('terrace-echo', ANSWER), pitch: l('four-sightlines', WATCH)},
   'md13-board': {number: l('kit-detective', 'touchline-mic', WATCH), sheet: l('programme-hunt', RECALL), unknown: l('touchline-mic', WATCH, RECALL)},
   'md17-photo': {frame: ['one-exposure'], own: l('one-exposure', WATCH), away: l('terrace-echo', ANSWER)},
-  'md14-three-rows': {hand: l('terrace-echo', 'drum-tempo', ANSWER), watch: l('banner-crew', ANSWER, WATCH)},
+  'md14-three-rows': {hand: l('terrace-echo', ANSWER), watch: l('banner-crew', ANSWER, WATCH)},
   'md20-bench': {warm: l('dust-trials', BALL), shape: l('chalk-goal', BALL), kit: ['kit-detective', 'spot-the-shirt', 'shirt-memory']},
   'md21-first-touch': {return: l('first-touch', BALL), turn: l('dust-trials', BALL)},
   'md22-three-passes': {keep: l('dust-trials', BALL), shot: l('penalty-wall', 'street-football', BALL)},
@@ -260,7 +261,7 @@ export function wayActBase(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'pla
   if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1; return {act: mini.act, at: pi >= 0 ? pi : fitOf(mini.act, at), pool: [mini.act]} }
   const firstWay = m.approaches.find(x => x.steps.length && !alreadyPlays(m, x))?.id === approachId
   // a way chosen by hand beats its chapter's one game
-  const hand = HAND_ACTS[m.id]?.[approachId]
+  const hand = HAND_ACTS[m.id]?.[approachId] ?? lineActs(m.id, approachId)
   if (hand?.length) {
     // the hand's choices only, in their order, where they are true (never a game the hand did not choose)
     const where = fitOf(hand[0]!, at), fits = hand.filter(x => actFits(x, setAt(where)))

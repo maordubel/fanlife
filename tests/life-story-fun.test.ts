@@ -59,7 +59,7 @@ describe('the juice', () => {
   })
 
   it('the juice and the acts write no colour of their own', () => {
-    for (const f of ['lib/life/hood/acts/juice.ts', 'lib/life/hood/acts/acts.ts', 'lib/life/hood/acts/last.ts', 'lib/life/hood/acts/cards-draw.ts', 'components/clubs/life/hood/ActCard.tsx', 'components/clubs/life/hood/SprayWall.tsx']) {
+    for (const f of ['lib/life/hood/acts/juice.ts', 'lib/life/hood/acts/acts.ts', 'lib/life/hood/acts/last.ts', 'lib/life/hood/acts/scenes/crowds.ts', 'lib/life/hood/acts/scenes/tables.ts', 'lib/life/hood/acts/scenes/plays.ts', 'components/clubs/life/hood/ActCard.tsx', 'components/clubs/life/hood/SprayWall.tsx']) {
       const src = readFileSync(f, 'utf8'); expect(src, f).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(src, f).not.toMatch(/rgba?\(|hsla?\(/)
     }
   })

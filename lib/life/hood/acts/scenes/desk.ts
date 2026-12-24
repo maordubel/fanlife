@@ -16,7 +16,9 @@ import {YES, jobX} from '../last'
 import type {Column, Desk, Pull} from '../paths'
 import {COLUMN, PULL} from '../paths'
 import type {Fx, Ink} from '../registry'
+import {clubOf, COATS, FACES} from './ground'
 import {LOOK} from './look'
+import {sprite} from './sprites'
 import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rr, shade, tabletop, TAU, verdictMark, vignette, wood, type G} from './paint'
 
 /** a week strip: five boxes, the marked ones filled (`ring`: one circled in red pencil) */
@@ -43,11 +45,9 @@ export const yesScene = {
       const x = W * jobX(i), y = H * YES.personY, job = s.jobs.find(j => j.to === i)
       const near = s.held !== null && s.at && Math.hypot(s.at.x - jobX(i), s.at.y - YES.personY) < 0.12
       if (near) { g.fillStyle = alpha(ink.accent, 0.2); disc(g, x, y, 100 * u, alpha(ink.accent, 0.18)) }
-      shade(g, 18, 10, 0.5); g.fillStyle = [LOOK.denim, LOOK.wool, LOOK.leather][i]!; rr(g, x - 70 * u, y - 30 * u, 140 * u, 130 * u, 50 * u); g.fill(); noShadow(g)
-      disc(g, x, y - 70 * u, 46 * u, [LOOK.skin, LOOK.skinHi, LOOK.skinShade][i]!); g.fillStyle = [LOOK.inkDark, LOOK.leather, LOOK.paperDark][i]!; g.beginPath(); g.arc(x, y - 80 * u, 46 * u, Math.PI * 1.05, Math.PI * 1.95); g.fill()
-      disc(g, x - 14 * u, y - 70 * u, 4 * u, LOOK.inkDark); disc(g, x + 14 * u, y - 70 * u, 4 * u, LOOK.inkDark)
-      if (s.asked[i] && !job) { g.strokeStyle = LOOK.inkDark; g.lineWidth = 3 * u; g.beginPath(); g.arc(x, y - 44 * u, 12 * u, Math.PI * 1.15, Math.PI * 1.85); g.stroke() }
-      else { g.strokeStyle = LOOK.inkDark; g.lineWidth = 3 * u; g.beginPath(); g.arc(x, y - 58 * u, 12 * u, Math.PI * 0.2, Math.PI * 0.8); g.stroke() }
+      const no = s.asked[i] && !job
+      sprite(g, (['f-man', 'f-mum', 'f-old'] as const)[i]!, x, y + 74 * u, {h: 224 * u, tint: job ? clubOf(ink) : COATS[i * 2]!, melt: true, alpha: no ? 0.55 : 1})
+      if (no) verdictMark(g, x + 50 * u, y - 20 * u, 34 * u, false, LOOK.stampRed)
       paper(g, x, y + 92 * u, 176 * u, 70 * u, {color: mix(LOOK.paper, LOOK.glowSoft, 0.15)})
       week(g, x, y + 76 * u, 32 * u, s.free[i]!, job ? job.night : null, LOOK.inkBlue, u)
       if (job) verdictMark(g, x + 50 * u, y - 20 * u, 40 * u, true, ink.accent)
@@ -78,10 +78,8 @@ export const deskScene = {
     g.fillStyle = lin(g, 0, 0, 0, H * 0.22, [[0, LOOK.night], [1, mix(LOOK.night, LOOK.glowDeep, 0.25)]]); g.fillRect(0, 0, W, H * 0.22)
     const waiting = Math.max(0, Math.min(6, s.cards.length - s.at))
     for (let k = waiting - 1; k >= 0; k--) {
-      const x = W * (0.5 + k * 0.11 - (k ? 0.02 : 0)), y = H * (0.2 - k * 0.006), sc = 1 - k * 0.09
-      g.fillStyle = mix([LOOK.crowdA, LOOK.crowdB, LOOK.crowdC][k % 3]!, LOOK.night, k * 0.12); rr(g, x - 60 * sc * u, y - 50 * sc * u, 120 * sc * u, 110 * sc * u, 40 * sc * u); g.fill()
-      disc(g, x, y - 80 * sc * u, 34 * sc * u, mix(LOOK.skin, LOOK.night, k * 0.15))
-      g.fillStyle = k % 2 ? ink.accent : LOOK.paper; g.fillRect(x - 40 * sc * u, y - 46 * sc * u, 80 * sc * u, 12 * sc * u)
+      const x = W * (0.5 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.17), sc = 1 - k * 0.07
+      sprite(g, FACES[(s.at + k * 3) % 8]!, x, H * 0.225, {h: 236 * sc * u, tint: (s.at + k) % 2 ? clubOf(ink) : COATS[(s.at + k) % 6]!, alpha: 1 - k * 0.12})
     }
     for (let k = 0; k <= 8; k++) { g.fillStyle = lin(g, 0, 0, 8 * u, 0, [[0, LOOK.brassDark], [1, LOOK.brassHi]]); g.fillRect(W * k / 8 - 3 * u, 0, 6 * u, H * 0.22) }
     g.fillStyle = alpha(LOOK.glass, 0.12); g.fillRect(0, 0, W, H * 0.22)
@@ -169,7 +167,7 @@ export const printScene = {
     const x0 = W * 0.16, x1 = W * 0.84, y0 = H * 0.12, y1 = H * 0.84, rows = PULL.rows, rh = (y1 - y0) / rows
     g.fillStyle = LOOK.paper; g.fillRect(x0, y0, x1 - x0, y1 - y0)
     const design = () => {
-      g.fillStyle = ink.accent; for (let k = 0; k < 3; k++) g.fillRect(x0, y0 + (y1 - y0) * (0.1 + k * 0.3), x1 - x0, (y1 - y0) * 0.12)
+      g.fillStyle = clubOf(ink); for (let k = 0; k < 3; k++) g.fillRect(x0, y0 + (y1 - y0) * (0.1 + k * 0.3), x1 - x0, (y1 - y0) * 0.12)
       g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 40 * u : 100 * u; g[k ? 'lineTo' : 'moveTo'](W / 2 + Math.cos(a) * r, (y0 + y1) / 2 + Math.sin(a) * r) } g.closePath(); g.fillStyle = LOOK.inkDark; g.fill()
     }
     for (let r = 0; r < rows; r++) { g.save(); g.beginPath(); g.rect(x0, y0 + r * rh, x1 - x0, rh + 0.5); g.clip(); g.globalAlpha = Math.min(1, s.ink[r]!); design(); g.restore() }

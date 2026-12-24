@@ -118,6 +118,6 @@ export const HAND_DEF: Act3dDef<HandS> = {
   cam: (s, aspect) => { const tall = aspect < 1, old = s.v === 'old', high = old ? 0.28 : 0
     if (s.phase === 'lost') return {at: {u: 0.75, y: 1.02, v: -1.75}, look: {u: -0.25, y: 1.35, v: 5}, fov: tall ? 60 : 44, rate: 3}
     if (s.phase === 'found') return {at: {u: 1.5, y: 1.15, v: -1.35}, look: {u: -0.05, y: 1.0, v: 0.8}, fov: tall ? 54 : 40, rate: 2.4}
-    if (s.phase === 'end') return {at: {u: 0.1, y: 0.95, v: 3.3}, look: {u: 0, y: 1.05 + high, v: 0.5}, fov: tall ? 50 : 36, rate: 2}
+    if (s.phase === 'end') return {at: {u: 0.1, y: 1.1, v: 4.2}, look: {u: 0, y: 1.15 + high, v: 0.5}, fov: tall ? 50 : 36, rate: 2}
     return {at: {u: 0.1 + 0.4 * s.hand.u, y: 1.55 + high, v: -2.15}, look: {u: 0.25 * s.hand.u, y: 1.0 + high * 0.6, v: 1.3}, fov: tall ? 58 : 44, rate: 4} },
 }

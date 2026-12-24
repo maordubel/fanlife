@@ -491,6 +491,7 @@
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/yard.ts",
     "lib/life/rush-render/look/scenes.ts",
     "lib/life/rush-render/stage.ts"
    ]
@@ -1241,6 +1242,39 @@
    "usedIn": [
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/jackets",
+   "kind": "game",
+   "tags": [
+    "jackets",
+    "goal",
+    "jumpers",
+    "football",
+    "yard"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/jackets.glb",
+   "phone": null,
+   "far": null,
+   "kb": 20,
+   "phoneKb": null,
+   "tris": 392,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    1.06,
+    0.41,
+    0.75
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/yard.ts"
    ]
   },
   {
@@ -2225,6 +2259,44 @@
    "usedIn": [
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/yard",
+   "kind": "game",
+   "tags": [
+    "yard",
+    "bricks",
+    "wall",
+    "paving",
+    "sand",
+    "wet stone",
+    "school",
+    "street",
+    "football"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/yard.glb",
+   "phone": null,
+   "far": null,
+   "kb": 338,
+   "phoneKb": null,
+   "tris": 12636,
+   "farTris": null,
+   "draws": 17,
+   "size": [
+    28,
+    10.57,
+    26.43
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/yard.ts",
+    "lib/life/rush-render/stage.ts"
    ]
   },
   {
@@ -5362,6 +5434,8 @@
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/content/chapterStageA.ts",
     "lib/life/hood/acts/bible.ts",
+    "lib/life/hood/acts/scenes/plays.ts",
+    "lib/life/hood/acts/scenes/tables.ts",
     "lib/life/hood/cine/films.ts",
     "lib/life/hood/cine/timeline.ts",
     "lib/life/hood/cine/types.ts",
@@ -5377,6 +5451,7 @@
     "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/yard.ts",
     "lib/life/rush-render/cine/players.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/human/human.ts",
@@ -5716,6 +5791,7 @@
    "usedIn": [
     "lib/life/activities.ts",
     "lib/life/gigs.ts",
+    "lib/life/hood/acts/scenes/tables.ts",
     "lib/life/hood/acts3d/convoy.ts",
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",

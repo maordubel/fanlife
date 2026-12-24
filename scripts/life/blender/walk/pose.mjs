@@ -44,5 +44,5 @@ for (const j of JSON.parse(fs.readFileSync(jobsAt, 'utf8'))) {
   for (const s of R.listSkins()) s.dispose(); for (const a of R.listAnimations()) a.dispose(); for (const n of R.listNodes()) if (!n.getMesh()) n.dispose()
   for (const e of R.listExtensionsUsed()) if (/meshopt|quant|webp/i.test(e.extensionName)) e.dispose()
   await d.transform(prune()); await io.write(path.join(out, j.out + '.glb'), d)
-  const J = {}; for (const b of ['pelvis', 'head', 'neck_01', 'hand_l', 'hand_r', 'foot_l', 'foot_r', 'spine_03']) J[b] = by[b]?.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))
+  const J = {}; for (const b of ['pelvis', 'head', 'neck_01', 'hand_l', 'hand_r', 'foot_l', 'foot_r', 'spine_03', 'lowerarm_r', 'index_01_r', 'middle_01_r', 'pinky_01_r']) if (by[b]) J[b] = by[b].getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))
   fs.writeFileSync(path.join(out, j.out + '.json'), JSON.stringify(J)); console.log(j.out, 'hip0', hip0.toArray().map(x => +x.toFixed(2)).join(), JSON.stringify(J)) }

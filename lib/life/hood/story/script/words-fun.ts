@@ -13,7 +13,7 @@ export const FUN_WORDS: Record<string, string> = {
   'story.act.spot-the-shirt.goal.shuffle': 'Follow it', 'story.act.spot-the-shirt.hint.shuffle': '“He moves them fast. Watch the one you trust.”',
   'story.act.late-shift.goal.rush': 'Rush on', 'story.act.late-shift.hint.rush': '“Two more at the door. Keep the marks straight.”',
   'story.act.ticket-desk.goal.rush': 'More coming', 'story.act.ticket-desk.hint.rush': '“The second post. Same rule, faster.”',
-  'story.act.who-was-there.goal.peek': 'Remember the marks', 'story.act.who-was-there.hint.peek': '“Look now. In a moment it is only your memory.”',
+  'story.act.who-was-there.goal.peek': "Remember who stood where", 'story.act.who-was-there.hint.peek': '“Look now. In a moment it is only your memory.”',
   // the ten sharpened chapters: the lines that open their acts, the last words where a walk used to end it
   'story.s.f05-after.topic': '“Forget the story. Wall. Five shots, chalk squares.”',
   'story.s.f08-table.sit': '“Budge up. There’s room on this side.”', 'story.s.f08-table.game': '“Open one together. Doubles go to his side.”', 'story.s.f08-table.end': '“Same table tomorrow. Any side.”',

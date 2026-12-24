@@ -58,8 +58,6 @@ describe('the cards’ acts: shared rules', () => {
     const cues = new Set<string>()
     for (const id of CARD_ACTS) for (const v of CARD_VARIANTS[id]) { const s = newAct(id, {seed: 5, v}); for (let i = 0; i < 1200 && !actDone(s); i++) { if (i % 7 === 0) actTap(s).forEach(c => cues.add(c)); actStep(s, 0.05).forEach(c => cues.add(c)) } }
     for (const c of cues) expect(c in SFX, c).toBe(true)
-    const src = readFileSync('lib/life/hood/acts/cards-draw.ts', 'utf8')
-    expect(src).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(src).not.toMatch(/rgba?\(|hsla?\(/)
     expect(readFileSync('lib/life/hood/acts/cards.ts', 'utf8')).not.toMatch(/Math\.random|Date\.now/)
   })
 })
@@ -120,7 +118,7 @@ describe('the cards’ acts: the real verbs', () => {
     loop(); expect(s.kid).toBe('tied')
     expect(actResult(s)).toMatchObject({grade: 'clean', flags: {'script:F02:knot': 'tight', 'script:F02:kid': 'tied'}})
     const t = newAct('lost-scarf', {seed: 0}) as Of<'lost-scarf'>
-    drag(t, {x: 0.7, y: 0.45}, {x: 0.3, y: 0.45}); expect(t.tangles).toBeGreaterThan(0)
+    drag(t, {x: 0.7, y: SCARF.c.y}, {x: 0.3, y: SCARF.c.y}); expect(t.tangles).toBeGreaterThan(0)
     for (let k = 0; k < 5; k++) actTap(t)
     run(t, SCARF.kidS + 1); expect(t.kid).toBe('left')
   })
