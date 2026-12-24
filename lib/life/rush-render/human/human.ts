@@ -617,7 +617,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       for (const piece of shirt.pieces) {
         if (piece.name === 'kit_skin') { if (skin) put(piece, skin); continue }
         // a plain cut on a body that came in long sleeves: the same garment in the outfit's own cloth
-        if (!j.tex) { if (own2) { const f = tailorOf.frame(own2.who); if (f) { const sm = put(piece, tailorOf.topMat(own2.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, piece.name === 'kit_collar')); sm.geometry = tailorOf.coated(piece.name + j.neck, sm, own2.who, model) } } continue }
+        if (!j.tex) { if (own2) { const f = tailorOf.frame(own2.who); if (f) { const sm = put(piece, tailorOf.topMat(own2.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, piece.name === 'kit_collar', tailorOf.under(own2.who, own2.outfit))); sm.geometry = tailorOf.coated(piece.name + j.neck, sm, own2.who, model) } } continue }
         const tex = j.tex
         put(piece, mat(`jersey|${h.o.kitKey}|${tex.uuid}|${piece.name}`, JERSEY_CLOTH, c => {
           c.name = piece.name; c.map = tex; c.emissiveMap = tex; lift(c, CLOTH_LIFT, '#ffffff'); knit(c, x.lite)
