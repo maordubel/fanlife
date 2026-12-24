@@ -5336,14 +5336,14 @@
 - **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: fetch scarf at Home.
 - **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2026. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2026.
 - **Blocking:** Batya at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?” Dad, from the armchai…”). During “From your hand to theirs” the camera does not move: precision input.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** An empty space on the shelf · scarf
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Tell them, and give it → no line: the aftermath card says it · Say it can wait until they ask again → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.” · need: Batya asks it · collision “They hold up the scarf. “Was this yours first?” Dad, from the armchair: “Mine, actually.”” · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: Tell them, and give it / Say it can wait until they ask again · payoff the aftermath card · aftermath: the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
+- **Contract (§4):** hook “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.” · need: Batya asks it · collision “They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.”” · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: Tell them, and give it / Say it can wait until they ask again · payoff the aftermath card · aftermath: the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
 
 **The offer**
 
@@ -5373,7 +5373,7 @@
 
 **The turn (told as it happens, after his first step)**
 
-> “They hold up the scarf. “Was this yours first?” Dad, from the armchair: “Mine, actually.””
+> “They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””
 
 - **Tell them, and give it** `give-it` → the life remembers `story:handed` = given
 - **Say it can wait until they ask again** `keep-it-for-later` → the life remembers `story:handed` = later

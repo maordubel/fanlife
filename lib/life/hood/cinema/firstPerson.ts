@@ -16,6 +16,8 @@ const OBJ_NEXT = new Set('up down across to for in out off at with back from int
 function plain(t: string): string {
   let s = t.replace(/\b(both|one|two|three|four|all|either|neither|each|none|most|some|any)\s+of\s+you\b/gi, (_m, a: string) => `${a} of us`)
   for (const [a, b] of PAIRS) s = s.replace(a, b)
+  s = s.replace(/\b(So|so|Neither|neither) (do|does|did|are|were|have|had|can|could|will|would|should) you\b/g, (_m, a: string, v: string) => `${a} ${v === 'are' ? 'am' : v === 'were' ? 'was' : v} I`)
+  s = s.replace(/\b(as [a-z]+ as) you\b/g, '$1 me').replace(/\b((?:last|first|next|bus|every|a|the) stop) you\b/g, '$1 I')
   s = s.replace(/\byou(?=\s*[.,!?;:)]|\s*$)/g, 'me')
   s = s.replace(SUBJ_BEFORE, (_m, a: string) => `${a}I`)
   s = s.replace(SAY_THINK, (_m, a: string) => `${a} I`)

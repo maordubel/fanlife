@@ -234,10 +234,15 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   return {who, start: 'menu', nodes}
 }
 
+/** the ways lived somewhere else than the rest of their mission: their turn is said where he is, with the same answers (`<mission>/<way>`) */
+export const TURN_ELSEWHERE: readonly string[] = ['hta-cup-stall/tv-with-dad', 'hta-sixteen-years/elsewhere']
+/** the words of the turn he is given: the mission's, or his way's own when he is living it elsewhere */
+export const turnKey = (m: Mission, plan?: string | null): string => plan && TURN_ELSEWHERE.includes(plan) ? `story.turn.${plan.replace('/', '.')}` : `story.m.${m.id}.c`
+
 /** the complication, told as it happens: nobody in the street says it, he answers it (or leaves it, and it comes back) */
-export function complicationTalk(m: Mission, state?: StoryState): TalkScript | null {
+export function complicationTalk(m: Mission, state?: StoryState, plan?: string | null): TalkScript | null {
   if (!m.complication) return null
-  const k = `story.m.${m.id}.c`
+  const k = turnKey(m, plan)
   // the line may be said the way his life makes it (`remember.ts`: who is at the door, for one)
   return {who: m.giver, start: 'c', narration: true, nodes: {c: {id: 'c', who: m.giver, line: state ? remembered(state, k) : k, mood: 'surprised', choices: m.complication.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:answer:${c.id}` as const}))}}}
 }

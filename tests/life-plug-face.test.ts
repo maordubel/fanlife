@@ -53,7 +53,7 @@ describe('straight-face · the hand', () => {
       const a = make(v); for (let i = 0; i < 60 * 80 && !a.done; i++) { if (i % 24 === 0) D.tap(a); D.step(a, DT) }
       expect(a.done).toBe(true); expect(a.assist).toBe(true); expect(D.stars(a)).toBeGreaterThan(0); expect(D.stars(a)).toBeLessThan(3)
       const b = make(v); let on: Part | null = null
-      for (let i = 0; i < 60 * 80 && !b.done; i++) { const w = b.tells.some(x => x.p === on && x.urge > 0) ? on : worst(b); if (i % 12 === 0 && w !== on) { if (on) FACE_PLUG.press(b, on, false); on = w; if (on) FACE_PLUG.press(b, on, true) } D.step(b, DT) }
+      for (let i = 0; i < 60 * 80 && !b.done; i++) { const w: Part | null = b.tells.some(x => x.p === on && x.urge > 0) ? on : worst(b); if (i % 12 === 0 && w !== on) { if (on) FACE_PLUG.press(b, on, false); on = w; if (on) FACE_PLUG.press(b, on, true) } D.step(b, DT) }
       expect(b.done).toBe(true); expect(b.assist).toBe(false); expect(D.stars(b)).toBe(3)
     })
     it(`${v}: he can let it go himself on the last question, by hand and by a button, and only then`, () => {
@@ -141,7 +141,7 @@ describe('straight-face · what is drawn', () => {
       const walls: THREE.Mesh[] = []; pic.group.traverseVisible(x => { const m = x as THREE.InstancedMesh; if (m.isMesh && !m.isInstancedMesh && !(m.material as THREE.Material).transparent && m.geometry.getAttribute('position')?.count) walls.push(m) })
       const free = (from: L3, to: L3, what: string) => { const a = w3(from), d = w3(to).sub(a), n = d.length(); ray.set(a, d.normalize()); const hit = ray.intersectObjects(walls, false).find(h => h.distance < n - 0.1); if (hit) bad.push(`${v}: ${what} behind ${hit.object.name}`) }
       const eye: L3 = {u: 0, y: v === 'bus' ? 1.6 : 1.22, v: 0.13}
-      const shots = [...FACE_PLUG.entry(s), ...FACE_PLUG.exit(s, eye, true), ...FACE_PLUG.exit(s, eye, false)]; for (const x of shots) for (const e of [x.a, x.b]) { free(e.at, {...eye, v: 0}, 'his head in the film'); const g = glassOf(e, ASPECT, eye); if (!(g.front && g.x > 0.08 && g.x < 0.92 && g.y > 0.1 && g.y < 0.85)) bad.push(`${v}: his head at ${g.x.toFixed(2)}, ${g.y.toFixed(2)} in ${JSON.stringify(e.at)}`) }
+      const shots = [...FACE_PLUG.entry(s), ...FACE_PLUG.exit(s, eye, true), ...FACE_PLUG.exit(s, eye, false)]; for (const x of shots) for (const e of [x.a, x.b]) { free(e.at, {...eye, v: 0}, 'his head in the film'); const g = glassOf({...e, rate: 0}, ASPECT, eye); if (!(g.front && g.x > 0.08 && g.x < 0.92 && g.y > 0.1 && g.y < 0.85)) bad.push(`${v}: his head at ${g.x.toFixed(2)}, ${g.y.toFixed(2)} in ${JSON.stringify(e.at)}`) }
       while (!s.done) { if (s.phase === 'play') { const c = D.cam(s, ASPECT), him = D.cast(s)[0]!; free(c.at, eye, 'his face'); free(c.at, {u: him.at.u, y: v === 'bus' ? 1.72 : v === 'awake' ? 1.1 : 1.24, v: him.at.v + 0.13}, 'the one who looks') } D.step(s, 0.25) }
     }
     loose(); expect([...new Set(bad)]).toEqual([])

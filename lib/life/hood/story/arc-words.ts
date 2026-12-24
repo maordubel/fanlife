@@ -397,7 +397,7 @@ const EN = {
   'story.m.handed-on.offer': '“Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.”',
   'story.m.handed-on.again': '“The Box. Bring it down.”', 'story.m.handed-on.done': '“There. That’s how it goes. That’s how it always went.”',
   'story.m.handed-on.a.the-scarf': 'Start with the scarf', 'story.m.handed-on.a.walk-it-with-them': 'Walk them past every place first', 'story.m.handed-on.a.let-them-choose': 'Let them choose one thing',
-  'story.m.handed-on.c': 'They hold up the scarf. “Was this yours first?” Dad, from the armchair: “Mine, actually.”',
+  'story.m.handed-on.c': 'They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.”',
   'story.m.handed-on.c.give-it': 'Tell them, and give it', 'story.m.handed-on.c.keep-it-for-later': 'Say it can wait until they ask again',
   'story.m.handed-on.aftermath': 'It went round you twice. Round them it goes once: they are as tall as you now. On the shelf, a gap the size of a scarf.',
   'story.s.handed-on.choose': '“Let them pick. Your dad let you pick, once. You picked the noisy one.”', 'story.s.handed-on.after': '“Your dad’s box had three things in it. A ticket, a coat button, a chewed programme. He called it plenty.”',

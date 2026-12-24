@@ -840,7 +840,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // everybody who is drawn stands on a soft shadow (nearest first, at most SHADOW_CAP)
       let n = 0
       for (const h of order) {
-        if (n >= SHADOW_CAP || h.dist >= 1e8 || h.o.noBlob || lensHidden(h.root)) continue
+        if (n >= SHADOW_CAP || h.dist >= 1e8 || h.o.noBlob || h.root.userData.noFloor || lensHidden(h.root)) continue // (nothing under his feet: on a ladder, off an edge)
         h.root.getWorldPosition(sp); if (sp.distanceTo(eye) > (x.lite ? 40 : 70)) continue
         const w = h.o.height * (x.streetLight ? h.o.child ? 0.86 : 0.7 : h.o.child ? 0.46 : 0.4) // (in the real streets the shoes covered nearly all of it)
         sp.y += x.streetLight ? FOOT_SHADOW.street : FOOT_SHADOW.room; sq.setFromAxisAngle(up, h.root.rotation.y); ss.set(w, 1, w * 0.8)

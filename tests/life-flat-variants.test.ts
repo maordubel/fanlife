@@ -82,7 +82,7 @@ const GOOD: Record<string, () => Hand> = {
   'keepsake-give/envelope': () => { let p: Pt | null = null; return (s: {p: Pt}, h) => { if (!p) { p = {...NOTE.rest}; h.down(p) } else if (p.y > NOTE.hand.y) { p.y -= 0.012; h.move(p) } } },
   'keepsake-give/megaphone': () => { let p: Pt | null = null; return (s: {tugs: number}, h) => { if (!p) { p = {...MEGA.rest}; h.down(p) } else if (p.y < 0.9) { p.y += 0.02; h.move(p) } else if (s.tugs >= 2) h.up(p) } },
   'keepsake-give/keys': () => drags((s: {p: Pt; kept: number | null}) => [{...s.p}, s.kept === null ? KEYS.pocket : KEYS.palm], 1.6),
-  'keepsake-give/scarf': () => { let n = 0, p = {...KIN.rest}; return (_s: never, h) => { n++; if (n === 2) h.down(KIN.child); if (n === 20) h.down(p, 1); if (n > 20) { p = {x: p.x + (KIN.hands.x - p.x) * 0.1, y: p.y + (KIN.hands.y - p.y) * 0.1}; h.move(p, 1) } } },
+  'keepsake-give/scarf': () => { let n = 0, p: {x: number; y: number} = {...KIN.rest}; return (_s: never, h) => { n++; if (n === 2) h.down(KIN.child); if (n === 20) h.down(p, 1); if (n > 20) { p = {x: p.x + (KIN.hands.x - p.x) * 0.1, y: p.y + (KIN.hands.y - p.y) * 0.1}; h.move(p, 1) } } },
 }
 /* ─────────── a keyboard ─────────── */
 const cycle = (s: {cur: number}, want: number, n: number, h: Parameters<Hand>[1], go = 'put') => (s.cur === want ? h.key(go) : h.key((want - s.cur + n) % n <= n / 2 ? 'right' : 'left'))

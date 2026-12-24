@@ -27,6 +27,8 @@ export function hallMood(frame: HallFrame, original: boolean) {
   return {memory, era, packed}
 }
 /** Legacy scripts marked these visits as school before the street had a shared basketball entrance. */
+/** a matchday played in the hall: the football ground is not where the noise is */
+export const HALL_NIGHTS: readonly string[] = ['hta-another-home', 'hta-cup-stall']
 export function hallVisit(mission: string | undefined) {
   switch (mission) {
     case 'hall-the-door': case 'hall-last-hands': case 'bio-hall': case 'hta-another-home':

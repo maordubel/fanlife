@@ -11,7 +11,7 @@ import {setPropLoader} from '@/lib/life/rush-render/look/props'
 import type {PictureKit} from '@/lib/life/rush-render/acts/plugs'
 
 const P = HUSH_PLUG, D = P.def, V = Object.keys(PLACES) as HushV[], A = 390 / 844, DT = 1 / 30, SEEDS = [1, 2, 3, 4, 5, 6, 7, 8]
-const start = (v: HushV, seed = 3, level = 0) => D.start({act: 'hold-tongue', seed, level, v}) as HushS
+const start = (v: HushV, seed = 3, level = 0) => D.start({act: 'hold-tongue' as never, seed, level, v}) as HushS
 /** glass heights between his eyes and a thing, and the way the finger has to go for it */
 const toward = (s: HushS, to: L3) => { const g = glassOf(hushCam(s), A, to); return {x: (g.x - s.gaze.x) * A, y: g.y - s.gaze.y} }
 /** a hand that means it: rests while they look, slides a little while they do not, stays on the thing, lets go when it is ripe */
