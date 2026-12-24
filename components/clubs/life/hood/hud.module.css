@@ -160,6 +160,9 @@ button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: va
 .hud[data-hidden='true'] .thumbs { transform: translateY(24px); opacity: 0; }
 .ride { inline-size: auto; padding-inline: 14px; border-radius: var(--r-pill); gap: 6px; grid-auto-flow: column; font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--t-sm); color: inherit; }
 .ride[data-mode='walk'] span { opacity: .85; }
+/* he rides, but not here: the bicycle is crossed out */
+.ride[data-no] { position: relative; outline: 2px dashed color-mix(in srgb, var(--lg-cream) 60%, transparent); outline-offset: -4px; }
+.ride[data-no] svg { opacity: .6; mask: linear-gradient(135deg, black 45%, transparent 45% 55%, black 55%); }
 .acts { display: flex; align-items: center; gap: var(--tap-gap); padding: 6px; border-radius: var(--r-pill); }
 .act {
   --size: 52px; --ringc: color-mix(in srgb, var(--lg-cream) 26%, transparent);

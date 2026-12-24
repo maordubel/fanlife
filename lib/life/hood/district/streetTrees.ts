@@ -102,7 +102,9 @@ export function streetTrees(d: District, lots: readonly Rect[], town: StreetTown
   const endGates = pilot ? (g => g ? [g.ultras, ...(GROUND_SIDES[d.club!]?.family ? [g.family] : [])] : [])(districtGates(d)) : []
   // a door stays free (footprints.addSolids keeps 2.5 m round it unsolid): no tree is drawn there either
   const doors = d.rooms.map(r => r.door).filter(Boolean)
-  const clear = (x: number, z: number) => !nearLot(lots, x, z) && !nearBuilding(d, x, z) && !doors.some(q => Math.hypot(q.x - x, q.z - z) < DOOR_CLEAR)
+  // nor through the roof of a bus shelter (3.5 m by 1.7)
+  const stops = d.bus?.shelters ?? []
+  const clear = (x: number, z: number) => !stops.some(q => q && Math.hypot(q.x - x, q.z - z) < 2.2) && !nearLot(lots, x, z) && !nearBuilding(d, x, z) && !doors.some(q => Math.hypot(q.x - x, q.z - z) < DOOR_CLEAR)
   const surveyed = !!d.trees?.length && town === 'tlv'
   // trees by the kerb: a boulevard's double row and its median, the town's own tree on every other street
   if (!surveyed) for (const s of d.streets) {

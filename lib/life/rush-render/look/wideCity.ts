@@ -36,7 +36,50 @@ export const WIDE_TONES: Readonly<Record<'tlv' | 'ath', readonly string[]>> = {
 }
 const ROAD = '#5d616a', PARK = '#6f8f5a', SAND = '#d9ccb0', WATER = '#4f7f9c'
 
-export type WideDress = {/** QA: what was stood up */ probe(): {buildings: number; triangles: number; ground: number} | null; dispose(): void}
+/**
+ * The fronts of the far blocks (24.12.2026: past the last street they stood as bare grey boxes): floors, windows, blinds and
+ * balconies drawn on each wall by its own metres, in the shader, so a front costs no triangle and no picture. Every edge is
+ * as soft as a pixel is wide, and a front too far to hold a window goes back to one even tone: nothing flickers.
+ */
+const FRONT_FN = `
+varying vec4 vWide; flat varying vec3 vWall; uniform float uWideLit;
+float wBox(float v, float a, float b, float e){ return smoothstep(a - e, a + e, v) * (1. - smoothstep(b - e, b + e, v)); }
+float wHash(vec2 p){ p = fract(p * vec2(.1031, .1973)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }`
+const FRONT = `
+{ float wL = vWide.y, wLit = 0.;
+  if (wL > 2.2) {
+    float seed = vWall.x, floors = vWall.y, bays = vWall.z;
+    float bu = vWide.x / wL * bays, fv = vWide.w / vWide.z * floors, eu = fwidth(bu) * .7 + .001, ev = fwidth(fv) * .7 + .001, b = floor(bu), f = floor(fv), u = fract(bu), v = fract(fv);
+    float far = smoothstep(.22, .6, max(eu, ev)), h = wHash(vec2(b + seed, f + 3.)), col = wHash(vec2(b * 1.7 + seed, 9.)), shop = 1. - step(.5, f);
+    float blind = step(.62, h) * (1. - shop), balcony = step(.5, col) * (1. - shop) * step(1.5, floors);
+    float win = mix(wBox(u, .27, .73, eu) * wBox(v, .32, .8, ev), wBox(u, .16, .84, eu) * wBox(v, .1, .8, ev), max(balcony, shop));
+    float rail = balcony * wBox(u, .06, .94, eu) * wBox(v, .04, .33, ev), slab = max(wBox(v, -.5, .05, ev), balcony * wBox(u, .04, .96, eu) * wBox(v, -.5, .09, ev));
+    float inside = step(0., fv) * step(fv, floors);
+    vec3 wall = diffuseColor.rgb, glass = vec3(.115, .135, .165), c = wall;
+    c = mix(c, wall * .72, slab * .6);
+    c = mix(c, mix(glass, wall * vec3(.62, .6, .57), blind), win);
+    c = mix(c, wall * 1.06, rail * .72);
+    diffuseColor.rgb = mix(wall, mix(c, wall * .8, far), inside);
+    float lamp = wHash(vec2(b * 3.1 + seed, f + 29.)); // no two rooms are lit alike: some by a lamp in the corner, the curtain's middle darker
+    wLit = win * (1. - blind) * (1. - rail) * step(.58, wHash(vec2(b + seed * 2., f + 17.))) * (1. - far * .6) * inside * uWideLit * (.16 + .34 * lamp) * mix(1., .55, wBox(u, .47, .53, eu)) * mix(.75, 1.1, v);
+    wLit = mix(wLit, .022 * (1. - shop) * inside * uWideLit, smoothstep(.45, .9, max(eu, ev))); // a window smaller than a pixel is one even glow: it never twinkles
+  }
+  wideGlow = wLit * vec3(1., .62, .44); }`
+/** the hour's lamps in the far windows, one number for every tile */
+const LIT = {value: 0}
+function frontMaterial(): THREE.MeshLambertMaterial {
+  const m = new THREE.MeshLambertMaterial({vertexColors: true})
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uWideLit = LIT
+    sh.vertexShader = 'attribute vec3 wide; varying vec4 vWide; flat varying vec3 vWall;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWide = vec4(wide, position.y);\n // one number a wall, never one a pixel: a count rounded per pixel would flicker\n vWall = vec3(floor(wide.y * 13. + wide.z * 7.), max(1., floor(wide.z / 3.1 + .5)), max(1., floor(wide.y / 3.3 + .5)));')
+    sh.fragmentShader = FRONT_FN + '\nvec3 wideGlow;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + FRONT)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += wideGlow;')
+  }
+  m.customProgramCacheKey = () => 'wide-fronts'
+  return m
+}
+
+export type WideDress = {/** the hour: how much of the lamps is on, 0 … 1 */ setEvening(lit: number): void; /** QA: what was stood up */ probe(): {buildings: number; triangles: number; ground: number} | null; dispose(): void}
 
 type Ctx = {group: THREE.Group; district: District; lite: boolean; banned: (hex: string) => boolean; /** ms after the street opens before the work starts (default: at once, in idle time) */ delay?: number
   /** builds the meshes' programs while they are hidden (the stage's compile); without it they are shown as soon as they are stood up */
@@ -106,6 +149,7 @@ export function dressWideCity(x: Ctx): WideDress & {/** resolves once the city s
   const drop = (meshes: THREE.Mesh[]) => { for (const m of meshes) { m.removeFromParent(); m.geometry.dispose(); (m.material as THREE.Material).dispose() } }
   return {
     ready,
+    setEvening: lit => { LIT.value = Math.max(0, Math.min(1, lit)) },
     probe: () => built && {buildings: built.buildings, triangles: built.triangles, ground: built.ground},
     dispose() {
       gone = true; if (timer) clearTimeout(timer); stand?.cancel(); stand = null
@@ -145,7 +189,7 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
   const budget = x.lite ? WIDE_TRIS.lite : WIDE_TRIS.high
   // the buildings in WIDE_TILE squares, one mesh each: the lens's frustum drops the squares behind it and beside it (one
   // mesh for the whole ring was drawn whole from anywhere in the street, 60k triangles on a phone wherever he looked)
-  const tiles = new Map<string, {pos: number[]; col: number[]; nor: number[]}>()
+  const tiles = new Map<string, {pos: number[]; col: number[]; nor: number[]; wide: number[]}>()
   let tris = 0, count = 0, seen = 0
   const tmp = new THREE.Color()
   for (const {i, n} of pick) {
@@ -157,8 +201,8 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
     let tx = 0, tz = 0; for (let k = 0; k < n; k++) { tx += p[k * 2]!; tz += p[k * 2 + 1]! }
     // (a phone's alone: a desk keeps the one mesh it had)
     const tk = x.lite ? Math.floor(tx / n / WIDE_TILE) + ':' + Math.floor(tz / n / WIDE_TILE) : 'all'
-    let tile = tiles.get(tk); if (!tile) { tile = {pos: [], col: [], nor: []}; tiles.set(tk, tile) }
-    const {pos, col, nor} = tile
+    let tile = tiles.get(tk); if (!tile) { tile = {pos: [], col: [], nor: [], wide: []}; tiles.set(tk, tile) }
+    const {pos, col, nor, wide} = tile
     // walls: one quad per edge, a little darker at the foot (the street's shade)
     for (let k = 0; k < n; k++) {
       const a = ccw ? k : (k + 1) % n, e = ccw ? (k + 1) % n : k
@@ -170,24 +214,26 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
       // the wall's own flat normal (what computeVertexNormals gave this non-indexed quad, without its long pass at the end)
       const L = Math.hypot(ez - az, ex - ax) || 1, nx = (ez - az) / L, nz = -(ex - ax) / L
       for (let v = 0; v < 6; v++) nor.push(nx, 0, nz)
+      // the wall's own metres: how far along it, its length, its height (FRONT draws its floors and windows by them)
+      wide.push(0, L, h, 0, L, h, L, L, h, L, L, h, 0, L, h, L, L, h)
     }
     // the flat roof
     const v2 = Array.from({length: n}, (_, k) => new THREE.Vector2(p[k * 2]!, p[k * 2 + 1]!))
     const tri = THREE.ShapeUtils.triangulateShape(v2, [])
     tmp.copy(base).multiplyScalar(0.9)
     for (const t of tri) {
-      for (const k of up(p, t[0]!, t[1]!, t[2]!)) { pos.push(p[k * 2]!, h, p[k * 2 + 1]!); col.push(tmp.r, tmp.g, tmp.b); nor.push(0, 1, 0) }
+      for (const k of up(p, t[0]!, t[1]!, t[2]!)) { pos.push(p[k * 2]!, h, p[k * 2 + 1]!); col.push(tmp.r, tmp.g, tmp.b); nor.push(0, 1, 0); wide.push(0, 0, 0) }
     }
     tris += 2 * n + tri.length; count++
   }
   yield
   const meshes: THREE.Mesh[] = []
-  for (const {pos, col, nor} of tiles.values()) {
+  for (const {pos, col, nor, wide} of tiles.values()) {
     if (!pos.length) continue
     const g = new THREE.BufferGeometry()
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3))
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('wide', new THREE.Float32BufferAttribute(wide, 3))
     if (x.lite) g.computeBoundingSphere()
-    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true}))
+    const m = new THREE.Mesh(g, frontMaterial())
     // on a phone, far past the street, never in its wet road's mirror (rush-render/look/detail.ts noMirrorList; the stage holds it back)
     m.name = 'wide-city'; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; if (x.lite) m.userData.noMirror = true; meshes.push(m)
   }

@@ -3,6 +3,7 @@
  * forms (`lib/trivia`); on a Hebrew or a Greek screen each form has its own and the names come from `archive.<lang>.json`
  * (`arc.<name>` in the screen's table). A form or a name it does not know stays as the archive has it: never guessed.
  */
+import STREETS_HE from '../map/street-names.he.json'
 import {screenLang, tr} from '../lang'
 
 type Asked = {prompt: string; options: string[]; explain: string}
@@ -108,7 +109,14 @@ export const sidesShown = (home: string, away: string): string => (screenLang() 
 /** a club's name on the screen: in his language where the table has it */
 export const clubShown = (name: string): string => pieces(name)
 /** a bus stop's: "HaYarkon/Trumpeldor". The map is today's: before the light rail ran (2023) its station is only the street */
-export const stopShown = (name: string | null, year?: number | null): string | null => { const n = name && year && year < 2023 ? name.replace(/ LRT Station$/, ' Street') : name; return n && (tr('arc.' + n) ?? n) }
+type Stop = {name: string | null; /** as the town itself writes it */ own?: string; /** on the line from home to the ground */ d?: number}
+/** Greek street and stop names in Latin letters, the way Athens' own signs carry them (ELOT 743) */
+const LATIN: Record<string, string> = {α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', χ: 'ch', ψ: 'ps', ω: 'o'}
+export const latin = (s: string): string => s.normalize('NFD').replace(/[\u0301\u0308]/g, '').toLowerCase().replace(/([αε])υ(?=[βγδζλμνραεηιουω])/g, '$1v').replace(/([αεη])υ/g, '$1f').replace(/ου/g, 'ou').replace(/γγ/g, 'ng').replace(/[α-ως]/g, c => LATIN[c] ?? c).replace(/(^|[\s./-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\bKai\b/g, 'kai')
+export const stopShown = (stop: Stop, year?: number | null): string | null => {
+  const old = !!year && year < 2023, n = stop.name && old ? stop.name.replace(/ LRT Station$/, ' Street').replace(/ LRT Station\//, '/') : stop.name; if (!n) return null
+  const own = stop.own && (old ? stop.own.replace(/^ת\.רק״ל /, '') : stop.own), lang = screenLang(), greek = /[Α-Ωα-ω]/.test(n)
+  return tr('arc.' + n) ?? (lang === 'he' ? (own && /[א-ת]/.test(own) ? own : (STREETS_HE as Record<string, string>)[n] ?? n) : lang !== 'el' && greek ? latin(n) : n) }
 /** a line's stops by name: the one with no name on the map at his street is home's, the one at the far end is the ground's */
-export const stopNames = (stops: readonly {name: string | null}[], year: number | null | undefined, w: (k: string, v?: Record<string, string>) => string): string[] =>
-  stops.map((s, i) => stopShown(s.name, year) ?? (i === 0 ? w('hood.place.home') : i === stops.length - 1 ? w('hood.place.ground') : w('hood.bus.stopN', {n: String(i + 1)})))
+export const stopNames = (stops: readonly Stop[], year: number | null | undefined, w: (k: string, v?: Record<string, string>) => string): string[] =>
+  stops.map((s, i) => stopShown(s, year) ?? (i === 0 ? w('hood.place.home') : i === stops.filter(q => q.d !== undefined).length - 1 ? w('hood.place.ground') : w('hood.bus.stopN', {n: String(i + 1)})))

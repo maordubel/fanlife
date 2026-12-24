@@ -57,15 +57,15 @@ describe('the hood on the real district (round 1)', async () => {
 })
 
 describe('the bus (owner: public transport, a short ride)', async () => {
-  const {cumOf, beside, stopNear, rideFrom, BUS} = await import('@/lib/life/hood/district/bus')
+  const {cumOf, shelterOf, lineStops, stopNear, rideFrom, BUS} = await import('@/lib/life/hood/district/bus')
   it('stands at a shelter, rides to the next stop toward the ground, and back from the last', () => {
     const d = JSON.parse(readFileSync('public/life/city/hapoel-tel-aviv.json', 'utf8')) as District
     const b = d.bus!, cum = cumOf(b.line)
-    const s0 = beside(b.line, cum, b.stops[0]!.d, BUS.shelter)
+    const s0 = shelterOf(b, cum, 0), last = lineStops(b).length - 1
     expect(stopNear(b, cum, s0.x, s0.z)).toBe(0)
     expect(stopNear(b, cum, s0.x + 30, s0.z + 30)).toBe(null)
     expect(rideFrom(b, 0).to).toBe(1)
-    expect(rideFrom(b, b.stops.length - 1).to).toBe(b.stops.length - 2)
+    expect(rideFrom(b, last).to).toBe(last - 1)
     const r = rideFrom(b, 1); expect(r.dur).toBeGreaterThanOrEqual(BUS.minRide); expect(r.dur).toBeLessThanOrEqual(BUS.maxRide)
   })
 })
@@ -101,7 +101,7 @@ describe('the GIS audit ratchet: doors, walled-off streets and bus shelters', as
   const {cityLevel} = await import('@/lib/life/hood/district/level')
   const {onRoad} = await import('@/lib/life/hood/district/footprints')
   const {openGround} = await import('@/lib/life/rush/sim')
-  const {cumOf, beside, shelterOf} = await import('@/lib/life/hood/district/bus')
+  const {cumOf, shelterOf, wayAt} = await import('@/lib/life/hood/district/bus')
   const KNOWN: Record<string, {doorOnRoad: string[]; walledStreets: number[]; shelterWrongSide: number[]; shelterOnRoad: number[]; shelterNotWalkable: number[]}> = {
     'hapoel-tel-aviv': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
     'panathinaikos': {doorOnRoad: [], walledStreets: [], shelterWrongSide: [], shelterOnRoad: [], shelterNotWalkable: []},
@@ -127,7 +127,7 @@ describe('the GIS audit ratchet: doors, walled-off streets and bus shelters', as
     // 3. the shelters: on the real pole's side, off the asphalt, and somewhere he can stand
     const bus = D.bus!, cum = cumOf(bus.line)
     bus.stops.forEach((st, i) => {
-      const sh = shelterOf(bus, cum, i), p = beside(bus.line, cum, st.d, 0), q2 = beside(bus.line, cum, st.d + 1, 0)
+      const sh = shelterOf(bus, cum, i), p = wayAt(bus, cum, i), q2 = {x: p.x + Math.sin(p.ry), z: p.z + Math.cos(p.ry)}
       const side = (x: number, z: number) => (q2.x - p.x) * (z - p.z) - (q2.z - p.z) * (x - p.x)
       const off = Math.abs(side(st.at.x, st.at.z)) / (Math.hypot(q2.x - p.x, q2.z - p.z) || 1)
       if (st.osm && off >= 1.5 && Math.sign(side(sh.x, sh.z)) !== Math.sign(side(st.at.x, st.at.z))) expect(k.shelterWrongSide, `shelter of ${st.name} on the wrong side`).toContain(st.osm)

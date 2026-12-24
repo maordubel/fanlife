@@ -177,6 +177,6 @@ export function dressOldOutside(o: {envelope: T.Group; /** what a matchday puts 
       const inst = o.keep(new T.InstancedMesh(mesh.geometry, mesh.material, spots.length)); inst.name = `matchday-${name}`
       spots.forEach(([x, z, ry], i) => inst.setMatrixAt(i, m4.compose(v.set(x, 0.03, z), q.setFromAxisAngle(up, ry), one).multiply(mesh.matrix))); inst.computeBoundingSphere(); inst.castShadow = !o.lite; g.add(inst) }
     const drawn: T.Object3D[] = []; into.traverse(x => { if (DRAWN_DAY.test(x.name)) drawn.push(x) }); for (const x of drawn) x.removeFromParent()
-    into.add(g) })
+    into.add(g); into.userData.overGate = true /* the cloth over the way in is up: the enamel plate it hangs across stands down (look/district.ts) */ })
   return {update}
 }
