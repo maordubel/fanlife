@@ -30,6 +30,12 @@ export function lookFor<T extends LookPick>(index: readonly T[], o: {role: LookR
 
 /** the people of the hood, by the id the level gives them */
 export const ROLE_OF: Readonly<Record<string, LookRole>> = {dad: 'father', mate: 'friend', kiosk: 'kiosk', neighbour: 'neighbour', mum: 'mother'}
+/**
+ * His mother is ONE woman (owner, 24.12.2026: "was she defined as two people, and comes as another every time?"). The cast book
+ * calls her `rachel` (at home, giving a mission), a scene calls her `mum` (at the stove, at the table): both are this person,
+ * in one look, on every club, in every year. Her clothes are of no decade, so no year takes her face off her.
+ */
+export const isMother = (id: string): boolean => id === 'mum' || id === 'rachel'
 /** the canon look of the one person who IS each role in the hood, on THE WORKER's club (`cast.ts → canonLook`) */
 export const CANON_LOOK: Readonly<Partial<Record<LookRole, string>>> = {
   father: HOOD_CAST.dad.canonLook ?? undefined, mother: HOOD_CAST.mum.canonLook ?? undefined, friend: HOOD_CAST.mate.canonLook ?? undefined,

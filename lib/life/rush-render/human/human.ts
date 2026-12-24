@@ -116,7 +116,7 @@ export type Human = {
   lod?: THREE.SkinnedMesh | null; lodOn?: boolean
   /** his skeleton as the hands and feet see it, his two arms and his feet on the ground (rig.ts, arms.ts, stance.ts) */
   rig?: Rig | null; arms?: Arms; stance?: Stance; /** how he bends to what is further than his arm (toward.ts) */ toward?: Toward
-  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
+  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when he was made, seconds (swap.ts `fresh`) */ madeAt?: number; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
   make(cast: CastId, o: HumanOptions, fallback: () => THREE.Group): THREE.Group
@@ -743,7 +743,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         skinned: (o.rank ?? 2) <= 1, dist: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), scale: 1, dead: false}
       root.userData = {human: h, J: new Proxy({}, {get: () => DUMMY}), scarf: [], meshes: [], materials: [], face: {eyes: [], irises: [], brows: [], tails: []}, blink: 0, phase: 0, child: !!o.child, tall: o.height / 1.87,
         pose: (fig: THREE.Object3D, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void) => poseHuman(h, st, t, dt, classicPose)}
-      all.push(h)
+      h.madeAt = performance.now() / 1000; all.push(h)
       // a phone downloads five bodies: whoever is not among them is played by his stand-in
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
@@ -851,7 +851,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           if (gone || h.dead || looks.get(h) !== w.look) { waiting.delete(h); continue }
           h.root.getWorldPosition(v1)
           const drawn = h.dist < 1e8, inView = drawn && (!cam || frustum.intersectsSphere(bs.set(v1.setY(v1.y + h.o.height / 2), Math.max(0.8, h.o.height * 0.7))))
-          if (!swapNow({unseen: hidden, cut: cutNow, inView, dist: drawn ? v1.distanceTo(eye) : Infinity, heldFor: now - w.at})) continue
+          if (!swapNow({unseen: hidden, cut: cutNow, inView, dist: drawn ? v1.distanceTo(eye) : Infinity, heldFor: now - w.at, fresh: now - (h.madeAt ?? 0) < 0.7})) continue
           waiting.delete(h); strip(h); build(h, w.a)
         }
       }

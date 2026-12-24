@@ -76,7 +76,7 @@ describe('nobody cheers for what did not come off', () => {
     while (!s.done && n++ < 60 * 240) d.step(s, 1 / 60)
     if (!s.done || d.stars(s) > 0) return
     // (the whole end may roar for a goal he had no hand in, and what flew then is the goal's; he and his own do not)
-    const up = [d.hero(s), ...d.cast?.(s) ?? []].filter(a => !((a as {who?: string}).who ?? '').startsWith('row:')).filter(a => a.pose.celebrate || a.pose.gesture === 'celebrate').map(a => (a as {who?: string}).who ?? 'hero')
+    const up = [d.hero(s), ...d.cast?.(s) ?? []].filter(a => !((a as {who?: string}).who ?? '').startsWith('row:')).filter(a => a.pose.celebrate || a.pose.gesture === 'cheer').map(a => (a as {who?: string}).who ?? 'hero')
     expect(up).toEqual([]); expect(s.fx.filter(f => f.k === 'confetti' && s.t - f.t0 < 2.5).length).toBe(0)
   })
 })

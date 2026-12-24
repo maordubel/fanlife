@@ -42,7 +42,7 @@ beforeAll(async () => {
 function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: boolean): {lap: string[]; off: string[]} {
   const d = def3d(id as never)!, s = newAct3d(id as never, {seed: 7, v} as never)!, lap = new Map<string, number>(), off = new Map<string, number>(), was = new Map<string, {u: number; y: number; v: number; n: number}>(), out = {lap: new Set<string>(), off: new Set<string>()}, p = new THREE.Vector3()
   for (let n = 1; n < 30 * SECONDS && !(s.done && n > 30 * 12); n++) {
-    d.step(s, 1 / 30); if (tap && n % 27 === 0 && !s.done) d.tap(s, 0 as never)
+    d.step(s, 1 / 30); if (tap && n % 27 === 0 && !s.done) d.tap(s)
     if (n % (30 / HZ)) continue
     const phase = (s as {phase?: string}).phase ?? '', all: (ArenaActor & {who?: string})[] = [d.hero(s) as ArenaActor, ...((d.cast?.(s) ?? []) as (ArenaActor & {who: string})[])].slice(0, MANY)
     const near: {w: string; h: THREE.Vector3; p: THREE.Vector3; up: boolean}[] = []

@@ -20,11 +20,13 @@ export type SwapMoment = {
   inView: boolean
   /** metres from the lens */
   dist: number
+  /** he was made this moment: nobody has seen him in his plain body yet */
+  fresh?: boolean
   /** seconds the look has waited */
   heldFor: number
 }
 
 /** may the waiting look be put on now? */
 export function swapNow(m: SwapMoment): boolean {
-  return m.unseen || m.cut || !m.inView || m.dist > SWAP_FAR_M || m.heldFor >= SWAP_HOLD_S
+  return m.unseen || m.cut || !!m.fresh || !m.inView || m.dist > SWAP_FAR_M || m.heldFor >= SWAP_HOLD_S
 }

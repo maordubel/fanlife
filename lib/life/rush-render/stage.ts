@@ -87,9 +87,9 @@ import {dressDusk, dressSky, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
 import {createDetail, type Detail} from './look/detail'
 import {storyLook} from './human/storyLook'
-import {castWear} from './human/castWear'
-import {lookIndex, type LookRow} from './human/kit'
-import {lookFor, ROLE_OF} from '@/lib/life/hood/looks'
+import {CAST_WEAR, castWear} from './human/castWear'
+import {loadLook, lookIndex, type LookRow} from './human/kit'
+import {isMother, lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
@@ -1777,8 +1777,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
               idle: signatureIdle(p.cast!.id, p.work?.kind ?? CAST_BOOK.find(c => c.id === p.cast!.id)?.motion, streetYear())})
             : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
         if (xf) {
-          if(p.cast && d2 < 110 && lookRows.length && spec.skin==='hapoel-tel-aviv'){
-            const actor=storyLook(p.cast.id,heroAgeNow(),spec.skin,lookRows)
+          if(p.cast && d2 < 110 && lookRows.length && (isMother(p.cast.id) || spec.skin==='hapoel-tel-aviv')){
+            const actor=isMother(p.cast.id) ? motherLook() : storyLook(p.cast.id,heroAgeNow(),spec.skin,lookRows)
             if(actor)troupe.wear(xf,actor)
           }
           xf.visible = d2 < 120
@@ -2145,8 +2145,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // the men with the torches: plain dark coats of nobody's colour, made the first time an act has one
       for (const c of wa.cast) if (troupe && c.who.startsWith('guard:') && !named.has(c.who)) { const i = Number(c.who.slice(6)), g = sceneFig(c.who, castFor({female: false, grey: i === 1, heavy: i !== 1, pick: 5 + i}), {top: ['#2b2f38', '#3a332d', '#2c3633'][i % 3]!, pants: '#1d222b', height: 1.8 + 0.03 * i, scarf: null, rank: 2, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#2b2f38', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // his mother at the stove and at the table (acts3d/hush.ts), the old man behind his door (acts3d/flight.ts): at home, not in the street, so made here
-      if (troupe && !named.has('mum') && wa.cast.some(c => c.who === 'mum')) { const g = sceneFig('mum', 'mother', {top: '#8a5a4a', pants: '#2e3240', height: 1.64, scarf: null, pack: false, rank: 1, seed: 62, drop: ['Acc_glasses_round']}, () => figOf({kit: false, female: true, hairStyle: 'bun', top: '#8a5a4a', longSleeves: true, pants: '#2e3240', hair: HAIR[1], skinTone: SKIN_TONES[2]}), 'woman'); scene.add(g); named.set('mum', g); watchers.push(g); troupe.wear(g, inDecade(lookFor(lookRows, {role: 'mother', club: spec.skin, decade: decadeNow()}))) }
-      if (troupe && !named.has('elder') && wa.cast.some(c => c.who === 'elder')) { const g = sceneFig('elder', 'grandfather', {top: '#5d5a52', pants: '#33363d', height: 1.72, scarf: null, pack: false, rank: 1, seed: 91}, () => figOf({kit: false, top: '#5d5a52', longSleeves: true, pants: '#33363d', hair: '#aea7a0', hairStyle: 'short', skinTone: SKIN_TONES[2]}), 'elder'); scene.add(g); named.set('elder', g); watchers.push(g); troupe.wear(g, storyLook('elder', 32, spec.skin, lookRows)) }
+      if (troupe && !named.has('mum') && wa.cast.some(c => c.who === 'mum')) { const g = sceneFig('rachel', MOTHER.body, {top: MOTHER.top ?? '#8a5a4a', pants: MOTHER.pants, hair: MOTHER.hair, height: MOTHER.height, face: 'rachel', scarf: null, pack: false, rank: 1, seed: 62, drop: ['Acc_glasses_round']}, () => figOf({kit: false, female: true, hairStyle: 'bun', top: '#8a5a4a', longSleeves: true, pants: '#2e3240', hair: HAIR[1], skinTone: SKIN_TONES[2]}), 'woman'); scene.add(g); named.set('mum', g); watchers.push(g); troupe.wear(g, motherLook()) }
+      if (troupe && !named.has('elder') && wa.cast.some(c => c.who === 'elder')) { const g = sceneFig('barry', BARRY.body, {top: bannedColour(BARRY.top!, skin) ? '#5d5a52' : BARRY.top!, pants: '#33363d', hair: BARRY.hair, height: BARRY.height, face: 'barry', scarf: null, pack: false, rank: 1, seed: 91}, () => figOf({kit: false, top: '#5d5a52', longSleeves: true, pants: '#33363d', hair: '#aea7a0', hairStyle: 'short', skinTone: SKIN_TONES[2]}), 'elder'); scene.add(g); named.set('elder', g); watchers.push(g); troupe.wear(g, storyLook('elder', 32, spec.skin, lookRows)) }
       // the big one on the second roof (acts3d/roof.ts): fourteen, a coat that was somebody else's first
       if (troupe && !named.has('big') && wa.cast.some(c => c.who === 'big')) { const g = sceneFig('big', castFor({teen: true}), {top: '#46525c', pants: '#2b2f38', height: 1.66, scarf: null, pack: false, rank: 1, seed: 77, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#46525c', longSleeves: true, pants: '#2b2f38', hair: HAIR[1], hairStyle: 'short', skinTone: SKIN_TONES[2]})); scene.add(g); named.set('big', g); watchers.push(g) }
       // the men on the pitch (acts3d/ballback.ts): three in the club's colour, two in nobody's
@@ -2322,7 +2322,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // the end stands out past the city: cut to it, not flown to
       // (and a film's cut is a cut: the first picture after one is there at once)
       const cutTo = c.rate >= 500 || filmed; filmed = c.rate >= 500
-      if (cutTo || camPos.distanceToSquared(c.pos) > 2500) { camPos.copy(c.pos); camLook.copy(c.look); cam.fov = c.fov; if (!cutTo || !wasFilm) troupe?.cut(); wasFilm = cutTo } else { wasFilm = false; camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k }
+      if (cutTo || camPos.distanceToSquared(c.pos) > 2500) { /* between two shots of the act's film too: a look that has just come goes on there, and nobody changes his face while he is watched */ if (!cutTo || !wasFilm || camPos.distanceToSquared(c.pos) > 0.12 || camLook.distanceToSquared(c.look) > 0.2) troupe?.cut(); camPos.copy(c.pos); camLook.copy(c.look); cam.fov = c.fov; wasFilm = cutTo } else { wasFilm = false; camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k }
       if (Math.hypot(c.pos.x - sim.x, c.pos.z - sim.z) > 200) actFar = true
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (actFar) {
@@ -2932,6 +2932,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // Dad first (the first voice), then the others, who wait until the player's and Dad's looks are in or the cap is past
   let othersDue = false
   const order = () => [...named].filter(([id]) => id === 'dad' || othersDue).sort((a, b) => Number(b[0] === 'dad') - Number(a[0] === 'dad'))
+  const MOTHER = CAST_WEAR.rachel!, BARRY = CAST_WEAR.barry!
+  /** his mother's one look, at home, in the street and in every scene (hood/looks.ts isMother) */
+  const motherLook = () => lookFor(lookRows, {role: 'mother', club: spec.skin, decade: decadeNow()})
   const dressPeople = () => {
     if(!troupe || !level.hood || !lookRows.length)return
     for(const [id,f] of order()){
@@ -2939,6 +2942,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if(!role)continue
       if(id==='neighbour' && !neighbourBody(streetYear()).female){troupe.wear(f,null);continue}
       if(id==='neighbour' && spec.skin==='hapoel-tel-aviv'){troupe.wear(f,lookRows.find(r=>r.id==='hta-neighbour')??null);continue}
+      if(isMother(id)){troupe.wear(f,motherLook());continue}
       const row=inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()}))
       troupe.wear(f,storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : row))
     }
@@ -2950,7 +2954,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const hero1 = dressed.then(() => troupe.dressing(hero)), dad = named.get('dad'), dad1 = dad ? dressed.then(() => troupe.dressing(dad)) : Promise.resolve()
     arrivals.track('looks', hero1, HERO_CAP_MS)
     if (dad) arrivals.track('first-voice', dad1, HERO_CAP_MS)
-    Promise.race([Promise.allSettled([hero1, dad1]), new Promise(r => setTimeout(r, HERO_CAP_MS))]).then(() => { if (gone) return; othersDue = true; dressPeople() })
+    Promise.race([Promise.allSettled([hero1, dad1]), new Promise(r => setTimeout(r, HERO_CAP_MS))]).then(() => { if (gone) return; othersDue = true; dressPeople(); })
   }
   function makeHorizon() {
     if (!level.hood || !duskDress) return
@@ -3178,7 +3182,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   }
   const programs = () => ((renderer.info as THREE.WebGLInfo & {programs?: {name: string; cacheKey: string}[] | null}).programs ?? []).map(p => `${p.name}|${p.cacheKey.length}`)
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
-  const actSoon = (kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']) => { void arena?.soon(kind).then(g => { if (g) return compileSafe(g, cam, scene) }).catch(() => undefined) }
+  const actSoon = (kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']) => { /* his mother's look is here before the scene she is in: she never changes in front of him */ if (kind === 'hush' && troupe && lookRows.length) { const m = motherLook(); if (m) void loadLook(m, !lite).catch(() => undefined) }
+    void arena?.soon(kind).then(g => { if (g) return compileSafe(g, cam, scene) }).catch(() => undefined) }
   return {actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)

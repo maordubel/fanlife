@@ -4,6 +4,8 @@
  * `scripts/life/voice/render.py` with Kokoro and listed in `voice-manifest.json`), else by the device's own speech with
  * the character's profile (pitch, rate, a male or female voice). Never both; one line at a time; the music ducks under it.
  */
+import {isMother} from './looks'
+
 export type Who = 'narrator' | 'dad' | 'mum' | 'mate' | 'kiosk' | 'neighbour' | 'man' | 'woman' | 'boy'
 /** each character's voice: the recorded voice it is rendered with, and the device-speech fallback's profile */
 export const VOICES: Readonly<Record<Who, {kokoro: string; female: boolean; pitch: number; rate: number}>> = {
@@ -23,6 +25,7 @@ export const voiceUrl = (who: Who, key: string) => `/life/voice/${who}/${key}.og
 /** a speaker for the street's people: who of the cast speaks which voice */
 export function whoOf(person: string | null | undefined, female = false, child = false): Who {
   if (person === 'dad' || person === 'mum' || person === 'mate' || person === 'kiosk' || person === 'neighbour') return person
+  if (person && isMother(person)) return 'mum'
   return child ? 'boy' : female ? 'woman' : 'man'
 }
 /** the text spoken: the line without its quote marks and the printed speaker */
