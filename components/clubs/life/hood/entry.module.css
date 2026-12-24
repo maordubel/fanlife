@@ -5,10 +5,11 @@
 .thought { margin-block-start: 10px; font-style: italic; }
 .crest { float: inline-end; inline-size: 44px; block-size: 44px; object-fit: contain; margin-inline-start: 12px; }
 
-.hint { position: absolute; z-index: 45; inset-inline: 0; margin-inline: auto; inset-block-end: calc(170px + var(--lg-safe-b, 0px)); inline-size: max-content; max-inline-size: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; background: var(--lg-cream); color: var(--lg-navy); font-family: var(--lg-head); font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 24px color-mix(in srgb, var(--lg-navy) 50%, transparent); animation: pop .35s var(--lg-ease) both; pointer-events: none; }
-.hint::after { content: ''; position: absolute; inset-block-end: -7px; inset-inline-start: 50%; inline-size: 14px; block-size: 14px; background: var(--lg-cream); transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
-@keyframes pop { from { transform: translateY(12px) scale(.94); opacity: 0 } to { transform: none; opacity: 1 } }
-@media (min-width: 900px) { .hint { inset-block-end: 120px; } }
+.hint { position: absolute; z-index: 45; inset-inline: 158px 14px; inset-block-end: calc(46px + var(--lg-safe-b, 0px)); min-block-size: 56px; display: grid; align-content: center; justify-items: start; gap: 2px; margin: 0; color: var(--lg-cream); font-family: var(--lg-head); font-weight: 500; font-size: 1.1875rem; line-height: 1.2; text-align: start; text-wrap: balance; text-shadow: 0 0 3px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 2px 14px color-mix(in srgb, var(--life-scene-black) 95%, transparent); pointer-events: none; animation: pop .5s cubic-bezier(.2, .8, .3, 1) both; }
+.hint[data-hand='left'] { inset-inline: 14px 158px; justify-items: end; }
+.hint[data-step='talk'] { inset-block-end: calc(150px + var(--lg-safe-b, 0px)); }
+@keyframes pop { from { transform: translateX(-10px); opacity: 0 } to { transform: none; opacity: 1 } }
+@media (min-width: 900px) { .hint { inset-inline: 0; justify-items: center; text-align: center; font-size: 1.5rem; inset-block-end: 96px; } }
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 
 .life { display: grid; gap: 10px; }
@@ -21,5 +22,6 @@
 .stubs span { font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
 .stubs small { font-size: .8rem; line-height: 1.25; }
 
-/* GOLD 27: Show me later, a quiet button inside the hint */
-.later { margin-inline-start: 8px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; font-size: .8em; padding-inline: 10px; pointer-events: auto; }
+/* GOLD 27: Show me later, a quiet word under the hint, there only for the one who has been standing for a while */
+.later { min-inline-size: 48px; min-block-size: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 400; font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; text-shadow: inherit; opacity: .9; pointer-events: auto; animation: late .4s 7s both; }
+@keyframes late { from { opacity: 0; visibility: hidden; } }

@@ -53,6 +53,8 @@ export type HudProps = {
   people?: number
   /** his layout: which thumb the action bar is under */
   hand?: HudHand
+  /** his first steps: only the stick, Dad and the way to him; the rest of the glass comes in once he has talked */
+  first?: boolean
   /** a play glass is up: the ticket steps back */
   quiet?: boolean
   reduced?: boolean
@@ -126,7 +128,7 @@ export function Hud(p: HudProps) {
   // under a mission the way stands by its name; on a free day the line says where he is, so the way goes down to the thing to do
   const way = <span className={ui.way}><i ref={refs.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-5-8 5z" /></svg></i><bdi ref={refs.dist} /></span>
   return (
-    <div ref={refs.acts} className={ui.hud} data-near={!!p.near} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-life="hood-hud">
+    <div ref={refs.acts} className={ui.hud} data-near={!!p.near} data-hidden={p.hidden} data-touch={p.touch} data-hand={p.hand ?? 'right'} data-quiet={!!p.quiet} data-first={!!p.first} data-life="hood-hud">
       <i className={ui.atmos} aria-hidden="true" />
       {p.look && !p.hidden && <div className={ui.lookZone} aria-hidden="true" data-life="hood-look" onPointerDown={p.look.down} onPointerMove={p.look.move} onPointerUp={p.look.up} onPointerCancel={p.look.up} />}
       {/* the stick's ground lies under every button too: drawn after them it took the talk button's tap (owner, 23.12.2026) */}
