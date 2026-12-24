@@ -7,7 +7,7 @@ import {commit, storeOf, type StoreCtx} from '../lib/life/hood/stores'
 import {ownedPrints, printFlag, shopWear, togglePrint, wornHat, wornPrint} from '../lib/life/hood/shopWear'
 
 const here = (f: string) => existsSync(`public${f}`)
-const ask = (o: Partial<PrintAsk>): PrintAsk => ({age: 30, seed: 1, fits: 'man', fan: true, year: 2010, match: false, club: 'panathinaikos', ...o})
+const ask = (o: Partial<PrintAsk>): PrintAsk => ({age: 30, seed: 1, fits: 'man', fan: true, year: 2000, match: false, club: 'panathinaikos', ...o})
 const crowd = (o: Partial<PrintAsk>) => Array.from({length: 1500}, (_, i) => printWorn(ask({...o, seed: i * 7919 + 13}))).flatMap(w => [w?.top, w?.hat]).flatMap(r => { const p = printOf(r); return p ? [p] : [] })
 
 describe('LIFE · the FAN LIFE shop’s own designs, worn', () => {
