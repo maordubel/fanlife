@@ -9,7 +9,8 @@ import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
 import {CLOTH_LIFT, EYE_LIFT, SKIN_EMISSIVE_MAX, SKIN_WRAP, TEETH_LIFT, lift, shadeSkin} from '@/lib/life/rush-render/human/skin'
-import {GRIP_AMP, GRIP_W, HEAD_FRAC, NEVER_WORN, RELAX_W, childHeadFrac, headScale, neighbourBody, relaxHands} from '@/lib/life/rush-render/human/human'
+import {SHAPES} from '@/lib/life/rush-render/human/fingers'
+import {HEAD_FRAC, NEVER_WORN, childHeadFrac, headScale, neighbourBody} from '@/lib/life/rush-render/human/human'
 
 const read = (p: string) => readFileSync(p, 'utf8')
 
@@ -54,14 +55,13 @@ describe('skin is lit, never lighting', () => {
 })
 
 describe('hands and shadows', () => {
-  it('a hand at rest is mostly the relaxed shape and never still', () => {
-    let lo = 9, hi = -9, glo = 9, ghi = -9
-    for (let t = 0; t < 30; t += 0.1) { const r = relaxHands(t, 3.3); lo = Math.min(lo, r.relax); hi = Math.max(hi, r.relax); glo = Math.min(glo, r.grip); ghi = Math.max(ghi, r.grip) }
-    // the clip's own fingers weigh 1: the relaxed shape is at least two thirds of the hand
-    expect(lo / (lo + 1)).toBeGreaterThan(0.66)
-    expect(hi - lo).toBeGreaterThan(0.5)
-    expect(glo).toBeGreaterThan(0.1); expect(ghi).toBeLessThan(0.7); expect(ghi - glo).toBeGreaterThan(0.3)
-    expect(RELAX_W).toBeGreaterThan(2); expect(GRIP_W + GRIP_AMP).toBeLessThan(0.7)
+  it('a hand at rest is a relaxed hand, folded more toward the little finger, and never still', () => {
+    // the fingers are laid whole over the clip's own (fingers.ts); how they sit on every body is life-body-and-hands.test.ts
+    const {index, middle, ring, pinky, fan} = SHAPES.rest
+    expect(index).toBeGreaterThan(0.05); expect(middle).toBeGreaterThan(index); expect(ring).toBeGreaterThan(middle); expect(pinky).toBeGreaterThan(ring)
+    expect(pinky).toBeLessThan(0.5); expect(fan).toBeLessThan(0.3) // neither a fist nor a splayed hand
+    const alive = read('lib/life/rush-render/human/human.ts').match(/fingers\(rig, h\.arms!, [^\n]+/)?.[0] ?? ''
+    expect(alive).toMatch(/Math\.sin\(/)
   })
   it('the shadows under the people are one instanced draw, and a stand-in drops its own', () => {
     const human = read('lib/life/rush-render/human/human.ts'), stage = read('lib/life/rush-render/stage.ts')

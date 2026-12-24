@@ -1640,6 +1640,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     portraitNear = Math.max(0.03, d - (face ? 0.42 : 0.6))
     lastAim = {cam: cam.position.toArray().map(v => +v.toFixed(2)), look: look.toArray().map(v => +v.toFixed(2)), base: base.toArray().map(v => +v.toFixed(2)), vis: f.visible && !lensHidden(f), skinned: !!h?.model && !!h.skinned}
   }
+  let gaitX = 0, gaitZ = 0, gait = 0
   function render(sim: Sim, view: View, dtReal: number) {
     if (resting) return
     // the conversation's own clock: a new line starts it again; the scarf going on is held a little longer than life
@@ -2059,6 +2060,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
 
     // the supporter
     const sp = sim.speed
+    // his legs go by the ground he covered since the last picture, after walls and people stopped him, not by the pace he
+    // was asked for: a man held by a wall stands, he does not walk on the spot (rule life-body-and-hands)
+    { const d = Math.hypot(sim.x - gaitX, sim.z - gaitZ); gaitX = sim.x; gaitZ = sim.z; if (d < 2 && dt > 1e-4) gait += (d / dt - gait) * Math.min(1, dt * 14); else if (d >= 2) gait = sp }
+    const gaitSp = Math.min(sp, gait * 1.02 + 0.05)
     const tired = sim.stamina < 0.25
     if (rowFans.size && !(af && arena)) rowFans.forEach(f => { f.visible = false })
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
@@ -2178,10 +2183,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
-          else pose(hero, {cycle: sim.ride === 'bike' ? onBike() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: sim.ride === 'bike' ? onBike() : null, speed: sim.ride ? 0 : sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: sim.ride === 'bike' ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
         }
       }
-      else pose(hero, {speed: sim.stagger > 0 ? 1 : sp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
+      else pose(hero, {speed: sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)
       const hd = hero.userData as FigureData
       // going through a place: he faces it, bends to it, and his hands go through it (a drawer is pulled, a coat patted)
       if (sim.searchI >= 0 && !view.ending) {

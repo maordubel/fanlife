@@ -16,10 +16,10 @@ type Mix = Partial<Record<Unit, number>>
 const both = (name: string, v: number): Mix => ({[name + 'Left']: v, [name + 'Right']: v}) as Mix
 /** a feeling as a face. A resting face is never blank: the mouth is soft and the eyes are a little narrowed by the cheeks. */
 export const MOOD_MIX: Record<Mood, Mix> = {
-  neutral: {...both('mouthSmile', 0.1), ...both('mouthDimple', 0.05)},
-  warm: {...both('mouthSmile', 0.56), ...both('cheekSquint', 0.32), ...both('eyeSquint', 0.16), browInnerUp: 0.2, ...both('browOuterUp', 0.12), ...both('mouthDimple', 0.12)},
-  smile: {...both('mouthSmile', 0.72), ...both('cheekSquint', 0.45), ...both('eyeSquint', 0.26), browInnerUp: 0.08, ...both('mouthDimple', 0.15)},
-  laugh: {...both('mouthSmile', 0.95), jawOpen: 0.32, ...both('cheekSquint', 0.8), ...both('eyeSquint', 0.55), browInnerUp: 0.22, ...both('mouthUpperUp', 0.25)},
+  neutral: {...both('mouthSmile', 0.12), ...both('mouthDimple', 0.05), browInnerUp: 0.16, ...both('browOuterUp', 0.06)},
+  warm: {...both('mouthSmile', 0.56), ...both('cheekSquint', 0.32), ...both('eyeSquint', 0.16), browInnerUp: 0.26, ...both('browOuterUp', 0.16), ...both('mouthDimple', 0.12)},
+  smile: {...both('mouthSmile', 0.72), ...both('cheekSquint', 0.45), ...both('eyeSquint', 0.26), browInnerUp: 0.24, ...both('browOuterUp', 0.14), ...both('mouthDimple', 0.15)},
+  laugh: {...both('mouthSmile', 0.95), jawOpen: 0.32, ...both('cheekSquint', 0.8), ...both('eyeSquint', 0.55), browInnerUp: 0.3, ...both('browOuterUp', 0.2), ...both('mouthUpperUp', 0.3)},
   worried: {browInnerUp: 0.85, ...both('browDown', 0.22), ...both('mouthFrown', 0.38), ...both('mouthPress', 0.15), ...both('eyeWide', 0.1)},
   proud: {...both('mouthSmile', 0.52), ...both('mouthPress', 0.22), ...both('cheekSquint', 0.3), ...both('eyeSquint', 0.2), ...both('browOuterUp', 0.28), browInnerUp: 0.12},
   surprised: {browInnerUp: 0.75, ...both('browOuterUp', 0.8), ...both('eyeWide', 0.55), jawOpen: 0.24, ...both('mouthSmile', 0.12)},
