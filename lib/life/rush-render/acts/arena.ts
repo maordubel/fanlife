@@ -271,6 +271,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const storm = createRoof({lite: o.lite, bench, cA, accent, chalk: INK.chalk, basic, blob})
   // the acts written as one file each (plugs.ts)
   const plugs = createPlugs({keep, lite: o.lite, bench, end, ball, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, warn: INK.warn, paint: mPaint, stone: film.stone, basic, blob, ring: ringTex, arrow: arrowTex, soft})
+  // (their empty places stand in the scene from the start: a picture made later is made into its place, in the picture)
+  root.add(...Object.values(plugs.groups))
   const groups = {...plugs.groups, kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups, ...matchday.groups, ...handsOf.groups, ...closeTo.groups, ...lastOf.groups, ...yardOf.groups, ...storm.groups} as const
   // the cloth on the ropes is the one he made, once he has made one
   let hung = 0, hisTex: THREE.CanvasTexture | null = null

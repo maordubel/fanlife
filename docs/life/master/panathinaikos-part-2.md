@@ -1354,7 +1354,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-73377 · the life remembers `gn-day:panathinaikos-uefa-ev-73377` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-73377` = 25 · the life remembers `gn-with:panathinaikos-uefa-ev-73377` = crew · Kostas +1 (bond)
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-73377 · the life remembers `gn-day:panathinaikos-uefa-ev-73377` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-73377` = 25 · the life remembers `gn-with:panathinaikos-uefa-ev-73377` = crew
 
 - **Stand at the kiosk. His radio is louder**
   - He turns it to face the street. For two hours nobody buys a thing.
@@ -1572,7 +1572,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Your kitchen. The radio, the dial, the door left open to the street.
   - The dial between two stations until the voice comes clear.
   - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew · Kostas +1 (bond)
+  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-85019 · the life remembers `gn-day:panathinaikos-uefa-ev-85019` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-85019` = 28 · the life remembers `gn-with:panathinaikos-uefa-ev-85019` = crew
 
 - **Stand at the kiosk. His radio is louder**
   - He turns it to face the street. For two hours nobody buys a thing.

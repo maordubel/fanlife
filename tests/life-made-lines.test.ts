@@ -6,7 +6,7 @@
  */
 import {afterAll, describe, expect, it} from 'vitest'
 import {loadClub} from '@/lib/clubs/resolver'
-import {lifeBorn} from '@/lib/clubs/life/great'
+import {lifeBorn, lostTie} from '@/lib/clubs/life/great'
 import {lifeThings} from '@/lib/clubs/life/things'
 import {trackNights} from '@/lib/clubs/life/tracks'
 import {decidedOf, endedAs} from '@/lib/life/hood/decided'
@@ -74,12 +74,14 @@ describe('a great night is told as it was', () => {
   it('nobody announces a night of goals before it is played', async () => {
     const c = await loadClub('hapoel-tel-aviv'), born = lifeBorn('hapoel-tel-aviv')!, rows = greatRowsOf(lifeThings(c!.data).great).filter(r => r.kind === 'rout')
     expect(rows.length).toBeGreaterThan(0)
-    for (const r of rows) for (const s of LIVES(r.night.year - born)) { const d = nightDrama(r, s, 'home').drama; expect([d.title, ...d.lines.map(l => l.text)].join(' ')).not.toMatch(/goals/) }
+    for (const r of rows) for (const s of LIVES(r.night.year - born)) { const d = nightDrama(r, s, 'home').drama; expect([d.title, ...d.lines.map(l => l.text)].join(' ')).not.toMatch(/goals/)
+      // nor on the banner of the way he picks: it is read before the match opens
+      for (const c of d.choices) expect([c.label, c.note, ...c.lines.map(l => l.text), c.short?.label, c.short?.note].join(' '), c.id).not.toMatch(/goals/) }
   }, 60000)
   it('Dad does not say "I’ve waited years" twice, and the nights come in the order they were played', async () => {
     const id = 'panathinaikos', c = await loadClub(id), born = lifeBorn(id)!, rows = greatRowsOf(lifeThings(c!.data).great)
     const r = rows.find(x => !farAway(x) && x.night.year - born <= 12)!, said = (n: number) => nightDrama(r, life({age: r.night.year - born, flags: Object.fromEntries(Array.from({length: n}, (_, i) => [`gn-day:z${i}`, '1:1']))}), 'home').drama.lines[1]!.text
-    expect(new Set([said(0), said(1), said(2)]).size).toBe(3)
+    expect(new Set([0, 1, 2, 3, 4, 5, 6].map(said)).size).toBe(7)
     for (let age = 8; age < 40; age++) {
       const mine = rows.filter(x => x.night.year === born + age || x.night.year === born + age - 1); if (mine.length < 2) continue
       const first = greatAt({rows, born, place: 'home', state: life({age})})!; expect(first.row.night.on).toBe(mine[0]!.night.on)
@@ -87,6 +89,26 @@ describe('a great night is told as it was', () => {
       expect(late?.kind === 'night' ? late.row.night.on! > mine[1]!.night.on! : true).toBe(true)
     }
   }, 60000)
+  it('a tie is lost the night it is lost: a first leg won knows nothing of next week', () => {
+    const leg = (on: string, us: 'home' | 'away', ours: number, theirs: number) => { const h = us === 'home'; return {on, precision: 'day' as const, title: '', match: {home: h ? 'Us' : 'Them', away: h ? 'Them' : 'Us', homeGoals: h ? ours : theirs, awayGoals: h ? theirs : ours, us, result: ours > theirs ? 'won' as const : 'lost' as const}} as unknown as GreatRow['night'] }
+    const won = leg('2010-08-19', 'home', 2, 0), after = leg('2010-08-26', 'away', 0, 4), before = leg('2010-08-12', 'away', 0, 4)
+    expect(lostTie(won.match!, won.on!, ['Us'], [{ref: won}, {ref: after}])).toBe('later'); expect(lostTie(won.match!, won.on!, ['Us'], [{ref: before}, {ref: won}])).toBe('then')
+    expect(lostTie(won.match!, won.on!, ['Us'], [{ref: won}])).toBeNull()
+  })
+  it('years later he names only those who were beside him: who stays in with the radio stayed in alone', async () => {
+    const id = 'panathinaikos', c = await loadClub(id), born = lifeBorn(id)!, rows = greatRowsOf(lifeThings(c!.data).great)
+    const told = (r: GreatRow, who: string, p: string, age: number, way = '') => { const k = greatKey(r); return memoryDrama(r, life({age: age + 12, flags: {[`pres:${nightId(k)}`]: p, [`gn-with:${k}`]: who, [`gn-age:${k}`]: age, ...(way ? {[`gn-in:${k}`]: way} : {})}}), 'ground')!.drama.choices.find(x => x.id === 'who')!.lines[0]!.text }
+    for (const r of rows) for (const who of ['crew', 'mate', 'alone']) { expect(told(r, who, 'radio', 25)).toBe('Nobody. You, and the radio.'); expect(told(r, who, 'radio', 25, 'kiosk')).toMatch(/kiosk/); expect(told(r, who, 'outside', 25)).toMatch(/strangers/) }
+    const far = rows.find(farAway)!, near = rows.find(r => !farAway(r))!
+    expect(told(far, 'mate', 'radio', 15)).toMatch(/mate/); expect(told(near, 'mate', 'radio', 15)).toMatch(/radio/); expect(told(near, 'dad', 'radio', 9)).toMatch(/father/); expect(told(near, 'partner', 'radio', 28)).toMatch(/next room/); expect(told(near, 'crew', 'inside', 25)).toMatch(/crew/)
+    // and the crew owes him nothing for a night it went without him
+    const s = life({age: Math.max(20, far.night.year - born), money: 20, bonds: {mate: 2}}), radio = nightDrama(far, s, 'home').drama.choices.find(x => x.id === 'radio')!
+    if (s.age <= 35) expect(radio.fx!.some(e => 'bond' in e)).toBe(false)
+  }, 60000)
+  it('somebody else’s shoot-out is not ours', () => {
+    const level = (note: string) => ({match: {result: 'drew' as const, note}})
+    expect(decidedOf(level('won 4-2 on penalties'))).toBe('won'); expect(decidedOf(level('After extra time, lost on penalties'))).toBe('lost'); expect(decidedOf(level('Sarajevo won 4-1 on penalties'))).toBeNull()
+  })
   it('a level final won on penalties is won, for the whistle, the walk home and the street', () => {
     const n = trackNights('hapoel-tel-aviv')
     for (const id of ['hta-sixteen-years', 'hta-four-days', 'hta-the-double']) {

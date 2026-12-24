@@ -93,6 +93,10 @@
 "mk.Again? Good. Shoes.": "Πάλι; Ωραία. Παπούτσια.",
 "mk.Two. He knows the way.": "Δύο. Ξέρει τον δρόμο.",
 "mk.You’re late. I’m never late.": "Άργησες. Εγώ ποτέ.",
+"mk.Scarf on? Then we’re off.": "Έβαλες κασκόλ; Φύγαμε.",
+"mk.You pick the step tonight.": "Απόψε διαλέγεις εσύ το σκαλί.",
+"mk.Eat something. It’s a long night.": "Φάε κάτι. Έχουμε μεγάλη νύχτα.",
+"mk.Coat. I’m not hearing it from your mother.": "Μπουφάν. Δεν θ’ ακούω τη μάνα σου.",
 "mk.the title": "το πρωτάθλημα",
 "mk.May": "Μαΐου",
 "mk.October": "Οκτωβρίου",
@@ -262,5 +266,9 @@
 "mk.The little one, on your shoulders.": "Το μικρό, στους ώμους σου.",
 "mk.The little one, right beside you.": "Το μικρό, δίπλα δίπλα.",
 "mk.A match nobody on the street mentions.": "Ένα ματς που κανείς στον δρόμο δεν το αναφέρει.",
-"mk.You sang it down the street. The street sang back.": "Το τραγούδησες σ’ όλο τον δρόμο. Ο δρόμος απάντησε."
+"mk.You sang it down the street. The street sang back.": "Το τραγούδησες σ’ όλο τον δρόμο. Ο δρόμος απάντησε.",
+"mk.Nobody. You, and the radio.": "Κανέναν. Εσύ και το ραδιόφωνο.",
+"mk.Half the street, and the man from the kiosk.": "Τη μισή γειτονιά και τον περιπτερά.",
+"mk.A hundred strangers without a ticket.": "Εκατό ξένους χωρίς εισιτήριο.",
+"mk.Your other half, in the next room.": "Το άλλο σου μισό, στο διπλανό δωμάτιο."
 }
