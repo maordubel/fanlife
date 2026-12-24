@@ -47,6 +47,9 @@ import shopCopy from '@/messages/en.shop.json'
 import {door} from '@/lib/features-server'
 import {CHANNEL} from '@/lib/stories/channel'
 import {ContentsTiles,type Tile} from '@/components/home/ContentsTiles'
+import {AlbumSpot} from '@/components/album/AlbumSpot'
+import {clubShelf} from '@/lib/album/spot'
+import {spotCopy} from '@/lib/album/spot-copy'
 import {ClubDoors} from '@/components/clubs/ClubDoors'
 import {ShopWindow} from '@/components/shop/ShopWindow'
 export const dynamic='force-dynamic'
@@ -61,7 +64,7 @@ export async function generateMetadata({params}:{params:{slug:string}}){const c=
 export default async function Page({params,searchParams}:{params:{slug:string};searchParams:{lang?:string}}) {
  const id=resolveClubId(headers().get('host'),params.slug,evaluationMode())
  if(!id)notFound()
- const [state,core,shopOn,fd]=await Promise.all([readState(),loadClub(id),shopIsOpen(),door('frontDoors')])
+ const [state,core,shopOn,fd,shelf]=await Promise.all([readState(),loadClub(id),shopIsOpen(),door('frontDoors'),clubShelf(id)])
  // THE SHORT CLUB HOME (owner, 22.11.2026: "shorten pages, split them"): with the new front page on, a club's home is today's game, the
  // gates, one "did you know", the next match and the shop's shelf; Legends and LIFE live on Play, the card on the terrace, the films and
  // the stories on History — each named in the contents rows, so nothing is lost and nothing is said twice
@@ -169,6 +172,9 @@ export default async function Page({params,searchParams}:{params:{slug:string};s
    </MatchTicket></section>:null}/>
   </Suspense>
   {!short&&core&&<section className="wkk-cardwrap" id="card" aria-label={copy.cardKicker}><SupporterCard clubId={id} clubName={c.name} initials={c.initials} pattern={lv?.pattern} locale={locale} open={open} names={names} total={SHARED_GATES.length} next={false} copy={{kicker:copy.cardKicker,title:copy.cardTitle,gates:copy.cardGates,rounds:copy.cardRounds,been:copy.cardBeen,since:copy.cardSince,empty:copy.cardEmpty,next:copy.cardNext}}/></section>}
+
+  {/* the club's men in THE ALBUM: five open faces a day, how far his own album has got (24.12.2026) */}
+  {shelf&&<AlbumSpot size="shelf" className="wkk-album" wing={shelf.wing} items={shelf.items} all={shelf.all} copy={spotCopy(copy,c.name)}/>}
 
   {/* the club's own shop window on the short home (24.11.2026: sales pushed wisely): only while it has the club's products */}
   {short?<div className="wkk-shopwin"><Suspense fallback={null}><ShopWindow subject={id} mono/></Suspense></div>:<Suspense fallback={null}><ShopStrip subject={id} limit={2} className="wkk-shop"/></Suspense>}

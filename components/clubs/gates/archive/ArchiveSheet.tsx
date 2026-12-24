@@ -13,12 +13,15 @@ import type {ArchiveWire} from '@/lib/clubs/entities'
 import {dayMonth,type CardCtx} from './ArchiveCards'
 import {WhyHere} from './WhyHere'
 import {rememberArchivePlace} from './returnPlace'
+import {AlbumSpot,type SpotCopy} from '@/components/album/AlbumSpot'
+import type {SpotItem} from '@/lib/album/spot'
+import type {WingInfo} from '@/lib/album/view'
 import css from './archive.module.css'
 
 const SHOW=4
 export type SheetProps={
  entry:Entry;entries:Entry[];byId:Map<string,Entry>;seen:ReadonlySet<string>;ctx:CardCtx;club:string;clubName:string;locale:UiLocale
- sources:ArchiveWire['sources'];links:{xi:string|null;derby:string|null;profiles?:Record<string,string>};saved:boolean
+ sources:ArchiveWire['sources'];links:{xi:string|null;derby:string|null;profiles?:Record<string,string>;stickers?:{copy:SpotCopy;wing:WingInfo;men:Record<string,SpotItem>}};saved:boolean
  onOpen:(id:string)=>void;onBack:(()=>void)|null;backTitle:string|null;onToggleSave:(id:string)=>void;onSearch:(q:string)=>void
 }
 
@@ -74,6 +77,7 @@ export function ArchiveSheetBody({entry:e,entries,byId,seen,ctx,club,clubName,lo
    <button type="button" className={`${css.tool} min-h-tap`} aria-pressed={saved} onClick={()=>{onToggleSave(e.id)}}>{saved?t('ar.sheet.saved'):t('ar.sheet.save')}</button>
    <ShareComposer label={t('ar.sheet.share')} draft={shareDraft}/>
   </div>
+  {isPlayer&&links.stickers?.men[e.id]&&<AlbumSpot size="mini" className={css.sticker} wing={links.stickers.wing} items={[links.stickers.men[e.id]!]} copy={links.stickers.copy}/>}
   {hasRelated&&<div className={css.related}>
    <h3 className={css.relatedTitle}>{t('ar.sheet.related')}</h3>
    {group('named',t('ar.sheet.named'),rel.named)}

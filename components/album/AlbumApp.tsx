@@ -62,7 +62,7 @@ function NextIn(){
 function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>void;pick:((s:Slot)=>void)|null;trade:((s:Slot)=>void)|null;open:(s:Slot)=>void;busy:boolean;filter?:Filter;hall?:Hall|null;justCrossed?:string|null}}){
  // an ace-only man (owner, 01.12.2026): his frame is the ace's — gold when won, a sealed foil until then — and never a regular sticker
  if(s.aceCard){const ace=s.aceCard,who=holders(act.hall?.aces[ace.id])
-  return <li className="alb-slot" data-state={ace.have?'stuck':'empty'} data-ace-slot data-dim={act.filter&&act.filter!=='all'||undefined}>
+  return <li className="alb-slot" data-slot={s.id} data-state={ace.have?'stuck':'empty'} data-ace-slot data-dim={act.filter&&act.filter!=='all'||undefined}>
    <div className="alb-frame alb-frame-ace">
     {ace.have?<button type="button" className="alb-stuck alb-ace-btn" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(ace)} aria-label={`${ace.name}, ${copy.aces.stamp}`}><AceFace s={ace} w={w}/></button>
      :<span className="alb-ace-sealed" aria-label={`${s.name} — ${copy.aces.stamp}, ${copy.aces.locked}`}><span className="alb-ace-sealed-foil" aria-hidden="true"/><b aria-hidden="true">{copy.aces.stamp}</b><small aria-hidden="true">{copy.aces.how1}</small></span>}
@@ -70,7 +70,7 @@ function SlotView({s,w,i,act}:{s:Slot;w:WingInfo;i:number;act:{stick:(s:Slot)=>v
    <p className="alb-cap"><span className="tabular-nums">{s.code}</span> <b dir="auto">{s.name}</b></p>
    {!ace.have&&who&&<p className="alb-ace-meta">{who}</p>}
   </li>}
- return <li className="alb-slot" data-state={s.stuck?'stuck':s.have?'held':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
+ return <li className="alb-slot" data-slot={s.id} data-state={s.stuck?'stuck':s.have?'held':'empty'} data-dim={act.filter&&!lit(s,act.filter)||undefined}>
   <div className="alb-frame">
    <span className="alb-frame-no" aria-hidden="true">{String(s.slot).padStart(2,'0')}</span>
    {s.stuck?<button type="button" className="alb-stuck" style={{['--tilt' as string]:`${TILT[i%TILT.length]}deg`}} onClick={()=>act.open(s)} aria-label={`${s.name}, ${s.code}${s.signed?` — ${copy.signed.label}`:''}${s.crossed?` — ${copy.cross.label}`:''}`}><span className="alb-xwrap"><StickerFace s={s} w={w} variant={s.best}/>{s.signed&&<Signed name={s.name}/>}{s.crossed&&<CrossOut draw={act.justCrossed===s.id}/>}</span></button>
@@ -105,6 +105,9 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
  const [code,setCode]=useState(''),[stickOne,setStickOne]=useState<Slot|null>(null),[showSwaps,setShowSwaps]=useState(false)
  // a campaign link (/album?code=FANLIFE99) arrives with its code already typed: one tap to the free packets (24.11.2026)
  useEffect(()=>{const c=new URLSearchParams(window.location.search).get('code');if(c)setCode(c.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,40))},[])
+ // a link from any page opens the album where it points (24.12.2026): ?club= its wing, ?sticker= the page of that man
+ const [aim,setAim]=useState<string|null>(null)
+ useEffect(()=>{const q=new URLSearchParams(window.location.search),id=q.get('sticker'),c=id?.split(':')[0]??q.get('club');if(!c||!wings.some(w=>w.id===c))return;setViewWing(c);setPickWing(c);if(initial?.book)setCovered(false);if(id)setAim(id)},[]) // eslint-disable-line react-hooks/exhaustive-deps -- read once, on arrival
  const [covered,setCovered]=useState(true)
  useEffect(()=>{try{if(sessionStorage.getItem('alb-cover')==='1')setCovered(false)}catch{/* */}},[])
  const [leaf,setLeaf]=useState<{from:number;dir:1|-1;k:number}|null>(null)
@@ -118,6 +121,8 @@ export function AlbumApp({wings,catalog,eras,kits,pressed,me:initial,signedIn,pr
  const allSlots=useMemo(()=>new Map([...views.flatMap(v=>v.pages.flatMap(p=>p.slots)),...views.flatMap(v=>v.aces)].map(s=>[s.id,s])),[views])
  const wing=views.find(v=>v.info.id===(viewWing??me?.book?.wing))??views[0]
  const pageOf=(id:string)=>views.flatMap(v=>v.pages).find(p=>p.slots.some(x=>x.id===id))
+ // …and the page of the man it named, his frame brought into view
+ useEffect(()=>{if(!aim)return;const n=views.find(v=>v.info.id===aim.split(':')[0])?.pages.findIndex(p=>p.slots.some(x=>x.id===aim))??-1;if(n<0){setAim(null);return}setPage(n);const t=setTimeout(()=>{const el=document.querySelector(`[data-slot="${CSS.escape(aim)}"]`);el?.scrollIntoView({block:'center',behavior:'smooth'});el?.setAttribute('data-aim','true');setAim(null)},350);return()=>clearTimeout(t)},[aim,views])
  const reload=async()=>{const r=await actions.refresh();if(r.ok)setMe(r.data)}
  const run=async(f:()=>Promise<R<unknown>>,ok:string)=>{setBusy(true);setErr(null);setNote(null);const r=await f();setBusy(false);if(!r.ok){setErr(r.error);return false}setNote(ok);await reload();return true}
 

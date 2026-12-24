@@ -22,6 +22,9 @@ import {cfsShirtSlug,fanShirts,shirtSlugFor} from '@/lib/fanlife/catalog'
 import {shirtDateText} from '@/lib/fanlife/collector/cards'
 import {KitOwnBar,KitOwnProvider,type OwnCopy} from '@/components/clubs/KitOwn'
 import {KitCard,type KitCardCopy} from '@/components/clubs/kits/KitCard'
+import {AlbumSpot} from '@/components/album/AlbumSpot'
+import {menByShirt} from '@/lib/album/spot'
+import {spotCopy} from '@/lib/album/spot-copy'
 import {KitSurprise,OpenOnHash} from '@/components/clubs/kits/KitArchiveHelpers'
 import en from '@/messages/clubs/en.json'
 import he from '@/messages/clubs/he.json'
@@ -51,7 +54,7 @@ const short=(s:string)=>/^\d{4}\/\d{2}$/.test(s)?s.slice(2):s
 export default async function KitArchive({params,searchParams}:{params:{slug:string};searchParams:{lang?:string;type?:string;maker?:string;sponsor?:string}}) {
  const id=resolveClubId(headers().get('host'),params.slug,evaluationMode())
  if(!id)notFound()
- const [state,core]=await Promise.all([readState(),loadClub(id)])
+ const [state,core,wearers]=await Promise.all([readState(),loadClub(id),menByShirt(id)])
  const c=state.clubs.find(x=>x.id===id)
  if(!c)notFound()
  const locale=uiLocale(searchParams.lang),copy=locale==='he'?he:en,theme=core?.data.theme||clubTheme(REGISTRY.find(r=>r.id===id)||c)
@@ -143,6 +146,7 @@ export default async function KitArchive({params,searchParams}:{params:{slug:str
  const Season=({s}:{s:string})=>{const key=kitSeasonKey(s),all=kits.filter(k=>kitSeasonKey(k.season)===key),row=all.filter(k=>!bare(k)),rest=all.filter(bare),photos=visiblePhotos.filter(p=>kitSeasonKey(p.season!)===key);return <section key={s} id={anchor(s)} className="wkk-season-sec" data-testid="kit-archive-season" aria-labelledby={`${anchor(s)}-h`}>
   <h3 className="wkk-season-bar" id={`${anchor(s)}-h`}><small className="wk-k">{copy.wkkSeason}</small><bdi className="wk-num">{s}</bdi><small className="wk-k wkk-season-n">{copy.wkkKitsN.replace('{n}',String(all.length+photos.length))}</small></h3>
   {row.length>0&&<ul className="wkk-kits-grid2">{row.map(k=><Card key={k.id} k={k}/>)}</ul>}
+  {(()=>{const men=wearers?[...new Map(row.flatMap(k=>wearers.men[archiveDrawing(index?.byId.get(k.id))?.url.split('?')[0]??'']??[]).map(m=>[m.id,m])).values()]:[];return wearers&&men.length>0&&<AlbumSpot size="row" wing={wearers.wing} items={men} copy={spotCopy(copy,c.name,copy.albumSpotWore)}/>})()}
   {rest.length>0&&<p className="wkk-season-more" data-testid="kit-archive-undrawn"><span className="wk-k">{copy.kitAlsoOnRecord}</span>{rest.map(k=><span key={k.id} id={k.id} data-kit-id={k.id} title={k.id} className="wkk-chip">{cardLabel(k.type,k.id)}{k.maker?` · ${k.maker}`:''}{k.sponsor?` · ${k.sponsor}`:''}</span>)}</p>}
   {photos.length>0&&<div className="wkk-season-more">
    <h4 className="wk-k">{copy.kitArchiveSources}</h4>

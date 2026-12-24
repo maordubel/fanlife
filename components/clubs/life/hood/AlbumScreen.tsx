@@ -105,7 +105,7 @@ export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false
                   <>
                     <span className={sc.albNo}>{s.no}</span>
                     {waits ? <span className={sc.albShade} aria-hidden="true"><LifeSticker card={s.card} wing={wing} /></span> : <svg className={sc.albGhost} viewBox="0 0 40 48" aria-hidden="true"><circle cx="20" cy="15" r="8" /><path d="M5 46c1-12 7-18 15-18s14 6 15 18z" /></svg>}
-                    <small>{s.card.code || w('hood.album.out')}</small>
+                    {!waits && <small>{s.card.code || w('hood.album.out')}</small>}
                   </>
                 )}
               </li>

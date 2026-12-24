@@ -1,3 +1,4 @@
+import {stickersByPerson} from '@/lib/album/spot'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {Shell} from '@/components/master/Shell'
@@ -29,11 +30,12 @@ export default async function Page({params}:{params:{id:string}}){
  if(!owner||!cur||cur.career.owner!==owner)notFound()
  void markEntered(owner,params.id).catch(()=>{})
  const [initial,kit,shirts]=await Promise.all([withHighlights(careerView(cur.career),cur.career),clubKit(cur.career.clubId),careerShirts(cur.career.clubId)])
+ const stickers=await stickersByPerson(cur.career.clubId)
  return <Shell locale="en">
   <PreviewRibbon on={d.preview}/>
   <main id="main" className="af lgm lgm-in" style={wearLivery(livery(cur.career.clubId))}>
    <p className="af-back-row"><Link className="af-back" href="/all-football/legends">← Legends Manager</Link></p>
-   <LegendDoorsProvider doors={{profiles:pr.open,archives}}><CareerApp initial={initial} wardrobe={kit?.wardrobe??{home:[],away:[]}} friendlies={fr.open} decades={decadesOf(cur.career)} shirts={shirts}/></LegendDoorsProvider>
+   <LegendDoorsProvider doors={{profiles:pr.open,archives,stickers}}><CareerApp initial={initial} wardrobe={kit?.wardrobe??{home:[],away:[]}} friendlies={fr.open} decades={decadesOf(cur.career)} shirts={shirts}/></LegendDoorsProvider>
   </main>
  </Shell>
 }

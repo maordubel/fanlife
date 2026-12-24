@@ -526,3 +526,7 @@
 .alb-signed-tag{display:inline-block;margin-inline-start:.4em;font-family:var(--mag-mono);font-size:.68em;letter-spacing:.08em;text-transform:uppercase;color:var(--mag-navy)}
 @keyframes alb-sign{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.alb-signed[data-fresh] path{animation:none}}
+/* the frame a link from another page pointed at (24.12.2026): it rings twice and settles */
+.alb-slot[data-aim] .alb-frame{outline:3px solid var(--alb-c);outline-offset:4px;animation:alb-aim .5s 2 alternate}
+@keyframes alb-aim{from{outline-offset:14px}}
+@media (prefers-reduced-motion:reduce){.alb-slot[data-aim] .alb-frame{animation:none}}
