@@ -184,7 +184,7 @@
   "to": 2006,
   "bus": true
  },
- "bus-stop-old": {
+ "bus-stop-old": {"two":true,
   "path": "street/bus-stop-old",
   "size": [
    3.49,

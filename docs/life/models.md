@@ -176,7 +176,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/plants-tins` | plants, balcony, pavement | any | every club | 12999 | 887 | 0.97 · 0.69 · 0.62 | things |
 | `studio/street/pole` | pole, pavement | any | every club | 1674 | 408 | 2.83 · 9.4 · 1.24 | chapter1993cup, era, worker-talks.gen +4 |
 | `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, bus, types +10 |
-| `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | journey, studio, city +4 |
+| `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | HoodHost, journey, studio +5 |
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
 | `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
 | `studio/street/set-domino` | table, café, old men | any | every club | 17000 | 756 | 2.26 · 0.82 · 2.24 | **not named in code** |

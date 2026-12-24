@@ -2677,7 +2677,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       { const br = busRef.current
         if (br && busLine) { const k = Math.min(1, (performance.now() / 1000 - br.t0) / br.dur), e = k * k * (3 - 2 * k), {line, cum} = br.way, u = cum[cum.length - 1]! * e
           const lane = laneAt(br.lanes, u), on = beside(line, cum, u, lane); sim.x = on.x; sim.z = on.z; sim.vx = 0; sim.vz = 0; sim.heading = on.ry; stage.setBusRide?.({line, cum, u, k: droneK(k), lane}); if (fno % 8 === 0) setBusView({from: br.from, to: br.to, k: e})
-          if (k >= 1) { const at = shelterOf(busLine, busCum, br.to), off = standSpot(run.level, at.x, at.z); sim.x = off.x; sim.z = off.z; busRef.current = null; stage.setBusRide?.(null); setBusView(null); showBanner('minor', hoodWord('hood.bus.off'), stopNames(busLine.stops, yearRef.current, hoodWord)[br.to] ?? hoodWord('hood.bus.stop')) } } }
+          if (k >= 1) { const at = shelterOf(busLine, busCum, br.to), off = standSpot(run.level, at.x + Math.sin(on.ry) * 5.5, at.z + Math.cos(on.ry) * 5.5) /* past the shelter, not on its bench */; sim.x = off.x; sim.z = off.z; busRef.current = null; stage.setBusRide?.(null); setBusView(null); showBanner('minor', hoodWord('hood.bus.off'), stopNames(busLine.stops, yearRef.current, hoodWord)[br.to] ?? hoodWord('hood.bus.stop')) } } }
       const lineInHall = scr === 'story' ? hallBeat.current : tn?.line ?? null
       const hall = {year: yearRef.current ?? level.hood?.year ?? 1990, crest: club.things?.crest,
         scene: hallVisit(playRef.current.plan?.split('/')[0]),

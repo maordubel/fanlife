@@ -11262,6 +11262,7 @@
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
    "usedIn": [
+    "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/hood/journey.ts",
     "lib/life/hood/studio.ts",
     "lib/life/rush-render/city.ts",
