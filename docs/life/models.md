@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-387 models. 96 of them are named by no file of the game's code: the first place to look for something new.
+389 models. 96 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -198,7 +198,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, chapterStageA, bible +28 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, chapterStageA, bible +31 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +6 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, worker-talks.gen, scenes |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
@@ -207,7 +207,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/binder` | binder | any | every club | 1759 | 194 | 0.58 · 0.02 · 0.2 | venueDress, homeStory |
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | venueDress, flat |
 | `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | venueDress, homeStory |
-| `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, convoy +13 |
+| `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, tables +14 |
 | `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory |
 | `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +43 |
 | `props/broom` | broom | any | every club | 1599 | 170 | 0.42 · 1.2 · 0.56 | venueDress, canon, hapoel-tel-aviv |
@@ -371,7 +371,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/cab-door` | car door, taxi, door | any | every club | 94 | 9 | 0.09 · 0.95 · 0.81 | close, set |
 | `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories |
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
-| `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 2078 | 62 | 6.43 · 2.79 · 5.9 | hands, last, set +2 |
+| `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 2078 | 62 | 6.43 · 2.79 · 5.9 | hands, last, set +3 |
 | `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | hands, set, flat +6 |
 | `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1330 | 40 | 10.7 · 0.19 · 12.55 | arena, set |
 | `games/crank` | wheel, crank, printing press, hand | any | every club | 532 | 25 | 0.22 · 0.66 · 0.66 | matchday, set |
@@ -395,6 +395,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/highway` | road, highway, trees, poles, rail | any | every club | 6060 | 173 | 60 · 7.29 · 24.26 | last, set |
 | `games/hotel` | hotel, building, windows, night, derby | any | every club | 6540 | 183 | 44 · 22.2 · 29.7 | set, ultras |
 | `games/hump` | speed hump, road | any | every club | 62 | 10 | 4.35 · 2.15 · 0.8 | last, set |
+| `games/jackets` | jackets, goal, jumpers, football, yard | any | every club | 392 | 20 | 1.06 · 0.41 · 0.75 | set, yard |
 | `games/lights` | traffic light, road, junction | any | every club | 568 | 23 | 4.29 · 4.78 · 1.04 | last, set |
 | `games/load-bag` | bag, kit bag, luggage | any | every club | 350 | 16 | 0.58 · 0.61 · 0.35 | **not named in code** |
 | `games/load-cake` | cake, box, ribbon, luggage | any | every club | 100 | 7 | 0.57 · 0.3 · 0.51 | **not named in code** |
@@ -425,6 +426,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/walk-80s` | crowd, supporters, walking, riding, march, instanced | –1994 | every club | 4157 | 145 | 0.66 · 1.84 · 0.91 | set |
 | `games/wall-end` | wall, end, street, ball, ground | any | every club | 2442 | 76 | 18 · 4.52 · 14.1 | hands, set |
 | `games/washing` | washing line, laundry, balcony, alley, street | any | every club | 232 | 12 | 5.91 · 1.96 · 9.52 | set, ultras |
+| `games/yard` | yard, bricks, wall, paving, sand, wet stone, school, street, football | any | every club | 12636 | 338 | 28 · 10.57 · 26.43 | set, yard, stage |
 
 ## Animals
 

@@ -6,11 +6,9 @@
  */
 import type {ActCue, Pt} from './acts'
 import {registerAct, type ExtraState} from './registry'
-import {squashed} from './juice'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill() }
 const words = (id: string, phase?: string) => ({goal: `story.act.${id}.goal${phase ? `.${phase}` : ''}`, hint: `story.act.${id}.hint${phase ? `.${phase}` : ''}`})
 
 /* ─────────── SPOT THE SHIRT · move the loupe over three shirts, tap the real one (the card shows its details) ─────────── */
@@ -61,23 +59,6 @@ registerAct<Spot>({
   tier: s => (s.found ? 'scrappy' : 'missed'),
   words: s => words('spot-the-shirt', s.t - s.movedAt < 2.5 ? 'shuffle' : s.loupe ? 'look' : undefined),
   meter: s => Math.min(1, s.looked.reduce((a, v) => a + Math.min(1, v / 0.6), 0) / 3),
-  draw: (g, W, H, s, ink, _now, fx) => {
-    // the reference card (top left): the real shirt's three details, always shown
-    const shirt = (cx: number, cy: number, sc: number, sh: Shirt, detail: number) => {
-      g.fillStyle = ink.b2; g.fillRect(cx - 50 * sc, cy - 60 * sc, 100 * sc, 120 * sc)
-      g.globalAlpha = 0.25 + 0.75 * detail
-      for (let k = 0; k < sh.stripes; k++) { g.fillStyle = ink.accent; g.fillRect(cx - 50 * sc + (k + 1) * (100 * sc) / (sh.stripes + 1) - 4 * sc, cy - 60 * sc, 8 * sc, 120 * sc) }
-      g.fillStyle = ink.cream
-      if (sh.collar === 'v') { g.beginPath(); g.moveTo(cx - 14 * sc, cy - 60 * sc); g.lineTo(cx, cy - 40 * sc); g.lineTo(cx + 14 * sc, cy - 60 * sc); g.fill() } else dot(g, cx, cy - 58 * sc, 12 * sc, ink.cream)
-      dot(g, cx + (sh.badge === 'left' ? -28 : 28) * sc, cy - 30 * sc, 7 * sc, ink.cream)
-      g.globalAlpha = 1
-    }
-    shirt(W * 0.1, H * 0.16, 0.5, s.shirts[s.real]!, 1)
-    g.strokeStyle = ink.line; g.strokeRect(W * 0.03, H * 0.02, W * 0.14, H * 0.28)
-    s.shirts.forEach((sh, i) => { const x = W * shirtX(s, i), lift = s.t - s.movedAt < SPOT.moveS ? Math.sin(Math.PI * (s.t - s.movedAt) / SPOT.moveS) * 18 : 0; shirt(x, H * SPOT.y - lift, 1, sh, s.loupe && shirtAt(s, s.loupe) === i ? 1 : s.done ? 1 : 0.15) })
-    if (s.loupe) squashed(g, W * s.loupe.x, H * s.loupe.y, fx?.pop ?? 0, !!fx?.reduced, () => { g.strokeStyle = ink.cream; g.lineWidth = 4; g.beginPath(); g.arc(W * s.loupe!.x, H * s.loupe!.y, W * SPOT.loupeR, 0, Math.PI * 2); g.stroke(); g.lineWidth = 8; g.beginPath(); g.moveTo(W * (s.loupe!.x + SPOT.loupeR * 0.7), H * s.loupe!.y + W * SPOT.loupeR * 0.7); g.lineTo(W * (s.loupe!.x + SPOT.loupeR * 1.2), H * s.loupe!.y + W * SPOT.loupeR * 1.2); g.stroke() })
-    if (s.done) { g.globalAlpha = 0.4; dot(g, W * shirtX(s, s.real), H * SPOT.y, 80, s.found ? ink.accent : ink.dim); g.globalAlpha = 1 }
-  },
 })
 
 /* ─────────── SHIRT RESCUE · scrub the old stain gently (fast fades the print), then fold it in three ─────────── */
@@ -122,17 +103,6 @@ registerAct<Rescue>({
   tier: s => (s.folds >= 3 ? 'scrappy' : 'missed'),
   words: s => words('shirt-rescue', s.phase),
   meter: s => (s.phase === 'scrub' ? 0.6 * (1 - s.dirt) : 0.6 + 0.4 * s.folds / 3),
-  draw: (g, W, H, s, ink) => {
-    const w = s.phase === 'fold' ? [1, 0.7, 0.45, 0.35][s.folds]! : 1, h = s.folds >= 3 ? 0.5 : 1
-    g.fillStyle = ink.b2; g.fillRect(W * (0.5 - 0.3 * w), H * (0.15 + 0.35 * (1 - h)), W * 0.6 * w, H * 0.7 * h)
-    g.globalAlpha = s.print; g.fillStyle = ink.accent; g.fillRect(W * (0.5 - 0.3 * w), H * 0.3, W * 0.6 * w, H * 0.08); g.globalAlpha = 1
-    if (s.dirt > 0.02) { g.globalAlpha = 0.85 * s.dirt; dot(g, W * RESCUE.stain.x, H * RESCUE.stain.y, W * RESCUE.stain.r * (1 + 0.15 * Math.min(1, s.t / RESCUE.limitS)), ink.dim); g.globalAlpha = 1 }
-    // the suds where the cloth went, fading as they go
-    s.foam.forEach((p, k) => { g.globalAlpha = 0.15 + 0.5 * (k / s.foam.length); dot(g, W * p.x + ((k * 13) % 9) - 4, H * p.y + ((k * 7) % 9) - 4, 5 + (k % 3) * 2, ink.cream) }); g.globalAlpha = 1
-    // the fold to make next: an arrow across the shirt
-    if (s.phase === 'fold' && s.folds < 3) { const k = s.folds, from = k === 0 ? [0.25, 0.5] : k === 1 ? [0.75, 0.5] : [0.5, 0.8], to = k === 0 ? [0.5, 0.5] : k === 1 ? [0.5, 0.5] : [0.5, 0.35]; g.strokeStyle = ink.accent; g.lineWidth = 5; g.globalAlpha = 0.5 + 0.4 * Math.sin(s.t * 6); g.beginPath(); g.moveTo(W * from[0]!, H * from[1]!); g.lineTo(W * to[0]!, H * to[1]!); g.stroke(); dot(g, W * to[0]!, H * to[1]!, 9, ink.accent); g.globalAlpha = 1 }
-    if (s.last) dot(g, W * s.last.x, H * s.last.y, 10, ink.cream)
-  },
 })
 
 /* ─────────── BANNER CREW · three of you lift on "up", then keep the banner level against the gusts ─────────── */
@@ -174,20 +144,6 @@ registerAct<Banner>({
   tier: s => (s.level >= BANNER.holdS * 0.5 ? 'scrappy' : 'missed'),
   words: s => words('banner-crew', s.lifted ? 'hold' : 'lift'),
   meter: s => (s.lifted ? s.level / BANNER.holdS : 0),
-  draw: (g, W, H, s, ink, now) => {
-    // the next gust, shown a beat before it comes (a flag on the pole leans its way)
-    const up = s.t - s.liftAt, next = s.lifted ? gustOf(s, Math.floor(up / BANNER.gustS) + 1, up + BANNER.gustS) : 0, soon = s.lifted && (up % BANNER.gustS) > BANNER.gustS - 0.8
-    if (soon) { g.globalAlpha = 0.8; g.fillStyle = ink.accent; g.beginPath(); g.moveTo(W / 2, H * 0.06); g.lineTo(W / 2 + Math.sign(next) * W * 0.06 * Math.min(1.6, Math.abs(next)), H * 0.08); g.lineTo(W / 2, H * 0.1); g.fill(); g.globalAlpha = 1 }
-    const cy = H * (s.lifted ? 0.4 : 0.7), a = s.tilt * 0.5
-    g.save(); g.translate(W / 2, cy); g.rotate(a)
-    g.fillStyle = Math.abs(s.tilt) <= BANNER.levelWithin ? ink.accent : ink.b3; g.fillRect(-W * 0.38, -H * 0.1, W * 0.76, H * 0.2)
-    g.fillStyle = ink.cream; for (const x of [-0.38, 0, 0.38]) g.fillRect(W * x - 3, -H * 0.1, 6, H * 0.45)
-    g.restore()
-    // the beat for the lift: a pulse that peaks on "up"
-    if (!s.lifted) { const off = (s.t % BANNER.liftEvery) / BANNER.liftEvery, on = off < 0.25 || off > 0.75; g.globalAlpha = on ? 0.9 : 0.3; dot(g, W / 2, H * 0.12, on ? 20 : 10, ink.accent); g.globalAlpha = 1 }
-    // the wind: streaks across the top, toward where it pushes
-    g.globalAlpha = 0.5; for (let k = 0; k < 6; k++) { const x = ((now * 0.4 * Math.sign(s.wind || 1) + k / 6) % 1 + 1) % 1; g.fillStyle = ink.dim; g.fillRect(W * x, H * (0.05 + k * 0.03), W * 0.08 * Math.abs(s.wind), 2) } g.globalAlpha = 1
-  },
 })
 
 /* ─────────── PENALTY WALL · chalk squares on the wall: aim with a drag, hold for power, five shots ─────────── */
@@ -214,19 +170,6 @@ registerAct<Wall>({
   tier: s => (s.hit.some(Boolean) ? 'scrappy' : 'missed'),
   words: s => words('penalty-wall', s.charging ? 'power' : undefined),
   meter: s => s.hit.filter(Boolean).length / s.targets.length,
-  draw: (g, W, H, s, ink, _now, fx) => {
-    g.fillStyle = ink.b2; g.fillRect(0, 0, W, H * 0.62)
-    for (let r = 0; r < 8; r++) for (let k = 0; k < 10; k++) { g.fillStyle = (r + k) % 2 ? ink.b3 : ink.b2; g.fillRect(k * W / 10 + (r % 2) * W / 20, r * H * 0.0775, W / 10 - 2, H * 0.0775 - 2) }
-    s.targets.forEach((t, k) => { const r = s.hit[k] ? WALL.r : s.r; if (s.hit[k]) { g.fillStyle = ink.accent; g.globalAlpha = 0.35; g.fillRect(W * (t.x - r), H * (t.y - r), W * r * 2, H * r * 2); g.globalAlpha = 1 } g.strokeStyle = s.hit[k] ? ink.accent : ink.cream; g.lineWidth = 3; g.strokeRect(W * (t.x - r), H * (t.y - r), W * r * 2, H * r * 2) })
-    // the mark the ball leaves on the bricks, and the ball flying to it for a moment
-    if (s.last) { const k = Math.min(1, (s.t - s.lastAt) * 4); dot(g, W * (0.5 + (s.last.x - 0.5) * k), H * (0.86 + (s.last.y - 0.86) * k), 8 + 10 * (1 - k), ink.cream) }
-    for (let k = 0; k < WALL.shots; k++) dot(g, W * (0.06 + k * 0.04), H * 0.66, 5, k < s.shots ? ink.dim : ink.cream)
-    if (s.aim) { g.strokeStyle = ink.dim; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(W * 0.5, H * 0.9); g.lineTo(W * s.aim.x, H * s.aim.y); g.stroke(); g.setLineDash([]) }
-    // the power bar: the sweet band is marked
-    g.fillStyle = ink.b3; g.fillRect(W * 0.1, H * 0.94, W * 0.8, 10); g.fillStyle = ink.line; g.fillRect(W * (0.1 + 0.8 * WALL.sweet[0]), H * 0.94, W * 0.8 * (WALL.sweet[1] - WALL.sweet[0]), 10)
-    g.fillStyle = ink.accent; g.fillRect(W * 0.1, H * 0.94 + 2, W * 0.8 * s.charge, 6)
-    if (!s.last || s.t - s.lastAt > 0.25) squashed(g, W * 0.5, H * 0.86, s.charging ? 0.6 * s.charge : fx?.pop ?? 0, !!fx?.reduced, () => dot(g, W * 0.5, H * 0.86, 12, ink.cream))
-  },
 })
 function shoot(s: Wall, at: Pt, power: number): ActCue[] {
   if (s.done) return []
@@ -244,10 +187,20 @@ function shoot(s: Wall, at: Pt, power: number): ActCue[] {
 
 /* ─────────── FIND MY PEOPLE · pan across the crowd on the grass; shout, and the one you look for waves ─────────── */
 export type Crowd = ExtraState & {act: 'find-my-people'; lv: number; decoys: Pt[]; view: number; who: Pt; others: Pt[]; drag: Pt | null; wave: number; shouts: number; found: boolean; misses: number}
-export const CROWD = {limitS: 45, width: 3, waveS: 1.2} as const
+export const CROWD = {limitS: 45, width: 3, waveS: 1.2, rows: [0.26, 0.41, 0.57, 0.74], a: 21} as const
+/** who stands at place k: one of the street's own bodies (never the scarf he is looking for) */
+export const crowdFace = (k: number): {id: 'f-man' | 'f-mum' | 'f-teen' | 'f-big' | 'f-old' | 'f-girl' | 'f-boy'} => ({id: (['f-man', 'f-mum', 'f-teen', 'f-big', 'f-old', 'f-girl', 'f-boy'] as const)[(k * 5 + (k >> 2)) % 7]!})
+/** a full terrace: four rows, one place each, then him, and the ones who only look like him, in places of their own */
+function crowdPlaces(r: () => number, decoys: number): {who: Pt; decoys: Pt[]; others: Pt[]} {
+  const all: Pt[] = CROWD.rows.flatMap((y, n) => Array.from({length: CROWD.a}, (_, i) => ({x: (i + 0.25 + 0.5 * (n % 2)) * CROWD.width / CROWD.a + (r() - 0.5) * 0.03, y})))
+  // not on the screen he opens on, and not at the very edge
+  const far = all.map((p, i) => ({p, i})).filter(q => q.p.x > 1.05 && q.p.x < CROWD.width - 0.2), at = far[Math.floor(r() * far.length)]!.i, off = new Set<number>()
+  while (off.size < decoys) { const i = Math.floor(r() * all.length); if (i !== at) off.add(i) }
+  return {who: all[at]!, decoys: [...off].map(i => all[i]!), others: all.filter((_, i) => i !== at && !off.has(i))}
+}
 registerAct<Crowd>({
   id: 'find-my-people',
-  start: o => { const r = seeded(o.seed), lv = o.level ?? 0; return {extra: true, act: 'find-my-people', t: 0, done: false, lv, decoys: Array.from({length: 3 + 2 * lv}, () => ({x: r() * CROWD.width, y: 0.25 + r() * 0.55})), view: 0, who: {x: 0.4 + r() * 2.2, y: 0.3 + r() * 0.45}, others: Array.from({length: 70}, () => ({x: r() * CROWD.width, y: 0.2 + r() * 0.65})), drag: null, wave: 0, shouts: 0, found: false, misses: 0} },
+  start: o => { const lv = o.level ?? 0; return {extra: true, act: 'find-my-people', t: 0, done: false, lv, view: 0, ...crowdPlaces(seeded(o.seed), 4 + 2 * lv), drag: null, wave: 0, shouts: 0, found: false, misses: 0} },
   step: (s, dt) => { s.t += dt; s.wave = Math.max(0, s.wave - dt); if (s.t >= CROWD.limitS && !s.done) s.done = true; return [] },
   limit: () => CROWD.limitS,
   tier: s => (s.found ? 'scrappy' : 'missed'),
@@ -271,29 +224,4 @@ registerAct<Crowd>({
   result: s => ({grade: s.found && s.shouts <= 1 ? 'clean' : 'part', flags: {'script:crowd:found': s.found ? 'found' : 'found-me'}, keep: null}),
   words: s => words('find-my-people', s.wave > 0 ? 'wave' : undefined),
   meter: s => clamp(1 - Math.abs(s.who.x - 0.5 - s.view) / (CROWD.width - 1)),
-  draw: (g, W, H, s, ink, now) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.15, W, H * 0.8)
-    // The treads scroll with the same view as the supporters.
-    g.fillStyle = ink.line
-    for (let i = 0; i < 9; i++) {
-      const y = H * (0.18 + i * 0.09)
-      g.fillRect(0, y, W, 2)
-      for (let n = -1; n < 9; n++) g.fillRect(n * 90 - ((s.view * W) % 90), y - 9, 64, 4)
-    }
-    // the crowd sways, more as the kick-off nears (the rising beat): finding one face gets harder by the second
-    const sway = (k: number) => Math.sin(now * (1.5 + (k % 5) * 0.2) + k) * 0.006 * (1 + 2 * Math.min(1, s.t / CROWD.limitS))
-    s.others.forEach((p, k) => { const x = p.x - s.view + sway(k); if (x > -0.05 && x < 1.05) { dot(g, W * x, H * p.y, 9, ink.dim); g.fillStyle = ink.b3; g.fillRect(W * x - 7, H * p.y + 8, 14, 18)
-      g.fillStyle = ink.bg; g.fillRect(W * x - 7, H * p.y - 7, 14, 4)
-      g.fillStyle = ink.cream; g.fillRect(W * x - 5, H * p.y - 1, 2, 2); g.fillRect(W * x + 3, H * p.y - 1, 2, 2)
-      if (k % 3 === 0) { g.fillStyle = ink.line; g.fillRect(W * x - 7, H * p.y + 15, 14, 4) } } })
-    // the ones in the colour too: a hat, not his scarf (the detail he is looking for)
-    s.decoys.forEach((p, k) => { const x = p.x - s.view + sway(k + 70); if (x > -0.05 && x < 1.05) { dot(g, W * x, H * p.y, 9, ink.dim); dot(g, W * x, H * p.y - 9, 6, ink.accent); g.fillStyle = ink.b3; g.fillRect(W * x - 7, H * p.y + 8, 14, 18) } })
-    const x = s.who.x - s.view
-    if (x > -0.05 && x < 1.05) {
-      dot(g, W * x, H * s.who.y, 9, ink.dim); g.fillStyle = ink.accent; g.fillRect(W * x - 8, H * s.who.y + 8, 16, 6) // his scarf, the one thing to look for
-      if (s.wave > 0) { g.strokeStyle = ink.cream; g.lineWidth = 4; g.beginPath(); g.moveTo(W * x + 8, H * s.who.y); g.lineTo(W * x + 20, H * s.who.y - 20 - 8 * Math.sin(now * 12)); g.stroke() }
-    }
-    // where the view is, along the whole crowd
-    g.fillStyle = ink.line; g.fillRect(W * 0.1, H * 0.06, W * 0.8, 4); g.fillStyle = ink.cream; g.fillRect(W * (0.1 + 0.8 * s.view / CROWD.width), H * 0.06 - 2, W * 0.8 / CROWD.width, 8)
-  },
 })

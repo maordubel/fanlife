@@ -68,7 +68,7 @@ export function createHands(o: {
     if (s.held) { if (s.held.k === 'good') thing(s.held.i, s.held.at, 1.08); else coin(s.held.i, s.held.at) }
     for (const x of s.fly) { const e = 1 - (1 - x.t) * (1 - x.t), p = mix(x.from, x.to, e); p.y += (x.back ? 0.03 : 0.1) * Math.sin(Math.PI * e); if (x.t < 1) { if (x.k === 'good') thing(x.i, p, 1); else coin(x.i, p) } }
     rings.forEach(m => { m.visible = false }); dues.forEach(m => { m.visible = false })
-    for (const b of s.buyers) { const p = STALL.slots[b.slot]!, back = b.slot === 1, at = {u: p.u * (back ? 1 : 0.72), y: back ? 1.98 : 1.9, v: p.v + 0.02}, low = b.left < 0.35, beat = f.still || !low ? 1 : 1 + 0.06 * Math.sin(f.t * 11), R = (back ? 0.34 : 0.3) * beat, lean = -0.16
+    for (const b of s.buyers) { const p = STALL.slots[b.slot]!, back = b.slot === 1, at = {u: p.u * (back ? 1 : 0.72), y: back ? 1.95 : 1.84, v: p.v + 0.02}, low = b.left < 0.35, beat = f.still || !low ? 1 : 1 + 0.06 * Math.sin(f.t * 11), R = (back ? 0.34 : 0.28) * beat, lean = -0.16
       more(discs, at, R, Math.PI, 0, undefined, 1, 0)
       const ring = rings[b.slot]!; ring.visible = true; ring.geometry.setDrawRange(0, Math.max(1, Math.round(b.left * RING)) * 6); ring.position.set(-at.u, at.y, at.v - 0.005); ring.rotation.set(0, Math.PI, 0); ring.scale.setScalar(R); (ring.material as THREE.MeshBasicMaterial).color.set(low ? o.warn : o.accent)
       if (b.due === null && !b.usual) thing(b.want, {u: at.u, y: at.y - 0.075, v: at.v - 0.07}, s.goods[b.want] === 'flag' ? 0.62 : 1.25, s.goods[b.want] === 'paper' || s.goods[b.want] === 'scarf' ? 0.2 : 0, s.goods[b.want] === 'paper' || s.goods[b.want] === 'scarf' ? -1.05 : lean)

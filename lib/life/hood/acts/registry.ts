@@ -15,7 +15,7 @@ export const BARK_S = 2.4
 export const bark = (s: ExtraState, k: string): void => { s.bk = {key: `story.act.${s.act}.bark.${k}`, t: s.t} }
 /** what the card's juice hands an act's draw: the squash of the touch, where it is, and whether motion is off */
 export type Fx = {pop: number; at: {x: number; y: number} | null; reduced: boolean; /** where it is played (`stage.ts → actStage`): the set, the picture behind it, and whether Hapoel's own art may show */ stage?: {set: string; plate: string | null; hapoel: boolean}}
-export type Ink = {bg: string; b2: string; b3: string; cream: string; dim: string; accent: string; line: string}
+export type Ink = {bg: string; b2: string; b3: string; cream: string; dim: string; accent: string; line: string; /** the club's own colour (a shirt, a scarf), readable or not */ club?: string}
 
 export type ActDef<S extends ExtraState = ExtraState> = {
   id: string
@@ -33,8 +33,9 @@ export type ActDef<S extends ExtraState = ExtraState> = {
   limit?(s: S): number
   /** clean / scrappy / missed (default: from the grade and how far the meter got) */
   tier?(s: S): 'clean' | 'scrappy' | 'missed'
-  /** `fx`: the touch's squash (`pop` 0..1 at `at`) for the element under the finger; `reduced`: no motion */
-  draw(g: CanvasRenderingContext2D, W: number, H: number, s: S, ink: Ink, now: number, fx?: Fx): void
+  /** the act's own picture (the hands' acts are drawn in `scenes/index.ts`, the street's in `acts3d`).
+   *  `fx`: the touch's squash (`pop` 0..1 at `at`) for the element under the finger; `reduced`: no motion */
+  draw?(g: CanvasRenderingContext2D, W: number, H: number, s: S, ink: Ink, now: number, fx?: Fx): void
 }
 
 const DEFS = new Map<string, ActDef>()

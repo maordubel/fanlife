@@ -26,6 +26,7 @@ import {atTheEnd, createMatchday, isMatchday} from './matchday'
 import {createHands, FAR_END, isHands} from './hands'
 import {createClose, isClose} from './close'
 import {createLast, isLast} from './last'
+import {createYard, isYard} from './yard'
 import {displayArt} from '@/lib/life/hood/displayArt'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
@@ -82,15 +83,6 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     // old chalk and a scuff of balls (the wall has been played on for years)
     g.globalAlpha = 0.18; g.fillStyle = INK.chalk; for (let i = 0; i < 30; i++) { g.beginPath(); g.arc(128 + wob(i) * 220, 70 + wob(i + 50) * 90, 3 + Math.abs(wob(i + 9)) * 6, 0, Math.PI * 2); g.fill() }
   }, keep, true)
-  const chalkSq = canvas(128, 128, g => {
-    g.strokeStyle = INK.chalk; g.lineCap = 'round'
-    for (let pass = 0; pass < 3; pass++) {
-      g.globalAlpha = pass ? 0.45 : 0.95; g.lineWidth = pass ? 3 : 7; g.beginPath()
-      const c = [[12, 12], [116, 12], [116, 116], [12, 116], [12, 12]] as const
-      c.forEach(([x, y], i) => { const px = x + wob(i * 3 + pass) * 6, py = y + wob(i * 5 + pass * 7) * 6; if (i) g.lineTo(px, py); else g.moveTo(px, py) })
-      g.stroke()
-    }
-  }, keep)
   const soft = canvas(64, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.4, 'rgba(255,255,255,0.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64) }, keep)
   const blob = canvas(64, 64, g => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,0.6)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64) }, keep)
   const ballTex = canvas(256, 128, g => {
@@ -147,8 +139,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const std = (p: THREE.MeshStandardMaterialParameters) => keep(new THREE.MeshStandardMaterial({roughness: 0.85, metalness: 0, ...p}))
   const basic = (p: THREE.MeshBasicMaterialParameters) => keep(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, ...p}))
   const mBrick = std({map: brick, emissiveMap: brick, emissive: INK.glow, emissiveIntensity: 0.22}), mBall = std({map: ballTex, emissiveMap: ballTex, emissive: INK.glow, emissiveIntensity: 0.35, roughness: 0.55}), mCrate = std({map: crateTex}), mKerb = std({color: INK.kerb}), mBus = std({map: busTex, roughness: 0.5}), mDark = std({color: INK.wheel}), mWater = std({color: INK.water, roughness: 0.08, metalness: 0.6})
-  const mJacket = std({color: INK.jacketA})
-  const mChalk = basic({map: chalkSq, color: INK.chalk}), mAim = basic({map: ringTex, color: INK.chalk}), mFill = basic({color: accent, opacity: 0.5, blending: THREE.AdditiveBlending}), mBlob = basic({map: blob}), mArrow = basic({map: arrowTex, color: accent, opacity: 0.9}), mRing = basic({map: ringTex, color: INK.chalk})
+  const mAim = basic({map: ringTex, color: INK.chalk}), mBlob = basic({map: blob}), mArrow = basic({map: arrowTex, color: accent, opacity: 0.9}), mRing = basic({map: ringTex, color: INK.chalk})
   const mDoor = basic({color: accent, opacity: 0.55, blending: THREE.AdditiveBlending}), mBanner = std({map: bannerTex, side: THREE.DoubleSide, roughness: 0.9}), mRope = keep(new THREE.LineBasicMaterial({color: INK.rope}))
   const mFx = keep(new THREE.PointsMaterial({map: soft, size: 0.16, sizeAttenuation: true, transparent: true, depthWrite: false, vertexColors: true, blending: THREE.AdditiveBlending}))
 
@@ -193,22 +184,21 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const mk = (g: THREE.BufferGeometry, m: THREE.Material, name: string, parent: THREE.Object3D) => { const x = new THREE.Mesh(g, m); x.name = name; parent.add(x); return x }
   const inst = (g: THREE.BufferGeometry, m: THREE.Material, n: number, name: string, parent: THREE.Object3D, colours = false) => { const x = new THREE.InstancedMesh(g, m, n); x.name = name; x.frustumCulled = false; x.count = 0; if (colours) x.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); parent.add(x); return x }
 
-  // the shared pieces: a brick wall (the wall acts and the rope's), the chalk, the burst of chalk / sparks / dust
+  // the shared pieces: a brick wall (the goal's and the rope's), the burst of chalk / sparks / dust
   const wall = mk(gBox, mBrick, 'acts3d-wall', root)
-  const outline = inst(gPlane, mChalk, 16, 'acts3d-chalk', root), fill = inst(gPlane, mFill, 16, 'acts3d-lit', root)
   const FXN = 220, fxPos = new Float32Array(FXN * 3), fxCol = new Float32Array(FXN * 3), gFx = keep(new THREE.BufferGeometry())
   gFx.setAttribute('position', new THREE.BufferAttribute(fxPos, 3)); gFx.setAttribute('color', new THREE.BufferAttribute(fxCol, 3))
   const fx = new THREE.Points(gFx, mFx); fx.frustumCulled = false; fx.name = 'acts3d-fx'; root.add(fx)
 
-  // the kick: the ball, its shadow, its trail (points), the jackets, the kerb, the aim
+  // the kick: the ball, its shadow, its trail (points), the two bins, the aim
   const kick = new THREE.Group(); root.add(kick)
   const ball = mk(gBall, mBall, 'acts3d-ball', kick), shadow = mk(gFlat, mBlob, 'acts3d-shadow', kick)
-  const jackets = inst(gBox, mJacket, 2, 'acts3d-jackets', kick), posts = inst(gBin, mPaint, 2, 'acts3d-posts', kick), kerb = mk(gBox, mKerb, 'acts3d-kerb', kick)
+  const posts = inst(gBin, mPaint, 2, 'acts3d-posts', kick)
   const aim = mk(gPlane, mAim, 'acts3d-aim', kick)
   // the carry: the stack, the dropped ones, the kerbs, the wet patch, the stall and its chalk line
   const carry = new THREE.Group(); root.add(carry)
   const crates = inst(gBox, mCrate, 6, 'acts3d-crates', carry), fallen = inst(gBox, mCrate, 6, 'acts3d-fallen', carry)
-  const bumps = inst(gBox, mKerb, 3, 'acts3d-bumps', carry), puddle = mk(gFlat, mWater, 'acts3d-wet', carry), stall = mk(gBox, mCrate, 'acts3d-stall', carry), line = mk(gFlat, mChalk, 'acts3d-line', carry)
+  const bumps = inst(gBox, mKerb, 3, 'acts3d-bumps', carry), puddle = mk(gFlat, mWater, 'acts3d-wet', carry), stall = mk(gBox, mCrate, 'acts3d-stall', carry), line = mk(gFlat, basic({color: INK.chalk, opacity: 0.8}), 'acts3d-line', carry)
   // the run: the bins, the alleys' arrows, the bus, its door, the stop
   const runG = new THREE.Group(); root.add(runG)
   const things = {bin: inst(gBin, mPaint, 16, 'acts3d-bins', runG), bench: inst(gBench, mPaint, 16, 'acts3d-benches', runG), pram: inst(gPram, mPaint, 16, 'acts3d-prams', runG)}, arrows = inst(gFlat, mArrow, 20, 'acts3d-arrows', runG)
@@ -271,7 +261,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const closeTo = createClose({keep, lite: o.lite, bench: ultras.bench, ball, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, warn: INK.warn, paint: mPaint, stone: end.stone, basic, blob, ring: ringTex, arrow: arrowTex})
   // his turn to carry (last.ts): the shoulders, the seat beside him, the bus
   const lastOf = createLast({keep, lite: o.lite, bench: ultras.bench, end, farEnd: FAR_END, ball, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, warn: INK.warn, paint: mPaint, stone: end.stone, basic, blob, ring: ringTex})
-  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups, ...matchday.groups, ...handsOf.groups, ...closeTo.groups, ...lastOf.groups} as const
+  // the yard's three (yard.ts): one touch, bottle caps, the give and go
+  const yardOf = createYard({keep, lite: o.lite, bench: ultras.bench, ball, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, paint: mPaint, stone: end.stone, basic, blob, ring: ringTex, soft})
+  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups, ...matchday.groups, ...handsOf.groups, ...closeTo.groups, ...lastOf.groups, ...yardOf.groups} as const
   // the cloth on the ropes is the one he made, once he has made one
   let hung = 0, hisTex: THREE.CanvasTexture | null = null
   const hang = () => { if (hung === displayArt.v) return; hung = displayArt.v; hisTex?.dispose(); hisTex = null; const c = displayArt.worn ?? displayArt.clean; if (c) { hisTex = new THREE.CanvasTexture(c); hisTex.colorSpace = THREE.SRGBColorSpace; hisTex.anisotropy = 4 } mBanner.map = hisTex ?? bannerTex }
@@ -284,6 +276,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     if (isMatchday(k)) { matchday.need(k); return }
     if (isHands(k)) { handsOf.need(k); return }
     if (isClose(k)) { closeTo.need(k); return }
+    if (isYard(k)) { yardOf.need(k); return }
     if (isLast(k)) { if (k !== 'bus') end.need(); lastOf.need(k); return }
     if (asked.has(k) || typeof window === 'undefined') return
     asked.add(k)
@@ -348,37 +341,26 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     if (s.bulge || !netStill) { const p = gNet.attributes.position as THREE.BufferAttribute, arr = p.array as Float32Array, w = net.scale.x || 1
       for (let i = 0; i < arr.length; i += 3) { const du = netRest[i]! * w - (s.bulge?.u ?? 0), dy = netRest[i + 1]! * 1.75 + 0.88 - (s.bulge?.y ?? 0); arr[i + 2] = s.bulge && !f.still ? -0.75 * s.bulge.k * Math.exp(-(du * du + dy * dy) * 1.6) : 0 }
       p.needsUpdate = true; netStill = !s.bulge }
-    // the chalk: an outline for every square; the lit ones glow and the one just hit flashes up and out
-    let n = 0, lit = 0
-    for (const t of s.targets) {
-      const size = t.half * 2, rot: [number, number, number] = t.flat ? [-Math.PI / 2, 0, 0] : [0, Math.PI, 0], p = t.flat ? {...t.at, y: 0.015} : {...t.at, v: t.at.v - 0.005}
-      place(outline, n++, p, [size, size, 1], rot)
-      if (t.lit || t.pop > 0) { const k = t.lit ? 1 + 0.06 * Math.sin(f.t * 8) : 1 + t.pop * 0.6; place(fill, lit++, t.flat ? {...p, y: 0.02} : {...p, v: p.v - 0.01}, [size * k, size * k, 1], rot) }
-    }
-    done(outline, n); done(fill, lit); (mFill as THREE.MeshBasicMaterial).opacity = 0.52 + (f.still ? 0 : 0.18 * Math.sin(f.t * 6))
     // the ball: rolling as it goes, its shadow under it (smaller and fainter as it rises)
     at(ball, s.ball); ball.scale.setScalar(1.18); ball.rotation.set(s.roll, s.spin * f.t * 6, 0)
     shadow.position.set(-s.ball.u, 0.012, s.ball.v); const h = Math.max(0, s.ball.y - 0.11); shadow.scale.setScalar(0.42 + h * 0.25); (mBlob as THREE.MeshBasicMaterial).opacity = Math.max(0.15, 0.85 - h * 0.25)
-    // the jackets for posts, the kerb, the aim ring where his finger points
-    // the jackets for posts; two bins in the street
-    if (s.posts && s.bins) s.posts.forEach((p, i) => place(posts, i, {...p, y: 0}, [1, 1, 1], [0, i, 0])); done(posts, s.posts && s.bins ? 2 : 0)
-    if (s.posts && !s.bins) { s.posts.forEach((p, i) => place(jackets, i, {...p, y: 0.06}, [0.55, 0.12, 0.42], [0, i ? 0.4 : -0.3, 0])); done(jackets, 2) } else done(jackets, 0)
-    kerb.visible = s.kerb !== null; if (s.kerb !== null) { kerb.scale.set(9, 0.24, 0.4); kerb.position.set(0, 0.12, s.kerb + 0.2) }
+    // two bins for posts
+    s.posts?.forEach((p, i) => place(posts, i, {...p, y: 0}, [1, 1, 1], [0, i, 0])); done(posts, s.posts ? 2 : 0)
     aim.visible = !!s.aim
-    if (s.aim) { const flat = s.variant === 'kerb', pw = s.power ?? 0.5, good = pw >= 0.4 && pw <= 0.82; aim.position.set(-s.aim.u, flat ? 0.03 : s.aim.y, flat ? s.aim.v : s.aim.v - 0.05); aim.rotation.set(flat ? -Math.PI / 2 : 0, flat ? 0 : Math.PI, 0); aim.scale.setScalar(0.55 + (good ? 0 : 0.35)); mAim.color.set(good ? accent : INK.chalk) }
+    if (s.aim) { aim.position.set(-s.aim.u, s.aim.y, s.aim.v - 0.05); aim.rotation.set(0, Math.PI, 0); aim.scale.setScalar(0.55); mAim.color.set(accent) }
   }
   function drawCarry(s: CarryScene) {
     drawWall(null)
     // the stack in his hands, leaning (each crate a little more than the one under it)
     for (let i = 0; i < s.crates; i++) {
-      const a = s.tilt * (1 + 0.12 * i), r = 0.17 + i * 0.32
+      const a = s.tilt * (1 + 0.12 * i), r = 0.17 + i * 0.302
       place(crates, i, {u: s.hands.u + Math.sin(a) * r, y: s.hands.y + Math.cos(a) * r, v: s.hands.v}, [0.52, 0.3, 0.4], [0, 0, a])
     }
     done(crates, s.crates)
     if (s.dropped > lastFallen) { for (let k = lastFallen; k < s.dropped; k++) fallenAt.push({u: Math.sign(s.tilt || 1) * (0.8 + 0.2 * k), v: s.hands.v + 0.3, r: 0.6 + k}); lastFallen = s.dropped }
     fallenAt.forEach((c, i) => place(fallen, i, {u: c.u, y: 0.2, v: c.v}, [0.52, 0.3, 0.4], [0.3, c.r, 1.2]))
     done(fallen, fallenAt.length)
-    s.kerbs.forEach((k, i) => place(bumps, i, {u: 0, y: 0.03, v: k}, [2.2, 0.06, 0.22])); done(bumps, s.kerbs.length)
+    s.kerbs.forEach((k, i) => place(bumps, i, {u: 0, y: 0.02, v: k}, [7, 0.05, 0.3])); done(bumps, s.kerbs.length)
     const w = s.puddles[0]; puddle.visible = !!w; if (w) { puddle.position.set(0.1, 0.01, w.v + w.len / 2); puddle.scale.set(1.8, 1, w.len) }
     if (realStall) { stall.scale.setScalar(1); stall.position.set(-0.9, 0, s.finish + 1.6); stall.rotation.y = Math.PI } else { stall.scale.set(1.5, 0.85, 0.8); stall.position.set(-1.1, 0.42, s.finish + 0.9) }
     line.position.set(0, 0.015, s.finish); line.scale.set(2.6, 1, 0.22)
@@ -476,7 +458,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /* ─── the frame ─── */
   /** the ultras' places are laid over whatever the far ground is there (the sea, the wet road) */
   const DECK = 1.4
-  const inRoom = (k: string) => isUltra(k) || isMatchday(k) || isHands(k) || isClose(k) || isLast(k)
+  const inRoom = (k: string) => isUltra(k) || isMatchday(k) || isHands(k) || isClose(k) || isLast(k) || isYard(k)
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
   const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? DECK : 0)
   const worldPose = (p: ArenaPose, f: ArenaFrame): Pose => {
@@ -486,7 +468,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y + (inRoom(f.scene.k) ? DECK : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
-    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : isMatchday(k) ? matchday.come(k).then(() => matchday.groups[k]) : isHands(k) ? handsOf.come(k).then(() => handsOf.groups[k]) : isClose(k) ? closeTo.come(k).then(() => closeTo.groups[k]) : isLast(k) ? lastOf.come(k).then(() => lastOf.groups[k]) : Promise.resolve(null) },
+    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : isMatchday(k) ? matchday.come(k).then(() => matchday.groups[k]) : isHands(k) ? handsOf.come(k).then(() => handsOf.groups[k]) : isClose(k) ? closeTo.come(k).then(() => closeTo.groups[k]) : isLast(k) ? lastOf.come(k).then(() => lastOf.groups[k]) : isYard(k) ? yardOf.come(k).then(() => yardOf.groups[k]) : Promise.resolve(null) },
     update(f, _dt, warmed) {
       if (!f) {
         // before the stage is warmed the props stay in the scene (so their programs are built with the street's), parked out of sight
@@ -501,7 +483,6 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       root.visible = true; need(f.scene.k); root.position.y = lift(f)
       for (const [k, g] of Object.entries(groups)) g.visible = k === f.scene.k
       end.group.visible = f.scene.k === 'chant' || f.scene.k === 'rope' || atTheEnd(f.scene.k) || (f.scene.k === 'toss' && f.scene.v === 'pitch') || f.scene.k === 'up'; end.group.position.set(0, 0, f.scene.k === 'toss' ? FAR_END : 0)
-      outline.visible = fill.visible = f.scene.k === 'kick'
       switch (f.scene.k) {
         case 'kick': drawKick(f.scene, f); break
         case 'carry': drawCarry(f.scene); break
@@ -510,7 +491,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'chant': drawChant(f.scene, f); break
         case 'spray': drawSpray(f.scene); break
         case 'frisk': drawFrisk(f.scene, f); break
-        default: drawWall(null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else ultras.draw(f)
+        default: drawWall(null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else if (isYard(f.scene.k)) yardOf.draw(f); else ultras.draw(f)
       }
       drawFx(f)
     },
@@ -525,7 +506,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }
       if (isMatchday(f.scene.k)) { matchday.hold(f, grip); return }
       if (isHands(f.scene.k)) { handsOf.hold(f, grip); return }
-      if (isClose(f.scene.k) || isLast(f.scene.k)) return
+      if (isClose(f.scene.k) || isLast(f.scene.k) || isYard(f.scene.k)) return
       const s = f.scene, L = (g: THREE.Object3D, p: THREE.Vector3) => g.worldToLocal(p)
       if (s.k === 'frisk' && s.flare) {
         if (!grip(s.flare.by, 'r', palmA, axisA)) return

@@ -17,7 +17,7 @@ export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | '
   | 'alley' | 'washing' | 'doorway' | 'nook' | 'doors' | 'store' | 'shelf' | 'shutter' | 'street' | 'stall' | 'hotel' | 'tabor' | 'roll' | 'bag' | 'box' | 'signal'
   | 'hall' | 'roller' | 'bucket' | 'press' | 'crank' | 'guillotine' | 'megaphone'
   | 'lot' | 'coach' | 'coach-lid' | `load-${'cooler' | 'drum' | 'poles' | 'scarves' | 'cake' | 'bag' | 'horn'}` | 'front' | 'highway' | 'lights' | 'hump' | 'lorry' | 'halt'
-  | 'cab' | 'cab-door' | 'field' | 'counter' | 'corner' | 'table' | 'touch' | 'wall-end' | 'pen' | 'brush' | `goods-${'scarf' | 'cap' | 'cup' | 'flag' | 'cone' | 'drink' | 'paper'}`
+  | 'cab' | 'cab-door' | 'field' | 'yard' | 'jackets' | 'counter' | 'corner' | 'table' | 'touch' | 'wall-end' | 'pen' | 'brush' | `goods-${'scarf' | 'cap' | 'cup' | 'flag' | 'cone' | 'drink' | 'paper'}`
 export const setFile = (id: SetId): string => `/life/games/${id}.glb`
 const CACHE = new Map<SetId, Promise<THREE.Group | null>>()
 /** one download a piece for the visit; one that failed is asked for again the next time an act opens */

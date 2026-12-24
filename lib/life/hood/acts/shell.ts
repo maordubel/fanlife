@@ -35,6 +35,8 @@ export type ShellHud = {clock: number | null; secs: number | null; progress: num
   left?: number | null
   /** the row of balls (acts3d/kick.ts): in, out, still to come */
   marks?: ('in' | 'out' | 'left')[]
+  /** him and whoever he plays against (acts3d/rally.ts, caps.ts) */
+  versus?: [number, number]
   /** the road to the bus (acts3d/run.ts): how far he is, and the friend, 0..1 */
   road?: {me: number; mate: number | null}}
 export function hudOf(s: ActState): ShellHud {

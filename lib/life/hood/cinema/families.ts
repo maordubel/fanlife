@@ -17,7 +17,7 @@ export const FAMILIES: readonly Family[] = ['run', 'find', 'hands', 'voice', 're
 const BY_ACT: Readonly<Record<string, Family>> = {
   // run
   'last-bus': 'run', 'platform-run': 'run', 'raid-slip': 'run', 'dads-pace': 'run', 'concourse-walk': 'run', 'four-journeys': 'run',
-  'penalty-wall': 'run', 'tile-flick': 'run', 'first-touch': 'run', 'dust-trials': 'run', 'combo-two': 'run', 'street-football': 'run', 'ball-back': 'run', toss: 'run', 'dads-hand': 'run', 'drive-dad': 'run', ride: 'run', hand: 'run', 'hold-result': 'run', mark: 'run', 'bus-fare': 'run', 'alley-run': 'run', 'storeroom-raid': 'run', 'convoy-ride': 'run', sneak: 'run', convoy: 'run', run: 'run', kick: 'run',
+  'penalty-wall': 'run', 'tile-flick': 'run', 'first-touch': 'run', 'dust-trials': 'run', 'combo-two': 'run', 'street-football': 'run', 'ball-back': 'run', toss: 'run', rally: 'run', caps: 'run', moves: 'run', 'dads-hand': 'run', 'drive-dad': 'run', ride: 'run', hand: 'run', 'hold-result': 'run', mark: 'run', 'bus-fare': 'run', 'alley-run': 'run', 'storeroom-raid': 'run', 'convoy-ride': 'run', sneak: 'run', convoy: 'run', run: 'run', kick: 'run',
   // find
   'coin-count': 'find', 'programme-hunt': 'find', 'lost-child': 'find', 'lost-scarf': 'find', 'find-my-people': 'find', 'spot-the-shirt': 'find',
   'gate-flare': 'find', 'kit-detective': 'find', 'shirt-memory': 'find', 'pocket-check': 'find', 'who-was-there': 'find', 'four-sightlines': 'find',

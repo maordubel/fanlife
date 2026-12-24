@@ -22,7 +22,8 @@ export function trackMissions(t: Track): Mission[] {
     const id = stationId(t, s), prev = i > 0 ? stationId(t, t.stations[i - 1]!) : null, who = s.giver[1], age = stationAge(t, s)
     const approaches: Approach[] = s.ways.map(w => ({id: w.id, ...(w.needs ? {needs: w.needs} : {}), effects: [...(w.fx ?? []), {flag: `track:${id}:way`, v: w.id}],
       // a talk written with no line says the station's own line for that way
-      steps: w.steps.map(st => st.do === 'talk' && !st.say ? {...st, say: `story.s.${id}.${w.id}`} : st)}))
+      // two people asked on one way: the second says it in his own words (`<way>.2`), never the first one's line again
+      steps: w.steps.map((st, i) => st.do === 'talk' && !st.say ? {...st, say: `story.s.${id}.${w.id}${w.steps.slice(0, i).some(x => x.do === 'talk') ? '.2' : ''}`} : st)}))
     return {
       id, kind: 'side', stage: stageAt(age), age, giver: who, place: s.place, day: s.day,
       needs: {has: [trackFlag(t.club), ...(prev ? [`story:done:${prev}`] : [])]},

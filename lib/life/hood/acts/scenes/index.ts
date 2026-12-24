@@ -19,6 +19,9 @@ import {huntScene, kitScene, spotScene} from './stall'
 import {drawerScene, pocketScene} from './home'
 import {deskScene, fanzineScene, printScene, yesScene} from './desk'
 import {cameraScene} from './camera'
+import {drumScene, findScene, ledgerScene, lostScene, paceScene, runScene, stepsScene, witnessScene} from './crowds'
+import {comboScene, encoreScene, micScene, trialsScene} from './plays'
+import {crestScene, cratesScene, cuffsScene, exhibitScene, giveScene, mosaicScene, rebuildScene, scarfScene, shiftScene, signScene} from './tables'
 
 export type Scene = {
   /** width over height of the playfield */
@@ -43,6 +46,11 @@ const SCENES: Record<string, Scene> = {
   'fanzine-deadline': fanzineScene,
   'print-room': printScene,
   'one-exposure': cameraScene,
+  'find-my-people': findScene, 'four-sightlines': stepsScene, 'who-was-there': witnessScene, 'lost-child': lostScene, 'leaflet-ledger': ledgerScene,
+  'platform-run': runScene, 'concourse-walk': runScene, 'dads-pace': paceScene, 'drum-tempo': drumScene,
+  'dust-trials': trialsScene, 'combo-two': comboScene, 'touchline-mic': micScene, 'encore-beat': encoreScene,
+  'chalk-goal': rebuildScene, 'cup-table': rebuildScene, 'late-shift': shiftScene, 'tifo-mosaic': mosaicScene, 'lost-scarf': scarfScene, 'crate-shift': cratesScene,
+  'cuff-roll': cuffsScene, 'keepsake-give': giveScene, 'guarantee-sign': signScene, 'crest-kit': crestScene, exhibition: exhibitScene,
 }
 export const sceneOf = (act: string): Scene | null => SCENES[act] ?? null
 export const SCENE_ACTS = (): string[] => Object.keys(SCENES)

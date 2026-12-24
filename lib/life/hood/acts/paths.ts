@@ -8,29 +8,12 @@
  */
 import type {ActCue, ActInput, Pt} from './acts'
 import {registerAct, type ExtraState, type Ink} from './registry'
-import {squashed} from './juice'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const near = (a: Pt, b: Pt, r: number) => Math.hypot(a.x - b.x, a.y - b.y) < r
 const words = (id: string, phase?: string) => ({goal: `story.act.${id}.goal${phase ? `.${phase}` : ''}`, hint: `story.act.${id}.hint${phase ? `.${phase}` : ''}`})
 const shuffle = <T>(xs: T[], r: () => number): T[] => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j]!, a[i]!] } return a }
-type G = CanvasRenderingContext2D
-const dot = (g: G, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill() }
-/** a small shape mark (circle, square, triangle, diamond) — the clue a slip, a card or a tray carries instead of a letter */
-const mark = (g: G, k: number, x: number, y: number, s: number, c: string) => {
-  g.fillStyle = c; g.beginPath()
-  if (k % 4 === 0) g.arc(x, y, s, 0, Math.PI * 2)
-  else if (k % 4 === 1) g.rect(x - s, y - s, s * 2, s * 2)
-  else if (k % 4 === 2) { g.moveTo(x, y - s); g.lineTo(x + s, y + s); g.lineTo(x - s, y + s); g.closePath() }
-  else { g.moveTo(x, y - s * 1.2); g.lineTo(x + s, y); g.lineTo(x, y + s * 1.2); g.lineTo(x - s, y); g.closePath() }
-  g.fill()
-}
-/** the clock of an act, a thinning arc in the corner (the visual twin of the ticking) */
-const clock = (g: G, W: number, t: number, limit: number, ink: Ink) => {
-  g.strokeStyle = ink.line; g.lineWidth = 6; g.beginPath(); g.arc(W - 34, 34, 20, 0, Math.PI * 2); g.stroke()
-  g.strokeStyle = t > limit * 0.8 ? ink.accent : ink.cream; g.beginPath(); g.arc(W - 34, 34, 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - t / limit)); g.stroke()
-}
 
 /* ─────────── THE ROUTE · four-journeys: draw the way through every stop, in order, before the clock ─────────── */
 export type Route = ExtraState & {act: 'four-journeys'; lv: number; lanes: number[]; cut: number; stops: Pt[]; reached: number; trail: Pt[]; drawing: boolean; limit: number}
@@ -71,16 +54,6 @@ registerAct<Route>({
   tier: s => (s.reached >= s.stops.length ? 'scrappy' : 'missed'),
   words: () => words('four-journeys'),
   meter: s => s.reached / s.stops.length,
-  draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(0, 0, W, H)
-    for (let i = 0; i < 6; i++) { g.strokeStyle = ink.line; g.lineWidth = 1; g.beginPath(); g.moveTo(0, (H * i) / 6); g.lineTo(W, (H * i) / 6); g.stroke() }
-    g.strokeStyle = ink.accent; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath(); s.trail.forEach((p, i) => (i ? g.lineTo(p.x * W, p.y * H) : g.moveTo(p.x * W, p.y * H))); g.stroke()
-    s.stops.forEach((p, i) => { dot(g, p.x * W, p.y * H, 16, i < s.reached ? ink.accent : ink.b3); g.strokeStyle = ink.cream; g.lineWidth = 2; g.beginPath(); g.arc(p.x * W, p.y * H, 16, 0, Math.PI * 2); g.stroke() })
-    if (!s.done) { const n = s.stops[s.reached]!; g.globalAlpha = 0.25 + 0.25 * Math.sin(s.t * 6); dot(g, n.x * W, n.y * H, 26, ink.cream); g.globalAlpha = 1 }
-    // the traffic: a bus along each lane, its road marked
-    s.lanes.forEach((y, k) => { g.strokeStyle = ink.line; g.lineWidth = 2; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(0, y * H); g.lineTo(W, y * H); g.stroke(); g.setLineDash([]); const b = busAt(s, k); g.fillStyle = ink.dim; g.fillRect((b.x - ROUTE.bus.w / 2) * W, (b.y - ROUTE.bus.h / 2) * H, ROUTE.bus.w * W, ROUTE.bus.h * H); g.fillStyle = ink.b2; for (let w = 0; w < 3; w++) g.fillRect((b.x - ROUTE.bus.w / 2 + 0.012 + w * 0.035) * W, (b.y - ROUTE.bus.h / 2 + 0.008) * H, 0.025 * W, 0.016 * H) })
-    clock(g, W, s.t, s.limit, ink)
-  },
 })
 
 /* ─────────── THE SORT · one engine, two tables: the COUNTER (late-shift: each slip to the tray with its mark) and the
@@ -136,20 +109,6 @@ registerAct<Counter>({
   tier: s => sortTier(s, s.slips.length),
   words: s => words('late-shift', s.joined > 0 && s.t - SORT.rushAt[s.lv >= 1 ? 1 : 0] < 3 ? 'rush' : undefined),
   meter: s => s.matched / s.slips.length,
-  draw: (g, W, H, s, ink, _now, fx) => {
-    // Rails, printed queue and receipt slots.
-    g.fillStyle = ink.line
-    for (let i = 0; i < 7; i++) g.fillRect(0, H * i / 7, W, 2)
-    for (const x of COUNTER.trays) {
-      g.fillStyle = ink.dim; g.fillRect((x - 0.123) * W, (COUNTER.trayY - 0.086) * H, 0.246 * W, 0.217 * H)
-      g.fillStyle = ink.bg; g.fillRect((x - 0.09) * W, (COUNTER.trayY - 0.12) * H, 0.18 * W, 10)
-    }
-    COUNTER.trays.forEach((x, k) => { g.fillStyle = ink.b2; g.fillRect((x - 0.12) * W, (COUNTER.trayY - 0.08) * H, 0.24 * W, 0.2 * H); mark(g, k, x * W, (COUNTER.trayY + 0.02) * H, 14, ink.dim) })
-    // the queue of slips waiting (it grows when the rush comes in), the active one under his finger
-    for (let j = s.at + 1; j < s.slips.length; j++) { g.fillStyle = j >= COUNTER.slips ? ink.accent : ink.b3; g.fillRect(W * 0.05, H * (0.1 + (j - s.at) * 0.07), W * 0.12, H * 0.05) }
-    if (!s.done) { const p = s.held ?? COUNTER.slipAt; squashed(g, p.x * W, p.y * H, fx?.pop ?? 0, !!fx?.reduced, () => { g.fillStyle = ink.cream; g.fillRect(p.x * W - 50, p.y * H - 34, 100, 68); mark(g, s.slips[s.at]!, p.x * W + 30, p.y * H - 16, 9, ink.accent) }) }
-    clock(g, W, s.t, COUNTER.limitS, ink)
-  },
 })
 
 /* ─────────── ONE EXPOSURE · drag the frame to hold everybody (the one at the edge too), then press once ─────────── */
@@ -198,17 +157,6 @@ registerAct<Exposure>({
   tier: s => (s.shot && framed(s) >= s.people.length - 1 ? 'scrappy' : 'missed'),
   words: s => words('one-exposure', s.shot ? 'shot' : undefined),
   meter: s => framed(s) / s.people.length,
-  draw: (g, W, H, s, ink, now) => {
-    g.fillStyle = ink.b2; g.fillRect(0, 0, W, H * 0.8)
-    const shut = blinking(s.t)
-    s.people.forEach((x, k) => { dot(g, x * W, H * 0.38, 16, ink.cream); g.fillStyle = ink.cream; g.fillRect(x * W - 14, H * 0.42, 28, H * 0.22); g.fillStyle = ink.b3; if (shut && k === 1) g.fillRect(x * W - 9, H * 0.38 - 1, 18, 3); else { dot(g, x * W - 5, H * 0.38 - 1, 2.5, ink.b3); dot(g, x * W + 5, H * 0.38 - 1, 2.5, ink.b3) } })
-    // outside the frame is dimmed, the frame itself has corner marks
-    g.globalAlpha = s.shot ? 0.85 : 0.55; g.fillStyle = ink.bg
-    g.fillRect(0, 0, (s.cx - s.w / 2) * W, H * 0.8); g.fillRect((s.cx + s.w / 2) * W, 0, W, H * 0.8); g.globalAlpha = 1
-    g.strokeStyle = framed(s) === s.people.length ? ink.accent : ink.cream; g.lineWidth = 3; g.strokeRect((s.cx - s.w / 2) * W, H * 0.12, s.w * W, H * 0.6)
-    g.fillStyle = ink.b3; g.fillRect(0, EXPOSURE.shutterY * H, W, H); dot(g, W / 2, H * 0.93, 22, s.shot ? ink.accent : ink.cream)
-    if (s.shot) { g.globalAlpha = Math.max(0, 0.6 - (now % 1)); g.fillStyle = ink.cream; g.fillRect(0, 0, W, H * 0.8); g.globalAlpha = 1 }
-  },
 })
 
 /* ─────────── WHO WAS THERE · each name card to the place that carries its clue ─────────── */
@@ -246,26 +194,6 @@ registerAct<Witness>({
   tier: s => (s.cards.every(c => c.placed) ? 'scrappy' : 'missed'),
   words: s => words('who-was-there', s.t < peekOf(s) ? 'peek' : undefined),
   meter: s => s.cards.filter(c => c.placed).length / s.cards.length,
-  draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(0, 0, W, H * 0.72)
-    g.fillStyle = ink.line
-    for (let i = 0; i < 22; i++) {
-      g.fillRect(i * 30 + 4, H * 0.69, 17, 7); g.fillRect(i * 30 + 4, 8, 17, 7)
-    }
-    for (const pl of s.places) {
-      const taken = s.cards.some(c => c.placed && c.clue === pl.clue)
-      g.strokeStyle = taken ? ink.accent : ink.dim; g.lineWidth = 3; g.setLineDash(taken ? [] : [6, 5]); g.strokeRect(pl.p.x * W - 34, pl.p.y * H - 40, 68, 80); g.setLineDash([])
-      // the mark over each place: clear while he looks, then gone (it flashes back after a slip there)
-      const vis = s.t < peekOf(s) ? 1 - Math.max(0, (s.t - peekOf(s) + 1)) : s.t - pl.shown < WITNESS.slipShowS ? 1 : 0
-      if (vis > 0) { g.globalAlpha = vis; mark(g, pl.clue, pl.p.x * W, pl.p.y * H - 52, 10, s.t - pl.shown < WITNESS.slipShowS ? ink.accent : ink.cream); g.globalAlpha = 1 } else if (!taken) dot(g, pl.p.x * W, pl.p.y * H - 52, 4, ink.line)
-      if (taken) mark(g, pl.clue, pl.p.x * W, pl.p.y * H, 20, ink.cream)
-    }
-    s.cards.forEach((c, j) => {
-      if (c.placed) return
-      const p = s.held === j && s.at ? s.at : cardPos(j)
-      g.fillStyle = ink.cream; g.fillRect(p.x * W - 32, p.y * H - 26, 64, 52); mark(g, c.clue, p.x * W, p.y * H, 12, ink.b3)
-    })
-  },
 })
 
 /* ─────────── SORT IT OUT · ticket-desk: the sort engine's DESK, each card left (written down) or right (only said) ─────────── */
@@ -296,25 +224,6 @@ registerAct<Desk>({
   tier: s => sortTier(s, s.cards.length),
   words: s => words('ticket-desk', s.joined > 0 && s.t - SORT.rushAt[s.lv >= 1 ? 1 : 0] < 3 ? 'rush' : undefined),
   meter: s => s.at / s.cards.length,
-  draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(0, H * 0.55, W * 0.22, H * 0.4); g.fillRect(W * 0.78, H * 0.55, W * 0.22, H * 0.4)
-    // left tray: lines of writing; right tray: a speech bubble (shapes, no letters)
-    for (let k = 0; k < 3; k++) { g.fillStyle = ink.dim; g.fillRect(W * 0.04, H * (0.62 + k * 0.07), W * 0.14, 4) }
-    dot(g, W * 0.89, H * 0.7, 26, ink.dim)
-    for (let j = Math.min(s.cards.length - 1, s.at + 6); j > s.at; j--) { g.fillStyle = j >= DESK.cards ? ink.accent : ink.b3; g.fillRect(W * 0.38 + (j - s.at) * 3, H * 0.2 - (j - s.at) * 3, W * 0.24, H * 0.4) }
-    // the last card flies to its tray
-    const fl = s.t - s.fling
-    if (fl < 0.3) { const k = fl / 0.3; g.globalAlpha = 1 - k; g.fillStyle = ink.cream; g.save(); g.translate(W * (0.5 + s.flung * 0.4 * k), H * (0.4 + 0.3 * k)); g.rotate(s.flung * k * 0.6); g.fillRect(-W * 0.12, -H * 0.2, W * 0.24, H * 0.4); g.restore(); g.globalAlpha = 1 }
-    if (!s.done) {
-      const x = W * (0.38 + s.dx), c = s.cards[s.at]!
-      g.save(); g.translate(x + W * 0.12, H * 0.4); g.rotate(s.dx * 0.8); g.translate(-x - W * 0.12, -H * 0.4)
-      g.fillStyle = ink.cream; g.fillRect(x, H * 0.2, W * 0.24, H * 0.4)
-      if (c === 'written') for (let k = 0; k < 4; k++) { g.fillStyle = ink.b3; g.fillRect(x + W * 0.03, H * (0.28 + k * 0.07), W * 0.18, 4) }
-      else { dot(g, x + W * 0.12, H * 0.38, 30, ink.b3); g.fillStyle = ink.b3; g.beginPath(); g.moveTo(x + W * 0.08, H * 0.44); g.lineTo(x + W * 0.06, H * 0.52); g.lineTo(x + W * 0.12, H * 0.45); g.fill() }
-      g.restore()
-    }
-    clock(g, W, s.t, DESK.limitS, ink)
-  },
 })
 
 /* ─────────── THE MOSAIC · tifo-mosaic: flip the cards until the block matches the plan ─────────── */
@@ -358,26 +267,6 @@ registerAct<Mosaic>({
   tier: s => (wrongOf(s) <= 2 ? 'scrappy' : 'missed'),
   words: () => words('tifo-mosaic'),
   meter: s => 1 - wrongOf(s) / s.plan.length,
-  draw: (g, W, H, s, ink) => {
-    const {x, y, s: z} = MOSAIC.grid
-    s.now.forEach((v, i) => {
-      const c = i % MOSAIC.n, r = Math.floor(i / MOSAIC.n), gust = i === s.gusted ? Math.max(0, 1 - (s.t - s.gustAt) * 2) : 0
-      g.fillStyle = v ? ink.accent : ink.cream; g.fillRect((x + c * z) * W + 3, (y + r * z * 1.3) * H + 3, z * W - 6, z * 1.3 * H - 6)
-      g.save()
-      g.translate((x + c * z) * W + 3, (y + r * z * 1.3) * H + 3)
-      g.globalAlpha = 0.2; g.fillStyle = ink.bg
-      g.beginPath(); g.moveTo(0, z * 1.3 * H - 6); g.lineTo(z * W - 6, 0); g.lineTo(z * W - 6, z * 1.3 * H - 6); g.fill()
-      g.fillStyle = ink.cream; g.fillRect(3, 3, z * W - 12, 3)
-      g.restore()
-      if (gust > 0) { g.strokeStyle = ink.dim; g.lineWidth = 5; g.globalAlpha = gust; g.strokeRect((x + c * z) * W + 3, (y + r * z * 1.3) * H + 3, z * W - 6, z * 1.3 * H - 6); g.globalAlpha = 1 }
-    })
-    // the wind on the roof: streaks that thicken before the next gust
-    const soon = Math.max(0, 1 - (nextGust(s) - s.t) / 1.5)
-    if (soon > 0 && !s.done) { g.globalAlpha = soon * 0.8; g.fillStyle = ink.dim; for (let k = 0; k < 5; k++) g.fillRect(W * (((s.t * 0.9 + k * 0.21) % 1)), H * (0.04 + k * 0.012), W * 0.1, 3); g.globalAlpha = 1 }
-    // the plan, small, on the right
-    s.plan.forEach((v, i) => { const c = i % MOSAIC.n, r = Math.floor(i / MOSAIC.n); g.fillStyle = v ? ink.accent : ink.dim; g.fillRect(W * (0.7 + c * 0.06), H * (0.2 + r * 0.08), W * 0.05, H * 0.07) })
-    clock(g, W, s.t, MOSAIC.limitS, ink)
-  },
 })
 
 /* ─────────── MAKE IT FIT · fanzine-deadline: swipe lines out of the column until it fits; never the source line ─────────── */
@@ -422,19 +311,6 @@ registerAct<Column>({
   tier: s => (kept(s) <= s.fit ? 'scrappy' : 'missed'),
   words: () => words('fanzine-deadline'),
   meter: s => clamp((COLUMN.lines - kept(s)) / (COLUMN.lines - s.fit)),
-  draw: (g, W, H, s, ink) => {
-    // the box the column must fit, then the lines (the source one marked)
-    g.strokeStyle = ink.accent; g.lineWidth = 2; g.strokeRect(W * 0.18, H * COLUMN.top - 4, W * 0.64, H * COLUMN.h * s.fit + 8)
-    s.lines.forEach((on, i) => {
-      const y = H * (COLUMN.top + i * COLUMN.h)
-      const gone = Math.min(1, (s.t - s.cutAt[i]!) * 4)
-      g.globalAlpha = on ? 1 : 0.15 * gone; g.fillStyle = i === s.source ? ink.accent : i >= COLUMN.lines ? ink.dim : ink.cream
-      g.fillRect(W * 0.2, y + H * 0.02, W * (0.5 + ((i * 37) % 10) / 100), H * 0.03); g.globalAlpha = 1
-      if (!on && gone < 1) { g.globalAlpha = 1 - gone; g.fillStyle = ink.cream; g.fillRect(W * (0.2 + gone * 0.6), y + H * 0.02, W * 0.5 * (1 - gone), H * 0.03); g.globalAlpha = 1 }
-      if (i === s.source && on) dot(g, W * 0.14, y + H * 0.035, 7, ink.accent)
-    })
-    clock(g, W, s.t, COLUMN.limitS, ink)
-  },
 })
 
 /* ─────────── SIGHTLINES · four-sightlines: move people between the steps until every small one can see ─────────── */
@@ -495,24 +371,6 @@ registerAct<Steps>({
   tier: s => (blocked(s.h) <= 1 ? 'scrappy' : 'missed'),
   words: () => words('four-sightlines'),
   meter: s => 1 - blocked(s.h) / s.h.length,
-  draw: (g, W, H, s, ink) => {
-    // the pitch lies below the lowest step (the front row): looking down the terrace at it
-    g.fillStyle = ink.accent; g.globalAlpha = 0.35; g.fillRect(0, H * 0.86, W, H * 0.14); g.globalAlpha = 1
-    for (let r = 0; r < STEPS.rows; r++) { g.fillStyle = ink.b2; g.fillRect(0, (STEPS.y0 + r * STEPS.dy + 0.06) * H, W, H * 0.05) }
-    g.strokeStyle = ink.cream; g.lineWidth = 2
-    g.strokeRect(W * 0.27, H * 0.88, W * 0.46, H * 0.18)
-    g.strokeRect(W * 0.41, H * 0.94, W * 0.18, H * 0.1)
-    const bl = new Set(s.h.map((_, i) => i).filter(i => isBlocked(s.h, i)))
-    s.h.forEach((v, i) => {
-      const p = s.held === i && s.at ? s.at : cell(i), tall = v * 0.05
-      g.fillStyle = bl.has(i) ? ink.dim : ink.cream; g.fillRect(p.x * W - 14, (p.y - tall) * H, 28, tall * H)
-      dot(g, p.x * W, (p.y - tall) * H - 12, 12, bl.has(i) ? ink.dim : ink.cream)
-      g.fillStyle = bl.has(i) ? ink.bg : ink.accent
-      g.fillRect(p.x * W - 16, (p.y - tall) * H, 32, 5)
-      g.fillRect(p.x * W + 6, (p.y - tall) * H, 5, 15)
-    })
-    clock(g, W, s.t, STEPS.limitS, ink)
-  },
 })
 
 /* ─────────── THE PULL · print-room: pull the squeegee down the screen, steady and level, until the ink is through ─────────── */
@@ -555,13 +413,6 @@ registerAct<Pull>({
   tier: s => (inkOf(s) >= 0.7 ? 'scrappy' : 'missed'),
   words: () => words('print-room'),
   meter: s => inkOf(s),
-  draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(W * 0.15, H * 0.1, W * 0.7, H * 0.76)
-    // the design comes through row by row: a stripe and a circle, shapes only
-    s.ink.forEach((v, r) => { g.globalAlpha = v; g.fillStyle = ink.accent; const y = H * (0.12 + (r / PULL.rows) * 0.72); g.fillRect(W * 0.3, y, W * 0.4, H * 0.72 / PULL.rows - 2); g.globalAlpha = 1 })
-    g.save(); g.translate(W / 2, s.y * H); g.rotate(s.tilt * 0.25); g.fillStyle = ink.cream; g.fillRect(-W * 0.38, -6, W * 0.76, 12); dot(g, -W * 0.38, 0, 12, ink.cream); dot(g, W * 0.38, 0, 12, ink.cream); g.restore()
-    for (let k = 0; k < PULL.strokes; k++) dot(g, W * (0.06 + k * 0.04), H * 0.95, 6, k < s.strokes ? ink.accent : ink.line)
-  },
 })
 
 /** the ids of the acts this file registers (tests, and the stand's index) */

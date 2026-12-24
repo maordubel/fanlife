@@ -14,6 +14,7 @@
 import type {ActCue, ActResult, Pt} from '../acts'
 import type {PatternId} from '@/lib/kit/spec'
 import {bark, registerAct, type ExtraState, type Ink} from '../registry'
+import {clubOf} from './ground'
 import {LOOK} from './look'
 import {alpha, grain, lin, noShadow, rr, shade, texture, vignette, type G} from './paint'
 
@@ -120,7 +121,7 @@ registerAct<Rail>({
 
 /** one shirt, its cut drawn inside the outline: the club's colour (`home`) or white with the colour on it */
 function shirt(g: G, cx: number, cy: number, r: number, c: RailCard, ink: Ink): void {
-  const base = c.home ? ink.accent : LOOK.fabric, mark = c.home ? LOOK.fabric : ink.accent
+  const base = c.home ? clubOf(ink) : LOOK.fabric, mark = c.home ? LOOK.fabric : clubOf(ink)
   g.save(); g.translate(cx, cy)
   const path = () => { g.beginPath(); g.moveTo(-r * 0.42, -r); g.lineTo(-r * 1.05, -r * 0.62); g.lineTo(-r * 0.8, -r * 0.18); g.lineTo(-r * 0.56, -r * 0.32); g.lineTo(-r * 0.56, r); g.lineTo(r * 0.56, r); g.lineTo(r * 0.56, -r * 0.32); g.lineTo(r * 0.8, -r * 0.18); g.lineTo(r * 1.05, -r * 0.62); g.lineTo(r * 0.42, -r); g.quadraticCurveTo(0, -r * 0.7, -r * 0.42, -r); g.closePath() }
   shade(g, 6, 3, 0.35); path(); g.fillStyle = base; g.fill(); noShadow(g)

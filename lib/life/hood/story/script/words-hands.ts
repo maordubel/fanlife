@@ -18,7 +18,7 @@ export const HANDS_WORDS: Record<string, string> = {
   ...STAGE_WORDS,
   // the shell
   'story.act.shell.kicker': 'Your hands', 'story.act.shell.watch': 'Watch', 'story.act.shell.play': 'Play', 'story.act.shell.go': 'Go',
-  'story.act.shell.retry': 'Retry', 'story.act.shell.balls': '{n} balls left', 'story.act.shell.secs': '{n} seconds left', 'story.act.shell.count': '{n} of {of}',
+  'story.act.shell.retry': 'Retry', 'story.act.shell.balls': '{n} balls left', 'story.act.shell.versus': 'You {n}, him {of}', 'story.act.shell.secs': '{n} seconds left', 'story.act.shell.count': '{n} of {of}',
   'story.act.shell.progress': '{n}% there', 'story.act.shell.streak': '×{n}', 'story.act.shell.stars': '{n} of 3 stars',
   'story.act.verdict.clean': 'Not a thing wrong.', 'story.act.verdict.scrappy': 'Done, not pretty. Beat it?', 'story.act.verdict.missed': 'Not this time. One more go?',
   'story.act.story.clean': 'The story keeps it the way you did it.', 'story.act.story.scrappy': 'It happened. The story remembers it rough at the edges.', 'story.act.story.missed': 'It slipped. The story goes on without it.',
@@ -58,8 +58,8 @@ export const HANDS_WORDS: Record<string, string> = {
   ...act('fanzine-deadline', {do: 'Cut lines. Keep the source.', stat: '{n} lines, {of} fit',
     'story.kept': 'It fits, and the source stays in.', 'story.cut': 'You cut the source. Someone will ask where it came from.'}),
   // the intro's goal for the acts the other groups draw (six words at most; theirs win where they write one)
-  'story.act.first-touch.do': 'Swipe it to him', 'story.act.terrace-echo.do': 'Clap it back in time', 'story.act.last-bus.do': 'Find tonight’s last bus',
-  'story.act.shirt-rescue.do': 'Scrub gently, then fold it', 'story.act.banner-crew.do': 'Keep the banner level', 'story.act.penalty-wall.do': 'Five shots, chalk squares',
+  'story.act.first-touch.do': 'Give it, and go', 'story.act.terrace-echo.do': 'Clap it back in time', 'story.act.last-bus.do': 'Find tonight’s last bus',
+  'story.act.shirt-rescue.do': 'Scrub gently, then fold it', 'story.act.banner-crew.do': 'Keep the banner level', 'story.act.penalty-wall.do': 'One touch, first to five',
   'story.act.find-my-people.do': 'Find your people', 'story.act.tile-flick.do': 'Flick it nearest the wall', 'story.act.lost-scarf.do': 'Loop, pull, tie it',
   'story.act.four-journeys.do': 'Draw the way through', 'story.act.late-shift.do': 'Each slip to its tray', 'story.act.who-was-there.do': 'Remember who stood where',
   'story.act.tifo-mosaic.do': 'Match the plan', 'story.act.four-sightlines.do': 'Let every small one see',
