@@ -32,12 +32,13 @@ jobs:
         env: {QA_OUT: /tmp/life-playtest}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: life-playtest, path: /tmp/life-playtest, retention-days: 14}
+        with: {name: life-playtest, path: /tmp/life-playtest, retention-days: 3}
       - name: Push the shots
         if: always()
         run: |
           B="life-playtest/${GITHUB_REF_NAME}"
           mkdir -p /tmp/life-playtest && cd /tmp/life-playtest && git init -q && git checkout -q -b "$B"
           git config user.name "life-playtest" && git config user.email "actions@github.com"
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json # pictures, not a site: Vercel builds nothing from this branch
           git add -A && git commit -qm "playtest ${GITHUB_SHA}" || exit 0
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"

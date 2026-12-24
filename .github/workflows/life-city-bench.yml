@@ -72,12 +72,13 @@ jobs:
           BENCH_BUDGET: '1'
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: life-city-bench, path: /tmp/life-city-bench, retention-days: 14}
+        with: {name: life-city-bench, path: /tmp/life-city-bench, retention-days: 3}
       - name: Push the shots
         if: always()
         run: |
           B="life-city-bench/${GITHUB_REF_NAME}"
           mkdir -p /tmp/life-city-bench && cd /tmp/life-city-bench && git init -q && git checkout -q -b "$B"
           git config user.name "life-city-bench" && git config user.email "actions@github.com"
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json # pictures, not a site: Vercel builds nothing from this branch
           git add -A && git commit -qm "city bench ${GITHUB_SHA}" || exit 0
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
