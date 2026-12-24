@@ -79,6 +79,22 @@ export function makeShelf(now = () => Date.now()) {
     },
   }
 }
+// ── A page of a build whose files are gone (24.12.2026) ──────────────────────────────────────────────────────────────
+// The edge keeps a page for 7 days. A deploy carries the older builds' files since 24.12.2026 (keep-static.mjs), but a page
+// kept before that, or past its size cap, asks for a stylesheet and a webpack runtime that answer 404: no styles, no script.
+// The runtime is the one file every page loads itself, so its 404 becomes a small script that waits until the edge has the
+// new page (the visit already asked for it) and reloads into it. A redirect and not a 200: the Worker keeps every 200 under
+// /_next/static for a day, and during a rollout the missing file can be the NEW build's, which must never be shadowed.
+export const OLDER_PATH = '/fl-older-build.js'
+const RUNTIME = /^\/_next\/static\/chunks\/webpack-[a-z0-9]+\.js$/
+export const olderBuild = (method, url, status) => method === 'GET' && status === 404 && RUNTIME.test(String(url || '').split('?')[0])
+export const OLDER_SCRIPT = `(function(){if(window.__flOlder)return;window.__flOlder=1;
+var s=document.currentScript,file=((s&&s.src)||'').split('?')[0].split('/').pop();if(!file)return;
+var k='fl_older',n=0,past=0;try{past=Number(sessionStorage.getItem(k))||0}catch(e){}if(past>=3)return;
+var c=document.createElement('div');c.setAttribute('aria-busy','true');c.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#15130f url(/brand/fanlife/logo-192.webp) center/96px no-repeat';document.documentElement.appendChild(c);
+function again(){if(++n<14)setTimeout(ask,1200);else c.remove()}
+function ask(){fetch(location.href,{headers:{accept:'text/html'},credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf(file)>=0)return again();try{sessionStorage.setItem(k,String(past+1))}catch(e){}location.reload()}).catch(again)}
+ask()})();`
 const shelf = makeShelf()
 const renewing = new Map()
 const HOP = ['content-length', 'content-encoding', 'transfer-encoding', 'connection', 'keep-alive']
@@ -137,6 +153,11 @@ async function warm(onHome = () => {}) {
   onHome()
 }
 const server = http.createServer(async (req, res) => {
+  if (String(req.url || '').split('?')[0] === OLDER_PATH) {
+    res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-store' })
+    res.end(OLDER_SCRIPT)
+    return
+  }
   const key = shelfKey(req)
   let kept = key ? shelf.get(key) : null
   // the page is being rendered right now (the table is still being laid, or another visitor asked first): join that
@@ -160,6 +181,12 @@ const server = http.createServer(async (req, res) => {
   }
   const up = http.request({ ...UP, method: req.method, path: req.url, headers }, (r) => {
     const status = r.statusCode || 502
+    if (olderBuild(req.method, req.url, status)) {
+      r.resume()
+      res.writeHead(302, { location: OLDER_PATH, 'cache-control': 'no-store' })
+      res.end()
+      return
+    }
     res.writeHead(status, fix(req, status, key ? { ...r.headers, 'x-fanlife-shelf': 'miss' } : { ...r.headers }))
     if (key && status === 200) {
       // the first visitor still gets the page as it streams; the same bytes go on the shelf when it ends whole
