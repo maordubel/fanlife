@@ -12,7 +12,7 @@ describe('LIFE · a hand that holds is a real hand', () => {
   it('a drum stick and a pen are never held by nobody', () => {
     for (const f of readdirSync(DIR).filter(x => x.endsWith('.ts') && x !== 'kit.ts')) for (const line of readFileSync(join(DIR, f), 'utf8').split('\n')) {
       if (/sprite\(g, 'pen'/.test(line)) expect.fail(`${f}: a pen without a hand (use pen() of the kit)`)
-      if (/sprite\(g, 'stick'/.test(line)) expect(line, f).toContain('wields(')
+      if (/sprite\(g, 'stick'/.test(line)) expect(line, f).toMatch(/wields\(|holds\(/)
     }
   })
 })
