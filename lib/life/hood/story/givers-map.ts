@@ -272,7 +272,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'stp-next-hands': 'michal',
   'stp-wall': 'yaron',
   'street-five-marks': 'amit',
-  'street-shutters': 'teacher',
+  'street-shutters': 'coach',
   'street-taxi': 'crowd-limor',
   'street-the-name': 'kiosk',
   'street-two-witnesses': 'keren',

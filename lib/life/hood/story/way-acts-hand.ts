@@ -104,7 +104,7 @@ const HAND: Readonly<Record<string, string>> = {
   'bio-maker/paint': 'tifo-mosaic print-room banner-crew', 'bio-music/teardown': 'crate-shift shirt-rescue', 'bus-below-the-line/on-time': 'programme-hunt kit-detective', 'bus-below-the-line/the-hands': 'drawer-pull',
   'bus-envelope/weigh-the-drawer': 'ticket-desk late-shift', 'bus-minimum-order/two-proofs': 'programme-hunt kit-detective', 'bus-one-vote/the-ledger': 'ticket-desk programme-hunt',
   'bus-one-vote/the-objection': 'three-yeses', 'bus-the-offer/the-deposit': 'coin-count drawer-pull', 'civic-their-money/ask-the-lead': 'three-yeses keepsake-give', 'coach-cones/eye-level': 'dust-trials four-sightlines',
-  'coach-cones/kneel': 'four-sightlines first-touch', 'crowd-the-ticket/sketch-it': 'chalk-goal kit-detective', 'curator-hanger/the-donor-note': 'fanzine-deadline programme-hunt',
+  'coach-cones/kneel': 'four-sightlines first-touch', 'crowd-the-ticket/sketch-it': 'chalk-goal kit-detective', 'curator-hanger/the-donor-note': 'print-room',
   'dads-cupboard/his-night': 'lost-scarf drawer-pull', 'dads-hero/old-hand': 'keepsake-give drawer-pull', 'dads-stories/tape-them': 'drawer-pull', 'display-one-letter/swap-places': 'banner-crew',
   'display-whose-idea/the-youngest': 'lost-scarf chalk-goal', 'display-wrong-end/the-edge': 'four-sightlines touchline-mic', 'display-wrong-end/two-sketches': 'kit-detective chalk-goal',
   'doc-rebuild/room-tone': 'touchline-mic radio-dial', 'doc-rebuild/shoes-and-ticket': 'kit-detective', 'doc-screening/the-screening': 'one-exposure find-my-people', 'draw-the-window/the-holder': 'keepsake-give three-yeses',

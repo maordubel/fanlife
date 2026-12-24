@@ -120,7 +120,7 @@ export const PATH_WORDS_2: Record<string, string> = {
     {staffed: 'Turn it into a staffed shift', 'do-it-yourself': 'Do it yourself'}, 'A promise became a rota with names.',
     {rota: '“Name, day, hour. Then it’s real.”', ask: '“Tuesday. Mornings. I can.”', end: '“Look. It runs without you.”'}]),
   ...pw('curator-hanger', ['The empty hanger', '“The owner won’t lend it. Show the hanger and the story.”', '“The hall.”', '“A refusal can be shown.”',
-    {'the-empty-hanger': 'Hang the empty hanger', 'the-donor-note': 'Write the donor’s note'}, 'The best shirt stays at home.',
+    {'the-empty-hanger': 'Hang the empty hanger', 'the-donor-note': 'Print the card for the hanger'}, 'The best shirt stays at home.',
     {'story-panel': 'Show the hanger and the story', 'ask-again': 'Ask again'}, 'An empty hanger that says more than a shirt.',
     {hanger: '“Empty, with a card. People will stop.”', end: '“They respected the no. Good.”'}]),
   ...pw('curator-opening', ['Opening night', '“Loans in, credits right, doors on time.”', '“The hall.”', '“Every object has a name.”',

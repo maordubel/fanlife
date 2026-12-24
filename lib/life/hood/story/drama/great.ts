@@ -152,7 +152,7 @@ const PLAIN: Record<Company, string> = {
   alone: 'Nobody to ring. You go out of habit.', partner: 'Go on, go. Be back for supper.', child: 'Can I come? Please. I’ll stand still. I promise.',
 }
 /** he has taken him before: Dad does not say it the same way twice */
-const DAD_AGAIN: readonly string[] = ['Again? Good. Shoes.', 'You’re late. I’m never late.']
+const DAD_AGAIN: readonly string[] = ['Again? Good. Shoes.', 'You’re late. I’m never late.', 'Scarf on? Then we’re off.', 'You pick the step tonight.', 'Eat something. It’s a long night.', 'Coat. I’m not hearing it from your mother.']
 /** the way in that is played inside the ground, by his age and the night */
 function insideAct(c: Company, age: number, kind: GreatKind, year: number, before: number): {act: ActId; label: string; said: string} {
   if (c === 'dad') return {act: 'ticket-desk', label: 'Queue with Dad at the ticket desk', said: before ? 'Two. He knows the way.' : 'Two, please. One for him. His first one like this.'}
@@ -185,9 +185,18 @@ const PRES_AFTER: Record<Presence, string> = {
 }
 /** his radio was the kiosk's: the same night, told from the counter */
 const KIOSK_SAID = 'At the kiosk. He heard it first, then all of us.', KIOSK_TOLD = 'You tell it from the kiosk: his radio on the counter, nobody buying anything.'
-const TOLD_WITH: Record<Company, string> = {
+const TOLD_WITH: Record<Company | 'home' | 'kiosk' | 'wall' | 'next-room', string> = {
   dad: 'Your father. You say him first.', mate: 'Your mate, and his scarf.', crew: 'The crew, every one of them, by name.',
   alone: 'Nobody, you came alone. Then everybody around you.', partner: 'Your other half, hoarse for a week after.', child: 'The little one, on your shoulders.',
+  home: 'Nobody. You, and the radio.', kiosk: 'Half the street, and the man from the kiosk.', wall: 'A hundred strangers without a ticket.', 'next-room': 'Your other half, in the next room.',
+}
+/** who really was beside him: he was asked by one lot and may have stayed in, and then they went without him */
+function besideHim(r: GreatRow, company: Company, p: Presence, age: number, kiosk: boolean): string {
+  if (company === 'child' && p !== 'inside' && p !== 'late') return 'The little one, right beside you.'
+  // his father takes him by the hand wherever they hear it; a boy's mate stands with him at the radio on a night abroad
+  if (company === 'dad' || ((company === 'mate' || company === 'crew') && farAway(r) && age < TRIP_AGE)) return TOLD_WITH[company === 'crew' ? 'mate' : company]
+  if (p === 'radio' || p === 'home') return kiosk ? TOLD_WITH.kiosk : TOLD_WITH[company === 'partner' ? 'next-room' : 'home']
+  return p === 'outside' ? TOLD_WITH.wall : TOLD_WITH[company] ?? TOLD_WITH.alone
 }
 
 /* ─────────── the way there: the real walk, in the hood's own places ─────────── */
@@ -245,15 +254,15 @@ const livedBefore = (s: State, k: string): number => Object.keys(s.flags).filter
 export function nightDrama(r: GreatRow, s: State, place: string, street: string | null = null): Built {
   const k = greatKey(r), id = nightId(k), n = r.night, opp = opponentOf(n), company = companyOf(s, r.kind), [sp, near, along] = WITH[company], today = todayOf(s), before = livedBefore(s, k)
   const far = farAway(r), rout = r.kind === 'rout', big = r.kind === 'title' || r.kind === 'final', kind = mk(KIND[r.kind]), goes = far && s.age >= TRIP_AGE
-  const said = far ? (company === 'crew' && !goes ? FAR.mate : FAR[company]) : rout ? PLAIN[company] : company === 'dad' && before ? DAD_AGAIN[Math.min(before, DAD_AGAIN.length) - 1]! : near
+  const said = far ? (company === 'crew' && !goes ? FAR.mate : FAR[company]) : rout ? PLAIN[company] : company === 'dad' && before ? DAD_AGAIN[(before - 1) % DAD_AGAIN.length]! : near
   const mark: Effect[] = [{flag: GREAT_WATCH, v: k}, {flag: dayFlag(k), v: today}, {flag: ageFlag(k), v: s.age}, {flag: withFlag(k), v: company}]
   const stub = `gn-stub-${k}`
-  const inn = insideAct(company, s.age, r.kind, n.year, before), ia = inn.act === 'ticket-desk' ? IN_AFTER['ticket-desk']! : IN_AFTER.inside!
+  const inn = insideAct(company, s.age, r.kind, n.year, rout ? 1 : before), ia = inn.act === 'ticket-desk' ? IN_AFTER['ticket-desk']! : IN_AFTER.inside!
   const bond: Effect[] = company === 'dad' ? [{bond: 'dad', n: 1}] : company === 'mate' || company === 'crew' ? [{bond: 'mate', n: 1}] : company === 'partner' ? [{bond: 'partner', n: 1}] : company === 'child' ? [{bond: 'child', n: 1}] : []
   const pays = company !== 'dad'
   const radioShort = {label: 'No money for a ticket. Home, and the radio', lines: ln([['n', 'You count it twice. It isn’t there. Home, then, with the radio on loud.'], ['n', walkLine(GREAT_WAY.radio, street)]]), note: 'No ticket. You heard it at home, on the radio.', presence: 'radio' as const, fx: mark}
   const radio: DChoice = {id: 'radio', label: 'Stay in with the radio', lines: ln([['n', walkLine(GREAT_WAY.radio, street)], ['n', 'The dial between two stations until the voice comes clear.']]), note: 'You heard it on the radio, at home.', act: 'radio-dial', presence: 'radio', aff: 0, trust: 0,
-    actAfter: {clean: 'Clear as a bell. Every word of it.', scrappy: 'Crackle, then the roar. Enough.', missed: 'Static at the worst moment. You heard the street before the radio.'}, fx: far ? [...mark, ...bond] : mark}
+    actAfter: {clean: 'Clear as a bell. Every word of it.', scrappy: 'Crackle, then the roar. Enough.', missed: 'Static at the worst moment. You heard the street before the radio.'}, /* (the crew went without him: nothing is owed for staying in) */ fx: far && !(goes && company === 'crew') ? [...mark, ...bond] : mark}
   // another country: home and its radio, the kiosk and its radio, and for a grown man the journey itself
   const abroad: DChoice[] = [
     radio,
@@ -266,7 +275,7 @@ export function nightDrama(r: GreatRow, s: State, place: string, street: string 
   ]
   const coach = outOfTown(r)
   const atHome = (): DChoice[] => [
-    {id: 'in', label: inn.label, lines: ln([['n', walkLine(wayOf('in', inn.act), street)], ['n', inn.said]]), note: mk('In for {kind}{along}.', {kind, along: along && mk(along)}), act: inn.act, actAfter: {clean: ia[0], scrappy: ia[1], missed: ia[2]}, presence: 'inside', aff: 0, trust: 0,
+    {id: 'in', label: inn.label, lines: ln([['n', walkLine(wayOf('in', inn.act), street)], ['n', inn.said]]), note: rout ? 'An ordinary night' : mk('In for {kind}{along}.', {kind, along: along && mk(along)}), act: inn.act, actAfter: {clean: ia[0], scrappy: ia[1], missed: ia[2]}, presence: 'inside', aff: 0, trust: 0,
       fx: [...mark, {flag: inFlag(k), v: inn.act}, ...(pays ? [{money: -TICKET * (company === 'child' ? 2 : 1)}] : []), ...bond, {keep: stub}], ...(pays ? {needs: {money: TICKET * (company === 'child' ? 2 : 1)}, short: radioShort} : {})},
     {id: 'bus', label: coach ? mk('Run for the supporters’ coach{along}', {along: along && mk(along)}) : mk('Run for the last bus{along}', {along: along && mk(along)}), lines: ln(coach ? [['n', 'The coach, engine running, scarves out of every window.']] : [['n', walkLine(GREAT_WAY.bus, street)], ['n', 'The last bus, standing room only, scarves out of every window.']]), note: coach ? 'The coach. In as it kicked off.' : 'The last bus. In as it kicked off.', act: 'last-bus', presence: 'late', aff: 0, trust: 0,
       actAfter: {clean: 'Through the turnstile as the whistle goes. You are in.', scrappy: 'In at kick-off, out of breath, up the steps two at a time.', missed: coach ? 'The coach pulls away without you. You hear it on a shop radio, nose to the glass.' : 'The bus pulls away without you. You hear it on a shop radio, nose to the glass.'},
@@ -319,7 +328,7 @@ export function memoryDrama(r: GreatRow, s: State, place: string): Built | null 
   const asker = s.age >= 30 && little ? 'child' : 'mate'
   const choices: DChoice[] = [
     {id: 'true', label: 'Tell it as it was', lines: ln([['hero', p === 'radio' && s.flags[inFlag(k)] === 'kiosk' ? KIOSK_SAID : PRES_SAID[p]]]), note: 'You told it as it was.', aff: 0, trust: 0, fx: [{rep: 1}]},
-    {id: 'who', label: 'Name everyone who was with you', lines: ln([['n', company === 'child' && p !== 'inside' && p !== 'late' ? 'The little one, right beside you.' : TOLD_WITH[TOLD_WITH[company] ? company : 'alone']]]), note: 'You named everybody who was with you that night.', act: 'who-was-there', aff: 0, trust: 0,
+    {id: 'who', label: 'Name everyone who was with you', lines: ln([['n', besideHim(r, company, p, Number(s.flags[ageFlag(k)] ?? s.age), s.flags[inFlag(k)] === 'kiosk')]]), note: 'You named everybody who was with you that night.', act: 'who-was-there', aff: 0, trust: 0,
       actAfter: {clean: 'Every name, in order. Nobody left out.', scrappy: 'You missed one. You remember him on the way home.', missed: 'The names blur. The night doesn’t.'}},
     {id: 'small', label: '“Around.” Leave it at that', lines: ln([['n', 'Some nights you keep for yourself.']]), note: 'You kept that night to yourself.', aff: 0, trust: 0},
   ]
