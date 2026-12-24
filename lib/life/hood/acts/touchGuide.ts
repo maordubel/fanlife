@@ -21,6 +21,9 @@ import {body,PEN,type PawS} from '../acts3d/shelter'
 import {clearOf,coming,type HandS} from '../acts3d/hand'
 import {moans,outside,ready,type CabS} from '../acts3d/cab'
 import {MARK,pinning,winnable,type MarkS} from '../acts3d/mark'
+import {open,shown,sightOf,type UpS} from '../acts3d/shoulders'
+import {ahead,type RideS} from '../acts3d/drive'
+import {free,type BusS} from '../acts3d/bus'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
 import {goalsOf, STREET, type Street} from './scenes/street-football'
@@ -65,6 +68,9 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
   if(kind==='hand'){const x=state as unknown as HandS,c=coming(x),near=c&&c.v<6.5?c:null;return cue(x.phase==='lost'?L('hand-raise'):x.phase!=='walk'?'':!x.finger?L('hand-take'):x.stop?L('hand-still'):near&&!clearOf(x,near)?L(near.k==='small'?'hand-up':near.k==='left'?'hand-right':'hand-left'):L('hand-close'),x.phase==='lost'||!!(near&&!clearOf(x,near)))}
   if(kind==='cab'){const x=state as unknown as CabS;return cue(x.phase!=='load'?'':ready(x)&&!moans(x)?L('cab-go'):outside(x).length||x.held?L('cab-drag'):x.flag==='kerb'?L('cab-flag'):L('cab-go'),ready(x)&&!moans(x))}
   if(kind==='mark'){const x=state as unknown as MarkS;return cue(x.phase!=='come'?'':L(winnable(x)?'mark-now':pinning(x)?'mark-pin':'mark-slide'),winnable(x),pinning(x)?x.pinned/MARK.sideS:undefined)}
+  if(kind==='up'){const x=state as unknown as UpS,w=sightOf(x);return cue(x.phase!=='watch'?'':Math.abs(x.tip)>0.55?L('up-steady'):!w||open(x,w)<=0.35?L('up-slide'):shown(x)?'':L('up-point'),!!w,x.now?x.now.got/1.25:undefined)}
+  if(kind==='ride'){const x=state as unknown as RideS,a=ahead(x);return cue(x.phase!=='drive'?'':x.asked&&x.station==='ahead'&&a?.k==='station'?L('ride-station'):a&&a.d<48&&(a.red||a.k==='hump')&&x.v>5?L('ride-ease'):x.v<6?L('ride-push'):L('ride-soft'),!!a?.red,x.tale?x.tale.got/6.4:undefined)}
+  if(kind==='bus'){const x=state as unknown as BusS;return cue(x.phase==='load'?(x.packed.length===1?L('bus-turn'):L('bus-slide')):x.phase==='door'&&x.step?L(free(x)?'bus-door':'bus-full'):'',x.phase==='door')}
   if(kind==='capo'){const x=state as unknown as CapoS,weak=weakest(x);return cue(L(x.callT!==null?'capo-drum':facing(x)!==weak&&x.voice[weak]<.42?(weak<facing(x)?'capo-left':'capo-right'):'capo-hold'),x.callT!==null)}
   const base=tr?tr(`story.act.${id}.touch`):guide[id][1]
   switch(id){

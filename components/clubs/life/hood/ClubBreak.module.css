@@ -53,7 +53,7 @@
 .tiles strong{position:absolute;bottom:5%;font-size:14px}
 .pick{display:grid;gap:12px;margin:auto 0;padding:14px 0}
 .pick h3{font-size:clamp(25px,7vw,34px);margin:8px 0 14px}
-.game .pick button:not(.main){text-align:left;justify-content:flex-start;padding:12px;gap:12px;min-height:64px;font-size:18px}
+.game .pick button:not(.main){text-align:start;justify-content:flex-start;padding:12px 16px;gap:12px;min-height:64px;font-size:18px;border-radius:14px;background:color-mix(in srgb,var(--life-scene-cream) 9%,transparent);border:2px solid color-mix(in srgb,var(--life-scene-cream) 20%,transparent)}
 .pick p{margin:3px 0;line-height:1.45}
 .game .pick button[data-correct=true]{background:var(--life-scene-tree-dark);border:2px solid var(--green)}
 .game .pick button[data-miss=true]{background:color-mix(in srgb, var(--life-scene-roof-brown) 49%, var(--life-scene-navy));border:2px solid color-mix(in srgb, var(--life-scene-awning-red) 55%, var(--life-scene-cream))}

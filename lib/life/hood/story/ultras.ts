@@ -25,16 +25,17 @@ import {SWAP_WALL} from '../acts3d/swap'
 import {BALL_BACK} from '../acts3d/ballback'
 import {SHELTER_SHIFT} from '../acts3d/shelter'
 import {ONE_TAXI} from '../acts3d/cab'
+import {BUS_LIST} from '../acts3d/bus'
 import {STANDING, TIRED_OF_ASKING, asksHim, noFlag} from './call'
 
 type S = Pick<StoryState, 'flags' | 'age'>
 const num = (v: unknown): number => Number(v ?? 0) || 0
-export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve', 'press', 'display', 'swap', 'bar', 'cup', 'till', 'ball', 'gate', 'shelter', 'max', 'cab'] as const
+export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve', 'press', 'display', 'swap', 'bar', 'cup', 'till', 'ball', 'gate', 'shelter', 'max', 'cab', 'bus'] as const
 export type UltraJob = (typeof ULTRA_JOBS)[number]
 type Job = {act: ActId; v?: string; ages: readonly [number, number]; who: PersonId; /** burned only where and when terraces burned them */ fire?: true; /** asked only of whoever has this behind him */ after?: string; ways: readonly string[]}
 
 /** what is not the end's business: his standing up there does not come from a dog or a sticker */
-export const QUIET: readonly UltraJob[] = ['dad', 'swap', 'bar', 'till', 'gate', 'shelter', 'max', 'cab']
+export const QUIET: readonly UltraJob[] = ['dad', 'swap', 'bar', 'till', 'gate', 'shelter', 'max', 'cab', 'bus']
 /** a third of what went through the tin is his, and never more than a good evening's */
 export const PAY_MOST = 24
 
@@ -67,6 +68,8 @@ export const ULTRAS: Readonly<Record<UltraJob, Job>> = {
   max: {act: SHELTER_SHIFT, v: 'max', ages: [30, 60], who: 'neighbour', after: 'crew:day:care', ways: ['school-run', 'pitch-with-them', 'their-saturday', 'm19-ghost-hall/walk']},
   // five of them, one cab and the flag, after a night that ran late (acts3d/cab.ts)
   cab: {act: ONE_TAXI, v: 'pool', ages: [17, 40], who: 'mate', ways: ['midweek-game', 'bio-away/the-fare', 'f16-bigger/trip']},
+  // the bus of an ordinary away: its belly, then its door (acts3d/bus.ts)
+  bus: {act: BUS_LIST, ages: [19, 60], who: 'mate', ways: ['away-exits', 'travel-last-rider', 'away-other-table']},
   eve: {act: DERBY_EVE, ages: [18, 60], who: 'mate', ways: ['m10-rival-bus', 'their-banner/the-decoy', 'intl-scarf']},
 }
 /** never before these years, whoever opens it */

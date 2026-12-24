@@ -15,9 +15,9 @@ const EN = {
   'story.play.the-end.paint-night.clean': 'The sheet goes up flat. You can read it from the far stand.', 'story.play.the-end.paint-night.part': 'One corner dropped. It stays crooked, in the photograph too.',
   'story.play.the-same-step.early.clean': 'You walk his pace. Same step, same stairs.', 'story.play.the-same-step.early.part': 'You ran ahead and had to wait. He did not mind. He said so.',
   'story.play.the-room.the-fanzine.clean': 'The right season on the cover. {kiosk} holds it to the light.', 'story.play.the-room.the-fanzine.part': 'Wrong year on the cover. Somebody writes in to say so.',
-  'story.play.the-coach.the-list.clean': 'Every seat has a name against it. The coach pulls out full.', 'story.play.the-coach.the-list.part': 'The list comes out a seat short. Somebody covers the fare and nobody says who.',
+ 
   'story.play.the-vote.count-hands.clean': 'Every hand up on three. The chair counts it out loud.', 'story.play.the-vote.count-hands.part': 'Yours went up first. The room laughed, then raised theirs.',
-  'story.play.their-first.shoulders.clean': 'They see the whole pitch from up there. You do not drop them once.', 'story.play.their-first.shoulders.part': 'You set them down on the steps. They saw it between the legs.',
+ 
   'story.play.handed-on.walk-it-with-them.clean': 'You stop where they stop. They tell you the street you grew up in.', 'story.play.handed-on.walk-it-with-them.part': 'You walked it fast. They said it was fine. It was not the same.',
   // the stages: what each one asks
   'story.question.child': 'Who gave it to you?', 'story.theme.child': 'It was handed to you before you could ask for it.',
@@ -334,6 +334,7 @@ const EN = {
   'story.m.dads-last-away.c': 'At the stop halfway, Dad is tired. More tired than he will say.',
   'story.m.dads-last-away.c.turn-back': 'Turn back, and listen on the radio together', 'story.m.dads-last-away.c.slowly-on': 'Carry on, slowly',
   'story.m.dads-last-away.aftermath': 'A receipt from a roadside stop: two teas, one sandwich, shared.',
+  'story.s.dads-last-away.drive': '“Is that tea? Then drive like it.”',
   'story.s.dads-last-away.kiosk': '“The coach? I’ll find you two seats near the front. Near the door.”', 'story.s.dads-last-away.mate': '“Your dad? Away? I’m coming. I’d come for him even if not for you.”', 'story.s.dads-last-away.after': '“Wherever we got to, we got there together. That was the point.”',
   /* their-saturday */
   'story.m.their-saturday.title': 'Their Saturday',
@@ -510,6 +511,18 @@ const EN = {
   'story.mem.close.taxi-all': 'All of you in one cab, and a flag out of the window. Today it would take two.',
   'story.mem.close.a-friend-came': 'You held him on the line until a friend came. Now it is your turn to come.',
   'story.mem.close.we-all-lost-him': 'They still bring up that goal. “We all lost him,” somebody always says.',
+  'story.mem.last.roar': '“Do you remember the whole end going up?” they ask. They were on your shoulders. They saw it first.',
+  'story.mem.last.tray': 'Nobody at the table remembers the score. Everybody remembers the man with the tray.',
+  'story.mem.last.missed': '“I only saw backs,” they say, and laugh. “They were good backs.”',
+  'story.mem.last.station': 'You know which hut on the road it was. You know what he said there. It is written now.',
+  'story.mem.last.drove-on': 'There was a station he asked for. You were in a hurry. You still pass it.',
+  'story.mem.last.kept-seat': '“You held a bus for me once,” he says. “I was late for everything, but not for that.”',
+  'story.mem.last.left-late': 'He still tells how he ran after the bus. In his version he almost catches it.',
+  'story.mem.last.cake': 'Somebody brings a cake for the road. Everybody looks at you, then at the cooler.',
+  'story.mem.last.young': 'A grown man shakes your hand. “I asked you at the door of a bus once. You said come up.”',
+  'story.mem.cafe.road': '“Ask them where we played,” Dad says. “Anywhere. They’ll put a pin in it.”',
+  'story.mem.cafe.buzzer': 'At the café the machine still has your handprint on the button.',
+  'story.mem.cafe.string': 'The string of cuttings hangs over the counter now, in the right order. You hung it.',
   'story.mem.crew.run': 'He still tells it to anyone who listens: the bus was right there, and you went back for him.',
   'story.mem.crew.rumble': 'Your score is still chalked up at the café. Nobody dared wipe it.',
   'story.mem.crew.wall': 'The wall at the corner has been painted over twice. They kept your letters.',

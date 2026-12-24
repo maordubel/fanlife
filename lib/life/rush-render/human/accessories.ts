@@ -15,7 +15,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
     new THREE.Vector3(0,-.12,.148),new THREE.Vector3(.065,-.028,.07),new THREE.Vector3(.072,0,-.015)
   ]),28,.0029,5,false))
   const grown=new Map<string,THREE.BufferGeometry>(),curlMats=new Map<string,THREE.Material>()
-  // `age`: 0 the childhood's years, 1 from 1990, 2 from 2010 (human.ts period): his curls go grey with him
+  // `age`: 0 the childhood's years, 1 from 1990, 2 from 2006 (human.ts period): his curls go grey with him
   return (model:THREE.Object3D,id:string,lite:boolean,age=0)=>{
     const name=id.replace(/^look-hta-/,'')
     const own=CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined

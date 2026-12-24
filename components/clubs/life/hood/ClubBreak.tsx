@@ -9,15 +9,17 @@ import type {HoodThings,KitThing} from '@/lib/life/hood/things'
 import type {SlipQuestion} from '@/lib/life/hood/slip'
 import {revealMove} from './round-actions'
 import {hoodWord as w} from '@/lib/life/hood/words'
+import {slateDate} from '@/lib/life/watch/slate'
+import {clubShown} from '@/lib/life/hood/i18n/archive'
 import {screenLang} from '@/lib/life/hood/lang'
 import {played,sayOf,type RumbleRecord} from '@/lib/life/hood/rumbleTable'
 import css from './ClubBreak.module.css'
 
 const title=(k:Round['kind'])=>w('hood.break.title.'+k)
 const verb=(k:string)=>w('hood.break.verb.'+k)
-const date=(v:string)=>new Date(v+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-export type SaveRound=(key:'vote'|'team'|'win'|'rumble',value:string)=>void
-type Journal={save?:SaveRound;team?:string;vote?:string;paid?:boolean;/** the café's table: the friend across it, the record between you, the year it is */rival?:string;record?:RumbleRecord;year?:number|null}
+const date=slateDate
+export type SaveRound=(key:'vote'|'team'|'win'|'rumble'|'quiz'|'paper'|'road',value:string)=>void
+export type Journal={save?:SaveRound;team?:string;vote?:string;paid?:boolean;/** the café's table: the friend across it, the record between you, the year it is */rival?:string;record?:RumbleRecord;year?:number|null}
 type Options=Journal & {age?:number;kiosk?:boolean;things?:HoodThings;club:string;year:number|null;mission:string;night:string|null;seed:string;reduced?:boolean}
 export function ClubBreak({things,club,year,mission,night,seed,reduced,age,kiosk,...journal}:Options){
   const [active,set]=useState<Round|null>(null)
@@ -39,9 +41,9 @@ export function ClubBreak({things,club,year,mission,night,seed,reduced,age,kiosk
   </>
 }
 /** the dialog hangs on the game itself, where the fonts and the colours of LIFE are (on the page's body it had neither) */
-const rootOf=()=>document.querySelector<HTMLElement>('[data-lang][data-dir]')??document.body
+export const rootOf=()=>document.querySelector<HTMLElement>('[data-lang][data-dir]')??document.body
 
-function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:Journal & {colour?:string;round:Round;shelf:Pick<Shelf,'club'>&Partial<Shelf>;name:string;crest:string|null;reduced?:boolean;back:()=>void}){
+export function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:Journal & {colour?:string;round:Round;shelf:Pick<Shelf,'club'>&Partial<Shelf>;name:string;crest:string|null;reduced?:boolean;back:()=>void}){
   const ref=useRef<HTMLDialogElement>(null)
   const [run,setRun]=useState(0)
   useEffect(()=>{
@@ -62,13 +64,9 @@ function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:J
       r.kind==='shirt'?<KitQuiz round={r} back={back}/>:
       r.kind==='goal'?<Rebuild clip={r.clip} shelf={shelf as Shelf} reduced={reduced} back={back}/>:
       r.kind==='pairs'?<Pairs key={run} run={run} again={()=>setRun(run+1)} shirts={r.shirts} back={back}/>:
-      <Pick q={r.kind==='xi'?r.sheet.q:r.q} fixture={r.kind==='xi'?date(r.sheet.day)+' · '+r.sheet.name:''} back={back}/>}
+      <Pick q={r.kind==='xi'?{...r.sheet.q,prompt:w('hood.break.xi.q'),options:r.sheet.q.options.map(clubShown),explain:w('hood.break.xi.from',{player:clubShown(r.sheet.q.options[r.sheet.q.right]!)})}:r.q} fixture={r.kind==='xi'?date(r.sheet.day)+' · '+clubShown(r.sheet.name):''} back={back}/>}
     </section>
   </dialog>
-}
-/** the table at the café, opened from the café itself: the same game, sat down to */
-export function CafeTable({things,club,...rest}:Journal&{things?:HoodThings;club:string;reduced?:boolean;back:()=>void}){
-  return createPortal(<RoundDialog {...rest} colour={things?.wing?.primary} round={{kind:'rumble'}} shelf={things?.shelf??{club}} name={things?.wing?.name??club} crest={things?.crest??null}/>,rootOf())
 }
 function Pick({q,fixture,back,art}:{art?:React.ReactNode;q:SlipQuestion;fixture:string;back:()=>void}){
   const [picked,set]=useState<number|null>(null)
@@ -127,7 +125,7 @@ function Rebuild({clip,shelf,reduced,back}:{clip:Clip;shelf:Shelf;reduced?:boole
     watch?(hit?w('hood.break.goal.called'):w('hood.break.goal.compare',{verb:verb(end!.action),zone:end!.zone,guess:verb(finish),mine:guess})):
     w(wrong?(gradeZone(wrong,current!.zone)==='near'?'hood.break.goal.near':'hood.break.goal.other'):'hood.break.goal.tap')
   return <>
-    <div className={css.fixture}><b>{w('hood.break.goal.vs',{team:clip.vs})}</b><span>{date(clip.day)}{clip.minute?' · '+clip.minute:''}</span></div>
+    <div className={css.fixture}><b>{w('hood.break.goal.vs',{team:clubShown(clip.vs)})}</b><span>{date(clip.day)}{clip.minute?' · '+clip.minute:''}</span></div>
     <Field steps={steps} key={(done?'end':watch?'film':'play')+review} watch={watching} reduced={reduced} at={at} busy={busy} onTap={press} wrong={wrong} hint={hint?current?.zone:undefined}/>
     <div className={css.desk}>
       <strong role="status" className={css.line}>{coach}</strong>
@@ -187,15 +185,15 @@ function Mystery({round:{target,men},back}:Game<'cow'>){
   return <div className={css.pick}><small>{w('hood.break.cow.kicker',{state:guess?w('hood.break.cow.revealed'):w('hood.break.cow.clues',{n:String(level)})})}</small>
     <div className={css.caseFile}><div className={css.face} aria-hidden>?</div>
     <div>{clues.slice(0,guess?3:level).map((s,i)=><p key={i}>{s}</p>)}</div></div>
-    {men.map(m=><button type="button" className="min-h-tap" key={m.id} disabled={!!guess} data-correct={!!guess&&m===target} data-miss={m===guess&&m!==target} onClick={()=>choose(m)}>{m.name}</button>)}
-    {guess?<><p role="status">{guess===target?w('hood.break.cow.got',{n:String(level)}):w('hood.break.cow.was',{name:target.name})}</p><button type="button" className={css.main+' min-h-tap'} onClick={back}>{w('hood.break.back')}</button></>:level<3?<button type="button" className={css.main+' min-h-tap'} onClick={()=>set(level+1)}>{w('hood.break.cow.more')}</button>:<p>{w('hood.break.cow.pick')}</p>}
+    {men.map(m=><button type="button" className="min-h-tap" key={m.id} disabled={!!guess} data-correct={!!guess&&m===target} data-miss={m===guess&&m!==target} onClick={()=>choose(m)}>{clubShown(m.name)}</button>)}
+    {guess?<><p role="status">{guess===target?w('hood.break.cow.got',{n:String(level)}):w('hood.break.cow.was',{name:clubShown(target.name)})}</p><button type="button" className={css.main+' min-h-tap'} onClick={back}>{w('hood.break.back')}</button></>:level<3?<button type="button" className={css.main+' min-h-tap'} onClick={()=>set(level+1)}>{w('hood.break.cow.more')}</button>:<p>{w('hood.break.cow.pick')}</p>}
   </div>
 }
 function Vote({round:{men,poll},back,vote,save}:Game<'vote'>&Journal){
   const [pick,set]=useState<Man>()
-  return <div className={css.pick}><small>{w('hood.break.vote.kicker')}</small><h3>{poll.prompt}</h3>
-    <div className={css.ballot}>{men.map(m=><button type="button" className="min-h-tap" key={m.id} aria-pressed={pick===m} onClick={()=>set(m)}><b aria-hidden>{pick===m?'✓':'○'}</b>{m.name}</button>)}</div>
-    <p>{pick?w('hood.break.vote.marked'):vote?w('hood.break.vote.last',{name:vote}):w('hood.break.vote.one')}</p>
+  return <div className={css.pick}><small>{w('hood.break.vote.kicker')}</small><h3>{w('hood.break.vote.'+poll.id)}</h3>
+    <div className={css.ballot}>{men.map(m=><button type="button" className="min-h-tap" key={m.id} aria-pressed={pick===m} onClick={()=>set(m)}><b aria-hidden>{pick===m?'✓':'○'}</b>{clubShown(m.name)}</button>)}</div>
+    <p>{pick?w('hood.break.vote.marked'):vote?w('hood.break.vote.last',{name:clubShown(vote)}):w('hood.break.vote.one')}</p>
     <button type="button" className={css.main+' min-h-tap'} disabled={!pick} onClick={()=>{if(pick){save?.('vote',pick.name);back()}}}>{w('hood.break.vote.keep')}</button>
   </div>
 }

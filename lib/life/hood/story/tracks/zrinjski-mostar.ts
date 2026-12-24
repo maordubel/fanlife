@@ -13,5 +13,5 @@ export const ZRINJSKI: Track = {club: 'zrinjski-mostar', key: 'zri', born: 1994,
   {n: 'the-coat', year: 2023, giver: ['ofir', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-journeys', 'find-my-people'], keep: 'the-coat', fail: 'missed-moment',
     ways: [{id: 'stay', steps: [t('mate'), go('ground')], challenge: {kind: 'sneak', at: 'ground'}}, {id: 'walk-him', steps: [t('mate'), go('corner')]}, {id: 'radio-outside', steps: [go('corner'), t('kiosk')]}], choices: ['hand-him-the-coat', 'go-with-him']},
   {n: 'two-witnesses', year: 2023, giver: ['ofir', 'mate'], place: 'home', where: 'home', day: 'any', verbs: ['who-was-there', 'one-exposure'], keep: 'two-sided-postcard', fail: 'none',
-    ways: [{id: 'two-sided', steps: [get('home', 'paper'), t('mate')]}, {id: 'a-line-each', steps: [t('mate'), t('neighbour')]}], choices: ['no-verdict', 'settle-it']},
+    ways: [{id: 'two-sided', steps: [get('home', 'paper'), t('mate')]}, {id: 'a-line-each', steps: [t('mate')]}], choices: ['no-verdict', 'settle-it']},
 ]}

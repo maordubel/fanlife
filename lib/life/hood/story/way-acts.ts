@@ -19,6 +19,9 @@ import {PRESS_NIGHT} from '../acts3d/press'
 import {DADS_HAND} from '../acts3d/hand'
 import {HOLD_RESULT} from '../acts3d/mark'
 import {ONE_TAXI} from '../acts3d/cab'
+import {BUS_LIST} from '../acts3d/bus'
+import {DRIVE_DAD} from '../acts3d/drive'
+import {ON_SHOULDERS} from '../acts3d/shoulders'
 import {actAfterSay} from './script'
 import {byOf, giverById} from './givers'
 import {actFits, actStage, placeOfAct, placeSet, type ActStage, type SetId} from '../acts/stage'
@@ -35,6 +38,7 @@ export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC
 export const IN_FULL_AT: Readonly<Record<string, {act: ActId; say: string; v?: string}>> = {
   'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
   'loyal-taxi/pool-it': {act: ONE_TAXI, say: 'story.s.loyal-taxi.pool'}, 'md23-defend/track': {act: HOLD_RESULT, say: 'story.s.md23-defend.track'},
+  'their-first/shoulders': {act: ON_SHOULDERS, say: 'story.s.their-first.dad'}, 'dads-last-away/drive-him': {act: DRIVE_DAD, say: 'story.s.dads-last-away.drive'}, 'the-coach/the-list': {act: BUS_LIST, say: 'story.s.the-coach.mate'},
 }
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
 export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {

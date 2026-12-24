@@ -27,7 +27,7 @@ export function setScreenLang(lang: Lang, table: Readonly<Record<string, string>
 export async function loadLang(lang: Lang, worker = false): Promise<Record<string, string>> {
   // (the rewritten conversations keep their translations in a file of their own: lib/life/hood/speech)
   if (lang === 'he') return {...(await import('./i18n/he.json')).default, ...(await import('./i18n/speech.he.json')).default, ...(await import('./i18n/archive.he.json')).default, ...(worker ? (await import('./i18n/worker.he.json')).default : {})} as Record<string, string>
-  if (lang === 'el') return {...(await import('./i18n/el.json')).default, ...(await import('./i18n/speech.el.json')).default} as Record<string, string>
+  if (lang === 'el') return {...(await import('./i18n/el.json')).default, ...(await import('./i18n/speech.el.json')).default, ...(await import('./i18n/archive.el.json')).default} as Record<string, string>
   return {}
 }
 /**

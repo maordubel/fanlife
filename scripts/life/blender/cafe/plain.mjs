@@ -1,0 +1,6 @@
+// the props the street already has, unpacked for Blender (no meshopt, no webp): node scripts/life/blender/cafe/plain.mjs <folder with gltf-transform, meshoptimizer and sharp> <out> props/<id> ...
+import fs from 'node:fs'; import path from 'node:path'; import {createRequire} from 'node:module'; import {pathToFileURL} from 'node:url'
+const [tools,out,...ids]=process.argv.slice(2),need=createRequire(path.resolve(tools,'x.js')),im=n=>import(pathToFileURL(need.resolve(n)).href)
+const {NodeIO}=await im('@gltf-transform/core'),{ALL_EXTENSIONS}=await im('@gltf-transform/extensions'),{dequantize,textureCompress}=await im('@gltf-transform/functions'),{MeshoptDecoder}=await im('meshoptimizer'),sharp=(await im('sharp')).default
+await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder})
+for(const id of ids){const d=await io.read('public/life/'+id+'.glb');await d.transform(dequantize(),textureCompress({encoder:sharp,targetFormat:'png'}));for(const e of d.getRoot().listExtensionsUsed())if(/meshopt|quant|webp/i.test(e.extensionName))e.dispose();const f=path.join(out,path.basename(id)+'.glb');await io.write(f,d);console.log(f)}

@@ -47,7 +47,7 @@ export const ACT_HOME: Readonly<Record<ActId, SetId>> = {
   'chalk-goal': 'school', 'cup-table': 'cafe', 'dust-trials': 'pitch', 'platform-run': 'bus', 'concourse-walk': 'ground', 'crate-shift': 'kiosk',
   'touchline-mic': 'ground', 'dads-pace': 'street', 'cuff-roll': 'home', 'keepsake-give': 'home', 'encore-beat': 'ground',
   'raid-slip': 'ground', 'drum-tempo': 'ground', 'guarantee-sign': 'office', 'crest-kit': 'office', 'lost-child': 'ground', 'leaflet-ledger': 'corner',
-  'combo-two': 'pitch', 'exhibition': 'hall', 'street-football': 'street', 'shirt-memory': 'home', 'bus-fare': 'bus', ...({'gate-flare': 'ground', 'alley-run': 'street', 'storeroom-raid': 'corner', 'convoy-ride': 'street', 'march-walk': 'street', 'derby-eve': 'street', 'cloth-roll': 'workshop', 'mosaic-raise': 'ground', 'press-night': 'workshop', 'capo-lead': 'ground', 'stall-shift': 'street', 'swap-wall': 'street', 'ball-back': 'ground', 'shelter-shift': 'street', 'dads-hand': 'street', 'one-taxi': 'street', 'hold-result': 'pitch'} as object),
+  'combo-two': 'pitch', 'exhibition': 'hall', 'street-football': 'street', 'shirt-memory': 'home', 'bus-fare': 'bus', ...({'gate-flare': 'ground', 'alley-run': 'street', 'storeroom-raid': 'corner', 'convoy-ride': 'street', 'march-walk': 'street', 'derby-eve': 'street', 'cloth-roll': 'workshop', 'mosaic-raise': 'ground', 'press-night': 'workshop', 'capo-lead': 'ground', 'stall-shift': 'street', 'swap-wall': 'street', 'ball-back': 'ground', 'shelter-shift': 'street', 'dads-hand': 'street', 'one-taxi': 'street', 'hold-result': 'pitch', 'on-shoulders': 'ground', 'drive-dad': 'street', 'bus-list': 'street'} as object),
 }
 
 /**

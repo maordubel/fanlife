@@ -19,6 +19,10 @@ the models' index (docs/life/models.md) does not hold; everything else a game sh
   pen       the shelter's own yard: a kennel, a blanket, a bowl, the wire; brush: what a dog is brushed with
   cab       the old cab with its roof off: seats, wheel, meter, the lamp on it; cab-door: one of its doors, on its hinge
   field     the neighbourhood's pitch from the edge of the box: the worn grass, the bench, the goal behind him with its net
+  coach     the supporters' coach from its open side: the hold, the door and its steps, seats behind glass; coach-lid: the
+            hold's lid, on its hinge; lot: the yard it stands in; load-*: what goes into the hold, each to its cells
+  front     a family car from the back seat: two seats, the wheel, the tray between them; highway: a stretch of the road,
+            laid one after another; lights, hump, lorry, halt: what makes a foot come off the pedal
   walk-*    the people on their way: a step (its other three moments are shapes of the same mesh) and one on a saddle, a
             file a period
   crowd-*   the end's people, one file a period: four of the game's own bodies (the cast's far copies), each standing and
@@ -37,7 +41,7 @@ import bpy, bmesh
 from mathutils import Matrix, Vector
 
 OUT, CAST = sys.argv[1], sys.argv[2]
-ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else ['terrace', 'court', 'drum', 'flag', 'gate', 'flare', 'alley', 'washing', 'doorway', 'nook', 'doors', 'store', 'shelf', 'shutter', 'street', 'stall', 'hotel', 'tabor', 'roll', 'bag', 'box', 'signal', 'hall', 'roller', 'bucket', 'press', 'crank', 'guillotine', 'megaphone', 'crowd', 'walk', 'counter', 'goods', 'corner', 'table', 'touch', 'wall-end', 'pen', 'brush', 'cab', 'cab-door', 'field']
+ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else ['terrace', 'court', 'drum', 'flag', 'gate', 'flare', 'alley', 'washing', 'doorway', 'nook', 'doors', 'store', 'shelf', 'shutter', 'street', 'stall', 'hotel', 'tabor', 'roll', 'bag', 'box', 'signal', 'hall', 'roller', 'bucket', 'press', 'crank', 'guillotine', 'megaphone', 'crowd', 'walk', 'counter', 'goods', 'corner', 'table', 'touch', 'wall-end', 'pen', 'brush', 'cab', 'cab-door', 'field', 'lot', 'coach', 'coach-lid', 'load-cooler', 'load-drum', 'load-poles', 'load-scarves', 'load-cake', 'load-bag', 'load-horn', 'front', 'highway', 'lights', 'hump', 'lorry', 'halt']
 os.makedirs(OUT, exist_ok=True)
 rnd = random.Random(1923)
 TONE = {'concrete': .74, 'club': .9, 'steel': .8, 'grass': .8, 'track': .78, 'lamp': 1, 'line': .95, 'skin': .92, 'wood': .85, 'cloth': .95, 'dark': .6, 'glow': 1, 'label': .95, 'plaster': .86, 'brick': .8, 'door': .75, 'pane': .5, 'awning': .9, 'paper': .92, 'red': .9, 'pave': .84, 'glass': .9, 'turf': .7, 'leaf': .7, 'worn': .82, 'bark': .7, 'sky': 1, 'water': .9}
@@ -962,6 +966,208 @@ def field():
     b.box((3.6, Y + .6, 0), (9.6, Y + 1.1, 2.9), 'plaster', 6); b.box((3.6, Y + .56, 0), (9.6, Y + .6, .9), 'club', 6); b.box((3.4, Y + .3, 2.9), (9.8, Y + 1.2, 3.04), 'concrete', 4); b.box((4.2, Y + .55, 0), (5.1, Y + .59, 2.1), 'door'); b.box((6.2, Y + .55, 1.3), (8.8, Y + .59, 2.1), 'glow', 3)
     for s in (-1, 1): x = s * 8.6; b.tube((x, 14, 0), (x, 14, 8.2), .09, 'steel', 8, .06); b.box((x - .55, 13.86, 8.1), (x + .55, 14.1, 8.7), 'steel', 2); [b.box((x - .5 + k * .36, 13.84, 8.18), (x - .22 + k * .36, 13.86, 8.62), 'lamp') for k in range(3)]
     b.done(); export('field')
+
+
+def lot():
+    """where a coach waits on a Saturday morning: the asphalt with its bays, a kerb, a low wall, trees that saw many of these mornings"""
+    fresh(); b = Build('lot'); r = random.Random(11); X = 13
+    b.grid((-X, -9, -.01), (X, -9, -.01), (X, 6, -.01), (-X, 6, -.01), 26, 15, 'track', 3)
+    for i in range(6): x = -10.5 + i * 4.2; b.box((x - .05, -7, 0), (x + .05, -2.2, .006), 'line', 6)
+    b.box((-X, 5.6, 0), (X, 5.9, .16), 'concrete', 26); b.grid((-X, 5.9, .15), (X, 5.9, .15), (X, 9, .15), (-X, 9, .15), 26, 4, 'pave', 2)
+    b.box((-X, 9, 0), (X, 9.25, 1.5), 'plaster', 26); b.box((-X, 8.96, 1.5), (X, 9.29, 1.6), 'concrete', 26)
+    for i in range(13): x = -X + i * 2.1 + r.uniform(-.4, .4); cypress(b, r, x, 10.6 + r.uniform(0, 1.4), r.uniform(5, 8), r.uniform(.6, .95))
+    for x in (-8.5, 8.8): b.tube((x, 5.2, 0), (x, 5.2, 6.4), .06, 'steel', 8, .045); b.tube((x, 5.2, 6.4), (x, 4.1, 6.6), .035, 'steel', 6); b.box((x - .12, 3.9, 6.54), (x + .12, 4.3, 6.62), 'steel'); b.box((x - .09, 3.94, 6.53), (x + .09, 4.26, 6.54), 'lamp')
+    b.done(); export('lot')
+
+
+def coach():
+    """the hired coach from its door side: the hold open in the middle (its lid is another piece), the door and its three steps at the front, seats behind the windows"""
+    fresh(); b = Build('coach'); Y, Q = .9, 3.3; A, Z = -6.4, 5.6; R = 3.2           # its near side, its far side; tail and nose; the roof
+    def skin(x0, x1, z0, z1, m='paper', n=None): b.grid((x0, Y, z0), (x1, Y, z0), (x1, Y, z1), (x0, Y, z1), n or max(1, int((x1 - x0) / .6)), 2, m, 3)
+    H0, H1, HZ, HT = -1.26, 1.26, .42, 1.72; D0, D1, DT = 3.6, 4.62, 2.86
+    skin(A, H0, .34, 1.72); skin(H1, D0, .34, 1.72); skin(D1, Z, .34, 1.72); skin(H0, H1, .34, HZ, 'steel')
+    skin(A, D0, 1.72, 1.98, 'club', 16); skin(D1, Z, 1.72, 1.98, 'club', 2); skin(A, D0, 1.98, 2.04, 'line', 16); skin(D1, Z, 1.98, 2.04, 'line', 2); skin(A, D0, 2.88, R, 'paper', 16); skin(D0, D1, DT, R); skin(D1, Z, 2.88, R)
+    for x in [A + .02 + i * 1.62 for i in range(7)] + [D0 - .1, D1 + .02, Z - .12]: b.box((x, Y - .012, 2.04), (x + .1, Y + .05, 2.88), 'dark', 1)
+    b.box((A, Y - .02, 2.02), (D0, Y, 2.06), 'dark', 16); b.box((A, Y - .02, 2.86), (D0, Y, 2.9), 'dark', 16)
+    b.grid((A, Y, R), (Z, Y, R), (Z, Y + .35, R + .14), (A, Y + .35, R + .14), 20, 2, 'paper', 3); b.grid((A, Y + .35, R + .14), (Z, Y + .35, R + .14), (Z, Q, R + .14), (A, Q, R + .14), 20, 3, 'paper', 3)
+    b.grid((Z, Y, .34), (Z, Q, .34), (Z, Q, R), (Z, Y, R), 4, 5, 'paper', 3); b.grid((A, Q, .34), (A, Y, .34), (A, Y, R), (A, Q, R), 4, 5, 'paper', 3)
+    # inside, over the hold: the floor, the far windows with the morning in them, seats two by two with a cloth on the head of each
+    b.grid((A, Y, 1.74), (Z - .9, Y, 1.74), (Z - .9, Q, 1.74), (A, Q, 1.74), 12, 2, 'dark', 2); b.grid((A, Q - .02, 1.74), (Z, Q - .02, 1.74), (Z, Q - .02, 2.1), (A, Q - .02, 2.1), 12, 1, 'dark', 2); b.grid((A, Q - .02, 2.1), (Z, Q - .02, 2.1), (Z, Q - .02, 2.86), (A, Q - .02, 2.86), 12, 1, 'sky', 2); b.grid((A, Q, 2.92), (Z, Q, 2.92), (Z, Y, 2.92), (A, Y, 2.92), 12, 2, 'steel', 2)
+    for i in range(11):
+        x = -5.9 + i * .84
+        for y in (Y + .2, Q - 1.1): b.box((x, y, 1.76), (x + .14, y + .84, 2.5), 'awning', 1); b.box((x - .012, y + .06, 2.34), (x + .152, y + .78, 2.52), 'line', 1)
+    # the hold: its floor, its walls, a strip of light along the top
+    B = 2.15; b.grid((H0, Y, HZ), (H1, Y, HZ), (H1, B, HZ), (H0, B, HZ), 8, 3, 'steel', 2); b.grid((H0, B, HZ), (H1, B, HZ), (H1, B, HT), (H0, B, HT), 8, 4, 'pane', 2); b.grid((H0, Y, HZ), (H0, B, HZ), (H0, B, HT), (H0, Y, HT), 3, 4, 'dark', 2); b.grid((H1, B, HZ), (H1, Y, HZ), (H1, Y, HT), (H1, B, HT), 3, 4, 'dark', 2); b.grid((H0, B, HT), (H1, B, HT), (H1, Y, HT), (H0, Y, HT), 8, 3, 'dark', 2)
+    b.box((H0 + .1, B - .06, HT - .06), (H1 - .1, B - .01, HT - .02), 'glow', 4)
+    for x in (H0 - .03, H1 - .02): b.box((x, Y - .02, HZ), (x + .05, Y + .04, HT), 'steel', 1)
+    b.box((H0, Y - .02, HT - .03), (H1, Y + .04, HT + .03), 'steel', 4); b.box((H0, Y - .03, HZ - .05), (H1, Y + .05, HZ), 'steel', 6)
+    # the door: three steps up, a rail, the driver's lamp; its leaf folded back against the side
+    for i in range(3): b.box((D0, Y + .06 + i * .36, .36), (D1, Y + 1.5, .36 + (i + 1) * .34 - .0), 'dark' if i % 2 else 'steel', 2); b.box((D0, Y + .05 + i * .36, .36 + (i + 1) * .34 - .04), (D1, Y + .09 + i * .36, .36 + (i + 1) * .34 + .004), 'line', 2)
+    b.grid((D0, Y, .36), (D0, Y + 1.6, .36), (D0, Y + 1.6, DT), (D0, Y, DT), 3, 5, 'pane', 2); b.grid((D1, Y + 1.6, .36), (D1, Y, .36), (D1, Y, DT), (D1, Y + 1.6, DT), 3, 5, 'pane', 2); b.grid((D0, Y + 1.6, .36), (D1, Y + 1.6, .36), (D1, Y + 1.6, DT), (D0, Y + 1.6, DT), 2, 5, 'plaster', 2); b.box((D0 + .2, Y + .5, DT - .08), (D1 - .2, Y + 1.1, DT - .02), 'glow', 1)
+    for z in (0, 1): b.tube((D0 + .07, Y + .1 + z * .95, .75 + z * .95), (D0 + .07, Y + .1 + z * .95, 1.45 + z * .95), .018, 'steel', 6)
+    b.tube((D0 + .07, Y + .1, 1.45), (D0 + .07, Y + 1.05, 2.4), .02, 'steel', 6)
+    b.box((D1 + .02, Y - .1, .4), (D1 + .5, Y - .05, DT - .04), 'paper', 2); b.box((D1 + .07, Y - .108, 1.3), (D1 + .45, Y - .1, DT - .14), 'pane', 1)
+    # wheels, arches, its skirts, a mirror like an ear, the lamps
+    for x in (-4.3, 2.45):
+        b.tube((x, Y + .02, .5), (x, Y - .03, .5), .6, 'dark', 26, caps=True); b.tube((x, Y + .1, .48), (x, Y - .06, .48), .47, 'pane', 26, .45, caps=True); b.tube((x, Y - .05, .48), (x, Y - .085, .48), .26, 'steel', 18, .22, caps=True)
+        for k in range(8): a = math.pi * k / 4; b.tube((x + math.cos(a) * .16, Y - .08, .48 + math.sin(a) * .16), (x + math.cos(a) * .16, Y - .1, .48 + math.sin(a) * .16), .018, 'dark', 6, caps=True)
+    b.box((A, Y - .015, .3), (D0, Y + .02, .36), 'dark', 12); b.tube((Z - .1, Y - .02, 2.75), (Z + .1, Y - .3, 2.8), .025, 'dark', 6); b.box((Z + .02, Y - .42, 2.25), (Z + .1, Y - .2, 2.75), 'dark', 1)
+    for x in (A + .2, -2.6, 1.6): b.box((x, Y - .02, 1.5), (x + .16, Y, 1.56), 'red', 1)
+    # three lines of a name nobody reads any more, and a scarf shut in a window
+    for i, w in enumerate((1.5, 1.1)): b.box((-6.0, Y - .008, 1.2 - i * .16), (-6.0 + w, Y, 1.28 - i * .16), 'awning', 2)
+    for i in range(6): b.box((-2.05, Y - .03, 1.66 + i * .07), (-1.86, Y - .012, 1.73 + i * .07), 'club' if i % 2 else 'line', 1)
+    b.done(); export('coach')
+
+
+def coach_lid():
+    """its hinge at zero: it hangs down when it is shut"""
+    fresh(); b = Build('coach-lid'); b.box((-1.24, -.03, -1.3), (1.24, .0, 0), 'paper', 6); b.box((-1.24, -.035, -.24), (1.24, -.03, -.04), 'steel', 6); b.box((-.16, -.05, -1.2), (.16, -.03, -1.1), 'dark', 1)
+    for x in (-1.0, 1.0): b.tube((x, .02, -.1), (x, .02, -.7), .016, 'steel', 6)
+    b.done(); export('coach-lid')
+
+
+def load_cooler():
+    fresh(); b = Build('load-cooler'); b.box((-.28, -.24, -.28), (.28, .24, .12), 'awning', 3); b.box((-.292, -.252, .12), (.292, .252, .25), 'paper', 3); b.box((-.292, -.256, .1), (.292, -.24, .13), 'dark', 3)
+    for s in (-1, 1): b.tube((s * .285, -.1, .0), (s * .3, -.1, .17), .014, 'paper', 6); b.tube((s * .285, .1, .0), (s * .3, .1, .17), .014, 'paper', 6)
+    b.box((-.13, -.25, -.14), (.13, -.24, .03), 'club', 1); b.box((-.1, -.254, -.075), (.1, -.25, -.035), 'line', 1); b.box((-.05, -.27, .11), (.05, -.25, .2), 'steel', 1); b.done(); export('load-cooler')
+
+
+def load_drum():
+    fresh(); b = Build('load-drum'); n = 26; b.tube((0, -.19, 0), (0, .2, 0), .265, 'club', n)
+    for y0, y1, c in ((-.2, -.15, 'line'), (.16, .21, 'line')): b.tube((0, y0, 0), (0, y1, 0), .284, c, n)
+    b.tube((0, -.2, 0), (0, -.204, 0), .27, 'skin', n, .27, caps=True); b.tube((0, .2, 0), (0, .206, 0), .27, 'skin', n, .27, caps=True)
+    for i in range(10): a, c = math.pi * i / 5, math.pi * (i + .5) / 5; P = lambda t, y: (math.cos(t) * .276, y, math.sin(t) * .276); b.tube(P(a, -.15), P(c, .16), .007, 'line', 4); b.tube(P(c, .16), P(a + math.pi / 5, -.15), .007, 'line', 4)
+    b.done(); export('load-drum')
+
+
+def load_poles():
+    fresh(); b = Build('load-poles'); r = random.Random(5)
+    for i, (y, z, m) in enumerate(((-.08, -.075, 'club'), (.08, -.07, 'line'), (0, .055, 'club'), (.12, .06, 'club'), (-.13, .05, 'line'))):
+        d = r.uniform(-.03, .03); b.tube((-.585 + d, y, z), (.585 + d, y, z), .016, 'wood', 8, caps=True)
+        for k in range(9): x = -.42 + k * .09 + d; q = .055 + .012 * math.sin(k * 1.7 + i); b.tube((x, y, z), (x + .09, y, z), q, m, 10, .055 + .012 * math.sin((k + 1) * 1.7 + i))
+    for x in (-.3, .28): b.tube((x, 0, -.0), (x + .035, 0, 0), .185, 'dark', 14)
+    b.done(); export('load-poles')
+
+
+def load_scarves():
+    fresh(); b = Build('load-scarves'); r = random.Random(6)
+    for i in range(15):
+        for k in range(3): x = -.435 + i * .058; z = -.13 + k * .088; b.box((x, -.17 + r.uniform(-.02, .02), z), (x + .055, .17, z + .083), ('club', 'line')[(i // 2 + k) % 2], 1)
+    for x in (-.25, .22): b.box((x, -.2, -.136), (x + .02, .18, .14), 'wood', 1)
+    b.done(); export('load-scarves')
+
+
+def load_cake():
+    fresh(); b = Build('load-cake'); b.box((-.27, -.24, -.13), (.27, .24, .06), 'paper', 2); b.box((-.282, -.252, .045), (.282, .252, .09), 'paper', 2); b.box((-.03, -.256, -.13), (.03, .256, .095), 'red', 1); b.box((-.284, -.03, -.13), (.284, .03, .095), 'red', 1)
+    for s in (-1, 1): b.tube((0, 0, .1), (s * .09, -.02, .15), .012, 'red', 6, .02); b.tube((s * .09, -.02, .15), (s * .02, -.03, .115), .02, 'red', 6, .01)
+    b.done(); export('load-cake')
+
+
+def load_bag():
+    fresh(); b = Build('load-bag'); pts = [(-.29, .07), (-.25, .125), (-.1, .142), (.1, .142), (.25, .125), (.29, .07)]
+    for (x0, q0), (x1, q1) in zip(pts, pts[1:]): b.tube((x0, 0, -.15), (x1, 0, -.15), q0, 'dark', 16, q1, caps=x0 == -.29 or x1 == .29)
+    for x in (-.13, .11): b.tube((x, 0, -.15), (x + .03, 0, -.15), .15, 'line', 16)
+    b.box((-.05, -.155, -.2), (.06, -.13, -.1), 'club', 1)
+    b.box((-.285, -.15, .0), (-.02, .15, .26), 'club', 2); b.box((-.27, -.19, .02), (-.035, -.15, .14), 'club', 1); b.box((-.27, -.196, .13), (-.035, -.186, .145), 'line', 1); b.tube((-.2, -.05, .26), (-.15, -.05, .3), .012, 'dark', 6); b.tube((-.15, -.05, .3), (-.1, -.05, .26), .012, 'dark', 6)
+    b.done(); export('load-bag')
+
+
+def load_horn():
+    fresh(); b = Build('load-horn'); b.tube((.0, .1, 0), (.0, -.12, 0), .05, 'paper', 16, .13); b.tube((.0, -.12, 0), (.0, -.14, 0), .135, 'red', 16, .135); b.tube((.0, -.119, 0), (.0, -.118, 0), .12, 'dark', 16, .12, caps=True); b.tube((.0, .1, 0), (.0, .14, 0), .055, 'dark', 12, caps=True); b.box((-.02, .02, -.13), (.02, .07, -.05), 'dark', 1); b.done(); export('load-horn')
+
+
+def front():
+    """his own car with the roof lifted off: two seats, the dash with a place for a glass, the wheel, the bonnet in front of it all"""
+    fresh(); b = Build('front'); W = .78
+    for s in (-1, 1):
+        x = s * .4
+        for i in range(5): z = .52 + i * .115; y = -.27 - i * .028; b.box((x - .27 + .012 * i, y - .12, z), (x + .27 - .012 * i, y, z + .11), 'awning' if i != 3 else 'line', 3)
+        b.box((x - .27, -.3, .3), (x + .27, .3, .5), 'awning', 3); b.box((x - .24, -.4, .56), (x + .24, -.385, 1.0), 'dark', 2)
+        b.box((s * W - .05, -1.1, .3), (s * W + .05, .66, .86), 'door', 6); b.box((s * W - .055, -1.1, .86), (s * W + .055, .66, .9), 'dark', 6); b.box((s * W - s * .07 - .02, -.1, .66), (s * W - s * .07 + .02, .3, .7), 'dark', 2)
+        b.tube((s * (W - .02), .66, .9), (s * (W - .12), .4, 1.24), .026, 'door', 7); b.box((s * (W + .14) - .07, .5, .9), (s * (W + .14) + .07, .56, 1.02), 'dark', 1); b.box((s * (W + .14) - .06, .494, .91), (s * (W + .14) + .06, .5, 1.01), 'sky', 1)
+    b.grid((-W, -1.1, .3), (W, -1.1, .3), (W, .62, .3), (-W, .62, .3), 5, 5, 'dark', 1); b.box((-.76, -1.3, .32), (.76, -.98, .52), 'awning', 6); b.box((-.08, -.32, .32), (.08, .5, .5), 'dark', 2); b.tube((0, .3, .5), (0, .34, .7), .014, 'steel', 6); b.tube((0, .34, .7), (0, .35, .75), .03, 'dark', 8, caps=True)
+    # the dash: a shelf, three round eyes behind the wheel, the radio, the glove box; the scarf that never leaves the car
+    b.box((-W, .56, .62), (W, .86, .9), 'dark', 8); b.grid((-W, .54, .9), (W, .54, .9), (W, .92, .93), (-W, .92, .93), 8, 2, 'pane', 1)
+    for x in (-.52, -.4, -.28): b.tube((x, .565, .8), (x, .55, .8), .05, 'steel', 16, .052); b.tube((x, .56, .8), (x, .548, .8), .042, 'glow', 14, .042, caps=True)
+    b.box((-.11, .545, .72), (.11, .56, .84), 'steel', 1); b.box((-.08, .54, .785), (.08, .546, .82), 'glow', 1); b.box((.2, .548, .68), (.62, .56, .85), 'pane', 2); b.box((.36, .54, .76), (.46, .548, .775), 'steel', 1)
+    for i in range(18): x = .2 + i * .03; b.box((x, .64 + .01 * math.sin(i), .925), (x + .031, .74 + .012 * math.sin(i * .8), .945), 'club' if (i // 2) % 2 else 'line', 1)
+    b.box((-.085, .585, .925), (.085, .705, .935), 'wood', 1)
+    cx, cy, cz = -.4, .5, .98; n = 24; R = lambda a, r=.19: (cx + math.cos(a) * r, cy - math.sin(a) * r * .5, cz + math.sin(a) * r * .86)
+    for i in range(n): b.tube(R(2 * math.pi * i / n), R(2 * math.pi * (i + 1) / n), .014, 'dark', 7)
+    for a in (math.pi, 0, -math.pi / 2): b.tube((cx, cy, cz), R(a), .012, 'steel', 5)
+    b.tube((cx, cy, cz), (cx, .62, .84), .026, 'dark', 8); b.tube((cx, cy - .02, cz), (cx, cy, cz), .045, 'club', 12, .05, caps=True)
+    pts = [(.9, .93), (1.0, .9), (1.6, .86), (2.05, .76), (2.12, .5)]
+    for (y0, z0), (y1, z1) in zip(pts, pts[1:]): b.grid((-W, y0, z0), (W, y0, z0), (W, y1, z1), (-W, y1, z1), 6, 2, 'door', 3)
+    for x in (-.3, .1): b.tube((x, .9, .945), (x + .42, .96, .955), .008, 'dark', 4)
+    b.done(); export('front')
+
+
+def highway():
+    """a piece of the road between two towns, twenty four metres; he drives in its right lane, so the line is to the left of zero"""
+    fresh(); b = Build('highway'); r = random.Random(3); C, L = -1.75, 24
+    b.grid((C - 3.6, 0, 0), (C + 3.6, 0, 0), (C + 3.6, L, 0), (C - 3.6, L, 0), 8, 24, 'track', 3)
+    for i in range(4): b.box((C - .06, i * 6 + .6, .002), (C + .06, i * 6 + 3.6, .008), 'line', 3)
+    for s in (-1, 1):
+        b.box((C + s * 3.35 - .05, 0, .002), (C + s * 3.35 + .05, L, .008), 'line', 12); x0, x1, x2 = C + s * 3.6, C + s * 4.9, C + s * 30
+        q = lambda a, c, z0, z1, m, n: b.grid((min(a, c), 0, z0 if a < c else z1), (max(a, c), 0, z1 if a < c else z0), (max(a, c), L, z1 if a < c else z0), (min(a, c), L, z0 if a < c else z1), n, 12, m, 3)
+        q(x0, x1, -.01, -.12, 'worn', 2); q(x1, x2, -.12, -.35, 'grass' if s > 0 else 'turf', 10)
+        for i in range(12): a = i * 2 + (0 if s > 0 else 1); w = x1 + s * r.uniform(3, 9); b.box((min(w, w + s * 9), a, -.3), (max(w, w + s * 9), a + .7, -.18), 'turf' if s > 0 else 'worn', 4)          # ploughed rows
+        for i in range(2): y = 3 + i * 12 + (4 if s < 0 else 0); x = x1 + s * 1.6; b.tube((x, y, -.2), (x, y, 6.6), .1, 'wood', 8, .07); b.box((x - .7, y - .04, 6.0), (x + .7, y + .04, 6.12), 'wood', 2)
+        for w in (-.6, 0, .6):                                              # the wires, sagging from one to the next
+            for k in range(12): f = lambda t: 6.14 - .42 * math.sin(math.pi * ((t * 2) % 1.0 if t < 1 else 0)); t0, t1 = k / 12, (k + 1) / 12; b.tube((x1 + s * 1.6 + w, t0 * L, f(t0)), (x1 + s * 1.6 + w, t1 * L, f(t1) if t1 < 1 else 6.14), .012, 'dark', 3)
+        for i in range(3): y = r.uniform(1, 23); cypress(b, r, x1 + s * r.uniform(4, 16), y, r.uniform(4, 8), r.uniform(.5, .9))
+        for i in range(5):                                                  # olives: a trunk and three round heads
+            x, y = x1 + s * r.uniform(6, 22), r.uniform(0, L); b.tube((x, y, -.3), (x, y, .9), .12, 'bark', 6, .09)
+            for k in range(3): u, v, h, q0 = x + r.uniform(-.5, .5), y + r.uniform(-.5, .5), 1.4 + r.uniform(-.2, .4), r.uniform(.5, .8); [b.tube((u, v, h + q0 * math.sin(a0)), (u, v, h + q0 * math.sin(a1)), max(.01, q0 * math.cos(a0)), 'leaf', 9, max(.01, q0 * math.cos(a1))) for a0, a1 in ((-1.5, -.6), (-.6, .1), (.1, .8), (.8, 1.5))]
+    for i in range(12): b.tube((C + 4.3, i * 2, -.1), (C + 4.3, i * 2, .6), .035, 'steel', 6)
+    b.box((C + 4.24, 0, .42), (C + 4.3, L, .64), 'steel', 12)
+    b.done(); export('highway')
+
+
+def lights():
+    """the only light on the way: a post, an arm over his lane, three dark eyes (the game lights them)"""
+    fresh(); b = Build('lights'); x = 2.35; b.tube((x, 0, 0), (x, 0, 4.6), .07, 'steel', 8, .055); b.tube((x, 0, 4.5), (.2, 0, 4.75), .045, 'steel', 8, .035)
+    for u, z in ((.2, 4.2), (x, 2.6)):
+        b.box((u - .15, -.1, z - .46), (u + .15, .12, z + .46), 'dark', 1); b.box((u - .24, .12, z - .56), (u + .24, .135, z + .56), 'pane', 1)
+        for k in range(3): b.tube((u, -.1, z + .28 - k * .28), (u, -.13, z + .28 - k * .28), .105, 'pane', 14, caps=True); b.tube((u, -.12, z + .28 - k * .28), (u, -.2, z + .3 - k * .28), .115, 'dark', 12)
+    b.box((-1.7, -.9, .003), (1.65, -.5, .01), 'line', 6); b.done(); export('lights')
+
+
+def hump():
+    fresh(); b = Build('hump')
+    for i in range(12): x = -1.7 + i * .29; b.quad([(x, -.4, .004), (x + .29, -.4, .004), (x + .29, 0, .1), (x, 0, .1)], 'line' if i % 2 else 'dark'); b.quad([(x, 0, .1), (x + .29, 0, .1), (x + .29, .4, .004), (x, .4, .004)], 'line' if i % 2 else 'dark')
+    b.tube((2.3, 0, 0), (2.3, 0, 2.0), .035, 'steel', 6); b.quad([(1.95, -.03, 1.55), (2.65, -.03, 1.55), (2.3, -.03, 2.15)], 'red'); b.quad([(2.07, -.036, 1.62), (2.53, -.036, 1.62), (2.3, -.036, 2.02)], 'paper'); b.done(); export('hump')
+
+
+def lorry():
+    """a lorry of melons seen from behind: planks, a chain, one tyre that is not like the other"""
+    fresh(); b = Build('lorry'); r = random.Random(9); b.box((-1.15, 0, .95), (1.15, 5.2, 1.08), 'wood', 8); b.box((-1.0, .1, .7), (1.0, 5.2, .95), 'dark', 6)
+    for s in (-1, 1):
+        for k in range(4): b.box((s * 1.13 - .03, 0, 1.12 + k * .22), (s * 1.13 + .03, 5.2, 1.28 + k * .22), 'awning', 8)
+        for y in (.03, 1.7, 3.4, 5.1): b.box((s * 1.13 - .05, y, 1.05), (s * 1.13 + .05, y + .08, 2.0), 'wood', 1)
+        b.tube((s * .82, .9, .48), (s * 1.12, .9, .48), .48, 'pane', 18, caps=True); b.box((s * .97 - .22, .28, .2), (s * .97 + .22, .3, .85), 'dark', 2); b.box((s * .9 - .13, -.02, .72), (s * .9 + .13, .02, .86), 'red', 1)
+    for k in range(4): b.box((-1.1, -.03, 1.12 + k * .22), (1.1, .03, 1.28 + k * .22), 'awning', 6)
+    b.box((-.3, -.05, .6), (.3, -.02, .78), 'line', 1); b.box((-1.1, 5.4, .6), (1.1, 6.9, 2.6), 'door', 4)
+    for i in range(46):
+        x, y, z = r.uniform(-.9, .9), r.uniform(.2, 4.9), 1.95 + r.uniform(-.12, .28); q = r.uniform(.17, .24)
+        for a0, a1 in ((-1.45, -.7), (-.7, 0), (0, .7), (.7, 1.45)): b.tube((x, y, z + q * math.sin(a0)), (x, y, z + q * math.sin(a1)), q * math.cos(a0), 'leaf' if i % 3 else 'turf', 10, q * math.cos(a1))
+    b.done(); export('lorry')
+
+
+def halt():
+    """the station he asks for: a hut with a counter and a light, two tables under a mulberry, a tap; a bay to pull into"""
+    fresh(); b = Build('halt'); r = random.Random(21); X = 2.1
+    b.grid((X, -9, .01), (X + 9, -9, .01), (X + 9, 9, .01), (X, 9, .01), 9, 12, 'pave', 2, bump=.01)
+    b.box((X + 4.2, -3, 0), (X + 8.2, 3, 2.7), 'plaster', 6); b.box((X + 4.14, -3, 0), (X + 4.2, 3, .8), 'club', 6); b.box((X + 4.1, -2.2, 1.0), (X + 4.2, .8, 2.0), 'glow', 4); b.box((X + 3.75, -2.4, .92), (X + 4.2, 1.0, 1.0), 'wood', 4); b.box((X + 2.3, -3.2, 2.62), (X + 8.4, 3.2, 2.76), 'concrete', 6); b.box((X + 4.12, 1.5, 0), (X + 4.2, 2.5, 2.1), 'door', 1)
+    for y in (-3, 3): b.tube((X + 2.5, y, 0), (X + 2.5, y, 2.62), .05, 'steel', 7)
+    for i in range(12): b.box((X + 2.26, -3.2 + i * .533, 2.36), (X + 2.3, -2.94 + i * .533, 2.62), 'line' if i % 2 else 'red', 1); b.box((X + 2.26, -2.94 + i * .533, 2.4), (X + 2.3, -2.667 + i * .533, 2.62), 'red' if i % 2 else 'line', 1)
+    for y in (-5.2, 5.4):                                                    # a table, two chairs, a cloth held by a glass
+        x = X + 2.6; b.tube((x, y, 0), (x, y, .72), .03, 'steel', 7); b.tube((x, y, .72), (x, y, .75), .42, 'line', 16, caps=True)
+        for s in (-1, 1): b.box((x - .2, y + s * .75 - .2, .42), (x + .2, y + s * .75 + .2, .46), 'wood', 1); b.box((x - .2, y + s * .93 - .02, .46), (x + .2, y + s * .93 + .02, .92), 'wood', 1); [b.tube((x + d, y + s * .75 + e, 0), (x + d, y + s * .75 + e, .42), .015, 'steel', 5) for d in (-.17, .17) for e in (-.17, .17)]
+    x, y = X + 3.2, 6.6; b.tube((x, y, 0), (x + .1, y, 2.4), .16, 'bark', 8, .11)
+    for k in range(9): u, v, h, q = x + r.uniform(-1.3, 1.3), y + r.uniform(-1.3, 1.3), 3.1 + r.uniform(-.4, .7), r.uniform(.7, 1.1); [b.tube((u, v, h + q * math.sin(a0)), (u, v, h + q * math.sin(a1)), max(.01, q * math.cos(a0)), 'leaf', 10, max(.01, q * math.cos(a1))) for a0, a1 in ((-1.5, -.8), (-.8, -.1), (-.1, .6), (.6, 1.5))]
+    b.tube((X + .8, -8.2, 0), (X + .8, -8.2, 4.4), .06, 'steel', 7); b.box((X + .2, -8.26, 3.2), (X + 1.4, -8.2, 4.3), 'club', 2); b.box((X + .32, -8.27, 3.3), (X + 1.28, -8.26, 4.2), 'line', 1); b.tube((X + .8, -8.28, 3.6), (X + .8, -8.3, 3.6), .2, 'wood', 14, caps=True); b.box((X + .62, -8.3, 3.72), (X + .98, -8.28, 3.95), 'wood', 1)          # a sign with a cup on it, and no name
+    b.done(); export('halt')
 
 
 for k in ONLY: globals()[k.replace('-', '_')]()
