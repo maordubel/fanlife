@@ -537,7 +537,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     }
     // (old Bloomfield has its own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
     if (inside) {
-      if (!(level.hood?.city?.district.club === 'hapoel-tel-aviv' && READY.stand && oldBloomfield(level.hood.year ?? 1990))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined)
+      if (!(level.hood?.city?.district.club === 'hapoel-tel-aviv' && READY.stand && oldBloomfield(level.hood.year ?? 1990))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)

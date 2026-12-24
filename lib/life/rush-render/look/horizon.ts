@@ -52,7 +52,7 @@ export function horizonRise(heightM: number, km: number, glyph: string): number 
  * of the pines along its edge, light and dark woods down its side and bare rock towards the top. One flat green sheet of it
  * filled a quarter of the sky over the terrace (24.12.2026). `x`, `y` in the drawing's own units; `k` 0 dark wood, 1 light.
  */
-const HILL_COLS = 44, HILL_ROWS = 7
+const HILL_COLS = 72, HILL_ROWS = 14
 const wooded = (part: {tone: string; pts: readonly (readonly [number, number])[]}, km: number) => part.tone === 'hill' && km < 4
 const wood = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) }
 export function hillGrid(pts: readonly (readonly [number, number])[]): {x: number; y: number; k: number; rock: number}[][] {
@@ -86,8 +86,8 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   const pos: number[] = [], base: number[] = [], haze: number[] = [], lit: number[] = [], owner: number[] = []
   const ids: string[] = [], items: {id: string; rel: number; R: number; h: number}[] = []
   const col = new THREE.Color(), HILL_LIGHT = new THREE.Color('#7c9468'), HILL_ROCK = new THREE.Color(HORIZON_TONE.rock)
-  const tri = (a: number[], b: number[], c: number[], colour: string, hz: number, glow: number, who: number) => {
-    for (const v of [a, b, c]) { pos.push(v[0]!, v[1]!, v[2]!); col.set(ok(colour)); base.push(col.r, col.g, col.b); haze.push(hz); lit.push(glow); owner.push(who) }
+  const tri = (a: number[], b: number[], c: number[], colour: string, hz: number, glow: number, who: number, colour2 = colour, colour3 = colour) => {
+    for (const [v, own] of [[a, colour], [b, colour2], [c, colour3]] as const) { pos.push(v[0]!, v[1]!, v[2]!); col.set(ok(own)); base.push(col.r, col.g, col.b); haze.push(hz); lit.push(glow); owner.push(who) }
   }
   const dirOf = (rel: number) => { const r = rel * Math.PI / 180; return {x: Math.sin(r), z: -Math.cos(r)} }
   // the sea's arc: where the ring of roofs opens
@@ -133,9 +133,9 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
     for (const part of d.parts) {
       if (wooded(part, l.km)) {
         const g = hillGrid(part.pts), P = (q: {x: number; y: number}) => [cx + t.x * q.x * sc, q.y * sc - 2, cz + t.z * q.x * sc]
-        const tone = (a: {k: number; rock: number}, b: {k: number; rock: number}) => { const k = (a.k + b.k) / 2, r = (a.rock + b.rock) / 2; return '#' + col.set('#3f5a3c').lerp(HILL_LIGHT, k).lerp(HILL_ROCK, r * 0.55).getHexString() }
-        for (let c = 0; c < g.length - 1; c++) for (let r = 0; r < g[c]!.length - 1; r++) { const A = g[c]![r]!, B = g[c + 1]![r]!, C = g[c + 1]![r + 1]!, D = g[c]![r + 1]!
-          tri(P(A), P(B), P(C), tone(A, C), hz * 0.62, 0, k); tri(P(A), P(C), P(D), tone(D, B), hz * 0.62, 0, k) }
+        const tone = (a: {k: number; rock: number}) => '#' + col.set('#3f5a3c').lerp(HILL_LIGHT, a.k).lerp(HILL_ROCK, a.rock * 0.55).getHexString()
+        for (let c = 0; c < g.length - 1; c++) for (let r = 0; r < g[c]!.length - 1; r++) { const A = g[c]![r]!, B = g[c + 1]![r]!, C = g[c + 1]![r + 1]!, D = g[c]![r + 1]!, [ta, tb, tc, td] = [tone(A), tone(B), tone(C), tone(D)] as const
+          tri(P(A), P(B), P(C), ta, hz * 0.62, 0, k, tb, tc); tri(P(A), P(C), P(D), ta, hz * 0.62, 0, k, tc, td) }
         continue
       }
       const pts = part.pts.map(([x, y]) => new THREE.Vector2(x, y)), tris = THREE.ShapeUtils.triangulateShape(pts, [])
