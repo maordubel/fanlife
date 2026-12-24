@@ -2638,6 +2638,22 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_b10f839818",
+   "eid": "hapoel-tel-aviv:p_b10f839818",
+   "person_id": "pl_a1ff645f07",
+   "name": "Maharan Al-Lala",
+   "aliases": [
+    "מהראן לאלה"
+   ],
+   "from": 2008,
+   "to": 2012,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_dff7d98add",
    "eid": "hapoel-tel-aviv:p_dff7d98add",
    "person_id": "pl_1b1cd54ba4",
@@ -2685,22 +2701,6 @@
     "FW"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_b10f839818",
-   "eid": "hapoel-tel-aviv:p_b10f839818",
-   "person_id": "pl_a1ff645f07",
-   "name": "Maharan Al-Lala",
-   "aliases": [
-    "מהראן לאלה"
-   ],
-   "from": 2008,
-   "to": 2012,
-   "pos": [
-    "FW"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -3942,6 +3942,22 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_ea964cf2b6",
+   "eid": "hapoel-tel-aviv:p_ea964cf2b6",
+   "person_id": "pl_46ebe32753",
+   "name": "Xande Silva",
+   "aliases": [
+    "שאנדה סילבה"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_27a3259923",
    "eid": "hapoel-tel-aviv:p_27a3259923",
    "person_id": "pl_751c2fa107",
@@ -3999,22 +4015,6 @@
    ],
    "from": 2023,
    "to": 2027,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_6b242a7f70",
-   "eid": "hapoel-tel-aviv:p_6b242a7f70",
-   "person_id": "pl_cb516aa514",
-   "name": "Loizos Loizou",
-   "aliases": [
-    "לויזוס לויזו"
-   ],
-   "from": 2025,
-   "to": 2026,
    "pos": [
     "MF"
    ],
@@ -4148,22 +4148,6 @@
    "to": 2027,
    "pos": [
     "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_ea964cf2b6",
-   "eid": "hapoel-tel-aviv:p_ea964cf2b6",
-   "person_id": "pl_46ebe32753",
-   "name": "Xande Silva",
-   "aliases": [
-    "שאנדה סילבה"
-   ],
-   "from": 2025,
-   "to": 2027,
-   "pos": [
-    "FW"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
   },
@@ -5039,6 +5023,20 @@
   },
   {
    "club": "panathinaikos",
+   "key": "wv-899ead659b",
+   "eid": "panathinaikos:wv-899ead659b",
+   "person_id": "pl_b3a69a5edf",
+   "name": "Maik Galakos",
+   "aliases": [],
+   "from": 1981,
+   "to": 1985,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
+  },
+  {
+   "club": "panathinaikos",
    "key": "wv-37dddd6720",
    "eid": "panathinaikos:wv-37dddd6720",
    "person_id": "pl_90040c3461",
@@ -5090,20 +5088,6 @@
    "to": 1986,
    "pos": [
     "DF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
-  },
-  {
-   "club": "panathinaikos",
-   "key": "wv-899ead659b",
-   "eid": "panathinaikos:wv-899ead659b",
-   "person_id": "pl_b3a69a5edf",
-   "name": "Maik Galakos",
-   "aliases": [],
-   "from": 1981,
-   "to": 1985,
-   "pos": [
-    "FW"
    ],
    "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
   },
@@ -5499,6 +5483,22 @@
   },
   {
    "club": "panathinaikos",
+   "key": "efstratios-apostolakis",
+   "eid": "panathinaikos:efstratios-apostolakis",
+   "person_id": "pl_315ffb3467",
+   "name": "Efstratios Apostolakis",
+   "aliases": [
+    "Stratos Apostolakis"
+   ],
+   "from": 1990,
+   "to": 1998,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
    "key": "jozef-wandzik",
    "eid": "panathinaikos:jozef-wandzik",
    "person_id": "pl_ab3e809c78",
@@ -5510,20 +5510,6 @@
     "GK"
    ],
    "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
-  },
-  {
-   "club": "panathinaikos",
-   "key": "wv-ef41526bcd",
-   "eid": "panathinaikos:wv-ef41526bcd",
-   "person_id": "pl_67f838a6f4",
-   "name": "Konstantinos Pavlopoulos",
-   "aliases": [],
-   "from": 1990,
-   "to": 1991,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg"
   },
   {
    "club": "panathinaikos",
@@ -5557,22 +5543,6 @@
   },
   {
    "club": "panathinaikos",
-   "key": "efstratios-apostolakis",
-   "eid": "panathinaikos:efstratios-apostolakis",
-   "person_id": "pl_315ffb3467",
-   "name": "Efstratios Apostolakis",
-   "aliases": [
-    "Stratos Apostolakis"
-   ],
-   "from": 1990,
-   "to": 1998,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
-  },
-  {
-   "club": "panathinaikos",
    "key": "wv-b60026990d",
    "eid": "panathinaikos:wv-b60026990d",
    "person_id": "pl_d69c34dc73",
@@ -5582,6 +5552,22 @@
    ],
    "from": 1991,
    "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "konstantinos-frantzeskos",
+   "eid": "panathinaikos:konstantinos-frantzeskos",
+   "person_id": "pl_eec68950a2",
+   "name": "Konstantinos Frantzeskos",
+   "aliases": [
+    "Kostas Frantzeskos"
+   ],
+   "from": 1990,
+   "to": 1993,
    "pos": [
     "MF"
    ],
@@ -5600,22 +5586,6 @@
     "MF"
    ],
    "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
-  },
-  {
-   "club": "panathinaikos",
-   "key": "konstantinos-frantzeskos",
-   "eid": "panathinaikos:konstantinos-frantzeskos",
-   "person_id": "pl_eec68950a2",
-   "name": "Konstantinos Frantzeskos",
-   "aliases": [
-    "Kostas Frantzeskos"
-   ],
-   "from": 1990,
-   "to": 1993,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg"
   },
   {
    "club": "panathinaikos",
@@ -6007,6 +5977,20 @@
   },
   {
    "club": "panathinaikos",
+   "key": "daniel-saric",
+   "eid": "panathinaikos:daniel-saric",
+   "person_id": "pl_48f4cc0d97",
+   "name": "Daniel Šarić",
+   "aliases": [],
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
    "key": "wv-fa0a4eec32",
    "eid": "panathinaikos:wv-fa0a4eec32",
    "person_id": "pl_f6030c48c6",
@@ -6044,22 +6028,6 @@
    "to": 2002,
    "pos": [
     "MF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
-  },
-  {
-   "club": "panathinaikos",
-   "key": "giannis-goumas",
-   "eid": "panathinaikos:giannis-goumas",
-   "person_id": "pl_25901fb1cf",
-   "name": "Giannis Goumas",
-   "aliases": [
-    "Yannis Goumas"
-   ],
-   "from": 1994,
-   "to": 2009,
-   "pos": [
-    "DF"
    ],
    "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
   },
@@ -6149,15 +6117,17 @@
   },
   {
    "club": "panathinaikos",
-   "key": "daniel-saric",
-   "eid": "panathinaikos:daniel-saric",
-   "person_id": "pl_48f4cc0d97",
-   "name": "Daniel Šarić",
-   "aliases": [],
-   "from": 2000,
-   "to": 2002,
+   "key": "giannis-goumas",
+   "eid": "panathinaikos:giannis-goumas",
+   "person_id": "pl_25901fb1cf",
+   "name": "Giannis Goumas",
+   "aliases": [
+    "Yannis Goumas"
+   ],
+   "from": 1994,
+   "to": 2009,
    "pos": [
-    "MF"
+    "DF"
    ],
    "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
   },
