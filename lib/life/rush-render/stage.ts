@@ -75,7 +75,7 @@ import {hallCamera} from './look/hallBowl'
 import {HALL, hallCornerLens, hallHeight, inHall, inHallWay} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {FIRST_TIME_CAST} from '@/lib/life/hood/firstTime'
-import {inStand as inGround, standHeight} from '@/lib/life/hood/places/stand'
+import {inStand as inGround, standHeight, underRoar} from '@/lib/life/hood/places/stand'
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
@@ -1788,7 +1788,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
             // at a goal everybody inside the ground has his arms up and is off the floor
             const cue = o.terraceCue?.()
             const inSong = !!o.terraceCalendar && !reduced && cue && performance.now()/1000 - cue.time < .8 && (p.x < -2 ? 0 : p.x > 2 ? 2 : 1) === cue.section
-            const up = (roarK > 0.25 || !!inSong) && !!level.hood?.stand && p.z < level.hood.stand.wallZ
+            const up = (roarK > 0.25 || !!inSong) && !!level.hood?.stand && underRoar(level.hood.stand, p.x, p.z)
             xf.userData.hop = up
             if (up) xf.position.y += Math.abs(Math.sin(t * 6.4 + i * 1.7)) * 0.14 * roarK
             if (p.cast) { const near = d2 < 6.8; p.meet = response!==null && !near ? THREE.MathUtils.damp(p.meet??0,0,6,dt) : near ? (p.meet ?? 0) + dt : Math.max(0, (p.meet ?? 0) - dt * 2) }

@@ -6,7 +6,7 @@ import {newLife} from '@/lib/life/hood/story/director'
 import {roomsOf} from '@/lib/life/hood/places/venue'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {hoodLevel} from '@/lib/life/hood/level'
-import {throughGate} from '@/lib/life/hood/places/stand'
+import {rowZ, throughGate, underRoar} from '@/lib/life/hood/places/stand'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
 
 describe('the ticket office sells this week’s match', () => {
@@ -35,7 +35,8 @@ describe('the ticket office sells this week’s match', () => {
     for (const id of ['hapoel-tel-aviv', 'panathinaikos']) {
       const h = cityLevel(hoodLevel({id, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')), 1).hood!, st = h.stand!
       expect(throughGate(st, 0, st.wallZ - 1), id).toBe(true); expect(throughGate(st, 0, st.wallZ + 1), id).toBe(false)
-      for (const v of Object.values(h.venues ?? {})) if (v) for (const z of [v.frontZ - v.dir, v.frontZ + v.dir]) expect(throughGate(st, v.door.x, z), id).toBe(false)
+      expect(underRoar(st, st.terrace.x1 - 0.2, rowZ(st, st.terrace.rows - 1)), id).toBe(true)
+      for (const v of Object.values(h.venues ?? {})) if (v) for (const z of [v.frontZ - v.dir, v.frontZ + v.dir]) expect(throughGate(st, v.door.x, z) || underRoar(st, v.door.x, z), id).toBe(false)
     }
   })
   it('every answer has its words', () => {

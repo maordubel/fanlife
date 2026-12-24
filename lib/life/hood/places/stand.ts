@@ -58,6 +58,8 @@ export const inStand = (p: StandPlan, x: number, z: number) => standFloor(p).som
 /** he is through the gate: on the stand's own floor and past the line of its wall (in the real city whole streets lie past
  *  that line, so the line alone tore his ticket beside the ticket office: seen in a photograph, 24.12.2026) */
 export const throughGate = (p: StandPlan, x: number, z: number) => z < p.wallZ && inStand(p, x, z)
+/** somebody who jumps when the terrace does: a man between the wall and the pitch, the width of the terrace, and nobody in the street behind */
+export const underRoar = (p: StandPlan, x: number, z: number) => z < p.wallZ && z > p.pitch.z1 && x >= p.terrace.x0 && x <= p.terrace.x1
 /** the height of a terrace row's tread (row 0 is the first below the walkway) and of a far row */
 export const rowY = (p: StandPlan, row: number) => -(row + 1) * p.terrace.riser
 export const rowZ = (p: StandPlan, row: number) => p.terrace.z0 - (row + 0.5) * p.terrace.depth
