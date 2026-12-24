@@ -120,7 +120,9 @@ function puffed(m: Cloth, k: Cell, w: number, h: number, deep: number, fine: num
 function pile(m: Cloth, k: Cell, w: number, d: number, n: number, seed: number): void {
   const H = 0.036, r = 0.017
   for (let i = 0; i < n; i++) { const y0 = i * H, off = Math.sin(seed * 7 + i * 2.3) * 0.008, sh = k.tone.clone().multiplyScalar(0.86 + 0.1 * ((i + seed) % 3)), ww = w * (1 - (i % 2) * 0.02)
-    m.plain(1, 10, (s, t) => { const a = -Math.PI / 2 + t * Math.PI * 2; const cz = Math.cos(a) >= 0 ? d / 2 - r : -d / 2 + r; return [(s - 0.5) * ww + off, y0 + r + Math.sin(a) * r, cz + Math.cos(a) * r] }, sh)
+    // each fold shows a strip of its own cloth, from under the chest
+    const lit = new THREE.Color().setScalar(0.88 + 0.06 * ((i + seed) % 3)), v0 = k.v0 + (k.v1 - k.v0) * (0.1 + 0.05 * (i % 4))
+    m.sheet(1, 10, (s, t) => { const a = -Math.PI / 2 + t * Math.PI * 2; const cz = Math.cos(a) >= 0 ? d / 2 - r : -d / 2 + r; return [(s - 0.5) * ww + off, y0 + r + Math.sin(a) * r, cz + Math.cos(a) * r] }, (s, t) => [k.u0 + (k.u1 - k.u0) * (0.3 + 0.4 * s), v0 + (k.v1 - k.v0) * 0.08 * Math.abs(t * 2 - 1)], lit)
     for (const sd of [-1, 1]) m.plain(1, 1, (s, t) => [sd * ww / 2 + off, y0 + 0.002 + t * (2 * r - 0.004), (s - 0.5) * (d - 0.01) * -sd], sh.clone().multiplyScalar(0.85)) }
   const y = n * H + 0.003, u = (s: number) => k.u0 + (k.u1 - k.u0) * (0.27 + 0.46 * s), v = (t: number) => k.v0 + (k.v1 - k.v0) * (0.42 + 0.56 * t)
   m.sheet(6, 6, (s, t) => [(s - 0.5) * w * 0.98, y + 0.008 * Math.sin(Math.PI * s) * Math.sin(Math.PI * t), (0.5 - t) * d * 0.96], (s, t) => [u(s), v(t)], WHITE)
@@ -135,6 +137,12 @@ function cap(m: Cloth, crown: THREE.Color, peak: THREE.Color): void {
   m.plain(12, 6, (s, t) => { const a = s * Math.PI * 2, b = t * Math.PI / 2; return [Math.cos(a) * Math.cos(b) * 0.092, Math.sin(b) * 0.115, -Math.sin(a) * Math.cos(b) * 0.108] }, crown)
   m.plain(8, 2, (s, t) => { const a = Math.PI * (0.1 + 0.8 * s), r = 0.09 + t * 0.085; return [Math.cos(a) * (0.09 + t * 0.005), 0.012 - t * 0.02 * Math.sin(a) , Math.sin(a) * r + t * 0.012] }, peak, true)
   m.box(-0.008, 0.008, 0.113, 0.121, -0.008, 0.008, peak)
+}
+/** a printed bucket hat: the crown, its flat top and the brim, each from its own part of the photograph */
+function bucket(m: Cloth, k: Cell): void {
+  const at = (s: number, v: number): [number, number] => { const a = Math.abs(((s * 2 + 0.5) % 1) * 2 - 1); return [k.u0 + (k.u1 - k.u0) * (0.24 + 0.52 * a), k.v0 + (k.v1 - k.v0) * v] }
+  const ring = (r0: number, y0: number, v0: number, r1: number, y1: number, v1: number, c: THREE.Color) => m.sheet(20, 2, (s, t) => { const a = s * Math.PI * 2, r = r0 + (r1 - r0) * t; return [Math.sin(a) * r, y0 + (y1 - y0) * t, Math.cos(a) * r * 1.08] }, (s, t) => at(s, v0 + (v1 - v0) * t), c)
+  ring(0.15, 0.004, 0.06, 0.098, 0.045, 0.34, WHITE); ring(0.098, 0.045, 0.4, 0.084, 0.125, 0.93, WHITE); ring(0.084, 0.125, 0.93, 0, 0.128, 0.7, new THREE.Color(0.94, 0.94, 0.94))
 }
 function scarf(m: Cloth, k: Cell, w: number, h: number): void {
   for (const sd of [1, -1]) m.sheet(4, 10, (s, t) => [(s - 0.5) * w, -h * (1 - t) * (sd > 0 ? 1 : 0.88), sd * (0.018 + 0.012 * Math.sin(t * 3)) + Math.sin(s * 9 + t * 4) * 0.006], (s, t) => [k.u0 + (k.u1 - k.u0) * s, k.v0 + (k.v1 - k.v0) * t], sd > 0 ? WHITE : new THREE.Color(0.8, 0.8, 0.8), sd < 0)
@@ -151,6 +159,7 @@ function model(m: Cloth, good: FloorGood, k: Cell, c: GoodsColours, room: {kind:
   if (room.kind === 'fold') { pile(m, k, Math.min(0.42, room.w), 0.32, room.deep + 1, seed); return }
   if (f === 'scarf') { scarf(m, k, 0.17, room.h); return }
   if (f === 'cap' && !good.src) { cap(m, new THREE.Color(c.p), new THREE.Color(c.s)); return }
+  if (f === 'cap' && /\/bucket\./.test(good.src!)) { bucket(m, k); return }
   if (room.kind === 'frame') { const own = f === 'frame'
     if (own) { const s = fit(k, room.w, room.h), b = m.n; m.sheet(1, 1, (u, v) => [(u - 0.5) * s.w, (v - 0.5) * s.h, 0.026], (u, v) => [k.u0 + (k.u1 - k.u0) * u, k.v0 + (k.v1 - k.v0) * v], WHITE); m.box(-s.w / 2 + 0.004, s.w / 2 - 0.004, -s.h / 2 + 0.004, s.h / 2 - 0.004, 0, 0.024, ink); void b }
     else framed(m, k, f === 'poster' ? Math.min(room.w, room.h * k.ar + 0.02) : room.w, room.h, ink, f === 'poster' ? WHITE : new THREE.Color(c.tag), f === 'poster' ? 1 : 0.84)
@@ -185,6 +194,22 @@ export function createShopGoods(o: {scene: THREE.Scene; plan: ShopPlan; lite: bo
     g.drawImage(k.c, x + pad, y + pad); const e = 0.6
     return {u0: (x + pad + x0 + e) / size, u1: (x + pad + x1 - e) / size, v0: 1 - (y + pad + y1 - e) / size, v1: 1 - (y + pad + y0 + e) / size, ar: (x1 - x0) / (y1 - y0), tone: k.tone} }
 
+  /** the full rails, the piles and the shelves: what is for sale on the slots, again, so nothing in the shop is a nameless shirt */
+  function restock(m: Cloth): void {
+    const can = [...new Map(list.map(p => [srcOf(p.good), p.good])).values()].filter(g => cells.has(srcOf(g))), all = can.filter(g => GARMENT.has(g.form)), heads = can.filter(g => g.form === 'cap'), season = [...all.filter(g => g.form === 'shirt'), ...all]
+    // a pale tee and a coloured one by turns, so a rail is never one long white row
+    const pale = all.filter(g => { const t = cells.get(srcOf(g))!.tone; return Math.min(t.r, t.g, t.b) > 0.45 }), deep = all.filter(g => !pale.includes(g)), cloths = pale.length && deep.length ? Array.from({length: Math.max(pale.length, deep.length)}, (_, i) => [deep[i % deep.length]!, pale[i % pale.length]!]).flat() : all
+    const steel = new THREE.Color(0.62, 0.63, 0.66); for (const b of plan.stock!.bars) m.box(b.x - 0.011, b.x + 0.011, b.y - 0.011, b.y + 0.011, b.z0, b.z1, steel)
+    const nth = {rail: 0, pile: 0, head: 0, dress: 0}
+    for (const s of plan.stock!.places) { const i = nth[s.kind]++, of = s.kind === 'head' ? heads : s.kind === 'dress' ? season : cloths; if (!of.length) continue
+      // on a rail three of a kind hang together; a pile is one design
+      const g = of[(s.kind === 'rail' ? Math.floor(i / 3) : s.kind === 'pile' ? i * 3 + (i >> 3) : i) % of.length]!, k = cells.get(srcOf(g))!, b = m.n
+      if (s.kind === 'pile') pile(m, k, 0.32, 0.27, s.n, i)
+      else if (s.kind === 'rail') { const f = fit(k, 0.6, 0.76); garment(m, k, f.w, f.h, -0.04, 0.05, lite ? 4 : 6, WHITE); m.box(-0.004, 0.004, -0.06, 0.012, -0.004, 0.004, steel) }
+      else if (s.kind === 'dress') { const f = fit(k, 0.74, 0.8); garment(m, k, f.w, f.h, 0.05, 0.17, lite ? 8 : 12, WHITE) }
+      else model(m, g, k, C, {kind: 'cap', w: 0.3, h: 0.3, deep: 0}, 6, i)
+      m.place(b, s.world.x, s.y, s.world.z, s.face + (s.kind === 'dress' ? 0 : Math.sin(i * 7.3) * 0.05)) }
+  }
   function rebuild(): void {
     if (!mat || gone) return
     const m = new Cloth(white), fine = lite ? 8 : 12, on = new Set<string>()
@@ -193,7 +218,8 @@ export function createShopGoods(o: {scene: THREE.Scene; plan: ShopPlan; lite: bo
       // the second and third of the same behind it on the hook, turned a little
       if (s.kind === 'hang') { const b = m.n; model(m, p.good, k, C, room, 4, i); m.place(b, s.x - Math.sin(s.face) * 0.11, s.y, s.z - Math.cos(s.face) * 0.11, s.face + 0.05) }
       // the low rail under the wall is the same goods again, stock behind the display (looked at, never a claim of how many)
-      if (s.kind === 'hang') { const b = m.n; model(m, p.good, k, C, {...room, h: 0.66, w: 0.56}, 5, i); m.place(b, s.x, plan.y + 0.99, s.z, s.face) } })
+      if (s.kind === 'hang' && !plan.stock) { const b = m.n; model(m, p.good, k, C, {...room, h: 0.66, w: 0.56}, 5, i); m.place(b, s.x, plan.y + 0.99, s.z, s.face) } })
+    if (plan.stock) restock(m)
     shown = on
     if (stock) { scene.remove(stock); stock.geometry.dispose(); stock = null }
     if (!m.n) return

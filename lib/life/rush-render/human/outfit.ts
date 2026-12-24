@@ -145,6 +145,20 @@ const soft = (w: number, h: number, d: number, e = 0.42) => { const g = new THRE
 const shade = (hex: string, f: number) => '#' + [1, 3, 5].map(i => clamp(Math.round(parseInt(hex.slice(i, i + 2), 16) * f), 0, 255).toString(16).padStart(2, '0')).join('')
 
 /** every piece of an outfit, cut to this body; null when there is nothing to sew */
+/** a bucket hat of printed cloth: a flat crown, a sloping wall and a short brim turned down, on his head and hair. The picture goes twice round it, its middle at the front */
+export function bucketHat(B: Body): THREE.BufferGeometry {
+  const k = B.k, y0 = B.y.brow + 0.014 * k, y1 = B.crown + 0.02 * k, nu = 40, head = Math.max(0, B.bones.indexOf('head')), pos: number[] = [], uv: number[] = [], idx: number[] = [], p = V(0, 0, 0), cz = B.head.cz(0)
+  // from the brim's edge in, up the wall, over the top: how high, how far out, how much of the head's own outline is left, where in the picture
+  const rows: [number, number, number, number][] = [[-0.046, 0.05, 1, 0.3], [-0.03, 0.037, 1, 0.36], [-0.011, 0.021, 1, 0.43], [0, 0.012, 1, 0.47], [0.25, 0.012, 0.99, 0.55], [0.5, 0.01, 0.97, 0.64], [0.75, 0.007, 0.94, 0.73], [0.93, 0.004, 0.9, 0.8], [1, 0, 0.82, 0.84], [1.02, 0, 0.45, 0.92], [1.025, 0, 0, 0.99]]
+  // the wall is as wide as the widest of the head and hair under it, so nothing comes through it
+  const wide = Array.from({length: nu + 1}, (_, i) => { const th = (i / nu * 2 - 1) * PI; let r = 0; for (let q = 0; q <= 6; q++) r = Math.max(r, B.head.r(y0 + (B.crown - y0) * q / 6, th)); return r })
+  for (const [h, out, keep, v] of rows) for (let i = 0; i <= nu; i++) { const th = (i / nu * 2 - 1) * PI, r = (wide[i]! * (h > 0 ? 1 - 0.07 * Math.min(1, h) : 1) + out * k) * keep, y = h <= 0 ? y0 + h * k * (1 - 0.3 * Math.max(0, Math.cos(th))) : y0 + (y1 - y0) * h
+    p.set(Math.sin(th) * r, y, cz + Math.cos(th) * r); pos.push(p.x, p.y, p.z); uv.push(0.5 + th / PI, v) }
+  for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + nu + 1; idx.push(a, a + 1, b, b, a + 1, b + 1) }
+  const n = pos.length / 3, g = new THREE.BufferGeometry(), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4); for (let i = 0; i < n; i++) { si[i * 4] = head; sw[i * 4] = 1 }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g
+}
+
 export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color, lite: boolean, /** the top is the jersey's own garment: it stands further off him than his clothes do */ loose = false): THREE.BufferGeometry | null {
   const C = new Cutter(B, tone, lite), {k, y, trunk: T} = B
   const palm = (side: 1 | -1) => { const l = B.arms[side === 1 ? 0 : 1]!, d = l.c.clone().sub(l.b).normalize(); return {side, bone: side === 1 ? 'hand_l' : 'hand_r', at: l.c.clone().addScaledVector(d, 0.085 * k), d, /** a frame whose −y runs down the hand: a thing hanging from it hangs when the arm does */ q: new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), d)} }

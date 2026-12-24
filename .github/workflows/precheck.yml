@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy: {fail-fast: false, matrix: {part: [1, 2, 3, 4]}}
-    env: {NODE_OPTIONS: --max-old-space-size=6144}
+    env: {NODE_OPTIONS: --max-old-space-size=9216}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
   static:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: {NODE_OPTIONS: --max-old-space-size=6144}
+    env: {NODE_OPTIONS: --max-old-space-size=9216}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

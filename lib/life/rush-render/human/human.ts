@@ -387,7 +387,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     const out = wearAll(h, a), y = x.year?.() ?? null
     if(a.id==='look-hta-neighbour')out.delete('Acc_glasses_round')
     // an outfit says what is on his head; his own face (moustache, beard, glasses) stays his
-    if (h.o.outfit) { for (const w of [...out]) if (/^Acc_(cap|beanie|backpack|apron)/.test(w)) out.delete(w) }
+    if (h.o.outfit) { for (const w of [...out]) if ((h.o.outfit.only ? h.o.outfit.hat && /^Acc_(cap|beanie)/.test(w) : /^Acc_(cap|beanie|backpack|apron)/.test(w))) out.delete(w) }
     for (const w of out) if (!wornIn(w, y) || h.o.drop?.includes(w)) out.delete(w)
     return out
   }
@@ -474,7 +474,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // a look wears its own clothes in its own colours: only a plain body takes the club's top and a borrowed skin and hair
       if (a.look && !(o.rank===0 && (nm==='tint_top'||nm==='tint_trim'))) { /* as dressed */ }
       // a shirt holds its colour at dusk by a small fixed lift (skin.ts CLOTH_LIFT), never by glowing (it was 0.4, scaled up by the lamps)
-      else if (o.outfit && (/^tint_/.test(nm) || nm.includes('_clothes'))) { /* the outfit's own cloth (dressOutfit.ts) */ }
+      else if (o.outfit && !o.outfit.only && (/^tint_/.test(nm) || nm.includes('_clothes'))) { /* the outfit's own cloth (dressOutfit.ts) */ }
       else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { clothLift(c.color.set(o.top), 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { clothLift(c.color.set(tc), 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
@@ -533,7 +533,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         })
       }
       // Only civilian tops. The original wearer, colour policy and decade still choose the palette.
-      if (signature && nm === 'tint_top' && o.rank !== 0 && !o.outfit) {
+      if (signature && nm === 'tint_top' && o.rank !== 0 && (!o.outfit || o.outfit.only)) {
         const base = m.material as THREE.MeshStandardMaterial
         m.material = mat('cut|' + who + '|' + base.uuid + '|' + m.geometry.uuid, base, c => {
           detail(c, x.lite, 'cloth')
@@ -545,7 +545,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         m.material = mat('bib|' + base.uuid + '|' + m.geometry.uuid, base, c => stewardBib(c, m.geometry))
       }
       // last, over every finish: the cloth under a raised arm
-      if (nm === 'tint_top' && (!a.look || a.id.startsWith('look-hero')) || nm === 'tint_trim' && !a.look) if (!o.outfit) openSleeves(m.material as THREE.MeshStandardMaterial)
+      if (nm === 'tint_top' && (!a.look || a.id.startsWith('look-hero')) || nm === 'tint_trim' && !a.look) if (!o.outfit || o.outfit.only) openSleeves(m.material as THREE.MeshStandardMaterial)
       if (x.lite) m.castShadow = false
       // (the kit's tongue lies over the teeth: an open mouth showed it before them. What is behind the teeth is mouth.ts)
       if (/Tongue/.test(n.name + (n.parent?.name ?? ''))) { tongues.push(m); return }
@@ -556,7 +556,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
     for (const m of tongues) m.removeFromParent()
-    if(o.outfit){ /* the outfit has its own */ }
+    if(o.outfit && !o.outfit.only){ /* the outfit has its own */ }
     else if(a.look)accessories(model,a.id,x.lite,period(a.id))
     else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
     { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
@@ -612,7 +612,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     model.visible = h.skinned
     h.carries = !!o.outfit?.pieces.some(p => IN_HAND.has(p.id)); h.drum = !!o.outfit?.pieces.some(p => p.id === 'drum')
     let own2: OwnShirt | null = null
-    if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; if (d.shirt) own2 = {neck: o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check' ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
+    if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
     if (o.jersey || own2) dressJersey(h, a, model, portraitId, own2)
   }
   // a shirt fitted to a body is kept: he changes shirts more often than he changes bodies
@@ -623,7 +623,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     const fit = fitFor(a.height), tops: THREE.SkinnedMesh[] = [], skins: THREE.SkinnedMesh[] = []
     model.traverse(n => { const m = n as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const nm = (m.material as THREE.Material).name; if (COVERED.test(nm)) tops.push(m); else if (m.name === 'Body') skins.push(m) })
     const host = skins[0] ?? tops[0]; if (!host) return
-    const arms = longSleeved(tops)
+    // the store's sweatshirt: a round-necked body of its own, and his look's own sleeves sewn to it at the shoulder
+    const sweat = !want && !!own2?.outfit.print, arms = !sweat && longSleeved(tops)
     // his bones as he was built, before any clip moved them
     model.updateMatrixWorld(true)
     const inv = model.matrixWorld.clone().invert(), bones: THREE.Bone[] = []; model.traverse(n => { if ((n as THREE.Bone).isBone) bones.push(n as THREE.Bone) })
@@ -642,7 +643,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       for (const piece of shirt.pieces) {
         if (piece.name === 'kit_skin') { if (skin) put(piece, skin); continue }
         // a plain cut on a body that came in long sleeves: the same garment in the outfit's own cloth
-        if (!j.tex) { if (own2) { const f = tailorOf.frame(own2.who); if (f) { const sm = put(piece, tailorOf.topMat(own2.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, piece.name === 'kit_collar', tailorOf.under(own2.who, own2.outfit))); sm.geometry = tailorOf.coated(piece.name + j.neck, sm, own2.who, model) } } continue }
+        if (!j.tex) { if (own2) { const f = tailorOf.frame(own2.who); if (f) { const sm = put(piece, tailorOf.topMat(own2.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, piece.name === 'kit_collar', tailorOf.under(own2.who, own2.outfit), sweat ? 0.24 : undefined)); sm.geometry = tailorOf.coated(piece.name + j.neck, sm, own2.who, model) } } continue }
         const tex = j.tex
         put(piece, mat(`jersey|${h.o.kitKey}|${tex.uuid}|${piece.name}`, JERSEY_CLOTH, c => {
           c.name = piece.name; c.map = tex; c.emissiveMap = tex; lift(c, CLOTH_LIFT, '#ffffff'); knit(c, x.lite)
@@ -653,11 +654,21 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         for (const piece of bare.pieces) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|bare`; let g = fitted.get(key); if (!g) { g = fitPiece(piece, names, rest, scale); g = keep(cloth ? underSleeve(g, names, rest, cloth, scale) : g); fitted.set(key, g) }
           const sm = new THREE.SkinnedMesh(h.o.outfit && /shorts|skirt/.test(h.o.outfit.bottom.cut) ? noAnkles(g, 0.5 * a.height / 1.75) : g, skin); sm.name = piece.name; sm.frustumCulled = false; sm.castShadow = !x.lite; sm.receiveShadow = !x.lite; sm.bind(skel, new THREE.Matrix4()); model.add(sm) } }
       // his own bare arms: what the sleeve covers is not drawn, so no elbow comes through the cloth when he moves
-      else if (cloth) for (const m of skins) { const i = m.skeleton.bones.findIndex(b => b.name === 'upperarm_l'), n = names.indexOf('upperarm_l'); if (i < 0 || n < 0) continue
+      else if (cloth && !sweat) for (const m of skins) { const i = m.skeleton.bones.findIndex(b => b.name === 'upperarm_l'), n = names.indexOf('upperarm_l'); if (i < 0 || n < 0) continue
         const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|own|${m.id}`; let g = fitted.get(key); if (!g) { g = keep(underSleeve(m.geometry, names, rest, cloth, scale, rest[n]!.clone().multiply(m.skeleton.boneInverses[i]!).multiply(m.bindMatrix))); fitted.set(key, g) } m.geometry = g }
-      for (const m of tops) m.visible = false
+      // under a sweatshirt his own chest and shoulders are not drawn: the open neck of the shirt he came in would show through
+      if (sweat) for (const m of skins) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|limbs|${m.id}`; let g = fitted.get(key); if (!g) { g = limbsOnly(m); fitted.set(key, g) } m.geometry = g }
+      for (const m of tops) { const f = sweat ? tailorOf.frame(own2!.who) : null; if (f && m.geometry.getAttribute('aCoat')) m.material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012); else m.visible = false }
+      if (sweat) model.traverse(n => { if (n.name === 'outfit_sleeve') { const f = tailorOf.frame(own2!.who); if (f) (n as THREE.Mesh).material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012) } })
     }).catch(e => warnOnce('jersey', e))
     inflight.set(p, h); void p.finally(() => inflight.delete(p))
+  }
+  /** a body without its chest, its neck and its upper arms */
+  function limbsOnly(m: THREE.SkinnedMesh): THREE.BufferGeometry {
+    const src = m.geometry, I = src.index, J = src.getAttribute('skinIndex'), W = src.getAttribute('skinWeight'), under = m.skeleton.bones.map(b => /^(spine|clavicle|neck|upperarm)/.test(b.name)), idx: number[] = []
+    const hid = (v: number) => { let w = 0; for (let k = 0; k < 4; k++) if (under[J.getComponent(v, k)]) w += W.getComponent(v, k); return w > 0.5 }
+    for (let i = 0; i < (I ? I.count : J.count); i += 3) { const t = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q); if (!t.some(hid)) idx.push(...t) }
+    const o = keep(new THREE.BufferGeometry()); for (const [n, at] of Object.entries(src.attributes)) o.setAttribute(n, at); o.morphAttributes = src.morphAttributes; o.morphTargetsRelative = src.morphTargetsRelative; o.setIndex(idx); return o
   }
   /** the bare arms' piece has his ankles in it too: under shorts the leg is whole already (outfit.ts → bareLeg) */
   function noAnkles(g: THREE.BufferGeometry, y: number): THREE.BufferGeometry {
@@ -699,7 +710,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const map = (sm.material as THREE.MeshStandardMaterial).map ?? null, o = h.o
       const top = look ? '#ffffff' : '#' + new THREE.Color(o.top).lerp(WHITE, 0.12).getHexString()
       const trim = look ? '#ffffff' : o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString())
-      const fit = o.outfit, legs = fit ? [fit.bottom.a, /shorts|skirt/.test(fit.bottom.cut) ? '#dcae90' : fit.bottom.a] as const : null, key = `lod|${map?.uuid ?? 'none'}|${top}|${trim}|${legs ?? ''}`
+      const fit = o.outfit?.only ? null : o.outfit, legs = fit ? [fit.bottom.a, /shorts|skirt/.test(fit.bottom.cut) ? '#dcae90' : fit.bottom.a] as const : null, key = `lod|${map?.uuid ?? 'none'}|${top}|${trim}|${legs ?? ''}`
       let mat = mats.get(key)
       if (!mat) {
         const m = keep(new THREE.MeshStandardMaterial({map, vertexColors: true, roughness: 0.85}))

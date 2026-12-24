@@ -76,4 +76,6 @@ export type Outfit = {
   shoes: string | null
   pieces: readonly {id: PieceId; a: string; b: string}[]
   hat: boolean; scarf: boolean; idle?: IdleKind
+  /** the FAN LIFE store's own line (life/store/prints.ts): a sweatshirt's, a hat's and a tee's design */ print?: string; hatPrint?: string; teePrint?: string
+  /** only these go on: his trousers, his shoes and everything else he came in stay */ only?: boolean
 }

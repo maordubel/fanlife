@@ -20,7 +20,8 @@ const TAKES: Record<SlotKind, readonly FloorForm[]> = {
   hang: ['tee', 'hoodie', 'jacket', 'tote', 'shirt'], dress: ['hoodie', 'jacket', 'tee', 'shirt'], fold: ['tee', 'hoodie', 'jacket', 'towel', 'shirt'],
   cap: ['cap'], shelf: ['mug', 'pillow', 'puzzle', 'case', 'book', 'sticker', 'other'], scarf: ['scarf'], frame: ['frame', 'poster'],
 }
-export const goodOfItem = (i: Item): FloorGood => ({key: i.key, form: i.type === 'shirt' ? 'shirt' : i.id, src: i.type === 'shirt' ? i.kit.src : null, real: null, item: i})
+const PRINT_FORM = {tee: 'tee', sweat: 'hoodie', bucket: 'cap'} as const
+export const goodOfItem = (i: Item): FloorGood => ({key: i.key, form: i.type === 'shirt' ? 'shirt' : i.type === 'print' ? PRINT_FORM[i.garment] : i.id, src: i.type === 'shirt' ? i.kit.src : i.type === 'print' ? i.src : null, real: null, item: i})
 export const goodOfReal = (r: RealGood): FloorGood => ({key: r.key, form: r.form, src: r.pic, real: r, item: null})
 /** a real product takes at most this share of a kind's slots: the store's own shelves never empty of in-game goods */
 export const REAL_SHARE = 0.5
@@ -38,10 +39,13 @@ export function fillSlots(shop: ShopId, slots: readonly ShopSlot[], store: Store
   }
   const win = store.window?.item ?? null, wall = [...(win ? [win as Item] : []), ...store.wall.filter(i => i.key !== win?.key)].filter(i => i.type === 'shirt').map(goodOfItem)
   const acc = (id: 'scarf' | 'cap') => { const a = store.accessories.find(x => x.id === id); return a ? goodOfItem(a) : null }
-  let i = 0
+  // the store's own designs and the seasons' shirts by turns, a design first; hats among the caps
+  const own = store.prints.filter(x => x.garment !== 'bucket').map(goodOfItem), rail = own.length ? Array.from({length: Math.max(own.length, wall.length) * 2}, (_, n) => { const l = n % 2 && wall.length ? wall : own; return l[(n >> 1) % l.length]! }) : wall
+  const hats = store.prints.filter(x => x.garment === 'bucket').map(goodOfItem), capAcc = acc('cap'), heads = [...hats, ...(capAcc ? [capAcc] : [])]
+  let i = 0, h = 0
   for (const s of [...slots].sort((a, b) => Number(!!b.lead) - Number(!!a.lead))) {
     if (out.has(s.id)) continue
-    const g = s.kind === 'scarf' ? acc('scarf') : s.kind === 'cap' || s.kind === 'shelf' ? acc('cap') : wall.length ? wall[i++ % wall.length]! : null
+    const g = s.kind === 'scarf' ? acc('scarf') : s.kind === 'cap' || s.kind === 'shelf' ? heads[h++ % Math.max(1, heads.length)] ?? null : rail.length ? rail[i++ % rail.length]! : null
     if (g) out.set(s.id, g)
   }
   return slots.flatMap(slot => { const good = out.get(slot.id); return good ? [{slot, good}] : [] })

@@ -52,7 +52,7 @@ export function horizonRise(heightM: number, km: number, glyph: string): number 
  * of the pines along its edge, light and dark woods down its side and bare rock towards the top. One flat green sheet of it
  * filled a quarter of the sky over the terrace (24.12.2026). `x`, `y` in the drawing's own units; `k` 0 dark wood, 1 light.
  */
-const HILL_COLS = 72, HILL_ROWS = 14
+const HILL_COLS = 84, HILL_ROWS = 32
 const wooded = (part: {tone: string; pts: readonly (readonly [number, number])[]}, km: number) => part.tone === 'hill' && km < 4
 const wood = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) }
 export function hillGrid(pts: readonly (readonly [number, number])[]): {x: number; y: number; k: number; rock: number}[][] {
@@ -62,9 +62,9 @@ export function hillGrid(pts: readonly (readonly [number, number])[]): {x: numbe
     return (v(i, j) * (1 - s) + v(i + 1, j) * s) * (1 - t) + (v(i, j + 1) * (1 - s) + v(i + 1, j + 1) * s) * t }
   return Array.from({length: HILL_COLS + 1}, (_, c) => {
     const x = x0 + (x1 - x0) * c / HILL_COLS, w = (x1 - x0) / 5, round = (at(Math.max(x0, x - w / 3)) + at(x) * 2 + at(Math.min(x1, x + w / 3))) / 4
-    const edge = c === 0 || c === HILL_COLS, h = edge ? 0 : Math.max(0.4, at(x), round) + wood(c * 3.1) * high * 0.025 // never under the drawn outline: the chapel, the cross stand on it
+    const edge = c === 0 || c === HILL_COLS, h = edge ? 0 : Math.max(0.4, at(x), round) + wood(c * 3.1) * high * 0.035 // never under the drawn outline: the chapel, the cross stand on it
     return Array.from({length: HILL_ROWS + 1}, (_, r) => { const y = h * r / HILL_ROWS
-      return {x, y, k: Math.min(1, Math.max(0, soft(x * 0.32, y * 0.5 + 9) * 0.75 + wood(c * 7.7 + r * 13.1) * 0.35)), rock: Math.max(0, Math.min(1, (y / high - 0.62) * 2.2)) * (soft(x * 0.5 + 40, y * 0.6) > 0.45 ? 1 : 0.25)} })
+      return {x, y, k: Math.min(1, Math.max(0, (soft(x * 0.32, y * 0.5 + 9) - 0.5) * 1.1 + 0.22 + wood(c * 7.7 + r * 13.1) * 0.62)), rock: Math.max(0, Math.min(1, (y / high - 0.62) * 2.2)) * (soft(x * 0.5 + 40, y * 0.6) > 0.45 ? 1 : 0.25)} })
   })
 }
 
@@ -133,9 +133,9 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
     for (const part of d.parts) {
       if (wooded(part, l.km)) {
         const g = hillGrid(part.pts), P = (q: {x: number; y: number}) => [cx + t.x * q.x * sc, q.y * sc - 2, cz + t.z * q.x * sc]
-        const tone = (a: {k: number; rock: number}) => '#' + col.set('#3f5a3c').lerp(HILL_LIGHT, a.k).lerp(HILL_ROCK, a.rock * 0.55).getHexString()
+        const tone = (a: {k: number; rock: number}) => '#' + col.set('#2b4530').lerp(HILL_LIGHT, a.k).lerp(HILL_ROCK, a.rock * 0.55).getHexString()
         for (let c = 0; c < g.length - 1; c++) for (let r = 0; r < g[c]!.length - 1; r++) { const A = g[c]![r]!, B = g[c + 1]![r]!, C = g[c + 1]![r + 1]!, D = g[c]![r + 1]!, [ta, tb, tc, td] = [tone(A), tone(B), tone(C), tone(D)] as const
-          tri(P(A), P(B), P(C), ta, hz * 0.62, 0, k, tb, tc); tri(P(A), P(C), P(D), ta, hz * 0.62, 0, k, tc, td) }
+          tri(P(A), P(B), P(C), ta, hz * 0.46, 0, k, tb, tc); tri(P(A), P(C), P(D), ta, hz * 0.46, 0, k, tc, td) }
         continue
       }
       const pts = part.pts.map(([x, y]) => new THREE.Vector2(x, y)), tris = THREE.ShapeUtils.triangulateShape(pts, [])

@@ -12,6 +12,11 @@ describe('Cloud Run bundle (12.11.2026)',()=>{
  it('builds the browser bundle with the public Supabase key, or the site falls back to the device-only preview',()=>{
   expect(wf).toMatch(/NEXT_PUBLIC_SUPABASE_ANON_KEY: \$\{\{ vars\.NEXT_PUBLIC_SUPABASE_ANON_KEY \|\| 'eyJ/)
  })
+ it('the deploy builds with the memory CI proves the build with: 6 GB ran out in the type check, after CI had passed at 9 (25.12.2026)',()=>{
+  const heap=(f:string)=>[...readFileSync(f,'utf8').matchAll(/max-old-space-size=(\d+)/g)].map(m=>Number(m[1]))
+  const ci=Math.max(...heap('.github/workflows/ci.yml'))
+  for(const f of ['.github/workflows/deploy-cloudrun.yml','Dockerfile'])expect(Math.max(...heap(f)),f).toBeGreaterThanOrEqual(ci)
+ })
 })
 
 describe('Google Cloud stays on the free tier (24.12.2026, rule cloud-free-tier)',()=>{

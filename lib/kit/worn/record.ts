@@ -34,7 +34,7 @@ export type Paint =
   | ['sides', string, number, number?]
   /** woven into the cloth, tone on tone: kind, size, strength (− darker, + lighter) */
   | ['weave', 'bars' | 'hoops' | 'check' | 'diamond', number, number]
-export type Mark = {k: 'crest' | 'maker' | 'sponsor' | 'patch' | 'star'; /** a file of `public/`, a colour picture or a white mask */ f: string; /** its middle, and its width */ x: number; y: number; w: number; /** height over width */ r: number; /** the ink a white mask is printed in */ ink?: string; on?: 'back' | 'left' | 'right'}
+export type Mark = {k: 'crest' | 'maker' | 'sponsor' | 'patch' | 'star' | /** a picture printed over the whole cloth (a FULL PRINT of our shop), under the seams and every badge */ 'print'; /** a file of `public/`, a colour picture or a white mask */ f: string; /** its middle, and its width */ x: number; y: number; w: number; /** height over width */ r: number; /** the ink a white mask is printed in */ ink?: string; on?: 'back' | 'left' | 'right' | /** a print only: the strip of the collar, filled */ 'collar'}
 /** how sure the archive is of this shirt: checked by eye against the owner's drawing or a photograph; a drawing measured from a catalogue; a drawing from a description */
 export type Grade = 'checked' | 'catalogue' | 'drawn'
 export type WornKit = {
