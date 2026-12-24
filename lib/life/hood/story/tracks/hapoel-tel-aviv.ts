@@ -9,6 +9,11 @@ import {get, go} from './types'
 import {by, careful, t} from './kit'
 
 export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978, stations: [
+  // 7 (chapter 5 of the approved story, docs/life/direction/universal/1-childhood-youth.md): the storm takes the aerial in the
+  // middle of an away match (canon 6A: Dad went alone in the rain, the transistor died half an hour in) and the building goes
+  // quiet round one radio. The roofs are one run (acts3d/roof.ts).
+  {n: 'the-roof', year: 1985, giver: ['neighbour', 'neighbour'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial'], keep: null, flags: ['story:roof'], fail: 'none', turnAfterGame: true, until: 11,
+    ways: [{id: 'ladder', steps: [t('neighbour')]}, {id: 'tape', steps: [get('home', 'tape'), t('mate')]}], choices: ['tell', 'rain']},
   {n: 'how-many', year: 1990, giver: ['amit', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['fanzine-deadline', 'radio-dial'], keep: 'double-board', fail: 'soft',
     // Pilot B (story/knowing.ts): three ways of knowing the other ground — Dad's radio in his ear, another radio two rows down,
     // the board kept from what the terrace passes along — and the news reported, checked or passed on. No television.
@@ -21,7 +26,7 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
   // shut first and the second half (late, its own entry), or the set at home with Dad, who does not do basketball but does
   // his son (the canon's television). The final itself is never played: the walk after is.
   {n: 'cup-stall', year: 1993, giver: ['efi', 'mate'], place: 'kiosk', where: 'street', day: 'matchday', verbs: ['late-shift', 'ticket-desk'], keep: null, flags: ['track:hta:stall'], fail: 'soft',
-    ways: [{id: 'hand-it-over', steps: [t('kiosk'), t('mate')]}, {id: 'close-it', steps: [get('kiosk', 'bag', 2), t('kiosk')], challenge: careful(2)}, {id: 'tv-with-dad', steps: [t('dad'), go('home')]}], choices: ['shut-it', 'trust-him']},
+    ways: [{id: 'hand-it-over', steps: [t('kiosk'), t('mate')]}, {id: 'close-it', steps: [get('kiosk', 'bag', 2), t('kiosk')], challenge: careful(2)}, {id: 'tv-with-dad', steps: [go('home'), t('dad')], stays: true}], choices: ['shut-it', 'trust-him']},
   // Pilot C (1996–97): his father's gate (the family stand, the long side) or his friends' (the end behind the goal, rule
   // life-stand-gates): two places, two sounds (cinema/gate.ts),
   // and the Double remembers which (feel/voice.ts → CALLBACKS). The gate numbers stay off the glass until the owner says them.
@@ -31,7 +36,7 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
   // ticket, Dad's car with the Gate 7 men, or the radio somewhere else (the army, a shift): arriving at the penalties and
   // listening elsewhere each close on their own. In the shoot-out he controls breath and looking, never the kicks.
   {n: 'sixteen-years', year: 1999, giver: ['ofir', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['penalty-wall', 'four-sightlines'], keep: 'cup-ticket', fail: 'soft',
-    ways: [{id: 'stand-with-him', steps: [t('mate'), go('ground')], challenge: careful(2)}, {id: 'early', steps: [t('kiosk'), go('ground')]}, {id: 'dads-car', steps: [t('dad'), go('ground')]}, {id: 'elsewhere', steps: [t('neighbour'), go('home')]}], choices: ['tell-it', 'let-him-hear', 'turn-away']},
+    ways: [{id: 'stand-with-him', steps: [t('mate'), go('ground')], challenge: careful(2)}, {id: 'early', steps: [t('kiosk'), go('ground')]}, {id: 'dads-car', steps: [t('dad'), go('ground')]}, {id: 'elsewhere', steps: [go('home'), t('neighbour')], stays: true}], choices: ['tell-it', 'let-him-hear', 'turn-away']},
   // 11B-a (2000): a small ground in the Hatikva quarter, where a draw is enough. How and with whom he arrives matters more
   // than the score: Dad's hand among the Gate 7 men, or the away end's steps with the Gate 5 lot. First the night's duty
   // (the strap of Dad's watch is gone: he tapes it, the watch he finds Dad by), then across town to the ground: Dad's

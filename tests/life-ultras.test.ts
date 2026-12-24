@@ -4,9 +4,9 @@
  * that playing well beats tapping, and that nothing dangerous is ever a boy's.
  */
 import {describe, expect, it} from 'vitest'
-import {ALLEY_RUN, SNEAK_DEF, STOREROOM, brought, sneakStart, sneakStep, sneakTap, type SneakS} from '@/lib/life/hood/acts3d/sneak'
+import {ALLEY_RUN, RAID_SLIP, SNEAK, SNEAK_DEF, STOREROOM, brought, sneakStart, sneakStep, sneakTap, type SneakS} from '@/lib/life/hood/acts3d/sneak'
 import {CONVOY_DEF, arrived, convoyInput, convoyStart, convoyStep, convoyTap, couldCome} from '@/lib/life/hood/acts3d/convoy'
-import {FIRE_AGE, MARCH_DEF, WALK, marchStart, marchStep, marchTap, strike, walking, type MarchS} from '@/lib/life/hood/acts3d/march'
+import {alone, FIRE_AGE, MARCH_DEF, WALK, marchStart, marchStep, marchTap, strike, walking, type MarchS} from '@/lib/life/hood/acts3d/march'
 import {WAKE_DEF, wakeStart, wakeStep, wakeTap} from '@/lib/life/hood/acts3d/wake'
 import {ACT_FROM, ULTRAS, QUIET, ULTRA_JOBS, broughtTo, ultraAsk, ultraDone, ultraEffects, ultraOf, ultraV, ultraYes, ultraNo, withUltra, type UltraJob} from '@/lib/life/hood/story/ultras'
 import {STANDING, TIRED_OF_ASKING} from '@/lib/life/hood/story/call'
@@ -69,6 +69,21 @@ describe('LIFE · the big nights played', () => {
     for (const seed of SEEDS) for (const v of ['gear', 'pyro', 'friend']) { const s = ends(sneakStart({act: ALLEY_RUN, seed, v}), sneakStep, (x, i) => { if (i % 15 === 0) sneakTap(x) }); expect(brought(s), `${v} ${seed}`).toBe(s.pals.length); expect(SNEAK_DEF.stars(s)).toBe(2) }
     for (const seed of SEEDS) { const s = ends(sneakStart({act: STOREROOM, seed}), sneakStep, (x, i) => { if (i % 15 === 0) sneakTap(x) }); expect(['quiet', 'chased']).toContain(SNEAK_DEF.result(s).flags['act:storeroom-raid:how']) }
   })
+  it('being seen is each job’s own event: the alleys cut back, the steward walks him out of it, the storeroom runs after him (court 12)', () => {
+    // he stands in the first torch and does not move
+    const seen = (o: Parameters<typeof sneakStart>[0]) => { const s = sneakStart(o), says = new Set<string>(); const w = s.watch[0]!; if (s.phase === 'doors') s.phase = 'sneak'; for (let i = 0; i < 90 && !s.seen; i++) { w.route = [{u: 0, v: 9, s: 99, face: Math.PI}]; w.i = 0; w.at = {u: 0, v: 9}; w.face = Math.PI; w.to = null; s.blocks = []; s.at = {u: 0, v: 6.5}; sneakStep(s, DT) } expect(s.seen).toBe(1); const then = s.phase; for (let i = 0; i < 60; i++) { sneakStep(s, DT); const q = SNEAK_DEF.say!(s); if (q) says.add(q.key) } return {s, then, says} }
+    for (const v of ['gear', 'pyro', 'friend']) { const {s, then} = seen({act: ALLEY_RUN, seed: 2, v}); expect(then).toBe('seen'); expect(s.phase, v).toBe('sneak'); expect(s.at).toEqual(s.safe[0]) }
+    const slip = seen({act: RAID_SLIP, seed: 2}); expect(slip.says).toContain('story.act3d.sneak.say.walk'); expect(slip.s.at.v).toBeGreaterThan(6); ends(slip.s, sneakStep); expect(SNEAK_DEF.result(slip.s).flags['script:F09:raid']).toBe('caught')
+    expect(seen({act: STOREROOM, seed: 2}).then).toBe('chase')
+    // nobody saw him and he never went: that is not being caught
+    expect(SNEAK_DEF.result(ends(sneakStart({act: RAID_SLIP, seed: 2}), sneakStep)).flags['script:F09:raid']).toBe('refused')
+  })
+  it('the boxes go gear’s own way, and the bag clinks when he doubles his pace (court 42)', () => {
+    const gear = sneakStart({act: ALLEY_RUN, seed: 4, v: 'gear'}), pyro = sneakStart({act: ALLEY_RUN, seed: 4, v: 'pyro'}); expect(pyro.blocks).toEqual(gear.blocks); expect(pyro.watch.map(w => w.route)).toEqual(gear.watch.map(w => w.route))
+    const run = (v: string, far: number) => { const s = sneakStart({act: ALLEY_RUN, seed: 4, v}); let loud = 0; for (let i = 0; i < 60; i++) { s.pull = {u: 0, v: far}; sneakStep(s, DT); loud = Math.max(loud, ...s.rings.map(r => r.r)) } return {s, loud} }
+    const fast = run('pyro', 6), slow = run('pyro', 2); expect(fast.s.clink).toBeGreaterThan(0); expect(fast.loud).toBe(SNEAK.clinkR); expect(SNEAK_DEF.say!(fast.s)).toEqual({key: 'story.act3d.sneak.say.clink', who: 'mate'}); expect(slow.s.clink).toBeLessThan(0)
+    expect(run('gear', 6).loud).toBeLessThan(SNEAK.clinkR); expect(SNEAK_DEF.scene(pyro)).toMatchObject({loot: [{k: 'bag'}, {k: 'box'}, {k: 'box'}]})
+  })
   it('one door shows it is theirs, and only one', () => { for (const seed of SEEDS) { const s = sneakStart({act: STOREROOM, seed}) as SneakS; expect(s.clue.filter(c => c === 'paint' || c === 'cloth')).toHaveLength(1); expect(['paint', 'cloth']).toContain(s.clue[s.right]) } })
   it('the bikes: led carelessly fewer arrive than led well', () => {
     let wild = 0, well = 0
@@ -82,6 +97,13 @@ describe('LIFE · the big nights played', () => {
     let even = 0, hasty = 0; for (const seed of SEEDS) { even += beat(WALK.sweet, seed).most; hasty += beat(0.2, seed).most } expect(even).toBeGreaterThan(hasty)
     const dad = ends(marchStart({seed: 4, v: 'dad'}) as MarchS, marchStep, (s, i) => { if (i % 12 === 0) marchTap(s) }); expect(dad.lit).toBeNull(); expect(MARCH_DEF.scene(dad)).toMatchObject({k: 'march'}); expect(walking(dad)).toBeGreaterThan(10)
     expect(MARCH_DEF.result(dad).flags['crew:day:march']).toBeUndefined()
+    // half way his father stops to listen: eight claps of his own, and on the ninth they come back in on his beat (the court, 18)
+    const s = marchStart({seed: 4, v: 'dad'}), hand = () => MARCH_DEF.cast(s)[0]!.pose.reachL; let drums = 0
+    while (!s.solo) marchStep(s, DT); expect(s.along).toBeGreaterThan(s.len / 2 - 0.1); expect(alone(s)).toBe(true); expect(hand()).toBeUndefined(); expect(MARCH_DEF.say!(s)).toEqual({key: 'story.act3d.march.say.listen', who: 'dad'})
+    for (let n = 1; n <= 9; n++) { expect(alone(s)).toBe(true); strike(s); if (n < 9) for (let i = 0; i < 24; i++) drums += marchStep(s, DT).filter(e => e === 'drum').length }
+    expect(drums).toBe(0); expect(alone(s)).toBe(false); expect(hand()).toBeTruthy(); expect(s.drumT - s.t).toBeCloseTo(WALK.dadBeat, 5); expect(s.misses).toBe(0)
+    // and if the boy stops too, his father begins again
+    const q = marchStart({seed: 4, v: 'dad'}); while (!q.solo) marchStep(q, DT); for (let t = 0; t < WALK.wait + 0.2; t += DT) marchStep(q, DT); expect(alone(q)).toBe(false); expect(q.over).toBe(0)
   })
   it('three in the morning ends by itself, with a hotel awake for whoever plays', () => { for (const seed of SEEDS) { const s = ends(wakeStart({seed}), wakeStep, (x, i) => { if (i % 15 === 0) wakeTap(x) }); expect(WAKE_DEF.stars(s)).toBeGreaterThanOrEqual(1); expect(Object.keys(WAKE_DEF.result(s).flags)).toContain('act:derby-eve:hotel') } })
 })

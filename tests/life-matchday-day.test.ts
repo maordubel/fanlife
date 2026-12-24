@@ -289,8 +289,11 @@ describe('C · a match night is the whole day: getting there, the gate, his plac
         else expect(phases, `${n}/${a.id}`).toEqual([...DAY_PHASES])
       }
     }
-    // only no-ticket's radio stays away from the ground (no ticket, the kiosk's crate), and it never walks there
-    expect(MISSIONS.flatMap(m => m.approaches.filter(a => a.stays).map(a => `${m.id}/${a.id}`))).toEqual(['no-ticket/radio'])
+    // of the big nights only no-ticket's radio stays away from the ground (no ticket, the kiosk's crate), and it never walks there.
+    // Four other ways end where they are sent: two of the club's track that are lived away from the match by their own words
+    // (the final on Dad's television, sixteen years heard elsewhere), and the two of the evening he is turned back at the gate
+    expect(MISSIONS.flatMap(m => m.approaches.filter(a => a.stays).map(a => `${m.id}/${a.id}`)).sort()).toEqual(['hta-cup-stall/tv-with-dad', 'hta-sixteen-years/elsewhere', 'no-ticket/radio', 'ul06-gate/accept', 'ul06-gate/radio'])
+    expect(NIGHTS.flatMap(n => missionById(n)!.approaches.filter(a => a.stays).map(a => `${n}/${a.id}`))).toEqual(['no-ticket/radio'])
     expect(stepsOf(missionById('no-ticket')!, 'radio').some(s => gr(s as never))).toBe(false)
     // no night is open any more: the promise is kept at the match (owner, 22.12.2026, rule life-football-first), every
     // way of it ends at the ground and is held at the barrier to the whistle

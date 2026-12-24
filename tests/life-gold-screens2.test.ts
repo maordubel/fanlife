@@ -43,11 +43,8 @@ describe('U35 · Last Square: Aim and Hold and release', () => {
     expect(tilePower(s)).toBeCloseTo(0.5, 1); s.t += 0.45; expect(tilePower(s)).toBeCloseTo(1, 1)
     tileHold(s, false); expect(s.moving).toBe(true); expect(s.vel).toBeCloseTo(2.5, 1)
   })
-  it('the controls carry the bible’s labels and work through the shell', () => {
-    expect(controlsOf('tile-flick').map(c => HANDS_WORDS[c.label])).toEqual(['Aim', 'Hold and release'])
-    const s = newAct('tile-flick' as never, {seed: 2}) as unknown as Tile
-    actControl(s as never, 'power', true); s.t += 0.3; expect(controlValue(s as never, 'power')!).toBeGreaterThan(0)
-    actControl(s as never, 'power', false); expect(s.moving).toBe(true)
+  it('its controls: a step to a side, and a push that is held and let go', () => {
+    expect(controlsOf('tile-flick').map(c => c.id)).toEqual(['left', 'push', 'right']); expect(ACTS3D_WORDS[controlsOf('tile-flick')[1]!.label]).toBe('Hold, let go')
   })
 })
 
@@ -78,15 +75,16 @@ describe('U32 · the city map', () => {
   })
 })
 
-import {kickAim, kickCharge, kickHold, type KickS} from '@/lib/life/hood/acts3d/kick'
+import {chargeOf, type CapsS} from '@/lib/life/hood/acts3d/caps'
 import {newAct3d} from '@/lib/life/hood/acts3d'
+import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
 
-describe('U35 · Last Square in the street (the kerb kick): the same two controls', () => {
-  it('Aim steps across; the hold charges and the release strikes', () => {
-    const s = newAct3d('tile-flick' as never, {seed: 3}) as unknown as KickS
-    kickAim(s); expect(s.uAim).toBeCloseTo(0.4)
-    kickHold(s, true); s.t += 0.45; expect(kickCharge(s)).toBeCloseTo(0.5, 1)
-    kickHold(s, false); expect(s.shots).toBe(1); expect(s.ball.rest).toBe(false)
-    expect(actControl(s as never, 'power', true)).toEqual([])
+describe('U35 · Last Square in the yard (the bottle caps): the same two controls', () => {
+  it('a side steps the aim; the hold charges and the release pushes', () => {
+    const s = newAct3d('tile-flick' as never, {seed: 3}) as unknown as CapsS
+    actControl(s as never, 'right', true); expect(s.aim!.a).toBeGreaterThan(0)
+    actControl(s as never, 'push', true); s.t += 0.6; expect(controlValue(s as never, 'push')).toBeCloseTo(chargeOf(s)); expect(chargeOf(s)).toBeGreaterThan(0.1)
+    actControl(s as never, 'push', false); expect(s.phase).toBe('slide'); expect(s.left[0]).toBe(2)
+    expect(actControl(s as never, 'push', true)).toEqual([])
   })
 })

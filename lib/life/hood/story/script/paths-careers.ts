@@ -42,14 +42,14 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB04 · radio commentator (entry: PLAYER.02, live in three) */
   ...career('JOB04', {first: 'player-live', until: UNTIL.midlife}, [
     ['radio-clean-channel', '2', 26, NEIGHBOUR, 'ground', [['the-mic', [go('ground'), t('neighbour', 'channel')]], ['the-cable', [get('kiosk', 'battery'), go('ground')]]],
-      [['wait-for-it', [sf('JOB04', 'goal', 'waited')]], ['jump', [sf('JOB04', 'goal', 'early')]]], [], 'radio-dial', 'late-shift'],
+      [['wait-for-it', [sf('JOB04', 'goal', 'waited')]], ['jump', [sf('JOB04', 'goal', 'early')]]], [], 'radio-dial', 'radio-dial'],
     ['radio-late-sub', '3', 27, NEIGHBOUR, 'ground', [['the-board', [go('ground'), t('neighbour', 'sub')]], ['the-clock', [go('pitch'), go('ground')]]],
-      [['correct-it', [sf('JOB04', 'call', 'corrected'), {rep: 1}]], ['let-it-go', [sf('JOB04', 'call', 'uncorrected')]]], [keep('headphones')], 'radio-dial', 'ticket-desk'],
+      [['correct-it', [sf('JOB04', 'call', 'corrected'), {rep: 1}]], ['let-it-go', [sf('JOB04', 'call', 'uncorrected')]]], [keep('headphones')], 'radio-dial', 'touchline-mic'],
   ]),
   /* JOB08 · photographer (entry: PRESS.02, who was cropped out) */
   ...career('JOB08', {first: 'press-cropped', until: UNTIL.life}, [
     ['photo-refusal', '2', 30, MATE, 'ground', [['raise-it', [go('ground'), t('mate', 'refuse')]], ['the-wide-one', [get('kiosk', 'tape'), go('ground')]]],
-      [['lower', [sf('JOB08', 'refusal', 'respected'), bond('mate', 2)]], ['shoot', [sf('JOB08', 'refusal', 'ignored')]]], [], 'one-exposure', 'one-exposure'],
+      [['lower', [sf('JOB08', 'refusal', 'respected'), bond('mate', 2)]], ['shoot', [sf('JOB08', 'refusal', 'ignored'), bond('mate', -2)]]], [], 'one-exposure', 'one-exposure'],
     ['photo-reunion', '3', 31, NEIGHBOUR, 'ground', [['the-family', [go('ground'), t('neighbour', 'reunion')]], ['step-back', [go('corner'), go('ground')]]],
       [['whole', [sf('JOB08', 'frame', 'whole'), keep('reunion-print')]], ['tight', [sf('JOB08', 'frame', 'cropped')]]], [], 'one-exposure', 'one-exposure'],
   ]),
@@ -63,7 +63,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB27 · supporter documentary producer (entry: PRESS.02) */
   ...career('JOB27', {first: 'press-cropped', until: UNTIL.life}, [
     ['doc-rebuild', '2', 31, ELDER, 'school', [['shoes-and-ticket', [get('home', 'ticket'), t('neighbour', 'rebuild')]], ['room-tone', [go('ground'), go('school')]]],
-      [['rebuild', [sf('JOB27', 'cut', 'rebuilt')]], ['blur-it', [sf('JOB27', 'cut', 'used-anyway')]]], [], 'one-exposure', 'programme-hunt'],
+      [['rebuild', [sf('JOB27', 'cut', 'rebuilt')]], ['blur-it', [sf('JOB27', 'cut', 'used-anyway')]]], [], 'one-exposure', 'kit-detective'],
     ['doc-screening', '3', 32, ELDER, 'school', [['the-screening', [go('school'), t('neighbour', 'screen')]], ['the-chairs', [get('home', 'bag'), go('school')]]],
       [['keep-dispute', [sf('JOB27', 'screen', 'both-memories'), {rep: 2}]], ['smooth-it', [sf('JOB27', 'screen', 'smoothed')]]], [keep('screening-ticket')], 'who-was-there', null],
   ]),
@@ -84,7 +84,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
     ['steward-spots', '2', 23, NEIGHBOUR, 'ground', [['the-corridor', [go('ground'), t('neighbour', 'corridor')]], ['the-sign', [go('pitch'), go('ground')]]],
       [['legal', [sf('JOB06', 'spots', 'clear')]], ['squeeze', [sf('JOB06', 'spots', 'blocked')]]], [], 'four-sightlines', 'four-sightlines'],
     ['steward-escort', '3', 24, NEIGHBOUR, 'ground', [['the-meeting-point', [go('ground'), t('neighbour', 'escort')]], ['the-gate', [go('corner'), go('ground')]]],
-      [['walk-them', [sf('JOB06', 'escort', 'walked'), {rep: 2}]], ['point', [sf('JOB06', 'escort', 'pointed')]]], [keep('steward-bib')], 'find-my-people', 'four-journeys'],
+      [['walk-them', [sf('JOB06', 'escort', 'walked'), {rep: 2}]], ['point', [sf('JOB06', 'escort', 'pointed'), {rep: -1}]]], [keep('steward-bib')], 'find-my-people', 'concourse-walk'],
   ]),
   /* JOB12 · matchday travel coordinator (LOYAL.03, AWAY.01, then the last rider home) */
   ...career('JOB12', {first: 'away-the-list', until: UNTIL.life}, [
@@ -94,7 +94,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB15 · supporter liaison (entry: AWAY.02) */
   ...career('JOB15', {first: 'away-other-table', until: UNTIL.life}, [
     ['liaison-explain', '2', 30, NEIGHBOUR, 'ground', [['both-gates', [go('ground'), t('neighbour', 'gates')]], ['the-notice', [get('kiosk', 'paper'), go('ground')]]],
-      [['private', [sf('JOB15', 'complaint', 'protected'), {rep: 1}]], ['name-him', [sf('JOB15', 'complaint', 'exposed')]]], [], 'ticket-desk', 'ticket-desk'],
+      [['private', [sf('JOB15', 'complaint', 'protected'), {rep: 1}]], ['name-him', [sf('JOB15', 'complaint', 'exposed')]]], [], 'ticket-desk', 'concourse-walk'],
     ['liaison-verify', '3', 31, NEIGHBOUR, 'ground', [['in-person', [go('ground'), t('neighbour', 'verify')]], ['by-phone', [get('kiosk', 'phonecard'), go('ground')]]],
       [['checked', [sf('JOB15', 'remedy', 'verified'), {rep: 1}]], ['assumed', [sf('JOB15', 'remedy', 'assumed')]]], [keep('liaison-card')], 'find-my-people', null],
   ]),

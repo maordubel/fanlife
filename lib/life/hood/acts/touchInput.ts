@@ -1,4 +1,5 @@
 import {actInput, type ActCue, type ActState, type Pt} from './acts'
+import {rackAt} from './arcs'
 import {dialDigit, holeAt, type Dial} from './cards'
 type Pick = {p:Pt; finger:number; t:number; moved:boolean; second:boolean}
 export type Grip = {start?:Pick; selected?:Pt; phase?:string}
@@ -31,12 +32,13 @@ export function handleTouch(s:ActState,g:Grip,k:'down'|'move'|'up'|'cancel',p:Pt
     return actInput(s,{k:'down',t,p:{x:.08+.13*(x+.5),y:.12+.169*(y+.5)}})
   }
   if(a==='crest-kit'&&o.phase==='rack'&&k==='up'){
-    const col=Math.round((p.x-.14)/.145),row=Math.round((p.y-.25)/.16)
-    if(col>=0&&col<=5&&row>=0&&row<=3)p={x:.14+col*.145,y:.25+row*.16}
+    // a finger beside a shirt means the shirt
+    const near=Array.from({length:6},(_,n)=>rackAt(n)).sort((x,y)=>Math.hypot(x.x-p.x,x.y-p.y)-Math.hypot(y.x-p.x,y.y-p.y))[0]!
+    if(Math.hypot(near.x-p.x,near.y-p.y)<.16)p=near
   }
   const send=(kind:'down'|'move'|'up',q:Pt)=>actInput(s,{k:kind,p:q,t})
   if(g.phase!==o.phase){g.phase=o.phase;g.selected=undefined}
-  const twice=pair.has(a)||((a==='chalk-goal'||a==='cup-table')&&o.phase==='place')||(a==='crest-kit'&&o.phase==='crest')||(a==='crate-shift'&&o.phase==='split')
+  const twice=pair.has(a)||((a==='chalk-goal'||a==='cup-table')&&o.phase==='place')||(a==='crest-kit'&&o.phase==='crest')
   if(k==='down'){
     if(g.start)return []
     const second=!!g.selected&&twice&&o.held!=null

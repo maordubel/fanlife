@@ -10,10 +10,13 @@
  * Money is the coins act's own model (whole units, a washer among them): no fare of any year is claimed as fact.
  * Pure and deterministic; drawn from the card's ink and the close-up look's palette.
  */
+import {headFont} from '../../../type'
 import type {ActCue, ActResult, Pt} from '../acts'
 import {bark, registerAct, type ExtraState} from '../registry'
+import {place} from './ground'
+import {sprite} from './sprites'
 import {LOOK} from './look'
-import {alpha, coin, disc, grain, lin, noShadow, rr, shade, vignette} from './paint'
+import {alpha, coin, disc, grain, lin, noShadow, rr, shade, texture, vignette} from './paint'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 
@@ -87,41 +90,38 @@ registerAct<Fare>({
   draw: (g, W, H, s, ink, now, fx) => {
     const u = W / 720, X = (x: number) => x * W, Y = (y: number) => y * H
     const shake = fx?.reduced || s.out ? 0 : Math.sin(now * 38) * 1.6 * u
-    // inside the bus at the door: the windscreen and the street outside, the driver's side
-    g.fillStyle = lin(g, 0, 0, 0, Y(0.34), [[0, ink.b3], [1, ink.bg]]); g.fillRect(0, 0, W, Y(0.34))
-    g.globalAlpha = 0.6; for (let k = 0; k < 7; k++) { g.fillStyle = k % 2 ? ink.b2 : LOOK.night; g.fillRect(X(k * 0.15), Y(0.12 + (k % 3) * 0.03), X(0.13), Y(0.22)) } g.globalAlpha = 1
+    // in the doorway of the bus: the street through the windscreen, the driver at the wheel, his desk and the fare box
+    place(g, W, H, fx, 0.4); g.fillStyle = lin(g, 0, 0, 0, Y(0.34), [[0, alpha(LOOK.night, 0.1)], [1, alpha(LOOK.night, 0.55)]]); g.fillRect(0, 0, W, Y(0.36))
     g.save(); g.translate(shake, 0)
-    g.fillStyle = LOOK.chromeDark; g.fillRect(0, Y(0.33), W, 14 * u)
-    // the dashboard and the fare box, the tray in front of it
-    g.fillStyle = lin(g, 0, Y(0.34), 0, H, [[0, LOOK.bakeliteHi], [0.3, LOOK.bakelite], [1, LOOK.room]]); g.fillRect(0, Y(0.34), W, H - Y(0.34))
-    shade(g, 18 * u, 10 * u, 0.6); rr(g, X(0.52), Y(0.24), X(0.3), Y(0.17), 12 * u); g.fillStyle = lin(g, 0, Y(0.24), 0, Y(0.41), [[0, LOOK.chrome], [1, LOOK.chromeDark]]); g.fill(); noShadow(g)
+    shade(g, 20 * u, 0, 0.6); g.fillStyle = LOOK.bakelite; g.fillRect(X(0.905), -H, X(0.045), Y(1.4)); g.fillRect(-W, -Y(0.075), W * 3, 30 * u); noShadow(g)
+    sprite(g, 'f-big', X(0.23), Y(0.5), {h: Y(0.62), tint: LOOK.coat1})
+    g.lineCap = 'round'; g.strokeStyle = LOOK.bakelite; g.lineWidth = 26 * u; shade(g, 16 * u, 8 * u, 0.6); g.beginPath(); g.ellipse(X(0.23), Y(0.4), X(0.23), Y(0.075), 0, 0, Math.PI * 2); g.stroke(); noShadow(g); g.strokeStyle = alpha(LOOK.white, 0.16); g.lineWidth = 5 * u; g.beginPath(); g.ellipse(X(0.23), Y(0.392), X(0.23), Y(0.075), 0, Math.PI * 1.05, Math.PI * 1.9); g.stroke()
+    // the desk: steel worn by a million coins
+    shade(g, 24 * u, -8 * u, 0.55); g.fillStyle = lin(g, 0, Y(0.38), 0, H, [[0, LOOK.steel], [0.06, LOOK.steelDark], [1, LOOK.night]]); g.fillRect(0, Y(0.38), W, H - Y(0.38)); noShadow(g); texture(g, '/life/rush/tex/concrete-albedo.webp', 0, Y(0.38), W, H - Y(0.38), 0.45, 'soft-light')
+    shade(g, 18 * u, 10 * u, 0.6); rr(g, X(0.5), Y(0.235), X(0.34), Y(0.185), 14 * u); g.fillStyle = lin(g, 0, Y(0.24), 0, Y(0.42), [[0, LOOK.chrome], [1, LOOK.chromeDark]]); g.fill(); noShadow(g)
     // the fare on the box: one box per unit, filled as it is paid
     const paid = paidOf(s)
     for (let k = 0; k < s.fare; k++) { const bw = X(0.26) / s.fare; g.fillStyle = k < paid ? ink.accent : LOOK.inkDark; rr(g, X(0.54) + k * bw, Y(0.27), bw - 4 * u, Y(0.04), 3 * u); g.fill() }
-    g.fillStyle = LOOK.inkDark; g.font = `700 ${Math.round(44 * u)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(s.fare), X(0.67), Y(0.36))
+    g.fillStyle = LOOK.inkDark; g.font = headFont(Math.round(44 * u)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(s.fare), X(0.67), Y(0.36))
     // the tray: a dish of steel; it glows while a coin is held
     const ty = Y(FARE.tray.y), tr = X(FARE.tray.r)
     g.save(); g.translate(X(FARE.tray.x), ty); g.scale(1, 0.8)
     disc(g, 0, 0, tr, LOOK.chromeDark); disc(g, 0, -tr * 0.04, tr * 0.88, lin(g, 0, -tr, 0, tr, [[0, LOOK.chromeHi], [1, LOOK.chrome]]))
     if (s.held !== null) { g.globalAlpha = 0.25 + 0.15 * Math.sin(now * 7); disc(g, 0, 0, tr * 0.88, ink.accent); g.globalAlpha = 1 }
     g.restore()
-    // the driver: shoulder, arm and his hand on the door lever
-    g.fillStyle = LOOK.denim; rr(g, X(0.02), Y(0.36), X(0.3), Y(0.28), 30 * u); g.fill()
-    g.fillStyle = LOOK.skin; rr(g, X(0.24), Y(0.42), X(0.12), Y(0.05), 18 * u); g.fill()
-    g.fillStyle = LOOK.chromeDark; g.fillRect(X(0.35), Y(0.4), X(0.02), Y(0.1))
     // the doors: the clock is how far they have come in from the sides
     const k = 1 - doorsLeft(s) / s.doors
-    g.fillStyle = ink.b2; g.fillRect(0, Y(0.6), X(0.03 + 0.1 * k), Y(0.2)); g.fillRect(X(0.97 - 0.1 * k), Y(0.6), X(0.03 + 0.1 * k), Y(0.2))
+    for (const m of [0, 1]) { const w1 = X(0.02 + 0.13 * k), x0 = m ? W - w1 : 0; shade(g, 20 * u, 0, 0.6); g.fillStyle = lin(g, x0, 0, x0 + w1, 0, m ? [[0, LOOK.steelHi], [1, LOOK.steelDark]] : [[0, LOOK.steelDark], [1, LOOK.steelHi]]); g.fillRect(m ? x0 : -W, -H, m ? W * 2 : W + w1, H * 3); noShadow(g); g.fillStyle = LOOK.bakelite; g.fillRect(m ? x0 - 8 * u : w1, -H, 8 * u, H * 3) }
     g.restore()
     const hurry = doorsLeft(s) <= FARE.goodS && !s.done
     g.fillStyle = hurry ? ink.accent : ink.line; g.globalAlpha = hurry ? 0.6 + 0.4 * Math.sin(now * 10) : 1; g.fillRect(X(0.06), Y(0.965), X(0.88) * (doorsLeft(s) / s.doors), 10 * u); g.globalAlpha = 1
-    // the palm, open, the coins in it (and those already in the tray)
-    g.fillStyle = lin(g, 0, Y(0.72), 0, H, [[0, LOOK.skinHi], [1, LOOK.skinShade]]); g.beginPath(); g.ellipse(X(0.36), Y(0.84), X(0.32), Y(0.11), 0, 0, Math.PI * 2); g.fill()
+    // his palm, open, the coins in it (and those already in the tray)
+    sprite(g, 'palm-boy', X(0.12), Y(0.86) + X(0.56), {h: X(1.12), rot: Math.PI / 2})
     const order = [...s.coins].sort((a, b) => (a.id === s.held ? 1 : 0) - (b.id === s.held ? 1 : 0))
     for (const c of order) {
       const r = (c.v >= 5 ? 38 : c.v === 2 ? 33 : c.washer ? 30 : 28) * u, held = c.id === s.held
       coin(g, X(c.p.x), Y(c.p.y) - (held ? 12 * u : 0), r, c.washer ? 'washer' : c.v >= 5 ? 'silver' : 'copper', {lift: held ? 1 : 0, seed: c.id, tilt: c.paid ? 0.4 : 0})
-      if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.6); g.font = `700 ${Math.round(r * 0.8)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), X(c.p.x), Y(c.p.y) - (held ? 12 * u : 0)) }
+      if (!c.washer) { g.fillStyle = alpha(LOOK.inkDark, 0.6); g.font = headFont(Math.round(r * 0.8)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c.v), X(c.p.x), Y(c.p.y) - (held ? 12 * u : 0)) }
     }
     if (s.out === 'missed') { g.globalAlpha = 0.5; g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H); g.globalAlpha = 1 }
     vignette(g, W, H, 0.45); grain(g, W, H, 0.035)

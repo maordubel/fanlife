@@ -14,6 +14,10 @@ export const PANATHINAIKOS: Track = {club: 'panathinaikos', key: 'pao', born: ti
   // 7: an away night on the radio; Dad's own circled page from his youth comes out of the drawer, and the boy starts his
   {n: 'circle', year: 1985, giver: ['kobi', 'dad'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial', 'fanzine-deadline'], keep: 'circled-note', fail: 'none',
     ways: [{id: 'start-again', steps: [get('home', 'paper'), t('dad')]}, {id: 'copy', steps: [t('dad')]}], choices: ['keep-page', 'throw-it']},
+  // 7, the autumn after (chapter 5 of the approved story): an away night, the storm, one radio for the whole building, and
+  // the last aerial two roofs away (acts3d/roof.ts)
+  {n: 'the-roof', year: 1985, giver: ['neighbour', 'neighbour'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial'], keep: null, flags: ['story:roof'], fail: 'none', turnAfterGame: true, until: 11,
+    ways: [{id: 'ladder', steps: [t('neighbour')]}, {id: 'tape', steps: [get('home', 'tape'), t('mate')]}], choices: ['tell', 'rain']},
   // 9: at the ground with Dad, the night the away defeat is turned round
   {n: 'first-to-see', year: 1987, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-sightlines', 'find-my-people'], keep: 'away-note', fail: 'missed-moment',
     ways: [{id: 'rail', steps: [go('ground'), t('dad')], challenge: by('kickoff', 110)}, {id: 'rows', steps: [get('home', 'paper'), go('ground')]}], choices: ['his-hand', 'whole-page']},

@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {colourAt, isYellow, kitCard, kitWearOf, loadKitWear, paintKit, readKit, _forgetKits, type KitLook, type Paint2D} from '@/lib/life/hood/kitWear'
+import {colourAt, isYellow, kitCard, kitWearOf, loadKitWear, noYellow, paintKit, readKit, _forgetKits, type KitLook, type Paint2D} from '@/lib/life/hood/kitWear'
+import {isYellow as isYellowRgb} from '@/lib/isYellow'
 import type {HoodThings} from '@/lib/life/hood/things'
 
 const FB = {main: '#1d4fa0', second: '#ffffff'}
@@ -97,5 +98,14 @@ describe('colourAt: equal bars that read on the body', () => {
     const l = L('sash', 1); let front = 0, back = 0
     for (let v = 0.2; v < 1; v += 0.02) for (let u = 0; u < 1; u += 0.01) if (colourAt(l, u, v) === l.second) (u > 0.25 && u < 0.75 ? front++ : back++)
     expect(front).toBeGreaterThan(20); expect(back).toBe(0)
+  })
+})
+
+describe('no yellow on Hapoel, in the street too (rule yellow-hapoel-only)', () => {
+  it('the gold line under VISA is brown on his chest, and the record keeps its gold', () => {
+    const book = JSON.parse(readFileSync('public/club-kits/worn/hapoel-tel-aviv.json', 'utf8')) as {kits: Parameters<typeof noYellow>[0][]}
+    const hexes = (x: unknown) => [...JSON.stringify(x).matchAll(/#[0-9a-f]{6}/gi)].map(m => m[0]), strong = (h: string) => { const n = parseInt(h.slice(1), 16); return isYellowRgb(n >> 16 & 255, n >> 8 & 255, n & 255) }
+    expect(book.kits.some(k => hexes(k).some(strong))).toBe(true)
+    for (const k of book.kits) expect(hexes(noYellow(k)).filter(strong), k.id).toEqual([])
   })
 })

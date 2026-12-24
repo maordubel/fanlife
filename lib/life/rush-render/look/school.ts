@@ -5,6 +5,7 @@
  * in its corner. Everything that is a plain box is ONE instanced mesh (a colour each): the whole school is a handful of
  * draw calls. No words of ours on anything.
  */
+import {headFont} from '../../type'
 import {placeProp} from './props'
 import * as THREE from 'three'
 import {surfaceMaterial} from './surfaces'
@@ -171,7 +172,7 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     const g = cv.getContext('2d')!; g.fillStyle = '#1f2a26'; g.fillRect(0, 0, 512, 192)
     // the cloud a duster leaves, the morning's sums, an underlined answer
     g.globalAlpha = 0.07; g.fillStyle = '#ffffff'; for (let i = 0; i < 40; i++) g.fillRect(rnd() * 512, rnd() * 192, 60 + rnd() * 90, 8 + rnd() * 16)
-    g.globalAlpha = 0.9; g.fillStyle = '#ece8dc'; g.strokeStyle = '#ece8dc'; g.lineWidth = 2; g.font = '28px sans-serif'
+    g.globalAlpha = 0.9; g.fillStyle = '#ece8dc'; g.strokeStyle = '#ece8dc'; g.lineWidth = 2; g.font = headFont(28)
     const a = 6 + Math.floor(rnd() * 4), b2 = 7 + Math.floor(rnd() * 3), n1 = 120 + Math.floor(rnd() * 80), n2 = 40 + Math.floor(rnd() * 50)
     g.fillText(`${a} × ${b2} = ${a * b2}`, 26, 46); g.fillText(`${n1} + ${n2} =`, 26, 92); g.fillText(`${a * b2} ÷ ${a} = ${b2}`, 26, 138)
     g.beginPath(); g.moveTo(150, 100); g.lineTo(210, 100); g.stroke()

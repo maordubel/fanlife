@@ -1,7 +1,8 @@
 /**
  * LIFE · the acts in the street — THE STALL (stall-shift; mini-games wave 4): he stands behind a board and they stand before
  * it. Everything is SLID across the board, the way it is done: the thing they came for, and then their change, coin by coin,
- * into an open hand. Who waits longest is seen on the ring round what he wants; three at once and one of them is in a hurry.
+ * into an open hand. Who waits longest is seen on HIM: his weight goes to the other leg, he looks down the road, he is two
+ * steps away. Three at once, and one of them is in a hurry.
  *
  *   cup     the end's own stall outside the ground. A man in a coat walks past twice: PULL THE CLOTH down over it all, or
  *           sell one more while he is still at the corner (it pays double, and he may be quicker than you).
@@ -19,7 +20,7 @@ export const GOODS: Readonly<Record<'cup' | 'kiosk', readonly Good[]>> = {cup: [
 const PRICE: Readonly<Record<Good, number>> = {scarf: 7, cap: 6, cup: 2, flag: 4, cone: 3, drink: 2, paper: 4}
 export const COINS = [1, 2, 5] as const
 /** the board's top and middle (build.py: counter), where what is on it stands, where they stand, and the man's own pavement */
-export const STALL = {y: 0.92, v: 0.68, goodV: 0.82, goodU: [-0.36, -0.12, 0.12, 0.36], coinV: 0.455, coinU: [-0.22, 0, 0.22], slots: [{u: -0.39, v: 1.8}, {u: 0.02, v: 2.4}, {u: 0.39, v: 1.8}], manV: 4.4, manS: 7.4, manU: 5.2, sees: 1.25, limitS: 56, inS: 0.85, outS: 0.9, bodies: 5} as const
+export const STALL = {y: 0.92, v: 0.68, goodV: 0.82, goodU: [-0.36, -0.12, 0.12, 0.36], /** the till stands a thumb up the glass, never at its foot */ coinV: 0.585, coinY: 0.045, coinU: [-0.22, 0, 0.22], slots: [{u: -0.39, v: 1.8}, {u: 0.02, v: 2.4}, {u: 0.39, v: 1.8}], manV: 4.4, manS: 7.4, manU: 5.2, sees: 1.25, limitS: 56, inS: 0.85, outS: 0.9, bodies: 5, /** two steps away */ back: 0.62} as const
 export type Buyer = {slot: 0 | 1 | 2; who: number; want: number; due: number; got: number; pays: number; k: 'come' | 'want' | 'pay' | 'go'; t0: number; /** when he came to the board, and how long he gives it */ at: number; wait: number; happy: boolean; /** he only says "the usual" */ usual: boolean; hurry: boolean}
 export type StallS = Act3dState & {kind: 'stall'; v: 'cup' | 'kiosk'; buyers: Buyer[]; came: number; served: number; lost: number; money: number; tips: number; streak: number; best: number; wrong: number; nextIn: number; bought: Record<number, number>
   grab: {k: 'good' | 'coin'; i: number; p: L3; from: L3} | {k: 'cloth'; y: number; was: number} | null; cloth: number; shut: boolean
@@ -34,9 +35,16 @@ export const manU = (s: Pick<StallS, 'man' | 't'>): number | null => (s.man ? -S
 /** he is on his way and not here yet: what is sold now is sold under his nose */
 export const daring = (s: StallS): boolean => { const u = manU(s); return u !== null && u > -3.6 && u < -STALL.sees }
 export const left = (b: Buyer, t: number): number => clamp(1 - (t - b.at) / b.wait)
+/** what waiting does to a body: `leg` −1 … 1 his weight on this leg or that, `look` 0 … 1 down the road, `away` metres he has
+ *  gone back from the board (only while he has nothing here yet: nobody walks away from his own change) */
+export function patience(b: Pick<Buyer, 'k' | 'at' | 'wait' | 'slot'>, t: number): {leg: number; look: number; away: number} {
+  if (b.k !== 'want' && b.k !== 'pay') return {leg: 0, look: 0, away: 0}
+  const l = clamp(1 - (t - b.at) / b.wait), w = t - b.at, ease = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
+  return {leg: ease((0.78 - l) / 0.08) * clamp(Math.sin(w * 1.9 + b.slot) * 3, -1, 1), look: ease((0.52 - l) / 0.06) * ease(0.5 + 1.4 * Math.sin(w * 1.5)), away: b.k === 'want' ? STALL.back * ease((0.24 - l) / 0.08) : 0}
+}
 const slotAt = (i: number): L3 => ({u: STALL.slots[i]!.u, y: 0, v: STALL.slots[i]!.v})
 export const goodAt = (i: number): L3 => ({u: STALL.goodU[i]!, y: STALL.y, v: STALL.goodV})
-export const coinAt = (i: number): L3 => ({u: STALL.coinU[i]!, y: STALL.y + 0.02, v: STALL.coinV})
+export const coinAt = (i: number): L3 => ({u: STALL.coinU[i]!, y: STALL.y + STALL.coinY, v: STALL.coinV})
 /** his open hand, over the board */
 export const palmAt = (i: number): L3 => { const p = STALL.slots[i]!; return {u: p.u * 0.86 + (i === 1 ? 0.05 : 0), y: i === 1 ? 1.2 : 1.1, v: p.v - (i === 1 ? 0.55 : 0.52)} }
 
@@ -97,10 +105,11 @@ export function stallInput(s: StallS, i: {k: 'down' | 'move' | 'up'; p: {x: numb
   if (s.done || s.endT >= 0) return []
   if (i.k === 'down') {
     if (s.shut || !i.aim || i.p.y < 0.42) { s.grab = {k: 'cloth', y: i.p.y, was: s.shut ? 1 : 0}; return ['tick'] }
-    const near = (list: readonly number[], v: number, r: number) => { let at = -1, best = r; list.forEach((u, n) => { const d = Math.hypot(u - i.aim!.u, (v - i.aim!.v) * 0.8); if (d < best) { best = d; at = n } }); return at }
-    const c = near(STALL.coinU, STALL.coinV, 0.16), g = c >= 0 ? -1 : near(STALL.goodU, STALL.goodV, 0.19)
-    if (c < 0 && g < 0) return []
-    s.grab = {k: c >= 0 ? 'coin' : 'good', i: c >= 0 ? c : g, p: {...i.aim}, from: {...i.aim}}; return ['tick'] }
+    const near = (list: readonly number[], v: number, r: number) => { let at = -1, best = r; list.forEach((u, n) => { const d = Math.hypot(u - i.aim!.u, (v - i.aim!.v) * 0.8); if (d < best) { best = d; at = n } }); return {at, d: at < 0 ? 9 : best} }
+    // (the till and the goods are neighbours: the finger has the nearer of the two)
+    const c = near(STALL.coinU, STALL.coinV, 0.16), g = near(STALL.goodU, STALL.goodV, 0.19), coin = c.d <= g.d
+    if (c.at < 0 && g.at < 0) return []
+    s.grab = {k: coin ? 'coin' : 'good', i: coin ? c.at : g.at, p: {...i.aim}, from: {...i.aim}}; return ['tick'] }
   const g = s.grab; if (!g) return []
   if (g.k === 'cloth') { const d = i.p.y - g.y; if (i.k === 'move') { s.cloth = clamp(g.was + d / 0.24); return [] }
     s.grab = null; const was = s.shut; s.shut = g.was ? d > -0.07 : d > 0.1; return s.shut !== was ? ['roll'] : [] }
@@ -110,7 +119,7 @@ export function stallInput(s: StallS, i: {k: 'down' | 'move' | 'up'; p: {x: numb
   // pushed over the edge of the board: it goes to whoever is there; let go on the board, it goes back to its place
   return g.p.v > STALL.v + 0.36 ? give(s, g.k, g.i, slotOf(g.p.u), g.p) : (flyTo(s, g.k, g.i, g.p, g.k === 'good' ? goodAt(g.i) : coinAt(g.i), true), [])
 }
-/** the one to serve now: whose ring is shortest */
+/** the one to serve now: whose patience is shortest */
 export const urgent = (s: StallS): Buyer | null => [...s.buyers].filter(b => b.k === 'want' || b.k === 'pay').sort((a, b) => left(a, s.t) - left(b, s.t))[0] ?? null
 export const coinFor = (due: number): number => (due >= 5 ? 2 : due >= 2 ? 1 : 0)
 /** the tap way: what the most impatient of them needs now, or the cloth when the man is near */
@@ -127,8 +136,10 @@ export const stallStars = (s: StallS): Stars => { const all = Math.max(1, s.came
 function buyerActor(s: StallS, b: Buyer): ArenaActor & {who: string} {
   const to = slotAt(b.slot), from = {u: to.u * 2.2 + (b.slot === 1 ? 0.7 : 0), y: 0, v: 5.4}, k = b.k === 'come' ? clamp((s.t - b.t0) / STALL.inS) : b.k === 'go' ? 1 - clamp((s.t - b.t0) / STALL.outS) : 1, e = k * k * (3 - 2 * k), walk = b.k === 'come' || b.k === 'go', l = left(b, s.t)
   const f = Math.atan2(-(from.u - to.u), from.v - to.v), off = Math.PI - Math.atan2(-to.u, to.v) * -0.35
-  return {who: `row:${b.who}`, at: {u: lerp(from.u, to.u, e), y: 0, v: lerp(from.v, to.v, e)}, face: b.k === 'go' ? f : b.k === 'come' ? f + Math.PI : off,
-    pose: {speed: walk ? 2.4 : 0, mood: b.k === 'go' ? (b.happy ? 'smile' : 'worried') : l < 0.35 ? 'worried' : 'warm', lean: b.hurry && !walk ? 0.1 + 0.05 * Math.sin(s.t * 7) : 0, lookDown: walk ? 0 : 0.35, effort: l < 0.35 ? 0.4 : 0, ...(b.k === 'pay' ? {reachR: palmAt(b.slot)} : {})}}
+  // each looks out of the queue, never through whoever stands beside him
+  const p = patience(b, s.t), road = b.slot === 0 ? -1 : 1, step = p.away > 0.02 && p.away < STALL.back - 0.02
+  return {who: `row:${b.who}`, at: {u: lerp(from.u, to.u, e) + 0.045 * p.leg, y: 0, v: lerp(from.v, to.v, e) + p.away}, face: b.k === 'go' ? f : b.k === 'come' ? f + Math.PI : off + road * (0.95 * p.look + (p.away / STALL.back) * 0.35),
+    pose: {speed: walk ? 2.4 : step ? 0.8 : 0, mood: b.k === 'go' ? (b.happy ? 'smile' : 'worried') : l < 0.35 ? 'worried' : 'warm', lean: b.hurry && !walk ? 0.1 + 0.05 * Math.sin(s.t * 7) : 0, lookDown: walk ? 0 : 0.35 * (1 - p.look), effort: l < 0.35 ? 0.4 : 0, ...(b.k === 'pay' ? {reachR: palmAt(b.slot)} : {})}}
 }
 export const STALL_DEF: Act3dDef<StallS> = {
   kind: 'stall', start: o => stallStart(o), step: stallStep, input: stallInput, tap: stallTap, stars: stallStars,
@@ -145,5 +156,5 @@ export const STALL_DEF: Act3dDef<StallS> = {
   cast: s => { const u = manU(s); return [...s.buyers.map(b => buyerActor(s, b)), {who: 'mate', at: {u: -1.42, y: 0, v: 0.62}, face: -0.9, pose: {speed: 0, mood: s.man && !s.shut ? 'worried' : 'smile', gesture: s.man && !s.shut ? 'point' : null}},
     ...(u !== null ? [{who: 'guard:1', at: {u, y: 0, v: STALL.manV}, face: -Math.PI / 2 - (Math.abs(u) < 1.6 ? 0.7 * (1 - Math.abs(u) / 1.6) : 0), pose: {speed: Math.abs(u) < STALL.sees ? 1.1 : 1.5, mood: 'neutral' as const}}] : [])] },
   // his own eyes, a little higher: his hands on the board, their faces over it
-  cam: (s, aspect) => { const tall = aspect < 1, end = s.endT >= 0; return end ? {at: {u: 0.75, y: 1.75, v: 2.3}, look: {u: -0.05, y: 1.2, v: 0.2}, fov: tall ? 50 : 36, rate: 3} : {at: {u: 0, y: 2.22, v: 0}, look: {u: 0, y: tall ? 1.03 : 1.2, v: 1.72}, fov: tall ? 71 : 52, rate: 5} },
+  cam: (s, aspect) => { const tall = aspect < 1, end = s.endT >= 0; return end ? {at: {u: 0.75, y: 1.75, v: 2.3}, look: {u: -0.05, y: 1.2, v: 0.2}, fov: tall ? 50 : 36, rate: 3} : {at: {u: 0, y: 2.22, v: 0}, look: {u: 0, y: tall ? 1.03 : 1.2, v: 1.72}, fov: tall ? 74 : 52, rate: 5} },
 }

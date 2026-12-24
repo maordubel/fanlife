@@ -4,6 +4,7 @@
  * framed pictures a father stops at. The pictures are drawn and tell no fact (look/wallArt.ts); no crest.
  * Cost: one sheet and one draw for the pictures and the name, one batch of frames.
  */
+import {headFont} from '../../type'
 import * as THREE from 'three'
 import {wallArt, type WallArt} from './wallArt'
 
@@ -24,7 +25,7 @@ export function dressTunnel(o: {scene: THREE.Scene; wallZ: number; z0: number; h
   if (typeof document === 'undefined') return
   const hangs = tunnelHangs(o.wallZ - o.z0, o.from), cv = document.createElement('canvas'); cv.width = cv.height = 1024; const g = cv.getContext('2d'); if (!g) return
   for (const [cell, art] of ART) { const t = wallArt(art, o.club, o.second, 11), [x, y, w, h] = CELLS[cell]; g.drawImage(t.image as HTMLCanvasElement, x, y, w, h); t.dispose() }
-  { const [, , w, h] = CELLS.name; g.font = '900 128px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o.paint; g.fillText(o.name, w / 2, h / 2 + 6, w - 12) }
+  { const [, , w, h] = CELLS.name; g.font = headFont(128); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o.paint; g.fillText(o.name, w / 2, h / 2 + 6, w - 12) }
   const map = o.keep(new THREE.CanvasTexture(cv)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8
   if (o.ground && typeof Image !== 'undefined') {
     let gone = false; o.keep({dispose: () => { gone = true }})

@@ -75,12 +75,12 @@ describe('Panathinaikos: every station is 1978 + his age, and nothing lived come
     expect(byOf(m)).toBe('dad')
   })
 
-  it('the stations run in order, and his own life is not empty from seven to thirty-eight (three or four between 1984 and 2000)', () => {
+  it('the stations run in order, and his own life is not empty from seven to thirty-eight (three to five between 1984 and 2000: the roof joined on 24.12.2026)', () => {
     const years = track.stations.map(s => s.year)
     expect([...years].sort((a, b) => a - b)).toEqual(years)
     const mid = years.filter(y => y >= 1984 && y <= 2000).length
     expect(mid).toBeGreaterThanOrEqual(3)
-    expect(mid).toBeLessThanOrEqual(4)
+    expect(mid).toBeLessThanOrEqual(5)
   })
 
   it('the wall and the club’s treatment are lived after birth too', () => {

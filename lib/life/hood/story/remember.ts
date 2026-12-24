@@ -42,6 +42,9 @@ export const GOLD_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: 
   {key: 'story.m.nobody-went-home.offer', when: s => met(s, 'story:met:their-saturday', 'their-name'), to: 'story.gold.their-saturday.their-name'},
   {key: 'story.m.who-holds-the-tickets.offer', when: s => met(s, 'story:met:no-reserved-place', 'the-old-step'), to: 'story.gold.no-reserved-place.the-old-step'},
   {key: 'story.m.who-holds-the-tickets.offer', when: s => met(s, 'story:met:no-reserved-place', 'a-new-one'), to: 'story.gold.no-reserved-place.a-new-one'},
+  // the two big nights he was not at: the card speaks of where he was, not of the terrace he was missing from
+  {key: 'story.m.hta-cup-stall.aftermath', when: s => met(s, 'story:how:hta-cup-stall', 'tv-with-dad'), to: 'story.m.hta-cup-stall.aftermath.home'},
+  {key: 'story.m.hta-sixteen-years.aftermath', when: s => met(s, 'story:how:hta-sixteen-years', 'elsewhere'), to: 'story.m.hta-sixteen-years.aftermath.far'},
   // the very end: the mate's idle word after the walk home
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'stop-at-the-corner'), to: 'story.gold.the-way-home.stop-at-the-corner'},
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'straight-home'), to: 'story.gold.the-way-home.straight-home'},
@@ -100,6 +103,8 @@ export const GOLD_AFTER: readonly {mission: string; when: (s: S) => boolean; key
   {mission: 'their-first', when: s => met(s, 'photo:names', 'asked'), key: 'story.gold.flag.photo-names'},
   {mission: 'the-steps', when: s => !!s.flags['proof:witness'], key: 'story.gold.flag.proof-witness'},
   {mission: 'first-away', when: s => !!s.flags['rule:ring-home'], key: 'story.gold.flag.ring-home'},
+  // the big one from the roof (acts3d/roof.ts), at the club's next big night: he remembers how he was passed
+  ...['hta-how-many', 'pao-first-to-see'].flatMap(mission => ['owe', 'word', 'past'].map(v => ({mission, when: (s: S) => met(s, 'roof:deal', v), key: `story.mem.roof.${v}`}))),
 ]
 /** decision 8: the spare key on his ring offers the new gate's first day differently (after the life that left town) */
 const GOLD_LATE: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
@@ -263,10 +268,11 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...(['careful', 'torn'] as const).map(v => ({mission: 'f06-envelope', when: is('script:F06:opened', v), key: `story.mem.act.packet.${v}`})),
   {mission: 'f07-holder', when: is('script:F06:opened', 'torn'), key: 'story.mem.act.packet.torn-later'},
   {mission: 'f09-place', when: s => ((s.flags['script:F09:echo'] as number) ?? 0) >= 2, key: 'story.mem.act.echo.in-time'},
-  {mission: 'f11-last', when: is('script:F11:timetable', 'read'), key: 'story.mem.act.timetable.read'},
+  {mission: 'f11-last', when: is('script:F18:call', 'early'), key: 'story.mem.act.night-call'},
   // the story's own mini-games (acts/scenes: street football, the rail, the fare)
   ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: is('script:KID:street', v), key: `story.mem.act.street.${v}`}))),
-  ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: is('script:LATE:rail', v), key: `story.mem.act.rail.${v}`})),
+  // (the rail of that very cupboard: the stub card plays the same game at seven, and that one is not his to hum about)
+  ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: (s: S) => s.flags['script:dads-cupboard:act:LATE:rail'] === v, key: `story.mem.act.rail.${v}`})),
   ...(['on-time', 'last-second', 'missed'] as const).map(v => ({mission: 'the-only-bus', when: is('script:BUS:fare', v), key: `story.mem.act.fare.${v}`})),
   ...CARD_AFTER,
   {mission: 'f12-face', when: on('script:F01:thing'), key: 'story.mem.act.drawer.again'},

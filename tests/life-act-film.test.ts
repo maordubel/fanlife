@@ -2,6 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {IN_WORLD, def3d, newAct3d} from '@/lib/life/hood/acts3d'
 import {airOf, CUT, entryFilm, entryOf, TEMPO, exitOf, filmCam, filmLength, trackOf} from '@/lib/life/hood/acts3d/film'
+import {cabStart, ONE_TAXI, outside} from '@/lib/life/hood/acts3d/cab'
 import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
 import {FILED_ACTS} from '@/lib/life/hood/cinema/families'
 import he from '@/lib/life/hood/i18n/he.json'
@@ -21,6 +22,13 @@ describe('every act in the street is a film (docs/rules/life-every-act-is-a-film
     for (const x of [...f, ...exitOf(s, hero, true), ...exitOf(s, hero, false)]) for (const v of [x.a, x.b]) { expect(v.at.y).toBeGreaterThan(0.2); expect(Math.hypot(v.at.u - v.look.u, v.at.y - v.look.y, v.at.v - v.look.v)).toBeGreaterThan(0.6) }
     if (id !== ('gate-flare' as string)) expect(exitOf(s, hero, true)).not.toEqual(exitOf(s, hero, false))
     for (const ph of ['intro', 'play', 'result']) { const a = airOf(s, ph); if (a) expect(recorded[a.name]?.source ?? '').toMatch(/^maor-/) }
+  })
+  it('one taxi, somebody left: from his shoes up to his collar, and the lens stands before his face (the court, 8)', () => {
+    const s = cabStart({act: ONE_TAXI, seed: 4, level: 0}); s.phase = 'end'; for (const x of s.all.slice(1)) x.seat = 'front'
+    const p = outside(s)[0]!.at, [x, ...rest] = exitOf(s, {u: 0, y: 0, v: 0}, false); expect(rest).toEqual([])
+    expect(x!.a.look).toMatchObject({u: p.u, v: p.v}); expect(x!.a.look.y).toBeLessThan(0.15); expect(x!.b.look).toMatchObject({u: p.u, v: p.v}); expect(x!.b.look.y).toBeGreaterThan(1.3)
+    // (left there he looks after the cab, at −2.2)
+    for (const v of [x!.a, x!.b]) expect((v.at.u - p.u) * -Math.sin(-2.2) + (v.at.v - p.v) * Math.cos(-2.2)).toBeGreaterThan(1.4)
   })
   it('cuts between shots, is over on time, and an exit holds its last picture', () => {
     const f = entryOf(newAct3d('last-bus' as never, {seed: 3})), n = filmLength(f)

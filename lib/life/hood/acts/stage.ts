@@ -21,6 +21,7 @@ import type {Mission} from '../story/types'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {eraOf, mayUse, type Era, type WorkerClass} from '../places/worker'
 import {IN_WORLD} from '../acts3d'
+import {plugAct} from '../acts3d/plugs'
 
 /** the sets an act is played on: the rooms and the open places of a life */
 export const SETS = ['home', 'flat', 'kiosk', 'school', 'pitch', 'ground', 'corner', 'street', 'bus', 'hall', 'shop', 'office', 'workshop', 'cafe'] as const
@@ -47,7 +48,7 @@ export const ACT_HOME: Readonly<Record<ActId, SetId>> = {
   'chalk-goal': 'school', 'cup-table': 'cafe', 'dust-trials': 'pitch', 'platform-run': 'bus', 'concourse-walk': 'ground', 'crate-shift': 'kiosk',
   'touchline-mic': 'ground', 'dads-pace': 'street', 'cuff-roll': 'home', 'keepsake-give': 'home', 'encore-beat': 'ground',
   'raid-slip': 'ground', 'drum-tempo': 'ground', 'guarantee-sign': 'office', 'crest-kit': 'office', 'lost-child': 'ground', 'leaflet-ledger': 'corner',
-  'combo-two': 'pitch', 'exhibition': 'hall', 'street-football': 'street', 'shirt-memory': 'home', 'bus-fare': 'bus', ...({'gate-flare': 'ground', 'alley-run': 'street', 'storeroom-raid': 'corner', 'convoy-ride': 'street', 'march-walk': 'street', 'derby-eve': 'street', 'cloth-roll': 'workshop', 'mosaic-raise': 'ground', 'press-night': 'workshop', 'capo-lead': 'ground', 'stall-shift': 'street', 'swap-wall': 'street', 'ball-back': 'ground', 'shelter-shift': 'street', 'dads-hand': 'street', 'one-taxi': 'street', 'hold-result': 'pitch', 'on-shoulders': 'ground', 'drive-dad': 'street', 'bus-list': 'street'} as object),
+  'combo-two': 'pitch', 'exhibition': 'hall', 'street-football': 'street', 'shirt-memory': 'home', 'bus-fare': 'bus', ...({'gate-flare': 'ground', 'alley-run': 'street', 'storeroom-raid': 'corner', 'convoy-ride': 'street', 'march-walk': 'street', 'derby-eve': 'street', 'cloth-roll': 'workshop', 'mosaic-raise': 'ground', 'press-night': 'workshop', 'capo-lead': 'ground', 'stall-shift': 'street', 'swap-wall': 'street', 'ball-back': 'ground', 'shelter-shift': 'street', 'dads-hand': 'street', 'one-taxi': 'street', 'hold-result': 'pitch', 'on-shoulders': 'ground', 'drive-dad': 'street', 'bus-list': 'street', 'roof-run': 'home'} as object),
 }
 
 /**
@@ -65,11 +66,11 @@ export const ONLY_AT: Readonly<Partial<Record<ActId, readonly SetId[]>>> = {
   'platform-run': ['bus', 'corner', 'street', 'ground'],
   'dust-trials': ['pitch'],
   'combo-two': ['pitch'],
-  'touchline-mic': ['ground', 'pitch'],
+  'touchline-mic': ['ground', 'pitch', 'hall', 'school'],
   'chalk-goal': ['school', 'home', 'pitch', 'hall', 'flat'],
   'spot-the-shirt': ['kiosk', 'shop', 'ground', 'corner', 'home', 'flat', 'pitch', 'street'],
   'fanzine-deadline': ['home', 'flat', 'school', 'office', 'workshop', 'cafe', 'hall'],
-  'dads-pace': ['street', 'corner', 'ground', 'home', 'bus', 'flat', 'pitch'],
+  'dads-pace': ['street', 'corner', 'ground', 'home', 'bus', 'flat', 'pitch', 'school'],
   'phone-call': ['home', 'flat', 'kiosk', 'corner', 'street', 'office', 'ground', 'cafe', 'bus', 'pitch'],
   'drawer-pull': ['home', 'flat', 'school', 'hall', 'ground', 'office', 'workshop'],
   'raid-slip': ['ground'], 'drum-tempo': ['ground'], 'lost-child': ['ground', 'street', 'corner'],
@@ -168,7 +169,7 @@ export function plateOf(set: SetId, room: RoomId, era: Era, club: string): Plate
 /** the act's stage: played where the story put it when it fits there, else in its own room */
 export function actStage(o: {act: string; place?: PlaceId | string | null; year?: number | null; club: string}): ActStage {
   const live = isLive(o.act), from = placeSet(o.place), placed = !!from && actFits(o.act, from)
-  const set: SetId = placed ? from! : ACT_HOME[o.act as ActId] ?? 'home'
+  const set: SetId = placed ? from! : ACT_HOME[o.act as ActId] ?? plugAct(o.act)?.home ?? 'home'
   const room = ROOM_OF[set]?.(o.act) ?? null, era = eraOf(o.year ?? null)
   const plate = live ? null : plateOf(set, room, era, o.club)
   return {act: o.act, set, room, era, plate: plate?.path ?? null, cls: plate?.cls ?? null, label: `story.act.set.${set}`, live, placed: placed || !from, hapoel: o.club === HAPOEL}

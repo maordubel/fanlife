@@ -14,6 +14,7 @@ import type {PersonId} from '../types'
 import type {ActId} from './script/types'
 import type {Effect, StoryState} from './types'
 import {familyOf} from '../cinema/families'
+import {OWN_CALL, OWN_TWICE} from './call-words'
 
 type S = Pick<StoryState, 'flags' | 'age'>
 const num = (v: unknown): number => Number(v ?? 0) || 0
@@ -22,11 +23,19 @@ const num = (v: unknown): number => Number(v ?? 0) || 0
 export const CALL_GROUPS = ['song', 'cloth', 'ball', 'bus', 'load', 'run', 'find', 'hands', 'record', 'lead', 'raid'] as const
 export type CallGroup = (typeof CALL_GROUPS)[number]
 const GROUP: Readonly<Partial<Record<string, CallGroup>>> = {
-  'terrace-echo': 'song', 'encore-beat': 'song', 'drum-tempo': 'song', 'three-yeses': 'song', 'banner-crew': 'cloth', 'tifo-mosaic': 'cloth', 'mosaic-raise': 'cloth', 'cloth-roll': 'cloth', 'capo-lead': 'song',
+  'terrace-echo': 'song', 'encore-beat': 'song', 'drum-tempo': 'song', 'three-yeses': 'hands', 'banner-crew': 'cloth', 'tifo-mosaic': 'cloth', 'mosaic-raise': 'cloth', 'cloth-roll': 'cloth', 'capo-lead': 'song',
   'street-football': 'ball', 'first-touch': 'ball', 'penalty-wall': 'ball', 'tile-flick': 'ball', 'dust-trials': 'ball', 'last-bus': 'bus', 'platform-run': 'bus', 'four-journeys': 'bus',
   'storeroom-raid': 'raid', 'shirt-rescue': 'load', 'crate-shift': 'load',
 }
 export const callGroup = (act: string): CallGroup => { const g = GROUP[act], f = familyOf(act); return g ?? (f === 'voice' ? 'song' : f) }
+
+/** the words of the question: the game's own (what his hand is about to do), else its kind's */
+export const callKey = (act: string, lead = false): string => (lead ? 'story.call.lead' : OWN_CALL.has(act) ? `story.call.act.${act}` : `story.call.${callGroup(act)}`)
+/** the games a life plays most are asked in two ways; which one belongs to the mission, so a scene always asks the same */
+export const askKey = (act: string, mission?: string | null, lead = false): string => {
+  let h = 0; for (const c of mission ?? '') h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return `${callKey(act, lead)}.ask${!lead && OWN_TWICE.has(act) && h % 2 ? '2' : ''}`
+}
 
 export const callFlag = (mission: string) => `call:${mission}`, noFlag = (who: string) => `call-no:${who}`
 /** he has said no to this one three times running: he does not ask, he has somebody else */
@@ -37,14 +46,14 @@ export const CALL_YES = 'hood:call:yes', CALL_NO = 'hood:call:no'
 /**
  * The question. `here`: the one who asks stands beside him (he is filmed); else the moment itself asks (told, nobody's lips).
  */
-export function callScript(o: {act: ActId; who: PersonId; state: S; here: boolean; lead?: boolean}): TalkScript {
-  const g = o.lead ? 'lead' : callGroup(o.act), k = `story.call.${g}`, said = (id: string, line: string, more: Partial<TalkNode>): TalkNode => ({id, who: o.who, line, ...(o.here ? {} : {speaker: 'n'}), ...more})
+export function callScript(o: {act: ActId; who: PersonId; state: S; here: boolean; lead?: boolean; mission?: string | null}): TalkScript {
+  const k = callKey(o.act, o.lead), ask = askKey(o.act, o.mission, o.lead), said = (id: string, line: string, more: Partial<TalkNode>): TalkNode => ({id, who: o.who, line, ...(o.here ? {} : {speaker: 'n'}), ...more})
   if (!asksHim(o.state, o.who) && !o.lead) return {who: o.who, start: 'a', narration: true, nodes: {a: said('a', 'story.call.not-asked', {speaker: 'n', next: null})}}
   const choices: TalkChoice[] = [{key: `${k}.yes`, to: null, effect: CALL_YES}, {key: `${k}.no`, to: 'left', effect: CALL_NO}]
   const again = o.here && num(o.state.flags[noFlag(o.who)]) > 0 && !o.lead
   return {who: o.who, start: again ? 'again' : 'ask', ...(o.here ? {} : {narration: true}), nodes: {
     ...(again ? {again: said('again', 'story.call.again', {next: 'ask'})} : {}),
-    ask: said('ask', `${k}.ask`, {choices}), left: said('left', `${k}.left`, {speaker: 'n', next: null}),
+    ask: said('ask', ask, {choices}), left: said('left', `${k}.left`, {speaker: 'n', next: null}),
   }}
 }
 /** what his answer leaves in the life at once (how well he then does it is the act's own) */

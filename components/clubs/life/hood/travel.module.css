@@ -1,26 +1,26 @@
 /* LIFE · U37 travel: a ticket-stub sheet. Phone: from the bottom, thumbs on Board. Desktop: a card in the middle. */
 .sheet { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 64; display: grid; gap: 10px; padding: 18px 16px calc(16px + var(--lg-safe-b, 0px)); pointer-events: auto; --lg-accent: var(--lg-paper-accent, var(--lg-ink)); --lg-on-accent: var(--lg-paper);
-  background: var(--lg-paper); color: var(--lg-navy); border-start-start-radius: 20px; border-start-end-radius: 20px;
-  box-shadow: 0 -18px 40px -16px color-mix(in srgb, var(--life-scene-black) 80%, transparent);
+  background: var(--lg-paper); color: var(--lg-navy); border-start-start-radius: var(--r-5); border-start-end-radius: var(--r-5);
+  box-shadow: var(--sh-paper);
 }
-.kicker { margin: 0; font-family: var(--lg-head); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; color: var(--lg-accent); }
-.title { margin: 0; font-family: var(--lg-head); font-weight: 500; font-size: 1.75rem; line-height: 1.05; text-transform: uppercase; }
+.kicker { margin: 0; font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-accent); }
+.title { margin: 0; font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--fs-9); line-height: var(--lh-2); text-transform: uppercase; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; padding-block: 8px; border-block: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); }
 .facts div { display: grid; gap: 2px; }
-.facts dt { font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
-.facts dd { margin: 0; font-family: var(--lg-head); font-size: .95rem; }
+.facts dt { font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; opacity: .8; }
+.facts dd { margin: 0; font-family: var(--lg-head); font-size: var(--fs-4); }
 .facts dd[data-short='true'] { text-decoration: underline wavy; text-underline-offset: 3px; }
-.label { margin: 0; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; }
+.label { margin: 0; font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .seats { display: grid; gap: 6px; }
 .seat { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 10px; min-block-size: 52px; padding: 6px 10px; text-align: start;
-  border: 2px solid color-mix(in srgb, var(--lg-navy) 25%, transparent); border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .9rem; }
+  border: 2px solid color-mix(in srgb, var(--lg-navy) 25%, transparent); border-radius: var(--r-3); background: transparent; color: var(--lg-navy); font: inherit; font-size: var(--fs-3); }
 .seat[aria-checked='true'] { border-color: var(--lg-accent); background: color-mix(in srgb, var(--lg-accent) 12%, transparent); }
-.seat i { inline-size: 24px; block-size: 24px; border-radius: 6px 6px 3px 3px; border: 2px solid currentColor; box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--lg-navy) 25%, transparent); }
+.seat i { inline-size: 24px; block-size: 24px; border-radius: var(--r-2) var(--r-2) var(--r-1) var(--r-1); border: 2px solid currentColor; box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--lg-navy) 25%, transparent); }
 .seat i[data-seat='give'] { border-style: dashed; }
 .seat i[data-seat='late'] { border-radius: 50%; }
 .sheet [data-two='true'] { grid-template-columns: 1fr 1.4fr; }
 @media (min-width: 900px) {
-  .sheet { inset: 50% auto auto 50%; inline-size: 30rem; transform: translate(-50%, -50%); border-radius: 20px; padding: 24px; }
+  .sheet { inset: 50% auto auto 50%; inline-size: 30rem; transform: translate(-50%, -50%); border-radius: var(--r-5); padding: 24px; }
   .seats { grid-template-columns: repeat(3, 1fr); }
   .seat { grid-template-columns: 1fr; justify-items: center; text-align: center; min-block-size: 96px; }
 }

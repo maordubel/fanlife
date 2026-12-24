@@ -107,7 +107,7 @@ export const HAND_DEF: Act3dDef<HandS> = {
     const at = old ? {u: -0.3 + side, y: 0, v: 0.52} : {u: 0.33 + side, y: 0, v: 0.3}
     if (s.phase === 'lost' || s.phase === 'found') return {at: {u: 0.12, y: 0, v: 0.3}, face: s.phase === 'found' ? 0.1 : 0.5 * Math.sin(s.t * 0.9), pose: {speed: 0, mood: s.phase === 'found' ? 'smile' : 'worried', ...(s.up > 0.06 ? {reachR: {u: 0.2, y: lerp(0.8, 1.75, s.up), v: 0.42}} : {})}}
     const joint: L3 = {u: h.u, y: h.y, v: HAND.v}
-    return {at, face: s.phase === 'end' ? (old ? -0.5 : 0.5) : 0, pose: {speed: walk ? s.speed : 0, mood: s.tale || s.phase === 'end' ? 'smile' : s.pull > 0.4 ? 'worried' : 'neutral', lookDown: old ? 0.15 : -0.2, grip: 0.8, ...(old ? {reachR: joint} : {reachL: joint})}} },
+    return {at, face: s.phase === 'end' ? (old ? -0.5 : 0.5) : 0, pose: {speed: walk ? s.speed : 0, mood: s.tale || s.phase === 'end' ? 'smile' : s.pull > 0.4 ? 'worried' : 'neutral', lookDown: old ? 0.15 : -0.2 - 0.25 * s.pull, lean: 0.3 * s.pull, grip: 0.8, ...(old ? {reachR: joint} : {reachL: joint})}} },
   cast: s => { const old = s.v === 'old', out: (ArenaActor & {who: string})[] = [], h = s.hand, side = h.u * HAND.with, joint: L3 = {u: h.u, y: h.y, v: HAND.v}, with2 = s.phase === 'walk' || s.phase === 'end'
     const d = with2 ? (old ? {u: 0.32 + side, v: 0.42} : {u: -0.37 + side, v: 0.72}) : s.dad, close = d.v < 1.6
     out.push({who: 'dad', at: {u: d.u, y: 0, v: d.v}, face: with2 ? (s.phase === 'end' ? (old ? 0.5 : -0.5) : s.tale ? -0.25 : 0) : s.phase === 'lost' ? Math.PI + (1 - looking(s)) * 1.3 * Math.sin(s.seeT * 1.4 + 0.6) : Math.PI, pose: {speed: with2 ? s.speed : s.phase === 'found' && !close ? 1.9 : 0, mood: s.phase === 'lost' ? 'worried' : s.tale || s.phase === 'end' ? 'warm' : 'neutral', lookDown: s.tale || (s.phase === 'end' && !old) ? 0.35 : s.phase === 'found' && close ? 0.5 : 0, ...(old && s.stop ? {panting: true, lean: 0.16} : {}), ...(s.phase === 'lost' && looking(s) > 0.5 && s.up > 0.4 ? {gesture: 'wave' as const} : {}), grip: 0.8, ...(with2 ? (old ? {reachL: joint} : {reachR: joint}) : s.phase === 'found' && close ? {reachR: {u: 0.1, y: 0.95, v: 0.5}} : {})}})
@@ -118,6 +118,6 @@ export const HAND_DEF: Act3dDef<HandS> = {
   cam: (s, aspect) => { const tall = aspect < 1, old = s.v === 'old', high = old ? 0.28 : 0
     if (s.phase === 'lost') return {at: {u: 0.75, y: 1.02, v: -1.75}, look: {u: -0.25, y: 1.35, v: 5}, fov: tall ? 60 : 44, rate: 3}
     if (s.phase === 'found') return {at: {u: 1.5, y: 1.15, v: -1.35}, look: {u: -0.05, y: 1.0, v: 0.8}, fov: tall ? 54 : 40, rate: 2.4}
-    if (s.phase === 'end') return {at: {u: 0.1, y: 0.95, v: 3.3}, look: {u: 0, y: 1.05 + high, v: 0.5}, fov: tall ? 50 : 36, rate: 2}
+    if (s.phase === 'end') return {at: {u: 0.1, y: 1.1, v: 4.2}, look: {u: 0, y: 1.15 + high, v: 0.5}, fov: tall ? 50 : 36, rate: 2}
     return {at: {u: 0.1 + 0.4 * s.hand.u, y: 1.55 + high, v: -2.15}, look: {u: 0.25 * s.hand.u, y: 1.0 + high * 0.6, v: 1.3}, fov: tall ? 58 : 44, rate: 4} },
 }

@@ -1,3 +1,4 @@
+import {headFont} from '../../type'
 import {S1_WORDS} from '../../hood/places/hall'
 
 /** Hand-painted court in metre space. Keep the varnish, scuffs and spill in a single map on mobile. */
@@ -58,11 +59,11 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     c.strokeRect(-14, -7.5, 28, 15)
     c.fillStyle = '#fff8ec'; c.fillRect(-0.034,-7.75,0.068,15.5)
     circle(0,0,1.8,true); c.strokeStyle = kit.ink; c.lineWidth = 0.105; circle(0,0,1.65)
-    c.fillStyle = kit.ink; c.font = '900 1.05px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'
+    c.fillStyle = kit.ink; c.font = headFont(1.05); c.textAlign = 'center'; c.textBaseline = 'middle'
     c.fillText(kit.initials,0,0.04,2.52)
     // the club's name on the strip along the pale bank, to be read from the deep one
     c.fillStyle = '#dfe2e4'; c.fillRect(-5.6, -8.95, 11.2, .95)
-    c.fillStyle = kit.ink; c.font = '900 0.62px Arial'; c.fillText(kit.name.toUpperCase().split('').join(' '), 0, -8.45, 10)
+    c.fillStyle = kit.ink; c.font = headFont(0.62); c.fillText(kit.name.toUpperCase().split('').join(' '), 0, -8.45, 10)
     c.globalAlpha = 1
     for(let i=0;i<5500;i++) {
       const x=rnd()*30-15,z=rnd()*16-8
@@ -98,7 +99,7 @@ export function courtBoard(kit: HallKit, historic: boolean) {
     const rail = historic ? '#3a6ea8' : '#8d9096', words = historic ? S1_WORDS : [kit.initials]
     c.fillStyle = '#ece8e0'; c.fillRect(0, 0, 560, 236); c.fillStyle = rail; c.fillRect(0, 0, 560, 14); c.fillRect(0, 226, 560, 10)
     c.fillStyle = historic ? '#c9474d' : kit.ink; c.textAlign = 'center'; c.textBaseline = 'middle'
-    words.forEach((w, i) => { c.font = `900 ${words.length > 1 ? (i ? 50 : 62) : 118}px Arial`; c.fillText(w, words.length > 1 ? 310 : 280, words.length > 1 ? 78 + i * 84 : 124, 470) })
+    words.forEach((w, i) => { c.font = headFont(words.length > 1 ? (i ? 50 : 62) : 118); c.fillText(w, words.length > 1 ? 310 : 280, words.length > 1 ? 78 + i * 84 : 124, 470) })
   })
 }
 
@@ -107,7 +108,7 @@ export function banner(kit: HallKit, legend: string, inverse: boolean, rnd: () =
     c.fillStyle=inverse ? kit.paper : kit.ink; c.fillRect(0,0,1024,128)
     c.fillStyle=inverse ? kit.ink : kit.paper
     c.fillRect(0,5,1024,4); c.fillRect(0,119,1024,4)
-    c.font='900 91px Impact, Arial Black, Arial'; c.textAlign='center'
+    c.font=headFont(91); c.textAlign='center'
     c.translate(512,0); c.transform(1,0,-.08,1,6,0)
     c.fillText(legend,0,96,927)
     for (let i=-540;i<550;i+=17+rnd()*62) {

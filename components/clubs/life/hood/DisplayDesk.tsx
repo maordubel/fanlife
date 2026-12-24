@@ -13,7 +13,7 @@ import {CLOTH, rollOf} from '@/lib/life/hood/acts3d/cloth'
 import {paintShare, SHAPES, SIZE, type Shape} from '@/lib/life/hood/displayShare'
 import {FANLIFE_LOGO} from '@/lib/brand/logos'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
-import {BODY, HEAD, loadHead} from './type'
+import {BODY, HEAD, loadHead} from '@/lib/life/type'
 import {Studio} from './Studio'
 import css from './Studio.module.css'
 

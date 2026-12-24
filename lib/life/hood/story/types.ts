@@ -97,6 +97,10 @@ export type Mission = {
   lens?: 'corner'
   /** a shared chapter of the screenplay (`script/`): the scene ids it plays; it comes first among the small jobs */
   shared?: readonly string[]
+  /** the turn speaks of the mission's game: it is asked once that game has been played (or refused), never before it */
+  turnAfterGame?: true
+  /** the oldest he can be when it is still offered: its words are said to a child (none: it never closes) */
+  until?: number
   /** the last word (the screenplay's third scene): asked on the last step, answered before the end; changes people,
    *  things and promises at once (`play.ts → closeTalk`) */
   close?: Complication

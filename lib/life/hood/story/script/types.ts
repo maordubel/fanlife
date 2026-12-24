@@ -29,6 +29,7 @@ export type ScriptWay = {
   steps: StoryStep[]
   fx?: Effect[]
   needs?: Cond
+  /** sent home, or listening there: the way ends on its own last step, not on the shared one (`Approach.stays`) */ stays?: true
   challenge?: Challenge
 }
 export type ScriptChoice = {id: string; fx?: Effect[]}

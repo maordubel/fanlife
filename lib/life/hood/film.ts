@@ -499,7 +499,7 @@ export const bridgeForAge = (from: number, to: number, hasScarf: boolean): Bridg
 /** which bridge a new day is: into a matchday, or out of one when last night's paper is waiting */
 export const bridgeForDay = (prev: number, now: number, paper: boolean): BridgeId | null => now === prev ? null : now === 6 ? 'matchday-morning' : prev === 6 && paper ? 'morning-after' : 'new-day'
 /** the walk home after a night LIVED TO THE WHISTLE; null until then (the picture of the walk is itself the result) */
-export const walkHomeOf = (o: {lived: boolean; ours: number; theirs: number}): BridgeId | null => !o.lived ? null : o.ours > o.theirs ? 'walk-home-won' : o.ours < o.theirs ? 'walk-home-lost' : 'walk-home-drew'
+export const walkHomeOf = (o: {lived: boolean; ours: number; theirs: number; /** a level night that was won or lost all the same (decided.ts) */ decided?: 'won' | 'lost' | null}): BridgeId | null => !o.lived ? null : o.decided ? `walk-home-${o.decided}` : o.ours > o.theirs ? 'walk-home-won' : o.ours < o.theirs ? 'walk-home-lost' : 'walk-home-drew'
 /** a bridge asked for and waiting: which, the ages of an age jump, and when it may play */
 export type BridgeAsk = {id: BridgeId; ages?: {from: number; to: number} | undefined; /** only this far from where it was asked */ from?: {x: number; z: number}; far?: number; /** only in the open street (not in the ground, not in his room) */ out?: boolean; /** the last day it may still play on (`dayIndex`); after it, it is dropped unplayed */ until?: number}
 export const dayIndex = (week: number, day: number): number => week * 7 + day

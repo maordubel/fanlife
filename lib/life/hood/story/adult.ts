@@ -205,7 +205,7 @@ export const ADULT_SIDES: Mission[] = [
 
 const standing = {stage: 'adult', kind: 'standing', template: null, episode: null, complication: null, day: 'any', age: 31} as const
 export const ADULT_STANDING: Mission[] = [
-  {...standing, id: 'school-run', giver: 'neighbour', place: 'school', approaches: [a('walk', [go('school')], [{bond: 'child', n: 1}]), a('the-long-way', [go('pitch'), go('school')], [{bond: 'child', n: 1}, {rep: 1}])], converge: talk('neighbour', 'story.s.school-run.neighbour'), aftermath: []},
-  {...standing, id: 'pitch-with-them', giver: 'neighbour', place: 'pitch', approaches: [a('in-goal', [go('pitch')], [{bond: 'child', n: 1}]), a('with-grandad', [talk('dad', 'story.s.pitch-with-them.dad'), go('pitch')], [{bond: 'dad', n: 1}]), a('the-long-ball', [go('corner'), go('pitch')], [{rep: 1}])], converge: talk('neighbour', 'story.s.pitch-with-them.after'), aftermath: []},
+  {...standing, id: 'school-run', age: 36, giver: 'neighbour', place: 'school', approaches: [a('walk', [go('school')], [{bond: 'child', n: 1}]), a('the-long-way', [go('pitch'), go('school')], [{bond: 'child', n: 1}, {rep: 1}])], converge: talk('neighbour', 'story.s.school-run.neighbour'), aftermath: []},
+  {...standing, id: 'pitch-with-them', age: 34, giver: 'neighbour', place: 'pitch', approaches: [a('in-goal', [go('pitch')], [{bond: 'child', n: 1}]), a('with-grandad', [talk('dad', 'story.s.pitch-with-them.dad'), go('pitch')], [{bond: 'dad', n: 1}]), a('the-long-ball', [go('corner'), go('pitch')], [{rep: 1}])], converge: talk('neighbour', 'story.s.pitch-with-them.after'), aftermath: []},
   {...standing, id: 'the-shop', giver: 'kiosk', place: 'kiosk', approaches: [a('the-list', [get('kiosk', 'bag', 2)], [{money: 2}]), a('for-next-door', [get('kiosk', 'bag'), talk('neighbour', 'story.s.the-shop.neighbour')], [{money: 1}, {bond: 'neighbour', n: 1}])], converge: talk('kiosk', 'story.s.the-shop.kiosk'), aftermath: []},
 ]

@@ -47,7 +47,6 @@ describe('LIFE · the act is played where he is (acts/stage.ts, owner 19.12.2026
       const st = a.steps[w.at]!, place = st.do === 'talk' ? m.place : st.at
       if (!actFits(w.act, placeSet(place))) contra.push(`${m.id}/${a.id} ${w.act}@${place}`)
     }
-    // the one way left: the-only-bus's other way fetches at the kiosk and goes to the pitch (no stop on it): played at the stop
     expect(contra).toEqual(['the-only-bus/another-way platform-run@kiosk'])
   })
 

@@ -125,7 +125,7 @@ const PREP_WAYS: Readonly<Record<Need, readonly Approach[]>> = {
     a('mate', [go('corner'), talk('mate', 'story.s.heist.people.mate')], [{bond: 'mate', n: 1}]),
   ],
   thing: [
-    a('flag', [get('home', 'cloth'), get('kiosk', 'paint')], [{rep: 1}]),
+    a('flag', [get('kiosk', 'paint'), get('home', 'cloth')], [{rep: 1}]),
     a('confetti', [get('kiosk', 'paper', 2), get('home', 'scissors')], [{rep: 1}]),
     a('radio', [get('kiosk', 'battery', 2), talk('neighbour', 'story.s.heist.thing.radio')], [{bond: 'neighbour', n: 1}]),
   ],

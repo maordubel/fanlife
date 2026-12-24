@@ -113,7 +113,7 @@ describe('the two acts', () => {
       expect(actDone(s)).toBe(true); expect(actResult(s).grade).toBe('clean')
       for (const k of Object.keys(actResult(s).flags)) expect(k).toMatch(/^script:(FAMEND|FOUND):/)
       expect(JSON.stringify(newAct(id, {seed: 8}))).toBe(JSON.stringify(newAct(id, {seed: 8})))
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS).toBe(true)
+      for (const k of ['title', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS).toBe(true)
       const w = actWords(s); expect(w.goal in STORY_WORDS).toBe(true); expect(w.hint in STORY_WORDS).toBe(true)
     }
     for (const [say, act] of [['story.s.famend-door.check', 'pocket-check'], ['story.s.found-yeses.table', 'three-yeses'], ['story.s.found-whistle.kit', 'spot-the-shirt']]) expect(actAfterSay(say)).toBe(act)

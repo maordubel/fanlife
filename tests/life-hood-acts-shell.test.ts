@@ -4,6 +4,8 @@ import {actDone, actInput, actMeter, actResult, actStep, actTap, newAct, type Ac
 import {COUNT, countBeat, countOver, hudOf, introGoalKey, starsOf, statOf, storyLineOf, DEMO} from '@/lib/life/hood/acts/shell'
 import {demoCursor, demoInputs, demoOf} from '@/lib/life/hood/acts/demos'
 import {SCENE_ACTS, SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
+import {isInWorld} from '@/lib/life/hood/acts3d'
+import {extraDef} from '@/lib/life/hood/acts/registry'
 import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import {ACTS} from '@/lib/life/hood/story/script/types'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -81,8 +83,8 @@ describe('the shell: countdown, stars, HUD', () => {
       expect(HANDS_WORDS[`story.act.${a}.stat`], a).toBeTruthy()
       expect(Object.keys(HANDS_WORDS).some(k => k.startsWith(`story.act.${a}.story.`)), a).toBe(true)
     }
-    for (const k of ['play', 'watch', 'go', 'retry', 'kicker', 'streak', 'count', 'progress', 'secs', 'stars']) expect(`story.act.shell.${k}` in STORY_WORDS, k).toBe(true)
-    for (const t of ['clean', 'scrappy', 'missed']) { expect(`story.act.verdict.${t}` in STORY_WORDS).toBe(true); expect(`story.act.story.${t}` in STORY_WORDS).toBe(true) }
+    for (const k of ['play', 'go', 'retry', 'streak', 'count', 'progress', 'secs', 'stars']) expect(`story.act.shell.${k}` in STORY_WORDS, k).toBe(true)
+    for (const t of ['clean', 'scrappy', 'missed']) { expect(`story.act.tier.${t}` in STORY_WORDS).toBe(true); expect(`story.act.story.${t}` in STORY_WORDS).toBe(true) }
   })
 })
 
@@ -134,8 +136,17 @@ describe('the close-up scenes', () => {
       expect((g as unknown as {calls: {n: number}}).calls.n, a).toBeGreaterThan(200)
     }
   })
+  it('every act that is not played in the street has a scene of its own, and none of them throws from its first second to its last', () => {
+    const table = ALL.filter(a => !isInWorld(a) && !extraDef(a)?.draw)
+    for (const a of table) {
+      const sc = sceneOf(a), h = Math.round(SCENE_PX.w / (sc?.aspect ?? 1)); expect(sc, a).not.toBeNull()
+      const s = newAct(a as never, {seed: 9, level: 1}); let n = 0
+      for (let i = 0; i < 900 && !actDone(s); i++) { if (i % 23 === 0) actTap(s); actStep(s, 0.05); if (i % 11 === 0) { const g = fakeCtx(); sc!.draw(g, SCENE_PX.w, h, s, {...ink, club: ink.accent}, i * 0.05, {pop: 0, at: null, reduced: i % 2 === 0}); n = Math.max(n, (g as unknown as {calls: {n: number}}).calls.n) } }
+      expect(n, a).toBeGreaterThan(20)
+    }
+  })
   it('the act variants draw on the same scene (kit detective on every table)', () => {
-    for (const v of ['coins', 'wages', 'shirts', 'tasks']) sceneOf('kit-detective')!.draw(fakeCtx(), 720, 900, newAct('kit-detective' as never, {seed: 2, v}), ink, 0.5, {pop: 0, at: null, reduced: false})
+    for (const v of ['coins', 'wages', 'shirts', 'tasks', 'match']) sceneOf('kit-detective')!.draw(fakeCtx(), 720, 900, newAct('kit-detective' as never, {seed: 2, v}), ink, 0.5, {pop: 0, at: null, reduced: false})
   })
   it('paints with no yellow: every warm colour of the look sits below the yellow band', () => {
     for (const [k, hex] of Object.entries(LOOK)) {
@@ -144,11 +155,11 @@ describe('the close-up scenes', () => {
     }
   })
   it('keeps colours out of the shell and the card: tokens in CSS, the look file in the scenes', () => {
-    const tsx = readFileSync('components/clubs/life/hood/acts/ActShell.tsx', 'utf8')
+    const tsx = readFileSync('components/clubs/life/hood/acts/ActShell.tsx', 'utf8') + readFileSync('components/clubs/life/hood/acts/GlassShell.tsx', 'utf8')
     expect(tsx).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(tsx).not.toMatch(/rgba?\(/)
-    const cssSrc = readFileSync('components/clubs/life/hood/acts/ActShell.module.css', 'utf8')
+    const cssSrc = readFileSync('components/clubs/life/hood/acts/GlassShell.module.css', 'utf8')
     expect(cssSrc).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(cssSrc).not.toMatch(/rgba?\(/)
     expect(cssSrc).not.toMatch(/(?<![-\w])(margin|padding)-(left|right|top|bottom)\s*:/)
-    for (const f of ['radio', 'phone', 'coins', 'album', 'stall', 'home', 'desk', 'camera']) expect(readFileSync(`lib/life/hood/acts/scenes/${f}.ts`, 'utf8'), f).not.toMatch(/#[0-9a-f]{6}\b/i)
+    for (const f of ['radio', 'phone', 'coins', 'album', 'stall', 'home', 'desk', 'camera', 'ground', 'crowds', 'tables', 'plays', 'sprites']) expect(readFileSync(`lib/life/hood/acts/scenes/${f}.ts`, 'utf8'), f).not.toMatch(/#[0-9a-f]{6}\b/i)
   })
 })

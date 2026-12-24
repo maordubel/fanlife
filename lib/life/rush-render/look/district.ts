@@ -4,6 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {headFont} from '../../type'
 import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
 import {slopes, localHeights} from './cityRelief'
@@ -1072,7 +1073,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       if(!era?.closed)batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-street-gate-strips')
       // the gate's number on its lintel, the way the ground signs it (one atlas, one draw for every plate)
       if(plates.length){
-        const tex=canvas(64*plates.length,64,c=>{ plates.forEach((p,i)=>{ c.fillStyle='#f2efe8'; c.fillRect(i*64,0,64,64); c.fillStyle=ath?'#1f6a3c':'#9a2c24'; c.font='bold 46px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(p.n,i*64+32,35) }) },keep)
+        const tex=canvas(64*plates.length,64,c=>{ plates.forEach((p,i)=>{ c.fillStyle='#f2efe8'; c.fillRect(i*64,0,64,64); c.fillStyle=ath?'#1f6a3c':'#9a2c24'; c.font=headFont(46); c.textAlign='center'; c.textBaseline='middle'; c.fillText(p.n,i*64+32,35) }) },keep)
         const pos:number[]=[],uv:number[]=[],idx:number[]=[]
         // on the face of the pier at his right as he walks up (local −x is the street's right; u runs right to left in local x)
         plates.forEach((p,i)=>{ const k=pos.length/3, c=Math.cos(p.g.ry), sn=Math.sin(p.g.ry), w=.5, mx=-3.8
@@ -1371,7 +1372,7 @@ function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label
     c.lineWidth=2
     c.strokeRect(u+5,v+5,246,54)
     c.fillStyle='#ffffff'
-    c.font='bold 34px Arial, sans-serif'
+    c.font=headFont(34)
     c.fillText(q.text,u+128,v+33,228)
     // Two readable faces, no mirrored text from the other approach.
     for (const side of (q.shop ? [1] : [-1,1])) {
