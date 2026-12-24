@@ -47,7 +47,7 @@ export const FOUND_WORDS: Record<string, string> = {
   'story.mem.found.three': 'Three yeses, each on the right evening. Nobody had to be asked twice.',
   'story.mem.found.short': 'One evening stayed empty. Somebody said: I’ll come to training, don’t put me down for Tuesday.',
 
-  ...ch('found-whistle', {title: 'The first whistle', offer: '“Training’s booked. Sixteen shirts, no more. Who tells them we’re open?”', again: '“The hall. The first session.”', done: '“They brought a ball. They knew.”',
+  ...ch('found-whistle', {title: 'The first whistle', offer: '“Training’s booked. We had seven shirts. Now sixteen. Who tells them we’re open?”', again: '“The hall. The first session.”', done: '“They brought a ball. They knew.”',
     a: {'the-kit': 'Check the kit is the real set', 'the-team-sheet': 'Put the team sheet on the door', 'turn-the-key': 'Turn the key yourself'},
     c: 'The first lot are in. The floor is wet, and someone is standing on the centre spot.', cc: {'the-mop': 'Find the mop', 'give-the-key': 'Give the key to someone who will open every week', 'off-the-spot': 'Move him off the spot, laughing'},
     z: '{efi} holds out the whistle.', zz: {'blow-it': 'Blow it', 'hand-it-on': 'Hand it to the youngest'},

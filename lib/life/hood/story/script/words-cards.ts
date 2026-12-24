@@ -83,7 +83,7 @@ export const CARD_WORDS: Record<string, string> = {
     a: {crates: 'Stack the crates first', wages: 'Split the envelope', dad: 'Ask Dad how he split his'},
     c: 'Three envelopes on the table: what you owe, the away shirt, your pocket.', cc: {repay: 'Pay back what you owe', shirt: 'Put the deposit on the shirt', pocket: 'Keep it loose for now'},
     after: 'Money that was yours, gone where you sent it.',
-    s: {wages: '“Three piles. Name them.”', dad: '“Debts first. Then the shirt. Then you.”', end: '“Don’t drop the glass ones.”'},
+    s: {glass: '“Don’t drop the glass ones.”', wages: '“Three piles. Name them.”', dad: '“Debts first. Then the shirt. Then you.”', end: '“All yours. Count it again at home.”'},
     miss: ['A crate slips. Glass on the stockroom floor.', '“Walk, don’t run, with crates. Around people, not through.”']}),
   ...card('m13-one-chair', {title: 'One chair too many', offer: '“Am I moving in, or subletting a closet from an old midfield?”', again: '“The chair. Still full of shirts.”', done: '“A chair. Finally.”',
     a: {sort: 'Fold them off the chair', box: 'Fetch a box for them', 'the-back': 'Show the note on the old frame'},

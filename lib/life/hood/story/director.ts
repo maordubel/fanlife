@@ -115,7 +115,10 @@ export function accept(state: StoryState, missionId: string, approachId: string)
   const o = nextMissions(state).find(x => x.mission.id === missionId)
   if (!o) throw new Error(`STORY_NOT_OFFERED: ${missionId}`)
   if (!o.approaches.some(a => a.id === approachId)) throw new Error(`STORY_APPROACH: ${missionId}.${approachId}`)
-  return {...state, open: {id: missionId, approach: approachId}}
+  const open = {id: missionId, approach: approachId}
+  // a job of the week is done again: its game is played again (the last time's grade would say it had already been)
+  if (o.mission.kind === 'standing' && state.flags[`act:${missionId}`] !== undefined) { const flags = {...state.flags}; delete flags[`act:${missionId}`]; return {...state, flags, open} }
+  return {...state, open}
 }
 
 /** the way a quiet chapter is let go: nothing walked, nothing lost (`skip`) */

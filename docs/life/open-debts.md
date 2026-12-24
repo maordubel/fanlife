@@ -9,9 +9,9 @@ last table is empty. Asked for by the trial of 24.12.2026 (jury 3 to 3; the judg
 |---|---|---|---|
 | Lines longer than a bubble, cut by code and not by hand | about 6,980, nearly all in the conversations that came from THE WORKER (`scripts/life/speech-audit.ts`) | Claude | the backlog is 0; `tests/life-speech.test.ts` lets it only shrink |
 | Adult life repeats one shape: asked, a short walk, one game, one turn, an aftermath | ages 24 to 60 | Claude proposes the cut, the owner approves it | the long stretches are a few chapters built like the night on the roof |
-| A second court heard 1,697 scenes, people and nights and asked for 189 changes | `docs/life/court/rulings-story.md`; none is applied in this version. First in line: great nights abroad that still offer the ticket desk and the last bus; a night won on penalties told as a draw; plates one year off; one night of May 1986 told twice | Claude; what cuts or merges a chapter waits for the owner's yes | every ruling is applied or refused with its reason |
+| A second court heard 1,697 scenes, people and nights and asked for 189 changes | `docs/life/court/rulings-story.md`; most are not applied in this version. Done since: great nights abroad, nights won on penalties, a tie won on the night and lost over two legs, an unannounced night of goals, and the great nights in Hebrew and Greek. First in line: plates one year off; one night of May 1986 told twice | Claude; what cuts or merges a chapter waits for the owner's yes | every ruling is applied or refused with its reason |
 | Chapter 6, the break-in | written as a plan, not built | Claude | it plays in both lives |
-| The narrator is silent on rewritten lines | about 77 aftermath lines have no recording since their words changed (42 before); the text is on the card | Claude, with the owner's yes for the voice budget | every aftermath line has its recording |
+| The narrator is silent on rewritten lines | 82 aftermath lines have no recording since their words changed (42 before); the text is on the card | Claude, with the owner's yes for the voice budget | every aftermath line has its recording |
 | A page reloaded in the middle of a game does not offer that game again | the story goes on and nothing false is remembered, but a night like the roof is lost | Claude | the call is kept in the save |
 
 ## The matches

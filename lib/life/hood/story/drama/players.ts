@@ -9,6 +9,7 @@
  * he signs, he waves, he kicks the ball back, he listens. Each meeting leaves something (a signed scarf, a signed
  * sticker, a photo, a handshake his father remembers) and a man is met at most twice in a life.
  */
+import {made as mk, nameOf} from '../../i18n/made'
 import {bestBy, type CardThing} from '../../things'
 import type {Effect} from '../types'
 import type {DChoice, DLine, Drama} from './types'
@@ -91,9 +92,9 @@ export function playerMeet(o: {club: string; cards: readonly CardThing[]; born: 
   const id = `pl-${card.id}-${b}-${s.age}`, k = (x: string) => `pl.${id}.${x}`
   // the shirt of his years that the hero owns, the latest; and his best documented season (the archive index's numbers)
   const shirt = (o.shirts ?? []).filter(y => y >= card.from && y <= card.to).sort((a, z) => z - a)[0] ?? null
-  const bs = bestBy(card, year), count = bs ? (bs.goals > 0 ? `${bs.goals} goal${bs.goals === 1 ? '' : 's'} on the record` : `${bs.starts} starts on the record`) : ''
-  const fill = (t: string) => t.replace(/\{player\}/g, card.name).replace(/\{shirt\}/g, shirt === null ? '' : String(shirt)).replace(/\{season\}/g, bs?.label ?? '').replace(/\{count\}/g, count)
-  const words: Record<string, string> = {[k('title')]: card.name}
+  const bs = bestBy(card, year), count = bs ? (bs.goals > 0 ? mk(bs.goals === 1 ? '{n} goal on the record' : '{n} goals on the record', {n: String(bs.goals)}) : mk('{n} starts on the record', {n: String(bs.starts)})) : ''
+  const name = nameOf(card.name), fill = (t: string) => mk(t, {player: name, shirt: shirt === null ? '' : String(shirt), season: bs?.label ?? '', count})
+  const words: Record<string, string> = {[k('title')]: name}
   const lines: DLine[] = T[b].lines.map(([w, t], i) => { words[k(`l${i}`)] = fill(t); return {who: w === 'player' ? `player:${card.id}` : w, text: '', key: k(`l${i}`)} })
   const keepWords: Record<string, string> = {}
   const choices: DChoice[] = T[b].choices.filter(([cid]) => (cid !== 'sticker' || o.have.includes(card.id)) && (cid !== 'shirt' || shirt !== null) && (cid !== 'season' || bs !== null)).map(([cid, label, said, note]) => {
@@ -101,7 +102,7 @@ export function playerMeet(o: {club: string; cards: readonly CardThing[]; born: 
     const fx: Effect[] = []
     const signs = cid === 'scarf' || cid === 'sticker' || cid === 'photo' || cid === 'shirt'
     if (signs && albumSticker(card.id)) fx.push({flag: signedFlag(card.id)})
-    if (signs) { const keep = `w-${cid}-${card.code || card.id}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-'); fx.push({keep}); keepWords[`story.keep.${keep}`] = cid === 'photo' ? `A photo with ${card.name}` : cid === 'shirt' ? `Your ${shirt} shirt, signed by ${card.name}` : cid === 'sticker' ? `${card.name}’s sticker, signed on the back` : `Your scarf, signed by ${card.name}` }
+    if (signs) { const keep = `w-${cid}-${card.code || card.id}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-'); fx.push({keep}); keepWords[`story.keep.${keep}`] = cid === 'photo' ? fill('A photo with {player}') : cid === 'shirt' ? fill('Your {shirt} shirt, signed by {player}') : cid === 'sticker' ? fill('{player}’s sticker, signed on the back') : fill('Your scarf, signed by {player}') }
     if (cid === 'dad') fx.push({bond: 'dad', n: 2})
     if (cid === 'respect' || cid === 'quiet' || cid === 'leave') fx.push({rep: 1})
     if (cid === 'season') fx.push({flag: `knew:${card.id}`, v: bs?.label ?? true})
@@ -109,7 +110,7 @@ export function playerMeet(o: {club: string; cards: readonly CardThing[]; born: 
       lines: said.map(([w, t], i) => { words[k(`c.${cid}.l${i}`)] = fill(t); return {who: w === 'player' ? `player:${card.id}` : w, text: '', key: k(`c.${cid}.l${i}`)} })}
   })
   const openFx: Effect[] = [{flag: MEET_DAY, v: today}, {flag: metFlag(card.id), v: (Number(s.flags[metFlag(card.id)] ?? 0) || 0) + 1}]
-  return {drama: {id, origin: [`archive:album-card#${card.id}`], who: `at:${o.place}`, from: s.age, to: s.age, title: card.name, titleKey: k('title'), lines, choices, openFx}, words: {...words, [`dr.who.player:${card.id}`]: card.name}, keepWords}
+  return {drama: {id, origin: [`archive:album-card#${card.id}`], who: `at:${o.place}`, from: s.age, to: s.age, title: card.name, titleKey: k('title'), lines, choices, openFx}, words: {...words, [`dr.who.player:${card.id}`]: name}, keepWords}
 }
 /** the face of a player: his own sticker, when THE ALBUM has one */
 export const playerFace = (cards: readonly CardThing[], who: string): string | null => who.startsWith('player:') ? cards.find(c => c.id === who.slice(7))?.src ?? null : null

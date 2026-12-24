@@ -490,7 +490,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       }
       root.visible = true; need(f.scene.k); root.position.y = lift(f)
       for (const [k, g] of Object.entries(groups)) g.visible = k === f.scene.k
-      const far = isPlug(f.scene.k) ? plugs.of[f.scene.k].terrace?.(f) ?? null : null
+      const far = isPlug(f.scene.k) ? plugs.of(f.scene.k).terrace?.(f) ?? null : null
       end.group.visible = far !== null || f.scene.k === 'chant' || f.scene.k === 'rope' || atTheEnd(f.scene.k) || (f.scene.k === 'toss' && f.scene.v === 'pitch') || f.scene.k === 'up'; end.group.position.set(0, 0, far ?? (f.scene.k === 'toss' ? FAR_END : 0))
       switch (f.scene.k) {
         case 'kick': drawKick(f.scene, f); break
@@ -513,7 +513,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     floor: f => (isRoof(f.scene.k) ? ROOF_DECK : f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'cab' || f.scene.k === 'ride' || f.scene.k === 'bus' ? DECK : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
     hold(f, grip) {
       if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }
-      if (isPlug(f.scene.k)) { plugs.of[f.scene.k].hold?.(f, grip); return }
+      if (isPlug(f.scene.k)) { plugs.of(f.scene.k).hold?.(f, grip); return }
       if (isMatchday(f.scene.k)) { matchday.hold(f, grip); return }
       if (isHands(f.scene.k)) { handsOf.hold(f, grip); return }
       if (isClose(f.scene.k) || isLast(f.scene.k) || isYard(f.scene.k) || isRoof(f.scene.k)) return

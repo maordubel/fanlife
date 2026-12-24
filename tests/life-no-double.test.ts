@@ -1,9 +1,9 @@
 import {beforeAll, describe, expect, it} from 'vitest'
-import {accept, isFinished, missionById, newLife, nextMissions, resolve, type StoryState} from '@/lib/life/hood/story'
+import {MISSIONS, accept, isFinished, missionById, newLife, nextMissions, resolve, type StoryState} from '@/lib/life/hood/story'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import {wayAct} from '@/lib/life/hood/story/way-acts'
-import {FRESH, freshAct, gameOf, recentOf, RECENT, withRecent} from '@/lib/life/hood/story/fresh-act'
+import {FRESH, NAMED, freshAct, isNamed, gameOf, recentOf, RECENT, withRecent} from '@/lib/life/hood/story/fresh-act'
 import {actFits, placeOfAct, placeSet} from '@/lib/life/hood/acts/stage'
 
 /**
@@ -48,4 +48,17 @@ describe('a life as it is lived (rule life-no-double)', () => {
     for (const l of lives) { const at = ORDER.map(id => l.path.findIndex(p => p.id === id)).filter(n => n >= 0); expect(at).toEqual([...at].sort((a, b) => a - b)) }
   })
   it('a line or a chapter that names its game keeps it', () => { const m = missionById('m01-frequency')!, way = m.approaches[0]!, w = wayAct(m, way.id); if (w && w.v) expect(freshAct(w.act, m, way.id, [w.act])).toBe(w.act); expect(freshAct('coin-count' as ActId, null, undefined, ['coin-count'])).toBe('coin-count') })
+  it('a way whose own words say its game keeps it, however often he has just played it (review, 24.12.2026)', () => {
+    let held = 0
+    for (const m of MISSIONS) for (const a of m.approaches) { if (!isNamed(m.id, a.id)) continue; held++; const w = wayAct(m, a.id); if (w) expect(freshAct(w.act, m, a.id, [w.act, w.act, w.act, w.act]), `${m.id}/${a.id}`).toBe(w.act) }
+    for (const k of NAMED) if (!k.startsWith('*')) { const [id, way] = k.split('/'); expect(MISSIONS.some(m => m.id === id && m.approaches.some(a => a.id === way)), `${k} is a way of the story`).toBe(true) }
+    expect(held).toBeGreaterThanOrEqual(NAMED.size)
+  })
+  it('a job of the week opens its game every time it is done, not once in a life', () => {
+    let s: StoryState = newLife(), o = nextMissions(s).find(x => x.mission.kind === 'standing')
+    for (let g = 0; g < 60 && !o; g++) { const f = nextMissions(s)[0]!; s = resolve(accept(s, f.mission.id, f.approaches[0]!.id)).state; o = nextMissions(s).find(x => x.mission.kind === 'standing') }
+    expect(o).toBeTruthy(); const id = o!.mission.id
+    s = {...s, flags: {...s.flags, [`act:${id}`]: 'clean'}}
+    expect(accept(s, id, o!.approaches[0]!.id).flags[`act:${id}`]).toBeUndefined()
+  })
 })

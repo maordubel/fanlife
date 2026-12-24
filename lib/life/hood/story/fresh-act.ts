@@ -23,15 +23,27 @@ export const gameOf = (act: string): string => { if (!isInWorld(act)) return act
 export const recentOf = (flags: Readonly<Record<string, unknown>>): string[] => { const v = flags[RECENT]; return typeof v === 'string' && v ? v.split(' ') : [] }
 export const withRecent = (flags: Readonly<Record<string, unknown>>, act: string): string => [...recentOf(flags), act].slice(-FRESH).join(' ')
 
+/** the ways whose own label or line says the game he chose ("Ring him", "A radio under the pillow"): the same game twice is the
+ *  smaller fault, a phone that turns into coins is the bigger one. `*` stands for every mission with that ending. */
+export const NAMED: ReadonlySet<string> = new Set([
+  'street-taxi/call-home', 'r-way-s3/the-phone', 'sunday-call/ring', 'pao-call-me/wait-call',
+  '*-thing/radio', 'grounded/under-the-pillow', 'radio-check/listen', 'night-four-ways/the-radio', 'local-hta/radio',
+  '*-thing/flag', 'ul02-marker/banner',
+  'the-road/the-fare', 'the-coach/the-tin', 'bio-away/the-fare', 'm10-rival-bus/cab', 'travel-last-rider/the-fund', 'r-way-s1/the-fund', 'r-comm-s1/the-tin',
+  'missing-square/packets', 'too-dear/sell-the-album', 'dads-hero/read-both', 'street-the-name/the-margin', 'musician-paid-set/the-credit', 'curator-hanger/the-donor-note',
+  'school-run/walk', 'the-older-lot/walk-them', 'r-dist-s1/a-short-walk', 'r-reg-s3/walk-with-him',
+  'f12-face/ask', 'md04-response/scarf', 'gang-gate/hold-the-place',
+])
+export const isNamed = (mission: string, way: string): boolean => NAMED.has(`${mission}/${way}`) || (mission.endsWith('-thing') && NAMED.has(`*-thing/${way}`))
+
 /** the game this way opens now, given the last ones he played */
 export function freshAct(act: ActId, m: Mission | null | undefined, approachId: string | undefined, recent: readonly string[]): ActId {
   const old = new Set(recent.slice(-FRESH).map(gameOf))
-  if (!m || !approachId || !old.has(gameOf(act))) return act
+  if (!m || !approachId || isNamed(m.id, approachId) || !old.has(gameOf(act))) return act
   const w = wayAct(m, approachId); if (!w || w.act !== act || w.v) return act
-  const base = wayActBase(m, approachId); if (!base || (base.pool.length < 2 && m.kind !== 'standing')) return act
+  const base = wayActBase(m, approachId); if (!base || base.pool.length < 2) return act
   const set = placeSet(placeOfAct(m, approachId, w.at))
   const wide = m.kind === 'standing' || m.kind === 'side' ? (SPREAD_POOL[set ?? 'home'] ?? []) : []
   const pool = [...new Set([...base.pool, ...wide])].filter(x => x !== act && !ARC_GAMES.has(x) && actFits(x, set) && !old.has(gameOf(x)))
-  // (a small job that comes back every month walks through its pool instead of sitting on its first)
   return pool[0] ?? act
 }

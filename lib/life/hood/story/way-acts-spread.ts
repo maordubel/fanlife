@@ -30,6 +30,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'civic-their-money/ask-the-lead': 'keepsake-give',
   'coach-cones/kneel': 'first-touch',
   'crowd-sings-late/the-drum': 'tifo-mosaic',
+  'curator-hanger/the-donor-note': 'programme-hunt',
   'display-lift-home/the-door': 'drawer-pull',
   'display-whose-idea/the-youngest': 'chalk-goal',
   'display-wrong-end/the-edge': 'touchline-mic',

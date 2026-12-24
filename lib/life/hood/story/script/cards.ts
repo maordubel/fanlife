@@ -169,14 +169,14 @@ export const CARDS: readonly Card[] = [
   /* M12 · F13 — the first wage, in three envelopes: what he owes, the shirt, his pocket */
   {id: 'm12-paycheck', code: 'M12', scenes: ['M12', 'F13'], of: null, needs: {has: [...GROWN, 'story:done:f13-wage']}, age: 22, giver: ['kiosk', 'kiosk'], place: 'kiosk', day: 'any', mood: 'slow', verbs: ['kit-detective', 'late-shift'], fail: 'soft',
     ways: [
-      {id: 'crates', steps: [get('kiosk', 'bottle', 2), talk('kiosk', s('m12-paycheck', 'wages'))], fx: [sf('F13', 'shift', 'crates')], challenge: {kind: 'carry', knocks: 2}},
+      {id: 'crates', steps: [get('kiosk', 'bottle', 2), talk('kiosk', s('m12-paycheck', 'glass'))], fx: [sf('F13', 'shift', 'crates')], challenge: {kind: 'carry', knocks: 2}},
       {id: 'wages', steps: [go('kiosk'), talk('kiosk', s('m12-paycheck', 'wages'))], fx: [sf('F13', 'shift', 'counter')]},
       {id: 'dad', steps: [talk('dad', s('m12-paycheck', 'dad')), go('kiosk')], fx: [sf('F13', 'shift', 'advice'), {bond: 'dad', n: 1}]},
     ],
     turn: [{id: 'repay', fx: [sf('F13', 'first', 'repaid'), promise('pay-back', 'kept', ['promise:pay-back', 'made'])]}, {id: 'shirt', fx: [sf('F13', 'first', 'shirt'), {keep: 'away-shirt-deposit'}]}, {id: 'pocket', fx: [sf('F13', 'first', 'pocket')]}],
     close: null, converge: talk('kiosk', s('m12-paycheck', 'end')),
     aftermath: [{money: 6}, sf('F13', 'first-wage')],
-    acts: {[s('m12-paycheck', 'wages')]: 'crate-shift', [s('m12-paycheck', 'end')]: 'kit-detective'}, vary: {'kit-detective': 'wages'}},
+    acts: {[s('m12-paycheck', 'glass')]: 'crate-shift', [s('m12-paycheck', 'wages')]: 'kit-detective'}, vary: {'kit-detective': 'wages'}},
   /* M13 · F14 — one chair too many: fold the shirts off it, and one goes into the other person's hands */
   {id: 'm13-one-chair', code: 'M13', scenes: ['M13', 'F14'], of: null, needs: {has: [...GROWN, 'story:done:f14-evening']}, age: 24, giver: ['mate', 'mate'], place: 'home', day: 'any', mood: 'slow', verbs: ['kit-detective'], fail: 'none',
     ways: [
@@ -353,10 +353,16 @@ export const actVariant = (missionId: string | null | undefined, act: ActId): st
   return own ?? (plain && plain.own !== missionId ? plain.v : undefined)
 }
 
-/** the cards that play one of the paths' acts */
-const PATH_CARDS = ['m05-gold', 'm07-chalk', 'm10-rival-bus', 'm11-wall', 'm15-espresso', 'm16-twenty-seconds', 'm20-barrys-step', 'm21-alexs-shift', 'm22-dads-pace', 'm23-eye-level', 'm24-two-tickets'] as const
+/** the cards that play one of the paths' acts, and the ways whose own game the card's words describe */
+export const PATH_WAYS = {
+  'm05-gold': ['stash', 'ask-first', 'pocket'], 'm07-chalk': ['table', 'paper'], 'm10-rival-bus': ['crowd', 'rival', 'cab'], 'm11-wall': ['frame', 'dad'],
+  'm15-espresso': ['cups', 'napkin'], 'm16-twenty-seconds': ['mic'], 'm20-barrys-step': ['step'], 'm21-alexs-shift': ['cover'], 'm22-dads-pace': ['walk', 'wait'],
+  'm23-eye-level': ['kneel', 'boots'], 'm24-two-tickets': ['window'],
+} as const
 /** what a card's act left, said on its aftermath card (`remember.ts → AFTER`) */
 type S = {flags: Record<string, string | number | boolean>}
+/** he went one of these ways (a save from before the way was written down is taken at its word) */
+const wentBy = (m: keyof typeof PATH_WAYS, how: unknown) => how === undefined || (PATH_WAYS[m] as readonly string[]).includes(String(how))
 const is = (f: string, v: string | number | boolean) => (st: S) => st.flags[f] === v
 export const CARD_AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
   ...(['true', 'false'] as const).map(v => ({mission: 'm03-rafis-bank', when: is('script:F03:honest', v === 'true'), key: `story.mem.card.honest.${v}`})),
@@ -364,13 +370,16 @@ export const CARD_AFTER: readonly {mission: string; when: (s: S) => boolean; key
   ...(['won', 'lost', 'bent'] as const).map(v => ({mission: 'm04-last-square', when: is('script:F08:flick', v), key: `story.mem.card.flick.${v}`})),
   ...(['tied', 'left'] as const).map(v => ({mission: 'm06-double-knot', when: is('script:F02:kid', v), key: `story.mem.card.kid.${v}`})),
   ...(['level', 'crooked'] as const).map(v => ({mission: 'm09-wind', when: is('script:banner:held', v), key: `story.mem.card.banner.${v}`})),
-  ...(['paid', 'owed'] as const).map(v => ({mission: 'm12-paycheck', when: is('script:F13:debt', v), key: `story.mem.card.debt.${v}`})),
+  {mission: 'm12-paycheck', when: is('script:F13:debt', 'paid'), key: 'story.mem.card.debt.paid'},
+  // (the piles left it short, and then he paid it all the same: nothing waits)
+  {mission: 'm12-paycheck', when: st => st.flags['script:F13:debt'] === 'owed' && st.flags['script:F13:first'] !== 'repaid', key: 'story.mem.card.debt.owed'},
   ...(['genuine', 'copy'] as const).map(v => ({mission: 'm13-one-chair', when: is('script:F14:gift', v), key: `story.mem.card.gift.${v}`})),
   ...(['held', 'collapsed'] as const).map(v => ({mission: 'm14-two-jobs', when: is('script:F15:delegation', v), key: `story.mem.card.deputy.${v}`})),
   ...(['early', 'late', 'missed'] as const).map(v => ({mission: 'm17-two-circles', when: is('script:F18:call', v), key: `story.mem.card.call.${v}`})),
   ...(['matched', 'second-look'] as const).map(v => ({mission: 'm18-loupe', when: is('script:F19:seam', v), key: `story.mem.card.seam.${v}`})),
   ...(['worker', 'talker'] as const).map(v => ({mission: 'm19-ghost-hall', when: is('script:F22:key', v), key: `story.mem.card.key.${v}`})),
   {mission: 'm22-dads-pace', when: st => !!st.flags['script:F27:fare-back'], key: 'story.mem.card.fare-back'},
-  // a card that plays one of the paths' acts: said by how the act went (its own grade, `act:<mission>`)
-  ...PATH_CARDS.flatMap(m => (['clean', 'part'] as const).map(v => ({mission: m, when: is(`act:${m}`, v), key: `story.mem.card.${m}.${v}`}))),
+  // a card that plays one of the paths' acts: said by how the act went (its own grade, `act:<mission>`), and only on the way
+  // whose game the words are about (he who nodded and walked on moved no cups)
+  ...(Object.keys(PATH_WAYS) as (keyof typeof PATH_WAYS)[]).flatMap(m => (['clean', 'part'] as const).map(v => ({mission: m as string, when: (st: S) => st.flags[`act:${m}`] === v && wentBy(m, st.flags[`story:how:${m}`]), key: `story.mem.card.${m}.${v}`}))),
 ]

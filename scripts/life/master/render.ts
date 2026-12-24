@@ -45,6 +45,7 @@ import {watchForNight, watchUrl, type WatchAnswer} from '@/lib/life/watch'
 import {addStoryWords} from '@/lib/life/hood/story/words'
 import {entryHook, exitHook} from '@/lib/life/hood/story/drama/hooks'
 import {dayOf, greatRowsOf, memoryDrama, morningDrama, nightDrama, type Built, type GreatWire} from '@/lib/life/hood/story/drama/great'
+import {endedAs} from '@/lib/life/hood/decided'
 import {direct, directionLines, quote, sceneClock, type SceneFacts, type SceneKind} from '@/lib/life/hood/story/direction'
 import {stageOf} from '@/lib/life/hood/story/director'
 
@@ -381,7 +382,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       giver, want: null, hook: word(`${k}.offer`, age), turn, act: ai ? {title: ai.title, goal: ai.goal} : null,
       steps: (m.approaches[0]?.steps ?? []).map(s => s.do === 'talk' ? `talk to ${speaker(s.who, age)}` : s.do === 'collect' ? `fetch ${human(s.item)} at ${placeName(s.at, age)}` : `reach ${placeName(s.at, age)}`),
       props: [...new Set([...keeps, ...items])], choices: (m.complication?.choices ?? []).map(c => ({label: word(`${k}.c.${c.id}`, age) ?? c.id, reply: null})),
-      changes: m.aftermath.map(e => fxText(e, age)), night: n ? {result: n.match?.result ?? null} : null, toGround: toTheGround(m),
+      changes: m.aftermath.map(e => fxText(e, age)), night: n ? {result: endedAs(n)} : null, toGround: toTheGround(m),
       next: [film ? filmLine(film, age) : null, n && m.kind === 'main' ? 'the watch card (a recorded link or nothing)' : null].filter(Boolean).join('; then ') || null, club, year})
     out.push('', '**Direction**', '', ...directionLines(dir))
     // the offer
@@ -459,7 +460,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       giver, want: c?.want ?? null, hands: c?.hands ?? null, hook: d.lines.length ? w(d.lines[0]!.key ?? lineKey(d.id, 0), age) : null, turn: d.lines.length ? w(d.lines[d.lines.length - 1]!.key ?? lineKey(d.id, d.lines.length - 1), age) : null,
       act: null, props: d.choices.flatMap(x => (x.fx ?? []).flatMap(e => 'keep' in e ? [w(`story.keep.${e.keep}`, age)] : [])),
       choices: d.choices.map(x => ({label: w(x.key ?? choiceKey(d.id, x.id), age), reply: x.lines[0] ? w(x.lines[0].key ?? replyKey(d.id, x.id, 0), age) : null, speaker: x.lines[0] ? speaker(x.lines[0].who, age) || null : null})), lines: d.lines.length, close: d.lines.some(l => l.close),
-      changes: [...new Set(d.choices.map(x => w(x.noteKey ?? `${choiceKey(d.id, x.id)}.note`, age)).filter(Boolean))], night: d.night && ctx.nights[d.night] ? {result: ctx.nights[d.night]!.match?.result ?? null} : null,
+      changes: [...new Set(d.choices.map(x => w(x.noteKey ?? `${choiceKey(d.id, x.id)}.note`, age)).filter(Boolean))], night: d.night && ctx.nights[d.night] ? {result: endedAs(ctx.nights[d.night])} : null,
       next: [...new Set(d.choices.flatMap(x => [x.act ? `the mini-game ${q(actInfo(x.act, age).title)}` : null, x.bridge ? filmLine(x.bridge, age) : null]).filter(Boolean))].join(' or ') || null, club, year})
     out.push('', '**Direction**', '', ...directionLines(dir), '', '**The scene, word for word**', '')
     { const h = d.id.startsWith('wk-') ? null : entryHook(d, {callback: CHECK_INS.some(c => c.after === d.id)}), x = exitHook(d, DRAMAS)
