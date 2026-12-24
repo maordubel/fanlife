@@ -9141,7 +9141,7 @@
 "hood.bus.n": "{n} תחנות",
 "hood.bus.walk": "הולכים ברגל",
 "hood.bus.to": "באוטובוס ל{stop}",
-"hood.bus.next": "יורדים ב",
+"hood.bus.next": "תחנת הירידה",
 "hood.bus.stopN": "תחנה {n}",
 "hood.venue.use": "להשתמש: {what}",
 "hood.venue.close": "סגור",

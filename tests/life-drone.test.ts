@@ -19,5 +19,11 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) describe(`the drone ove
       if (last) expect(Math.hypot(at.x - last.x, at.z - last.z), `${u}`).toBeLessThan(3.2); last = at }
     expect(hits, `${hits} of ${n}`).toBe(0)
   })
+  it('looks along the street over the bus, never down at the asphalt: the end of the road stands in the upper half', () => {
+    const bus = d.bus!, cum = cumOf(bus.line), a = bus.stops[0]!.d, b = bus.stops.at(-1)!.d
+    for (const k of [0, 0.5, 1]) for (let u = a + 20; u < b - 20; u += 25) { const {at, look, fov} = overBus(bus.line, cum, u, false, k), down = Math.atan2(at.y - look.y, Math.hypot(at.x - look.x, at.z - look.z)) * 180 / Math.PI
+      expect(down, `${k} ${u}`).toBeGreaterThan(0); expect(down, `${k} ${u}`).toBeLessThan(fov / 2 - 8)
+      const b = alongRoad(bus.line, cum, u), q = Math.atan2(b.x - at.x, b.z - at.z) - Math.atan2(look.x - at.x, look.z - at.z); expect(Math.abs(Math.atan2(Math.sin(q), Math.cos(q))) * 180 / Math.PI, `the bus at ${u}`).toBeLessThan(9.1) }
+  })
   it('a line of road goes straight on past its ends', () => { const bus = d.bus!, cum = cumOf(bus.line), p = alongRoad(bus.line, cum, -10), q = bus.line[0]!; expect(Math.hypot(p.x - q.x, p.z - q.z)).toBeCloseTo(10, 3) })
 })

@@ -13,9 +13,9 @@ import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
 import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
-import {stopShown} from '@/lib/life/hood/i18n/archive'
+import {stopNames} from '@/lib/life/hood/i18n/archive'
 import STREETS_HE from '@/lib/life/hood/map/street-names.he.json'
-import {groundArt, houseBands, treeDots} from '@/lib/life/hood/map/cityArt'
+import {groundArt, houseBands, nameOn, treeDots} from '@/lib/life/hood/map/cityArt'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 import type {HoodRun} from '@/lib/life/hood/run'
@@ -77,8 +77,9 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     const bus=district?.bus
     if(!bus) return []
     const cum=cumOf(bus.line)
-    return bus.stops.map((stop,i)=>({...shelterOf(bus,cum,i),name:stopShown(stop.name)}))
-  },[district])
+    const names=stopNames(bus.stops,year,w)
+    return bus.stops.map((stop,i)=>({...shelterOf(bus,cum,i),name:stop.name?names[i]:null}))
+  },[district,year,w])
   const A = useMemo(() => {
     const a = atlas(level, year, club)
     return district ? {...a, districtTown: a.city?.city, city: null, landmarks: [], bounds: level.bounds, page: level.bounds} : {...a, districtTown: undefined}
@@ -137,19 +138,28 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       const L = Math.hypot(nx, nz) || 1, out = c.map(p => ({x: p.x + nx / L * 3000, z: p.z + nz / L * 3000}))
       return path([...c, ...out.reverse()]) + 'Z'
     }).join('')
+    // the shore: wet sand, then two lines of foam out on the water
+    const waves = (district.coast ?? []).filter(c => c.length > 1).map(c => {
+      let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
+      const L = Math.hypot(nx, nz) || 1; return [0, 7, 17, 31].map(o => path(c.map(p => ({x: p.x + nx / L * o, z: p.z + nz / L * o}))))
+    })
+    const lane = lines.filter(l => l.s.road >= 7).map(l => l.d).join('')
     return <g strokeLinejoin="round" strokeLinecap="round" pointerEvents="none">
       {sea && <path d={sea} fill="var(--life-map-sea)" />}
+      {waves.map((o, i) => <g key={i} fill="none">{o.map((d, k) => <path key={k} d={d} className={css.shore} data-k={k} />)}</g>)}
       <path d={district.green.filter(g => g.kind !== 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-meadow)" />
       <path d={district.green.filter(g => g.kind === 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-paper-deep)" />
       <g fill="none">
         {lines.map(({s, d}, i) => <path key={i} d={d} stroke="var(--life-map-pave)" strokeWidth={s.road + s.walk * 2} />)}
         {Array.from(groups, ([width, d]) => <path key={width} d={d} stroke="var(--life-map-asphalt)" strokeWidth={width} />)}
+        <path d={lane} className={css.lane} />
       </g>
       {level.hood!.city!.lots.map((l, i) => <rect key={i} x={l.x0} y={project(l.x0, l.z0).y} width={l.x1 - l.x0} height={(l.z1 - l.z0) * 0.82} fill="var(--life-map-pave)" />)}
       <Trees dots={treeDots(district.trees ?? [])} />
-      <Houses bands={houseBands(district.buildings.filter(b => !b.y || !year || b.y <= year))} />
     </g>
-  }, [district, level, year])
+  }, [district, level])
+  const built = useMemo(() => district?.buildings.filter(b => !b.y || !year || b.y <= year) ?? [], [district, year])
+  const far = useMemo(() => houseBands(built), [built])
   const stadium = useMemo(() => district ? groundArt(district, year) : null, [district, year])
   const C = A.city
   const kept = useMemo(() => keepPlaces(keeps), [keeps])
@@ -264,10 +274,14 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const me = toScreen(run.sim.x, run.sim.z)
   const hd = run.sim.heading, heading = Math.atan2(Math.sin(hd), -Math.cos(hd) * 0.82) * 180 / Math.PI
   const near = view.s >= 3.2
+  // close up, only the houses round the view are drawn, and drawn whole: windows, tiled slopes, what stands on a roof
+  const CELL = 60, lookX = Math.round(view.cx / CELL), lookY = Math.round(view.cy / CELL), reachX = Math.ceil(mapW / 2 / Math.max(view.s, 2.2) / CELL + 1) * CELL, reachY = Math.ceil(dim.h / 2 / Math.max(view.s, 2.2) / CELL + 1) * CELL, closeUp = view.s >= 2.2
+  const houses = useMemo(() => closeUp ? houseBands(built, 28, c => { const q = project(c.x, c.z); return Math.abs(q.x - lookX * CELL) > reachX || Math.abs(q.y - lookY * CELL) > reachY + 12 }, true) : far, [built, far, closeUp, lookX, lookY, reachX, reachY])
   const barM = [100, 50, 20, 10].find(m => m * view.s <= mapW * 0.26) ?? 10
   const tf = `translate(${mapW / 2 - view.cx * view.s} ${dim.h / 2 - view.cy * view.s}) scale(${view.s})`
-  /** the middle of the drawn ground: its name lies on the grass, where no gate stands under it */
-  const onPitch = () => ({x: mapW / 2 + (stadium!.c.x - view.cx) * view.s, y: dim.h / 2 + (stadium!.c.y - view.cy) * view.s})
+  /** the ground's name stands over its far rim, so the grass, the stands and the gates are seen whole */
+  const groundK = stadium ? Math.max(1, Math.round(84 / (stadium.size * view.s) * 4) / 4) : 1
+  const onPitch = () => ({x: mapW / 2 + (stadium!.c.x - view.cx) * view.s, y: dim.h / 2 + (stadium!.c.y - view.cy - stadium!.size * 0.62 * groundK) * view.s})
   const goalS = goal ? toScreen(goal.x, goal.z) : null
   const totalKeeps = Object.values(kept).reduce((s, l) => s + (l?.length ?? 0), 0)
 
@@ -316,12 +330,13 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
               </g>
             })()}
             {streets ?? <MapWorld a={A} accent={accent} />}
-            {stadium && <MapGround g={stadium} accent={accent} numbers={CLUB_GATES[district!.club] ?? null} tonight={tonight} tag={Math.min(1, Math.ceil(5 / view.s * 8) / 8)} k={Math.max(1, Math.round(84 / (stadium.size * view.s) * 4) / 4)} />}
+            {streets && <Houses bands={houses} />}
+            {stadium && <MapGround g={stadium} accent={accent} numbers={CLUB_GATES[district!.club] ?? null} tonight={tonight} tag={Math.min(1, Math.ceil(5 / view.s * 8) / 8)} k={groundK} />}
             {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
           {goalS && <g transform={`translate(${goalS.x} ${goalS.y})`} aria-hidden="true"><line x1={0} y1={0} x2={0} y2={-30} className={css.flagPole} /><path d="M0 -30 L18 -24 L0 -18 Z" style={{fill: mark}} className={css.flagCloth} /><ellipse rx={7} ry={3} className={css.flagBase} /></g>}
           {(district?.marks ?? []).map(m => { const s = toScreen(m.at.x, m.at.z), d = drawing(m.glyph as Glyph, 'standing'); if (!d || s.x < -60 || s.x > mapW + 60 || s.y < -20 || s.y > dim.h + 90) return null
-            const k = Math.min(Math.max(view.s, 46 / d.h), 96 / d.h); return <g key={m.id} transform={`translate(${s.x} ${s.y}) scale(${k} ${-k})`} className={css.cInk} pointerEvents="none"><LandmarkParts parts={d.parts} /></g> })}
+            const k = Math.min(Math.max(view.s, 46 / d.h), 96 / d.h, 84 / d.w); return <g key={m.id} transform={`translate(${s.x} ${s.y}) scale(${k} ${-k})`} className={css.cInk} pointerEvents="none"><LandmarkParts parts={d.parts} /></g> })}
           {givers.map(g => {
             const s = toScreen(g.x, g.z, 2.2)
             if (s.x < -30 || s.x > mapW + 30 || s.y < -40 || s.y > dim.h + 30) return null
@@ -334,19 +349,16 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             )
           })}
           {district && view.s >= 1.2 && (() => {
-            const labels: {x: number; y: number; name: string}[] = [], signs = [...(travel ? busStops : []).map(b => toScreen(b.x, b.z)), ...spots.filter(p => p.kind !== 'landmark').map(p => p.id === 'ground' && stadium ? onPitch() : toScreen(p.x, p.z))]
-            for (const street of district.streets) {
+            const labels: {x: number; y: number; name: string; turn: number}[] = [], signs = [...(travel ? busStops : []).map(b => toScreen(b.x, b.z)), ...spots.filter(p => p.kind !== 'landmark').map(p => p.id === 'ground' && stadium ? onPitch() : toScreen(p.x, p.z))]
+            const open = (x: number, y: number) => !(x < 84 && y < 214) && x > 48 && x < mapW - 62 && y > 104 && y < dim.h - 110 && Math.hypot(me.x - x, me.y - y) > 64 && !signs.some(q => Math.abs(q.x - x) < 70 && y > q.y - 62 && y < q.y + 18)
+            for (const street of [...district.streets].sort((p, q) => q.road - p.road)) {
               if (!street.name || street.road < 4 || labels.some(q => q.name === streetName(street.name!))) continue
-              const p = street.p[Math.floor(street.p.length / 2)]
-              if (!p) continue
-              const {x, y} = toScreen(p.x, p.z)
-              if (x < 55 || x > mapW - 55 || y < 70 || y > dim.h - 85 || Math.hypot(me.x - x, me.y - y) < 70) continue
-              // never written under a sign that stands there: a bus stop, a place
-              if (signs.some(q => Math.abs(q.x - x) < 74 && y > q.y - 58 && y < q.y + 20)) continue
-              if (!labels.some(q => Math.abs(q.x - x) < 148 && Math.abs(q.y - y) < 42)) labels.push({x, y, name: streetName(street.name)})
-              if (labels.length >= 12) break
+              const name = streetName(street.name), n = nameOn(street.p, v => { const q = toScreen(v.x, v.z); return open(q.x, q.y) }); if (!n || n.long * view.s < name.length * 4) continue
+              const {x, y} = toScreen(n.at.x, n.at.z)
+              if (!labels.some(q => Math.abs(q.x - x) < 96 && Math.abs(q.y - y) < 40)) labels.push({x, y, name, turn: n.turn})
+              if (labels.length >= 14) break
             }
-            return <g pointerEvents="none">{labels.map(q => <text key={q.name} x={q.x} y={q.y} textAnchor="middle" fill="var(--life-map-ink)" stroke="var(--life-map-paper)" strokeWidth={3} paintOrder="stroke" fontSize={12}>{q.name}</text>)}</g>
+            return <g pointerEvents="none">{labels.map(q => <text key={q.name} transform={`translate(${q.x} ${q.y}) rotate(${q.turn})`} y={4.4} textAnchor="middle" className={css.streetName}>{q.name}</text>)}</g>
           })()}
           {travel && busStops.map((stop,i)=>{
             const q=toScreen(stop.x,stop.z)
@@ -385,14 +397,14 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             const bt = p.kind === 'city' && !!beat?.landmark && p.id === `city:${beat.landmark}`
             return (
               <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-over={over || undefined} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
-                <span className={css.board} data-place={p.kind !== 'city' || undefined} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
-                  {p.kind !== 'city' && <MapMark id={p.id} club={accent} size={near || on || way ? 34 : 30} />}
-                  {hidden(p) ? (on ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}
+                <span className={css.board} data-place={(p.kind !== 'city' && !over) || undefined} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
+                  {/* the ground is its own picture: over it stands its name alone */}
+                  {p.kind !== 'city' && !over && <MapMark id={p.id} club={accent} size={hidden(p) && !on ? 26 : near || on || way ? 36 : 32} />}
+                  {hidden(p) ? (on ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way || over) ? w(p.key) : null}
                   {p.keeps.length > 0 && <i className={css.keepBadge} aria-hidden="true">{p.keeps.length}</i>}
                   {p.job && <i className={css.jobBadge} style={{background: mark}} aria-hidden="true" />}
                 </span>
-                <span className={css.pole} aria-hidden="true" />
-                <span className={css.foot} style={{borderColor: mark}} aria-hidden="true" />
+                <span className={css.tail} data-hidden={hidden(p) || undefined} style={on || way ? {color: mark} : undefined} aria-hidden="true" />
               </button>
             )
           }) })()}

@@ -20,14 +20,14 @@ const areaOf = (s: readonly V[]) => { let a = 0; for (let i = 0; i < s.length; i
 /** a building's height on the paper: true for a house, held down for a block so the street behind it is still seen */
 export const drawnHeight = (h: number) => Math.min(13, h <= 6 ? h * 0.8 : 4.8 + (h - 6) * 0.42)
 export const ROOFS = 4
-export type Band = {shadow: string; lit: string; shade: string; roofs: string[]}
+export type Band = {shadow: string; lit: string; shade: string; roofs: string[]; /** close up only: a front's windows, a tiled roof's shaded and lit slopes and its ridge, what stands on a flat roof */ close?: {windows: string; slopeDark: string; slopeLit: string; ridge: string; parapet: string; panel: string; tank: string}}
 /** the town's houses in bands from the far side of the page to the near one */
-export function houseBands(buildings: District['buildings'], bands = 26, skip?: (c: V) => boolean): Band[] {
+export function houseBands(buildings: District['buildings'], bands = 26, skip?: (c: V) => boolean, close = false): Band[] {
   const list = buildings.map(b => { const r = ringOf(b.p); return {b, r, z: r.reduce((s, p) => Math.max(s, p.z), -Infinity), c: {x: r.reduce((s, p) => s + p.x, 0) / r.length, z: r.reduce((s, p) => s + p.z, 0) / r.length}} })
     .filter(q => q.r.length > 2 && !skip?.(q.c)).sort((p, q) => p.z - q.z)
   const per = Math.max(1, Math.ceil(list.length / bands)), out: Band[] = []
   for (let i = 0; i < list.length; i += per) {
-    const band: Band = {shadow: '', lit: '', shade: '', roofs: Array.from({length: ROOFS}, () => '')}
+    const band: Band = {shadow: '', lit: '', shade: '', roofs: Array.from({length: ROOFS}, () => ''), ...(close && {close: {windows: '', slopeDark: '', slopeLit: '', ridge: '', parapet: '', panel: '', tank: ''}})}
     for (const {b, r, c} of list.slice(i, i + per)) {
       const h = drawnHeight(b.h), ccw = areaOf(r) > 0
       band.shadow += closed(r.map(p => ({x: p.x + h * 0.55, z: p.z + 0.5})))
@@ -38,13 +38,55 @@ export function houseBands(buildings: District['buildings'], bands = 26, skip?: 
         if (nz * 0.82 + nx * 0.3 <= 0.05) continue
         const w = `M${xy(p)}L${xy(q)}L${xy(q, h)}L${xy(p, h)}Z`
         if (nx > 0.5) band.shade += w; else band.lit += w
+        if (band.close && nz > 0.4 && L > 3) band.close.windows += windowsOf(p, q, L, h, b.h)
       }
       const tone = Math.abs(Math.round(c.x * 3.1 + c.z * 1.7)) % 7
-      band.roofs[b.h > 11 ? 3 : tone < 3 ? 0 : tone < 5 ? 1 : 2] += closed(r, h)
+      const kind = b.h > 11 ? 3 : tone < 3 ? 0 : tone < 5 ? 1 : 2
+      band.roofs[kind] += closed(r, h)
+      if (band.close) roofClose(band.close, r, c, h, kind, tone)
     }
     out.push(band)
   }
   return out
+}
+/** a front's windows: a floor every three metres, one every two and a half along it */
+function windowsOf(p: V, q: V, L: number, h: number, real: number): string {
+  const floors = Math.max(1, Math.min(8, Math.round(real / 3.1))), n = Math.max(1, Math.floor(L / 2.6)), fh = h / floors; let out = ''
+  for (let f = 0; f < floors; f++) for (let k = 0; k < n; k++) { const m = (k + 0.5) / n, w = 0.5 / L, y = fh * (f + 0.34), a = mix(p, q, m - w), b = mix(p, q, m + w); out += `M${xy(a, y)}L${xy(b, y)}L${xy(b, y + fh * 0.42)}L${xy(a, y + fh * 0.42)}Z` }
+  return out
+}
+/** the corners that turn: a mapped wall often has points along it */
+const corners = (r: readonly V[]) => r.filter((p, i) => { const a = r[(i + r.length - 1) % r.length]!, b = r[(i + 1) % r.length]!, l = Math.hypot(p.x - a.x, p.z - a.z) * Math.hypot(b.x - p.x, b.z - p.z); return l > 0 && Math.abs((p.x - a.x) * (b.z - p.z) - (p.z - a.z) * (b.x - p.x)) / l > 0.17 })
+/** what a roof is from above: four tiled slopes to a ridge, or a flat one with its parapet, its water tank and its panel */
+function roofClose(o: NonNullable<Band['close']>, ring: readonly V[], c: V, h: number, kind: number, tone: number) {
+  const r = corners(ring), len = (i: number) => Math.hypot(r[(i + 1) % 4]!.x - r[i]!.x, r[(i + 1) % 4]!.z - r[i]!.z)
+  if (kind === 0 && r.length === 4) {
+    const s = len(0) >= len(1) ? 0 : 1, [a, b, d, e] = [r[s]!, r[(s + 1) % 4]!, r[(s + 2) % 4]!, r[(s + 3) % 4]!], w = Math.min(len(s + 1 > 3 ? 0 : s + 1), len(s)) / 2 / len(s)
+    const m0 = mix(a, e, 0.5), m1 = mix(b, d, 0.5), R0 = mix(m0, m1, Math.min(0.48, w)), R1 = mix(m1, m0, Math.min(0.48, w)), up = h + Math.min(2.4, len((s + 1) % 4) * 0.2)
+    for (const [p, q, t] of [[a, b, [R1, R0]], [b, d, [R1]], [d, e, [R0, R1]], [e, a, [R0]]] as [V, V, V[]][]) {
+      const face = `M${xy(p, h)}L${xy(q, h)}` + t.map(v => 'L' + xy(v, up)).join('') + 'Z', mx = (p.x + q.x) / 2 - c.x, mz = (p.z + q.z) / 2 - c.z
+      if (mx > Math.abs(mz) * 0.6) o.slopeDark += face; else if (mz > 0) o.slopeLit += face
+      o.ridge += face
+    }
+    return
+  }
+  // off the middle, each his own way, so a row of roofs is not one roof stamped twenty times
+  const j = Math.abs(Math.sin(c.x * 12.9 + c.z * 78.2)) * 4.6 - 2.3, i = Math.abs(Math.sin(c.x * 39.3 + c.z * 11.1)) * 3 - 1.5, at = (dx: number, dz: number) => ({x: c.x + dx + j, z: c.z + dz + i}), in_ = inside(ring, at(-1.4, -1)) && inside(ring, at(1.6, 1)) && inside(ring, at(1.6, -1)) && inside(ring, at(-1.4, 1))
+  if (r.length <= 5) o.parapet += closed(r.map(p => mix(p, c, 0.13)), h)
+  if (!in_ || Math.round(Math.abs(c.x * 7.3 + c.z * 2.9)) % 5 > 2) return
+  o.panel += `M${xy(at(-1.3, 0.8), h + 0.2)}L${xy(at(0.3, 0.8), h + 0.2)}L${xy(at(0.3, -0.5), h + 1.1)}L${xy(at(-1.3, -0.5), h + 1.1)}Z`
+  o.tank += `M${xy(at(-1.1, -0.7), h + 1.5)}L${xy(at(0.1, -0.7), h + 1.5)}`
+}
+const inside = (r: readonly V[], q: V) => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i]!, b = r[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) on = !on } return on }
+/** a street's name lies along it: the longest straight stretch near the middle of the screen, its middle and its turn on the
+ *  paper (never upside down) */
+export function nameOn(p: readonly V[], on: (v: V) => boolean): {at: V; turn: number; long: number} | null {
+  let best: {at: V; turn: number; long: number} | null = null
+  for (let i = 1; i < p.length; i++) { const a = p[i - 1]!, b = p[i]!, at = mix(a, b, 0.5); if (!on(at)) continue
+    const A = project(a.x, a.z), B = project(b.x, b.z), long = Math.hypot(B.x - A.x, B.y - A.y); if (best && long <= best.long) continue
+    let turn = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI; if (turn > 90) turn -= 180; if (turn <= -90) turn += 180
+    best = {at, turn, long} }
+  return best
 }
 /** round trees as dots: a zero-length stroke with round ends, in three sizes */
 export function treeDots(trees: readonly {x: number; z: number; r: number}[]): {r: number; base: string; top: string}[] {

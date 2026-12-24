@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {groundArt, houseBands, treeDots} from '@/lib/life/hood/map/cityArt'
+import {groundArt, houseBands, nameOn, treeDots} from '@/lib/life/hood/map/cityArt'
 import type {District} from '@/lib/life/hood/district/build'
 
 const load = (c: string) => JSON.parse(readFileSync(`public/life/city/${c}.json`, 'utf8')) as District
@@ -21,5 +21,15 @@ describe('the ground on the overhead map', () => {
     const d = load('hapoel-tel-aviv'), b = houseBands(d.buildings)
     expect(b.length).toBeLessThanOrEqual(26); expect(b.every(x => x.lit && x.shadow)).toBe(true)
     expect(treeDots(d.trees ?? []).reduce((n, t) => n + t.base.split('M').length - 1, 0)).toBe((d.trees ?? []).length)
+  })
+  it('close up draws only the houses round the view, whole: windows, slopes, and nothing broken', () => {
+    for (const c of ['hapoel-tel-aviv', 'panathinaikos']) { const d = load(c), at = {x: 0, z: -500}
+      const b = houseBands(d.buildings, 28, q => Math.abs(q.x - at.x) > 160 || Math.abs(q.z - at.z) > 200, true)
+      expect(b.length).toBeGreaterThan(3); expect(b.map(x => x.close!.windows).join('').length).toBeGreaterThan(500)
+      expect(JSON.stringify(b)).not.toMatch(/NaN|Infinity/); expect(JSON.stringify(b).length).toBeLessThan(1_500_000) }
+  })
+  it('a street name lies along its street and is never upside down', () => {
+    for (const p of [[{x: 0, z: 0}, {x: 40, z: 40}], [{x: 40, z: 40}, {x: 0, z: 0}], [{x: 0, z: 40}, {x: 0, z: 0}]]) { const n = nameOn(p, () => true)!; expect(Math.abs(n.turn)).toBeLessThanOrEqual(90); expect(n.long).toBeGreaterThan(30) }
+    expect(nameOn([{x: 0, z: 0}, {x: 9, z: 0}], () => false)).toBeNull()
   })
 })
