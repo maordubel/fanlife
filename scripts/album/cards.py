@@ -491,7 +491,7 @@ def retro_svg(st, club, photo_b64, wh, logo_b64):
  <text y="{base:.1f}" text-anchor="middle" font-family="Anton" font-size="{fs:.1f}" letter-spacing=".6" fill="{INK}" {sq}>{S.esc(last)}</text>
 </g>
 <g transform="translate(16 {RH-34})"><rect width="54" height="22" rx="3" fill="{INK}"/><circle cx="0" cy="11" r="4" fill="{IVORY}"/><circle cx="54" cy="11" r="4" fill="{IVORY}"/>
- <text x="27" y="16.5" text-anchor="middle" font-family="Anton" font-size="14" letter-spacing="1" fill="{IVORY}">{code}{S.DASH}{num}</text></g>
+ <text x="27" y="16.5" text-anchor="middle" font-family="Anton" font-size="{14 if len(num) < 3 else 12.4}" letter-spacing="{1 if len(num) < 3 else .4}" fill="{IVORY}">{code}{S.DASH}{num}</text></g>
 <text x="{RW/2+12}" y="{RH-25}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="{mfs:.1f}" letter-spacing="1.4" fill="{INK}" {msq}>{meta}</text>
 <text x="{RW/2+12}" y="{RH-15}" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="5.6" letter-spacing="2.2" fill="{INK}" opacity=".6">FANLIFE · THE ALBUM</text>
 <circle cx="{RW-34}" cy="{RH-28}" r="19" fill="{IVORY}" stroke="{INK}" stroke-width="1.6"/>

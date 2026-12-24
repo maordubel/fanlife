@@ -241,11 +241,8 @@
   },
   "olympiacos:pl_b7c7ba774e": {
    "name": "André Luiz",
-   "not": [
-    "cards/fbf2d2267948bb085e346e60.jpg",
-    "cards/f6610324c56dbef2796ab9d5.jpg"
-   ],
-   "why": "a namesake on this card"
+   "none": true,
+   "why": "our man was born in 2002, the card shows a namesake of another age"
   },
   "olympiacos:pl_cd1b8cc4c1": {
    "name": "Cristian Ledesma",
@@ -292,10 +289,8 @@
   },
   "panathinaikos:pl_7d69cad841": {
    "name": "Cristian Ledesma",
-   "not": [
-    "cards/2d9f6884cc7c6eea1460fa9a.jpg"
-   ],
-   "why": "a namesake on this card"
+   "none": true,
+   "why": "our man was born in 1982, the card shows a namesake of another age"
   },
   "panathinaikos:pl_c9e6c7a072": {
    "name": "Víctor Sánchez",
@@ -332,6 +327,26 @@
   "st-pauli:17": {
    "name": "Jens Scharping",
    "card": "0997c4cd8ece44e6694b2307.jpg"
+  },
+  "celtic:pl_1b07594a9b": {
+   "name": "Curtis Jones",
+   "none": true,
+   "why": "our man was born in 1993, the card shows a namesake of another age"
+  },
+  "panathinaikos:pl_0545c64e5f": {
+   "name": "Anderson Lima",
+   "none": true,
+   "why": "our man was born in 1979, the card shows a namesake of another age"
+  },
+  "st-pauli:pl_427ac2edc1": {
+   "name": "Mohamed Aidara",
+   "none": true,
+   "why": "our man was born in 1989, the card shows a namesake of another age"
+  },
+  "wydad-casablanca:pl_4a3204cd47": {
+   "name": "Mbaye Niang",
+   "none": true,
+   "why": "the card shows a France striker of the same name; nothing ties him to this club"
   }
  },
  "paint": [

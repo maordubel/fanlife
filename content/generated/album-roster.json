@@ -5631,24 +5631,6 @@
    "file": "/album/roster/celtic/pl_19cf4a2dad.webp",
    "rev": "0c672bc52d"
   },
-  "celtic:pl_1b07594a9b": {
-   "club": "celtic",
-   "person_id": "pl_1b07594a9b",
-   "eid": "celtic:wv-c58b4908a6",
-   "name": "Curtis Jones",
-   "from": null,
-   "to": null,
-   "pos": [],
-   "code": "CEL–293",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Curtis Jones Section: Liverpool No. 374 / FIFA 365: 2026-2027. Adrenalyn XL (Panini) + variations",
-    "via": "card",
-    "image": "cards/8eb9fbcdd65de046c78fcd72.jpg"
-   },
-   "file": "/album/roster/celtic/pl_1b07594a9b.webp",
-   "rev": "0b839715ec"
-  },
   "celtic:pl_1bca4abfe2": {
    "club": "celtic",
    "person_id": "pl_1bca4abfe2",
@@ -13368,8 +13350,8 @@
    "person_id": "pl_8d41305216",
    "eid": "p_a82f4f89e9",
    "name": "Yom Tov Talias",
-   "from": null,
-   "to": null,
+   "from": 1986,
+   "to": 1988,
    "pos": [
     "GK"
    ],
@@ -19037,26 +19019,6 @@
    "file": "/album/roster/olympiacos/pl_b716c4e1ff.webp",
    "rev": "dfa2ca52d1"
   },
-  "olympiacos:pl_b7c7ba774e": {
-   "club": "olympiacos",
-   "person_id": "pl_b7c7ba774e",
-   "eid": "olympiacos:wv-35f25dbfe8",
-   "name": "André Luiz",
-   "from": 2026,
-   "to": 2026,
-   "pos": [
-    "FW"
-   ],
-   "code": "OLY–332",
-   "kit": "/club-kits/olympiacos/svg/fka-k-485564.svg",
-   "source": {
-    "file": "Andre Luiz Section: AS Nancy Lorraine No. 247 / FOOT 2012-2013 (Panini)",
-    "via": "card",
-    "image": "cards/fbf2d2267948bb085e346e60.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_b7c7ba774e.webp",
-   "rev": "41d708af32"
-  },
   "olympiacos:pl_b8919cab8a": {
    "club": "olympiacos",
    "person_id": "pl_b8919cab8a",
@@ -21293,26 +21255,6 @@
    "file": "/album/roster/panathinaikos/pl_052681c82f.webp",
    "rev": "9927b30365"
   },
-  "panathinaikos:pl_0545c64e5f": {
-   "club": "panathinaikos",
-   "person_id": "pl_0545c64e5f",
-   "eid": "panathinaikos:wv-51e4c2e4cb",
-   "name": "Anderson Lima",
-   "from": 2005,
-   "to": 2006,
-   "pos": [
-    "MF"
-   ],
-   "code": "PAO–62",
-   "kit": "/club-kits/panathinaikos/svg/cof-k-10.svg",
-   "source": {
-    "file": "Ânderson Lima Section: Grêmio No. 78 / Campeonato Brasileiro 2002 (Panini)",
-    "via": "card",
-    "image": "cards/8bea50e94d02c4635e1c44dc.jpg"
-   },
-   "file": "/album/roster/panathinaikos/pl_0545c64e5f.webp",
-   "rev": "323c2b4468"
-  },
   "panathinaikos:pl_07211d7a9b": {
    "club": "panathinaikos",
    "person_id": "pl_07211d7a9b",
@@ -23452,26 +23394,6 @@
    },
    "file": "/album/roster/panathinaikos/pl_781a65b651.webp",
    "rev": "295a49c627"
-  },
-  "panathinaikos:pl_7d69cad841": {
-   "club": "panathinaikos",
-   "person_id": "pl_7d69cad841",
-   "eid": "panathinaikos:wv-200cf9da2e",
-   "name": "Cristian Ledesma",
-   "from": 2016,
-   "to": 2017,
-   "pos": [
-    "MF"
-   ],
-   "code": "PAO–95",
-   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg",
-   "source": {
-    "file": "Cristian Ledesma Section: Argentinos Juniors No. 27 / Fútbol Argentino 2015 (Panini)",
-    "via": "card",
-    "image": "cards/2d9f6884cc7c6eea1460fa9a.jpg"
-   },
-   "file": "/album/roster/panathinaikos/pl_7d69cad841.webp",
-   "rev": "86f19e484f"
   },
   "panathinaikos:pl_7fdb1384f7": {
    "club": "panathinaikos",
@@ -27271,24 +27193,6 @@
    "file": "/album/roster/st-pauli/pl_42590a4a9e.webp",
    "rev": "489dab05b7"
   },
-  "st-pauli:pl_427ac2edc1": {
-   "club": "st-pauli",
-   "person_id": "pl_427ac2edc1",
-   "eid": "st-pauli:wv-f66b06402f",
-   "name": "Mohamed Aidara",
-   "from": null,
-   "to": null,
-   "pos": [],
-   "code": "STP–194",
-   "kit": "/club-kits/st-pauli/svg/stp-fka-140412.svg",
-   "source": {
-    "file": "Mohamed Aidara Section: Vizela No. 349 / Futebol 2022-2023 (Panini)",
-    "via": "card",
-    "image": "cards/b85c3018d01f76cb8fc89b88.jpg"
-   },
-   "file": "/album/roster/st-pauli/pl_427ac2edc1.webp",
-   "rev": "df2d935bb1"
-  },
   "st-pauli:pl_433347d972": {
    "club": "st-pauli",
    "person_id": "pl_433347d972",
@@ -29816,24 +29720,6 @@
    },
    "file": "/album/roster/wydad-casablanca/pl_46fb55b049.webp",
    "rev": "8aad6fa2e8"
-  },
-  "wydad-casablanca:pl_4a3204cd47": {
-   "club": "wydad-casablanca",
-   "person_id": "pl_4a3204cd47",
-   "eid": "wydad-casablanca:p-mg-40bd590ea464",
-   "name": "Mbaye Niang",
-   "from": 2024,
-   "to": 2024,
-   "pos": [],
-   "code": "WAC–57",
-   "kit": "/club-kits/wydad-casablanca/svg/wy-fka-289605.svg",
-   "source": {
-    "file": "Mbaye Niang Section: Montpellier Herault SC No. M43 / FOOT 2013-2014 (Panini)",
-    "via": "card",
-    "image": "cards/fe67a813a9d3c0eb6db619d7.jpg"
-   },
-   "file": "/album/roster/wydad-casablanca/pl_4a3204cd47.webp",
-   "rev": "3f6c6cb6ec"
   },
   "wydad-casablanca:pl_584c14f3ae": {
    "club": "wydad-casablanca",

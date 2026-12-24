@@ -7103,22 +7103,6 @@
   },
   {
    "club": "panathinaikos",
-   "key": "wv-200cf9da2e",
-   "eid": "panathinaikos:wv-200cf9da2e",
-   "person_id": "pl_7d69cad841",
-   "name": "Cristian Ledesma",
-   "aliases": [
-    "Cristian Ledesma (footballer, born 1982)"
-   ],
-   "from": 2016,
-   "to": 2017,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
-  },
-  {
-   "club": "panathinaikos",
    "key": "wv-d7d919bdf0",
    "eid": "panathinaikos:wv-d7d919bdf0",
    "person_id": "pl_658b5e72ac",
@@ -7175,6 +7159,20 @@
   },
   {
    "club": "panathinaikos",
+   "key": "wv-55c62b3a88",
+   "eid": "panathinaikos:wv-55c62b3a88",
+   "person_id": "pl_9b20868965",
+   "name": "Niklas Hult",
+   "aliases": [],
+   "from": 2016,
+   "to": 2018,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
    "key": "wv-810aeb7d2f",
    "eid": "panathinaikos:wv-810aeb7d2f",
    "person_id": "pl_268577c308",
@@ -7198,20 +7196,6 @@
    "to": 2018,
    "pos": [
     "FW"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
-  },
-  {
-   "club": "panathinaikos",
-   "key": "wv-55c62b3a88",
-   "eid": "panathinaikos:wv-55c62b3a88",
-   "person_id": "pl_9b20868965",
-   "name": "Niklas Hult",
-   "aliases": [],
-   "from": 2016,
-   "to": 2018,
-   "pos": [
-    "DF"
    ],
    "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
   },

@@ -159,11 +159,11 @@ def light(rgb, skin, hair):
             L = L * (1 - (1 - want / ml) * np.clip((L - 60) / 120, 0, 1))
         ml = want
     # the colour: a grey print is tinted as the printers did; else only what no skin can be is brought back to its edge
-    grey = np.percentile(np.hypot(sk[:, 1] - 128, sk[:, 2] - 128), 75) < 7
+    grey = np.percentile(np.hypot(sk[:, 1] - 128, sk[:, 2] - 128), 75) < 11
     top = np.interp(ml, [70, 120, 200], [24, 32, 26])            # how rich skin can be at this light
     if grey:
         k = np.clip(np.interp(L, [20, 90, 170, 250], [.45, 1.05, 1, .45]), 0, 1.1)
-        hue, ch = np.radians(56), 22
+        hue, ch = np.radians(57), 27
         ta, tb = np.cos(hue) * ch * k, np.sin(hue) * ch * k
         w = np.clip(skin * 1.0 + .35 * (1 - skin), 0, 1)
         a, b = ta * w, tb * w
