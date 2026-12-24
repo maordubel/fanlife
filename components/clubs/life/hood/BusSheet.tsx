@@ -26,7 +26,7 @@ export function BusSheet({w, here, best, stops, onPick, onCancel}: {w: W; here: 
       <h2 className={tc.title}>{w('hood.bus.pick')}</h2>
       <ol className={bs.stops}>
         {sorted(stops, here, best).map(s => <li key={s.i}><button type="button" className={bs.stop + ' min-h-tap'} data-best={s.i === best} data-life={`hood-bus-stop-${s.i}`} onClick={() => onPick(s.i)}>
-          <i aria-hidden="true" /><span><bdi>{s.name}</bdi>{s.i === best && <b className={bs.star}>{w('hood.bus.best')}</b>}{s.by.length > 0 && <em className={bs.by}>{s.by.join(' · ')}</em>}</span><small>{w('hood.map.scale', {m: String(s.m)})}</small>
+          <i aria-hidden="true" /><span><bdi>{s.name}</bdi>{s.i === best && <b className={bs.star}>{w('hood.bus.best')}</b>}{s.by.some(p => p !== s.name) && <em className={bs.by}>{s.by.filter(p => p !== s.name).join(' · ')}</em>}</span><small>{w('hood.map.scale', {m: String(s.m)})}</small>
         </button></li>)}
       </ol>
       <button type="button" className={bs.cancel + ' min-h-tap'} onClick={onCancel} data-life="hood-bus-cancel">{w('hood.bus.walk')}</button>

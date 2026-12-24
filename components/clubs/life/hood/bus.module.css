@@ -4,13 +4,15 @@
 .by { display: block; font-style: normal; font-size: .8125rem; line-height: 1.25; opacity: .75; }
 .stop { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px; padding: 6px 10px; text-align: start;
   border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .95rem; }
+/* (the name is isolated, so the line takes the screen's direction, not the first letter's) */
+.sheet .stop > span { unicode-bidi: isolate; text-align: start; }
 .stop { cursor: pointer; transition: transform .12s ease, background-color .12s ease; }
 .stop:active { transform: scale(.98); background: color-mix(in srgb, var(--lg-accent) 18%, transparent); }
 .stop:focus-visible { border-color: var(--lg-accent); outline: none; }
 .stop[data-best='true'] { border-color: var(--lg-accent); background: color-mix(in srgb, var(--lg-accent) 10%, transparent); }
 .stop i { justify-self: center; inline-size: 14px; block-size: 14px; border-radius: 50%; border: 3px solid var(--lg-navy); background: var(--lg-cream); }
 .stop small { font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
-.star { margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
+.star { display: inline-block; margin-inline: 8px; padding: 1px 6px; border-radius: 6px; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
 .cancel { justify-self: stretch; min-block-size: 48px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
 
 .strip { position: absolute; inset-inline: 12px; inset-block-start: calc(14px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 8px; padding: 10px 16px 14px;

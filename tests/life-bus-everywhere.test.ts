@@ -1,5 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
+import {hoodLevel} from '@/lib/life/hood/level'
+import {cityLevel} from '@/lib/life/hood/district/level'
 import type {District} from '@/lib/life/hood/district/build'
 import {BUS, cumOf, lineOf, passed, rideFrom, rideTo, shelterOf} from '@/lib/life/hood/district/bus'
 import {WALK} from '@/lib/life/hood/district/busNet'
@@ -9,7 +11,8 @@ import {sorted} from '@/components/clubs/life/hood/BusSheet'
 
 /** the bus covers the whole map, with a short walk to it from anywhere (owner, 24.12.2026) */
 for (const club of ['hapoel-tel-aviv', 'panathinaikos']) describe(`${club}: the bus over the whole map`, () => {
-  const d = JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as District, bus = d.bus!, cum = cumOf(bus.line), at = bus.stops.map((_, i) => shelterOf(bus, cum, i))
+  // as he meets it in the game: the shelters on their pavements
+  const d = cityLevel(hoodLevel({id: club, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: club === 'panathinaikos' ? 1963 : 1976} as never, 1), JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as District, 1).hood!.city!.district, bus = d.bus!, cum = cumOf(bus.line), at = bus.stops.map((_, i) => shelterOf(bus, cum, i))
   const near = (p: {x: number; z: number}) => Math.min(...at.map(s => Math.hypot(s.x - p.x, s.z - p.z)))
   it('has a stop a short walk from every place and from almost every street', () => {
     for (const r of d.rooms) expect(near(r.door), r.id).toBeLessThan(WALK + 25)
