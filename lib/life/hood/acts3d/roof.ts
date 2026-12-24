@@ -23,7 +23,7 @@ export type Deal = 'owe' | 'word' | 'past'
 export type Line = 'held' | 'shared' | 'left' | 'lost'
 /** metres and seconds. The ladder; the three roofs and what is between them; a run and a jump; where the big one and the aerial stand; the last minutes */
 export const ROOF = {
-  tall: 4.2, rung: 0.42, slip: 0.84, ladderV: -0.34,
+  tall: 4.2, rung: 0.42, slip: 0.84, ladderV: -0.34, /** the rung his lower hand starts on (the picture's own: −4.9 + 5 × 0.42), and where the iron is */ rungs: -2.8, railV: -0.18,
   roofs: [{v0: 0, v1: 13}, {v0: 15.3, v1: 29.5}, {v0: 32.3, v1: 45}] as const, half: 1.85,
   max: 5.4, acc: 7, brake: 9, air: 0.72, hop: 0.95, grab: 0.45, late: 0.28,
   bigV: 24.6, reach: 1.15, near: 3.6, aerial: {u: 1.35, v: 41.2}, stand: 40.2,
@@ -223,6 +223,13 @@ const HANG_Y = -1.62, still = (s: RoofS): boolean => s.phase === 'line' || s.pha
 const airY = (s: RoofS): number => (s.air > 0 ? 4 * ROOF.hop * (s.air / ROOF.air) * (1 - s.air / ROOF.air) : 0)
 const hangY = (s: RoofS): number => (s.pt < 0.35 ? lerp(-0.3, HANG_Y, s.pt / 0.35) : s.pt > ROOF.hangS - 0.7 ? lerp(HANG_Y, 0, clamp((s.pt - ROOF.hangS + 0.7) / 0.7)) : HANG_Y)
 /** the end of the cable, over his head (or over the big one's) */
+/** the rung a hand is on: each hand owns every second rung of the ladder that is drawn, stays on it while his body goes up past it, and lets go only to take the next but one */
+export const rungOf = (s: Pick<RoofS, 'y'>, d: number): L3 => {
+  const p = (s.y + ROOF.tall) / ROOF.rung + (d > 0 ? 0 : 1), pair = Math.floor(p / 2), on = clamp((p / 2 - pair - 0.62) / 0.38), k = on * on * (3 - 2 * on)
+  const y = ROOF.rungs + ROOF.rung * (2 * (pair + k) - (d > 0 ? 0 : 1)), over = clamp((y - 0.14) / 0.42)
+  // past the last rung the two rails bend over the wall, and that is what he takes
+  return {u: lerp(0.15, 0.27, over) * d, y: Math.min(y, 0.84), v: lerp(ROOF.railV - 0.09 * Math.sin(Math.PI * on), -0.06, over)}
+}
 export const cableAt = (s: RoofS): L3 => { const by = s.swap > 0, at = by ? s.big : s, q = s.thumb ?? {x: 0.5, y: 0.6}, up = by || (s.phase === 'line' && !!s.thumb); return {u: at.u + 0.2 + (up ? (q.x - 0.5) * 0.5 : 0.08), y: (by ? 2.0 : 1.55) * (up ? 1 : 0.55) + (up ? (0.5 - q.y) * 0.3 : 0), v: at.v + (up ? 0.12 : 0.24)} }
 
 export const ROOF_DEF: Act3dDef<RoofS> = {
@@ -237,7 +244,7 @@ export const ROOF_DEF: Act3dDef<RoofS> = {
   plane: () => null, score: s => Math.round(100 * heardOf(s)), clock: () => 19 * 60 + 40,
   scene: s => ({k: 'roof', phase: s.phase, pt: s.pt, flash: flashAt(s), gust: gustAt(s), things: s.things, hint: s.phase === 'run' && s.held && s.air <= 0 && jumpNow(s), toll: atToll(s), clear: s.clear, news: s.news === 'heard' ? s.pt - ROOF.news : null, cable: still(s) ? cableAt(s) : null, holds: s.phase === 'line' && (s.swap > 0 || !!s.thumb), out: s.out}),
   hero: s => {
-    if (s.phase === 'climb') { const n = Math.round((s.y + ROOF.tall) / ROOF.rung), up = (d: number): L3 => ({u: 0.2 * d, y: s.y + 1.02 + (n % 2 === (d > 0 ? 0 : 1) ? 0.42 : 0), v: -0.1}), g = gustAt(s)
+    if (s.phase === 'climb') { const up = (d: number): L3 => rungOf(s, d), g = gustAt(s)
       return {at: {u: 0.02 * Math.sin(s.t * 9) * g, y: s.y, v: ROOF.ladderV}, face: 0, pose: {speed: s.toY - s.y > 0.03 ? 0.7 : 0, effort: 0.6, lookDown: s.stumble > 0 ? 0.6 : -0.35, crouch: g >= 1 ? 0.3 : 0.05, reachR: up(1), reachL: up(-1), grip: 1, mood: g > 0 || s.stumble > 0 ? 'worried' : 'neutral'}} }
     if (s.phase === 'hang') { const e = (d: number): L3 => ({u: s.u + 0.17 * d, y: 0.02, v: s.hangV + 0.05}); return {at: {u: s.u, y: hangY(s), v: s.pt > ROOF.hangS - 0.7 ? lerp(s.hangV - 0.24, s.hangV + 0.6, clamp((s.pt - ROOF.hangS + 0.7) / 0.7)) : s.hangV - 0.24}, face: 0, pose: {speed: 0, lookDown: s.pt < 1.4 ? 0.5 : -0.5, reachR: e(1), reachL: e(-1), grip: 1, mood: 'worried', effort: 1}} }
     if (still(s)) { const c = cableAt(s), mine = s.swap <= 0 && s.phase === 'line', won = s.phase === 'end' && (s.out === 'held' || s.out === 'shared'), gone = s.out === 'left' && s.pt > 0.5

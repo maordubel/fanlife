@@ -97,6 +97,11 @@ const PIN: Readonly<Record<string, string>> = {
   // the story overhaul (22.12.2026) rewrote words, not people: whoever asked before still asks
   'fen-agreed-ring': 'veteran', 'par-chalk': 'rachel', 'par-when-to-cheer': 'rachel', 'zri-six-marks': 'crowd-inbal',
   'street-two-homes': 'neighbour',
+  // the trial of the script (24.12.2026): the shift's own man, the one bench he taps, the results nobody else keeps, the kitchen calendar
+  'train-debut': 'mate', 'md20-bench': 'coach', 'street-shutters': 'mate', 'gang-results': 'amit', 'loyal-waited': 'kiosk', 'home-the-seat': 'barry',
+  'm12-paycheck': 'kiosk', 'home-a-sentence': 'keren', 'home-two-keys': 'keren', 'street-two-witnesses': 'keren', 'm13-one-chair': 'keren', 'm17-two-circles': 'rachel',
+  // and who asks beside them stays who asked: a pin never moves another mission's person
+  'away-other-table': 'fan-azoulay', 'bio-crew': 'crowd-dudu', 'bio-maker': 'crowd-dudu', 'bus-envelope': 'asaf', 'gang-after-loss': 'neighbour', 'home-red-wall': 'crowd-dudu', 'home-return-shift': 'metuki', 'home-two-bars': 'asaf', 'intl-names': 'uli', 'kit-close-the-bag': 'amit', 'local-par': 'crowd-shani', 'm02-left-foot': 'mate', 'm18-loupe': 'dor', 'm23-eye-level': 'mate', 'md05-kickoff': 'rachel', 'md15-last-stretch': 'barry', 'par-wall': 'kiosk', 'r-abroad-s1': 'metuki', 'r-dist-s2': 'lina', 'r-owner-s1': 'fan-erez-haifa', 'r-owner-s2': 'crowd-inbal', 'r-ter-s5': 'uli', 'return-empty-corner': 'alex', 'ul04-shove': 'crowd-limor', 'ul05-banner': 'melamed', 'agent-last-chair': 'alex', 'kit-bag': 'kiosk', 'pay-back': 'kiosk', 'curator-hanger': 'crowd-erez', 'move-up-across': 'yaron', 'raj-wall': 'crowd-dudu', 'sponsor-patch': 'nico', 'kiosk-reserved': 'fan-azoulay', 'hpt-wall': 'kiosk', 'md02-green': 'rachel', 'street-the-name': 'kiosk', 'r-abroad-s4': 'dad',
   // the roof (24.12.2026): the neighbour with the ladder; the three whose load it moved keep who they had
   'hta-the-roof': 'neighbour', 'pao-the-roof': 'neighbour', 'ul06-gate': 'rachel',
   'r-create-s1': 'rachel', 'pao-the-chair': 'neighbour',

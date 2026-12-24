@@ -41,8 +41,8 @@ export function createRoof(o: {lite: boolean; bench: Bench; cA: string; accent: 
       // tar seams across, so the speed is seen under him
       ...Array.from({length: Math.floor(d / 2.1)}, (_, k) => box(WIDE * 2 - 0.5, 0.012, 0.09, 0, 0.006, v0 + 1.2 + k * 2.1, '#6b665f'))] })
   // the way up: the iron ladder on the front of the first house, one rung short
-  const ladder = [-0.27, 0.27].map(u => tube(0.028, 6.4, u, -2.35, -0.17, '#7e8890')).concat(Array.from({length: 13}, (_, i) => i).filter(i => i !== 5).map(i => tube(0.02, 0.54, 0, -4.9 + i * 0.42, -0.17, '#97a1a8', 'u')), [0.27, -0.27].map(u => tube(0.028, 0.5, u, 0.86, 0.06, '#7e8890', 'v')))
-  const face = [box(WIDE * 2, 14, 0.2, 0, -7.3, 0.02, '#a49a8c'), ...[-2, 2].flatMap(u => [-2.4, -5.6].map(y => box(0.95, 1.35, 0.06, u, y, -0.1, '#39424d')))]
+  const ladder = [-0.27, 0.27].map(u => tube(0.028, 6.4, u, -2.35, -0.17, '#7e8890')).concat(Array.from({length: 13}, (_, i) => i).filter(i => i !== 2).map(i => tube(0.02, 0.54, 0, -4.9 + i * 0.42, -0.17, '#97a1a8', 'u')), [0.27, -0.27].map(u => tube(0.028, 0.5, u, 0.86, 0.06, '#7e8890', 'v')))
+  const face = [box(WIDE * 2, 14, 0.2, 0, -7.3, 0.02, '#b3a591'), ...[-2, 2].flatMap(u => [-2.4, -5.6].map(y => box(0.95, 1.35, 0.06, u, y, -0.1, '#39424d')))]
   /** a mast with its bars, standing or thrown down */
   const mast = (u: number, v: number, h: number, bars: number, c = '#b3bcc4') => [tube(0.032, h, u, h / 2, v, c), ...Array.from({length: bars}, (_, i) => tube(0.012, 0.95 - i * 0.13, u, h - 0.12 - i * 0.02, v - 0.42 + i * 0.2, c, 'u')), tube(0.014, 1.15, u, h - 0.1, v, c, 'v')]
   const fell = [tube(0.032, 2.5, -1.15, 0.42, 3.2, '#b3bcc4', 'v'), ...Array.from({length: 5}, (_, i) => tube(0.012, 0.95 - i * 0.12, -1.15, 0.42 - i * 0.01, 4.2 - i * 0.2, '#b3bcc4', 'u')), box(0.5, 0.36, 0.5, -1.15, 0.18, 1.9, '#8d867c')]
@@ -63,7 +63,7 @@ export function createRoof(o: {lite: boolean; bench: Bench; cA: string; accent: 
     for (let k = 0; k < 2; k++) if (wob(i * 11 + k) > 0.45) more(panes, {u: u - side * (0.6 + 1.5 * k), y: DROP + h * (0.42 + 0.3 * wob(i + k * 5)), v: v - 2.24}, [0.62, 0.86, 1], 0, 0, wob(i * 9 + k) > 0.3 ? '#e8b48c' : '#a9c0dc', 0.42) }
   const town = panes.count; sent(block, panes)
   // the hole in the fence, and the one lamp by it
-  const lamps = glows(12, g, 'lamps'), wet = pools(lite ? 16 : 26, g, 'wet', o.blob), edge = [0, 1].map(i => { const m = mk(new THREE.BoxGeometry(WIDE * 2 - 0.4, 0.05, 0.16).translate(0, 0.03, ROOF.roofs[i]!.v1 - 0.08), lipM, 'lip' + i, g); return m })
+  const lamps = glows(20, g, 'lamps'), wet = pools(lite ? 16 : 26, g, 'wet', o.blob), edge = [0, 1].map(i => { const m = mk(new THREE.BoxGeometry(WIDE * 2 - 0.4, 0.05, 0.16).translate(0, 0.03, ROOF.roofs[i]!.v1 - 0.08), lipM, 'lip' + i, g); return m })
   const landing = [1, 2].map(i => mk(new THREE.BoxGeometry(WIDE * 2 - 0.4, 0.05, 0.12).translate(0, 0.03, ROOF.roofs[i]!.v0 + 0.06), night, 'land' + i, g)); landing.forEach(m => { const n = m.geometry.attributes.position!.count; m.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(0.85), 3)) })
   // the people behind the windows: a head and shoulders, and the same with both arms up
   const body = (up: boolean) => built(...[new THREE.CircleGeometry(0.15, 10).translate(0, 1.0, 0), new THREE.PlaneGeometry(0.46, 0.8).translate(0, 0.46, 0), ...(up ? [-1, 1].map(s => new THREE.PlaneGeometry(0.12, 0.7).rotateZ(-0.35 * s).translate(0.3 * s, 1.08, 0)) : [])].map(x => { const n = x.toNonIndexed(); n.rotateY(Math.PI); return n }))
@@ -72,7 +72,7 @@ export function createRoof(o: {lite: boolean; bench: Bench; cA: string; accent: 
   const drops = inst(new THREE.BoxGeometry(0.009, 0.5, 0.009), o.basic({color: '#b9c7dd', opacity: 0.4, fog: false}), lite ? 110 : 210, 'rain', g), wire = inst(new THREE.BoxGeometry(0.03, 0.03, 1), nightI, 30, 'cable', g)
   const bolt = mk((() => { const all: THREE.BufferGeometry[] = []; let x = 0, y = 46; for (let i = 0; i < 9; i++) { const nx = x + (wob(i * 5) - 0.5) * 9, ny = y - 5.4, L = Math.hypot(nx - x, ny - y), s = new THREE.BoxGeometry(0.42 - 0.03 * i, L + 0.2, 0.05).rotateZ(-Math.atan2(nx - x, ny - y)).translate((x + nx) / 2, (y + ny) / 2, 0); all.push(s.toNonIndexed()); x = nx; y = ny } return built(...all) })(), boltM, 'bolt', g)
 
-  const lamp = new THREE.Color(), DIM = new THREE.Color('#3a4663'), WHITE = new THREE.Color('#f3f6ff')
+  const lamp = new THREE.Color(), DIM = new THREE.Color('#566588'), WHITE = new THREE.Color('#f3f6ff')
   /** a wire from here to there, hanging a little */
   const strand = (a: L3, b: L3, n: number, sag: number) => { let p = a; for (let i = 1; i <= n; i++) { const k = i / n, q = {u: a.u + (b.u - a.u) * k, y: a.y + (b.y - a.y) * k - sag * Math.sin(Math.PI * k), v: a.v + (b.v - a.v) * k}, dx = -(q.u - p.u), dy = q.y - p.y, dz = q.v - p.v, L = Math.hypot(dx, dy, dz) || 1e-3; more(wire, {u: (p.u + q.u) / 2, y: (p.y + q.y) / 2, v: (p.v + q.v) / 2}, [1, 1, L * 1.04], Math.atan2(dx, dz), 0, undefined, 1, -Math.asin(dy / L)); p = q } }
 
@@ -87,6 +87,9 @@ export function createRoof(o: {lite: boolean; bench: Bench; cA: string; accent: 
     clear(lamps, wet, tank, vent, sit, cheer, drops, wire); panes.count = town
     // (one he has just passed is under the lens: it is not drawn there)
     for (const x of s.things) if (x.v > f.hero.at.v - 0.7 || x.v < f.cam.at.v - 1) more(x.k === 'tank' ? tank : vent, {u: x.u, y: 0, v: x.v})
+    // whoever is home below has the light on: the stairwell beside the ladder, and it warms his back; on the roofs a warm line where each of them ends
+    if (s.phase === 'climb') for (const [u, y] of [[-0.95, -2.9], [0.98, -1.1]] as const) { more(panes, {u, y, v: -0.13}, [0.5, 0.74, 1], 0, 0, '#d99a78', 0.6); more(lamps, {u: u * 0.62, y: y - 0.1, v: -0.42}, 2.1, 0, 0, '#e8906a', 0.4) }
+    else for (const r of ROOF.roofs) { if (r.v1 < f.cam.at.v) continue; for (const d of [-1, 1]) more(lamps, {u: d * (WIDE - 0.2), y: 0.72, v: r.v1 - 0.2}, 1.2, 0, 0, '#e8906a', 0.34) }
     // the wet of the roofs gives the sky back
     for (let i = 0; i < (lite ? 16 : 26); i++) { const v = 1 + i * 1.72; if (ROOF.roofs.some(r => v > r.v0 + 0.8 && v < r.v1 - 0.8)) more(wet, {u: (wob(i * 3) - 0.5) * 4, y: 0.02, v}, [1.2 + 1.3 * wob(i), 1, 0.7 + 0.8 * wob(i * 7)], 0, 0, '#93a6cc', 0.1 + 0.6 * k) }
     // the building across: dark with a hiss in it, or every window warm and somebody in each

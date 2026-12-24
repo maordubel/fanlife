@@ -32,7 +32,7 @@ const WITNESS = {title: 'Rule archive-owner-witness', url: 'https://github.com/m
 const DFB = 'https://datencenter.dfb.de/competitions/dfb-pokal/seasons/2005-2006/teams/fc-st-pauli'
 
 /** who published a book link (the DFB's record, Walla Sport, Vikipoel) */
-const bookOf = (url: string): string => (/dfb\.de/.test(url) ? 'DFB' : /walla\.co\.il/.test(url) ? 'Walla Sport' : /red-fans\.com/.test(url) ? 'Vikipoel' : /wikipedia\.org/.test(url) ? 'Wikipedia' : new URL(url).host)
+const bookOf = (url: string): string => (/dfb\.de/.test(url) ? 'DFB' : /walla\.co\.il/.test(url) ? 'Walla Sport' : /red-fans\.com/.test(url) ? 'Vikipoel' : /wikipedia\.org/.test(url) ? 'Wikipedia' : /basket\.co\.il/.test(url) ? 'Israeli Basketball League' : new URL(url).host)
 
 /** by station mission id (`<key>-<n>`) */
 export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
@@ -114,8 +114,10 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
   // the winter Saturday the radio died (the owner's own story, canon 6A, anchor 1985-bj): Dad at the match in the rain, the boy at home
   'hta-the-roof': {night: n('1985-12-21', 'Beitar Jerusalem', 2, 3, 'Hapoel Tel Aviv', {book: 'https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games'}, undefined, {hint: 'National League · round 9', matchId: 'm_f44834ccc3d6', venue: 'Ramat Gan Stadium', scorers: [{name: 'Moshe Sinai', minute: 27}, {name: 'Yehuda Amar', minute: 53}, {name: 'Eli Cohen', minute: 56}]}), films: []},
   'hta-how-many': {night: n('1990-05-12', 'Hapoel Tel Aviv', 6, 0, 'Maccabi Ramat Amidar', {book: 'https://sports.walla.co.il/item/3356277'}, undefined, {hint: 'Liga Artzit · last round', matchId: 'm_61155c6b7dc0'}), films: [ctx('TxhaPnb1FgI')]},
-  'hta-another-home': {night: null, films: [ctx('UPSXsNoEp8Y')]},
-  'hta-cup-stall': {night: null, films: [ctx('I5FHT27dRgY')]},
+  // the two basketball nights (the hall, never the football ground: groundPick reads the points and gives no stand). The archive's
+  // own rows (content/manual/basketball-matches.json): the derby at Ussishkin, league round 15, and the State Cup final
+  'hta-another-home': {night: n('1991-03-11', 'Hapoel Tel Aviv', 97, 87, 'Maccabi Tel Aviv', {book: 'https://basket.co.il/team.asp?TeamId=397'}, undefined, {hint: 'Basketball · National League · round 15', matchId: 'm_251290e80910', venue: 'Ussishkin Hall'}), films: [ctx('UPSXsNoEp8Y')]},
+  'hta-cup-stall': {night: n('1993-04-19', 'Hapoel Tel Aviv', 71, 65, 'Hapoel Givatayim', {book: 'https://en.wikipedia.org/wiki/Israeli_Basketball_State_Cup'}, undefined, {hint: 'Basketball · State Cup · final', matchId: 'm_f1c422a41595', venue: 'Yad Eliyahu'}), films: [ctx('I5FHT27dRgY')]},
   // Pilot C (1996–97, two gates): the derby of 19 April 1997, Liga Leumit round 26 (m_e2b4d94277c6, Vikipoel's Games
   // table): both goals with their minutes as recorded. No film of the night is linked until one is found.
   'hta-two-gates': {night: n('1997-04-19', 'Hapoel Tel Aviv', 2, 1, 'Maccabi Tel Aviv', {book: 'https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games'}, undefined, {hint: 'Liga Leumit · round 26', matchId: 'm_e2b4d94277c6', scorers: [{name: 'Nissim Avitan', minute: 45}, {name: 'Sergey Pogodin', minute: 49}]}), films: []},

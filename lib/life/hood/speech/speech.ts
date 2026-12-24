@@ -13,7 +13,7 @@ import type {TalkGesture, TalkMood} from '../talk'
 
 export type Voice = 'talk' | 'whisper' | 'shout' | 'chant' | 'phone' | 'radio' | 'thought' | /** the teller: words low on the picture, nobody's bubble */ 'aside'
 export type Beat = {
-  /** a person of the street or the cast book, `hero`, `n` (the teller), or `crowd` (a voice with no face) */ who: string
+  /** a person of the street or the cast book, `hero`, `n` (the teller), `crowd` (a voice with no face), or `them`: whoever the script gives the line to */ who: string
   /** the words key, or `text` when the line was split from one that is not rewritten yet */ key?: string; text?: string
   as?: Voice; mood?: TalkMood; gesture?: TalkGesture
   /** `close` cuts to the hero's own face; `two` is the face that speaks */ shot?: 'two' | 'close'

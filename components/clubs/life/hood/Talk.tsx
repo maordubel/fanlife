@@ -10,7 +10,7 @@ import {ObjectAction} from './ObjectAction'
 import {MINOR_CHOICE, type TalkNode} from '@/lib/life/hood/talk'
 import {onPhone} from '@/lib/life/hood/speech/where'
 import {headRect, place, type Mouth, type Rect, type Slot} from '@/lib/life/hood/speech/balloon'
-import {ANSWERS, PASSES, stagedBeats} from '@/lib/life/hood/speech/staged'
+import {ANSWERS, PASSES, spokenBy, stagedBeats} from '@/lib/life/hood/speech/staged'
 import {beatsOf, nextIn, onGlass, paceMs, plain, SPEECH, type Act, type Beat} from '@/lib/life/hood/speech/speech'
 import {Icon} from './Icons'
 import {Bubble, Thing, type Ink} from './Bubble'
@@ -42,7 +42,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   useHoldLane()
   const line = w(node.line), staged = stagedBeats(node.line), speaker = node.speaker ?? (narration ? 'n' : node.who)
   const say = useCallback((b: Beat) => b.key ? w(b.key) : b.text ?? '', [w])
-  const own = useMemo<readonly Beat[]>(() => staged ?? beatsOf(speaker, line).map(q => q.who !== 'hero' && q.who !== 'n' && onPhone(node.line) ? {...q, as: 'phone' as const} : q), [staged, speaker, line, node.line])
+  const own = useMemo<readonly Beat[]>(() => staged ? spokenBy(staged, speaker) : beatsOf(speaker, line).map(q => q.who !== 'hero' && q.who !== 'n' && onPhone(node.line) ? {...q, as: 'phone' as const} : q), [staged, speaker, line, node.line])
   const choices = node.choices ?? []
   // his answer is said, and answered, before it takes effect: the run of beats that follows a pick
   const [answer, setAnswer] = useState<{i: number; beats: readonly Beat[]; act?: Act} | null>(null), beats = answer?.beats ?? own

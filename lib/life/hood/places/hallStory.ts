@@ -7,6 +7,7 @@ export function hallShot(line: string | null, outside: boolean): HallShot | unde
   const [, mission, part] = match
   switch (mission) {
     case 'hall-the-door': return outside || !['end','aftermath','z'].includes(part!) ? 'door' : 'baseline'
+    case 'hta-another-home': return outside || !['end', 'aftermath', 'c', 'z'].includes(part!) ? 'door' : 'bank'
     case 'hall-last-hands': case 'bio-hall': case 'found-morning': return 'chairs'
     case 'hall-guarantor': case 'found-yeses': return 'desk'
     case 'hall-sixteen': return 'shirts'
@@ -28,7 +29,7 @@ export function hallMood(frame: HallFrame, original: boolean) {
 /** Legacy scripts marked these visits as school before the street had a shared basketball entrance. */
 export function hallVisit(mission: string | undefined) {
   switch (mission) {
-    case 'hall-the-door': case 'hall-last-hands': case 'bio-hall':
+    case 'hall-the-door': case 'hall-last-hands': case 'bio-hall': case 'hta-another-home':
     case 'hall-guarantor': case 'hall-sixteen': case 'found-morning': case 'found-yeses': case 'found-whistle':
       return hallShot('story.m.' + mission + '.offer', false)
     default: return undefined

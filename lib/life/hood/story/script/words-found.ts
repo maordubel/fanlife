@@ -17,7 +17,7 @@ export const FOUND_WORDS: Record<string, string> = {
     a: {'check-twice': 'Check your pockets twice', 'travel-light': 'Travel light'},
     c: 'At the door, somebody is waiting to see you off.', cc: {'take-it': 'Take what they hand you', 'leave-it': 'Leave it with them', 'a-word': 'Just a word, and go'},
     z: 'At the corner, Dad, coat buttoned wrong.', zz: {ready: '“Ready.” Fix his button', 'one-look': 'One more look back at the house'},
-    after: 'Somebody saw you off. Dad was waiting. The road was open.',
+    after: 'Two of you at the corner, both too early. He looks back once at the street. So do you.',
     s: {check: '“Keys. Tickets. The card. Then whatever else. Check twice.”', light: '“Light, then. Keys, tickets, the card. Nothing that rattles.”', end: '“You held the door for me once. My turn.”'}}),
   'story.m.famend-door.c.trainee': 'At the door, your trainee holds out the boots you lent: polished, even under the mud.',
   'story.m.famend-door.c.partner': 'At the door, the calendar comes off the hook: “Ring when you get there. Before the song.”',

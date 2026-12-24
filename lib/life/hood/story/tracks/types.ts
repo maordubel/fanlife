@@ -26,7 +26,7 @@ export const QUESTS = ['last-bus', 'away-seats', 'paper-rain', 'tifo-mosaic', 'b
 export type QuestId = typeof QUESTS[number]
 
 /** one way of doing a station */
-export type Way = {id: string; steps: StoryStep[]; fx?: Effect[]; needs?: Cond; /** how it plays (`challenge/table.ts`); a way without one cannot be failed */ challenge?: Challenge}
+export type Way = {id: string; steps: StoryStep[]; fx?: Effect[]; needs?: Cond; /** the way ends on its own last step, not on the giver's word (`Approach.stays`): he is not where the others are */ stays?: true; /** how it plays (`challenge/table.ts`); a way without one cannot be failed */ challenge?: Challenge}
 
 export type Station = {
   /** short and unique inside the track: the mission's id is `<track key>-<n>` */

@@ -1173,13 +1173,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const scoreOf = (L: NonNullable<typeof liveM.current>, e: LiveEv) => { const m = L.night.match; return m && e.sure ? (m.us === 'home' ? `${e.us}–${e.them}` : `${e.them}–${e.us}`) : null }
   /** the line of one event in a way's voice (liveMatch.ts), for the film's title and the banner after it */
   const lineOf = useCallback((L: NonNullable<typeof liveM.current>, e: LiveEv, how: LiveWay) => { const m = L.night.match!
-    return liveLine(e, {way: how, club: clubShown(club.skin.name), rival: clubShown(m.us === 'home' ? m.away : m.home), word: (k: string) => hoodWord(k), has: (k: string) => k in HOOD_WORDS, result: m.result}) }, [club.skin.name])
+    return liveLine(e, {way: how, club: clubShown(club.skin.name), rival: clubShown(m.us === 'home' ? m.away : m.home), word: (k: string) => hoodWord(k), has: (k: string) => k in HOOD_WORDS, result: m.result, enough: L.of === TITLE_NIGHT}) }, [club.skin.name])
   /** say events through a way of knowing: a banner each, in order, and the life keeps how he knew the first */
   const sayLive = useCallback((L: NonNullable<typeof liveM.current>, evs: LiveEv[], how: LiveWay, startAt = 0) => {
     const m = L.night.match; if (!m || !evs.length) return
     const cur = playRef.current.state
     if (!cur.flags[goalFlag(L.of)]) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(L.of)]: how}}}); window.setTimeout(persist, 0) }
-    const o = {way: how, club: clubShown(club.skin.name), rival: clubShown(m.us === 'home' ? m.away : m.home), word: (k: string) => hoodWord(k), has: (k: string) => k in HOOD_WORDS, result: m.result}
+    const o = {way: how, club: clubShown(club.skin.name), rival: clubShown(m.us === 'home' ? m.away : m.home), word: (k: string) => hoodWord(k), has: (k: string) => k in HOOD_WORDS, result: m.result, enough: L.of === TITLE_NIGHT}
     const title = how === 'radio' ? 'hood.home.radio.goal' : how === 'tv' ? 'hood.tv.title' : how === 'work' ? 'hood.work.title' : how === 'late' ? 'hood.late.title' : null
     evs.slice(-3).forEach((e, i) => window.setTimeout(() => { cue(liveCue(e)); if (e.kind === 'goal' && how === 'seen') window.setTimeout(() => cue(club.id === 'hapoel-tel-aviv' ? 'sing' : 'after'), 2600); const line = liveLine(e, o); if (title) showBanner('major', hoodWord(title), line); else showBanner('major', line) }, startAt + i * 1700))
     // a night decided in two places (knowing.ts): after our whistle, the other ground reaches him through his own source

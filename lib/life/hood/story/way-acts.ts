@@ -73,7 +73,7 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   // the Hapoel canon stations (rule life-playable-screenplay; owner, 20.12.2026: story → mission → its own game → the football):
   // each way plays the moment it is (the note shown at the hall door, the till counted, the 18:30 run, Dad's pace through
   // Gate 7, the drum behind the goal at Gate 5, the radio far away). The pilots keep what they have.
-  'hta-another-home': {'the-note': 'ticket-desk', broom: 'crate-shift', 'the-door': 'terrace-echo'},
+  'hta-another-home': {'the-note': 'ticket-desk', broom: 'shirt-rescue', 'the-door': 'terrace-echo'},
   'hta-cup-stall': {'hand-it-over': 'last-bus', 'close-it': 'crate-shift', 'tv-with-dad': 'spot-the-shirt'},
   'hta-sixteen-years': {'stand-with-him': 'four-sightlines', early: 'ticket-desk', 'dads-car': 'dads-pace', elsewhere: 'radio-dial'},
   'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'four-sightlines'},
@@ -108,13 +108,13 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'the-promise': {'the-final': ['coin-count']},
   'the-promise-people': {ring: ['phone-call']},
   'md01-turnstile': {wait: ['dads-pace', 'concourse-walk', 'find-my-people'], help: ['pocket-check', 'find-my-people']},
-  'md02-green': {stop: l('four-sightlines', WATCH), friend: l(FIND, 'spot-the-shirt')},
-  'md05-kickoff': {pitch: ['four-sightlines', 'spot-the-shirt', 'touchline-mic', 'one-exposure', 'find-my-people'], dad: ['lost-scarf'], terrace: ['terrace-echo', 'encore-beat']},
-  'md08-goal': {arms: l('encore-beat', 'terrace-echo', ANSWER), steady: l('four-sightlines', WATCH), crowd: ['four-sightlines']},
+  'md02-green': {stop: ['four-sightlines'], friend: l(FIND, 'spot-the-shirt')},
+  'md05-kickoff': {pitch: ['touchline-mic', 'spot-the-shirt', 'four-sightlines', 'find-my-people'], dad: ['one-exposure'], terrace: ['terrace-echo', 'encore-beat']},
+  'md08-goal': {arms: l('encore-beat', 'terrace-echo', ANSWER), steady: ['four-sightlines', 'one-exposure'], crowd: ['find-my-people', 'four-sightlines']},
   'md16-whistle': {clap: ['drum-tempo'], together: l('concourse-walk', 'dads-pace', MOVE), quiet: ['who-was-there', 'four-sightlines']},
   'md18-way-out': {friends: l('four-journeys', 'platform-run', MOVE), meet: ['find-my-people', 'dads-pace']},
   'md19-morning': {read: ['programme-hunt', 'fanzine-deadline'], listen: ['radio-dial'], draw: ['chalk-goal']},
-  'md03-warmup': {runner: ['touchline-mic'], pattern: l('tifo-mosaic', 'touchline-mic', WATCH), keeper: ['programme-hunt']},
+  'md03-warmup': {runner: ['spot-the-shirt'], pattern: ['tifo-mosaic', 'chalk-goal'], keeper: ['programme-hunt']},
   'md04-response': {scarf: l('lost-scarf', 'banner-crew', ANSWER), listen: l('terrace-echo', 'encore-beat', ANSWER)},
   'md11-halftime': {stay: l('touchline-mic', WATCH), buy: ['coin-count', 'late-shift', 'crate-shift'], concourse: l('concourse-walk', MOVE)},
   'md12-back': {gap: ['four-sightlines', 'touchline-mic'], wait: ['find-my-people', 'concourse-walk']},
@@ -136,7 +136,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'the-armchair': {'sit-with-dad': ['spot-the-shirt', 'cuff-roll'], 'read-it-later': ['coin-count', 'late-shift'], 'bring-the-little-one': ['keepsake-give', 'shirt-memory']},
   'their-saturday': {'go-to-theirs': ['find-my-people', 'four-sightlines', 'encore-beat'], 'radio-in-one-ear': ['radio-dial', 'coin-count'], 'swap-with-dad': ['three-yeses', 'keepsake-give']},
   // ways the spread had filled from the place's pool with a game the moment is not (review 21.12.2026)
-  'f02-colour': {wear: ['lost-scarf', 'shirt-memory', 'keepsake-give'], carry: ['pocket-check', 'lost-scarf', 'find-my-people']},
+  'f02-colour': {wear: ['lost-scarf'], carry: ['find-my-people', 'keepsake-give']},
   'own-seat': {'next-to-dad': ['dads-pace', 'keepsake-give'], 'with-the-crew': ['find-my-people', 'ticket-desk', 'terrace-echo']},
   'drive-car-park': {'the-manual': ['programme-hunt', 'drawer-pull', 'fanzine-deadline']},
   'her-seat': {sandwiches: ['coin-count', 'pocket-check', 'late-shift']},

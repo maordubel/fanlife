@@ -69,7 +69,7 @@ export const ONLY_AT: Readonly<Partial<Record<ActId, readonly SetId[]>>> = {
   'chalk-goal': ['school', 'home', 'pitch', 'hall', 'flat'],
   'spot-the-shirt': ['kiosk', 'shop', 'ground', 'corner', 'home', 'flat', 'pitch', 'street'],
   'fanzine-deadline': ['home', 'flat', 'school', 'office', 'workshop', 'cafe', 'hall'],
-  'dads-pace': ['street', 'corner', 'ground', 'home', 'bus', 'flat', 'pitch'],
+  'dads-pace': ['street', 'corner', 'ground', 'home', 'bus', 'flat', 'pitch', 'school'],
   'phone-call': ['home', 'flat', 'kiosk', 'corner', 'street', 'office', 'ground', 'cafe', 'bus', 'pitch'],
   'drawer-pull': ['home', 'flat', 'school', 'hall', 'ground', 'office', 'workshop'],
   'raid-slip': ['ground'], 'drum-tempo': ['ground'], 'lost-child': ['ground', 'street', 'corner'],
