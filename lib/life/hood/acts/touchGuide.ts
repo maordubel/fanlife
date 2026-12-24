@@ -14,6 +14,13 @@ import type {ClothS} from '../acts3d/cloth'
 import {MOSAIC, type MosaicS} from '../acts3d/mosaic'
 import {voice, type PressS} from '../acts3d/press'
 import {facing, weakest, type CapoS} from '../acts3d/capo'
+import {manU,STALL,urgent,type StallS} from '../acts3d/stall'
+import {tell,type SwapS} from '../acts3d/swap'
+import {alone,type TossS} from '../acts3d/ballback'
+import {body,PEN,type PawS} from '../acts3d/shelter'
+import {clearOf,coming,type HandS} from '../acts3d/hand'
+import {moans,outside,ready,type CabS} from '../acts3d/cab'
+import {MARK,pinning,winnable,type MarkS} from '../acts3d/mark'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
 import {goalsOf, STREET, type Street} from './scenes/street-football'
@@ -51,6 +58,13 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
   if(kind==='cloth'){const x=state as unknown as ClothS;return cue(x.endT?'':L(x.load<=0?'roll-dry':x.dog?'roll-dog':x.t<8?'roll-pull':x.load<.25?'roll-low':'roll-wet'),x.load<=0)}
   if(kind==='mosaic'){const x=state as unknown as MosaicS;return cue(x.shot?'':L(x.gust&&!x.gust.saved?'card-hold':x.right>.75&&x.wrong.some(w=>!w.fixed)?'card-tell':'card-sweep'),!!x.gust&&!x.gust.saved,x.gust?x.gust.held/MOSAIC.hold:undefined)}
   if(kind==='press'){const x=state as unknown as PressS,v=voice(x);return x.phase==='done'?cue(''):cue(L(x.phase==='square'?'press-square':x.phase==='jam'?'press-jam':x.phase==='cut'?'press-cut':v==='fast'?'press-hot':v==='fine'?'press-good':'press-turn'),x.phase==='jam'||v==='fast')}
+  if(kind==='stall'){const x=state as unknown as StallS,u=manU(x),near=u!==null&&u<STALL.sees,b=urgent(x);return cue(x.endT>=0?'':near?(x.shut?'':L('stall-cloth')):x.shut?L('stall-lift'):b?L(b.k==='pay'?'stall-coin':'stall-good'):'',near&&!x.shut)}
+  if(kind==='swap'){const x=state as unknown as SwapS;return cue(x.phase==='riffle'?L(tell(x)>0?'swap-pull':'swap-flick'):x.phase==='wall'&&x.turn%2===1?L('swap-throw'):'',tell(x)>0)}
+  if(kind==='toss'){const x=state as unknown as TossS;return cue(x.phase==='held'||x.phase==='in'?L(x.v==='gate'||alone(x,x.free)>0?'toss-pull':'toss-wait'):'')}
+  if(kind==='paw'){const x=state as unknown as PawS,stiff=x.phase==='near'&&x.v==='first'&&body(x)==='stiff';return cue(x.phase==='end'||(x.phase==='near'&&x.v==='max')?'':L(stiff?'paw-lift':x.phase==='near'?'paw-creep':x.phase==='hand'?'paw-hold':x.phase==='brush'?'paw-brush':'paw-walk'),stiff,x.phase==='hand'?x.held/PEN.holdS:undefined)}
+  if(kind==='hand'){const x=state as unknown as HandS,c=coming(x),near=c&&c.v<6.5?c:null;return cue(x.phase==='lost'?L('hand-raise'):x.phase!=='walk'?'':!x.finger?L('hand-take'):x.stop?L('hand-still'):near&&!clearOf(x,near)?L(near.k==='small'?'hand-up':near.k==='left'?'hand-right':'hand-left'):L('hand-close'),x.phase==='lost'||!!(near&&!clearOf(x,near)))}
+  if(kind==='cab'){const x=state as unknown as CabS;return cue(x.phase!=='load'?'':ready(x)&&!moans(x)?L('cab-go'):outside(x).length||x.held?L('cab-drag'):x.flag==='kerb'?L('cab-flag'):L('cab-go'),ready(x)&&!moans(x))}
+  if(kind==='mark'){const x=state as unknown as MarkS;return cue(x.phase!=='come'?'':L(winnable(x)?'mark-now':pinning(x)?'mark-pin':'mark-slide'),winnable(x),pinning(x)?x.pinned/MARK.sideS:undefined)}
   if(kind==='capo'){const x=state as unknown as CapoS,weak=weakest(x);return cue(L(x.callT!==null?'capo-drum':facing(x)!==weak&&x.voice[weak]<.42?(weak<facing(x)?'capo-left':'capo-right'):'capo-hold'),x.callT!==null)}
   const base=tr?tr(`story.act.${id}.touch`):guide[id][1]
   switch(id){

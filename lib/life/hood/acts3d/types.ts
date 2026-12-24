@@ -14,7 +14,7 @@ import type {ActId} from '../story/script/types'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -82,7 +82,24 @@ export type MosaicScene = {k: 'mosaic'; card: Float32Array; wrong: readonly {u: 
 export type PressScene = {k: 'press'; phase: 'square' | 'turn' | 'jam' | 'cut' | 'done'; sheet: {x: number; r: number; in: number}; wheel: number; speed: number; heat: number; fed: number; good: number; blots: number; pulled: number; cuts: number; knife: number; /** seconds since the paper went up, or -1 */ throwT: number}
 /** he faces the end with the megaphone (capo.ts) */
 export type CapoScene = {k: 'capo'; lift: readonly number[]; roar: number; look: number; face: 0 | 1 | 2; beat: number; near: number; window: number; call: number; answer: {block: 0 | 1 | 2; k: number; good: boolean} | null}
-export type ArenaScene = ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+/** the board he sells across (stall.ts): what is on it, what is in his hand, and what each of them is waiting for */
+export type StallScene = {k: 'stall'; v: 'cup' | 'kiosk'; goods: readonly ('scarf' | 'cap' | 'cup' | 'flag' | 'cone' | 'drink' | 'paper')[]; held: {k: 'good' | 'coin'; i: number; at: L3} | null; /** how far the cloth is over it */ cloth: number; money: number
+  buyers: readonly {slot: 0 | 1 | 2; want: number; /** what he still has to get back (null: he has not been given it yet) */ due: number | null; left: number; hurry: boolean; usual: boolean}[]; fly: readonly {k: 'good' | 'coin'; i: number; from: L3; to: L3; t: number; back: boolean}[]; man: number | null}
+/** two packs and the ground between them (swap.ts); the men on the cards are `../swapDeck.ts` */
+export type SwapScene = {k: 'swap'; v: 'yard' | 'cafe'; phase: 'show' | 'riffle' | 'answer' | 'walk' | 'wall' | 'end'; deal: number; top: number; flip: number; pull: number; offer: {k: number; good: boolean; top: number} | null; tell: number; /** the card he gave up, on its way to him */ ground: number; won: number
+  cards: readonly {at: L3; yaw: number; pitch: number; mine: boolean; best: boolean}[]; aim: boolean; left: number}
+/** the boy on the line (ballback.ts): who is alone out there, and the way the ball would go */
+export type TossScene = {k: 'toss'; v: 'pitch' | 'gate'; ball: L3; roar: number; men: readonly {u: number; v: number; y: number; ours: boolean; alone: number}[]; path: readonly L3[]; land: L3 | null; bad: boolean; goal: boolean}
+/** the shelter's yard (shelter.ts) */
+export type PawScene = {k: 'paw'; v: 'first' | 'max'; phase: 'near' | 'hand' | 'brush' | 'out' | 'end'; dog: {u: number; v: number; face: number; does: string; speed: number}; body: 'easy' | 'unsure' | 'stiff'; fear: number; trust: number; held: number; clean: number; zone: {u: number; y: number} | null; brush: L3 | null; hair: number; lead: number}
+/** the way out on a father's hand (hand.ts): where the two hands are, and who is coming */
+export type HandScene = {k: 'hand'; v: 'first' | 'old'; phase: 'walk' | 'lost' | 'found' | 'end'; along: number; speed: number; hand: L3 | null; grip: number; held: boolean; pull: number; comers: readonly {k: 'left' | 'right' | 'small'; v: number; who: number; id: number}[]; next: {k: 'left' | 'right' | 'small'; near: number} | null; up: number; look: number; dad: {u: number; v: number}; still: number | null}
+type CabSeat = 'front' | 'left' | 'mid' | 'right'
+/** one cab and all of them (cab.ts) */
+export type CabScene = {k: 'cab'; v: 'first' | 'pool'; drove: number; squeeze: number; doors: number; flag: {k: 'kerb' | 'across' | 'out' | 'held'; at: L3}; over: CabSeat | null; held: L3 | null; free: readonly CabSeat[]; /** whoever sits badly */ sore: readonly L3[]; patience: number; fare: number; ready: boolean; feet: readonly {u: number; v: number}[]}
+/** one against one on their own pitch (mark.ts) */
+export type MarkScene = {k: 'mark'; phase: 'come' | 'won' | 'past' | 'corner' | 'set' | 'end'; ball: L3; open: number; now: boolean; at: {u: number; v: number}; him: {u: number; v: number}; pin: number; roar: number; goal: boolean}
+export type ArenaScene = HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId

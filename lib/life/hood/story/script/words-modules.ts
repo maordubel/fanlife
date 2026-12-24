@@ -199,12 +199,11 @@ export const MODULE_WORDS: Record<string, string> = {
   'story.play.md04-response.answer.clean': 'On the beat. The row turns back round, satisfied.', 'story.play.md04-response.answer.part': 'A little early. They answer anyway, and so do you, louder.',
   'story.play.md12-back.seat.clean': 'Back at your place as the ball rolls.', 'story.play.md12-back.seat.part': 'Back on the stairs as they kicked off. Close enough.',
   'story.play.md07-flag.lower.clean': 'Scarf at your chest. Both of you see the corner.', 'story.play.md07-flag.lower.part': 'It drifted up once. A tap on the shoulder, and down again.',
-  'story.play.md18-way-out.pace.clean': 'His pace all the way down. Nobody lost.', 'story.play.md18-way-out.pace.part': 'You drifted ahead on the stairs, then waited by the rail.',
   'story.play.md10-other-end.tempo.clean': 'Your end holds its beat. The far end gives up first.', 'story.play.md10-other-end.tempo.part': 'You lost it once, found it again two rows down.',
   'story.play.md14-three-rows.match.clean': 'Three rows, one line. He lets them finish.', 'story.play.md14-three-rows.match.part': 'The last row came in late. It still sounded like one song.',
   'story.play.md21-first-touch.space.clean': 'Cushioned, out of your feet, away.', 'story.play.md21-first-touch.space.part': 'It bobbled, but it stayed yours.',
   'story.play.md22-three-passes.space.clean': 'Three passes and the box opens.', 'story.play.md22-three-passes.space.part': 'The third pass ran long. You chased it down.',
-  'story.play.md23-defend.track.clean': 'Shoulder to shoulder to the end. He never turns.', 'story.play.md23-defend.track.part': 'He got half a yard. Not enough.',
+ 
   /* the half-time counter (challenge spend offers) */
   'feel.spend.md11-halftime.buy.one': 'One cup, paid in coins', 'feel.spend.md11-halftime.buy.none': 'Keep the coins',
   /* the things, and the promises */

@@ -179,7 +179,7 @@ export function createMatchday(o: {
     press: () => [hall(), piece('press', press, {...TOWN, paper: '#efe9dc', wood: '#8a6d4d'}, {wood: 1.4, dark: 1.9, steel: 1.6, club: 1.6, paper: 1.3, lamp: 3.4}), piece('crank', wheel, TOWN, {club: 1.7, steel: 1.5, wood: 1.6, dark: 1.8}), piece('guillotine', knife, TOWN, {steel: 1.9, dark: 1.8, wood: 1.6})],
     capo: () => [end.come(), piece('megaphone', horn, {...TOWN, paper: '#eee8dc'}, {club: 1.4})],
   }
-  const need = (k: MatchKind) => { if (atTheEnd(k)) end.need(); if (typeof window !== 'undefined' && !asked.has(k)) asked.set(k, Promise.all(LOAD[k]()).catch(() => undefined)) }
+  const need = (k: MatchKind) => { if (atTheEnd(k)) end.need(); if (typeof window !== 'undefined' && !asked.has(k)) asked.set(k, Promise.all(LOAD[k]()).then(all => { if (all.includes(false)) asked.delete(k) }, () => { asked.delete(k) })) }
   return {
     groups, need, come: k => { need(k); return asked.get(k) ?? Promise.resolve() },
     draw(f) { const s = f.scene; if (s.k === 'cloth') drawCloth(s, f); else if (s.k === 'mosaic') drawMosaic(s, f); else if (s.k === 'press') drawPress(s, f); else if (s.k === 'capo') drawCapo(s, f) },

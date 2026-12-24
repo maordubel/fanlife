@@ -80,7 +80,7 @@ const CHILD: Chapter[] = [
     close: null, aftermath: [sf('MD16', 'over')]}),
   mod({id: 'md18-way-out', scene: 'MD18', age: 8, giver: ['dad', 'dad'], place: 'ground', day: 'matchday', after: 'md16-whistle', mood: 'slow', verbs: ['four-journeys'], fail: 'none',
     ways: [
-      w('pace', [talk('dad', s('md18-way-out', 'pace')), go('corner')], [sf('MD18', 'out', 'with-dad'), {bond: 'dad', n: 1}], {challenge: {kind: 'play', skill: 'pace', at: 'corner', who: 'dad'}}),
+      w('pace', [talk('dad', s('md18-way-out', 'pace')), go('corner')], [sf('MD18', 'out', 'with-dad'), {bond: 'dad', n: 1}]),
       w('friends', [talk('mate', s('md18-way-out', 'friends')), go('corner')], [sf('MD18', 'out', 'friends'), {bond: 'mate', n: 1}]),
       w('meet', [go('corner'), talk('dad', s('md18-way-out', 'meet'))], [sf('MD18', 'out', 'met-at-point')]),
     ],
@@ -221,7 +221,7 @@ const TEEN: Chapter[] = [
     close: null, aftermath: [sf('MD22', 'moved-it')]}),
   mod({id: 'md23-defend', scene: 'MD23', age: 15, giver: ['elder', 'kiosk'], place: 'pitch', day: 'any', after: 'md22-three-passes', verbs: ['street-two'], fail: 'none',
     ways: [
-      w('track', [go('pitch'), talk('kiosk', s('md23-defend', 'track'))], [sf('MD23', 'job', 'tracked')], {challenge: {kind: 'play', skill: 'hold', at: 'pitch'}}),
+      w('track', [go('pitch'), talk('kiosk', s('md23-defend', 'track'))], [sf('MD23', 'job', 'tracked')]),
       w('cut', [go('pitch')], [sf('MD23', 'job', 'intercepted')]),
       w('cover', [talk('mate', s('md23-defend', 'cover'))], [sf('MD23', 'job', 'covered'), {bond: 'mate', n: 1}]),
     ],

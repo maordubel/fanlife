@@ -56,6 +56,7 @@
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/hood/pets.ts",
+    "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/look/petBody.ts",
     "lib/life/rush-render/look/pets.ts"
    ]
@@ -256,6 +257,38 @@
    ]
   },
   {
+   "id": "games/brush",
+   "kind": "game",
+   "tags": [
+    "dog brush",
+    "brush",
+    "shelter",
+    "tool"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/brush.glb",
+   "phone": null,
+   "far": null,
+   "kb": 16,
+   "phoneKb": null,
+   "tris": 392,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.07,
+    0.05,
+    0.15
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
    "id": "games/bucket",
    "kind": "game",
    "tags": [
@@ -286,6 +319,149 @@
     "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/look/school.ts"
+   ]
+  },
+  {
+   "id": "games/cab",
+   "kind": "game",
+   "tags": [
+    "taxi",
+    "cab",
+    "car",
+    "seats",
+    "night",
+    "road",
+    "friends"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/cab.glb",
+   "phone": null,
+   "far": null,
+   "kb": 91,
+   "phoneKb": null,
+   "tris": 2898,
+   "farTris": null,
+   "draws": 8,
+   "size": [
+    2.04,
+    1.58,
+    4.37
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/cab-door",
+   "kind": "game",
+   "tags": [
+    "car door",
+    "taxi",
+    "door"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/cab-door.glb",
+   "phone": null,
+   "far": null,
+   "kb": 9,
+   "phoneKb": null,
+   "tris": 94,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.09,
+    0.95,
+    0.81
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/corner",
+   "kind": "game",
+   "tags": [
+    "yard corner",
+    "wall",
+    "school",
+    "kiosk",
+    "stickers"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/corner.glb",
+   "phone": null,
+   "far": null,
+   "kb": 62,
+   "phoneKb": null,
+   "tris": 2078,
+   "farTris": null,
+   "draws": 6,
+   "size": [
+    6.43,
+    2.79,
+    5.9
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/scenes.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/counter",
+   "kind": "game",
+   "tags": [
+    "counter",
+    "board",
+    "stall",
+    "sell",
+    "matchday"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/counter.glb",
+   "phone": null,
+   "far": null,
+   "kb": 29,
+   "phoneKb": null,
+   "tris": 642,
+   "farTris": null,
+   "draws": 7,
+   "size": [
+    2.74,
+    2.82,
+    0.79
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/flat.ts",
+    "lib/life/rush-render/look/home.ts",
+    "lib/life/rush-render/look/homeDetail.ts",
+    "lib/life/rush-render/look/homeStory.ts",
+    "lib/life/rush-render/look/shop.ts",
+    "lib/life/rush-render/look/shopScene.ts",
+    "lib/life/rush-render/look/venue.ts"
    ]
   },
   {
@@ -456,6 +632,42 @@
    ]
   },
   {
+   "id": "games/field",
+   "kind": "game",
+   "tags": [
+    "pitch",
+    "grass",
+    "football",
+    "goal",
+    "net",
+    "bench",
+    "club",
+    "neighbourhood"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/field.glb",
+   "phone": null,
+   "far": null,
+   "kb": 391,
+   "phoneKb": null,
+   "tris": 13582,
+   "farTris": null,
+   "draws": 16,
+   "size": [
+    24.54,
+    8.71,
+    46.21
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
    "id": "games/flag",
    "kind": "game",
    "tags": [
@@ -483,6 +695,8 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/held.ts"
@@ -521,6 +735,207 @@
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
+  },
+  {
+   "id": "games/goods-cap",
+   "kind": "game",
+   "tags": [
+    "cap",
+    "goods",
+    "stall"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/goods-cap.glb",
+   "phone": null,
+   "far": null,
+   "kb": 17,
+   "phoneKb": null,
+   "tris": 368,
+   "farTris": null,
+   "draws": 2,
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
+   "id": "games/goods-cone",
+   "kind": "game",
+   "tags": [
+    "sunflower seeds",
+    "paper cone",
+    "goods",
+    "kiosk"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/goods-cone.glb",
+   "phone": null,
+   "far": null,
+   "kb": 19,
+   "phoneKb": null,
+   "tris": 368,
+   "farTris": null,
+   "draws": 5,
+   "size": [
+    0.12,
+    0.18,
+    0.11
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
+   "id": "games/goods-cup",
+   "kind": "game",
+   "tags": [
+    "cup",
+    "drink",
+    "goods",
+    "stall"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/goods-cup.glb",
+   "phone": null,
+   "far": null,
+   "kb": 12,
+   "phoneKb": null,
+   "tris": 216,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.11,
+    0.16,
+    0.11
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
+   "id": "games/goods-drink",
+   "kind": "game",
+   "tags": [
+    "bottle",
+    "drink",
+    "goods",
+    "kiosk"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/goods-drink.glb",
+   "phone": null,
+   "far": null,
+   "kb": 11,
+   "phoneKb": null,
+   "tris": 152,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.07,
+    0.21,
+    0.07
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
+   "id": "games/goods-flag",
+   "kind": "game",
+   "tags": [
+    "hand flag",
+    "goods",
+    "stall"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/goods-flag.glb",
+   "phone": null,
+   "far": null,
+   "kb": 9,
+   "phoneKb": null,
+   "tris": 120,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.21,
+    0.34,
+    0.03
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
+   "id": "games/goods-paper",
+   "kind": "game",
+   "tags": [
+    "newspaper",
+    "folded",
+    "goods",
+    "kiosk"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/goods-paper.glb",
+   "phone": null,
+   "far": null,
+   "kb": 10,
+   "phoneKb": null,
+   "tris": 148,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    0.21,
+    0.04,
+    0.15
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
+   "id": "games/goods-scarf",
+   "kind": "game",
+   "tags": [
+    "scarf",
+    "folded",
+    "goods",
+    "stall"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/goods-scarf.glb",
+   "phone": null,
+   "far": null,
+   "kb": 14,
+   "phoneKb": null,
+   "tris": 358,
+   "farTris": null,
+   "draws": 2,
+   "size": [
+    0.26,
+    0.08,
+    0.2
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
   },
   {
    "id": "games/guillotine",
@@ -689,6 +1104,38 @@
    "usedIn": [
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/pen",
+   "kind": "game",
+   "tags": [
+    "shelter",
+    "yard",
+    "kennel",
+    "dog"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/pen.glb",
+   "phone": null,
+   "far": null,
+   "kb": 92,
+   "phoneKb": null,
+   "tris": 2639,
+   "farTris": null,
+   "draws": 11,
+   "size": [
+    9.4,
+    2.59,
+    6.6
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/set.ts"
    ]
   },
   {
@@ -925,6 +1372,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/cine/ground.ts",
@@ -994,11 +1442,54 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/cine/crowd.ts",
     "lib/life/rush-render/city.ts",
     "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/stage.ts"
+   ]
+  },
+  {
+   "id": "games/table",
+   "kind": "game",
+   "tags": [
+    "cafe table",
+    "table",
+    "stickers",
+    "cards"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/table.glb",
+   "phone": null,
+   "far": null,
+   "kb": 28,
+   "phoneKb": null,
+   "tris": 672,
+   "farTris": null,
+   "draws": 7,
+   "size": [
+    6,
+    2.99,
+    6
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/flat.ts",
+    "lib/life/rush-render/life.ts",
+    "lib/life/rush-render/look/home.ts",
+    "lib/life/rush-render/look/homeDetail.ts",
+    "lib/life/rush-render/look/homeStory.ts",
+    "lib/life/rush-render/look/shop.ts",
+    "lib/life/rush-render/look/shopGoods.ts",
+    "lib/life/rush-render/look/venue.ts",
     "lib/life/rush-render/stage.ts"
    ]
   },
@@ -1033,6 +1524,39 @@
    "usedIn": [
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/touch",
+   "kind": "game",
+   "tags": [
+    "touchline",
+    "pitch",
+    "boards",
+    "ball boy",
+    "ground"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/touch.glb",
+   "phone": null,
+   "far": null,
+   "kb": 40,
+   "phoneKb": null,
+   "tris": 1426,
+   "farTris": null,
+   "draws": 5,
+   "size": [
+    32,
+    0.71,
+    25.02
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/set.ts"
    ]
   },
   {
@@ -1131,6 +1655,39 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/wall-end",
+   "kind": "game",
+   "tags": [
+    "wall",
+    "end",
+    "street",
+    "ball",
+    "ground"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/wall-end.glb",
+   "phone": null,
+   "far": null,
+   "kb": 76,
+   "phoneKb": null,
+   "tris": 2442,
+   "farTris": null,
+   "draws": 10,
+   "size": [
+    18,
+    4.52,
+    14.1
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts"
    ]
   },
@@ -1524,6 +2081,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts",
@@ -4296,8 +4854,6 @@
    "source": "https://polyhaven.com/a/football",
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
-    "components/clubs/life/hood/acts/crewRounds.ts",
-    "components/clubs/life/hood/acts/theatre.ts",
     "lib/life/content/chapterStageA.ts",
     "lib/life/hood/acts/bible.ts",
     "lib/life/hood/cine/films.ts",
@@ -4308,10 +4864,12 @@
     "lib/life/hood/speech/speech.ts",
     "lib/life/hood/spray.ts",
     "lib/life/hood/story/call.ts",
-    "lib/life/hood/story/crew-offers.ts",
     "lib/life/hood/story/drama/players.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/hood/story/ultras.ts",
     "lib/life/hood/studio.ts",
+    "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/cine/players.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/human/human.ts",
@@ -8771,7 +9329,6 @@
     "lib/life/hood/standRoute.ts",
     "lib/life/hood/story/adult.ts",
     "lib/life/hood/story/childhood.ts",
-    "lib/life/hood/story/crew-offers.ts",
     "lib/life/hood/story/drama/great.ts",
     "lib/life/hood/story/drama/index.ts",
     "lib/life/hood/story/drama/love.ts",
@@ -10186,7 +10743,6 @@
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
    "usedIn": [
-    "components/clubs/life/hood/acts/theatre.ts",
     "lib/life/hood/journey.ts",
     "lib/life/hood/studio.ts",
     "lib/life/rush-render/city.ts",

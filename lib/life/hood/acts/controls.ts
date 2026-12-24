@@ -18,6 +18,13 @@ import {clothTap, type ClothS} from '../acts3d/cloth'
 import {mosaicTap, type MosaicS} from '../acts3d/mosaic'
 import {pressTap, type PressS} from '../acts3d/press'
 import {lift, turnTo, type CapoS} from '../acts3d/capo'
+import {stallTap, type StallS} from '../acts3d/stall'
+import {lay, riffle, swapTap, type SwapS} from '../acts3d/swap'
+import {tossTap, type TossS} from '../acts3d/ballback'
+import {pawTap, type PawS} from '../acts3d/shelter'
+import {HAND, handTap, type HandS} from '../acts3d/hand'
+import {cabTap, shut, type CabS} from '../acts3d/cab'
+import {markTap, sidestep, type MarkS} from '../acts3d/mark'
 import {canFetch, fetchPal, runHold, runInput, type RunS} from '../acts3d/run'
 
 export type Control = {id: string; label: string; hold?: boolean; keys: readonly string[]}
@@ -38,6 +45,13 @@ const WAKE_CTL: readonly Control[] = [{id: 'start', label: 'story.act3d.wake.ctl
 const CLOTH_CTL: readonly Control[] = ways(true)
 const MOSAIC_CTL: readonly Control[] = [...ways(true), {id: 'tell', label: 'story.act3d.mosaic.ctl.tell', keys: [' ', 'Enter']}]
 const PRESS_CTL: readonly Control[] = [{id: 'work', label: 'story.act3d.press.ctl.work', keys: [' ', 'Enter', 'ArrowRight', 'ArrowDown']}]
+const STALL_CTL: readonly Control[] = [{id: 'serve', label: 'story.act3d.stall.ctl.serve', keys: [' ', 'Enter']}, {id: 'cloth', label: 'story.act3d.stall.ctl.cloth', keys: ['ArrowDown', 's']}]
+const SWAP_CTL: readonly Control[] = [{id: 'next', label: 'story.act3d.swap.ctl.next', keys: ['ArrowUp', ' ']}, {id: 'offer', label: 'story.act3d.swap.ctl.offer', keys: ['ArrowDown', 'Enter']}]
+const TOSS_CTL: readonly Control[] = [{id: 'throw', label: 'story.act3d.toss.ctl.throw', keys: [' ', 'Enter']}]
+const PAW_CTL: readonly Control[] = [{id: 'go', label: 'story.act3d.paw.ctl.go', keys: [' ', 'Enter', 'ArrowUp']}]
+const HAND_CTL: readonly Control[] = [{id: 'go', label: 'story.act3d.hand.ctl.go', keys: [' ', 'Enter']}, ...ways(true).filter(c => c.id !== 'down')]
+const CAB_CTL: readonly Control[] = [{id: 'seat', label: 'story.act3d.cab.ctl.seat', keys: [' ', 'Enter']}, {id: 'drive', label: 'story.act3d.cab.ctl.drive', keys: ['ArrowRight', 'd']}]
+const MARK_CTL: readonly Control[] = [{id: 'tackle', label: 'story.act3d.mark.ctl.tackle', keys: [' ', 'Enter', 'ArrowUp']}, {id: 'left', label: 'story.act3d.mark.ctl.left', keys: ['ArrowLeft', 'a']}, {id: 'right', label: 'story.act3d.mark.ctl.right', keys: ['ArrowRight', 'd']}]
 const CAPO_CTL: readonly Control[] = [{id: 'left', label: '←', keys: ['ArrowLeft', 'a']}, {id: 'call', label: 'story.act3d.capo.ctl.call', hold: true, keys: [' ', 'ArrowUp']}, {id: 'right', label: '→', keys: ['ArrowRight', 'd']}]
 export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   'radio-dial': [
@@ -48,7 +62,7 @@ export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   'tile-flick': KICK_CTL, 'penalty-wall': KICK_CTL, 'first-touch': KICK_CTL, 'street-football': KICK_CTL,
   'last-bus': RUN_CTL, 'four-journeys': RUN_CTL, 'terrace-echo': CHANT_CTL, 'banner-crew': ROPE_CTL, 'gate-flare': FRISK_CTL,
   'alley-run': SNEAK_CTL, 'raid-slip': SNEAK_CTL, 'storeroom-raid': SNEAK_CTL, 'convoy-ride': CONVOY_CTL, 'march-walk': MARCH_CTL, 'derby-eve': WAKE_CTL,
-  'cloth-roll': CLOTH_CTL, 'mosaic-raise': MOSAIC_CTL, 'press-night': PRESS_CTL, 'capo-lead': CAPO_CTL,
+  'cloth-roll': CLOTH_CTL, 'mosaic-raise': MOSAIC_CTL, 'press-night': PRESS_CTL, 'capo-lead': CAPO_CTL, 'stall-shift': STALL_CTL, 'swap-wall': SWAP_CTL, 'ball-back': TOSS_CTL, 'shelter-shift': PAW_CTL, 'dads-hand': HAND_CTL, 'one-taxi': CAB_CTL, 'hold-result': MARK_CTL,
 }
 export const controlsOf = (act: string): readonly Control[] => CONTROLS[act] ?? []
 
@@ -66,6 +80,13 @@ export function actControl(s: ActState | {act: string; kind?: string}, id: strin
   if ((s as {kind?: string}).kind === 'cloth') { const x = s as unknown as ClothS; if (!on) { x.aim = null; return [] } const d = {left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1]}[id as 'left'] ?? [0, 0]; x.aim = {u: x.me.u + d[0]! * 30, v: x.me.v + d[1]! * 30}; return ['tick'] }
   if ((s as {kind?: string}).kind === 'mosaic') { const x = s as unknown as MosaicS; if (id === 'tell') return on ? mosaicTap(x) : []; if (!on) { x.hand = null; return [] } const h = x.hand ?? {u: 0, v: 7}, d = {left: [-1.6, 0], right: [1.6, 0], up: [0, 1.6], down: [0, -1.6]}[id as 'left'] ?? [0, 0]; x.hand = {u: Math.max(-4.6, Math.min(4.6, h.u + d[0]!)), v: Math.max(5, Math.min(13.8, h.v + d[1]!))}; x.touched = true; return ['tick'] }
   if ((s as {kind?: string}).kind === 'press') return on ? pressTap(s as unknown as PressS) : []
+  if ((s as {kind?: string}).kind === 'stall') { const x = s as unknown as StallS; if (!on) return []; if (id === 'cloth') { x.shut = !x.shut; x.grab = null; return ['roll'] } return stallTap(x) }
+  if ((s as {kind?: string}).kind === 'swap') { const x = s as unknown as SwapS; return !on ? [] : x.phase === 'wall' ? swapTap(x) : id === 'offer' ? lay(x) : riffle(x) }
+  if ((s as {kind?: string}).kind === 'toss') return on ? tossTap(s as unknown as TossS) : []
+  if ((s as {kind?: string}).kind === 'paw') return on ? pawTap(s as unknown as PawS) : []
+  if ((s as {kind?: string}).kind === 'hand') { const x = s as unknown as HandS; if (id === 'go') return on ? handTap(x) : []; x.finger = on ? {u: id === 'left' ? -0.42 : id === 'right' ? 0.42 : 0, y: id === 'up' ? HAND.yUp : HAND.y} : {u: 0, y: HAND.y}; return on ? ['step'] : [] }
+  if ((s as {kind?: string}).kind === 'cab') return !on ? [] : id === 'drive' ? shut(s as unknown as CabS) : cabTap(s as unknown as CabS)
+  if ((s as {kind?: string}).kind === 'mark') return !on ? [] : id === 'tackle' ? markTap(s as unknown as MarkS) : sidestep(s as unknown as MarkS, id === 'left' ? -0.8 : 0.8)
   if ((s as {kind?: string}).kind === 'capo') { const x = s as unknown as CapoS; return id === 'call' ? lift(x, on) : on ? turnTo(x, id === 'left' ? -1 : 1) : [] }
   if ((s as {kind?: string}).kind === 'run') {
     const r = s as unknown as RunS

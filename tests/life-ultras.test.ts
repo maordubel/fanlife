@@ -8,7 +8,7 @@ import {ALLEY_RUN, SNEAK_DEF, STOREROOM, brought, sneakStart, sneakStep, sneakTa
 import {CONVOY_DEF, arrived, convoyInput, convoyStart, convoyStep, convoyTap, couldCome} from '@/lib/life/hood/acts3d/convoy'
 import {FIRE_AGE, MARCH_DEF, WALK, marchStart, marchStep, marchTap, strike, walking, type MarchS} from '@/lib/life/hood/acts3d/march'
 import {WAKE_DEF, wakeStart, wakeStep, wakeTap} from '@/lib/life/hood/acts3d/wake'
-import {ACT_FROM, ULTRAS, ULTRA_JOBS, broughtTo, ultraAsk, ultraDone, ultraEffects, ultraOf, ultraV, ultraYes, ultraNo, withUltra, type UltraJob} from '@/lib/life/hood/story/ultras'
+import {ACT_FROM, ULTRAS, QUIET, ULTRA_JOBS, broughtTo, ultraAsk, ultraDone, ultraEffects, ultraOf, ultraV, ultraYes, ultraNo, withUltra, type UltraJob} from '@/lib/life/hood/story/ultras'
 import {STANDING, TIRED_OF_ASKING} from '@/lib/life/hood/story/call'
 import {afterLines} from '@/lib/life/hood/story/remember'
 import {applyEffects} from '@/lib/life/hood/story/director'
@@ -21,13 +21,14 @@ import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
 
 const PILOTS = ['hapoel-tel-aviv', 'panathinaikos'], DT = 1 / 30, SEEDS = [1, 2, 3, 5, 8, 13]
-const at = (age: number) => ({...newLife(), age}), asked = (club: string) => storyOrder(club).flatMap(m => m.approaches.flatMap(a => { const job = ultraAsk({id: m.id, way: a.id, giver: m.giver, state: at(m.age), flares: true}); return job ? [{job, age: m.age, giver: m.giver, plan: `${m.id}/${a.id}`}] : [] }))
+const at = (age: number) => ({...newLife(), age}), asked = (club: string, flags = {}) => storyOrder(club).flatMap(m => m.approaches.flatMap(a => { const job = ultraAsk({id: m.id, way: a.id, giver: m.giver, state: {...at(m.age), flags}, flares: true}); return job ? [{job, age: m.age, giver: m.giver, plan: `${m.id}/${a.id}`}] : [] }))
 /** every act here ends by itself, whoever plays it and however */
 function ends<T extends {done: boolean; t: number}>(s: T, step: (s: T, dt: number) => unknown, each?: (s: T, i: number) => void, max = 420): T { for (let i = 0; !s.done && i < max / DT; i++) { each?.(s, i); step(s, DT) } expect(s.done).toBe(true); return s }
 
 describe('LIFE · the end asks him', () => {
   for (const club of PILOTS) it(`${club}: every night is met in his life, at his age, from the one who gave the mission`, () => {
-    const met = asked(club); expect(new Set(met.map(x => x.job))).toEqual(new Set(ULTRA_JOBS))
+    // (the old dog is met again only by whoever met him once)
+    const met = [...asked(club), ...asked(club, {'crew:day:care': true}).filter(x => x.job === 'max')]; expect(asked(club).some(x => x.job === 'max')).toBe(false); expect(new Set(met.map(x => x.job))).toEqual(new Set(ULTRA_JOBS))
     for (const x of met) { expect(x.giver, x.plan).toBe(ULTRAS[x.job].who); if (['pyro', 'convoy', 'market', 'eve'].includes(x.job)) expect(x.age, x.plan).toBeGreaterThanOrEqual(18); if (x.job === 'dad') expect(x.age).toBeLessThan(13) }
     const raid = storyOrder(club).find(m => m.id === 'their-banner')!; expect(wayAct(raid, 'the-storeroom')?.act).toBe(STOREROOM); expect(raid.age).toBeGreaterThanOrEqual(18)
     for (const w of ['the-decoy', 'the-long-way']) expect(wayAct(raid, w)?.act).not.toBe(STOREROOM)
@@ -46,8 +47,8 @@ describe('LIFE · the end asks him', () => {
       for (const w of ['ask', 'yes', 'no', 'left', 'good', 'poor']) { const k = `hood.ultra.${j}.${w}`; expect(HOOD_WORDS[k], k).toBeTruthy(); expect((he as Record<string, string>)[k], k).toMatch(/[א-ת]/); expect((el as Record<string, string>)[k], k).toMatch(/[α-ω]/) }
       expect(HOOD_WORDS[`hood.ultra.${j}.ask`]!.split(/\s+/).length, j).toBeLessThanOrEqual(8)
       const no = applyEffects(s, ultraEffects({job: j, mission: 'm', yes: false, state: s})).state, who = ULTRAS[j].who
-      if (j === 'dad') expect(no.flags['call-no:dad']).toBeUndefined(); else expect(no.flags[`call-no:${who}`]).toBe(1)
-      const good = ultraDone({job: j, tier: 'clean', state: s}); expect(good.fx).toContainEqual({bond: who, n: 1}); expect(good.fx.some(f => 'flag' in f && f.flag === STANDING)).toBe(j !== 'dad'); expect(ultraDone({job: j, tier: 'missed', state: s}).fx).toEqual([])
+      if (j === 'dad' || who === 'neighbour') expect(no.flags[`call-no:${who}`]).toBeUndefined(); else expect(no.flags[`call-no:${who}`]).toBe(1)
+      const good = ultraDone({job: j, tier: 'clean', state: s}); expect(good.fx).toContainEqual({bond: who, n: 1}); expect(good.fx.some(f => 'flag' in f && f.flag === STANDING)).toBe(!QUIET.includes(j)); expect(ultraDone({job: j, tier: 'missed', state: s}).fx).toEqual([])
     }
     expect(ultraOf('hood:ultra:yes:nothing')).toBeNull()
   })
