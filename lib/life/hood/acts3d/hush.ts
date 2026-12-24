@@ -221,7 +221,7 @@ function hero(s: HushS): Actor {
   const at = {...H.at}; let face = f.face
   if (s.v === 'kitchen') { pose.reachL = p3(0.06, 0.755, 0.33); pose.reachR = s.phase === 'said' && end === 'knee' ? p3(0.27, 0.5, 0.16) : p3(0.35, 0.755, 0.33) }
   if (s.v === 'board') { const run = end === 'gap' ? smooth((s.pt - 1.3) / 1.1) : 0; pose.knees = run < 0.05; pose.crouch = run < 0.05 ? 1 : 0.35; if (run > 0) { at.v = -1.0 * run; at.u = lerp(0.25, 0.34, run); face = lerp(face, Math.PI, run); pose.speed = 1.7 * Math.sin(Math.PI * clamp(run)) } else if (end === 'ball' && s.pt > RULE.say) { pose.reachL = p3(0.05, 0.52, 0.3); pose.reachR = p3(0.24, 0.52, 0.3); pose.grip = 0.6 } else { pose.reachL = p3(0.14, 0.42, 0.2); pose.reachR = p3(0.34, 0.42, 0.2) } }
-  if (s.v === 'dad') { pose.reachR = p3(0.38, 0.64 - 0.05 * s.show + 0.006 * shake, 0.2); pose.reachL = s.phase === 'seen' ? null : p3(0.22, 0.6, 0.24); pose.grip = s.phase === 'seen' ? 0 : 0.9 * (1 - 0.5 * s.show) }
+  if (s.v === 'dad') { pose.reachR = p3(0.38, 0.64 - 0.05 * s.show + 0.006 * shake, 0.2); pose.grip = s.phase === 'seen' ? 0 : 0.9 * (1 - 0.5 * s.show) }
   if (s.v === 'ofir') { if (end === 'ball' && s.pt < 0.9) pose.gesture = 'kick'; if (s.phase === 'seen') pose.lean = 0.12 }
   if (s.v === 'scarf') { const laid = laidOf(s), hem = p3(0.27, 0.93, 0.13); pose.reachR = laid > 0 && laid < 1 ? mix(hem, p3(0.03, 0.8, 0.6), smooth(laid * 1.4)) : laid >= 1 ? p3(0.12, 0.78, 0.4) : hem; pose.reachL = p3(0.12, 0.775, 0.34); pose.grip = 0.8 }
   return {at, face, pose}
