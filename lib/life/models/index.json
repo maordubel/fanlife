@@ -110,7 +110,7 @@
    "kb": 157,
    "phoneKb": 475,
    "tris": 4687,
-   "farTris": 1179,
+   "farTris": 1321,
    "draws": 1,
    "size": [
     0.51,
@@ -140,7 +140,7 @@
    "kb": 170,
    "phoneKb": 584,
    "tris": 2724,
-   "farTris": 1127,
+   "farTris": 1309,
    "draws": 1,
    "size": [
     0.14,
@@ -1773,13 +1773,13 @@
    "file": "/life/bloomfield/inside-seats.glb",
    "phone": null,
    "far": null,
-   "kb": 1288,
+   "kb": 1333,
    "phoneKb": null,
-   "tris": 69326,
+   "tris": 71738,
    "farTris": null,
    "draws": 11,
    "size": [
-    162.35,
+    162.08,
     39.85,
     159.6
    ],
@@ -1808,14 +1808,14 @@
    "file": "/life/bloomfield/inside-terrace.glb",
    "phone": null,
    "far": null,
-   "kb": 1005,
+   "kb": 1050,
    "phoneKb": null,
-   "tris": 57328,
+   "tris": 59740,
    "farTris": null,
    "draws": 16,
    "size": [
-    165.93,
-    40.08,
+    165.67,
+    40.07,
     159.6
    ],
    "source": "own work, built in Blender in this repository",
@@ -1919,9 +1919,9 @@
    "file": "/life/bloomfield/outside.glb",
    "phone": null,
    "far": null,
-   "kb": 651,
+   "kb": 653,
    "phoneKb": null,
-   "tris": 34428,
+   "tris": 34654,
    "farTris": null,
    "draws": 16,
    "size": [
@@ -10015,7 +10015,7 @@
    "kb": 129,
    "phoneKb": 498,
    "tris": 3000,
-   "farTris": 818,
+   "farTris": 1396,
    "draws": 1,
    "size": [
     0.68,
@@ -10043,7 +10043,7 @@
    "kb": 125,
    "phoneKb": 492,
    "tris": 3000,
-   "farTris": 818,
+   "farTris": 1396,
    "draws": 1,
    "size": [
     0.68,
@@ -10104,7 +10104,7 @@
    "kb": 191,
    "phoneKb": 580,
    "tris": 1604,
-   "farTris": 420,
+   "farTris": 468,
    "draws": 1,
    "size": [
     1.75,
@@ -10134,7 +10134,7 @@
    "kb": 556,
    "phoneKb": 856,
    "tris": 11999,
-   "farTris": 4309,
+   "farTris": 4806,
    "draws": 1,
    "size": [
     0.68,
@@ -10166,7 +10166,7 @@
    "kb": 193,
    "phoneKb": 472,
    "tris": 1317,
-   "farTris": 759,
+   "farTris": 758,
    "draws": 1,
    "size": [
     0.85,
@@ -10197,7 +10197,7 @@
    "kb": 275,
    "phoneKb": 531,
    "tris": 2063,
-   "farTris": 556,
+   "farTris": 800,
    "draws": 1,
    "size": [
     3.49,
@@ -10227,7 +10227,7 @@
    "kb": 483,
    "phoneKb": 888,
    "tris": 5998,
-   "farTris": 2473,
+   "farTris": 2998,
    "draws": 1,
    "size": [
     0.63,
@@ -10270,7 +10270,7 @@
    "kb": 374,
    "phoneKb": 673,
    "tris": 7945,
-   "farTris": 2214,
+   "farTris": 3800,
    "draws": 1,
    "size": [
     0.72,
@@ -10301,7 +10301,7 @@
    "kb": 213,
    "phoneKb": 617,
    "tris": 4999,
-   "farTris": 1392,
+   "farTris": 1625,
    "draws": 1,
    "size": [
     1.08,
@@ -10333,7 +10333,7 @@
    "kb": 596,
    "phoneKb": 1002,
    "tris": 13999,
-   "farTris": 4721,
+   "farTris": 5194,
    "draws": 1,
    "size": [
     1.09,
@@ -10363,7 +10363,7 @@
    "kb": 211,
    "phoneKb": 565,
    "tris": 1803,
-   "farTris": 1119,
+   "farTris": 1798,
    "draws": 1,
    "size": [
     1.64,
@@ -10397,7 +10397,7 @@
    "kb": 176,
    "phoneKb": 481,
    "tris": 1706,
-   "farTris": 1119,
+   "farTris": 1798,
    "draws": 1,
    "size": [
     1.51,
@@ -10427,7 +10427,7 @@
    "kb": 368,
    "phoneKb": 767,
    "tris": 13408,
-   "farTris": 4120,
+   "farTris": 4327,
    "draws": 1,
    "size": [
     1.62,
@@ -10455,7 +10455,7 @@
    "kb": 366,
    "phoneKb": 766,
    "tris": 13408,
-   "farTris": 4120,
+   "farTris": 4327,
    "draws": 1,
    "size": [
     1.62,
@@ -10482,7 +10482,7 @@
    "kb": 446,
    "phoneKb": 827,
    "tris": 12000,
-   "farTris": 2845,
+   "farTris": 5200,
    "draws": 1,
    "size": [
     1.14,
@@ -10509,7 +10509,7 @@
    "kb": 446,
    "phoneKb": 824,
    "tris": 12000,
-   "farTris": 2845,
+   "farTris": 5200,
    "draws": 1,
    "size": [
     1.14,
@@ -10536,7 +10536,7 @@
    "kb": 136,
    "phoneKb": 429,
    "tris": 1186,
-   "farTris": 639,
+   "farTris": 693,
    "draws": 1,
    "size": [
     0.44,
@@ -10569,7 +10569,7 @@
    "kb": 239,
    "phoneKb": 620,
    "tris": 3249,
-   "farTris": 1458,
+   "farTris": 1561,
    "draws": 1,
    "size": [
     0.46,
@@ -10599,7 +10599,7 @@
    "kb": 426,
    "phoneKb": 792,
    "tris": 11999,
-   "farTris": 4095,
+   "farTris": 5186,
    "draws": 1,
    "size": [
     1.33,
@@ -10629,7 +10629,7 @@
    "kb": 523,
    "phoneKb": 887,
    "tris": 12999,
-   "farTris": 3951,
+   "farTris": 5174,
    "draws": 1,
    "size": [
     0.97,
@@ -10658,7 +10658,7 @@
    "kb": 207,
    "phoneKb": 408,
    "tris": 1674,
-   "farTris": 545,
+   "farTris": 836,
    "draws": 1,
    "size": [
     2.83,
@@ -10695,7 +10695,7 @@
    "kb": 336,
    "phoneKb": 649,
    "tris": 6000,
-   "farTris": 1595,
+   "farTris": 1830,
    "draws": 1,
    "size": [
     1.22,
@@ -10734,7 +10734,7 @@
    "kb": 476,
    "phoneKb": 840,
    "tris": 12000,
-   "farTris": 3118,
+   "farTris": 5198,
    "draws": 1,
    "size": [
     0.76,
@@ -10770,7 +10770,7 @@
    "kb": 770,
    "phoneKb": 1064,
    "tris": 13998,
-   "farTris": 4522,
+   "farTris": 5790,
    "draws": 1,
    "size": [
     3.86,
@@ -10801,7 +10801,7 @@
    "kb": 309,
    "phoneKb": 661,
    "tris": 8843,
-   "farTris": 3137,
+   "farTris": 5380,
    "draws": 1,
    "size": [
     0.67,
@@ -10829,7 +10829,7 @@
    "kb": 470,
    "phoneKb": 756,
    "tris": 17000,
-   "farTris": 4102,
+   "farTris": 6720,
    "draws": 1,
    "size": [
     2.26,
@@ -10857,7 +10857,7 @@
    "kb": 403,
    "phoneKb": 772,
    "tris": 12999,
-   "farTris": 3156,
+   "farTris": 3516,
    "draws": 1,
    "size": [
     3.64,
@@ -10888,7 +10888,7 @@
    "kb": 457,
    "phoneKb": 842,
    "tris": 7998,
-   "farTris": 2669,
+   "farTris": 3376,
    "draws": 1,
    "size": [
     3.27,
@@ -10916,7 +10916,7 @@
    "kb": 552,
    "phoneKb": 887,
    "tris": 16000,
-   "farTris": 3957,
+   "farTris": 6356,
    "draws": 1,
    "size": [
     2.49,
@@ -10945,7 +10945,7 @@
    "kb": 652,
    "phoneKb": 1025,
    "tris": 18999,
-   "farTris": 5055,
+   "farTris": 5979,
    "draws": 1,
    "size": [
     3.1,
@@ -10975,7 +10975,7 @@
    "kb": 684,
    "phoneKb": 1023,
    "tris": 16998,
-   "farTris": 4022,
+   "farTris": 6460,
    "draws": 1,
    "size": [
     1.5,
@@ -11002,7 +11002,7 @@
    "kb": 467,
    "phoneKb": 858,
    "tris": 8999,
-   "farTris": 2842,
+   "farTris": 3774,
    "draws": 1,
    "size": [
     2.55,
@@ -11031,7 +11031,7 @@
    "kb": 342,
    "phoneKb": 700,
    "tris": 14999,
-   "farTris": 3380,
+   "farTris": 3741,
    "draws": 1,
    "size": [
     1.93,
@@ -11060,7 +11060,7 @@
    "kb": 401,
    "phoneKb": 685,
    "tris": 8999,
-   "farTris": 2240,
+   "farTris": 2512,
    "draws": 1,
    "size": [
     1.22,
@@ -11121,7 +11121,7 @@
    "kb": 484,
    "phoneKb": 840,
    "tris": 12996,
-   "farTris": 3186,
+   "farTris": 4324,
    "draws": 1,
    "size": [
     1.61,
@@ -11151,7 +11151,7 @@
    "kb": 278,
    "phoneKb": 629,
    "tris": 11269,
-   "farTris": 4298,
+   "farTris": 3559,
    "draws": 1,
    "size": [
     2.69,
@@ -11181,7 +11181,7 @@
    "kb": 504,
    "phoneKb": 867,
    "tris": 11533,
-   "farTris": 3894,
+   "farTris": 3555,
    "draws": 1,
    "size": [
     3.36,
@@ -11211,7 +11211,7 @@
    "kb": 408,
    "phoneKb": 731,
    "tris": 17837,
-   "farTris": 4996,
+   "farTris": 3939,
    "draws": 1,
    "size": [
     2.75,
@@ -11241,7 +11241,7 @@
    "kb": 396,
    "phoneKb": 782,
    "tris": 13000,
-   "farTris": 4608,
+   "farTris": 4328,
    "draws": 1,
    "size": [
     1.79,
@@ -11271,7 +11271,7 @@
    "kb": 446,
    "phoneKb": 792,
    "tris": 12281,
-   "farTris": 3350,
+   "farTris": 4323,
    "draws": 1,
    "size": [
     1.46,
@@ -11301,7 +11301,7 @@
    "kb": 302,
    "phoneKb": 693,
    "tris": 6698,
-   "farTris": 3078,
+   "farTris": 3560,
    "draws": 1,
    "size": [
     1.19,
@@ -11331,7 +11331,7 @@
    "kb": 347,
    "phoneKb": 723,
    "tris": 9466,
-   "farTris": 3104,
+   "farTris": 3558,
    "draws": 1,
    "size": [
     1.81,
@@ -11361,7 +11361,7 @@
    "kb": 300,
    "phoneKb": 669,
    "tris": 7998,
-   "farTris": 3076,
+   "farTris": 2467,
    "draws": 1,
    "size": [
     1.76,
@@ -11391,7 +11391,7 @@
    "kb": 441,
    "phoneKb": 792,
    "tris": 12983,
-   "farTris": 3338,
+   "farTris": 3943,
    "draws": 1,
    "size": [
     1.76,
@@ -11421,7 +11421,7 @@
    "kb": 343,
    "phoneKb": 666,
    "tris": 6892,
-   "farTris": 3078,
+   "farTris": 3560,
    "draws": 1,
    "size": [
     1.8,
@@ -11451,7 +11451,7 @@
    "kb": 481,
    "phoneKb": 839,
    "tris": 13000,
-   "farTris": 3536,
+   "farTris": 3559,
    "draws": 1,
    "size": [
     1.77,
@@ -11481,7 +11481,7 @@
    "kb": 245,
    "phoneKb": 655,
    "tris": 7775,
-   "farTris": 3076,
+   "farTris": 3559,
    "draws": 1,
    "size": [
     1.91,
@@ -11511,7 +11511,7 @@
    "kb": 400,
    "phoneKb": 798,
    "tris": 11770,
-   "farTris": 4055,
+   "farTris": 5198,
    "draws": 1,
    "size": [
     1.8,
@@ -11541,7 +11541,7 @@
    "kb": 443,
    "phoneKb": 799,
    "tris": 12610,
-   "farTris": 4879,
+   "farTris": 5194,
    "draws": 1,
    "size": [
     2.56,
@@ -11571,7 +11571,7 @@
    "kb": 471,
    "phoneKb": 855,
    "tris": 12970,
-   "farTris": 3724,
+   "farTris": 4328,
    "draws": 1,
    "size": [
     1.93,
@@ -11601,7 +11601,7 @@
    "kb": 397,
    "phoneKb": 784,
    "tris": 11158,
-   "farTris": 3218,
+   "farTris": 3943,
    "draws": 1,
    "size": [
     1.81,
@@ -11631,7 +11631,7 @@
    "kb": 332,
    "phoneKb": 708,
    "tris": 8276,
-   "farTris": 3078,
+   "farTris": 3560,
    "draws": 1,
    "size": [
     1.78,
@@ -11661,7 +11661,7 @@
    "kb": 507,
    "phoneKb": 892,
    "tris": 13977,
-   "farTris": 7844,
+   "farTris": 3512,
    "draws": 1,
    "size": [
     1.95,
@@ -11692,7 +11692,7 @@
    "kb": 367,
    "phoneKb": 727,
    "tris": 11998,
-   "farTris": 3632,
+   "farTris": 3943,
    "draws": 1,
    "size": [
     1.67,
@@ -11722,7 +11722,7 @@
    "kb": 418,
    "phoneKb": 791,
    "tris": 12990,
-   "farTris": 3223,
+   "farTris": 3560,
    "draws": 1,
    "size": [
     1.7,
@@ -11753,7 +11753,7 @@
    "kb": 408,
    "phoneKb": 765,
    "tris": 12756,
-   "farTris": 3612,
+   "farTris": 4326,
    "draws": 1,
    "size": [
     1.8,
@@ -11783,7 +11783,7 @@
    "kb": 430,
    "phoneKb": 801,
    "tris": 14000,
-   "farTris": 3570,
+   "farTris": 3943,
    "draws": 1,
    "size": [
     2.06,
@@ -11814,7 +11814,7 @@
    "kb": 393,
    "phoneKb": 743,
    "tris": 12998,
-   "farTris": 3080,
+   "farTris": 3560,
    "draws": 1,
    "size": [
     1.99,

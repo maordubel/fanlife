@@ -64,7 +64,8 @@ export function terraceSeason(c: StandCtx) {
   }
   const heroPos={value:new T.Vector3(0,-999,0)}, clock={value:0}, roar={value:0}, pulse={value:new T.Vector3()}
   const shading=keep(new T.MeshStandardMaterial({roughness:.82,side:T.DoubleSide}))
-  const lamp=keep(new T.MeshBasicMaterial({toneMapped:false,fog:false}))
+  // panes and floodlights: by day grey glass, never a black hole (lit here, not by daylight.ts, which takes a lamp to nothing)
+  const lamp=keep(new T.MeshBasicMaterial({toneMapped:false,fog:false})), LAMP_DAY=new T.Color('#75808f'), LAMP_ON=new T.Color('#ffffff');lamp.userData.dayFixed=true
   const lit=()=>{const el=document.createElement('canvas');el.width=el.height=128;const ctx=el.getContext('2d')!
     const wash=ctx.createRadialGradient(64,64,0,64,64,64)
     wash.addColorStop(0,'rgba(215,231,255,.92)');wash.addColorStop(.15,'rgba(180,206,255,.28)');wash.addColorStop(1,'rgba(165,186,241,0)')
@@ -297,14 +298,16 @@ export function terraceSeason(c: StandCtx) {
   // Closed above: a lens that looks up saw its rim, and the other sky behind it (23.12.2026).
   // Fade from the floodlit dust over the ground into the blue hour. Only inside the gate.
   const skyGeo=keep(new T.CylinderGeometry(171,171,168,48,1))
-  const skyMat=keep(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
+  // By day it is not there: the hour's own sky stands over the open ground. (blended in the opaque pass, so the houses behind the stand are still drawn over it)
+  const evening={value:1}
+  const skyMat=keep(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{evening},blending:T.CustomBlending,
     vertexShader:'varying vec2 v;void main(){v=vec2(uv.x,position.y/168.+.5);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 v;void main(){
+    fragmentShader:`uniform float evening;varying vec2 v;void main(){
       float y=v.y-.185;
       vec3 col=mix(vec3(.82,.44,.37),vec3(.18,.22,.39),smoothstep(.0,.18,y));
       col=mix(col,vec3(.023,.039,.096),smoothstep(.08,.47,y));
       col+=.014*sin(v.x*85.+v.y*127.)*sin(v.x*54.+v.y*86.)*(1.-smoothstep(.07,.22,y));
-      gl_FragColor=vec4(col,1.);
+      gl_FragColor=vec4(col,evening);
     }`}))
   const sky=new T.Mesh(skyGeo,skyMat);sky.position.set(0,52,(pitch.z0+pitch.z1)/2);sky.renderOrder=-10;sky.userData.noMirror=true
   const turf=document.createElement('canvas');turf.width=1536;turf.height=1024
@@ -701,7 +704,7 @@ export function terraceSeason(c: StandCtx) {
       if(rebuild||turned){plainRoot.visible=!quiet&&(!people||noPeople);for(const m of flags)m.visible=!quiet}
       old?.day(!quiet)
       // the measured ground is open to the real sky, and its fill is the masts' light: only while they are lit
-      sky.visible=inside&&!real;fill.visible=inside&&(!real||!!old?.lit())
+      evening.value=T.MathUtils.smoothstep(c.lit?.()??1,.3,.8);lamp.color.lerpColors(LAMP_DAY,LAMP_ON,evening.value);sky.visible=inside&&!real&&evening.value>.01;fill.visible=inside&&(!real||!!old?.lit())
       const time=c.reduced?0:t
       const lift=c.pilotClub&&!c.reduced?Math.min(1,Math.max(0,energy)):0
       old?.update(time,c.reduced?0:energy)

@@ -16,6 +16,9 @@ describe('LIFE · who comes and goes together (hood/crews.ts)', {timeout: 120_00
     expect(new Set(crews)).toEqual(new Set(lv.standers.filter(s => s.crew)))
     expect(kids.length).toBeGreaterThan(4); for (const k of kids) expect(lv.standers).toContain(k)
     expect(crews.filter(s => s.crew === 'gate')).toHaveLength(26)
+    // everybody along the barrier inside the ground goes home with them (24.12.2026: a row of people stood in an empty stand at noon)
+    expect(crews.filter(s => s.crew === 'terrace').length).toBeGreaterThan(20)
+    const wall = lv.hood!.stand!.wallZ; expect(crewsNow(lv.standers, crews, {clock: 12 * 60, ground: false})!.filter(s => s.z < wall && s.role === 'fan' && !s.cast && !s.work && Math.abs(s.x) < 30 && s.z > wall - 40)).toHaveLength(0)
     const night = crewsNow(lv.standers, crews, {clock: 22 * 60, ground: false})!
     expect(night).toHaveLength(lv.standers.length - crews.length)
     expect(crewsNow(night, crews, {clock: 22 * 60, ground: false})).toBeNull()

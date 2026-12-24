@@ -63,7 +63,8 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
   let ready = false
   const all = Promise.all(mix.map(async c => {
     const raw = await loadModel('vehicles/' + c.id); if (!raw || o.gone?.()) return false
-    field.add(modelOf(c.id, raw, keep(studioMaterial(raw.source, {second: lens})))); return true
+    const paint = keep(studioMaterial(raw.source, {second: lens})); if (STUDIO[c.id]?.two) paint.side = THREE.DoubleSide // (its rims face inward)
+    field.add(modelOf(c.id, raw, paint)); return true
   })).then(l => { ready = l.length > 0 && l.every(Boolean); return ready })
   const paint = (hex: string) => new THREE.Color(o.banned(hex) ? '#8a8f99' : hex)
   const plates = platesOf(o, field, keep)

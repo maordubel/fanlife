@@ -20,6 +20,7 @@ export type StandCtx = {
   /** the lens: who on the steps is near it is drawn whole (terracePeople.ts) */ eye?: THREE.Camera
   /** who a film has taken out of its picture; told how ready the ground is (0 not yet, 1 real people on the steps, 2 and the measured ground round them) */ hide?: () => import('./terracePeople').TerraceHide | null; peopled?: (how: 0 | 1 | 2) => void; /** no match today: the steps are empty (hood/groundDay.ts) */ quiet?: () => boolean
   field?: THREE.Group
+  /** how far the lamps are on (daylight.ts → lit): the evening sky inside the gate comes with them */ lit?: () => number
   standView?: () => 'family' | 'ultras'; /** flags on the end because of him (0..5) */ brought?: () => number
   pilotClub?: string
   calendar?: () => number | null; support?: () => Support; reduced?: boolean
@@ -102,7 +103,8 @@ export function dressStand(c: StandCtx): StandDress {
   put(keep(std(grassHex, {roughness: 0.96})), gl + 16, 0.2, gw + 12, cx, g.y - 0.1, cz)
   const stripes = new THREE.InstancedMesh(box, keep(std(grass2, {roughness: 0.96})), 8)
   for (let i = 0; i < 8; i++) { m4.makeScale(gl / 16, 0.02, gw).setPosition(g.x0 + gl / 16 * (i * 2 + 0.5), g.y + 0.012, cz); stripes.setMatrixAt(i, m4) }
-  scene.add(stripes)
+  // the painted turf (terraceSeason.ts) lies two millimetres over these cuts: together they fought for the same height, and pale shards flickered on the pitch
+  if (!c.calendar) scene.add(stripes)
   const white = keep(std('#ece8dd', {roughness: 0.6, emissive: c.calendar ? '#a7b3a5' : '#000000'})), lines: [number, number, number, number][] = [
     [cx, g.z0, gl, 0.14], [cx, g.z1, gl, 0.14], [g.x0, cz, 0.14, gw], [g.x1, cz, 0.14, gw], [cx, cz, 0.14, gw],
     [g.x0 + 16.5, cz, 0.14, 40.3], [g.x1 - 16.5, cz, 0.14, 40.3], [g.x0 + 8.25, cz - 20.15, 16.5, 0.14], [g.x0 + 8.25, cz + 20.15, 16.5, 0.14], [g.x1 - 8.25, cz - 20.15, 16.5, 0.14], [g.x1 - 8.25, cz + 20.15, 16.5, 0.14],

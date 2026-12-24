@@ -40,8 +40,8 @@ for (const [kind, src, q] of [['color', color, 82], ['normal', join(trim, 'trim-
   const file = `trim-${kind}-${w}.webp`; await sharp(src).removeAlpha().resize(w, w * 1.5, {kernel: 'lanczos3'}).webp({quality: w === 1024 ? q - 4 : q, effort: 6}).toFile(join(out, file)); record(file, {kind, width: w}) }
 }
 for (const n of ['cutout', 'mesh']) { await sharp(await clean(join(trim, `${n}.png`))).webp({quality: 82, alphaQuality: 90, effort: 6}).toFile(join(out, `${n}.webp`)); record(`${n}.webp`, {kind: n}) }
-if (models) for (const w of [2048, 1024]) kept(`day-${w}.webp`)
-else for (const w of [2048, 1024]) { const file = `day-${w}.webp`; await sharp(await clean(join(trim, 'day.png'))).resize(w, w / 2, {kernel: 'lanczos3'}).webp({quality: 84, alphaQuality: 90, exact: true, effort: 6}).toFile(join(out, file)); record(file, {kind: 'day', width: w}) }
+if (models) for (const w of [2048]) kept(`day-${w}.webp`)
+else for (const w of [2048]) { const file = `day-${w}.webp`; await sharp(await clean(join(trim, 'day.png'))).resize(w, w / 2, {kernel: 'lanczos3'}).webp({quality: 84, alphaQuality: 90, exact: true, effort: 6}).toFile(join(out, file)); record(file, {kind: 'day', width: w}) }
 writeFileSync('lib/life/hood/bloomfield/day.json', readFileSync(join(work, 'day.json')))
 writeFileSync('lib/life/hood/bloomfield/rails.json', readFileSync(join(work, 'rails.json')))
 

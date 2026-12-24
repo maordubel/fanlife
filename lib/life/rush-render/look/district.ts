@@ -16,7 +16,7 @@ import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
-import {leoforosParts, leoforosSigns, wallSpots} from './leoforosOutside'
+import {leoforosParts, leoforosSigns, wallSpots, type WallSpot} from './leoforosOutside'
 import {districtGates, GROUND_SIDES, bearingIn, type StandGate} from '@/lib/life/hood/district/standGates'
 import {bloomfieldEra, groundEra} from '@/lib/life/hood/district/groundEra'
 import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
@@ -990,11 +990,13 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const fittings:Put[]=[],concrete:Put[]=[],lit:Put[]=[]
       const z=door.z-4, ath=d.club==='panathinaikos'
       for(const side of [-1,1]){
+        // Leoforos: a painted hip under its own gates and stalls (look/leoforosOutside.ts), no canopy before them
+        if(ath){fittings.push({x:door.x+side*13.65,y:.52,z:z+1.02,sx:18.4,sy:1.04,sz:.04});continue}
         for(let bay=0;bay<3;bay++){
           const x=door.x+side*(7.5+bay*6)
-          concrete.push({x,y:3.74,z:z+1.5,sx:5.98,sy:.23,sz:ath?1.75:2.55},
+          concrete.push({x,y:3.74,z:z+1.5,sx:5.98,sy:.23,sz:2.55},
             {x:x+side*2.85,y:1.83,z:z+1.25,sx:.32,sy:3.66,sz:.55})
-          fittings.push({x,y:3.48,z:z+(ath?2.36:2.76),sx:5.98,sy:.37,sz:.12},
+          fittings.push({x,y:3.48,z:z+2.76,sx:5.98,sy:.37,sz:.12},
             {x,y:.28,z:z+1.04,sx:5.85,sy:.56,sz:.15})
           lit.push({x,y:3.59,z:z+1.68,sx:2.1,sy:.065,sz:.22})
           if(!lite)for(let k=-5;k<=5;k++)fittings.push({x:x+k*.45,y:1.93,z:z+1.07,sx:.048,sy:2.8,sz:.085})
@@ -1147,7 +1149,9 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         // the gates, the shops under the stand, the writing on the wall (look/leoforosOutside.ts)
         const rail: Put[] = []
         const spots = wallSpots(closed, every(closed, 7.5, 0), out({nx: 0, nz: 0}), p => atEntrance(p, door, 0.4))
-        const parts = leoforosParts(spots, lite)
+        // the front he comes to has them too: a gate and a stall on each side of the main one
+        const front = (u: number, wide = false): WallSpot => ({x: door!.x + u, z: door!.z - 3, ry: Math.PI / 2, out: {x: 0, z: 1}, on: v => wide || Math.abs(v) < 1.95 })
+        const parts = leoforosParts(door ? [front(15.2, true), front(8.6), front(-8.6), front(-15.2, true), ...spots] : spots, lite)
         // the club's name over the two long backs
         for (let i = 1; i < closed.length; i++) { const a = closed[i - 1]!, b = closed[i]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 65) continue
           const o = out({nx: 0, nz: 0}); parts.signs.push({at: {x: (a.x + b.x) / 2, z: (a.z + b.z) / 2, ry: Math.atan2(b.x - a.x, b.z - a.z), out: {x: (b.z - a.z) / L * o, z: -(b.x - a.x) / L * o}}, u: 0, y: 8.4, w: 25.6, h: 2, off: 0.06, cell: 'name'}) }

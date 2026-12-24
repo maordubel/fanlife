@@ -8,9 +8,10 @@
 import type {Level} from '@/lib/life/rush/level'
 import {isGroundLot} from '../district/groundPlot'
 import {atlas, project, type Atlas} from './atlas'
+import {closed, groundArt, type GroundArt} from './cityArt'
 
-type Pal = Record<'paper' | 'ink' | 'grass' | 'meadow' | 'road' | 'pave' | 'lane' | 'wall' | 'shade' | 'tile' | 'tileDark' | 'flat' | 'slate' | 'tree' | 'treeDark' | 'pitch' | 'sign' | 'cream', string>
-const TOK: Record<keyof Pal, string> = {paper: '--life-map-paper', ink: '--life-map-ink', grass: '--life-map-grass', meadow: '--life-map-meadow', road: '--life-map-asphalt', pave: '--life-map-pave', lane: '--life-map-lane', wall: '--life-map-wall', shade: '--life-map-wall-shade', tile: '--life-map-roof-tile', tileDark: '--life-map-roof-tile-dark', flat: '--life-map-roof-flat', slate: '--life-map-roof-slate', tree: '--life-map-tree', treeDark: '--life-map-tree-dark', pitch: '--life-map-pitch', sign: '--life-map-sign', cream: '--life-scene-cream'}
+type Pal = Record<'stone' | 'kerb' | 'track' | 'stripe' | 'paper' | 'ink' | 'grass' | 'meadow' | 'road' | 'pave' | 'lane' | 'wall' | 'shade' | 'tile' | 'tileDark' | 'flat' | 'slate' | 'tree' | 'treeDark' | 'pitch' | 'sign' | 'cream', string>
+const TOK: Record<keyof Pal, string> = {stone: '--life-map-stone', kerb: '--life-map-kerb', track: '--life-map-track', stripe: '--life-map-pitch-stripe', paper: '--life-map-paper', ink: '--life-map-ink', grass: '--life-map-grass', meadow: '--life-map-meadow', road: '--life-map-asphalt', pave: '--life-map-pave', lane: '--life-map-lane', wall: '--life-map-wall', shade: '--life-map-wall-shade', tile: '--life-map-roof-tile', tileDark: '--life-map-roof-tile-dark', flat: '--life-map-roof-flat', slate: '--life-map-roof-slate', tree: '--life-map-tree', treeDark: '--life-map-tree-dark', pitch: '--life-map-pitch', sign: '--life-map-sign', cream: '--life-scene-cream'}
 let pal: Pal | null = null
 function palette(el: Element): Pal {
   if (pal) return pal
@@ -22,6 +23,16 @@ const cache = new WeakMap<Level, {year: number | null; a: Atlas}>()
 export function atlasOf(level: Level, year: number | null): Atlas {
   const c = cache.get(level); if (c && c.year === year) return c.a
   const a = atlas(level, year); cache.set(level, {year, a}); return a
+}
+
+/** the town under the window: its parks and the club's ground, the big map's own drawing of it (cityArt.ts), kept as canvas paths */
+type Land = {greens: Path2D[]; ground: GroundArt | null; at: (d: string) => Path2D}
+const lands = new WeakMap<Level, {year: number | null; land: Land}>()
+function landOf(level: Level, year: number | null): Land {
+  const c = lands.get(level); if (c && c.year === year) return c.land
+  const d = level.hood!.city!.district, kept = new Map<string, Path2D>(), at = (s: string) => { let p = kept.get(s); if (!p) kept.set(s, p = new Path2D(s)); return p }
+  const land: Land = {greens: d.green.filter(g => g.kind !== 'pitch' && g.p.length > 2).map(g => new Path2D(closed(g.p))), ground: groundArt(d, year), at}
+  lands.set(level, {year, land}); return land
 }
 
 /** the window's width in metres of map */
@@ -39,7 +50,7 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
   const X = (x: number, z: number, h = 0) => { const p = project(x, z, h); return [size / 2 + (p.x - me.x) * k, size / 2 + (p.y - me.y) * k + size * 0.08] as const }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size, size)
   ctx.save(); ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2 - 1, 0, Math.PI * 2); ctx.clip()
-  ctx.fillStyle = P.grass; ctx.fillRect(0, 0, size, size)
+  ctx.fillStyle = level.hood?.city ? P.paper : P.grass; ctx.fillRect(0, 0, size, size)
   const R = MINI_SPAN * 0.75, vis = (x0: number, x1: number, z0: number, z1: number) => x1 > at.x - R && x0 < at.x + R && z1 > at.z - R * 1.4 && z0 < at.z + R * 1.4
   const quad = (pts: (readonly [number, number])[], fill: string, line = 0.8) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = line; ctx.strokeStyle = P.ink; ctx.stroke() } }
   const rect = (q: {x0: number; x1: number; z0: number; z1: number}, fill: string, line = 0.8, h = 0) => quad([X(q.x0, q.z0, h), X(q.x1, q.z0, h), X(q.x1, q.z1, h), X(q.x0, q.z1, h)], fill, line)
@@ -47,6 +58,8 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
   if (district) {
     // Reuse the same centre lines and pavement widths as the 3D street.
     ctx.lineJoin = 'round'; ctx.lineCap = 'round'
+    const land = landOf(level, m.year), onPaper = (draw: () => void) => { ctx.save(); ctx.translate(size / 2 - me.x * k, size / 2 - me.y * k + size * 0.08); ctx.scale(k, k); draw(); ctx.restore() }
+    onPaper(() => { ctx.fillStyle = P.meadow; for (const g of land.greens) ctx.fill(g) })
     for (const pavement of [true, false]) for (const s of district.streets) {
       if (!pavement && !s.road) continue
       let open = false
@@ -58,6 +71,15 @@ export function drawAtlasMini(ctx: CanvasRenderingContext2D, size: number, level
       }
       if (open) { ctx.strokeStyle = pavement ? P.pave : P.road; ctx.lineWidth = Math.max(1, (s.road + (pavement ? 2 * s.walk : 0)) * k); ctx.stroke() }
     }
+    // the ground is the temple here too: concrete round it, its rows, its grass and its lines (it was a green nothing: 24.12.2026)
+    const g = land.ground
+    if (g && Math.hypot(g.c.x - me.x, g.c.y - me.y) < g.size + MINI_SPAN) onPaper(() => {
+      const fill = (d: string | null, c: string) => { if (d) { ctx.fillStyle = c; ctx.fill(land.at(d)) } }, line = (d: string | null, c: string, w: number) => { if (d) { ctx.strokeStyle = c; ctx.lineWidth = w / k; ctx.stroke(land.at(d)) } }
+      fill(g.plaza, P.stone); line(g.plaza, P.kerb, 0.8); fill(g.rim, P.shade)
+      const rows = (l: string[]) => l.forEach((d, i) => fill(d, i === 3 ? m.accent : i % 2 ? P.shade : P.stone))
+      rows(g.far); fill(g.apron, P.track); fill(g.pitch, P.pitch); fill(g.stripes, P.stripe); line(g.lines, P.lane, 1); rows(g.near)
+      fill(g.wall, P.wall); fill(g.wallShade, P.shade); fill(g.band, m.accent); line(g.rim, P.ink, 1); fill(g.roof, P.flat); line(g.roof, P.ink, 0.8)
+    })
     for (const q of level.hood!.city!.lots) if (!isGroundLot(q) && vis(q.x0, q.x1, q.z0, q.z1)) {
       // most of the old streets are tile, some are flat: the place decides, so a roof never changes under him
       const n = Math.abs(Math.round(q.x0 * 7 + q.z0 * 13)) % 5

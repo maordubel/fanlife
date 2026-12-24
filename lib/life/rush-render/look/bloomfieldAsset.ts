@@ -18,7 +18,8 @@ let LOADER: GLTFLoader | null = null
 const loader = () => (LOADER ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder))
 type Loaded = {gltf: GLTF; tex: Record<string, T.Texture>}
 /** the drawn sheet of the day's things (hand-painted cloth, planks, sacks, newspaper) */
-export const dayFile = (lite: boolean) => `${OLD_BLOOMFIELD_ROOT}day-${lite ? 1024 : 2048}.webp`
+/** the full sheet on a phone too: the painted words on the cloths are read from the street, and at half size they blur (90 KB more) */
+export const dayFile = () => `${OLD_BLOOMFIELD_ROOT}day-2048.webp`
 /** one clock for all the cloth that hangs in the ground: whoever shows it moves it on */
 export const breeze = {value: 0}
 export type OldLoad = (part: OldPart, lite: boolean) => Promise<Loaded | null>
@@ -36,7 +37,7 @@ const textures = (lite: boolean) => { let p = TEX.get(lite)
   return p }
 const DAY = new Map<boolean, Promise<Record<string, T.Texture> | null>>()
 const daySheet = (lite: boolean) => { let p = DAY.get(lite)
-  if (!p) { p = new T.TextureLoader().loadAsync(dayFile(lite)).then(t => { t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.anisotropy = lite ? 4 : 8; return {day: t} }, () => null); DAY.set(lite, p); void p.then(t => { if (!t) DAY.delete(lite) }) }
+  if (!p) { p = new T.TextureLoader().loadAsync(dayFile()).then(t => { t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.anisotropy = lite ? 4 : 8; return {day: t} }, () => null); DAY.set(lite, p); void p.then(t => { if (!t) DAY.delete(lite) }) }
   return p }
 const GLB = new Map<OldPart, Promise<GLTF | null>>()
 const model = (part: OldPart) => { let p = GLB.get(part); if (!p) { p = loader().loadAsync(`${OLD_BLOOMFIELD_ROOT}${part}.glb`).catch(() => null); GLB.set(part, p); void p.then(g => { if (!g) GLB.delete(part) }) } return p }
@@ -70,8 +71,15 @@ export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night:
     if (name === 'day' || name === 'cloth') {
       const m = new T.MeshStandardMaterial({map: tex.day, vertexColors: true, alphaTest: 0.4, side: T.DoubleSide, roughness: 0.88}); if (name === 'day') return m
       // hung cloth breathes: a slow wave that grows from the tied edge is not known per corner, so the whole sheet moves a little
-      m.onBeforeCompile = sh => { sh.uniforms.uBreeze = breeze; sh.vertexShader = 'uniform float uBreeze;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += objectNormal * (sin(uBreeze * 2.1 + position.x * 1.7 + position.z * 1.3) * 0.045 + sin(uBreeze * 3.7 + position.y * 2.3 + position.x) * 0.02);') }
+      m.onBeforeCompile = sh => { sh.uniforms.uBreeze = breeze; sh.vertexShader = 'uniform float uBreeze;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += objectNormal * (sin(uBreeze * 2.1 + position.x * 1.7 + position.z * 1.3) * 0.045 + sin(uBreeze * 3.7 + position.y * 2.3 + position.x) * 0.02);')
+        // the painted words keep a hard edge however near he stands: the sheet is two paints, so a texel's share of white is cut
+        // at one screen pixel instead of being spread over a whole texel; far away the cut is as wide as the texel and changes nothing
+        sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  { float k = clamp((diffuseColor.g - .02) / .56, 0., 1.), e = clamp(fwidth(k) * .75, .03, .5), h = smoothstep(.5 - e, .5 + e, k); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.38, .012, .012), vec3(.74, .70, .60), h), .8 * smoothstep(.5, .1, e)); }') }
       m.customProgramCacheKey = () => 'old-bloomfield-cloth'; return m }
+    if (name === 'leaf') { // both sides of a leaf take the crown's own normal: flipped, half the bunches of one crown went dark
+      const m = new T.MeshStandardMaterial({map: tex.cutout, vertexColors: true, alphaTest: 0.36, side: T.DoubleSide, roughness: 0.9})
+      m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', T.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', '')) }
+      m.customProgramCacheKey = () => 'old-bloomfield-leaf'; return m }
     if (name === 'cut') return new T.MeshStandardMaterial({map: tex.cutout, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, roughness: 0.9})
     if (name === 'mesh') return new T.MeshStandardMaterial({map: tex.mesh, vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide, roughness: 0.7})
     const base = new T.MeshStandardMaterial({map: tex.color, normalMap: tex.normal, vertexColors: true, ...(tex.orm ? {roughnessMap: tex.orm, metalnessMap: tex.orm, roughness: 1, metalness: 1} : {roughness: 0.86, metalness: 0})})
@@ -81,8 +89,8 @@ export async function loadOldBloomfield(part: OldPart, o: {lite: boolean; night:
   got.gltf.scene.traverse(x => { const m = x as T.Mesh; if (!m.isMesh) return
     const own = nodeName(m), name = own.includes('.') ? own : nodeName(m.parent) || own, kind = (Array.isArray(m.material) ? m.material[0]! : m.material).name || 'trim'
     // the doors and the rails take the story year's paint: a material of their own
-    const key = /^out-(doors|rails)/.exec(name)?.[1] ?? /-(cloth|bulb)\./.exec(name)?.[1] ?? kind
-    let mat = materials.get(key); if (!mat) { mat = o.keep(make(key === 'cloth' || key === 'bulb' ? key : kind, key === 'rails')); mat.name = `old-bloomfield-${key}`; materials.set(key, mat) }
+    const key = /^out-(doors|rails)/.exec(name)?.[1] ?? /-(cloth|bulb)\./.exec(name)?.[1] ?? (/^trees\.cut/.test(name) ? 'leaf' : kind)
+    let mat = materials.get(key); if (!mat) { mat = o.keep(make(key === 'cloth' || key === 'bulb' || key === 'leaf' ? key : kind, key === 'rails')); mat.name = `old-bloomfield-${key}`; materials.set(key, mat) }
     const mesh = new T.Mesh(m.geometry, mat); mesh.name = name; mesh.applyMatrix4(m.matrixWorld); if (kind === 'mesh') mesh.renderOrder = 2; nodes.set(name, mesh) })
   return {nodes, materials}
 }
