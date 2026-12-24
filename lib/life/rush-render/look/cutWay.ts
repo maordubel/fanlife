@@ -17,7 +17,8 @@ export function cutWay(geo: THREE.BufferGeometry, m: THREE.Matrix4, box: THREE.B
   const dist = [(p: THREE.Vector3) => box.min.x - p.x, (p: THREE.Vector3) => p.x - box.max.x, (p: THREE.Vector3) => box.min.y - p.y, (p: THREE.Vector3) => p.y - box.max.y, (p: THREE.Vector3) => box.min.z - p.z, (p: THREE.Vector3) => p.z - box.max.z]
   for (let k = 0; k + 2 < count; k += 3) {
     const [a, b, c] = [corner(k), corner(k + 1), corner(k + 2)]; tri.set(at(a), at(b), at(c))
-    if (!box.intersectsTriangle(tri)) { idx.push(a, b, c); continue }
+    // (a face lying exactly on a side is beside the way, not in it)
+    if (!box.intersectsTriangle(tri) || dist.some(d => d(tri.a) >= 0 && d(tri.b) >= 0 && d(tri.c) >= 0)) { idx.push(a, b, c); continue }
     hit = true; let poly = [read(a), read(b), read(c)]
     for (const d of dist) { // what lies outside this side is kept; the rest goes on to the next side
       const s = poly.map(q => d(v.fromArray(q[pi]!).applyMatrix4(m))), keep: Vert[] = [], rest: Vert[] = []

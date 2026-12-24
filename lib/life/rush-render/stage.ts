@@ -1523,6 +1523,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // Measured on real frames (a moving average of the time between them), never guessed from the device's name.
   // The district's static batches leave the lens by kind inside its own dress (look/district.ts cityDetail, from the
   // player, every `districtDress.update`): one cut, the same one the city bench measures.
+  const endGrass = districtDress?.group.getObjectByName('district-pitch-end')
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const SCALES: readonly number[] = sharp ? sharp.scales : lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
   const sharpGov = sharp ? sharpGovernor(sharp) : null
@@ -2007,6 +2008,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const inStand = sim.z <= st.wallZ && sim.z >= st.terrace.z0 - st.terrace.rows * st.terrace.depth - 1 &&
         Math.abs(sim.x) <= (sim.z > st.walkway.z1 ? st.gate.w / 2 + .3 : st.terrace.x1)
       outerStand.visible = !(inStand && cam.position.z < st.wallZ - 1)
+      if (endGrass) { const y = cam.position.y > 12 ? 0.035 : -40; if (endGrass.position.y !== y) { endGrass.position.y = y; endGrass.updateMatrix(); endGrass.updateMatrixWorld(true) } }
       // Street surfacing is at y=0 while terrace and pitch are below it.
       if(districtDress){
         const outward=cam.getWorldDirection(viewDir).z>.45 && cam.position.z>st.walkway.z0

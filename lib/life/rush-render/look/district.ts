@@ -305,7 +305,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     for (const [k, a] of Object.entries(byKind)) {
       const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: k === 'park' ? '#ffffff' : x.banned(col[k]!) ? '#6a6b60' : col[k], map: k === 'park' ? tex('park', 5, 6) : null, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
       // seen from the gate, the town's own grass lay over the walkway and the first steps of his end
-      if (k === 'pitch' && x.way) { const w = x.way, end = cutWay(m.geometry, new THREE.Matrix4(), new THREE.Box3(new THREE.Vector3(-17, -1, w.min.z - 20), new THREE.Vector3(17, 1, w.max.z))); if (end) m.geometry = keep(end) }
+      if (k === 'pitch' && x.way) {
+        const w = x.way, cut = cutWay(m.geometry, new THREE.Matrix4(), new THREE.Box3(new THREE.Vector3(-17, -1, w.min.z - 20), new THREE.Vector3(17, 1, w.max.z)))
+        // from the air the piece is there again (stage.ts puts it under the ground while the lens is low): without it the ground had a hole in its grass
+        if (cut) { m.geometry = keep(cut); const end = new THREE.Mesh(keep(new THREE.PlaneGeometry(34, w.max.z - w.min.z + 20).rotateX(-Math.PI / 2)), m.material); end.name = 'district-pitch-end'; end.position.set(0, 0.035, (w.max.z + w.min.z - 20) / 2); end.receiveShadow = true; G.add(end) }
+      }
       m.receiveShadow = true; m.name = 'district-' + k; G.add(m)
     }
   }
