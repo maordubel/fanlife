@@ -12,7 +12,7 @@ import * as THREE from 'three'
 
 type V = {x: number; z: number}
 /** a place on the wall: where, along which angle, and the way out of the ground */
-export type WallSpot = V & {ry: number; out: V}
+export type WallSpot = V & {ry: number; out: V; /** there is flat wall `u` metres along from here (absent = everywhere) */ on?: (u: number) => boolean}
 export type Piece = {x: number; y: number; z: number; ry: number; sx: number; sy: number; sz: number}
 export type LeoforosParts = {steel: Piece[]; bars: Piece[]; stone: Piece[]; shutter: Piece[]; iron: Piece[]; lamp: Piece[]; signs: {at: WallSpot; u: number; y: number; w: number; h: number; off: number; cell: Cell}[]}
 export type Cell = 'gate' | 'tickets' | 'coffee' | 'papers' | 'scarves' | 'poster0' | 'poster1' | 'poster2' | 'thirteen' | 'pao' | 'name'
@@ -26,6 +26,16 @@ export const SHEET: Readonly<Record<Cell, readonly [number, number, number, numb
   thirteen: [0, 576, 512, 192], pao: [520, 576, 504, 192],
 }
 const BOARDS: readonly Cell[] = ['tickets', 'coffee', 'papers', 'scarves']
+
+const flat = (q: WallSpot, u0: number, u1: number) => !q.on || [u0, (u0 + u1) / 2, u1].every(q.on)
+
+/** Pure: the bays of a wall that turns corners: only where a gate's or a shop's own width is flat wall with no doorway in it. */
+export function wallSpots(line: readonly V[], along: readonly (V & {ry: number; nx: number; nz: number})[], side: number, doorway: (p: V) => boolean): WallSpot[] {
+  const wall = (x: number, z: number) => line.some((b, i) => { const a = line[i - 1]; if (!a) return false; const ux = b.x - a.x, uz = b.z - a.z, L2 = ux * ux + uz * uz; if (!L2) return false
+    const k = Math.max(0, Math.min(1, ((x - a.x) * ux + (z - a.z) * uz) / L2)); return Math.hypot(x - a.x - ux * k, z - a.z - uz * k) < 0.06 })
+  return along.map(q => ({x: q.x, z: q.z, ry: q.ry, out: {x: q.nx * side, z: q.nz * side}, on: (u: number) => { const x = q.x + Math.sin(q.ry) * u, z = q.z + Math.cos(q.ry) * u; return wall(x, z) && !doorway({x, z}) }}))
+    .filter(q => flat(q, -1.9, 1.9))
+}
 
 /** Pure: what stands at each bay of the wall. `bays` go round the ground in order; every third is a gate. */
 export function leoforosParts(bays: readonly WallSpot[], lite: boolean): LeoforosParts {
@@ -51,8 +61,8 @@ export function leoforosParts(bays: readonly WallSpot[], lite: boolean): Leoforo
       put(P.iron, 0.52, 0, 4.98, 0.3, 0.06, 0.5); put(P.lamp, 0.52, 0, 4.9, 0.22, 0.1, 0.4)
       P.signs.push({at: q, u: 0, y: 3.93, w: 1.75, h: 0.4, off: 0.612, cell: 'gate'})
       // on the blank wall beside it: his end writes on it, and the next match is pasted up
-      P.signs.push({at: q, u: 3.55, y: 1.95, w: 2.5, h: 0.94, off: 0.045, cell: gates % 2 ? 'pao' : 'thirteen'})
-      for (const k of [0, 1]) P.signs.push({at: q, u: -2.55 - k * 0.78, y: 1.75 + (k ? 0.05 : 0), w: 0.72, h: 1.04, off: 0.05, cell: (['poster0', 'poster1', 'poster2'] as const)[(gates + k) % 3]!})
+      if (flat(q, 2.3, 4.8)) P.signs.push({at: q, u: 3.55, y: 1.95, w: 2.5, h: 0.94, off: 0.045, cell: gates % 2 ? 'pao' : 'thirteen'})
+      for (const k of [0, 1]) if (flat(q, -2.91 - k * 0.78, -2.19 - k * 0.78)) P.signs.push({at: q, u: -2.55 - k * 0.78, y: 1.75 + (k ? 0.05 : 0), w: 0.72, h: 1.04, off: 0.05, cell: (['poster0', 'poster1', 'poster2'] as const)[(gates + k) % 3]!})
       gates++
       return
     }

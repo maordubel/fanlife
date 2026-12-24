@@ -16,7 +16,7 @@ import type {District, DBuilding} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
-import {leoforosParts, leoforosSigns, type WallSpot} from './leoforosOutside'
+import {leoforosParts, leoforosSigns, wallSpots} from './leoforosOutside'
 import {districtGates, GROUND_SIDES, bearingIn, type StandGate} from '@/lib/life/hood/district/standGates'
 import {bloomfieldEra, groundEra} from '@/lib/life/hood/district/groundEra'
 import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
@@ -1145,9 +1145,8 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         batch(envelope,keep,box.clone(),std('#c9c7bc'),beams,!lite,'leoforos-roof')
         batch(envelope,keep,box.clone(),std('#28553c'),edges,false,'leoforos-fascia')
         // the gates, the shops under the stand, the writing on the wall (look/leoforosOutside.ts)
-        const rail: Put[] = [], spots: WallSpot[] = []
-        for (const q of every(closed, 7.5, 0)) { const o = out(q); const c1 = Math.cos(q.ry), s1 = Math.sin(q.ry), on = (u: number) => { const px = q.x + s1 * u, pz = q.z + c1 * u; return !atEntrance({...q, x: px, z: pz}, door, 3.4) && closed.some((a, i) => { if (!i) return false; const b = closed[i - 1]!, ux = a.x - b.x, uz = a.z - b.z, LL = ux * ux + uz * uz || 1, k = ((px - b.x) * ux + (pz - b.z) * uz) / LL; return k >= 0 && k <= 1 && Math.hypot(px - b.x - ux * k, pz - b.z - uz * k) < 0.05 }) }
-          if ([-3.7, -2, 0, 2, 4.8].every(on)) spots.push({x: q.x, z: q.z, ry: q.ry, out: {x: q.nx * o, z: q.nz * o}}) }
+        const rail: Put[] = []
+        const spots = wallSpots(closed, every(closed, 7.5, 0), out({nx: 0, nz: 0}), p => atEntrance(p, door, 0.4))
         const parts = leoforosParts(spots, lite)
         // the club's name over the two long backs
         for (let i = 1; i < closed.length; i++) { const a = closed[i - 1]!, b = closed[i]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 65) continue

@@ -1,5 +1,7 @@
 import {describe, expect, it} from 'vitest'
-import {leoforosParts, SHEET, signGeometry, type WallSpot} from '@/lib/life/rush-render/look/leoforosOutside'
+import {readDistrict} from '@/lib/life/hood/district/load'
+import {groundWall} from '@/lib/life/hood/district/groundPlot'
+import {leoforosParts, SHEET, signGeometry, wallSpots, type WallSpot} from '@/lib/life/rush-render/look/leoforosOutside'
 
 // one straight wall along +z, the street on its +x side
 const wall: WallSpot[] = Array.from({length: 9}, (_, i) => ({x: 0, z: i * 7.5, ry: 0, out: {x: 1, z: 0}}))
@@ -26,5 +28,16 @@ describe('Leoforos from the street', () => {
     const c = Object.values(SHEET)
     for (const [x, y, w, h] of c) { expect(x + w).toBeLessThanOrEqual(1024); expect(y + h).toBeLessThanOrEqual(1024) }
     for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) { const [a, b, w, h] = c[i]!, [p, q, r, s] = c[j]!; expect(a < p + r && p < a + w && b < q + s && q < b + h).toBe(false) }
+  })
+  it('on the real outline: gates and shops all round it, none across a corner or a doorway', async () => {
+    const ring = groundWall((await readDistrict('panathinaikos'))!)!, line = [...ring, ring[0]!], along: {x: number; z: number; ry: number; nx: number; nz: number}[] = []
+    let carry = 3.75
+    for (let i = 1; i < line.length; i++) { const a = line[i - 1]!, b = line[i]!, L = Math.hypot(b.x - a.x, b.z - a.z), dx = (b.x - a.x) / L, dz = (b.z - a.z) / L
+      for (; carry < L; carry += 7.5) along.push({x: a.x + dx * carry, z: a.z + dz * carry, ry: Math.atan2(dx, dz), nx: dz, nz: -dx}); carry -= L }
+    const door = along[4]!, spots = wallSpots(line, along, 1, p => Math.hypot(p.x - door.x, p.z - door.z) < 3.4), parts = leoforosParts(spots, true)
+    expect(spots.length).toBeGreaterThan(along.length * 0.6)
+    expect(spots.length).toBeLessThan(along.length)
+    expect(parts.signs.filter(s => s.cell === 'gate').length).toBeGreaterThan(5)
+    for (const s of spots) expect(Math.hypot(s.x - door.x, s.z - door.z)).toBeGreaterThan(5)
   })
 })
