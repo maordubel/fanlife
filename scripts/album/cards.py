@@ -35,6 +35,7 @@ TEMPLATE = json.loads((ROOT / 'scripts/kits/studio-template.json').read_text())
 SHIRT_VB = (0, 20, 336, 298)
 COLLAR_Y = 39 * 340 / 721 + 19.5
 BLOCK = set(json.loads((ROOT / 'content/manual/album-face-block.json').read_text())['slots']) if (ROOT / 'content/manual/album-face-block.json').exists() else set()
+TWINS = {k for k, v in json.loads((ROOT / 'content/manual/album-face-casting.json').read_text())['cast'].items() if v.get('twin')}
 UP = 1000          # the card is enlarged to this height before anything is cut
 SHIRT_SPAN = 3.2  # the shirt across the shoulders, in face widths
 
@@ -567,6 +568,8 @@ def main():
                 break
             ed = in_ed.get((club, st['id'])) or by_name.get((club, st['name']))   # a stint id that is not the edition's person id: his name in his club
             key = f"{club}:{st['id']}"
+            if key in TWINS:
+                continue   # the archive files the same man twice: his other entry has the sticker (album-face-casting.json, `twin`)
             if ed and f"{club}:{ed['slot']}" in BLOCK:
                 continue   # a reviewer found this face unusable: the album paints him instead (content/manual/album-face-block.json)
             if ed and not all('Football Manager cut-out' in r['card_title'] for r in rs):

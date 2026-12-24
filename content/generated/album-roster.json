@@ -6071,26 +6071,6 @@
    "file": "/album/roster/celtic/pl_2c884c985b.webp",
    "rev": "ea838c0bac"
   },
-  "celtic:pl_2e224892d6": {
-   "club": "celtic",
-   "person_id": "pl_2e224892d6",
-   "eid": "celtic:p-dh-df3ae91bcd35",
-   "name": "Narcisse-Olivier Kapo-Obou",
-   "from": 2010,
-   "to": 2011,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–193",
-   "kit": "/club-kits/celtic/svg/cof-k-20.svg",
-   "source": {
-    "file": "Narcisse Olivier Kapo Obou Section: Stars du foot No. 283 / FOOT 2002-2003 (Panini)",
-    "via": "card",
-    "image": "cards/1b76d3ee033daaa333b860a6.jpg"
-   },
-   "file": "/album/roster/celtic/pl_2e224892d6.webp",
-   "rev": "9dcc1f3ace"
-  },
   "celtic:pl_2e27cace49": {
    "club": "celtic",
    "person_id": "pl_2e27cace49",
@@ -28721,26 +28701,6 @@
    },
    "file": "/album/roster/st-pauli/pl_d46750af60.webp",
    "rev": "0d33773aa7"
-  },
-  "st-pauli:pl_d4ca8b1e20": {
-   "club": "st-pauli",
-   "person_id": "pl_d4ca8b1e20",
-   "eid": "dfb-331298",
-   "name": "Kyoung Rok Choi",
-   "from": 2014,
-   "to": 2018,
-   "pos": [
-    "FW"
-   ],
-   "code": "STP–153",
-   "kit": "/club-kits/st-pauli/svg/cof-k-17.svg",
-   "source": {
-    "file": "Kyoung-Rok Choi Section: Gwangju FC No. 41 / Prizm K-League 2024 (Panini) + variations",
-    "via": "card",
-    "image": "cards/2ef06e3360836bcd5efa0eed.jpg"
-   },
-   "file": "/album/roster/st-pauli/pl_d4ca8b1e20.webp",
-   "rev": "151c01a5f7"
   },
   "st-pauli:pl_d51190f231": {
    "club": "st-pauli",
