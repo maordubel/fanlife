@@ -140,6 +140,10 @@ jobs:
           test ! -e $B/public/public
           cp deploy/space/proxy.mjs $B/deploy-proxy.mjs && cp deploy/space/start.sh $B/deploy-start.sh
           du -sh $B
+      - name: Free tier guard
+        if: steps.changed.outputs.build == 'true'
+        env: { P: "${{ steps.cfg.outputs.project }}", R: "${{ steps.cfg.outputs.region }}", REPO: "${{ steps.cfg.outputs.repository }}" }
+        run: bash scripts/cloudrun/free-tier.sh guard
       - name: Image
         if: steps.changed.outputs.build == 'true'
         id: img
@@ -182,3 +186,7 @@ jobs:
           URL=$(gcloud run services describe "${{ matrix.app }}" --project "${{ steps.cfg.outputs.project }}" --region "${{ steps.cfg.outputs.region }}" --format 'value(status.url)')
           echo "::notice title=${{ matrix.app }}::$URL"
           curl -s -o /dev/null -w "home: %{http_code}\n" "$URL/"
+      - name: Keep one image
+        if: steps.changed.outputs.build == 'true'
+        env: { P: "${{ steps.cfg.outputs.project }}", R: "${{ steps.cfg.outputs.region }}", REPO: "${{ steps.cfg.outputs.repository }}" }
+        run: bash scripts/cloudrun/free-tier.sh prune "${{ matrix.app }}" "${{ steps.img.outputs.image }}"
