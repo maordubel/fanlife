@@ -51,7 +51,7 @@ export function drawThrong(o: PictureKit): ActPicture {
 
   let asked: Promise<unknown> | null = null
   const ask = () => { end.need(); if (typeof window === 'undefined' || asked) return
-    asked = Promise.all([piece('touch', grass, TOWN, GAIN.day), piece('street', road, TOWN, GAIN.night), piece('signal', lamps, TOWN, GAIN.night), piece('bag', bag, {...TOWN, dark: LOOK.leather, line: LOOK.chalk}, GAIN.day), piece('bag', other, {...TOWN, club: LOOK.steelDark, dark: LOOK.shadow}, GAIN.day), piece('goods-paper', paper, {...TOWN, club: LOOK.inkDark}, GAIN.day), piece('goods-scarf', scarf, TOWN, GAIN.day), dress(folk)]).then(x => { if (x.includes(false)) asked = null }, () => { asked = null }) }
+    asked = Promise.all([piece('touch', grass, TOWN, GAIN.day), piece('street', road, TOWN, GAIN.night), piece('signal', lamps, TOWN, GAIN.night), piece('bag', bag, {...TOWN, dark: LOOK.leather, line: o.chalk}, GAIN.day), piece('bag', other, {...TOWN, club: LOOK.steelDark, dark: LOOK.shadow}, GAIN.day), piece('goods-paper', paper, {...TOWN, club: LOOK.inkDark}, GAIN.day), piece('goods-scarf', scarf, TOWN, GAIN.day), dress(folk)]).then(x => { if (x.includes(false)) asked = null }, () => { asked = null }) }
 
   /** the bag, or the paper, the way a hand has it: at the palm, hanging or held up */
   const put = (m: THREE.Mesh, at: L3, k: number, yaw: number, pitch = 0) => { m.visible = !!m.userData.in; m.position.set(-at.u, at.y, at.v); m.rotation.set(pitch, yaw, 0, 'YXZ'); m.scale.setScalar(k) }

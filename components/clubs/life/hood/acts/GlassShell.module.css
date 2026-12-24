@@ -79,6 +79,9 @@
 .ctl { min-block-size: 56px; padding: 6px 20px; border: 0; border-radius: var(--r-5); background: var(--lg-cream); color: var(--lg-navy); font: var(--fw-head) var(--fs-7)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; touch-action: none; margin-inline-start: auto; animation: pop .3s var(--e-spring) both; }
 .ctl:active { transform: scale(.95); }
 .ctl + .ctl { margin-inline-start: 0; }
+/* three answers side by side: each a little narrower, so the last one stays on the smallest glass */
+.row:has(.ctl + .ctl + .ctl) { gap: 6px; }
+.row:has(.ctl + .ctl + .ctl) .ctl:not([data-big="true"]) { padding-inline: 10px; font-size: 1.125rem; }
 /* the thumb's button: held, its rim is the breath or the power that is left */
 .ctl[data-big='true'] {
   order: 9; flex: none; inline-size: 112px; block-size: 112px; padding: 0; border-radius: 50%; border: 9px solid transparent; font-size: var(--fs-8); color: var(--lg-cream);

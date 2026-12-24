@@ -88,7 +88,7 @@ export function nextMissions(state: StoryState): Offer[] {
   // (order.ts) the next main chapter waits while a shared chapter of a younger age is in front of him; a small chapter of a stage behind him has closed
   // (heist.ts) a big night's prep is lived in its own week: offered only while its night is the chapter ahead, never after it
   const aheadIds = new Set(ahead(state).map(m => m.id))
-  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!))
+  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && state.age <= (m.until ?? Infinity) && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!))
   const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) })
   // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
   // (at 25 a life still in his parents' flat leaves before the next chapter: grownup.ts)
@@ -185,7 +185,8 @@ export function endDay(state: StoryState): {state: StoryState; events: StoryEven
 
 /**
  * The open mission ends. `choice` answers its complication (a main mission always has one; an unknown or missing
- * answer takes the first, so nothing can strand him). Approach, complication and aftermath land in that order.
+ * answer takes the first, so nothing can strand him; a turn about a game he never played is not answered for him: it is
+ * left unsaid, and nothing remembers it). Approach, complication and aftermath land in that order.
  */
 export function resolve(state: StoryState, choice?: string): {state: StoryState; events: StoryEvent[]} {
   if (!state.open) throw new Error('STORY_NOTHING_OPEN')
@@ -193,7 +194,7 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
   const skipped = !!m.quiet && state.open.approach === SKIP
   const how = skipped ? {id: SKIP, steps: [], effects: []} : m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
   const events: StoryEvent[] = []
-  const picked = skipped ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
+  const picked = skipped || (m.turnAfterGame && !choice) ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
   // a big night lands the night he prepared for (heist.ts): the version, and how he knew it

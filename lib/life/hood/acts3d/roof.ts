@@ -36,7 +36,7 @@ export type RoofS = Act3dState & {kind: 'roof'; phase: 'climb' | 'run' | 'hang' 
   y: number; toY: number; hand: -1 | 0 | 1; slips: number; gusts: readonly number[]
   u: number; v: number; want: number; speed: number; held: boolean; from: {x: number; u: number} | null; air: number; airFrom: number; stumble: number; things: readonly Thing[]
   strikes: number[]; hung: number; hangV: number
-  big: {u: number; v: number; at: 'waits' | 'aside' | 'behind' | 'comes' | 'here'}; deal: Deal | null; dealAt: number
+  big: {u: number; v: number; at: 'waits' | 'aside' | 'behind' | 'comes' | 'here'}; deal: Deal | null; dealAt: number; /** when he came to a stand before him */ stood: number | null
   /** the line: where the voice is, where his thumb is (both 0..1 of the glass), how clear it is, how long it was; the arm; who holds */
   spot: {x: number; y: number}; thumb: {x: number; y: number} | null; clear: number; got: number; run: number; tired: number; drop: number; swap: number; swapped: boolean; news: 'heard' | 'missed' | null; hole: boolean; out: Line | null
   auto: number; bark: {key: string; at: number; who: 'big' | 'hero' | 'neighbour'} | null; call: ActCall | null}
@@ -47,8 +47,8 @@ export function roofStart(o: {act: RoofS['act']; seed: number; level: number}): 
   return {act: o.act, kind: 'roof', t: 0, done: false, lv: o.level, limit: ROOF.limitS, assist: false, fx: [], seed: o.seed, phase: 'climb', pt: 0,
     y: -ROOF.tall, toY: -ROOF.tall, hand: 0, slips: 0, gusts: [2.6 + r() * 0.5, 6.4 + r() * 0.8, 10.6 + r(), 15 + r(), 20 + r(), 26 + r()],
     u: 0, v: 0.35, want: 0, speed: 0, held: false, from: null, air: 0, airFrom: 0, stumble: 0,
-    things: [{k: 'tank', u: 0.95 * a, v: 6.6, hu: 0.72, hv: 0.6}, {k: 'vent', u: -1.1 * a, v: 10, hu: 0.42, hv: 0.42}, {k: 'tank', u: 0.95 * b, v: 19.4, hu: 0.72, hv: 0.6}, {k: 'vent', u: -0.9 * b, v: 35.4, hu: 0.42, hv: 0.42}],
-    strikes, hung: 0, hangV: 0, big: {u: 0, v: ROOF.bigV, at: 'waits'}, deal: null, dealAt: -9,
+    things: [{k: 'tank', u: 0.8 * a, v: 6.6, hu: 0.72, hv: 0.6}, {k: 'vent', u: -1.1 * a, v: 10, hu: 0.42, hv: 0.42}, {k: 'tank', u: 0.8 * b, v: 19.4, hu: 0.72, hv: 0.6}, {k: 'vent', u: -0.9 * b, v: 35.4, hu: 0.42, hv: 0.42}],
+    strikes, hung: 0, hangV: 0, big: {u: 0, v: ROOF.bigV, at: 'waits'}, deal: null, dealAt: -9, stood: null,
     spot: {x: 0.5, y: 0.45}, thumb: null, clear: 0, got: 0, run: 0, tired: 0, drop: 0, swap: 0, swapped: false, news: null, hole: false, out: null, auto: 0, bark: null, call: null}
 }
 const call = (s: RoofS, key: string, good = false): void => { s.call = {key: `story.act3d.call.${key}`, at: s.t, good} }
@@ -73,7 +73,14 @@ export const canLeave = (s: Pick<RoofS, 'phase' | 'pt'>): boolean => s.phase ===
 
 export function settle(s: RoofS, how: Deal): ActCue[] {
   if (s.deal || s.phase === 'end') return []
-  s.deal = how; s.dealAt = s.t; s.big.at = how === 'past' ? 'behind' : 'aside'; say(s, how); call(s, `roof.${how}`, true); return [how === 'owe' ? 'page' : how === 'word' ? 'keep' : 'clap']
+  // a run held by a button that has just gone from the glass is let go; a thumb still down still runs him
+  s.held = !!s.from; s.deal = how; s.dealAt = s.t; s.big.at = how === 'past' ? 'behind' : 'aside'; say(s, how); call(s, `roof.${how}`, true); return [how === 'owe' ? 'page' : how === 'word' ? 'keep' : 'clap']
+}
+/** past him, from a run or from standing: along the top of the wall, on the side he has left open */
+export function goPast(s: RoofS): ActCue[] {
+  if (!atToll(s) || s.air > 0) return []
+  s.stumble = 0; s.speed = Math.max(3.6, s.speed); s.air = ROOF.air; s.airFrom = s.v; s.want = (s.big.u > 0 ? -1 : 1) * (ROOF.half - 0.2)
+  return [...settle(s, 'past'), 'kick']
 }
 export function giveIt(s: RoofS): ActCue[] { if (!canSwap(s)) return []; s.swapped = true; s.swap = ROOF.rest; s.thumb = null; say(s, 'mine'); return ['keep'] }
 export function leaveIt(s: RoofS): ActCue[] { if (!canLeave(s)) return []; return finish(s, 'left') }
@@ -84,14 +91,12 @@ export function reachUp(s: RoofS, side: -1 | 1): ActCue[] {
   if (s.phase !== 'climb' || s.stumble > 0) return []
   if (gustAt(s) >= 1) { s.toY = Math.max(-ROOF.tall, s.toY - ROOF.slip); s.slips++; s.stumble = 0.6; s.hand = 0; call(s, 'roof.slip'); burst(s, 'dust', {u: 0, y: s.y + 1, v: 0}, 6); return ['bounce'] }
   if (s.hand && side !== s.hand) return ['tick']
-  s.hand = side === 1 ? -1 : 1; s.toY = Math.min(0, s.toY + ROOF.rung); return ['step']
+  s.hand = side === 1 ? -1 : 1; s.toY = s.toY + ROOF.rung > -0.01 ? 0 : s.toY + ROOF.rung; return ['step']
 }
-/** letting go: over the edge, or just a jump */
+/** letting go: over the edge, or just a jump. Before the big one it only stops him: what he does there is his to say */
 export function leap(s: RoofS): ActCue[] {
-  if (s.phase !== 'run' || s.air > 0 || s.stumble > 0 || s.speed < 1.4) return []
+  if (s.phase !== 'run' || s.air > 0 || s.stumble > 0 || s.speed < 1.4 || atToll(s)) return []
   s.air = ROOF.air; s.airFrom = s.v
-  // past him: along the top of the wall, on the side he has left open
-  if (atToll(s)) s.want = (s.big.u > 0 ? -1 : 1) * (ROOF.half - 0.2)
   return ['kick']
 }
 
@@ -102,6 +107,8 @@ function runStep(s: RoofS, dt: number): ActCue[] {
   // hold is a run, let go and he comes to a stop on the wet; in the air nothing changes
   if (s.air <= 0) s.speed = s.stumble > 0 ? Math.max(0, s.speed - 14 * dt) : s.held ? Math.min(ROOF.max, s.speed + ROOF.acc * dt) : Math.max(0, s.speed - ROOF.brake * dt)
   s.u += (clamp(s.want, -ROOF.half + 0.15, ROOF.half - 0.15) - s.u) * Math.min(1, dt * (s.air > 0 ? 5 : 7)); s.v += s.speed * dt
+  // a tank is taller than a jump: he comes down in front of it. A vent he clears
+  if (s.air > 0) for (const o of s.things) if (o.k === 'tank' && Math.abs(o.v - s.v) < o.hv + 0.22 && Math.abs(o.u - s.u) < o.hu + 0.2 && s.v < o.v) { s.v = o.v - o.hv - 0.24; s.speed = 0; s.air = Math.min(s.air, dt); if (s.stumble <= 0) { s.stumble = 0.5; call(s, 'trip'); ev.push('bounce') } }
   if (s.air > 0) { s.air -= dt; if (s.air <= 0) { s.air = 0; if (roofAt(s.v) === null) { const next = ROOF.roofs.find(r => r.v0 > s.v); if (next && next.v0 - s.v <= ROOF.grab) { s.v = next.v0 + 0.1; s.stumble = 0.35; call(s, 'roof.just', true); ev.push('bounce') } else if (next) return ev.concat(slipOff(s, next.v0)) } else { ev.push('step'); burst(s, 'dust', {u: s.u, y: 0.05, v: s.v}, 7) } } }
   else {
     const i = ROOF.roofs.findIndex((r, n) => was <= r.v1 && n < 2 && s.v > r.v1)
@@ -112,8 +119,8 @@ function runStep(s: RoofS, dt: number): ActCue[] {
   }
   s.v = Math.max(0.2, s.v)
   ev.push(...bigStep(s, dt))
-  // between two flashes, from the last roof: the ground, and a hole in its fence (the next chapter goes through it)
-  if (!s.hole && s.air <= 0 && s.v > ROOF.roofs[2].v0 && !s.strikes.some(x => x > s.t && x < s.t + 0.5) && flashAt(s) < 0.5) s.strikes = [...s.strikes.filter(x => x <= s.t), s.t + 0.12, ...s.strikes.filter(x => x > s.t + 1.4)]
+  // between two flashes (never more than three peaks of light in one second), from the last roof: the ground, and a hole in its fence (the next chapter goes through it)
+  if (!s.hole && s.air <= 0 && s.v > ROOF.roofs[2].v0 && !s.strikes.some(x => x > s.t - 1 && x < s.t + 0.5)) s.strikes = [...s.strikes.filter(x => x <= s.t), s.t + 0.12, ...s.strikes.filter(x => x > s.t + 1.4)]
   if (!s.hole && s.v > ROOF.roofs[2].v0 && flashAt(s) > 0.55) { s.hole = true; say(s, 'hole', 'hero') }
   if (s.v >= ROOF.stand && s.air <= 0) { s.v = ROOF.stand; s.speed = 0; s.held = false; s.from = null; s.phase = 'line'; s.pt = 0; s.want = 0; say(s, 'neighbour', 'neighbour'); ev.push('reveal') }
   return ev
@@ -124,6 +131,7 @@ function bigStep(s: RoofS, dt: number): ActCue[] {
   if (b.at === 'waits') {
     to(s.big.v - s.v < 6 ? clamp(s.u, -1.2, 1.2) : 0, ROOF.bigV, 2)
     if (atToll(s)) {
+      if (s.stood === null) s.stood = s.t
       if (!s.bark || s.t - s.bark.at > 7) say(s, 'toll')
       const gap = b.v - s.v
       if (s.air > 0 && gap < ROOF.reach) return settle(s, 'past')
@@ -178,10 +186,10 @@ export function roofStep(s: RoofS, dt: number): ActCue[] {
   if (s.t >= s.limit && s.phase !== 'end' && s.phase !== 'line') ev.push(...finish(s, 'lost'))
   return ev
 }
-/** the act played for him: it runs, goes round what stands there, owes the coin, and jumps in time */
+/** the act played for him: it runs, goes round what stands there and jumps in time; before the big one it stops and waits for his answer */
 function steer(s: RoofS): void {
   if (s.stumble > 0 || s.air > 0) return
-  if (atToll(s) && s.big.v - s.v < 2) { settle(s, 'owe'); return }
+  if (atToll(s)) { s.want = 0; s.held = s.big.v - s.v > 2; return }
   const o = s.things.find(x => x.v > s.v && x.v - s.v < 4.5); s.want = o ? (o.u > 0 ? -1.15 : 1.15) : s.big.at === 'aside' && s.big.v > s.v ? -Math.sign(s.big.u) * 0.7 : 0
   const e = edgeAhead(s); if (e !== null && e < 0.55 && s.speed > 4) { s.held = false; leap(s); s.held = true } else s.held = true
 }
@@ -198,6 +206,8 @@ export function roofInput(s: RoofS, i: {k: 'down' | 'move' | 'up'; p: {x: number
 export function roofTap(s: RoofS): ActCue[] {
   if (s.done || s.phase === 'end') return []
   s.assist = true
+  // a player with this one button only must get through too: long after he has heard him out, pressing again is owing
+  if (atToll(s)) return s.stood !== null && s.t - s.stood > 5 ? settle(s, 'owe') : ['step']
   if (s.phase === 'climb') return gustAt(s) > 0.3 ? [] : reachUp(s, s.hand || 1)
   if (s.phase === 'line') { if (canSwap(s)) return giveIt(s); s.auto = 1.6; return ['tick'] }
   return ['step']
@@ -217,7 +227,7 @@ export const cableAt = (s: RoofS): L3 => { const by = s.swap > 0, at = by ? s.bi
 
 export const ROOF_DEF: Act3dDef<RoofS> = {
   kind: 'roof', start: o => roofStart(o), step: roofStep, input: roofInput, tap: roofTap, stars: roofStars,
-  result: s => resultOf(roofStars(s), {'roof:line': s.out ?? 'lost', 'roof:deal': s.deal ?? 'owe', ...(s.hung ? {'roof:hung': true} : {}), ...(s.news === 'heard' ? {'roof:heard': true} : {}), ...(s.slips > 1 ? {'roof:knee': true} : {}), ...(s.hole ? {'roof:saw-hole': true} : {})}),
+  result: s => resultOf(roofStars(s), {'roof:line': s.out ?? 'lost', ...(s.deal ? {'roof:deal': s.deal} : {}), ...(s.hung ? {'roof:hung': true} : {}), ...(s.news === 'heard' ? {'roof:heard': true} : {}), ...(s.slips > 1 ? {'roof:knee': true} : {}), ...(s.hole ? {'roof:saw-hole': true} : {})}),
   words: s => {
     const e = edgeAhead(s), g = s.phase === 'climb' ? (gustAt(s) > 0 ? 'gust' : 'climb') : s.phase === 'hang' ? 'hang' : s.phase === 'end' ? 'done' : s.phase === 'line' ? (s.swap > 0 ? 'his' : s.drop > 0 ? 'drop' : !s.thumb ? 'take' : canSwap(s) ? 'shake' : 'hold')
       : atToll(s) ? 'toll' : !s.held && s.speed < 0.5 ? 'run' : e !== null && e < 4 ? 'edge' : 'dark'
@@ -231,7 +241,7 @@ export const ROOF_DEF: Act3dDef<RoofS> = {
       return {at: {u: 0.02 * Math.sin(s.t * 9) * g, y: s.y, v: ROOF.ladderV}, face: 0, pose: {speed: s.toY - s.y > 0.03 ? 0.7 : 0, effort: 0.6, lookDown: s.stumble > 0 ? 0.6 : -0.35, crouch: g >= 1 ? 0.3 : 0.05, reachR: up(1), reachL: up(-1), grip: 1, mood: g > 0 || s.stumble > 0 ? 'worried' : 'neutral'}} }
     if (s.phase === 'hang') { const e = (d: number): L3 => ({u: s.u + 0.17 * d, y: 0.02, v: s.hangV + 0.05}); return {at: {u: s.u, y: hangY(s), v: s.pt > ROOF.hangS - 0.7 ? lerp(s.hangV - 0.24, s.hangV + 0.6, clamp((s.pt - ROOF.hangS + 0.7) / 0.7)) : s.hangV - 0.24}, face: 0, pose: {speed: 0, lookDown: s.pt < 1.4 ? 0.5 : -0.5, reachR: e(1), reachL: e(-1), grip: 1, mood: 'worried', effort: 1}} }
     if (still(s)) { const c = cableAt(s), mine = s.swap <= 0 && s.phase === 'line', won = s.phase === 'end' && (s.out === 'held' || s.out === 'shared'), gone = s.out === 'left' && s.pt > 0.5
-      return {at: {u: s.u, y: 0, v: s.v - (gone ? Math.min(6, (s.pt - 0.5) * 3) : 0)}, face: gone ? Math.PI : 0.08, pose: {speed: gone ? 3 : 0, lookDown: s.phase === 'end' && !won ? 0.4 : -0.2, lean: mine && s.thumb ? -0.04 - 0.03 * s.tired * Math.sin(s.t * 23) : 0, mood: won ? 'laugh' : s.news === 'heard' && s.pt - ROOF.news < 2.5 ? 'proud' : s.clear > ROOF.on ? 'smile' : 'worried', grip: 1, ...(won ? {celebrate: true} : mine ? {reachR: c} : {}), panting: s.pt < 3 && s.phase === 'line'}} }
+      return {at: {u: s.u, y: 0, v: s.v - (gone ? Math.min(6, (s.pt - 0.5) * 3) : 0)}, face: gone ? Math.PI : 0.08, pose: {speed: gone ? 3 : 0, lookDown: s.phase === 'end' && !won ? 0.4 : -0.2, lean: mine && s.thumb ? -0.04 - 0.03 * s.tired * Math.sin(s.t * 23) : 0, mood: won ? 'proud' : s.news === 'heard' && s.pt - ROOF.news < 2.5 ? 'proud' : s.clear > ROOF.on ? 'smile' : 'worried', grip: 1, ...(mine ? {reachR: c} : {}), panting: s.pt < 3 && s.phase === 'line'}} }
     return {at: {u: s.u, y: airY(s), v: s.v}, face: 0, pose: {speed: s.stumble > 0 ? 0.8 : s.speed, effort: s.speed / ROOF.max, crouch: s.air > 0 ? 0.25 : 0, lean: s.air > 0 ? 0.12 : 0, lookDown: s.air > 0 ? 0.2 : 0, mood: atToll(s) ? 'worried' : 'neutral'}} },
   cast: s => {
     const b = s.big, out: (ArenaActor & {who: string})[] = []
@@ -239,8 +249,8 @@ export const ROOF_DEF: Act3dDef<RoofS> = {
     if (!shown) return out
     const grabs = s.deal === 'past' && d < 0.9
     out.push({who: 'big', at: {u: b.u, y: 0, v: b.v}, face: pull ? Math.PI : b.at === 'waits' ? Math.PI : b.at === 'aside' ? (b.u > 0 ? 1.9 : -1.9) : b.at === 'here' ? 0.35 : 0,
-      pose: {speed: b.at === 'comes' ? 3.2 : 0, crouch: pull ? 0.55 : 0, lookDown: pull ? 0.7 : s.deal === 'owe' && d < 2.6 ? 0.5 : 0, mood: s.deal === 'word' ? 'warm' : 'neutral', grip: 0.8,
-        ...(pull ? {reachR: {u: s.u + 0.16, y: Math.max(0, hangY(s) + 1.5), v: s.hangV}} : hold ? {reachR: cableAt(s)} : grabs ? {reachR: {u: s.u, y: 1.2, v: s.v}} : atToll(s) ? {reachR: {u: b.u + 0.1, y: 1.12, v: b.v - 0.55}} : {}), ...(s.phase === 'end' && s.out !== 'left' && s.out !== 'lost' ? {gesture: 'cheer' as const} : {})}}); return out },
+      pose: {speed: b.at === 'comes' ? 3.2 : 0, crouch: pull ? 0.55 : 0, lookDown: pull ? 0.7 : s.deal === 'owe' && d < 2.6 ? 0.5 : 0, mood: s.deal === 'word' || (s.phase === 'end' && s.out !== 'left' && s.out !== 'lost') ? 'warm' : 'neutral', grip: 0.8,
+        ...(pull ? {reachR: {u: s.u + 0.16, y: Math.max(0, hangY(s) + 1.5), v: s.hangV}} : hold ? {reachR: cableAt(s)} : grabs ? {reachR: {u: s.u, y: 1.2, v: s.v}} : atToll(s) ? {reachR: {u: b.u + 0.1, y: 1.12, v: b.v - 0.55}} : {})}}); return out },
   cam: (s, aspect) => { const tall = aspect < 1, f = flashAt(s)
     if (s.phase === 'climb') { const down = s.stumble > 0 ? 1 : 0; return {at: {u: 0.95, y: s.y + 2.35 + 0.5 * down, v: -1.95}, look: {u: 0.02, y: s.y + 1.25 - 1.9 * down, v: -0.2}, fov: tall ? 62 : 46, rate: 5} }
     if (s.phase === 'hang') { const k = clamp(s.pt / 0.6); return {at: {u: s.u + 1.25, y: lerp(1.5, 0.5, k), v: s.hangV - 2.15}, look: {u: s.u + 0.1, y: lerp(0.2, -0.05, k), v: s.hangV}, fov: tall ? 68 : 56, rate: 6} }

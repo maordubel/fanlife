@@ -7,20 +7,24 @@
     "collection": "html",
     "state": "partial_budget",
     "pagesRead": 0,
-    "observedTotalDocuments": 119,
+    "observedTotalDocuments": 136,
     "observedTotalPages": null,
-    "queue": 108,
+    "queue": 121,
     "lastError": null
    }
   ],
   "documents": 108,
-  "historicalRecordsExtracted": 109,
+  "historicalRecordsExtracted": 216,
   "seasonReviews": [
    "1946/47",
    "1947/48",
    "1948/49",
    "1952/53",
-   "1953/54"
+   "1953/54",
+   "1954/55",
+   "1955/56",
+   "1956/57",
+   "1957/58"
   ],
   "note": "Documents read is not historical coverage. Records extracted are candidates for review, not facts."
  },
@@ -77,12 +81,12 @@
   "listings": [
    {
     "collection": "html",
-    "state": "listed",
+    "state": "blocked",
     "pagesRead": 0,
     "observedTotalDocuments": 1,
     "observedTotalPages": null,
     "queue": 0,
-    "lastError": null
+    "lastError": "Redirect to /club/2156/1963_1/Partizan_Beograd.html — the same origin — not followed"
    }
   ],
   "documents": 1,

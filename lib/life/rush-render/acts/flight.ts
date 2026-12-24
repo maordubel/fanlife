@@ -112,7 +112,7 @@ export function drawFlight(o: PictureKit): ActPicture {
     const small = s.v === 'retell', g = small ? 0.42 : 1, w = small ? TABLE : LANE, y = small ? 0 : s.base, tall = s.v === 'market' || s.v === 'bait' || s.v === 'sound' || s.v === 'crowd' ? 1.14 : 1, lost = x.hit ? clamp(x.gone / 0.35) : 0, at = (l: number): L3 => ({u: (l - 1) * w, y, v: x.v}), tip = lost * 1.15
     const under = (l: number, size: number) => { if (!small) more(dark, {...at(l), y: y + 0.022}, size) }
     // what comes from behind the lens sends its shadow ahead of it
-    if (s.front && s.v === 'their-street' && x.gone < 0) { if (x.now) for (const l of x.lanes) more(coming, {u: (l - 1) * w, y: 0.03, v: x.v - 1.5}, [1.5, 1, 3.6], 0, 0, '#ffffff', 1); if (x.now && x.need === 'side') for (const l of [0, 1, 2]) if (!x.lanes.includes(l)) more(marks.ground, {u: (l - 1) * w, y: 0.035, v: x.v - 0.6}, 1.1, 0, 0, o.accent, 0.95) }
+    if (s.front && s.v === 'their-street' && x.gone < 0) { if (x.now) for (const l of x.lanes) more(coming, {u: (l - 1) * w, y: 0.03, v: x.v - 1.5}, [1.5, 1, 3.6], 0, 0, '#ffffff', 1); if (x.now && x.lanes.length < 3) for (const l of [0, 1, 2]) if (!x.lanes.includes(l)) more(marks.ground, {u: (l - 1) * w, y: 0.035, v: x.v - 0.6}, 1.1, 0, 0, o.accent, 0.95) }
     switch (x.k) {
       case 'fence': more(fence, {u: 0, y, v: x.v}, g, 0, 0, '#ffffff', k, -tip); return
       // the cloth is blown up behind him as he comes out from under it, so nobody after him sees through it

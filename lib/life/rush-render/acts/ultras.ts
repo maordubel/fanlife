@@ -40,7 +40,7 @@ export type Bench = {
   /** lamps and the light they lay on the ground (nothing by day) */
   glows(n: number, parent: THREE.Object3D, name: string, map?: THREE.Texture): THREE.InstancedMesh; pools(n: number, parent: THREE.Object3D, name: string, map?: THREE.Texture, add?: boolean): THREE.InstancedMesh
   drumOf(parent: THREE.Object3D): {skin: THREE.Mesh; stick: THREE.Mesh}; beat(g: THREE.Object3D, d: {skin: THREE.Mesh; stick: THREE.Mesh}, who: string, side: 'l' | 'r', grip: Grip): void
-  gBox: THREE.BufferGeometry; gPlane: THREE.BufferGeometry; gFlat: THREE.BufferGeometry; TOWN: Readonly<Record<string, string>>
+  gBox: THREE.BufferGeometry; gPlane: THREE.BufferGeometry; gFlat: THREE.BufferGeometry; TOWN: typeof TOWN
   /** people on their way (the walkers of the period) */
   crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd; dress(c: Crowd): Promise<void>; pick(seed: number): string
 }

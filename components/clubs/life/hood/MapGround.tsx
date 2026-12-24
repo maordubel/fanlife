@@ -11,9 +11,11 @@ import css from './map.module.css'
 const ROOF = [css.tRoofTile, css.tRoofWarm, css.tRoofFlat, css.tRoofBlock]
 /** the town's houses, far to near */
 export const Houses = memo(function Houses({bands}: {bands: readonly Band[]}) {
-  return <g className={css.town}>{bands.map((b, i) => <g key={i}>
+  return <g className={css.town} data-close={!!bands[0]?.close}>{bands.map((b, i) => <g key={i}>
     <path d={b.shadow} className={css.tShadow} /><path d={b.lit} className={css.tLit} /><path d={b.shade} className={css.tShade} />
+    {b.close && <path d={b.close.windows} className={css.tWindow} />}
     {b.roofs.map((r, k) => r && <path key={k} d={r} className={ROOF[k]} />)}
+    {b.close && <><path d={b.close.slopeDark} className={css.tSlopeDark} /><path d={b.close.slopeLit} className={css.tSlopeLit} /><path d={b.close.ridge} className={css.tRidge} /><path d={b.close.parapet} className={css.tParapet} /><path d={b.close.panel} className={css.tPanel} /><path d={b.close.tank} className={css.tTankCase} /><path d={b.close.tank} className={css.tTank} /></>}
   </g>)}</g>
 })
 export const Trees = memo(function Trees({dots}: {dots: readonly {r: number; base: string; top: string}[]}) {

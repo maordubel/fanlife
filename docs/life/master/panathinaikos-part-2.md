@@ -15767,6 +15767,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.run-door`: “Doors shut! Run and bang on them”
 - `story.act.cue.run-jump`: “Jump”
 - `story.act.cue.run-pal`: “He’s stopped. Back for him, or on?”
+- `story.act.cue.run-race`: “Hold to sprint. He’s ahead!”
 - `story.act.cue.run-run`: “Run”
 - `story.act.cue.scarf-circle`: “Draw a circle around the knot”
 - `story.act.cue.scarf-kid`: “Loop the kid’s scarf”
@@ -15863,7 +15864,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.react.scrappy.0`: “[who]: “Rough, but it’s done.””
 - `story.act.react.scrappy.1`: “[who]: “We got there. Just about.””
 - `story.act.react.scrappy.2`: “[who]: “Not pretty. Nobody saw.””
+- `story.act.run.story.back`: “You heard it, and you turned round.”
 - `story.act.run.story.both`: “You went back, and you both made it. He won’t forget that.”
+- `story.act.run.story.first`: “You touched the line first. He says it doesn’t count.”
+- `story.act.run.story.gone`: “You ran till the street was quiet. You had heard it.”
+- `story.act.run.story.second`: “He was sitting on the kerb when you got there, not even out of breath.”
+- `story.act.run.story.together`: “You went back for him, and nobody won. Best race you ever ran.”
 - `story.act.run.story.walked`: “It left without you two. You got there another way, together.”
 - `story.act.set.bus`: “At the bus stop”
 - `story.act.set.cafe`: “At the café”
@@ -16035,6 +16041,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.eyes`: “The eyes!”
 - `story.act3d.call.fined`: “He saw it all”
 - `story.act3d.call.fire`: “Light it!”
+- `story.act3d.call.first`: “First!”
 - `story.act3d.call.fits`: “It fits!”
 - `story.act3d.call.flagin`: “Over the knees”
 - `story.act3d.call.flagout`: “Out of the window!”
@@ -16132,7 +16139,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.roof.owe`: “In the notebook”
 - `story.act3d.call.roof.oy`: “Oyyy!”
 - `story.act3d.call.roof.past`: “Past him!”
-- `story.act3d.call.roof.roar`: “The building jumps!”
+- `story.act3d.call.roof.roar`: “The whole building is up!”
 - `story.act3d.call.roof.shared`: “Between the two of you”
 - `story.act3d.call.roof.slip`: “Slipped!”
 - `story.act3d.call.roof.what`: “What? What happened?”
@@ -16147,6 +16154,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.saw.tray`: “That will be told at home”
 - `story.act3d.call.saw.walkout`: “They saw them come out”
 - `story.act3d.call.sawit`: “You saw it”
+- `story.act3d.call.second`: “Beaten!”
 - `story.act3d.call.seen`: “Seen!”
 - `story.act3d.call.shines`: “Look at him shine”
 - `story.act3d.call.shoe`: “A shoe in it”
@@ -16272,9 +16280,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.drive-dad`: “Get him there, and hear him out”
 - `story.act3d.do.first-touch`: “Draw the pass, then go”
 - `story.act3d.do.four-journeys`: “Run. Catch the bus before it goes”
+- `story.act3d.do.four-journeys.leave`: “Away from here”
+- `story.act3d.do.four-journeys.street`: “First to the chalk line on the corner”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.hold-result`: “Do not let him past”
 - `story.act3d.do.last-bus`: “Run. Catch the bus before it goes”
+- `story.act3d.do.last-bus.leave`: “Away from here”
+- `story.act3d.do.last-bus.street`: “First to the chalk line on the corner”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
 - `story.act3d.do.march-walk.dad`: “Clap with the drum”
 - `story.act3d.do.mosaic-raise`: “Turn the whole end into your picture”
@@ -16309,7 +16321,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.frisk.say.groin`: “There? Walk normally. Normally!”
 - `story.act3d.frisk.say.in`: “You’re mad. You’re completely mad!”
 - `story.act3d.frisk.say.neck`: “Under the collar. Don’t nod.”
-- `story.act3d.frisk.say.open`: “He checks everyone tonight. Where are you putting it?”
+- `story.act3d.frisk.say.open`: “He checks everyone. Where will you hide it?”
 - `story.act3d.frisk.say.pocket`: “In your pocket. Like the keys.”
 - `story.act3d.frisk.say.seat`: “Back there? You’re not sitting till May.”
 - `story.act3d.frisk.say.shoes`: “Nice shoes. Go on.”
@@ -16521,9 +16533,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.ride.tale.5.b`: “Only of going home without you.”
 - `story.act3d.roof.ctl.leave`: “Let go. Run down to hear”
 - `story.act3d.roof.ctl.owe`: “Put it on my name”
+- `story.act3d.roof.ctl.past`: “Jump past”
 - `story.act3d.roof.ctl.run`: “Run”
 - `story.act3d.roof.ctl.swap`: “Give him the cable”
-- `story.act3d.roof.ctl.word`: “They’re all waiting down there”
+- `story.act3d.roof.ctl.word`: “They’re waiting for me”
 - `story.act3d.roof.goal.climb`: “Hand over hand. Do not look down”
 - `story.act3d.roof.goal.dark`: “Dark. Run by what you saw”
 - `story.act3d.roof.goal.done`: “That is the whistle”
@@ -16538,11 +16551,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.roof.goal.take`: “You are the aerial. Thumb on the light”
 - `story.act3d.roof.goal.toll`: “He takes a coin a flat. Owe, talk, or jump past him”
 - `story.act3d.roof.hint`: “Two buildings. One radio. You.”
-- `story.act3d.roof.say.give`: “Give it a minute. You’re shaking.”
+- `story.act3d.roof.say.give`: “Give it here a minute. You’re shaking.”
 - `story.act3d.roof.say.hang`: “Don’t move. Don’t. Give me the hand.”
-- `story.act3d.roof.say.hole`: “There is a way in, over there. Remember it.”
-- `story.act3d.roof.say.mine`: “I’ve got it. If you tell anyone, you’re dead.”
-- `story.act3d.roof.say.neighbour`: “From below: “A bit left! No! The other left!””
+- `story.act3d.roof.say.hole`: “A way in, over there. Remember it.”
+- `story.act3d.roof.say.mine`: “Got it. Tell anyone and you’re dead.”
+- `story.act3d.roof.say.neighbour`: “Below: “Left! No! The other left!””
 - `story.act3d.roof.say.owe`: “Fine. I’ll write it down.” He really does.”
 - `story.act3d.roof.say.past`: “Are you crazy?! Come here!”
 - `story.act3d.roof.say.pulled`: “That goes in the notebook too.”
@@ -16562,16 +16575,25 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.goal.back`: “Go and get him”
 - `story.act3d.run.goal.breath`: “No breath. Walk it off”
 - `story.act3d.run.goal.door`: “Doors shut! Bang on them”
+- `story.act3d.run.goal.first`: “First!”
 - `story.act3d.run.goal.gone`: “It’s gone”
+- `story.act3d.run.goal.leave`: “Run”
 - `story.act3d.run.goal.made`: “On the bus”
 - `story.act3d.run.goal.pal`: “He’s stopped. Go back, or go on?”
+- `story.act3d.run.goal.race`: “First to the line”
 - `story.act3d.run.goal.run`: “Catch the bus”
+- `story.act3d.run.goal.second`: “He beat you”
+- `story.act3d.run.goal.together`: “Together over the line”
 - `story.act3d.run.hint`: “Sprint, then let go before you run dry. The arrows are a shortcut.”
 - `story.act3d.run.say.back`: “What are you doing? Go!”
 - `story.act3d.run.say.breath`: “Breathe! It’s still there!”
+- `story.act3d.run.say.cry`: “Wait! Don’t go!”
+- `story.act3d.run.say.line`: “A draw. Nobody has to know.”
+- `story.act3d.run.say.lost`: “You started early!”
 - `story.act3d.run.say.on`: “Go! Hold the door for me!”
 - `story.act3d.run.say.stitch`: “Wait… I’ve got a stitch!”
 - `story.act3d.run.say.with`: “Together, then. Come on!”
+- `story.act3d.run.say.won`: “Too slow! Again?”
 - `story.act3d.score.bus`: “on board”
 - `story.act3d.score.cab`: “on the meter”
 - `story.act3d.score.capo`: “answers”
@@ -16673,8 +16695,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.roof`: “The building heard [n]% of it”
 - `story.act3d.stat.rope`: “[n] pulls on the call · [off] off it”
 - `story.act3d.stat.run.both`: “Both of you on, [n] s to spare”
+- `story.act3d.stat.run.leave.back`: “You turned round”
+- `story.act3d.stat.run.leave.gone`: “You didn’t look back”
 - `story.act3d.stat.run.made`: “On with [n] s to spare”
 - `story.act3d.stat.run.short`: “[n] m short”
+- `story.act3d.stat.run.street.first`: “First, by [n] m”
+- `story.act3d.stat.run.street.gone`: “Not to the line this time”
+- `story.act3d.stat.run.street.second`: “Second, by [n] m”
+- `story.act3d.stat.run.street.together`: “Side by side over the line”
 - `story.act3d.stat.run.walk`: “[n] m short, together”
 - `story.act3d.stat.sneak.empty`: “Empty hands”
 - `story.act3d.stat.sneak.friend`: “He’s in”
@@ -16847,6 +16875,260 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.call`
 
+- `story.call.act.alley-run.ask`: “Through the alleys, and don’t look back. Ready?”
+- `story.call.act.alley-run.left`: “He goes alone. You hear his shoes long after you can’t see him.”
+- `story.call.act.alley-run.no`: “Not me”
+- `story.call.act.alley-run.yes`: “Go!”
+- `story.call.act.bus-fare.ask`: “He takes exact money only. Have you got it?”
+- `story.call.act.bus-fare.left`: “The doors close. It’s a long way on foot.”
+- `story.call.act.bus-fare.no`: “I’ll walk”
+- `story.call.act.bus-fare.yes`: “Let me count”
+- `story.call.act.bus-list.ask`: “Who sits where? They’re all asking me. Will you do it?”
+- `story.call.act.bus-list.left`: “They fight it out. It leaves late.”
+- `story.call.act.bus-list.no`: “Let them fight it out”
+- `story.call.act.bus-list.yes`: “Give me the list”
+- `story.call.act.chalk-goal.ask`: “Draw it for me. Where was everybody?”
+- `story.call.act.chalk-goal.left`: “Nobody draws it. By Tuesday there are three versions.”
+- `story.call.act.chalk-goal.no`: “I don’t remember”
+- `story.call.act.chalk-goal.yes`: “Give me the chalk”
+- `story.call.act.coin-count.ask`: “Coins only, and it has to be exact. Will you count?”
+- `story.call.act.coin-count.ask2`: “Will it be enough? Count it with me.”
+- `story.call.act.coin-count.left`: “Somebody else counts. It comes out one short.”
+- `story.call.act.coin-count.no`: “You count”
+- `story.call.act.coin-count.yes`: “Tip them out”
+- `story.call.act.combo-two.ask`: “You pass, I give it back, you finish. Got it?”
+- `story.call.act.combo-two.left`: “He does it against the wall. The wall always gives it back.”
+- `story.call.act.combo-two.no`: “Find another partner”
+- `story.call.act.combo-two.yes`: “Got it”
+- `story.call.act.concourse-walk.ask`: “It’s packed down there. Stay close. Ready?”
+- `story.call.act.concourse-walk.left`: “You wait. The noise goes up the stairs without you.”
+- `story.call.act.concourse-walk.no`: “I’ll wait here”
+- `story.call.act.concourse-walk.yes`: “Right behind you”
+- `story.call.act.crate-shift.ask`: “Glass here, cans there, and quickly. Will you help?”
+- `story.call.act.crate-shift.ask2`: “There’s a van full, and two hands. Yours make four?”
+- `story.call.act.crate-shift.left`: “Somebody older carries them. He doesn’t look at you.”
+- `story.call.act.crate-shift.no`: “My back hurts”
+- `story.call.act.crate-shift.yes`: “Pass them down”
+- `story.call.act.crest-kit.ask`: “It needs a badge, and sixteen shirts. Will you draw it?”
+- `story.call.act.crest-kit.left`: “They vote for a ball with wings.”
+- `story.call.act.crest-kit.no`: “I can’t draw”
+- `story.call.act.crest-kit.yes`: “I’ve got an idea”
+- `story.call.act.cuff-roll.ask`: “Too long in the sleeve. Will you turn them up?”
+- `story.call.act.cuff-roll.left`: “They hang over your hands. You pull at them all day.”
+- `story.call.act.cuff-roll.no`: “Leave them long”
+- `story.call.act.cuff-roll.yes`: “Three turns”
+- `story.call.act.cup-table.ask`: “Show me, with the cups. Where was everybody?”
+- `story.call.act.cup-table.left`: “The coffee goes cold. You each keep your own version.”
+- `story.call.act.cup-table.no`: “You tell it”
+- `story.call.act.cup-table.yes`: “Move the sugar”
+- `story.call.act.dads-hand.ask`: “Hand in hand, and nobody lets go. Yes?”
+- `story.call.act.dads-hand.left`: “You walk one step apart. You notice the step.”
+- `story.call.act.dads-hand.no`: “I’m big already”
+- `story.call.act.dads-hand.yes`: “I won’t let go”
+- `story.call.act.dads-pace.ask`: “Slowly, one step at a time. Shall we walk?”
+- `story.call.act.dads-pace.ask2`: “No hurry tonight. Walk with me?”
+- `story.call.act.dads-pace.left`: “You get there first, and wait. It isn’t the same.”
+- `story.call.act.dads-pace.no`: “I’ll catch you up”
+- `story.call.act.dads-pace.yes`: “Let’s walk”
+- `story.call.act.drawer-pull.ask`: “It always sticks. Pull it with me?”
+- `story.call.act.drawer-pull.ask2`: “Something’s in there, right at the back. Open it?”
+- `story.call.act.drawer-pull.left`: “It stays shut. Whatever is in there waits for you.”
+- `story.call.act.drawer-pull.no`: “Leave it shut”
+- `story.call.act.drawer-pull.yes`: “On two”
+- `story.call.act.drive-dad.ask`: “You drive this time. I’ll sit beside you. Yes?”
+- `story.call.act.drive-dad.left`: “He drives. You watch his hands on the wheel the whole way.”
+- `story.call.act.drive-dad.no`: “You drive”
+- `story.call.act.drive-dad.yes`: “Belt on”
+- `story.call.act.drum-tempo.ask`: “Keep the drum steady. Can you?”
+- `story.call.act.drum-tempo.left`: “The drum stops. For a moment nobody knows where they were.”
+- `story.call.act.drum-tempo.no`: “My hands are cold”
+- `story.call.act.drum-tempo.yes`: “Give me the sticks”
+- `story.call.act.dust-trials.ask`: “They’re picking today. Will you show them?”
+- `story.call.act.dust-trials.left`: “They pick. You read the names from behind the fence.”
+- `story.call.act.dust-trials.no`: “Not like this”
+- `story.call.act.dust-trials.yes`: “I’ll show them”
+- `story.call.act.encore-beat.ask`: “They want it once more. Have you got it in you?”
+- `story.call.act.encore-beat.left`: “It fades out by itself. The last beat is missing.”
+- `story.call.act.encore-beat.no`: “I’m done”
+- `story.call.act.encore-beat.yes`: “Once more”
+- `story.call.act.exhibition.ask`: “It won’t all fit. Will you choose what stays?”
+- `story.call.act.exhibition.left`: “The case stays half empty. People walk past it.”
+- `story.call.act.exhibition.no`: “I can’t”
+- `story.call.act.exhibition.yes`: “I’ll choose”
+- `story.call.act.fanzine-deadline.ask`: “It’s too long, and they print tonight. Will you cut it?”
+- `story.call.act.fanzine-deadline.left`: “It goes out too long. The best line is the one that fell off.”
+- `story.call.act.fanzine-deadline.no`: “Print it long”
+- `story.call.act.fanzine-deadline.yes`: “Hand me the page”
+- `story.call.act.find-my-people.ask`: “He’s in there somewhere. Can you find him?”
+- `story.call.act.find-my-people.ask2`: “All those faces, and one of them is ours. Will you look?”
+- `story.call.act.find-my-people.left`: “You stand where you are. He turns up later, from behind.”
+- `story.call.act.find-my-people.no`: “He’ll find us”
+- `story.call.act.find-my-people.yes`: “I’ll find him”
+- `story.call.act.first-touch.ask`: “Ball’s loose. Are you coming?”
+- `story.call.act.first-touch.left`: “They play on. The ball rolls past your shoes once.”
+- `story.call.act.first-touch.no`: “I’m only watching”
+- `story.call.act.first-touch.yes`: “Here, to me!”
+- `story.call.act.four-journeys.ask`: “It’s a way to go, and the clock’s running. Are you up for it?”
+- `story.call.act.four-journeys.ask2`: “Your legs are quicker than anybody’s. Will you go?”
+- `story.call.act.four-journeys.left`: “The way stays where it was. You hear later who took it.”
+- `story.call.act.four-journeys.no`: “Not today”
+- `story.call.act.four-journeys.yes`: “Off I go”
+- `story.call.act.four-sightlines.ask`: “The little ones can’t see a thing. Can you fix that?”
+- `story.call.act.four-sightlines.ask2`: “Somebody tall is always in front. Will you move them round?”
+- `story.call.act.four-sightlines.left`: “They see backs, all evening. One of them stops asking.”
+- `story.call.act.four-sightlines.no`: “They’ll manage”
+- `story.call.act.four-sightlines.yes`: “Shuffle down, everybody”
+- `story.call.act.guarantee-sign.ask`: “It needs a name at the bottom. Yours?”
+- `story.call.act.guarantee-sign.left`: “The line at the bottom stays empty.”
+- `story.call.act.guarantee-sign.no`: “Not my name”
+- `story.call.act.guarantee-sign.yes`: “Give me the pen”
+- `story.call.act.hold-result.ask`: “Nothing gets past us now. Will you hold the line?”
+- `story.call.act.hold-result.left`: “You look at the floor until somebody touches your shoulder.”
+- `story.call.act.hold-result.no`: “I can’t look”
+- `story.call.act.hold-result.yes`: “Nothing gets past”
+- `story.call.act.keepsake-give.ask`: “One thing, from your hands to theirs. Which one?”
+- `story.call.act.keepsake-give.ask2`: “Words won’t do it. What will you give?”
+- `story.call.act.keepsake-give.left`: “You keep it in your pocket. It’s heavier on the way home.”
+- `story.call.act.keepsake-give.no`: “Not today”
+- `story.call.act.keepsake-give.yes`: “I know which”
+- `story.call.act.kit-detective.ask`: “These got mixed up. Can you tell which goes with which?”
+- `story.call.act.kit-detective.ask2`: “Two of a kind, somewhere in there. Will you match them?”
+- `story.call.act.kit-detective.left`: “They go back in one box, all together.”
+- `story.call.act.kit-detective.no`: “Leave them mixed”
+- `story.call.act.kit-detective.yes`: “I can tell”
+- `story.call.act.last-bus.ask`: “Which one hasn’t left yet? Quick!”
+- `story.call.act.last-bus.left`: “The last lights go round the corner. You walk home, talking.”
+- `story.call.act.last-bus.no`: “We’ll walk”
+- `story.call.act.last-bus.yes`: “That one!”
+- `story.call.act.late-shift.ask`: “There’s a line at the counter. Will you take it?”
+- `story.call.act.late-shift.ask2`: “Everybody ordered at once. Can you keep up?”
+- `story.call.act.late-shift.left`: “The line waits. Two of them go home without.”
+- `story.call.act.late-shift.no`: “Not my shift”
+- `story.call.act.late-shift.yes`: “I’ll take it”
+- `story.call.act.leaflet-ledger.ask`: “Who gets one, and who doesn’t? Will you keep the book?”
+- `story.call.act.leaflet-ledger.left`: “They go to whoever shouts first.”
+- `story.call.act.leaflet-ledger.no`: “Somebody else”
+- `story.call.act.leaflet-ledger.yes`: “I’ll keep it”
+- `story.call.act.lost-child.ask`: “A small one’s lost his people. Will you help him?”
+- `story.call.act.lost-child.left`: “A steward takes him. You look back twice.”
+- `story.call.act.lost-child.no`: “Ask a steward”
+- `story.call.act.lost-child.yes`: “Come, little man”
+- `story.call.act.lost-scarf.ask`: “It’s come undone. Will you tie it?”
+- `story.call.act.lost-scarf.left`: “It stays open, and drags a little.”
+- `story.call.act.lost-scarf.no`: “It’s fine like that”
+- `story.call.act.lost-scarf.yes`: “Hold still”
+- `story.call.act.on-shoulders.ask`: “I can’t see from down here. Will you lift me?”
+- `story.call.act.on-shoulders.left`: “You tell him what’s happening. He nods, and sees backs.”
+- `story.call.act.on-shoulders.no`: “You’re too heavy”
+- `story.call.act.on-shoulders.yes`: “Hold on tight”
+- `story.call.act.one-exposure.ask`: “There’s one picture left. Will you take it?”
+- `story.call.act.one-exposure.left`: “Nobody takes it. You all remember it a little differently.”
+- `story.call.act.one-exposure.no`: “Keep it”
+- `story.call.act.one-exposure.yes`: “Everybody in”
+- `story.call.act.one-taxi.ask`: “One taxi, and too many of us. Will you sort it out?”
+- `story.call.act.one-taxi.left`: “It pulls away. A hand waves at you from the back window.”
+- `story.call.act.one-taxi.no`: “I’ll walk”
+- `story.call.act.one-taxi.yes`: “Squeeze in”
+- `story.call.act.packet-open.ask`: “You open it. Slowly. Ready?”
+- `story.call.act.packet-open.left`: “He opens it. He doesn’t show you.”
+- `story.call.act.packet-open.no`: “You open it”
+- `story.call.act.packet-open.yes`: “I’m opening it”
+- `story.call.act.penalty-wall.ask`: “See the chalk squares? Bet you can’t hit them.”
+- `story.call.act.penalty-wall.left`: “The ball stays against the wall. The chalk washes off in the rain.”
+- `story.call.act.penalty-wall.no`: “I’d miss”
+- `story.call.act.penalty-wall.yes`: “Watch me”
+- `story.call.act.phone-call.ask`: “The phone’s right there. Will you ring?”
+- `story.call.act.phone-call.ask2`: “One call, that’s all it takes. Will you make it?”
+- `story.call.act.phone-call.left`: “You don’t ring. The phone sits there and looks at you.”
+- `story.call.act.phone-call.no`: “Not now”
+- `story.call.act.phone-call.yes`: “I’m dialling”
+- `story.call.act.platform-run.ask`: “It’s about to leave. Do we run?”
+- `story.call.act.platform-run.left`: “It goes. The long way, then, on foot.”
+- `story.call.act.platform-run.no`: “Let it go”
+- `story.call.act.platform-run.yes`: “Run!”
+- `story.call.act.pocket-check.ask`: “Before we go: have you got everything?”
+- `story.call.act.pocket-check.ask2`: “One coat, too many things. What comes with us?”
+- `story.call.act.pocket-check.left`: “You go. At the corner, a hand goes to an empty pocket.”
+- `story.call.act.pocket-check.no`: “I’ve got it, come on”
+- `story.call.act.pocket-check.yes`: “Let me check”
+- `story.call.act.press-night.ask`: “The press is warm, and there’s one night. Are you staying?”
+- `story.call.act.press-night.left`: “They print until morning. You find ink on somebody else’s hands.”
+- `story.call.act.press-night.no`: “I have to sleep”
+- `story.call.act.press-night.yes`: “I’m staying”
+- `story.call.act.print-room.ask`: “One clean pull, all the way down. Will you do it?”
+- `story.call.act.print-room.left`: “Somebody else pulls. It comes out with a ghost on it.”
+- `story.call.act.print-room.no`: “You pull it”
+- `story.call.act.print-room.yes`: “Give me the frame”
+- `story.call.act.programme-hunt.ask`: “The answer’s on that page, in tiny print. Will you read it?”
+- `story.call.act.programme-hunt.ask2`: “Look close. Something on that page isn’t right.”
+- `story.call.act.programme-hunt.left`: “The page is folded. It was there all along.”
+- `story.call.act.programme-hunt.no`: “Fold it up”
+- `story.call.act.programme-hunt.yes`: “Pass me the glass”
+- `story.call.act.radio-dial.ask`: “There’s a voice in there somewhere. Will you find it?”
+- `story.call.act.radio-dial.ask2`: “The station’s drifted. You’ve got the fingers for it?”
+- `story.call.act.radio-dial.left`: “It stays on the hiss. Somebody tells you later what was said.”
+- `story.call.act.radio-dial.no`: “Leave it hissing”
+- `story.call.act.radio-dial.yes`: “Give me the dial”
+- `story.call.act.raid-slip.ask`: “The torch turns away, and we go. Coming?”
+- `story.call.act.raid-slip.left`: “He goes without you. You hear one door, and nothing after it.”
+- `story.call.act.raid-slip.no`: “I’m not in this”
+- `story.call.act.raid-slip.yes`: “On your heel”
+- `story.call.act.roof-run.ask`: “The only aerial left is two roofs away. Will you go?”
+- `story.call.act.roof-run.left`: “Nobody goes up. They wait for the paper to tell them.”
+- `story.call.act.roof-run.no`: “Not in this rain”
+- `story.call.act.roof-run.yes`: “I’m going up”
+- `story.call.act.shirt-memory.ask`: “Every shirt has its hook. Do you know which?”
+- `story.call.act.shirt-memory.left`: “They’re hung any old how. Nobody finds theirs for a week.”
+- `story.call.act.shirt-memory.no`: “I’ve lost count”
+- `story.call.act.shirt-memory.yes`: “With my eyes closed”
+- `story.call.act.shirt-rescue.ask`: “It won’t clean itself. Will you see to it?”
+- `story.call.act.shirt-rescue.left`: “It stays the way it is. You see it every time you pass.”
+- `story.call.act.shirt-rescue.no`: “It’ll do”
+- `story.call.act.shirt-rescue.yes`: “Roll up the sleeves”
+- `story.call.act.spot-the-shirt.ask`: “One of these is the real one. Which?”
+- `story.call.act.spot-the-shirt.ask2`: “You’d know it anywhere, wouldn’t you?”
+- `story.call.act.spot-the-shirt.left`: “You leave with the wrong one. It takes a wash to find out.”
+- `story.call.act.spot-the-shirt.no`: “They all look right”
+- `story.call.act.spot-the-shirt.yes`: “Let me see them”
+- `story.call.act.sticker-triangle.ask`: “He has the one you need. Will you make a deal?”
+- `story.call.act.sticker-triangle.left`: “You both walk off with the same doubles.”
+- `story.call.act.sticker-triangle.no`: “I’m keeping mine”
+- `story.call.act.sticker-triangle.yes`: “Show me yours”
+- `story.call.act.street-football.ask`: “Two stones, one ball, and we’re one short. In?”
+- `story.call.act.street-football.left`: “They play without you. You hear every shout from the pavement.”
+- `story.call.act.street-football.no`: “Not today”
+- `story.call.act.street-football.yes`: “I’m in”
+- `story.call.act.terrace-echo.ask`: “It’s gone quiet. Somebody has to start it. You?”
+- `story.call.act.terrace-echo.ask2`: “Hear that beat? Give it back to them.”
+- `story.call.act.terrace-echo.left`: “Somebody else starts it. It goes past you like a bus that didn’t stop.”
+- `story.call.act.terrace-echo.no`: “Not me”
+- `story.call.act.terrace-echo.yes`: “I’ll start it”
+- `story.call.act.three-yeses.ask`: “There’s a lot to do and a few who’d help. Will you ask them?”
+- `story.call.act.three-yeses.ask2`: “It needs a yes, more than one. Will you get it?”
+- `story.call.act.three-yeses.left`: “Nobody’s asked. Everybody thinks somebody else was.”
+- `story.call.act.three-yeses.no`: “Ask them yourself”
+- `story.call.act.three-yeses.yes`: “I’ll ask”
+- `story.call.act.ticket-desk.ask`: “It’s all in one pile. Will you put it in order?”
+- `story.call.act.ticket-desk.ask2`: “Which goes where? You’d know better than me.”
+- `story.call.act.ticket-desk.left`: “The pile stays a pile. One of them is never found.”
+- `story.call.act.ticket-desk.no`: “Later”
+- `story.call.act.ticket-desk.yes`: “Give me the pile”
+- `story.call.act.tifo-mosaic.ask`: “Every card has a side. Will you check the row?”
+- `story.call.act.tifo-mosaic.left`: “From across the ground there’s one wrong square. Only you know why.”
+- `story.call.act.tifo-mosaic.no`: “It’ll be fine”
+- `story.call.act.tifo-mosaic.yes`: “Card by card”
+- `story.call.act.tile-flick.ask`: “Nearest the wall takes it. Your go?”
+- `story.call.act.tile-flick.left`: “Somebody else wins it, by a finger.”
+- `story.call.act.tile-flick.no`: “You go”
+- `story.call.act.tile-flick.yes`: “My go”
+- `story.call.act.touchline-mic.ask`: “It’s live in a moment. Will you hold the mic?”
+- `story.call.act.touchline-mic.left`: “Somebody else speaks. He says it nearly right.”
+- `story.call.act.touchline-mic.no`: “Not my voice”
+- `story.call.act.touchline-mic.yes`: “Hand it over”
+- `story.call.act.who-was-there.ask`: “Where did each one stand? Do you remember?”
+- `story.call.act.who-was-there.left`: “Nobody says. One place in the picture stays a question.”
+- `story.call.act.who-was-there.no`: “Not any more”
+- `story.call.act.who-was-there.yes`: “I remember”
 - `story.call.after.no`: “They managed without you. Nobody said a word about it, and you noticed.”
 - `story.call.again`: “Last time you walked off. I’m asking again.”
 - `story.call.ball.ask`: “We’re one short. Are you in?”
@@ -17613,6 +17895,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.last.station`: “You know which hut on the road it was. You know what he said there. It is written now.”
 - `story.mem.last.tray`: “Nobody at the table remembers the score. Everybody remembers the man with the tray.”
 - `story.mem.last.young`: “A grown man shakes your hand. “I asked you at the door of a bus once. You said come up.””
+- `story.mem.roof.owe`: “The one from the roof is by the stairs. He still has the notebook, and you are still in it.”
+- `story.mem.roof.past`: “The one from the roof is by the stairs. He holds out a hand, just in case.”
+- `story.mem.roof.word`: “The one from the roof is by the stairs, on his own. He nods to you, once.”
 - `story.mem.seat.child`: “They found the rail from Dad’s seat. He made them tell him twice.”
 - `story.mem.seat.empty`: “The seat you keep for Dad is the only one nobody stands on. He heard it all on the radio.”
 - `story.mem.seat.scarf`: “His scarf was on the seat beside you. It went up with everybody else. He rang before you were out of the ground.”

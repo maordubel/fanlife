@@ -49,3 +49,6 @@ docs/life/gis/*.gpkg
 
 # studio agents keep their own notes here; never the repository's
 .claude/agent-memory/
+
+# a trial of the court skill (.claude/skills/court): briefs, votes and verdicts, never the repository's
+.court/

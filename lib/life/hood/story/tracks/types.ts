@@ -42,6 +42,9 @@ export type Station = {
   ways: Way[]
   /** the complication's answers (the line is `story.m.<id>.c`) */
   choices: [string, string, ...string[]]
+  /** the turn speaks of the game: asked after it. The last age its words fit (`Mission`) */
+  turnAfterGame?: true
+  until?: number
   /** the book's activities this station plays */
   verbs: QuestId[]
   /** what stays: a thing in the Box, and flags a later station or person reads */

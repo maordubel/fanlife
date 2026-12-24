@@ -12,7 +12,7 @@
  * little on a slip (never under reduced motion), chalk, sparks and dust fly in the street, a sound and a buzz.
  */
 import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
-import {def3d, frameOf, lensOf, newAct3d, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {def3d, frameOf, lensOf, newAct3d, steady, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
 import type {ActCall, ArenaCam} from '@/lib/life/hood/acts3d/types'
 import {carryTilt, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {liveCue} from '@/lib/life/hood/acts/touchGuide'
@@ -71,14 +71,6 @@ const DEMO_TAP: Partial<Record<Act3dState['kind'], number>> = {kick: 1.5, carry:
 
 /** an act that comes back as another job has that job's own name and line */
 const VARIANT: Readonly<Record<string, string>> = {'sneak.pyro': 'pyro', 'sneak.friend': 'friend', 'convoy.market': 'market', 'march.dad': 'dad'}
-
-/** a hold that ended without his meaning it (a call, the pause, the tab): nothing is let go on purpose, and nothing stays held */
-function letGo(s: Act3dState): void {
-  const p = plugOf(s.kind)
-  if (p) p.cancel(s)
-  else if (s.kind === 'roof') { const r = s as RoofS; r.held = false; r.from = null; r.thumb = null }
-  else if (s.kind === 'run') { const r = s as RunS; r.held = false; r.swipe = null }
-}
 
 /** the shot the ghost finger shows, drawn as far as `k` (0..1; past 1 it holds) */
 function ghostLine(s: KickS, lens: ArenaCam, aspect: number, k: number): {x: number; y: number}[] {
@@ -171,14 +163,14 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
     const find = (k: string) => ctl.find(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase()))
     const down = (e: KeyboardEvent) => { const k = st.current as KickS; if (k.kind === 'kick' && k.his && flow.phase === 'play' && !flow.paused && /^Arrow(Left|Right|Down)$/.test(e.key)) { e.preventDefault(); feel(dive(k, e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0), 'touch', null); return }
       const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || st.current.done) return; e.preventDefault(); /* one touch is one press: a key held down does not play the wall */ if (e.repeat && (c.hold || st.current.kind === 'rally')) return; feel(actControl(st.current as never, c.id, true), 'touch', null) }
-    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); if (flow.paused) { letGo(st.current); return } feel(actControl(st.current as never, c.id, false), 'touch', null) }
+    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); if (flow.paused) return feel(actControl(st.current as never, c.id, false), 'touch', null) }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
   }) // eslint-disable-line react-hooks/exhaustive-deps
   const s = st.current, playing = !flow.paused && flow.phase === 'play' && !s.done, {aspect, center} = view.current
   /** a finger on the glass, 0..1 of the whole glass (the 3D picture is the whole glass, whatever covers part of it) */
   const pt = (e: React.PointerEvent) => { const r = wrap.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
-  const lens = lensOf(s, aspect, center)
+  const lens = lensOf(steady(s, still.current), aspect, center)
   /** where the finger meets the act's aim plane, through the act's own (unshaken) lens */
   const aimOf = (p: {x: number; y: number}) => { const pl = d.plane(s); return pl ? touchOn(lens, aspect, p.x, p.y, pl) : null }
   const touch = (k: 'down' | 'move' | 'up', e: React.PointerEvent) => {
@@ -190,15 +182,21 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
     setFinger(k === 'up' ? null : p)
     feel(d.input(s, {k, p, t: e.timeStamp, aim: aimOf(p), aspect, id: e.pointerId}), 'touch', p)
   }
-  // the pause: whatever he was holding is no longer held
-  const wasPaused = useRef(false)
-  if (flow.paused !== wasPaused.current) { wasPaused.current = flow.paused; if (flow.paused) letGo(s) }
   const thumb=(i:number)=>{
     if(!playing)return
     const a={x:.5,y:.48},b=s.kind==='rope'?{x:.5,y:.82}:s.kind==='run'?[{x:.12,y:.48},{x:.5,y:.1},{x:.88,y:.48}][i]!:s.kind==='kick'?[{x:.12,y:.48},a,{x:.88,y:.48}][i]!:a
     const t=performance.now()
     for(const k of ['down','up'] as const)feel(d.input(s,{k,p:k==='down'?a:b,t,aim:null}),'touch',b)
   }
+  /** the finger is gone (the glass took it, or the game stands still): nothing is held, and nothing is shot */
+  const letGo=()=>{setFinger(null)
+    const own=plugOf(s.kind);if(own){own.cancel(s);return}
+    // the keys and the buttons held on the glass, and a call in the middle of the breath
+    if(s.kind==='run')(s as RunS).held=false;else if(s.kind==='frisk')(s as FriskS).hold=false;else if(s.kind==='sneak')(s as SneakS).keys=[];else if(s.kind==='convoy')(s as ConvoyS).keys=[];else if(s.kind==='march')(s as MarchS).key=false;else if(s.kind==='capo')(s as CapoS).callT=null
+    if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='rally')(s as RallyS).draw=null;else if(s.kind==='caps'){const x=s as CapsS;x.pull=null;x.aim=null;x.charge=null}else if(s.kind==='moves')(s as MovesS).draw=null;else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}else if(s.kind==='sneak'){const q=s as SneakS;q.press=null;q.pull=null}else if(s.kind==='convoy')(s as ConvoyS).hand=null;else if(s.kind==='march')(s as MarchS).press=null;else if(s.kind==='wake')(s as WakeS).press={};else if(s.kind==='hand')(s as HandS).finger=null;else if(s.kind==='cab')drop(s as CabS,null);else if(s.kind==='mark')(s as MarkS).draw=null;else if(s.kind==='up'){(s as UpS).point=null;(s as UpS).hold=false}else if(s.kind==='ride'){(s as RideS).touch=null;(s as RideS).foot=0}else if(s.kind==='bus')(s as BusS).draw=null;else if(s.kind==='roof'){const r=s as RoofS;r.from=null;r.held=false;r.thumb=null}else if(s.kind==='stall')(s as StallS).grab=null;else if(s.kind==='swap'){const p=s as SwapS;p.touch=null;p.swipe=[];p.pull=0}else if(s.kind==='toss'){const p=s as TossS;p.draw=null;p.pull=null}else if(s.kind==='paw'){const p=s as PawS;p.finger=null;p.stroke=null}else if(s.kind==='cloth')(s as ClothS).aim=null;else if(s.kind==='mosaic')(s as MosaicS).hand=null;else if(s.kind==='press'){const p=s as PressS;p.grab=null;p.ang=null}else if(s.kind==='capo')release(s as CapoS)}
+  // a finger or a key let go while the game stands still is never heard: what was held is let go as it stops
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(()=>{if(flow.paused)letGo()},[flow.paused])
   const end = (): {x: number; z: number} | null => { const f = frameRef.current; if (!f) return null; const a = f.anchor, h = f.hero.at; return {x: a.x + Math.sin(a.yaw) * h.v - Math.cos(a.yaw) * h.u, z: a.z + Math.cos(a.yaw) * h.v + Math.sin(a.yaw) * h.u} }
   const retry = () => { st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
   const result = s.done ? d.result(s) : null
@@ -219,7 +217,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   // what the friend in it says, over his own head (or from behind, when he is behind you)
   const lastCall = (s as unknown as {call?: ActCall | null}).call
   const bark = (playing || s.done) && !(lastCall && s.t - lastCall.at < 1.2) ? d.say?.(s) ?? null : null, mateAt = bark ? (bark.who === 'hero' ? frameRef.current?.hero.at : frameRef.current?.cast.find(c => c.who === bark.who)?.at) : null
-  const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + (plugOf(kind)?.mouth?.(bark!.who) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark?.who === 'kid' ? 0.98 : 2)), v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), heard = !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > 0.08 && mouth.y < 0.8
+  const mouth = mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + (plugOf(kind)?.mouth?.(bark!.who) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark?.who === 'kid' ? 0.98 : 2)), v: mateAt.v}) : null, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ under = kind === 'roof' && (s as RoofS).phase === 'line', heard = !feet && !under && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > 0.08 && mouth.y < 0.8
   const busLeft = kind === 'run' ? Math.max(0, (s as RunS).depart - s.t) : 0
   // the word stamped over the picture on a big moment, and how hard the road rushes past
   const last = (s as unknown as {call?: ActCall | null}).call ?? null, called = last && flow.phase === 'play' && !flow.paused && (s.done || s.t - last.at < 1.15) ? last : null
@@ -234,8 +232,8 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   return (
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
       <GlassShell w={sw} act={act} stage={stage} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced}
-        playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={()=>{setFinger(null);const own=plugOf(s.kind);if(own)own.cancel(s);else if(shot){shot.swipe=null;shot.power=null;shot.aim=null;shot.draw=null}else if(s.kind==='rally')(s as RallyS).draw=null;else if(s.kind==='caps'){const x=s as CapsS;x.pull=null;x.aim=null;x.charge=null}else if(s.kind==='moves')(s as MovesS).draw=null;else if(s.kind==='chant')(s as ChantS).hand=null;else if(s.kind==='run')(s as RunS).swipe=null;else if(s.kind==='carry'){const c=s as CarryS;c.walking=false;c.hands=0;c.grab=null}else if(s.kind==='sneak'){const q=s as SneakS;q.press=null;q.pull=null}else if(s.kind==='convoy')(s as ConvoyS).hand=null;else if(s.kind==='march')(s as MarchS).press=null;else if(s.kind==='wake')(s as WakeS).press={};else if(s.kind==='hand')(s as HandS).finger=null;else if(s.kind==='cab')drop(s as CabS,null);else if(s.kind==='mark')(s as MarkS).draw=null;else if(s.kind==='up'){(s as UpS).point=null;(s as UpS).hold=false}else if(s.kind==='ride'){(s as RideS).touch=null;(s as RideS).foot=0}else if(s.kind==='bus')(s as BusS).draw=null;else if(s.kind==='roof'){const r=s as RoofS;r.from=null;r.held=false;r.thumb=null}else if(s.kind==='stall')(s as StallS).grab=null;else if(s.kind==='swap'){const p=s as SwapS;p.touch=null;p.swipe=[];p.pull=0}else if(s.kind==='toss'){const p=s as TossS;p.draw=null;p.pull=null}else if(s.kind==='paw'){const p=s as PawS;p.finger=null;p.stroke=null}else if(s.kind==='cloth')(s as ClothS).aim=null;else if(s.kind==='mosaic')(s as MosaicS).hand=null;else if(s.kind==='press'){const p=s as PressS;p.grab=null;p.ang=null}else if(s.kind==='capo')release(s as CapoS)}} />}
-        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: (kind === 'run' && (c.id !== 'back' || (s as RunS).way !== 'leave')) || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (!on && (cancelled || flow.paused)) { letGo(s); return } if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
+        playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={letGo} />}
+        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: (kind === 'run' && (c.id !== 'back' || (s as RunS).way !== 'leave')) || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (!on && (cancelled || flow.paused)) { letGo(); return } if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
         onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
         hint={playing ? w(d.words(s).goal) : null} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />
@@ -250,7 +248,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
         {kind === 'frisk' && friskDots(s as FriskS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.spot} data-on={d.on} style={{left: g.x * 100 + '%', top: g.y * 100 + '%'}} /> })}
         {kind === 'sneak' && sneakPins(s as SneakS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.hear} data-what={d.what} style={{left: `${Math.min(0.94, Math.max(0.06, g.x)) * 100}%`, top: `${Math.min(0.86, Math.max(0.1, g.y)) * 100}%`}}>{d.what === 'come' ? '' : d.what === 'hey' ? '!' : '?'}</span> })}
         {kind === 'wake' && (s as WakeS).phase === 'count' && <span className={css.count} data-dark={clockOf(s as WakeS) === null}>{clockOf(s as WakeS) ?? '·'}</span>}
-        {bark && <p className={css.say} key={bark.key} data-life="act-say" data-behind={!heard} data-feet={feet || undefined} style={heard ? {left: `${Math.min(0.67, Math.max(0.33, mouth!.x)) * 100}%`, top: `${mouth!.y * 100}%`} : undefined}>{w(bark.key)}</p>}
+        {bark && <p className={css.say} key={bark.key} data-life="act-say" data-behind={!heard} data-feet={feet || undefined} data-under={under || undefined} style={heard ? {left: `${Math.min(0.67, Math.max(0.33, mouth!.x)) * 100}%`, top: `${mouth!.y * 100}%`} : undefined}>{w(bark.key)}</p>}
         {/* where the voice is: it is found with the thumb, and it does not stay */}
         {kind === 'roof' && (s as RoofS).phase === 'line' && (s as RoofS).swap <= 0 && <span className={css.voice} data-on={(s as RoofS).clear > 0.36} style={{left: (s as RoofS).spot.x * 100 + '%', top: (s as RoofS).spot.y * 100 + '%', '--k': String((s as RoofS).clear), '--arm': String(1 - (s as RoofS).tired)} as CSSProperties}><i /></span>}
         {busPin?.front && <span className={css.bus} style={{insetInlineStart: `${Math.min(0.9, Math.max(0.1, busPin.x)) * 100}%`, insetBlockStart: `${Math.min(0.7, Math.max(0.14, busPin.y)) * 100}%`}} data-late={busLeft <= 5}>{`0:${String(Math.ceil(busLeft)).padStart(2, '0')}`}</span>}

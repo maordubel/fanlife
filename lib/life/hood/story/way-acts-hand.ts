@@ -38,8 +38,8 @@ const HAND: Readonly<Record<string, string>> = {
   'fen-agreed-ring/describe': 'touchline-mic terrace-echo', 'fen-agreed-ring/three-sounds': 'terrace-echo touchline-mic', 'coach-step-back/the-touchline': 'touchline-mic four-sightlines',
   'life-the-song/the-pause': 'encore-beat terrace-echo', 'r-dist-s4/the-board': 'spot-the-shirt touchline-mic', 'r-create-s2/listen-first': 'terrace-echo encore-beat', 'r-create-s4/the-pitch-side': 'terrace-echo encore-beat',
   'home-two-bars/the-phrase': 'banner-crew', 'home-two-bars/the-hand': 'terrace-echo radio-dial', 'cup-static/next-door': 'radio-dial terrace-echo', 'ata-the-window/whistle': 'terrace-echo radio-dial',
-  'par-when-to-cheer/aloud': 'terrace-echo radio-dial', 'zri-six-marks/sync': 'terrace-echo radio-dial', 'cel-postcard/record': 'terrace-echo radio-dial', 'their-first/early-for-the-song': 'terrace-echo encore-beat',
-  'gang-after-loss/the-joke': 'terrace-echo three-yeses', 'the-promise/both-halves': 'ticket-desk terrace-echo',
+  'par-when-to-cheer/aloud': 'terrace-echo radio-dial', 'zri-six-marks/sync': 'terrace-echo radio-dial', 'cel-postcard/record': 'phone-call', 'their-first/early-for-the-song': 'terrace-echo encore-beat',
+  'gang-after-loss/the-joke': 'terrace-echo three-yeses', 'the-promise/both-halves': 'keepsake-give',
   // the cloth and the paper
   'stp-low-window/far-holder': 'banner-crew', 'stp-low-window/grips': 'banner-crew', 'r-abroad-s4/the-banner': 'tifo-mosaic cuff-roll',
   'r-ter-s2/ask-the-team': 'tifo-mosaic banner-crew', 'stp-ink-runs/skip-letter': 'tifo-mosaic chalk-goal', 'stp-black-card/fold': 'tifo-mosaic chalk-goal',
@@ -51,20 +51,20 @@ const HAND: Readonly<Record<string, string>> = {
   'dads-stories/write-them': 'programme-hunt ticket-desk', 'the-calendar/the-big-ones': 'programme-hunt drawer-pull', 'local-par/slip': 'programme-hunt ticket-desk', 'par-when-to-cheer/board': 'programme-hunt spot-the-shirt',
   'zri-through-the-window/map': 'programme-hunt four-journeys', 'zri-through-the-window/ask': 'programme-hunt drawer-pull', 'raj-after-a-loss/pick-a-moment': 'programme-hunt drawer-pull',
   // chalk, and what is proved
-  'par-after-the-lead/rub-out': 'chalk-goal', 'par-chalk/stones': 'chalk-goal tile-flick', 'par-empty-side/leave-room': 'chalk-goal ticket-desk', 'ata-first-page/draw': 'chalk-goal drawer-pull', 'raj-after-a-loss/let-dad': 'chalk-goal radio-dial',
+  'par-after-the-lead/rub-out': 'chalk-goal', 'par-chalk/stones': 'chalk-goal tile-flick', 'par-empty-side/leave-room': 'chalk-goal ticket-desk', 'ata-first-page/draw': 'chalk-goal', 'raj-after-a-loss/let-dad': 'chalk-goal radio-dial',
   'drive-the-theory/quiz-me': 'ticket-desk three-yeses', 'midweek-game/ref-it': 'chalk-goal kit-detective', 'f21-place/both': 'chalk-goal ticket-desk', 'gang-results/test-him': 'kit-detective spot-the-shirt chalk-goal',
   'the-coupon/guess': 'programme-hunt kit-detective', 'crowd-the-work/two-volunteers': 'kit-detective three-yeses', 'the-road/the-list': 'ticket-desk find-my-people', 'away-abroad/the-organised-trip': 'ticket-desk find-my-people',
-  'r-story-s1/the-sources': 'ticket-desk programme-hunt', 'ul06-gate/review': 'ticket-desk drawer-pull', 'r-abroad-s4/a-match-there': 'ticket-desk coin-count', 'intl-names/ask-the-hosts': 'ticket-desk three-yeses', 
+  'r-story-s1/the-sources': 'ticket-desk programme-hunt', 'ul06-gate/in': 'pocket-check ticket-desk', 'ul06-gate/review': 'ticket-desk drawer-pull', 'r-abroad-s4/a-match-there': 'ticket-desk coin-count', 'intl-names/ask-the-hosts': 'ticket-desk three-yeses', 
   'hpt-final/tickets': 'ticket-desk pocket-check', 'hpt-rotterdam/promise': 'ticket-desk drawer-pull', 'hpt-but-we-won/with-friend': 'ticket-desk find-my-people', 'aek-return-it/tear': 'ticket-desk find-my-people', 'raj-stamp/by-hand': 'ticket-desk find-my-people',
   'raj-stamp/stamp': 'ticket-desk coin-count', 'raj-changed-hand/her-choice': 'ticket-desk keepsake-give', 'zri-two-witnesses/two-sided': 'ticket-desk drawer-pull', 'zri-two-witnesses/a-line-each': 'ticket-desk keepsake-give', 'oly-hands-up/stand': 'ticket-desk pocket-check',
   'local-aek/small-pen': 'ticket-desk programme-hunt', 'found-whistle/the-team-sheet': 'ticket-desk programme-hunt', 
   'agent-last-chair/declare': 'ticket-desk three-yeses', 'street-two-witnesses/two-calendars': 'kit-detective ticket-desk', 'm24-two-tickets/knock': 'ticket-desk pocket-check', 
   // the telephone, and the radio
-  'dads-last-away/call-the-old-crew': 'phone-call three-yeses', 'the-key/call-them-in': 'phone-call', 'nobody-went-home/ring-them': 'phone-call find-my-people', 'f23-not-kept/call': 'phone-call',
+  'dads-last-away/call-the-old-crew': 'phone-call', 'the-key/call-them-in': 'phone-call', 'nobody-went-home/ring-them': 'phone-call find-my-people', 'f23-not-kept/call': 'phone-call',
   'r-way-s3/the-phone': 'phone-call coin-count', 'pao-call-me/wait-call': 'phone-call radio-dial', 'fen-unsent/call-now': 'phone-call', 'street-taxi/call-home': 'phone-call coin-count', 'raj-two-sides/relay': 'phone-call',
   'fen-breaths/hand-the-line': 'phone-call keepsake-give', 'sponsor-second/step-outside': 'concourse-walk', 'hall-on-air/walking': 'phone-call four-journeys', 'away-the-list/both-riders': 'phone-call three-yeses',
   'the-drift/his-door': 'phone-call four-journeys', 'ul08-loud-one/repair': 'three-yeses phone-call', 'ul08-loud-one/own': 'keepsake-give phone-call', 'r-abroad-s3/the-old-crowd': 'cup-table', 
-  'life-three-chairs/the-lift': 'phone-call find-my-people', 'r-abroad-s2/the-laptop': 'radio-dial phone-call', 'radio-aerial/fix': 'radio-dial drawer-pull', 'hall-on-air/stop': 'terrace-echo radio-dial', 'player-recording/the-deck': 'radio-dial drawer-pull', 'radio-clean-channel/the-cable': 'kit-detective pocket-check',
+  'life-three-chairs/the-lift': 'phone-call find-my-people', 'r-abroad-s2/the-laptop': 'radio-dial phone-call', 'radio-aerial/fix': 'radio-dial drawer-pull', 'hall-on-air/stop': 'touchline-mic', 'player-recording/the-deck': 'radio-dial drawer-pull', 'radio-clean-channel/the-cable': 'radio-dial',
   'm16-twenty-seconds/cassette': 'radio-dial touchline-mic', 'aek-other-room/now': 'radio-dial phone-call', 'aek-other-room/verify': 'radio-dial keepsake-give', 'press-shorter/the-waveform': 'radio-dial fanzine-deadline', 'fen-side-a/cut': 'radio-dial one-exposure', 'fen-side-a/leave-room': 'radio-dial terrace-echo',
   'raj-changed-hand/record': 'radio-dial drawer-pull', 'fen-dads-side/neighbours': 'radio-dial keepsake-give', 'fen-dads-side/record': 'radio-dial programme-hunt', 'zri-six-marks/voice': 'radio-dial phone-call', 'local-par/turn-over': 'radio-dial drawer-pull', 'r-story-s4/the-tape': 'radio-dial drawer-pull',
   'ul06-gate/radio': 'radio-dial', 'zri-the-coat/radio-outside': 'radio-dial phone-call', 'hpt-rotterdam/wait': 'radio-dial spot-the-shirt', 
@@ -125,7 +125,7 @@ const HAND: Readonly<Record<string, string>> = {
   'intl-two-languages/the-desk': 'late-shift', 'kiosk-shift/the-round': 'four-journeys platform-run', 'kiosk-till/the-till': 'coin-count late-shift', 'kit-albums/flip': 'sticker-triangle packet-open',
   'kit-bag/ask': 'spot-the-shirt', 'kit-bag/saucer': 'coin-count', 'kit-close-the-bag/the-log': 'ticket-desk pocket-check', 'kit-wear-it/kit-room': 'kit-detective ticket-desk',
   'last-knock/knock': 'ticket-desk keepsake-give', 'last-knock/second-knock': 'keepsake-give pocket-check', 'lead-the-way/main-street': 'dads-pace four-journeys', 'lead-the-way/sweets': 'coin-count spot-the-shirt',
-  'liaison-explain/both-gates': 'concourse-walk four-sightlines', 'liaison-explain/the-notice': 'ticket-desk', 'liaison-verify/by-phone': 'phone-call', 'liaison-verify/in-person': 'concourse-walk find-my-people',
+  'liaison-explain/both-gates': 'concourse-walk four-sightlines', 'liaison-explain/the-notice': 'fanzine-deadline', 'liaison-verify/by-phone': 'phone-call', 'liaison-verify/in-person': 'concourse-walk find-my-people',
   'life-adaptor/leave-one': 'keepsake-give drawer-pull', 'life-three-chairs/the-chairs': 'keepsake-give lost-scarf', 'local-pao/align': 'kit-detective ticket-desk', 'local-pao/phone': 'phone-call',
   'loyal-paint/the-stop': 'platform-run find-my-people', 'loyal-taxi/the-cafe': 'radio-dial coin-count', 'loyal-waited/put-the-bag-down': 'pocket-check keepsake-give', 'm03-rafis-bank/count': 'kit-detective',
   'm03-rafis-bank/reserve': 'kit-detective', 'm04-last-square/first-in-line': 'find-my-people sticker-triangle', 'm05-gold/ask-first': 'drawer-pull', 'm05-gold/pocket': 'pocket-check',
@@ -158,7 +158,7 @@ const HAND: Readonly<Record<string, string>> = {
   'train-two-names/dads-fence': 'four-sightlines touchline-mic', 'turn-boardroom/the-old-crew': 'find-my-people', 'turn-to-duty/face-him': 'cuff-roll keepsake-give',
   'turn-to-duty/two-shifts': 'late-shift crate-shift', 'ul02-marker/home': 'radio-dial drawer-pull phone-call', 'ul03-torn-scarf/return': 'lost-scarf keepsake-give', 'ul04-shove/beside': 'dads-pace concourse-walk',
   'ul04-shove/distance': 'phone-call cuff-roll', 'ul04-shove/steward': 'find-my-people touchline-mic', 'ul05-banner/refuse': 'dads-pace four-journeys', 'ul05-banner/took-part': 'ticket-desk three-yeses',
-  'ul06-gate/accept': 'drawer-pull dads-pace', 'ul07-dads-car/own-it': 'keepsake-give ticket-desk', 'ul07-dads-car/quiet': 'dads-pace four-journeys', 'ul07-dads-car/sit': 'pocket-check dads-pace',
+  'ul06-gate/accept': 'drawer-pull dads-pace', 'ul07-dads-car/own-it': 'keepsake-give ticket-desk', 'ul07-dads-car/quiet': 'dads-pace concourse-walk', 'ul07-dads-car/sit': 'lost-scarf',
   'ul08-loud-one/not-mine': 'ticket-desk three-yeses', 'ul09-split/match': 'terrace-echo four-sightlines', 'ul09-split/neutral': 'four-sightlines find-my-people', 'ul10-interview/read': 'ticket-desk drawer-pull',
   'monday-colours/under': 'cuff-roll pocket-check',
   'handed-on/let-them-choose': 'drawer-pull shirt-memory pocket-check',
@@ -180,6 +180,9 @@ const HAND: Readonly<Record<string, string>> = {
   'zri-which-cup/unpick': 'cuff-roll',
   'f03-window/without': 'shirt-memory drawer-pull',
   'agent-last-chair/away-from-the-pen': 'shirt-rescue crate-shift',
+  // from the review of the mini-games' own chat (24.12.2026), each read beside its line; the coupon is filled in one chapter and checked in the next
+  'md03-warmup/keeper': 'four-sightlines', 'the-only-bus/refuse': 'find-my-people', 'hta-cup-stall/hand-it-over': 'late-shift concourse-walk', 'the-road/the-fare': 'coin-count drawer-pull', 'life-tuesday/the-meal': 'cup-table keepsake-give', 'display-second-half/teach-the-signal': 'encore-beat', 'cel-postcard/mix': 'touchline-mic terrace-echo', 'par-you-explain/two-columns': 'fanzine-deadline',
+  'no-ticket-money/coupon': 'kit-detective', 'the-end-money/coupon': 'kit-detective', 'nobody-went-home-money/coupon': 'kit-detective',
 }
 
 const list = (s: string): readonly ActId[] => s.split(' ') as ActId[]

@@ -242,12 +242,21 @@ export function complicationTalk(m: Mission, state?: StoryState): TalkScript | n
   return {who: m.giver, start: 'c', narration: true, nodes: {c: {id: 'c', who: m.giver, line: state ? remembered(state, k) : k, mood: 'surprised', choices: m.complication.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:answer:${c.id}` as const}))}}}
 }
 
+const playedIt = (m: Mission, play: StoryPlay): boolean => { const a = play.state.flags[`act:${m.id}`]; return a !== undefined && a !== 'left' }
+/** his last step was done before the game was (he walked away from the call and came back to it): its turn is still owed before the end */
+export function owesTurn(play: StoryPlay): Mission | null {
+  const m = play.plan && !play.choice && !play.asked ? missionById(play.plan.split('/')[0]!) : null
+  return m?.turnAfterGame && m.complication && playedIt(m, play) ? m : null
+}
+
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */
 export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null {
   if (!play.plan || play.choice || play.asked || run.job !== 'active') return null
   const m = missionById(play.plan.split('/')[0]!)
   const j = run.level.hood!.jobs[0]
   if (!m?.complication || !j) return null
+  // a turn about the game waits for the game (`act:<mission>`: how it went), and is not put to one who would not play it
+  if (m.turnAfterGame && !playedIt(m, play)) return null
   return run.sim.step > j.from && run.sim.step < j.from + j.steps ? m : null
 }
 
@@ -355,7 +364,7 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   const [id, approach] = play.plan.split('/') as [string, string]
   const mission = missionById(id)!
   const out = resolve(play.state, play.choice ?? undefined)
-  const choice = mission.complication ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
+  const choice = mission.complication && !(mission.turnAfterGame && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
   const next = newPlay(commitMatchday(out.state, mission, approach))
   syncOffers(run, sl, next)

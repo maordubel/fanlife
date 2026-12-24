@@ -261,7 +261,7 @@ export function drawPanes(o: PictureKit): ActPicture {
   const palm = new THREE.Vector3(), axis = new THREE.Vector3(), other = new THREE.Vector3()
 
   let asked: Promise<unknown> | null = null, now: House | null = null
-  function need(): Promise<unknown> { return asked ??= bench.dress(folk).then(() => { for (const im of [...folk.step, ...folk.up]) if (im.userData.in && !im.userData.pane) { litBy(im.material, -1); im.userData.pane = true } }) }
+  function need(): Promise<unknown> { return asked ??= bench.dress(folk).then(() => { for (const im of [...folk.step, ...folk.up]) if (im.userData.in && !im.userData.pane) { for (const m of [im.material].flat()) litBy(m, -1); im.userData.pane = true } }) }
   /** the sofa he and his friend have between them: a thing of its own, because it is what moves */
   function wantCouch(): void { if (couchAsked) return; couchAsked = true; waits.push(loadProp('sofa').then(x => { if (x) stand(x, {u: 0, v: 0, yaw: Math.PI, s: [0.66, 0.78, 0.78]}, -1, couch) })) }
 
