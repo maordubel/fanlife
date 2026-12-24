@@ -18,6 +18,8 @@ export const SET_THINGS: readonly SetThing[] = [
   {id: 'stand-l', kind: 'stand', x0: 0.95, x1: 1.45, y0: 0.12, y1: 0.6, h: 1.75}, {id: 'stand-r', kind: 'stand', x0: 5.15, x1: 5.65, y0: 0.12, y1: 0.6, h: 1.75},
   {id: 'fanzines', kind: 'stand', x0: 0.32, x1: 0.92, y0: 2.0, y1: 3.2, h: 1.7},
   {id: 'table', kind: 'table', x0: 1.15, x1: 2.35, y0: 2.0, y1: 5.4, h: 0.9},
+  // the tall glass on the last pillar before the heritage wall (`shop_set.py`): the look in the mirror stands before it
+  {id: 'mirror', kind: 'mirror', x0: 0.1, x1: 0.17, y0: 8.0, y1: 8.6, h: 2},
   {id: 'piles-l', kind: 'shelf', x0: 0.2, x1: 0.62, y0: 5.2, y1: 7.9, h: 2.4},
   {id: 'case', kind: 'table', x0: 3.4, x1: 4.15, y0: 6.0, y1: 7.1, h: 0.74},
   {id: 'rack', kind: 'rack', x0: 5.6, x1: 6.6, y0: 1.2, y1: 4.9, h: 1.8}, {id: 'rack-b', kind: 'rack', x0: 5.9, x1: 6.6, y0: 5.5, y1: 9.1, h: 1.8},
@@ -73,6 +75,31 @@ export const SET_SLOTS: readonly SetSlot[] = [
   {id: 'nail-4', kind: 'frame', x: 0.15, y: 8.9, z: 1.45, face: 1.5708, w: 0.55, h: 0.65, stand: {x: 1.13, y: 8.9}},
   {id: 'oak-1', kind: 'fold', x: 3.945, y: 6.3, z: 0.74, face: 3.1416, w: 0.34, h: 0.3, stand: {x: 3.775, y: 5.4}, lead: true, deep: 3},
   {id: 'oak-2', kind: 'cap', x: 3.605, y: 6.8, z: 0.74, face: 0.0, w: 0.3, h: 0.25, stand: {x: 3.775, y: 7.7}, lead: true},
+]
+
+/**
+ * The stock behind the slots: the full rails, the piles on the boards, the heads on the shelves, the two forms in the
+ * window. It is the shop's own goods again (what is on the slots, drawn by the goods module), never a shape of its own: the
+ * set was baked with nameless shirts and stacks there, and `BAKED_STOCK` says which of its boxes are taken out.
+ */
+export type SetStock = {kind: 'rail' | 'pile' | 'head' | 'dress'; x: number; y: number; z: number; face: number; n: number}
+const along = (a: number, b: number, step: number) => Array.from({length: Math.floor((b - a) / step) + 1}, (_, k) => a + k * step), QUARTER = Math.PI / 2, LANE = -Math.PI + 0.87
+export const SET_RAILS: readonly {x: number; z: number; y0: number; y1: number}[] = [{x: SET.W - 0.36, z: 1.78, y0: 1.2, y1: 5.2}, {x: SET.W - 0.36, z: 1.78, y0: 5.6, y1: 9}, {x: SET.W - 0.66, z: 1.06, y0: 1.3, y1: 4.8}]
+export const SET_STOCK: readonly SetStock[] = [
+  {kind: 'dress', x: 1.2, y: 0.35, z: 1.59, face: Math.PI, n: 1}, {kind: 'dress', x: 5.4, y: 0.35, z: 1.59, face: Math.PI, n: 1},
+  ...SET_RAILS.flatMap(r => along(r.y0 + 0.08, r.y1 - 0.06, 0.16).map((y): SetStock => ({kind: 'rail', x: r.x, y, z: r.z, face: LANE, n: 1}))),
+  ...[0, 1, 2, 3].flatMap(k => [1.45, 2.05].map((x, j): SetStock => ({kind: 'pile', x, y: 2.4 + k * 0.82, z: 0.46, face: QUARTER, n: 5 + (k + j) % 3}))),
+  ...[0.18, 0.63, 1.08, 1.53, 1.98].flatMap((z, b) => [0, 1, 2, 3, 4, 5].filter(i => !((b === 2 || b === 3) && (i === 1 || i === 3))).map((i): SetStock => ({kind: 'pile', x: 0.43, y: 5.45 + i * 0.43, z, face: QUARTER, n: 4 + (i * 2 + b) % 5}))),
+  ...[0.33, 0.88, 1.43, 1.98].flatMap((z, b) => [0, 1, 2, 3].filter(i => !(b === 2 && (i === 1 || i === 2))).map((i): SetStock => ({kind: 'pile', x: 0.5 + i * 0.37, y: 10.76, z, face: Math.PI, n: 3 + (i + b) % 4}))),
+  {kind: 'pile', x: 3.605, y: 6.3, z: 0.74, face: Math.PI, n: 5}, {kind: 'pile', x: 3.945, y: 6.8, z: 0.74, face: 0, n: 4}, {kind: 'pile', x: 3.775, y: 6.55, z: 0.21, face: QUARTER, n: 6},
+  ...[0, 1, 2, 3, 4, 5, 6].flatMap(k => [1.42, 1.75, ...(k === 6 ? [2.1] : [])].map((x): SetStock => ({kind: 'head', x, y: 2.28 + k * 0.45, z: 0.91, face: QUARTER, n: 1}))),
+  ...along(0, 11, 1).map((k): SetStock => ({kind: 'head', x: 6.44, y: 3.37 + k * 0.48, z: 2.58, face: -QUARTER, n: 1})),
+  ...[0, 1, 2, 3, 4, 5].map((i): SetStock => ({kind: 'head', x: 0.41, y: 5.45 + i * 0.43, z: 2.38, face: QUARTER, n: 1})),
+  ...[0, 1, 2, 3].map((i): SetStock => ({kind: 'head', x: 0.5 + i * 0.37, y: 10.75, z: 2.53, face: Math.PI, n: 1})),
+]
+/** where the bake's own shirts, stacks and caps stand in its `goods` mesh: [x0, x1, y0, y1, z0, z1] in the set (its scarves, flags and curtain stay) */
+export const BAKED_STOCK: readonly (readonly [number, number, number, number, number, number])[] = [
+  [5.4, 6.6, 0.9, 9.3, 0.1, 1.86], [6.1, 6.6, 1, 9.5, 2.56, 2.95], [1.05, 2.45, 1.9, 5.5, 0.44, 1.3], [0.1, 0.75, 5.1, 8, 0.15, 2.8], [0.3, 1.85, 10.45, 11, 0.3, 2.9], [3.3, 4.25, 5.9, 7.2, 0.745, 1.2], [3.35, 4.2, 6.2, 6.9, 0.215, 0.69], [0.8, 1.6, 0.05, 0.7, 1, 1.605], [5, 5.8, 0.05, 0.7, 1, 1.605],
 ]
 
 /**

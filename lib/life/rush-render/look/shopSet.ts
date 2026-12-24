@@ -1,3 +1,4 @@
+import {BAKED_STOCK} from '@/lib/life/hood/places/shopSet'
 import * as THREE from 'three'
 import {roomEnv} from './surfaces'
 import {wallArt} from './wallArt'
@@ -74,7 +75,24 @@ const tex = (url: string, srgb: boolean) => new Promise<THREE.Texture | null>(re
 }, undefined, () => res(null)))
 
 /** `lit`: how bright the baked light reads (1: the median surface shows its own colour at ~0.8) */
-export const loadShopSet = (lite: boolean, lit = 1) => loadBakedSet('shop-fanlife', SHOP_SET_GROUPS, lite, lit)
+export const loadShopSet = (lite: boolean, lit = 1, red: string | null = null) => loadBakedSet('shop-fanlife', SHOP_SET_GROUPS, lite, lit, null, null, red)
+/** the bake's nameless shirts, stacks and caps come out of its `goods`: the shop's own stand there (places/shopSet.ts, look/shopGoods.ts) */
+function bareGoods(geo: THREE.BufferGeometry, world: THREE.Matrix4): void {
+  const P = geo.attributes.position!, I = geo.index; if (!I) return
+  const v = new THREE.Vector3(), keep: number[] = []
+  for (let i = 0; i < I.count; i += 3) { let x = 0, y = 0, z = 0; for (let q = 0; q < 3; q++) { v.fromBufferAttribute(P, I.getX(i + q)).applyMatrix4(world); x += v.x / 3; z += v.y / 3; y -= v.z / 3 }
+    if (!BAKED_STOCK.some(b => x > b[0] && x < b[1] && y > b[2] && y < b[3] && z > b[4] && z < b[5])) keep.push(I.getX(i), I.getX(i + 1), I.getX(i + 2)) }
+  geo.setIndex(keep)
+}
+/** the set was baked with FAN LIFE's red cloth on its shelves; where red is a rival's, the cloth is this club's own. The red
+ *  of the bake (#c8102e) has more blue than green in it, the wood and the brick more green than blue: only the cloth turns */
+function clothOf(m: THREE.MeshBasicMaterial, hex: string): void {
+  const c = new THREE.Color(hex), top = Math.max(c.r, c.g, c.b, 0.02), cloth = {value: new THREE.Vector3(c.r, c.g, c.b).multiplyScalar(Math.min(1, 0.5 / top + 0.5))}
+  m.onBeforeCompile = sh => { sh.uniforms.cloth = cloth
+    sh.fragmentShader = 'uniform vec3 cloth;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  { vec3 q = diffuseColor.rgb; float lo = max(q.g, q.b), red = max(0., q.r - lo) * smoothstep(-.012, .004, q.b - q.g); if (red > .002) diffuseColor.rgb = vec3(q.r - red, q.g, q.b) + cloth * red * 1.15; }`) }
+  m.customProgramCacheKey = () => 'shop-cloth-1'
+}
 export async function loadHomeSet(lite: boolean, lit = 0.74): Promise<ShopSet | null> {
   // the flat's terrazzo (ambientCG Terrazzo005, the rooms kit's CC0 set: 1.6 m a tile) over the baked floor
   const [color, plaster, normal] = await Promise.all([tex(`${SHOP_SET_ROOT}terrazzo-il-color-1024.webp`, true), tex('/life/town/tex/scn/plaster/basecolor-512.webp', true), lite ? Promise.resolve(null) : tex(`${SHOP_SET_ROOT}terrazzo-il-normal-1024.webp`, false)])
@@ -116,7 +134,7 @@ function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
 /** a baked Blender set by its file tag and its baked groups (anything else in the file is glass or a mirror) */
 /** a tiled floor laid over a set's `floor` group (its colour and relief at full sharpness, `metres` a tile) */
 export type FloorTiles = {color: THREE.Texture; normal?: THREE.Texture; metres: number}
-export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1, floorTiles?: FloorTiles | null, detail?: ShellDetail | null): Promise<ShopSet | null> {
+export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1, floorTiles?: FloorTiles | null, detail?: ShellDetail | null, red?: string | null): Promise<ShopSet | null> {
   if (typeof window === 'undefined') return null
   const maps = groups.flatMap(g => DRAWN_MAPS.map(m => [g, m] as const))
   const extra = floorTiles ? OPTIONAL_GROUPS : []
@@ -140,6 +158,7 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     const name = (Array.isArray(src.material) ? src.material[0]! : src.material).name.replace(`${tag}.`, '')
     if (name === 'front') continue
     const geo = src.geometry
+    if (tag === 'shop-fanlife' && name === 'goods') bareGoods(geo, src.matrixWorld)
     owned.push(geo)
     tris += (geo.index ? geo.index.count : geo.attributes.position!.count) / 3
     let m: THREE.Material
@@ -153,7 +172,7 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     }
     /* unlit: the baked light is the room's whole light (the live lamps and the street's sun would light it twice and burn
        it white, frames run 51080113938); the colour reads as the Blender render's */
-    else if (t) { const b = new THREE.MeshBasicMaterial({map: t.albedo, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit}); if (detail && name === 'shell') detailShell(b, detail, floorY); m = b }
+    else if (t) { const b = new THREE.MeshBasicMaterial({map: t.albedo, lightMap: t.light, lightMapIntensity: 2 * Math.PI * 0.8 * lit}); if (detail && name === 'shell') detailShell(b, detail, floorY); else if (red && name !== 'shell') clothOf(b, red); m = b }
     else if (name === 'mirror') m = new THREE.MeshStandardMaterial({color: '#c9d2d6', roughness: 0.16, metalness: 0.45, emissive: '#77838a', emissiveIntensity: 0.55, envMap: roomEnv(), envMapIntensity: 1.1}) /* with nothing to mirror a polished sheet is black */
     else m = new THREE.MeshStandardMaterial({color: '#cfe0ea', transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.1, depthWrite: false})
     m.name = `${tag}.${name}`

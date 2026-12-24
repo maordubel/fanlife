@@ -21524,5 +21524,11 @@
 "story.turn.hta-sixteen-years.elsewhere": "הבעיטה האחרונה, ברדיו על שקט. אין פה את מי לחבק.",
 "story.turn.hta-sixteen-years.elsewhere.tell-it": "תגיד את זה בקול",
 "story.turn.hta-sixteen-years.elsewhere.let-him-hear": "תפתח חלון ותגביר",
-"story.turn.hta-sixteen-years.elsewhere.turn-away": "תסובב את הרדיו לקיר"
+"story.turn.hta-sixteen-years.elsewhere.turn-away": "תסובב את הרדיו לקיר",
+"hood.shop.item.print.tee": "חולצת {design}",
+"hood.shop.item.print.sweat": "סווטשירט {design}",
+"hood.shop.item.print.bucket": "כובע באקט {design}",
+"hood.shop.kind.house": "עיצוב של FAN LIFE",
+"hood.ward.shop": "מחנות FAN LIFE",
+"hood.ward.off": "הורד"
 }
