@@ -215,8 +215,10 @@ export function tapLayer(s: SprayState): SprayEvent[] {
 }
 
 export type SprayResult = {grade: 'clean' | 'part' | 'out'; cover: [number, number, number]; spill: number; drips: number}
+/** less than this of every layer is no paint to speak of */
+const BARE = 0.05
 /** he left before paint went up: neither the picture kept of the wall nor the wall itself has any to speak of */
-export const bareWall = (r: Pick<SprayResult, 'cover'>, decal: string): boolean => !/[1-9]/.test(decal) && Math.max(...r.cover) < 0.05
+export const bareWall = (r: Pick<SprayResult, 'cover'>, decal: string): boolean => !/[1-9]/.test(decal) && Math.max(...r.cover) < BARE
 /** how the piece came out: every layer on its part (clean), some (part), or the paint ran out before the outline was up (out) */
 export function sprayResult(s: SprayState): SprayResult {
   const cover = ([0, 1, 2] as Layer[]).map(l => layerCover(s, l)) as [number, number, number]
@@ -228,10 +230,16 @@ export function sprayResult(s: SprayState): SprayResult {
 
 /** the piece, kept with the life: a 12×8 picture, one character a cell (0 bare, 1–3 the top layer there) */
 export function decalOf(s: SprayState): string {
+  // a faint piece is still a piece: when no cell is well covered but the wall is not bare, its strongest marks are the picture
+  const pic = decalAt(s, 0.3); if (/[1-9]/.test(pic) || Math.max(layerCover(s, 0), layerCover(s, 1), layerCover(s, 2)) < BARE) return pic
+  for (let least = 0.15; least > 0.004; least /= 2) { const faint = decalAt(s, least); if (/[1-9]/.test(faint)) return faint }
+  return pic
+}
+function decalAt(s: SprayState, least: number): string {
   const W = 12, H = 8, out: string[] = []
   for (let j = 0; j < H; j++) { let row = ''; for (let i = 0; i < W; i++) {
     let top = 0
-    for (const l of [2, 1, 0] as Layer[]) { let sum = 0, n = 0; for (let y = Math.floor(j * SPRAY_H / H); y < Math.floor((j + 1) * SPRAY_H / H); y++) for (let x = Math.floor(i * SPRAY_W / W); x < Math.floor((i + 1) * SPRAY_W / W); x++) { sum += s.paint[l]![y * SPRAY_W + x]!; n++ } if (n && sum / n > 0.3) { top = l + 1; break } }
+    for (const l of [2, 1, 0] as Layer[]) { let sum = 0, n = 0; for (let y = Math.floor(j * SPRAY_H / H); y < Math.floor((j + 1) * SPRAY_H / H); y++) for (let x = Math.floor(i * SPRAY_W / W); x < Math.floor((i + 1) * SPRAY_W / W); x++) { sum += s.paint[l]![y * SPRAY_W + x]!; n++ } if (n && sum / n > least) { top = l + 1; break } }
     row += String(top) } out.push(row) }
   return out.join('/')
 }

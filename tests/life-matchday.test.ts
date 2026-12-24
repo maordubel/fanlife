@@ -66,6 +66,10 @@ describe('LIFE · the hand press', () => {
     expect([0, 0.3, 1, 2].map(speed => voice({speed}))).toEqual(['still', 'slow', 'fine', 'fast'])
   })
   it('what he printed is the paper that falls the next day', () => { const r = PRESS_DEF.result(play<PressS>(PRESS_DEF, PRESS_NIGHT, 5, (s, i) => { if (i % 12 === 0) PRESS_DEF.tap(s) })); expect(Number(r.flags['display:snow'])).toBeGreaterThan(0); expect(['clean', 'patchy']).toContain(r.flags['act:print-room:print']) })
+  it('a night that ends before the first cut leaves the sack empty, however good the sheets are', () => {
+    const s = PRESS_DEF.start({act: PRESS_NIGHT, seed: 5, level: 0}) as PressS; Object.assign(s, {phase: 'done', done: true, fed: PRESS.sheets, good: PRESS.sheets, cuts: 0})
+    const r = PRESS_DEF.result(s); expect(r.flags['act:print-room:print']).toBe('uncut'); expect(r.flags['display:snow']).toBe(0); expect((PRESS_DEF.scene(s) as {few: number | null}).few).toBe(0)
+  })
 })
 
 describe('LIFE · the one with his back to the pitch', () => {

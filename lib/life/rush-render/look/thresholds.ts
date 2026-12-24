@@ -16,6 +16,7 @@
  * The host already plays the door's sound when he crosses (`HoodHost → cue('door')`).
  */
 import * as THREE from 'three'
+import {leafPaint, leafTexture} from './doorLeaf'
 
 export type DoorKind = 'wood' | 'glass' | 'painted' | 'steel'
 export type Doorway = {
@@ -65,6 +66,13 @@ export function dressThresholds(c: {
     painted: {leaf: keep(std('#6b5a48', {roughness: 0.6})), frame: keep(std('#3a3d44', {roughness: 0.5})), pane: keep(std('#cfe0e8', {roughness: 0.1, transparent: true, opacity: 0.5}))},
     steel: {leaf: keep(std('#a8222c', {roughness: 0.5, metalness: 0.3})), frame: keep(std('#5c1a20', {roughness: 0.5, metalness: 0.3}))},
   }
+  // a drawn leaf wants a street: tests and servers keep the plain board
+  const drawn = new Map<string, THREE.Material>(), leafOf = (d: Doorway): THREE.Material => {
+    if (d.kind === 'glass' || typeof document === 'undefined') return M(d.kind).leaf
+    const paint = d.kind === 'steel' ? '#a8222c' : d.kind === 'wood' ? '#6a4329' : leafPaint(d.id), key = d.kind + paint
+    let m = drawn.get(key); if (!m) { m = keep(std('#ffffff', {map: keep(leafTexture(paint, d.kind !== 'steel')), roughness: d.kind === 'steel' ? 0.5 : 0.6, metalness: d.kind === 'steel' ? 0.2 : 0})); drawn.set(key, m) }
+    return m
+  }
   const handle = keep(std('#c9ccd0', {roughness: 0.25, metalness: 0.85})), mat = keep(std('#ffffff', {roughness: 1, map: coirTex()}))
   const lampBody = keep(std('#2b2d31', {roughness: 0.5})), lampGlass = keep(new THREE.MeshBasicMaterial({color: '#ffe0b0', toneMapped: false}))
   type Live = {d: Doorway; leaves: {pivot: THREE.Group; sign: number}[]; open: number; sink: number; pool: THREE.Mesh; spill: THREE.Mesh; poolM: THREE.MeshBasicMaterial; spillM: THREE.MeshBasicMaterial; lampG: THREE.MeshBasicMaterial}
@@ -82,8 +90,8 @@ export function dressThresholds(c: {
     for (let k = 0; k < pairs; k++) {
       const sign = pairs === 2 ? (k === 0 ? -1 : 1) : -1  // hinge at the −across jamb for one leaf; a pair hinges at both jambs
       const pivot = new THREE.Group(); pivot.position.set(0, 0, sign * d.w / 2); g.add(pivot)
-      const leaf = new THREE.Mesh(box, m.leaf); leaf.scale.set(0.045, H, lw - 0.02); leaf.position.set(0, H / 2, -sign * (lw / 2)); pivot.add(leaf)
-      if (m.pane && !c.lite) { const pn = new THREE.Mesh(box, m.pane); pn.scale.set(0.05, 0.45, (lw - 0.02) * 0.5); pn.position.set(0, H * 0.72, -sign * (lw / 2)); pivot.add(pn) }
+      const leaf = new THREE.Mesh(box, leafOf(d)); leaf.scale.set(0.045, H, lw - 0.02); leaf.position.set(0, H / 2, -sign * (lw / 2)); pivot.add(leaf)
+      if (m.pane && !c.lite && typeof document === 'undefined') { const pn = new THREE.Mesh(box, m.pane); pn.scale.set(0.05, 0.45, (lw - 0.02) * 0.5); pn.position.set(0, H * 0.72, -sign * (lw / 2)); pivot.add(pn) }
       if (d.kind === 'glass') for (const [hy, hh] of [[0.03, 0.06], [H - 0.06, 0.06]] as const) { const r = new THREE.Mesh(box, m.frame); r.scale.set(0.05, hh, lw - 0.02); r.position.set(0, hy + hh / 2, -sign * (lw / 2)); pivot.add(r) }
       const hd = new THREE.Mesh(box, handle); hd.scale.set(0.09, 0.03, 0.12); hd.position.set(0, 1.0, -sign * (lw - 0.1)); pivot.add(hd)
       leaves.push({pivot, sign})

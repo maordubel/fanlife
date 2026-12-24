@@ -1,13 +1,21 @@
 /** LIFE · what is written on the walls of the neighbourhood's places: painted boards of a street in Tel Aviv or in Athens,
  *  so they are in the town's own language whatever the screen's is (as its shop signs are). */
-export type VenueSigns = {cafe: readonly [string, string, string]; tickets: string; prices: readonly [string, string, string]; club: string | null}
+export type VenueSigns = {cafe: readonly [string, string, string]; tickets: string; prices: readonly [string, string, string]; club: string | null; /** the plate over the open way in, where the gate has a sourced number (district/standGates.ts) */ gate?: string}
 const TLV: Omit<VenueSigns, 'club'> = {cafe: ['קפה', 'שחור · הפוך · תה', 'לימונדה'], tickets: 'קופה', prices: ['כניסה', 'משפחות', 'יציע']}
 const ATH: Omit<VenueSigns, 'club'> = {cafe: ['ΚΑΦΕ', 'Ελληνικός · Τσάι', 'Λεμονάδα'], tickets: 'ΕΙΣΙΤΗΡΙΑ', prices: ['ΕΙΣΟΔΟΣ', 'ΟΙΚΟΓΕΝΕΙΕΣ', 'ΚΕΡΚΙΔΑ']}
 const EN: Omit<VenueSigns, 'club'> = {cafe: ['CAFÉ', 'Coffee · Tea', 'Lemonade'], tickets: 'TICKETS', prices: ['ADMISSION', 'FAMILY', 'TERRACE']}
 const OF: Readonly<Record<string, VenueSigns>> = {
-  'hapoel-tel-aviv': {...TLV, club: 'הפועל תל אביב'},
+  'hapoel-tel-aviv': {...TLV, club: 'הפועל תל אביב', gate: 'שער 5'},
   panathinaikos: {...ATH, club: 'ΠΑΝΑΘΗΝΑΪΚΟΣ'},
 }
 export const venueSigns = (club: string | null | undefined): VenueSigns => OF[club ?? ''] ?? {...EN, club: null}
+/** the boards over the places' doors, in the town's own language (rule: city wall signage is the town's, whatever the screen's is) */
+const DOOR: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  'hapoel-tel-aviv': {cafe: 'הקפה של האוהדים', workshop: 'הסדנה', ticket: 'קופות', office: 'משרדי המועדון', media: 'דסק העיתונות', station: 'תחנת הנסיעות', business: 'רצפת המפעל', training: 'מגרש האימונים', park: 'הכיכר השקטה'},
+  panathinaikos: {cafe: 'ΤΟ ΚΑΦΕΝΕΙΟ ΤΩΝ ΟΠΑΔΩΝ', workshop: 'ΤΟ ΕΡΓΑΣΤΗΡΙ', ticket: 'ΤΑΜΕΙΑ', office: 'ΤΑ ΓΡΑΦΕΙΑ ΤΗΣ ΠΑΕ', media: 'Ο ΤΥΠΟΣ', station: 'ΣΤΑΘΜΟΣ', business: 'ΤΟ ΕΡΓΟΣΤΑΣΙΟ', training: 'ΠΡΟΠΟΝΗΤΙΚΟ', park: 'Η ΗΣΥΧΗ ΠΛΑΤΕΙΑ'},
+}
+/** somebody's home has a number by its door, never a shop's board */
+export const HOME_PLACES: ReadonlySet<string> = new Set(['adult_home', 'flat_cheap', 'flat_average', 'flat_luxury'])
+export const doorSign = (club: string | null | undefined, place: string, fallback: string): string | null => HOME_PLACES.has(place) ? null : DOOR[club ?? '']?.[place] ?? fallback
 /** a club's board with no name of its own to write */
 export const MATCH_BOARD = 'MATCH DAY'

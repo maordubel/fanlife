@@ -86,9 +86,9 @@ describe.each(IN_WORLD.map(id => [id as string]))('the hands in %s', id => {
 /** the kitchen that went well: she kneels on the floor, a step to his side, and the last picture is her face (24.12.2026: the lens
  *  went to where her head had been before she learned to bend, and lost it off the glass) */
 describe('his mother sews the knee', () => {
-  it.each([['quiet', 390 / 844], ['quiet', 1366 / 768]] as const)('%s, her face stays in the picture (%f)', (_, aspect) => {
+  it.each([['quiet', 390 / 844], ['quiet', 1366 / 768], ['said', 390 / 844], ['said', 1366 / 768]] as const)('%s, her face stays in the picture (%f)', (phase, aspect) => {
     const d = def3d('hold-tongue' as never)!, s = newAct3d('hold-tongue' as never, {seed: 7} as never)! as unknown as Parameters<typeof exitOf>[0] & {phase: string; pt: number; t: number}, f = women[0]!, p = new THREE.Vector3()
-    s.phase = 'quiet'; s.pt = 6
+    s.phase = phase; s.pt = 6; if (phase === 'said') (s as unknown as {said: number}).said = 0
     const a = d.cast!(s as never)[0]!, q = a.pose; expect(q.knees).toBe(true); expect(a.at.y).toBe(0)
     f.position.set(-a.at.u, a.at.y, a.at.v); f.rotation.y = a.face
     for (let n = 0; n < 30; n++) { f.updateMatrixWorld(true); pose(f, {...q, sit: false, reach: {x: -q.reachR!.u, y: q.reachR!.y, z: q.reachR!.v}, reachL: null} as unknown as Pose, n / 5, 0.2) }

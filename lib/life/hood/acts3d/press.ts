@@ -82,20 +82,22 @@ export function pressTap(s: PressS): ActCue[] {
   if (s.phase === 'jam') { s.pulled += PRESS.jamPull / 3 + 0.001; return s.pulled >= PRESS.jamPull ? free(s) : ['tick'] }
   return cut(s)
 }
+/** the night ran out before the knife came down once: good sheets, and nothing in the sack */
+const uncut = (s: Pick<PressS, 'phase' | 'cuts'>): boolean => s.phase === 'done' && s.cuts === 0
 /** the night ran out before the paper did: there is not enough to throw up, and his friend turns the sack over to see */
-export const short = (s: Pick<PressS, 'phase' | 'good'>): boolean => s.phase === 'done' && s.good < PRESS.sheets * 0.5
+export const short = (s: Pick<PressS, 'phase' | 'good' | 'cuts'>): boolean => s.phase === 'done' && (uncut(s) || s.good < PRESS.sheets * 0.5)
 /** his two hands on the mouth of it, and two shakes */
 export const sackHands = (t: number): {reachR: L3; reachL: L3} => { const y = 1.12 + 0.07 * Math.sin(Math.min(t, 2.4) * 11) * Math.max(0, 1 - t / 2.4); return {reachR: {u: -1.66, y, v: 1.66}, reachL: {u: -1.32, y, v: 1.46}} }
 export const pressStars = (s: PressS): Stars => capped(s, (s.cuts >= PRESS.cuts && s.good >= PRESS.sheets - 4 && !s.torn && straight(s) ? 3 : s.good >= PRESS.sheets * 0.6 && s.fed >= PRESS.sheets ? 2 : s.good >= 6 ? 1 : 0) as Stars)
 
 export const PRESS_DEF: Act3dDef<PressS> = {
   kind: 'press', start: o => pressStart(o), step: pressStep, input: pressInput, tap: pressTap, stars: pressStars,
-  result: s => resultOf(pressStars(s), {'act:print-room:print': s.good >= PRESS.sheets - 4 ? 'clean' : short(s) ? 'thin' : 'patchy', 'display:snow': s.good * PRESS.cuts}),
+  result: s => resultOf(pressStars(s), {'act:print-room:print': uncut(s) ? 'uncut' : s.good >= PRESS.sheets - 4 ? 'clean' : short(s) ? 'thin' : 'patchy', 'display:snow': uncut(s) ? 0 : s.good * PRESS.cuts}),
   words: s => ({goal: `story.act3d.press.goal.${s.phase === 'turn' && voice(s) === 'fast' ? 'hot' : short(s) ? 'thin' : s.phase}`, hint: 'story.act3d.press.hint'}),
   say: s => (s.t < 3 ? {key: 'story.act3d.press.say.start', who: 'mate'} : s.phase === 'jam' && s.phaseT > 0.9 ? {key: 'story.act3d.press.say.jam', who: 'mate'} : null),
   meter: s => clamp((s.phase === 'square' ? 0.08 * s.sheet.in : 0.1 + 0.75 * (s.fed / PRESS.sheets)) + 0.075 * s.cuts),
   plane: () => null, score: () => 0, clock: () => 17 * 60 + 30,
-  scene: s => ({k: 'press', phase: s.phase, sheet: {...s.sheet}, wheel: s.wheel, speed: s.speed, heat: s.heat, fed: s.fed, good: s.good, blots: s.blots, pulled: clamp(s.pulled / PRESS.jamPull), cuts: s.cuts, knife: Math.max(s.knife * 0.75, clamp(1 - (s.t - s.fallT) / 0.3)), throwT: s.phase === 'done' ? s.phaseT : -1, few: short(s) ? s.good : null}),
+  scene: s => ({k: 'press', phase: s.phase, sheet: {...s.sheet}, wheel: s.wheel, speed: s.speed, heat: s.heat, fed: s.fed, good: s.good, blots: s.blots, pulled: clamp(s.pulled / PRESS.jamPull), cuts: s.cuts, knife: Math.max(s.knife * 0.75, clamp(1 - (s.t - s.fallT) / 0.3)), throwT: s.phase === 'done' ? s.phaseT : -1, few: uncut(s) ? 0 : short(s) ? s.good : null}),
   hero: s => { const w = PRESS.wheel, a = s.wheel * Math.PI * 2, on = s.phase === 'turn', q = s.sheet
     return {at: {u: on ? 0.36 : s.phase === 'jam' ? 0.2 : 0, y: 0, v: 0.04}, face: on ? -0.06 : 0, pose: {speed: 0, lookDown: s.phase === 'done' ? (short(s) ? 0.45 : 0) : 0.7, grip: 1, effort: on ? 0.3 : 0.1, mood: s.phase === 'done' ? (short(s) ? 'worried' : 'laugh') : 'neutral', celebrate: s.phase === 'done' && !short(s) && s.phaseT > 0.45,
       ...(s.phase === 'done' ? {} : on ? {reachR: {u: w.u + 0.11, y: w.y + Math.cos(a) * 0.31, v: w.v - Math.sin(a) * 0.31}, reachL: {u: 0, y: PRESS.y + 0.12, v: 0.46}} : s.phase === 'jam' ? {reachR: {u: 0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}, reachL: {u: -0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}}

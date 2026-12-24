@@ -136,3 +136,12 @@ describe('he and his paint', () => {
     expect((at(0, null).scene as {ink?: string}).ink).toBe('#ffffff')
   })
 })
+
+describe('a faint piece', () => {
+  it('is kept as a picture and never as an empty wall', () => {
+    // a scatter of drops: it is on the wall, and no cell of the kept picture is well covered
+    const s = newSpray(); for (let i = 0; i < s.paint[0]!.length; i += 6) s.paint[0]![i] = 0.9
+    const r = sprayResult(s), d = decalOf(s)
+    expect(Math.max(...r.cover)).toBeGreaterThanOrEqual(0.05); expect(d).toMatch(DECAL_RE); expect(d).toMatch(/[1-9]/); expect(bareWall(r, d)).toBe(false)
+  })
+})

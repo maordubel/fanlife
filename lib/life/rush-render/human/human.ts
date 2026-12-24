@@ -932,15 +932,18 @@ const seatAt = new THREE.Vector3(), rideQ = new THREE.Quaternion(), rideP = new 
  * down as he pushes, a little up as the pedal comes round. Nothing slides: the sole is wherever the pedal is.
  */
 function rideBike(h: Human, cy: NonNullable<Pose['cycle']>): void {
+  const on = cy.on ?? 1; if (on < 1) { mountBike(h, cy, on); return }
   const p = h.b.pelvis, qb = h.qb.pelvis; if (!p?.parent || !qb || !h.model) return
   const k = cy.size, sc = h.scale
   h.root.updateWorldMatrix(true, true); h.root.getWorldQuaternion(rideQ)
   // the pelvis faces the way he rides: level, tipped forward, and given a little to the leg that pushes
   p.parent.getWorldQuaternion(rideP).invert()
-  p.quaternion.copy(rideP).multiply(rideQ).multiply(q1.setFromEuler(rideE.set(0.2 + 0.08 * cy.push, 0, Math.sin(cy.crank) * -0.02, 'YXZ'))).multiply(qb)
+  p.quaternion.copy(rideP).multiply(rideQ).multiply(q1.setFromEuler(rideE.set(0.2 + 0.08 * cy.push + 0.12 * (cy.stand ?? 0), 0, Math.sin(cy.crank) * -0.02, 'YXZ'))).multiply(qb)
   // the hip joints a hand's breadth over the saddle (the bone's own place against his thighs is his skeleton's)
   p.updateMatrixWorld(true); h.b.thigh_l!.getWorldPosition(v1); h.b.thigh_r!.getWorldPosition(v2); v1.lerp(v2, 0.5)
-  h.root.localToWorld(seatAt.set(0, (BIKE.seatY + 0.075) * k / sc, (BIKE.seatZ + 0.015) * k / sc)).sub(v1); p.getWorldPosition(v2).add(seatAt); p.position.copy(p.parent.worldToLocal(v2)); p.updateMatrixWorld(true)
+  // up on the pedals when he rides fast: off the saddle, over the crank, his weight going from foot to foot
+  const st = cy.stand ?? 0
+  h.root.localToWorld(seatAt.set(Math.sin(cy.crank) * 0.035 * st * k / sc, (BIKE.seatY + 0.075 + 0.085 * st) * k / sc, (BIKE.seatZ + 0.015 + 0.13 * st) * k / sc)).sub(v1); p.getWorldPosition(v2).add(seatAt); p.position.copy(p.parent.worldToLocal(v2)); p.updateMatrixWorld(true)
   for (const [s, side, ph] of LEGS) {
     const foot = h.b['foot_' + s], calf = h.b['calf_' + s], fq = h.qb['foot_' + s]; if (!foot || !calf || !fq) continue
     const a = cy.crank + ph, pitch = 0.16 - 0.2 * Math.cos(a) * 0.6 + 0.14 * Math.max(0, Math.sin(a)), ch = Math.cos(pitch), sh = Math.sin(pitch), back = 0.115, up = 0.105
@@ -951,6 +954,51 @@ function rideBike(h: Human, cy: NonNullable<Pose['cycle']>): void {
     foot.quaternion.copy(rideP).multiply(rideQ).multiply(q1.setFromEuler(rideE.set(pitch, side * 0.06, 0, 'YXZ'))).multiply(fq); foot.updateMatrixWorld(true)
   }
 }
+/** how far beside the bicycle he stands before he gets on it (metres, for a rider of 1.78 m), and how far that is still to go */
+export const BESIDE = 0.42
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k
+const ease = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
+export const besideAt = (on: number): number => BESIDE * (1 - ease(0.22, 0.74, on))
+/**
+ * Getting on (0 … 1, and backwards getting off): he stands on the bicycle's left with both hands on the bars, his weight
+ * goes to the left foot, the right leg swings back and over the rear wheel, he sits, and the left foot leaves the ground
+ * last. His root goes from beside it to under it (`besideAt`); every foot is put where the BICYCLE has it, so the standing
+ * foot stays where it stands while the rest of him moves.
+ */
+const SWING: readonly (readonly [number, number, number])[] = [[0.33, 0.09, 0.0], [0.36, 0.3, -0.34], [0.2, 0.86, -0.72], [-0.06, 1.0, -0.62], [-0.24, 0.72, -0.26]]
+const swingAt = (t: number, i: 0 | 1 | 2) => { const f = clamp(t, 0, 1) * (SWING.length - 1), a = Math.min(SWING.length - 2, Math.floor(f)), u = f - a, g = (n: number) => SWING[clamp(n, 0, SWING.length - 1)]![i], p0 = g(a - 1), p1 = g(a), p2 = g(a + 1), p3 = g(a + 2)
+  return 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u) }
+const mountN = new THREE.Vector3(), mountT = new THREE.Vector3(), mountQ = new THREE.Quaternion()
+function mountBike(h: Human, cy: NonNullable<Pose['cycle']>, on: number): void {
+  const p = h.b.pelvis, qb = h.qb.pelvis; if (!p?.parent || !qb || !h.model) return
+  const k = cy.size, sc = h.scale, ox = besideAt(on), sit = ease(0.26, 0.76, on), over = ease(0.14, 0.8, on), swing = Math.sin(Math.PI * over), own = ease(0, 0.12, on)
+  h.root.updateWorldMatrix(true, true); h.root.getWorldQuaternion(rideQ)
+  // where his feet are of themselves, before the hips move them
+  const feet = LEGS.map(([s]) => h.b['foot_' + s]?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3())
+  p.parent.getWorldQuaternion(rideP).invert()
+  mountQ.copy(rideP).multiply(rideQ).multiply(q1.setFromEuler(rideE.set(0.2 * sit + 0.3 * swing, 0.12 * swing, 0.3 * swing, 'YXZ'))).multiply(qb)
+  p.quaternion.slerp(mountQ, own)
+  p.updateMatrixWorld(true); h.b.thigh_l!.getWorldPosition(v1); h.b.thigh_r!.getWorldPosition(v2); v1.lerp(v2, 0.5)
+  mountN.copy(v1); h.root.worldToLocal(mountN)
+  mountT.set(-ox * k / sc, (BIKE.seatY + 0.075) * k / sc, (BIKE.seatZ + 0.015) * k / sc)
+  // over, not through, the saddle: the hips come across a little high, and he lets himself down on it
+  mountT.lerpVectors(mountN, mountT, sit); mountT.y += 0.075 * Math.sin(Math.PI * ease(0.3, 0.9, on)) * k / sc
+  h.root.localToWorld(seatAt.copy(mountT)).sub(v1); p.getWorldPosition(v2).add(seatAt); p.position.copy(p.parent.worldToLocal(v2)); p.updateMatrixWorld(true)
+  LEGS.forEach(([s, side, ph], n) => {
+    const foot = h.b['foot_' + s], calf = h.b['calf_' + s], fq = h.qb['foot_' + s]; if (!foot || !calf || !fq) return
+    const a = cy.crank + ph, pedal = s === 'l' ? ease(0.78, 1, on) : ease(0.8, 0.97, on), t = s === 'l' ? null : over
+    const px = side * BIKE.pedalX * 0.94, py = BIKE.crankY + Math.sin(a) * BIKE.crank + 0.12, pz = BIKE.crankZ + Math.cos(a) * BIKE.crank - 0.1
+    const gx = t === null ? BESIDE + 0.09 : swingAt(t, 0), gy = t === null ? 0.09 + 0.03 * swing : swingAt(t, 1), gz = t === null ? 0.01 : swingAt(t, 2)
+    v1.set((lerp(gx, px, pedal) - ox) * k / sc, (lerp(gy, py, pedal) + (s === 'l' ? 0.06 * Math.sin(Math.PI * pedal) : 0)) * k / sc, lerp(gz, pz, pedal) * k / sc)
+    h.root.localToWorld(v1); v1.lerpVectors(feet[n]!, v1, own)
+    reachTwoBone(h.b['thigh_' + s]!, calf, foot, v1, 1, 0.995)
+    h.b['thigh_' + s]!.updateMatrixWorld(true); calf.getWorldQuaternion(rideP).invert()
+    const down = t === null ? 0.35 * swing * (1 - pedal) : 0.9 * swing
+    mountQ.copy(rideP).multiply(rideQ).multiply(q1.setFromEuler(rideE.set(down + 0.12 * pedal, side * 0.06, 0, 'YXZ'))).multiply(fq)
+    foot.quaternion.slerp(mountQ, own); foot.updateMatrixWorld(true)
+  })
+}
+
 /** how a hand lies on the bicycle's grip, in the rider's own axes (kept beside the bind pose, `qb`): the back of the hand on
  *  the line of the forearm, the knuckles along the grip, the thumb to the middle, whatever way this body's hands were modelled */
 function gripPose(h: Human, inv: THREE.Quaternion): void {
@@ -995,7 +1043,9 @@ const mixShape = (a: Shape, b: Shape, k: number): Shape => { for (const n of Obj
 function ridesHands(h: Human, st: Pose, cy: NonNullable<Pose['cycle']>, R: Pose['reach'], L: Pose['reachL'], dt: number, live: boolean): void {
   const S = h.s, sc = h.scale, ez = live ? Math.min(1, dt * 4.5) : 1
   // (the wrist stands behind and a little over the grip his hand is closed on; `gripBars` turns the hand to it)
-  const bar = (side: number, out: THREE.Vector3) => h.root.localToWorld(out.set(side * (BIKE.gripX - 0.014) * cy.size / sc, (BIKE.gripY + 0.05) * cy.size / sc, (BIKE.gripZ - 0.08) * cy.size / sc))
+  // getting on and off he stands beside it: the grips stay where the bicycle has them
+  const beside = besideAt(cy.on ?? 1)
+  const bar = (side: number, out: THREE.Vector3) => h.root.localToWorld(out.set((side * (BIKE.gripX - 0.014) - beside) * cy.size / sc, (BIKE.gripY + 0.05) * cy.size / sc, (BIKE.gripZ - 0.08) * cy.size / sc))
   rideBike(h, cy)
   if (R) h.tR.set(R.x, R.y, R.z); else bar(-1, h.tR)
   if (L) h.tL.set(L.x, L.y, L.z); else bar(1, h.tL)
@@ -1004,7 +1054,12 @@ function ridesHands(h: Human, st: Pose, cy: NonNullable<Pose['cycle']>, R: Pose[
   reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR), 0.985, st.hang)
   reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL), 0.985, st.hang)
   if (!R) gripBars(h, 'r', S.ikR); if (!L) gripBars(h, 'l', S.ikL)
-  if (h.rig && h.arms) { for (const s of SIDES) h.arms[s].shape = SHAPES.grip; fingers(h.rig, h.arms, ez, () => 0) }
+  if (h.rig && h.arms) { for (const s of SIDES) h.arms[s].shape = SHAPES.grip; fingers(h.rig, h.arms, ez, () => 0)
+    // off it, his arms come down from the grips at an arm's own pace and his feet stand where the last one landed: no pop
+    // (and getting on, they go to the grips from wherever they were, a pocket or a folded chest)
+    const mounting = (cy.on ?? 1) < 1; if (mounting) readRig(h.rig)
+    remember(h.rig, h.arms, dt, live && mounting) }
+  if (h.stance) { h.stance.w = 0; h.stance.set = false }
 }
 
 function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void): void {
@@ -1152,6 +1207,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     const gap = z(h.b.thigh_l, h.b.calf_l) - z(h.b.thigh_r, h.b.calf_r); for (const l of h.lap) { l.inf[l.l] = sit ? 0 : Math.max(0, gap); l.inf[l.r] = sit ? 0 : Math.max(0, -gap) } }
   /* the feet on the ground, the hands where they belong, and nothing of him inside himself */
   const R = st.reach, L = st.reachL, rig = h.rig
+  if (!cy) { S.ikR -= S.ikR * ez(6); S.ikL -= S.ikL * ez(6) } // (off the bicycle his hands forget its grips: the next ride reaches for them again)
   if (!(wired && HELD_FACE.eyes) && h.model.userData.toEyes) { h.model.userData.toEyes = false; h.model.position.set(0, 0, 0) }
   for (const x of h.scarf ?? []) if (wired && HELD_FACE.bare) { x.userData.was ??= x.visible; x.visible = false } else if (x.userData.was !== undefined) { x.visible = x.userData.was as boolean; delete x.userData.was }
   if (cy) ridesHands(h, st, cy, R, L, dt, live)

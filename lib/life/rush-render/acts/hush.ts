@@ -94,7 +94,7 @@ export function drawHush(o: PictureKit): ActPicture {
       clear(steam, bulb); for (let i = 0; i < 7; i++) { const k = f.still ? (i + 0.5) / 7 : (T * 0.22 + i / 7) % 1; more(steam, {u: -0.36 + 0.05 * Math.sin(i * 2 + k * 4), y: 1.1 + 0.62 * k, v: -1.0}, (0.1 + 0.28 * k) * Math.sin(Math.PI * k) * (1 + hop)) }
       more(bulb, {u: 0, y: 2.05, v: 0.3}, 0.7, 0, 0, TOWN.lamp, gloom > 0 ? 0 : 0.4); sent(steam, bulb)
       const sew = f.cast[0]?.pose.knees ? f.cast[0].pose.reachR : null; thread.visible = !!sew
-      if (sew) { a3.set(-0.26, 0.37, 0.12); x3.set(-sew.u, sew.y, sew.v).sub(a3); thread.position.copy(a3); thread.scale.set(1, x3.length(), 1); thread.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, x3.normalize()) }
+      if (sew) { a3.set(knee.position.x, knee.position.y + 0.005, knee.position.z + 0.006); /* from the tear itself to her fingers */ x3.set(-sew.u, sew.y, sew.v).sub(a3); thread.position.copy(a3); thread.scale.set(1, x3.length(), 1); thread.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, x3.normalize()) }
     }}
   }
 

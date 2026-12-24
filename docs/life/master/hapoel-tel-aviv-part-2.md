@@ -122,9 +122,9 @@
 - **Who wants what:** Nico: A friend in you who also knows how to be quiet.
 - **What changes:** You hummed it back. · Your scarf is across the border now. · Quiet together. Enough.
 - **Playable action:** He chooses: Hum it back / Give him your scarf / Just sit
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2014. Slate: on Hazak · midday · 14:00 · 2014.
+- **Establishing shot:** Wide on The club office (on Sheerit Israel), midday, 14:00, 2014. Slate: on Sheerit Israel · midday · 14:00 · 2014.
 - **Blocking:** Nico at The club office: Checks what he understood with an example; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Nico and him, a two-shot at the hook. Close: on the turning point (“(he hums your song, the slow one, in his accent)”). Hold on Nico after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Nico and him, a two-shot at the hook. Close: on the turning point (“(he hums your song, the slow one, in his accent)”). Hold on Nico after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
@@ -1965,9 +1965,9 @@
 - **Who wants what:** Lina: For people to tell their story in the language they feel at home in.
 - **What changes:** You disagreed and stayed friends. · A pause, not a break. · The visit, without pretending.
 - **Playable action:** He chooses: Explain, and ask what she heard / Stop for now; talk when you can listen / Talk about the visit you planned instead
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2018. Slate: on Hazak · midday · 14:00 · 2018.
+- **Establishing shot:** Wide on The club office (on Sheerit Israel), midday, 14:00, 2018. Slate: on Sheerit Israel · midday · 14:00 · 2018.
 - **Blocking:** Lina at The club office: Repeats a person’s name after meeting them; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“I read what you wrote and I didn’t understand what you meant. So I’m…”), and on every line the script marks close. Hold on Lina after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“I read what you wrote and I didn’t understand what you meant. So I’m…”), and on every line the script marks close. Hold on Lina after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
@@ -2786,9 +2786,9 @@
 - **Who wants what:** Michal: For a meeting to end with one person who knows what happens tomorrow morning.
 - **What changes:** Written: who decides what. · One small project first. · No team yet. Better to know.
 - **Playable action:** He chooses: Write down who decides what / Start with one small project together / Admit there’s no team yet and stop
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2020. Slate: on Hazak · midday · 14:00 · 2020.
+- **Establishing shot:** Wide on The club office (on Sheerit Israel), midday, 14:00, 2020. Slate: on Sheerit Israel · midday · 14:00 · 2020.
 - **Blocking:** Michal at The club office: Keeps everything still open on a separate copy; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“Do you want me on the team, or just my name on the slide? And who dec…”), and on every line the script marks close. Hold on Michal after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“Do you want me on the team, or just my name on the slide? And who dec…”), and on every line the script marks close. Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
@@ -3005,9 +3005,9 @@
 - **Who wants what:** Michal: For a meeting to end with one person who knows what happens tomorrow morning.
 - **What changes:** Record it, even if it’s messy: fondness 2, trust 2 · Keep the summary clean: fondness -1, trust -1 · Ask him to say it himself: fondness 1, trust 1
 - **Playable action:** He chooses: Record it, even if it’s messy / Keep the summary clean / Ask him to say it himself
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2020. Slate: on Hazak · midday · 14:00 · 2020.
+- **Establishing shot:** Wide on The club office (on Sheerit Israel), midday, 14:00, 2020. Slate: on Sheerit Israel · midday · 14:00 · 2020.
 - **Blocking:** Michal at The club office: Keeps everything still open on a separate copy; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“A worker has a reservation. It ruins the neat summary. “Do we write i…”). Hold on Michal after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“A worker has a reservation. It ruins the neat summary. “Do we write i…”). Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
@@ -4093,9 +4093,9 @@
 - **Who wants what:** Michal: For a meeting to end with one person who knows what happens tomorrow morning.
 - **What changes:** A reserve kept. Fewer promises. · Partner, not owner. No inflating. · You pulled out. Not a disgrace.
 - **Playable action:** He chooses: Keep the reserve, promise less today / Bring in a partner and write the real title / Pull out
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2023. Slate: on Hazak · midday · 14:00 · 2023.
+- **Establishing shot:** Wide on The club office (on Sheerit Israel), midday, 14:00, 2023. Slate: on Sheerit Israel · midday · 14:00 · 2023.
 - **Blocking:** Michal at The club office: Keeps everything still open on a separate copy; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“And on Monday, what do you pay with? Money you have and money that lo…”), and on every line the script marks close. Hold on Michal after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“And on Monday, what do you pay with? Money you have and money that lo…”), and on every line the script marks close. Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
@@ -4603,9 +4603,9 @@
 - **Who wants what:** Lina: For people to tell their story in the language they feel at home in.
 - **What changes:** They will remember it. · Your choice. It stays with this life.
 - **Playable action:** He chooses: Explain my position and ask what she heard / Set a boundary and stop the conversation for now / Keep the friendship around another, agreed subject
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2024. Slate: on Hazak · midday · 14:00 · 2024.
+- **Establishing shot:** Wide on The club office (on Sheerit Israel), midday, 14:00, 2024. Slate: on Sheerit Israel · midday · 14:00 · 2024.
 - **Blocking:** Lina at The club office: Repeats a person’s name after meeting them; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“Let’s talk slowly.”). Hold on Lina after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“Let’s talk slowly.”). Hold on Lina after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
@@ -5038,9 +5038,9 @@
 - **Who wants what:** Michal: For a meeting to end with one person who knows what happens tomorrow morning.
 - **What changes:** Your choice. It stays with this life.
 - **Playable action:** He chooses: Define authority and agree the work with whoever’s willing / Start with one more trial project before a deal / Realise there’s no team available and stop this deal
-- **Establishing shot:** Wide on The club office (on Hazak), midday, 14:00, 2025. Slate: on Hazak · midday · 14:00 · 2025.
+- **Establishing shot:** Wide on The club office (on Sheerit Israel), midday, 14:00, 2025. Slate: on Sheerit Israel · midday · 14:00 · 2025.
 - **Blocking:** Michal at The club office: Keeps everything still open on a separate copy; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The club office (on Hazak) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“Before I say yes.”). Hold on Michal after each choice: the reply is the payoff, the face before the words.
+- **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“Before I say yes.”). Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.

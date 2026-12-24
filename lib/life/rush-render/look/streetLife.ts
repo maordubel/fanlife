@@ -25,7 +25,7 @@ const COATS: readonly Pet['coat'][] = [
 const BAG_COLOURS = ['#f4f2ee', '#3d6fb4', '#e8e4dc', '#c8102e', '#f4f2ee', '#2f6b4a'] as const
 const rng = (s: number) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 }
 
-export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep; seed: number; night: boolean; lite: boolean}): StreetLife | null {
+export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep; seed: number; night: boolean; lite: boolean; /** his hands are full already (a drum, a tray, a tote): no carrier bags in them too */ full?: (w: Level['walkers'][number]) => boolean}): StreetLife | null {
   const ws = c.level.walkers
   if (!ws.length) return null
   const r = rng(c.seed ^ 0x5ee7)
@@ -93,7 +93,7 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
       let n = 0
       bagOf.forEach(i => {
         const a = walkerAt(ws[i]!, t)
-        if (Math.hypot(a.x - cam.x, a.z - cam.z) > 55) return
+        if (Math.hypot(a.x - cam.x, a.z - cam.z) > 55 || c.full?.(ws[i]!)) return
         const w = along(i, t), rx = w.fz, rz = -w.fx, swing = Math.sin(t * 4.2 + i) * 0.12
         for (const s of [1, -1]) {
           pos.set(w.x + rx * 0.3 * s, 0.56, w.z + rz * 0.3 * s); e.set(swing * s, Math.atan2(w.fx, w.fz), 0); q.setFromEuler(e)

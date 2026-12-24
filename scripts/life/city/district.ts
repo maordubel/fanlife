@@ -4,6 +4,7 @@
  */
 import {existsSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {buildDistrict, DISTRICT_SQUEEZE, toLocal, type OsmExtract} from '@/lib/life/hood/district/build'
+import {BLOOMFIELD, bloomfieldRing} from '@/lib/life/hood/district/groundPlot'
 import {cityOf} from '@/lib/life/hood/city'
 
 /** the walk the owner chose, home to the ground (latitude, longitude); absent, the straight line */
@@ -23,8 +24,11 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
   // the city's own register where it has one (scripts/life/city/tlv-gis.mjs): surveyed footprints, heights, years, trees
   const gisPath = `content/life/city/${club}.tlv.json`, gisRaw = existsSync(gisPath) ? JSON.parse(readFileSync(gisPath, 'utf8')) as {buildings: {id: number; floors: number | null; h: number | null; year: number | null; p: [number, number][]}[]; trees: [number, number, number][]} : null
   const gis = gisRaw ? {buildings: gisRaw.buildings.map(b => ({...b, p: b.p.map(([lo, la]) => toLocal(osm, la, lo))})), trees: gisRaw.trees.map(([lo, la, r]) => ({...toLocal(osm, la, lo), r}))} : undefined
+  // the streets round the ground, drawn exactly as they stood (docs/life/bloomfield-reference.md)
+  const B = club === 'hapoel-tel-aviv' ? JSON.parse(readFileSync('content/life/city/bloomfield-streets.json', 'utf8')) as {at: [number, number]; reach: number; raised: Record<string, number>; leave: number[]; works: number[]; trees: [number, number, number][]; paths: {w: number; p: [number, number][]}[]; traced: {id: number; floors: number; h: number; to?: number; roof?: 'tile' | 'sheet' | 'flat'; p: [number, number][]}[]} : null
+  const precinct = B ? {...B, at: toLocal(osm, B.at[1], B.at[0]), ring: bloomfieldRing(BLOOMFIELD.around.out), ringWalk: BLOOMFIELD.around.walk, trees: B.trees.map(([lo, la, r]) => ({...toLocal(osm, la, lo), r})), paths: B.paths.map(q => ({w: q.w, p: q.p.map(([lo, la]) => toLocal(osm, la, lo))})), traced: B.traced.map(t => ({...t, p: t.p.map(([lo, la]) => toLocal(osm, la, lo))}))} : undefined
   const route = ROUTES[club]?.map(([la, lo]) => toLocal(osm, la, lo))
-  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, ml, gis, squeeze: SQUEEZE[club] ?? 1, marks: city.landmarks.map(m => { const st = m.looks.filter(l => l.state === 'standing'); return {id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1]), horizon: m.horizon, from: st.length ? Math.min(...st.map(l => l.from ?? -9999)) : null, to: st.length && st.every(l => l.to != null) ? Math.max(...st.map(l => l.to!)) : null} })})
+  const d = buildDistrict({osm, home: toLocal(osm, city.home.at[0], city.home.at[1]), ground: toLocal(osm, g.at[0], g.at[1]), route, ml, gis, precinct, squeeze: SQUEEZE[club] ?? 1, marks: city.landmarks.map(m => { const st = m.looks.filter(l => l.state === 'standing'); return {id: m.id, glyph: m.glyph, height: m.height, at: toLocal(osm, m.at[0], m.at[1]), horizon: m.horizon, from: st.length ? Math.min(...st.map(l => l.from ?? -9999)) : null, to: st.length && st.every(l => l.to != null) ? Math.max(...st.map(l => l.to!)) : null} })})
   mkdirSync('public/life/city', {recursive: true})
   const json = JSON.stringify(d)
   writeFileSync(`public/life/city/${club}.json`, json)

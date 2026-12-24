@@ -95,7 +95,9 @@ function kitShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
       } else {
         vec4 t = textureGrad(kTrim, kUv, kdx, kdy); vec3 n = textureGrad(kTrimN, kUv, kdx, kdy).rgb; float pm = clamp((1. - t.a) * 2., 0., 1.) * kK.y;
         diffuseColor.rgb = t.rgb * mix(vec3(1.), kP.rgb * 1.55, pm); kR = n.xy * 2. - 1.; kRg = n.b;
-        if (kKind > 1.5) kGlow = t.rgb * mix(vec3(1.), vec3(1.2, .98, .74), step(1.5, kP.a)) * (mix(.22, .8, step(1.5, kP.a)) + step(1. - .62 * kLit, kP.a) * kLit * 1.5) * mix(vec3(1.), vec3(1.25, .92, .6), kLit);
+        // a lamp is on behind the glass, not in the frame: the bars stand dark against the room (they shone round a black pane)
+        float kPane = 1. - smoothstep(.16, .4, kRg), kHome = 1. - step(1.5, kP.a); vec3 kRoom = mix(t.rgb, mix(t.rgb * .1, max(t.rgb * vec3(.8, .7, .66), vec3(.37, .3, .3) * mix(.34, 1., smoothstep(.7, 2.3, kL.y)) * (.8 + .2 * sin(kL.x * 2.1 + kP.a * 40.)) * (fract(kP.a * 17.3) > .45 ? 1. - (.14 - .14 * sin(kL.x * 46. + sin(kL.y * 3.) * .5)) * (1. - smoothstep(.5, 1.6, fwidth(kL.x * 46.))) : 1.)), kPane), kHome * kLit);
+        if (kKind > 1.5) kGlow = kRoom * mix(vec3(1.), vec3(1.2, .98, .74), step(1.5, kP.a)) * (mix(.22, .8, step(1.5, kP.a)) + step(1. - .62 * kLit, kP.a) * kLit * 1.5) * mix(vec3(1.), vec3(1.25, .92, .6), kLit);
       }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(kRg, .06, 1.);')
       .replace('#include <normal_fragment_maps>', 'normal = kBend(-vViewPosition, normal, kUv, kR);')
@@ -163,8 +165,12 @@ const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOA
 /** the road picture's part with no patch and no crack in it (tiles.py `ground`: clear whichever way up the file is read), and where the patches show */
 export const ROAD_FREE = {x: .24, y: .68, w: .28, h: .63}
 const ROAD_PLAIN = `vec2 roadPlain(vec2 p) { vec2 q = p / vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}); return vec2(${ROAD_FREE.x}, ${ROAD_FREE.y}) + abs(fract(q * .5) * 2. - 1.) * vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}); }
+// (the picture laid backwards has its bumps the other way round)
+vec2 roadTurn(vec2 p) { vec2 q = fract(p / vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}) * .5); return vec2(q.x < .5 ? -1. : 1., q.y < .5 ? -1. : 1.); }
 float roadMended(vec2 p) { return smoothstep(.38, .46, sin(p.x * 1.9 + 2. * sin(p.y * .7)) * sin(p.y * 2.3 + 2. * sin(p.x * .9))); }
 `
+/** the road's bumps go with its picture: the plain part (turned where it is laid backwards), the patch's own under a patch */
+export const roadBumps = (chunk: string): string => chunk.replaceAll('texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0', 'mix((texture2D(normalMap, roadPlain(vNormalMapUv)).xyz * 2. - 1.) * vec3(roadTurn(vNormalMapUv), 1.), texture2D(normalMap, vNormalMapUv).xyz * 2. - 1., roadMended(vNormalMapUv))')
 /** a picture for the ground from the same set: `pave` (4 m) or `road` (8 m) */
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; /** or how often the picture repeats over the whole piece */ times?: [number, number]; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
@@ -184,12 +190,12 @@ export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road',
   // A road is worn grey with a mended patch here and there: its picture carries three patches in every eight metres, so most
   // of it is read from the part with none (that part laid back and forth, its clouds evened out), and the patches show on about a fifth of it
   m.onBeforeCompile = s => { s.fragmentShader = (name === 'road' ? s.fragmentShader.replace('#include <common>', '#include <common>\n' + ROAD_PLAIN)
-    .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('vNormalMapUv', 'roadPlain(vNormalMapUv)')) : s.fragmentShader).replace('#include <map_fragment>', `#include <map_fragment>
+    .replace('#include <normal_fragment_maps>', roadBumps(THREE.ShaderChunk.normal_fragment_maps)) : s.fragmentShader).replace('#include <map_fragment>', `#include <map_fragment>
     #ifdef USE_MAP
     ${name === 'road' ? '{ vec2 q = roadPlain(vMapUv); vec3 worn = texture2D(map, q).rgb * mix(1., textureLod(map, q, 12.).g / max(texture2D(map, q, 5.).g, .01), .8); diffuseColor.rgb = diffuse * mix(worn, sampledDiffuseColor.rgb, roadMended(vMapUv)); }' : ''}
     { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, ${name === 'pave' ? '.62, 1.4' : '.8, 1.2'}); }
     #endif`) }
-  m.customProgramCacheKey = () => 'life-city-ground-2-' + name; m.needsUpdate = true
+  m.customProgramCacheKey = () => 'life-city-ground-3-' + name; m.needsUpdate = true
 }
 
 async function fetchPack(lite: boolean): Promise<Pack | null> {
@@ -280,7 +286,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
     const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, sheet = sheetOf(puts.find(p => p.cell) ?? one), [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns.length
     const ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry), fwd = (w.e.x - w.a.x) * tx + (w.e.z - w.a.z) * tz >= 0, A = fwd ? w.a : w.e, E = fwd ? w.e : w.a
     for (let i = 0; i < n; i++) columns.push([])
-    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, hi ? w.h + top : 0, q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, fl); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
+    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, (w.y0 ?? 0) + (hi ? w.h + top : 0), q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, fl); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
     far.idx.push(v, v + 1, v + 2, v, v + 2, v + 3); plan.push({start, puts, fl}); return v
   }
   const api: CityKit = {

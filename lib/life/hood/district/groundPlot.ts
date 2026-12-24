@@ -18,8 +18,9 @@ export const isGroundLot = (l: Rect): l is GroundLot => (l as {ground?: boolean}
 /** Bloomfield's building between its three streets, in the district file's own metres: HaTkuma on the west, Sheerit Israel on
  *  the north, HaThiya on the south, Gan Groningen's edge on the east (docs/life/bloomfield-reference.md). The game draws
  *  the building a little larger than the distances, as it does every house (district/build.ts). */
-export const BLOOMFIELD = {centre: {x: -22, z: -1658.5}, half: {x: 41, z: 38}, /** how square the bowl's corners are */ round: 3.6,
-  /** the playable gate's threshold, on the forecourt in front of the wall */ door: {x: -23, z: -1616.5}, /** the grass moves with its stands */ grass: -3,
+/* (its middle two metres west of where it stood: the bay under the Gate 5 cloth is in front of the way in, and he walks in between two piers, not into one) */
+export const BLOOMFIELD = {centre: {x: -24, z: -1658.5}, half: {x: 41, z: 38}, /** how square the bowl's corners are */ round: 3.6,
+  /** the playable gate's threshold, on the forecourt in front of the wall */ door: {x: -23, z: -1616.5}, /** the grass moves with its stands */ grass: {x: -2, z: -3},
   /** the paved way round the whole ground (OSM way 1019035652): its middle this far out from the wall */ around: {way: 1019035652, out: 6.6, walk: 2.8,
     /** the paved ways in from the pavements: Gate 5, both ends of Sheerit Israel, and HaThiya behind the south stand */
     ways: [[[-23, -1613.9], [-22.5, -1606]], [[7.9, -1616.4], [8, -1606]], [[-58.6, -1619.6], [-59, -1607]], [[-1.3, -1702.5], [0, -1708]], [[-42.7, -1702.5], [-40, -1716]]]}} as const
@@ -42,7 +43,7 @@ export function settleGround<D extends District>(d: D): D {
   const span = (p: readonly V[]) => Math.max(...p.map(q => q.x)) - Math.min(...p.map(q => q.x)), ring = bloomfieldRing()
   // the compound itself was a second lawn under the stands: the forecourt is paved
   const green = d.green.filter(g => !(g.kind === 'pitch' && span(g.p) > 90 && inside(old, mid(g.p).x, mid(g.p).z)))
-    .map(g => g.kind === 'pitch' && inside(old, mid(g.p).x, mid(g.p).z) ? {...g, p: g.p.map(q => ({x: q.x, z: Math.round((q.z + BLOOMFIELD.grass) * 10) / 10}))} : g)
+    .map(g => g.kind === 'pitch' && inside(old, mid(g.p).x, mid(g.p).z) ? {...g, p: g.p.map(q => ({x: Math.round((q.x + BLOOMFIELD.grass.x) * 10) / 10, z: Math.round((q.z + BLOOMFIELD.grass.z) * 10) / 10}))} : g)
   const {way, out, walk, ways} = BLOOMFIELD.around, ids = ways.map((_, i) => way * 10 + i + 1), round = d.streets.find(st => st.id === way)
   // (the way round touched no street: the road to the ground on the map ended nowhere)
   const streets = [...d.streets.filter(st => !ids.includes(st.id)).map(st => st.id === way ? {...st, walk, p: bloomfieldRing(out)} : st),
