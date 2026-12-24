@@ -3964,7 +3964,9 @@
       "kind": "prop",
       "origin": "procedural",
       "folder": "public/life/games",
-      "match": ["*.glb"],
+      "match": [
+        "*.glb"
+      ],
       "sourceUrl": "https://github.com/maordubel/fanlife/tree/main/scripts/life/blender/games",
       "sourceTitle": "scripts/life/blender/games/build.py + pose.mjs + pack.mjs, 23.12.2026",
       "treatment": [
@@ -3973,6 +3975,23 @@
       ],
       "confidence": 2,
       "noteHe": "הסטים של משחקי היציע, נבנו בבלנדר בריפו הזה: היציע, השער, החצר, התוף, הדגל, האבוקה והקהל בשלוש תקופות (הגופים של המשחק עצמו, בתנוחות עמידה וקפיצה)."
+    },
+    {
+      "key": "life-mini-game-hands",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/games",
+      "match": [
+        "hands.webp",
+        "hands-club.webp"
+      ],
+      "sourceUrl": "https://github.com/maordubel/fanlife/tree/main/scripts/life/blender/hands",
+      "sourceTitle": "scripts/life/blender/hands/hands.py + pack.py (bodies posed by scripts/life/blender/walk/pose.mjs), 24.12.2026",
+      "treatment": [
+        "bake"
+      ],
+      "confidence": 2,
+      "noteHe": "האנשים, הידיים והחפצים הקטנים של משחקי התקריב: הגופים של המשחק עצמו (public/life/assets/cast) בתנוחות שלו, מצולמים בבלנדר בריפו הזה. הגיליון השני מסמן מה בכל תמונה שייך למועדון (חולצה, צעיף, כובע)."
     },
     {
       "key": "kit-worn-book-2026-12-23",
