@@ -87,11 +87,11 @@ export const fitsKit = (w: {L: number; h: number}): boolean => w.L >= 0.3 && w.h
 /** a front composed by hand, for the places the story looks at: its columns, its ground floor, its colours */
 export type Composed = {plan?: string; ground?: readonly string[]; wall?: string; paint?: string; wear?: number}
 
-/** a workshop's wall (the garages and stores round old Bloomfield): iron shutters and gates to the street, plain wall and a
- *  small window at the back, its upper floors a row of wide windows; grey and tired plaster */
+/** a workshop's wall (the garages and stores round old Bloomfield): iron shutters and gates to the street; at the back
+ *  small windows, bars, a shutter and the bare wall between them, its upper floors a row of wide windows; grey and tired plaster */
 export function workshopFront(id: number, L: number, h: number, street: boolean): Composed {
   const n = baysOf(L), fl = storeysOf(h), way = Math.floor(dice(id, 21) * n)
-  const ground = Array.from({length: n}, (_, b) => { const r = dice(id, 40 + b * 3); return street ? b === way && n > 1 ? 'g_door2' : r < 0.58 ? 'g_shutter' : r < 0.78 ? 'g_home' : r < 0.9 ? 't_blank' : 'g_bars' : r < 0.66 ? 't_blank' : r < 0.9 ? 't_small' : 'g_bars' })
+  const ground = Array.from({length: n}, (_, b) => { const r = dice(id, 40 + b * 3); return street ? b === way && n > 1 ? 'g_door2' : r < 0.58 ? 'g_shutter' : r < 0.78 ? 'g_home' : r < 0.9 ? 't_blank' : 'g_bars' : r < 0.36 ? 't_blank' : r < 0.62 ? 't_small' : r < 0.8 ? 'g_bars' : r < 0.93 ? 'g_shutter' : 'g_door2' })
   return {ground, ...(fl > 1 ? {plan: Array.from({length: n}, (_, b) => b % 9 === way % 9 ? 'S' : 'K').join('')} : {}), wall: pick(['#d9d4c8', '#cfccc2', '#e0d6c0', '#d3cfc9', '#dccbb2'], Math.floor(id / 8), 22), paint: pick(['#5d7280', '#6b6f6c', '#7d4a38', '#4f6b5c', '#8a8d88'], Math.floor(id / 8), 23), wear: 0.45 + 0.2 * dice(id, 24)}
 }
 
@@ -165,7 +165,10 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
   const stair = plan.indexOf('S'), door = stair >= 0 ? stair : n > 2 ? 1 + Math.floor(dice(w.id, 13) * (n - 2)) : n === 2 ? 0 : -1, way = w.side ? -1 : door
   const shops = ath ? ['s_kafeneio', 's_fournos', 's_books', 's_panto', 'g_shutter'] : ['s_records', 's_cafe', 's_grocer', 's_barber', 'g_shutter'], first = Math.floor(dice(w.id, 14) * shops.length)
   for (let b = 0; b < n; b++) {
-    const set = o.ground?.[b]; if (set) { put(set, b + 0.5, 0); continue }
+    const set = o.ground?.[b]; if (set) { put(set, b + 0.5, 0)
+      // (a workshop's bare bay is lived beside too: bills, a creeper, the rain's pipe; the grey box by the ground, 24.12.2026)
+      if (w.own && set === 't_blank') { const r = dice(w.id, 90 + b); if (r < 0.4) put(ath ? 'd_billsG' : 'd_bills', b, 1.15, {dx: 0.3, free: true, out: 0.012}); else if (r < 0.7) put('d_climb', b, 0, {free: true, out: 0.02}); else put('d_pipe', b + 0.5, 0, {dx: 1.1}) }
+      continue }
     if (b === way) { put(ath ? 'a_door' : manner === 'jaffa' || manner === 'quiet' ? 'g_wood' : manner === 'round' || manner === 'rails' ? 'g_door' : 'g_door2', b + 0.5, 0); continue }
     if (w.main) { put(shops[(first + b * 2) % shops.length]!, b + 0.5, 0, {paint: pick(['#7a2f33', '#2f5a4a', '#3c5468', '#6d4a30'], w.id, 15 + b)}); continue }
     // a side street has its grocer or its barber too, one to a house here and there
