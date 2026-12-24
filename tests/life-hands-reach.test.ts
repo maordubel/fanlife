@@ -2,6 +2,7 @@
  * LIFE · every hand in every act played in the street, measured on the real bodies (owner, 24.12.2026, about a boy at a kitchen
  * table: "it looks like something else; mind the lens, the body and the direction"). Two things are held:
  *  1. nobody's hand rests in front of his own lap while he stands, in any act, any variant, on a boy's body and on a man's;
+ *     Nor is anybody's face at somebody's lap, and no two people stand in one place;
  *  2. a hand that is said to hold something is where the thing is, give or take a palm: he bends to it (human/toward.ts).
  * The one exception is the owner's own: the flare that goes down the front of a man's trousers (gate-flare, from eighteen).
  */
@@ -25,6 +26,8 @@ const VARIANTS: Partial<Record<string, readonly string[]>> = {
 }
 /** played by a boy: the reach is held to on his body too */
 const BOYS_OWN: ReadonlySet<string> = new Set(['hold-tongue', 'first-touch', 'street-football', 'dads-hand'])
+/** where two people hug, and it is the scene: a father and his child, a man in the crowd after the cup */
+const HUGS: ReadonlySet<string> = new Set(['eye-level', 'run-for-it'])
 const HZ = 5, MANY = 9, SECONDS = 32, HELD = 4, REACH = 0.3
 let men: THREE.Object3D[] = [], boys: THREE.Object3D[] = []
 beforeAll(async () => {
@@ -42,11 +45,16 @@ function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: b
     d.step(s, 1 / 30); if (tap && n % 27 === 0 && !s.done) d.tap(s, 0 as never)
     if (n % (30 / HZ)) continue
     const phase = (s as {phase?: string}).phase ?? '', all: (ArenaActor & {who?: string})[] = [d.hero(s) as ArenaActor, ...((d.cast?.(s) ?? []) as (ArenaActor & {who: string})[])].slice(0, MANY)
+    const near: {w: string; h: THREE.Vector3; p: THREE.Vector3; up: boolean}[] = []
     all.forEach((a, i) => {
-      const f = figs[i]!, q = a.pose, who = i ? a.who! : 'hero'
+      const q = a.pose, who = i ? a.who! : 'hero', f = (who === 'kid' ? boys : figs)[i]!
       f.position.set(-a.at.u, a.at.y, a.at.v); f.rotation.y = a.face; f.updateMatrixWorld(true)
       pose(f, {...q, sit: !!q.sit, reach: q.reachR ? {x: -q.reachR.u, y: q.reachR.y, z: q.reachR.v} : null, reachL: q.reachL ? {x: -q.reachL.u, y: q.reachL.y, z: q.reachL.v} : null} as unknown as Pose, n / 30, 1 / HZ)
       const H = humanOf(f as never)!, r = H.rig!; f.updateMatrixWorld(true); readRig(r); const k = r.A.k, hip = r.j.pelvis.p
+      { const h = r.j.head.p.clone(), at = r.j.pelvis.p.clone(); H.model!.localToWorld(h); H.model!.localToWorld(at); near.push({w: who, h, p: at, up: !q.sit && !q.knees && !q.dive}) }
+      // the picture the owner stopped at: both hands together before him, at the height of the lap, whatever they hold there
+      const before = (side: 'r' | 'l') => { palmOf(r, side, p); return Math.abs(p.x - hip.x) < 0.19 * k && p.y < hip.y + 0.05 * k && p.y > hip.y - 0.3 * k && p.z - hip.z > 0.03 * k && p.z - hip.z < 0.45 * k }
+      { const key = `${who}.both.${phase}`, both = !q.panting && !q.sit && !q.dive && !q.knees && !q.speed && (q.crouch ?? 0) < 0.6 && before('r') && before('l'); lap.set(key, both ? (lap.get(key) ?? 0) + 1 : 0); if (lap.get(key)! >= HELD) out.lap.add(key) }
       for (const side of ['r', 'l'] as const) {
         const g = side === 'r' ? q.reachR : q.reachL, key = `${who}.${side}.${phase}`; palmOf(r, side, p)
         const inLap = !q.sit && !q.dive && !q.knees && !q.speed && Math.abs(p.x - hip.x) < 0.11 * k && p.y < hip.y + 0.05 * k && p.y > hip.y - 0.22 * k && p.z - hip.z > 0.03 * k && p.z - hip.z < 0.29 * k
@@ -56,7 +64,11 @@ function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: b
         const w = was.get(key), still = !!w && Math.hypot(w.u - g.u, w.y - g.y, w.v - g.v) < 0.03; was.set(key, {...g, n: still ? w!.n + 1 : 0}); if (!still || was.get(key)!.n < HELD) continue
         p.copy(r.j[side === 'r' ? 'hand_r' : 'hand_l'].p); H.model!.localToWorld(p); const miss = p.distanceTo(new THREE.Vector3(-g.u, g.y, g.v))
         if (miss > REACH) out.off.add(`${key} ${miss.toFixed(2)} m from (${g.u.toFixed(2)}, ${g.y.toFixed(2)}, ${g.v.toFixed(2)})`)
-      } }) }
+      } })
+    // two people are two people: nobody stands inside another, and nobody's face is at another's lap
+    for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) { const A = near[i]!, B = near[j]!, low = (x: typeof A, y: typeof A) => (x.up ? Math.abs(x.p.y - y.h.y) + Math.hypot(x.p.x - y.h.x, x.p.z - y.h.z) : 9)
+      for (const [what, bad] of [['in one place', !HUGS.has(id) && A.h.distanceTo(B.h) < 0.2], ['a face at a lap', Math.min(low(A, B), low(B, A)) < 0.48]] as const) { const key = `${A.w} and ${B.w}, ${what}.${phase}`; lap.set(key, bad ? (lap.get(key) ?? 0) + 1 : 0); if (lap.get(key)! >= HELD) out.off.add(key) } }
+  }
   return {lap: [...out.lap], off: [...out.off]}
 }
 describe.each(IN_WORLD.map(id => [id as string]))('the hands in %s', id => {

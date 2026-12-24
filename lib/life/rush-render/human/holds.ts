@@ -47,10 +47,10 @@ export function layHold(out: Hold, name: HoldName, body: Anatomy, i: HoldIn): Ho
   // where the shoulders and the hips are on this body, on the scale of a 1.75 m one (a woman's hips are lower and wider)
   const hip = A.hipY / A.k, wide = (y: number) => halfAt(A, y * A.k) / A.k, sh = A.shoulderX / A.k
   switch (name) {
-    // the left hand over the right, low in front of him
-    case 'clasp': { const y = hip + 0.055, z = front(0, y - 0.06)
-      put('r', [-0.062, y, z + 0.03 + breath], [0.86, -0.5, 0.06], [0.05, 0.02, -1], [-1, -0.35, -0.55], 'cup', true, 0.3)
-      put('l', [0.075, y + 0.012, z + 0.066 + breath], [-0.86, -0.5, -0.02], [-0.05, 0.02, -1], [1, -0.35, -0.55], 'cup', true, 0.3); break }
+    // the left hand over the right, at the belt and never under it (rule life-mini-games-hand 42)
+    case 'clasp': { const y = hip + 0.165, z = front(0, y - 0.06)
+      put('r', [-0.062, y, z + 0.03 + breath], [0.9, -0.28, 0.06], [0.05, 0.02, -1], [-1, -0.35, -0.55], 'cup', true, 0.3)
+      put('l', [0.075, y + 0.012, z + 0.066 + breath], [-0.9, -0.28, -0.02], [-0.05, 0.02, -1], [1, -0.35, -0.55], 'cup', true, 0.3); break }
     // the right forearm under, its hand tucked in at the left arm; the left over it, its hand on the right arm
     case 'crossed': { const y = 1.17, z = front(0, y)
       put('r', [0.085, y, z + 0.034 + breath], [0.93, 0.18, -0.3], [-0.25, 0.1, -1], [-0.8, -1, 0.35], 'laid', true, 0.9)

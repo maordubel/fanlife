@@ -67,8 +67,10 @@ function panesStart(o: {act: PanesS['act']; seed: number; level: number; v?: str
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [order[i], order[j]] = [order[j]!, order[i]!] }
   // one, then another, then two at once; what nobody announces; and two at once again before everything is at once
   const plan = [4.6, 11, 17.2, 18.6, 30.6, 33.4].map((at, i) => ({at: at + (next() - 0.5) * 1.1 - 0.4 * o.level, room: order[i % n.open]!}))
-  return {act: o.act, kind: 'panes', v, t: 0, done: false, lv: o.level, limit: PANES.playS, assist: false, fx: [], seed: o.seed, phase: 'play', phaseT: 0, w: order.map(() => 1 / n.open), to: order.map(() => 1 / n.open), need: order.map(() => PANES.was - 0.06 * next()), goal: -1, room: -1, here: -1, hereT: 0, at: {u: 0, v: 0}, going: 0,
+  const s: PanesS = {act: o.act, kind: 'panes', v, t: 0, done: false, lv: o.level, limit: PANES.playS, assist: false, fx: [], seed: o.seed, phase: 'play', phaseT: 0, w: order.map(() => 1 / n.open), to: order.map(() => 1 / n.open), need: order.map(() => PANES.was - 0.06 * next()), goal: -1, room: -1, here: -1, hereT: 0, at: {u: 0, v: 0}, going: 0,
     hold: null, plan, asks: [], sent: null, sends: PANES.sends, sentTo: 'none', came: 0, asked: 0, got: order.map(() => 0), lost: order.map(() => 0), saw: null, twisted: false, dark: 0, days: 0, last: false, fair: 0, whole: 0, drags: 0, rung: -9, call: null, said: null, out: null, lines: [], roar: 0}
+  // he starts beside a wall of the house and not before a window: nobody behind him is covered by his back
+  s.at.u = edges(s)[n.open - 1]!; return s
 }
 
 /* ─────────── the walls ─────────── */
@@ -245,7 +247,7 @@ export type PanesScene = {k: 'panes'; v: PanesV; w: number; seams: number[]; hel
 function placeOf(s: PanesS, i: number): {u: number; v: number; fwd: number} {
   const set = night(s).rooms[i]!.set, q = s.need[i]!, wants = s.asks.some(a => a.room === i), sour = clamp((0.58 - q) / 0.3) * (s.here === i ? 0 : 1), fwd = Math.max(sour, wants && s.here !== i ? 0.85 : 0)
   const pace = (set === 'road' || set === 'ward') && s.here !== i ? Math.sin(s.t * (1.1 + 0.7 * fwd) + i) * clamp(wideOf(s, i) / 2 - 0.3, 0, 0.5) : 0, still = set === 'sofa' || BEHIND.has(set)
-  return {u: keepIn(s, i, middle(s, i) + (pace || beside(s, i))), v: HOUSE.front + (still ? (set === 'sofa' ? 0.8 : 1) : lerp(1, 0.4, fwd)), fwd}
+  return {u: keepIn(s, i, middle(s, i) + (pace || beside(s, i))), v: HOUSE.front + (still ? (set === 'sofa' ? 0.74 : 1) : lerp(lerp(1, 0.4, fwd), 1.08, s.sent?.room === i ? clamp(friendK(s) / 0.7) : 0)), fwd}
 }
 const at3 = (p: {u: number; v: number}, u: number, y: number, v: number): L3 => ({u: p.u + u, y, v: p.v + v})
 type Body = {face: number; pose: ArenaPose}
@@ -264,7 +266,8 @@ function doing(s: PanesS, i: number, p: {u: number; v: number}, f: number): Body
     case 'bed': return {face: here ? to : out, pose: {mood: here ? 'warm' : 'worried', lookDown: here ? 0 : -0.1, reachR: at3(p, 0.06, 1.0, -0.18), grip: 0.9}}
     case 'lockers': return here ? {face: to, pose: {mood: 'proud', reachR: at3(p, -0.26, 1.0, -0.12), grip: 0.6}} : f < 0.3 ? {face: out + 0.3, pose: {knees: true, lookDown: 0.45, reachR: at3(p, 0.16, 0.32, -0.44), reachL: at3(p, -0.14, 0.3, -0.44), grip: 0.6}} : {face: out - 0.3 * f, pose: {mood: 'worried', reachR: at3(p, 0.2, 1.3, 0.02), grip: 1, lookDown: 0.1}}
     case 'mics': return {face: here ? out + 0.35 : f > 0.4 ? out + 1 : out, pose: {mood, lookDown: f > 0.4 && !here ? 0.35 : 0.05, reachR: at3(p, 0.16, 0.95 + (here ? 0 : 0.12 * beat), -0.32), reachL: f > 0.4 && !here ? null : at3(p, -0.18, 0.95, -0.3), grip: 0.4}}
-    case 'sofa': return {face: Math.PI / 2 + 0.25, pose: {mood: here ? 'laugh' : mood, effort: here ? 0.7 : 1, crouch: here ? 0 : 0.35 + 0.4 * f, lean: 0.1, lookDown: 0.25, grip: 1, reachR: at3(p, -0.36, here ? 0.82 : 0.6 - 0.14 * f, -0.25), reachL: at3(p, -0.36, here ? 0.82 : 0.6 - 0.14 * f, 0.22)}}
+    // side by side at its two ends, both turned to it: two men lifting a sofa, never two men head to head
+    case 'sofa': { const y = here ? 0.82 : 0.62 - 0.14 * f; return {face: 0.82, pose: {mood: here ? 'laugh' : mood, effort: here ? 0.7 : 1, crouch: here ? 0 : 0.35 + 0.4 * f, lean: 0.06, lookDown: 0.2, grip: 1, reachR: at3(p, -0.14, y, 0.41), reachL: at3(p, -0.42, y, 0.11)}} }
     case 'ward': return here ? {face: to, pose: {mood: 'proud', joy: 0.8}} : {face: Math.cos(t * (1.1 + 0.7 * f) + i) > 0 ? -Math.PI / 2 - 0.3 : Math.PI / 2 + 0.3, pose: {speed: 0.7 + 0.7 * f, mood: 'worried', lookDown: 0.2}}
     case 'soup': return here ? {face: to, pose: {mood: 'warm', lookDown: 0.15, reachR: at3(p, -0.18, 1.0, -0.2), grip: 0.7}} : {face: out + 0.15, pose: {mood, lookDown: 0.45, reachR: at3(p, 0.16, 1.0 - 0.1 * f, -0.3), reachL: at3(p, -0.16, 1.0 - 0.1 * f, -0.3), grip: 0.7}}
     default: return {face: out, pose: {mood}}
@@ -288,7 +291,7 @@ function helping(s: PanesS, i: number): Body {
     case 'bed': return {face: to, pose: {knees: true, mood: 'warm', lookDown: 0.2, reachR: at3(p, Math.min(0.4, d - 0.06), 0.8, -0.06), grip: 0.3}}
     case 'lockers': return {face: to, pose: {mood: 'neutral', reachR: at3(p, d * 0.5, 1.0, -0.12), grip: 0.7}}
     case 'mics': return {face: Math.PI, pose: {lean: 0.12, mood: 'neutral', effort: 0.3, reachR: at3(p, 0.2, 0.93, -0.32), reachL: at3(p, -0.2, 0.93, -0.32), grip: 0.2}}
-    case 'sofa': return {face: -Math.PI / 2 - 0.25, pose: {effort: 0.9, lean: 0.1, mood: 'laugh', grip: 1, reachR: at3(p, 0.34, 0.84, 0.22), reachL: at3(p, 0.34, 0.84, -0.25)}}
+    case 'sofa': return {face: -0.82, pose: {effort: 0.9, lean: 0.06, mood: 'laugh', grip: 1, reachR: at3(p, 0.42, 0.84, 0.11), reachL: at3(p, 0.14, 0.84, 0.41)}}
     // two hours old: both arms, and he does not move
     case 'ward': return {face: Math.PI - 0.3, pose: {lookDown: 0.5, mood: 'warm', joy: 0.4, grip: 0.4, reachR: at3(p, -0.1, 1.12, -0.26), reachL: at3(p, 0.14, 1.1, -0.27)}}
     case 'soup': return {face: Math.PI - 0.35, pose: {mood: 'warm', lookDown: 0.3, grip: 0.8, reachR: at3(p, 0.1, 1.02 + 0.16 * clamp(Math.sin(t * 2.2)), -0.28)}}
@@ -303,7 +306,7 @@ function heroOf(s: PanesS): ArenaActor {
   if (s.phase === 'end' && s.goal < 0 && s.going < 0.5) return {at: y0, face: Math.PI + 0.12, pose: {speed: 0, mood: s.out === 'all' ? 'laugh' : 'worried', joy: s.out === 'all' ? 0.8 : 0, lookDown: s.out === 'all' ? 0 : 0.35, reachR: s.out === 'all' && s.v === 'three' ? at3(y0, 0.1, 1.24, -0.26) : null, grip: 0.9}}
   const inside = s.room >= 0, leaving = inside && s.room !== s.goal, side = s.goal >= 0 ? Math.sign(middle(s, s.goal) - s.at.u) : Math.sign(-s.at.u)
   // at the start he stands before the house and looks at all of it
-  if (s.going < 0.15) return {at: y0, face: 0.25 * Math.sin(s.t * 0.9), pose: {speed: 0, mood: 'neutral', lookDown: 0}}
+  if (s.going < 0.15) return {at: y0, face: 0.85 + 0.2 * Math.sin(s.t * 0.9), pose: {speed: 0, mood: 'neutral', lookDown: 0}}
   return {at: y0, face: leaving ? Math.PI : inside ? 0 : side > 0 ? -Math.PI / 2 : Math.PI / 2, pose: {speed: Math.min(3.4, s.going), mood: 'worried', effort: 0.4}}
 }
 function castOf(s: PanesS): (ArenaActor & {who: string})[] {
@@ -315,7 +318,7 @@ function castOf(s: PanesS): (ArenaActor & {who: string})[] {
     const p = placeOf(s, i)
     if (s.phase === 'end' && s.out === 'all') { const o = outside(s, out.length), a = clamp(o.k / 0.4), b = clamp((o.k - 0.4) / 0.6), v = lerp(p.v, o.v, a), u = lerp(p.u, o.u, b); out.push({who: r.who, at: {u, y: 0, v}, face: b >= 1 ? Math.PI + (u < 0 ? -0.35 : 0.35) : a < 1 ? Math.PI : o.u > p.u ? -Math.PI / 2 : Math.PI / 2, pose: {speed: b >= 1 || o.k <= 0 ? 0 : 1.6, mood: 'laugh', joy: 0.8}}); return }
     if (i === hi && s.sent && k > 0) {
-      const j = s.sent.room, q = {u: keepIn(s, j, middle(s, j) - beside(s, j)), v: deepOf(s, j)}, back = s.t > (s.sent.at + s.sent.until) / 2, a = clamp(k / 0.3), b = clamp((k - 0.3) / 0.45), c = clamp((k - 0.75) / 0.25), lane = HOUSE.lip - 0.45
+      const j = s.sent.room, q = {u: keepIn(s, j, middle(s, j) - beside(s, j)), v: HOUSE.front + 0.5}, back = s.t > (s.sent.at + s.sent.until) / 2, a = clamp(k / 0.3), b = clamp((k - 0.3) / 0.45), c = clamp((k - 0.75) / 0.25), lane = HOUSE.lip - 0.45
       const at = c > 0 ? {u: q.u, y: 0, v: lerp(lane, q.v, c)} : b > 0 ? {u: lerp(p.u, q.u, b), y: 0, v: lane} : {u: p.u, y: 0, v: lerp(p.v, lane, a)}, side = q.u > p.u !== back ? -Math.PI / 2 : Math.PI / 2
       out.push({who: r.who, at, face: k >= 0.98 ? -Math.PI / 2 - 0.42 : c > 0 ? (back ? Math.PI : 0) : b > 0 ? side : back ? 0 : Math.PI, pose: k >= 0.98 ? {speed: 0, mood: 'smile', reachR: at3(at, 0.2, 1.05, -0.12), grip: 0.4} : {speed: 3, mood: 'neutral', effort: 0.4}}); return
     }

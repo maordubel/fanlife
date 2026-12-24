@@ -83,7 +83,7 @@ export function drawHush(o: PictureKit): ActPicture {
     const ball = mk(o.ball.geometry, o.ball.material as THREE.Material, 'ball', g), steam = inst(gPlane, steamMap, 7, 'steam', g)
     // the knee: skin where the cloth is not, and the threads round it
     const knee = mk(built(shape(new THREE.CircleGeometry(0.026, 7).scale(1.15, 0.9, 1).rotateZ(0.3), 0, 0, 0.002, '#7e4a3b', 'cloth'), shape(new THREE.CircleGeometry(0.011, 6).scale(1.5, 0.8, 1), 0.004, -0.002, 0.004, '#6a2620', 'cloth'), ...Array.from({length: 9}, (_, i) => shape(new THREE.PlaneGeometry(0.0022, 0.012 + 0.012 * wob(i)).rotateZ(i * 0.7 + wob(i + 3)), 0.029 * Math.sin(i * 0.7), 0.023 * Math.cos(i * 0.7), 0.005, '#c9c4b8', 'cloth'))), film.paint, 'torn-knee', g)
-    knee.position.set(-0.26, 0.36, 0.1); knee.castShadow = false
+    knee.position.set(-0.12, 0.36, 0.1); knee.castShadow = false
     const sky = lit(new THREE.PlaneGeometry(0.72, 0.8).translate(1.2, 1.65, -1.395), '#c98a68', 'window', g); sky.castShadow = false
     const thread = mk(built(shape(new THREE.CylinderGeometry(0.0025, 0.0025, 1, 5).translate(0, 0.5, 0), 0, 0, 0, TOWN.paper, 'cloth')), film.paint, 'thread', g)
     return {g, draw(s, f) {

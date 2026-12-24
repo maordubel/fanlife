@@ -341,7 +341,7 @@ export function drawPanes(o: PictureKit): ActPicture {
         for (let k = 0; k < 4; k++) { const a = (t * (0.7 + 1.5 * bad) + wob(k * 5) * 7) % 1; if (a < 0.09 && !f.still && fits(r, 1.4 * (wob(k + Math.floor(t)) - 0.5), 0.1)) more(flash, {u: r.u + off + 1.4 * (wob(k + Math.floor(t)) - 0.5), y: 1.3 + 0.35 * wob(k * 3), v: F + 0.2}, 1.1, 0, 0, '#ffffff', 0.9) }
         break }
       case 'sofa': {
-        const lift = r.here >= 0 ? Math.min(1, r.here * 1.6) : r.friend ? 1 : 0, low = 0.02 + 0.3 * lift; couch.visible = true; couch.position.set(-(r.u + (r.at.u - r.u) * 0.12), low + (1 - lift) * 0.1 * (1 - bad), F + 0.82); couch.rotation.z = (1 - lift) * 0.2 * (1 - 0.7 * bad) + (lift && !f.still ? 0.015 * Math.sin(t * 3) : 0)
+        const lift = r.here >= 0 ? Math.min(1, r.here * 1.6) : r.friend ? 1 : 0, low = 0.02 + 0.3 * lift; couch.visible = true; couch.position.set(-(r.u + (r.at.u - r.u) * 0.12), low + (1 - lift) * 0.1 * (1 - bad), F + 1.14); couch.rotation.z = (1 - lift) * 0.2 * (1 - 0.7 * bad) + (lift && !f.still ? 0.015 * Math.sin(t * 3) : 0)
         break }
       case 'ward': for (const u of EYES) if (fits(r, u)) more(lamps, {u: r.u + off + u, y: 1.56, v: B - 0.12}, 0.5, 0, 0, '#ffe0c8', (0.35 + 0.25 * Math.sin(t * 1.3 + u)) * r.lamp); break
       case 'soup': { const n = 3 + Math.round(3 * r.need); for (let k = 0; k < n; k++) { const a = (t * 0.32 + k / n) % 1; puff(r, 0.05 * Math.sin(k * 2 + t), 1.2 + 0.55 * a, F + 0.56, 0.14 + 0.3 * a, (1 - a) * 0.5 * r.need) } break }
