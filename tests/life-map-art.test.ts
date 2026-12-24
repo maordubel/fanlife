@@ -31,6 +31,9 @@ describe('the ground on the overhead map', () => {
   it('a street name lies along its street and is never upside down', () => {
     for (const p of [[{x: 0, z: 0}, {x: 40, z: 40}], [{x: 40, z: 40}, {x: 0, z: 0}], [{x: 0, z: 40}, {x: 0, z: 0}]]) { const n = nameOn(p, () => true)!; expect(Math.abs(n.turn)).toBeLessThanOrEqual(90); expect(n.long).toBeGreaterThan(30) }
     expect(nameOn([{x: 0, z: 0}, {x: 9, z: 0}], () => false)).toBeNull()
+    // only the start of a long street is on the paper: it is named there, in half the length
+    const all = nameOn([{x: 0, z: 0}, {x: 400, z: 0}], () => true)!, part = nameOn([{x: 0, z: 0}, {x: 400, z: 0}], v => v.x < 150)!
+    expect(all.at.x).toBe(200); expect(part.at.x).toBe(100); expect(part.long).toBeCloseTo(all.long / 2)
   })
   it('the ground, tapped, is whole on the paper with its name on the screen, on a small phone and a tall one', () => {
     for (const size of [60, 85, 120]) for (const [w, h] of [[375, 560], [390, 844], [430, 932]] as const) {

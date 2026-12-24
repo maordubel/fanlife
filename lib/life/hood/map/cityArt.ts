@@ -85,8 +85,10 @@ export function nameOn(p: readonly V[], on: (v: V) => boolean): {at: V; turn: nu
   const dir = (a: V, b: V) => { const A = project(a.x, a.z), B = project(b.x, b.z); return {turn: Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, long: Math.hypot(B.x - A.x, B.y - A.y)} }
   for (let i = 0; i < p.length - 1; i++) { const first = dir(p[i]!, p[i + 1]!).turn; let j = i + 1
     while (j < p.length - 1 && Math.abs((dir(p[j]!, p[j + 1]!).turn - first + 540) % 360 - 180) < 12) j++
-    const {turn: t, long} = dir(p[i]!, p[j]!), at = mix(p[i]!, p[j]!, 0.5); if (!on(at) || (best && long <= best.long)) continue
-    best = {at, turn: t > 90 ? t - 180 : t <= -90 ? t + 180 : t, long} }
+    // (its middle first; a long street with only an end on the paper is named on that end, in the room there is round it)
+    const {turn: t, long: run} = dir(p[i]!, p[j]!)
+    for (const k of [0.5, 0.25, 0.75]) { const at = mix(p[i]!, p[j]!, k), long = run * 2 * Math.min(k, 1 - k); if (!on(at) || (best && long <= best.long)) continue
+      best = {at, turn: t > 90 ? t - 180 : t <= -90 ? t + 180 : t, long} } }
   return best
 }
 /** the ground asked for: the whole of it on the paper, its middle in the middle */
