@@ -42,13 +42,13 @@ const ROAD = '#5d616a', PARK = '#6f8f5a', SAND = '#d9ccb0', WATER = '#4f7f9c'
  * as soft as a pixel is wide, and a front too far to hold a window goes back to one even tone: nothing flickers.
  */
 const FRONT_FN = `
-varying vec4 vWide; uniform float uWideLit;
+varying vec4 vWide; flat varying vec3 vWall; uniform float uWideLit;
 float wBox(float v, float a, float b, float e){ return smoothstep(a - e, a + e, v) * (1. - smoothstep(b - e, b + e, v)); }
 float wHash(vec2 p){ p = fract(p * vec2(.1031, .1973)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }`
 const FRONT = `
 { float wL = vWide.y, wLit = 0.;
   if (wL > 2.2) {
-    float seed = floor(wL * 13. + vWide.z * 7.), floors = max(1., floor(vWide.z / 3.1 + .5)), bays = max(1., floor(wL / 3.3 + .5));
+    float seed = vWall.x, floors = vWall.y, bays = vWall.z;
     float bu = vWide.x / wL * bays, fv = vWide.w / vWide.z * floors, eu = fwidth(bu) * .7 + .001, ev = fwidth(fv) * .7 + .001, b = floor(bu), f = floor(fv), u = fract(bu), v = fract(fv);
     float far = smoothstep(.22, .6, max(eu, ev)), h = wHash(vec2(b + seed, f + 3.)), col = wHash(vec2(b * 1.7 + seed, 9.)), shop = 1. - step(.5, f);
     float blind = step(.62, h) * (1. - shop), balcony = step(.5, col) * (1. - shop) * step(1.5, floors);
@@ -60,7 +60,8 @@ const FRONT = `
     c = mix(c, mix(glass, wall * vec3(.62, .6, .57), blind), win);
     c = mix(c, wall * 1.06, rail * .72);
     diffuseColor.rgb = mix(wall, mix(c, wall * .8, far), inside);
-    wLit = win * (1. - blind) * (1. - rail) * step(.58, wHash(vec2(b + seed * 2., f + 17.))) * (1. - far) * inside * uWideLit;
+    float lamp = wHash(vec2(b * 3.1 + seed, f + 29.)); // no two rooms are lit alike: some by a lamp in the corner, the curtain's middle darker
+    wLit = win * (1. - blind) * (1. - rail) * step(.58, wHash(vec2(b + seed * 2., f + 17.))) * (1. - far * .6) * inside * uWideLit * (.16 + .34 * lamp) * mix(1., .55, wBox(u, .47, .53, eu)) * mix(.75, 1.1, v);
   }
   wideGlow = wLit * vec3(1., .62, .44); }`
 /** the hour's lamps in the far windows, one number for every tile */
@@ -69,7 +70,7 @@ function frontMaterial(): THREE.MeshLambertMaterial {
   const m = new THREE.MeshLambertMaterial({vertexColors: true})
   m.onBeforeCompile = sh => {
     sh.uniforms.uWideLit = LIT
-    sh.vertexShader = 'attribute vec3 wide; varying vec4 vWide;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWide = vec4(wide, position.y);')
+    sh.vertexShader = 'attribute vec3 wide; varying vec4 vWide; flat varying vec3 vWall;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWide = vec4(wide, position.y);\n // one number a wall, never one a pixel: a count rounded per pixel would flicker\n vWall = vec3(floor(wide.y * 13. + wide.z * 7.), max(1., floor(wide.z / 3.1 + .5)), max(1., floor(wide.y / 3.3 + .5)));')
     sh.fragmentShader = FRONT_FN + '\nvec3 wideGlow;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + FRONT)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += wideGlow;')
   }
