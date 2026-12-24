@@ -219,6 +219,7 @@
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/stage.ts"
    ]
   },
@@ -699,6 +700,7 @@
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/figure.ts",
+    "lib/life/rush-render/human/holds.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/stage.ts"
    ]
@@ -3396,8 +3398,7 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts",
-    "lib/life/rush-render/human/kit.ts"
+    "lib/life/hood/looks.ts"
    ]
   },
   {
@@ -4076,8 +4077,7 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts",
-    "lib/life/rush-render/human/kit.ts"
+    "lib/life/hood/looks.ts"
    ]
   },
   {
