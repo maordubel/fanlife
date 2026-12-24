@@ -15,6 +15,10 @@ import {calmNow, type FriskS} from './frisk'
 import type {RopeS} from './rope'
 import type {Act3dState} from './types'
 import {ACTS3D_WORDS} from './words'
+import {brought, type SneakS} from './sneak'
+import {arrived, couldCome, type ConvoyS} from './convoy'
+import {walking, type MarchS} from './march'
+import {ROOMS, roomsLit, type WakeS} from './wake'
 
 export function hud3d(s: Act3dState): ShellHud {
   const d = def3d(s.act), left = s.limit > 0 ? Math.max(0, s.limit - s.t) : null
@@ -31,12 +35,17 @@ export function count3d(s: Act3dState): {n: number; of: number} | null {
     case 'kick': { const k = s as KickS; return {n: k.hits, of: KICK3.starsAt[k.variant][2]} }
     case 'carry': { const c = s as CarryS; return {n: c.crates, of: c.start} }
     case 'chant': { const c = s as ChantS; return {n: c.inTime, of: c.rounds} }
+    // what he is bringing in; how many are behind him; how many windows
+    case 'sneak': { const x = s as SneakS; return x.job === 'slip' ? null : {n: brought(x), of: x.job === 'raid' ? 2 : x.pals.length} }
+    case 'convoy': { const x = s as ConvoyS; return {n: arrived(x) + 1, of: couldCome(x) + 1} }
+    case 'march': { const x = s as MarchS; return x.way === 'dad' ? null : {n: walking(x) + 1, of: 25} }
+    case 'wake': return {n: roomsLit(s as WakeS), of: ROOMS}
     default: return null
   }
 }
 /** the streak the HUD shows (good touches in a row) */
 export function streak3d(s: Act3dState): number {
-  switch (s.kind) { case 'kick': return (s as KickS).streak; case 'rope': return (s as RopeS).combo; case 'chant': return (s as ChantS).streak; default: return 0 }
+  switch (s.kind) { case 'kick': return (s as KickS).streak; case 'rope': return (s as RopeS).combo; case 'chant': return (s as ChantS).streak; case 'wake': return (s as WakeS).streak; default: return 0 }
 }
 /** the one number that mattered */
 export function stat3d(s: Act3dState): {key: string; vars: Record<string, string>} {
@@ -47,6 +56,10 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'run': { const x = s as RunS; return {key: x.made && x.pal.state === 'with' ? `${k}.both` : x.made ? `${k}.made` : x.pal.state === 'with' ? `${k}.walk` : `${k}.short`, vars: {n: String(x.made ? Math.max(0, Math.round(x.depart - x.t)) : Math.max(0, Math.round(RUN.stop - x.v)))}} }
     case 'rope': { const x = s as RopeS; return {key: k, vars: {n: String(x.good), off: String(x.off)}} }
     case 'frisk': { const x = s as FriskS; return {key: `${k}.${x.found ? 'caught' : calmNow(x) ? 'calm' : 'nervy'}`, vars: {}} }
+    case 'sneak': { const x = s as SneakS, n = brought(x); return {key: x.lost || (!n && x.job !== 'slip') ? `${k}.empty` : x.job === 'raid' ? `${k}.raid.${x.seen ? 'chased' : 'quiet'}` : x.job === 'slip' ? `${k}.slip` : `${k}.${x.job}`, vars: {n: String(n), of: String(x.pals.length)}} }
+    case 'convoy': { const x = s as ConvoyS; return {key: arrived(x) ? k : `${k}.alone`, vars: {n: String(arrived(x) + 1), of: String(couldCome(x) + 1)}} }
+    case 'march': { const x = s as MarchS; return {key: x.way === 'dad' ? `${k}.dad` : k, vars: {n: String(x.way === 'dad' ? x.hits : walking(x) + 1)}} }
+    case 'wake': { const x = s as WakeS; return {key: x.phase === 'caught' ? `${k}.caught` : k, vars: {n: String(roomsLit(x)), of: String(ROOMS)}} }
     default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
   }
 }

@@ -6,6 +6,10 @@ import {radioSignal, type Radio} from './acts'
 import {powerBand, kickCharge, type KickS} from '../acts3d/kick'
 import {touching, type FriskS} from '../acts3d/frisk'
 import {canFetch, type RunS} from '../acts3d/run'
+import {canCall, sees, type SneakS} from '../acts3d/sneak'
+import {gapOf, inWard, isRed, WALK, type MarchS} from '../acts3d/march'
+import {blueOf, type WakeS} from '../acts3d/wake'
+import type {ConvoyS} from '../acts3d/convoy'
 import {callOff, ROPE, type RopeS} from '../acts3d/rope'
 import {inBeam, type Raid, COMBO} from './arcs'
 import {goalsOf, STREET, type Street} from './scenes/street-football'
@@ -30,6 +34,16 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
   const cue=(line:string,hot=false,value?:number,actions?:string[]):Cue=>({line,hot,value,actions})
   if((state as {kind?:string}).kind==='frisk'){const f=state as unknown as FriskS,hot=touching(f)>.35
     return f.phase==='pick'?cue(f.pick?L('frisk-'+f.pick):L('frisk-pick')):f.phase==='search'&&f.i<f.order.length?cue(L(hot?'frisk-hold':'frisk-breathe'),hot):cue('')}
+  const kind=(state as {kind?:string}).kind
+  if(kind==='sneak'){const x=state as unknown as SneakS
+    if(x.phase==='doors')return cue(L(x.look===null?'sneak-doors':'sneak-open'),x.look!==null)
+    if(x.phase==='chase')return cue(L(x.run>72?'sneak-under':'sneak-side'),x.run>72,undefined,['←','→'])
+    if(x.phase!=='sneak')return cue('')
+    const seen=x.watch.some(q=>sees(x,q,x.at,x.speed<.25)>0)
+    return cue(L(seen?'sneak-freeze':canCall(x)?'sneak-call':x.taking>0?'sneak-take':x.speed>2?'sneak-loud':x.t<9?'sneak-hold':'sneak-throw'),seen||canCall(x))}
+  if(kind==='convoy'){const x=state as unknown as ConvoyS,lost=x.riders.some(r=>r.state==='lost'&&x.s-r.s<95),wait=x.riders.some(r=>r.state==='kerb'&&r.s>x.s-10&&r.s<x.s+26);return cue(L(lost?'ride-horn':wait?'ride-slow':x.t<8?'ride-thumb':x.market?'ride-market':'ride-gap'),lost||wait)}
+  if(kind==='march'){const x=state as unknown as MarchS,g=gapOf(x);if(x.way==='dad')return cue(L('walk-clap'));return cue(L(isRed(x)?'walk-stop':inWard(x)||(x.along>x.ward[0]-4&&x.along<x.ward[0])?'walk-hush':x.way==='fire'&&x.lit===null&&x.along>x.len-24?'walk-light':g===null?'walk-tap':g<WALK.fast?'walk-slower':'walk-good'),isRed(x)||inWard(x))}
+  if(kind==='wake'){const x=state as unknown as WakeS;return x.phase==='count'?cue(L('eve-hold')):x.phase==='noise'?cue(L(blueOf(x)>0?'eve-leave':x.drum.jam>0||x.horn.jam>0?'eve-hot':x.pt<7?'eve-both':x.rockets.length<5?'eve-rocket':'eve-both'),blueOf(x)>0):cue('')}
   const base=tr?tr(`story.act.${id}.touch`):guide[id][1]
   switch(id){
     case 'radio-dial':{

@@ -21,15 +21,15 @@ type Fit = {ages: readonly [number, number]; at?: readonly string[]; ways?: read
 
 /** `ways`: a mission's way ('id/way') or all of it ('id'); `acts`: the game he is in. One of the two has to hold. */
 export const CREW_FITS: Readonly<Record<CrewGame, Fit>> = {
-  march: {ages: [14, 99], ways: ['first-away/the-crew', 'the-road', 'the-same-step/early', 'the-same-step/bring-her', 'hta-four-days/crowd', 'pao-first-look/front-place']},
-  // the scooters are driven: a grown man's licence, on the way to a full ground
-  convoy: {ages: [18, 60], ways: ['hta-four-days/crowd', 'pao-first-look/front-place', 'away-abroad/drive-all-night']},
+  // the walk up, the bikes and the alleys are played in the world now, and asked for by the story (`ultras.ts`)
+  march: {ages: [14, 99], ways: []},
+  convoy: {ages: [18, 60], ways: []},
   paint: {ages: [10, 99], at: ['pitch', 'school', 'corner', 'ground'], ways: ['the-banner'], acts: ['banner-crew', 'tifo-mosaic']},
   ties: {ages: [10, 99], at: ['pitch', 'school', 'corner', 'ground'], ways: ['the-banner'], acts: ['banner-crew', 'tifo-mosaic']},
   trade: {ages: [6, 17], at: ['school', 'pitch', 'corner', 'kiosk'], ways: ['missing-square', 'monday-colours/badges'], acts: ['sticker-triangle']},
   print: {ages: [10, 99], at: ['school', 'corner', 'kiosk', 'pitch', 'home'], acts: ['print-room', 'leaflet-ledger', 'fanzine-deadline']},
   kiosk: {ages: [12, 99], ways: ['first-away/pack-the-bag']},
-  alley: {ages: [13, 99], ways: ['their-banner', 'night-thing/flag']},
+  alley: {ages: [13, 99], ways: []},
   stall: {ages: [13, 99], ways: ['the-bucket/the-bucket', 'the-bucket/the-meeting', 'hta-cup-stall/hand-it-over', 'hta-cup-stall/close-it']},
   drum: {ages: [13, 99], at: ['ground'], acts: ['terrace-echo', 'encore-beat', 'drum-tempo']},
   ball: {ages: [8, 99], ways: ['md03-warmup/runner', 'md06-run/track', 'md14-three-rows/hand']},

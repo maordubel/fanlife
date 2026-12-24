@@ -17,8 +17,9 @@ const does = (s: StoryState, fx: Parameters<typeof applyEffects>[1]): StoryState
 describe('the story calls', () => {
   it('an act is opened only by an answer of his, never by a place', () => {
     const opens = Array.from(HOST.matchAll(/setAct\(([^)]*)\)/g), m => m[1]!).filter(a => a !== 'null').sort()
-    // yes to the call, the flare he said yes to, a drama's own answer, and the playtest door (`id`)
-    expect(opens).toEqual(['GATE_FLARE', 'c.act', 'id', 'o.act'])
+    // yes to the call, the flare and the end's big night he said yes to (`u.job`; `j` is the playtest door), a drama's own answer, and the playtest door (`id`)
+    expect(opens).toEqual(['GATE_FLARE', 'ULTRAS[j].act', 'ULTRAS[u.job].act', 'c.act', 'id', 'o.act'])
+    expect(HOST).toMatch(/if \(u\.yes\)[^\n]*setAct\(ULTRAS\[u\.job\]\.act\)/)
     expect(HOST).toMatch(/if \(yes && c\)[^\n]*setAct\(c\.act\)/)
     expect(HOST).toMatch(/pendingDone\.current && playRef\.current\.plan && !callRef\.current && !actOpen\.current/)
     expect(HOST).not.toMatch(/TerraceBar|ActOffer/)

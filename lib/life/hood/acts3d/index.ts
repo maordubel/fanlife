@@ -6,10 +6,14 @@
 import type {ActId} from '../story/script/types'
 import {CARRY_DEF} from './carry'
 import {CHANT_DEF} from './chant'
+import {CONVOY_DEF, CONVOY_RIDE} from './convoy'
 import {FRISK_DEF, GATE_FLARE} from './frisk'
 import {KICK_DEF} from './kick'
+import {MARCH_DEF, MARCH_WALK} from './march'
 import {ROPE_DEF} from './rope'
 import {RUN_DEF} from './run'
+import {ALLEY_RUN, RAID_SLIP, SNEAK_DEF, STOREROOM} from './sneak'
+import {DERBY_EVE, WAKE_DEF} from './wake'
 import {clamp, fxAlive, type Act3dDef, type Act3dState, type Anchor, type ArenaCam, type ArenaFrame, type Kind, type L3} from './types'
 
 export * from './types'
@@ -23,6 +27,8 @@ const DEFS: Readonly<Record<string, Act3dDef>> = {
   'banner-crew': ROPE_DEF as unknown as Act3dDef,
   'terrace-echo': CHANT_DEF as unknown as Act3dDef,
   [GATE_FLARE]: FRISK_DEF as unknown as Act3dDef,
+  [ALLEY_RUN]: SNEAK_DEF as unknown as Act3dDef, [RAID_SLIP]: SNEAK_DEF as unknown as Act3dDef, [STOREROOM]: SNEAK_DEF as unknown as Act3dDef,
+  [CONVOY_RIDE]: CONVOY_DEF as unknown as Act3dDef, [MARCH_WALK]: MARCH_DEF as unknown as Act3dDef, [DERBY_EVE]: WAKE_DEF as unknown as Act3dDef,
 }
 export const IN_WORLD: readonly ActId[] = Object.keys(DEFS) as ActId[]
 export const isInWorld = (id: string): id is ActId => id in DEFS
@@ -53,10 +59,11 @@ export function framed(c: ArenaCam, aspect: number, center: {x: number; y: numbe
 export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}; /** the film's lens while one is on (film.ts), and the place's sound */ film?: ArenaCam | null; air?: ArenaFrame['air']}): ArenaFrame {
   const d = def3d(s.act), cam = lensOf(s, o.aspect, o.center), hero = d.hero(s)
   // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
-  const e = o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
+  // (a place of its own is cut to, not walked to: there he is already at his mark, or on his saddle)
+  const e = setOf(def3d(s.act).kind) ? null : o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
   const heroNow = e && k < 1 ? {...hero, at: {u: e.from.u + (hero.at.u - e.from.u) * k, y: hero.at.y, v: e.from.v + (hero.at.v - e.from.v) * k}, face: Math.atan2(-(hero.at.u - e.from.u), hero.at.v - e.from.v || 1e-3), pose: {speed: e.k < 1 ? 1.6 : 0}} : hero
   const shaken: ArenaCam = {...cam, at: {u: cam.at.u + o.shake.u, y: cam.at.y + o.shake.y, v: cam.at.v}, rate: e && e.k < 1 ? 2.6 : cam.rate}, lens = o.film ? framed(o.film, o.aspect, o.center) : shaken
-  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, still: o.still}
+  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, still: o.still, ...(d.clock ? {clock: d.clock(s)} : {})}
 }
 
 /* ─────────── where an act is played ─────────── */
@@ -65,8 +72,10 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
  * The acts of the end are played at the end: a terrace of its own (built in Blender, `rush-render/acts/set.ts`), out
  * past the city where nothing else stands. The picture is cut there and back, as a film cuts.
  */
+/** the ultras' own sets (`rush-render/acts/ultras.ts`) stand in the same empty place: an alley, a storeroom, a road, a hotel */
+const OWN_SET: ReadonlySet<Kind> = new Set<Kind>(['sneak', 'convoy', 'march', 'wake'])
 export const TERRACE_AT: Anchor = {x: 900, z: 0, yaw: 0}
-export const setOf = (kind: Kind): Anchor | null => (kind === 'chant' || kind === 'rope' || kind === 'frisk' ? TERRACE_AT : null)
+export const setOf = (kind: Kind): Anchor | null => (kind === 'chant' || kind === 'rope' || kind === 'frisk' || OWN_SET.has(kind) ? TERRACE_AT : null)
 
 
 /** a stretch of a way he can walk, in the world */
@@ -75,11 +84,12 @@ export type Way = {ax: number; az: number; bx: number; bz: number}
 const LANE: Record<Kind, {need: number; half: number; back: number; reach: number}> = {
   kick: {need: 11, half: 2.6, back: 4.5, reach: 60}, carry: {need: 22, half: 2, back: 4.5, reach: 60}, run: {need: 82, half: 2.4, back: 4.5, reach: 160},
   rope: {need: 6, half: 2, back: 4, reach: 40}, chant: {need: 9, half: 2, back: 4, reach: 40}, spray: {need: 4, half: 1.6, back: 2.5, reach: 40}, frisk: {need: 9, half: 2, back: 4, reach: 40},
+  sneak: {need: 9, half: 2, back: 4, reach: 40}, convoy: {need: 9, half: 2, back: 4, reach: 40}, march: {need: 9, half: 2, back: 4, reach: 40}, wake: {need: 9, half: 2, back: 4, reach: 40},
 }
 /** the street as the anchor needs it (`HOOD` + the crossings of this hood) */
 export type StreetShape = {half: number; walk: number; gateZ: number; top: number; crossings: readonly number[]; sideW: number; /** what stands in the street (the bus, the kiosk): the act and its lens keep clear of them */ blocks?: readonly {x0: number; x1: number; z0: number; z1: number}[]}
 /** metres an act needs: the wall acts look at the houses across from a spot in the road; the runs need the length of the pavement */
-const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9, spray: 4, frisk: 9}
+const NEED: Record<Kind, number> = {kick: 12, carry: 22, run: 84, rope: 6, chant: 9, spray: 4, frisk: 9, sneak: 9, convoy: 9, march: 9, wake: 9}
 
 /**
  * Where the act's local frame goes. The wall acts (kick, rope, chant) stand in the road facing the nearer row of houses,
@@ -143,7 +153,7 @@ export function anchorInCity(kind: Kind, at: {x: number; z: number}, open: (x: n
 }
 
 /** the ground an act and its lens need to themselves, in its own metres (a parked car stood between him and the goal) */
-const STAGE: Record<Kind, {u: number; v0: number; v1: number}> = {kick: {u: 4.6, v0: -6, v1: 11.5}, carry: {u: 3.2, v0: -7, v1: 25}, run: {u: 5.4, v0: -7, v1: 80}, rope: {u: 4, v0: -6, v1: 7}, chant: {u: 4, v0: -6, v1: 10}, spray: {u: 3, v0: -5, v1: 4}, frisk: {u: 4, v0: -6, v1: 10}}
+const STAGE: Record<Kind, {u: number; v0: number; v1: number}> = {kick: {u: 4.6, v0: -6, v1: 11.5}, carry: {u: 3.2, v0: -7, v1: 25}, run: {u: 5.4, v0: -7, v1: 80}, rope: {u: 4, v0: -6, v1: 7}, chant: {u: 4, v0: -6, v1: 10}, spray: {u: 3, v0: -5, v1: 4}, frisk: {u: 4, v0: -6, v1: 10}, sneak: {u: 4, v0: -6, v1: 10}, convoy: {u: 4, v0: -6, v1: 10}, march: {u: 4, v0: -6, v1: 10}, wake: {u: 4, v0: -6, v1: 10}}
 export const onStage = (kind: Kind, p: {u: number; v: number}): boolean => { const g = STAGE[kind]; return Math.abs(p.u) < g.u && p.v > g.v0 && p.v < g.v1 }
 
 /** a local point in the world (the renderer and the host use the same turn: +v along the yaw, +u to the glass's right) */

@@ -1,0 +1,130 @@
+/**
+ * LIFE · the cut of a top, drawn in the cloth (lib/life/wardrobe). Every point of a garment knows where it lies on the
+ * person who wears it (`coatOf`: across, up from the hem, front or back, how far down the arm), measured in his bind pose,
+ * so a zip runs down the middle, a rib sits at the hem and a stripe follows the sleeve on any body and in any movement.
+ * One program for every cut: a street of forty outfits compiles nothing new in the middle of a walk.
+ */
+import * as THREE from 'three'
+import {BOTTOM_CUTS, TOP_CUTS, type BottomCut, type TopCut} from '../../wardrobe/types'
+
+/** the frame a garment is measured in: metres of a grown man (`k`), the shoulder line, the arms */
+export type Frame = {k: number; hem: number; neck: number; cz: number; arms: {p: THREE.Vector3; ax: THREE.Vector3; len: number; elbow: THREE.Vector3; hand: THREE.Vector3}[]}
+
+const v = new THREE.Vector3(), q = new THREE.Vector3(), d = new THREE.Vector3()
+/** where a point lies round its arm: `out` away from the body, `z` to the front, metres from the arm's own line */
+export function armAt(a: Frame['arms'][number], p: THREE.Vector3): {out: number; z: number} {
+  const low = q.copy(p).sub(a.elbow).dot(d.copy(a.hand).sub(a.elbow)) > 0, o = low ? a.elbow : a.p; d.copy(low ? a.hand : a.elbow).sub(o).normalize()
+  q.copy(p).sub(o); q.addScaledVector(d, -q.dot(d)); const side = Math.sign(a.ax.x) || 1 // square to the arm, up and out
+  return {out: q.x * side * Math.abs(d.y) + q.y * Math.abs(d.x), z: q.z}
+}
+const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
+/** the garment with its own measurements on it, sharing everything else with the asset's geometry. `space`: mesh → body */
+export function coatOf(m: THREE.SkinnedMesh, f: Frame, space: THREE.Matrix4): THREE.BufferGeometry {
+  const src = m.geometry, n = src.getAttribute('position').count, at = new Float32Array(n * 4)
+  const J = src.getAttribute('skinIndex'), W = src.getAttribute('skinWeight'), arm = m.skeleton.bones.map(b => /^(upperarm|lowerarm|hand)_/.test(b.name))
+  for (let i = 0; i < n; i++) {
+    m.getVertexPosition(i, v).applyMatrix4(space)
+    let w = 0; if (J && W) for (let q = 0; q < 4; q++) if (arm[J.getComponent(i, q)]) w += W.getComponent(i, q)
+    const a = f.arms[v.x >= 0 ? 0 : 1], s = a ? Math.max(0, (v.x - a.p.x) * a.ax.x + (v.y - a.p.y) * a.ax.y + (v.z - a.p.z) * a.ax.z) / a.len * w : 0
+    // on a sleeve the measure is the arm's own: which side of it, not which side of him
+    const e = ss(0.1, 0.22, s), l = e > 0 ? armAt(a!, v) : null
+    at.set([(v.x * (1 - e) + (l?.out ?? 0) * e) / f.k, (v.y - f.hem) / f.k, ((v.z - f.cz) * (1 - e) + (l?.z ?? 0) * e) / f.k, s], i * 4)
+  }
+  return withCoat(src, at)
+}
+export function withCoat(src: THREE.BufferGeometry, at: Float32Array): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(src.attributes)) g.setAttribute(name, a)
+  g.setAttribute('aCoat', new THREE.BufferAttribute(at, 4)); g.morphAttributes = src.morphAttributes; g.morphTargetsRelative = src.morphTargetsRelative
+  if (src.index) g.setIndex(src.index); for (const p of src.groups) g.addGroup(p.start, p.count, p.materialIndex)
+  return g
+}
+
+const HEAD = `
+uniform vec3 coA, coB, coC; uniform vec4 coP; varying vec4 vCoat;
+float coLine(float d, float h) { float w = max(fwidth(d), .0006); return 1. - smoothstep(h - w * .5, h + w, abs(d)); }
+float coStep(float e, float x) { float w = max(fwidth(x), .0006); return smoothstep(e - w, e + w, x); }
+float coBars(float x, float p, float h) { float d = abs(fract(x / p) - .5) * p, w = max(fwidth(x), .0006); return mix(1. - smoothstep(h * .5 - w * .5, h * .5 + w * .5, d), h / p, smoothstep(p * .4, p * 1.2, w)); }
+vec2 coHash(vec2 p) { p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
+vec3 coTop(vec4 c, float cut, float neck) {
+  vec3 A = coA, B = coB, C = coC, o = A;
+  float x = c.x, y = c.y, s = c.w, front = step(0., c.z), ax = abs(x), sleeve = smoothstep(.08, .16, s);
+  float t = neck - y;                                   // down from the neck
+  float rib = 1. - coStep(.045, y), cuff = coStep(.93, s);
+  float mid = front * (1. - sleeve);
+  float seam = 0., hi = 0.;
+  float vee = coStep(0., .245 - t - ax * 2.1) * mid;    // the opening of a vest, a cardigan
+  if (cut < .5) { seam = coLine(y - .02, .0016) * .5; o = mix(A, B, coLine(t - .165, .02) * mid * coStep(.0, .09 - ax) * .0); }
+  else if (cut < 1.5) { o = mix(A, B, coBars(sleeve > .5 ? c.z + .019 : x + .019, .076, .038)); seam = coLine(sleeve - .5, .1) * .45; }
+  else if (cut < 2.5) o = mix(A, B, coBars(sleeve > .5 ? s * .55 : y, .09, .04));
+  else if (cut < 3.5) { float u = sleeve > .5 ? c.z : x, w = sleeve > .5 ? s * .55 : y; float bx = coBars(u, .07, .028), by = coBars(w, .07, .028);
+    o = mix(A, B, .5 * bx + .5 * by); o = mix(o, B * .8, .55 * (coBars(u + .035, .07, .004) + coBars(w + .035, .07, .004))); seam = coLine(x, .001) * mid + coLine(x - .016, .001) * mid; }
+  else if (cut < 4.5) { vec2 p = vec2(sleeve > .5 ? c.z : atan(x, c.z + .001) * .16, sleeve > .5 ? s * .55 : y) / .052, q = floor(p); float d1 = 9., k = 0.;
+    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { vec2 g = q + vec2(float(i), float(j)), h = coHash(g), r = g + .2 + .6 * h - p; float a = atan(r.y, r.x), d = length(r) / (.34 + .1 * cos(a * 5. + h.x * 6.)); if (d < d1) { d1 = d; k = h.y; } }
+    float f = 1. - coStep(1., d1); o = mix(A, k > .55 ? C : B, f); o = mix(o, A * .7, f * (1. - coStep(.34, d1))); }
+  else if (cut < 5.5) { o = mix(A, B, .0); hi = coLine(x - .017, .0012) + coLine(x + .017, .0012); seam = hi * mid; hi = 0.;
+    seam += mid * (coLine(length(vec2(x, mod(y, .085) - .042)), .0045)) * .9;
+    float px = x - .085, py = y - (neck - .19); seam += mid * (step(abs(px), .046) * (coLine(py - .05, .0015) + coLine(py + .05, .0012)) + step(abs(py), .05) * coLine(abs(px) - .045, .0012)) * .8;
+    seam += coLine(s - .93, .004) * .6; }
+  else if (cut < 6.5) { float edge = max(coLine(t - .0, .02), cuff); o = mix(A, B, edge); float pl = mid * step(t, .17); o = mix(o, B, coLine(x, .012) * pl * .55); seam = pl * coLine(length(vec2(x, mod(t, .05) - .025)), .0045); }
+  else if (cut < 7.5) { float yoke = coStep(0., .165 - t + ax * -.42 + .055 + (c.z < 0. ? .03 : 0.));  // the V of the yoke, down to the breastbone
+    float v0 = t - .075 - ax * .0; float ch = (t + ax * .62); float band = coStep(.17, ch) * (1. - coStep(.235, ch)); band *= (1. - sleeve);
+    float arm = sleeve * step(0., x) * (coLine(c.z - .009, .0045) + coLine(c.z + .009, .0045)); arm = clamp(arm, 0., 1.); o = mix(A, B, max(band, arm)); o = mix(o, A * .8, max(rib, cuff) * (.4 + .6 * coBars(sleeve > .5 ? c.z : x, .012, .006)));
+    seam = coLine(x, .0022) * mid; hi = coLine(x - .006, .0012) * mid; yoke *= 0.; }
+  else if (cut < 8.5) { float r = max(rib, cuff); o = mix(A, B, r); seam = r * coBars(sleeve > .5 ? c.z : x, .011, .005) * .7; seam += coLine(x, .0022) * mid; hi = coLine(x - .006, .0014) * mid * .8;
+    float d = (ax - .1) * .55 + (y - .15); seam += mid * coLine(d, .0025) * step(abs(ax - .1), .045); o = mix(o, C, mid * coLine(d + .008, .0035) * step(abs(ax - .1), .043) * .6); }
+  else if (cut < 9.5) { float hb = t - .19 + (sleeve > .5 ? .0 : 0.); float up = sleeve > .5 ? 1. - coStep(.42, s) : coStep(0., -hb); o = mix(A, B, up); o = mix(o, C, sleeve > .5 ? coLine(s - .42, .022) : coLine(hb, .0075));
+    seam = coLine(x, .0022) * mid + coLine(y - .03, .0016) + coLine(s - .93, .006); hi = coLine(x - .006, .0014) * mid * .8; float d = (ax - .105) * 2.2 + (y - .13); seam += mid * coLine(d, .003) * step(abs(y - .13), .05); }
+  else if (cut < 10.5) { float yk = coLine(t - .155, .0016), v1 = coLine(ax - .07 - (neck - y) * .06, .0014) * step(.155, t) * (1. - sleeve); seam = (yk + v1) * .9 + coLine(y - .035, .0016) + coLine(s - .9, .005); hi = coLine(t - .161, .001) + coLine(ax - .076 - (neck - y) * .06, .001) * step(.155, t) * (1. - sleeve) * .8;
+    float px = ax - .082, py = t - .185; seam += mid * (step(abs(px), .046) * (coLine(py + .028, .0018) + coLine(py - .014 + abs(px) * .28, .0018)) + step(abs(py), .028) * coLine(abs(px) - .046, .0014));
+    float pl = mid * coStep(0., .018 - ax); seam += mid * coLine(ax - .018, .0014); hi += mid * coLine(length(vec2(x, mod(y, .075) - .037)), .0058) * 1.6;
+    float wear = .5 + .5 * sin(y * 61. + x * 23.) * sin(x * 47. - y * 19.); o = A * (.93 + .14 * wear) * (1. - .06 * pl);
+    vec2 b = vec2(x, t - .3); float back = (1. - front) * (1. - sleeve); o = mix(o, B, back * (1. - coStep(.062, length(b)))); o = mix(o, C, back * coLine(length(b) - .047, .004)); o = mix(o, C, back * (1. - coStep(.024, length(b))));
+    vec2 b2 = vec2(x - .082, t - .11); o = mix(o, B, mid * (1. - coStep(.022, length(b2)))); o = mix(o, C, mid * coLine(length(b2) - .015, .002)); }
+  else if (cut < 11.5) { float r = max(rib, cuff); seam = r * coBars(sleeve > .5 ? c.z : x, .011, .005) * .5; o = mix(A, B, r * .5);
+    float px = ax - (.135 - .055 * smoothstep(.13, .2, y)); float in1 = step(y, .2) * step(.05, y); seam += mid * (in1 * coLine(px, .0018) + step(ax, .08) * coLine(y - .2, .0018)); o = mix(o, o * .93, mid * in1 * (1. - coStep(0., px)));
+    hi = mid * (coLine(ax - .028 - .012 * t, .0022) * step(t, .15) * step(.02, t)) * 1.5; float bd = mid * step(ax, .115) * coLine(t - .2, .021); o = mix(o, C, bd * step(.001, distance(C, B)) * (1. - coBars(x + .004, .034, .006))); }
+  else if (cut < 12.5) { float vst = (1. - sleeve) * (1. - vee) * (1. - coStep(.0, ax - .163 - smoothstep(.17, .25, t) * .2)); o = mix(B, A, vst); float ed = mid * coLine(.245 - t - ax * 2.1, .012); o = mix(o, A * .74, ed * vst); seam = mid * coLine(x, .0016) * step(.245, t); hi = mid * coLine(length(vec2(x - .008, mod(t - .02, .062) - .031)), .0055) * step(.25, t);
+    seam += vee * coLine(x, .0012) + (1. - sleeve) * coLine(ax - .163, .002) * step(t, .2); float px = ax - .085; seam += mid * coLine(y - .13, .002) * step(abs(px), .035); o = mix(o, o * .82, (1. - sleeve) * vst * (coBars(x, .013, .003) * .35)); }
+  else if (cut < 13.5) { o = mix(A, B, vee); float ed = mid * coLine(.245 - t - ax * 2.1, .02); o = mix(o, A * .8, ed * (1. - vee)); float knit = coBars(sleeve > .5 ? c.z : x, .016, .004); o = mix(o, o * .84, knit * (1. - vee)); seam = max(rib, cuff) * coBars(sleeve > .5 ? c.z : x, .012, .006) * .5 + mid * coLine(ax - .02, .0015) * step(.245, t); hi = mid * coLine(length(vec2(x, mod(t - .02, .07) - .035)), .007) * step(.25, t) * 1.2; }
+  else if (cut < 14.5) { float op = coStep(0., .27 - t - ax * 2.5) * mid; o = mix(A, B, op); float tie = op * coStep(0., .013 + t * .03 - ax); o = mix(o, C, tie * step(.001, distance(C, B)));
+    float lap = mid * (1. - op) * coStep(0., .32 - t - ax * 1.55) * step(t, .27); o = mix(o, A * 1.22 + .008, lap); seam = mid * (coLine(.32 - t - ax * 1.55, .003) * step(t, .27) + coLine(x + .006, .0018) * step(.27, t)); hi = mid * coLine(length(vec2(x, mod(t - .295, .1) - .03)), .007) * step(.28, t) * .7;
+    seam += mid * coLine(y - .15, .0028) * step(abs(ax - .1), .055) + mid * coLine(t - .2, .002) * step(abs(x - .095), .04) + coLine(s - .95, .004); }
+  else if (cut < 15.5) { float sh = max(sleeve, coStep(0., .035 + ax * .42 - t)); o = mix(A, B, sh * step(.001, distance(A, B))); o = mix(o, A, max(cuff, coLine(t - .0, .012))); seam = coLine(sh - .5, .2) * .25; }
+  else if (cut < 16.5) { float bibx = coStep(0., .148 - ax + smoothstep(.12, .0, t) * -.03), w = (1. - sleeve) * bibx * coStep(.05, y); w *= 1. - mid * coStep(0., .12 - t - ax * 1.6); o = mix(A, B, w); float ed = w * (coLine(.148 - ax, .009) + coLine(y - .055, .007)); o = mix(o, C, clamp(ed, 0., 1.)); vec2 b = vec2(x, t - (front > .5 ? .24 : .26)); float r = length(b); o = mix(o, C, w * coLine(r - .062, .006)); o = mix(o, C, w * coLine(b.y - .02, .006) * step(abs(b.x), .042)); o = mix(o, C, w * coLine(b.y + .012, .012) * step(abs(b.x), .042)); }
+  else { float g = .5 + .5 * sin(y * 37. + x * 19.) * sin(x * 31. - y * 11.); o = A * (.94 + .12 * g); vec2 b = vec2(x, t - .225); float r = length(b); float pr = mid * (coLine(r - .066, .008) + (1. - coStep(.044, r)) * step(.35, coHash(floor(b * 90.)).x)); o = mix(o, B, clamp(pr, 0., 1.) * .72); }
+  o = mix(o, o * .52, clamp(seam, 0., 1.) * .8); o = mix(o, min(o * 1.7 + .1, vec3(.92)), clamp(hi, 0., 1.) * .75);
+  return o;
+}
+vec3 coLeg(vec4 c, float cut) {
+  vec3 A = coA, B = coB, o = A; float x = c.x, y = c.y, ax = abs(x), out1 = ax - .09, front = step(0., c.z); // y: up from the sole
+  float side = coLine(c.z, .0016) * step(.015, c.w), seam = side, hi = 0.;
+  float hipF = front * coStep(.84, y);
+  if (cut < .5) seam = side * .4 + front * coLine(out1, .0012) * .5;                                                  // trousers: a pressed crease
+  else if (cut < 1.5 || cut > 5.5 && cut < 6.5 || cut > 7.5) { float wear = .5 + .5 * sin(y * 53. + x * 31.) * sin(c.z * 47. - y * 17.); float th = front * smoothstep(.45, .62, y) * (1. - smoothstep(.72, .86, y)) * (1. - smoothstep(.02, .07, abs(out1))); o = A * (.92 + .14 * wear) + vec3(.05, .055, .06) * th * .8; hi = side * .4; seam = side * .7 + hipF * coLine(ax - .06 - (.95 - y) * .5, .0018); }
+  else if (cut < 2.5 || cut > 4.5 && cut < 5.5) { float px = c.z, py = y - .56, b = step(.015, c.w) * step(abs(px), .062) * step(abs(py), .085); seam = side * .5 + b * (coLine(abs(px) - .06, .002) + coLine(py - .083, .003) + coLine(py - .045, .0022) + coLine(py + .083, .002)); o = mix(o, o * .93, b); }
+  else if (cut < 3.5) { float st = step(.015, c.w) * (coLine(c.z - .009, .0045) + coLine(c.z + .009, .0045)); o = mix(o, B, clamp(st, 0., 1.)); seam = coLine(y - .11, .004) * .6; }
+  else seam = side * .5;
+  o = mix(o, o * .55, clamp(seam, 0., 1.) * .7); return mix(o, min(o * 1.5 + .06, vec3(.9)), clamp(hi, 0., 1.) * .6);
+}
+`
+type Cut = {kind: 'top'; cut: TopCut; a: string; b: string; c: string; neck: number} | {kind: 'leg'; cut: BottomCut; a: string; b: string; /** shorts end here (metres of a grown man, from the sole) */ knee: number; /** under a loose shirt: the trousers end here, so their waist never comes through it */ waist?: number}
+/** the cut goes on a material: the asset's own shading stays under it as folds, its own colour does not */
+export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
+  const soft = (hex: string) => { const k = new THREE.Color(hex); k.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); return k }
+  const u = {coA: {value: soft(c.a)}, coB: {value: soft(c.b)}, coC: {value: soft(c.kind === 'top' ? c.c : c.b)}, coP: {value: c.kind === 'top' ? new THREE.Vector4(TOP_CUTS.indexOf(c.cut), c.neck, 0, 0) : new THREE.Vector4(BOTTOM_CUTS.indexOf(c.cut), c.waist ?? 0, 1, c.knee)}}
+  const base = m.onBeforeCompile, key = m.customProgramCacheKey()
+  m.color.set('#ffffff'); m.emissive.set('#000000')
+  m.onBeforeCompile = (sh, r) => {
+    base.call(m, sh, r); Object.assign(sh.uniforms, u)
+    sh.vertexShader = 'attribute vec4 aCoat; varying vec4 vCoat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCoat = aCoat;')
+    sh.fragmentShader = HEAD + sh.fragmentShader
+      .replace('#include <map_fragment>', `#ifdef USE_MAP
+        { float fold = dot(texture2D(map, vMapUv).rgb, vec3(.3333)); diffuseColor.rgb *= clamp(.72 + fold * .34, .74, 1.02); }
+      #endif`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      if (coP.z > .5 && (coP.w > 0. && vCoat.y < coP.w || coP.y > 0. && vCoat.y > coP.y)) discard;
+      diffuseColor.rgb *= coP.z > .5 ? coLeg(vCoat, coP.x) : coTop(vCoat, coP.x, coP.y);
+      if (coP.z > .5 && coP.w > 0.) diffuseColor.rgb *= 1. - .35 * coLine(vCoat.y - coP.w - .022, .0018);`)
+  }
+  m.customProgramCacheKey = () => key + '-life-coat-1'
+}

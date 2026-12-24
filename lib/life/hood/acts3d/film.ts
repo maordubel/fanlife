@@ -18,6 +18,11 @@ import type {FriskS} from './frisk'
 import {FRISK, GATE_V, IN_END} from './frisk'
 import {KICK3, type KickS} from './kick'
 import {RUN} from './run'
+import {HOTEL} from './wake'
+import type {MarchS} from './march'
+import type {SneakS} from './sneak'
+import type {WakeS} from './wake'
+import type {ConvoyS} from './convoy'
 import type {Act3dState, ArenaCam, Kind, L3} from './types'
 
 type View = {at: L3; look: L3; fov: number}
@@ -84,6 +89,39 @@ export function entryOf(s: Act3dState): FilmShot[] {
       // and all of him, in front of the gate: where does it go? (held: the round itself is played closer)
       {...shot(1.6, [v3(0.35, 1.25, GATE_V - 4.4), v3(0, 1.05, GATE_V), 44], [v3(0.2, 1.25, GATE_V - 4.1), v3(0, 1.05, GATE_V), 43]), stay: true},
     ]
+    case 'sneak': return (s as SneakS).job === 'raid' ? [
+      // hands and doors only (nobody sees the whole street until he is out of it): the three locks, one after another, then his eyes
+      shot(2, [v3(-2.5, 1.15, 3.5), v3(-1.7, 1.1, 5.2), 34], [v3(1.3, 1.15, 3.5), v3(2.1, 1.1, 5.2), 34], 'tick'),
+      shot(1.9, [v3(-1.1, 1.75, 3.7), v3(0.1, 1.5, 1.4), 32], [v3(-0.8, 1.7, 3.3), v3(0.1, 1.55, 1.4), 28], 'heart'),
+    ] : [
+      // from the ground: the way, its lamp, and nobody in it yet
+      shot(1.9, [v3(-0.9, 0.35, 1.4), v3(0.4, 1.1, 9), 46], [v3(-0.5, 0.45, 2.6), v3(0.3, 1.1, 10), 44], 'heart'),
+      // and the ones who wait for his sign
+      shot(1.9, [v3(1.5, 0.85, 3.0), v3(-0.1, 0.8, -0.3), 40], [v3(1.1, 0.9, 2.5), v3(-0.05, 0.85, -0.3), 36], 'tick'),
+    ]
+    case 'convoy': return [
+      // his hand on the throttle
+      shot(1.8, [v3(2.5, 1.25, 1.7), v3(0.05, 0.85, 0.1), 42], [v3(2.15, 1.2, 1.6), v3(0.05, 0.9, 0.15), 38], 'beep'),
+      // and all of them behind him, waiting for it
+      shot(2.1, [v3(1.9, 0.5, 5.6), v3(-0.2, 1, -2), 42], [v3(1.2, 1.5, 6.6), v3(-0.2, 0.9, -4), 42], 'car'),
+    ]
+    case 'march': return (s as MarchS).way === 'dad' ? [
+      // two hands
+      shot(1.9, [v3(-0.35, 0.95, 1.75), v3(-0.24, 0.94, 0.04), 32], [v3(-0.28, 0.98, 1.45), v3(-0.24, 0.98, 0.04), 30], 'drum'),
+      // and how far down he is among them
+      shot(2, [v3(1.6, 0.7, 3.0), v3(-0.2, 1.15, -0.6), 44], [v3(1.1, 0.8, 3.6), v3(-0.2, 1.1, -0.8), 44], 'crowd-swell'),
+    ] : [
+      // the skin of the drum
+      shot(1.7, [v3(0.95, 1.5, 1.5), v3(0, 1.1, 0.35), 36], [v3(0.7, 1.45, 1.25), v3(0, 1.12, 0.35), 32], 'drum'),
+      // the street's feet, from the road
+      shot(2.1, [v3(-1.6, 0.28, 4.4), v3(0.2, 0.9, -2), 46], [v3(-1.1, 0.4, 3.7), v3(0.1, 1.1, -2), 46], 'crowd-swell'),
+    ]
+    case 'wake': return [
+      // every window is dark
+      shot(1.9, [v3(-3.6, 1.0, 3.2), v3(0, 7.5, HOTEL.v), 50], [v3(-3.0, 1.1, 4.0), v3(0, 9, HOTEL.v), 50], 'tick'),
+      // and one watch
+      shot(1.8, [v3(2.6, 1.45, 3.1), v3(1.42, 1.15, 1.3), 34], [v3(2.3, 1.4, 2.7), v3(1.42, 1.2, 1.3), 29], 'tick'),
+    ]
     default: return []
   }
 }
@@ -108,6 +146,15 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
     return f.found ? [shot(7, [v3(1.6, 1.7, GATE_V - 3.4), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.1, 0)), 48], [v3(0.6, 2.2, GATE_V - 5), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.2, 0)), 50])]
       : [shot(8, [v3(0.3, IN_END.y + 1.6, IN_END.v - 4.8), v3(0, IN_END.y + 1.6, IN_END.v), 50], [v3(-1.9, IN_END.y + 3.1, IN_END.v - 7.6), v3(0, IN_END.y + 1.5, IN_END.v + 1), 52])]
   }
+  if (s.kind === 'sneak') { const x = s as SneakS
+    // over the shutter's side of it: him, out of breath, and nobody behind; else the alley closes over him from above
+    if (x.run > 0) return good ? [shot(7, [at(1.7, 1.1, 3.0), at(0, 1.3, 0), 46], [at(-0.4, 1.4, 3.6), at(0, 1.4, 0), 42])] : [shot(8, [at(1.2, 1.6, 2.8), at(0, 1.1, -1.5), 48], [at(1.8, 2.8, 4.6), at(0, 0.8, -2), 50])]
+    return good ? [shot(7, [at(1.3, 1.2, 2.9), at(0, 1.2, -0.5), 48], [at(-0.5, 1.5, 3.7), at(0, 1.2, -0.6), 46])] : [shot(8, [at(0.4, 3.0, -3.0), at(0, 1, 0.6), 48], [at(0.4, 7.5, -4.6), at(0, 0.4, 1), 50])] }
+  // his face first, then up, until the whole column is in it; or low behind the last wheel
+  if (s.kind === 'convoy') return good ? [shot(2.6, [at(0.95, 1.45, 2.1), at(-0.06, 1.18, 0), 36], [at(0.7, 1.5, 2.0), at(-0.05, 1.2, 0), 34]), shot(6, [at(1.0, 3.6, 2.2), at(0, 0.6, -3.5), 52], [at(0.5, 6.6, 2.6), at(0, 0.2, -7.5), 56])] : [shot(8, [at(-1.4, 1.5, -3.0), at(0, 1, 3), 46], [at(-1.8, 2.1, -6.5), at(0, 1, 4), 46])]
+  if (s.kind === 'march') return good ? [shot(8, [at(0.7, 1.5, 3.2), at(0, 1.35, 0), 44], [at(0.2, 6.6, 9.4), at(0, 0.6, -5), 56])] : [shot(8, [at(-1, 1.7, -2.4), at(0, 1.2, 3), 46], [at(-1.5, 2.4, -5), at(0, 1, 4), 46])]
+  // from the van's side: all of them, and behind them a hotel that nobody is asleep in; or the blue light on his face
+  if (s.kind === 'wake') return !good || (s as WakeS).phase === 'caught' ? [shot(8, [at(-1.2, 1.5, 2.6), at(0, 1.4, 0), 42], [at(-1.8, 1.7, 3.8), at(0, 1.3, 0), 44])] : [shot(8, [v3(0.5, 1.5, -7.4), v3(1.2, 2.2, 2), 50], [v3(-0.4, 1.5, -9.4), v3(0.2, 6.6, HOTEL.v), 60])]
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
@@ -132,6 +179,7 @@ export const SCORE: Readonly<Record<string, MusicTrack>> = {
   'last-bus': 'cobblestone-pursuit', 'four-journeys': 'cobblestones-and-saltwater',
   'street-football': 'street-match-point', 'penalty-wall': 'street-match-point', 'tile-flick': 'street-match-point', 'first-touch': 'street-match-point',
   'shirt-rescue': 'maps-of-copper-and-clay', 'banner-crew': 'steps-to-the-terrace', 'terrace-echo': 'street-match-point', 'gate-flare': 'hustle',
+  'alley-run': 'hustle', 'raid-slip': 'hustle', 'storeroom-raid': 'hustle', 'convoy-ride': 'cobblestones-and-saltwater', 'march-walk': 'steps-to-the-terrace', 'derby-eve': 'cobblestone-pursuit',
 }
 export const trackOf = (act: string): MusicTrack | null => SCORE[act] ?? null
 
@@ -161,5 +209,8 @@ export function airOf(s: Act3dState, phase: string): FilmAir | null {
   // the end is as loud as he has raised it: quiet while they sit, and the roof when he lets go
   if (k === 'chant') { const c = s as ChantS; return phase === 'result' ? {name: 'crowd-real-after', level: 0.4} : {name: c.roar > 0.55 ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.12 + 0.6 * c.roar} }
   if (k === 'rope') return {name: phase === 'result' ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.36}
+  // the street is as loud as he has made it, and it holds its breath past the hospital; the gate is where a convoy hears them
+  if (k === 'march') { const m = s as MarchS; return {name: phase === 'result' || m.over ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.04 + 0.5 * m.loud} }
+  if (k === 'convoy' && (s as ConvoyS).over) return {name: 'crowd-real-murmur', level: 0.4}
   return null
 }

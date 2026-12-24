@@ -19,12 +19,12 @@ type S = Pick<StoryState, 'flags' | 'age'>
 const num = (v: unknown): number => Number(v ?? 0) || 0
 
 /** what is being asked of him, in the words of the moment */
-export const CALL_GROUPS = ['song', 'cloth', 'ball', 'bus', 'load', 'run', 'find', 'hands', 'record', 'lead'] as const
+export const CALL_GROUPS = ['song', 'cloth', 'ball', 'bus', 'load', 'run', 'find', 'hands', 'record', 'lead', 'raid'] as const
 export type CallGroup = (typeof CALL_GROUPS)[number]
 const GROUP: Readonly<Partial<Record<string, CallGroup>>> = {
   'terrace-echo': 'song', 'encore-beat': 'song', 'drum-tempo': 'song', 'three-yeses': 'song', 'banner-crew': 'cloth', 'tifo-mosaic': 'cloth',
   'street-football': 'ball', 'first-touch': 'ball', 'penalty-wall': 'ball', 'tile-flick': 'ball', 'dust-trials': 'ball', 'last-bus': 'bus', 'platform-run': 'bus', 'four-journeys': 'bus',
-  'shirt-rescue': 'load', 'crate-shift': 'load',
+  'storeroom-raid': 'raid', 'shirt-rescue': 'load', 'crate-shift': 'load',
 }
 export const callGroup = (act: string): CallGroup => { const g = GROUP[act], f = familyOf(act); return g ?? (f === 'voice' ? 'song' : f) }
 

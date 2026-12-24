@@ -14,7 +14,7 @@ import type {ActId} from '../story/script/types'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -24,7 +24,9 @@ export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | '
   /** where his hands go (the skinned people reach with IK) */
   reachR?: L3 | null; reachL?: L3 | null
   /** his fingers closed round what is there (0 … 1) */
-  grip?: number}
+  grip?: number
+  /** on a saddle (the riders of the convoy) */
+  sit?: boolean}
 export type ArenaActor = {at: L3; face: number; pose: ArenaPose}
 /** the act's lens, local; `rate`: how fast the real camera closes on it (an entry glides, the play holds) */
 export type ArenaCam = {at: L3; look: L3; fov: number; rate: number}
@@ -53,7 +55,25 @@ export type ChantScene = {k: 'chant'; /** he stands in the row, not on the track
 export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean}
 /** the gate (frisk.ts): the way into the end, then his step in it with the flare lit */
 export type FriskScene = {k: 'frisk'; set: 'gate' | 'end'; flare: {at: L3; lit: number; big?: boolean; /** whose right hand holds it (the renderer puts it in his palm) */ by: string} | null; van: {u: number; v: number}; roar: number}
-export type ArenaScene = FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+/** what stands in an alley or a storeroom: something to be behind */
+export type BlockModel = 'dumpster' | 'crates' | 'bottles' | 'tyres' | 'bin' | 'shelf'
+export type Block = {m: BlockModel; u: number; v: number; /** half its width and half its depth */ hu: number; hv: number; yaw?: number}
+/** a watcher's light on the ground: where it starts, which way (local yaw), how long, how wide (half, radians); `hot` 0..1: how sure he is */
+export type Cone = {at: L3; face: number; len: number; half: number; hot: number}
+/** the alleys, the storeroom and the way out of it (sneak.ts) */
+export type SneakScene = {k: 'sneak'; set: 'alley' | 'doors' | 'store' | 'chase'; /** how far along the way the picture is (the alley is laid under him as he goes) */ along: number
+  blocks: readonly Block[]; lamps: readonly {u: number; v: number; r: number}[]; /** the doors somebody steps out of: on which side, and lit once he is about to */ ways: readonly {side: 1 | -1; v: number; on: boolean}[]; /** the dark places he can wait in */ safe: readonly {u: number; v: number; on: boolean}[]; cones: readonly Cone[]
+  /** a sound going out over the ground: how wide it is and how loud it was */ rings: readonly {u: number; v: number; r: number; k: number}[]
+  loot: readonly {k: 'roll' | 'bag' | 'box'; at: L3; yaw: number}[]; stone: L3 | null; /** the shutter at the end of the chase: how far it is down */ shutter: {v: number; down: number} | null
+  /** the three doors: which is lit by his look */ look: number | null; clue: readonly ('paint' | 'cloth' | 'bowl' | 'flour' | 'none')[]; /** what lies here is the rival's: drawn in nobody's colour */ theirs?: boolean}
+/** the road under the riders (convoy.ts), in the leader's own frame: he is always at the origin */
+export type ConvoyScene = {k: 'convoy'; market: boolean; tiles: readonly {u: number; v: number; yaw: number; side: number}[]; riders: readonly {at: L3; face: number; lean: number; who: number; lost: boolean; wait: boolean}[]
+  hero: {lean: number}; lights: readonly {at: L3; face: number; red: boolean}[]; things: readonly {k: 'car' | 'fruit' | 'bottles' | 'tyres' | 'cart'; at: L3; face: number}[]; gate: {at: L3; face: number} | null; horn: number; speed: number; travelled: number}
+/** the walk to the ground (march.ts): he is at the origin, the street goes past him and the people stand in their own places behind */
+export type MarchScene = {k: 'march'; along: number; crowd: readonly {at: L3; who: number; up: boolean; k: number; shirt: number}[]; signs: readonly {k: 'red' | 'green' | 'hush' | 'gate'; v: number}[]; flares: readonly {at: L3; lit: number}[]; beat: number; loud: number; drum: boolean}
+/** three in the morning at their hotel (wake.ts) */
+export type WakeScene = {k: 'wake'; /** every window: 0 dark, 1 lit */ lit: readonly number[]; blue: number; drum: number; horn: number; rockets: readonly {at: L3; k: number; hue: 0 | 1 | 2}[]; granny: number; bus: boolean}
+export type ArenaScene = SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId
@@ -67,6 +87,8 @@ export type ArenaFrame = {
   cast: (ArenaActor & {who: string})[]
   scene: ArenaScene
   fx: ArenaFx[]
+  /** the hour it is played at, whatever the street's own clock says (minutes of the day) */
+  clock?: number
   /** the act's own clock, for the props' motion */
   t: number
   /** reduced motion: no shake, no confetti drift, no sway */
@@ -75,7 +97,7 @@ export type ArenaFrame = {
 export type Anchor = {x: number; z: number; /** world yaw of local +v (atan2(dx, dz)) */ yaw: number}
 
 /** a press on the glass, with where it lands on the act's aim plane (the host projects it through the act's lens) */
-export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null; /** the glass, width over height */ aspect?: number}
+export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null; /** the glass, width over height */ aspect?: number; /** which finger (two thumbs: wake.ts) */ id?: number}
 
 /** one physical act played in the street */
 export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number}
@@ -101,6 +123,8 @@ export type Act3dDef<S extends Act3dState = Act3dState> = {
   cast(s: S): (ArenaActor & {who: string})[]
   /** the framing, for a glass of this aspect (a phone held upright sees wider) */
   cam(s: S, aspect: number): ArenaCam
+  /** the hour it is played at (minutes of the day); absent: the street's own */
+  clock?(s: S): number
   /** the big number on the HUD (squares hit, metres to go, crates on) */
   score(s: S): number
 }

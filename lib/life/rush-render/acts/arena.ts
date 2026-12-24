@@ -21,6 +21,7 @@ import {loadModel, studioMaterial, type Raw} from '../look/field'
 import {loadProp, type PropId} from '../look/props'
 import {GATE_V} from '@/lib/life/hood/acts3d/frisk'
 import {createEnd, END, loadSet, painted} from './set'
+import {createUltras, isUltra} from './ultras'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type Arena = {
@@ -233,7 +234,6 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const mBurn = basic({map: soft, color: bright, opacity: 0, blending: THREE.AdditiveBlending}), mCore = basic({map: soft, color: INK.glow, opacity: 0, blending: THREE.AdditiveBlending}), mSmoke = basic({map: soft, color: bright, opacity: 0.22})
   const burn = mk(gPlane, mBurn, 'acts3d-burn', friskG), core = mk(gPlane, mCore, 'acts3d-core', friskG), smoke = Array.from({length: 7}, () => mk(gPlane, mSmoke, 'acts3d-smoke', friskG))
   for (const x of [burn, core, ...smoke]) { x.rotation.y = Math.PI; x.visible = false }
-  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG} as const
 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), col = new THREE.Color()
   const place = (im: THREE.InstancedMesh, i: number, p: L3, s: [number, number, number], rot: [number, number, number] = [0, 0, 0], c?: string) => {
@@ -246,7 +246,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const near = (raw: Raw) => raw.lods[o.lite ? Math.min(1, raw.lods.length - 1) : 0]!, wear = (raw: Raw, second?: string) => keep(studioMaterial(raw.source, {second}))
   /** what has to be read at dusk (a post, a thing in his way) gives back a little of its own colour */
   const lift1 = (m: THREE.Material): THREE.Material => { const x = m as THREE.MeshStandardMaterial; if (x.isMeshStandardMaterial) { x.emissive.set(INK.glow); x.emissiveMap = x.map; x.emissiveIntensity = x.map ? 0.28 : 0; x.needsUpdate = true } return m }
-  const put1 = (path: string, then: (g: THREE.BufferGeometry, m: THREE.Material, raw: Raw) => void, second?: string) => void loadModel(path).then(raw => { if (raw?.source) then(near(raw), wear(raw, second), raw) })
+  const put1 = (path: string, then: (g: THREE.BufferGeometry, m: THREE.Material, raw: Raw) => void, second?: string) => loadModel(path).then(raw => { if (raw?.source) then(near(raw), wear(raw, second), raw) })
   /** a room's piece as one shape (its parts share a picture) */
   const put2 = (id: PropId, pick: RegExp | null, then: (g: THREE.BufferGeometry, m: THREE.Material) => void) => void loadProp(id).then(p => { if (!p) return
     p.updateMatrixWorld(true); const all: THREE.BufferGeometry[] = []; let m: THREE.Material | null = null
@@ -256,11 +256,15 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     const g = all.length ? mergeGeometries(all) : null; if (g && m) then(keep(g), m) }, () => {})
   /** a shape brought to one metre each way about its middle (the crates are placed by their size) */
   const unit = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); const b = g.boundingBox!, c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); g.translate(-c.x, -c.y, -c.z); g.scale(1 / z.x, 1 / z.y, 1 / z.z); return g }
+  // the ultras' four (ultras.ts): the alleys, the convoy, the walk, the hotel
+  const ultras = createUltras({keep, root, lite: o.lite, year: o.year, cA, cB, accent, strong, bright, chalk: INK.chalk, paint: mPaint, stone: end.stone, basic, soft, blob, ring: ringTex, model: (path, then, second) => put1(path, (g, m, raw) => then(g, lift1(m), raw), second)})
+  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups} as const
   const asked = new Set<string>()
   let realBus = false, realStop = false, realStall = false, slab: THREE.Mesh | null = null
   const FLOOR = 0.19
   function need(k: ArenaFrame['scene']['k']) {
     if (k === 'rope' || k === 'chant' || k === 'frisk') end.need()
+    if (isUltra(k)) { ultras.need(k); return }
     if (asked.has(k) || typeof window === 'undefined') return
     asked.add(k)
     if (k === 'kick') {
@@ -450,16 +454,18 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   }
 
   /* ─── the frame ─── */
+  /** the ultras' places are laid over whatever the far ground is there (the sea, the wet road) */
+  const DECK = 1.4
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
-  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : 0)
+  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : isUltra(f.scene.k) ? DECK : 0)
   const worldPose = (p: ArenaPose, f: ArenaFrame): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
-    return {speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', reach: reach(p.reachR), reachL: reach(p.reachL), gaze: true}
+    return {speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), reach: reach(p.reachR), reachL: reach(p.reachL), gaze: true}
   }
-  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y, face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
+  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y + (isUltra(f.scene.k) ? DECK : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
-    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : Promise.resolve(null) },
+    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : Promise.resolve(null) },
     update(f, _dt, warmed) {
       if (!f) {
         // before the stage is warmed the props stay in the scene (so their programs are built with the street's), parked out of sight
@@ -483,6 +489,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'chant': drawChant(f.scene, f); break
         case 'spray': drawSpray(f.scene); break
         case 'frisk': drawFrisk(f.scene, f); break
+        default: drawWall(null); ultras.draw(f)
       }
       drawFx(f)
     },
@@ -492,8 +499,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov - 3.5 * push, rate: f.cam.rate}
     },
     // the step he stands on in the end is his own floor
-    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
+    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : isUltra(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
     hold(f, grip) {
+      if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }
       const s = f.scene, L = (g: THREE.Object3D, p: THREE.Vector3) => g.worldToLocal(p)
       if (s.k === 'frisk' && s.flare) {
         if (!grip(s.flare.by, 'r', palmA, axisA)) return

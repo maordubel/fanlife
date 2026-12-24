@@ -26,6 +26,12 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | The banner (`rope.ts`) | swipe down when the crew pulls | rises with the cloth | the cloth over the end | 3D | many hands, one beat |
 | The song (`chant.ts`) | drag up and they get up with his hands, carry it across so nobody is left out, hold until the drum stops, let go | in the row: in front of his face, backing off as they join. Leading: behind him, the whole end over him | how much of the end is on its feet | 3D | his own arms move hundreds of people; there is no beat to hit |
 | The flare at the gate (`frisk.ts`) | touch a place on yourself; hold your breath in the search | in front of him, then at the steward's side | the breath round the button; his shaking arms | 3D | choosing, then waiting to be found out |
+| The alleys (`sneak.ts`: gear, pyro, a friend with no ticket) | hold and he follows the finger: near is a quiet step, far is a run they can hear; lift and he is down; tap the ground to throw a stone; tap a friend to call him over | high over his shoulder; steps back when there is somebody to call | the friends themselves, one dark place behind | 3D | he is responsible for people, not only for himself |
+| Their storeroom (`sneak.ts`: the raid) | touch the door you believe; creep; stand still over the thing to take it; if seen, swipe between three lanes and duck under the shutter | close on the doors, high in the dark, low behind him in the chase | what is in his hands | 3D | a small riddle, then nerves, and a mistake becomes the best part |
+| The bikes (`convoy.ts`) | the thumb is the throttle and the lean; tap for the horn | behind and above, the whole line in it | the line of lights behind him | 3D | going slower is the skill; everybody you wait for is seen arriving |
+| Through the market (`convoy.ts`: market) | the same thumb, now fast; the friend shouts the fruit to turn at | lower, faster | the stalls | 3D | listening and steering at once |
+| The walk up (`march.ts`) | the thumb is the drum: the street walks at his beat; hold for quiet; swipe up to light it | in front of him, walking backwards, the street filling behind | the street itself | 3D | his rhythm moves two hundred legs; at eight it is clapping, hand in hand with Dad |
+| Three in the morning (`wake.ts`) | hold, count in your head, let go on three; drum with one thumb, horn with the other; swipe up for a rocket; stop and run | behind the crew, the whole hotel over them | the windows that light up | 3D | the windows are the score, and staying one second longer is the bet |
 | The wall (`SprayWall`) | hold and move to paint | square to the wall | the paint | **2D on a 3D wall**: a drawing needs a flat sheet and a line without lag | it is his own drawing, and it stays |
 | Royal Rumble at the café (`RumbleGame`) | pick a man, pick a card | over the table | the slate on the wall | **2D**: names, years and numbers must be read, and it is the game he knows from FAN LIFE | knowledge against a friend |
 | Hand games (coins, stickers, the drawer, the radio) | drag, turn, open | his own hands | the thing in the hand | **2D** until wave 4 | small, quick, close |
@@ -41,6 +47,19 @@ Rule `life-the-story-calls`. The script brings him to the moment, somebody in it
 | Yes | the game begins, and how it goes is remembered | he leads: a role, and he is asked before every home night |
 | No | it happens without him, the one who asked is a step further, the card at the end says so | he stays in the row, or gives it to the kid behind him; it comes round once more after thirty |
 
+## Wave 2: what was looked up for each game, and what was taken
+
+| Game | Looked at | Taken | Left out |
+|---|---|---|---|
+| The alleys | Mark of the Ninja (what you hear and what hears you is drawn), Sly Cooper (a torch is a pool on the ground), Shadow Tactics (a cone that warms before it finds you), Alien: Isolation's phone version and its touch controls | noise as a ring on the ground, light as a cone that reddens, one thumb for walk, run and stop | a minimap, a bar over a guard's head, a second stick |
+| Their storeroom | the same, and Untitled Goose Game (being seen is comic, not the end) | seen becomes a chase, never a "game over" | any hand laid on anybody |
+| The bikes | the riders' handbooks (staggered line, hold the gap, regroup) | two staggered columns, the light that cuts the line in two, the horn that brings them back | overtaking, speed as the score |
+| The market | Crazy Taxi (the way is read from things, not from a map) | the friend names a fruit, the stall is the sign | an arrow on the glass |
+| The walk up | Patapon (they walk on your beat), leader and followers, the corteo | his beat is their speed; places in a column, so nobody is ever stuck | a beat to hit, steering a crowd |
+| Three in the morning | true nights outside team hotels, and push-your-luck games | start on three without a clock on the glass, the window as the score, one second too long | anything thrown, anybody hurt |
+
+What each leaves: the pieces that got through, a street he drummed and a road he led put flags on his end (`broughtTo`, `story/ultras.ts`), people speak of them years later (`remember.ts`), and a no costs him with the one who asked.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
@@ -53,10 +72,12 @@ The song each game is directed to, and the film it is. The songs are references 
 | The banner | "Gonna Fly Now", Bill Conti | Rocky on the steps | every pull lifts the camera, the last one shows the whole end | Steps to the Terrace |
 | The song in the row, and leading the end | "We Will Rock You", Queen | one against a stadium that is waiting | two beats and a gap: the cut lands in the gap | Street Match Point, under the crowd |
 | The flare at the gate | "The Pink Panther Theme", Henry Mancini | a caper: too calm to be innocent | tiptoe, silence while the hands are on him, then the roar | Hustle |
-| The storeroom raid (wave 6) | "Mission: Impossible", Lalo Schifrin | the vault | inserts of hands, locks and light under a door; the chase has no wide shot until he is out | to be chosen in the wave |
-| The night before the derby (wave 6) | "Blitzkrieg Bop", Ramones | a prank with a stopwatch | whispers, then sixty seconds of noise, cut on the drum | to be chosen in the wave |
+| The storeroom raid | "Mission: Impossible", Lalo Schifrin | the vault | inserts of hands, locks and light under a door; the chase has no wide shot until he is out | Hustle |
+| The night before the derby | "Blitzkrieg Bop", Ramones | a prank with a stopwatch | whispers, then sixty seconds of noise, cut on the drum | Cobblestone Pursuit |
+| The alleys | "Mission: Impossible", Lalo Schifrin | the crew that never speaks | from the ground up the empty way, then the ones who wait for his sign | Hustle |
+| The walk up | "Gonna Fly Now", Bill Conti | the street that joins one man | his hands on the drum, then the road behind him filling | Steps to the Terrace |
 | Loading the bus (wave 6) | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend arrives in the wing mirror | to be chosen in the wave |
-| The short cut through the market (wave 6) | "Lust for Life", Iggy Pop | the convoy | map, wheel, face, map; faster with every wrong turn | to be chosen in the wave |
+| The bikes, and the short cut through the market | "Lust for Life", Iggy Pop | the convoy | his hand on the throttle, then all of them behind it | Cobblestones and Saltwater |
 
 Each entry is cut on the beat of the track in the last column (`TEMPO` in `film.ts`), and each shot carries one short line that lands with the cut (`story.act.<id>.cut.<n>`). The opening and closing cuts of the cinema layer stay for the games that are not played in the street.
 
