@@ -136,9 +136,9 @@ function farShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
 }
 
 /** a branch between the lens and him opens like a curtain: nothing of it within 1.8 m is drawn, all of it from 3 m on (24.12.2026: the creeper opposite the main gate hid the gate and him) */
-const NEAR_LEAF = 'if (smoothstep(1.8, 3., length(vViewPosition)) <= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) discard;\n'
-function leafShader(m: THREE.MeshStandardMaterial, rail = false) {
-  m.customProgramCacheKey = () => (rail ? 'life-city-rail-2' : 'life-city-leaf-2')
+const NEAR_LEAF = 'if (smoothstep(1.8, 3., length(vViewPosition)) <= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))))) discard;\n'
+export function leafShader(m: THREE.MeshStandardMaterial, rail = false) {
+  m.customProgramCacheKey = () => (rail ? 'life-city-rail-3' : 'life-city-leaf-3')
   m.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 _kit; varying float kAoV;').replace('#include <begin_vertex>', '#include <begin_vertex>\nkAoV = _kit.z / 255.;')
     // a leaf is lit as the crown it belongs to, whichever side of its card is seen, and lets a little of the sun through
