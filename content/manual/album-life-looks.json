@@ -190,6 +190,35 @@
   },
   "Tomas Lafchis": {
    "nation": "Bulgarian"
+  },
+  "Joshua Cohen": {
+   "nation": "American",
+   "hair": "brown"
+  },
+  "Rafi Cohen": {
+   "nation": "Israeli"
+  },
+  "John Hughes": {
+   "nation": "Scottish",
+   "skin": 1,
+   "hair": "brown"
+  },
+  "Nemanja Nikolić": {
+   "nation": "Montenegrin",
+   "hair": "dark"
+  },
+  "Pablo González": {
+   "nation": "Spanish",
+   "hair": "dark"
+  },
+  "Júlio César": {
+   "nation": "Brazilian",
+   "skin": 5,
+   "hair": "black"
+  },
+  "Víctor Sánchez": {
+   "nation": "Spanish",
+   "hair": "dark"
   }
  }
 }

@@ -22,6 +22,11 @@ def full(club, eid):
     return eid if eid.startswith(club + ':') else f'{club}:{eid}'
 
 
+def everyone():
+    """LIFE's men, and the few of the album a reviewer sent to the painter (content/manual/album-face-casting.json)"""
+    return json.loads((ROOT / 'content/generated/album-life-men.json').read_text())['men'] + json.loads((ROOT / 'content/manual/album-face-casting.json').read_text())['paint']
+
+
 def missing():
     men = json.loads((ROOT / 'content/generated/album-life-men.json').read_text())['men']
     have = {full(r['club'], r['eid']) for r in json.loads((ROOT / 'content/generated/album-roster.json').read_text())['stickers'].values()}
@@ -41,7 +46,7 @@ def main():
     men = missing()
     if a.ids:
         want = set(a.ids.split(','))
-        men = [m for m in json.loads((ROOT / 'content/generated/album-life-men.json').read_text())['men'] if m['eid'] in want]
+        men = [m for m in everyone() if m['eid'] in want]
     if a.shard:
         i, n = map(int, a.shard.split('/'))
         men = men[i::n]

@@ -101,26 +101,6 @@
    "file": "/album/roster/aek-athens/pl_06411a9683.webp",
    "rev": "87305d6cd7"
   },
-  "aek-athens:pl_064a3e3e0c": {
-   "club": "aek-athens",
-   "person_id": "pl_064a3e3e0c",
-   "eid": "aek-athens:p-dh-56d87306f11b",
-   "name": "Giannis Papadopoulos",
-   "from": 2016,
-   "to": 2017,
-   "pos": [
-    "GK"
-   ],
-   "code": "AEK–181",
-   "kit": "/club-kits/aek-athens/svg/cof-k-28.svg",
-   "source": {
-    "file": "Giannis Papadopoulos Section: Nea Salamina No. 162 / Football Cyprus 2017-2018 (Panini)",
-    "via": "card",
-    "image": "cards/7127f5c59d2554271bf8b3b7.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_064a3e3e0c.webp",
-   "rev": "3a02d36f87"
-  },
   "aek-athens:pl_0726c8f301": {
    "club": "aek-athens",
    "person_id": "pl_0726c8f301",
@@ -220,26 +200,6 @@
    },
    "file": "/album/roster/aek-athens/pl_0d7b705339.webp",
    "rev": "53c6155cbe"
-  },
-  "aek-athens:pl_0ddaff0c3a": {
-   "club": "aek-athens",
-   "person_id": "pl_0ddaff0c3a",
-   "eid": "aek-athens:p-dh-d2b5d665a4ca",
-   "name": "Tasos Kritikos",
-   "from": 1931,
-   "to": 1933,
-   "pos": [
-    "MF"
-   ],
-   "code": "AEK–37",
-   "kit": "/club-kits/aek-athens/svg/aek-fka-92907.svg",
-   "source": {
-    "file": "Tasos Kritikos Section: PAS Giannina No. 403 / Superleague Ελλάδα 2014-2015 (Panini)",
-    "via": "card",
-    "image": "cards/5f17794e961125fa147bbb3b.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_0ddaff0c3a.webp",
-   "rev": "a71f4f3efe"
   },
   "aek-athens:pl_106a1d1ed9": {
    "club": "aek-athens",
@@ -460,26 +420,6 @@
    },
    "file": "/album/roster/aek-athens/pl_1d5fa9437b.webp",
    "rev": "af140a8ec6"
-  },
-  "aek-athens:pl_1dad9037ff": {
-   "club": "aek-athens",
-   "person_id": "pl_1dad9037ff",
-   "eid": "aek-athens:p-416dbe4e6403c6",
-   "name": "Antam Tzanetopoulos",
-   "from": null,
-   "to": null,
-   "pos": [
-    "DF"
-   ],
-   "code": "AEK–246",
-   "kit": "/club-kits/aek-athens/svg/aek-fka-92907.svg",
-   "source": {
-    "file": "Adam Tzanetopoulos Section: Super League \"Stars\" No. 404 / Superleague Ελλάδα 2015-2016 (Panini)",
-    "via": "card",
-    "image": "cards/e526e254ec3e583f8911f532.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_1dad9037ff.webp",
-   "rev": "66c6ca3e03"
   },
   "aek-athens:pl_1e033ddaf0": {
    "club": "aek-athens",
@@ -2541,26 +2481,6 @@
    "file": "/album/roster/aek-athens/pl_8b74080222.webp",
    "rev": "a074eae4ef"
   },
-  "aek-athens:pl_8cc5974dfa": {
-   "club": "aek-athens",
-   "person_id": "pl_8cc5974dfa",
-   "eid": "aek-athens:p-dh-3836ce7f9e5c",
-   "name": "Dimitris Papadopoulos",
-   "from": 1978,
-   "to": 1981,
-   "pos": [
-    "FW"
-   ],
-   "code": "AEK–42",
-   "kit": "/club-kits/aek-athens/svg/aek-fka-35460.svg",
-   "source": {
-    "file": "Dimitris Papadopoulos Section: PAOK No. 383 / Superleague Ελλάδα 2014-2015 (Panini)",
-    "via": "card",
-    "image": "cards/909b74a23a986ce631043378.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_8cc5974dfa.webp",
-   "rev": "aec02789fd"
-  },
   "aek-athens:pl_8e2bb25c18": {
    "club": "aek-athens",
    "person_id": "pl_8e2bb25c18",
@@ -2900,26 +2820,6 @@
    },
    "file": "/album/roster/aek-athens/pl_9f04adf7d8.webp",
    "rev": "7e83e63c0a"
-  },
-  "aek-athens:pl_9faf8f88d8": {
-   "club": "aek-athens",
-   "person_id": "pl_9faf8f88d8",
-   "eid": "aek-athens:p-dh-7b754a3170c1",
-   "name": "Julio Cesar",
-   "from": 2004,
-   "to": 2008,
-   "pos": [
-    "FW"
-   ],
-   "code": "AEK–79",
-   "kit": "/club-kits/aek-athens/svg/cof-k-12.svg",
-   "source": {
-    "file": "Julio Cesar Section: Portimonense No. 232 / Futebol 2020-2021 (Panini)",
-    "via": "card",
-    "image": "cards/827c1a1b785d9c4262dd3bc3.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_9faf8f88d8.webp",
-   "rev": "2a7405b09b"
   },
   "aek-athens:pl_a076c13b6e": {
    "club": "aek-athens",
@@ -3461,26 +3361,6 @@
    "file": "/album/roster/aek-athens/pl_c0e407379c.webp",
    "rev": "37482ee182"
   },
-  "aek-athens:pl_c1a172765e": {
-   "club": "aek-athens",
-   "person_id": "pl_c1a172765e",
-   "eid": "aek-athens:p-dh-5ca02d07c238",
-   "name": "Nikos Spyropoulos",
-   "from": 1962,
-   "to": 1963,
-   "pos": [
-    "FW"
-   ],
-   "code": "AEK–38",
-   "kit": "/club-kits/aek-athens/svg/aek-fka-426985.svg",
-   "source": {
-    "file": "Nikos Spyropoulos Section: PAOK No. 374 / Superleague Ελλάδα 2014-2015 (Panini)",
-    "via": "card",
-    "image": "cards/0e62f41a873e60513f6b33d6.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_c1a172765e.webp",
-   "rev": "c3b81ae380"
-  },
   "aek-athens:pl_c2f21104f7": {
    "club": "aek-athens",
    "person_id": "pl_c2f21104f7",
@@ -3600,26 +3480,6 @@
    },
    "file": "/album/roster/aek-athens/pl_cffbfa297b.webp",
    "rev": "b48acd7344"
-  },
-  "aek-athens:pl_d089f195df": {
-   "club": "aek-athens",
-   "person_id": "pl_d089f195df",
-   "eid": "aek-athens:wv-8295d9c77d",
-   "name": "Francisco Geraldes",
-   "from": 2019,
-   "to": 2020,
-   "pos": [
-    "MF"
-   ],
-   "code": "AEK–202",
-   "kit": "/club-kits/aek-athens/svg/cof-k-37.svg",
-   "source": {
-    "file": "Francisco Geraldes Section: Estoril No. 144 / Futebol 2022-2023 (Panini)",
-    "via": "card",
-    "image": "cards/1cebf0e91019480415799382.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_d089f195df.webp",
-   "rev": "b6f3e0c6f1"
   },
   "aek-athens:pl_d1d6fff5d2": {
    "club": "aek-athens",
@@ -3960,26 +3820,6 @@
    },
    "file": "/album/roster/aek-athens/pl_e6359db88e.webp",
    "rev": "76f12a578c"
-  },
-  "aek-athens:pl_e6547a5697": {
-   "club": "aek-athens",
-   "person_id": "pl_e6547a5697",
-   "eid": "aek-athens:p-dh-2a713fab5ce1",
-   "name": "Christos Karypidis",
-   "from": 1972,
-   "to": 1973,
-   "pos": [
-    "FW"
-   ],
-   "code": "AEK–39",
-   "kit": "/club-kits/aek-athens/svg/aek-fka-92907.svg",
-   "source": {
-    "file": "Christos Karypidis Section: Skoda Xanthi No. 441 / Superleague Ελλάδα 2014-2015 (Panini)",
-    "via": "card",
-    "image": "cards/58060534fdf96d5cedc85462.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_e6547a5697.webp",
-   "rev": "ea0a954d00"
   },
   "aek-athens:pl_e856648fb8": {
    "club": "aek-athens",
@@ -4340,26 +4180,6 @@
    },
    "file": "/album/roster/aek-athens/pl_f3f25faf97.webp",
    "rev": "da398a69da"
-  },
-  "aek-athens:pl_f47013d814": {
-   "club": "aek-athens",
-   "person_id": "pl_f47013d814",
-   "eid": "aek-athens:p-dh-009852514431",
-   "name": "Giorgos Theodoridis",
-   "from": 1991,
-   "to": 1996,
-   "pos": [
-    "DF"
-   ],
-   "code": "AEK–51",
-   "kit": "/club-kits/aek-athens/svg/commons-k-aek9496h.svg",
-   "source": {
-    "file": "Giorgos Theodoridis Section: Panetolikos No. 310 / Superleague Ελλάδα 2014-2015 (Panini)",
-    "via": "card",
-    "image": "cards/cd32d421d9b032d24d0b705c.jpg"
-   },
-   "file": "/album/roster/aek-athens/pl_f47013d814.webp",
-   "rev": "821840702f"
   },
   "aek-athens:pl_f4a99407fc": {
    "club": "aek-athens",
@@ -5135,26 +4955,6 @@
    "file": "/album/roster/al-ahly/pl_99e3676443.webp",
    "rev": "42e453978a"
   },
-  "al-ahly:pl_99e50050b4": {
-   "club": "al-ahly",
-   "person_id": "pl_99e50050b4",
-   "eid": "al-ahly:p-mg-73b8f24406dc",
-   "name": "Sabry Raheel",
-   "from": null,
-   "to": null,
-   "pos": [
-    "DF"
-   ],
-   "code": "AHL–78",
-   "kit": "/club-kits/al-ahly/svg/ah-fka-48509.svg",
-   "source": {
-    "file": "Sabri Raheel Section: Al Ahly SC No. 451 / FIFA 365 2017. East Europe (Panini)",
-    "via": "card",
-    "image": "cards/cc19ed4f0914990c3e624e56.jpg"
-   },
-   "file": "/album/roster/al-ahly/pl_99e50050b4.webp",
-   "rev": "b3e06d7d5e"
-  },
   "al-ahly:pl_a2d2e58ebb": {
    "club": "al-ahly",
    "person_id": "pl_a2d2e58ebb",
@@ -5235,26 +5035,6 @@
    "file": "/album/roster/al-ahly/pl_b3e1523526.webp",
    "rev": "30222fdc97"
   },
-  "al-ahly:pl_bbc23c5584": {
-   "club": "al-ahly",
-   "person_id": "pl_bbc23c5584",
-   "eid": "al-ahly:p-mg-422c8c7f5624",
-   "name": "Ahmed Ali",
-   "from": 2008,
-   "to": 2012,
-   "pos": [
-    "DF"
-   ],
-   "code": "AHL–54",
-   "kit": "/club-kits/al-ahly/svg/ah-fka-51436.svg",
-   "source": {
-    "file": "Ali Ahmed Section: Canada No. CAN16 / CONMEBOL Copa América 2024 (Panini)",
-    "via": "card",
-    "image": "cards/064a3592c49be12e5d1d152c.jpg"
-   },
-   "file": "/album/roster/al-ahly/pl_bbc23c5584.webp",
-   "rev": "25be09f903"
-  },
   "al-ahly:pl_ccea280ad9": {
    "club": "al-ahly",
    "person_id": "pl_ccea280ad9",
@@ -5272,46 +5052,6 @@
    },
    "file": "/album/roster/al-ahly/pl_ccea280ad9.webp",
    "rev": "7301727f5d"
-  },
-  "al-ahly:pl_ce3f81ee2f": {
-   "club": "al-ahly",
-   "person_id": "pl_ce3f81ee2f",
-   "eid": "al-ahly:p-mg-5c6f786166ee",
-   "name": "Hussein Ali",
-   "from": 2008,
-   "to": 2009,
-   "pos": [
-    "MF"
-   ],
-   "code": "AHL–56",
-   "kit": "/club-kits/al-ahly/svg/ah-fka-53439.svg",
-   "source": {
-    "file": "Hussein Ali Section: Iraq No. IRQ4 / FIFA World Cup 2026. United Edition (Panini) + variations",
-    "via": "card",
-    "image": "cards/5f8b5427e23a8b0e42007c56.jpg"
-   },
-   "file": "/album/roster/al-ahly/pl_ce3f81ee2f.webp",
-   "rev": "4fdf09c463"
-  },
-  "al-ahly:pl_d00e7b9bbd": {
-   "club": "al-ahly",
-   "person_id": "pl_d00e7b9bbd",
-   "eid": "al-ahly:p-mg-ada9a170e077",
-   "name": "Ahmed Hassan",
-   "from": 2008,
-   "to": 2011,
-   "pos": [
-    "MF"
-   ],
-   "code": "AHL–55",
-   "kit": "/club-kits/al-ahly/svg/ah-fka-51436.svg",
-   "source": {
-    "file": "Ahmed Hassan Section: Rio Ave No. 302 / Futebol 2024-2025 (Panini)",
-    "via": "card",
-    "image": "cards/9ba6c47b68c0d3db82bc4a18.jpg"
-   },
-   "file": "/album/roster/al-ahly/pl_d00e7b9bbd.webp",
-   "rev": "dd9d92fd0a"
   },
   "al-ahly:pl_d38e32cbdd": {
    "club": "al-ahly",
@@ -5490,26 +5230,6 @@
    },
    "file": "/album/roster/celtic/pl_00877a4564.webp",
    "rev": "8d9b26ef9f"
-  },
-  "celtic:pl_018f68fdaf": {
-   "club": "celtic",
-   "person_id": "pl_018f68fdaf",
-   "eid": "celtic:p-dh-4d4ce4bd9a29",
-   "name": "Álex Valle Gómez",
-   "from": 2024,
-   "to": 2025,
-   "pos": [
-    "DF"
-   ],
-   "code": "CEL–273",
-   "kit": "/club-kits/celtic/svg/cof-k-67.svg",
-   "source": {
-    "file": "Álex Valle Section: Como No. 391 / Calciatori 2025-2026. Adrenalyn XL (Panini)",
-    "via": "card",
-    "image": "cards/cd2a3ed0961bd3fea1f263e2.jpg"
-   },
-   "file": "/album/roster/celtic/pl_018f68fdaf.webp",
-   "rev": "a9261006d8"
   },
   "celtic:pl_020dbe9fea": {
    "club": "celtic",
@@ -5771,26 +5491,6 @@
    "file": "/album/roster/celtic/pl_0fe56f9c33.webp",
    "rev": "c915733426"
   },
-  "celtic:pl_101df145fe": {
-   "club": "celtic",
-   "person_id": "pl_101df145fe",
-   "eid": "celtic:p-dh-44f3f9b9d680",
-   "name": "Marc Crosas Luque",
-   "from": null,
-   "to": null,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–317",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Marc Crosas Section: Celtic No. 38 / Scottish Premier League 2010-2011. Adrenalyn XL (Panini)",
-    "via": "card",
-    "image": "cards/c7c5332f1d80c382d55db550.jpg"
-   },
-   "file": "/album/roster/celtic/pl_101df145fe.webp",
-   "rev": "9b4427aaf3"
-  },
   "celtic:pl_132bc260d2": {
    "club": "celtic",
    "person_id": "pl_132bc260d2",
@@ -5810,26 +5510,6 @@
    },
    "file": "/album/roster/celtic/pl_132bc260d2.webp",
    "rev": "31c8659649"
-  },
-  "celtic:pl_137a12c724": {
-   "club": "celtic",
-   "person_id": "pl_137a12c724",
-   "eid": "celtic:wv-799fd08cc3",
-   "name": "Eboue Kouassi",
-   "from": 2017,
-   "to": 2020,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–228",
-   "kit": "/club-kits/celtic/svg/cof-k-43.svg",
-   "source": {
-    "file": "Eboue Kouassi Section: Arouca No. 29 / Futebol 2023-2024 (Panini)",
-    "via": "card",
-    "image": "cards/30cbb17294ff020b0942cca3.jpg"
-   },
-   "file": "/album/roster/celtic/pl_137a12c724.webp",
-   "rev": "64c369c05f"
   },
   "celtic:pl_150713ded2": {
    "club": "celtic",
@@ -5870,26 +5550,6 @@
    },
    "file": "/album/roster/celtic/pl_16a1541a5d.webp",
    "rev": "d38f716bd5"
-  },
-  "celtic:pl_16e0ab0dd7": {
-   "club": "celtic",
-   "person_id": "pl_16e0ab0dd7",
-   "eid": "celtic:wv-cf83927359",
-   "name": "Sam Johnstone",
-   "from": null,
-   "to": null,
-   "pos": [
-    "GK"
-   ],
-   "code": "CEL–335",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Sam Johnstone Section: Wolverhampton Wanderers No. 516 / English Premier League 2024-2025. Adrenalyn XL (Panini) + variations",
-    "via": "card",
-    "image": "cards/9b28a422b4c06cb4e8449673.jpg"
-   },
-   "file": "/album/roster/celtic/pl_16e0ab0dd7.webp",
-   "rev": "2914f5a761"
   },
   "celtic:pl_171aaa888a": {
    "club": "celtic",
@@ -6168,26 +5828,6 @@
    },
    "file": "/album/roster/celtic/pl_2033effd1c.webp",
    "rev": "21c5ade71e"
-  },
-  "celtic:pl_231c450e63": {
-   "club": "celtic",
-   "person_id": "pl_231c450e63",
-   "eid": "celtic:p-171971a49cab0e",
-   "name": "John Clark",
-   "from": 1958,
-   "to": 1971,
-   "pos": [
-    "DF"
-   ],
-   "code": "CEL–49",
-   "kit": "/club-kits/celtic/svg/ce-fka-226377.svg",
-   "source": {
-    "file": "John Clark Section: Falkirk No. 70 / Scottish Premier Division 1995-1996 (Panini)",
-    "via": "card",
-    "image": "cards/2ad16114d3d7204ff07f3f34.jpg"
-   },
-   "file": "/album/roster/celtic/pl_231c450e63.webp",
-   "rev": "6609daa764"
   },
   "celtic:pl_24026cd36e": {
    "club": "celtic",
@@ -6489,26 +6129,6 @@
    "file": "/album/roster/celtic/pl_2c884c985b.webp",
    "rev": "ea838c0bac"
   },
-  "celtic:pl_2de7deb82b": {
-   "club": "celtic",
-   "person_id": "pl_2de7deb82b",
-   "eid": "celtic:p-dh-cf1bf837232a",
-   "name": "Edward Henrik Larsson",
-   "from": 1997,
-   "to": 2004,
-   "pos": [
-    "FW"
-   ],
-   "code": "CEL–301",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Henrik Larsson Section: FC Barcelona No. FAN72 / FIFA 365: 2025-2026. Adrenalyn XL (Panini) + variations",
-    "via": "card",
-    "image": "cards/1d20b0ac45a54bd5d024beb7.jpg"
-   },
-   "file": "/album/roster/celtic/pl_2de7deb82b.webp",
-   "rev": "36834d2b3e"
-  },
   "celtic:pl_2e224892d6": {
    "club": "celtic",
    "person_id": "pl_2e224892d6",
@@ -6669,26 +6289,6 @@
    "file": "/album/roster/celtic/pl_312d8525db.webp",
    "rev": "0af30b591a"
   },
-  "celtic:pl_3146382b08": {
-   "club": "celtic",
-   "person_id": "pl_3146382b08",
-   "eid": "celtic:p-dh-d9e25d431634",
-   "name": "Francisco Javier Sánchez Broto",
-   "from": 2003,
-   "to": 2003,
-   "pos": [
-    "GK"
-   ],
-   "code": "CEL–139",
-   "kit": "/club-kits/celtic/svg/cof-k-05.svg",
-   "source": {
-    "file": "Javier Sanchez Broto Section: Livingston No. 280 / Scottish Premier League 2002-2003 (Panini)",
-    "via": "card",
-    "image": "cards/301ff7f515f216d4dcbadec1.jpg"
-   },
-   "file": "/album/roster/celtic/pl_3146382b08.webp",
-   "rev": "5376538b63"
-  },
   "celtic:pl_327201230f": {
    "club": "celtic",
    "person_id": "pl_327201230f",
@@ -6769,24 +6369,6 @@
    "file": "/album/roster/celtic/pl_35e23820e8.webp",
    "rev": "fe0e9137fd"
   },
-  "celtic:pl_36dae55d0e": {
-   "club": "celtic",
-   "person_id": "pl_36dae55d0e",
-   "eid": "celtic:p-dh-6b1a332fad35",
-   "name": "John Young",
-   "from": 1908,
-   "to": 1911,
-   "pos": [],
-   "code": "CEL–37",
-   "kit": "/club-kits/celtic/svg/ce-fka-117719.svg",
-   "source": {
-    "file": "John Young Section: St. Mirren No. 583 / UK Football 1978-1979 (Panini)",
-    "via": "card",
-    "image": "cards/0f5901b2eb918a4f2595f9a0.jpg"
-   },
-   "file": "/album/roster/celtic/pl_36dae55d0e.webp",
-   "rev": "e51f8c01f4"
-  },
   "celtic:pl_3702c865ff": {
    "club": "celtic",
    "person_id": "pl_3702c865ff",
@@ -6826,26 +6408,6 @@
    },
    "file": "/album/roster/celtic/pl_394d13d35e.webp",
    "rev": "4e60675e15"
-  },
-  "celtic:pl_39b8435c7d": {
-   "club": "celtic",
-   "person_id": "pl_39b8435c7d",
-   "eid": "celtic:wv-68d1162c3c",
-   "name": "Ian White",
-   "from": 1956,
-   "to": 1958,
-   "pos": [
-    "FW"
-   ],
-   "code": "CEL–48",
-   "kit": "/club-kits/celtic/svg/ce-fka-8694.svg",
-   "source": {
-    "file": "Ian White No. 214 / PDC World Darts Championship 2025-2026 (Panini)",
-    "via": "card",
-    "image": "cards/1130638f0951163df1f86fd4.jpg"
-   },
-   "file": "/album/roster/celtic/pl_39b8435c7d.webp",
-   "rev": "7eb4f737e7"
   },
   "celtic:pl_39d63b5491": {
    "club": "celtic",
@@ -7327,26 +6889,6 @@
    "file": "/album/roster/celtic/pl_4d0c432bcc.webp",
    "rev": "54590caf5f"
   },
-  "celtic:pl_4d55f31562": {
-   "club": "celtic",
-   "person_id": "pl_4d55f31562",
-   "eid": "celtic:p-dh-7ea1f759feba",
-   "name": "David Vallance Robertson",
-   "from": 1930,
-   "to": 1931,
-   "pos": [
-    "GK"
-   ],
-   "code": "CEL–42",
-   "kit": "/club-kits/celtic/svg/ce-fka-56420.svg",
-   "source": {
-    "file": "David Robertson Section: Dundee United No. 120 / Scottish Premier League 2010-2011 (Panini)",
-    "via": "card",
-    "image": "cards/c3978aab5ddd13c7a70c6ac2.jpg"
-   },
-   "file": "/album/roster/celtic/pl_4d55f31562.webp",
-   "rev": "592ba3c8ec"
-  },
   "celtic:pl_4ef37d59d6": {
    "club": "celtic",
    "person_id": "pl_4ef37d59d6",
@@ -7467,26 +7009,6 @@
    "file": "/album/roster/celtic/pl_5307abb840.webp",
    "rev": "047f1c85de"
   },
-  "celtic:pl_5445b4ffee": {
-   "club": "celtic",
-   "person_id": "pl_5445b4ffee",
-   "eid": "celtic:p-dh-5b0ed6883eb6",
-   "name": "Scott Robertson",
-   "from": 2019,
-   "to": 2023,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–244",
-   "kit": "/club-kits/celtic/svg/cof-k-55.svg",
-   "source": {
-    "file": "Scott Robertson Section: Dundee United No. 105 / Scottish Premier League 2011-2012 (Panini)",
-    "via": "card",
-    "image": "cards/69682fb9d048edcf8f129d8f.jpg"
-   },
-   "file": "/album/roster/celtic/pl_5445b4ffee.webp",
-   "rev": "4f4304b0d6"
-  },
   "celtic:pl_545d8d010f": {
    "club": "celtic",
    "person_id": "pl_545d8d010f",
@@ -7527,26 +7049,6 @@
    },
    "file": "/album/roster/celtic/pl_5724c83f59.webp",
    "rev": "da12b1a067"
-  },
-  "celtic:pl_5a13b0a27f": {
-   "club": "celtic",
-   "person_id": "pl_5a13b0a27f",
-   "eid": "celtic:p-dh-d9c5ef1381e7",
-   "name": "Boli Bolingoli-Mbombo",
-   "from": 2019,
-   "to": 2022,
-   "pos": [
-    "DF"
-   ],
-   "code": "CEL–239",
-   "kit": "/club-kits/celtic/svg/cof-k-52.svg",
-   "source": {
-    "file": "Boli Bolingoli Section: KV Mechelen No. 188 / Belgian Pro League 2023-2024 (Panini)",
-    "via": "card",
-    "image": "cards/04829754b7c608eab4d47463.jpg"
-   },
-   "file": "/album/roster/celtic/pl_5a13b0a27f.webp",
-   "rev": "d83d03a69c"
   },
   "celtic:pl_5b480a5f64": {
    "club": "celtic",
@@ -7607,26 +7109,6 @@
    },
    "file": "/album/roster/celtic/pl_5e093b6165.webp",
    "rev": "c8ecd99d39"
-  },
-  "celtic:pl_5e4a6ef96a": {
-   "club": "celtic",
-   "person_id": "pl_5e4a6ef96a",
-   "eid": "celtic:p-dh-6f105ebb59a2",
-   "name": "Karl Fredrik Ljungberg",
-   "from": 2011,
-   "to": 2011,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–198",
-   "kit": "/club-kits/celtic/svg/ce-fka-6541.svg",
-   "source": {
-    "file": "Freddie Ljungberg Section: Arsenal No. cls6 / English Premier League 2019-2020. Prizm. Breakaway version (Panini) + variations",
-    "via": "card",
-    "image": "cards/1d8b891449e7019dec346beb.jpg"
-   },
-   "file": "/album/roster/celtic/pl_5e4a6ef96a.webp",
-   "rev": "b49caf99f2"
   },
   "celtic:pl_5efdf1fa41": {
    "club": "celtic",
@@ -7707,46 +7189,6 @@
    },
    "file": "/album/roster/celtic/pl_61e531a2c7.webp",
    "rev": "00007fd93a"
-  },
-  "celtic:pl_61f1dfed92": {
-   "club": "celtic",
-   "person_id": "pl_61f1dfed92",
-   "eid": "celtic:wv-3588d17954",
-   "name": "Tony Taylor",
-   "from": null,
-   "to": null,
-   "pos": [
-    "DF"
-   ],
-   "code": "CEL–342",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Tony Taylor Section: Estoril No. 94 / Futebol 2012-2013 (Panini)",
-    "via": "card",
-    "image": "cards/6e96b4574b941b8ad1f3e9c3.jpg"
-   },
-   "file": "/album/roster/celtic/pl_61f1dfed92.webp",
-   "rev": "2de786dcd0"
-  },
-  "celtic:pl_62cd093f04": {
-   "club": "celtic",
-   "person_id": "pl_62cd093f04",
-   "eid": "celtic:p-dh-d7a295f839f4",
-   "name": "Diego Sebastián Laxalt Suárez",
-   "from": 2020,
-   "to": 2021,
-   "pos": [
-    "DF"
-   ],
-   "code": "CEL–299",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Diego Laxalt Section: Torino No. 539 / Calciatori 2019-2020 (Panini)",
-    "via": "card",
-    "image": "cards/f9c1d7a2afee897d661f895c.jpg"
-   },
-   "file": "/album/roster/celtic/pl_62cd093f04.webp",
-   "rev": "ec748a1bba"
   },
   "celtic:pl_64a57df07d": {
    "club": "celtic",
@@ -7848,26 +7290,6 @@
    "file": "/album/roster/celtic/pl_67e17818b6.webp",
    "rev": "c9b86cead5"
   },
-  "celtic:pl_68bbe15418": {
-   "club": "celtic",
-   "person_id": "pl_68bbe15418",
-   "eid": "celtic:p-dh-d4ba5a1af306",
-   "name": "John Kennedy",
-   "from": 1965,
-   "to": 1967,
-   "pos": [
-    "GK"
-   ],
-   "code": "CEL–51",
-   "kit": "/club-kits/celtic/svg/ce-fka-226377.svg",
-   "source": {
-    "file": "John Kennedy Section: Celtic No. 89 / Scottish Premier League 2007-2008 (Panini)",
-    "via": "card",
-    "image": "cards/6bd9f35d58a3e2b700ffa71a.jpg"
-   },
-   "file": "/album/roster/celtic/pl_68bbe15418.webp",
-   "rev": "5021c6f552"
-  },
   "celtic:pl_68cd0756a5": {
    "club": "celtic",
    "person_id": "pl_68cd0756a5",
@@ -7887,26 +7309,6 @@
    },
    "file": "/album/roster/celtic/pl_68cd0756a5.webp",
    "rev": "e1037eebd8"
-  },
-  "celtic:pl_6a8d208c71": {
-   "club": "celtic",
-   "person_id": "pl_6a8d208c71",
-   "eid": "celtic:p-dh-3ec0ea11c18d",
-   "name": "James Smith",
-   "from": 1998,
-   "to": 2004,
-   "pos": [
-    "FW"
-   ],
-   "code": "CEL–115",
-   "kit": "/club-kits/celtic/svg/cof-k-01.svg",
-   "source": {
-    "file": "James Smith Section: Wolverhampton Wanderers No. 384 / 1st Division 1996-1997 (Panini)",
-    "via": "card",
-    "image": "cards/b32fcbf1faf000cbbec7b0e9.jpg"
-   },
-   "file": "/album/roster/celtic/pl_6a8d208c71.webp",
-   "rev": "f13c636999"
   },
   "celtic:pl_6cc9fe8822": {
    "club": "celtic",
@@ -7947,26 +7349,6 @@
    },
    "file": "/album/roster/celtic/pl_6cd72eca1b.webp",
    "rev": "51f335b3e1"
-  },
-  "celtic:pl_6d2794fa71": {
-   "club": "celtic",
-   "person_id": "pl_6d2794fa71",
-   "eid": "celtic:wv-048099ae13",
-   "name": "Jorge Cadete",
-   "from": 1996,
-   "to": 1997,
-   "pos": [
-    "FW"
-   ],
-   "code": "CEL–104",
-   "kit": "/club-kits/celtic/svg/ce-fka-8652.svg",
-   "source": {
-    "file": "Jorge Cadete Section: Seleccao Nacional No. 186 / Futebol 1998-1999 (Panini)",
-    "via": "card",
-    "image": "cards/e89098e067069d5cde493ccc.jpg"
-   },
-   "file": "/album/roster/celtic/pl_6d2794fa71.webp",
-   "rev": "c9ebba688d"
   },
   "celtic:pl_6f1cddd903": {
    "club": "celtic",
@@ -8027,26 +7409,6 @@
    },
    "file": "/album/roster/celtic/pl_713d036c50.webp",
    "rev": "e8361c7d07"
-  },
-  "celtic:pl_7261e3dc8c": {
-   "club": "celtic",
-   "person_id": "pl_7261e3dc8c",
-   "eid": "celtic:p-dh-c5ca33b14dca",
-   "name": "Brian McLaughlin",
-   "from": 1971,
-   "to": 1977,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–55",
-   "kit": "/club-kits/celtic/svg/ce-fka-8696.svg",
-   "source": {
-    "file": "Brian McLaughlin Section: Celtic No. 46 / Scottish Premier Division 1995-1996 (Panini)",
-    "via": "card",
-    "image": "cards/f5b8da9365f280acd6ed9596.jpg"
-   },
-   "file": "/album/roster/celtic/pl_7261e3dc8c.webp",
-   "rev": "12c1c3c014"
   },
   "celtic:pl_738cbe9cd3": {
    "club": "celtic",
@@ -8128,26 +7490,6 @@
    "file": "/album/roster/celtic/pl_774537e54e.webp",
    "rev": "37766bbaa9"
   },
-  "celtic:pl_77d80870cc": {
-   "club": "celtic",
-   "person_id": "pl_77d80870cc",
-   "eid": "celtic:p-dh-6bee215ad1cc",
-   "name": "Joseph Christopher Ledley",
-   "from": 2010,
-   "to": 2011,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–192",
-   "kit": "/club-kits/celtic/svg/cof-k-20.svg",
-   "source": {
-    "file": "Joe Ledley Section: Crystal Palace No. MM-JLE / Immaculate Soccer 2020 (Panini) + variations",
-    "via": "card",
-    "image": "cards/276d7c271cdf5898eb28f5d4.jpg"
-   },
-   "file": "/album/roster/celtic/pl_77d80870cc.webp",
-   "rev": "2169e8c454"
-  },
   "celtic:pl_7985f3eb38": {
    "club": "celtic",
    "person_id": "pl_7985f3eb38",
@@ -8187,24 +7529,6 @@
    },
    "file": "/album/roster/celtic/pl_79e29687d2.webp",
    "rev": "72c3fb9008"
-  },
-  "celtic:pl_7b29575f0e": {
-   "club": "celtic",
-   "person_id": "pl_7b29575f0e",
-   "eid": "celtic:wv-0cd589247c",
-   "name": "Julian Araujo",
-   "from": null,
-   "to": null,
-   "pos": [],
-   "code": "CEL–314",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Julián Araujo Section: AFC Bournemouth No. 26 / English Premier League 2024-2025 (Panini) + variations",
-    "via": "card",
-    "image": "cards/1c21ad4c182bc75c2e989ffe.jpg"
-   },
-   "file": "/album/roster/celtic/pl_7b29575f0e.webp",
-   "rev": "3ac5541344"
   },
   "celtic:pl_7c33049cc1": {
    "club": "celtic",
@@ -8365,26 +7689,6 @@
    },
    "file": "/album/roster/celtic/pl_7f0fd6c159.webp",
    "rev": "ea742d417b"
-  },
-  "celtic:pl_7f62eb848d": {
-   "club": "celtic",
-   "person_id": "pl_7f62eb848d",
-   "eid": "celtic:p-dh-e0564a1fbe7e",
-   "name": "Charles Joseph John Hart",
-   "from": 2021,
-   "to": 2024,
-   "pos": [
-    "GK"
-   ],
-   "code": "CEL–252",
-   "kit": "/club-kits/celtic/svg/cof-k-59.svg",
-   "source": {
-    "file": "Joe Hart Section: England No. KK49 / Donruss Soccer 2024-2025 (Panini) + variations",
-    "via": "card",
-    "image": "cards/a1390c0d35dd64e9aab563f2.jpg"
-   },
-   "file": "/album/roster/celtic/pl_7f62eb848d.webp",
-   "rev": "eded64b793"
   },
   "celtic:pl_7fd57e305b": {
    "club": "celtic",
@@ -9564,26 +8868,6 @@
    "file": "/album/roster/celtic/pl_a788b6524b.webp",
    "rev": "c91ff642fe"
   },
-  "celtic:pl_a7e69cf017": {
-   "club": "celtic",
-   "person_id": "pl_a7e69cf017",
-   "eid": "celtic:p-dh-436c8ddacbde",
-   "name": "James Wilson",
-   "from": 1916,
-   "to": 1918,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–38",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "James Wilson Section: Scotland No. 232 / Donruss Road to FIFA World Cup 2026 (Panini) + variations",
-    "via": "card",
-    "image": "cards/4bd4ac24c6cf8d15946e0483.jpg"
-   },
-   "file": "/album/roster/celtic/pl_a7e69cf017.webp",
-   "rev": "0b5944f06e"
-  },
   "celtic:pl_a91ed3d965": {
    "club": "celtic",
    "person_id": "pl_a91ed3d965",
@@ -9722,26 +9006,6 @@
    "file": "/album/roster/celtic/pl_aa8520de87.webp",
    "rev": "7ef9bfdf31"
   },
-  "celtic:pl_ab9052eba0": {
-   "club": "celtic",
-   "person_id": "pl_ab9052eba0",
-   "eid": "celtic:p-dh-ff6d9b451586",
-   "name": "Maeda Daizen",
-   "from": 2021,
-   "to": 2026,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–258",
-   "kit": "/club-kits/celtic/svg/cof-k-63.svg",
-   "source": {
-    "file": "Daizen Maeda Section: Japan No. JPN16x / FIFA World Cup 2026. United Edition (Panini)",
-    "via": "card",
-    "image": "cards/f6dfca5f569a1e8a09c1fe4a.jpg"
-   },
-   "file": "/album/roster/celtic/pl_ab9052eba0.webp",
-   "rev": "929a450b20"
-  },
   "celtic:pl_ac5f1ba726": {
    "club": "celtic",
    "person_id": "pl_ac5f1ba726",
@@ -9841,26 +9105,6 @@
    },
    "file": "/album/roster/celtic/pl_ade0f7d432.webp",
    "rev": "f7409edc30"
-  },
-  "celtic:pl_adfe835aff": {
-   "club": "celtic",
-   "person_id": "pl_adfe835aff",
-   "eid": "celtic:p-dh-1ed8bf6e812c",
-   "name": "Patrick Connolly",
-   "from": 1921,
-   "to": 1933,
-   "pos": [
-    "FW"
-   ],
-   "code": "CEL–39",
-   "kit": "/club-kits/celtic/svg/ce-fka-187796.svg",
-   "source": {
-    "file": "Patrick Connolly Section: Dundee United No. 398 / UK Football 1990-1991 (Panini)",
-    "via": "card",
-    "image": "cards/5d314d3e3fdbb5b197f01777.jpg"
-   },
-   "file": "/album/roster/celtic/pl_adfe835aff.webp",
-   "rev": "11fc0552b6"
   },
   "celtic:pl_ae168ac9b8": {
    "club": "celtic",
@@ -10119,26 +9363,6 @@
    },
    "file": "/album/roster/celtic/pl_b601f3a105.webp",
    "rev": "a9688ff73a"
-  },
-  "celtic:pl_b67b8f6683": {
-   "club": "celtic",
-   "person_id": "pl_b67b8f6683",
-   "eid": "celtic:p-dh-7ee6f366369b",
-   "name": "Peter Wilson",
-   "from": 1923,
-   "to": 1934,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–41",
-   "kit": "/club-kits/celtic/svg/ce-fka-187796.svg",
-   "source": {
-    "file": "Peter Wilson Section: Shooting No. 362 / London 2012 (Panini)",
-    "via": "card",
-    "image": "cards/8dd62f6476fb8841a810c8e4.jpg"
-   },
-   "file": "/album/roster/celtic/pl_b67b8f6683.webp",
-   "rev": "1e7e9893e2"
   },
   "celtic:pl_b88472b881": {
    "club": "celtic",
@@ -10518,26 +9742,6 @@
    "file": "/album/roster/celtic/pl_c9bef56d77.webp",
    "rev": "0eb25375f9"
   },
-  "celtic:pl_cb084e87a7": {
-   "club": "celtic",
-   "person_id": "pl_cb084e87a7",
-   "eid": "celtic:p-dh-d00651952bd6",
-   "name": "John Doyle",
-   "from": 1976,
-   "to": 1981,
-   "pos": [
-    "FW"
-   ],
-   "code": "CEL–57",
-   "kit": "/club-kits/celtic/svg/ce-fka-8697.svg",
-   "source": {
-    "file": "John Doyle Section: EUA No. 18 / Campeonato De Futebol Mundial 1994 (Panini)",
-    "via": "card",
-    "image": "cards/8e4ea130155a00e14be3625b.jpg"
-   },
-   "file": "/album/roster/celtic/pl_cb084e87a7.webp",
-   "rev": "eb391448ed"
-  },
   "celtic:pl_cc66c99981": {
    "club": "celtic",
    "person_id": "pl_cc66c99981",
@@ -10677,26 +9881,6 @@
    },
    "file": "/album/roster/celtic/pl_d41587937e.webp",
    "rev": "d71c786813"
-  },
-  "celtic:pl_d43292780c": {
-   "club": "celtic",
-   "person_id": "pl_d43292780c",
-   "eid": "celtic:p-dh-658967d5a721",
-   "name": "Luis Enrique Palma Oseguera",
-   "from": 2023,
-   "to": 2025,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–266",
-   "kit": "/club-kits/celtic/svg/cof-k-67.svg",
-   "source": {
-    "file": "Luis Palma Section: Honduras No. NE9 / Prizm Copa America 2023-2024 (Panini) + variations",
-    "via": "card",
-    "image": "cards/305f49dc06aedfe5d3bf179d.jpg"
-   },
-   "file": "/album/roster/celtic/pl_d43292780c.webp",
-   "rev": "67cb61ea2f"
   },
   "celtic:pl_d5e4eddc34": {
    "club": "celtic",
@@ -11096,26 +10280,6 @@
    "file": "/album/roster/celtic/pl_ebed44dfce.webp",
    "rev": "62460b2faa"
   },
-  "celtic:pl_ec93c4a85f": {
-   "club": "celtic",
-   "person_id": "pl_ec93c4a85f",
-   "eid": "celtic:wv-1e03de0084",
-   "name": "Cameron Carter-Vickers",
-   "from": null,
-   "to": null,
-   "pos": [
-    "DF"
-   ],
-   "code": "CEL–290",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "Cameron Carter-Vickers Section: USA No. USA7 / CONMEBOL Copa América 2024 (Panini)",
-    "via": "card",
-    "image": "cards/d107b7e256f5f7d4dd46909b.jpg"
-   },
-   "file": "/album/roster/celtic/pl_ec93c4a85f.webp",
-   "rev": "5f92db523a"
-  },
   "celtic:pl_ed12cb4532": {
    "club": "celtic",
    "person_id": "pl_ed12cb4532",
@@ -11135,26 +10299,6 @@
    },
    "file": "/album/roster/celtic/pl_ed12cb4532.webp",
    "rev": "416a401209"
-  },
-  "celtic:pl_ed456fbba9": {
-   "club": "celtic",
-   "person_id": "pl_ed456fbba9",
-   "eid": "celtic:p-dh-710c64680643",
-   "name": "Marcelo Josemir Saracchi Pintos",
-   "from": 2025,
-   "to": 2026,
-   "pos": [
-    "DF"
-   ],
-   "code": "CEL–279",
-   "kit": "/club-kits/celtic/svg/cof-k-71.svg",
-   "source": {
-    "file": "Marcelo Saracchi Section: CA Boca Juniors No. 158 / FIFA Club World Cup 2025 (Panini)",
-    "via": "card",
-    "image": "cards/68ca5779a56d38ce738fbeb5.jpg"
-   },
-   "file": "/album/roster/celtic/pl_ed456fbba9.webp",
-   "rev": "71e748c7e0"
   },
   "celtic:pl_ed52d89534": {
    "club": "celtic",
@@ -11454,24 +10598,6 @@
    "file": "/album/roster/celtic/pl_f9bb4219b7.webp",
    "rev": "a58a26ef9a"
   },
-  "celtic:pl_fa325e7258": {
-   "club": "celtic",
-   "person_id": "pl_fa325e7258",
-   "eid": "celtic:p-dh-3ec764b9765a",
-   "name": "Malcolm MacDonald",
-   "from": 1931,
-   "to": 1946,
-   "pos": [],
-   "code": "CEL–43",
-   "kit": "/club-kits/celtic/svg/ce-fka-56420.svg",
-   "source": {
-    "file": "Malcolm Macdonald Section: Arsenal No. 20 / UK Football 1977-1978 (Panini)",
-    "via": "card",
-    "image": "cards/fc43517edc66716ce13a40de.jpg"
-   },
-   "file": "/album/roster/celtic/pl_fa325e7258.webp",
-   "rev": "c364a55011"
-  },
   "celtic:pl_fa82ef0f3b": {
    "club": "celtic",
    "person_id": "pl_fa82ef0f3b",
@@ -11571,26 +10697,6 @@
    },
    "file": "/album/roster/celtic/pl_fd80e49f5c.webp",
    "rev": "c648f82fc1"
-  },
-  "celtic:pl_ff9c7ecd36": {
-   "club": "celtic",
-   "person_id": "pl_ff9c7ecd36",
-   "eid": "celtic:p-dh-34bf5bcd29f2",
-   "name": "John Docherty",
-   "from": null,
-   "to": null,
-   "pos": [
-    "GK"
-   ],
-   "code": "CEL–311",
-   "kit": "/club-kits/celtic/svg/k-3bb87b8a.svg",
-   "source": {
-    "file": "John Docherty Section: Millwall No. 186 / UK Football 1989-1990 (Panini)",
-    "via": "card",
-    "image": "cards/cbd100df8015c767fc3064e5.jpg"
-   },
-   "file": "/album/roster/celtic/pl_ff9c7ecd36.webp",
-   "rev": "2c98945d16"
   },
   "hapoel-petah-tikva:pl_0040f37cf3": {
    "club": "hapoel-petah-tikva",
@@ -12051,26 +11157,6 @@
    },
    "file": "/album/roster/hapoel-petah-tikva/pl_6e2f9fbd87.webp",
    "rev": "aea58a9501"
-  },
-  "hapoel-petah-tikva:pl_73051a45ec": {
-   "club": "hapoel-petah-tikva",
-   "person_id": "pl_73051a45ec",
-   "eid": "hapoel-petah-tikva:wv-d82a50b460",
-   "name": "Adrián Fernández",
-   "from": 2013,
-   "to": 2014,
-   "pos": [
-    "FW"
-   ],
-   "code": "HPT–56",
-   "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-486297.svg",
-   "source": {
-    "file": "Adrian Fernandez Section: Moto3 Starting Grid No. 116 / MotoGP 2024 (Panini) + variations",
-    "via": "card",
-    "image": "cards/8713f00a0633afcadceb79c5.jpg"
-   },
-   "file": "/album/roster/hapoel-petah-tikva/pl_73051a45ec.webp",
-   "rev": "165d7b34b5"
   },
   "hapoel-petah-tikva:pl_74d88e1f5a": {
    "club": "hapoel-petah-tikva",
@@ -13737,26 +12823,6 @@
    "file": "/album/roster/hapoel-tel-aviv/pl_4db17e0055.webp",
    "rev": "22067c1d2d"
   },
-  "hapoel-tel-aviv:pl_4e9c7e0f29": {
-   "club": "hapoel-tel-aviv",
-   "person_id": "pl_4e9c7e0f29",
-   "eid": "p_04fe540318",
-   "name": "Nemanja Nikolić",
-   "from": 2015,
-   "to": 2017,
-   "pos": [
-    "MF"
-   ],
-   "code": "HTA–80",
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg",
-   "source": {
-    "file": "Nemanja Nikolic Section: Hungary No. 619 / UEFA Euro 2020 Tournament Edition. 654 stickers version (Panini)",
-    "via": "card",
-    "image": "cards/391f991665554777c8eac98e.jpg"
-   },
-   "file": "/album/roster/hapoel-tel-aviv/pl_4e9c7e0f29.webp",
-   "rev": "4d0195e534"
-  },
   "hapoel-tel-aviv:pl_508e08ff0a": {
    "club": "hapoel-tel-aviv",
    "person_id": "pl_508e08ff0a",
@@ -14196,26 +13262,6 @@
    },
    "file": "/album/roster/hapoel-tel-aviv/pl_76226a523e.webp",
    "rev": "b9cc533c7f"
-  },
-  "hapoel-tel-aviv:pl_7672393813": {
-   "club": "hapoel-tel-aviv",
-   "person_id": "pl_7672393813",
-   "eid": "p_b241af69cf",
-   "name": "Pablo González",
-   "from": 2022,
-   "to": 2024,
-   "pos": [
-    "MF"
-   ],
-   "code": "HTA–94",
-   "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-05.svg",
-   "source": {
-    "file": "Pablo Gonzalez Section: Siena No. 455 / Calciatori 2011-2012 (Panini)",
-    "via": "card",
-    "image": "cards/f124658555f3de14a2dee3ef.jpg"
-   },
-   "file": "/album/roster/hapoel-tel-aviv/pl_7672393813.webp",
-   "rev": "9c4f8c5fc7"
   },
   "hapoel-tel-aviv:pl_80935c0312": {
    "club": "hapoel-tel-aviv",
@@ -19911,26 +18957,6 @@
    "file": "/album/roster/olympiacos/pl_b13756646c.webp",
    "rev": "9f826d5744"
   },
-  "olympiacos:pl_b19e0ddf07": {
-   "club": "olympiacos",
-   "person_id": "pl_b19e0ddf07",
-   "eid": "olympiacos:wv-6cfef3f71a",
-   "name": "Dani García",
-   "from": 2005,
-   "to": 2007,
-   "pos": [
-    "FW"
-   ],
-   "code": "OLY–94",
-   "kit": "/club-kits/olympiacos/svg/cof-k-12.svg",
-   "source": {
-    "file": "Dani García Section: Olympiacos FC No. 217 / FIFA 365 2026 (Panini)",
-    "via": "card",
-    "image": "cards/e301a6cf3f6a2f1aec70929b.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_b19e0ddf07.webp",
-   "rev": "fde930a625"
-  },
   "olympiacos:pl_b1badaba85": {
    "club": "olympiacos",
    "person_id": "pl_b1badaba85",
@@ -21391,26 +20417,6 @@
    "file": "/album/roster/olympiacos/pl_e69fadef89.webp",
    "rev": "8b3f0b47b3"
   },
-  "olympiacos:pl_e6be09ec25": {
-   "club": "olympiacos",
-   "person_id": "pl_e6be09ec25",
-   "eid": "olympiacos:wv-ddf308dae6",
-   "name": "Júlio César",
-   "from": 2006,
-   "to": 2008,
-   "pos": [
-    "DF"
-   ],
-   "code": "OLY–104",
-   "kit": "/club-kits/olympiacos/svg/cof-k-14.svg",
-   "source": {
-    "file": "Julio Cesar Section: Portimonense No. 232 / Futebol 2020-2021 (Panini)",
-    "via": "card",
-    "image": "cards/827c1a1b785d9c4262dd3bc3.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_e6be09ec25.webp",
-   "rev": "daaf889bae"
-  },
   "olympiacos:pl_e7661c25a3": {
    "club": "olympiacos",
    "person_id": "pl_e7661c25a3",
@@ -21989,26 +20995,6 @@
    "file": "/album/roster/olympiacos/pl_f8c9e37878.webp",
    "rev": "5b2dc41dfc"
   },
-  "olympiacos:pl_f9011d03ec": {
-   "club": "olympiacos",
-   "person_id": "pl_f9011d03ec",
-   "eid": "olympiacos:wv-0775ab6e94",
-   "name": "Fodé Camara",
-   "from": 2019,
-   "to": 2021,
-   "pos": [
-    "DF"
-   ],
-   "code": "OLY–260",
-   "kit": "/club-kits/olympiacos/svg/cof-k-49.svg",
-   "source": {
-    "file": "Fode Camara Section: R.C. Harelbeke No. 193 / Football Belgium 1998-1999 (Panini)",
-    "via": "card",
-    "image": "cards/87fe4b18f70722d7374a2511.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_f9011d03ec.webp",
-   "rev": "28505481a7"
-  },
   "olympiacos:pl_f943469ae5": {
    "club": "olympiacos",
    "person_id": "pl_f943469ae5",
@@ -22186,26 +21172,6 @@
    },
    "file": "/album/roster/olympiacos/pl_fe33b3a481.webp",
    "rev": "e230e6e269"
-  },
-  "olympiacos:pl_fe3fa5b66a": {
-   "club": "olympiacos",
-   "person_id": "pl_fe3fa5b66a",
-   "eid": "olympiacos:wv-a0c58f84d7",
-   "name": "Nemanja Nikolić",
-   "from": 2019,
-   "to": 2023,
-   "pos": [
-    "DF"
-   ],
-   "code": "OLY–264",
-   "kit": "/club-kits/olympiacos/svg/cof-k-60.svg",
-   "source": {
-    "file": "Nemanja Nikolic Section: Hungary No. 619 / UEFA Euro 2020 Tournament Edition. 654 stickers version (Panini)",
-    "via": "card",
-    "image": "cards/391f991665554777c8eac98e.jpg"
-   },
-   "file": "/album/roster/olympiacos/pl_fe3fa5b66a.webp",
-   "rev": "9c222ee14d"
   },
   "olympiacos:pl_fff8192394": {
    "club": "olympiacos",
@@ -24467,26 +23433,6 @@
    "file": "/album/roster/panathinaikos/pl_7777c4b56a.webp",
    "rev": "6d1a3d97e7"
   },
-  "panathinaikos:pl_77cc5fa14a": {
-   "club": "panathinaikos",
-   "person_id": "pl_77cc5fa14a",
-   "eid": "panathinaikos:wv-af8d7659d5",
-   "name": "Júlio César",
-   "from": 1999,
-   "to": 1999,
-   "pos": [
-    "DF"
-   ],
-   "code": "PAO–51",
-   "kit": "/club-kits/panathinaikos/svg/photo-k-02.svg",
-   "source": {
-    "file": "Julio Cesar Section: Portimonense No. 232 / Futebol 2020-2021 (Panini)",
-    "via": "card",
-    "image": "cards/827c1a1b785d9c4262dd3bc3.jpg"
-   },
-   "file": "/album/roster/panathinaikos/pl_77cc5fa14a.webp",
-   "rev": "94772581c4"
-  },
   "panathinaikos:pl_781a65b651": {
    "club": "panathinaikos",
    "person_id": "pl_781a65b651",
@@ -25967,26 +24913,6 @@
    "file": "/album/roster/panathinaikos/pl_c9de35e282.webp",
    "rev": "a19b42da9b"
   },
-  "panathinaikos:pl_c9e6c7a072": {
-   "club": "panathinaikos",
-   "person_id": "pl_c9e6c7a072",
-   "eid": "panathinaikos:wv-e92c911f8f",
-   "name": "Víctor Sánchez",
-   "from": 2006,
-   "to": 2007,
-   "pos": [
-    "MF"
-   ],
-   "code": "PAO–70",
-   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg",
-   "source": {
-    "file": "Víctor Sánchez Section: Espanyol No. 136 / Liga Santander 2019-2020. Adrenalyn XL (Panini)",
-    "via": "card",
-    "image": "cards/9ba97a03d6528e48b45cd902.jpg"
-   },
-   "file": "/album/roster/panathinaikos/pl_c9e6c7a072.webp",
-   "rev": "bd1fbe13de"
-  },
   "panathinaikos:pl_cb248de605": {
    "club": "panathinaikos",
    "person_id": "pl_cb248de605",
@@ -27267,26 +26193,6 @@
    "file": "/album/roster/raja-casablanca/pl_960739818a.webp",
    "rev": "67bda00615"
   },
-  "raja-casablanca:pl_98adf9a1e0": {
-   "club": "raja-casablanca",
-   "person_id": "pl_98adf9a1e0",
-   "eid": "raja-casablanca:p-mg-9bccb5e98cf7",
-   "name": "Jesús Gómez",
-   "from": 2006,
-   "to": 2007,
-   "pos": [
-    "FW"
-   ],
-   "code": "RCA–51",
-   "kit": "/club-kits/raja-casablanca/svg/rj-fka-117935.svg",
-   "source": {
-    "file": "Jesus Gomez Section: Boavista No. 58 / Futebol 2020-2021 (Panini)",
-    "via": "card",
-    "image": "cards/a3f648baab3a06c85da6b514.jpg"
-   },
-   "file": "/album/roster/raja-casablanca/pl_98adf9a1e0.webp",
-   "rev": "ae401f98c6"
-  },
   "raja-casablanca:pl_9e887a63a4": {
    "club": "raja-casablanca",
    "person_id": "pl_9e887a63a4",
@@ -27726,26 +26632,6 @@
    },
    "file": "/album/roster/st-pauli/pl_12dd056652.webp",
    "rev": "166c4ceb1c"
-  },
-  "st-pauli:pl_12f71f617f": {
-   "club": "st-pauli",
-   "person_id": "pl_12f71f617f",
-   "eid": "st-pauli:wv-4162431264",
-   "name": "Robert Wagner",
-   "from": 2024,
-   "to": 2025,
-   "pos": [
-    "MF"
-   ],
-   "code": "STP–177",
-   "kit": "/club-kits/st-pauli/svg/cof-k-41.svg",
-   "source": {
-    "file": "Robert Wagner Section: Skil-Shimano No. 357 / Sprint 2010 (Panini)",
-    "via": "card",
-    "image": "cards/0fe32fdc67bef49890381df7.jpg"
-   },
-   "file": "/album/roster/st-pauli/pl_12f71f617f.webp",
-   "rev": "0401a710ee"
   },
   "st-pauli:pl_15027f8c05": {
    "club": "st-pauli",
@@ -29615,46 +28501,6 @@
    "file": "/album/roster/st-pauli/pl_a59ec5bbd6.webp",
    "rev": "b3cf91b5cb"
   },
-  "st-pauli:pl_a5e53a4815": {
-   "club": "st-pauli",
-   "person_id": "pl_a5e53a4815",
-   "eid": "dfb-391463",
-   "name": "Rodrigo Zalazar Martínez",
-   "from": 2020,
-   "to": 2021,
-   "pos": [
-    "MF"
-   ],
-   "code": "STP–168",
-   "kit": "/club-kits/st-pauli/svg/cof-k-29.svg",
-   "source": {
-    "file": "Rodrigo Zalazar Section: Sporting Clube de Portugal No. 124 / FIFA 365: 2026-2027. Adrenalyn XL (Panini) + variations",
-    "via": "card",
-    "image": "cards/39754f717a4458830db669a5.jpg"
-   },
-   "file": "/album/roster/st-pauli/pl_a5e53a4815.webp",
-   "rev": "546c010ecb"
-  },
-  "st-pauli:pl_b354f6db0a": {
-   "club": "st-pauli",
-   "person_id": "pl_b354f6db0a",
-   "eid": "st-pauli:wv-323da5ebbd",
-   "name": "Yang Chen",
-   "from": 2002,
-   "to": 2003,
-   "pos": [
-    "FW"
-   ],
-   "code": "STP–120",
-   "kit": "/club-kits/st-pauli/svg/cof-k-01.svg",
-   "source": {
-    "file": "Yang Chen Section: China No. 221 / FIFA World Cup Korea/Japan 2002 (Panini)",
-    "via": "card",
-    "image": "cards/0e9f5318432d609a2242b276.jpg"
-   },
-   "file": "/album/roster/st-pauli/pl_b354f6db0a.webp",
-   "rev": "9f93bc734b"
-  },
   "st-pauli:pl_b56116c4a4": {
    "club": "st-pauli",
    "person_id": "pl_b56116c4a4",
@@ -30951,24 +29797,6 @@
    "file": "/album/roster/wydad-casablanca/pl_2be66d6dcd.webp",
    "rev": "f308a8b623"
   },
-  "wydad-casablanca:pl_43f2b978b8": {
-   "club": "wydad-casablanca",
-   "person_id": "pl_43f2b978b8",
-   "eid": "wydad-casablanca:p-mg-2f6ab2f010e6",
-   "name": "Nadir Lamyarghri",
-   "from": null,
-   "to": null,
-   "pos": [],
-   "code": "WAC–59",
-   "kit": "/club-kits/wydad-casablanca/svg/wy-fka-287721.svg",
-   "source": {
-    "file": "Nadir Lamyaghri Section: Morocco No. 65 / Africa Cup 2008 (Panini)",
-    "via": "card",
-    "image": "cards/87161a4f6d7db6e44d5d49bd.jpg"
-   },
-   "file": "/album/roster/wydad-casablanca/pl_43f2b978b8.webp",
-   "rev": "6d58b69960"
-  },
   "wydad-casablanca:pl_46fb55b049": {
    "club": "wydad-casablanca",
    "person_id": "pl_46fb55b049",
@@ -31502,26 +30330,6 @@
    },
    "file": "/album/roster/zrinjski-mostar/pl_4868d1ed7c.webp",
    "rev": "0c003c27f2"
-  },
-  "zrinjski-mostar:pl_4c57a7e4eb": {
-   "club": "zrinjski-mostar",
-   "person_id": "pl_4c57a7e4eb",
-   "eid": "zrinjski-mostar:wv-dd63b3a57a",
-   "name": "Aleksandar Stanković",
-   "from": 2021,
-   "to": 2021,
-   "pos": [
-    "GK"
-   ],
-   "code": "ZRI–53",
-   "kit": "/club-kits/zrinjski-mostar/svg/photo-k-03.svg",
-   "source": {
-    "file": "Aleksandar Stanković Section: Inter No. 75 / Calciatori 2023-2024. Adrenalyn XL TITANS (Panini)",
-    "via": "card",
-    "image": "cards/65ec37bf7eb90005cd7fe2c0.jpg"
-   },
-   "file": "/album/roster/zrinjski-mostar/pl_4c57a7e4eb.webp",
-   "rev": "0b6e846a01"
   },
   "zrinjski-mostar:pl_4d1f552d42": {
    "club": "zrinjski-mostar",

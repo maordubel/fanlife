@@ -205,6 +205,9 @@ def head_cut(card, session):
             'jaw_w': float(jaw[13][0] - jaw[3][0]), 'face_w': float(jaw[16][0] - jaw[0][0]), 'beard': beard}
 
 
+_SHIRTS = {}
+
+
 def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     """his club's shirt, fitted under his chin: (RGBA layer the size of the canvas, collar front y) or None"""
     import dress as D
@@ -215,7 +218,9 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     fx, fy, fw, fh = f
     width = round(fw * SHIRT_SPAN / .94)
     sc = width / SHIRT_VB[2]
-    shirt = D.render_shirt(pg, src, width)
+    if (kit, width) not in _SHIRTS:
+        _SHIRTS[kit, width] = D.render_shirt(pg, src, width)
+    shirt = _SHIRTS[kit, width]
     # the collar opening is cut right through the shirt: inside it his own neck shows, never the shirt's back or lining
     raw = (ROOT / 'public' / kit.lstrip('/')).read_text()
     nk = re.escape(TEMPLATE['neck'])
@@ -225,6 +230,8 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     def region(d):
         """where a template shape lands on the rendered shirt: drawn alone in the kit board's own placement
         (kit-render.js: the 721-wide template at translate(0 19.5) scale(340/721))"""
+        if (d, width, shirt.size) in _SHIRTS:
+            return _SHIRTS[d, width, shirt.size]
         vx, vy, vw, vh = SHIRT_VB
         hh = round(width * vh / vw)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy} {vw} {vh}" width="{width}" height="{hh}">'
@@ -232,7 +239,8 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
         pg.set_viewport_size({'width': width, 'height': hh})
         pg.set_content(f'<html><style>body{{margin:0;background:transparent}} svg{{display:block}}</style><body>{svg}</body></html>')
         m = Image.open(io.BytesIO(pg.locator('body > svg').screenshot(omit_background=True))).split()[3]
-        return np.array(m.resize(shirt.size)) > 127
+        _SHIRTS[d, width, shirt.size] = np.array(m.resize(shirt.size)) > 127
+        return _SHIRTS[d, width, shirt.size]
     hole = region(TEMPLATE['neck'])
     band = region(band_d)
     # his neck covers the opening and the back of the collar behind it — never the collar's front rib
@@ -240,6 +248,13 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     for x in np.where(hole.any(0))[0]:
         yb = np.where(hole[:, x])[0].max()
         cover[:yb + 1, x] = True   # above the collar's front edge nothing of the shirt is in front of his neck
+    # beside his neck the opening shows the collar's back from inside: one quiet shade, never scraps of its drawing
+    sa = np.array(shirt)
+    back = cover & (sa[..., 3] > 0)
+    rib = band & ~cover & (sa[..., 3] > 200)
+    if back.any() and rib.any():
+        sa[back, :3] = (np.median(sa[rib][:, :3], axis=0) * .5).astype(np.uint8)
+        shirt = Image.fromarray(sa, 'RGBA')
     neck_mask = Image.fromarray((cover * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(.8))
     chin = chin_y if chin_y is not None else fy + fh * 1.06
     top = round(chin + fh * .10 - (COLLAR_Y - SHIRT_VB[1]) * sc)
@@ -282,12 +297,12 @@ def dressed(card, kit, pg, session):
         return None
 
 
-def _dressed(card, kit, pg, session):
+def _dressed(card, kit, pg, session, ink=0.55):
     """the card's head on his club's shirt, his neck running into the collar, painted and contoured like every album
     face: (RGBA, face box) or None"""
     import numpy as np
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
-    h = head_cut(card, session)
+    h = card if isinstance(card, dict) else head_cut(card, session)   # a head scripts/album/heads.py already cut, or a picture
     if not h:
         return None
     # room on every side (owner, 30.11.2026, after Rafi Cohen's sticker): the whole shirt with its sleeves, and air above
@@ -361,7 +376,7 @@ def _dressed(card, kit, pg, session):
         canvas = Image.fromarray(rgba, 'RGBA')
     bb = canvas.split()[3].getbbox()
     canvas = canvas.crop((0, 0, canvas.width, bb[3]))
-    painted = PNT.paint(canvas, bands=14, ink_k=40, mix=0.22, ink_w=0.55)   # owner 29.11: a printed photo, not a poster — blotches read as a distorted face
+    painted = PNT.paint(canvas, bands=14, ink_k=40, mix=0.22, ink_w=ink)   # owner 29.11: a printed photo, not a poster — blotches read as a distorted face
     line = max(3, round(f[2] / 45) * 2 + 1)
     return PNT.contour(painted, line), f
 

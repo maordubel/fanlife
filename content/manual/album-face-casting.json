@@ -1,0 +1,375 @@
+{
+ "note": "THE ALBUM's casting (24.12.2026): what a reader of every name found. `none` = no picture we hold is this man (a namesake of another era, club or sport): he gets a free photograph or a painted portrait, never the other man's face. `not` = these cards are a namesake. `card` = the card that shows him best. `paint` = men outside LIFE's list whose portrait the painter makes (scripts/album/life-faces.py --ids).",
+ "cast": {
+  "aek-athens:pl_064a3e3e0c": {
+   "name": "Giannis Papadopoulos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_0ddaff0c3a": {
+   "name": "Tasos Kritikos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_55e33ad2f8": {
+   "name": "Bruno Alves",
+   "not": [
+    "cards/3aa3d90f0d8ffbffafebd87f.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "aek-athens:pl_76ef0b9e85": {
+   "name": "Nikos Argyriou",
+   "not": [
+    "cards/2c24017a0fc55c7581f8e781.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "aek-athens:pl_8cc5974dfa": {
+   "name": "Dimitris Papadopoulos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_9faf8f88d8": {
+   "name": "Julio Cesar",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_c1a172765e": {
+   "name": "Nikos Spyropoulos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_dee396146a": {
+   "name": "Nelson Oliveira",
+   "not": [
+    "cards/3a245461e3552abb1cfa5f0e.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "aek-athens:pl_e6547a5697": {
+   "name": "Christos Karypidis",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_f0a540f086": {
+   "name": "Joao Mario",
+   "not": [
+    "cards/33047595787e3574592000c0.jpg",
+    "cards/f0ada38181ec94151b8aebe9.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "aek-athens:pl_f47013d814": {
+   "name": "Giorgos Theodoridis",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "al-ahly:pl_bbc23c5584": {
+   "name": "Ahmed Ali",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "al-ahly:pl_ce3f81ee2f": {
+   "name": "Hussein Ali",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "al-ahly:pl_d00e7b9bbd": {
+   "name": "Ahmed Hassan",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_03dcdcfb51": {
+   "name": "John Hughes",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_1eb1314c35": {
+   "name": "Liam Miller",
+   "not": [
+    "cards/5e5e2a1a9048acfd5b209c70.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "celtic:pl_231c450e63": {
+   "name": "John Clark",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_36dae55d0e": {
+   "name": "John Young",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_39b8435c7d": {
+   "name": "Ian White",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_4d55f31562": {
+   "name": "David Vallance Robertson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_5445b4ffee": {
+   "name": "Scott Robertson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_61f1dfed92": {
+   "name": "Tony Taylor",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_68bbe15418": {
+   "name": "John Kennedy",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_6a8d208c71": {
+   "name": "James Smith",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_7261e3dc8c": {
+   "name": "Brian McLaughlin",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_a7e69cf017": {
+   "name": "James Wilson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_adfe835aff": {
+   "name": "Patrick Connolly",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_b67b8f6683": {
+   "name": "Peter Wilson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_bbc6c0f29f": {
+   "name": "Charly Musonda",
+   "not": [
+    "cards/e1f443e3d34b04b9ed2ab699.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "celtic:pl_cb084e87a7": {
+   "name": "John Doyle",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_d38f9f0a5f": {
+   "name": "Lee Andrew Martin",
+   "not": [
+    "cards/eeee5cbc6b81aa0035826a2e.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "celtic:pl_fa325e7258": {
+   "name": "Malcolm MacDonald",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_ff9c7ecd36": {
+   "name": "John Docherty",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-petah-tikva:12": {
+   "name": "Rafi Cohen",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-petah-tikva:pl_26afd85f99": {
+   "name": "Daniel Addo",
+   "not": [
+    "cards/6d4272956ee07d818fd87a24.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "hapoel-petah-tikva:pl_73051a45ec": {
+   "name": "Adrián Fernández",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-tel-aviv:pl_4e9c7e0f29": {
+   "name": "Nemanja Nikolić",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-tel-aviv:pl_586af50ff1": {
+   "name": "Lucas Sasha",
+   "not": [
+    "cards/2860350c2c4e04dbf50ae9ff.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "hapoel-tel-aviv:pl_7672393813": {
+   "name": "Pablo González",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "maccabi-haifa:26": {
+   "name": "Joshua Cohen",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_051c33dfb4": {
+   "name": "Óscar González",
+   "not": [
+    "cards/48cbbb0232ed0cc7098d6a9e.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "olympiacos:pl_3838a867ec": {
+   "name": "Miguel Ángel Guerrero",
+   "not": [
+    "cards/1168c2bd0989e28d73813f8a.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "olympiacos:pl_b19e0ddf07": {
+   "name": "Dani García",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_b7c7ba774e": {
+   "name": "André Luiz",
+   "not": [
+    "cards/fbf2d2267948bb085e346e60.jpg",
+    "cards/f6610324c56dbef2796ab9d5.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "olympiacos:pl_cd1b8cc4c1": {
+   "name": "Cristian Ledesma",
+   "not": [
+    "cards/4a18a3f45f38fde8cef6c152.jpg",
+    "cards/b388b5dbb490471022acff91.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "olympiacos:pl_e6be09ec25": {
+   "name": "Júlio César",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_f9011d03ec": {
+   "name": "Fodé Camara",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_fe3fa5b66a": {
+   "name": "Nemanja Nikolić",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "panathinaikos:pl_0da8d8de28": {
+   "name": "Ibrahim Sissoko",
+   "not": [
+    "cards/72970ed07f037d5fe025ec7a.jpg",
+    "cards/5b742e3f242dddf692975b6a.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "panathinaikos:pl_365f77900e": {
+   "name": "Ousmane Coulibaly",
+   "not": [
+    "cards/2a120db88c8083d56d2ef9fd.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "panathinaikos:pl_77cc5fa14a": {
+   "name": "Júlio César",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "panathinaikos:pl_7d69cad841": {
+   "name": "Cristian Ledesma",
+   "not": [
+    "cards/2d9f6884cc7c6eea1460fa9a.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "panathinaikos:pl_c9e6c7a072": {
+   "name": "Víctor Sánchez",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "raja-casablanca:pl_98adf9a1e0": {
+   "name": "Jesús Gómez",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "st-pauli:pl_12f71f617f": {
+   "name": "Robert Wagner",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "zrinjski-mostar:pl_1ac0083e90": {
+   "name": "Marko Marić",
+   "not": [
+    "cards/afbfc37dc06e2351853fb95a.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "zrinjski-mostar:pl_4c57a7e4eb": {
+   "name": "Aleksandar Stanković",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  }
+ },
+ "paint": [
+  {
+   "club": "hapoel-petah-tikva",
+   "key": "r26-rafi-cohen-gk",
+   "eid": "hapoel-petah-tikva:r26-rafi-cohen-gk",
+   "person_id": "pl_b4008496c2",
+   "slot": 12,
+   "name": "Rafi Cohen",
+   "aliases": [],
+   "from": 1988,
+   "to": 2008,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-24587.svg"
+  },
+  {
+   "club": "maccabi-haifa",
+   "key": "p-u-803131be530a4dce",
+   "eid": "maccabi-haifa:p-u-803131be530a4dce",
+   "person_id": "pl_ba63c1c1de",
+   "slot": 26,
+   "name": "Joshua Cohen",
+   "aliases": [],
+   "from": 2019,
+   "to": 2022,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/maccabi-haifa/svg/mh-fka-16810.svg"
+  },
+  {
+   "club": "celtic",
+   "key": "p-dh-37a9d6105c4e",
+   "eid": "celtic:p-dh-37a9d6105c4e",
+   "person_id": "pl_03dcdcfb51",
+   "slot": 40,
+   "name": "John Hughes",
+   "aliases": [],
+   "from": 1922,
+   "to": 1925,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/celtic/svg/ce-fka-187796.svg"
+  }
+ ]
+}

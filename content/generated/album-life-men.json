@@ -3170,22 +3170,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_04fe540318",
-   "eid": "hapoel-tel-aviv:p_04fe540318",
-   "person_id": "pl_4e9c7e0f29",
-   "name": "Nemanja Nikolić",
-   "aliases": [
-    "נמניה ניקוליץ'"
-   ],
-   "from": 2015,
-   "to": 2017,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_2f99ba205b",
    "eid": "hapoel-tel-aviv:p_2f99ba205b",
    "person_id": "pl_4806ab594a",
@@ -3266,6 +3250,22 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_667fcabc5d",
+   "eid": "hapoel-tel-aviv:p_667fcabc5d",
+   "person_id": "pl_046fb310e7",
+   "name": "Mihai Pintilii",
+   "aliases": [
+    "מיחאי פינטילי"
+   ],
+   "from": 2015,
+   "to": 2016,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_d73bf6d73e",
    "eid": "hapoel-tel-aviv:p_d73bf6d73e",
    "person_id": "pl_aa45240e68",
@@ -3330,19 +3330,19 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_667fcabc5d",
-   "eid": "hapoel-tel-aviv:p_667fcabc5d",
-   "person_id": "pl_046fb310e7",
-   "name": "Mihai Pintilii",
+   "key": "p_ef24d0310e",
+   "eid": "hapoel-tel-aviv:p_ef24d0310e",
+   "person_id": "pl_a1d5325371",
+   "name": "Nicolás Gorobsov",
    "aliases": [
-    "מיחאי פינטילי"
+    "ניקולאס גורובסוב"
    ],
-   "from": 2015,
-   "to": 2016,
+   "from": 2016,
+   "to": 2017,
    "pos": [
     "MF"
    ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -3379,22 +3379,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_ef24d0310e",
-   "eid": "hapoel-tel-aviv:p_ef24d0310e",
-   "person_id": "pl_a1d5325371",
-   "name": "Nicolás Gorobsov",
-   "aliases": [
-    "ניקולאס גורובסוב"
-   ],
-   "from": 2016,
-   "to": 2017,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_582a5ea57b",
    "eid": "hapoel-tel-aviv:p_582a5ea57b",
    "person_id": "pl_caac0bd892",
@@ -3404,6 +3388,22 @@
    ],
    "from": 2016,
    "to": 2021,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_784d4324d6",
+   "eid": "hapoel-tel-aviv:p_784d4324d6",
+   "person_id": "pl_8e7cfb19f9",
+   "name": "Dor Hugi",
+   "aliases": [
+    "דור חוגי"
+   ],
+   "from": 2017,
+   "to": 2018,
    "pos": [
     "FW"
    ],
@@ -3540,22 +3540,6 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_76a80e539c",
-   "eid": "hapoel-tel-aviv:p_76a80e539c",
-   "person_id": "pl_9a5f8369aa",
-   "name": "Nir Lax",
-   "aliases": [
-    "ניר לקס"
-   ],
-   "from": 2011,
-   "to": 2020,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
    "key": "p_2b7f0497cc",
    "eid": "hapoel-tel-aviv:p_2b7f0497cc",
    "person_id": "pl_22b25fbfa7",
@@ -3621,6 +3605,22 @@
   },
   {
    "club": "hapoel-tel-aviv",
+   "key": "p_430dc62af2",
+   "eid": "hapoel-tel-aviv:p_430dc62af2",
+   "person_id": "pl_f13fb57fb1",
+   "name": "Armando Cooper",
+   "aliases": [
+    "ארמנדו קופר"
+   ],
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
    "key": "p_430514c3e2",
    "eid": "hapoel-tel-aviv:p_430514c3e2",
    "person_id": "pl_f79e5afcf7",
@@ -3650,22 +3650,6 @@
     "DF"
    ],
    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_430dc62af2",
-   "eid": "hapoel-tel-aviv:p_430dc62af2",
-   "person_id": "pl_f13fb57fb1",
-   "name": "Armando Cooper",
-   "aliases": [
-    "ארמנדו קופר"
-   ],
-   "from": 2020,
-   "to": 2021,
-   "pos": [
-    "MF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -3814,19 +3798,19 @@
   },
   {
    "club": "hapoel-tel-aviv",
-   "key": "p_b241af69cf",
-   "eid": "hapoel-tel-aviv:p_b241af69cf",
-   "person_id": "pl_7672393813",
-   "name": "Pablo González",
+   "key": "p_9a33798d32",
+   "eid": "hapoel-tel-aviv:p_9a33798d32",
+   "person_id": "pl_3f4a32182e",
+   "name": "Or Israelov",
    "aliases": [
-    "פבלו גונזאלס"
+    "אור ישראלוב"
    ],
-   "from": 2022,
-   "to": 2024,
+   "from": 2021,
+   "to": 2027,
    "pos": [
-    "MF"
+    "DF"
    ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
   },
   {
    "club": "hapoel-tel-aviv",
@@ -4047,22 +4031,6 @@
    ],
    "from": 2023,
    "to": 2025,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
-  },
-  {
-   "club": "hapoel-tel-aviv",
-   "key": "p_9a33798d32",
-   "eid": "hapoel-tel-aviv:p_9a33798d32",
-   "person_id": "pl_3f4a32182e",
-   "name": "Or Israelov",
-   "aliases": [
-    "אור ישראלוב"
-   ],
-   "from": 2021,
-   "to": 2027,
    "pos": [
     "DF"
    ],
@@ -6075,19 +6043,17 @@
   },
   {
    "club": "panathinaikos",
-   "key": "wv-af8d7659d5",
-   "eid": "panathinaikos:wv-af8d7659d5",
-   "person_id": "pl_77cc5fa14a",
-   "name": "Júlio César",
-   "aliases": [
-    "Júlio César (footballer, born 1963)"
-   ],
+   "key": "fernando-galetto",
+   "eid": "panathinaikos:fernando-galetto",
+   "person_id": "pl_de46a01020",
+   "name": "Fernando Galetto",
+   "aliases": [],
    "from": 1999,
-   "to": 1999,
+   "to": 2001,
    "pos": [
-    "DF"
+    "MF"
    ],
-   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg"
   },
   {
    "club": "panathinaikos",
@@ -6158,20 +6124,6 @@
    "to": 2009,
    "pos": [
     "DF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
-  },
-  {
-   "club": "panathinaikos",
-   "key": "kostas-chalkias",
-   "eid": "panathinaikos:kostas-chalkias",
-   "person_id": "pl_3bdd693dd7",
-   "name": "Kostas Chalkias",
-   "aliases": [],
-   "from": 1999,
-   "to": 2004,
-   "pos": [
-    "GK"
    ],
    "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
   },
@@ -6272,6 +6224,20 @@
     "MF"
    ],
    "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-aed9e6667a",
+   "eid": "panathinaikos:wv-aed9e6667a",
+   "person_id": "pl_4fefa99acf",
+   "name": "Pantelis Konstantinidis",
+   "aliases": [],
+   "from": 2001,
+   "to": 2005,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg"
   },
   {
    "club": "panathinaikos",
@@ -6463,22 +6429,6 @@
   },
   {
    "club": "panathinaikos",
-   "key": "wv-5583767522",
-   "eid": "panathinaikos:wv-5583767522",
-   "person_id": "pl_655b2649b7",
-   "name": "Mikael Nilsson",
-   "aliases": [
-    "Mikael Nilsson (footballer, born 1978)"
-   ],
-   "from": 2005,
-   "to": 2009,
-   "pos": [
-    "DF"
-   ],
-   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
-  },
-  {
-   "club": "panathinaikos",
    "key": "wv-bff0bbb430",
    "eid": "panathinaikos:wv-bff0bbb430",
    "person_id": "pl_04710333af",
@@ -6504,6 +6454,22 @@
    "to": 2009,
    "pos": [
     "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-5583767522",
+   "eid": "panathinaikos:wv-5583767522",
+   "person_id": "pl_655b2649b7",
+   "name": "Mikael Nilsson",
+   "aliases": [
+    "Mikael Nilsson (footballer, born 1978)"
+   ],
+   "from": 2005,
+   "to": 2009,
+   "pos": [
+    "DF"
    ],
    "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
   },

@@ -36,7 +36,7 @@ jobs:
           men = json.load(open('content/generated/album-life-men.json'))['men']
           have = {r['eid'] if r['eid'].startswith(r['club'] + ':') else r['club'] + ':' + r['eid'] for r in json.load(open('content/generated/album-roster.json'))['stickers'].values()}
           life = os.environ['LIFE']
-          ids = [m['eid'] for m in men if m['eid'] not in have] if life == 'new' else [x for x in life.split(',') if any(m['eid'] == x for m in men)]
+          ids = [m['eid'] for m in men if m['eid'] not in have] if life == 'new' else [x for x in life.split(',') if any(m['eid'] == x for m in men + json.load(open('content/manual/album-face-casting.json'))['paint'])]
           n = max(1, -(-len(ids) // 8))
           print('shards=' + json.dumps([','.join(ids[i::n]) for i in range(n)]))
           PY

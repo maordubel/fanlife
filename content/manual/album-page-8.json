@@ -741,25 +741,6 @@
     }
    },
    {
-    "slot": 94,
-    "person_id": "pl_b19e0ddf07",
-    "record_id": "olympiacos:wv-6cfef3f71a",
-    "name": "Dani García",
-    "from": 2005,
-    "to": 2007,
-    "pos": [
-     "FW"
-    ],
-    "kit": "/club-kits/olympiacos/svg/cof-k-12.svg",
-    "file": "/album/roster/olympiacos/pl_b19e0ddf07.webp",
-    "rev": "fde930a625",
-    "source": {
-     "file": "Dani García Section: Olympiacos FC No. 217 / FIFA 365 2026 (Panini)",
-     "via": "card",
-     "image": "cards/e301a6cf3f6a2f1aec70929b.jpg"
-    }
-   },
-   {
     "slot": 149,
     "person_id": "pl_406c310a7e",
     "record_id": "olympiacos:wv-3f1e9bc247",
@@ -776,6 +757,25 @@
      "file": "Giannis Maniatis Section: Olympiacos No. 215 / Superleague Ελλάδα 2015-2016 (Panini)",
      "via": "card",
      "image": "cards/dc2b854b4551c97c058a88cd.jpg"
+    }
+   },
+   {
+    "slot": 297,
+    "person_id": "pl_4444838214",
+    "record_id": "olympiacos:r26-elkaabi",
+    "name": "Ayoub El Kaabi",
+    "from": 2023,
+    "to": null,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/olympiacos/svg/cof-k-63.svg",
+    "file": "/album/roster/olympiacos/pl_4444838214.webp",
+    "rev": "de04ac5a0b",
+    "source": {
+     "file": "Ayoub El Kaabi Section: Olympiacos FC No. FR18 / Prizm FIFA 2025-2026 (Panini) + variations",
+     "via": "card",
+     "image": "cards/9c143e0413c5e91658a9969a.jpg"
     }
    },
    {
