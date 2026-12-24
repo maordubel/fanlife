@@ -15,10 +15,10 @@
 .star { margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
 .cancel { justify-self: stretch; min-block-size: 48px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
 
-.strip { position: absolute; inset-inline: 12px; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 8px; padding: 10px 16px 14px;
-  pointer-events: none; border-radius: 14px; color: var(--lg-on-accent); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); animation: stripIn .4s ease both; }
+.strip { position: absolute; inset-inline: 12px; inset-block-start: calc(14px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 8px; padding: 10px 16px 14px;
+  pointer-events: none; border-radius: 14px; color: var(--lg-cream); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); animation: stripIn .4s ease both; }
 .stripTo { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--lg-head); font-size: 1.05rem; text-transform: uppercase; }
-.stripTo small { font-family: inherit; font-size: .8125rem; letter-spacing: .04em; opacity: .7; }
+.stripTo small { font-family: inherit; font-size: .8125rem; letter-spacing: .04em; opacity: .85; }
 .track { position: relative; block-size: 12px; margin-inline: 6px; }
 .track::before, .track::after { content: ''; position: absolute; inset-block-start: 4px; block-size: 4px; border-radius: 2px; inset-inline-start: 0; }
 .track::before { inset-inline-end: 0; background: color-mix(in srgb, var(--lg-cream) 25%, transparent); }

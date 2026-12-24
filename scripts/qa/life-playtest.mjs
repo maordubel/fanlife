@@ -43,6 +43,9 @@ try {
       await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /not now|continue|got it|skip|carry on|walk on|back to the street|later|close|resume|leave/i.test(`${b.textContent || ''} ${b.getAttribute('aria-label') || ''}`)); b?.click() })
       if (o && o.sc === 'pause') await ev(() => window.__hoodShell.go({t: 'resume'}))
       await sleep(1200) } return false }
+    // the loading screen first, however long a busy runner takes over it: the count below is for what stands between it and the street
+    // (24.12.2026: the screen was still loading when the forty tries ran out, and every later check of that city passed)
+    await page.waitForFunction(() => window.__hoodShell.screen !== 'boot', null, {timeout: 600000, polling: 1000}).catch(() => {})
     check(club, 'reaches free play', await settle(), {})
     await shot('0-start')
     // helpers in the page: the district's footprints, the sim, a walk by the real keys

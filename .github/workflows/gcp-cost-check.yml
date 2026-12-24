@@ -1,0 +1,38 @@
+name: Google Cloud · free tier check
+
+# Every morning: is anything on Google Cloud set to bill? Reads only. A red run is mailed by GitHub (rule cloud-free-tier).
+on:
+  schedule:
+    - cron: '12 4 * * *' # 06:12 Athens (winter)
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/cloudrun/**', '.github/workflows/gcp-cost-check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: |
+          for k in project region repository workloadIdentityProvider serviceAccount; do
+            echo "$k=$(jq -r ".$k" deploy/cloudrun/target.json)" >> "$GITHUB_OUTPUT"; done
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ steps.cfg.outputs.workloadIdentityProvider }}
+          service_account: ${{ steps.cfg.outputs.serviceAccount }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Free tier
+        env:
+          P: ${{ steps.cfg.outputs.project }}
+          R: ${{ steps.cfg.outputs.region }}
+          REPO: ${{ steps.cfg.outputs.repository }}
+        run: |
+          curl -fsS -H "Authorization: Bearer $(gcloud auth print-access-token)" "https://artifactregistry.googleapis.com/v1/projects/$P/locations/$R/repositories/$REPO" | jq '{sizeBytes,vulnerabilityScanningConfig,cleanupPolicies}'
+          bash scripts/cloudrun/free-tier.sh report

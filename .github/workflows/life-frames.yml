@@ -30,7 +30,7 @@ jobs:
         env: {QA_OUT: /tmp/life-frames}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: life-frames, path: /tmp/life-frames, retention-days: 14}
+        with: {name: life-frames, path: /tmp/life-frames, retention-days: 3}
   push:
     needs: frames
     if: always() && needs.frames.result != 'cancelled' && github.ref_name != 'main'
@@ -45,5 +45,6 @@ jobs:
           B="life-frames/${BRANCH}"
           mkdir -p /tmp/life-frames && cd /tmp/life-frames && git init -q && git checkout -q -b "$B"
           git config user.name "life-frames" && git config user.email "actions@github.com"
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json # pictures, not a site: Vercel builds nothing from this branch
           git add -A && git commit -qm "frames ${GITHUB_SHA}" || exit 0
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$B"
