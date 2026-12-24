@@ -1,5 +1,5 @@
 import {NextResponse} from 'next/server'
-import {updateEbay} from '@/lib/shop/ebay/store'
+import {isOurBuyer,updateEbay} from '@/lib/shop/ebay/store'
 import {challengeAnswer} from '@/lib/shop/ebay/deletion'
 
 export const runtime='nodejs'
@@ -18,6 +18,7 @@ export async function GET(req:Request){
 export async function POST(req:Request){
  const body=await req.json().catch(()=>null) as {notification?:{data?:{username?:string;userId?:string}}}|null
  const d=body?.notification?.data,who=[d?.username,d?.userId].filter((x):x is string=>!!x)
- if(who.length)await updateEbay(doc=>{for(const o of doc.orders)if(who.includes(o.buyer))o.buyer='(account closed)'}).catch(()=>null)
+ // eBay sends every closed account in the world (some 1,900 a day): the file is written only when one of them bought from us
+ if(who.length&&await isOurBuyer(who).catch(()=>true)) /* a store that cannot be read: try the write, never skip a real notice */await updateEbay(doc=>{for(const o of doc.orders)if(who.includes(o.buyer))o.buyer='(account closed)'}).catch(()=>null)
  return new NextResponse(null,{status:204})
 }

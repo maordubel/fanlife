@@ -14,6 +14,19 @@ describe('Cloud Run bundle (12.11.2026)',()=>{
  })
 })
 
+describe('Google Cloud stays on the free tier (24.12.2026, rule cloud-free-tier)',()=>{
+ const flows=['deploy-cloudrun','deploy-apps'].map(n=>readFileSync(`.github/workflows/${n}.yml`,'utf8'))
+ it('nothing is pushed to Google before the scanning check, and a deploy cleans up after itself or is red',()=>{
+  for(const f of flows){
+   const guard=f.indexOf('free-tier.sh guard'),push=f.indexOf('docker push'),prune=f.indexOf('free-tier.sh prune')
+   expect(guard).toBeGreaterThan(0);expect(push).toBeGreaterThan(guard);expect(prune).toBeGreaterThan(push)
+   expect(f).not.toContain('continue-on-error')
+   expect(f).toContain('--min-instances 0')
+  }
+ })
+ it('a merge does not deploy by itself',()=>{expect(flows[0]).not.toMatch(/^ {2}push:/m)})
+})
+
 describe('a page of an older build keeps its files (scripts/cloudrun/keep-static.mjs, 24.12.2026)',()=>{
  const DAY=86400_000
  const setup=async()=>{
