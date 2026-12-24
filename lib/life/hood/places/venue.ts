@@ -192,13 +192,15 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
 
 const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1
 export const solidThings = (p: VenuePlan): (Rect & {h: number})[] => [...p.things.filter(t => SOLID.has(t.shape)), ...p.dress.flatMap(q => (q.rect ? [{...q.rect, h: q.h ?? 0.8}] : []))]
-/** a place's front is a wall, and he goes in and out by its door (the real cities draw a front and leave the ground under it
- *  open): where he is held beside the door, on whichever side of the wall he is, or null */
-export const FRONT_HOLD = 0.3
-export function frontHeld(p: Pick<VenuePlan, 'door' | 'lot' | 'frontZ' | 'dir' | 'rooms'>, x: number, z: number): number | null {
+/** a place's front is a wall, and so are its two corners, and he goes in and out by its door (the real cities draw a front and
+ *  leave the ground under it open): where he is held beside the door, on whichever side of the wall he is, or null */
+export const FRONT_HOLD = 0.3, SIDE_HOLD = 0.15, CORNER = 1.6
+export function frontHeld(p: Pick<VenuePlan, 'door' | 'lot' | 'frontZ' | 'dir' | 'rooms'>, x: number, z: number): {x: number; z: number} | null {
+  if (p.rooms[0]?.open) return null
   const deep = (z - p.frontZ) * p.dir
-  if (p.rooms[0]?.open || Math.abs(deep) >= FRONT_HOLD || x < p.lot.x0 || x > p.lot.x1 || Math.abs(x - p.door.x) < p.door.w / 2) return null
-  return p.frontZ + p.dir * (deep < 0 ? -FRONT_HOLD : FRONT_HOLD)
+  if (Math.abs(deep) < FRONT_HOLD && x >= p.lot.x0 && x <= p.lot.x1 && Math.abs(x - p.door.x) >= p.door.w / 2) return {x, z: p.frontZ + p.dir * (deep < 0 ? -FRONT_HOLD : FRONT_HOLD)}
+  if (deep > 0 && deep < CORNER) for (const at of [p.lot.x0, p.lot.x1]) if (Math.abs(x - at) < SIDE_HOLD) return {x: at + (x < at ? -SIDE_HOLD : SIDE_HOLD), z}
+  return null
 }
 export const inVenue = (p: VenuePlan, x: number, z: number): boolean => inside(p.lot, x, z) && (p.dir > 0 ? z > p.frontZ : z < p.frontZ)
 export const venueRoomAt = (p: VenuePlan, x: number, z: number): VenueRoom | null => (inVenue(p, x, z) ? p.rooms.find(r => inside(r, x, z)) ?? null : null)

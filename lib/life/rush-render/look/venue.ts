@@ -20,6 +20,7 @@ import {hangSign, SIGN_WIDE} from './placeSign'
 import {HOMES} from '@/lib/life/hood/homesShown'
 import {FRONT, frontGear, type Ink} from './placeFront'
 import {ROOM} from './placeWalls'
+import {doorFrame} from './placeDoor'
 import {hangFront, hangWalls, patternFloor, planOf, type Picture} from './placeSkin'
 import {MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
@@ -133,8 +134,8 @@ export function dressVenue(c: VenueCtx): VenueDress {
     if (first) {
       into = front; const from = front.length
       for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y, y + SILL); bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y + HEAD, H) }
-      bx(lk.wall, {x0: p.door.x - p.door.w / 2, x1: p.door.x + p.door.w / 2, ...zr(near, near - d * T)}, y + 2.35, H)
-      for (const sd of [-1, 1]) bx(lk.trim, {x0: p.door.x + sd * p.door.w / 2 - 0.05, x1: p.door.x + sd * p.door.w / 2 + 0.05, ...zr(near + d * 0.02, near - d * (T + 0.02))}, y, y + 2.4)
+      bx(lk.wall, {x0: p.door.x - p.door.w / 2 - 0.02, x1: p.door.x + p.door.w / 2 + 0.02, ...zr(near, near - d * T)}, y + 2.35, H) // (a finger over its neighbours: edge to edge the sun drew a hairline up the wall)
+      for (const sd of [-1, 1]) bx((face && doorFrame(p.id)) || lk.trim, {x0: p.door.x + sd * p.door.w / 2 - 0.05, x1: p.door.x + sd * p.door.w / 2 + 0.05, ...zr(near + d * 0.02, near - d * (T + 0.02))}, y, y + 2.4)
       // the windows either side of the door: a place's own frames and sills are its front's (placeFront.ts)
       if (!face) for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.trim, {x0: a, x1: b, ...zr(near - d * T, near - d * (T + 0.1))}, y + 0.86, y + 0.94); for (let x = a + 1.1; x < b - 0.4; x += 1.1) bx(lk.trim, {x0: x - 0.03, x1: x + 0.03, ...zr(near, near - d * T)}, y + 0.9, y + 2.4) }
       for (const b of front.slice(from)) b.axis = 'z'
@@ -160,7 +161,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const skinWalls: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = []
   if (plan) { const f = hangFront({id: p.id, plan, x0: r0.x0 - T, x1: r0.x1 + T, y, z: fz - d * T, dir: d, ink, lite: c.lite, std, keep}); scene.add(f.mesh); skins.push(f.pic); skinWalls.push({g: f.mesh, axis: 'z', at: fz})
     into = front; const from = front.length; for (const q of frontGear(p.id, plan, ink)) at(q.c, plan.x(q.u), fz - d * (T + q.out + q.deep / 2), q.w, q.deep, y + q.v, y + q.v + q.h); for (const b of front.slice(from)) b.axis = 'z'; into = boxes }
-  const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
+  const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, top: H - y, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
   if (inWalls) { skins.push(inWalls.pic); for (const q of inWalls.walls) { scene.add(q.mesh); skinWalls.push({g: q.mesh, axis: q.axis, at: q.at}) } }
 
   /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */

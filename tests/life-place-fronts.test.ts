@@ -5,6 +5,8 @@ import {FLOOR, paintFloor, paintWall, ROOM, STRIP} from '@/lib/life/rush-render/
 import {hangFront, hangWalls, NEAR, planOf} from '@/lib/life/rush-render/look/placeSkin'
 import {DOORS, paintDoor} from '@/lib/life/rush-render/look/placeDoor'
 import {readFileSync} from 'node:fs'
+import {allSkins} from '@/lib/clubs/life/skins'
+import {bannedColour} from '@/lib/life/rush-render/colour'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {openGround} from '@/lib/life/rush/sim'
@@ -55,6 +57,12 @@ describe('LIFE · no two places look alike (rule life-place-fronts)', () => {
       expect(g - Math.max(r, b) > 45, `${id} a shirt’s green, not a leaf’s ${m[0]}`).toBe(false)
     }
   })
+  it('the pilots’ own colour policies agree: no colour painted for a town is one its club never shows', () => {
+    const skins = allSkins()
+    for (const [club, gr] of [['hapoel-tel-aviv', false], ['panathinaikos', true]] as const) { const skin = skins[club]!, bad = new Set<string>()
+      for (const id of HOUSES) for (const line of [...painted(g => paintFront(g, id, plan(id), {...PLAIN, gr})), ...painted(g => paintWall(g, id, {...PLAIN, gr})), ...painted(g => paintDoor(g, id, {...PLAIN, gr})), ...frontGear(id, plan(id), {...PLAIN, gr}).map(b => b.c)]) for (const m of line.matchAll(/#[0-9a-f]{6}/g)) if (bannedColour(m[0], skin)) bad.add(`${id} ${m[0]}`)
+      expect([...bad], club).toEqual([]) }
+  })
   it('a wall hides nothing before its picture is there, is one piece for the lens, and the way through stays open', () => {
     const kept: {dispose(): void}[] = [], base = {ink: INK, lite: true, keep: <T extends {dispose(): void}>(x: T) => { kept.push(x); return x }, std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({color: c, ...o})}
     for (const id of HOUSES) for (const dir of [1, -1] as const) {
@@ -75,12 +83,13 @@ describe('LIFE · a front is a wall (rule life-place-fronts §7)', () => {
   it('in both real cities he goes into a place by its door and never through the wall beside it, and comes out the same way', () => {
     for (const id of ['hapoel-tel-aviv', 'panathinaikos']) {
       const lv = cityLevel(hoodLevel({id, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1980} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')), 1)
-      const go = (v: VenuePlan, x: number, z: number, push: number) => { const run = startHood(lv); run.sim.x = x; run.sim.z = z
-        for (let k = 0; k < 110; k++) { stepHood(run, {x: 0, z: push, sprint: true, act: false}); const q = frontHeld(v, run.sim.x, run.sim.z); if (q !== null) { run.sim.z = q; run.sim.vz = 0 } } return (run.sim.z - v.frontZ) * v.dir }
+      const go = (v: VenuePlan, x: number, z: number, dx: number, dz: number) => { const run = startHood(lv); run.sim.x = x; run.sim.z = z
+        for (let k = 0; k < 110; k++) { stepHood(run, {x: dx, z: dz, sprint: true, act: false}); const q = frontHeld(v, run.sim.x, run.sim.z); if (q) { if (q.x !== run.sim.x) run.sim.vx = 0; if (q.z !== run.sim.z) run.sim.vz = 0; run.sim.x = q.x; run.sim.z = q.z } } return {x: run.sim.x, deep: (run.sim.z - v.frontZ) * v.dir} }
       for (const [k, v] of Object.entries(lv.hood!.venues ?? {}) as [string, VenuePlan][]) { if (v.rooms[0]!.open) continue
-        expect(go(v, v.door.x, v.frontZ - v.dir * 1.5, v.dir), `${id} ${k}: the door lets him in`).toBeGreaterThan(0.5)
-        expect(go(v, v.door.x, v.frontZ + v.dir * 0.8, -v.dir), `${id} ${k}: the door lets him out`).toBeLessThan(-0.5)
-        for (let x = v.lot.x0 + 0.3; x < v.lot.x1; x += 0.5) if (Math.abs(x - v.door.x) > v.door.w / 2 + 0.1 && openGround(lv, x, v.frontZ - v.dir * 1.5)) expect(go(v, x, v.frontZ - v.dir * 1.5, v.dir), `${id} ${k}: through the wall at ${(x - v.door.x).toFixed(1)}`).toBeLessThan(0.05) }
+        expect(go(v, v.door.x, v.frontZ - v.dir * 1.5, 0, v.dir).deep, `${id} ${k}: the door lets him in`).toBeGreaterThan(0.5)
+        expect(go(v, v.door.x, v.frontZ + v.dir * 0.8, 0, -v.dir).deep, `${id} ${k}: the door lets him out`).toBeLessThan(-0.5)
+        for (let x = v.lot.x0 + 0.3; x < v.lot.x1; x += 0.5) if (Math.abs(x - v.door.x) > v.door.w / 2 + 0.1 && openGround(lv, x, v.frontZ - v.dir * 1.5)) expect(go(v, x, v.frontZ - v.dir * 1.5, 0, v.dir).deep, `${id} ${k}: through the wall at ${(x - v.door.x).toFixed(1)}`).toBeLessThan(0.05)
+        for (const [at, s] of [[v.lot.x0, 1], [v.lot.x1, -1]] as const) for (let deep = 0.05; deep < Math.max(...v.rooms.filter(q => !q.open).map(q => Math.abs((v.dir > 0 ? q.z1 : q.z0) - v.frontZ))) - 0.3; deep += 0.25) { const x = at - s * 1.2, z = v.frontZ + v.dir * deep; if (openGround(lv, x, z)) { const e = go(v, x, z, s, 0); expect((e.x - at) * s < 0.05 || e.deep < 0, `${id} ${k}: through the side, ${deep.toFixed(2)} m behind the front`).toBe(true) } } }
     }
   }, 120_000)
 })

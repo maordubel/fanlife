@@ -26,7 +26,7 @@ export const FRONT: Readonly<Record<Exclude<VenueId, 'park'>, Front>> = {
   office: {sill: 0.5, head: 2.34, pier: 0.3, edge: 0.3, every: 1.05, cap: '#a59a88', tone: '#cbbfa9'},
   media: {sill: 0.9, head: 2.2, pier: 0.7, edge: 0.25, cap: '#171c26', tone: '#2b3546'},
   station: {sill: 0.95, head: 2.3, pier: 0.3, edge: 0.3, every: 1.9, cap: '#d9dcdc', tone: '#dfe4e3'},
-  adult_home: {sill: 0.95, head: 2.15, pier: 0.5, edge: 0.55, cap: '#a5563f', tone: '#e9ddd0'},
+  adult_home: {sill: 0.95, head: 2.15, pier: 0.5, edge: 0.55, cap: '#a0694a', tone: '#e9ddd0'},
   business: {sill: 1.35, head: 2.25, pier: 0.35, edge: 0.4, cap: '#4a5560', tone: '#8d99a3'},
   training: {sill: 1.65, head: 2.3, pier: 0.4, edge: 0.35, cap: '#5c6a5e', tone: '#cfd3cc'},
   flat_cheap: {sill: 1.05, head: 2.05, pier: 0.55, edge: 0.5, cap: '#6d5f52', tone: '#c3a893'},
@@ -86,6 +86,11 @@ export const page = (g: G, r: Roll, u: number, v: number, w: number, h: number, 
   fill(g, 'rgba(0,0,0,.25)', 0.012, -0.014, w, h); fill(g, paper, 0, 0, w, h); fill(g, hot ?? ink, w * 0.08, h * 0.84, w * 0.84, h * 0.09); fill(g, mix(paper, ink, 0.55), w * 0.08, h * 0.46, w * (0.4 + r() * 0.3), h * 0.32)
   g.globalAlpha = 0.6; for (let c = 0; c < 3; c++) for (let k = 0; k < 7; k++) fill(g, ink, w * (0.08 + c * 0.29), h * (0.06 + k * 0.052), w * (0.18 + r() * 0.07), h * 0.018); g.restore() }
 
+/** brick: burnt red on the coast, and the buff of the Attic clay in Athens (where red is the neighbour's) */
+export const brick = (i: Ink) => (i.gr ? '#ad8566' : '#96523f')
+/** the wall's plain tone in this town, before its picture and where no picture is */
+export const toneOf = (id: string, i: Ink) => (id === 'workshop' && i.gr ? '#ad8566' : (FRONT[id as keyof typeof FRONT] ?? FRONT.office).tone)
+
 /* ---- the twelve fronts ---- */
 type Paint = (g: G, p: FrontPlan, i: Ink, r: Roll) => void
 const all = (p: FrontPlan): R => ({u: 0, v: 0, w: p.w, h: p.h})
@@ -96,7 +101,7 @@ const PAINT: Readonly<Record<keyof typeof FRONT, Paint>> = {
     for (const q of p.wins) { const n = Math.max(1, Math.round((q.u1 - q.u0) / 0.6)), w = (q.u1 - q.u0) / n; for (let k = 0; k < n; k++) { const u = q.u0 + k * w + 0.05; fill(g, dark(c, 0.35), u, 0.16, w - 0.1, 0.42); fill(g, pale(c, 0.1), u + 0.02, 0.16, w - 0.12, 0.4); fill(g, cream, u + 0.07, 0.23, w - 0.24, 0.012); fill(g, cream, u + 0.07, 0.49, w - 0.24, 0.012) }
       glaze(g, q, cream, 0.05, {n: Math.max(2, Math.round((q.u1 - q.u0) / 0.42)), at: [0.68]}) } weather(g, p, r, 0.7) },
   // THE WORKSHOP: brick, an iron window of many panes, and the drips of every banner that was ever carried out wet
-  workshop: (g, p, i, r) => { courses(g, all(p), '#96523f', '#b3a090', 0.23, 0.078, 0.012, r, {vary: 0.16}); fill(g, '#6f6b67', 0, 0, p.w, 0.3); for (let k = 0; k < 60; k++) disc(g, r() < 0.6 ? i.p : i.s, r() * p.w, 0.05 + r() * r() * 1.5, 0.008 + r() * 0.022)
+  workshop: (g, p, i, r) => { courses(g, all(p), brick(i), '#b3a090', 0.23, 0.078, 0.012, r, {vary: 0.16}); fill(g, '#6f6b67', 0, 0, p.w, 0.3); for (let k = 0; k < 60; k++) disc(g, r() < 0.6 ? i.p : i.s, r() * p.w, 0.05 + r() * r() * 1.5, 0.008 + r() * 0.022)
     for (const q of p.wins) { fill(g, '#cfc5b8', q.u0 - 0.12, q.v1 + 0.03, q.u1 - q.u0 + 0.24, 0.16); glaze(g, q, '#30383b', 0.05, {n: Math.max(3, Math.round((q.u1 - q.u0) / 0.3)), at: [0.25, 0.5, 0.75], thin: 0.026}); fill(g, '#b8aea2', q.u0 - 0.1, q.v0 - 0.12, q.u1 - q.u0 + 0.2, 0.08) }
     const [a, b] = p.door; for (const [c, u, v, w, h] of [[i.p, a - 0.34, 0.32, 0.22, 1.1], [mix(i.s, '#8b8f93', 0.1), b + 0.1, 0.32, 0.26, 0.7]] as const) { g.globalAlpha = 0.85; fill(g, c, u, v, w, h); for (let k = 0; k < 6; k++) fill(g, c, u + r() * w * 0.9, v - r() * 0.28, 0.018, 0.4); g.globalAlpha = 1 }
     weather(g, p, r) },
@@ -105,9 +110,9 @@ const PAINT: Readonly<Record<keyof typeof FRONT, Paint>> = {
     courses(g, {u: 0, v: 0, w: p.w, h: 0.62}, '#a39a8c', '#6f675c', 0.5, 0.31, 0.02, r); fill(g, '#f1e9dc', 0, 0.6, p.w, 0.07); fill(g, '#f1e9dc', 0, 2.34, p.w, 0.1); fill(g, i.p, 0, 2.44, p.w, 0.035)
     for (const q of p.wins) { glaze(g, q, '#f1e9dc', 0.085); g.save(); shapeOf(g, q); g.clip(); for (let u = q.u0 + 0.09; u < q.u1; u += 0.13) fill(g, '#43352c', u, q.v0, 0.016, 2); g.restore() } weather(g, p, r, 0.8) },
   // THE CLUB'S OFFICE: dressed stone, pilasters, tall windows; a building that wants to be older than it is
-  office: (g, p, i, r) => { courses(g, all(p), i.gr ? '#ddd8cd' : '#cbbfa9', '#a3967f', 0.72, 0.36, 0.012, r, {vary: 0.07}); fill(g, '#8c8271', 0, 0, p.w, 0.34); fill(g, '#ddd3bf', 0, 0.34, p.w, 0.05)
+  office: (g, p, i, r) => { courses(g, all(p), i.gr ? '#ddd8cd' : '#cbbfa9', '#a39885', 0.72, 0.36, 0.012, r, {vary: 0.07}); fill(g, '#8c8271', 0, 0, p.w, 0.34); fill(g, '#ddd3bf', 0, 0.34, p.w, 0.05)
     for (const q of p.wins) { glaze(g, q, '#efe7d8', 0.07, {n: 2, at: [0.7]}); fill(g, '#efe7d8', q.u0 - 0.12, q.v1 + 0.06, q.u1 - q.u0 + 0.24, 0.07) }
-    for (const u of [0.02, p.door[0] - 0.28, p.door[1] + 0.06, p.w - 0.24]) { fill(g, '#ddd3bf', u, 0.34, 0.22, 2.1); for (const k of [0.05, 0.1, 0.15]) fill(g, '#b6a98f', u + k, 0.5, 0.014, 1.75); fill(g, '#efe7d8', u - 0.03, 2.4, 0.28, 0.08) }
+    for (const u of [0.02, p.door[0] - 0.28, p.door[1] + 0.06, p.w - 0.24]) { fill(g, '#ddd3bf', u, 0.34, 0.22, 2.1); for (const k of [0.05, 0.1, 0.15]) fill(g, '#b3a99a', u + k, 0.5, 0.014, 1.75); fill(g, '#efe7d8', u - 0.03, 2.4, 0.28, 0.08) }
     fill(g, '#efe7d8', 0, 3.7, p.w, 0.12); for (let u = 0.05; u < p.w; u += 0.2) fill(g, '#efe7d8', u, 3.6, 0.1, 0.1); weather(g, p, r, 0.6) },
   // THE PRESS: night-blue brick, blinds half down, and the week's pages pasted by the door for whoever cannot buy one
   media: (g, p, i, r) => { courses(g, all(p), '#2f3a4d', '#1d2532', 0.23, 0.078, 0.012, r, {vary: 0.1}); fill(g, '#1a202b', 0, 0, p.w, 0.36); fill(g, '#e8e2d6', 0, 2.4, p.w, 0.035); fill(g, i.p, 0, 2.33, p.w, 0.07)
@@ -119,13 +124,16 @@ const PAINT: Readonly<Record<keyof typeof FRONT, Paint>> = {
     for (const q of p.wins) glaze(g, q, '#8f9aa0', 0.055, {n: 2, at: [0.72]}); weather(g, p, r, 0.8) },
   // THE FAMILY HOME: warm render, wooden shutters thrown open, a bougainvillea that has had the wall for years
   adult_home: (g, p, i, r) => { const c = i.gr ? '#d9a48c' : '#efe6da', sh = i.gr ? '#4f6f78' : '#5f7f6b'; plaster(g, all(p), c, r); fill(g, i.gr ? '#e9e2d6' : '#b9785c', 0, 0, p.w, 0.42)
-    for (const q of p.wins) { fill(g, '#f7f1e7', q.u0 - 0.1, q.v0 - 0.1, q.u1 - q.u0 + 0.2, q.v1 - q.v0 + 0.2); glaze(g, q, '#6b4432', 0.045, {n: 2, at: [0.72]}); for (const u of [q.u0 - 0.44, q.u1 + 0.06]) shutter(g, u, q, 0.38, sh); fill(g, '#8d5a44', q.u0 - 0.06, q.v0 - 0.2, q.u1 - q.u0 + 0.12, 0.13); leafy(g, r, [[q.u0, q.v0 - 0.04], [q.u1, q.v0 - 0.04]], 60, 0.07, ['#4c7245', '#5f8752'], '#b8485a') }
-    leafy(g, r, [[p.w - 0.16, 0.1], [p.w - 0.2, 1.6], [p.w - 0.3, 2.6], [p.w - 1.5, 3.75], [p.w * 0.45, 3.95]], 620, 0.2, ['#3f6640', '#527a49', '#6b9058'], '#b0406e'); weather(g, p, r, 0.5) },
+    for (const q of p.wins) { fill(g, '#f7f1e7', q.u0 - 0.1, q.v0 - 0.1, q.u1 - q.u0 + 0.2, q.v1 - q.v0 + 0.2); glaze(g, q, '#6b4432', 0.045, {n: 2, at: [0.72]}); for (const u of [q.u0 - 0.44, q.u1 + 0.06]) shutter(g, u, q, 0.38, sh); fill(g, '#8d5a44', q.u0 - 0.06, q.v0 - 0.2, q.u1 - q.u0 + 0.12, 0.13); leafy(g, r, [[q.u0, q.v0 - 0.04], [q.u1, q.v0 - 0.04]], 60, 0.07, ['#4c7245', '#5f8752'], '#b0568a') }
+    { const green = ['#3f6640', '#527a49', '#6b9058'], bloom = '#b0406e', x = (k: number) => p.w - 0.3 - k * (p.w * 0.52), y = (k: number) => 2.75 + Math.sin(k * 1.7) * 1.15 // the stem, then the mass of it, then what hangs
+      line(g, '#6a4d3c', 0.05, [[p.w - 0.14, 0], [p.w - 0.2, 1.3], [p.w - 0.16, 2.2], [x(0), y(0)]]); leafy(g, r, [[p.w - 0.16, 0.9], [p.w - 0.22, 1.9], [x(0), y(0)]], 170, 0.13, green, bloom)
+      for (const [k, n, wide] of [[0.04, 230, 0.34], [0.2, 260, 0.42], [0.42, 210, 0.36], [0.64, 150, 0.3], [0.86, 90, 0.22], [1, 46, 0.15]] as const) leafy(g, r, [[x(k) - 0.16, y(k)], [x(k) + 0.16, y(k) - 0.05]], n, wide, green, bloom)
+      for (let k = 0; k < 9; k++) { const at = 0.02 + k * 0.115, long = 0.35 + r() * 0.6; leafy(g, r, [[x(at), y(at) - 0.1], [x(at) + 0.05, y(at) - long]], 34, 0.06, green, k % 2 ? bloom : undefined) } } weather(g, p, r, 0.5) },
   // THE FACTORY FLOOR: sheet steel on a block foot, a high ribbon of wired glass, the club's stripes where the lorries turn
   business: (g, p, i, r) => { corrugated(g, all(p), '#8796a1'); courses(g, {u: 0, v: 0, w: p.w, h: 1.2}, '#a5a39e', '#7c7a76', 0.4, 0.2, 0.014, r, {vary: 0.1})
     g.save(); g.beginPath(); g.rect(0, 1.14, p.w, 0.14); g.clip(); fill(g, '#eee9e0', 0, 1.14, p.w, 0.14); for (let u = -0.3; u < p.w + 0.3; u += 0.34) poly(g, i.p, [[u, 1.14], [u + 0.17, 1.14], [u + 0.31, 1.28], [u + 0.14, 1.28]]); g.restore()
     for (const q of p.wins) { glaze(g, q, '#3b4650', 0.05, {n: Math.max(2, Math.round((q.u1 - q.u0) / 0.62))}); g.save(); shapeOf(g, q); g.clip(); g.globalAlpha = 0.45; for (let u = q.u0 - 1; u < q.u1; u += 0.16) { line(g, '#4a555e', 0.008, [[u, q.v0], [u + 0.9, q.v1]]); line(g, '#4a555e', 0.008, [[u + 0.9, q.v0], [u, q.v1]]) } g.restore() }
-    for (let k = 0; k < 40; k++) { g.globalAlpha = 0.1 + r() * 0.16; fill(g, '#7a4632', r() * p.w, 1.3 + r() * 2.6, 0.02 + r() * 0.03, 0.1 + r() * 0.5) } g.globalAlpha = 1; for (let u = 0.3; u < p.w; u += 0.55) disc(g, '#5c6973', u, 2.42, 0.018); weather(g, p, r) },
+    for (let k = 0; k < 40; k++) { g.globalAlpha = 0.1 + r() * 0.16; fill(g, '#7a4c32', r() * p.w, 1.3 + r() * 2.6, 0.02 + r() * 0.03, 0.1 + r() * 0.5) } g.globalAlpha = 1; for (let u = 0.3; u < p.w; u += 0.55) disc(g, '#5c6973', u, 2.42, 0.018); weather(g, p, r) },
   // THE TRAINING GROUND: painted block, windows too high to look through, and the mural the youth team did one summer
   training: (g, p, i, r) => { courses(g, all(p), '#d5d8d0', '#b4b8ae', 0.4, 0.2, 0.012, r, {vary: 0.05}); fill(g, '#3f7150', 0, 0, p.w, 0.62); line(g, '#f1eee6', 0.05, [[0, 0.62], [p.w, 0.62]])
     for (const q of p.wins) { glaze(g, q, '#5c6a5e', 0.05, {n: Math.max(2, Math.round((q.u1 - q.u0) / 0.55))}) }
@@ -133,8 +141,8 @@ const PAINT: Readonly<Record<keyof typeof FRONT, Paint>> = {
     g.lineCap = 'round'; g.lineJoin = 'round'; for (let k = 0; k < 2; k++) { if (a > 1.4) run(a - 0.62 - k * 0.9, 0.9, k ? mix(i.s, '#7d857f', 0.35) : i.p, 1); if (p.w - b > 1.4) run(b + 0.62 + k * 0.9, 0.9, k ? i.p : '#2f3a42', -1) } disc(g, '#f4f0e6', Math.max(0.2, a - 0.14), 0.52, 0.12); disc(g, '#2b2f36', Math.max(0.2, a - 0.14), 0.52, 0.045); weather(g, p, r, 0.6) },
   // THE CHEAP ROOM: paint over paint over brick, bars on a small window, a wall everybody has written on and nobody signed
   flat_cheap: (g, p, i, r) => { plaster(g, all(p), '#c9a994', r, 2); fill(g, '#8f7a6c', 0, 0, p.w, 0.95); plaster(g, {u: 0, v: 0, w: p.w, h: 0.95}, '#8f7a6c', r, 2)
-    for (const [u, v, s] of [[0.35, 0.5, 0.42], [p.w - 0.55, 2.35, 0.5], [p.w * 0.62, 3.5, 0.55]] as const) { const pts = Array.from({length: 11}, (_, k) => [u + Math.cos(k / 11 * 6.28) * s * (0.6 + r() * 0.5), v + Math.sin(k / 11 * 6.28) * s * 0.7 * (0.6 + r() * 0.5)] as const); poly(g, '#e2d3c4', pts.map(([x, y]) => [u + (x - u) * 1.13, v + (y - v) * 1.13] as const)); g.save(); g.beginPath(); pts.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip(); courses(g, {u: u - 1, v: v - 1, w: 2, h: 2}, '#8f4f3d', '#b9a797', 0.23, 0.078, 0.014, r); g.restore() }
-    g.lineCap = 'round'; g.lineJoin = 'round'; for (const [c, u, v] of [[i.p, 0.5, 0.75], ['#39536b', p.w - 1.1, 0.62], ['#2f3338', p.door[1] + 0.12, 1.15]] as const) line(g, c, 0.035, Array.from({length: 9}, (_, k) => [u + k * 0.085, v + Math.sin(k * 2.3 + u) * 0.13] as const))
+    for (const [u, v, s] of [[0.35, 0.5, 0.42], [p.w - 0.55, 2.35, 0.5], [p.w * 0.62, 3.5, 0.55]] as const) { const pts = Array.from({length: 11}, (_, k) => [u + Math.cos(k / 11 * 6.28) * s * (0.6 + r() * 0.5), v + Math.sin(k / 11 * 6.28) * s * 0.7 * (0.6 + r() * 0.5)] as const); poly(g, '#e2d3c4', pts.map(([x, y]) => [u + (x - u) * 1.13, v + (y - v) * 1.13] as const)); g.save(); g.beginPath(); pts.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip(); courses(g, {u: u - 1, v: v - 1, w: 2, h: 2}, brick(i), '#b9a797', 0.23, 0.078, 0.014, r); g.restore() }
+    g.lineCap = 'round'; g.lineJoin = 'round'; for (const [c, u, v] of [[i.p, 0.5, 0.75], ['#39536b', p.w - 1.1, 0.62], ['#2f3338', p.door[1] + 0.12, 1.15]] as const) { const big = 0.8 + r() * 0.35, lean = r() * 0.05; g.globalAlpha = 0.86; line(g, c, 0.034, Array.from({length: 46}, (_, k) => { const a = k * 0.52; return [u + (k * 0.016 + Math.cos(a) * 0.075 + Math.sin(a) * lean) * big, v + (Math.sin(a) * (0.13 - k * 0.0014) + k * 0.0012) * big] as const })); line(g, c, 0.026, [[u - 0.02, v - 0.2 * big], [u + 0.4 * big, v - 0.17 * big], [u + 0.82 * big, v - 0.21 * big]]); for (const q of [0.2, 0.5]) fill(g, c, u + q * big, v - (0.32 + r() * 0.1) * big, 0.012, 0.16 * big); g.globalAlpha = 1 }
     for (const q of p.wins) { glaze(g, q, '#6d5546', 0.055, {n: 2}); g.save(); shapeOf(g, q); g.clip(); for (let u = q.u0 + 0.07; u < q.u1; u += 0.12) fill(g, '#3a322d', u, q.v0, 0.018, 2); g.restore() }
     for (let k = 0; k < 14; k++) { g.globalAlpha = 0.12; fill(g, '#2c211b', r() * p.w, 2.4 + r(), 0.05 + r() * 0.08, 1.2 + r()) } g.globalAlpha = 1; weather(g, p, r, 1.4) },
   // THE FLAT ON THE SQUARE: the plain honest block everybody grew up in: soft render, long lines, roller blinds, letter boxes
@@ -165,16 +173,18 @@ export function frontGear(id: string, p: FrontPlan, i: Ink): Gear[] {
       for (let k = 0; k < n; k++) b(k % 2 ? '#efe6d4' : i.p, k * w, 2.17, w, 0.15, 0.94, 0.02); sills('#eadfca'); break }
     case 'workshop': { sills('#b8aea2', 0.12, 0.08); for (const k of [0, 1, 2]) b(['#8a6a4c', '#a07c59', '#76593f'][k]!, 0.06 + k * 0.05, 0, 0.05, 2.1 - k * 0.3, 0.03 + k * 0.03, 0.05); b('#3b4144', p.w - 0.3, 0, 0.12, 4.2, 0.02, 0.12); break }
     case 'ticket': { sills('#8f8678', 0.26, 0.07); b('#8f8678', 0, 2.34, p.w, 0.08, 0, 0.12); break }
-    case 'office': { b('#b6a98f', 0, 3.72, p.w, 0.12, 0, 0.2); b('#efe7d8', a - 0.34, 2.42, z - a + 0.68, 0.08, 0, 0.34); sills('#efe7d8', 0.1)
-      for (const [u, c, d] of [[a - 0.17, i.p, i.s], [z + 0.17, i.s, i.p]] as const) { b('#7d7468', u - 0.015, 2.74, 0.03, 0.03, 0, 1.0); b(c, u - 0.01, 2.1, 0.02, 0.62, 0.34, 0.6); b(d, u - 0.012, 2.1, 0.024, 0.2, 0.34, 0.6) } break }
+    case 'office': { b('#b3a99a', 0, 3.72, p.w, 0.12, 0, 0.2); b('#efe7d8', a - 0.34, 2.42, z - a + 0.68, 0.08, 0, 0.34); sills('#efe7d8', 0.1)
+      for (const [u, c, d] of [[a - 0.17, i.p, i.s], [z + 0.17, i.s, i.p]] as const) { b('#7d7468', u - 0.015, 2.56, 0.03, 0.03, 0, 1.0); b(c, u - 0.01, 2.13, 0.02, 0.43, 0.34, 0.6); b(d, u - 0.012, 2.13, 0.024, 0.14, 0.34, 0.6) } break }
     case 'media': { sills('#e8e2d6'); b('#1a202b', a - 0.1, 2.42, z - a + 0.2, 0.05, 0, 0.6); b('#2c3340', 0.08, 0, 0.42, 0.62, 0.05, 0.34); b(i.p, 0.08, 0.62, 0.42, 0.06, 0.05, 0.34); for (const k of [0, 1, 2]) b('#ddd6c8', 0.12, 0.12 + k * 0.17, 0.34, 0.12, 0.38, 0.02); break }
     case 'station': { b('#cdd2d2', -0.1, 2.36, p.w + 0.2, 0.04, 0, 1.15); b(i.p, -0.1, 2.33, p.w + 0.2, 0.1, 1.13, 0.05); sills('#8f9aa0', 0.08); for (const u of [0.55, p.w - 1.35]) { b('#3f5a66', u, 0.42, 0.8, 0.05, 0.05, 0.34); for (const k of [0.08, 0.68]) b('#2b3f48', u + k, 0, 0.05, 0.42, 0.1, 0.24) } break }
-    case 'adult_home': { b('#a5563f', a - 0.35, 2.44, z - a + 0.7, 0.05, 0, 0.72); b('#8b4433', a - 0.35, 2.38, z - a + 0.7, 0.06, 0.66, 0.06); for (const q of p.wins) b('#a86a4f', q.u0 - 0.04, q.v0 - 0.22, q.u1 - q.u0 + 0.08, 0.16, 0, 0.2); for (const u of [a - 0.34, z + 0.06]) { b('#a86a4f', u, 0, 0.28, 0.3, 0.06, 0.28); shrub(u + 0.14, 0.3, 0.06, 0.28) } break }
+    case 'adult_home': { b('#a0694a', a - 0.35, 2.44, z - a + 0.7, 0.05, 0, 0.72); b('#80503a', a - 0.35, 2.38, z - a + 0.7, 0.06, 0.66, 0.06); for (const q of p.wins) b('#a86a4f', q.u0 - 0.04, q.v0 - 0.22, q.u1 - q.u0 + 0.08, 0.16, 0, 0.2); for (const u of [a - 0.34, z + 0.06]) { b('#a86a4f', u, 0, 0.28, 0.3, 0.06, 0.28); shrub(u + 0.14, 0.3, 0.06, 0.28) } break }
     case 'business': { b('#4a5560', a - 0.12, 2.4, z - a + 0.24, 0.22, 0, 0.26); for (const u of [a - 0.2, z + 0.06]) for (const k of [0, 1, 2]) b(k % 2 ? '#eee9e0' : i.p, u, k * 0.3, 0.14, 0.3, 0.05, 0.14); b('#6b7883', p.w - 0.75, 3.3, 0.5, 0.5, 0, 0.22); b('#37424b', p.w - 0.69, 3.36, 0.38, 0.38, 0.22, 0.02); break }
     case 'training': { sills('#8d9689', 0.1); b('#8d9689', 0, 3.7, p.w, 0.1, 0, 0.1); for (let k = 0; k < 3; k++) b('#5c6a5e', p.w - 0.95, 0.42 + k * 0.03, 0.8, 0.02, 0.04 + k * 0.12, 0.09); for (const u of [p.w - 0.9, p.w - 0.25]) b('#3f4a42', u, 0, 0.04, 0.42, 0.06, 0.3); break }
     case 'flat_cheap': { sills('#9a8576', 0.09); b('#e2e0da', Math.max(0.1, p.wins[0] ? p.wins[0].u0 : 0.1), 0.42, 0.62, 0.4, 0, 0.26); b('#8b8f92', Math.max(0.14, p.wins[0] ? p.wins[0].u0 + 0.05 : 0.14), 0.47, 0.34, 0.3, 0.26, 0.012); b('#8f8a84', p.w - 0.16, 0, 0.07, 4.3, 0, 0.08); break }
     case 'flat_average': { sills('#f1f2ee', 0.13); b('#dfe4e2', a - 0.3, 2.42, z - a + 0.6, 0.09, 0, 0.8); b('#7f939b', 0.05, 0, 0.5, 0.34, 0.05, 0.26); break }
     case 'flat_luxury': { b('#1d2023', a - 0.5, 2.42, z - a + 1, 0.05, 0, 1.1); for (const u of [a - 0.42, z + 0.12]) { b('#24282b', u, 0, 0.3, 0.55, 0.06, 0.3); shrub(u + 0.15, 0.55, 0.06, 0.3) } break }
   }
+  // somebody's name is on the bell of a home (hood.home.shut.sub), too small for anybody in the street to read
+  if (id === 'adult_home' || id.startsWith('flat_')) { b('#8f9396', a - 0.15, 1.4, 0.08, 0.13, 0, 0.02); b('#e9e6df', a - 0.138, 1.475, 0.056, 0.03, 0.02, 0.004); b('#2b2d31', a - 0.122, 1.425, 0.024, 0.024, 0.02, 0.01) }
   return o
 }

@@ -2292,7 +2292,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : mounted ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input)
           // somebody else's front door, for now: it holds him on the step, and says so once each time he comes to it
           { const shut = run.level.hood?.shut; let at: string | null = null
-            for (const vp of Object.values(run.level.hood?.venues ?? {})) { const z = vp ? frontHeld(vp, run.sim.x, run.sim.z) : null; if (z !== null) { run.sim.z = z; run.sim.vz = 0 } }
+            for (const vp of Object.values(run.level.hood?.venues ?? {})) { const q = vp ? frontHeld(vp, run.sim.x, run.sim.z) : null; if (!q) continue; if (q.x !== run.sim.x) run.sim.vx = 0; if (q.z !== run.sim.z) run.sim.vz = 0; run.sim.x = q.x; run.sim.z = q.z }
             if (shut?.size) for (const id of HOMES) { const vp = shut.has(id) ? run.level.hood?.venues?.[id] : null, z = vp ? heldAt(vp, run.sim.x, run.sim.z) : null; if (z === null) continue; run.sim.z = z; run.sim.vz = 0; if (vp && atDoor(vp, run.sim.x)) at = id }
             if (at && shutSaid.current !== at) { cue('click'); showBanner('minor', w('hood.home.shut'), w('hood.home.shut.sub')) }
             shutSaid.current = at }

@@ -7,7 +7,7 @@
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {FLOOR, paintFloor, paintWall, ROOM, STRIP} from './placeWalls'
-import {FRONT, frontPlan, paintFront, type FrontPlan, type Ink} from './placeFront'
+import {frontPlan, paintFront, toneOf, type FrontPlan, type Ink} from './placeFront'
 
 /** how near a front is painted and how far it is let go; the same for a room, from its door */
 export const NEAR = {front: [70, 110], room: [16, 34]} as const
@@ -49,7 +49,7 @@ export function planOf(id: string, o: {x0: number; x1: number; h: number; dir: 1
 }
 /** the front: one sheet a centimetre off the wall, its glass and its door cut through */
 export function hangFront(o: {id: string; plan: FrontPlan; x0: number; x1: number; y: number; z: number; dir: 1 | -1; ink: Ink; lite: boolean; std: Std; keep: Keep}): {mesh: THREE.Mesh; pic: Picture} {
-  const {w, h} = o.plan, s = Math.min(1024 / w, o.lite ? 78 : 120), tone = FRONT[o.id as keyof typeof FRONT].tone
+  const {w, h} = o.plan, s = Math.min(1024 / w, o.lite ? 78 : 120), tone = toneOf(o.id, o.ink)
   const mat = o.keep(o.std(tone, {roughness: 0.86, alphaTest: 0.5, side: THREE.FrontSide}))
   // (before its picture the sheet is clear, and the plain wall with its glass shows through)
   const mesh = new THREE.Mesh(o.keep(new THREE.PlaneGeometry(w, h)), mat); mesh.position.set((o.x0 + o.x1) / 2, o.y + h / 2, o.z - o.dir * 0.012); mesh.rotation.y = facing(o.dir); mesh.receiveShadow = true; mesh.name = `front:${o.id}`
@@ -60,14 +60,15 @@ export function hangFront(o: {id: string; plan: FrontPlan; x0: number; x1: numbe
 export type Wall = {mesh: THREE.Mesh; axis: 'x' | 'z'; at: number}
 type Rect = {x0: number; x1: number; z0: number; z1: number}
 /** the walls of a place's rooms, seen from inside: both sides, and the far one round the doorway in it */
-export function hangWalls(o: {id: string; rooms: readonly (Rect & {/** another room, or the pitch, is through its far wall */ on: boolean})[]; /** the wall the street is behind: where it stands, the door, the glass's sill and head */ front: {z: number; a: number; b: number; sill: number; head: number}; y: number; high: number; dir: 1 | -1; through: number; ink: Ink; lite: boolean; std: Std; keep: Keep}): {walls: Wall[]; pic: Picture} | null {
+export function hangWalls(o: {id: string; rooms: readonly (Rect & {/** another room, or the pitch, is through its far wall */ on: boolean})[]; /** the wall the street is behind: where it stands, the door, the glass's sill and head */ front: {z: number; a: number; b: number; sill: number; head: number}; y: number; high: number; /** how far the wall itself goes on over the ceiling: the lens looks in from above, and saw the street's colour there */ top?: number; dir: 1 | -1; through: number; ink: Ink; lite: boolean; std: Std; keep: Keep}): {walls: Wall[]; pic: Picture} | null {
   const room = ROOM[o.id as keyof typeof ROOM]; if (!room || !o.rooms.length) return null
   const mat = o.keep(o.std(room.wall, {roughness: 0.84})), px = o.lite ? 384 : 768, walls: Wall[] = [], off = 0.006, T = 0.16, stand = new Map<string, {axis: 'x' | 'z'; at: number; list: THREE.BufferGeometry[]}>()
   const sheet = (len: number, v0: number, v1: number, u0: number) => { const g = new THREE.PlaneGeometry(len, v1 - v0), uv = g.getAttribute('uv') as THREE.BufferAttribute
     for (let k = 0; k < uv.count; k++) uv.setXY(k, (u0 + uv.getX(k) * len) / STRIP.w, (v0 + uv.getY(k) * (v1 - v0)) / STRIP.h); return g }
   const put = (len: number, x: number, z: number, yaw: number, axis: 'x' | 'z', at: number, v0 = 0, v1 = o.high, u0 = 0) => { if (len < 0.05) return
     // (the pieces of one wall are one mesh: a wall comes down for the lens whole)
-    const k = `${axis}${at.toFixed(2)}${yaw.toFixed(1)}`, w = stand.get(k) ?? {axis, at, list: []}; w.list.push(sheet(len, v0, v1, u0).rotateY(yaw).translate(x, o.y + (v0 + v1) / 2, z)); stand.set(k, w) }
+    const k = `${axis}${at.toFixed(2)}${yaw.toFixed(1)}`, w = stand.get(k) ?? {axis, at, list: []}; w.list.push(sheet(len, v0, v1, u0).rotateY(yaw).translate(x, o.y + (v0 + v1) / 2, z)); stand.set(k, w)
+    if (o.top && v1 === o.high && o.top > v1 + 0.02) { const g = sheet(len, v1, o.top, u0), uv = g.getAttribute('uv') as THREE.BufferAttribute; for (let q = 0; q < uv.count; q++) uv.setY(q, Math.min(0.996, o.high / STRIP.h - 0.004)); w.list.push(g.rotateY(yaw).translate(x, o.y + (v1 + o.top) / 2, z)) } }
   o.rooms.forEach((r, i) => { const L = r.z1 - r.z0, W = r.x1 - r.x0, cz = (r.z0 + r.z1) / 2, far = o.dir > 0 ? r.z1 : r.z0, zf = far - o.dir * off, yaw = facing(o.dir)
     put(L, r.x0 + off, cz, Math.PI / 2, 'x', r.x0); put(L, r.x1 - off, cz, -Math.PI / 2, 'x', r.x1)
     // the back of the partition he came through
