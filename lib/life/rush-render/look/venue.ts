@@ -18,7 +18,7 @@ import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
 import {hangSign, SIGN_WIDE} from './placeSign'
 import {HOMES} from '@/lib/life/hood/homesShown'
-import {MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
+import {doorSign, MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -34,7 +34,7 @@ export type VenueCtx = {
   /** the words over the door (the place's own name) */ sign: string
   /** whose town it is: the boards on its walls (places/venueSigns.ts) */ club?: string | null
 }
-export type VenueDress = {/** its sign is up (a home's is not, until the story comes to it: hood/homesShown.ts) */ named(shown: boolean): void; cut: CutRoom; lights: THREE.PointLight[]; /** what is outside its windows: the street by day or by night */ outside(dark: boolean): void}
+export type VenueDress = {/** its sign is up (a home's is not, until the story comes to it: hood/homesShown.ts) */ named(shown: boolean): void; cut: CutRoom; lights: THREE.PointLight[]; /** what is outside its windows: the street by day or by night */ outside(dark: boolean): void; /** its front windows, seen from the street: `lit` 0 … 1 (nobody sees a lit pane from inside the room) */ evening(lit: number): void}
 
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
@@ -66,6 +66,20 @@ function floorSet(id: string, club: string | null | undefined): [SetName, string
     case 'business': return [mosaic, '#e4ddd6', 0.45]
     default: return [mosaic, '#d9d3cc', 0.6]
   }
+}
+
+/** a room with its lamp on, as the pane shows it from the street: bright under the ceiling, falling to the sill, never one flat colour */
+function roomGlow(): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 64
+  const g = c.getContext('2d')!, v = g.createLinearGradient(0, 0, 0, 64); v.addColorStop(0, '#ffffff'); v.addColorStop(0.35, '#b9b9b9'); v.addColorStop(1, '#4c4c4c'); g.fillStyle = v; g.fillRect(0, 0, 128, 64)
+  for (const [x, a] of [[34, 0.75], [96, 0.6]] as const) { const r = g.createRadialGradient(x, 10, 1, x, 10, 30); r.addColorStop(0, `rgba(255,255,255,${a})`); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 64) }
+  g.fillStyle = 'rgba(0,0,0,.28)'; for (const [x, w, h] of [[8, 14, 26], [52, 22, 16], [104, 12, 30]] as const) g.fillRect(x, 64 - h, w, h)
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t
+}
+function plateTexture(n: number): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = 96; c.height = 64; const g = c.getContext('2d')!
+  g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, 96, 64); g.fillStyle = '#23406b'; g.fillRect(4, 4, 88, 56); g.fillStyle = '#f2f0ea'; g.font = headFont(44); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 48, 34)
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 
 export function dressVenue(c: VenueCtx): VenueDress {
@@ -132,19 +146,23 @@ export function dressVenue(c: VenueCtx): VenueDress {
       into = boxes
     }
   })
-  const glass = keep(new THREE.MeshStandardMaterial({color: lk.warm ? '#f1dcb8' : '#cfe0ea', transparent: true, opacity: 0.22, roughness: 0.08, depthWrite: false, emissive: new THREE.Color(lk.warm ? '#ffc49c' : '#a9c4d6'), emissiveIntensity: c.night ? 0.6 : 0.15}))
+  const glass = keep(new THREE.MeshStandardMaterial({color: lk.warm ? '#f1dcb8' : '#cfe0ea', transparent: true, opacity: 0.2, roughness: 0.08, depthWrite: false, emissive: new THREE.Color(lk.warm ? '#ffbd92' : '#ffe2d0'), emissiveMap: keep(roomGlow()), emissiveIntensity: 0.03}))
+  const evening = (lit: number) => { glass.opacity = 0.2 + 0.46 * lit; glass.emissiveIntensity = 0.03 + 0.95 * lit }
   const r0 = p.rooms[0]!
   if (!r0.open) { const near = d > 0 ? r0.z0 : r0.z1; for (const [a, b] of [[r0.x0, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r0.x1]] as const) { const g = new THREE.Mesh(box, glass); g.scale.set(b - a, 1.46, 0.03); g.position.set((a + b) / 2, y + 1.65, near - d * T / 2); scene.add(g) } }
 
-  /* the sign over the door: each place its own (signArt.ts, placeSign.ts; owner, 24.12.2026). It comes down with the front when he is inside */
+  /* the sign over the door, in the town's own language: each place its own (signArt.ts, placeSign.ts; owner, 24.12.2026). It comes down with the front when he is inside */
   const signWide = Math.min(SIGN_WIDE, 2 * Math.min(p.door.x - L.x0, L.x1 - p.door.x) - 0.1), bladeAt = [1, -1].map(sd => p.door.x + sd * (signWide / 2 + 0.3)).find(x => x > L.x0 + 0.1 && x < L.x1 - 0.1) ?? null
   // (a home the story has not come to yet has none: its board, its lamps and its blade go together, so they are a batch of their own)
   const home = (HOMES as readonly string[]).includes(p.id), gear: Bx[] = []
   into = home ? gear : r0.open ? boxes : front
-  const signFrom = into.length, sign = hangSign({id: p.id, name: c.sign, ink: {p: club, s: second}, night: c.night, x: p.door.x, y: r0.open ? y + 3 : y + 2.98, z: r0.open ? fz : fz - d * T, dir: d, wide: signWide, blade: bladeAt, keep, box: at})
+  const signFrom = into.length, sign = hangSign({id: p.id, name: doorSign(c.club, p.id, c.sign) ?? c.sign, ink: {p: club, s: second}, night: c.night, x: p.door.x, y: r0.open ? y + 3 : y + 2.98, z: r0.open ? fz : fz - d * T, dir: d, wide: signWide, blade: bladeAt, keep, box: at})
   for (const b of into.slice(signFrom)) b.axis = 'z'
   into = boxes; scene.add(sign)
   if (r0.open) { for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (signWide / 2 - 0.2), fz, 0.12, 0.12, y, y + 3.44); at('#3a3d44', p.door.x, fz, signWide - 0.28, 0.1, y + 3.36, y + 3.44) }
+  // a home has a number by its door from the first day, on an enamel plate; its name comes with the story
+  if (home) { const plate = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.3, 0.2)), keep(new THREE.MeshStandardMaterial({map: keep(plateTexture(4 + [...p.id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 37)), roughness: 0.35})))
+    plate.position.set(p.door.x + p.door.w / 2 + 0.28, y + 2.2, fz - d * (T + 0.02)); plate.rotation.y = d > 0 ? Math.PI : 0; scene.add(plate) }
 
   /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */
   const pane = () => { const m = keep(new THREE.MeshBasicMaterial({color: '#ffffff'})); panes.push(m); return m }
@@ -457,5 +475,5 @@ export function dressVenue(c: VenueCtx): VenueDress {
   }
   outside(c.night)
   const named = (on: boolean) => { if (on === shown) return; shown = on; sign.visible = on; if (gearM) gearM.visible = on }
-  return {named, cut, lights, outside}
+  return {named, cut, lights, outside, evening}
 }

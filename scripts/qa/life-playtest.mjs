@@ -189,9 +189,10 @@ try {
     // 9 · A1: beside Dad the Talk button (the thumb's own) opens the conversation, whatever spot stands near his step
     await settle()
     await ev(() => { const H = window.__hood, p = H.level.hood.people.find(p => p.id === 'dad') ?? H.level.hood.people[0]; window.__qa.put(p.x, p.z + 1.2, Math.PI) })
-    await sleep(2000)
+    // (waited for, not timed: the same commit passed and failed here on a fast and a slow machine, 24.12.2026)
+    await page.waitForFunction(() => !!document.querySelector('[data-life="hood-act-talk"]'), null, {timeout: 60000, polling: 250}).catch(() => {}); await sleep(1500)
     await ev(() => { const b = document.querySelector('[data-life="hood-act-talk"]'); b?.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, pointerType: 'touch'})); b?.dispatchEvent(new PointerEvent('pointerup', {bubbles: true, pointerType: 'touch'})) })
-    await sleep(3000)
+    await page.waitForFunction(() => !!document.querySelector('[data-life="hood-talk"]') || ['dialogue', 'story'].includes(window.__hoodShell.screen), null, {timeout: 60000, polling: 250}).catch(() => {})
     const dadTalk = await ev(() => ({talk: !!document.querySelector('[data-life="hood-talk"]'), sc: window.__hoodShell.screen}))
     check(club, 'Talk beside Dad opens the conversation', dadTalk && (dadTalk.talk || dadTalk.sc === 'dialogue' || dadTalk.sc === 'story'), dadTalk)
     await shot('9-dad-talk')

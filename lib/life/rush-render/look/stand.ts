@@ -13,6 +13,7 @@ import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import {wallSkin} from './wallSkin'
 import {dressTunnel} from './tunnelDress'
+import {dressGate, LEAF} from './gateHouse'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {loadRoomKit, type RoomKit} from './roomKit'
@@ -36,7 +37,12 @@ export type StandDress = {dispose?: () => void; /** the crowd breathes: called e
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
+/** he and the lens are both down in the street behind the far stand: the outside is all there is to see. From the air, or in a
+ *  picture taken across the pitch while he stands on the steps, the inside is drawn */
+export const standBehind = (p: {pitch: {z1: number}; far: {z0: number}}, eye: {y: number; z: number}, he: {z: number}) => eye.y < 14 && eye.z < p.far.z0 && he.z < p.pitch.z1
 
+/** the painted foot of old Bloomfield's concrete (scripts/life/blender/bloomfield/under.py `painted`) */
+const FOOT = 2.46
 const SKIN = ['#f1c9a5', '#d9a47a', '#b9805a', '#8a5a3c']
 
 export function dressStand(c: StandCtx): StandDress {
@@ -56,6 +62,10 @@ export function dressStand(c: StandCtx): StandDress {
   const mass = own ? wallSkin(std, keep, lite, '#a39a8b') : dark
   for (const sx of [-1, 1]) tunnelDrawn.push(put(mass, side, 3.4, tl, sx * (p.gate.w / 2 + side / 2), 1.7, tz))
   tunnelDrawn.push(put(mass, p.gate.w + side * 2, 0.5, tl, 0, 3.65, tz))
+  // from the pavement beside the gate its house is painted as the ground round it: the dark foot to a man's reach, on the side
+  // and round the corner, and the club's name over it (tunnelDress.ts; it was a bare grey slab, frames 24.12.2026)
+  if (own) { const foot = wallSkin(std, keep, lite, '#4f4d4a'), out = p.gate.w / 2 + side + 0.2
+    for (const sx of [-1, 1]) { put(foot, 0.04, FOOT, tl, sx * out, FOOT / 2, tz); put(foot, side + 0.02, FOOT, 0.04, sx * (out - side / 2), FOOT / 2, p.wallZ + 0.005) } }
   /* the tunnel made in Blender (roomKit.ts; scripts/life/blender/rooms/tunnel.py): block walls painted in the club's colour
      with a band of the second, the terrace's raking beams overhead with their battens, the drain, the handrail, the light
      baked; the ultras' end wears its stickers. The drawn tunnel stands until it arrives and stays if it fails. Its sides
@@ -72,7 +82,9 @@ export function dressStand(c: StandCtx): StandDress {
     tunnelEnd()
   })
   // the pilots' tunnels are dressed: the club's name on one wall, its pictures on the other (look/tunnelDress.ts)
-  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
+  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2, from: LEAF.w + 0.3} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
+  // the mouth is a gate: its concrete frame, the barred light and the plate over it, its two iron leaves thrown open
+  if (own) dressGate({scene, wallZ: p.wallZ, halfW: p.gate.w / 2, plate: venueSigns(c.pilotClub).gate ?? '', paint: (c.calendar?.() ?? 1990) >= 1990 ? '#8e1f1a' : '#a8472a', concrete: b => put(mass, b.sx, b.sy, b.sz, b.x, b.y, b.z), std, keep, lite})
   /** the ultras' end wears the stickers, the family stand's gate is clean */
   const tunnelEnd = () => { const on = c.standView?.() === 'ultras'; for (const m of tunnelKit?.parts.ultras ?? []) m.visible = on }
 
@@ -185,7 +197,9 @@ export function dressStand(c: StandCtx): StandDress {
       const yr = calendar()
       // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
       const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < p.terrace.x1 + 4 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
-      season.update(t, yr ?? 1988, roar ?? 0, inSet, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
+      // the ground's inside is deeper than its outline: from the street behind the far stand its people hung in the air over the road
+      const behind = !!c.eye && !!hero && standBehind(p, c.eye.position, hero)
+      season.update(t, yr ?? 1988, roar ?? 0, inSet && !behind, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
   }
   /* the people: three boxes each, instanced by block */

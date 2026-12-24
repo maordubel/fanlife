@@ -8,6 +8,8 @@
  * Setting a waypoint only points the HUD arrow; nothing ever walks for him.
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {noRideMarks} from '@/lib/life/hood/riding'
+import {standsIn} from '@/lib/life/hood/district/build'
 import {clockText} from '@/lib/life/hood/shell'
 import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
@@ -159,7 +161,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       <Trees dots={treeDots(district.trees ?? [])} />
     </g>
   }, [district, level])
-  const built = useMemo(() => district?.buildings.filter(b => !b.y || !year || b.y <= year) ?? [], [district, year])
+  // (the houses he walks between: the street is dressed for one year, and the map shows the same ones)
+  const built = useMemo(() => district?.buildings.filter(b => level.hood?.year == null || standsIn(b, level.hood.year)) ?? [], [district, level])
   const far = useMemo(() => houseBands(built), [built])
   const stadium = useMemo(() => district ? groundArt(district, year) : null, [district, year])
   const C = A.city
@@ -361,10 +364,16 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             }
             return <g pointerEvents="none">{labels.map(q => <text key={q.name} transform={`translate(${q.x} ${q.y}) rotate(${q.turn})`} y={4.4} textAnchor="middle" className={css.streetName}>{q.name}</text>)}</g>
           })()}
+          {/* where he may not ride, while he rides (hood/riding.ts): a bicycle, crossed out */}
+          {travel && travel.mode !== 'walk' && level.hood && noRideMarks(level.hood).map((p, i) => { const q = toScreen(p.x, p.z); if (q.x < 0 || q.y < 0 || q.x > mapW || q.y > dim.h) return null
+            return <g key={'no' + i} transform={`translate(${q.x} ${q.y})`} pointerEvents="none" role="img" aria-label={w('hood.ride.map')}>
+              <circle r={11} fill="var(--life-map-paper)" stroke="var(--life-map-ink)" strokeWidth={1.8} />
+              <g fill="none" stroke="var(--life-map-ink)" strokeWidth={1.4} strokeLinecap="round"><circle cx={-4} cy={2} r={2.8} /><circle cx={4} cy={2} r={2.8} /><path d="M-4 2L-1.5 -3h3.5L4 2M-1.5 -3L0 2l2-5" /><path d="M-7.5 -7.5L7.5 7.5" strokeWidth={2} /></g>
+            </g> })}
           {travel && busStops.map((stop,i)=>{
             const q=toScreen(stop.x,stop.z)
             if(q.x<0||q.y<0||q.x>mapW||q.y>dim.h) return null
-            return <g key={'bus'+i} transform={`translate(${q.x} ${q.y})`} pointerEvents="none">
+            return <g key={'bus'+i} transform={`translate(${q.x} ${q.y})${near ? '' : ' scale(.6)'}`} pointerEvents="none">
               {/* the stop is a drawn bus, not a word: the word is wider than its sign in every language but English */}
               <rect x={-11} y={-11} width={22} height={22} rx={5} fill="var(--life-map-sign)" stroke="var(--life-map-paper)" strokeWidth={1.5} />
               <g fill="none" stroke="var(--life-map-paper)" strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round" aria-label={w('hood.map.pin.bus')}><rect x={-6} y={-6.5} width={12} height={10.5} rx={2} /><path d="M-6 -.5h12M-3.5 6.5V4.2M3.5 6.5V4.2" /></g>

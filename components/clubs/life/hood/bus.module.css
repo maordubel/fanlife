@@ -1,18 +1,18 @@
 /* LIFE · THE BUS: the stop chooser (on travel's ticket sheet) and the line strip over the ride. Tokens, logical properties. */
 .sheet { max-block-size: 72dvh; overflow-y: auto; }
 .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; position: relative; }
-.stops::before { content: ''; position: absolute; inset-block: 18px; inset-inline-start: 21px; inline-size: 3px; border-radius: var(--r-1); background: color-mix(in srgb, var(--lg-navy) 30%, transparent); }
-.stop, .here { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px; padding: 6px 10px; text-align: start;
+.by { display: block; font-style: normal; font-size: var(--fs-2); line-height: var(--lh-3); opacity: .75; }
+.stop { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px; padding: 6px 10px; text-align: start;
   border: 2px solid transparent; border-radius: var(--r-3); background: transparent; color: var(--lg-navy); font: inherit; font-size: var(--fs-4); }
+/* (the name is isolated, so the line takes the screen's direction, not the first letter's) */
+.sheet .stops .stop > span { unicode-bidi: isolate; text-align: start; }
 .stop { cursor: pointer; transition: transform var(--m-press) var(--e-out), background-color var(--m-press) var(--e-out); }
 .stop:active { transform: scale(.98); background: color-mix(in srgb, var(--lg-accent) 18%, transparent); }
 .stop:focus-visible { border-color: var(--lg-accent); outline: none; }
 .stop[data-best='true'] { border-color: var(--lg-accent); background: color-mix(in srgb, var(--lg-accent) 10%, transparent); }
-.stop i, .here i { justify-self: center; inline-size: 14px; block-size: 14px; border-radius: 50%; border: 3px solid var(--lg-navy); background: var(--lg-cream); }
-.here i { background: var(--lg-accent); border-color: var(--lg-accent); box-shadow: var(--sh-ring); }
-.here {  }
-.stop small, .here small { font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; opacity: .7; }
-.star { margin-inline-start: 8px; padding: 1px 6px; border-radius: var(--r-1); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
+.stop i { justify-self: center; inline-size: 14px; block-size: 14px; border-radius: 50%; border: 3px solid var(--lg-navy); background: var(--lg-cream); }
+.stop small { font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; opacity: .7; }
+.star { display: inline-block; margin-inline: 8px; padding: 1px 6px; border-radius: var(--r-1); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
 .cancel { justify-self: stretch; min-block-size: 48px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: var(--r-3); background: transparent; color: var(--lg-navy); font: inherit; font-size: var(--fs-3); letter-spacing: var(--ls-label); text-transform: uppercase; }
 
 .strip { position: absolute; inset-inline: 12px; inset-block-start: calc(14px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 8px; padding: 10px 16px 14px;

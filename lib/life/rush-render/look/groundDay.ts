@@ -16,6 +16,8 @@
 import * as THREE from 'three'
 import type {District} from '@/lib/life/hood/district/build'
 import {onRoad} from '@/lib/life/hood/district/footprints'
+import {headFont} from '../../type'
+import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {districtGates, type StandGate} from '@/lib/life/hood/district/standGates'
 
 type V = {x: number; z: number}
@@ -49,6 +51,27 @@ const NEAR = 40, FAR = 170
 const fromGate = (g: StandGate, lx: number, lz: number): V => {
   const s = Math.sin(g.ry), c = Math.cos(g.ry)
   return {x: g.x + lx * c + lz * s, z: g.z - lx * s + lz * c}
+}
+
+type Keep = GroundDayCtx['keep']
+/** the ticket hut's boards: old ivory paint over upright planks, the club's colour to the hip, rain and hands on both */
+function hutPaint(main: string, keep: Keep): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d')!; let sd = 97; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647
+  g.fillStyle = '#ddd6c6'; g.fillRect(0, 0, 256, 256); g.fillStyle = main; g.fillRect(0, 168, 256, 88)
+  for (let i = 0; i < 13; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '40,30,22' : '255,250,240'},${0.04 + r() * 0.08})`; g.fillRect(i * 20, 0, 20, 256); g.fillStyle = 'rgba(28,22,18,.5)'; g.fillRect(i * 20, 0, 1.6, 256); g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(i * 20 + 1.6, 0, 1.2, 256) }
+  g.fillStyle = 'rgba(20,16,14,.4)'; g.fillRect(0, 166, 256, 3)
+  for (let i = 0; i < 46; i++) { const x = r() * 256, h = 30 + r() * 120, a = g.createLinearGradient(0, 0, 0, h); a.addColorStop(0, `rgba(70,52,38,${0.08 + r() * 0.16})`); a.addColorStop(1, 'rgba(70,52,38,0)'); g.fillStyle = a; g.fillRect(x, 0, 1 + r() * 5, h) }
+  for (let i = 0; i < 60; i++) { g.fillStyle = r() < 0.6 ? 'rgba(122,98,76,.7)' : 'rgba(60,48,40,.45)'; g.fillRect(r() * 256, 256 - r() * r() * 150, 1 + r() * 5, 1 + r() * 9) }
+  const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+}
+/** its board, in the town's own language */
+function hutWord(word: string, main: string, keep: Keep): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; const g = cv.getContext('2d')!
+  g.fillStyle = main; g.fillRect(0, 0, 512, 96); g.strokeStyle = '#f1ede2'; g.lineWidth = 4; g.strokeRect(8, 8, 496, 80)
+  g.fillStyle = '#f1ede2'; g.font = headFont(58); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, 256, 52, 460)
+  const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t
 }
 
 export function groundDay(c: GroundDayCtx): THREE.Group | null {
@@ -150,16 +173,23 @@ export function groundDay(c: GroundDayCtx): THREE.Group | null {
 
   /* 3 · the ticket windows beside the family gate */
   {
-    const g = gates.family, hut: GroundPut[] = [], roof: GroundPut[] = [], win: GroundPut[] = [], sign: GroundPut[] = []
+    const g = gates.family, hut: GroundPut[] = [], roof: GroundPut[] = [], win: GroundPut[] = [], sign: GroundPut[] = [], trim: GroundPut[] = [], bars: GroundPut[] = []
     for (const side of [-1, 1]) {
       const p = fromGate(g, side * 8.5, -2.4), w = fromGate(g, side * 8.5, -3.25), sg = fromGate(g, side * 8.5, -3.3)
       hut.push({...p, y: 1.3, ry: g.ry, sx: 2.4, sy: 2.6, sz: 1.6}); roof.push({...p, y: 2.68, ry: g.ry, sx: 2.8, sy: 0.16, sz: 2.1})
-      win.push({...w, y: 1.35, ry: g.ry, sx: 1.6, sy: 0.7, sz: 0.04}); sign.push({...sg, y: 2.25, ry: g.ry, sx: 2.2, sy: 0.32, sz: 0.04})
+      win.push({...w, y: 1.35, ry: g.ry, sx: 1.6, sy: 0.7, sz: 0.04}); sign.push({...sg, y: 2.25, ry: g.ry, sx: 2.2, sy: 0.42, sz: 0.04})
+      // the window's frame and its bars, the shelf the coins go over, a skirting and a brim under the roof
+      const at = (lx: number, y: number, lz: number, sx: number, sy: number, sz: number) => ({...fromGate(g, side * 8.5 + lx, lz), y, ry: g.ry, sx, sy, sz})
+      trim.push(at(0, 0.95, -3.38, 1.9, 0.06, 0.36), at(0, 1.73, -3.28, 1.8, 0.08, 0.1), at(-0.86, 1.35, -3.28, 0.09, 0.78, 0.1), at(0.86, 1.35, -3.28, 0.09, 0.78, 0.1), at(0, 0.08, -2.4, 2.48, 0.16, 1.68), at(0, 2.56, -2.4, 2.6, 0.1, 1.86))
+      for (let i = 1; i < 9; i++) bars.push(at(-0.8 + i * 0.178, 1.35, -3.29, 0.022, 0.7, 0.022))
     }
-    lay(G, box.clone(), mat('#d9d4c8', {roughness: 0.9}), hut, !lite, 'matchday-ticket-hut')
+    const paint = hutPaint(safe(cloth.main), keep), word = hutWord(venueSigns(d.club).tickets, safe(cloth.main), keep)
+    lay(G, box.clone(), paint ? mat('#ffffff', {map: paint, roughness: 0.85}) : mat('#d9d4c8', {roughness: 0.9}), hut, !lite, 'matchday-ticket-hut')
+    lay(G, box.clone(), mat(cloth.main, {roughness: 0.6}), trim, false, 'matchday-ticket-trim')
+    lay(G, box.clone(), mat('#2b2a2c', {roughness: 0.5, metalness: 0.4}), bars, false, 'matchday-ticket-bars')
     lay(G, box.clone(), mat('#4a4d52'), roof, false, 'matchday-ticket-roof')
     lay(G, box.clone(), lit('#f2e6cf', night ? 1.8 : 0.9), win, false, 'matchday-ticket-window')
-    lay(G, box.clone(), lit(cloth.main, night ? 1.4 : 0.85), sign, false, 'matchday-ticket-sign')
+    lay(G, box.clone(), word ? mat('#ffffff', {map: word, roughness: 0.6}) : lit(cloth.main, night ? 1.4 : 0.85), sign, false, 'matchday-ticket-sign')
   }
 
   /* 4 · the flags on the balconies that look onto the ground */
