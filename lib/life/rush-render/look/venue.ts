@@ -18,6 +18,9 @@ import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
 import {hangSign, SIGN_WIDE} from './placeSign'
 import {HOMES} from '@/lib/life/hood/homesShown'
+import {FRONT, frontGear, type Ink} from './placeFront'
+import {ROOM} from './placeWalls'
+import {hangFront, hangWalls, patternFloor, planOf, type Picture} from './placeSkin'
 import {MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
@@ -34,7 +37,7 @@ export type VenueCtx = {
   /** the words over the door (the place's own name) */ sign: string
   /** whose town it is: the boards on its walls (places/venueSigns.ts) */ club?: string | null
 }
-export type VenueDress = {/** its sign is up (a home's is not, until the story comes to it: hood/homesShown.ts) */ named(shown: boolean): void; cut: CutRoom; lights: THREE.PointLight[]; /** what is outside its windows: the street by day or by night */ outside(dark: boolean): void}
+export type VenueDress = {/** the colours its walls, its front and its door are painted in */ ink: Ink; /** its sign is up (a home's is not, until the story comes to it: hood/homesShown.ts) */ named(shown: boolean): void; cut: CutRoom; lights: THREE.PointLight[]; /** what is outside its windows: the street by day or by night */ outside(dark: boolean): void}
 
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
@@ -70,7 +73,9 @@ function floorSet(id: string, club: string | null | undefined): [SetName, string
 
 export function dressVenue(c: VenueCtx): VenueDress {
   const {scene, plan: p, keep, std} = c
-  const lk = LOOK[p.id] ?? LOOK.office!, words = venueSigns(c.club)
+  // what the place is made of, outside and in (placeFront.ts, placeWalls.ts); the park has neither
+  const face = FRONT[p.id as keyof typeof FRONT], room = ROOM[p.id as keyof typeof ROOM], SILL = face?.sill ?? 0.9, HEAD = face?.head ?? 2.4
+  const lk = {...(LOOK[p.id] ?? LOOK.office!), ...(face && room ? {wall: face.tone, trim: room.trim} : {})}, words = venueSigns(c.club)
   const panes: THREE.MeshBasicMaterial[] = []
   const club = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, second = c.banned(c.skin.s) ? '#f3efe6' : c.skin.s
   const y = p.y, T = 0.16, top = y + p.ceiling, H = top + 1.4, d = p.dir, L = p.lot, fz = p.frontZ
@@ -83,14 +88,18 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const at = (hex: string, x: number, z: number, w: number, dd: number, y0: number, y1: number, yaw = 0) => bx(hex, {x0: x - w / 2, x1: x + w / 2, z0: z - dd / 2, z1: z + dd / 2}, y0, y1, yaw)
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
 
+  const ink: Ink = {p: club, s: second, gr: c.club === 'panathinaikos' || c.club === 'aek-athens' || c.club === 'olympiacos'}
+  /** the pictures that are there only while he is near (placeSkin.ts) */ const skins: Picture[] = []
+
   /* the floors, room by room: grass with lines on the pitch, stone in the square, the place's own floor indoors */
   const grass = keep(c.floor('concrete', std('#4f7a3c', {roughness: 0.95}))), stone = keep(c.floor('concrete', std('#a49e92', {roughness: 0.9}))), inner = keep(std(lk.floor, {roughness: 0.7}))
   let laid: THREE.MeshStandardMaterial | null = null
+  const pattern = patternFloor({id: p.id, ink, lite: c.lite, std, keep}); if (pattern) { skins.push(pattern.pic); laid = pattern.pic.mat }
   for (const r of p.rooms) { const m = new THREE.Mesh(box, r.open ? (p.id === 'park' ? stone : grass) : inner); m.scale.set(r.x1 - r.x0, y, r.z1 - r.z0); m.position.set((r.x0 + r.x1) / 2, y / 2, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m)
     if (r.open) continue
     // the floor itself: a photographed one in its real metres (a drawn block of parquet was half a metre long, 24.12.2026)
     const g = keep(new THREE.PlaneGeometry(r.x1 - r.x0, r.z1 - r.z0)), uv = g.getAttribute('uv') as THREE.BufferAttribute
-    for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * (r.x1 - r.x0), uv.getY(k) * (r.z1 - r.z0))
+    for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * (r.x1 - r.x0) / (pattern?.m ?? 1), uv.getY(k) * (r.z1 - r.z0) / (pattern?.m ?? 1))
     const [set, tint, rough] = floorSet(p.id, c.club), floorM = new THREE.Mesh(g, laid ??= layFloor(keep(std(lk.floor, {roughness: 0.7})), set, c.lite, tint, rough))
     floorM.rotation.x = -Math.PI / 2; floorM.position.set((r.x0 + r.x1) / 2, y + 0.004, (r.z0 + r.z1) / 2); floorM.receiveShadow = true; scene.add(floorM) }
   const doorstep = new THREE.Mesh(box, stone); doorstep.scale.set(p.door.w + 0.6, y, 1.2); doorstep.position.set(p.door.x, y / 2, fz - d * 0.4); scene.add(doorstep)
@@ -120,21 +129,21 @@ export function dressVenue(c: VenueCtx): VenueDress {
     into = boxes
     bx(lk.trim, {x0: r.x0, x1: r.x0 + 0.02, z0: r.z0, z1: r.z1}, y, y + 0.12)
     into = ceil; bx('#f1ede4', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}, top, top + 0.08)
-    bx('#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2); into = boxes
+    bx(face?.cap ?? '#4a4f58', {x0: r.x0 - 0.3, x1: r.x1 + 0.3, ...zr(near - d * 0.3, far + d * 0.3)}, H, H + 0.2); into = boxes
     if (first) {
       into = front; const from = front.length
-      for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y, y + 0.9); bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y + 2.4, H) }
+      for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y, y + SILL); bx(lk.wall, {x0: a, x1: b, ...zr(near, near - d * T)}, y + HEAD, H) }
       bx(lk.wall, {x0: p.door.x - p.door.w / 2, x1: p.door.x + p.door.w / 2, ...zr(near, near - d * T)}, y + 2.35, H)
       for (const sd of [-1, 1]) bx(lk.trim, {x0: p.door.x + sd * p.door.w / 2 - 0.05, x1: p.door.x + sd * p.door.w / 2 + 0.05, ...zr(near + d * 0.02, near - d * (T + 0.02))}, y, y + 2.4)
-      // the windows either side of the door: posts, a sill, the glass behind
-      for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.trim, {x0: a, x1: b, ...zr(near - d * T, near - d * (T + 0.1))}, y + 0.86, y + 0.94); for (let x = a + 1.1; x < b - 0.4; x += 1.1) bx(lk.trim, {x0: x - 0.03, x1: x + 0.03, ...zr(near, near - d * T)}, y + 0.9, y + 2.4) }
+      // the windows either side of the door: a place's own frames and sills are its front's (placeFront.ts)
+      if (!face) for (const [a, b] of [[r.x0 - T, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r.x1 + T]] as const) { bx(lk.trim, {x0: a, x1: b, ...zr(near - d * T, near - d * (T + 0.1))}, y + 0.86, y + 0.94); for (let x = a + 1.1; x < b - 0.4; x += 1.1) bx(lk.trim, {x0: x - 0.03, x1: x + 0.03, ...zr(near, near - d * T)}, y + 0.9, y + 2.4) }
       for (const b of front.slice(from)) b.axis = 'z'
       into = boxes
     }
   })
   const glass = keep(new THREE.MeshStandardMaterial({color: lk.warm ? '#f1dcb8' : '#cfe0ea', transparent: true, opacity: 0.22, roughness: 0.08, depthWrite: false, emissive: new THREE.Color(lk.warm ? '#ffc49c' : '#a9c4d6'), emissiveIntensity: c.night ? 0.6 : 0.15}))
   const r0 = p.rooms[0]!
-  if (!r0.open) { const near = d > 0 ? r0.z0 : r0.z1; for (const [a, b] of [[r0.x0, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r0.x1]] as const) { const g = new THREE.Mesh(box, glass); g.scale.set(b - a, 1.46, 0.03); g.position.set((a + b) / 2, y + 1.65, near - d * T / 2); scene.add(g) } }
+  if (!r0.open) { const near = d > 0 ? r0.z0 : r0.z1; for (const [a, b] of [[r0.x0, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r0.x1]] as const) { const g = new THREE.Mesh(box, glass); g.scale.set(b - a, HEAD - SILL, 0.03); g.position.set((a + b) / 2, y + (HEAD + SILL) / 2, near - d * T / 2); scene.add(g) } }
 
   /* the sign over the door: each place its own (signArt.ts, placeSign.ts; owner, 24.12.2026). It comes down with the front when he is inside */
   const signWide = Math.min(SIGN_WIDE, 2 * Math.min(p.door.x - L.x0, L.x1 - p.door.x) - 0.1), bladeAt = [1, -1].map(sd => p.door.x + sd * (signWide / 2 + 0.3)).find(x => x > L.x0 + 0.1 && x < L.x1 - 0.1) ?? null
@@ -146,6 +155,14 @@ export function dressVenue(c: VenueCtx): VenueDress {
   into = boxes; scene.add(sign)
   if (r0.open) { for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (signWide / 2 - 0.2), fz, 0.12, 0.12, y, y + 3.44); at('#3a3d44', p.door.x, fz, signWide - 0.28, 0.1, y + 3.36, y + 3.44) }
 
+  /* its front, and what stands off it: an awning, a canopy, a creeper's pots (placeFront.ts) */
+  const plan = face && !r0.open ? planOf(p.id, {x0: r0.x0 - T, x1: r0.x1 + T, h: H - y, dir: d, door: p.door}) : null
+  const skinWalls: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = []
+  if (plan) { const f = hangFront({id: p.id, plan, x0: r0.x0 - T, x1: r0.x1 + T, y, z: fz - d * T, dir: d, ink, lite: c.lite, std, keep}); scene.add(f.mesh); skins.push(f.pic); skinWalls.push({g: f.mesh, axis: 'z', at: fz})
+    into = front; const from = front.length; for (const q of frontGear(p.id, plan, ink)) at(q.c, plan.x(q.u), fz - d * (T + q.out + q.deep / 2), q.w, q.deep, y + q.v, y + q.v + q.h); for (const b of front.slice(from)) b.axis = 'z'; into = boxes }
+  const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
+  if (inWalls) { skins.push(inWalls.pic); for (const q of inWalls.walls) { scene.add(q.mesh); skinWalls.push({g: q.mesh, axis: q.axis, at: q.at}) } }
+
   /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */
   const pane = () => { const m = keep(new THREE.MeshBasicMaterial({color: '#ffffff'})); panes.push(m); return m }
   let packed: ((list: Bx[]) => void) | null = null
@@ -154,7 +171,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     placeProp(scene, id, {shadow: !c.lite, ...o, shown: () => { for (const b of drawn) b.gone = true; packed?.(boxes) }}, keep) }
   const office = p.id === 'office' || p.id === 'ticket' || p.id === 'media' || p.id === 'business' || p.id === 'station'
   /* every prop of the bible where the plan stood it */
-  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = [], onWall: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = r0.open ? [] : [{g: sign, axis: 'z', at: fz}]
+  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = [], onWall: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = [...(r0.open ? [] : [{g: sign, axis: 'z' as const, at: fz}]), ...skinWalls]
   const prop = (t: VenueThing) => {
     // what the bible calls it ('radio', 'kit basket'): the spot of the same id carries the word, the thing only its number
     const cx = (t.x0 + t.x1) / 2, cz = (t.z0 + t.z1) / 2, w = t.x1 - t.x0, dd = t.z1 - t.z0, o = (p.spots.find(sp => sp.id === t.id)?.object ?? t.id).toLowerCase()
@@ -403,9 +420,10 @@ export function dressVenue(c: VenueCtx): VenueDress {
   /* the room itself (dressing, not props: no spot is added): skirting round the walls, a darker painted dado to the
      shoulder, a rug under the middle of a warm room, a plant in its light corner, the lamp hanging over it */
   for (const r of p.rooms) { if (r.open) continue
-    const back = d > 0 ? r.z1 : r.z0, e = 0.012, dado = '#' + new THREE.Color(lk.wall).multiplyScalar(0.86).getHexString(), skirt = '#' + new THREE.Color(lk.trim).lerp(new THREE.Color(lk.wall), 0.25).getHexString()
+    const back = d > 0 ? r.z1 : r.z0, e = 0.012, dado = room?.low ?? '#' + new THREE.Color(lk.wall).multiplyScalar(0.86).getHexString(), skirt = room?.trim ?? '#' + new THREE.Color(lk.trim).lerp(new THREE.Color(lk.wall), 0.25).getHexString()
     const runs: Rect[] = [{x0: r.x0, x1: r.x0 + e, z0: r.z0, z1: r.z1}, {x0: r.x1 - e, x1: r.x1, z0: r.z0, z1: r.z1}, ...(p.rooms.indexOf(r) < p.rooms.length - 1 ? [[r.x0, (L.x0 + L.x1) / 2 - 0.83], [(L.x0 + L.x1) / 2 + 0.83, r.x1]] : [[r.x0, r.x1]]).map(([x0, x1]) => ({x0: x0!, x1: x1!, ...zr(back, back - d * e)}))] // (never across the doorway to the next room)
-    for (const q of runs) { bx(skirt, q, y, y + 0.1); into = paint; bx(dado, {x0: q.x0 + (q.x0 === r.x0 ? 0.002 : -0.002), x1: q.x1 + (q.x1 === r.x1 ? -0.002 : 0.002), z0: q.z0, z1: q.z1}, y + 0.1, y + 1.1); into = boxes; bx(skirt, q, y + 1.1, y + 1.13) }
+    // (a wall with a picture has its own foot in it: placeWalls.ts)
+    if (!inWalls) for (const q of runs) { bx(skirt, q, y, y + 0.1); into = paint; bx(dado, {x0: q.x0 + (q.x0 === r.x0 ? 0.002 : -0.002), x1: q.x1 + (q.x1 === r.x1 ? -0.002 : 0.002), z0: q.z0, z1: q.z1}, y + 0.1, y + 1.1); into = boxes; bx(skirt, q, y + 1.1, y + 1.13) }
     const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, rw = (r.x1 - r.x0) * 0.36, rd = (r.z1 - r.z0) * 0.3
     // a woven rug in the rooms people sit in; a station, a shop or a changing room keeps its clean floor
     const RUG: Partial<Record<string, [string, string, RugKind]>> = {cafe: ['#23524e', '#b56348', 'diamonds'], media: ['#344454', '#8b9aa6', 'plain'], office: ['#324c42', club, 'plain'], adult_home: ['#803e38', '#b56348', 'diamonds'],
@@ -443,6 +461,8 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const cut: CutRoom = (inside, instant, eye, player) => {
     fall(inside, instant, eye, player)
     for (const h of onWall) h.g.visible = !inside || (!!eye && !!player && (eye[h.axis] - h.at) * Math.sign(player[h.axis] - h.at) >= 0.23)
+    // its pictures are painted as he comes near and let go when he has left; past the glass nobody sees a wall
+    if (eye) { const far = Math.hypot(eye.x - p.door.x, eye.z - fz); for (const q of skins) q.near(far); if (inWalls && far > 40) for (const q of inWalls.walls) q.mesh.visible = false }
     if (!shown) { sign.visible = false; if (gearM) gearM.visible = false }
   }
   // lit by the stage's one interior light while he is inside (no light of its own)
@@ -457,5 +477,5 @@ export function dressVenue(c: VenueCtx): VenueDress {
   }
   outside(c.night)
   const named = (on: boolean) => { if (on === shown) return; shown = on; sign.visible = on; if (gearM) gearM.visible = on }
-  return {named, cut, lights, outside}
+  return {ink, named, cut, lights, outside}
 }

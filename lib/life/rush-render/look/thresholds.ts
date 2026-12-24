@@ -22,6 +22,7 @@ export type Doorway = {
   id: string; x: number; z: number; w: number; kind: DoorKind
   /** the unit vector pointing OUT of the room, toward the street */ out: {x: number; z: number}
   /** the floor's height */ y: number
+  /** the place's own leaf and frame (placeDoor.ts); without one the door is its kind's */ own?: {map: THREE.Texture; frame: string} | null
 }
 export type Thresholds = {
   /** every frame: where he is, which doorway's room he is in (null: the street), the street lamps' light 0..1, seconds */
@@ -77,7 +78,7 @@ export function dressThresholds(c: {
     const yaw = Math.atan2(ax, az)     // a box's local +z runs across the door
     g.position.set(d.x, d.y, d.z); g.rotation.y = yaw
     // local frame of g: +z across, +x = ? (rotation of +z by yaw gives across); local −x is into the room when out = local +x
-    const m = M(d.kind)
+    const m = d.own ? {leaf: keep(std('#ffffff', {map: keep(d.own.map), roughness: 0.6})), frame: keep(std(d.own.frame, {roughness: 0.5})), pane: undefined} : M(d.kind)
     const pairs = d.w > 1.5 ? 2 : 1, lw = d.w / pairs
     const leaves: Live['leaves'] = []
     for (let k = 0; k < pairs; k++) {

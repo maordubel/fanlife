@@ -59,6 +59,8 @@ import {dressPets, type PetsDress} from './look/pets'
 import {dressStreetLife, type StreetLife} from './look/streetLife'
 import {inVenue, type VenueId} from '@/lib/life/hood/places/venue'
 import {dressVenue, type VenueDress} from './look/venue'
+import {ROOM} from './look/placeWalls'
+import {doorOf} from './look/placeDoor'
 import {hoodWord} from '@/lib/life/hood/words'
 import {schoolRoomAt, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {crewHere, type Crew} from '@/lib/life/hood/crews'
@@ -1123,11 +1125,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
   // a light per building would cost every material in the street a dozen more lights
   const roomLight = new THREE.PointLight('#fff1dc', 0, 26, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
-  const roomTones: Record<string,string> = {
-    cafe:'#ffd5ab', workshop:'#ffead5', ticket:'#fff3e4', office:'#ffe6ca', media:'#ffe0c5',
-    station:'#f4f3ef', adult_home:'#ffdbb6', business:'#ffefd7', training:'#f7f5f0',
-    flat_cheap:'#ffd8b8', flat_average:'#ffe5cb', flat_luxury:'#fff2e4', club:'#fff4e9', fanlife:'#ffdab9'
-  }
+  // each room's own lamp (placeWalls.ts), and the two shops'
+  const roomTones: Record<string,string> = {...Object.fromEntries(Object.entries(ROOM).map(([k, r]) => [k, r.light])), club:'#fff4e9', fanlife:'#ffdab9'}
   const roomTone = new THREE.Color()
   // (it stands well above the lifted ceiling: a metre over his head it burnt the top of his hair to skin; the pool under it is softer and the room's far ends get more: 24.12.2026)
   const lightRoom = (x: number, z: number, y: number, frames: number) => { roomLight.position.set(x, y + 3.6, z); roomLight.intensity += ((lite ? 44 : 66) - roomLight.intensity) * (1 - Math.pow(.88, frames)) } // (eased in over a few frames: a door is not a light switch)
@@ -1148,7 +1147,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   try { const hd = level.hood, doors: Doorway[] = []
     if (hd?.home) doors.push({id: 'home', x: hd.home.wallX, z: hd.home.door.z, w: 1.2, kind: 'wood', out: {x: 1, z: 0}, y: hd.home.y})
     if (hd?.shops) for (const id of ['club', 'fanlife'] as const) { const sp = hd.shops[id]; doors.push({id: 'shop-' + id, x: sp.door.x, z: sp.door.z, w: sp.door.w, kind: 'glass', out: {x: 0, z: -sp.dir}, y: sp.y}) }
-    for (const [id, vp] of Object.entries(hd?.venues ?? {})) if (vp && !vp.rooms[0]?.open) doors.push({id: 'venue-' + id, x: vp.door.x, z: vp.door.z, w: vp.door.w, kind: 'painted', out: {x: 0, z: -vp.dir}, y: vp.y})
+    for (const [id, vp] of Object.entries(hd?.venues ?? {})) if (vp && !vp.rooms[0]?.open) doors.push({id: 'venue-' + id, x: vp.door.x, z: vp.door.z, w: vp.door.w, kind: 'painted', out: {x: 0, z: -vp.dir}, y: vp.y, own: venueDress[id as VenueId] ? doorOf(id, venueDress[id as VenueId]!.ink) : null})
     if (hd?.hall) doors.push({id: 'hall', x: hd.hall.door.x, z: hd.hall.frontZ, w: hd.hall.door.w, kind: 'steel', out: {x: 0, z: 1}, y: 0.16})
     thresholds = dressThresholds({scene, doors, lite, keep, std}) } catch (e) { builtFail('thresholds', e) }
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, the club hall

@@ -409,3 +409,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [cloud-free-tier](cloud-free-tier.md) · Google Cloud stays free: image scanning off and checked before every push, one image an app, four deploys a day, a red run instead of a warning (owner, 24.12.2026)
 - [life-things-drawn](life-things-drawn.md) · LIFE: every thing the story names is drawn (ticket, stub, all he keeps): one drawing per thing, nothing invented on it, and the list of what is missing only shrinks (owner, 24.12.2026)
 - [life-place-signs](life-place-signs.md) · LIFE: every place has a sign of its own in our branding: its own board and emblem, the football in every one, our roundel on the corner, a blade over the pavement (owner, 24.12.2026)
+- [life-place-fronts](life-place-fronts.md) · LIFE: no two places look alike, outside or in: a front and a wall for every trade, painted only when he is near (owner, 24.12.2026)
