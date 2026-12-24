@@ -2251,7 +2251,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (realCity) {
       // Soft bounce and rim follow the actor's floor, including steps and raised rooms.
       const evening = day ? Math.min(1, day.light.lit) : night ? 1 : 0
-      districtDress?.setEvening?.(indoors ? 0 : evening)
+      districtDress?.setEvening?.(indoors ? 0 : evening); wideCity?.setEvening(evening)
       rim.color.set('#ffdfbf'); fill.color.set('#e5edff')
       rim.intensity = 2.5 + 1.8 * evening
       fill.intensity = (indoors ? 3.8 : 2.8) + evening
