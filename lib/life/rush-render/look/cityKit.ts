@@ -163,8 +163,12 @@ const loadPack = (lite: boolean) => { let p = PACKS.get(lite); if (!p) { p = LOA
 /** the road picture's part with no patch and no crack in it (tiles.py `ground`: clear whichever way up the file is read), and where the patches show */
 export const ROAD_FREE = {x: .24, y: .68, w: .28, h: .63}
 const ROAD_PLAIN = `vec2 roadPlain(vec2 p) { vec2 q = p / vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}); return vec2(${ROAD_FREE.x}, ${ROAD_FREE.y}) + abs(fract(q * .5) * 2. - 1.) * vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}); }
+// (the picture laid backwards has its bumps the other way round)
+vec2 roadTurn(vec2 p) { vec2 q = fract(p / vec2(${ROAD_FREE.w}, ${ROAD_FREE.h}) * .5); return vec2(q.x < .5 ? -1. : 1., q.y < .5 ? -1. : 1.); }
 float roadMended(vec2 p) { return smoothstep(.38, .46, sin(p.x * 1.9 + 2. * sin(p.y * .7)) * sin(p.y * 2.3 + 2. * sin(p.x * .9))); }
 `
+/** the road's bumps go with its picture: the plain part (turned where it is laid backwards), the patch's own under a patch */
+export const roadBumps = (chunk: string): string => chunk.replaceAll('texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0', 'mix((texture2D(normalMap, roadPlain(vNormalMapUv)).xyz * 2. - 1.) * vec3(roadTurn(vNormalMapUv), 1.), texture2D(normalMap, vNormalMapUv).xyz * 2. - 1., roadMended(vNormalMapUv))')
 /** a picture for the ground from the same set: `pave` (4 m) or `road` (8 m) */
 export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road', o: {lite: boolean; /** metres one step of the mesh's uv covers */ unit: number; /** or how often the picture repeats over the whole piece */ times?: [number, number]; tint?: string; keep: <T extends {dispose(): void}>(v: T) => T}) {
   const metres = name === 'pave' ? 4 : 8, tl = new THREE.TextureLoader()
@@ -184,12 +188,12 @@ export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road',
   // A road is worn grey with a mended patch here and there: its picture carries three patches in every eight metres, so most
   // of it is read from the part with none (that part laid back and forth, its clouds evened out), and the patches show on about a fifth of it
   m.onBeforeCompile = s => { s.fragmentShader = (name === 'road' ? s.fragmentShader.replace('#include <common>', '#include <common>\n' + ROAD_PLAIN)
-    .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replaceAll('vNormalMapUv', 'roadPlain(vNormalMapUv)')) : s.fragmentShader).replace('#include <map_fragment>', `#include <map_fragment>
+    .replace('#include <normal_fragment_maps>', roadBumps(THREE.ShaderChunk.normal_fragment_maps)) : s.fragmentShader).replace('#include <map_fragment>', `#include <map_fragment>
     #ifdef USE_MAP
     ${name === 'road' ? '{ vec2 q = roadPlain(vMapUv); vec3 worn = texture2D(map, q).rgb * mix(1., textureLod(map, q, 12.).g / max(texture2D(map, q, 5.).g, .01), .8); diffuseColor.rgb = diffuse * mix(worn, sampledDiffuseColor.rgb, roadMended(vMapUv)); }' : ''}
     { float a = texture2D(map, vMapUv * .093 + .31, 4.).g, b = texture2D(map, vMapUv * .031 + .17, 5.).g, k = (a + b) * ${name === 'pave' ? '2.35' : '9.5'}; diffuseColor.rgb *= clamp(k * k, ${name === 'pave' ? '.62, 1.4' : '.8, 1.2'}); }
     #endif`) }
-  m.customProgramCacheKey = () => 'life-city-ground-2-' + name; m.needsUpdate = true
+  m.customProgramCacheKey = () => 'life-city-ground-3-' + name; m.needsUpdate = true
 }
 
 async function fetchPack(lite: boolean): Promise<Pack | null> {
