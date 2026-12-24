@@ -4,7 +4,8 @@ import {GROWN, PRINTS, PRINT_FROM, printFile, printOf, printTee, printWorn, prin
 import {shopPlan} from '../lib/life/hood/places/shop'
 import {BAKED_STOCK, SET_STOCK} from '../lib/life/hood/places/shopSet'
 import {commit, storeOf, type StoreCtx} from '../lib/life/hood/stores'
-import {ownedPrints, printFlag, shopWear, togglePrint, wornHat, wornPrint} from '../lib/life/hood/shopWear'
+import sharp from 'sharp'
+import {intoShirt, ownedPrints, printFlag, shopWear, togglePrint, wornHat, wornPrint} from '../lib/life/hood/shopWear'
 
 const here = (f: string) => existsSync(`public${f}`)
 const ask = (o: Partial<PrintAsk>): PrintAsk => ({age: 30, seed: 1, fits: 'man', fan: true, year: 2000, match: false, club: 'panathinaikos', ...o})
@@ -74,5 +75,15 @@ describe('LIFE · the FAN LIFE shop’s own designs, worn', () => {
     const store = storeOf('fanlife', c), out = commit(['fanlife:print:leoforos-78.sweat', 'fanlife:print:leoforos-78.bucket'], store, ward)!
     expect(out.money).toBe(3); expect(ownedPrints(out.flags).map(o => o.ref).sort()).toEqual(['leoforos-78.bucket', 'leoforos-78.sweat'])
     expect(commit(['fanlife:print:the-jungle.tee'], store, ward)).toBeNull(); expect(storeOf('club', c).prints).toEqual([])
+  })
+  it('sells Hapoel Tel Aviv no drawing with yellow in the picture itself, whatever its row says', async () => {
+    for (const d of printsFor('hapoel-tel-aviv', 40)) for (const f of ['print', 'body', 'arm', 'collar', 'tee', 'sweat', 'bucket']) { const file = `public/life/cloth/prints/${d.id}/${f}.webp`; if (!existsSync(file)) continue
+      const {data} = await sharp(file).ensureAlpha().resize(200, 200, {fit: 'fill'}).raw().toBuffer({resolveWithObject: true}); let n = 0, y = 0
+      for (let i = 0; i < data.length; i += 4) { if (data[i + 3]! < 128) continue; n++; const [r, g, b] = [data[i]!, data[i + 1]!, data[i + 2]!]; if (r > 128 && g >= r * 0.72 && g <= r * 1.02 && b < r * 0.45) y++ }
+      expect(y / n, `${d.id}/${f}`).toBeLessThan(0.004) }
+  }, 30_000)
+  it('takes the shop’s top off when his first shirt comes, and keeps it his', () => {
+    const f = {'owned:print:the-jungle.tee': true, 'wear:print': 'the-jungle.tee', 'wear:hat': 'x'}; expect(intoShirt(f)).toEqual({'owned:print:the-jungle.tee': true, 'wear:hat': 'x'})
+    const bare = {}; expect(intoShirt(bare)).toBe(bare)
   })
 })

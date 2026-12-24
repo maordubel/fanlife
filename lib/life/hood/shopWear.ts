@@ -27,6 +27,8 @@ export function togglePrint(flags: Flags, ref: string): Flags {
   const k = p.garment === 'bucket' ? WEAR_HAT : WEAR_PRINT; if (flags[k] === ref) { const o = {...flags}; delete o[k]; return o }
   return {...flags, [k]: ref}
 }
+/** his first shirt has come: the shop's top comes off, so its film shows the shirt */
+export function intoShirt(flags: Flags): Flags { if (!flags[WEAR_PRINT]) return flags; const o = {...flags}; delete o[WEAR_PRINT]; return o }
 /** what the body is given: the season's shirt he has on (`base`, or none) under or without the shop's things */
 export function shopWear(top: {d: PrintDesign; garment: PrintGarment} | null, hat: {d: PrintDesign} | null, base: KitWear | null): KitWear | null {
   if (!top && !hat) return base
