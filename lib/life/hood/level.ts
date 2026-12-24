@@ -111,11 +111,11 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
 
   /* inside the ground: the tunnel and the walkway at the top of the terrace, and the people along its barrier */
   const plan = standPlan(gateZ)
-  for (const w of walkwayCrowd(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.85, scarf: r() < 0.7}), role: 'fan'})
+  for (const w of walkwayCrowd(plan, r)) standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: r() < 0.85, scarf: r() < 0.7}), role: 'fan', crew: 'terrace'})
 
   // the two rows he looks down on: short and tall, half of them in their own clothes, caps here and there (off the place itself, so the street's own draws stay where they were)
   for (const [i, w] of frontRows(plan, r).entries()) { const kit = r() < 0.9, scarf = r() < 0.6, k = (n: number) => ((i * 7 + n * 5) % 11) / 11
-    standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: kit && k(1) < 0.6, scarf: scarf || k(2) < 0.4, cap: k(3) < 0.2, size: 0.86 + k(4) * 0.24}), role: 'fan'}) }
+    standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: kit && k(1) < 0.6, scarf: scarf || k(2) < 0.4, cap: k(3) < 0.2, size: 0.86 + k(4) * 0.24}), role: 'fan', crew: 'terrace'}) }
 
   const flat = homePlan(door, walk, homeSetTown(CLUB_TOWN[club.id]))
   // Every club shares the architecture. Only Tel Aviv can resolve the historic plates.
