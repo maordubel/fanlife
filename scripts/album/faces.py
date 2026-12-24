@@ -78,7 +78,8 @@ def pick(pool, seed, k):
 def prompt_of(st, t, shirt='#C81E28', person='', club=''):
     seed = seed_of(person or st.get('person_id', '') or st.get('name', ''))
     si = S.SRC.SKIN.index(t['skin']) if t.get('skin') in S.SRC.SKIN else 3
-    if not t.get('measured'):   # an era's default tone, not his: a step lighter or darker so the page is not one face
+    told = st.get('tone') is not None   # a reviewer said what his skin is (content/manual/album-life-looks.json): no guess on top
+    if not t.get('measured') and not told:   # an era's default tone, not his: a step lighter or darker so the page is not one face
         si = max(0, min(len(SKIN_WORDS) - 1, si + seed % 3 - 1))
     skin = SKIN_WORDS[min(si, len(SKIN_WORDS) - 1)]
     hair = HAIR_WORDS.get(t.get('hairName'), 'dark brown')
@@ -102,6 +103,10 @@ def prompt_of(st, t, shirt='#C81E28', person='', club=''):
     who = f"{pick(GIVEN, h2, 2)} {pick(FAMILY, h2, 3)}"
     nat = st.get('nation') or NATION.get(club, '')
     era = f', {dec}s photograph look' if yr else ''
+    if told:   # the model hears the first words best (the prompt is longer than it reads): his country and his skin come first
+        skin = {5: 'brown', 6: 'very dark brown'}.get(si, skin)
+        man = f"Black {nat} man" if si >= 5 else f'{nat} man'
+        return f'portrait of a {man} with {skin} skin, {age} years old, footballer, {feats}, {hair_txt}{face}{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
     return f'portrait of {who}, a {age} year old {nat} footballer, {feats}, {hair_txt}{face}, {skin} skin{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
 
 

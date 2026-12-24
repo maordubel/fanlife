@@ -87,7 +87,7 @@ def main():
                 t['skin'] = S.SRC.SKIN[look['skin']]
             if 'hair' in look:
                 t['hairName'], t['hair'] = look['hair'], S.SRC.HAIR[look['hair']]
-        todo.append((stem, {**m, 'nation': look.get('nation')}, t, q))
+        todo.append((stem, {**m, 'nation': look.get('nation'), 'tone': None if t.get('measured') else look.get('skin')}, t, q))
     if not todo:
         return
     pipe, refine = FC.painter()
