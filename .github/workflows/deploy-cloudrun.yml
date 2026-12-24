@@ -54,12 +54,22 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
+      # the edge answers a page for 7 days, so the files of the builds before this one ship with it (rule front-door-shelf)
+      - name: Older builds' files
+        if: steps.cfg.outputs.ready == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .kept-static
+          key: kept-static-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kept-static-
       - name: Bundle
         if: steps.cfg.outputs.ready == 'true'
+        id: bundle
         run: |
           B=deploy/cloudrun/bundle && rm -rf $B && mkdir -p $B
           cp -a .next/standalone/. $B/
           mkdir -p $B/.next && cp -a .next/static $B/.next/static
+          node scripts/cloudrun/keep-static.mjs $B/.next/static .kept-static
           # the standalone output already holds a public/ with the traced files; copy INTO it, never public/public
           mkdir -p $B/public && cp -a public/. $B/public/
           test -f $B/public/brand/fanlife/logo-96.png && test ! -e $B/public/public
@@ -109,6 +119,7 @@ jobs:
           PY2
       - name: Deploy
         if: steps.cfg.outputs.ready == 'true'
+        id: deploy
         run: |
           EXTRA=()
           ENVS="$(cat "$RUNNER_TEMP/envs")"
@@ -122,6 +133,13 @@ jobs:
             --no-invoker-iam-check "${EXTRA[@]}" --quiet
           URL=$(gcloud run services describe "${{ steps.cfg.outputs.service }}" --project "${{ steps.cfg.outputs.project }}" --region "${{ steps.cfg.outputs.region }}" --format 'value(status.url)')
           echo "::notice title=Cloud Run::$URL"
+      # kept only once this build is live, and also when a check after it is red or a newer merge cancels the run
+      - name: Keep this build's files
+        if: always() && steps.deploy.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .kept-static
+          key: kept-static-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Live SHA check
         if: steps.cfg.outputs.ready == 'true'
         run: |
@@ -142,6 +160,12 @@ jobs:
           G=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/coming-soon/life")
           O=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/master/life")
           if [ "$G" = "200" ] && { [ "$O" = "307" ] || [ "$O" = "302" ] || [ "$O" = "303" ]; }; then echo "::notice title=LIFE door::guest Coming soon $G, owner door asks for the key ($O)"; else echo "::error title=LIFE door::guest $G, owner door $O (expected 200 and a redirect to the key)"; bad=1; fi
+          # a page the edge kept from the build before this one asks for that build's files: they must still answer
+          F="${{ steps.bundle.outputs.probe }}"
+          if [ -z "$F" ]; then echo "::warning title=Older builds' files::none kept yet, so a page of the build before this one has no files"; else
+            K=$(curl -g -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/_next/static/$F?older=$WANT")
+            if [ "$K" = "200" ]; then echo "::notice title=Older builds' files::$F still answers 200"; else echo "::error title=Older builds' files::$F answers $K, so a page kept at the edge loses its styles"; bad=1; fi
+          fi
           exit $bad
       # free tier (owner, 14.12.2026: nothing paid while it can be free; he approved deleting old images): Artifact Registry
       # is free up to 0.5 GB and each image is about 1.4 GB, so only the image the live revision runs is kept
