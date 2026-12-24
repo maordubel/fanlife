@@ -1,4 +1,5 @@
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
+import {cleanName} from '@/lib/people/model'
 import path from 'node:path'
 import {loadClub} from '@/lib/clubs/resolver'
 import {REGISTRY} from '@/lib/master/registry'
@@ -22,7 +23,7 @@ async function run(){
   const loaded=await loadClub(id).catch(()=>null);if(!loaded)continue
   const d=loaded.data
   const players:PlayerIn[]=(d.players??[]).filter(p=>p.status==='approved'&&p.confidence>=2).map(p=>{const v=p.value as {name:string;aliases?:string[];fromYear?:number|null;toYear?:number|null}
-   return {eid:p.id,name:v.name,aliases:v.aliases??[],from:v.fromYear??null,to:v.toYear??null,person:reg.personOf(id,p.id)?.id??null}})
+   return {eid:p.id,name:cleanName(v.name),aliases:v.aliases??[],from:v.fromYear??null,to:v.toYear??null,person:reg.personOf(id,p.id)?.id??null}})
   const seq=(v:unknown)=>(v as {sequence?:unknown}).sequence
   const goalDays=new Set((d.goals??[]).filter(g=>{const s=seq(g.value);return Array.isArray(s)&&s.length>=2}).map(g=>(g.value as unknown as {on?:string}).on).filter(Boolean))
   const matches:MatchIn[]=(d.matches??[]).filter(m=>m.status==='approved'&&m.confidence>=2).map(m=>{const v=m.value as V

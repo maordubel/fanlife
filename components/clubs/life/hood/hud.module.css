@@ -120,6 +120,13 @@ button.job:active { transform: scale(.985); }
 .thing bdi { display: inline-flex; align-items: baseline; direction: ltr; }
 .thing small { font-size: var(--t-xs); color: var(--ink-dim); }
 /* a thing that opens something is a real target: 48px with its hit area, 26px to the eye */
+/* stickers in his hand, waiting for the album: a small paper tab that lands on the chip */
+.inHand { padding: 1px 6px 0; border-radius: var(--r-1); background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); font-style: normal; font-weight: var(--fw-strong); font-size: var(--t-xs); line-height: var(--lh-4); direction: ltr; transform: rotate(-4deg); animation: hudTab var(--m-move) var(--e-spring) both; }
+/* on a phone the album's count is folded away: the tab sits on the bag, where the album is */
+.onBag { display: none; position: absolute; z-index: 2; inset-block-start: -6px; inset-inline-end: -4px; }
+@media (max-width: 899px) { .onBag { display: block; } }
+@keyframes hudTab { from { opacity: 0; transform: scale(2) rotate(-16deg); } to { opacity: 1; transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .inHand { animation: none; } }
 button.thing { cursor: pointer; transition: transform var(--m-press) var(--e-out), color var(--m-state); }
 button.thing::after { content: ''; position: absolute; inset: -11px -8px; }
 button.thing[data-whole='true'], button.thing[data-whole='true'] svg { color: var(--lg-club-ink); }

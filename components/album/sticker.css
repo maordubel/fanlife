@@ -29,6 +29,6 @@
  background:linear-gradient(115deg,transparent 40%,rgb(255 255 255 / .28) 48%,transparent 56%) 0 0/250% 100%;animation:alb-stk-foil 6s linear infinite}
 .alb-stk-tag{position:absolute;inset-block-end:30%;inset-inline-start:8%;display:grid;place-content:center;inline-size:22%;aspect-ratio:1;border-radius:50%;transform:rotate(-12deg);
  background:var(--metal);box-shadow:inset 0 0 0 2px var(--metal-d),inset 0 0 0 4px var(--metal-l);color:var(--mag-ink);text-align:center;line-height:1;
- font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;font-size:clamp(.4rem,2.4cqi,.7rem);letter-spacing:.08em}
+ font-family:var(--mag-condensed);font-weight:700;text-transform:uppercase;font-size:clamp(.2rem,2.9cqi,.7rem);letter-spacing:.08em}
 .alb-stk-tag b{font-family:var(--mag-display);font-weight:400;font-size:1.7em;letter-spacing:.04em}
 @keyframes alb-stk-foil{to{background-position:-250% 0}}

@@ -33,7 +33,7 @@ export type HudProps = {
   kicker: string; objective: string; free: boolean; hasTarget: boolean
   place: string | null; banner: Banner | null; near: string | null; cash: number
   /** the objective is the notebook's door */ onNotebook?: () => void
-  /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean} | null; onAlbum?: () => void
+  /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean; /** found and not stuck in yet */ hand?: number} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
   onMap: () => void; onPause: () => void; onBag: () => void; onCam: () => void; onTalk: () => void; /** the kitchen table, while a big night is ahead (TableCard) */ onTable?: () => void; onSprint: (on: boolean) => void
   stick: {down: (e: RPE<HTMLDivElement>) => void; move: (e: RPE<HTMLDivElement>) => void; up: (e: RPE<HTMLDivElement>) => void}
@@ -163,7 +163,7 @@ export function Hud(p: HudProps) {
             {p.opening && <Spin w={w} size="sm" />}
             {p.hello && <span className={ui.hello}>{p.hello}</span>}
             {typeof p.heart === 'number' && <span className={ui.thing} data-heart="true" aria-label={w('feel.heart.label')} title={w('feel.heart.label')}><Icon n="heart" /><b>{p.heart}</b></span>}
-            {p.album && p.onAlbum && <button type="button" className={ui.thing + ' min-h-tap'} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)})} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><bdi><b>{p.album.n}</b><small>/{p.album.all}</small></bdi></button>}
+            {p.album && p.onAlbum && <button type="button" className={ui.thing + ' min-h-tap'} data-whole={p.album.whole} aria-label={w('hood.album.chip', {season: p.album.season, n: String(p.album.n), all: String(p.album.all)}) + (p.album.hand ? ` · ${w('hood.album.chip.hand', {n: String(p.album.hand)})}` : '')} onClick={p.onAlbum} data-life="hood-album-chip"><Icon n="album" /><bdi><b>{p.album.n}</b><small>/{p.album.all}</small></bdi>{!!p.album.hand && <em key={p.album.hand} className={ui.inHand} title={w('hood.album.chip.hand', {n: String(p.album.hand)})}>+{p.album.hand}</em>}</button>}
             <span className={ui.thing} aria-label={w('hood.hud.cash')}><Icon n="coin" /><b>{p.cash}</b></span>
             {typeof p.people === 'number' && p.people > 0 && <span className={ui.thing} aria-label={w('hud.people.label', {n: String(p.people)})} title={w('hud.people.label', {n: String(p.people)})}><Icon n="people" /><b>{p.people}</b></span>}
             <span className={ui.breath} data-meter="breath" data-low="false" aria-hidden="true"><i><u /></i></span>
@@ -186,7 +186,7 @@ export function Hud(p: HudProps) {
         <div className={ui.glass + ' ' + ui.acts} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
           {acts.map(id => (
             <button key={id} type="button" className={ui.act + ' min-h-tap'} data-act={id} data-id={id} data-state={id === 'cam' && p.cam === 'eyes' ? 'on' : id === 'talk' && !p.near ? 'locked' : id === 'sprint' && p.sprintOn ? 'on' : 'ready'}
-              aria-label={quietAct(id)} aria-pressed={id === 'cam' ? p.cam === 'eyes' : id === 'sprint' ? p.sprintOn : undefined} data-life={`hood-act-${id}`}
+              aria-label={quietAct(id) + (id === 'bag' && p.album?.hand ? ` · ${w('hood.album.chip.hand', {n: String(p.album.hand)})}` : '')} aria-pressed={id === 'cam' ? p.cam === 'eyes' : id === 'sprint' ? p.sprintOn : undefined} data-life={`hood-act-${id}`}
               onPointerDown={id === 'talk' || id === 'sprint' ? e => press(id, e) : undefined}
               onClick={id === 'talk' || id === 'sprint' ? (e => { if (e.detail === 0) press(id) }) : () => press(id)}
               {...(id === 'sprint' ? {onPointerUp: () => p.onSprint(false), onPointerLeave: () => p.onSprint(false), onPointerCancel: () => p.onSprint(false), onContextMenu: (e: RME) => e.preventDefault(), onKeyUp: (e: RKE) => { if (e.key === ' ' || e.key === 'Enter') p.onSprint(false) }} : {})}>
@@ -195,6 +195,7 @@ export function Hud(p: HudProps) {
               <Icon n={ICON[id]} />
               <span aria-hidden="true">{quietAct(id)}</span>
               <kbd aria-hidden="true">{HOTKEYS[id]}</kbd>
+              {id === 'bag' && !!p.album?.hand && <em key={p.album.hand} className={ui.inHand + ' ' + ui.onBag} aria-hidden="true">+{p.album.hand}</em>}
             </button>
           ))}
         </div>

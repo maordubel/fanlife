@@ -49,7 +49,7 @@ describe('LIFE · the street sticker is THE ALBUM\'s sticker', () => {
     expect(L.foot.y + L.foot.h).toBeLessThanOrEqual(L.draw.y + L.draw.h); expect(L.win.h).toBeGreaterThan(FACE_H * 0.4)
   })
   it('shows StickerFace itself on the reveal, in the bag and on the album glass; the street plane is a 5:7 card', () => {
-    for (const f of ['HoodHost.tsx', 'BagScreen.tsx', 'AlbumScreen.tsx']) expect(readFileSync(`components/clubs/life/hood/${f}`, 'utf8'), f).toMatch(/<LifeSticker card=/)
+    for (const f of ['FoundCard.tsx', 'BagScreen.tsx', 'AlbumScreen.tsx']) expect(readFileSync(`components/clubs/life/hood/${f}`, 'utf8'), f).toMatch(/<LifeSticker card=/)
     expect(readFileSync('components/clubs/life/hood/LifeSticker.tsx', 'utf8')).toMatch(/<StickerFace s=\{faceOf\(card\)\} w=\{wing\}/)
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(stage).toMatch(/PlaneGeometry\(0\.36, 0\.504\)/)
