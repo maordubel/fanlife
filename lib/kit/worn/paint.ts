@@ -88,23 +88,34 @@ function mark(g: G, S: number, m: Mark, pic: Pic) {
   if (src) { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(src, x, y, w, h) }
 }
 
+/** a picture over a whole panel, clipped to its own field */
+function printed(g: G, S: number, k: WornKit, on: Mark['on'], pics: ReadonlyMap<string, Pic>) {
+  const p = on === 'left' ? ATLAS.left : on === 'right' ? ATLAS.right : on === 'back' ? ATLAS.back : ATLAS.front, s = (on === 'back' ? ATLAS.back.s : 1) * S
+  for (const m of k.marks) { const pic = pics.get(m.f); if (m.k !== 'print' || m.on !== on || !pic) continue
+    g.save(); g.beginPath(); g.rect(p.x * S - p.half * s, p.y * S - p.top * s, p.half * 2 * s, (p.top + 0.03) * s); g.clip(); mark(g, S, m, pic); g.restore() }
+}
+
 /** paint the whole shirt; `pics` holds the marks that have arrived (a mark without its picture is not painted yet) */
 export function paintWorn(g: G, size: number, k: WornKit, pics: ReadonlyMap<string, Pic>, print?: Print | null): void {
   const S = size / ATLAS.size, front = k.front ?? [], back = k.back ?? front.filter(p => p[0] !== 'poly' && p[0] !== 'v')
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = k.base; g.fillRect(0, 0, size, size)
   // the sleeves' cloth first, right across their row; the front and the back over their own fields
   g.fillStyle = k.sleeve; g.fillRect(0, 0.78 * S, size, size)
-  within(g, S, ATLAS.front, false, () => { paints(g, front, k.base, 'front'); stitch(g, S, k.base, () => { g.beginPath(); g.moveTo(-0.4, 0.021); g.lineTo(0.4, 0.021); g.stroke() }) })
-  within(g, S, ATLAS.back, true, () => { if (k.behind) { g.fillStyle = k.behind; g.fillRect(-0.4, -0.05, 0.8, 0.9) } paints(g, back, k.base, 'back'); stitch(g, S, k.behind ?? k.base, () => { g.beginPath(); g.moveTo(-0.4, 0.021); g.lineTo(0.4, 0.021); g.stroke() }) })
+  within(g, S, ATLAS.front, false, () => { paints(g, front, k.base, 'front') })
+  printed(g, S, k, undefined, pics)
+  within(g, S, ATLAS.front, false, () => { stitch(g, S, k.base, () => { g.beginPath(); g.moveTo(-0.4, 0.021); g.lineTo(0.4, 0.021); g.stroke() }) })
+  within(g, S, ATLAS.back, true, () => { if (k.behind) { g.fillStyle = k.behind; g.fillRect(-0.4, -0.05, 0.8, 0.9) } paints(g, back, k.base, 'back') })
+  printed(g, S, k, 'back', pics)
+  within(g, S, ATLAS.back, true, () => { stitch(g, S, k.behind ?? k.base, () => { g.beginPath(); g.moveTo(-0.4, 0.021); g.lineTo(0.4, 0.021); g.stroke() }) })
   const arms = [...(k.arms ?? []), ...front.filter(p => p[0] === 'shoulder' || p[0] === 'weave')]
-  for (const side of [ATLAS.left, ATLAS.right]) within(g, S, side, false, () => {
-    paints(g, arms, k.sleeve, 'arm', side === ATLAS.left ? 1 : -1)
+  for (const side of [ATLAS.left, ATLAS.right]) { within(g, S, side, false, () => paints(g, arms, k.sleeve, 'arm', side === ATLAS.left ? 1 : -1)); printed(g, S, k, side === ATLAS.left ? 'left' : 'right', pics); within(g, S, side, false, () => {
     let y = 0; for (const [c, h] of k.cuff ?? []) { g.fillStyle = c; g.fillRect(-0.3, y - (y ? 0 : 0.03), 0.6, h + (y ? 0 : 0.03)); y += h }
-    if (!k.cuff?.length) stitch(g, S, k.sleeve, () => { g.beginPath(); g.moveTo(-0.3, 0.018); g.lineTo(0.3, 0.018); g.stroke() })
-  })
+    if (!k.cuff?.length && !k.marks.some(m => m.k === 'print')) stitch(g, S, k.sleeve, () => { g.beginPath(); g.moveTo(-0.3, 0.018); g.lineTo(0.3, 0.018); g.stroke() })
+  }) }
   // the collar: v 0 is the free edge of a polo's leaf (the seam of a rib), 1 the inside against the neck
   const c = ATLAS.collar, cx = (c.x - 0.02) * S, cw = (c.w + 0.05) * S, cy = c.y * S, ch = c.h * S
   g.fillStyle = k.collar; g.fillRect(cx, cy - 0.012 * S, cw, ch + 0.024 * S)
+  for (const m of k.marks) { const pic = pics.get(m.f); if (m.k === 'print' && m.on === 'collar' && pic) g.drawImage(pic, cx, cy - 0.012 * S, cw, ch + 0.024 * S) }
   const inside = k.inner ?? k.collar
   if (k.neck === 'polo') { g.fillStyle = inside; g.fillRect(cx, cy + ch * 0.86, cw, ch * 0.26); (k.edge ?? []).forEach((e, i) => { g.fillStyle = e; g.fillRect(cx, cy + ch * (0.03 + i * 0.055) - (i ? 0 : 0.02 * S), cw, ch * 0.057 + (i ? 0 : 0.02 * S)) }) }
   else {
@@ -113,7 +124,7 @@ export function paintWorn(g: G, size: number, k: WornKit, pics: ReadonlyMap<stri
     g.fillStyle = lum(k.collar) < 0.2 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.085)'; for (let x = 0; x < c.w; x += 0.0024) g.fillRect((c.x + x) * S, cy - 0.01 * S, 0.0011 * S, ch * 0.88)
     g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(cx, cy + ch * 0.88, cw, ch * 0.2)
   }
-  for (const m of k.marks) { const pic = pics.get(m.f); if (pic) mark(g, S, m, pic) }
+  for (const m of k.marks) { const pic = pics.get(m.f); if (pic && m.k !== 'print') mark(g, S, m, pic) }
   if (print) backPrint(g, S, print, k.behind ?? k.base)
 }
 /** a name and a number on his back (a shirt he had printed): the ink is the one the cloth can carry */

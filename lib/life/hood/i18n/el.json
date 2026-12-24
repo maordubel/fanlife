@@ -21534,5 +21534,11 @@
 "story.kept.sticker": "Ένα υπογεγραμμένο αυτοκόλλητο",
 "story.kept.scarf": "Ένα υπογεγραμμένο κασκόλ",
 "hood.home.shut": "Δεν είναι η πόρτα σου",
-"hood.home.shut.sub": "Στο κουδούνι γράφει άλλο όνομα. Προς το παρόν."
+"hood.home.shut.sub": "Στο κουδούνι γράφει άλλο όνομα. Προς το παρόν.",
+"hood.shop.item.print.tee": "Μπλουζάκι {design}",
+"hood.shop.item.print.sweat": "Φούτερ {design}",
+"hood.shop.item.print.bucket": "Καπέλο κουβάς {design}",
+"hood.shop.kind.house": "Δικό μας σχέδιο FAN LIFE",
+"hood.ward.shop": "Από το κατάστημα FAN LIFE",
+"hood.ward.off": "Βγάλ’ το"
 }

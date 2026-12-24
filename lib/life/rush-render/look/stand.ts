@@ -17,6 +17,7 @@ import {dressGate, LEAF} from './gateHouse'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {loadRoomKit, type RoomKit} from './roomKit'
+import {layFloor} from './roomKit'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
@@ -90,7 +91,11 @@ export function dressStand(c: StandCtx): StandDress {
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
-  put(keep(c.pilotClub === 'hapoel-tel-aviv' ? std('#8b867c', {roughness: 0.95}) : c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, p.walkway.z1 - p.walkway.z0 + 0.3, 0, -0.05, (p.walkway.z0 + p.walkway.z1) / 2)
+  const wd = p.walkway.z1 - p.walkway.z0 + 0.3, wz = (p.walkway.z0 + p.walkway.z1) / 2
+  put(keep(c.pilotClub ? std('#8b867c', {roughness: 0.95}) : c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, wd, 0, -0.05, wz)
+  // cast concrete in its real metres under his feet (the street's loom tile shone there like crumpled foil)
+  if (c.pilotClub) { const g = keep(new THREE.PlaneGeometry(ww, wd).rotateX(-Math.PI / 2)), u = g.attributes.uv!; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * ww, u.getY(i) * wd)
+    const m = new THREE.Mesh(g, layFloor(keep(std('#8b867c', {roughness: 0.95})), 'concrete', lite, '#b4aea3')); m.position.set(0, 0.004, wz); m.receiveShadow = true; m.name = 'stand-walkway'; scene.add(m) }
   // the barrier, open at the two gangways (places/stand.ts → GANGWAY): three lengths of rail
   for (const [a, b] of [[-ww / 2, -GANGWAY.x - GANGWAY.half], [-GANGWAY.x + GANGWAY.half, GANGWAY.x - GANGWAY.half], [GANGWAY.x + GANGWAY.half, ww / 2]] as const) { const L = b - a, mx = (a + b) / 2; put(steel, L, 0.08, 0.08, mx, 1.08, p.railZ); put(steel, L, 0.06, 0.06, mx, 0.6, p.railZ) }
   const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0

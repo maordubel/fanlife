@@ -16,6 +16,7 @@ import {hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {isYellowHex} from '@/lib/isYellow'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {bannedColour} from '@/lib/life/rush-render/colour'
+import {leafPaint} from '@/lib/life/rush-render/look/doorLeaf'
 
 async function clubOf(id: string): Promise<HoodClub> {
   const club = await loadClub(id)
@@ -233,4 +234,12 @@ describe('shell · save', {timeout: 60_000}, () => {
     const st = mem(); writeSettings(st, {sound: false, invert: true, quality: 'lite', reduced: true, music: 0.45, keepAwake: false})
     expect(readSettings(st)).toEqual({sound: false, invert: true, quality: 'lite', reduced: true, music: 0.45, keepAwake: false, perf: false, captions: true, keys: {}, voices: true})
   })
+})
+
+describe('shell · a place\'s door', {timeout: 60_000}, () => {
+  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: no door in the street wears a colour its club never shows`, async () => {
+    const {skin} = await clubOf(id), banned = (h: string) => bannedColour(h, skin)
+    for (const door of ['home', 'kiosk', 'school', 'cafe', 'shop', 'hall', 'bakery', 'club', 'yard', 'bar']) expect(banned(leafPaint(door, banned)), door).toBe(false)
+  })
+  it('every paint banned still leaves a door', () => expect(leafPaint('home', () => true)).toMatch(/^#[0-9a-f]{6}$/))
 })

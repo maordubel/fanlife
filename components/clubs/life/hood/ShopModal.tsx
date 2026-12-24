@@ -21,11 +21,11 @@ import type {SwapView} from '@/lib/life/hood/swapRoom'
 type W = (k: string, extra?: Record<string, string>) => string
 export type ShopMode = {m: 'inspect'; key: string} | {m: 'fitting'} | {m: 'heritage'; i: number} | {m: 'bag'} | {m: 'confirm'} | {m: 'note'; key: string} | {m: 'print'; key: string} | {m: 'swap'}
 
-const label = (w: W, i: Item) => i.type === 'shirt' ? w('hood.shop.item.shirt', {season: i.kit.season}) : w(`hood.shop.item.${i.id}`, {store: w(`hood.store.${i.store}`)})
+const label = (w: W, i: Item) => i.type === 'shirt' ? w('hood.shop.item.shirt', {season: i.kit.season}) : i.type === 'print' ? w(`hood.shop.item.print.${i.garment}`, {design: i.title}) : w(`hood.shop.item.${i.id}`, {store: w(`hood.store.${i.store}`)})
 
 function Picture({i, turned}: {i: Item; turned: boolean}) {
-  return i.type === 'shirt'
-    ? <img className={st.pic} data-turned={turned || undefined} src={i.kit.src} alt="" decoding="async" />
+  return i.type !== 'acc'
+    ? <img className={st.pic} data-turned={turned || undefined} src={i.type === 'shirt' ? i.kit.src : i.src} alt="" decoding="async" />
     : <span className={st.acc} data-acc={i.id} aria-hidden="true" />
 }
 
@@ -64,7 +64,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
           <button type="button" className={st.step + ' min-h-tap'} aria-label={w('hood.shop.next')} onClick={() => step(1)}><Icon n="chevron" /></button>
         </div>
         <dl className={st.tag}>
-          <div><dt>{w('hood.shop.tag.kind')}</dt><dd data-kind={i.type === 'shirt' ? i.kind : 'virtual'}>{w(i.type === 'shirt' ? `hood.shop.kind.${i.kind}` : 'hood.shop.kind.virtual')}</dd></div>
+          <div><dt>{w('hood.shop.tag.kind')}</dt><dd data-kind={i.type === 'shirt' ? i.kind : 'virtual'}>{w(i.type === 'shirt' ? `hood.shop.kind.${i.kind}` : i.type === 'print' ? 'hood.shop.kind.house' : 'hood.shop.kind.virtual')}</dd></div>
           {i.type === 'shirt' && <div><dt>{w('hood.shop.tag.season')}</dt><dd>{i.kit.season}</dd></div>}
           <div><dt>{w('hood.shop.tag.price')}</dt><dd>{w('hood.shop.price', {n: String(i.price)})}</dd></div>
           <div><dt>{w('hood.shop.tag.pocket')}</dt><dd>{w('hood.shop.price', {n: String(store.money)})}</dd></div>
@@ -165,7 +165,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
     if (mode.m === 'confirm') return (
       <LgCard kind="dialog" className="z-[60]" label={w('hood.shop.confirm.title')} kicker={w(`hood.store.${store.id}`)} title={w('hood.shop.confirm.title')} onClose={() => onMode({m: 'bag'})} closeLabel={w('hood.shop.cancel')} life="hood-shop-confirm"
         actions={<><CardBtn quiet onClick={() => onMode({m: 'bag'})} life="hood-shop-cancel">{w('hood.shop.cancel')}</CardBtn><CardBtn primary disabled={!c.ok} onClick={onConfirm} life="hood-shop-ok">{w('hood.shop.confirm')}</CardBtn></>}>
-        <ul className={st.lines}>{c.items.map(i => <li key={i.key}><span>{label(w, i)} · {w(i.type === 'shirt' ? `hood.shop.kind.${i.kind}` : 'hood.shop.kind.virtual')}</span><b>{w('hood.shop.price', {n: String(i.price)})}</b></li>)}</ul>
+        <ul className={st.lines}>{c.items.map(i => <li key={i.key}><span>{label(w, i)} · {w(i.type === 'shirt' ? `hood.shop.kind.${i.kind}` : i.type === 'print' ? 'hood.shop.kind.house' : 'hood.shop.kind.virtual')}</span><b>{w('hood.shop.price', {n: String(i.price)})}</b></li>)}</ul>
         <dl className={st.tag}><div><dt>{w('hood.shop.before')}</dt><dd>{w('hood.shop.price', {n: String(c.before)})}</dd></div><div><dt>{w('hood.shop.total')}</dt><dd>{w('hood.shop.price', {n: String(c.total)})}</dd></div><div><dt>{w('hood.shop.after')}</dt><dd>{w('hood.shop.price', {n: String(c.after)})}</dd></div></dl>
         {!c.ok && c.items.length > 0 && <p className={st.note}>{w('hood.shop.short', {n: String(c.total - c.before)})}</p>}
       </LgCard>

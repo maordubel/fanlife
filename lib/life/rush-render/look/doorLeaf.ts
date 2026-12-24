@@ -6,7 +6,10 @@
 import * as THREE from 'three'
 
 export const LEAF_PAINTS = ['#46645b', '#6a3a30', '#435a70', '#5d4a3c'] as const
-export const leafPaint = (id: string): string => LEAF_PAINTS[[...id].reduce((s, c) => (s * 33 + c.charCodeAt(0)) % 9973, 5) % LEAF_PAINTS.length]!
+/** a door's own paint, among those its club's picture may show (rule 95: no rival's colour on any door) */
+export const leafPaint = (id: string, banned: (hex: string) => boolean = () => false): string => {
+  const own = LEAF_PAINTS.filter(p => !banned(p)), of = own.length ? own : ['#5d5852']
+  return of[[...id].reduce((s, c) => (s * 33 + c.charCodeAt(0)) % 9973, 5) % of.length]! }
 /** the leaf's own parts, as fractions of its width and height from the top: the glass, the panels under it, the plate at its foot */
 export const LEAF = {glass: [0.17, 0.07, 0.66, 0.4], panels: [[0.17, 0.53, 0.66, 0.14], [0.17, 0.71, 0.66, 0.16]], kick: [0.06, 0.91, 0.88, 0.07]} as const
 

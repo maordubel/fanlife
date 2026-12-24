@@ -57,8 +57,9 @@ export function dressThresholds(c: {
   scene: THREE.Scene; doors: readonly Doorway[]; lite: boolean
   keep: <T extends {dispose(): void}>(x: T) => T
   std: (col: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
+  /** a colour the club's picture never shows */ banned?: (hex: string) => boolean
 }): Thresholds {
-  const {keep, std} = c
+  const {keep, std} = c, steel = c.banned?.('#a8222c') ? {leaf: '#4a5058', frame: '#2f343a'} : {leaf: '#a8222c', frame: '#5c1a20'}
   const box = keep(new THREE.BoxGeometry(1, 1, 1)), quad = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))
   const tex = glowTex()
   const glowMat = (col: string) => keep(new THREE.MeshBasicMaterial({color: col, map: tex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}))
@@ -66,12 +67,12 @@ export function dressThresholds(c: {
     wood: {leaf: keep(std('#5a3a24', {roughness: 0.45})), frame: keep(std('#3a2618', {roughness: 0.5})), pane: keep(std('#cfe0e8', {roughness: 0.1, transparent: true, opacity: 0.5}))},
     glass: {leaf: keep(std('#d8e6ee', {roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.28, depthWrite: false})), frame: keep(std('#4a4f58', {roughness: 0.35, metalness: 0.7}))},
     painted: {leaf: keep(std('#6b5a48', {roughness: 0.6})), frame: keep(std('#3a3d44', {roughness: 0.5})), pane: keep(std('#cfe0e8', {roughness: 0.1, transparent: true, opacity: 0.5}))},
-    steel: {leaf: keep(std('#a8222c', {roughness: 0.5, metalness: 0.3})), frame: keep(std('#5c1a20', {roughness: 0.5, metalness: 0.3}))},
+    steel: {leaf: keep(std(steel.leaf, {roughness: 0.5, metalness: 0.3})), frame: keep(std(steel.frame, {roughness: 0.5, metalness: 0.3}))},
   }
   // a drawn leaf wants a street: tests and servers keep the plain board
   const drawn = new Map<string, THREE.Material>(), leafOf = (d: Doorway): THREE.Material => {
     if (d.kind === 'glass' || typeof document === 'undefined') return M(d.kind).leaf
-    const paint = d.kind === 'steel' ? '#a8222c' : d.kind === 'wood' ? '#6a4329' : leafPaint(d.id), key = d.kind + paint
+    const paint = d.kind === 'steel' ? steel.leaf : d.kind === 'wood' ? '#6a4329' : leafPaint(d.id, c.banned), key = d.kind + paint
     let m = drawn.get(key); if (!m) { m = keep(std('#ffffff', {map: keep(leafTexture(paint, d.kind !== 'steel')), roughness: d.kind === 'steel' ? 0.5 : 0.6, metalness: d.kind === 'steel' ? 0.2 : 0})); drawn.set(key, m) }
     return m
   }

@@ -40,13 +40,15 @@ export type ShopDress = {
   lights: THREE.PointLight[]
 }
 
-const PENNANTS = ['#c8102e', '#0b3d91', '#1f7a3a', '#f2f2f2', '#111111', '#7a2a1a', '#e05a1a', '#5a2a82'] as const
+const EVERY = ['#c8102e', '#0b3d91', '#1f7a3a', '#f2f2f2', '#111111', '#7a2a1a', '#e05a1a', '#5a2a82'] as const
 
 export function dressShop(c: ShopCtx): ShopDress {
   const {scene, plan: p, keep, std, rnd} = c
   const fan = p.id === 'fanlife'
   const y = p.y, top = y + p.ceiling, T = 0.16, H = top + 2.6
   const club = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, second = c.banned(c.skin.s) ? '#f3efe6' : c.skin.s
+  // the store's own red, and the cloth of every club on its shelves: a rival's colour gives way to this club's own
+  const HOUSE = c.banned('#c8102e') ? club : '#c8102e', CLOTHS = EVERY.map(x => c.banned(x) ? club : x)
   const L = p.lot, fz = p.frontZ, d = p.dir, D = p.door
   const inward = (z: number, v: number) => z + d * v
 
@@ -92,7 +94,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   const ink = {p: club, s: second}, signM = hangSign({id: fan ? 'fanlife_store' : 'club_store', name: c.sign, ink, night: c.night, x: (L.x0 + L.x1) / 2, y: y + 3.95, z: fz, dir: d, wide: 6, blade: D.x < (L.x0 + L.x1) / 2 ? L.x0 + 1 : L.x1 - 1, keep, box: at})
   into = boxes; scene.add(signM)
   // the awning, striped in the shop's two colours, over the whole front
-  for (let i = 0; i < 13; i++) { const x = L.x0 + 0.5 + i; at(i % 2 ? (fan ? '#c8102e' : second) : (fan ? '#14161a' : club), x, inward(fz, -0.7), 1.0, 1.4, y + 2.95, y + 3.02, 0) }
+  for (let i = 0; i < 13; i++) { const x = L.x0 + 0.5 + i; at(i % 2 ? (fan ? HOUSE : second) : (fan ? '#14161a' : club), x, inward(fz, -0.7), 1.0, 1.4, y + 2.95, y + 3.02, 0) }
   // the door's two glass leaves folded back: the shop is open
   for (const sd of [-1, 1]) { const g = new THREE.Mesh(box, glass); g.scale.set(0.04, 2.3, 0.85); g.position.set(D.x + sd * (D.w / 2 - 0.05), y + 1.15, inward(fz, 0.45)); scene.add(g); at(fw, D.x + sd * (D.w / 2 - 0.05), inward(fz, 0.45), 0.06, 0.9, y + 2.28, y + 2.34) }
 
@@ -123,7 +125,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   { const t = thing('table'); bx(fan ? timber : '#f4f2ee', t, y + 0.8, y + 0.85); for (const [u, v] of [[0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]] as const) at('#2b2f3a', t.x0 + (t.x1 - t.x0) * u, t.z0 + (t.z1 - t.z0) * v, 0.06, 0.06, y, y + 0.8)
     for(let i=0;i<6;i++){
       const x=t.x0+(t.x1-t.x0)*(.2+(i%3)*.3), z=t.z0+(t.z1-t.z0)*(i<3?.28:.72)
-      const colour=fan?PENNANTS[i]!:i%2?second:club, trim=fan?'#eee5d9':i%2?club:second
+      const colour=fan?CLOTHS[i]!:i%2?second:club, trim=fan?'#eee5d9':i%2?club:second
       const layers=2+Math.floor(rnd()*3)
       for(let j=0;j<layers;j++) at(colour,x,z,.49-j*.006,.36,y+.85+j*.047,y+.896+j*.047,(j%2-.5)*.045)
       const h=y+.85+layers*.047
@@ -135,10 +137,10 @@ export function dressShop(c: ShopCtx): ShopDress {
   }
   // the scarf rail: a frame and the scarves hanging long, in the club's colours (FAN LIFE: every club's)
   { const r = thing('scarves'); bx('#2b2f3a', {x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z0 + 0.05}, y, y + 1.85); bx('#2b2f3a', {x0: r.x0, x1: r.x1, z0: r.z1 - 0.05, z1: r.z1}, y, y + 1.85); bx('#9aa0a6', {x0: (r.x0 + r.x1) / 2 - 0.02, x1: (r.x0 + r.x1) / 2 + 0.02, z0: r.z0, z1: r.z1}, y + 1.8, y + 1.84)
-    const n = Math.floor((r.z1 - r.z0) / 0.16); for (let i = 0; i < n; i++) { const z = r.z0 + 0.1 + i * 0.16, col = fan ? PENNANTS[i % PENNANTS.length]! : i % 2 ? second : club; at(col, (r.x0 + r.x1) / 2, z, 0.02, 0.13, y + 0.6, y + 1.8); at(i % 2 ? club : second, (r.x0 + r.x1) / 2 + 0.012, z, 0.005, 0.13, y + 1.2, y + 1.35) } }
+    const n = Math.floor((r.z1 - r.z0) / 0.16); for (let i = 0; i < n; i++) { const z = r.z0 + 0.1 + i * 0.16, col = fan ? CLOTHS[i % CLOTHS.length]! : i % 2 ? second : club; at(col, (r.x0 + r.x1) / 2, z, 0.02, 0.13, y + 0.6, y + 1.8); at(i % 2 ? club : second, (r.x0 + r.x1) / 2 + 0.012, z, 0.005, 0.13, y + 1.2, y + 1.35) } }
   // the cap shelf: three shelves on the right wall, caps on them
   { const s = thing('caps'); for (const h of [1.0, 1.4, 1.8]) { bx(timber, {x0: s.x0, x1: s.x1, z0: s.z0, z1: s.z1}, y + h, y + h + 0.03); for(let z=s.z0+.2;z<s.z1-.1;z+=.36){
-      const x=(s.x0+s.x1)/2, col=fan?PENNANTS[Math.floor(rnd()*PENNANTS.length)]!:rnd()<.5?club:second
+      const x=(s.x0+s.x1)/2, col=fan?CLOTHS[Math.floor(rnd()*CLOTHS.length)]!:rnd()<.5?club:second
       at(col,x,z,.22,.21,y+h+.03,y+h+.117)
       at(col,x,z,.16,.17,y+h+.117,y+h+.155)
       at(col,x-.139,z,.114,.18,y+h+.031,y+h+.053)
@@ -159,7 +161,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   // the stadium model on its plinth: a bowl of stands round a green rectangle
   { const r = thing('model'), cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2; bx('#3a3d44', r, y, y + 0.9); at('#3f7a3a', cx, cz, 0.6, 0.4, y + 0.9, y + 0.92); for (const [dx, dz, w, dd] of [[0, -0.27, 0.8, 0.12], [0, 0.27, 0.8, 0.12], [-0.4, 0, 0.12, 0.54], [0.4, 0, 0.12, 0.54]] as const) at(club, cx + dx, cz + dz, w, dd, y + 0.9, y + 1.02) }
   // the counter: a long box with the shop's front on it, the register and the terminal, the paper bags under it
-  { const r = thing('counter'); bx(fan ? timber : '#f4f2ee', r, y, y + 1.0); bx(fan ? '#c8102e' : club, {x0: r.x0, x1: r.x1, ...zr(d > 0 ? r.z0 : r.z1, d > 0 ? r.z0 - 0.01 : r.z1 + 0.01)}, y + 0.2, y + 0.8); bx('#cfc9bd', {x0: r.x0 - 0.05, x1: r.x1 + 0.05, z0: r.z0 - 0.05, z1: r.z1 + 0.05}, y + 1.0, y + 1.05)
+  { const r = thing('counter'); bx(fan ? timber : '#f4f2ee', r, y, y + 1.0); bx(fan ? HOUSE : club, {x0: r.x0, x1: r.x1, ...zr(d > 0 ? r.z0 : r.z1, d > 0 ? r.z0 - 0.01 : r.z1 + 0.01)}, y + 0.2, y + 0.8); bx('#cfc9bd', {x0: r.x0 - 0.05, x1: r.x1 + 0.05, z0: r.z0 - 0.05, z1: r.z1 + 0.05}, y + 1.0, y + 1.05)
     at('#2b2f3a', r.x0 + 1.9, (r.z0 + r.z1) / 2, 0.42, 0.34, y + 1.05, y + 1.2); at('#1b1d22', r.x0 + 1.9, (r.z0 + r.z1) / 2 + d * 0.08, 0.38, 0.03, y + 1.2, y + 1.48); at('#1b1d22', r.x0 + 3.1, (r.z0 + r.z1) / 2, 0.12, 0.18, y + 1.05, y + 1.2)
     for (let i = 0; i < 3; i++) at('#b89a72', r.x0 + 0.4 + i * 0.3, (r.z0 + r.z1) / 2, 0.24, 0.12, y + 1.05, y + 1.38) }
   // A swap album with loose cards, or the club shop's folded presentation scarf.
@@ -172,7 +174,7 @@ export function dressShop(c: ShopCtx): ShopDress {
         for(let i=0;i<4;i++){
           if(i===3 && side===1) continue
           const u=x+side*(.071+.12*(i%2)), v=z+(i<2?-.07:.07)
-          at(PENNANTS[i+(side>0?4:0)]!,u,v,.095,.126,y+1.105,y+1.117)
+          at(CLOTHS[i+(side>0?4:0)]!,u,v,.095,.126,y+1.105,y+1.117)
           at('#eee6db',u,v-d*.039,.08,.019,y+1.117,y+1.128)
         }
       }
@@ -191,7 +193,7 @@ export function dressShop(c: ShopCtx): ShopDress {
   // the fitting booth: two walls, a curtain in the shop's colour on its rail, a bench and a hook
   { for (const id of ['booth-w', 'booth-back'] as const) bx(fan ? timber : '#f4f2ee', thing(id), y, y + 2.2)
     const f = p.rooms.fitting; bx('#9aa0a6', {x0: f.x0, x1: f.x1, ...zr(inward(fz, 11.05), inward(fz, 11.08))}, y + 2.15, y + 2.18)
-    for (let i = 0; i < 6; i++) at(fan ? '#c8102e' : club, f.x0 + 0.15 + i * 0.22, inward(fz, 11.08), 0.2, 0.06, y + 0.1, y + 2.12, (i % 2 ? 0.15 : -0.15))
+    for (let i = 0; i < 6; i++) at(fan ? HOUSE : club, f.x0 + 0.15 + i * 0.22, inward(fz, 11.08), 0.2, 0.06, y + 0.1, y + 2.12, (i % 2 ? 0.15 : -0.15))
     const seat=thing('fit-seat')
     bx(timber,seat,y+.42,y+.47)
     for(const z of [seat.z0+.09,seat.z1-.09]) at('#352f2d',seat.x0+.3,z,.5,.055,y,y+.42)
@@ -202,8 +204,8 @@ export function dressShop(c: ShopCtx): ShopDress {
   { const b = thing('bench'); bx(timber, b, y + 0.4, y + 0.46); for (const x of [b.x0 + 0.1, b.x1 - 0.15]) bx('#2b2f3a', {x0: x, x1: x + 0.05, z0: b.z0, z1: b.z1}, y, y + 0.4) }
   // FAN LIFE's pennants under the ceiling and the fanzine rack by the door (GOLD_REF_04/05)
   if (fan) {
-    for (let i = 0; i < 9; i++) { const x=L.x0+1.2+i*1.3,z=inward(fz,6); for(let j=0;j<5;j++)at(PENNANTS[i%PENNANTS.length]!,x,z,.48-.09*j,.024,top-.24-.088*j,top-.15-.088*j); at('#514638',x,z,1.31,.026,top-.16,top-.13) }
-    for (let k = 0; k < 4; k++) at(PENNANTS[(k + 2) % PENNANTS.length]!, L.x0 + 0.55, inward(fz, 1.6 + k * 0.32), 0.03, 0.26, y + 0.6 + (k % 2) * 0.4, y + 0.95 + (k % 2) * 0.4)
+    for (let i = 0; i < 9; i++) { const x=L.x0+1.2+i*1.3,z=inward(fz,6); for(let j=0;j<5;j++)at(CLOTHS[i%CLOTHS.length]!,x,z,.48-.09*j,.024,top-.24-.088*j,top-.15-.088*j); at('#514638',x,z,1.31,.026,top-.16,top-.13) }
+    for (let k = 0; k < 4; k++) at(CLOTHS[(k + 2) % CLOTHS.length]!, L.x0 + 0.55, inward(fz, 1.6 + k * 0.32), 0.03, 0.26, y + 0.6 + (k % 2) * 0.4, y + 0.95 + (k % 2) * 0.4)
   }
   }
   // the track lights: rails under the ceiling with heads on them (the room's kit brings its own: these go when it arrives)
@@ -269,7 +271,7 @@ export function dressShop(c: ShopCtx): ShopDress {
      until it comes, and if it never does, the shop drawn here stands as it is */
   let gone = false, kitRoom: RoomKit | null = null, setRoom: ShopSet | null = null
   keep({dispose: () => { gone = true; kitRoom?.dispose(); setRoom?.dispose() }})
-  if (p.set) void loadShopSet(c.lite).then(k => {
+  if (p.set) void loadShopSet(c.lite, 1, c.banned('#c8102e') ? club : null).then(k => {
     if (!k) return
     if (gone) { k.dispose(); return }
     setRoom = k

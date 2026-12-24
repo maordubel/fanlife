@@ -1,0 +1,24 @@
+{"store": "https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com/29032937/",
+ "full": {
+  "leoforos-78": {"subject": "panathinaikos", "art": "a9fc6260-5da4-434f-a7cd-63bedb6fc57f", "tee": "05852581-cf42-45a6-adab-713d8b09d389", "sweat": "50501e53-37eb-4755-a746-18366a82345c", "bucket": "fe0bbffa-9ab2-4eb7-9fd8-fe4fe72c7795"},
+  "neo-faliro-75": {"subject": "olympiacos", "art": "2a96bc7b-e56c-4714-b4a6-6c83f588603c", "tee": "2f5459f0-efac-4cf3-ad2a-889835064f89", "sweat": "a30e9361-553e-49b4-a312-c39b3709dd07", "bucket": "7219dccf-1c58-4e7b-937c-500995bec5e9"},
+  "nea-filadelfeia": {"subject": "aek-athens", "art": "ae78cb77-a86c-4728-afab-27dfa7668537", "tee": "f71ce40e-bbe5-4141-953a-328f35030f04", "sweat": "d5aa20e0-0352-4720-8434-25d0f4ebb285", "bucket": "cb79b30a-7a37-49d2-b040-5eccc959a137"},
+  "green-mountain": {"subject": "maccabi-haifa", "art": "ab5a9a6a-31f6-485f-9a24-c5385b1307e1", "tee": "81e1fca2-fe93-42b6-9f13-cacfb01edf2b", "sweat": "884cdeeb-6b39-4f75-a905-91153e0d826c", "bucket": "01873ec9-297a-4130-a9f4-80f4f0910bfc"},
+  "white-hill": {"subject": "zrinjski-mostar", "art": "7cc7b0c7-3c93-4da9-bf22-c7cc07d8eb2a", "tee": "47fce54e-8099-479e-bcb1-776503264eca", "sweat": "04639339-5c7f-44aa-b5c7-9249038a3bd7", "bucket": "30499df7-bb6a-43f9-b3ea-33013ebd2907"},
+  "the-jungle": {"subject": "celtic", "art": "64398277-6dec-4a9d-8c07-53ff6f19a6c8", "tee": "5fa71e68-5053-42ab-924d-74aac7aab46a", "sweat": "6c41dfac-7b6a-4a59-b45a-21c600def2a8", "bucket": "a33d7a8d-9c77-4253-a8ee-e1d6b152a966"},
+  "millerntor-nights": {"subject": "st-pauli", "art": "31063c44-ed86-4924-a1aa-7a2d6d151e06", "tee": "e6943350-87a9-4457-aaed-598a0ec28018", "sweat": "6b1e1b75-37d3-4db2-a4fc-4b4a11487dcf", "bucket": "2ce0edf8-eef3-4564-8b7a-1a69f247fe53"}
+ },
+ "chest": {
+  "90th-minute": {"art": "04161b1b-6e73-46ac-a8fb-8dc1d76dcc30", "ink": true, "photo": "6b08e7966d0e8a54240422fb/18542/102044/a.jpg?camera_label=front-2"},
+  "football-forever": {"art": "9297a255-f327-40c3-a096-4d94077aab4b", "ink": true, "photo": "6b04361b484f3754d60f2971/18542/102044/a.jpg?camera_label=front-2"},
+  "forever-ground": {"art": "4349ac0a-3fb6-4f25-b42b-b7d8b55e5d39", "photo": "6b0c79e066c9fb541201f2c3/18542/102045/a.jpg?camera_label=back-2"},
+  "the-1312": {"art": "1887602c-a544-4ecf-b7eb-72170d910a2a", "photo": "6b096182f5460aebc708f6f1/18542/102045/a.jpg?camera_label=back-2"},
+  "glory-days": {"art": "5a761ad7-da1e-4e20-a640-67a3dbec12ea", "photo": "6b0bfe213f5b22f96901f601/18540/102045/a.jpg?camera_label=back-2"},
+  "manager-winner": {"art": "38b280be-cdd6-4d00-bc2a-e1accc410784", "photo": "6b0b349b725699232002691b/18542/102044/a.jpg?camera_label=front-2"},
+  "sixties": {"art": "68ed7f29-75ab-4597-ae72-c69fa6ca37c1", "photo": "6b05b97da6c494e9410fd1bc/18542/102044/a.jpg?camera_label=front-2"},
+  "ffl": {"art": "7b383432-3470-411f-afb9-b32647f7b301", "photo": "6b0e2dcdbdb11ce0cd00800e/18540/102045/a.jpg?camera_label=back-2"},
+  "father-to-son": {"art": "369b9451-d774-494e-aee1-e76cbfde5fac", "photo": "6b0931a73ce7bad022077544/18542/102044/a.jpg?camera_label=front-2"},
+  "the-worker": {"art": "1e557964-9361-4206-a0a9-b0bac3a73e3e", "photo": "6b058117255f2587670dec0e/18542/102044/a.jpg?camera_label=front-2"},
+  "red-or-dead": {"art": "1847727c-f8b6-47fe-a25d-0e6d14d92a45", "dark": true, "photo": "6b09e159b6eef24d4500fb4e/18102/102044/a.jpg?camera_label=front-2"},
+  "match-and-fans": {"art": "e5d5f1b2-e8ae-445e-bf00-eb09eed30eec", "photo": "6b08824a7a46fc075d060f6f/18540/102044/a.jpg?camera_label=front-2"}
+ }}

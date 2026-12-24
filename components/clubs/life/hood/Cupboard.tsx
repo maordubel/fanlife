@@ -5,6 +5,7 @@ import type {Cupboard as Model, Kept} from '@/lib/life/hood/cupboard'
 import type {FilmId} from '@/lib/life/hood/film'
 import type {KioskWindow, WardrobeView} from '@/lib/life/hood/wardrobe'
 import type {Art} from '@/lib/life/hood/keepArt'
+import type {ShopThing} from '@/lib/life/hood/shopWear'
 import {Icon} from './Icons'
 import {KeepObject} from './KeepObject'
 import css from './hood.module.css'
@@ -21,7 +22,7 @@ function Tag({w, k}: {w: W; k: Kept}) {
   return <small className={css.lgCupWhen}>{k.year !== null ? w('hood.cup.when', {age: String(k.age), year: String(k.year)}) : w('hood.cup.when.age', {age: String(k.age)})}</small>
 }
 
-export function Cupboard({rounds, w, c, crest, links, onBuy, onFilm, onClose, onTab, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {rounds?: import('react').ReactNode; w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; nameKey: string; look: Art | null; year: number | null; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+export function Cupboard({rounds, w, c, crest, links, onBuy, onFilm, onClose, onTab, shop = [], onShop, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {rounds?: import('react').ReactNode; /** the FAN LIFE store's own line, his (shopWear.ts): a tap puts it on or takes it off */ shop?: readonly ShopThing[]; onShop?: (ref: string) => void; w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; nameKey: string; look: Art | null; year: number | null; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
   useHoldLane()
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
@@ -50,7 +51,7 @@ export function Cupboard({rounds, w, c, crest, links, onBuy, onFilm, onClose, on
             <h2>{w('hood.ward.title')}<small>{ward.lived > 0 ? w('hood.ward.count', {n: String(ward.mine), all: String(ward.lived)}) : ''}</small><a className="min-h-tap" href={links.kits}>{w('hood.ward.kits')}<Icon n="chevron" /></a></h2>
             <i className={sc.bar} aria-hidden="true" />
             <ul className={sc.rail}>
-              {ward.owned.length === 0 && [0, 1, 2].map(n => <li key={`h${n}`} className={sc.ghost} aria-hidden="true"><Hanger /></li>)}
+              {ward.owned.length + shop.length === 0 && [0, 1, 2].map(n => <li key={`h${n}`} className={sc.ghost} aria-hidden="true"><Hanger /></li>)}
               {ward.owned.map(o => (
                 <li key={o.year} data-worn={o.worn ? 'true' : undefined} data-lucky={o.lucky ? 'true' : undefined} data-boxed={o.retired ? 'true' : undefined}>
                   <Hanger /><img src={o.src} alt="" loading="lazy" decoding="async" />
@@ -63,11 +64,18 @@ export function Cupboard({rounds, w, c, crest, links, onBuy, onFilm, onClose, on
                     {ward.owned.filter(x => !x.retired).length > 1 && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={() => onRetire?.(o.year)}>{w('hood.ward.retire')}</button>}</>}
                 </li>
               ))}
+              {shop.map(o => (
+                <li key={o.ref} data-worn={o.worn ? 'true' : undefined} data-life="hood-ward-print">
+                  <Hanger /><img src={o.src} alt="" loading="lazy" decoding="async" />
+                  <b>{w(`hood.shop.item.print.${o.garment}`, {design: o.title})}</b><small>{w('hood.ward.shop')}</small>
+                  <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" aria-pressed={o.worn} onClick={() => onShop?.(o.ref)}>{w(o.worn ? 'hood.ward.off' : 'hood.ward.put')}</button>
+                </li>
+              ))}
               {ward.missing.map(k => { const inWindow = kiosk?.kit.year === k.year
                 return <li key={`m${k.year}`} data-missing={inWindow ? undefined : 'true'} data-window={inWindow ? 'true' : undefined}><Hanger /><img src={k.src} alt="" loading="lazy" decoding="async" /><b>{k.season}</b><small>{w(inWindow ? 'hood.ward.window' : 'hood.ward.missing')}</small>
                   {inWindow && kiosk && <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" disabled={!kiosk.can} onClick={() => onBuy(k.year)}>{kiosk.can ? w('hood.ward.buy', {n: String(kiosk.price)}) : w('hood.ward.window.short', {n: String(kiosk.price - c.money)})}</button>}</li> })}
             </ul>
-            {ward.owned.length === 0 && <p className={sc.invite}>{w('hood.cup.rail.none')}</p>}
+            {ward.owned.length + shop.length === 0 && <p className={sc.invite}>{w('hood.cup.rail.none')}</p>}
             {kiosk && !kiosk.can && <p className={css.lgCupHint}>{w('hood.cup.slip.hint')}</p>}
             {realShop && onRealShop && <p className={css.lgCupHint}><button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-life="hood-real-shop" onClick={onRealShop}>{w('hood.shop.real')}<Icon n="chevron" /></button></p>}
           </section>
