@@ -14,6 +14,8 @@
  *  nearly grown by then: no "small hand"), a crooked knot. Tie it for them; hold the end while they learn; or give them the scarf and stay with his coat open. Who is at
  *  the door is the life's own: his child if the life has one, else the new supporter he met at the ground, alone.
  */
+import {endedAs} from './decided'
+
 export type GestureId = 'long-way' | 'way-home' | 'after-loss' | /** one of the screenplay's chapters, walked into (scenes.ts) */ 'scene' | /** the contact strip (shutter.ts) */ 'print' | /** the away list (trip.ts) */ 'trip'
 export type GestureView = {id: GestureId; kickerKey: string; titleKey: string; sayKey: string; /** what the line names (his money) */ sayArgs?: Record<string, string>; picks: {id: string; key: string; args?: Record<string, string>; icon: 'cloth' | 'coat' | 'rail' | 'knot' | 'hold' | 'give' | 'dial' | 'sit' | 'paper'}[]}
 
@@ -47,7 +49,7 @@ export const comfortFlag = (mission: string) => `comfort:${mission}`
 export type Comfort = 'off' | 'sit' | 'paper'
 export function comfortFor(o: {done: readonly string[]; nights: Readonly<Record<string, {match?: {result?: string} | null} | undefined>>; flags: Readonly<Record<string, unknown>>}): string | null {
   for (let i = o.done.length - 1; i >= 0; i--) { const id = o.done[i]!, n = o.nights[id]; if (!n) continue
-    return n.match?.result === 'lost' && !o.flags[comfortFlag(id)] ? id : null }
+    return endedAs(n as Parameters<typeof endedAs>[0]) === 'lost' && !o.flags[comfortFlag(id)] ? id : null }
   return null
 }
 export const AFTER_LOSS_VIEW: GestureView = {id: 'after-loss', kickerKey: 'hood.gesture.after-loss.kicker', titleKey: 'hood.gesture.after-loss.title', sayKey: 'hood.gesture.after-loss.say',

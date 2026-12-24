@@ -101,12 +101,12 @@ export function fill(tpl: string, v: Record<string, string | null | undefined>):
 }
 
 /** the line a way of knowing says for an event: words come from the caller (words.ts), nothing is built here but the numbers */
-export function liveLine(e: LiveEv, o: {way: Way; club: string; rival: string; word: (key: string) => string; has: (key: string) => boolean; /** the night's final score for the whistle line, our side first */ result?: 'won' | 'lost' | 'drew'}): string {
+export function liveLine(e: LiveEv, o: {way: Way; club: string; rival: string; word: (key: string) => string; has: (key: string) => boolean; /** the night's final score for the whistle line, our side first */ result?: 'won' | 'lost' | 'drew'; /** a level night settled on penalties (decided.ts) */ decided?: 'won' | 'lost' | null; /** the night a draw wins the title (title-night.ts): its whistle is the loudest of the life, never the flat one of a draw */ enough?: boolean}): string {
   const {word} = o, ord = e.minute === null ? null : `${e.minute}${word(ordKey(e.minute))}`
   const tally = !e.sure ? null : e.us > e.them ? word('hood.md.tally.lead') : e.us < e.them ? word('hood.md.tally.behind') : word('hood.md.tally.level')
   const v = {scorer: e.scorer, minute: ord, club: o.club, opponent: o.rival, us: String(e.us), them: String(e.them), tally: tally ? fill(tally, {us: String(e.us), them: String(e.them), club: o.club, opponent: o.rival}) : null}
   if (e.kind === 'half') return fill(word('hood.md.half'), v)
-  if (e.kind === 'end') return fill(word(`hood.md.end.${o.result ?? 'drew'}`), v)
+  if (e.kind === 'end') return fill(word(o.enough && o.result === 'drew' ? 'hood.md.end.title' : o.decided ? `hood.md.end.pens.${o.decided}` : `hood.md.end.${o.result ?? 'drew'}`), v)
   if (e.kind === 'against') return fill(word(`hood.md.${o.way}.them`), v)
   const base = `hood.md.${o.way}.us`, key = e.scorer && e.minute !== null && e.sure && o.has(`${base}.full`) ? `${base}.full` : e.scorer ? `${base}.part` : `${base}.anon`
   return fill(word(key), v)

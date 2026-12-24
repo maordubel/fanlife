@@ -13,6 +13,7 @@ import {slateDate} from '@/lib/life/watch/slate'
 import {clubShown} from '@/lib/life/hood/i18n/archive'
 import {screenLang} from '@/lib/life/hood/lang'
 import {played,sayOf,type RumbleRecord} from '@/lib/life/hood/rumbleTable'
+import {Icon} from './Icons'
 import css from './ClubBreak.module.css'
 
 const title=(k:Round['kind'])=>w('hood.break.title.'+k)
@@ -56,7 +57,7 @@ export function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...jou
   return <dialog ref={ref} dir="ltr" data-life="club-break" className={css.game} aria-label={title(r.kind)} onCancel={e=>{e.preventDefault();back()}} onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
     <section className={css.inner} data-motion={!reduced} data-club={shelf.club} data-mode={r.kind} style={{'--club':colour??'var(--life-scene-brand-default)'} as React.CSSProperties}>
       {r.kind!=='rumble'&&<header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{name}</small><h2>{title(r.kind)}</h2></div>
-        <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}>×</button></header>}
+        <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}><Icon n="close"/></button></header>}
       {r.kind==='rumble'?<Cafe club={shelf.club} back={back} {...journal}/>:
       r.kind==='legends'?<Legends men={r.men} {...journal} back={back}/>:
       r.kind==='cow'?<Mystery round={r} back={back}/>:
@@ -254,7 +255,7 @@ function Cafe({club,paid,save,rival,record,year,back}:Journal&{club:string;back:
   return <><header className={css.slate} data-life="cafe-table">
       {rival&&record?<p className={css.tally} aria-label={w('hood.break.cafe.tally',{you:String(record.w),them:String(record.l),name:rival})}><span>{w('hood.break.cafe.you')}</span><b dir="ltr">{record.w}<i>:</i>{record.l}</b><span>{rival}</span></p>
         :<h2>{title('rumble')}</h2>}
-      <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}>×</button>
+      <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}><Icon n="close"/></button>
       <p className={css.word}>{rival&&record?w(said):null}<small role="status">{result||w(paid?'hood.break.cafe.paid':'hood.break.cafe.earn')}{rival&&record&&played(record)>0&&record.us!==null?' · '+w('hood.break.cafe.last',{score:record.us+'–'+record.them}):''}</small></p>
     </header>
     {!dealt&&<p className={css.dealing} role="status">{w('hood.break.cafe.dealing')}</p>}

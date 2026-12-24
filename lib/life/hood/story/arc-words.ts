@@ -295,7 +295,7 @@ const EN = {
   'story.m.the-week.a.the-shift': 'Take the shift', 'story.m.the-week.a.the-delivery': 'Do the deliveries', 'story.m.the-week.aftermath': 'Tired, and paid.', 'story.s.the-week.kiosk': '“Cash or the drawer? The drawer. You’ll only spend it.”',
   'story.m.midweek-game.title': 'Midweek', 'story.m.midweek-game.offer': '“Five a side on Wednesday. Our knees aren’t what they were.”', 'story.m.midweek-game.again': '“Wednesday.”', 'story.m.midweek-game.done': '“Same time next week. If we can walk.”',
   'story.m.midweek-game.a.play': 'Play', 'story.m.midweek-game.a.ref-it': 'Referee the kids’ game first', 'story.m.midweek-game.aftermath': 'Sore in the morning.', 'story.s.midweek-game.mate': '“Still in goal. Some things don’t change.”',
-  'story.m.sunday-call.title': 'Sunday', 'story.m.sunday-call.offer': '“Ring your father. Or better, come round.”', 'story.m.sunday-call.again': '“Sunday. Your father.”', 'story.m.sunday-call.done': '“He talked about the match for an hour. He was happy.”',
+  'story.m.sunday-call.title': 'Sunday', 'story.m.sunday-call.offer': '“You’ve got my number. You’ve got my address. Pick one.”', 'story.m.sunday-call.again': '“Sunday. Your father.”', 'story.m.sunday-call.done': '“He talked about the match for an hour. He was happy.”',
   'story.m.sunday-call.a.ring': 'Ring him', 'story.m.sunday-call.a.visit': 'Go round', 'story.m.sunday-call.aftermath': 'The same old stories, a little different every time.', 'story.s.sunday-call.dad': '“Did you see the second half? Never mind. Let me tell you.”',
 
   /* ---------- YOUR TURN ---------- */
@@ -311,11 +311,11 @@ const EN = {
   /* the-armchair */
   'story.m.the-armchair.title': 'The Armchair',
   'story.m.the-armchair.offer': '“You don’t get to the ground much these days. I know. Work, the little one. Come and watch it with me on the television.”',
-  'story.m.the-armchair.again': '“The armchair’s free. The other one, not mine.”', 'story.m.the-armchair.done': '“That was nice. Just sitting.”',
+  'story.m.the-armchair.again': '“The armchair’s free. The other one, not mine.”', 'story.m.the-armchair.done': '“I said nobody breathe till half-time. I heard you breathe.”',
   'story.m.the-armchair.a.sit-with-dad': 'Sit with Dad', 'story.m.the-armchair.a.read-it-later': 'Read the report later, then talk about it', 'story.m.the-armchair.a.bring-the-little-one': 'Bring the little one round',
   'story.m.the-armchair.c': 'Dad calls a player by the name of somebody who retired long ago.',
   'story.m.the-armchair.c.correct-him': 'Correct him, gently', 'story.m.the-armchair.c.let-him': 'Let him',
-  'story.m.the-armchair.aftermath': 'Some seasons the ground is far away and the armchair is enough.',
+  'story.m.the-armchair.aftermath': 'The remote is still in his hand when he nods off. You watch the rest with the sound down.',
   'story.s.the-armchair.neighbour': '“Bring them round after. I’ll keep the biscuits out of reach.”', 'story.s.the-armchair.dad': '“Remote’s mine. It always was. Sit down.”',
   /* their-first */
   'story.m.their-first.title': 'Their First',
@@ -335,7 +335,7 @@ const EN = {
   'story.m.dads-last-away.c.turn-back': 'Turn back, and listen on the radio together', 'story.m.dads-last-away.c.slowly-on': 'Carry on, slowly',
   'story.m.dads-last-away.aftermath': 'A receipt from a roadside stop: two teas, one sandwich, shared.',
   'story.s.dads-last-away.drive': '“Is that tea? Then drive like it.”',
-  'story.s.dads-last-away.kiosk': '“The coach? I’ll find you two seats near the front. Near the door.”', 'story.s.dads-last-away.mate': '“Your dad? Away? I’m coming. I’d come for him even if not for you.”', 'story.s.dads-last-away.after': '“Wherever we got to, we got there together. That was the point.”',
+  'story.s.dads-last-away.kiosk': '“The coach? I’ll find you two seats near the front. Near the door.”', 'story.s.dads-last-away.mate': '“Your dad? Away? I’m coming. I’d come for him even if not for you.”', 'story.s.dads-last-away.after': '“Ask me tomorrow what the score was. I’ll tell you about the sandwich.”',
   /* their-saturday */
   'story.m.their-saturday.title': 'Their Saturday',
   'story.m.their-saturday.offer': '“Your little one has a match of their own on Saturday. Same time as yours. They asked if you’re coming. I said I’d ask.”',
@@ -343,7 +343,7 @@ const EN = {
   'story.m.their-saturday.a.go-to-theirs': 'Go to theirs', 'story.m.their-saturday.a.radio-in-one-ear': 'Theirs, with a radio in one ear', 'story.m.their-saturday.a.swap-with-dad': 'Ask Dad to go to theirs for you',
   'story.m.their-saturday.c': 'Before every kick they look along the touchline for you.',
   'story.m.their-saturday.c.wave': 'Wave so they can see you', 'story.m.their-saturday.c.their-name': 'Shout their name, far too loudly',
-  'story.m.their-saturday.aftermath': 'The scarf does not choose for them. They will choose. You were there for it.',
+  'story.m.their-saturday.aftermath': 'Mud to the knees. They don’t ask how your match ended. It takes you till dinner to remember you had one.',
   'story.s.their-saturday.dad': '“I’ll go. I’ll stand in the cold for them. I did it for you.”', 'story.s.their-saturday.after': '“Same time next week. Bring the loud voice. Actually, don’t.”',
   /* the-empty-seat */
   'story.m.the-empty-seat.title': 'The Empty Seat',
@@ -377,9 +377,9 @@ const EN = {
   /* nobody-went-home */
   'story.m.nobody-went-home.title': 'The Night Nobody Went Home',
   'story.m.nobody-went-home.offer': '“Big night. Bring the little one, they’re old enough. If it goes our way, hold on to them.”',
-  'story.m.nobody-went-home.again': '“Tonight. Hold on to them.”', 'story.m.nobody-went-home.done': '“You found each other. That’s the bit that matters.”',
+  'story.m.nobody-went-home.again': '“Tonight. Hold on to them.”', 'story.m.nobody-went-home.done': '“You can let go of the hand now. No? No.”',
   'story.m.nobody-went-home.a.the-old-step': 'From the old step', 'story.m.nobody-went-home.a.the-fence': 'Down by the fence', 'story.m.nobody-went-home.a.ring-them': 'Ring them when you lose them',
-  'story.m.nobody-went-home.c': 'At the whistle nobody leaves. In the noise you lose the little one for a long minute.',
+  'story.m.nobody-went-home.c': 'At the whistle nobody leaves. You turn round and the little one isn’t there. One minute. It has never been this loud.',
   'story.m.nobody-went-home.c.lift-them': 'Find them and lift them up', 'story.m.nobody-went-home.c.the-old-crew': 'Find them, then find the old crew',
   'story.m.nobody-went-home.aftermath': 'A blade of grass pressed in a programme. Too big to carry now, and asleep on your shoulder all the same.',
   'story.s.nobody-went-home.after': '“Was that you? On the radio, in all that? I heard you from the balcony.”',
@@ -397,10 +397,10 @@ const EN = {
   'story.m.handed-on.offer': '“Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.”',
   'story.m.handed-on.again': '“The Box. Bring it down.”', 'story.m.handed-on.done': '“There. That’s how it goes. That’s how it always went.”',
   'story.m.handed-on.a.the-scarf': 'Start with the scarf', 'story.m.handed-on.a.walk-it-with-them': 'Walk them past every place first', 'story.m.handed-on.a.let-them-choose': 'Let them choose one thing',
-  'story.m.handed-on.c': 'They hold up the scarf. “Was this yours first?”',
+  'story.m.handed-on.c': 'They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.”',
   'story.m.handed-on.c.give-it': 'Tell them, and give it', 'story.m.handed-on.c.keep-it-for-later': 'Say it can wait until they ask again',
-  'story.m.handed-on.aftermath': 'On the shelf there is an empty space now, and you know exactly what was there.',
-  'story.s.handed-on.choose': '“Let them pick. Your dad let you pick, once. You picked the noisy one.”', 'story.s.handed-on.after': '“His father gave him a box like that. Smaller. Same idea.”',
+  'story.m.handed-on.aftermath': 'It went round you twice. Round them it goes once: they are as tall as you now. On the shelf, a gap the size of a scarf.',
+  'story.s.handed-on.choose': '“Let them pick. Your dad let you pick, once. You picked the noisy one.”', 'story.s.handed-on.after': '“Your dad’s box had three things in it. A ticket, a coat button, a chewed programme. He called it plenty.”',
   /* adult small jobs */
   'story.m.dads-stories.title': 'His Stories', 'story.m.dads-stories.offer': '“I keep telling the same stories. Somebody ought to keep them.”', 'story.m.dads-stories.again': '“The stories. Before I forget the good bits.”', 'story.m.dads-stories.done': '“There. Now they’re yours to get wrong.”',
   'story.m.dads-stories.a.write-them': 'Write them down', 'story.m.dads-stories.a.tape-them': 'Record them', 'story.m.dads-stories.aftermath': 'His voice, kept. Every exaggeration intact.', 'story.s.dads-stories.dad': '“And then. No, wait. Start again. It was raining.”',
@@ -486,7 +486,7 @@ const EN = {
   'story.m.the-way-home.offer.kept': '“You locked up again. Come on, the old way home.”',
   'story.m.the-way-home.again': '“The old way. Ready?”', 'story.m.the-way-home.done': '“Here we are.”',
   'story.m.the-way-home.a.the-old-route': 'The route you learned at eight', 'story.m.the-way-home.a.slowly': 'Slowly, talking',
-  'story.m.the-way-home.c': 'The corner where you first waited. Somebody is waiting there now.',
+  'story.m.the-way-home.c': 'The corner where you first waited. A kid stands there now, checking every coat that goes by.',
   'story.m.the-way-home.c.stop-at-the-corner': 'Stop a minute', 'story.m.the-way-home.c.straight-home': 'Nod, and walk on',
   'story.m.the-way-home.aftermath': 'At your door, a child with a crooked knot.',
   'story.s.the-way-home.mate': '“Remember when you couldn’t see over this wall?”',
@@ -499,9 +499,9 @@ const EN = {
   'story.m.gang-results.title': 'Every Result', 'story.m.gang-results.offer': '“Go on. Any season. I’ll tell you how it went.”', 'story.m.gang-results.again': '“Test me.”', 'story.m.gang-results.done': '“Told you.”',
   'story.m.gang-results.a.test-him': 'Test him at school', 'story.m.gang-results.a.the-notebook': 'Buy him a notebook for it', 'story.m.gang-results.aftermath': 'He knows every one. Nobody asks how.',
   'story.s.gang-results.test': '“Ask harder ones.”', 'story.s.gang-results.after': '“Write that down. One day nobody else will remember.”',
-  'story.m.gang-after-loss.title': 'After a Loss', 'story.m.gang-after-loss.offer': '“Everybody’s gone quiet since the final whistle. Help me get them laughing.”', 'story.m.gang-after-loss.again': '“They’re still quiet.”', 'story.m.gang-after-loss.done': '“There. Same time next week.”',
-  'story.m.gang-after-loss.a.the-joke': 'Let him do the joke', 'story.m.gang-after-loss.a.chips-for-all': 'Chips for everybody', 'story.m.gang-after-loss.aftermath': 'Nobody goes home alone after a loss.',
-  'story.s.gang-after-loss.joke': '“What’s worse than that? Being them.”', 'story.s.gang-after-loss.after': '“See? Still a gang.”',
+  'story.m.gang-after-loss.title': 'After a Loss', 'story.m.gang-after-loss.offer': '“Nobody’s said a word since the whistle. Nobody’s gone home, either. Give me a hand here.”', 'story.m.gang-after-loss.again': '“They’re still quiet.”', 'story.m.gang-after-loss.done': '“There. Same time next week.”',
+  'story.m.gang-after-loss.a.the-joke': 'Hum the first line, quietly', 'story.m.gang-after-loss.a.chips-for-all': 'Chips for everybody', 'story.m.gang-after-loss.aftermath': 'Nobody goes home alone after a loss.',
+  'story.s.gang-after-loss.joke': '“Quietly. Just so we know where everybody is.”', 'story.s.gang-after-loss.after': '“See? Still a gang.”',
   'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
   // what the crew's games left with him (ultras.ts), said by the people years later
   'story.mem.close.let-go': 'He takes the little hand before you can. “This one I do not let go of either.”',

@@ -96,7 +96,7 @@ export const FOUND: readonly Chapter[] = [
 export const FOUND_ACTS: Readonly<Record<string, ActId>> = {
   ...FAMEND.acts,
   [s('found-yeses', 'table')]: 'three-yeses', [s('found-yeses', 'cashbook')]: 'three-yeses',
-  [s('found-whistle', 'kit')]: 'spot-the-shirt', [s('found-whistle', 'key')]: 'spot-the-shirt',
+  [s('found-whistle', 'kit')]: 'spot-the-shirt', [s('found-whistle', 'key')]: 'pocket-check',
 }
 
 /** the founding is Hapoel Tel Aviv's own path: open only on that club's track */

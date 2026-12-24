@@ -24,10 +24,10 @@ export const BIOS: readonly Bio[] = [
   {id: 'kiosk', code: 'BIO-02', age: 11, giver: ['kiosk', 'kiosk'], place: 'kiosk', opens: ['T01', 'JOB09', 'JOB27', 'JOB03', 'JOB18', 'JOB25', 'JOB20', 'JOB13', 'T05', 'T22', 'R-OWNER']},
   {id: 'crew', code: 'BIO-03', age: 16, giver: ['mate', 'mate'], place: 'corner', opens: ['T01', 'JOB07', 'T15', 'JOB18', 'JOB20', 'JOB15', 'JOB03', 'JOB06', 'T11', 'T26', 'R-TER']},
   {id: 'maker', code: 'BIO-04', age: 16, giver: ['mate', 'mate'], place: 'school', opens: ['T01', 'T15', 'JOB10', 'JOB11', 'JOB14', 'JOB20', 'JOB24', 'JOB08', 'JOB16', 'JOB17', 'T14', 'R-CREATE']},
-  {id: 'hall', code: 'BIO-05', age: 7, giver: ['efi', 'neighbour'], place: 'school', opens: ['T01', 'JOB14', 'JOB21', 'JOB20', 'JOB09', 'JOB02', 'JOB19', 'T16', 'T19', 'R-COMM']},
+  {id: 'hall', code: 'BIO-05', age: 9, giver: ['efi', 'neighbour'], place: 'school', opens: ['T01', 'JOB14', 'JOB21', 'JOB20', 'JOB09', 'JOB02', 'JOB19', 'T16', 'T19', 'R-COMM']},
   {id: 'music', code: 'BIO-06', age: 17, giver: ['keren', 'neighbour'], place: 'school', opens: ['T01', 'JOB24', 'JOB11', 'JOB27', 'JOB03', 'JOB22', 'JOB04', 'T12', 'T17', 'R-CREATE']},
   {id: 'away', code: 'BIO-07', age: 18, giver: ['mate', 'mate'], place: 'corner', opens: ['T01', 'JOB22', 'JOB12', 'T10', 'JOB15', 'JOB23', 'JOB18', 'T09', 'T21', 'R-ABROAD', 'R-WAY', 'R-DIST']},
-  {id: 'family', code: 'BIO-08', age: 16, giver: ['dad', 'dad'], place: 'home', opens: ['T01', 'T04', 'JOB07', 'JOB18', 'T07', 'JOB03', 'T18', 'T02', 'T03', 'T20', 'T23', 'T24', 'T25']},
+  {id: 'family', code: 'BIO-08', age: 17, giver: ['dad', 'dad'], place: 'home', opens: ['T01', 'T04', 'JOB07', 'JOB18', 'T07', 'JOB03', 'T18', 'T02', 'T03', 'T20', 'T23', 'T24', 'T25']},
 ]
 export const leanFlag = (b: BioId) => `bio:lean:${b}`
 export const bioFlag = (b: BioId) => `bio:${b}`
@@ -57,9 +57,9 @@ const BEATS: Readonly<Record<BioId, {ways: [string, ReturnType<typeof go>[]][]; 
 
 /** each beat's real act, opened by its step line (`index.ts → actAfterSay`) */
 export const BIO_ACTS: Readonly<Record<string, import('./types').ActId>> = {
-  [sw('yard', 'trials')]: 'combo-two', [sw('kiosk', 'ledger')]: 'spot-the-shirt', [sw('kiosk', 'tin')]: 'spot-the-shirt', [sw('crew', 'follow')]: 'find-my-people',
-  [sw('maker', 'drum')]: 'tifo-mosaic', [sw('hall', 'chairs')]: 'four-sightlines', [sw('music', 'soundcheck')]: 'terrace-echo', [sw('away', 'manifest')]: 'last-bus',
-  [sw('family', 'step')]: 'radio-dial', [sw('family', 'table')]: 'radio-dial',
+  [sw('yard', 'trials')]: 'combo-two', [sw('kiosk', 'ledger')]: 'ticket-desk', [sw('kiosk', 'tin')]: 'packet-open', [sw('crew', 'follow')]: 'find-my-people',
+  [sw('maker', 'drum')]: 'encore-beat', [sw('hall', 'chairs')]: 'shirt-rescue', [sw('music', 'soundcheck')]: 'terrace-echo', [sw('away', 'manifest')]: 'ticket-desk',
+  [sw('family', 'step')]: 'four-sightlines', [sw('family', 'table')]: 'radio-dial',
 }
 
 /** the eight beats as small jobs: open only on a life that leans that way, once */
@@ -67,7 +67,8 @@ export const BIO_MISSIONS: readonly Mission[] = BIOS.map(b => {
   const beat = BEATS[b.id], id = bioMissionId(b.id)
   return {
     id, kind: 'side', stage: b.age >= 13 ? 'teen' : 'child', age: b.age, giver: b.giver[1], place: b.place, day: 'any',
-    needs: {has: [leanFlag(b.id)], not: [bioFlag(b.id)]},
+    // (he folds the hall's chairs after he has found its door; one trial at the yard per life, whichever road reached it first)
+    needs: {has: [leanFlag(b.id)], not: [bioFlag(b.id), ...(b.id === 'yard' ? ['story:done:m08-dust-pitch', 'story:done:train-two-names'] : [])]},
     approaches: beat.ways.map(([w, steps]) => ({id: w, steps, effects: [sf(b.code, 'way', w)]})),
     complication: {choices: beat.turn.map(c => ({id: c, effects: [sf(b.code, 'turn', c)]}))},
     converge: talk(b.giver[1], sw(b.id, 'end')),

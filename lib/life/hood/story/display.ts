@@ -8,7 +8,7 @@ import {CLOTH_ROLL} from '../acts3d/cloth'
 import {MOSAIC_RAISE} from '../acts3d/mosaic'
 import type {ActId} from './script/types'
 
-export const HIS_DISPLAY: readonly string[] = ['the-banner/buy-paint', 'ul02-marker/banner', 'ul05-banner/own-design', 'stp-ink-runs/stencil', 'home-two-bars/the-phrase', 'the-end/carry', 'r-ter-s3/carry-it-in']
+export const HIS_DISPLAY: readonly string[] = ['the-banner/buy-paint', 'ul02-marker/banner', 'ul05-banner/own-design', 'stp-ink-runs/stencil', 'the-end/carry', 'r-ter-s3/carry-it-in']
 /** the acts that show his drawing: the renderer is handed it before they open */
 export const SHOWS_IT: readonly string[] = [CLOTH_ROLL, MOSAIC_RAISE, 'banner-crew', 'press-night']
 /** does he draw before this one? `ultra`: the end asked him for the display of the day (story/ultras.ts) */

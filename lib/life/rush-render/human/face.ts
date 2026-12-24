@@ -32,6 +32,26 @@ export function moodRow(m: Mood): Float32Array {
 }
 export const MOOD_ROWS: Record<Mood, Float32Array> = {neutral: moodRow('neutral'), warm: moodRow('warm'), smile: moodRow('smile'), laugh: moodRow('laugh'), worried: moodRow('worried'), proud: moodRow('proud'), surprised: moodRow('surprised')}
 
+/**
+ * THE PLAYER'S FACE, HELD FROM OUTSIDE (the act where he holds his own face straight: `acts/face.ts`). A mood moves the
+ * whole face; there a corner of the mouth, one brow or one lid moves alone. The picture writes here every frame it is
+ * drawn and `poseHuman` spends it, so a picture that is gone lets go of the face by itself. Only the player is held.
+ */
+export const HELD_FACE = {
+  /** poses left before the hold goes stale */
+  left: 0,
+  /** a value for every unit that is held (over 1: further than the sculpt); under zero the unit is his own */
+  row: new Float32Array(UNITS.length).fill(-1),
+  /** where his eyes go, added to their own small movements (-1 … 1) */
+  eyeX: 0, eyeY: 0,
+  /** where his eyes must be, in metres from his own feet (a lens waits there whatever body his age gives him); null: where they are */
+  eyes: null as {y: number; z: number} | null,
+  /** the scarf he came in is in his bag (among the other side's people) */
+  bare: false,
+  /** read back: how far his body was raised for it */
+  raised: 0,
+}
+
 /** the mouth shapes a line goes through, in an order that reads as speech (open, spread, round, closed …) */
 export const VISEMES: readonly Unit[] = ['viseme_aa', 'viseme_E', 'viseme_PP', 'viseme_O', 'viseme_I', 'viseme_SS', 'viseme_aa', 'viseme_U', 'viseme_FF', 'viseme_E', 'viseme_O', 'viseme_PP']
 const hash = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x) }

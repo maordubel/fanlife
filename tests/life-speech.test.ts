@@ -7,7 +7,8 @@ import {HOOD_WORDS} from '@/lib/life/hood/words'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
 import {SPEECH_WORDS} from '@/lib/life/hood/speech/words'
-import {ANSWERS, PASSES, STAGED, STAND_TALKS} from '@/lib/life/hood/speech/staged'
+import {ANSWERS, PASSES, spokenBy, STAGED, STAND_TALKS} from '@/lib/life/hood/speech/staged'
+import {LINES} from '@/lib/life/hood/speech/staged-lines'
 import {backlog} from '@/lib/life/hood/speech/audit'
 import {beatsOf, fits, groupsOf, onGlass, paceMs, plain, runMs, snug, SPEECH, splitLine, wordsOf} from '@/lib/life/hood/speech/speech'
 import {balloon, headRect, place, type Mouth, type Rect} from '@/lib/life/hood/speech/balloon'
@@ -40,6 +41,14 @@ describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
   })
   it('a conversation is not a speech: nobody holds the floor for four beats in a row', () => {
     for (const [k, bs] of Object.entries(STAGED)) for (let i = 3; i < bs.length; i++) expect(new Set(bs.slice(i - 3, i + 1).map(b => b.who)).size, k).toBeGreaterThan(1)
+  })
+  it('a story line in beats is said by whoever the script gives it to, and the teller tells what nobody says', () => {
+    for (const [k, bs] of Object.entries(LINES)) {
+      expect(new Set(bs.map(b => b.who)), k).toEqual(new Set([/^[“"]/.test(ALL[k]!) ? 'them' : 'n']))
+      expect(bs.length, k).toBeGreaterThan(1)
+      expect(spokenBy(bs, 'barry').some(b => b.who === 'them'), k).toBe(false)
+    }
+    expect(readFileSync('components/clubs/life/hood/Talk.tsx', 'utf8')).toMatch(/staged \? spokenBy\(staged, speaker\)/)
   })
   it('the answers never tell him which is right: no answer carries a mark, a colour or a warning', () => {
     for (const a of Object.values(ANSWERS)) expect(Object.keys(a).every(k => ['key', 'act', 'prop', 'as', 'reply'].includes(k))).toBe(true)

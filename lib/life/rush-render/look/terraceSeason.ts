@@ -1,3 +1,4 @@
+import {headFont} from '../../type'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import * as T from 'three'
 import {READY} from '@/lib/life/hood/ready'
@@ -110,7 +111,7 @@ export function terraceSeason(c: StandCtx) {
   const fg=texture.getContext('2d')!
   fg.fillStyle=red;fg.fillRect(0,0,512,320);fg.fillStyle=ivory
   fg.fillRect(0,47,512,23);fg.fillRect(0,250,512,23)
-  fg.textAlign='center';fg.font='italic 900 142px Arial';fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
+  fg.textAlign='center';fg.font=headFont(142);fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
   const cloth=keep(new T.CanvasTexture(texture));cloth.colorSpace=T.SRGBColorSpace
   const flagMat=keep(new T.MeshStandardMaterial({map:cloth,side:T.DoubleSide,roughness:.9,emissive:red,emissiveIntensity:.07}))
   const textiles=[flagMat]
@@ -248,7 +249,7 @@ export function terraceSeason(c: StandCtx) {
         cg.fillStyle=j%2?ivory:red;cg.fillRect(x,y,w,28)
         cg.fillStyle=j%2?red:ivory
         cg.fillRect(x,y+2,w,2);cg.fillRect(x,y+24,w,2)
-        cg.font='bold 17px sans-serif';cg.textAlign='center'
+        cg.font=headFont(17);cg.textAlign='center'
         cg.fillText(athens?(j%2?'ΠΑΟ':'ΘΥΡΑ 13'):(j%2?'HTA':'שער 5'),x+w/2,y+20)
         cg.textAlign='start'
       }
@@ -423,9 +424,9 @@ export function terraceSeason(c: StandCtx) {
         ctx.drawImage(photo,166-w*scale/2,128-h*scale/2,w*scale,h*scale);ctx.restore()
       }
       ctx.fillStyle=ivory;ctx.textAlign='center'
-      ctx.font='italic 900 39px sans-serif';ctx.fillText('LIFE',410,58)
-      ctx.font=endView?'900 110px sans-serif':'900 36px sans-serif';ctx.fillText(endView?(athens?'13':'5'):'FAMILY',410,159,164)
-      ctx.font='bold 22px sans-serif';ctx.fillText(athens?'ΛΕΩΦΟΡΟΣ':'בלומפילד',410,217,162)
+      ctx.font=headFont(39);ctx.fillText('LIFE',410,58)
+      ctx.font=endView?headFont(110):headFont(36);ctx.fillText(endView?(athens?'13':'5'):'FAMILY',410,159,164)
+      ctx.font=headFont(22);ctx.fillText(athens?'ΛΕΩΦΟΡΟΣ':'בלומפילד',410,217,162)
       ink.needsUpdate=true
     }
     paint()

@@ -1,10 +1,10 @@
 'use client'
 /**
- * LIFE · THE GLASS SHELL — the frame of an act played in the street (acts3d). The street is the whole screen and the hand
- * plays on it: nothing covers the picture but a scoreboard at the top edge and, where an act needs one, a round button
+ * LIFE · THE GLASS SHELL — the one frame of every act: played in the street (acts3d) or on a table, a stand, a road drawn
+ * close up (ActCard). The picture is the whole screen and the hand plays on it: nothing covers the picture but a scoreboard at the top edge and, where an act needs one, a round button
  * under the thumb. One line of instruction, only while it teaches something. Whoever cannot draw or swipe turns on
  * "Play with buttons" in the pause card (kept on the device) and gets every control as a button; Assist plays the move.
- * The canvas and card acts keep the ticket stub (`ActShell`); the flow, the words and the data-life marks are the same.
+ * The flow, the icons and the saved picture are in `ActShell.tsx`.
  */
 import {useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode} from 'react'
 import type {Cue} from '@/lib/life/hood/acts/touchGuide'
@@ -18,7 +18,9 @@ type W = (k: string, extra?: Record<string, string>) => string
 export type GlassControl = {id: string; label: string; hold?: boolean; value: number | null; /** on the glass for everyone, not only when he plays with buttons */ thumb?: boolean; keys?: string}
 const BUTTONS_KEY = 'fanlife.life.acts.buttons.v1'
 
-export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, band, streak = 0, outcome, canRetry, reduced = false, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, line, controls, onControl}: {
+/** two thoughts in one line are two lines when they do not fit: the point between them never hangs at a line's edge */
+const lined = (t: string, max: number) => (t.length > max && t.includes(' · ') ? t.split(' · ').map(x => <span key={x}>{x}</span>) : t)
+export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, band, streak = 0, outcome, canRetry, reduced = false, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, line, controls, onControl, gesture = false}: {
   w: W; act: ActId; stage?: ActStage; flow: ReturnType<typeof useActFlow>; hud: ShellHud; cue: Cue
   /** the line is worth reading now (the first ball, his turn, a choice); else the picture is left alone */
   teach: boolean
@@ -26,6 +28,8 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   playfield: ReactNode; tapLabel: string; onTap: () => void; onRetry: () => void; onContinue: () => void; onLeave: () => void; hint?: string | null
   /** the entry film's words: one short line on each cut, never read out and never twice */
   line?: string | null
+  /** his hand on the picture is the whole game (ActCard): its buttons come only with "Play with buttons" */
+  gesture?: boolean
   controls: readonly GlassControl[]; onControl: (id: string, on: boolean, cancelled?: boolean) => void
 }) {
   const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
@@ -40,7 +44,10 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   }, [flow.paused, flow.setPaused]) // eslint-disable-line react-hooks/exhaustive-deps
   const title = w(`story.act.${act}.title`), stars = outcome && !outcome.none ? starsOf(outcome.tier) : 0, stat = outcome ? (outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})) : ''
   const live = phase === 'play', shown = controls.filter(c => c.thumb || buttons)
-  const moves = cue.actions && (buttons || cue.actions.length === 1) ? cue.actions : null
+  const moves = cue.actions && (buttons || (!gesture && cue.actions.length === 1)) ? cue.actions : null
+  // a held button that is taken off the glass under his finger gets no release of its own: the hold is cancelled, never left on
+  const down = useRef(new Set<string>()), ids = shown.map(c => c.id).join(' ')
+  useEffect(() => { const here = ids.split(' '); for (const id of down.current) if (!here.includes(id)) { down.current.delete(id); onControl(id, false, true) } }, [ids]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className={css.shell} data-read={phase === 'intro' || phase === 'result' ? '' : undefined} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} aria-label={title}>
       <div className={css.field} data-life="act-field">
@@ -56,7 +63,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
             <Score w={w} hud={hud} streak={streak} reduced={reduced} />
             <button ref={help} type="button" className={css.icon + ' min-h-tap'} data-life="act-help" aria-label={w('story.act.shell.help-aria')} disabled={!live} onClick={() => flow.setPaused(true)}><b aria-hidden="true">?</b></button>
           </header>
-          <p className={css.coach} data-life="act-hint" data-on={live && (teach || buttons)} data-hot={!!cue.hot} key={cue.line}>{cue.line}</p>
+          <p className={css.coach} data-life="act-hint" data-on={live && !!cue.line && (teach || buttons)} data-hot={!!cue.hot} key={cue.line}>{lined(cue.line, 24)}</p>
           <div className={css.hands} data-buttons={buttons}>
             {cue.value !== undefined && band && <div className={css.track} aria-hidden="true"><span style={{left: band[0] * 100 + '%', width: (band[1] - band[0]) * 100 + '%'}} /><b style={{left: Math.min(99, Math.max(1, cue.value * 100)) + '%'}} /></div>}
             {moves && <div className={css.moves} data-one={moves.length === 1} data-life="act-actions">{moves.map((a, i) => <button type="button" key={a} data-life={'act-move-' + i} data-hot={!!cue.hot} disabled={!live || cue.locked} onClick={() => onCommand(i)}>{a}</button>)}</div>}
@@ -65,7 +72,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
               {shown.map(c => (
                 <button key={c.id} type="button" className={css.ctl + ' min-h-tap'} data-life={`act-ctl-${c.id}`} data-big={!!c.hold} disabled={!live}
                   style={c.value === null ? undefined : {'--v': Math.min(1, Math.abs(c.value))} as CSSProperties} data-low={c.value !== null && c.value < 0.25}
-                  {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); onControl(c.id, true) }, onPointerUp: () => onControl(c.id, false), onPointerCancel: () => onControl(c.id, false, true), onContextMenu: (e: React.MouseEvent) => e.preventDefault()} : {onClick: () => onControl(c.id, true)})}><span>{c.label}</span></button>))}
+                  {...(c.hold ? {onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture(e.pointerId); down.current.add(c.id); onControl(c.id, true) }, onPointerUp: () => { down.current.delete(c.id); onControl(c.id, false) }, onPointerCancel: () => { down.current.delete(c.id); onControl(c.id, false, true) }, onContextMenu: (e: React.MouseEvent) => e.preventDefault()} : {onClick: () => onControl(c.id, true)})}><span>{c.label}</span></button>))}
             </div>
           </div>
         </div>
@@ -85,18 +92,18 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
         <div className={css.result} data-read="" data-tier={outcome.tier} role="status">
           <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>{[1, 2, 3].map(i => <span key={i} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /></span>)}</div>
           <p className={css.verdict}>{w(`story.act.tier.${outcome.tier}`)}</p>
-          <p className={css.stat} data-life="act-stat">{stat}</p>
+          <p className={css.stat} data-life="act-stat">{lined(stat, 26)}</p>
           <p className={css.story} data-life="act-story">{w(outcome.story)}</p>
           <div className={css.ends}>
             {canRetry && <button type="button" className={css.go + ' min-h-tap'} data-life="act-again" onClick={onRetry} autoFocus><RetryIcon /><span>{w('story.act.shell.retry')}</span></button>}
             <button type="button" className={css.go + ' min-h-tap'} data-second={canRetry} data-life="act-continue" onClick={onContinue}><span>{w('story.act.carry-on')}</span><ArrowIcon /></button>
           </div>
-          <Moment w={w} act={act} plate={stage?.plate ?? null} title={title} stars={stars} verdict={w(`story.act.tier.${outcome.tier}`)} stat={stat} className={css.quiet} />
+          <Moment w={w} act={act} plate={stage?.plate ?? null} title={title} stars={stars} verdict={w(`story.act.tier.${outcome.tier}`)} stat={stat} className={css.quiet!} />
         </div>
       )}
       {flow.paused && <div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label={w('story.act.shell.how')} data-life="act-paused">
         <div data-read="">
-          <h2>{title}</h2><strong>{cue.line}</strong><p>{w(`story.act.${act}.detail`)}</p>
+          <h2>{title}</h2>{cue.line && <strong>{cue.line}</strong>}<p>{w(`story.act.${act}.detail`)}</p>
           {hint && hint !== cue.line && <p>{hint}</p>}
           <button type="button" className={css.go + ' min-h-tap'} autoFocus data-life="act-resume" onClick={() => { flow.setPaused(false); requestAnimationFrame(() => help.current?.focus()) }}><PlayIcon /><span>{w('story.act.shell.resume')}</span></button>
           <button type="button" className={css.flip + ' min-h-tap'} role="switch" aria-checked={buttons} data-life="act-buttons" onClick={flip}><span>{w('story.act.shell.buttons')}</span><i aria-hidden="true" /></button>
@@ -116,9 +123,13 @@ function Score({w, hud, streak, reduced}: {w: W; hud: ShellHud; streak: number; 
       <span className={css.balls}>{hud.marks.map((m, i) => <i key={i} data-m={m} data-now={m === 'left' && hud.marks![i - 1] !== 'left'} />)}</span>
       {run}
     </div>)
+  if (hud.versus) return (
+    <div className={css.score} data-life="act-hud" data-kind="versus" role="img" aria-label={w('story.act.shell.versus', {n: String(hud.versus[0]), of: String(hud.versus[1])})}>
+      <strong data-who="me" key={'m' + hud.versus[0]}>{hud.versus[0]}</strong><i aria-hidden="true" /><strong data-who="him" key={'h' + hud.versus[1]}>{hud.versus[1]}</strong>
+    </div>)
   if (hud.road) return (
     <div className={css.score} data-life="act-hud" data-kind="road" role="img" aria-label={w('story.act.shell.progress', {n: String(Math.round(hud.progress * 100))})}>
-      <span className={css.road} style={{'--me': hud.road.me, '--mate': hud.road.mate ?? 0} as CSSProperties}>{hud.road.mate !== null && <i data-who="mate" />}<i data-who="me" /><BusIcon /></span>
+      <span className={css.road} style={{'--me': hud.road.me, '--mate': hud.road.mate ?? 0} as CSSProperties}>{hud.road.mate !== null && <i data-who="mate" />}<i data-who="me" />{hud.road.bus ? <BusIcon /> : <FlagIcon />}</span>
     </div>)
   return (
     <div className={css.score} data-life="act-hud" data-kind="clock">
@@ -128,4 +139,5 @@ function Score({w, hud, streak, reduced}: {w: W; hud: ShellHud; streak: number; 
       {run}
     </div>)
 }
+const FlagIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h2v18H5zM8 4h11l-3 4 3 4H8z" fill="currentColor" /></svg>
 const BusIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v11h-2.2a2.3 2.3 0 0 1-4.6 0H9.8a2.3 2.3 0 0 1-4.6 0H3V6a2 2 0 0 1 2-2zm0 2.5V11h5.8V6.5zm8.2 0V11H19V6.5z" fill="currentColor" /></svg>

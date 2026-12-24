@@ -3,6 +3,7 @@
  *
  *   the belly   the hold is open and everybody hands him things. What he holds hangs over the hold: SLIDE it, touch once to
  *               turn it, LET GO and it drops where it is. Heavy on soft is a crunch. The door has to close over all of it.
+ *   the watch   the lid comes down, and the driver holds his wrist under his nose. Then he goes up to his wheel.
  *   the door    then the people, one at a time, on the bottom step, and there are more of them than seats. He knows things:
  *               who paid, who never missed one, who is not speaking to whom. Push him UP the steps or wave him ASIDE. One
  *               seat was promised to somebody who is late. The police car in front starts its engine; that is all the time
@@ -16,13 +17,14 @@ import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDe
 
 export const BUS_LIST = 'bus-list' as unknown as ActId
 /** the hold: cells across and up, a cell in metres, its left edge and its floor; the seats; the clocks */
-export const BUS = {w: 8, h: 4, cell: 0.3, floorY: 0.45, v: 1.45, hang: 0.55, loadS: 42, doorS: 46, seats: 5, limitS: 96, late: 27, wait: 5.2} as const
+export const BUS = {w: 8, h: 4, cell: 0.3, floorY: 0.45, v: 1.45, hang: 0.55, loadS: 26, /** the lid, and then the driver's watch */ lidS: 1.3, shutS: 4, doorS: 46, seats: 5, limitS: 82, late: 27, wait: 5.2} as const
 export type Goods = 'cooler' | 'drum' | 'poles' | 'scarves' | 'cake' | 'bag' | 'horn'
 /** cells, how heavy, whether it is soft (nothing heavy goes on it) */
 export const GOODS: Readonly<Record<Goods, {cells: readonly (readonly [number, number])[]; heavy: 0 | 1 | 2; soft?: true}>> = {
   cooler: {cells: [[0, 0], [1, 0], [0, 1], [1, 1]], heavy: 2}, drum: {cells: [[0, 0], [1, 0], [0, 1], [1, 1]], heavy: 1}, poles: {cells: [[0, 0], [1, 0], [2, 0], [3, 0]], heavy: 1},
   scarves: {cells: [[0, 0], [1, 0], [2, 0]], heavy: 0}, cake: {cells: [[0, 0], [1, 0]], heavy: 0, soft: true}, bag: {cells: [[0, 0], [1, 0], [0, 1]], heavy: 1}, horn: {cells: [[0, 0]], heavy: 0}}
-const ORDER: readonly Goods[] = ['cooler', 'poles', 'drum', 'cake', 'bag', 'cooler', 'scarves', 'horn']
+/** six things: five are always there, the last one is what somebody ran back for */
+const ORDER: readonly Goods[] = ['cooler', 'poles', 'drum', 'cake', 'bag'], LAST: readonly Goods[] = ['scarves', 'horn']
 export type Piece = {k: Goods; turn: number; x: number; y: number; fall: number; id: number}
 /** whoever stands on the step: what the list says of him (his words are the script's) */
 export type Rider = 'paid' | 'never-missed' | 'half' | 'stranger' | 'quarrel-a' | 'quarrel-b' | 'young' | 'late'
@@ -31,7 +33,7 @@ export type BusS = Act3dState & {kind: 'bus'; phase: 'load' | 'shut' | 'door' | 
 
 export function busStart(o: {act: BusS['act']; seed: number; level: number}): BusS {
   const next = seeded(o.seed), mid: Rider[] = ['paid', 'half', 'quarrel-b', 'young', 'stranger']; for (let i = mid.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [mid[i], mid[j]] = [mid[j]!, mid[i]!] }
-  return {act: o.act, kind: 'bus', t: 0, done: false, lv: o.level, limit: BUS.limitS, assist: false, fx: [], seed: o.seed, phase: 'load', phaseT: 0, queue: [...ORDER], inHand: null, packed: [], left: 0, crunch: 0, crunched: 0, draw: null, line: ['never-missed', 'quarrel-a', ...mid], on: [], off: [], step: null, swipe: 0, late: 'no', honks: 0, empty: 0, call: null, next}
+  return {act: o.act, kind: 'bus', t: 0, done: false, lv: o.level, limit: BUS.limitS, assist: false, fx: [], seed: o.seed, phase: 'load', phaseT: 0, queue: [...ORDER, LAST[Math.floor(next() * LAST.length)]!], inHand: null, packed: [], left: 0, crunch: 0, crunched: 0, draw: null, line: ['never-missed', 'quarrel-a', ...mid], on: [], off: [], step: null, swipe: 0, late: 'no', honks: 0, empty: 0, call: null, next}
 }
 const say = (s: BusS, key: string, good: boolean) => { s.call = {key: `story.act3d.call.${key}`, at: s.t, good} }
 const go = (s: BusS, p: BusS['phase']) => { s.phase = p; s.phaseT = 0; s.draw = null; s.swipe = 0 }
@@ -73,7 +75,7 @@ export function busStep(s: BusS, dt: number): ActCue[] {
   if (s.phase === 'load') {
     if (!s.inHand && s.packed.every(p => p.fall <= 0.6)) { const k = s.queue.shift(); if (k) s.inHand = {k, turn: 0, x: (BUS.w - wide(k, 0)) / 2, at: s.t}; else { go(s, 'shut'); say(s, s.left ? 'shut.part' : 'shut', !s.left); ev.push('door', s.left ? 'tick' : 'clap'); if (!s.left && !s.crunched) burst(s, 'confetti', {u: 0, y: 1.7, v: 0.7}, 16) } }
     if (s.phase === 'load' && s.phaseT > BUS.loadS) { s.left += s.queue.length + (s.inHand ? 1 : 0); s.queue = []; s.inHand = null; go(s, 'shut'); say(s, 'shut.part', false); ev.push('door', 'horn') }
-  } else if (s.phase === 'shut') { if (s.phaseT > 1.9) { go(s, 'door'); ev.push('objective') } }
+  } else if (s.phase === 'shut') { if (s.phaseT >= BUS.lidS && s.phaseT - dt < BUS.lidS) ev.push('tick'); if (s.phaseT > BUS.shutS) { go(s, 'door'); ev.push('objective') } }
   else if (s.phase === 'door') {
     const p = s.step
     if (p) { if (p.go) { p.goT += dt; if (p.goT > 0.62) s.step = null } else if (s.t - p.at > BUS.wait * 2.2) ev.push(...answer(s, false)) }
@@ -118,6 +120,8 @@ export function busTap(s: BusS): ActCue[] {
 export const busStars = (s: BusS): Stars => { const hold = s.left === 0 && s.crunched === 0, door = s.late === 'on' && !(s.on.includes('quarrel-a') && s.on.includes('quarrel-b')); return capped(s, (s.phase !== 'end' && !s.done ? 0 : hold && door && s.on.length >= BUS.seats ? 3 : s.packed.length >= 5 && s.on.length >= 3 ? 2 : s.on.length ? 1 : 0) as Stars) }
 
 /* ——— what it looks like ——— */
+/** the lens is on the driver's wrist */
+export const onWatch = (s: BusS): boolean => s.phase === 'shut' && s.phaseT >= BUS.lidS
 export const cellAt = (x: number, y: number): L3 => ({u: (x + 0.5 - BUS.w / 2) * BUS.cell, y: BUS.floorY + (y + 0.5) * BUS.cell, v: BUS.v})
 const BODY: Readonly<Record<Rider, string>> = {paid: 'man:3', 'never-missed': 'man:0', half: 'man:1', stranger: 'guard:0', 'quarrel-a': 'man:2', 'quarrel-b': 'man:4', young: 'kid', late: 'guard:2'}
 export const DOOR = {u: 4.1, v: 0.35, top: 1.04} as const
@@ -128,19 +132,22 @@ export const BUS_DEF: Act3dDef<BusS> = {
   kind: 'bus', start: o => busStart(o), step: busStep, input: busInput, tap: busTap, stars: busStars,
   result: s => resultOf(busStars(s), {'act:bus:packed': s.packed.length, 'act:bus:on': s.on.length, ...(s.crunched ? {'bus:cake': true} : {}), ...(s.late === 'on' ? {'bus:kept-seat': true} : {'bus:left-late': true}), ...(s.on.includes('young') ? {'bus:young-one': true} : {}), ...(s.off.includes('never-missed') ? {'bus:left-never-missed': true} : {}), ...(s.on.includes('quarrel-a') && s.on.includes('quarrel-b') ? {'bus:quarrel': true} : {})}),
   words: s => ({goal: `story.act3d.bus.goal.${s.phase === 'load' ? (s.inHand && GOODS[s.inHand.k].soft ? 'soft' : 'load') : s.phase === 'shut' ? 'shut' : s.phase === 'door' ? (s.late !== 'on' && s.late !== 'left' && free(s) === 1 ? 'promised' : 'door') : 'done'}`, hint: `story.act3d.bus.hint.${s.phase === 'load' || s.phase === 'shut' ? 'load' : 'door'}`}),
-  say: s => (s.phase === 'door' && s.step && !s.step.go ? {key: `story.act3d.bus.who.${s.step.who}`, who: BODY[s.step.who]} : s.phase === 'load' && s.t < 3.2 ? {key: 'story.act3d.bus.say.first', who: 'mate'} : s.phase === 'load' && s.crunch > 0.2 ? {key: 'story.act3d.bus.say.cake', who: 'mate'} : s.phase === 'shut' ? {key: `story.act3d.bus.say.shut${s.left ? '.part' : ''}`, who: 'mate'} : s.phase === 'go' || s.phase === 'end' ? {key: `story.act3d.bus.say.end.${s.late === 'on' ? 'kept' : 'left'}`, who: 'mate'} : null),
+  say: s => (s.phase === 'door' && s.step && !s.step.go ? {key: `story.act3d.bus.who.${s.step.who}`, who: BODY[s.step.who]} : s.phase === 'load' && s.t < 3.2 ? {key: 'story.act3d.bus.say.first', who: 'mate'} : s.phase === 'load' && s.crunch > 0.2 ? {key: 'story.act3d.bus.say.cake', who: 'mate'} : onWatch(s) ? {key: 'story.act3d.bus.say.driver', who: 'guard:1'} : s.phase === 'shut' ? {key: `story.act3d.bus.say.shut${s.left ? '.part' : ''}`, who: 'mate'} : s.phase === 'go' || s.phase === 'end' ? {key: `story.act3d.bus.say.end.${s.late === 'on' ? 'kept' : 'left'}`, who: 'mate'} : null),
   meter: s => (s.phase === 'load' ? clamp(1 - s.phaseT / BUS.loadS) : s.phase === 'door' ? clamp(1 - s.phaseT / BUS.doorS) : 1), plane: () => null, score: s => (s.phase === 'load' || s.phase === 'shut' ? s.packed.length : s.on.length), clock: () => 9 * 60 + 10,
   scene: s => { const h = s.inHand, y = h ? rest(s, h.k, h.turn, Math.round(h.x)) : null; return {k: 'bus', phase: s.phase, pt: s.phaseT, packed: s.packed.map(p => ({k: p.k, cells: cellsOf(p.k, p.turn), turn: p.turn, x: p.x, y: p.y + p.fall})), hand: h ? {k: h.k, cells: cellsOf(h.k, h.turn), turn: h.turn, x: h.x} : null, ghost: h && y !== null ? {cells: cellsOf(h.k, h.turn).map(([cx, cy]): [number, number] => [Math.round(h.x) + cx, y + cy]), bad: below(s, h.k, h.turn, Math.round(h.x), y).some(p => GOODS[p.k].soft) && GOODS[h.k].heavy > 0} : null, queue: s.queue.slice(0, 2), crunch: s.crunch, seats: BUS.seats, on: s.on.length, promised: s.late === 'no' || s.late === 'here', line: s.line.length, swipe: s.swipe, police: s.phase === 'door' ? clamp((s.phaseT - (BUS.doorS - 14)) / 2) : 0, lid: s.phase === 'load' ? 0 : s.phase === 'shut' ? clamp(s.phaseT / 0.9) : 1} },
-  hero: s => { const load = s.phase === 'load' || s.phase === 'shut', h = s.inHand
+  hero: s => { const load = (s.phase === 'load' || s.phase === 'shut') && !onWatch(s), h = s.inHand
     if (load) return {at: {u: 1.5, y: 0, v: 0.35}, face: -0.55, pose: {speed: 0, mood: s.crunch > 0.2 ? 'surprised' : 'neutral', gesture: h && s.t - h.at < 0.7 ? 'point' : null, lookDown: 0.1}}
-    return {at: {u: DOOR.u + 0.9, y: 0, v: 0.45}, face: s.phase === 'door' ? -1.2 : -0.6, pose: {speed: 0, mood: s.step ? 'neutral' : 'smile', lookDown: s.step && s.t - s.step.at < 0.8 ? 0.45 : 0, grip: 0.8, gesture: s.step?.go === 1 ? 'point' : null, reachL: {u: DOOR.u + 0.72, y: 1.08, v: 0.12}}} },
-  cast: s => { const out: (ArenaActor & {who: string})[] = [], load = s.phase === 'load' || s.phase === 'shut'
+    return {at: {u: DOOR.u + 0.9, y: 0, v: 0.45}, face: s.phase === 'door' || s.phase === 'shut' ? -1.2 : -0.6, pose: {speed: 0, mood: s.step ? 'neutral' : 'smile', lookDown: s.step && s.t - s.step.at < 0.8 ? 0.45 : 0, grip: 0.8, gesture: s.step?.go === 1 ? 'point' : null, reachL: {u: DOOR.u + 0.72, y: 1.08, v: 0.12}}} },
+  cast: s => { const out: (ArenaActor & {who: string})[] = [], load = (s.phase === 'load' || s.phase === 'shut') && !onWatch(s)
     if (load) { out.push({who: 'mate', at: {u: -1.5, y: 0, v: 0.35}, face: 0.55, pose: {speed: 0, mood: s.crunch > 0.2 ? 'surprised' : 'smile', carry: s.queue.length > 0}}); return out }
     out.push({who: 'mate', at: {u: DOOR.u + 1.62, y: 0, v: 0.05}, face: -1.1, pose: {speed: 0, mood: 'smile'}})
+    // the driver: his wrist up where they can all see it, a finger on the glass of it, and then up to his wheel
+    if (onWatch(s)) { const k = clamp((s.phaseT - BUS.shutS + 0.75) / 0.7), W = {u: DOOR.u + 0.02, y: 1.24, v: DOOR.v - 0.3}, tap = 0.025 * Math.max(0, Math.sin(s.t * 9)); out.push({who: 'guard:1', at: {u: DOOR.u, y: DOOR.top * clamp(k * 1.25), v: lerp(DOOR.v, 1.7, k)}, face: k > 0 ? 0 : Math.PI, pose: {speed: k > 0 ? 1.3 : 0, mood: 'neutral', ...(k > 0 ? {} : {lookDown: 0.45, reachL: W, reachR: {u: W.u - 0.03, y: W.y + 0.055 + tap, v: W.v - 0.02}})}}) }
     if (s.phase === 'door') for (let i = 0; i < Math.min(BUS_NEAR, s.line.length); i++) { const q = queueAt(i); out.push({who: `row:${i}`, at: {...q, y: 0}, face: 1.15 - 0.3 * (i % 2) + 0.08 * Math.sin(s.t * 0.6 + i * 2), pose: {speed: 0, mood: i === 1 ? 'smile' : 'neutral'}}) }
     const p = s.step; if (p) { const k = clamp((s.t - p.at) / 0.55), g = clamp(p.goT / 0.6), up = p.go === 1, late = p.who === 'late'; out.push({who: BODY[p.who], at: p.go ? (up ? {u: DOOR.u, y: DOOR.top * clamp(g * 1.25), v: lerp(DOOR.v, 1.7, g)} : {u: DOOR.u - 1.7 * g, y: 0, v: lerp(DOOR.v, -1.0, g)}) : {u: DOOR.u + lerp(late ? 2.6 : -1.5, 0, k), y: 0, v: lerp(late ? -1.6 : 0.1, DOOR.v, k)}, face: p.go ? (up ? 0 : -2.2) : k < 1 ? (late ? -0.8 : 1.3) : Math.PI - 0.5, pose: {speed: p.go ? 1.3 : k < 1 ? (late ? 2.6 : 1.3) : 0, panting: late && !p.go, mood: p.who === 'young' ? 'worried' : p.go === -1 ? 'worried' : p.who.startsWith('quarrel') ? 'neutral' : 'smile', scarfUp: up}}) }
     return out },
   cam: (s, aspect) => { const tall = aspect < 1
+    if (onWatch(s)) return {at: {u: DOOR.u - 0.42, y: 1.62, v: DOOR.v - (tall ? 1.75 : 1.5)}, look: {u: DOOR.u, y: 1.32, v: DOOR.v}, fov: tall ? 44 : 34, rate: 12}
     if (s.phase === 'load' || s.phase === 'shut') return {at: {u: 0, y: 1.95, v: tall ? -5.5 : -3.9}, look: {u: 0, y: tall ? 1.02 : 1.2, v: 1.2}, fov: tall ? 57 : 43, rate: 3.4}
     if (s.phase === 'go' || s.phase === 'end') return {at: {u: DOOR.u + 1.9, y: 1.5, v: -3.4}, look: {u: DOOR.u - 1.1, y: 1.5, v: 1}, fov: tall ? 62 : 46, rate: 2}
     return {at: {u: DOOR.u + 0.2, y: 1.7, v: tall ? -4.2 : -3.2}, look: {u: DOOR.u - 0.16, y: 1.24, v: 0.9}, fov: tall ? 56 : 44, rate: 2.8} },

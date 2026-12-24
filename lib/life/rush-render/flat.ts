@@ -15,6 +15,7 @@ import {pose, turnTo, type FigureData} from './figure'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {propCopy} from './props'
 import type {SurfaceName} from './surfaces'
+import {chalkMaterial, chalkRing} from './look/guide'
 
 /** the furniture as models (kiln: `scripts/life/rush/home.kx.js`) — loaded once, the drawn boxes stand in until then */
 let homeLib: Promise<Map<string, THREE.Object3D> | null> | null = null
@@ -358,8 +359,8 @@ export function dressFlat(c: Ctx): {update(sim: Sim, t: number, dt: number, endi
   scene.add(dust)
   // a soft shadow under everybody who moves (the boy, Dad, Mum, the cat)
   const heroBlob = blob(0, 0, 0.5, 0.5, 1)
-  // and a ring of his club's colour round his feet: from above, in a busy room, you always know which one is you
-  const heroRing = new THREE.Mesh(keep(new THREE.RingGeometry(0.36, 0.46, 36).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({color: new THREE.Color(skin.p).multiplyScalar(1.3), transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false})))
+  // and a line of chalk round his feet: from above, in a busy room, you always know which one is you
+  const heroRing = new THREE.Mesh(keep(chalkRing(0.42, 0.03)), keep(chalkMaterial(0.8)))
   heroRing.renderOrder = 2; scene.add(heroRing)
   // a rug under the low table, in the club's own colour
   const rugC = new THREE.Color(skin.p).multiplyScalar(0.62).getStyle(), rugS = new THREE.Color(skin.s).lerp(new THREE.Color('#e8dcc0'), 0.5).getStyle()
@@ -452,7 +453,7 @@ export function dressFlat(c: Ctx): {update(sim: Sim, t: number, dt: number, endi
   })
   // the ring at his feet fills while he goes through a place
   // one ring, built once; how much of it shows is its draw range (nothing is allocated while he searches)
-  const FILL_SEG = 48, fillGeo = keep(new THREE.RingGeometry(0.5, 0.6, FILL_SEG, 1, Math.PI / 2, -Math.PI * 2).rotateX(-Math.PI / 2))
+  const FILL_SEG = 48, fillGeo = keep(new THREE.RingGeometry(0.505, 0.55, FILL_SEG, 1, Math.PI / 2, -Math.PI * 2).rotateX(-Math.PI / 2))
   const fill = new THREE.Mesh(fillGeo, keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#fff4e0'), transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false, side: THREE.DoubleSide})))
   fill.renderOrder = 3; scene.add(fill)
   // the hands' work: bits that fly out of a drawer

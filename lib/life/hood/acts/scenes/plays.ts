@@ -1,0 +1,106 @@
+/**
+ * LIFE · the hood — THE CLOSE-UPS THAT ARE A PITCH OR A STAGE: a trial on dust, a combination in the last minute, a live
+ * microphone on the line, the last song of the night. Rules, hit areas and flags stay in each act's own file.
+ */
+import {COMBO, type Combo} from '../arcs'
+import {boardShows, coneAt, ENCORE, fiftyY, MIC, TRIALS, trialsLoose, type Encore, type Mic, type Trials} from '../bible'
+import {closing, chalkArrow, clubOf, farStand, foot, lettering, paperName, pitch, place} from './ground'
+import type {Scene} from './index'
+import {LOOK} from './look'
+import {alpha, beacon, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, vignette, type G} from './paint'
+import {sprite, type SpriteId} from './sprites'
+
+const FULL = 720 / 900
+const ball = (g: G, x: number, y: number, h: number) => { foot(g, x, y, h * 0.6, 0.6); sprite(g, 'ball', x, y, {h}) }
+const goal = (g: G, W: number, H: number, y: number, w: number, h: number) => {
+  g.strokeStyle = alpha(LOOK.paper, 0.35); g.lineWidth = 2; for (let i = 0; i <= 16; i++) { g.beginPath(); g.moveTo(W * (0.5 - w / 2 + w * i / 16), H * (y - h)); g.lineTo(W * (0.5 - w / 2 + w * i / 16), H * y); g.stroke() } for (let i = 0; i <= 6; i++) { g.beginPath(); g.moveTo(W * (0.5 - w / 2), H * (y - h * i / 6)); g.lineTo(W * (0.5 + w / 2), H * (y - h * i / 6)); g.stroke() }
+  g.strokeStyle = LOOK.white; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * (0.5 - w / 2), H * y); g.lineTo(W * (0.5 - w / 2), H * (y - h)); g.lineTo(W * (0.5 + w / 2), H * (y - h)); g.lineTo(W * (0.5 + w / 2), H * y); g.stroke()
+}
+
+/** THE TRIAL ON DUST: cones that come at him, one clean tackle, one ball that is nobody's, one name on a card */
+export const trialsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
+  const s = st as unknown as Trials, club = clubOf(ink), run = Math.floor(s.t * 8) % 3
+  place(g, W, H, fx, 0.3); if (s.phase !== 'sign') { pitch(g, W, H, 0.17, true); goal(g, W, H, 0.185, 0.34, 0.085) }
+  if (s.phase === 'cones') {
+    for (let k = TRIALS.cones - 1; k >= s.cone; k--) {
+      const y = 0.75 - (coneAt(k) - s.pt) * 0.22, side = s.sides[k] === 'L' ? -1 : 1; if (y < 0.2) continue
+      const near = (y - 0.17) / 0.6, x = 0.5 + side * (0.07 + 0.12 * near), hot = Math.abs(s.pt - coneAt(k)) <= TRIALS.win
+      foot(g, W * x, H * y + 8, W * 0.1 * near); sprite(g, 'cone', W * x, H * y + 12, {h: W * (0.05 + 0.17 * near)})
+      if (k === s.cone) chalkArrow(g, W * (x + side * (0.09 + 0.1 * near)), H * y - W * 0.05 * near, W * (0.02 + 0.045 * near) * (hot ? 1.25 : 1), side < 0 ? Math.PI : 0, hot ? LOOK.white : alpha(LOOK.paper, 0.8))
+    }
+    const lean = s.cone > 0 && s.pt - coneAt(s.cone - 1) < 0.35 ? (s.sides[s.cone - 1] === 'L' ? -1 : 1) : 0, x = W * (0.5 + lean * 0.09)
+    foot(g, x, H * 0.945, W * 0.15, 0.6); sprite(g, `r-teen${run}` as SpriteId, x, H * 0.95, {m: W * 0.31, tint: club, rot: lean * 0.12}); ball(g, x + W * 0.09 * (lean || 1), H * 0.955, W * 0.075)
+  } else if (s.phase === 'tackle') {
+    const ax = 0.5 + Math.sin(s.pt * 2.3) * 0.25 + Math.sin(s.pt * 5.1) * 0.06, loose = trialsLoose(s), way = Math.cos(s.pt * 2.3) > 0 ? 1 : -1, bx = ax + way * (loose ? 0.15 : 0.065)
+    foot(g, W * ax, H * 0.59, W * 0.13, 0.6); sprite(g, `w-teen${Math.floor(s.t * 7) % 4}` as SpriteId, W * ax, H * 0.595, {m: W * 0.25, flip: way < 0, tint: LOOK.paper}); ball(g, W * bx, H * 0.605, W * 0.07)
+    if (loose) closing(g, W * bx, H * 0.605 - W * 0.035, W * 0.07, 0, true, ink)
+    foot(g, W * 0.5, H * 0.965, W * 0.17, 0.6); sprite(g, 'b-teen2', W * 0.5, H * 0.97, {m: W * 0.33, tint: club})
+  } else if (s.phase === 'fifty') {
+    const y = fiftyY(s.pt), mid = (TRIALS.fiftyWin[0] + TRIALS.fiftyWin[1]) / 2, k = Math.max(0, (mid - y) / 0.4), hot = y >= TRIALS.fiftyWin[0] && y <= TRIALS.fiftyWin[1], in1 = 0.2 * Math.min(1, s.pt / TRIALS.fiftyRoll)
+    closing(g, W * 0.5, H * mid, W * 0.075, k, hot, ink); ball(g, W * 0.5, H * y + W * 0.035, W * (0.045 + 0.05 * y))
+    for (const m of [-1, 1]) { const x = W * (0.5 + m * (0.42 - in1)); foot(g, x, H * 0.62, W * 0.14, 0.6); sprite(g, `w-teen${Math.floor(s.t * 8 + (m > 0 ? 2 : 0)) % 4}` as SpriteId, x, H * 0.625, {m: W * 0.25, flip: m > 0, tint: m < 0 ? club : LOOK.paper}) }
+  } else { paper(g, W * 0.5, H * 0.52, W * 0.84, H * 0.56, {rot: -0.01, lift: 0.4}); paperName(g, W, H, {y: 0.62, x0: 0.18, x1: 0.82, k: Math.min(1, s.ink / TRIALS.signLen), club, now, still: fx.reduced}) }
+  if (s.phase !== 'sign') vignette(g, W, H, 0.3)
+}}
+
+/** THE LAST MINUTE: out to the left, back through the middle, then the right corner of the goal */
+export const comboScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
+  const s = st as unknown as Combo, club = clubOf(ink); farStand(g, W, 0, H * 0.2, now, fx.reduced, club, s.k / 3); pitch(g, W, H, 0.2); goal(g, W, H, 0.29, 0.42, 0.125)
+  g.strokeStyle = alpha(LOOK.paper, 0.8); g.lineWidth = 6; g.strokeRect(W * 0.14, H * 0.292, W * 0.72, H * 0.13)
+  const last = s.k > 0 ? s.at[s.k - 1]! : 0, m = Math.min(1, (s.t - last) / 0.45), run = Math.floor(s.t * 8) % 3
+  // where the ball goes with every move: his feet, the mate's, ahead of him, the net
+  const spot = [[0.52, 0.83], [0.21, 0.6], [0.56, 0.62], [0.655, 0.255]] as const, a = spot[Math.max(0, s.k - 1)]!, b = spot[s.k]!, bx = a[0] + (b[0] - a[0]) * m, by = a[1] + (b[1] - a[1]) * m - Math.sin(m * Math.PI) * (s.k === 3 ? 0.06 : 0.02)
+  const hx = 0.47 + (s.k > 1 ? 0.03 : 0), hy = s.k > 1 ? 0.72 : 0.9
+  sprite(g, 'f-man', W * (0.5 + 0.09 * Math.sin(now * 1.4) * (fx.reduced ? 0 : 1)), H * 0.293, {h: H * 0.085, tint: LOOK.steel})
+  foot(g, W * 0.18, H * 0.63, W * 0.1, 0.6); sprite(g, `r-teen${run}` as SpriteId, W * 0.18, H * 0.635, {m: W * 0.16, tint: club}); foot(g, W * hx, H * hy, W * 0.14, 0.6)
+  if (s.k === 3 || (m < 1 && s.k > 0)) sprite(g, 'k-teen', W * hx, H * hy + 4, {m: W * (s.k > 1 ? 0.2 : 0.27), tint: club}); else sprite(g, `r-teen${run}` as SpriteId, W * hx, H * hy + 4, {m: W * (s.k > 1 ? 0.2 : 0.27), tint: club})
+  ball(g, W * bx, H * by + W * 0.02, W * (0.03 + 0.06 * by))
+  if (s.k < 3 && !s.done) { const d = s.at[s.k]! - s.t, hot = Math.abs(d) <= COMBO.win, dir = COMBO.dir[COMBO.moves[s.k]!]; closing(g, W * bx, H * by - W * 0.012, W * 0.085, Math.max(0, d) / COMBO.gap, hot, ink); chalkArrow(g, W * 0.82, H * 0.86, W * (hot ? 0.095 : 0.075), dir === 'L' ? Math.PI : dir === 'U' ? -Math.PI / 2 : 0, hot ? LOOK.white : alpha(LOOK.paper, 0.75)) }
+  vignette(g, W, H, 0.35)
+}}
+
+/** THE MICROPHONE: hold it at the mouth while the crowd pushes; his number comes up on the board; bring it back */
+export const micScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
+  const s = st as unknown as Mic, club = clubOf(ink), jolt = fx.reduced ? 0 : Math.hypot(s.v.x, s.v.y) * 60
+  farStand(g, W, 0, H * 0.42, now, fx.reduced, club, 0.6); pitch(g, W, H, 0.42); g.fillStyle = alpha(LOOK.night, 0.35); g.fillRect(-20, -20, W + 40, H + 40)
+  const hold = s.phase === 'hold'
+  if (hold) {
+    sprite(g, 'f-star', W * 0.5 + Math.sin(now * 9) * jolt * 0.3, H * 1.33, {h: H * 1.33, tint: club})
+    const ok = Math.hypot(s.mic.x - MIC.cue.x, s.mic.y - MIC.cue.y) <= MIC.cueR
+    g.strokeStyle = ok ? LOOK.white : ink.accent; g.lineWidth = ok ? 6 : 10; g.setLineDash(ok ? [] : [18, 12]); g.beginPath(); g.arc(W * MIC.cue.x, H * MIC.cue.y, W * 0.125, 0, TAU); g.stroke(); g.setLineDash([])
+  } else {
+    // the fourth man lifts the board over his head
+    const n = boardShows(s), mine = n === s.amit && s.phase === 'board'
+    sprite(g, 'u-old', W * 0.5, H * 0.96, {h: H * 0.56, tint: LOOK.night}); shade(g, 26, 14, 0.7); rr(g, W * 0.24, H * 0.13, W * 0.52, H * 0.3, 26); g.fillStyle = LOOK.night; g.fill(); noShadow(g); g.strokeStyle = mine ? LOOK.white : LOOK.steel; g.lineWidth = mine ? 12 : 8; g.stroke()
+    g.save(); rr(g, W * 0.27, H * 0.155, W * 0.46, H * 0.25, 14); g.clip(); g.shadowColor = LOOK.led; g.shadowBlur = 26; if (n !== null && s.phase === 'board') lettering(g, String(n), W * 0.5, H * 0.29, W * 0.3, LOOK.led, W * 0.44); else for (let i = 0; i < 3; i++) disc(g, W * (0.42 + i * 0.08), H * 0.28, 9, LOOK.led); noShadow(g); g.fillStyle = alpha(LOOK.night, 0.5); for (let y = 0; y < 30; y++) g.fillRect(W * 0.26, H * 0.15 + y * 8, W * 0.48, 2); g.restore()
+    // his number, on the back of the producer's hand-written card
+    paper(g, W * 0.16, H * 0.55, W * 0.23, H * 0.15, {rot: -0.09, lift: 0.4}); lettering(g, String(s.amit), W * 0.16, H * 0.555, W * 0.13, LOOK.inkBlue, W * 0.2, {rot: -0.09})
+    if (s.phase === 'pull') chalkArrow(g, W * 0.2, H * 0.8 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 18), W * 0.075, Math.PI / 2, LOOK.white)
+  }
+  const x = hold ? s.mic.x : 0.78, y = hold ? s.mic.y : s.pulled ? 1.1 : 0.62; sprite(g, 'mic', W * x, H * y + W * 0.72, {h: W * 0.78, rot: hold ? (x - 0.5) * 0.4 : 0.2, tint: club})
+  // on air: the light goes down with the twenty seconds
+  g.lineCap = 'round'; g.lineWidth = 12; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * 0.7, H * 0.965); g.stroke(); g.strokeStyle = MIC.live - s.t < 5 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * (0.3 + 0.4 * Math.max(0, 1 - s.t / MIC.live)), H * 0.965); g.stroke()
+}}
+
+/** THE ENCORE: hands of a hall in front, the lights on the count, notes that come down to the line */
+export const encoreScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
+  const s = st as unknown as Encore, club = clubOf(ink), line = 0.78, good = s.notes.filter(n => n.hit === 'good').length / s.notes.length, held = s.held !== null
+  g.fillStyle = lin(g, 0, 0, 0, H, [[0, LOOK.night], [0.6, mix(LOOK.night, club, 0.35)], [1, LOOK.night]]); g.fillRect(-20, -20, W + 40, H + 40)
+  g.save(); g.globalCompositeOperation = 'screen'
+  for (let k = 0; k < 6; k++) { const x = W * (0.05 + k * 0.18), a = (fx.reduced ? 0 : Math.sin(now * 0.8 + k * 1.3) * 0.3) + (k - 2.5) * -0.1, c = k % 2 ? LOOK.paper : club; g.save(); g.translate(x, -10); g.rotate(a); g.fillStyle = lin(g, 0, 0, 0, H * 0.8, [[0, alpha(c, held ? 0.75 : 0.4)], [1, alpha(c, 0)]]); g.beginPath(); g.moveTo(-9, 0); g.lineTo(9, 0); g.lineTo(W * 0.12, H * 0.8); g.lineTo(-W * 0.12, H * 0.8); g.fill(); g.restore() } g.restore()
+  // the lane, a neck of a guitar: strings, frets that pass with the beat
+  const top = 0.1, half = (y: number) => W * (0.1 + 0.08 * y)
+  g.fillStyle = lin(g, 0, H * top, 0, H, [[0, alpha(LOOK.woodDark, 0)], [0.2, alpha(LOOK.woodDark, 0.92)], [1, LOOK.woodDark]]); g.beginPath(); g.moveTo(W * 0.5 - half(top), H * top); g.lineTo(W * 0.5 + half(top), H * top); g.lineTo(W * 0.5 + half(1), H); g.lineTo(W * 0.5 - half(1), H); g.fill()
+  for (let i = 0; i < 6; i++) { const y = top + ((i / 6 + s.t * ENCORE.speed) % 0.9); g.strokeStyle = alpha(LOOK.steelHi, 0.35 * y); g.lineWidth = 4; g.beginPath(); g.moveTo(W * 0.5 - half(y), H * y); g.lineTo(W * 0.5 + half(y), H * y); g.stroke() }
+  for (const m of [-0.6, -0.2, 0.2, 0.6]) { g.strokeStyle = alpha(LOOK.steelHi, 0.5); g.lineWidth = 3; g.beginPath(); g.moveTo(W * 0.5 + half(top) * m, H * top); for (let k = 1; k <= 12; k++) { const y = top + (1 - top) * k / 12; g.lineTo(W * 0.5 + half(y) * m + (held && !fx.reduced ? Math.sin(now * 60 + k) * 3 : 0), H * y) } g.stroke() }
+  for (const n of s.notes) {
+    const y0 = line - (n.at - s.t) * ENCORE.speed, y1 = y0 - n.len * ENCORE.speed; if (y0 < top || y1 > 0.95) continue
+    const a = Math.max(top, y1), b = Math.min(0.94, y0), c = n.hit === 'miss' ? LOOK.steelDark : n.hit === 'half' ? LOOK.steel : n.hit === 'good' ? LOOK.white : club
+    g.fillStyle = c; g.beginPath(); g.moveTo(W * 0.5 - half(a) * 0.62, H * a); g.lineTo(W * 0.5 + half(a) * 0.62, H * a); g.lineTo(W * 0.5 + half(b) * 0.62, H * b); g.lineTo(W * 0.5 - half(b) * 0.62, H * b); g.fill(); g.strokeStyle = LOOK.paper; g.lineWidth = 5; g.stroke()
+    if (n.hit === null) { rr(g, W * 0.5 - half(b) * 0.7, H * b - 14, half(b) * 1.4, 26, 13); g.fillStyle = LOOK.white; g.fill() }
+  }
+  const next = s.notes.find(n => n.hit === null && n.down === null), hot = !!next && Math.abs(s.t - next.at) <= ENCORE.win
+  g.lineWidth = hot || held ? 16 : 8; g.strokeStyle = hot || held ? LOOK.white : LOOK.paper; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.27, H * line); g.lineTo(W * 0.73, H * line); g.stroke(); if (held) beacon(g, W * 0.5, H * line, W * 0.13, now, LOOK.white, fx.reduced)
+  for (let k = 0; k < 7; k++) { const up = k / 7 < 0.25 + good, hop = fx.reduced ? 0 : Math.abs(Math.sin(now * 5 + k)) * 14; sprite(g, up ? (['u-teen', 'u-girl', 'u-man', 'u-mum'] as const)[k % 4]! : 'f-teen', W * (k * 0.165), H * 1.1 - hop, {h: H * 0.24, dark: LOOK.night}) }
+  g.fillStyle = rad(g, W * 0.5, H * line, 0, W * 0.5, [[0, alpha(club, held ? 0.4 : 0.12)], [1, alpha(club, 0)]]); g.fillRect(0, 0, W, H)
+}}

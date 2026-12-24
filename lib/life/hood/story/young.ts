@@ -190,8 +190,9 @@ export const YOUNG_SIDES: Mission[] = [
 ]
 
 const standing = {stage: 'young', kind: 'standing', template: null, episode: null, complication: null, day: 'any', age: 19} as const
+// (Dad rings a boy who has left home: at twenty-five the last of them has, grownup.ts → MOVE_BY)
 export const YOUNG_STANDING: Mission[] = [
   {...standing, id: 'the-week', giver: 'kiosk', place: 'kiosk', approaches: [a('the-shift', [get('kiosk', 'bag', 2)], [{money: 2}]), a('the-delivery', [get('kiosk', 'paper', 2), go('school')], [{money: 1}, {bond: 'kiosk', n: 1}])], converge: talk('kiosk', 'story.s.the-week.kiosk'), aftermath: []},
   {...standing, id: 'midweek-game', giver: 'mate', place: 'pitch', approaches: [a('play', [go('pitch')], [{bond: 'mate', n: 1}]), a('ref-it', [go('school'), go('pitch')], [{rep: 1}])], converge: talk('mate', 'story.s.midweek-game.mate'), aftermath: []},
-  {...standing, id: 'sunday-call', giver: 'dad', place: 'home', approaches: [a('ring', [get('kiosk', 'phonecard')], [{bond: 'dad', n: 1}]), a('visit', [go('home')], [{bond: 'dad', n: 2}])], converge: talk('dad', 'story.s.sunday-call.dad'), aftermath: []},
+  {...standing, id: 'sunday-call', age: 25, giver: 'dad', place: 'home', approaches: [a('ring', [get('kiosk', 'phonecard')], [{bond: 'dad', n: 1}]), a('visit', [go('home')], [{bond: 'dad', n: 2}])], converge: talk('dad', 'story.s.sunday-call.dad'), aftermath: []},
 ]

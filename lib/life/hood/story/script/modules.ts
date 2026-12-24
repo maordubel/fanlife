@@ -31,7 +31,7 @@ const mod = (m: M): Chapter => ({
 })
 // (a way at the ground has its word first and the ground after: the last step is the ground already, so a way that reached it
 // first walked out to the person and back again; rule life-matchday-day, tests/life-matchday-day.test.ts)
-const w = (id: string, steps: ScriptWay['steps'], fx: ScriptWay['fx'], more?: {needs?: Cond; challenge?: ScriptWay['challenge']}): ScriptWay => ({id, steps, fx, ...more})
+const w = (id: string, steps: ScriptWay['steps'], fx: ScriptWay['fx'], more?: {needs?: Cond; challenge?: ScriptWay['challenge']; stays?: true}): ScriptWay => ({id, steps, fx, ...more})
 const c = (id: string, ...fx: NonNullable<ScriptChoice['fx']>): ScriptChoice => ({id, fx})
 
 /* ———————————————————— the matchday of a child (MD01–MD12, MD15, MD16, MD18, MD19) ———————————————————— */
@@ -281,9 +281,9 @@ const ULTRAS: Chapter[] = [
     close: null, aftermath: [sf('UL05', 'not-ours')]}),
   mod({id: 'ul06-gate', scene: 'UL06', age: 16, giver: ['neighbour', 'neighbour'], place: 'ground', day: 'matchday', after: 'ul05-banner', mood: 'slow', verbs: ['radio-dial'], fail: 'none',
     ways: [
-      w('accept', [go('home')], [sf('UL06', 'gate', 'turned-back')]),
+      w('accept', [go('home'), talk('dad', s('ul06-gate', 'accept'))], [sf('UL06', 'gate', 'turned-back')], {stays: true}),
       w('review', [talk('neighbour', s('ul06-gate', 'review'))], [sf('UL06', 'gate', 'review-asked')], {needs: {has: [UL_RECORD]}}),
-      w('radio', [go('home'), talk('dad', s('ul06-gate', 'radio'))], [sf('UL06', 'gate', 'radio'), {bond: 'dad', n: 1}]),
+      w('radio', [go('home'), talk('dad', s('ul06-gate', 'radio'))], [sf('UL06', 'gate', 'radio'), {bond: 'dad', n: 1}], {stays: true}),
       w('in', [go('ground')], [sf('UL06', 'gate', 'in')], {needs: {not: [UL_RECORD]}}),
     ],
     turn: [c('with-dad', {bond: 'dad', n: 1}), c('alone', sf('UL06', 'alone'))],

@@ -25,6 +25,7 @@
    "skinned": true,
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/look/kioskDog.ts"
    ]
@@ -171,18 +172,19 @@
    "file": "/life/games/alley.glb",
    "phone": null,
    "far": null,
-   "kb": 101,
+   "kb": 117,
    "phoneKb": null,
-   "tris": 3222,
+   "tris": 3702,
    "farTris": null,
-   "draws": 10,
+   "draws": 12,
    "size": [
-    5.91,
-    7.39,
+    15.9,
+    8.75,
     12
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
@@ -216,8 +218,11 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/throng.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/stage.ts"
@@ -252,6 +257,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/hallBowl.ts",
@@ -320,6 +326,7 @@
    "usedIn": [
     "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/turn.ts",
     "lib/life/rush-render/look/school.ts"
    ]
   },
@@ -492,6 +499,8 @@
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/acts/yard.ts",
     "lib/life/rush-render/look/scenes.ts",
     "lib/life/rush-render/stage.ts"
    ]
@@ -525,7 +534,9 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/look/home.ts",
@@ -664,6 +675,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
@@ -697,7 +709,9 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/figure.ts",
     "lib/life/rush-render/human/holds.ts",
@@ -770,7 +784,9 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/level.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/held.ts"
@@ -1015,7 +1031,11 @@
     0.15
    ],
    "source": "own work, built in Blender in this repository",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
+    "lib/life/rush-render/acts/level.ts",
+    "lib/life/rush-render/acts/throng.ts"
+   ]
   },
   {
    "id": "games/goods-scarf",
@@ -1044,7 +1064,9 @@
     0.2
    ],
    "source": "own work, built in Blender in this repository",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/acts/throng.ts"
+   ]
   },
   {
    "id": "games/guillotine",
@@ -1109,8 +1131,11 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/face.ts",
     "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/turn.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/stage.ts"
@@ -1246,6 +1271,39 @@
    ]
   },
   {
+   "id": "games/jackets",
+   "kind": "game",
+   "tags": [
+    "jackets",
+    "goal",
+    "jumpers",
+    "football",
+    "yard"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/jackets.glb",
+   "phone": null,
+   "far": null,
+   "kb": 20,
+   "phoneKb": null,
+   "tris": 392,
+   "farTris": null,
+   "draws": 3,
+   "size": [
+    1.06,
+    0.41,
+    0.75
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/yard.ts"
+   ]
+  },
+  {
    "id": "games/lights",
    "kind": "game",
    "tags": [
@@ -1272,6 +1330,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts"
    ]
@@ -1506,6 +1565,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts"
    ]
@@ -1541,6 +1601,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/level.ts",
     "lib/life/rush-render/acts/set.ts"
    ]
   },
@@ -1573,7 +1634,104 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/near-00s",
+   "kind": "game",
+   "tags": [
+    "crowd",
+    "supporters",
+    "near the lens",
+    "backs",
+    "instanced"
+   ],
+   "from": 1995,
+   "to": 2014,
+   "town": null,
+   "club": null,
+   "file": "/life/games/near-00s.glb",
+   "phone": null,
+   "far": null,
+   "kb": 419,
+   "phoneKb": null,
+   "tris": 22783,
+   "farTris": null,
+   "draws": 12,
+   "size": [
+    0.71,
+    1.99,
+    0.51
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/near-20s",
+   "kind": "game",
+   "tags": [
+    "crowd",
+    "supporters",
+    "near the lens",
+    "backs",
+    "instanced"
+   ],
+   "from": 2015,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/near-20s.glb",
+   "phone": null,
+   "far": null,
+   "kb": 412,
+   "phoneKb": null,
+   "tris": 22782,
+   "farTris": null,
+   "draws": 12,
+   "size": [
+    0.71,
+    1.99,
+    0.51
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/near-80s",
+   "kind": "game",
+   "tags": [
+    "crowd",
+    "supporters",
+    "near the lens",
+    "backs",
+    "instanced"
+   ],
+   "from": null,
+   "to": 1994,
+   "town": null,
+   "club": null,
+   "file": "/life/games/near-80s.glb",
+   "phone": null,
+   "far": null,
+   "kb": 423,
+   "phoneKb": null,
+   "tris": 22783,
+   "farTris": null,
+   "draws": 12,
+   "size": [
+    0.73,
+    1.99,
+    0.51
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
     "lib/life/rush-render/acts/set.ts"
    ]
   },
@@ -1606,6 +1764,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
@@ -1672,6 +1831,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/look/school.ts"
    ]
@@ -1843,6 +2003,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/throng.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/horizon.ts"
    ]
@@ -1876,11 +2037,13 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/cine/ground.ts",
-    "lib/life/rush-render/look/townTable.ts"
+    "lib/life/rush-render/look/townTable.ts",
+    "lib/life/rush-render/stage.ts"
    ]
   },
   {
@@ -1913,6 +2076,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/turn.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
   },
@@ -1934,21 +2098,24 @@
    "file": "/life/games/street.glb",
    "phone": null,
    "far": null,
-   "kb": 98,
+   "kb": 106,
    "phoneKb": null,
-   "tris": 2852,
+   "tris": 3132,
    "farTris": null,
-   "draws": 13,
+   "draws": 14,
    "size": [
-    11.4,
-    9.36,
+    21.2,
+    10.71,
     8.5
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/close.ts",
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/level.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/throng.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/cine/crowd.ts",
     "lib/life/rush-render/city.ts",
@@ -1984,7 +2151,9 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/life.ts",
@@ -2026,6 +2195,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
@@ -2059,9 +2229,11 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/face.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/last.ts",
-    "lib/life/rush-render/acts/set.ts"
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/throng.ts"
    ]
   },
   {
@@ -2225,8 +2397,49 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
+   ]
+  },
+  {
+   "id": "games/yard",
+   "kind": "game",
+   "tags": [
+    "yard",
+    "bricks",
+    "wall",
+    "paving",
+    "sand",
+    "wet stone",
+    "school",
+    "street",
+    "football"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/yard.glb",
+   "phone": null,
+   "far": null,
+   "kb": 338,
+   "phoneKb": null,
+   "tris": 12636,
+   "farTris": null,
+   "draws": 17,
+   "size": [
+    28,
+    10.57,
+    26.43
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/hush.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/acts/yard.ts",
+    "lib/life/rush-render/stage.ts"
    ]
   },
   {
@@ -2451,6 +2664,7 @@
     "lib/life/hood/story/matchday-card.ts",
     "lib/life/hood/story/script/chapters.ts",
     "lib/life/hood/story/script/paths-young.ts",
+    "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/look/bloomfieldAsset.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts",
     "lib/life/types.ts",
@@ -2587,6 +2801,7 @@
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/level.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts",
@@ -2626,7 +2841,9 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/turn.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts"
    ]
   },
@@ -2817,12 +3034,14 @@
     "lib/life/content/chapter2007founding.ts",
     "lib/life/content/chapter2026finale.ts",
     "lib/life/flowArtSpec.ts",
+    "lib/life/hood/acts3d/level.ts",
     "lib/life/hood/cine/films.ts",
     "lib/life/hood/cine/types.ts",
     "lib/life/hood/looks.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/strut.ts",
     "lib/life/hood/walk.ts",
+    "lib/life/rush-render/acts/level.ts",
     "lib/life/rush-render/cine/cine.ts",
     "lib/life/rush-render/cine/crowd.ts",
     "lib/life/rush-render/human/age.ts",
@@ -5292,6 +5511,7 @@
    "source": "https://polyhaven.com/a/alarm_clock_01",
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/face.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -5362,6 +5582,9 @@
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/content/chapterStageA.ts",
     "lib/life/hood/acts/bible.ts",
+    "lib/life/hood/acts/scenes/plays.ts",
+    "lib/life/hood/acts/scenes/tables.ts",
+    "lib/life/hood/acts3d/hush.ts",
     "lib/life/hood/cine/films.ts",
     "lib/life/hood/cine/timeline.ts",
     "lib/life/hood/cine/types.ts",
@@ -5376,7 +5599,9 @@
     "lib/life/hood/studio.ts",
     "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/hands.ts",
+    "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/yard.ts",
     "lib/life/rush-render/cine/players.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/human/human.ts",
@@ -5459,7 +5684,9 @@
    "source": "https://polyhaven.com/a/wicker_basket_02",
    "usedIn": [
     "lib/life/content/chapter2023late.ts",
+    "lib/life/hood/acts3d/flight.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/world/scenes.ts"
    ]
   },
@@ -5520,10 +5747,13 @@
    "source": "https://polyhaven.com/a/old_bed_frame",
    "usedIn": [
     "lib/life/content/chapterFriends.ts",
+    "lib/life/hood/acts3d/panes.ts",
     "lib/life/hood/places/frame.ts",
     "lib/life/hood/places/home.ts",
     "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/rush-render/acts/face.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeStory.ts",
@@ -5567,6 +5797,8 @@
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/content/adultQuestsB.ts",
+    "lib/life/hood/acts3d/flight.ts",
+    "lib/life/hood/acts3d/level.ts",
     "lib/life/hood/acts3d/run.ts",
     "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/places/school.ts",
@@ -5577,6 +5809,11 @@
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/story/script/cards.ts",
     "lib/life/hood/story/script/modules.ts",
+    "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/flight.ts",
+    "lib/life/rush-render/acts/level.ts",
+    "lib/life/rush-render/acts/panes.ts",
+    "lib/life/rush-render/acts/plugs.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/school.ts",
     "lib/life/rush-render/look/shop.ts",
@@ -5716,6 +5953,7 @@
    "usedIn": [
     "lib/life/activities.ts",
     "lib/life/gigs.ts",
+    "lib/life/hood/acts/scenes/tables.ts",
     "lib/life/hood/acts3d/convoy.ts",
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
@@ -5823,6 +6061,7 @@
     "lib/life/hood/story/script/paths-routes.ts",
     "lib/life/hood/story/script/paths-young.ts",
     "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/hallBowl.ts",
@@ -5867,7 +6106,8 @@
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/canon.ts",
-    "lib/life/hood/story/tracks/hapoel-tel-aviv.ts"
+    "lib/life/hood/story/tracks/hapoel-tel-aviv.ts",
+    "lib/life/rush-render/acts/flight.ts"
    ]
   },
   {
@@ -5927,7 +6167,8 @@
    ],
    "source": "https://polyhaven.com/a/caged_hanging_light",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts"
    ]
   },
   {
@@ -5960,6 +6201,7 @@
    ],
    "source": "https://polyhaven.com/a/CashRegister_01",
    "usedIn": [
+    "lib/life/rush-render/acts/face.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
@@ -6054,7 +6296,8 @@
    ],
    "source": "https://polyhaven.com/a/modern_ceiling_lamp_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts"
    ]
   },
   {
@@ -6115,6 +6358,7 @@
    "source": "https://polyhaven.com/a/painted_wooden_chair_02",
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
@@ -6146,6 +6390,7 @@
    ],
    "source": "https://polyhaven.com/a/painted_wooden_chair_01",
    "usedIn": [
+    "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/look/home.ts"
    ]
   },
@@ -6297,6 +6542,8 @@
     "lib/life/content/chapterWindows.ts",
     "lib/life/content/routes.ts",
     "lib/life/content/threads.ts",
+    "lib/life/hood/acts3d/hush.ts",
+    "lib/life/hood/acts3d/turn.ts",
     "lib/life/hood/cinema/gate.ts",
     "lib/life/hood/city/glyphs.ts",
     "lib/life/hood/city/hapoel-tel-aviv.ts",
@@ -6306,6 +6553,9 @@
     "lib/life/hood/places/venue.ts",
     "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/rush-render/acts/face.ts",
+    "lib/life/rush-render/acts/hush.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/venue.ts",
@@ -6437,6 +6687,7 @@
    "source": "https://polyhaven.com/a/plastic_crate_02",
    "usedIn": [
     "lib/life/hood/era.ts",
+    "lib/life/rush-render/acts/face.ts",
     "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/rush-render/look/venue.ts",
     "lib/life/universal/content/night.ts",
@@ -6475,6 +6726,7 @@
     "lib/life/hood/era.ts",
     "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/face.ts",
     "lib/life/rush-render/look/places.ts"
    ]
   },
@@ -6595,7 +6847,9 @@
     0.85
    ],
    "source": "https://polyhaven.com/a/vintage_day_bed",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/acts/panes.ts"
+   ]
   },
   {
    "id": "props/desk-lamp",
@@ -6625,6 +6879,8 @@
    "source": "https://polyhaven.com/a/desk_lamp_arm_01",
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/face.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
@@ -6656,7 +6912,8 @@
    ],
    "source": "https://polyhaven.com/a/dining_chair_02",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts"
    ]
   },
   {
@@ -6889,7 +7146,8 @@
    ],
    "source": "https://polyhaven.com/a/mounted_fluorescent_lights",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts"
    ]
   },
   {
@@ -6991,6 +7249,7 @@
     "lib/life/hood/story/script/modules.ts",
     "lib/life/hood/story/script/paths-careers.ts",
     "lib/life/hood/story/script/paths-routes.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/shopGoods.ts",
     "lib/life/rush-render/look/shopScene.ts",
     "lib/life/universal/screenplay/adulthood.ts",
@@ -7174,7 +7433,9 @@
    ],
    "source": "https://polyhaven.com/a/hanging_industrial_lamp",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/face.ts",
+    "lib/life/rush-render/acts/panes.ts"
    ]
   },
   {
@@ -7261,6 +7522,7 @@
    ],
    "source": "https://polyhaven.com/a/vintage_electric_kettle",
    "usedIn": [
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/home.ts"
    ]
   },
@@ -7330,7 +7592,10 @@
    "source": "https://polyhaven.com/a/wooden_ladder",
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/hood/story/tracks/hapoel-tel-aviv.ts",
+    "lib/life/hood/story/tracks/panathinaikos.ts",
     "lib/life/routes.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/universal/screenplay/master/grown.ts",
     "lib/life/universal/screenplay/master/youth.ts",
     "lib/life/universal/screenplay/town.ts"
@@ -7735,6 +8000,7 @@
    "source": "https://polyhaven.com/a/plastic_monobloc_chair_01",
    "usedIn": [
     "lib/life/hood/district/streetSeats.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
   },
@@ -7765,6 +8031,7 @@
    "source": "https://polyhaven.com/a/painted_wooden_nightstand",
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/homeStory.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
@@ -7856,6 +8123,7 @@
    ],
    "source": "https://polyhaven.com/a/metal_office_desk",
    "usedIn": [
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/venue.ts"
    ]
   },
@@ -8118,7 +8386,10 @@
    ],
    "source": "https://polyhaven.com/a/pot_enamel_01",
    "usedIn": [
+    "lib/life/hood/acts3d/panes.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/rush-render/acts/hush.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/flank.ts"
    ]
   },
@@ -8149,6 +8420,7 @@
    ],
    "source": "https://polyhaven.com/a/potted_plant_02",
    "usedIn": [
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -8296,6 +8568,7 @@
    ],
    "source": "https://polyhaven.com/a/SchoolChair_01",
    "usedIn": [
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/school.ts"
    ]
   },
@@ -8532,10 +8805,12 @@
     "lib/life/content/chapter2012growth.ts",
     "lib/life/content/chapter2015newhall.ts",
     "lib/life/content/goals.ts",
+    "lib/life/hood/acts3d/panes.ts",
     "lib/life/hood/places/home.ts",
     "lib/life/hood/places/venue.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/story/grownup.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeDetail.ts",
@@ -8752,6 +9027,7 @@
    ],
    "source": "https://polyhaven.com/a/metal_stool_02",
    "usedIn": [
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/universal/screenplay/town.ts"
    ]
@@ -8784,6 +9060,7 @@
    "usedIn": [
     "lib/life/hood/places/home.ts",
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeDetail.ts",
     "lib/life/rush-render/look/homeStory.ts",
@@ -8816,7 +9093,9 @@
     0.39
    ],
    "source": "https://polyhaven.com/a/street_lamp_01",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/acts/panes.ts"
+   ]
   },
   {
    "id": "props/street-lamp-2",
@@ -8996,6 +9275,7 @@
    ],
    "source": "https://polyhaven.com/a/trashbag",
    "usedIn": [
+    "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/look/district.ts"
    ]
   },
@@ -9509,7 +9789,8 @@
    ],
    "source": "https://polyhaven.com/a/wooden_stool_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/panes.ts"
    ]
   },
   {
@@ -9765,6 +10046,7 @@
     "components/fanlife/ShirtShelf.tsx",
     "components/fanlife/closet/ClosetBoard.tsx",
     "components/fanlife/market/ListingForm.tsx",
+    "lib/clubs/life/great.ts",
     "lib/clubs/life/pack.ts",
     "lib/clubs/life/things.ts",
     "lib/clubs/life/tracks.ts",
@@ -9817,8 +10099,14 @@
     "lib/life/content/storyChoresPassC.ts",
     "lib/life/generated/kitShirts.ts",
     "lib/life/hood/acts/scenes/radio.ts",
+    "lib/life/hood/acts/scenes/unpack.ts",
     "lib/life/hood/acts/stage.ts",
+    "lib/life/hood/acts3d/carry.ts",
     "lib/life/hood/acts3d/convoy.ts",
+    "lib/life/hood/acts3d/flight.ts",
+    "lib/life/hood/acts3d/hush.ts",
+    "lib/life/hood/acts3d/panes.ts",
+    "lib/life/hood/acts3d/turn.ts",
     "lib/life/hood/away/ground.ts",
     "lib/life/hood/bread.ts",
     "lib/life/hood/caption.ts",
@@ -9829,6 +10117,7 @@
     "lib/life/hood/cinema/nights.ts",
     "lib/life/hood/city/frame.ts",
     "lib/life/hood/daylight.ts",
+    "lib/life/hood/decided.ts",
     "lib/life/hood/district.ts",
     "lib/life/hood/district/build.ts",
     "lib/life/hood/district/direction.ts",
@@ -9853,6 +10142,7 @@
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/story/drama/worker.ts",
     "lib/life/hood/story/feel/session.ts",
+    "lib/life/hood/story/fresh-act.ts",
     "lib/life/hood/story/givers.ts",
     "lib/life/hood/story/grownup.ts",
     "lib/life/hood/story/heist.ts",
@@ -10004,10 +10294,13 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "components/clubs/life/hood/Studio.tsx",
+    "lib/life/hood/acts3d/flight.ts",
     "lib/life/hood/acts3d/run.ts",
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/era.ts",
+    "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/things.ts",
@@ -11183,6 +11476,7 @@
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
    "usedIn": [
     "lib/life/content/chapter1993cup.ts",
+    "lib/life/hood/acts3d/flight.ts",
     "lib/life/hood/bloomfield/era.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts",

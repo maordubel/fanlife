@@ -4,6 +4,7 @@
  * full of snow that thins as he nears the match, and the tuning eye that closes on the station. Mum's hand holds the
  * aerial when she steps in. Same state, same hit areas as the engine (`acts.ts`: the dial band is y > 0.62).
  */
+import {headFont} from '../../../type'
 import type {ActState, Radio} from '../acts'
 import {RADIO} from '../acts'
 import type {Fx, Ink} from '../registry'
@@ -43,7 +44,7 @@ export const radioScene = {
       g.fillStyle = alpha(LOOK.shadow, 0.9); rr(g, W * 0.098, H * 0.609, W * 0.804, H * 0.078, 6 * u); g.fill()
       g.fillStyle = rad(g, nx, fy, 4, W * 0.35, [[0, alpha(LOOK.glow, glow)], [1, alpha(LOOK.glowDeep, 0)]])
       g.fillRect(W * 0.1, H * 0.61, W * 0.8, H * 0.075)
-      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold ' + Math.round(15 * u) + 'px monospace'
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = headFont(Math.round(15 * u))
       for (let i = 0; i <= 80; i++) {
         const dx = W * (0.11 + 0.78 * i / 80)
         g.fillStyle = alpha(LOOK.glowSoft, i % 4 ? 0.65 : 1)
@@ -66,7 +67,7 @@ export const radioScene = {
       if (!s.done && (s.held > 0 || s.signal > 0.12)) {
         const k = Math.min(1, s.held / RADIO.holdS)
         g.fillStyle = alpha(LOOK.shadow, 0.83); rr(g, W * 0.26, H * 0.89, W * 0.48, H * 0.06, 3 * u); g.fill()
-        g.fillStyle = LOOK.paper; g.font = 'bold ' + Math.round(19 * u) + 'px monospace'
+        g.fillStyle = LOOK.paper; g.font = headFont(Math.round(19 * u))
         g.fillText(boardWord(s.signal >= RADIO.clearAt ? (k >= 1 ? 'hood.board.radio.on' : 'hood.board.radio.hold') : lift < 0.6 ? 'hood.board.radio.lift' : 'hood.board.radio.tune'), W / 2, H * 0.919)
         g.fillStyle = ink.accent; g.fillRect(W * 0.26, H * 0.946, W * 0.48 * k, 4 * u)
       }
@@ -149,7 +150,7 @@ export const radioScene = {
     const lit = 0.45 + 0.55 * s.signal
     g.fillStyle = rad(g, W * s.dial, dy + dh / 2, 4, W * 0.55, [[0, alpha(LOOK.glowSoft, 0.95 * lit)], [0.35, alpha(LOOK.glow, 0.6 * lit)], [1, alpha(LOOK.glowDeep, 0.25)]]); g.fillRect(dx0, dy, dw, dh)
     // the scale: ticks and the numbers of the band (a picture of the era's dial, not words)
-    g.strokeStyle = alpha(LOOK.dialFace, 0.85); g.fillStyle = alpha(LOOK.dialFace, 0.85); g.font = `700 ${Math.round(15 * u)}px monospace`; g.textAlign = 'center'; g.textBaseline = 'top'
+    g.strokeStyle = alpha(LOOK.dialFace, 0.85); g.fillStyle = alpha(LOOK.dialFace, 0.85); g.font = headFont(Math.round(15 * u)); g.textAlign = 'center'; g.textBaseline = 'top'
     for (let i = 0; i <= 40; i++) { const x = dx0 + (dw * i) / 40, big = i % 5 === 0; g.lineWidth = big ? 3 * u : 1.6 * u; g.beginPath(); g.moveTo(x, dy + 8 * u); g.lineTo(x, dy + (big ? 30 : 20) * u); g.stroke(); if (big && i % 10 === 0) g.fillText(String(88 + i / 2), Math.min(dx0 + dw - 20 * u, Math.max(dx0 + 16 * u, x)), dy + 36 * u) }
     // a faint warmer patch where the station sits, felt more than seen (closer looks warmer)
     g.restore()

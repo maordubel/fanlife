@@ -18,7 +18,7 @@ export const PAYOFF_WORDS: Record<string, string> = {
   'story.pay.f16.hta': 'You showed him a cup ticket gone soft in the wallet. He held it by the edges.',
   'story.pay.f29.pao': 'At the bottom, Dad’s season card. The row and the seat have rubbed away. You know them anyway.',
   'story.pay.f29.hta': 'At the bottom, the page with the two halves of tickets. You started the names, and he finished them.',
-  'story.pay.prep.coupon': 'The coupon paid. The money’s on the table, and Dad doesn’t ask.',
+  'story.pay.prep.coupon': 'A whole pile of coupons, checked. The money’s on the table, and Dad doesn’t ask.',
   'story.pay.prep.shift': 'The money’s on the table. The price is the night itself, behind the counter.',
   'story.pay.prep.loan': 'The money’s on the table, and it isn’t yours. He won’t forget.',
   'story.pay.prep.buy': 'The ticket’s in the drawer. You check it twice before bed.',

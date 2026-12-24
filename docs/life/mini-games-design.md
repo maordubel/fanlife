@@ -21,9 +21,13 @@ Nobody outside the studio has played these yet. The numbers above are other peop
 | Game | The hand | The camera | The meter in the world | 3D or 2D | Why it is fun |
 |---|---|---|---|---|---|
 | The run to the bus (`run.ts`) | hold to sprint, let go to breathe, tap to jump, one tap to go back for the friend | low behind him, pulls wide as he speeds | his breath round the button; the bus itself | 3D | speed, and one human choice in the middle |
-| Football in the yard (`kick.ts`) | draw the ball's way; dive when it is his turn | behind the ball, the goal open | balls left; the keeper's body | 3D, the line drawn flat on the glass | the ball goes exactly where the finger went |
+| Football in the street (`kick.ts`) | draw the ball's way; dive when it is his turn | behind the ball, the goal open | balls left; the keeper's body | 3D, the line drawn flat on the glass | the ball goes exactly where the finger went |
+| One touch (`rally.ts`) | flick when it is at his foot, the way you want it | behind the two of them, the wall ahead | the chalk lines on the bricks | 3D | the ball comes back faster, and his friend is running |
+| Nearest the wall (`caps.ts`) | pull the cap back, let go | low over the paving, then straight down to measure | the caps left; the distance in centimetres | 3D: the ground is the board | the last cap knocks his away |
+| Give and go (`moves.ts`) | draw the pass, run, draw the return | behind him, the whole yard ahead | the five moves | 3D, the line drawn flat on the glass | the yard slows down for exactly one touch |
 | The crates (`carry.ts`) | lean against the lean | over his shoulder, close | the stack | 3D | a heavy thing that nearly falls |
 | The banner (`rope.ts`) | swipe down when the crew pulls | rises with the cloth | the cloth over the end | 3D | many hands, one beat |
+| The night on the roof (`roof.ts`) | one side of the glass, then the other, up the ladder; hold to run, let go at the edge to jump; then a thumb kept on the place where the voice is, and the place moves | at his back on the ladder, low behind him on the roofs, in front of his raised arm at the end | the windows below: dark with a hiss, or warm with somebody in each | 3D | seven years old, and the whole building hears it because he will not put his arm down |
 | The song (`chant.ts`) | drag up and they get up with his hands, carry it across so nobody is left out, hold until the drum stops, let go | in the row: in front of his face, backing off as they join. Leading: behind him, the whole end over him | how much of the end is on its feet | 3D | his own arms move hundreds of people; there is no beat to hit |
 | The flare at the gate (`frisk.ts`) | touch a place on yourself; hold your breath in the search | in front of him, then at the steward's side | the breath round the button; his shaking arms | 3D | choosing, then waiting to be found out |
 | The alleys (`sneak.ts`: gear, pyro, a friend with no ticket) | hold and he follows the finger: near is a quiet step, far is a run they can hear; lift and he is down; tap the ground to throw a stone; tap a friend to call him over | high over his shoulder; steps back when there is somebody to call | the friends themselves, one dark place behind | 3D | he is responsible for people, not only for himself |
@@ -127,6 +131,112 @@ Three games of a grown man, `lib/life/hood/acts3d/{shoulders,drive,bus}.ts`, pic
 
 **Which tool, and why.** Blender: the coach, its lid and all that goes into it, the car from its back seat, the road and what stands on it. The backs on the step are the cast's own bodies, never the far crowd. The films in and out are the act's own (`film.ts`), cut on the owner's tracks. The six men's words are the script's. HyperFrames and VOX were not used: nothing here is a title sequence or a recorded voice.
 
+## Three ball games that were one (wave 7)
+
+A wall, a yard and three bottle caps had been the same flick at the same goal. Each is now its own game, on the same bodies and the same yard: `lib/life/hood/acts3d/{rally,caps,moves}.ts`, pictures in `lib/life/rush-render/acts/yard.ts`. Football in the street (`kick.ts`) keeps the drawn shot and the turn in goal.
+
+**One touch** (`penalty-wall`; the two of you and a brick wall). *Touch:* a flick at the moment the ball reaches his foot; it leaves the way the finger went, and a wide angle comes back wide. *The pull:* each exchange is a little faster, and one chalk square on the bricks is a line by itself. First to five. *Remembered:* the longest run of touches.
+
+**Nearest the wall** (`tile-flick`; bottle caps on the paving). *Touch:* pull the cap back, see the chalk line, let go. *The choice, every push:* the wall, his cap out of the way, or yours left alone; sand holds a cap and wet stone lets it run. *Remembered:* how near, in centimetres.
+
+**Give and go** (`first-touch`; two against the yard). *Touch:* draw the pass round whoever stands in the way, run, and draw the return first time. The yard slows down for as long as the ball takes to reach a foot. *Remembered:* whose goals they were: a friend who scored from your pass says so.
+
+**Research.**
+
+| Game | What was looked up | What was taken |
+|---|---|---|
+| One touch | the one-touch wall game as it is played and coached ([The FA](https://www.thefa.com/news/2014/may/dust-of-your-boots-and-get-involved-with-reds-v-blues), [Lovell Soccer](https://blog.lovellsoccer.co.uk/?p=432)) | one touch each, the angle is the weapon, the pace climbs by itself |
+| Nearest the wall | [pitching pennies](https://en.wikipedia.org/wiki/Pitching_pennies), [the art of shooting a bottle cap](https://vault.si.com/vault/1981/04/06/the-art-of-shooting-a-bottle-cap-by-a-boy-who-capped-a-championship) | several ends, all of yours that are nearer than his best count, knocking off is fair |
+| Give and go | how children learn a first touch ([Soccer Coach Weekly](https://www.soccercoachweekly.net/coaching-advice/ask-scw/how-do-i-coach-better-first-touch), [FIFA Training Centre](https://www.fifatrainingcentre.com/en/practice/grassroots/grassroots-and-youth-football-essentials/grassroots-coaching-essentials/coaching-children-to-master-ball-control.php)) | look before it comes, move at once, the touch is already the next pass |
+| The feel of all three | [Principles of Virtual Sensation](https://www.gamedeveloper.com/design/principles-of-virtual-sensation), [great touchscreen controls](https://www.gamedeveloper.com/design/let-s-talk-about-touching-making-great-touchscreen-controls) | the finger never covers the ball, every touch answers in the same frame, late is forgiven more than early |
+
+**Which tool, and why.** Blender: the yard (bricks, paving, sand and wet stone, the goal of jackets), `scripts/life/blender/games/build.py`. The bodies, the kick and the run are LIFE's own rig. In and out are the act's films (`film.ts`), cut on the owner's tracks. HyperFrames and VOX were not used: nothing here is a title sequence or a recorded voice.
+
+## The games on a table and in a hand (wave 7)
+
+The two dimensional games were drawn again as places, not boards (`lib/life/hood/acts/scenes/`). They stay flat because the hand is on the thing: a sleeve, a coin, a dial or a drawer is nearer than any lens could stand. Whoever is across the table is a person cut out of our own cast (`scripts/life/blender/hands/`), with hands that hold what they hold. The canvas takes the whole phone; the line and the clock lie over it.
+
+## The line and its game (wave 7)
+
+The script was read way by way on both pilots' lives (`lib/life/hood/story/way-acts-hand.ts`). A loan is coins, a call is a telephone, a name on a list is the desk, and a ball is where a ball is. Before, those moments took whatever was free at that place. Where two people were asked, the second now answers in his own words. No game comes back within three steps of the story, in any club.
+
+### Two games with a plain table (24.12.2026)
+
+"Sort it" and "The loupe" were each written for one scene: his coins and her change, the seam in an old team photo. The same screen came up over a football coupon, a contract, a pile of keys. Now those two scenes keep their table, and every other line gets a plain one (`PLAIN` in `script/cards.ts`): cards with a ring, a cross or a triangle and a tray for each; a printed page with a small pencil mark on one line, and the slip that carries the same mark. Shapes, never only colours. The words on the screen follow the table.
+
+## The seven that came with the final script (wave 8)
+
+Each is one file of rules (`lib/life/hood/acts3d/<kind>.ts`) and one picture (`lib/life/rush-render/acts/<kind>.ts`), entered in the two `plugs.ts`. The variant is asked for by the script as `act/variant`; what is asked for by nobody plays nowhere.
+
+| Game | The hand | The camera | The meter in the world | Why it is fun |
+| --- | --- | --- | --- | --- |
+| The silence (`hold-tongue`) | A finger that RESTS holds the word in. A very slow slide moves only his eyes; letting go is speaking, and he says what he was looking at | One shot, at the height of a table, a board or a shoulder; it leans in while nobody speaks | The other one's gaze, which comes and goes, and the thing he hides, which comes out a little when he moves under it | Doing nothing is hard with a thumb, and every way out of it is a sentence |
+| Eye level (`eye-level`) | The thumb is his HEIGHT: down and he kneels, sideways he looks round, a thumb that keeps still calls the name | From 1.80 m, only heads; from 0.60 m, legs, shoes and light | How far the name carries, and the sound of one pair of shoes | The same crowd is two different places |
+| Turn and take (`turn-and-take`) | The thumb is the spanner: round, slowly while the bolt squeals, quickly once it gives; the thing drops into the same finger and is carried | At arm's length from the wall, then a step back to see what is no longer on it | The squeal, the light in the window, the water at his knees | Rust that gives way is the oldest pleasure there is, and only three things of five go in the van |
+| Three windows (`three-windows`) | The thumb has hold of the WALL between two rooms. A room that is widened gets him | A house with its front off, the whole evening on one glass | The people in the rooms: a pot, a coat, a ringing phone, an empty chair | He is always in the right place and always missing from two others |
+| Straight face (`straight-face`) | One thumb lies on the part of his own reflection that is giving him away, and holds it until it passes | His face in a dark window, the size of a face | The face itself, and the eyes of the one behind him in the same glass | Everybody has had to not laugh |
+| Run for it (`run-for-it`) | Aside is a lane, up is a jump, down is a slide, and each place has one verb of its own that is HELD | Behind him, low; once in every stretch it turns and looks at him from the front | Who is near, how near, and what his hand is doing | It answers while the finger is still moving, and nothing it was told is lost |
+
+### Where each one plays, how it differs, and what the story keeps
+
+| Asked for as | What is different there | The ends | What is remembered |
+| --- | --- | --- | --- |
+| `hold-tongue/kitchen` | A knee, half a loaf and a clock. The ball rolls | what he looked at when he spoke, or silence, or seen | `script:hold-tongue:end` (`<v>-<thing>`), `:way` spoke, silent or seen, `:held` seconds |
+| `hold-tongue/board` | Under the stand, feet overhead, dust at every goal | the friend, the gap, the ball | the same |
+| `hold-tongue/dad` | Beside his father, who does not look | the pitch, the hand, the scarf | the same, and `:faced` |
+| `hold-tongue/ofir` | A friend who waits for one sentence | the mark, the face, the ball | the same |
+| `hold-tongue/scarf` | Two halves of one scarf on a table | the half, the plate, her | the same |
+| `eye-level/father` | His own child, the way he was once lost. The answer is low | `eyes`, `sung`, `brought` | `script:eye-level:found`, `:hug`, `:shoe`, `:calls` |
+| `eye-level/third` | His father, at night, in another city. Down there every shoe is brown: the answer is a whistle over the heads | `whistle`, `stood`, `bench` | `:found`, `:whistled` |
+| `turn-and-take/down` | The old place, five things, a van for three | `full`, `some`, `empty` | one flag for every thing he took |
+| `turn-and-take/up` | The new wall, the things he saved, and a pot lid for what he did not | `dad`, `plank`, `floor` | `:straight`, what was made |
+| `turn-and-take/leak` | Clamps on a pipe, and water that rises | `dry`, `hand`, `yard` | `:leak` |
+| `three-windows/three` | Work, home, match; the goal comes as somebody goes quiet | the room he was in, `all`, `late` | `script:three-windows:out`, `:left` (who he did not come to), `:saw`, `:sent` |
+| `three-windows/four` | The week before: cloth, cards, road, drum | the same | the same |
+| `three-windows/night` | The third night of a founder; the lights go | the same | the same |
+| `three-windows/week` | Seven days of an owner, and the walls come in | the same | the same |
+| `three-windows/row` | Three who need him by eight, and then his own window opens | the same, and `own` | the same |
+| `straight-face/bus` | The other side's bus. The scarf is in the bag | `held`, `told`, `laugh`, `away`, `hand` | `script:straight-face:end`, `:after`, `:found` |
+| `straight-face/awake` | Turned over: everything falls, and the thumb pushes UP | the same five | the same |
+| `straight-face/bluff` | A kiosk for sale, and he acts the buyer | the same five | the same |
+| `run-for-it/yards` | Washing lines. Hold down and he takes the sheet with him | `sheet`, `basket`, `stood` | `script:run-for-it:end` |
+| `run-for-it/their-street` | Hold still and he turns his shirt inside out as he runs | `step`, `right-way`, `silent`, `seam` | the same |
+| `run-for-it/catch` | He is the one who runs after | `whole`, `headless`, `seen`, `bench` | the same |
+| `run-for-it/market` | A friend closes one side | `money`, `part`, `closed`, `melons` | the same |
+| `run-for-it/bait` | He slows, ties a lace, and lets them see him | `sea`, `home`, `doors`, `ten-steps`, `turned-back` | the same |
+| `run-for-it/crowd` | Everybody hugs; aside twice and he is out | `pita`, `limp`, `megaphone` | the same |
+| `run-for-it/sound` | He stops and listens for his own drum | `bought`, `swapped`, `told`, `decoy` | the same |
+| `run-for-it/retell` | The same moves on a table, told by somebody who exaggerates | `exact`, `lion`, `mate`, `bell` | the same |
+| `through-crowd/legs`, `rows`, `against` | below | below | below |
+
+### Through the bodies (`through-crowd`, kind `throng`)
+
+A crowd seen from inside, by somebody who is smaller than it or going the other way. Not a maze and not a runner: every row is two people, and one of them has to be asked, by hand, to let him past.
+
+| Game | The hand | The camera | The meter in the world | 3D or 2D | Why it is fun |
+| --- | --- | --- | --- | --- | --- |
+| Through the bodies | The thumb goes INTO the gap between two bodies and draws one of them aside like a curtain. The gap is open only while it is held, and he slips through as it opens. Too hard, and the man turns round. Stand still, and the crowd closes and takes him a little way with it. A tap opens the right gap by itself | Close behind his shoulder, at HIS height: coats and backs at eight, legs and bags at five, faces that come at him when he is grown. It leans in as a gap opens | The light. It comes through a gap exactly as wide as the gap is, and the thing he follows (a bag, a folded paper, the lamps of the crossing) is seen for a moment in it | 3D: the game is whether a body hides what is behind it. In 2D there is no behind | One hand that has to be firm and polite at the same time, and the second of light when it works |
+
+**The film.** Three shots, each on a beat, each with one short line: the place from where his eyes are, the one thing in it that he knows, his face. At the crossing the second shot is the hand over the scarf, and the third goes up and shows how long the street is. The ends are filmed too: his shoe on the earth with the two of them behind it; the two backs at the rail and the whole ground before them; the far pavement with the stream still going past behind him.
+
+**The song.** "Steps to the Terrace" carries all three. The place keeps its own sound over it: the crowd is a sound from another room while he is under the coats, one second of nothing before the goal, and then all of it.
+
+| Variant | Where in the script | What is different | The ends | What is remembered |
+| --- | --- | --- | --- | --- |
+| `legs` | Chapter 1, "The wave". He is five or six, a goal has gone in and the whole end moves | Trouser legs, coat hems, dust with the low sun in it. He follows his father's bag; another bag goes the wrong way. In the fourth row somebody stands on his scarf, and the thumb has to let go before it can go on | It always ends with one shoe gone and him found. `kept`: he never lost the bag, and his father turns round to him. `lost`: a big man holds the place open around him until his father comes | How many he passed, whether he still saw his father (`saw-him`), the shoe (`crowd:lost-shoes`) |
+| `rows` (default) | Chapter 6, "A newspaper folded in four" | Backs of standing men on concrete steps. One paper is held up folded, others are open and are not his. Then the hush, and the goal: everybody jumps and he has to HOLD ON | `before`: he is at his father's side when it goes in. `goal`: he held on through it and came out there. `over`: he let go, and it was over when he got there, a stranger's hand on his shoulder | Whether he held on (`held-on`), how many he passed |
+| `against` | Chapter 9, "The city upside down" | A night street with the other side's people coming at him. Their song shuts the gaps on its pulse and they open between the beats. His scarf is under his coat; a shoulder knocks it loose and it has to be pushed back | `across`: the far pavement, and the scarf comes out. `carried`: a street back, in a doorway, with somebody who let him in | Whether the scarf was seen (`scarf`), how many he passed |
+
+**What makes it rise.** The gaps narrow, the pull that is enough comes closer to the pull that is too much, the stream carries faster, and the thing he follows is seen less often. The seed sets who stands where, where the right gap is, who minds and who does not.
+
+**What is never in it.** Nobody pushes him, insults him or threatens him: a man who is pulled too hard turns his head and says a word. The strangers of the third variant wear nobody's colours, no club is named, and one of them lets him through.
+
+| Game | What was looked up | What was taken | What was left out |
+| --- | --- | --- | --- |
+| Through the bodies | The house's own crowds first: the comers of the hand game, the opening backs of the shoulders game, the terrace and the crowds of the bench | The idea that a body gives way and closes again, the year's walkers and jumpers, the end across the pitch, the night street and its crossing, the holdall, the folded paper and the scarf from the prop studio | A free walk through a crowd (a phone has no thumb left for the bodies), a map, a timer on the glass, a push button |
+
+**Which tool, and why.** The people who are near are the skinned cast, because a face that turns round is the whole penalty of the game; everybody behind them is the instanced crowd, because there are up to ninety of them and they are only backs. The ground, the light and the marks are the bench's film stock, so the bank, the steps and the street are lit like every other act. Three small things are built in code and not in Blender (the shoe, the open sheet, the end of the scarf): each is a few boxes, and each is seen for a second.
+
 ## The film in the head
 
 The song each game is directed to, and the film it is. The songs are references for pace only and are never played; the last column is the owner's own track that plays.
@@ -134,7 +244,10 @@ The song each game is directed to, and the film it is. The songs are references 
 | Game | The song in the head | The film | What it does to the cut | What plays |
 |---|---|---|---|---|
 | The run to the bus | "Lust for Life", Iggy Pop | the opening run of Trainspotting | starts at speed, the camera low and shaking behind him, no quiet until the doors | Cobblestone Pursuit |
-| Football in the yard | "Seven Nation Army", The White Stripes | a western duel, two people and one ball | hold on the keeper, one beat of nothing, then the strike | Street Match Point |
+| Football in the street | "Seven Nation Army", The White Stripes | a western duel, two people and one ball | hold on the keeper, one beat of nothing, then the strike | Street Match Point |
+| One touch at the wall | "The Hustle", Van McCoy | table tennis filmed close: two faces and a sound | the cut lands on the thud, each exchange a little nearer | The Hustle |
+| Bottle caps | "The Good, the Bad and the Ugly", Ennio Morricone | the standoff, three to a side | hold still on the finger, one long slide, then the measuring from above | Maps of Copper and Clay |
+| Give and go | "Wannabe", Spice Girls | a two hander: nobody scores alone | the picture slows for exactly one touch and then runs | Cobblestones and Saltwater |
 | The crates | "Baby Elephant Walk", Henry Mancini | silent comedy: the waiter with the tower of plates | long takes, the lens tilts up the stack before it tips | Maps of Copper and Clay |
 | The banner | "Gonna Fly Now", Bill Conti | Rocky on the steps | every pull lifts the camera, the last one shows the whole end | Steps to the Terrace |
 | The song in the row, and leading the end | "We Will Rock You", Queen | one against a stadium that is waiting | two beats and a gap: the cut lands in the gap | Street Match Point, under the crowd |
@@ -153,6 +266,7 @@ The song each game is directed to, and the film it is. The songs are references 
 | The bus | "The Magnificent Seven", Elmer Bernstein | the crew gathers | one insert for each thing that goes in; the late friend comes running at the very end | Hustle |
 | On your shoulders | "Isn't She Lovely", Stevie Wonder | a tower of two, in a sea of coats | from below nothing but backs, one cut, and everything | Steps to the Terrace |
 | The seat beside you | "Harvest Moon", Neil Young | two people looking the same way | long and wide on the road, close only on the glass | Maps of Copper and Clay |
+| The roof | "Lux Aeterna", Clint Mansell (Requiem for a Dream) | everybody below and one sound that is gone | from the street up, the wind louder than the crowd; the station comes back before the picture does | Against the Concrete Wall |
 | The bikes, and the short cut through the market | "Lust for Life", Iggy Pop | the convoy | his hand on the throttle, then all of them behind it | Cobblestones and Saltwater |
 
 Each entry is cut on the beat of the track in the last column (`TEMPO` in `film.ts`), and each shot carries one short line that lands with the cut (`story.act.<id>.cut.<n>`). The opening and closing cuts of the cinema layer stay for the games that are not played in the street.

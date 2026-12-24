@@ -20,7 +20,8 @@ import el from '@/lib/life/hood/i18n/el.json'
 
 const HE = he as Record<string, string>, EL = el as Record<string, string>
 const CLUB = /Olympiacos|Petah|AEK|Panathinaikos|Atalanta|Celtic|Pauli|Partizan|Fenerbah|Raja|Zrinjski|Hapoel|Pogi|Kobi|Rachel|Ofir|Efi\b|Ussishkin|Bloomfield/i
-const STATIONS = TRACKS.filter(t => t.club !== 'hapoel-tel-aviv').flatMap(t => t.stations.map((s, i) => ({t, s, id: stationId(t, s), next: t.stations[i + 1] ? stationId(t, t.stations[i + 1]!) : 'last-away'})))
+// (Hapoel Tel Aviv's stations are told back by canon.ts; the roof, the approved story's own chapter, has its card on both pilots)
+const STATIONS = TRACKS.flatMap(t => t.stations.map((s, i) => ({t, s, id: stationId(t, s), next: t.stations[i + 1] ? stationId(t, t.stations[i + 1]!) : 'last-away'}))).filter(x => x.t.club !== 'hapoel-tel-aviv' || x.s.n === 'the-roof')
 
 describe('the club stations as matchday cards', () => {
   it('every station of the eleven club tracks has its card', () => {

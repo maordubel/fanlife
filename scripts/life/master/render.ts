@@ -18,6 +18,7 @@ import type {Cond, Effect, Mission, StoryStep} from '@/lib/life/hood/story/types
 import {CORE} from '@/lib/life/hood/story/order'
 import {trackOfMission, TRACKS} from '@/lib/life/hood/story/tracks'
 import {gatedKey} from '@/lib/life/hood/story/tracks/scenes'
+import {def3d, isInWorld} from '@/lib/life/hood/acts3d'
 import {gateNumber} from '@/lib/life/hood/cinema/gate'
 import {chapterOf, localOf, PATHS, closeWho, actAfterSay} from '@/lib/life/hood/story/script'
 import {pathSceneOf} from '@/lib/life/hood/story/script/paths'
@@ -44,6 +45,7 @@ import {watchForNight, watchUrl, type WatchAnswer} from '@/lib/life/watch'
 import {addStoryWords} from '@/lib/life/hood/story/words'
 import {entryHook, exitHook} from '@/lib/life/hood/story/drama/hooks'
 import {dayOf, greatRowsOf, memoryDrama, morningDrama, nightDrama, type Built, type GreatWire} from '@/lib/life/hood/story/drama/great'
+import {endedAs} from '@/lib/life/hood/decided'
 import {direct, directionLines, quote, sceneClock, type SceneFacts, type SceneKind} from '@/lib/life/hood/story/direction'
 import {stageOf} from '@/lib/life/hood/story/director'
 
@@ -225,10 +227,14 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
   const fxList = (fx: readonly Effect[] | undefined, age: number): string => (fx?.length ? fx.map(e => fxText(e, age)).join(' · ') : 'nothing material')
 
   /* ───────────── acts, challenges, steps ───────────── */
+  /** a mini-game as it is played now: a game in the street brings its own goal, and the way to do it is the pause card's (`v` is the version the script asks for) */
   function actInfo(act: string, age: number, v?: string): {title: string; goal: string; how: string; scene: string} {
-    const g = (v && probe(`story.act.${act}.goal.${v}`, age)) || probe(`story.act.${act}.goal`, age) || Object.keys(STORY_WORDS).filter(k => k.startsWith(`story.act.${act}.goal.`)).map(k => w(k, age))[0] || '(no goal line written)'
-    for (const k of Object.keys(STORY_WORDS)) if (k.startsWith(`story.act.${act}.`)) printed.add(k)
-    return {title: w(`story.act.${act}.title`, age), goal: g, how: probe(`story.act.${act}.how`, age) ?? '', scene: probe(`story.act.${act}.scene`, age) ?? ''}
+    const base = `story.act.${act}`, street = `story.act3d.do.${act}`
+    const pick = (...keys: (string | false | undefined)[]): string | null => { for (const k of keys) { const x = k ? probe(k, age) : null; if (x) return x } return null }
+    const line = (k: string): string | null => pick(v && `${base}.${v}.${k}`, v && `${base}.${k}.${v}`, `${base}.${k}`)
+    const goal = pick(v && `${street}.${v}`, v && `${base}.goal.${v}`, v && `${base}.${v}.do`, street, `${base}.goal`, ...Object.keys(STORY_WORDS).filter(k => k.startsWith(`${base}.goal.`))) ?? '(no goal line written)'
+    for (const k of Object.keys(STORY_WORDS)) if (k.startsWith(`${base}.`) || k === street || k.startsWith(`${street}.`)) printed.add(k)
+    return {title: pick(v && `${base}.title.${v}`, v && `${base}.${v}.title`) ?? (isInWorld(act) && def3d(act).kind === 'run' ? w('story.act3d.title.run', age) : w(`${base}.title`, age)), goal, how: [line('touch'), line('detail')].filter(Boolean).join(' '), scene: line('scene') ?? ''}
   }
   const REASON: Readonly<Record<string, string>> = {kickoff: 'kick-off', curfew: 'Mum’s curfew', 'last-bus': 'the last bus', 'kiosk-shuts': 'the kiosk shutting', bell: 'the school bell', dark: 'dark', gates: 'the gates shutting', tea: 'tea on the table'}
   function challengeText(c: Challenge, age: number): string {
@@ -376,7 +382,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       giver, want: null, hook: word(`${k}.offer`, age), turn, act: ai ? {title: ai.title, goal: ai.goal} : null,
       steps: (m.approaches[0]?.steps ?? []).map(s => s.do === 'talk' ? `talk to ${speaker(s.who, age)}` : s.do === 'collect' ? `fetch ${human(s.item)} at ${placeName(s.at, age)}` : `reach ${placeName(s.at, age)}`),
       props: [...new Set([...keeps, ...items])], choices: (m.complication?.choices ?? []).map(c => ({label: word(`${k}.c.${c.id}`, age) ?? c.id, reply: null})),
-      changes: m.aftermath.map(e => fxText(e, age)), night: n ? {result: n.match?.result ?? null} : null, toGround: toTheGround(m),
+      changes: m.aftermath.map(e => fxText(e, age)), night: n ? {result: endedAs(n)} : null, toGround: toTheGround(m),
       next: [film ? filmLine(film, age) : null, n && m.kind === 'main' ? 'the watch card (a recorded link or nothing)' : null].filter(Boolean).join('; then ') || null, club, year})
     out.push('', '**Direction**', '', ...directionLines(dir))
     // the offer
@@ -454,7 +460,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       giver, want: c?.want ?? null, hands: c?.hands ?? null, hook: d.lines.length ? w(d.lines[0]!.key ?? lineKey(d.id, 0), age) : null, turn: d.lines.length ? w(d.lines[d.lines.length - 1]!.key ?? lineKey(d.id, d.lines.length - 1), age) : null,
       act: null, props: d.choices.flatMap(x => (x.fx ?? []).flatMap(e => 'keep' in e ? [w(`story.keep.${e.keep}`, age)] : [])),
       choices: d.choices.map(x => ({label: w(x.key ?? choiceKey(d.id, x.id), age), reply: x.lines[0] ? w(x.lines[0].key ?? replyKey(d.id, x.id, 0), age) : null, speaker: x.lines[0] ? speaker(x.lines[0].who, age) || null : null})), lines: d.lines.length, close: d.lines.some(l => l.close),
-      changes: [...new Set(d.choices.map(x => w(x.noteKey ?? `${choiceKey(d.id, x.id)}.note`, age)).filter(Boolean))], night: d.night && ctx.nights[d.night] ? {result: ctx.nights[d.night]!.match?.result ?? null} : null,
+      changes: [...new Set(d.choices.map(x => w(x.noteKey ?? `${choiceKey(d.id, x.id)}.note`, age)).filter(Boolean))], night: d.night && ctx.nights[d.night] ? {result: endedAs(ctx.nights[d.night])} : null,
       next: [...new Set(d.choices.flatMap(x => [x.act ? `the mini-game ${q(actInfo(x.act, age).title)}` : null, x.bridge ? filmLine(x.bridge, age) : null]).filter(Boolean))].join(' or ') || null, club, year})
     out.push('', '**Direction**', '', ...directionLines(dir), '', '**The scene, word for word**', '')
     { const h = d.id.startsWith('wk-') ? null : entryHook(d, {callback: CHECK_INS.some(c => c.after === d.id)}), x = exitHook(d, DRAMAS)

@@ -33,7 +33,7 @@ export function NotebookScreen({w, book, promises = [], who, place, looking, way
                 <b>{w(`hood.dream.${dream.view.id}`)}</b><small>{w(`hood.dream.${dream.view.id}.line`)}</small>
                 <p className={css.lgDreamCount}><span>{w(`hood.dream.${dream.view.id}.count`)}</span><strong>{dream.view.next === null ? String(dream.view.n) : w('hood.dream.next', {n: String(dream.view.n), next: String(dream.view.next)})}</strong></p>
                 <ol className={css.lgDreamMarks}>{dream.view.marks.map((m, i) => <li key={m} data-on={i < dream.view!.reached}><i aria-hidden="true">{m}</i><span>{w(`hood.dream.${dream.view!.id}.${i + 1}`)}</span></li>)}</ol>
-                <button type="button" className={css.lgNoteBtn + ' min-h-tap'} data-life="hood-dream-change" onClick={() => onDream(null)}>{w('hood.dream.change')}</button>
+                <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-life="hood-dream-change" onClick={() => onDream(null)}>{w('hood.dream.change')}</button>
               </div>
             : <><p className={css.lgNoteNone}>{w('hood.dream.none')}</p>
                 {DREAMS.map(d => <button key={d} type="button" className={css.lgDreamPick + ' min-h-tap'} data-life={`hood-dream-${d}`} onClick={() => onDream(d)}><b>{w(`hood.dream.${d}`)}</b><small>{w(`hood.dream.${d}.line`)}</small></button>)}</>}
@@ -54,7 +54,7 @@ export function NotebookScreen({w, book, promises = [], who, place, looking, way
             <div key={h.id} className={css.lgNoteRow + ' ' + sc.person} data-on={looking === h.who}>
               <span className={sc.face} aria-hidden="true">{face?.(h.who) ? <img src={face(h.who)!} alt="" loading="lazy" decoding="async" /> : <b>{who(h.who).charAt(0)}</b>}</span>
               <span><b>{who(h.who)}</b><small>{w(h.matchday ? 'hood.note.heard.matchday' : 'hood.note.heard.at', {place: place(h.place)})}</small></span>
-              <button type="button" className={css.lgNoteBtn + ' min-h-tap'} aria-pressed={looking === h.who} onClick={() => onLook(looking === h.who ? null : h.who)}>{w(looking === h.who ? 'hood.note.looking' : 'hood.note.look')}</button>
+              <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-primary={looking === h.who} aria-pressed={looking === h.who} onClick={() => onLook(looking === h.who ? null : h.who)}>{w(looking === h.who ? 'hood.note.looking' : 'hood.note.look')}</button>
             </div>
           ))}
         </section>
@@ -65,7 +65,7 @@ export function NotebookScreen({w, book, promises = [], who, place, looking, way
             <div key={id} className={css.lgNoteRow + ' ' + sc.place} data-on={waypoint === id}>
               <span className={sc.pin} aria-hidden="true"><Icon n="pin" /></span>
               <span><b>{place(id)}</b></span>
-              <button type="button" className={css.lgNoteBtn + ' min-h-tap'} aria-pressed={waypoint === id} onClick={() => onWay(waypoint === id ? null : id)}>{w(waypoint === id ? 'hood.note.marked' : 'hood.note.mark')}</button>
+              <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-primary={waypoint === id} aria-pressed={waypoint === id} onClick={() => onWay(waypoint === id ? null : id)}>{w(waypoint === id ? 'hood.note.marked' : 'hood.note.mark')}</button>
             </div>
           ))}
         </section>

@@ -1,32 +1,32 @@
 /* LIFE · THE BUS: the stop chooser (on travel's ticket sheet) and the line strip over the ride. Tokens, logical properties. */
 .sheet { max-block-size: 72dvh; overflow-y: auto; }
 .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; position: relative; }
-.stops::before { content: ''; position: absolute; inset-block: 18px; inset-inline-start: 21px; inline-size: 3px; border-radius: 2px; background: color-mix(in srgb, var(--lg-navy) 30%, transparent); }
+.stops::before { content: ''; position: absolute; inset-block: 18px; inset-inline-start: 21px; inline-size: 3px; border-radius: var(--r-1); background: color-mix(in srgb, var(--lg-navy) 30%, transparent); }
 .stop, .here { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px; padding: 6px 10px; text-align: start;
-  border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .95rem; }
-.stop { cursor: pointer; transition: transform .12s ease, background-color .12s ease; }
+  border: 2px solid transparent; border-radius: var(--r-3); background: transparent; color: var(--lg-navy); font: inherit; font-size: var(--fs-4); }
+.stop { cursor: pointer; transition: transform var(--m-press) var(--e-out), background-color var(--m-press) var(--e-out); }
 .stop:active { transform: scale(.98); background: color-mix(in srgb, var(--lg-accent) 18%, transparent); }
 .stop:focus-visible { border-color: var(--lg-accent); outline: none; }
 .stop[data-best='true'] { border-color: var(--lg-accent); background: color-mix(in srgb, var(--lg-accent) 10%, transparent); }
 .stop i, .here i { justify-self: center; inline-size: 14px; block-size: 14px; border-radius: 50%; border: 3px solid var(--lg-navy); background: var(--lg-cream); }
-.here i { background: var(--lg-accent); border-color: var(--lg-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lg-accent) 25%, transparent); }
+.here i { background: var(--lg-accent); border-color: var(--lg-accent); box-shadow: var(--sh-ring); }
 .here {  }
-.stop small, .here small { font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
-.star { margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
-.cancel { justify-self: stretch; min-block-size: 48px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: 12px; background: transparent; color: var(--lg-navy); font: inherit; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.stop small, .here small { font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; opacity: .7; }
+.star { margin-inline-start: 8px; padding: 1px 6px; border-radius: var(--r-1); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
+.cancel { justify-self: stretch; min-block-size: 48px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: var(--r-3); background: transparent; color: var(--lg-navy); font: inherit; font-size: var(--fs-3); letter-spacing: var(--ls-label); text-transform: uppercase; }
 
 .strip { position: absolute; inset-inline: 12px; inset-block-start: calc(14px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 8px; padding: 10px 16px 14px;
-  pointer-events: none; border-radius: 14px; color: var(--lg-cream); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); animation: stripIn .4s ease both; }
-.stripTo { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--lg-head); font-size: 1.05rem; text-transform: uppercase; }
-.stripTo small { font-family: inherit; font-size: .8125rem; letter-spacing: .04em; opacity: .85; }
+  pointer-events: none; border-radius: var(--r-4); color: var(--lg-cream); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); animation: stripIn var(--m-move) var(--e-out) both; }
+.stripTo { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--lg-head); font-size: var(--fs-6); text-transform: uppercase; }
+.stripTo small { font-family: inherit; font-size: var(--fs-2); letter-spacing: var(--ls-label); opacity: .85; }
 .track { position: relative; block-size: 12px; margin-inline: 6px; }
-.track::before, .track::after { content: ''; position: absolute; inset-block-start: 4px; block-size: 4px; border-radius: 2px; inset-inline-start: 0; }
+.track::before, .track::after { content: ''; position: absolute; inset-block-start: 4px; block-size: 4px; border-radius: var(--r-1); inset-inline-start: 0; }
 .track::before { inset-inline-end: 0; background: color-mix(in srgb, var(--lg-cream) 25%, transparent); }
 .track::after { inline-size: calc(var(--k) * 100%); background: var(--lg-accent); }
 .dot { position: absolute; inset-block-start: 1px; inline-size: 10px; block-size: 10px; margin-inline-start: -5px; border-radius: 50%; background: var(--lg-navy); border: 2px solid var(--lg-cream); z-index: 1; }
 .dot[data-passed='true'] { background: var(--lg-accent); border-color: var(--lg-accent); }
-.dot[data-end='true'] { inline-size: 14px; block-size: 14px; inset-block-start: -1px; margin-inline-start: -7px; border-color: var(--lg-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-accent) 35%, transparent); }
-.bus { position: absolute; inset-block-start: -5px; inset-inline-start: calc(var(--k) * 100%); inline-size: 22px; block-size: 14px; margin-inline-start: -11px; z-index: 2; border-radius: 4px 4px 2px 2px;
+.dot[data-end='true'] { inline-size: 14px; block-size: 14px; inset-block-start: -1px; margin-inline-start: -7px; border-color: var(--lg-accent); box-shadow: var(--sh-ring); }
+.bus { position: absolute; inset-block-start: -5px; inset-inline-start: calc(var(--k) * 100%); inline-size: 22px; block-size: 14px; margin-inline-start: -11px; z-index: 2; border-radius: var(--r-1);
   background: var(--lg-cream); box-shadow: inset 0 -4px 0 var(--lg-accent), inset 0 3px 0 color-mix(in srgb, var(--lg-navy) 55%, transparent); }
 @keyframes stripIn { from { opacity: 0; transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .strip { animation: none; } .stop { transition: none; } }

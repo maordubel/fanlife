@@ -11,10 +11,19 @@
 import type {ActCue, ActResult, Pt} from '../acts/acts'
 import type {Tier} from '../acts/juice'
 import type {ActId} from '../story/script/types'
+import type {ThrongScene} from './throng'
+import type {HushScene} from './hush'
+import type {LevelScene} from './level'
+import type {TurnScene} from './turn'
+import type {PanesScene} from './panes'
+import type {FaceScene} from './face'
+import type {FlightScene} from './flight'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus' | 'rally' | 'caps' | 'moves' | 'roof' | PlugKind
+/** the acts entered as one file each (`plug.ts`) */
+export type PlugKind = 'throng' | 'hush' | 'level' | 'turn' | 'panes' | 'face' | 'flight'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -36,19 +45,15 @@ export type ArenaFx = {k: 'chalk' | 'spark' | 'dust' | 'confetti'; at: L3; t0: n
 /** what each kind draws (the renderer builds one set of props per kind and only moves them) */
 /** the word stamped over the picture on a big moment (a words key), when it happened, and whether it went his way */
 export type ActCall = {key: string; at: number; good: boolean}
-export type KickScene = {k: 'kick'; variant: 'wall' | 'kerb' | 'goal' | 'pass'; wall: {v: number; w: number; h: number} | null; kerb: number | null
-  /** chalk squares / tiles: on the wall (`y` is their centre) or flat on the paving; lit is the one to hit */
-  targets: {at: L3; half: number; flat: boolean; lit: boolean; pop: number; gone: boolean}[]
+export type KickScene = {k: 'kick'; wall: {v: number; w: number; h: number} | null
   posts: [L3, L3] | null; ball: L3; roll: number; spin: number; trail: L3[]; aim: L3 | null; power: number | null
   /** the way being drawn, as the ball will fly it */
   path?: L3[]
-  /** the posts are two bins (the street), not two jackets */
-  bins?: boolean
   /** the net taking the ball: where, and how deep (1 as it hits, 0 at rest) */
   bulge?: {u: number; y: number; k: number} | null
-  keeper: L3 | null; runner: L3 | null}
+  keeper: L3 | null}
 export type CarryScene = {k: 'carry'; crates: number; dropped: number; tilt: number; hands: L3; finish: number; kerbs: number[]; puddles: {v: number; len: number}[]; walker: L3 | null; wind: number}
-export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; kind: 'bin' | 'bench' | 'pram'; hit: boolean}[]; alleys: {v0: number; v1: number; u: number; open: boolean}[]; stop: number; bus: {v: number; u: number; leaving: boolean; doors: boolean}; finish: number}
+export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; kind: 'bin' | 'bench' | 'pram'; hit: boolean}[]; alleys: {v0: number; v1: number; u: number; open: boolean}[]; stop: number; /** the bus and its stop, when this run is for one */ bus: {v: number; u: number; leaving: boolean; doors: boolean} | null; /** the chalk line of a race */ finish: number | null}
 export type RopeScene = {k: 'rope'; wall: {v: number; w: number; h: number}; banner: {h: number; tilt: number; ripple: number}; pull: number; beat: number; window: number}
 export type ChantScene = {k: 'chant'; /** he stands in the row, not on the track: no drum down there */ row?: boolean; /** how far each part of the end is off its feet (left, middle, right) */ lift: readonly number[]; roar: number; /** the drum is showing it, he only watches */ call: boolean; /** the part they wait for, while the end helps him */ wait: number | null; drum: number}
 /** the wall (spray.ts): the piece is painted on the canvas the spray game draws, laid on the bricks where he stands */
@@ -106,13 +111,23 @@ export type RideScene = {k: 'ride'; phase: 'drive' | 'stop' | 'end'; x: number; 
 type Load = 'cooler' | 'drum' | 'poles' | 'scarves' | 'cake' | 'bag' | 'horn'
 /** the bus (bus.ts): its belly in cells, then its door */
 export type BusScene = {k: 'bus'; phase: 'load' | 'shut' | 'door' | 'go' | 'end'; pt: number; packed: readonly {k: Load; cells: readonly (readonly [number, number])[]; turn: number; x: number; y: number}[]; hand: {k: Load; cells: readonly (readonly [number, number])[]; turn: number; x: number} | null; ghost: {cells: readonly (readonly [number, number])[]; bad: boolean} | null; queue: readonly Load[]; crunch: number; seats: number; on: number; promised: boolean; line: number; swipe: number; police: number; lid: number}
-export type ArenaScene = UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+/** one touch against the bricks (rally.ts): where it comes down and how soon, the chalk square, the count on the wall */
+/** the roofs in the storm (roof.ts): how much of it the lightning shows, what stands on them, the cable, and how clear it is behind the windows */
+export type RoofScene = {k: 'roof'; phase: 'climb' | 'run' | 'hang' | 'line' | 'end'; pt: number; flash: number; gust: number; things: readonly {k: 'tank' | 'vent'; u: number; v: number}[]; hint: boolean; toll: boolean; clear: number; news: number | null; cable: L3 | null; holds: boolean; out: 'held' | 'shared' | 'left' | 'lost' | null}
+export type RallyScene = {k: 'rally'; ball: L3; due: {u: number; k: number; mine: boolean; now: boolean} | null; square: {u: number; y: number; pop: number}; tally: [number, number]; thud: {u: number; y: number; k: number} | null}
+/** bottle caps up to the wall (caps.ts) */
+export type CapsScene = {k: 'caps'; caps: readonly {u: number; v: number; yaw: number; mine: boolean; out: boolean; counts: boolean}[]; left: [number, number]; ready: {u: number; v: number; mine: boolean} | null; line: {from: L3; a: number; len: number; p: number} | null; patches: readonly {k: 'sand' | 'wet'; u: number; v: number; r: number}[]; best: {u: number; v: number; mine: boolean; gap: number} | null; look: boolean; score: [number, number]}
+/** the give and go (moves.ts) */
+export type MovesScene = {k: 'moves'; ball: L3; path: readonly L3[]; spot: {u: number; v: number; k: number} | null; mine: boolean; left: number; goalV: number; postU: number; net: {u: number; y: number; k: number} | null}
+export type ArenaScene = FlightScene | ThrongScene | HushScene | LevelScene | TurnScene | PanesScene | FaceScene | RallyScene | CapsScene | MovesScene | RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId
   /** where the act's local frame sits in the world (`anchor.ts`) */
   anchor: Anchor
   cam: ArenaCam
+  /** seconds into the entry film, while it is on (the act's own clock has not started) */
+  filmT?: number
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
   air?: {name: string; level: number} | null
   hero: ArenaActor

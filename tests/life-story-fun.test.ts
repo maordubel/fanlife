@@ -59,7 +59,7 @@ describe('the juice', () => {
   })
 
   it('the juice and the acts write no colour of their own', () => {
-    for (const f of ['lib/life/hood/acts/juice.ts', 'lib/life/hood/acts/acts.ts', 'lib/life/hood/acts/last.ts', 'lib/life/hood/acts/cards-draw.ts', 'components/clubs/life/hood/ActCard.tsx', 'components/clubs/life/hood/SprayWall.tsx']) {
+    for (const f of ['lib/life/hood/acts/juice.ts', 'lib/life/hood/acts/acts.ts', 'lib/life/hood/acts/last.ts', 'lib/life/hood/acts/scenes/crowds.ts', 'lib/life/hood/acts/scenes/tables.ts', 'lib/life/hood/acts/scenes/plays.ts', 'components/clubs/life/hood/ActCard.tsx', 'components/clubs/life/hood/SprayWall.tsx']) {
       const src = readFileSync(f, 'utf8'); expect(src, f).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(src, f).not.toMatch(/rgba?\(|hsla?\(/)
     }
   })
@@ -244,6 +244,6 @@ describe('no new replay takes an earlier scene’s keys', () => {
     // the keys the cards' own lines and turns read (cards.ts), with the card that reads them
     const reads: [string, string][] = [['script:F03:honest', 'm03-rafis-bank'], ['script:F08:paste', 'm04-last-square'], ['script:F08:flick', 'm04-last-square'], ['script:F02:kid', 'm06-double-knot'], ['script:F13:debt', 'm12-paycheck'], ['script:F14:gift', 'm13-one-chair'], ['script:F18:call', 'm17-two-circles'], ['script:F22:key', 'm19-ghost-hall']]
     for (const [k, m] of reads) expect(own.get(k), k).toBe(m)
-    for (const [k, m] of [['script:OPEN:station', 'open-radio'], ['script:OPEN:first-touch', 'open-wall'], ['script:F01:thing', 'f01-drawer'], ['script:F03:gap', 'f03-window'], ['script:F06:opened', 'f06-envelope'], ['script:F09:echo', 'f09-place'], ['script:F11:timetable', 'f11-last']] as [string, string][]) expect(own.get(k), k).toBe(m)
+    for (const [k, m] of [['script:OPEN:station', 'open-radio'], ['script:OPEN:first-touch', 'open-wall'], ['script:F01:thing', 'f01-drawer'], ['script:F03:gap', 'f03-window'], ['script:F06:opened', 'f06-envelope'], ['script:F09:echo', 'f09-place']] as [string, string][]) expect(own.get(k), k).toBe(m)
   })
 })

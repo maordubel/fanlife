@@ -41,11 +41,8 @@ describe('start, skip and resume — the bible’s own lines', () => {
     expect(w('hood.title.continue.sub')).toBe('Continue from your last saved moment.'); expect(w('hood.pause.welcome')).toBe('Welcome back. Resume when you’re ready.')
     expect(w('hood.tips.skip')).toBe('Skip tips'); expect(w('hud.set.tips.off')).toBe('Skip tips'); expect(w('hood.tips.replay')).toBe('Replay tips')
   })
-  it('the six mini-game first prompts are the challenge’s own first words', () => {
-    expect(w('story.act.tile-flick.how').startsWith('Aim at the target, then release.')).toBe(true)
-    expect(w('story.act.sticker-triangle.how').startsWith('Choose what to offer, then inspect what you’ll get back.')).toBe(true)
-    expect(w('story.act.first-touch.how').startsWith('Pass to the marked spot, then get ready for the return.')).toBe(true)
-    expect(w('story.act.radio-dial.how').startsWith('Move through the dial until the signal comes through.')).toBe(true)
+  it('a challenge’s card says how it is played now: the pause card’s own words', () => {
+    for (const id of ['tile-flick', 'sticker-triangle', 'first-touch', 'radio-dial']) expect(actCard(id, w, true).how, id).toBe(`${w(`story.act.${id}.touch`)} ${w(`story.act.${id}.detail`)}`)
     expect(w('hood.pitch.first')).toMatch(/Pass to find a teammate, or Shoot to aim at goal/); expect(w('hood.terrace.first')).toBe('Match the beat shown on screen.')
   })
   it('Replay tips brings the first-time lines back and touches nothing else', () => {

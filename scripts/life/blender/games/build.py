@@ -19,6 +19,7 @@ the models' index (docs/life/models.md) does not hold; everything else a game sh
   pen       the shelter's own yard: a kennel, a blanket, a bowl, the wire; brush: what a dog is brushed with
   cab       the old cab with its roof off: seats, wheel, meter, the lamp on it; cab-door: one of its doors, on its hinge
   field     the neighbourhood's pitch from the edge of the box: the worn grass, the bench, the goal behind him with its net
+  yard      the schoolyard before its brick wall: mended asphalt, old lines, a fence, the block behind it; jackets: a goal post
   coach     the supporters' coach from its open side: the hold, the door and its steps, seats behind glass; coach-lid: the
             hold's lid, on its hinge; lot: the yard it stands in; load-*: what goes into the hold, each to its cells
   front     a family car from the back seat: two seats, the wheel, the tray between them; highway: a stretch of the road,
@@ -41,7 +42,7 @@ import bpy, bmesh
 from mathutils import Matrix, Vector
 
 OUT, CAST = sys.argv[1], sys.argv[2]
-ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else ['terrace', 'court', 'drum', 'flag', 'gate', 'flare', 'alley', 'washing', 'doorway', 'nook', 'doors', 'store', 'shelf', 'shutter', 'street', 'stall', 'hotel', 'tabor', 'roll', 'bag', 'box', 'signal', 'hall', 'roller', 'bucket', 'press', 'crank', 'guillotine', 'megaphone', 'crowd', 'walk', 'counter', 'goods', 'corner', 'table', 'touch', 'wall-end', 'pen', 'brush', 'cab', 'cab-door', 'field', 'lot', 'coach', 'coach-lid', 'load-cooler', 'load-drum', 'load-poles', 'load-scarves', 'load-cake', 'load-bag', 'load-horn', 'front', 'highway', 'lights', 'hump', 'lorry', 'halt']
+ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else ['terrace', 'court', 'drum', 'flag', 'gate', 'flare', 'alley', 'washing', 'doorway', 'nook', 'doors', 'store', 'shelf', 'shutter', 'street', 'stall', 'hotel', 'tabor', 'roll', 'bag', 'box', 'signal', 'hall', 'roller', 'bucket', 'press', 'crank', 'guillotine', 'megaphone', 'crowd', 'walk', 'counter', 'goods', 'corner', 'table', 'touch', 'wall-end', 'pen', 'brush', 'cab', 'cab-door', 'field', 'yard', 'jackets', 'lot', 'coach', 'coach-lid', 'load-cooler', 'load-drum', 'load-poles', 'load-scarves', 'load-cake', 'load-bag', 'load-horn', 'front', 'highway', 'lights', 'hump', 'lorry', 'halt']
 os.makedirs(OUT, exist_ok=True)
 rnd = random.Random(1923)
 TONE = {'concrete': .74, 'club': .9, 'steel': .8, 'grass': .8, 'track': .78, 'lamp': 1, 'line': .95, 'skin': .92, 'wood': .85, 'cloth': .95, 'dark': .6, 'glow': 1, 'label': .95, 'plaster': .86, 'brick': .8, 'door': .75, 'pane': .5, 'awning': .9, 'paper': .92, 'red': .9, 'pave': .84, 'glass': .9, 'turf': .7, 'leaf': .7, 'worn': .82, 'bark': .7, 'sky': 1, 'water': .9}
@@ -288,6 +289,17 @@ def window(b, x, y, z, w, h, out, shut=False, sill=True):
     if sill: bx(0, .16, y - w / 2 - .12, y + w / 2 + .12, z - .07, z, 'concrete')
 
 
+def behind(b, F, s, y0, y1, h, i, deep=5.0):
+    """the house behind its front (24.12.2026: end-on the street was a row of thin plates, the sky under each cornice): its two sides, its roof, the cornice's own underside, an aerial, and on some a water tank"""
+    a, c = F, F + s * deep; w = s > 0
+    for y, up in ((y0, False), (y1, True)): q = [(a, y, .5), (c, y, .5), (c, y, h), (a, y, h)]; b.quad(q if up != w else q[::-1], 'plaster')
+    q = [(a, y0, h + .02), (c, y0, h + .02), (c, y1, h + .02), (a, y1, h + .02)]; b.quad(q if w else q[::-1], 'concrete')
+    q = [(F + s * .1, y0, h), (F + s * .1, y1, h), (F - s * .3, y1, h), (F - s * .3, y0, h)]; b.quad(q if w else q[::-1], 'dark')
+    m = y0 + (y1 - y0) * (.3 + .4 * (i % 2)); x = F + s * .9; b.tube((x, m, h), (x, m, h + 1.5), .022, 'steel', 4)
+    for k in range(4): b.tube((x, m - .42 + .06 * k, h + 1.02 + k * .13), (x, m + .42 - .06 * k, h + 1.02 + k * .13), .012, 'steel', 3)
+    if i % 2 == 0: t = m + 1.0; b.tube((F + s * 1.3, t, h + .25), (F + s * 1.3, t, h + 1.15), .42, 'paper', 12, caps=True); [b.tube((F + s * 1.3 + e * .3, t, h), (F + s * 1.3 + e * .3, t, h + .3), .03, 'steel', 4) for e in (-1, 1)]
+
+
 def alley():
     fresh(); b = Build('alley'); L, X = 12.0, 2.95; r = random.Random(7)
     # worn slabs, a gutter down the middle, a rounded foot to each wall
@@ -302,6 +314,7 @@ def alley():
             ord_ = lambda ya, yb, za, zb, k, mm, nu, nv: b.grid(*(((x - s * k, yb, za), (x - s * k, ya, za), (x - s * k, ya, zb), (x - s * k, yb, zb)) if s > 0 else ((x - s * k, ya, za), (x - s * k, yb, za), (x - s * k, yb, zb), (x - s * k, ya, zb))), nu, nv, mm)
             ord_(y0, y1, 0, .5, .05, 'concrete', n, 1); ord_(y0, y1, .5, h, 0, m, n, 6)
             b.box((min(x, x - s * .22), y0, h), (max(x, x - s * .22), y1, h + .14), 'concrete', 2)
+            behind(b, x, s, y0, y1, h, i)
             if m == 'plaster':  # where it came off
                 for _ in range(2):
                     py, pz = r.uniform(y0 + .5, y1 - 1.2), r.uniform(.7, 1.9); ord_(py, py + r.uniform(.4, .9), pz, pz + r.uniform(.2, .5), .006, 'brick', 1, 1)
@@ -453,6 +466,7 @@ def street():
                 for k in range(13): b.tube((F - s * .82, mid - 1.45 + k * .24, 5.24), (F - s * .82, mid - 1.45 + k * .24, 6.0), .013, 'steel', 4)
                 b.tube((F - s * .82, mid - 1.5, 6.0), (F - s * .82, mid + 1.5, 6.0), .024, 'steel', 5)
             e0, e1 = sorted((F + s * .1, F - s * .3)); b.box((e0, y0, h), (e1, y1, h + .16), 'concrete', 3)
+            behind(b, F, s, y0, y1, h, i)
     # one lamp, on the left
     b.tube((-R - .5, 4, .14), (-R - .5, 4, 4.6), .05, 'steel', 7); b.tube((-R - .5, 4, 4.6), (-R + .3, 4, 4.8), .035, 'steel', 6); b.tube((-R + .3, 4, 4.8), (-R + .3, 4, 4.66), .07, 'steel', 9, .17); b.tube((-R + .3, 4, 4.62), (-R + .3, 4, 4.67), .12, 'lamp', 9, caps=True)
     b.done(); export('street')
@@ -1168,6 +1182,77 @@ def halt():
     for k in range(9): u, v, h, q = x + r.uniform(-1.3, 1.3), y + r.uniform(-1.3, 1.3), 3.1 + r.uniform(-.4, .7), r.uniform(.7, 1.1); [b.tube((u, v, h + q * math.sin(a0)), (u, v, h + q * math.sin(a1)), max(.01, q * math.cos(a0)), 'leaf', 10, max(.01, q * math.cos(a1))) for a0, a1 in ((-1.5, -.8), (-.8, -.1), (-.1, .6), (.6, 1.5))]
     b.tube((X + .8, -8.2, 0), (X + .8, -8.2, 4.4), .06, 'steel', 7); b.box((X + .2, -8.26, 3.2), (X + 1.4, -8.2, 4.3), 'club', 2); b.box((X + .32, -8.27, 3.3), (X + 1.28, -8.26, 4.2), 'line', 1); b.tube((X + .8, -8.28, 3.6), (X + .8, -8.3, 3.6), .2, 'wood', 14, caps=True); b.box((X + .62, -8.3, 3.72), (X + .98, -8.28, 3.95), 'wood', 1)          # a sign with a cup on it, and no name
     b.done(); export('halt')
+
+
+# ── the yard ── (acts3d/rally.ts, moves.ts) the brick wall stands at y=0 and everything else is before it: laid wherever a game wants its wall
+def yard():
+    fresh(); b = Build('yard'); r = random.Random(31); X, Y0, H = 5.4, -20.0, 3.3
+    b.grid((-X, Y0, 0), (X, Y0, 0), (X, 0, 0), (-X, 0, 0), 24, 40, 'track', 3)
+    for i in range(34):                                                     # asphalt that was mended, and mended again
+        x, y, q = r.uniform(-X + .6, X - .6), r.uniform(Y0 + 1, -.8), r.uniform(.12, .5); n = 14; w = [(r.uniform(.08, .26), r.uniform(0, 6.28)) for _ in range(3)]
+        b.quad([(x + math.cos(t) * q * d, y + math.sin(t) * q * .7 * d, .004 + .0003 * i) for t in [2 * math.pi * k / n for k in range(n)] for d in [1 + sum(a * math.sin((j + 2) * t + p) for j, (a, p) in enumerate(w))]], 'worn')
+    def line(a, c, w=.07, gone=.1, m='line'):
+        a, c = Vector(a), Vector(c); L = (c - a).length; d = (c - a) / L; n = Vector((-d.y, d.x)); k = 0.0
+        while k < L:
+            e = min(L, k + r.uniform(.22, .55))
+            if r.random() > gone: p, q, g = a + d * k, a + d * (e - r.uniform(0, .03)), w * r.uniform(.36, .54); b.quad([(v.x, v.y, .017) for v in (p - n * g, q - n * g, q + n * g, p + n * g)], m)
+            k = e
+    line((-4.3, -.9), (-4.3, -16.5)); line((4.3, -.9), (4.3, -16.5)); line((-4.3, -16.5), (4.3, -16.5)); line((-4.3, -8.4), (4.3, -8.4), gone=.25)
+    for k in range(20): a0, a1 = 2 * math.pi * k / 20, 2 * math.pi * (k + 1) / 20; line((math.cos(a0) * 1.4, -8.4 + math.sin(a0) * 1.4), (math.cos(a1) * 1.4, -8.4 + math.sin(a1) * 1.4), gone=.25)
+    for k in range(6):                                                      # somebody's hopscotch
+        y = -4.0 - k * .5
+        for x in ((-3.65, -3.2) if k in (2, 4) else (-3.43,)): [line(p, q, .035, .12) for p, q in (((x - .22, y), (x + .22, y)), ((x + .22, y), (x + .22, y - .46)), ((x + .22, y - .46), (x - .22, y - .46)), ((x - .22, y - .46), (x - .22, y)))]
+    # the wall: brick, painted to the waist, bricks that lost their paint to forty years of balls
+    for z in range(int(H / .1)):
+        for i in range(-23, 23):
+            x0 = i * .24 + (z % 2) * .12
+            if x0 < -X or x0 + .24 > X + .1: continue
+            m = 'brick' if z >= 9 or (abs(x0) < 2.8 and r.random() < .3 - .025 * z) else 'club'; y = -r.uniform(0, .008)
+            b.quad([(x0 + .006, y, z * .1 + .006), (x0 + .234, y, z * .1 + .006), (x0 + .234, y, z * .1 + .094), (x0 + .006, y, z * .1 + .094)], m, 1)
+    b.grid((-X - .1, .01, 0), (X + .1, .01, 0), (X + .1, .01, H), (-X - .1, .01, H), 8, 2, 'concrete'); b.box((-X - .15, -.07, H), (X + .15, .24, H + .1), 'concrete', 12); b.box((-X, -.02, .9), (X, .0, .925), 'line', 12)
+    b.box((-X, -.34, 0), (X, 0, .012), 'concrete', 12)                       # the gutter at its foot
+    # the block behind it: balconies, washing, somebody's light on
+    for j, (x0, x1, y0, z1, m) in enumerate(((-9, -2.2, 3.2, 9.4, 'plaster'), (-1.6, 4.6, 4.4, 7.2, 'paper'), (5.2, 10, 3.0, 10.2, 'plaster'))):
+        b.box((x0, y0, 0), (x1, y0 + 2, z1), m, 5); b.box((x0 - .1, y0 - .12, z1), (x1 + .1, y0 + 2, z1 + .16), 'concrete', 4); n = int((x1 - x0) / 1.55)
+        for f in range(int((z1 - 3.4) / 1.9) + 1):
+            z = 3.7 + f * 1.9
+            for i in range(n):
+                x = x0 + .5 + i * 1.55; lit = r.random() < .24; b.box((x - .04, y0 - .05, z - .04), (x + .84, y0 - .01, z + 1.14), 'line', 1); b.box((x, y0 - .07, z), (x + .8, y0 - .04, z + 1.1), 'glow' if lit else 'pane', 1)
+                if (i + f + j) % 3 == 0:
+                    b.box((x - .2, y0 - .75, z - .16), (x + 1.0, y0, z - .04), 'concrete', 2); [b.tube((x - .18 + k * .165, y0 - .73, z - .04), (x - .18 + k * .165, y0 - .73, z + .55), .012, 'steel', 4) for k in range(8)]; b.box((x - .2, y0 - .76, z + .53), (x + 1.0, y0 - .7, z + .58), 'steel', 2)
+                    if r.random() < .75: [b.box((x - .1 + k * .3, y0 - .79, z + .02), (x + .12 + k * .3, y0 - .775, z + .56), ('club', 'paper', 'awning', 'line')[(k + i + f) % 4], 1) for k in range(3)]
+    for x, y, h, w in ((-4.9, 1.7, 5.6, .7), (4.95, 1.9, 6.2, .75), (-7.2, .9, 5, .7), (7.4, .4, 5.4, .72)): cypress(b, r, x, y, h, w)
+    # the two sides: a low wall, a wire fence on it, the neighbours' shutters
+    for s in (-1, 1):
+        x = s * X; b.box((min(x, x + s * .2), Y0, 0), (max(x, x + s * .2), 0, .5), 'plaster', 20); b.box((min(x - s * .03, x + s * .23), Y0, .5), (max(x - s * .03, x + s * .23), 0, .56), 'concrete', 20)
+        for i in range(11): b.tube((x + s * .1, Y0 + i * 2, .5), (x + s * .1, Y0 + i * 2, 2.5), .03, 'steel', 6)
+        for z in (1.5, 2.5): b.tube((x + s * .1, Y0, z), (x + s * .1, 0, z), .02, 'steel', 5)
+        for i in range(74):
+            y = Y0 + i * .27; [b.tube((x + s * .1, y, .55 if d else 2.5), (x + s * .1, min(0, y + 1.1), 2.5 if d else .55), .005, 'steel', 3) for d in (0, 1)]
+        for i in range(4): y = Y0 + 1 + i * 5; h = (4.2, 5.2, 3.8, 4.8)[i]; b.box((min(s * 8.2, s * 10), y, 0), (max(s * 8.2, s * 10), y + 4.6, h), ('plaster', 'paper')[(i + (s > 0)) % 2], 4); b.box((min(s * 8.12, s * 8.2), y + 1, 1), (max(s * 8.12, s * 8.2), y + 2.1, 2.3), 'awning', 2); b.box((min(s * 8.12, s * 8.2), y + 2.9, 0), (max(s * 8.12, s * 8.2), y + 3.8, 2.1), 'door', 2)
+        b.grid((s * X, Y0, -.02), (s * 12, Y0, -.02), (s * 12, 6, -.02), (s * X, 6, -.02), 4, 14, 'worn')
+    # a bench, a tap that drips, a bin, three bags and a jersey somebody forgot
+    for z, y0, y1 in ((.42, 0, .36),): b.box((-5.2, -7.6, z), (-4.86, -5.4, z + .05), 'wood', 4); b.box((-5.3, -7.6, .66), (-5.24, -5.4, .86), 'wood', 4)
+    for y in (-7.4, -5.65): b.box((-5.24, y, 0), (-4.9, y + .06, .42), 'steel', 1); b.box((-5.3, y, .4), (-5.25, y + .06, .86), 'steel', 1)
+    for i, (y, m) in enumerate(((-7.2, 'club'), (-6.6, 'dark'), (-6.0, 'awning'))): b.box((-5.15, y, .47), (-4.88, y + .34, .86), m, 3); b.box((-4.88, y + .05, .52), (-4.82, y + .29, .7), 'line' if m == 'club' else m, 1)
+    b.tube((5.2, -3.4, 0), (5.2, -3.4, .95), .035, 'steel', 7); b.tube((5.2, -3.4, .9), (5.0, -3.4, .86), .022, 'steel', 6); b.quad([(4.55, -3.7, .006), (5.25, -3.75, .006), (5.3, -3.0, .006), (4.7, -3.1, .006)], 'dark')
+    b.tube((4.95, -9.2, 0), (4.95, -9.2, .78), .24, 'steel', 14, .28); b.tube((4.95, -9.2, .78), (4.95, -9.2, .8), .28, 'dark', 14, caps=True)
+    b.grid((-14, .3, -.03), (14, .3, -.03), (14, 6, -.03), (-14, 6, -.03), 6, 3, 'worn')
+    b.done(); export('yard')
+
+
+def jackets():
+    """a goal post in a schoolyard: two coats dropped on a bag, a sleeve out"""
+    fresh(); b = Build('jackets'); r = random.Random(5)
+    b.box((-.2, -.14, 0), (.2, .14, .26), 'dark', 4)
+    for k, (m, z, w, a) in enumerate((('cloth', .25, .3, .15), ('club', .33, .26, -.4))):
+        n = 16; ring = lambda q, h, s: [(math.cos(2 * math.pi * i / n + a) * w * q * (1 + .16 * math.sin(3 * i + s)), math.sin(2 * math.pi * i / n + a) * w * .8 * q * (1 + .16 * math.cos(2 * i + s)), h + .018 * math.sin(4 * i + s)) for i in range(n)]
+        rows = [ring(1.12, max(.01, z - .2), k), ring(1.16, z - .1, k + 1), ring(1.0, z, k + 2), ring(.6, z + .05, k + 3), ring(.12, z + .06, k + 4)]
+        for A, B in zip(rows, rows[1:]):
+            for i in range(n): b.quad([A[i], A[(i + 1) % n], B[(i + 1) % n], B[i]], m)
+        s = 1 if k else -1; p = [Vector((s * .2, -.1, z - .02)), Vector((s * .34, -.2, z - .16)), Vector((s * .4, -.3, .05)), Vector((s * .5, -.42, .035))]
+        for u, v, q, h in zip(p, p[1:], (.06, .055, .048), (.055, .048, .04)): b.tube(u, v, q, m, 9, h)
+    b.done(smooth=True); export('jackets')
 
 
 for k in ONLY: globals()[k.replace('-', '_')]()

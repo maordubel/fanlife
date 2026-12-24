@@ -5,27 +5,23 @@
  *   DRUM TEMPO (A2)               the terrace engine (`terrace.ts`) beside the drummer: tap the drum, face the far row
  *                                 that drifts (swipe), until the whole stand holds.
  *   GUARANTEE (C1, ONE-SHOT)      trace your name along the line of the guarantee, or put the pen down.
- *   CREST AND KIT (C2)            drop one of three sketches on the shirt, hush the leaked call on the radio, pick
- *                                 sixteen training shirts off the rack.
+ *   CREST AND KIT (C2)            drop one of three sketches on the shirt, hush the leaked call on the radio, take seven
+ *                                 shirts off the rail; the badge of the last one is sewn on upside down.
  *   LOST CHILD (D1, ONE-SHOT)     two sightings that disagree; the one detail they share is where the child is.
- *   LEAFLET LEDGER (E1)           hand out the leaflets to the ones who stop, write each objection where it belongs
- *                                 (answered or still open), confirm tomorrow's shift.
+ *   LEAFLET LEDGER (E1)           hand out the leaflets to the ones who slow down, until the hand is empty.
  *   COMBO TWO (F1, ONE-SHOT)      the three-move combination with your partner: pass, one-two, shot, each in its window.
  *   EXHIBITION (F2, ONE-SHOT)     every item into a case; a gifted one carries its giver's name; once in, it stays.
  * Same bar as every act: a real verb, a tap way, a meter, words per stage, banter, a result the story keeps. Pure.
  */
 import type {ActCue, ActResult, Pt} from './acts'
-import {bark, registerAct, type ExtraState, type Ink} from './registry'
-import {backdrop} from './bible'
+import {bark, registerAct, type ExtraState} from './registry'
 import {beatPhase, joinChant, keepBeat, newTerrace, stepTerrace, switchSection, unity, type Terrace} from '../terrace'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
-const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); g.fill() }
 const words = (id: string, phase: string) => ({goal: `story.act.${id}.goal.${phase}`, hint: `story.act.${id}.hint.${phase}`})
 const PORTRAIT = {w: 720, h: 900} as const
-const bar = (g: CanvasRenderingContext2D, W: number, H: number, k: number, ink: Ink) => { g.fillStyle = ink.line; g.fillRect(W * 0.06, H * 0.965, W * 0.88, H * 0.012); g.fillStyle = ink.accent; g.fillRect(W * 0.06, H * 0.965, W * 0.88 * clamp(k), H * 0.012) }
 type Press = {p: Pt; at: number} | null
 
 /* ─────────── RAID SLIP ─────────── */
@@ -62,15 +58,6 @@ registerAct<Raid>({
   tier: s => (s.out === 'caught' ? 'missed' : s.out === 'slipped' ? 'clean' : 'scrappy'),
   words: s => words('raid-slip', s.holding ? 'creep' : 'wait'),
   meter: s => s.pos,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'bay', ink)
-    // the corridor runs up the card; the torch's cone sweeps it
-    g.fillStyle = ink.b2; g.fillRect(W * 0.38, H * 0.08, W * 0.24, H * 0.82)
-    const by = H * (0.9 - beamAt(s) * 0.82)
-    g.save(); g.globalAlpha = 0.45; g.fillStyle = ink.cream; g.beginPath(); g.moveTo(W * 0.95, H * 0.5); g.lineTo(W * 0.36, by - H * RAID.beamHalf * 0.82); g.lineTo(W * 0.36, by + H * RAID.beamHalf * 0.82); g.fill(); g.restore()
-    dot(g, W * 0.5, H * (0.9 - s.pos * 0.82), W * 0.035, s.out === 'caught' ? ink.dim : ink.accent)
-    bar(g, W, H, s.pos, ink)
-  },
 })
 
 /* ─────────── DRUM TEMPO ─────────── */
@@ -107,18 +94,6 @@ registerAct<Drum>({
   tier: s => (s.tr.done === 'full' ? 'clean' : unity(s.tr) > 0.6 ? 'scrappy' : 'missed'),
   words: s => words('drum-tempo', s.tr.free ? 'listen' : 'beat'),
   meter: s => unity(s.tr),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'stage', ink)
-    s.tr.sections.forEach((x, k) => {
-      const cx = W * (0.2 + k * 0.3), on = s.tr.target === k
-      g.fillStyle = on ? ink.b3 : ink.b2; g.fillRect(cx - W * 0.13, H * 0.18, W * 0.26, H * 0.5)
-      for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) dot(g, cx - W * 0.09 + c * W * 0.06 + x.err * W * 0.2, H * (0.62 - r * 0.07), W * 0.018 * (r / 6 < x.eng ? 1 : 0.5), r / 6 < x.eng ? ink.cream : ink.dim)
-      if (on) { g.fillStyle = ink.accent; g.fillRect(cx - W * 0.1, H * 0.7, W * 0.2, H * 0.012) }
-    })
-    const ph = beatPhase(s.tr)
-    dot(g, W * 0.5, H * 0.82, W * (0.06 + 0.03 * (1 - ph)), ink.accent)
-    bar(g, W, H, unity(s.tr), ink)
-  },
 })
 
 /* ─────────── GUARANTEE ─────────── */
@@ -149,32 +124,33 @@ registerAct<Guarantee>({
   tier: s => (s.out === 'signed' ? (s.err / Math.max(0.01, s.ink) < 0.03 ? 'clean' : 'scrappy') : 'scrappy'),
   words: s => words('guarantee-sign', s.ink > 0 ? 'ink' : 'pen'),
   meter: s => s.ink / SIGN.need,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'room', ink)
-    g.fillStyle = ink.cream; g.fillRect(W * 0.1, H * 0.16, W * 0.8, H * 0.66)
-    g.fillStyle = ink.bg; for (let k = 0; k < 7; k++) g.fillRect(W * 0.16, H * (0.22 + k * 0.045), W * (0.5 + (k % 3) * 0.1), H * 0.01)
-    g.strokeStyle = ink.dim; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath()
-    for (let x = SIGN.x0; x <= SIGN.x1; x += 0.01) { const y = signY(x); if (x === SIGN.x0) g.moveTo(W * x, H * y); else g.lineTo(W * x, H * y) } g.stroke(); g.setLineDash([])
-    g.strokeStyle = ink.accent; g.lineWidth = 4; g.beginPath(); const end = SIGN.x0 + (SIGN.x1 - SIGN.x0) * clamp(s.ink / SIGN.need)
-    for (let x = SIGN.x0; x <= end; x += 0.01) { const y = signY(x); if (x === SIGN.x0) g.moveTo(W * x, H * y); else g.lineTo(W * x, H * y) } g.stroke()
-    bar(g, W, H, s.ink / SIGN.need, ink)
-  },
 })
 
 /* ─────────── CREST AND KIT ─────────── */
 export type CrestId = 'wheel' | 'star' | 'hands'
-export type Crest = ExtraState & {act: 'crest-kit'; phase: 'crest' | 'radio' | 'rack'; pt: number; crest: CrestId | null; held: CrestId | null; at: Pt | null; hushed: boolean | null; picked: boolean[]}
-export const CREST = {sketches: ['wheel', 'star', 'hands'] as const, shirt: {x: 0.5, y: 0.35}, radioS: 4, rack: 24, need: 16, limitS: 60} as const
-const sketchHome = (k: number): Pt => ({x: 0.2 + k * 0.3, y: 0.8})
-const rackAt = (k: number): Pt => ({x: 0.14 + (k % 6) * 0.145, y: 0.25 + Math.floor(k / 6) * 0.16})
+export type Crest = ExtraState & {act: 'crest-kit'; phase: 'crest' | 'radio' | 'rack'; pt: number; crest: CrestId | null; held: CrestId | null; at: Pt | null; hushed: boolean | null; picked: boolean[]; /** the last badge: null still upside down, true he turned it, false it went in the box as it is */ turned: boolean | null}
+export const CREST = {sketches: ['wheel', 'star', 'hands'] as const, shirt: {x: 0.5, y: 0.35}, radioS: 4, need: 7, turnS: 3, breath: 1.3, limitS: 60} as const
+export const sketchHome = (k: number): Pt => ({x: 0.2 + k * 0.3, y: 0.8})
+/** seven shirts on two rails: four, and three under them */
+export const rackAt = (k: number): Pt => (k < 4 ? {x: 0.155 + k * 0.23, y: 0.3} : {x: 0.27 + (k - 4) * 0.23, y: 0.6})
+/** the seventh is off the rail, and its badge is on its head */
+export const lastShirt = (s: Pick<Crest, 'picked'>): boolean => s.picked.every(Boolean)
+function takeShirt(s: Crest, k: number): ActCue[] { s.picked[k] = true; if (!lastShirt(s)) return ['page']; s.pt = 0; bark(s, 'upside'); return ['reveal'] }
+function turnBadge(s: Crest): ActCue[] { if (s.turned !== null) return []; s.turned = true; s.pt = 0; bark(s, 'turned'); return ['sticker'] }
 registerAct<Crest>({
   id: 'crest-kit', px: PORTRAIT,
-  start: () => ({extra: true, act: 'crest-kit', t: 0, done: false, phase: 'crest', pt: 0, crest: null, held: null, at: null, hushed: null, picked: Array.from({length: CREST.rack}, () => false)}),
+  start: () => ({extra: true, act: 'crest-kit', t: 0, done: false, phase: 'crest', pt: 0, crest: null, held: null, at: null, hushed: null, picked: Array.from({length: CREST.need}, () => false), turned: null}),
   step: (s, dt) => {
     if (s.done) return []
     s.t += dt; s.pt += dt
     // the registration leaks on the local radio: hush it in time, or it runs
     if (s.phase === 'radio' && s.pt >= CREST.radioS) { s.hushed = false; s.phase = 'rack'; s.pt = 0; bark(s, 'leaked'); return ['static'] }
+    // the last badge: a breath to turn it; left alone it goes in the box on its head, and somebody will want that one
+    if (lastShirt(s)) {
+      if (s.turned === null && s.pt >= CREST.turnS) { s.turned = false; s.pt = 0; bark(s, 'as-is'); return ['page'] }
+      if (s.turned !== null && s.pt >= CREST.breath) { s.done = true; return ['keep'] }
+      return []
+    }
     if (s.t >= CREST.limitS) s.done = true
     return []
   },
@@ -188,37 +164,21 @@ registerAct<Crest>({
     }
     if (s.phase === 'radio') { if (i.k === 'up') { s.hushed = true; s.phase = 'rack'; s.pt = 0; bark(s, 'hushed'); return ['tick'] } return [] }
     if (i.k !== 'up') return []
-    const k = Array.from({length: CREST.rack}, (_, n) => n).find(n => dist(rackAt(n), i.p) < 0.06)
-    if (k === undefined) return []
-    s.picked[k] = !s.picked[k]
-    if (s.picked.filter(Boolean).length === CREST.need) { s.done = true; bark(s, 'sixteen'); return ['keep'] }
-    return ['page']
+    if (lastShirt(s)) return turnBadge(s)
+    const far = s.picked.map((on, n) => (on ? 9 : dist(rackAt(n), i.p))), k = far.indexOf(Math.min(...far))
+    return far[k]! < 0.14 ? takeShirt(s, k) : []
   },
   tap: s => {
     if (s.done) return []
     if (s.phase === 'crest') { s.crest = 'wheel'; s.phase = 'radio'; s.pt = 0; return ['sticker'] }
     if (s.phase === 'radio') { s.hushed = true; s.phase = 'rack'; s.pt = 0; return ['tick'] }
-    const k = s.picked.findIndex(p => !p); s.picked[k] = true
-    if (s.picked.filter(Boolean).length >= CREST.need) { s.done = true; return ['keep'] }
-    return ['page']
+    return lastShirt(s) ? turnBadge(s) : takeShirt(s, s.picked.findIndex(p => !p))
   },
-  result: (s): ActResult => ({grade: s.picked.filter(Boolean).length === CREST.need && s.hushed ? 'clean' : 'part', flags: {'script:F22:crest': s.crest ?? 'none', 'script:F22:leak': s.hushed ? 'hushed' : 'ran', 'script:F22:kit': s.picked.filter(Boolean).length}, keep: null}),
+  result: (s): ActResult => ({grade: lastShirt(s) && s.hushed ? 'clean' : 'part', flags: {'script:F22:crest': s.crest ?? 'none', 'script:F22:leak': s.hushed ? 'hushed' : 'ran', 'script:F22:kit': s.picked.filter(Boolean).length, 'script:F22:badge': s.turned ? 'turned' : lastShirt(s) ? 'upside-down' : 'none'}, keep: null}),
   limit: () => CREST.limitS,
-  tier: s => (!s.crest ? 'missed' : s.picked.filter(Boolean).length === CREST.need && s.hushed ? 'clean' : 'scrappy'),
+  tier: s => (!s.crest ? 'missed' : lastShirt(s) && s.hushed ? 'clean' : 'scrappy'),
   words: s => words('crest-kit', s.phase),
   meter: s => (s.phase === 'rack' ? s.picked.filter(Boolean).length / CREST.need : s.phase === 'radio' ? 1 - s.pt / CREST.radioS : 0),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'room', ink)
-    if (s.phase !== 'rack') {
-      g.fillStyle = ink.accent; g.fillRect(W * 0.3, H * 0.18, W * 0.4, H * 0.32)
-      if (s.crest) dot(g, W * CREST.shirt.x, H * CREST.shirt.y, W * 0.06, ink.cream)
-      CREST.sketches.forEach((c, k) => { const p = c === s.held && s.at ? s.at : sketchHome(k); if (c === s.crest) return; g.fillStyle = ink.cream; g.fillRect(W * (p.x - 0.08), H * (p.y - 0.06), W * 0.16, H * 0.12); dot(g, W * p.x, H * p.y, W * 0.035, ink.bg) })
-      if (s.phase === 'radio') { const k = 1 - s.pt / CREST.radioS; g.fillStyle = ink.b3; g.fillRect(W * 0.62, H * 0.58, W * 0.28, H * 0.14); g.fillStyle = ink.accent; g.fillRect(W * 0.62, H * 0.72, W * 0.28 * k, H * 0.01) }
-    } else {
-      for (let k = 0; k < CREST.rack; k++) { const p = rackAt(k); g.fillStyle = s.picked[k] ? ink.accent : ink.b3; g.fillRect(W * (p.x - 0.05), H * (p.y - 0.05), W * 0.1, H * 0.1) }
-    }
-    bar(g, W, H, s.phase === 'rack' ? s.picked.filter(Boolean).length / CREST.need : 0, ink)
-  },
 })
 
 /* ─────────── LOST CHILD ─────────── */
@@ -250,69 +210,38 @@ registerAct<Lost>({
   tier: s => (s.pick === s.truth ? 'clean' : s.pick ? 'scrappy' : 'missed'),
   words: () => words('lost-child', 'compare'),
   meter: s => (s.pick ? 1 : Math.min(1, s.read / 2) * 0.5),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'bay', ink)
-    for (const q of SPOTS) { const p = LOST.at[q], hit = s.pick === q; g.fillStyle = hit ? (q === s.truth ? ink.accent : ink.dim) : ink.b3; g.fillRect(W * (p.x - 0.18), H * (p.y - 0.1), W * 0.36, H * 0.2); g.fillStyle = ink.cream; g.font = `${Math.round(W * 0.04)}px sans-serif`; g.textAlign = 'center'; g.fillText(String(SPOTS.indexOf(q) + 1), W * p.x, H * p.y) }
-    // the two sightings, each a card with two marks
-    for (const [k, sg] of [s.a, s.b].entries()) { const x = 0.06 + k * 0.48; g.fillStyle = ink.cream; g.fillRect(W * x, H * 0.82, W * 0.42, H * 0.1); for (let j = 0; j < sg.length; j++) dot(g, W * (x + 0.1 + j * 0.2), H * 0.87, W * 0.03, ink.bg); g.fillStyle = ink.accent; for (const [j, q] of sg.entries()) { g.font = `${Math.round(W * 0.035)}px sans-serif`; g.fillText(String(SPOTS.indexOf(q) + 1), W * (x + 0.1 + j * 0.2), H * 0.875) } }
-  },
 })
 
 /* ─────────── LEAFLET LEDGER ─────────── */
-export type Objection = {answered: boolean; to: 'answered' | 'open' | null}
-export type Ledger = ExtraState & {act: 'leaflet-ledger'; phase: 'hand' | 'log' | 'confirm'; pt: number; passers: number[]; given: number; obs: Objection[]; ob: number; confirmed: boolean; press: Press}
-export const LEDGER = {leaflets: 6, handS: 16, limitS: 60} as const
+export type Ledger = ExtraState & {act: 'leaflet-ledger'; phase: 'hand' | 'empty'; pt: number; passers: number[]; given: number}
+export const LEDGER = {leaflets: 6, handS: 18, breath: 2.2} as const
+/** one more leaflet goes; after the last his hand is still out, and there is nothing in it */
+function hand(s: Ledger): ActCue[] {
+  s.given++
+  if (s.given < LEDGER.leaflets) { if (s.given === 3) bark(s, 'taking'); return ['page'] }
+  s.phase = 'empty'; s.pt = 0; bark(s, 'empty'); return ['page', 'keep']
+}
 registerAct<Ledger>({
   id: 'leaflet-ledger', px: PORTRAIT,
-  start: o => { const r = seeded(o.seed); return {extra: true, act: 'leaflet-ledger', t: 0, done: false, phase: 'hand', pt: 0, passers: Array.from({length: 10}, (_, k) => -0.2 - k * 0.22 - r() * 0.1), given: 0, obs: Array.from({length: 4}, () => ({answered: r() < 0.5, to: null})), ob: 0, confirmed: false, press: null} },
+  start: o => { const r = seeded(o.seed); return {extra: true, act: 'leaflet-ledger', t: 0, done: false, phase: 'hand', pt: 0, passers: Array.from({length: 10}, (_, k) => -0.2 - k * 0.22 - r() * 0.1), given: 0} },
   step: (s, dt) => {
     if (s.done) return []
-    s.t += dt; s.pt += dt
-    if (s.phase === 'hand') { s.passers = s.passers.map(x => x + dt * 0.14); if (s.given >= LEDGER.leaflets || s.pt >= LEDGER.handS) { s.phase = 'log'; s.pt = 0; bark(s, 'objections'); return ['page'] } }
-    if (s.t >= LEDGER.limitS) s.done = true
+    s.t += dt; s.pt += dt; s.passers = s.passers.map(x => x + dt * 0.14)
+    if (s.pt >= (s.phase === 'empty' ? LEDGER.breath : LEDGER.handS)) s.done = true
     return []
   },
   input: (s, i) => {
-    if (s.done) return []
-    if (s.phase === 'hand') {
-      if (i.k !== 'up') return []
-      const k = s.passers.findIndex(x => Math.abs(x - i.p.x) < 0.08 && x > 0 && x < 1 && Math.abs(i.p.y - 0.5) < 0.15)
-      if (k < 0) return []
-      s.passers[k] = 2; s.given++; if (s.given === 3) bark(s, 'taking')
-      return ['page']
-    }
-    if (s.phase === 'log') {
-      if (i.k === 'down') { s.press = {p: i.p, at: s.t}; return [] }
-      if (i.k !== 'up' || !s.press) return []
-      const dx = i.p.x - s.press.p.x; s.press = null
-      if (Math.abs(dx) < 0.12) return []
-      const o = s.obs[s.ob]!; o.to = dx < 0 ? 'answered' : 'open'
-      if (o.to === 'answered' && !o.answered) bark(s, 'not-yet')
-      s.ob++; if (s.ob >= s.obs.length) { s.phase = 'confirm'; s.pt = 0 }
-      return ['page']
-    }
-    if (i.k === 'up') { s.confirmed = true; s.done = true; bark(s, 'tomorrow'); return ['keep'] }
-    return []
+    if (s.done || s.phase !== 'hand' || i.k !== 'up') return []
+    const k = s.passers.findIndex(x => Math.abs(x - i.p.x) < 0.08 && x > 0 && x < 1 && Math.abs(i.p.y - 0.5) < 0.15)
+    if (k < 0) return []
+    s.passers[k] = 2; return hand(s)
   },
-  tap: s => {
-    if (s.done) return []
-    if (s.phase === 'hand') { s.given++; if (s.given >= LEDGER.leaflets) { s.phase = 'log'; s.pt = 0 } return ['page'] }
-    if (s.phase === 'log') { const o = s.obs[s.ob]!; o.to = o.answered ? 'answered' : 'open'; s.ob++; if (s.ob >= s.obs.length) { s.phase = 'confirm'; s.pt = 0 } return ['page'] }
-    s.confirmed = true; s.done = true; return ['keep']
-  },
-  result: (s): ActResult => { const honest = s.obs.every(o => o.to === null || (o.to === 'answered') === o.answered); return {grade: honest && s.confirmed && s.given >= LEDGER.leaflets ? 'clean' : 'part', flags: {'script:ARC:ledger': honest ? 'kept' : 'smoothed', 'script:ARC:leaflets': s.given, 'script:ARC:shift': s.confirmed}, keep: null} },
-  limit: () => LEDGER.limitS,
-  tier: s => { const honest = s.obs.every(o => o.to === null || (o.to === 'answered') === o.answered); return honest && s.confirmed ? 'clean' : s.confirmed ? 'scrappy' : 'missed' },
+  tap: s => (s.done || s.phase !== 'hand' ? [] : hand(s)),
+  result: (s): ActResult => ({grade: s.given >= LEDGER.leaflets ? 'clean' : 'part', flags: {'script:ARC:pile': s.given >= LEDGER.leaflets ? 'empty' : 'left', 'script:ARC:leaflets': s.given}, keep: null}),
+  limit: () => LEDGER.handS + LEDGER.breath,
+  tier: s => (s.given >= LEDGER.leaflets ? 'clean' : s.given >= 3 ? 'scrappy' : 'missed'),
   words: s => words('leaflet-ledger', s.phase),
-  meter: s => (s.phase === 'hand' ? s.given / LEDGER.leaflets : s.phase === 'log' ? s.ob / s.obs.length : 1),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'road', ink)
-    if (s.phase === 'hand') for (const x of s.passers) { if (x <= 0 || x >= 1) continue; dot(g, W * x, H * 0.5, W * 0.04, ink.cream) }
-    if (s.phase === 'log') { const o = s.obs[s.ob]; g.fillStyle = ink.cream; g.fillRect(W * 0.2, H * 0.35, W * 0.6, H * 0.2); if (o) dot(g, W * 0.5, H * 0.45, W * 0.03, o.answered ? ink.accent : ink.dim)
-      g.fillStyle = ink.b3; g.fillRect(W * 0.04, H * 0.62, W * 0.4, H * 0.2); g.fillRect(W * 0.56, H * 0.62, W * 0.4, H * 0.2) }
-    if (s.phase === 'confirm') { g.fillStyle = ink.accent; g.fillRect(W * 0.3, H * 0.45, W * 0.4, H * 0.1) }
-    bar(g, W, H, s.phase === 'hand' ? s.given / LEDGER.leaflets : s.ob / s.obs.length, ink)
-  },
+  meter: s => s.given / LEDGER.leaflets,
 })
 
 /* ─────────── COMBO TWO ─────────── */
@@ -349,19 +278,13 @@ registerAct<Combo>({
   tier: s => (s.k >= 3 ? 'clean' : s.k >= 2 ? 'scrappy' : 'missed'),
   words: s => words('combo-two', s.k < 3 ? COMBO.moves[s.k]! : 'shot'),
   meter: s => s.k / 3,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'pitch', ink)
-    COMBO.moves.forEach((m, k) => { const near = Math.abs(s.t - s.at[k]!) <= COMBO.win && k === s.k; g.fillStyle = k < s.k ? ink.accent : near ? ink.cream : ink.b3; g.fillRect(W * (0.12 + k * 0.28), H * 0.2, W * 0.22, H * 0.12) })
-    dot(g, W * 0.3, H * 0.62, W * 0.04, ink.accent); dot(g, W * 0.7, H * 0.55, W * 0.04, ink.cream); dot(g, W * (0.3 + s.k * 0.15), H * (0.7 - s.k * 0.08), W * 0.02, ink.cream)
-    bar(g, W, H, s.k / 3, ink)
-  },
 })
 
 /* ─────────── EXHIBITION ─────────── */
 export type Piece = {k: string; gifted: boolean; slot: number | null; p: Pt; home: Pt}
 export type Exhibit = ExtraState & {act: 'exhibition'; items: Piece[]; held: number | null}
 export const EXHIBIT = {kinds: ['shirt', 'scarf', 'ticket', 'badge', 'photo'] as const, slots: 5, limitS: 45} as const
-const slotAt = (k: number): Pt => ({x: 0.14 + (k % 3) * 0.36, y: k < 3 ? 0.26 : 0.5})
+export const slotAt = (k: number): Pt => ({x: k < 3 ? 0.18 + k * 0.32 : 0.34 + (k - 3) * 0.32, y: k < 3 ? 0.21 : 0.49})
 registerAct<Exhibit>({
   id: 'exhibition', px: PORTRAIT,
   start: o => { const r = seeded(o.seed), g1 = Math.floor(r() * 5), g2 = (g1 + 2) % 5; return {extra: true, act: 'exhibition', t: 0, done: false, held: null, items: EXHIBIT.kinds.map((k, n) => { const home = {x: 0.12 + n * 0.19, y: 0.82}; return {k, gifted: n === g1 || n === g2, slot: null, p: {...home}, home} })} },
@@ -387,10 +310,4 @@ registerAct<Exhibit>({
   tier: s => (s.items.every(x => x.slot !== null) ? 'clean' : s.items.some(x => x.slot !== null) ? 'scrappy' : 'missed'),
   words: s => words('exhibition', s.held !== null ? 'place' : 'pick'),
   meter: s => s.items.filter(x => x.slot !== null).length / EXHIBIT.slots,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'room', ink)
-    for (let k = 0; k < EXHIBIT.slots; k++) { const p = slotAt(k); g.strokeStyle = ink.cream; g.lineWidth = 3; g.strokeRect(W * (p.x - 0.13), H * (p.y - 0.1), W * 0.26, H * 0.2) }
-    for (const q of s.items) { g.fillStyle = q.gifted ? ink.accent : ink.cream; g.fillRect(W * (q.p.x - 0.06), H * (q.p.y - 0.05), W * 0.12, H * 0.1); if (q.gifted) dot(g, W * (q.p.x + 0.05), H * (q.p.y - 0.05), W * 0.015, ink.cream) }
-    bar(g, W, H, s.items.filter(x => x.slot !== null).length / EXHIBIT.slots, ink)
-  },
 })

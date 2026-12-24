@@ -4,6 +4,7 @@
  * turns with him and springs back with its whirr when he lets go. Each right digit is ticked on the page; a wrong one
  * scrubs the line and he starts again. Same state and hit areas as the engine (`cards.ts`, DIAL).
  */
+import {headFont} from '../../../type'
 import type {ActState} from '../acts'
 import type {Dial} from '../cards'
 import {DIAL, holeAt} from '../cards'
@@ -35,7 +36,7 @@ export const phoneScene = {
     g.fillStyle = LOOK.stampRed; g.fillRect(-pw / 2, -ph / 2, pw, 16 * u)
     for (let k = 0; k < 6; k++) disc(g, -pw / 2 + 18 * u + k * (pw - 36 * u) / 5, -ph / 2 + 8 * u, 3.5 * u, LOOK.paper)
     const n = s.number.length, gap = (pw - 40 * u) / n, shake = now - v.wrongAt < 0.5 && !fx.reduced ? Math.sin(now * 70) * 5 * u * (1 - (now - v.wrongAt) / 0.5) : 0
-    g.font = `700 ${Math.round(46 * u)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'
+    g.font = headFont(Math.round(46 * u)); g.textAlign = 'center'; g.textBaseline = 'middle'
     s.number.forEach((d, i) => {
       const x = -pw / 2 + 20 * u + gap * (i + 0.5) + shake, y = 14 * u, done = i < s.dialed.length, next = i === s.dialed.length
       g.fillStyle = done ? alpha(LOOK.inkBlue, 0.35) : LOOK.inkBlue; g.fillText(String(d), x, y)
@@ -68,7 +69,7 @@ export const phoneScene = {
     disc(g, c.x, c.y, R * 1.14, lin(g, c.x-R, c.y-R, c.x+R, c.y+R, [[0, LOOK.chromeHi], [0.2, LOOK.brassDark], [0.5, LOOK.brassHi], [1, LOOK.shadow]]))
 
     disc(g, c.x, c.y, R * 1.12, LOOK.paper)
-    g.font = `700 ${Math.round(30 * u)}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'
+    g.font = headFont(Math.round(30 * u)); g.textAlign = 'center'; g.textBaseline = 'middle'
     for (let k = 0; k < 10; k++) { const h = holeAt(k), x = h.x * W, y = h.y * H; g.fillStyle = LOOK.inkDark; g.fillText(String(k === 9 ? 0 : k + 1), c.x + (x - c.x) * 1.0, c.y + (y - c.y) * 1.0) }
     // the finger wheel: chrome, turned by the finger, with ten holes looking through to the plate
     g.save(); g.translate(c.x, c.y); g.rotate(v.rot)
@@ -94,7 +95,7 @@ export const phoneScene = {
     g.save(); g.rotate(-v.rot)
     g.lineWidth = u * 2; g.strokeStyle = LOOK.brassDark
     g.beginPath(); g.arc(0, 0, R * 0.375, 0, TAU); g.stroke()
-    g.font = 'bold ' + Math.round(34 * u) + 'px monospace'; g.fillStyle = LOOK.inkDark
+    g.font = headFont(Math.round(34 * u)); g.fillStyle = LOOK.inkDark
     g.fillText(s.dialed.join('') || '–', 0, 0, R * 0.65)
     g.fillStyle = ink.accent; g.fillRect(-32 * u, 27 * u, 64 * u, 3 * u)
     g.restore()

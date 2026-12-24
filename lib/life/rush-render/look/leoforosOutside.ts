@@ -8,6 +8,7 @@
  * The writing is the city's own Greek, as every sign in the street. No crest (it needs the club's artwork).
  * Cost: one sheet of pictures, one draw for all of them; the steel, the concrete and the paint are one batch each.
  */
+import {headFont} from '../../type'
 import * as THREE from 'three'
 
 type V = {x: number; z: number}
@@ -80,8 +81,8 @@ function sheet(): THREE.CanvasTexture {
   const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const g = cv.getContext('2d')!
   const GREEN = '#1c6a3d', IVORY = '#f1ede2'
   const word = (c: Cell, s: string, font: string, fill: string) => { const [x, y, w, h] = SHEET[c]; g.font = font; g.fillStyle = fill; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x + w / 2, y + h / 2 + 3, w - 24) }
-  const board = (c: Cell, s: string, bg: string, fg: string) => { const [x, y, w, h] = SHEET[c]; g.fillStyle = bg; g.fillRect(x, y, w, h); g.strokeStyle = fg; g.lineWidth = 4; g.strokeRect(x + 7, y + 7, w - 14, h - 14); word(c, s, '800 44px Arial, sans-serif', fg) }
-  word('name', 'ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΘΛΗΤΙΚΟΣ ΟΜΙΛΟΣ', '900 66px Arial, sans-serif', GREEN)
+  const board = (c: Cell, s: string, bg: string, fg: string) => { const [x, y, w, h] = SHEET[c]; g.fillStyle = bg; g.fillRect(x, y, w, h); g.strokeStyle = fg; g.lineWidth = 4; g.strokeRect(x + 7, y + 7, w - 14, h - 14); word(c, s, headFont(44), fg) }
+  word('name', 'ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΘΛΗΤΙΚΟΣ ΟΜΙΛΟΣ', headFont(66), GREEN)
   board('gate', 'ΕΙΣΟΔΟΣ', IVORY, GREEN); board('tickets', 'ΕΙΣΙΤΗΡΙΑ', GREEN, IVORY); board('coffee', 'ΚΑΦΕΣ', '#5b3b2b', IVORY)
   board('papers', 'ΕΦΗΜΕΡΙΔΕΣ', '#e9e4d6', '#27312b'); board('scarves', 'ΚΑΣΚΟΛ', IVORY, GREEN)
   const poster = (c: Cell, paper: string, ink: string, k: number) => {
@@ -90,13 +91,13 @@ function sheet(): THREE.CanvasTexture {
     if (k === 0) { for (let i = 0; i < 5; i++) g.fillRect(x + i * 44, y + 96, 22, 130) }
     else if (k === 1) { g.beginPath(); g.arc(x + w / 2, y + 160, 62, 0, 7); g.fill(); g.strokeStyle = paper; g.lineWidth = 5; for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; g.beginPath(); g.moveTo(x + w / 2 + Math.cos(a) * 24, y + 160 + Math.sin(a) * 24); g.lineTo(x + w / 2 + Math.cos(a) * 62, y + 160 + Math.sin(a) * 62); g.stroke() } g.fillStyle = paper; g.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; g.lineTo(x + w / 2 + Math.cos(a) * 24, y + 160 + Math.sin(a) * 24) } g.fill(); g.fillStyle = ink }
     else { g.beginPath(); g.moveTo(x, y + 230); g.lineTo(x + w, y + 110); g.lineTo(x + w, y + 170); g.lineTo(x, y + 285); g.fill(); g.fillRect(x + 20, y + 108, 90, 8); g.fillRect(x + 20, y + 124, 64, 8) }
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 38px Arial, sans-serif'; g.fillText(k === 2 ? 'ΟΛΟΙ ΕΚΕΙ' : 'ΚΥΡΙΑΚΗ', x + w / 2, y + 50, w - 22); g.font = '700 22px Arial, sans-serif'; g.fillText('ΛΕΩΦΟΡΟΣ', x + w / 2, y + 258, w - 30)
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = headFont(38); g.fillText(k === 2 ? 'ΟΛΟΙ ΕΚΕΙ' : 'ΚΥΡΙΑΚΗ', x + w / 2, y + 50, w - 22); g.font = headFont(22); g.fillText('ΛΕΩΦΟΡΟΣ', x + w / 2, y + 258, w - 30)
     // the weather had a corner of it
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); const cx = k % 2 ? x : x + w, d = k % 2 ? 1 : -1; g.moveTo(cx, y + h); g.lineTo(cx + d * 46, y + h); g.lineTo(cx + d * 22, y + h - 26); g.lineTo(cx, y + h - 40); g.fill(); g.restore()
   }
   poster('poster0', '#e7e1cf', GREEN, 0); poster('poster1', '#dcd8c8', '#23402f', 1); poster('poster2', '#ece8db', GREEN, 2)
   // sprayed: a soft edge under a solid stroke, and a run or two of paint
-  const spray = (c: Cell, s: string, tilt: number) => { const [x, y, w, h] = SHEET[c]; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x + w / 2, y + h / 2); g.rotate(tilt); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'italic 900 112px "Arial Narrow", Arial, sans-serif'
+  const spray = (c: Cell, s: string, tilt: number) => { const [x, y, w, h] = SHEET[c]; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x + w / 2, y + h / 2); g.rotate(tilt); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = headFont(112)
     g.shadowColor = GREEN; g.shadowBlur = 14; g.fillStyle = GREEN; g.fillText(s, 0, 0, w - 50); g.shadowBlur = 0; for (const [u, l] of [[-150, 44], [-20, 30], [128, 52]] as const) g.fillRect(u, 34, 4, l); g.restore() }
   spray('thirteen', 'ΘΥΡΑ 13', -0.05); spray('pao', 'ΠΑΟ ΟΛΕ', 0.03)
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t

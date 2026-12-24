@@ -46,7 +46,8 @@ try {
     // the loading screen first, however long a busy runner takes over it: the count below is for what stands between it and the street
     // (24.12.2026: the screen was still loading when the forty tries ran out, and every later check of that city passed)
     await page.waitForFunction(() => window.__hoodShell.screen !== 'boot', null, {timeout: 600000, polling: 1000}).catch(() => {})
-    check(club, 'reaches free play', await settle(), {})
+    // (a miss says what was on the glass)
+    check(club, 'reaches free play', await settle(), {on: await ev(() => ({screen: window.__hoodShell.screen, dialog: document.querySelector('[role="dialog"]')?.getAttribute('data-life') ?? null, buttons: [...document.querySelectorAll('button')].filter(b => b.offsetParent).slice(0, 8).map(b => b.getAttribute('data-life') ?? b.textContent)}))})
     await shot('0-start')
     // helpers in the page: the district's footprints, the sim, a walk by the real keys
     await ev(() => {
@@ -97,18 +98,30 @@ try {
       await shot('5-car')
     }
 
-    // 6 · a 3D mini-game opens on a picture with the act in it (not an empty sky)
+    // 6 · a 3D mini-game played in the street opens on a picture with the act in it (not an empty sky). The crates are carried
+    // where he stands; the pass and run asked for here before has a yard of its own since wave 7, a set far from any street
     await ev(() => { const H = window.__hood, c = H.level.hood.city.district.rooms.find(r => r.id === 'pitch') ?? H.level.hood.city.district.rooms[0]; window.__qa.put(c.door.x + c.face.x * 3, c.door.z + c.face.z * 3) })
-    await settle(); await ev(() => window.__hoodShell.act('first-touch')); await sleep(9000)
+    await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')); await sleep(9000)
     // (a busy runner opens it later than nine seconds: 23.12.2026, it was on the picture a moment after the look)
     // (set down at the pitch, its own talk can open between the look for one and the act, and hold the glass until he answers it, so the act
-    // never shows: answer it, and ask for the act again; 23.12.2026, Athens)
-    for (let k = 0; k < 40 && !(await ev(() => !!window.__act3d?.frame())); k++) {
-      if (await ev(() => window.__hoodShell.screen === 'dialogue' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('first-touch')) }
+    // never shows: answer it, and ask for the act again; 23.12.2026, Athens. A film of the street holds it the same way; 24.12.2026)
+    // (the place itself may ask him first, and the look for free play can say yes to it: another game is then on the glass, on its own
+    // set. It is left, and the act is asked for again; what is measured is the act that was asked for; 24.12.2026, Athens)
+    const asked = () => ev(() => window.__act3d?.act() === 'shirt-rescue' && !!window.__act3d.frame())
+    for (let k = 0; k < 40 && !(await asked()); k++) {
+      if (await ev(() => !!window.__act3d && window.__act3d.act() !== 'shirt-rescue')) {
+        await ev(() => { const b = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /leave|close|×/i.test(`${b.textContent || ''} ${b.getAttribute('aria-label') || ''}`)); b?.click() })
+        await sleep(2000); await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')); await sleep(3000); continue }
+      if (await ev(() => window.__hoodShell.screen !== 'playing' || !!document.querySelector('[data-life="hood-talk"]'))) { await settle(); await ev(() => window.__hoodShell.act('shirt-rescue')) }
       await sleep(1500) }
-    const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {anchor: f.anchor, sim: {x: s.x, z: s.z}, open: window.__hood ? null : null} : null })
+    const act = await ev(() => { const f = window.__act3d?.frame(); const s = window.__hood.sim; return f ? {act: window.__act3d.act(), anchor: f.anchor, sim: {x: s.x, z: s.z}} : null })
     const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null
-    check(club, 'a mini-game is framed where he stands', act && near !== null && near < 6, {act, near})
+    // a carry needs twenty-two open metres: it goes to the nearest street that has them (acts3d/index.ts → anchorInCity), so what is held
+    // is that it is his own block, and on ground he can walk; never the void hundreds of metres off (owner, 18.12.2026)
+    const ground = act && act.anchor ? await ev(a => window.__qa.nearestPath(a.x, a.z), act.anchor) : null
+    // and the whole lane in front of him is open, not only the spot he stands on: a point every two metres, none of them in a house
+    const lane = act && act.anchor ? await ev(a => { const off = []; for (let v = 0; v <= 22; v += 2) { const x = a.x + Math.sin(a.yaw) * v, z = a.z + Math.cos(a.yaw) * v; if (window.__qa.inside(x, z)) off.push(v) } return off }, act.anchor) : null
+    check(club, 'a mini-game is framed on his own block, on open ground', act && act.act === 'shirt-rescue' && near !== null && near < 25 && ground !== null && ground < 0.5 && lane !== null && lane.length === 0, {act, near, ground, lane})
     await shot('6-act')
     await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /leave|close|×/i.test(b.textContent || b.getAttribute('aria-label') || '')); b?.click() }); await sleep(2000); await settle()
 

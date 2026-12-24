@@ -14,11 +14,14 @@ export const LOOK = {
   chrome: '#c8ccd2', chromeDark: '#5d636c', chromeHi: '#f4f6f8',
   paper: '#efe5d3', paperShade: '#cdbfa8', paperDark: '#9c8f7a', inkDark: '#1f1b18', inkBlue: '#24406e', stampRed: '#b3321f',
   glow: '#ff8a3d', glowSoft: '#ffb27f', glowDeep: '#c4521c', dialFace: '#3a1d0e',
-  copper: '#b4623a', copperHi: '#e39a72', silver: '#bfc3c8', silverHi: '#eef0f2', washer: '#8d949c',
+  copper: '#b4623a', copperHi: '#e39a72', orange: '#d8742c', silver: '#bfc3c8', silverHi: '#eef0f2', washer: '#8d949c',
   foil: '#8e99a8', foilHi: '#e4e9ef', foilDark: '#4c5562',
   skin: '#d39a70', skinShade: '#a8724e', skinHi: '#efc3a0', nail: '#e9c7b4',
   fabric: '#c9cfd8', fabricShade: '#8f98a6', denim: '#2f4566', wool: '#7a2a22', leather: '#5a3420',
   glass: '#9fb6c7', shadow: '#000000', white: '#ffffff', felt: '#1f3b2e', feltLit: '#2d5240',
   film: '#0a0a0b', lens: '#1c2430', crowdA: '#3b4a5e', crowdB: '#5a4a44', crowdC: '#6d5a4c', sky: '#8fa8c4',
+  concrete: '#83888d', concreteHi: '#b4b8ba', concreteDark: '#3f454c', grass: '#3e6a3a', grassHi: '#5d8a4b', grassDark: '#24452a', dust: '#a06f4c', dustHi: '#c39673', dustDark: '#64432e',
+  street: '#3a4048', streetHi: '#5a626c', steel: '#7f8890', steelHi: '#d4d9dd', steelDark: '#3c434b', led: '#ff7a4d',
+  coat1: '#5c6675', coat2: '#8c8378', coat3: '#46525a', coat4: '#7d6a5d', coat5: '#a3a9ad', coat6: '#5b5f4d',
 } as const
 export type LookKey = keyof typeof LOOK

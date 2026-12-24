@@ -92,7 +92,7 @@ export const stageById = (id: StageId): LifeStage => LIFE_STAGES.find(s => s.id 
 /** the stage a given age is lived in (past forty-eight: the last one) */
 export const lifeStageOf = (age: number): LifeStage => LIFE_STAGES.find(s => age >= s.ages[0] && age <= s.ages[1]) ?? LIFE_STAGES[LIFE_STAGES.length - 1]!
 /** the week's standing work at this age: what is always there when the next chapter waits */
-export const standingFor = (age: number): readonly Mission[] => lifeStageOf(age).standing
+export const standingFor = (age: number): readonly Mission[] => lifeStageOf(age).standing.filter(m => m.age <= age)
 
 /** the flag a route fork sets; a route is a lean, not a lock: approaches open on it, the spine stays shared */
 export const routeFlag = (r: RouteId) => `story:route:${r}`

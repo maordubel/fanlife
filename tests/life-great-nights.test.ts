@@ -106,6 +106,8 @@ describe.each(CLUBS)('the great nights of %s', id => {
       const own = new Set([...(d?.scorers.map(x => x.name) ?? []), ...(d?.lineup ?? [])])
       for (const n of h.names) expect(own.has(n), n).toBe(true)
       const text = Object.values(morningDrama(r, s, 'corner').words).join(' ')
+      // a tie lost over the two legs is told as one, whoever scored that night
+      if (r.out) { expect(text).toContain('Still out'); continue }
       if (!h.names.length) expect(text).toContain('Nobody on this street slept')
       for (const n of h.names) expect(text).toContain(n)
     }

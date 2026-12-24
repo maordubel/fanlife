@@ -1,0 +1,15 @@
+/** every act written as one file (`plug.ts`): entered here, and its picture in `rush-render/acts/plugs.ts` */
+import type {Kind} from './types'
+import type {Plug} from './plug'
+import {THRONG_PLUG} from './throng'
+import {HUSH_PLUG} from './hush'
+import {LEVEL_PLUG} from './level'
+import {TURN_PLUG} from './turn'
+import {PANES_PLUG} from './panes'
+import {FACE_PLUG} from './face'
+import {FLIGHT_PLUG} from './flight'
+
+export const PLUGS: readonly Plug[] = [THRONG_PLUG, HUSH_PLUG, LEVEL_PLUG, TURN_PLUG, PANES_PLUG, FACE_PLUG, FLIGHT_PLUG]
+const BY_KIND = new Map<string, Plug>(PLUGS.map(p => [p.kind, p]))
+export const plugOf = (kind: Kind | string | undefined): Plug | undefined => BY_KIND.get(kind ?? '')
+export const plugAct = (act: string): Plug | undefined => PLUGS.find(p => p.id === act)

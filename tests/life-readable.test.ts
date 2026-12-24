@@ -81,7 +81,7 @@ const worst = (f: string, path: El[], look: Look): number => {
   return min }
 
 const el = (c: string, a?: Record<string, string>, kids?: string[]): El => (c.startsWith('<') ? {c: [], tag: c.slice(1), a, kids} : {c: c.split(' '), a, kids})
-const CARD = 'card/card.module.css', HOOD = 'hood.module.css', CINE = 'cinema.module.css', TALK = 'talk.module.css'
+const CARD = 'card/card.module.css', HOOD = 'hood.module.css', CINE = 'cinema.module.css', GLASS = 'acts/GlassShell.module.css', TALK = 'talk.module.css'
 const words = (s: string, f: string, ...path: El[]): [string, string, El[]] => [s, f, path]
 const bubble = (voice: string, ink: string): El => el('bubble', {'data-voice': voice, 'data-ink': ink})
 const PIECES = [
@@ -92,8 +92,14 @@ const PIECES = [
   words('first-use tip: its name', HOOD, el('lgFirst'), el('<b')), words('first-use tip', HOOD, el('lgFirst'), el('<span')),
   words('what now', HOOD, el('lgWhat')), words('what now: the way', HOOD, el('lgWhat'), el('<button', {'data-primary': 'true'})),
   words('found: how many', HOOD, el('lgFound'), el('lgFoundText'), el('<i')), words('the place slate', HOOD, el('lgSlate'), el('<b')), words('the place slate: the hour', HOOD, el('lgSlate'), el('<i')),
-  words('the edge mark', HOOD, el('lgEdge'), el('<b')), words('street voice', HOOD, el('lgCap')), words('the narrator', HOOD, el('lgNarr')), words('film line', HOOD, el('lgFilmLine')), words('film skip', HOOD, el('lgFilmSkip')), words('film title', HOOD, el('lgBridgeTitle')), words('film chapter', HOOD, el('lgChapter'), el('<span', {'data-n': '0'})), words('film card', HOOD, el('lgFilmNight'), el('<small')),
-  words('match clock: the half', HOOD, el('lgMatchClock lgGlass'), el('<small')), words('stand route', HOOD, el('lgGlass lgStandRoute')), words('done stamp', HOOD, el('lgStamp', {'data-kind': 'done'}), el('<span')),
+  words('the edge mark', HOOD, el('lgEdge'), el('<b')), words('the narrator', HOOD, el('lgNarr')), words('film line', HOOD, el('lgFilmLine')), words('film skip', HOOD, el('lgFilmSkip')), words('film title', HOOD, el('lgBridgeTitle')), words('film chapter', HOOD, el('lgChapter'), el('<span', {'data-n': '0'})), words('film card', HOOD, el('lgFilmNight'), el('<small')),
+  words('match clock: the half', HOOD, el('lgMatchClock lgGlass'), el('<small')), words('stand route', HOOD, el('lgGlass lgStandRoute')), words('the stamped name', HOOD, el('lgStamp')),
+  // the one set of parts (rule life-one-language): the first button, the second, the close, the skip, the tab, on each surface that dresses them itself
+  words('button', HOOD, el('lgBtn')), words('first button', HOOD, el('lgBtn', {'data-primary': 'true'})), words('quiet button', HOOD, el('lgCard'), el('lgBtn', {'data-quiet': 'true'})), words('icon button', HOOD, el('lgIconBtn')), words('tab', HOOD, el('lgTab')), words('open tab', HOOD, el('lgTab', {'aria-current': 'true'})), words('stamp of a chapter', HOOD, el('lgCineText')),
+  words('act: play', GLASS, el('go')), words('act: carry on', GLASS, el('go', {'data-second': 'true'})), words('act: leave', GLASS, el('icon')), words('workshop: done', 'Studio.module.css', el('go')), words('workshop: yes', 'Studio.module.css', el('big')), words('workshop: no', 'Studio.module.css', el('small')),
+  words('café: again', 'Cafe.module.css', el('sheet'), el('end'), el('go')), words('club round: go on', 'ClubBreak.module.css', el('game'), el('main', {}, [])), words('entry: play', 'Walk.module.css', el('go')), words('city: travel', 'citymap.module.css', el('btn main')), words('city: a button', 'citymap.module.css', el('btn')),
+  words('shop: the tag', 'shop-floor.module.css', el('tag'), el('<span')), words('shop: what is said', 'shop-floor.module.css', el('say')), words('stand: the line', 'stand.module.css', el('caption')), words('a sound as words', 'perf.module.css', el('cap')), words('signal', 'signal.module.css', el('signal')), words('signal: a button', 'signal.module.css', el('btn')),
+  words('the thing in his hand: an answer', 'objectAction.module.css', el('scene'), el('<button')), words('the thing in his hand: a small answer', 'objectAction.module.css', el('scene'), el('<button', {'data-role': 'minor'})),
   words('meet', CINE, el('cnMeet'), el('<small')), words('chapter: its number', CINE, el('cnChapter'), el('<small')), words('voice over', CINE, el('cnVo'), el('<small')), words('head', CINE, el('cnHead'), el('<small')), words('road', CINE, el('cnRoad'), el('<small')), words('stage', CINE, el('cnStage'), el('<p')),
   words('answer', TALK, el('choice')), words('small answer', TALK, el('choice', {'data-role': 'minor'})), words('aside', TALK, bubble('aside', 'plain'), el('words'), el('<p')),
   ...['talk', 'whisper', 'shout', 'thought', 'radio', 'phone'].flatMap(v => ['plain', 'side', 'hero'].map(i => words(`who says it: ${v}, ${i}`, TALK, bubble(v, i), el('name')))),

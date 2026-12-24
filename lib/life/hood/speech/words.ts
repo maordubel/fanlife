@@ -4,7 +4,10 @@
  * `i18n/speech.he.json` and `i18n/speech.el.json`, written as speech in each language, not translated word for word.
  * GOLD EXTRA wording: no fact, choice, effect or name in the scene it says is changed (staged.ts names the line each stands for).
  */
+import {LINE_WORDS} from './words-lines'
+
 export const SPEECH_WORDS: Record<string, string> = {
+  ...LINE_WORDS,
   'sp.bed.1': 'Still *warm*.',
   'sp.bed.2': 'Five more min—',
   'sp.bed.3': '{name}! I need your *hands*!',
@@ -90,4 +93,25 @@ export const SPEECH_WORDS: Record<string, string> = {
   'sp.promise.4': 'Get him in with you.',
   'sp.whistle.1': 'The next one, *together*. You said it.',
   'sp.whistle.2': 'And here we are. At the *whistle*.',
+  'sp.roof.1': 'Rain here, and they’re coming aga—',
+  'sp.roof.2': 'No! Not *now*!',
+  'sp.roof.3': 'Your father’s out in that. *Alone*.',
+  'sp.roof.3b': 'The whole building. One *radio*.',
+  'sp.roof.4': 'What happened to it?',
+  'sp.roof.5': 'The lightning took the aerial.',
+  'sp.roof.6': 'And you weigh as much as a *cat*.',
+  'sp.roof.again.1': 'The iron ladder. Top of the stairs.',
+  'sp.roof.again.2': 'They’re still sitting there. Looking at a *box*.',
+  'sp.roof.ladder.1': 'I fell off this roof. At your age.',
+  'sp.roof.ladder.2': 'And what happened?',
+  'sp.roof.ladder.3': 'That’s the *story*.',
+  'sp.roof.tape.1': 'I’m *not* going up there.',
+  'sp.roof.tape.2': 'Then count.',
+  'sp.roof.tape.3': 'A thousand. Then I’m telling your *mum*.',
+  'sp.roof.end.1': 'Up you go with the *heart*.',
+  'sp.roof.end.2': 'Down you come with the *knees*.',
+  'sp.roof.c.1': 'My shoes. He’s looking at my *shoes*.',
+  'sp.roof.c.2': 'So? Did you *hear* it?',
+  'sp.roof.mum.1': 'My shoes. Then the ceiling.',
+  'sp.roof.mum.2': 'And then *me*. Mum knows.',
 }

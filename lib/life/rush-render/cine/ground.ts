@@ -6,6 +6,7 @@
  * bowl) and the year decide roofs, seats, pylons and the away end's fence. Every static part is merged per material:
  * the whole place is about twenty draw calls.
  */
+import {headFont} from '../../type'
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {CONCOURSE, END, FAR, GOAL, HOME_DOOR, MOUTH_ROW, PITCH, PYLONS, SIDE, SLOT, SPOT, STREET, WALL, slotFloor, type GroundSpec} from '@/lib/life/hood/cine/place'
@@ -128,7 +129,7 @@ export function buildGround(c: GroundCtx): Ground {
   add(outer, wallMat, 'outer-wall')
   const sign = (text: string | null, w: number, h: number, x: number, y: number, z: number, bg: string, fg: string) => {
     if (!text) return
-    const t = canvasTex(512, Math.round(512 * h / w), g => { g.fillStyle = bg; g.fillRect(0, 0, 512, 512); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const px = Math.round(512 * h / w * 0.55); g.font = `700 ${px}px system-ui, sans-serif`; g.fillText(text, 256, Math.round(512 * h / w / 2), 480) }, keep)
+    const t = canvasTex(512, Math.round(512 * h / w), g => { g.fillStyle = bg; g.fillRect(0, 0, 512, 512); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const px = Math.round(512 * h / w * 0.55); g.font = headFont(px); g.fillText(text, 256, Math.round(512 * h / w / 2), 480) }, keep)
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h).rotateY(Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: t, toneMapped: false})))
     m.position.set(x, y, z); group.add(m)
   }

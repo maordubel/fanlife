@@ -13,8 +13,9 @@
 import type {ActResult, ActState} from './acts'
 import {actLeft, actMeter} from './acts'
 import type {Tier} from './juice'
-import {isExtra} from './registry'
+import {variantOf} from './registry'
 import {HANDS_WORDS} from '../story/script/words-hands'
+import {VARIANT_WORDS} from './variant-words'
 
 export type ShellPhase = 'intro' | 'count' | 'play' | 'result'
 /** one beat of the countdown, in seconds (three numbers and GO) */
@@ -35,8 +36,10 @@ export type ShellHud = {clock: number | null; secs: number | null; progress: num
   left?: number | null
   /** the row of balls (acts3d/kick.ts): in, out, still to come */
   marks?: ('in' | 'out' | 'left')[]
+  /** him and whoever he plays against (acts3d/rally.ts, caps.ts) */
+  versus?: [number, number]
   /** the road to the bus (acts3d/run.ts): how far he is, and the friend, 0..1 */
-  road?: {me: number; mate: number | null}}
+  road?: {me: number; mate: number | null; bus: boolean}}
 export function hudOf(s: ActState): ShellHud {
   const left = actLeft(s), total = left === null ? null : left + s.t
   return {clock: left === null || !total ? null : Math.max(0, Math.min(1, left / total)), secs: left === null ? null : Math.max(0, Math.ceil(left)), progress: Math.max(0, Math.min(1, actMeter(s))), count: countOf(s)}
@@ -44,7 +47,8 @@ export function hudOf(s: ActState): ShellHud {
 
 /** the counter the HUD shows for the acts that have a natural one (coins on the sill, digits dialled, stickers sorted …) */
 export function countOf(s: ActState): {n: number; of: number} | null {
-  const x = s as unknown as Record<string, unknown>
+  const x = s as unknown as Record<string, unknown>, own = variantOf(s)
+  if (own) return own.count?.(s as never) ?? null
   switch (s.act) {
     case 'coin-count': { const c = x.coins as {onSill: boolean; washer?: boolean}[]; return {n: c.filter(k => k.onSill).length, of: c.filter(k => !k.washer).length} }
     case 'packet-open': { const k = x.stickers as {sorted: unknown}[]; return x.open ? {n: k.filter(v => v.sorted).length, of: k.length} : null }
@@ -68,6 +72,7 @@ export function countOf(s: ActState): {n: number; of: number} | null {
 export function statOf(s: ActState): {key: string; vars: Record<string, string>} | null {
   const x = s as unknown as Record<string, unknown>, k = `story.act.${s.act}.stat`
   const v = (n: number, of?: number) => ({key: k, vars: {n: String(n), ...(of === undefined ? {} : {of: String(of)})}})
+  const own = variantOf(s); if (own) return {key: k, vars: own.stat(s as never)}
   switch (s.act) {
     case 'radio-dial': return v(Math.round((x.best as number) * 100))
     case 'drawer-pull': return v(x.pulls as number)
@@ -84,7 +89,7 @@ export function statOf(s: ActState): {key: string; vars: Record<string, string>}
     case 'print-room': { const ink = x.ink as number[]; return v(Math.round(ink.reduce((a, q) => a + q, 0) / ink.length * 100)) }
     case 'fanzine-deadline': return v((x.lines as boolean[]).filter(Boolean).length, x.fit as number)
     case 'sticker-triangle': return v(x.caught as number)
-    default: return isExtra(s) ? null : null
+    default: return null
   }
 }
 
@@ -96,8 +101,9 @@ export function storyLineOf(act: string, r: ActResult): string {
   const first = Object.entries(r.flags)[0]
   if (first) {
     const v = first[1], val = typeof v === 'boolean' ? (v ? 'yes' : 'no') : typeof v === 'number' ? (v > 0 ? 'some' : 'none') : v
-    const key = `story.act.${act}.story.${val}`
-    if (key in HANDS_WORDS) return key
+    // a variant names itself in its flag (`act:<id>:<v>`): its own ending first
+    const told = first[0].startsWith(`act:${act}:`) ? [`story.act.${act}.${first[0].split(':')[2]}.story.${val}`] : []
+    for (const key of [...told, `story.act.${act}.story.${val}`]) if (key in HANDS_WORDS || key in VARIANT_WORDS) return key
   }
   return `story.act.story.${r.tier ?? (r.grade === 'clean' ? 'clean' : 'scrappy')}`
 }
