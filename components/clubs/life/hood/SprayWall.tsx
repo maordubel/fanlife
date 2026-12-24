@@ -43,7 +43,8 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
   }
 
   useEffect(() => {
-    let raf = 0, prev = performance.now(), over = false, was = '', shown = '', n = 0
+    let raf = 0, prev = performance.now(), over = false, was = '', shown = '', n = 0, cutOf = ''
+    const card = document.createElement('canvas')
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches, soft = document.createElement('canvas'); soft.width = SPRAY_W; soft.height = SPRAY_H
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
     const brickA = tok('--lg-navy-2'), brickB = tok('--lg-navy-3'), mortar = tok('--lg-navy'), chalk = tok('--lg-cream')
@@ -66,7 +67,10 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
       for (const l of [0, 1, 2] as Layer[]) { const p = s.paint[l]!; lay(g, palette[l], i => { const k = Math.min(1, Math.max(0, (p[i]! - 0.05) / 0.4)); return k * k * (3 - 2 * k) }) }
       g.lineCap = 'round'; for (const d of s.drips) { g.globalAlpha = 0.9; g.strokeStyle = palette[d.layer]; g.lineWidth = PX * 0.3; g.beginPath(); g.moveTo(d.x * PX, d.y * PX); g.lineTo(d.x * PX, (d.y + d.len) * PX); g.stroke() }
       // the card: paper with the shape cut out of it, held up by a friend
-      if (s.stencil) { const t = s.stencil; g.globalAlpha = 0.94; g.fillStyle = chalk; for (let y = 4; y < SPRAY_H - 4; y++) for (let x = 4; x < SPRAY_W - 4; x++) if (!stencilLets(t, x, y)) g.fillRect(x * PX, y * PX, PX + 0.5, PX + 0.5) }
+      if (s.stencil) { const t = s.stencil; const of = `${t.shape}${t.x}${t.y}`
+        // cut with a knife, not with squares: four steps to a cell, once a card
+        if (cutOf !== of) { cutOf = of; const k = 4, q = card.getContext('2d')!; card.width = SPRAY_W * k; card.height = SPRAY_H * k; q.fillStyle = chalk; for (let y = 4 * k; y < (SPRAY_H - 4) * k; y++) for (let x = 4 * k; x < (SPRAY_W - 4) * k; x++) if (!stencilLets(t, (x + 0.5) / k - 0.5, (y + 0.5) / k - 0.5)) q.fillRect(x, y, 1, 1) }
+        g.globalAlpha = 0.96; g.drawImage(card, 0, 0, c.width, c.height) }
       // a colour that is up: a ring of it sweeps out from the middle of the piece
       const k = (performance.now() - popT.current) / 500
       if (k >= 0 && k < 1 && !still) { g.globalAlpha = 1 - k; g.strokeStyle = palette[s.layer]; g.lineWidth = 10 * (1 - k) + 2; g.beginPath(); g.arc(c.width / 2, c.height / 2, 40 + k * c.width * 0.45, 0, Math.PI * 2); g.stroke() }

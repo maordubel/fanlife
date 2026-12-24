@@ -79,6 +79,8 @@ export function newSpray(design: WallDesign = 'ring'): SprayState {
  * Shapes only. `inDesign(layer, x, y)` says whether a cell belongs to that layer's part.
  */
 const CX = SPRAY_W / 2, CY = SPRAY_H / 2
+/** a shirt's three stripes, across a ring (one slanted bar over a red disc read as a road sign) */
+const stripes = (dx: number, more: number): boolean => Math.abs(dx) < 1.5 + more || Math.abs(Math.abs(dx) - 5.5) < 1.25 + more
 export function inDesign(layer: Layer, x: number, y: number, design: WallDesign = 'ring'): boolean {
   if (design === 'scarf') {
     // laid across the wall with a wave in it, two bars at each end, and its fringe
@@ -90,7 +92,7 @@ export function inDesign(layer: Layer, x: number, y: number, design: WallDesign 
   const dx = (x + 0.5 - CX) / 1.0, dy = (y + 0.5 - CY) * 1.45, r = Math.hypot(dx, dy)
   if (layer === 0) return r >= 10 && r <= 12.5
   if (layer === 1) return r < 10
-  return r < 10 && Math.abs(dy + dx * 0.55 + 2) < 1.6
+  return r < 10 && stripes(dx, 0)
 }
 export const designCells = (layer: Layer, design: WallDesign = 'ring'): number => { let n = 0; for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (inDesign(layer, x, y, design)) n++; return n }
 
@@ -98,7 +100,7 @@ export const designCells = (layer: Layer, design: WallDesign = 'ring'): number =
 export function stencilLets(st: Stencil, x: number, y: number): boolean {
   const dx = x + 0.5 - st.x, dy = y + 0.5 - st.y
   if (st.shape === 'bars') return inDesign(2, x - Math.round(st.x - CX), y - Math.round(st.y - CY), 'scarf')
-  if (st.shape === 'stripe') return Math.abs(dy * 1.45 + dx * 0.55 + 2) < 1.9 && Math.abs(dx) < 11
+  if (st.shape === 'stripe') return Math.hypot(dx, dy * 1.45) < 10 && stripes(dx, 0)
   if (st.shape === 'ball') return Math.hypot(dx, dy * 1.45) < 9.5
   const a = Math.atan2(dy * 1.45, dx), r = Math.hypot(dx, dy * 1.45), k = 0.55 + 0.45 * Math.cos(a * 5)
   return r < 4 + 5 * k
@@ -191,9 +193,9 @@ export function handPath(s: Pick<SprayState, 'design' | 'layer'>, k: number): {x
     if (s.layer === 1) return at(-15 + k * 30, 2.4 * Math.sin(k * Math.PI * 9))
     const bar = Math.min(3, Math.floor(k * 4)); return at([-13, -9, 9, 13][bar]!, -4 + 8 * (k * 4 - bar))
   }
-  // the ring is walked round once, the fill spirals out, the light is drawn across
-  const a = k * Math.PI * 2 * (s.layer === 1 ? 3 : 1), rr = s.layer === 0 ? 11.2 : 1.5 + 7.5 * k
-  return s.layer === 2 ? {x: CX - 10 + k * 20, y: CY - (2 + (-10 + k * 20) * 0.55) / 1.45} : {x: CX + Math.cos(a) * rr, y: CY + (Math.sin(a) * rr) / 1.45}
+  // the ring is walked round once, the fill spirals out, the stripes come down one by one
+  const a = k * Math.PI * 2 * (s.layer === 1 ? 3 : 1), rr = s.layer === 0 ? 11.2 : 1.5 + 7.5 * k, bar3 = Math.min(2, Math.floor(k * 3))
+  return s.layer === 2 ? {x: CX + [-5.5, 0, 5.5][bar3]!, y: CY + (-1 + 2 * (k * 3 - bar3)) * [5.6, 6.7, 5.6][bar3]!} : {x: CX + Math.cos(a) * rr, y: CY + (Math.sin(a) * rr) / 1.45}
 }
 const TAP_N = 140
 /** a stretch of that way, `from`..`to` of its steps: the tap plays it over a second or two, so he sees it done */
