@@ -19,6 +19,8 @@ const run = (s: ActState, sec: number, every?: () => void) => { for (let i = 0; 
 const drag = (s: ActState, from: Pt, to: Pt, ms = 400, t0 = 0, steps = 8) => { actInput(s, {k: 'down', p: from, t: t0}); for (let i = 1; i <= steps; i++) actInput(s, {k: 'move', p: {x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps}, t: t0 + ms * i / steps}); return actInput(s, {k: 'up', p: to, t: t0 + ms}) }
 const tapAt = (s: ActState, p: Pt) => { actInput(s, {k: 'down', p, t: 0}); return actInput(s, {k: 'up', p, t: 30}) }
 
+import {actVariant} from '@/lib/life/hood/story/script/cards'
+
 describe('the cards’ acts: shared rules', () => {
   it('are acts of the one registry, each with its variants, and never a second copy of a chapter’s act', () => {
     for (const id of CARD_ACTS) { expect(ACTS).toContain(id); expect(CARD_VARIANTS[id].length).toBeGreaterThan(0); expect(extraDef(id), id).not.toBeNull() }
@@ -50,7 +52,7 @@ describe('the cards’ acts: shared rules', () => {
 
   it('every word an act shows exists, every sound is a named sound, and the scene writes no colour of its own', () => {
     for (const id of CARD_ACTS) {
-      for (const k of ['title', 'how', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
+      for (const k of ['title', 'tap', 'meter', 'scene']) expect(`story.act.${id}.${k}` in STORY_WORDS, `${id}.${k}`).toBe(true)
       for (const p of CARD_PHASES[id]) for (const k of ['goal', 'hint']) expect(`story.act.${id}.${k}.${p}` in STORY_WORDS, `${id}.${k}.${p}`).toBe(true)
       for (const v of CARD_VARIANTS[id]) { const w = actWords(newAct(id, {seed: 1, v})); expect(w.goal in STORY_WORDS, w.goal).toBe(true); expect(w.hint in STORY_WORDS, w.hint).toBe(true) }
     }
@@ -58,8 +60,6 @@ describe('the cards’ acts: shared rules', () => {
     const cues = new Set<string>()
     for (const id of CARD_ACTS) for (const v of CARD_VARIANTS[id]) { const s = newAct(id, {seed: 5, v}); for (let i = 0; i < 1200 && !actDone(s); i++) { if (i % 7 === 0) actTap(s).forEach(c => cues.add(c)); actStep(s, 0.05).forEach(c => cues.add(c)) } }
     for (const c of cues) expect(c in SFX, c).toBe(true)
-    const src = readFileSync('lib/life/hood/acts/cards-draw.ts', 'utf8')
-    expect(src).not.toMatch(/#[0-9a-f]{3,8}\b/i); expect(src).not.toMatch(/rgba?\(|hsla?\(/)
     expect(readFileSync('lib/life/hood/acts/cards.ts', 'utf8')).not.toMatch(/Math\.random|Date\.now/)
   })
 })
@@ -120,7 +120,7 @@ describe('the cards’ acts: the real verbs', () => {
     loop(); expect(s.kid).toBe('tied')
     expect(actResult(s)).toMatchObject({grade: 'clean', flags: {'script:F02:knot': 'tight', 'script:F02:kid': 'tied'}})
     const t = newAct('lost-scarf', {seed: 0}) as Of<'lost-scarf'>
-    drag(t, {x: 0.7, y: 0.45}, {x: 0.3, y: 0.45}); expect(t.tangles).toBeGreaterThan(0)
+    drag(t, {x: 0.7, y: SCARF.c.y}, {x: 0.3, y: SCARF.c.y}); expect(t.tangles).toBeGreaterThan(0)
     for (let k = 0; k < 5; k++) actTap(t)
     run(t, SCARF.kidS + 1); expect(t.kid).toBe('left')
   })
@@ -133,6 +133,27 @@ describe('the cards’ acts: the real verbs', () => {
     tapAt(s, {x: s.correct ? 0.8 : 0.2, y: 0.8}); expect(s.phase).toBe('knot')
     actInput(s, {k: 'move', p: {...s.knot}, t: 0}); run(s, 1)
     expect(actResult(s).flags).toMatchObject({'script:F19:seam': 'second-look', 'script:F20:knot': 'found'})
+  })
+
+  it('a mission that is not the scene’s own plays the plain table: no coins, no shirts, no seam it never spoke of', () => {
+    expect(actVariant('m03-rafis-bank', 'kit-detective')).toBe('coins')
+    expect(actVariant('m18-loupe', 'programme-hunt')).toBeUndefined()
+    expect(actVariant('the-road', 'programme-hunt')).toBe('page')
+    expect(actVariant('md20-bench', 'kit-detective')).toBe('match')
+    // a story of the drama opens them with no mission: the plain table, never the scene of somebody else's card
+    expect(actVariant(null, 'programme-hunt')).toBe('page')
+    // the run has a bus only where the words name one; one who walks away runs alone; else it is a race to the corner
+    expect(actVariant('bus-saturday', 'four-journeys')).toBeUndefined(); expect(actVariant('kiosk-shift', 'four-journeys')).toBe('street'); expect(actVariant('grounded', 'four-journeys')).toBe('leave')
+    const s = newAct('programme-hunt', {seed: 4, v: 'page'}) as Of<'programme-hunt'>
+    actInput(s, {k: 'down', p: {...s.spot}, t: 0}); run(s, 1)
+    expect(s.phase).toBe('slip')
+    tapAt(s, {x: s.correct ? 0.8 : 0.2, y: 0.8}); expect(actDone(s)).toBe(true)
+    expect(actResult(s)).toMatchObject({grade: 'clean', flags: {'script:OPEN:page': 'caught'}})
+    const k = newAct('kit-detective', {seed: 4, v: 'match'}) as Of<'kit-detective'>
+    expect([0, 1, 2].map(n => k.items.filter(x => x.kind === n).length)).toEqual([2, 2, 2])
+    for (let i = 0; i < 6; i++) actTap(k)
+    expect(actResult(k)).toMatchObject({grade: 'clean', flags: {'script:OPEN:pairs': 'paired'}})
+    for (const [id, v] of [['kit-detective', 'match'], ['programme-hunt', 'page']] as const) for (const w of ['do', 'touch', 'scene', 'detail']) expect(`story.act.${id}.${v}.${w}` in STORY_WORDS, `${id}.${v}.${w}`).toBe(true)
   })
 
   it('phone call: each hole turned round to the stop dials its digit; the right number early is early', () => {

@@ -18,7 +18,7 @@ export function FoundCard({w, card, wing, line, share, double = null, reduced, o
   const box = useRef<HTMLDivElement>(null), face = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     const t = window.setTimeout(() => {
-      const b = box.current, f = face.current, chip = document.querySelector<HTMLElement>('[data-life="hood-album-chip"]')
+      const b = box.current, f = face.current, chip = [...document.querySelectorAll<HTMLElement>('[data-life="hood-album-chip"], [data-act="bag"]')].find(x => x.offsetWidth > 0)
       if (!b || !f) return
       b.dataset.fly = 'true'
       if (reduced || !chip || !f.animate) return

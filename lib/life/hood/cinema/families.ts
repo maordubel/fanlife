@@ -11,13 +11,16 @@
  * Pure data. The cut never waits on anything and never takes the controls: it plays over the act's first and last
  * moments (pointer events pass through it).
  */
+import {plugAct, PLUGS} from '../acts3d/plugs'
+
 export type Family = 'run' | 'find' | 'hands' | 'voice' | 'record'
 export const FAMILIES: readonly Family[] = ['run', 'find', 'hands', 'voice', 'record']
 
 const BY_ACT: Readonly<Record<string, Family>> = {
   // run
   'last-bus': 'run', 'platform-run': 'run', 'raid-slip': 'run', 'dads-pace': 'run', 'concourse-walk': 'run', 'four-journeys': 'run',
-  'penalty-wall': 'run', 'tile-flick': 'run', 'first-touch': 'run', 'dust-trials': 'run', 'combo-two': 'run', 'street-football': 'run', 'ball-back': 'run', toss: 'run', 'dads-hand': 'run', 'drive-dad': 'run', ride: 'run', hand: 'run', 'hold-result': 'run', mark: 'run', 'bus-fare': 'run', 'alley-run': 'run', 'storeroom-raid': 'run', 'convoy-ride': 'run', sneak: 'run', convoy: 'run', run: 'run', kick: 'run',
+  'penalty-wall': 'run', 'tile-flick': 'run', 'first-touch': 'run', 'dust-trials': 'run', 'combo-two': 'run', 'street-football': 'run', 'ball-back': 'run', toss: 'run', rally: 'run', caps: 'run', moves: 'run', 'dads-hand': 'run', 'drive-dad': 'run', ride: 'run', hand: 'run', 'hold-result': 'run', mark: 'run', 'bus-fare': 'run', 'alley-run': 'run', 'storeroom-raid': 'run', 'convoy-ride': 'run', sneak: 'run', convoy: 'run', run: 'run', kick: 'run',
+  'roof-run': 'run', roof: 'run',
   // find
   'coin-count': 'find', 'programme-hunt': 'find', 'lost-child': 'find', 'lost-scarf': 'find', 'find-my-people': 'find', 'spot-the-shirt': 'find',
   'gate-flare': 'find', 'kit-detective': 'find', 'shirt-memory': 'find', 'pocket-check': 'find', 'who-was-there': 'find', 'four-sightlines': 'find',
@@ -32,9 +35,9 @@ const BY_ACT: Readonly<Record<string, Family>> = {
 }
 
 /** the family of an act; an act nobody has filed plays as a close-up (hands), the quietest cut */
-export const familyOf = (act: string | null | undefined): Family => (act && BY_ACT[act]) || 'hands'
+export const familyOf = (act: string | null | undefined): Family => (act && (BY_ACT[act] ?? plugAct(act)?.family)) || 'hands'
 /** every act this file knows (the test holds it to the registry) */
-export const FILED_ACTS: readonly string[] = Object.keys(BY_ACT)
+export const FILED_ACTS: readonly string[] = [...Object.keys(BY_ACT), ...PLUGS.map(p => p.id)]
 
 /** how long each cut holds the glass, in ms: the in-cut over the act's opening, the out-cut over its last beat */
 export const CUT_IN_MS: Readonly<Record<Family, number>> = {run: 1300, find: 1400, hands: 1500, voice: 1400, record: 1500}

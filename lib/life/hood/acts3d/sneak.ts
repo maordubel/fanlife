@@ -6,12 +6,15 @@
  * player: a watcher's light is on the ground, his doubt is in its colour, and he always walks the same round.
  *
  *   gear    three friends, each with a piece of tomorrow's display, brought across one by one from dark place to dark place
- *   pyro    the same way at night with two friends and two watchers a stretch (`ADULT` only; closed boxes, never lit)
+ *   pyro    gear's own way with two friends and closed boxes, never lit (`ADULT` only), and one rule more: the bag on his back
+ *           clinks when he goes at twice a quiet pace, and that is heard down the whole stretch
  *   friend  one friend with no ticket, and the steward at the back of the end
  *   slip    alone, past the steward (the raid at seventeen, `raid-slip`: the card version's own flags)
  *   raid    their storeroom (`storeroom-raid`): which door, in and out of the dark, and if he is seen, the way home
  *
- * Nobody is touched in any of them: seen three times, he goes home with empty hands.
+ * Nobody is touched in any of them. Being seen is each job's own event, and the story goes on from it (`SEEN`): in the alleys
+ * he slips back to the last dark place, and the third time he goes home with empty hands; the steward walks him out; the
+ * storeroom's lads run after him.
  */
 import type {ActCue} from '../acts/acts'
 import type {ActId} from '../story/script/types'
@@ -21,6 +24,8 @@ export const ALLEY_RUN = 'alley-run' as unknown as ActId, STOREROOM = 'storeroom
 export const ADULT = 18
 export type Job = 'gear' | 'pyro' | 'friend' | 'slip' | 'raid'
 export const JOBS: readonly Job[] = ['gear', 'pyro', 'friend', 'slip', 'raid']
+/** what being seen is, by job: only the alleys cut back */
+const SEEN: Readonly<Record<Job, 'back' | 'out' | 'chase'>> = {gear: 'back', pyro: 'back', friend: 'back', slip: 'out', raid: 'chase'}
 type P = {u: number; v: number}
 /** a watcher's round: he walks to each place in turn and stands `s` seconds there, looking `face`; `away`: behind a door, he sees nothing */
 type Post = P & {s: number; face?: number; away?: boolean}
@@ -36,11 +41,11 @@ export type SneakS = Act3dState & {
   /** the way home with them behind him */
   lane: number; gap: number; hits: number; run: number; bars: readonly {v: number; lanes: readonly number[]; m: Block['m']}[]; slid: boolean; slide: number; lost: boolean
   /** the keys that are down (the keyboard and "play with buttons") */
-  keys: string[]; call: ActCall | null; heard: number; tapped: number
+  keys: string[]; call: ActCall | null; heard: number; tapped: number; /** the boxes in his bag: when they knocked last */ clink: number
 }
 
 export const SNEAK = {
-  half: 2.65, r: 0.28, quiet: 1.5, max: 3.7, reach: 0.62, seeS: 0.72, near: 1.5, lives: 3, stone: 9, stoneS: 0.55, palV: 2.7, safeR: 1.05, takeR: 0.95, takeS: 0.7,
+  half: 2.65, r: 0.28, quiet: 1.5, max: 3.7, clinkR: 9, walkOut: 2.4, reach: 0.62, seeS: 0.72, near: 1.5, lives: 3, stone: 9, stoneS: 0.55, palV: 2.7, safeR: 1.05, takeR: 0.95, takeS: 0.7,
   cone: {len: 5.6, half: 0.42}, doorV: 5.2, doorU: [-1.9, 0, 1.9] as readonly number[], lane: 1.35, runV: 6.6, runM: 86, gap: 6, shutS: 7, limit: 130,
 } as const
 
@@ -59,12 +64,9 @@ export function planOf(job: Job, seed: number, lv: number): Plan {
     // the lad with the torch walks the shelves; the other one is asleep on a chair by the banner
     rounds: [[{...f({u: 2.3, v: 13.7}), s: 10.5 - 2 * hard, away: true}, {...f({u: 0.75, v: 11}), s: 0.3}, {...f({u: 0.6, v: 7.2}), s: 1.2, face: Math.PI}, {...f({u: 0.75, v: 11}), s: 0.2}], [{...f({u: 0.6, v: 12.6}), s: 1e6, face: Math.PI}]]}
   const cut = job === 'slip' ? [0, 11, 22, 33] : job === 'friend' ? [0, 12.5, 25] : [0, 11, 22], safe = cut.map((v, i) => f({u: i === 0 ? 0 : i % 2 ? -1.95 : 1.95, v}))
-  const gone = (job === 'gear' ? 6.2 : job === 'pyro' ? 5.6 : 5.8) - hard, rounds = cut.slice(1).map((b, i) => stretch(cut[i]!, b, side(i), job === 'slip' ? 2.6 : 3.2, gone))
-  // at night with the boxes there is a second one at the end of the way, who only looks across
-  if (job === 'pyro') rounds.push([{...f({u: -3.35, v: 19.4}), s: 7.5, away: true}, {...f({u: -1.7, v: 19.4}), s: 1.8, face: -Math.PI / 2 * flip}])
+  const gone = (job === 'gear' || job === 'pyro' ? 6.2 : 5.8) - hard, rounds = cut.slice(1).map((b, i) => stretch(cut[i]!, b, side(i), job === 'slip' ? 2.6 : 3.2, gone))
   const blocks = job === 'friend'
     ? [wall('dumpster', 1.75, 5, 0.65, 0.85), wall('crates', -1.7, 8, 0.55, 0.45), wall('tyres', 1.7, 16, 0.6, 0.6), wall('dumpster', -1.75, 20, 0.65, 0.85)]
-    : job === 'pyro' ? [wall('crates', 1.75, 4.6, 0.55, 0.45), wall('dumpster', -1.75, 6.8, 0.65, 0.85), wall('bottles', 1.8, 14.4, 0.45, 0.4), wall('tyres', 1.7, 17.2, 0.6, 0.6)]
     : [wall('dumpster', -1.75, 4.4, 0.65, 0.85), wall('crates', 1.75, 7.4, 0.55, 0.45), wall('dumpster', 1.75, 14.6, 0.65, 0.85), wall('tyres', -1.7, 18, 0.6, 0.6), wall('bottles', -1.8, 25.4, 0.45, 0.4), wall('dumpster', 1.75, 28.6, 0.65, 0.85)]
   return {safe, blocks: blocks.map(m), lamps: rounds.slice(0, cut.length - 1).map((_, i) => ({...f({u: i % 2 ? -0.9 : 0.9, v: (cut[i]! + cut[i + 1]!) / 2 + 0.6}), r: 2.1})), rounds}
 }
@@ -79,11 +81,11 @@ export function sneakStart(o: {act?: ActId; seed: number; level?: number; v?: st
   // the way home: something in the way every nine metres, always one lane clear, never the same two running
   const bars: {v: number; lanes: number[]; m: Block['m']}[] = []; let was = 1
   for (let v = 13; v < SNEAK.runM - 7; v += 9 - lv) { let free = Math.floor(r() * 3); if (free === was) free = (free + 1) % 3; was = free; const both = r() < 0.45 + 0.15 * lv, all = [0, 1, 2].filter(x => x !== free); bars.push({v, lanes: both ? all : [Math.abs(all[0]! - 1) <= Math.abs(all[1]! - 1) ? all[0]! : all[1]!], m: (['crates', 'bin', 'tyres', 'bottles'] as const)[Math.floor(r() * 4)]!}) }
-  return {act: o.act ?? ALLEY_RUN, kind: 'sneak', t: 0, done: false, lv, limit: job === 'raid' ? 0 : SNEAK.limit + (job === 'pyro' ? 25 : 0), assist: false, fx: [], seed: o.seed,
+  return {act: o.act ?? ALLEY_RUN, kind: 'sneak', t: 0, done: false, lv, limit: job === 'raid' ? 0 : SNEAK.limit, assist: false, fx: [], seed: o.seed,
     job, phase: job === 'raid' ? 'doors' : 'sneak', pt: 0, at: {...plan.safe[0]!}, face: 0, speed: 0, pull: null, press: null, safeAt: 0, safe: plan.safe, blocks: plan.blocks, lamps: plan.lamps,
     watch: plan.rounds.map((route, i) => ({route, i: 0, stay: route[0]!.s * (0.35 + 0.4 * r()), at: {u: route[0]!.u, v: route[0]!.v}, face: route[0]!.face ?? Math.PI, to: null, look: 0, doubt: 0, hey: -9, ...(job === 'raid' && i === 1 ? {asleep: true} : {})})),
     pals: Array.from({length: n}, (_, i) => ({who: i ? `row:${i}` : 'mate', at: waitAt(plan.safe[0]!, i), leg: 0, state: 'wait' as const, has: true, k: 0})),
-    stones: 3, stone: null, rings: [], stepT: 0, doubt: 0, seen: 0, auto: 0, clue, right, look: null, wrong: 0, took: [], taking: 0, lane: 1, gap: SNEAK.gap, hits: 0, run: 0, bars, slid: false, slide: 0, lost: false, keys: [], call: null, heard: -9, tapped: -9}
+    stones: 3, stone: null, rings: [], stepT: 0, doubt: 0, seen: 0, auto: 0, clue, right, look: null, wrong: 0, took: [], taking: 0, lane: 1, gap: SNEAK.gap, hits: 0, run: 0, bars, slid: false, slide: 0, lost: false, keys: [], call: null, heard: -9, tapped: -9, clink: -9}
 }
 /** where the ones who wait stand: tight in the dark, behind the one who leads */
 const waitAt = (p: P, i: number): P => ({u: clamp(p.u + (i - 1) * 0.62, -2.3, 2.3), v: p.v - 0.95 - 0.35 * (i % 2)})
@@ -149,7 +151,7 @@ function stepWatch(s: SneakS, w: Watch, dt: number): void {
   if (post.face !== undefined) w.face = angleTo(w.face, post.face + 0.28 * Math.sin(s.t * 1.3), Math.min(1, dt * 4))
   if ((w.stay -= dt) <= 0) { w.i = (w.i + 1) % w.route.length; w.stay = w.route[w.i]!.s }
 }
-function finish(s: SneakS): ActCue[] { go(s, 'out'); const n = brought(s), good = !s.lost && (s.pals.length ? n > 0 : true); s.call = {key: good ? 'story.act3d.call.home' : 'story.act3d.call.empty', at: s.t, good}; return good ? ['clap', 'objective'] : ['bounce', 'objective'] }
+function finish(s: SneakS): ActCue[] { go(s, 'out'); const n = brought(s), good = !s.lost && (s.pals.length ? n > 0 : true); s.call = SEEN[s.job] === 'out' && s.seen ? null : {key: good ? 'story.act3d.call.home' : 'story.act3d.call.empty', at: s.t, good}; return good ? ['clap', 'objective'] : ['bounce', 'objective'] }
 /** how much of it came through */
 export const brought = (s: SneakS): number => (s.job === 'raid' ? s.took.length : s.pals.filter(p => p.state === 'in' && p.leg === s.safe.length - 1 && p.has).length)
 
@@ -161,6 +163,8 @@ export function sneakStep(s: SneakS, dt: number): ActCue[] {
   if (s.phase === 'doors') return ev
   if (s.phase === 'chase') return chaseStep(s, dt)
   if (s.phase === 'seen') {
+    // the steward: his torch stays on him, a word, and they walk out of it together
+    if (SEEN[s.job] === 'out') { if (s.pt < SNEAK.walkOut) return ev; s.lost = true; return finish(s) }
     if (s.pt < 1.05) return ev
     // the picture cuts back to the last dark place: he slipped away, and it cost him
     if (s.seen >= SNEAK.lives) { s.lost = true; return finish(s) }
@@ -180,7 +184,7 @@ export function sneakStep(s: SneakS, dt: number): ActCue[] {
   if (want && far >= 0.35) { const n = {u: want.u / far, v: want.v / far}; s.at = slide(s, {u: s.at.u + n.u * s.speed * dt, v: s.at.v + n.v * s.speed * dt}); s.face = angleTo(s.face, Math.atan2(-n.u, n.v), Math.min(1, dt * 9)) } else if (s.speed < 0.05) s.speed = 0
   // a step that is heard: how far, by how hard he goes
   s.stepT += dt * s.speed
-  if (s.speed > 0.4 && s.stepT > 0.95) { s.stepT = 0; const loud = s.auto > 0 ? 0 : Math.max(0, s.speed + heavy - SNEAK.quiet); if (loud > 0.12) { noise(s, s.at, 1.1 + loud * 2.1, 0.7 + loud * 0.5); ev.push('step') } }
+  if (s.speed > 0.4 && s.stepT > 0.95) { s.stepT = 0; const loud = s.auto > 0 ? 0 : Math.max(0, s.speed + heavy - SNEAK.quiet); if (s.job === 'pyro' && s.auto <= 0 && s.speed >= 2 * SNEAK.quiet) { s.clink = s.t; noise(s, s.at, SNEAK.clinkR, 1.2); ev.push('click', 'step') } else if (loud > 0.12) { noise(s, s.at, 1.1 + loud * 2.1, 0.7 + loud * 0.5); ev.push('step') } }
   if (s.stone) { s.stone.k += dt / SNEAK.stoneS; if (s.stone.k >= 1) { const p = s.stone.to; s.stone = null; noise(s, p, 8.5, 1); burst(s, 'dust', {u: p.u, y: 0.1, v: p.v}, 10); ev.push('bounce') } }
   for (const w of s.watch) stepWatch(s, w, dt)
   /* who sees him */
@@ -188,7 +192,7 @@ export function sneakStep(s: SneakS, dt: number): ActCue[] {
   if (s.auto <= 0) for (const w of s.watch) { const k = sees(s, w, s.at, low); if (!w.asleep) w.doubt = clamp(w.doubt + (k ? k * dt / SNEAK.seeS : -dt * 0.7)); if (k > eye) eye = k; if (k && w.doubt > 0.3 && s.t - w.hey > 3) { w.hey = s.t; ev.push('gauge-down') } }
   s.doubt = clamp(s.doubt + (eye ? (eye * dt) / SNEAK.seeS : -dt * 0.9))
   if (s.doubt >= 1) { s.seen++; s.call = {key: 'story.act3d.call.seen', at: s.t, good: false}; ev.push('bounce')
-    if (s.job === 'raid' && !s.assist) { go(s, 'chase'); s.face = 0; return ev } go(s, 'seen'); return ev }
+    if (SEEN[s.job] === 'chase') { go(s, 'chase'); s.face = 0; return ev } go(s, 'seen'); return ev }
   /* the friends, one at a time, from dark to dark */
   for (const p of s.pals) if (p.state === 'cross') {
     const to = waitAt(s.safe[p.leg + 1]!, s.pals.indexOf(p)), v0 = s.safe[p.leg]!.v, mid = clamp((p.at.v - v0) / (to.v - v0 || 1)), aim = mid < 0.86 ? {u: 0, v: p.at.v + 2} : to, d = dist(p.at, aim)
@@ -298,7 +302,7 @@ export function sneakStars(s: SneakS): Stars {
   if (s.phase !== 'out') return 0
   if (s.job === 'raid') return capped(s, (s.lost || s.took.length === 0 ? 0 : s.took.length === 2 && s.seen === 0 && s.wrong === 0 ? 3 : s.took.length === 2 ? 2 : 1) as Stars)
   if (s.lost) return 0
-  if (s.job === 'slip') return capped(s, (s.seen === 0 ? 3 : s.seen === 1 ? 2 : 1) as Stars)
+  if (s.job === 'slip') return capped(s, 3)
   const n = brought(s); return capped(s, (n === 0 ? 0 : n === s.pals.length ? (s.seen === 0 ? 3 : 2) : s.pals.length - n === 1 ? 2 : 1) as Stars)
 }
 
@@ -309,6 +313,7 @@ const side = (p: P, face: number, r: number, f: number, y: number): L3 => ({u: p
 export function sneakHero(s: SneakS): ArenaActor {
   if (s.phase === 'doors') { const u = s.look === null ? 0 : SNEAK.doorU[s.look]!; return {at: {u: s.look === null ? -0.95 : u * 0.8 - 0.62, y: 0, v: s.look === null ? 1.6 : 3.35}, face: s.look === null ? 0 : -0.3, pose: {speed: 0, crouch: s.look === null ? 0 : 0.35, lookDown: s.look === null ? 0 : 0.3, mood: 'neutral'}} }
   if (s.phase === 'chase' || (s.phase === 'out' && s.run > 0)) { const duckK = s.slide > 0 ? 1 : 0, done = s.phase === 'out'; return {at: {u: s.at.u, y: 0, v: 0}, face: 0, pose: {speed: done ? 0 : s.speed, effort: 0.8, panting: done, lean: duckK * 0.5, crouch: duckK, mood: done ? (s.lost ? 'worried' : 'laugh') : 'worried', celebrate: done && !s.lost && s.pt > 0.3}} }
+  if (s.job === 'slip' && (s.phase === 'seen' || (s.phase === 'out' && s.lost && s.seen > 0))) return {at: g3(s.at), face: s.face, pose: {speed: 0, crouch: 0.4 * (1 - ease(s.phase === 'seen' ? s.pt / 0.6 : 1)), lookDown: 0.45, mood: s.phase === 'seen' && s.pt < 0.7 ? 'surprised' : 'worried'}}
   const still = s.speed < 0.2, soft = clamp(1 - (s.speed - 0.6) / 1.6), out = s.phase === 'out', carry = s.job === 'raid' && s.took.length > 0
   return {at: g3(s.at), face: s.face, pose: {speed: s.speed, crouch: out ? 0 : still ? 1 : 0.55 * soft, lean: still || out ? 0 : 0.16 * soft, lookDown: s.taking > 0 ? 0.5 : 0, mood: s.phase === 'seen' ? 'surprised' : out ? (s.lost ? 'worried' : 'smile') : s.doubt > 0.2 ? 'worried' : 'neutral', gesture: s.t - s.tapped < 0.8 && s.tapped > 0 ? 'wave' : null, celebrate: out && !s.lost && s.pt > 0.4,
     ...(s.taking > 0 ? {grip: 1, reachR: side(s.at, s.face, 0.12, 0.5, 0.7), reachL: side(s.at, s.face, -0.12, 0.5, 0.7)} : carry && !out ? {grip: 1, reachR: side(s.at, s.face, 0.2, 0.3, 1.05 - 0.35 * (still ? 1 : 0.4 * soft)), reachL: side(s.at, s.face, -0.2, 0.32, 1.05 - 0.35 * (still ? 1 : 0.4 * soft))} : {})}}
@@ -333,7 +338,9 @@ export function lootOf(s: SneakS): SneakScene['loot'] {
     const run = s.phase === 'chase' || s.run > 0, at = run ? {u: s.at.u, v: 0} : s.at, h = s.speed < 0.2 && !run ? 0.72 : 0.98
     return (['roll', 'bag'] as const).filter(k => s.took.includes(k) || !run).map(k => s.took.includes(k) ? {k, at: k === 'roll' ? side(at, s.face, 0, 0.36, h) : side(at, s.face, 0.02, -0.24, h + 0.12), yaw: s.face} : {k, at: g3(lootAt(s, k), k === 'roll' ? 0.5 : 0.28), yaw: 0.5})
   }
-  return s.job === 'friend' ? [] : s.pals.filter(p => p.has).map((p, i) => ({k: s.job === 'pyro' ? 'box' as const : (['roll', 'box', 'bag'] as const)[i % 3]!, at: side(p.at, 0, 0, 0.36, p.state === 'cross' || s.phase === 'out' ? 0.95 : 0.7), yaw: 0}))
+  // (the pyro one carries too: the bag that knocks)
+  const own = s.job === 'pyro' ? [{k: 'bag' as const, at: side(s.at, s.face, 0.02, -0.24, (s.speed < 0.2 && s.phase !== 'out' ? 0.84 : 1.1) + (s.t - s.clink < 0.25 ? 0.05 : 0)), yaw: s.face}] : []
+  return s.job === 'friend' ? [] : [...own, ...s.pals.filter(p => p.has).map((p, i) => ({k: s.job === 'pyro' ? 'box' as const : (['roll', 'box', 'bag'] as const)[i % 3]!, at: side(p.at, 0, 0, 0.36, p.state === 'cross' || s.phase === 'out' ? 0.95 : 0.7), yaw: 0}))]
 }
 export function sneakScene(s: SneakS): SneakScene {
   const chase = s.phase === 'chase' || (s.phase === 'out' && s.run > 0), set = s.phase === 'doors' ? 'doors' : chase ? 'chase' : s.job === 'raid' ? 'store' : 'alley'
@@ -364,7 +371,7 @@ const FLAG = 'act:alley-run:way'
 export const SNEAK_DEF: Act3dDef<SneakS> = {
   kind: 'sneak', start: sneakStart, step: sneakStep, input: sneakInput, tap: sneakTap, stars: sneakStars,
   result: s => { const st = sneakStars(s), over = s.phase === 'out'
-    if (s.job === 'slip') return resultOf(st, {'script:F09:raid': !over ? 'refused' : s.lost ? 'caught' : 'slipped'})
+    if (s.job === 'slip') return resultOf(st, {'script:F09:raid': !over || (s.lost && !s.seen) ? 'refused' : s.lost ? 'caught' : 'slipped'})
     if (!over) return resultOf(0, {})
     if (s.job === 'raid') return resultOf(st, {'act:storeroom-raid:how': s.lost || !s.took.length ? 'empty' : s.seen ? 'chased' : 'quiet'})
     return resultOf(st, {[FLAG]: (s.job === 'gear' ? '' : s.job + '-') + (brought(s) === s.pals.length ? (s.job === 'friend' && s.seen ? 'some' : 'all') : brought(s) ? 'some' : 'none'), ...(st ? {'crew:day:alley': true, [`ultras:${s.job}`]: brought(s)} : {})}) },
@@ -373,6 +380,8 @@ export const SNEAK_DEF: Act3dDef<SneakS> = {
     if (s.phase === 'doors') return {key: `story.act3d.sneak.say.${clueWord(s)}`, who: 'mate'}
     if (s.phase === 'chase') return s.pt < 2 ? {key: 'story.act3d.sneak.say.oi', who: 'guard:0'} : null
     if (s.phase === 'out' && !s.lost && s.pals.length) return {key: `story.act3d.sneak.say.${s.job}`, who: 'mate'}
+    if (s.job === 'slip' && s.phase === 'seen') return s.pt > 0.5 ? {key: 'story.act3d.sneak.say.walk', who: 'steward'} : null
+    if (s.phase === 'sneak' && s.t - s.clink < 1.8 && s.pals.length) return {key: 'story.act3d.sneak.say.clink', who: 'mate'}
     if (s.phase === 'sneak' && s.t < 3.2 && s.pals.length) return {key: 'story.act3d.sneak.say.first', who: 'mate'}
     return null },
   meter: s => (s.phase === 'doors' ? 0.05 : s.phase === 'chase' ? s.run / SNEAK.runM : s.job === 'raid' ? 0.15 + 0.35 * s.took.length + (s.took.length === 2 ? 0.1 : 0) : clamp((s.safeAt + (s.pals.length ? s.pals.reduce((n, p) => n + p.leg, 0) / s.pals.length : s.safeAt)) / (2 * (s.safe.length - 1)))),

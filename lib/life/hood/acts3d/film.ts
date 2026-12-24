@@ -15,7 +15,7 @@ import type {MusicTrack} from '../music'
 import type {SfxName} from '../sfx'
 import type {TossS} from './ballback'
 import type {HandS} from './hand'
-import type {CabS} from './cab'
+import {outside, type CabS} from './cab'
 import type {MarkS} from './mark'
 import type {UpS} from './shoulders'
 import type {RideS} from './drive'
@@ -24,9 +24,15 @@ import type {ChantS} from './chant'
 import type {FriskS} from './frisk'
 import {FRISK, GATE_V, IN_END} from './frisk'
 import {KICK3, type KickS} from './kick'
-import {RUN} from './run'
+import {ROOF, type RoofS} from './roof'
+import {RUN, type RunS} from './run'
+import {RALLY} from './rally'
+import {CAPS} from './caps'
+import {MOVES} from './moves'
 import {HOTEL} from './wake'
-import type {MarchS} from './march'
+import {plugAct, plugOf} from './plugs'
+import {alone, type MarchS} from './march'
+import {silence, type CapoS} from './capo'
 import type {SneakS} from './sneak'
 import type {WakeS} from './wake'
 import type {ConvoyS} from './convoy'
@@ -47,20 +53,38 @@ export function entryOf(s: Act3dState): FilmShot[] {
   const K = KICK3
   switch (s.kind) {
     case 'kick': {
-      const ball = v3(K.rest.u, 0.12, K.rest.v), goal = (s as KickS).variant === 'goal', far = goal ? K.goalV : (s as KickS).variant === 'pass' ? 7 : K.wallV
-      // the pass: the one who waits for it, his arm up, at the far side; then him, with the ball
-      if ((s as KickS).variant === 'pass') { const r = v3((s as KickS).runnerU, 0, 7); return [
-        shot(1.8, [near(r, v3(3.4, 1.45, -1.1)), near(r, v3(0, 1.3, 0)), 40], [near(r, v3(2.9, 1.5, -0.8)), near(r, v3(0, 1.38, 0)), 37], 'bounce'),
-        shot(1.9, [v3(2.2, 1.05, 5.7), v3(0, 1, 0), 34], [v3(1.8, 1.15, 5.4), v3(0, 1.1, 0), 30]),
-      ] }
+      const ball = v3(K.rest.u, 0.12, K.rest.v)
       return [
         // the ball on the chalk (from its open side: his own leg stands on the other), and past it the one who has to be beaten
-        shot(1.7, [near(ball, v3(0.14, 0.12, -1.15)), v3(0.1, 0.75, far), 40], [near(ball, v3(0.1, 0.09, -0.9)), v3(0, 0.8, far), 37], 'bounce'),
+        shot(1.7, [near(ball, v3(0.14, 0.12, -1.15)), v3(0.1, 0.75, K.goalV), 40], [near(ball, v3(0.1, 0.09, -0.9)), v3(0, 0.8, K.goalV), 37], 'bounce'),
         // from the far side: him, small, with everything in front of him
-        shot(1.9, [v3(goal ? 1.9 : 2.2, 1.05, far - 1.3), v3(0, 1, 0), 34], [v3(goal ? 1.5 : 1.8, 1.15, far - 1.6), v3(0, 1.1, 0), 30]),
+        shot(1.9, [v3(1.9, 1.05, K.goalV - 1.3), v3(0, 1, 0), 34], [v3(1.5, 1.15, K.goalV - 1.6), v3(0, 1.1, 0), 30]),
       ]
     }
-    case 'run': return [
+    // one touch: along the bricks to the chalk square, forty years of balls on them; then the two of them, from the wall
+    case 'rally': return [
+      shot(1.8, [v3(-2.4, 1.15, RALLY.wallV - 1.1), v3(0.7, 1.2, RALLY.wallV), 44], [v3(-1.5, 1.2, RALLY.wallV - 1.3), v3(1.0, 1.2, RALLY.wallV), 40], 'bounce'),
+      shot(1.9, [v3(1.5, 0.35, RALLY.wallV - 1.6), v3(-0.05, 1.0, RALLY.feetV), 36], [v3(1.0, 0.45, RALLY.wallV - 2.1), v3(-0.05, 1.05, RALLY.feetV), 33]),
+    ]
+    // bottle caps: from where a cap lies, the wall a long way off; then his face over it, at the height of the ground
+    case 'caps': return [
+      shot(1.8, [v3(0.26, 0.24, CAPS.startV - 0.6), v3(0, 0.12, CAPS.wallV), 38], [v3(0.16, 0.22, CAPS.startV - 0.3), v3(0, 0.1, CAPS.wallV), 34], 'coins'),
+      shot(1.9, [v3(0.5, 0.3, CAPS.startV + 1.35), v3(-0.02, 0.62, 0), 40], [v3(0.3, 0.36, CAPS.startV + 1.1), v3(-0.02, 0.68, 0), 36]),
+    ]
+    // the give and go: the goal, and everybody who stands before it; then from behind the two jackets, him with the ball
+    case 'moves': return [
+      shot(1.8, [v3(-1.6, 0.7, MOVES.goalV - 4.6), v3(0.1, 0.55, MOVES.goalV), 46], [v3(-0.8, 0.85, MOVES.goalV - 3.6), v3(0, 0.6, MOVES.goalV), 42], 'bounce'),
+      shot(1.9, [v3(1.5, 1.0, -3.2), v3(0, 0.95, 2.5), 48], [v3(1.0, 1.7, -4.2), v3(0, 0.7, 3.4), 50]),
+    ]
+    case 'run': return (s as RunS).way === 'street' ? [
+      // two pairs of shoes at a chalk line, and one of them has started already; then whose they are
+      shot(1.7, [v3(2.15, 0.28, 1.5), v3(0.36, 0.12, 0.08), 46], [v3(1.95, 0.24, 1.4), v3(0.36, 0.14, 0.1), 43], 'step'),
+      shot(1.9, [v3(-1.5, 1.05, 4.6), v3(0.5, 1.15, 0.6), 44], [v3(0.9, 1.0, 4.2), v3(0.6, 1.2, 0.4), 42]),
+    ] : (s as RunS).way === 'leave' ? [
+      // his back, and the street ahead with nobody in it
+      shot(2, [v3(0.5, 1.7, -1.3), v3(0.1, 1.4, 6), 40], [v3(0.7, 1.75, -2.6), v3(0.1, 1.3, 8), 46]),
+      shot(1.8, [v3(-1.1, 0.4, 2.6), v3(0, 0.9, 0), 46], [v3(-0.9, 0.5, 2.2), v3(0, 1.2, 0), 44], 'step'),
+    ] : [
       // the bus, its doors open, and it will not wait
       shot(1.8, [v3(-1.2, 0.8, RUN.stop + 10), v3(RUN.busU - 0.6, 1.5, RUN.stop + 1), 44], [v3(-0.7, 0.9, RUN.stop + 8.6), v3(RUN.busU - 0.6, 1.55, RUN.stop + 1), 42], 'bus'),
       // the length of the road between him and it
@@ -204,6 +228,12 @@ export function entryOf(s: Act3dState): FilmShot[] {
       // and the one who comes at him with the ball
       shot(1.9, [v3(-1.2, 0.45, 8.0), v3(0.4, 0.9, 11), 46], [v3(-0.7, 0.55, 7.4), v3(0.4, 0.95, 11), 38], 'tick'),
     ]
+    case 'roof': return [
+      // what the lightning did; the only one still standing, two roofs off; and who is there before him
+      shot(2.1, [v3(0.9, 1.35, 0.7), v3(-1.0, 0.45, 3.7), 48], [v3(0.6, 1.05, 1.2), v3(-1.05, 0.45, 3.8), 44], 'kick'),
+      shot(2.1, [v3(-1.5, 1.5, 26.5), v3(1.0, 1.7, ROOF.aerial.v), 44], [v3(-1.1, 1.7, 30.2), v3(1.2, 1.9, ROOF.aerial.v), 36], 'heart'),
+      shot(2.1, [v3(1.3, 0.75, ROOF.bigV - 3.1), v3(0, 1.15, ROOF.bigV), 40], [v3(0.95, 0.85, ROOF.bigV - 2.4), v3(0, 1.3, ROOF.bigV), 36], 'step'),
+    ]
     case 'up': return [
       // what he sees from down there: backs
       shot(1.8, [v3(0.35, 0.95, -1.5), v3(0.1, 1.25, 1.5), 50], [v3(0.25, 1.05, -1.3), v3(0.1, 1.35, 1.5), 46], 'crowd-swell'),
@@ -222,24 +252,25 @@ export function entryOf(s: Act3dState): FilmShot[] {
       // and the door, with more of them than seats
       shot(2, [v3(DOOR.u + 1.7, 1.1, -2.6), v3(DOOR.u - 0.3, 1.5, 0.9), 50], [v3(DOOR.u + 1.2, 1.4, -2.9), v3(DOOR.u - 0.2, 1.5, 0.9), 46], 'crowd-swell'),
     ]
-    default: return []
+    default: return plugOf(s.kind)?.entry(s) ?? []
   }
 }
 
 /** the tempo of the owner's track under each act (beats a minute, measured from the recordings, 23.12.2026) */
 export const TEMPO: Readonly<Partial<Record<MusicTrack, number>>> = {
-  'cobblestone-pursuit': 136, 'cobblestones-and-saltwater': 109.25, 'street-match-point': 126, 'maps-of-copper-and-clay': 100, 'steps-to-the-terrace': 109.25, hustle: 120,
+  'cobblestone-pursuit': 136, 'cobblestones-and-saltwater': 109.25, 'street-match-point': 126, 'maps-of-copper-and-clay': 100, 'steps-to-the-terrace': 109.25, hustle: 120, 'against-the-concrete-wall': 123,
 }
 
 /** the entry as it is shown: every cut lands on a beat of the act's own track */
 export function entryFilm(act: string, s: Act3dState): FilmShot[] {
-  const bpm = TEMPO[SCORE[act] ?? 'hustle'] ?? 120, beat = 60 / bpm
+  const bpm = TEMPO[trackOf(act) ?? 'hustle'] ?? 120, beat = 60 / bpm
   return entryOf(s).map(x => ({...x, s: Math.max(2, Math.round(x.s / beat)) * beat}))
 }
 
 /** the picture after the last touch: how well it went (`good`: at least two stars) decides which way it moves */
 export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
-  const at = (u: number, y: number, v: number) => near(hero, v3(u, y, v))
+  const at = (u: number, y: number, v: number) => near(hero, v3(u, y, v)), own = plugOf(s.kind)
+  if (own) return own.exit(s, hero, good)
   if (s.kind === 'frisk') {
     const f = s as FriskS
     // in: over their heads, the smoke and the whole end. Caught: the van's doors, and the lamps of a gate he does not go through
@@ -252,7 +283,7 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
     return good ? [shot(7, [at(1.3, 1.2, 2.9), at(0, 1.2, -0.5), 48], [at(-0.5, 1.5, 3.7), at(0, 1.2, -0.6), 46])] : [shot(8, [at(0.4, 3.0, -3.0), at(0, 1, 0.6), 48], [at(0.4, 7.5, -4.6), at(0, 0.4, 1), 50])] }
   // his face first, then up, until the whole column is in it; or low behind the last wheel
   if (s.kind === 'convoy') return good ? [shot(2.6, [at(0.95, 1.45, 2.1), at(-0.06, 1.18, 0), 36], [at(0.7, 1.5, 2.0), at(-0.05, 1.2, 0), 34]), shot(6, [at(1.0, 3.6, 2.2), at(0, 0.6, -3.5), 52], [at(0.5, 6.6, 2.6), at(0, 0.2, -7.5), 56])] : [shot(8, [at(-1.4, 1.5, -3.0), at(0, 1, 3), 46], [at(-1.8, 2.1, -6.5), at(0, 1, 4), 46])]
-  if (s.kind === 'march') return good ? [shot(8, [at(0.7, 1.5, 3.2), at(0, 1.35, 0), 44], [at(0.2, 6.6, 9.4), at(0, 0.6, -5), 56])] : [shot(8, [at(-1, 1.7, -2.4), at(0, 1.2, 3), 46], [at(-1.5, 2.4, -5), at(0, 1, 4), 46])]
+  if (s.kind === 'march') return good ? [shot(8, [at(0.7, 1.5, 2.8), at(0, 1.2, 0), 46], [at(0.2, 2.9, 3.9), at(0, 0.7, -2.2), 60])] : [shot(8, [at(-1, 1.7, -2.4), at(0, 1.2, 3), 46], [at(-1.5, 2.4, -5), at(0, 1, 4), 46])]
   // from the van's side: all of them, and behind them a hotel that nobody is asleep in; or the blue light on his face
   if (s.kind === 'wake') return !good || (s as WakeS).phase === 'caught' ? [shot(8, [at(-1.2, 1.5, 2.6), at(0, 1.4, 0), 42], [at(-1.8, 1.7, 3.8), at(0, 1.3, 0), 44])] : [shot(8, [v3(0.5, 1.5, -7.4), v3(1.2, 2.2, 2), 50], [v3(-0.4, 1.5, -9.4), v3(0.2, 6.6, HOTEL.v), 60])]
   // from the lamp down: the whole of it, drying
@@ -269,27 +300,38 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'toss') return good ? [shot(7, [at(0.9, 1.0, -2.3), at(-0.2, 1.35, 2.5), 50], [at(0.4, 1.5, -3.2), at(-0.1, 1.7, 4), 52])] : [shot(8, [at(1.2, 1.1, 2.2), at(0, 1.0, 0), 44], [at(1.8, 1.7, 3.4), at(0, 0.9, 0), 46])]
   if (s.kind === 'paw') return good ? [shot(8, [v3(1.0, 0.75, hero.v - 2.4), at(-0.2, 0.75, 0), 44], [v3(0.6, 0.85, hero.v - 3.2), at(-0.2, 0.85, 0), 46])] : [shot(8, [v3(1.6, 1.3, 0.6), v3(-0.4, 0.4, 3.4), 44], [v3(2.0, 1.9, -0.4), v3(-0.3, 0.4, 3.2), 48])]
   // his hand: from low, the two of them against the street lamps; or a boy who holds on with both
-  if (s.kind === 'hand') return good ? [shot(8, [at(0.9, 0.75, -2.7), at(-0.3, 1.0, 1), 46], [at(0.4, 1.35, -4.4), at(-0.25, 1.15, 2), 48])] : [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.0, 1.5), at(-0.3, 0.95, 0), 34])]
+  if (s.kind === 'hand') return good ? [shot(8, [at(0.9, 0.95, -3.5), at(-0.3, 1.25, 1), 50], [at(0.4, 1.4, -4.8), at(-0.25, 1.25, 2), 50])] : [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.0, 1.5), at(-0.3, 0.95, 0), 34])]
+  // one of them is still on the pavement: from his shoes, up him, to his hands on his collar (he looks after the cab, and the lens stands where it went)
+  if (s.kind === 'cab' && !good && outside(s as CabS).length) { const p = outside(s as CabS)[0]!.at, to = (d: number, y: number) => v3(p.u + 0.81 * d, y, p.v - 0.59 * d); return [shot(7, [to(1.5, 0.24), to(0, 0.1), 40], [to(1.6, 1.42), to(0, 1.4), 38])] }
   // the cab goes; whoever is on the pavement watches it go
   if (s.kind === 'cab')  return good ? [shot(7, [v3(0.9, 1.95, -0.9 - (s as CabS).drove), v3(0, 1.0, 2.1 - (s as CabS).drove), 46], [v3(-0.5, 1.7, -0.5 - (s as CabS).drove), v3(0, 1.0, 2.2 - (s as CabS).drove), 44])] : [shot(8, [v3(0.6, 1.4, 2.8), v3(-1.9, 1.1, 0.9), 44], [v3(1.4, 2.4, 5.2), v3(-1.9, 0.9, 0.6), 48])]
   // the pitch goes quiet round him, or it does not
-  if (s.kind === 'mark') return good && !(s as MarkS).goals ? [shot(7, [at(0.9, 0.7, 2.2), at(-0.3, 1.1, 0), 42], [at(0.3, 1.5, 3.4), at(-0.3, 1.1, 0), 46])] : [shot(8, [at(1.2, 1.5, -2.2), at(0, 0.9, 2), 46], [at(1.7, 2.6, -4), at(0, 0.7, 2), 50])]
+  if (s.kind === 'mark') return good && !(s as MarkS).goals ? [shot(7, [at(0.9, 0.8, 3.0), at(-0.2, 1.2, 0), 48], [at(0.3, 1.5, 4.0), at(-0.2, 1.2, 0), 50])] : [shot(8, [at(1.2, 1.5, -2.2), at(0, 0.9, 2), 46], [at(1.7, 2.6, -4), at(0, 0.7, 2), 50])]
   // the small one on the shoulders, from in front with the crowd behind; or his hands still over the eyes
   if (s.kind === 'up') { const u = (s as UpS).u; return good ? [shot(8, [v3(u + 0.8, 1.4, -2.3), v3(u + 0.1, 1.66, 0), 44], [v3(u + 0.4, 1.9, -3.5), v3(u + 0.1, 1.5, 0), 50])] : [shot(8, [v3(u - 1.0, 1.8, -2.4), v3(u, 1.6, 0), 46], [v3(u - 0.6, 1.7, -2.0), v3(u, 1.66, 0), 38])] }
   // the engine is off; the two of them, or the glass that is empty
   if (s.kind === 'ride') return good && (s as RideS).heard.length ? [shot(8, [v3(-0.9, 1.45, 1.95), v3(0.05, 1.05, -0.1), 46], [v3(-0.45, 1.5, 2.2), v3(0.05, 1.05, -0.1), 44])] : [shot(8, [v3(0.5, 1.4, 1.6), v3(0, 0.98, 0.5), 44], good ? [v3(0.7, 1.5, 2.0), v3(0.05, 1.02, 0.2), 46] : [v3(0.25, 1.25, 1.1), v3(0, 0.97, 0.62), 32])]
   // it goes, with everybody in the windows; or the one it left stands in the bay
   if (s.kind === 'bus') return good && (s as BusS).late === 'on' ? [shot(7, [v3(DOOR.u + 2.4, 1.2, -3.6), v3(DOOR.u - 1.6, 1.8, 1), 50], [v3(DOOR.u + 1.2, 1.9, -5.2), v3(DOOR.u - 2.0, 1.7, 1), 52])] : [shot(8, [v3(DOOR.u - 2.4, 1.3, -2.6), v3(DOOR.u + 0.4, 1.1, 0.5), 46], good ? [v3(DOOR.u - 3.0, 2.2, -4.4), v3(DOOR.u + 0.5, 0.9, 0.6), 50] : [v3(DOOR.u - 1.6, 1.5, -2.2), v3(DOOR.u + 0.5, 1.0, 0.7), 40])]
+  // up and away from him until every window is in it; or round to his face, with nobody behind him
+  if (s.kind === 'roof') { const at = (u: number, y: number, v: number) => v3(hero.u + u, y, hero.v + v); return good && (s as RoofS).out !== 'left' ? [shot(8, [at(0.9, 1.5, -2.7), at(-0.1, 1.7, 4), 48], [at(0.3, 3.7, -7.2), at(0, 1.9, 9), 54])] : [shot(8, [at(1.0, 1.2, 2.5), at(-0.1, 1.05, 0), 44], [at(1.7, 2.6, 4.2), at(0, 0.8, -1), 48])] }
   if (s.kind === 'capo') return good ? [shot(2.4, [v3(0.6, 2.1, 2.6), v3(0, 1.98, 0.4), 34], [v3(0.4, 2.15, 2.4), v3(0, 2.0, 0.4), 30]), shot(6, [v3(0.8, 2.7, -2.4), v3(0, 3, 7), 52], [v3(-0.6, 4.4, -7.5), v3(0, 3.2, 8), 56])] : [shot(8, [v3(-0.9, 2.5, -2.2), v3(0, 2.2, 3), 46], [v3(-1.5, 2.9, -5), v3(0, 1.8, 4), 48])]
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
-    ? [shot(8, [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(-1.2, 3.6, -7.5), at(0, 2.7, 9), 56])]
+    ? [shot(8, s.kind === 'rope' ? [at(0.3, 2.9, -3.2), at(0, 2.3, 5), 52] : [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(s.kind === 'rope' ? -0.5 : -1.2, s.kind === 'rope' ? 4.2 : 3.6, -7.5), at(0, 2.7, 9), 56])]
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]
   // the crates hide his face: from the side, the stack still standing and the stall behind it
   if (s.kind === 'carry' && good) return [shot(7, [at(2.5, 1.35, -1.9), at(-0.2, 1.4, 0.5), 50], [at(3, 1.55, -0.4), at(-0.2, 1.45, 0.6), 50])]
   // the bus stands at the kerb beside him: the lens stays on the road side of it
+  if (s.kind === 'run' && (s as RunS).way === 'leave') return (s as RunS).end === 'back' ? [shot(7, [at(1.2, 0.7, 2.2), at(0, 0.6, 0), 44], [at(0.9, 0.8, 1.8), at(0, 0.6, 0), 40])] : [shot(8, [at(0.4, 1.6, -1.6), at(0, 1.3, 6), 42], [at(0.8, 3.4, -7), at(0, 1, 8), 52])]
   if (s.kind === 'run' && good) return [shot(7, [at(0.1, 1.05, 3.2), at(0, 1.4, 0), 48], [at(-1.2, 1.35, 4.1), at(0.1, 1.45, 0), 46])]
+  // the wall: the two of them with their backs on it; or he stands there and the friend holds the ball
+  if (s.kind === 'rally') return good ? [shot(8, [v3(0.9, 1.1, RALLY.feetV - 3.2), v3(0, 1.0, RALLY.feetV), 48], [v3(-0.4, 1.4, RALLY.feetV - 4.3), v3(0, 1.0, RALLY.feetV), 50])] : [shot(8, [at(-1.2, 1.5, -2.6), at(0, 1.15, 0), 44], [at(-1.9, 2.3, -4.2), at(0, 1.0, 0.5), 46])]
+  // the caps: a fist closing over all of them, from the ground; or an empty bit of paving before a wall
+  if (s.kind === 'caps') return good ? [shot(7, [v3(0.9, 0.7, -3.0), v3(0.1, 0.9, 0), 48], [v3(0.3, 1.2, -4.0), v3(0.1, 1.0, 0), 50])] : [shot(8, [v3(0.5, 0.9, 1.0), v3(0, 0.05, CAPS.wallV - 0.3), 46], [v3(0.9, 1.7, 0.1), v3(0, 0.05, CAPS.wallV - 0.4), 50])]
+  // the yard: they run back together, the jackets behind them; or he walks away from it alone
+  if (s.kind === 'moves') return good ? [shot(8, [at(1.3, 1.1, -3.2), at(0.1, 1.0, 0), 48], [at(-0.4, 1.6, -4.6), at(0.1, 1.0, 0.3), 50])] : [shot(8, [at(-1.2, 1.7, -2.6), at(0, 1.1, 3), 46], [at(-1.8, 3.0, -5.4), at(0, 0.8, 4), 50])]
   // the street: round in front of him when he made it (his face is the picture), away from his back when he did not
   return good
     ? [shot(7, [at(1.9, 1.05, 3.1), at(0, 1.4, 0), 46], [at(-0.6, 1.3, 3.7), at(0, 1.4, 0), 44])]
@@ -303,15 +345,15 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
  */
 export const SCORE: Readonly<Record<string, MusicTrack>> = {
   'last-bus': 'cobblestone-pursuit', 'four-journeys': 'cobblestones-and-saltwater',
-  'street-football': 'street-match-point', 'penalty-wall': 'street-match-point', 'tile-flick': 'street-match-point', 'first-touch': 'street-match-point',
-  'shirt-rescue': 'maps-of-copper-and-clay', 'banner-crew': 'steps-to-the-terrace', 'terrace-echo': 'street-match-point', 'gate-flare': 'hustle',
+  'street-football': 'street-match-point', 'penalty-wall': 'against-the-concrete-wall', 'tile-flick': 'maps-of-copper-and-clay', 'first-touch': 'cobblestones-and-saltwater',
+  'shirt-rescue': 'maps-of-copper-and-clay', 'banner-crew': 'steps-to-the-terrace', 'terrace-echo': 'street-match-point', 'gate-flare': 'cobblestone-pursuit',
   'alley-run': 'hustle', 'raid-slip': 'hustle', 'storeroom-raid': 'hustle', 'convoy-ride': 'cobblestones-and-saltwater', 'march-walk': 'steps-to-the-terrace', 'derby-eve': 'cobblestone-pursuit',
-  'cloth-roll': 'maps-of-copper-and-clay', 'mosaic-raise': 'steps-to-the-terrace', 'press-night': 'hustle', 'capo-lead': 'street-match-point',
-  'stall-shift': 'hustle', 'swap-wall': 'cobblestone-pursuit', 'ball-back': 'street-match-point', 'shelter-shift': 'maps-of-copper-and-clay',
+  'cloth-roll': 'maps-of-copper-and-clay', 'mosaic-raise': 'steps-to-the-terrace', 'press-night': 'cobblestone-pursuit', 'capo-lead': 'street-match-point',
+  'stall-shift': 'maps-of-copper-and-clay', 'swap-wall': 'cobblestone-pursuit', 'ball-back': 'street-match-point', 'shelter-shift': 'maps-of-copper-and-clay',
   'dads-hand': 'maps-of-copper-and-clay', 'one-taxi': 'cobblestones-and-saltwater', 'hold-result': 'street-match-point',
-  'on-shoulders': 'steps-to-the-terrace', 'drive-dad': 'maps-of-copper-and-clay', 'bus-list': 'hustle',
+  'on-shoulders': 'steps-to-the-terrace', 'drive-dad': 'maps-of-copper-and-clay', 'bus-list': 'cobblestones-and-saltwater', 'roof-run': 'against-the-concrete-wall',
 }
-export const trackOf = (act: string): MusicTrack | null => SCORE[act] ?? null
+export const trackOf = (act: string): MusicTrack | null => SCORE[act] ?? plugAct(act)?.track ?? null
 
 export const filmLength = (f: readonly FilmShot[]): number => f.reduce((n, x) => n + x.s, 0)
 const ease = (k: number): number => k * k * (3 - 2 * k)
@@ -329,7 +371,10 @@ export function filmCam(f: readonly FilmShot[], t: number, hold = false): {cam: 
 
 /** what the place sounds like (only what the owner recorded): the end's own murmur, heard through the wall at the gate */
 export function airOf(s: Act3dState, phase: string): FilmAir | null {
-  const k: Kind = s.kind
+  const k: Kind = s.kind, own = plugOf(k)
+  if (own) return own.air(s, phase)
+  // up on the roof: the ground they cannot see, clearer the better he holds the line
+  if (k === 'roof') { const r = s as RoofS; return {name: 'crowd-real-murmur', level: r.phase === 'line' ? 0.05 + 0.4 * r.clear : 0.05} }
   if (k === 'frisk') {
     const f = s as FriskS
     if (f.phase === 'end') return {name: 'crowd-real-build', level: 0.5}
@@ -340,7 +385,9 @@ export function airOf(s: Act3dState, phase: string): FilmAir | null {
   if (k === 'chant') { const c = s as ChantS; return phase === 'result' ? {name: 'crowd-real-after', level: 0.4} : {name: c.roar > 0.55 ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.12 + 0.6 * c.roar} }
   if (k === 'rope') return {name: phase === 'result' ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.36}
   // the street is as loud as he has made it, and it holds its breath past the hospital; the gate is where a convoy hears them
-  if (k === 'march') { const m = s as MarchS; return {name: phase === 'result' || m.over ? 'crowd-real-build' : 'crowd-real-murmur', level: 0.04 + 0.5 * m.loud} }
+  if (k === 'march') { const m = s as MarchS; return {name: phase === 'result' || m.over ? 'crowd-real-build' : 'crowd-real-murmur', level: (0.04 + 0.5 * m.loud) * (alone(m) ? 0.25 : 1)} }
+  // no sound at all: under his palm, and from the cry on, when he is running away from it
+  if ((k === 'capo' && phase === 'play' && silence(s as CapoS)) || (k === 'run' && phase === 'play' && (s as RunS).way === 'leave' && (s as RunS).bark)) return {name: 'crowd-real-murmur', level: 0}
   if (k === 'convoy' && (s as ConvoyS).over) return {name: 'crowd-real-murmur', level: 0.4}
   return null
 }

@@ -1,8 +1,8 @@
 /* the performance meter: a small ticket in the top corner, out of the way of the controls */
-.meter { position: fixed; inset-block-start: calc(56px + env(safe-area-inset-top)); inset-inline-end: calc(8px + env(safe-area-inset-right)); display: grid; gap: 2px; padding: 6px 8px; border-radius: 6px; font: 600 .68rem/1.25 ui-monospace, monospace; background: color-mix(in srgb, var(--life-scene-black) 72%, transparent); color: var(--life-scene-awning-cream); pointer-events: auto; max-inline-size: 46vw; }
-.meter b { font-size: 1.1rem; }
+.meter { position: fixed; inset-block-start: calc(56px + env(safe-area-inset-top)); inset-inline-end: calc(8px + env(safe-area-inset-right)); display: grid; gap: 2px; padding: 6px 8px; border-radius: var(--r-2); font: var(--fw-strong) var(--fs-1)/var(--lh-3) ui-monospace, monospace; background: color-mix(in srgb, var(--life-scene-black) 72%, transparent); color: var(--life-scene-awning-cream); pointer-events: auto; max-inline-size: 46vw; }
+.meter b { font-size: var(--fs-6); }
 .meter[data-ok='false'] b { color: var(--lg-deny, var(--life-scene-awning-cream)); }
-.meter button { min-block-size: 48px; margin-block-start: 4px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; }
+.meter button { min-block-size: 48px; margin-block-start: 4px; border: 1px solid currentColor; border-radius: var(--r-1); background: transparent; color: inherit; font: inherit; }
 /* a story sound as words: on a phone under the mission card, never across the hero; on a desk low in the middle */
-.cap { position: fixed; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 80vw; inset-block-start: calc(var(--stack-b, 120px) + 12px); margin-block: 0; padding: 4px 10px; border-radius: 4px; font: 600 .9375rem/1.35 var(--lg-body); background: color-mix(in srgb, var(--life-scene-black) 68%, transparent); color: var(--life-scene-awning-cream); pointer-events: none; text-align: center; }
+.cap { position: fixed; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 80vw; inset-block-start: calc(var(--stack-b, 120px) + 12px); margin-block: 0; padding: 6px 12px; border-radius: var(--r-2); font: var(--fw-body) var(--fs-4)/var(--lh-4) var(--lg-body); background: var(--strip); color: var(--lg-cream); pointer-events: none; text-align: center; }
 @media (min-width: 900px) { .cap { inset-block: auto calc(110px + env(safe-area-inset-bottom)); } }

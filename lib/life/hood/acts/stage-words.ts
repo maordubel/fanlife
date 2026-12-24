@@ -12,9 +12,8 @@ export const STAGE_WORDS: Record<string, string> = {
   'story.act.set.pitch': 'On the pitch', 'story.act.set.ground': 'On the terrace', 'story.act.set.corner': 'At the corner', 'story.act.set.street': 'In the street',
   'story.act.set.bus': 'At the bus stop', 'story.act.set.hall': 'In the hall', 'story.act.set.shop': 'In the shop', 'story.act.set.office': 'At the office',
   'story.act.set.workshop': 'In the workshop', 'story.act.set.cafe': 'At the café',
-  'story.act.shell.assist': 'Assist', 'story.act.shell.assist-aria': 'Assist · {what}', 'story.act.shell.help-aria': 'Pause and show how to play',
-  'story.act.shell.paused': 'Paused · how to play', 'story.act.shell.how': 'How to play', 'story.act.shell.resume': 'Resume',
+  'story.act.shell.assist-aria': 'Assist · {what}', 'story.act.shell.help-aria': 'Pause and show how to play',
+  'story.act.shell.how': 'How to play', 'story.act.shell.resume': 'Resume',
   'story.act.shell.save': 'Save the moment', 'story.act.shell.saving': 'Preparing…', 'story.act.shell.saved': 'Save again', 'story.act.shell.save-again': 'Try saving again',
-  'story.act.shell.poster': 'Matchday · memories', 'story.act.shell.where': 'Where',
-  'story.act.first-touch.lead': 'Flick into the space ahead of the moving runner. Lead your pass so you reach the same spot together.',
+  'story.act.shell.poster': 'Matchday · memories',
 }

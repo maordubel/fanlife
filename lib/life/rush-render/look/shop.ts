@@ -9,6 +9,7 @@
  * pennants of every colour and the FAN LIFE mark on the back wall (GOLD_REF_04/05). Plain boxes are ONE instanced mesh;
  * the shirts are planes that take the real kit drawings when the host hands them over (`setShirts`).
  */
+import {headFont} from '../../type'
 import {READY} from '@/lib/life/hood/ready'
 import * as THREE from 'three'
 import {roomCut, type CutRoom} from './roomCut'
@@ -46,8 +47,8 @@ function signTexture(text: string, bg: string, fg: string): THREE.CanvasTexture 
   const c = document.createElement('canvas'); c.width = 1024; c.height = 192
   const g = c.getContext('2d')!; g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height)
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'
-  let size = 132; g.font = `900 ${size}px Anton, Oswald, Impact, sans-serif`
-  while (g.measureText(text).width > c.width - 80 && size > 40) { size -= 6; g.font = `900 ${size}px Anton, Oswald, Impact, sans-serif` }
+  let size = 132; g.font = headFont(size)
+  while (g.measureText(text).width > c.width - 80 && size > 40) { size -= 6; g.font = headFont(size) }
   g.fillText(text.toUpperCase(), c.width / 2, c.height / 2 + 6)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }

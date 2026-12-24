@@ -4,13 +4,13 @@
  * club's colour for the hero and his own, ink for everyone else. The place is a transform set in the frame loop; every
  * animation here is on an inner box, so the two never fight. Paper, ink and the club's own colour only.
  */
-.talk { position: absolute; inset: 0; overflow: hidden; pointer-events: none; padding-block: calc(var(--lg-safe-t, 0px) + 16px) calc(var(--lg-safe-b, 0px) + 12px); --say: calc(1.125rem * var(--hud-scale, 1)); }
+.talk { position: absolute; inset: 0; overflow: hidden; pointer-events: none; padding-block: calc(var(--lg-safe-t, 0px) + 16px) calc(var(--lg-safe-b, 0px) + 12px); --say: calc(var(--fs-6) * var(--hud-scale, 1)); }
 .on { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .on:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: -8px; }
 .air { position: absolute; inset: 0; pointer-events: none; }
 
 /* a remark in the street: the same bubble, smaller, over whoever let it fall; the game goes on */
-.remark { position: absolute; inset: 0 auto auto 0; --say: calc(.9375rem * var(--hud-scale, 1)); transition: opacity .2s; }
+.remark { position: absolute; inset: 0 auto auto 0; --say: calc(var(--fs-4) * var(--hud-scale, 1)); transition: opacity var(--m-state); }
 .remark .bubble { position: relative; }
 .remark .words { padding: 7px 13px 8px; max-inline-size: min(13.5rem, 58vw); }
 
@@ -20,7 +20,7 @@
 .bubble { --fill: var(--lg-paper); --edge: var(--lg-ink); --word: var(--lg-ink); --hard: var(--lg-paper-accent, var(--lg-ink)); --w: 2.25; }
 .bubble[data-ink='side'] { --edge: var(--lg-club); }
 .bubble[data-ink='hero'] { --fill: var(--lg-club); --edge: var(--lg-paper); --word: var(--lg-on-hot, var(--lg-on-accent)); --hard: var(--lg-on-hot, var(--lg-on-accent)); }
-.pop { position: relative; display: flex; align-items: center; gap: 0; transform-origin: 50% 100%; animation: pop .15s cubic-bezier(.2, 1.5, .4, 1) both; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 34%, transparent)); }
+.pop { position: relative; display: flex; align-items: center; gap: 0; transform-origin: 50% 100%; animation: pop .15s var(--e-spring) both; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--life-scene-black) 34%, transparent)); }
 .bubble[data-slot='top-l'] .pop { transform-origin: 86% 100%; } .bubble[data-slot='top-r'] .pop { transform-origin: 14% 100%; }
 .bubble[data-slot='left'] .pop, .bubble[data-slot='dock-r'] .pop { transform-origin: 100% 60%; } .bubble[data-slot='right'] .pop, .bubble[data-slot='dock-l'] .pop { transform-origin: 0 60%; }
 .shape { position: absolute; inset: 0 auto auto 0; overflow: visible; pointer-events: none; }
@@ -31,22 +31,22 @@
 .words p { position: relative; }
 /* a word here is a box of its own, so a line has no letters to read its direction from: it takes the language's, never a guess */
 .talk .words p, .talk .words p *, .talk .chant p, .talk .chant p *, .remark .words p, .remark .words p * { unicode-bidi: isolate; direction: inherit; }
-.words p, .chant p { margin: 0; color: var(--word); font-family: var(--lg-body); font-weight: 600; font-size: var(--say); line-height: 1.2; text-align: center; text-wrap: balance; flex: 1; }
+.words p, .chant p { margin: 0; color: var(--word); font-family: var(--lg-body); font-weight: var(--fw-strong); font-size: var(--say); line-height: var(--lh-3); text-align: center; text-wrap: balance; flex: 1; }
 .word { display: inline-block; white-space: nowrap; }
-.group { animation: land .15s var(--lg-ease) both; animation-delay: var(--at, 40ms); }
-.word { animation: land .15s var(--lg-ease) both; animation-delay: var(--at, 40ms); }
-.word b { display: inline-block; font-weight: 800; font-size: 1.24em; color: var(--hard); animation: hit .3s cubic-bezier(.2, 1.8, .4, 1) both; animation-delay: var(--at, 40ms); }
+.group { animation: land .15s var(--e-out) both; animation-delay: var(--at, 40ms); }
+.word { animation: land .15s var(--e-out) both; animation-delay: var(--at, 40ms); }
+.word b { display: inline-block; font-weight: var(--fw-strong); font-size: 1.24em; color: var(--hard); animation: hit .3s var(--e-spring) both; animation-delay: var(--at, 40ms); }
 /* who it is, on a tag over the edge, the first time he is heard and whenever he is not in the picture */
-.name { position: absolute; inset-block-start: -13px; inset-inline-start: 14px; z-index: 1; padding: 3px 9px 2px; border-radius: 6px; background: var(--edge); color: var(--lg-paper); font-family: var(--lg-head); font-weight: var(--lg-head-w, 600); font-size: calc(.8125rem * var(--hud-scale, 1)); line-height: 1.2; white-space: nowrap; }
+.name { position: absolute; inset-block-start: -13px; inset-inline-start: 14px; z-index: 1; padding: 3px 9px 2px; border-radius: var(--r-2); background: var(--edge); color: var(--lg-paper); font-family: var(--lg-head); font-weight: var(--fw-head); font-size: calc(var(--fs-2) * var(--hud-scale, 1)); line-height: var(--lh-3); white-space: nowrap; }
 .bubble[data-ink='side'] .name { color: var(--lg-on-hot, var(--lg-on-accent)); }
-.prop { position: relative; flex: none; inline-size: 44px; color: var(--hard); animation: hand .34s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: var(--last, 200ms); }
+.prop { position: relative; flex: none; inline-size: 44px; color: var(--hard); animation: hand .34s var(--e-spring) both; animation-delay: var(--last, 200ms); }
 .prop svg { display: block; inline-size: 100%; }
 /* a voice from outside the picture: his face at the edge he is on */
-.face { position: relative; flex: none; z-index: 1; order: -1; inline-size: 66px; block-size: 80px; margin-inline-end: 8px; overflow: hidden; border-radius: 15px; background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 80%, var(--lg-ink))); box-shadow: 0 0 0 2.5px var(--edge); }
+.face { position: relative; flex: none; z-index: 1; order: -1; inline-size: 66px; block-size: 80px; margin-inline-end: 8px; overflow: hidden; border-radius: var(--r-4); background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 80%, var(--lg-ink))); outline: 2.5px solid var(--edge); }
 .face img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 12%; }
 .bubble[data-docked='true'] .words { max-inline-size: min(14rem, 56vw); }
 /* cut off by the next one: knocked aside, still half there */
-.bubble[data-cut='true'] .pop { animation: knock .2s var(--lg-ease) both; }
+.bubble[data-cut='true'] .pop { animation: knock .2s var(--e-out) both; }
 
 /* a word or two said plainly is worth more of the picture than a sentence */
 .bubble[data-short='true'][data-voice='talk'] p { font-size: calc(var(--say) * 1.22); }
@@ -56,20 +56,20 @@
 .bubble[data-voice='whisper'][data-ink='hero'] { --fill: color-mix(in srgb, var(--lg-club) 88%, var(--lg-ink)); }
 .bubble[data-voice='whisper'] .edge { stroke-dasharray: 1.5 6; }
 .bubble[data-voice='whisper'] .words { padding: 9px 15px 10px; }
-.bubble[data-voice='whisper'] p { font-weight: 500; font-size: calc(var(--say) * .84); }
+.bubble[data-voice='whisper'] p { font-weight: var(--fw-body); font-size: calc(var(--say) * .84); }
 .bubble[data-voice='shout'] .words { padding: 16px 24px 17px; max-inline-size: min(17rem, 72vw); }
-.bubble[data-voice='shout'] p { font-family: var(--lg-head); font-weight: 700; font-size: calc(var(--say) * 1.45); line-height: 1.05; }
-.bubble[data-voice='shout'] .pop { animation: burst .2s cubic-bezier(.2, 1.7, .4, 1) both; }
+.bubble[data-voice='shout'] p { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: calc(var(--say) * 1.45); line-height: var(--lh-2); }
+.bubble[data-voice='shout'] .pop { animation: burst .2s var(--e-spring) both; }
 .bubble[data-voice='shout'] .name { inset-block-start: -18px; }
 .bubble[data-voice='thought'] { --edge: transparent; --fill: var(--lg-paper); --word: var(--lg-ink); --hard: var(--lg-paper-accent, var(--lg-ink)); }
-.bubble[data-voice='thought'] p { font-weight: 500; font-size: calc(var(--say) * .97); }
+.bubble[data-voice='thought'] p { font-weight: var(--fw-body); font-size: calc(var(--say) * .97); }
 .bubble[data-voice='thought'] .words { padding: 13px 20px 14px; }
 .bubble[data-voice='radio'], .bubble[data-voice='phone'] { --fill: var(--lg-navy); --edge: var(--lg-club-ink, var(--lg-club)); --word: var(--lg-cream); --hard: var(--lg-cream); }
-.bubble[data-voice='radio'] p { font-family: var(--lg-head); font-weight: 500; letter-spacing: .02em; }
-.bubble[data-voice='radio'] .words::after { content: ''; position: absolute; inset: 3px; border-radius: 9px; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--lg-cream) 10%, transparent) 0 1px, transparent 1px 4px); pointer-events: none; }
+.bubble[data-voice='radio'] p { font-family: var(--lg-head); font-weight: var(--fw-head); letter-spacing: var(--ls-tight); }
+.bubble[data-voice='radio'] .words::after { content: ''; position: absolute; inset: 3px; border-radius: var(--r-2); background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--lg-cream) 10%, transparent) 0 1px, transparent 1px 4px); pointer-events: none; }
 .bubble[data-voice='radio'] .word { animation-name: tune; animation-duration: .3s; }
-.bubble[data-voice='aside'] p { color: var(--lg-cream); font-weight: 500; font-size: calc(var(--say) * .94); text-shadow: 0 1px 2px var(--life-scene-black), 0 0 12px var(--life-scene-black), 0 0 3px var(--life-scene-black); }
-.bubble[data-voice='aside'] .words { max-inline-size: min(21rem, 86vw); padding: 6px 12px; border-radius: 12px; background: color-mix(in srgb, var(--lg-navy) 78%, transparent); } .bubble[data-voice='aside'] .pop { filter: none; }
+.bubble[data-voice='aside'] p { color: var(--lg-cream); font-weight: var(--fw-body); font-size: calc(var(--say) * .94); text-shadow: 0 1px 2px var(--life-scene-black), 0 0 12px var(--life-scene-black), 0 0 3px var(--life-scene-black); }
+.bubble[data-voice='aside'] .words { max-inline-size: min(21rem, 86vw); padding: 6px 12px; border-radius: var(--r-3); background: color-mix(in srgb, var(--lg-navy) 78%, transparent); } .bubble[data-voice='aside'] .pop { filter: none; }
 .bubble[data-voice='aside'] b { color: var(--lg-cream); }
 
 /* the name tag wears the bubble's edge, so its words take the ink that reads on that edge; a thought has no edge at all */
@@ -79,9 +79,9 @@
 
 /* the stand: letters, not a bubble, rising out of the people and growing with every voice that joins */
 .chant { inline-size: max-content; max-inline-size: 94vw; }
-.chant p { font-family: var(--lg-head); font-weight: 700; font-size: calc(var(--big, 3rem) * var(--hud-scale, 1)); line-height: .98; color: var(--lg-paper); -webkit-text-stroke: 7px var(--lg-club); paint-order: stroke fill; text-shadow: 0 6px 18px color-mix(in srgb, var(--life-scene-black) 60%, transparent); }
+.chant p { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: calc(var(--big, 3rem) * var(--hud-scale, 1)); line-height: var(--lh-2); color: var(--lg-paper); -webkit-text-stroke: 7px var(--lg-club); paint-order: stroke fill; text-shadow: 0 6px 18px color-mix(in srgb, var(--life-scene-black) 60%, transparent); }
 .chant[data-loud='1'] { --big: 2rem; opacity: .82; } .chant[data-loud='2'] { --big: 3.1rem; } .chant[data-loud='3'] { --big: 4.3rem; }
-.chant .word { animation: rise .42s cubic-bezier(.2, 1.3, .4, 1) both, sway 1.05s ease-in-out infinite alternate; animation-delay: calc(var(--g) * 120ms), calc(var(--g) * -230ms); }
+.chant .word { animation: rise .42s var(--e-spring) both, sway 1.05s ease-in-out infinite alternate; animation-delay: calc(var(--g) * 120ms), calc(var(--g) * -230ms); }
 .chant b { color: inherit; animation: none; }
 
 /* ───── his answers, by the thumb ───── */
@@ -90,11 +90,11 @@
 .choices { display: grid; gap: 8px; max-inline-size: 34rem; margin-inline: auto; }
 .picks { display: grid; gap: 8px; inline-size: 100%; max-inline-size: 20rem; margin-inline: auto; }
 .picks[data-wide='true'] { grid-template-columns: 1fr 1fr; max-inline-size: none; }
-.choice { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 54px; min-inline-size: 0; padding: 8px 18px; border: 0; border-radius: 27px; background: var(--lg-paper); color: var(--lg-ink); box-shadow: inset 0 0 0 2.25px var(--lg-club), 0 8px 16px -8px color-mix(in srgb, var(--life-scene-black) 70%, transparent); font-family: var(--lg-body); font-weight: 650; font-size: calc(1.0625rem * var(--hud-scale, 1)); line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; animation: up .22s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(var(--n) * 45ms); }
+.choice { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 54px; min-inline-size: 0; padding: 8px 18px; border: 0; border-radius: var(--r-pill); background: var(--lg-paper); color: var(--lg-ink); box-shadow: inset 0 0 0 2.25px var(--lg-club), var(--sh-lift); font-family: var(--lg-body); font-weight: var(--fw-strong); font-size: calc(var(--fs-6) * var(--hud-scale, 1)); line-height: var(--lh-3); text-align: center; cursor: pointer; touch-action: manipulation; animation: up .22s var(--e-spring) both; animation-delay: calc(var(--n) * 45ms); }
 .act { flex: none; display: grid; place-items: center; inline-size: 30px; color: var(--lg-paper-accent, var(--lg-ink)); }
 .act svg { inline-size: 100%; }
 .row { display: flex; justify-content: center; gap: 6px; }
-.choice[data-role='minor'] { min-block-size: 48px; padding: 6px 14px; background: color-mix(in srgb, var(--lg-navy) 82%, transparent); color: var(--lg-cream); box-shadow: none; font-weight: 500; font-size: calc(.9375rem * var(--hud-scale, 1)); }
+.choice[data-role='minor'] { min-block-size: 48px; padding: 6px 14px; background: var(--lg-panel); color: var(--lg-cream); box-shadow: var(--sh-panel); font-weight: var(--fw-body); font-size: calc(var(--fs-4) * var(--hud-scale, 1)); }
 .choice[data-role='minor'] svg { flex: none; inline-size: 17px; block-size: 17px; opacity: .8; }
 [dir='rtl'] .choice[data-role='minor'] svg { transform: scaleX(-1); }
 @media (hover: hover) and (pointer: fine) { .choice:hover { transform: translateY(-2px); } }
@@ -102,7 +102,7 @@
 .choice:active { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); transform: scale(.97); }
 .choice:focus-visible, .leave:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: 2px; }
 /* a moment that passes: one thin line under all the answers alike */
-.pass { block-size: 3px; margin-inline: 18%; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--lg-paper) 24%, transparent); }
+.pass { block-size: 3px; margin-inline: 18%; border-radius: var(--r-pill); overflow: hidden; background: color-mix(in srgb, var(--lg-paper) 24%, transparent); }
 .pass > div { block-size: 100%; background: var(--lg-paper); transform-origin: 50% 50%; }
 
 /* walking away: small and quiet, still a full target */
@@ -122,8 +122,8 @@
 @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 @media (min-width: 900px) {
-  .talk { --say: calc(1.375rem * var(--hud-scale, 1)); padding-block: 26px 22px; }
-  .words { max-inline-size: 21rem; padding: 14px 22px 15px; } .face { inline-size: 104px; block-size: 126px; border-radius: 20px; }
+  .talk { --say: calc(var(--fs-7) * var(--hud-scale, 1)); padding-block: 26px 22px; }
+  .words { max-inline-size: 21rem; padding: 14px 22px 15px; } .face { inline-size: 104px; block-size: 126px; border-radius: var(--r-5); }
   .bubble[data-voice='shout'] .words, .bubble[data-docked='true'] .words { max-inline-size: 23rem; }
   .chant[data-loud='2'] { --big: 5rem; } .chant[data-loud='3'] { --big: 7.5rem; }
   .foot { padding-block-end: 28px; } .picks { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); max-inline-size: none; } .choices { max-inline-size: 52rem; }
@@ -131,7 +131,7 @@
 }
 /* a phone on its side: the answers stand in one row at the foot */
 @media (orientation: landscape) and (max-height: 520px) {
-  .talk { padding-block: 10px; --say: calc(1rem * var(--hud-scale, 1)); }
+  .talk { padding-block: 10px; --say: calc(var(--fs-5) * var(--hud-scale, 1)); }
   .choices { max-inline-size: 46rem; grid-template-columns: 1fr auto; align-items: end; } .picks { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); max-inline-size: none; } .pass { grid-column: 1 / -1; }
   .chant[data-loud='3'] { --big: 3.2rem; }
 }

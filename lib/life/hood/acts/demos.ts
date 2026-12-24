@@ -69,7 +69,7 @@ export function demoOf(s: ActState): Stroke[] | null {
     case 'sticker-triangle': return [{at: 0.3, dur: 0.4, pts: [P(stkX(0), STK.cardY + 0.05), P(stkX(0), STK.cardY - 0.1)]}, {at: 1.2, dur: 0.6, pts: [P(stkX(0), STK.cardY), P(stkX(0) + 0.25, STK.cardY)]}]
     case 'kit-detective': {
       const items = x.items as {p: Pt; mark: boolean; kind: number}[], k = items[0]!, piles = x.piles as number
-      const pile = x.v === 'coins' ? k.kind : x.v === 'shirts' ? (k.mark ? 2 : 0) : x.v === 'tasks' ? (x.stayer as number) : 0
+      const pile = x.v === 'coins' || x.v === 'match' ? k.kind : x.v === 'shirts' ? (k.mark ? 2 : 0) : x.v === 'tasks' ? (x.stayer as number) : 0
       return [{at: 0.3, dur: 1.2, pts: [k.p, P(k.p.x, (k.p.y + KIT.pileY) / 2), P(pileX(pile, piles), KIT.pileY + 0.06)]}]
     }
     case 'spot-the-shirt': { const real = x.real as number, pos = x.pos as number[]; return [{at: 0.2, dur: 1.4, pts: [P(SPOT.x[0], SPOT.y), P(SPOT.x[1], SPOT.y - 0.05), P(SPOT.x[2], SPOT.y)]}, tap(1.95, P(SPOT.x[pos[real]!]!, SPOT.y))] }

@@ -10,7 +10,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
   {id: 'player-no-bench', scenes: ['PLAYER.01'], age: 24, giver: AMIT, place: 'ground', day: 'matchday', open: [...openedBy('JOB03'), 'story:done:train-last-sub', 'story:done:train-debut'], until: UNTIL.thirties, mood: 'slow', verbs: ['ticket-desk'],
     ways: [['the-rail', [go('ground'), t('mate', 'rail')]], ['the-reporter', [t('neighbour', 'reporter'), go('ground')]]],
     turn: [['right', [sf('PLAYER.01', 'number', 'right'), ...opens('JOB03', 'JOB04')]], ['unsure', [sf('PLAYER.01', 'number', 'checked'), ...opens('JOB03')]], ['leave', [sf('PLAYER.01', 'number', 'left')]]],
-    aftermath: [], acts: {rail: 'ticket-desk'}},
+    aftermath: [], acts: {rail: 'spot-the-shirt'}},
   {id: 'player-live', scenes: ['PLAYER.02'], age: 24, giver: NEIGHBOUR, place: 'ground', after: 'player-no-bench', until: UNTIL.thirties, mood: 'fast', verbs: ['radio-dial'],
     ways: [['the-gap', [go('ground'), t('neighbour', 'gap')]], ['the-runner', [go('pitch'), go('ground')]]],
     turn: [['call-it', [sf('PLAYER.02', 'mic', 'called'), ...opens('JOB04')]], ['uncertain', [sf('PLAYER.02', 'mic', 'honest'), {rep: 1}]], ['hand-back', [sf('PLAYER.02', 'mic', 'cameo')]]],
@@ -45,11 +45,11 @@ export const ADULT_SCENES: readonly PathScene[] = [
     aftermath: [...opens('T26')]},
 
   /* ── AWAY · people beyond the home end (F11–F28) ── */
-  {id: 'away-the-list', scenes: ['AWAY.01'], age: 19, giver: MATE, place: 'corner', open: [...leans('away'), ...openedBy('JOB12', 'T09')], until: UNTIL.midlife, mood: 'slow', verbs: ['four-journeys'],
+  {id: 'away-the-list', scenes: ['AWAY.01'], age: 19, giver: MATE, place: 'corner', open: [...leans('away'), ...openedBy('JOB12', 'T09')], until: UNTIL.midlife, mood: 'slow', verbs: ['programme-hunt'],
     ways: [['the-list', [get('kiosk', 'paper'), t('mate', 'list')]], ['both-riders', [go('corner'), t('neighbour', 'riders')]]],
     turn: [['own-seat', [sf('AWAY.01', 'seat', 'given'), {rep: 1}, ...opens('JOB12')]], ['other-driver', [sf('AWAY.01', 'seat', 'lift'), ...opens('JOB12')]], ['miss-together', [sf('AWAY.01', 'seat', 'missed'), bond('mate', 2)]]],
-    aftermath: [...opens('T09')], acts: {list: 'four-journeys'}},
-  {id: 'away-other-table', scenes: ['AWAY.02'], age: 27, giver: NEIGHBOUR, place: 'kiosk', open: ['story:done:away-the-list', ...openedBy('JOB15', 'T10', 'T26')], until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
+    aftermath: [...opens('T09')], acts: {list: 'programme-hunt'}},
+  {id: 'away-other-table', scenes: ['AWAY.02'], age: 25, giver: NEIGHBOUR, place: 'kiosk', open: ['story:done:away-the-list', ...openedBy('JOB15', 'T10', 'T26')], until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
     ways: [['two-cups', [go('kiosk'), t('neighbour', 'cups')]], ['the-draughty-chair', [go('kiosk'), t('kiosk', 'chair')]]],
     turn: [['replay', [sf('AWAY.02', 'table', 'replayed'), ...opens('JOB15', 'T26')]], ['eat', [sf('AWAY.02', 'table', 'ate'), ...opens('T10')]]],
     aftermath: [bond('neighbour', 2)], acts: {cups: 'cup-table'}},
@@ -83,7 +83,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
     aftermath: [...opens('T01', 'T02')]},
 
   /* ── CROWD · when the microphones go quiet (F15–F29) ── */
-  {id: 'crowd-sings-late', scenes: ['CROWD.01'], age: 25, giver: MATE, place: 'ground', day: 'matchday', open: [...leans('maker', 'music', 'crew'), ...openedBy('T12', 'T14', 'T15', 'T17', 'JOB11')], until: UNTIL.life, mood: 'fast', verbs: ['terrace-echo'],
+  {id: 'crowd-sings-late', scenes: ['CROWD.01'], age: 23, giver: MATE, place: 'ground', day: 'matchday', open: [...leans('maker', 'music', 'crew'), ...openedBy('T12', 'T14', 'T15', 'T17', 'JOB11')], until: UNTIL.life, mood: 'fast', verbs: ['terrace-echo'],
     ways: [['the-rear', [go('ground'), t('mate', 'rear')]], ['the-drum', [go('pitch'), t('neighbour', 'drum')]]],
     turn: [['wait', [sf('CROWD.01', 'lead', 'listened'), ...opens('T12', 'T15')]], ['hand-off', [sf('CROWD.01', 'lead', 'handed'), ...opens('T14')]], ['miss', [sf('CROWD.01', 'lead', 'second-pass')]]],
     aftermath: [...opens('T17')], acts: {rear: 'banner-crew'}},
@@ -103,11 +103,11 @@ export const ADULT_SCENES: readonly PathScene[] = [
     aftermath: [...opens('JOB18')], acts: {envelopes: 'late-shift'}},
   {id: 'bus-saturday', scenes: ['BUS.02'], age: 23, giver: AMIT, place: 'corner', day: 'matchday', after: 'bus-minimum-order', has: ['script:BUS.01:wages'], until: UNTIL.midlife, mood: 'fast', verbs: ['four-journeys'],
     ways: [['deliver', [get('kiosk', 'bag', 2), go('corner')]], ['the-trained-hand', [t('mate', 'cover'), go('corner')]]],
-    turn: [['personally', [sf('BUS.02', 'delivery', 'self'), sf('BUS.02', 'sacrifice'), {money: 4}]], ['cover', [sf('BUS.02', 'delivery', 'cover'), {money: 4}]], ['no-cover', [sf('BUS.02', 'delivery', 'late'), {money: -1}]]],
+    turn: [['personally', [sf('BUS.02', 'delivery', 'self'), sf('BUS.02', 'sacrifice'), {money: 4}, bond('dad', -1)]], ['cover', [sf('BUS.02', 'delivery', 'cover'), {money: 4}]], ['no-cover', [sf('BUS.02', 'delivery', 'late'), {money: -1}, bond('dad', 1)]]],
     aftermath: [], acts: {cover: 'four-journeys'}},
   {id: 'bus-envelope', scenes: ['BUS.03'], age: 25, giver: KIOSK, place: 'kiosk', after: 'bus-saturday', until: UNTIL.midlife, mood: 'slow', verbs: ['kit-detective'],
     ways: [['weigh-the-drawer', [go('kiosk'), t('kiosk', 'drawer')]], ['the-labels', [get('home', 'tin'), t('kiosk', 'labels')]]],
-    turn: [['segregate', [sf('BUS.03', 'audit', 'clean'), sf('BUS.03', 'clean'), sf('BUS.03', 'sacrifice')]], ['borrow', [sf('BUS.03', 'audit', 'failed')]]],
+    turn: [['segregate', [sf('BUS.03', 'audit', 'clean'), sf('BUS.03', 'clean'), sf('BUS.03', 'sacrifice')]], ['borrow', [sf('BUS.03', 'audit', 'failed'), {money: 3}, bond('dad', -2)]]],
     aftermath: [keep('cash-book')], acts: {labels: 'ticket-desk'}},
   {id: 'bus-the-offer', scenes: ['BUS.04'], age: 27, giver: KIOSK, place: 'kiosk', after: 'bus-envelope', has: ['script:BUS.03:clean'], until: UNTIL.midlife, mood: 'slow', verbs: ['four-journeys'],
     ways: [['the-floor', [go('kiosk'), t('kiosk', 'floor')]], ['the-deposit', [get('home', 'money'), t('kiosk', 'deposit')]]],
@@ -116,11 +116,11 @@ export const ADULT_SCENES: readonly PathScene[] = [
   {id: 'bus-one-vote', scenes: ['BUS.05'], age: 33, giver: NEIGHBOUR, place: 'school', after: 'bus-the-offer', has: ['script:BUS.04:viable'], until: UNTIL.midlife, mood: 'slow', verbs: ['late-shift'],
     ways: [['the-ledger', [go('school'), t('neighbour', 'ledger')]], ['the-objection', [t('mate', 'objection'), go('school')]]],
     turn: [['witness', [sf('BUS.05', 'mandate', 'given'), sf('BUS.05', 'mandate')]], ['speak-for-him', [sf('BUS.05', 'mandate', 'closed')]], ['withdraw', [sf('BUS.05', 'mandate', 'withdrawn')]]],
-    aftermath: [], acts: {ledger: 'three-yeses'}},
-  {id: 'bus-below-the-line', scenes: ['BUS.06'], age: 35, giver: NEIGHBOUR, place: 'school', after: 'bus-one-vote', has: ['script:BUS.05:mandate'], until: UNTIL.midlife, mood: 'slow', verbs: ['four-journeys'],
+    aftermath: [], acts: {ledger: 'ticket-desk'}},
+  {id: 'bus-below-the-line', scenes: ['BUS.06'], age: 35, giver: NEIGHBOUR, place: 'school', after: 'bus-one-vote', has: ['script:BUS.05:mandate'], until: UNTIL.midlife, mood: 'slow', verbs: ['programme-hunt'],
     ways: [['on-time', [go('school'), t('neighbour', 'check')]], ['the-hands', [get('home', 'paper'), go('school')]]],
     turn: [['sign', [sf('BUS.06', 'name', 'signed'), keep('boardroom-key')]], ['decline', [sf('BUS.06', 'name', 'declined')]]],
-    aftermath: [{rep: 1}], acts: {check: 'four-journeys'}},
+    aftermath: [{rep: 1}], acts: {check: 'programme-hunt'}},
 
   /* ── INTL · a job with two shirts in the room (F16–F29): a fictional European operations post ── */
   {id: 'intl-names', scenes: ['INTL.01'], age: 27, giver: NEIGHBOUR, place: 'corner', open: [...openedBy('JOB22'), 'story:done:away-somewhere', 'story:been-abroad'], until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
@@ -134,7 +134,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
   {id: 'intl-two-languages', scenes: ['INTL.03'], age: 29, giver: NEIGHBOUR, place: 'ground', day: 'matchday', after: 'intl-scarf', has: ['script:INTL.02:clean'], until: UNTIL.midlife, mood: 'slow', verbs: ['late-shift'],
     ways: [['read-it-back', [go('ground'), t('neighbour', 'read')]], ['the-desk', [go('kiosk'), go('ground')]]],
     turn: [['finish', [sf('INTL.03', 'desk', 'finished'), keep('venue-lanyard')]], ['leave', [sf('INTL.03', 'desk', 'left')]]],
-    aftermath: [], acts: {read: 'late-shift'}},
+    aftermath: [], acts: {read: 'phone-call'}},
 
   /* ── AGENT · the signature belongs to the player (F16–F29): adult clients, fictional offers ── */
   {id: 'agent-rank', scenes: ['AGENT.01'], age: 30, giver: AMIT, place: 'school', open: [...openedBy('JOB23'), 'story:done:train-debut'], until: UNTIL.midlife, mood: 'slow', verbs: ['ticket-desk'],
@@ -158,7 +158,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
   {id: 'sponsor-second', scenes: ['SPONSOR.02'], age: 37, giver: NEIGHBOUR, place: 'school', after: 'sponsor-patch', has: ['script:SPONSOR.01:agreed'], until: UNTIL.midlife, mood: 'slow', verbs: ['four-journeys'],
     ways: [['on-the-date', [get('home', 'money'), t('neighbour', 'date')]], ['step-outside', [go('school'), go('corner')]]],
     turn: [['pay-and-go', [sf('SPONSOR.02', 'board', 'independent'), {money: -2}, keep('sleeve-patch')]], ['pick-the-team', [sf('SPONSOR.02', 'board', 'closed')]]],
-    aftermath: [], acts: {date: 'four-journeys'}},
+    aftermath: [], acts: {date: 'guarantee-sign'}},
 
   /* ── LIFE · who comes home with you? (F14–F30): relocation, estrangement, hardship and repair, never a harm rewarded ── */
   {id: 'life-adaptor', scenes: ['LIFE.01'], age: 26, giver: DAD, place: 'home', open: ['story:route:far', ...openedBy('T21', 'R-ABROAD'), 'script:AWAY.03:host'], until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
@@ -172,17 +172,17 @@ export const ADULT_SCENES: readonly PathScene[] = [
   {id: 'life-three-chairs', scenes: ['LIFE.03'], age: 35, giver: DAD, place: 'home', open: ['script:HOME.09:breach', ...openedBy('T24')], until: UNTIL.thirties, mood: 'slow', verbs: ['late-shift'],
     ways: [['the-chairs', [go('home'), t('dad', 'chairs')]], ['the-lift', [go('corner'), t('mate', 'lift')]]],
     turn: [['company', [sf('LIFE.03', 'help', 'company'), sf('LIFE.03', 'turned'), ...opens('T25')]], ['acknowledge', [sf('LIFE.03', 'help', 'owned'), sf('LIFE.03', 'turned'), ...opens('T25')]], ['continue', [sf('LIFE.03', 'help', 'unresolved'), ...opens('T24')]]],
-    aftermath: [bond('dad')], acts: {chairs: 'late-shift'}},
+    aftermath: [bond('dad')], acts: {chairs: 'keepsake-give'}},
   {id: 'life-tuesday', scenes: ['LIFE.04'], age: 36, giver: KIOSK, place: 'kiosk', after: 'life-three-chairs', has: ['script:LIFE.03:turned'], until: UNTIL.life, mood: 'slow', verbs: ['late-shift'],
     ways: [['the-shift', [go('kiosk'), t('kiosk', 'shift')]], ['the-meal', [go('home'), t('mate', 'meal')]]],
     turn: [['two-commitments', [sf('LIFE.04', 'repair', 'rebuilding'), {rep: 1}]], ['miss-one', [sf('LIFE.04', 'repair', 'setback')]], ['company', [sf('LIFE.04', 'repair', 'supported'), bond('mate', 2)]]],
     aftermath: [keep('kept-key')], acts: {shift: 'late-shift'}},
 
   /* ── TURN · a face you recognise at work (adulthood, after a witnessed change of direction) ── */
-  {id: 'turn-to-duty', scenes: ['TURN.01'], age: 22, giver: DAD, place: 'home', open: ['script:DISPLAY.04:stopped', 'script:DISPLAY.05:call'], until: UNTIL.thirties, mood: 'slow', verbs: ['four-journeys'],
+  {id: 'turn-to-duty', scenes: ['TURN.01'], age: 22, giver: DAD, place: 'home', open: ['script:DISPLAY.04:stopped', 'script:DISPLAY.05:call'], until: UNTIL.thirties, mood: 'slow', verbs: ['late-shift'],
     ways: [['face-him', [go('home'), t('dad', 'face')]], ['two-shifts', [go('ground'), t('mate', 'shifts')]]],
     turn: [['apply', [sf('TURN.01', 'duty', 'applied'), ...opens('JOB07')]], ['decline', [sf('TURN.01', 'duty', 'civilian')]]],
-    aftermath: [bond('dad')], acts: {shifts: 'four-journeys'}},
+    aftermath: [bond('dad')], acts: {shifts: 'late-shift'}},
   {id: 'turn-boardroom', scenes: ['TURN.02'], age: 34, giver: MATE, place: 'school', open: ['story:done:turn-to-duty', 'script:DISPLAY.04:stopped', ...openedBy('T26')], has: ['script:BUS.03:clean'], until: UNTIL.midlife, mood: 'slow', verbs: ['ticket-desk'],
     ways: [['the-hearing', [go('school'), t('neighbour', 'hearing')]], ['the-old-crew', [go('corner'), t('mate', 'crew')]]],
     turn: [['disclose', [sf('TURN.02', 'past', 'public'), ...opens('JOB20')]], ['favour', [sf('TURN.02', 'past', 'favour')]]],

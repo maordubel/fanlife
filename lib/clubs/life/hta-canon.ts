@@ -97,7 +97,7 @@ export const HTA_CANON: readonly CanonCard[] = [
     routes: ['inside', 'late'], gates: ['7'], question: 'Can he dress alone and be at the gate before three?', callback: '“Here’s another one”: the stub goes in the drawer',
     resolved: 'settled 21.12.2026 (rule 18, an ordinary owner source; 1985 is outside rule archive-owner-witness): A5 starts from 28.9.1985, 3–0 v Maccabi Yavne, as chapterStageA.ts says; anchor-server.ts dates it by “1985-yavne”, no longer by 14.9.1985.'},
   {chapter: '6A', title: 'An ordinary disappointment', direction: 'Loss of signal at the canon minute; seek Liron or stay in the rain-and-radio silence.',
-    canon: 'chapterStageA A6 (anchor 1985-bj)', plays: {missions: [], talks: ['radio-a6', 'radio-a6-dead', 'liron-a6', 'a6-kobi-home']}, status: 'conversation',
+    canon: 'chapterStageA A6 (anchor 1985-bj)', plays: {missions: ['hta-the-roof'], talks: ['radio-a6', 'radio-a6-dead', 'liron-a6', 'a6-kobi-home']}, status: 'implemented',
     fixtures: [f('m_f44834ccc3d6', '1985-12-21', 'football', 'National League, round 9', 'Beitar Jerusalem', 2, 3, 'Hapoel Tel Aviv', 'Ramat Gan Stadium', [{name: 'Moshe Sinai', minute: 27}, {name: 'Yehuda Amar', minute: 53}, {name: 'Eli Cohen', minute: 56}])],
     routes: ['radio', 'told'], gates: [], question: 'The radio dies mid-word. Fix it, run it to Liron, or sit in the rain?', callback: 'Dad at the door, wet, and the score he brings home',
     resolved: 'settled 21.12.2026 (rule 18, an ordinary owner source, filed in content/manual/owner-witness.json): the venue is Ramat Gan Stadium; the master row now carries it at confidence 2.'},

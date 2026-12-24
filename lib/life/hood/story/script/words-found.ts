@@ -17,7 +17,7 @@ export const FOUND_WORDS: Record<string, string> = {
     a: {'check-twice': 'Check your pockets twice', 'travel-light': 'Travel light'},
     c: 'At the door, somebody is waiting to see you off.', cc: {'take-it': 'Take what they hand you', 'leave-it': 'Leave it with them', 'a-word': 'Just a word, and go'},
     z: 'At the corner, Dad, coat buttoned wrong.', zz: {ready: '“Ready.” Fix his button', 'one-look': 'One more look back at the house'},
-    after: 'Somebody saw you off. Dad was waiting. The road was open.',
+    after: 'Two of you at the corner, both too early. He looks back once at the street. So do you.',
     s: {check: '“Keys. Tickets. The card. Then whatever else. Check twice.”', light: '“Light, then. Keys, tickets, the card. Nothing that rattles.”', end: '“You held the door for me once. My turn.”'}}),
   'story.m.famend-door.c.trainee': 'At the door, your trainee holds out the boots you lent: polished, even under the mud.',
   'story.m.famend-door.c.partner': 'At the door, the calendar comes off the hook: “Ring when you get there. Before the song.”',
@@ -47,7 +47,7 @@ export const FOUND_WORDS: Record<string, string> = {
   'story.mem.found.three': 'Three yeses, each on the right evening. Nobody had to be asked twice.',
   'story.mem.found.short': 'One evening stayed empty. Somebody said: I’ll come to training, don’t put me down for Tuesday.',
 
-  ...ch('found-whistle', {title: 'The first whistle', offer: '“Training’s booked. Sixteen shirts, no more. Who tells them we’re open?”', again: '“The hall. The first session.”', done: '“They brought a ball. They knew.”',
+  ...ch('found-whistle', {title: 'The first whistle', offer: '“Training’s booked. We had seven shirts. Now sixteen. Who tells them we’re open?”', again: '“The hall. The first session.”', done: '“They brought a ball. They knew.”',
     a: {'the-kit': 'Check the kit is the real set', 'the-team-sheet': 'Put the team sheet on the door', 'turn-the-key': 'Turn the key yourself'},
     c: 'The first lot are in. The floor is wet, and someone is standing on the centre spot.', cc: {'the-mop': 'Find the mop', 'give-the-key': 'Give the key to someone who will open every week', 'off-the-spot': 'Move him off the spot, laughing'},
     z: '{efi} holds out the whistle.', zz: {'blow-it': 'Blow it', 'hand-it-on': 'Hand it to the youngest'},
@@ -58,8 +58,8 @@ export const FOUND_WORDS: Record<string, string> = {
   'story.keep.hall-key': 'The hall key', 'story.keep.three-yeses-in-ink': 'Three yeses, in ink', 'story.keep.the-first-whistle': 'The first whistle', 'story.promise.open-tuesday': 'Open the hall on Tuesday',
 
   /* the two acts */
-  'story.act.pocket-check.title': 'The door', 'story.act.pocket-check.goal': 'Keys, two tickets, the card', 'story.act.pocket-check.goal.fourth': 'One place left in the pocket', 'story.act.pocket-check.how': 'Drag what you need into the coat pocket. Tap a thing in the pocket to take it out.',
+  'story.act.pocket-check.title': 'The door', 'story.act.pocket-check.goal': 'Keys, two tickets, the card', 'story.act.pocket-check.goal.fourth': 'One place left in the pocket',
   'story.act.pocket-check.hint': '“Keys. Tickets. Right.”', 'story.act.pocket-check.tap': 'Next thing', 'story.act.pocket-check.meter': 'Packed', 'story.act.pocket-check.scene': 'A hall table and a coat by the door',
-  'story.act.three-yeses.title': 'The table', 'story.act.three-yeses.goal': 'A yes for every job', 'story.act.three-yeses.goal.ask': 'Who is free that evening?', 'story.act.three-yeses.how': 'Drag a job to a person. They say yes only if their evening fits.',
+  'story.act.three-yeses.title': 'The table', 'story.act.three-yeses.goal': 'A yes for every job', 'story.act.three-yeses.goal.ask': 'Who is free that evening?',
   'story.act.three-yeses.hint': '“Look at the dots. Tuesday first.”', 'story.act.three-yeses.tap': 'Ask the right one', 'story.act.three-yeses.meter': 'Yeses', 'story.act.three-yeses.scene': 'A table with three jobs and three volunteers',
 }

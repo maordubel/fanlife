@@ -15,12 +15,12 @@
  *                               cab, five fans, one of them a kid with no money; seat three and put the fare on the dash.
  *   CONCOURSE WALK (M24 · F31)  the same crowd, abroad, with Dad: reach the terrace steps together, never a body apart.
  *   CRATE SHIFT (M12 · F13)     sort the crates to their pallets on the foreman's beat (a hurried swipe breaks glass), then
- *                               ONE-SHOT: split the first wages into three piles, the cab debt, the away shirt, the pocket.
+ *                               he counts the notes into the open palm. (What becomes of them: `kit-detective`, wages.)
  *   TOUCHLINE MIC (M16 · F17)   keep the mic in the producer's cue while the crowd shoves; then spot the number on the sub
  *                               board, call it live, and pull the mic back before the twenty seconds are up. ONE-SHOT.
  *   DAD'S PACE (M22 · F27)      step when his foot lands, not before, not after; then take the phone out and call a ride.
  *   CUFF ROLL (M03 · F03)       the family shirt's sleeves to your knees: three even rolls on each cuff before kick-off.
- *   KEEPSAKE GIVE (M13 · F14)   one of three things to the person in the room: hold it in their hands until it is theirs.
+ *   KEEPSAKE GIVE (M13 · F14)   the scene's one thing to the person in the room: hold it in that hand until it is theirs.
  *   ENCORE BEAT (M21 · F26)     press on the count and let go on the count: the band's last song, note for note.
  *
  * Same bar as every act: the real verb on touch, a TAP way that needs no timing, a meter, a hint per stage, a result the
@@ -28,39 +28,17 @@
  * chapter's own (`script:Fnn:*`); a card's replay is filed under the card by `act-owner.ts`.
  */
 import type {ActCue, ActResult, Pt} from './acts'
-import {bark, registerAct, type ExtraState, type Ink} from './registry'
-import {squashed} from './juice'
-import {boardWord} from './board-words'
+import {bark, registerAct, type ExtraState} from './registry'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y)
-const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); g.fill() }
-const ring = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string, w = 3) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); g.stroke() }
 /** the bible's acts are played in portrait, filling a phone like the close-up scenes */
 const PORTRAIT = {w: 720, h: 900} as const
 const words = (id: string, phase: string) => ({goal: `story.act.${id}.goal.${phase}`, hint: `story.act.${id}.hint.${phase}`})
 /** a swipe: where the finger went down, and when (s.t) */
 type Press = {p: Pt; at: number} | null
 const swipeOf = (pr: Press, p: Pt) => (pr ? {dx: p.x - pr.p.x, dy: p.y - pr.p.y, len: dist(p, pr.p)} : null)
-const bar = (g: CanvasRenderingContext2D, W: number, H: number, k: number, ink: Ink) => { g.fillStyle = ink.line; g.fillRect(W * 0.06, H * 0.965, W * 0.88, H * 0.012); g.fillStyle = ink.accent; g.fillRect(W * 0.06, H * 0.965, W * 0.88 * clamp(k), H * 0.012) }
-
-
-/** where each act is played, painted from the card's own tokens: a café or kitchen table, a dust pitch, a night bay, a
- * stockroom, a touchline, a night road, a bedroom, a stage. Light falls from above, the edges fall into the dark. */
-export type Ground = 'table' | 'pitch' | 'bay' | 'stock' | 'line' | 'road' | 'room' | 'stage'
-export function backdrop(g: CanvasRenderingContext2D, W: number, H: number, k: Ground, ink: Ink) {
-  g.fillStyle = ink.bg; g.fillRect(0, 0, W, H)
-  const glow = g.createRadialGradient(W * 0.5, H * 0.35, W * 0.05, W * 0.5, H * 0.45, W * 0.95)
-  glow.addColorStop(0, ink.b3); glow.addColorStop(1, ink.bg)
-  g.fillStyle = glow; g.fillRect(0, 0, W, H)
-  g.save(); g.globalAlpha = 0.35; g.strokeStyle = ink.line; g.lineWidth = 2
-  if (k === 'table' || k === 'stock' || k === 'room') for (let y = 0; y < H; y += H * 0.045) { g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(W * 0.3, y + 6, W * 0.7, y - 6, W, y + 3); g.stroke() }
-  if (k === 'pitch') { g.globalAlpha = 0.18; for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? ink.b2 : ink.b3; g.fillRect(0, (H * i) / 8, W, H / 8) } }
-  if (k === 'bay' || k === 'road') { g.globalAlpha = 0.5; g.beginPath(); g.moveTo(0, H * 0.7); g.lineTo(W, H * 0.7); g.stroke(); g.setLineDash([24, 18]); g.beginPath(); g.moveTo(W * 0.5, H * 0.72); g.lineTo(W * 0.5, H); g.stroke(); g.setLineDash([]) }
-  if (k === 'stage' || k === 'line') { const sp = g.createRadialGradient(W * 0.5, 0, 10, W * 0.5, H * 0.4, W * 0.7); sp.addColorStop(0, ink.cream); sp.addColorStop(1, ink.bg); g.globalAlpha = 0.18; g.fillStyle = sp; g.fillRect(0, 0, W, H) }
-  g.restore()
-}
 
 /* ─────────── CHALK GOAL / CUP TABLE · the goal rebuilt on a table, from memory ─────────── */
 export type PieceKind = 'scorer' | 'defender' | 'keeper' | 'ball'
@@ -155,29 +133,6 @@ function rebuildDef(id: 'chalk-goal' | 'cup-table') {
     tier: s => { const err = s.err || rebuildErr(s); return !allSet(s) && s.phase !== 'toast' ? 'missed' : err <= REBUILD.ok && (id === 'chalk-goal' || s.clink === 'clinked') ? 'clean' : 'scrappy' },
     words: s => words(id, s.phase === 'place' && s.t - s.shovedAt < 2.2 ? 'shoved' : s.phase),
     meter: s => (s.phase === 'toast' ? 1 - Math.min(1, Math.abs(s.glass) / 0.42) : s.pieces.filter(q => q.set).length / s.pieces.length),
-    draw: (g, W, H, s, ink, _now, fx) => {
-      // the table, a chalk goal along the top, the line the argument is about
-      backdrop(g, W, H, 'table', ink); g.save(); g.globalAlpha = 0.85; g.fillStyle = ink.b2; g.fillRect(W * 0.04, H * 0.1, W * 0.92, H * 0.74); g.restore()
-      g.strokeStyle = ink.cream; g.lineWidth = 4; g.strokeRect(W * 0.3, H * 0.12, W * 0.4, H * 0.1)
-      g.setLineDash([10, 10]); g.strokeStyle = ink.dim; g.lineWidth = 2; g.beginPath(); g.moveTo(W * 0.06, H * 0.5); g.lineTo(W * 0.94, H * 0.5); g.stroke(); g.setLineDash([])
-      const col: Record<PieceKind, string> = {scorer: ink.accent, defender: ink.cream, keeper: ink.dim, ball: ink.cream}
-      const rad: Record<PieceKind, number> = {scorer: 0.045, defender: 0.045, keeper: 0.045, ball: 0.022}
-      if (s.phase === 'look') { g.globalAlpha = 0.5 + 0.5 * Math.sin(s.pt * 4) ** 2; for (const q of s.pieces) ring(g, W * q.home.x, H * q.home.y, W * rad[q.k] * 1.4, col[q.k], 4); g.globalAlpha = 1 }
-      s.pieces.forEach((q, k) => {
-        const draw = () => {
-          if (id === 'cup-table' && q.k !== 'ball') { g.fillStyle = col[q.k]; g.fillRect(W * (q.p.x - 0.035), H * q.p.y - W * 0.05, W * 0.07, W * 0.09); dot(g, W * q.p.x, H * q.p.y - W * 0.05, W * 0.035, ink.bg) }
-          else { dot(g, W * q.p.x, H * q.p.y, W * rad[q.k], col[q.k]); if (q.k !== 'ball') { g.fillStyle = ink.bg; g.font = `${Math.round(W * 0.035)}px sans-serif`; g.textAlign = 'center'; g.fillText(boardWord(`hood.board.piece.${q.k}.mark`), W * q.p.x, H * q.p.y + W * 0.012) } }
-        }
-        if (k === s.held) squashed(g, W * q.p.x, H * q.p.y, fx?.pop ?? 0, !!fx?.reduced, draw); else draw()
-      })
-      if (s.phase === 'toast') {
-        const gx = 0.5 + s.glass
-        ring(g, W * 0.5, H * 0.58, W * REBUILD.clinkWin, ink.dim, 2)
-        g.fillStyle = ink.cream; g.fillRect(W * (gx - 0.03), H * 0.53, W * 0.06, H * 0.1)
-        g.fillStyle = ink.accent; g.fillRect(W * 0.47, H * 0.66, W * 0.06, H * 0.1)
-      }
-      bar(g, W, H, s.phase === 'toast' ? 1 - s.pt / REBUILD.toastS : s.pieces.filter(q => q.set).length / 4, ink)
-    },
   })
 }
 rebuildDef('chalk-goal')
@@ -189,7 +144,7 @@ export const TRIALS = {firstCone: 1.1, coneEvery: 1.05, cones: 6, win: 0.3, tack
 export const coneAt = (k: number) => TRIALS.firstCone + k * TRIALS.coneEvery
 /** where the rolling ball is in the 50/50 (0 top … 1 bottom) */
 export const fiftyY = (pt: number) => 0.18 + 0.66 * Math.min(1, pt / TRIALS.fiftyRoll)
-const trialsLoose = (s: Trials) => s.loose.some(a => s.pt >= a && s.pt <= a + TRIALS.looseS - 0.06 * s.lv)
+export const trialsLoose = (s: Trials) => s.loose.some(a => s.pt >= a && s.pt <= a + TRIALS.looseS - 0.06 * s.lv)
 function trialsNext(s: Trials, to: Trials['phase']): ActCue[] { s.phase = to; s.pt = 0; s.press = null; return ['whistle'] }
 function trialsCut(s: Trials, side: 'L' | 'R' | null): ActCue[] {
   if (s.cone >= TRIALS.cones) return []
@@ -266,35 +221,6 @@ registerAct<Trials>({
   tier: s => (!s.signed ? 'missed' : s.fifty === 'won' && s.fouls === 0 && s.cut >= 5 ? 'clean' : 'scrappy'),
   words: s => words('dust-trials', s.phase),
   meter: s => (s.phase === 'cones' ? s.cone / TRIALS.cones : s.phase === 'tackle' ? s.pt / TRIALS.tackleS : s.phase === 'fifty' ? fiftyY(s.pt) : s.ink / TRIALS.signLen),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'pitch', ink)
-    if (s.phase === 'cones') {
-      // the cones come down the pitch toward the runner; the next one glows in its window
-      for (let k = s.cone; k < TRIALS.cones; k++) {
-        const y = 0.75 - (coneAt(k) - s.pt) * 0.22, x = s.sides[k] === 'L' ? 0.32 : 0.68
-        if (y < 0.08) continue
-        const now = Math.abs(s.pt - coneAt(k)) <= TRIALS.win
-        g.fillStyle = now ? ink.accent : ink.cream; g.beginPath(); g.moveTo(W * x, H * y - 22); g.lineTo(W * x - 16, H * y + 10); g.lineTo(W * x + 16, H * y + 10); g.fill()
-      }
-      dot(g, W * 0.5, H * 0.82, W * 0.04, ink.accent)
-    } else if (s.phase === 'tackle') {
-      const ax = 0.5 + Math.sin(s.pt * 2.3) * 0.25 + Math.sin(s.pt * 5.1) * 0.06, loose = trialsLoose(s)
-      dot(g, W * ax, H * 0.4, W * 0.045, ink.cream)
-      dot(g, W * (ax + (loose ? 0.09 : 0.03)), H * 0.46, W * 0.02, loose ? ink.accent : ink.dim)
-      if (loose) ring(g, W * (ax + 0.09), H * 0.46, W * 0.05, ink.accent)
-      dot(g, W * 0.5, H * 0.8, W * 0.045, ink.accent)
-    } else if (s.phase === 'fifty') {
-      g.fillStyle = ink.line; g.fillRect(0, H * TRIALS.fiftyWin[0], W, H * (TRIALS.fiftyWin[1] - TRIALS.fiftyWin[0]))
-      dot(g, W * 0.5, H * fiftyY(s.pt), W * 0.03, ink.cream)
-      dot(g, W * 0.3, H * 0.52, W * 0.045, ink.accent); dot(g, W * 0.7, H * 0.52, W * 0.045, ink.dim)
-    } else {
-      // the registration card: the signature line fills as the pen moves along it
-      g.fillStyle = ink.cream; g.fillRect(W * 0.12, H * 0.35, W * 0.76, H * 0.4)
-      g.strokeStyle = ink.bg; g.lineWidth = 2; g.beginPath(); g.moveTo(W * 0.18, H * 0.62); g.lineTo(W * 0.82, H * 0.62); g.stroke()
-      g.strokeStyle = ink.accent; g.lineWidth = 4; g.beginPath(); g.moveTo(W * 0.18, H * 0.6); g.lineTo(W * (0.18 + 0.64 * clamp(s.ink / TRIALS.signLen)), H * 0.6); g.stroke()
-    }
-    bar(g, W, H, s.phase === 'sign' ? 1 - s.pt / TRIALS.signS : s.phase === 'tackle' ? 1 - s.pt / TRIALS.tackleS : s.cone / TRIALS.cones, ink)
-  },
 })
 
 /* ─────────── PLATFORM RUN / CONCOURSE WALK · a line through the crowd ─────────── */
@@ -383,45 +309,26 @@ function runDef(id: Run['act']) {
     tier: s => (s.way === 'our-bus' || s.way === 'together' ? (s.bumps <= 1 ? 'clean' : 'scrappy') : s.way === 'stranded' || s.way === 'apart' ? 'missed' : 'scrappy'),
     words: s => words(id, s.phase),
     meter: s => (s.phase === 'flow' ? clamp((0.9 - s.hero.y) / (0.9 - RUN.door.y)) : s.phase === 'rival' ? 1 - s.pt / RUN.rivalS : s.fans.filter(f => f.seat !== null).length / 3),
-    draw: (g, W, H, s, ink, _now, fx) => {
-      backdrop(g, W, H, walk ? 'road' : 'bay', ink)
-      if (s.phase === 'flow') {
-        // the bus (or the terrace steps) at the top, the clock in its doors closing
-        const k = clamp(1 - s.pt / (walk ? RUN.walkS : RUN.busS))
-        g.fillStyle = walk ? ink.line : ink.accent; g.fillRect(W * 0.18, H * 0.04, W * 0.64, H * 0.08)
-        g.fillStyle = ink.bg; g.fillRect(W * (0.5 - 0.12 * k), H * 0.06, W * 0.24 * k, H * 0.06)
-        for (const c of s.crowd) { g.fillStyle = ink.dim; g.fillRect(W * (c.x - c.w), H * c.y - 10, W * c.w * 2, 20) }
-        if (walk) dot(g, W * s.dad.x, H * s.dad.y, W * 0.035, ink.cream)
-        squashed(g, W * s.hero.x, H * s.hero.y, fx?.pop ?? 0, !!fx?.reduced, () => dot(g, W * s.hero.x, H * s.hero.y, W * 0.035, ink.accent))
-        if (s.aim) ring(g, W * s.aim.x, H * s.aim.y, W * 0.03, ink.cream, 2)
-      } else if (s.phase === 'rival') {
-        const k = clamp(1 - s.pt / RUN.rivalS)
-        g.fillStyle = ink.cream; g.fillRect(W * 0.12, H * 0.2, W * 0.76, H * 0.36)
-        g.fillStyle = ink.accent; dot(g, W * 0.24, H * 0.3, W * 0.05, ink.dim)
-        g.fillStyle = ink.bg; g.fillRect(W * (0.5 - 0.14 * k), H * 0.3, W * 0.28 * k, H * 0.26)
-        dot(g, W * 0.5, H * 0.8, W * 0.04, ink.accent)
-      } else {
-        g.fillStyle = ink.line; g.fillRect(W * 0.18, H * 0.16, W * 0.64, H * 0.34)
-        for (const p of RUN.seats) ring(g, W * p.x, H * p.y, W * 0.05, ink.cream, 2)
-        g.fillStyle = ink.b3; g.fillRect(W * 0.34, H * 0.39, W * 0.32, H * 0.06)
-        for (let k = 0; k < s.paid; k++) dot(g, W * (0.42 + k * 0.08), H * 0.42, W * 0.018, ink.cream)
-        for (const f of s.fans) { dot(g, W * f.p.x, H * f.p.y, W * (f.kid ? 0.03 : 0.04), f.kid ? ink.cream : ink.dim); if (f.kid) ring(g, W * f.p.x, H * f.p.y, W * 0.045, ink.accent, 2) }
-        for (const c of s.coins) dot(g, W * c.x, H * c.y, W * 0.02, ink.cream)
-      }
-      bar(g, W, H, 1 - s.pt / (s.phase === 'flow' ? (walk ? RUN.walkS : RUN.busS) : s.phase === 'rival' ? RUN.rivalS : RUN.cabS), ink)
-    },
   })
 }
 runDef('platform-run')
 runDef('concourse-walk')
 
-/* ─────────── CRATE SHIFT · crates on the foreman's beat, then the envelope split ─────────── */
-export type Pile = 'debt' | 'shirt' | 'pocket'
-export type Crates = ExtraState & {act: 'crate-shift'; lv: number; phase: 'stack' | 'split'; pt: number; kinds: ('glass' | 'cans')[]; at: number; stacked: number; wrong: number; dropped: number; late: number; bills: (Pile | null)[]; held: number | null; billP: Pt | null; press: Press}
-export const CRATES = {beat: 1.25, n: 9, fast: 2.6, splitS: 10, bills: 6, piles: {debt: {x: 0.2, y: 0.8}, shirt: {x: 0.5, y: 0.8}, pocket: {x: 0.8, y: 0.8}} as const, limitS: 40} as const
-const PILES: Pile[] = ['debt', 'shirt', 'pocket']
-const crateBeat = (s: Crates) => CRATES.beat - 0.1 * s.lv
-function cratesSplit(s: Crates): ActCue[] { s.phase = 'split'; s.pt = 0; bark(s, 'wages'); return ['reveal'] }
+/* ─────────── CRATE SHIFT · crates on the foreman's beat, then he counts the notes into his palm (what he does with them is the kitchen table's: kit-detective, `wages`) ─────────── */
+export type Crates = ExtraState & {act: 'crate-shift'; lv: number; phase: 'stack' | 'pay'; pt: number; kinds: ('glass' | 'cans')[]; at: number; stacked: number; wrong: number; dropped: number; late: number; /** the notes in his palm */ paid: number; press: Press}
+export const CRATES = {beat: 1.25, n: 9, fast: 2.6, notes: 6, least: 3, noteS: 0.42, breath: 1.3, limitS: 40} as const
+export const crateBeat = (s: Crates) => CRATES.beat - 0.1 * s.lv
+/** what he is paid: a note less for every crate of glass on the ground */
+export const crateWage = (s: Pick<Crates, 'dropped'>): number => Math.max(CRATES.least, CRATES.notes - s.dropped)
+function cratesPay(s: Crates): ActCue[] { s.phase = 'pay'; s.pt = 0; bark(s, 'wages'); return ['reveal'] }
+/** one more note into his palm; the last one closes the shift */
+function cratesNote(s: Crates): ActCue[] {
+  if (s.paid >= crateWage(s)) return []
+  s.paid++; s.pt = s.paid * CRATES.noteS
+  if (s.paid < crateWage(s)) return ['page']
+  if (s.dropped) bark(s, 'glass')
+  return ['coins', 'keep']
+}
 function crateSort(s: Crates, side: 'L' | 'R', speed: number): ActCue[] {
   if (s.phase !== 'stack' || s.at >= s.kinds.length) return []
   const k = s.kinds[s.at]!, want = k === 'glass' ? 'L' : 'R'
@@ -429,79 +336,41 @@ function crateSort(s: Crates, side: 'L' | 'R', speed: number): ActCue[] {
   if (k === 'glass' && speed > CRATES.fast) { s.dropped++; bark(s, 'drop'); ev.push('gauge-down') }
   else if (side === want) { s.stacked++; if (s.stacked % 3 === 0) bark(s, 'rhythm'); ev.push('tick') } else { s.wrong++; bark(s, 'wrong'); ev.push('bounce') }
   s.at++
-  if (s.at >= s.kinds.length) ev.push(...cratesSplit(s))
+  if (s.at >= s.kinds.length) ev.push(...cratesPay(s))
   return ev
 }
-function billTo(s: Crates, b: number, pile: Pile): ActCue[] {
-  if (s.bills[b] !== null) return []
-  s.bills[b] = pile
-  if (s.bills.every(x => x !== null)) { s.done = true; return ['coins', 'keep'] }
-  return ['coins']
-}
-const pileOf = (s: Crates): Pile => PILES.reduce((best, p) => (s.bills.filter(x => x === p).length > s.bills.filter(x => x === best).length ? p : best), 'debt' as Pile)
+const cratesClean = (s: Crates): boolean => s.dropped === 0 && s.wrong + s.late <= 1
 registerAct<Crates>({
   id: 'crate-shift', px: PORTRAIT,
-  start: o => { const r = seeded(o.seed); return {extra: true, act: 'crate-shift', t: 0, done: false, lv: o.level ?? 0, phase: 'stack', pt: 0, kinds: Array.from({length: CRATES.n}, () => (r() < 0.5 ? 'glass' : 'cans')), at: 0, stacked: 0, wrong: 0, dropped: 0, late: 0, bills: Array.from({length: CRATES.bills}, () => null), held: null, billP: null, press: null} },
+  start: o => { const r = seeded(o.seed); return {extra: true, act: 'crate-shift', t: 0, done: false, lv: o.level ?? 0, phase: 'stack', pt: 0, kinds: Array.from({length: CRATES.n}, () => (r() < 0.5 ? 'glass' : 'cans')), at: 0, stacked: 0, wrong: 0, dropped: 0, late: 0, paid: 0, press: null} },
   step: (s, dt) => {
     if (s.done) return []
     s.t += dt; s.pt += dt
-    const ev: ActCue[] = []
+    if (s.phase === 'pay') {
+      if (s.pt >= crateWage(s) * CRATES.noteS + CRATES.breath) { s.done = true; return [] }
+      return s.pt >= (s.paid + 1) * CRATES.noteS ? cratesNote(s) : []
+    }
     // the next crate comes off the van on the beat whether this one is down or not
-    if (s.phase === 'stack' && s.pt >= (s.at + 1) * crateBeat(s) + 0.6) { s.late++; s.at++; ev.push('gauge-down'); if (s.at >= s.kinds.length) ev.push(...cratesSplit(s)) }
-    // ONE-SHOT: what is not in a pile when the foreman turns back goes in the pocket
-    if (s.phase === 'split' && s.pt >= CRATES.splitS) { s.bills = s.bills.map(x => x ?? 'pocket'); s.done = true; ev.push('coins') }
-    if (s.t >= CRATES.limitS && !s.done) { s.bills = s.bills.map(x => x ?? 'pocket'); s.done = true }
-    return ev
+    if (s.pt < (s.at + 1) * crateBeat(s) + 0.6) return []
+    s.late++; s.at++
+    return ['gauge-down', ...(s.at >= s.kinds.length ? cratesPay(s) : [])]
   },
   input: (s, i) => {
-    if (s.done) return []
-    if (s.phase === 'stack') {
-      if (i.k === 'down') { s.press = {p: i.p, at: s.t}; return [] }
-      if (i.k !== 'up') return []
-      const sw = swipeOf(s.press, i.p), took = s.press ? Math.max(0.05, s.t - s.press.at) : 1; s.press = null
-      const side = sw && Math.abs(sw.dx) > 0.08 ? (sw.dx < 0 ? 'L' : 'R') : i.p.x < 0.5 ? 'L' : 'R'
-      return crateSort(s, side, sw ? sw.len / took : 0)
-    }
-    if (i.k === 'down') { const b = s.bills.findIndex((x, k) => x === null && Math.abs(i.p.x - (0.25 + k * 0.1)) < 0.05 && Math.abs(i.p.y - 0.4) < 0.1); s.held = b >= 0 ? b : null; s.billP = s.held !== null ? i.p : null; return s.held !== null ? ['page'] : [] }
-    if (i.k === 'move' && s.held !== null) { s.billP = i.p; return [] }
-    if (i.k === 'up' && s.held !== null) { const b = s.held; s.held = null; s.billP = null; const pile = PILES.find(p => dist(CRATES.piles[p], i.p) < 0.14); return pile ? billTo(s, b, pile) : ['bounce'] }
-    return []
+    // his palm is open and the foreman counts: there is nothing left to carry
+    if (s.done || s.phase === 'pay') return []
+    if (i.k === 'down') { s.press = {p: i.p, at: s.t}; return [] }
+    if (i.k !== 'up') return []
+    const sw = swipeOf(s.press, i.p), took = s.press ? Math.max(0.05, s.t - s.press.at) : 1; s.press = null
+    const side = sw && Math.abs(sw.dx) > 0.08 ? (sw.dx < 0 ? 'L' : 'R') : i.p.x < 0.5 ? 'L' : 'R'
+    return crateSort(s, side, sw ? sw.len / took : 0)
   },
-  // the tap way: the crate goes where its label says, gently; a bill goes to the piles in turn, the debt first
-  tap: s => {
-    if (s.done) return []
-    if (s.phase === 'stack') return crateSort(s, s.kinds[s.at] === 'glass' ? 'L' : 'R', 0)
-    const b = s.bills.findIndex(x => x === null)
-    return b >= 0 ? billTo(s, b, PILES[b % 3]!) : []
-  },
-  result: s => {
-    const debt = s.bills.filter(x => x === 'debt').length
-    return {grade: s.dropped === 0 && s.wrong + s.late <= 1 ? 'clean' : 'part', flags: {'script:F13:split': pileOf(s), 'script:F13:debt': debt >= 2 ? 'paid' : 'owed', 'script:F13:shirt': s.bills.filter(x => x === 'shirt').length >= 3 ? 'deposit' : 'short', 'script:F13:pocket': s.bills.filter(x => x === 'pocket').length, 'script:F13:dropped': s.dropped}, keep: null}
-  },
+  // the tap way: the crate goes where its label says, gently; then the next note is counted
+  tap: s => (s.done ? [] : s.phase === 'pay' ? cratesNote(s) : crateSort(s, s.kinds[s.at] === 'glass' ? 'L' : 'R', 0)),
+  result: s => ({grade: cratesClean(s) ? 'clean' : 'part', flags: {'script:F13:van': s.dropped ? 'glass' : cratesClean(s) ? 'whole' : 'behind', 'script:F13:dropped': s.dropped}, keep: null}),
   limit: () => CRATES.limitS,
-  tier: s => (s.dropped === 0 && s.wrong + s.late <= 1 ? 'clean' : s.stacked >= 5 ? 'scrappy' : 'missed'),
+  tier: s => (cratesClean(s) ? 'clean' : s.stacked >= 5 ? 'scrappy' : 'missed'),
   words: s => words('crate-shift', s.phase),
-  meter: s => (s.phase === 'stack' ? s.at / s.kinds.length : s.bills.filter(x => x !== null).length / s.bills.length),
-  draw: (g, W, H, s, ink, _now, fx) => {
-    backdrop(g, W, H, 'stock', ink)
-    if (s.phase === 'stack') {
-      g.fillStyle = ink.line; g.fillRect(W * 0.04, H * 0.62, W * 0.28, H * 0.2); g.fillRect(W * 0.68, H * 0.62, W * 0.28, H * 0.2)
-      g.fillStyle = ink.cream; g.font = `${Math.round(W * 0.04)}px sans-serif`; g.textAlign = 'center'
-      if (s.at < s.kinds.length) {
-        const k = s.kinds[s.at]!, beat = 1 - clamp((s.pt - s.at * crateBeat(s)) / crateBeat(s))
-        squashed(g, W * 0.5, H * 0.4, fx?.pop ?? 0, !!fx?.reduced, () => {
-          g.fillStyle = k === 'glass' ? ink.cream : ink.dim; g.fillRect(W * 0.38, H * 0.32, W * 0.24, H * 0.16)
-          if (k === 'glass') for (let b = 0; b < 4; b++) dot(g, W * (0.42 + b * 0.05), H * 0.36, W * 0.015, ink.accent)
-        })
-        ring(g, W * 0.5, H * 0.4, W * (0.18 + 0.06 * beat), ink.accent, 2)
-      }
-      for (let k = 0; k < s.stacked; k++) { const left = k % 2 === 0; g.fillStyle = ink.b3; g.fillRect(W * (left ? 0.08 : 0.72), H * (0.78 - Math.floor(k / 2) * 0.04), W * 0.2, H * 0.035) }
-    } else {
-      for (const p of PILES) { const at = CRATES.piles[p]; ring(g, W * at.x, H * at.y, W * 0.11, p === 'debt' ? ink.accent : ink.cream, 3); const n = s.bills.filter(x => x === p).length; for (let k = 0; k < n; k++) { g.fillStyle = ink.cream; g.fillRect(W * (at.x - 0.06), H * (at.y - k * 0.015), W * 0.12, H * 0.012) } }
-      s.bills.forEach((x, k) => { if (x !== null) return; const p = k === s.held && s.billP ? s.billP : {x: 0.25 + k * 0.1, y: 0.4}; g.fillStyle = ink.cream; g.fillRect(W * (p.x - 0.04), H * (p.y - 0.05), W * 0.08, H * 0.1) })
-    }
-    bar(g, W, H, s.phase === 'stack' ? s.at / s.kinds.length : 1 - s.pt / CRATES.splitS, ink)
-  },
+  meter: s => s.at / s.kinds.length,
 })
 
 /* ─────────── TOUCHLINE MIC · steady in the cue, the number on the board, the mic back in twenty ─────────── */
@@ -567,23 +436,6 @@ registerAct<Mic>({
   tier: s => (s.called && s.pulled ? (s.steady >= MIC.holdS * 0.6 ? 'clean' : 'scrappy') : s.pulled ? 'scrappy' : 'missed'),
   words: s => words('touchline-mic', s.phase),
   meter: s => (s.phase === 'hold' ? clamp(s.steady / (MIC.holdS * 0.6)) : 1 - (s.t - MIC.holdS) / (MIC.live - MIC.holdS)),
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'line', ink)
-    if (s.phase === 'hold') {
-      ring(g, W * MIC.cue.x, H * MIC.cue.y, W * MIC.cueR, ink.cream, 3)
-      dot(g, W * s.mic.x, H * s.mic.y, W * 0.04, dist(s.mic, MIC.cue) <= MIC.cueR ? ink.accent : ink.dim)
-      g.fillStyle = ink.dim; g.fillRect(W * s.mic.x - 4, H * s.mic.y, 8, H * 0.18)
-    } else {
-      // the sub board: the number up now, in lights; his number is on the card in the corner
-      g.fillStyle = ink.bg; g.fillRect(W * 0.3, H * 0.14, W * 0.4, H * 0.24)
-      const n = boardShows(s)
-      g.fillStyle = ink.accent; g.font = `bold ${Math.round(W * 0.14)}px sans-serif`; g.textAlign = 'center'
-      if (n !== null && s.phase === 'board') g.fillText(String(n), W * 0.5, H * 0.31)
-      g.fillStyle = ink.cream; g.font = `${Math.round(W * 0.06)}px sans-serif`; g.fillText(String(s.amit), W * 0.1, H * 0.12)
-      dot(g, W * 0.5, H * (s.phase === 'pull' ? 0.7 : 0.6), W * 0.04, ink.dim)
-    }
-    bar(g, W, H, 1 - s.t / MIC.live, ink)
-  },
 })
 
 /* ─────────── DAD'S PACE · step when his foot lands, then the phone ─────────── */
@@ -635,27 +487,12 @@ registerAct<Pace>({
   tier: s => { const steps = s.good + s.early + s.late, sync = steps ? s.good / steps : 0; return sync >= 0.75 && s.leaned === 0 ? 'clean' : sync >= 0.5 ? 'scrappy' : 'missed' },
   words: s => words('dads-pace', s.phase === 'walk' ? (s.gap > 0.12 ? 'ahead' : s.gap < -0.12 ? 'behind' : 'walk') : s.out ? 'dial' : 'call'),
   meter: s => { const steps = s.good + s.early + s.late; return s.phase === 'walk' ? (steps ? s.good / steps : 0) : s.out ? 0.6 : 0.2 },
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'road', ink)
-    if (s.phase === 'walk') {
-      // two walkers on a night road; his foot lands with a ring; the gap between them is the pace you kept
-      const land = 1 - clamp(Math.abs(s.pt - footfall(s)) / 0.3)
-      dot(g, W * 0.42, H * 0.5, W * 0.05, ink.cream)
-      ring(g, W * 0.42, H * 0.6, W * (0.03 + 0.06 * land), ink.dim, 2)
-      dot(g, W * (0.58 + s.gap), H * 0.52, W * 0.04, ink.accent)
-      g.strokeStyle = ink.line; g.lineWidth = 2; g.beginPath(); g.moveTo(0, H * 0.66); g.lineTo(W, H * 0.66); g.stroke()
-    } else {
-      g.fillStyle = ink.bg; g.fillRect(W * 0.32, H * (s.out ? 0.3 : 0.7), W * 0.36, H * 0.5)
-      if (s.out) dot(g, W * PACE.call.x, H * PACE.call.y, W * 0.06, ink.accent)
-    }
-    bar(g, W, H, 1 - s.pt / (s.phase === 'walk' ? PACE.walkS : PACE.callS), ink)
-  },
 })
 
 /* ─────────── CUFF ROLL · three even rolls on each cuff ─────────── */
 export type Cuffs = ExtraState & {act: 'cuff-roll'; lv: number; rolls: [number, number]; lens: number[]; creases: number; uneven: number; press: Press; side: 0 | 1 | null}
 export const CUFFS = {per: 3, min: 0.06, max: 0.2, even: 0.08, at: [{x: 0.27, y: 0.8}, {x: 0.73, y: 0.8}] as const, rise: 0.06, limitS: 25} as const
-const cuffAt = (s: Cuffs, k: 0 | 1) => ({x: CUFFS.at[k].x, y: CUFFS.at[k].y - s.rolls[k] * CUFFS.rise})
+export const cuffAt = (s: Cuffs, k: 0 | 1) => ({x: CUFFS.at[k].x, y: CUFFS.at[k].y - s.rolls[k] * CUFFS.rise})
 function roll(s: Cuffs, k: 0 | 1, len: number): ActCue[] {
   if (s.rolls[k] >= CUFFS.per) return []
   if (len > CUFFS.max) { s.creases++; bark(s, 'crease') } else bark(s, 'neat')
@@ -683,69 +520,48 @@ registerAct<Cuffs>({
   tier: s => (s.rolls[0] + s.rolls[1] < CUFFS.per * 2 ? 'missed' : s.creases + s.uneven === 0 ? 'clean' : 'scrappy'),
   words: s => words('cuff-roll', s.creases + s.uneven > 0 && s.lens.length && !s.done ? 'even' : 'roll'),
   meter: s => (s.rolls[0] + s.rolls[1]) / (CUFFS.per * 2),
-  draw: (g, W, H, s, ink, _now, fx) => {
-    backdrop(g, W, H, 'room', ink)
-    // the shirt's body and two long sleeves hanging past the hands
-    g.fillStyle = ink.accent; g.fillRect(W * 0.35, H * 0.14, W * 0.3, H * 0.5)
-    for (const k of [0, 1] as const) {
-      const c = cuffAt(s, k), top = H * 0.2
-      g.fillStyle = ink.accent; g.fillRect(W * (c.x - 0.07), top, W * 0.14, H * c.y - top)
-      squashed(g, W * c.x, H * c.y, fx?.pop ?? 0, !!fx?.reduced, () => { for (let r = 0; r < s.rolls[k]; r++) { g.fillStyle = ink.cream; g.fillRect(W * (c.x - 0.075), H * (c.y - r * 0.02), W * 0.15, H * 0.016) } })
-      ring(g, W * c.x, H * c.y, W * 0.05, ink.dim, 2)
-    }
-    bar(g, W, H, (s.rolls[0] + s.rolls[1]) / (CUFFS.per * 2), ink)
-  },
 })
 
-/* ─────────── KEEPSAKE GIVE · one thing into their hands, until it is theirs ─────────── */
+/* ─────────── KEEPSAKE GIVE · one thing into the hand of whoever is there, until it is theirs ─────────── */
 export type KeepKind = 'shirt' | 'scarf' | 'badge'
-export type Give = ExtraState & {act: 'keepsake-give'; lv: number; items: {k: KeepKind; home: Pt; p: Pt}[]; held: number | null; hold: number; gave: KeepKind | null}
-export const GIVE = {hands: {x: 0.5, y: 0.8}, r: 0.13, holdS: 0.9, limitS: 30} as const
+/** whose hand takes it: a child's two, or an old man's one */
+export type Taker = 'child' | 'old'
+export type Give = ExtraState & {act: 'keepsake-give'; lv: number; k: KeepKind; to: Taker; p: Pt; held: number | null; hold: number; gave: boolean; pt: number}
+export const GIVE = {home: {x: 0.5, y: 0.3}, hands: {x: 0.5, y: 0.8}, r: 0.13, holdS: 0.9, breath: 1.4, limitS: 30} as const
+const KEEPS: readonly KeepKind[] = ['shirt', 'scarf', 'badge'], TAKERS: readonly Taker[] = ['child', 'old']
+const giveIt = (s: Give): ActCue[] => { s.gave = true; s.pt = 0; s.held = null; s.p = {...GIVE.hands}; bark(s, `to.${s.to}`); return ['keep'] }
 registerAct<Give>({
   id: 'keepsake-give', px: PORTRAIT,
-  start: o => ({extra: true, act: 'keepsake-give', t: 0, done: false, lv: o.level ?? 0, items: (['shirt', 'scarf', 'badge'] as KeepKind[]).map((k, i) => { const home = {x: 0.22 + i * 0.28, y: 0.3}; return {k, home, p: {...home}} }), held: null, hold: 0, gave: null}),
+  // what is given and who takes it are the scene's: its name in `v` (`scarf-old`), else the life's seed; there is nothing to choose
+  start: o => ({extra: true, act: 'keepsake-give', t: 0, done: false, lv: o.level ?? 0, k: KEEPS.find(k => o.v?.startsWith(`${k}-`)) ?? KEEPS[o.seed % 3]!, to: TAKERS.find(k => o.v?.endsWith(`-${k}`)) ?? TAKERS[Math.floor(o.seed / 3) % 2]!, p: {...GIVE.home}, held: null, hold: 0, gave: false, pt: 0}),
   step: (s, dt) => {
     if (s.done) return []
-    s.t += dt
-    // ONE-SHOT: held in their hands long enough, it is theirs; there is no taking it back
-    if (s.held !== null && dist(s.items[s.held]!.p, GIVE.hands) < GIVE.r) { s.hold += dt; if (s.hold >= GIVE.holdS) { s.gave = s.items[s.held]!.k; s.done = true; return ['keep'] } } else s.hold = 0
-    if (s.t >= GIVE.limitS && !s.done) s.done = true
+    s.t += dt; s.pt += dt
+    // the hand closes and goes back with it, and that is seen before the card turns
+    if (s.gave) { if (s.pt >= GIVE.breath) s.done = true; return [] }
+    // ONE-SHOT: held in that hand long enough, it is theirs; there is no taking it back
+    if (s.held !== null && dist(s.p, GIVE.hands) < GIVE.r) { s.hold += dt; if (s.hold >= GIVE.holdS) return giveIt(s) } else s.hold = 0
+    if (s.t >= GIVE.limitS) s.done = true
     return []
   },
   input: (s, i) => {
-    if (s.done) return []
-    if (i.k === 'down') { const k = s.items.findIndex(q => dist(q.p, i.p) < 0.1); s.held = k >= 0 ? k : null; if (s.held !== null) bark(s, s.items[s.held]!.k); return s.held !== null ? ['page'] : [] }
-    if (i.k === 'move' && s.held !== null) { s.items[s.held]!.p = {...i.p}; return [] }
-    if (i.k === 'up' && s.held !== null) { const q = s.items[s.held]!; q.p = {...q.home}; s.held = null; s.hold = 0; return ['bounce'] }
+    if (s.done || s.gave) return []
+    if (i.k === 'down') { s.held = dist(s.p, i.p) < 0.14 ? 0 : null; if (s.held !== null) bark(s, s.k); return s.held !== null ? ['page'] : [] }
+    if (i.k === 'move' && s.held !== null) { s.p = {...i.p}; return [] }
+    if (i.k === 'up' && s.held !== null) { s.p = {...GIVE.home}; s.held = null; s.hold = 0; return ['bounce'] }
     return []
   },
-  // the tap way: the first thing on the shelf goes to their hands, and each tap holds it there a little longer
+  // the tap way: it goes to that hand, and each tap holds it there a little longer
   tap: s => {
-    if (s.done) return []
-    if (s.held === null) { s.held = 0; s.items[0]!.p = {...GIVE.hands}; return ['page'] }
-    s.hold += 0.35; if (s.hold >= GIVE.holdS) { s.gave = s.items[s.held]!.k; s.done = true; return ['keep'] }
-    return ['tick']
+    if (s.done || s.gave) return []
+    if (s.held === null) { s.held = 0; s.p = {...GIVE.hands}; return ['page'] }
+    s.hold += 0.35; return s.hold >= GIVE.holdS ? giveIt(s) : ['tick']
   },
-  result: s => ({grade: s.gave ? 'clean' : 'part', flags: {'script:F14:gave': s.gave ?? 'nothing'}, keep: null}),
+  result: s => ({grade: s.gave ? 'clean' : 'part', flags: {'script:F14:gave': s.gave ? s.k : 'nothing', 'script:F14:to': s.to}, keep: null}),
   limit: () => GIVE.limitS,
   tier: s => (s.gave ? 'clean' : 'scrappy'),
   words: s => words('keepsake-give', s.held !== null ? 'hold' : 'pick'),
-  meter: s => s.hold / GIVE.holdS,
-  draw: (g, W, H, s, ink, _now, fx) => {
-    backdrop(g, W, H, 'room', ink)
-    g.fillStyle = ink.line; g.fillRect(W * 0.08, H * 0.38, W * 0.84, H * 0.02)
-    ring(g, W * GIVE.hands.x, H * GIVE.hands.y, W * GIVE.r, ink.cream, 3)
-    if (s.hold > 0) { g.strokeStyle = ink.accent; g.lineWidth = 6; g.beginPath(); g.arc(W * GIVE.hands.x, H * GIVE.hands.y, W * GIVE.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(s.hold / GIVE.holdS)); g.stroke() }
-    s.items.forEach((q, k) => {
-      const draw = () => {
-        if (q.k === 'shirt') { g.fillStyle = ink.accent; g.fillRect(W * (q.p.x - 0.07), H * q.p.y - W * 0.06, W * 0.14, W * 0.12) }
-        else if (q.k === 'scarf') { g.fillStyle = ink.accent; g.fillRect(W * (q.p.x - 0.09), H * q.p.y - 8, W * 0.18, 16); g.fillStyle = ink.cream; g.fillRect(W * (q.p.x - 0.03), H * q.p.y - 8, W * 0.06, 16) }
-        else { dot(g, W * q.p.x, H * q.p.y, W * 0.04, ink.cream); dot(g, W * q.p.x, H * q.p.y, W * 0.02, ink.accent) }
-      }
-      if (k === s.held) squashed(g, W * q.p.x, H * q.p.y, fx?.pop ?? 0, !!fx?.reduced, draw); else draw()
-    })
-    bar(g, W, H, 1 - s.t / GIVE.limitS, ink)
-  },
+  meter: s => (s.gave ? 1 : s.hold / GIVE.holdS),
 })
 
 /* ─────────── ENCORE BEAT · press on the count, let go on the count ─────────── */
@@ -790,19 +606,5 @@ registerAct<Encore>({
   tier: s => { const good = s.notes.filter(n => n.hit === 'good').length, half = s.notes.filter(n => n.hit === 'half').length; return good >= s.notes.length - 1 ? 'clean' : good + half * 0.5 >= s.notes.length * 0.6 ? 'scrappy' : 'missed' },
   words: s => words('encore-beat', s.held !== null ? 'hold' : 'press'),
   meter: s => s.notes.filter(n => n.hit === 'good' || n.hit === 'half').length / s.notes.length,
-  draw: (g, W, H, s, ink) => {
-    backdrop(g, W, H, 'stage', ink)
-    // the notes come up a lane to the line where the count is; a long note is a long bar
-    const line = 0.78
-    g.fillStyle = ink.cream; g.fillRect(W * 0.2, H * line, W * 0.6, 4)
-    for (const n of s.notes) {
-      const y0 = line - (n.at - s.t) * ENCORE.speed, y1 = y0 - n.len * ENCORE.speed
-      if (y0 < 0.02 || y1 > 0.95) continue
-      g.fillStyle = n.hit === 'good' ? ink.accent : n.hit === 'miss' ? ink.line : n.hit === 'half' ? ink.dim : ink.cream
-      g.fillRect(W * 0.38, H * Math.max(0.06, y1), W * 0.24, H * (Math.min(0.94, y0) - Math.max(0.06, y1)))
-    }
-    if (s.held !== null) ring(g, W * 0.5, H * line, W * 0.1, ink.accent, 4)
-    bar(g, W, H, s.notes.filter(n => n.hit !== null).length / s.notes.length, ink)
-  },
 })
 

@@ -8,6 +8,24 @@ import {LOOK} from './look'
 
 export type G = CanvasRenderingContext2D
 
+/* THE PICTURE HAS NO EDGES: a scene is drawn in its own W × H, and on a phone there is more screen above and below it. A
+   rectangle (a wall, a floor, a room, a photograph) that reaches the picture's edge is carried on to the edge of the
+   screen, so nobody ever sees where the picture stops. `spread` is called before a scene is drawn, `unspread` after. */
+const out = {on: false, x: 0, y: 0, W: 0, H: 0, l: 0, t: 0, r: 0, b: 0}
+type Box = [number, number, number, number]
+function carried(g: G, x: number, y: number, w: number, h: number): Box {
+  if (!out.on || x > 1 || x + w < out.W - 1) return [x, y, w, h]
+  const m = g.getTransform(); if (Math.abs(m.a - 1) > 0.001 || Math.abs(m.b) > 0.001 || Math.abs(m.e - out.x) > 40 || Math.abs(m.f - out.y) > 40) return [x, y, w, h]
+  const t = y <= 1 ? Math.min(y, out.t) : y, b = y + h >= out.H - 1 ? Math.max(y + h, out.b) : y + h
+  return [Math.min(x, out.l), t, Math.max(x + w, out.r) - Math.min(x, out.l), b - t]
+}
+export function spread(g: G, W: number, H: number, x: number, y: number, cw: number, ch: number): void {
+  Object.assign(out, {on: true, W, H, x, y, l: -x - 40, t: -y - 40, r: cw - x + 40, b: ch - y + 40}); g.translate(x, y)
+  const plain = CanvasRenderingContext2D.prototype.fillRect
+  g.fillRect = function (this: G, a: number, b: number, c: number, d: number) { plain.apply(this, carried(this, a, b, c, d)) }
+}
+export function unspread(g: G): void { out.on = false; delete (g as {fillRect?: unknown}).fillRect; g.setTransform(1, 0, 0, 1, 0, 0) }
+
 // The first paint stays synchronous. The next frame picks up the local asset once decoded.
 const plates = new Map<string, HTMLImageElement>()
 export function texture(g: G, path: string, x: number, y: number, w: number, h: number, amount = 1, blend: GlobalCompositeOperation = 'source-over'): boolean {
@@ -20,6 +38,7 @@ export function texture(g: G, path: string, x: number, y: number, w: number, h: 
     plates.set(path, image)
   }
   if (!image.complete || !image.naturalWidth || !image.naturalHeight) return false
+  ;[x, y, w, h] = carried(g, x, y, w, h)
   const factor = Math.min(image.naturalWidth / w, image.naturalHeight / h)
   g.save()
   g.globalAlpha *= amount
@@ -41,7 +60,15 @@ export function surface(g: G, slot: number, W: number, H: number): boolean {
   }
   if (!src.complete || !src.naturalWidth) return false
   const w = src.naturalWidth / 2, h = src.naturalHeight / 2
-  g.drawImage(src, (slot % 2) * w + 2, (slot >> 1) * h + 2, w - 4, h - 4, 0, 0, W, H)
+  const [x0, y0, W1, H1] = carried(g, 0, 0, W, H), k = Math.min((w - 4) / W1, (h - 4) / H1)
+  // a photographed thing (the radio, the telephone) on a wide screen keeps the size its painted dial was made for: a lit close-up with the dark room either side
+  if (slot < 2 && W1 > H1 * 1.15) {
+    const pw = H1 * W / H, px = W / 2 - pw / 2, edge = pw * 0.16
+    g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H); g.drawImage(src, (slot % 2) * w + 2, (slot >> 1) * h + 2, w - 4, h - 4, px, y0, pw, H1)
+    for (const [from, to] of [[px - 1, px + edge], [px + pw + 1, px + pw - edge]] as const) { g.fillStyle = lin(g, from, 0, to, 0, [[0, LOOK.night], [1, alpha(LOOK.night, 0)]]); CanvasRenderingContext2D.prototype.fillRect.call(g, Math.min(from, to), y0, edge + 1, H1) }
+    return true
+  }
+  g.drawImage(src, (slot % 2) * w + (w - W1 * k) / 2, (slot >> 1) * h + (h - H1 * k) / 2, W1 * k, H1 * k, x0, y0, W1, H1)
   return true
 }
 
@@ -81,6 +108,7 @@ export function room(g: G, W: number, H: number, o: {base?: string; lit?: string
 /** a wooden surface with grain running across, lit from the lamp */
 export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?: string; dark?: string; light?: string; seed?: number; vertical?: boolean; r?: number} = {}): void {
   const base = o.base ?? LOOK.wood, dark = o.dark ?? LOOK.woodDark, light = o.light ?? LOOK.woodLight, seed = o.seed ?? 1
+  if (!o.r) [x, y, w, h] = carried(g, x, y, w, h)
   g.save(); rr(g, x, y, w, h, o.r ?? 0); g.clip()
   g.fillStyle = o.vertical ? lin(g, x, y, x + w, y, [[0, dark], [0.5, base], [1, dark]]) : lin(g, x, y, x, y + h, [[0, light], [0.45, base], [1, dark]]); g.fillRect(x, y, w, h)
   g.lineWidth = 1.2

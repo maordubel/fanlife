@@ -1,30 +1,31 @@
 /* LIFE · the shop's modals (ShopModal.tsx): what opens over the shop when he uses one of its things. Mobile first. */
 .inspect { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 6px; }
-.step { min-block-size: 48px; min-inline-size: 48px; border-radius: 50%; border: 1.5px solid var(--lg-line); background: transparent; color: inherit; font-size: 1.6rem; line-height: 1; }
-.pic { display: block; inline-size: min(260px, 62vw); aspect-ratio: 1; object-fit: contain; margin-inline: auto; transition: transform .45s var(--lg-ease); filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--lg-ink) 30%, transparent)); }
+.step { display: grid; place-items: center; inline-size: 48px; min-block-size: 48px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 30%, transparent); color: inherit; }
+.step svg { inline-size: 20px; block-size: 20px; }
+.pic { display: block; inline-size: min(260px, 62vw); aspect-ratio: 1; object-fit: contain; margin-inline: auto; transition: transform var(--m-move) var(--e-out); filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--lg-ink) 30%, transparent)); }
 .pic[data-turned] { transform: perspective(700px) rotateY(180deg) scaleX(-1); filter: brightness(.82) drop-shadow(0 8px 14px color-mix(in srgb, var(--lg-ink) 30%, transparent)); }
-.acc { display: block; inline-size: min(200px, 50vw); aspect-ratio: 1; margin-inline: auto; border-radius: 12px; background: repeating-linear-gradient(90deg, var(--lg-club) 0 18px, var(--lg-cream) 18px 36px); }
-.acc[data-acc='cap'] { border-radius: 50% 50% 12px 12px; aspect-ratio: 1.4; }
+.acc { display: block; inline-size: min(200px, 50vw); aspect-ratio: 1; margin-inline: auto; border-radius: var(--r-3); background: repeating-linear-gradient(90deg, var(--lg-club) 0 18px, var(--lg-cream) 18px 36px); }
+.acc[data-acc='cap'] { border-radius: 50% 50% var(--r-3) var(--r-3); aspect-ratio: 1.4; }
 .tag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 10px 0 0; }
 .tag div { display: grid; gap: 2px; }
-.tag dt { font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; }
-.tag dd { margin: 0; font-weight: 700; }
+.tag dt { font-size: var(--fs-2); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.tag dd { margin: 0; font-weight: var(--fw-strong); }
 .tag dd[data-kind='original'] { color: var(--lg-paper-accent, var(--lg-ink)); }
-.note { margin: 8px 0 0; font-size: .9rem; }
-.link { min-block-size: 48px; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.note { margin: 8px 0 0; font-size: var(--fs-3); }
+.link { min-block-size: 48px; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: var(--fw-strong); }
 .mirror2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mirror2 figure { margin: 0; display: grid; gap: 6px; justify-items: center; padding: 8px; border-radius: 10px; border: 1.5px solid var(--lg-line); }
-.mirror2 figcaption { font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; }
+.mirror2 figure { margin: 0; display: grid; gap: 6px; justify-items: center; padding: 8px; border-radius: var(--r-3); border: 1.5px solid var(--lg-line); }
+.mirror2 figcaption { font-size: var(--fs-2); text-transform: uppercase; letter-spacing: var(--ls-label); }
 .mirror2 img, .mirror2 .pic, .mirror2 .acc { inline-size: 100%; max-inline-size: 180px; aspect-ratio: 1; object-fit: contain; }
 .mirror2[data-compare] figure:last-child { outline: 3px solid var(--lg-club); }
-.empty { display: grid; place-items: center; inline-size: 100%; aspect-ratio: 1; font-size: .8rem; text-align: center; }
+.empty { display: grid; place-items: center; inline-size: 100%; aspect-ratio: 1; font-size: var(--fs-2); text-align: center; }
 .heritage { display: grid; gap: 8px; justify-items: center; }
 .heritage img { inline-size: min(220px, 56vw); aspect-ratio: 1; object-fit: contain; filter: sepia(.25) saturate(.85); }
 .heritage p { margin: 0; text-align: center; }
 .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .lines li { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding-block: 6px; border-block-end: 1px solid var(--lg-line); }
 .lines li span { flex: 1; }
-.h3 { margin: 12px 0 6px; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; }
+.h3 { margin: 12px 0 6px; font-size: var(--fs-2); text-transform: uppercase; letter-spacing: var(--ls-label); }
 @media (min-width: 900px) {
   .pic { inline-size: 300px; }
   .mirror2 img, .mirror2 .pic, .mirror2 .acc { max-inline-size: 240px; }
@@ -34,13 +35,7 @@
 /* U26 — customization: the back of the shirt, the print over it; tap controls only (no drag) */
 .printPreview { position: relative; display: grid; place-items: center; inline-size: min(100%, 15rem); margin-inline: auto; }
 .printName, .printNum { position: absolute; inset-inline: 0; text-align: center; font-family: var(--lg-head); color: var(--lg-cream); text-shadow: 0 2px 0 color-mix(in srgb, var(--life-scene-black) 65%, transparent); pointer-events: none; }
-.printName { inset-block-start: 26%; font-size: clamp(.9rem, 4vw, 1.2rem); letter-spacing: .04em; }
-.printNum { inset-block-start: 38%; font-size: clamp(2.6rem, 14vw, 3.6rem); line-height: 1; }
-.printField { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 56px; border-block-end: 1.5px dotted var(--lg-line); }
-.printField input { min-block-size: 48px; inline-size: min(60%, 14rem); padding-inline: 12px; border-radius: 12px; border: 1px solid var(--lg-line); background: transparent; color: inherit; font-family: var(--lg-head); letter-spacing: .04em; text-transform: uppercase; }
-.printStep { display: inline-flex; align-items: center; gap: 10px; }
-.printStep button { min-block-size: 48px; min-inline-size: 48px; border-radius: 999px; border: 1px solid var(--lg-line); background: transparent; font-size: 1.4rem; }
-.printStep output { min-inline-size: 3ch; text-align: center; font-family: var(--lg-head); font-size: 1.3rem; }
-
-.printField { --lg-line: color-mix(in srgb, var(--lg-ink) 26%, transparent); }
-.printStep button { color: inherit; }
+.printName { inset-block-start: 26%; font-size: var(--fs-6); letter-spacing: var(--ls-label); }
+.printNum { inset-block-start: 38%; font-size: var(--fs-11); line-height: 1; }
+.printField { --lg-line: color-mix(in srgb, var(--lg-ink) 26%, transparent); display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 56px; border-block-end: 1.5px dotted var(--lg-line); }
+.printField input { min-block-size: 48px; inline-size: min(60%, 14rem); padding-inline: 12px; border-radius: var(--r-3); border: 1px solid var(--lg-line); background: transparent; color: inherit; font-family: var(--lg-head); letter-spacing: var(--ls-label); text-transform: uppercase; }

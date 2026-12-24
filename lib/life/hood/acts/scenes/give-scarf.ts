@@ -1,0 +1,98 @@
+/**
+ * LIFE · the hood — THIS ONE IS ON ME (keepsake-give, `scarf`): the same picture as at five, with the sun on the other side.
+ * The man who once found a boy in a crowd has just found this one. One hand is on the child and does not come off it. The
+ * other one is free, and what it does is the payment.
+ *
+ *   PLAY   one finger keeps the child's hand; another holds the scarf out. With one thumb: hold, let go, offer, and come
+ *          back before the small hand has slipped out of yours.
+ *   ENDS   he gives the scarf back, he has one, half; he sits down with them, four in a row; he nods and goes.
+ *          (`act:keepsake-give:scarf`, and `:slipped`, whether the hand was let go of)
+ */
+import type {ActCue, Pt} from '../acts'
+import {bark, registerVariant} from '../registry'
+import {clubOf, place, tread} from './ground'
+import {apart, clamp, ease, end, flags, fresh, holding, outro, over, reach, toward, type Played} from './kit'
+import {LOOK} from './look'
+import {alpha, beacon, grain, lin, mix, noShadow, rad, rr, shade, TAU, vignette} from './paint'
+import {sprite} from './sprites'
+import {keepThing} from './tables'
+
+type Out = 'half' | 'sit' | 'nod'
+type Hold = 'child' | 'scarf' | 'seat' | null
+export type GiveScarf = Played<'keepsake-give', 'scarf', Out> & {on: [Hold, Hold]; grip: number; scarf: Pt; offer: number; seat: number; slipped: number; warned: boolean}
+export const KIN = {child: {x: 0.2, y: 0.8}, rest: {x: 0.68, y: 0.88}, hands: {x: 0.55, y: 0.53}, seat: {x: 0.88, y: 0.66}, r: 0.15, slipS: 4.6, offerS: 1.1, waitS: 24, breath: 3.4} as const
+const has = (s: GiveScarf, what: Hold): boolean => s.on.includes(what)
+const half = (s: GiveScarf): ActCue[] => { end(s, 'half'); bark(s, 'half'); s.on = ['child', null]; return ['keep'] }
+const sit = (s: GiveScarf): ActCue[] => { end(s, 'sit'); bark(s, 'sit'); s.on = ['child', null]; return ['objective'] }
+
+registerVariant<GiveScarf>({
+  id: 'keepsake-give', v: 'scarf', two: true,
+  start: o => ({...fresh('keepsake-give', 'scarf', o.level), on: [null, null], grip: 1, scarf: {...KIN.rest}, offer: 0, seat: 0, slipped: 0, warned: false}),
+  step: (s, dt) => {
+    const was = s.t; if (over(s, dt, KIN.breath)) return []
+    if (was < 0.8 && s.t >= 0.8) bark(s, 'me')
+    // a hand that is held is held; one that is only near slips, slowly, and says so before it does
+    s.grip = has(s, 'child') ? Math.min(1, s.grip + dt * 2.6) : Math.max(0, s.grip - dt / (KIN.slipS - s.lv * 0.4))
+    if (s.grip > 0.7) s.warned = false; else if (s.grip < 0.4 && !s.warned && s.grip > 0) { s.warned = true; bark(s, 'dad'); return ['step'] }
+    // it slipped: everything waits, and the first thing is to take it again
+    if (s.grip <= 0) { s.slipped++; s.on = [null, null]; s.offer = 0; s.seat = 0; s.grip = 0.45; bark(s, 'slip'); return ['bounce'] }
+    if (!has(s, 'scarf')) toward(s.scarf, KIN.rest, Math.min(1, dt * 7))
+    const near = has(s, 'scarf') && apart(s.scarf, KIN.hands) <= KIN.r, first = near && s.offer === 0
+    s.offer = near ? s.offer + dt : Math.max(0, s.offer - dt * 0.6)
+    if (first) return ['page']
+    s.seat = has(s, 'seat') ? s.seat + dt : Math.max(0, s.seat - dt * 2)
+    if (s.offer >= KIN.offerS) return half(s)
+    if (s.seat >= KIN.offerS) return sit(s)
+    if (s.t >= KIN.waitS && s.on.every(q => q === null || q === 'child')) { end(s, 'nod'); bark(s, 'nod'); return ['step'] }
+    return []
+  },
+  input: (s, i) => {
+    if (s.out) return []
+    const f = i.f ?? 0
+    if (i.k === 'down') {
+      const what: Hold = apart(i.p, KIN.child) < 0.19 ? 'child' : apart(i.p, s.scarf) < 0.2 ? 'scarf' : apart(i.p, KIN.seat) < 0.16 ? 'seat' : null
+      if (what && has(s, what)) return []
+      s.on[f] = what; return what === 'child' ? ['sticker'] : what ? ['tick'] : []
+    }
+    if (s.on[f] === 'scarf') s.scarf = {...i.p}
+    if (i.k === 'up') s.on[f] = null
+    return []
+  },
+  // the tap way: the child's hand first, whenever it needs it, then the scarf
+  tap: s => { if (s.out) return []; if (s.grip < 0.6) { s.grip = 1; return ['sticker'] } s.offer += KIN.offerS * 0.55; s.scarf = {...KIN.hands}; s.grip = Math.max(s.grip, 0.7); return s.offer >= KIN.offerS ? half(s) : ['tick'] },
+  cancel: s => { s.on = [null, null] },
+  keys: [{id: 'child', keys: ['ArrowLeft', 'a'], hold: true}, {id: 'offer', keys: ['ArrowUp', ' ', 'Enter'], hold: true}, {id: 'seat', keys: ['ArrowRight', 'd'], hold: true}],
+  press: (s, id, on) => { if (s.out) return []; const f = id === 'child' ? 0 : 1; s.on[f] = on ? (id === 'offer' ? 'scarf' : id as 'child' | 'seat') : null; if (id === 'offer' && on) s.scarf = {...KIN.hands}; return on ? ['tick'] : [] },
+  demo: () => [{at: 0.2, dur: 0.6, pts: [KIN.child, {x: 0.205, y: 0.8}]}, {at: 1, dur: 0.7, pts: [KIN.rest, {x: 0.6, y: 0.7}, KIN.hands]}, {at: 1.72, dur: 0.8, pts: [KIN.hands, {x: 0.552, y: 0.53}]}],
+  cue: s => (s.out ? {k: ''} : s.grip < 0.4 ? {k: 'child', hot: true, value: s.grip} : has(s, 'seat') ? {k: 'sit', hot: true, value: s.seat / KIN.offerS} : has(s, 'scarf') ? {k: 'offer', value: s.offer / KIN.offerS} : {k: s.t < 5 ? 'hold' : 'free'}),
+  words: () => ({goal: 'story.act.keepsake-give.scarf.do', hint: 'story.act.keepsake-give.scarf.hint'}),
+  result: s => ({grade: s.out !== 'nod' && s.out !== null && s.slipped === 0 ? 'clean' : 'part', flags: flags('keepsake-give', 'scarf', s.out ?? 'nod', {slipped: s.slipped > 0}), keep: null}),
+  tier: () => 'scrappy',
+  meter: s => (s.out ? 1 : clamp(Math.max(s.offer, s.seat) / KIN.offerS) * 0.95),
+  stat: s => ({n: String(s.slipped)}),
+  draw: (g, W, H, s, ink, now, fx) => {
+    const X = (x: number) => x * W, Y = (y: number) => y * H, u = W / 720, still = fx.reduced, k = outro(s, KIN.breath, still), club = clubOf(ink), sat = s.out === 'sit' ? ease(k * 1.8) : 0, off = s.out === 'nod' ? ease((k - 0.25) / 0.7) : 0
+    place(g, W, H, fx, 0.32, LOOK.concreteDark)
+    // the steps outside the ground, and a low sun from the side it was not on the first time
+    for (let i = 0; i < 4; i++) tread(g, W, Y(0.36 + i * 0.13), Y(0.13), 0.45 + 0.12 * i)
+    g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, X(1.04), Y(0.12), 0, X(1.3), [[0, alpha(LOOK.skinHi, 0.85)], [0.35, alpha(LOOK.copperHi, 0.4)], [1, alpha(LOOK.copper, 0)]]); g.fillRect(0, 0, W, H); g.restore()
+    // the place next to them on the step: nobody's yet
+    if (!sat) { const on = has(s, 'seat'); rr(g, X(KIN.seat.x - 0.13), Y(KIN.seat.y - 0.02), X(0.26), Y(0.045), 8 * u); g.fillStyle = alpha(LOOK.paper, on ? 0.6 : 0.2); g.fill(); g.strokeStyle = alpha(LOOK.paper, on ? 0.95 : 0.5); g.lineWidth = 4 * u; g.setLineDash(on ? [] : [12, 10]); g.stroke(); g.setLineDash([]); if (s.seat > 0) holding(g, X(KIN.seat.x), Y(KIN.seat.y), X(0.105), s.seat / KIN.offerS, LOOK.white) }
+    // him: a man of nearly sixty now, at the same height for once
+    const mx = X(0.53 + 0.17 * sat + 0.55 * off), my = Y(1.02 + 0.09 * sat); sprite(g, 'f-old', mx, my, {h: Y(0.88), tint: LOOK.coat3}); g.fillStyle = lin(g, 0, Y(0.45), 0, H, [[0, alpha(LOOK.night, 0)], [0.6, alpha(LOOK.night, 0.55)], [1, alpha(LOOK.night, 0.85)]]); g.fillRect(0, Y(0.45), W, Y(0.55))
+    // half of an old one hangs out of his coat, where nobody would look for it
+    if (s.out === 'half') { const q = ease((k - 0.3) / 0.3); g.save(); g.globalAlpha = q; g.translate(mx + X(0.09), Y(0.6)); g.rotate(0.12); shade(g, 12 * u, 8 * u, 0.5); g.beginPath(); g.moveTo(-34 * u, -20 * u); g.lineTo(34 * u, -20 * u); g.lineTo(36 * u, 120 * u); g.lineTo(18 * u, 138 * u); g.lineTo(4 * u, 118 * u); g.lineTo(-14 * u, 142 * u); g.lineTo(-33 * u, 122 * u); g.closePath(); g.fillStyle = mix(club, LOOK.dust, 0.35); g.fill(); noShadow(g); g.save(); g.clip(); g.fillStyle = alpha(LOOK.paperShade, 0.85); for (let i = 0; i < 3; i++) g.fillRect(-40 * u, (6 + i * 46) * u, 80 * u, 17 * u); g.restore(); g.restore() }
+    // his hands, waiting for nothing; they come up a little for the scarf
+    const near = has(s, 'scarf') && !s.out ? clamp(1 - (apart(s.scarf, KIN.hands) - KIN.r) / 0.3) : s.out === 'half' ? 1 - ease((k - 0.5) * 3) : 0; if (near > 0.02) for (const m of [-1, 1] as const) reach(g, 'palm', X(KIN.hands.x + m * 0.115), Y(KIN.hands.y + 0.06 - 0.02 * near), Y(0.36), Math.PI + m * 0.5, {sleeve: LOOK.coat3, alpha: near, flip: m > 0})
+    if (has(s, 'scarf') && !s.out) { const in1 = apart(s.scarf, KIN.hands) <= KIN.r; if (in1) holding(g, X(KIN.hands.x), Y(KIN.hands.y), X(0.18), s.offer / KIN.offerS, LOOK.white); else { g.strokeStyle = alpha(LOOK.white, 0.6); g.setLineDash([14, 12]); g.lineWidth = 5 * u; g.beginPath(); g.arc(X(KIN.hands.x), Y(KIN.hands.y), X(0.14), 0, TAU); g.stroke(); g.setLineDash([]) } }
+    // the scarf, over his own arm, held out, given back
+    const back = s.out === 'half' ? ease((k - 0.35) / 0.35) : 0, sx = s.out === 'half' ? KIN.hands.x + (KIN.rest.x - KIN.hands.x) * back : s.scarf.x, sy = s.out === 'half' ? KIN.hands.y + (KIN.rest.y - KIN.hands.y) * back : s.scarf.y; if (!has(s, 'scarf') && !s.out && s.t > 1.5) beacon(g, X(sx), Y(sy), X(0.12), now, LOOK.white, still); keepThing(g, 'scarf', X(sx), Y(sy), X(has(s, 'scarf') ? 0.27 : 0.24), club)
+    // the child, in front of him on the left, and two hands that are one thing in the middle of the picture
+    const tug = s.grip < 0.4 && !still && !s.out ? Math.sin(now * 14) * 5 * u : 0, gap = (1 - s.grip) * X(0.075), hx = X(KIN.child.x), hy = Y(KIN.child.y); sprite(g, 'f-boy', X(0.1) - gap * 0.6 + tug, Y(0.86), {h: Y(0.3), tint: club}); g.fillStyle = lin(g, 0, Y(0.68), 0, H, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.7)]]); g.fillRect(0, Y(0.68), W, Y(0.32))
+    reach(g, 'palm', hx + 26 * u + gap, hy + 26 * u, Y(0.38), -0.5, {sleeve: LOOK.coat1, flip: true}); reach(g, 'palm-boy', hx - 14 * u - gap + tug, hy - 4 * u, Y(0.22), 0.55, {sleeve: club}); if (s.grip > 0.45) for (let i = 0; i < 4; i++) { rr(g, hx - 26 * u + i * 3 * u, hy - 30 * u + i * 24 * u, 76 * u, 22 * u, 11 * u); g.fillStyle = lin(g, 0, hy - 30 * u + i * 24 * u, 0, hy - 8 * u + i * 24 * u, [[0, LOOK.skinHi], [1, LOOK.skinShade]]); g.globalAlpha = clamp((s.grip - 0.45) * 5); g.fill(); g.globalAlpha = 1 }
+    if (!s.out) holding(g, hx, hy, X(0.115), s.grip, s.grip < 0.4 ? LOOK.glow : LOOK.paper)
+    // four in a row, and one of them does not know how to sit
+    if (sat) { g.fillStyle = rad(g, X(0.7), Y(0.4), 0, X(0.9), [[0, alpha(LOOK.skinHi, 0.28 * sat)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H) }
+    vignette(g, W, H, 0.4); grain(g, W, H, 0.03)
+  },
+})

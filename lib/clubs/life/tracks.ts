@@ -12,7 +12,7 @@
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
 export type TrackSource = {archive: string} | {book: string}
-export type TrackNight = {on: string; home: string; away: string; score: [number, number]; note?: string; src: TrackSource; /** the competition and round as recorded */ hint?: string; /** our goals with their minutes, only where the source lists them all */ scorers?: {name: string; minute: number | null}[]; /** the archive's own match id (content/generated/match-master.json) */ matchId?: string; /** the ground as the row names it */ venue?: string; /** a second source where a rule settled part of the night (content/manual/owner-witness.json): the rule, never a person */ settled?: {title: string; url: string}}
+export type TrackNight = {on: string; home: string; away: string; score: [number, number]; note?: string; /** a level score settled all the same: the shoot-out, or the point that made the title */ decided?: 'won' | 'lost'; src: TrackSource; /** the competition and round as recorded */ hint?: string; /** our goals with their minutes, only where the source lists them all */ scorers?: {name: string; minute: number | null}[]; /** the archive's own match id (content/generated/match-master.json) */ matchId?: string; /** the ground as the row names it */ venue?: string; /** a second source where a rule settled part of the night (content/manual/owner-witness.json): the rule, never a person */ settled?: {title: string; url: string}}
 /** match: the night itself · ours: a FAN LIFE film · context: another match or the period, labelled so */
 export type TrackFilm = {yt: string; kind: 'match' | 'ours' | 'context'}
 export type TrackStationRecord = {night: TrackNight | null; films: TrackFilm[]; /** where the book's own note on a night without a match row comes from */ ref?: string}
@@ -24,7 +24,7 @@ const US: Record<string, RegExp> = {
 }
 
 const A = (archive: string): TrackSource => ({archive})
-const n = (on: string, home: string, h: number, a: number, away: string, src: TrackSource, note?: string, more: Pick<TrackNight, 'hint' | 'scorers' | 'matchId' | 'venue' | 'settled'> = {}): TrackNight => ({on, home, away, score: [h, a], src, ...(note ? {note} : {}), ...more})
+const n = (on: string, home: string, h: number, a: number, away: string, src: TrackSource, note?: string, more: Pick<TrackNight, 'decided' | 'hint' | 'scorers' | 'matchId' | 'venue' | 'settled'> = {}): TrackNight => ({on, home, away, score: [h, a], src, ...(note ? {note} : {}), ...more})
 const m = (yt: string): TrackFilm => ({yt, kind: 'match'}), ours = (yt: string): TrackFilm => ({yt, kind: 'ours'}), ctx = (yt: string): TrackFilm => ({yt, kind: 'context'})
 const OLY = 'club-packs/olympiacos/', HPT = 'club-packs/hapoel-petah-tikva/', AEK = 'club-packs/aek-athens/', PAO = 'club-packs/panathinaikos/', ATA = 'club-packs/atalanta/', CEL = 'club-packs/celtic/', STP = 'club-packs/st-pauli/', PAR = 'club-packs/partizan-belgrade/core.json', FEN = 'club-packs/fenerbahce/core.json', RAJ = 'club-packs/raja-casablanca/', ZRI = 'club-packs/zrinjski-mostar/'
 /** rule archive-owner-witness: Hapoel Tel Aviv 1998–2013 records settled at the top confidence (the master cites the same) */
@@ -32,7 +32,7 @@ const WITNESS = {title: 'Rule archive-owner-witness', url: 'https://github.com/m
 const DFB = 'https://datencenter.dfb.de/competitions/dfb-pokal/seasons/2005-2006/teams/fc-st-pauli'
 
 /** who published a book link (the DFB's record, Walla Sport, Vikipoel) */
-const bookOf = (url: string): string => (/dfb\.de/.test(url) ? 'DFB' : /walla\.co\.il/.test(url) ? 'Walla Sport' : /red-fans\.com/.test(url) ? 'Vikipoel' : /wikipedia\.org/.test(url) ? 'Wikipedia' : new URL(url).host)
+const bookOf = (url: string): string => (/dfb\.de/.test(url) ? 'DFB' : /walla\.co\.il/.test(url) ? 'Walla Sport' : /red-fans\.com/.test(url) ? 'Vikipoel' : /wikipedia\.org/.test(url) ? 'Wikipedia' : /basket\.co\.il/.test(url) ? 'Israeli Basketball League' : new URL(url).host)
 
 /** by station mission id (`<key>-<n>`) */
 export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
@@ -56,6 +56,7 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
 
   // born 1978 (rule life-pao-born-1978): the 1971 spring is Dad's memory, so its films come only as labelled context
   'pao-circle': {night: n('1985-03-06', 'IFK Göteborg', 0, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('Q_Rm3i0jF3o'), ctx('gPwWxwqmOXY')]},
+  'pao-the-roof': {night: n('1985-09-18', 'Torino', 2, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [ctx('xdsWIsbHDPo')]},
   'pao-first-to-see': {night: n('1987-12-09', 'Panathinaikos', 5, 1, 'Honvéd', A(PAO + 'wave-auto.json')), films: [ctx('QEMxE54X5vQ')]},
   'pao-the-chair': {night: n('1992-11-04', 'Juventus', 0, 0, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [ctx('q6osXPVz58Q')]},
   'pao-dads-seat': {night: n('1995-11-22', 'Panathinaikos', 2, 0, 'AaB', A(PAO + 'wave-auto.json')), films: [ctx('i2y8uy2gx54')]},
@@ -110,19 +111,23 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
   // the link recorded is the row's own source. Owner, 19.12.2026: "as many real scores as possible, real matches of the past".
   // 12 May 1990, the last round of Liga Artzit at Bloomfield (m_61155c6b7dc0, source Walla Sport 12.5.2020). The scorers'
   // list is not complete with minutes in the source, so no goal is placed on the clock; the whistle tells the score.
+  // the winter Saturday the radio died (the owner's own story, canon 6A, anchor 1985-bj): Dad at the match in the rain, the boy at home
+  'hta-the-roof': {night: n('1985-12-21', 'Beitar Jerusalem', 2, 3, 'Hapoel Tel Aviv', {book: 'https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games'}, undefined, {hint: 'National League · round 9', matchId: 'm_f44834ccc3d6', venue: 'Ramat Gan Stadium', scorers: [{name: 'Moshe Sinai', minute: 27}, {name: 'Yehuda Amar', minute: 53}, {name: 'Eli Cohen', minute: 56}]}), films: []},
   'hta-how-many': {night: n('1990-05-12', 'Hapoel Tel Aviv', 6, 0, 'Maccabi Ramat Amidar', {book: 'https://sports.walla.co.il/item/3356277'}, undefined, {hint: 'Liga Artzit · last round', matchId: 'm_61155c6b7dc0'}), films: [ctx('TxhaPnb1FgI')]},
-  'hta-another-home': {night: null, films: [ctx('UPSXsNoEp8Y')]},
-  'hta-cup-stall': {night: null, films: [ctx('I5FHT27dRgY')]},
+  // the two basketball nights (the hall, never the football ground: groundPick reads the points and gives no stand). The archive's
+  // own rows (content/manual/basketball-matches.json): the derby at Ussishkin, league round 15, and the State Cup final
+  'hta-another-home': {night: n('1991-03-11', 'Hapoel Tel Aviv', 97, 87, 'Maccabi Tel Aviv', {book: 'https://basket.co.il/team.asp?TeamId=397'}, undefined, {hint: 'Basketball · National League · round 15', matchId: 'm_251290e80910', venue: 'Ussishkin Hall'}), films: [ctx('UPSXsNoEp8Y')]},
+  'hta-cup-stall': {night: n('1993-04-19', 'Hapoel Tel Aviv', 71, 65, 'Hapoel Givatayim', {book: 'https://en.wikipedia.org/wiki/Israeli_Basketball_State_Cup'}, undefined, {hint: 'Basketball · State Cup · final', matchId: 'm_f1c422a41595', venue: 'Yad Eliyahu'}), films: [ctx('I5FHT27dRgY')]},
   // Pilot C (1996–97, two gates): the derby of 19 April 1997, Liga Leumit round 26 (m_e2b4d94277c6, Vikipoel's Games
   // table): both goals with their minutes as recorded. No film of the night is linked until one is found.
   'hta-two-gates': {night: n('1997-04-19', 'Hapoel Tel Aviv', 2, 1, 'Maccabi Tel Aviv', {book: 'https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games'}, undefined, {hint: 'Liga Leumit · round 26', matchId: 'm_e2b4d94277c6', scorers: [{name: 'Nissim Avitan', minute: 45}, {name: 'Sergey Pogodin', minute: 49}]}), films: []},
   // Sixteen years (10B): the State Cup final, 19 May 1999, Ramat Gan (m_1497e5549422, Vikipoel's season page). Our goal
   // (Shalom Tikva 13') and the 3-1 shoot-out are the master row's, settled 21.12.2026 under rule archive-owner-witness.
-  'hta-sixteen-years': {night: n('1999-05-19', 'Beitar Jerusalem', 1, 1, 'Hapoel Tel Aviv', {book: 'https://wiki.red-fans.com/index.php/%D7%A2%D7%95%D7%A0%D7%AA_1998/99_(%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C)_%D7%92%D7%91%D7%99%D7%A2_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_%D7%92%D7%9E%D7%A8'}, 'after extra time, 3-1 on penalties', {hint: 'State Cup · final', matchId: 'm_1497e5549422', venue: 'Ramat Gan Stadium', scorers: [{name: 'Shalom Tikva', minute: 13}], settled: WITNESS}), films: [ctx('0z6DE0LL-2g')]},
+  'hta-sixteen-years': {night: n('1999-05-19', 'Beitar Jerusalem', 1, 1, 'Hapoel Tel Aviv', {book: 'https://wiki.red-fans.com/index.php/%D7%A2%D7%95%D7%A0%D7%AA_1998/99_(%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C)_%D7%92%D7%91%D7%99%D7%A2_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_%D7%92%D7%9E%D7%A8'}, 'after extra time, 3-1 on penalties', {hint: 'State Cup · final', decided: 'won', matchId: 'm_1497e5549422', venue: 'Ramat Gan Stadium', scorers: [{name: 'Shalom Tikva', minute: 13}], settled: WITNESS}), films: [ctx('0z6DE0LL-2g')]},
   // Four days (11B-a): 13 May 2000, the small ground in the Hatikva quarter; the draw that decided the title (m_e550af63bd72)
-  'hta-four-days': {night: n('2000-05-13', 'Bnei Yehuda', 1, 1, 'Hapoel Tel Aviv', {book: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Israeli_Premier_League'}, 'the title decided', {hint: 'Premier League · round 33', matchId: 'm_e550af63bd72', venue: 'Hatikva quarter'}), films: [ctx('ckPwO6Xr8sI')]},
+  'hta-four-days': {night: n('2000-05-13', 'Bnei Yehuda', 1, 1, 'Hapoel Tel Aviv', {book: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Israeli_Premier_League'}, 'the title decided', {hint: 'Premier League · round 33', decided: 'won', matchId: 'm_e550af63bd72', venue: 'Hatikva quarter'}), films: [ctx('ckPwO6Xr8sI')]},
   // The Double (11B-b): the State Cup final, 17 May 2000, Ramat Gan (m_84f165f681f3): both our goals with minutes; 4-2 on penalties
-  'hta-the-double': {night: n('2000-05-17', 'Beitar Jerusalem', 2, 2, 'Hapoel Tel Aviv', {book: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Israel_State_Cup'}, 'after extra time, 4-2 on penalties', {hint: 'State Cup · final', matchId: 'm_84f165f681f3', venue: 'Ramat Gan Stadium', scorers: [{name: 'Dean Računica', minute: 85}, {name: 'Salim Toama', minute: 115}]}), films: [ctx('RO14bGFcD-Q'), ours('ckPwO6Xr8sI')]},
+  'hta-the-double': {night: n('2000-05-17', 'Beitar Jerusalem', 2, 2, 'Hapoel Tel Aviv', {book: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Israel_State_Cup'}, 'after extra time, 4-2 on penalties', {hint: 'State Cup · final', decided: 'won', matchId: 'm_84f165f681f3', venue: 'Ramat Gan Stadium', scorers: [{name: 'Dean Računica', minute: 85}, {name: 'Salim Toama', minute: 115}]}), films: [ctx('RO14bGFcD-Q'), ours('ckPwO6Xr8sI')]},
 }
 
 /**
@@ -149,6 +154,8 @@ export const TRACK_FACTS: Readonly<Record<string, TrackFacts>> = {
   'aek-return-it': {},
   'aek-six-results': {comp: 'UEFA Champions League', scorers: [['Vasilis Tsiartas', 6], ['Christos Maladenis', 25], ['Demis Nikolaidis', 28]]},
   'pao-circle': {scorers: [['Dimitrios Saravakos', 50]]},
+  // filed under a later competition's name (the 1985 UEFA Cup), so no label is printed
+  'pao-the-roof': {scorers: [['Dimitrios Saravakos', 51]]},
   'pao-first-to-see': {scorers: [['Evangelos Vlachos', 22], ['Evangelos Vlachos', 37], ['Konstantinos Antoniou', 55], ['Konstantinos Mavridis', 65], ['Kostas Batsinilas', 82]]},
   // the row files the 1992 UEFA Cup night under the later competition's name, so no label is printed
   'pao-the-chair': {},
@@ -199,7 +206,7 @@ export const HTA_OPENING_FILM: TrackFilm = ctx('OWzhIseBIwk')
 export const HTA_REGISTRY: readonly {id: string; unit: string; plays: string | null}[] = [
   {id: '1983', unit: 'opening', plays: 'opening'},
   {id: 'a2-alley', unit: 'A2', plays: null}, {id: 'a4-shirt', unit: 'A4', plays: 'life:six-short'}, {id: 'a5-first', unit: 'A5', plays: 'life:the-way-in'},
-  {id: 'a6-radio', unit: 'A6', plays: null}, {id: 'a7-week', unit: 'A7', plays: null}, {id: '1986', unit: 'A8', plays: 'life:no-ticket'},
+  {id: 'a6-radio', unit: 'A6', plays: 'track:hta-the-roof'}, {id: 'a7-week', unit: 'A7', plays: null}, {id: '1986', unit: 'A8', plays: 'life:no-ticket'},
   {id: '1990', unit: 'B1', plays: 'track:hta-how-many'}, {id: '1991', unit: 'B2', plays: 'track:hta-another-home'}, {id: 'a3-hall', unit: 'B2b', plays: null},
   {id: '1993-cup', unit: 'B3', plays: 'track:hta-cup-stall'}, {id: '1993-galil', unit: 'B4', plays: null}, {id: '1995-sinai', unit: 'B5', plays: null}, {id: '1996-army', unit: 'B6', plays: null},
   {id: '1997-basket', unit: 'B7', plays: null}, {id: '1998-laces', unit: 'B8', plays: null}, {id: '1999-basket', unit: 'B9', plays: null}, {id: '1999-cup', unit: 'B10', plays: 'track:hta-sixteen-years'},
@@ -233,7 +240,7 @@ export function trackNights(club: string, missions: readonly string[] = Object.k
     const scorers = listed && listed.length === ours ? listed : null
     out[id] = {factId: x.matchId ? `${club}:match-${x.matchId}` : `track:${id}`, title: `${x.home} ${h}-${a} ${x.away}${x.note ? ` (${x.note})` : ''}${(x.venue ?? f.venue) ? `, ${x.venue ?? f.venue}` : ''}`, on: x.on, year: Number(x.on.slice(0, 4)), precision: 'day', hint: x.hint ?? f.comp ?? '', locale: 'en',
       sources: [{title: 'archive' in x.src ? x.src.archive : bookOf(x.src.book), publisher: 'archive' in x.src ? 'FAN LIFE archive' : bookOf(x.src.book), url}, ...(x.settled ? [{title: x.settled.title, publisher: 'FAN LIFE archive', url: x.settled.url}] : [])],
-      match: {home: x.home, away: x.away, homeGoals: h, awayGoals: a, us: side, result: ours > theirs ? 'won' : ours < theirs ? 'lost' : 'drew', note: x.note ?? null,
+      match: {home: x.home, away: x.away, homeGoals: h, awayGoals: a, us: side, result: ours > theirs ? 'won' : ours < theirs ? 'lost' : 'drew', ...(x.decided ? {decided: x.decided} : {}), note: x.note ?? null,
         ...(scorers ? {detail: {scorers, lineup: [], bench: []}} : {})}}
   }
   return out

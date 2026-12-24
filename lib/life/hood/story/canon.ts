@@ -85,7 +85,7 @@ export const CANON_CALLBACKS: readonly {mission: string; when: (s: StoryState) =
 export const CANON_WORDS: Readonly<Record<string, string>> = {
   // There Is Another Home: three ways in, and the one that stays outside
   'story.canon.hta-another-home.after.the-note': 'The usher reads the note and waves you in. The parquet is louder than rain.',
-  'story.canon.hta-another-home.after.broom': 'You swept a row and stayed. Nobody asks a broom for a ticket.',
+  'story.canon.hta-another-home.after.broom': 'You dried the floor and stayed. Nobody asks a cloth for a ticket.',
   'story.canon.hta-another-home.after.the-door': 'You never saw the floor. Through the wall, the last horn was the whole hall standing.',
   // The Cup Is Red: the bus, the second half, Dad's set
   'story.canon.hta-cup-stall.after.hand-it-over': 'The early bus, the banner on your knees. You were in from the tip-off.',
@@ -114,7 +114,7 @@ export const CANON_WORDS: Readonly<Record<string, string>> = {
   'story.canon.gates.five': 'Gate 5, every time now. Dad waited at the other end anyway.',
   'story.canon.gates.both': 'Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.',
   // what the next station remembers, said as he takes it
-  'story.canon.cb.note': 'Efi still has your signed note. Folded in four, in her coat.',
+  'story.canon.cb.note': 'Efi still has your signed note. Folded in four, in his coat.',
   'story.canon.cb.broom': 'The hall’s floor knows your broom by now.',
   'story.canon.cb.wall': 'Last time there was a wall between you and the noise.',
   'story.canon.cb.bus': 'Last cup, you were on the 18:30 with a banner on your knees.',

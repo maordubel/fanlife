@@ -4,9 +4,10 @@
  * the ultras' bench: painted sets from Blender, the album's own men on the cards (`hood/swapDeck.ts`), the family's scanned
  * dog in another coat (`look/petBody.ts`). No new light.
  */
+import {facesReady, headFont} from '../../type'
 import * as THREE from 'three'
 import type {ArenaFrame, L3, PawScene, StallScene, SwapScene, TossScene} from '@/lib/life/hood/acts3d/types'
-import {COINS, coinAt, goodAt, palmAt, STALL} from '@/lib/life/hood/acts3d/stall'
+import {COINS, coinAt, goodAt, STALL} from '@/lib/life/hood/acts3d/stall'
 import {SWAP} from '@/lib/life/hood/acts3d/swap'
 import {swapDeck} from '@/lib/life/hood/swapDeck'
 import {loadPet, newPlay, playPet, standPet, type PetBody} from '../look/petBody'
@@ -19,8 +20,6 @@ export type HandsKind = 'stall' | 'swap' | 'toss' | 'paw'
 export const isHands = (k: string): k is HandsKind => k === 'stall' || k === 'swap' || k === 'toss' || k === 'paw'
 export type Hands = {groups: Record<HandsKind, THREE.Group>; need(k: HandsKind): void; come(k: HandsKind): Promise<unknown>; draw(f: ArenaFrame): void; hold(f: ArenaFrame, grip: Grip): void}
 
-/** the house's own display face, on a canvas: painted again once it is here (a canvas does not wait for a font) */
-const HEAD_READY = (): Promise<unknown> => (typeof document === 'undefined' || !document.fonts ? Promise.resolve() : document.fonts.load("800 96px 'Life Latin Head'", '123?').catch(() => null))
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const mix = (a: L3, b: L3, k: number): L3 => ({u: a.u + (b.u - a.u) * k, y: a.y + (b.y - a.y) * k, v: a.v + (b.v - a.v) * k})
 const a3 = new THREE.Vector3(), x3 = new THREE.Vector3(), dusty = new THREE.Color(), clean3 = new THREE.Color('#ffffff')
@@ -38,10 +37,10 @@ export function createHands(o: {
   const {keep, lite, end} = o, {group, mk, inst, more, clear, sent, piece, part, built, glows, pools, gBox, gPlane, gFlat, TOWN, crowd, dress, pick} = o.bench
   const groups = {stall: group('acts3d-stall'), swap: group('acts3d-swap'), toss: group('acts3d-toss'), paw: group('acts3d-paw')}
   const std = (p: THREE.MeshStandardMaterialParameters) => keep(new THREE.MeshStandardMaterial({roughness: 0.8, metalness: 0, ...p}))
-  const face = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!; draw(g); const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; void HEAD_READY().then(() => { g.clearRect(0, 0, w, h); draw(g); t.needsUpdate = true }); return t }
+  const face = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!; draw(g); const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; void facesReady().then(() => { g.clearRect(0, 0, w, h); draw(g); t.needsUpdate = true }); return t }
   const round = o.basic({color: o.dark, transparent: false}); round.depthWrite = true; for (const g of [groups.stall, groups.swap, groups.toss, groups.paw]) { const m = mk(gFlat, round, 'round', g); m.position.set(0, -0.3, 8); m.scale.set(140, 1, 140) }
   // a number in the house's own display face, as big as a phone needs it
-  const digit = (t: string, ink: string, bg?: (g: CanvasRenderingContext2D) => void) => face(128, 128, g => { bg?.(g); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = "800 96px 'Life Latin Head','Weekly Greek Caps','Life Hebrew Head',Impact,sans-serif"; g.fillText(t, 64, 70, 104) })
+  const digit = (t: string, ink: string, bg?: (g: CanvasRenderingContext2D) => void) => face(128, 128, g => { bg?.(g); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = headFont(96); g.fillText(t, 64, 70, 104) })
 
   /* ─── THE STALL ─── */
   const S = groups.stall, road = inst(gBox, o.stone, 3, 'street', S), board = mk(gBox, o.paint, 'counter', S), folk = crowd(S, lite ? 7 : 12, {step: true}), feet = pools(24, S, 'feet', o.blob, false)
@@ -50,14 +49,17 @@ export function createHands(o: {
   // three coins, each its own size, its number on it
   const metal = ['#c98f62', '#d5d8dc', '#e6e2d2'], gCoin = [0.052, 0.06, 0.071].map(r => built(part(new THREE.CylinderGeometry(r, r, 0.012, 26), '#ffffff'))), coins = gCoin.map((g, i) => inst(g, std({color: metal[i], metalness: 0.35, roughness: 0.35, vertexColors: true, emissive: metal[i], emissiveIntensity: 0.22}), 16, 'coin', S))
   const marks = COINS.map(n => inst(gFlat, o.basic({map: digit(String(n), '#2b2f36')}), 16, 'coin-n', S))
-  // what he wants, over his head: a paper disc, the thing itself before it, and round it the time he will give it
-  const gDisc = keep(new THREE.CircleGeometry(0.5, 32)), discs = inst(gDisc, o.basic({color: o.chalk, side: THREE.DoubleSide, opacity: 0.96}), 3, 'wants', S), RING = 48
-  const rings = [0, 1, 2].map(() => { const g = keep(new THREE.RingGeometry(0.53, 0.64, RING, 1, Math.PI / 2, Math.PI * 2)), m = mk(g, o.basic({color: o.accent, side: THREE.DoubleSide}), 'patience', S); m.visible = false; return m })
+  // the till: a tray with a lip on the board, its three wells a thumb nearer to them than the one painted in the wood
+  const till = mk(built(part(new THREE.BoxGeometry(0.72, 0.03, 0.37).translate(0, 0.016, 0), TOWN.dark!), part(new THREE.BoxGeometry(0.66, 0.004, 0.31).translate(0, 0.032, 0), o.cA), ...[-0.35, -0.11, 0.11, 0.35].map(x => part(new THREE.BoxGeometry(0.02, 0.05, 0.37).translate(x, 0.03, 0), TOWN.wood!)), ...[-0.175, 0.175].map(z => part(new THREE.BoxGeometry(0.72, 0.05, 0.02).translate(0, 0.03, z), TOWN.wood!))), o.paint, 'till', S); till.position.set(0, STALL.y, STALL.coinV - 0.06)
+  // what he wants, over his head: a paper disc and the thing itself before it. How long he will wait for it is seen on him (stall.ts: patience)
+  const gDisc = keep(new THREE.CircleGeometry(0.5, 32)), discs = inst(gDisc, o.basic({color: o.chalk, side: THREE.DoubleSide, opacity: 0.96}), 3, 'wants', S)
   const dues = [0, 1, 2].map(() => { const m = mk(gPlane, o.basic({}), 'due', S); m.visible = false; m.renderOrder = 6; return m }), numbers = Array.from({length: 10}, (_, n) => (n ? digit(String(n), o.dark) : digit('?', o.dark)))
   // the cloth that goes over all of it: one sheet with the bumps of what is under it
   const gCloth = keep(new THREE.PlaneGeometry(2.6, 0.8, 40, 12)); gCloth.rotateX(-Math.PI / 2); { const p = gCloth.attributes.position!; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); let y = 0.02 + 0.012 * Math.sin(x * 21 + z * 9); for (const u of STALL.goodU) { const d = Math.hypot(x + u, z - 0.12); y += 0.15 * Math.exp(-d * d * 60) } p.setY(i, y) } gCloth.computeVertexNormals() }
   const cover = mk(gCloth, std({color: '#c9bfa9', side: THREE.DoubleSide}), 'cover', S), call = pools(4, S, 'call', o.ring); cover.receiveShadow = true
   const STREET = 5.4
+  /** how far whoever stands at that place has gone back from the board: his wish goes with him */
+  const backFrom = (slot: 0 | 1 | 2, f: ArenaFrame) => { const p = STALL.slots[slot]!, c = f.cast.find(a => a.who.startsWith('row:') && !a.pose.reachR && Math.abs(a.at.u - p.u) < 0.06); return c ? Math.max(0, Math.min(STALL.back, c.at.v - p.v)) : 0 }
   function drawStall(s: StallScene, f: ArenaFrame) {
     clear(road, feet, call, ...Object.values(goods), ...coins, ...marks, ...folk.step, discs)
     for (const u of [8, 0, -8]) more(road, {u, y: -0.14, v: STREET}, 1, Math.PI / 2)
@@ -67,10 +69,9 @@ export function createHands(o: {
     if (bare) for (let i = 0; i < 3; i++) { const a = coinAt(i); coin(i, {...a, u: a.u + 0.045, v: a.v + 0.04}); coin(i, {...a, u: a.u - 0.04, y: a.y + 0.004, v: a.v + 0.03}); coin(i, {...a, y: a.y + 0.013, v: a.v - 0.02}) }
     if (s.held) { if (s.held.k === 'good') thing(s.held.i, s.held.at, 1.08); else coin(s.held.i, s.held.at) }
     for (const x of s.fly) { const e = 1 - (1 - x.t) * (1 - x.t), p = mix(x.from, x.to, e); p.y += (x.back ? 0.03 : 0.1) * Math.sin(Math.PI * e); if (x.t < 1) { if (x.k === 'good') thing(x.i, p, 1); else coin(x.i, p) } }
-    rings.forEach(m => { m.visible = false }); dues.forEach(m => { m.visible = false })
-    for (const b of s.buyers) { const p = STALL.slots[b.slot]!, back = b.slot === 1, at = {u: p.u * (back ? 1 : 0.72), y: back ? 1.98 : 1.9, v: p.v + 0.02}, low = b.left < 0.35, beat = f.still || !low ? 1 : 1 + 0.06 * Math.sin(f.t * 11), R = (back ? 0.34 : 0.3) * beat, lean = -0.16
+    till.visible = bare; dues.forEach(m => { m.visible = false })
+    for (const b of s.buyers) { const p = STALL.slots[b.slot]!, back = b.slot === 1, at = {u: p.u * (back ? 1 : 0.72), y: back ? 1.95 : 1.84, v: p.v + 0.02 + (b.due === null ? backFrom(b.slot, f) : 0)}, R = back ? 0.34 : 0.28, lean = -0.16
       more(discs, at, R, Math.PI, 0, undefined, 1, 0)
-      const ring = rings[b.slot]!; ring.visible = true; ring.geometry.setDrawRange(0, Math.max(1, Math.round(b.left * RING)) * 6); ring.position.set(-at.u, at.y, at.v - 0.005); ring.rotation.set(0, Math.PI, 0); ring.scale.setScalar(R); (ring.material as THREE.MeshBasicMaterial).color.set(low ? o.warn : o.accent)
       if (b.due === null && !b.usual) thing(b.want, {u: at.u, y: at.y - 0.075, v: at.v - 0.07}, s.goods[b.want] === 'flag' ? 0.62 : 1.25, s.goods[b.want] === 'paper' || s.goods[b.want] === 'scarf' ? 0.2 : 0, s.goods[b.want] === 'paper' || s.goods[b.want] === 'scarf' ? -1.05 : lean)
       else { const m = dues[b.slot]!, n = b.usual && b.due === null ? 0 : Math.min(9, b.due ?? 0); m.visible = true; (m.material as THREE.MeshBasicMaterial).map = numbers[n]!; m.position.set(-at.u, at.y - 0.004, at.v - 0.02); m.rotation.set(0, Math.PI, 0); m.scale.setScalar(R * 0.98) } }
     // the cloth comes over it from his side
@@ -132,6 +133,7 @@ export function createHands(o: {
     spare.forEach((m, i) => { m.geometry = o.ball.geometry; m.material = o.ball.material; m.visible = !gate; m.position.set(-(1.2 + i * 0.26), 0.11, -0.95 + (i % 2) * 0.12); m.rotation.set(i, i * 2, 0) })
     more(soles, {u: s.ball.u, y: 0.03, v: s.ball.v}, 0.5)
     for (const m of s.men) { if (!gate) more(soles, {u: m.u, y: 0.03, v: m.v}, 1); if (m.alone > 0) { const p = {u: m.u, y: gate ? 2.62 : 0.04, v: gate ? 4.28 : m.v}; more(free, p, 0.95, 0, 0, o.accent, 1.1); more(free, p, 0.95 + 1.5 * m.alone, 0, 0, o.accent, 0.35 + 0.5 * m.alone) } }
+    for (const c of f.cast) if (c.who === 'steward') more(soles, {...c.at, y: 0.03}, 1)
     s.path.forEach((p, i) => { if (i < 11) more(dots, p, 0.13 + 0.008 * i, 0, 0, s.bad ? o.warn : '#ffffff', 0.55 + 0.045 * i) })
     if (s.land) { const p = {...s.land, y: gate ? 2.64 : 0.045}; more(spot, p, 0.95, 0, 0, s.bad ? o.warn : '#ffffff', 1); more(spot, p, 0.42, 0, 0, s.bad ? o.warn : '#ffffff', 0.9) }
     if (!gate) end.update({lift: [s.roar, s.goal ? 1 : s.roar * 0.8, s.roar], roar: s.roar, wait: null, dim: false, drum: 0, showDrum: false, t: f.t, still: f.still})

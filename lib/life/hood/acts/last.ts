@@ -15,7 +15,6 @@ import type {ActCue, Pt} from './acts'
 import {registerAct, type ExtraState} from './registry'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
-const dot = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill() }
 const near = (a: Pt, b: Pt, r: number) => Math.hypot(a.x - b.x, a.y - b.y) < r
 
 /* ─────────── POCKET CHECK ─────────── */
@@ -70,23 +69,6 @@ registerAct<Pocket>({
   },
   words: s => ({goal: `story.act.pocket-check.goal${essentialsIn(s) ? '.fourth' : ''}`, hint: 'story.act.pocket-check.hint'}),
   meter: s => Math.min(1, NEEDED.filter((k, i) => inPocket(s).filter(x => x.kind === k).length >= NEEDED.slice(0, i + 1).filter(x => x === k).length).length / NEEDED.length),
-  draw: (g, W, H, s, ink) => {
-    g.fillStyle = ink.b2; g.fillRect(W * 0.03, H * 0.12, W * 0.62, H * 0.7)                       // the hall table
-    g.fillStyle = ink.b3; g.fillRect(W * (POCKET.at.x - 0.13), H * (POCKET.at.y - 0.25), W * 0.26, H * 0.36) // the coat
-    // the door at the edge of the card: it shakes on each knock
-    const kn = Math.max(0, 1 - (s.t - s.knockAt) * 3); g.fillStyle = ink.b2; g.fillRect(W * 0.93 + Math.sin(s.t * 80) * 4 * kn, H * 0.05, W * 0.06, H * 0.5); g.globalAlpha = kn; g.strokeStyle = ink.accent; g.lineWidth = 4; g.strokeRect(W * 0.93, H * 0.05, W * 0.06, H * 0.5); g.globalAlpha = 1
-    g.strokeStyle = essentialsIn(s) ? ink.accent : ink.cream; g.lineWidth = 3; g.strokeRect(W * (POCKET.at.x - 0.1), H * (POCKET.at.y - 0.06), W * 0.2, H * 0.14)
-    for (let k = 0; k < POCKET.room; k++) dot(g, W * (POCKET.at.x - 0.07 + k * 0.047), H * (POCKET.at.y + 0.13), 5, k < inPocket(s).length ? ink.accent : ink.line)
-    for (const k of s.items) {
-      if (k.in) continue
-      const x = W * k.p.x, y = H * k.p.y
-      if (k.kind === 'keys') { dot(g, x, y, 10, ink.cream); g.fillStyle = ink.cream; g.fillRect(x, y - 3, 22, 6) }
-      else if (k.kind === 'ticket') { g.fillStyle = ink.cream; g.fillRect(x - 22, y - 12, 44, 24); g.fillStyle = ink.accent; g.fillRect(x + 10, y - 12, 3, 24) }
-      else if (k.kind === 'card') { g.fillStyle = ink.accent; g.fillRect(x - 16, y - 22, 32, 44) }
-      else if (k.kind === 'token') { g.strokeStyle = ink.accent; g.lineWidth = 3; g.strokeRect(x - 18, y - 18, 36, 36); dot(g, x, y, 6, ink.accent) }
-      else { g.fillStyle = ink.dim; g.fillRect(x - 18, y - 14, 36, 28) }
-    }
-  },
 })
 
 /* ─────────── THREE YESES ─────────── */
@@ -133,24 +115,4 @@ registerAct<Yes>({
   result: s => { const n = s.jobs.filter(x => x.to !== null).length; return {grade: n === 3 && s.refusals === 0 ? 'clean' : 'part', flags: {'script:FOUND:yeses': n, 'script:FOUND:asked-wrong': s.refusals}, keep: null} },
   words: s => ({goal: `story.act.three-yeses.goal${s.held !== null ? '.ask' : ''}`, hint: 'story.act.three-yeses.hint'}),
   meter: s => s.jobs.filter(x => x.to !== null).length / 3,
-  draw: (g, W, H, s, ink) => {
-    // the closing time: a bar across the top that runs out
-    g.fillStyle = ink.line; g.fillRect(W * 0.05, H * 0.03, W * 0.9, 6); g.fillStyle = ink.cream; g.fillRect(W * 0.05, H * 0.03, W * 0.9 * Math.max(0, 1 - s.t / s.limit), 6)
-    // the jobs: a card with its evening marked among five
-    for (const j of s.jobs) {
-      if (j.to !== null) continue
-      const p = s.held === j.id && s.at ? s.at : {x: jobX(j.id), y: YES.jobY}
-      g.fillStyle = ink.b2; g.fillRect(W * p.x - 48, H * p.y - 28, 96, 56)
-      for (let n = 0; n < YES.nights; n++) dot(g, W * p.x - 32 + n * 16, H * p.y + 12, 5, n === j.night ? ink.accent : ink.line)
-      dot(g, W * p.x, H * p.y - 8, 9, ink.cream)
-    }
-    // the volunteers: a body and the evenings he is free; a yes in ink under him
-    for (let i = 0; i < 3; i++) {
-      const x = W * jobX(i), y = H * YES.personY
-      dot(g, x, y - 30, 14, s.asked[i] ? ink.cream : ink.dim); g.fillStyle = ink.b3; g.fillRect(x - 18, y - 14, 36, 44)
-      for (let n = 0; n < YES.nights; n++) dot(g, x - 32 + n * 16, y + 48, 5, s.free[i]!.includes(n) ? ink.cream : ink.line)
-      const job = s.jobs.find(x2 => x2.to === i)
-      if (job) { g.fillStyle = ink.accent; g.fillRect(x - 30, y + 62, 60, 8); dot(g, x - 32 + job.night * 16, y + 48, 7, ink.accent) }
-    }
-  },
 })

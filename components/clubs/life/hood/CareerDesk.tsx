@@ -41,14 +41,14 @@ export function CareerDesk({w, kind, onSettle, onClose}: {w: W; kind: DeskKind; 
                 <button type="button" role="radio" aria-checked={f.separate === false} onClick={() => setF({...f, separate: false})}>{w('hood.desk.f.one')}</button></div></div>
               <Check on={f.kitChecked} label={w('hood.desk.f.kitcheck', {n: String(FOUNDER_SHIRTS)})} onChange={v => setF({...f, kitChecked: v})} life="hood-desk-kit" />
             </>
-          : <div className={css.lgRow}><span id="lg-desk-acq">{w('hood.desk.o.acq')}</span><span className={css.lgDeskStep}>
+          : <div className={css.lgRow}><span id="lg-desk-acq">{w('hood.desk.o.acq')}</span><span className={css.lgStep}>
               <button type="button" className="min-h-tap" aria-label={w('hood.desk.less')} disabled={o.acquisition <= 0} onClick={() => setO(stepAcquisition(o, -1))}>−</button>
               <output aria-live="polite">{o.acquisition}</output>
               <button type="button" className="min-h-tap" aria-label={w('hood.desk.more')} disabled={o.acquisition >= OWNER_LEDGER} onClick={() => setO(stepAcquisition(o, 1))}>+</button>
             </span><small>{w('hood.desk.o.left', {n: String(reserveOf(o))})}</small></div>)}
         {col('confirm', <>
           <p data-life="hood-desk-result">{w(ready ? `hood.desk.${kind}.${result}` : 'hood.desk.nothing')}</p>
-          <button type="button" className={css.lgDeskDecline + ' min-h-tap'} onClick={() => onSettle('declined')} data-life="hood-desk-decline">{w('hood.desk.decline')}</button>
+          <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-quiet="true" onClick={() => onSettle('declined')} data-life="hood-desk-decline">{w('hood.desk.decline')}</button>
         </>)}
       </div>
     </LgCard>

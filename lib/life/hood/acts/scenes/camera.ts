@@ -4,6 +4,7 @@
  * split focus circle in the middle; the frame counter on its last exposure. Somebody blinks now and then (eyes shut on
  * the face): press the big chrome shutter between blinks. Same state and hit areas (`paths.ts`, EXPOSURE).
  */
+import {headFont} from '../../../type'
 import type {ActState} from '../acts'
 import type {Exposure} from '../paths'
 import {EXPOSURE, blinking, framed} from '../paths'
@@ -74,7 +75,7 @@ export const cameraScene = {
     // the eyepiece's black surround with rounded corners, and the read-out strip (last exposure, a light meter needle)
     g.fillStyle = LOOK.film; g.beginPath(); g.rect(0, 0, W, vy); rr(g, 16 * u, 16 * u, W - 32 * u, vy - 40 * u, 40 * u, false); g.fill('evenodd')
     g.fillStyle = LOOK.film; g.fillRect(0, vy - 26 * u, W, 26 * u)
-    g.fillStyle = LOOK.glow; g.font = `700 ${Math.round(18 * u)}px monospace`; g.textAlign = 'start'; g.textBaseline = 'middle'; g.fillText('36', 24 * u, vy - 13 * u)
+    g.fillStyle = LOOK.glow; g.font = headFont(Math.round(18 * u)); g.textAlign = 'start'; g.textBaseline = 'middle'; g.fillText('36', 24 * u, vy - 13 * u)
     disc(g, W - 40 * u, vy - 13 * u, 6 * u, blinking(s.t + 0.6) && !s.shot ? LOOK.stampRed : alpha(LOOK.glow, 0.5))
     // the camera body under the eyepiece, its shutter button (the band he presses)
     g.fillStyle = lin(g, 0, vy, 0, H, [[0, LOOK.chromeDark], [0.15, LOOK.chrome], [1, LOOK.chromeDark]]); g.fillRect(0, vy, W, H - vy)

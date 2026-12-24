@@ -30,14 +30,16 @@ navy, cream, one accent). The HUD borrows from the terrace, not from a template:
 
 All sizes multiply by his text size (`--hud-scale`: S 0.9 · M 1 · L 1.15).
 
-| token | size | use |
+The scale is the game's own (`--fs-1..11` on `.lgRoot`, rule `life-one-language`); the HUD's names are that scale times
+his text size.
+
+| token | is | use |
 |---|---|---|
-| `--t-2xs` | 11px | kickers, meter labels, button names |
-| `--t-xs` | 12px | the way line, chips, ticks |
-| `--t-sm` | 14px | the clock (phone), the voice, the reach line |
-| `--t-md` | 16px | his name, a free objective |
-| `--t-lg` | 20px | the job (phone), the clock (desk), a place |
-| `--t-xl` | 26px | the job (desk), a banner |
+| `--t-xs` | `--fs-1`, 12px | button names, meter labels, the way line, chips, ticks |
+| `--t-sm` | `--fs-3`, 14px | the clock (phone), the voice, the reach line |
+| `--t-md` | `--fs-5`, 16px | his name, a free objective |
+| `--t-lg` | `--fs-7`, 20px | the job (phone), the clock (desk), a place |
+| `--t-xl` | `--fs-8`, 24px | the job (desk), a banner |
 
 ## 3. The layout: four corners and an empty middle
 
@@ -94,13 +96,14 @@ desk meter, and refuses at 5%.
 
 | token | value | use |
 |---|---|---|
-| `--m-fast` | 110ms | press, hover |
-| `--m-base` | 220ms | state colour, hide |
-| `--m-slow` | 420ms | corners in and out, flash, banners |
+| `--m-press` | 110ms | press, hover |
+| `--m-state` | 220ms | state colour, hide |
+| `--m-move` | 420ms | corners in and out, flash, banners |
+| `--m-slow` | 700ms | the picture itself: a push, the lights |
 | `--e-out` | cubic-bezier(.2,.8,.2,1) | everything that arrives |
 | `--e-spring` | cubic-bezier(.34,1.56,.64,1) | a flash, a stamp, a banner |
 
-Hover grows (×1.05–1.07, pointer devices only); a press squashes (×1.08 wide, ×.86 tall, 60ms). Menus fade and rise in
+Hover grows (×1.05–1.07, pointer devices only); a press shrinks (×.97 a wide button, ×.9 a round one). Menus fade and rise in
 (260/380ms); when a menu closes, the HUD's corners slide back in from their own edges while the picture un-dims, so no
 screen change is a hard cut. **Reduced motion** (the OS or the game's setting): no grow, squash, shake, slide or pulse;
 states stay (colour, shape), a flash and a deny become a 2px outline.
@@ -119,5 +122,5 @@ area). The thumb buttons are 52–84px. Files with a button carry `min-h-tap` (t
 
 ## Not yet
 
-- #755's indicators and stamps are styled here (`.lgInd`, `.lgIndChip`, `.lgStamp`) and will be checked in the picture
-  once that branch lands; #756's loading bar takes the same glass and accent when it lands.
+- #755's indicators are styled here (`.lgInd`, `.lgIndChip`; a stamp is a line on the strip) and will be checked in the
+  picture once that branch lands; #756's loading bar takes the same glass and accent when it lands.

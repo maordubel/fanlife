@@ -1,29 +1,20 @@
 /*
  * LIFE · the act in the street — the glass over the street while a physical act runs. The ACT SHELL (acts/ActShell)
  * frames it; here its playfield is made see-through and as big as the street it shows (the 3D picture is under it), and
- * the street's own pins ride on top: the goal of the moment on a strip of gaffer tape, the swipe's power against its
- * band, the rope's call closing on his hands, the bus's clock over the bus, the stack's lean. Tokens only, logical
+ * the street's own pins ride on top: the bus's clock over the bus, the stack's lean, his mate's line over his mate's head, the word that lands. Tokens only, logical
  * properties only; phone first, the desktop its own layout (the shell's side panel, the pins at the start edge).
  */
 .wrap { position: absolute; inset: 0; z-index: 80; }
 .surface { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
 
 .pins { position: absolute; inset: 0; pointer-events: none; color: var(--lg-cream); }
-.power { position: absolute; inline-size: 16px; block-size: 120px; margin-inline-start: 40px; margin-block-start: -120px; border-radius: 9px; border: 2px solid var(--lg-cream); overflow: hidden; background: linear-gradient(to top, transparent calc(var(--lo) * 100%), var(--lg-line) calc(var(--lo) * 100%), var(--lg-line) calc(var(--hi) * 100%), transparent calc(var(--hi) * 100%)); }
-.power i { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: calc(var(--p) * 100%); background: var(--lg-cream-dim); }
-.power[data-good='true'] i { background: var(--lg-accent); }
-
-.call { position: absolute; inline-size: 68px; block-size: 68px; margin-inline-start: -34px; margin-block-start: -34px; border-radius: 50%; border: 4px solid var(--lg-cream); }
-.call i { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--lg-accent); transform: scale(calc(1 + (1 - var(--k)) * 1.6)); opacity: calc(.35 + var(--k) * .65); }
-.call[data-on='true'] { background: var(--lg-accent); border-color: var(--lg-accent); }
-
-.bus { position: absolute; transform: translate(-50%, -50%); padding-block: 4px; padding-inline: 10px; border-radius: 6px; background: var(--lg-navy); border: 2px solid var(--lg-cream); font-family: var(--lg-head); font-size: 1.5rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
-.bus[data-late='true'] { border-color: var(--lg-accent); color: var(--lg-accent); animation: thump 1s var(--lg-ease, ease-out) infinite; }
+.bus { position: absolute; transform: translate(-50%, -50%); padding-block: 4px; padding-inline: 10px; border-radius: var(--r-2); background: var(--lg-navy); border: 2px solid var(--lg-cream); font-family: var(--lg-head); font-size: var(--fs-8); letter-spacing: var(--ls-label); font-variant-numeric: tabular-nums; }
+.bus[data-late='true'] { border-color: var(--lg-accent); color: var(--lg-accent); animation: thump 1s var(--e-out) infinite; }
 @keyframes thump { 0% { transform: translate(-50%, -50%) scale(1.2); } 40% { transform: translate(-50%, -50%) scale(1); } }
 
 .level { position: absolute; inset-inline-start: 50%; inline-size: 170px; block-size: 85px; margin-inline-start: -85px; border-start-start-radius: 85px; border-start-end-radius: 85px; border: 4px solid var(--lg-cream-dim); border-block-end: 0; }
-.level::before { content: ''; position: absolute; inset-inline-start: calc(50% - 22px); inset-block-start: -4px; inline-size: 44px; block-size: 12px; background: var(--lg-accent); border-end-start-radius: 6px; border-end-end-radius: 6px; }
-.level i { position: absolute; inset-inline-start: calc(50% - 2px); inset-block-end: 0; inline-size: 4px; block-size: 80px; background: var(--lg-cream); transform-origin: 50% 100%; transform: rotate(calc(var(--t) * 60deg)); border-radius: 2px; }
+.level::before { content: ''; position: absolute; inset-inline-start: calc(50% - 22px); inset-block-start: -4px; inline-size: 44px; block-size: 12px; background: var(--lg-accent); border-end-start-radius: var(--r-2); border-end-end-radius: var(--r-2); }
+.level i { position: absolute; inset-inline-start: calc(50% - 2px); inset-block-end: 0; inline-size: 4px; block-size: 80px; background: var(--lg-cream); transform-origin: 50% 100%; transform: rotate(calc(var(--t) * 60deg)); border-radius: var(--r-1); }
 
 @media (prefers-reduced-motion: reduce) { .pins *, .pins *::before { animation: none !important; transition: none !important; } }
 [data-reduced='true'] .pins *, [data-reduced='true'] .pins *::before { animation: none !important; }
@@ -31,46 +22,45 @@
 /* the wall in the street (SprayWall in world mode): the bricks are the street's; the words and the cans ride over it */
 .sprayWorld { background: transparent; }
 .sprayWorld > canvas { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 2px; block-size: 2px; opacity: 0; pointer-events: none; }
-.sprayWorld > div:not(.spraySurface), .sprayWorld > label { position: relative; z-index: 1; padding: 10px 12px; border-radius: 14px; background: var(--lg-glass-solid, var(--lg-navy)); }
+.sprayWorld > div:not(.spraySurface), .sprayWorld > label { position: relative; z-index: 1; padding: 10px 12px; border-radius: var(--r-4); background: var(--lg-glass-solid, var(--lg-navy)); }
 .spraySurface { flex: 1 1 auto; min-block-size: 38vh; position: relative; touch-action: none; cursor: crosshair; }
 @media (min-width: 900px) { .spraySurface { grid-column: 1; grid-row: 2 / span 3; min-block-size: 62vh; } }
 
-
 .wrap .pins{z-index:81}
-.reticle{position:absolute;transform:translate(-50%,-50%);inline-size:52px;block-size:52px;border-radius:50%;border:3px dashed var(--lg-cream);filter:drop-shadow(0 1px 3px var(--lg-navy))}
-.reticle[data-set=true]{border-style:solid;box-shadow:0 0 0 3px var(--lg-accent)}
-.reticle::after{content:'';position:absolute;inset:calc(50% - 4px);border-radius:50%;background:var(--lg-cream)}
-
 
 /* the friend's line, over his own head; when he is behind you it comes from the bottom of the street */
-.say{position:absolute;transform:translate(-50%,-100%);inline-size:max-content;max-inline-size:min(62vw,17rem);margin:0;padding:8px 13px;border-radius:14px;background:var(--lg-cream);color:var(--lg-navy);font:700 1rem/1.2 var(--lg-body);text-align:center;text-wrap:balance;box-shadow:0 5px 14px var(--lg-navy);animation:say .18s var(--lg-ease,ease-out)}
+.say{position:absolute;transform:translate(-50%,-100%);inline-size:max-content;max-inline-size:min(62vw,17rem);margin:0;padding:8px 13px;border-radius:var(--r-4);background:var(--lg-cream);color:var(--lg-navy);font:var(--fw-strong) var(--fs-5)/var(--lh-3) var(--lg-body);text-align:center;text-wrap:balance;box-shadow:var(--sh-lift);animation:say .18s var(--e-out)}
 .say::after{content:'';position:absolute;inset-block-start:calc(100% - 1px);inset-inline-start:calc(50% - 7px);border:7px solid transparent;border-block-start-color:var(--lg-cream)}
-.say[data-behind=true]{left:50%;top:58%}
+.say[data-behind=true]{left:50%;top:78%}
 .say[data-feet=true]{left:41%;top:89%;max-inline-size:56vw}
-.say[data-feet=true]::after{display:none}
+.say[data-under=true]{left:50%;top:78%;max-inline-size:88vw}
+.say[data-behind=true]::after{display:none}
 @keyframes say{from{opacity:0;transform:translate(-50%,-80%) scale(.9)}}
-/* his breath, a ring at his shoulder that empties as he sprints */
 
 /* the ghost finger: how the first ball is drawn */
 .ghost{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible}
 .ghost polyline{fill:none;stroke:var(--lg-cream);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 15;opacity:.95}
 .fingertip{position:absolute;inline-size:46px;block-size:46px;margin:-23px;border-radius:50%;border:4px solid var(--lg-cream);background:color-mix(in srgb,var(--lg-cream) 38%,transparent)}
 /* the places on him he can choose: a ring to touch, filled when his hand is there */
-.spot{position:absolute;inline-size:26px;block-size:26px;margin:-13px;border-radius:50%;border:3px solid var(--lg-cream);background:color-mix(in srgb,var(--lg-navy) 45%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--lg-navy) 60%,transparent);animation:spot 1.6s ease-in-out infinite alternate}
+.spot{position:absolute;inline-size:26px;block-size:26px;margin:-13px;border-radius:50%;border:3px solid var(--lg-cream);background:color-mix(in srgb,var(--lg-navy) 45%,transparent);outline:2px solid color-mix(in srgb,var(--lg-navy) 60%,transparent);animation:spot 1.6s ease-in-out infinite alternate}
 .spot[data-on=true]{background:var(--lg-accent);transform:scale(1.35);animation:none}
 @keyframes spot{to{transform:scale(.82)}}
+/* where the voice is, up on the roof: a ring that fills as it clears; the thin one inside is what is left of the arm */
+.voice{position:absolute;inline-size:104px;block-size:104px;margin:-52px;border-radius:50%;border:4px solid var(--lg-cream);background:radial-gradient(circle,color-mix(in srgb,var(--lg-accent) calc(var(--k)*70%),transparent) 0 58%,transparent 60%);opacity:.75}
+.voice[data-on=true]{opacity:1;border-color:var(--lg-accent)}
+.voice i{position:absolute;inset:14px;border-radius:50%;background:conic-gradient(var(--lg-cream) calc(var(--arm)*1turn),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 86%,currentColor 88%);mask:radial-gradient(closest-side,transparent 86%,currentColor 88%)}
 /* over a watcher who has heard something, and over the ones who wait for his sign */
-.hear{position:absolute;transform:translate(-50%,-100%);font:400 2.4rem/1 var(--lg-head);color:var(--lg-cream);text-shadow:0 2px 0 var(--lg-navy),0 0 10px var(--lg-navy);animation:say .18s ease-out}
-.hear[data-what=hey]{font-size:3.4rem}
+.hear{position:absolute;transform:translate(-50%,-100%);font:var(--fw-head) var(--fs-10)/1 var(--lg-head);color:var(--lg-cream);text-shadow:0 2px 0 var(--lg-navy),0 0 10px var(--lg-navy);animation:say .18s ease-out}
+.hear[data-what=hey]{font-size:var(--fs-11)}
 .hear[data-what=come]{inline-size:58px;block-size:58px;margin-block-end:-29px;border-radius:50%;border:4px solid var(--lg-cream);background:color-mix(in srgb,var(--lg-accent) 34%,transparent);transform:translate(-50%,-50%);animation:spot 1.1s ease-in-out infinite alternate}
 /* the clock in his mate's hands; then only a dot, and the rest is in his head */
-.count{position:absolute;inset-inline:0;inset-block-start:15%;text-align:center;font:400 min(46vw,15rem)/1 var(--lg-head);color:var(--lg-cream);text-shadow:0 4px 24px var(--lg-navy)}
+.count{position:absolute;inset-inline:0;inset-block-start:15%;text-align:center;font:var(--fw-head) min(46vw,15rem)/1 var(--lg-head);color:var(--lg-cream);text-shadow:0 4px 24px var(--lg-navy)}
 .count[data-dark=true]{opacity:.35}
 /* the big word: it lands on a slab of the club's colour, and is gone before the next ball */
 .splash{position:absolute;inset-inline:0;inset-block-start:27%;z-index:82;margin:0;display:grid;justify-items:center;pointer-events:none;animation:splashOut 1.15s both}
-.splash span{padding:.02em .3em .08em;font:400 min(calc(74vw / (var(--n) * .5 + .8)),20vw,8.5rem)/1 var(--lg-head);text-transform:uppercase;white-space:nowrap;color:var(--lg-cream);background:var(--lg-navy);transform:skew(-9deg) rotate(-3deg);animation:splash .3s cubic-bezier(.34,1.56,.64,1) both}
+.splash span{padding:.02em .3em .08em;font:var(--fw-head) min(calc(74vw / (var(--n) * .5 + .8)),20vw,8.5rem)/1 var(--lg-head);text-transform:uppercase;white-space:nowrap;color:var(--lg-cream);background:var(--lg-navy);transform:rotate(-3deg);animation:splash .3s var(--e-spring) both}
 .splash[data-good=true] span{color:var(--lg-on-accent);background:var(--lg-accent)}
-@keyframes splash{from{transform:skew(-9deg) rotate(-3deg) scale(2.4);opacity:0}}
+@keyframes splash{from{transform:rotate(-3deg) scale(2.4);opacity:0}}
 @keyframes splashOut{0%,78%{opacity:1}100%{opacity:0}}
 .flash{position:absolute;inset:0;z-index:81;pointer-events:none;background:var(--lg-cream);animation:flash .32s ease-out both}
 @keyframes flash{from{opacity:.55}to{opacity:0}}

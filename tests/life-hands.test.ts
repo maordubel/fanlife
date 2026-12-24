@@ -1,6 +1,9 @@
 /** LIFE · hands and people (mini-games wave 4): the stall, the swap, the ball back, the shelter. Each has its own hand, a tap way, and two ways to end. */
-import {describe, expect, it} from 'vitest'
-import {COINS, coinAt, coinFor, daring, goodAt, manU, palmAt, STALL, STALL_DEF, stallInput, stallStart, stallStep, stallTap, urgent, type StallS} from '@/lib/life/hood/acts3d/stall'
+import {describe, expect, it, vi} from 'vitest'
+import {glassOf} from '@/lib/life/hood/acts3d/project'
+import {createHands} from '@/lib/life/rush-render/acts/hands'
+import {drawn, lifeBench, paperCanvas} from './fixtures/life-bench'
+import {COINS, coinAt, coinFor, daring, goodAt, manU, palmAt, patience, STALL, STALL_DEF, stallInput, stallStart, stallStep, stallTap, urgent, type StallS} from '@/lib/life/hood/acts3d/stall'
 import {lay, mind, riffle, SWAP, SWAP_DEF, swapInput, swapStart, swapStep, swapTap, tell, type SwapS} from '@/lib/life/hood/acts3d/swap'
 import {alone, arc, TOSS, TOSS_DEF, tossInput, tossStart, tossStep, tossTap, type TossS} from '@/lib/life/hood/acts3d/ballback'
 import {body, brushed, gapTo, PAW_DEF, pawInput, pawStart, pawStep, pawTap, PEN, type PawS} from '@/lib/life/hood/acts3d/shelter'
@@ -28,13 +31,31 @@ describe('the stall', () => {
   it('every change can be made with the three coins', () => { for (let d = 1; d < 9; d++) { let left = d; while (left > 0) left -= COINS[coinFor(left)]!; expect(left).toBe(0) } for (const i of [0, 1, 2]) expect(palmAt(i).y).toBeGreaterThan(STALL.y) })
   it('the tap way finishes it', () => { let at = 0; const s = run(stallStart({act: ID.stall as never, seed: 4, level: 1, v: 'cup'}), stallStep, x => { if (x.t > at) { at = x.t + 0.8; stallTap(x) } }); expect(STALL_DEF.stars(s)).toBeGreaterThan(0) })
 })
+describe('the stall · patience is the customer himself, and the till is a thumb up (the court, 25)', () => {
+  const at = (left: number, k: 'want' | 'pay' = 'want') => Array.from({length: 60}, (_, i) => patience({k, at: 0, wait: 40, slot: 1}, 40 * (1 - left) + i * 0.1 - 3))
+  it('first the other leg, then the road, then two steps away; with his change still owed he stays', () => {
+    const calm = at(0.95), foot = at(0.66), road = at(0.4), gone = at(0.08)
+    expect(calm.every(p => !p.leg && !p.look && !p.away)).toBe(true)
+    expect(Math.min(...foot.map(p => p.leg))).toBeLessThan(-0.8); expect(Math.max(...foot.map(p => p.leg))).toBeGreaterThan(0.8); expect(foot.every(p => !p.look && !p.away)).toBe(true)
+    expect(Math.max(...road.map(p => p.look))).toBeGreaterThan(0.9); expect(Math.min(...road.map(p => p.look))).toBeLessThan(0.1); expect(road.every(p => !p.away)).toBe(true)
+    expect(Math.max(...gone.map(p => p.away))).toBeCloseTo(STALL.back); expect(at(0.08, 'pay').every(p => !p.away)).toBe(true)
+  })
+  it('it is his body the picture has: the same man, further from the board', () => { const s = run(stallStart({act: ID.stall as never, seed: 5, level: 1, v: 'cup'}), stallStep, () => {}, 2.2), b = urgent(s)!, him = () => STALL_DEF.cast(s).find(c => c.who === `row:${b.who}`)!; const near = him().at.v; b.at = s.t - b.wait * 0.93; expect(him().at.v - near).toBeCloseTo(STALL.back, 1) })
+  it('the picture: a till on the board under the coins, and no ring round what he wants', () => {
+    vi.stubGlobal('document', paperCanvas())
+    try { const set = createHands({...lifeBench(), end: null as never}), s = run(stallStart({act: ID.stall as never, seed: 5, level: 1, v: 'cup'}), stallStep, () => {}, 3); set.need('stall'); set.draw(frameOf(s, {x: 0, z: 0, yaw: 0} as never, {aspect: 0.46, still: false, entry: null, shake: {u: 0, y: 0}} as never)); const g = drawn(set.groups.stall); expect(Math.abs(g.get('acts3d-till')!.z - STALL.coinV)).toBeLessThan(0.1); expect(g.has('acts3d-wants')).toBe(true); expect(g.has('acts3d-patience')).toBe(false) } finally { vi.unstubAllGlobals() }
+  })
+  it('the coins stand off the foot of a phone, and a finger on one never takes a cup', () => { const s = stallStart({act: ID.stall as never, seed: 5, level: 1, v: 'cup'}); for (const i of [0, 1, 2]) { const g = glassOf(STALL_DEF.cam(s, 0.46), 0.46, coinAt(i)); expect(g.y).toBeLessThan(0.92); expect(g.y).toBeGreaterThan(0.7); stallInput(s, {k: 'down', p: {x: 0.5, y: 0.9}, aim: coinAt(i)}); expect(s.grab).toMatchObject({k: 'coin', i}); s.grab = null }
+    for (const i of [0, 1, 2, 3]) { stallInput(s, {k: 'down', p: {x: 0.5, y: 0.7}, aim: goodAt(i)}); expect(s.grab).toMatchObject({k: 'good', i}); s.grab = null } })
+})
 describe('the swap', () => {
   const play = (seed: number, v: string, reads: boolean) => { let at = 0; return run(swapStart({act: ID.swap as never, seed, level: 1, v}), swapStep, s => { if (s.t < at) return
     if (s.phase === 'riffle') { if (reads ? mind(s) !== 'got' : s.seen === 2) lay(s); else if (s.t - s.topT > 0.5) riffle(s) }
     if (s.phase === 'wall' && s.turn % 2 === 1 && s.thrown.every(c => c.done)) { const T = s.t * 1000, V = 1.95; swapInput(s, {k: 'down', p: {x: 0.5, y: 0.8}, t: T}); swapInput(s, {k: 'move', p: {x: 0.5, y: 0.8 - V * 0.1}, t: T + 100}); swapInput(s, {k: 'up', p: {x: 0.5, y: 0.8 - V * 0.1}, t: T + 100, aspect: 0.5}); at = s.t + 0.6 } }) }
   it('who reads the face wins the cards', () => { let won = 0, blind = 0; for (let seed = 1; seed < 12; seed++) { const a = play(seed, seed % 2 ? 'yard' : 'cafe', true), b = play(seed, 'yard', false); expect(a.done && b.done).toBe(true); expect(a.won).toBeGreaterThanOrEqual(5); won += a.won; blind += b.won } expect(won).toBeGreaterThan(blind * 1.8) })
   it('the face slips only when the mouth lies, or says it', () => { const s = swapStart({act: ID.swap as never, seed: 2, level: 1}); s.phase = 'riffle'; s.deck = ['got', 'hides', 'need']; s.top = 0; s.topT = 0; s.t = 0.3; expect(tell(s)).toBe(0); s.top = 1; expect(tell(s)).toBeGreaterThan(0.5) })
-  it('a hard flick at a table goes on the floor, at a wall it comes back', () => { for (const v of ['yard', 'cafe']) { const s = swapStart({act: ID.swap as never, seed: 2, level: 1, v}); s.phase = 'wall'; s.turn = 1; s.turnT = 0; swapInput(s, {k: 'down', p: {x: 0.5, y: 0.9}, t: 0}); swapInput(s, {k: 'move', p: {x: 0.5, y: 0.3}, t: 90}); swapInput(s, {k: 'up', p: {x: 0.5, y: 0.3}, t: 90}); expect(s.thrown[0]!.to[v === 'cafe' ? 'out' : 'hit']).toBe(true) } expect(SWAP.throws).toBe(3) })
+  it('a hard flick at a table goes on the floor, at a wall it comes back', () => { for (const v of ['yard', 'cafe']) { const s = swapStart({act: ID.swap as never, seed: 2, level: 1, v}); s.phase = 'wall'; s.turn = 1; s.turnT = 0; swapInput(s, {k: 'down', p: {x: 0.5, y: 0.9}, t: 0}); swapInput(s, {k: 'move', p: {x: 0.5, y: 0.3}, t: 90}); swapInput(s, {k: 'up', p: {x: 0.5, y: 0.3}, t: 90}); expect(s.thrown[0]!.to[v === 'cafe' ? 'out' : 'hit']).toBe(true) } expect(SWAP.throws).toBe(1) })
+  it('the wall is only for a card that is still between them', () => { for (const [won, gave, wall] of [[5, 3, false], [4, 3, true], [0, 3, false], [2, 2, true]] as const) { const s = swapStart({act: ID.swap as never, seed: 2, level: 1}); s.phase = 'answer'; s.phaseT = 9; s.deal = SWAP.deals - 1; s.won = won; s.gave = gave; swapStep(s, 0.05); expect(s.phase, `${won} ${gave}`).toBe(wall ? 'walk' : 'end') } })
   it('the tap way finishes it', () => { let at = 0; const s = run(swapStart({act: ID.swap as never, seed: 6, level: 1}), swapStep, x => { if (x.t > at) { at = x.t + 0.45; swapTap(x) } }); expect(s.done).toBe(true); expect(SWAP_DEF.stars(s)).toBeGreaterThan(0) })
 })
 describe('the ball back', () => {
@@ -43,6 +64,14 @@ describe('the ball back', () => {
     tossInput(s, {k: 'down', p: a, aspect: 0.46}); tossInput(s, {k: 'move', p: b, aspect: 0.46}); tossInput(s, {k: 'up', p: b, aspect: 0.46}) }
   const lead = (s: TossS) => { const m = s.men[s.free]!, d = Math.hypot(m.tu - m.u, m.tv - m.v); let k = 0; for (let i = 0; i < 3; i++) { const to = {u: m.u + (m.tu - m.u) * k, v: m.v + (m.tv - m.v) * k}, T = arc(s, to).T; k = d ? Math.min(1, (1.9 * T) / d) : 0 } return {u: m.u + (m.tu - m.u) * k, v: m.v + (m.tv - m.v) * k} }
   it('to the raised arm, ahead of the run: six good ones and the goal he does not see', () => { for (const v of ['pitch', 'gate']) for (let seed = 1; seed < 9; seed++) { const s = run(tossStart({act: ID.toss as never, seed, level: 1, v}), tossStep, x => { if (x.phase === 'held' && alone(x, x.free) > 0.45 && x.t - x.heldAt > 0.35) pull(x, lead(x)) }); expect(s.done).toBe(true); expect(s.good, `${v}/${seed}`).toBeGreaterThanOrEqual(5); expect(TOSS_DEF.stars(s)).toBeGreaterThanOrEqual(2) } })
+  it('over the wall only behind the steward’s back: what he sees is his (the court, 26)', () => {
+    let seen = 0, behind = 0
+    for (let seed = 1; seed < 9; seed++) { const s = tossStart({act: ID.toss as never, seed, level: 1, v: 'gate'}); run(s, tossStep, x => { const g = x.guard!; x.men.forEach((m, i) => { if (alone(x, i) > 0) { behind++; expect((m.u - g.u) * g.dir, 'he looks the other way').toBeLessThanOrEqual(0) } }) }, 20) }
+    expect(behind).toBeGreaterThan(500)
+    const s = tossStart({act: ID.toss as never, seed: 3, level: 1, v: 'gate'}); let flew = false
+    run(s, tossStep, x => { if (x.phase === 'held' && !seen && x.t - x.heldAt > 0.3) { const g = x.guard!, i = x.men.findIndex((m, n) => (m.u - g.u) * g.dir > 0.4 && alone(x, n) <= 0); if (i >= 0) { pull(x, x.men[i]!); seen++; expect(x.flight?.seen).toBe(true) } } if (x.took && x.phase === 'after' && x.phaseT > 0.9 && !flew) { flew = true; const c = TOSS_DEF.cast(x).find(a => a.who === 'steward')!; expect(Math.abs(c.at.u - x.ball.u)).toBeLessThan(0.3); expect(c.pose.reachR).toBeTruthy(); expect(TOSS_DEF.say!(x)?.who).toBe('steward') } }, 25)
+    expect(flew).toBe(true); expect(s.lost).toBeGreaterThan(0); expect(s.good).toBe(0)
+  })
   it('to nobody in particular is nothing', () => { const s = run(tossStart({act: ID.toss as never, seed: 2, level: 1}), tossStep, x => { if (x.phase === 'held') pull(x, {u: -3, v: 3}) }); expect(TOSS_DEF.stars(s)).toBeLessThan(2); expect(s.goal).toBe(false) })
   it('a weak one goes into the wall', () => { const s = tossStart({act: ID.toss as never, seed: 1, level: 1, v: 'gate'}); expect(arc(s, {u: 0, v: 3}).short).toBe(true); expect(arc(s, {u: 0, v: TOSS.stepV}).short).toBe(false) })
   it('the tap way finishes it', () => { const s = run(tossStart({act: ID.toss as never, seed: 5, level: 1}), tossStep, x => { if (x.phase === 'held' && alone(x, x.free) > 0.4) tossTap(x) }); expect(TOSS_DEF.stars(s)).toBeGreaterThan(0) })

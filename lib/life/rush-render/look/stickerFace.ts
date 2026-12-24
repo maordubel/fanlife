@@ -6,6 +6,7 @@
  * years (the head is ink and plaster, no likeness), the FAN LIFE roundel, the ivory plate with his name, the code and the
  * wing on the foot. A canvas is painted at once with the frame and again when the pictures arrive.
  */
+import {headFont} from '../../type'
 import type {CardThing, StickerWing} from '@/lib/life/hood/things'
 
 /** the magazine's inks the sticker is printed in (app/magazine.css: --mag-ink, --mag-paper, --mag-muted) */
@@ -62,13 +63,13 @@ function paintDrawn(g: CanvasRenderingContext2D, c: CardThing, w: StickerWing, k
   const P = L.plate, parts = c.name.split(' '), first = parts.length > 1 ? parts.slice(0, -1).join(' ') : '', last = (parts.at(-1) ?? c.name).toUpperCase()
   g.fillStyle = PAPER; g.fillRect(P.x, P.y, P.w, P.h); g.strokeRect(P.x + 1, P.y + 1, P.w - 2, P.h - 2)
   g.textAlign = 'center'; g.textBaseline = 'alphabetic'
-  if (first) { g.fillStyle = MUTED; g.font = `600 ${5 * cq}px 'Oswald','Karantina',Impact,sans-serif`; g.fillText(first.toUpperCase(), P.x + P.w / 2, P.y + 8.5 * cq, P.w - 6 * cq) }
+  if (first) { g.fillStyle = MUTED; g.font = headFont(5 * cq); g.fillText(first.toUpperCase(), P.x + P.w / 2, P.y + 8.5 * cq, P.w - 6 * cq) }
   g.fillStyle = INK; const big = Math.min(15 * cq, (112 * cq) / Math.max(6, last.length))
-  g.font = `400 ${big}px 'Life Latin Head','Weekly Greek Caps','Life Hebrew Head',Impact,sans-serif`; g.fillText(last, P.x + P.w / 2, P.y + P.h - 3 * cq, P.w - 8 * cq)
+  g.font = headFont(big); g.fillText(last, P.x + P.w / 2, P.y + P.h - 3 * cq, P.w - 8 * cq)
   // the foot: the code on ink, the wing and the era
   const F = L.foot
-  if (c.code) { g.font = `400 ${6.2 * cq}px 'Life Latin Head','Weekly Greek Caps','Life Hebrew Head',Impact,sans-serif`; const tw = g.measureText(c.code).width + 5 * cq; g.fillStyle = INK; g.fillRect(F.x, F.y + 0.5 * cq, tw, F.h - cq); g.fillStyle = PAPER; g.textAlign = 'left'; g.fillText(c.code, F.x + 2.5 * cq, F.y + F.h - 2.2 * cq) }
-  g.fillStyle = w.on; g.textAlign = 'right'; g.font = `700 ${4.4 * cq}px 'Oswald',Impact,sans-serif`
+  if (c.code) { g.font = headFont(6.2 * cq); const tw = g.measureText(c.code).width + 5 * cq; g.fillStyle = INK; g.fillRect(F.x, F.y + 0.5 * cq, tw, F.h - cq); g.fillStyle = PAPER; g.textAlign = 'left'; g.fillText(c.code, F.x + 2.5 * cq, F.y + F.h - 2.2 * cq) }
+  g.fillStyle = w.on; g.textAlign = 'right'; g.font = headFont(4.4 * cq)
   g.fillText(`${w.name}${c.era ? ` · ${c.era}` : ''}`.toUpperCase(), F.x + F.w, F.y + F.h - 2.4 * cq, F.w * 0.62)
 }
 

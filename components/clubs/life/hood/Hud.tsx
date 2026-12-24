@@ -186,7 +186,7 @@ export function Hud(p: HudProps) {
         <div className={ui.glass + ' ' + ui.acts} data-touch={p.touch} role="toolbar" aria-label={w('hud.keys.title')}>
           {acts.map(id => (
             <button key={id} type="button" className={ui.act + ' min-h-tap'} data-act={id} data-id={id} data-state={id === 'cam' && p.cam === 'eyes' ? 'on' : id === 'talk' && !p.near ? 'locked' : id === 'sprint' && p.sprintOn ? 'on' : 'ready'}
-              aria-label={quietAct(id)} aria-pressed={id === 'cam' ? p.cam === 'eyes' : id === 'sprint' ? p.sprintOn : undefined} data-life={`hood-act-${id}`}
+              aria-label={quietAct(id) + (id === 'bag' && p.album?.hand ? ` · ${w('hood.album.chip.hand', {n: String(p.album.hand)})}` : '')} aria-pressed={id === 'cam' ? p.cam === 'eyes' : id === 'sprint' ? p.sprintOn : undefined} data-life={`hood-act-${id}`}
               onPointerDown={id === 'talk' || id === 'sprint' ? e => press(id, e) : undefined}
               onClick={id === 'talk' || id === 'sprint' ? (e => { if (e.detail === 0) press(id) }) : () => press(id)}
               {...(id === 'sprint' ? {onPointerUp: () => p.onSprint(false), onPointerLeave: () => p.onSprint(false), onPointerCancel: () => p.onSprint(false), onContextMenu: (e: RME) => e.preventDefault(), onKeyUp: (e: RKE) => { if (e.key === ' ' || e.key === 'Enter') p.onSprint(false) }} : {})}>
@@ -195,6 +195,7 @@ export function Hud(p: HudProps) {
               <Icon n={ICON[id]} />
               <span aria-hidden="true">{quietAct(id)}</span>
               <kbd aria-hidden="true">{HOTKEYS[id]}</kbd>
+              {id === 'bag' && !!p.album?.hand && <em key={p.album.hand} className={ui.inHand + ' ' + ui.onBag} aria-hidden="true">+{p.album.hand}</em>}
             </button>
           ))}
         </div>

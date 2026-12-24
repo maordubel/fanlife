@@ -52,7 +52,7 @@ export const ROUTE_SCENES: readonly PathScene[] = [
   /* R-WAY · the road: you are the one who knows which bus */
   ...route({code: 'R-WAY', age: 26, open: ['story:route:away', ...leans('away'), ...openedBy('R-WAY', 'JOB12', 'T09')], until: UNTIL.life, scenes: [
     ['S1', MATE, 'corner', [['the-board', [go('corner'), t('mate', 'seats')]], ['the-fund', [get('home', 'tin'), go('corner')]]],
-      [['group', [sf('R-WAY', 'role', 'organiser'), bond('mate', 2), coins(-2)]], ['rider', [sf('R-WAY', 'role', 'rider'), bond('mate', 3)]], ['stay', [sf('R-WAY', 'role', 'stayed'), rep(), bond('mate', 1)]]], [], 'four-journeys', 'four-journeys'],
+      [['group', [sf('R-WAY', 'role', 'organiser'), bond('mate', 2), coins(-2)]], ['rider', [sf('R-WAY', 'role', 'rider'), bond('mate', 3)]], ['stay', [sf('R-WAY', 'role', 'stayed'), rep(), bond('dad', 2)]]], [], 'four-journeys', 'programme-hunt'],
     ['S2', NEIGHBOUR, 'corner', [['the-stop', [go('corner'), t('neighbour', 'list')]], ['count-again', [get('kiosk', 'paper'), go('corner')]]],
       [['alt', [sf('R-WAY', 'late', 'alternative'), coins(-3), bond('neighbour', 3)]], ['guard', [sf('R-WAY', 'late', 'kept-list'), bond('neighbour', 1), rep()]], ['yield', [sf('R-WAY', 'late', 'yielded'), rep(2), bond('neighbour', 3)]]], [], 'four-journeys', null],
     ['S3', MATE, 'corner', [['the-sign', [go('pitch'), t('mate', 'delay')]], ['the-phone', [get('kiosk', 'phonecard'), go('corner')]]],
@@ -107,9 +107,9 @@ export const ROUTE_SCENES: readonly PathScene[] = [
   /* R-DIST · distance and return: you said you wanted less; nobody called it a punishment */
   ...route({code: 'R-DIST', age: 41, open: ['story:mate-drifted', ...openedBy('R-DIST', 'T03', 'T23')], until: UNTIL.life, scenes: [
     ['S1', MATE, 'corner', [['the-stop', [go('corner'), t('mate', 'saturday')]], ['a-short-walk', [go('pitch'), go('corner')]]],
-      [['slow', [sf('R-DIST', 'pace', 'slower'), bond('mate', 2)]], ['pause', [sf('R-DIST', 'pace', 'pause'), rep()]], ['open', [sf('R-DIST', 'pace', 'undecided'), rep(2)]]], [], 'four-journeys', 'four-journeys'],
+      [['slow', [sf('R-DIST', 'pace', 'slower'), bond('mate', 2)]], ['pause', [sf('R-DIST', 'pace', 'pause'), rep()]], ['open', [sf('R-DIST', 'pace', 'undecided'), rep(2)]]], [], 'four-journeys', 'keepsake-give'],
     ['S2', NEIGHBOUR, 'kiosk', [['the-crates', [go('kiosk'), t('neighbour', 'meantime')]], ['the-old-box', [get('home', 'tin'), go('kiosk')]]],
-      [['finish', [sf('R-DIST', 'meantime', 'finished-thing'), rep(2)]], ['people', [sf('R-DIST', 'meantime', 'with-people'), bond('neighbour', 3), rep()]], ['box', [sf('R-DIST', 'meantime', 'old-box'), rep(2)]]], [], 'who-was-there', 'keepsake-give'],
+      [['finish', [sf('R-DIST', 'meantime', 'finished-thing'), rep(2)]], ['people', [sf('R-DIST', 'meantime', 'with-people'), bond('neighbour', 3), rep()]], ['box', [sf('R-DIST', 'meantime', 'old-box'), rep(2)]]], [], 'who-was-there', 'crate-shift'],
     ['S3', MATE, 'home', [['his-table', [go('home'), t('mate', 'eat')]], ['bring-something', [get('kiosk', 'sandwich'), go('home')]]],
       [['dinner', [sf('R-DIST', 'dinner', 'dinner-only'), bond('mate', 3)]], ['night', [sf('R-DIST', 'dinner', 'match-evening'), sf('R-DIST', 'return', 'gradual'), bond('mate', 2), rep()]], ['decline', [sf('R-DIST', 'dinner', 'declined'), sf('R-DIST', 'return', 'none'), rep()]]], [], 'who-was-there', null],
     ['S4', NEIGHBOUR, 'ground', [['the-board', [go('ground'), t('neighbour', 'now')]], ['the-gate', [go('corner'), go('ground')]]],
@@ -118,7 +118,7 @@ export const ROUTE_SCENES: readonly PathScene[] = [
   /* R-OWNER · ownership in an alternate history: drawn in pencil, kept apart from the archive, never a real result */
   ...route({code: 'R-OWNER', age: 28, open: ['script:BUS.04:viable', ...openedBy('R-OWNER', 'JOB20')], until: UNTIL.midlife, scenes: [
     ['S1', ELDER, 'corner', [['the-window', [go('corner'), t('neighbour', 'pencil')]], ['the-ledger', [get('home', 'paper'), go('corner')]]],
-      [['enter', [sf('R-OWNER', 'branch', 'entered'), sf('R-OWNER', 'what-if', 'yes'), rep()]], ['supporter', [sf('R-OWNER', 'branch', 'supporter-business'), sf('R-OWNER', 'what-if', 'no'), coins(1)]], ['decline', [sf('R-OWNER', 'branch', 'declined'), sf('R-OWNER', 'what-if', 'no'), rep(2)]]], [], 'four-journeys', 'four-journeys'],
+      [['enter', [sf('R-OWNER', 'branch', 'entered'), sf('R-OWNER', 'what-if', 'yes'), rep()]], ['supporter', [sf('R-OWNER', 'branch', 'supporter-business'), sf('R-OWNER', 'what-if', 'no'), coins(1)]], ['decline', [sf('R-OWNER', 'branch', 'declined'), sf('R-OWNER', 'what-if', 'no'), rep(2)]]], [], 'four-journeys', 'kit-detective'],
     ['S2', MATE, 'kiosk', [['the-tools', [go('kiosk'), t('mate', 'team')]], ['the-partner', [t('kiosk', 'partner'), go('kiosk')]]],
       [['budget', [sf('R-OWNER', 'team', 'own-budget'), coins(-3), bond('mate', 2)]], ['partner', [sf('R-OWNER', 'team', 'partner'), bond('mate', 3), rep()]], ['stop', [sf('R-OWNER', 'team', 'stopped'), rep(2)]]], [], 'ticket-desk', null],
     ['S3', MATE, 'corner', [['the-crates', [get('kiosk', 'bag', 2), t('mate', 'monday')]], ['the-shutter', [go('kiosk'), go('corner')]]],

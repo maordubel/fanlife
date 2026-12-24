@@ -1,29 +1,29 @@
 /* Street secrets (StreetSignal) and the owner's Report (LifeReport): tokens and logical properties only. */
 .signal {
   position: absolute; inset-block-start: 22%; inset-inline: 0; margin-inline: auto; inline-size: fit-content; z-index: 65;
-  background: var(--lg-glass-solid); color: var(--lg-paper); border-radius: 12px; padding-inline: 10px; padding-block: 4px;
+  background: var(--strip); color: var(--lg-cream); border-radius: var(--r-2); padding: 8px 14px; font: var(--fw-body) var(--fs-5)/var(--lh-4) var(--lg-body);
   text-align: center; max-inline-size: min(22rem, 88vw); overflow-wrap: anywhere;
 }
-.btn { min-block-size: 48px; min-inline-size: 48px; padding-inline: 12px; }
-.dialog { margin: auto; padding: 18px; border-radius: 14px; background: var(--lg-glass-solid); color: var(--lg-paper); max-inline-size: min(24rem, 92vw); }
+.btn { min-block-size: 48px; min-inline-size: 48px; padding: 6px 14px; border: 0; border-radius: var(--r-3); background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); font: var(--fw-head) var(--fs-4)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; }
+.btn[type='submit'] { background: var(--lg-club); box-shadow: none; color: var(--lg-on-hot, var(--lg-on-accent)); }
+.dialog { margin: auto; padding: 18px; border-radius: var(--r-4); background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); max-inline-size: min(24rem, 92vw); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-block: 6px; }
 .range { inline-size: 100%; min-block-size: 48px; }
 /* a field says its own paper and ink: the words round it are cream, and the browser's field is white */
-.input, .panel textarea { inline-size: 100%; padding: 8px 10px; border: 1.5px solid var(--lg-ink); border-radius: 8px; background: var(--lg-paper); color: var(--lg-ink); font: inherit; }
+.input, .panel textarea { inline-size: 100%; padding: 8px 10px; border: 1.5px solid var(--lg-ink); border-radius: var(--r-2); background: var(--lg-paper); color: var(--lg-ink); font: inherit; }
 .input { display: block; min-block-size: 48px; margin-block: 6px; }
 :is(.input, .panel textarea)::placeholder { color: color-mix(in srgb, var(--lg-ink) 72%, var(--lg-paper)); opacity: 1; }
 
 .reportBtn {
   position: absolute; inset-block-start: calc(8px + var(--lg-safe-t, 0px)); inset-inline-end: calc(64px + var(--lg-safe-r, 0px)); z-index: 70;
-  min-block-size: 48px; min-inline-size: 48px; padding-inline: 10px; border-radius: 22px;
-  background: var(--lg-glass-solid); color: var(--lg-paper); border: 1px solid var(--lg-paper);
+  min-block-size: 48px; min-inline-size: 48px; padding: 6px 14px; border: 0; border-radius: var(--r-3); background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); font: var(--fw-head) var(--fs-4)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase;
 }
 .mark { position: absolute; inset: 0; z-index: 9998; cursor: crosshair; touch-action: none; }
 .markHint { position: absolute; inset-block-start: 12px; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 90vw;
-  background: var(--lg-glass-solid); color: var(--lg-paper); padding: 8px 12px; border-radius: 10px; }
-.pin { position: absolute; inline-size: 28px; block-size: 28px; margin-inline-start: -14px; margin-block-start: -14px; border-radius: 50%; border: 3px solid var(--lg-paper); box-shadow: 0 0 0 2px var(--lg-ink); pointer-events: none; }
+  background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); padding: 8px 12px; border-radius: var(--r-4); }
+.pin { position: absolute; inline-size: 28px; block-size: 28px; margin-inline-start: -14px; margin-block-start: -14px; border-radius: 50%; border: 3px solid var(--lg-paper); outline: 2px solid var(--lg-ink); pointer-events: none; }
 .panel { position: absolute; inset-block-end: calc(12px + var(--lg-safe-b, 0px)); inset-inline: 12px; margin-inline: auto; max-inline-size: 30rem; z-index: 9999;
-  background: var(--lg-glass-solid); color: var(--lg-paper); padding: 12px; border-radius: 14px; display: grid; gap: 8px; }
+  background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); padding: 12px; border-radius: var(--r-4); display: grid; gap: 8px; }
 .panel textarea { min-block-size: 88px; }
-.panel img { inline-size: 100%; block-size: auto; border-radius: 8px; }
+.panel img { inline-size: 100%; block-size: auto; border-radius: var(--r-2); }
 .shotWrap { position: relative; }

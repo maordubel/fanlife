@@ -12,8 +12,9 @@ import {DRAWER, beatOff, drawerWindow} from '../acts'
 import type {Pocket, PocketKind} from '../last'
 import {NEEDED, POCKET} from '../last'
 import type {Fx, Ink} from '../registry'
+import {clubOf} from './ground'
 import {LOOK} from './look'
-import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rad, room, rr, shade, tabletop, TAU, verdictMark, vignette, wood, type G} from './paint'
+import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rad, room, rr, shade, tabletop, texture, TAU, verdictMark, vignette, wood, type G} from './paint'
 
 export const drawerScene = {
   aspect: 0.8,
@@ -37,9 +38,9 @@ export const drawerScene = {
         g.save(); g.translate(dx, dy - fh / 2 - 30 * u)
         const t = s.thing
         if (t === 'stub') { paper(g, 0, 0, 150 * u, 64 * u, {rot: -0.1, color: mix(LOOK.paper, LOOK.glowSoft, 0.25)}); g.strokeStyle = alpha(LOOK.inkDark, 0.6); g.setLineDash([4 * u, 4 * u]); g.beginPath(); g.moveTo(40 * u, -30 * u); g.lineTo(46 * u, 30 * u); g.stroke(); g.setLineDash([]) }
-        else if (t === 'badge') { disc(g, 0, 0, 40 * u, LOOK.brass); disc(g, 0, 0, 32 * u, ink.accent); disc(g, 0, 0, 12 * u, LOOK.paper) }
+        else if (t === 'badge') { disc(g, 0, 0, 40 * u, LOOK.brass); disc(g, 0, 0, 32 * u, clubOf(ink)); disc(g, 0, 0, 12 * u, LOOK.paper) }
         else if (t === 'photo') { paper(g, 0, 0, 140 * u, 100 * u, {rot: 0.08}); g.fillStyle = mix(LOOK.paperDark, LOOK.inkDark, 0.3); g.fillRect(-60 * u, -40 * u, 120 * u, 70 * u) }
-        else { g.fillStyle = ink.accent; g.beginPath(); g.moveTo(-70 * u, -30 * u); g.lineTo(80 * u, 0); g.lineTo(-70 * u, 30 * u); g.closePath(); g.fill() }
+        else { g.fillStyle = clubOf(ink); g.beginPath(); g.moveTo(-70 * u, -30 * u); g.lineTo(80 * u, 0); g.lineTo(-70 * u, 30 * u); g.closePath(); g.fill() }
         g.restore()
       }
     } else { g.fillStyle = LOOK.shadow; g.fillRect(W * 0.1, H * 0.335, W * 0.8, 6 * u) }
@@ -82,7 +83,7 @@ function thing(g: G, kind: PocketKind, x: number, y: number, r: number, ink: Ink
     for (const [a, c] of [[0.4, LOOK.brass], [1.1, LOOK.chrome]] as const) { g.save(); g.rotate(a); g.fillStyle = c; rr(g, -r * 0.1, -r * 0.1, r * 0.9, r * 0.2, r * 0.06); g.fill(); disc(g, 0, 0, r * 0.22, c); for (let k = 0; k < 3; k++) g.fillRect(r * (0.45 + k * 0.14), r * 0.08, r * 0.07, r * 0.12); g.restore() }
   } else if (kind === 'ticket') {
     g.fillStyle = mix(LOOK.paper, LOOK.glowSoft, 0.25); rr(g, -r * 0.7, -r * 0.35, r * 1.4, r * 0.7, r * 0.06); g.fill(); noShadow(g)
-    g.fillStyle = ink.accent; g.fillRect(-r * 0.7, -r * 0.35, r * 0.35, r * 0.7); g.strokeStyle = alpha(LOOK.inkDark, 0.6); g.setLineDash([r * 0.06, r * 0.05]); g.lineWidth = r * 0.03; g.beginPath(); g.moveTo(-r * 0.32, -r * 0.35); g.lineTo(-r * 0.32, r * 0.35); g.stroke(); g.setLineDash([])
+    g.fillStyle = clubOf(ink); g.fillRect(-r * 0.7, -r * 0.35, r * 0.35, r * 0.7); g.strokeStyle = alpha(LOOK.inkDark, 0.6); g.setLineDash([r * 0.06, r * 0.05]); g.lineWidth = r * 0.03; g.beginPath(); g.moveTo(-r * 0.32, -r * 0.35); g.lineTo(-r * 0.32, r * 0.35); g.stroke(); g.setLineDash([])
     for (let k = 0; k < 3; k++) { g.fillStyle = alpha(LOOK.inkDark, 0.7); g.fillRect(-r * 0.2, -r * 0.18 + k * r * 0.16, r * (0.6 - k * 0.12), r * 0.06) }
   } else if (kind === 'card') {
     g.fillStyle = LOOK.inkBlue; rr(g, -r * 0.6, -r * 0.4, r * 1.2, r * 0.8, r * 0.08); g.fill(); noShadow(g)
@@ -90,7 +91,7 @@ function thing(g: G, kind: PocketKind, x: number, y: number, r: number, ink: Ink
     for (let k = 0; k < 3; k++) { g.fillStyle = alpha(LOOK.paper, 0.8); g.fillRect(-r * 0.05, -r * 0.22 + k * r * 0.16, r * 0.5, r * 0.06) }
     disc(g, r * 0.4, r * 0.25, r * 0.1, LOOK.brassHi)
   } else if (kind === 'token') {
-    g.fillStyle = ink.accent; g.beginPath(); for (let k = 0; k < 12; k++) { const a = k * TAU / 12, rr2 = k % 2 ? r * 0.3 : r * 0.5; g[k ? 'lineTo' : 'moveTo'](Math.cos(a) * rr2, Math.sin(a) * rr2) } g.closePath(); g.fill(); noShadow(g)
+    g.fillStyle = clubOf(ink); g.beginPath(); for (let k = 0; k < 12; k++) { const a = k * TAU / 12, rr2 = k % 2 ? r * 0.3 : r * 0.5; g[k ? 'lineTo' : 'moveTo'](Math.cos(a) * rr2, Math.sin(a) * rr2) } g.closePath(); g.fill(); noShadow(g)
     disc(g, 0, 0, r * 0.2, LOOK.paper); g.strokeStyle = LOOK.brassHi; g.lineWidth = r * 0.05; g.beginPath(); g.arc(0, 0, r * 0.55, 0, TAU); g.stroke()
   } else if (kind === 'umbrella') {
     g.fillStyle = LOOK.inkDark; g.beginPath(); g.moveTo(-r * 0.9, -r * 0.1); g.lineTo(r * 0.6, -r * 0.18); g.lineTo(r * 0.6, r * 0.18); g.lineTo(-r * 0.9, r * 0.1); g.closePath(); g.fill(); noShadow(g)
@@ -118,14 +119,19 @@ export const pocketScene = {
     if (kn > 0) for (let k = 0; k < 3; k++) { g.strokeStyle = alpha(LOOK.paper, kn * (1 - k * 0.25)); g.lineWidth = 4 * u; g.beginPath(); g.arc(W * 0.92, H * 0.3, (30 + k * 22 + (1 - kn) * 20) * u, Math.PI * 0.6, Math.PI * 1.4); g.stroke() }
     // the coat: wool, its pocket open; it lights up while a thing is held over the table
     const c = {x: W * POCKET.at.x, y: H * POCKET.at.y}
-    shade(g, 30 * u, 16 * u, 0.6); g.fillStyle = LOOK.wool; g.beginPath(); g.moveTo(c.x - 140 * u, c.y - 260 * u); g.lineTo(c.x + 120 * u, c.y - 260 * u); g.lineTo(c.x + 150 * u, H); g.lineTo(c.x - 170 * u, H); g.closePath(); g.fill(); noShadow(g)
-    g.strokeStyle = alpha(LOOK.shadow, 0.15); g.lineWidth = 2 * u; for (let k = 0; k < 40; k++) { const y = c.y - 260 * u + k * 16 * u; g.beginPath(); g.moveTo(c.x - 170 * u, y); g.lineTo(c.x + 150 * u, y + 6 * u); g.stroke() }
-    for (let k = 0; k < 3; k++) disc(g, c.x - 150 * u, c.y - 200 * u + k * 110 * u, 12 * u, LOOK.bakeliteHi)
+    const coat = () => { g.beginPath(); g.moveTo(c.x - 34 * u, c.y - 300 * u); g.quadraticCurveTo(c.x - 120 * u, c.y - 280 * u, c.x - 150 * u, c.y - 200 * u); g.quadraticCurveTo(c.x - 160 * u, c.y + 60 * u, c.x - 176 * u, c.y + 560 * u); g.lineTo(c.x + 190 * u, c.y + 560 * u); g.quadraticCurveTo(c.x + 178 * u, c.y, c.x + 160 * u, c.y - 200 * u); g.quadraticCurveTo(c.x + 130 * u, c.y - 280 * u, c.x + 44 * u, c.y - 300 * u); g.closePath() }
+    shade(g, 34 * u, 18 * u, 0.65); coat(); g.fillStyle = LOOK.coat1; g.fill(); noShadow(g); g.save(); coat(); g.clip()
+    texture(g, '/life/town/tex/fabric/denim.webp', c.x - 180 * u, c.y - 300 * u, 380 * u, 860 * u, 0.7, 'overlay')
+    g.fillStyle = lin(g, c.x - 170 * u, 0, c.x + 180 * u, 0, [[0, alpha(LOOK.white, 0.16)], [0.4, alpha(LOOK.white, 0)], [1, alpha(LOOK.shadow, 0.45)]]); g.fillRect(c.x - 180 * u, c.y - 300 * u, 380 * u, 860 * u)
+    // folds, the front edge with its buttons, the collar
+    g.lineCap = 'round'; for (const [a, b, d] of [[-120, -150, 260], [120, -170, 300], [60, 130, 420], [-60, 150, 460]] as const) { g.strokeStyle = alpha(LOOK.shadow, 0.28); g.lineWidth = 12 * u; g.beginPath(); g.moveTo(c.x + a * u, c.y + b * u); g.quadraticCurveTo(c.x + (a * 0.8) * u, c.y + (b + d) / 2 * u, c.x + a * 1.1 * u, c.y + d * u); g.stroke() }
+    g.strokeStyle = alpha(LOOK.shadow, 0.5); g.lineWidth = 4 * u; g.beginPath(); g.moveTo(c.x - 128 * u, c.y - 290 * u); g.lineTo(c.x - 134 * u, c.y + 560 * u); g.stroke(); g.restore()
+    for (let k = 0; k < 4; k++) disc(g, c.x - 150 * u, c.y - 180 * u + k * 120 * u, 10 * u, rad(g, c.x - 153 * u, c.y - 184 * u + k * 120 * u, 1, 12 * u, [[0, LOOK.brassHi], [1, LOOK.brassDark]]))
     // the pocket: a dark mouth with a flap, the things already in it peeking out
     const inn = s.items.filter(k => k.in)
     g.fillStyle = LOOK.shadow; rr(g, c.x - 100 * u, c.y - 30 * u, 200 * u, 110 * u, 16 * u); g.fill()
     inn.forEach((k, i) => thing(g, k.kind, c.x - 70 * u + i * 35 * u, c.y - 6 * u, 40 * u, ink, k.id, 0))
-    g.fillStyle = mix(LOOK.wool, LOOK.shadow, 0.2); rr(g, c.x - 104 * u, c.y + 10 * u, 208 * u, 80 * u, 12 * u); g.fill()
+    g.fillStyle = mix(LOOK.coat1, LOOK.white, 0.1); shade(g, 8, 4, 0.5); rr(g, c.x - 104 * u, c.y + 10 * u, 208 * u, 80 * u, 12 * u); g.fill(); noShadow(g)
     g.strokeStyle = alpha(LOOK.paper, 0.35); g.setLineDash([6 * u, 5 * u]); g.lineWidth = 2 * u; rr(g, c.x - 96 * u, c.y + 16 * u, 192 * u, 68 * u, 10 * u); g.stroke(); g.setLineDash([])
     if (s.held !== null) { g.strokeStyle = alpha(ink.accent, 0.6 + 0.3 * Math.sin(now * 6)); g.lineWidth = 5 * u; rr(g, c.x - 110 * u, c.y - 40 * u, 220 * u, 130 * u, 20 * u); g.stroke() }
     // five places: pips on the flap

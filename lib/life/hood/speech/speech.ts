@@ -13,7 +13,7 @@ import type {TalkGesture, TalkMood} from '../talk'
 
 export type Voice = 'talk' | 'whisper' | 'shout' | 'chant' | 'phone' | 'radio' | 'thought' | /** the teller: words low on the picture, nobody's bubble */ 'aside'
 export type Beat = {
-  /** a person of the street or the cast book, `hero`, `n` (the teller), or `crowd` (a voice with no face) */ who: string
+  /** a person of the street or the cast book, `hero`, `n` (the teller), `crowd` (a voice with no face), or `them`: whoever the script gives the line to */ who: string
   /** the words key, or `text` when the line was split from one that is not rewritten yet */ key?: string; text?: string
   as?: Voice; mood?: TalkMood; gesture?: TalkGesture
   /** `close` cuts to the hero's own face; `two` is the face that speaks */ shot?: 'two' | 'close'
@@ -67,7 +67,8 @@ export function splitLine(text: string): string[] {
     if (at < 0) return [s]
     return [...cut(s.slice(0, at).replace(/\s+[–—-]?\s*$/, m => /[–—-]/.test(m) ? m.trimEnd() : '')), ...cut(s.slice(at).trim())]
   }
-  for (const s of t.split(/(?<=[.!?…;·])\s+/u)) for (const p of cut(s)) {
+  // (no lookbehind: an iPhone before 16.4 cannot read a file that holds one)
+  for (const s of t.replace(/([.!?…;·])\s+/gu, '$1\u0000').split('\u0000')) for (const p of cut(s)) {
     const last = out[out.length - 1]
     // two very short sentences are one breath ("Count them. Two.")
     if (last && wordsOf(last) + wordsOf(p) <= 5 && fits(`${last} ${p}`)) out[out.length - 1] = `${last} ${p}`; else out.push(p)

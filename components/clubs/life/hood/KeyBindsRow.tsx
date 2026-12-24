@@ -17,10 +17,10 @@ export function KeyBindsRow({w, binds, onChange}: {w: (k: string) => string; bin
       <h2 id="hood-keys-head" className={css.lgKicker}>{w('hood.keys.title')}</h2>
       {KEY_ACTIONS.map(a => (
         <div key={a} className={css.lgRow}><span>{w(`hood.keys.${a}`)}</span>
-          <button type="button" className="min-h-tap" aria-live="polite" onClick={() => setWait(a)} data-life={`hood-keys-${a}`}>{wait === a ? w('hood.keys.press') : `${keyName(boundTo(binds, a))} · ${w('hood.keys.change')}`}</button>
+          <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" aria-live="polite" onClick={() => setWait(a)} data-life={`hood-keys-${a}`}>{wait === a ? w('hood.keys.press') : `${keyName(boundTo(binds, a))} · ${w('hood.keys.change')}`}</button>
         </div>
       ))}
-      <div className={css.lgRow}><button type="button" className="min-h-tap" onClick={() => onChange({})} data-life="hood-keys-reset">{w('hood.keys.reset')}</button></div>
+      <div className={css.lgRow}><button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" onClick={() => onChange({})} data-life="hood-keys-reset">{w('hood.keys.reset')}</button></div>
       <p className={css.lgNote}>{w('hood.keys.note')}</p>
     </section>
   )

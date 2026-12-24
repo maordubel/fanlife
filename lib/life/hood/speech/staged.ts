@@ -8,11 +8,13 @@
  */
 import type {TalkScript} from '../talk'
 import type {Act, Beat, Prop} from './speech'
+import {LINES} from './staged-lines'
 
 export type Answer = {/** what he says, in his words */ key: string; /** something he does instead of saying it */ act?: Act; prop?: Prop; /** how he says it */ as?: Beat['as']; /** what comes back before it takes effect */ reply?: readonly Beat[]}
 const b = (who: string, key: string, o: Partial<Beat> = {}): Beat => ({who, key: `sp.${key}`, ...o})
 
 export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
+  ...LINES,
   /* ── the opening, at home: his bed, and a voice through the wall that gives him somewhere to be ── */
   'wk.bed|b1|l0': [b('hero', 'bed.1', {as: 'thought'}), b('hero', 'bed.2', {as: 'thought', cut: true}), b('dad', 'bed.3', {as: 'shout', over: true}), b('hero', 'bed.4', {as: 'thought'})],
   /* the radio (OPEN.02): the match is on, the voice drowns, and Dad runs out of hands */
@@ -22,6 +24,20 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   'story.s.open-radio.sill': [b('dad', 'sill.1', {gesture: 'point', mood: 'warm'}), b('hero', 'sill.2', {}), b('dad', 'sill.3', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
   'story.m.open-radio.c': [b('radio', 'cable.1', {as: 'radio', cut: true}), b('dad', 'cable.2', {as: 'shout', over: true, mood: 'surprised', gesture: 'point'}), b('dad', 'cable.3', {mood: 'worried'})],
   'story.s.open-radio.end': [b('dad', 'found.1', {as: 'whisper', mood: 'surprised', gesture: 'nod'}), b('dad', 'found.2', {mood: 'smile'}), b('hero', 'found.3', {shot: 'close'}), b('dad', 'found.4', {as: 'whisper', mood: 'proud', gesture: 'ruffle', shot: 'close'})],
+
+  /* ── the night on the roof (chapter 5): one radio, one building, and the only one light enough to climb. In both lives; Dad comes home wet in the first ── */
+  'story.m.hta-the-roof.offer': [b('radio', 'roof.1', {as: 'radio', cut: true}), b('neighbour', 'roof.2', {as: 'shout', over: true, mood: 'worried', gesture: 'open'}), b('neighbour', 'roof.3', {mood: 'worried', gesture: 'point'}), b('hero', 'roof.4', {shot: 'close'}), b('neighbour', 'roof.5', {mood: 'worried', gesture: 'shrug'}), b('neighbour', 'roof.6', {as: 'whisper', mood: 'smile', gesture: 'shoulder', shot: 'two'})],
+  'story.m.hta-the-roof.again': [b('neighbour', 'roof.again.1', {mood: 'worried', gesture: 'point'}), b('neighbour', 'roof.again.2', {mood: 'smile', gesture: 'shrug'})],
+  'story.s.hta-the-roof.ladder': [b('neighbour', 'roof.ladder.1', {mood: 'warm'}), b('hero', 'roof.ladder.2', {shot: 'close'}), b('neighbour', 'roof.ladder.3', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.s.hta-the-roof.tape': [b('mate', 'roof.tape.1', {as: 'whisper', mood: 'worried', gesture: 'shrug'}), b('hero', 'roof.tape.2', {}), b('mate', 'roof.tape.3', {mood: 'worried', gesture: 'point'})],
+  'story.s.hta-the-roof.end': [b('neighbour', 'roof.end.1', {mood: 'warm', gesture: 'shoulder'}), b('neighbour', 'roof.end.2', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
+  'story.m.hta-the-roof.c': [b('hero', 'roof.c.1', {as: 'thought', shot: 'close'}), b('dad', 'roof.c.2', {as: 'whisper', mood: 'smile', shot: 'two'})],
+  'story.m.pao-the-roof.offer': [b('radio', 'roof.1', {as: 'radio', cut: true}), b('neighbour', 'roof.2', {as: 'shout', over: true, mood: 'worried', gesture: 'open'}), b('neighbour', 'roof.3b', {mood: 'worried', gesture: 'point'}), b('hero', 'roof.4', {shot: 'close'}), b('neighbour', 'roof.5', {mood: 'worried', gesture: 'shrug'}), b('neighbour', 'roof.6', {as: 'whisper', mood: 'smile', gesture: 'shoulder', shot: 'two'})],
+  'story.m.pao-the-roof.again': [b('neighbour', 'roof.again.1', {mood: 'worried', gesture: 'point'}), b('neighbour', 'roof.again.2', {mood: 'smile', gesture: 'shrug'})],
+  'story.s.pao-the-roof.ladder': [b('neighbour', 'roof.ladder.1', {mood: 'warm'}), b('hero', 'roof.ladder.2', {shot: 'close'}), b('neighbour', 'roof.ladder.3', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.s.pao-the-roof.tape': [b('mate', 'roof.tape.1', {as: 'whisper', mood: 'worried', gesture: 'shrug'}), b('hero', 'roof.tape.2', {}), b('mate', 'roof.tape.3', {mood: 'worried', gesture: 'point'})],
+  'story.s.pao-the-roof.end': [b('neighbour', 'roof.end.1', {mood: 'warm', gesture: 'shoulder'}), b('neighbour', 'roof.end.2', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
+  'story.m.pao-the-roof.c': [b('hero', 'roof.mum.1', {as: 'thought', shot: 'close'}), b('hero', 'roof.mum.2', {as: 'thought'})],
 
   /* ── with Dad, on the way to a match (S1E3): two tickets, a hand, a place to meet, and the song that is already on ── */
   'story.m.the-way-in.offer': [b('dad', 'two.1', {mood: 'smile', gesture: 'give', prop: 'ticket'}), b('hero', 'two.2', {}), b('dad', 'two.3', {mood: 'smile', gesture: 'shrug'}), b('hero', 'two.4', {as: 'whisper', shot: 'close'}), b('dad', 'two.5', {mood: 'proud', gesture: 'shoulder', shot: 'two'})],
@@ -68,5 +84,7 @@ export const STAND_TALKS: readonly string[] = ['derby:chant']
 
 /** the beats of a line, or null when it has not been rewritten */
 export const stagedBeats = (key: string): readonly Beat[] | null => STAGED[key] ?? null
+/** the same beats, with `them` made the person the script gives this line to */
+export const spokenBy = (beats: readonly Beat[], who: string): readonly Beat[] => beats.map(x => x.who === 'them' ? {...x, who} : x)
 /** is this whole conversation rewritten: every line it can say */
 export const isStaged = (s: TalkScript): boolean => Object.values(s.nodes).every(n => !!STAGED[n.line])

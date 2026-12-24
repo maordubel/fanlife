@@ -15,7 +15,7 @@ import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, STAND_IN, type Cast
 import {reachTwoBone} from './ik'
 import {LAP, STEP_L, STEP_R} from './cloth'
 import {mouthOf} from './mouth'
-import {MOOD_ROWS, speak, U, UNITS} from './face'
+import {HELD_FACE, MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
 import {BIKE} from '../wheels'
@@ -858,7 +858,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // everybody who is drawn stands on a soft shadow (nearest first, at most SHADOW_CAP)
       let n = 0
       for (const h of order) {
-        if (n >= SHADOW_CAP || h.dist >= 1e8 || h.o.noBlob || lensHidden(h.root)) continue
+        if (n >= SHADOW_CAP || h.dist >= 1e8 || h.o.noBlob || h.root.userData.noFloor || lensHidden(h.root)) continue // (nothing under his feet: on a ladder, off an edge)
         h.root.getWorldPosition(sp); if (sp.distanceTo(eye) > (x.lite ? 40 : 70)) continue
         const w = h.o.height * (x.streetLight ? h.o.child ? 0.86 : 0.7 : h.o.child ? 0.46 : 0.4) // (in the real streets the shoes covered nearly all of it)
         sp.y += x.streetLight ? FOOT_SHADOW.street : FOOT_SHADOW.room; sq.setFromAxisAngle(up, h.root.rotation.y); ss.set(w, 1, w * 0.8)
@@ -959,6 +959,22 @@ function gripBars(h: Human, s: 'l' | 'r', w: number): void {
   hand.quaternion.slerp(rideP.multiply(rideQ).multiply(q), w)
 }
 const LEGS = [['l', 1, 0], ['r', -1, Math.PI]] as const
+
+/** a hand from the lens the neck of a shirt lies over the skin (a centimetre toward us): the two were cut to be seen from across a road */
+function nearFace(h: Human, on: boolean): void {
+  if (!h.model) return
+  h.model.userData.near = on
+  h.model.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && (o === h.worn || /tint_top|tint_trim|_clothes/.test(m.name))) { m.polygonOffset = on; m.polygonOffsetFactor = on ? -2 : 0; m.polygonOffsetUnits = on ? -24000 : 0 } })
+}
+
+/** a lens stands close before his face (acts/face.ts): the body is moved under its own feet until his eyes are there, a boy's or a man's; before the hands reach */
+function toEyes(h: Human, at: {y: number; z: number}, k: number): void {
+  const l = h.b.eye_l, r = h.b.eye_r, m = h.model; if (!l || !r || !m) return
+  h.root.updateWorldMatrix(true, false); m.updateMatrixWorld(true)
+  h.root.worldToLocal(l.getWorldPosition(v1).lerp(r.getWorldPosition(v2), 0.5))
+  const q = m.userData.toEyes ? k : 1; m.userData.toEyes = true
+  m.position.x -= v1.x * q; m.position.y += (at.y / h.scale - v1.y) * q; m.position.z += (at.z / h.scale - v1.z) * q; HELD_FACE.raised = m.position.y * h.scale
+}
 
 /** the arms' scratch: one pose, one want, filled for whoever is posed (nothing is made per frame) */
 const HOLD = newHold(), HOLD_IN: HoldIn = {t: 0, phase: 0, seed: 0, g: 0, yaw: 0, beat: 1, drum: false}
@@ -1117,7 +1133,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     heroCarriage(h, CIN, turnHero); turning = null }
   // the eyes get there before the head, and are never quite still
   if (live) { S.sac -= dt; if (S.sac < 0) { S.sac = 0.5 + Math.random() * (st.gaze ? 2.4 : 1.5); const r = st.gaze ? 0.12 : 0.45; S.sx = (Math.random() - 0.5) * 2 * r; S.sy = (Math.random() - 0.5) * r } }
-  const ex = clamp((st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
+  // the act where he holds his own face straight: a lens waits for his eyes, and parts of his face are held (face.ts HELD_FACE)
+  const wired = h.o.hero && HELD_FACE.left > 0; if (wired) HELD_FACE.left--
+  const ex = clamp((wired ? HELD_FACE.eyeX : st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(wired ? HELD_FACE.eyeY : st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
   turn(h, 'eye_l', ey, ex, 0); turn(h, 'eye_r', ey, ex, 0)
 
   for (const l of h.lap) l.inf[l.i] = l.inf[l.i]! + ((sit ? 1 : 0) - l.inf[l.i]!) * ez(6)
@@ -1125,6 +1143,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     const gap = z(h.b.thigh_l, h.b.calf_l) - z(h.b.thigh_r, h.b.calf_r); for (const l of h.lap) { l.inf[l.l] = sit ? 0 : Math.max(0, gap); l.inf[l.r] = sit ? 0 : Math.max(0, -gap) } }
   /* the feet on the ground, the hands where they belong, and nothing of him inside himself */
   const R = st.reach, L = st.reachL, rig = h.rig
+  if (!(wired && HELD_FACE.eyes) && h.model.userData.toEyes) { h.model.userData.toEyes = false; h.model.position.set(0, 0, 0) }
+  for (const x of h.scarf ?? []) if (wired && HELD_FACE.bare) { x.userData.was ??= x.visible; x.visible = false } else if (x.userData.was !== undefined) { x.visible = x.userData.was as boolean; delete x.userData.was }
   if (cy) ridesHands(h, st, cy, R, L, dt, live)
   else if (rig) {
     h.root.updateWorldMatrix(true, false); h.model.updateWorldMatrix(false, false)
@@ -1145,6 +1165,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       HOLD_IN.beat = hold === 'watch' ? idleBeat(tb, phase0, 9, 0.22) : hold === 'camera' ? idleBeat(tb, phase0, 12, 0.28) : 1
       layHold(HOLD, hold, rig.A, HOLD_IN); if (hold === 'shrug') holdW = ov?.ik ? ov.ik / 0.6 : 0
     }
+    // a lens that waits for his eyes moves the whole body to it, once he stands and before his hands reach (acts/face.ts)
+    if (wired && HELD_FACE.eyes) { toEyes(h, HELD_FACE.eyes, ez(4)); h.model.updateMatrixWorld(true) }
     const lap = sit && !st.ride && !gest && !cheer && !st.busy && upName === 'ual_sit_idle'
     const k = rig.A.k
     for (const s of SIDES) {
@@ -1234,9 +1256,11 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     FACE[i] = v
   }
   if (sk > 0) { speak(FACE, t, S.seed, sk); mouthOpen += 0.2 }
-  for (let i = 0; i < FACE.length; i++) { const ch = h.morph[i]!; if (!ch.length) continue; const v = clamp(FACE[i]!, 0, 1); for (let k = 0; k < ch.length; k++) ch[k]!.inf[ch[k]!.i] = v }
+  if (wired) { for (let i = 0; i < FACE.length; i++) if (HELD_FACE.row[i]! >= 0) FACE[i] = HELD_FACE.row[i]!; mouthOpen = FACE[U.jawOpen]! }
+  for (let i = 0; i < FACE.length; i++) { const ch = h.morph[i]!; if (!ch.length) continue; const v = clamp(FACE[i]!, 0, wired ? 1.4 : 1); for (let k = 0; k < ch.length; k++) ch[k]!.inf[ch[k]!.i] = v }
   const teeth = mouthOpen > 0.06
   for (let i = 0; i < h.mouth.length; i++) h.mouth[i]!.visible = teeth
+  if (!!wired !== !!h.model?.userData.near) nearFace(h, !!wired)
 
   /* what hangs on him comes after him */
   const k = clamp(sp / 6, 0, 1.2)
