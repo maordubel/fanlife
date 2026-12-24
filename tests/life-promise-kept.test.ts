@@ -149,7 +149,7 @@ describe('The promise is a whole matchday on a big match of the archive', () => 
 describe('The promise, played for every club, every way, every version', () => {
   it('the clubs are every club whose life holds it', () => { expect(CLUBS.length).toBeGreaterThanOrEqual(12) })
   for (const club of CLUBS) {
-    it(`${club}: each way lands the version he prepared for and keeps the two stubs`, () => {
+    it(`${club}: each way lands the version he prepared for, and a stub comes home only where one was torn`, () => {
       const versions = versionsFor(ID)
       expect(versions).toEqual(['inside', 'gate', 'witness'])
       for (const v of versions) for (const a of m.approaches) {
@@ -158,7 +158,8 @@ describe('The promise, played for every club, every way, every version', () => {
         expect(got, `${club} ${v}/${a.id}`).not.toBeNull()
         expect(got!.was, `${club} ${v}/${a.id}`).toBe(v)
         expect(got!.chose, `${club} ${v}/${a.id}`).toBe(a.id === 'the-final' ? 'pair' : a.id === 'the-promise' ? 'door' : 'seat')
-        expect(got!.keeps, `${club} ${v}/${a.id}`).toContain('two-tickets')
+        // a stub is torn at a turnstile: both of theirs inside, only the mate's when he heard it from behind the counter, none at the gate
+        expect(got!.keeps.includes('two-tickets'), `${club} ${v}/${a.id} stubs`).toBe(v !== 'gate')
         // what the card says is the night he had: two stubs and the whistle only inside
         // and he ends where the card says he was: at the barrier only inside; at the gate outside the wall; behind the counter
         expect(NIGHT_PLACE[v]).toBe(v === 'inside' ? 'barrier' : v === 'gate' ? 'ground' : 'kiosk')

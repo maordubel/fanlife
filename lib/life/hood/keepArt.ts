@@ -17,7 +17,7 @@ export type Look =
   | 'sticker' | 'album' | 'packet' | 'cassette' | 'phone' | 'lanyard' | 'whistle' | 'bib' | 'cloth' | 'thread' | 'coin' | 'wallet' | 'cup' | 'trophy' | 'medal'
   | 'map' | 'badge' | 'sketch' | 'poster' | 'box' | 'book' | 'sign' | 'chalk' | 'wall' | 'chip' | 'sheet' | 'coat' | 'headphones' | 'adaptor' | 'tray' | 'radio' | 'battery' | 'bag'
   | 'suitcase' | 'bottle' | 'food' | 'seeds' | 'cake' | 'paint' | 'tape' | 'cutout' | 'patch' | 'rings' | 'seat' | 'clock' | 'bracket' | 'drum' | 'megaphone' | 'mic' | 'ball' | 'boots'
-  | 'cap' | 'flare' | 'torch' | 'guitar' | 'pen' | 'camera' | 'tv' | 'laptop' | 'flask' | 'parcel' | 'glasses' | 'tools' | 'pot' | 'ladder' | 'bucket' | 'crate' | 'disc' | 'shoes'
+  | 'cap' | 'flare' | 'torch' | 'guitar' | 'pen' | 'camera' | 'tv' | 'laptop' | 'flask' | 'parcel' | 'glasses' | 'tools' | 'pot' | 'plate' | 'ladder' | 'bucket' | 'crate' | 'disc' | 'shoes'
   | 'nothing'
 /** how a ticket was made in its years: paper with a printed number, card with a bar code, a code on a phone */
 export type Era = 'paper' | 'barcode' | 'phone'
@@ -102,7 +102,7 @@ export const ITEM_ART: Readonly<Record<string, Art>> = {
   coin: a('coin'), paper: a('newspaper'),
 }
 /** the bag's own slots (bag.ts) */
-const SLOT_ART: Readonly<Record<string, Art>> = {scarf: a('scarf'), 'dads-scarf': a('scarf', 'old'), ticket: a('stub', 'match'), pass: a('lanyard', 'press'), bag: a('bag'), batteries: a('battery', undefined, {n: 2})}
+const SLOT_ART: Readonly<Record<string, Art>> = {scarf: a('scarf'), 'dads-scarf': a('scarf', 'old'), ticket: a('ticket', 'match'), pass: a('lanyard', 'press'), bag: a('bag'), batteries: a('battery', undefined, {n: 2})}
 
 /** the things named while playing: a player's signature (drama/players.ts), a great night's stub and its back page (drama/great.ts) */
 const FAMILY: readonly (readonly [RegExp, Art])[] = [
@@ -116,16 +116,16 @@ export const bagArt = (id: string): Art | null => id.startsWith('keep:') ? keepA
 
 /** the make of a ticket in a year: the bar code came to the turnstiles in the late nineties, the phone in the late tens */
 export const eraOf = (year: number | null | undefined): Era => (!year || year < 1997 ? 'paper' : year < 2017 ? 'barcode' : 'phone')
-/** a thing that was torn, folded or kept in the Box was paper in his hand, whatever the year: only a ticket still to be shown lives on a phone */
-export const eraFor = (art: Art, year: number | null | undefined): Era => art.era ?? (eraOf(year) === 'phone' && (art.look !== 'ticket' || art.wear || art.mark || (art.n ?? 1) > 1) ? 'barcode' : eraOf(year))
+/** a ticket in this street is bought at a window and torn at a gate, so it is printed in every year: a code on a phone only where the story says so (`era: 'phone'`). A phone itself is its year's */
+export const eraFor = (art: Art, year: number | null | undefined): Era => art.era ?? (art.look !== 'phone' && eraOf(year) === 'phone' ? 'barcode' : eraOf(year))
 
 /** this week's ticket: whole in his hand until the bar turns, its stub after (null: he has none) */
 export const ticketNow = (o: {bought: boolean; through: boolean}): Art | null => (!o.bought ? null : o.through ? a('stub', 'match', {wear: 'fresh'}) : a('ticket', 'match', {wear: 'fresh'}))
 
 /** what lands on the table with a card: what went in the Box, else the first thing the line itself names */
-export type Insert = {id: string; art: Art; /** its name, when it has one (a kept thing) */ nameKey?: string}
-export function insertOf(kept: readonly string[], line?: string | null): Insert[] {
-  const got = kept.flatMap(k => { const art = keepArt(k); return art ? [{id: k, art, nameKey: `story.keep.${k}`}] : [] })
+export type Insert = {id: string; art: Art; /** its name, when it has one (a kept thing) */ nameKey?: string; /** the year it was made, when it is not the street's */ year?: number | null}
+export function insertOf(kept: readonly string[], line?: string | null, is: (id: string) => {look: Art | null; nameKey: string; year?: number | null} = id => ({look: keepArt(id), nameKey: `story.keep.${id}`})): Insert[] {
+  const got = kept.flatMap((k): Insert[] => { const {look, nameKey, year} = is(k); return look ? [{id: k, art: look, nameKey, ...(year ? {year} : {})}] : [] })
   if (got.length) return got.slice(0, 2)
   const said = thingIn(line)
   return said ? [{id: said.thing.id, art: said.thing.art!}] : []

@@ -38,13 +38,13 @@ export type Pair = {node: string; thing: string; lines: number; how: How; by: st
 /** what each game puts in his hands. Only what the game itself draws; a game about people or roads has no row */
 export const ACT_SHOWS: Readonly<Record<string, readonly string[]>> = {
   'radio-dial': ['radio'], 'packet-open': ['packet', 'sticker', 'album'], 'coin-count': ['coin', 'money'], 'first-touch': ['ball'], 'street-football': ['ball'], 'penalty-wall': ['ball'], 'ball-back': ['ball'], 'dust-trials': ['ball'], 'chalk-goal': ['chalk', 'ball'],
-  'banner-crew': ['banner', 'paint'], 'cloth-roll': ['banner', 'paint'], 'tifo-mosaic': ['mosaic-sheet', 'sheet', 'banner'], 'mosaic-raise': ['mosaic-sheet', 'sheet', 'banner'],
+  'banner-crew': ['banner', 'bedsheet', 'paint'], 'cloth-roll': ['banner', 'bedsheet', 'paint'], 'tifo-mosaic': ['mosaic-sheet', 'sheet', 'banner'], 'mosaic-raise': ['mosaic-sheet', 'sheet', 'banner'],
   'spot-the-shirt': ['shirt'], 'shirt-rescue': ['shirt'], 'shirt-memory': ['shirt'], 'kit-detective': ['shirt'], 'crest-kit': ['shirt', 'badge'], 'cuff-roll': ['shirt'],
   'sticker-triangle': ['sticker', 'album'], 'swap-wall': ['sticker', 'album'], 'lost-scarf': ['scarf'], 'programme-hunt': ['programme'], 'ticket-desk': ['ticket', 'two-tickets', 'card'], 'pocket-check': ['key', 'keys', 'ticket', 'two-tickets', 'card', 'coin'],
-  'phone-call': ['phone'], 'one-exposure': ['camera', 'photo'], 'print-room': ['poster', 'newspaper'], 'press-night': ['poster', 'newspaper'], 'fanzine-deadline': ['fanzine'], 'leaflet-ledger': ['leaflet', 'ledger'],
-  'keepsake-give': ['scarf', 'key', 'envelope'], 'drum-tempo': ['drum'], 'gate-flare': ['flare'], 'touchline-mic': ['microphone'], 'cup-table': ['cup'], 'tile-flick': ['bottle', 'cap'], 'crate-shift': ['bottle', 'box'], 'guarantee-sign': ['pen', 'sheet'], 'three-yeses': ['list'], 'late-shift': ['tray', 'plate'], 'bus-fare': ['coin', 'tray'],
+  'phone-call': ['phone', 'wall-phone', 'mobile', 'receiver'], 'one-exposure': ['camera', 'photo', 'picture'], 'print-room': ['poster', 'newspaper'], 'press-night': ['poster', 'newspaper'], 'fanzine-deadline': ['fanzine'], 'leaflet-ledger': ['leaflet', 'ledger'],
+  'keepsake-give': ['scarf', 'key', 'envelope'], 'drum-tempo': ['drum'], 'gate-flare': ['flare'], 'touchline-mic': ['microphone'], 'cup-table': ['cup', 'cups'], 'tile-flick': ['bottle', 'cap'], 'crate-shift': ['bottle', 'box', 'crate'], 'guarantee-sign': ['pen', 'sheet'], 'three-yeses': ['list'], 'late-shift': ['tray', 'plate'], 'bus-fare': ['coin', 'tray'],
   // built in the 3D scene of the game (lib/life/rush-render/acts: ultras.ts, roof.ts, panes.ts)
-  'raid-slip': ['torch'], sneak: ['torch'], 'march-walk': ['drum', 'flag', 'flare'], march: ['drum', 'flag', 'flare'], 'derby-eve': ['drum'], wake: ['drum'], 'roof-run': ['ladder'], roof: ['ladder'], 'three-windows': ['phone'], three: ['phone'], panes: ['phone'],
+  'raid-slip': ['torch'], sneak: ['torch'], 'march-walk': ['drum', 'flag', 'flare'], march: ['drum', 'flag', 'flare'], 'derby-eve': ['drum'], wake: ['drum'], 'roof-run': ['ladder'], roof: ['ladder'], 'three-windows': ['phone', 'mobile'], three: ['phone', 'mobile'], panes: ['phone', 'mobile'],
 }
 /** the picture as it was before 24.12.2026: five small signs a written beat could hold out, four painted things in the bag, his shirt */
 const BEFORE = {keeps: new Set(['box', 'album', 'ticket', 'shirt']), items: new Set(['battery', 'paper', 'ticket', 'sticker'])}
@@ -144,6 +144,8 @@ export const NOT_A_THING: Readonly<Record<string, string>> = {
   'time and the match': 'life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set',
   'hands, faces, sleeves': 'hand hands finger thumb face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold',
   'words, sums and feelings': 'way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
+  // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got)
+  'the same word for something else': 'box ring ticket screen',
   'describing the word after it': 'one first old own whole last other back same next second of new is small little long more big was away wrong two empty right real short good third left different far best older late young only open hundred isn’t slow spare few full goes ordinary bare till to for in on by and the you at too times folded money a',
 }
 const NOT = new Set(Object.values(NOT_A_THING).join(' ').split(' '))

@@ -15,9 +15,3 @@ export function noteOfKeep(flags: Readonly<Record<string, unknown>>, keep: strin
   }
   return null
 }
-/** what came to him since the last look, that no card is about to show: a mission's keep has its aftermath card */
-export const cameBy = (was: readonly string[], now: readonly string[], carded: (keep: string) => boolean): string[] => {
-  const got = now.filter(k => !was.includes(k))
-  // a whole life loaded at once is not a present
-  return got.length > 3 ? [] : got.filter(k => !carded(k))
-}

@@ -36,13 +36,15 @@ function Figure({scarf, accent, second}: {scarf: boolean; accent: string; second
   )
 }
 
-export function BagScreen({w, items: held, cards = [], cardsAll = 0, wing, year = null, hand = null, accent, second, onWear, onClose, onTab, onCupboard, onAlbum}: {w: W; /** the album on the glass (a page to a season) */ onAlbum?: () => void; items: BagItem[]; /** THE ALBUM's stickers found in the street */ cards?: CardThing[]; cardsAll?: number; /** THE ALBUM's wing: the stickers wear its face */ wing?: StickerWing; /** the street's year: how a ticket was made then */ year?: number | null; /** this week's ticket (places/ticketOffice.ts) */ hand?: Art | null; accent: string; second: string; onWear: (on: boolean) => void; onClose: () => void; onTab: () => void; /** to what the life kept (the cupboard) */ onCupboard?: () => void}) {
+export function BagScreen({w, items: held, keepIs, cards = [], cardsAll = 0, wing, year = null, hand = null, accent, second, onWear, onClose, onTab, onCupboard, onAlbum}: {w: W; /** the album on the glass (a page to a season) */ onAlbum?: () => void; items: BagItem[]; /** a kept thing as the Box has it: its name, its drawing, its year */ keepIs?: (id: string) => {nameKey: string; look: Art | null; year: number | null}; /** THE ALBUM's stickers found in the street */ cards?: CardThing[]; cardsAll?: number; /** THE ALBUM's wing: the stickers wear its face */ wing?: StickerWing; /** the street's year: how a ticket was made then */ year?: number | null; /** this week's ticket (places/ticketOffice.ts) */ hand?: Art | null; accent: string; second: string; onWear: (on: boolean) => void; onClose: () => void; onTab: () => void; /** to what the life kept (the cupboard) */ onCupboard?: () => void}) {
   useHoldLane()
   // the ticket's slot is empty until the window sells him one; then it holds it, and what is left of it after the gate
   const items = hand ? held.map((i): BagItem => (i.id === 'ticket' ? {...i, state: 'carried', descKey: hand.look === 'stub' ? 'hood.ticket.gate.sub' : 'hood.ticket.seat'} : i)) : held
   const [sel, setSel] = useState<BagId>('scarf')
   /** each thing as itself (keepArt.ts); the ticket's slot is this week's own when he has one: whole, then its stub */
-  const drawn = (i: BagItem): Art | null => (i.id === 'ticket' && hand ? hand : bagArt(i.id))
+  const mine = (i: BagItem) => (keepIs && i.id.startsWith('keep:') ? keepIs(i.id.slice(5)) : null)
+  const drawn = (i: BagItem): Art | null => (i.id === 'ticket' && hand ? hand : mine(i)?.look ?? bagArt(i.id))
+  const named = (i: BagItem) => w(mine(i)?.nameKey ?? i.nameKey), made = (i: BagItem) => (mine(i) ? mine(i)!.year : year)
   const it = items.find(i => i.id === sel) ?? items[0]!
   const wearing = items.find(i => i.id === 'scarf')?.worn ?? false
   const stateWord = it.state === 'locked' ? w('hood.bag.locked') : it.state === 'empty' ? w('hood.bag.empty') : it.state === 'carried' ? w('hood.bag.carrying') : it.worn ? w('hood.bag.worn') : ''
@@ -62,15 +64,15 @@ export function BagScreen({w, items: held, cards = [], cardsAll = 0, wing, year 
               <button key={i.id} type="button" className={css.lgSlot + ' min-h-tap'} data-state={i.state} aria-pressed={sel === i.id} onClick={() => setSel(i.id)}>
                 {i.worn && <span className={css.lgSlotWorn} aria-hidden="true" />}
                 {i.count > 1 && <span className={css.lgSlotCount}>{w('hood.bag.count', {n: String(i.count)})}</span>}
-                {i.art && i.state !== 'locked' ? <img className={css.lgSlotArt} src={i.art} alt="" decoding="async" /> : i.state !== 'locked' && drawn(i) ? <KeepObject art={drawn(i)!} id={i.id} year={year} className={css.lgSlotThing} /> : <Icon n={i.state === 'locked' ? 'lock' : 'bag'} />}
-                <span>{w(i.nameKey)}</span>
+                {i.art && i.state !== 'locked' ? <img className={css.lgSlotArt} src={i.art} alt="" decoding="async" /> : i.state !== 'locked' && drawn(i) ? <KeepObject art={drawn(i)!} id={i.id} year={made(i)} className={css.lgSlotThing} /> : <Icon n={i.state === 'locked' ? 'lock' : 'bag'} />}
+                <span>{named(i)}</span>
               </button>
             ))}
           </div>
           <div className={css.lgInfo + ' ' + css.lgDetail} aria-live="polite">
             {stateWord && <span className={css.lgInfoFlag}>{stateWord}</span>}
-            {it.art && it.state !== 'locked' ? <img className={css.lgDetailArt} src={it.art} alt="" decoding="async" /> : it.state !== 'locked' && it.state !== 'empty' && drawn(it) && <KeepObject key={it.id} art={drawn(it)!} id={it.id} year={year} size="l" className={css.lgDetailThing} />}
-            <h2>{w(it.nameKey)}</h2>
+            {it.art && it.state !== 'locked' ? <img className={css.lgDetailArt} src={it.art} alt="" decoding="async" /> : it.state !== 'locked' && it.state !== 'empty' && drawn(it) && <KeepObject key={it.id} art={drawn(it)!} id={it.id} year={made(it)} size="l" className={css.lgDetailThing} />}
+            <h2>{named(it)}</h2>
             {it.note && <p className={css.lgInfoNote}>{it.note}</p>}
             <p>{w(it.descKey)}</p>
             {it.wearable && <button type="button" className={css.lgBtn} data-primary={!it.worn} onClick={() => onWear(!it.worn)}>{it.worn ? w('hood.bag.takeoff') : w('hood.bag.wear')}<Icon n="scarf" /></button>}

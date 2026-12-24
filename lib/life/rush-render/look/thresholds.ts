@@ -26,6 +26,7 @@ export type Doorway = {
 export type Thresholds = {
   /** every frame: where he is, which doorway's room he is in (null: the street), the street lamps' light 0..1, seconds */
   update(x: number, z: number, inside: string | null, lit: number, dt: number): void
+  /** the doors that do not open for him yet (hood/homesShown.ts) */ lock(shut: ReadonlySet<string> | undefined): void
   /** how open each door is (0..1), for the test stand */ probe(): Record<string, number>
 }
 
@@ -104,14 +105,16 @@ export function dressThresholds(c: {
   }
   function M(k: DoorKind) { return mats[k] }
   const ease = (t: number) => t * t * (3 - 2 * t)
+  let locked: ReadonlySet<string> | undefined
   return {
+    lock(shut) { locked = shut },
     update(x, z, inside, lit, dt) {
       const k = Math.min(1, dt * 3.5)
       for (const L of live) {
         const d = L.d, dist = Math.hypot(x - d.x, z - d.z), mine = inside === d.id
         // open as he comes within a stride and a half, stay open while he is in the doorway's reach, close behind him
         // (the hall is walked through under its own roof: its doors stay open behind him until the lens is through as well)
-        const want = dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) ? 1 : 0
+        const want = !locked?.has(d.id.replace('venue-', '')) && dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) ? 1 : 0
         L.open += (want - L.open) * k; if (Math.abs(want - L.open) < 0.002) L.open = want
         const a = ease(L.open) * 1.75  // about a hundred degrees, into the room
         for (const lf of L.leaves) lf.pivot.rotation.y = lf.sign * a

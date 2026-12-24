@@ -6,7 +6,7 @@ import type {ReactNode} from 'react'
 import {tearOf, type Art, type Era} from '@/lib/life/hood/keepArt'
 
 /** `small`: under a thumb's width the fine print goes and the shape stays. `row`: the archive's own line, only when the caller has it */
-export type Ctx = {art: Art; id: string; /** a prefix for this picture's own gradients */ u: string; small: boolean; era: Era; row: {date?: string | null; result?: string | null} | null}
+export type Ctx = {art: Art; id: string; /** a prefix for this picture's own gradients */ u: string; small: boolean; /** laid on the table: the only size whose paper gets its grain (a shelf of forty filters is a slow phone) */ fine: boolean; era: Era; row: {date?: string | null; result?: string | null} | null}
 export type Draw = (c: Ctx) => ReactNode
 
 /** the materials: the page's own colours (keep.module.css), so a club's livery is the screen's */
@@ -56,13 +56,13 @@ export function Defs({c}: {c: Ctx}) {
       <linearGradient id={u + 'd'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{stopColor: K.dark2}} /><stop offset="1" style={{stopColor: K.dark}} /></linearGradient>
       <linearGradient id={u + 'w'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{stopColor: K.wood}} /><stop offset="1" style={{stopColor: K.woodD}} /></linearGradient>
       {/* the grain is worked out once, and only where the thing is big enough to see it */}
-      {!c.small && <filter id={u + 'g'} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .55 -.2" result="k" /><feComposite in="k" in2="SourceAlpha" operator="in" result="s" /><feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="s" /></feMerge></filter>}
+      {c.fine && <filter id={u + 'g'} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .55 -.2" result="k" /><feComposite in="k" in2="SourceAlpha" operator="in" result="s" /><feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="s" /></feMerge></filter>}
     </defs>
   )
 }
 export const url = (c: Ctx, k: string) => `url(#${c.u}${k})`
 /** a thing with the paper's grain on it */
-export const Grain = ({c, children}: {c: Ctx; children: ReactNode}) => <g filter={c.small ? undefined : url(c, 'g')}>{children}</g>
+export const Grain = ({c, children}: {c: Ctx; children: ReactNode}) => <g filter={c.fine ? url(c, 'g') : undefined}>{children}</g>
 
 /** a fold across a sheet: the far side in shadow, a light on the edge */
 export const Fold = ({x, y0, y1, w}: {x: number; y0: number; y1: number; w: number}) => <><path d={`M${x} ${y0}h${w}V${y1}h${-w}z`} fill={K.shade} opacity=".5" /><path d={`M${x} ${y0}V${y1}`} stroke={K.shade} strokeWidth="1.6" /><path d={`M${x - 1.2} ${y0}V${y1}`} stroke={K.light} strokeWidth="1" /></>

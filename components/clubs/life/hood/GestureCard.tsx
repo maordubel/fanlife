@@ -28,7 +28,7 @@ export function GestureCard({w, view, plate, onPick}: {w: (k: string, v?: Record
   const thing = thingOnCard(null, view.sayKey, view.titleKey)
   return (
     <LgCard kind="dialog" tone="warm" label={w(view.titleKey)} kicker={w(view.kickerKey, view.sayArgs)} title={w(view.titleKey)} plate={plate} life="hood-gesture"
-      actions={view.picks.map((p, i) => { const said = thingOfAnswer(p.key), held = said?.id === thing?.id ? null : said; return (
+      actions={view.picks.map((p, i) => { const held = thingOfAnswer(p.key); return (
         <button key={p.id} type="button" className={c.pick + ' min-h-tap'} style={{'--i': i} as React.CSSProperties} data-life={`hood-gesture-${p.id}`} onClick={() => onPick(p.id)}>
           {held ? <KeepObject art={held.art} id={held.id} size="s" className={c.held} /> : <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[p.icon]} /></svg>}
           <span>{w(p.key, p.args)}</span>

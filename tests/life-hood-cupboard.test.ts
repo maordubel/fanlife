@@ -11,7 +11,7 @@ const BORN = 1978 - 6
 const kit = (y: number) => ({year: y, season: `${y}-${String(y + 1).slice(2)}`, src: `/k/${y}.svg`})
 const T: HoodThings = {crest: null, kits: [1970, 1978, 1979, 1980, 1981, 1983, 1995].map(kit), cards: [{id: 'xx:1', code: 'X–01', name: 'A', from: 1970, to: 1990, src: null, kit: null}, {id: 'xx:2', code: 'X–02', name: 'B', from: 1970, to: 1990, src: null, kit: null}]}
 const SOURCES: KeepSource[] = MISSIONS.flatMap(m => m.aftermath.flatMap(e => 'keep' in e ? [{keep: e.keep, mission: m.id, age: m.age}] : []))
-const cup = (o: Partial<Parameters<typeof cupboardOf>[0]> = {}) => cupboardOf({things: T, born: BORN, age: 9, money: 0, keeps: [], moments: {}, sources: SOURCES, shirts: [], cards: [], stubs: [], ...o})
+const cup = (o: Partial<Parameters<typeof cupboardOf>[0]> = {}) => cupboardOf({things: T, born: BORN, age: 9, money: 0, keeps: [], moments: {}, sources: SOURCES, done: ['first-noise', 'six-short', 'the-way-in'], shirts: [], cards: [], stubs: [], ...o})
 
 describe('LIFE · the cupboard (lib/life/hood/cupboard.ts)', () => {
   it('starts empty and honest: no shirt on the rail before the first one, nothing to buy', () => {

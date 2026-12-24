@@ -37,7 +37,7 @@ function live(seed: number, cap = 900): {state: StoryState; breaks: Seen[]; offe
     const w = worldShows(s, {wearing: true, cards})
     const room = roomDress(s, {name: 'N', wearing: w.hero.scarf, nights: stubNights(s.done, missionById)})
     const bag = bagOf({batteries: 0, dadsScarf: false}, w.hero.scarf, {keeps: s.keeps, carried: []})
-    const cup = cupboardOf({things: null, born: 1990, age: s.age, money: s.money, keeps: s.keeps, moments: {}, sources: s.keeps.map(k => ({keep: k, mission: 'x', age: s.age})), shirts: [], cards: [], stubs: []})
+    const cup = cupboardOf({things: null, born: 1990, age: s.age, money: s.money, keeps: s.keeps, moments: {}, sources: s.keeps.map(k => ({keep: k, mission: 'x', age: s.age})), done: ['x'], shirts: [], cards: [], stubs: []})
     const bad = (surface: string, thing: RevealId, shown: boolean) => { if (shown && !holds(thing)) breaks.push({surface, thing, age: s.age, mission: last}) }
     bad('wear', 'scarf', w.hero.scarf); bad('wear', 'shirt', w.hero.shirt)
     bad('room', 'scarf', room.scarf); bad('room', 'shirt', room.shirt); bad('room', 'poster', room.posters > 0)

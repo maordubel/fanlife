@@ -16,6 +16,8 @@ import {layFloor, type SetName} from './roomKit'
 import {contactShade} from './contact'
 import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
+import {hangSign, SIGN_WIDE} from './placeSign'
+import {HOMES} from '@/lib/life/hood/homesShown'
 import {MATCH_BOARD, venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
@@ -32,7 +34,7 @@ export type VenueCtx = {
   /** the words over the door (the place's own name) */ sign: string
   /** whose town it is: the boards on its walls (places/venueSigns.ts) */ club?: string | null
 }
-export type VenueDress = {cut: CutRoom; lights: THREE.PointLight[]; /** what is outside its windows: the street by day or by night */ outside(dark: boolean): void}
+export type VenueDress = {/** its sign is up (a home's is not, until the story comes to it: hood/homesShown.ts) */ named(shown: boolean): void; cut: CutRoom; lights: THREE.PointLight[]; /** what is outside its windows: the street by day or by night */ outside(dark: boolean): void}
 
 /** each place's own palette: walls, floor, trim (the club's colour only where a supporter would put it) */
 const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'boards' | 'tiles' | 'concrete'; warm: boolean}> = {
@@ -64,15 +66,6 @@ function floorSet(id: string, club: string | null | undefined): [SetName, string
     case 'business': return [mosaic, '#e4ddd6', 0.45]
     default: return [mosaic, '#d9d3cc', 0.6]
   }
-}
-
-function signTexture(text: string, bg: string, fg: string): THREE.CanvasTexture {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 160
-  const g = c.getContext('2d')!; g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'
-  let size = 104; g.font = headFont(size)
-  while (g.measureText(text).width > c.width - 70 && size > 36) { size -= 6; g.font = headFont(size) }
-  g.fillText(text.toUpperCase(), c.width / 2, c.height / 2 + 4)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 
 export function dressVenue(c: VenueCtx): VenueDress {
@@ -143,10 +136,15 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const r0 = p.rooms[0]!
   if (!r0.open) { const near = d > 0 ? r0.z0 : r0.z1; for (const [a, b] of [[r0.x0, p.door.x - p.door.w / 2], [p.door.x + p.door.w / 2, r0.x1]] as const) { const g = new THREE.Mesh(box, glass); g.scale.set(b - a, 1.46, 0.03); g.position.set((a + b) / 2, y + 1.65, near - d * T / 2); scene.add(g) } }
 
-  /* the sign over the door */
-  const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(Math.min(6, L.x1 - L.x0 - 0.6), 0.85)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, lk.trim, '#f4efe4')), toneMapped: false})))
-  sign.position.set(p.door.x, r0.open ? y + 2.1 : y + 2.95, fz - d * 0.2); sign.rotation.y = d > 0 ? Math.PI : 0; scene.add(sign)
-  if (r0.open) for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (p.door.w / 2 + 0.05), fz, 0.1, 0.1, y, y + 2.5)
+  /* the sign over the door: each place its own (signArt.ts, placeSign.ts; owner, 24.12.2026). It comes down with the front when he is inside */
+  const signWide = Math.min(SIGN_WIDE, 2 * Math.min(p.door.x - L.x0, L.x1 - p.door.x) - 0.1), bladeAt = [1, -1].map(sd => p.door.x + sd * (signWide / 2 + 0.3)).find(x => x > L.x0 + 0.1 && x < L.x1 - 0.1) ?? null
+  // (a home the story has not come to yet has none: its board, its lamps and its blade go together, so they are a batch of their own)
+  const home = (HOMES as readonly string[]).includes(p.id), gear: Bx[] = []
+  into = home ? gear : r0.open ? boxes : front
+  const signFrom = into.length, sign = hangSign({id: p.id, name: c.sign, ink: {p: club, s: second}, night: c.night, x: p.door.x, y: r0.open ? y + 3 : y + 2.98, z: r0.open ? fz : fz - d * T, dir: d, wide: signWide, blade: bladeAt, keep, box: at})
+  for (const b of into.slice(signFrom)) b.axis = 'z'
+  into = boxes; scene.add(sign)
+  if (r0.open) { for (const sd of [-1, 1]) at('#3a3d44', p.door.x + sd * (signWide / 2 - 0.2), fz, 0.12, 0.12, y, y + 3.44); at('#3a3d44', p.door.x, fz, signWide - 0.28, 0.1, y + 3.36, y + 3.44) }
 
   /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */
   const pane = () => { const m = keep(new THREE.MeshBasicMaterial({color: '#ffffff'})); panes.push(m); return m }
@@ -156,7 +154,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     placeProp(scene, id, {shadow: !c.lite, ...o, shown: () => { for (const b of drawn) b.gone = true; packed?.(boxes) }}, keep) }
   const office = p.id === 'office' || p.id === 'ticket' || p.id === 'media' || p.id === 'business' || p.id === 'station'
   /* every prop of the bible where the plan stood it */
-  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = [], onWall: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = []
+  const balls: THREE.Vector3[] = [], hung: THREE.Object3D[] = [], onWall: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[] = r0.open ? [] : [{g: sign, axis: 'z', at: fz}]
   const prop = (t: VenueThing) => {
     // what the bible calls it ('radio', 'kit basket'): the spot of the same id carries the word, the thing only its number
     const cx = (t.x0 + t.x1) / 2, cz = (t.z0 + t.z1) / 2, w = t.x1 - t.x0, dd = t.z1 - t.z0, o = (p.spots.find(sp => sp.id === t.id)?.object ?? t.id).toLowerCase()
@@ -437,11 +435,15 @@ export function dressVenue(c: VenueCtx): VenueDress {
   packed = list => { let i = 0; for (const b of list) { if (b.gone) continue; mainM.setMatrixAt(i, b.m); mainM.setColorAt(i, b.c); i++ } mainM.count = i; mainM.instanceMatrix.needsUpdate = true; if (mainM.instanceColor) mainM.instanceColor.needsUpdate = true }
   if (paint.length) pack(paint, plaster)
   const ceilM = pack(ceil), frontM = pack(front, plaster); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
+  const gearM = gear.length ? pack(gear) : null
+  if (gearM && !r0.open) onWall.push({g: gearM, axis: 'z', at: fz})
+  let shown = true
   const fall = roomCut(frontM,[ceilM,...hung],y,CUT_WALL,front.map(b=>b.axis))
   // what hangs on a wall goes with it when the wall is lowered for the lens
   const cut: CutRoom = (inside, instant, eye, player) => {
     fall(inside, instant, eye, player)
     for (const h of onWall) h.g.visible = !inside || (!!eye && !!player && (eye[h.axis] - h.at) * Math.sign(player[h.axis] - h.at) >= 0.23)
+    if (!shown) { sign.visible = false; if (gearM) gearM.visible = false }
   }
   // lit by the stage's one interior light while he is inside (no light of its own)
   const lights: THREE.PointLight[] = []
@@ -454,5 +456,6 @@ export function dressVenue(c: VenueCtx): VenueDress {
     for (const m of panes) { m.map = map; m.color.set(dark ? '#c8ccd8' : '#ffffff'); m.needsUpdate = true }
   }
   outside(c.night)
-  return {cut, lights, outside}
+  const named = (on: boolean) => { if (on === shown) return; shown = on; sign.visible = on; if (gearM) gearM.visible = on }
+  return {named, cut, lights, outside}
 }
