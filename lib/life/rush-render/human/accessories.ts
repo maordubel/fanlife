@@ -2,6 +2,17 @@ import * as THREE from 'three'
 import {CURL_CUT, curlsFor, phoneCut} from './curls'
 
 // Shared meshes. Each piece moves with its own joint, including the ring finger.
+const at=new THREE.Vector3()
+/** the wrist under a band, in the hand's own space: its middle and its half widths; null when a sleeve covers it */
+function wristOf(model:THREE.Object3D,hand:THREE.Object3D):{cx:number;cz:number;x:number;z:number;r:number}|null{
+  const body=model.getObjectByName('Body') as THREE.SkinnedMesh|undefined;if(!body?.isSkinnedMesh)return null
+  model.updateMatrixWorld(true);body.skeleton.update()
+  const inv=hand.matrixWorld.clone().invert(),P=body.geometry.getAttribute('position'),b=new THREE.Box3();let n=0
+  for(let i=0;i<P.count;i++){body.applyBoneTransform(i,at.fromBufferAttribute(P,i));at.applyMatrix4(body.matrixWorld).applyMatrix4(inv);if(Math.abs(at.y+.027)>.014||Math.hypot(at.x,at.z)>.07)continue;b.expandByPoint(at);n++}
+  if(n<6)return null
+  const x=(b.max.x-b.min.x)/2+.002,z=(b.max.z-b.min.z)/2+.002
+  return x<.012||z<.012||x>.06||z>.06?null:{cx:(b.max.x+b.min.x)/2,cz:(b.max.z+b.min.z)/2,x,z,r:z}
+}
 export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
   const silver=keep(new THREE.MeshStandardMaterial({color:'#dedbd0',metalness:.56,roughness:.27}))
   const brass=keep(new THREE.MeshStandardMaterial({color:'#c6a579',metalness:.42,roughness:.36}))
@@ -39,11 +50,13 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
     if(wrist && (watch||['efi','ofir','yonatan','amit','pogi-15','pogi-18','ofir-teen','efi-adult','soko','dor','gur-katamin','neta-katamin','crowd-noam','crowd-shani'].includes(name))){
       const strap=add(wrist,band,watch?leather:id.startsWith('look-hta-')?yarn:leather,watch?'WatchStrap':'WovenBand')
       strap.position.y=-.027
-      const radius=watch?.042:.032
-      strap.scale.set(radius,watch?.022:.012,radius)
+      // round the wrist that is there: a band made for a man floated beside a boy's hand
+      const w=wristOf(model,wrist),radius=w?w.r:watch?.042:.032
+      strap.scale.set(w?w.x:radius,watch?.022:.012,w?w.z:radius)
+      if(w)strap.position.set(w.cx,-.027,w.cz)
       if(watch){
         const bezel=add(wrist,disk,silver,'WatchBezel')
-        bezel.scale.set(.019,.007,.019);bezel.position.set(0,-.027,-radius);bezel.rotation.x=Math.PI/2
+        bezel.scale.set(.019,.007,.019);bezel.position.set(w?w.cx:0,-.027,(w?w.cz:0)-radius);bezel.rotation.x=Math.PI/2
         if(!lite){
           const dial=add(wrist,disk,leather,'WatchDial')
           dial.scale.set(.015,.002,.015);dial.position.copy(bezel.position);dial.position.z-=.004;dial.rotation.x=Math.PI/2

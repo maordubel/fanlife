@@ -10,9 +10,11 @@
 import * as THREE from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import {farFigure, type Pose} from '../figure'
+import {farFigure, type Gesture, type Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
+import {LAP, STEP_L, STEP_R} from './cloth'
+import {mouthOf} from './mouth'
 import {MOOD_ROWS, speak, U, UNITS} from './face'
 import {castWear, type Mien} from './castWear'
 import {heroMotion, motionFor, type Motion} from './motion'
@@ -35,6 +37,14 @@ import {swapNow} from './swap'
 import {FAR_BODY, farBodies} from './farBody'
 import {createTailor} from './dressOutfit'
 import {IN_HAND, type Outfit} from '../../wardrobe/types'
+import {anatomyOf, SIDES, type Side} from './anatomy'
+import {clothFloor} from './farBody'
+import {cheerAim, fingers, guardArm, layOne, newArms, palmOf, partHands, remember, type Arms, type ArmWant} from './arms'
+import {handsOf, SHAPES, type Shape, type ShapeName} from './fingers'
+import {layHold, newHold, type HoldIn, type HoldName} from './holds'
+import {readJoint, readRig, rigOf, type Rig} from './rig'
+import {CLIP_HOLD, lapAim, onSkirt} from './settle'
+import {newStance, stand, type Stance, seatFeet} from './stance'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -96,13 +106,15 @@ export type Human = {
   motion?: Motion
   root: THREE.Group; o: HumanOptions; cast: CastId; asset: CharAsset | null; model: THREE.Object3D | null; classic: THREE.Group | null; fallback: () => THREE.Group
   mixer: THREE.AnimationMixer | null; acts: Map<string, Act>; b: Record<string, THREE.Object3D>; qb: Record<string, THREE.Quaternion>; qi: Record<string, THREE.Quaternion>
-  mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
+  mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; /** a skirt on a lap (cloth.ts) */ lap: {inf: number[]; i: number; l: number; r: number}[]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
   /** what his idle has in his hand (a phone, a paper, a camera) or bounces (a ball): one small mesh, posed after the arms */
   prop?: THREE.Mesh | null
   /** what he wears and carries over his clothes, one mesh (outfit.ts) */
   worn?: THREE.SkinnedMesh | null; /** his left hand is full; he has a drum on him */ carries?: boolean; drum?: boolean
   /** his light body (`<asset>-lod1.glb`, ~4k triangles) on his own bones, drawn instead of the full one past LOD_BODY metres on a phone */
   lod?: THREE.SkinnedMesh | null; lodOn?: boolean
+  /** his skeleton as the hands and feet see it, his two arms and his feet on the ground (rig.ts, arms.ts, stance.ts) */
+  rig?: Rig | null; arms?: Arms; stance?: Stance
   s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
@@ -136,6 +148,7 @@ const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / 
 function idleBeat(tp: number, phase: number, every: number, share: number) { const f = (tp / every + phase) % 1; return smooth(0, share * 0.25, f) * (1 - smooth(share * 0.75, share, f)) }
 /** an idle hand target on the body: metres on a 1.75 m man, scaled to him (`k`), in the root's frame (`sc` its scale) */
 function onBody(root: THREE.Object3D, out: THREE.Vector3, k: number, sc: number, x: number, y: number, z: number) { return root.localToWorld(out.set(x * k / sc, y * k / sc, z * k / sc)) }
+const LEG = new THREE.Vector3()
 const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
  *  clips last gave it (`base`) and what was left on it (`last`): a held pose is never turned twice. */
@@ -448,7 +461,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       else if (h.prop) h.prop.scale.setScalar(1 / h.scale) }
     const tone = o.skin ? new THREE.Color(o.skin) : null
     if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05) }
-    h.morph = UNITS.map(() => [])
+    const tongues: THREE.Object3D[] = []
+    h.lap = []; h.morph = UNITS.map(() => [])
     model.traverse(n => {
       if ((n as THREE.Bone).isBone) h.b[n.name] = n
       const m = n as THREE.Mesh; if (!m.isMesh) return
@@ -529,14 +543,21 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       // last, over every finish: the cloth under a raised arm
       if (nm === 'tint_top' && (!a.look || a.id.startsWith('look-hero')) || nm === 'tint_trim' && !a.look) if (!o.outfit) openSleeves(m.material as THREE.MeshStandardMaterial)
       if (x.lite) m.castShadow = false
+      // (the kit's tongue lies over the teeth: an open mouth showed it before them. What is behind the teeth is mouth.ts)
+      if (/Tongue/.test(n.name + (n.parent?.name ?? ''))) { tongues.push(m); return }
       if (/Teeth|Tongue/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.mouth.push(m)
       if (/^(Brows|Lashes|Eyes|Teeth|Tongue)/.test(n.name) || /Teeth|Tongue/.test(n.parent?.name ?? '')) h.fine.push(m)
       const dict = m.morphTargetDictionary, inf = m.morphTargetInfluences
+      if (dict && inf && dict[LAP] !== undefined) h.lap.push({inf, i: dict[LAP]!, l: dict[STEP_L]!, r: dict[STEP_R]!})
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
+    for (const m of tongues) m.removeFromParent()
     if(o.outfit){ /* the outfit has its own */ }
     else if(a.look)accessories(model,a.id,x.lite,period(a.id))
     else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
+    { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero)
+      const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
+      if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
     h.root.add(model)
     // the bind pose in the figure's own axes: what a turn "to the left" or "down" means for each bone that is moved by hand
     h.root.updateMatrixWorld(true)
@@ -682,9 +703,10 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         m.onBeforeCompile = sh => { sh.uniforms.uTop = uTop; sh.uniforms.uTrim = uTrim
           sh.vertexShader = 'uniform vec3 uTop;\nuniform vec3 uTrim;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
           vColor.rgb = mix(vec3(1.0), uTop, color.r) * mix(vec3(1.0), uTrim, color.b);${legs ? '\n vLegs = aLegs;' : ''}`)
+          clothFloor(sh, 'color')
           if (legs) { Object.assign(sh.uniforms, {uThigh: {value: new THREE.Color(legs[0])}, uShin: {value: new THREE.Color(legs[1])}}); sh.vertexShader = 'attribute vec2 aLegs; varying vec2 vLegs;\n' + sh.vertexShader
             sh.fragmentShader = 'uniform vec3 uThigh, uShin; varying vec2 vLegs;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n { float l = dot(diffuseColor.rgb, vec3(.3333)); diffuseColor.rgb = mix(diffuseColor.rgb, mix(uThigh * (.78 + .5 * min(l, .5)), uShin, step(.5, vLegs.y)), step(.5, vLegs.x)); }') } }
-        m.customProgramCacheKey = () => 'life-lod-body' + (legs ? '-legs' : '')
+        m.customProgramCacheKey = () => 'life-lod-body-2' + (legs ? '-legs' : '')
         mats.set(key, m); mat = m
       }
       if (legs && !sm.geometry.hasAttribute('aLegs')) legsOf(sm)
@@ -692,6 +714,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       lm.name = 'light-body'; lm.frustumCulled = false; lm.castShadow = false; lm.visible = false
       lm.bind(new THREE.Skeleton(bones, sm.skeleton.boneInverses.map(m => m.clone())), sm.bindMatrix.clone())
       h.root.add(lm); h.lod = lm; h.lodOn = false
+      { const D = lm.morphTargetDictionary, inf = lm.morphTargetInfluences; if (D && inf && D[LAP] !== undefined) h.lap.push({inf, i: D[LAP]!, l: D[STEP_L]!, r: D[STEP_R]!}) }
       // what he carries does not vanish at the line
       if (h.worn) { const w = new THREE.SkinnedMesh(h.worn.geometry, h.worn.material); w.name = 'light-worn'; w.frustumCulled = false; w.bind(h.worn.skeleton, h.worn.bindMatrix.clone()); lm.add(w) }
     } catch (e) { warnOnce('lightBody', e) } }, () => undefined)
@@ -707,13 +730,13 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     if (h.lod) { h.lod.skeleton.dispose(); h.lod.removeFromParent(); h.lod = null; h.lodOn = false }
     h.mixer?.stopAllAction(); if (h.model) { h.mixer?.uncacheRoot(h.model); h.model.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); h.root.remove(h.model) }
     if (h.blob) h.root.remove(h.blob)
-    Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null, worn: null})
+    Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], lap: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null, worn: null, rig: null})
     h.s.fresh = true; h.s.gName = ''; h.s.gT = 0; h.s.kick = 0
   }
   return {
     make(cast, o, fallback) {
       const root = new THREE.Group()
-      const h: Human = {root, o, cast, asset: null, model: null, classic: null, fallback, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null,
+      const h: Human = {root, o, cast, asset: null, model: null, classic: null, fallback, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], lap: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null,
         s: {sp: 0, ph: o.phase ?? Math.random(), yaw: 0, yr: 0, hy: 0, hx: 0, sx: 0, sy: 0, sac: 0, blink: 1 + Math.random() * 4, seed: o.seed !== undefined ? (o.seed % 4000) / 100 : Math.random() * 40, fresh: true, bend: 0, ikR: 0, ikL: 0, gName: '', gT: 0, face: new Float32Array(UNITS.length), kick: 0},
         skinned: (o.rank ?? 2) <= 1, dist: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), scale: 1, dead: false}
       root.userData = {human: h, J: new Proxy({}, {get: () => DUMMY}), scarf: [], meshes: [], materials: [], face: {eyes: [], irises: [], brows: [], tails: []}, blink: 0, phase: 0, child: !!o.child, tall: o.height / 1.87,
@@ -871,7 +894,7 @@ function act(h: Human, name: string, layer: Layer): Act | null {
   return A
 }
 /** captured gaits played by the ground covered, not the clock */
-const GAIT_CLIPS = new Set(['ual_walk', 'ual_walk_formal', 'ual_jog', 'cmu_stride', 'cmu_run'])
+const GAIT_CLIPS = new Set(['ual_walk', 'ual_walk_formal', 'cmu_stride', 'cmu_run'])
 const want = (h: Human, name: string, layer: Layer, w: number) => { const A = act(h, name, layer); if (A && w > A.want) A.want = w }
 /** a turn in the figure's own axes (x down/forward, y to his left, z a tilt) laid on a bone after the clips */
 function turn(h: Human, bone: string, x: number, y: number, z: number): void {
@@ -884,8 +907,12 @@ function turn(h: Human, bone: string, x: number, y: number, z: number): void {
 /** the clips that carry the arms only (the legs keep walking or kneeling under them) */
 const ARMS = new Set(['hand_on_shoulder', 'hug', 'ruffle_hair', 'put_scarf_on', 'child_on_shoulders_carrier'])
 
-/** the hand shape of an idle (finger bones only) and how much of it, over a little of the relaxed curl */
-const IDLE_HAND: Partial<Record<IdleKind, readonly [string, number]>> = {pockets: ['hand_fist', 1.5], phone: ['hand_fist', 1.15], paper: ['hand_fist', 1.05], camera: ['hand_fist', 1.0], drum: ['hand_fist', 0.9], bounce: ['hand_palm_down_rest', 1.3], count: ['hand_relaxed', 1.6], crossed: ['hand_relaxed', 1.8]}
+/** the fingers of a gesture whose arms are the clip's own (every pose of holds.ts brings its own) */
+const GEST_HAND: Partial<Record<Gesture, ShapeName>> = {shoulder: 'laid', ruffle: 'rest', wave: 'open', cheer: 'fist', scarfOn: 'pinch', hug: 'laid', hold: 'hold', held: 'hold', nod: 'rest', laugh: 'loose', kick: 'loose'}
+/** a gesture whose arms are a pose of their own (holds.ts); the others are the clip's */
+const GEST_HOLD: Partial<Record<Gesture, HoldName>> = {open: 'open', point: 'point', shrug: 'shrug', lift: 'lift', thumb: 'thumb', give: 'give', carryKid: 'carryKid', play: 'play'}
+/** where an idle's hands are */
+const IDLE_HOLD: Partial<Record<IdleKind, HoldName>> = {loose: 'clasp', hip: 'hip', crossed: 'crossed', pockets: 'pockets', behind: 'behind', phone: 'phone', paper: 'paper', count: 'count', bounce: 'bounce', camera: 'camera', watch: 'watch', drum: 'slap'}
 /** how far down an idle looks (radians of the head) */
 const IDLE_DOWN: Partial<Record<IdleKind, number>> = {phone: 0.42, paper: 0.34, count: 0.45, drum: 0.12, bounce: 0.3, pockets: 0.04}
 
@@ -933,6 +960,28 @@ function gripBars(h: Human, s: 'l' | 'r', w: number): void {
 }
 const LEGS = [['l', 1, 0], ['r', -1, Math.PI]] as const
 
+/** the arms' scratch: one pose, one want, filled for whoever is posed (nothing is made per frame) */
+const HOLD = newHold(), HOLD_IN: HoldIn = {t: 0, phase: 0, seed: 0, g: 0, yaw: 0, beat: 1, drum: false}
+const WANT: ArmWant = {key: '', w: 1, aim: null, at: null, pole: null, turn: null, hang: 0, shape: SHAPES.rest, straight: 0, easy: 0}
+const AT = new THREE.Vector3(), POLE = new THREE.Vector3(), TURN = new THREE.Quaternion(), M4 = new THREE.Matrix4(), UP_Y = new THREE.Vector3(0, 1, 0)
+const MIXED: Record<string, number> = {...SHAPES.rest}
+const mixShape = (a: Shape, b: Shape, k: number): Shape => { for (const n of Object.keys(MIXED) as (keyof Shape)[]) MIXED[n] = a[n] + (b[n] - a[n]) * k; return MIXED as Shape }
+/** on the bicycle: his hands on its grips and his feet on its pedals (a hand somewhere else, `reach`, leaves the bar) */
+function ridesHands(h: Human, st: Pose, cy: NonNullable<Pose['cycle']>, R: Pose['reach'], L: Pose['reachL'], dt: number, live: boolean): void {
+  const S = h.s, sc = h.scale, ez = live ? Math.min(1, dt * 4.5) : 1
+  // (the wrist stands behind and a little over the grip his hand is closed on; `gripBars` turns the hand to it)
+  const bar = (side: number, out: THREE.Vector3) => h.root.localToWorld(out.set(side * (BIKE.gripX - 0.014) * cy.size / sc, (BIKE.gripY + 0.05) * cy.size / sc, (BIKE.gripZ - 0.08) * cy.size / sc))
+  rideBike(h, cy)
+  if (R) h.tR.set(R.x, R.y, R.z); else bar(-1, h.tR)
+  if (L) h.tL.set(L.x, L.y, L.z); else bar(1, h.tL)
+  S.ikR += (1 - S.ikR) * ez; S.ikL += (1 - S.ikL) * ez
+  h.root.updateWorldMatrix(true, false); h.model!.updateMatrixWorld(true)
+  reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR), 0.985, st.hang)
+  reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL), 0.985, st.hang)
+  if (!R) gripBars(h, 'r', S.ikR); if (!L) gripBars(h, 'l', S.ikL)
+  if (h.rig && h.arms) { for (const s of SIDES) h.arms[s].shape = SHAPES.grip; fingers(h.rig, h.arms, ez, () => 0) }
+}
+
 function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void): void {
   if (h.classic && h.classic.visible && (h.classic.userData as {J?: unknown}).J) classicPose(h.classic, st, t, dt)
   if (!h.model || !h.mixer || !h.asset || !h.skinned) return
@@ -946,9 +995,11 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   /* the legs: idle ↔ walk ↔ run by the pace, the stride played by the ground covered */
   // his own walk and run where they have arrived (motion.ts), LIFE's captured stride otherwise
   const M = h.motion, gw = M && M.walk !== 'walk' ? a.gait(M.walk) : null, gr = M && M.run !== 'run' ? a.gait(M.run) : null
-  const walkName = gw ? M!.walk : 'walk', runName = gr ? M!.run : 'run', strideK = M?.stride ?? 1
+  const walkName = gw ? M!.walk : 'walk', runName = gr ? M!.run : 'run', strideK = Math.min(1, M?.stride ?? 1)
   const wLen = (gw?.len ?? a.stride.walk) * strideK, wDur = gw?.dur ?? a.stride.walkT, rLen = (gr?.len ?? a.stride.run) * strideK, rDur = gr?.dur ?? a.stride.runT
   const B = gaitBand(BAND, sp, wLen, wDur, rLen, rDur, sc, walkName === 'cmu_stride'), moving = B.moving, run = B.run
+  // a short step is the step with some of his standing in it, so the foot goes as far as the ground does
+  const strides = B.moving > 0.01 ? Math.min(1, B.step / Math.max(0.25, B.moving)) * strideK : 1
   if (live) S.ph = (S.ph + dt * sp / B.cycle) % 1
   const sit = st.sit || st.ride, kneel = Math.max(st.kneel ?? 0, st.knees ? 1 : 0, (st.crouch ?? 0) * 0.6)
   const still = 1 - moving
@@ -999,20 +1050,10 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const style = styleOf(h)
   const idleWant = idleK === 'hip' ? 'idle_2' : idleK === 'loose' ? 'idle_3' : M && M.idle !== 'idle' ? M.idle : 'idle'
   const idleName = a.clip(idleWant, 'lo') ? idleWant : 'idle'
-  want(h, idleName, 'lo', lo * (1 - moving)); want(h, walkName, 'lo', lo * moving * (1 - run) * (1 - pw)); want(h, runName, 'lo', lo * moving * run * (1 - pw))
+  want(h, idleName, 'lo', lo * (1 - moving * (pw > 0.5 ? 1 : strides))); want(h, walkName, 'lo', lo * moving * strides * (1 - run) * (1 - pw)); want(h, runName, 'lo', lo * moving * strides * run * (1 - pw))
   want(h, idleName, 'up', bodyUp * (1 - moving)); want(h, walkName, 'up', bodyUp * moving * (1 - run) * (1 - pw)); want(h, runName, 'up', bodyUp * moving * run * (1 - pw))
   if (hasPair) want(h, pairWalk!, 'full', pw)
   if (upName) want(h, upName, ARMS.has(upName) ? 'arms' : 'up', up * (1 - full) + (sit || kneel ? up * full : 0))
-  const hand = gest ? GESTURE_READ[gest].hand : undefined
-  const held = idleK && still > 0.3 ? IDLE_HAND[idleK] : undefined
-  if (hand && a.clip(hand[0], 'arms')) want(h, hand[0], 'arms', hand[1])
-  // a hand in a pocket, round a phone or a paper, on a ball: the shape of what it holds, over a little of the relaxed curl
-  // in an act a hand that holds something is closed round it, all the way (a film's hand in a hand stays soft, below)
-  else if (st.grip && st.busy && a.clip('hand_fist', 'arms')) { want(h, 'hand_fist', 'arms', 2.4 * st.grip); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.4) }
-  else if (held && a.clip(held[0], 'arms')) { want(h, held[0], 'arms', held[1] * still); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', 0.9) }
-  // a hand with nothing to do is never a flat fan: the fingers rest curled (about three parts relaxed to one part of the
-  // clip's own straight fingers) and close and open a little, slowly, as hands at rest do (`RELAX_W`, `GRIP_W`)
-  else { const r = relaxHands(t, S.seed); if (a.clip('hand_relaxed', 'arms')) want(h, 'hand_relaxed', 'arms', r.relax); if (a.clip('hand_fist', 'arms')) want(h, 'hand_fist', 'arms', st.cycle ? 14 : r.grip + RUN_GRIP * Math.max(run * moving, st.grip ?? 0)) }
   // (somebody who was already sitting when the picture opened sits from its first frame: nothing is blended in)
   const rate = st.seated && !S.seated ? 1 : ez(5.5); S.seated = !!st.seated
   for (const A of h.acts.values()) {
@@ -1079,61 +1120,77 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const ex = clamp((st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
   turn(h, 'eye_l', ey, ex, 0); turn(h, 'eye_r', ey, ex, 0)
 
-  /* hands that have somewhere to be */
-  const R = st.reach, L = st.reachL
-  let ikR = 0, ikL = 0
-  const self = (x: number, y: number, z: number, out: THREE.Vector3) => h.root.localToWorld(out.set(x / sc, y / sc, z / sc))
-  // a gesture's hands (bodyLanguage.ts): the offer, the point, the open palms, the shrug, both up for a lift, hand in hand
-  if (R) { h.tR.set(R.x, R.y, R.z); ikR = 1 } else if (ov?.rOn && ov.ik > 0) { gestureAt(h, ov.r, ov.abs, h.tR); ikR = ov.ik }
-  // (the wrist stands behind and a little over the grip his hand is closed on; `gripBars` turns the hand to it)
-  if (cy && !R) { self(-(BIKE.gripX - 0.014) * cy.size, (BIKE.gripY + 0.05) * cy.size, (BIKE.gripZ - 0.08) * cy.size, h.tR); ikR = 1 }
-  if (cy && !L) { self((BIKE.gripX - 0.014) * cy.size, (BIKE.gripY + 0.05) * cy.size, (BIKE.gripZ - 0.08) * cy.size, h.tL); ikL = 1 }
-  else if (L) { h.tL.set(L.x, L.y, L.z); ikL = 1 } else if (ov?.lOn && ov.ik > 0) { gestureAt(h, ov.l, ov.abs, h.tL); ikL = ov.ik }
-  // his idle's hands (hood/streetWear.ts): arms folded, hands in the pockets or behind the back, the phone, the paper, the
-  // coins, the ball off the kerb; in metres of his own height, right hand at −x, forward +z
-  if (idleK && !R && !L && !ikR && !ikL && still > 0.02) {
-    const k = a.height * sc / 1.75, w = still, R = h.root
-    const ph = t * pace + phase0 * 6.283
-    switch (idleK) {
-      case 'crossed': onBody(R, h.tR, k, sc, 0.1, 1.2, 0.17); onBody(R, h.tL, k, sc, -0.1, 1.17, 0.15); ikR = ikL = w; break
-      case 'pockets': onBody(R, h.tR, k, sc, -0.185, 0.93, 0.04); onBody(R, h.tL, k, sc, 0.185, 0.93, 0.04); ikR = ikL = w; break
-      case 'behind': onBody(R, h.tR, k, sc, -0.05, 1.0, -0.16); onBody(R, h.tL, k, sc, 0.06, 1.0, -0.16); ikR = ikL = w; break
-      case 'phone': onBody(R, h.tR, k, sc, -0.05, 1.28 + 0.01 * Math.sin(ph * 0.4), 0.27); ikR = w; break
-      case 'paper': onBody(R, h.tR, k, sc, -0.13, 1.16, 0.3); onBody(R, h.tL, k, sc, 0.13, 1.16 + 0.01 * Math.sin(ph * 0.3), 0.3); ikR = ikL = w; break
-      case 'count': onBody(R, h.tR, k, sc, -0.05, 1.07 + 0.025 * Math.max(0, Math.sin(ph * 2.4)), 0.28); onBody(R, h.tL, k, sc, 0.07, 1.05, 0.27); ikR = ikL = w; break
-      case 'drum': if (h.drum) { const b = (q: number) => Math.max(0, Math.sin(ph * 4.2 + q)); onBody(R, h.tR, k, sc, -0.11, 1.2 + 0.06 * b(0), 0.2); onBody(R, h.tL, k, sc, 0.11, 1.2 + 0.06 * b(Math.PI), 0.2); ikR = ikL = w; break }
-        onBody(R, h.tR, k, sc, -0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2)), 0.13); onBody(R, h.tL, k, sc, 0.16, 0.86 + 0.05 * Math.max(0, Math.sin(ph * 4.2 + Math.PI)), 0.13); ikR = ikL = w; break
-      case 'camera': { const eye = idleBeat(tb, phase0, 12, 0.28); onBody(R, h.tR, k, sc, -0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); onBody(R, h.tL, k, sc, 0.07, 1.16 + 0.37 * eye, 0.22 - 0.08 * eye); ikR = ikL = w; break }
-      case 'watch': { const b = idleBeat(tb, phase0, 9, 0.22); if (b > 0.01) { onBody(R, h.tL, k, sc, 0.02, 1.18, 0.26); ikL = w * b } break }
-      case 'bounce': { const f = (t * pace * 1.5 + phase0) % 1, hy = 0.8 - 0.06 * Math.max(0, Math.cos(f * 6.283)); onBody(R, h.tR, k, sc, -0.2, hy, 0.27); ikR = w; break }
-      default: break
+  for (const l of h.lap) l.inf[l.i] = l.inf[l.i]! + ((sit ? 1 : 0) - l.inf[l.i]!) * ez(6)
+  if (h.lap.length && h.b.thigh_l && h.b.thigh_r) { const z = (t: THREE.Object3D, c?: THREE.Object3D) => c ? LEG.copy(c.position).applyQuaternion(t.quaternion).applyQuaternion(t.parent!.quaternion).applyQuaternion(t.parent!.parent!.quaternion).normalize().z : 0
+    const gap = z(h.b.thigh_l, h.b.calf_l) - z(h.b.thigh_r, h.b.calf_r); for (const l of h.lap) { l.inf[l.l] = sit ? 0 : Math.max(0, gap); l.inf[l.r] = sit ? 0 : Math.max(0, -gap) } }
+  /* the feet on the ground, the hands where they belong, and nothing of him inside himself */
+  const R = st.reach, L = st.reachL, rig = h.rig
+  if (cy) ridesHands(h, st, cy, R, L, dt, live)
+  else if (rig) {
+    h.root.updateWorldMatrix(true, false); h.model.updateWorldMatrix(false, false)
+    readRig(rig)
+    const onFeet = sit || kneel > 0 || kickClip || gest === 'kick' || st.stumble ? 0 : still
+    stand(rig, h.stance!, h.root, onFeet > 0.35 ? 1 : 0, dt, live)
+    if (sit && !st.ride) { const down = h.acts.get('sit.full')?.w ?? 0; if (down > 0.6) seatFeet(rig, (down - 0.6) / 0.4) }
+    // what the arms are doing: a gesture's own pose, then his idle's, then what his standing clip was drawn as
+    const calm = still > 0.4 && !sit && !kneel
+    let hold: HoldName | undefined = gest ? GEST_HOLD[gest] : idleK && calm ? IDLE_HOLD[idleK] : calm && !upName && !talking && !st.busy ? CLIP_HOLD[idleName] : undefined
+    if (hold === 'slap' && h.drum) hold = 'drum'
+    if (hold) hold = onSkirt(hold, rig.A)
+    // (his left hand is full: he does not fold his arms round a bag)
+    if (h.carries && (hold === 'clasp' || hold === 'crossed' || hold === 'behind')) hold = 'hip'
+    let holdW = 1
+    if (hold) {
+      HOLD_IN.t = tb; HOLD_IN.phase = phase0; HOLD_IN.seed = S.seed; HOLD_IN.g = S.gT; HOLD_IN.yaw = st.gestureYaw ?? 0; HOLD_IN.drum = !!h.drum
+      HOLD_IN.beat = hold === 'watch' ? idleBeat(tb, phase0, 9, 0.22) : hold === 'camera' ? idleBeat(tb, phase0, 12, 0.28) : 1
+      layHold(HOLD, hold, rig.A, HOLD_IN); if (hold === 'shrug') holdW = ov?.ik ? ov.ik / 0.6 : 0
     }
-  }
-  // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
-  if (h.carries && !L && ikL < 0.01 && !sit && !kneel && !cheer && !cy && gest !== 'hold' && gest !== 'held') { const k = a.height * sc / 1.75; onBody(h.root, h.tL, k, sc, 0.255, 0.79, 0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving); ikL = 1 }
-  if (cy) rideBike(h, cy)
-  S.ikR += (ikR - S.ikR) * ez(4.5); S.ikL += (ikL - S.ikL) * ez(4.5)
-  if (S.ikR > 0.01 || S.ikL > 0.01) {
-    h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
-    if (S.ikR > 0.01) reachTwoBone(h.b.upperarm_r!, h.b.lowerarm_r!, h.b.hand_r!, h.tR, S.ikR * S.ikR * (3 - 2 * S.ikR), 0.985, st.hang)
-    if (S.ikL > 0.01) reachTwoBone(h.b.upperarm_l!, h.b.lowerarm_l!, h.b.hand_l!, h.tL, S.ikL * S.ikL * (3 - 2 * S.ikL), 0.985, st.hang)
-    if (cy && !R) gripBars(h, 'r', S.ikR); if (cy && !L) gripBars(h, 'l', S.ikL)
+    const lap = sit && !st.ride && !gest && !cheer && !st.busy && upName === 'ual_sit_idle'
+    const k = rig.A.k
+    for (const s of SIDES) {
+      const W = WANT, to = s === 'r' ? R : L, aim = hold && HOLD[s].on ? HOLD[s] : null, side = s === 'r' ? -1 : 1
+      W.key = ''; W.w = 1; W.aim = null; W.at = W.pole = null; W.turn = null; W.hang = st.hang ?? 0; W.straight = 0; W.easy = gest || cheer || st.busy || st.ride ? 0 : 1
+      W.shape = SHAPES[run * moving > 0.4 ? 'loose' : gest ? GEST_HAND[gest] ?? 'rest' : cheer ? 'fist' : st.wave && s === 'r' ? 'open' : st.carry ? 'hold' : 'rest']
+      if (gest === 'wave' && s === 'l') W.shape = SHAPES.rest
+      if (cheer) W.straight = 0.85; else if (run * moving > 0.4) W.straight = 0.5
+      if (to) { W.key = 'reach'; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)) }
+      else if (cheer && cheerAim(rig, s, AT)) { W.key = 'cheer'; W.at = AT }
+      // hand in hand: the same height over the ground for the man and the child
+      else if ((gest === 'hold' && s === 'r') || (gest === 'held' && s === 'l')) { W.key = 'hand'; W.at = AT.set(side * 0.27 / sc, 0.74 / sc, 0.03 / sc) }
+      else if (aim) { W.key = hold!; W.aim = aim; W.w = holdW * aim.w; W.shape = aim.shape }
+      else if (lap) { W.key = 'lap'; W.at = AT; W.pole = POLE; W.turn = TURN; lapAim(rig, s, AT, POLE, TURN); W.shape = SHAPES.laid }
+      // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
+      else if (s === 'l' && h.carries && !sit && !kneel && !cheer) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
+      if (st.grip && (to || !aim)) W.shape = mixShape(W.shape, SHAPES.grip, st.grip)
+      const a = h.arms![s]
+      layOne(rig, h.arms!, s, W, dt, live)
+      // (a child on his shoulders, somebody in his arms: that is not his own body)
+      if (!st.ride && !(a.touch && a.w > 0.6)) guardArm(rig, s, h.o.outfit && !h.o.jersey ? 0.006 : 0)
+    }
+    if (h.arms!.l.w < 0.5 && h.arms!.r.w < 0.5 && !st.ride && gest !== 'hug') partHands(rig)
+    remember(rig, h.arms!, dt, live && sp < 2.6 && !st.ride)
+    if (h.dist < 16 || S.fresh) fingers(rig, h.arms!, live ? Math.min(1, dt * 9) : 1, s => Math.sin(t * 0.63 + S.seed + (s === 'l' ? 1.9 : 0)) * 0.7 + Math.sin(t * 0.29 + S.seed * 1.7) * 0.3)
   }
 
   for (let i = 0; i < h.mem.length; i++) { const m = h.mem[i]!; m.last.copy(m.b.quaternion) }
 
-  /* what his idle holds, at his hands, turned to his face (the ball drops from the hand to the ground and back) */
+  /* what his idle holds, in the hand that holds it, turned to his face (the ball drops from the hand to the ground and back) */
   if (h.prop) {
-    const kind = idleK === 'bounce' ? 'ball' : idleK ? HOLDS[idleK] : undefined
-    const on = !!kind && still > 0.6 && (kind === 'ball' || kind === 'phone' ? S.ikR > 0.6 : S.ikR > 0.6 && S.ikL > 0.6)
+    const kind = idleK === 'bounce' ? 'ball' : idleK ? HOLDS[idleK] : undefined, w = h.arms ? Math.min(h.arms.r.w, kind === 'ball' || kind === 'phone' ? 1 : h.arms.l.w) : 0
+    const on = !!kind && !!rig && still > 0.6 && w > 0.75
     h.prop.visible = on
-    if (on) {
-      h.root.updateWorldMatrix(true, false)
-      if (kind === 'ball') { const f = (t * pace * 1.5 + phase0) % 1, top = h.tR.y - 0.1, gy = h.root.getWorldPosition(v2).y + 0.11; v1.copy(h.tR); v1.y = gy + (top - gy) * Math.abs(Math.cos(f * Math.PI)) }
-      else if (kind === 'phone') v1.copy(h.tR)
-      else v1.copy(h.tR).lerp(h.tL, 0.5)
-      h.prop.position.copy(h.root.worldToLocal(v1))
-      if (kind !== 'ball' && h.b.head) { h.b.head.getWorldPosition(v2); h.prop.lookAt(v2) }
+    if (on && rig) {
+      const P = h.prop, bw = h.model.scale, J = rig.j.hand_r
+      palmOf(rig, 'r', v1, kind === 'ball' ? 0.9 : 1.05)
+      if (kind === 'phone') {
+        // it lies along the fingers, its face the way the palm faces
+        q2.copy(J.q).multiply(q1.copy(rig.A.q.hand_r!).invert()); v2.copy(rig.A.palm.r).applyQuaternion(q2); AT.copy(rig.A.point.r).applyQuaternion(q2)
+        v1.addScaledVector(v2, 0.026 * rig.A.k); POLE.crossVectors(AT, v2).normalize(); AT.crossVectors(v2, POLE)
+        P.quaternion.setFromRotationMatrix(M4.makeBasis(POLE, AT, v2))
+      } else if (kind === 'ball') { const f = (tb * 1.5 + phase0) % 1, top = v1.y - 0.13 / sc, gy = 0.11 / sc; v1.y = gy + (top - gy) * Math.abs(Math.cos(f * Math.PI)) }
+      else { palmOf(rig, 'l', v2, 1.05); v1.lerp(v2, 0.5); if (kind === 'paper') v1.y += 0.05 / sc }
+      P.position.copy(v1.multiply(bw))
+      if (kind !== 'ball' && kind !== 'phone') { v2.copy(rig.j.head.p); v2.y += 0.08 * rig.A.k; M4.lookAt(v2, v1, UP_Y); P.quaternion.setFromRotationMatrix(M4) }
     }
   }
 
@@ -1165,6 +1222,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     if (h.tell && i === h.tell[0] && !gest) v += h.tell[1] * ease
     if (own) v += own * (ease || 0.35)
     if (i === U.browInnerUp && rhythm) v += accent * rhythm[2]
+    // a shout of joy opens the whole face, not the jaw alone
+    if (cheer) { if (i === U.browInnerUp || i === U.browOuterUpLeft || i === U.browOuterUpRight) v += 0.38; else if (i === U.mouthUpperUpLeft || i === U.mouthUpperUpRight) v += 0.42; else if (i === U.browDownLeft || i === U.browDownRight) v = 0 }
     if (i === U.eyeBlinkLeft || i === U.eyeBlinkRight) v = Math.max(v, shut)
     else if (i === U.jawOpen) v += open
     else if (i === U.eyeLookDownLeft || i === U.eyeLookDownRight) v = Math.max(0, ey) * 1.6
@@ -1234,16 +1293,8 @@ function measureHead(a: CharAsset, model: THREE.Object3D): {frac: number; id: st
   HEAD_MEASURE.set(key, out); return out
 }
 
-/** the resting hand: weights of the relaxed shape and of a light grip, over time (the mixer averages them with the clip's
- *  own fingers, weight 1). Never at rest exactly: the grip breathes between GRIP_W ± GRIP_AMP at about 0.07 Hz. */
-/** a runner's hand is a loose fist, never an open claw */
 /** the depth a phone's denim is given (it has no pass of its own there: `wornDenim` is a desk's) */
 const DENIM_PHONE = new THREE.Color('#b4c6dd')
-const RUN_GRIP = 5
-export const RELAX_W = 3.4, RELAX_AMP = 0.5, GRIP_W = 0.46, GRIP_AMP = 0.2
-export function relaxHands(t: number, seed: number): {relax: number; grip: number} {
-  return {relax: RELAX_W + Math.sin(t * 0.63 + seed) * RELAX_AMP, grip: GRIP_W + Math.sin(t * 0.41 + seed * 1.7) * GRIP_AMP}
-}
 
 /** which body plays whom: a child, a woman, a man of an age and a build — the same person always the same body */
 export function castFor(o: {child?: boolean; female?: boolean; grey?: boolean; heavy?: boolean; teen?: boolean; pick?: number}): CastId {

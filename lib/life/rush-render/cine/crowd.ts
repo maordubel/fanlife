@@ -11,6 +11,7 @@
  */
 import * as THREE from 'three'
 import {bakeLod} from '../look/crowd'
+import {clothFloor} from '../human/farBody'
 import {loadLod, type CastId} from '../human/kit'
 import {END, FAR, MOUTH_ROW, SIDE, SLOT, SPOT, STREET, type GroundSpec} from '@/lib/life/hood/cine/place'
 import type {CrowdMood} from '@/lib/life/hood/cine/types'
@@ -156,7 +157,7 @@ export function buildCrowd(c: CrowdCtx, fog: {color: THREE.Color; density: numbe
     m.onBeforeCompile = sh => { sh.vertexShader = 'attribute vec3 aMask;\n' + sh.vertexShader.replace('#include <color_vertex>', `vColor = vec3(1.0);
       #ifdef USE_INSTANCING_COLOR
       vColor.xyz = mix(vec3(1.0), instanceColor.xyz, aMask.r);
-      #endif`) }; return m }
+      #endif`); clothFloor(sh) }; return m }
   const ready = Promise.all(BODIES.map(b => loadLod(b).catch(() => null))).then(assets => {
     assets.forEach((a, bi) => {
       if (!a) return

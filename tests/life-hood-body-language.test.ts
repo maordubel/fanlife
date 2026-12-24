@@ -140,7 +140,7 @@ describe('every gesture reads as itself', () => {
   })
   it('the renderer plays it: human.ts reads the table, lays the overlay and its hands, the laugh loops', () => {
     const h = read('lib/life/rush-render/human/human.ts')
-    expect(h).toContain('gestureClip(gest'); expect(h).toContain('GESTURE_READ[gest].hand'); expect(h).toContain('overlayPose(GESTURE_READ[gest].overlay')
+    expect(h).toContain('gestureClip(gest'); expect(h).toContain('GEST_HOLD[gest]'); expect(h).toContain('overlayPose(GESTURE_READ[gest].overlay')
     expect(h).toMatch(/turn\(h, 'clavicle_l'/); expect(h).not.toMatch(/const CLIP\b/); expect(h).not.toMatch(/const HANDSHAPE\b/)
     expect(h).not.toMatch(/ONCE = new Set\([^)]*laugh_body/)
   })

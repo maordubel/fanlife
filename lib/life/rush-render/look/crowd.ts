@@ -12,7 +12,8 @@ import type {Level} from '@/lib/life/rush/level'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {HAIR, PANTS, SKIN_TONES, pose, disposeFigure, type FigureData, type FigureOptions} from '../figure'
 import {loadLod, type CastId, type CharAsset} from '../human/kit'
-import {farBodyGeometry, TINT_VERTEX} from '../human/farBody'
+import {settle} from '../human/settle'
+import {clothFloor, farBodyGeometry, TINT_VERTEX} from '../human/farBody'
 
 export type CrowdCtx = {
   detailed?: boolean
@@ -40,7 +41,7 @@ const LOD_POSES: {body: [CastId, CastId]; clip: [string, string]; at: number}[] 
 export function bakeLod(a: CharAsset, clip: string, at: number): {geo: THREE.BufferGeometry; map: THREE.Texture | null} | null {
   const model = SkeletonUtils.clone(a.scene)
   const c = a.clip(clip, 'full'); if (!c) return null
-  const mixer = new THREE.AnimationMixer(model), act = mixer.clipAction(c); act.play(); act.time = c.duration * at; mixer.update(0)
+  const mixer = new THREE.AnimationMixer(model), act = mixer.clipAction(c); act.play(); act.time = c.duration * at; mixer.update(0); settle(model, a.scene, clip)
   model.updateMatrixWorld(true)
   let sm: THREE.SkinnedMesh | null = null
   model.traverse(o => { if (!sm && (o as THREE.SkinnedMesh).isSkinnedMesh) sm = o as THREE.SkinnedMesh })
@@ -149,8 +150,8 @@ export function dressCrowd(x: CrowdCtx) {
         m.onBeforeCompile = sh => { sh.fragmentShader = relight(sh.fragmentShader); sh.vertexShader = 'attribute vec3 aMask;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
           #ifdef USE_INSTANCING_COLOR
           vColor = mix(vec3(1.0), instanceColor.xyz, aMask.r) * mix(vec3(1.0), instanceColor.xyz * 0.6, aMask.b);
-          #endif`) }
-        m.customProgramCacheKey = () => x.detailed ? 'lod-crowd-lit' : 'lod-crowd'; mats.set(map, m) } return m }
+          #endif`); clothFloor(sh) }
+        m.customProgramCacheKey = () => x.detailed ? 'lod-crowd-lit-2' : 'lod-crowd-2'; mats.set(map, m) } return m }
       for (const it of ims) {
         const P = LOD_POSES[it.v.d]!, body = P.body[it.v.s] ?? P.body[0], a = got.get(body) ?? got.get(P.body[0]); if (!a) continue
         const at = it.v.walk ? it.v.ph / NPH : P.at

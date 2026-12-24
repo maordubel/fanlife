@@ -14,6 +14,7 @@
     "repo:hygiene": "node scripts/check-repo-hygiene.mjs",
     "knip:report": "knip --no-exit-code --reporter markdown",
     "life:city-bench": "node scripts/life/city/bench.mjs",
+    "life:pose-bench": "node scripts/life/pose/bench.mjs",
     "life:glb-check": "node scripts/life/assets/validate-glb.mjs",
     "assets:provenance": "node scripts/life/asset-provenance.mjs",
     "db:types": "supabase gen types typescript --linked > types/database.ts",

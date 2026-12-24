@@ -11,6 +11,7 @@
 import * as T from 'three'
 import {loadLodBody, type CastId, type CharAsset, type LookAsset} from '../human/kit'
 import {bakeLod} from './crowd'
+import {clothFloor} from '../human/farBody'
 
 export type TerraceSpot = {x: number; y: number; z: number; tall: number; zone: number; phase: number; shirt: string}
 type Id = CastId | LookAsset
@@ -97,8 +98,9 @@ export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vect
         outgoingLight *= mix(vec3(.71, .69, .68), vec3(1.055, 1.04, 1.025), smoothstep(-.8, .4, upN));
         outgoingLight += vec3(.24, .32, .43) * rim * rim * smoothstep(-.4, .65, upN) * min(.6, dot(outgoingLight, vec3(.25, .6, .15)));
         #include <opaque_fragment>`)
+      clothFloor(sh)
     }
-    m.customProgramCacheKey = () => 'life-terrace-people'; owned.push(m); return m
+    m.customProgramCacheKey = () => 'life-terrace-people-2'; owned.push(m); return m
   }
   const build = async () => {
     const mine = key, ids = cast

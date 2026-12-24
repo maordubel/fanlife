@@ -112,17 +112,18 @@ export function standInStrut(out: StandInStrut, ph: number, walk: number, still:
  */
 /** the share of the run's stride in a brisk walk */
 export const BRISK_REACH = 0.12
-export type GaitBand = {nat: number; natR: number; moving: number; run: number; len: number; cycle: number; skate: number}
-export const newBand = (): GaitBand => ({nat: 0, natR: 0, moving: 0, run: 0, len: 0, cycle: 0, skate: 0})
+export type GaitBand = {nat: number; natR: number; moving: number; run: number; len: number; cycle: number; skate: number; /** how much of the clip's step he takes: slower than its pace the steps are shorter, not only fewer */ step: number}
+export const newBand = (): GaitBand => ({nat: 0, natR: 0, moving: 0, run: 0, len: 0, cycle: 0, skate: 0, step: 1})
 export function gaitBand(out: GaitBand, sp: number, wLen: number, wDur: number, rLen: number, rDur: number, sc: number, own = false): GaitBand {
   const nat = wLen * sc / wDur, natR = rLen * sc / rDur
   // a brisk walk is a longer stride before it is a quicker one: a tenth of the run's reach goes into it, and the feet stay
   // planted. The run itself begins where nobody walks any more (a boy's brisk walk is 2.5 times his stroll)
   const jog = own ? sm(nat * 1.6, nat * 2.2, sp) : sm(nat * 2.7, Math.max(nat * 3.4, natR * 0.8), sp), brisk = own ? 0 : BRISK_REACH, run = brisk * sm(nat * 1.1, nat * 1.8, sp) + (1 - brisk) * jog
   const len = (wLen + (rLen - wLen) * run) * sc, natNow = nat + (natR - nat) * run
-  out.nat = nat; out.natR = natR; out.moving = sm(0.08, 0.5, sp / nat); out.run = run; out.len = len
-  out.cycle = len * Math.min(1.05 + 0.25 * jog, Math.max(0.7, sp / natNow)) // (walking, the steps come quicker; only a run may slide)
-  out.skate = Math.abs(out.cycle - len) / out.cycle
+  out.nat = nat; out.natR = natR; out.moving = sm(0.08, 0.5, sp / nat); out.run = run
+  const r = sp / natNow, step = r < 1 ? (0.4 + 0.6 * r) * Math.max(0.25, out.moving) : 1; out.step = step; out.len = len * step
+  out.cycle = out.len * Math.min(1.02 + 0.06 * jog, Math.max(1, r)) // (past the clip's pace the steps come quicker; the foot stays where it landed)
+  out.skate = Math.abs(out.cycle - out.len) / out.cycle
   return out
 }
 
