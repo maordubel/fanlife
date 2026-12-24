@@ -316,7 +316,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       if (k === 'pitch' && x.way) {
         const w = x.way, cut = cutWay(m.geometry, new THREE.Matrix4(), new THREE.Box3(new THREE.Vector3(-17, -1, w.min.z - 20), new THREE.Vector3(17, 1, w.max.z)))
         // from the air the piece is there again (stage.ts puts it under the ground while the lens is low): without it the ground had a hole in its grass
-        if (cut) { m.geometry = keep(cut); const end = new THREE.Mesh(keep(new THREE.PlaneGeometry(34, w.max.z - w.min.z + 20).rotateX(-Math.PI / 2)), m.material); end.name = 'district-pitch-end'; end.position.set(0, 0.035, (w.max.z + w.min.z - 20) / 2); end.receiveShadow = true; G.add(end) }
+        if (cut) { m.geometry = keep(cut); const L = w.max.z - w.min.z + 20, piece = keep(new THREE.PlaneGeometry(34, L).rotateX(-Math.PI / 2)), u = piece.attributes.uv!; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 34 / 6, u.getY(i) * L / 6) // the turf's own grain
+          const end = new THREE.Mesh(piece, m.material); end.name = 'district-pitch-end'; end.position.set(0, 0.035, (w.max.z + w.min.z - 20) / 2); end.receiveShadow = true; G.add(end) }
       }
       m.receiveShadow = true; m.name = 'district-' + k; G.add(m)
     }

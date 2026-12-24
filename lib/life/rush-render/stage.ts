@@ -1154,7 +1154,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (hd?.shops) for (const id of ['club', 'fanlife'] as const) { const sp = hd.shops[id]; doors.push({id: 'shop-' + id, x: sp.door.x, z: sp.door.z, w: sp.door.w, kind: 'glass', out: {x: 0, z: -sp.dir}, y: sp.y}) }
     for (const [id, vp] of Object.entries(hd?.venues ?? {})) if (vp && !vp.rooms[0]?.open) doors.push({id: 'venue-' + id, x: vp.door.x, z: vp.door.z, w: vp.door.w, kind: 'painted', out: {x: 0, z: -vp.dir}, y: vp.y})
     if (hd?.hall) doors.push({id: 'hall', x: hd.hall.door.x, z: hd.hall.frontZ, w: hd.hall.door.w, kind: 'steel', out: {x: 0, z: 1}, y: 0.16})
-    thresholds = dressThresholds({scene, doors, lite, keep, std}) } catch (e) { builtFail('thresholds', e) }
+    thresholds = dressThresholds({scene, doors, lite, keep, std, banned: h => bannedColour(h, skin)}) } catch (e) { builtFail('thresholds', e) }
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, the club hall
   let placesDress: Places | null = null, seatWait = 0
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch (e) { builtFail('places', e); placesDress = null } }
@@ -1606,7 +1606,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let hang: {c: {x: number; z: number}; h: Hang} | null = null, busSeen = false
   const lensAt = {x: 0, z: 0}
-  let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0
+  let lens: LensYaw | null = null, pull = 1, pullWant = 1, occT = 0, freeYaw: number | null = null, freeAsk = 0
   // the player's own look (owner, 19.12.2026: "turn the view to look at a shop window"): a drag turns the lens round him
   // and tips it up or down; the game's own turns (a ball held out, the pitch, the court) wait while he is looking
   let lookPend = 0, lookPitch = 0, lookT = -99
@@ -2478,13 +2478,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         if (mv === null && lens) { const a = Math.abs(Math.atan2(Math.sin(lens.yaw - Math.PI), Math.cos(lens.yaw - Math.PI))); if (a > 0.5 && a < Math.PI - 0.5) mv = a < Math.PI / 2 ? Math.PI : 0 }
       }
       // set down somewhere else (a door, a bus, a scene): the lens is behind him there, not where it last looked
-      if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) lens = {yaw: heading, at: 0}
+      if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) { lens = {yaw: heading, at: 0}; freeYaw = null }
       lensAt.x = sim.x; lensAt.z = sim.z
       lens = lensYaw(lens ?? {yaw: Math.cos(heading) > 0.3 ? 0 : Math.PI, at: 0}, mv, dt)
       const lookAge = performance.now() / 1000 - lookT, userLook = lookAge < 4
       if (lookPend) { lens = {yaw: Math.atan2(Math.sin(lens.yaw + lookPend), Math.cos(lens.yaw + lookPend)), at: 0}; lookPend = 0 }
       // the tip eases back to level once he walks on and has not touched the view for a while
       if (lookAge > 2.5 && sp > 0.7) lookPitch *= Math.exp(-dt * 1.5)
+      const unled = lens
       // somebody calls him: while the boy holds the ball out for him (and while it is on its way) and he is not walking
       // off down the street, the picture turns to the boy. An invitation outside the picture is an invitation nobody saw.
       { const bl = view.hood?.amb?.ball
@@ -2497,6 +2498,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // a game on the court (courtGame.ts): while the ball is in it the picture looks down the court at the goal he shoots at
       { const ct = level.hood?.court
         if (ct && lens && !userLook && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
+      const led = lens !== unled // a call, the match or the court turns the picture already: nothing else pulls at it
       // in a narrow room the lens slides round him to the nearest angle with room behind it (a hall, a corner), slowly,
       // the way a lens finds its place in a corridor; it never turns toward a thing, only away from a wall
       if (hmIn && lens && lookAge > 0.8) { if (!flatWallList) flatWallList = flatWalls(hmIn)
@@ -2569,7 +2571,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
             // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
             under = rayCaster.intersectObjects(occluders, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
+            // he stands with his back to a wall and the lens is pressed to his head: it looks for the nearest side with street
+            // behind it, and comes round there slowly. Never while he walks or while the player turns the picture himself
+            if (pilotCity && !homeRoom && !led && sp < 0.3 && !userLook && lookAge > 0.8 && lens) {
+              const occNow = performance.now() / 1000, armAt = (d: number) => { rayDir.set(-Math.sin(lens!.yaw + d) * back, high - chest.y + floorY, -Math.cos(lens!.yaw + d) * back); const l = rayDir.length()
+                rayCaster.set(chest, rayDir.divideScalar(l)); rayCaster.near = 0.35; rayCaster.far = l; const h = rayCaster.intersectObjects(occluders!, false).find(kept); rayCaster.near = 0; return h ? h.distance / l : 1 }
+              if (pull < 0.6 && freeYaw === null && occNow - freeAsk > 0.5) { freeAsk = occNow; for (const d of [0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6]) if (armAt(d) > 0.85) { freeYaw = lens.yaw + d; break } }
+            } else freeYaw = null
             rayCaster.far = Infinity } }
+        if (freeYaw !== null && lens) { const left = Math.atan2(Math.sin(freeYaw - lens.yaw), Math.cos(freeYaw - lens.yaw)); if (Math.abs(left) < 0.03 || sp >= 0.3 || userLook || led) freeYaw = null; else lens = {...lens, yaw: lens.yaw + left * Math.min(1, dt * 2.2)} }
         pull += (pullWant - pull) * (pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
