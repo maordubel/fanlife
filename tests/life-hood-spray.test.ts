@@ -2,7 +2,7 @@
 import {SPRAY3, sprayFrame, type L3} from '@/lib/life/hood/acts3d'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {SPRAY, SPRAY_FEEL, DECAL_RE, SPRAY_H, SPRAY_W, decalOf, designCells, designOf, layerCover, newSpray, nextCan, nextLayer, sprayFlow, placeStencil, shake, sprayPalette, sprayResult, sprayStep, tapLayer, type SprayState} from '@/lib/life/hood/spray'
+import {bareWall, SPRAY, SPRAY_FEEL, DECAL_RE, SPRAY_H, SPRAY_W, decalOf, designCells, designOf, layerCover, newSpray, nextCan, nextLayer, sprayFlow, placeStencil, shake, sprayPalette, sprayResult, sprayStep, tapLayer, type SprayState} from '@/lib/life/hood/spray'
 import {TRACKS, WALLS, wallDue, wallId} from '@/lib/life/hood/story/tracks'
 import {missionById} from '@/lib/life/hood/story/director'
 import {failOf} from '@/lib/life/hood/story/miss'
@@ -110,6 +110,12 @@ describe('every club has its wall', () => {
     expect(wallDue({place: 'corner', open: 'oly-wall', flags: {'spray:oly-wall': 'clean'}})).toBe(false)
     expect(wallDue({place: 'kiosk', open: 'oly-wall', flags: {}})).toBe(false)
     expect(wallDue({place: 'corner', open: 'oly-unfold', flags: {}})).toBe(false)
+  })
+  it('a wall he left bare is still his to paint; one he touched is a piece, however little of it is up', () => {
+    const s = newSpray(); expect(bareWall(sprayResult(s), decalOf(s))).toBe(true)
+    expect(bareWall({cover: [0.2, 0, 0]}, '000')).toBe(false); expect(bareWall({cover: [0, 0, 0]}, '010')).toBe(false)
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), done = host.slice(host.indexOf('const sprayDone = '), host.indexOf('const sprayDone = ') + 900)
+    expect(done.indexOf('bareWall(r, decal)')).toBeGreaterThan(0); expect(done.indexOf('bareWall(r, decal)'), 'before a word is written').toBeLessThan(done.indexOf('sprayedFlag(id)'))
   })
 })
 

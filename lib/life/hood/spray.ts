@@ -215,6 +215,8 @@ export function tapLayer(s: SprayState): SprayEvent[] {
 }
 
 export type SprayResult = {grade: 'clean' | 'part' | 'out'; cover: [number, number, number]; spill: number; drips: number}
+/** he left before paint went up: neither the picture kept of the wall nor the wall itself has any to speak of */
+export const bareWall = (r: Pick<SprayResult, 'cover'>, decal: string): boolean => !/[1-9]/.test(decal) && Math.max(...r.cover) < 0.05
 /** how the piece came out: every layer on its part (clean), some (part), or the paint ran out before the outline was up (out) */
 export function sprayResult(s: SprayState): SprayResult {
   const cover = ([0, 1, 2] as Layer[]).map(l => layerCover(s, l)) as [number, number, number]

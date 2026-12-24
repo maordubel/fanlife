@@ -236,9 +236,9 @@ function cast(s: HushS): (Actor & {who: string})[] {
   const make = (at: L3, eye: number, base: number, to: L3, more: FacePose, turn = s.turn): Actor => { const a = faceTo(at, eye, base, to), b = faceTo(at, eye, base, his), tilt = 0.05 * warm * turn; return {at, face: lerp(a.face, b.face, turn), pose: {speed: 0, mood: read, lookY: lerp(a.lookY, b.lookY, turn), lookDown: lerp(a.lookDown, b.lookDown, turn), speak: talk, lean: 0.02 + tilt, ...more}} }
   if (s.v === 'kitchen') {
     // her back, the bread, the pot; and then only her head and her shoulders, over to him
-    const sews = s.phase === 'quiet' || end === 'knee', at = sews ? mix(p3(-0.36, 0, -0.55), p3(-0.36, -0.5, 0.02), k) : p3(-0.36, 0, -0.55), turn = end === 'clock' ? 1 - k : s.phase === 'hold' ? s.turn : 1, base = lerp(-2.45, sews ? lerp(-0.79, -1.0, k) : -0.79, turn)
+    const sews = s.phase === 'quiet' || end === 'knee', at = sews ? mix(p3(-0.36, 0, -0.55), KNEELS, k) : p3(-0.36, 0, -0.55), turn = end === 'clock' ? 1 - k : s.phase === 'hold' ? s.turn : 1, base = lerp(-2.45, sews ? lerp(-0.79, -0.9, k) : -0.79, turn)
     const a = make(at, 1.52, base, p3(0.02, 1.05, -1.1), {}, turn), low = s.phase === 'seen' || end === 'ball' ? k : 0
-    a.face = base; a.pose.lookY = lerp(0, sews ? -0.3 : 0.1, turn); if (sews) { a.pose.lookDown = lerp(0.3, 0.62, k); a.pose.speed = late > 0 && late < 1 ? 0.7 : 0; a.pose.mood = s.phase === 'quiet' ? 'smile' : 'warm'; if (k > 0.5) { a.pose.knees = true; a.pose.speed = 0; const pull = 0.5 + 0.5 * Math.sin(s.t * 2.2); /* at the knee nearest to her, from the outside, her head away from him: a hem being sewn and nothing else */ a.pose.reachR = p3(-0.02 - 0.08 * pull, 0.44 + 0.14 * pull, 0.2); a.pose.reachL = p3(0.02, 0.36, 0.2); a.pose.grip = 0.8 } }
+    a.face = base; /* two stitches, and then she looks up at him: that is the picture that stays */ const up = sews ? smooth((s.pt - 2.4) / 0.8) : 0; a.pose.lookY = lerp(0, sews ? lerp(-0.3, 0.1, up) : 0.1, turn); if (sews) { a.pose.lookDown = lerp(lerp(0.3, 0.5, k), -0.35, up); a.pose.speed = late > 0 && late < 1 ? 0.7 : 0; a.pose.mood = s.phase === 'quiet' ? 'smile' : 'warm'; if (k > 0.5) { a.pose.knees = true; a.pose.speed = 0; const pull = 0.5 + 0.5 * Math.sin(s.t * 2.2); /* at the knee nearest to her, from the outside, her head away from him: a hem being sewn and nothing else */ a.pose.reachR = p3(-0.16 - 0.08 * pull, 0.5 + 0.12 * pull, 0.18); a.pose.grip = 0.8 } }
     if (low) { a.pose.lookDown = lerp(0.3, 0.6, low); a.pose.lookY = -0.25; if (end === 'ball') a.pose.mood = 'neutral' }
     if (turn < 0.5) { a.pose.reachR = p3(-0.1, 1.0, -0.98); a.pose.grip = 0.7 }
     return [{who: P.who, ...a}]
@@ -299,9 +299,11 @@ const ENTRY: Readonly<Record<HushV, readonly FilmShot[]>> = {
   ofir: [shot(1.9, [p3(0.62, 0.3, 2.3), p3(0.05, 0.3, 0.1), 36], [p3(0.4, 0.34, 2.05), p3(0.02, 0.42, 0.1), 34], 'bounce'), shot(1.9, [p3(0.15, 1.02, 1.55), p3(-0.2, 0.84, 0.22), 30], [p3(0.05, 1.02, 1.4), p3(-0.21, 0.88, 0.2), 27])],
   scarf: [shot(1.9, [p3(0.2, 1.24, 1.9), p3(-0.08, 0.77, 0.64), 34], [p3(0.06, 1.2, 1.75), p3(-0.12, 0.78, 0.64), 30], 'tick'), shot(1.9, [p3(0.62, 1.16, 1.75), p3(0.26, 0.98, 0), 32], [p3(0.5, 1.14, 1.6), p3(0.25, 0.95, 0), 28])],
 }
+/** where she kneels to sew his knee, a step to his side, and where her face is then (measured on her own body: tests/life-hands-reach.test.ts) */
+const KNEELS = p3(-0.4, 0, -0.1), SEWS = p3(-0.26, 1.02, 0.07)
 /** it went well: slowly in on the face that read him, and nothing else. It did not: the place backs away from him, and he is small in it */
 function exit(s: HushS, _hero: L3, good: boolean): FilmShot[] {
-  const c = hushCam(s), low = s.v === 'board', e = s.v === 'kitchen' && s.phase !== 'hold' && (s.phase === 'quiet' || word(s) === 'knee') ? p3(-0.36, 1.05, 0.02) : PLACES[s.v].eyes
+  const c = hushCam(s), low = s.v === 'board', e = s.v === 'kitchen' && s.phase !== 'hold' && (s.phase === 'quiet' || word(s) === 'knee') ? SEWS : PLACES[s.v].eyes
   if (good) return [shot(7, [c.at, c.look, c.fov], [p3(0.1, e.y + 0.04, e.v + 1.85), p3(e.u + 0.04, e.y - 0.07, e.v), 31])]
   // (his mother stands: the lens goes back to hold her face over the card, and gets there sooner)
   if (s.v === 'kitchen') return [shot(3.2, [c.at, p3(0, 1.02, 0), c.fov + 4], [p3(0.3, 1.45, 3.6), p3(0, 1.1, -0.1), c.fov + 7])]
@@ -457,7 +459,7 @@ export const HUSH_PLUG = plug<HushS>({
   entry: s => [...ENTRY[s.v]], exit,
   // the place itself, and no more of it than there would be: a street under a kitchen window has nothing to say tonight
   air: (s, phase) => (s.v === 'dad' ? {name: 'crowd-real-murmur', level: phase === 'play' ? 0.12 * (1 - 0.7 * clamp(s.held / s.len)) : 0.05} : s.v === 'board' ? {name: 'crowd-real-murmur', level: s.on ? 0.3 : 0.16} : s.v === 'ofir' ? {name: 'amb-park', level: 0.14} : null),
-  mouth: (who, s) => (who === 'mum' && s?.v === 'kitchen' ? 1.5 /* bent over her board: over her head, never down on his knee */ : who === 'hero' ? 1.52 : who === 'mum' ? 1.62 : who === 'boy:0' ? 1.55 : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
+  mouth: (who, s) => (who === 'mum' && s?.v === 'kitchen' ? (s.phase !== 'hold' && s.pt > RULE.say + 0.55 && word(s) === 'knee' || s.phase === 'quiet' && s.pt > 1.15 ? 1.24 : 1.5) /* bent over her board: over her head, never down on his knee */ : who === 'hero' ? 1.52 : who === 'mum' ? 1.62 : who === 'boy:0' ? 1.55 : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
   def: {
     kind: 'hush', start, step, input, tap, stars,
     result: s => resultOf(stars(s), {'script:hold-tongue:end': hushEnd(s) ?? `${s.v}-seen`, 'script:hold-tongue:way': s.phase === 'said' ? 'spoke' : s.phase === 'quiet' ? 'silent' : 'seen', 'script:hold-tongue:faced': s.faced, 'script:hold-tongue:held': Math.round(s.held)}),

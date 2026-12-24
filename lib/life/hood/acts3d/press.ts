@@ -90,7 +90,7 @@ export const pressStars = (s: PressS): Stars => capped(s, (s.cuts >= PRESS.cuts 
 
 export const PRESS_DEF: Act3dDef<PressS> = {
   kind: 'press', start: o => pressStart(o), step: pressStep, input: pressInput, tap: pressTap, stars: pressStars,
-  result: s => resultOf(pressStars(s), {'act:print-room:print': s.good >= PRESS.sheets - 4 ? 'clean' : 'patchy', 'display:snow': s.good * PRESS.cuts}),
+  result: s => resultOf(pressStars(s), {'act:print-room:print': s.good >= PRESS.sheets - 4 ? 'clean' : short(s) ? 'thin' : 'patchy', 'display:snow': s.good * PRESS.cuts}),
   words: s => ({goal: `story.act3d.press.goal.${s.phase === 'turn' && voice(s) === 'fast' ? 'hot' : short(s) ? 'thin' : s.phase}`, hint: 'story.act3d.press.hint'}),
   say: s => (s.t < 3 ? {key: 'story.act3d.press.say.start', who: 'mate'} : s.phase === 'jam' && s.phaseT > 0.9 ? {key: 'story.act3d.press.say.jam', who: 'mate'} : null),
   meter: s => clamp((s.phase === 'square' ? 0.08 * s.sheet.in : 0.1 + 0.75 * (s.fed / PRESS.sheets)) + 0.075 * s.cuts),

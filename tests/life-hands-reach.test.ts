@@ -16,6 +16,8 @@ import {loadChar} from '@/lib/life/rush-render/human/kit'
 import {palmOf} from '@/lib/life/rush-render/human/arms'
 import {readRig} from '@/lib/life/rush-render/human/rig'
 import {IN_WORLD, def3d, newAct3d} from '@/lib/life/hood/acts3d'
+import {exitOf, filmCam} from '@/lib/life/hood/acts3d/film'
+import {glassOf} from '@/lib/life/hood/acts3d/project'
 import type {ArenaActor} from '@/lib/life/hood/acts3d/types'
 
 const VARIANTS: Partial<Record<string, readonly string[]>> = {
@@ -29,13 +31,13 @@ const BOYS_OWN: ReadonlySet<string> = new Set(['hold-tongue', 'first-touch', 'st
 /** where two people hug, and it is the scene: a father and his child, a man in the crowd after the cup */
 const HUGS: ReadonlySet<string> = new Set(['eye-level', 'run-for-it'])
 const HZ = 5, MANY = 9, SECONDS = 32, HELD = 4, REACH = 0.3
-let men: THREE.Object3D[] = [], boys: THREE.Object3D[] = []
+let men: THREE.Object3D[] = [], boys: THREE.Object3D[] = [], women: THREE.Object3D[] = []
 beforeAll(async () => {
   vi.stubGlobal('fetch', diskFetch); vi.stubGlobal('window', {}); vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-  await Promise.all((['father', 'boy'] as const).map(c => loadChar(c)))
+  await Promise.all((['father', 'boy', 'mother'] as const).map(c => loadChar(c)))
   const troupe = createTroupe({streetLight: true, expressive: true, max: 64, lite: false, year: () => 1995}); troupe.unseen(true)
-  const make = (c: 'father' | 'boy', height: number) => Array.from({length: MANY}, (_, i) => troupe.make(c, {top: '#b3262c', pants: '#3d5878', hair: '#2a1d16', height, rank: 1, seed: i * 37 + 5} as HumanOptions, () => new THREE.Group()))
-  men = make('father', 1.76); boys = make('boy', 1.42); await troupe.dressing()
+  const make = (c: 'father' | 'boy' | 'mother', height: number) => Array.from({length: MANY}, (_, i) => troupe.make(c, {top: '#b3262c', pants: '#3d5878', hair: '#2a1d16', height, rank: 1, seed: i * 37 + 5} as HumanOptions, () => new THREE.Group()))
+  men = make('father', 1.76); boys = make('boy', 1.42); women = make('mother', 1.65); await troupe.dressing()
 }, 60_000)
 
 /** plays one act and says which hands rested in the lap, and which stayed off what they hold */
@@ -47,7 +49,7 @@ function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: b
     const phase = (s as {phase?: string}).phase ?? '', all: (ArenaActor & {who?: string})[] = [d.hero(s) as ArenaActor, ...((d.cast?.(s) ?? []) as (ArenaActor & {who: string})[])].slice(0, MANY)
     const near: {w: string; h: THREE.Vector3; p: THREE.Vector3; up: boolean}[] = []
     all.forEach((a, i) => {
-      const q = a.pose, who = i ? a.who! : 'hero', f = (who === 'kid' ? boys : figs)[i]!
+      const q = a.pose, who = i ? a.who! : 'hero', f = (who === 'kid' ? boys : who === 'mum' ? women : figs)[i]!
       f.position.set(-a.at.u, a.at.y, a.at.v); f.rotation.y = a.face; f.updateMatrixWorld(true)
       pose(f, {...q, sit: !!q.sit, reach: q.reachR ? {x: -q.reachR.u, y: q.reachR.y, z: q.reachR.v} : null, reachL: q.reachL ? {x: -q.reachL.u, y: q.reachL.y, z: q.reachL.v} : null} as unknown as Pose, n / 30, 1 / HZ)
       const H = humanOf(f as never)!, r = H.rig!; f.updateMatrixWorld(true); readRig(r); const k = r.A.k, hip = r.j.pelvis.p
@@ -79,4 +81,20 @@ describe.each(IN_WORLD.map(id => [id as string]))('the hands in %s', id => {
       if (!kid || BOYS_OWN.has(id)) expect(seen.off, at).toEqual([])
     }
   }, 60_000)
+})
+
+/** the kitchen that went well: she kneels on the floor, a step to his side, and the last picture is her face (24.12.2026: the lens
+ *  went to where her head had been before she learned to bend, and lost it off the glass) */
+describe('his mother sews the knee', () => {
+  it.each([['quiet', 390 / 844], ['quiet', 1366 / 768]] as const)('%s, her face stays in the picture (%f)', (_, aspect) => {
+    const d = def3d('hold-tongue' as never)!, s = newAct3d('hold-tongue' as never, {seed: 7} as never)! as unknown as Parameters<typeof exitOf>[0] & {phase: string; pt: number; t: number}, f = women[0]!, p = new THREE.Vector3()
+    s.phase = 'quiet'; s.pt = 6
+    const a = d.cast!(s as never)[0]!, q = a.pose; expect(q.knees).toBe(true); expect(a.at.y).toBe(0)
+    f.position.set(-a.at.u, a.at.y, a.at.v); f.rotation.y = a.face
+    for (let n = 0; n < 30; n++) { f.updateMatrixWorld(true); pose(f, {...q, sit: false, reach: {x: -q.reachR!.u, y: q.reachR!.y, z: q.reachR!.v}, reachL: null} as unknown as Pose, n / 5, 0.2) }
+    const H = humanOf(f as never)!, r = H.rig!; f.updateMatrixWorld(true); readRig(r)
+    for (const side of ['l', 'r'] as const) { p.copy(r.j[`calf_${side}`].p); H.model!.localToWorld(p); expect(p.y, 'her knee is on the floor, not under it').toBeGreaterThan(0) }
+    p.copy(r.j.head.p); H.model!.localToWorld(p); const face = {u: -p.x, y: p.y + 0.06, v: p.z}, film = exitOf(s, {u: 0.2, y: 0, v: 0}, true)
+    for (const t of [0.5, 2, 3.5, 5, 6.9]) { const g = glassOf(filmCam(film, t, true)!.cam, aspect, face); expect(g.x, `at ${t}`).toBeGreaterThan(0.12); expect(g.x, `at ${t}`).toBeLessThan(0.88); expect(g.y, `at ${t}`).toBeGreaterThan(0.12); expect(g.y, `at ${t}`).toBeLessThan(0.7) }
+  })
 })

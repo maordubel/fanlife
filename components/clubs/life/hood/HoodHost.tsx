@@ -239,7 +239,7 @@ import {freshAct, RECENT, recentOf, withRecent} from '@/lib/life/hood/story/fres
 import {gameAfterTalk, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
-import {designOf, reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
+import {bareWall, designOf, reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
 import {decalFlag, sprayedFlag, wallDue} from '@/lib/life/hood/story/tracks'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {isYellowHex} from '@/lib/isYellow'
@@ -1791,7 +1791,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const sprayDone = useCallback((r: SprayResult, decal: string) => {
     const pl = playRef.current, id = pl.plan?.split('/')[0] ?? null
     // he left before any paint went up: nothing was done, so nothing is written, and the wall is still there for him
-    if (!/[1-9]/.test(decal)) { go({t: 'sprayDone'}); cue('page'); return }
+    if (bareWall(r, decal)) { go({t: 'sprayDone'}); cue('page'); return }
     if (id) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [sprayedFlag(id)]: r.grade, [decalFlag(id)]: decal, ...(id === TEEN_WALL ? {'crew:wall': true} : {})}}})
     if (r.grade === 'out' && feelRef.current.ch) feelRef.current.ch.late = true
     go({t: 'sprayDone'}); cue(r.grade === 'clean' ? 'crowd-claps' : 'objective'); window.setTimeout(persist, 0)
