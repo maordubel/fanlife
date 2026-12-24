@@ -22,9 +22,9 @@ export const drawnHeight = (h: number) => Math.min(13, h <= 6 ? h * 0.8 : 4.8 + 
 export const ROOFS = 4
 export type Band = {shadow: string; lit: string; shade: string; roofs: string[]; /** close up only: a front's windows, a tiled roof's shaded and lit slopes and its ridge, what stands on a flat roof */ close?: {windows: string; slopeDark: string; slopeLit: string; ridge: string; parapet: string; panel: string; tank: string}}
 /** the town's houses in bands from the far side of the page to the near one */
-export function houseBands(buildings: District['buildings'], bands = 26, skip?: (c: V) => boolean, close = false): Band[] {
+export function houseBands(buildings: District['buildings'], bands = 26, skip?: (c: V, half: number) => boolean, close = false): Band[] {
   const list = buildings.map(b => { const r = ringOf(b.p); return {b, r, z: r.reduce((s, p) => Math.max(s, p.z), -Infinity), c: {x: r.reduce((s, p) => s + p.x, 0) / r.length, z: r.reduce((s, p) => s + p.z, 0) / r.length}} })
-    .filter(q => q.r.length > 2 && !skip?.(q.c)).sort((p, q) => p.z - q.z)
+    .filter(q => q.r.length > 2 && !skip?.(q.c, q.r.reduce((s, p) => Math.max(s, Math.hypot(p.x - q.c.x, p.z - q.c.z)), 0))).sort((p, q) => p.z - q.z)
   const per = Math.max(1, Math.ceil(list.length / bands)), out: Band[] = []
   for (let i = 0; i < list.length; i += per) {
     const band: Band = {shadow: '', lit: '', shade: '', roofs: Array.from({length: ROOFS}, () => ''), ...(close && {close: {windows: '', slopeDark: '', slopeLit: '', ridge: '', parapet: '', panel: '', tank: ''}})}
@@ -78,16 +78,21 @@ function roofClose(o: NonNullable<Band['close']>, ring: readonly V[], c: V, h: n
   o.tank += `M${xy(at(-1.1, -0.7), h + 1.5)}L${xy(at(0.1, -0.7), h + 1.5)}`
 }
 const inside = (r: readonly V[], q: V) => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i]!, b = r[j]!; if ((a.z > q.z) !== (b.z > q.z) && q.x < (b.x - a.x) * (q.z - a.z) / (b.z - a.z) + a.x) on = !on } return on }
-/** a street's name lies along it: the longest straight stretch near the middle of the screen, its middle and its turn on the
- *  paper (never upside down) */
+/** a street's name lies along it: the longest stretch near the middle of the screen that keeps its direction (a bend of 12
+ *  degrees ends it), its middle and its turn on the paper (never upside down) */
 export function nameOn(p: readonly V[], on: (v: V) => boolean): {at: V; turn: number; long: number} | null {
   let best: {at: V; turn: number; long: number} | null = null
-  for (let i = 1; i < p.length; i++) { const a = p[i - 1]!, b = p[i]!, at = mix(a, b, 0.5); if (!on(at)) continue
-    const A = project(a.x, a.z), B = project(b.x, b.z), long = Math.hypot(B.x - A.x, B.y - A.y); if (best && long <= best.long) continue
-    let turn = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI; if (turn > 90) turn -= 180; if (turn <= -90) turn += 180
-    best = {at, turn, long} }
+  const dir = (a: V, b: V) => { const A = project(a.x, a.z), B = project(b.x, b.z); return {turn: Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, long: Math.hypot(B.x - A.x, B.y - A.y)} }
+  for (let i = 0; i < p.length - 1; i++) { const first = dir(p[i]!, p[i + 1]!).turn; let j = i + 1
+    while (j < p.length - 1 && Math.abs((dir(p[j]!, p[j + 1]!).turn - first + 540) % 360 - 180) < 12) j++
+    const {turn: t, long} = dir(p[i]!, p[j]!), at = mix(p[i]!, p[j]!, 0.5); if (!on(at) || (best && long <= best.long)) continue
+    best = {at, turn: t > 90 ? t - 180 : t <= -90 ? t + 180 : t, long} }
   return best
 }
+/** the ground asked for: the whole of it on the paper, its middle in the middle */
+export const groundView = (size: number, mapW: number, room: number): number => Math.max(1.4, Math.min(5, Math.min(mapW * 0.8, room * 0.62) / size))
+/** where the ground's name stands on the screen: `up` over its middle, never higher than the masthead while the ground is on it */
+export const rimName = (middle: number, up: number): number => middle > 0 ? Math.max(118, middle - up) : middle - up
 /** round trees as dots: a zero-length stroke with round ends, in three sizes */
 export function treeDots(trees: readonly {x: number; z: number; r: number}[]): {r: number; base: string; top: string}[] {
   return [1.7, 2.3, 3].map((size, i, all) => { let base = '', top = ''

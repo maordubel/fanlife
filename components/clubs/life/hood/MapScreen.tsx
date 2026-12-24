@@ -13,9 +13,10 @@ import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
 import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
+import {langDir, type Lang} from '@/lib/life/hood/lang'
 import {stopNames} from '@/lib/life/hood/i18n/archive'
 import STREETS_HE from '@/lib/life/hood/map/street-names.he.json'
-import {groundArt, houseBands, nameOn, treeDots} from '@/lib/life/hood/map/cityArt'
+import {groundArt, houseBands, groundView, nameOn, rimName, treeDots} from '@/lib/life/hood/map/cityArt'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 import type {HoodRun} from '@/lib/life/hood/run'
@@ -259,7 +260,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     run0.raf = requestAnimationFrame(tick)
   }
   const zoomBy = (k: number) => { const v = vr.current; setView({...v, s: v.s * k}) }
-  const focus = (id: string) => { setSel(id); const p = spots.find(q => q.id === id); if (p) { const q = project(p.x, p.z); setView({cx: q.x, cy: q.y + (desk ? 0 : 14), s: Math.max(vr.current.s, 5)}) } }
+  const focus = (id: string) => { setSel(id); const p = spots.find(q => q.id === id); if (id === 'ground' && stadium) { const gs = groundView(stadium.size, mapW, desk ? dim.h : dim.h * 0.62); setView({cx: stadium.c.x, cy: stadium.c.y + (desk ? 0 : dim.h * 0.16 / gs), s: gs}) } else if (p) { const q = project(p.x, p.z); setView({cx: q.x, cy: q.y + (desk ? 0 : 14), s: Math.max(vr.current.s, 5)}) } }
   // the places: the playable district framed (the whole city is a pinch further out)
   const fit = () => { const r = A.city ? A.page : A.bounds, a = project((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2); setView({cx: a.x, cy: a.y, s: wide ? fitS(r) : 0}) }
 
@@ -276,12 +277,12 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const near = view.s >= 3.2
   // close up, only the houses round the view are drawn, and drawn whole: windows, tiled slopes, what stands on a roof
   const CELL = 60, lookX = Math.round(view.cx / CELL), lookY = Math.round(view.cy / CELL), reachX = Math.ceil(mapW / 2 / Math.max(view.s, 2.2) / CELL + 1) * CELL, reachY = Math.ceil(dim.h / 2 / Math.max(view.s, 2.2) / CELL + 1) * CELL, closeUp = view.s >= 2.2
-  const houses = useMemo(() => closeUp ? houseBands(built, 28, c => { const q = project(c.x, c.z); return Math.abs(q.x - lookX * CELL) > reachX || Math.abs(q.y - lookY * CELL) > reachY + 12 }, true) : far, [built, far, closeUp, lookX, lookY, reachX, reachY])
+  const houses = useMemo(() => closeUp ? houseBands(built, 28, (c, half) => { const q = project(c.x, c.z), more = Math.max(0, half - 24); return Math.abs(q.x - lookX * CELL) > reachX + more || Math.abs(q.y - lookY * CELL) > reachY + 12 + more }, true) : far, [built, far, closeUp, lookX, lookY, reachX, reachY])
   const barM = [100, 50, 20, 10].find(m => m * view.s <= mapW * 0.26) ?? 10
   const tf = `translate(${mapW / 2 - view.cx * view.s} ${dim.h / 2 - view.cy * view.s}) scale(${view.s})`
   /** the ground's name stands over its far rim, so the grass, the stands and the gates are seen whole */
   const groundK = stadium ? Math.max(1, Math.round(84 / (stadium.size * view.s) * 4) / 4) : 1
-  const onPitch = () => ({x: mapW / 2 + (stadium!.c.x - view.cx) * view.s, y: dim.h / 2 + (stadium!.c.y - view.cy - stadium!.size * 0.62 * groundK) * view.s})
+  const onPitch = () => ({x: mapW / 2 + (stadium!.c.x - view.cx) * view.s, y: rimName(dim.h / 2 + (stadium!.c.y - view.cy) * view.s, stadium!.size * 0.62 * groundK * view.s)})
   const goalS = goal ? toScreen(goal.x, goal.z) : null
   const totalKeeps = Object.values(kept).reduce((s, l) => s + (l?.length ?? 0), 0)
 
@@ -289,12 +290,12 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const address = travel && spot?.place ? district?.rooms.find(r=>r.id===spot.place!.replace(/_/g,'-')) : null
   const price = spot?.place && travel ? travel.price(spot.place) : null
   const card = spot && (
-    <div className={css.cardIn}>
-      {spot.kind === 'city' ? <svg viewBox="0 0 120 64" className={css.art} aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="120" height="64" className={css.artSky} /><rect y="56" width="120" height="8" className={css.artGround} />{(() => { const l = C?.landmarks.find(q => `city:${q.id}` === spot.id); return l ? <LandmarkArt l={l} /> : null })()}</svg> : <PlaceArt id={spot.id} />}
+    <div className={css.cardIn} dir={langDir(lang as Lang)} data-bare={(spot.id === 'ground' && !!stadium) || undefined}>
+      {spot.kind === 'city' ? <svg viewBox="0 0 120 64" className={css.art} aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="120" height="64" className={css.artSky} /><rect y="56" width="120" height="8" className={css.artGround} />{(() => { const l = C?.landmarks.find(q => `city:${q.id}` === spot.id); return l ? <LandmarkArt l={l} /> : null })()}</svg> : spot.id === 'ground' && stadium ? null : <PlaceArt id={spot.id} />}
       <div className={css.cardText}>
         <span className={css.flag} data-job={spot.job}>{spot.job ? w('hood.map.job') : spot.kind === 'city' ? w('city.map.landmark') : w('hood.map.landmark')}</span>
         <h2>{hidden(spot) ? clue(spot.id) : spot.id === 'ground' && C ? w(`city.ground.${C.ground.id}`) : w(spot.key)}</h2>
-        <p>{address?.street && <b dir="auto">{address.street} · </b>}{hidden(spot) ? w('hood.map.reveal') : w(spot.descKey)}</p>
+        <p>{address?.street && <><b><bdi>{streetName(address.street)}</bdi></b>{' · '}</>}{hidden(spot) ? w('hood.map.reveal') : w(spot.descKey)}</p>
         {travel && spot.place && <div style={{display:'flex',gap:4,flexWrap:'wrap'}}>
           <select aria-label={w('hood.map.mode')} style={{minHeight:44,color:'var(--life-map-ink)',background:'var(--life-map-paper)'}} value={travel.mode} onChange={e=>travel.change(e.target.value as Ride)}>
             {rides(year).map(m=><option key={m} value={m}>{w(`hood.ride.${m}`)}</option>)}
@@ -352,8 +353,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             const labels: {x: number; y: number; name: string; turn: number}[] = [], signs = [...(travel ? busStops : []).map(b => toScreen(b.x, b.z)), ...spots.filter(p => p.kind !== 'landmark').map(p => p.id === 'ground' && stadium ? onPitch() : toScreen(p.x, p.z))]
             const open = (x: number, y: number) => !(x < 84 && y < 214) && x > 48 && x < mapW - 62 && y > 104 && y < dim.h - 110 && Math.hypot(me.x - x, me.y - y) > 64 && !signs.some(q => Math.abs(q.x - x) < 70 && y > q.y - 62 && y < q.y + 18)
             for (const street of [...district.streets].sort((p, q) => q.road - p.road)) {
-              if (!street.name || street.road < 4 || labels.some(q => q.name === streetName(street.name!))) continue
-              const name = streetName(street.name), n = nameOn(street.p, v => { const q = toScreen(v.x, v.z); return open(q.x, q.y) }); if (!n || n.long * view.s < name.length * 4) continue
+              if (!street.name || /^\d+$/.test(street.name) || street.road < 4 || labels.some(q => q.name === streetName(street.name!))) continue
+              const name = streetName(street.name), n = nameOn(street.p, v => { const q = toScreen(v.x, v.z); return open(q.x, q.y) }); if (!n || n.long * view.s < name.length * 5.6) continue
               const {x, y} = toScreen(n.at.x, n.at.z)
               if (!labels.some(q => Math.abs(q.x - x) < 96 && Math.abs(q.y - y) < 40)) labels.push({x, y, name, turn: n.turn})
               if (labels.length >= 14) break
@@ -429,7 +430,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       </div>
 
       {/* now: what he is on his way to, and how far along the streets */}
-      <div className={css.now} data-lifted={!!spot && !desk}>
+      <div className={css.now} dir={desk ? undefined : langDir(lang as Lang)} data-lifted={!!spot && !desk}>
         <span className={css.nowDot} style={{background: mark}} aria-hidden="true" />
         <div><small>{w('hood.map.now')} · {clock ?? clockText(run.sim.t)}</small><b>{goal ? (wp ? wayLabel : objective) : w('hood.map.free')}</b>{goal && routeM >= 10 && <span>{w('hood.map.route.m', {m: String(routeM)})}</span>}{beat && C && <span className={css.beatLine}>{w(beat.line)}</span>}</div>
       </div>

@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {groundArt, houseBands, nameOn, treeDots} from '@/lib/life/hood/map/cityArt'
+import {groundArt, houseBands, groundView, nameOn, rimName, treeDots} from '@/lib/life/hood/map/cityArt'
 import type {District} from '@/lib/life/hood/district/build'
 
 const load = (c: string) => JSON.parse(readFileSync(`public/life/city/${c}.json`, 'utf8')) as District
@@ -31,5 +31,11 @@ describe('the ground on the overhead map', () => {
   it('a street name lies along its street and is never upside down', () => {
     for (const p of [[{x: 0, z: 0}, {x: 40, z: 40}], [{x: 40, z: 40}, {x: 0, z: 0}], [{x: 0, z: 40}, {x: 0, z: 0}]]) { const n = nameOn(p, () => true)!; expect(Math.abs(n.turn)).toBeLessThanOrEqual(90); expect(n.long).toBeGreaterThan(30) }
     expect(nameOn([{x: 0, z: 0}, {x: 9, z: 0}], () => false)).toBeNull()
+  })
+  it('the ground, tapped, is whole on the paper with its name on the screen, on a small phone and a tall one', () => {
+    for (const size of [60, 85, 120]) for (const [w, h] of [[375, 560], [390, 844], [430, 932]] as const) {
+      const s = groundView(size, w, h * 0.62), y = rimName(h * 0.34, size * 0.62 * s)
+      expect(size * s, `${size} ${w}`).toBeLessThanOrEqual(w * 0.81); expect(y).toBeGreaterThanOrEqual(118); expect(y).toBeLessThan(h * 0.34) }
+    expect(rimName(-200, 100)).toBe(-300)
   })
 })
