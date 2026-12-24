@@ -253,7 +253,10 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     back = cover & (sa[..., 3] > 0)
     rib = band & ~cover & (sa[..., 3] > 200)
     if back.any() and rib.any():
-        sa[back, :3] = (np.median(sa[rib][:, :3], axis=0) * .5).astype(np.uint8)
+        tone = np.median(sa[rib][:, :3], axis=0)
+        rows = np.linspace(.66, .40, sa.shape[0] if not back.any(1).any() else int(np.where(back.any(1))[0].max()) + 1)   # lit at the rim, dark by the neck
+        yy = np.where(back)[0]
+        sa[back, :3] = (tone[None] * rows[yy][:, None]).astype(np.uint8)
         shirt = Image.fromarray(sa, 'RGBA')
     neck_mask = Image.fromarray((cover * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(.8))
     chin = chin_y if chin_y is not None else fy + fh * 1.06
@@ -271,7 +274,8 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     nm.paste(neck_mask.crop((max(0, -left), max(0, -top), neck_mask.width, neck_mask.height)), (max(0, left), max(0, top)))
     foot = top + (hb.max() if len(hb) else 0)
     hx = np.where(hole.any(0))[0]
-    opening = (left + hx.min(), left + hx.max(), top + hb.min()) if len(hx) else None
+    rim = np.where(back.any(1))[0]                       # the first row of the shirt behind his neck
+    opening = (left + hx.min(), left + hx.max(), top + (rim.min() if len(rim) else hb.min()), len(rim) > 0) if len(hx) else None
     return layer, top, nm, foot, opening
 
 

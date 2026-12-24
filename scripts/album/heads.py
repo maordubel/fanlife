@@ -135,7 +135,7 @@ def parse(rgb):
     return np.clip(out, 0, 1)
 
 
-def light(rgb, skin, hair):
+def light(rgb, skin, hair, lips=None):
     """his skin as skin, his face where it can be seen (Lab, by his own parts)"""
     import cv2
     lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
@@ -179,6 +179,9 @@ def light(rgb, skin, hair):
             ch2 = top
             da, db = np.cos(np.radians(A)) * C - ma * s, np.sin(np.radians(A)) * C - mb * s
         a, b = a + da, b + db
+        if lips is not None:                                     # a print's red ink on the lips is not lipstick
+            over = np.clip(a - (np.cos(np.radians(A)) * C + 13), 0, None) * np.clip(lips, 0, 1)
+            a = a - over * .8
         # hair: never blue, green or violet from the print; its own brown, blond, red, black or grey stays
         hr = hair > .6
         if hr.sum() > 400:
@@ -249,7 +252,7 @@ def head(card):
         rgb = restore(rgb, five, float(np.interp(px, [40, 120, 230], [.9, .7, .3])))
         parts = parse(rgb)
     skin, hair = parts[[1, 7, 8, 10]].sum(0), parts[HAIR] + parts[HAT] * .0
-    rgb = light(rgb, np.clip(skin, 0, 1), np.clip(hair, 0, 1))
+    rgb = light(rgb, np.clip(skin, 0, 1), np.clip(hair, 0, 1), cv2.dilate(parts[[11, 12, 13]].sum(0), np.ones((5, 5))))
     # the head is its own parts
     ab = cv2.GaussianBlur(cv2.cvtColor(s['rgb'], cv2.COLOR_RGB2LAB), (0, 0), 3).astype(np.float32)[..., 1:] - 128
     loud = np.hypot(ab[..., 0], ab[..., 1]) > 34      # a red seat, a green board above his hair is not his hat

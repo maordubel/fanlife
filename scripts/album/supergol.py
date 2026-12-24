@@ -18,7 +18,7 @@ def scan(im, dots):
     import numpy as np
     a = np.asarray(im)
     if dots:
-        a = cv2.resize(cv2.GaussianBlur(a, (0, 0), 1.7), None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA)
+        a = cv2.resize(cv2.GaussianBlur(a, (0, 0), 1.7 * dots), None, fx=.6 / dots, fy=.6 / dots, interpolation=cv2.INTER_AREA)
     lab = cv2.cvtColor(a, cv2.COLOR_RGB2LAB).astype(np.float32)
     lo, hi = np.percentile(lab[..., 0], [1, 97.5])
     if hi < 236:

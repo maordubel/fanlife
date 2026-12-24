@@ -5791,26 +5791,6 @@
    "file": "/album/roster/celtic/pl_2033effd1c.webp",
    "rev": "21c5ade71e"
   },
-  "celtic:pl_24026cd36e": {
-   "club": "celtic",
-   "person_id": "pl_24026cd36e",
-   "eid": "celtic:wv-aa7448ccf4",
-   "name": "Bobby Collins",
-   "from": 1949,
-   "to": 1958,
-   "pos": [
-    "MF"
-   ],
-   "code": "CEL–46",
-   "kit": "/club-kits/celtic/svg/ce-fka-8694.svg",
-   "source": {
-    "file": "Bobby Collins Section: Scotland No. 28 / The All-Time Greats 1920-1990 (Panini)",
-    "via": "card",
-    "image": "cards/ed45908ab292e26d7a599b12.jpg"
-   },
-   "file": "/album/roster/celtic/pl_24026cd36e.webp",
-   "rev": "8db81096ba"
-  },
   "celtic:pl_248bbb82bf": {
    "club": "celtic",
    "person_id": "pl_248bbb82bf",
