@@ -37,6 +37,9 @@ export type StandDress = {dispose?: () => void; /** the crowd breathes: called e
 /** how far out in the street the lens may be and still see into the ground (the gate, the tunnel): past it the ground's
  *  own front hides every one of its people, and they were drawn all the same (73k triangles, twice with the mirror) */
 export const STAND_SEEN = 30
+/** he and the lens are both down in the street behind the far stand: the outside is all there is to see. From the air, or in a
+ *  picture taken across the pitch while he stands on the steps, the inside is drawn */
+export const standBehind = (p: {pitch: {z1: number}; far: {z0: number}}, eye: {y: number; z: number}, he: {z: number}) => eye.y < 14 && eye.z < p.far.z0 && he.z < p.pitch.z1
 
 /** the painted foot of old Bloomfield's concrete (scripts/life/blender/bloomfield/under.py `painted`) */
 const FOOT = 2.46
@@ -194,7 +197,9 @@ export function dressStand(c: StandCtx): StandDress {
       const yr = calendar()
       // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
       const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < p.terrace.x1 + 4 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
-      season.update(t, yr ?? 1988, roar ?? 0, inSet, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
+      // the ground's inside is deeper than its outline: from the street behind the far stand its people hung in the air over the road
+      const behind = !!c.eye && !!hero && standBehind(p, c.eye.position, hero)
+      season.update(t, yr ?? 1988, roar ?? 0, inSet && !behind, c.support?.(), eyeZ === undefined || eyeZ < p.wallZ, hero)
     }}
   }
   /* the people: three boxes each, instanced by block */
