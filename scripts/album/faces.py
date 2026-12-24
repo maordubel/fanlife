@@ -78,7 +78,8 @@ def pick(pool, seed, k):
 def prompt_of(st, t, shirt='#C81E28', person='', club=''):
     seed = seed_of(person or st.get('person_id', '') or st.get('name', ''))
     si = S.SRC.SKIN.index(t['skin']) if t.get('skin') in S.SRC.SKIN else 3
-    if not t.get('measured'):   # an era's default tone, not his: a step lighter or darker so the page is not one face
+    told = st.get('tone') is not None   # a reviewer said what his skin is (content/manual/album-life-looks.json): no guess on top
+    if not t.get('measured') and not told:   # an era's default tone, not his: a step lighter or darker so the page is not one face
         si = max(0, min(len(SKIN_WORDS) - 1, si + seed % 3 - 1))
     skin = SKIN_WORDS[min(si, len(SKIN_WORDS) - 1)]
     hair = HAIR_WORDS.get(t.get('hairName'), 'dark brown')
@@ -100,8 +101,12 @@ def prompt_of(st, t, shirt='#C81E28', person='', club=''):
     h2 = int(hashlib.sha256(('b' + str(seed)).encode()).hexdigest()[:12], 16)
     feats += ', ' + pick(BUILD, h2, 0) + (', ' + pick(HAIRLINE, h2, 1) if age > 26 and pick(HAIRLINE, h2, 1) else '')
     who = f"{pick(GIVEN, h2, 2)} {pick(FAMILY, h2, 3)}"
-    nat = NATION.get(club, '')
+    nat = st.get('nation') or NATION.get(club, '')
     era = f', {dec}s photograph look' if yr else ''
+    if told:   # the model hears the first words best (the prompt is longer than it reads): his country and his skin come first
+        skin = {5: 'brown', 6: 'very dark brown'}.get(si, skin)
+        man = f"Black {nat} man" if si >= 5 else f'{nat} man'
+        return f'portrait of a {man} with {skin} skin, {age} years old, footballer, {feats}, {hair_txt}{face}{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
     return f'portrait of {who}, a {age} year old {nat} footballer, {feats}, {hair_txt}{face}, {skin} skin{era}, plain {colour_name(shirt)} football shirt, {STYLE}'
 
 
@@ -147,6 +152,49 @@ def face_pass(refine, img, f, prompt, seed, steps):
     return out
 
 
+def painter():
+    """the open painter (RealVisXL + Lightning) and its closer second pass, on the CPU"""
+    import torch
+    from diffusers import StableDiffusionXLPipeline, StableDiffusionXLImg2ImgPipeline, EulerDiscreteScheduler
+    from huggingface_hub import hf_hub_download
+    pipe = StableDiffusionXLPipeline.from_pretrained(MODEL, torch_dtype=torch.float32, use_safetensors=True)
+    pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing='trailing')
+    pipe.load_lora_weights(hf_hub_download(*LIGHTNING))
+    pipe.fuse_lora()
+    pipe.set_progress_bar_config(disable=True)
+    pipe.enable_attention_slicing()
+    pipe.vae.enable_slicing()
+    refine = StableDiffusionXLImg2ImgPipeline(**pipe.components)  # the face pass: the same painter, closer
+    refine.set_progress_bar_config(disable=True)
+    torch.set_num_threads(max(1, torch.get_num_threads()))
+    return pipe, refine
+
+
+def portrait_of(pipe, refine, st, t, shirt, club, steps=8, sid='', first=0):
+    """one man's painted portrait, or None when no try gave a clear face. Seeded by his person id (`first` moves the
+    seed on when a reviewer sent the last one back)"""
+    import gc
+    import torch
+    prompt = prompt_of(st, t, shirt, st['person_id'], club)
+    fig = best = None
+    for k in range(first, first + 6):  # a painting the press cannot use (no clear face, a close-up, a crowd) is painted again
+        g = torch.Generator().manual_seed(seed_of(st['person_id']) + k)
+        cand = pipe(prompt=prompt, width=SIDE, height=SIDE, num_inference_steps=steps, guidance_scale=0, generator=g).images[0]
+        f = S.face_of(cand)
+        if f and 0.12 * SIDE <= f[2] <= 0.5 * SIDE and f[1] + f[3] < 0.86 * SIDE:  # a clear face, head and shoulders
+            fig = cand
+            break
+        if f and best is None and f[2] >= 0.08 * SIDE:
+            best = cand
+        print(sid, 'repaint', k + 1, flush=True)
+    fig = fig or best
+    if fig is None or S.face_of(fig) is None:
+        return None
+    fig = face_pass(refine, fig, S.face_of(fig), prompt, seed_of(st['person_id']), steps)
+    gc.collect()
+    return fig
+
+
 def seed_of(person_id):
     return int(hashlib.sha256(person_id.encode()).hexdigest()[:8], 16)
 
@@ -161,25 +209,13 @@ def main():
     ap.add_argument('--steps', type=int, default=8)
     ap.add_argument('--sheet')
     a = ap.parse_args()
-    import torch
-    from diffusers import StableDiffusionXLPipeline, StableDiffusionXLImg2ImgPipeline, EulerDiscreteScheduler
-    from huggingface_hub import hf_hub_download
-    from PIL import Image, ImageFilter
+    from PIL import Image
     from playwright.sync_api import sync_playwright
 
     edition = json.loads((ROOT / 'content/generated/album-edition-1.json').read_text())
     clubs = json.loads((ROOT / 'content/generated/album-clubs.json').read_text())
     ledger = json.loads(S.LEDGER.read_text())['stickers']
-    pipe = StableDiffusionXLPipeline.from_pretrained(MODEL, torch_dtype=torch.float32, use_safetensors=True)
-    pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing='trailing')
-    pipe.load_lora_weights(hf_hub_download(*LIGHTNING))
-    pipe.fuse_lora()
-    pipe.set_progress_bar_config(disable=True)
-    pipe.enable_attention_slicing()
-    pipe.vae.enable_slicing()
-    refine = StableDiffusionXLImg2ImgPipeline(**pipe.components)  # the face pass: the same painter, closer
-    refine.set_progress_bar_config(disable=True)
-    torch.set_num_threads(max(1, torch.get_num_threads()))
+    pipe, refine = painter()
     want = set(a.ids.split(',')) if a.ids else None
     made, sheet = 0, []
     with sync_playwright() as pw:
@@ -201,24 +237,9 @@ def main():
                 if out.exists() and not a.redo:
                     continue
                 t = led.get('traits') or S.SRC.era_default(st.get('from'))
-                fig = None
-                best = None
-                for k in range(6):  # a painting the press cannot use (no clear face, a close-up, a crowd) is painted again
-                    g = torch.Generator().manual_seed(seed_of(st['person_id']) + k)
-                    cand = pipe(prompt=prompt_of(st, t, clubs[club]['primary'], st['person_id'], club), width=SIDE, height=SIDE,
-                                num_inference_steps=a.steps, guidance_scale=0, generator=g).images[0]
-                    f = S.face_of(cand)
-                    if f and 0.12 * SIDE <= f[2] <= 0.5 * SIDE and f[1] + f[3] < 0.86 * SIDE:  # a clear face, head and shoulders
-                        fig = cand
-                        break
-                    if f and best is None and f[2] >= 0.08 * SIDE:
-                        best = cand
-                    print(sid, 'repaint', k + 1, flush=True)
-                fig = fig or best
-                if fig is None or S.face_of(fig) is None:
+                fig = portrait_of(pipe, refine, st, t, clubs[club]['primary'], club, a.steps, sid)
+                if fig is None:
                     continue
-                fig = face_pass(refine, fig, S.face_of(fig), prompt_of(st, t, clubs[club]['primary'], st['person_id'], club), seed_of(st['person_id']), a.steps)
-                import gc; gc.collect()
                 out.parent.mkdir(parents=True, exist_ok=True)
                 fig.save(out, 'WEBP', quality=88, method=6)
                 made += 1

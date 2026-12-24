@@ -225,12 +225,13 @@ const EN = {
   'hood.note.heard.at': 'Has something for you · {place}', 'hood.note.heard.matchday': 'Waits for matchday · {place}', 'hood.note.look': 'Look for', 'hood.note.looking': 'Looking', 'hood.note.places': 'My places', 'hood.note.places.none': 'Walk about. A place you have stood in is yours.', 'hood.note.mark': 'Mark the way', 'hood.note.marked': 'Marked',
   'hood.free.heard': 'The street is yours · {n} heard about', 'hood.free.kicker': 'Free', 'hood.note.banner': 'Heard about', 'hood.note.banner.sub': '{who} has something for you. It is in the notebook.',
   'hood.album.title': 'The Album', 'hood.album.seasons': 'Seasons', 'hood.album.all': 'The squad', 'hood.album.now': 'This season', 'hood.album.then': 'A season you lived',
-  'hood.album.count': '{n} / {all}', 'hood.album.left': '{n} of {all} still out there', 'hood.album.left.one': 'One still out there', 'hood.album.whole': 'Every man of that season. The page is whole.', 'hood.album.stamp': 'Page whole',
+  'hood.album.count': '{n} / {all}', 'hood.album.left': '{n} of {all} still out there', 'hood.album.left.one': 'One still out there', 'hood.album.whole': 'Every man of that season. The page is whole.', 'hood.album.stamp': 'Page whole', 'hood.album.also': 'You hold him in THE ALBUM too', 'hood.album.site': 'A season made whole here is worth an envelope in THE ALBUM, one a week.',
   'hood.album.no': 'No. {n}', 'hood.album.missing': 'Not found yet', 'hood.album.out': 'Out there', 'hood.album.prev': 'The season before', 'hood.album.next': 'The season after', 'hood.album.page': 'Page {n} of {all}',
   'hood.album.where': 'Where to look this week', 'hood.album.where.street': '{n} lying about the pavements', 'hood.album.where.street.one': 'One lying about the pavements', 'hood.album.where.street.none': 'The pavements are picked clean until a chapter is done',
   'hood.album.double': 'Got him: {who}', 'hood.album.double.sub': 'A double. {n} for the swap wall.', 'hood.album.where.doubles': 'Doubles in your pocket: {n}. The school wall swaps each for a man you miss',
   'hood.album.where.swap': 'One swap at the school wall, in the light', 'hood.album.where.swap.done': 'The swap wall has nothing new until next week', 'hood.album.where.feed': 'The street gives this season’s men first',
-  'hood.album.chip': 'The album, {season}: {n} of {all}', 'hood.album.pasted': 'Pasted in · {season} · {n} of {all}', 'hood.album.pagewhole': 'A page is whole', 'hood.album.pagewhole.sub': '{season}: every man of that season.', 'hood.album.open': 'Open the album',
+  'hood.album.chip': 'The album, {season}: {n} of {all}', 'hood.album.pasted': '{season} · {n} of {all}', 'hood.album.pagewhole': 'A page is whole', 'hood.album.pagewhole.sub': '{season}: every man of that season.', 'hood.album.open': 'Open the album',
+  'hood.album.hand': 'In your hand: {n}', 'hood.album.hand.frame': 'Frame {no}, {season}', 'hood.album.stick': 'Stick it in', 'hood.album.stick.all': 'Stick them all in', 'hood.album.stick.pull': 'Pull the corner and carry him to his frame', 'hood.album.stick.turn': 'Turn to his page', 'hood.album.last': 'The last one for {season}', 'hood.album.last.sub': 'Stick it in and the page is whole.', 'hood.album.double.tag': 'Double', 'hood.album.whole.men': '{n} men, one season, all of them yours', 'hood.album.whole.go': 'Back to the album', 'hood.album.chip.hand': '{n} to stick in',
   'hood.school.use.desk': 'Open your desk', 'hood.school.use.swap': 'Swap stickers', 'hood.school.use.bell': 'Ring the bell',
   'hood.school.desk.old': 'Your old desk', 'hood.school.desk.old.sub': 'Other initials on the lid now.',
   'hood.school.bell': 'The bell', 'hood.school.bell.sub': 'Every head in the yard turns.',
@@ -526,5 +527,7 @@ export const addHoodWords = (w: Record<string, string>): void => { Object.assign
 
 export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {}): string {
   const s = tr(key) ?? HOOD_WORDS[key] ?? key
-  return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
+  // inside a Hebrew line a season (1986–87) is one left-to-right thing, or it is read as 87–1986 (24.12.2026)
+  const rtl = /[\u0590-\u05ff]/.test(s)
+  return s.replace(/\{(\w+)\}/g, (_, k: string) => { const v = vars[k]; return v === undefined ? `{${k}}` : rtl && /^\d{4}[–-]\d{2,4}$/.test(v) ? `\u2066${v}\u2069` : v })
 }

@@ -55,6 +55,8 @@ export type Registry={
 }
 
 /** fold for comparing written names: case and diacritics only, never fuzzy */
+/** a name as a man wears it: a scraped caption (“Image: … †wiki…”), a pronunciation note or a page note is not part of it, and “[antonis] Stamatakis” is Antonis Stamatakis */
+export const cleanName=(s:string)=>s.replace(/\s*Image:.*$|†.*$|\s+\[[^\]]*(?:\]|$)/gu,'').replace(/^\[(\p{L})([^\]]+)\]\s+/u,(_,a:string,b:string)=>a.toLocaleUpperCase()+b+' ').trim()||s
 export const foldName=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/\s+/g,' ').trim()
 
 /**

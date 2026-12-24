@@ -1,4 +1,8 @@
 import {notFound} from 'next/navigation'
+import {menByRecord} from '@/lib/album/spot'
+import {spotCopy} from '@/lib/album/spot-copy'
+import en from '@/messages/clubs/en.json'
+import he from '@/messages/clubs/he.json'
 import {ClubArchive,type ArchiveTab} from '@/components/clubs/gates/archive/ClubArchive'
 import {archiveProjection} from '@/lib/clubs/archive-door'
 import {gateAvailability} from '@/lib/clubs/gates'
@@ -34,9 +38,11 @@ export const view:GateView=async({club,locale,copy,round,searchParams,allowed})=
  const hasRival=!!club.rivals?.length
  // People Registry (18.11.2026): a player entry opens his one profile across every club, when profiles are open (or the owner previews)
  const profiles=(await featureDoor('profiles')).open?await peopleFor(club.identity.id,ids):undefined
+ // THE ALBUM (24.12.2026): the men of this archive who have a sticker in the club's wing
+ const stickers=await menByRecord(club.identity.id,ids),words=locale==='he'?he:en
  return <ClubArchive club={club.identity.id} clubName={club.identity.name} version={club.version} locale={locale} contentLocale={club.locales.content} copy={copy}
   wire={wire} index={index} seed={round.seed} initial={{tab,q,event:resolved||null}}
-  links={{xi:playable('xi')?`/clubs/${club.identity.id}/xi?lang=${locale}`:null,derby:hasRival&&playable('derby')?`/clubs/${club.identity.id}/derby?lang=${locale}`:null,...(profiles?{profiles}:{})}}
+  links={{xi:playable('xi')?`/clubs/${club.identity.id}/xi?lang=${locale}`:null,derby:hasRival&&playable('derby')?`/clubs/${club.identity.id}/derby?lang=${locale}`:null,...(profiles?{profiles}:{}),...(stickers?{stickers:{...stickers,copy:spotCopy(words,club.identity.name,words.albumSpotMini)}}:{})}}
   wardrobe={clubWardrobe(club)}/>
 }
 

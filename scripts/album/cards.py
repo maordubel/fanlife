@@ -19,7 +19,7 @@ listed in content/generated/album-roster.json (code numbers after the edition's 
 Usage: python3 scripts/album/cards.py --pack <dir with index.csv and cards/> [--club id] [--people pl_x,pl_y] [--limit N]
                                       [--sheet out.jpg] [--dry]
 """
-import argparse, base64, csv, io, json, re, sys
+import argparse, base64, csv, io, json, re, sys, unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -35,6 +35,7 @@ TEMPLATE = json.loads((ROOT / 'scripts/kits/studio-template.json').read_text())
 SHIRT_VB = (0, 20, 336, 298)
 COLLAR_Y = 39 * 340 / 721 + 19.5
 BLOCK = set(json.loads((ROOT / 'content/manual/album-face-block.json').read_text())['slots']) if (ROOT / 'content/manual/album-face-block.json').exists() else set()
+TWINS = {k for k, v in json.loads((ROOT / 'content/manual/album-face-casting.json').read_text())['cast'].items() if v.get('twin')}
 UP = 1000          # the card is enlarged to this height before anything is cut
 SHIRT_SPAN = 3.2  # the shirt across the shoulders, in face widths
 
@@ -205,6 +206,9 @@ def head_cut(card, session):
             'jaw_w': float(jaw[13][0] - jaw[3][0]), 'face_w': float(jaw[16][0] - jaw[0][0]), 'beard': beard}
 
 
+_SHIRTS = {}
+
+
 def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     """his club's shirt, fitted under his chin: (RGBA layer the size of the canvas, collar front y) or None"""
     import dress as D
@@ -215,7 +219,9 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     fx, fy, fw, fh = f
     width = round(fw * SHIRT_SPAN / .94)
     sc = width / SHIRT_VB[2]
-    shirt = D.render_shirt(pg, src, width)
+    if (kit, width) not in _SHIRTS:
+        _SHIRTS[kit, width] = D.render_shirt(pg, src, width)
+    shirt = _SHIRTS[kit, width]
     # the collar opening is cut right through the shirt: inside it his own neck shows, never the shirt's back or lining
     raw = (ROOT / 'public' / kit.lstrip('/')).read_text()
     nk = re.escape(TEMPLATE['neck'])
@@ -225,6 +231,8 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     def region(d):
         """where a template shape lands on the rendered shirt: drawn alone in the kit board's own placement
         (kit-render.js: the 721-wide template at translate(0 19.5) scale(340/721))"""
+        if (d, width, shirt.size) in _SHIRTS:
+            return _SHIRTS[d, width, shirt.size]
         vx, vy, vw, vh = SHIRT_VB
         hh = round(width * vh / vw)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy} {vw} {vh}" width="{width}" height="{hh}">'
@@ -232,7 +240,8 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
         pg.set_viewport_size({'width': width, 'height': hh})
         pg.set_content(f'<html><style>body{{margin:0;background:transparent}} svg{{display:block}}</style><body>{svg}</body></html>')
         m = Image.open(io.BytesIO(pg.locator('body > svg').screenshot(omit_background=True))).split()[3]
-        return np.array(m.resize(shirt.size)) > 127
+        _SHIRTS[d, width, shirt.size] = np.array(m.resize(shirt.size)) > 127
+        return _SHIRTS[d, width, shirt.size]
     hole = region(TEMPLATE['neck'])
     band = region(band_d)
     # his neck covers the opening and the back of the collar behind it — never the collar's front rib
@@ -240,6 +249,16 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     for x in np.where(hole.any(0))[0]:
         yb = np.where(hole[:, x])[0].max()
         cover[:yb + 1, x] = True   # above the collar's front edge nothing of the shirt is in front of his neck
+    # beside his neck the opening shows the collar's back from inside: one quiet shade, never scraps of its drawing
+    sa = np.array(shirt)
+    back = cover & (sa[..., 3] > 0)
+    rib = band & ~cover & (sa[..., 3] > 200)
+    if back.any() and rib.any():
+        tone = np.median(sa[rib][:, :3], axis=0)
+        rows = np.linspace(.66, .40, sa.shape[0] if not back.any(1).any() else int(np.where(back.any(1))[0].max()) + 1)   # lit at the rim, dark by the neck
+        yy = np.where(back)[0]
+        sa[back, :3] = (tone[None] * rows[yy][:, None]).astype(np.uint8)
+        shirt = Image.fromarray(sa, 'RGBA')
     neck_mask = Image.fromarray((cover * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(.8))
     chin = chin_y if chin_y is not None else fy + fh * 1.06
     top = round(chin + fh * .10 - (COLLAR_Y - SHIRT_VB[1]) * sc)
@@ -256,7 +275,8 @@ def shirt_layer(pg, kit, f, size, target=None, chin_y=None):
     nm.paste(neck_mask.crop((max(0, -left), max(0, -top), neck_mask.width, neck_mask.height)), (max(0, left), max(0, top)))
     foot = top + (hb.max() if len(hb) else 0)
     hx = np.where(hole.any(0))[0]
-    opening = (left + hx.min(), left + hx.max(), top + hb.min()) if len(hx) else None
+    rim = np.where(back.any(1))[0]                       # the first row of the shirt behind his neck
+    opening = (left + hx.min(), left + hx.max(), top + (rim.min() if len(rim) else hb.min()), len(rim) > 0) if len(hx) else None
     return layer, top, nm, foot, opening
 
 
@@ -282,12 +302,12 @@ def dressed(card, kit, pg, session):
         return None
 
 
-def _dressed(card, kit, pg, session):
+def _dressed(card, kit, pg, session, ink=0.55):
     """the card's head on his club's shirt, his neck running into the collar, painted and contoured like every album
     face: (RGBA, face box) or None"""
     import numpy as np
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
-    h = head_cut(card, session)
+    h = card if isinstance(card, dict) else head_cut(card, session)   # a head scripts/album/heads.py already cut, or a picture
     if not h:
         return None
     # room on every side (owner, 30.11.2026, after Rafi Cohen's sticker): the whole shirt with its sleeves, and air above
@@ -361,7 +381,7 @@ def _dressed(card, kit, pg, session):
         canvas = Image.fromarray(rgba, 'RGBA')
     bb = canvas.split()[3].getbbox()
     canvas = canvas.crop((0, 0, canvas.width, bb[3]))
-    painted = PNT.paint(canvas, bands=14, ink_k=40, mix=0.22, ink_w=0.55)   # owner 29.11: a printed photo, not a poster — blotches read as a distorted face
+    painted = PNT.paint(canvas, bands=14, ink_k=40, mix=0.22, ink_w=ink)   # owner 29.11: a printed photo, not a poster — blotches read as a distorted face
     line = max(3, round(f[2] / 45) * 2 + 1)
     return PNT.contour(painted, line), f
 
@@ -424,11 +444,13 @@ def retro_svg(st, club, photo_b64, wh, logo_b64):
     rays = ''.join(f'<path d="M{cx:.1f} {cy:.1f} L{cx + 420 * __import__("math").cos(a):.1f} {cy + 420 * __import__("math").sin(a):.1f} '
                    f'L{cx + 420 * __import__("math").cos(a + .2618):.1f} {cy + 420 * __import__("math").sin(a + .2618):.1f} Z" fill="{dark}" opacity=".55"/>'
                    for a in [i * .5236 for i in range(12)])
-    parts = st['name'].split(' ')
-    first, last = (' '.join(parts[:-1]), parts[-1]) if len(parts) > 1 else ('', parts[0])
+    first, last = S.split_name(st['name'])
     last = last.upper()
     fs, sq = S.fit(last, 168, 36, 0.5, 22)
     ffs, fsq = S.fit(first, 150, 15, 0.56, 9)
+    base = 2 + fs * .78   # the surname's baseline
+    if first and any(unicodedata.combining(ch) for ch in unicodedata.normalize('NFD', last)):
+        fs *= .86         # a capital with a mark over it (SCHÜRRER, LÉVY) stands clear of the first name
     years = S.esc(S.years_of(st))
     code = S.esc(club['code'])
     num = f"{st['slot']:02d}"
@@ -471,10 +493,10 @@ def retro_svg(st, club, photo_b64, wh, logo_b64):
  <rect x="-104" y="-22" width="208" height="54" fill="{IVORY}" stroke="{INK}" stroke-width="2"/>
  <path d="M-104 -22 L-116 -6 L-104 10 Z M104 -22 L116 -6 L104 10 Z" fill="{dark}" stroke="{INK}" stroke-width="1.6"/>
  <text y="-6" text-anchor="middle" font-family="Shrikhand" font-size="{ffs:.1f}" fill="{ink_c}" {fsq}>{S.esc(first)}</text>
- <text y="{2+fs*.78:.1f}" text-anchor="middle" font-family="Anton" font-size="{fs:.1f}" letter-spacing=".6" fill="{INK}" {sq}>{S.esc(last)}</text>
+ <text y="{base:.1f}" text-anchor="middle" font-family="Anton" font-size="{fs:.1f}" letter-spacing=".6" fill="{INK}" {sq}>{S.esc(last)}</text>
 </g>
 <g transform="translate(16 {RH-34})"><rect width="54" height="22" rx="3" fill="{INK}"/><circle cx="0" cy="11" r="4" fill="{IVORY}"/><circle cx="54" cy="11" r="4" fill="{IVORY}"/>
- <text x="27" y="16.5" text-anchor="middle" font-family="Anton" font-size="14" letter-spacing="1" fill="{IVORY}">{code}{S.DASH}{num}</text></g>
+ <text x="27" y="16.5" text-anchor="middle" font-family="Anton" font-size="{14 if len(num) < 3 else 12.4}" letter-spacing="{1 if len(num) < 3 else .4}" fill="{IVORY}">{code}{S.DASH}{num}</text></g>
 <text x="{RW/2+12}" y="{RH-25}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="{mfs:.1f}" letter-spacing="1.4" fill="{INK}" {msq}>{meta}</text>
 <text x="{RW/2+12}" y="{RH-15}" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="5.6" letter-spacing="2.2" fill="{INK}" opacity=".6">FANLIFE · THE ALBUM</text>
 <circle cx="{RW-34}" cy="{RH-28}" r="19" fill="{IVORY}" stroke="{INK}" stroke-width="1.6"/>
@@ -546,6 +568,8 @@ def main():
                 break
             ed = in_ed.get((club, st['id'])) or by_name.get((club, st['name']))   # a stint id that is not the edition's person id: his name in his club
             key = f"{club}:{st['id']}"
+            if key in TWINS:
+                continue   # the archive files the same man twice: his other entry has the sticker (album-face-casting.json, `twin`)
             if ed and f"{club}:{ed['slot']}" in BLOCK:
                 continue   # a reviewer found this face unusable: the album paints him instead (content/manual/album-face-block.json)
             if ed and not all('Football Manager cut-out' in r['card_title'] for r in rs):
@@ -572,6 +596,7 @@ def main():
                 code = prev['code'] if prev else f"{clubs[club]['code']}{S.DASH}{nxt[club]:02d}"
                 if not prev:
                     nxt[club] += 1
+                st = {**st, 'name': json.loads((ROOT / 'content/manual/album-names.json').read_text())['names'].get(key, st['name'])}
                 row = {'slot': int(code.split(S.DASH)[1]), 'name': st['name'], 'from': st.get('from'), 'to': st.get('to'), 'kit': kit}
             svg = retro_svg({**row, 'pos': st.get('pos')}, clubs[club], base64.b64encode(bb.getvalue()).decode(), (*cut.size, *f), logo_b64)
             sp.set_content(f'<html><style>{css} body{{margin:0;background:transparent}} svg{{display:block}}</style><body>{svg}</body></html>')

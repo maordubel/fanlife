@@ -17,7 +17,8 @@
     "trivia_perfect": "Won: trivia with no mistake",
     "rumble_streak5": "Won: five Royal Rumble wins in a row",
     "market_listing": "A gift for your listing on the market",
-    "life_signed": "Signed for you in LIFE"
+    "life_signed": "Signed for you in LIFE",
+    "life_page": "Won: a season page made whole in LIFE"
   },
   "filter": {
     "label": "Show on the page",
@@ -53,7 +54,8 @@
       "Win a title in Legends Manager — an ace of that club",
       "Trivia with no mistake — an envelope, once a day",
       "Five Royal Rumble wins in a row — a club envelope, once a week",
-      "List something on the market — a gift envelope, three a month"
+      "List something on the market — a gift envelope, three a month",
+      "Make a season page whole in LIFE's own album — a club envelope, once a week"
     ]
   },
   "made": {
@@ -97,5 +99,104 @@
     "label": "signed for you in LIFE",
     "tag": "Signed",
     "how": "He signed it when you met him in LIFE."
+  },
+  "stick": {
+    "peel": "Pinch and pull",
+    "sayPeel": "Peel it from the corner",
+    "sayCarry": "Carry it to No. {no}",
+    "sayRub": "Rub the bubbles out",
+    "sayIn": "In the album ✓",
+    "sayPage": "In the album ✓ — page {page} is complete!",
+    "auto": "Stick it for me",
+    "later": "Later",
+    "failed": "It did not stick — the album is not answering. Try again."
+  },
+  "run": {
+    "button": "Stick them all",
+    "at": "{n} of {all}",
+    "skip": "Skip the show",
+    "rush": "Sticking the rest in…",
+    "over": "All in",
+    "one": "One sticker in",
+    "many": "{n} stickers in",
+    "into": "All of them into {club}",
+    "across": "Across {n} clubs",
+    "failed": "The album stopped answering. What is in, is in — the rest are still in your hand."
+  },
+  "back": {
+    "front": "Front",
+    "turn": "Turn it over",
+    "close": "Close",
+    "prev": "Previous sticker",
+    "next": "Next sticker",
+    "pos": {
+      "GK": "Goalkeeper",
+      "DF": "Defender",
+      "MF": "Midfielder",
+      "FW": "Forward"
+    },
+    "position": "Position",
+    "years": "At the club",
+    "archive": "In the FAN LIFE archive",
+    "seasons": "seasons",
+    "season": "season",
+    "starts": "starts",
+    "goals": "goals",
+    "best": "His best season",
+    "bestGoals": "{label} — {n} goals",
+    "bestGoal": "{label} — 1 goal",
+    "bestStarts": "{label} — {n} starts",
+    "counted": "Counted from the matches the archive holds.",
+    "mates": "With him in the album",
+    "painted": "A painted portrait, not his likeness.",
+    "reading": "Reading the archive…",
+    "none": "The archive has no line-ups for him yet.",
+    "profile": "His profile — every club ›",
+    "life": "Meet him in LIFE",
+    "lifeWhen": "On the street in {label}",
+    "held": "{n} copies",
+    "page": "Page {page}"
+  },
+  "moves": {
+    "title": "Your next move",
+    "stick": "Stick {name} in",
+    "stickLeft0": "He makes page {page} of {club} whole",
+    "stickLeft1": "Then one more for page {page} of {club}",
+    "stickLeft": "Then {n} to go on page {page} of {club}",
+    "pick": "Use your pick on {name}",
+    "pickDo": "Pick him",
+    "trade": "Five spares for {name}",
+    "tradeDo": "Trade",
+    "stickDo": "Stick him in",
+    "close1": "One sticker from a whole page",
+    "close": "{n} stickers from a whole page",
+    "closeSay": "{club}, page {page}: {names}",
+    "closeDo": "Open the page",
+    "bag": "You have a spare {name}",
+    "bagSay": "Drop him in the swap bag — another collector's spare comes back",
+    "bagDo": "To the bag"
+  },
+  "shelf": {
+    "title": "The clubs",
+    "whole": "Whole",
+    "aria": "{club}: {n} of {all} stickers"
+  },
+  "life": {
+    "kicker": "LIFE",
+    "title": "Your album in LIFE",
+    "lede": "A sticker found on the street stays in LIFE's own album. Make a season page whole there and a club envelope lands on this table — one a week.",
+    "of": "{n} of {all} men",
+    "pages": "{n} of {all} season pages whole",
+    "page1": "1 of {all} season pages whole",
+    "now": "This season, {label}: {n} of {all}",
+    "signed": "{n} signed for you — their autographs are on their stickers here",
+    "signed1": "One man signed for you — his autograph is on his sticker here",
+    "go": "Back to the street"
+  },
+  "desk": {
+    "code": "Have a code?",
+    "from": "From our socials",
+    "get": "Get my packet",
+    "club": "My club"
   }
 }

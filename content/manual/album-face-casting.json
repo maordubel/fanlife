@@ -1,0 +1,1390 @@
+{
+ "note": "THE ALBUM's casting (24.12.2026): what a reader of every name found. `none` = no picture we hold is this man (a namesake of another era, club or sport): he gets a free photograph or a painted portrait, never the other man's face. `not` = these cards are a namesake. `card` = the card that shows him best. `cards` = his real cards, filed in the archive under another entry of the same man. `paint` = men outside LIFE's list whose portrait the painter makes (scripts/album/life-faces.py --ids).",
+ "cast": {
+  "aek-athens:pl_064a3e3e0c": {
+   "name": "Giannis Papadopoulos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_0ddaff0c3a": {
+   "name": "Tasos Kritikos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_55e33ad2f8": {
+   "name": "Bruno Alves",
+   "not": [
+    "cards/3aa3d90f0d8ffbffafebd87f.jpg"
+   ],
+   "why": "his best front view",
+   "card": "a55533665bd7108b1047a6bd.jpg"
+  },
+  "aek-athens:pl_76ef0b9e85": {
+   "name": "Nikos Argyriou",
+   "not": [
+    "cards/2c24017a0fc55c7581f8e781.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "aek-athens:pl_8cc5974dfa": {
+   "name": "Dimitris Papadopoulos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_9faf8f88d8": {
+   "name": "Julio Cesar",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_c1a172765e": {
+   "name": "Nikos Spyropoulos",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_dee396146a": {
+   "name": "Nelson Oliveira",
+   "not": [
+    "cards/3a245461e3552abb1cfa5f0e.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "aek-athens:pl_e6547a5697": {
+   "name": "Christos Karypidis",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "aek-athens:pl_f0a540f086": {
+   "name": "Joao Mario",
+   "not": [
+    "cards/33047595787e3574592000c0.jpg",
+    "cards/f0ada38181ec94151b8aebe9.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "aek-athens:pl_f47013d814": {
+   "name": "Giorgos Theodoridis",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "al-ahly:pl_bbc23c5584": {
+   "name": "Ahmed Ali",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "al-ahly:pl_ce3f81ee2f": {
+   "name": "Hussein Ali",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "al-ahly:pl_d00e7b9bbd": {
+   "name": "Ahmed Hassan",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_03dcdcfb51": {
+   "name": "John Hughes",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_1eb1314c35": {
+   "name": "Liam Miller",
+   "not": [
+    "cards/5e5e2a1a9048acfd5b209c70.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "celtic:pl_231c450e63": {
+   "name": "John Clark",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_36dae55d0e": {
+   "name": "John Young",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_39b8435c7d": {
+   "name": "Ian White",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_4d55f31562": {
+   "name": "David Vallance Robertson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_5445b4ffee": {
+   "name": "Scott Robertson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_61f1dfed92": {
+   "name": "Tony Taylor",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_68bbe15418": {
+   "name": "John Kennedy",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_6a8d208c71": {
+   "name": "James Smith",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_7261e3dc8c": {
+   "name": "Brian McLaughlin",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_a7e69cf017": {
+   "name": "James Wilson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_adfe835aff": {
+   "name": "Patrick Connolly",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_b67b8f6683": {
+   "name": "Peter Wilson",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_bbc6c0f29f": {
+   "name": "Charly Musonda",
+   "not": [
+    "cards/e1f443e3d34b04b9ed2ab699.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "celtic:pl_cb084e87a7": {
+   "name": "John Doyle",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_d38f9f0a5f": {
+   "name": "Lee Andrew Martin",
+   "not": [
+    "cards/eeee5cbc6b81aa0035826a2e.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "celtic:pl_fa325e7258": {
+   "name": "Malcolm MacDonald",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "celtic:pl_ff9c7ecd36": {
+   "name": "John Docherty",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-petah-tikva:12": {
+   "name": "Rafi Cohen",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-petah-tikva:pl_26afd85f99": {
+   "name": "Daniel Addo",
+   "not": [
+    "cards/6d4272956ee07d818fd87a24.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "hapoel-petah-tikva:pl_73051a45ec": {
+   "name": "Adrián Fernández",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-tel-aviv:pl_4e9c7e0f29": {
+   "name": "Nemanja Nikolić",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-tel-aviv:pl_586af50ff1": {
+   "name": "Lucas Sasha",
+   "not": [
+    "cards/2860350c2c4e04dbf50ae9ff.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "hapoel-tel-aviv:pl_7672393813": {
+   "name": "Pablo González",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "maccabi-haifa:26": {
+   "name": "Joshua Cohen",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_051c33dfb4": {
+   "name": "Óscar González",
+   "not": [
+    "cards/48cbbb0232ed0cc7098d6a9e.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "olympiacos:pl_3838a867ec": {
+   "name": "Miguel Ángel Guerrero",
+   "not": [
+    "cards/1168c2bd0989e28d73813f8a.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "olympiacos:pl_b19e0ddf07": {
+   "name": "Dani García",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_b7c7ba774e": {
+   "name": "André Luiz",
+   "none": true,
+   "why": "our man was born in 2002, the card shows a namesake of another age"
+  },
+  "olympiacos:pl_cd1b8cc4c1": {
+   "name": "Cristian Ledesma",
+   "not": [
+    "cards/4a18a3f45f38fde8cef6c152.jpg",
+    "cards/b388b5dbb490471022acff91.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "olympiacos:pl_e6be09ec25": {
+   "name": "Júlio César",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_f9011d03ec": {
+   "name": "Fodé Camara",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "olympiacos:pl_fe3fa5b66a": {
+   "name": "Nemanja Nikolić",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "panathinaikos:pl_0da8d8de28": {
+   "name": "Ibrahim Sissoko",
+   "not": [
+    "cards/72970ed07f037d5fe025ec7a.jpg",
+    "cards/5b742e3f242dddf692975b6a.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "panathinaikos:pl_365f77900e": {
+   "name": "Ousmane Coulibaly",
+   "not": [
+    "cards/2a120db88c8083d56d2ef9fd.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "panathinaikos:pl_77cc5fa14a": {
+   "name": "Júlio César",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "panathinaikos:pl_7d69cad841": {
+   "name": "Cristian Ledesma",
+   "none": true,
+   "why": "our man was born in 1982, the card shows a namesake of another age"
+  },
+  "panathinaikos:pl_c9e6c7a072": {
+   "name": "Víctor Sánchez",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "raja-casablanca:pl_98adf9a1e0": {
+   "name": "Jesús Gómez",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "st-pauli:pl_12f71f617f": {
+   "name": "Robert Wagner",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "zrinjski-mostar:pl_1ac0083e90": {
+   "name": "Marko Marić",
+   "not": [
+    "cards/afbfc37dc06e2351853fb95a.jpg"
+   ],
+   "why": "a namesake on this card"
+  },
+  "zrinjski-mostar:pl_4c57a7e4eb": {
+   "name": "Aleksandar Stanković",
+   "none": true,
+   "why": "every picture under this name shows another man of the same name"
+  },
+  "hapoel-petah-tikva:11": {
+   "name": "Adoram Keisi",
+   "none": true,
+   "why": "the one free photograph is out of focus: his painted portrait instead"
+  },
+  "st-pauli:17": {
+   "name": "Jens Scharping",
+   "card": "0997c4cd8ece44e6694b2307.jpg"
+  },
+  "celtic:pl_1b07594a9b": {
+   "name": "Curtis Jones",
+   "none": true,
+   "why": "our man was born in 1993, the card shows a namesake of another age"
+  },
+  "panathinaikos:pl_0545c64e5f": {
+   "name": "Anderson Lima",
+   "none": true,
+   "why": "our man was born in 1979, the card shows a namesake of another age"
+  },
+  "st-pauli:pl_427ac2edc1": {
+   "name": "Mohamed Aidara",
+   "none": true,
+   "why": "our man was born in 1989, the card shows a namesake of another age"
+  },
+  "wydad-casablanca:pl_4a3204cd47": {
+   "name": "Mbaye Niang",
+   "none": true,
+   "why": "the card shows a France striker of the same name; nothing ties him to this club"
+  },
+  "celtic:19": {
+   "name": "Jimmy Johnstone",
+   "cards": [
+    "cards/3525cd6ce082fec765c1a56e.jpg",
+    "cards/d2b6b746a62b908a2d31e909.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:23": {
+   "name": "Peter Latchford",
+   "cards": [
+    "cards/dc497f2d766342656fe27185.jpg",
+    "cards/69a690fa3ddb9062d0019c24.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:25": {
+   "name": "Pat Bonner",
+   "cards": [
+    "cards/dc7f54e56b0f5c6624415daa.jpg",
+    "cards/611b1ec6e39c1e346eb5294b.jpg",
+    "cards/678e45ab655a2ed8f5871e9c.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:27": {
+   "name": "Gordon Marshall",
+   "cards": [
+    "cards/5c184f403d75afd7545ed699.jpg",
+    "cards/d3dc5a56bb449b01c78f6219.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:28": {
+   "name": "Stewart Kerr",
+   "cards": [
+    "cards/87af166acb2aeca4f453c32d.jpg",
+    "cards/981094877b2d37a9e88496e3.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "celtic:30": {
+   "name": "David Marshall",
+   "cards": [
+    "cards/3b8c554f3429b060169304ff.jpg",
+    "cards/d2fda1e4e0b3cf36d09653e2.jpg",
+    "cards/d8b9afe5116637fd1e9ac43d.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "st-pauli:7": {
+   "name": "Volker Ippig",
+   "cards": [
+    "cards/32675ea78234f29b7ddf4621.jpg",
+    "cards/dd6ff26f04a5e867d8bcbca5.jpg",
+    "cards/3d33569d8d7651036e272139.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "st-pauli:12": {
+   "name": "André Trulsen",
+   "cards": [
+    "cards/bf380e2623baf8f3a8ef61df.jpg",
+    "cards/5d956407262eb71b73eaa5cf.jpg",
+    "cards/0d8b56c2e12d540ec338d2f0.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "st-pauli:15": {
+   "name": "Marcus Marin",
+   "cards": [
+    "cards/56dcbb1aa03c0b05b4646d35.jpg",
+    "cards/290036f4bdb184c282f325e7.jpg",
+    "cards/bee79167ca5de66bd4344be5.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "olympiacos:9": {
+   "name": "Maik Galakos",
+   "cards": [
+    "cards/2298bf56310654bad4797017.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "olympiacos:18": {
+   "name": "Minas Hantzidis",
+   "cards": [
+    "cards/66cde981c6a8f5a724ce1c3c.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "maccabi-haifa:13": {
+   "name": "Shlomi Arbeitman",
+   "cards": [
+    "cards/4d76abcf21c4bbc7f7e0f467.jpg",
+    "cards/776e7e0d7183815e7347f820.jpg"
+   ],
+   "why": "his real cards, filed in the archive under another entry of the same man"
+  },
+  "hapoel-tel-aviv:pl_a1ff645f07": {
+   "name": "Maharan Al-Lala",
+   "cards": [
+    "cards/ff3fb86b0844769a6f57f2be.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "hapoel-tel-aviv:pl_46ebe32753": {
+   "name": "Xande Silva",
+   "cards": [
+    "cards/300cfdce3e42ddce1a0bcdc4.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "panathinaikos:pl_b3a69a5edf": {
+   "name": "Maik Galakos",
+   "cards": [
+    "cards/2298bf56310654bad4797017.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "panathinaikos:pl_315ffb3467": {
+   "name": "Efstratios Apostolakis",
+   "cards": [
+    "cards/c2ece275344ed3a71d882a16.jpg",
+    "cards/86bfae95dcb183a3116e887a.jpg",
+    "cards/607836590876f25cf4b5fe93.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "panathinaikos:pl_48f4cc0d97": {
+   "name": "Daniel Šarić",
+   "cards": [
+    "cards/f0e9a1237c069a5563c205b6.jpg"
+   ],
+   "why": "his real cards, filed under another club or spelling"
+  },
+  "hapoel-petah-tikva:18": {
+   "name": "Yossi Shivhon",
+   "cards": [
+    "cards/dcd251f18dee78358d97c426.jpg"
+   ],
+   "why": "his real card, filed under Hapoel Tel Aviv"
+  },
+  "maccabi-haifa:6": {
+   "name": "Adoram Keisi",
+   "none": true,
+   "why": "the one free photograph is out of focus: his painted portrait instead"
+  },
+  "aek-athens:pl_014e28a315": {
+   "name": "Eidur Gudjohnsen",
+   "card": "7c4acade62fd2e33d0493d27.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_119ca75348": {
+   "name": "Jens Jonsson",
+   "card": "971346ed2651f21bae9078e0.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_15d28a499c": {
+   "name": "Jose Carlos",
+   "card": "eee5838cbb5873bff0aa4a14.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_192c3c46e1": {
+   "name": "Erik Lamela",
+   "card": "b7d3a6c25405728929e44bbc.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_1e8b83aec2": {
+   "name": "Damian Szymanski",
+   "card": "cb5f940298aa9e9403aebfce.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_208662a1fa": {
+   "name": "Harold Moukoudi",
+   "card": "8779d1fa08f18c6717ec54c9.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_65a3a154ee": {
+   "name": "Nenad Krsticic",
+   "card": "089402c057ab26a2007a1cf9.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_e88645d911": {
+   "name": "Alberto Brignoli",
+   "card": "cbf867c29b2f4d9c983ee397.jpg",
+   "why": "his best front view"
+  },
+  "aek-athens:pl_feeed14d21": {
+   "name": "Robert Ljubicic",
+   "card": "66dcab77731b97931083afe7.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.7,
+    0.7,
+    0.8
+   ]
+  },
+  "aek-athens:pl_3a35a8bd82": {
+   "name": "Frantzdy Pierrot",
+   "dome": [
+    0.5,
+    0.5,
+    0.86
+   ]
+  },
+  "aek-athens:pl_84c24caf2f": {
+   "name": "Karim Ansarifard",
+   "card": "638d657f97004376ac7ebc48.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.47,
+    0.47,
+    0.74
+   ]
+  },
+  "aek-athens:pl_fea4235fe9": {
+   "name": "Lucas Boye",
+   "dome": [
+    0.5,
+    0.5,
+    0.76
+   ]
+  },
+  "celtic:pl_1c30615525": {
+   "name": "Thomas Gravesen",
+   "card": "3a544b8791dd8ebceab2db57.jpg",
+   "why": "his best front view"
+  },
+  "celtic:pl_4a1cf3ec9d": {
+   "name": "Jeffrey Schlupp",
+   "card": "40058bf1affb7b5e0702e731.jpg",
+   "why": "his best front view"
+  },
+  "celtic:pl_6cd72eca1b": {
+   "name": "Joel Mvuka",
+   "card": "2b896c6a5da927302a3b897c.jpg",
+   "why": "his best front view"
+  },
+  "celtic:pl_7d812450f4": {
+   "name": "Joe Ledley",
+   "card": "0c136c37fbcf85cdea89f5bf.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.52,
+    0.52,
+    0.82
+   ]
+  },
+  "celtic:pl_82f823ab7e": {
+   "name": "Aaron Mooy",
+   "dome": [
+    0.44,
+    0.44,
+    0.72
+   ]
+  },
+  "celtic:pl_b373f99d4f": {
+   "name": "Oliver Burke",
+   "card": "5e9ac0e384bcba0d35973eb8.jpg",
+   "why": "his best front view"
+  },
+  "celtic:pl_a071f3cd65": {
+   "name": "Stuart Slater",
+   "dome": [
+    0.6,
+    0.5,
+    0.85
+   ]
+  },
+  "al-ahly:pl_6de9c31285": {
+   "name": "Ahmed Hegazi",
+   "dome": [
+    0.58,
+    0.58,
+    0.9
+   ]
+  },
+  "aek-athens:pl_2e91ed1396": {
+   "name": "Carlos Gamarra",
+   "dome": [
+    0.5,
+    0.5,
+    0.84
+   ]
+  },
+  "aek-athens:pl_dd4487900a": {
+   "name": "Domagoj Vida",
+   "dome": [
+    0.48,
+    0.48,
+    0.78
+   ]
+  },
+  "aek-athens:pl_feef13a662": {
+   "name": "Vasilis Barkas",
+   "dome": [
+    0.48,
+    0.48,
+    0.76
+   ]
+  },
+  "aek-athens:pl_76b37b1686": {
+   "name": "Marcelo Moretto",
+   "dome": [
+    0.55,
+    0.6,
+    0.85
+   ]
+  },
+  "aek-athens:pl_5bcc2e8de7": {
+   "name": "Giorgos Tzavellas",
+   "dome": [
+    0.46,
+    0.46,
+    0.76
+   ]
+  },
+  "celtic:pl_9e2f179f04": {
+   "name": "Roy Keane",
+   "dome": [
+    0.55,
+    0.55,
+    0.85
+   ]
+  },
+  "celtic:pl_db8dd424ec": {
+   "name": "Jahmai Simpson-Pusey",
+   "dome": [
+    0.58,
+    0.55,
+    0.82
+   ]
+  },
+  "celtic:pl_dd230c07f6": {
+   "name": "Danny McGrain",
+   "card": "407b9767dce7d3674fb66d7a.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.62,
+    0.62,
+    0.85
+   ]
+  },
+  "celtic:pl_f90cc9f852": {
+   "name": "Virgil van Dijk",
+   "card": "52c17596eed3ae9e825071fa.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.55,
+    0.55,
+    0.8
+   ]
+  },
+  "hapoel-petah-tikva:pl_1fdecb8b3e": {
+   "name": "Mickaël Marsiglia",
+   "dome": [
+    0.6,
+    0.6,
+    0.84
+   ]
+  },
+  "hapoel-petah-tikva:pl_74d88e1f5a": {
+   "name": "Gábor Márton",
+   "dome": [
+    0.6,
+    0.58,
+    0.82
+   ]
+  },
+  "hapoel-tel-aviv:pl_01d1de4ff7": {
+   "name": "Marcus Coco",
+   "card": "7a73fe35d29c219335dc2263.jpg",
+   "why": "his best front view"
+  },
+  "hapoel-tel-aviv:pl_10165454e5": {
+   "name": "Nemanja Vučićević",
+   "dome": [
+    0.48,
+    0.48,
+    0.68
+   ]
+  },
+  "hapoel-tel-aviv:pl_4bc26b9c9a": {
+   "name": "Stefan Marinović",
+   "card": "ac1695e9d3ac838f75c74bb5.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.72,
+    0.5,
+    0.86
+   ]
+  },
+  "hapoel-tel-aviv:pl_511f056836": {
+   "name": "Eden Ben Basat",
+   "card": "9f6bd515cd38114c557f090c.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.55,
+    0.55,
+    0.85
+   ]
+  },
+  "hapoel-tel-aviv:pl_55b18b31fd": {
+   "name": "Milan Osterc",
+   "dome": [
+    0.55,
+    0.5,
+    0.84
+   ]
+  },
+  "hapoel-tel-aviv:pl_751dcfe5e4": {
+   "name": "José Rodríguez",
+   "dome": [
+    0.55,
+    0.55,
+    0.85
+   ]
+  },
+  "hapoel-tel-aviv:pl_f13fb57fb1": {
+   "name": "Armando Cooper",
+   "card": "5b6e712ecffc245f160f6dc9.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.56,
+    0.56,
+    0.84
+   ]
+  },
+  "olympiacos:pl_172843654c": {
+   "name": "Nelson Valdez",
+   "card": "787b411a89df0eb259404aa9.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_1860b0b1a4": {
+   "name": "Roger Albertsen",
+   "dome": [
+    0.62,
+    0.56,
+    0.74
+   ]
+  },
+  "olympiacos:pl_0b32bbae0c": {
+   "name": "Omar Elabdellaoui",
+   "card": "2b02ff7c1ff127767279136c.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_316b7ca5dc": {
+   "name": "Gustavo Puerta",
+   "card": "e50f254dee4f3ccef8b04f57.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_43fbde9683": {
+   "name": "Étienne Youté Kinkoué",
+   "card": "0210c2fd6409650fd2481706.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_441eaa958b": {
+   "name": "Pierre Kunde",
+   "card": "8b79099df4f765cde1bda43a.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.52,
+    0.52,
+    0.8
+   ]
+  },
+  "olympiacos:pl_4735f1444f": {
+   "name": "Mohamed Dräger",
+   "card": "9187a759531574f9d7fd2d38.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.52,
+    0.52,
+    0.8
+   ]
+  },
+  "olympiacos:pl_5c8545efd0": {
+   "name": "Felipe Pardo",
+   "dome": [
+    0.52,
+    0.52,
+    0.8
+   ]
+  },
+  "olympiacos:pl_7fe39cb3e5": {
+   "name": "Marko Pantelić",
+   "card": "4b4a332986b48c5a7c5ff073.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.62,
+    0.62,
+    0.84
+   ]
+  },
+  "olympiacos:pl_9341805177": {
+   "name": "Brown Ideye",
+   "dome": [
+    0.46,
+    0.46,
+    0.72
+   ]
+  },
+  "olympiacos:pl_9eca047750": {
+   "name": "Pajtim Kasami",
+   "card": "23b5d970213b7e31c6421f19.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.46,
+    0.44,
+    0.68
+   ]
+  },
+  "olympiacos:pl_a433d044c0": {
+   "name": "Nery Castillo",
+   "card": "80468c5fa3f554d749da3da5.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.95,
+    0.55,
+    0.78
+   ]
+  },
+  "olympiacos:pl_d2e671ef12": {
+   "name": "Esteban Cambiasso",
+   "card": "f6796167d88b96c7757d962b.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.45,
+    0.48,
+    0.65
+   ]
+  },
+  "olympiacos:pl_d2f0e9d93f": {
+   "name": "Tomáš Vaclík",
+   "card": "eb23f5a2a903287eb18d138d.jpg",
+   "why": "his best front view",
+   "dome": [
+    1.0,
+    0.6,
+    0.8
+   ]
+  },
+  "olympiacos:pl_6526916dee": {
+   "name": "Konrad de la Fuente",
+   "card": "02db01ef49b8e1515ee40bd5.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_9085e32fe7": {
+   "name": "Svetozar Marković",
+   "dome": [
+    0.55,
+    0.55,
+    0.85
+   ]
+  },
+  "olympiacos:pl_525b88f87f": {
+   "name": "Aly Cissokho",
+   "card": "e097c18e2b0d56310a4ed12c.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.52,
+    0.52,
+    0.82
+   ]
+  },
+  "olympiacos:pl_480f7ae884": {
+   "name": "Leandro Salino",
+   "card": "1841d4f41187b8d1e48c64f8.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_963dc40335": {
+   "name": "James Rodríguez",
+   "card": "46aabe783659e6d69468f563.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_427ca0a0ea": {
+   "name": "Nicolás Freire",
+   "face": 1
+  },
+  "olympiacos:pl_a27062f8ab": {
+   "name": "Pablo Maffeo",
+   "card": "61b4907c070366ff6a83d3e5.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_bdd908b5bd": {
+   "name": "Gevorg Ghazaryan",
+   "dome": [
+    0.55,
+    0.42,
+    0.85
+   ]
+  },
+  "olympiacos:pl_d4cef9010d": {
+   "name": "Marko Šćepović",
+   "card": "7d3c52e08cee1511314b1ea9.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_ebcb473cc9": {
+   "name": "José Holebas",
+   "card": "145a766c74b6790e01ec56f8.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.55,
+    0.55,
+    0.85
+   ]
+  },
+  "olympiacos:pl_fe33b3a481": {
+   "name": "Kostas Manolas",
+   "card": "4a24e68e699c3acd945cf18e.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_04710333af": {
+   "name": "Sebastián Romero",
+   "dome": [
+    0.55,
+    0.55,
+    0.84
+   ]
+  },
+  "panathinaikos:pl_14a8b68d7d": {
+   "name": "Inaki Pena",
+   "card": "7f6239fb8fd357beb858ed63.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_0ce7828b4e": {
+   "name": "Hélder Postiga",
+   "card": "c0c19e56d3c3289ed52ee6f7.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_170ba72c03": {
+   "name": "Fran Vélez",
+   "card": "b1e0e721637d811982983d47.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_191615b94f": {
+   "name": "Facundo Pellistri",
+   "card": "46c14f7fffae6c58f0b2e600.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_1cf20a9008": {
+   "name": "Alexandros Mouzakitis",
+   "dome": [
+    0.68,
+    0.6,
+    0.86
+   ]
+  },
+  "panathinaikos:pl_29ca526371": {
+   "name": "Mateus Vital",
+   "card": "40f8e1f375483f65588307fe.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_34dbdd6cf3": {
+   "name": "Benjamin Verbič",
+   "card": "8e87c434521f7917005f71ec.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_1ca49ca6e2": {
+   "name": "Tonny Vilhena",
+   "card": "258ce8ddf9c1663dda26dd3e.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_740ae58bb4": {
+   "name": "Davide Calabria",
+   "card": "97f09120c25d0ffdef22a96e.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_857c5c331b": {
+   "name": "Dominik Nagy",
+   "card": "982e17dd21e6e2d2e740cd0d.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.55,
+    0.55,
+    0.86
+   ]
+  },
+  "panathinaikos:pl_4e3021269e": {
+   "name": "Markus Münch",
+   "card": "aec0253205c13b881c0944ab.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.52,
+    0.52,
+    0.78
+   ]
+  },
+  "panathinaikos:pl_a001094422": {
+   "name": "Tin Jedvaj",
+   "card": "f4d1b8ff937453146a3b2496.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_b0a5af0065": {
+   "name": "Erik Palmer-brown",
+   "dome": [
+    0.6,
+    0.6,
+    0.85
+   ]
+  },
+  "olympiacos:pl_f4872a223d": {
+   "name": "Hrvoje Milić",
+   "card": "b8d73295a2c3936acf8df960.jpg",
+   "why": "his best front view"
+  },
+  "olympiacos:pl_f07481158b": {
+   "name": "Philip Zinckernagel",
+   "dome": [
+    0.54,
+    0.54,
+    0.82
+   ]
+  },
+  "olympiacos:pl_d42981c13b": {
+   "name": "Karim Ansarifard",
+   "card": "638d657f97004376ac7ebc48.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.47,
+    0.47,
+    0.74
+   ]
+  },
+  "panathinaikos:pl_1c6d7c315a": {
+   "name": "Oscar Hiljemark",
+   "card": "0a5039354edb4c2c3b0f7416.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_3b416ec325": {
+   "name": "Cédric Kanté",
+   "card": "84c676c49c25ff3fb84e64d1.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.5,
+    0.5,
+    0.74
+   ]
+  },
+  "olympiacos:pl_cf20c0904f": {
+   "name": "Banana Yaya",
+   "card": "8f9cae81f739055b116c64a6.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_0c7192ecc3": {
+   "name": "Lucas Villafáñez"
+  },
+  "panathinaikos:pl_beef706c6a": {
+   "name": "Nemanja Maksimović",
+   "card": "2ab00a2370da4f861ed20f91.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_b3c2c435de": {
+   "name": "Elton Fikaj",
+   "dome": [
+    0.6,
+    0.6,
+    0.8
+   ]
+  },
+  "panathinaikos:pl_f6030c48c6": {
+   "name": "Paulo Sousa",
+   "dome": [
+    0.5,
+    0.52,
+    0.8
+   ]
+  },
+  "panathinaikos:pl_f69452da2e": {
+   "name": "Karol Świderski",
+   "card": "b7ca2e29f7b856f294e04db0.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_dd8f3eb71d": {
+   "name": "Anthony Šerić",
+   "card": "56d464168a92463ce12b7994.jpg",
+   "why": "his best front view",
+   "dome": [
+    0.5,
+    0.5,
+    0.8
+   ]
+  },
+  "panathinaikos:pl_99451d980e": {
+   "name": "Michael Essien",
+   "card": "630575aadf15488cb200494d.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_d03ed319aa": {
+   "name": "Ouasim Bouy",
+   "dome": [
+    0.54,
+    0.54,
+    0.84
+   ]
+  },
+  "panathinaikos:pl_6c12dd6a9a": {
+   "name": "Marco Villa",
+   "card": "9d2d02b5c1709b9e08158b02.jpg",
+   "why": "his best front view"
+  },
+  "raja-casablanca:pl_f2bfb0d0ab": {
+   "name": "Abdelkrim Jinani",
+   "dome": [
+    0.5,
+    0.5,
+    0.8
+   ]
+  },
+  "st-pauli:pl_22f82aced6": {
+   "name": "Jochen Kientz",
+   "card": "2ab11b2a20c206b4a6c486dc.jpg",
+   "why": "his best front view"
+  },
+  "st-pauli:pl_3effcdb919": {
+   "name": "Tore Reginiussen",
+   "card": "4a36d96684167e17064f0857.jpg",
+   "why": "his best front view"
+  },
+  "st-pauli:pl_3ac684d15e": {
+   "name": "Tom Trybull",
+   "card": "035ac88df3e51282dfc46c5a.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_7777c4b56a": {
+   "name": "Moussa Sissoko",
+   "card": "235a4952045803ba4eeb7dcf.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_50ffb1a74e": {
+   "name": "Pedro Chirivella",
+   "card": "d6e4927c10bbab548a9efdc8.jpg",
+   "why": "his best front view"
+  },
+  "panathinaikos:pl_e983ca09d2": {
+   "name": "Alberto Brignoli",
+   "card": "cbf867c29b2f4d9c983ee397.jpg",
+   "why": "his best front view"
+  },
+  "st-pauli:pl_d4ca8b1e20": {
+   "twin": "st-pauli:29"
+  },
+  "celtic:pl_2e224892d6": {
+   "twin": "celtic:pl_0eeb1f6039"
+  },
+  "st-pauli:pl_dba8c65d5c": {
+   "name": "Helmut Schön",
+   "card": "4b49d554ffde2cf71546c56e.jpg",
+   "why": "his best front view"
+  },
+  "maccabi-haifa:1": {
+   "name": "Rafi Cohen",
+   "light": 150,
+   "why": "his photograph was taken in the dark; the face is brought up to daylight"
+  },
+  "st-pauli:pl_73c5aad585": {
+   "name": "Paul Caligiuri",
+   "light": 140,
+   "why": "his picture was taken in the shade; the face is brought up to daylight"
+  },
+  "life:hapoel-tel-aviv:p_22f2ce2f73": {
+   "name": "Omer Damari",
+   "light": 122,
+   "why": "his picture was taken in the shade; the face is brought up to daylight"
+  },
+  "life:hapoel-tel-aviv:p_27b971c66a": {
+   "name": "Roei Zikri",
+   "light": 122,
+   "why": "his picture was taken in the shade; the face is brought up to daylight"
+  },
+  "life:panathinaikos:antonis-antoniadis": {
+   "name": "Antonis Antoniadis",
+   "dome": [
+    0.9,
+    0.64,
+    0.85
+   ],
+   "why": "the hands of the men behind him stand over his hair in the team picture"
+  },
+  "life:panathinaikos:wv-0ec4c580da": {
+   "name": "Nikos Karageorgiou",
+   "light": 138,
+   "why": "his picture was taken in the shade; the face is brought up to daylight"
+  }
+ },
+ "paint": [
+  {
+   "club": "hapoel-petah-tikva",
+   "key": "r26-rafi-cohen-gk",
+   "eid": "hapoel-petah-tikva:r26-rafi-cohen-gk",
+   "person_id": "pl_b4008496c2",
+   "slot": 12,
+   "name": "Rafi Cohen",
+   "aliases": [],
+   "from": 1988,
+   "to": 2008,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-24587.svg"
+  },
+  {
+   "club": "maccabi-haifa",
+   "key": "p-u-803131be530a4dce",
+   "eid": "maccabi-haifa:p-u-803131be530a4dce",
+   "person_id": "pl_ba63c1c1de",
+   "slot": 26,
+   "name": "Joshua Cohen",
+   "aliases": [],
+   "from": 2019,
+   "to": 2022,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/maccabi-haifa/svg/mh-fka-16810.svg"
+  },
+  {
+   "club": "celtic",
+   "key": "p-dh-37a9d6105c4e",
+   "eid": "celtic:p-dh-37a9d6105c4e",
+   "person_id": "pl_03dcdcfb51",
+   "slot": 40,
+   "name": "John Hughes",
+   "aliases": [],
+   "from": 1922,
+   "to": 1925,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/celtic/svg/ce-fka-187796.svg"
+  },
+  {
+   "club": "aek-athens",
+   "key": "p-dh-45582336db09",
+   "eid": "aek-athens:p-dh-45582336db09",
+   "person_id": "pl_0fd42f4d48",
+   "slot": 25,
+   "name": "Daniel Batista",
+   "aliases": [],
+   "from": 1989,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/aek-athens/svg/commons-k-aek9496h.svg"
+  },
+  {
+   "club": "atalanta",
+   "key": "p-u-d0f74704c9205dd7",
+   "eid": "atalanta:p-u-d0f74704c9205dd7",
+   "person_id": "pl_b65436d72f",
+   "slot": 35,
+   "name": "Ibrahim Sulemana",
+   "aliases": [],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/atalanta/svg/at-kit-2025-26-home.svg"
+  },
+  {
+   "club": "maccabi-haifa",
+   "key": "p-u-cac2530fb91179e2",
+   "eid": "maccabi-haifa:p-u-cac2530fb91179e2",
+   "person_id": "pl_e1c2de65b6",
+   "slot": 3,
+   "name": "Ayegbeni Yakubu",
+   "aliases": [],
+   "from": 2001,
+   "to": 2002,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/maccabi-haifa/svg/mh-fka-231950.svg"
+  },
+  {
+   "club": "wydad-casablanca",
+   "key": "p-mg-12ed010dbe7b",
+   "eid": "wydad-casablanca:p-mg-12ed010dbe7b",
+   "person_id": "pl_2c2188ef75",
+   "slot": 26,
+   "name": "Lys Mouithys",
+   "aliases": [],
+   "from": 2009,
+   "to": 2013,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/wydad-casablanca/svg/wy-fka-180870.svg"
+  },
+  {
+   "club": "zrinjski-mostar",
+   "key": "wv-28c1154490",
+   "eid": "zrinjski-mostar:wv-28c1154490",
+   "person_id": "pl_902e45915d",
+   "slot": 9,
+   "name": "Stanley Afedzie",
+   "aliases": [],
+   "from": 2009,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154134.svg"
+  },
+  {
+   "club": "celtic",
+   "key": "p-dh-90f82e2e574b",
+   "eid": "celtic:p-dh-90f82e2e574b",
+   "person_id": "pl_94d3304690",
+   "slot": 24,
+   "name": "Murdo MacLeod",
+   "aliases": [],
+   "from": 1978,
+   "to": 1987,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/celtic/svg/ce-fka-187791.svg"
+  },
+  {
+   "club": "olympiacos",
+   "key": "wv-2428b9832f",
+   "eid": "olympiacos:wv-2428b9832f",
+   "person_id": "pl_a5f6379c0a",
+   "slot": 11,
+   "name": "Nikos Sarganis",
+   "aliases": [],
+   "from": 1980,
+   "to": 1985,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/olympiacos/svg/fka-k-110861.svg"
+  }
+ ]
+}

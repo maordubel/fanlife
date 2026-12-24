@@ -1,0 +1,7947 @@
+{
+ "men": [
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a403651950",
+   "eid": "hapoel-tel-aviv:p_a403651950",
+   "person_id": "pl_db8e74e9c8",
+   "name": "Moshe Polyakov",
+   "aliases": [
+    "משה פוליאקוב"
+   ],
+   "from": 1927,
+   "to": 1943,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_761c46b64a",
+   "eid": "hapoel-tel-aviv:p_761c46b64a",
+   "person_id": "pl_203d990c66",
+   "name": "Amnon Harlap",
+   "aliases": [
+    "אמנון חרל\"פ"
+   ],
+   "from": 1927,
+   "to": 1936,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_550e1e5dd9",
+   "eid": "hapoel-tel-aviv:p_550e1e5dd9",
+   "person_id": "pl_445e055a92",
+   "name": "Israel Bricker",
+   "aliases": [
+    "ישראל בריקר"
+   ],
+   "from": 1927,
+   "to": 1934,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_42019f6512",
+   "eid": "hapoel-tel-aviv:p_42019f6512",
+   "person_id": "pl_229b5f764d",
+   "name": "Mordechai Meir",
+   "aliases": [
+    "מרדכי מאיר"
+   ],
+   "from": 1927,
+   "to": 1937,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4bf07007f9",
+   "eid": "hapoel-tel-aviv:p_4bf07007f9",
+   "person_id": "pl_461d08be84",
+   "name": "Yohanan Sukenik",
+   "aliases": [
+    "יוחנן סוקניק"
+   ],
+   "from": 1927,
+   "to": 1940,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c5d2cb22a6",
+   "eid": "hapoel-tel-aviv:p_c5d2cb22a6",
+   "person_id": "pl_83156f243a",
+   "name": "Simcha Hinkis",
+   "aliases": [
+    "שמחה חינקיס"
+   ],
+   "from": 1928,
+   "to": 1929,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_919b824fd0",
+   "eid": "hapoel-tel-aviv:p_919b824fd0",
+   "person_id": "pl_c5ed30f0c1",
+   "name": "Avraham Beit Halevi",
+   "aliases": [
+    "אברהם בית הלוי"
+   ],
+   "from": 1931,
+   "to": 1937,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5984733f88",
+   "eid": "hapoel-tel-aviv:p_5984733f88",
+   "person_id": "pl_30e8c34326",
+   "name": "Zalman Friedmann",
+   "aliases": [
+    "זלמן פרידמן"
+   ],
+   "from": 1931,
+   "to": 1945,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_77a438a6c5",
+   "eid": "hapoel-tel-aviv:p_77a438a6c5",
+   "person_id": "pl_a9a2dc9d49",
+   "name": "Shuka Bershadsky",
+   "aliases": [
+    "שוקה ברשדסקי"
+   ],
+   "from": 1935,
+   "to": 1937,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_40a9f939f5",
+   "eid": "hapoel-tel-aviv:p_40a9f939f5",
+   "person_id": "pl_4e485803aa",
+   "name": "Herbert Meitner",
+   "aliases": [
+    "הרברט מייטנר"
+   ],
+   "from": 1937,
+   "to": 1946,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e23d4d32d3",
+   "eid": "hapoel-tel-aviv:p_e23d4d32d3",
+   "person_id": "pl_e4bad4c600",
+   "name": "Zvi Erlich",
+   "aliases": [
+    "צבי ארליך"
+   ],
+   "from": 1938,
+   "to": 1947,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d911596da4",
+   "eid": "hapoel-tel-aviv:p_d911596da4",
+   "person_id": "pl_2d4eebd249",
+   "name": "Moshe Melamed",
+   "aliases": [
+    "משה מלמד"
+   ],
+   "from": 1939,
+   "to": 1950,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_1ddc859543",
+   "eid": "hapoel-tel-aviv:p_1ddc859543",
+   "person_id": "pl_87e5e88486",
+   "name": "Shimon Zimmerman",
+   "aliases": [
+    "שמעון צימרמן"
+   ],
+   "from": 1939,
+   "to": 1943,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_bf39cc3354",
+   "eid": "hapoel-tel-aviv:p_bf39cc3354",
+   "person_id": "pl_78c1b95be3",
+   "name": "David Mitz",
+   "aliases": [
+    "דוד מיץ"
+   ],
+   "from": 1943,
+   "to": 1947,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_8b855bbf4e",
+   "eid": "hapoel-tel-aviv:p_8b855bbf4e",
+   "person_id": "pl_47f889dcaf",
+   "name": "Yitzhak Bibas",
+   "aliases": [
+    "יצחק ביבאס"
+   ],
+   "from": 1945,
+   "to": 1956,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90672.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4849c1a598",
+   "eid": "hapoel-tel-aviv:p_4849c1a598",
+   "person_id": "pl_1641f95db8",
+   "name": "Reuven Alluf",
+   "aliases": [
+    "ראובן אללוף"
+   ],
+   "from": 1946,
+   "to": 1954,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_73bd5cc79f",
+   "eid": "hapoel-tel-aviv:p_73bd5cc79f",
+   "person_id": "pl_7141a6a00a",
+   "name": "Herzl Fritzner",
+   "aliases": [
+    "הרצל פריצנר"
+   ],
+   "from": 1948,
+   "to": 1954,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90672.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b118d52099",
+   "eid": "hapoel-tel-aviv:p_b118d52099",
+   "person_id": "pl_0e68e12235",
+   "name": "Haim Glazer",
+   "aliases": [
+    "חיים גלזר"
+   ],
+   "from": 1949,
+   "to": 1959,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90671.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_82db47f9fa",
+   "eid": "hapoel-tel-aviv:p_82db47f9fa",
+   "person_id": "pl_428a7b651d",
+   "name": "Naftali Schwalb",
+   "aliases": [
+    "נפתלי שוואלב"
+   ],
+   "from": 1949,
+   "to": 1950,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3768acb435",
+   "eid": "hapoel-tel-aviv:p_3768acb435",
+   "person_id": "pl_bd788e7277",
+   "name": "Shimon Benudis",
+   "aliases": [
+    "שמעון בנודיס"
+   ],
+   "from": 1949,
+   "to": 1950,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_46690b8e39",
+   "eid": "hapoel-tel-aviv:p_46690b8e39",
+   "person_id": "pl_ff52fe2426",
+   "name": "Asher Balut",
+   "aliases": [
+    "אשר בלוט"
+   ],
+   "from": 1949,
+   "to": 1959,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90671.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_74471a92ea",
+   "eid": "hapoel-tel-aviv:p_74471a92ea",
+   "person_id": "pl_2fc31c0d02",
+   "name": "Yitzhak Chechik",
+   "aliases": [
+    "יצחק צ'צ'יק"
+   ],
+   "from": 1949,
+   "to": 1952,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90672.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_40024f2b46",
+   "eid": "hapoel-tel-aviv:p_40024f2b46",
+   "person_id": "pl_a012363cb8",
+   "name": "Dani Yelovsky",
+   "aliases": [
+    "דני ילובסקי"
+   ],
+   "from": 1951,
+   "to": 1952,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90672.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_bc4b85ce47",
+   "eid": "hapoel-tel-aviv:p_bc4b85ce47",
+   "person_id": "pl_22bc8f4492",
+   "name": "David Schweitzer",
+   "aliases": [
+    "דוד שוויצר",
+    "דוד שוייצר"
+   ],
+   "from": 1951,
+   "to": 1954,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90671.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6fe0288598",
+   "eid": "hapoel-tel-aviv:p_6fe0288598",
+   "person_id": "pl_37ac1553c4",
+   "name": "Edmond Shmilovich",
+   "aliases": [
+    "אדמונד שמילוביץ'"
+   ],
+   "from": 1951,
+   "to": 1952,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90672.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3fd1797d69",
+   "eid": "hapoel-tel-aviv:p_3fd1797d69",
+   "person_id": "pl_8b7af9ef3a",
+   "name": "Israel Weiss",
+   "aliases": [
+    "ישראל וייס"
+   ],
+   "from": 1951,
+   "to": 1956,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90671.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e50849c7c4",
+   "eid": "hapoel-tel-aviv:p_e50849c7c4",
+   "person_id": "pl_7210a8d145",
+   "name": "Moshe Raskin",
+   "aliases": [
+    "משה רסקין"
+   ],
+   "from": 1951,
+   "to": 1952,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90672.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3245f05ce9",
+   "eid": "hapoel-tel-aviv:p_3245f05ce9",
+   "person_id": "pl_1ba3e2d16b",
+   "name": "David Steinwurzel",
+   "aliases": [
+    "דוד שטיינוורצל"
+   ],
+   "from": 1952,
+   "to": 1954,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90671.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ae7a31aab2",
+   "eid": "hapoel-tel-aviv:p_ae7a31aab2",
+   "person_id": "pl_cad6e9e402",
+   "name": "Pinhas Yehudiof",
+   "aliases": [
+    "פנחס יהודיוף"
+   ],
+   "from": 1954,
+   "to": 1961,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4cba6b9c40",
+   "eid": "hapoel-tel-aviv:p_4cba6b9c40",
+   "person_id": "pl_852dc5db2b",
+   "name": "Michael Mikhailov",
+   "aliases": [
+    "מיכאל מיכאלוב"
+   ],
+   "from": 1954,
+   "to": 1959,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_81af211a4f",
+   "eid": "hapoel-tel-aviv:p_81af211a4f",
+   "person_id": "pl_984be7d4a7",
+   "name": "Benny Goldstein",
+   "aliases": [
+    "בני גולדשטיין"
+   ],
+   "from": 1954,
+   "to": 1959,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a605ffbd7f",
+   "eid": "hapoel-tel-aviv:p_a605ffbd7f",
+   "person_id": "pl_f78b8fe46d",
+   "name": "Yehoshua Zilberstein",
+   "aliases": [
+    "יהושע זילברשטיין"
+   ],
+   "from": 1954,
+   "to": 1956,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_936c703295",
+   "eid": "hapoel-tel-aviv:p_936c703295",
+   "person_id": "pl_e7e0b8a4f1",
+   "name": "Amatzia Levkovich",
+   "aliases": [
+    "אמציה לבקוביץ"
+   ],
+   "from": 1955,
+   "to": 1966,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b015646311",
+   "eid": "hapoel-tel-aviv:p_b015646311",
+   "person_id": "pl_9d4727c669",
+   "name": "Haim Hozbako",
+   "aliases": [
+    "חיים חוזבקו"
+   ],
+   "from": 1955,
+   "to": 1958,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_0088d3232b",
+   "eid": "hapoel-tel-aviv:p_0088d3232b",
+   "person_id": "pl_1025ef03af",
+   "name": "Ben Zion Tzin (Tzinovich)",
+   "aliases": [
+    "בן ציון צין",
+    "בן ציון צין (צינוביץ')"
+   ],
+   "from": 1955,
+   "to": 1957,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_02cffa1140",
+   "eid": "hapoel-tel-aviv:p_02cffa1140",
+   "person_id": "pl_2e3eefcf61",
+   "name": "Daniel Goldstein",
+   "aliases": [
+    "דניאל גולדשטיין"
+   ],
+   "from": 1955,
+   "to": 1961,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90669.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6eab4f587e",
+   "eid": "hapoel-tel-aviv:p_6eab4f587e",
+   "person_id": "pl_4d66420351",
+   "name": "Eliyahu Neshelsky",
+   "aliases": [
+    "אליהו נשלסקי"
+   ],
+   "from": 1955,
+   "to": 1957,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5a936c84ba",
+   "eid": "hapoel-tel-aviv:p_5a936c84ba",
+   "person_id": "pl_2282cc2a61",
+   "name": "Zeev Segal",
+   "aliases": [
+    "זאב סגל"
+   ],
+   "from": 1955,
+   "to": 1961,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90669.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5b4a0d9d83",
+   "eid": "hapoel-tel-aviv:p_5b4a0d9d83",
+   "person_id": "pl_e36fdaecc1",
+   "name": "Shlomo Spozhnikov",
+   "aliases": [
+    "שלמה ספוז'ניקוב"
+   ],
+   "from": 1956,
+   "to": 1961,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90669.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6780090f07",
+   "eid": "hapoel-tel-aviv:p_6780090f07",
+   "person_id": "pl_fa0ba50687",
+   "name": "Ben Zion Reider",
+   "aliases": [
+    "בן ציון ריידר"
+   ],
+   "from": 1956,
+   "to": 1957,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_8ef6b8aaed",
+   "eid": "hapoel-tel-aviv:p_8ef6b8aaed",
+   "person_id": "pl_e3c30825ac",
+   "name": "Michael Cohen",
+   "aliases": [
+    "מיכאל כהן"
+   ],
+   "from": 1956,
+   "to": 1961,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90669.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_abff31f026",
+   "eid": "hapoel-tel-aviv:p_abff31f026",
+   "person_id": "pl_52fcbb5a40",
+   "name": "Moshe Pyman",
+   "aliases": [
+    "משה פיימן"
+   ],
+   "from": 1956,
+   "to": 1958,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_9c29bc2867",
+   "eid": "hapoel-tel-aviv:p_9c29bc2867",
+   "person_id": "pl_15e0aff881",
+   "name": "Uri Koyatek",
+   "aliases": [
+    "אורי קויאטק"
+   ],
+   "from": 1956,
+   "to": 1961,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90669.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_342d66515c",
+   "eid": "hapoel-tel-aviv:p_342d66515c",
+   "person_id": "pl_df8f39c8ab",
+   "name": "David Bliss",
+   "aliases": [
+    "דוד בליס"
+   ],
+   "from": 1957,
+   "to": 1961,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_cc6bb93ec0",
+   "eid": "hapoel-tel-aviv:p_cc6bb93ec0",
+   "person_id": "pl_acc988b0d9",
+   "name": "Yitzhak Menahem",
+   "aliases": [
+    "יצחק מנחם"
+   ],
+   "from": 1956,
+   "to": 1962,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4ddc70552e",
+   "eid": "hapoel-tel-aviv:p_4ddc70552e",
+   "person_id": "pl_2e7608b2b5",
+   "name": "Moshe Sekel",
+   "aliases": [
+    "משה סקל"
+   ],
+   "from": 1958,
+   "to": 1963,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_cbce546561",
+   "eid": "hapoel-tel-aviv:p_cbce546561",
+   "person_id": "pl_afa996f41c",
+   "name": "Shmuel Cohen",
+   "aliases": [
+    "שמואל כהן"
+   ],
+   "from": 1958,
+   "to": 1964,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90667.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_bc4846f066",
+   "eid": "hapoel-tel-aviv:p_bc4846f066",
+   "person_id": "pl_e43b971b9b",
+   "name": "Yirmiyahu Luf",
+   "aliases": [
+    "ירמיהו לוף"
+   ],
+   "from": 1958,
+   "to": 1960,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b9f2d20d18",
+   "eid": "hapoel-tel-aviv:p_b9f2d20d18",
+   "person_id": "pl_6313999be6",
+   "name": "Shimon Cohen",
+   "aliases": [
+    "שמעון כהן",
+    "שמעון כהן (כדורגלן)"
+   ],
+   "from": 1959,
+   "to": 1961,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d46a97aa9d",
+   "eid": "hapoel-tel-aviv:p_d46a97aa9d",
+   "person_id": "pl_fbd547f586",
+   "name": "Shimon Burns",
+   "aliases": [
+    "שמעון ברנס"
+   ],
+   "from": 1960,
+   "to": 1961,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_14e7aebf67",
+   "eid": "hapoel-tel-aviv:p_14e7aebf67",
+   "person_id": "pl_26e5837621",
+   "name": "Daniel Daniely",
+   "aliases": [
+    "דניאל דניאלי"
+   ],
+   "from": 1961,
+   "to": 1966,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90667.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_428a295f22",
+   "eid": "hapoel-tel-aviv:p_428a295f22",
+   "person_id": "pl_6d0e236ed7",
+   "name": "Dani Borsuk",
+   "aliases": [
+    "דני בורסוק"
+   ],
+   "from": 1961,
+   "to": 1969,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e095627750",
+   "eid": "hapoel-tel-aviv:p_e095627750",
+   "person_id": "pl_c8b24292a0",
+   "name": "Eyal Achuan",
+   "aliases": [
+    "אייל אחואן"
+   ],
+   "from": 1961,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c45a88c8d6",
+   "eid": "hapoel-tel-aviv:p_c45a88c8d6",
+   "person_id": "pl_adc7cc17b3",
+   "name": "Haim Nurieli",
+   "aliases": [
+    "חיים נוריאלי"
+   ],
+   "from": 1961,
+   "to": 1969,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_2cd9d3a0a5",
+   "eid": "hapoel-tel-aviv:p_2cd9d3a0a5",
+   "person_id": "pl_5d1bb6f25e",
+   "name": "Shabi Ben Baruch",
+   "aliases": [
+    "שבי בן ברוך"
+   ],
+   "from": 1962,
+   "to": 1972,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a9f3874b86",
+   "eid": "hapoel-tel-aviv:p_a9f3874b86",
+   "person_id": "pl_bf83c146b2",
+   "name": "Avraham Friedrich",
+   "aliases": [
+    "אברהם פרידריך"
+   ],
+   "from": 1961,
+   "to": 1968,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_9a2e350257",
+   "eid": "hapoel-tel-aviv:p_9a2e350257",
+   "person_id": "pl_63d4978cdc",
+   "name": "David Primo",
+   "aliases": [
+    "דוד פרימו"
+   ],
+   "from": 1963,
+   "to": 1974,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f04c393b45",
+   "eid": "hapoel-tel-aviv:p_f04c393b45",
+   "person_id": "pl_9dadf9723e",
+   "name": "Menahem Rosenstreich",
+   "aliases": [
+    "מנחם רוזנשטרייך"
+   ],
+   "from": 1963,
+   "to": 1970,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a389316c8d",
+   "eid": "hapoel-tel-aviv:p_a389316c8d",
+   "person_id": "pl_c6b7954f2a",
+   "name": "Yoel Shoham",
+   "aliases": [
+    "יואל שוהם"
+   ],
+   "from": 1963,
+   "to": 1965,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_8b7e2d4cee",
+   "eid": "hapoel-tel-aviv:p_8b7e2d4cee",
+   "person_id": "pl_a906cb1654",
+   "name": "Shiye Feigenbaum",
+   "aliases": [
+    "שייע פייגנבוים"
+   ],
+   "from": 1964,
+   "to": 1979,
+   "pos": [
+    "FW",
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_1114e68a4b",
+   "eid": "hapoel-tel-aviv:p_1114e68a4b",
+   "person_id": "pl_b5405fee33",
+   "name": "George Borba",
+   "aliases": [
+    "ג'ורג' בורבה"
+   ],
+   "from": 1965,
+   "to": 1972,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ad4a8b0671",
+   "eid": "hapoel-tel-aviv:p_ad4a8b0671",
+   "person_id": "pl_bf01a75233",
+   "name": "Yaakov Rahminovich",
+   "aliases": [
+    "יעקב רחמינוביץ'"
+   ],
+   "from": 1967,
+   "to": 1980,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_491c4a7088",
+   "eid": "hapoel-tel-aviv:p_491c4a7088",
+   "person_id": "pl_d854768bb4",
+   "name": "Moshe Mordechovich",
+   "aliases": [
+    "משה מורדכוביץ׳"
+   ],
+   "from": 1967,
+   "to": 1976,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4edb67e49d",
+   "eid": "hapoel-tel-aviv:p_4edb67e49d",
+   "person_id": "pl_b3a3feab54",
+   "name": "Nahman Castro",
+   "aliases": [
+    "נחמן קסטרו"
+   ],
+   "from": 1967,
+   "to": 1978,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f74a361546",
+   "eid": "hapoel-tel-aviv:p_f74a361546",
+   "person_id": "pl_1b4f0f6799",
+   "name": "Eli Bachar",
+   "aliases": [
+    "אלי בכר"
+   ],
+   "from": 1967,
+   "to": 1972,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_67db828630",
+   "eid": "hapoel-tel-aviv:p_67db828630",
+   "person_id": "pl_09bc2be55f",
+   "name": "Ami Admoni",
+   "aliases": [
+    "עמי אדמוני"
+   ],
+   "from": 1968,
+   "to": 1979,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_7a34e02f09",
+   "eid": "hapoel-tel-aviv:p_7a34e02f09",
+   "person_id": "pl_b1ce5cc660",
+   "name": "Roni Calderon",
+   "aliases": [
+    "רוני קלדרון"
+   ],
+   "from": 1968,
+   "to": 1973,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5993128bae",
+   "eid": "hapoel-tel-aviv:p_5993128bae",
+   "person_id": "pl_49c9aa8699",
+   "name": "Avraham (Avi) Binyamin",
+   "aliases": [
+    "אברהם (אבי) בנימין"
+   ],
+   "from": 1968,
+   "to": 1971,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90666.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_72181cf8a0",
+   "eid": "hapoel-tel-aviv:p_72181cf8a0",
+   "person_id": "pl_d1ffbbb723",
+   "name": "Meir Brenner",
+   "aliases": [
+    "מאיר ברנר"
+   ],
+   "from": 1968,
+   "to": 1972,
+   "pos": [],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_459f44d285",
+   "eid": "hapoel-tel-aviv:p_459f44d285",
+   "person_id": "pl_b80cc7b92c",
+   "name": "David Kramo",
+   "aliases": [
+    "דוד קרמו"
+   ],
+   "from": 1968,
+   "to": 1973,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_54d8d9fd90",
+   "eid": "hapoel-tel-aviv:p_54d8d9fd90",
+   "person_id": "pl_d1dee78053",
+   "name": "Nimrod Dreyfus",
+   "aliases": [
+    "נמרוד דרייפוס"
+   ],
+   "from": 1972,
+   "to": 1982,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1978-79-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c4fdaa9ac3",
+   "eid": "hapoel-tel-aviv:p_c4fdaa9ac3",
+   "person_id": "pl_1784bca3d1",
+   "name": "Yaakov Rudik",
+   "aliases": [
+    "יעקב רודיק"
+   ],
+   "from": 1972,
+   "to": 1973,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a7e9317daf",
+   "eid": "hapoel-tel-aviv:p_a7e9317daf",
+   "person_id": "pl_e38831dfba",
+   "name": "Michael Lapardon",
+   "aliases": [
+    "מיכאל לפרדון"
+   ],
+   "from": 1973,
+   "to": 1976,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90665.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c324982118",
+   "eid": "hapoel-tel-aviv:p_c324982118",
+   "person_id": "pl_005edac39a",
+   "name": "Yaakov Ekhoiz",
+   "aliases": [
+    "יעקב אקהויז"
+   ],
+   "from": 1974,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_fdf0162568",
+   "eid": "hapoel-tel-aviv:p_fdf0162568",
+   "person_id": "pl_74cd012afd",
+   "name": "Menahem Mor",
+   "aliases": [
+    "מנחם מור"
+   ],
+   "from": 1974,
+   "to": 1977,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90664.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4b46fbda65",
+   "eid": "hapoel-tel-aviv:p_4b46fbda65",
+   "person_id": "pl_48510391e1",
+   "name": "Gabi Lasri",
+   "aliases": [
+    "גבי לסרי"
+   ],
+   "from": 1975,
+   "to": 1987,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_80250357d6",
+   "eid": "hapoel-tel-aviv:p_80250357d6",
+   "person_id": "pl_aa1c0241d9",
+   "name": "Amir Lieberman",
+   "aliases": [
+    "אמיר ליברמן"
+   ],
+   "from": 1975,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1978-79-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6dbf159c8d",
+   "eid": "hapoel-tel-aviv:p_6dbf159c8d",
+   "person_id": "pl_08e19d686e",
+   "name": "Shabtai Yahbas",
+   "aliases": [
+    "שבתאי יחבס"
+   ],
+   "from": 1977,
+   "to": 1985,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_2f36be94d9",
+   "eid": "hapoel-tel-aviv:p_2f36be94d9",
+   "person_id": "pl_2bdac3c66a",
+   "name": "Eyal Eckstein",
+   "aliases": [
+    "אייל אקשטיין"
+   ],
+   "from": 1978,
+   "to": 1982,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b9e059450d",
+   "eid": "hapoel-tel-aviv:p_b9e059450d",
+   "person_id": "pl_457e751212",
+   "name": "Cobi Zeituni",
+   "aliases": [
+    "קובי זיתוני"
+   ],
+   "from": 1978,
+   "to": 1981,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_29ba0c2a95",
+   "eid": "hapoel-tel-aviv:p_29ba0c2a95",
+   "person_id": "pl_b43985bad2",
+   "name": "Eli Cohen",
+   "aliases": [
+    "אלי \"קוקוס\" כהן"
+   ],
+   "from": 1979,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_eabb2bc45d",
+   "eid": "hapoel-tel-aviv:p_eabb2bc45d",
+   "person_id": "pl_12781c8d1d",
+   "name": "Yossi Zana",
+   "aliases": [
+    "יוסי זאנה"
+   ],
+   "from": 1979,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_9ce327b19f",
+   "eid": "hapoel-tel-aviv:p_9ce327b19f",
+   "person_id": "pl_06d50bb6ae",
+   "name": "Yaacov Buzaglo",
+   "aliases": [
+    "יעקב בוזגלו"
+   ],
+   "from": 1979,
+   "to": 1982,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_1033757525",
+   "eid": "hapoel-tel-aviv:p_1033757525",
+   "person_id": "pl_5b2a358f38",
+   "name": "Kobi Segal",
+   "aliases": [
+    "קובי סגל"
+   ],
+   "from": 1980,
+   "to": 1991,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6827ecc242",
+   "eid": "hapoel-tel-aviv:p_6827ecc242",
+   "person_id": "pl_e716e4c71d",
+   "name": "Meir Nahmias",
+   "aliases": [
+    "מאיר נחמיאס"
+   ],
+   "from": 1980,
+   "to": 1985,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_cd51742c62",
+   "eid": "hapoel-tel-aviv:p_cd51742c62",
+   "person_id": "pl_8d9c32aaf9",
+   "name": "Arie Ariel",
+   "aliases": [
+    "אריה אריאל"
+   ],
+   "from": 1980,
+   "to": 1981,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_75ef40e9c5",
+   "eid": "hapoel-tel-aviv:p_75ef40e9c5",
+   "person_id": "pl_35b4912c11",
+   "name": "Maurice Jano",
+   "aliases": [
+    "מוריס ז'אנו"
+   ],
+   "from": 1981,
+   "to": 1991,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d1c100a162",
+   "eid": "hapoel-tel-aviv:p_d1c100a162",
+   "person_id": "pl_61160f5321",
+   "name": "Dov Ramler",
+   "aliases": [
+    "דב רמלר"
+   ],
+   "from": 1981,
+   "to": 1984,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d33d2b7eec",
+   "eid": "hapoel-tel-aviv:p_d33d2b7eec",
+   "person_id": "pl_a586937ee8",
+   "name": "Rafi Shmuel",
+   "aliases": [
+    "רפי שמואל"
+   ],
+   "from": 1982,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_8cca01eddc",
+   "eid": "hapoel-tel-aviv:p_8cca01eddc",
+   "person_id": "pl_7e085ebe24",
+   "name": "Rami Arma",
+   "aliases": [
+    "רמי ארמה"
+   ],
+   "from": 1982,
+   "to": 1992,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a8459249bd",
+   "eid": "hapoel-tel-aviv:p_a8459249bd",
+   "person_id": "pl_80935c0312",
+   "name": "David Hershlikovich",
+   "aliases": [
+    "דוד הרשליקוביץ",
+    "דוד הרשליקוביץ'"
+   ],
+   "from": 1983,
+   "to": 1990,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b6c7cb222f",
+   "eid": "hapoel-tel-aviv:p_b6c7cb222f",
+   "person_id": "pl_93531433bd",
+   "name": "Benny Cohen",
+   "aliases": [
+    "בני כהן"
+   ],
+   "from": 1981,
+   "to": 1983,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_8593416923",
+   "eid": "hapoel-tel-aviv:p_8593416923",
+   "person_id": "pl_6ebbf15989",
+   "name": "Gad Machnes",
+   "aliases": [
+    "גד מכנס"
+   ],
+   "from": 1983,
+   "to": 1984,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ce50c6869c",
+   "eid": "hapoel-tel-aviv:p_ce50c6869c",
+   "person_id": "pl_e87f9441bd",
+   "name": "Eli Yani",
+   "aliases": [
+    "אלי יאני"
+   ],
+   "from": 1984,
+   "to": 1986,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d41b1a477b",
+   "eid": "hapoel-tel-aviv:p_d41b1a477b",
+   "person_id": "pl_14ff822058",
+   "name": "Yehuda Amar",
+   "aliases": [
+    "יהודה עמר"
+   ],
+   "from": 1985,
+   "to": 1994,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d5858e71c4",
+   "eid": "hapoel-tel-aviv:p_d5858e71c4",
+   "person_id": "pl_3eadfe0fc2",
+   "name": "Tamir Linhart",
+   "aliases": [
+    "תמיר לינהרט"
+   ],
+   "from": 1985,
+   "to": 1995,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_967d4b240c",
+   "eid": "hapoel-tel-aviv:p_967d4b240c",
+   "person_id": "pl_2e63a1710d",
+   "name": "Ahmed Mussa",
+   "aliases": [
+    "אחמד מוסא"
+   ],
+   "from": 1986,
+   "to": 1993,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a7bdc2d943",
+   "eid": "hapoel-tel-aviv:p_a7bdc2d943",
+   "person_id": "pl_8913e2a498",
+   "name": "David Pizanti",
+   "aliases": [
+    "דוד פיזנטי"
+   ],
+   "from": 1986,
+   "to": 1987,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_af404e42dc",
+   "eid": "hapoel-tel-aviv:p_af404e42dc",
+   "person_id": "pl_d4413c4ee5",
+   "name": "Elior Barnes",
+   "aliases": [
+    "אליאור ברנס"
+   ],
+   "from": 1985,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_cd5e023a2e",
+   "eid": "hapoel-tel-aviv:p_cd5e023a2e",
+   "person_id": "pl_2ade8b62d5",
+   "name": "Ilan Shukron",
+   "aliases": [
+    "אילן שוקרון"
+   ],
+   "from": 1985,
+   "to": 1990,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3acb6dedd8",
+   "eid": "hapoel-tel-aviv:p_3acb6dedd8",
+   "person_id": "pl_9492bca5d4",
+   "name": "G. Herslikovich",
+   "aliases": [
+    "גל הרשליקוביץ"
+   ],
+   "from": 1987,
+   "to": 1994,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_cd9d148325",
+   "eid": "hapoel-tel-aviv:p_cd9d148325",
+   "person_id": "pl_a8c7365551",
+   "name": "Yuval Pilus",
+   "aliases": [
+    "יובל פילוס"
+   ],
+   "from": 1989,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_96d00d5348",
+   "eid": "hapoel-tel-aviv:p_96d00d5348",
+   "person_id": "pl_0942ce78c9",
+   "name": "Felix Halfon",
+   "aliases": [
+    "פליקס חלפון"
+   ],
+   "from": 1988,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4923c8325d",
+   "eid": "hapoel-tel-aviv:p_4923c8325d",
+   "person_id": "pl_09973ad959",
+   "name": "Hezi Shirazi",
+   "aliases": [
+    "חזי שירזי"
+   ],
+   "from": 1991,
+   "to": 1994,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1992-93-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_0694db8ed4",
+   "eid": "hapoel-tel-aviv:p_0694db8ed4",
+   "person_id": "pl_c85b0f3640",
+   "name": "Moshe Eisenberg",
+   "aliases": [
+    "משה אייזנברג"
+   ],
+   "from": 1991,
+   "to": 1992,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_9499858769",
+   "eid": "hapoel-tel-aviv:p_9499858769",
+   "person_id": "pl_08d54e226c",
+   "name": "Israel Maya",
+   "aliases": [
+    "ישראל מאיה"
+   ],
+   "from": 1989,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_585fbc12eb",
+   "eid": "hapoel-tel-aviv:p_585fbc12eb",
+   "person_id": "pl_691d18659a",
+   "name": "Igor Shkvyrin",
+   "aliases": [
+    "איגור שקווירין"
+   ],
+   "from": 1992,
+   "to": 1994,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_65bbab8fb7",
+   "eid": "hapoel-tel-aviv:p_65bbab8fb7",
+   "person_id": "pl_c65b74c900",
+   "name": "Sagiv Eliaho",
+   "aliases": [
+    "שגיב אליהו"
+   ],
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_7decd8d1ed",
+   "eid": "hapoel-tel-aviv:p_7decd8d1ed",
+   "person_id": "pl_f08269f022",
+   "name": "Yaniv Yaron",
+   "aliases": [
+    "יניב ירון"
+   ],
+   "from": 1992,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e8a5d5b837",
+   "eid": "hapoel-tel-aviv:p_e8a5d5b837",
+   "person_id": "pl_5430d5afd8",
+   "name": "Alon Ofir",
+   "aliases": [
+    "אלון אופיר"
+   ],
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_7c9ce04140",
+   "eid": "hapoel-tel-aviv:p_7c9ce04140",
+   "person_id": "pl_9d066b27d0",
+   "name": "Eyal Ben Ami",
+   "aliases": [
+    "אייל בן עמי"
+   ],
+   "from": 1993,
+   "to": 2004,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3fc7f6fcf1",
+   "eid": "hapoel-tel-aviv:p_3fc7f6fcf1",
+   "person_id": "pl_3df2acd0aa",
+   "name": "Avi Azoulay",
+   "aliases": [
+    "אבי אזולאי"
+   ],
+   "from": 1992,
+   "to": 1999,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3480051a3e",
+   "eid": "hapoel-tel-aviv:p_3480051a3e",
+   "person_id": "pl_355e1cc8e4",
+   "name": "Haim Revivo",
+   "aliases": [
+    "חיים רביבו"
+   ],
+   "from": 1993,
+   "to": 1994,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f09e03e43d",
+   "eid": "hapoel-tel-aviv:p_f09e03e43d",
+   "person_id": "pl_6882855d61",
+   "name": "Yossi Madar",
+   "aliases": [
+    "יוסי מדר"
+   ],
+   "from": 1993,
+   "to": 1997,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_59c77d01b5",
+   "eid": "hapoel-tel-aviv:p_59c77d01b5",
+   "person_id": "pl_155694d455",
+   "name": "Kazimierz Moskal",
+   "aliases": [
+    "קז'ימיש מוסקאל"
+   ],
+   "from": 1994,
+   "to": 1998,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231946.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4d1f536de0",
+   "eid": "hapoel-tel-aviv:p_4d1f536de0",
+   "person_id": "pl_32a9e099cc",
+   "name": "Sharon Mimer",
+   "aliases": [
+    "שרון מימר"
+   ],
+   "from": 1994,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_1d311413e7",
+   "eid": "hapoel-tel-aviv:p_1d311413e7",
+   "person_id": "pl_e24bbd66fb",
+   "name": "Shahar Cohen",
+   "aliases": [
+    "שחר כהן"
+   ],
+   "from": 1994,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231946.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e948dc8f34",
+   "eid": "hapoel-tel-aviv:p_e948dc8f34",
+   "person_id": "pl_9709f7b3e1",
+   "name": "David Amsalem",
+   "aliases": [
+    "דוד אמסלם"
+   ],
+   "from": 1994,
+   "to": 1995,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b5d64bece3",
+   "eid": "hapoel-tel-aviv:p_b5d64bece3",
+   "person_id": "pl_11fab2be23",
+   "name": "Shalom Tikva",
+   "aliases": [
+    "שלום תקוה"
+   ],
+   "from": 1995,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_54af9e800a",
+   "eid": "hapoel-tel-aviv:p_54af9e800a",
+   "person_id": "pl_5549193c0c",
+   "name": "Nissim Avitan",
+   "aliases": [
+    "ניסים אביטן"
+   ],
+   "from": 1995,
+   "to": 1997,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231946.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_35384581c0",
+   "eid": "hapoel-tel-aviv:p_35384581c0",
+   "person_id": "pl_ec5c4865b9",
+   "name": "Sergey Pogodin",
+   "aliases": [
+    "סרגיי פוגודין"
+   ],
+   "from": 1995,
+   "to": 1997,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231946.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4b0e8b78a9",
+   "eid": "hapoel-tel-aviv:p_4b0e8b78a9",
+   "person_id": "pl_68556e268f",
+   "name": "Tomer Eliyahu",
+   "aliases": [
+    "תומר אליהו"
+   ],
+   "from": 1993,
+   "to": 1998,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_702c5aa0e1",
+   "eid": "hapoel-tel-aviv:p_702c5aa0e1",
+   "person_id": "pl_3e8ab536ee",
+   "name": "Damian Lukasik",
+   "aliases": [
+    "דמיאן לוקאשיק"
+   ],
+   "from": 1993,
+   "to": 1996,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_0e92b2ee28",
+   "eid": "hapoel-tel-aviv:p_0e92b2ee28",
+   "person_id": "pl_152001fa69",
+   "name": "David Ventura",
+   "aliases": [
+    "דוד ונטורה"
+   ],
+   "from": 1993,
+   "to": 1995,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_2f733558ab",
+   "eid": "hapoel-tel-aviv:p_2f733558ab",
+   "person_id": "pl_99d565e007",
+   "name": "Guy Sharabi",
+   "aliases": [
+    "גיא שרעבי"
+   ],
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_7664d34669",
+   "eid": "hapoel-tel-aviv:p_7664d34669",
+   "person_id": "pl_0248ffd258",
+   "name": "Shimon Gershon",
+   "aliases": [
+    "שמעון גרשון"
+   ],
+   "from": 1996,
+   "to": 2006,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_aafc47b09f",
+   "eid": "hapoel-tel-aviv:p_aafc47b09f",
+   "person_id": "pl_101b01ac2b",
+   "name": "Sebastian Simurotić",
+   "aliases": [
+    "סבסטיאן סימרוטיץ'"
+   ],
+   "from": 1997,
+   "to": 2000,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f519e72f4b",
+   "eid": "hapoel-tel-aviv:p_f519e72f4b",
+   "person_id": "pl_3b92af940e",
+   "name": "Davor Rupnik",
+   "aliases": [
+    "דאבור רופניק"
+   ],
+   "from": 1998,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_81dbfd0fa0",
+   "eid": "hapoel-tel-aviv:p_81dbfd0fa0",
+   "person_id": "pl_75fc5c750f",
+   "name": "Gábor Márton",
+   "aliases": [
+    "גבור מרטון"
+   ],
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_375eedf27f",
+   "eid": "hapoel-tel-aviv:p_375eedf27f",
+   "person_id": "pl_62fcf4c2d2",
+   "name": "Israel Cohen",
+   "aliases": [
+    "ישראל כהן"
+   ],
+   "from": 1997,
+   "to": 2000,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ed1610b21e",
+   "eid": "hapoel-tel-aviv:p_ed1610b21e",
+   "person_id": "pl_657b29a2e9",
+   "name": "Assi Domb",
+   "aliases": [
+    "Asi Domb",
+    "אסי דומב"
+   ],
+   "from": 1997,
+   "to": 2006,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_efd0fed260",
+   "eid": "hapoel-tel-aviv:p_efd0fed260",
+   "person_id": "pl_b8f3580a13",
+   "name": "Mario Meštrović",
+   "aliases": [
+    "מריו מסטרוביץ"
+   ],
+   "from": 1997,
+   "to": 1998,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3508fedb99",
+   "eid": "hapoel-tel-aviv:p_3508fedb99",
+   "person_id": "pl_72352fe376",
+   "name": "Ronen Harazi",
+   "aliases": [
+    "רונן חרזי"
+   ],
+   "from": 1999,
+   "to": 2000,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f76834937e",
+   "eid": "hapoel-tel-aviv:p_f76834937e",
+   "person_id": "pl_63919f4d1e",
+   "name": "Pini Balili",
+   "aliases": [
+    "פיני בלילי"
+   ],
+   "from": 1997,
+   "to": 2003,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6c61f19a2c",
+   "eid": "hapoel-tel-aviv:p_6c61f19a2c",
+   "person_id": "pl_cdfd364f4d",
+   "name": "István Pisont",
+   "aliases": [
+    "אישטוון פישונט",
+    "אישטוואן פישונט"
+   ],
+   "from": 1999,
+   "to": 2002,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_eb6083c0af",
+   "eid": "hapoel-tel-aviv:p_eb6083c0af",
+   "person_id": "pl_55b18b31fd",
+   "name": "Milan Osterc",
+   "aliases": [
+    "מילאן אוסטרץ"
+   ],
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_fb2afa79d0",
+   "eid": "hapoel-tel-aviv:p_fb2afa79d0",
+   "person_id": "pl_aab96517d0",
+   "name": "Gábor Halmai",
+   "aliases": [
+    "גאבור הלמאי"
+   ],
+   "from": 2000,
+   "to": 2003,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b1fbfd5d16",
+   "eid": "hapoel-tel-aviv:p_b1fbfd5d16",
+   "person_id": "pl_6b40f751b8",
+   "name": "Avi Tikva",
+   "aliases": [
+    "אבי תקווה"
+   ],
+   "from": 2000,
+   "to": 2001,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_34eb87490c",
+   "eid": "hapoel-tel-aviv:p_34eb87490c",
+   "person_id": "pl_2c1f942cea",
+   "name": "Ilan Bakhar",
+   "aliases": [
+    "אילן בכר"
+   ],
+   "from": 1999,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3f6380cdd9",
+   "eid": "hapoel-tel-aviv:p_3f6380cdd9",
+   "person_id": "pl_a649128499",
+   "name": "Dean Računica",
+   "aliases": [
+    "דיאן רצ'וניצה"
+   ],
+   "from": 1999,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6f1fd9dc54",
+   "eid": "hapoel-tel-aviv:p_6f1fd9dc54",
+   "person_id": "pl_063e16605d",
+   "name": "Sergei Kalashenko",
+   "aliases": [
+    "סרגיי קלשצ'נקו",
+    "Sergei Kleschenko",
+    "Serghei Cleşcenco",
+    "Serghey Clescenko",
+    "סרגיי קלשנקו"
+   ],
+   "from": 2001,
+   "to": 2003,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_46676d770e",
+   "eid": "hapoel-tel-aviv:p_46676d770e",
+   "person_id": "pl_1163419b2c",
+   "name": "Denis Onishenko",
+   "aliases": [
+    "דניס אונישנקו"
+   ],
+   "from": 1999,
+   "to": 2003,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3c34db1727",
+   "eid": "hapoel-tel-aviv:p_3c34db1727",
+   "person_id": "pl_481a21ae7b",
+   "name": "Ygal Antebi",
+   "aliases": [
+    "יגאל אנטבי"
+   ],
+   "from": 1999,
+   "to": 2014,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6923a21427",
+   "eid": "hapoel-tel-aviv:p_6923a21427",
+   "person_id": "pl_9208db7493",
+   "name": "Ben Luz",
+   "aliases": [
+    "בן לוז"
+   ],
+   "from": 2001,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-03.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_abe3ea1c69",
+   "eid": "hapoel-tel-aviv:p_abe3ea1c69",
+   "person_id": "pl_7f2f2aecaa",
+   "name": "Avi Knafo",
+   "aliases": [
+    "אבי כנפו"
+   ],
+   "from": 2001,
+   "to": 2006,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b09152b9d6",
+   "eid": "hapoel-tel-aviv:p_b09152b9d6",
+   "person_id": "pl_8f4a8e031b",
+   "name": "Omri Afek",
+   "aliases": [
+    "עמרי אפק",
+    "עומרי אפק"
+   ],
+   "from": 1997,
+   "to": 2003,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c272fbc8a3",
+   "eid": "hapoel-tel-aviv:p_c272fbc8a3",
+   "person_id": "pl_18791709a6",
+   "name": "Laryea Kingston",
+   "aliases": [
+    "לריאה קינגסטון"
+   ],
+   "from": 2003,
+   "to": 2004,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_60526f4be6",
+   "eid": "hapoel-tel-aviv:p_60526f4be6",
+   "person_id": "pl_d22ef7bf59",
+   "name": "Tal Hen",
+   "aliases": [
+    "טל חן"
+   ],
+   "from": 2003,
+   "to": 2008,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-03.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3efab145df",
+   "eid": "hapoel-tel-aviv:p_3efab145df",
+   "person_id": "pl_ceb01c8750",
+   "name": "Shay Abutbul",
+   "aliases": [
+    "שי אבוטבול"
+   ],
+   "from": 2002,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a4051dabb2",
+   "eid": "hapoel-tel-aviv:p_a4051dabb2",
+   "person_id": "pl_560336e467",
+   "name": "Ibezito Ogbonna",
+   "aliases": [
+    "איבזיטו אוגבונה"
+   ],
+   "from": 2003,
+   "to": 2007,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-03.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_56a0e6382c",
+   "eid": "hapoel-tel-aviv:p_56a0e6382c",
+   "person_id": "pl_ada2f2d3d0",
+   "name": "Kfir Edri",
+   "aliases": [
+    "כפיר אדרי"
+   ],
+   "from": 2003,
+   "to": 2011,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_59966b59ed",
+   "eid": "hapoel-tel-aviv:p_59966b59ed",
+   "person_id": "pl_2fe8c4f817",
+   "name": "Fábio Rosa",
+   "aliases": [
+    "פאביו רוסה"
+   ],
+   "from": 2004,
+   "to": 2005,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ed570afa6e",
+   "eid": "hapoel-tel-aviv:p_ed570afa6e",
+   "person_id": "pl_3c2ae75c09",
+   "name": "Biscotte Embala",
+   "aliases": [
+    "ביסקוט אמבלה"
+   ],
+   "from": 2004,
+   "to": 2005,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_615688f377",
+   "eid": "hapoel-tel-aviv:p_615688f377",
+   "person_id": "pl_b113a40265",
+   "name": "Eduardo Marrakesh",
+   "aliases": [
+    "אדוארדו מראקש"
+   ],
+   "from": 2004,
+   "to": 2005,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6036557ed5",
+   "eid": "hapoel-tel-aviv:p_6036557ed5",
+   "person_id": "pl_c7a4cfdaac",
+   "name": "Barak Badash",
+   "aliases": [
+    "ברק בדש"
+   ],
+   "from": 2004,
+   "to": 2005,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5b56eac65e",
+   "eid": "hapoel-tel-aviv:p_5b56eac65e",
+   "person_id": "pl_e5220fed7b",
+   "name": "Erez Masika",
+   "aliases": [
+    "ארז מסיקה"
+   ],
+   "from": 2000,
+   "to": 2004,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d7910679ca",
+   "eid": "hapoel-tel-aviv:p_d7910679ca",
+   "person_id": "pl_1dacbd1710",
+   "name": "Elyaniv Barda",
+   "aliases": [
+    "אליניב ברדה"
+   ],
+   "from": 2005,
+   "to": 2007,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4ede2d4c2f",
+   "eid": "hapoel-tel-aviv:p_4ede2d4c2f",
+   "person_id": "pl_de02f2a93e",
+   "name": "Gil Vermouth",
+   "aliases": [
+    "גילי ורמוט",
+    "גיל ורמוט"
+   ],
+   "from": 2005,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f4d9404511",
+   "eid": "hapoel-tel-aviv:p_f4d9404511",
+   "person_id": "pl_2b46fc9a5d",
+   "name": "Bibars Natcho",
+   "aliases": [
+    "ביברס נאתכו"
+   ],
+   "from": 2006,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c702495c00",
+   "eid": "hapoel-tel-aviv:p_c702495c00",
+   "person_id": "pl_06443b9d1e",
+   "name": "Manuel Neira",
+   "aliases": [
+    "מנואל ניירה"
+   ],
+   "from": 2006,
+   "to": 2007,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_753c7293ca",
+   "eid": "hapoel-tel-aviv:p_753c7293ca",
+   "person_id": "pl_6c8bc55c15",
+   "name": "Olubayo Adefemi",
+   "aliases": [
+    "אולוביו אדפמי"
+   ],
+   "from": 2005,
+   "to": 2006,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-03.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_0503993392",
+   "eid": "hapoel-tel-aviv:p_0503993392",
+   "person_id": "pl_4db17e0055",
+   "name": "Shlomi Arbeitman",
+   "aliases": [
+    "שלומי ארבייטמן"
+   ],
+   "from": 2007,
+   "to": 2008,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e28931ccae",
+   "eid": "hapoel-tel-aviv:p_e28931ccae",
+   "person_id": "pl_fa2b0df5b0",
+   "name": "Fábio Júnior Pereira",
+   "aliases": [
+    "פאביו ג'וניור פריירה"
+   ],
+   "from": 2007,
+   "to": 2008,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6d9974711f",
+   "eid": "hapoel-tel-aviv:p_6d9974711f",
+   "person_id": "pl_0af42cfc53",
+   "name": "Omri Kende",
+   "aliases": [
+    "עומרי קנדה"
+   ],
+   "from": 2007,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c59b3f9c06",
+   "eid": "hapoel-tel-aviv:p_c59b3f9c06",
+   "person_id": "pl_62e8c011ff",
+   "name": "Barukh Dego",
+   "aliases": [
+    "ברוך דגו"
+   ],
+   "from": 2005,
+   "to": 2008,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b10f839818",
+   "eid": "hapoel-tel-aviv:p_b10f839818",
+   "person_id": "pl_a1ff645f07",
+   "name": "Maharan Al-Lala",
+   "aliases": [
+    "מהראן לאלה"
+   ],
+   "from": 2008,
+   "to": 2012,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_dff7d98add",
+   "eid": "hapoel-tel-aviv:p_dff7d98add",
+   "person_id": "pl_1b1cd54ba4",
+   "name": "Douglas da Silva",
+   "aliases": [
+    "Douglas Silva",
+    "דאגלס דה סילבה"
+   ],
+   "from": 2008,
+   "to": 2011,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_337bf515cf",
+   "eid": "hapoel-tel-aviv:p_337bf515cf",
+   "person_id": "pl_511f056836",
+   "name": "Eden Ben Basat",
+   "aliases": [
+    "עדן בן בסט"
+   ],
+   "from": 2008,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_393f104107",
+   "eid": "hapoel-tel-aviv:p_393f104107",
+   "person_id": "pl_f70e895721",
+   "name": "Samuel Yeboah",
+   "aliases": [
+    "סמואל יבואה"
+   ],
+   "from": 2008,
+   "to": 2010,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3362416fff",
+   "eid": "hapoel-tel-aviv:p_3362416fff",
+   "person_id": "pl_91387d4451",
+   "name": "Idan Srur",
+   "aliases": [
+    "עידן סרור"
+   ],
+   "from": 2002,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_0b04f3bfc5",
+   "eid": "hapoel-tel-aviv:p_0b04f3bfc5",
+   "person_id": "pl_8960058708",
+   "name": "Itay Shechter",
+   "aliases": [
+    "איתי שכטר"
+   ],
+   "from": 2009,
+   "to": 2014,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b150788697",
+   "eid": "hapoel-tel-aviv:p_b150788697",
+   "person_id": "pl_49d51a1530",
+   "name": "Dedi Ben Dayan",
+   "aliases": [
+    "דדי בן דיין"
+   ],
+   "from": 2009,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_71c1c818bd",
+   "eid": "hapoel-tel-aviv:p_71c1c818bd",
+   "person_id": "pl_10165454e5",
+   "name": "Nemanja Vučićević",
+   "aliases": [
+    "נמניה ווצ'יצ'ביץ'"
+   ],
+   "from": 2009,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_fbb04763b0",
+   "eid": "hapoel-tel-aviv:p_fbb04763b0",
+   "person_id": "pl_c8520d33fc",
+   "name": "Toto Tamuz",
+   "aliases": [
+    "טוטו תמוז"
+   ],
+   "from": 2010,
+   "to": 2017,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_be26644441",
+   "eid": "hapoel-tel-aviv:p_be26644441",
+   "person_id": "pl_8d516274d5",
+   "name": "Yossi Shivhon",
+   "aliases": [
+    "יוסי שבחון"
+   ],
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_50c4f2bc0d",
+   "eid": "hapoel-tel-aviv:p_50c4f2bc0d",
+   "person_id": "pl_b4b29fe188",
+   "name": "Nosa Igiebor",
+   "aliases": [
+    "נוסא איגייבור"
+   ],
+   "from": 2011,
+   "to": 2013,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d027706b2f",
+   "eid": "hapoel-tel-aviv:p_d027706b2f",
+   "person_id": "pl_3caf275da2",
+   "name": "Bevan Fransman",
+   "aliases": [
+    "ביוואן פרנסמן"
+   ],
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5023309c8f",
+   "eid": "hapoel-tel-aviv:p_5023309c8f",
+   "person_id": "pl_f39bc9a3ad",
+   "name": "Mário Pečalka",
+   "aliases": [
+    "מריו פצ'אלקה"
+   ],
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_13728ba87d",
+   "eid": "hapoel-tel-aviv:p_13728ba87d",
+   "person_id": "pl_db298e9c22",
+   "name": "Apoula Edel",
+   "aliases": [
+    "אפואלה אדל"
+   ],
+   "from": 2011,
+   "to": 2015,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3bc697d2f3",
+   "eid": "hapoel-tel-aviv:p_3bc697d2f3",
+   "person_id": "pl_508e08ff0a",
+   "name": "Ben Bitton",
+   "aliases": [
+    "בן ביטון"
+   ],
+   "from": 2010,
+   "to": 2023,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d41234a2fe",
+   "eid": "hapoel-tel-aviv:p_d41234a2fe",
+   "person_id": "pl_51bba41803",
+   "name": "Eric Djemba-Djemba",
+   "aliases": [
+    "אריק דג'מבה דג'מבה"
+   ],
+   "from": 2012,
+   "to": 2013,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_4a22893df4",
+   "eid": "hapoel-tel-aviv:p_4a22893df4",
+   "person_id": "pl_d08f2a8c77",
+   "name": "Eduardo Lobos",
+   "aliases": [
+    "אדוארדו לובוס"
+   ],
+   "from": 2011,
+   "to": 2012,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_84096bfe16",
+   "eid": "hapoel-tel-aviv:p_84096bfe16",
+   "person_id": "pl_377ca301f9",
+   "name": "Marko Šuler",
+   "aliases": [
+    "מרקו שולר"
+   ],
+   "from": 2011,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c4798ab261",
+   "eid": "hapoel-tel-aviv:p_c4798ab261",
+   "person_id": "pl_6200cab363",
+   "name": "Savo Pavičević",
+   "aliases": [
+    "סאבו פאביצ'ביץ'"
+   ],
+   "from": 2012,
+   "to": 2013,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ed92c8fb33",
+   "eid": "hapoel-tel-aviv:p_ed92c8fb33",
+   "person_id": "pl_586af50ff1",
+   "name": "Lucas Sasha",
+   "aliases": [
+    "לוקאס סאשה"
+   ],
+   "from": 2013,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ea9c78eb0a",
+   "eid": "hapoel-tel-aviv:p_ea9c78eb0a",
+   "person_id": "pl_85c927df58",
+   "name": "Branko Ilič",
+   "aliases": [
+    "ברנקו איליץ'"
+   ],
+   "from": 2013,
+   "to": 2014,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_22f2ce2f73",
+   "eid": "hapoel-tel-aviv:p_22f2ce2f73",
+   "person_id": "pl_a46c08a487",
+   "name": "Omer Damari",
+   "aliases": [
+    "עומר דמארי"
+   ],
+   "from": 2011,
+   "to": 2020,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_93eb3c2b8b",
+   "eid": "hapoel-tel-aviv:p_93eb3c2b8b",
+   "person_id": "pl_4480657e14",
+   "name": "Israel Zaguri",
+   "aliases": [
+    "ישראל זגורי"
+   ],
+   "from": 2013,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5ca5b74aca",
+   "eid": "hapoel-tel-aviv:p_5ca5b74aca",
+   "person_id": "pl_bd5ab9f6b1",
+   "name": "Besart Abdurahimi",
+   "aliases": [
+    "בסארט עבדורחימי"
+   ],
+   "from": 2013,
+   "to": 2014,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_9c70058156",
+   "eid": "hapoel-tel-aviv:p_9c70058156",
+   "person_id": "pl_52edc91f47",
+   "name": "Roei Gordana",
+   "aliases": [
+    "רועי גורדנה"
+   ],
+   "from": 2007,
+   "to": 2014,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6cfdc33356",
+   "eid": "hapoel-tel-aviv:p_6cfdc33356",
+   "person_id": "pl_83fae725c7",
+   "name": "Omer Fadida",
+   "aliases": [
+    "עומר פדידה"
+   ],
+   "from": 2013,
+   "to": 2015,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_dd86df8ba8",
+   "eid": "hapoel-tel-aviv:p_dd86df8ba8",
+   "person_id": "pl_5d457afd47",
+   "name": "Orel Dgani",
+   "aliases": [
+    "אוראל דגני"
+   ],
+   "from": 2013,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_1b2ef8745b",
+   "eid": "hapoel-tel-aviv:p_1b2ef8745b",
+   "person_id": "pl_250664ad8c",
+   "name": "Ben Reichert",
+   "aliases": [
+    "בן רייכרט"
+   ],
+   "from": 2014,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_7dc4e5561b",
+   "eid": "hapoel-tel-aviv:p_7dc4e5561b",
+   "person_id": "pl_70a2e5d71e",
+   "name": "Dror Nir",
+   "aliases": [
+    "דרור ניר"
+   ],
+   "from": 2014,
+   "to": 2014,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_2f99ba205b",
+   "eid": "hapoel-tel-aviv:p_2f99ba205b",
+   "person_id": "pl_4806ab594a",
+   "name": "Claudiu Bumba",
+   "aliases": [
+    "קלאודיו בומבה"
+   ],
+   "from": 2015,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a2ae0e9fc9",
+   "eid": "hapoel-tel-aviv:p_a2ae0e9fc9",
+   "person_id": "pl_edd9607f84",
+   "name": "Liviu Antal",
+   "aliases": [
+    "ליביו אנטל"
+   ],
+   "from": 2015,
+   "to": 2016,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_714585313e",
+   "eid": "hapoel-tel-aviv:p_714585313e",
+   "person_id": "pl_2598c6ab4d",
+   "name": "Alon Turgeman",
+   "aliases": [
+    "אלון תורג'מן"
+   ],
+   "from": 2015,
+   "to": 2016,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_43ad8316b1",
+   "eid": "hapoel-tel-aviv:p_43ad8316b1",
+   "person_id": "pl_2cd7966ba5",
+   "name": "Ariel Harush",
+   "aliases": [
+    "אריאל הרוש"
+   ],
+   "from": 2015,
+   "to": 2017,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_47d5fc2bb5",
+   "eid": "hapoel-tel-aviv:p_47d5fc2bb5",
+   "person_id": "pl_9f8c6ffea4",
+   "name": "Loukas Vyntra",
+   "aliases": [
+    "לוקאס וינטרה"
+   ],
+   "from": 2015,
+   "to": 2016,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_667fcabc5d",
+   "eid": "hapoel-tel-aviv:p_667fcabc5d",
+   "person_id": "pl_046fb310e7",
+   "name": "Mihai Pintilii",
+   "aliases": [
+    "מיחאי פינטילי"
+   ],
+   "from": 2015,
+   "to": 2016,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d73bf6d73e",
+   "eid": "hapoel-tel-aviv:p_d73bf6d73e",
+   "person_id": "pl_aa45240e68",
+   "name": "Moti Barshazky",
+   "aliases": [
+    "מוטי ברשצקי"
+   ],
+   "from": 2016,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c4a7f257d3",
+   "eid": "hapoel-tel-aviv:p_c4a7f257d3",
+   "person_id": "pl_14c4010e81",
+   "name": "Eyal Meshumar",
+   "aliases": [
+    "אייל משומר"
+   ],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_44d2364f80",
+   "eid": "hapoel-tel-aviv:p_44d2364f80",
+   "person_id": "pl_43dea7fa8a",
+   "name": "Marko Simić",
+   "aliases": [
+    "מרקו סימיץ'"
+   ],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f87f9db8da",
+   "eid": "hapoel-tel-aviv:p_f87f9db8da",
+   "person_id": "pl_1dec26b805",
+   "name": "Michael Seaton",
+   "aliases": [
+    "מייקל סיטון"
+   ],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ef24d0310e",
+   "eid": "hapoel-tel-aviv:p_ef24d0310e",
+   "person_id": "pl_a1d5325371",
+   "name": "Nicolás Gorobsov",
+   "aliases": [
+    "ניקולאס גורובסוב"
+   ],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_464b46318c",
+   "eid": "hapoel-tel-aviv:p_464b46318c",
+   "person_id": "pl_f2f6461f92",
+   "name": "Fejsal Mulić",
+   "aliases": [
+    "פייסל מוליץ'"
+   ],
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f3d90770ef",
+   "eid": "hapoel-tel-aviv:p_f3d90770ef",
+   "person_id": "pl_99f6a1c34a",
+   "name": "Raz Shlomo",
+   "aliases": [
+    "רז שלמה"
+   ],
+   "from": 2016,
+   "to": 2021,
+   "pos": [
+    "MF",
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_582a5ea57b",
+   "eid": "hapoel-tel-aviv:p_582a5ea57b",
+   "person_id": "pl_caac0bd892",
+   "name": "Shahar Hirsh",
+   "aliases": [
+    "שחר הירש"
+   ],
+   "from": 2016,
+   "to": 2021,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_784d4324d6",
+   "eid": "hapoel-tel-aviv:p_784d4324d6",
+   "person_id": "pl_8e7cfb19f9",
+   "name": "Dor Hugi",
+   "aliases": [
+    "דור חוגי"
+   ],
+   "from": 2017,
+   "to": 2018,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ef5486a68a",
+   "eid": "hapoel-tel-aviv:p_ef5486a68a",
+   "person_id": "pl_8cabf34588",
+   "name": "Ramzi Safuri",
+   "aliases": [
+    "רמזי ספורי"
+   ],
+   "from": 2012,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_af212b67c4",
+   "eid": "hapoel-tel-aviv:p_af212b67c4",
+   "person_id": "pl_a1aabbf97a",
+   "name": "Ahmed Abed",
+   "aliases": [
+    "אחמד עאבד"
+   ],
+   "from": 2018,
+   "to": 2025,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_27b971c66a",
+   "eid": "hapoel-tel-aviv:p_27b971c66a",
+   "person_id": "pl_5e1cdff2db",
+   "name": "Roei Zikri",
+   "aliases": [
+    "רועי זיקרי"
+   ],
+   "from": 2018,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5be41085a6",
+   "eid": "hapoel-tel-aviv:p_5be41085a6",
+   "person_id": "pl_de1f87256d",
+   "name": "Cláudemir Pereira",
+   "aliases": [
+    "קלאודמיר פריירה"
+   ],
+   "from": 2018,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_7ad146979b",
+   "eid": "hapoel-tel-aviv:p_7ad146979b",
+   "person_id": "pl_5b8c44c15c",
+   "name": "Caio Alves",
+   "aliases": [
+    "קאיו אלבס"
+   ],
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_bb5c182554",
+   "eid": "hapoel-tel-aviv:p_bb5c182554",
+   "person_id": "pl_5c0ec1608a",
+   "name": "Joseph Ganda",
+   "aliases": [
+    "ג'וזף גנדה"
+   ],
+   "from": 2016,
+   "to": 2019,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e991d83079",
+   "eid": "hapoel-tel-aviv:p_e991d83079",
+   "person_id": "pl_80af3c0179",
+   "name": "Amir Agayev",
+   "aliases": [
+    "אמיר עגייב"
+   ],
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ea3357e961",
+   "eid": "hapoel-tel-aviv:p_ea3357e961",
+   "person_id": "pl_19733d8176",
+   "name": "Idan Cohen",
+   "aliases": [
+    "עידן כהן"
+   ],
+   "from": 2017,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_2b7f0497cc",
+   "eid": "hapoel-tel-aviv:p_2b7f0497cc",
+   "person_id": "pl_22b25fbfa7",
+   "name": "Osher Davida",
+   "aliases": [
+    "אושר דוידה"
+   ],
+   "from": 2019,
+   "to": 2023,
+   "pos": [
+    "FW",
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_89b3d8531f",
+   "eid": "hapoel-tel-aviv:p_89b3d8531f",
+   "person_id": "pl_91141d1c57",
+   "name": "Ofek Biton",
+   "aliases": [
+    "אופק ביטון"
+   ],
+   "from": 2020,
+   "to": 2022,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_48a51a7e43",
+   "eid": "hapoel-tel-aviv:p_48a51a7e43",
+   "person_id": "pl_22f973dd42",
+   "name": "Dan Einbinder",
+   "aliases": [
+    "דן איינבינדר"
+   ],
+   "from": 2020,
+   "to": 2024,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_07ab67e62d",
+   "eid": "hapoel-tel-aviv:p_07ab67e62d",
+   "person_id": "pl_42a31a3d5a",
+   "name": "Amit Meir",
+   "aliases": [
+    "עמית מאיר"
+   ],
+   "from": 2019,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_430dc62af2",
+   "eid": "hapoel-tel-aviv:p_430dc62af2",
+   "person_id": "pl_f13fb57fb1",
+   "name": "Armando Cooper",
+   "aliases": [
+    "ארמנדו קופר"
+   ],
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_430514c3e2",
+   "eid": "hapoel-tel-aviv:p_430514c3e2",
+   "person_id": "pl_f79e5afcf7",
+   "name": "Liad Ramot",
+   "aliases": [
+    "ליעד רמות"
+   ],
+   "from": 2021,
+   "to": 2025,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_644e79dcdb",
+   "eid": "hapoel-tel-aviv:p_644e79dcdb",
+   "person_id": "pl_2ebd52b558",
+   "name": "Alon Azugi",
+   "aliases": [
+    "אלון אזוגי"
+   ],
+   "from": 2021,
+   "to": 2024,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_28d5380216",
+   "eid": "hapoel-tel-aviv:p_28d5380216",
+   "person_id": "pl_dc1c91c83b",
+   "name": "Dan Azaria",
+   "aliases": [
+    "דן עזריה"
+   ],
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d23d4955a5",
+   "eid": "hapoel-tel-aviv:p_d23d4955a5",
+   "person_id": "pl_d6db91a614",
+   "name": "Ernestas Šetkus",
+   "aliases": [
+    "ארנסטס שטקוס"
+   ],
+   "from": 2020,
+   "to": 2022,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_f2115cfcec",
+   "eid": "hapoel-tel-aviv:p_f2115cfcec",
+   "person_id": "pl_fa8fdb5889",
+   "name": "George Diba",
+   "aliases": [
+    "ג'ורג' דיבה"
+   ],
+   "from": 2021,
+   "to": 2022,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e6123e6fee",
+   "eid": "hapoel-tel-aviv:p_e6123e6fee",
+   "person_id": "pl_4ada3117a7",
+   "name": "Li On Mizrahi",
+   "aliases": [
+    "לי און מזרחי"
+   ],
+   "from": 2021,
+   "to": 2022,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_11ded33d63",
+   "eid": "hapoel-tel-aviv:p_11ded33d63",
+   "person_id": "pl_e50b7528b9",
+   "name": "Marko Jankovic",
+   "aliases": [
+    "מרקו ינקוביץ'"
+   ],
+   "from": 2021,
+   "to": 2022,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d8f1b0bc43",
+   "eid": "hapoel-tel-aviv:p_d8f1b0bc43",
+   "person_id": "pl_015ab6991f",
+   "name": "Alen Ožbolt",
+   "aliases": [
+    "אלן אוז'בולט"
+   ],
+   "from": 2022,
+   "to": 2024,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_0cc446f0bd",
+   "eid": "hapoel-tel-aviv:p_0cc446f0bd",
+   "person_id": "pl_121195fd0a",
+   "name": "Hisham Layous",
+   "aliases": [
+    "הישאם לאיוס"
+   ],
+   "from": 2022,
+   "to": 2024,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e38277ecd6",
+   "eid": "hapoel-tel-aviv:p_e38277ecd6",
+   "person_id": "pl_e38bdc4fe2",
+   "name": "Raz Twizer",
+   "aliases": [
+    "רז טוויזר"
+   ],
+   "from": 2021,
+   "to": 2023,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3f3135eb87",
+   "eid": "hapoel-tel-aviv:p_3f3135eb87",
+   "person_id": "pl_1772c95bb9",
+   "name": "Omer Senior",
+   "aliases": [
+    "עומר סניור"
+   ],
+   "from": 2020,
+   "to": 2024,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_9a33798d32",
+   "eid": "hapoel-tel-aviv:p_9a33798d32",
+   "person_id": "pl_3f4a32182e",
+   "name": "Or Israelov",
+   "aliases": [
+    "אור ישראלוב"
+   ],
+   "from": 2021,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_27a81aefb1",
+   "eid": "hapoel-tel-aviv:p_27a81aefb1",
+   "person_id": "pl_76226a523e",
+   "name": "Mavis Tchibota",
+   "aliases": [
+    "מאוויס צ'יבוטה"
+   ],
+   "from": 2023,
+   "to": 2024,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_08fd3f491c",
+   "eid": "hapoel-tel-aviv:p_08fd3f491c",
+   "person_id": "pl_0d24865071",
+   "name": "Or Blorian",
+   "aliases": [
+    "אור בלוריאן"
+   ],
+   "from": 2023,
+   "to": 2024,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_6717bcbf87",
+   "eid": "hapoel-tel-aviv:p_6717bcbf87",
+   "person_id": "pl_c00e2b98b2",
+   "name": "Bryan Passi",
+   "aliases": [
+    "בראיין פאסי"
+   ],
+   "from": 2023,
+   "to": 2024,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_e42fa23730",
+   "eid": "hapoel-tel-aviv:p_e42fa23730",
+   "person_id": "pl_372cbbc716",
+   "name": "Sagi Genis",
+   "aliases": [
+    "שגיא גניס"
+   ],
+   "from": 2021,
+   "to": 2025,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_023e197d01",
+   "eid": "hapoel-tel-aviv:p_023e197d01",
+   "person_id": "pl_842e497b1e",
+   "name": "Tal Archel",
+   "aliases": [
+    "טל ארצ'ל"
+   ],
+   "from": 2021,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_7505a4e914",
+   "eid": "hapoel-tel-aviv:p_7505a4e914",
+   "person_id": "pl_5106e7ab82",
+   "name": "Liran Rotman",
+   "aliases": [
+    "לירן רוטמן"
+   ],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_14b94fb3a0",
+   "eid": "hapoel-tel-aviv:p_14b94fb3a0",
+   "person_id": "pl_02885bd838",
+   "name": "Roy Korine",
+   "aliases": [
+    "רוי קורין"
+   ],
+   "from": 2024,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ba737e5ee0",
+   "eid": "hapoel-tel-aviv:p_ba737e5ee0",
+   "person_id": "pl_ed405e1a0e",
+   "name": "Itamar Shviro",
+   "aliases": [
+    "איתמר שבירו"
+   ],
+   "from": 2024,
+   "to": 2025,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_82ea128fd2",
+   "eid": "hapoel-tel-aviv:p_82ea128fd2",
+   "person_id": "pl_42893e5811",
+   "name": "Andrian Kraev",
+   "aliases": [
+    "אנדריאן קרייב"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_5ab70161d5",
+   "eid": "hapoel-tel-aviv:p_5ab70161d5",
+   "person_id": "pl_f627d7ec92",
+   "name": "Fernand Mayembo",
+   "aliases": [
+    "פרנאן מאיימבו"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_a4798f768c",
+   "eid": "hapoel-tel-aviv:p_a4798f768c",
+   "person_id": "pl_0e3a80c30a",
+   "name": "Shahar Piven",
+   "aliases": [
+    "שחר פיבן"
+   ],
+   "from": 2024,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_396c9aac9a",
+   "eid": "hapoel-tel-aviv:p_396c9aac9a",
+   "person_id": "pl_01d1de4ff7",
+   "name": "Marcus Coco",
+   "aliases": [
+    "מרקוס קוקו"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_ea964cf2b6",
+   "eid": "hapoel-tel-aviv:p_ea964cf2b6",
+   "person_id": "pl_46ebe32753",
+   "name": "Xande Silva",
+   "aliases": [
+    "שאנדה סילבה"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_27a3259923",
+   "eid": "hapoel-tel-aviv:p_27a3259923",
+   "person_id": "pl_751c2fa107",
+   "name": "Gad Amos",
+   "aliases": [
+    "גד עמוס"
+   ],
+   "from": 2025,
+   "to": 2026,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_bee0823458",
+   "eid": "hapoel-tel-aviv:p_bee0823458",
+   "person_id": "pl_c9813ad27a",
+   "name": "David Cuperman",
+   "aliases": [
+    "דויד קופרמן"
+   ],
+   "from": 2023,
+   "to": 2025,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_792a03746f",
+   "eid": "hapoel-tel-aviv:p_792a03746f",
+   "person_id": "pl_4a2777e41e",
+   "name": "Rotem Hatuel",
+   "aliases": [
+    "רותם חטואל"
+   ],
+   "from": 2024,
+   "to": 2025,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_745294a871",
+   "eid": "hapoel-tel-aviv:p_745294a871",
+   "person_id": "pl_02dcd7c88d",
+   "name": "Stav Turiel",
+   "aliases": [
+    "סתיו טוריאל"
+   ],
+   "from": 2023,
+   "to": 2027,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_b075f2d6fa",
+   "eid": "hapoel-tel-aviv:p_b075f2d6fa",
+   "person_id": "pl_e4b115d825",
+   "name": "Chico",
+   "aliases": [
+    "צ'יקו"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_c4fc293564",
+   "eid": "hapoel-tel-aviv:p_c4fc293564",
+   "person_id": "pl_cc303c0a37",
+   "name": "Assaf Tzur",
+   "aliases": [
+    "אסף צור"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_342848cf55",
+   "eid": "hapoel-tel-aviv:p_342848cf55",
+   "person_id": "pl_9984d0237e",
+   "name": "Douglas Owusu",
+   "aliases": [
+    "דגלאס אווסו"
+   ],
+   "from": 2026,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_3203c6c1c7",
+   "eid": "hapoel-tel-aviv:p_3203c6c1c7",
+   "person_id": "pl_be15dad576",
+   "name": "Yannick Lelindal",
+   "aliases": [
+    "יאניק לליינדל",
+    "יאניק ללינדאל"
+   ],
+   "from": 2026,
+   "to": 2027,
+   "pos": [
+    "DF",
+    "MF",
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_d7da5a15cf",
+   "eid": "hapoel-tel-aviv:p_d7da5a15cf",
+   "person_id": "pl_ed27f20c0c",
+   "name": "Doron Leidner",
+   "aliases": [
+    "דורון ליידנר"
+   ],
+   "from": 2019,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_743b26a06b",
+   "eid": "hapoel-tel-aviv:p_743b26a06b",
+   "person_id": "pl_80d3723c94",
+   "name": "Daniel Dapaah",
+   "aliases": [
+    "דניאל דאפה"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_fc78cb8855",
+   "eid": "hapoel-tel-aviv:p_fc78cb8855",
+   "person_id": "pl_a084001769",
+   "name": "Roy Alkokin",
+   "aliases": [
+    "רועי אלקוקין"
+   ],
+   "from": 2022,
+   "to": 2027,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_108a2b8a19",
+   "eid": "hapoel-tel-aviv:p_108a2b8a19",
+   "person_id": "pl_569965da7a",
+   "name": "Mor Buskila",
+   "aliases": [
+    "מור בוסקילה"
+   ],
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_2aac9fea0a",
+   "eid": "hapoel-tel-aviv:p_2aac9fea0a",
+   "person_id": "pl_029e7b5a7b",
+   "name": "Amit Lemkin",
+   "aliases": [
+    "עמית למקין"
+   ],
+   "from": 2023,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_bf0c3bae38",
+   "eid": "hapoel-tel-aviv:p_bf0c3bae38",
+   "person_id": "pl_2856391cdd",
+   "name": "Dor Benyamini",
+   "aliases": [
+    "דור בנימיני"
+   ],
+   "from": 2024,
+   "to": 2027,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-31.svg"
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "key": "p_deda8456d5",
+   "eid": "hapoel-tel-aviv:p_deda8456d5",
+   "person_id": "pl_df29f71f53",
+   "name": "El Yam Kanzapolsky",
+   "aliases": [
+    "אל-ים קנצפולסקי"
+   ],
+   "from": 2020,
+   "to": 2027,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-f0bc4a7c8d",
+   "eid": "panathinaikos:wv-f0bc4a7c8d",
+   "person_id": "pl_cf772f6a16",
+   "name": "Giorgos Kalafatis",
+   "aliases": [],
+   "from": 1908,
+   "to": 1923,
+   "pos": [],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-69861052eb",
+   "eid": "panathinaikos:wv-69861052eb",
+   "person_id": "pl_06050eef99",
+   "name": "Michalis Papazoglou",
+   "aliases": [],
+   "from": 1912,
+   "to": 1912,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-31329a6aa5",
+   "eid": "panathinaikos:wv-31329a6aa5",
+   "person_id": "pl_616cbc46c7",
+   "name": "Apostolos Nikolaidis (athlete)",
+   "aliases": [],
+   "from": 1914,
+   "to": 1928,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-876c31eb24",
+   "eid": "panathinaikos:wv-876c31eb24",
+   "person_id": "pl_3a5dc80744",
+   "name": "Angelos Messaris",
+   "aliases": [],
+   "from": 1927,
+   "to": 1931,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-b7631cef27",
+   "eid": "panathinaikos:wv-b7631cef27",
+   "person_id": "pl_ba9a1c90a0",
+   "name": "Antonis Tsolinas",
+   "aliases": [],
+   "from": 1927,
+   "to": 1931,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-3ec9313339",
+   "eid": "panathinaikos:wv-3ec9313339",
+   "person_id": "pl_e999f598d3",
+   "name": "Antonis Migiakis",
+   "aliases": [],
+   "from": 1928,
+   "to": 1947,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-67bc135759",
+   "eid": "panathinaikos:wv-67bc135759",
+   "person_id": "pl_4fa7e9ecf5",
+   "name": "Diomidis Symeonidis",
+   "aliases": [],
+   "from": 1929,
+   "to": 1934,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-13a16c4b0b",
+   "eid": "panathinaikos:wv-13a16c4b0b",
+   "person_id": "pl_261a8ce898",
+   "name": "Kostas Christodoulou",
+   "aliases": [],
+   "from": 1930,
+   "to": 1936,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-7718403fcb",
+   "eid": "panathinaikos:wv-7718403fcb",
+   "person_id": "pl_846cb33418",
+   "name": "Spyros Sklavounos",
+   "aliases": [],
+   "from": 1931,
+   "to": 1931,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-d120e528c9",
+   "eid": "panathinaikos:wv-d120e528c9",
+   "person_id": "pl_bab3d5875f",
+   "name": "Anastasios Kritikos",
+   "aliases": [
+    "Anastasios Kritikos (footballer, born 1914)"
+   ],
+   "from": 1933,
+   "to": 1949,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-5b8f3bf724",
+   "eid": "panathinaikos:wv-5b8f3bf724",
+   "person_id": "pl_982380d6cc",
+   "name": "Lysandros Dikaiopoulos",
+   "aliases": [],
+   "from": 1937,
+   "to": 1938,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-c68db0349b",
+   "eid": "panathinaikos:wv-c68db0349b",
+   "person_id": "pl_608e595790",
+   "name": "Antonis Papantoniou",
+   "aliases": [],
+   "from": 1946,
+   "to": 1950,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-698daa4c68",
+   "eid": "panathinaikos:wv-698daa4c68",
+   "person_id": "pl_8e81aa147e",
+   "name": "Giannis Papantoniou",
+   "aliases": [],
+   "from": 1946,
+   "to": 1950,
+   "pos": [],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-0ee4468dc2",
+   "eid": "panathinaikos:wv-0ee4468dc2",
+   "person_id": "pl_8c4f3c64ce",
+   "name": "Dan Georgiadis",
+   "aliases": [],
+   "from": 1947,
+   "to": 1948,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-61e926b004",
+   "eid": "panathinaikos:wv-61e926b004",
+   "person_id": "pl_b305f107fc",
+   "name": "Lakis Petropoulos",
+   "aliases": [],
+   "from": 1950,
+   "to": 1963,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-322952.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-8482f632cf",
+   "eid": "panathinaikos:wv-8482f632cf",
+   "person_id": "pl_dbec8f096d",
+   "name": "Sotiris Angelopoulos",
+   "aliases": [],
+   "from": 1953,
+   "to": 1964,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-322952.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-224a5eedd2",
+   "eid": "panathinaikos:wv-224a5eedd2",
+   "person_id": "pl_f11355c1ee",
+   "name": "Dimitris Theofanis",
+   "aliases": [],
+   "from": 1956,
+   "to": 1966,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-322952.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-55608641a5",
+   "eid": "panathinaikos:wv-55608641a5",
+   "person_id": "pl_ee51e37f8c",
+   "name": "Kostas Papageorgiou",
+   "aliases": [
+    "Kostas Papageorgiou (footballer, born 1941)"
+   ],
+   "from": 1958,
+   "to": 1959,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-322952.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "evangelos-panakis",
+   "eid": "panathinaikos:evangelos-panakis",
+   "person_id": "pl_9afc3de426",
+   "name": "Evangelos Panakis",
+   "aliases": [
+    "Vangelis Panakis"
+   ],
+   "from": 1960,
+   "to": 1962,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-322952.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "kostas-linoxilakis",
+   "eid": "panathinaikos:kostas-linoxilakis",
+   "person_id": "pl_e3c6b7f0d3",
+   "name": "Kostas Linoxilakis",
+   "aliases": [],
+   "from": 1960,
+   "to": 1962,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-322952.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-745445ca11",
+   "eid": "panathinaikos:wv-745445ca11",
+   "person_id": "pl_ff4fe31c5d",
+   "name": "Aristidis Kamaras",
+   "aliases": [],
+   "from": 1961,
+   "to": 1973,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "takis-ikonomopoulos",
+   "eid": "panathinaikos:takis-ikonomopoulos",
+   "person_id": "pl_3724c8e03d",
+   "name": "Takis Ikonomopoulos",
+   "aliases": [],
+   "from": 1963,
+   "to": 1976,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-6ec8316e37",
+   "eid": "panathinaikos:wv-6ec8316e37",
+   "person_id": "pl_255494ee7c",
+   "name": "Takis Papoulidis",
+   "aliases": [],
+   "from": 1963,
+   "to": 1967,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "michalis-belis",
+   "eid": "panathinaikos:michalis-belis",
+   "person_id": "pl_e1551d217e",
+   "name": "Michalis Belis",
+   "aliases": [
+    "Michalis Bellis"
+   ],
+   "from": 1965,
+   "to": 1967,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-6a8f82b497",
+   "eid": "panathinaikos:wv-6a8f82b497",
+   "person_id": "pl_f3a025d4e6",
+   "name": "Totis Filakouris",
+   "aliases": [],
+   "from": 1965,
+   "to": 1975,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-214563.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "antonis-antoniadis",
+   "eid": "panathinaikos:antonis-antoniadis",
+   "person_id": "pl_55b740d69c",
+   "name": "Antonis Antoniadis",
+   "aliases": [],
+   "from": 1968,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-8178d0cb68",
+   "eid": "panathinaikos:wv-8178d0cb68",
+   "person_id": "pl_5fd5797172",
+   "name": "Giorgos Gonios",
+   "aliases": [],
+   "from": 1968,
+   "to": 1979,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-aa3e089ea7",
+   "eid": "panathinaikos:wv-aa3e089ea7",
+   "person_id": "pl_5b3c788e21",
+   "name": "Ulysses Kokkinos",
+   "aliases": [],
+   "from": 1968,
+   "to": 1970,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-80661cfa35",
+   "eid": "panathinaikos:wv-80661cfa35",
+   "person_id": "pl_03e02c25b4",
+   "name": "Yiannis Tomaras",
+   "aliases": [],
+   "from": 1968,
+   "to": 1974,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-22dff88662",
+   "eid": "panathinaikos:wv-22dff88662",
+   "person_id": "pl_1d8742737d",
+   "name": "Anthimos Kapsis",
+   "aliases": [],
+   "from": 1969,
+   "to": 1984,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "kostas-athanasopoulos",
+   "eid": "panathinaikos:kostas-athanasopoulos",
+   "person_id": "pl_a5a6469356",
+   "name": "Kostas Athanasopoulos",
+   "aliases": [],
+   "from": 1969,
+   "to": 1974,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "dimitris-kalligeris",
+   "eid": "panathinaikos:dimitris-kalligeris",
+   "person_id": "pl_626f37209a",
+   "name": "Dimitris Kalligeris",
+   "aliases": [
+    "Dimitris Kaligeris"
+   ],
+   "from": 1970,
+   "to": 1970,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-214563.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "giorgios-deligiannis",
+   "eid": "panathinaikos:giorgios-deligiannis",
+   "person_id": "pl_2d96ae5108",
+   "name": "Giorgios Deligiannis",
+   "aliases": [
+    "Giorgos Deligiannis"
+   ],
+   "from": 1970,
+   "to": 1970,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-214563.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "vasilis-konstantinou",
+   "eid": "panathinaikos:vasilis-konstantinou",
+   "person_id": "pl_e9446f075f",
+   "name": "Vasilis Konstantinou",
+   "aliases": [],
+   "from": 1970,
+   "to": 1982,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-e5cd39d795",
+   "eid": "panathinaikos:wv-e5cd39d795",
+   "person_id": "pl_1d68b2c536",
+   "name": "Victor Mitropoulos",
+   "aliases": [],
+   "from": 1970,
+   "to": 1970,
+   "pos": [],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-214563.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-876bfe0526",
+   "eid": "panathinaikos:wv-876bfe0526",
+   "person_id": "pl_48053249fe",
+   "name": "Carlos Linaris",
+   "aliases": [],
+   "from": 1971,
+   "to": 1973,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-c888dca33c",
+   "eid": "panathinaikos:wv-c888dca33c",
+   "person_id": "pl_91dd301b7b",
+   "name": "Juan Ramón Verón",
+   "aliases": [],
+   "from": 1972,
+   "to": 1975,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-bd64fbf6c2",
+   "eid": "panathinaikos:wv-bd64fbf6c2",
+   "person_id": "pl_fedebbc94a",
+   "name": "Araquem de Melo",
+   "aliases": [],
+   "from": 1972,
+   "to": 1972,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-61f66d65eb",
+   "eid": "panathinaikos:wv-61f66d65eb",
+   "person_id": "pl_fe7f70c38c",
+   "name": "Roberto Gramajo",
+   "aliases": [],
+   "from": 1972,
+   "to": 1974,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-4ac972cbe1",
+   "eid": "panathinaikos:wv-4ac972cbe1",
+   "person_id": "pl_b60df381ed",
+   "name": "Nikola Budišić",
+   "aliases": [],
+   "from": 1974,
+   "to": 1975,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "spiros-livathinos",
+   "eid": "panathinaikos:spiros-livathinos",
+   "person_id": "pl_fb2e7465e4",
+   "name": "Spiros Livathinos",
+   "aliases": [],
+   "from": 1975,
+   "to": 1985,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-2641a3a0e8",
+   "eid": "panathinaikos:wv-2641a3a0e8",
+   "person_id": "pl_5309bfb498",
+   "name": "Demetris Kizas",
+   "aliases": [],
+   "from": 1975,
+   "to": 1981,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-42a111ca5e",
+   "eid": "panathinaikos:wv-42a111ca5e",
+   "person_id": "pl_82f2d0a891",
+   "name": "Fikret Mujkić",
+   "aliases": [],
+   "from": 1975,
+   "to": 1976,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-4c194dd78e",
+   "eid": "panathinaikos:wv-4c194dd78e",
+   "person_id": "pl_a4751cb7a2",
+   "name": "Marcelino Britapaja",
+   "aliases": [],
+   "from": 1975,
+   "to": 1976,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "borivoje-djordjevic",
+   "eid": "panathinaikos:borivoje-djordjevic",
+   "person_id": "pl_707737c875",
+   "name": "Borivoje Djordjević",
+   "aliases": [
+    "Borivoje Đorđević"
+   ],
+   "from": 1976,
+   "to": 1977,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "achileas-aslanidis",
+   "eid": "panathinaikos:achileas-aslanidis",
+   "person_id": "pl_536b343ac3",
+   "name": "Achileas Aslanidis",
+   "aliases": [
+    "Achilleas Aslanidis"
+   ],
+   "from": 1977,
+   "to": 1977,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "christos-terzanidis",
+   "eid": "panathinaikos:christos-terzanidis",
+   "person_id": "pl_f223c4e93f",
+   "name": "Christos Terzanidis",
+   "aliases": [],
+   "from": 1977,
+   "to": 1980,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-1d4dadc658",
+   "eid": "panathinaikos:wv-1d4dadc658",
+   "person_id": "pl_8b6ed6deb1",
+   "name": "Georgios Delikaris",
+   "aliases": [],
+   "from": 1978,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-b055daf0b2",
+   "eid": "panathinaikos:wv-b055daf0b2",
+   "person_id": "pl_bb358e9cbd",
+   "name": "Nikos Kovis",
+   "aliases": [],
+   "from": 1978,
+   "to": 1981,
+   "pos": [],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-19f66f79e6",
+   "eid": "panathinaikos:wv-19f66f79e6",
+   "person_id": "pl_7b91a373f6",
+   "name": "Walter Wagner",
+   "aliases": [
+    "Walter Wagner (footballer)"
+   ],
+   "from": 1978,
+   "to": 1979,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-603a637227",
+   "eid": "panathinaikos:wv-603a637227",
+   "person_id": "pl_ee7c3a7b35",
+   "name": "Christos Yfantidis",
+   "aliases": [],
+   "from": 1978,
+   "to": 1982,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-9b16f1dfbe",
+   "eid": "panathinaikos:wv-9b16f1dfbe",
+   "person_id": "pl_c8e8839297",
+   "name": "Juan José Oré",
+   "aliases": [],
+   "from": 1979,
+   "to": 1980,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-cb4d81c88b",
+   "eid": "panathinaikos:wv-cb4d81c88b",
+   "person_id": "pl_98f55824be",
+   "name": "Tomas Lafchis",
+   "aliases": [],
+   "from": 1979,
+   "to": 1985,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140735.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "nikos-karelis",
+   "eid": "panathinaikos:nikos-karelis",
+   "person_id": "pl_6b1d5c315c",
+   "name": "Nikos Karelis",
+   "aliases": [],
+   "from": 1980,
+   "to": 2015,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-160abb299b",
+   "eid": "panathinaikos:wv-160abb299b",
+   "person_id": "pl_eb8ad33983",
+   "name": "Luis Andreuchi",
+   "aliases": [],
+   "from": 1980,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140741.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-e3a47de973",
+   "eid": "panathinaikos:wv-e3a47de973",
+   "person_id": "pl_bfc7e28847",
+   "name": "Doru Nicolae",
+   "aliases": [],
+   "from": 1980,
+   "to": 1982,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140741.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "juan-ramon-rocha",
+   "eid": "panathinaikos:juan-ramon-rocha",
+   "person_id": "pl_24f38b2b38",
+   "name": "Juan Ramon Rocha",
+   "aliases": [],
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140757.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-88dd959f59",
+   "eid": "panathinaikos:wv-88dd959f59",
+   "person_id": "pl_737a5f46c7",
+   "name": "Roque Alfaro",
+   "aliases": [],
+   "from": 1980,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140741.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-899ead659b",
+   "eid": "panathinaikos:wv-899ead659b",
+   "person_id": "pl_b3a69a5edf",
+   "name": "Maik Galakos",
+   "aliases": [],
+   "from": 1981,
+   "to": 1985,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-37dddd6720",
+   "eid": "panathinaikos:wv-37dddd6720",
+   "person_id": "pl_90040c3461",
+   "name": "Julio Crisosto",
+   "aliases": [],
+   "from": 1981,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140741.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-348fb5dc6f",
+   "eid": "panathinaikos:wv-348fb5dc6f",
+   "person_id": "pl_d99235ccd0",
+   "name": "Angelos Anastasiadis",
+   "aliases": [],
+   "from": 1981,
+   "to": 1984,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140735.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-6daf3c9237",
+   "eid": "panathinaikos:wv-6daf3c9237",
+   "person_id": "pl_33f96f4feb",
+   "name": "Arne Dokken",
+   "aliases": [],
+   "from": 1981,
+   "to": 1983,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140735.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-204b66f3f3",
+   "eid": "panathinaikos:wv-204b66f3f3",
+   "person_id": "pl_c9207bfeb8",
+   "name": "Giannis Kyrastas",
+   "aliases": [],
+   "from": 1981,
+   "to": 1986,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "grigoris-charalambidis",
+   "eid": "panathinaikos:grigoris-charalambidis",
+   "person_id": "pl_1b0f324531",
+   "name": "Grigoris Charalambidis",
+   "aliases": [],
+   "from": 1981,
+   "to": 1985,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-5df6603581",
+   "eid": "panathinaikos:wv-5df6603581",
+   "person_id": "pl_d1fd290807",
+   "name": "Antonis Minou",
+   "aliases": [],
+   "from": 1982,
+   "to": 1988,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140757.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-413ae9047f",
+   "eid": "panathinaikos:wv-413ae9047f",
+   "person_id": "pl_be3a825803",
+   "name": "Grigoris Tsinos",
+   "aliases": [],
+   "from": 1982,
+   "to": 1984,
+   "pos": [],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "grigoris-papavasileiou",
+   "eid": "panathinaikos:grigoris-papavasileiou",
+   "person_id": "pl_39a122aed1",
+   "name": "Grigoris Papavasileiou",
+   "aliases": [],
+   "from": 1982,
+   "to": 1984,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-721d0162d1",
+   "eid": "panathinaikos:wv-721d0162d1",
+   "person_id": "pl_bcda2ed0d5",
+   "name": "Eleftherios Poupakis",
+   "aliases": [],
+   "from": 1981,
+   "to": 1982,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140741.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-6448ec9334",
+   "eid": "panathinaikos:wv-6448ec9334",
+   "person_id": "pl_a93c0b8032",
+   "name": "Giannis Vonortas",
+   "aliases": [],
+   "from": 1981,
+   "to": 1987,
+   "pos": [],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140757.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-f73777c61f",
+   "eid": "panathinaikos:wv-f73777c61f",
+   "person_id": "pl_63fb23b78d",
+   "name": "Christos Vasiliou",
+   "aliases": [],
+   "from": 1983,
+   "to": 1988,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-482b0ad2b8",
+   "eid": "panathinaikos:wv-482b0ad2b8",
+   "person_id": "pl_a38e0e83e8",
+   "name": "Dimosthenis Kavouras",
+   "aliases": [],
+   "from": 1983,
+   "to": 1987,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140757.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-372c83ebed",
+   "eid": "panathinaikos:wv-372c83ebed",
+   "person_id": "pl_4143ae2756",
+   "name": "Konstantinos Tarasis",
+   "aliases": [],
+   "from": 1983,
+   "to": 1987,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140757.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-87d209ef1a",
+   "eid": "panathinaikos:wv-87d209ef1a",
+   "person_id": "pl_33ed236a8d",
+   "name": "Tschen La Ling",
+   "aliases": [],
+   "from": 1982,
+   "to": 1984,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "dimitris-saravakos",
+   "eid": "panathinaikos:dimitris-saravakos",
+   "person_id": "pl_19b679ad8e",
+   "name": "Dimitris Saravakos",
+   "aliases": [],
+   "from": 1984,
+   "to": 1998,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-bd4461243e",
+   "eid": "panathinaikos:wv-bd4461243e",
+   "person_id": "pl_97de943a1f",
+   "name": "Velimir Zajec",
+   "aliases": [],
+   "from": 1984,
+   "to": 1988,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-93f2171879",
+   "eid": "panathinaikos:wv-93f2171879",
+   "person_id": "pl_c83437577e",
+   "name": "Nikos Sarganis",
+   "aliases": [],
+   "from": 1985,
+   "to": 1990,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "nikos-patsiavouras",
+   "eid": "panathinaikos:nikos-patsiavouras",
+   "person_id": "pl_4b597532c9",
+   "name": "Nikos Patsiavouras",
+   "aliases": [],
+   "from": 1985,
+   "to": 1987,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-1394773f62",
+   "eid": "panathinaikos:wv-1394773f62",
+   "person_id": "pl_3015660151",
+   "name": "Lysandros Georgamlis",
+   "aliases": [],
+   "from": 1985,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-9a738cf52a",
+   "eid": "panathinaikos:wv-9a738cf52a",
+   "person_id": "pl_4186339f95",
+   "name": "Márton Esterházy",
+   "aliases": [],
+   "from": 1986,
+   "to": 1988,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "kostas-batsinilas",
+   "eid": "panathinaikos:kostas-batsinilas",
+   "person_id": "pl_8148d2eddc",
+   "name": "Kostas Batsinilas",
+   "aliases": [],
+   "from": 1986,
+   "to": 1987,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-c9fc6a8eeb",
+   "eid": "panathinaikos:wv-c9fc6a8eeb",
+   "person_id": "pl_5339e47725",
+   "name": "Giorgos Famelis",
+   "aliases": [],
+   "from": 1985,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-af00eb157e",
+   "eid": "panathinaikos:wv-af00eb157e",
+   "person_id": "pl_76c89a381a",
+   "name": "Nikos Vamvakoulas",
+   "aliases": [],
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-8d6cb46b0e",
+   "eid": "panathinaikos:wv-8d6cb46b0e",
+   "person_id": "pl_5b41e3f02a",
+   "name": "Claus Nielsen",
+   "aliases": [],
+   "from": 1988,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-e1268735aa",
+   "eid": "panathinaikos:wv-e1268735aa",
+   "person_id": "pl_3e58cbdac9",
+   "name": "Hristo Kolev",
+   "aliases": [],
+   "from": 1988,
+   "to": 1990,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-148ec948e6",
+   "eid": "panathinaikos:wv-148ec948e6",
+   "person_id": "pl_206a906d73",
+   "name": "Chris Kalantzis",
+   "aliases": [],
+   "from": 1987,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-c05c4e62d2",
+   "eid": "panathinaikos:wv-c05c4e62d2",
+   "person_id": "pl_065e7b95be",
+   "name": "Nikos Kourbanas",
+   "aliases": [],
+   "from": 1988,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-98eea958e7",
+   "eid": "panathinaikos:wv-98eea958e7",
+   "person_id": "pl_e254f62569",
+   "name": "Vangelis Vlachos",
+   "aliases": [],
+   "from": 1985,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-5bdf18881e",
+   "eid": "panathinaikos:wv-5bdf18881e",
+   "person_id": "pl_7ea87663ba",
+   "name": "Giannis Samaras",
+   "aliases": [],
+   "from": 1989,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-0bfad15c9a",
+   "eid": "panathinaikos:wv-0bfad15c9a",
+   "person_id": "pl_6a1c1584b5",
+   "name": "Giorgos Kalpakis",
+   "aliases": [],
+   "from": 1989,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-14e408ec25",
+   "eid": "panathinaikos:wv-14e408ec25",
+   "person_id": "pl_d449c6490b",
+   "name": "József Fitos",
+   "aliases": [],
+   "from": 1989,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "danut-lupu",
+   "eid": "panathinaikos:danut-lupu",
+   "person_id": "pl_b8c58c0b64",
+   "name": "Danut Lupu",
+   "aliases": [
+    "Dănuț Lupu"
+   ],
+   "from": 1990,
+   "to": 1990,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "efstratios-apostolakis",
+   "eid": "panathinaikos:efstratios-apostolakis",
+   "person_id": "pl_315ffb3467",
+   "name": "Efstratios Apostolakis",
+   "aliases": [
+    "Stratos Apostolakis"
+   ],
+   "from": 1990,
+   "to": 1998,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "jozef-wandzik",
+   "eid": "panathinaikos:jozef-wandzik",
+   "person_id": "pl_ab3e809c78",
+   "name": "Jozef Wandzik",
+   "aliases": [],
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-4bcaec059c",
+   "eid": "panathinaikos:wv-4bcaec059c",
+   "person_id": "pl_0e26dd0c88",
+   "name": "Juan José Borrelli",
+   "aliases": [],
+   "from": 1991,
+   "to": 1996,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55660.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "spyridon-marangos",
+   "eid": "panathinaikos:spyridon-marangos",
+   "person_id": "pl_ef823c73cc",
+   "name": "Spyridon Marangos",
+   "aliases": [
+    "Spiros Marangos"
+   ],
+   "from": 1990,
+   "to": 1996,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55660.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-b60026990d",
+   "eid": "panathinaikos:wv-b60026990d",
+   "person_id": "pl_d69c34dc73",
+   "name": "Georgios Athanasiadis",
+   "aliases": [
+    "Georgios Athanasiadis (footballer, born 1963)"
+   ],
+   "from": 1991,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "konstantinos-frantzeskos",
+   "eid": "panathinaikos:konstantinos-frantzeskos",
+   "person_id": "pl_eec68950a2",
+   "name": "Konstantinos Frantzeskos",
+   "aliases": [
+    "Kostas Frantzeskos"
+   ],
+   "from": 1990,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-3776f3ef85",
+   "eid": "panathinaikos:wv-3776f3ef85",
+   "person_id": "pl_3e6ae7a463",
+   "name": "Dimitris Markos",
+   "aliases": [],
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-fb36c54aa7",
+   "eid": "panathinaikos:wv-fb36c54aa7",
+   "person_id": "pl_f2bb412f71",
+   "name": "Marinos Ouzounidis",
+   "aliases": [],
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-0937596e9a",
+   "eid": "panathinaikos:wv-0937596e9a",
+   "person_id": "pl_edfced5e14",
+   "name": "Georgios Georgiadis",
+   "aliases": [
+    "Georgios Georgiadis (footballer, born 1971)"
+   ],
+   "from": 1993,
+   "to": 1998,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-348537.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-0eeb2a171d",
+   "eid": "panathinaikos:wv-0eeb2a171d",
+   "person_id": "pl_dadea4e429",
+   "name": "Giorgos Kapouranis",
+   "aliases": [],
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-e6e0e0999a",
+   "eid": "panathinaikos:wv-e6e0e0999a",
+   "person_id": "pl_b3197c82f7",
+   "name": "Ioannis Thomaidis",
+   "aliases": [],
+   "from": 1992,
+   "to": 1997,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-0ec4c580da",
+   "eid": "panathinaikos:wv-0ec4c580da",
+   "person_id": "pl_dc3eec9060",
+   "name": "Nikos Karageorgiou",
+   "aliases": [],
+   "from": 1991,
+   "to": 1993,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-f5f844e874",
+   "eid": "panathinaikos:wv-f5f844e874",
+   "person_id": "pl_e1e6aff23e",
+   "name": "Nikos Nioplias",
+   "aliases": [],
+   "from": 1993,
+   "to": 1996,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-16218eba6e",
+   "eid": "panathinaikos:wv-16218eba6e",
+   "person_id": "pl_a15f5598c6",
+   "name": "Zlatan Nalić",
+   "aliases": [],
+   "from": 1993,
+   "to": 1994,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55660.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "alexandros-alexoudis",
+   "eid": "panathinaikos:alexandros-alexoudis",
+   "person_id": "pl_3bc2d8b24a",
+   "name": "Alexandros Alexoudis",
+   "aliases": [
+    "Alexis Alexoudis"
+   ],
+   "from": 1994,
+   "to": 1998,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-348537.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "athanasios-kolitsidakis",
+   "eid": "panathinaikos:athanasios-kolitsidakis",
+   "person_id": "pl_8adba942f7",
+   "name": "Athanasios Kolitsidakis",
+   "aliases": [
+    "Thanasis Kolitsidakis"
+   ],
+   "from": 1994,
+   "to": 1998,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-348537.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-dea3b57f14",
+   "eid": "panathinaikos:wv-dea3b57f14",
+   "person_id": "pl_c3350a8f23",
+   "name": "Kostas Konstantinidis",
+   "aliases": [],
+   "from": 1997,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-d5cbd558d7",
+   "eid": "panathinaikos:wv-d5cbd558d7",
+   "person_id": "pl_9548764795",
+   "name": "Bledar Kola",
+   "aliases": [],
+   "from": 1996,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-a9100915d0",
+   "eid": "panathinaikos:wv-a9100915d0",
+   "person_id": "pl_4661f3f66a",
+   "name": "Costas Malekkos",
+   "aliases": [],
+   "from": 1997,
+   "to": 1997,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-9606791e09",
+   "eid": "panathinaikos:wv-9606791e09",
+   "person_id": "pl_72ee869e98",
+   "name": "Theofilaktos Nikolaidis",
+   "aliases": [],
+   "from": 1995,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "nikos-liberopoulos",
+   "eid": "panathinaikos:nikos-liberopoulos",
+   "person_id": "pl_b1f2dbfb67",
+   "name": "Nikos Liberopoulos",
+   "aliases": [],
+   "from": 1996,
+   "to": 2002,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-9dfb56c2f6",
+   "eid": "panathinaikos:wv-9dfb56c2f6",
+   "person_id": "pl_5db301c4af",
+   "name": "Aljoša Asanović",
+   "aliases": [],
+   "from": 1998,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "georgios-alexopoulos",
+   "eid": "panathinaikos:georgios-alexopoulos",
+   "person_id": "pl_d5fe4b8fea",
+   "name": "Georgios Alexopoulos",
+   "aliases": [],
+   "from": 1994,
+   "to": 2000,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "erik-mykland",
+   "eid": "panathinaikos:erik-mykland",
+   "person_id": "pl_62a56a0f16",
+   "name": "Erik Mykland",
+   "aliases": [],
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "frank-strandli",
+   "eid": "panathinaikos:frank-strandli",
+   "person_id": "pl_9c666769a8",
+   "name": "Frank Strandli",
+   "aliases": [],
+   "from": 1998,
+   "to": 1998,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-c41c4a7026",
+   "eid": "panathinaikos:wv-c41c4a7026",
+   "person_id": "pl_30f2fa6944",
+   "name": "Georgios Vakouftsis",
+   "aliases": [],
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "leonidas-vokolos",
+   "eid": "panathinaikos:leonidas-vokolos",
+   "person_id": "pl_a5cecf7bec",
+   "name": "Leonidas Vokolos",
+   "aliases": [],
+   "from": 1998,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "karl-heinz-pflipsen",
+   "eid": "panathinaikos:karl-heinz-pflipsen",
+   "person_id": "pl_26dbd6a538",
+   "name": "Karl-Heinz Pflipsen",
+   "aliases": [
+    "Karlheinz Pflipsen"
+   ],
+   "from": 1999,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-5ccd7e7781",
+   "eid": "panathinaikos:wv-5ccd7e7781",
+   "person_id": "pl_2485e3303f",
+   "name": "Percy Olivares",
+   "aliases": [],
+   "from": 1999,
+   "to": 2001,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "rene-henriksen",
+   "eid": "panathinaikos:rene-henriksen",
+   "person_id": "pl_36220f4ff9",
+   "name": "René Henriksen",
+   "aliases": [],
+   "from": 1999,
+   "to": 2004,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "takis-fyssas",
+   "eid": "panathinaikos:takis-fyssas",
+   "person_id": "pl_018054bbb8",
+   "name": "Takis Fyssas",
+   "aliases": [],
+   "from": 1999,
+   "to": 2008,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-a2025f06a5",
+   "eid": "panathinaikos:wv-a2025f06a5",
+   "person_id": "pl_6c12dd6a9a",
+   "name": "Marco Villa",
+   "aliases": [
+    "Marco Villa (footballer)"
+   ],
+   "from": 1999,
+   "to": 2001,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "fernando-galetto",
+   "eid": "panathinaikos:fernando-galetto",
+   "person_id": "pl_de46a01020",
+   "name": "Fernando Galetto",
+   "aliases": [],
+   "from": 1999,
+   "to": 2001,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "goran-vlaovic",
+   "eid": "panathinaikos:goran-vlaovic",
+   "person_id": "pl_20067eaa15",
+   "name": "Goran Vlaović",
+   "aliases": [],
+   "from": 2000,
+   "to": 2003,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "daniel-saric",
+   "eid": "panathinaikos:daniel-saric",
+   "person_id": "pl_48f4cc0d97",
+   "name": "Daniel Šarić",
+   "aliases": [],
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-fa0a4eec32",
+   "eid": "panathinaikos:wv-fa0a4eec32",
+   "person_id": "pl_f6030c48c6",
+   "name": "Paulo Sousa",
+   "aliases": [],
+   "from": 2000,
+   "to": 2001,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "giourkas-seitaridis",
+   "eid": "panathinaikos:giourkas-seitaridis",
+   "person_id": "pl_f4f10d6e38",
+   "name": "Giourkas Seitaridis",
+   "aliases": [],
+   "from": 2000,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "derek-boateng",
+   "eid": "panathinaikos:derek-boateng",
+   "person_id": "pl_23e56ebce9",
+   "name": "Derek Boateng",
+   "aliases": [],
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "michalis-konstantinou",
+   "eid": "panathinaikos:michalis-konstantinou",
+   "person_id": "pl_d4a1c62658",
+   "name": "Michalis Konstantinou",
+   "aliases": [],
+   "from": 2001,
+   "to": 2005,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-a9780c106e",
+   "eid": "panathinaikos:wv-a9780c106e",
+   "person_id": "pl_ae5f301e5e",
+   "name": "Joonas Kolkka",
+   "aliases": [],
+   "from": 2001,
+   "to": 2003,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "sotiris-kyrgiakos",
+   "eid": "panathinaikos:sotiris-kyrgiakos",
+   "person_id": "pl_599376763d",
+   "name": "Sotiris Kyrgiakos",
+   "aliases": [],
+   "from": 2001,
+   "to": 2004,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-b1f55288c8",
+   "eid": "panathinaikos:wv-b1f55288c8",
+   "person_id": "pl_969e458c22",
+   "name": "Minas Pitsos",
+   "aliases": [],
+   "from": 2001,
+   "to": 2003,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "jan-michaelsen",
+   "eid": "panathinaikos:jan-michaelsen",
+   "person_id": "pl_b3ed789456",
+   "name": "Jan Michaelsen",
+   "aliases": [],
+   "from": 2001,
+   "to": 2003,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "stefanos-kotsolis",
+   "eid": "panathinaikos:stefanos-kotsolis",
+   "person_id": "pl_92c493f20c",
+   "name": "Stefanos Kotsolis",
+   "aliases": [],
+   "from": 1999,
+   "to": 2016,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "giannis-goumas",
+   "eid": "panathinaikos:giannis-goumas",
+   "person_id": "pl_25901fb1cf",
+   "name": "Giannis Goumas",
+   "aliases": [
+    "Yannis Goumas"
+   ],
+   "from": 1994,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-aed9e6667a",
+   "eid": "panathinaikos:wv-aed9e6667a",
+   "person_id": "pl_4fefa99acf",
+   "name": "Pantelis Konstantinidis",
+   "aliases": [],
+   "from": 2001,
+   "to": 2005,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-1b2e44e97c",
+   "eid": "panathinaikos:wv-1b2e44e97c",
+   "person_id": "pl_9ab3bed35f",
+   "name": "Joël Epalle",
+   "aliases": [],
+   "from": 2003,
+   "to": 2005,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "markus-munch",
+   "eid": "panathinaikos:markus-munch",
+   "person_id": "pl_4e3021269e",
+   "name": "Markus Münch",
+   "aliases": [],
+   "from": 2003,
+   "to": 2004,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "nasief-morris",
+   "eid": "panathinaikos:nasief-morris",
+   "person_id": "pl_f0dff1cdb8",
+   "name": "Nasief Morris",
+   "aliases": [],
+   "from": 2003,
+   "to": 2010,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "dimitris-papadopoulos",
+   "eid": "panathinaikos:dimitris-papadopoulos",
+   "person_id": "pl_312e5936ca",
+   "name": "Dimitris Papadopoulos",
+   "aliases": [],
+   "from": 2003,
+   "to": 2008,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-10.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "loukas-vyntra",
+   "eid": "panathinaikos:loukas-vyntra",
+   "person_id": "pl_1089deadb2",
+   "name": "Loukas Vyntra",
+   "aliases": [],
+   "from": 2003,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "rudolf-skacel",
+   "eid": "panathinaikos:rudolf-skacel",
+   "person_id": "pl_f59f0e44de",
+   "name": "Rudolf Skácel",
+   "aliases": [
+    "Rudi Skácel"
+   ],
+   "from": 2004,
+   "to": 2004,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "fanis-gekas",
+   "eid": "panathinaikos:fanis-gekas",
+   "person_id": "pl_1cb0b3195f",
+   "name": "Fanis Gekas",
+   "aliases": [
+    "Theofanis Gekas"
+   ],
+   "from": 2004,
+   "to": 2006,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-10.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "filippos-darlas",
+   "eid": "panathinaikos:filippos-darlas",
+   "person_id": "pl_781a65b651",
+   "name": "Filippos Darlas",
+   "aliases": [],
+   "from": 2001,
+   "to": 2010,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-10.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-34f137116f",
+   "eid": "panathinaikos:wv-34f137116f",
+   "person_id": "pl_fd54ab54fb",
+   "name": "Igor Bišćan",
+   "aliases": [],
+   "from": 2005,
+   "to": 2007,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "nordin-wooter",
+   "eid": "panathinaikos:nordin-wooter",
+   "person_id": "pl_ea1183fef9",
+   "name": "Nordin Wooter",
+   "aliases": [],
+   "from": 2004,
+   "to": 2005,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "vangelis-mantzios",
+   "eid": "panathinaikos:vangelis-mantzios",
+   "person_id": "pl_16ce76d611",
+   "name": "Vangelis Mantzios",
+   "aliases": [],
+   "from": 2005,
+   "to": 2010,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "flavio-conceicao",
+   "eid": "panathinaikos:flavio-conceicao",
+   "person_id": "pl_c9de35e282",
+   "name": "Flavio Conceição",
+   "aliases": [
+    "Flávio Conceição"
+   ],
+   "from": 2005,
+   "to": 2005,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-10.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "anthony-seric",
+   "eid": "panathinaikos:anthony-seric",
+   "person_id": "pl_dd8f3eb71d",
+   "name": "Anthony Šerić",
+   "aliases": [],
+   "from": 2005,
+   "to": 2008,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-bff0bbb430",
+   "eid": "panathinaikos:wv-bff0bbb430",
+   "person_id": "pl_04710333af",
+   "name": "Sebastián Romero",
+   "aliases": [
+    "Sebastián Romero (footballer, born 1978)"
+   ],
+   "from": 2006,
+   "to": 2008,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-ef3cd74d43",
+   "eid": "panathinaikos:wv-ef3cd74d43",
+   "person_id": "pl_b9242ca8b4",
+   "name": "Alexandros Tziolis",
+   "aliases": [],
+   "from": 2005,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-5583767522",
+   "eid": "panathinaikos:wv-5583767522",
+   "person_id": "pl_655b2649b7",
+   "name": "Mikael Nilsson",
+   "aliases": [
+    "Mikael Nilsson (footballer, born 1978)"
+   ],
+   "from": 2005,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "andreas-ivanschitz",
+   "eid": "panathinaikos:andreas-ivanschitz",
+   "person_id": "pl_4b2b1b7599",
+   "name": "Andreas Ivanschitz",
+   "aliases": [],
+   "from": 2006,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-38b0c052e4",
+   "eid": "panathinaikos:wv-38b0c052e4",
+   "person_id": "pl_8a31bdd00e",
+   "name": "Arkadiusz Malarz",
+   "aliases": [],
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "elini-dimoutsos",
+   "eid": "panathinaikos:elini-dimoutsos",
+   "person_id": "pl_8749b4fcb2",
+   "name": "Elini Dimoutsos",
+   "aliases": [],
+   "from": 2007,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "marcelo-mattos",
+   "eid": "panathinaikos:marcelo-mattos",
+   "person_id": "pl_bf716cfe48",
+   "name": "Marcelo Mattos",
+   "aliases": [],
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "josu-sarriegi",
+   "eid": "panathinaikos:josu-sarriegi",
+   "person_id": "pl_052681c82f",
+   "name": "Josu Sarriegi",
+   "aliases": [],
+   "from": 2007,
+   "to": 2011,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "djibril-cisse",
+   "eid": "panathinaikos:djibril-cisse",
+   "person_id": "pl_c116e6ecf8",
+   "name": "Djibril Cisse",
+   "aliases": [],
+   "from": 2009,
+   "to": 2011,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "kostas-katsouranis",
+   "eid": "panathinaikos:kostas-katsouranis",
+   "person_id": "pl_280ecb1dce",
+   "name": "Kostas Katsouranis",
+   "aliases": [],
+   "from": 2009,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "sotiris-ninis",
+   "eid": "panathinaikos:sotiris-ninis",
+   "person_id": "pl_b6e0208ca7",
+   "name": "Sotiris Ninis",
+   "aliases": [],
+   "from": 2006,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "mattias-bjarsmyr",
+   "eid": "panathinaikos:mattias-bjarsmyr",
+   "person_id": "pl_6bbe2e4774",
+   "name": "Mattias Bjärsmyr",
+   "aliases": [],
+   "from": 2009,
+   "to": 2011,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "alexandros-tzorvas",
+   "eid": "panathinaikos:alexandros-tzorvas",
+   "person_id": "pl_6acbf491b3",
+   "name": "Alexandros Tzorvas",
+   "aliases": [],
+   "from": 2001,
+   "to": 2011,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "jean-alain-boumsong",
+   "eid": "panathinaikos:jean-alain-boumsong",
+   "person_id": "pl_07211d7a9b",
+   "name": "Jean-Alain Boumsong",
+   "aliases": [],
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-99b714e4cc",
+   "eid": "panathinaikos:wv-99b714e4cc",
+   "person_id": "pl_877a349f59",
+   "name": "Stergos Marinos",
+   "aliases": [],
+   "from": 2009,
+   "to": 2013,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "cedric-kante",
+   "eid": "panathinaikos:cedric-kante",
+   "person_id": "pl_3b416ec325",
+   "name": "Cédric Kanté",
+   "aliases": [],
+   "from": 2009,
+   "to": 2011,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "damien-plessis",
+   "eid": "panathinaikos:damien-plessis",
+   "person_id": "pl_4cce5be3ff",
+   "name": "Damien Plessis",
+   "aliases": [],
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "gilberto-silva",
+   "eid": "panathinaikos:gilberto-silva",
+   "person_id": "pl_dcdedac222",
+   "name": "Gilberto Silva",
+   "aliases": [],
+   "from": 2008,
+   "to": 2011,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "sebastian-leto",
+   "eid": "panathinaikos:sebastian-leto",
+   "person_id": "pl_ce2b6d71bc",
+   "name": "Sebastian Leto",
+   "aliases": [
+    "Sebastián Leto"
+   ],
+   "from": 2009,
+   "to": 2016,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "antonis-petropoulos",
+   "eid": "panathinaikos:antonis-petropoulos",
+   "person_id": "pl_d005ae30a4",
+   "name": "Antonis Petropoulos",
+   "aliases": [],
+   "from": 2007,
+   "to": 2012,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "nikos-spyropoulos",
+   "eid": "panathinaikos:nikos-spyropoulos",
+   "person_id": "pl_16048ab20b",
+   "name": "Nikos Spyropoulos",
+   "aliases": [],
+   "from": 2007,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "quincy-owusu-abeyie",
+   "eid": "panathinaikos:quincy-owusu-abeyie",
+   "person_id": "pl_f0114e414e",
+   "name": "Quincy Owusu-Abeyie",
+   "aliases": [],
+   "from": 2011,
+   "to": 2013,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "orestis-karnezis",
+   "eid": "panathinaikos:orestis-karnezis",
+   "person_id": "pl_458d068be0",
+   "name": "Orestis Karnezis",
+   "aliases": [],
+   "from": 2007,
+   "to": 2012,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "lazaros-christodoulopoulos",
+   "eid": "panathinaikos:lazaros-christodoulopoulos",
+   "person_id": "pl_bf5c0d7d79",
+   "name": "Lazaros Christodoulopoulos",
+   "aliases": [],
+   "from": 2008,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "ibrahim-sissoko",
+   "eid": "panathinaikos:ibrahim-sissoko",
+   "person_id": "pl_0da8d8de28",
+   "name": "Ibrahim Sissoko",
+   "aliases": [],
+   "from": 2012,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "bruno-fornaroli",
+   "eid": "panathinaikos:bruno-fornaroli",
+   "person_id": "pl_ce51c73632",
+   "name": "Bruno Fornaroli",
+   "aliases": [
+    "Bruno Fornaroli Sevilla"
+   ],
+   "from": 2012,
+   "to": 2012,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "sema-velazquez",
+   "eid": "panathinaikos:sema-velazquez",
+   "person_id": "pl_6b53194a61",
+   "name": "Sema Velázquez",
+   "aliases": [
+    "José Manuel Velázquez"
+   ],
+   "from": 2012,
+   "to": 2013,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "andre-pinto",
+   "eid": "panathinaikos:andre-pinto",
+   "person_id": "pl_ae662e1060",
+   "name": "André Pinto",
+   "aliases": [
+    "André Almeida Pinto"
+   ],
+   "from": 2012,
+   "to": 2013,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "diamantis-chouchoumis",
+   "eid": "panathinaikos:diamantis-chouchoumis",
+   "person_id": "pl_2c327b3bf8",
+   "name": "Diamantis Chouchoumis",
+   "aliases": [],
+   "from": 2012,
+   "to": 2016,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "kostas-triantafyllopoulos",
+   "eid": "panathinaikos:kostas-triantafyllopoulos",
+   "person_id": "pl_91c3048536",
+   "name": "Kostas Triantafyllopoulos",
+   "aliases": [
+    "Konstantinos Triantafyllopoulos"
+   ],
+   "from": 2012,
+   "to": 2015,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "spyros-fourlanos",
+   "eid": "panathinaikos:spyros-fourlanos",
+   "person_id": "pl_c10b53211e",
+   "name": "Spyros Fourlanos",
+   "aliases": [
+    "Spiros Fourlanos"
+   ],
+   "from": 2011,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "abdul-ajagun",
+   "eid": "panathinaikos:abdul-ajagun",
+   "person_id": "pl_224fa0af9b",
+   "name": "Abdul Ajagun",
+   "aliases": [
+    "Abdul Jeleel Ajagun"
+   ],
+   "from": 2013,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-222a1e940d",
+   "eid": "panathinaikos:wv-222a1e940d",
+   "person_id": "pl_1cf20a9008",
+   "name": "Alexandros Mouzakitis",
+   "aliases": [],
+   "from": 2012,
+   "to": 2015,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-8c04ca53ad",
+   "eid": "panathinaikos:wv-8c04ca53ad",
+   "person_id": "pl_87061809c5",
+   "name": "Alexandros Tabakis",
+   "aliases": [],
+   "from": 2011,
+   "to": 2016,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "christos-donis",
+   "eid": "panathinaikos:christos-donis",
+   "person_id": "pl_1c0e6b5419",
+   "name": "Christos Donis",
+   "aliases": [],
+   "from": 2012,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-adaed73993",
+   "eid": "panathinaikos:wv-adaed73993",
+   "person_id": "pl_43e0aacf08",
+   "name": "Danijel Pranjić",
+   "aliases": [],
+   "from": 2013,
+   "to": 2016,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "david-mendes",
+   "eid": "panathinaikos:david-mendes",
+   "person_id": "pl_3bcb429e41",
+   "name": "David Mendes",
+   "aliases": [
+    "David Mendes da Silva"
+   ],
+   "from": 2013,
+   "to": 2014,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-52da2ba7e6",
+   "eid": "panathinaikos:wv-52da2ba7e6",
+   "person_id": "pl_5f94929cfd",
+   "name": "Emir Bajrami",
+   "aliases": [],
+   "from": 2013,
+   "to": 2015,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "gordon-schildenfeld",
+   "eid": "panathinaikos:gordon-schildenfeld",
+   "person_id": "pl_4de754e1cf",
+   "name": "Gordon Schildenfeld",
+   "aliases": [],
+   "from": 2013,
+   "to": 2014,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-a21d414fe4",
+   "eid": "panathinaikos:wv-a21d414fe4",
+   "person_id": "pl_c0761e2fb6",
+   "name": "Luciano Figueroa",
+   "aliases": [],
+   "from": 2012,
+   "to": 2013,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-b45b3e966e",
+   "eid": "panathinaikos:wv-b45b3e966e",
+   "person_id": "pl_fd8cfb7cee",
+   "name": "Mehdi Abeid",
+   "aliases": [],
+   "from": 2013,
+   "to": 2016,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "luke-steele",
+   "eid": "panathinaikos:luke-steele",
+   "person_id": "pl_ad2293ca34",
+   "name": "Luke Steele",
+   "aliases": [],
+   "from": 2014,
+   "to": 2017,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-80a7cb6d67",
+   "eid": "panathinaikos:wv-80a7cb6d67",
+   "person_id": "pl_45001058ba",
+   "name": "Nano",
+   "aliases": [
+    "Nano (footballer, born 1984)"
+   ],
+   "from": 2013,
+   "to": 2016,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "thanasis-dinas",
+   "eid": "panathinaikos:thanasis-dinas",
+   "person_id": "pl_8395dca604",
+   "name": "Thanasis Dinas",
+   "aliases": [],
+   "from": 2012,
+   "to": 2014,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "mladen-petric",
+   "eid": "panathinaikos:mladen-petric",
+   "person_id": "pl_64960acac9",
+   "name": "Mladen Petrić",
+   "aliases": [],
+   "from": 2013,
+   "to": 2015,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "christos-bourbos",
+   "eid": "panathinaikos:christos-bourbos",
+   "person_id": "pl_b3e0899bdb",
+   "name": "Christos Bourbos",
+   "aliases": [],
+   "from": 2014,
+   "to": 2015,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "stathis-tavlaridis",
+   "eid": "panathinaikos:stathis-tavlaridis",
+   "person_id": "pl_c04338721a",
+   "name": "Stathis Tavlaridis",
+   "aliases": [
+    "Efstathios Tavlaridis"
+   ],
+   "from": 2015,
+   "to": 2015,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-7ec16386b5",
+   "eid": "panathinaikos:wv-7ec16386b5",
+   "person_id": "pl_2cbdb77ec4",
+   "name": "Nikos Kaltsas",
+   "aliases": [],
+   "from": 2015,
+   "to": 2016,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "robin-lod",
+   "eid": "panathinaikos:robin-lod",
+   "person_id": "pl_e7d7ea6ec5",
+   "name": "Robin Lod",
+   "aliases": [],
+   "from": 2015,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-df4a1124d3",
+   "eid": "panathinaikos:wv-df4a1124d3",
+   "person_id": "pl_1970314f27",
+   "name": "Víctor Ibarbo",
+   "aliases": [],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "rodrigo-moledo",
+   "eid": "panathinaikos:rodrigo-moledo",
+   "person_id": "pl_deb0c3d065",
+   "name": "Rodrigo Moledo",
+   "aliases": [],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-d7d919bdf0",
+   "eid": "panathinaikos:wv-d7d919bdf0",
+   "person_id": "pl_658b5e72ac",
+   "name": "Giandomenico Mesto",
+   "aliases": [],
+   "from": 2015,
+   "to": 2017,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "lucas-villafanez",
+   "eid": "panathinaikos:lucas-villafanez",
+   "person_id": "pl_0c7192ecc3",
+   "name": "Lucas Villafáñez",
+   "aliases": [],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "lautaro-rinaldi",
+   "eid": "panathinaikos:lautaro-rinaldi",
+   "person_id": "pl_b5dbb4ac43",
+   "name": "Lautaro Rinaldi",
+   "aliases": [],
+   "from": 2016,
+   "to": 2016,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-2a82df12d0",
+   "eid": "panathinaikos:wv-2a82df12d0",
+   "person_id": "pl_4b3554c6ad",
+   "name": "Mubarak Wakaso",
+   "aliases": [],
+   "from": 2016,
+   "to": 2017,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-31.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-55c62b3a88",
+   "eid": "panathinaikos:wv-55c62b3a88",
+   "person_id": "pl_9b20868965",
+   "name": "Niklas Hult",
+   "aliases": [],
+   "from": 2016,
+   "to": 2018,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-810aeb7d2f",
+   "eid": "panathinaikos:wv-810aeb7d2f",
+   "person_id": "pl_268577c308",
+   "name": "Guillermo Molins",
+   "aliases": [],
+   "from": 2017,
+   "to": 2018,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-ad301304e7",
+   "eid": "panathinaikos:wv-ad301304e7",
+   "person_id": "pl_ab72083d5e",
+   "name": "Bryan Cabezas",
+   "aliases": [],
+   "from": 2017,
+   "to": 2018,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-82eb20a895",
+   "eid": "panathinaikos:wv-82eb20a895",
+   "person_id": "pl_d410cae5c5",
+   "name": "Anthony Mounier",
+   "aliases": [],
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "odysseas-vlachodimos",
+   "eid": "panathinaikos:odysseas-vlachodimos",
+   "person_id": "pl_f0486060ea",
+   "name": "Odysseas Vlachodimos",
+   "aliases": [],
+   "from": 2017,
+   "to": 2017,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-7570263132",
+   "eid": "panathinaikos:wv-7570263132",
+   "person_id": "pl_f36453fbc2",
+   "name": "Nuno Reis",
+   "aliases": [],
+   "from": 2016,
+   "to": 2018,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-e9be2a23da",
+   "eid": "panathinaikos:wv-e9be2a23da",
+   "person_id": "pl_365f77900e",
+   "name": "Ousmane Coulibaly",
+   "aliases": [],
+   "from": 2016,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-8ac0302f97",
+   "eid": "panathinaikos:wv-8ac0302f97",
+   "person_id": "pl_1c6d7c315a",
+   "name": "Oscar Hiljemark",
+   "aliases": [],
+   "from": 2017,
+   "to": 2018,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-35869b0a47",
+   "eid": "panathinaikos:wv-35869b0a47",
+   "person_id": "pl_18aa2b0e29",
+   "name": "Emanuel Insúa",
+   "aliases": [],
+   "from": 2017,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-7783c9e225",
+   "eid": "panathinaikos:wv-7783c9e225",
+   "person_id": "pl_7fdb1384f7",
+   "name": "Achilleas Poungouras",
+   "aliases": [],
+   "from": 2018,
+   "to": 2023,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-dfed09b03f",
+   "eid": "panathinaikos:wv-dfed09b03f",
+   "person_id": "pl_42b0a50a3a",
+   "name": "Epaminondas Pantelakis",
+   "aliases": [],
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-75fcd1e446",
+   "eid": "panathinaikos:wv-75fcd1e446",
+   "person_id": "pl_c199b602d4",
+   "name": "Ergys Kaçe",
+   "aliases": [],
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "zeca",
+   "eid": "panathinaikos:zeca",
+   "person_id": "pl_4d7ec79fdc",
+   "name": "Zeca",
+   "aliases": [],
+   "from": 2011,
+   "to": 2025,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-39337bea4c",
+   "eid": "panathinaikos:wv-39337bea4c",
+   "person_id": "pl_c3ffefde90",
+   "name": "Giannis Bouzoukis",
+   "aliases": [],
+   "from": 2017,
+   "to": 2022,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-43e546f92b",
+   "eid": "panathinaikos:wv-43e546f92b",
+   "person_id": "pl_754dd2815d",
+   "name": "Dimitrios Emmanouilidis",
+   "aliases": [],
+   "from": 2017,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-2789f68891",
+   "eid": "panathinaikos:wv-2789f68891",
+   "person_id": "pl_98d898b190",
+   "name": "Argyris Kampetsis",
+   "aliases": [],
+   "from": 2018,
+   "to": 2023,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-c344579b89",
+   "eid": "panathinaikos:wv-c344579b89",
+   "person_id": "pl_e0ccaff291",
+   "name": "Ilias Chatzitheodoridis",
+   "aliases": [],
+   "from": 2018,
+   "to": 2022,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-9dc1a95461",
+   "eid": "panathinaikos:wv-9dc1a95461",
+   "person_id": "pl_7e48696751",
+   "name": "Mattias Johansson",
+   "aliases": [],
+   "from": 2017,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-f9d1729857",
+   "eid": "panathinaikos:wv-f9d1729857",
+   "person_id": "pl_cb248de605",
+   "name": "Bart Schenkeveld",
+   "aliases": [],
+   "from": 2019,
+   "to": 2025,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-82df7160d3",
+   "eid": "panathinaikos:wv-82df7160d3",
+   "person_id": "pl_471dc62b16",
+   "name": "Ghayas Zahid",
+   "aliases": [],
+   "from": 2019,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "giorgos-vagiannidis",
+   "eid": "panathinaikos:giorgos-vagiannidis",
+   "person_id": "pl_58c3aaf9cc",
+   "name": "Giorgos Vagiannidis",
+   "aliases": [
+    "Georgios Vagiannidis"
+   ],
+   "from": 2019,
+   "to": 2025,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-a6441f4cc6",
+   "eid": "panathinaikos:wv-a6441f4cc6",
+   "person_id": "pl_7350ff4f17",
+   "name": "Dimitris Kolovos",
+   "aliases": [],
+   "from": 2019,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "aitor-cantalapiedra",
+   "eid": "panathinaikos:aitor-cantalapiedra",
+   "person_id": "pl_454f957d84",
+   "name": "Aitor Cantalapiedra",
+   "aliases": [],
+   "from": 2020,
+   "to": 2024,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-e370d7b776",
+   "eid": "panathinaikos:wv-e370d7b776",
+   "person_id": "pl_6151856acd",
+   "name": "António Xavier",
+   "aliases": [],
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-ae811f9b5f",
+   "eid": "panathinaikos:wv-ae811f9b5f",
+   "person_id": "pl_857c5c331b",
+   "name": "Dominik Nagy",
+   "aliases": [],
+   "from": 2019,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-d5849be897",
+   "eid": "panathinaikos:wv-d5849be897",
+   "person_id": "pl_c733175014",
+   "name": "Facundo Sánchez",
+   "aliases": [],
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-a048113a6a",
+   "eid": "panathinaikos:wv-a048113a6a",
+   "person_id": "pl_e983ca09d2",
+   "name": "Alberto Brignoli",
+   "aliases": [],
+   "from": 2021,
+   "to": 2024,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-576e82393d",
+   "eid": "panathinaikos:wv-576e82393d",
+   "person_id": "pl_def36aed47",
+   "name": "Cheikh Niasse",
+   "aliases": [],
+   "from": 2021,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-a9b8023c49",
+   "eid": "panathinaikos:wv-a9b8023c49",
+   "person_id": "pl_170ba72c03",
+   "name": "Fran Vélez",
+   "aliases": [],
+   "from": 2020,
+   "to": 2022,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "cristian-ganea",
+   "eid": "panathinaikos:cristian-ganea",
+   "person_id": "pl_928086e621",
+   "name": "Cristian Ganea",
+   "aliases": [],
+   "from": 2022,
+   "to": 2022,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "bernard",
+   "eid": "panathinaikos:bernard",
+   "person_id": "pl_fbe1959618",
+   "name": "Bernard",
+   "aliases": [],
+   "from": 2023,
+   "to": 2023,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-2dbf9a8955",
+   "eid": "panathinaikos:wv-2dbf9a8955",
+   "person_id": "pl_093321c631",
+   "name": "Daniel Mancini",
+   "aliases": [],
+   "from": 2023,
+   "to": 2026,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "tin-jedvaj",
+   "eid": "panathinaikos:tin-jedvaj",
+   "person_id": "pl_a001094422",
+   "name": "Tin Jedvaj",
+   "aliases": [],
+   "from": 2023,
+   "to": 2025,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-c856cb659e",
+   "eid": "panathinaikos:wv-c856cb659e",
+   "person_id": "pl_1ca49ca6e2",
+   "name": "Tonny Vilhena",
+   "aliases": [],
+   "from": 2023,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "filip-mladenovic",
+   "eid": "panathinaikos:filip-mladenovic",
+   "person_id": "pl_c320e0d434",
+   "name": "Filip Mladenović",
+   "aliases": [],
+   "from": 2023,
+   "to": 2025,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "nemanja-maksimovic",
+   "eid": "panathinaikos:nemanja-maksimovic",
+   "person_id": "pl_beef706c6a",
+   "name": "Nemanja Maksimović",
+   "aliases": [],
+   "from": 2024,
+   "to": 2025,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "sverrir-ingi-ingason",
+   "eid": "panathinaikos:sverrir-ingi-ingason",
+   "person_id": "pl_48b1305cd0",
+   "name": "Sverrir Ingi Ingason",
+   "aliases": [],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-d32e8424e6",
+   "eid": "panathinaikos:wv-d32e8424e6",
+   "person_id": "pl_1b8be7bf09",
+   "name": "Yuri Lodygin",
+   "aliases": [],
+   "from": 2022,
+   "to": 2025,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-8b75ff5798",
+   "eid": "panathinaikos:wv-8b75ff5798",
+   "person_id": "pl_9fa1a75aac",
+   "name": "Giannis Kotsiras",
+   "aliases": [],
+   "from": 2021,
+   "to": 2026,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "tasos-bakasetas",
+   "eid": "panathinaikos:tasos-bakasetas",
+   "person_id": "pl_3d8e66a66e",
+   "name": "Tasos Bakasetas",
+   "aliases": [
+    "Anastasios Bakasetas"
+   ],
+   "from": 2023,
+   "to": 2025,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "willian-arao",
+   "eid": "panathinaikos:willian-arao",
+   "person_id": "pl_9486373e11",
+   "name": "Willian Arão",
+   "aliases": [],
+   "from": 2023,
+   "to": 2024,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "philipp-max",
+   "eid": "panathinaikos:philipp-max",
+   "person_id": "pl_cbc64a1653",
+   "name": "Philipp Max",
+   "aliases": [],
+   "from": 2024,
+   "to": 2024,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-852dcf28a9",
+   "eid": "panathinaikos:wv-852dcf28a9",
+   "person_id": "pl_90470ce9cc",
+   "name": "Anass Zaroury",
+   "aliases": [],
+   "from": 2025,
+   "to": 2026,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-8327ec6aa6",
+   "eid": "panathinaikos:wv-8327ec6aa6",
+   "person_id": "pl_f69452da2e",
+   "name": "Karol Świderski",
+   "aliases": [],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "wv-9ea157e39d",
+   "eid": "panathinaikos:wv-9ea157e39d",
+   "person_id": "pl_9891171035",
+   "name": "Alban Lafont",
+   "aliases": [],
+   "from": 2025,
+   "to": 2026,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "manolis-siopis",
+   "eid": "panathinaikos:manolis-siopis",
+   "person_id": "pl_916ece4ca0",
+   "name": "Manolis Siopis",
+   "aliases": [],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "giorgos-kyriakopoulos",
+   "eid": "panathinaikos:giorgos-kyriakopoulos",
+   "person_id": "pl_3bbb813451",
+   "name": "Giorgos Kyriakopoulos",
+   "aliases": [],
+   "from": 2025,
+   "to": 2026,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "davide-calabria",
+   "eid": "panathinaikos:davide-calabria",
+   "person_id": "pl_740ae58bb4",
+   "name": "Davide Calabria",
+   "aliases": [],
+   "from": 2025,
+   "to": 2026,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "inaki-pena",
+   "eid": "panathinaikos:inaki-pena",
+   "person_id": "pl_14a8b68d7d",
+   "name": "Inaki Pena",
+   "aliases": [],
+   "from": 2026,
+   "to": 2026,
+   "pos": [
+    "GK"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "cyriel-dessers",
+   "eid": "panathinaikos:cyriel-dessers",
+   "person_id": "pl_ba2eef2f7f",
+   "name": "Cyriel Dessers",
+   "aliases": [],
+   "from": 2025,
+   "to": 2026,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "facundo-pellistri",
+   "eid": "panathinaikos:facundo-pellistri",
+   "person_id": "pl_191615b94f",
+   "name": "Facundo Pellistri",
+   "aliases": [],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "stefan-de-vrij",
+   "eid": "panathinaikos:stefan-de-vrij",
+   "person_id": "pl_4b929de8b9",
+   "name": "Stefan De Vrij",
+   "aliases": [],
+   "from": 2026,
+   "to": 2026,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "levi-garcia",
+   "eid": "panathinaikos:levi-garcia",
+   "person_id": "pl_16e21380a1",
+   "name": "Levi Garcia",
+   "aliases": [],
+   "from": 2026,
+   "to": 2026,
+   "pos": [
+    "FW"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "pedro-chirivella",
+   "eid": "panathinaikos:pedro-chirivella",
+   "person_id": "pl_50ffb1a74e",
+   "name": "Pedro Chirivella",
+   "aliases": [],
+   "from": 2025,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "erik-palmer-brown",
+   "eid": "panathinaikos:erik-palmer-brown",
+   "person_id": "pl_b0a5af0065",
+   "name": "Erik Palmer-brown",
+   "aliases": [],
+   "from": 2023,
+   "to": 2026,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "imran-louza",
+   "eid": "panathinaikos:imran-louza",
+   "person_id": "pl_980c4765a2",
+   "name": "Imran Louza",
+   "aliases": [],
+   "from": 2026,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "anass-salah-eddine",
+   "eid": "panathinaikos:anass-salah-eddine",
+   "person_id": "pl_cba9c6c933",
+   "name": "Anass Salah-eddine",
+   "aliases": [],
+   "from": 2026,
+   "to": 2026,
+   "pos": [
+    "DF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  },
+  {
+   "club": "panathinaikos",
+   "key": "azzedine-ounahi",
+   "eid": "panathinaikos:azzedine-ounahi",
+   "person_id": "pl_17e13b23a9",
+   "name": "Azzedine Ounahi",
+   "aliases": [],
+   "from": 2024,
+   "to": 2026,
+   "pos": [
+    "MF"
+   ],
+   "kit": "/club-kits/panathinaikos/svg/fka-k-495731.svg"
+  }
+ ]
+}

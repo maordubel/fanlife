@@ -1,0 +1,1401 @@
+{
+ "note": "THE ALBUM's page 8: six more men a club, from the stickers already pressed for every squad (content/generated/album-roster.json — real faces from cards), chosen by eye. Each keeps the number printed on him. The page opens on its date: the database switches the rows on at midnight Athens time (marketing:album-pages-open) and the site shows the page from that day.",
+ "opens": "2027-01-15",
+ "page": 8,
+ "era": "New in January",
+ "clubs": {
+  "aek-athens": [
+   {
+    "slot": 100,
+    "person_id": "pl_d87f40660a",
+    "record_id": "aek-athens:p-dh-408fc78cfecd",
+    "name": "Ismael Blanco",
+    "from": 2007,
+    "to": 2011,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/aek-athens/svg/cof-k-20.svg",
+    "file": "/album/roster/aek-athens/pl_d87f40660a.webp",
+    "rev": "052877a7b9",
+    "source": {
+     "file": "Blanco Ismael Section: A.E.K. Athens No. 27 / Superleague Ελλάδα 2009-2010 (Panini)",
+     "via": "card",
+     "image": "cards/5bb7ec9e2b30e971981ad76d.jpg"
+    }
+   },
+   {
+    "slot": 189,
+    "person_id": "pl_95fc1b2696",
+    "record_id": "aek-athens:p-dh-154f86c63b79",
+    "name": "Marko Livaja",
+    "from": 2017,
+    "to": 2021,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/aek-athens/svg/cof-k-37.svg",
+    "file": "/album/roster/aek-athens/pl_95fc1b2696.webp",
+    "rev": "f146a6cd50",
+    "source": {
+     "file": "Marko Livaja Section: AEK Athens No. 54 / Superleague Ελλάδα 2017-2018 (Panini)",
+     "via": "card",
+     "image": "cards/2b47e3d61a7795d1a5af39d2.jpg"
+    }
+   },
+   {
+    "slot": 224,
+    "person_id": "pl_24e927777a",
+    "record_id": "aek-athens:p-dh-6757046f3f4a",
+    "name": "Orbelin Pineda",
+    "from": 2022,
+    "to": 2026,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/aek-athens/svg/cof-k-51.svg",
+    "file": "/album/roster/aek-athens/pl_24e927777a.webp",
+    "rev": "3611b838d2",
+    "source": {
+     "file": "Orbelin Pineda Section: Mexico No. MEX11 / FIFA World Cup 2026. Gold Crumple Edition (Panini) + variations",
+     "via": "card",
+     "image": "cards/87d99f11419a4d1456dc4e4f.jpg"
+    }
+   },
+   {
+    "slot": 228,
+    "person_id": "pl_158e23928b",
+    "record_id": "aek-athens:p-dh-db8f33e80355",
+    "name": "Aboubakary Koita",
+    "from": 2024,
+    "to": 2027,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/aek-athens/svg/cof-k-54.svg",
+    "file": "/album/roster/aek-athens/pl_158e23928b.webp",
+    "rev": "ca691b4dd1",
+    "source": {
+     "file": "Aboubakary Koita Section: STVV No. 307 / Belgian Pro League 2022-2023 (Panini)",
+     "via": "card",
+     "image": "cards/648fbbfe69984568b74a2727.jpg"
+    }
+   },
+   {
+    "slot": 229,
+    "person_id": "pl_e88645d911",
+    "record_id": "aek-athens:p-dh-444ba7eec1b7",
+    "name": "Alberto Brignoli",
+    "from": 2024,
+    "to": 2027,
+    "pos": [
+     "GK"
+    ],
+    "kit": "/club-kits/aek-athens/svg/cof-k-54.svg",
+    "file": "/album/roster/aek-athens/pl_e88645d911.webp",
+    "rev": "aece09304d",
+    "source": {
+     "file": "Alberto Brignoli Section: Benevento No. 38 / Calciatori 2017-2018 (Panini)",
+     "via": "card",
+     "image": "cards/cbf867c29b2f4d9c983ee397.jpg"
+    }
+   },
+   {
+    "slot": 238,
+    "person_id": "pl_536a220c29",
+    "record_id": "aek-athens:p-dh-fa2ff6f11aeb",
+    "name": "Luka Jovic",
+    "from": 2025,
+    "to": 2027,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/aek-athens/svg/commons-k-aek2627h.svg",
+    "file": "/album/roster/aek-athens/pl_536a220c29.webp",
+    "rev": "0ed59e6b2a",
+    "source": {
+     "file": "Luka Jović Section: AC Milan No. MIL17 / FIFA 365: 2025-2026. Adrenalyn XL (Panini)",
+     "via": "card",
+     "image": "cards/3cbff0bfbfd00ab686ca8cda.jpg"
+    }
+   }
+  ],
+  "al-ahly": [
+   {
+    "slot": 50,
+    "person_id": "pl_5860a469af",
+    "record_id": "al-ahly:p-mg-9a327ed9781d",
+    "name": "Hassan Mostafa",
+    "from": 2003,
+    "to": 2009,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/al-ahly/svg/ah-fka-92110.svg",
+    "file": "/album/roster/al-ahly/pl_5860a469af.webp",
+    "rev": "0f37630430",
+    "source": {
+     "file": "Hassan Mostafa Section: Egypt No. 169 / Africa Cup 2008 (Panini)",
+     "via": "card",
+     "image": "cards/86dfd00bd809d3f8a9bbb657.jpg"
+    }
+   },
+   {
+    "slot": 52,
+    "person_id": "pl_99e3676443",
+    "record_id": "al-ahly:p-mg-a5cff63c591f",
+    "name": "Sherif Ekramy",
+    "from": 2004,
+    "to": 2004,
+    "pos": [
+     "GK"
+    ],
+    "kit": "/club-kits/al-ahly/svg/ah-fka-92114.svg",
+    "file": "/album/roster/al-ahly/pl_99e3676443.webp",
+    "rev": "0363b11081",
+    "source": {
+     "file": "Sherif Ekramy Section: Al Ahly SC No. 436 / FIFA 365 2017 (Panini)",
+     "via": "card",
+     "image": "cards/fd606697e389ca94580a2ce2.jpg"
+    }
+   },
+   {
+    "slot": 57,
+    "person_id": "pl_76d2b45084",
+    "record_id": "al-ahly:p-mg-57073af01c84",
+    "name": "Mohamed El-Shenawy",
+    "from": 2008,
+    "to": 2008,
+    "pos": [
+     "GK"
+    ],
+    "kit": "/club-kits/al-ahly/svg/ah-fka-53439.svg",
+    "file": "/album/roster/al-ahly/pl_76d2b45084.webp",
+    "rev": "d0303b3e2f",
+    "source": {
+     "file": "Mohamed El Shenawy Section: Al Ahly FC No. 63 / FIFA 365 2026 (Panini)",
+     "via": "card",
+     "image": "cards/7075a0c0497ac4825dc5b6f2.jpg"
+    }
+   },
+   {
+    "slot": 65,
+    "person_id": "pl_2f3e0e05a9",
+    "record_id": "al-ahly:p-mg-0da9f3455a7b",
+    "name": "Ramadan Sobhi",
+    "from": 2014,
+    "to": 2014,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/al-ahly/svg/ah-fka-46911.svg",
+    "file": "/album/roster/al-ahly/pl_2f3e0e05a9.webp",
+    "rev": "2a45e1ad0b",
+    "source": {
+     "file": "Ramadan Sobhi Section: Al Ahly SC No. 447 / FIFA 365 2017 (Panini)",
+     "via": "card",
+     "image": "cards/b1d260b552534a8776004a16.jpg"
+    }
+   },
+   {
+    "slot": 69,
+    "person_id": "pl_52f0f3a713",
+    "record_id": "al-ahly:p-mg-cc71c8356f4f",
+    "name": "Walid Azaro",
+    "from": 2017,
+    "to": 2020,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/al-ahly/svg/ah-fka-26800.svg",
+    "file": "/album/roster/al-ahly/pl_52f0f3a713.webp",
+    "rev": "e7e8ddb18f",
+    "source": {
+     "file": "Walid Azaro Section: Al Ahly SC No. 362 / FIFA 365 2019. Grey backs (Panini)",
+     "via": "card",
+     "image": "cards/946e3f1b8de770d67a029cb5.jpg"
+    }
+   },
+   {
+    "slot": 71,
+    "person_id": "pl_289189feb2",
+    "record_id": "al-ahly:p-mg-9c339b4c2cfc",
+    "name": "Achraf Dari",
+    "from": 2024,
+    "to": 2026,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/al-ahly/svg/ah-fka-480712.svg",
+    "file": "/album/roster/al-ahly/pl_289189feb2.webp",
+    "rev": "b8115cd66b",
+    "source": {
+     "file": "Achraf Dari Section: Al Ahly FC No. 66 / FIFA 365 2026 (Panini)",
+     "via": "card",
+     "image": "cards/5f60cdd8781057a85dc12b7a.jpg"
+    }
+   }
+  ],
+  "celtic": [
+   {
+    "slot": 125,
+    "person_id": "pl_80de4e5a49",
+    "record_id": "celtic:wv-85cc2a5c4a",
+    "name": "Stiliyan Petrov",
+    "from": 1999,
+    "to": 2006,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/celtic/svg/ce-fka-8690.svg",
+    "file": "/album/roster/celtic/pl_80de4e5a49.webp",
+    "rev": "1c5d5aeef0",
+    "source": {
+     "file": "Stiliyan Petrov Section: Celtic No. 53 / Scottish Premier League 2005-2006 (Panini)",
+     "via": "card",
+     "image": "cards/8dbe4edde67aeff8167920f9.jpg"
+    }
+   },
+   {
+    "slot": 132,
+    "person_id": "pl_ed12cb4532",
+    "record_id": "celtic:p-dh-b1288de63a0f",
+    "name": "Bobo Balde",
+    "from": 2001,
+    "to": 2009,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/celtic/svg/cof-k-10.svg",
+    "file": "/album/roster/celtic/pl_ed12cb4532.webp",
+    "rev": "761062b11d",
+    "source": {
+     "file": "Bobo Balde Section: Celtic No. 49 / Scottish Premier League 2005-2006 (Panini)",
+     "via": "card",
+     "image": "cards/6ebb92d110ba475760209524.jpg"
+    }
+   },
+   {
+    "slot": 189,
+    "person_id": "pl_969bbd1e8a",
+    "record_id": "celtic:wv-45ef5b8914",
+    "name": "Emilio Izaguirre",
+    "from": 2010,
+    "to": 2019,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/celtic/svg/ce-fka-8637.svg",
+    "file": "/album/roster/celtic/pl_969bbd1e8a.webp",
+    "rev": "a86a3454f2",
+    "source": {
+     "file": "Emilio Izaguirre Section: Celtic FC No. 502 / UEFA Champions League 2012-2013 (Panini)",
+     "via": "card",
+     "image": "cards/f3c5525e65b23e73a79398c5.jpg"
+    }
+   },
+   {
+    "slot": 212,
+    "person_id": "pl_b0ddebb941",
+    "record_id": "celtic:p-dh-aee10d0f265f",
+    "name": "Craig Gordon",
+    "from": 2014,
+    "to": 2019,
+    "pos": [
+     "GK"
+    ],
+    "kit": "/club-kits/celtic/svg/cof-k-35.svg",
+    "file": "/album/roster/celtic/pl_b0ddebb941.webp",
+    "rev": "88e285decc",
+    "source": {
+     "file": "Craig Gordon Section: Scotland No. 436 / UEFA Euro 2020 Tournament Edition. 678 stickers version (Panini)",
+     "via": "card",
+     "image": "cards/f9ef4c63bc4618b08f04e48d.jpg"
+    }
+   },
+   {
+    "slot": 220,
+    "person_id": "pl_faf404cbfa",
+    "record_id": "celtic:p-dh-39606aaa622b",
+    "name": "Ryan Christie",
+    "from": 2015,
+    "to": 2022,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/celtic/svg/cof-k-43.svg",
+    "file": "/album/roster/celtic/pl_faf404cbfa.webp",
+    "rev": "b86d031265",
+    "source": {
+     "file": "Ryan Christie Section: Scotland No. SCO15 / FIFA World Cup 2026. USA/Canada Edition (Panini) + variations",
+     "via": "card",
+     "image": "cards/2e4ec83ae91ba7dd03e42979.jpg"
+    }
+   },
+   {
+    "slot": 260,
+    "person_id": "pl_bc2e625791",
+    "record_id": "celtic:wv-c216c51539",
+    "name": "Daizen Maeda",
+    "from": 2022,
+    "to": 2026,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/celtic/svg/cof-k-67.svg",
+    "file": "/album/roster/celtic/pl_bc2e625791.webp",
+    "rev": "ea996b9175",
+    "source": {
+     "file": "Daizen Maeda Section: Japan No. JPN16x / FIFA World Cup 2026. United Edition (Panini)",
+     "via": "card",
+     "image": "cards/f6dfca5f569a1e8a09c1fe4a.jpg"
+    }
+   }
+  ],
+  "hapoel-petah-tikva": [
+   {
+    "slot": 45,
+    "person_id": "pl_f84cff49db",
+    "record_id": "hapoel-petah-tikva:wv-9c6e0584d8",
+    "name": "Omri Kende",
+    "from": 2004,
+    "to": 2008,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-52827.svg",
+    "file": "/album/roster/hapoel-petah-tikva/pl_f84cff49db.webp",
+    "rev": "035f260ff0",
+    "source": {
+     "file": "Omri Kende Section: Hapoel Tel-Aviv FC No. 130 / UEFA Champions League 2010-2011 (Panini)",
+     "via": "card",
+     "image": "cards/25f0d0dd253eb68b0aa5f084.jpg"
+    }
+   },
+   {
+    "slot": 57,
+    "person_id": "pl_0cd82bd883",
+    "record_id": "hapoel-petah-tikva:wv-ef32a298a5",
+    "name": "Liroy Zhairi",
+    "from": 2014,
+    "to": 2015,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-24565.svg",
+    "file": "/album/roster/hapoel-petah-tikva/pl_0cd82bd883.webp",
+    "rev": "1afed582b0",
+    "source": {
+     "file": "Liroy Zhairi Section: Mechelen No. 247 / FOOT Belgium 2011-2012 (Panini)",
+     "via": "card",
+     "image": "cards/6efbb2e83818101c252ab4dd.jpg"
+    }
+   },
+   {
+    "slot": 61,
+    "person_id": "pl_0040f37cf3",
+    "record_id": "hapoel-petah-tikva:wv-7d32bc3b8f",
+    "name": "Florin Achim",
+    "from": 2015,
+    "to": 2016,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-91441.svg",
+    "file": "/album/roster/hapoel-petah-tikva/pl_0040f37cf3.webp",
+    "rev": "0bd08d24b5",
+    "source": {
+     "file": "Florin Achim Section: Universitatea Cluj No. 449 / Liga 1 Romania 2014-2015 (Panini)",
+     "via": "card",
+     "image": "cards/259b9c8049f7a357e0f07cca.jpg"
+    }
+   },
+   {
+    "slot": 66,
+    "person_id": "pl_2a1675dc38",
+    "record_id": "hapoel-petah-tikva:wv-754fd774ac",
+    "name": "Itay Shechter",
+    "from": 2023,
+    "to": 2024,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-170346.svg",
+    "file": "/album/roster/hapoel-petah-tikva/pl_2a1675dc38.webp",
+    "rev": "d343994363",
+    "source": {
+     "file": "Itay Shechter Section: FC Nantes No. FCN-10 / FOOT 2014-2015. Adrenalyn XL (Panini)",
+     "via": "card",
+     "image": "cards/f08d40d4abcc23a69b37bb18.jpg"
+    }
+   },
+   {
+    "slot": 76,
+    "person_id": "pl_32863d796b",
+    "record_id": "hapoel-petah-tikva:wv-55db99408c",
+    "name": "André Teixeira",
+    "from": 2023,
+    "to": 2024,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-170346.svg",
+    "file": "/album/roster/hapoel-petah-tikva/pl_32863d796b.webp",
+    "rev": "1a851a6cff",
+    "source": {
+     "file": "André Teixeira Section: owner's Football Manager 2024 face pack (FM id 55022430, Hapoel Petah Tikva)",
+     "via": "card",
+     "image": "cards/fm55022430.png"
+    }
+   },
+   {
+    "slot": 79,
+    "person_id": "pl_087b46754b",
+    "record_id": "hapoel-petah-tikva:wv-91ddaa1a72",
+    "name": "Richard Boateng",
+    "from": 2023,
+    "to": 2024,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/hapoel-petah-tikva/svg/fka-k-170346.svg",
+    "file": "/album/roster/hapoel-petah-tikva/pl_087b46754b.webp",
+    "rev": "75471e2681",
+    "source": {
+     "file": "Richard Boateng Section: owner's Football Manager 2024 face pack (FM id 13107264, Hapoel Petah Tikva)",
+     "via": "card",
+     "image": "cards/fm13107264.png"
+    }
+   }
+  ],
+  "hapoel-tel-aviv": [
+   {
+    "slot": 42,
+    "person_id": "pl_ceb01c8750",
+    "record_id": "p_3efab145df",
+    "name": "Shay Abutbul",
+    "from": 2002,
+    "to": 2015,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+    "file": "/album/roster/hapoel-tel-aviv/pl_ceb01c8750.webp",
+    "rev": "de6beae251",
+    "source": {
+     "file": "Shay Abutbul Section: Hapoel Tel Aviv / owner's Supergol & album cards (סופרגול כללי/2002-3/653403990_10163839343844373_7968447333274485523_n.jpg)",
+     "via": "card",
+     "image": "cards/sg-s05-01.jpg"
+    }
+   },
+   {
+    "slot": 46,
+    "person_id": "pl_de02f2a93e",
+    "record_id": "p_4ede2d4c2f",
+    "name": "Gil Vermouth",
+    "from": 2005,
+    "to": 2015,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "file": "/album/roster/hapoel-tel-aviv/pl_de02f2a93e.webp",
+    "rev": "069accdeeb",
+    "source": {
+     "file": "Gil Vermouth Section: Hapoel Tel-Aviv FC No. 135 / UEFA Champions League 2010-2011 (Panini)",
+     "via": "card",
+     "image": "cards/bfe3de7a57aff8cf73bd9307.jpg"
+    }
+   },
+   {
+    "slot": 106,
+    "person_id": "pl_08e19d686e",
+    "record_id": "p_6dbf159c8d",
+    "name": "Shabtai Yahbas",
+    "from": 1977,
+    "to": 1985,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70783.svg",
+    "file": "/album/roster/hapoel-tel-aviv/pl_08e19d686e.webp",
+    "rev": "248895531c",
+    "source": {
+     "file": "Shabtai Yahbas Section: Hapoel Tel Aviv / owner's Supergol & album cards (סופרגול כללי/הפועל שנות 80 3 לחתוך כל קלף בנפרד.jpg)",
+     "via": "card",
+     "image": "cards/sg-s25-11.jpg"
+    }
+   },
+   {
+    "slot": 113,
+    "person_id": "pl_3df2acd0aa",
+    "record_id": "p_3fc7f6fcf1",
+    "name": "Avi Azoulay",
+    "from": 1992,
+    "to": 1999,
+    "pos": [
+     "DF",
+     "MF"
+    ],
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg",
+    "file": "/album/roster/hapoel-tel-aviv/pl_3df2acd0aa.webp",
+    "rev": "09489edb28",
+    "source": {
+     "file": "Avi Azoulay Section: Hapoel Tel Aviv / owner's Supergol & album cards (סופרגול כללי/לחתןך 2.jpg)",
+     "via": "card",
+     "image": "cards/sg-s51-01.jpg"
+    }
+   },
+   {
+    "slot": 115,
+    "person_id": "pl_9d066b27d0",
+    "record_id": "p_7c9ce04140",
+    "name": "Eyal Ben Ami",
+    "from": 1993,
+    "to": 2004,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+    "file": "/album/roster/hapoel-tel-aviv/pl_9d066b27d0.webp",
+    "rev": "46cbf0fdf3",
+    "source": {
+     "file": "Eyal Ben Ami Section: Hapoel Tel Aviv / owner's Supergol & album cards (סופרגול כללי/הפועל97-8 לחתוך כל קלף בנפרד.jpg)",
+     "via": "card",
+     "image": "cards/sg-s28-03.jpg"
+    }
+   },
+   {
+    "slot": 132,
+    "person_id": "pl_481a21ae7b",
+    "record_id": "p_3c34db1727",
+    "name": "Ygal Antebi",
+    "from": 1999,
+    "to": 2014,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "file": "/album/roster/hapoel-tel-aviv/pl_481a21ae7b.webp",
+    "rev": "8200790c41",
+    "source": {
+     "file": "Ygal Antebi Section: Hapoel Tel Aviv / owner's Supergol & album cards (סופרגול כללי/יגאל אנטבי 2004.jpg)",
+     "via": "card",
+     "image": "cards/sg-s45-01.jpg"
+    }
+   }
+  ],
+  "maccabi-haifa": [
+   {
+    "slot": 44,
+    "person_id": "pl_e355923710",
+    "record_id": "maccabi-haifa:p-u-981499ff40628ce7",
+    "name": "Yarden Shua",
+    "from": 2019,
+    "to": 2020,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/maccabi-haifa/svg/mh-kit-2019-20-home.svg",
+    "file": "/album/roster/maccabi-haifa/pl_e355923710.webp",
+    "rev": "69667d6f59",
+    "source": {
+     "file": "Yarden Shua Section: owner's Football Manager 2024 face pack (FM id 42074457, Beitar Jerusalem)",
+     "via": "card",
+     "image": "cards/fm42074457.png"
+    }
+   },
+   {
+    "slot": 48,
+    "person_id": "pl_f8dc060c01",
+    "record_id": "maccabi-haifa:p-u-9cc32b7f09c60fd1",
+    "name": "Mahmoud Jaber",
+    "from": 2021,
+    "to": 2024,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/maccabi-haifa/svg/mh-kit-2022-23-home.svg",
+    "file": "/album/roster/maccabi-haifa/pl_f8dc060c01.webp",
+    "rev": "d160b97085",
+    "source": {
+     "file": "Mahmoud Jaber Section: owner's Football Manager 2024 face pack (FM id 42100576, Maccabi Haifa)",
+     "via": "card",
+     "image": "cards/fm42100576.png"
+    }
+   },
+   {
+    "slot": 50,
+    "person_id": "pl_8d0a0f0a34",
+    "record_id": "maccabi-haifa:p-u-0fb44bdbfb886b94",
+    "name": "Ori Dahan",
+    "from": 2021,
+    "to": 2023,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/maccabi-haifa/svg/mh-kit-2022-23-home.svg",
+    "file": "/album/roster/maccabi-haifa/pl_8d0a0f0a34.webp",
+    "rev": "ef341984cd",
+    "source": {
+     "file": "Ori Dahan Section: owner's Football Manager 2024 face pack (FM id 42092762, Maccabi Haifa)",
+     "via": "card",
+     "image": "cards/fm42092762.png"
+    }
+   },
+   {
+    "slot": 56,
+    "person_id": "pl_d181654feb",
+    "record_id": "maccabi-haifa:p-u-4e3c179630073984",
+    "name": "Anan Khalaili",
+    "from": 2023,
+    "to": 2024,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/maccabi-haifa/svg/mh-kit-2023-24-home.svg",
+    "file": "/album/roster/maccabi-haifa/pl_d181654feb.webp",
+    "rev": "733e8edf88",
+    "source": {
+     "file": "Anan Khalaili Section: owner's Football Manager 2024 face pack (FM id 2000231531, Maccabi Haifa)",
+     "via": "card",
+     "image": "cards/fm2000231531.png"
+    }
+   },
+   {
+    "slot": 58,
+    "person_id": "pl_9b8f351997",
+    "record_id": "maccabi-haifa:p-u-d3a3edb197bb0ee9",
+    "name": "Goni Naor",
+    "from": 2023,
+    "to": 2025,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/maccabi-haifa/svg/mh-fka-271775.svg",
+    "file": "/album/roster/maccabi-haifa/pl_9b8f351997.webp",
+    "rev": "f515771fa2",
+    "source": {
+     "file": "Goni Naor Section: owner's Football Manager 2024 face pack (FM id 95041118, Maccabi Haifa)",
+     "via": "card",
+     "image": "cards/fm95041118.png"
+    }
+   },
+   {
+    "slot": 60,
+    "person_id": "pl_1606dca96a",
+    "record_id": "maccabi-haifa:p-u-87d2cb77631cbeb5",
+    "name": "Itamar Nitzan",
+    "from": 2023,
+    "to": 2024,
+    "pos": [
+     "GK"
+    ],
+    "kit": "/club-kits/maccabi-haifa/svg/mh-kit-2023-24-home.svg",
+    "file": "/album/roster/maccabi-haifa/pl_1606dca96a.webp",
+    "rev": "c6774a6189",
+    "source": {
+     "file": "Itamar Nitzan Section: owner's Football Manager 2024 face pack (FM id 7869423, Maccabi Haifa)",
+     "via": "card",
+     "image": "cards/fm7869423.png"
+    }
+   }
+  ],
+  "olympiacos": [
+   {
+    "slot": 52,
+    "person_id": "pl_6b8ec01e92",
+    "record_id": "olympiacos:wv-7df4864972",
+    "name": "Georgios Amanatidis",
+    "from": 1993,
+    "to": 2003,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/olympiacos/svg/fka-k-80869.svg",
+    "file": "/album/roster/olympiacos/pl_6b8ec01e92.webp",
+    "rev": "f2e52469cd",
+    "source": {
+     "file": "Georgios Amanatidis Section: Olympiacos Piraeus FC No. 177 / UEFA Champions League 1999-2000 (Panini)",
+     "via": "card",
+     "image": "cards/cc949519e14a9f192f103b0f.jpg"
+    }
+   },
+   {
+    "slot": 75,
+    "person_id": "pl_2a6ff81d8b",
+    "record_id": "olympiacos:wv-2357f83676",
+    "name": "Christos Patsatzoglou",
+    "from": 2000,
+    "to": 2009,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/olympiacos/svg/cof-k-07.svg",
+    "file": "/album/roster/olympiacos/pl_2a6ff81d8b.webp",
+    "rev": "67b079ae10",
+    "source": {
+     "file": "Christos Patsatzoglou Section: Olympiacos CFP No. 270 / UEFA Champions League 2007-2008 (Panini)",
+     "via": "card",
+     "image": "cards/93b8e4fa0456d79dbf7da19c.jpg"
+    }
+   },
+   {
+    "slot": 149,
+    "person_id": "pl_406c310a7e",
+    "record_id": "olympiacos:wv-3f1e9bc247",
+    "name": "Giannis Maniatis",
+    "from": 2011,
+    "to": 2016,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/olympiacos/svg/cof-k-29.svg",
+    "file": "/album/roster/olympiacos/pl_406c310a7e.webp",
+    "rev": "77d91733f6",
+    "source": {
+     "file": "Giannis Maniatis Section: Olympiacos No. 215 / Superleague Ελλάδα 2015-2016 (Panini)",
+     "via": "card",
+     "image": "cards/dc2b854b4551c97c058a88cd.jpg"
+    }
+   },
+   {
+    "slot": 170,
+    "person_id": "pl_703c680f01",
+    "record_id": "olympiacos:wv-e72224e81c",
+    "name": "Javier Saviola",
+    "from": 2013,
+    "to": 2014,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/olympiacos/svg/cof-k-29.svg",
+    "file": "/album/roster/olympiacos/pl_703c680f01.webp",
+    "rev": "4cc21900f7",
+    "source": {
+     "file": "Javier Saviola Section: Olympiacos No. 198 / Superleague Ελλάδα 2013-2014 (Panini)",
+     "via": "card",
+     "image": "cards/108f00b8351dd1b67303e396.jpg"
+    }
+   },
+   {
+    "slot": 298,
+    "person_id": "pl_ddd4e9fa31",
+    "record_id": "olympiacos:wv-d7f5e2e892",
+    "name": "Christos Mouzakitis",
+    "from": 2023,
+    "to": 2026,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/olympiacos/svg/cof-k-66.svg",
+    "file": "/album/roster/olympiacos/pl_ddd4e9fa31.webp",
+    "rev": "21a92e5c7b",
+    "source": {
+     "file": "Christos Mouzakitis Section: Olympiacos FC No. 216 / FIFA 365 2026 (Panini)",
+     "via": "card",
+     "image": "cards/177661da1d8d441bb3715494.jpg"
+    }
+   },
+   {
+    "slot": 306,
+    "person_id": "pl_1ded0d27b7",
+    "record_id": "olympiacos:wv-b8622af405",
+    "name": "Rodinei",
+    "from": 2023,
+    "to": 2026,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/olympiacos/svg/cof-k-66.svg",
+    "file": "/album/roster/olympiacos/pl_1ded0d27b7.webp",
+    "rev": "f6260b1f6b",
+    "source": {
+     "file": "Rodinei Section: Olympiacos FC No. 211 / FIFA 365 2026 (Panini)",
+     "via": "card",
+     "image": "cards/ffc8fd6e49d28b922e41fbb1.jpg"
+    }
+   }
+  ],
+  "panathinaikos": [
+   {
+    "slot": 41,
+    "person_id": "pl_97de943a1f",
+    "record_id": "panathinaikos:wv-bd4461243e",
+    "name": "Velimir Zajec",
+    "from": 1984,
+    "to": 1988,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg",
+    "file": "/album/roster/panathinaikos/pl_97de943a1f.webp",
+    "rev": "e20382554a",
+    "source": {
+     "file": "Velimir Zajec Section: Jugoslavija No. 315 / FIFA World Cup Spain 1982 (Panini)",
+     "via": "card",
+     "image": "cards/e2664aeb149170c4928e0a86.jpg"
+    }
+   },
+   {
+    "slot": 56,
+    "person_id": "pl_d4a1c62658",
+    "record_id": "panathinaikos:michalis-konstantinou",
+    "name": "Michalis Konstantinou",
+    "from": 2002,
+    "to": 2005,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg",
+    "file": "/album/roster/panathinaikos/pl_d4a1c62658.webp",
+    "rev": "7d1c219880",
+    "source": {
+     "file": "Michalis Konstantinou Section: Olympiacos CFP No. 278 / UEFA Champions League 2007-2008 (Panini)",
+     "via": "card",
+     "image": "cards/b63cf8e28a3d2af0b2baf7fe.jpg"
+    }
+   },
+   {
+    "slot": 61,
+    "person_id": "pl_b9242ca8b4",
+    "record_id": "panathinaikos:wv-ef3cd74d43",
+    "name": "Alexandros Tziolis",
+    "from": 2005,
+    "to": 2009,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/panathinaikos/svg/cof-k-14.svg",
+    "file": "/album/roster/panathinaikos/pl_b9242ca8b4.webp",
+    "rev": "f7f64ade3b",
+    "source": {
+     "file": "Alexandros Tziolis Section: Panathinaikos FC No. 397 / UEFA Champions League 2008-2009 (Panini)",
+     "via": "card",
+     "image": "cards/1b411e80eff7ea2ca0dd5527.jpg"
+    }
+   },
+   {
+    "slot": 73,
+    "person_id": "pl_dcdedac222",
+    "record_id": "panathinaikos:gilberto-silva",
+    "name": "Gilberto Silva",
+    "from": 2008,
+    "to": 2011,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+    "file": "/album/roster/panathinaikos/pl_dcdedac222.webp",
+    "rev": "e6c8226e97",
+    "source": {
+     "file": "Gilberto Silva Section: Panathinaikos FC No. 234 / UEFA Champions League 2010-2011 (Panini)",
+     "via": "card",
+     "image": "cards/41ffedd4b46e27af3a2eb496.jpg"
+    }
+   },
+   {
+    "slot": 75,
+    "person_id": "pl_c116e6ecf8",
+    "record_id": "panathinaikos:djibril-cisse",
+    "name": "Djibril Cisse",
+    "from": 2009,
+    "to": 2011,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+    "file": "/album/roster/panathinaikos/pl_c116e6ecf8.webp",
+    "rev": "a8726f76f8",
+    "source": {
+     "file": "Djibril Cisse Section: Panathinaikos FC No. 242 / UEFA Champions League 2010-2011 (Panini)",
+     "via": "card",
+     "image": "cards/2274e0bed00ee70caaf1dbf0.jpg"
+    }
+   },
+   {
+    "slot": 142,
+    "person_id": "pl_90470ce9cc",
+    "record_id": "panathinaikos:wv-852dcf28a9",
+    "name": "Anass Zaroury",
+    "from": 2025,
+    "to": 2026,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/panathinaikos/svg/cof-k-59.svg",
+    "file": "/album/roster/panathinaikos/pl_90470ce9cc.webp",
+    "rev": "ccb9287964",
+    "source": {
+     "file": "Anass Zaroury Section: RC Lens No. 149 / Foot 2024-2025 (Panini)",
+     "via": "card",
+     "image": "cards/d3d1dd4f9c4313db87c0d75f.jpg"
+    }
+   }
+  ],
+  "raja-casablanca": [
+   {
+    "slot": 42,
+    "person_id": "pl_80005d09a2",
+    "record_id": "raja-casablanca:p-mg-537c1a16d330",
+    "name": "Abdelilah Fahmi",
+    "from": 1994,
+    "to": 1999,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/raja-casablanca/svg/rj-fka-172414.svg",
+    "file": "/album/roster/raja-casablanca/pl_80005d09a2.webp",
+    "rev": "69434bfde9",
+    "source": {
+     "file": "Abdelilah Fahmi Section: Lille No. 102 / FOOT 2002-2003 (Panini)",
+     "via": "card",
+     "image": "cards/6ee43cfa7bf576faef0a9882.jpg"
+    }
+   },
+   {
+    "slot": 48,
+    "person_id": "pl_bcf09a1bd0",
+    "record_id": "raja-casablanca:p-mg-e75988d531bb",
+    "name": "Soufiane Alloudi",
+    "from": 2003,
+    "to": 2007,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/raja-casablanca/svg/rj-fka-117938.svg",
+    "file": "/album/roster/raja-casablanca/pl_bcf09a1bd0.webp",
+    "rev": "c9316ba867",
+    "source": {
+     "file": "Soufiane Alloudi Section: Morocco No. 76 / Africa Cup 2008 (Panini)",
+     "via": "card",
+     "image": "cards/986bac9613bda8b7b2e9e1cb.jpg"
+    }
+   },
+   {
+    "slot": 52,
+    "person_id": "pl_4d11259abc",
+    "record_id": "raja-casablanca:p-mg-2e5fdb4cda0c",
+    "name": "Khalid Fouhami",
+    "from": 2006,
+    "to": 2008,
+    "pos": [
+     "GK"
+    ],
+    "kit": "/club-kits/raja-casablanca/svg/rj-fka-117932.svg",
+    "file": "/album/roster/raja-casablanca/pl_4d11259abc.webp",
+    "rev": "090eeb6acc",
+    "source": {
+     "file": "Khalid Fouhami Section: Standard Liege No. 310 / Football Belgium 2001-2002 (Panini)",
+     "via": "card",
+     "image": "cards/cc3d433ea237864fbc45b6f0.jpg"
+    }
+   },
+   {
+    "slot": 63,
+    "person_id": "pl_0c3da6be85",
+    "record_id": "raja-casablanca:p-mg-0fdf057d425c",
+    "name": "Jamal Harkass",
+    "from": 2021,
+    "to": 2023,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/raja-casablanca/svg/rj-kit-2022-23-home.svg",
+    "file": "/album/roster/raja-casablanca/pl_0c3da6be85.webp",
+    "rev": "7dd273c478",
+    "source": {
+     "file": "Jamal Harkass Section: Wydad AC No. 427 / FIFA Club World Cup 2025 (Panini)",
+     "via": "card",
+     "image": "cards/d6dc9c23f8779ed84acd4579.jpg"
+    }
+   },
+   {
+    "slot": 66,
+    "person_id": "pl_024c27e9d9",
+    "record_id": "raja-casablanca:p-mg-3a78a718b5e8",
+    "name": "Roger Aholou",
+    "from": 2022,
+    "to": 2024,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/raja-casablanca/svg/rj-kit-2023-24-home.svg",
+    "file": "/album/roster/raja-casablanca/pl_024c27e9d9.webp",
+    "rev": "17a5e36dfe",
+    "source": {
+     "file": "Roger Aholou Section: Espérance sportive de Tunis No. 219 / FIFA Club World Cup 2025 (Panini)",
+     "via": "card",
+     "image": "cards/af04dd9a92c3347eb9b32937.jpg"
+    }
+   },
+   {
+    "slot": 69,
+    "person_id": "pl_2d8bb7a20a",
+    "record_id": "raja-casablanca:p-mg-2dbad8459427",
+    "name": "Víctor Ábrego",
+    "from": 2023,
+    "to": 2025,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/raja-casablanca/svg/rj-kit-2024-25-home.svg",
+    "file": "/album/roster/raja-casablanca/pl_2d8bb7a20a.webp",
+    "rev": "9e214ce570",
+    "source": {
+     "file": "Víctor Ábrego Section: Bolivia No. BOL22 / CONMEBOL Copa América 2024 (Panini)",
+     "via": "card",
+     "image": "cards/3e043bfa6873654e667ca403.jpg"
+    }
+   }
+  ],
+  "st-pauli": [
+   {
+    "slot": 52,
+    "person_id": "pl_e332713004",
+    "record_id": "st-pauli:p-dh-9137da24cc0f",
+    "name": "Michael Dahms",
+    "from": 1982,
+    "to": 1991,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/st-pauli/svg/stp-fka-422064.svg",
+    "file": "/album/roster/st-pauli/pl_e332713004.webp",
+    "rev": "f9d4c11dc1",
+    "source": {
+     "file": "Michael Dahms Section: FC St. Pauli No. 250 / German Football Bundesliga 1990-1991 (Panini)",
+     "via": "card",
+     "image": "cards/b7334f464de9cdb0b8a598ea.jpg"
+    }
+   },
+   {
+    "slot": 68,
+    "person_id": "pl_bd9e1ee882",
+    "record_id": "st-pauli:wv-2db6f883e8",
+    "name": "Dirk Dammann",
+    "from": 1990,
+    "to": 1999,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/st-pauli/svg/stp-fka-8850.svg",
+    "file": "/album/roster/st-pauli/pl_bd9e1ee882.webp",
+    "rev": "6c6b145649",
+    "source": {
+     "file": "Dirk Dammann Section: FC St. Pauli No. 374 / German Football Bundesliga 1996-1997 (Panini)",
+     "via": "card",
+     "image": "cards/635edad787cf52ecab968c2d.jpg"
+    }
+   },
+   {
+    "slot": 122,
+    "person_id": "pl_8592846b27",
+    "record_id": "st-pauli:wv-0e86154ecc",
+    "name": "Fabio Morena",
+    "from": 2003,
+    "to": 2012,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/st-pauli/svg/cof-k-03.svg",
+    "file": "/album/roster/st-pauli/pl_8592846b27.webp",
+    "rev": "dcf36aaa5a",
+    "source": {
+     "file": "Fabio Morena Section: St. Pauli No. 32 / St. Pauli 2010-2011 (Panini)",
+     "via": "card",
+     "image": "cards/75a3530c591d564255226844.jpg"
+    }
+   },
+   {
+    "slot": 128,
+    "person_id": "pl_2fdf8f4cb7",
+    "record_id": "st-pauli:p-dh-65a51462f7b8",
+    "name": "Charles Takyi",
+    "from": 2006,
+    "to": 2012,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/st-pauli/svg/stp-fka-8833.svg",
+    "file": "/album/roster/st-pauli/pl_2fdf8f4cb7.webp",
+    "rev": "1b5309578b",
+    "source": {
+     "file": "Charles Takyi Section: St. Pauli No. 47 / St. Pauli 2010-2011 (Panini)",
+     "via": "card",
+     "image": "cards/cde98046d615acd07d7d264b.jpg"
+    }
+   },
+   {
+    "slot": 173,
+    "person_id": "pl_9146f088c5",
+    "record_id": "st-pauli:p-dh-302215fd092a",
+    "name": "Connor Metcalfe",
+    "from": 2022,
+    "to": 2027,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/st-pauli/svg/cof-k-41.svg",
+    "file": "/album/roster/st-pauli/pl_9146f088c5.webp",
+    "rev": "06f1ab6723",
+    "source": {
+     "file": "Connor Metcalfe Section: Australia No. AUS15 / FIFA World Cup 2026. United Edition (Panini) + variations",
+     "via": "card",
+     "image": "cards/43cd9a01086e73ab99a045fc.jpg"
+    }
+   },
+   {
+    "slot": 175,
+    "person_id": "pl_ff9cd35061",
+    "record_id": "st-pauli:p-dh-f7b404c01c3e",
+    "name": "Danel Sinani",
+    "from": 2023,
+    "to": 2026,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/st-pauli/svg/cof-k-41.svg",
+    "file": "/album/roster/st-pauli/pl_ff9cd35061.webp",
+    "rev": "f885b40b79",
+    "source": {
+     "file": "Danel Sinani Section: Waasland-Beveren No. M121 / Belgian Pro League 2020-2021 (Panini)",
+     "via": "card",
+     "image": "cards/6f6e5669aaedbd9841a7cf5e.jpg"
+    }
+   }
+  ],
+  "wydad-casablanca": [
+   {
+    "slot": 42,
+    "person_id": "pl_a7e5650062",
+    "record_id": "wydad-casablanca:p-mg-096b25b68141",
+    "name": "Abdelilah Saber",
+    "from": 1993,
+    "to": 1996,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/wydad-casablanca/svg/wy-fka-448379.svg",
+    "file": "/album/roster/wydad-casablanca/pl_a7e5650062.webp",
+    "rev": "3d060dd21b",
+    "source": {
+     "file": "Abdelilah Saber Section: Sporting Clube de Portugal No. 322 / Euro Super Clubs 1999 (Panini)",
+     "via": "card",
+     "image": "cards/635c721f557a7d47b7b906a4.jpg"
+    }
+   },
+   {
+    "slot": 47,
+    "person_id": "pl_eceef526e6",
+    "record_id": "wydad-casablanca:p-mg-662b00e8ebf4",
+    "name": "Mohamed Armoumen",
+    "from": 2009,
+    "to": 2009,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/wydad-casablanca/svg/wy-fka-116591.svg",
+    "file": "/album/roster/wydad-casablanca/pl_eceef526e6.webp",
+    "rev": "dd6f5857bb",
+    "source": {
+     "file": "Mohamed Armoumen Section: KSC Lokeren No. 243 / Football Belgium 2007-2008 (Panini)",
+     "via": "card",
+     "image": "cards/94e7509adf54d9ccc2279e60.jpg"
+    }
+   },
+   {
+    "slot": 48,
+    "person_id": "pl_2be66d6dcd",
+    "record_id": "wydad-casablanca:p-mg-418083f3b2fe",
+    "name": "Yassine Bounou",
+    "from": 2010,
+    "to": 2012,
+    "pos": [
+     "GK"
+    ],
+    "kit": "/club-kits/wydad-casablanca/svg/wy-fka-180870.svg",
+    "file": "/album/roster/wydad-casablanca/pl_2be66d6dcd.webp",
+    "rev": "56f84c7a6d",
+    "source": {
+     "file": "Yassine Bounou Section: Morocco No. 358 / FIFA 365: 2026-2027. Adrenalyn XL (Panini) + variations",
+     "via": "card",
+     "image": "cards/f12560aace97ab85a22394b9.jpg"
+    }
+   },
+   {
+    "slot": 51,
+    "person_id": "pl_46fb55b049",
+    "record_id": "wydad-casablanca:p-mg-26b8d1599f0e",
+    "name": "Jamel Aït Ben Idir",
+    "from": 2015,
+    "to": 2015,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/wydad-casablanca/svg/wy-fka-180877.svg",
+    "file": "/album/roster/wydad-casablanca/pl_46fb55b049.webp",
+    "rev": "9c8d09dc29",
+    "source": {
+     "file": "Jamel Ait Ben Idir Section: Havre Athletic Club No. 118 / FOOT 2008-2009 (Panini)",
+     "via": "card",
+     "image": "cards/2d9d32e3c68c44c0dc4a8114.jpg"
+    }
+   },
+   {
+    "slot": 52,
+    "person_id": "pl_ea169a8d4d",
+    "record_id": "wydad-casablanca:p-mg-70f5b94f0464",
+    "name": "Achraf Bencharki",
+    "from": 2016,
+    "to": 2018,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/wydad-casablanca/svg/wy-kit-2017-18-home.svg",
+    "file": "/album/roster/wydad-casablanca/pl_ea169a8d4d.webp",
+    "rev": "897134f0d2",
+    "source": {
+     "file": "Achraf Bencharki Section: Al Ahly FC No. 77 / FIFA 365 2026 (Panini)",
+     "via": "card",
+     "image": "cards/3ada68227ac1f8b4c698f3fa.jpg"
+    }
+   },
+   {
+    "slot": 53,
+    "person_id": "pl_e902bff09c",
+    "record_id": "wydad-casablanca:p-mg-6c580793cf00",
+    "name": "Achraf Dari",
+    "from": 2018,
+    "to": 2022,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/wydad-casablanca/svg/wy-fka-18388.svg",
+    "file": "/album/roster/wydad-casablanca/pl_e902bff09c.webp",
+    "rev": "734a0cac2f",
+    "source": {
+     "file": "Achraf Dari Section: Al Ahly FC No. 66 / FIFA 365 2026 (Panini)",
+     "via": "card",
+     "image": "cards/5f60cdd8781057a85dc12b7a.jpg"
+    }
+   }
+  ],
+  "zrinjski-mostar": [
+   {
+    "slot": 39,
+    "person_id": "pl_12d15a4505",
+    "record_id": "zrinjski-mostar:r26-luka-modric",
+    "name": "Luka Modrić",
+    "from": 2003,
+    "to": 2004,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/zrinjski-mostar/svg/fka-k-154128.svg",
+    "file": "/album/roster/zrinjski-mostar/pl_12d15a4505.webp",
+    "rev": "c72f1125fa",
+    "source": {
+     "file": "Luka Modrić Section: AC Milan No. 382 / FIFA 365: 2026-2027. Adrenalyn XL (Panini) + variations",
+     "via": "card",
+     "image": "cards/93c910b8b7bf826e070a849d.jpg"
+    }
+   },
+   {
+    "slot": 44,
+    "person_id": "pl_99bad3bdf3",
+    "record_id": "zrinjski-mostar:wv-bf36d5bb75",
+    "name": "Mario Barić",
+    "from": 2016,
+    "to": 2017,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/zrinjski-mostar/svg/cof-k-09.svg",
+    "file": "/album/roster/zrinjski-mostar/pl_99bad3bdf3.webp",
+    "rev": "bf294e5d1b",
+    "source": {
+     "file": "Mario Baric Section: Gent No. 116 / FOOT Belgium 2011-2012 (Panini)",
+     "via": "card",
+     "image": "cards/106d1f43e8ff19b577f5246f.jpg"
+    }
+   },
+   {
+    "slot": 46,
+    "person_id": "pl_4d1f552d42",
+    "record_id": "zrinjski-mostar:wv-7c84a030e7",
+    "name": "Saša Kajkut",
+    "from": 2017,
+    "to": 2017,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/zrinjski-mostar/svg/cof-k-09.svg",
+    "file": "/album/roster/zrinjski-mostar/pl_4d1f552d42.webp",
+    "rev": "123096e2c3",
+    "source": {
+     "file": "Saša Kajkut Section: Veria No. 136 / Superleague Ελλάδα 2015-2016 (Panini)",
+     "via": "card",
+     "image": "cards/52e05c39b0ae31594d4f9301.jpg"
+    }
+   },
+   {
+    "slot": 50,
+    "person_id": "pl_8e194a82fa",
+    "record_id": "zrinjski-mostar:wv-5b553737e6",
+    "name": "Luis Ibáñez",
+    "from": 2019,
+    "to": 2021,
+    "pos": [
+     "DF"
+    ],
+    "kit": "/club-kits/zrinjski-mostar/svg/cof-k-15.svg",
+    "file": "/album/roster/zrinjski-mostar/pl_8e194a82fa.webp",
+    "rev": "6784daa9b8",
+    "source": {
+     "file": "Luis Ibáñez Section: FK Crvena Zvezda No. 316 / FIFA 365 2017. East Europe (Panini)",
+     "via": "card",
+     "image": "cards/d06660de61ff51fb26352b48.jpg"
+    }
+   },
+   {
+    "slot": 56,
+    "person_id": "pl_4868d1ed7c",
+    "record_id": "zrinjski-mostar:wv-d5ebe9a0dd",
+    "name": "Anton Maglica",
+    "from": 2023,
+    "to": 2024,
+    "pos": [
+     "FW"
+    ],
+    "kit": "/club-kits/zrinjski-mostar/svg/fka-k-168611.svg",
+    "file": "/album/roster/zrinjski-mostar/pl_4868d1ed7c.webp",
+    "rev": "4ab87b8676",
+    "source": {
+     "file": "Anton Maglica Section: Apollon Limassol No. 72 / Football Cyprus 2017-2018 (Panini)",
+     "via": "card",
+     "image": "cards/206f18e5808f38b94d24e3fa.jpg"
+    }
+   },
+   {
+    "slot": 58,
+    "person_id": "pl_aed5585725",
+    "record_id": "zrinjski-mostar:wv-562f3496ad",
+    "name": "Frano Mlinar",
+    "from": 2024,
+    "to": 2025,
+    "pos": [
+     "MF"
+    ],
+    "kit": "/club-kits/zrinjski-mostar/svg/kit-2024-25-home.svg",
+    "file": "/album/roster/zrinjski-mostar/pl_aed5585725.webp",
+    "rev": "d0c63583d1",
+    "source": {
+     "file": "Frano Mlinar Section: NK Istra 1961 No. 134 / Hrvatska Nogometna Liga 2023-2024 (Panini)",
+     "via": "card",
+     "image": "cards/c23caccb629e995176cfb5be.jpg"
+    }
+   }
+  ]
+ }
+}
