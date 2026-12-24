@@ -27,9 +27,10 @@ describe('LIFE human motion: the Universal Animation Library on LIFE\'s skeleton
     const carriage = new Set(Object.values(CAST_WEAR).map(w => { const m = motionFor({mien: w.mien, body: w.body}); return [m.lean, m.chest, m.chin, m.swagger, m.stride].map(v => v.toFixed(2)).join() }))
     expect(carriage.size).toBeGreaterThanOrEqual(12)
   })
-  it('the old shorten their stride and stoop; the young run the jog', () => {
+  it('the old shorten their stride and stoop; the young run a captured run, on the ground (the jog of the library floated)', () => {
     expect(motionFor({body: 'grandfather'}).stride).toBeLessThan(1)
     expect(motionFor({body: 'grandfather'}).lean).toBeGreaterThan(0)
-    expect(motionFor({body: 'teen'}).run).toBe('ual_jog')
+    expect(motionFor({body: 'teen'}).run).toBe('cmu_run')
+    expect(readFileSync('lib/life/rush-render/human/motion.ts', 'utf8')).not.toMatch(/run: 'ual_jog'/)
   })
 })

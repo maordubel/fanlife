@@ -28,7 +28,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-father-10s` | father | 2010–2019 | every club | 34510 | 1834 |  | looks |
 | `assets/cast/look-father-20s` | father | 2020– | every club | 30908 | 1446 |  | looks |
 | `assets/cast/look-father-90s` | father | 1990–1999 | every club | 29586 | 1546 |  | looks |
-| `assets/cast/look-friend` | friend | any | every club | 25366 | 1458 |  | looks, kit |
+| `assets/cast/look-friend` | friend | any | every club | 25366 | 1458 |  | looks |
 | `assets/cast/look-hero-12` | hero | any | every club | 34880 | 1654 |  | looks |
 | `assets/cast/look-hero-12-00s` | hero | 2000–2009 | every club | 37404 | 1756 |  | looks |
 | `assets/cast/look-hero-12-10s` | hero | 2010–2019 | every club | 34058 | 1696 |  | looks |
@@ -52,7 +52,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-hta-rachel` | rachel | any | hapoel-tel-aviv | 45073 | 1867 |  | looks, human, portrait |
 | `assets/cast/look-kiosk` | kiosk | any | every club | 41130 | 2112 |  | looks |
 | `assets/cast/look-mother` | mother | any | every club | 35081 | 1425 |  | looks |
-| `assets/cast/look-neighbour` | neighbour | any | every club | 39508 | 1740 |  | looks, kit |
+| `assets/cast/look-neighbour` | neighbour | any | every club | 39508 | 1740 |  | looks |
 | `assets/cast/look-rival` | rival | any | every club | 35402 | 1649 |  | looks |
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
 | `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +12 |
@@ -363,7 +363,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `games/alley` | alley, street, night, walls, balcony, back street, hiding | any | every club | 3222 | 101 | 5.91 · 7.39 · 12 | set, ultras |
-| `games/bag` | bag, holdall, gear, carry, supporters | any | every club | 476 | 23 | 0.72 · 0.56 · 0.4 | last, set, ultras +1 |
+| `games/bag` | bag, holdall, gear, carry, supporters | any | every club | 476 | 23 | 0.72 · 0.56 · 0.4 | last, set, ultras +2 |
 | `games/box` | box, carton, carry, storeroom | any | every club | 34 | 7 | 0.45 · 0.27 · 0.32 | matchday, set, ultras +2 |
 | `games/brush` | dog brush, brush, shelter, tool | any | every club | 392 | 16 | 0.07 · 0.05 · 0.15 | hands, set |
 | `games/bucket` | bucket, paint, pot, banner | any | every club | 220 | 13 | 0.54 · 0.36 · 0.53 | matchday, set, school |
@@ -377,7 +377,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/crank` | wheel, crank, printing press, hand | any | every club | 532 | 25 | 0.22 · 0.66 · 0.66 | matchday, set |
 | `games/doors` | door, storeroom, wall, yard, night | any | every club | 1596 | 58 | 14 · 5.56 · 12.4 | set, ultras, bloomfieldOld |
 | `games/doorway` | door, doorway, alley, hiding place | any | every club | 110 | 13 | 0.72 · 2.51 · 1.91 | set, ultras |
-| `games/drum` | drum, music, terrace, supporters, matchday | any | every club | 1032 | 40 | 0.8 · 1.33 · 0.59 | last, set, figure +2 |
+| `games/drum` | drum, music, terrace, supporters, matchday | any | every club | 1032 | 40 | 0.8 · 1.33 · 0.59 | last, set, figure +3 |
 | `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, set |
 | `games/flag` | flag, terrace, supporters, matchday | any | every club | 132 | 8 | 1.92 · 3.1 · 0.22 | close, hands, set +2 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |

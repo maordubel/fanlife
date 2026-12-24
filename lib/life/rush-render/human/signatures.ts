@@ -112,6 +112,8 @@ const opened = new WeakMap<THREE.Material, unknown>()
 export function openSleeves(m: THREE.MeshStandardMaterial) {
   // one material is shared by many people, and another finish may have been laid on it since
   if (opened.get(m) === m.onBeforeCompile) return
+  // cloth has an inside: through a raised sleeve and an open collar one saw the street behind him (24.12.2026)
+  m.side = THREE.DoubleSide; m.shadowSide = THREE.BackSide
   const base = m.onBeforeCompile, key = m.customProgramCacheKey()
   m.onBeforeCompile = (shader, renderer) => {
     base.call(m, shader, renderer)
