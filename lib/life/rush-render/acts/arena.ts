@@ -26,6 +26,7 @@ import {atTheEnd, createMatchday, isMatchday} from './matchday'
 import {createHands, FAR_END, isHands} from './hands'
 import {createClose, isClose} from './close'
 import {createLast, isLast} from './last'
+import {createRoof, isRoof, ROOF_DECK} from './roof'
 import {displayArt} from '@/lib/life/hood/displayArt'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
@@ -271,7 +272,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const closeTo = createClose({keep, lite: o.lite, bench: ultras.bench, ball, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, warn: INK.warn, paint: mPaint, stone: end.stone, basic, blob, ring: ringTex, arrow: arrowTex})
   // his turn to carry (last.ts): the shoulders, the seat beside him, the bus
   const lastOf = createLast({keep, lite: o.lite, bench: ultras.bench, end, farEnd: FAR_END, ball, cA, cB, accent, chalk: INK.chalk, dark: INK.busDark, warn: INK.warn, paint: mPaint, stone: end.stone, basic, blob, ring: ringTex})
-  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups, ...matchday.groups, ...handsOf.groups, ...closeTo.groups, ...lastOf.groups} as const
+  // the night on the roof (roof.ts)
+  const storm = createRoof({lite: o.lite, bench: ultras.bench, cA, accent, chalk: INK.chalk, basic, blob})
+  const groups = {kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups, ...matchday.groups, ...handsOf.groups, ...closeTo.groups, ...lastOf.groups, ...storm.groups} as const
   // the cloth on the ropes is the one he made, once he has made one
   let hung = 0, hisTex: THREE.CanvasTexture | null = null
   const hang = () => { if (hung === displayArt.v) return; hung = displayArt.v; hisTex?.dispose(); hisTex = null; const c = displayArt.worn ?? displayArt.clean; if (c) { hisTex = new THREE.CanvasTexture(c); hisTex.colorSpace = THREE.SRGBColorSpace; hisTex.anisotropy = 4 } mBanner.map = hisTex ?? bannerTex }
@@ -279,6 +282,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   let realBus = false, realStop = false, realStall = false, slab: THREE.Mesh | null = null
   const FLOOR = 0.19
   function need(k: ArenaFrame['scene']['k']) {
+    if (isRoof(k)) return
     if (k === 'rope' || k === 'chant' || k === 'frisk') end.need()
     if (isUltra(k)) { ultras.need(k); return }
     if (isMatchday(k)) { matchday.need(k); return }
@@ -476,17 +480,18 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /* ─── the frame ─── */
   /** the ultras' places are laid over whatever the far ground is there (the sea, the wet road) */
   const DECK = 1.4
-  const inRoom = (k: string) => isUltra(k) || isMatchday(k) || isHands(k) || isClose(k) || isLast(k)
+  const deckOf = (k: string) => (isRoof(k) ? ROOF_DECK : DECK)
+  const inRoom = (k: string) => isUltra(k) || isMatchday(k) || isHands(k) || isClose(k) || isLast(k) || isRoof(k)
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
-  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? DECK : 0)
+  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0)
   const worldPose = (p: ArenaPose, f: ArenaFrame): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
     return {speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), reach: reach(p.reachR), reachL: reach(p.reachL), gaze: true}
   }
-  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y + (inRoom(f.scene.k) ? DECK : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
+  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y + (inRoom(f.scene.k) ? deckOf(f.scene.k) : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
-    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : isMatchday(k) ? matchday.come(k).then(() => matchday.groups[k]) : isHands(k) ? handsOf.come(k).then(() => handsOf.groups[k]) : isClose(k) ? closeTo.come(k).then(() => closeTo.groups[k]) : isLast(k) ? lastOf.come(k).then(() => lastOf.groups[k]) : Promise.resolve(null) },
+    soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : isMatchday(k) ? matchday.come(k).then(() => matchday.groups[k]) : isHands(k) ? handsOf.come(k).then(() => handsOf.groups[k]) : isClose(k) ? closeTo.come(k).then(() => closeTo.groups[k]) : isLast(k) ? lastOf.come(k).then(() => lastOf.groups[k]) : isRoof(k) ? Promise.resolve(storm.groups.roof) : Promise.resolve(null) },
     update(f, _dt, warmed) {
       if (!f) {
         // before the stage is warmed the props stay in the scene (so their programs are built with the street's), parked out of sight
@@ -510,7 +515,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'chant': drawChant(f.scene, f); break
         case 'spray': drawSpray(f.scene); break
         case 'frisk': drawFrisk(f.scene, f); break
-        default: drawWall(null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else ultras.draw(f)
+        default: drawWall(null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else if (isRoof(f.scene.k)) storm.draw(f); else ultras.draw(f)
       }
       drawFx(f)
     },
@@ -520,12 +525,12 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov - 3.5 * push, rate: f.cam.rate}
     },
     // the step he stands on in the end is his own floor
-    floor: f => (f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'cab' || f.scene.k === 'ride' || f.scene.k === 'bus' ? DECK : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
+    floor: f => (isRoof(f.scene.k) ? ROOF_DECK : f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'cab' || f.scene.k === 'ride' || f.scene.k === 'bus' ? DECK : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
     hold(f, grip) {
       if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }
       if (isMatchday(f.scene.k)) { matchday.hold(f, grip); return }
       if (isHands(f.scene.k)) { handsOf.hold(f, grip); return }
-      if (isClose(f.scene.k) || isLast(f.scene.k)) return
+      if (isClose(f.scene.k) || isLast(f.scene.k) || isRoof(f.scene.k)) return
       const s = f.scene, L = (g: THREE.Object3D, p: THREE.Vector3) => g.worldToLocal(p)
       if (s.k === 'frisk' && s.flare) {
         if (!grip(s.flare.by, 'r', palmA, axisA)) return

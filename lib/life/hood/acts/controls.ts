@@ -28,6 +28,7 @@ import {markTap, sidestep, type MarkS} from '../acts3d/mark'
 import {upPoint, upStepSide, type UpS} from '../acts3d/shoulders'
 import {rideFoot, rideTap, type RideS} from '../acts3d/drive'
 import {BUS, answer, busTap, letGo, turnIt, wide, type BusS} from '../acts3d/bus'
+import {atToll, canLeave, canSwap, giveIt, leaveIt, roofRun, roofSide, settle, type RoofS} from '../acts3d/roof'
 import {canFetch, fetchPal, runHold, runInput, type RunS} from '../acts3d/run'
 
 export type Control = {id: string; label: string; hold?: boolean; keys: readonly string[]}
@@ -58,6 +59,7 @@ const MARK_CTL: readonly Control[] = [{id: 'tackle', label: 'story.act3d.mark.ct
 const UP_CTL: readonly Control[] = [{id: 'point', label: 'story.act3d.up.ctl.point', hold: true, keys: [' ', 'Enter', 'ArrowUp']}, {id: 'left', label: '', keys: ['ArrowLeft', 'a']}, {id: 'right', label: '', keys: ['ArrowRight', 'd']}]
 const RIDE_CTL: readonly Control[] = [{id: 'gas', label: 'story.act3d.ride.ctl.gas', hold: true, keys: ['ArrowUp', 'w']}, {id: 'brake', label: 'story.act3d.ride.ctl.brake', hold: true, keys: ['ArrowDown', 's']}, {id: 'soft', label: 'story.act3d.ride.ctl.soft', keys: [' ', 'Enter']}]
 const BUS_CTL: readonly Control[] = [{id: 'next', label: 'story.act3d.bus.ctl.next', keys: ['Enter']}, {id: 'up', label: 'story.act3d.bus.ctl.turn', keys: ['ArrowUp', 'w']}, {id: 'down', label: 'story.act3d.bus.ctl.drop', keys: ['ArrowDown', 's', ' ']}, {id: 'left', label: '', keys: ['ArrowLeft', 'a']}, {id: 'right', label: '', keys: ['ArrowRight', 'd']}]
+const ROOF_CTL: readonly Control[] = [{id: 'owe', label: 'story.act3d.roof.ctl.owe', keys: ['1', 'e']}, {id: 'word', label: 'story.act3d.roof.ctl.word', keys: ['2', 'q']}, {id: 'swap', label: 'story.act3d.roof.ctl.swap', keys: ['Enter']}, {id: 'leave', label: 'story.act3d.roof.ctl.leave', keys: ['ArrowDown', 's']}, {id: 'run', label: 'story.act3d.roof.ctl.run', hold: true, keys: [' ', 'ArrowUp', 'w']}, {id: 'left', label: '', keys: ['ArrowLeft', 'a']}, {id: 'right', label: '', keys: ['ArrowRight', 'd']}]
 const CAPO_CTL: readonly Control[] = [{id: 'left', label: '←', keys: ['ArrowLeft', 'a']}, {id: 'call', label: 'story.act3d.capo.ctl.call', hold: true, keys: [' ', 'ArrowUp']}, {id: 'right', label: '→', keys: ['ArrowRight', 'd']}]
 export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   'radio-dial': [
@@ -68,7 +70,7 @@ export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
   'tile-flick': KICK_CTL, 'penalty-wall': KICK_CTL, 'first-touch': KICK_CTL, 'street-football': KICK_CTL,
   'last-bus': RUN_CTL, 'four-journeys': RUN_CTL, 'terrace-echo': CHANT_CTL, 'banner-crew': ROPE_CTL, 'gate-flare': FRISK_CTL,
   'alley-run': SNEAK_CTL, 'raid-slip': SNEAK_CTL, 'storeroom-raid': SNEAK_CTL, 'convoy-ride': CONVOY_CTL, 'march-walk': MARCH_CTL, 'derby-eve': WAKE_CTL,
-  'cloth-roll': CLOTH_CTL, 'mosaic-raise': MOSAIC_CTL, 'press-night': PRESS_CTL, 'capo-lead': CAPO_CTL, 'stall-shift': STALL_CTL, 'swap-wall': SWAP_CTL, 'ball-back': TOSS_CTL, 'shelter-shift': PAW_CTL, 'dads-hand': HAND_CTL, 'one-taxi': CAB_CTL, 'hold-result': MARK_CTL, 'on-shoulders': UP_CTL, 'drive-dad': RIDE_CTL, 'bus-list': BUS_CTL,
+  'cloth-roll': CLOTH_CTL, 'mosaic-raise': MOSAIC_CTL, 'press-night': PRESS_CTL, 'capo-lead': CAPO_CTL, 'stall-shift': STALL_CTL, 'swap-wall': SWAP_CTL, 'ball-back': TOSS_CTL, 'shelter-shift': PAW_CTL, 'dads-hand': HAND_CTL, 'one-taxi': CAB_CTL, 'hold-result': MARK_CTL, 'on-shoulders': UP_CTL, 'roof-run': ROOF_CTL, 'drive-dad': RIDE_CTL, 'bus-list': BUS_CTL,
 }
 export const controlsOf = (act: string): readonly Control[] => CONTROLS[act] ?? []
 
@@ -96,6 +98,7 @@ export function actControl(s: ActState | {act: string; kind?: string}, id: strin
   if ((s as {kind?: string}).kind === 'up') return id === 'point' ? upPoint(s as unknown as UpS, on) : on ? upStepSide(s as unknown as UpS, id === 'left' ? -0.35 : 0.35) : []
   if ((s as {kind?: string}).kind === 'ride') return id === 'soft' ? (on ? rideTap(s as unknown as RideS) : []) : rideFoot(s as unknown as RideS, on ? (id === 'gas' ? 0.55 : -0.42) : 0)
   if ((s as {kind?: string}).kind === 'bus') { const x = s as unknown as BusS; if (!on) return []; if (id === 'next') return busTap(x); if (x.phase === 'door') return answer(x, id === 'up'); if (id === 'up') return turnIt(x); if (id === 'down') return letGo(x); const h = x.inHand; if (h) h.x = Math.max(0, Math.min(BUS.w - wide(h.k, h.turn), Math.round(h.x) + (id === 'left' ? -1 : 1))); return ['tick'] }
+  if ((s as {kind?: string}).kind === 'roof') { const x = s as unknown as RoofS; return id === 'run' ? roofRun(x, on) : !on ? [] : id === 'left' ? roofSide(x, -1) : id === 'right' ? roofSide(x, 1) : id === 'swap' ? giveIt(x) : id === 'leave' ? leaveIt(x) : atToll(x) ? settle(x, id === 'word' ? 'word' : 'owe') : [] }
   if ((s as {kind?: string}).kind === 'capo') { const x = s as unknown as CapoS; return id === 'call' ? lift(x, on) : on ? turnTo(x, id === 'left' ? -1 : 1) : [] }
   if ((s as {kind?: string}).kind === 'run') {
     const r = s as unknown as RunS
@@ -136,6 +139,8 @@ const ultrasShow = (s: {kind?: string}, id: string): boolean => {
   if (s.kind === 'sneak') { const x = s as unknown as SneakS; return id === 'go' ? canCall(x) || (x.phase === 'doors' && x.look !== null) : id === 'throw' ? x.phase === 'sneak' && x.stones > 0 : x.phase === 'sneak' }
   if (s.kind === 'march') { const x = s as unknown as MarchS; return id === 'light' ? x.way === 'fire' && x.lit === null && !x.over : id !== 'hush' || x.way !== 'dad' }
   if (s.kind === 'wake') { const x = s as unknown as WakeS; return (id === 'start') === (x.phase === 'count') && (id !== 'rocket' || x.rockets.length < 5) }
+  // what can be said now: to the one in his way, and up there with a tired arm
+  if (s.kind === 'roof') { const x = s as unknown as RoofS; return id === 'owe' || id === 'word' ? atToll(x) : id === 'swap' ? canSwap(x) : id === 'leave' ? canLeave(x) : x.phase === 'run' && !atToll(x) }
   return true
 }
 /** the controls shown right now: going back for him is on the table only while he can still be reached */

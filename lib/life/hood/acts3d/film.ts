@@ -24,6 +24,7 @@ import type {ChantS} from './chant'
 import type {FriskS} from './frisk'
 import {FRISK, GATE_V, IN_END} from './frisk'
 import {KICK3, type KickS} from './kick'
+import {ROOF, type RoofS} from './roof'
 import {RUN} from './run'
 import {HOTEL} from './wake'
 import type {MarchS} from './march'
@@ -204,6 +205,12 @@ export function entryOf(s: Act3dState): FilmShot[] {
       // and the one who comes at him with the ball
       shot(1.9, [v3(-1.2, 0.45, 8.0), v3(0.4, 0.9, 11), 46], [v3(-0.7, 0.55, 7.4), v3(0.4, 0.95, 11), 38], 'tick'),
     ]
+    case 'roof': return [
+      // what the lightning did; the only one still standing, two roofs off; and who is there before him
+      shot(2.1, [v3(0.7, 0.55, 0.9), v3(-1.0, 0.5, 3.6), 48], [v3(0.35, 0.7, 1.4), v3(-1.0, 0.55, 3.8), 44], 'kick'),
+      shot(2.1, [v3(-1.5, 1.5, 26.5), v3(0.3, 1.7, ROOF.aerial.v), 44], [v3(-1.1, 1.7, 30.2), v3(0.45, 1.9, ROOF.aerial.v), 36], 'heart'),
+      shot(2.1, [v3(1.3, 0.75, ROOF.bigV - 3.1), v3(0, 1.15, ROOF.bigV), 40], [v3(0.95, 0.85, ROOF.bigV - 2.4), v3(0, 1.3, ROOF.bigV), 36], 'step'),
+    ]
     case 'up': return [
       // what he sees from down there: backs
       shot(1.8, [v3(0.35, 0.95, -1.5), v3(0.1, 1.25, 1.5), 50], [v3(0.25, 1.05, -1.3), v3(0.1, 1.35, 1.5), 46], 'crowd-swell'),
@@ -228,7 +235,7 @@ export function entryOf(s: Act3dState): FilmShot[] {
 
 /** the tempo of the owner's track under each act (beats a minute, measured from the recordings, 23.12.2026) */
 export const TEMPO: Readonly<Partial<Record<MusicTrack, number>>> = {
-  'cobblestone-pursuit': 136, 'cobblestones-and-saltwater': 109.25, 'street-match-point': 126, 'maps-of-copper-and-clay': 100, 'steps-to-the-terrace': 109.25, hustle: 120,
+  'cobblestone-pursuit': 136, 'cobblestones-and-saltwater': 109.25, 'street-match-point': 126, 'maps-of-copper-and-clay': 100, 'steps-to-the-terrace': 109.25, hustle: 120, 'against-the-concrete-wall': 123,
 }
 
 /** the entry as it is shown: every cut lands on a beat of the act's own track */
@@ -280,6 +287,8 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'ride') return good && (s as RideS).heard.length ? [shot(8, [v3(-0.9, 1.45, 1.95), v3(0.05, 1.05, -0.1), 46], [v3(-0.45, 1.5, 2.2), v3(0.05, 1.05, -0.1), 44])] : [shot(8, [v3(0.5, 1.4, 1.6), v3(0, 0.98, 0.5), 44], good ? [v3(0.7, 1.5, 2.0), v3(0.05, 1.02, 0.2), 46] : [v3(0.25, 1.25, 1.1), v3(0, 0.97, 0.62), 32])]
   // it goes, with everybody in the windows; or the one it left stands in the bay
   if (s.kind === 'bus') return good && (s as BusS).late === 'on' ? [shot(7, [v3(DOOR.u + 2.4, 1.2, -3.6), v3(DOOR.u - 1.6, 1.8, 1), 50], [v3(DOOR.u + 1.2, 1.9, -5.2), v3(DOOR.u - 2.0, 1.7, 1), 52])] : [shot(8, [v3(DOOR.u - 2.4, 1.3, -2.6), v3(DOOR.u + 0.4, 1.1, 0.5), 46], good ? [v3(DOOR.u - 3.0, 2.2, -4.4), v3(DOOR.u + 0.5, 0.9, 0.6), 50] : [v3(DOOR.u - 1.6, 1.5, -2.2), v3(DOOR.u + 0.5, 1.0, 0.7), 40])]
+  // up and away from him until every window is in it; or round to his face, with nobody behind him
+  if (s.kind === 'roof') { const at = (u: number, y: number, v: number) => v3(hero.u + u, y, hero.v + v); return good && (s as RoofS).out !== 'left' ? [shot(8, [at(0.9, 1.5, -2.7), at(-0.1, 1.7, 4), 48], [at(0.3, 3.7, -7.2), at(0, 1.9, 9), 54])] : [shot(8, [at(1.0, 1.2, 2.5), at(-0.1, 1.05, 0), 44], [at(1.7, 2.6, 4.2), at(0, 0.8, -1), 48])] }
   if (s.kind === 'capo') return good ? [shot(2.4, [v3(0.6, 2.1, 2.6), v3(0, 1.98, 0.4), 34], [v3(0.4, 2.15, 2.4), v3(0, 2.0, 0.4), 30]), shot(6, [v3(0.8, 2.7, -2.4), v3(0, 3, 7), 52], [v3(-0.6, 4.4, -7.5), v3(0, 3.2, 8), 56])] : [shot(8, [v3(-0.9, 2.5, -2.2), v3(0, 2.2, 3), 46], [v3(-1.5, 2.9, -5), v3(0, 1.8, 4), 48])]
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
@@ -309,7 +318,7 @@ export const SCORE: Readonly<Record<string, MusicTrack>> = {
   'cloth-roll': 'maps-of-copper-and-clay', 'mosaic-raise': 'steps-to-the-terrace', 'press-night': 'hustle', 'capo-lead': 'street-match-point',
   'stall-shift': 'hustle', 'swap-wall': 'cobblestone-pursuit', 'ball-back': 'street-match-point', 'shelter-shift': 'maps-of-copper-and-clay',
   'dads-hand': 'maps-of-copper-and-clay', 'one-taxi': 'cobblestones-and-saltwater', 'hold-result': 'street-match-point',
-  'on-shoulders': 'steps-to-the-terrace', 'drive-dad': 'maps-of-copper-and-clay', 'bus-list': 'hustle',
+  'on-shoulders': 'steps-to-the-terrace', 'drive-dad': 'maps-of-copper-and-clay', 'bus-list': 'hustle', 'roof-run': 'against-the-concrete-wall',
 }
 export const trackOf = (act: string): MusicTrack | null => SCORE[act] ?? null
 

@@ -33,6 +33,7 @@ import {MARK, type MarkS} from './mark'
 import {SIGHTS, type UpS} from './shoulders'
 import type {RideS} from './drive'
 import {BUS, type BusS} from './bus'
+import {heardOf, type RoofS} from './roof'
 
 export function hud3d(s: Act3dState): ShellHud {
   const d = def3d(s.act), left = s.limit > 0 ? Math.max(0, s.limit - s.t) : null
@@ -96,6 +97,7 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'up': { const x = s as UpS; return {key: x.seen.includes('roar') ? k : `${k}.missed`, vars: {n: String(x.seen.length), of: String(SIGHTS.length)}} }
     case 'ride': { const x = s as RideS; return {key: x.station === 'stopped' ? `${k}.station` : k, vars: {n: String(x.heard.length), of: '5'}} }
     case 'bus': { const x = s as BusS; return {key: x.late === 'on' ? k : `${k}.left`, vars: {n: String(x.on.length), of: String(x.packed.length)}} }
+    case 'roof': return {key: k, vars: {n: String(Math.round(100 * heardOf(s as RoofS)))}}
     case 'capo': { const x = s as CapoS; return {key: k, vars: {n: String(x.landed), of: String(Math.round(100 * loudness(x)))}} }
     default: { const x = s as ChantS; return {key: 'story.act3d.stat.chant', vars: {n: String(x.inTime), of: String(x.rounds)}} }
   }

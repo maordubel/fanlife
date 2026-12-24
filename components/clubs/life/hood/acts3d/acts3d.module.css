@@ -59,6 +59,10 @@
 .spot{position:absolute;inline-size:26px;block-size:26px;margin:-13px;border-radius:50%;border:3px solid var(--lg-cream);background:color-mix(in srgb,var(--lg-navy) 45%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--lg-navy) 60%,transparent);animation:spot 1.6s ease-in-out infinite alternate}
 .spot[data-on=true]{background:var(--lg-accent);transform:scale(1.35);animation:none}
 @keyframes spot{to{transform:scale(.82)}}
+/* where the voice is, up on the roof: a ring that fills as it clears; the thin one inside is what is left of the arm */
+.voice{position:absolute;inline-size:104px;block-size:104px;margin:-52px;border-radius:50%;border:4px solid var(--lg-cream);background:radial-gradient(circle,color-mix(in srgb,var(--lg-accent) calc(var(--k)*70%),transparent) 0 58%,transparent 60%);opacity:.75}
+.voice[data-on=true]{opacity:1;border-color:var(--lg-accent)}
+.voice i{position:absolute;inset:14px;border-radius:50%;background:conic-gradient(var(--lg-cream) calc(var(--arm)*1turn),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 86%,currentColor 88%);mask:radial-gradient(closest-side,transparent 86%,currentColor 88%)}
 /* over a watcher who has heard something, and over the ones who wait for his sign */
 .hear{position:absolute;transform:translate(-50%,-100%);font:400 2.4rem/1 var(--lg-head);color:var(--lg-cream);text-shadow:0 2px 0 var(--lg-navy),0 0 10px var(--lg-navy);animation:say .18s ease-out}
 .hear[data-what=hey]{font-size:3.4rem}

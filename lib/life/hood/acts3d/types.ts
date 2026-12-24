@@ -14,7 +14,7 @@ import type {ActId} from '../story/script/types'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
-export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus'
+export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus' | 'roof'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -106,7 +106,9 @@ export type RideScene = {k: 'ride'; phase: 'drive' | 'stop' | 'end'; x: number; 
 type Load = 'cooler' | 'drum' | 'poles' | 'scarves' | 'cake' | 'bag' | 'horn'
 /** the bus (bus.ts): its belly in cells, then its door */
 export type BusScene = {k: 'bus'; phase: 'load' | 'shut' | 'door' | 'go' | 'end'; pt: number; packed: readonly {k: Load; cells: readonly (readonly [number, number])[]; turn: number; x: number; y: number}[]; hand: {k: Load; cells: readonly (readonly [number, number])[]; turn: number; x: number} | null; ghost: {cells: readonly (readonly [number, number])[]; bad: boolean} | null; queue: readonly Load[]; crunch: number; seats: number; on: number; promised: boolean; line: number; swipe: number; police: number; lid: number}
-export type ArenaScene = UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+/** the roofs in the storm (roof.ts): how much of it the lightning shows, what stands on them, the cable, and how clear it is behind the windows */
+export type RoofScene = {k: 'roof'; phase: 'climb' | 'run' | 'hang' | 'line' | 'end'; pt: number; flash: number; gust: number; things: readonly {k: 'tank' | 'vent'; u: number; v: number}[]; hint: boolean; toll: boolean; clear: number; news: number | null; cable: L3 | null; holds: boolean; out: 'held' | 'shared' | 'left' | 'lost' | null}
+export type ArenaScene = RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId
