@@ -135,7 +135,7 @@ def parse(rgb):
     return np.clip(out, 0, 1)
 
 
-def light(rgb, skin, hair, lips=None):
+def light(rgb, skin, hair, lips=None, low=84):
     """his skin as skin, his face where it can be seen (Lab, by his own parts)"""
     import cv2
     lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
@@ -151,7 +151,7 @@ def light(rgb, skin, hair, lips=None):
         base = cv2.GaussianBlur(L * w, (0, 0), FACE * .13) / np.maximum(cv2.GaussianBlur(w, (0, 0), FACE * .13), .05)
         m = cv2.GaussianBlur(w, (0, 0), FACE * .03)
         L = L + (ml - base) * min(.55, (hi - lo - 78) / 90) * m
-    want = np.clip(ml, 84, 196)
+    want = np.clip(ml, low, 196)            # `low`: a reviewer saw a picture taken in the dark (casting `light`), never a dark man
     if abs(want - ml) > 1:
         if want > ml:                                            # sunk in the dark: the shadows open, the lights stay
             L = 255 * np.power(np.clip(L, 0, 255) / 255, np.clip(np.log(want / 255) / np.log(max(ml, 6) / 255), .55, 1))
@@ -252,7 +252,7 @@ def head(card):
         rgb = restore(rgb, five, float(np.interp(px, [40, 120, 230], [.9, .7, .3])))
         parts = parse(rgb)
     skin, hair = parts[[1, 7, 8, 10]].sum(0), parts[HAIR] + parts[HAT] * .0
-    rgb = light(rgb, np.clip(skin, 0, 1), np.clip(hair, 0, 1), cv2.dilate(parts[[11, 12, 13]].sum(0), np.ones((5, 5))))
+    rgb = light(rgb, np.clip(skin, 0, 1), np.clip(hair, 0, 1), cv2.dilate(parts[[11, 12, 13]].sum(0), np.ones((5, 5))), s.get('light') or 84)
     # the head is its own parts
     ab = cv2.GaussianBlur(cv2.cvtColor(s['rgb'], cv2.COLOR_RGB2LAB), (0, 0), 3).astype(np.float32)[..., 1:] - 128
     loud = np.hypot(ab[..., 0], ab[..., 1]) > 34      # a red seat, a green board above his hair is not his hat

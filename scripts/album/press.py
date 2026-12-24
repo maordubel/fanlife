@@ -109,7 +109,7 @@ def jobs(pack, life, photos=None, supergol=None, fm=None):
     for j in out:
         c = casting.get(j['key'])
         if c:
-            j['dome'], j['face'] = c.get('dome'), c.get('face', 0)
+            j['dome'], j['face'], j['light'] = c.get('dome'), c.get('face', 0), c.get('light')
         if c and c.get('none'):
             j['pics'] = [p for p in j['pics'] if p[1] == 'painted']
         if c and c.get('cards'):          # his cards, filed in the archive under another entry of the same man
@@ -175,7 +175,7 @@ def main():
                 continue
             _, k, path, title = best
             try:
-                h = H.head({**k, 'dome': j.get('dome')})
+                h = H.head({**k, 'dome': j.get('dome'), 'light': j.get('light')})
                 got = C._dressed(h, j['kit'], pg, None, ink=.34) if h else None
             except Exception as e:  # noqa: BLE001
                 got = None
