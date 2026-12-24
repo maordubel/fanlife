@@ -101,6 +101,12 @@ describe('a great night is told as it was', () => {
     for (const r of rows) for (const who of ['crew', 'mate', 'alone']) { expect(told(r, who, 'radio', 25)).toBe('Nobody. You, and the radio.'); expect(told(r, who, 'radio', 25, 'kiosk')).toMatch(/kiosk/); expect(told(r, who, 'outside', 25)).toMatch(/strangers/) }
     const far = rows.find(farAway)!, near = rows.find(r => !farAway(r))!
     expect(told(far, 'mate', 'radio', 15)).toMatch(/mate/); expect(told(near, 'mate', 'radio', 15)).toMatch(/radio/); expect(told(near, 'dad', 'radio', 9)).toMatch(/father/); expect(told(near, 'partner', 'radio', 28)).toMatch(/next room/); expect(told(near, 'crew', 'inside', 25)).toMatch(/crew/)
+    // they ran for the bus together: missed or not, they were together
+    expect(told(near, 'mate', 'radio', 25, 'bus')).toMatch(/mate/); expect(told(near, 'partner', 'radio', 28, 'bus')).toMatch(/other half, hoarse/); expect(told(near, 'crew', 'outside', 25, 'ticket-desk')).toMatch(/crew/)
+    // nobody to name is said, never played as a game of names
+    const who = (p: string, way = '') => { const k = greatKey(near); return memoryDrama(near, life({age: 37, flags: {[`pres:${nightId(k)}`]: p, [`gn-with:${k}`]: 'crew', [`gn-age:${k}`]: 25, ...(way ? {[`gn-in:${k}`]: way} : {})}}), 'ground')!.drama.choices.find(x => x.id === 'who')! }
+    for (const p of ['radio', 'home', 'outside']) { expect(who(p).act, p).toBeUndefined(); expect(who(p).note, p).not.toMatch(/named/) }
+    for (const x of [who('inside'), who('late', 'bus'), who('radio', 'kiosk')]) expect(x.act).toBe('who-was-there')
     // and the crew owes him nothing for a night it went without him
     const s = life({age: Math.max(20, far.night.year - born), money: 20, bonds: {mate: 2}}), radio = nightDrama(far, s, 'home').drama.choices.find(x => x.id === 'radio')!
     if (s.age <= 35) expect(radio.fx!.some(e => 'bond' in e)).toBe(false)
@@ -108,6 +114,7 @@ describe('a great night is told as it was', () => {
   it('somebody else’s shoot-out is not ours', () => {
     const level = (note: string) => ({match: {result: 'drew' as const, note}})
     expect(decidedOf(level('won 4-2 on penalties'))).toBe('won'); expect(decidedOf(level('After extra time, lost on penalties'))).toBe('lost'); expect(decidedOf(level('Sarajevo won 4-1 on penalties'))).toBeNull()
+    expect(decidedOf(level('Greek Cup Final, won 4-2 on penalties'))).toBe('won'); expect(decidedOf({match: {...level('Zrinjski won 4-1 on penalties').match, us: 'home', home: 'Zrinjski Mostar', away: 'Sarajevo'}})).toBe('won')
   })
   it('a level final won on penalties is won, for the whistle, the walk home and the street', () => {
     const n = trackNights('hapoel-tel-aviv')

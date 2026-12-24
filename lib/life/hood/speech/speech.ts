@@ -67,7 +67,8 @@ export function splitLine(text: string): string[] {
     if (at < 0) return [s]
     return [...cut(s.slice(0, at).replace(/\s+[–—-]?\s*$/, m => /[–—-]/.test(m) ? m.trimEnd() : '')), ...cut(s.slice(at).trim())]
   }
-  for (const s of t.split(/(?<=[.!?…;·])\s+/u)) for (const p of cut(s)) {
+  // (no lookbehind: an iPhone before 16.4 cannot read a file that holds one)
+  for (const s of t.replace(/([.!?…;·])\s+/gu, '$1\u0000').split('\u0000')) for (const p of cut(s)) {
     const last = out[out.length - 1]
     // two very short sentences are one breath ("Count them. Two.")
     if (last && wordsOf(last) + wordsOf(p) <= 5 && fits(`${last} ${p}`)) out[out.length - 1] = `${last} ${p}`; else out.push(p)

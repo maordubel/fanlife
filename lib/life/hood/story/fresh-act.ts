@@ -32,7 +32,7 @@ export const NAMED: ReadonlySet<string> = new Set([
   'the-road/the-fare', 'the-coach/the-tin', 'bio-away/the-fare', 'm10-rival-bus/cab', 'travel-last-rider/the-fund', 'r-way-s1/the-fund', 'r-comm-s1/the-tin',
   'missing-square/packets', 'too-dear/sell-the-album', 'dads-hero/read-both', 'street-the-name/the-margin', 'musician-paid-set/the-credit', 'curator-hanger/the-donor-note',
   'school-run/walk', 'the-older-lot/walk-them', 'r-dist-s1/a-short-walk', 'r-reg-s3/walk-with-him',
-  'f12-face/ask', 'draw-the-window/the-holder', 'f18-diary/move', 'the-calendar/ask-first', 'away-the-list/both-riders', 'street-two-homes/ask-them', 'md04-response/scarf', 'gang-gate/hold-the-place',
+  'badge-after-shift/the-cup', 'm07-chalk/yard', 'their-saturday/swap-with-dad', 'f12-face/ask', 'draw-the-window/the-holder', 'f18-diary/move', 'the-calendar/ask-first', 'away-the-list/both-riders', 'street-two-homes/ask-them', 'md04-response/scarf', 'gang-gate/hold-the-place',
 ])
 export const isNamed = (mission: string, way: string): boolean => NAMED.has(`${mission}/${way}`) || (mission.endsWith('-thing') && NAMED.has(`*-thing/${way}`))
 

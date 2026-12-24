@@ -61,6 +61,15 @@ export const TINT_VERTEX = `vColor = vec3(1.0);
     vColor.xyz = mix(vColor.xyz, vColor.xyz * instanceColor.xyz, aTint);
     #endif`
 
+/**
+ * A top's shading is baked with the arms down, so under a raised arm it is black: a terrace on its feet was a row of black
+ * armpits. The tinted cloth never falls under a deep fold (what `openSleeves` does for the near people). `mask` is the attribute that says where the cloth is.
+ */
+export function clothFloor(sh: {vertexShader: string; fragmentShader: string}, mask: 'aMask' | 'color' = 'aMask'): void {
+  sh.vertexShader = 'varying float vCloth;\n' + sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>\n    vCloth = max(${mask}.r, ${mask}.b);`)
+  sh.fragmentShader = 'varying float vCloth;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n    diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, vec3(.36)), smoothstep(.4, .9, vCloth));')
+}
+
 /** what a far person wears besides his top: the colours he has up close (hex) */
 export type FarLook = {pants?: string; skin?: string; hair?: string}
 const pc = new THREE.Color()

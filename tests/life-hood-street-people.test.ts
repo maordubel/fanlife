@@ -5,6 +5,7 @@
  * him and the town's people give him his skin and hair; no yellow on Hapoel Tel Aviv; no phone in a hand before phones;
  * every cast person stands by his tic; feet are never left in the air.
  */
+import {HOLD_NAMES} from '@/lib/life/rush-render/human/holds'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {IDLE_KINDS, isYellow, phoneIn, seedOf, signatureIdle, streetNext, streetRow, streetWear} from '@/lib/life/hood/streetWear'
@@ -78,8 +79,9 @@ describe('body language of his own', () => {
   })
   it('the renderer plays every idle and hands each its shape, phase and pace', () => {
     const h = read('lib/life/rush-render/human/human.ts')
-    for (const k of IDLE_KINDS.filter(k => !['weight', 'hip', 'loose', 'talk', 'point'].includes(k))) expect(h, k).toContain(`case '${k}'`)
-    expect(h).toContain('IDLE_HAND'); expect(h).toContain('A.a.timeScale = pace')
+    const table = h.match(/const IDLE_HOLD[^\n]+/)![0]
+    for (const k of IDLE_KINDS.filter(k => !['weight', 'talk', 'point'].includes(k))) { const name = table.match(new RegExp(`\\b${k}: '(\\w+)'`))?.[1]; expect(HOLD_NAMES, k).toContain(name) }
+    expect(h).toContain('A.a.timeScale = pace')
     // a seeded person's rhythm is his own, not Math.random's
     expect(h).toMatch(/seed: o\.seed !== undefined/)
   })
