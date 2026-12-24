@@ -5854,6 +5854,202 @@
    },
    "file": "/album/life/panathinaikos/wv-16218eba6e.webp",
    "rev": "c4c383330e"
+  },
+  "hapoel-tel-aviv:p_e23d4d32d3": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_e23d4d32d3",
+   "person_id": "pl_e4bad4c600",
+   "name": "Zvi Erlich",
+   "from": 1938,
+   "to": 1947,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–322",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q98687989",
+   "source": null,
+   "traits": {
+    "skin": "#9C6745",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "long",
+    "beard": false,
+    "moustache": false,
+    "measured": true
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_e23d4d32d3.webp",
+   "rev": "d869b7ef4a"
+  },
+  "panathinaikos:wv-5bdf18881e": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-5bdf18881e",
+   "person_id": "pl_7ea87663ba",
+   "name": "Giannis Samaras",
+   "from": 1989,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "code": "PAO–370",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q6062149",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/wv-5bdf18881e.webp",
+   "rev": "95c232269e"
+  },
+  "hapoel-tel-aviv:p_ef5486a68a": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_ef5486a68a",
+   "person_id": "pl_8cabf34588",
+   "name": "Ramzi Safuri",
+   "from": 2012,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–323",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q16236997",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_ef5486a68a.webp",
+   "rev": "de89afbda3"
+  },
+  "hapoel-tel-aviv:p_e991d83079": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_e991d83079",
+   "person_id": "pl_80af3c0179",
+   "name": "Amir Agayev",
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–324",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q16147230",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_e991d83079.webp",
+   "rev": "2c75347b60"
+  },
+  "hapoel-tel-aviv:p_ea3357e961": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_ea3357e961",
+   "person_id": "pl_19733d8176",
+   "name": "Idan Cohen",
+   "from": 2017,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–325",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q78363042",
+   "source": null,
+   "traits": {
+    "skin": "#9C6745",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": true,
+    "measured": true
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_ea3357e961.webp",
+   "rev": "615db8b9f1"
+  },
+  "panathinaikos:dimitris-kalligeris": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:dimitris-kalligeris",
+   "person_id": "pl_626f37209a",
+   "name": "Dimitris Kalligeris",
+   "from": 1970,
+   "to": 1970,
+   "pos": [
+    "FW"
+   ],
+   "code": "PAO–371",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-214563.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q63246753",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/dimitris-kalligeris.webp",
+   "rev": "7d564ffa1e"
+  },
+  "panathinaikos:jozef-wandzik": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:jozef-wandzik",
+   "person_id": "pl_ab3e809c78",
+   "name": "Jozef Wandzik",
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "GK"
+   ],
+   "code": "PAO–372",
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q1370017",
+   "source": null,
+   "traits": {
+    "skin": "#E8C2A0",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/jozef-wandzik.webp",
+   "rev": "f23346a7a5"
   }
  }
 }
