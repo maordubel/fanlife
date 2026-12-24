@@ -10,6 +10,9 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {markRelief, onPhone} from '../look/diet'
 import {loadForDevice} from '../look/packed'
+import {mendSeams} from './seams'
+import {easeCloth} from './cloth'
+import {wholeLegs} from './shins'
 import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
 
 export const CAST = ['boy', 'girl', 'teen', 'father', 'father_heavy', 'mother', 'mother_heavy', 'grandfather', 'grandmother'] as const
@@ -27,6 +30,7 @@ export const SKIRTED: readonly CastId[] = ['girl']
 export const drawnBody = (cast: CastId, lite: boolean): CastId => !lite || CAST_LITE.includes(cast) ? cast : STAND_IN[cast]
 export const ASSET_BASE = '/life/assets/'
 
+const FINGER = /^(thumb|index|middle|ring|pinky)_/
 const LEFT_ARM = /^(clavicle|upperarm|lowerarm|hand|thumb|index|middle|ring|pinky).*_l\./
 export type Layer = 'full' | 'lo' | 'up' | 'arms'
 /** the legs and the trunk under the ribs carry the walk; the chest, arms, neck and head carry what he says */
@@ -75,27 +79,14 @@ let FAILED = false
 // a failed manifest or clip set is asked for again next time (never a rejection kept for ever)
 const manifest = () => (MANIFEST ??= fetch(tried(ASSET_BASE + 'manifest.json')).then(r => { if (!r.ok) throw new Error('manifest'); return r.json() as Promise<Manifest> }).then(m => { MANIFEST_IN = true; return m }, e => { MANIFEST = null; throw e }))
 
-/** how far the body travels in one turn of a stride played in place: the planted foot's speed backwards, times the clip */
-function strideOf(scene: THREE.Object3D, clip: THREE.AnimationClip): number {
-  const mixer = new THREE.AnimationMixer(scene), act = mixer.clipAction(clip); act.play()
-  const foot = scene.getObjectByName('foot_l'); if (!foot) return 1.4
-  const N = 40, pts: THREE.Vector3[] = []
-  for (let i = 0; i <= N; i++) { act.time = clip.duration * i / N; mixer.update(0); scene.updateMatrixWorld(true); pts.push(foot.getWorldPosition(new THREE.Vector3())) }
-  mixer.stopAllAction(); mixer.uncacheRoot(scene)
-  let lowest = Infinity; for (const p of pts) lowest = Math.min(lowest, p.y)
-  let sum = 0, n = 0
-  for (let i = 0; i < N; i++) if (pts[i]!.y < lowest + 0.035 && pts[i + 1]!.y < lowest + 0.035) { sum += pts[i]!.z - pts[i + 1]!.z; n++ }
-  // the planted foot goes back at the pace the body goes forward
-  return n > 2 && sum > 0 ? sum / n * N : 1.4
-}
-
 function loadClips(): Promise<ClipSet> {
   if (CLIPS) return CLIPS
   const p: Promise<ClipSet> = Promise.all([loader().loadAsync(tried(ASSET_BASE + 'clips/clips.glb')), manifest()]).then(([g, m]) => {
+    for (const a of g.animations) mendSeams(a) // (before the stride is measured: the bad frame was in it)
     const clips = new Map(g.animations.map(a => [a.name, a] as const))
     const hip = m.assets.find(a => a.id === 'clips')?.hipHeight ?? 0.95
     const walk = clips.get('walk'), run = clips.get('run')
-    const cs: ClipSet = {clips, hip, bytes: m.assets.find(a => a.id === 'clips')?.bytes ?? 0, stride: {walk: walk ? strideOf(g.scene, walk) : 1.4, run: run ? strideOf(g.scene, run) : 2.6}, gaits: new Map()}
+    const cs: ClipSet = {clips, hip, bytes: m.assets.find(a => a.id === 'clips')?.bytes ?? 0, stride: {walk: walk ? strideRolled(g.scene, walk) : 1.4, run: run ? strideRolled(g.scene, run) : 2.6}, gaits: new Map()}
     if (walk) cs.gaits.set('walk', {len: cs.stride.walk, dur: walk.duration}); if (run) cs.gaits.set('run', {len: cs.stride.run, dur: run.duration})
     void loadUal(cs)
     CLIPS_IN = true
@@ -106,7 +97,7 @@ function loadClips(): Promise<ClipSet> {
   return p
 }
 
-/** the same for the player's captured steps: a real foot rolls, heel then sole then toe, so the ground goes by at the pace of
+/** how far the body travels in one turn of a stride played in place. A real foot rolls, heel then sole then toe, so the ground goes by at the pace of
  *  whichever part of either foot is down (its ankle or its ball, each against its own lowest) */
 function strideRolled(scene: THREE.Object3D, clip: THREE.AnimationClip): number {
   const mixer = new THREE.AnimationMixer(scene), act = mixer.clipAction(clip); act.play()
@@ -123,74 +114,20 @@ function strideRolled(scene: THREE.Object3D, clip: THREE.AnimationClip): number 
 /** the Universal Animation Library's walks, jog and everyday actions (Quaternius, CC0), retargeted onto LIFE's skeleton
  *  (`scripts/life/assets/ual-retarget.mjs`): never waited for. They join the clip set when they arrive, and a body that
  *  asked for one walks LIFE's own stride until then. */
-export const UAL_GAITS = ['ual_walk', 'ual_walk_formal', 'ual_jog'] as const
+export const UAL_GAITS = ['ual_walk', 'ual_walk_formal'] as const
 /** the player's own steps, captured from real people (CMU; `scripts/life/assets/cmu-retarget.mjs`) */
 export const CMU_GAITS = ['cmu_stride', 'cmu_run'] as const
 const GAITS: readonly string[] = [...UAL_GAITS, ...CMU_GAITS]
 function loadUal(cs: ClipSet): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve()
   return Promise.all(['clips/cmu.glb', 'clips/ual.glb'].map(f => loader().loadAsync(ASSET_BASE + f).then(g => {
-    for (const a of g.animations) { cs.clips.set(a.name, a); if (GAITS.includes(a.name)) cs.gaits.set(a.name, {len: (CMU_GAITS as readonly string[]).includes(a.name) ? strideRolled(g.scene, a) : strideOf(g.scene, a), dur: a.duration}) }
+    for (const a of g.animations) { mendSeams(a); cs.clips.set(a.name, a); if (GAITS.includes(a.name)) cs.gaits.set(a.name, {len: strideRolled(g.scene, a), dur: a.duration}) }
   }).catch(() => { /* a body walks its own stride */ }))).then(() => undefined)
 }
 
 /** skin that is alive at dusk, eyes that are wet, teeth that are not black: once per character, shared by every clone */
 /** the optional pieces inside a body (manifest `accessories`): hidden on load; a person shows the ones he wears (`human.ts`) */
 export const isAccessory = (name: string) => name.startsWith('Acc_') || name === 'Hair2' || name === 'Hair_hat'
-/** The short-trouser friend export has the long-trouser body mask.
- * Bridge the missing knee/calf only when that mask is actually present.
- * Bind the patch to the existing bones, without modifying shared clips or textures.
- */
-function mendFriend(scene: THREE.Object3D, skirt=false) {
-  const body = scene.getObjectByName('Body') as THREE.SkinnedMesh | undefined
-  if (!body?.isSkinnedMesh || scene.getObjectByName('KneeSocks')) return
-  scene.updateMatrixWorld(true)
-  const point = new THREE.Vector3()
-  for (let i = 0; i < body.geometry.attributes.position!.count; i++) {
-    body.getVertexPosition(i, point)
-    if (!skirt && point.y > .235 && point.y < .32) return
-    if (skirt && point.y > .37 && point.y < .41) return
-  }
-  const bones = body.skeleton.bones
-  const p: number[] = [], indices: number[] = [], weights: number[] = [], tris: number[] = [], colours: number[] = []
-  const rings = [
-    // fraction ankle to knee, radius, thigh influence
-    [.21, .033, 0], [.35, .036, 0], [.53, .044, 0], [.68, .046, 0],
-    [.76, .045, 0], [.78, .047, 0], [.80, .047, 0], [.81, .043, 0],
-    [.91, .043, .12], [1, .047, .5], [1.12, .05, .86], [1.36, .053, 1],
-  ] as const
-  const sides = 14
-  for (const side of ['l', 'r']) {
-    const [foot, calf, thigh] = ['foot', 'calf', 'thigh'].map(name => bones.findIndex(b => b.name === name + '_' + side)) as [number, number, number]
-    if (foot < 0 || calf < 0 || thigh < 0) return
-    const ankle = bones[foot]!.getWorldPosition(new THREE.Vector3()), knee = bones[calf]!.getWorldPosition(new THREE.Vector3())
-    const hip = bones[thigh]!.getWorldPosition(new THREE.Vector3())
-    const base = p.length / 3
-    rings.forEach(([h, radius, w], i) => {
-      const centre = h <= 1 ? ankle.clone().lerp(knee, h) : knee.clone().lerp(hip, h - 1)
-      const colour = new THREE.Color(skirt ? '#534544' : h > .80 ? '#b77856' : h === .78 ? '#423d40' : '#dedbd0')
-      for (let j = 0; j < sides; j++) {
-        const angle = j * Math.PI * 2 / sides
-        p.push(centre.x + Math.cos(angle) * radius * (skirt ? 1.17 : 1), centre.y, centre.z + Math.sin(angle) * radius * (skirt ? 1.17 : 1))
-        indices.push(calf, thigh, 0, 0); weights.push(1 - w, w, 0, 0)
-        colours.push(colour.r, colour.g, colour.b)
-        if (!i) continue
-        const a = base + (i - 1) * sides + j, b = base + (i - 1) * sides + (j + 1) % sides
-        tris.push(a, a + sides, b, b, a + sides, b + sides)
-      }
-    })
-  }
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3))
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3))
-  geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(indices, 4))
-  geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weights, 4))
-  geometry.setIndex(tris); geometry.computeVertexNormals()
-  const socks = new THREE.SkinnedMesh(geometry, new THREE.MeshStandardMaterial({vertexColors: true, roughness: .88}))
-  socks.name = 'KneeSocks'
-  socks.bind(new THREE.Skeleton(bones.slice()))
-  scene.add(socks)
-}
 
 function dress(scene: THREE.Object3D, hi = false): void {
   const seen = new Set<THREE.Material>()
@@ -259,10 +196,10 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = fal
     p = Promise.all([loadForDevice(loader(), url).catch(() => loader().loadAsync(url)), loadClips(), manifest()]).then(([g, cs, m]) => {
       const row = m.assets.find(a => a.id === id) ?? (look ? m.assets.find(a => a.id === (look.role === 'father' ? 'father' : look.age < 13 ? 'boy' : look.age < 19 ? 'teen' : look.role === 'mother' ? 'mother' : 'father')) : undefined)
       const hip = row?.hipHeight ?? 0.95, height = row?.height ?? 1.75, k = hip / cs.hip
-      if (!lod && id === 'look-friend') mendFriend(g.scene)
       if (!lod && id === 'look-hta-neighbour') batyaCurls(g.scene)
-      if (!lod && (id==='look-hta-neighbour'||id==='look-neighbour')) mendFriend(g.scene,true)
       if (!lod) dress(g.scene, hi)
+      try { wholeLegs(g.scene) } catch (e) { console.warn('legs', id, e) }
+      try { easeCloth(g.scene) } catch (e) { console.warn('cloth', id, e) } // (a body whose cloth cannot be read wears it as it was built)
       const made = new Map<string, THREE.AnimationClip | null>()
       const clip = (name: string, layer: Layer) => {
         const key = name + '.' + layer
@@ -270,7 +207,8 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = fal
         const src = cs.clips.get(name)
         let out: THREE.AnimationClip | null = null
         if (src) {
-          const tracks = src.tracks.filter(t => { const lo = LOWER.test(t.name); return layer === 'full' || (layer === 'lo' ? lo : layer === 'arms' ? !lo && !HEAD.test(t.name) : !lo) })
+          // (the fingers are laid after the clips, fingers.ts: the clips' own were a splayed fan)
+          const tracks = src.tracks.filter(t => { if (FINGER.test(t.name) && !name.startsWith('hand_')) return false; const lo = LOWER.test(t.name); return layer === 'full' || (layer === 'lo' ? lo : layer === 'arms' ? !lo && !HEAD.test(t.name) : !lo) })
             // a man who calls somebody over lifts one hand: the clip throws up both, so the left arm stays where it hangs
             .map(t => { const h = name === 'wave' && LEFT_ARM.test(t.name) ? cs.clips.get('idle')?.tracks.find(x => x.name === t.name) : null; if (!h) return t; const c = h.clone(), n = h.getValueSize(); c.times = new Float32Array([0, src.duration]); c.values = new Float32Array([...h.values.slice(0, n), ...h.values.slice(0, n)]); return c })
             .map(t => { if (t.name !== 'pelvis.position') return t; const c = t.clone(); for (let i = 0; i < c.values.length; i++) c.values[i]! *= k; return c })
