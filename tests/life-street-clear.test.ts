@@ -3,7 +3,7 @@ import {afterAll, beforeAll, describe, expect, it} from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import * as THREE from 'three'
-import type {District} from '@/lib/life/hood/district/build'
+import {standsIn, type District} from '@/lib/life/hood/district/build'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {onRoad} from '@/lib/life/hood/district/footprints'
 import {homeCar, roadsOf} from '@/lib/life/hood/drive'
@@ -42,7 +42,7 @@ const foot = (i: Item): Foot => { const s = i.kind === 'pole' ? [0.3, 0.3] : STU
 describe('LIFE · nothing stands in a wall', () => {
   for (const [club, years] of [['hapoel-tel-aviv', [1984, 1999]], ['panathinaikos', [1984, 2004]]] as const) for (const year of years) it(`${club} ${year}`, async () => {
     const {d, cars, things, level} = await dressed(club, year); expect(cars.length).toBeGreaterThan(200); expect(things.length).toBeGreaterThan(300)
-    const city = level.hood!.city!, houses = wallsOf({...d, buildings: d.buildings.filter(b => !b.y || b.y <= year || b.h < 21)}, city.lots, homeAt(level.hood!.home)), say = (i: Item) => `${i.kind} ${i.x.toFixed(1)},${i.z.toFixed(1)}`
+    const city = level.hood!.city!, houses = wallsOf({...d, buildings: d.buildings.filter(b => standsIn(b, year))}, city.lots, homeAt(level.hood!.home)), say = (i: Item) => `${i.kind} ${i.x.toFixed(1)},${i.z.toFixed(1)}`
     expect([...cars, ...things].filter(i => inWall(houses, foot(i))).map(say)).toEqual([])
     // (the car being mended is worked on from the road)
     expect(things.filter(t => t.kind !== 'set-garage' && onRoad(d, t.x, t.z, 0)).map(say)).toEqual([])

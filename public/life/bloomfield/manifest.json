@@ -8,13 +8,13 @@
   "encode-webp"
  ],
  "brands": "none: the boards are plain or the club's cloth; no company's name or mark",
- "deyellowedTexels": 17995,
- "bytes": 4941404,
+ "deyellowedTexels": 22522,
+ "bytes": 5127832,
  "files": [
   {
    "file": "inside-terrace.glb",
-   "bytes": 1075148,
-   "sha256": "75d0efcadc16bec26c849533b70edb6b23f65f633871ddb18fe397c9d81afa60",
+   "bytes": 1072264,
+   "sha256": "be4b187ce54ff8ac99c3a615ab4c789de2a0bf8317645ed5d7a3e886b6dac816",
    "triangles": 59740,
    "nodes": {
     "bowl.mesh": 540,
@@ -37,8 +37,8 @@
   },
   {
    "file": "inside-seats.glb",
-   "bytes": 1364720,
-   "sha256": "32b8c288997535c0bf24c25384e25819593e3b8bc84d96e986d91499aa73fb6b",
+   "bytes": 1362216,
+   "sha256": "290c2796b549cd919d99821afd813dfaa62b4227d1fa35f558c788385846b3d6",
    "triangles": 71738,
    "nodes": {
     "bowl.trim": 30058,
@@ -56,9 +56,9 @@
   },
   {
    "file": "outside.glb",
-   "bytes": 669104,
-   "sha256": "af023fb6ab0491c5f3d7b7002c84dc62685d2d5aedb2d07da829760d522bff0b",
-   "triangles": 34654,
+   "bytes": 865696,
+   "sha256": "2bf53f69fb0b92c3b5686401da9050a6057f57c3930fe2587c53c98a5bd65c7e",
+   "triangles": 45964,
    "nodes": {
     "board.trim": 780,
     "mast-late.lamp": 1080,
@@ -67,7 +67,7 @@
     "mast-old.trim": 2624,
     "out.cut": 186,
     "out.trim": 13572,
-    "out-doors.trim": 232,
+    "out-doors.trim": 11542,
     "rail-red-desk.trim": 284,
     "rail-red-lite.trim": 148,
     "rail-white-desk.trim": 316,
@@ -80,8 +80,8 @@
   },
   {
    "file": "matchday.glb",
-   "bytes": 240264,
-   "sha256": "c9e8c814372ac79536d59ccbdf34e171450b7cfc4a40cd59a772979175fe7547",
+   "bytes": 235488,
+   "sha256": "52644065d29a5ba7bb9f6bdf4752170649d1bf623b12990f255fbb333dd4ce13",
    "triangles": 16322,
    "nodes": {
     "cart.day": 1776,

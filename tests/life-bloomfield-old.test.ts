@@ -8,7 +8,9 @@ import {oldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {BLOOMFIELD_SEATS, farRows, oldBloomfieldSlots, oldGatePeople, ownRows, toStand, turnStand} from '@/lib/life/hood/bloomfield/slots'
 import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {bearingIn} from '@/lib/life/hood/district/standGates'
-import {PropertyBinding} from 'three'
+import {Box3, Matrix4, Mesh, PropertyBinding, Vector3} from 'three'
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {nodeName} from '@/lib/life/rush-render/look/bloomfieldAsset'
 import {dayShows, HIDDEN, outsideShows} from '@/lib/life/rush-render/look/bloomfieldOld'
 import PLAN from '@/lib/life/hood/bloomfield/plan.json'
@@ -81,6 +83,21 @@ describe('the two ends he watches from', () => {
   it('is laid on the street the way the district is turned', () => {
     const city = JSON.parse(read('public/life/city/hapoel-tel-aviv.json')) as {turn: number; groundShape: {x: number; z: number}[]}, p = outsidePlace(city.groundShape, city.turn), e = bearingIn(city.turn, 90)
     expect(Math.cos(p.ry)).toBeCloseTo(e.x, 5); expect(-Math.sin(p.ry)).toBeCloseTo(e.z, 5) // the model's +x (east) turned about y
+  })
+  it('stands with a pier on each side of the way in, and none in it', async () => {
+    const city = JSON.parse(read('public/life/city/hapoel-tel-aviv.json')) as {turn: number; groundShape: {x: number; z: number}[]; rooms: {id: string; door: {x: number; z: number}}[]}, p = outsidePlace(city.groundShape, city.turn), door = city.rooms.find(r => r.id === 'ground')!.door
+    // the shapes only: the pictures are taken off, node has no way to read them
+    const b = readFileSync(join(ROOT, 'public/life/bloomfield/outside.glb')), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n).toString('utf8')) as Record<string, unknown> & {materials?: unknown[]}
+    delete j.textures; delete j.images; j.materials = (j.materials ?? []).map(() => ({}))
+    let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 32)]); const rest = b.subarray(20 + n), head = Buffer.alloc(20)
+    head.writeUInt32LE(0x46546c67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(20 + js.length + rest.length, 8); head.writeUInt32LE(js.length, 12); head.writeUInt32LE(0x4e4f534a, 16)
+    const all = Buffer.concat([head, js, rest]), l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder)
+    const g = await l.parseAsync(all.buffer.slice(all.byteOffset, all.byteOffset + all.byteLength) as ArrayBuffer, '')
+    g.scene.updateMatrixWorld(true); const world = new Matrix4().makeRotationY(p.ry).setPosition(p.x, 0, p.z), xs: number[] = [], v = new Vector3()
+    // the feet of the piers, in front of the wall, up to where their paint ends
+    const at = new Box3(new Vector3(door.x - 5, 0.1, door.z - 5), new Vector3(door.x + 5, 2.8, door.z + 1))
+    g.scene.traverse(o => { if (!(o instanceof Mesh) || !/^outtrim/.test(o.name)) return; const q = o.geometry.getAttribute('position'); for (let i = 0; i < q.count; i++) if (at.containsPoint(v.fromBufferAttribute(q, i).applyMatrix4(o.matrixWorld).applyMatrix4(world))) xs.push(v.x - door.x) })
+    expect(xs.some(x => x < -2.8)).toBe(true); expect(xs.some(x => x > 2.8)).toBe(true); expect(xs.filter(x => Math.abs(x) < 2.6)).toEqual([])
   })
 })
 
