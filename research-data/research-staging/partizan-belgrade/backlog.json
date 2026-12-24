@@ -48,6 +48,14 @@
   "owner": null
  },
  {
+  "id": "blocked-nft-partizan-/club/2156/1963/Partizan_Beograd.html",
+  "priority": "P2",
+  "task": "National Football Teams: /club/2156/1963/Partizan_Beograd.html answered 301 (Redirect to /club/2156/1963_1/Partizan_Beograd.html — the same origin — not followed). Recorded as a gap — not bypassed.",
+  "taskHe": "National Football Teams: /club/2156/1963/Partizan_Beograd.html חסום (301). נרשם כפער — לא עוקפים.",
+  "status": "queued",
+  "owner": null
+ },
+ {
   "id": "limit-nft-partizan-0",
   "priority": "P3",
   "task": "Lists national-team players by club season only: a listing is not an appearance and not a full squad.",

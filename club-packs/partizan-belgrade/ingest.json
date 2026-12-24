@@ -1,11 +1,12 @@
 {
-  "names": [
-    "Partizan",
-    "FK Partizan",
-    "Partizan Belgrade",
-    "Партизан",
-    "פרטיזן בלגרד"
-  ],
-  "country": "SRB",
-  "uefaTeamId": "50162"
+ "names": [
+  "Partizan",
+  "FK Partizan",
+  "Partizan Belgrade",
+  "Партизан",
+  "פרטיזן בלגרד"
+ ],
+ "country": "SRB",
+ "uefaTeamId": "50162",
+ "scores365Id": 5437
 }
