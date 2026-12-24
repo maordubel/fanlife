@@ -223,12 +223,12 @@ def quality(f, k, parts, inside):
     return float(q), why
 
 
-def look(rgb, full=True):
+def look(rgb, which=0):
     """find, turn, cut and judge one picture: a dict, or None when there is no face in it"""
     fs = find(rgb)
     if not fs or fs[0]['score'] < .6:
         return None
-    f = fs[0]
+    f = fs[min(which, len(fs) - 1)]          # a reviewer may say it is another face on the picture
     im, inside, M, k = upright(rgb, f)
     parts = parse(im)
     q, why = quality(f, k, parts, inside)
@@ -258,6 +258,12 @@ def head(card):
     loud = np.hypot(ab[..., 0], ab[..., 1]) > 34      # a red seat, a green board above his hair is not his hat
     a = np.clip(parts[HEAD].sum(0) - parts[HAT] * loud, 0, 1)
     solid = (a > .5).astype(np.uint8)
+    if s.get('dome'):             # a reviewer drew where his hair ends: [left, right, top] from between his eyes, in face heights
+        lo, hi, up = (v * FACE for v in s['dome'])
+        yy, xx = np.mgrid[0:SIDE, 0:SIDE].astype(np.float32)
+        dx, dy = xx - SIDE / 2, SIDE * .45 - yy
+        past = (dx < -lo) | (dx > hi) | ((dy > 0) & ((dx - (hi - lo) / 2) ** 2 / ((hi + lo) / 2) ** 2 + (dy / up) ** 2 > 1))
+        solid[past & ((parts[[1, 7, 8, 9, 10]].sum(0) < .4) | (dy > FACE * .36))] = 0   # his cheeks and his ears are never cut
     solid = cv2.morphologyEx(solid, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     n, lab, st, _ = cv2.connectedComponentsWithStats(solid)
     if n < 2:

@@ -108,6 +108,8 @@ def jobs(pack, life, photos=None, supergol=None):
                         'file': f"/album/life/{club}/{m['key']}.webp", 'pics': [(str(pic), 'photo' if info.get('photo') else 'painted', 1)]})
     for j in out:
         c = casting.get(j['key'])
+        if c:
+            j['dome'], j['face'] = c.get('dome'), c.get('face', 0)
         if c and c.get('none'):
             j['pics'] = [p for p in j['pics'] if p[1] == 'painted']
         if c and c.get('cards'):          # his cards, filed in the archive under another entry of the same man
@@ -158,7 +160,7 @@ def main():
             for path, title, w in j['pics'][:7]:
                 try:
                     im = Image.open(path)
-                    k = H.look(H.flat(im))
+                    k = H.look(H.flat(im), j.get('face', 0))
                 except Exception as e:  # noqa: BLE001
                     print(j['key'], 'picture failed', path, str(e)[:100], flush=True)
                     continue
@@ -172,7 +174,7 @@ def main():
                 continue
             _, k, path, title = best
             try:
-                h = H.head(k)
+                h = H.head({**k, 'dome': j.get('dome')})
                 got = C._dressed(h, j['kit'], pg, None, ink=.34) if h else None
             except Exception as e:  # noqa: BLE001
                 got = None
