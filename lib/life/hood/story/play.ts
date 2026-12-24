@@ -248,6 +248,8 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   const m = missionById(play.plan.split('/')[0]!)
   const j = run.level.hood!.jobs[0]
   if (!m?.complication || !j) return null
+  // a turn about the game waits for the game (`act:<mission>`: how it went, or that he would not)
+  if (m.turnAfterGame && play.state.flags[`act:${m.id}`] === undefined) return null
   return run.sim.step > j.from && run.sim.step < j.from + j.steps ? m : null
 }
 

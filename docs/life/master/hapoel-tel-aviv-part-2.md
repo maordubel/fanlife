@@ -8543,7 +8543,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.roof.owe`: “In the notebook”
 - `story.act3d.call.roof.oy`: “Oyyy!”
 - `story.act3d.call.roof.past`: “Past him!”
-- `story.act3d.call.roof.roar`: “The building jumps!”
+- `story.act3d.call.roof.roar`: “The whole building is up!”
 - `story.act3d.call.roof.shared`: “Between the two of you”
 - `story.act3d.call.roof.slip`: “Slipped!”
 - `story.act3d.call.roof.what`: “What? What happened?”
@@ -8720,7 +8720,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.frisk.say.groin`: “There? Walk normally. Normally!”
 - `story.act3d.frisk.say.in`: “You’re mad. You’re completely mad!”
 - `story.act3d.frisk.say.neck`: “Under the collar. Don’t nod.”
-- `story.act3d.frisk.say.open`: “He checks everyone tonight. Where are you putting it?”
+- `story.act3d.frisk.say.open`: “He checks everyone. Where will you hide it?”
 - `story.act3d.frisk.say.pocket`: “In your pocket. Like the keys.”
 - `story.act3d.frisk.say.seat`: “Back there? You’re not sitting till May.”
 - `story.act3d.frisk.say.shoes`: “Nice shoes. Go on.”
@@ -8932,9 +8932,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.ride.tale.5.b`: “Only of going home without you.”
 - `story.act3d.roof.ctl.leave`: “Let go. Run down to hear”
 - `story.act3d.roof.ctl.owe`: “Put it on my name”
+- `story.act3d.roof.ctl.past`: “Jump past”
 - `story.act3d.roof.ctl.run`: “Run”
 - `story.act3d.roof.ctl.swap`: “Give him the cable”
-- `story.act3d.roof.ctl.word`: “They’re all waiting down there”
+- `story.act3d.roof.ctl.word`: “They’re waiting for me”
 - `story.act3d.roof.goal.climb`: “Hand over hand. Do not look down”
 - `story.act3d.roof.goal.dark`: “Dark. Run by what you saw”
 - `story.act3d.roof.goal.done`: “That is the whistle”
@@ -8949,11 +8950,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.roof.goal.take`: “You are the aerial. Thumb on the light”
 - `story.act3d.roof.goal.toll`: “He takes a coin a flat. Owe, talk, or jump past him”
 - `story.act3d.roof.hint`: “Two buildings. One radio. You.”
-- `story.act3d.roof.say.give`: “Give it a minute. You’re shaking.”
+- `story.act3d.roof.say.give`: “Give it here a minute. You’re shaking.”
 - `story.act3d.roof.say.hang`: “Don’t move. Don’t. Give me the hand.”
-- `story.act3d.roof.say.hole`: “There is a way in, over there. Remember it.”
-- `story.act3d.roof.say.mine`: “I’ve got it. If you tell anyone, you’re dead.”
-- `story.act3d.roof.say.neighbour`: “From below: “A bit left! No! The other left!””
+- `story.act3d.roof.say.hole`: “A way in, over there. Remember it.”
+- `story.act3d.roof.say.mine`: “Got it. Tell anyone and you’re dead.”
+- `story.act3d.roof.say.neighbour`: “Below: “Left! No! The other left!””
 - `story.act3d.roof.say.owe`: “Fine. I’ll write it down.” He really does.”
 - `story.act3d.roof.say.past`: “Are you crazy?! Come here!”
 - `story.act3d.roof.say.pulled`: “That goes in the notebook too.”
@@ -10061,6 +10062,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.last.station`: “You know which hut on the road it was. You know what he said there. It is written now.”
 - `story.mem.last.tray`: “Nobody at the table remembers the score. Everybody remembers the man with the tray.”
 - `story.mem.last.young`: “A grown man shakes your hand. “I asked you at the door of a bus once. You said come up.””
+- `story.mem.roof.owe`: “The one from the roof is by the stairs. He still has the notebook, and you are still in it.”
+- `story.mem.roof.past`: “The one from the roof is by the stairs. He holds out a hand, just in case.”
+- `story.mem.roof.word`: “The one from the roof is by the stairs, on his own. He nods to you, once.”
 - `story.mem.seat.child`: “They found the rail from Dad’s seat. He made them tell him twice.”
 - `story.mem.seat.empty`: “The seat you keep for Dad is the only one nobody stands on. He heard it all on the radio.”
 - `story.mem.seat.scarf`: “His scarf was on the seat beside you. It went up with everybody else. He rang before you were out of the ground.”

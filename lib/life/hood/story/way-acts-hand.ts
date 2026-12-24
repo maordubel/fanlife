@@ -60,7 +60,7 @@ const HAND: Readonly<Record<string, string>> = {
   'local-aek/small-pen': 'ticket-desk programme-hunt', 'found-whistle/the-team-sheet': 'ticket-desk programme-hunt', 
   'agent-last-chair/declare': 'ticket-desk three-yeses', 'street-two-witnesses/two-calendars': 'kit-detective ticket-desk', 'm24-two-tickets/knock': 'ticket-desk pocket-check', 
   // the telephone, and the radio
-  'dads-last-away/call-the-old-crew': 'phone-call three-yeses', 'the-key/call-them-in': 'phone-call', 'nobody-went-home/ring-them': 'phone-call find-my-people', 'f23-not-kept/call': 'phone-call',
+  'dads-last-away/call-the-old-crew': 'phone-call', 'the-key/call-them-in': 'phone-call', 'nobody-went-home/ring-them': 'phone-call find-my-people', 'f23-not-kept/call': 'phone-call',
   'r-way-s3/the-phone': 'phone-call coin-count', 'pao-call-me/wait-call': 'phone-call radio-dial', 'fen-unsent/call-now': 'phone-call', 'street-taxi/call-home': 'phone-call coin-count', 'raj-two-sides/relay': 'phone-call',
   'fen-breaths/hand-the-line': 'phone-call keepsake-give', 'sponsor-second/step-outside': 'concourse-walk', 'hall-on-air/walking': 'phone-call four-journeys', 'away-the-list/both-riders': 'phone-call three-yeses',
   'the-drift/his-door': 'phone-call four-journeys', 'ul08-loud-one/repair': 'three-yeses phone-call', 'ul08-loud-one/own': 'keepsake-give phone-call', 'r-abroad-s3/the-old-crowd': 'cup-table', 

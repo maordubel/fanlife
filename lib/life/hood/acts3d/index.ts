@@ -80,7 +80,7 @@ export function framed(c: ArenaCam, aspect: number, center: {x: number; y: numbe
 }
 
 export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}; /** the film's lens while one is on (film.ts), and the place's sound */ film?: ArenaCam | null; /** seconds into the entry film, while it is on */ filmT?: number; air?: ArenaFrame['air']}): ArenaFrame {
-  const d = def3d(s.act), cam = lensOf(s, o.aspect, o.center), hero = d.hero(s)
+  const d = def3d(s.act), /* (with less motion the roof's lens neither flickers with the lightning nor widens with the run) */ cam = lensOf(o.still && s.kind === 'roof' ? {...s, strikes: [], speed: 0} as Act3dState : s, o.aspect, o.center), hero = d.hero(s)
   // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
   // (a place of its own is cut to, not walked to: there he is already at his mark, or on his saddle)
   // (nor does he walk in beside a stack that is already in his arms)
