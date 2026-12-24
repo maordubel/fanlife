@@ -27,6 +27,8 @@ for (const id of ['hapoel-tel-aviv', 'panathinaikos']) describe(`${id}: where he
     const r = Object.values(h.home!.rooms)[0]!; expect(noRideAt(h, (r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2)).toBe('inside')
     const free = {x: d.streets[0]!.p[0]!.x, z: d.streets[0]!.p[0]!.z}
     expect(noRide(h, {...free, holding: true, company: false})).toBe('hands'); expect(noRide(h, {...free, holding: false, company: true})).toBe('company'); expect(noRide(h, {...free, holding: false, company: false})).toBeNull()
+    // along the edge he does not get on and off: once off, he is clear of the gate before he is on it again
+    expect(noRide(h, {x, z: s.wallZ + 6, holding: false, company: false})).toBeNull(); expect(noRide(h, {x, z: s.wallZ + 6, holding: false, company: false, off: true})).toBe('gate')
     const marks = noRideMarks(h); expect(marks.filter(m => m.why === 'gate')).toHaveLength(1); expect(marks.length).toBeLessThan(12)
   })
   it('a street run: Run held on the bicycle is faster, and back to the town pace when it is let go', () => {

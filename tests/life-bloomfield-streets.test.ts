@@ -2,6 +2,9 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {inPoly, nearestOn, standsIn, type DBuilding, type District} from '@/lib/life/hood/district/build'
+import {behindFront, setGroundYear} from '@/lib/life/hood/district/footprints'
+import {cityLevel} from '@/lib/life/hood/district/level'
+import {hoodLevel} from '@/lib/life/hood/level'
 
 const d = JSON.parse(readFileSync('public/life/city/hapoel-tel-aviv.json', 'utf8')) as District
 const mid = (b: DBuilding) => ({x: b.p.reduce((s, q) => s + q.x, 0) / b.p.length, z: b.p.reduce((s, q) => s + q.z, 0) / b.p.length})
@@ -27,6 +30,14 @@ describe('the streets round Bloomfield', () => {
     const later = d.buildings.find(b => b.id === 71210)!; expect([standsIn(later, 1986), standsIn(later, 2020)]).toEqual([false, true])
     const gone = d.buildings.filter(b => b.to); expect(gone.length).toBeGreaterThan(12)
     for (const b of gone) expect([standsIn(b, 1986), standsIn(b, 2020)]).toEqual([true, false])
+  })
+  it('is no wall where nothing is drawn: a shed that is gone is walked over, and stood in his childhood', () => {
+    const city = cityLevel(hoodLevel({id: 'hapoel-tel-aviv', skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1976} as never, 1), d, 1).hood!.city!.district
+    const solid = (b: DBuilding) => { const m = mid(b); return behindFront(city, m.x, m.z) }, gone = city.buildings.filter(b => b.to), later = city.buildings.find(b => b.real && b.y && b.y > 1990 && !city.buildings.some(q => q !== b && inPoly(q.p, mid(b))))!
+    setGroundYear(city, 1986); const then = gone.filter(solid); expect(then.length).toBeGreaterThan(12); expect(solid(later)).toBe(false)
+    setGroundYear(city, 2020); expect(solid(later)).toBe(true)
+    for (const b of then) { const m = mid(b); if (!city.buildings.some(q => !q.to && inPoly(q.p, m))) expect(solid(b), String(b.id)).toBe(false) }
+    setGroundYear(city, null)
   })
   it('leaves every street its width', () => {
     for (const b of near(170)) for (const s of d.streets) if (s.road > 0) for (const q of b.p) expect(nearestOn(s.p, q).d, `${b.id} in ${s.name}`).toBeGreaterThan(s.road / 2)

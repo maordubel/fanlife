@@ -1,5 +1,5 @@
-import {BUS,cumOf,shelterOf,wayAt} from './bus'
-import {inPoly, type District} from './build'
+import {BUS,busAt,cumOf,shelterOf,wayAt} from './bus'
+import {inPoly, standsIn, type DBuilding, type District} from './build'
 import type {Rect} from '@/lib/life/rush/level'
 type V={x:number;z:number}
 // A building edge can cut through a yard even if every vertex is outside it.
@@ -18,9 +18,12 @@ export function crossesLot(poly:V[], lot:Rect) {
 }
 
 // No triangles, meshes or scene traversal in the movement loop.
-type Index = Map<number,V[][]>
+type Index = Map<number,DBuilding[]>
 const indices=new WeakMap<District,Index>()
 const cell=(v:number)=>Math.floor(v/20)
+/** the year of the story the street is dressed for: a house not built yet, or already gone, is no wall either (the picture hides it) */
+const years=new WeakMap<District,number>()
+export function setGroundYear(d:District,year:number|null|undefined){ if(year==null) years.delete(d); else years.set(d,year) }
 export function prepareFronts(d:District,lots:Rect[]) {
   const index:Index=new Map()
   const clear=lots.concat(d.rooms.map(({door:p})=>({x0:p.x-1.6,x1:p.x+1.6,z0:p.z-1.6,z1:p.z+1.6})))
@@ -33,7 +36,8 @@ export function prepareFronts(d:District,lots:Rect[]) {
       clear.push({x0:p.x-1.6,x1:p.x+1.6,z0:p.z-1.6,z1:p.z+1.6})
     }
   }
-  d.buildings=d.buildings.filter(({p})=>{
+  d.buildings=d.buildings.filter(bl=>{
+    const {p}=bl
     if(p.length<3) return false
     const xs=p.map(q=>q.x),zs=p.map(q=>q.z)
     const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...zs),b=Math.max(...zs)
@@ -44,8 +48,8 @@ export function prepareFronts(d:District,lots:Rect[]) {
     for(let i=cell(l-.22);i<=cell(r+.22);i++) for(let j=cell(t-.22);j<=cell(b+.22);j++){
       const key=i*65536+j
       const bucket=index.get(key)
-      if(bucket) bucket.push(p)
-      else index.set(key,[p])
+      if(bucket) bucket.push(bl)
+      else index.set(key,[bl])
     }
     return true
   })
@@ -54,7 +58,10 @@ export function prepareFronts(d:District,lots:Rect[]) {
 export function behindFront(d:District,x:number,z:number){
   const bucket=indices.get(d)?.get(cell(x)*65536+cell(z))
   if(!bucket) return false
-  for(const p of bucket){
+  const year=years.get(d)
+  for(const bl of bucket){
+    if(year!==undefined && !standsIn(bl,year)) continue
+    const p=bl.p
     let inside=false
     for(let i=0,j=p.length-1;i<p.length;j=i++){
       const a=p[j]!,b=p[i]!,dx=b.x-a.x,dz=b.z-a.z
@@ -287,6 +294,18 @@ export function openLand(d: District, x: number, z: number): boolean {
   if (o.land) { const s = coastSide(o, x, z); if (s && s !== o.land) return false }
   return true
 }
+
+/**
+ * How far from the middle of the road the bus keeps, every eight metres of a ride: its own side where the road is wide, nearer
+ * the middle on a street with cars parked along both kerbs (it drove through them), eased from one to the next.
+ */
+const LANE = {every: 8, half: 1.3, parked: 2.1, from: 3.25} as const
+export function busLanes(d: District, line: V[], cum: number[]): number[] {
+  const n = Math.max(1, Math.ceil(cum[cum.length - 1]! / LANE.every)), raw: number[] = []
+  for (let i = 0; i <= n; i++) { const p = busAt(line, cum, i * LANE.every), half = onRoad(d, p.x, p.z, 0)?.over ?? 0; raw.push(Math.max(0, Math.min(BUS.lane, half - LANE.half - (half >= LANE.from ? LANE.parked : 0)))) }
+  return raw.map((_, i) => { const w = raw.slice(Math.max(0, i - 1), i + 2); return (Math.min(...w) + raw[i]!) / 2 })
+}
+export const laneAt = (lanes: readonly number[], u: number): number => { const q = Math.max(0, Math.min(lanes.length - 1, u / LANE.every)), i = Math.min(lanes.length - 2, Math.floor(q)); return lanes.length < 2 ? lanes[0] ?? BUS.lane : lanes[i]! + (lanes[i + 1]! - lanes[i]!) * (q - i) }
 
 /**
  * Where each bus stop's shelter stands (GIS audit, 20.12.2026: shelters on the far side of the road from the real stop,

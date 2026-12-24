@@ -16,7 +16,7 @@ import {standsIn, type District, type DBuilding} from '@/lib/life/hood/district/
 import {shedRoofs} from './shedRoofs'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
-import {busAt, lineStops, wayAt} from '../../hood/district/bus'
+import {BUS, busAt, lineStops, wayAt} from '../../hood/district/bus'
 import {frontage, atEntrance as atDoorGap, leoforos} from './frontage'
 import {cutWay} from './cutWay'
 import {leoforosParts, leoforosSigns, wallSpots, type WallSpot} from './leoforosOutside'
@@ -38,7 +38,7 @@ import {createThings, thingFor, type Spot, type StreetThings, type ThingUse} fro
 import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
 import {corners as footCorners, doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
-import {addSolids, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
+import {addSolids, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
 import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
@@ -179,13 +179,13 @@ export function cityGlowTexture(){
 }
 
 /** where the bus is while he rides it: its own road over the map (district/bus.ts → lineOf), the metres done, the lens's height */
-export type BusRide = {line: V[]; cum: number[]; u: number; k?: number}
+export type BusRide = {line: V[]; cum: number[]; u: number; k?: number; /** how far from the road's middle it keeps here (footprints.ts busLanes) */ lane?: number}
 export type DistrictDress = {/** the houses' own fronts are up (or will not come) */ fronts?: Promise<void>; setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the real cars, parked, driving and on the bus's line (fleet.ts) */ fleet: Fleet; /** what stands on the pavement (things.ts) */ things: StreetThings; /** the cars and the things at the detail this lens earns: once a frame, after the lens is placed */ view(cam: THREE.Camera): void; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: BusRide | null, player?: V, delta?: number): void; /** small static batches leave the lens past the distance they read at (`update` does it from the player) */ cull(eye: V): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
   // the sim's own district (the level's, not the year-filtered copy below) at the end
-  const simDistrict = x.district; SOLIDS = []; DISTRICT = x.district
+  const simDistrict = x.district; setGroundYear(simDistrict, x.year); SOLIDS = []; DISTRICT = x.district
   const heights=localHeights[x.district.club]
   if (heights) {
     // Render-only overlay. Authoritative survey, storey and direct heights win.
@@ -580,7 +580,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   dressMarkings(x, G, d)
   x.cityTex = tex
   const profile=slopes[d.club]
-  if (profile) dressRelief(x,G,profile)
+  const relief = profile ? dressRelief(x,G,profile) : null
   dressSkyline(x, G, d)
   dressCharacter(x, G, d, lamps)
   if (x.seats) dressSeats(x, G, x.seats)
@@ -597,6 +597,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
   const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); cityKit?.update(eye) }
+  // the hills go dark with the hour, not with the kind of street it is (they stood navy blue at noon)
+  if (relief) { const was = setEvening; relief(x.night ? 1 : 0); setEvening = lit => { was?.(lit); relief(lit) } }
   if (cityKit) { const was = setEvening; setEvening = lit => { was?.(lit); cityKit.setEvening(lit) } }
   return {fronts: kitFronts, group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
@@ -1677,8 +1679,8 @@ const HAZE: Record<string, string> = {tlv: '#c9d6df', ath: '#c4cfd8', other: '#c
 function dressRelief(x: DistrictCtx, group: THREE.Group, slopes: readonly number[]) {
   const pos:number[]=[], colors:number[]=[], indices:number[]=[]
   const radius=SKY_REACH+60
-  const bottom=new THREE.Color(x.night?'#1a2636':'#b7c8d1')
-  const crest=new THREE.Color(x.night?'#202d42':x.town==='ath'?'#879aa8':'#a0adb1')
+  const bottom=new THREE.Color('#b7c8d1')
+  const crest=new THREE.Color(x.town==='ath'?'#879aa8':'#a0adb1'), dark=new THREE.Color('#202d42')
   for(let i=0;i<=360;i++){
     const a=i*Math.PI/180, px=Math.sin(a)*radius, pz=Math.cos(a)*radius
     const rise=radius*slopes[i%360]!/10000
@@ -1691,9 +1693,9 @@ function dressRelief(x: DistrictCtx, group: THREE.Group, slopes: readonly number
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3))
   geometry.setIndex(indices)
-  const ridge=new THREE.Mesh(geometry,x.keep(new THREE.MeshBasicMaterial({
-    vertexColors:true,side:THREE.DoubleSide,fog:false,depthWrite:false
-  })))
+  const paint=x.keep(new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,fog:false,depthWrite:false}))
+  paint.userData.dayFixed=true
+  const ridge=new THREE.Mesh(geometry,paint)
   ridge.name='district-copernicus-relief'
   ridge.frustumCulled=false
   ridge.renderOrder=-5
@@ -1702,6 +1704,8 @@ function dressRelief(x: DistrictCtx, group: THREE.Group, slopes: readonly number
     ridge.updateMatrixWorld(true)
   }
   group.add(ridge)
+  const at=(c:'r'|'g'|'b',lit:number)=>1+(dark[c]/crest[c]-1)*Math.max(0,Math.min(1,lit))
+  return (lit:number)=>{ paint.color.setRGB(at('r',lit),at('g',lit),at('b',lit)) }
 }
 
 function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
@@ -2001,7 +2005,8 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
     const k = (tt - l.t0) / ((l.t1 - l.t0) || 1), e = k * k * (3 - 2 * k)
     // while he rides, the bus is his: wherever the ride has it
     const back = !ride && l.u1 < l.u0, p = ride ? busAt(ride.line, ride.cum, ride.u) : at(l.u0 + (l.u1 - l.u0) * e), side = back ? -1 : 1, nx = Math.cos(p.ry), nz = -Math.sin(p.ry)
-    bus.position.set(p.x + nx * 2.2 * side, 0, p.z + nz * 2.2 * side); bus.rotation.y = p.ry + (back ? Math.PI : 0)
+    const off = (ride?.lane ?? BUS.lane) * side
+    bus.position.set(p.x + nx * off, 0, p.z + nz * off); bus.rotation.y = p.ry + (back ? Math.PI : 0)
     line2(bus.position.x, bus.position.z, bus.rotation.y)
   }
 }

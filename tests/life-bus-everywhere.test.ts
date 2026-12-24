@@ -3,7 +3,8 @@ import {describe, expect, it} from 'vitest'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import type {District} from '@/lib/life/hood/district/build'
-import {BUS, cumOf, lineOf, passed, rideFrom, rideTo, shelterOf} from '@/lib/life/hood/district/bus'
+import {busLanes, laneAt, onRoad} from '@/lib/life/hood/district/footprints'
+import {BUS, busAt, cumOf, lineOf, passed, rideFrom, rideTo, shelterOf} from '@/lib/life/hood/district/bus'
 import {WALK} from '@/lib/life/hood/district/busNet'
 import {stopNames} from '@/lib/life/hood/i18n/archive'
 import {overBus, roofsNear} from '@/lib/life/hood/cinema/drone'
@@ -29,6 +30,9 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) describe(`${club}: the 
   })
   it('offers the stop nearest the place he is after', () => { const g = d.rooms.find(r => r.id === 'ground')!.door, to = rideFrom(bus, 0, g, cum).to; expect(Math.hypot(at[to]!.x - g.x, at[to]!.z - g.z)).toBeCloseTo(near(g), 5) })
   it('names every stop, and no two alike', () => { const names = stopNames(bus.stops, 1997, (k, v) => k + (v?.n ?? '')); expect(names.every(Boolean)).toBe(true); expect(new Set(names).size).toBe(names.length); expect(names.some(n => /LRT/.test(n))).toBe(false); expect(names.some(n => /[Α-Ωα-ω]/.test(n))).toBe(false) })
+  it('drives inside its road, clear of the cars at the kerbs', () => { let out = 0, n = 0
+    for (let i = 0; i < bus.stops.length; i += 4) { const w = lineOf(bus, i, (i + 5) % bus.stops.length), l = busLanes(d, w.line, w.cum); for (let u = 6; u < w.cum.at(-1)! - 6; u += 6) { const off = laneAt(l, u), p = busAt(w.line, w.cum, u), half = onRoad(d, p.x, p.z, 0)?.over ?? 0; n++; if (half > 1.5 && off + 1.25 > half + 0.2) out++; if (half > 3.6 && half < 5 && off + 1.25 > half - 1.7) out++ } }
+    expect(out / n, `${out} of ${n}`).toBeLessThan(0.03) })
   it('never flies the lens through a house', () => { let n = 0, hits = 0
     for (let i = 0; i < bus.stops.length; i += 3) { const w = lineOf(bus, i, (i + 7) % bus.stops.length), end = w.cum.at(-1)!; for (let u = 4; u < end; u += 8) { const {at: eye} = overBus(w.line, w.cum, u, false, Math.min(1, Math.min(u, end - u) / (end / 4))); n++; if (roofsNear(d.buildings, eye, 2)(eye.x, eye.z, 0) > eye.y) hits++ } }
     expect(hits / n, `${hits} of ${n}`).toBeLessThan(0.02) })
