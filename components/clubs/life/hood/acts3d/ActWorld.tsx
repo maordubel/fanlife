@@ -43,6 +43,7 @@ import type {UpS} from '@/lib/life/hood/acts3d/shoulders'
 import type {RideS} from '@/lib/life/hood/acts3d/drive'
 import type {BusS} from '@/lib/life/hood/acts3d/bus'
 import type {RoofS} from '@/lib/life/hood/acts3d/roof'
+import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
 import {hud3d, stat3d, story3d, streak3d} from '@/lib/life/hood/acts3d/shell3d'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {airOf, entryFilm as entryFilmOf, exitOf, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
@@ -200,12 +201,15 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
   const how = s.kind === 'sneak' ? 'sneak.' + (s as SneakS).job : s.kind === 'convoy' ? 'convoy.' + ((s as ConvoyS).market ? 'market' : 'parade') : s.kind === 'march' ? 'march.' + (s as MarchS).way : s.kind
   // the one the end asked leads it; everybody else starts it from his row, under its own name (story/call.ts)
   const leads = s.kind === 'chant' && (s as ChantS).lead
-  const sw: W = (key, extra) => leads && key === `story.act.${act}.title` ? w(`story.act.${act}.lead.title`) : leads && key === introGoalKey(act) ? w(`story.act.${act}.lead.do`) : key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : s.kind === 'run' && key === 'story.act.' + act + '.title' ? w('story.act3d.title.run') : key === introGoalKey(act) ? w(`story.act3d.do.${act}${VARIANT[how] ? '.' + VARIANT[how] : ''}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : (key === `story.act.${act}.title` || key === `story.act.${act}.cut.2`) && VARIANT[how] ? w(`${key}.${VARIANT[how]}`) : w(key, extra)
+  // a variant's own line first (`<key>.<v>`), then the act's
+  const own = (key: string) => (v && `${key}.${v}` in ACTS3D_WORDS ? `${key}.${v}` : key)
+  const sw: W = (key, extra) => { const at = own(key === introGoalKey(act) ? `story.act3d.do.${act}` : key); return at.endsWith(`.${v}`) ? w(at, extra) : named(key, extra) }
+  const named: W = (key, extra) => leads && key === `story.act.${act}.title` ? w(`story.act.${act}.lead.title`) : leads && key === introGoalKey(act) ? w(`story.act.${act}.lead.do`) : key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : s.kind === 'run' && key === 'story.act.' + act + '.title' ? w('story.act3d.title.run') : key === introGoalKey(act) ? w(`story.act3d.do.${act}${VARIANT[how] ? '.' + VARIANT[how] : ''}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : (key === `story.act.${act}.title` || key === `story.act.${act}.cut.2`) && VARIANT[how] ? w(`${key}.${VARIANT[how]}`) : w(key, extra)
 
   // the pins over the street: the swipe's power against the band; the bus's clock; the stack's lean
   const kind = s.kind
   const shot=kind==='kick'?s as KickS:null
-  const busPin = kind === 'run' ? glassOf(lens, aspect, {u: RUN.busU, y: 3.8, v: (s as RunS).busV - 4}) : null
+  const busPin = kind === 'run' && (s as RunS).way === 'bus' ? glassOf(lens, aspect, {u: RUN.busU, y: 3.8, v: (s as RunS).busV - 4}) : null
   // what the friend in it says, over his own head (or from behind, when he is behind you)
   const lastCall = (s as unknown as {call?: ActCall | null}).call
   const bark = (playing || s.done) && !(lastCall && s.t - lastCall.at < 1.2) ? d.say?.(s) ?? null : null, mateAt = bark ? (bark.who === 'hero' ? frameRef.current?.hero.at : frameRef.current?.cast.find(c => c.who === bark.who)?.at) : null
@@ -225,7 +229,7 @@ export function ActWorld({w, act, seed, mode, v, level = 0, reduced = false, sta
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
       <GlassShell w={sw} act={act} stage={stage} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced}
         playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={letGo} />}
-        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
+        controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: (kind === 'run' && (c.id !== 'back' || (s as RunS).way !== 'leave')) || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
         onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
         hint={playing ? w(d.words(s).goal) : null} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />

@@ -380,6 +380,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     done(arrows, a); (mArrow as THREE.MeshBasicMaterial).opacity = 0.55 + 0.35 * Math.abs(Math.sin(f.t * 4))
     // the bus: its front at `v`, its doors glowing while they are open; the stop's pole and sign
     // it leans on its springs as it pulls away
+    // no bus: a race to a chalk line across the road, or nothing at all
+    bus.visible = trim.visible = stop.visible = !!s.bus
+    if (!s.bus) { done(wheels, 0); door.visible = false; if (s.finish !== null) { place(arrows, a, {u: 0, y: 0.021, v: s.finish}, [5.4, 1, 0.22], [0, 0, 0]); done(arrows, a + 1) } return }
     const L = BUS_L, away = s.bus.v - s.stop
     bus.position.set(-s.bus.u, 1.95 + (f.still || !s.bus.leaving ? 0 : 0.015 * Math.sin(f.t * 22)), s.bus.v - L / 2); bus.rotation.x = f.still || away <= 0 ? 0 : -0.02 * Math.exp(-away * 0.25)
     trim.position.copy(bus.position); trim.rotation.copy(bus.rotation); if (realBus) { bus.position.y -= 1.95; bus.position.z -= 0.65 }

@@ -25,7 +25,7 @@ import type {FriskS} from './frisk'
 import {FRISK, GATE_V, IN_END} from './frisk'
 import {KICK3, type KickS} from './kick'
 import {ROOF, type RoofS} from './roof'
-import {RUN} from './run'
+import {RUN, type RunS} from './run'
 import {RALLY} from './rally'
 import {CAPS} from './caps'
 import {MOVES} from './moves'
@@ -74,7 +74,15 @@ export function entryOf(s: Act3dState): FilmShot[] {
       shot(1.8, [v3(-1.6, 0.7, MOVES.goalV - 4.6), v3(0.1, 0.55, MOVES.goalV), 46], [v3(-0.8, 0.85, MOVES.goalV - 3.6), v3(0, 0.6, MOVES.goalV), 42], 'bounce'),
       shot(1.9, [v3(1.5, 1.0, -3.2), v3(0, 0.95, 2.5), 48], [v3(1.0, 1.7, -4.2), v3(0, 0.7, 3.4), 50]),
     ]
-    case 'run': return [
+    case 'run': return (s as RunS).way === 'street' ? [
+      // the chalk line across the road, a long way off; then the two of them, leaning into it
+      shot(1.7, [v3(-1.6, 0.35, RUN.stop + 3.4), v3(0.4, 0.6, RUN.stop - 6), 40], [v3(-1.1, 0.4, RUN.stop + 2.2), v3(0.2, 0.8, RUN.stop - 10), 38], 'step'),
+      shot(1.9, [v3(-1.5, 1.05, 4.6), v3(0.5, 1.15, 0.6), 44], [v3(0.9, 1.0, 4.2), v3(0.6, 1.2, 0.4), 42]),
+    ] : (s as RunS).way === 'leave' ? [
+      // his back, and the street ahead with nobody in it
+      shot(2, [v3(0.5, 1.7, -1.3), v3(0.1, 1.4, 6), 40], [v3(0.7, 1.75, -2.6), v3(0.1, 1.3, 8), 46]),
+      shot(1.8, [v3(-1.1, 0.4, 2.6), v3(0, 0.9, 0), 46], [v3(-0.9, 0.5, 2.2), v3(0, 1.2, 0), 44], 'step'),
+    ] : [
       // the bus, its doors open, and it will not wait
       shot(1.8, [v3(-1.2, 0.8, RUN.stop + 10), v3(RUN.busU - 0.6, 1.5, RUN.stop + 1), 44], [v3(-0.7, 0.9, RUN.stop + 8.6), v3(RUN.busU - 0.6, 1.55, RUN.stop + 1), 42], 'bus'),
       // the length of the road between him and it
@@ -311,6 +319,7 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   // the crates hide his face: from the side, the stack still standing and the stall behind it
   if (s.kind === 'carry' && good) return [shot(7, [at(2.5, 1.35, -1.9), at(-0.2, 1.4, 0.5), 50], [at(3, 1.55, -0.4), at(-0.2, 1.45, 0.6), 50])]
   // the bus stands at the kerb beside him: the lens stays on the road side of it
+  if (s.kind === 'run' && (s as RunS).way === 'leave') return (s as RunS).end === 'back' ? [shot(7, [at(1.2, 0.7, 2.2), at(0, 0.6, 0), 44], [at(0.9, 0.8, 1.8), at(0, 0.6, 0), 40])] : [shot(8, [at(0.4, 1.6, -1.6), at(0, 1.3, 6), 42], [at(0.8, 3.4, -7), at(0, 1, 8), 52])]
   if (s.kind === 'run' && good) return [shot(7, [at(0.1, 1.05, 3.2), at(0, 1.4, 0), 48], [at(-1.2, 1.35, 4.1), at(0.1, 1.45, 0), 46])]
   // the wall: the two of them with their backs on it; or he stands there and the friend holds the ball
   if (s.kind === 'rally') return good ? [shot(8, [v3(0.9, 1.1, RALLY.feetV - 3.2), v3(0, 1.0, RALLY.feetV), 48], [v3(-0.4, 1.4, RALLY.feetV - 4.3), v3(0, 1.0, RALLY.feetV), 50])] : [shot(8, [at(-1.2, 1.5, -2.6), at(0, 1.15, 0), 44], [at(-1.9, 2.3, -4.2), at(0, 1.0, 0.5), 46])]

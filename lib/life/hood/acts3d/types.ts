@@ -44,7 +44,7 @@ export type KickScene = {k: 'kick'; wall: {v: number; w: number; h: number} | nu
   bulge?: {u: number; y: number; k: number} | null
   keeper: L3 | null}
 export type CarryScene = {k: 'carry'; crates: number; dropped: number; tilt: number; hands: L3; finish: number; kerbs: number[]; puddles: {v: number; len: number}[]; walker: L3 | null; wind: number}
-export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; kind: 'bin' | 'bench' | 'pram'; hit: boolean}[]; alleys: {v0: number; v1: number; u: number; open: boolean}[]; stop: number; bus: {v: number; u: number; leaving: boolean; doors: boolean}; finish: number}
+export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; kind: 'bin' | 'bench' | 'pram'; hit: boolean}[]; alleys: {v0: number; v1: number; u: number; open: boolean}[]; stop: number; /** the bus and its stop, when this run is for one */ bus: {v: number; u: number; leaving: boolean; doors: boolean} | null; /** the chalk line of a race */ finish: number | null}
 export type RopeScene = {k: 'rope'; wall: {v: number; w: number; h: number}; banner: {h: number; tilt: number; ripple: number}; pull: number; beat: number; window: number}
 export type ChantScene = {k: 'chant'; /** he stands in the row, not on the track: no drum down there */ row?: boolean; /** how far each part of the end is off its feet (left, middle, right) */ lift: readonly number[]; roar: number; /** the drum is showing it, he only watches */ call: boolean; /** the part they wait for, while the end helps him */ wait: number | null; drum: number}
 /** the wall (spray.ts): the piece is painted on the canvas the spray game draws, laid on the bricks where he stands */

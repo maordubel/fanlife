@@ -32,7 +32,7 @@ import {upPoint, upStepSide, type UpS} from '../acts3d/shoulders'
 import {rideFoot, rideTap, type RideS} from '../acts3d/drive'
 import {BUS, answer, busTap, letGo, turnIt, wide, type BusS} from '../acts3d/bus'
 import {atToll, canLeave, canSwap, giveIt, goPast, leaveIt, roofRun, roofSide, settle, type RoofS} from '../acts3d/roof'
-import {canFetch, fetchPal, runHold, runInput, type RunS} from '../acts3d/run'
+import {canFetch, canTurn, fetchPal, runHold, runInput, type RunS} from '../acts3d/run'
 
 export type Control = {id: string; label: string; hold?: boolean; keys: readonly string[]}
 /** one big button and a second for the choice of the moment: the run, and a kick for a player who cannot draw it */
@@ -113,7 +113,7 @@ export function actControl(s: ActState | {act: string; kind?: string}, id: strin
     const r = s as unknown as RunS
     if (id === 'sprint') return runHold(r, on)
     if (!on) return []
-    if (id === 'back') return fetchPal(r)
+    if (id === 'back' || id === 'down') return fetchPal(r)
     const to = id === 'left' ? {x: -0.2, y: 0} : id === 'right' ? {x: 0.2, y: 0} : {x: 0, y: -0.2}
     const was = r.swipe, ev = (runInput(r, {k: 'down', p: {x: 0, y: 0}, t: 0}), runInput(r, {k: 'up', p: to, t: 0})); r.swipe = was; return ev
   }
@@ -154,4 +154,4 @@ const ultrasShow = (s: {kind?: string}, id: string): boolean => {
   return true
 }
 /** the controls shown right now: going back for him is on the table only while he can still be reached */
-export const controlsNow = (s: {act: string; kind?: string}): readonly Control[] => controlsOf(s.act).filter(c => c.label && (c.id !== 'back' || canFetch(s as unknown as RunS)) && (s.kind !== 'frisk' || friskShows(s as unknown as FriskS, c.id)) && ultrasShow(s, c.id) && !(s.kind === 'kick' && (s as unknown as KickS).his))
+export const controlsNow = (s: {act: string; kind?: string}): readonly Control[] => controlsOf(s.act).filter(c => c.label && (c.id !== 'back' || canFetch(s as unknown as RunS) || canTurn(s as unknown as RunS)) && (s.kind !== 'frisk' || friskShows(s as unknown as FriskS, c.id)) && ultrasShow(s, c.id) && !(s.kind === 'kick' && (s as unknown as KickS).his))

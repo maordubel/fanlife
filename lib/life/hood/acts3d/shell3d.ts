@@ -49,7 +49,7 @@ export function hud3d(s: Act3dState): ShellHud {
 /** each ball as it ended, then the ones he still has */
 export const marksOf = (s: Pick<KickS, 'log' | 'balls'>): ('in' | 'out' | 'left')[] => Array.from({length: s.balls}, (_, i) => (i >= s.log.length ? 'left' : s.log[i] ? 'in' : 'out'))
 /** where the two of them are on the way to the doors */
-export const roadOf = (s: Pick<RunS, 'v' | 'pal'>): {me: number; mate: number | null} => { const k = (v: number) => Math.max(0, Math.min(1, v / RUN.stop)); return {me: k(s.v), mate: s.pal.state === 'left' ? null : k(s.pal.v)} }
+export const roadOf = (s: Pick<RunS, 'v' | 'pal' | 'way'>): {me: number; mate: number | null; bus: boolean} => { const k = (v: number) => Math.max(0, Math.min(1, v / RUN.stop)); return {me: k(s.v), mate: s.pal.state === 'left' ? null : k(s.pal.v), bus: s.way === 'bus'} }
 /** the counter of the acts that have one: squares hit against three stars, crates in his arms, rounds sung in time */
 export function count3d(s: Act3dState): {n: number; of: number} | null {
   switch (s.kind) {
@@ -86,7 +86,7 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
   switch (s.kind) {
     case 'kick': { const x = s as KickS; return {key: `${k}.goal`, vars: {n: String(x.hits), best: String(x.best)}} }
     case 'carry': { const x = s as CarryS; return {key: k, vars: {n: String(x.crates), of: String(x.start)}} }
-    case 'run': { const x = s as RunS; return {key: x.made && x.pal.state === 'with' ? `${k}.both` : x.made ? `${k}.made` : x.pal.state === 'with' ? `${k}.walk` : `${k}.short`, vars: {n: String(x.made ? Math.max(0, Math.round(x.depart - x.t)) : Math.max(0, Math.round(RUN.stop - x.v)))}} }
+    case 'run': { const x = s as RunS; if (x.way !== 'bus') return {key: `${k}.${x.way}.${x.end ?? 'gone'}`, vars: {n: String(Math.max(1, Math.round(Math.abs(x.v - x.pal.v))))}}; return {key: x.made && x.pal.state === 'with' ? `${k}.both` : x.made ? `${k}.made` : x.pal.state === 'with' ? `${k}.walk` : `${k}.short`, vars: {n: String(x.made ? Math.max(0, Math.round(x.depart - x.t)) : Math.max(0, Math.round(RUN.stop - x.v)))}} }
     case 'rope': { const x = s as RopeS; return {key: k, vars: {n: String(x.good), off: String(x.off)}} }
     case 'frisk': { const x = s as FriskS; return {key: `${k}.${x.found ? 'caught' : calmNow(x) ? 'calm' : 'nervy'}`, vars: {}} }
     case 'sneak': { const x = s as SneakS, n = brought(x); return {key: x.lost || (!n && x.job !== 'slip') ? `${k}.empty` : x.job === 'raid' ? `${k}.raid.${x.seen ? 'chased' : 'quiet'}` : x.job === 'slip' ? `${k}.slip` : `${k}.${x.job}`, vars: {n: String(n), of: String(x.pals.length)}} }
@@ -116,6 +116,8 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
 }
 /** how the act changes the story, one human line (the act's own when written here, else the shell's) */
 export function story3d(act: string, r: ActResult): string {
+  if (r.flags['act:run:leave']) return `story.act.run.story.${String(r.flags['act:run:leave'])}`
+  if (r.flags['act:run:race']) return `story.act.run.story.${String(r.flags['act:run:race'])}`
   if (r.flags['crew:run:back'] && (act === 'last-bus' || act === 'four-journeys')) return r.flags['script:F11:timetable'] === 'read' || r.flags['act:four-journeys:route'] === 'made' ? 'story.act.run.story.both' : 'story.act.run.story.walked'
   // the wall is won or lost on points: the square is only one way to a point
   if (act === 'penalty-wall' && 'act:wall:won' in r.flags) return `story.act.penalty-wall.story.${r.flags['act:wall:won'] ? 'some' : 'none'}`
