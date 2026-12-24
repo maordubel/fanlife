@@ -36,6 +36,6 @@ describe('eBay\'s closed accounts',()=>{
   await updateEbay(d=>{d.orders=[{id:'1',buyer:'ofir'}] as never});h.reads.length=0;h.writes.length=0
   expect((await notice('stranger')).status).toBe(204);expect(h.writes).toEqual([]);expect(h.reads).toEqual([])
   expect((await notice('ofir')).status).toBe(204);expect(h.writes).toEqual(['shop/ebay.json'])
-  expect((h.files['shop/ebay.json'] as {orders:{buyer:string}[]}).orders[0].buyer).toBe('(account closed)')
+  expect((h.files['shop/ebay.json'] as {orders:{buyer:string}[]}).orders[0]!.buyer).toBe('(account closed)')
  })
 })
