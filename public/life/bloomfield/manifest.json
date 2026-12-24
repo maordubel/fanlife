@@ -8,8 +8,8 @@
   "encode-webp"
  ],
  "brands": "none: the boards are plain or the club's cloth; no company's name or mark",
- "deyellowedTexels": 13468,
- "bytes": 4936260,
+ "deyellowedTexels": 17995,
+ "bytes": 4941404,
  "files": [
   {
    "file": "inside-terrace.glb",
@@ -56,16 +56,16 @@
   },
   {
    "file": "outside.glb",
-   "bytes": 668812,
-   "sha256": "78595cdc9b9e8237df879ccadfbcfe47c901016d9285091c9ae525b39ff80eaf",
-   "triangles": 34638,
+   "bytes": 669104,
+   "sha256": "af023fb6ab0491c5f3d7b7002c84dc62685d2d5aedb2d07da829760d522bff0b",
+   "triangles": 34654,
    "nodes": {
     "board.trim": 780,
     "mast-late.lamp": 1080,
     "mast-late.trim": 4400,
     "mast-old.lamp": 720,
     "mast-old.trim": 2624,
-    "out.cut": 170,
+    "out.cut": 186,
     "out.trim": 13572,
     "out-doors.trim": 232,
     "rail-red-desk.trim": 284,
@@ -134,8 +134,8 @@
   },
   {
    "file": "cutout.webp",
-   "bytes": 272084,
-   "sha256": "c67198df0eeb87e7039a63a39c2f1f544f80fd9eeed646831103a908b2b44ce2",
+   "bytes": 276936,
+   "sha256": "38266dc6efb676d264deb78124b09ef997c0218651c5397633642af7335dc96f",
    "kind": "cutout"
   },
   {

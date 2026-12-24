@@ -135,13 +135,15 @@ function farShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
   }
 }
 
+/** a branch between the lens and him opens like a curtain: nothing of it within 1.8 m is drawn, all of it from 3 m on (24.12.2026: the creeper opposite the main gate hid the gate and him) */
+const NEAR_LEAF = 'if (smoothstep(1.8, 3., length(vViewPosition)) <= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) discard;\n'
 function leafShader(m: THREE.MeshStandardMaterial, rail = false) {
-  m.customProgramCacheKey = () => (rail ? 'life-city-rail' : 'life-city-leaf')
+  m.customProgramCacheKey = () => (rail ? 'life-city-rail-2' : 'life-city-leaf-2')
   m.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 _kit; varying float kAoV;').replace('#include <begin_vertex>', '#include <begin_vertex>\nkAoV = _kit.z / 255.;')
     // a leaf is lit as the crown it belongs to, whichever side of its card is seen, and lets a little of the sun through
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float kAoV;').replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(normalize(vNormal) * .72 + (viewMatrix * vec4(0., 1., 0., 0.)).xyz * .5); vec3 nonPerturbedNormal = normal; float faceDirection = 1.;')
-      .replace('#include <alphatest_fragment>', (rail ? 'diffuseColor.a = min(1., diffuseColor.a * 1.5);\n' : '{ vec3 ng = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); diffuseColor.a *= smoothstep(.06, .34, abs(dot(ng, normalize(vViewPosition)))); }\ndiffuseColor.a *= 1. + min(.7, max(0., .5 * log2(max(dot(dFdx(vMapUv * 1024.), dFdx(vMapUv * 1024.)), dot(dFdy(vMapUv * 1024.), dFdy(vMapUv * 1024.)))))) * .35;\n') + '#include <alphatest_fragment>\ndiffuseColor.rgb *= mix(vec3(.4, .46, .34), vec3(.8, .84, .74), kAoV);')
+      .replace('#include <alphatest_fragment>', NEAR_LEAF + (rail ? 'diffuseColor.a = min(1., diffuseColor.a * 1.5);\n' : '{ vec3 ng = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); diffuseColor.a *= smoothstep(.06, .34, abs(dot(ng, normalize(vViewPosition)))); }\ndiffuseColor.a *= 1. + min(.7, max(0., .5 * log2(max(dot(dFdx(vMapUv * 1024.), dFdx(vMapUv * 1024.)), dot(dFdy(vMapUv * 1024.), dFdy(vMapUv * 1024.)))))) * .35;\n') + '#include <alphatest_fragment>\ndiffuseColor.rgb *= mix(vec3(.4, .46, .34), vec3(.8, .84, .74), kAoV);')
       // no shine on a leaf: at the rim of a crown the sheen of a smooth ball turned whole branches white
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor = vec3(0.); material.specularF90 = 0.;')
       .replace('#include <aomap_fragment>', SHADE('mix(.5, 1., kAoV)'))

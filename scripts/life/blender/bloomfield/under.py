@@ -58,7 +58,7 @@ def decal(M, c, r, up, w, h, cell, f, col=(1, 1, 1)):
     x, y, a, b = cell; q = [c - r * w / 2 - up * h / 2, c + r * w / 2 - up * h / 2, c + r * w / 2 + up * h / 2, c - r * w / 2 + up * h / 2]; M.quad(*q, 'cut', col, f, uv=[(x, y), (x + a, y), (x + a, y + b), (x, y + b)])
 
 
-DEC = {'wall': [(.5, .5, .25, .5), (.75, .5, .25, .5)], '7': (.5, .25, .125, .25), '5': (.625, .25, .125, .25), 'manhole': (.75, .25, .25, .25), **{n: (i % 4 * .125, .75 - i // 4 * .25, .125, .25) for i, n in enumerate(('1', '2', '4', '8', '10', '11', '13'))}, 'sticker': [(.5 + i * .125, 0, .125, .1875) for i in range(4)]}
+DEC = {'wall': [(.5, .5, .25, .5), (.75, .5, .25, .5)], '7': (.5, .25, .125, .25), '5': (.625, .25, .125, .25), 'manhole': (.75, .25, .25, .25), 'gate': (.375, .5, .125, .25), **{n: (i % 4 * .125, .75 - i // 4 * .25, .125, .25) for i, n in enumerate(('1', '2', '4', '8', '10', '11', '13'))}, 'sticker': [(.5 + i * .125, 0, .125, .1875) for i in range(4)]}
 
 
 def rail(M, a, b, tint):
@@ -104,7 +104,9 @@ def door(M, c, r, o, w, h, tint, sign=None, open_=False):
         M.layer = keep; M.box(c + r * .10 + up * 1.12 + o * .10, (.028, .12, .02), (r, up, o), 'steel', (.06, .06, .065), skip=(5,)); M.box(c + r * .16 + up * 1.15 + o * .135, (.085, .013, .013), (r, up, o), 'steel', (.06, .06, .065)); M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.03, .03, .032), o)
     else: M.quad(c - r * w / 2 + o * .03, c + r * w / 2 + o * .03, c + r * w / 2 + up * h + o * .03, c - r * w / 2 + up * h + o * .03, 'paint', (.012, .012, .014), o)
     t = c + up * (h + 1.12) + o * .1
-    if sign: M.box(t, (1.75, .36, .05), (r, up, o), 'panel', (.72, .70, .64), skip=(5,)); decal(M, t - r * 1.38 * (-1 if np.dot(np.cross(r, up), o) < 0 else 1) + o * .062, r if np.dot(np.cross(r, up), o) > 0 else -r, up, .66, .66, DEC[sign], o)
+    if sign:
+        side = -1 if np.dot(np.cross(r, up), o) < 0 else 1; M.box(t, (1.75, .36, .05), (r, up, o), 'panel', (.72, .70, .64), skip=(5,))
+        decal(M, t - r * 1.38 * side + o * .062, r * side, up, .66, .66, DEC[sign], o); decal(M, t - r * .36 * side + o * .062, r * side, up, 1.24, .62, DEC['gate'], o)
     else: M.box(t - up * .30 + o * .02, (.30, .07, .09), (r, up, o), 'panel', (.86, .84, .78), skip=(5,)); M.box(t - up * .21 + o * .02, (.33, .025, .11), (r, up, o), 'steel', (.10, .10, .11), skip=(5,))   # a door with no known number carries no plate: a bulkhead lamp
 
 

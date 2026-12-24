@@ -65,6 +65,8 @@ for i, n in enumerate(('1', '2', '4', '8', '10', '11', '13')):                  
     c = Image.new('RGBA', (128, 128), (158, 28, 26, 255)); d = ImageDraw.Draw(c); d.text((64, 62), n, font=font(98 if len(n) == 1 else 74), fill=(230, 226, 216), anchor='mm')
     for _ in range(26): x, y, r = R.random() * 128, R.random() * 128, R.uniform(1, 5); d.ellipse((x, y, x + r * 1.6, y + r), fill=R.choice([(120, 84, 74, 255), (176, 172, 160, 255)]))
     A.paste(c.resize((128, 256)), (i % 4 * 128, i // 4 * 256))
+c = Image.new('RGBA', (512, 256), (158, 28, 26, 0)); d = ImageDraw.Draw(c); d.text((256, 124), 'שער', font=font(190), fill=(158, 28, 26, 255), anchor='mm')   # the word beside each number ("gate"), painted on the plate's own white
+A.paste(c.resize((128, 256), Image.LANCZOS), (384, 256))
 A.save(O / 'cutout.png')
 m = Image.new('RGBA', (512, 512), (255, 255, 255, 0)); d = ImageDraw.Draw(m)
 for k in range(-9, 19): d.line((k * 512 / 9, 0, k * 512 / 9 + 512, 512), fill=(235, 235, 235, 255), width=6); d.line((k * 512 / 9 + 512, 0, k * 512 / 9, 512), fill=(255, 255, 255, 255), width=6)

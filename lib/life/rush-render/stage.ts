@@ -514,6 +514,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const towers: THREE.Sprite[] = []
   let gateLight: THREE.PointLight | null = null
   let bowl: THREE.Object3D | null = null
+  /** the hour's own haze, and what was last set over it */
+  let airBase = 0, airSet = -1
   let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null, eyeX?: number): void} | null = null, roarK = 0, surge = SURGE0
   /** who on the steps is out of a film's picture (between its lens and its people, or gone home), and whether the steps hold real people yet */
   let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0, groundQuiet = false
@@ -2010,6 +2012,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         const outward=cam.getWorldDirection(viewDir).z>.45 && cam.position.z>st.walkway.z0
         districtDress.group.visible=outerStand.visible || outward
       }
+    }
+    // inside the ground the air is clear: the street's haze lay on the far bank and on the players and not on the grass, so a
+    // full ground looked pale and empty from the steps (24.12.2026). It lifts over seven metres of the way in.
+    const air = scene.fog as THREE.FogExp2 | null, gst = level.hood?.stand
+    if (air && gst) {
+      if (air.density !== airSet) airBase = air.density
+      const p = cam.position, k = Math.abs(p.x) < 80 && p.z > gst.pitch.z1 - 70 ? THREE.MathUtils.smoothstep(gst.wallZ + 1 - p.z, 0, 7) : 0
+      air.density = airSet = airBase * (1 - .66 * k)
     }
     districtDress?.update(sim.t, busRide, sim, dt)
     flowDress?.update(cam.position)
