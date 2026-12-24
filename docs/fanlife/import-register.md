@@ -101,6 +101,8 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 |---|---|---|
 | https://polyhaven.com/a/terrazzo_tiles | CC0, Amal Kumar | in use, terrazzo floor |
 | https://polyhaven.com/a/old_mosaic_floor | CC0, Amal Kumar | in use, kitchen and tiled rooms |
+| https://polyhaven.com/a/herringbone_parquet | CC0, Sergej Majboroda and Jenelle van Heerden | in use, LIFE room floors (`parquet`) |
+| https://polyhaven.com/a/wood_floor | CC0, Dimitrios Savva | in use, LIFE room floors (`oak`) |
 | https://polyhaven.com/a/plastered_wall | CC0, Amal Kumar | in use, pre-2000 street plaster |
 | https://docs.eubucco.com/v0.2/data-format/schema/ | ODbL with source exceptions | in use, spatially matched estimated heights only, OSM geometry, attribution and data download on /credits |
 | https://registry.opendata.aws/copernicus-dem/ | WorldDEM-30, owner approved with notice | in use, 360° skyline in both pilots, /credits |

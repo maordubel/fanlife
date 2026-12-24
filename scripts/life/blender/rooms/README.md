@@ -37,6 +37,8 @@ blender -b --factory-startup --python scripts/life/blender/rooms/tunnel.py -- --
 blender -b --factory-startup --python scripts/life/blender/rooms/tunnel.py -- --lod 1 --px 512 --samples 96 --out $S/bake --hdri $H
 # 3. pack: GLBs, bakes and CC0 sets as WebP into public/life/blender/rooms/, with manifest.json
 python3 scripts/life/blender/rooms/pack.py $S/bake $S/acg $S/ph
+# (only some CC0 sets, no bake: `-` for the bake and the sets by name)
+python3 scripts/life/blender/rooms/pack.py - $S/acg $S/ph parquet oak
 # 4. look and check
 blender -b --factory-startup --python scripts/life/blender/rooms/preview.py -- --glb $S/bake/flat-il-lod0.glb --light $S/bake/flat-il-lod0-light.png --out $S/flat.png
 npx vitest run tests/life-rooms-kit.test.ts && npm run assets:provenance

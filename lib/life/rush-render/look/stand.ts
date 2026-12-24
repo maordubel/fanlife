@@ -12,6 +12,8 @@ import {oldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import {wallSkin} from './wallSkin'
+import {dressTunnel} from './tunnelDress'
+import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {loadRoomKit, type RoomKit} from './roomKit'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
@@ -69,6 +71,8 @@ export function dressStand(c: StandCtx): StandDress {
     for (const m of [tunnelDrawn[1]!, tunnelDrawn[2]!]) { m.scale.y = 3.4; m.position.x = Math.sign(m.position.x) * (p.gate.w / 2 + side / 2 + 0.2) }
     tunnelEnd()
   })
+  // the pilots' tunnels are dressed: the club's name on one wall, its pictures on the other (look/tunnelDress.ts)
+  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
   /** the ultras' end wears the stickers, the family stand's gate is clean */
   const tunnelEnd = () => { const on = c.standView?.() === 'ultras'; for (const m of tunnelKit?.parts.ultras ?? []) m.visible = on }
 

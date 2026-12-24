@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type {StandPlan} from '@/lib/life/hood/places/stand'
+import {cutWay} from './cutWay'
 import {oldBloomfield, type OldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {farRows, toStand, type OldView} from '@/lib/life/hood/bloomfield/slots'
 import PLAN from '@/lib/life/hood/bloomfield/plan.json'
@@ -138,7 +139,7 @@ const PAINT = {doors: {orange: '#a8472a', red: '#8e1f1a'}, rails: {white: '#d6d3
 
 /** the old ground from the street: takes the place of the shell drawn in code inside `envelope` when it arrives. The street is
  *  built once for a whole life and he grows up in it, so the parts follow `year()` as it is now, not the year it was built in */
-export function dressOldOutside(o: {envelope: T.Group; /** what a matchday puts in the street, shown on the day only (look/groundDay.ts) */ day?: () => T.Group | null; place: {x: number; z: number; ry: number}; year: () => number | null; night: boolean; lite: boolean; alive: () => boolean; clear: (x: number, z: number) => boolean; keep: <X extends {dispose(): void}>(x: X) => X}): {update(t?: number): void} {
+export function dressOldOutside(o: {envelope: T.Group; /** what a matchday puts in the street, shown on the day only (look/groundDay.ts) */ day?: () => T.Group | null; place: {x: number; z: number; ry: number}; year: () => number | null; night: boolean; lite: boolean; alive: () => boolean; clear: (x: number, z: number) => boolean; /** his way in, in the world: the shell is open along it (look/cutWay.ts) */ way?: T.Box3; keep: <X extends {dispose(): void}>(x: X) => X}): {update(t?: number): void} {
   const parts: {o: T.Object3D; name: string}[] = []; let model: OldModel | null = null, shown = '', at = NaN
   const tint = (key: 'doors' | 'rails', hex: string) => { const x = model?.materials.get(key) as T.MeshStandardMaterial | undefined; if (x) x.color.set(hex) }
   const update = (t?: number) => { if (t !== undefined) breeze.value = t; if (!model) return
@@ -157,6 +158,7 @@ export function dressOldOutside(o: {envelope: T.Group; /** what a matchday puts 
         const inst = o.keep(new T.InstancedMesh(mesh.geometry, mesh.material, spots.length)); inst.name = name; const m4 = new T.Matrix4()
         spots.forEach(([x, z, ry], i) => inst.setMatrixAt(i, m4.compose(v.set(x, 0, z), q.setFromAxisAngle(up, ry), one).multiply(mesh.matrix))); inst.computeBoundingSphere(); inst.castShadow = !o.lite; g.add(inst); parts.push({o: inst, name}); continue
       }
+      if (o.way) { mesh.updateMatrix(); const open = cutWay(mesh.geometry, new T.Matrix4().multiplyMatrices(g.matrix, mesh.matrix), o.way); if (open) mesh.geometry = o.keep(open) }
       mesh.castShadow = !o.lite && !/^mast|lamp|mesh/.test(name); mesh.receiveShadow = true; g.add(mesh); parts.push({o: mesh, name}) }
     const drawn: T.Object3D[] = []; o.envelope.traverse(x => { if ((DRAWN as readonly string[]).includes(x.name)) drawn.push(x) }); for (const x of drawn) x.removeFromParent() // taken down, not hidden: the street's far cut switches `visible` by distance
     o.envelope.add(g); update() })

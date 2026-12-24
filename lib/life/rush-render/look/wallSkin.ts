@@ -23,7 +23,7 @@ function wear(size: number): {pics: Pair['pics']; dispose(): void} {
   return {pics: held.pics, dispose: () => { if (left) return; left = true; if (--held.users > 0) return; if (pairs.get(size) === held) pairs.delete(size); held.pics.then(ts => ts.forEach(t => t.dispose()), () => {}) }}
 }
 
-export function wallSkin(std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial, keep: <T extends {dispose(): void}>(x: T) => T, lite: boolean, paint = '#ffffff'): THREE.MeshStandardMaterial {
+export function wallSkin(std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial, keep: <T extends {dispose(): void}>(x: T) => T, lite: boolean, paint = '#ffffff', /** the floor's and the ceiling's height: the wall darkens a little towards both, as a real one does */ room?: {y: number; top: number}): THREE.MeshStandardMaterial {
   const mat = keep(std(paint, {roughness: 0.88}))
   if (typeof document === 'undefined') return mat
   let gone = false; keep({dispose: () => { gone = true }})
@@ -31,6 +31,11 @@ export function wallSkin(std: (c: THREE.ColorRepresentation, o?: THREE.MeshStand
     if (gone) return
     mat.map = map; mat.normalMap = normal; mat.normalScale.set(0.9, 0.9); mat.color.multiply(LIFT)
     mat.onBeforeCompile = sh => {
+      if (room) {
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vWallH;').replace('#include <project_vertex>', '#include <project_vertex>\nvWallH = wallP.y;')
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vWallH;').replace('#include <map_fragment>', `#include <map_fragment>
+diffuseColor.rgb *= mix(0.74, 1.0, smoothstep(${(room.y - 0.05).toFixed(3)}, ${(room.y + 0.75).toFixed(3)}, vWallH)) * mix(0.8, 1.0, 1.0 - smoothstep(${(room.top - 0.8).toFixed(3)}, ${(room.top + 0.02).toFixed(3)}, vWallH));`)
+      }
       sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
 vec4 wallP = vec4(position, 1.0);
 #ifdef USE_INSTANCING
@@ -45,7 +50,7 @@ vMapUv = wallUv;
 vNormalMapUv = wallUv;
 #endif`)
     }
-    mat.customProgramCacheKey = () => 'room-wall'
+    mat.customProgramCacheKey = () => room ? `room-wall-${room.y.toFixed(3)}-${room.top.toFixed(3)}` : 'room-wall'
     mat.needsUpdate = true
   }, () => { /* the plain paint stays */ })
   return mat
