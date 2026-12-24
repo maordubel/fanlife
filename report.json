@@ -1,0 +1,1505 @@
+{
+  "commit": "e8ff41e63c75b7f1e88604e8057969ec9c9b7498",
+  "size": "960x600",
+  "night": false,
+  "lite": false,
+  "frame": false,
+  "year": 1995,
+  "gl": "swiftshader",
+  "clubs": {
+    "hapoel-tel-aviv": {
+      "buildMs": 2070,
+      "buildings": 1984,
+      "streets": 712,
+      "errors": [],
+      "maxCalls": 375,
+      "medianCalls": 231,
+      "maxTriangles": 1202528,
+      "views": [
+        {
+          "file": "00-route-0.jpg",
+          "camera": [
+            21.964638427155787,
+            3.9000000000000004,
+            5.909993774402605,
+            26.451205242814048,
+            1.7,
+            -19.699979248008685
+          ],
+          "calls": 375,
+          "triangles": 1102925,
+          "programs": 41,
+          "geometries": 258,
+          "textures": 105,
+          "firstMs": 5801,
+          "submitMs": 27.3,
+          "view": "route-0"
+        },
+        {
+          "file": "01-route-1.jpg",
+          "camera": [
+            220.7366853430006,
+            3.9000000000000004,
+            65.79988784775256,
+            220.57771552333122,
+            1.7,
+            39.800373840824776
+          ],
+          "calls": 358,
+          "triangles": 845556,
+          "programs": 44,
+          "geometries": 275,
+          "textures": 121,
+          "firstMs": 135,
+          "submitMs": 3.8,
+          "view": "route-1"
+        },
+        {
+          "file": "02-route-2.jpg",
+          "camera": [
+            225.1584729014612,
+            3.9000000000000004,
+            -304.8162675677086,
+            227.0717569951293,
+            1.7,
+            -330.74577477430466
+          ],
+          "calls": 331,
+          "triangles": 683805,
+          "programs": 46,
+          "geometries": 280,
+          "textures": 125,
+          "firstMs": 60,
+          "submitMs": 3.4,
+          "view": "route-2"
+        },
+        {
+          "file": "03-route-3.jpg",
+          "camera": [
+            226.26198115561547,
+            3.9000000000000004,
+            -668.2089124000889,
+            231.19339614794848,
+            1.7,
+            -693.7369586663701
+          ],
+          "calls": 264,
+          "triangles": 600038,
+          "programs": 46,
+          "geometries": 288,
+          "textures": 131,
+          "firstMs": 42,
+          "submitMs": 3.8,
+          "view": "route-3"
+        },
+        {
+          "file": "04-route-4.jpg",
+          "camera": [
+            198.66582564569202,
+            3.9000000000000004,
+            -1003.308171036594,
+            203.5805811810266,
+            1.7,
+            -1028.8394298780202
+          ],
+          "calls": 288,
+          "triangles": 685533,
+          "programs": 46,
+          "geometries": 292,
+          "textures": 131,
+          "firstMs": 10,
+          "submitMs": 3.8,
+          "view": "route-4"
+        },
+        {
+          "file": "05-route-5.jpg",
+          "camera": [
+            213.73898795606223,
+            3.9000000000000004,
+            -1242.6906426722394,
+            209.2367068131259,
+            1.7,
+            -1268.2978577592019
+          ],
+          "calls": 254,
+          "triangles": 597003,
+          "programs": 46,
+          "geometries": 292,
+          "textures": 131,
+          "firstMs": 8,
+          "submitMs": 2,
+          "view": "route-5"
+        },
+        {
+          "file": "06-route-6.jpg",
+          "camera": [
+            306.31084063981655,
+            3.9000000000000004,
+            -1342.0266736314895,
+            287.6305312006114,
+            1.7,
+            -1360.1110878950353
+          ],
+          "calls": 217,
+          "triangles": 563578,
+          "programs": 46,
+          "geometries": 297,
+          "textures": 131,
+          "firstMs": 5,
+          "submitMs": 2.5,
+          "view": "route-6"
+        },
+        {
+          "file": "07-route-7.jpg",
+          "camera": [
+            393.94591738231213,
+            3.9000000000000004,
+            -1504.772448716928,
+            369.0469420589596,
+            1.7,
+            -1512.2585042769065
+          ],
+          "calls": 226,
+          "triangles": 594715,
+          "programs": 46,
+          "geometries": 300,
+          "textures": 134,
+          "firstMs": 22,
+          "submitMs": 2.1,
+          "view": "route-7"
+        },
+        {
+          "file": "08-route-8.jpg",
+          "camera": [
+            309.84197199438654,
+            3.9000000000000004,
+            -1549.132022216261,
+            284.5267600187115,
+            1.7,
+            -1555.0599259457963
+          ],
+          "calls": 180,
+          "triangles": 604674,
+          "programs": 46,
+          "geometries": 301,
+          "textures": 134,
+          "firstMs": 5,
+          "submitMs": 2.6,
+          "view": "route-8"
+        },
+        {
+          "file": "09-route-9.jpg",
+          "camera": [
+            161.12162659963815,
+            3.9000000000000004,
+            -1572.693625439087,
+            136.32791133453958,
+            1.7,
+            -1580.5212485363766
+          ],
+          "calls": 192,
+          "triangles": 540526,
+          "programs": 46,
+          "geometries": 308,
+          "textures": 140,
+          "firstMs": 36,
+          "submitMs": 1.7,
+          "view": "route-9"
+        },
+        {
+          "file": "10-door-home.jpg",
+          "camera": [
+            38.919071933719344,
+            2.892,
+            4.895749257663438,
+            31.8,
+            1.7,
+            2.7
+          ],
+          "doorDistance": 7.45,
+          "calls": 217,
+          "triangles": 908027,
+          "programs": 49,
+          "geometries": 316,
+          "textures": 143,
+          "firstMs": 71,
+          "submitMs": 4.8,
+          "view": "door-home"
+        },
+        {
+          "file": "11-door-ground.jpg",
+          "camera": [
+            0,
+            2.892,
+            -1623.95,
+            0,
+            1.7,
+            -1616.5
+          ],
+          "doorDistance": 7.45,
+          "calls": 231,
+          "triangles": 545060,
+          "programs": 50,
+          "geometries": 321,
+          "textures": 145,
+          "firstMs": 20,
+          "submitMs": 3.1,
+          "view": "door-ground"
+        },
+        {
+          "file": "12-door-kiosk.jpg",
+          "camera": [
+            -39.43075929284698,
+            2.892,
+            2.9311466952636085,
+            -46.7,
+            1.7,
+            1.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 197,
+          "triangles": 726973,
+          "programs": 51,
+          "geometries": 325,
+          "textures": 147,
+          "firstMs": 52,
+          "submitMs": 1.9,
+          "view": "door-kiosk"
+        },
+        {
+          "file": "13-door-cafe.jpg",
+          "camera": [
+            226.95003934303367,
+            2.892,
+            -387.9242117668409,
+            234.4,
+            1.7,
+            -387.9
+          ],
+          "doorDistance": 7.45,
+          "calls": 146,
+          "triangles": 342530,
+          "programs": 51,
+          "geometries": 327,
+          "textures": 147,
+          "firstMs": 7,
+          "submitMs": 1.7,
+          "view": "door-cafe"
+        },
+        {
+          "file": "14-door-school.jpg",
+          "camera": [
+            12.180928066280657,
+            2.892,
+            77.00425074233657,
+            19.3,
+            1.7,
+            79.2
+          ],
+          "doorDistance": 7.45,
+          "calls": 243,
+          "triangles": 861391,
+          "programs": 51,
+          "geometries": 330,
+          "textures": 150,
+          "firstMs": 23,
+          "submitMs": 2.1,
+          "view": "door-school"
+        },
+        {
+          "file": "15-door-pitch.jpg",
+          "camera": [
+            34.50254959242849,
+            2.892,
+            -453.63911646807844,
+            34.1,
+            1.7,
+            -446.2
+          ],
+          "doorDistance": 7.45,
+          "calls": 299,
+          "triangles": 796564,
+          "programs": 51,
+          "geometries": 331,
+          "textures": 153,
+          "firstMs": 16,
+          "submitMs": 3,
+          "view": "door-pitch"
+        },
+        {
+          "file": "16-door-park.jpg",
+          "camera": [
+            134.74870295992073,
+            2.892,
+            -731.3609884362068,
+            127.3,
+            1.7,
+            -731.5
+          ],
+          "doorDistance": 7.45,
+          "calls": 174,
+          "triangles": 432762,
+          "programs": 51,
+          "geometries": 331,
+          "textures": 153,
+          "firstMs": 5,
+          "submitMs": 1.8,
+          "view": "door-park"
+        },
+        {
+          "file": "17-door-bus.jpg",
+          "camera": [
+            198.85428498285538,
+            2.892,
+            -830.9526418086283,
+            206.3,
+            1.7,
+            -830.7
+          ],
+          "doorDistance": 7.45,
+          "calls": 116,
+          "triangles": 312114,
+          "programs": 51,
+          "geometries": 331,
+          "textures": 153,
+          "firstMs": 3,
+          "submitMs": 1.9,
+          "view": "door-bus"
+        },
+        {
+          "file": "18-door-station.jpg",
+          "camera": [
+            28.043767259149988,
+            2.892,
+            -1258.8497348226883,
+            32.9,
+            1.7,
+            -1253.2
+          ],
+          "doorDistance": 7.45,
+          "calls": 264,
+          "triangles": 611867,
+          "programs": 51,
+          "geometries": 331,
+          "textures": 153,
+          "firstMs": 5,
+          "submitMs": 2.1,
+          "view": "door-station"
+        },
+        {
+          "file": "19-door-workshop.jpg",
+          "camera": [
+            22.722709608170028,
+            2.892,
+            -723.9945493303003,
+            19.9,
+            1.7,
+            -717.1
+          ],
+          "doorDistance": 7.45,
+          "calls": 252,
+          "triangles": 526926,
+          "programs": 51,
+          "geometries": 332,
+          "textures": 153,
+          "firstMs": 10,
+          "submitMs": 2.7,
+          "view": "door-workshop"
+        },
+        {
+          "file": "20-door-business.jpg",
+          "camera": [
+            55.18855795989114,
+            2.892,
+            -1114.9461543465231,
+            50,
+            1.7,
+            -1109.6
+          ],
+          "doorDistance": 7.45,
+          "calls": 199,
+          "triangles": 586562,
+          "programs": 51,
+          "geometries": 332,
+          "textures": 153,
+          "firstMs": 6,
+          "submitMs": 2,
+          "view": "door-business"
+        },
+        {
+          "file": "21-door-corner.jpg",
+          "camera": [
+            225.46366676025357,
+            2.892,
+            -408.74875246250946,
+            225.6,
+            1.7,
+            -401.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 300,
+          "triangles": 602126,
+          "programs": 51,
+          "geometries": 332,
+          "textures": 153,
+          "firstMs": 5,
+          "submitMs": 2.6,
+          "view": "door-corner"
+        },
+        {
+          "file": "22-door-ticket.jpg",
+          "camera": [
+            -16.085700065824906,
+            2.892,
+            -1496.213108332771,
+            -13.5,
+            1.7,
+            -1503.2
+          ],
+          "doorDistance": 7.45,
+          "calls": 193,
+          "triangles": 529844,
+          "programs": 51,
+          "geometries": 334,
+          "textures": 153,
+          "firstMs": 7,
+          "submitMs": 2.2,
+          "view": "door-ticket"
+        },
+        {
+          "file": "23-door-club-store.jpg",
+          "camera": [
+            -10.416212749412818,
+            2.892,
+            -1258.7624586104585,
+            -15.399999999999999,
+            1.7,
+            -1264.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 196,
+          "triangles": 486883,
+          "programs": 51,
+          "geometries": 334,
+          "textures": 153,
+          "firstMs": 5,
+          "submitMs": 2.1,
+          "view": "door-club-store"
+        },
+        {
+          "file": "24-door-fanlife-store.jpg",
+          "camera": [
+            203.35437651619273,
+            2.892,
+            -1688.6192727670907,
+            207.2,
+            1.7,
+            -1695
+          ],
+          "doorDistance": 7.45,
+          "calls": 158,
+          "triangles": 394159,
+          "programs": 51,
+          "geometries": 335,
+          "textures": 153,
+          "firstMs": 7,
+          "submitMs": 1.2,
+          "view": "door-fanlife-store"
+        },
+        {
+          "file": "25-door-training.jpg",
+          "camera": [
+            262.5550062358249,
+            2.892,
+            -1752.3338783314798,
+            260.1,
+            1.7,
+            -1745.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 300,
+          "triangles": 660966,
+          "programs": 51,
+          "geometries": 335,
+          "textures": 153,
+          "firstMs": 7,
+          "submitMs": 2.8,
+          "view": "door-training"
+        },
+        {
+          "file": "26-door-office.jpg",
+          "camera": [
+            -54.22002607903994,
+            2.892,
+            -1609.0495707374293,
+            -54.3,
+            1.7,
+            -1601.6
+          ],
+          "doorDistance": 7.45,
+          "calls": 261,
+          "triangles": 512623,
+          "programs": 51,
+          "geometries": 335,
+          "textures": 153,
+          "firstMs": 6,
+          "submitMs": 1.6,
+          "view": "door-office"
+        },
+        {
+          "file": "27-door-media.jpg",
+          "camera": [
+            39.48328827070903,
+            2.892,
+            -1577.5965178576553,
+            46.9,
+            1.7,
+            -1578.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 227,
+          "triangles": 525387,
+          "programs": 51,
+          "geometries": 336,
+          "textures": 156,
+          "firstMs": 19,
+          "submitMs": 1.6,
+          "view": "door-media"
+        },
+        {
+          "file": "28-door-hall.jpg",
+          "camera": [
+            -6.192876097421053,
+            2.892,
+            233.32199153337484,
+            1.1000000000000014,
+            1.7,
+            231.8
+          ],
+          "doorDistance": 7.45,
+          "calls": 227,
+          "triangles": 573738,
+          "programs": 51,
+          "geometries": 336,
+          "textures": 156,
+          "firstMs": 6,
+          "submitMs": 1.7,
+          "view": "door-hall"
+        },
+        {
+          "file": "29-door-adult-home.jpg",
+          "camera": [
+            215.98653655138656,
+            2.892,
+            -61.32965069432186,
+            208.6,
+            1.7,
+            -62.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 205,
+          "triangles": 811988,
+          "programs": 51,
+          "geometries": 336,
+          "textures": 156,
+          "firstMs": 8,
+          "submitMs": 1.6,
+          "view": "door-adult-home"
+        },
+        {
+          "file": "30-door-flat-cheap.jpg",
+          "camera": [
+            130.15129704007927,
+            2.892,
+            -718.8390115637933,
+            137.6,
+            1.7,
+            -718.7
+          ],
+          "doorDistance": 7.45,
+          "calls": 177,
+          "triangles": 405502,
+          "programs": 51,
+          "geometries": 336,
+          "textures": 156,
+          "firstMs": 6,
+          "submitMs": 1.3,
+          "view": "door-flat-cheap"
+        },
+        {
+          "file": "31-door-flat-average.jpg",
+          "camera": [
+            197.17020023839714,
+            2.892,
+            -285.54994040071523,
+            197.2,
+            1.7,
+            -278.1
+          ],
+          "doorDistance": 7.45,
+          "calls": 284,
+          "triangles": 637845,
+          "programs": 51,
+          "geometries": 338,
+          "textures": 156,
+          "firstMs": 9,
+          "submitMs": 2.7,
+          "view": "door-flat-average"
+        },
+        {
+          "file": "32-door-flat-luxury.jpg",
+          "camera": [
+            -132.04887662528523,
+            2.892,
+            163.78996645170486,
+            -134,
+            1.7,
+            156.6
+          ],
+          "doorDistance": 7.45,
+          "calls": 288,
+          "triangles": 805880,
+          "programs": 51,
+          "geometries": 338,
+          "textures": 156,
+          "firstMs": 7,
+          "submitMs": 1.8,
+          "view": "door-flat-luxury"
+        },
+        {
+          "file": "33-gate-family.jpg",
+          "camera": [
+            -66.97827241950519,
+            2.9,
+            -1657.1701189893938,
+            -44.98274012015676,
+            4.7,
+            -1657.6134685899576
+          ],
+          "calls": 237,
+          "triangles": 537759,
+          "programs": 51,
+          "geometries": 338,
+          "textures": 156,
+          "firstMs": 7,
+          "submitMs": 1.6,
+          "view": "gate-family"
+        },
+        {
+          "file": "34-gate-ultras.jpg",
+          "camera": [
+            0.26943652428948756,
+            2.9,
+            -1595.520509240402,
+            -0.17391307627435504,
+            4.7,
+            -1617.5160415397504
+          ],
+          "calls": 156,
+          "triangles": 395180,
+          "programs": 51,
+          "geometries": 338,
+          "textures": 156,
+          "firstMs": 5,
+          "submitMs": 1.9,
+          "view": "gate-ultras"
+        },
+        {
+          "file": "35-ground-over.jpg",
+          "camera": [
+            149,
+            120,
+            -1508.5,
+            -0.9999999999999976,
+            0,
+            -1658.5
+          ],
+          "calls": 167,
+          "triangles": 541828,
+          "programs": 51,
+          "geometries": 338,
+          "textures": 156,
+          "firstMs": 5,
+          "submitMs": 2,
+          "view": "ground-over"
+        },
+        {
+          "file": "36-over.jpg",
+          "camera": [
+            205.60000000000002,
+            260,
+            419.8,
+            205.60000000000002,
+            0,
+            -778.25
+          ],
+          "calls": 252,
+          "triangles": 474147,
+          "programs": 51,
+          "geometries": 338,
+          "textures": 156,
+          "firstMs": 7,
+          "submitMs": 2.7,
+          "view": "over"
+        },
+        {
+          "file": "37-close-kiosk.jpg",
+          "camera": [
+            192.75324401855468,
+            2.4,
+            91.3294448852539,
+            187.1532440185547,
+            0.8,
+            84.3294448852539
+          ],
+          "calls": 361,
+          "triangles": 1202528,
+          "programs": 51,
+          "geometries": 343,
+          "textures": 156,
+          "firstMs": 12,
+          "submitMs": 2.6,
+          "view": "close-kiosk"
+        },
+        {
+          "file": "38-close-bus.jpg",
+          "camera": [
+            61.22317379352995,
+            3.2,
+            14.845204053779197,
+            67.43413617305308,
+            1.4,
+            24.406791072687117
+          ],
+          "calls": 249,
+          "triangles": 999886,
+          "programs": 51,
+          "geometries": 345,
+          "textures": 156,
+          "firstMs": 10,
+          "submitMs": 2,
+          "view": "close-bus"
+        }
+      ]
+    },
+    "panathinaikos": {
+      "buildMs": 743,
+      "buildings": 789,
+      "streets": 198,
+      "errors": [],
+      "maxCalls": 321,
+      "medianCalls": 236,
+      "maxTriangles": 744651,
+      "views": [
+        {
+          "file": "00-route-0.jpg",
+          "camera": [
+            1.1948089434240887,
+            3.9000000000000004,
+            6.899077832601978,
+            1.6506368552530382,
+            1.7,
+            -19.09692610867326
+          ],
+          "calls": 321,
+          "triangles": 615861,
+          "programs": 33,
+          "geometries": 186,
+          "textures": 98,
+          "firstMs": 2742,
+          "submitMs": 5.4,
+          "view": "route-0"
+        },
+        {
+          "file": "01-route-1.jpg",
+          "camera": [
+            -88.49972320132527,
+            3.9000000000000004,
+            -3.390453518612084,
+            -82.00092266224912,
+            1.7,
+            -28.565154937959715
+          ],
+          "calls": 294,
+          "triangles": 565604,
+          "programs": 34,
+          "geometries": 201,
+          "textures": 113,
+          "firstMs": 81,
+          "submitMs": 2.8,
+          "view": "route-1"
+        },
+        {
+          "file": "02-route-2.jpg",
+          "camera": [
+            -76.9945720670824,
+            3.9000000000000004,
+            -38.315767991956015,
+            -70.08475977639202,
+            1.7,
+            -63.38077336014663
+          ],
+          "calls": 289,
+          "triangles": 563126,
+          "programs": 34,
+          "geometries": 207,
+          "textures": 113,
+          "firstMs": 14,
+          "submitMs": 3.6,
+          "view": "route-2"
+        },
+        {
+          "file": "03-route-3.jpg",
+          "camera": [
+            -12.260453380231885,
+            3.9000000000000004,
+            -288.1056556624827,
+            -11.131822065893715,
+            1.7,
+            -314.0811477917244
+          ],
+          "calls": 293,
+          "triangles": 618947,
+          "programs": 36,
+          "geometries": 229,
+          "textures": 133,
+          "firstMs": 116,
+          "submitMs": 3.5,
+          "view": "route-3"
+        },
+        {
+          "file": "04-route-4.jpg",
+          "camera": [
+            8.076159006332068,
+            3.9000000000000004,
+            -369.50258655714913,
+            7.312803312226441,
+            1.7,
+            -395.4913781428362
+          ],
+          "calls": 258,
+          "triangles": 505930,
+          "programs": 37,
+          "geometries": 237,
+          "textures": 134,
+          "firstMs": 14,
+          "submitMs": 3.3,
+          "view": "route-4"
+        },
+        {
+          "file": "05-route-5.jpg",
+          "camera": [
+            34.02835455195514,
+            3.9000000000000004,
+            -466.67249596534595,
+            27.83881816014954,
+            1.7,
+            -491.92501344884676
+          ],
+          "calls": 261,
+          "triangles": 514203,
+          "programs": 37,
+          "geometries": 248,
+          "textures": 134,
+          "firstMs": 11,
+          "submitMs": 3.2,
+          "view": "route-5"
+        },
+        {
+          "file": "06-route-6.jpg",
+          "camera": [
+            83.59937656689993,
+            3.9000000000000004,
+            -599.0135083325873,
+            57.60207811033351,
+            1.7,
+            -599.3883055580424
+          ],
+          "calls": 246,
+          "triangles": 472338,
+          "programs": 37,
+          "geometries": 249,
+          "textures": 134,
+          "firstMs": 7,
+          "submitMs": 1.9,
+          "view": "route-6"
+        },
+        {
+          "file": "07-door-home.jpg",
+          "camera": [
+            14.802541966823767,
+            2.892,
+            -16.578286861195217,
+            10.100000000000001,
+            1.7,
+            -10.8
+          ],
+          "doorDistance": 7.45,
+          "calls": 202,
+          "triangles": 524946,
+          "programs": 37,
+          "geometries": 258,
+          "textures": 137,
+          "firstMs": 22,
+          "submitMs": 1.7,
+          "view": "door-home"
+        },
+        {
+          "file": "08-door-ground.jpg",
+          "camera": [
+            0,
+            2.892,
+            -517.95,
+            0,
+            1.7,
+            -510.5
+          ],
+          "doorDistance": 7.45,
+          "calls": 294,
+          "triangles": 564062,
+          "programs": 37,
+          "geometries": 266,
+          "textures": 140,
+          "firstMs": 18,
+          "submitMs": 2.4,
+          "view": "door-ground"
+        },
+        {
+          "file": "09-door-kiosk.jpg",
+          "camera": [
+            -61.628213405074355,
+            2.892,
+            37.49111225392413,
+            -57.2,
+            1.7,
+            31.5
+          ],
+          "doorDistance": 7.45,
+          "calls": 307,
+          "triangles": 707542,
+          "programs": 37,
+          "geometries": 269,
+          "textures": 140,
+          "firstMs": 9,
+          "submitMs": 3,
+          "view": "door-kiosk"
+        },
+        {
+          "file": "10-door-cafe.jpg",
+          "camera": [
+            -38.873918907073495,
+            2.892,
+            -204.18719773873428,
+            -46.1,
+            1.7,
+            -206
+          ],
+          "doorDistance": 7.45,
+          "calls": 171,
+          "triangles": 381457,
+          "programs": 37,
+          "geometries": 269,
+          "textures": 140,
+          "firstMs": 5,
+          "submitMs": 2.5,
+          "view": "door-cafe"
+        },
+        {
+          "file": "11-door-school.jpg",
+          "camera": [
+            -64.9743599066172,
+            2.892,
+            -585.4854407585038,
+            -72.2,
+            1.7,
+            -587.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 176,
+          "triangles": 410016,
+          "programs": 37,
+          "geometries": 271,
+          "textures": 146,
+          "firstMs": 34,
+          "submitMs": 2.4,
+          "view": "door-school"
+        },
+        {
+          "file": "12-door-pitch.jpg",
+          "camera": [
+            92.71063471886045,
+            2.732,
+            -338.9906463244848,
+            90.89999999999999,
+            1.7,
+            -332.8
+          ],
+          "doorDistance": 6.45,
+          "calls": 233,
+          "triangles": 728183,
+          "programs": 37,
+          "geometries": 273,
+          "textures": 146,
+          "firstMs": 5,
+          "submitMs": 2.1,
+          "view": "door-pitch"
+        },
+        {
+          "file": "13-door-park.jpg",
+          "camera": [
+            -147.84484568105063,
+            2.892,
+            -67.36381195932708,
+            -149.5,
+            1.7,
+            -60.1
+          ],
+          "doorDistance": 7.45,
+          "calls": 169,
+          "triangles": 407060,
+          "programs": 37,
+          "geometries": 273,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 1.6,
+          "view": "door-park"
+        },
+        {
+          "file": "14-door-bus.jpg",
+          "camera": [
+            -38.5739189070735,
+            2.892,
+            -205.5871977387343,
+            -45.800000000000004,
+            1.7,
+            -207.4
+          ],
+          "doorDistance": 7.45,
+          "calls": 169,
+          "triangles": 378799,
+          "programs": 37,
+          "geometries": 273,
+          "textures": 146,
+          "firstMs": 8,
+          "submitMs": 2.3,
+          "view": "door-bus"
+        },
+        {
+          "file": "15-door-station.jpg",
+          "camera": [
+            -1.6703379619797083,
+            2.892,
+            -351.90153209202714,
+            -8.899999999999999,
+            1.7,
+            -353.7
+          ],
+          "doorDistance": 7.45,
+          "calls": 173,
+          "triangles": 471492,
+          "programs": 37,
+          "geometries": 275,
+          "textures": 146,
+          "firstMs": 9,
+          "submitMs": 1.9,
+          "view": "door-station"
+        },
+        {
+          "file": "16-door-workshop.jpg",
+          "camera": [
+            -7.353770825934845,
+            2.892,
+            -59.60330588511987,
+            -9.6,
+            1.7,
+            -52.5
+          ],
+          "doorDistance": 7.45,
+          "calls": 212,
+          "triangles": 590186,
+          "programs": 37,
+          "geometries": 275,
+          "textures": 146,
+          "firstMs": 4,
+          "submitMs": 2.2,
+          "view": "door-workshop"
+        },
+        {
+          "file": "17-door-business.jpg",
+          "camera": [
+            19.909293306804898,
+            2.892,
+            -284.09391033914324,
+            21.8,
+            1.7,
+            -291.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 299,
+          "triangles": 634951,
+          "programs": 37,
+          "geometries": 277,
+          "textures": 146,
+          "firstMs": 9,
+          "submitMs": 2.8,
+          "view": "door-business"
+        },
+        {
+          "file": "18-door-corner.jpg",
+          "camera": [
+            -2.419685167317118,
+            2.892,
+            -267.9381093778177,
+            4.8,
+            1.7,
+            -266.1
+          ],
+          "doorDistance": 7.45,
+          "calls": 199,
+          "triangles": 541037,
+          "programs": 37,
+          "geometries": 277,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 1.3,
+          "view": "door-corner"
+        },
+        {
+          "file": "19-door-ticket.jpg",
+          "camera": [
+            51.126380396877856,
+            2.892,
+            -561.6883912233544,
+            43.9,
+            1.7,
+            -563.5
+          ],
+          "doorDistance": 7.45,
+          "calls": 232,
+          "triangles": 435485,
+          "programs": 37,
+          "geometries": 279,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 1.6,
+          "view": "door-ticket"
+        },
+        {
+          "file": "20-door-club-store.jpg",
+          "camera": [
+            -56.239016693863114,
+            2.892,
+            -519.8805458932345,
+            -54.400000000000006,
+            1.7,
+            -527.1
+          ],
+          "doorDistance": 7.45,
+          "calls": 252,
+          "triangles": 544735,
+          "programs": 37,
+          "geometries": 279,
+          "textures": 146,
+          "firstMs": 5,
+          "submitMs": 2.5,
+          "view": "door-club-store"
+        },
+        {
+          "file": "21-door-fanlife-store.jpg",
+          "camera": [
+            -49.32111378946354,
+            2.892,
+            -301.1285237749221,
+            -52.300000000000004,
+            1.7,
+            -294.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 206,
+          "triangles": 387671,
+          "programs": 37,
+          "geometries": 279,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 2.1,
+          "view": "door-fanlife-store"
+        },
+        {
+          "file": "22-door-training.jpg",
+          "camera": [
+            -44.769963880524614,
+            2.892,
+            -666.0030365303987,
+            -52,
+            1.7,
+            -667.8
+          ],
+          "doorDistance": 7.45,
+          "calls": 169,
+          "triangles": 463555,
+          "programs": 37,
+          "geometries": 280,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 1.5,
+          "view": "door-training"
+        },
+        {
+          "file": "23-door-office.jpg",
+          "camera": [
+            -17.53901669386311,
+            2.892,
+            -509.9805458932346,
+            -15.7,
+            1.7,
+            -517.2
+          ],
+          "doorDistance": 7.45,
+          "calls": 244,
+          "triangles": 473475,
+          "programs": 37,
+          "geometries": 280,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 1.5,
+          "view": "door-office"
+        },
+        {
+          "file": "24-door-media.jpg",
+          "camera": [
+            63.776042110960574,
+            2.892,
+            -528.6212447439553,
+            71,
+            1.7,
+            -526.8
+          ],
+          "doorDistance": 7.45,
+          "calls": 180,
+          "triangles": 384789,
+          "programs": 37,
+          "geometries": 281,
+          "textures": 146,
+          "firstMs": 7,
+          "submitMs": 1.6,
+          "view": "door-media"
+        },
+        {
+          "file": "25-door-hall.jpg",
+          "camera": [
+            -74.68002721025451,
+            2.732,
+            -489.6879074851347,
+            -76.5,
+            1.7,
+            -483.5
+          ],
+          "doorDistance": 6.45,
+          "calls": 249,
+          "triangles": 578126,
+          "programs": 37,
+          "geometries": 281,
+          "textures": 146,
+          "firstMs": 4,
+          "submitMs": 1.7,
+          "view": "door-hall"
+        },
+        {
+          "file": "26-door-adult-home.jpg",
+          "camera": [
+            -65.01334285823128,
+            2.892,
+            -20.862843205855995,
+            -57.800000000000004,
+            1.7,
+            -19
+          ],
+          "doorDistance": 7.45,
+          "calls": 171,
+          "triangles": 530899,
+          "programs": 37,
+          "geometries": 281,
+          "textures": 146,
+          "firstMs": 4,
+          "submitMs": 1.4,
+          "view": "door-adult-home"
+        },
+        {
+          "file": "27-door-flat-cheap.jpg",
+          "camera": [
+            -86.29673629394364,
+            2.892,
+            -311.42846733453365,
+            -88.10000000000001,
+            1.7,
+            -304.2
+          ],
+          "doorDistance": 7.45,
+          "calls": 210,
+          "triangles": 474098,
+          "programs": 37,
+          "geometries": 281,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 2.1,
+          "view": "door-flat-cheap"
+        },
+        {
+          "file": "28-door-flat-average.jpg",
+          "camera": [
+            68.7067248380368,
+            2.892,
+            -85.4117158294305,
+            61.5,
+            1.7,
+            -87.3
+          ],
+          "doorDistance": 7.45,
+          "calls": 221,
+          "triangles": 719029,
+          "programs": 37,
+          "geometries": 282,
+          "textures": 146,
+          "firstMs": 5,
+          "submitMs": 2,
+          "view": "door-flat-average"
+        },
+        {
+          "file": "29-door-flat-luxury.jpg",
+          "camera": [
+            107.64470564488602,
+            2.892,
+            -99.8685761419746,
+            109.8,
+            1.7,
+            -107
+          ],
+          "doorDistance": 7.45,
+          "calls": 301,
+          "triangles": 744651,
+          "programs": 37,
+          "geometries": 283,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 1.8,
+          "view": "door-flat-luxury"
+        },
+        {
+          "file": "30-gate-family.jpg",
+          "camera": [
+            70.9273638079777,
+            2.9,
+            -577.0650763930774,
+            49.57789758557543,
+            4.7,
+            -582.3754711070799
+          ],
+          "calls": 238,
+          "triangles": 453225,
+          "programs": 37,
+          "geometries": 283,
+          "textures": 146,
+          "firstMs": 6,
+          "submitMs": 2.5,
+          "view": "gate-family"
+        },
+        {
+          "file": "31-gate-ultras.jpg",
+          "camera": [
+            -25.487283026192667,
+            2.9,
+            -502.51085152326266,
+            -20.176888312190282,
+            4.7,
+            -523.8603177456649
+          ],
+          "calls": 254,
+          "triangles": 501420,
+          "programs": 37,
+          "geometries": 283,
+          "textures": 146,
+          "firstMs": 7,
+          "submitMs": 2,
+          "view": "gate-ultras"
+        },
+        {
+          "file": "32-ground-over.jpg",
+          "camera": [
+            147.59420207251395,
+            120,
+            -445.3057213995769,
+            -2.405797927486037,
+            0,
+            -595.3057213995769
+          ],
+          "calls": 294,
+          "triangles": 673114,
+          "programs": 37,
+          "geometries": 283,
+          "textures": 146,
+          "firstMs": 8,
+          "submitMs": 2.7,
+          "view": "ground-over"
+        },
+        {
+          "file": "33-over.jpg",
+          "camera": [
+            -4.699999999999989,
+            260,
+            360.9,
+            -4.699999999999989,
+            0,
+            -299.65000000000003
+          ],
+          "calls": 227,
+          "triangles": 396611,
+          "programs": 37,
+          "geometries": 283,
+          "textures": 146,
+          "firstMs": 7,
+          "submitMs": 2.4,
+          "view": "over"
+        },
+        {
+          "file": "34-close-kiosk.jpg",
+          "camera": [
+            -93.21322479248047,
+            2.4,
+            14.36587142944336,
+            -98.81322479248047,
+            0.8,
+            7.365871429443359
+          ],
+          "calls": 217,
+          "triangles": 455411,
+          "programs": 37,
+          "geometries": 284,
+          "textures": 149,
+          "firstMs": 21,
+          "submitMs": 1.7,
+          "view": "close-kiosk"
+        },
+        {
+          "file": "35-close-bus.jpg",
+          "camera": [
+            -60.05750640724267,
+            3.2,
+            -62.301002658661645,
+            -50.6369388272285,
+            1.4,
+            -68.72384521242131
+          ],
+          "calls": 236,
+          "triangles": 583621,
+          "programs": 37,
+          "geometries": 284,
+          "textures": 149,
+          "firstMs": 7,
+          "submitMs": 1.7,
+          "view": "close-bus"
+        }
+      ]
+    }
+  },
+  "seconds": 1271
+}
