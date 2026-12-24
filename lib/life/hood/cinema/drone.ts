@@ -46,8 +46,13 @@ export function alongRoad(line: readonly P2[], cum: readonly number[], d: number
   return {x: a.x + (b.x - a.x) * u, z: a.z + (b.z - a.z) * u}
 }
 const smooth = (line: readonly P2[], cum: readonly number[], d: number, w: number): P2 => { const o = {x: 0, z: 0}; for (let k = -2; k <= 2; k++) { const p = alongRoad(line, cum, d + k * w / 2); o.x += p.x / 5; o.z += p.z / 5 } return o }
-/** over the bus: `k` 0 at a stop, 1 in the middle of the ride (district/bus.ts → droneK) */
+/** the widest the lens may look away from the bus: 9 degrees (a phone held upright sees 16 to a side) */
+export const BUS_IN = 9 * Math.PI / 180
+/** over the bus: `k` 0 at a stop, 1 in the middle of the ride (district/bus.ts → droneK). It looks along the street, not down
+ *  at it: the bus low in the frame, the fronts on both sides, the sky over the end of the road (24.12.2026: it was all asphalt) */
 export function overBus(line: readonly P2[], cum: readonly number[], u: number, back: boolean, k: number): {at: P3; look: P3; fov: number} {
-  const s = back ? -1 : 1, p = smooth(line, cum, u - s * (11 + 9 * k), 4), l = smooth(line, cum, u + s * (4 + 12 * k), 6)
-  return {at: {...p, y: 5 + 12 * k}, look: {...l, y: 1.8 - 1.2 * k}, fov: 54 + 6 * k}
+  const s = back ? -1 : 1, p = smooth(line, cum, u - s * (12 + 5 * k), 5), l = smooth(line, cum, u + s * (10 + 32 * k), 14)
+  // round a corner the end of the road is off to the side: the lens turns to it only as far as the bus stays in the frame
+  const b = alongRoad(line, cum, u), wb = Math.atan2(b.x - p.x, b.z - p.z), wl = Math.atan2(l.x - p.x, l.z - p.z), off = Math.atan2(Math.sin(wl - wb), Math.cos(wl - wb)), w = wb + Math.max(-BUS_IN, Math.min(BUS_IN, off)), far = Math.hypot(l.x - p.x, l.z - p.z)
+  return {at: {...p, y: 4.6 + 3.8 * k}, look: {x: p.x + Math.sin(w) * far, y: 2.6 + 0.6 * k, z: p.z + Math.cos(w) * far}, fov: 54 + 6 * k}
 }

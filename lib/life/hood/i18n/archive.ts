@@ -107,5 +107,8 @@ export const scoreShown = (home: string, h: number, a: number, away: string): st
 export const sidesShown = (home: string, away: string): string => (screenLang() === 'he' ? `${n(home)} נגד ${n(away)}` : `${home} v ${away}`)
 /** a club's name on the screen: in his language where the table has it */
 export const clubShown = (name: string): string => pieces(name)
-/** a bus stop's: "HaYarkon/Trumpeldor" */
-export const stopShown = (name: string | null): string | null => name && (tr('arc.' + name) ?? name)
+/** a bus stop's: "HaYarkon/Trumpeldor". The map is today's: before the light rail ran (2023) its station is only the street */
+export const stopShown = (name: string | null, year?: number | null): string | null => { const n = name && year && year < 2023 ? name.replace(/ LRT Station$/, ' Street') : name; return n && (tr('arc.' + n) ?? n) }
+/** a line's stops by name: the one with no name on the map at his street is home's, the one at the far end is the ground's */
+export const stopNames = (stops: readonly {name: string | null}[], year: number | null | undefined, w: (k: string, v?: Record<string, string>) => string): string[] =>
+  stops.map((s, i) => stopShown(s.name, year) ?? (i === 0 ? w('hood.place.home') : i === stops.length - 1 ? w('hood.place.ground') : w('hood.bus.stopN', {n: String(i + 1)})))

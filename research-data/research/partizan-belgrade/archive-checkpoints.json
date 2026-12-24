@@ -7,14 +7,10 @@
   "parserVersion": "partizanopedia-v1",
   "nextPage": 0,
   "lastCommittedPage": 0,
-  "observedTotalDocuments": 119,
+  "observedTotalDocuments": 136,
   "observedTotalPages": null,
   "perPage": 1,
   "queue": [
-   "/5455.html",
-   "/5556.html",
-   "/5657.html",
-   "/5758.html",
    "/5859.html",
    "/5960.html",
    "/6061.html",
@@ -118,7 +114,24 @@
    "/brankozebec.html",
    "/todorveselinovic.html",
    "/dimitrijestefanovic.html",
-   "/bozidarpajevic.html"
+   "/bozidarpajevic.html",
+   "/stanojejocic.html",
+   "/rankoborozan.html",
+   "/dragohmelina.html",
+   "/bozidarbelojevic.html",
+   "/mihaljmesaros.html",
+   "/kaloperovic.html",
+   "/milutinsoskic.html",
+   "/branislavmihajlovic.html",
+   "/miloradmilutinovic.html",
+   "/josipduvandzic.html",
+   "/jovanmiladinovic.html",
+   "/miroslavrede.html",
+   "/aleksandarjoncic.html",
+   "/srdjancebinac.html",
+   "/dragoljubblazic.html",
+   "/fahrudinjusufi.html",
+   "/milanvukelic.html"
   ],
   "seen": [
    "/",
@@ -131,10 +144,14 @@
    "/1951.html",
    "/1952.html",
    "/5253.html",
-   "/5354.html"
+   "/5354.html",
+   "/5455.html",
+   "/5556.html",
+   "/5657.html",
+   "/5758.html"
   ],
   "state": "partial_budget",
-  "updatedAt": "2026-11-22T11:48:27.941Z",
+  "updatedAt": "2026-12-24T11:43:24.869Z",
   "lastError": null
  },
  "crno-bela-nostalgija:posts": {
@@ -149,7 +166,7 @@
   "observedTotalPages": 43,
   "perPage": 25,
   "state": "blocked",
-  "updatedAt": "2026-11-22T11:48:28.063Z",
+  "updatedAt": "2026-12-24T11:43:24.981Z",
   "lastError": "HTTP 403 — a refusal is an answer"
  },
  "crno-bela-nostalgija:pages": {
@@ -164,7 +181,7 @@
   "observedTotalPages": 1,
   "perPage": 25,
   "state": "listed",
-  "updatedAt": "2026-11-22T11:48:31.953Z",
+  "updatedAt": "2026-12-24T11:43:28.621Z",
   "lastError": null
  },
  "partizan-official:html": {
@@ -183,7 +200,7 @@
    "/vesti/istorijat"
   ],
   "state": "listed",
-  "updatedAt": "2026-11-22T11:48:33.818Z",
+  "updatedAt": "2026-12-24T11:43:30.093Z",
   "lastError": null
  },
  "nft-partizan:html": {
@@ -201,8 +218,8 @@
   "seen": [
    "/club/2156/1963/Partizan_Beograd.html"
   ],
-  "state": "listed",
-  "updatedAt": "2026-11-22T11:48:35.170Z",
-  "lastError": null
+  "state": "blocked",
+  "updatedAt": "2026-12-24T11:43:30.867Z",
+  "lastError": "Redirect to /club/2156/1963_1/Partizan_Beograd.html — the same origin — not followed"
  }
 }

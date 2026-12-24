@@ -29,7 +29,7 @@
   "state": "blocked",
   "status": 403,
   "reason": "HTTP 403 — a refusal is an answer",
-  "checkedAt": "2026-11-22T11:48:28.063Z"
+  "checkedAt": "2026-12-24T11:43:24.981Z"
  },
  "crno-bela-nostalgija:/wp-json/wp/v2/pages": {
   "endpoint": "/wp-json/wp/v2/pages",
@@ -37,7 +37,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:48:31.951Z"
+  "checkedAt": "2026-12-24T11:43:28.619Z"
  },
  "partizan-official:/vesti/istorijat": {
   "endpoint": "/vesti/istorijat",
@@ -45,15 +45,15 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:48:33.818Z"
+  "checkedAt": "2026-12-24T11:43:30.092Z"
  },
  "nft-partizan:/club/2156/1963/Partizan_Beograd.html": {
   "endpoint": "/club/2156/1963/Partizan_Beograd.html",
   "providerId": "nft-partizan",
-  "state": "ok",
-  "status": 200,
-  "reason": null,
-  "checkedAt": "2026-11-22T11:48:35.163Z"
+  "state": "blocked",
+  "status": 301,
+  "reason": "Redirect to /club/2156/1963_1/Partizan_Beograd.html — the same origin — not followed",
+  "checkedAt": "2026-12-24T11:43:30.867Z"
  },
  "partizanopedia:/4647.html": {
   "endpoint": "/4647.html",
@@ -125,7 +125,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-23T08:51:55.521Z"
+  "checkedAt": "2026-12-24T11:43:13.068Z"
  },
  "partizanopedia:/5556.html": {
   "endpoint": "/5556.html",
@@ -133,7 +133,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-25T08:44:56.323Z"
+  "checkedAt": "2026-12-24T11:43:17.068Z"
  },
  "partizanopedia:/5657.html": {
   "endpoint": "/5657.html",
@@ -141,7 +141,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-25T08:45:00.323Z"
+  "checkedAt": "2026-12-24T11:43:20.862Z"
  },
  "partizanopedia:/5758.html": {
   "endpoint": "/5758.html",
@@ -149,7 +149,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-25T08:45:04.103Z"
+  "checkedAt": "2026-12-24T11:43:24.868Z"
  },
  "partizanopedia:/5859.html": {
   "endpoint": "/5859.html",
