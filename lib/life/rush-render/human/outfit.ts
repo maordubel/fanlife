@@ -81,7 +81,7 @@ export function measure(model: THREE.Object3D, k: number, bones: string[], rest:
   const arms = [limb(1, uL!, lL!, hL!, arm[0]!, 0.03 * k), limb(-1, uR!, lR!, hR!, arm[1]!, 0.03 * k)], legs = [limb(1, tL!, cL!, fL!, leg[0]!, 0.05 * k), limb(-1, tR!, cR!, fR!, leg[1]!, 0.05 * k)]
   sleeve.sort((x, y) => x - y)
   return {k, bones, rest, bareLegs: thigh > 40 && shin > 20, short: legLow > 0.3 * k, trunk: T, head: H, face: Fc, crown, arms, legs, skinUv, sleeve: sleeve.length ? sleeve[Math.floor(sleeve.length * 0.98)]! : 0,
-    frame: {k, hem: topLow, neck: Math.min(topHigh, neck!.y + 0.02 * k), cz: cz(chest!.y), arms: armAx.map((a, i) => ({p: i ? uR! : uL!, ax: a.ax, len: a.len, elbow: i ? lR! : lL!, hand: i ? hR! : hL!}))},
+    frame: {k, hem: topLow, neck: Math.min(topHigh, neck!.y + 0.02 * k), cz: cz(chest!.y), lean: {y: chest!.y, by: Math.max(0, (neck!.z - chest!.z) / Math.max(0.05, neck!.y - chest!.y))}, arms: armAx.map((a, i) => ({p: i ? uR! : uL!, ax: a.ax, len: a.len, elbow: i ? lR! : lL!, hand: i ? hR! : hL!}))},
     y: {hip: pel!.y - 0.02 * k, waist: pel!.y + 0.1 * k, chest: chest!.y, neck: neck!.y, knee: cL!.y, brow: head!.y + (crown - head!.y) * 0.52, chin: head!.y - 0.045 * k}}
 }
 

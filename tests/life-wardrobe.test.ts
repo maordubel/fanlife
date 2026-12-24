@@ -67,4 +67,14 @@ describe('LIFE · the wardrobe', () => {
     expect(findSets({group: 'terrace', piece: 'drum' as PieceId}).map(s => s.id)).toEqual(['drummer'])
     expect(wearerOf({child: true, female: true})).toBe('girl'); expect(wearerOf({grey: true})).toBe('elder')
   })
+  it('dresses the people a scene brings by their job, in every year, and the men of nobody’s colours in nobody’s', async () => {
+    const jobs = ['steward', 'guard:0', 'guard:1', 'guard:2', 'man:0', 'man:1', 'man:2', 'man:3', 'man:4', 'kid', 'x-man', 'x-old']
+    for (const who of jobs) for (const year of YEARS) for (const match of [true, false]) expect(ownOutfit(who, HTA, {age: 30, year, match}), `${who} ${year}`).toBeTruthy()
+    // the reflective bib is of its years; before it the gateman wore a coat
+    expect(ownSet('steward', {age: 30, year: YEARS[2]!, match: true})?.id).toBe('gate-coat'); expect(ownSet('steward', {age: 30, year: YEARS[4]!, match: true})?.id).toBe('gate-bib')
+    for (const who of ['man:3', 'man:4', 'guard:0', 'guard:1', 'guard:2']) expect(colours(ownOutfit(who, HTA, {age: 30, year: YEARS[4]!, match: true})!), who).not.toContain(HTA.p)
+    // every one of them is asked for by the stage, and nobody there is dressed by hand
+    const {readFileSync} = await import('node:fs'), stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(stage).toContain("sceneFig('steward'"); expect(stage).toContain('sceneFig(c.who'); expect(stage).toContain("sceneFig('kid'"); expect(stage).not.toMatch(/gateMan = troupe\.make/)
+  })
 })

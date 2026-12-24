@@ -11,10 +11,15 @@ import type {WornKit} from '../../../kit/worn/record'
 import * as THREE from 'three'
 import {onPhone, pictureCap, sendUnder} from '../look/diet'
 import {gpuHurt} from '../look/sharp'
-import {createTroupe, humanPoint, type Troupe} from '../human/human'
+import {createTroupe, humanOf, humanPoint, type HumanOptions, type Troupe} from '../human/human'
 import {pose, makeFigure, kitTexture, HAIR, PANTS, SKIN_TONES, TOPS, type Pose} from '../figure'
 import {lookIndex, type CastId, type LookRow} from '../human/kit'
 import {heroBody} from '../human/age'
+import {createStreetOutfits, type Worn} from '../streetOutfits'
+import {IN_HAND} from '../../wardrobe/types'
+import {wearerOf} from '../../wardrobe/pick'
+import {loadKitBook} from '../../../kit/worn/book'
+import {seedOf} from '@/lib/life/hood/streetWear'
 import {lookFor} from '@/lib/life/hood/looks'
 import {decadeOfYear} from '@/lib/life/prices'
 import {groundSpec} from '@/lib/life/hood/cine/place'
@@ -32,6 +37,8 @@ export type CineOpts = {
   colours: {p: string; s: string}; ours: string[]; theirs: string[]
   /** the film's people's tops and trousers, already through the colour policy (`hood/cine/dress.ts`) */
   people?: {tops: readonly string[]; pants: readonly string[]}
+  /** the club's colour policy: with it the film's people are dressed from the wardrobe, for the film's own year */
+  banned?: (hex: string) => boolean
   /** the two sides' kits of the night (ours from the kit archive, theirs a plain change kit) */
   kits: [KitLook, KitLook]
   /** words painted in the world from the club's own data: the ground's name over the gate, his end's name */
@@ -82,6 +89,15 @@ export function createCine(o: CineOpts): CineView {
   const fallback = (top: string, child: boolean, scale: number) => () => makeFigure({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'}, keep(kitTexture({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'})), {child, scale, noBlob: true})
   const scarf = {p: o.colours.p, s: o.colours.s}
   const cloths = keep(createCloths({lite})), worn = o.heroTop?.worn ?? null, shirt = worn ? cloths.of(worn, o.heroTop?.print) : null
+  /** everybody but the player wears what the street wears that year (lib/life/wardrobe); a film has its own props, so their hands are empty */
+  const asks = new Map<THREE.Object3D, CastRow>()
+  const wear = (row: CastRow, w: Worn | null): Partial<HumanOptions> => {
+    if (!w?.outfit || row.coat && !w.outfit.top.long) return {scarf: row.scarf ? scarf : null}
+    const f = w.outfit, pieces = f.pieces.filter(p => !IN_HAND.has(p.id) && !(row.scarf && /^(scarf|neckerchief|mask|lanyard|camera|whistle|headphones|chest|sling)/.test(p.id)))
+    return {...w, outfit: {...f, pieces, scarf: false, key: f.key + '|film'}, scarf: row.scarf || f.scarf ? scarf : null}
+  }
+  const outfits = o.banned ? createStreetOutfits({club: o.club, p: o.colours.p, s: o.colours.s, lite: true, banned: o.banned, year: () => o.year, match: () => true, put: (fig, w) => { const h = humanOf(fig), row = asks.get(fig); if (h && row) troupe.recast(fig, h.cast, wear(row, w)) }}) : null
+  if (outfits) own.push(outfits)
   const make = (row: CastRow, i: number): THREE.Object3D => {
     const b = heroBody(row.age), grey = row.age >= 55
     const cast: CastId = row.role === 'father' ? (row.age >= 72 ? 'grandfather' : 'father') : row.role === 'stranger' ? (i % 2 ? 'father_heavy' : 'father') : b.cast
@@ -89,8 +105,12 @@ export function createCine(o: CineOpts): CineView {
     // the people's colours only through the club's policy (`o.people`); without it, the palette's six neutral greys
     const tops = o.people?.tops.length ? o.people.tops : TOPS.slice(0, 6), pantsL = o.people?.pants.length ? o.people.pants : PANTS.slice(0, 5)
     const top = row.id === 'hero' ? (o.heroTop?.top ?? '#7b8088') : row.coat ? '#2f3442' : row.role === 'father' ? tops[0]! : row.role === 'friend' || row.role === 'child' ? o.colours.p : tops[(i * 3) % tops.length]!
+    const ask = !outfits || row.id === 'hero' ? null : row.role === 'father' ? {who: 'dad', age: row.age, seed: 1, fits: 'man' as const, fan: true} : row.role === 'friend' ? {who: 'mate', age: row.age, seed: 1, fits: 'man' as const, fan: true}
+      : {seed: seedOf(i, film.id.length, 0x51e), fits: wearerOf({child: b.child && row.role !== 'stranger', grey: /^grand/.test(cast), teen: cast === 'teen'}), fan: true}
+    const worn1 = ask ? outfits!.of(ask) : null
     const f = troupe.make(cast, {top, height, child: b.child && row.role !== 'father' && row.role !== 'stranger', scarf: row.scarf ? scarf : null, rank: row.id === 'hero' || row.id === 'dad' ? 0 : 1, hair: grey ? HAIR[4] : HAIR[i % HAIR.length], pants: pantsL[i % pantsL.length], skin: SKIN_TONES[(i * 2) % SKIN_TONES.length], noBlob: false,
-      ...(row.id === 'hero' && shirt && worn ? {jersey: {neck: worn.neck, tex: shirt}, kitKey: worn.id} : {}), trim: row.id === 'hero' ? o.heroTop?.trim : undefined}, fallback(top, b.child, b.child ? b.height / 1.5 : 1))
+      ...(row.id === 'hero' && shirt && worn ? {jersey: {neck: worn.neck, tex: shirt}, kitKey: worn.id} : {}), trim: row.id === 'hero' ? o.heroTop?.trim : undefined, ...(ask ? wear(row, worn1) : {})}, fallback(top, b.child, b.child ? b.height / 1.5 : 1))
+    if (ask) { asks.set(f, row); outfits!.on(f, ask, worn1) }
     scene.add(f); return f
   }
   film.cast.forEach((row, i) => people.set(row.id, make(row, i)))
@@ -100,10 +120,15 @@ export function createCine(o: CineOpts): CineView {
       const f = people.get(row.id); if (!f) continue
       const role = row.role === 'hero' ? (row.age < 19 ? 'hero' : null) : row.role === 'father' ? 'father' : row.role === 'friend' ? 'friend' : null
       if (!role) continue
+      // Ofir from thirteen is dressed by his own sets, as in the street
+      if (outfits && row.role === 'friend' && row.age >= 13) continue
       const look = lookFor(ix, {role, club: o.club, decade, age: row.age})
       if (look) troupe.wear(f, look)
     }
   }).catch(() => undefined)
+
+  // the archive's shirts of that year, once the book is here: on before the first picture
+  const shirts = outfits ? loadKitBook(o.club).then(() => { for (let i = asks.size; i > 0; i--) outfits.tick(() => true) }, () => undefined) : Promise.resolve()
 
   /* the props a gesture holds: a transistor radio, a rolled programme */
   const radio = new THREE.Mesh(keep(new THREE.BoxGeometry(0.16, 0.1, 0.05)), keep(new THREE.MeshStandardMaterial({color: '#2b2622', roughness: 0.6}))), prog = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8)), keep(new THREE.MeshStandardMaterial({color: '#e8e2d4', roughness: 0.9})))
@@ -154,7 +179,9 @@ export function createCine(o: CineOpts): CineView {
   }
 
   let prevShot = -1, calls = 0, tris = 0
-  const ready = Promise.all([crowd.ready, looks]).then(() => undefined)
+  const ready = Promise.all([crowd.ready, looks, shirts])
+    // no film opens on the plain figure that stands in for a body still on its way; a body that never comes does not hold it
+    .then(() => Promise.race([troupe.dressing(), new Promise<void>(r => setTimeout(r, 4000))]))
   function frame(t: number, dt: number, draw = true): Frame {
     const f = frameAt(film, ms, t, prevShot); prevShot = f.shot
     setLight(f.light)

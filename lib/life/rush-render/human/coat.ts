@@ -8,7 +8,7 @@ import * as THREE from 'three'
 import {BOTTOM_CUTS, TOP_CUTS, type BottomCut, type TopCut} from '../../wardrobe/types'
 
 /** the frame a garment is measured in: metres of a grown man (`k`), the shoulder line, the arms */
-export type Frame = {k: number; hem: number; neck: number; cz: number; arms: {p: THREE.Vector3; ax: THREE.Vector3; len: number; elbow: THREE.Vector3; hand: THREE.Vector3}[]}
+export type Frame = {k: number; hem: number; neck: number; cz: number; /** a stoop: over this height his back goes forward by so much a metre */ lean: {y: number; by: number}; arms: {p: THREE.Vector3; ax: THREE.Vector3; len: number; elbow: THREE.Vector3; hand: THREE.Vector3}[]}
 
 const v = new THREE.Vector3(), q = new THREE.Vector3(), d = new THREE.Vector3()
 /** where a point lies round its arm: `out` away from the body, `z` to the front, metres from the arm's own line */
@@ -28,7 +28,7 @@ export function coatOf(m: THREE.SkinnedMesh, f: Frame, space: THREE.Matrix4): TH
     const a = f.arms[v.x >= 0 ? 0 : 1], s = a ? Math.max(0, (v.x - a.p.x) * a.ax.x + (v.y - a.p.y) * a.ax.y + (v.z - a.p.z) * a.ax.z) / a.len * w : 0
     // on a sleeve the measure is the arm's own: which side of it, not which side of him
     const e = ss(0.1, 0.22, s), l = e > 0 ? armAt(a!, v) : null
-    at.set([(v.x * (1 - e) + (l?.out ?? 0) * e) / f.k, (v.y - f.hem) / f.k, ((v.z - f.cz) * (1 - e) + (l?.z ?? 0) * e) / f.k, s], i * 4)
+    at.set([(v.x * (1 - e) + (l?.out ?? 0) * e) / f.k, (v.y - f.hem) / f.k, ((v.z - f.cz - Math.max(0, v.y - f.lean.y) * f.lean.by) * (1 - e) + (l?.z ?? 0) * e) / f.k, s], i * 4)
   }
   return withCoat(src, at)
 }
@@ -58,7 +58,7 @@ vec3 coTop(vec4 c, float cut, float neck) {
   else if (cut < 2.5) o = mix(A, B, coBars(sleeve > .5 ? s * .55 : y, .09, .04));
   else if (cut < 3.5) { float u = sleeve > .5 ? c.z : x, w = sleeve > .5 ? s * .55 : y; float bx = coBars(u, .07, .028), by = coBars(w, .07, .028);
     o = mix(A, B, .5 * bx + .5 * by); o = mix(o, B * .8, .55 * (coBars(u + .035, .07, .004) + coBars(w + .035, .07, .004))); seam = coLine(x, .001) * mid + coLine(x - .016, .001) * mid; }
-  else if (cut < 4.5) { vec2 p = vec2(sleeve > .5 ? c.z : atan(x, c.z + .001) * .16, sleeve > .5 ? s * .55 : y) / .052, q = floor(p); float d1 = 9., k = 0.;
+  else if (cut < 4.5) { vec2 p = vec2(sleeve > .5 ? c.z : atan(x, (c.z < 0. ? -1. : 1.) * max(abs(c.z), .1)) * .16, sleeve > .5 ? s * .55 : y) / .052, q = floor(p); float d1 = 9., k = 0.;
     for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { vec2 g = q + vec2(float(i), float(j)), h = coHash(g), r = g + .2 + .6 * h - p; float a = atan(r.y, r.x), d = length(r) / (.34 + .1 * cos(a * 5. + h.x * 6.)); if (d < d1) { d1 = d; k = h.y; } }
     float f = 1. - coStep(1., d1); o = mix(A, k > .55 ? C : B, f); o = mix(o, A * .7, f * (1. - coStep(.34, d1))); }
   else if (cut < 5.5) { o = mix(A, B, .0); hi = coLine(x - .017, .0012) + coLine(x + .017, .0012); seam = hi * mid; hi = 0.;
@@ -107,24 +107,34 @@ vec3 coLeg(vec4 c, float cut) {
   o = mix(o, o * .55, clamp(seam, 0., 1.) * .7); return mix(o, min(o * 1.5 + .06, vec3(.9)), clamp(hi, 0., 1.) * .6);
 }
 `
-type Cut = {kind: 'top'; cut: TopCut; a: string; b: string; c: string; neck: number} | {kind: 'leg'; cut: BottomCut; a: string; b: string; /** shorts end here (metres of a grown man, from the sole) */ knee: number; /** under a loose shirt: the trousers end here, so their waist never comes through it */ waist?: number}
+type Cut = {kind: 'top'; cut: TopCut; a: string; b: string; c: string; neck: number; /** under a skirt: the top gives way to it below this height (metres of a grown man, from its hem) */ under?: number; /** its own sleeve ends here (0 … 1 of the arm): a longer one is worn over it */ arm?: number} | {kind: 'leg'; cut: BottomCut; a: string; b: string; /** shorts end here (metres of a grown man, from the sole) */ knee: number; /** the shirt's hem falls from here (his hip) */ hip?: number; /** under a loose shirt: the trousers end here, so their waist never comes through it */ waist?: number}
+/** what gives way where two garments meet: the trousers under a hem, a blouse under a skirt. It is drawn that far behind where it
+ *  stands, so in no stride does the cloth beneath come through the cloth over it and tear its edge */
+const BEHIND = 0.04
 /** the cut goes on a material: the asset's own shading stays under it as folds, its own colour does not */
 export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
   const soft = (hex: string) => { const k = new THREE.Color(hex); k.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); return k }
-  const u = {coA: {value: soft(c.a)}, coB: {value: soft(c.b)}, coC: {value: soft(c.kind === 'top' ? c.c : c.b)}, coP: {value: c.kind === 'top' ? new THREE.Vector4(TOP_CUTS.indexOf(c.cut), c.neck, 0, 0) : new THREE.Vector4(BOTTOM_CUTS.indexOf(c.cut), c.waist ?? 0, 1, c.knee)}}
+  const u = {coA: {value: soft(c.a)}, coB: {value: soft(c.b)}, coC: {value: soft(c.kind === 'top' ? c.c : c.b)}, coP: {value: c.kind === 'top' ? new THREE.Vector4(TOP_CUTS.indexOf(c.cut), c.neck, 0, c.arm ?? 0) : new THREE.Vector4(BOTTOM_CUTS.indexOf(c.cut), c.waist ?? 0, 1, c.knee)}}
+  // the height the other garment ends at, and which side of it gives way (trousers above, a blouse below)
+  const over = c.kind === 'leg' ? c.hip : c.under, give = {value: new THREE.Vector3(over ?? 0, over === undefined ? 0 : c.kind === 'leg' ? 1 : -1, BEHIND)}
+  Object.assign(u, {coG: give})
   const base = m.onBeforeCompile, key = m.customProgramCacheKey()
   m.color.set('#ffffff'); m.emissive.set('#000000')
   m.onBeforeCompile = (sh, r) => {
     base.call(m, sh, r); Object.assign(sh.uniforms, u)
-    sh.vertexShader = 'attribute vec4 aCoat; varying vec4 vCoat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCoat = aCoat;')
+    sh.vertexShader = 'attribute vec4 aCoat; varying vec4 vCoat; uniform vec3 coG;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCoat = aCoat;')
+      .replace('#include <project_vertex>', `#include <project_vertex>
+      { float give = coG.y > .5 ? smoothstep(coG.x - .2, coG.x - .1, aCoat.y) : coG.y < -.5 ? 1. - smoothstep(coG.x, coG.x + .03, aCoat.y) : 0.;
+        if (give > 0.) { vec4 far = projectionMatrix * vec4(mvPosition.xyz * (1. + coG.z * give / max(.3, length(mvPosition.xyz))), 1.); gl_Position.z = far.z / far.w * gl_Position.w; } }`)
     sh.fragmentShader = HEAD + sh.fragmentShader
       .replace('#include <map_fragment>', `#ifdef USE_MAP
         { float fold = dot(texture2D(map, vMapUv).rgb, vec3(.3333)); diffuseColor.rgb *= clamp(.72 + fold * .34, .74, 1.02); }
       #endif`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       if (coP.z > .5 && (coP.w > 0. && vCoat.y < coP.w || coP.y > 0. && vCoat.y > coP.y)) discard;
+      if (coP.z < .5 && coP.w > 0. && vCoat.w > coP.w) discard;
       diffuseColor.rgb *= coP.z > .5 ? coLeg(vCoat, coP.x) : coTop(vCoat, coP.x, coP.y);
       if (coP.z > .5 && coP.w > 0.) diffuseColor.rgb *= 1. - .35 * coLine(vCoat.y - coP.w - .022, .0018);`)
   }
-  m.customProgramCacheKey = () => key + '-life-coat-1'
+  m.customProgramCacheKey = () => key + '-life-coat-4'
 }
