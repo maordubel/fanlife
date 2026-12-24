@@ -27,6 +27,7 @@ export const SKIRTED: readonly CastId[] = ['girl']
 export const drawnBody = (cast: CastId, lite: boolean): CastId => !lite || CAST_LITE.includes(cast) ? cast : STAND_IN[cast]
 export const ASSET_BASE = '/life/assets/'
 
+const LEFT_ARM = /^(clavicle|upperarm|lowerarm|hand|thumb|index|middle|ring|pinky).*_l\./
 export type Layer = 'full' | 'lo' | 'up' | 'arms'
 /** the legs and the trunk under the ribs carry the walk; the chest, arms, neck and head carry what he says */
 /** a hand that goes to somebody leaves the head to whoever he is looking at */
@@ -270,6 +271,8 @@ function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = fal
         let out: THREE.AnimationClip | null = null
         if (src) {
           const tracks = src.tracks.filter(t => { const lo = LOWER.test(t.name); return layer === 'full' || (layer === 'lo' ? lo : layer === 'arms' ? !lo && !HEAD.test(t.name) : !lo) })
+            // a man who calls somebody over lifts one hand: the clip throws up both, so the left arm stays where it hangs
+            .map(t => { const h = name === 'wave' && LEFT_ARM.test(t.name) ? cs.clips.get('idle')?.tracks.find(x => x.name === t.name) : null; if (!h) return t; const c = h.clone(), n = h.getValueSize(); c.times = new Float32Array([0, src.duration]); c.values = new Float32Array([...h.values.slice(0, n), ...h.values.slice(0, n)]); return c })
             .map(t => { if (t.name !== 'pelvis.position') return t; const c = t.clone(); for (let i = 0; i < c.values.length; i++) c.values[i]! *= k; return c })
           out = new THREE.AnimationClip(key, src.duration, tracks)
         }

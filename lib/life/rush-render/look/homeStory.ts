@@ -19,6 +19,8 @@ import * as THREE from 'three'
 import type {HomePlan, Rect} from '@/lib/life/hood/places/home'
 import type {InteriorKit} from '@/lib/life/hood/places/interior'
 import {roomEnv, surfaceMaterial} from './surfaces'
+import {rugTexture} from './rug'
+import {wallArt, type WallArt} from './wallArt'
 import {placeProp} from './props'
 
 export type StoryCtx = {
@@ -115,7 +117,7 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
         for (const [lx, lz] of [[cx0, cz0], [cx1 - 0.05, cz0], [cx0, cz1 - 0.05], [cx1 - 0.05, cz1 - 0.05]] as const) put(wd, {x0: lx, x1: lx + 0.05, z0: lz, z1: lz + 0.05}, y, y + 0.38)
         for (let k = 0; k < 5; k++) put(wd, {x0: cx0 + 0.04, x1: cx1 - 0.04, z0: cz0 + 0.05 + k * (cz1 - cz0 - 0.1) / 5, z1: cz0 + 0.1 + k * (cz1 - cz0 - 0.1) / 5}, y + 0.12, y + 0.14)
         // the worn wooden table until the 2000s, then the round marble-topped one
-        placeProp(c.scene, year < 2003 ? 'coffee-table' : 'coffee-table-round', {x: (cx0 + cx1) / 2, y, z: (cz0 + cz1) / 2, face: 'x+', w: cz1 - cz0, d: cx1 - cx0, h: 0.42, shadow: !lite, replaces: since(m0)}, keep)
+        placeProp(c.scene, year < 2003 ? 'coffee-table' : 'coffee-table-round', {x: (cx0 + cx1) / 2, y, z: (cz0 + cz1) / 2, face: 'x+', w: cz1 - cz0, d: cx1 - cx0, h: 0.42, shadow: !lite, tint: '#86604c', tintK: 1, replaces: since(m0)}, keep)
         put(cream, {x0: cx0 + 0.1, x1: cx0 + 0.42, z0: cz0 + 0.15, z1: cz0 + 0.5}, y + 0.42, y + 0.428)
         add(new THREE.CylinderGeometry(0.035, 0.03, 0.1, 10), mat('#b9c6c8', {roughness: 0.05, transparent: true, opacity: 0.55}), cx0 + 0.4, y + 0.47, cz1 - 0.2)
         pieces.push('coffee-table') } }
@@ -174,12 +176,23 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
     const ct = thing('counter')
     if (ct) { put(mat('#c08a52', {roughness: 0.9}), {x0: ct.x1 - 0.5, x1: ct.x1 - 0.22, z0: ct.z0 + 0.1, z1: ct.z0 + 0.34}, y + ct.h, y + ct.h + 0.1)
       put(mat('#e8e0cc', {roughness: 1}), {x0: ct.x1 - 0.52, x1: ct.x1 - 0.2, z0: ct.z0 + 0.08, z1: ct.z0 + 0.36}, y + ct.h + 0.1, y + ct.h + 0.12)
+      const g0 = mark()
       add(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 10), mat('#9c5a3c'), ct.x1 - 0.7, y + ct.h + 0.05, ct.z0 + 0.22)
       add(new THREE.IcosahedronGeometry(0.08, 0), mat('#4f8a3c', {flatShading: true}), ct.x1 - 0.7, y + ct.h + 0.16, ct.z0 + 0.22)
+      placeProp(c.scene, 'potted-plant-2', {x: ct.x1 - 0.72, y: y + ct.h, z: ct.z0 + 0.24, face: 'z-', h: 0.34, replaces: since(g0)}, keep)
       pieces.push('bread', 'basil') }
   }
 
   /* his room, as old as he is */
+  if (typeof document !== 'undefined') { // a woven rug in the middle of his floor, and the family's two pictures on the walls that stood bare
+    const mx = (B.x0 + B.x1) / 2 + 0.35, mz = (B.z0 + B.z1) / 2 + 0.1
+    const rg = add(new THREE.PlaneGeometry(2.5, 1.65), mat('#ffffff', {map: keep(rugTexture('stripes', '#8a9a94', '#e3d3b9', club)), roughness: 0.95}), mx, y + 0.008, mz); rg.rotation.x = -Math.PI / 2; rg.castShadow = false; rg.receiveShadow = true
+    const pic = (art: WallArt, w: number, h: number, x: number, yy: number, z: number, ry: number) => {
+      const f = add(new THREE.BoxGeometry(w + 0.07, h + 0.07, 0.025), mat('#5b4030', {roughness: 0.6}), x, yy, z, ry); f.castShadow = false
+      const q = add(new THREE.PlaneGeometry(w, h), mat('#ffffff', {map: keep(wallArt(art, club, second, 5)), roughness: 0.75}), x + Math.sin(ry) * 0.015, yy, z + Math.cos(ry) * 0.015, ry); q.castShadow = false }
+    pic('line-up', 0.86, 0.5, B.x0 + 1.4, y + 1.72, B.z1 - 0.115, Math.PI)
+    pic('sea', 0.8, 0.5, B.x1 - 0.015, y + 1.72, B.z0 + 1.0, -Math.PI / 2)
+    pieces.push('room-rug', 'room-pictures') }
   { const bd = thing('bed'), dk = thing('desk')
     if (bd) { // the club's rug by the bed, the scarf across the foot of it
       put(mat(club, {roughness: 1}), {x0: bd.x0 + 0.5, x1: bd.x1 - 0.2, z0: bd.z1 + 0.05, z1: bd.z1 + 0.75}, y, y + 0.01)

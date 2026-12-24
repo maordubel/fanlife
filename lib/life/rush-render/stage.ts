@@ -654,7 +654,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
     districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
-      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door,
+      paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), way: level.hood.stand ? new THREE.Box3(new THREE.Vector3(-level.hood.stand.gate.w / 2, 0.03, level.hood.stand.walkway.z0), new THREE.Vector3(level.hood.stand.gate.w / 2, 3.4, level.hood.stand.wallZ)) : undefined, sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door,
       home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
@@ -1113,14 +1113,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const shopDress: Partial<Record<ShopId, ShopDress>> = {}
   // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
   // a light per building would cost every material in the street a dozen more lights
-  const roomLight = new THREE.PointLight('#fff1dc', 0, 14, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
+  const roomLight = new THREE.PointLight('#fff1dc', 0, 26, 1.4); roomLight.position.set(0, -50, 0); scene.add(roomLight)
   const roomTones: Record<string,string> = {
     cafe:'#ffd5ab', workshop:'#ffead5', ticket:'#fff3e4', office:'#ffe6ca', media:'#ffe0c5',
     station:'#f4f3ef', adult_home:'#ffdbb6', business:'#ffefd7', training:'#f7f5f0',
     flat_cheap:'#ffd8b8', flat_average:'#ffe5cb', flat_luxury:'#fff2e4', club:'#fff4e9', fanlife:'#ffdab9'
   }
   const roomTone = new THREE.Color()
-  const lightRoom = (x: number, z: number, y: number, frames: number) => { roomLight.position.set(x, y, z); roomLight.intensity += ((lite ? 20 : 30) - roomLight.intensity) * (1 - Math.pow(.88, frames)) } // (eased in over a few frames: a door is not a light switch)
+  // (it stands well above the lifted ceiling: a metre over his head it burnt the top of his hair to skin; the pool under it is softer and the room's far ends get more: 24.12.2026)
+  const lightRoom = (x: number, z: number, y: number, frames: number) => { roomLight.position.set(x, y + 3.6, z); roomLight.intensity += ((lite ? 44 : 66) - roomLight.intensity) * (1 - Math.pow(.88, frames)) } // (eased in over a few frames: a door is not a light switch)
   if (level.hood?.shops) for (const id of ['club', 'fanlife'] as const) { try { shopDress[id] = dressShop({scene, plan: level.hood.shops[id], skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: id === 'fanlife' ? 'FAN LIFE STORE' : skin.name, swap: id === 'fanlife' ? 'SWAP ROOM' : undefined, rnd: seeded(spec.seed ^ (id === 'club' ? 7120931 : 3318871))}) } catch (e) { builtFail('shop:' + id, e) /* a shop that cannot be built leaves its lot to the street */ } }
   // shopping on foot: the goods on the plan's slots and the body and the lens that handle them (look/shopScene.ts)
   let shopping: ShopScene | null = null
@@ -1522,6 +1523,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // Measured on real frames (a moving average of the time between them), never guessed from the device's name.
   // The district's static batches leave the lens by kind inside its own dress (look/district.ts cityDetail, from the
   // player, every `districtDress.update`): one cut, the same one the city bench measures.
+  const endGrass = districtDress?.group.getObjectByName('district-pitch-end')
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const SCALES: readonly number[] = sharp ? sharp.scales : lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
   const sharpGov = sharp ? sharpGovernor(sharp) : null
@@ -1864,7 +1866,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (!n.fig.visible) return
       const live = sim.step === n.step
       const nh = lookAt(n.fig, Math.atan2(sim.x - n.x, sim.z - n.z), dt)
-      pose(n.fig, {speed: 0, wave: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 14, joy: 0.6, talk: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 3, scarfUp: st.group > 0 && Math.sin(t * 2.4 + n.step) > 0, lookY: nh}, t, dt)
+      // (he calls, he waits, he calls again; and nobody waves at somebody standing in front of him)
+      const dn = Math.hypot(sim.x - n.x, sim.z - n.z)
+      pose(n.fig, {speed: 0, wave: live && dn < 14 && dn > 2.8 && (t * 0.15 + n.step * 0.37) % 1 < 0.42, joy: 0.6, talk: live && Math.hypot(sim.x - n.x, sim.z - n.z) < 3, scarfUp: st.group > 0 && Math.sin(t * 2.4 + n.step) > 0, lookY: nh}, t, dt)
       n.extra.forEach((f, k) => { if (f.visible) { const fh = lookAt(f, Math.atan2(sim.x - f.position.x, sim.z - f.position.z), dt); pose(f, {speed: 0, scarfUp: Math.sin(t * 2.4 + k) > -0.3, joy: 1, lookY: fh}, t, dt) } })
     })
     const stepT = view.ending ? null : stepTarget(level, sim), soft = !stepT && !!view.hood?.giver
@@ -2006,6 +2010,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const inStand = sim.z <= st.wallZ && sim.z >= st.terrace.z0 - st.terrace.rows * st.terrace.depth - 1 &&
         Math.abs(sim.x) <= (sim.z > st.walkway.z1 ? st.gate.w / 2 + .3 : st.terrace.x1)
       outerStand.visible = !(inStand && cam.position.z < st.wallZ - 1)
+      if (endGrass) { const y = cam.position.y > 12 ? 0.035 : -40; if (endGrass.position.y !== y) { endGrass.position.y = y; endGrass.updateMatrix(); endGrass.updateMatrixWorld(true) } }
       // Street surfacing is at y=0 while terrace and pitch are below it.
       if(districtDress){
         const outward=cam.getWorldDirection(viewDir).z>.45 && cam.position.z>st.walkway.z0

@@ -101,6 +101,8 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 |---|---|---|
 | https://polyhaven.com/a/terrazzo_tiles | CC0, Amal Kumar | in use, terrazzo floor |
 | https://polyhaven.com/a/old_mosaic_floor | CC0, Amal Kumar | in use, kitchen and tiled rooms |
+| https://polyhaven.com/a/herringbone_parquet | CC0, Sergej Majboroda and Jenelle van Heerden | in use, LIFE room floors (`parquet`) |
+| https://polyhaven.com/a/wood_floor | CC0, Dimitrios Savva | in use, LIFE room floors (`oak`) |
 | https://polyhaven.com/a/plastered_wall | CC0, Amal Kumar | in use, pre-2000 street plaster |
 | https://docs.eubucco.com/v0.2/data-format/schema/ | ODbL with source exceptions | in use, spatially matched estimated heights only, OSM geometry, attribution and data download on /credits |
 | https://registry.opendata.aws/copernicus-dem/ | WorldDEM-30, owner approved with notice | in use, 360° skyline in both pilots, /credits |
@@ -144,3 +146,4 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | blender-skills (arjun988, MIT) + Blender bpy (pip, GPL) | `.claude/skills/*` (96 skills) · `scripts/football-stories/packfilm/plates.py` (PAPER THEATRE plates) | MIT / GPL-3 (tool, outputs are ours) | in use 22.12.2026 |
 | The MakeHuman clothes already on LIFE's bodies + the jersey garment (reused, nothing new downloaded) | `lib/life/rush-render/human/{coat,outfit,dressOutfit}.ts`: the wardrobe's 121 sets are drawn on them and sewn in code | as already registered | in use 23.12.2026 |
 | Natural Earth outlines (`world-atlas`, `d3-geo`, `topojson-client`: already installed for Away Days) + props already in `public/life/props` | the café's room picture (`scripts/life/blender/cafe/`) and its board of the roads (`components/clubs/life/hood/cafeMap.ts`) | public domain / ISC, props as already registered | in use 24.12.2026 |
+| LIFE's own bodies, clips and tops (`public/life/human`, nothing new downloaded) posed for a still | `scripts/life/blender/walk/` → `public/life/walk/` (the picture under the loading, the title and the name: three ages, phone and wide, each with a mask for the club's colour) | as already registered | in use 24.12.2026 |

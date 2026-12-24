@@ -6,7 +6,8 @@
  *   1. THE HOOK — the screenplay's A1 (`firstTime.ts → FIRST_TIME`, every club): his father takes him to the ground
  *      for the first time, live among its crowd, cut to the owner's music. Two touches are his; always skippable.
  *   2. WHO YOU ARE — one card: his name as Dad says it, his age, the town (and the year, only when the Fitter knows the
- *      life's birth year), the two people who raised him and the club, then one line that hands him to the morning.
+ *      life's birth year), the club's crest, then one line that hands him to the morning (his parents are met, not listed:
+ *      owner, 20.12.2026, "a smaller line of explanation").
  *      His room says the rest in the world (`room.ts`): his name on the door, the family photograph, the club's things.
  *   3. THE FIRST GOAL — control comes back in his room with Dad calling him by name, and one hint at a time, each one
  *      gone the moment he has done it (`firstHint`): walk, go out to Dad, talk. Never a wall of text.
@@ -26,10 +27,9 @@ type Line = {key: string; vars?: Record<string, string>}
 
 export type WhoCard = {kicker: Line; name: string; lines: Line[]; go: string}
 /** the card between the hook and the morning: who he is, in the people and the place, never a form */
-export function whoCard(o: {name: string; age: number; town: string | null; year: number | null; dad: string | null; mum: string | null; club: string}): WhoCard {
+export function whoCard(o: {name: string; age: number; town: string | null; year: number | null}): WhoCard {
   const place: Line = o.town ? (o.year !== null ? {key: 'story.entry.who.when', vars: {age: String(o.age), year: String(o.year), town: o.town}} : {key: 'story.entry.who.where', vars: {age: String(o.age), town: o.town}}) : {key: 'story.entry.who.age', vars: {age: String(o.age)}}
-  const fam: Line = o.dad && o.mum ? {key: 'story.entry.who.family', vars: {dad: o.dad, mum: o.mum, club: o.club}} : {key: 'story.entry.who.club', vars: {club: o.club}}
-  return {kicker: {key: 'story.entry.who.kicker'}, name: o.name, lines: [place, fam, {key: 'story.entry.who.line'}], go: 'story.entry.who.go'}
+  return {kicker: {key: 'story.entry.who.kicker'}, name: o.name, lines: [place, {key: 'story.entry.who.line'}], go: 'story.entry.who.go'}
 }
 
 /* ───────────── 3 · the first goal, taught by doing ───────────── */
