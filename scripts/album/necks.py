@@ -62,9 +62,12 @@ def neck(size, s):
     t = np.clip((ys - top) / span, 0, 1)
     half = half0 * (1 - .05 * np.sin(np.pi * np.clip((ys - chin) / max(1, foot - chin), 0, 1)))   # a slight waist
     if s.get('opening'):
-        ox0, ox1, oy = s['opening']
+        ox0, ox1, oy = s['opening'][:3]
         ho = (ox1 - ox0) / 2 * 1.04 + 2
-        k = _smooth(ys, chin + (oy - chin) * .62, oy + fh * .03)
+        if s['opening'][3]:       # the collar's back stands behind him: the neck slopes out of it into the front rib, as a neck does
+            k = _smooth(ys, oy - fh * .02, oy + (s['foot'] - oy) * .62)
+        else:
+            k = _smooth(ys, chin + (oy - chin) * .62, oy + fh * .03)
         half = half + (max(ho, half0) - half) * k * t_['flare'] ** .2
     else:
         half = half * (1 + .3 * _smooth(ys, chin + (foot - chin) * .5, foot) * t_['flare'])

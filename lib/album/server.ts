@@ -4,6 +4,7 @@ import ledger from '@/content/generated/album-stickers.json'
 import albumClubs from '@/content/generated/album-clubs.json'
 import acesFile from '@/content/manual/album-aces.json'
 import pageSeven from '@/content/manual/album-page-7.json'
+import pageEight from '@/content/manual/album-page-8.json'
 import {createClient} from '@/lib/supabase/server'
 import {readState} from '@/lib/master/store'
 import {evaluationMode} from '@/lib/master/mode'
@@ -25,11 +26,11 @@ const CLUBS=albumClubs as unknown as Record<string,{name:string;primary:string;o
  * Its rows join the catalog with their opening day; the page shows them from that day (`openToday`), the database switches
  * them on at the same midnight (marketing:album-pages-open).
  */
-type Scheduled={opens:string;page:number;era:string;clubs:Record<string,{slot:number;person_id:string;record_id:string;name:string;kit:string|null;file:string;rev?:string|null;source?:Pressed['source']}[]>}
-const LATER:Scheduled[]=[pageSeven as unknown as Scheduled]
+type Scheduled={opens:string;page:number;era:string;clubs:Record<string,{slot:number;person_id:string;record_id:string;name:string;kit:string|null;file:string;rev?:string|null;portrait?:'painted';source?:Pressed['source']}[]>}
+export const LATER:Scheduled[]=[pageSeven as unknown as Scheduled,pageEight as unknown as Scheduled]
 export const OPENS:Record<string,string>=Object.fromEntries(LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,p.opens]))))
 export const PRESSED:Record<string,Pressed>={...(ledger as unknown as {stickers:Record<string,Pressed>}).stickers,
- ...Object.fromEntries(LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,{file:r.file,status:'photo',portrait:'card',source:r.source??null,rev:r.rev??undefined} as Pressed]))))}
+ ...Object.fromEntries(LATER.flatMap(p=>Object.entries(p.clubs).flatMap(([club,rows])=>rows.map(r=>[`${club}:${r.slot}`,{file:r.file,status:r.portrait?'silhouette':'photo',portrait:r.portrait??'card',source:r.source??null,rev:r.rev??undefined} as Pressed]))))}
 /** today in Athens, the album's day (YYYY-MM-DD) */
 export const athensToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens'}).format(new Date())
 /** the catalog rows a fan may see today: every edition row, and a scheduled page from its own day */

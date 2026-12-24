@@ -1209,12 +1209,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // things on the ground: each its own small object, turning, with a glow — the ones a step needs carry a thin light
   // (a club with no album wing: a disc in its colours on a card of the sticker's shape)
   const stickerTex = keep(canvasTex(128, 180, (g, w, h) => { g.fillStyle = '#f3ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = skin.p; g.beginPath(); g.arc(w / 2, h / 2, w * 0.44, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.s; g.beginPath(); g.arc(w / 2, h / 2, w * 0.28, 0, Math.PI * 2); g.fill(); g.fillStyle = skin.p; g.font = headFont(w * 0.28); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(skin.initials ?? '', w / 2, h / 2 + 2) }))
+  const gumTex = keep(canvasTex(64, 90, (g, w, h) => { g.fillStyle = '#ece5d4'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d3c9b2'; g.lineWidth = 1.5; for (let i = -h; i < w; i += 9) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + h, 0); g.stroke() } g.fillStyle = skin.p; g.fillRect(w * 0.2, h * 0.44, w * 0.6, h * 0.12) }))
   const scarfTex = keep(canvasTex(128, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? skin.s : skin.p; g.fillRect(i * w / 8, 0, w / 8, h) } }))
   const objOf = (k: PickupKind): THREE.Object3D => {
     const g = new THREE.Group()
     const add = (geo: THREE.BufferGeometry, mat: THREE.Material, y = 0) => { const m = new THREE.Mesh(keep(geo), keep(mat)); m.position.y = y; m.castShadow = !lite; g.add(m); return m }
     // THE ALBUM's sticker, its own shape (5:7) and, once the host has said who it is, its own face (setStickers)
-    if (k === 'sticker') add(new THREE.PlaneGeometry(0.36, 0.504), new THREE.MeshStandardMaterial({map: stickerTex, side: THREE.DoubleSide, roughness: 0.5, emissive: C('#ffffff'), emissiveMap: stickerTex, emissiveIntensity: 0.35}))
+    // as it turns, its back is a sticker's back — ruled gum paper — never the man's face the wrong way round
+    if (k === 'sticker') { add(new THREE.PlaneGeometry(0.36, 0.504), new THREE.MeshStandardMaterial({map: stickerTex, roughness: 0.5, emissive: C('#ffffff'), emissiveMap: stickerTex, emissiveIntensity: 0.35})); add(new THREE.PlaneGeometry(0.36, 0.504).rotateY(Math.PI), new THREE.MeshStandardMaterial({map: gumTex, roughness: 0.7, emissive: C('#ffffff'), emissiveMap: gumTex, emissiveIntensity: 0.3})) }
     else if (k === 'coin') add(new THREE.CylinderGeometry(0.15, 0.15, 0.035, 20).rotateX(Math.PI / 2), std('#d8dce4', {metalness: 0.9, roughness: 0.25}))
     else if (k === 'bottle') { add(new THREE.CylinderGeometry(0.075, 0.075, 0.24, 14), new THREE.MeshStandardMaterial({color: '#bcd6e6', roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.75})); add(new THREE.CylinderGeometry(0.028, 0.06, 0.12, 12), new THREE.MeshStandardMaterial({color: '#bcd6e6', roughness: 0.08, transparent: true, opacity: 0.75}), 0.18) }
     else if (k === 'roll') add(new THREE.CylinderGeometry(0.15, 0.15, 0.95, 16).rotateZ(Math.PI / 2), std('#efe9de', {roughness: 0.8}))
