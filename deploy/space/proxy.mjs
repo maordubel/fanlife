@@ -26,17 +26,23 @@ export function fix(req, status, h) {
 // 80 s each, and a visitor's page plus the links Next prefetches is such a burst. A public page is the same for every
 // visitor (the server reads the host, the path and ?lang — never a visitor's cookie), so a rendered page is kept on a
 // shelf and answered from it: fresh for a minute, then still answered at once while one render refreshes it behind
-// (rules 104, 105). Never the desk, an API, a signed page, a non-GET, the owner's own session, or a page that set a cookie.
-export const FRESH_MS = 60_000
+// (rules 104, 105). Five minutes since 24.12.2026: at one, the renders alone took more than Google's free month of server
+// time, and the visitor is answered from the shelf either way. Never the desk, an API, a signed page, a non-GET, the owner's own session, or a page that set a cookie.
+export const FRESH_MS = 5 * 60_000
 export const STALE_MS = 12 * 3600_000
 const MAX_ENTRIES = 400
 const MAX_BODY = 3 * 1024 * 1024
 const NEVER = /^\/(api|master|_next|qa|auth|studio-cancel|final-whistle-render)(\/|$)/
 const NOISE = /^(utm_[a-z]+|fbclid|gclid|mc_[a-z]+|ref)$/i
+// A link-preview robot asks for a page with `Accept: */*` and a byte range (Facebook read the front page 183 times on 23.12.2026,
+// a full render each time). It is a reader like any other: it gets the whole page from the shelf, which a range request allows.
+const PREVIEW = /facebookexternalhit|facebot|meta-external|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|pinterestbot/i
+export const isPreview = (req) => PREVIEW.test(String(req.headers['user-agent'] || ''))
 const RSC_HEADERS = ['rsc', 'next-router-prefetch', 'next-router-state-tree', 'next-url']
 /** The shelf key of a request, or null when it must always reach the server. */
 export function shelfKey(req) {
-  if (req.method !== 'GET' || req.headers.range || req.headers.authorization) return null
+  const preview = isPreview(req)
+  if (req.method !== 'GET' || (req.headers.range && !preview) || req.headers.authorization) return null
   const cookie = String(req.headers.cookie || '')
   if (cookie.includes('fan-life-admin=') || cookie.includes('fan-life-tester=')) return null
   let u
@@ -44,7 +50,7 @@ export function shelfKey(req) {
   if (NEVER.test(u.pathname) || /\.[a-zA-Z0-9]+$/.test(u.pathname)) return null
   for (const k of [...u.searchParams.keys()]) if (NOISE.test(k)) u.searchParams.delete(k)
   u.searchParams.sort()
-  const kind = req.headers.rsc ? 'rsc' : String(req.headers.accept || '').includes('text/html') ? 'html' : 'other'
+  const kind = req.headers.rsc ? 'rsc' : preview || String(req.headers.accept || '').includes('text/html') ? 'html' : 'other'
   if (kind === 'other') return null
   return [String(req.headers['x-fanlife-host'] || req.headers.host || ''), u.pathname, u.searchParams.toString(), kind, ...RSC_HEADERS.map((h) => String(req.headers[h] || ''))].join('\n')
 }
@@ -94,7 +100,7 @@ function renew(key, req) {
   const run = new Promise((ok) => {
     const done = (body) => { renewing.delete(key); ok(body || null) }
     const headers = { ...upstream(req), 'accept-encoding': 'identity' }
-    delete headers['if-none-match']; delete headers['if-modified-since']
+    delete headers['if-none-match']; delete headers['if-modified-since']; delete headers.range
     const up = http.request({ ...UP, method: 'GET', path: req.url, headers }, (r) => {
       const parts = []; let n = 0
       r.on('data', (c) => { n += c.length; if (n <= MAX_BODY) parts.push(c) })
@@ -147,7 +153,7 @@ const server = http.createServer(async (req, res) => {
   // the first visitor of an unshelved page: the next ones join this render until it ends
   let settle = () => {}
   if (key) {
-    headers['accept-encoding'] = 'identity'; delete headers['if-none-match']; delete headers['if-modified-since']
+    headers['accept-encoding'] = 'identity'; delete headers['if-none-match']; delete headers['if-modified-since']; delete headers.range
     const run = new Promise((ok) => { settle = () => { if (renewing.get(key) === run) renewing.delete(key); ok(null) } })
     renewing.set(key, run)
     setTimeout(settle, 180_000).unref()

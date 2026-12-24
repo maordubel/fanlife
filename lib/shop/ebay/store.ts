@@ -9,7 +9,14 @@ const clean=(d:Partial<EbayDoc>|null):EbayDoc=>({...EMPTY_EBAY,...(d??{}),v:1,se
 /** a store that refuses is an empty, switched-off channel (rule 105) */
 export async function readEbay():Promise<EbayDoc>{try{const r=await area.read(FILE,true);return clean(r?JSON.parse(r.text) as Partial<EbayDoc>:null)}catch{return EMPTY_EBAY}}
 export async function updateEbay(fn:(d:EbayDoc)=>EbayDoc|void|Promise<EbayDoc|void>):Promise<EbayDoc>{
- return area.update<EbayDoc>(FILE,EMPTY_EBAY,async cur=>{const d=clean(structuredClone(cur));return (await fn(d))||d})
+ const d=await area.update<EbayDoc>(FILE,EMPTY_EBAY,async cur=>{const d=clean(structuredClone(cur));return (await fn(d))||d})
+ known.at=Date.now();known.buyers=new Set(d.orders.map(o=>o.buyer));return d
+}
+/** the buyers of our own orders, remembered for ten minutes and after every save (the server is one instance): eBay asks 1,900 times a day */
+const known=((globalThis as {__ebayBuyers?:{at:number;buyers:Set<string>}}).__ebayBuyers??={at:0,buyers:new Set()})
+export async function isOurBuyer(who:string[]):Promise<boolean>{
+ if(Date.now()-known.at>600e3){const r=await area.read(FILE,true);known.buyers=new Set(clean(r?JSON.parse(r.text) as Partial<EbayDoc>:null).orders.map(o=>o.buyer));known.at=Date.now()}
+ return who.some(w=>known.buyers.has(w))
 }
 /** the application keys and the seller's refresh token: server-only, never sent to a browser */
 type Secret={keys?:Keys;refresh?:string;refreshUntil?:string;user?:string;nonce?:string;at?:string}

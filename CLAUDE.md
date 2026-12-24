@@ -103,7 +103,7 @@ npm run qa:sweep            # routes x widths: overflow, console errors, yellow 
 npm run ingest:dry          # stage and report, no database
 ```
 
-CI runs all of these on every branch; `main` deploys to Cloud Run (`deploy-cloudrun.yml`). A workflow-token push starts no CI, so an automated merge runs the suite itself first.
+CI runs all of these on every branch; `main` goes to Cloud Run four times a day, or at once with `gh workflow run deploy-cloudrun.yml --ref main` (rule cloud-free-tier). A workflow-token push starts no CI, so an automated merge runs the suite itself first.
 
 ## Skills that apply
 

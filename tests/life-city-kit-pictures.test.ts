@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import {createDaylight} from '@/lib/life/rush-render/look/daylight'
 import {setPackedReader} from '@/lib/life/rush-render/look/packed'
 import {afterAll, describe, expect, it} from 'vitest'
-import {cityGround, createCityKit, setCityPack} from '@/lib/life/rush-render/look/cityKit'
+import {ROAD_FREE, cityGround, createCityKit, setCityPack} from '@/lib/life/rush-render/look/cityKit'
 
 /** LIFE · the houses' pictures obey the phone (review of 23.12.2026: they lived in a shader where nobody cut them) */
 afterAll(() => setCityPack(null))
@@ -42,5 +42,12 @@ describe('LIFE · the city kit\'s pictures', () => {
       void (async () => { if (!late) { bring(); await settle() } day.set(720); if (late) { bring(); await settle(); const mid = m.color.toArray(); day.set(721); day.set(720); m.color.toArray().forEach((v, i) => expect(v).toBeCloseTo(mid[i]!, 2)) } expect(m.map).not.toBeNull(); ok(m.color.toArray()) })().catch(no)
     })
     try { g.matchMedia = () => ({matches: true}); const a = await end(false), b = await end(true); a.forEach((v, i) => expect(b[i]).toBeCloseTo(v, 3)); expect(a[0]).toBeGreaterThan(1.5) } finally { g.matchMedia = was; setPackedReader(null) }
+  })
+  it('the road is read from the part of its picture with no patch in it, whichever way up the file is', () => {
+    // scripts/life/blender/city/tiles.py `ground`: the three patches, x y w h of the tile
+    const f = ROAD_FREE, rows = [[f.y, 1], [0, f.y + f.h - 1]] as const
+    for (const [px, py, pw, ph] of [[0.08, 0.1, 0.13, 0.62], [0.42, 0.55, 0.5, 0.11], [0.66, 0.08, 0.2, 0.2]] as const) for (const y of [py, 1 - py - ph]) for (const [a, b] of rows)
+      expect(px < f.x + f.w && px + pw > f.x && y < b && y + ph > a, `${px} ${y}`).toBe(false)
+    expect(readFileSync('scripts/life/blender/city/tiles.py', 'utf8')).toContain('((.08, .1, .13, .62), (.42, .55, .5, .11), (.66, .08, .2, .2))')
   })
 })
