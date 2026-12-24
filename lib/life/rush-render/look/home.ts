@@ -430,7 +430,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second})
 
   const lights: THREE.PointLight[] = [...story.lights]
-  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffc3a0', id === 'living' ? 46 : 29, 15, 1.7) /* well over his head: at the lamp's own height it burnt his hair pale */; l.position.set((q.x0 + q.x1) / 2, top + 0.6, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
+  for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffc3a0', id === 'living' ? 34 : 22, 15, 1.7) /* well over his head: at the lamp's own height it burnt his hair pale */; l.position.set((q.x0 + q.x1) / 2, top + 0.6, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
   const hl = new THREE.PointLight('#ffc3a0', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
   // the scarf's end caught in the door of his room (places/home.ts → doorScarfAt): a length of the club's wool hanging
   // from the jamb at a child's eye, its fringe on the boards. The first thing in the first picture.
