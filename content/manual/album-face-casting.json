@@ -1219,6 +1219,20 @@
    "name": "Roei Zikri",
    "light": 122,
    "why": "his picture was taken in the shade; the face is brought up to daylight"
+  },
+  "life:panathinaikos:antonis-antoniadis": {
+   "name": "Antonis Antoniadis",
+   "dome": [
+    0.9,
+    0.64,
+    0.85
+   ],
+   "why": "the hands of the men behind him stand over his hair in the team picture"
+  },
+  "life:panathinaikos:wv-0ec4c580da": {
+   "name": "Nikos Karageorgiou",
+   "light": 138,
+   "why": "his picture was taken in the shade; the face is brought up to daylight"
   }
  },
  "paint": [

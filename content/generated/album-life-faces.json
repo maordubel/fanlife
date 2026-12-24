@@ -5184,6 +5184,676 @@
    },
    "file": "/album/life/panathinaikos/wv-c344579b89.webp",
    "rev": "f654db8b26"
+  },
+  "hapoel-tel-aviv:p_761c46b64a": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_761c46b64a",
+   "person_id": "pl_203d990c66",
+   "name": "Amnon Harlap",
+   "from": 1927,
+   "to": 1936,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–308",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q22004783",
+   "source": null,
+   "traits": {
+    "skin": "#F3D9C4",
+    "hair": "#9A9794",
+    "hairName": "grey",
+    "length": "short",
+    "beard": false,
+    "moustache": true,
+    "measured": true
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_761c46b64a.webp",
+   "rev": "e26c51b0b4"
+  },
+  "hapoel-tel-aviv:p_73bd5cc79f": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_73bd5cc79f",
+   "person_id": "pl_7141a6a00a",
+   "name": "Herzl Fritzner",
+   "from": 1948,
+   "to": 1954,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–311",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90672.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q22947443",
+   "source": null,
+   "traits": {
+    "skin": "#E8C2A0",
+    "hair": "#9A9794",
+    "hairName": "grey",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": true
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_73bd5cc79f.webp",
+   "rev": "228911eedf"
+  },
+  "hapoel-tel-aviv:p_4ddc70552e": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_4ddc70552e",
+   "person_id": "pl_2e7608b2b5",
+   "name": "Moshe Sekel",
+   "from": 1958,
+   "to": 1963,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–314",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_4ddc70552e.webp",
+   "rev": "8a552edb3d"
+  },
+  "hapoel-tel-aviv:p_3480051a3e": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_3480051a3e",
+   "person_id": "pl_355e1cc8e4",
+   "name": "Haim Revivo",
+   "from": 1993,
+   "to": 1994,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–317",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q505645",
+   "source": null,
+   "traits": {
+    "skin": "#BF8862",
+    "hair": "#1C1714",
+    "hairName": "black",
+    "length": "long",
+    "beard": false,
+    "moustache": false,
+    "measured": true
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_3480051a3e.webp",
+   "rev": "436db485ea"
+  },
+  "hapoel-tel-aviv:p_3203c6c1c7": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_3203c6c1c7",
+   "person_id": "pl_be15dad576",
+   "name": "Yannick Lelindal",
+   "from": 2026,
+   "to": 2027,
+   "pos": [
+    "DF",
+    "MF",
+    "FW"
+   ],
+   "code": "HTA–320",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#7A4C32",
+    "hair": "#1C1714",
+    "hairName": "black",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_3203c6c1c7.webp",
+   "rev": "b144fd5c6a"
+  },
+  "panathinaikos:wv-5b8f3bf724": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-5b8f3bf724",
+   "person_id": "pl_982380d6cc",
+   "name": "Lysandros Dikaiopoulos",
+   "from": 1937,
+   "to": 1938,
+   "pos": [
+    "DF"
+   ],
+   "code": "PAO–361",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q14648004",
+   "source": null,
+   "traits": {
+    "skin": "#F3D9C4",
+    "hair": "#1C1714",
+    "hairName": "black",
+    "length": "long",
+    "beard": false,
+    "moustache": false,
+    "measured": true
+   },
+   "file": "/album/life/panathinaikos/wv-5b8f3bf724.webp",
+   "rev": "4de116d0cb"
+  },
+  "panathinaikos:wv-c888dca33c": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-c888dca33c",
+   "person_id": "pl_91dd301b7b",
+   "name": "Juan Ramón Verón",
+   "from": 1972,
+   "to": 1975,
+   "pos": [
+    "MF"
+   ],
+   "code": "PAO–364",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459867.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q1389230",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": true,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/wv-c888dca33c.webp",
+   "rev": "9d09cf7584"
+  },
+  "panathinaikos:wv-413ae9047f": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-413ae9047f",
+   "person_id": "pl_be3a825803",
+   "name": "Grigoris Tsinos",
+   "from": 1982,
+   "to": 1984,
+   "pos": [],
+   "code": "PAO–367",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140742.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q98836143",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": true,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/wv-413ae9047f.webp",
+   "rev": "fd6ddd3ea9"
+  },
+  "hapoel-tel-aviv:p_40a9f939f5": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_40a9f939f5",
+   "person_id": "pl_4e485803aa",
+   "name": "Herbert Meitner",
+   "from": 1937,
+   "to": 1946,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–309",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q98687997",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_40a9f939f5.webp",
+   "rev": "3d572c1c0d"
+  },
+  "hapoel-tel-aviv:p_4cba6b9c40": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_4cba6b9c40",
+   "person_id": "pl_852dc5db2b",
+   "name": "Michael Mikhailov",
+   "from": 1954,
+   "to": 1959,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–312",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90670.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_4cba6b9c40.webp",
+   "rev": "fb2bf5f36c"
+  },
+  "hapoel-tel-aviv:p_cbce546561": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_cbce546561",
+   "person_id": "pl_afa996f41c",
+   "name": "Shmuel Cohen",
+   "from": 1958,
+   "to": 1964,
+   "pos": [
+    "DF"
+   ],
+   "code": "HTA–315",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90667.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_cbce546561.webp",
+   "rev": "4f80f4bc1e"
+  },
+  "hapoel-tel-aviv:p_abe3ea1c69": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_abe3ea1c69",
+   "person_id": "pl_7f2f2aecaa",
+   "name": "Avi Knafo",
+   "from": 2001,
+   "to": 2006,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–318",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q2911523",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_abe3ea1c69.webp",
+   "rev": "6587140584"
+  },
+  "hapoel-tel-aviv:p_743b26a06b": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_743b26a06b",
+   "person_id": "pl_80d3723c94",
+   "name": "Daniel Dapaah",
+   "from": 2025,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–321",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-496705.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q131753571",
+   "source": null,
+   "traits": {
+    "skin": "#5A3524",
+    "hair": "#1C1714",
+    "hairName": "black",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_743b26a06b.webp",
+   "rev": "feecd14916"
+  },
+  "panathinaikos:antonis-antoniadis": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:antonis-antoniadis",
+   "person_id": "pl_55b740d69c",
+   "name": "Antonis Antoniadis",
+   "from": 1968,
+   "to": 1981,
+   "pos": [
+    "FW"
+   ],
+   "code": "PAO–362",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140744.svg",
+   "status": "photo",
+   "portrait": null,
+   "qid": "Q606403",
+   "source": {
+    "file": "Antonis Antoniadis Panathinaikos.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Antonis_Antoniadis_Panathinaikos.jpg",
+    "author": "Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands",
+    "license": "CC BY-SA 3.0 nl",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+    "date": "1971-06-02",
+    "via": "commons"
+   },
+   "traits": null,
+   "file": "/album/life/panathinaikos/antonis-antoniadis.webp",
+   "rev": "32c518a28a"
+  },
+  "panathinaikos:christos-terzanidis": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:christos-terzanidis",
+   "person_id": "pl_f223c4e93f",
+   "name": "Christos Terzanidis",
+   "from": 1977,
+   "to": 1980,
+   "pos": [
+    "MF"
+   ],
+   "code": "PAO–365",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-459865.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q1087156",
+   "source": null,
+   "traits": {
+    "skin": "#9C6745",
+    "hair": "#1C1714",
+    "hairName": "black",
+    "length": "long",
+    "beard": false,
+    "moustache": true,
+    "measured": true
+   },
+   "file": "/album/life/panathinaikos/christos-terzanidis.webp",
+   "rev": "f779b8e14e"
+  },
+  "panathinaikos:wv-0ec4c580da": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-0ec4c580da",
+   "person_id": "pl_dc3eec9060",
+   "name": "Nikos Karageorgiou",
+   "from": 1991,
+   "to": 1993,
+   "pos": [
+    "DF"
+   ],
+   "code": "PAO–368",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+   "status": "photo",
+   "portrait": null,
+   "qid": "Q12881530",
+   "source": {
+    "file": "Nikos Karageorgiou photo by Djuradj Vujcic.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nikos_Karageorgiou_photo_by_Djuradj_Vujcic.jpg",
+    "author": "Djuradj Vujcic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "2017-07-08",
+    "via": "commons"
+   },
+   "traits": null,
+   "file": "/album/life/panathinaikos/wv-0ec4c580da.webp",
+   "rev": "2be71eb239"
+  },
+  "hapoel-tel-aviv:p_1ddc859543": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_1ddc859543",
+   "person_id": "pl_87e5e88486",
+   "name": "Shimon Zimmerman",
+   "from": 1939,
+   "to": 1943,
+   "pos": [],
+   "code": "HTA–310",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90673.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_1ddc859543.webp",
+   "rev": "191ae0e5f0"
+  },
+  "hapoel-tel-aviv:p_342d66515c": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_342d66515c",
+   "person_id": "pl_df8f39c8ab",
+   "name": "David Bliss",
+   "from": 1957,
+   "to": 1961,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–313",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90668.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_342d66515c.webp",
+   "rev": "09a59a1004"
+  },
+  "hapoel-tel-aviv:p_9499858769": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_9499858769",
+   "person_id": "pl_08d54e226c",
+   "name": "Israel Maya",
+   "from": 1989,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "code": "HTA–316",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_9499858769.webp",
+   "rev": "f5c808bd13"
+  },
+  "hapoel-tel-aviv:p_582a5ea57b": {
+   "club": "hapoel-tel-aviv",
+   "eid": "hapoel-tel-aviv:p_582a5ea57b",
+   "person_id": "pl_caac0bd892",
+   "name": "Shahar Hirsh",
+   "from": 2016,
+   "to": 2021,
+   "pos": [
+    "FW"
+   ],
+   "code": "HTA–319",
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q16235442",
+   "source": null,
+   "traits": {
+    "skin": "#BF8862",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": false,
+    "measured": true
+   },
+   "file": "/album/life/hapoel-tel-aviv/p_582a5ea57b.webp",
+   "rev": "a2687e5b24"
+  },
+  "panathinaikos:wv-67bc135759": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-67bc135759",
+   "person_id": "pl_4fa7e9ecf5",
+   "name": "Diomidis Symeonidis",
+   "from": 1929,
+   "to": 1934,
+   "pos": [
+    "MF"
+   ],
+   "code": "PAO–360",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-379958.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q16194920",
+   "source": null,
+   "traits": {
+    "skin": "#BF8862",
+    "hair": "#6B4630",
+    "hairName": "brown",
+    "length": "short",
+    "beard": false,
+    "moustache": true,
+    "measured": true
+   },
+   "file": "/album/life/panathinaikos/wv-67bc135759.webp",
+   "rev": "d3828522b0"
+  },
+  "panathinaikos:wv-aa3e089ea7": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-aa3e089ea7",
+   "person_id": "pl_5b3c788e21",
+   "name": "Ulysses Kokkinos",
+   "from": 1968,
+   "to": 1970,
+   "pos": [
+    "FW"
+   ],
+   "code": "PAO–363",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q56043377",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/wv-aa3e089ea7.webp",
+   "rev": "cdcb89cdcb"
+  },
+  "panathinaikos:wv-348fb5dc6f": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-348fb5dc6f",
+   "person_id": "pl_d99235ccd0",
+   "name": "Angelos Anastasiadis",
+   "from": 1981,
+   "to": 1984,
+   "pos": [
+    "MF"
+   ],
+   "code": "PAO–366",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140735.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q2335592",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "medium",
+    "beard": false,
+    "moustache": true,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/wv-348fb5dc6f.webp",
+   "rev": "58ccdc215c"
+  },
+  "panathinaikos:wv-16218eba6e": {
+   "club": "panathinaikos",
+   "eid": "panathinaikos:wv-16218eba6e",
+   "person_id": "pl_a15f5598c6",
+   "name": "Zlatan Nalić",
+   "from": 1993,
+   "to": 1994,
+   "pos": [
+    "MF"
+   ],
+   "code": "PAO–369",
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55660.svg",
+   "status": "silhouette",
+   "portrait": "painted",
+   "qid": "Q58755483",
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
+   },
+   "file": "/album/life/panathinaikos/wv-16218eba6e.webp",
+   "rev": "c4c383330e"
   }
  }
 }
