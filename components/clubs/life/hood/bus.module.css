@@ -1,7 +1,7 @@
 /* LIFE · THE BUS: the stop chooser (on travel's ticket sheet) and the line strip over the ride. Tokens, logical properties. */
 .sheet { max-block-size: 72dvh; overflow-y: auto; }
 .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; position: relative; }
-.by { display: block; font-style: normal; font-size: var(--fs-2); line-height: 1.25; opacity: .75; }
+.by { display: block; font-style: normal; font-size: var(--fs-2); line-height: var(--lh-3); opacity: .75; }
 .stop { position: relative; display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px; padding: 6px 10px; text-align: start;
   border: 2px solid transparent; border-radius: var(--r-3); background: transparent; color: var(--lg-navy); font: inherit; font-size: var(--fs-4); }
 /* (the name is isolated, so the line takes the screen's direction, not the first letter's) */

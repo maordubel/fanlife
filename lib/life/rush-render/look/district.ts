@@ -311,7 +311,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     }
     const col: Record<string, string> = {park: '#5d6f47', pitch: '#4c6e3e', playground: '#8a7a64', beach: '#e3d3ae'}
     for (const [k, a] of Object.entries(byKind)) {
-      const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: k === 'park' ? '#ffffff' : x.banned(col[k]!) ? '#6a6b60' : col[k], map: k === 'park' ? tex('park', 5, 6) : null, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
+      const m = new THREE.Mesh(keep(geo(a.pos, a.pos.map((v, i) => (i % 3 === 0 ? v : v) / 6).filter((_, i) => i % 3 !== 1), a.idx)), keep(new THREE.MeshStandardMaterial({color: k === 'park' ? '#ffffff' : k === 'pitch' ? '#b6dcae' /* the same turf, kept greener (it was one flat green) */ : x.banned(col[k]!) ? '#6a6b60' : col[k], map: k === 'park' || k === 'pitch' ? tex('park', 5, 6) : null, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1})))
       // seen from the gate, the town's own grass lay over the walkway and the first steps of his end
       if (k === 'pitch' && x.way) {
         const w = x.way, cut = cutWay(m.geometry, new THREE.Matrix4(), new THREE.Box3(new THREE.Vector3(-17, -1, w.min.z - 20), new THREE.Vector3(17, 1, w.max.z)))

@@ -85,7 +85,7 @@ function roomGlow(): THREE.CanvasTexture {
 }
 function plateTexture(n: number): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = 96; c.height = 64; const g = c.getContext('2d')!
-  g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, 96, 64); g.fillStyle = '#23406b'; g.fillRect(4, 4, 88, 56); g.fillStyle = '#f2f0ea'; g.font = '800 44px Oswald, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 48, 34)
+  g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, 96, 64); g.fillStyle = '#23406b'; g.fillRect(4, 4, 88, 56); g.fillStyle = '#f2f0ea'; g.font = headFont(44); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 48, 34)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 

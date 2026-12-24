@@ -6,6 +6,7 @@
  * for the concrete, one small sheet for the plate and the leaves' numbers.
  */
 import * as THREE from 'three'
+import {headFont} from '../../type'
 
 export type Box = {x: number; y: number; z: number; sx: number; sy: number; sz: number; rx?: number}
 /** a leaf's length (along the wall when it is open) and height, metres */
@@ -55,7 +56,7 @@ export function dressGate(o: {scene: THREE.Scene; wallZ: number; halfW: number; 
   // the enamel plate on the lintel
   const pc = document.createElement('canvas'); pc.width = 512; pc.height = 128; const p = pc.getContext('2d')!
   p.fillStyle = '#efece4'; p.fillRect(0, 0, 512, 128); p.strokeStyle = o.paint; p.lineWidth = 9; p.strokeRect(9, 9, 494, 110)
-  p.fillStyle = o.paint; p.font = '900 88px Arial, sans-serif'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText(o.plate, 256, 69, 460)
+  p.fillStyle = o.paint; p.font = headFont(88); p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText(o.plate, 256, 69, 460)
   for (const [x, y] of [[24, 24], [488, 24], [24, 104], [488, 104]] as const) { p.fillStyle = '#7d5a48'; p.beginPath(); p.arc(x, y, 4, 0, 7); p.fill() }
   const map = o.keep(new THREE.CanvasTexture(pc)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8
   const m = new THREE.Mesh(o.keep(new THREE.PlaneGeometry(1.9, 0.475)), o.keep(o.std('#ffffff', {map, roughness: 0.45}))); m.position.set(0, 3.62, o.wallZ + 0.14 + 0.235); m.name = 'gate-plate'; o.scene.add(m); out.push(m)
