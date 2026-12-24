@@ -57,7 +57,7 @@ export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; 
 export type RopeScene = {k: 'rope'; wall: {v: number; w: number; h: number}; banner: {h: number; tilt: number; ripple: number}; pull: number; beat: number; window: number}
 export type ChantScene = {k: 'chant'; /** he stands in the row, not on the track: no drum down there */ row?: boolean; /** how far each part of the end is off its feet (left, middle, right) */ lift: readonly number[]; roar: number; /** the drum is showing it, he only watches */ call: boolean; /** the part they wait for, while the end helps him */ wait: number | null; drum: number}
 /** the wall (spray.ts): the piece is painted on the canvas the spray game draws, laid on the bricks where he stands */
-export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean}
+export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; /** the colour in the can he holds */ ink: string}
 /** the gate (frisk.ts): the way into the end, then his step in it with the flare lit */
 export type FriskScene = {k: 'frisk'; set: 'gate' | 'end'; flare: {at: L3; lit: number; big?: boolean; /** whose right hand holds it (the renderer puts it in his palm) */ by: string} | null; van: {u: number; v: number}; roar: number}
 /** what stands in an alley or a storeroom: something to be behind */

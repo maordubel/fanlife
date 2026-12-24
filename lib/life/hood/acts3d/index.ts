@@ -198,7 +198,7 @@ export const toLocal = (a: Anchor, p: {x: number; z: number}): {u: number; v: nu
 /* ─────────── the wall (spray.ts) in the street ─────────── */
 
 /** the piece on the wall: in front of him, at his reach; the lens over his shoulder, close enough to read the paint */
-export const SPRAY3 = {wallV: 1.9, piece: {u: 0, y: 1.45, w: 2.4, h: 1.5}} as const
+export const SPRAY3 = {wallV: 1.9, /** how near he stands to it, and how far to the side of his own paint (his head hid a third of the piece) */ near: 0.92, side: 0.44, walk: 1.3, piece: {u: 0, y: 1.45, w: 2.4, h: 1.5}} as const
 export const sprayPlane = {n: {u: 0, y: 0, v: 1}, d: SPRAY3.wallV - 0.02} as const
 export function sprayLens(aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
   const tall = aspect < 1, c: ArenaCam = {at: {u: tall ? 0.55 : 0.9, y: tall ? 1.75 : 1.65, v: tall ? -2.5 : -1.7}, look: {u: 0, y: SPRAY3.piece.y, v: SPRAY3.wallV}, fov: tall ? 62 : 50, rate: 5}
@@ -215,10 +215,10 @@ export function sprayCell(p: L3 | null, cols: number, rows: number): {x: number;
 /** the other way: a cell of the piece → where it is on the wall */
 export const sprayPoint = (c: {x: number; y: number}, cols: number, rows: number): L3 => { const {u, y, w, h} = SPRAY3.piece; return {u: u - w / 2 + (c.x / cols) * w, y: y + h / 2 - (c.y / rows) * h, v: sprayPlane.d} }
 /** the wall's frame: the piece on the bricks, him at it with the can up where his finger sprays */
-export function sprayFrame(o: {anchor: Anchor; aspect: number; center?: {x: number; y: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; t: number; still: boolean; entry: {k: number; from: L3} | null}): ArenaFrame {
-  const cam = sprayLens(o.aspect, o.center), hand = o.aim ? {u: o.aim.u * 0.55, y: clamp(o.aim.y, 0.9, 2.1), v: SPRAY3.wallV - 0.75} : {u: 0.25, y: 1.25, v: 0.45}
+export function sprayFrame(o: {anchor: Anchor; aspect: number; center?: {x: number; y: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; ink: string; /** where he stands along the wall, how fast he goes along it, how hard the can is shaken (0..1) */ stand: number; speed: number; rattle: number; t: number; still: boolean; entry: {k: number; from: L3} | null}): ArenaFrame {
+  const cam = sprayLens(o.aspect, o.center), u0 = o.stand, hand = o.aim ? {u: u0 + 0.2 + clamp((o.aim.u - u0 - 0.2) * 0.8, -0.3, 0.4), y: clamp(o.aim.y - 0.04, 0.9, 1.95), v: SPRAY3.wallV - 0.52} : {u: u0 + 0.27, y: 1.16 + (o.still ? 0 : 0.09 * o.rattle * Math.sin(o.t * 34)), v: SPRAY3.near + 0.32}
   const e = o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1, walking = !!e && k < 1
-  const at = walking ? {u: e.from.u * (1 - k), y: 0, v: e.from.v * (1 - k)} : {u: 0, y: 0, v: 0}
-  return {act: 'spray' as ActId, anchor: o.anchor, cam, hero: {at, face: walking ? Math.atan2(e.from.u, -e.from.v || 1e-3) : 0, pose: walking ? {speed: 1.6} : {speed: 0, reachR: hand, gesture: null, effort: o.hiss ? 0.5 : 0.2, mood: 'neutral'}}, cast: [],
-    scene: {k: 'spray', wall: {v: SPRAY3.wallV, w: 6, h: 3.4}, piece: {...SPRAY3.piece}, canvas: o.canvas, aim: o.aim, hiss: o.hiss}, fx: [], t: o.t, still: o.still}
+  const at = walking ? {u: e.from.u * (1 - k) + u0 * k, y: 0, v: e.from.v * (1 - k) + SPRAY3.near * k} : {u: u0, y: 0, v: SPRAY3.near}
+  return {act: 'spray' as ActId, anchor: o.anchor, cam, hero: {at, face: walking ? Math.atan2(e.from.u, -e.from.v || 1e-3) : 0, pose: walking ? {speed: 1.6} : {speed: o.speed, reachR: hand, grip: 0.85, gesture: null, effort: o.hiss ? 0.5 : 0.2, mood: 'neutral'}}, cast: [],
+    scene: {k: 'spray', wall: {v: SPRAY3.wallV, w: 6, h: 3.4}, piece: {...SPRAY3.piece}, canvas: o.canvas, aim: o.aim, hiss: o.hiss, ink: o.ink}, fx: [], t: o.t, still: o.still}
 }

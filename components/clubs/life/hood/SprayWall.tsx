@@ -11,7 +11,7 @@ import {HAND_DIST, LAYERS, SPRAY, SPRAY_FEEL, SPRAY_H, SPRAY_W, TAP_STEPS, decal
 import {CloseIcon, HandIcon} from './acts/ActShell'
 import css from './acts/GlassShell.module.css'
 import w3 from './acts3d/acts3d.module.css'
-import {sprayCell, sprayFrame, sprayLens, sprayPlane, sprayPoint, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {SPRAY3, sprayCell, sprayFrame, sprayLens, sprayPlane, sprayPoint, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
 import {touchOn} from '@/lib/life/hood/acts3d/project'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -27,13 +27,14 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLElement>(null), pad = useRef<HTMLDivElement>(null)
   const st = useRef(newSpray(design)), finger = useRef<{x: number; y: number} | null>(null), auto = useRef<number | null>(null), back = useRef<number | null>(null)
   const [, setTick] = useState(0), lastCue = useRef<Record<string, number>>({}), popT = useRef(-9)
-  const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}}), aim = useRef<L3 | null>(null), born = useRef(performance.now()), told = useRef(onDone)
+  const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}}), aim = useRef<L3 | null>(null), stand = useRef<number>(-SPRAY3.side), rattle = useRef(0), born = useRef(performance.now()), told = useRef(onDone)
   told.current = onDone
 
   const feel = (evs: SprayEvent[]) => {
     const now = performance.now()
     for (const e of new Set(evs)) {
       if (e === 'covered') popT.current = now
+      if (e === 'rattle') rattle.current = 1
       const f = SPRAY_FEEL[e]
       // the hiss is a loop of short samples, not one per frame
       if (f.cue && now - (lastCue.current[e] ?? 0) > (e === 'hiss' ? 260 : e === 'sputter' ? 120 : 60)) { cue(f.cue); lastCue.current[e] = now }
@@ -90,9 +91,11 @@ export function SprayWall({w, palette, design = 'ring', cue, onDone, world}: {w:
         const r = box.current?.getBoundingClientRect(), f = pad.current?.getBoundingClientRect(), busy = !!finger.current || auto.current !== null
         if (r && r.height > 0) view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}}
         const k = Math.min(1, (now - born.current) / 1400), off = back.current === null ? null : Math.min(1, (now - back.current) / 1100)
-        const fr = sprayFrame({anchor: world.anchor, aspect: view.current.aspect, center: view.current.center, canvas: cv.current, aim: busy ? aim.current : null, hiss: busy, t: (now - born.current) / 1000, still, entry: off !== null || still || k >= 1 ? null : {k, from: world.from}})
+        // he goes along the wall with his own paint, never in front of it
+        const to = busy && aim.current ? aim.current.u - SPRAY3.side : stand.current, step = Math.max(-SPRAY3.walk * dt, Math.min(SPRAY3.walk * dt, to - stand.current)); stand.current += step; rattle.current = Math.max(0, rattle.current - dt * 2.4)
+        const fr = sprayFrame({ink: palette[s.layer], stand: stand.current, speed: Math.abs(to - stand.current) > 0.12 ? 0.7 : 0, rattle: rattle.current, anchor: world.anchor, aspect: view.current.aspect, center: view.current.center, canvas: cv.current, aim: busy ? aim.current : null, hiss: busy, t: (now - born.current) / 1000, still, entry: off !== null || still || k >= 1 ? null : {k, from: world.from}})
         // two steps back, arms down, to see it whole
-        world.frameRef.current = off === null || !fr.hero ? fr : {...fr, hero: {...fr.hero, at: {u: -0.5 * off, y: 0, v: -0.9 * off}, pose: {speed: off < 1 ? 0.8 : 0, mood: 'smile'}}}
+        world.frameRef.current = off === null || !fr.hero ? fr : {...fr, hero: {...fr.hero, at: {u: stand.current - 0.3 * off, y: 0, v: SPRAY3.near - 1.5 * off}, pose: {speed: off < 1 ? 0.8 : 0, mood: 'smile'}}}
       }
       raf = requestAnimationFrame(loop)
     }

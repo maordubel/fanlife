@@ -1,4 +1,5 @@
 /** LIFE · THE WALL: the graffiti piece is the real act (spray.ts) — and every club's track has its wall. */
+import {SPRAY3, sprayFrame, type L3} from '@/lib/life/hood/acts3d'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {SPRAY, SPRAY_FEEL, DECAL_RE, SPRAY_H, SPRAY_W, decalOf, designCells, designOf, layerCover, newSpray, nextCan, nextLayer, sprayFlow, placeStencil, shake, sprayPalette, sprayResult, sprayStep, tapLayer, type SprayState} from '@/lib/life/hood/spray'
@@ -114,5 +115,16 @@ describe('the wall in the street', () => {
   it('is a living picture: the seconds go on while he sprays, or the lens never reaches the wall (24.12.2026)', () => {
     const live = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8').split('\n').find(l => l.includes('const live = playing ||'))!
     expect(live).toContain("scr === 'spray'")
+  })
+})
+
+describe('he and his paint', () => {
+  it('he stands beside what he sprays, near enough to spray it, and walks along with it', () => {
+    const at = (stand: number, aim: L3 | null) => sprayFrame({anchor: {x: 0, z: 0, yaw: 0} as never, aspect: 0.46, canvas: null, aim, hiss: !!aim, ink: '#ffffff', stand, speed: 0, rattle: 0, t: 1, still: true, entry: null})
+    for (const u of [-1.1, -0.4, 0.3, 1.1]) { const f = at(u - SPRAY3.side, {u, y: 1.5, v: SPRAY3.wallV - 0.02}), h = f.hero.pose.reachR!
+      expect(u - f.hero.at.u, 'his head is off it').toBeGreaterThan(0.4)
+      expect(Math.hypot(h.u - f.hero.at.u - 0.19, h.y - 1.42, h.v - f.hero.at.v), 'an arm').toBeLessThan(0.58)
+      expect(SPRAY3.wallV - h.v, 'a can from the wall').toBeGreaterThan(0.3) }
+    expect((at(0, null).scene as {ink?: string}).ink).toBe('#ffffff')
   })
 })
