@@ -111,7 +111,7 @@ describe('LIFE · whose display it is', () => {
     expect(drawsFirst({act: 'banner-crew', plan: 'their-banner/the-long-way', ultra: null, drama: false})).toBe(false); expect(drawsFirst({act: MOSAIC_RAISE, plan: null, ultra: 'display', drama: false})).toBe(true); expect(drawsFirst({act: MOSAIC_RAISE, plan: 'the-end/carry', ultra: null, drama: true})).toBe(false)
   })
   it('is remembered years later, in three languages', () => {
-    for (const [mission, flags, key] of [['the-end', {'act:cloth-roll:out': 'clean'}, 'cloth'], ['their-first', {'crew:mosaic': true}, 'mosaic'], ['the-calendar', {'display:snow': 40}, 'snow'], ['dads-last-away', {'crew:capo:landed': 14}, 'capo']] as const) expect(afterLines({...newLife(), age: 40, flags}, mission).some(l => JSON.stringify(l).includes(`story.mem.display.${key}`)), key).toBe(true)
+    for (const [mission, flags, key] of [['the-end', {'act:cloth-roll:out': 'clean'}, 'cloth'], ['their-first', {'crew:mosaic': true}, 'mosaic'], ['the-calendar', {'display:snow': 40}, 'snow'], ['dads-last-away', {'crew:capo:landed': 14}, 'capo']] as const) expect(afterLines({...newLife(), flags}, mission).some(l => JSON.stringify(l).includes(`story.mem.display.${key}`)), key).toBe(true)
     for (const k of Object.keys(HOOD_WORDS).filter(x => x.startsWith('hood.studio.'))) { expect((he as Record<string, string>)[k], k).toBeTruthy(); expect((el as Record<string, string>)[k], k).toBeTruthy() }
   })
   it('the pictures: three shapes, and the far edge of the cloth is its top', () => {
