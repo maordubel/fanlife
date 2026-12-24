@@ -33,6 +33,7 @@ export const LINE_HOLDS: Readonly<Record<string, readonly number[]>> = {
   "f21-place/both": [2],
   "f21-place/follow": [0],
   "f23-not-kept/alone": [0],
+  "f24-elsewhere/project": [1],
   "f25-ordinary/game": [0],
   "f27-favour/later": [1],
   "f29-open-page/loved": [0],
