@@ -445,7 +445,7 @@ export const LEVEL_PLUG = plug<LevelS>({
     'story.act3d.level.say.end.brought': '“Found him for you. This one’s on me.”',
     'story.act3d.level.say.end.whistle': '“Forty years I’ve been teaching you that.”',
     'story.act3d.level.say.end.stood': '“You stood still. Good boy.”',
-    'story.act3d.level.say.end.bench': '“He thought I was his son. I said yes. Is that all right?”',
+    'story.act3d.level.say.end.bench': '“He took me for his son. I agreed.”',
     'story.act3d.level.ctl.down': 'Kneel',
     'story.act3d.level.ctl.up': 'Stand up',
     'story.act3d.level.ctl.left': 'Look left',
