@@ -96,7 +96,7 @@ function kitShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
         vec4 t = textureGrad(kTrim, kUv, kdx, kdy); vec3 n = textureGrad(kTrimN, kUv, kdx, kdy).rgb; float pm = clamp((1. - t.a) * 2., 0., 1.) * kK.y;
         diffuseColor.rgb = t.rgb * mix(vec3(1.), kP.rgb * 1.55, pm); kR = n.xy * 2. - 1.; kRg = n.b;
         // a lamp is on behind the glass, not in the frame: the bars stand dark against the room (they shone round a black pane)
-        float kPane = 1. - smoothstep(.16, .4, kRg), kHome = 1. - step(1.5, kP.a); vec3 kRoom = mix(t.rgb, mix(t.rgb * .1, max(t.rgb * vec3(.8, .7, .66), vec3(.37, .3, .3) * mix(.34, 1., smoothstep(.7, 2.3, kL.y)) * (.8 + .2 * sin(kL.x * 2.1 + kP.a * 40.)) * (fract(kP.a * 17.3) > .45 ? .86 + .14 * sin(kL.x * 46. + sin(kL.y * 3.) * .5) : 1.)), kPane), kHome * kLit);
+        float kPane = 1. - smoothstep(.16, .4, kRg), kHome = 1. - step(1.5, kP.a); vec3 kRoom = mix(t.rgb, mix(t.rgb * .1, max(t.rgb * vec3(.8, .7, .66), vec3(.37, .3, .3) * mix(.34, 1., smoothstep(.7, 2.3, kL.y)) * (.8 + .2 * sin(kL.x * 2.1 + kP.a * 40.)) * (fract(kP.a * 17.3) > .45 ? 1. - (.14 - .14 * sin(kL.x * 46. + sin(kL.y * 3.) * .5)) * (1. - smoothstep(.5, 1.6, fwidth(kL.x * 46.))) : 1.)), kPane), kHome * kLit);
         if (kKind > 1.5) kGlow = kRoom * mix(vec3(1.), vec3(1.2, .98, .74), step(1.5, kP.a)) * (mix(.22, .8, step(1.5, kP.a)) + step(1. - .62 * kLit, kP.a) * kLit * 1.5) * mix(vec3(1.), vec3(1.25, .92, .6), kLit);
       }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(kRg, .06, 1.);')

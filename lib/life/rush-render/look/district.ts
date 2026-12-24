@@ -600,6 +600,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   dressKerbs(x, G, d)
   const smiles = dressSmiles(x, G, d)
   // the ground on a matchday: stalls, police, ticket windows, the balconies' flags (groundDay.ts); hidden on other days
+  let gatePlate: THREE.Object3D | undefined // the gate says its name once: in cloth on a matchday, in enamel on the other days
   const matchdayG = groundDay({d, lite: x.lite, night: x.night, rnd: x.rnd, keep: x.keep, banned: x.banned, lay: (g, geo, m, list, sh, nm) => batch(g, x.keep, geo, m, list, sh, nm), along: every, free: LAID ? q => { const f = {x: q.x, z: q.z, ry: q.ry, hw: 1.1, hl: 1.35}; return !inWall(WALLS, f) && !LAID!.taken(f) } : undefined})
   if (matchdayG) G.add(matchdayG)
   const day = {on: false}, stalls = ((matchdayG?.userData.stalls ?? []) as Spot[])
@@ -612,7 +613,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the hills go dark with the hour, not with the kind of street it is (they stood navy blue at noon)
   if (relief) { const was = setEvening; relief(x.night ? 1 : 0); setEvening = lit => { was?.(lit); relief(lit) } }
   if (cityKit) { const was = setEvening; setEvening = lit => { was?.(lit); cityKit.setEvening(lit) } }
-  return {fronts: kitFronts, group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
+  return {fronts: kitFronts, group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on
+    if (matchdayG?.userData.overGate) { gatePlate ??= G.parent?.getObjectByName('gate-plate'); if (gatePlate) gatePlate.visible = !on } }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
 
 
