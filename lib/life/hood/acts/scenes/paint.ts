@@ -61,6 +61,13 @@ export function surface(g: G, slot: number, W: number, H: number): boolean {
   if (!src.complete || !src.naturalWidth) return false
   const w = src.naturalWidth / 2, h = src.naturalHeight / 2
   const [x0, y0, W1, H1] = carried(g, 0, 0, W, H), k = Math.min((w - 4) / W1, (h - 4) / H1)
+  // a photographed thing (the radio, the telephone) on a wide screen keeps the size its painted dial was made for: a lit close-up with the dark room either side
+  if (slot < 2 && W1 > H1 * 1.15) {
+    const pw = H1 * W / H, px = W / 2 - pw / 2, edge = pw * 0.16
+    g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H); g.drawImage(src, (slot % 2) * w + 2, (slot >> 1) * h + 2, w - 4, h - 4, px, y0, pw, H1)
+    for (const [from, to] of [[px - 1, px + edge], [px + pw + 1, px + pw - edge]] as const) { g.fillStyle = lin(g, from, 0, to, 0, [[0, LOOK.night], [1, alpha(LOOK.night, 0)]]); CanvasRenderingContext2D.prototype.fillRect.call(g, Math.min(from, to), y0, edge + 1, H1) }
+    return true
+  }
   g.drawImage(src, (slot % 2) * w + (w - W1 * k) / 2, (slot >> 1) * h + (h - H1 * k) / 2, W1 * k, H1 * k, x0, y0, W1, H1)
   return true
 }

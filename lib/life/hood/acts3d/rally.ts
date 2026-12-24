@@ -64,7 +64,7 @@ export const myBall = (s: Pick<RallyS, 'phase' | 'leg'>): boolean => s.phase ===
 function point(s: RallyS, mine: boolean, why: string, ev: ActCue[]): void {
   if (mine) s.mine++; else s.his++
   call(s, why, mine); ev.push(mine ? 'crowd-roar' : 'crowd-groan'); s.leg = s.leg && {...s.leg}
-  s.bark = {key: say(mine ? (why === 'wide' ? 'wide' : s.mine >= RALLY.to - 1 ? 'nearly' : s.mine % 2 ? 'far' : 'far-2') : s.his >= RALLY.to - 1 ? 'one-more' : s.his % 2 ? 'mine' : 'mine-2'), at: s.t}
+  s.bark = {key: say(mine ? (why === 'past' && s.mine === 2 ? 'wide' : s.mine >= RALLY.to - 1 ? 'nearly' : s.mine % 2 ? 'far' : 'far-2') : s.his >= RALLY.to - 1 ? 'one-more' : s.his % 2 ? 'mine' : 'mine-2'), at: s.t}
   go(s, 'point')
 }
 export function rallyStep(s: RallyS, dt0: number): ActCue[] {
@@ -74,7 +74,7 @@ export function rallyStep(s: RallyS, dt0: number): ActCue[] {
   const dt = s.phase === 'fly' && l?.mine && s.n <= 2 && !s.asked && dueIn(s) < 0.45 ? dt0 * 0.45 : dt0
   s.t += dt; s.pt += dt; s.square.pop = Math.max(0, s.square.pop - dt * 1.8)
   const move = (p: {u: number; run: number}, to: number, speed: number) => { const was = p.u; p.u += clamp(to - p.u, -speed * dt, speed * dt); p.run = (p.u - was) / Math.max(1e-4, dt) }
-  if (s.phase === 'serve') { move(s.me, -0.3, 2); move(s.him, 1.35, 2); rest(s); if (s.asked) { strike(s, true, s.asked.u, s.asked.hard); ev.push('kick') } return ev }
+  if (s.phase === 'serve') { s.limit += dt; move(s.me, -0.3, 2); move(s.him, 1.35, 2); rest(s); if (s.asked) { strike(s, true, s.asked.u, s.asked.hard); ev.push('kick') } return ev }
   if (s.phase === 'fly' && l) {
     const was = l.t; l.t += dt; s.ball = ballOn(l, l.t)
     // whoever it is coming to runs for it; the other gets out of his way
@@ -95,16 +95,17 @@ export function rallyStep(s: RallyS, dt0: number): ActCue[] {
         ev.push('kick'); strike(s, false, greedy ? side * (RALLY.wallU + 0.5) : s.n > 2 && s.next() < 0.5 + 0.07 * s.lv ? s.square.u + (s.next() - 0.5) * (1.7 - 0.25 * s.lv) : wallFor(s.him.u + 0.3, to), 0.2 * s.next())
       }
     }
-    if (s.t > s.limit && s.phase === 'fly') finish(s, ev)
     return ev
   }
   if (s.phase === 'point') {
     // the ball nobody reached rolls away behind them
     s.ball = {u: s.ball.u + (s.leg ? Math.sign(s.leg.to - s.leg.wall.u) * 0.6 : 0) * dt, y: Math.max(0.11, s.ball.y - 1.6 * dt), v: s.ball.v - 2.6 * dt * Math.max(0, 1 - s.pt)}
     move(s.me, -0.3, 1.6); move(s.him, 1.35, 1.6)
-    if (s.pt > 1.5) { if (s.mine >= RALLY.to || s.his >= RALLY.to || s.t > s.limit) finish(s, ev); else { s.leg = null; s.n = 0; s.asked = null; go(s, 'serve') } }
+    if (s.pt > 1.5) { if (s.mine >= RALLY.to || s.his >= RALLY.to || (s.t > s.limit && s.mine !== s.his)) finish(s, ev); else { s.leg = null; s.n = 0; s.asked = null; go(s, 'serve') } }
     return ev
   }
+  // the last ball comes down off the bricks while they walk up to each other
+  if (s.phase === 'end') s.ball = {...s.ball, y: Math.max(0.11, s.ball.y - 3 * dt), v: s.ball.v - 1.5 * dt * Math.max(0, 1 - s.pt)}
   if (s.phase === 'end' && s.pt > 1.5) { s.done = true; ev.push(s.mine > s.his ? 'crowd-roar' : 'objective') }
   return ev
 }

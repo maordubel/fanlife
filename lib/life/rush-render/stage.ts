@@ -2061,6 +2061,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const sp = sim.speed
     const tired = sim.stamina < 0.25
     if (rowFans.size && !(af && arena)) rowFans.forEach(f => { f.visible = false })
+    if (watchers.length && !(af && arena)) for (const f of watchers) f.visible = false
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
     for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who)
     if (filmSet) { const old = film?.cast.find(c => c.who === 'x-old'), p = old?.pose.handR; filmSet.visible = !!p; if (p) { filmSet.position.set(p.x, (named.get('x-old')?.position.y ?? 0) + p.y + 0.06, p.z); filmSet.rotation.set(0.12, old!.face, 0) } }
@@ -2136,8 +2137,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // the men on the pitch (acts3d/ballback.ts): three in the club's colour, two in nobody's
       for (const c of wa.cast) if (troupe && c.who.startsWith('man:') && !named.has(c.who)) { const i = Number(c.who.slice(4)), ours = i < 3, g = sceneFig(c.who, castFor({female: false, grey: false, heavy: false, pick: 2 + i}), {top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', height: 1.77 + 0.03 * (i % 3), scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round']}, () => figOf({kit: ours, top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // the yard's other boys (acts3d/moves.ts): his own age whatever it is, in nobody's colours
-      for (const c of wa.cast) if (troupe && c.who.startsWith('boy:')) { const i = Number(c.who.slice(4)), b = heroBody(heroAgeNow()), was = named.get(c.who); if (was && was.userData.boyOf === b.height) continue; if (was) was.visible = false
-        const key = `${c.who}@${b.height}`; let g = named.get(key); if (!g) { g = sceneFig(c.who, b.cast, {top: BOYS[i % 4]!, pants: '#39414c', height: b.height * (0.96 + 0.03 * i), child: b.child, scarf: null, pack: false, rank: 2, seed: 80 + i}, () => figOf({...heroOpts, kit: false, top: BOYS[i % 4]!, pants: '#39414c'}), b.child ? 'boy' : 'man'); g.userData.boyOf = b.height; scene.add(g); named.set(key, g); watchers.push(g) } named.set(c.who, g) }
+      for (const c of wa.cast) if (c.who.startsWith('boy:')) { const i = Number(c.who.slice(4)), b = heroBody(heroAgeNow()), was = named.get(c.who); if (was && was.userData.boyOf === b.height) continue; if (was) was.visible = false
+        // one small body and one grown one each, for the whole life: he grows in it (a stage outlives many years)
+        const key = `${c.who}@${b.child ? 'small' : 'grown'}`, tall = b.height * (0.96 + 0.03 * i), plain = () => figOf({...heroOpts, kit: false, top: BOYS[i % 4]!, pants: '#39414c'}); let g = named.get(key)
+        if (!g) { g = troupe ? sceneFig(c.who, b.cast, {top: BOYS[i % 4]!, pants: '#39414c', height: tall, child: b.child, scarf: null, pack: false, rank: 2, seed: 80 + i}, plain, b.child ? 'boy' : 'man') : plain(); scene.add(g); named.set(key, g); watchers.push(g) } else if (troupe) troupe.recast(g, b.cast, {height: tall, child: b.child})
+        g.userData.boyOf = b.height; named.set(c.who, g) }
       // the small one who runs through the middle (acts3d/hand.ts): the film's child, made here if no film has asked yet
       if (!filmKid && troupe && wa.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); scene.add(filmKid); named.set('kid', filmKid) }
       for (const g of watchers) g.visible = false

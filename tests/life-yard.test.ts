@@ -6,6 +6,8 @@ import {along, bend, MOVES, MOVES_DEF, movesInput, movesStart, movesStep, movesT
 import {def3d, frameOf, IN_WORLD, setOf} from '@/lib/life/hood/acts3d/index'
 import {entryFilm, exitOf, SCORE} from '@/lib/life/hood/acts3d/film'
 import {glassOf} from '@/lib/life/hood/acts3d/project'
+import {story3d} from '@/lib/life/hood/acts3d/shell3d'
+import {liveCue} from '@/lib/life/hood/acts/touchGuide'
 import {actControl, controlsNow} from '@/lib/life/hood/acts/controls'
 
 const DT = 1 / 60
@@ -54,4 +56,12 @@ describe('on the one engine', () => {
       for (const aspect of [0.46, 1.7]) { const f = frameOf(s, {x: 0, z: 0, yaw: 0} as never, {aspect, still: false, entry: null, shake: {u: 0, y: 0}} as never); expect(JSON.stringify(f)).not.toContain('null,null'); for (const a of [f.hero, ...f.cast]) for (const x of [a.at.u, a.at.y, a.at.v, a.face]) expect(Number.isFinite(x)).toBe(true); expect(Number.isFinite(f.cam.at.u + f.cam.at.y + f.cam.at.v + f.cam.fov)).toBe(true) } }
     expect(s.done).toBe(true)
   })
+})
+describe('what a reviewer found by reading (24.12.2026)', () => {
+  it('a wall that waits for him does not end the game: his serve costs no time', () => { const s = rallyStart({act: ID.rally as never, seed: 3, level: 1}); while (!(s.phase === 'serve')) rallyStep(s, DT); for (let i = 0; i < 60 * 240; i++) rallyStep(s, DT); expect(s.done).toBe(false); expect(s.phase).toBe('serve') })
+  it('a level game plays on, and never for ever', () => { let ends = 0; for (const k of many(24)) { const s = run(capsStart({act: ID.caps as never, seed: k, level: 1}), capsStep, x => { if (x.phase === 'mine' && x.pt > 1.1) capsTap(x) }); expect(s.done).toBe(true); expect(s.end).toBeLessThanOrEqual(CAPS.ends + CAPS.more); if (s.score[0] === s.score[1]) expect(s.end).toBe(CAPS.ends + CAPS.more); ends = Math.max(ends, s.end) } expect(ends).toBeGreaterThan(CAPS.ends - 1) })
+  it('while the push is held the line says let go, and a finger pulled back says it too', () => { const s = capsStart({act: ID.caps as never, seed: 2, level: 1}); while (s.phase !== 'mine') capsStep(s, DT); const idle = liveCue(ID.caps as never, s as never).line; capsHold(s, true); const held = liveCue(ID.caps as never, s as never); expect(held.line).not.toBe(idle); expect(held.hot).toBe(true) })
+  it('the wall is told by the points: a win reads as a win', () => { expect(story3d(ID.rally, {flags: {'act:wall:won': true}} as never)).toBe('story.act.penalty-wall.story.some'); expect(story3d(ID.rally, {flags: {'act:wall:won': false}} as never)).toBe('story.act.penalty-wall.story.none') })
+  it('who put it in is who the story says put it in', () => { const s = movesStart({act: ID.moves as never, seed: 1, level: 1, mode: 'pass'}); s.goals = 2; expect(MOVES_DEF.result(s).flags['script:OPEN:first-touch']).toBe('score'); s.given = 1; expect(MOVES_DEF.result(s).flags['script:OPEN:first-touch']).toBe('assist') })
+  it('the eye runs on only with somebody who ran', () => { const s = movesStart({act: ID.moves as never, seed: 1, level: 1}), set = MOVES_DEF.cam(s, 0.46).at.v; s.phase = 'after'; expect(MOVES_DEF.cam(s, 0.46).at.v).toBeCloseTo(set); s.me.v = 6; expect(MOVES_DEF.cam(s, 0.46).at.v).toBeGreaterThan(set + 2) })
 })

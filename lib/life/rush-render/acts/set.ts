@@ -20,10 +20,10 @@ export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | '
   | 'cab' | 'cab-door' | 'field' | 'yard' | 'jackets' | 'counter' | 'corner' | 'table' | 'touch' | 'wall-end' | 'pen' | 'brush' | `goods-${'scarf' | 'cap' | 'cup' | 'flag' | 'cone' | 'drink' | 'paper'}`
 export const setFile = (id: SetId): string => `/life/games/${id}.glb`
 const CACHE = new Map<SetId, Promise<THREE.Group | null>>()
-/** one download a piece for the visit; one that failed is asked for again the next time an act opens */
+/** one download a piece for the visit; one that failed is asked for again, but not before five seconds have gone */
 export function loadSet(id: SetId): Promise<THREE.Group | null> {
   let p = CACHE.get(id); if (p) return p
-  p = typeof window === 'undefined' ? Promise.resolve(null) : new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(setFile(id)).then(g => { g.scene.updateMatrixWorld(true); return g.scene as THREE.Group }, () => { CACHE.delete(id); return null })
+  p = typeof window === 'undefined' ? Promise.resolve(null) : new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(setFile(id)).then(g => { g.scene.updateMatrixWorld(true); return g.scene as THREE.Group }, () => { setTimeout(() => CACHE.delete(id), 5000); return null })
   CACHE.set(id, p); return p
 }
 /** the end's people wear the years: which of the three files */

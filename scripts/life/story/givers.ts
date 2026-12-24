@@ -72,6 +72,13 @@ function authored(m: Mission): string | null {
 }
 /** the hand pass: who obviously asks it (only a person who is there at that age) */
 const PIN: Readonly<Record<string, string>> = {
+  // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own
+  // photo, stories, car and first folding chair; the kiosk man closing his own shop; the mother who grounds him
+  'old-photo': 'dad', 'dads-stories': 'dad', 'hpt-final': 'dad', 'hpt-scarf': 'dad', 'cel-folding-chair': 'dad', 'raj-after-a-loss': 'dad',
+  'ul07-dads-car': 'dad', 'display-lift-home': 'dad', 'famend-door': 'dad', 'local-din': 'dad', 'home-second-lid': 'dad', 'm01-frequency': 'dad',
+  'bio-family': 'dad', 'cup-static': 'dad', 'move-out': 'dad', 'oly-fold': 'dad',
+  'the-shutters': 'kiosk', 'm03-rafis-bank': 'kiosk', 'local-cel': 'kiosk',
+  'grounded': 'rachel', 'cel-postcard': 'rachel', 'home-small-boots': 'rachel',
   'the-banner': 'asaf', 'their-banner': 'yevgeny', 'the-end': 'yevgeny', 'stand-through-it': 'yosef',
   'the-room': 'neighbour', 'the-vote': 'neighbour', 'the-bucket': 'crowd-inbal', 'drive-own-car': 'uli',
   // every named person asks something of his own world (owner: "none left without missions")

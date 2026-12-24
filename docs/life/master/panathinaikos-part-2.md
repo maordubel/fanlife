@@ -16048,9 +16048,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.rally.his-square`: “His square”
 - `story.act3d.call.rally.late`: “Too late”
 - `story.act3d.call.rally.lost`: “His wall”
-- `story.act3d.call.rally.past`: “It went past”
+- `story.act3d.call.rally.past`: “He didn’t reach it”
 - `story.act3d.call.rally.square`: “The square!”
-- `story.act3d.call.rally.wide`: “Out of reach!”
+- `story.act3d.call.rally.wide`: “Missed the wall”
 - `story.act3d.call.rally.won`: “Yours”
 - `story.act3d.call.ranred`: “That was red”
 - `story.act3d.call.ride.cut`: “The story stopped”

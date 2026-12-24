@@ -11,7 +11,7 @@ export const FUN_WORDS: Record<string, string> = {
   'story.act.again': 'Again',
   // the new phases
   'story.act.spot-the-shirt.goal.shuffle': 'Follow it', 'story.act.spot-the-shirt.hint.shuffle': '“He moves them fast. Watch the one you trust.”',
-  'story.act.late-shift.goal.rush': 'Rush on', 'story.act.late-shift.hint.rush': '“Two more at the door. Keep the marks straight.”',
+  'story.act.late-shift.goal.rush': 'Rush on', 'story.act.late-shift.hint.rush': '“Two more at the door. Keep the trays straight.”',
   'story.act.ticket-desk.goal.rush': 'More coming', 'story.act.ticket-desk.hint.rush': '“The second post. Same rule, faster.”',
   'story.act.who-was-there.goal.peek': "Remember who stood where", 'story.act.who-was-there.hint.peek': '“Look now. In a moment it is only your memory.”',
   // the ten sharpened chapters: the lines that open their acts, the last words where a walk used to end it
