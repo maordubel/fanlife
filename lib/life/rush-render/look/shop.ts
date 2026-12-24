@@ -288,7 +288,7 @@ export function dressShop(c: ShopCtx): ShopDress {
     for (const m of [...k.group.children]) scene.attach(m)
     floorSlab.removeFromParent()
   })
-  else if (READY.shop) void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, wallSet: fan ? 'brick' : 'paint', ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
+  else if (READY.shop) void loadRoomKit('shop', c.lite, {clubP: club, clubS: second, ...(fan ? {wallSet: 'brick' as const} : {wallPlain: '#efe9dc', floorSet: 'terrazzo-il' as const}), ceil: fan ? '#34363a' : '#eceae4', grid: fan ? '#2a2c30' : '#cfcbc2', lit: 0.9}).then(k => {
     if (!k) return
     if (gone) { k.dispose(); return }
     kitRoom = k
@@ -301,7 +301,19 @@ export function dressShop(c: ShopCtx): ShopDress {
     const zero = new THREE.Matrix4().makeScale(0, 0, 0)
     for (let i = trackFrom; i < trackTo; i++) boxesM.setMatrixAt(i, zero)
     boxesM.instanceMatrix.needsUpdate = true
+    fillTill()
   })
+
+  /* the shelf behind the till, full (the phone's build of the kit carries every other pile): folded shirts side by side in the
+     club's two colours, a collar on each, boxes on the top board; the kit's boards are at 1.05, 1.5 and 1.95 */
+  const fillTill = () => {
+    const pile: Bx[] = [], keepInto = into; into = pile
+    for (const h of [1.05, 1.5]) for (let i = 0; i < 7; i++) { const u = L.x0 + 5.85 + i * 0.5, n = 5 + (i * 3 + (h > 1.2 ? 1 : 0)) % 3
+      for (let j = 0; j < n; j++) { const c0 = [club, second, club, '#24272e'][(i + (h > 1.2 ? 1 : 0)) % 4]!; bx(c0, {x0: u - 0.02 + (j % 2) * 0.006, x1: u + 0.4, ...zr(inward(back, -0.31), inward(back, -0.05))}, y + h + 0.027 + j * 0.044, y + h + 0.068 + j * 0.044)
+        if (j === n - 1) bx(c0 === club ? second : club, {x0: u + 0.13, x1: u + 0.25, ...zr(inward(back, -0.3), inward(back, -0.2))}, y + h + 0.068 + j * 0.044, y + h + 0.074 + j * 0.044) } }
+    for (let i = 0; i < 7; i++) { const u = L.x0 + 5.84 + i * 0.5; for (const k of [0, 1]) { bx(i % 3 === 1 ? '#24272e' : i % 3 ? '#e9e3d6' : club, {x0: u, x1: u + 0.4, ...zr(inward(back, -0.29), inward(back, -0.05))}, y + 1.977 + k * 0.125, y + 2.095 + k * 0.125); bx('#f4f0e6', {x0: u + 0.13, x1: u + 0.27, ...zr(inward(back, -0.295), inward(back, -0.28))}, y + 2.01 + k * 0.125, y + 2.06 + k * 0.125) } }
+    into = keepInto; pack(pile)
+  }
 
   /* the front cut down and the ceiling off while he is inside */
   const cut = roomCut(frontM,[ceilM,signM],y,CUT_WALL)

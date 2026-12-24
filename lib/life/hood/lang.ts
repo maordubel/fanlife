@@ -23,10 +23,25 @@ export const screenLang = (): Lang => LANG
 export const tr = (key: string): string | undefined => (LANG === 'en' ? undefined : TABLE[key])
 export function setScreenLang(lang: Lang, table: Readonly<Record<string, string>>): void { LANG = lang; TABLE = lang === 'en' ? {} : table }
 
-export async function loadLang(lang: Lang): Promise<Record<string, string>> {
+/** `worker`: the club whose own conversations came from THE WORKER, written in Hebrew: its screen reads the original lines */
+export async function loadLang(lang: Lang, worker = false): Promise<Record<string, string>> {
   // (the rewritten conversations keep their translations in a file of their own: lib/life/hood/speech)
-  if (lang === 'he') return {...(await import('./i18n/he.json')).default, ...(await import('./i18n/speech.he.json')).default} as Record<string, string>
+  if (lang === 'he') return {...(await import('./i18n/he.json')).default, ...(await import('./i18n/speech.he.json')).default, ...(await import('./i18n/archive.he.json')).default, ...(worker ? (await import('./i18n/worker.he.json')).default : {})} as Record<string, string>
   if (lang === 'el') return {...(await import('./i18n/el.json')).default, ...(await import('./i18n/speech.el.json')).default} as Record<string, string>
   return {}
 }
+/**
+ * The same conversations at another club, in Hebrew: the original lines, and over them the ones that carry the club's own
+ * people (`worker.port.he.json`, made by scripts/life/lang/port-he.ts), their names filled in by `fill`. Greek has no lines
+ * of them yet and reads the English. Added to the table the screen reads now; nothing when the screen reads another language.
+ */
+/** `alive`: a caller that has been asked again since keeps its old hero's name to itself */
+export async function addPortLines(fill: (line: string) => string, alive: () => boolean = () => true): Promise<void> {
+  if (LANG !== 'he') return
+  const [own, port] = await Promise.all([import('./i18n/worker.he.json'), import('./i18n/worker.port.he.json')])
+  if (LANG !== 'he' || !alive()) return
+  TABLE = {...(own.default as Record<string, string>), ...Object.fromEntries(Object.entries(port.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...TABLE}
+}
 export const langDir = (lang: Lang): 'rtl' | 'ltr' => (lang === 'he' ? 'rtl' : 'ltr')
+/** the way a line itself runs: a line that came in another script than the screen's keeps its own order */
+export const lineDir = (text: string): 'rtl' | 'ltr' => (/[\u0590-\u05ff]/.test(text) ? 'rtl' : /[A-Za-z\u0370-\u03ff]/.test(text) ? 'ltr' : langDir(LANG))

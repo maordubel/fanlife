@@ -8,6 +8,7 @@
  * other side. Getting it wrong costs nothing: he checks it against the cutting, crosses it out and writes again.
  * Getting it right the first time is a teller's pride. Every number on the card comes from the one recorded row.
  */
+import {scoreShown} from '@/lib/life/hood/i18n/archive'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {clipFlag} from './home'
 
@@ -15,7 +16,7 @@ export const CAPTION_AGE = 9
 export const captionFlag = (mission: string) => `caption:${mission}`
 export type Caption = {of: string; night: ArchiveRef; /** what our side scored, as the row has it */ ours: number; lines: string[]; right: number}
 
-const line = (m: NonNullable<ArchiveRef['match']>, theirs: number) => m.us === 'home' ? `${m.home} ${m.homeGoals}–${theirs} ${m.away}` : `${m.home} ${theirs}–${m.awayGoals} ${m.away}`
+const line = (m: NonNullable<ArchiveRef['match']>, theirs: number) => m.us === 'home' ? scoreShown(m.home, m.homeGoals, theirs, m.away) : scoreShown(m.home, theirs, m.awayGoals, m.away)
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
 
 /** the caption that waits on the table: the newest night he has cut out and not yet written under */

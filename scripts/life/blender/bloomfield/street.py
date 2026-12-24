@@ -36,7 +36,7 @@ class Warp:
 def build():
     """layers: out.* both eras; terrace.* the red rim before the seats; seats.* the later rim; roof.*, masts and board"""
     W = Warp(); l = W.line; keep = json.loads(json.dumps({k: PLAN[k] for k in ('roof', 'masts', 'scoreboard', 'under', 'terrace')}))
-    under.U['gates'] = PLAN['under']['gates'] = {k: list(W.place(*v)) for k, v in keep['under']['gates'].items()}; under.U['walk'] = OUT['walk']
+    under.U['gates'] = PLAN['under']['gates'] = {k: list(W.place(*v)) for k, v in keep['under']['gates'].items()}; under.U['walk'] = OUT['walk']; under.U['signs'] = {k: list(W.place(*v)) for k, v in OUT['signs'].items()}
     G = bowl.Ground.__new__(bowl.Ground); G.l = l; G.st = [l.L * i / 96 for i in range(97)]; G.own = lambda s: 'out'
     M = bowl.Mesh(); rng = np.random.default_rng(11); tint = lambda c, k=.05: tuple(np.clip(np.array(c) * (1 + (rng.random() * 2 - 1) * k), 0, 1))
     under.U['house'] = list(W.place(*keep['under']['house'])); under.build(M, G, tint, zone=lambda s: 'out'); under.house(M, G, tint)

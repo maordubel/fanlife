@@ -8,15 +8,17 @@
  * and a club that bans green plays on the grey the engine already gives such a club. No words of ours on any cloth.
  */
 import {READY} from '@/lib/life/hood/ready'
+import {oldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
+import {wallSkin} from './wallSkin'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {loadRoomKit, type RoomKit} from './roomKit'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
   /** the lens: who on the steps is near it is drawn whole (terracePeople.ts) */ eye?: THREE.Camera
-  /** who a film has taken out of its picture; told how ready the ground is (0 not yet, 1 real people on the steps, 2 and the measured ground round them) */ hide?: () => import('./terracePeople').TerraceHide | null; peopled?: (how: 0 | 1 | 2) => void
+  /** who a film has taken out of its picture; told how ready the ground is (0 not yet, 1 real people on the steps, 2 and the measured ground round them) */ hide?: () => import('./terracePeople').TerraceHide | null; peopled?: (how: 0 | 1 | 2) => void; /** no match today: the steps are empty (hood/groundDay.ts) */ quiet?: () => boolean
   field?: THREE.Group
   standView?: () => 'family' | 'ultras'; /** flags on the end because of him (0..5) */ brought?: () => number
   pilotClub?: string
@@ -45,8 +47,12 @@ export function dressStand(c: StandCtx): StandDress {
   const tz = (p.tunnel.z0 + p.wallZ) / 2, tl = p.wallZ - p.tunnel.z0
   const floorMat = keep(c.floor(std('#77736b', {roughness: 0.92})))
   const tunnelDrawn = [put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)]
-  for (const sx of [-1, 1]) tunnelDrawn.push(put(dark, 20, 3.4, tl, sx * (p.gate.w / 2 + 10), 1.7, tz))
-  tunnelDrawn.push(put(dark, p.gate.w + 40, 0.5, tl, 0, 3.65, tz))
+  // old Bloomfield's own face stands round the way in: there the tunnel is a concrete house of its own width under the raking
+  // beams, not a forty-metre dark mass in front of the gates (phone frames, 23.12.2026)
+  const own = c.pilotClub === 'hapoel-tel-aviv' && READY.stand && !!oldBloomfield(c.calendar?.() ?? 1990), side = own ? 0.7 : 20
+  const mass = own ? wallSkin(std, keep, lite, '#a39a8b') : dark
+  for (const sx of [-1, 1]) tunnelDrawn.push(put(mass, side, 3.4, tl, sx * (p.gate.w / 2 + side / 2), 1.7, tz))
+  tunnelDrawn.push(put(mass, p.gate.w + side * 2, 0.5, tl, 0, 3.65, tz))
   /* the tunnel made in Blender (roomKit.ts; scripts/life/blender/rooms/tunnel.py): block walls painted in the club's colour
      with a band of the second, the terrace's raking beams overhead with their battens, the drain, the handrail, the light
      baked; the ultras' end wears its stickers. The drawn tunnel stands until it arrives and stays if it fails. Its sides
@@ -59,7 +65,7 @@ export function dressStand(c: StandCtx): StandDress {
     // its pieces stand loose in the scene, as the drawn tunnel did, so a phone's far cut (look/phoneCull.ts rootFar) reaches them
     for (const m of [...k.group.children]) scene.attach(m)
     tunnelDrawn[0]!.removeFromParent(); tunnelDrawn[3]!.removeFromParent()
-    for (const m of [tunnelDrawn[1]!, tunnelDrawn[2]!]) { m.scale.y = 3.4; m.position.x = Math.sign(m.position.x) * (p.gate.w / 2 + 10.2) }
+    for (const m of [tunnelDrawn[1]!, tunnelDrawn[2]!]) { m.scale.y = 3.4; m.position.x = Math.sign(m.position.x) * (p.gate.w / 2 + side / 2 + 0.2) }
     tunnelEnd()
   })
   /** the ultras' end wears the stickers, the family stand's gate is clean */
@@ -215,6 +221,6 @@ export function dressStand(c: StandCtx): StandDress {
   let seen = true
   return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { tunnelEnd(); billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
-    const now = eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN
+    const now = !c.quiet?.() && (eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN)
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}
 }

@@ -8,13 +8,13 @@
   "encode-webp"
  ],
  "brands": "none: the boards are plain or the club's cloth; no company's name or mark",
- "deyellowedTexels": 2207,
- "bytes": 5022694,
+ "deyellowedTexels": 4414,
+ "bytes": 4913356,
  "files": [
   {
    "file": "inside-terrace.glb",
-   "bytes": 1040020,
-   "sha256": "887a47f8ecadc70cc06a77574420e4c3cd7c24fdb079f64c71ee471794e2bebf",
+   "bytes": 1028872,
+   "sha256": "f0deba12a8ac65998d34b2b4ffab605a7d8d21eb5728df5193d93aa2b3aae501",
    "triangles": 57328,
    "nodes": {
     "bowl.mesh": 540,
@@ -37,8 +37,8 @@
   },
   {
    "file": "inside-seats.glb",
-   "bytes": 1335884,
-   "sha256": "bad467e9313e6db5ff8a63a6ae136c6faa606a27c1f24263f81617cc27dad958",
+   "bytes": 1318440,
+   "sha256": "90317d7b7aa4d857ef78c04bb7b4e2452d79d3b07a354f87735f31a41a1075b8",
    "triangles": 69326,
    "nodes": {
     "bowl.trim": 30058,
@@ -56,32 +56,32 @@
   },
   {
    "file": "outside.glb",
-   "bytes": 762248,
-   "sha256": "ebf2156801c1b95d53b1ddcaed7ce11f6d126b9aff05f1478a7d7a77a8aa4ff3",
-   "triangles": 38500,
+   "bytes": 666220,
+   "sha256": "f506883f5140fdb0413cfc662e907e26d9b624666fc192efa2590ac061f4351b",
+   "triangles": 34428,
    "nodes": {
     "board.trim": 780,
     "mast-late.lamp": 1080,
     "mast-late.trim": 4400,
     "mast-old.lamp": 720,
     "mast-old.trim": 2624,
-    "out.cut": 188,
-    "out.trim": 17636,
-    "out-doors.trim": 296,
+    "out.cut": 170,
+    "out.trim": 13362,
+    "out-doors.trim": 232,
     "rail-red-desk.trim": 284,
     "rail-red-lite.trim": 148,
     "rail-white-desk.trim": 316,
     "rail-white-lite.trim": 170,
     "roof.trim": 3356,
-    "seats.trim": 3240,
+    "seats.trim": 3528,
     "terrace.mesh": 192,
-    "terrace.trim": 3070
+    "terrace.trim": 3066
    }
   },
   {
    "file": "matchday.glb",
-   "bytes": 240116,
-   "sha256": "e10015f3d6168f577e25715b9bb85859d14451df42be83f4af4f91816c4fcb78",
+   "bytes": 240264,
+   "sha256": "c9e8c814372ac79536d59ccbdf34e171450b7cfc4a40cd59a772979175fe7547",
    "triangles": 16322,
    "nodes": {
     "cart.day": 1776,
@@ -134,8 +134,8 @@
   },
   {
    "file": "cutout.webp",
-   "bytes": 238214,
-   "sha256": "84863285b19bf81314dcfdaa61f95f6b10b7aa5f0f310f08c8c4a47e1fff7cc0",
+   "bytes": 253348,
+   "sha256": "e4a74e670c04182a3aa9a2305ea644ebaf78d421d414beabfdb38e3a3801a6fa",
    "kind": "cutout"
   },
   {

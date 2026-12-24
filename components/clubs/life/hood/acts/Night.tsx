@@ -3,12 +3,15 @@ import {useEffect,useRef,useState,type CSSProperties} from 'react'
 import {LOOK as L} from '@/lib/life/hood/acts/scenes/look'
 import {clamp,rally,slide} from './crewGame'
 import {dot,line,word} from './End'
+import {boardWord} from '@/lib/life/hood/acts/board-words'
+import {crewLine} from '@/lib/life/hood/acts/crew-lines'
+import {hoodWord as w} from '@/lib/life/hood/words'
 import css from './Crew.module.css'
 
 type Props={chant:boolean;city:string;colour:string;still:boolean;cue:(v:string)=>void;win:(score:number)=>void;close:()=>void;face?:string}
 export function Night({chant,city,colour,still,cue,win,close,face}:Props){
   const canvas=useRef<HTMLCanvasElement>(null)
-  const [msg,say]=useState(chant?'The right side is fading. Swipe up in time!':'Flick closer than me. Hit the wall and you lose the round.')
+  const [msg,say]=useState(()=>crewLine(chant?'hood.crew.night.sing.hook':'hood.crew.night.flick.hook'))
   const [score,update]=useState(''),[end,finish]=useState(false),[take,replay]=useState(0)
   const handlers=useRef({cue,win})
   useEffect(()=>{handlers.current={cue,win}},[cue,win])
@@ -21,14 +24,14 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
     let time=0,last=0,raf=0,section=2,used=-1,rows=[72,63,41],glow=0,done=false
     let turn=0,ours=0,aim=.06,power=0,held=-1,flight=-1,start=0,dx=0,dy=0,id=-1
     let swiped=false,guess=0,cm:number|null=null,opponent=38
-    const reset=()=>{update(chant?'Unity  '+Math.round(rows.reduce((a,b)=>a+b)/3)+'%':'Round '+(turn+1)+'/3   ·   '+ours+' – '+(turn-ours))}
+    const reset=()=>{update(chant?crewLine('hood.crew.night.unity',{n:Math.round(rows.reduce((a,b)=>a+b)/3)}):crewLine('hood.crew.night.round',{n:turn+1,ours,theirs:turn-ours}))}
     reset()
     const period=slow?1750:1100
     const phase=()=>time%period/period
     const complete=(success:boolean)=>{
       done=true;finish(true)
       if(success){handlers.current.win(chant?Math.min(...rows):ours);handlers.current.cue('crowd-roar')}
-      say(chant?'Hear that? The whole stand is singing.':success?'That last square is yours. Look after it.':'Best of three again? I’ll give you another shot.')
+      say(crewLine(chant?'hood.crew.night.sing.won':success?'hood.crew.night.flick.won':'hood.crew.night.flick.lost'))
     }
     function sing(i:number,at=time){
       if(done||used===Math.floor(at/period))return
@@ -37,7 +40,7 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
       rows=rally(rows,i,accuracy);glow=accuracy>.45?time+380:0
       handlers.current.cue(accuracy>.45?'sticker':'gauge-down')
       const weakest=rows.indexOf(Math.min(...rows))
-      say(accuracy>.45?['Left side! Bring them back!','Centre block, louder!','Give the right side a voice!'][weakest]!:'Watch the marker. Lift on the bright band.')
+      say(crewLine('hood.crew.night.sing.'+(accuracy>.45?weakest:'miss')))
       reset();if(Math.min(...rows)>=78)complete(true)
     }
     function launch(){
@@ -93,7 +96,7 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
           const u=128+i*272
           if(i===section&&time<glow){g.globalAlpha=(glow-time)/1400;dot(g,u,183,83,L.paper);g.globalAlpha=1}
           g.fillStyle=L.night;g.globalAlpha=.88;g.fillRect(u-72,46,144,35);g.globalAlpha=1
-          word(g,['LEFT','CENTRE','RIGHT'][i]+'  '+value+'%',u,70,19,L.paper)
+          word(g,boardWord('hood.board.shift.'+['left','centre','right'][i])+'  '+value+'%',u,70,19,L.paper)
           line(g,u-72,82,u-72+1.44*value,82,i===section?colour:L.paper,5)
           if(i===section)word(g,'▼',u,105,19,L.white)
         })
@@ -121,9 +124,9 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
           const hit=cm!==null&&cm<opponent
           if(hit)ours++
           handlers.current.cue(hit?'objective':'gauge-down')
-          say(cm===null?'Too far! The corner bent against the wall.':cm+' cm against '+opponent+' cm. '+(hit?'You got me!':'A little more power.'))
+          say(cm===null?crewLine('hood.crew.night.flick.far'):crewLine(hit?'hood.crew.night.flick.hit':'hood.crew.night.flick.short',{cm,them:opponent}))
           flight=-1;turn++;power=0
-          if(turn===3){update('Full time   '+ours+' – '+(turn-ours));complete(ours>=2)}
+          if(turn===3){update(crewLine('hood.crew.night.full',{ours,theirs:turn-ours}));complete(ours>=2)}
           else{opponent=[38,27,19][turn]!;reset()}
         }
       }
@@ -136,14 +139,14 @@ export function Night({chant,city,colour,still,cue,win,close,face}:Props){
   },[chant,city,colour,still,take,face])
   return <section className={css.night} style={{'--crew':colour} as CSSProperties}>
     <div className={css.scene} style={{backgroundImage:'url(/life/crew/'+city+'.webp)',backgroundPosition:chant?'center bottom':'center top'}}>
-      <canvas ref={canvas} tabIndex={0} aria-label={chant?'Swipe up in a section or use arrows and space':'Flick forward or aim with arrows and hold space'} width="1600" height="800"/>
-      <b>{chant?'Terrace Leader':'The Last Square'}</b><strong>{score}</strong>
+      <canvas ref={canvas} tabIndex={0} aria-label={crewLine(chant?'hood.crew.night.sing.aria':'hood.crew.night.flick.aria')} width="1600" height="800"/>
+      <b>{crewLine(chant?'hood.crew.leader':'hood.crew.copy.flick')}</b><strong>{score}</strong>
     </div>
     <p role="status">{msg}</p>
     <div className={css.foot}>
-      <span>{chant?'Swipe up on the beat · Bring all three to 78%':'Swipe up to flick · Longer swipe, more power'}</span>
-      {end&&<button className="min-h-tap" type="button" onClick={()=>{finish(false);say('One more time!');replay(take+1)}}>Replay</button>}
-      <button className="min-h-tap" type="button" onClick={close}>{end?'Continue':'Back'}</button>
+      <span>{crewLine(chant?'hood.crew.night.sing.how':'hood.crew.night.flick.how')}</span>
+      {end&&<button className="min-h-tap" type="button" onClick={()=>{finish(false);say(crewLine('hood.crew.night.more'));replay(take+1)}}>{w('hood.crew.replay')}</button>}
+      <button className="min-h-tap" type="button" onClick={close}>{w(end?'hood.shop.continue':'hood.back')}</button>
     </div>
   </section>
 }

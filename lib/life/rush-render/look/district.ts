@@ -1196,11 +1196,12 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     // old Bloomfield as it was measured (look/bloomfieldOld.ts): the model takes the place of the shell drawn above when it arrives
     // its forecourt: worn asphalt from the piers out to the streets, laid under their pavements and over the park (the map's
     // green runs right up to the ground's wall)
-    if (d.club === 'hapoel-tel-aviv' && !newFace) {
+    // (and Leoforos's: a flat lawn ran round its walls)
+    if (d.club === 'panathinaikos' || (d.club === 'hapoel-tel-aviv' && !newFace)) {
       const mx = gs.reduce((a, p) => a + p.x, 0) / gs.length, mz = gs.reduce((a, p) => a + p.z, 0) / gs.length
       const edge = gs.map(p => { const L = Math.hypot(p.x - mx, p.z - mz), k = 1 + 26 / L; return {x: mx + (p.x - mx) * k, z: mz + (p.z - mz) * k} })
       const tri = THREE.ShapeUtils.triangulateShape(edge.map(q => new THREE.Vector2(q.x, q.z)), []), ap = new THREE.Mesh(keep(geo(edge.flatMap(q => [q.x, 0.026, q.z]), edge.flatMap(q => [q.x / 8, q.z / 8]), tri.flatMap(([a, b, c]) => [a!, c!, b!]))),
-        keep(new THREE.MeshStandardMaterial({color: '#c6c6c4', map: x.cityTex?.('asphalt', 7, 8) ?? null, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2})))
+        keep(new THREE.MeshStandardMaterial({color: '#c6c6c4', map: x.cityTex?.('asphalt', 7, 8) ?? null, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2})))
       ap.name = 'district-ground-forecourt'; ap.receiveShadow = true; envelope.add(ap)
     }
     if (d.club === 'hapoel-tel-aviv' && !newFace && d.turn != null) G.userData.oldGround = dressOldOutside({envelope, day: () => (G.getObjectByName('district-matchday') as THREE.Group | undefined) ?? null, place: outsidePlace(gs, d.turn), year: x.yearNow ?? (() => x.year), night: x.night, lite, keep, alive: () => !!G.parent,
@@ -2104,8 +2105,8 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   // Stamp protected points into an 8 m grid once, rather than scanning every signal per parked car.
   const buffer=new Map<string,{p:V;radius:number}[]>()
   function protect(p:V,radius:number){
-    const ix=Math.floor(p.x/8),iz=Math.floor(p.z/8)
-    for(let i=ix-1;i<=ix+1;i++)for(let j=iz-1;j<=iz+1;j++){
+    const ix=Math.floor(p.x/8),iz=Math.floor(p.z/8),n=Math.max(1,Math.ceil((radius+3)/8))
+    for(let i=ix-n;i<=ix+n;i++)for(let j=iz-n;j<=iz+n;j++){
       const key=i+':'+j
       const cell=buffer.get(key)??[]
       cell.push({p,radius});buffer.set(key,cell)
@@ -2113,7 +2114,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   if(clearPath){
     for(const room of d.rooms)protect(room.door,room.id==='ground'?4:1.5)
-    { const g=districtGates(d); if(g){ protect(g.ultras,9); if(GROUND_SIDES[d.club]?.family)protect(g.family,9) } }
+    { const g=districtGates(d); if(g){ /* the way up to a gate is open: a van stood in front of Gate 7 */ protect(g.ultras,18); if(GROUND_SIDES[d.club]?.family)protect(g.family,18) } }
     for(const signal of d.signals??[])protect(signal,4)
   }
   const inWay=(q:V,r:number)=>clearPath && buffer.get(Math.floor(q.x/8)+':'+Math.floor(q.z/8))

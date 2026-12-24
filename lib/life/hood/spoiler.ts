@@ -11,6 +11,7 @@
  *   result — he has lived the night (the chapter is done): everything the row records
  * Rule: docs/rules/life-the-result-is-lived.md.
  */
+import {sidesShown} from '@/lib/life/hood/i18n/archive'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {slateDate, slateOf, type WatchSlate} from '@/lib/life/watch'
 
@@ -41,7 +42,7 @@ const TITLE_SIDES = /^(.+?)\s+\d+\s*[-–]\s*\d+\s+(.+)$/
 
 export function view(night: ArchiveRef, know: Know): NightView {
   const m = night.match, date = night.on ? slateDate(night.on) : String(night.year)
-  const sides = know === 'none' ? null : m ? `${m.home} v ${m.away}` : ((x) => x ? `${x[1]} v ${x[2]}` : null)(TITLE_SIDES.exec(night.title ?? ''))
+  const sides = know === 'none' ? null : m ? sidesShown(m.home, m.away) : ((x) => x ? sidesShown(x[1]!, x[2]!) : null)(TITLE_SIDES.exec(night.title ?? ''))
   const full = know === 'result', raw = slateOf(night)
   const result = full ? raw?.result ?? null : null, title = full ? raw?.title ?? null : null
   return {date, sides, result, title,

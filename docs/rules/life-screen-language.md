@@ -8,3 +8,9 @@
 - Voice: the way fans talk at the ground and in the bar. Simple, direct, real terrace and football terms, one strong image per line, no calques, no gratuitous curses (teenagers play this). Hebrew punctuation per the house writing profile (maqaf ־, en dash – with spaces).
 - Hebrew lines run right to left one line at a time (`unicode-bidi: plaintext`). The HUD's layout does not flip: the stick stays under the left thumb.
 - New English lines are translated in the same round or the next. `node --import tsx scripts/life/i18n/dump-en.ts` lists every line.
+
+**23.12.2026, the owner: the translation has to work in full.** Everything read on a Hebrew screen is Hebrew: also what comes
+as data. THE WORKER's conversations at another club (`i18n/worker.port.he.json`, made by `scripts/life/lang/port-he.ts`), the
+archive's questions, dates, scorelines, fixtures and club names (`i18n/archive.ts` + `archive.he.json`), bus stops and the
+mini-games. A brand keeps its own letters. A form or a name the table does not know stays as the archive has it, and
+`tests/life-archive-hebrew.test.ts` fails until it is added. A line in another script keeps its own reading order (`lineDir`).

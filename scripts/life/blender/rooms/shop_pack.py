@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+from denoise import den
 
 SRC = Path(sys.argv[1])
 root = Path(__file__).resolve().parents[4]
@@ -77,6 +78,10 @@ for g in GROUPS:
         if m == 'albedo':
             y = yellow(im)
             assert y < 0.002, f'{g} albedo leans yellow: {y:.4f}'
+        if m == 'light':  # the path tracer's grain read as dirt on every wall (denoise.py)
+            im = im.resize((1024, 1024), Image.LANCZOS)
+            fine = g in ('goods', 'fixtures', 'dressing', 'furniture')
+            im = Image.fromarray(den(np.asarray(im), R=4 if fine else 6, ss=2.2 if fine else 3.2)[0])
         for px in (1024, 512):
             p = out / f'{TAG}-{g}-{m}-{px}.webp'
             im.resize((px, px), Image.LANCZOS).save(p, 'WEBP', quality=90 if m == 'normal' else 84, method=6)

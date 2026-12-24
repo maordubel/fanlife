@@ -105,7 +105,7 @@ function kitShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
 }
 
 function farShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
-  m.customProgramCacheKey = () => 'life-city-far'
+  m.customProgramCacheKey = () => 'life-city-far-2'
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u)
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
@@ -117,7 +117,7 @@ function farShader(m: THREE.MeshStandardMaterial, u: Uniforms) {
       .replace('#include <map_fragment>', `
       vec2 kdx = dFdx(kUv), kdy = dFdy(kUv); kGlow = vec3(0.); kAoV = 1.; vec3 c; kPlaster(kUv, kdx, kdy, kW.rgb, kW.a, kUp, c, kR, kRg);
       {
-        float col = kCol + floor(kG.x), row = floor(kG.y); ivec2 at = ivec2(int(mod(col, 1024.)), int(floor(col / 1024.)) * 16 + int(min(row, 15.)));
+        float col = kCol + floor(kG.x), row = floor(kG.y), kept = row > kG.w - .5 ? 15. : row < 14.5 ? row : 3. + mod(row - 3., 12.); ivec2 at = ivec2(int(mod(col, 1024.)), int(floor(col / 1024.)) * 16 + int(kept)); // planRow()
         float id = floor(texelFetch(kPlan, at, 0).r * 255. + .5); vec2 f = fract(kG.xy), gx = dFdx(kG.xy) / 8., gy = dFdy(kG.xy) / 8.; if (id > 127.5) { id -= 128.; f.x = 1. - f.x; }
         vec2 auv = (vec2(mod(id, 8.), floor(id / 8.)) + clamp(f, .012, .988)) / 8.; vec3 mk = textureGrad(kMask, auv, gx, gy).rgb;
         if (kReady > .5) { if ((id > 38.5 && id < 43.5 || id > 62.5) && mk.r + mk.g + mk.b < .06) discard; // the sky over a parapet or a rail, never a dark window
@@ -219,6 +219,11 @@ export function farCell(m: string, cell: number, under: number, pieces: Record<s
   return AWNED + (under === pieces.a_balw?.cell ? 2 : 0) + (g ? 0 : 1)
 }
 
+/** the far picture's plan keeps sixteen rows a bay: the storeys 0-14, and the roof's edge on the last. A house taller than
+ *  that repeats its storeys 3-14; it used to repeat the roof's edge, and every tower was a black slab (seen 23.12.2026).
+ *  The far shader says the same in its own words. */
+export const planRow = (row: number, storeys: number): number => (row >= storeys ? 15 : row <= 14 ? row : 3 + ((row - 3) % 12))
+
 /* ───────────── a growing list of one piece ───────────── */
 class Run {
   n = 0; mesh: THREE.InstancedMesh; private cap: number
@@ -252,7 +257,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
   const pictures = () => [...new Set(Object.values(u).map(v => v.value).filter((v): v is THREE.Texture => !!(v as THREE.Texture | null)?.isTexture))]; kitMat.userData.pictures = farMat.userData.pictures = pictures
   // the far wall: position, normal, colours, the bays' grid
   const far = {pos: [] as number[], nor: [] as number[], wall: [] as number[], paint: [] as number[], grid: [] as number[], uv: [] as number[], idx: [] as number[]}, columns: number[][] = []
-  const plan: {start: number; puts: Put[]}[] = []
+  const plan: {start: number; puts: Put[]; fl: number}[] = []
   const coats: {x: number; z: number; wall: string}[] = []
   let farMesh: THREE.Mesh | null = null, hide: THREE.BufferAttribute | null = null, pack: Pack | null = null, leafMat: THREE.MeshStandardMaterial | null = null, railMat: THREE.MeshStandardMaterial | null = null, at: V | null = null, gone = false
   const runs = new Map<string, Run>(), tally = {near: 0, mid: 0}
@@ -261,8 +266,8 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
     const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, sheet = sheetOf(puts.find(p => p.cell) ?? one), [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns.length
     const ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry), fwd = (w.e.x - w.a.x) * tx + (w.e.z - w.a.z) * tz >= 0, A = fwd ? w.a : w.e, E = fwd ? w.e : w.a
     for (let i = 0; i < n; i++) columns.push([])
-    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, hi ? w.h + top : 0, q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, 0); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
-    far.idx.push(v, v + 1, v + 2, v, v + 2, v + 3); plan.push({start, puts}); return v
+    for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, hi ? w.h + top : 0, q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, fl); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
+    far.idx.push(v, v + 1, v + 2, v, v + 2, v + 3); plan.push({start, puts, fl}); return v
   }
   const api: CityKit = {
     group: G,
@@ -294,9 +299,9 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
       if (x.send) { await x.send([...Object.values(got.tex), got.leaf]); if (gone) return }
       pack = got
       const rows = Math.ceil(columns.length / 1024) * 16, data = new Uint8Array(1024 * Math.max(16, rows)).fill(255 - 128)
-      for (const {start, puts} of plan) for (const p of puts) if (p.cell) {
-        const [b, f] = p.cell, c = pack.info.pieces[p.m]; if (!c || c.cell < 0) continue
-        const wide = c.w > 5; for (let h = 0; h < (wide ? 2 : 1); h++) { const col = start + b + h, at = (Math.floor(col / 1024) * 16 + Math.min(15, f)) * 1024 + col % 1024, id = farCell(p.m, c.cell + (p.flip && wide ? 1 - h : h), data[at]!, pack.info.pieces); data[at] = id + (p.flip ? 128 : 0) }
+      for (const {start, puts, fl} of plan) for (const p of puts) if (p.cell) {
+        const [b, f] = p.cell, c = pack.info.pieces[p.m], row = planRow(f, fl); if (!c || c.cell < 0 || (f < fl && f > 14)) continue
+        const wide = c.w > 5; for (let h = 0; h < (wide ? 2 : 1); h++) { const col = start + b + h, at = (Math.floor(col / 1024) * 16 + row) * 1024 + col % 1024, id = farCell(p.m, c.cell + (p.flip && wide ? 1 - h : h), data[at]!, pack.info.pieces); data[at] = id + (p.flip ? 128 : 0) }
       }
       const pt = x.keep(new THREE.DataTexture(data, 1024, data.length / 1024, THREE.RedFormat)); pt.minFilter = pt.magFilter = THREE.NearestFilter; pt.unpackAlignment = 1; pt.needsUpdate = true
       for (const [k, t] of Object.entries(pack.tex)) if (u[k]) u[k]!.value = t

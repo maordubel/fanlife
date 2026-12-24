@@ -5,6 +5,7 @@
  * knowing (the barrier, the roar from outside, the radio, the kiosk's set, the counter, a mate) is only where he stood
  * when it happened. A personal chapter has no score, so it has no events. The life keeps how he knew the first one.
  */
+import {scoreShown, sidesShown} from '@/lib/life/hood/i18n/archive'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {SECONDS_PER_MINUTE} from '@/lib/life/hood/daylight'
 
@@ -39,7 +40,7 @@ export function radioTonight(o: {open: string | null | undefined; day: number; c
   return {kind: goalDue(o) ? 'goal' : 'on', ...t}
 }
 /** the two sides as the row names them, home first; null when the row is not a scoreline */
-export const fixtureOf = (n: ArchiveRef | null | undefined): string | null => n?.match ? `${n.match.home} v ${n.match.away}` : null
+export const fixtureOf = (n: ArchiveRef | null | undefined): string | null => n?.match ? sidesShown(n.match.home, n.match.away) : null
 
 /**
  * FROM A FRIEND (the screenplay's six ways of knowing). A night he lived a chapter of, on which the archive records the
@@ -50,7 +51,7 @@ export function toldBy(o: {done: readonly string[]; nights: Readonly<Record<stri
   // only the newest night he lived: an old night is not news, and a mate does not recite a season
   for (let i = o.done.length - 1; i >= 0; i--) { const id = o.done[i]!, n = o.nights[id], m = n?.match
     if (!n) continue
-    return m && goalsOf(n) > 0 && !o.flags[goalFlag(id)] ? {of: id, night: n, result: `${m.home} ${m.homeGoals}–${m.awayGoals} ${m.away}`} : null }
+    return m && goalsOf(n) > 0 && !o.flags[goalFlag(id)] ? {of: id, night: n, result: scoreShown(m.home, m.homeGoals, m.awayGoals, m.away)} : null }
   return null
 }
 export const TOLD_R = 3

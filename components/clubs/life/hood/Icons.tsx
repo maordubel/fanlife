@@ -1,12 +1,13 @@
 /** LIFE · the game — the icons, drawn inline (no icon library). All 24×24, stroke or fill from currentColor. */
 import type {ReactNode} from 'react'
 
-export type IconName = 'talk' | 'sprint' | 'pause' | 'bag' | 'map' | 'pin' | 'coin' | 'eye' | 'close' | 'check' | 'chevron' | 'scarf' | 'ticket' | 'pass' | 'battery' | 'back' | 'lock' | 'album' | 'people' | 'heart' | 'bike' | 'play' | 'cog' | 'help' | 'photo' | 'captions' | 'cart' | 'trophy' | 'leave'
+export type IconName = 'talk' | 'sprint' | 'pause' | 'bag' | 'map' | 'pin' | 'walk' | 'coin' | 'eye' | 'close' | 'check' | 'chevron' | 'scarf' | 'ticket' | 'pass' | 'battery' | 'back' | 'lock' | 'album' | 'people' | 'heart' | 'bike' | 'play' | 'cog' | 'help' | 'photo' | 'captions' | 'cart' | 'trophy' | 'leave'
 
 const S = {fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round'} as const
 const PATH: Record<IconName, ReactNode> = {
   talk: <path {...S} d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />,
   bike: <g {...S}><circle cx="5.5" cy="16.5" r="3.5" /><circle cx="18.5" cy="16.5" r="3.5" /><path d="M5.5 16.5L9 9h6l3.5 7.5M9 9l3 7.5 3-7.5M8 6h3" /></g>,
+  walk: <g {...S}><circle cx="13" cy="4.4" r="1.8" /><path d="M12.5 8.5l-1 6 3 3 1 4.5M11.5 14.5L9.5 18 7.5 22M12.5 8.5L9 10.5 8 14M12.5 8.5l2.5 3.2 2.8 1" /></g>,
   sprint: <g {...S}><circle cx="14.5" cy="4.5" r="1.8" /><path d="M7 21l3-6 3 1.5 1.5-4-3-2-3 2.5M13 9l3.5 2.5 3-1M10.5 15.5L9 21" /></g>,
   pause: <g fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></g>,
   bag: <g {...S}><path d="M6 8h12l1.2 12H4.8L6 8z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></g>,

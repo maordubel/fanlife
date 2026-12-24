@@ -13,13 +13,20 @@ import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
 import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
+import {stopShown} from '@/lib/life/hood/i18n/archive'
+import STREETS_HE from '@/lib/life/hood/map/street-names.he.json'
+import {groundArt, houseBands, treeDots} from '@/lib/life/hood/map/cityArt'
+import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {loadWide, type WideCity} from '@/lib/life/hood/district/wide'
 import type {HoodRun} from '@/lib/life/hood/run'
 import type {PlaceId} from '@/lib/life/hood/types'
 import {Icon} from './Icons'
-import {MapGlyph} from './MapGlyph'
+import {MapMark} from './MapMark'
+import {Houses, MapGround, Trees} from './MapGround'
 import {MapWorld, standSpots} from './MapWorld'
-import {LandmarkArt} from './MapCity'
+import {LandmarkArt, LandmarkParts} from './MapCity'
+import {drawing} from '@/lib/life/hood/city/glyphs'
+import type {Glyph} from '@/lib/life/hood/city/types'
 import type {BeatTarget} from '@/lib/life/hood/city/beats'
 import css from './map.module.css'
 
@@ -54,11 +61,12 @@ function PlaceArt({id}: {id: string}) {
   )
 }
 
-export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, onCity, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null}: {w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; /** U32: the city map */ onCity?: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
+export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClose, onTab, onCity, accent, mapKey, reduced, givers = [], clock, year = null, keeps = [], target = null, objective = '', club = null, beat = null, tonight = false, onAccent = 'var(--lg-on-accent)', lang = 'en'}: {/** the player's language: a Tel Aviv street is called by its Hebrew name in Hebrew */ lang?: string; /** the text on the club's colour */ onAccent?: string; /** there is a match at the ground today */ tonight?: boolean; w: W; run: HoodRun; waypoint: PlaceId | null; wayLabel: string; onWaypoint: (id: PlaceId | null) => void; onClose: () => void; onTab: () => void; /** U32: the city map */ onCity?: () => void; accent: string; mapKey: number; reduced: boolean; givers?: MapGiver[]; aerial?: MapAerial | null; /** the street's own clock (daylight.ts), so the map tells the same hour as the HUD */ clock?: string
   /** the club, whose real city is drawn round the district (lib/life/hood/city) */ club?: string | null
   /** the city place the story points at now (city/beats.ts) */ beat?: BeatTarget | null
   /** the street's year (the life's age), so the map shows the decade */ year?: number | null; /** the memories he keeps (the Box) */ keeps?: readonly string[]; /** what the HUD arrow points at, and its words */ target?: Target | null; objective?: string; travel?: {known:(id:string)=>boolean; mode: Ride; change:(m:Ride)=>void; price:(id:PlaceId)=>number|null; cash:number; taxi:(id:PlaceId)=>void; race:(id:PlaceId)=>void}}) {
   const level = run.level
+  const streetName = (n: string) => (lang === 'he' && (STREETS_HE as Record<string, string>)[n]) || n
   // on the map's paper a light accent (a club whose accent is cream) would vanish: him, his way and the buttons take the
   // signboards' navy instead, and the light accent becomes the route's dash over an inked casing
   const light = (() => { const m = /^#?([0-9a-f]{6})$/i.exec(accent.trim()); if (!m) return false; const n = parseInt(m[1]!, 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255 > 0.62 })()
@@ -69,7 +77,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
     const bus=district?.bus
     if(!bus) return []
     const cum=cumOf(bus.line)
-    return bus.stops.map((stop,i)=>({...shelterOf(bus,cum,i),name:stop.name}))
+    return bus.stops.map((stop,i)=>({...shelterOf(bus,cum,i),name:stopShown(stop.name)}))
   },[district])
   const A = useMemo(() => {
     const a = atlas(level, year, club)
@@ -133,14 +141,16 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       {sea && <path d={sea} fill="var(--life-map-sea)" />}
       <path d={district.green.filter(g => g.kind !== 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-meadow)" />
       <path d={district.green.filter(g => g.kind === 'beach').map(g => path(g.p) + 'Z').join('')} fill="var(--life-map-paper-deep)" />
-      <path d={district.buildings.map(b => path(b.p) + 'Z').join('')} fill="var(--life-map-wall)" stroke="var(--life-map-wall-shade)" strokeWidth={0.45} />
       <g fill="none">
         {lines.map(({s, d}, i) => <path key={i} d={d} stroke="var(--life-map-pave)" strokeWidth={s.road + s.walk * 2} />)}
         {Array.from(groups, ([width, d]) => <path key={width} d={d} stroke="var(--life-map-asphalt)" strokeWidth={width} />)}
       </g>
-      {level.hood!.city!.lots.map((l, i) => <rect key={i} x={l.x0} y={project(l.x0, l.z0).y} width={l.x1 - l.x0} height={(l.z1 - l.z0) * 0.82} fill="var(--life-map-roof-flat)" stroke="var(--life-map-ink)" strokeWidth={0.7} />)}
+      {level.hood!.city!.lots.map((l, i) => <rect key={i} x={l.x0} y={project(l.x0, l.z0).y} width={l.x1 - l.x0} height={(l.z1 - l.z0) * 0.82} fill="var(--life-map-pave)" />)}
+      <Trees dots={treeDots(district.trees ?? [])} />
+      <Houses bands={houseBands(district.buildings.filter(b => !b.y || !year || b.y <= year))} />
     </g>
-  }, [district, level])
+  }, [district, level, year])
+  const stadium = useMemo(() => district ? groundArt(district, year) : null, [district, year])
   const C = A.city
   const kept = useMemo(() => keepPlaces(keeps), [keeps])
   const spots: Spot[] = useMemo(() => [
@@ -256,6 +266,8 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   const near = view.s >= 3.2
   const barM = [100, 50, 20, 10].find(m => m * view.s <= mapW * 0.26) ?? 10
   const tf = `translate(${mapW / 2 - view.cx * view.s} ${dim.h / 2 - view.cy * view.s}) scale(${view.s})`
+  /** the middle of the drawn ground: its name lies on the grass, where no gate stands under it */
+  const onPitch = () => ({x: mapW / 2 + (stadium!.c.x - view.cx) * view.s, y: dim.h / 2 + (stadium!.c.y - view.cy) * view.s})
   const goalS = goal ? toScreen(goal.x, goal.z) : null
   const totalKeeps = Object.values(kept).reduce((s, l) => s + (l?.length ?? 0), 0)
 
@@ -287,7 +299,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
   )
 
   return (
-    <section style={{'--m-accent': mark, '--m-on-accent': light ? 'var(--life-scene-cream)' : 'var(--lg-on-accent)'} as React.CSSProperties} className={css.map} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced} data-desk={desk}>
+    <section style={{'--m-accent': mark, '--m-on-accent': light ? 'var(--life-scene-cream)' : onAccent} as React.CSSProperties} className={css.map} aria-label={w('hood.map.title')} data-life="hood-map" data-reduced={reduced} data-desk={desk}>
       <div ref={box} className={css.view} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { ptrs.current.delete(e.pointerId) }}>
         <svg className={css.svg} width={mapW} height={dim.h} viewBox={`0 0 ${mapW} ${dim.h}`} role="img" aria-label={w('hood.map.aria')}>
           <g transform={tf}>
@@ -304,9 +316,12 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
               </g>
             })()}
             {streets ?? <MapWorld a={A} accent={accent} />}
+            {stadium && <MapGround g={stadium} accent={accent} numbers={CLUB_GATES[district!.club] ?? null} tonight={tonight} tag={Math.min(1, Math.ceil(5 / view.s * 8) / 8)} k={Math.max(1, Math.round(84 / (stadium.size * view.s) * 4) / 4)} />}
             {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
           {goalS && <g transform={`translate(${goalS.x} ${goalS.y})`} aria-hidden="true"><line x1={0} y1={0} x2={0} y2={-30} className={css.flagPole} /><path d="M0 -30 L18 -24 L0 -18 Z" style={{fill: mark}} className={css.flagCloth} /><ellipse rx={7} ry={3} className={css.flagBase} /></g>}
+          {(district?.marks ?? []).map(m => { const s = toScreen(m.at.x, m.at.z), d = drawing(m.glyph as Glyph, 'standing'); if (!d || s.x < -60 || s.x > mapW + 60 || s.y < -20 || s.y > dim.h + 90) return null
+            const k = Math.min(Math.max(view.s, 46 / d.h), 96 / d.h); return <g key={m.id} transform={`translate(${s.x} ${s.y}) scale(${k} ${-k})`} className={css.cInk} pointerEvents="none"><LandmarkParts parts={d.parts} /></g> })}
           {givers.map(g => {
             const s = toScreen(g.x, g.z, 2.2)
             if (s.x < -30 || s.x > mapW + 30 || s.y < -40 || s.y > dim.h + 30) return null
@@ -319,14 +334,16 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             )
           })}
           {district && view.s >= 1.2 && (() => {
-            const labels: {x: number; y: number; name: string}[] = []
+            const labels: {x: number; y: number; name: string}[] = [], signs = [...(travel ? busStops : []).map(b => toScreen(b.x, b.z)), ...spots.filter(p => p.kind !== 'landmark').map(p => p.id === 'ground' && stadium ? onPitch() : toScreen(p.x, p.z))]
             for (const street of district.streets) {
-              if (!street.name || street.road < 4 || labels.some(q => q.name === street.name)) continue
+              if (!street.name || street.road < 4 || labels.some(q => q.name === streetName(street.name!))) continue
               const p = street.p[Math.floor(street.p.length / 2)]
               if (!p) continue
               const {x, y} = toScreen(p.x, p.z)
               if (x < 55 || x > mapW - 55 || y < 70 || y > dim.h - 85 || Math.hypot(me.x - x, me.y - y) < 70) continue
-              if (!labels.some(q => Math.abs(q.x - x) < 148 && Math.abs(q.y - y) < 42)) labels.push({x, y, name: street.name})
+              // never written under a sign that stands there: a bus stop, a place
+              if (signs.some(q => Math.abs(q.x - x) < 74 && y > q.y - 58 && y < q.y + 20)) continue
+              if (!labels.some(q => Math.abs(q.x - x) < 148 && Math.abs(q.y - y) < 42)) labels.push({x, y, name: streetName(street.name)})
               if (labels.length >= 12) break
             }
             return <g pointerEvents="none">{labels.map(q => <text key={q.name} x={q.x} y={q.y} textAnchor="middle" fill="var(--life-map-ink)" stroke="var(--life-map-paper)" strokeWidth={3} paintOrder="stroke" fontSize={12}>{q.name}</text>)}</g>
@@ -357,7 +374,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
         {/* the signposts: one per place, a fat-finger button (lettered badges when the map is zoomed far out) */}
         <div className={css.posts}>
           {(() => { const placed: {x: number; y: number}[] = []; return [...spots].sort((a, b) => Number(hidden(a)) - Number(hidden(b))).map(p => {
-            const s = toScreen(p.x, p.z), on = sel === p.id, way = !!p.place && waypoint === p.place
+            const over = p.id === 'ground' && !!stadium, s = over ? onPitch() : toScreen(p.x, p.z), on = sel === p.id, way = !!p.place && waypoint === p.place
             if (s.x < -80 || s.x > mapW + 80 || s.y < -20 || s.y > dim.h + 120) return null
             // (far out, the signs never pile up: a place not found yet steps back from one already standing there)
             if (!on && !way && placed.some(q => Math.abs(q.x - s.x) < (near ? 60 : 38) && Math.abs(q.y - s.y) < (near ? 44 : 38)) && (hidden(p) || !near)) return null
@@ -366,10 +383,10 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             if (small && !near) return null
             const bt = p.kind === 'city' && !!beat?.landmark && p.id === `city:${beat.landmark}`
             return (
-              <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
-                <span className={css.board} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
-                  {p.kind !== 'city' && <MapGlyph id={p.id} size={near || on || way ? 20 : 22} />}
-                  {hidden(p) ? (near || on || way ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}
+              <button key={p.id} type="button" className={css.post} data-on={on} data-way={way} data-kind={p.kind} data-over={over || undefined} data-near={near} data-beat={bt || undefined} style={{transform: `translate(${s.x}px, ${s.y}px)`}} aria-pressed={on} aria-label={w('hood.map.open.place', {place: hidden(p) ? clue(p.id) : w(p.key)})} onClick={() => focus(p.id)}>
+                <span className={css.board} data-place={p.kind !== 'city' || undefined} data-hidden={hidden(p) || undefined} style={on || way ? {background: mark} : undefined}>
+                  {p.kind !== 'city' && <MapMark id={p.id} club={accent} size={near || on || way ? 34 : 30} />}
+                  {hidden(p) ? (on ? clue(p.id) : <i className={css.hiddenBadge} aria-hidden="true">?</i>) : p.kind === 'city' ? w(p.key) : p.id === 'ground' && C && (near || on || way) ? w(`city.ground.${C.ground.id}`) : (near || on || way) ? w(p.key) : null}
                   {p.keeps.length > 0 && <i className={css.keepBadge} aria-hidden="true">{p.keeps.length}</i>}
                   {p.job && <i className={css.jobBadge} style={{background: mark}} aria-hidden="true" />}
                 </span>

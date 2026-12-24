@@ -1,6 +1,7 @@
 'use client'
 /** LIFE · the game — one bubble: its shape by the voice, its words in spoken groups, its tail to the mouth (lib/life/hood/speech). The
  *  place comes from outside, as a transform on the two refs; nothing here measures or moves in a frame. */
+import {lineDir} from '@/lib/life/hood/lang'
 import {memo, useLayoutEffect, useMemo, useRef, useState, type CSSProperties} from 'react'
 import {balloon, TAIL} from '@/lib/life/hood/speech/balloon'
 import {groupsOf, landsAt, wordsOf, type Prop, type Voice} from '@/lib/life/hood/speech/speech'
@@ -30,7 +31,7 @@ export const Bubble = memo(function Bubble({id, text, voice, ink, name, face, pr
   }, [text, name, face])
   const lands = useMemo(() => landsAt(groups), [groups])
   const words = groups.map((g, i) => <span key={i} className={css.group} style={{'--g': i, '--at': lands[i] + 'ms'} as CSSProperties}>{g.map((w, k) => <span key={k}><span className={css.word}>{w.map((p, j) => p.hard ? <b key={j}>{p.t}</b> : <span key={j}>{p.t}</span>)}</span>{' '}</span>)}</span>)
-  if (voice === 'chant') return <div ref={root} className={css.chant} data-loud={loud ?? 2} data-beat={id} aria-hidden="true"><p>{words}</p></div>
+  if (voice === 'chant') return <div ref={root} className={css.chant} data-loud={loud ?? 2} data-beat={id} aria-hidden="true"><p style={{direction: lineDir(text)}}>{words}</p></div>
   const d = size.w ? balloon(voice, size.w, size.h, seed) : '', t = voice === 'aside' || voice === 'thought' ? null : TAIL[voice]
   return (
     <div ref={root} className={css.bubble} data-voice={voice} data-ink={ink} data-cut={cut} data-beat={id} data-docked={!!face} data-short={wordsOf(text) <= 2} aria-hidden="true" style={{'--last': (lands.at(-1) ?? 0) + 95 + 'ms'} as CSSProperties}>
@@ -43,7 +44,7 @@ export const Bubble = memo(function Bubble({id, text, voice, ink, name, face, pr
           {voice === 'thought' ? <g><circle className={css.fill} cx="0" cy="26" r="6.5" /><circle className={css.fill} cx="2" cy="58" r="4.2" /><circle className={css.fill} cx="0" cy="86" r="2.8" /></g> : <><path className={css.fill} d={t! + 'Z'} /><path className={css.edge} d={t!} /></>}
         </svg>}
           {name && <span className={css.name}>{name}</span>}
-          <p>{words}</p>
+          <p style={{direction: lineDir(text)}}>{words}</p>
           {prop && <span className={css.prop}><Thing n={prop} /></span>}
         </div>
       </div>

@@ -1,10 +1,9 @@
 /* Street secrets (StreetSignal) and the owner's Report (LifeReport): tokens and logical properties only. */
 .signal {
-  position: absolute; inset-block-start: 22%; inset-inline-start: 50%; transform: translateX(-50%); z-index: 65;
+  position: absolute; inset-block-start: 22%; inset-inline: 0; margin-inline: auto; inline-size: fit-content; z-index: 65;
   background: var(--lg-glass-solid); color: var(--lg-paper); border-radius: 12px; padding-inline: 10px; padding-block: 4px;
   text-align: center; max-inline-size: min(22rem, 88vw); overflow-wrap: anywhere;
 }
-[dir='rtl'] .signal { transform: translateX(50%); }
 .btn { min-block-size: 48px; min-inline-size: 48px; padding-inline: 12px; }
 .dialog { margin: auto; padding: 18px; border-radius: 14px; background: var(--lg-glass-solid); color: var(--lg-paper); max-inline-size: min(24rem, 92vw); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-block: 6px; }

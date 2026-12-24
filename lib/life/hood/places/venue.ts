@@ -12,6 +12,7 @@
  */
 import DATA from '../gold/interiors.json'
 import FLATS from './flats.json'
+import {dressRoom, type Stood} from './venueDress'
 import {followLens, type FollowLens, type Offset, type Rect} from './lens'
 
 export type VenueId = 'cafe' | 'workshop' | 'ticket' | 'office' | 'media' | 'station' | 'adult_home' | 'business' | 'training' | 'park' | /** the three flats he can leave home for (story/grownup.ts; rule life-grown-up) */ 'flat_cheap' | 'flat_average' | 'flat_luxury'
@@ -63,6 +64,7 @@ export type VenuePlan = {
   floor: Rect[]
   /** every prop as it stands (solid ones are the level's blocks too) */ things: VenueThing[]
   spots: VenueSpot[]
+  /** what the room is lived in with (venueDress.ts): no spot, solid where a body meets it */ dress: Stood[]
   /** where the bible's occupants stand, one each */ people: {x: number; z: number; face: number}[]
   ceiling: number
   y: number
@@ -114,7 +116,7 @@ const settings: Partial<Record<VenueId, Record<string, Setting>>> = {
 export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1): VenuePlan {
   const list = roomsOf(id), W = Math.max(...list.map(r => r.w)) + 0.4
   let v = 0
-  const rooms: VenueRoom[] = [], things: VenueThing[] = [], spots: VenueSpot[] = [], people: VenuePlan['people'] = []
+  const rooms: VenueRoom[] = [], things: VenueThing[] = [], spots: VenueSpot[] = [], people: VenuePlan['people'] = [], asked: number[] = []
   const P = (u: number, vv: number) => ({x: x0 + u, z: frontZ + dir * vv})
   const R = (u0: number, u1: number, v0: number, v1: number): Rect => { const a = frontZ + dir * v0, b = frontZ + dir * v1; return {x0: x0 + u0, x1: x0 + u1, z0: Math.min(a, b), z1: Math.max(a, b)} }
   const inward = dir > 0 ? 0 : Math.PI
@@ -142,15 +144,17 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
       const along = Math.abs(Math.sin(s.face)) > 0.5, w = along ? big[1]! : big[0]!, dd = along ? big[0]! : big[1]!
       const desk = (id==='office' && p.object==='ledger') || (id==='media' && p.object==='notes')
       if(desk) things.push({x0:at.x-1.04,x1:at.x+1.04,z0:at.z-.38,z1:at.z+.38,id:p.id+'-surface',shape:'table',h:.76,face:s.face})
-      things.push({x0: at.x - w / 2, x1: at.x + w / 2, z0: at.z - dd / 2, z1: at.z + dd / 2, id: p.id, shape, h: HEIGHT[shape], face: s.face})
+      // what hangs, hangs ON the wall: it stood up to half a metre in front of it (frames of 23.12.2026)
+      const flat = shape === 'wall' || shape === 'window' || shape === 'clock', sideWall = !setting && Math.abs(Math.sin(s.face)) > 0.5
+      const t = !flat || id === 'ticket' ? at : sideWall ? P(s.face > 0 ? u0 + 0.25 : u0 + room.w - 0.25, s.v) : P(s.u, v + room.d + (setting ? 0.19 : -0.25))
+      things.push({x0: t.x - w / 2, x1: t.x + w / 2, z0: t.z - dd / 2, z1: t.z + dd / 2, id: p.id, shape, h: HEIGHT[shape], face: s.face})
       // he stands a step in front of it, toward the middle of the room
       const step = shape === 'door' ? 0 : 0.95, cx = (rr.x0 + rr.x1) / 2, cz = (rr.z0 + rr.z1) / 2, k = Math.hypot(cx - at.x, cz - at.z) || 1
       const approach = setting ? P(u0+setting[2],v+setting[3]) : null
       spots.push({id: p.id, object: p.object, purpose: p.purpose, room: room.room, shape, x: approach?.x ?? at.x + ((cx - at.x) / k) * step, z: approach?.z ?? at.z + ((cz - at.z) / k) * step, r: 1.0})
     })
     // the occupants: one person for each name the bible gives the room (at most three), standing off the props
-    const names = room.occupants.split(/,| and /).map(s => s.trim()).filter(Boolean).slice(0, 3)
-    names.forEach((_, i) => { const p = P(u0 + room.w * (0.35 + i * 0.15), v + room.d * 0.55); people.push({...p, face: inward + Math.PI}) })
+    asked.push(room.occupants.split(/,| and /).map(s => s.trim()).filter(Boolean).slice(0, 3).length)
     v += room.d + (rooms.length < list.length ? 0.2 : 0)
   }
   const D = v
@@ -159,11 +163,35 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
   const floor: Rect[] = [R(W / 2 - VENUE.door / 2 + 0.1, W / 2 + VENUE.door / 2 - 0.1, -0.9, 0.4), ...rooms.map(r => ({x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1}))]
   // the doorway between two rooms of one place (the dressing room's door onto the pitch)
   for (let i = 1; i < rooms.length; i++) { const a = rooms[i - 1]!, edge = dir > 0 ? a.z1 : a.z0; floor.push({x0: x0 + W / 2 - 0.8, x1: x0 + W / 2 + 0.8, z0: edge - 0.4, z1: edge + 0.4}) }
-  return {id, lot, frontZ, door, dir, rooms, floor, things: things.filter(t => t.shape !== 'door'), spots, people, ceiling: VENUE.ceiling, y: VENUE.y}
+  // the ways that stay clear: in from the street, and through to the next room
+  const cx = x0 + W / 2, ways: Rect[] = [{x0: cx - 0.7, x1: cx + 0.7, ...((a, b) => ({z0: Math.min(a, b), z1: Math.max(a, b)}))(frontZ - dir, frontZ + dir * 1.1)}]
+  for (let i = 1; i < rooms.length; i++) { const a = rooms[i - 1]!, edge = dir > 0 ? a.z1 : a.z0; ways.push({x0: cx - 0.8, x1: cx + 0.8, z0: edge - 1.1, z1: edge + 1.1}) }
+  const stood = things.filter(t => t.shape !== 'door' && t.shape !== 'wall' && t.shape !== 'window' && t.shape !== 'clock')
+  const dress = rooms.flatMap(r => dressRoom(`${id}/${r.name}`, r, dir, stood, spots, ways))
+  // each stands by something of the room, off the ways, off every spot he uses and off each other: three in a heap in the
+  // middle hid the whole room from the lens (frames of 23.12.2026)
+  const solid: Rect[] = [...stood, ...dress.flatMap(q => q.rect ? [q.rect] : [])]
+  const off = (r: Rect, x: number, z: number) => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1))
+  rooms.forEach((r, i) => {
+    const mx = (r.x0 + r.x1) / 2, mz = (r.z0 + r.z1) / 2, here: {x: number; z: number}[] = []
+    for (let k = 0; k < asked[i]!; k++) {
+      let best: {x: number; z: number} | null = null, cost = Infinity
+      for (let x = r.x0 + 0.5; x <= r.x1 - 0.5; x += 0.25) for (let z = r.z0 + 0.5; z <= r.z1 - 0.5; z += 0.25) {
+        const near = Math.min(9, ...solid.map(q => off(q, x, z)))
+        if (near < 0.38 || ways.some(w => off(w, x, z) < 0.2) || spots.some(q => Math.hypot(q.x - x, q.z - z) < 0.6)) continue
+        const apart = Math.min(9, ...here.map(h => Math.hypot(h.x - x, h.z - z)))
+        const c = Math.abs(near - 0.45) + Math.max(0, 2.2 - apart) * 1.6 + Math.max(0, 1.5 - Math.abs(x - mx)) * 1.2 + (dir * (z - mz) < 0 ? 0.5 : 0)
+        if (c < cost) { cost = c; best = {x, z} }
+      }
+      if (!best) break
+      here.push(best); people.push({...best, face: Math.atan2(mx - best.x, mz - best.z)})
+    }
+  })
+  return {id, lot, frontZ, door, dir, rooms, floor, dress, things: things.filter(t => t.shape !== 'door'), spots, people, ceiling: VENUE.ceiling, y: VENUE.y}
 }
 
 const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1
-export const solidThings = (p: VenuePlan): VenueThing[] => p.things.filter(t => SOLID.has(t.shape))
+export const solidThings = (p: VenuePlan): (Rect & {h: number})[] => [...p.things.filter(t => SOLID.has(t.shape)), ...p.dress.flatMap(q => (q.rect ? [{...q.rect, h: q.h ?? 0.8}] : []))]
 export const inVenue = (p: VenuePlan, x: number, z: number): boolean => inside(p.lot, x, z) && (p.dir > 0 ? z > p.frontZ : z < p.frontZ)
 export const venueRoomAt = (p: VenuePlan, x: number, z: number): VenueRoom | null => (inVenue(p, x, z) ? p.rooms.find(r => inside(r, x, z)) ?? null : null)
 export function venueUse(p: VenuePlan, x: number, z: number): VenueSpot | null {

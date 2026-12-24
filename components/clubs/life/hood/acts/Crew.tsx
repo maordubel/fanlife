@@ -1,15 +1,16 @@
 'use client'
 import {createContext,useContext,useState,useRef,useEffect,type ReactNode} from 'react'
 import type {ActResult} from '@/lib/life/hood/acts/acts'
-import type {Edition} from './edition'
+import type {Edition,FileCard} from './edition'
 import {End} from './End'
 import {Night} from './Night'
-import {Workshop,games,type Game} from './Workshop'
+import {Workshop,isGame} from './Workshop'
 import {album,extraBeat,keeps,lit,doubles,motif,proof,valid,type Beat} from './crewGame'
 import {lazy,Suspense} from 'react'
 import {reelWords,type Id} from './crewRounds'
 import {askKey,crewFlag} from '@/lib/life/hood/story/crew-offers'
 import {hoodWord as w} from '@/lib/life/hood/words'
+import {crewLine} from '@/lib/life/hood/acts/crew-lines'
 import css from './Crew.module.css'
 
 const Matchday=lazy(()=>import('./Matchday'))
@@ -56,18 +57,11 @@ export function CrewReveal({act,still}:{act:string;still:boolean}){
     <End {...scene} still={still}/>
   </div>
 }
-const copy:Record<Beat,[string,string,string]>={
-  flick:['The Last Square','Flick towards the wall.','Best of three.'],
-  archive:['Check the archive','Check your facts before the next scene.','Filed in the club archive.'],
-  design:['Design the end','Paint the sheet and raise both sides together.','Your design is ready for the end.'],
-  cut:['Paper from the kiosk','Slice the paper. Keep your tickets intact.','Look up when the end lifts its cards.'],
-  swap:['Schoolyard doubles','Keep the first of each number. Give your mate the four doubles.','Four doubles for the next break.'],
-  raid:['Derby night','Weave through the crowd to reach three flags. The choice to leave it is still yours.','Back together. The flag can wait.'],
-  beat:['Lead the chant','Bring every section up to 78%.','Three blocks singing together.'],
-  pass:['One touch','Find the free shirt three times as the defence shifts.','Six passes. Everyone got a touch.'],
-  press:['Hold the front page','Send only what you can back up. Keep rumours out of the match report.','Two witnesses and two quotes made the cut.'],
-  memory:['In the drawer','Turn over two at a time. Pair the four things you kept.','The song, the letter, the star and the ball.']
-}
+/** a table game's words: its name, what to do, how it ends */
+const copyOf=(k:Beat):[string,string,string]=>[crewLine('hood.crew.copy.'+k),crewLine('hood.crew.copy.'+k+'.goal'),crewLine('hood.crew.copy.'+k+'.after')]
+const sourceOf=(file?:FileCard)=>file?crewLine(file.source,{day:file.day??''}):''
+/** the archive's question as it came, except the kit one: its fixed words are ours (`clubRounds.ts`), only the season is the archive's */
+const askedOf=({q,image}:FileCard)=>image?{prompt:crewLine('hood.crew.file.kit.ask'),explain:crewLine('hood.crew.file.kit.explain',{season:q.options[q.right]??q.id})}:q
 const OPEN_CUE:Partial<Record<Id,string>>={convoy:'bus',drum:'crew-drum',march:'murmur',care:'door'}
 export function CrewButton({still,where,quiet=false}:{still:boolean;where:string;/** nothing when nobody asks him anything */quiet?:boolean}){
   const scene=useCrew(), ref=useRef<HTMLDialogElement>(null)
@@ -77,7 +71,7 @@ export function CrewButton({still,where,quiet=false}:{still:boolean;where:string
   const open=(key:Id)=>{scene.cue(OPEN_CUE[key]??'page');select(key)}
   if(events.length){
     const close=()=>ref.current?.close()
-    const original=kind==='beat'?'Terrace Leader':kind==='archive'?scene.archive.file?.source:kind?copy[kind][0]:''
+    const original=kind==='beat'?crewLine('hood.crew.leader'):kind==='archive'?sourceOf(scene.archive.file):kind?copyOf(kind)[0]:''
     const one=events.length===1&&!kind?events[0]!:null
     // somebody asks him, in words; a game with nobody behind it is a button
     return <>
@@ -110,10 +104,10 @@ function Original({still,where}:{still:boolean;where:string}){
   const night=!!scene.city&&(kind==='beat'||kind==='flick')
   const close=()=>ref.current?.close()
   return <>
-    <button className={'min-h-tap '+css.tag} type="button" onClick={()=>{setOpen(scene);ref.current?.showModal()}}>{name && name+' · '}{win?'✓ ':''}{kind==='archive'?scene.archive.file?.source:(kind==='beat'?'Terrace Leader':kind in games?games[kind as Game][0]:copy[kind][0])} ↗</button>
-    <dialog onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} aria-label={copy[kind][0]} className={night?css.cinema:css.modal} ref={ref} onClose={()=>setOpen(null)}>
+    <button className={'min-h-tap '+css.tag} type="button" onClick={()=>{setOpen(scene);ref.current?.showModal()}}>{name && name+' · '}{win?'✓ ':''}{kind==='archive'?sourceOf(scene.archive.file):(kind==='beat'?crewLine('hood.crew.leader'):isGame(kind)?crewLine('hood.crew.work.'+kind):copyOf(kind)[0])} ↗</button>
+    <dialog onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} aria-label={copyOf(kind)[0]} className={night?css.cinema:css.modal} ref={ref} onClose={()=>setOpen(null)}>
       {open && (night?<Night chant={kind==='beat'} city={open.city!} colour={open.colour} still={still} cue={open.cue} win={mask=>open.save({kind,mask})} close={close} face={open.archive.faces?.[0]?.src}/>
-        :kind in games?<Workshop {...open} game={kind as Game} still={still} close={close} win={(mask,print)=>open.save({kind,mask,print})}/>
+        :isGame(kind)?<Workshop {...open} game={kind} still={still} close={close} win={(mask,print)=>open.save({kind,mask,print})}/>
         :<Round where={where} scene={open} k={kind} close={close}/>)}
     </dialog>
   </>
@@ -122,7 +116,7 @@ function Round({scene,k,close,where}:{where:string;scene:Scene;k:Beat;close:()=>
   const [mask,set]=useState(0),[turn,next]=useState(0),[miss,warn]=useState(false)
   const [pair,peek]=useState<number[]>([])
   const [won,complete]=useState(false)
-  const [title,goal,after]=copy[k]
+  const [title,goal,after]=copyOf(k)
   useEffect(()=>{
     if(pair.length!==2)return
     const id=window.setTimeout(()=>peek([]),650)
@@ -142,27 +136,27 @@ function Round({scene,k,close,where}:{where:string;scene:Scene;k:Beat;close:()=>
     set(m);peek([])
     if(m===255)done(m)
   }
-  const file=scene.archive.file
+  const file=scene.archive.file,asked=file&&askedOf(file)
   return <div className={css.round} style={{'--crew':scene.colour} as React.CSSProperties}>
     <div className={css.mast}><b>FANLIFE / LIFE</b><span>{scene.club}</span></div>
     <small>{scene.name} · {where}</small>
-    <h2>{k==='archive'?file?.source:title}</h2>
-    {k==='archive'&&file?.image&&<div className={css.shirt}><img src={file.image} alt="Home shirt"/></div>}
-    <p role="status">{k==='archive'&&file?(won?file.q.explain:file.q.prompt):won?after:goal}</p>
+    <h2>{k==='archive'?sourceOf(file):title}</h2>
+    {k==='archive'&&file?.image&&<div className={css.shirt}><img src={file.image} alt={crewLine('hood.crew.file.kit.alt')}/></div>}
+    <p role="status">{k==='archive'&&asked?(won?asked.explain:asked.prompt):won?after:goal}</p>
     {!won&&<>
       {k==='archive'&&file?<div className={css.answers}>{file.q.options.map((label,i)=><button className="min-h-tap" type="button" key={i} onClick={()=>i===file.q.right?done(1):warn(true)}>{label}</button>)}</div>:k==='press'?<>
-        <b>{turn+1}/6 · {proof[turn]}</b>
-        <div className={css.lanes}>{['Hold','Print'].map((v,i)=><button className="min-h-tap" type="button" key={v} onClick={()=>choose(Boolean(i)===(proof[turn]==='QUOTE'||proof[turn]==='WITNESS'))}>{v}</button>)}</div>
+        <b><bdi>{turn+1}/6</bdi> · {crewLine('hood.crew.proof.'+proof[turn])}</b>
+        <div className={css.lanes}>{['hold','print'].map((v,i)=><button className="min-h-tap" type="button" key={v} onClick={()=>choose(Boolean(i)===(proof[turn]==='QUOTE'||proof[turn]==='WITNESS'))}>{crewLine('hood.crew.'+v)}</button>)}</div>
       </>:k==='memory'?<div className={css.grid}>{keeps.map((v,i)=><button className="min-h-tap" type="button" key={i} disabled={lit(mask,i)} onClick={()=>flip(i)}>{pair.includes(i)||lit(mask,i)?v:'?'}</button>)}</div>
       :<>
         <div className={css.grid}>{Array.from({length:16},(_,i)=><button className="min-h-tap" type="button" key={i} aria-pressed={lit(mask,i)} aria-label={String(album[i])}
           style={{background:lit(mask,i)?scene.colour:undefined}} onClick={()=>{set(mask^(1<<i));warn(false)}}>
           <>{scene.archive.faces?.[album[i]!-1]&&<img className={css.face} src={scene.archive.faces[album[i]!-1]!.src} alt={scene.archive.faces[album[i]!-1]!.name}/>} {album[i]}</></button>)}</div>
-        <button className="min-h-tap" type="button" onClick={()=>doubles(mask)?done(mask):warn(true)}>Trade</button>
+        <button className="min-h-tap" type="button" onClick={()=>doubles(mask)?done(mask):warn(true)}>{crewLine('hood.crew.trade')}</button>
       </>}
-      {miss&&<strong role="alert">{k==='archive'?'Check the archive again.':k==='press'?'Start the run again.':'Check the marked squares.'}</strong>}
+      {miss&&<strong role="alert">{crewLine('hood.crew.miss.'+(k==='archive'||k==='press'?k:'swap'))}</strong>}
     </>}
-    <button className={'min-h-tap '+css.back} type="button" onClick={close}>{won?'Back to the story':'Back'}</button>
+    <button className={'min-h-tap '+css.back} type="button" onClick={close}>{won?w('hood.crew.back'):w('hood.back')}</button>
   </div>
 }
 

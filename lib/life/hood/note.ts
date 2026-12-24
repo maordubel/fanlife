@@ -9,6 +9,7 @@
  *   - FOLD: he folds it away and his mate explains on the way home (his mate).
  * The sum is arithmetic on two recorded rows. Who went through is NOT said: the rule that decided it is not in the row.
  */
+import {scoreShown} from '@/lib/life/hood/i18n/archive'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
 export const noteFlag = (mission: string) => `note:${mission}`
@@ -24,7 +25,7 @@ export type Note = {
 export function noteOf(night: ArchiveRef | null | undefined, leg: ArchiveRef | null | undefined): Note | null {
   const m2 = night?.match, m1 = leg?.match
   if (!night || !leg || !m2 || !m1 || m1.home !== m2.away || m1.away !== m2.home) return null
-  const line = (m: NonNullable<ArchiveRef['match']>) => `${m.home} ${m.homeGoals}–${m.awayGoals} ${m.away}`
+  const line = (m: NonNullable<ArchiveRef['match']>) => scoreShown(m.home, m.homeGoals, m.awayGoals, m.away)
   // side a is tonight's home side: its goals tonight at home, and in the first night away
   return {front: {date: night.on ?? null, line: line(m2)}, back: {date: leg.on ?? null, line: line(m1)},
     sum: {a: m2.home, an: m2.homeGoals + m1.awayGoals, b: m2.away, bn: m2.awayGoals + m1.homeGoals}, away: {a: m1.awayGoals, b: m2.awayGoals}}

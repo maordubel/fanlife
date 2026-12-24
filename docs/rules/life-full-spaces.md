@@ -9,3 +9,5 @@ The owner approved in advance: fill every room, shop, street corner and stand wi
 5. **It feels, not only looks.** A small movement (a fan, a curtain, steam, a flickering television) and a quiet sound of the place, within the sound rules.
 6. **It changes with time.** The same room at eight, at twenty and at sixty has gained and lost things, and what the player did stays in it.
 7. **Room to live.** Things never block the walk, hide what the player needs, or break the phone's budget. The years, the marks and the licences stay true (rules life-3d-standard, life-visual-target).
+
+- **Furniture never takes a room away** (23.12.2026): a solid piece is laid only while every spot, doorway and the middle of the room can still be walked to (`venueDress.ts → walkable`, held by `tests/life-world-survey.test.ts`). The piece is left out, never the spot moved.

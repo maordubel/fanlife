@@ -4,7 +4,8 @@ import type {HoodThings} from '@/lib/life/hood/things'
 import type {SlipQuestion} from '@/lib/life/hood/slip'
 import {dayOK,rounds} from '@/lib/life/hood/clubRounds'
 
-export type FileCard={source:string;key:string;q:SlipQuestion;image?:string}
+/** `source`: a words key (`acts/crew-lines.ts`), with the day of the match when it has one */
+export type FileCard={source:string;day?:string;key:string;q:SlipQuestion;image?:string}
 export type Edition={age?:number;row?:SlipQuestion;file?:FileCard;faces?:{name:string;src:string}[]}
 /** Only complete years before this scene. The same catalogue, player IDs and gates as ClubBreak. */
 export function edition(things:HoodThings|undefined,club:string,year:number|null,act:string,plan:string,age:number):Edition{
@@ -29,9 +30,9 @@ function archiveFor(things:HoodThings|undefined,club:string,year:number|null,act
   if(!shirt&&!xi&&!press)return {}
   const options=rounds(things,club,year,'cupboard',null,club+'/'+plan+'/'+act,age)
   for(const r of options){
-    if(shirt&&r.kind==='shirt')return {file:{source:'Kit archive',key:r.shirt.id??r.shirt.season,q:r.q,image:r.shirt.src}}
-    if(xi&&r.kind==='xi'&&dayOK(r.sheet.day))return {file:{source:'Starting XI · '+r.sheet.day,key:r.sheet.q.id,q:r.sheet.q}}
-    if(press&&r.kind==='quiz')return {file:{source:'Press desk · Trivia',key:r.q.id,q:r.q}}
+    if(shirt&&r.kind==='shirt')return {file:{source:'hood.crew.file.kit',key:r.shirt.id??r.shirt.season,q:r.q,image:r.shirt.src}}
+    if(xi&&r.kind==='xi'&&dayOK(r.sheet.day))return {file:{source:'hood.crew.file.xi',day:r.sheet.day,key:r.sheet.q.id,q:r.sheet.q}}
+    if(press&&r.kind==='quiz')return {file:{source:'hood.crew.file.press',key:r.q.id,q:r.q}}
   }
   return {}
 }

@@ -55,7 +55,7 @@ for sd in (-1, 1):
             b.box(xa - sd * 0.004, xa, -L, 0.0, y - 0.003, y + 0.003, 'base.concrete')
     # the handrail on its brackets
     xr = sd * (W - 0.07)
-    b.cyl((xr, 0.0, 0.92), 0.022, L, 'base.steel', axis='z', seg=12)
+    b.cyl((xr, -L, 0.92), 0.022, L, 'base.steel', axis='z', seg=12)
     for k in range(6):
         z = -0.6 - k * 2.0
         b.box(min(xr, sd * W), max(xr, sd * W), z - 0.015, z + 0.015, 0.87, 0.9, 'base.steel')
@@ -70,8 +70,8 @@ while z > -L + 0.4:
         b.box(-0.08, 0.08, zc - 0.62, zc + 0.62, H - 0.1, H, 'base.steel')
         b.box(-0.06, 0.06, zc - 0.6, zc + 0.6, H - 0.12, H - 0.1, 'base.lamp')
     z -= 2.2
-b.cyl((W - 0.25, 0.0, H - 0.06), 0.025, L, 'base.steel', axis='z', seg=10)
-b.cyl((W - 0.35, 0.0, H - 0.06), 0.018, L, 'base.steel', axis='z', seg=8)
+b.cyl((W - 0.25, -L, H - 0.06), 0.025, L, 'base.steel', axis='z', seg=10)
+b.cyl((W - 0.35, -L, H - 0.06), 0.018, L, 'base.steel', axis='z', seg=8)
 # the ultras' end: stickers thick by the mouth and the first metres of the left wall, fewer further in
 import random  # noqa: E402
 rnd = random.Random(7)

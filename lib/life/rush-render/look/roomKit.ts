@@ -32,7 +32,7 @@ export const setTexture = (set: SetName, kind: 'color' | 'normal' | 'rough', lit
 
 /** the room's paint: what the decade, the town and the club choose (club colours already through the colour policy) */
 export type RoomPaint = {clubP: string; clubS: string; formica?: string; top?: string; shutter?: string; floorSet?: SetName
-  /** the shop: brick or plaster on its walls, its ceiling tiles' and grid's colour */ wallSet?: SetName; ceil?: string; grid?: string
+  /** the shop: brick or plaster on its walls, its ceiling tiles' and grid's colour */ wallSet?: SetName; /** painted walls with no picture on them */ wallPlain?: string; ceil?: string; grid?: string
   /** a room with its own lights on (the shop): the bake is also its light, as a light map of this strength (× the surface's colour) */ lit?: number}
 
 type Loaded = {scene: THREE.Group; light: THREE.Texture; groups?: Record<string, THREE.Texture>}
@@ -89,9 +89,9 @@ function surfaceOf(name: string, paint: RoomPaint): {set?: SetName; color: strin
     case 'tile': return {set: 'tile', color: '#ffffff', rough: 1, normal: 0.8}
     case 'wood': return {set: 'wood', color: '#ffffff', rough: 1, normal: 0.7}
     case 'concrete': return {set: 'concrete', color: '#ffffff', rough: 1, normal: 0.9}
-    case 'wall': return paint.wallSet === 'brick' ? {set: 'brick', color: '#ffffff', rough: 1, normal: 0.9} : {set: paint.wallSet ?? 'paint', color: '#e2ded3', rough: 1, normal: 0.5}
+    case 'wall': return paint.wallPlain ? {color: paint.wallPlain, rough: 0.85} : paint.wallSet === 'brick' ? {set: 'brick', color: '#ffffff', rough: 1, normal: 0.9} : {set: paint.wallSet ?? 'paint', color: '#e2ded3', rough: 1, normal: 0.5}
     // the shop's sealed concrete: the set's grain at a third of its roughness, so the spots and the window shine in it
-    case 'pfloor': return {set: 'concrete', color: '#d9d6d0', rough: 0.42, normal: 0.4}
+    case 'pfloor': return {set: paint.floorSet ?? 'concrete', color: '#d9d6d0', rough: paint.floorSet ? 0.6 : 0.42, normal: 0.4}
     case 'ceil': return {color: paint.ceil ?? '#ecebe6', rough: 0.9}
     case 'grid': return {color: paint.grid ?? '#cfccc4', rough: 0.5}
     case 'photo': return {color: '#8d7c63', rough: 0.35}
@@ -148,7 +148,7 @@ async function build(l: Loaded, lite: boolean, paint: RoomPaint): Promise<RoomKi
     const m = new THREE.MeshStandardMaterial({name, color: s.color, roughness: s.rough, metalness: s.metal ?? 0})
     if (s.set) {
       const rep = 1 / SETS[s.set]
-      const [map, rough, normal] = await Promise.all([tex(setTexture(s.set, 'color', lite), true, rep), tex(setTexture(s.set, 'rough', lite), false, rep), lite ? Promise.resolve(null) : tex(setTexture(s.set, 'normal', false), false, rep)])
+      const [map, rough, normal] = await Promise.all([tex(setTexture(s.set, 'color', false), true, rep) /* the colour at full size on a phone too: at 512 a floor underfoot is a blur */, tex(setTexture(s.set, 'rough', lite), false, rep), lite ? Promise.resolve(null) : tex(setTexture(s.set, 'normal', false), false, rep)])
       if (map) m.map = map
       if (rough) m.roughnessMap = rough
       if (normal && s.normal) { m.normalMap = normal; m.normalScale.set(s.normal, s.normal) }

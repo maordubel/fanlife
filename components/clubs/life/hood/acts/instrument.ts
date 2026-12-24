@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {MATCH_LOOK as C} from '@/lib/life/hood/acts/scenes/matchLook'
 
+import {crewLine} from '@/lib/life/hood/acts/crew-lines'
+
 export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean,label:string){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.1,65)
  camera.position.z=12
@@ -34,7 +36,7 @@ export function instrument(canvas:HTMLCanvasElement,team:string,still:boolean,la
    g.fillStyle=C.ink;g.textAlign='center';g.font='900 47px Georgia';g.fillText(label,512,195,500)
    g.globalAlpha=.72;g.fillStyle=team;g.font='italic 900 138px Impact,Arial';g.fillText('LIFE',512,555)
    g.fillRect(368,582,278,8)
-   g.font='900 34px Arial';g.fillStyle=C.ink;g.fillText('THE  TERRACE',508,647)
+   g.font='900 34px Arial';g.fillStyle=C.ink;g.fillText(crewLine('hood.crew.stand.skin'),508,647,300)
    g.globalAlpha=.24
    for(let j=0;j<390;j++){const v=rand()*6.28,r=rand()**2*360;g.strokeStyle=j%3?C.paper:C.oak;g.lineWidth=rand()*2;g.beginPath();g.arc(512+r*Math.sin(v),512+r*Math.cos(v),10+rand()*34,v,v+rand()*2.2);g.stroke()}
  })
