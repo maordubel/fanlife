@@ -1,18 +1,18 @@
 'use client'
 import type {CSSProperties} from 'react'
-import Link from 'next/link'
 import './sticker.css'
+import {splitName} from '@/lib/album/name'
 import type {Slot,Variant,WingInfo} from '@/lib/album/view'
 
-/** THE ALBUM's sticker: its front (pressed image, or the drawn frame), the drawn figure, and its back */
+/** THE ALBUM's sticker: its front (pressed image, or the drawn frame), and the drawn figure (its back is in Detail.tsx) */
 export const livery=(w:WingInfo):CSSProperties=>({['--club-primary' as string]:w.primary,['--club-on-primary' as string]:w.on})
 
 /** a sticker's front. A pressed image when the press has one; otherwise the same frame drawn in CSS (flat club colour,
  * a drawn figure, the ivory name plate, the code). Gold and silver keep the club's colours and add a metal edge + stamp. */
 export function StickerFace({s,w,variant='base',big=false}:{s:Pick<Slot,'slot'|'name'|'image'|'code'|'era'|'kit'>;w:WingInfo;variant?:Variant;big?:boolean}){
- const parts=s.name.split(' '),first=parts.length>1?parts.slice(0,-1).join(' '):'',last=parts.at(-1)??s.name
+ const [first,last]=splitName(s.name)
  return <span className="alb-stk" data-variant={variant} data-big={big||undefined} style={livery(w)}>
-  {s.image?/* eslint-disable-next-line @next/next/no-img-element -- a pressed sticker ships exactly as pressed */<img className="alb-stk-img" src={s.image} alt="" loading="lazy" decoding="async"/>:<span className="alb-stk-draw" aria-hidden="true">
+  {s.image?/* eslint-disable-next-line @next/next/no-img-element -- a pressed sticker ships exactly as pressed */<img className="alb-stk-img" src={s.image} alt="" loading="lazy" decoding="async" draggable={false}/>:<span className="alb-stk-draw" aria-hidden="true">
    <span className="alb-stk-win"><Figure kit={s.kit}/>
     <span className="alb-stk-logo"/></span>
    <span className="alb-stk-plate">{first&&<small>{first}</small>}<b style={{['--len' as string]:String(Math.max(6,last.length))}}>{last}</b></span>
@@ -35,15 +35,3 @@ export function Figure({kit}:{kit:string|null}){
   </g>
  </svg>
 }
-
-/** the back of a sticker: the facts that do not fit the front. No source or credit here — every face's credit and licence is on /credits only (owner, 30.11.2026) */
-export function StickerBack({s,w,profiles}:{s:Slot;w:WingInfo;profiles:boolean}){
- return <div className="alb-back" style={livery(w)}>
-  <p className="alb-back-code">{s.code}</p>
-  <h3>{s.name}</h3>
-  <dl><div><dt>Club</dt><dd>{w.name}</dd></div><div><dt>Album page</dt><dd>{s.era||'—'}</dd></div></dl>
-  <p className="alb-back-photo">{s.painted?'A painted portrait, not his likeness, in the club\u2019s own shirt of his years.':'In the club\u2019s own shirt of his years.'}</p>
-  {profiles&&<Link className="alb-btn min-h-tap" href={`/players/${s.person}`}>His profile — every club</Link>}
- </div>
-}
-

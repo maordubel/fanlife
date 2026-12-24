@@ -9,16 +9,63 @@ on:
     inputs:
       clubs: {description: 'Club ids, comma-separated (empty = every wing)', default: ''}
       redo: {description: 'Paint again faces that exist (true/false)', default: 'false'}
+      life: {description: 'LIFE: a face for every man of the season pages (new = the missing ones, or a comma-separated list of eids)', default: ''}
+      life_args: {description: 'LIFE: extra arguments (--paint-all --next-seed 6)', default: ''}
   push:
     branches: [claude/album-faces-lab, claude/album-faces-run, claude/album-faces-fill]   # -fill: only the faces still missing   # -run: every face painted again, then every sticker pressed
 permissions:
   contents: write
   pull-requests: write
-concurrency: {group: album-faces, cancel-in-progress: false}
+# the edition's run commits, so one at a time; LIFE's only brings pictures back, so each list is its own
+concurrency: {group: "album-faces-${{ inputs.life || 'edition' }}", cancel-in-progress: false}
 env:
   LAB_IDS: hapoel-tel-aviv:1,hapoel-tel-aviv:2,hapoel-tel-aviv:3,hapoel-tel-aviv:4,olympiacos:2,aek-athens:2,celtic:2,atalanta:16
 jobs:
+  # LIFE's men (scripts/album/life-faces.py): a free photograph, else a painted portrait. The pictures come back as artifacts
+  # for a reviewer; scripts/album/life-press.py presses them. Sixteen at a time, so the repository's CI keeps its runners.
+  life-plan:
+    if: inputs.life != ''
+    runs-on: ubuntu-latest
+    outputs: {shards: '${{ steps.p.outputs.shards }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {LIFE: '${{ inputs.life }}'}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          men = json.load(open('content/generated/album-life-men.json'))['men']
+          have = {r['eid'] if r['eid'].startswith(r['club'] + ':') else r['club'] + ':' + r['eid'] for r in json.load(open('content/generated/album-roster.json'))['stickers'].values()}
+          life = os.environ['LIFE']
+          ids = [m['eid'] for m in men if m['eid'] not in have] if life == 'new' else [x for x in life.split(',') if any(m['eid'] == x for m in men + json.load(open('content/manual/album-face-casting.json'))['paint'])]
+          n = max(1, -(-len(ids) // 8))
+          print('shards=' + json.dumps([','.join(ids[i::n]) for i in range(n)]))
+          PY
+  life:
+    needs: life-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: {ids: '${{ fromJSON(needs.life-plan.outputs.shards) }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: hf-realvis-lightning-v1}
+      - run: sudo fallocate -l 12G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install diffusers transformers accelerate peft pillow "opencv-contrib-python-headless<5" numpy
+      - env: {IDS: '${{ matrix.ids }}', ARGS: '${{ inputs.life_args }}'}
+        run: python scripts/album/life-faces.py --out life-out --ids "$IDS" $ARGS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'life-${{ strategy.job-index }}', path: life-out, if-no-files-found: ignore, retention-days: 7}
   plan:
+    if: inputs.life == ''
     runs-on: ubuntu-latest
     outputs: {clubs: '${{ steps.p.outputs.clubs }}'}
     steps:
@@ -79,7 +126,7 @@ jobs:
         with: {name: 'faces-${{ strategy.job-index }}', path: 'content/generated/album-faces', if-no-files-found: ignore, retention-days: 3}
   press:
     needs: paint
-    if: github.ref != 'refs/heads/claude/album-faces-lab' && !cancelled()
+    if: github.ref != 'refs/heads/claude/album-faces-lab' && !cancelled() && needs.paint.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

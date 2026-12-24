@@ -2,6 +2,8 @@ import 'server-only'
 import edition from '@/content/generated/album-edition-1.json'
 import ledger from '@/content/generated/album-stickers.json'
 import albumClubs from '@/content/generated/album-clubs.json'
+import roster from '@/content/generated/album-roster.json'
+import lifeFaces from '@/content/generated/album-life-faces.json'
 import {pressMark, stickerCode, type Pressed as Press} from '@/lib/album/view'
 import type {ClubData} from '@/lib/clubs/contract'
 import {crestFor} from '@/lib/clubs/crest'
@@ -32,6 +34,20 @@ const CLUBS = albumClubs as unknown as Record<string, {name: string; primary: st
 /** THE ALBUM's wing of the club, exactly as `lib/album/server.ts → openWings` prints it */
 export const lifeWing = (id: string): StickerWing => ({id, name: CLUBS[id]?.name ?? id, primary: CLUBS[id]?.primary ?? '#1b1b1b', on: CLUBS[id]?.on ?? '#FFFFFF', initials: CLUBS[id]?.initials ?? id.slice(0, 2).toUpperCase(), code: CLUBS[id]?.code ?? id.slice(0, 3).toUpperCase(), crest: crestFor(id)})
 
+/** the club's stickers in THE ALBUM as LIFE's men: THE ALBUM's own sticker, the same id, the same face at the same address
+ *  (`view.ts → wingView`), the same code. A man with no year on file has no season to be met in */
+export function wingCards(id: string): CardThing[] {
+  const wing = lifeWing(id)
+  return (WINGS[id] ?? []).flatMap(r => {
+    if (typeof r.from !== 'number') return []
+    const p = STICKERS[`${id}:${r.slot}`]
+    const src = p?.file ? `${p.file}?v=${pressMark(p as unknown as Press)}` : null
+    return [{id: `${id}:${r.slot}`, code: stickerCode(wing.code, r.slot), name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null, era: r.era ?? ''}]
+  })
+}
+/** every man LIFE's own album can hold for a club, without the shirts: what THE ALBUM needs to read a fan's life (lib/album/life.ts) */
+export function lifeMen(id: string): CardThing[] { const cards = wingCards(id); return [...cards, ...squadCards(id, cards)] }
+
 /** `born`: the hero's birth year (the great nights are sent for the years that life can live); the LIFE page's own by default.
  *  `lived`: the nights the life's scenes stand on (`lifeNights(...).all`): no great night is one of them (rule life-one-night-one-scene) */
 export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.identity.id), now?: number, lived: Readonly<Record<string, ArchiveRef>> = {}): HoodThings {
@@ -49,15 +65,9 @@ export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.i
   // the owner's own drawings of home shirts the archive has no card of (the owner is a source)
   for (const k of book?.added ?? []) if (k.slot === 'home' && !sure.has(k.year)) { byYear.set(k.year, {id: `${id}:${k.id}`, year: k.year, season: k.season, src: k.src, book: `${id}/${k.id}`}); sure.add(k.year) }
   const wing = lifeWing(id)
-  const cards: CardThing[] = (WINGS[id] ?? []).flatMap(r => {
-    if (typeof r.from !== 'number') return []
-    const p = STICKERS[`${id}:${r.slot}`]
-    // THE ALBUM's own sticker: the same id, the same face at the same address (`view.ts → wingView`), the same code
-    const src = p?.file ? `${p.file}?v=${pressMark(p as unknown as Press)}` : null
-    return [{id: `${id}:${r.slot}`, code: stickerCode(wing.code, r.slot), name: r.name, from: r.from, to: typeof r.to === 'number' ? r.to : r.from, src, kit: r.kit ?? null, era: r.era ?? ''}]
-  })
+  const cards = wingCards(id)
   const kits = [...byYear.values()].sort((a, b) => a.year - b.year)
-  return {crest: crestFor(id), kits, cards: withBest(id, [...cards, ...squadCards(id, cards, kits)]), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born, now, lived))}
+  return {crest: crestFor(id), kits, cards: withBest(id, [...cards, ...squadCards(id, cards)]), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born, now, lived))}
 }
 
 /**
@@ -83,38 +93,59 @@ export function withBest(id: string, cards: CardThing[]): CardThing[] {
 /** how many men a season's page holds at most: a matchday squad and a few more, so a page is a page and the payload stays light */
 export const SQUAD_PAGE = 22
 const foldName = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+/** a pressed face outside the wing: the squad stickers cut from the owner's cards, then the men painted for LIFE */
+interface SquadFace {club: string; eid: string; code: string; file: string; rev?: string}
+const faces = new Map<string, Map<string, SquadFace>>()
+export function squadFaces(id: string): Map<string, SquadFace> {
+  const hit = faces.get(id)
+  if (hit) return hit
+  const out = new Map<string, SquadFace>()
+  // painted first, so a face from a card always wins over it
+  for (const book of [lifeFaces, roster] as unknown as {stickers: Record<string, SquadFace>}[])
+    for (const f of Object.values(book.stickers)) if (f.club === id) out.set(f.eid.startsWith(`${id}:`) ? f.eid : `${id}:${f.eid}`, f)
+  faces.set(id, out)
+  return out
+}
+
 /**
  * THE ALBUM's wing is 36 stickers across a club's whole history, so a season page held three to seven men (owner, 29.11.2026:
  * "with everything we collected this cannot be"). The connected archive index (`lib/archive-index`) knows every man the
- * archive puts in a season — started, came on, scored, or held the club's years — so each season's page is filled from it
- * up to SQUAD_PAGE, the best-documented first. A man without a pressed sticker is shown in the shirt of his season (the
- * album's own fallback). Never invented: a man is here only because a record places him in that season.
+ * archive puts in a season, so each season's page is filled from it up to SQUAD_PAGE: a man with a face from a card first,
+ * then the best-documented. Never invented: a man is here only because his own record places him in that season. A name
+ * printed in a line-up that no record answers ("Meir", a spelling of somebody else) is not a man, and gets no sticker.
  */
-export function squadCards(id: string, stickers: readonly CardThing[], kits: readonly KitThing[]): CardThing[] {
+export function squadMen(id: string, stickers: readonly CardThing[]): {eid: string; name: string; from: number; to: number}[] {
   const idx = archiveIndex(id)
   if (!idx) return []
   const taken = new Set(stickers.map(c => foldName(c.name)))
-  // that season's own shirt, or none: an earlier season's shirt is never put on a later squad's card (audit 14.12, P1-03)
-  const kitOf = (y: number) => kits.find(k => k.year === y)?.src ?? null
+  const real = new Set((Object.values(roster.stickers) as unknown as SquadFace[]).filter(f => f.club === id).map(f => f.eid.startsWith(`${id}:`) ? f.eid : `${id}:${f.eid}`))
   const perSeason = new Map<number, number>()
-  for (const c of stickers) for (let y = c.from; y <= c.to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
-  // a line-up man no record answers is one man per printed name: his span is the seasons that name is printed in
-  const span = new Map<string, {from: number; to: number}>()
-  for (const s of idx.seasons) for (const n of s.named) { const k = foldName(n.name), r = span.get(k); span.set(k, r ? {from: Math.min(r.from, s.year), to: Math.max(r.to, s.year)} : {from: s.year, to: s.year}) }
-  const out = new Map<string, CardThing>()
+  const count = (from: number, to: number) => { for (let y = from; y <= to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1) }
+  for (const c of stickers) count(c.from, c.to)
+  const out = new Map<string, {eid: string; name: string; from: number; to: number}>()
   for (const s of idx.seasons) {
-    for (const m of seasonSquad(id, s.year)) {
+    const squad = seasonSquad(id, s.year, {records: true}).filter(m => m.eid)
+    for (const m of [...squad.filter(m => real.has(m.eid!)), ...squad.filter(m => !real.has(m.eid!))]) {
       if ((perSeason.get(s.year) ?? 0) >= SQUAD_PAGE) break
-      const k = foldName(m.name), key = m.eid ?? `n:${k}`
-      if (taken.has(k) || out.has(key)) continue
-      const man = m.eid ? idx.byEid.get(m.eid) : null
-      const {from, to} = man ? {from: man.from ?? s.year, to: man.to ?? s.year} : span.get(k) ?? {from: s.year, to: s.year}
-      out.set(key, {id: m.eid ? `${id}:p:${m.eid.slice(id.length + 1)}` : `${id}:n:${k.replace(/ /g, '-')}`, code: '', name: m.name, from, to, src: null, kit: kitOf(s.year)})
+      const k = foldName(m.name)
+      if (taken.has(k) || out.has(m.eid!)) continue
+      const man = idx.byEid.get(m.eid!)
+      const from = man?.from ?? s.year, to = man?.to ?? s.year
+      out.set(m.eid!, {eid: m.eid!, name: m.name, from, to})
       taken.add(k)
-      for (let y = from; y <= to; y++) perSeason.set(y, (perSeason.get(y) ?? 0) + 1)
+      count(from, to)
     }
   }
   return [...out.values()]
+}
+
+/** the season pages' own stickers. No face, no sticker (owner, 24.12.2026): a man nobody has pressed yet is not dealt. */
+export function squadCards(id: string, stickers: readonly CardThing[]): CardThing[] {
+  const pressed = squadFaces(id)
+  return squadMen(id, stickers).flatMap(m => {
+    const f = pressed.get(m.eid)
+    return f ? [{id: `${id}:p:${m.eid.slice(id.length + 1)}`, code: f.code, name: m.name, from: m.from, to: m.to, src: `${f.file}?v=${f.rev ?? pressMark(f as unknown as Press)}`, kit: null}] : []
+  })
 }
 
 /** how many questions of one decade the game carries (the page stays light; the slip needs three a day) */
