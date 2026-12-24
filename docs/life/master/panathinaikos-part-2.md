@@ -166,7 +166,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1984 · the life remembers `gn-day:panathinaikos-greek-cup-final-1984` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1984` = 6 · the life remembers `gn-with:panathinaikos-greek-cup-final-1984` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1984 · the life remembers `gn-day:panathinaikos-greek-cup-final-1984` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1984` = 6 · the life remembers `gn-with:panathinaikos-greek-cup-final-1984` = dad · the life remembers `gn-in:panathinaikos-greek-cup-final-1984` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -241,7 +241,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-4096 · the life remembers `gn-day:panathinaikos-uefa-ev-4096` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-4096` = 8 · the life remembers `gn-with:panathinaikos-uefa-ev-4096` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-4096 · the life remembers `gn-day:panathinaikos-uefa-ev-4096` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-4096` = 8 · the life remembers `gn-with:panathinaikos-uefa-ev-4096` = dad · the life remembers `gn-in:panathinaikos-uefa-ev-4096` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -316,7 +316,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-4890 · the life remembers `gn-day:panathinaikos-uefa-ev-4890` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-4890` = 9 · the life remembers `gn-with:panathinaikos-uefa-ev-4890` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-4890 · the life remembers `gn-day:panathinaikos-uefa-ev-4890` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-4890` = 9 · the life remembers `gn-with:panathinaikos-uefa-ev-4890` = dad · the life remembers `gn-in:panathinaikos-uefa-ev-4890` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -391,7 +391,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-62 · the life remembers `gn-day:panathinaikos-uefa-ev-62` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-62` = 10 · the life remembers `gn-with:panathinaikos-uefa-ev-62` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-62 · the life remembers `gn-day:panathinaikos-uefa-ev-62` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-62` = 10 · the life remembers `gn-with:panathinaikos-uefa-ev-62` = dad · the life remembers `gn-in:panathinaikos-uefa-ev-62` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -466,7 +466,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1989 · the life remembers `gn-day:panathinaikos-greek-cup-final-1989` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1989` = 11 · the life remembers `gn-with:panathinaikos-greek-cup-final-1989` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1989 · the life remembers `gn-day:panathinaikos-greek-cup-final-1989` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1989` = 11 · the life remembers `gn-with:panathinaikos-greek-cup-final-1989` = dad · the life remembers `gn-in:panathinaikos-greek-cup-final-1989` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -542,7 +542,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-4654 · the life remembers `gn-day:panathinaikos-uefa-ev-4654` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-4654` = 13 · the life remembers `gn-with:panathinaikos-uefa-ev-4654` = mate · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-4654 · the life remembers `gn-day:panathinaikos-uefa-ev-4654` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-4654` = 13 · the life remembers `gn-with:panathinaikos-uefa-ev-4654` = mate · the life remembers `gn-in:panathinaikos-uefa-ev-4654` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -678,7 +678,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1993 · the life remembers `gn-day:panathinaikos-greek-cup-final-1993` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1993` = 15 · the life remembers `gn-with:panathinaikos-greek-cup-final-1993` = mate · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1993 · the life remembers `gn-day:panathinaikos-greek-cup-final-1993` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1993` = 15 · the life remembers `gn-with:panathinaikos-greek-cup-final-1993` = mate · the life remembers `gn-in:panathinaikos-greek-cup-final-1993` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -754,7 +754,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-51337 · the life remembers `gn-day:panathinaikos-uefa-ev-51337` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-51337` = 16 · the life remembers `gn-with:panathinaikos-uefa-ev-51337` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-51337 · the life remembers `gn-day:panathinaikos-uefa-ev-51337` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-51337` = 16 · the life remembers `gn-with:panathinaikos-uefa-ev-51337` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-51337` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -830,7 +830,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1995 · the life remembers `gn-day:panathinaikos-greek-cup-final-1995` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1995` = 17 · the life remembers `gn-with:panathinaikos-greek-cup-final-1995` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-1995 · the life remembers `gn-day:panathinaikos-greek-cup-final-1995` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-1995` = 17 · the life remembers `gn-with:panathinaikos-greek-cup-final-1995` = crew · the life remembers `gn-in:panathinaikos-greek-cup-final-1995` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -906,7 +906,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-53166 · the life remembers `gn-day:panathinaikos-uefa-ev-53166` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-53166` = 18 · the life remembers `gn-with:panathinaikos-uefa-ev-53166` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-53166 · the life remembers `gn-day:panathinaikos-uefa-ev-53166` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-53166` = 18 · the life remembers `gn-with:panathinaikos-uefa-ev-53166` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-53166` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -982,7 +982,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-55757 · the life remembers `gn-day:panathinaikos-uefa-ev-55757` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-55757` = 20 · the life remembers `gn-with:panathinaikos-uefa-ev-55757` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-55757 · the life remembers `gn-day:panathinaikos-uefa-ev-55757` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-55757` = 20 · the life remembers `gn-with:panathinaikos-uefa-ev-55757` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-55757` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1058,7 +1058,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-57268 · the life remembers `gn-day:panathinaikos-uefa-ev-57268` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-57268` = 21 · the life remembers `gn-with:panathinaikos-uefa-ev-57268` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-57268 · the life remembers `gn-day:panathinaikos-uefa-ev-57268` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-57268` = 21 · the life remembers `gn-with:panathinaikos-uefa-ev-57268` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-57268` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1134,7 +1134,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-65971 · the life remembers `gn-day:panathinaikos-uefa-ev-65971` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-65971` = 22 · the life remembers `gn-with:panathinaikos-uefa-ev-65971` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-65971 · the life remembers `gn-day:panathinaikos-uefa-ev-65971` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-65971` = 22 · the life remembers `gn-with:panathinaikos-uefa-ev-65971` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-65971` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1210,7 +1210,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 23 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-68183 · the life remembers `gn-day:panathinaikos-uefa-ev-68183` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-68183` = 23 · the life remembers `gn-with:panathinaikos-uefa-ev-68183` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-68183` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1286,7 +1286,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 24 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-70307 · the life remembers `gn-day:panathinaikos-uefa-ev-70307` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-70307` = 24 · the life remembers `gn-with:panathinaikos-uefa-ev-70307` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-70307` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1428,7 +1428,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-79514 · the life remembers `gn-day:panathinaikos-uefa-ev-79514` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-79514` = 26 · the life remembers `gn-with:panathinaikos-uefa-ev-79514` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-79514` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1504,7 +1504,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 27 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-81713 · the life remembers `gn-day:panathinaikos-uefa-ev-81713` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-81713` = 27 · the life remembers `gn-with:panathinaikos-uefa-ev-81713` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-81713` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1646,7 +1646,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 29 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-301657 · the life remembers `gn-day:panathinaikos-uefa-ev-301657` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-301657` = 29 · the life remembers `gn-with:panathinaikos-uefa-ev-301657` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-301657` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1722,7 +1722,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 30 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-302779 · the life remembers `gn-day:panathinaikos-uefa-ev-302779` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-302779` = 30 · the life remembers `gn-with:panathinaikos-uefa-ev-302779` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-302779` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1798,7 +1798,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2000905 · the life remembers `gn-day:panathinaikos-uefa-ev-2000905` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2000905` = 31 · the life remembers `gn-with:panathinaikos-uefa-ev-2000905` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-2000905` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1874,7 +1874,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 32 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-greek-cup-final-2010 · the life remembers `gn-day:panathinaikos-greek-cup-final-2010` = 1:1 · the life remembers `gn-age:panathinaikos-greek-cup-final-2010` = 32 · the life remembers `gn-with:panathinaikos-greek-cup-final-2010` = crew · the life remembers `gn-in:panathinaikos-greek-cup-final-2010` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -1950,7 +1950,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-fd290f85b4 · the life remembers `gn-day:panathinaikos-pa-fd290f85b4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fd290f85b4` = 33 · the life remembers `gn-with:panathinaikos-pa-fd290f85b4` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-fd290f85b4 · the life remembers `gn-day:panathinaikos-pa-fd290f85b4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fd290f85b4` = 33 · the life remembers `gn-with:panathinaikos-pa-fd290f85b4` = crew · the life remembers `gn-in:panathinaikos-pa-fd290f85b4` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2026,7 +2026,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2010005 · the life remembers `gn-day:panathinaikos-uefa-ev-2010005` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2010005` = 34 · the life remembers `gn-with:panathinaikos-uefa-ev-2010005` = crew · the life remembers `gn-in:panathinaikos-uefa-ev-2010005` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2102,7 +2102,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew · -1 coins · Kostas +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-fbbd8a7e67 · the life remembers `gn-day:panathinaikos-pa-fbbd8a7e67` = 1:1 · the life remembers `gn-age:panathinaikos-pa-fbbd8a7e67` = 35 · the life remembers `gn-with:panathinaikos-pa-fbbd8a7e67` = crew · the life remembers `gn-in:panathinaikos-pa-fbbd8a7e67` = bus · -1 coins · Kostas +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2178,7 +2178,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 36 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-t-6e663ebb1ab1 · the life remembers `gn-day:panathinaikos-t-6e663ebb1ab1` = 1:1 · the life remembers `gn-age:panathinaikos-t-6e663ebb1ab1` = 36 · the life remembers `gn-with:panathinaikos-t-6e663ebb1ab1` = alone · the life remembers `gn-in:panathinaikos-t-6e663ebb1ab1` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2254,7 +2254,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-8af223e933 · the life remembers `gn-day:panathinaikos-pa-8af223e933` = 1:1 · the life remembers `gn-age:panathinaikos-pa-8af223e933` = 37 · the life remembers `gn-with:panathinaikos-pa-8af223e933` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-8af223e933 · the life remembers `gn-day:panathinaikos-pa-8af223e933` = 1:1 · the life remembers `gn-age:panathinaikos-pa-8af223e933` = 37 · the life remembers `gn-with:panathinaikos-pa-8af223e933` = alone · the life remembers `gn-in:panathinaikos-pa-8af223e933` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2330,7 +2330,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 38 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-ccd218a1e4 · the life remembers `gn-day:panathinaikos-pa-ccd218a1e4` = 1:1 · the life remembers `gn-age:panathinaikos-pa-ccd218a1e4` = 38 · the life remembers `gn-with:panathinaikos-pa-ccd218a1e4` = alone · the life remembers `gn-in:panathinaikos-pa-ccd218a1e4` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2472,7 +2472,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 41 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-747ba4d0f1 · the life remembers `gn-day:panathinaikos-pa-747ba4d0f1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-747ba4d0f1` = 41 · the life remembers `gn-with:panathinaikos-pa-747ba4d0f1` = alone · the life remembers `gn-in:panathinaikos-pa-747ba4d0f1` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2548,7 +2548,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-a96ab00e1c · the life remembers `gn-day:panathinaikos-pa-a96ab00e1c` = 1:1 · the life remembers `gn-age:panathinaikos-pa-a96ab00e1c` = 42 · the life remembers `gn-with:panathinaikos-pa-a96ab00e1c` = alone · the life remembers `gn-in:panathinaikos-pa-a96ab00e1c` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2624,7 +2624,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 43 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-6a6e557ef5 · the life remembers `gn-day:panathinaikos-pa-6a6e557ef5` = 1:1 · the life remembers `gn-age:panathinaikos-pa-6a6e557ef5` = 43 · the life remembers `gn-with:panathinaikos-pa-6a6e557ef5` = alone · the life remembers `gn-in:panathinaikos-pa-6a6e557ef5` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2700,7 +2700,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 44 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-23c56c4fa1 · the life remembers `gn-day:panathinaikos-pa-23c56c4fa1` = 1:1 · the life remembers `gn-age:panathinaikos-pa-23c56c4fa1` = 44 · the life remembers `gn-with:panathinaikos-pa-23c56c4fa1` = alone · the life remembers `gn-in:panathinaikos-pa-23c56c4fa1` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2776,7 +2776,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 45 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-uefa-ev-2039197 · the life remembers `gn-day:panathinaikos-uefa-ev-2039197` = 1:1 · the life remembers `gn-age:panathinaikos-uefa-ev-2039197` = 45 · the life remembers `gn-with:panathinaikos-uefa-ev-2039197` = alone · the life remembers `gn-in:panathinaikos-uefa-ev-2039197` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2918,7 +2918,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 47 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-0429672006 · the life remembers `gn-day:panathinaikos-pa-0429672006` = 1:1 · the life remembers `gn-age:panathinaikos-pa-0429672006` = 47 · the life remembers `gn-with:panathinaikos-pa-0429672006` = alone · the life remembers `gn-in:panathinaikos-pa-0429672006` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -2994,7 +2994,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-2a2ec0a993 · the life remembers `gn-day:panathinaikos-pa-2a2ec0a993` = 1:1 · the life remembers `gn-age:panathinaikos-pa-2a2ec0a993` = 48 · the life remembers `gn-with:panathinaikos-pa-2a2ec0a993` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = panathinaikos-pa-2a2ec0a993 · the life remembers `gn-day:panathinaikos-pa-2a2ec0a993` = 1:1 · the life remembers `gn-age:panathinaikos-pa-2a2ec0a993` = 48 · the life remembers `gn-with:panathinaikos-pa-2a2ec0a993` = alone · the life remembers `gn-in:panathinaikos-pa-2a2ec0a993` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.

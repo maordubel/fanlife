@@ -6614,7 +6614,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad · the life remembers `gn-in:7cc177b9ab30` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -6751,7 +6751,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad · the life remembers `gn-in:2e44a693bad0` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -6827,7 +6827,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = a8e16d0a96f2 · the life remembers `gn-day:a8e16d0a96f2` = 1:1 · the life remembers `gn-age:a8e16d0a96f2` = 10 · the life remembers `gn-with:a8e16d0a96f2` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = a8e16d0a96f2 · the life remembers `gn-day:a8e16d0a96f2` = 1:1 · the life remembers `gn-age:a8e16d0a96f2` = 10 · the life remembers `gn-with:a8e16d0a96f2` = dad · the life remembers `gn-in:a8e16d0a96f2` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -6903,7 +6903,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad · -1 coins · Dad +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad · the life remembers `gn-in:de4e8881f16f` = bus · -1 coins · Dad +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -6980,7 +6980,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew · the life remembers `gn-in:de0ff55fcc00` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7057,7 +7057,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew · the life remembers `gn-in:159ced319df4` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7134,7 +7134,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 60e7f864b0e3 · the life remembers `gn-day:60e7f864b0e3` = 1:1 · the life remembers `gn-age:60e7f864b0e3` = 19 · the life remembers `gn-with:60e7f864b0e3` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 60e7f864b0e3 · the life remembers `gn-day:60e7f864b0e3` = 1:1 · the life remembers `gn-age:60e7f864b0e3` = 19 · the life remembers `gn-with:60e7f864b0e3` = crew · the life remembers `gn-in:60e7f864b0e3` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7211,7 +7211,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = dded47efaf16 · the life remembers `gn-day:dded47efaf16` = 1:1 · the life remembers `gn-age:dded47efaf16` = 20 · the life remembers `gn-with:dded47efaf16` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = dded47efaf16 · the life remembers `gn-day:dded47efaf16` = 1:1 · the life remembers `gn-age:dded47efaf16` = 20 · the life remembers `gn-with:dded47efaf16` = crew · the life remembers `gn-in:dded47efaf16` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7288,7 +7288,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 80641170a5b9 · the life remembers `gn-day:80641170a5b9` = 1:1 · the life remembers `gn-age:80641170a5b9` = 21 · the life remembers `gn-with:80641170a5b9` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 80641170a5b9 · the life remembers `gn-day:80641170a5b9` = 1:1 · the life remembers `gn-age:80641170a5b9` = 21 · the life remembers `gn-with:80641170a5b9` = crew · the life remembers `gn-in:80641170a5b9` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7365,7 +7365,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew · the life remembers `gn-in:6ca98f22d3f7` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7642,7 +7642,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The coach, engine running, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The coach pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “The coach. In as it kicked off.” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone · -1 coins
+  - what stays: “The coach. In as it kicked off.” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone · the life remembers `gn-in:d745e40dd194` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7719,7 +7719,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = fac19703ef97 · the life remembers `gn-day:fac19703ef97` = 1:1 · the life remembers `gn-age:fac19703ef97` = 27 · the life remembers `gn-with:fac19703ef97` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = fac19703ef97 · the life remembers `gn-day:fac19703ef97` = 1:1 · the life remembers `gn-age:fac19703ef97` = 27 · the life remembers `gn-with:fac19703ef97` = crew · the life remembers `gn-in:fac19703ef97` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -7930,7 +7930,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = f5fdf347c785 · the life remembers `gn-day:f5fdf347c785` = 1:1 · the life remembers `gn-age:f5fdf347c785` = 30 · the life remembers `gn-with:f5fdf347c785` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = f5fdf347c785 · the life remembers `gn-day:f5fdf347c785` = 1:1 · the life remembers `gn-age:f5fdf347c785` = 30 · the life remembers `gn-with:f5fdf347c785` = crew · the life remembers `gn-in:f5fdf347c785` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -8007,7 +8007,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 1976c20f7056 · the life remembers `gn-day:1976c20f7056` = 1:1 · the life remembers `gn-age:1976c20f7056` = 31 · the life remembers `gn-with:1976c20f7056` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 1976c20f7056 · the life remembers `gn-day:1976c20f7056` = 1:1 · the life remembers `gn-age:1976c20f7056` = 31 · the life remembers `gn-with:1976c20f7056` = crew · the life remembers `gn-in:1976c20f7056` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -8151,7 +8151,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 10ade9aec1d2 · the life remembers `gn-day:10ade9aec1d2` = 1:1 · the life remembers `gn-age:10ade9aec1d2` = 33 · the life remembers `gn-with:10ade9aec1d2` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 10ade9aec1d2 · the life remembers `gn-day:10ade9aec1d2` = 1:1 · the life remembers `gn-age:10ade9aec1d2` = 33 · the life remembers `gn-with:10ade9aec1d2` = crew · the life remembers `gn-in:10ade9aec1d2` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -8228,7 +8228,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 6b7b6b23080e · the life remembers `gn-day:6b7b6b23080e` = 1:1 · the life remembers `gn-age:6b7b6b23080e` = 34 · the life remembers `gn-with:6b7b6b23080e` = crew · -1 coins · Ofir +1 (bond)
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 6b7b6b23080e · the life remembers `gn-day:6b7b6b23080e` = 1:1 · the life remembers `gn-age:6b7b6b23080e` = 34 · the life remembers `gn-with:6b7b6b23080e` = crew · the life remembers `gn-in:6b7b6b23080e` = bus · -1 coins · Ofir +1 (bond)
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -8304,7 +8304,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The coach, engine running, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The coach pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “The coach. In as it kicked off.” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone · -1 coins
+  - what stays: “The coach. In as it kicked off.” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone · the life remembers `gn-in:ab0ae968ec5c` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -8381,7 +8381,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = baa408cf99e6 · the life remembers `gn-day:baa408cf99e6` = 1:1 · the life remembers `gn-age:baa408cf99e6` = 36 · the life remembers `gn-with:baa408cf99e6` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = baa408cf99e6 · the life remembers `gn-day:baa408cf99e6` = 1:1 · the life remembers `gn-age:baa408cf99e6` = 36 · the life remembers `gn-with:baa408cf99e6` = alone · the life remembers `gn-in:baa408cf99e6` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -8458,7 +8458,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = d6f94cf79e18 · the life remembers `gn-day:d6f94cf79e18` = 1:1 · the life remembers `gn-age:d6f94cf79e18` = 41 · the life remembers `gn-with:d6f94cf79e18` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = d6f94cf79e18 · the life remembers `gn-day:d6f94cf79e18` = 1:1 · the life remembers `gn-age:d6f94cf79e18` = 41 · the life remembers `gn-with:d6f94cf79e18` = alone · the life remembers `gn-in:d6f94cf79e18` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.
@@ -8535,7 +8535,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - The last bus, standing room only, scarves out of every window.
   - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
   - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · -1 coins
+  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · the life remembers `gn-in:hapoel-tel-aviv-daily-matc-n6hm45` = bus · -1 coins
 
 - **Stay in with the radio** — mini-game: `radio-dial`
   - Your kitchen. The radio, the dial, the door left open to the street.

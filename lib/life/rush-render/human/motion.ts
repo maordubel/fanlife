@@ -12,7 +12,8 @@ import type {Mien} from './castWear'
  */
 export type Motion = {
   walk: 'walk' | 'ual_walk' | 'ual_walk_formal' | 'cmu_stride'
-  run: 'run' | 'ual_jog' | 'cmu_run'
+  /** (the library's jog ran 14 cm off the ground on this skeleton and its stride could not be read: nobody runs it, 24.12.2026) */
+  run: 'run' | 'cmu_run'
   idle: 'idle' | 'idle_2' | 'idle_3' | 'ual_idle_talk'
   /** forward lean of the trunk (radians, + forward) */
   lean: number
@@ -26,7 +27,7 @@ export type Motion = {
   stride: number
 }
 
-const BASE: Motion = {walk: 'walk', run: 'run', idle: 'idle', lean: 0, chest: 0, chin: 0, swagger: 0, stride: 1}
+const BASE: Motion = {walk: 'walk', run: 'cmu_run', idle: 'idle', lean: 0, chest: 0, chin: 0, swagger: 0, stride: 1}
 
 const MIEN: Record<Mien, Partial<Motion>> = {
   proud: {walk: 'ual_walk_formal', idle: 'idle_3', chest: 0.09, chin: 0.06, swagger: 0.04},
@@ -34,7 +35,7 @@ const MIEN: Record<Mien, Partial<Motion>> = {
   warm: {walk: 'ual_walk', idle: 'ual_idle_talk', chin: 0.03, swagger: 0.05},
   kind: {walk: 'walk', idle: 'idle', lean: 0.03, chin: -0.02},
   tired: {walk: 'walk', idle: 'idle', lean: 0.09, chest: -0.08, chin: -0.07, stride: 0.9},
-  eager: {walk: 'ual_walk', run: 'ual_jog', idle: 'idle_3', lean: 0.05, chin: 0.04, stride: 1.08},
+  eager: {walk: 'ual_walk', run: 'cmu_run', idle: 'idle_3', lean: 0.05, chin: 0.04, stride: 1.08},
   dry: {walk: 'walk', idle: 'idle_2', chest: 0.02},
   menace: {walk: 'ual_walk', idle: 'idle_3', chest: 0.07, chin: -0.06, swagger: 0.08},
   shy: {walk: 'walk', idle: 'idle', chest: -0.06, chin: -0.09, stride: 0.94},
@@ -46,9 +47,9 @@ const MIEN: Record<Mien, Partial<Motion>> = {
 
 /** the body changes the gait, not only the size: the old shorten and stoop, the young run like the young */
 const BODY: Partial<Record<CastId, Partial<Motion>>> = {
-  grandfather: {lean: 0.07, chest: -0.04, stride: 0.88, run: 'run'},
-  grandmother: {lean: 0.06, chest: -0.04, stride: 0.88, run: 'run'},
-  teen: {run: 'ual_jog'},
+  grandfather: {lean: 0.07, chest: -0.04, stride: 0.88},
+  grandmother: {lean: 0.06, chest: -0.04, stride: 0.88},
+  teen: {},
   father_heavy: {swagger: 0.05, chest: -0.02, stride: 0.95},
 }
 
@@ -57,8 +58,8 @@ const CANON: Record<string, Partial<Motion>> = {
   'look-hta-kiosk': {walk: 'walk', idle: 'idle_2', lean: 0.05, chest: -0.03, swagger: 0.03, stride: 0.93},
   'look-hta-kobi': {walk: 'ual_walk', idle: 'idle_3', chest: 0.07, chin: 0.04, swagger: 0.04},
   'look-hta-neighbour': {walk: 'walk', idle: 'idle', lean: 0.03, chest: -0.04, chin: -0.03},
-  'look-hta-ofir': {walk: 'ual_walk', run: 'ual_jog', lean: 0.04, stride: 1.06},
-  'look-hta-amit': {walk: 'ual_walk', run: 'ual_jog', idle: 'idle_3', chest: 0.03},
+  'look-hta-ofir': {walk: 'ual_walk', run: 'cmu_run', lean: 0.04, stride: 1.06},
+  'look-hta-amit': {walk: 'ual_walk', run: 'cmu_run', idle: 'idle_3', chest: 0.03},
   'look-hta-efi': {walk: 'ual_walk_formal', chest: 0.04},
   'look-hta-keren': {walk: 'ual_walk', idle: 'idle_2', chin: 0.03},
 }

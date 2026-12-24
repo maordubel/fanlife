@@ -5,16 +5,18 @@
  */
 import type {ArchiveRef, MatchFacts} from '../universal/types'
 
-type Night = {match?: Partial<Pick<MatchFacts, 'result' | 'note' | 'decided'>> | null; hint?: string; title?: string} | null | undefined
+type Night = {match?: Partial<Pick<MatchFacts, 'result' | 'note' | 'decided' | 'us' | 'home' | 'away'>> | null; hint?: string; title?: string} | null | undefined
 // (a sentence with another subject, "Sarajevo won 4-1 on penalties", is somebody else's shoot-out)
-const SHOOT_OUT = /(?:(\S+)\s+)?\b(won|lost) (?:\d+[-–]\d+ )?on penalties\b/i, NAME = /^\p{Lu}/u
+const SHOOT_OUT = /(?:(\S+)\s+)?\b(won|lost) (?:\d+[-–]\d+ )?on penalties\b/i, NAME = /^\p{Lu}.*[^,;:.)]$/u
 
 /** won or lost on something the score does not show; null when the score says it all */
 export function decidedOf(n: Night): 'won' | 'lost' | null {
   if (!n?.match || n.match.result !== 'drew') return null
   if (n.match.decided) return n.match.decided
   const said = SHOOT_OUT.exec(`${n.match.note ?? ''} · ${n.hint ?? ''} · ${n.title ?? ''}`)
-  return said && !(said[1] && NAME.test(said[1])) ? (said[2]!.toLowerCase() as 'won' | 'lost') : null
+  // the word before it: a name that is not ours is another side's night
+  const ours = n.match.us ? (n.match.us === 'home' ? n.match.home : n.match.away) ?? '' : ''
+  return said && !(said[1] && NAME.test(said[1]) && !ours.includes(said[1])) ? (said[2]!.toLowerCase() as 'won' | 'lost') : null
 }
 /** how the night ended for the club */
 export const endedAs = (n: Night | ArchiveRef): MatchFacts['result'] | null => decidedOf(n) ?? n?.match?.result ?? null

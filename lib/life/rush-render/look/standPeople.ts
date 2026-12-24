@@ -13,6 +13,8 @@
  */
 import * as T from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
+import {clothFloor} from '../human/farBody'
+import {settle} from '../human/settle'
 import {isAccessory, loadChar, loadLodBody, type CastId, type CharAsset} from '../human/kit'
 
 export type StandSpot = {x: number; y: number; z: number; yaw: number; up: boolean; shirt: T.Color; trim: T.Color; d: number; beat: number; scale: number}
@@ -34,7 +36,7 @@ function shadeGeometry(g: T.BufferGeometry) {
 export function bakePose(a: CharAsset, clip: string, at: number): Part[] | null {
   const model = SkeletonUtils.clone(a.scene)
   const c = a.clip(clip, 'full'); if (!c) return null
-  const mixer = new T.AnimationMixer(model), act = mixer.clipAction(c); act.play(); act.time = c.duration * at; mixer.update(0)
+  const mixer = new T.AnimationMixer(model), act = mixer.clipAction(c); act.play(); act.time = c.duration * at; mixer.update(0); settle(model, a.scene, clip)
   model.updateMatrixWorld(true)
   const out: Part[] = [], v = new T.Vector3()
   model.traverse(o => {
@@ -69,8 +71,8 @@ function partMaterial(p: Part, keep: <R extends {dispose(): void}>(r: R) => R): 
     m.onBeforeCompile = sh => { sh.vertexShader = 'attribute vec3 aMask;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
       #ifdef USE_INSTANCING_COLOR
       vColor.xyz = color.xyz * mix(vec3(1.0), instanceColor.xyz, aMask.r) * mix(vec3(1.0), instanceColor.xyz * 0.62, aMask.b);
-      #endif`) }
-    m.customProgramCacheKey = () => 'life-stand-lod'
+      #endif`); clothFloor(sh) }
+    m.customProgramCacheKey = () => 'life-stand-lod-2'
   }
   return m
 }
