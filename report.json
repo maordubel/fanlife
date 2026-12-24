@@ -1,0 +1,576 @@
+{
+ "checks": [
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "reaches free play",
+   "ok": true,
+   "detail": {
+    "on": {
+     "screen": "playing",
+     "dialog": null,
+     "buttons": [
+      "hood-notebook-door",
+      "M",
+      "Esc",
+      "hood-ride",
+      "hood-act-sprint",
+      "hood-act-cam",
+      "hood-act-bag"
+     ]
+    }
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "cannot walk into a building",
+   "ok": true,
+   "detail": {
+    "wall": {
+     "from": {
+      "x": 113.42,
+      "z": 19.560000000000002
+     },
+     "centre": {
+      "x": 96.42,
+      "z": 19.560000000000002
+     }
+    },
+    "p": {
+     "x": 100.3923171537316,
+     "z": 18.468466787373046,
+     "inside": false
+    }
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "is brought back from the void",
+   "ok": true,
+   "detail": {
+    "x": 231.28911168432498,
+    "z": 317.5183670510988,
+    "off": -5
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "cannot walk through a tree",
+   "ok": true,
+   "detail": {
+    "tree": {
+     "x": 224.9,
+     "z": -16.7,
+     "r": 1.6
+    },
+    "d": 0.5300000000000011
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "collects a sticker",
+   "ok": true,
+   "detail": {
+    "i": 508,
+    "x": 21.772433665442946,
+    "z": -63.27824887934953,
+    "step": null
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "a car stops for him",
+   "ok": true,
+   "detail": {
+    "r": {
+     "held0": 0,
+     "hits0": 0
+    },
+    "r2": {
+     "held": 3.4999999999999925,
+     "hits": 0
+    }
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "a mini-game is framed on his own block, on open ground",
+   "ok": true,
+   "detail": {
+    "act": {
+     "act": "shirt-rescue",
+     "anchor": {
+      "x": 33.1,
+      "z": -443,
+      "yaw": 3.141592653589793
+     },
+     "sim": {
+      "x": 33.1,
+      "z": -441.2
+     }
+    },
+    "near": 1.8000000000000114,
+    "ground": -1.5,
+    "lane": []
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the run: the friend stops and can be fetched",
+   "ok": true,
+   "detail": {
+    "run": {
+     "pal": "stitch",
+     "breath": 0.3525000000000105,
+     "v": 30.33232222222225
+    },
+    "back": {
+     "offered": true,
+     "h": 56,
+     "says": "“Wait… I’ve got a stitch!”"
+    },
+    "pair": {
+     "pal": "with"
+    }
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "yard football: the drawn line is the kick",
+   "ok": true,
+   "detail": {
+    "drawn": {
+     "draw": true,
+     "bow": 0.45464882820269653
+    },
+    "flew": {
+     "shots": 1,
+     "said": true
+    }
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the café: the room opens, its things are named and a hand high",
+   "ok": true,
+   "detail": {
+    "things": [
+     {
+      "id": "paper",
+      "w": 363,
+      "h": 131,
+      "name": "The cuttings"
+     },
+     {
+      "id": "quiz",
+      "w": 277,
+      "h": 782,
+      "name": "The buzzer"
+     },
+     {
+      "id": "album",
+      "w": 398,
+      "h": 131,
+      "name": "Swap stickers"
+     },
+     {
+      "id": "rumble",
+      "w": 361,
+      "h": 135,
+      "name": "The cards"
+     },
+     {
+      "id": "cow",
+      "w": 172,
+      "h": 211,
+      "name": "Who is it?"
+     },
+     {
+      "id": "vote",
+      "w": 125,
+      "h": 110,
+      "name": "The vote"
+     }
+    ],
+    "broken": 0
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the café: the table deals on the year he lives, with the record on the board",
+   "ok": true,
+   "detail": {
+    "table": {
+     "src": "/clubs/hapoel-tel-aviv/royal-rumble?lang=en&year=1984",
+     "tally": "You0:0Ofir“Sit. Five a side. Loser buys.”Café · First win today earns +2 in LIFE"
+    },
+    "dealt": 1
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the job line and its way do not overlap",
+   "ok": true,
+   "detail": {
+    "overlap": 0,
+    "job": [
+     26,
+     65.703125
+    ],
+    "way": [
+     184,
+     264
+    ]
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the way chip reads in one line, never crushed",
+   "ok": true,
+   "detail": {
+    "w": 80,
+    "h": 26,
+    "text": "Dad · 597 m"
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the way chip reads in one line at a desk too",
+   "ok": true,
+   "detail": {
+    "w": 95,
+    "h": 31,
+    "text": "Dad · 597 m"
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "takes the bicycle from the HUD",
+   "ok": true,
+   "detail": {
+    "m0": "walk",
+    "m1": "bike"
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "a conversation opens by the kiosk, laid out whole",
+   "ok": true,
+   "detail": {
+    "plateTop": 0,
+    "raw": false
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "Talk beside Dad opens the conversation",
+   "ok": true,
+   "detail": {
+    "talk": true,
+    "sc": "dialogue"
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "the thumb stick waits at rest, full size, on screen",
+   "ok": true,
+   "detail": {
+    "w": 128,
+    "l": 10,
+    "b": 814,
+    "vw": 390,
+    "vh": 844
+   }
+  },
+  {
+   "club": "hapoel-tel-aviv",
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "club": "panathinaikos",
+   "name": "reaches free play",
+   "ok": true,
+   "detail": {
+    "on": {
+     "screen": "dialogue",
+     "dialog": null,
+     "buttons": [
+      "hood-notebook-door",
+      "M",
+      "Esc",
+      "hood-act-sprint",
+      "hood-act-cam",
+      "hood-act-bag"
+     ]
+    }
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "cannot walk into a building",
+   "ok": true,
+   "detail": {
+    "wall": {
+     "from": {
+      "x": 178.61927071421533,
+      "z": 29.65402501974566
+     },
+     "centre": {
+      "x": 173.61927071421533,
+      "z": 29.65402501974566
+     }
+    },
+    "p": {
+     "x": 166.10107923170352,
+     "z": 37.412691012657156,
+     "inside": false
+    }
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "is brought back from the void",
+   "ok": true,
+   "detail": {
+    "x": 240.3,
+    "z": 108.3,
+    "off": -4.75
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "collects a sticker",
+   "ok": true,
+   "detail": {
+    "i": 508,
+    "x": -61.60007189750594,
+    "z": -55.26909803147043,
+    "step": null
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "a car stops for him",
+   "ok": true,
+   "detail": {
+    "r": {
+     "held0": 0,
+     "hits0": 0
+    },
+    "r2": {
+     "held": 3.8333333333333246,
+     "hits": 0
+    }
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "a mini-game is framed on his own block, on open ground",
+   "ok": true,
+   "detail": {
+    "act": {
+     "act": "shirt-rescue",
+     "anchor": {
+      "x": 92.39999999999999,
+      "z": -337.9,
+      "yaw": 1.3224430982998654
+     },
+     "sim": {
+      "x": 90.89999999999999,
+      "z": -325.8
+     }
+    },
+    "near": 12.192620719107078,
+    "ground": -4.5,
+    "lane": []
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the run: the friend stops and can be fetched",
+   "ok": true,
+   "detail": {
+    "run": {
+     "pal": "stitch",
+     "breath": 0.28250000000001046,
+     "v": 30.580033333333294
+    },
+    "back": {
+     "offered": true,
+     "h": 56,
+     "says": "“Wait… I’ve got a stitch!”"
+    },
+    "pair": {
+     "pal": "with"
+    }
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "yard football: the drawn line is the kick",
+   "ok": true,
+   "detail": {
+    "drawn": {
+     "draw": true,
+     "bow": 0.45464882820269653
+    },
+    "flew": {
+     "shots": 1,
+     "said": true
+    }
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the café: the room opens, its things are named and a hand high",
+   "ok": true,
+   "detail": {
+    "things": [
+     {
+      "id": "road",
+      "w": 354,
+      "h": 287,
+      "name": "The road board"
+     },
+     {
+      "id": "paper",
+      "w": 363,
+      "h": 131,
+      "name": "The cuttings"
+     },
+     {
+      "id": "quiz",
+      "w": 277,
+      "h": 782,
+      "name": "The buzzer"
+     },
+     {
+      "id": "album",
+      "w": 398,
+      "h": 131,
+      "name": "Swap stickers"
+     },
+     {
+      "id": "xi",
+      "w": 226,
+      "h": 143,
+      "name": "Who started?"
+     },
+     {
+      "id": "rumble",
+      "w": 361,
+      "h": 135,
+      "name": "The cards"
+     },
+     {
+      "id": "cow",
+      "w": 172,
+      "h": 211,
+      "name": "Who is it?"
+     },
+     {
+      "id": "vote",
+      "w": 125,
+      "h": 110,
+      "name": "The vote"
+     }
+    ],
+    "broken": 0
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the café: the table deals on the year he lives, with the record on the board",
+   "ok": true,
+   "detail": {
+    "table": {
+     "src": "/clubs/panathinaikos/royal-rumble?lang=en&year=1984",
+     "tally": "You0:0Kostas“Sit. Five a side. Loser buys.”Café · First win today earns +2 in LIFE"
+    },
+    "dealt": 1
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the job line and its way do not overlap",
+   "ok": true,
+   "detail": {
+    "overlap": 0,
+    "job": [
+     26,
+     65.703125
+    ],
+    "way": [
+     184,
+     264
+    ]
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the way chip reads in one line, never crushed",
+   "ok": true,
+   "detail": {
+    "w": 80,
+    "h": 26,
+    "text": "Dad · 445 m"
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the way chip reads in one line at a desk too",
+   "ok": true,
+   "detail": {
+    "w": 95,
+    "h": 31,
+    "text": "Dad · 445 m"
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "takes the bicycle from the HUD",
+   "ok": true,
+   "detail": {
+    "m0": "walk",
+    "m1": "bike"
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "a conversation opens by the kiosk, laid out whole",
+   "ok": true,
+   "detail": {
+    "plateTop": 0,
+    "raw": false
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "Talk beside Dad opens the conversation",
+   "ok": true,
+   "detail": {
+    "talk": true,
+    "sc": "dialogue"
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "the thumb stick waits at rest, full size, on screen",
+   "ok": true,
+   "detail": {
+    "w": 128,
+    "l": 10,
+    "b": 814,
+    "vw": 390,
+    "vh": 844
+   }
+  },
+  {
+   "club": "panathinaikos",
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}
