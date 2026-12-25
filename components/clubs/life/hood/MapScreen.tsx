@@ -12,6 +12,8 @@ import {noRideMarks} from '@/lib/life/hood/riding'
 import {standsIn} from '@/lib/life/hood/district/build'
 import {clockText} from '@/lib/life/hood/shell'
 import {cumOf, shelterOf} from '@/lib/life/hood/district/bus'
+import {thingOnCard} from '@/lib/life/hood/saidThing'
+import {KeepObject} from './KeepObject'
 import {clue, deadline, rides, type Ride} from '@/lib/life/hood/journey'
 import {districtModel, routeTo, type Target} from '@/lib/life/hood/district'
 import {atlas, eraKey, keepPlaces, project, TILT} from '@/lib/life/hood/map/atlas'
@@ -297,6 +299,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
       {spot.kind === 'city' ? <svg viewBox="0 0 120 64" className={css.art} aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="120" height="64" className={css.artSky} /><rect y="56" width="120" height="8" className={css.artGround} />{(() => { const l = C?.landmarks.find(q => `city:${q.id}` === spot.id); return l ? <LandmarkArt l={l} /> : null })()}</svg> : spot.id === 'ground' && stadium ? null : <PlaceArt id={spot.id} />}
       <div className={css.cardText}>
         <span className={css.flag} data-job={spot.job}>{spot.job ? w('hood.map.job') : spot.kind === 'city' ? w('city.map.landmark') : w('hood.map.landmark')}</span>
+        {hidden(spot) && (t => t && <KeepObject art={t.art} id={t.id} size="s" />)(thingOnCard(null, `hood.clue.${spot.id}`))}
         <h2>{hidden(spot) ? clue(spot.id) : spot.id === 'ground' && C ? w(`city.ground.${C.ground.id}`) : w(spot.key)}</h2>
         <p>{address?.street && <><b><bdi>{streetName(address.street)}</bdi></b>{' · '}</>}{hidden(spot) ? w('hood.map.reveal') : w(spot.descKey)}</p>
         {travel && spot.place && <div style={{display:'flex',gap:4,flexWrap:'wrap'}}>

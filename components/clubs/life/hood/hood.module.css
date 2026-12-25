@@ -588,6 +588,7 @@
 
 /* the narrator (story/narrator.ts): his line over the film, low on the picture, a voice and not a caption: it comes in slowly */
 .lgNarr { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 64px + var(--lg-safe-b)); margin: 0 auto; inline-size: fit-content; max-inline-size: min(100% - 32px, 38rem); animation: lgFade 1.2s var(--e-out) both; }
+.lgNarr[data-thing='true'] { display: flex; align-items: center; gap: 12px; padding-inline-start: 10px; text-align: start; }
 @media (min-width: 900px) { .lgNarr { inset-block-end: calc(11vh + 116px + var(--lg-safe-b)); } }
 @media (prefers-reduced-motion: reduce) { .lgNarr { animation: none; } }
 

@@ -237,7 +237,7 @@
 @media (min-width: 900px) { .wrap[data-kind='dialog'][data-plate='true'] { align-content: end; justify-items: start; padding-inline: 6vw; padding-block-end: 6vh; } .wrap[data-plate='true'] .paper { inline-size: min(100%, 34rem); } }
 /* the kitchen table: Dad's list in his hand */
 .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: q; }
-.list li { display: grid; gap: 4px; counter-increment: q; }
+.list li { position: relative; display: grid; gap: 4px; counter-increment: q; } .list li:has(> .listThing) > .q { padding-inline-end: 4rem; } .listThing { position: absolute; inset-block-start: -.35rem; inset-inline-end: 0; }
 .q { font-family: var(--font-courier), ui-monospace, monospace; font-size: var(--fs-5); color: var(--ink); }
 .q::before { content: counter(q) '. '; }
 .list li[data-state='done'] .q { text-decoration: line-through; text-decoration-color: var(--tone); text-decoration-thickness: 2px; }

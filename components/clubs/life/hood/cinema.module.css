@@ -57,6 +57,7 @@
 .cnTake b { font-size: var(--fs-h2); line-height: 1; text-transform: uppercase; text-wrap: balance; max-inline-size: 20ch; text-shadow: 0 2px 14px var(--life-scene-black); }
 .cnTake b::after { content: ''; display: block; block-size: 3px; inline-size: 1.6em; margin: 8px auto 0; background: var(--lg-accent); animation: cnRule .5s var(--e-out) .3s both; }
 .cnRoad { position: absolute; inset-inline-start: 0; inset-block-start: calc(58px + var(--lg-safe-t)); padding-block: 8px; padding-inline: 16px 22px; background: var(--strip); border-inline-start: 5px solid var(--lg-club); animation: cnSlide .5s var(--e-out) both, cnOut .35s ease-in calc(var(--cn-ms) - .35s) forwards; }
+.cnRoad[data-thing='true'] { display: flex; align-items: center; gap: 12px; }
 .cnRoad small { display: block; font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream-dim); }
 .cnRoad b { font-size: var(--fs-8); text-transform: uppercase; }
 

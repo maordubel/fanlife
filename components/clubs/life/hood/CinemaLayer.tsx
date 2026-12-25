@@ -7,7 +7,7 @@
  * Rule: life-cinema-layer. Words: CINEMA_WORDS (hood words).
  */
 import {useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef} from 'react'
-import {GateTicket} from './KeepObject'
+import {GateTicket, KeepObject} from './KeepObject'
 import {useHoldLane} from './card/bus'
 import css from './cinema.module.css'
 import {voicePlay, voiceStop} from '../voicePipe'
@@ -150,7 +150,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
             {!done && <button type="button" className="min-h-tap" data-verb={GATE_BEATS[m.phase].verb} onClick={() => pressRef.current?.()}>{w(gw.verb)}</button>}
           </div>
         ) })()}
-      {m?.k === 'road' && main && <p className={css.cnRoad} style={style(main.ms)} data-life="cinema-road"><small>{w('cinema.road')}</small><b>{m.road}</b></p>}
+      {m?.k === 'road' && main && <p className={css.cnRoad} data-thing={m.thing ? 'true' : undefined} style={style(main.ms)} data-life="cinema-road">{m.thing && <KeepObject art={m.thing.art} id={m.thing.id} size="s" />}<span><small>{w('cinema.road')}</small><b>{m.road}</b></span></p>}
       {m?.k === 'stage' && main && (
         <div className={css.cnBars} style={{...style(main.ms), position: 'absolute', inset: 0}}>
           <div className={css.cnStage} style={style(main.ms)} data-life="cinema-stage"><small>{w('cinema.act.n', {n: String(m.n)})}</small><b>{w(`cinema.stage.${m.stage}.title`)}</b><p>{m.text}</p></div>

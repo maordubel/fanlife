@@ -18,13 +18,13 @@ export const THINGS: readonly ThingWord[] = [
   t('season-card', 'season (?:cards?|tickets?)', {look: 'card', v: 'season'}),
   t('member-card', 'member(?:’s|s’|ship|s)? cards?', {look: 'card', v: 'member'}),
   t('press-pass', 'press (?:pass|card)(?:es)?|lanyards?|accreditation', {look: 'lanyard', v: 'press'}),
-  t('half-ticket', 'half (?:a |the |his |your )?tickets?|ticket stubs?|stubs?|torn ticket|half of the ticket', {look: 'stub'}),
+  t('half-ticket', 'half (?:a |the |his |your )?tickets?|ticket stubs?|stubs?|torn ticket|half of the ticket|ticket(?= from that night)', {look: 'stub', v: 'match'}),
   t('two-tickets', 'two tickets|both tickets|the tickets|tickets', {look: 'ticket', n: 2}, 'tickets? (?:office|window|desk|booth)|cinema tickets'),
-  t('ticket', 'ticket', {look: 'ticket'}, 'ticket (?:office|window|desk|booth|queue|woman|man|price)|cinema ticket|like a ticket'),
+  t('ticket', 'ticket', {look: 'ticket'}, 'ticket (?:office|window|desk|booth|queue|woman|man|price)|cinema ticket|keep a ticket back for you|like a ticket'),
   t('programme', 'programmes?', {look: 'programme'}, 'tv programme'),
   t('scarf', 'scar(?:f|ves)', {look: 'scarf'}),
   t('shirt', 'shirts?|jerseys?', {look: 'shirt'}),
-  t('their-banner', '(?:their|another group’s|somebody else’s) (?:banners?|flags?)', {look: 'cloth', v: 'theirs'}),
+  t('their-banner', '(?:their|another group’s|somebody else’s) (?:banners?|flags?)|the banner(?=, one thread)', {look: 'cloth', v: 'theirs'}),
   t('banner', 'banners?|cloths?', {look: 'cloth', v: 'banner'}, 'cloth (?:cap|bag|over|and dry)|(?:table|tea|wash|damp|soft|wet|face) ?cloth|soft as cloth|wrapped in a cloth|you a cloth|a cloth\\. you dry|cloth and dry|on the cloth|cloth for the first week|leave the banner and walk'),
   t('bedsheet', 'bed ?sheets?|sheet’s corner|old sheets?|(?:under|fighting|and) a sheet|on a sheet(?! of)|sheet(?= (?:some(?:body|one) painted|on your shoulder|in the cupboard))|(?:carry|take|aside:) the sheet|the sheet (?:went|goes) up (?:level|flat)|a sheet, three', {look: 'cloth', v: 'sheet'}),
   t('flag', 'flags?', {look: 'cloth', v: 'flag'}, 'flag (?:up|goes up)|offside flag|linesman'),
@@ -45,7 +45,7 @@ export const THINGS: readonly ThingWord[] = [
   t('packet', '(?:sticker )?packets?', {look: 'packet'}),
   t('sticky-tape', 'sticky tape|roll of tape|with tape|(?:cut|wet) the tape|the tape(?= has gone)|the tape(?= on his watch)|tape(?=, wet cloth)|the tape(?=\\. then the watch)|the tape(?=, take)', {look: 'tape'}),
   t('cassette', 'cassettes?|tapes?|mixtapes?|(?:cassette|tape) player', {look: 'cassette'}, 'tape(?:d)? (?:it|the|them|up|down)|tape measure|watch tape'),
-  t('radio', 'radios?|transistors?', {look: 'radio'}, 'radio (?:station|studio|show|voice)'),
+  t('radio', 'radios?|transistors?', {look: 'radio'}, 'radio (?:station|studio|show|voice)|louder than the radio'),
   t('battery', 'batter(?:y|ies)', {look: 'battery'}),
   t('coin', 'coins?|loose change|small change', {look: 'coin'}),
   t('money', 'notes? (?:of|from) (?:the|his|your) (?:wallet|till)|banknotes?|wallets?|purses?|cash', {look: 'wallet'}, 'cash (?:desk|book|box)'),
@@ -53,7 +53,7 @@ export const THINGS: readonly ThingWord[] = [
   t('letter', 'letters?', {look: 'letter'}, 'letters? (?:high|tall|wide|each|nobody|is yours|upside|at the|once|and made|and make)|(?:cardboard|big|small|first|wrong|missing|one|your|every|white|red|down|lost|other|last|the|of|black|block|capital|in|kept your|crooked|those|\\d+|skip a|skipped a|at least a|corner of a|else’s|say) letters?|that letter'),
   t('notebook', 'notebooks?|diar(?:y|ies)|exercise books?|journals?', {look: 'book', v: 'diary'}),
   t('ledger', 'ledgers?|cash books?|logbooks?', {look: 'book', v: 'ledger'}),
-  t('note', 'notes?|slips? of paper|scraps? of paper|piece of paper', {look: 'paper', v: 'note'}, 'notes? (?:of|in) (?:the )?(?:song|tune|voice)|two notes|three notes|(?:right|last|first|high|wrong|same|voice|each|long|low|every) notes?|middle of a note|holds? (?:the|a) note|take note|hit(?:s)? the note|note (?:hits|passed)|with the same note'),
+  t('note', 'notes?|slips? of paper|scraps? of paper|piece of paper', {look: 'paper', v: 'note'}, 'notes? (?:of|in) (?:the )?(?:song|tune|voice)|two notes|three notes|leave a note at yours|(?:right|last|first|high|wrong|same|voice|each|long|low|every) notes?|middle of a note|holds? (?:the|a) note|take note|hit(?:s)? the note|note (?:hits|passed)|with the same note'),
   t('list', 'lists?|rota', {look: 'paper', v: 'list'}, 'listen'),
   t('receipt', 'receipts?|the bill', {look: 'receipt'}),
   t('ballot', 'ballots?|ballot slip|coupons?|forms?', {look: 'paper', v: 'slip'}, '(?:good|bad|in|on|of|same|our|their|his) form|(?:queues?|lines?|clouds?) forms?|form (?:a|an|up|the)|forms (?:a|an|up|the)'),
@@ -71,7 +71,7 @@ export const THINGS: readonly ThingWord[] = [
   t('headphones', 'headphones?|headsets?', {look: 'headphones'}),
   t('whistle-worn', 'whistle(?= round his neck)|whistle(?= back$)', {look: 'whistle'}),
   t('whistle', 'whistles?', {look: 'whistle'}, 'whistles? (?:goes|blows|went|at|through|past|from|in|to)|whistle’s (?:gone|gone off)|whistle has|only a whistle', 'a|his|your|grandpa’s|coach’s|tin|plastic|old|found'),
-  t('bib', 'bibs?|hi-vis|vests?', {look: 'bib'}),
+  t('bib', 'bibs?|hi-vis|vests?', {look: 'bib'}, 'in its vests'),
   t('badge', 'badges?|pins?', {look: 'badge'}, 'pins? (?:it|the|up|down|him|a|in)|crest|put the pin'),
   t('trophy', 'troph(?:y|ies)', {look: 'trophy'}),
   t('flask', 'flasks?|thermos', {look: 'flask'}),
@@ -83,7 +83,7 @@ export const THINGS: readonly ThingWord[] = [
   t('sweets', 'crisps|sweets|chewing gum|ice creams?|chocolate(?: bar)?', {look: 'packet', v: 'sweets'}),
   t('cake', 'cakes?', {look: 'cake'}),
   t('tin', '(?:biscuit |collection )?tins?', {look: 'box', v: 'tin'}, 'tins? (?:roof|sheet|can|of paint|whistle|mug)|two tins|paint(?:’s)? (?:tin|at the)|one tin is enough'),
-  t('box', 'shoebox(?:es)?|cardboard box(?:es)?|the box|a box|your box', {look: 'box'}, 'penalty|(?:in|into|inside|edge of|outside|to) the box (?:and|from|with a)|ticket box|phone box|box office|yard box|score box|six-yard|empty box on|voice in the box|nobody in the box|hear the box|passes (?:to|and) the box|the box opens|a box to fit|copy in the box|goes in the box\\. he will|^[“"]?the box\\.[”"]?$|\\bthe box\\. (?:his debut|headphones|earpiece)|shutters, the box'),
+  t('box', 'shoebox(?:es)?|cardboard box(?:es)?|the box|a box|your box', {look: 'box'}, 'a box could do|penalty|(?:in|into|inside|edge of|outside|to) the box (?:and|from|with a)|ticket box|phone box|box office|yard box|score box|six-yard|empty box on|voice in the box|nobody in the box|hear the box|passes (?:to|and) the box|the box opens|a box to fit|copy in the box|goes in the box\\. he will|^[“"]?the box\\.[”"]?$|\\bthe box\\. (?:his debut|headphones|earpiece)|shutters, the box'),
   t('shop-bag', '(?:shopping|paper|plastic|carrier|bin) bags?|a bag of (?:food|shirts)|two bags in each hand|too many bags|bags on the pavement|add to bag|bag of bread', {look: 'bag', v: 'shop'}, 'bin bags? (?:of )?noise'),
   t('bag', 'bags?|rucksacks?|backpacks?|kit bags?|satchels?', {look: 'bag'}, 'bags of (?:time|noise)'),
   t('suitcase', 'suitcases?', {look: 'suitcase'}),
@@ -100,7 +100,7 @@ export const THINGS: readonly ThingWord[] = [
   t('chalk', 'chalk', {look: 'chalk'}, 'chalked|chalk it up|chalk (?:line|goal)'),
   t('pen', 'pens?|pencils?|markers?|biros?', {look: 'pen'}, 'in pencil|in pen|marker(?:s)? (?:his|to)'),
   t('book', 'books?', {look: 'book', v: 'book'}, 'books? (?:it|him|a|the|two|us|on)|booked|(?:before|when|if|can|to) (?:i|you|we) book|on the books|in the books'),
-  t('ball', 'balls?|footballs|(?:a|orange|old|flat|new|real) football', {look: 'ball'}, 'football (?:club|match|is|was|fan|supporter|ground|shirt|team|season|song|man|people|history|talk|on|pitch|boots|life)|paper ball|ball game|crystal ball'),
+  t('ball', 'balls?|footballs|(?:a|orange|old|flat|new|real) football', {look: 'ball'}, 'football (?:club|match|is|was|fan|supporter|ground|shirt|team|season|song|man|people|history|talk|on|pitch|boots|life)|paper ball|ball game|give you the ball back|crystal ball'),
   t('boots', 'boots?|trainers?|laces?|shoelaces?', {look: 'boots'}, 'boot of|(?:his|her|your|my|team) trainer|to boot'),
   t('coat', 'coats?|jackets?|raincoats?|jumpers?|hood(?:ie)?s?', {look: 'coat'}, 'the hood|coats? of (?:paint|white)'),
   t('cap', 'caps?|hats?|beanies?|paper hat', {look: 'cap'}, 'bottle caps?|lens cap|pull the cap|\\d+ caps|caps? (?:for|won|up)'),
@@ -124,7 +124,7 @@ export const THINGS: readonly ThingWord[] = [
   t('ladder', 'ladders?', {look: 'ladder'}, 'ladder of'),
   t('rope', 'ropes?|cables?', {look: 'thread', v: 'rope'}),
   t('scissors', 'scissors', {look: 'tools', v: 'scissors'}),
-  t('needle', 'needles?', {look: 'tools', v: 'needle'}, 'needle finds|the needle (?:drops|jumps)'),
+  t('needle', 'needles?', {look: 'tools', v: 'needle'}, 'needle finds|the needle (?:drops|jumps|down)'),
   t('tool', 'hammers?|screwdrivers?|pliers|spanners?', {look: 'tools'}, 'like a hammer'),
   t('laptop', 'laptops?|computers?|keyboards?|tablets?', {look: 'laptop'}),
   t('spoon', 'spoons?', {look: 'plate', v: 'spoon'}, 'last spoon'),
@@ -135,6 +135,8 @@ export const THINGS: readonly ThingWord[] = [
 export type Found = {thing: ThingWord; at: number; word: string}
 /** the line says it is not there: "no ticket", "without the photo", "you never had a scarf". Nothing is drawn for a thing he has not got */
 const ABSENT = /(?:^|[^\w’'-])(?:(?:no|instead of|nor|neither)(?: (?!but |only )[\w’'-]+){0,2}|without(?: [\w’'-]+){0,3}|not (?:taking|having|bringing|carrying) (?:a|an|the|any)|(?:not|never) (?:a|an|the|one|any|even|his|her|your|my|their)(?: [\w’'-]+)?|(?:not|never|nobody|[a-z]+n[’']t|cannot) (?:have|has|got|find|take|took|had|own|bring|buy|found|bought|taken|need)(?: [\w’'-]+){0,3}) $/i
+/** the line only compares: "I wore it like a medal", "heavy as a box". The other thing is not there */
+const SIMILE = /(?:^|[^\w-])(?:like|as) (?:a|an)(?: [\w’'-]+)? $/i
 /** the same said after the word: "the picture you didn’t take", "“I’ve got a ticket.” (you haven’t)" */
 const NEVER_WAS = /^ (?:you|he|she|they|we|I) (?:did|do|does|have|has)n[’']t |^[.”"]* \((?:you|he|she|they|we) (?:have|has)n[’']t\)/i
 /** every thing a line names, in the order it names them, once each */
@@ -146,11 +148,17 @@ export function thingsIn(text: string): Found[] {
     if (thing.after && !thing.after.test(before)) continue
     // the other meaning is looked for round the word itself, never across the sentence
     if (thing.not) { const from = Math.max(0, at - 26), near = line.slice(from, end + 26), here = at - from, n = new RegExp(thing.not.source, 'gi'); if ([...near.matchAll(n)].some(x => x.index! < here + (end - at) && x.index! + x[0].length > here)) continue }
-    took.push([at, end]); if (ABSENT.test(before) || NEVER_WAS.test(line.slice(end))) continue
+    took.push([at, end]); if (ABSENT.test(before) || SIMILE.test(/^an? /i.test(line.slice(at, end)) ? `${before}a ` : before) || NEVER_WAS.test(line.slice(end))) continue
     hits.push({thing, at, word: line.slice(at, end)})
   }
   const seen = new Set<string>()
   return hits.sort((a, b) => a.at - b.at).filter(h => !seen.has(h.thing.id) && !!seen.add(h.thing.id))
 }
 /** the one thing a line is drawn with: the first it names that has a drawing */
-export const thingIn = (text: string | null | undefined): Found | null => (text ? thingsIn(text).find(h => h.thing.art) ?? null : null)
+export const thingIn = (text: string | null | undefined): Found | null => {
+  if (!text) return null
+  // the street asks again on every frame a line is up; a line is read once
+  let f = READ.get(text); if (f === undefined) { f = thingsIn(text).find(h => h.thing.art) ?? null; READ.set(text, f) }
+  return f
+}
+const READ = new Map<string, Found | null>()
