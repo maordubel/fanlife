@@ -117,7 +117,7 @@ export function chapterFits(club: ClubArchiveView, birthYear: number | null, mis
 
 /** the night's own reading, with who scored for the club and when where the club's record of that day names every goal of
  *  the same score and side (`recordedDetails`, lib/clubs/life/rush.ts); otherwise the reading as it is */
-function withScorers(m: MatchFacts, rec: MatchFacts | undefined): MatchFacts {
+export function withScorers(m: MatchFacts, rec: MatchFacts | undefined): MatchFacts {
   if (!rec?.detail?.scorers.length || rec.homeGoals !== m.homeGoals || rec.awayGoals !== m.awayGoals || rec.us !== m.us) return m
   return rec.detail.scorers.length === (m.us === 'home' ? m.homeGoals : m.awayGoals) ? {...m, detail: rec.detail} : m
 }

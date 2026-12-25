@@ -60,6 +60,8 @@ export type Chapter = {
   mood: 'slow' | 'fast'
   /** the book's activities it plays */
   verbs: QuestId[]
+  /** its turn is about the game just played, so it is asked after it (play.ts → wantsComplication) */
+  turnAfterGame?: true
   /** the say keys of its steps that open a real act, and which */
   acts?: Readonly<Record<string, ActId>>
 }

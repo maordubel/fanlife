@@ -228,7 +228,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/ceiling-lamp` | ceiling, lamp | any | every club | 1797 | 162 | 0.43 · 0.95 · 0.43 | venueDress, panes |
 | `props/cement-bag` | cement, bag, building work, obstacle | any | every club | 844 | 181 | 0.46 · 0.18 · 0.7 | **not named in code** |
 | `props/chair-blue` | chair, blue | any | every club | 1246 | 495 | 0.64 · 1.26 · 0.66 | venueDress, panes, home +1 |
-| `props/chair-white` | chair, white | any | every club | 724 | 404 | 0.43 · 0.96 · 0.54 | hush, home |
+| `props/chair-white` | chair, white | any | every club | 724 | 404 | 0.43 · 0.96 · 0.54 | aerial, hush, home |
 | `props/clay-pot` | clay, pot | any | every club | 2098 | 232 | 0.27 · 0.22 · 0.26 | **not named in code** |
 | `props/cleaner` | cleaner | any | every club | 1600 | 181 | 0.16 · 0.32 · 0.12 | home |
 | `props/clipboard` | clipboard | any | every club | 1600 | 150 | 0.23 · 0.04 · 0.34 | venue |
@@ -349,7 +349,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +16 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +179 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +181 |
 
 ## Grounds
 
@@ -429,8 +429,8 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/signal` | traffic light, signal, street, road | any | every club | 90 | 9 | 0.42 · 3.3 · 0.38 | set, throng, ultras +1 |
 | `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | flight, hands, set +4 |
 | `games/store` | storeroom, room, warehouse, inside, rival | any | every club | 2142 | 71 | 6.4 · 2.8 · 15.05 | set, turn, ultras |
-| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3132 | 106 | 21.2 · 10.71 · 8.5 | close, flight, hands +8 |
-| `games/table` | cafe table, table, stickers, cards | any | every club | 672 | 28 | 6 · 2.99 · 6 | flight, hands, hush +11 |
+| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3132 | 106 | 21.2 · 10.71 · 8.5 | aerial, close, flight +9 |
+| `games/table` | cafe table, table, stickers, cards | any | every club | 672 | 28 | 6 · 2.99 · 6 | aerial, flight, hands +12 |
 | `games/tabor` | drum, tabor, march, music, supporters | any | every club | 732 | 31 | 0.52 · 0.3 · 0.51 | flight, set, ultras |
 | `games/touch` | touchline, pitch, boards, ball boy, ground | any | every club | 1426 | 40 | 32 · 0.71 · 25.02 | face, hands, last +2 |
 | `games/walk-00s` | crowd, supporters, walking, riding, march, instanced | 1995–2014 | every club | 4158 | 142 | 1.13 · 1.84 · 0.91 | set |

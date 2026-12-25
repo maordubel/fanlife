@@ -33,6 +33,8 @@ import css from './hood.module.css'
 
 /** seconds a flat game waits for its people before it starts without them */
 const SHEETS_S = 8
+/** how long the hand shows the game before it is his */
+const LEAD_S = 3.2
 
 type W = (k: string, extra?: Record<string, string>) => string
 /** how many more goes an act offers after a scrappy or missed end */
@@ -61,6 +63,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   const [outcome, setOutcome] = useState<ShellOutcome | null>(null)
   const flow = useActFlow({reduced})
   const paused = useRef(false); paused.current=flow.paused
+  const led = useRef(0), begin = useRef(flow.start); begin.current = flow.start
   const phase = useRef(flow.phase); phase.current = flow.phase
   const endAt = useRef<number | null>(null), said = useRef({line: '', at: 0})
   const feel = (evs: ActCue[], src: 'touch' | 'step', at: Pt | null = null) => { if (evs.length) { idle.current = 0; setHint(false); actSound(evs); juiceCues(juice.current, evs, src, at) } }
@@ -112,6 +115,8 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
         // the demo: the real act, fed the ghost's strokes; it starts again every loop
         if (demo.current.t + dt >= DEMO.loopS) demo.current = freshDemo(act, mode, v)
         const d = demo.current, t0 = d.t; d.t += dt
+        // the hand shows it once, and it is his: no button between the story and the game (rule life-one-yes)
+        led.current += dt; if (led.current > LEAD_S) begin.current()
         {
           if (d.strokes) for (const i of demoInputs(d.strokes, t0, d.t)) actInput(d.s, i)
           else if (Math.floor(d.t / 0.7) !== Math.floor(t0 / 0.7)) actTap(d.s)

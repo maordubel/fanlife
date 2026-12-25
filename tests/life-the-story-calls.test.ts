@@ -23,8 +23,9 @@ const does = (s: StoryState, fx: Parameters<typeof applyEffects>[1]): StoryState
 describe('the story calls', () => {
   it('an act is opened only by an answer of his, never by a place', () => {
     const opens = Array.from(HOST.matchAll(/setAct\(([^)]*)\)/g), m => m[1]!).filter(a => a !== 'null').sort()
-    // yes to the call, the flare and the end's big night he said yes to (`u.job`; `j` is the playtest door), the cloth he has just drawn for the answer he gave and the act it was drawn for (`dp.then`), a drama's own answer, and the playtest door (`id`)
-    expect(opens).toEqual(['CLOTH_ROLL', 'GATE_FLARE', 'ULTRAS[j].act', 'ULTRAS[u.job].act', 'c.act', 'dp.then', 'id', 'o.act'])
+    // the way he chose in the talk, which was his yes (`cl.act`, rule life-one-yes), yes to the call, the flare and the end's big night he said yes to (`u.job`; `j` is the playtest door), the cloth he has just drawn for the answer he gave and the act it was drawn for (`dp.then`), a drama's own answer, and the playtest door (`id`)
+    expect(opens).toEqual(['CLOTH_ROLL', 'GATE_FLARE', 'ULTRAS[j].act', 'ULTRAS[u.job].act', 'c.act', 'cl.act', 'dp.then', 'id', 'o.act'])
+    expect(HOST).toMatch(/saidYes\(\{mission: cl\.mission, plan: playRef\.current\.plan\}\)[\s\S]{0,400}yes: true[\s\S]{0,60}setAct\(cl\.act\)/)
     expect(HOST).toMatch(/if \(u\.yes\)[^\n]*setAct\(ULTRAS\[u\.job\]\.act\)/)
     expect(HOST).toMatch(/if \(yes && c\)[^\n]*setAct\(c\.act\)/)
     expect(HOST).toMatch(/pendingDone\.current && playRef\.current\.plan && !callRef\.current && !actOpen\.current/)

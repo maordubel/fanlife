@@ -89,16 +89,17 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
         </div>
       )}
 
-      {phase === 'intro' && (
-        <div className={css.intro} data-read="">
+      {phase === 'intro' && (<>
+          {/* the way in is the film, never a card with a button on it (rule life-one-yes): it goes by itself, and a touch anywhere hurries it */}
+          <button type="button" className={css.hurry} data-life="act-play" onClick={flow.start} aria-label={w('story.act.shell.play')} autoFocus />
+          <button type="button" className={css.icon + ' ' + css.early + ' min-h-tap'} data-life="act-done" onClick={onLeave} aria-label={w('story.act.leave')}><CloseIcon /></button>
+        <div className={css.intro} data-lead="">
           <div className={css.cut} data-life="act-cut" aria-hidden="true">{line && <span key={line}>{line}</span>}</div>
           {stage && <p className={css.where} data-life="act-where" data-set={stage.set}><PinIcon />{w(stage.label)}</p>}
-          <h1 className={css.title}>{title}</h1>
           <div className={css.told}>{thing}<p className={css.goal}>{w(introGoalKey(act))}</p></div>
-          <button type="button" className={css.go + ' min-h-tap'} data-life="act-play" onClick={flow.start} autoFocus><PlayIcon /><span>{w('story.act.shell.play')}</span></button>
-          <div className={css.aside}><button type="button" className={css.quiet + ' min-h-tap'} data-life="act-done" onClick={onLeave}>{w('story.act.leave')}</button></div>
-        </div>
+        </div></>
       )}
+      {phase === 'result' && outcome && !reduced && <GoesOn key={outcome.story} onDone={onContinue} />}
       {phase === 'result' && outcome && (
         <div className={css.result} data-read="" data-tier={outcome.tier} role="status">
           <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>{[1, 2, 3].map(i => <span key={i} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /></span>)}</div>
@@ -123,6 +124,18 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
       </div>}
     </section>
   )
+}
+
+/** the end of a game is a breath, never a stop: left alone it goes on by itself. A touch anywhere means he is reading, or wants another go */
+const REST_MS = 7000
+function GoesOn({onDone}: {onDone: () => void}) {
+  const done = useRef(onDone); done.current = onDone
+  useEffect(() => {
+    const t = window.setTimeout(() => done.current(), REST_MS), stay = () => window.clearTimeout(t)
+    window.addEventListener('pointerdown', stay); window.addEventListener('keydown', stay)
+    return () => { stay(); window.removeEventListener('pointerdown', stay); window.removeEventListener('keydown', stay) }
+  }, [])
+  return null
 }
 
 /** the scoreboard: a row of balls as each one ended, the road to the bus, or the clock with a counter */
