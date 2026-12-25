@@ -880,7 +880,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const figOf = (opts: Parameters<typeof makeFigure>[2]) => makeFigure(cloth, kitMap, {...opts, detailed: !!districtOf(spec.skin)})
   // the hood's people are skinned humans (human/): the nearest few drawn as people, everybody else the cheap figure in the same colours
   // the player's own body and his father's must be loaded (a teenager preloads teen and father, never the boy)
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin)}) : null
+  /** he is on the stand, or in the way in to it */
+  let amongThem = false
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, crowded: () => amongThem, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin)}) : null
   if (troupe) scene.add(troupe.shadows)
   // the far bodies are a phone's (a desk keeps every person as he was drawn)
   if (troupe && lite) scene.add(troupe.far)
@@ -1784,6 +1786,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const slots = slotsOf(pl), bodies = mates.map(o => o.b)
       for (const c of mates) { browseStep(pl, slots, c.b, sim, bodies, dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } } }
     const onStand = !!level.hood?.stand && inGround(level.hood.stand, sim.x, sim.z)
+    amongThem = onStand || (!!level.hood?.stand && inTunnel(level.hood.stand, sim.x, sim.z))
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       if (indoors && hm && !roomAt(hm, p.x, p.z) && (p.x - hm.door.x) ** 2 + (p.z - hm.door.z) ** 2 > 36) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -2123,7 +2126,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const st = level.hood.stand
       const inStand = sim.z <= st.wallZ && sim.z >= st.terrace.z0 - st.terrace.rows * st.terrace.depth - 1 &&
         Math.abs(sim.x) <= (sim.z > st.walkway.z1 ? st.gate.w / 2 + .3 : st.terrace.x1)
-      outerStand.visible = !(inStand && cam.position.z < st.wallZ - 1)
+      // (going in, the lens a step before the wall has nothing of the street in front of it any more)
+      outerStand.visible = !(inStand && cam.position.z < st.wallZ + (cam.getWorldDirection(viewDir).z < -.8 ? 1.2 : -1))
       if (endGrass) { const y = cam.position.y > 12 ? 0.035 : -40; if (endGrass.position.y !== y) { endGrass.position.y = y; endGrass.updateMatrix(); endGrass.updateMatrixWorld(true) } }
       // Street surfacing is at y=0 while terrace and pitch are below it.
       if(districtDress){

@@ -64,3 +64,16 @@ export function wayStyle(club: string | null | undefined, year: number, away?: R
 export const wayPeople = (p: StandPlan): {x: number; z: number; face: number; steward?: true}[] => ([
   [1.5, 2.5, -0.9, 1], [-2.15, 5.1, 2.7], [2.25, 9.9, 4.1], // (three: each is a whole person close to a phone's lens)
 ] as const).map(([x, d, face, s]) => ({x, z: p.wallZ - d, face, ...(s ? {steward: true as const} : {})}))
+
+/**
+ * is there anything of somebody on the steps to see from there? While the lens is before the mouth or in the way in, the whole
+ * terrace is behind concrete but for what shows through the mouth, over the top step. Everywhere else the answer is yes.
+ */
+export function seesHim(p: StandPlan, eye: {x: number; y: number; z: number}, him: {x: number; y: number; z: number}): boolean {
+  const c = p.wallZ - eye.z, len = p.wallZ - p.tunnel.z0, mid = (p.tunnel.x0 + p.tunnel.x1) / 2, half = p.gate.w / 2
+  if (c < -40 || c > len - 0.4 || (c > 0 && Math.abs(eye.x - mid) > half + 1.2) || eye.y > LIFT + 2.8 || him.z > p.tunnel.z0) return true
+  const at = (z: number) => (eye.z - z) / (eye.z - him.z), high = him.y + 2.3 /* arms up, and a jump */
+  if (Math.abs(eye.x + (him.x - eye.x) * at(p.tunnel.z0) - mid) > half + 0.7) return false
+  for (const z of [p.wallZ - TOP, p.railZ]) if (z < eye.z && eye.y + (high - eye.y) * at(z) < LIFT - 0.3) return false
+  return true
+}

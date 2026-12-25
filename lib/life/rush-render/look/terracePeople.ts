@@ -1,7 +1,7 @@
 /**
  * LIFE · the people of the terrace. Everybody on the steps is a real body of the street's own cast, in his decade's
  * clothes, with a face, hands and hair: near the lens at its full light shape, further away over fewer of the same
- * triangles (scripts/life/crowd/lighter.mjs → cast/terrace.bin). They stand, breathe, and at a goal every one of them
+ * triangles (scripts/life/crowd/lighter.mjs → cast/terrace-2.bin). They stand, breathe, and at a goal every one of them
  * jumps with his arms up, each a moment after the next.
  *
  * Each body is posed on the CPU three times (two ways of standing, both arms up); the card moves between the three, so a
@@ -17,9 +17,9 @@ export type TerraceSpot = {x: number; y: number; z: number; tall: number; zone: 
 type Id = CastId | LookAsset
 /** the file's own order (scripts/life/crowd/lighter.mjs) */
 const BODIES: readonly Id[] = ['look-fan-man-80s', 'look-fan-older-80s', 'look-fan-teen-80s', 'father_heavy', 'mother', 'look-fan-man-00s', 'look-fan-older-00s', 'look-fan-teen-00s', 'look-fan-man-20s', 'look-fan-older-20s', 'look-fan-teen-20s', 'teen']
-const LEVELS = 3
+const LEVELS = 4
 /** how many of the nearest get each shape; everybody else on the steps gets the lightest */
-export const TERRACE_TIERS = {lite: [12, 26, 80], desk: [24, 80, 160]} as const
+export const TERRACE_TIERS = {lite: [10, 22, 60, 200], desk: [24, 80, 160, 400]} as const
 /** who stands on the steps, by decade: the men twice as many as the rest */
 export function terraceCast(year: number): readonly Id[] {
   const d = year < 1998 ? '80s' : year < 2012 ? '00s' : '20s'
@@ -35,12 +35,12 @@ export function bodyFor(s: Pick<TerraceSpot, 'tall' | 'phase'>, i: number): numb
 let LISTS: Promise<Map<Id, Uint16Array[]> | null> | null = null
 export function readLists(buf: ArrayBuffer): Map<Id, Uint16Array[]> | null {
   const dv = new DataView(buf), out = new Map<Id, Uint16Array[]>()
-  if (dv.getUint32(0, false) !== 0x4c545031) return null
+  if (dv.getUint32(0, false) !== 0x4c545032) return null
   let at = 4
   for (const id of BODIES) { const l: Uint16Array[] = []; for (let k = 0; k < LEVELS; k++) { const n = dv.getUint32(at, true); l.push(new Uint16Array(buf, at + 4, n)); at += 4 + (n + n % 2) * 2 } out.set(id, l) }
   return out
 }
-export const lists = () => (LISTS ??= fetch('/life/assets/cast/terrace.bin').then(r => (r.ok ? r.arrayBuffer() : null)).then(b => (b ? readLists(b) : null)).catch(() => null).then(m => { if (!m) LISTS = null; return m }))
+export const lists = () => (LISTS ??= fetch('/life/assets/cast/terrace-2.bin').then(r => (r.ok ? r.arrayBuffer() : null)).then(b => (b ? readLists(b) : null)).catch(() => null).then(m => { if (!m) LISTS = null; return m }))
 
 const POSE = [['idle_3', 0.3], ['idle_2', 0.42], ['cheer', 0.25]] as const
 /** the three poses of one body as one geometry: position (standing), aAlt (the other way of standing), aUp (arms up) */
@@ -59,7 +59,7 @@ export type TerracePeople = {
   group: T.Group; /** `hide`: who a film has out of its picture (a new object each time it changes) */ update(eye: T.Camera, hide?: TerraceHide | null): void
   dispose(): void
 }
-export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vector3}; time: {value: number}; roar: {value: number}; sides: {value: T.Vector3}}; arrived(): void; /** they could not be loaded: somebody has to stand there all the same */ failed?(): void}): TerracePeople {
+export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vector3}; time: {value: number}; roar: {value: number}; sides: {value: T.Vector3}}; arrived(): void; /** they could not be loaded: somebody has to stand there all the same */ failed?(): void; /** is there anything of him to see from there (places/wayIn.ts seesHim) */ seen?(eye: T.Vector3, s: TerraceSpot): boolean}): TerracePeople {
   const group = new T.Group(); group.name = 'terrace-people'; group.userData.noMirror = true
   let spots: TerraceSpot[] = [], cast: readonly Id[] = [], key = '', live = true, up = false, tries = 0
   let meshes: T.InstancedMesh[][] = [], owned: {dispose(): void}[] = []
@@ -139,11 +139,11 @@ export function terracePeople(o: {lite: boolean; uniforms: {hero: {value: T.Vect
       lastAt.copy(c); lastDir.copy(dir)
       for (const r of rank) { const s = spots[r.i]!, x = s.x - c.x, y = s.y + 1 - c.y, z = s.z - c.z, d = Math.hypot(x, y, z), f = (x * dir.x + y * dir.y + z * dir.z)
         // behind the lens, far off to a side of it, or in it
-        r.d = d < 0.55 || (d > 2.2 && f < d * 0.45) || hide?.out(s, r.i) ? 1e9 : d }
+        r.d = d < 0.55 || (d > 2.2 && f < d * 0.45) || hide?.out(s, r.i) || o.seen?.(c, s) === false ? 1e9 : d }
       rank.sort((a, b) => a.d - b.d)
       const n = meshes.map(l => l.map(() => 0)), T4 = o.lite ? TERRACE_TIERS.lite : TERRACE_TIERS.desk
       rank.forEach((r, k) => { if (r.d >= 1e9) return
-        const s = spots[r.i]!, b = who[r.i]!, l = k < T4[0] ? 0 : k < T4[0] + T4[1] ? 1 : k < T4[0] + T4[1] + T4[2] ? 2 : 3, im = meshes[b]![l]!, at = n[b]![l]!++
+        const s = spots[r.i]!, b = who[r.i]!, l = k < T4[0] ? 0 : k < T4[0] + T4[1] ? 1 : k < T4[0] + T4[1] + T4[2] ? 2 : k < T4[0] + T4[1] + T4[2] + T4[3] ? 3 : 4, im = meshes[b]![l]!, at = n[b]![l]!++
         const u = (s.phase * 7919) % 1, w = (s.phase * 104729) % 1, sc = b === 3 && s.tall < 0.76 ? 0.8 + u * 0.08 : 0.95 + u * 0.1
         im.setMatrixAt(at, m4.compose(p3.set(s.x, s.y, s.z), q.setFromEuler(e.set(0, Math.PI + (w - 0.5) * 0.8, 0)), s3.set(sc * (0.96 + w * 0.09), sc, sc)))
         im.setColorAt(at, col.set(s.shirt)); (im.geometry.attributes.aOne as T.InstancedBufferAttribute).setXYZW(at, u, s.zone, w < 0.4 ? w * 2 : 0, 0.82 + w * 0.22) })

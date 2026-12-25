@@ -5,6 +5,7 @@ import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import * as T from 'three'
 import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
+import {seesHim} from '@/lib/life/hood/places/wayIn'
 import type {StandCtx} from './stand'
 import {oldBowl} from './bloomfieldOld'
 import {rivalGround} from '@/lib/life/hood/rivals/ground'
@@ -455,7 +456,7 @@ export function terraceSeason(c: StandCtx) {
   let endView=false, yearNow=1988
   // the real people could not be had: the plain figures stand in for them until they arrive
   let noPeople=false
-  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},arrived:()=>{noPeople=false;plainRoot.visible=false},failed:()=>{noPeople=true;plainRoot.visible=!quiet}}):null
+  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},seen:(eye,s)=>seesHim(p,eye,s),arrived:()=>{noPeople=false;plainRoot.visible=false},failed:()=>{noPeople=true;plainRoot.visible=!quiet}}):null
   function behindGoal(modern:boolean,mode:number){
     const near=pitch.z1, centre=near-52, rise=modern?18:athens?8.7:10.4
     const rake=athens ? .48 : .425, run=rise/Math.tan(rake), length=rise/Math.sin(rake)

@@ -1,7 +1,7 @@
 import {existsSync, readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {LIFT, TOP, WAY, EYES, armTurn, eyesNow, passedBar, wayCeiling, wayDark, wayHalf, wayOpen, wayPeople, waySlope, wayStyle, wayX, wayY} from '@/lib/life/hood/places/wayIn'
-import {inStand, inTunnel, STAND, standHeight, standPlan} from '@/lib/life/hood/places/stand'
+import {LIFT, TOP, WAY, EYES, armTurn, eyesNow, passedBar, wayCeiling, wayDark, wayHalf, wayOpen, wayPeople, waySlope, wayStyle, wayX, wayY, seesHim} from '@/lib/life/hood/places/wayIn'
+import {inStand, inTunnel, rowY, rowZ, STAND, standHeight, standPlan} from '@/lib/life/hood/places/stand'
 import {filmFrame} from '@/lib/life/hood/film'
 import {tripod} from '@/lib/life/rush-render/look/wayIn'
 import {soundScene} from '@/lib/life/hood/soundScene'
@@ -48,6 +48,13 @@ describe('LIFE · the way in to the stand', () => {
   it('stands the lens of a film on the walkway, not in the street under it', () => {
     const w = {hero: {x: 0, z: -340}, who: {x: 0.6, z: -340}, toward: {x: 0, z: -400}}
     for (const id of ['street-to-stand', 'kick-off', 'the-goal'] as const) { const a = filmFrame(id, 0.5, w), b = filmFrame(id, 0.5, {...w, floor: LIFT}); expect(b.cam.y - a.cam.y).toBeCloseTo(LIFT); expect(b.cam.ly - a.cam.ly).toBeCloseTo(LIFT) }
+  })
+  it('draws of the terrace only what shows through the mouth, and all of it once he is out', () => {
+    const all = Array.from({length: 40}, (_, i) => Array.from({length: 14}, (_, r) => ({x: -14 + i * 0.7, y: rowY(p, r), z: rowZ(p, r)}))).flat(), n = (x: number, y: number, d: number) => all.filter(s => seesHim(p, {x, y, z: p.wallZ - d}, s)).length
+    expect(n(0, 2.2, -4)).toBeLessThan(all.length * 0.4); expect(n(0, 1.5, 2)).toBeLessThan(all.length * 0.4); expect(n(0, LIFT + 1.7, 8)).toBeGreaterThan(n(0, 1.5, 2))
+    expect(n(0, LIFT + 1.7, 10.8)).toBe(all.length); expect(n(20, 2, -4)).toBeLessThan(all.length * 0.4); expect(n(20, 2, 4)).toBe(all.length); expect(n(0, 14, -20)).toBe(all.length)
+    // whoever stands at the rail in front of the mouth is seen from half way up the stairs
+    expect(seesHim(p, {x: 0, y: LIFT + 0.8, z: p.wallZ - 7}, {x: 0.5, y: rowY(p, 0), z: rowZ(p, 0)})).toBe(true)
   })
   it('is built in Blender to the same numbers', () => {
     const py = readFileSync('scripts/life/blender/rooms/wayin.py', 'utf8'); expect(py).toContain(`LIFT, STEPS, TREAD, FOOT = ${LIFT}, ${WAY.steps}, ${WAY.tread}, ${WAY.foot}`); expect(py).toContain(`T0, T1 = -${WAY.t0.toFixed(1)}, -${WAY.t1}`)

@@ -48,3 +48,24 @@ Owner, 28.11.2026: the new LIFE replaces the old one; day and night are differen
 - **The desk is main's frame.** Every cut of this rule is gated on phone quality: the far body, the merged far figure, the plain-people and car culls, the scan cells, the town fronts' coarse twins and cells, the coarse fronds, the full city kept out of the mirror, and the era's boxes. Two pure fixes hold everywhere: police bars are drawn only on police cars (no zero-scale matrices), and the family car is never parked at z = 1e5. `tests/life-phone-frame.test.ts` holds both the desk path and the marker rule.
 - **A phone packs** the era's parked boxes into two instanced draws (they were about 70 meshes in 1986), and lays tree companions and light trim in coarser cells.
 - **Measured** (lite, 390×844, `/qa/life-world`): Hapoel matchday at 18:40 281–283 → 171–197 draws, 456–458k → 153–190k; Panathinaikos street at the kiosk 713 → 485, 820k → 391k; Hapoel 1986 at the door 479–481 / 507–509k; the Hapoel street 427–442 / 441–444k. Whole-frame bench: Hapoel ≤ 420 / 540,957 (route-0 389 / 540,957), Panathinaikos ≤ 352 / 482,833. Frame time on a real phone is not verified.
+
+## 25.12.2026 · the way in and the stand, inside the budget
+
+Phone quality, 18:40, the supporter really walking in (triangles / draws at rest):
+
+| where he is | Hapoel before | Hapoel after | Panathinaikos before | Panathinaikos after |
+|---|---|---|---|---|
+| in the street, a step from the mouth | 861k / 303 | 546k / 281 | 318k / 327 | 268k / 302 |
+| past the wall, at the turnstile | 983k / 336 | 339k / 199 | 725k / 348 | 277k / 200 |
+| on the stairs | 643k / 189 | 345k / 179 | 614k / 203 | 184k / 171 |
+| at the mouth, the reveal | 642k / 202 | 438k / 196 | 216k / 151 (he had strayed) | 429k / 206 |
+| on the walkway of the stand | 774k / 200 | 430k / 138 | 762k / 207 | 417k / 150 |
+
+The rebuilt Bloomfield, after: 539k / 274, 294k / 167, 357k / 182, 396k / 199, 436k / 141.
+
+1. **The far people of the terrace were not light.** Asked for 260 triangles, the simplifier stopped at up to 591, at the seams of the picture. With a newer one that may close a seam (`scripts/life/crowd/lighter.mjs`, `cast/terrace-2.bin`) they are 260, and past the nearest 292 they are 150. A full end is held under 240k by `tests/life-terrace-people.test.ts`: ask a simplifier what it *gave*, never what it was asked for.
+2. **Behind concrete is behind concrete.** From the street and from the way in, only the people who show through the mouth are packed (`places/wayIn.ts seesHim`).
+3. **The street goes when the lens has nothing of it in front.** Going in, that is a step before the wall, not a metre past it.
+4. **On the stand the full body is for whoever is beside him** (`human.ts LOD_CROWD`, 6 m): a full man is 28k triangles, his light body 4k, and the steps around him wear the light one anyway.
+
+Counts are exact; frame time on a real phone is not measured here.
