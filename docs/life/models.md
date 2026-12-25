@@ -136,7 +136,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +14 |
-| `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +18 |
+| `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +19 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
 | `scans/ath/ath-graffiti-row` | place, scan, graffiti, row | any | panathinaikos | 17987 | 398 | 30.44 · 7.06 · 4.54 | scans |
 | `scans/ath/ath-hydrant-faded` | dress, scan, hydrant, faded | any | panathinaikos | 944 | 43 | 0.25 · 0.62 · 0.2 | scans |
@@ -254,7 +254,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/fluorescent` | fluorescent | any | every club | 2143 | 216 | 0.91 · 0.04 · 0.65 | venueDress, panes |
 | `props/folding-stool` | folding, stool | any | every club | 1800 | 259 | 0.53 · 0.44 · 0.55 | venueDress, district |
 | `props/food-cans` | food, cans | any | every club | 1348 | 219 | 0.14 · 0.08 · 0.05 | **not named in code** |
-| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, shop, shopSet +20 |
+| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, hallArt, shop +21 |
 | `props/frame-fancy` | frame, fancy | any | every club | 938 | 273 | 0.6 · 0.46 · 0.02 | venueDress, home, venue |
 | `props/frame-hanging` | frame, hanging | any | every club | 1602 | 295 | 0.75 · 0.5 · 0.03 | venueDress, venue |
 | `props/frame-standing` | frame, standing | any | every club | 1600 | 224 | 0.1 · 0.27 · 0.22 | **not named in code** |
@@ -349,7 +349,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +16 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +181 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +183 |
 
 ## Grounds
 
@@ -384,7 +384,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/bucket` | bucket, paint, pot, banner | any | every club | 220 | 13 | 0.54 · 0.36 · 0.53 | matchday, set, turn +1 |
 | `games/cab` | taxi, cab, car, seats, night, road, friends | any | every club | 2898 | 91 | 2.04 · 1.58 · 4.37 | arena, close, last +2 |
 | `games/cab-door` | car door, taxi, door | any | every club | 94 | 9 | 0.09 · 0.95 · 0.81 | close, set |
-| `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories |
+| `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories +1 |
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
 | `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 2078 | 62 | 6.43 · 2.79 · 5.9 | hands, last, set +4 |
 | `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | flight, hands, hush +8 |

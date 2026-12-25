@@ -433,7 +433,8 @@
    "usedIn": [
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
-    "lib/life/rush-render/human/accessories.ts"
+    "lib/life/rush-render/human/accessories.ts",
+    "lib/life/rush-render/look/court.ts"
    ]
   },
   {
@@ -7791,6 +7792,7 @@
    "source": "https://polyhaven.com/a/hanging_picture_frame_01",
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
+    "lib/life/hood/map/hallArt.ts",
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",
     "lib/life/hood/realGoods.ts",
@@ -10696,8 +10698,10 @@
     "lib/life/hood/level.ts",
     "lib/life/hood/liveMatch.ts",
     "lib/life/hood/map/atlas.ts",
+    "lib/life/hood/map/placeArt.ts",
     "lib/life/hood/matchday.ts",
     "lib/life/hood/music.ts",
+    "lib/life/hood/notebook.ts",
     "lib/life/hood/places/fixtures.ts",
     "lib/life/hood/ready.ts",
     "lib/life/hood/scenes.ts",
@@ -10872,6 +10876,7 @@
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/era.ts",
+    "lib/life/hood/places/court.ts",
     "lib/life/hood/story/drama/checkins.ts",
     "lib/life/hood/story/drama/rebel.ts",
     "lib/life/rush-render/acts/arena.ts",
