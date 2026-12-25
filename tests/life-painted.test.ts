@@ -9,7 +9,7 @@ let made: Cv[] = []
 const g = globalThis as unknown as Record<string, unknown>, was = g.document
 beforeEach(() => { vi.useFakeTimers(); made = []; g.document = {createElement: () => { const c: Cv = {width: 0, height: 0, getContext: () => ({})}; made.push(c); return c }} })
 afterEach(() => { vi.useRealTimers(); g.document = was })
-const up = (t: THREE.Texture) => { const d = t.image as Cv, size = [d.width, d.height]; t.onUpdate?.(t); return size }
+const up = (t: THREE.Texture) => { const d = t.image as Cv, size = [d.width, d.height]; (t.onUpdate as ((x: THREE.Texture) => void) | null)?.(t); return size }
 
 describe('a picture the game paints is made when it is seen', () => {
   it('nothing is painted or held until it is sent, and nothing is held after', () => {
