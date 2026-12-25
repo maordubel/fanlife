@@ -69,7 +69,7 @@ describe('a film never waits on a screen that refused it', () => {
     expect(start).toMatch(/if \(shellRef\.current\.screen === 'film'\) return\s+filmRef\.current = null/)
     expect(start).toMatch(/while \(filmWait\.current\.length && shellRef\.current\.screen === 'playing'\)/)
     // playFilm and playBridge turn the screen only through the guarded start
-    for (const [from, to] of [['const playFilm = useCallback', 'const endFilm = useCallback'], ['const playBridge = useCallback', 'const playBridgeRef']] as const) {
+    for (const [from, to] of [['const playFilm = useCallback', 'const endFilm = useCallback'], ['const playBridge = useCallback', 'playBridgeRef.current = playBridge']] as const) {
       const body = host.slice(host.indexOf(from), host.indexOf(to))
       expect(body.length, from).toBeGreaterThan(200); expect(body, from).not.toMatch(/go\(\{t: 'film'\}\)/); expect(body, from).toMatch(/startFilm\(\)/) }
     // the last shot is started by playFilm, which waits for the street the closing card gives back
