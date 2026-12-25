@@ -1347,17 +1347,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const [cine, setCine] = useState<{film: CineFilm; dress: CineDress; year: number | null; heroTop: import('@/lib/life/rush-render/cine/cine').CineOpts['heroTop']} | null>(null)
   useEffect(() => { boxRef.current?.step('screen ' + shell.screen + (cine ? ' ' + cine.film.id : '')) }, [shell.screen, cine])
   // (after the film's own picture has closed: the two are never on the card together)
-  const inFilm = !!cine && shell.screen === 'film', redrawRef = useRef<(() => void) | null>(null)
+  // (and under the map: the drawn city and the street in 3D were more than the phone holds together, 25.12.2026)
+  const onMap = shell.screen === 'map', inFilm = !!cine && shell.screen === 'film', redrawRef = useRef<(() => void) | null>(null)
   useEffect(() => {
     let back: Promise<void> | null = null
-    try { back = stageRef.current?.rest(inFilm) ?? null } catch (e) { failRef.current?.(e) }
-    if (inFilm || !back) return
+    try { back = stageRef.current?.rest(inFilm || onMap, onMap) ?? null } catch (e) { failRef.current?.(e) }
+    if (inFilm || onMap || !back) { if (!inFilm && !onMap) redrawRef.current?.(); return }
     // the loading card for the moment the street's pictures take to come back; then the still behind a panel is drawn again
     let live = true
     setRebuilding(true); boxRef.current?.step('street back')
     void back.catch(e => failRef.current?.(e)).then(() => { boxRef.current?.step('street up'); redrawRef.current?.(); if (live) setRebuilding(false) })
     return () => { live = false; setRebuilding(false) }
-  }, [inFilm])
+  }, [inFilm, onMap])
   const playCine = useCallback((id: CineId, then: (() => void) | null) => {
     const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
     const year = typeof club.born === 'number' ? club.born + CINE_AGE[id] : night?.year ?? null
@@ -2125,7 +2126,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const tab = tabRef.current, seen = () => markUp(storeRef.current, document.hidden ? null : rung, tab), left = () => markUp(storeRef.current, null, tab)
     const shown = () => { if (!document.hidden) shownAt.current = performance.now(); seen() }
     const box = (s: string, n?: Record<string, unknown>) => boxRef.current?.step(s, n)
-    box('picture', {rung, city: !!level.hood?.city})
+    box('picture', {rung, city: !!level.hood?.city, build: build || undefined})
     const held = () => { const s = stageRef.current?.stats(); return {screen: shellRef.current.screen, film: cineRef.current, textures: s?.textures, geometries: s?.geometries, calls: s?.calls, tris: s?.triangles, canvas: [...document.querySelectorAll('canvas')].map(c => `${c.width}x${c.height}`).slice(0, 6), video: document.querySelectorAll('video').length, img: document.images.length} }
     let ran = 0
     const howItRan = () => {

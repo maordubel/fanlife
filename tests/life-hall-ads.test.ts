@@ -34,7 +34,7 @@ describe('the posters', () => {
   it('hang where one was seen, inside the hall, kept in proportion', () => {
     expect(HUNG_ADS.length).toBeGreaterThan(15); expect(adQuads().getAttribute('position').count).toBe(HUNG_ADS.length * 4)
     for (const q of HUNG_ADS) { const [, , w, h] = AD_CELLS[q.ad], real = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) / (q.y1 - q.y0), art = w / h
-      expect(q.ref, q.ad).toMatch(/^[ABCD] \d\d:\d\d/); expect(q.y0, q.ad).toBeGreaterThan(0); expect(real / art, q.ad).toBeGreaterThan(.75); expect(real / art, q.ad).toBeLessThan(1.35) }
+      expect(q.ref, q.ad).toMatch(/^([ABCD] \d\d:\d\d|owner \d\d\.\d\d\.\d{4}$)/); expect(q.y0, q.ad).toBeGreaterThan(0); expect(real / art, q.ad).toBeGreaterThan(.75); expect(real / art, q.ad).toBeLessThan(1.35) }
     expect(HUNG_ADS.filter(q => q.match).map(q => q.ad)).toEqual(['desk'])
     for (const f of FLOOR_ADS) { expect(Math.abs(f.u) + FLOOR_AD.w / 2).toBeLessThan(14); expect(Math.abs(f.v) + FLOOR_AD.h / 2).toBeLessThan(7.5) }
   })

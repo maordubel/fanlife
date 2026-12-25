@@ -19,8 +19,9 @@ export const pictureCap = (phone: boolean, spare: boolean): number => !phone ? 0
 
 /** the longest side of one texture. Only a picture marked as relief (the folds, sheen and shade of a person's clothes and
  *  skin: human/kit.ts) takes half of it: a street held 245 pictures of 1.4 MB on the card, most of them those (23.12.2026).
- *  Nothing is guessed from its colour space: the light baked for a room and a wall's stone are data too, and stay whole */
-export const capFor = (t: {userData?: Record<string, unknown>}, cap: number): number => t.userData?.relief ? cap / 2 : cap
+ *  Nothing is guessed from its colour space: the light baked for a room and a wall's stone are data too, and stay whole.
+ *  A sheet of posters (`print`) holds forty of them: cut like one picture, each was sixty pixels wide and could not be read; it takes twice */
+export const capFor = (t: {userData?: Record<string, unknown>}, cap: number): number => t.userData?.relief ? cap / 2 : t.userData?.print ? cap * 2 : cap
 
 /** a person's clothes, shoes and hair: what is not colour takes half. The skin keeps its own: the player's face is the nearest one */
 export function markRelief(m: Pick<THREE.MeshStandardMaterial, 'name' | 'map' | 'normalMap' | 'roughnessMap' | 'metalnessMap' | 'aoMap'>): void {

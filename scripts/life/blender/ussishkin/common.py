@@ -181,6 +181,7 @@ PAINT = {
     'fixture-dark': ('#2a2b30', 'none'),
     'fixture-grey': ('#8a8a8c', 'none'),
     'door-white': ('#d9d6cf', 'joints'),
+    'bun': ('#a8643a', 'none'), 'patty': ('#4a2a1e', 'none'), 'lettuce': ('#4f8a4a', 'none'), 'steel-dull': ('#a8232d', 'none'),
     'door-red': ('#a8232d', 'joints'),
     'pale-render': ('#c9b8a8', 'render'),
     'gable-white': ('#dcd9d2', 'joints'),

@@ -3094,9 +3094,9 @@
    "file": "/life/ussishkin/arena.glb",
    "phone": null,
    "far": null,
-   "kb": 256,
+   "kb": 295,
    "phoneKb": null,
-   "tris": 8288,
+   "tris": 9620,
    "farTris": null,
    "draws": 9,
    "size": [
@@ -5991,8 +5991,7 @@
    ],
    "source": "https://polyhaven.com/a/standing_chalkboard_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/hood/places/venueDress.ts"
    ]
   },
   {
@@ -7243,7 +7242,6 @@
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/thingWords.ts",
     "lib/life/rush-render/acts/face.ts",
-    "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/rush-render/look/venue.ts",
     "lib/life/universal/content/night.ts",
     "lib/life/world/scenes.ts"
@@ -9589,7 +9587,6 @@
    "source": "https://polyhaven.com/a/metal_stool_02",
    "usedIn": [
     "lib/life/rush-render/acts/panes.ts",
-    "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/universal/screenplay/town.ts"
    ]
   },

@@ -203,7 +203,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, hallBowl |
 | `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, hallBowl |
 | `products/sunny-crate` | crate, bottles, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 1408 | 80 | 0.4 · 0.24 · 0.3 | products |
-| `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress, hallBowl |
+| `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress |
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
@@ -236,7 +236,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/coffee-table` | coffee, table | 1975–2002 | every club | 952 | 222 | 1.8 · 0.55 · 0.66 | venueDress, where, worker-talks.gen +2 |
 | `props/coffee-table-round` | coffee, table, round | 2003– | every club | 4044 | 286 | 1.3 · 0.49 · 1.3 | homeStory |
 | `props/covered-car` | covered, car | any | every club | 4577 | 395 | 1.79 · 1.41 · 4.35 | **not named in code** |
-| `props/crate` | crate, carry, kiosk | any | every club | 3900 | 241 | 0.51 · 0.25 · 0.41 | era, keepArt, thingWords +5 |
+| `props/crate` | crate, carry, kiosk | any | every club | 3900 | 241 | 0.51 · 0.25 · 0.41 | era, keepArt, thingWords +4 |
 | `props/crate-wood` | crate, wood, chest, carry | any | every club | 1700 | 246 | 0.82 · 0.35 · 0.41 | era, venueDress, arena +2 |
 | `props/crate-wood-2` | crate, wood, chest, carry | any | every club | 1598 | 233 | 0.53 · 0.46 · 1.16 | venueDress |
 | `props/cutting-board` | cutting, board | any | every club | 1600 | 228 | 0.45 · 0.04 · 0.25 | home |
@@ -312,7 +312,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/stapler` | stapler | any | every club | 1634 | 252 | 0.21 · 0.1 · 0.05 | venue |
 | `props/stationery` | stationery | any | every club | 2951 | 252 | 0.3 · 0.16 · 0.08 | venueDress, venue |
 | `props/steel-shelves` | steel, shelves | any | every club | 4348 | 212 | 10.97 · 21.41 · 5.02 | venueDress |
-| `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | panes, hallBowl, town |
+| `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | panes, town |
 | `props/stove` | stove | any | every club | 3689 | 262 | 0.5 · 0.86 · 0.64 | home, venueDress, panes +4 |
 | `props/street-lamp` | street, lamp | any | every club | 3795 | 197 | 0.7 · 3.87 · 0.39 | panes |
 | `props/street-lamp-2` | street, lamp | any | every club | 3189 | 205 | 0.38 · 1.67 · 0.81 | **not named in code** |
@@ -371,7 +371,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `leoforos/inside-seats` | stadium, stand, seats, pitch, floodlight, matchday | 2001– | panathinaikos | 118766 | 2318 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
 | `leoforos/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday | –2000 | panathinaikos | 45206 | 863 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
 | `leoforos/outside` | stadium, gate, wall, matchday, approach | any | panathinaikos | 12508 | 230 | 171.27 · 31.05 · 116.33 | hta-canon, chapter1996army, chapter2000double +18 |
-| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 8288 | 256 | 43.7 · 11.53 · 45.94 | hallAsset |
+| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 9620 | 295 | 43.7 · 11.53 · 45.94 | hallAsset |
 
 ## The games
 

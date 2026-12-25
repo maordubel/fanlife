@@ -1,4 +1,4 @@
-import {HALL_FIXTURES, HALL_SHELL} from './hall'
+import {e2Inside, HALL_FIXTURES, HALL_SHELL, lobbyEast} from './hall'
 
 /**
  * LIFE · Ussishkin — the posters (owner, 25.12.2026: "את הפרסומות לשלב בריבועים שהיה במציאות פרסומות"). Every one hangs in a
@@ -60,6 +60,9 @@ export const HUNG_ADS: readonly HungAd[] = [
   ...HALL_FIXTURES.benches.flatMap((b, i): HungAd[] => { const v = HALL_FIXTURES.benchV + 0.235, y = {y0: 0.05, y1: 0.31, ref: 'A 03:31'}
     return i === 2 ? [{ad: 'bench', a: [b.u - b.half, v], b: [b.u + b.half, v], ...y}]
       : [{ad: 'bench', a: [b.u - b.half, v], b: [b.u, v], ...y}, {ad: 'bench', a: [b.u, v], b: [b.u + b.half, v], ...y}] }),
+  // the lobby (owner, 25.12.2026): one on the turned wall by the counter, one across from it on the bank's side
+  {ad: 'leah', a: [e2Inside(-15.45) + 0.07, -15.45], b: [e2Inside(-17.45) + 0.07, -17.45], y0: 1.32, y1: 2.14, ref: 'owner 25.12.2026'},
+  {ad: 'sunny', a: [lobbyEast(-14.9) - 0.04, -14.9], b: [lobbyEast(-12.7) - 0.04, -12.7], y0: 1.32, y1: 2.14, ref: 'owner 25.12.2026'},
   // the banner tied to the perspex behind the scorers on a match night
   {ad: 'desk', a: [1.35, -9.8], b: [3.45, -9.8], y0: 1.5, y1: 2.12, match: true, ref: 'B 00:00'},
 ]

@@ -36,7 +36,7 @@ export function hangAds(o: {material: T.MeshBasicMaterial; floor: HTMLCanvasElem
   img.onload = () => {
     if (!o.alive()) return
     const sheet = inked(img, o.ink), map = o.keep(new T.Texture(sheet)), k = img.width / AD_SHEET.w
-    map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4; map.needsUpdate = true
+    map.userData.print = true; map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4; map.needsUpdate = true
     o.material.map = map; o.material.needsUpdate = true
     const c = o.floor.getContext('2d'); if (!c) return
     c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = .8
