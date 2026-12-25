@@ -21,7 +21,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
-import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
+import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, walkAway, waits} from './director'
 import {cityStory} from '../district/direction'
 import {routeTo} from '../district'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
@@ -29,7 +29,8 @@ import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
 import {STORY_WORDS} from './words'
-import {opensAt} from './way-acts'
+import {FLARE_OUT} from './flare'
+import {turnStep} from './way-acts'
 import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
@@ -255,6 +256,10 @@ export function owesTurn(play: StoryPlay): Mission | null {
   return m?.turnAfterGame && m.complication && playedIt(m, play) ? m : null
 }
 
+/** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version. */
+const TURNS = new Map<string, number>()
+const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) { const way = plan.split('/')[1] ?? '', wrote = m.approaches.some(a => a.id === way) ? stepsOf(m, way).length : steps; TURNS.set(k, turnStep(m, way, Math.min(steps, wrote))) } return TURNS.get(k)! }
+
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */
 export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null {
   if (!play.plan || play.choice || play.asked || run.job !== 'active') return null
@@ -262,19 +267,21 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   const j = run.level.hood!.jobs[0]
   if (!m?.complication || !j) return null
   // a turn about the game waits for the game (`act:<mission>`: how it went), and is not put to one who would not play it
-  if (m.turnAfterGame && !playedIt(m, play)) return null
-  // a way whose own game opens in a place further on (way-acts.ts → IN_FULL_AT.go) asks when he has been there
-  const at = opensAt(m, play.plan.split('/')[1] ?? '')
-  if (at !== null && run.sim.step <= j.from + at) return null
+  if (m.turnAfterGame) { if (!playedIt(m, play)) return null }
+  // every other turn is asked where it is written for: at the end of his way, after his game (way-acts.ts → turnStep)
+  else if (run.sim.step <= j.from + turnStepOf(play.plan, m, j.steps)) return null
   return run.sim.step > j.from && run.sim.step < j.from + j.steps ? m : null
 }
 
+/** what the open mission has to ask him now: its turn, then its last word */
+export const dueNow = (run: HoodRun, play: StoryPlay): Mission | null => wantsComplication(run, play) ?? wantsClose(run, play)
+
 /**
  * First what he does, then what he is asked about it (rule life-mini-games-hand 34). `busy`: the way's own game is being called
- * or played. The turn is not put to him meanwhile (`wantsComplication` and not busy), and the mission's next step waits for
- * both: without this the last line of a way was said before its game, and a short way ended before its question.
+ * or played. The turn and the last word are not put to him meanwhile (`dueNow` and not busy), and the mission's next step
+ * waits for all of them: without this the last line of a way was said before its game, and a short way ended before its question.
  */
-export const missionWaits = (run: HoodRun, play: StoryPlay, busy: boolean): boolean => run.job === 'active' && !!play.plan && (busy || !!wantsComplication(run, play))
+export const missionWaits = (run: HoodRun, play: StoryPlay, busy: boolean): boolean => run.job === 'active' && !!play.plan && (busy || !!dueNow(run, play))
 
 /** the last word, told as it happens (the screenplay's third scene): who asks it is heard, the answer lands at once */
 export const closeFlag = (mission: string) => `story:close:${mission}`
@@ -379,8 +386,10 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   if (!play.plan) throw new Error('STORY_NOTHING_OPEN')
   const [id, approach] = play.plan.split('/') as [string, string]
   const mission = missionById(id)!
-  const out = resolve(play.state, play.choice ?? undefined)
-  const choice = mission.complication && !(mission.turnAfterGame && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
+  // (he was taken out with the flare before the question came: nobody answers it for him)
+  const unasked = !play.choice && play.state.flags[FLARE_OUT] === id
+  const out = resolve(play.state, play.choice ?? (unasked ? null : undefined))
+  const choice = mission.complication && !unasked && !(mission.turnAfterGame && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
   const next = newPlay(commitMatchday(out.state, mission, approach))
   syncOffers(run, sl, next)

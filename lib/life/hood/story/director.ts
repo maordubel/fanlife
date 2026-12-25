@@ -191,13 +191,13 @@ export function endDay(state: StoryState): {state: StoryState; events: StoryEven
  * answer takes the first, so nothing can strand him; a turn about a game he never played is not answered for him: it is
  * left unsaid, and nothing remembers it). Approach, complication and aftermath land in that order.
  */
-export function resolve(state: StoryState, choice?: string): {state: StoryState; events: StoryEvent[]} {
+export function resolve(state: StoryState, choice?: string | null): {state: StoryState; events: StoryEvent[]} {
   if (!state.open) throw new Error('STORY_NOTHING_OPEN')
   const m = BY_ID.get(state.open.id)!
   const skipped = !!m.quiet && state.open.approach === SKIP
   const how = skipped ? {id: SKIP, steps: [], effects: []} : m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
   const events: StoryEvent[] = []
-  const picked = skipped || (m.turnAfterGame && !choice) ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
+  const picked = skipped || choice === null || (m.turnAfterGame && !choice) ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
   // a big night lands the night he prepared for (heist.ts): the version, and how he knew it

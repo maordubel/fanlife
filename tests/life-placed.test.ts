@@ -9,10 +9,11 @@ import {def3d, goesUnknown, newAct3d} from '@/lib/life/hood/acts3d'
 import type {FlightS} from '@/lib/life/hood/acts3d/flight'
 import type {HoodRun} from '@/lib/life/hood/run'
 import {seaClose} from '@/lib/life/hood/city'
-import {missionById, newLife} from '@/lib/life/hood/story/director'
-import {missionWaits, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
+import {MISSIONS, missionById, newLife, stepsOf} from '@/lib/life/hood/story/director'
+import {dueNow, missionWaits, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
+import {actAfterSay} from '@/lib/life/hood/story/script'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
-import {IN_FULL, IN_FULL_AT, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
+import {IN_FULL, IN_FULL_AT, TURN_ON_THE_WAY, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 
 const SIX = ['hold-tongue', 'turn-and-take', 'three-windows', 'straight-face', 'run-for-it', 'through-crowd']
@@ -63,11 +64,34 @@ describe('the six have a place in the story', () => {
     const at = (plan: string) => ({...newPlay({...newLife(), age: 18, open: {id: plan.split('/')[0]!, approach: plan.split('/')[1]!}}), plan}), run = (step: number, steps: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps}]}}}) as unknown as HoodRun
     // on their bus: due as soon as he has got on, so it is held while the ride is called or played, and then asked
     const bus = at('the-only-bus/board')
-    expect(wantsComplication(run(1, 3), bus)?.id).toBe('the-only-bus'); expect(missionWaits(run(1, 3), bus, true)).toBe(true); expect(missionWaits(run(1, 3), bus, false)).toBe(true); expect(missionWaits(run(1, 3), {...bus, choice: 'truth'}, false)).toBe(false)
+    expect(wantsComplication(run(1, 2), bus)?.id).toBe('the-only-bus'); expect(missionWaits(run(1, 2), bus, true)).toBe(true); expect(missionWaits(run(1, 2), bus, false)).toBe(true); expect(missionWaits(run(1, 2), {...bus, choice: 'truth'}, false)).toBe(false)
     // the gap in the fence: his friend's word is not yet the night under the stand, and he saw you comes after it
     const fence = at('no-ticket/fence')
     expect(wantsComplication(run(1, 3), fence)).toBeNull(); expect(missionWaits(run(1, 3), fence, false)).toBe(false); expect(wantsComplication(run(2, 3), fence)?.id).toBe('no-ticket')
     expect(wantsComplication(run(1, 2), at('no-ticket/ask-dad'))?.id).toBe('no-ticket')
+    // he would not get on, and walks to the next one: he has not arrived anywhere yet, so nobody asks why he looks like that
+    expect(wantsComplication(run(1, 3), at('the-only-bus/refuse'))).toBeNull(); expect(wantsComplication(run(2, 3), at('the-only-bus/refuse'))?.id).toBe('the-only-bus')
+    // the police line is on the road, before the wrong gate (and inside the ground there is one step more, the rail: the same moment)
+    expect(wantsComplication(run(2, 6), at('the-promise/the-final'))).toBeNull(); expect(wantsComplication(run(3, 6), at('the-promise/the-final'))?.id).toBe('the-promise')
+    expect(wantsComplication(run(3, 5), at('the-promise/the-final'))?.id).toBe('the-promise')
+  })
+  it('a turn written for the road is a real way of a real mission', () => {
+    for (const k of TURN_ON_THE_WAY) { const [id, way] = k.split('/'), m = missionById(id!); expect(m?.complication && (!way || m.approaches.some(a => a.id === way)), k).toBeTruthy() }
+  })
+  it('in every way of the life his game comes before the question about it, the question at the end of his way, and the last word after both', () => {
+    const early: string[] = [], lost: string[] = []; let ways = 0
+    for (const m of MISSIONS) for (const a of m.approaches) {
+      const w = wayAct(m, a.id), steps = stepsOf(m, a.id).length, said = a.steps.findIndex(s => s.do === 'talk' && actAfterSay(s.say) !== null), game = w?.at ?? said
+      if (!m.complication) continue
+      ways++
+      const id = `${m.id}/${a.id}`, play = {...newPlay({...newLife(), age: m.age, open: {id: m.id, approach: a.id}, flags: {[`act:${m.id}`]: 'clean'}}), plan: id}, run = (step: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps}]}}}) as unknown as HoodRun
+      // the steps after which the question is due: never one before the game's own, and always at least one (a turn about the game waits for the game itself)
+      const due = Array.from({length: steps}, (_, s) => s).filter(s => wantsComplication(run(s), play))
+      if (!due.length) lost.push(id); else if (!m.turnAfterGame && ((due[0]! <= game && game + 1 < steps) || due[0]! < steps - (TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(id) ? 2 : 1))) early.push(id)
+      // the last word waits for the answer
+      if (m.close && dueNow(run(steps - 1), {...play, choice: m.complication.choices[0]!.id}) !== m) lost.push(`${id} (close)`)
+    }
+    expect(ways).toBeGreaterThan(500); expect(early).toEqual([]); expect(lost).toEqual([])
   })
   it('among the other side he is in nobody’s shirt, and in his own everywhere else', () => {
     const open = (id: string, v?: string) => goesUnknown(newAct3d(id as never, {seed: 1, v}))
