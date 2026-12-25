@@ -19,7 +19,7 @@ export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this
 
 const clamp = (k: number) => Math.max(0, Math.min(1, k)), mix = (a: number, b: number, k: number) => a + (b - a) * k
 const ease = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
-const mixP = (a: P3, b: P3, k: number): P3 => ({x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), z: mix(a.z, b.z, k)})
+export const mixP = (a: P3, b: P3, k: number): P3 => ({x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), z: mix(a.z, b.z, k)})
 /** how near to `p` the straight way from `a` to `b` passes, on the ground */
 const passes = (a: P3, b: P3, p: P3): number => { const dx = b.x - a.x, dz = b.z - a.z, n = dx * dx + dz * dz, k = n ? clamp(((p.x - a.x) * dx + (p.z - a.z) * dz) / n) : 0; return Math.hypot(a.x + dx * k - p.x, a.z + dz * k - p.z) }
 
