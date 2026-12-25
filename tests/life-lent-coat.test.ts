@@ -19,6 +19,11 @@ describe('the coat on the way to a rival’s ground', () => {
   it('is his for the night only', () => { const his = closetWear({flags, done: [], year: 1999}, null, PAO); expect(lentCoat(null, his)).toBe(his); expect(lentCoat('pao-dads-seat/x', his)).toBe(his); expect(underCoat('pao-same-coat')).toBe(true) })
   it('is what the street and the films draw, and the scarf round his neck stays under it', () => {
     const s = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
-    expect(s).toContain('lentCoat(play.plan, wearMine)'); expect(s).toContain('wearRef.current && !underCoat(playRef.current.plan)')
+    expect(s).toContain('lentCoat(wearCoat, wearMine)'); expect(s).toContain('raised = coat ? null : raiseNow('); expect(s).toContain('(has && wearRef.current && !coat) || raised')
+    // no place of the host reads the scarf round his neck without asking about the coat
+    for (const m of s.matchAll(/scarf: [^,}]*wearRef\.current[^,}]*/g)) expect(m[0], m[0]).toMatch(/coat|underCoat/)
+  })
+  it('is offered a second time only to a life that lived the first', () => {
+    expect(missionById('pao-same-coat')!.needs!.has).toContain('story:done:pao-other-side')
   })
 })

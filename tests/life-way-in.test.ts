@@ -24,7 +24,7 @@ describe('the way into a mission is one camera move (docs/rules/life-the-way-in.
     const eyes = {x: 0, y: 1.65, z: 0}, go = (from: Lens, faces: number, him?: {x: number; y: number; z: number}, at = (_: number) => eyes) => { const side = faceSide(from, eyes, faces); return steps(k => toFace(from, at(k), side, k, him)) }
     for (let i = 0; i < 24; i++) for (const r of [1.8, 2.6, 3.4]) { const w = i / 24 * Math.PI * 2, from = {pos: {x: Math.sin(w) * r, y: 1.9, z: Math.cos(w) * r}, look: {x: 1, y: 1, z: -2}, fov: 50}
       const v = go(from, 0.4), end = v[60]!
-      for (const p of v) expect(Math.hypot(p.pos.x, p.pos.y - eyes.y, p.pos.z), 'through him').toBeGreaterThan(0.95)
+      for (const p of v) expect(Math.hypot(p.pos.x, p.pos.y - eyes.y, p.pos.z), 'through him').toBeGreaterThan(1)
       for (const k of ['x', 'y', 'z'] as const) { expect(v[0]!.pos[k]).toBeCloseTo(from.pos[k], 5); expect(end.look[k]).toBeCloseTo(eyes[k], 5) }
       const off = Math.atan2(end.pos.x, end.pos.z) - 0.4; expect(Math.abs(Math.atan2(Math.sin(off), Math.cos(off))), 'his face, not the back of his head').toBeLessThan(WAY_IN.turned + 0.01)
       // he is still walking up: the lens goes with him and never changes its mind on the way

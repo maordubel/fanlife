@@ -35,6 +35,6 @@ export const PANATHINAIKOS: Track = {club: 'panathinaikos', key: 'pao', born: ti
   {n: 'call-me', year: 2008, giver: ['crowd-noam', 'mate'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial', 'late-shift'], keep: 'his-version', fail: 'soft',
     ways: [{id: 'wait-call', steps: [go('home'), t('mate')]}, {id: 'broadcast', steps: [t('kiosk'), t('mate')], challenge: both('kiosk', 'mate')}], choices: ['tell-him', 'let-him-tell']},
   // 44: the same two, the same coat, the other rival's ground
-  {n: 'same-coat', year: 2022, giver: ['crowd-noam', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-journeys', 'find-my-people'], keep: 'one-button-coat', fail: 'none',
+  {n: 'same-coat', year: 2022, after: 'other-side', giver: ['crowd-noam', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-journeys', 'find-my-people'], keep: 'one-button-coat', fail: 'none',
     ways: [{id: 'by-train', steps: [t('mate'), go('ground')]}, {id: 'strangers', steps: [go('ground'), t('mate')]}], choices: ['hold-breath', 'leave-open']},
 ]}

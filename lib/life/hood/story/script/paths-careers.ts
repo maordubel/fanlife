@@ -43,7 +43,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   ...career('JOB04', {first: 'player-live', until: UNTIL.midlife}, [
     ['radio-clean-channel', '2', 26, NEIGHBOUR, 'ground', [['the-mic', [go('ground'), t('neighbour', 'channel')]], ['the-cable', [get('kiosk', 'battery'), go('ground')]]],
       [['wait-for-it', [sf('JOB04', 'goal', 'waited')]], ['jump', [sf('JOB04', 'goal', 'early')]]], [], 'radio-dial', 'radio-dial'],
-    ['radio-late-sub', '3', 27, NEIGHBOUR, 'ground', [['the-board', [go('ground'), t('neighbour', 'sub')]], ['the-clock', [go('pitch'), go('ground')]]],
+    ['radio-late-sub', '3', 27, NEIGHBOUR, 'ground', [['the-board', [go('ground'), t('neighbour', 'sub')]], ['the-clock', [go('ground')]]],
       [['correct-it', [sf('JOB04', 'call', 'corrected'), {rep: 1}]], ['let-it-go', [sf('JOB04', 'call', 'uncorrected')]]], [keep('headphones')], 'radio-dial', 'touchline-mic'],
   ]),
   /* JOB08 · photographer (entry: PRESS.02, who was cropped out) */

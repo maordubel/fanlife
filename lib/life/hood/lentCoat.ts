@@ -1,7 +1,8 @@
 /**
  * LIFE · THE COAT HIS MATE BRINGS (docs/rules/life-rival-grounds.md). Two away nights are crossed with the scarf under a
  * coat: what the words say is what the picture shows, so while he is on such a way a dark coat covers whatever he chose
- * to wear, and the scarf is not seen. It is lent, never his: it is not in the cupboard and it goes when the night does.
+ * to wear, and the scarf is not seen. It is lent, never his: it is never among his clothes and it goes when the night
+ * does (after the second night what is left of it is a keepsake).
  * His trousers, shoes and hat stay his. Pure.
  */
 import {plainWorn} from '../../kit/worn/record'

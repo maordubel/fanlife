@@ -76,7 +76,7 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
   'pao-dads-seat': {ways: {'his-card': 'You were still looking for the seat, his card in your hand, when the whole row stood up.', early: 'You were in before anyone. The seat wasn’t even warm when the whole row stood up.'},
     back: {'his-row': 'I sat in Dad’s seat once. Tonight nobody may know my seat.', 'with-mates': 'I left Dad’s seat empty once, for my mates. Tonight it is one mate and one coat.'}},
   'pao-other-side': {ways: {'with-him': 'You and {mate} stood in the wrong crowd with the right scarf. Only the two of you knew.', 'alone-early': 'You were there long before {mate}, sweating like a man with a secret.'},
-    back: {fever: 'I once said I had a fever. Tonight it is true, and so has everyone.', 'one-button': 'I opened one button once. Tonight the coat stays at home.'}},
+    back: {fever: 'I once said I had a fever. Tonight I do, and so does everyone.', 'one-button': 'I opened one button once. Tonight the coat stays at home.'}},
   'pao-first-look': {ways: {steady: 'You held him steady in the crush. He saw it, and you saw him see it.', 'front-place': 'He had the front place. He told you the final all the way home.'},
     back: {'hold-on': 'I held him up. He calls me first now, every time.', 'give-place': 'I gave him my place. Tonight he keeps his promise.'}},
   'pao-call-me': {ways: {'wait-call': 'The phone rang and he was shouting before you said a word.', broadcast: 'The kiosk radio on the avenue. You had it a breath before he did.'},

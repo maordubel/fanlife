@@ -12,7 +12,7 @@ import {seaClose} from '@/lib/life/hood/city'
 import {MISSIONS, missionById, newLife, stepsOf} from '@/lib/life/hood/story/director'
 import {dueNow, missionWaits, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
 import {actAfterSay} from '@/lib/life/hood/story/script'
-import {storyOrder} from '@/lib/life/hood/story/story-order'
+import {missionClub, storyOrder} from '@/lib/life/hood/story/story-order'
 import {IN_FULL, IN_FULL_AT, TURN_ON_THE_WAY, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 
@@ -47,6 +47,8 @@ describe('the six have a place in the story', () => {
       'their-banner/the-decoy': 'run leave-it',
       // one more evening of three chairs; what he does about the three he missed is the turn
       'life-three-chairs/the-chairs': 'company acknowledge continue',
+      // his face held on their bus; what he says to the old man who asks about the coat is the turn
+      'pao-other-side/with-him': 'fever one-button',
     })
   })
   it('he is through the gap before he is under the stand, and the usher lets him pass without a ticket in his hand', () => {
@@ -105,7 +107,8 @@ describe('the six have a place in the story', () => {
     expect(swipe(last(true))).toBe('sea'); expect(swipe(last(false))).toBe('home')
   })
   it.each(['hapoel-tel-aviv', 'panathinaikos'])('%s meets all six, and none twice within three chapters', club => {
-    const order = storyOrder(club), at = PLACED.map(([key, act]) => ({act, i: order.findIndex(m => m.id === key!.split('/')[0])}))
+    const order = storyOrder(club), at = PLACED.filter(([key]) => [null, club].includes(missionClub(missionById(key!.split('/')[0]!)!))).map(([key, act]) => ({act, i: order.findIndex(m => m.id === key!.split('/')[0])}))
+    expect(new Set(at.map(p => p.act)).size).toBe(SIX.length)
     for (const p of at) expect(p.i, p.act).toBeGreaterThanOrEqual(0)
     for (const a of at) for (const b of at) if (a !== b && a.act === b.act && a.i !== b.i) expect(Math.abs(a.i - b.i), a.act).toBeGreaterThan(3)
   })

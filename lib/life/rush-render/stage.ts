@@ -1626,9 +1626,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   const wayEyes = new THREE.Vector3()
   let wayAt: import('../hood/acts3d/types').Anchor | 'near' | undefined, swingOf: {t: number; from: WayLens} | null = null, pushIn: {t: number; from: WayLens; to: P3; at: {look?: P3; close?: number}; /** whose face it goes to: he may still be walking up */ who?: THREE.Object3D; side?: import('../hood/acts3d/entry').FaceSide} | null = null, landT: number | null = null /* the way into an act and through its film (acts3d/entry.ts) */
-  /** the way he looks, or the nearest one that is open: with a wall before him the lens would end inside it */
+  /** the way he looks, or the nearest one that is open: with a wall before him the lens would end inside it. Never behind him: the lens would whip round */
   const openWay = (y: number, h: number): number => { if (!occluders) return h; const was = rayCaster.near
-    const free = [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2.2, -2.2, Math.PI].find(d => { rayFrom.set(hero.position.x, y, hero.position.z); rayCaster.set(rayFrom, rayDir.set(Math.sin(h + d), 0, Math.cos(h + d))); rayCaster.near = 0.05; rayCaster.far = WAY_IN.open; return !rayCaster.intersectObjects(occluders!, false).length })
+    const free = [0, 0.5, -0.5, 1, -1, 1.5, -1.5].find(d => { rayFrom.set(hero.position.x, y, hero.position.z); rayCaster.set(rayFrom, rayDir.set(Math.sin(h + d), 0, Math.cos(h + d))); rayCaster.near = 0.05; rayCaster.far = WAY_IN.open; return !rayCaster.intersectObjects(occluders!, false).length })
     rayCaster.near = was; rayCaster.far = Infinity; return h + (free ?? 0) }
   const plainP = (v: {x: number; y: number; z: number}): P3 => ({x: v.x, y: v.y, z: v.z})
   let filmOn: {who: string | null} | null = null /* whom, or what, a shot at home is on: told at its cut */
