@@ -17,7 +17,7 @@ const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 async function ready() { for (const c of CAST) await loadChar(c); looks = await lookIndex(); await wait(600); return looks.map(l => ({asset: l.asset, role: l.role, age: l.age, rig: l.rig ?? null})) }
 
-export async function row(o: Pick<Shot, 'who' | 'lite'>): Promise<{troupe: Troupe; figs: T.Group[]; scene: T.Scene}> {
+export async function row(o: Pick<Shot, 'who' | 'lite'> & Partial<Pick<Shot, 'pose'>>): Promise<{troupe: Troupe; figs: T.Group[]; scene: T.Scene}> {
   const scene = new T.Scene(); scene.background = new T.Color('#b9bfc6')
   scene.add(new T.HemisphereLight('#ffffff', '#8f8a80', 1.9)); const sun = new T.DirectionalLight('#fff3e0', 2.4); sun.position.set(2, 5, 4); scene.add(sun)
   const floor = new T.Mesh(new T.PlaneGeometry(60, 20).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({color: '#8b8a86', roughness: 1})); scene.add(floor)
@@ -28,7 +28,7 @@ export async function row(o: Pick<Shot, 'who' | 'lite'>): Promise<{troupe: Troup
     const cw = p.own ? castWear(p.own) : null
     if (cw && p.own) { const fit = ownOutfit(p.own, {club: 'hapoel-tel-aviv', p: '#c8102e', s: '#ffffff'} as never, {age: 24, year: 1995, match: false} as never)
       Object.assign(opt, {face: p.own, height: cw.height, hair: cw.hair, beard: cw.beard, moustache: cw.moustache, wear: {moustache: cw.moustache, beard: cw.beard, hair2: cw.hair2}, skin: castEntry(p.own)?.look.skin, idle: signatureIdle(p.own, castEntry(p.own)?.motion, 1995), ...(fit ? {outfit: fit} : {})}); p.cast = cw.body }
-    const f = troupe.make(p.cast, o.pose.idle ? {...opt, idle: o.pose.idle} : opt, () => new T.Group())
+    const f = troupe.make(p.cast, o.pose?.idle ? {...opt, idle: o.pose.idle} : opt, () => new T.Group())
     f.position.x = (i - (o.who.length - 1) / 2) * 1.15; scene.add(f)
     const look = p.look ? looks.find(l => l.asset === p.look) : null; if (look) troupe.wear(f, look)
     return f
