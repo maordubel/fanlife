@@ -12,6 +12,7 @@
  * ball"): opinion and play, never an invented fact. No record, no line: he gets the plain talk he had.
  * The same person does not say the same thing twice running: the topic turns with every talk.
  */
+import {manShown} from './i18n/archive'
 import type {CardThing, HoodThings} from './things'
 import {kitOfYear} from './things'
 
@@ -46,7 +47,7 @@ export function streetLine(o: {who: StreetWho; things: HoodThings | null | undef
     if (man) topics.push({key: 'hood.street.dad.watch', vars: {player: man.name}})
   } else {
     const elder = at(old, turn)
-    if (elder) topics.push({key: 'hood.street.neighbour.old', vars: {player: elder.name, from: String(elder.from)}})
+    if (elder) topics.push({key: 'hood.street.neighbour.old', vars: {player: manShown(elder.name), from: String(elder.from)}})
     if (night) topics.push({key: 'hood.street.neighbour.night', vars: {date: night.date!}})
     if (man) topics.push({key: 'hood.street.neighbour.new', vars: {player: man.name}})
   }

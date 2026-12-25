@@ -1,0 +1,35 @@
+/* LIFE · one head for every screen that is his (ScreenHead.tsx): a title on a strip torn off a terrace poster over one brush of
+ * the club's colour, the way out in the same corner, one row of five. Tokens only, logical properties only, 48px targets. */
+.head { flex: none; display: grid; gap: 14px; padding-block-end: 14px; }
+.row { display: flex; align-items: flex-end; gap: 12px; }
+.name { position: relative; flex: 1; min-inline-size: 0; }
+.name p { margin: 0 0 6px; font: var(--fw-head) var(--fs-3)/var(--lh-3) var(--lg-head); color: var(--lg-cream-dim); }
+.strip { position: relative; flex: none; inline-size: fit-content; max-inline-size: 100%; margin: 0; font: var(--fw-head) var(--fs-h1)/var(--lh-1) var(--lg-head); text-transform: uppercase; }
+.strip::before {
+  content: ''; position: absolute; inset-inline: -14px -34px; inset-block: 34% -26%; background: var(--lg-club);
+  -webkit-mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat; mask: url('/life/ui/brush-red.png') center / 100% 100% no-repeat;
+}
+.strip span {
+  position: relative; display: block; padding: 10px 18px 9px; background: linear-gradient(100deg, color-mix(in srgb, var(--lg-white) 45%, var(--lg-paper)), var(--lg-paper) 45%, color-mix(in srgb, var(--lg-ink) 10%, var(--lg-paper))); color: var(--lg-ink); text-wrap: balance;
+  clip-path: polygon(0 9%, 6% 3%, 13% 7%, 22% 1%, 34% 6%, 47% 2%, 58% 7%, 70% 1%, 83% 6%, 92% 2%, 100% 8%, 98.6% 30%, 100% 52%, 98.8% 74%, 100% 93%, 91% 98%, 80% 93%, 69% 99%, 57% 94%, 45% 100%, 33% 94%, 21% 99%, 11% 94%, 1% 98%, 1.4% 70%, 0 48%, 1.2% 28%);
+}
+/* what the screen counts: one line under the row on a phone, beside the title on a desk */
+.count > p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.count > p img { inline-size: 26px; block-size: 26px; } .count > p em { margin: 0; margin-inline-start: auto; }
+.count > p b { font-size: var(--fs-8); }
+.out { flex: none; align-self: flex-start; display: grid; place-items: center; inline-size: 48px; block-size: 48px; border: 0; border-radius: var(--r-3); background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); }
+.out svg { inline-size: 22px; block-size: 22px; }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: var(--r-4); background: var(--lg-panel); box-shadow: var(--sh-panel); padding: 4px; gap: 2px; }
+.tabs button { display: grid; justify-items: center; align-content: center; gap: 4px; min-block-size: 56px; padding: 6px 2px; border: 0; border-radius: var(--r-3); background: none; color: var(--lg-cream-dim); transition: transform var(--m-press) var(--e-out), background-color var(--m-state); }
+.tabs button:active { transform: scale(.96); }
+.tabs button span { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--fw-head) var(--fs-3)/var(--lh-3) var(--lg-head); }
+.tabs svg { inline-size: 22px; block-size: 22px; }
+.tabs button[aria-current] { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); }
+.head :is(button):focus-visible { outline: 3px solid var(--lg-cream); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; }
+  .row { display: contents; } .out { order: 3; position: absolute; inset-block-start: 22px; inset-inline-end: 56px; }
+  .count { grid-column: 1 / -1; } .count > p em { margin-inline-start: 18px; }
+  .tabs { margin-inline-end: 72px; } .tabs button { grid-auto-flow: column; align-items: center; min-inline-size: 118px; gap: 8px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .tabs button { transition: none; } }

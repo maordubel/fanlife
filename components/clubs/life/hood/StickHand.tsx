@@ -6,6 +6,7 @@
  * other, quicker as it finds its rhythm. Nothing here can lose a sticker: let go anywhere else and it lies down again.
  * The fold is THE ALBUM's own (`lib/album/peel.ts`); what it means is the host's (`onLand` → album.ts `outOfHand`).
  */
+import {manShown} from '@/lib/life/hood/i18n/archive'
 import {useCallback, useEffect, useId, useRef, useState, type CSSProperties} from 'react'
 import {LET_GO, autoThumb, clip, foldCorner, points, type Fold} from '@/lib/album/peel'
 import {sfx} from '@/lib/life/hood/sfx'
@@ -101,7 +102,7 @@ export function StickHand({w, cards, wing, frame, line, run, pace, reduced, onSe
       </div>
       <div className={st.say}>
         <small>{w('hood.album.hand', {n: String(cards.length)})}</small>
-        <b>{card.name}</b>
+        <b>{manShown(card.name)}</b>
         <p>{line}</p>
         <div className={st.acts}>
           <button type="button" className={st.go + ' min-h-tap'} disabled={run || phase !== 'rest'} onClick={auto} data-life="hood-album-stick">{w('hood.album.stick')}</button>

@@ -4,6 +4,7 @@
  * how the season's page stands, offers to stick him in there and then, and otherwise flies into the album on the glass by
  * itself: he never has to stop walking for it. A double says so and goes to his pocket for the swap wall.
  */
+import {manShown} from '@/lib/life/hood/i18n/archive'
 import {useEffect, useRef} from 'react'
 import type {CardThing, StickerWing} from '@/lib/life/hood/things'
 import css from './hood.module.css'
@@ -36,7 +37,7 @@ export function FoundCard({w, card, wing, line, share, double = null, reduced, o
         {double !== null && <em className={st.twice} aria-hidden="true">{w('hood.album.double.tag')}</em>}
       </span>
       <span className={css.lgFoundText}>
-        <small>{double !== null ? w('hood.album.double.tag') : w('hood.card.found')}</small><b>{card.name}</b><i>{line}</i>
+        <small>{double !== null ? w('hood.album.double.tag') : w('hood.card.found')}</small><b>{manShown(card.name)}</b><i>{line}</i>
         {share !== null && double === null && <span className={st.bar} style={{'--p': share} as React.CSSProperties} aria-hidden="true"><u /></span>}
         {onStick && double === null && <button type="button" className={st.go + ' min-h-tap'} onClick={onStick} data-life="hood-card-stick">{w('hood.album.stick')}</button>}
       </span>
