@@ -32,6 +32,7 @@ import {ROOF_DEF, ROOF_RUN} from './roof'
 import {RUN_DEF} from './run'
 import {ALLEY_RUN, RAID_SLIP, SNEAK_DEF, STOREROOM} from './sneak'
 import {DERBY_EVE, WAKE_DEF} from './wake'
+import {leaned, tense} from './entry'
 import {PLUGS} from './plugs'
 import {clamp, fxAlive, type Act3dDef, type Act3dState, type Anchor, type ArenaCam, type ArenaFrame, type Kind, type L3} from './types'
 
@@ -73,6 +74,11 @@ export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: str
 export function lensOf(s: Act3dState, aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
   return framed(def3d(s.act).cam(s, aspect), aspect, center)
 }
+/** the lens as he plays: it leans in when the moment is tight (entry.ts), and stands still wherever a finger is aiming */
+export function lensNow(s: Act3dState, aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}, still = false): ArenaCam {
+  const d = def3d(s.act), at = steady(s, still), c = d.cam(at, aspect)
+  return framed(still || d.plane(s) ? c : leaned(c, tense(s, d.meter(s)), s.t), aspect, center)
+}
 /** the same turn for any lens (the act's own, a film's shot) */
 export function framed(c: ArenaCam, aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
   const fu = c.look.u - c.at.u, fy = c.look.y - c.at.y, fv = c.look.v - c.at.v, dist = Math.hypot(fu, fy, fv) || 1
@@ -89,7 +95,7 @@ const UNKNOWN: ReadonlySet<string> = new Set(['straight-face/bus', 'through-crow
 export const goesUnknown = (s: Act3dState): boolean => UNKNOWN.has(`${s.act}/${(s as {v?: string}).v ?? ''}`)
 
 export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}; /** the film's lens while one is on (film.ts), and the place's sound */ film?: ArenaCam | null; /** seconds into the entry film, while it is on */ filmT?: number; air?: ArenaFrame['air']; hold?: ArenaFrame['hold']}): ArenaFrame {
-  const d = def3d(s.act), cam = lensOf(steady(s, o.still), o.aspect, o.center), hero = d.hero(s)
+  const d = def3d(s.act), cam = lensNow(s, o.aspect, o.center, o.still), hero = d.hero(s)
   // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
   // (a place of its own is cut to, not walked to: there he is already at his mark, or on his saddle)
   // (nor does he walk in beside a stack that is already in his arms)

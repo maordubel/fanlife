@@ -1,0 +1,63 @@
+/**
+ * LIFE · the acts in the street — THE WAY IN (owner, 24.12.2026: "a very, very natural transition, sometimes from exactly the
+ * same angle, as if you are watching a film that has to go on inside the game"; docs/rules/life-the-way-in.md). Pure.
+ *
+ *   the push     the lens leaves his shoulder and goes INTO the thing in front of him, faster and faster, and the act's own
+ *                first picture is already moving the same way: a place that stands elsewhere is entered on that movement
+ *   the swing    a place that is right here is reached with no cut at all; and the film's last picture is never cut to the
+ *                lens he plays through, it goes there, round him and never through him
+ *   the tension  while he plays, the lens leans in as the moment gets tight, and breathes. Never where a finger is aiming:
+ *                there the picture stands still under it
+ */
+import type {Act3dState, ArenaCam} from './types'
+
+export type P3 = {x: number; y: number; z: number}
+export type Lens = {pos: P3; look: P3; fov: number}
+
+/** seconds: the push into the thing, what is left of it after the cut, and the swing from one lens to the next */
+export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this (metres) is another place */ far: 50, /** the push ends this close to the thing */ close: 0.9, /** and creeps on this long, at most, while the other side is being built */ wait: 1.6, creep: 0.12, zoom: 0.62, carry: 0.3} as const
+
+const clamp = (k: number) => Math.max(0, Math.min(1, k)), mix = (a: number, b: number, k: number) => a + (b - a) * k
+const ease = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
+const mixP = (a: P3, b: P3, k: number): P3 => ({x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), z: mix(a.z, b.z, k)})
+/** how near to `p` the straight way from `a` to `b` passes, on the ground */
+const passes = (a: P3, b: P3, p: P3): number => { const dx = b.x - a.x, dz = b.z - a.z, n = dx * dx + dz * dz, k = n ? clamp(((p.x - a.x) * dx + (p.z - a.z) * dz) / n) : 0; return Math.hypot(a.x + dx * k - p.x, a.z + dz * k - p.z) }
+
+/** from one lens to the next in one move: straight when nobody stands in the way, else round him, the short way */
+export function swing(a: Lens, b: Lens, him: P3, k: number): Lens {
+  const e = ease(k), look = mixP(a.look, b.look, e), fov = mix(a.fov, b.fov, e)
+  const ra = Math.hypot(a.pos.x - him.x, a.pos.z - him.z), rb = Math.hypot(b.pos.x - him.x, b.pos.z - him.z)
+  if (Math.min(ra, rb) < 0.5 || passes(a.pos, b.pos, him) > Math.min(1.1, 0.8 * Math.min(ra, rb))) return {pos: mixP(a.pos, b.pos, e), look, fov}
+  const wa = Math.atan2(a.pos.x - him.x, a.pos.z - him.z), wb = Math.atan2(b.pos.x - him.x, b.pos.z - him.z), turn = Math.atan2(Math.sin(wb - wa), Math.cos(wb - wa)), w = wa + turn * e, r = mix(ra, rb, e)
+  // (half way round, the lens looks at him: both pictures are about him)
+  const on = Math.sin(Math.PI * e) * Math.min(1, Math.abs(turn) / Math.PI)
+  return {pos: {x: him.x + Math.sin(w) * r, y: mix(a.pos.y, b.pos.y, e), z: him.z + Math.cos(w) * r}, look: mixP(look, {x: him.x, y: look.y, z: him.z}, on), fov}
+}
+
+/** the push: from his shoulder into the thing, never back, quickest at the cut */
+export function push(a: Lens, to: P3, k: number): Lens {
+  const e = clamp(k) ** 2, d = Math.hypot(to.x - a.pos.x, to.y - a.pos.y, to.z - a.pos.z) || 1, go = Math.max(0, d - WAY_IN.close) / d
+  // (past the end it creeps on: the picture never stands still while it waits)
+  const on = 1 - WAY_IN.creep * (1 - Math.exp(-Math.max(0, k - 1)))
+  return {pos: mixP(a.pos, to, go * e), look: mixP(a.look, to, ease(Math.min(1, k * 1.8))), fov: mix(a.fov, a.fov * WAY_IN.zoom, e) * on}
+}
+/** the first picture after the cut goes on the way the push was going: wider, and closing to its own width */
+export const landing = (fov: number, t: number): number => fov * (1 + WAY_IN.carry * (1 - clamp(t / WAY_IN.land)) ** 2)
+
+type Own = (s: Record<string, number>) => number
+/** what is tight in an act, by the numbers it already keeps (0 … 1) */
+const TIGHT: Partial<Record<Act3dState['kind'], Own>> = {
+  carry: s => Math.abs(s.tilt!) / 0.62, sneak: s => s.doubt!, face: s => s.doubt!, run: s => (1 - s.breath!) * 0.7, frisk: s => 1 - s.breath!,
+}
+/** how tight the moment is: near the goal, near the end of the time, or in the thing itself */
+export function tense(s: Act3dState, meter: number): number {
+  if (s.done) return 0
+  const left = s.limit > 0 ? s.limit - s.t : Infinity, own = TIGHT[s.kind]?.(s as unknown as Record<string, number>) ?? 0
+  return clamp(Math.max((meter - 0.7) / 0.3 * 0.75, left < 10 ? (10 - left) / 10 : 0, Number.isFinite(own) ? own : 0))
+}
+/** the act's lens under that: a little closer, a little narrower, and breathing. He, the ground and the controls stay where they are */
+export function leaned(c: ArenaCam, k: number, t: number): ArenaCam {
+  if (k <= 0) return c
+  const d = 0.06 * k, sway = Math.max(0, k - 0.35), du = Math.sin(t * 1.9) * 0.022 * sway, dy = Math.sin(t * 2.7 + 1) * 0.014 * sway
+  return {...c, at: {u: mix(c.at.u, c.look.u, d) + du, y: mix(c.at.y, c.look.y, d) + dy, v: mix(c.at.v, c.look.v, d)}, fov: c.fov * (1 - 0.07 * k)}
+}

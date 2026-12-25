@@ -24,6 +24,13 @@
 .near { position: relative; inset-block-start: max(0px, min(3cqh, calc((100cqh - 100cqw / var(--aspect)) / 2))); inline-size: min(100cqw, calc(100cqh * var(--aspect))); aspect-ratio: var(--aspect); touch-action: none; }
 .veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--lg-navy) 6%, color-mix(in srgb, var(--lg-navy) 88%, transparent) 34%, transparent 68%); animation: fade .35s both; }
 @keyframes fade { from { opacity: 0; } }
+/* THE WAY IN (lib/life/hood/acts3d/entry.ts): while the lens goes into the thing the picture is alone; the close-up opens out of
+   it on the same movement (still a little too near, settling), and the card comes last */
+.veil, .intro { transition: opacity .28s ease-out; }
+.shell[data-arriving] :is(.veil, .intro) { opacity: 0; animation: none; transition: none; }
+.shell[data-into] .field { animation: into 1.05s both; }
+.shell[data-into] :is(.veil, .intro) { animation-delay: .8s; }
+@keyframes into { 0%, 46% { opacity: 0; transform: scale(1.2); animation-timing-function: cubic-bezier(.15, .7, .2, 1); } 62% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 
 .icon {
   flex: none; inline-size: 48px; block-size: 48px; display: grid; place-items: center; padding: 0;

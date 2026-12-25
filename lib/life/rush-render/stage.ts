@@ -82,6 +82,7 @@ import {inStand as inGround, standHeight, underRoar} from '@/lib/life/hood/place
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
+import {landing, push, swing, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
 import {onStage, toLocal} from '@/lib/life/hood/acts3d'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
@@ -131,7 +132,7 @@ import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, po
 import {chalkMaterial, chalkRing} from './look/guide'
 
 export type Quality = 'high' | 'lite'
-export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+export type View = {/** a close-up is opening over the street: the lens goes into the thing in front of him first (acts3d/entry.ts) */ into?: boolean; hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
   relations?: Readonly<Record<string,unknown>>
   lens?: 'corner' | null
@@ -1182,6 +1183,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const seeThrough: THREE.Object3D[] = []
   /** an act's place is up before its people are shown: which act, how long is left to wait, frames it has been whole */
   let setOf = '', setWait = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
+  /** something of the act's set is still being compiled off the camera (or none of it is there yet) */
+  const setHalf = (): boolean => { let half = false, any = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh) { any = true; if (!o.layers.isEnabled(0)) half = true } }); return half || !any }
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
@@ -1616,6 +1619,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let poleDodge = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
+  let wayAt: import('../hood/acts3d/types').Anchor | 'near' | undefined, swingOf: {t: number; from: WayLens} | null = null, pushIn: {t: number; from: WayLens; to: P3} | null = null, landT: number | null = null /* the way into an act and through its film (acts3d/entry.ts) */
+  const plainP = (v: {x: number; y: number; z: number}): P3 => ({x: v.x, y: v.y, z: v.z})
   let filmOn: {who: string | null} | null = null /* whom, or what, a shot at home is on: told at its cut */
   let mast: FloodMast | null = null, mastOn = false
   let filmSide = 0, filmRaw: import('../hood/film').FilmCam | null = null
@@ -2055,8 +2060,21 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       return {...f, cam: spin(f.cam, filmSide), hero: {...H, face: H.pose.speed ? H.face : H.face - filmSide}}
     })(level.hood ? view.film ?? null : null)
     if (mast) { if (!mast.root.parent) scene.add(mast.root); if (mastOn && film?.flood !== undefined) mast.light(film.flood); else mast.root.visible = false }
-    const af = level.hood && !film ? view.arena ?? null : null
-    arena?.update(af, dt, warmOn); if (!af) setOf = ''
+    // THE WAY INTO AN ACT (acts3d/entry.ts): one that stands in another place is entered through the thing in front of him.
+    // The street stays in the picture while the lens goes into it; the act and its film wait for that (af.hold)
+    const actNow = level.hood && !film ? view.arena ?? null : null, wayTo = actNow?.anchor ?? (view.into && !film ? 'near' : undefined)
+    if (wayTo !== wayAt) { wayAt = wayTo; swingOf = null; pushIn = null
+      if (wayTo && !actNow?.still) { const from: WayLens = {pos: {...plainP(camPos)}, look: {...plainP(camLook)}, fov: cam.fov}
+        if (!actNow || Math.hypot(actNow.anchor.x - sim.x, actNow.anchor.z - sim.z) > WAY_IN.far) { if (actNow) void arena?.soon(actNow.scene.k)
+          // whoever he stands before, else what is right in front of him
+          let to: P3 = {x: hero.position.x + Math.sin(sim.heading) * 2.2, y: hero.position.y + (child ? 0.95 : 1.3), z: hero.position.z + Math.cos(sim.heading) * 2.2}, best = 3.6
+          for (const f of named.values()) { if (f === hero || !f.visible) continue; const d = Math.hypot(f.position.x - hero.position.x, f.position.z - hero.position.z); if (d < best) { best = d; to = {x: f.position.x, y: f.position.y + 1.25, z: f.position.z} } }
+          pushIn = {t: 0, from, to} } else swingOf = {t: 0, from} } }
+    if (pushIn && !actNow) pushIn.t = Math.min(WAY_IN.push, pushIn.t + dt) // (a close-up lies over the picture: the lens stays in the thing until it is left)
+    if (pushIn && actNow) { pushIn.t += dt; if (actNow.hold) actNow.hold.on = true; // (the other side is built while the lens is on its way; if it is not there yet the lens creeps on in, and never opens on half a place)
+      if (pushIn.t >= WAY_IN.push && (!setHalf() || pushIn.t >= WAY_IN.push + WAY_IN.wait)) { pushIn = null; landT = 0 } }
+    const af = pushIn ? null : actNow
+    arena?.update(pushIn && actNow ? actNow : af, dt, warmOn); if (!af) setOf = ''
     { const fl = af && arena ? arena.floor(af) : null; if (fl !== actFloor) { actFloor = fl; for (const x of standers) stood.delete(x) } }
     // the act's own ground is his while he plays it: no parked car, cart or passer-by between the lens and the game
     if (af?.act !== stagedAct || af?.anchor !== stagedAt) { stagedAct = af?.act; stagedAt = af?.anchor; const an = af?.anchor, k = af?.scene.k ?? 'kick'
@@ -2228,7 +2246,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       // in half a set (his mother sat at no table in the first picture, 24.12.2026); four seconds at most, once an act;
       // and whoever has a face of her own is not shown in another's while hers is on its way
       if (af.act !== setOf) { setOf = af.act; setWait = 4; setCalm = 0 }
-      if (setWait > 0) { let half = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh && !o.layers.isEnabled(0)) half = true })
+      if (setWait > 0) { let half = setHalf()
         for (const c of wa.cast) { const f = c.who === 'mum' || c.who === 'elder' ? named.get(c.who) : null; if (f && troupe?.coming(f)) half = true }
         setWait -= dt; setCalm = half ? 0 : setCalm + 1; if (setCalm > 5) setWait = 0
         if (af.hold) af.hold.on = half && setWait > 0
@@ -2407,10 +2425,19 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const c = arena.cam(af), k = Math.min(1, dt * c.rate)
       // the end stands out past the city: cut to it, not flown to
       // (and a film's cut is a cut: the first picture after one is there at once)
-      const cutTo = c.rate >= 500 || filmed; filmed = c.rate >= 500
-      if (cutTo || camPos.distanceToSquared(c.pos) > 2500) { /* between two shots of the act's film too: a look that has just come goes on there, and nobody changes his face while he is watched */ if (!cutTo || !wasFilm || camPos.distanceToSquared(c.pos) > 0.12 || camLook.distanceToSquared(c.look) > 0.2) troupe?.cut(); camPos.copy(c.pos); camLook.copy(c.look); cam.fov = c.fov; wasFilm = cutTo } else { wasFilm = false; camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k }
+      const shotNow = c.rate >= 500, turned = shotNow !== filmed, here = {pos: plainP(c.pos), look: plainP(c.look), fov: c.fov}
+      // between the film and the lens he plays through nothing is cut: the one goes on into the other (entry.ts → swing)
+      if (turned && !af.still && landT !== 0 && camPos.distanceToSquared(c.pos) < 2500) { landT = null; swingOf = {t: 0, from: {pos: {...plainP(camPos)}, look: {...plainP(camLook)}, fov: cam.fov}} }
+      const cutTo = shotNow || filmed; filmed = shotNow
+      if (landT !== null) { landT += af.hold?.on ? 0 : dt; if (landT >= WAY_IN.land) landT = null; else c.fov = landing(c.fov, landT) }
+      if (swingOf && !af.hold?.on) { swingOf.t += dt; const v = swing(swingOf.from, here, plainP(hero.position), swingOf.t / WAY_IN.swing); camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; wasFilm = shotNow; if (swingOf.t >= WAY_IN.swing) swingOf = null }
+      else if (swingOf) { /* his place is still going up: the lens stays where it was */ }
+      else if (cutTo || camPos.distanceToSquared(c.pos) > 2500) { /* between two shots of the act's film too: a look that has just come goes on there, and nobody changes his face while he is watched */ if (!cutTo || !wasFilm || camPos.distanceToSquared(c.pos) > 0.12 || camLook.distanceToSquared(c.look) > 0.2) troupe?.cut(); camPos.copy(c.pos); camLook.copy(c.look); cam.fov = c.fov; wasFilm = cutTo } else { wasFilm = false; camPos.lerp(c.pos, k); camLook.lerp(c.look, k); cam.fov += (c.fov - cam.fov) * k }
       if (Math.hypot(c.pos.x - sim.x, c.pos.z - sim.z) > 200) actFar = true
       cam.position.copy(camPos); cam.lookAt(camLook)
+    } else if (pushIn) {
+      const v = push(pushIn.from, pushIn.to, pushIn.t / WAY_IN.push)
+      camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (actFar) {
       // and cut back to him in the street
       actFar = false; camPos.set(sim.x + 0.4, 2, sim.z + 4); camLook.set(sim.x, 1.4, sim.z - 6); cam.position.copy(camPos); cam.lookAt(camLook); troupe?.cut()

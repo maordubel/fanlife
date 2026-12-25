@@ -25,7 +25,7 @@ const BUTTONS_KEY = 'fanlife.life.acts.buttons.v1'
 
 /** two thoughts in one line are two lines when they do not fit: the point between them never hangs at a line's edge */
 const lined = (t: string, max: number) => (t.length > max && t.includes(' · ') ? t.split(' · ').map(x => <span key={x}>{x}</span>) : t)
-export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, band, streak = 0, outcome, canRetry, reduced = false, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, line, controls, onControl, gesture = false, keyOf = k => k, hintKey}: {
+export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, band, streak = 0, outcome, canRetry, reduced = false, playfield, tapLabel, onTap, onRetry, onContinue, onLeave, hint, line, controls, onControl, gesture = false, keyOf = k => k, hintKey, arriving = false, into = false}: {
   w: W; act: ActId; stage?: ActStage; flow: ReturnType<typeof useActFlow>; hud: ShellHud; cue: Cue
   /** the line is worth reading now (the first ball, his turn, a choice); else the picture is left alone */
   teach: boolean
@@ -37,6 +37,8 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   line?: string | null
   /** his hand on the picture is the whole game (ActCard): its buttons come only with "Play with buttons" */
   gesture?: boolean
+  /** the lens is still on its way into the act (entry.ts): the picture is alone, the card comes with the place */ arriving?: boolean
+  /** a close-up opens out of the thing the street's lens has just gone into */ into?: boolean
   controls: readonly GlassControl[]; onControl: (id: string, on: boolean, cancelled?: boolean) => void
 }) {
   const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
@@ -60,7 +62,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   const down = useRef(new Set<string>()), ids = shown.map(c => c.id).join(' ')
   useEffect(() => { const here = ids.split(' '); for (const id of down.current) if (!here.includes(id)) { down.current.delete(id); onControl(id, false, true) } }, [ids]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section className={css.shell} data-read={phase === 'intro' || phase === 'result' ? '' : undefined} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} aria-label={title}>
+    <section className={css.shell} data-read={phase === 'intro' || phase === 'result' ? '' : undefined} data-life="hood-act" data-glass="true" data-paused={flow.paused} data-act={act} data-phase={phase} data-done={phase === 'result'} data-tier={outcome?.tier} data-reduced={reduced} data-buttons={buttons} data-arriving={arriving || undefined} data-into={(into && !reduced && phase === 'intro') || undefined} aria-label={title}>
       <div className={css.field} data-life="act-field">
         {playfield}
       </div>
