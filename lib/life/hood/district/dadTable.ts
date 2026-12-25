@@ -8,7 +8,7 @@ import type {Terrace} from './streetSeats'
 
 type V = {x: number; z: number}
 /** half the way between the two chairs; `door` keeps the way out of the house free; `reach` is how far from his spot it may stand */
-export const TABLE = {half: 0.62, door: 1.7, reach: 7} as const
+export const TABLE = {half: 0.62, door: 1.7, reach: 7, /** nobody who walks comes nearer its middle than this */ round: 1} as const
 export type DadTable = {terrace: Terrace; dad: V & {face: number}; friend: V & {face: number}; watcher: (V & {face: number}) | null}
 
 /** the nearest free place to where he stood: both chairs, the table and a step round it on open pavement, clear of the door */
@@ -30,11 +30,17 @@ export function dadTable(o: {dad: V; door: V; ok: (x: number, z: number) => bool
 
 /** where he stands once he is up: beside his chair on the boy's side, then up to 1.5 m nearer him, never through the table */
 export function upFrom(seat: V & {face: number}, boy: V, reach: number): V {
-  const fx = Math.sin(seat.face), fz = Math.cos(seat.face), side = (boy.x - seat.x) * fz - (boy.z - seat.z) * fx >= 0 ? 1 : -1
-  const at = {x: seat.x + fz * 0.8 * side, z: seat.z - fx * 0.8 * side}, d = Math.hypot(boy.x - at.x, boy.z - at.z)
+  const at = besideSeat(seat, boy), d = Math.hypot(boy.x - at.x, boy.z - at.z)
   if (d > 3.6 || d < 0.01) return at
   const go = Math.max(0, Math.min(1.5, d - reach)), to = {x: at.x + (boy.x - at.x) / d * go, z: at.z + (boy.z - at.z) / d * go}
-  const c = {x: seat.x + fx * TABLE.half, z: seat.z + fz * TABLE.half}
+  const c = tableOf(seat)
   for (let k = 1; k <= 6; k++) if (Math.hypot(at.x + (to.x - at.x) * k / 6 - c.x, at.z + (to.z - at.z) * k / 6 - c.z) < 0.7) return at
   return to
+}
+/** the middle of the table he sits at */
+export const tableOf = (seat: V & {face: number}): V => ({x: seat.x + Math.sin(seat.face) * TABLE.half, z: seat.z + Math.cos(seat.face) * TABLE.half})
+/** on his feet beside his chair, on the side of whoever he gets up for */
+export function besideSeat(seat: V & {face: number}, to: V): V {
+  const fx = Math.sin(seat.face), fz = Math.cos(seat.face), side = (to.x - seat.x) * fz - (to.z - seat.z) * fx >= 0 ? 1 : -1
+  return {x: seat.x + fz * 0.85 * side, z: seat.z - fx * 0.85 * side}
 }

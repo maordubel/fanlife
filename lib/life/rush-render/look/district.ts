@@ -10,6 +10,7 @@ import {kioskDog} from './kioskDog'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {ImprovedNoise} from 'three/examples/jsm/math/ImprovedNoise.js'
 import {SimplifyModifier} from 'three/examples/jsm/modifiers/SimplifyModifier.js'
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -1919,20 +1920,25 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   })
   // the café's table: chairs, table, umbrella, towels: one thing, one fate (whole)
   whole(() => {
-  const chair = (list: Put[]) => batch(G, keep, new THREE.BoxGeometry(1, 1, 1), std(old ? '#6a4a30' : '#ece9e2'), list, !x.lite, 'district-seat')
-  const chairBoxes = chair(chairs)
+  // the drawn chair has a seat, a back and four legs (a solid box read as a crate he sat in)
+  const chairGeo = () => mergeGeometries([[1, 0.05, 0.92, 0, 0.01, 0.04], [1, 0.12, 0.06, 0, 0.44, -0.47], ...[-0.42, 0, 0.42].map(u => [0.09, 0.42, 0.05, u, 0.22, -0.47]),
+    ...[-0.44, 0.44].flatMap(u => [-0.46, 0.44].map(v => [0.09, 0.5, 0.08, u, -0.25, v]))].map(([w, h, l, cx, cy, cz]) => new THREE.BoxGeometry(w, h, l).translate(cx!, cy!, cz!)))!
+  const chair = (list: Put[]) => batch(G, keep, chairGeo(), std(old ? '#6a4a30' : '#ece9e2'), list, !x.lite, 'district-seat')
   realPieces(G, keep, chairId, chair(beach), beach, 'district-seat', {shadow: !x.lite})
   // the bistro table: a round top on one stem and a weighted foot (a unit tall, scaled to the café's 0.74 m), the top wood
   // before 1990 and white enamel after, the stem dark metal
   const top = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 20).translate(0, 0.475, 0), foot = new THREE.CylinderGeometry(0.26, 0.3, 0.03, 16).translate(0, -0.485, 0)
-  const drawn = batch(G, keep, top, std(old ? '#7a5a3c' : '#eeebe4', {roughness: old ? 0.6 : 0.35}), tables, !x.lite, 'district-cafe-table')
-  drawn.push(...batch(G, keep, new THREE.CylinderGeometry(0.045, 0.05, 0.95, 8), std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-stem'))
-  drawn.push(...batch(G, keep, foot, std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-foot'))
+  const topMat = std(old ? '#7a5a3c' : '#eeebe4', {roughness: old ? 0.6 : 0.35}), iron = std('#2b2f36', {metalness: 0.6, roughness: 0.4}), stem = new THREE.CylinderGeometry(0.045, 0.05, 0.95, 8)
   // the real tables (street.json: set-cafe, set-tavli): marble and iron with the cups on it, and where two sit, a backgammon board
   const board = (q: Spot & {pair: boolean; board?: true}) => !!q.board || q.pair && byPlace(q, 5) < (x.town === 'ath' ? 0.5 : 0.35)
-  void Promise.all([[false, 'cafe'], [true, 'tavli']].map(([b, use]) => { const l = laid.filter(q => board(q) === b); return !l.length || THINGS.stand(use as 'cafe', l.map(q => ({x: q.x, z: q.z, ry: (q.ry ?? 0) + (b ? Math.PI / 2 : 0)}))) })).then(ok => {
-    if (ok.every(Boolean)) for (const o of [...chairBoxes, ...drawn]) o.removeFromParent()
-    else realPieces(G, keep, chairId, chairBoxes, chairs, 'district-seat', {shadow: !x.lite}) })
+  for (const b of [false, true]) { const l = laid.filter(q => board(q) === b), by = (p: Put) => l.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 0.9), mine = chairs.filter(by), tops = tables.filter(by); if (!l.length) continue
+    const boxes = chair(mine), drawn = [...batch(G, keep, top, topMat, tops, !x.lite, 'district-cafe-table'), ...batch(G, keep, stem, iron, tops, false, 'district-cafe-stem'), ...batch(G, keep, foot, iron, tops, false, 'district-cafe-foot')]
+    const use = b ? 'tavli' : 'cafe', field = THINGS.field
+    // the drawn ones stay under the sitters until the real ones are on the picture, never only until their file is in: for
+    // some seconds in between people sat on nothing (25.12.2026)
+    void THINGS.stand(use, l.map(q => ({x: q.x, z: q.z, ry: (q.ry ?? 0) + (b ? Math.PI / 2 : 0)}))).then(ok => {
+      if (ok) field.whenDrawn('set-' + use, () => { for (const o of [...boxes, ...drawn]) o.removeFromParent() })
+      else realPieces(G, keep, chairId, boxes, mine, 'district-seat', {shadow: !x.lite}) }) }
   // the grown-ups' own things on Dad's table (rule life-tarantino-law): two SUNNYs and a pack of MAVRO,
   // on the free side of the board. A child's day has them in the picture and never in his hands
   for (const q of laid) if (q.board) { const ry = (q.ry ?? 0) + Math.PI / 2, c = Math.cos(ry), s = Math.sin(ry), on = (id: 'sunny-bottle' | 'mavro-pack', u: number, v: number, turn: number) =>
