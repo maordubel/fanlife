@@ -22414,7 +22414,6 @@
 "hood.wear.store": "Στο κατάστημα FAN LIFE. {n} κέρματα.",
 "hood.wear.try": "Το δοκιμάζεις.",
 "hood.wear.rail": "Η κρεμάστρα",
-"hood.wear.new": "Καινούργιο στην ντουλάπα σου",
 "hood.wear.none.top": "Διάλεξε μπλούζα",
 "hood.wear.none.bottom": "Διάλεξε παντελόνι",
 "hood.wear.none.shoes": "Διάλεξε παπούτσια",
@@ -22451,5 +22450,12 @@
 "hood.wear.satchel": "Τσάντα ώμου",
 "hood.wear.headphones": "Ακουστικά",
 "hood.wear.pouch": "Τσαντάκι μέσης",
-"hood.wear.crossbody": "Τσαντάκι στήθους"
+"hood.wear.crossbody": "Τσαντάκι στήθους",
+"hood.wear.from.sailor": "«Οι ίδιες ρίγες με τη φωτογραφία. Έλα, φόρα την.»",
+"hood.wear.from.high": "«Του αδερφού μου. Του είναι μικρά, κρίμα να πεταχτούν.»",
+"hood.wear.from.cargo": "«Τσέπες για τα πάντα. Θα σου χρειαστούν.»",
+"hood.wear.from.beanie": "«Πάρ’ τον. Ο πρώτος στη σειρά πάντα κρυώνει.»",
+"hood.wear.from.windbreaker": "«Φυσάει σ’ αυτόν τον δρόμο. Πάρ’ το, έχω δύο.»",
+"hood.wear.from.denim": "«Έβαλε και το μπουφάν. Σε συμπάθησε.»",
+"hood.wear.from.bomber": "«Όποιος έχει δική του θέση θέλει κι ένα μπουφάν της προκοπής.»"
 }

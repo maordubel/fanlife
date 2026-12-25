@@ -22414,7 +22414,6 @@
 "hood.wear.store": "בחנות FAN LIFE. {n} מטבעות.",
 "hood.wear.try": "אתה מודד את זה.",
 "hood.wear.rail": "קולב הבגדים",
-"hood.wear.new": "חדש בארון שלך",
 "hood.wear.none.top": "בחר חולצה",
 "hood.wear.none.bottom": "בחר מכנסיים",
 "hood.wear.none.shoes": "בחר נעליים",
@@ -22451,5 +22450,12 @@
 "hood.wear.satchel": "תיק צד",
 "hood.wear.headphones": "אוזניות",
 "hood.wear.pouch": "פאוץ׳",
-"hood.wear.crossbody": "תיק חזה"
+"hood.wear.crossbody": "תיק חזה",
+"hood.wear.from.sailor": "“אותם פסים כמו בתמונה. תלבש.”",
+"hood.wear.from.high": "“של אחי. עליו זה קטן, ולזרוק חבל.”",
+"hood.wear.from.cargo": "“כיסים לכל דבר. עוד תצטרך אותם.”",
+"hood.wear.from.beanie": "“קח. לראשון בתור תמיד קר.”",
+"hood.wear.from.windbreaker": "“בדרך הזאת יש רוח. קח, יש לי שניים.”",
+"hood.wear.from.denim": "“הוא הוסיף את הז׳קט. מצאת חן בעיניו.”",
+"hood.wear.from.bomber": "“למי שיש כיסא משלו מגיע ז׳קט כמו שצריך.”"
 }
