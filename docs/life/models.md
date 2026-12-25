@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-401 models. 91 of them are named by no file of the game's code: the first place to look for something new.
+407 models. 91 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -136,7 +136,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +14 |
-| `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +16 |
+| `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +18 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
 | `scans/ath/ath-graffiti-row` | place, scan, graffiti, row | any | panathinaikos | 17987 | 398 | 30.44 · 7.06 · 4.54 | scans |
 | `scans/ath/ath-hydrant-faded` | dress, scan, hydrant, faded | any | panathinaikos | 944 | 43 | 0.25 · 0.62 · 0.2 | scans |
@@ -175,7 +175,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/plants-pots` | plants, balcony, pavement | any | every club | 11999 | 792 | 1.33 · 0.95 · 0.91 | things |
 | `studio/street/plants-tins` | plants, balcony, pavement | any | every club | 12999 | 887 | 0.97 · 0.69 · 0.62 | things |
 | `studio/street/pole` | pole, pavement | any | every club | 1674 | 408 | 2.83 · 9.4 · 1.24 | chapter1993cup, flight, era +5 |
-| `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, bus, types +10 |
+| `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, bus, types +9 |
 | `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | HoodHost, journey, studio +5 |
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
 | `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
@@ -348,23 +348,29 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/home-flat` | room, home, walls | any | every club | 96940 | 959 | 10.98 · 2.98 · 13.48 | shopSet |
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
-| `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +15 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +183 |
+| `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +16 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +184 |
 
 ## Grounds
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `blender/ground/floodlight-head` | stadium, floodlight, lamp, terrace | any | every club | 654 | 49 | 1.04 · 1.06 · 1 | district |
-| `bloomfield/inside-seats` | stadium, stand, terrace, pitch, floodlight, matchday | any | hapoel-tel-aviv | 71738 | 1330 | 162.08 · 39.85 · 159.6 | bloomfieldAsset, bloomfieldOld |
-| `bloomfield/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, chant | any | hapoel-tel-aviv | 59740 | 1047 | 165.67 · 40.07 · 159.6 | bloomfieldAsset, bloomfieldOld |
-| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 230 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +46 |
-| `bloomfield/outside` | stadium, gate, matchday, approach | any | hapoel-tel-aviv | 45964 | 845 | 102.05 · 39.94 · 97.82 | hta-canon, chapter1996army, chapter2000double +18 |
+| `bloomfield/inside-seats` | stadium, stand, terrace, pitch, floodlight, matchday | any | hapoel-tel-aviv | 76518 | 1424 | 181 · 45.82 · 275.23 | bloomfieldAsset, bloomfieldOld |
+| `bloomfield/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, chant | any | hapoel-tel-aviv | 62322 | 1103 | 184.58 · 45.82 · 275.23 | bloomfieldAsset, bloomfieldOld |
+| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 234 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +46 |
+| `bloomfield/outside` | stadium, gate, matchday, approach | any | hapoel-tel-aviv | 46062 | 852 | 102.05 · 39.94 · 97.82 | hta-canon, chapter1996army, chapter2000double +18 |
 | `games/crowd-00s` | crowd, supporters, terrace, matchday, instanced | 1995–2014 | every club | 5117 | 115 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-20s` | crowd, supporters, terrace, matchday, instanced | 2015– | every club | 5119 | 113 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
-| `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, hands, level +4 |
-| `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | hush, set, turn +1 |
+| `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, hands, level +3 |
+| `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | hush, set, turn +4 |
+| `goumas/inside-seats` | stadium, stand, seats, pitch, floodlight, matchday, away | 1998–2003 | aek-athens | 75234 | 1501 | 1793.56 · 216.22 · 2889.44 | bloomfieldAsset, bloomfieldOld |
+| `goumas/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, away | 1979–1997 | aek-athens | 48594 | 945 | 1793.56 · 216.22 · 2889.44 | bloomfieldAsset, bloomfieldOld |
+| `karaiskakis/inside-seats` | stadium, stand, seats, roof, pitch, matchday, away | 2004– | olympiacos | 98096 | 1906 | 211.48 · 36.9 · 172.56 | bloomfieldAsset, bloomfieldOld |
+| `leoforos/inside-seats` | stadium, stand, seats, pitch, floodlight, matchday | 2001– | panathinaikos | 118766 | 2318 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
+| `leoforos/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday | –2000 | panathinaikos | 45206 | 863 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
+| `leoforos/outside` | stadium, gate, wall, matchday, approach | any | panathinaikos | 12508 | 230 | 171.27 · 31.05 · 116.33 | hta-canon, chapter1996army, chapter2000double +18 |
 | `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 8288 | 256 | 43.7 · 11.53 · 45.94 | hallAsset |
 
 ## The games
@@ -445,7 +451,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `fauna/kiosk-dog` | dog, animal, kiosk | any | every club | 1950 | 289 |  | flight, matchday, kioskDog |
-| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 598 |  | HoodHost, pets, hands +2 |
+| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 598 |  | HoodHost, pets, outdoorAds +3 |
 | `pets/tul` | dog, animal, companion | any | every club | 13904 | 495 |  | HoodHost, pets, petBody +1 |
 | `studio/small/cat-black` | cat, animal, alley | any | every club | 4687 | 475 | 0.51 · 0.56 · 0.74 | things |
 | `studio/small/cat-tabby` | cat, animal, alley | any | every club | 2724 | 584 | 0.14 · 0.3 · 0.59 | things |

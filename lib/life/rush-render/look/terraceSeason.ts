@@ -1,3 +1,5 @@
+import {boardAds} from '@/lib/life/outdoorAds'
+import {outdoorPaper, outdoorQuads, upright, type Hung} from './outdoorPrint'
 import {headFont} from '../../type'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import * as T from 'three'
@@ -5,6 +7,10 @@ import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
 import type {StandCtx} from './stand'
 import {oldBowl} from './bloomfieldOld'
+import {rivalGround} from '@/lib/life/hood/rivals/ground'
+import {groundTonight} from './groundTonight'
+import {leoforosBowl} from './leoforosBowl'
+import {rivalBowl} from './rivalBowl'
 import {terracePeople, type TerraceSpot} from './terracePeople'
 
 type Zone = 0 | 1 | 2
@@ -396,9 +402,10 @@ export function terraceSeason(c: StandCtx) {
 
   const fill=keep(new T.DirectionalLight('#e7efff',1.72));fill.position.set(6,14,-20)
   let epoch=-1
-  // old Bloomfield, measured and modelled (look/bloomfieldOld.ts): once its bowl is up, nothing of the ground is drawn here
+  // old Bloomfield and Leoforos, measured and modelled (look/bloomfieldOld.ts, look/leoforosBowl.ts): once its bowl is up, nothing of the ground is drawn here
   // but the people, the grass and the way in; until then, and if it never arrives, the ground drawn in code stands
-  const old=READY.stand&&c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):null
+  const home=!READY.stand?null:c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):c.pilotClub==='panathinaikos'?leoforosBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):rivalGround(c.pilotClub)?rivalBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]},rivalGround(c.pilotClub)!):null
+  const old=home&&c.awayAt?groundTonight(home,{scene,plan:p,lite,night:c.night,keep},c.awayAt):home
   let real=false
   const athens=c.pilotClub==='panathinaikos'
   const made=READY.stand&&!!venueSigns(c.pilotClub).club
@@ -520,19 +527,30 @@ export function terraceSeason(c: StandCtx) {
     }
   }
   /** the rebuilt ground's two scoreboards, one over each goal's stand (owner; rule life-bloomfield-before-the-rebuild: before
-   *  the rebuild the one board stood at the halfway line). A dark screen in a pale frame, nothing written on it */
+   *  the rebuild the one board stood at the halfway line). A dark screen in a pale frame, an advert of our own on it between the matches */
+  const adPapers=new Map<boolean,T.MeshStandardMaterial>(), adUp=new Set<T.Mesh>(); let adsGone=false; keep({dispose:()=>{adsGone=true}})
+  /** our own products: one mesh a call, blank until the sheet is there; `lit` for a screen */
+  function hoardings(hung:readonly Hung[],lit:boolean){
+    let paper=adPapers.get(lit); if(!paper){paper=outdoorPaper({lite,ink:c.pilotClub==='hapoel-tel-aviv'?null:red,keep,alive:()=>!adsGone,glow:lit?.8:0,shown:()=>{for(const m of adUp)m.visible=true}});adPapers.set(lit,paper)}
+    const m=new T.Mesh(outdoorQuads(hung,.02),paper);m.name='terrace-ads';m.visible=!!paper.map;adUp.add(m);root.add(m)
+  }
   function newBoards(){
+    const screens:Hung[]=[]
     const g=c.plan.pitch, mid=(g.z0+g.z1)/2
     const at:[number,number,number][]=endView?[[0,g.z1-104-46,0]]:[[-93,mid,pi/2],[93,mid,-pi/2]]
     for(const [x,z,ry] of at){
       part('block',x,floor+24.5,z,15.4,7.4,.7,steel,0,ry)
       part('block',x+Math.sin(ry)*.4,floor+24.5,z+Math.cos(ry)*.4,14.6,6.6,.2,soot,0,ry)
       for(const s of [-1,1])part('block',x+Math.cos(ry)*s*5.5,floor+14,z-Math.sin(ry)*s*5.5,.5,14,.5,steel,0,ry)
+      screens.push(upright(screens.length?'roof-offsides':'roof-fan',x+Math.sin(ry)*.51,floor+21.3,z+Math.cos(ry)*.51,ry,14.4,6.4))
     }
+    hoardings(screens,true)
   }
   function dress(mode:number) {
     for(const child of root.children) if(child instanceof T.InstancedMesh) child.dispose()
     for(const m of flags)m.geometry.dispose()
+    for(const m of adUp)m.geometry.dispose()
+    adUp.clear()
     for(const child of [...plainRoot.children]){const m=child as T.InstancedMesh;m.geometry.dispose();m.dispose();plainRoot.remove(m)}
     crowd.length=0;root.clear();flags.length=0;seed=athens?1319:591;epoch=mode
     const modern=mode===4 && !athens, seats=mode>=2, tilt=modern?.49:.409
@@ -565,8 +583,10 @@ export function terraceSeason(c: StandCtx) {
     for(let k=0;k<19;k++){
       const x=(k-9)*5.84
       part('block',x,floor+1.04,far+.7,5.75,1.18,.08,modern?soot:k%2?red:ivory)
-      for(let j=0;j<7;j++)part(modern?'lamp':'block',x-1.6+j*.55,floor+1.04,far+.77,.25,.48,.06,modern?(k%3?ivory:red):k%2?ivory:red,0,0,-.29)
     }
+    // our own products on them (lib/life/outdoorAds.ts), and on the rebuilt ground's two screens
+    const adYear=c.calendar?.()??2010, ads=boardAds(adYear)
+    hoardings(Array.from({length:19},(_,k)=>upright(ads[(k*5+2)%ads.length]!,(k-9)*5.84,floor+.47,far+.75,0,5.6,1.12)),false)
     // Fences stopped at the touchline in the concrete era.
     if(!seats){
       for(const z of [pitch.z1+1.6,pitch.z0-1.6]){

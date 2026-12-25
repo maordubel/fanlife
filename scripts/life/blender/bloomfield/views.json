@@ -1,0 +1,11 @@
+{
+ "west": {"ref": "t040.png", "pos": [37, 1.6, 0.2], "yaw": -1.5708, "pitch": 0.09, "roll": -0.03, "f": 1.24},
+ "west-north": {"ref": "t048.png", "view": "family", "pos": [37, 1.6, 0.2], "yaw": -1.02, "pitch": 0.09, "roll": -0.03, "f": 1.24},
+ "north": {"ref": "t055.png", "view": "family", "pos": [37, 1.6, 0.2], "yaw": -0.499, "pitch": 0.05, "roll": -0.02, "f": 1.24},
+ "north-east": {"ref": "t060.png", "view": "family", "pos": [37, 1.6, 0.2], "yaw": 0.0716, "pitch": 0.05, "roll": -0.02, "f": 1.24},
+ "board": {"ref": "t097.png", "pos": [41.5, 1.85, 0.5], "yaw": 1.5708, "pitch": 0.419, "f": 1.24},
+ "canopy": {"ref": "t005.png", "pos": [39.2, 1.75, -5], "yaw": 2.46, "pitch": 0.22, "roll": 0.0, "f": 1.24},
+ "south-east": {"ref": "t016.png", "pos": [38, 1.7, -1.9], "pitch": 0.12, "roll": 0, "f": 1.24, "yaw": 3.1},
+ "south": {"ref": "t020.png", "pos": [38, 1.7, -1.9], "pitch": 0.12, "roll": 0, "f": 1.24, "yaw": 3.451},
+ "south-west": {"ref": "t024.png", "pos": [38, 1.7, -1.9], "pitch": 0.12, "roll": 0, "f": 1.24, "yaw": 3.677}
+}

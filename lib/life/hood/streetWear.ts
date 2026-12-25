@@ -16,10 +16,10 @@ import {CLUB_TOWN, TOWN_PEOPLE, type LifePeople, type LifeTown} from '@/lib/life
 import {WORN_ITEMS} from '@/lib/life/rush-render/human/wornEra'
 
 /** how a person stands when nothing else has his body (rush-render/human/human.ts plays it; figure.ts for the stand-in) */
-export const IDLE_KINDS = ['weight', 'hip', 'loose', 'talk', 'crossed', 'pockets', 'behind', 'phone', 'paper', 'count', 'bounce', 'drum', 'camera', 'watch', 'point'] as const
+export const IDLE_KINDS = ['weight', 'hip', 'loose', 'talk', 'crossed', 'pockets', 'behind', 'phone', 'paper', 'count', 'bounce', 'drum', 'camera', 'watch', 'point', 'smoke', 'beer'] as const
 export type IdleKind = typeof IDLE_KINDS[number]
 /** the idles that put something in his hand */
-export const HOLDS: Readonly<Partial<Record<IdleKind, 'phone' | 'paper' | 'camera'>>> = {phone: 'phone', paper: 'paper', camera: 'camera'}
+export const HOLDS: Readonly<Partial<Record<IdleKind, 'phone' | 'paper' | 'camera' | 'cig' | 'bottle'>>> = {phone: 'phone', paper: 'paper', camera: 'camera', smoke: 'cig', beer: 'bottle'}
 
 export type Decade = '60s' | '70s' | '80s' | '90s' | '00s' | '10s' | '20s'
 export const decadeOf = (y: number): Decade => y >= 2020 ? '20s' : y >= 2010 ? '10s' : y >= 2000 ? '00s' : y >= 1990 ? '90s' : y >= 1980 ? '80s' : y >= 1970 ? '70s' : '60s'
@@ -127,6 +127,8 @@ function idleOf(r: () => number, o: {child?: boolean; year: number | null; grey:
     ? [['weight', 3], ['loose', 2], ['pockets', 2], ['talk', 2], ['bounce', 1], ['behind', 1], ['point', 1]]
     : [['weight', 3], ['hip', 2], ['loose', 2], ['talk', 3], ['crossed', 2], ['pockets', 2], ['behind', o.grey ? 3 : 1], ['paper', o.grey ? 2 : 1], ['watch', 1], ['point', 1]]
   if (!o.child && phoneIn(o.year) && o.year !== null) list.push(['phone', o.year >= 2010 ? 4 : 2])
+  // grown-ups smoke, a street full of them until the law and the years thinned it out, and some have a beer (rule life-own-products 3); never a child
+  if (!o.child) list.push(['smoke', o.year === null || o.year >= 2007 ? 1 : 3], ['beer', 1])
   return pickW(r, list) as IdleKind
 }
 
@@ -192,8 +194,12 @@ export function streetNext(recent: string[], seed: number, o: WearOpts, keep = 6
  * book's `hands`): Dad folds the paper open at the fixtures, the mate bounces a ball off the kerb, the kiosk man counts
  * the change twice, the neighbour waits on her landing; a cast book person stands the way his hands work (`motion`).
  */
-const STREET_TIC: Readonly<Record<string, IdleKind>> = {dad: 'paper', mate: 'bounce', kiosk: 'count', neighbour: 'behind'}
-const MOTION_TIC: Readonly<Record<string, IdleKind>> = {fold: 'paper', read: 'paper', write: 'paper', count: 'count', peel: 'count', tune: 'count', drum: 'drum', phone: 'phone', camera: 'camera', wait: 'crossed'}
+const STREET_TIC: Readonly<Record<string, IdleKind>> = {dad: 'paper', mate: 'bounce', kiosk: 'count', neighbour: 'behind',
+  // the grown people of the terraces and the road, as they are: a cigarette, a beer (owner, 25.12.2026)
+  yosef: 'smoke', 'shlomi-tattoo': 'smoke', 'crowd-dudu': 'beer', roma: 'beer', 'fan-azoulay': 'smoke', 'pl-stopper': 'beer',
+  // the players: the ball never still
+  'pl-winger': 'bounce', 'bb-guard': 'bounce', 'bb-centre': 'hip'}
+const MOTION_TIC: Readonly<Record<string, IdleKind>> = {fold: 'paper', read: 'paper', write: 'paper', count: 'count', peel: 'count', tune: 'count', drum: 'drum', phone: 'phone', camera: 'camera', wait: 'crossed', smoke: 'smoke', drink: 'beer'}
 export function signatureIdle(id: string, motion: string | null | undefined, year: number | null): IdleKind {
   const k = STREET_TIC[id] ?? (motion ? MOTION_TIC[motion] : undefined) ?? 'weight'
   // no mobile in a year before mobiles: he looks at his watch instead

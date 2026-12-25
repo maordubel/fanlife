@@ -8,7 +8,10 @@ export const OLYMPIACOS: CityProfile = {
   home: {id: 'nikaia', at: [37.9667, 23.6500], basis: 'design', confidence: 2, sources: [wiki('Nikaia,_Greece'), osm]},
   grounds: [
     {id: 'neo-faliro-velodrome', to: 1963, at: [37.94611, 23.66444], axis: null, shape: 'track', stands: [], confidence: 3, sources: [wiki('Karaiskakis_Stadium')]},
-    {id: 'karaiskakis', from: 1964, at: [37.94611, 23.66444], axis: null, shape: 'box', confidence: 3, sources: [wiki('Karaiskakis_Stadium'), pack('olympiacos')],
+    // two grounds on one site: the open one of 1964, east to west with a track round the grass, and the covered one of 2004, turned the other way (docs/life/athens-rivals-reference.md)
+    {id: 'karaiskakis', from: 1964, to: 2003, at: [37.94611, 23.66444], axis: 90, shape: 'track', confidence: 2, sources: [wiki('Karaiskakis_Stadium'), pack('olympiacos')],
+      stands: [{id: 'gate-7', side: null, confidence: 3, sources: [wiki('Karaiskakis_Stadium'), pack('olympiacos')]}]},
+    {id: 'karaiskakis', from: 2004, at: [37.94644, 23.66443], axis: 168, shape: 'box', confidence: 3, sources: [wiki('Karaiskakis_Stadium'), osm, pack('olympiacos')],
       stands: [{id: 'gate-7', side: null, confidence: 3, sources: [wiki('Karaiskakis_Stadium'), pack('olympiacos')]}]},
   ],
   water: [

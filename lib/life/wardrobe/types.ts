@@ -15,7 +15,7 @@ export type Hue = `#${string}` | 'club' | 'club2' | 'deep'
 export type Hues = Hue | readonly Hue[]
 
 /** the cuts of a top; the index is the shader's number (`coat.ts`), so a new cut goes at the end */
-export const TOP_CUTS = ['tee', 'stripes', 'hoops', 'check', 'floral', 'shirt', 'polo', 'track', 'bomber', 'windbreaker', 'denim', 'hoodie', 'vest', 'cardigan', 'blazer', 'training', 'bib', 'faded'] as const
+export const TOP_CUTS = ['tee', 'stripes', 'hoops', 'check', 'floral', 'shirt', 'polo', 'track', 'bomber', 'windbreaker', 'denim', 'hoodie', 'vest', 'cardigan', 'blazer', 'training', 'bib', 'faded', 'singlet'] as const
 export type TopCut = typeof TOP_CUTS[number]
 /** a cut whose arms are covered to the wrist */
 export const LONG: ReadonlySet<TopCut> = new Set(['track', 'bomber', 'windbreaker', 'denim', 'hoodie', 'cardigan', 'blazer'])
@@ -36,13 +36,13 @@ export type Piece = PieceId | readonly [PieceId, Hues, Hues?]
 export const HATS: ReadonlySet<PieceId> = new Set(['cap', 'cap-back', 'beanie'])
 /** pieces that keep the left hand busy: he does not stand with that hand in a pocket or behind him */
 export const IN_HAND: ReadonlySet<PieceId> = new Set(['tote', 'cushion', 'programmes', 'folders', 'books', 'tray', 'roller', 'travel-bag', 'megaphone', 'radio', 'newspaper'])
-export const HAND_IDLES: ReadonlySet<IdleKind> = new Set(['weight', 'talk', 'point', 'phone'])
+export const HAND_IDLES: ReadonlySet<IdleKind> = new Set(['weight', 'talk', 'point', 'phone', 'smoke', 'beer'])
 
 /** who a set fits */
 export type Wearer = 'boy' | 'girl' | 'teen' | 'man' | 'woman' | 'elder' | 'elderwoman'
 /** a shirt of the club's own archive (lib/kit/worn): this season's, one of the last few, or one from his father's drawer */
 export type KitPick = 'season' | 'recent' | 'old'
-export type Top = {cut: 'jersey'; kit: KitPick} | {cut: TopCut; a: Hues; b?: Hues; c?: Hues; sleeves?: 'short' | 'long'}
+export type Top = {cut: 'jersey'; kit: KitPick} | {cut: TopCut; a: Hues; b?: Hues; c?: Hues; sleeves?: 'short' | 'long'; /** a number on the chest and the back (the vest) */ no?: number}
 export type Bottom = {cut: BottomCut; a: Hues; b?: Hues}
 export type Group = 'named' | 'terrace' | 'street' | 'matchday'
 export type WearSet = {
@@ -69,7 +69,7 @@ export type WearSet = {
 /** a set on one person: plain colours, nothing left to choose */
 export type Outfit = {
   id: string; /** the same clothes in the same colours */ key: string
-  top: {cut: TopCut; a: string; b: string; c: string; long: boolean}
+  top: {cut: TopCut; a: string; b: string; c: string; long: boolean; no?: number}
   /** a shirt of the archive in place of the top, by the season's first year */
   kit: number | null
   bottom: {cut: BottomCut; a: string; b: string}

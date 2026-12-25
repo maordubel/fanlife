@@ -3,8 +3,8 @@
  * certain director's films). They do not exist and never will be sold; they are what the world of the game drinks, cracks and
  * argues over, from one decade to the next. One list for the script, the posters (hallAds.ts) and the 3D models.
  *
- * The line that does not bend (docs/rules/life-own-products.md): the boy never smokes and never drinks. A product marked
- * `adults` is only ever in a grown-up's hand or on a shelf; it is never a prize, a boost or the goal of a mission.
+ * The line (docs/rules/life-own-products.md): the world smokes and drinks, and from sixteen he may choose to. A product marked
+ * `adults` is never offered to him before that, and never a prize, a boost or the goal of a mission at any age.
  */
 export type ProductId = 'mavro' | 'leah' | 'sunny' | 'gate5' | 'kol' | 'lucky' | 'coach'
 export type ProductModel = 'mavro-pack' | 'leah-bottle' | 'leah-crate' | 'sunny-bottle' | 'sunny-crate' | 'gate5-seeds' | 'kol-tin' | 'lucky-box' | 'coach-ticket'
@@ -21,6 +21,8 @@ export const PRODUCTS: readonly Product[] = [
 ]
 export const productById = (id: ProductId): Product => PRODUCTS.find(p => p.id === id)!
 /** the ones a child may hold, ask for or be given */
-export const forTheBoy = (): Product[] => PRODUCTS.filter(p => !p.adults)
+/** the age from which the other two may be offered to him, as a choice he can refuse */
+export const HIS_CHOICE_FROM = 16
+export const forTheBoy = (age = 0): Product[] => PRODUCTS.filter(p => !p.adults || age >= HIS_CHOICE_FROM)
 /** a model's name for `placeProp` (look/props.ts); its files are public/life/products/<model>.glb and -m.glb */
 export const productProp = <M extends ProductModel>(m: M): `product:${M}` => `product:${m}`

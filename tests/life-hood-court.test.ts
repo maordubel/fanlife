@@ -27,7 +27,9 @@ describe('LIFE · the court (lib/life/hood/places/court.ts) — open asphalt bes
   })
   it('has the children who are always there inside its lines, and a lens that never goes into the blocks', () => {
     const kids = level.standers.filter(s => onLines(c, s.x, s.z))
-    expect(kids.length).toBe(4)
+    expect(kids.filter(k => !k.cast).length).toBe(4)
+    // and the town's basketball players, who train here (castBook.ts)
+    expect(kids.flatMap(k => k.cast ? [k.cast.id] : []).sort()).toEqual(['bb-centre', 'bb-forward', 'bb-guard', 'bb-shooter'])
     for (const [x, z] of [[c.lot.x0 - 9, c.centre.z], [c.centre.x, c.lot.z1 + 12], [c.lot.x1 + 5, c.lot.z0 - 30]] as const) { const q = courtLens(c, x, z); expect(inCourt(c, q.x, Math.max(q.z, c.lot.z0))).toBe(true); expect(q.z).toBeLessThan(c.lot.z1) }
   })
 })

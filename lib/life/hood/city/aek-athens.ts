@@ -7,10 +7,10 @@ export const AEK_ATHENS: CityProfile = {
   // the north of Nea Filadelfeia, by the grove; from it the ground lies south, and Athens and the Acropolis beyond it
   home: {id: 'nea-filadelfeia-north', at: [38.0450, 23.7380], basis: 'design', confidence: 2, sources: [wiki('Nea_Filadelfeia'), osm]},
   grounds: [
-    {id: 'nikos-goumas', to: 2003, at: [38.0368, 23.7378], axis: null, shape: 'box', confidence: 3, sources: [wiki('Nikos_Goumas_Stadium')],
+    {id: 'nikos-goumas', to: 2003, at: [38.0372, 23.7416], axis: 17, shape: 'box', confidence: 3, sources: [wiki('Nikos_Goumas_Stadium')],
       stands: [{id: 'gate-21', side: null, confidence: 2, sources: [wiki('Original_21'), pack('aek-athens')]}]},
     {id: 'oaka', from: 2004, to: 2021, at: [38.0362, 23.7876], axis: null, shape: 'track', stands: [], confidence: 3, sources: [wiki('Olympic_Stadium_(Athens)'), wiki('AEK_Athens_F.C.')]},
-    {id: 'agia-sophia', from: 2022, at: [38.0368, 23.7378], axis: null, shape: 'box', confidence: 3, sources: [wiki('Agia_Sophia_Stadium'), pack('aek-athens')],
+    {id: 'agia-sophia', from: 2022, at: [38.0372, 23.7416], axis: 17, shape: 'box', confidence: 3, sources: [wiki('Agia_Sophia_Stadium'), pack('aek-athens')],
       stands: [{id: 'gate-21', side: null, confidence: 2, sources: [wiki('Original_21'), pack('aek-athens')]}]},
   ],
   water: [{kind: 'river', id: 'kifisos', through: [38.0400, 23.7260], course: 200, width: 30, confidence: 2, sources: [wiki('Cephissus_(Attica)'), osm]}],
