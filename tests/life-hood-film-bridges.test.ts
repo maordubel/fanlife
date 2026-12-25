@@ -1,5 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
+import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
+import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
 import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, decadeOf, filmCues, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {PAPER_IDS} from '@/lib/life/hood/paper/films'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -116,6 +118,9 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     // the two years on the prints are the chapter cards' own: one a card holds back is his age, on both, and time never runs back
     const plate = (held: number[]) => (a: number) => (held.includes(a) ? null : 1978 + a)
     expect(bridgeYears(13, 14, plate([]))).toEqual({from: '1991', to: '1992'}); expect(bridgeYears(13, 14, plate([14]))).toEqual({from: '13', to: '14'}); expect(bridgeYears(13, 14, plate([13]))).toEqual({from: '13', to: '14'})
+    // the narrator speaks only over a film he has a line for, at every age of it (never a bare key on the glass)
+    for (const id of BRIDGE_IDS) if (!paperOfFilm(id) && speaksOver(id)) for (const age of [6, 15, 25, 45]) for (let day = 0; day < 7; day++) expect(NARRATOR_WORDS[narrate({moment: id, age, day, week: 3, yesterday: null}).key as keyof typeof NARRATOR_WORDS], `${id} ${age}`).toBeTruthy()
+    expect(speaksOver('shirt-in-street')).toBe(false)
     // six is where the life begins: its film stands before Act One, never as an age jump
     expect(bridgeForAge(5, 6, false)).toBe('age-jump')
     expect(bridgeForAge(8, 8, true)).toBeNull()

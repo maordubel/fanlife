@@ -291,7 +291,7 @@ import {PerfMeter} from './PerfMeter'
 import {SoundCap} from './SoundCap'
 import {HelpGuide} from './HelpGuide'
 import {useVoice} from '../useVoice'
-import {narrate, type Moment} from '@/lib/life/hood/story/narrator'
+import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
 import {KeyBindsRow} from './KeyBindsRow'
 import {FullscreenRow} from './FullscreenRow'
 import {backStep, holdsBack, popGuard, stickOf, translate, type KeyBinds} from '@/lib/life/hood/keymap'
@@ -1374,8 +1374,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     setFilmTitle({title, bill, paper: pid && {id: pid, ...(ages ? bridgeYears(ages.from, ages.to, a => plateTime(a, club.born, null, unsure).year) : {from: '', to: String(y ?? ps.age)}), year: y1 ?? y}}); setFilmNight(null); setFilmGoal(null); setFilmStill(false)
     // (an act opener speaks shot by shot: film.ts → fx.say)
     // (a paper film says its own few words, typed)
-    if (b.id !== 'act-child' && !pid) { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
-      const n = narrate({moment: b.id as Moment, age: ps.age, day: ps.day, week: ps.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key
+    if (b.id !== 'act-child' && !pid && speaksOver(b.id)) { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
+      const n = narrate({moment: b.id, age: ps.age, day: ps.day, week: ps.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key
       const text = storyWord(n.key as never, n.vars); setNarr({key: n.key, text, thing: shownOnce(n.key)}); cinemaRef.current?.hush(); voiceSay.current('narrator', n.key, text) }
     // an age jump is a match cut: the film opens on the body and the bills he had, and they turn under the marked cut
     if (ages && ages.to > ages.from) { const stage = stageRef.current, set = (a: number) => { stage?.setAge(a); stage?.setBoards(boardsFor(club.things, yr(a), cardsRef.current), club.things?.crest ?? null) }

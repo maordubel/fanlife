@@ -2238,6 +2238,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (!level.hood || view.ending || view.brief) hero.rotation.y = heading
       else if (talkDir && talkFace) turnTo(hero, Math.atan2(talkFace.x - sim.x, talkFace.z - sim.z), dt, 7, 6)
       else if (shopping?.shot() && (shopAt = shopping.hero(hero, child, dt))) { hero.position.x = shopAt.x; hero.position.z = shopAt.z; turnTo(hero, shopAt.face, dt, 14, 12) }
+      // (out of a film he turns from the lens to his street as the lens comes round him: a body's turn, unless he is already off)
+      else if ((lensFam === 'film' || orbT < orbSpan) && sim.speed < 0.6) turnTo(hero, heading, dt, 5, 4.2)
       else turnTo(hero, heading, dt, 18, 14)
       const carrying = (level.verb === 'carry' && sim.holding) || (level.home !== null && sim.back)
       if (view.ending) { hero.rotation.y += (0 - hero.rotation.y) * 0.1; pose(hero, view.outcome === 'slip' ? {speed: 0, knees: true, panting: true, effort: 0.6} : {speed: 0, celebrate: true, joy: 1}, t, dt) }
