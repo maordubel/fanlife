@@ -43,8 +43,10 @@ export const ACT_SHOWS: Readonly<Record<string, readonly string[]>> = {
   'sticker-triangle': ['sticker', 'album'], 'swap-wall': ['sticker', 'album'], 'lost-scarf': ['scarf'], 'programme-hunt': ['programme'], 'ticket-desk': ['ticket', 'two-tickets', 'card'], 'pocket-check': ['key', 'keys', 'ticket', 'two-tickets', 'card', 'coin'],
   'phone-call': ['phone', 'wall-phone', 'mobile', 'receiver'], 'one-exposure': ['camera', 'photo', 'picture'], 'print-room': ['poster', 'newspaper'], 'press-night': ['poster', 'newspaper'], 'fanzine-deadline': ['fanzine'], 'leaflet-ledger': ['leaflet', 'ledger'],
   'keepsake-give': ['scarf', 'key', 'envelope'], 'drum-tempo': ['drum'], 'gate-flare': ['flare'], 'touchline-mic': ['microphone'], 'cup-table': ['cup', 'cups'], 'tile-flick': ['bottle', 'cap'], 'crate-shift': ['bottle', 'box', 'crate'], 'guarantee-sign': ['pen', 'sheet'], 'three-yeses': ['list'], 'late-shift': ['tray', 'plate'], 'bus-fare': ['coin', 'tray'],
-  // built in the 3D scene of the game (lib/life/rush-render/acts: ultras.ts, roof.ts, panes.ts)
-  'raid-slip': ['torch'], sneak: ['torch'], 'march-walk': ['drum', 'flag', 'flare'], march: ['drum', 'flag', 'flare'], 'derby-eve': ['drum'], wake: ['drum'], 'roof-run': ['ladder'], roof: ['ladder'], 'three-windows': ['phone', 'mobile'], three: ['phone', 'mobile'], panes: ['phone', 'mobile'],
+  // built in the 3D scene of the game (lib/life/rush-render/acts: ultras.ts, roof.ts, panes.ts and those named below)
+  'raid-slip': ['torch'], sneak: ['torch'], 'march-walk': ['drum', 'flag', 'flare'], march: ['drum', 'flag', 'flare'], 'derby-eve': ['drum'], wake: ['drum'], 'roof-run': ['ladder'], roof: ['ladder'], 'three-windows': ['phone', 'mobile', 'banner'], three: ['phone', 'mobile', 'banner'], panes: ['phone', 'mobile', 'banner'],
+  // (throng.ts, flight.ts, turn.ts, hush.ts: his father's bag among the legs, the bag in the market, the tin for what fell, the beam and the ball under the stand)
+  'through-crowd': ['bag', 'scarf', 'newspaper'], throng: ['bag', 'scarf', 'newspaper'], 'run-for-it': ['bag', 'drum'], flight: ['bag', 'drum'], 'turn-and-take': ['tin'], turn: ['tin'], 'hold-tongue': ['torch', 'ball'], hush: ['torch', 'ball'],
 }
 /** the picture as it was before 24.12.2026: five small signs a written beat could hold out, four painted things in the bag, his shirt */
 const BEFORE = {keeps: new Set(['box', 'album', 'ticket', 'shirt']), items: new Set(['battery', 'paper', 'ticket', 'sticker'])}

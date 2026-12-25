@@ -10688,7 +10688,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stall.goal.done`: “Sold out. Kick-off”
 - `story.act3d.stall.goal.give`: “Slide each one what they want”
 - `story.act3d.stall.goal.hush`: “Nothing to see here”
-- `story.act3d.stall.goal.light`: “Kick-off. A light tin”
+- `story.act3d.stall.goal.light`: “Kick-off. A light evening”
 - `story.act3d.stall.goal.open`: “Gone. Lift the cloth”
 - `story.act3d.stall.goal.usual`: “The usual.” Remember?”
 - `story.act3d.stall.goal.wait`: “Here they come”
