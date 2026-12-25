@@ -168,7 +168,7 @@ import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {coveredAt, viewOf} from '@/lib/life/hood/paper/engine'
 import {paperOf, type PaperId} from '@/lib/life/hood/paper/films'
 import {Paper} from './paper/Paper'
-import {bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {AGE_FILM, askYear, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearSeen, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -770,6 +770,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const st = s.story, plan = st?.plan && sl.plans[st.plan] && st.state.open && planKey(st.state.open.id, st.state.open.approach) === planWay(st.plan) ? sl.plans[st.plan]! : null
     const p: StoryPlay = st ? {state: plan ? st.state : {...st.state, open: null}, plan: plan ? st!.plan : null, choice: plan ? st!.choice : null, asked: false} : newPlay()
     muteInd.current = true; setPlay(p); muteInd.current = false; stageRef.current?.setAge(p.state.age)
+    // the film of his year was asked for and the page went before it played: it still opens, and the act's title after it
+    { const y = filmWaiting(p.state.flags, p.state.age); if (y?.ages) { bridgeQ.current = [y]; stageWas.current = stageOfAge(y.ages.from) } }
     // the things named while playing are called what they were called then
     addStoryWords({...greatKeepWords(greatRowsOf(club.things?.great), p.state.keeps), ...signedKeepWords(club.things?.cards ?? [], p.state)})
     if (plan) {
@@ -1349,6 +1351,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // (the still card of reduced motion has no film behind it: it is left by the screen it is on)
     if (!filmRef.current && shellRef.current.screen !== 'film') return
     const was = filmRef.current?.id
+    if (was && filmWaiting(playRef.current.state.flags, playRef.current.state.age)?.id === was) { const cur = playRef.current.state; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, ...yearSeen(cur.flags, was)}}}); window.setTimeout(persist, 0) }
     // a film that hands him back somewhere else (film.ts → ends): his body is where the film left it, facing the same way
     { const fm = filmRef.current, run = runRef.current, at = fm && !('reveal' in fm && fm.reveal) && run ? filmEnds(fm.id, fm.world) : null
       if (at && run) { const q = handBack(run.level, at.x, at.z); run.sim.x = q.x; run.sim.z = q.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
@@ -1361,7 +1364,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // the walk home and the film of his next year are ONE sequence: the year opens on the walk's last frame, with no street between them
     if (was?.startsWith('walk-home') && shellRef.current.screen === 'playing' && !filmRef.current) { const i = bridgeQ.current.findIndex(q => q.ages); if (i >= 0) { const [year] = bridgeQ.current.splice(i, 1); playBridgeRef.current?.(year!) } }
     if (was && filmRef.current) filmFrom.current = performance.now()
-  }, [go])
+  }, [go, setPlay, persist])
   const endFilmRef = useRef(endFilm); endFilmRef.current = endFilm
   /** his skip: one tap ends one film. A film opened by the end of another does not take the tap (or the held key) that ended the first */
   const filmFrom = useRef(-1e9), skipFilm = useCallback(() => { if (performance.now() - filmFrom.current >= 500) endFilmRef.current() }, [])
@@ -2217,7 +2220,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { const b = beats[0]?.k === 'aftermath' && beats[1]?.k === 'chapter' ? beats[1] : beats[0]; if (b?.k !== 'chapter' || b.from === null) return
     const st = playRef.current.state
     const id = bridgeForAge(b.from, b.to, hasThing(st, 'scarf'), bridgeHolds(st, b.to)), key = `age:${b.from}>${b.to}`
-    if (id && !bridgeSeen.current.has(key)) { bridgeSeen.current.add(key); bridgeQ.current.push({id, ages: {from: b.from, to: b.to}, out: true}) } }, [beats])
+    if (!id || bridgeSeen.current.has(key) || filmSeen(st.flags, id)) return
+    bridgeSeen.current.add(key); const y = askYear(bridgeQ.current, {id, ages: {from: b.from, to: b.to}, out: true}); bridgeQ.current = y.q
+    setPlay({...playRef.current, state: {...st, flags: {...st.flags, [AGE_FILM]: y.flag}}}); window.setTimeout(persist, 0) }, [beats, setPlay, persist])
   const dayNow = play.state.day, weekNow = play.state.week
   useEffect(() => { const was = dayWas.current; dayWas.current = {week: weekNow, day: dayNow}
     if (!ready || !was || (was.day === dayNow && was.week === weekNow)) return

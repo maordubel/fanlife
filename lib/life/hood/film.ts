@@ -556,6 +556,22 @@ export const bridgeDue = (q: readonly BridgeAsk[], h: BridgeHere): number => { i
   const here = (b: BridgeAsk): boolean => (isMorningBridge(b.id) ? h.inRoom && h.morning : !b.out || (!h.inGround && !h.inRoom)) && (!b.from || Math.hypot(h.x - b.from.x, h.z - b.from.z) >= (b.far ?? 0)), year = q.findIndex(b => b.ages && here(b))
   const home = year < 0 ? -1 : q.findIndex(b => b.id.startsWith('walk-home') && here(b)); if (home >= 0) return home
   return year >= 0 ? year : h.since < BRIDGE_GAP ? -1 : q.findIndex(here) }
+/**
+ * THE FILM OF HIS YEAR IS PART OF HIS SAVE: asked for when the chapter turns, written down with the life, and struck off when
+ * it has played (or been skipped). A page loaded again in between still opens on it, and no life sees the same one twice.
+ */
+export const AGE_FILM = 'film:age', FILMS_SEEN = 'film:seen'
+type Flags = Readonly<Record<string, unknown>>
+export const filmSeen = (flags: Flags, id: string): boolean => String(flags[FILMS_SEEN] ?? '').split(' ').includes(id)
+/** the ask the save holds, for the age he is; anything older or unreadable is no ask */
+export const filmWaiting = (flags: Flags, age: number): BridgeAsk | null => { const [id, a, b] = String(flags[AGE_FILM] ?? '').split('|'), from = Number(a), to = Number(b)
+  return id && isBridge(id) && a && b && from < to && to === age && !(paperOfFilm(id) && filmSeen(flags, id)) ? {id, ages: {from, to}, out: true} : null }
+/** what is written when a year's film is asked for: one film at a time, so two years that turn before he is back in the street are one jump, from the age he last was */
+export const askYear = (q: readonly BridgeAsk[], ask: BridgeAsk & {ages: {from: number; to: number}}): {q: BridgeAsk[]; ask: BridgeAsk; flag: string} => { const old = q.find(b => b.ages)?.ages
+  const one: BridgeAsk = {...ask, ages: {from: old ? Math.min(old.from, ask.ages.from) : ask.ages.from, to: ask.ages.to}}
+  return {q: [...q.filter(b => !b.ages), one], ask: one, flag: `${one.id}|${one.ages!.from}|${one.ages!.to}`} }
+/** and when it has been seen */
+export const yearSeen = (flags: Flags, id: string): Record<string, string> => ({[AGE_FILM]: '', ...(paperOfFilm(id) && !filmSeen(flags, id) ? {[FILMS_SEEN]: `${String(flags[FILMS_SEEN] ?? '')} ${id}`.trim()} : {})})
 /** the decade a bill on the wall is of */
 export const decadeOf = (year: number): number => Math.floor(year / 10) * 10
 

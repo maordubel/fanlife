@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
-import {BRIDGE_GAP, bridgeDue, bridgesAlive, dayIndex, isMorningBridge, type BridgeAsk, type BridgeHere} from '@/lib/life/hood/film'
+import {AGE_FILM, askYear, BRIDGE_GAP, bridgeDue, bridgeForAge, filmSeen, filmWaiting, yearSeen, bridgesAlive, dayIndex, isMorningBridge, type BridgeAsk, type BridgeHere} from '@/lib/life/hood/film'
 import {COMPANION, companionStart, companionStep, paceFrom} from '@/lib/life/hood/companion'
 import {PACE} from '@/lib/life/hood/pace'
 import {glassKey} from '@/lib/life/hood/playGlass'
@@ -55,6 +55,21 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)
     const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
     expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
+  })
+  it('the film of his year is in his save: a page loaded again still opens on it, once, and no life sees it twice', () => {
+    const id = bridgeForAge(6, 7, false)!, one = askYear([], {id, ages: {from: 6, to: 7}, out: true}); expect(id).toMatch(/^paper-/)
+    const flags: Record<string, unknown> = {[AGE_FILM]: one.flag}
+    // the page went before it played: the same ask comes back with the life, for the age it was asked at and no other
+    expect(filmWaiting(flags, 7)).toEqual({id, ages: {from: 6, to: 7}, out: true}); expect(filmWaiting(flags, 8)).toBeNull()
+    // it has played or been skipped: nothing waits, and the save remembers it
+    const after = {...flags, ...yearSeen(flags, id)}; expect(filmWaiting(after, 7)).toBeNull(); expect(filmSeen(after, id)).toBe(true); expect(filmWaiting({...after, [AGE_FILM]: one.flag}, 7)).toBeNull()
+    // an old save, or a broken word in it, is a life with no film waiting
+    for (const f of [{}, {[AGE_FILM]: 'nothing'}, {[AGE_FILM]: 'age-jump|7|7'}, {[AGE_FILM]: 'x|6|7'}]) expect(filmWaiting(f, 7)).toBeNull()
+    // two years that turned before he was back in the street: one film, the last one, from the age he was
+    const two = askYear([{id: 'shirt-in-street', out: true}, one.ask], {id: 'age-jump', ages: {from: 7, to: 9}, out: true})
+    expect(two.q.filter(b => b.ages)).toEqual([{id: 'age-jump', ages: {from: 6, to: 9}, out: true}]); expect(two.q).toHaveLength(2); expect(filmWaiting({[AGE_FILM]: two.flag}, 9)?.ages).toEqual({from: 6, to: 9})
+    // and the host reads it when a life is loaded, and strikes it off when the film ends
+    expect(host).toContain('filmWaiting(p.state.flags, p.state.age)'); expect(host).toContain('...yearSeen(cur.flags, was)')
   })
   it('Escape never leaves a glass: a number picks, and nothing else is the glass\'s key', () => {
     expect(glassKey('Escape', 3)).toBeNull(); expect(glassKey('Escape', 0)).toBeNull()
