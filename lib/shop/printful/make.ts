@@ -14,6 +14,8 @@ import {hasMockup,type PfArt,type PfProduct} from './types'
  * file for every print area (drawn by /api/shop/pf-art from the picture), the price that keeps the shop's mark-up with free
  * shipping, the product in Printful's API store, and a mock-up job. The mock-ups arrive later (finishMockups, hourly).
  */
+/** how many times the hourly run starts dressing one product again before it leaves it to the desk */
+export const ART_TRIES=3
 /** a club's own colour (the registry's primary) dresses its sleeves and trims; FAN LIFE's own designs take the picture's */
 const clubColour=(subject?:string)=>{const c=subject&&subject!=='fanlife'?REGISTRY.find(r=>r.id===subject)?.primary:null;return c&&/^#[0-9a-f]{6}$/i.test(c)?c.slice(1):null}
 const art=(a:PfArt,p:string,w:number,h:number,subject?:string)=>{const c=clubColour(subject);return `${SITE_URL}/api/shop/pf-art?${new URLSearchParams({...('library' in a?{pic:a.library.id}:{src:a.file.url}),p,w:String(w),h:String(h),...(c?{c}:{}),v:String(ART_V)})}`}
@@ -71,23 +73,27 @@ export async function remock(limit=6):Promise<number>{
  * new print files for every area (sleeves and trims included), in place — its id, sizes, price and eBay listing stay — and a
  * fresh mock-up is asked; the old photos stay until the new ones arrive. A few per run (Printful counts calls per minute).
  */
-export async function upgradeArt(limit=3):Promise<{done:number;failed:string[]}>{
- const d0=await readPf(),want=d0.products.filter(p=>p.syncId&&!p.imported&&p.status!=='error'&&(p.artV??1)<ART_V).slice(0,limit)
- if(!want.length)return {done:0,failed:[]}
- const api=await pfClient(),ok=new Map<string,string|null>(),failed:string[]=[]
+export async function upgradeArt(limit=3,force=false):Promise<{done:number;failed:string[];stuck:string[]}>{
+ // each product is written down before it starts and again when it is done (25.12.2026: the run went down on the third product and
+ // forgot the first two, so eleven products were begun every hour and never finished); after three starts it waits for the desk
+ const old=(await readPf()).products.filter(p=>p.syncId&&!p.imported&&p.status!=='error'&&(p.artV??1)<ART_V),spent=(p:PfProduct)=>(p.artTries??0)>=ART_TRIES
+ const stuck=old.filter(spent).map(p=>p.title),want=[...old].filter(p=>force||!spent(p)).sort((a,b)=>(a.artTries??0)-(b.artTries??0)).slice(0,limit)
+ if(!want.length)return {done:0,failed:[],stuck}
+ const api=await pfClient(),failed:string[]=[];let done=0
+ const note=(id:string,fn:(p:PfProduct)=>void)=>updatePf(d=>{const p=d.products.find(x=>x.id===id);if(p){fn(p);p.updatedAt=new Date().toISOString()}})
  for(const [i,p] of want.entries()){
   if(i)await new Promise(r=>setTimeout(r,2000))
+  await note(p.id,x=>{x.artTries=(x.artTries??0)+1})
   try{const pf=await api.printfiles(p.catalogId),dims=new Map(pf.printfiles.map(f=>[f.printfile_id,f]))
    const sp=await api.product(p.syncId!)
    for(const v of sp.sync_variants){const vp=pf.variant_printfiles.find(x=>x.variant_id===v.variant_id);if(!vp)continue
     const files=Object.entries(vp.placements).flatMap(([pl,fid])=>{const d=dims.get(fid);return d&&regionFor(pl)?[{type:pl,url:art(p.art,pl,d.width,d.height,p.subject)}]:[]})
     if(files.length)await api.updateVariant(v.id,{files})}
-   const mid=p.sizes[Math.floor(p.sizes.length/2)]
-   ok.set(p.id,mid?await askMockups(api,p.catalogId,mid.catalogId,p.art,pf,p.subject).catch(()=>null):null)
+   const mid=p.sizes[Math.floor(p.sizes.length/2)],t=mid?await askMockups(api,p.catalogId,mid.catalogId,p.art,pf,p.subject).catch(()=>null):null
+   await note(p.id,x=>{x.artV=ART_V;delete x.artTries;if(t){x.mockTask=t;x.mockTries=0}});done++
   }catch(e){failed.push(`${p.title}: ${(e as Error).message}`.slice(0,200))}
  }
- await updatePf(d=>{for(const p of d.products){if(!ok.has(p.id))continue;p.artV=ART_V;const t=ok.get(p.id);if(t){p.mockTask=t;p.mockTries=0};p.updatedAt=new Date().toISOString()}})
- return {done:ok.size,failed}
+ return {done,failed,stuck}
 }
 export async function makeSet(picId:string,keys:string[],subject='fanlife'):Promise<PfProduct[]>{
  const pic=pictureById(picId);if(!pic)throw new Error('That picture is not in the library.')

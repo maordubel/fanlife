@@ -133,7 +133,7 @@ export async function POST(r:Request){
     const doc=await readShop(),shop=doc.settings.shopId;if(!shop)return json({error:'Connect Printify first.'},422)
     const api=await client(),have=new Set(doc.products.map(p=>p.printify?.productId).filter(Boolean)),found:ShopProduct[]=[]
     for(let page=1;page<=10;page++){const r=await api.products(shop,page)
-     for(const x of r.data){if(have.has(x.id))continue
+     for(const x of r.data){if(have.has(x.id)||isPersonal({id:'',description:x.description}))continue // a supporter's own print never joins the shop
       const prices=x.variants.filter(v=>v.is_enabled).map(v=>v.price),imgs=x.images.filter(i=>i.is_default).concat(x.images.filter(i=>!i.is_default)).map(i=>i.src)
       const url=x.external?.handle??null
       found.push({id:`fanlife.printify-${x.id.slice(-10)}`,subject:'fanlife',kind:'more',blueprint:{id:x.blueprint_id,title:x.title.slice(0,60)},art:{upload:{id:'printify',name:x.title.slice(0,60),preview:imgs[0]??'',width:0,height:0}},

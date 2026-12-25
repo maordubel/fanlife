@@ -11,7 +11,7 @@ import {readShop,updateShop} from '@/lib/shop/store'
 import {encode,signOf,cleanManager} from '@/lib/shop/personal/sign'
 import {printPng} from '@/lib/shop/personal/render'
 import {TEMPLATES,SHEET,PROBE,type XIPrintSpec} from '@/lib/shop/personal/xi-poster'
-import type {ShopProduct} from '@/lib/shop/types'
+import {PERSONAL_WORDS,type ShopProduct} from '@/lib/shop/types'
 import {bannedHere} from '@/lib/clubs/theme'
 import {clubWardrobe} from '@/lib/clubs/kit-wardrobe'
 import {drawingOf} from '@/lib/shop/personal/make'
@@ -85,7 +85,7 @@ async function handle(r:Request):Promise<Response>{
   const p:ShopProduct={id,subject:clubId,kind:product,art:tee?tee.front:await file('print','print'),
    ...(tee?{design:{shades:'light' as const,areas:{front:{art:tee.front,place:'chest-left' as const,size:'badge' as const},back:{art:tee.back,size:'full' as const}}}}:{}),
    title:`${name} · ${product==='framed'?'Framed print':product==='tee'?'T-shirt':'Poster'}`.slice(0,60),
-   description:`${name} — ${club.data.identity.name}, ${formation}${spec.n.find(x=>x.cap)?`, captain ${spec.n.find(x=>x.cap)!.name}`:''}. One supporter’s eleven, drawn by FAN LIFE and printed to order. An independent fan design — not an official club product.`,
+   description:`${name} — ${club.data.identity.name}, ${formation}${spec.n.find(x=>x.cap)?`, captain ${spec.n.find(x=>x.cap)!.name}`:''}. ${PERSONAL_WORDS.xi} and printed to order. An independent fan design — not an official club product.`,
    status:'draft',visible:false,personal:true,createdAt:now,updatedAt:now}
   await updateShop('supporter','',dd=>{dd.products=[...dd.products.filter(x=>x.id!==id),p]})
   const done=await pressProduct(id,'supporter')

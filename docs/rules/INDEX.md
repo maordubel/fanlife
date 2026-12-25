@@ -415,3 +415,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-where-one-rides](life-where-one-rides.md) · LIFE: the bicycle goes on every street, path and square, never through a door, a yard, the ground's gate or on sand; the button and the map say it, and getting on and off is a movement (24.12.2026)
 - [life-bus-everywhere](life-bus-everywhere.md) · LIFE: a bus stop is a short walk from every street of the map, real stops first, and a ride joins any two of them by road (24.12.2026)
 - [album-spots](album-spots.md) · THE ALBUM on every page that names a man: one component in three sizes, five open men a day, an empty frame until he is held, a link that lands on his page (24.12.2026)
+- [printful-line-survives](printful-line-survives.md) · Printful: one drawing at a time, one product a run, saved as it finishes; a supporter's print is known by its words as well as its id (25.12.2026)
