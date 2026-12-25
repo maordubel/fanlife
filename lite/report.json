@@ -1,0 +1,362 @@
+{
+  "commit": "d8f4b176a407970f3d28db9ad414e9156336fa5d",
+  "size": "390x844",
+  "night": false,
+  "lite": true,
+  "frame": false,
+  "year": 1995,
+  "gl": "swiftshader",
+  "clubs": {
+    "hapoel-tel-aviv": {
+      "buildMs": 894,
+      "buildings": 1984,
+      "streets": 712,
+      "errors": [],
+      "maxCalls": 231,
+      "medianCalls": 144,
+      "maxTriangles": 432831,
+      "views": [
+        {
+          "file": "00-route-0.jpg",
+          "camera": [
+            21.964638427155787,
+            3.9000000000000004,
+            5.909993774402605,
+            26.451205242814048,
+            1.7,
+            -19.699979248008685
+          ],
+          "calls": 231,
+          "triangles": 432831,
+          "programs": 30,
+          "geometries": 202,
+          "textures": 43,
+          "firstMs": 811,
+          "submitMs": 2.1,
+          "view": "route-0"
+        },
+        {
+          "file": "01-route-1.jpg",
+          "camera": [
+            220.7366853430006,
+            3.9000000000000004,
+            65.79988784775256,
+            220.57771552333122,
+            1.7,
+            39.800373840824776
+          ],
+          "calls": 228,
+          "triangles": 352868,
+          "programs": 37,
+          "geometries": 220,
+          "textures": 56,
+          "firstMs": 135,
+          "submitMs": 1.7,
+          "view": "route-1"
+        },
+        {
+          "file": "02-route-2.jpg",
+          "camera": [
+            225.1584729014612,
+            3.9000000000000004,
+            -304.8162675677086,
+            227.0717569951293,
+            1.7,
+            -330.74577477430466
+          ],
+          "calls": 204,
+          "triangles": 341415,
+          "programs": 37,
+          "geometries": 225,
+          "textures": 68,
+          "firstMs": 30,
+          "submitMs": 1.3,
+          "view": "route-2"
+        },
+        {
+          "file": "03-route-3.jpg",
+          "camera": [
+            226.26198115561547,
+            3.9000000000000004,
+            -668.2089124000889,
+            231.19339614794848,
+            1.7,
+            -693.7369586663701
+          ],
+          "calls": 140,
+          "triangles": 214711,
+          "programs": 37,
+          "geometries": 226,
+          "textures": 71,
+          "firstMs": 9,
+          "submitMs": 0.7,
+          "view": "route-3"
+        },
+        {
+          "file": "04-route-4.jpg",
+          "camera": [
+            198.66582564569202,
+            3.9000000000000004,
+            -1003.308171036594,
+            203.5805811810266,
+            1.7,
+            -1028.8394298780202
+          ],
+          "calls": 143,
+          "triangles": 246630,
+          "programs": 37,
+          "geometries": 228,
+          "textures": 74,
+          "firstMs": 7,
+          "submitMs": 0.6,
+          "view": "route-4"
+        },
+        {
+          "file": "05-route-5.jpg",
+          "camera": [
+            213.73898795606223,
+            3.9000000000000004,
+            -1242.6906426722394,
+            209.2367068131259,
+            1.7,
+            -1268.2978577592019
+          ],
+          "calls": 128,
+          "triangles": 258127,
+          "programs": 37,
+          "geometries": 229,
+          "textures": 78,
+          "firstMs": 8,
+          "submitMs": 0.8,
+          "view": "route-5"
+        },
+        {
+          "file": "06-route-6.jpg",
+          "camera": [
+            306.31084063981655,
+            3.9000000000000004,
+            -1342.0266736314895,
+            287.6305312006114,
+            1.7,
+            -1360.1110878950353
+          ],
+          "calls": 129,
+          "triangles": 230283,
+          "programs": 37,
+          "geometries": 234,
+          "textures": 79,
+          "firstMs": 5,
+          "submitMs": 1,
+          "view": "route-6"
+        },
+        {
+          "file": "07-route-7.jpg",
+          "camera": [
+            393.94591738231213,
+            3.9000000000000004,
+            -1504.772448716928,
+            369.0469420589596,
+            1.7,
+            -1512.2585042769065
+          ],
+          "calls": 144,
+          "triangles": 254674,
+          "programs": 37,
+          "geometries": 238,
+          "textures": 79,
+          "firstMs": 3,
+          "submitMs": 0.8,
+          "view": "route-7"
+        },
+        {
+          "file": "08-route-8.jpg",
+          "camera": [
+            309.84197199438654,
+            3.9000000000000004,
+            -1549.132022216261,
+            284.5267600187115,
+            1.7,
+            -1555.0599259457963
+          ],
+          "calls": 115,
+          "triangles": 266302,
+          "programs": 37,
+          "geometries": 238,
+          "textures": 79,
+          "firstMs": 3,
+          "submitMs": 0.5,
+          "view": "route-8"
+        },
+        {
+          "file": "09-route-9.jpg",
+          "camera": [
+            161.12162659963815,
+            3.9000000000000004,
+            -1572.693625439087,
+            136.32791133453958,
+            1.7,
+            -1580.5212485363766
+          ],
+          "calls": 145,
+          "triangles": 277368,
+          "programs": 37,
+          "geometries": 242,
+          "textures": 79,
+          "firstMs": 3,
+          "submitMs": 1.1,
+          "view": "route-9"
+        }
+      ]
+    },
+    "panathinaikos": {
+      "buildMs": 364,
+      "buildings": 789,
+      "streets": 198,
+      "errors": [],
+      "maxCalls": 231,
+      "medianCalls": 185,
+      "maxTriangles": 199222,
+      "views": [
+        {
+          "file": "00-route-0.jpg",
+          "camera": [
+            1.1948089434240887,
+            3.9000000000000004,
+            6.899077832601978,
+            1.6506368552530382,
+            1.7,
+            -19.09692610867326
+          ],
+          "calls": 231,
+          "triangles": 199222,
+          "programs": 30,
+          "geometries": 155,
+          "textures": 73,
+          "firstMs": 745,
+          "submitMs": 2.2,
+          "view": "route-0"
+        },
+        {
+          "file": "01-route-1.jpg",
+          "camera": [
+            -88.49972320132527,
+            3.9000000000000004,
+            -3.390453518612084,
+            -82.00092266224912,
+            1.7,
+            -28.565154937959715
+          ],
+          "calls": 185,
+          "triangles": 171740,
+          "programs": 31,
+          "geometries": 162,
+          "textures": 80,
+          "firstMs": 19,
+          "submitMs": 1.3,
+          "view": "route-1"
+        },
+        {
+          "file": "02-route-2.jpg",
+          "camera": [
+            -76.9945720670824,
+            3.9000000000000004,
+            -38.315767991956015,
+            -70.08475977639202,
+            1.7,
+            -63.38077336014663
+          ],
+          "calls": 183,
+          "triangles": 174971,
+          "programs": 31,
+          "geometries": 162,
+          "textures": 80,
+          "firstMs": 2,
+          "submitMs": 0.6,
+          "view": "route-2"
+        },
+        {
+          "file": "03-route-3.jpg",
+          "camera": [
+            -12.260453380231885,
+            3.9000000000000004,
+            -288.1056556624827,
+            -11.131822065893715,
+            1.7,
+            -314.0811477917244
+          ],
+          "calls": 195,
+          "triangles": 181881,
+          "programs": 31,
+          "geometries": 169,
+          "textures": 87,
+          "firstMs": 17,
+          "submitMs": 1,
+          "view": "route-3"
+        },
+        {
+          "file": "04-route-4.jpg",
+          "camera": [
+            8.076159006332068,
+            3.9000000000000004,
+            -369.50258655714913,
+            7.312803312226441,
+            1.7,
+            -395.4913781428362
+          ],
+          "calls": 188,
+          "triangles": 158856,
+          "programs": 32,
+          "geometries": 174,
+          "textures": 93,
+          "firstMs": 23,
+          "submitMs": 1.8,
+          "view": "route-4"
+        },
+        {
+          "file": "05-route-5.jpg",
+          "camera": [
+            34.02835455195514,
+            3.9000000000000004,
+            -466.67249596534595,
+            27.83881816014954,
+            1.7,
+            -491.92501344884676
+          ],
+          "calls": 166,
+          "triangles": 130910,
+          "programs": 33,
+          "geometries": 181,
+          "textures": 98,
+          "firstMs": 13,
+          "submitMs": 0.7,
+          "view": "route-5"
+        },
+        {
+          "file": "06-route-6.jpg",
+          "camera": [
+            83.59937656689993,
+            3.9000000000000004,
+            -599.0135083325873,
+            57.60207811033351,
+            1.7,
+            -599.3883055580424
+          ],
+          "calls": 140,
+          "triangles": 113724,
+          "programs": 33,
+          "geometries": 190,
+          "textures": 98,
+          "firstMs": 3,
+          "submitMs": 0.5,
+          "view": "route-6"
+        }
+      ]
+    }
+  },
+  "budget": {
+    "calls": 500,
+    "triangles": 600000,
+    "over": []
+  },
+  "seconds": 67
+}
