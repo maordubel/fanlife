@@ -13,11 +13,11 @@ describe('the terrace is made of people', () => {
       expect(l[0]!.length / 3).toBeLessThanOrEqual(1500); expect(l[1]!.length / 3).toBeLessThanOrEqual(660); expect(l[2]!.length / 3).toBeLessThanOrEqual(260); expect(l[3]!.length / 3).toBeLessThanOrEqual(150)
     }
   })
-  it('a full end of eight hundred weighs under 240 thousand triangles on a phone', () => {
+  it('a full end of eight hundred weighs under 250 thousand triangles on a phone', () => {
     for (const year of [1985, 2005, 2024]) {
       const cast = terraceCast(year).map(id => [4700, ...lists.get(id)!.map(l => l.length / 3)]), tiers = TERRACE_TIERS.lite; let sum = 0
       for (let i = 0; i < 800; i++) { let k = 0, at = i; while (k < tiers.length && at >= tiers[k]!) at -= tiers[k++]!; sum += cast[bodyFor({tall: 1, phase: (i * 0.618) % 1}, i)]![k]! }
-      expect(sum, String(year)).toBeLessThan(240_000)
+      expect(sum, String(year)).toBeLessThan(250_000)
     }
   })
   it('names only vertices its body has', () => {

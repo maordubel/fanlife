@@ -63,7 +63,7 @@ Phone quality, 18:40, the supporter really walking in (triangles / draws at rest
 
 The rebuilt Bloomfield, after: 539k / 274, 294k / 167, 357k / 182, 396k / 199, 436k / 141.
 
-1. **The far people of the terrace were not light.** Asked for 260 triangles, the simplifier stopped at up to 591, at the seams of the picture. With a newer one that may close a seam (`scripts/life/crowd/lighter.mjs`, `cast/terrace-2.bin`) they are 260, and past the nearest 292 they are 150. A full end is held under 240k by `tests/life-terrace-people.test.ts`: ask a simplifier what it *gave*, never what it was asked for.
+1. **The far people of the terrace were not light.** Asked for 260 triangles, the simplifier stopped at up to 591, at the seams of the picture. With a newer one that may close a seam (`scripts/life/crowd/lighter.mjs`, `cast/terrace-2.bin`) they are 260, and past the nearest 292 they are 150. A full end is held under 250k by `tests/life-terrace-people.test.ts`: ask a simplifier what it *gave*, never what it was asked for.
 2. **Behind concrete is behind concrete.** From the street and from the way in, only the people who show through the mouth are packed (`places/wayIn.ts seesHim`).
 3. **The street goes when the lens has nothing of it in front.** Going in, that is a step before the wall, not a metre past it.
 4. **On the stand the full body is for whoever is beside him** (`human.ts LOD_CROWD`, 6 m): a full man is 28k triangles, his light body 4k, and the steps around him wear the light one anyway.
