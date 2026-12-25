@@ -114,7 +114,7 @@ export const CANON_WORDS: Readonly<Record<string, string>> = {
   'story.canon.gates.five': 'Gate 5, every time now. Dad waited at the other end anyway.',
   'story.canon.gates.both': 'Gate 7, Gate 5, and back again. You know both doors now, and who waits at each.',
   // what the next station remembers, said as he takes it
-  'story.canon.cb.note': 'Efi still has your signed note. Folded in four, in his coat.',
+  'story.canon.cb.note': '{efi} still has your signed note. Folded in four, in his coat.',
   'story.canon.cb.broom': 'The hall’s floor knows your broom by now.',
   'story.canon.cb.wall': 'Last time there was a wall between you and the noise.',
   'story.canon.cb.bus': 'Last cup, you were on the 18:30 with a banner on your knees.',

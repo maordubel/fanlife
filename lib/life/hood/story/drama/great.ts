@@ -350,7 +350,15 @@ export const MORNING_PLACES: readonly string[] = ['kiosk', 'corner', 'home']
 export const MEMORY_PLACES: readonly string[] = ['ground', 'corner', 'kiosk', 'hall']
 const weekOf = (v: unknown): number | null => { const w = typeof v === 'string' ? Number(v.split(':')[0]) : NaN; return Number.isFinite(w) ? w : null }
 
-export function greatAt(o: {rows: readonly GreatRow[]; born: number | null; place: string; state: State; /** the real street of his home, only from a club's district data at runtime */ street?: string | null}): Built | null {
+/** what is in front of him at this age: a station of younger years he never took does not hold a great night back for the rest of his life */
+export const waitingNow = (state: {age: number}, offered: readonly {id: string; age: number}[]): string[] => offered.filter(m => m.age >= state.age).map(m => m.id)
+/** the days of the recorded nights behind him (chapters and conversations he has lived) and in front of him now */
+export function nightDays(nights: Readonly<Record<string, {on?: string | null; precision?: string} | undefined>>, state: {done: readonly string[]; flags: Readonly<Record<string, unknown>>}, offered: readonly string[]): {lived: string[]; ahead: string[]} {
+  const day = (id: string) => { const n = nights[id]; return n?.precision === 'day' && n.on ? [n.on] : [] }
+  return {lived: Object.keys(nights).filter(id => state.done.includes(id) || !!state.flags[`dr:${id}`]).flatMap(day), ahead: offered.filter(id => !state.done.includes(id)).flatMap(day)}
+}
+
+export function greatAt(o: {rows: readonly GreatRow[]; born: number | null; place: string; state: State; /** the real street of his home, only from a club's district data at runtime */ street?: string | null; /** the days of the recorded nights he has lived in his chapters */ lived?: readonly string[]; /** the days of the recorded nights his chapters offer him now */ ahead?: readonly string[]}): Built | null {
   const s = o.state, f = s.flags, today = todayOf(s)
   if (o.born === null || !o.rows.length || f[GREAT_TODAY] === today || f[GREAT_WATCH]) return null
   const lived = o.rows.filter(r => !!f[`dr:${nightId(greatKey(r))}`])
@@ -367,9 +375,10 @@ export function greatAt(o: {rows: readonly GreatRow[]; born: number | null; plac
     const m = memoryDrama(r, s, o.place); if (m) return m
   }
   // the build-up and the night: the earliest great night of these years he has not lived, and never one older than the last he did
+  // (the last of any scene: a great night never walks back behind a chapter's night, and waits for a chapter whose night came first)
   if (NIGHT_PLACES.includes(o.place)) {
-    const last = lived.reduce((d, x) => ((x.night.on ?? '') > d ? x.night.on! : d), '')
-    const r = greatNights(o.rows, o.born, s.age).filter(x => (x.night.on ?? '') > last && !f[`dr:${nightId(greatKey(x))}`]).sort((a, b) => (a.night.on ?? '').localeCompare(b.night.on ?? ''))[0]
+    const last = lived.reduce((d, x) => ((x.night.on ?? '') > d ? x.night.on! : d), [...(o.lived ?? [])].sort().at(-1) ?? ''), first = [...(o.ahead ?? [])].sort()[0] ?? '9999'
+    const r = greatNights(o.rows, o.born, s.age).filter(x => (x.night.on ?? '') > last && x.night.on! < first && !f[`dr:${nightId(greatKey(x))}`]).sort((a, b) => (a.night.on ?? '').localeCompare(b.night.on ?? ''))[0]
     if (r) return nightDrama(r, s, o.place, o.street ?? null)
   }
   return null

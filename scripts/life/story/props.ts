@@ -74,7 +74,7 @@ const inRoom = new Map<string, Set<string>>()
 for (const r of ROOMS) { const s = inRoom.get(r.place) ?? new Set<string>(); for (const p of r.props) for (const t of idsIn(p.object)) s.add(t); inRoom.set(r.place, s) }
 
 const actsOf = (m: Mission): string[] => [...new Set(m.approaches.flatMap(a => [wayAct(m, a.id)?.act ?? '', ...a.steps.map(s => (s.do === 'talk' ? actAfterSay(s.say) ?? '' : ''))]).filter(Boolean))]
-const keptBy = (m: Mission): string[] => m.aftermath.flatMap(e => ('keep' in e ? [e.keep] : []))
+const keptBy = (m: Mission): string[] => [...m.aftermath, ...m.approaches.flatMap(a => a.effects)].flatMap(e => ('keep' in e ? [e.keep] : []))
 
 export type Report = {
   lines: number; naming: number; nodes: number; pairs: Pair[]; before: Record<How, number>
@@ -141,11 +141,11 @@ export function propsReport(): Report {
 
 /** frequent words after an article that are not a thing in a hand, by what they are. Named one by one, so a new one shows up */
 export const NOT_A_THING: Readonly<Record<string, string>> = {
-  'people and creatures': 'kiosk friend friends man men mate boy boys kid kids coach father crowd dad driver child crew team mother family guest person steward neighbour group rival gang partner passenger stranger others fan fans club people ones band',
-  'places and what is built into them': 'corner table wall door doors window bus street gate gates seat seats ground hall room stand counter chair chairs pitch bench road drawer fence car rail stop kitchen stairs shelf terrace roof square van floor fridge yard cupboard flat desk rows row stall station shop school home workshop bar barrier hook bed doorway shutter touchline place spot side front top middle edge end stop bell board clock steps step queue case frame glass address',
-  'time and the match': 'life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set',
-  'hands, faces, sleeves': 'hand hands finger thumb face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold',
-  'words, sums and feelings': 'way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
+  'people and creatures': 'drummer kiosk friend friends man men mate boy boys kid kids coach father crowd dad driver child crew team mother family guest person steward neighbour group rival gang partner passenger stranger others fan fans club people ones band',
+  'places and what is built into them': 'corridor bottom hole corner table wall door doors window bus street gate gates seat seats ground hall room stand counter chair chairs pitch bench road drawer fence car rail stop kitchen stairs shelf terrace roof square van floor fridge yard cupboard flat desk rows row stall station shop school home workshop bar barrier hook bed doorway shutter touchline place spot side front top middle edge end stop bell board clock steps step queue case frame glass address',
+  'time and the match': 'days year rain lights life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set',
+  'hands, faces, sleeves': 'foot hand hands finger thumb mouth face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold',
+  'words, sums and feelings': 'message move way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
   // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got)
   'the same word for something else': 'box ring ticket screen',
   'describing the word after it': 'one first old own whole last other back same next second of new is small little long more big was away wrong two empty right real short good third left different far best older late young only open hundred isn’t slow spare few full goes ordinary bare till to for in on by and the you at too times folded money a',

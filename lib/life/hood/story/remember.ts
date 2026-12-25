@@ -13,6 +13,7 @@ import {doorPerson} from './script/found'
 import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 import {CARD_AFTER} from './script/cards'
 import {FUN_MEMORIES} from './script/fun'
+import {ANSWER_MEMORIES} from './script/answers'
 import {flagsAsLived} from './script/act-owner'
 import {TRACK_MEMORIES} from './tracks/scenes'
 import {CANON_AFTER} from './canon'
@@ -45,6 +46,9 @@ export const GOLD_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: 
   // the two big nights he was not at: the card speaks of where he was, not of the terrace he was missing from
   {key: 'story.m.hta-cup-stall.aftermath', when: s => met(s, 'story:how:hta-cup-stall', 'tv-with-dad'), to: 'story.m.hta-cup-stall.aftermath.home'},
   {key: 'story.m.hta-sixteen-years.aftermath', when: s => met(s, 'story:how:hta-sixteen-years', 'elsewhere'), to: 'story.m.hta-sixteen-years.aftermath.far'},
+  // the thread is the fence's: with Dad through the front, or on the crate by the radio, the card is of that night
+  {key: 'story.m.no-ticket.aftermath', when: s => met(s, 'story:how:no-ticket', 'ask-dad'), to: 'story.m.no-ticket.aftermath.with-dad'},
+  {key: 'story.m.no-ticket.aftermath', when: s => met(s, 'story:how:no-ticket', 'radio'), to: 'story.m.no-ticket.aftermath.radio'},
   // the very end: the mate's idle word after the walk home
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'stop-at-the-corner'), to: 'story.gold.the-way-home.stop-at-the-corner'},
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'straight-home'), to: 'story.gold.the-way-home.straight-home'},
@@ -187,9 +191,12 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.found-morning.offer', when: on('bio:hall'), to: 'story.m.found-morning.offer.hall'},
   {key: 'story.m.found-morning.offer', when: on('script:OPEN:hall-invite'), to: 'story.m.found-morning.offer.ball'},
   {key: 'story.m.found-morning.offer', when: is('script:F22:small', 'did'), to: 'story.m.found-morning.offer.notice'},
+  // the card of the answer he gave, where the scene's own card is true of another answer only (script/answers.ts)
+  ...ANSWER_MEMORIES,
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
 
+const STREET = 'street-football'
 /** what somebody says on the aftermath card because of an older choice; then the child; then Mum */
 export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
   // what the crew asked of him and he did (story/ultras.ts; the old side games' flags are still read): said once, years later, at missions both pilot clubs live
@@ -269,8 +276,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'f07-holder', when: is('script:F06:opened', 'torn'), key: 'story.mem.act.packet.torn-later'},
   {mission: 'f09-place', when: s => ((s.flags['script:F09:echo'] as number) ?? 0) >= 2, key: 'story.mem.act.echo.in-time'},
   {mission: 'f11-last', when: is('script:F18:call', 'early'), key: 'story.mem.act.night-call'},
-  // the story's own mini-games (acts/scenes: street football, the rail, the fare)
-  ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: is('script:KID:street', v), key: `story.mem.act.street.${v}`}))),
+  // the story's own mini-games (acts/scenes: street football, the rail, the fare); the street's own score is said only after a street game
+  ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: (s: S) => s.flags['script:KID:street'] === v && String(s.flags['acts:recent'] ?? STREET).endsWith(STREET), key: `story.mem.act.street.${v}`}))),
   // (the rail of that very cupboard: the stub card plays the same game at seven, and that one is not his to hum about)
   ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: (s: S) => s.flags['script:dads-cupboard:act:LATE:rail'] === v, key: `story.mem.act.rail.${v}`})),
   ...(['on-time', 'last-second', 'missed'] as const).map(v => ({mission: 'the-only-bus', when: is('script:BUS:fare', v), key: `story.mem.act.fare.${v}`})),

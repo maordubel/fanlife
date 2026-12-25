@@ -41,7 +41,7 @@ export const guide = {
   'cup-table': ["Rebuild","Remember the cups. Put each one back.","Use two taps or drag a cup to its original position. Watch for a nudge. Tap when the glasses line up or swipe down to walk away."],
   'dust-trials': ["Train","Swipe with each cone as it lights up.","Cut in the indicated direction on the beat. Tackle a loose ball, time the challenge and trace the signature."],
   'platform-run': ["Navigate","Steer through gaps toward the bus door.","Drag toward an opening. Keep moving to the door. If the bus goes, swipe up for the other bus or wait for a taxi."],
-  'concourse-walk': ["Guide","Drag toward the steps. Stay close to Dad.","Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together."],
+  'concourse-walk': ["Guide",'Drag toward the steps. Stay close together.',"Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together."],
   'crate-shift': ["Stack","On the beat, tap left for glass or right for cans.","Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand."],
   'touchline-mic': ["Report","Keep the microphone inside the target.","Hold the mic steady, tap when the correct shirt number appears, then pull down to get the microphone back."],
   'dads-pace': ["Walk","Tap each time Dad’s foot lands.","Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call."],

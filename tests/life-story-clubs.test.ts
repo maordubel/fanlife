@@ -173,7 +173,8 @@ describe('Season One: the six episodes, wired to the missions that carry them', 
     for (const e of SEASON_ONE) {
       const m = missionById(e.mission)!
       expect(m.episode, e.mission).toBe(e.episode)
-      expect(m.aftermath.some(x => 'keep' in x && x.keep === e.keep), e.mission).toBe(true)
+      // in what every way leaves, or in what one way does (the fence's thread comes home only with the one who climbed)
+      expect([...m.aftermath, ...m.approaches.flatMap(a => a.effects)].some(x => 'keep' in x && x.keep === e.keep), e.mission).toBe(true)
       // the episode races its clock on at least one way, and that way can slip
       expect(m.approaches.some(a => { const c = CHALLENGES[`${m.id}/${a.id}`]; return !!c && ('clock' in c && !!c.clock || c.kind === 'promise') }), e.mission).toBe(true)
       expect(failOf(m).kind, e.mission).not.toBe('none')

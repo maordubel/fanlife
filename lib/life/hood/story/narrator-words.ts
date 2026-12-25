@@ -71,11 +71,11 @@ export const NARRATOR_WORDS: Record<string, string> = {
 
   'story.narr.age-jump.child.1': 'Then I grew. It happens while you are not looking.',
   'story.narr.age-jump.child.2': 'Years go by in a street the way the trams do: you only notice the ones you missed.',
-  'story.narr.age-jump.teen.1': 'Then I was sixteen, and everything was very serious.',
+  'story.narr.age-jump.teen.1': 'Then I was {age}, and everything was very serious.',
   'story.narr.age-jump.teen.2': 'Somewhere in there my voice broke. Mostly in the stands.',
   'story.narr.age-jump.teen.3': 'The shirt fit. The boy inside it didn’t, yet.',
   'story.narr.age-jump.young.1': 'Then the years started going faster. Nobody warns you about that.',
-  'story.narr.age-jump.young.2': 'I left home, mostly. Saturdays didn’t.',
+  'story.narr.age-jump.young.2': 'I grew up, mostly. Saturdays didn’t.',
   'story.narr.age-jump.young.3': 'Work, rent, the bus. And in between, the club.',
   'story.narr.age-jump.man.1': 'And then I was the one getting up early on a Saturday to wake someone.',
   'story.narr.age-jump.man.2': 'Dad got slower. The walk to the ground got longer. We never took a shortcut.',

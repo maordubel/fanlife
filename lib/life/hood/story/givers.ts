@@ -99,7 +99,6 @@ export const GIVERS: readonly Giver[] = [
   /* the other lot: the rivals who still ask you things */
   {id: 'fan-azoulay', kind: 'cast', domain: ['rival'], acts: ['kit-detective', 'spot-the-shirt']},
   {id: 'fan-erez-haifa', kind: 'cast', domain: ['rival', 'terrace-old'], acts: ['kit-detective', 'who-was-there']},
-  {id: 'shlomi-tattoo', kind: 'cast', domain: ['rival'], acts: ['lost-scarf', 'spot-the-shirt']},
 ]
 const BY_ID = new Map(GIVERS.map(g => [g.id, g]))
 export const giverById = (id: string): Giver | null => BY_ID.get(id) ?? null

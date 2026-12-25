@@ -61,7 +61,6 @@ export const LINE_HOLDS: Readonly<Record<string, readonly number[]>> = {
   "m09-wind/deputy": [1],
   "m09-wind/rope": [0],
   "m09-wind/run": [1],
-  "m11-wall/cool": [1],
   "m11-wall/frame": [0],
   "m14-two-jobs/bench": [0],
   "m14-two-jobs/rail": [0],

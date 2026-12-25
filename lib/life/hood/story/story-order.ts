@@ -7,7 +7,7 @@
  */
 import type {Mission} from './types'
 import {LIFE_MISSIONS, LIFE_SPINE} from './stages'
-import {BEFORE_SAME_AGE, CORE} from './order'
+import {BEFORE_SAME_AGE, CORE, NIGHT_BEFORE} from './order'
 import {TRACKS, trackOfMission, stationId} from './tracks'
 import {actAfterSay, cardOf, chapterOf, localOf} from './script'
 import {wayAct} from './way-acts'
@@ -35,8 +35,11 @@ export function storyOrder(club: string, mine: readonly Mission[] = clubMissions
   const first = (m: Mission) => (BEFORE_SAME_AGE.has(m.id) ? 0 : 1)
   // a big night's prep stands just before its night (the director offers it only while the night is ahead); its Monday after the night's own chain
   const byId = new Map(mine.map(m => [m.id, m]))
-  const anchor = (m: Mission) => (isPrep(m) && byId.get(m.prep!)) || m
-  return mine.slice().sort((x, y) => { const a = anchor(x), b = anchor(y); return a.age - b.age || first(a) - first(b) || KIND_RANK[kindOf(a)]! - KIND_RANK[kindOf(b)]! || rank(a) - rank(b) || (a === x ? 1 : 0) - (b === y ? 1 : 0) || x.id.localeCompare(y.id) })
+  // (a station whose night came first stands just before the chapter that waits for it: order.ts → NIGHT_BEFORE)
+  const waits = new Map(Object.entries(NIGHT_BEFORE).map(([main, station]) => [station, main]))
+  const own = (m: Mission, at: Mission) => (at === m ? 2 : waits.has(m.id) ? 0 : 1)
+  const anchor = (m: Mission) => (isPrep(m) && byId.get(m.prep!)) || byId.get(waits.get(m.id) ?? '') || m
+  return mine.slice().sort((x, y) => { const a = anchor(x), b = anchor(y); return a.age - b.age || first(a) - first(b) || KIND_RANK[kindOf(a)]! - KIND_RANK[kindOf(b)]! || rank(a) - rank(b) || own(x, a) - own(y, b) || x.id.localeCompare(y.id) })
 }
 
 /* ───────────── the mini-games along that order (audit 21.12.2026: the same game three nodes running) ───────────── */

@@ -26,7 +26,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
   ], [
     c('sit', 'Sit with her till the next song is over too', [['n', 'Two songs. She hums the second. You never knew she knew it.']], 'Two songs with your mother, with nowhere to be.', 'She turns the radio up a notch when you arrive.', {aff: 2, trust: 1, needs: {has: ['scene:cb-rachel']}, act: 'radio-dial', after: ['You found her station without asking. She pretended not to be impressed.', 'You found it on the second sweep. She hummed until you did.', 'You found a news station. She let you listen, then fixed it.']}),
     c('ask', 'Ask her which song it was', [['rachel', 'You won’t know it.'], ['hero', 'Try me.'], ['n', 'She sings the first line. You do know it. She stops, surprised, and doesn’t finish.']], 'You knew her song. She didn’t expect that.', 'She hums two notes. Your cue.', {aff: 2, trust: 2}),
-    c('go', 'Kiss her and go: kick-off', [['rachel', 'Go. Ring from the kiosk.'], ['n', 'There is no kiosk any more. She knows. It’s a joke now.']], 'She still says “ring from the kiosk”. It’s yours now, the joke.', 'She waves you off: “the kiosk”.', {aff: 0, trust: 1}),
+    c('go', 'Kiss her and go: kick-off', [['rachel', 'Go. Ring from the kiosk.'], ['n', 'There’s no phone in the kiosk any more. She knows. It’s a joke now.']], 'She still says “ring from the kiosk”. It’s yours now, the joke.', 'She waves you off: “the kiosk”.', {aff: 0, trust: 1}),
   ], {needs: {has: ['dr:rachel-curfew']}}),
 
   /* AMIT — the friend who reads */
@@ -36,8 +36,8 @@ export const ARCS_YOUNG: readonly Drama[] = [
     ['amit', 'If nobody writes to them, in ten years that’s what happened.', 'close'],
   ], [
     c('letter', 'Write the letter to {paper} with him', [['n', 'A letter, his handwriting, your signature under his. He posts it like it’s a bomb.'], ['amit', 'They won’t print it. But they’ll know.']], 'Your name on a letter to {paper}, next to his.', 'He tells you whether they printed it (they didn’t).', {aff: 2, trust: 1, act: 'programme-hunt', after: ['You found the right figure in last week’s programme. He circled it in red.', 'You found a figure. Not the right one, but close.', 'Nothing in the programmes. He said that was a finding too.']}),
-    c('laugh', 'Go and laugh with the older boys', [['n', 'The older boys make room. Amit folds the paper and puts it under his arm.']], 'You went with the older boys. He folded the paper.', 'He folds the paper as you come up.', {aff: -1, trust: -1, fx: [{rep: 1}]}),
-    c('both', 'Bring the older boys over to see the zero', [['n', 'They look. One of them says “oh”. For a minute Amit is the one who knows things.']], 'For a minute he was the one who knew. You did that.', 'He shows you the next mistake before anyone else.', {aff: 2, trust: 2}),
+    c('laugh', 'Go and laugh with the older boys', [['n', 'The older boys make room. He folds the paper and puts it under his arm.']], 'You went with the older boys. He folded the paper.', 'He folds the paper as you come up.', {aff: -1, trust: -1, fx: [{rep: 1}]}),
+    c('both', 'Bring the older boys over to see the zero', [['n', 'They look. One of them says “oh”. For a minute he is the one who knows things.']], 'For a minute he was the one who knew. You did that.', 'He shows you the next mistake before anyone else.', {aff: 2, trust: 2}),
   ]),
   d('amit-arts-page', 'amit', 17, 20, 'The arts page', bible('amit', 'payoff'), [
     ['n', 'He has a job now: proofreading, nights. He has brought you a page still warm from the press.'],
@@ -53,15 +53,15 @@ export const ARCS_YOUNG: readonly Drama[] = [
     ['efi', 'Saturday, away. We need hands for the banner. Are you coming?', 'close'],
     ['n', 'He doesn’t ask twice. He never asks twice.'],
   ], [
-    c('promise', '“Whatever happens, I’m there.”', [['efi', 'Whatever happens. I’ll hold you to that.']], 'A promise to Efi: whatever happens. He will check.', 'He holds up a finger: whatever happens.', {aff: 1, trust: 1, fx: [{flag: 'promise:efi', v: 'made'}]}),
-    c('maybe', '“If I can.”', [['efi', 'If you can. Fine. Honest is better than whatever.']], 'An honest maybe. He respects that more than he shows.', 'He nods: the honest one.', {aff: 0, trust: 1}),
+    c('promise', '“Whatever happens, I’m there.”', [['efi', 'Whatever happens. I’ll hold you to that.']], 'A promise to him: whatever happens. He will check.', 'He holds up a finger: whatever happens.', {aff: 1, trust: 1, fx: [{flag: 'promise:efi', v: 'made'}]}),
+    c('maybe', '“If I can.”', [['efi', 'If you can. Fine. Honest is better than whatever.']], 'An honest maybe. He respects that more than he shows.', 'He pushes a chair out for you with his foot: the honest one.', {aff: 0, trust: 1}),
     c('carry', 'Carry the banner poles to his door, now', [['n', 'Three trips. He watches you from the doorway, then takes the last pole himself.']], 'You carried before you were asked. He saw.', 'He hands you a pole without a word.', {aff: 2, trust: 1, act: 'crate-shift', after: ['Everything at his door in three trips. He said “nobody does three trips.”', 'Four trips and a dropped pole. Still done.', 'You ran out of breath on the stairs. He carried the last ones and said nothing about it.']}),
   ]),
   d('efi-checked', 'efi', 15, 19, 'He checks', [...bible('efi', 'payoff'), 'the-worker:lib/life/content/chapter1993galil.ts#after-efi'], [
     ['n', 'The day after. He is stacking chairs in the empty hall. He doesn’t look up.'],
     ['efi', 'Were you there?', 'close'],
   ], [
-    c('was', '“I was there.”', [['efi', '“Whatever happens,” you said. So that’s that.'], ['n', 'That’s all he’s capable of. It is a lot.']], 'You were there. Efi’s trust is the hardest in the street to earn. You have it.', 'He tosses you the hall key without looking.', {aff: 2, trust: 3, needs: {any: ['pres:inside', 'story:been-away']}, short: {label: '“I wasn’t. I’m sorry.”', lines: [['efi', '“Whatever happens,” you said. And you weren’t.'], ['n', 'He doesn’t shout. That is worse.']], note: 'You broke a promise to Efi and owned it. He remembers both.', stay: 'He says your name, flatly, and goes on stacking.', aff: 1, trust: -2}}),
+    c('was', '“I was there.”', [['efi', '“Whatever happens,” you said. So that’s that.'], ['n', 'That’s all he’s capable of. It is a lot.']], 'You were there. His trust is the hardest in the street to earn. You have it.', 'He tosses you the hall key without looking.', {aff: 2, trust: 3, needs: {any: ['pres:inside', 'story:been-away']}, short: {label: '“I wasn’t. I’m sorry.”', lines: [['efi', '“Whatever happens,” you said. And you weren’t.'], ['n', 'He doesn’t shout. That is worse.']], note: 'You broke a promise to him and owned it. He remembers both.', stay: 'He says your name, flatly, and goes on stacking.', aff: 1, trust: -2}}),
     c('excuse', '“There was no money. There was no way.”', [['n', 'An excuse, and you both know it’s true, and that it changes nothing.']], 'An excuse that was true. It didn’t help.', 'He stacks another chair as you come in.', {aff: -1, trust: -2, fx: [{flag: 'promise:efi', v: 'broken'}]}),
     c('stack', 'Pick up the next chair and stack with him', [['n', 'Twenty chairs. Then he says: “Next time.” It isn’t a question.']], 'No words, twenty chairs, and “next time”.', 'He leaves the last chair for you to stack.', {aff: 1, trust: 1}),
   ], {needs: {has: ['dr:efi-promise']}}),
@@ -129,7 +129,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
     c('tell', 'Say no, but offer to tell him what happened', [['vendor', 'Deal. With details. The minute.']], 'You are his eyes on the game now.', 'He tells a customer the goal the way you told it.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-vendor']}}),
   d('vendor-gone', 'vendor', 15, 15, 'The tray, empty', bible('vendor', 'payoff'), [
-    ['n', 'A new kiosk with a machine, and a boy with a card reader. The old tray leans on the wall behind the bins.'],
+    ['n', 'A new kiosk with a machine, and a boy with a till. The old tray leans on the wall behind the bins.'],
     ['n', 'Someone has written on the tray in marker: “Half time. 90 seconds.”'],
   ], [
     c('take', 'Take the tray home', [['n', 'Mum asks what it is. You say “ninety seconds”, and she doesn’t ask again.']], 'The old tray is in your Box.', 'The wall where the tray stood is bare.', {aff: 1, trust: 0, fx: [{keep: 'vendors-tray'}]}),
@@ -152,7 +152,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
   ], [
     c('try', 'Try, the way he taught you', [['n', 'Hum. Crackle. And then, for the first time in twenty years, a voice.'], ['liron', '(very quietly) That’s my father’s station.']], 'You fixed the radio in the drawer. It was his father’s.', 'The old receiver is on the shelf now, on.', {aff: 3, trust: 3, needs: {any: ['dr:liron-static']}, act: 'radio-dial', after: ['A voice, clear, from twenty years ago.', 'Mostly crackle, and then one word clear. Enough for him.', 'Nothing. He wrapped it back up and said, “it was good to try with someone.”']}),
     c('back', 'Hand it back: it should be his', [['liron', 'You’re right. It should be.'], ['n', 'He keeps it on the bench after that, not in the drawer.']], 'It came out of the drawer. That was a start.', 'The receiver sits on the bench, waiting.', {aff: 2, trust: 2}),
-    c('shop', 'Ask about his own shop', [['liron', 'This is the shop. It always was.']], 'This bench is the shop.', 'He nods at the bench: the shop.', {aff: 0, trust: 0}),
+    c('shop', 'Ask about his own shop', [['liron', 'This is the shop. It always was.']], 'This bench is the shop.', 'He wipes the bench with his sleeve: the shop.', {aff: 0, trust: 0}),
   ], {needs: {has: ['dr:liron-static']}}),
 
   /* ALIZA — the ticket woman: who came with whom */
@@ -167,7 +167,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
   d('aliza-tin-given', 'crowd-aliza', 15, 17, 'Who keeps the tin', bible('crowd-aliza', 'payoff'), [
     ['crowd-aliza', 'My eyes are going. Somebody has to keep the tin. I don’t want a museum. I want somebody who writes on the back.', 'close'],
   ], [
-    c('keep', 'Take the tin', [['n', 'Heavier than it looks. Every stub a person.']], 'Her tin of stubs is in your Box now. You write on the backs.', 'She asks what you wrote on the back last week.', {aff: 3, trust: 3, fx: [{keep: 'tin-of-stubs'}]}),
+    c('keep', 'Take the tin', [['n', 'It rattles. All of it is people.']], 'Her tin of stubs is in your Box now. You write on the backs.', 'She asks what you wrote on the back last week.', {aff: 3, trust: 3, fx: [{keep: 'tin-of-stubs'}]}),
     c('soko', 'Say the man who writes everything down should have it', [['crowd-aliza', 'Him? He writes the score too.'], ['n', 'She thinks about it. She gives it to him, with a list of conditions.']], 'The tin went to the record keeper, on her terms.', 'She waves at you from the kiosk.', {aff: 1, trust: 2}),
     c('no', '“I’d lose it.”', [['crowd-aliza', 'You wouldn’t. But fine.']], 'You said no. She believes you wouldn’t lose it.', 'She keeps the tin under her arm.', {aff: 0, trust: 0}),
   ], {needs: {has: ['dr:aliza-tin']}}),
@@ -205,18 +205,18 @@ export const ARCS_YOUNG: readonly Drama[] = [
   ], [
     c('lead', 'Lead the song yourself', [['n', 'Your voice, the bus answering. He conducts with both hands, silently.']], 'You led the bus home. He conducted.', 'He conducts at you across the street.', {aff: 3, trust: 2, act: 'terrace-echo', after: ['The bus answered every line. He cried. He blamed the window.', 'You forgot a verse. The bus made one up.', 'Thin, then strong. It got there.']}),
     c('his', 'Mouth it with him so it’s still his', [['n', 'Two of you mouthing, the bus singing. Nobody can tell whose song it is. That’s the point.']], 'It stayed his song, with your voice in it.', 'He gives you a thumbs-up, voiceless.', {aff: 2, trust: 2}),
-    c('rest', 'Let the bus rest', [['n', 'The quiet, the depot, home.']], 'A quiet ride. Sometimes that’s right.', 'He nods.', {aff: 0, trust: 1}),
+    c('rest', 'Let the bus rest', [['n', 'The quiet, the depot, home.']], 'A quiet ride. Sometimes that’s right.', 'He hums it, quietly enough for two.', {aff: 0, trust: 1}),
   ], {needs: {has: ['dr:dudu-bus-song']}}),
 
   /* LIMOR — the side door, route knowledge (THE WORKER 1991/1993: the boy who admitted he knew nothing) */
   d('limor-side-door', 'crowd-limor', 13, 15, 'The side way in', [...bible('crowd-limor', 'pressure'), 'the-worker:lib/life/content/chapter1993cup.ts#limor-1993'], [
     ['crowd-limor', 'You heard there’s a way in from the side, right? Not the front. At the front the queue takes an hour.'],
-    ['n', 'Limor knows things. Limor always knows things before they happen.'],
+    ['n', 'I know things. Usually before they happen.'],
     ['crowd-limor', 'And if you haven’t got a ticket, don’t pretend you have. The steward there knows everyone. Me too.', 'close'],
   ], [
     c('honest', '“I don’t know anything. Show me.”', [['crowd-limor', 'Good. The ones who say they know get lost.']], 'You admitted you knew nothing. She will remember that years from now.', 'She jerks her head at the side door: this way.', {aff: 2, trust: 3, mem: 'honest-about-nothing', fx: [{flag: 'knows:side', v: true}], act: 'platform-run', after: ['Through the side door before the front queue moved a yard.', 'In, with your elbows, ten minutes before kick-off.', 'You took a wrong turn and came out at the front. She laughed for a week.']}),
     c('thanks', '“Thanks. Really.”', [['crowd-limor', 'Don’t thank me. Be on time.']], 'She told you the side way. Use it on time.', 'She checks her watch at you.', {aff: 1, trust: 1, fx: [{flag: 'knows:side', v: true}]}),
-    c('bluff', '“I’ve got a ticket.” (you haven’t)', [['n', 'She raises an eyebrow and says nothing. That is worse.']], 'You bluffed. She noticed.', 'She raises the same eyebrow when you pass.', {aff: -1, trust: -2}),
+    c('bluff', '“I’ve got a ticket.” (you haven’t)', [['n', 'She raises an eyebrow. That’s all.']], 'You bluffed. She noticed.', 'She raises the same eyebrow when you pass.', {aff: -1, trust: -2}),
   ], {needs: {has: ['scene:cb-crowd-limor']}}),
   d('limor-two-jobs', 'crowd-limor', 17, 21, 'The way in, not the bus', [...bible('crowd-limor', 'payoff'), 'the-worker:lib/life/content/chapter1993cup.ts#limor-1993'], [
     ['crowd-limor', 'You. The kid who told me he knew nothing. (beat) The side, as always.', 'smile'],
@@ -235,7 +235,7 @@ export const ARCS_YOUNG: readonly Drama[] = [
     c('look', 'Look through his glass at the team sheet', [['n', 'The names swim up huge. He reads them out, one by one, like a register.']], 'The names, read out through his glass.', 'He lets you hold the glass.', {aff: 2, trust: 1, act: 'programme-hunt', after: ['You read the whole sheet back to him. He corrected one name.', 'Half the names, mispronounced proudly.', 'The glass made you dizzy. He laughed and read it himself.']}),
     c('dad', 'Run back to Dad', [['n', 'Dad waves at the old man. The old man waves back. They don’t know each other. They do.']], 'Two men who don’t know each other, who do.', 'He waves, like the first time.', {aff: 1, trust: 0, fx: [{bond: 'dad', n: 1}]}),
     c('ask', 'Ask how many he’s been to', [['veteran', 'All of them. Except one. I was getting married.']], 'All of them, except one.', 'He holds up one finger: the wedding.', {aff: 1, trust: 1}),
-  ], {needs: {has: ['scene:cb-veteran']}}),
+  ], {first: true}),
 
   /* THE COACH */
   d('coach-trial', 'coach', 11, 14, 'The trial', bible('coach', 'pressure'), [
@@ -251,6 +251,6 @@ export const ARCS_YOUNG: readonly Drama[] = [
   ], [
     c('yes', 'Take the whistle on Saturdays', [['n', 'Nine-year-olds, cones everywhere, a boy who cries and gets up first.']], 'Saturday mornings are yours now. The little ones.', 'He tosses you the cone bag.', {aff: 3, trust: 3, act: 'chalk-goal', after: ['Every kid knew where to stand by the end.', 'Chaos, and then, for ten minutes, football.', 'Total chaos. Two of them asked to come back.']}),
     c('match', '“Not Saturdays. Saturdays are the match.”', [['coach', 'Then Sundays. Same kids, same knees.']], 'Sundays, then. The match stays the match.', 'He calls Sundays “your day” now.', {aff: 2, trust: 2}),
-    c('no', 'Say no', [['n', 'He nods. He asks someone else, who doesn’t get up first.']], 'No. He found someone else.', 'He nods, whistle round his neck.', {aff: 0, trust: 0}),
+    c('no', 'Say no', [['n', 'He puts it back in his pocket. He asks someone else, who doesn’t get up first.']], 'No. He found someone else.', 'He spins the whistle round one finger, and stops it.', {aff: 0, trust: 0}),
   ], {needs: {has: ['dr:coach-trial']}}),
 ]

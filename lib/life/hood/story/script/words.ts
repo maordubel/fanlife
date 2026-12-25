@@ -6,6 +6,8 @@
 import {CLUB_WORDS} from './words-clubs'
 import {CARD_WORDS} from './words-cards'
 import {FUN_WORDS} from './words-fun'
+import {ANSWER_WORDS} from './words-answers'
+import {TURN_WORDS} from './words-turns'
 import {ACTS3D_WORDS} from '../../acts3d/words'
 import {HANDS_WORDS} from './words-hands'
 import {VARIANT_WORDS} from '../../acts/variant-words'
@@ -24,6 +26,8 @@ export const SCRIPT_WORDS: Record<string, string> = {
   ...CLUB_WORDS,
   ...CARD_WORDS,
   ...FUN_WORDS,
+  ...ANSWER_WORDS,
+  ...TURN_WORDS,
   ...ACTS3D_WORDS,
   ...HANDS_WORDS,
   ...VARIANT_WORDS,

@@ -12,7 +12,7 @@
 import {isLead, isMonday, isPrep, leaves, nightEffects} from './heist'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
-import {CORE, expired, heldBy, isCore, isLocal} from './order'
+import {CORE, expired, heldBy, isCore, isLocal, tooSoon} from './order'
 import {keptFlag, metFlag} from './title-night'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
 export type {StoryEvent, StoryState}
@@ -88,7 +88,8 @@ export function nextMissions(state: StoryState): Offer[] {
   // (order.ts) the next main chapter waits while a shared chapter of a younger age is in front of him; a small chapter of a stage behind him has closed
   // (heist.ts) a big night's prep is lived in its own week: offered only while its night is the chapter ahead, never after it
   const aheadIds = new Set(ahead(state).map(m => m.id))
-  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && state.age <= (m.until ?? Infinity) && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!))
+  const inFront = (id: string) => SPINE.findIndex(s => s.includes(id)) >= chapter(state)
+  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && state.age <= (m.until ?? Infinity) && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!)) && !tooSoon(m.id, state, inFront)
   const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) })
   // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
   // (at 25 a life still in his parents' flat leaves before the next chapter: grownup.ts)

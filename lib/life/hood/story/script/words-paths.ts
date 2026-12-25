@@ -55,7 +55,7 @@ export const PATH_WORDS: Record<string, string> = {
     {in: 'Say your name out loud', outside: 'Stay by the door. Don’t breathe'}, 'You know where the hall is now. It knows you too.',
     {echo: '“Listen. It bounces back before it lands.”', end: '“The small door. I leave it open Tuesdays.”'}]),
   ...pw('hall-last-hands', ['Last pair of hands', '“Far end of the row is mine. You take that one.”', '“The hall. Chairs.”', '“The key’s yours tonight.”',
-    {'the-row': 'Carry the row with her', 'the-key': 'Bring the bag for the key'}, 'The chant starts outside. The chairs are half done.',
+    {'the-row': 'Carry the row with him', 'the-key': 'Bring the bag for the key'}, 'The chant starts outside. The chairs are half done.',
     {together: 'Finish together', chant: 'Go for the chant, someone else closes'}, 'Whoever locks up decides who gets asked next.',
     {row: '“In time. Turn at the door. Don’t rush me.”', end: '“Lock it. Then it’s yours to open.”'}]),
   ...pw('hall-guarantor', ['Guarantor', '“They need a name on a line. It isn’t a small line.”', '“The hall. The pen.”', '“Some lines you can’t take back.”',
