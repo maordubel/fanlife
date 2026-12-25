@@ -14,7 +14,7 @@ binding spec for the hall, to be rebuilt "exactly" in Blender from the supplied 
    steel's paint and the crowd are the skin (`hallBowl.ts`). Collision and the walkable plan come from the same
    numbers (`lib/life/hood/places/hall.ts`). The live game loads the building where the hall is Ussishkin
    (Hapoel, rule life-places-are-the-workers); the file itself is club-agnostic.
-4. **No real sponsor marks.** Era boards are blank neutral panels; club identity is a separate skin layer. No yellow on
+4. **No real sponsor marks.** The building's boards are blank neutral panels and carry FAN LIFE's own posters (point 14); club identity is a separate skin layer. No yellow on
    Hapoel's surfaces: every baked texel is checked.
 5. **The supporter's seat is B 00:00.** A real S1 row, the eye 1.15-1.25 m above its tread, the lens fitted to the
    frame (`docs/life/ussishkin/camera.md`); a portrait screen opens the lens, it never moves the seat. No broadcast cut
@@ -40,3 +40,17 @@ binding spec for the hall, to be rebuilt "exactly" in Blender from the supplied 
     way in, court: one straight line, `HALL.doorV`, with its mouth between the red column and S1's end, as A 03:55 shows it.
     It had come out half behind S1's red parapet, which no plan or fixed camera had shown. Under E2 the lens drops to his
     shoulder (`inHallWay`), he stands on the hall's floor and not in it, and nobody's legs hang through the ceiling.
+
+**Third round, 25.12.2026** (owner, over a picture of the pale bank: "אין שם גדרות בתוך היציע, אתה פירשת לא נכון, יש מחסום פרספקס
+שמגן על השחקנים שיושבים על הספסל"):
+
+13. **Nothing stands among S2's seats.** The bank is fourteen even rows. The rails that seemed to cross it are one perspex screen
+    in front of it, leaning out over the players' bench, seen from low on the court. Two things in one line of sight are two depths
+    until a second camera says otherwise: solving A 03:28, 03:31 and 03:35 together closed every row under a pixel, with no aisle.
+14. **A poster hangs only where an advertisement really hung** (owner: "לשלב בריבועים שהיה במציאות פרסומות"). The places are data with the
+    frame each was seen in (`hallAds.ts`); the art is FAN LIFE's own (`ads.mjs`, one sheet, one draw) in the manner of an old hall's
+    painted boards, never a web banner. Every club but Hapoel prints it in its one ink, so no rival's colour hangs in its hall. A
+    sheet that does not arrive leaves the boards pale.
+15. **Between the footage and an official court the footage wins.** The scorers' desk, the short bench on its printed base and the
+    boards stand where A 03:31 has them; the consoles, the shot clock's box, the arrow, the paddles, the ball rack and the two teams'
+    benches are INFERRED.

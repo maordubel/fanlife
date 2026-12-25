@@ -15,6 +15,15 @@
   "boombox": "music, radio", "cassette-player": "music, radio", "cash-register": "till, kiosk, shop", "bottles": "bottles, bar, kiosk", "extinguisher": "fire, corridor"
  },
  "other": {
+  "products/mavro-pack": {"tags": "cigarettes, pack, kiosk, adults only, MAVRO", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/leah-bottle": {"tags": "bottle, soft drink, drink, kiosk, bench, LEAH", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/leah-crate": {"tags": "crate, bottles, soft drink, kiosk, bench, carry, LEAH", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/sunny-bottle": {"tags": "bottle, beer, kiosk, bar, adults only, SUNNY", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/sunny-crate": {"tags": "crate, bottles, beer, kiosk, bar, adults only, SUNNY", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/gate5-seeds": {"tags": "sunflower seeds, bag, snack, terrace, kiosk, GATE 5", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/kol-tin": {"tags": "throat sweets, tin, gift, singing, KOL", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/lucky-box": {"tags": "shirt, box, gift, superstition, LUCKY", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
+  "products/coach-ticket": {"tags": "ticket, coach, bus, away day, dad, SIX O’CLOCK", "from": 1978, "to": null, "use": "one of FAN LIFE's own products (lib/life/products.ts)"},
   "games/terrace": {"tags": "terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side"},
   "games/gate": {"tags": "gate, turnstile, entrance, matchday, security, barrier, stadium wall"},
   "games/flare": {"tags": "flare, terrace, supporters, matchday, handheld"},

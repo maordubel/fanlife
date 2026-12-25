@@ -2159,6 +2159,7 @@
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/life.ts",
+    "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeDetail.ts",
     "lib/life/rush-render/look/homeStory.ts",
@@ -2865,9 +2866,9 @@
    "file": "/life/ussishkin/arena.glb",
    "phone": null,
    "far": null,
-   "kb": 236,
+   "kb": 256,
    "phoneKb": null,
-   "tris": 7654,
+   "tris": 8288,
    "farTris": null,
    "draws": 9,
    "size": [
@@ -5423,6 +5424,316 @@
    "usedIn": []
   },
   {
+   "id": "products/coach-ticket",
+   "kind": "prop",
+   "tags": [
+    "ticket",
+    "coach",
+    "bus",
+    "away day",
+    "dad",
+    "SIX O’CLOCK"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/coach-ticket.glb",
+   "phone": "/life/products/coach-ticket-m.glb",
+   "far": null,
+   "kb": 19,
+   "phoneKb": 10,
+   "tris": 32,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    0.15,
+    0.01,
+    0.06
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts"
+   ]
+  },
+  {
+   "id": "products/gate5-seeds",
+   "kind": "prop",
+   "tags": [
+    "sunflower seeds",
+    "bag",
+    "snack",
+    "terrace",
+    "kiosk",
+    "GATE 5"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/gate5-seeds.glb",
+   "phone": "/life/products/gate5-seeds-m.glb",
+   "far": null,
+   "kb": 37,
+   "phoneKb": 24,
+   "tris": 500,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    0.12,
+    0.2,
+    0.11
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts",
+    "lib/life/rush-render/look/hallBowl.ts"
+   ]
+  },
+  {
+   "id": "products/kol-tin",
+   "kind": "prop",
+   "tags": [
+    "throat sweets",
+    "tin",
+    "gift",
+    "singing",
+    "KOL"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/kol-tin.glb",
+   "phone": "/life/products/kol-tin-m.glb",
+   "far": null,
+   "kb": 29,
+   "phoneKb": 21,
+   "tris": 332,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    0.09,
+    0.02,
+    0.06
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts",
+    "lib/life/rush-render/look/hallBowl.ts"
+   ]
+  },
+  {
+   "id": "products/leah-bottle",
+   "kind": "prop",
+   "tags": [
+    "bottle",
+    "soft drink",
+    "drink",
+    "kiosk",
+    "bench",
+    "LEAH"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/leah-bottle.glb",
+   "phone": "/life/products/leah-bottle-m.glb",
+   "far": null,
+   "kb": 64,
+   "phoneKb": 61,
+   "tris": 1964,
+   "farTris": null,
+   "draws": 2,
+   "size": [
+    0.07,
+    0.19,
+    0.07
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts",
+    "lib/life/rush-render/look/hallBowl.ts"
+   ]
+  },
+  {
+   "id": "products/leah-crate",
+   "kind": "prop",
+   "tags": [
+    "crate",
+    "bottles",
+    "soft drink",
+    "kiosk",
+    "bench",
+    "carry",
+    "LEAH"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/leah-crate.glb",
+   "phone": "/life/products/leah-crate-m.glb",
+   "far": null,
+   "kb": 115,
+   "phoneKb": 111,
+   "tris": 2272,
+   "farTris": null,
+   "draws": 2,
+   "size": [
+    0.4,
+    0.2,
+    0.3
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts"
+   ]
+  },
+  {
+   "id": "products/lucky-box",
+   "kind": "prop",
+   "tags": [
+    "shirt",
+    "box",
+    "gift",
+    "superstition",
+    "LUCKY"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/lucky-box.glb",
+   "phone": "/life/products/lucky-box-m.glb",
+   "far": null,
+   "kb": 18,
+   "phoneKb": 10,
+   "tris": 12,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    0.26,
+    0.34,
+    0.04
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts"
+   ]
+  },
+  {
+   "id": "products/mavro-pack",
+   "kind": "prop",
+   "tags": [
+    "cigarettes",
+    "pack",
+    "kiosk",
+    "adults only",
+    "MAVRO"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/mavro-pack.glb",
+   "phone": "/life/products/mavro-pack-m.glb",
+   "far": null,
+   "kb": 31,
+   "phoneKb": 26,
+   "tris": 318,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    0.06,
+    0.08,
+    0.05
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts",
+    "lib/life/rush-render/look/hallBowl.ts"
+   ]
+  },
+  {
+   "id": "products/sunny-bottle",
+   "kind": "prop",
+   "tags": [
+    "bottle",
+    "beer",
+    "kiosk",
+    "bar",
+    "adults only",
+    "SUNNY"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/sunny-bottle.glb",
+   "phone": "/life/products/sunny-bottle-m.glb",
+   "far": null,
+   "kb": 24,
+   "phoneKb": 19,
+   "tris": 396,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    0.06,
+    0.23,
+    0.06
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts",
+    "lib/life/rush-render/look/hallBowl.ts"
+   ]
+  },
+  {
+   "id": "products/sunny-crate",
+   "kind": "prop",
+   "tags": [
+    "crate",
+    "bottles",
+    "beer",
+    "kiosk",
+    "bar",
+    "adults only",
+    "SUNNY"
+   ],
+   "use": "one of FAN LIFE's own products (lib/life/products.ts)",
+   "from": 1978,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/products/sunny-crate.glb",
+   "phone": "/life/products/sunny-crate-m.glb",
+   "far": null,
+   "kb": 85,
+   "phoneKb": 80,
+   "tris": 1408,
+   "farTris": null,
+   "draws": 2,
+   "size": [
+    0.4,
+    0.24,
+    0.3
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/products.ts"
+   ]
+  },
+  {
    "id": "props/a-board",
    "kind": "prop",
    "tags": [
@@ -5808,6 +6119,7 @@
     "lib/life/hood/acts3d/level.ts",
     "lib/life/hood/acts3d/run.ts",
     "lib/life/hood/acts3d/types.ts",
+    "lib/life/hood/places/hallAds.ts",
     "lib/life/hood/places/school.ts",
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",

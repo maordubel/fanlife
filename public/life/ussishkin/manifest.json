@@ -9,27 +9,27 @@
  ],
  "brands": "none: advertising boards are blank neutral panels; club identity is the runtime skin (hallBowl.ts), never baked",
  "deyellowedTexels": 13,
- "triangles": 7654,
- "bytes": 589706,
+ "triangles": 8288,
+ "bytes": 611772,
  "files": [
   {
    "file": "arena.glb",
-   "bytes": 241824,
-   "sha256": "60ca621903e8d13dca048fe029cba4bdac58a61dce2cc53642f2ce54bf084e1b",
-   "triangles": 7654
+   "bytes": 262484,
+   "sha256": "6b75083ff637a03ca3a89e75ca9636ffae6a220d6b5cbc13ce124754121d05f6",
+   "triangles": 8288
   },
   {
    "file": "envelope-color-1024.webp",
-   "bytes": 20524,
-   "sha256": "756179482dd9f0c757ce634479c0eb7de3fe3b8da6534006d046e8fa0588ed9e",
+   "bytes": 20526,
+   "sha256": "0d0bbd0306efb8165da23b42de57fad82fe8dbbd43e3172ffaa37fa976a79507",
    "atlas": "envelope",
    "kind": "color",
    "size": 1024
   },
   {
    "file": "envelope-color-512.webp",
-   "bytes": 7094,
-   "sha256": "ad7c5f5f56d8ac77ae07507021a042de4d828a100db0625c9fb80f74a6db9b0c",
+   "bytes": 7206,
+   "sha256": "063078ff103d1b1a804523456a455c3de0552d27feb39552fdb25a45f4659f26",
    "atlas": "envelope",
    "kind": "color",
    "size": 512
@@ -68,48 +68,48 @@
   },
   {
    "file": "stands-color-1024.webp",
-   "bytes": 42250,
-   "sha256": "eca1aeddb491f20644c8fa8408f57f9dfafb12c4ed003e2a502490ac430eb617",
+   "bytes": 41330,
+   "sha256": "9c4e5bb5edf3735678b78da74f82ca8471aa3330d322114d0fa1225ed82f18b2",
    "atlas": "stands",
    "kind": "color",
    "size": 1024
   },
   {
    "file": "stands-color-512.webp",
-   "bytes": 15646,
-   "sha256": "d88c798b7408635eaaea94b6bdfee4c602b6967523436ca485db9dae8ec1b0ae",
+   "bytes": 15574,
+   "sha256": "8f6416433d5fbcf7ee9af7fc21b719bc961211ce1b8313e8ecf4e0073dd9ad09",
    "atlas": "stands",
    "kind": "color",
    "size": 512
   },
   {
    "file": "steel-color-1024.webp",
-   "bytes": 57550,
-   "sha256": "e6e48d5c5818b2e3ce341c97d93185639ae4e184238727304ed09e97d05a8309",
+   "bytes": 59402,
+   "sha256": "fdbac13ca302acbc735a5ea92b6bcc9ee107c2e880ae660b271adfae310b7638",
    "atlas": "steel",
    "kind": "color",
    "size": 1024
   },
   {
    "file": "steel-color-512.webp",
-   "bytes": 18928,
-   "sha256": "e7c5bfc91fdabe0769135f45c712bda5d34dc8c4db49f5cebc00d24b0d878aef",
+   "bytes": 18940,
+   "sha256": "81b9f0671a4f0d7e0c6a18cde08af54c50cbf9fb5daf6ee148b9ef14161aaddd",
    "atlas": "steel",
    "kind": "color",
    "size": 512
   },
   {
    "file": "fixtures-color-512.webp",
-   "bytes": 29170,
-   "sha256": "5536ec17e8c4b8bdb6bc9e448ad9e4b4f55e6b512d5acc3ba9e932ae02c62d9a",
+   "bytes": 29500,
+   "sha256": "b3c91ecc88130b8ebdd24e6f35fe34fdb9275ab3d299f48143301af6f2b70102",
    "atlas": "fixtures",
    "kind": "color",
    "size": 512
   },
   {
    "file": "fixtures-color-256.webp",
-   "bytes": 12198,
-   "sha256": "99899dfbc65eed5542a06697ca5914248755d0389dec9ef31fd8b5c5422303dc",
+   "bytes": 12288,
+   "sha256": "8c108119b1282e6e73f317b092a6157c4c29716422518efce6da256ee28b4051",
    "atlas": "fixtures",
    "kind": "color",
    "size": 256
