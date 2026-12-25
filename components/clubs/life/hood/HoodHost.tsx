@@ -1417,16 +1417,16 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { boxRef.current?.step('screen ' + shell.screen + (cine ? ' ' + cine.film.id : '')) }, [shell.screen, cine])
   // (after the film's own picture has closed: the two are never on the card together)
   // (and under the map: the drawn city and the street in 3D were more than the phone holds together, 25.12.2026)
-  const onMap = shell.screen === 'map', inFilm = !!cine && shell.screen === 'film', redrawRef = useRef<(() => void) | null>(null)
+  const onMap = shell.screen === 'map', inFilm = !!cine && shell.screen === 'film', redrawRef = useRef<(() => void) | null>(null), coming = useRef(false)
   useEffect(() => {
     let back: Promise<void> | null = null
     try { back = stageRef.current?.rest(inFilm || onMap, onMap) ?? null } catch (e) { failRef.current?.(e) }
     if (inFilm || onMap || !back) { if (!inFilm && !onMap) redrawRef.current?.(); return }
     // the loading card for the moment the street's pictures take to come back; then the still behind a panel is drawn again
     let live = true
-    setRebuilding(true); boxRef.current?.step('street back')
-    void back.catch(e => failRef.current?.(e)).then(() => { boxRef.current?.step('street up'); redrawRef.current?.(); if (live) setRebuilding(false) })
-    return () => { live = false; setRebuilding(false) }
+    coming.current = true; setRebuilding(true); boxRef.current?.step('street back')
+    void back.catch(e => failRef.current?.(e)).then(() => { boxRef.current?.step('street up'); if (live) coming.current = false; redrawRef.current?.(); if (live) setRebuilding(false) })
+    return () => { live = coming.current = false; setRebuilding(false) }
   }, [inFilm, onMap])
   const playCine = useCallback((id: CineId, then: (() => void) | null) => {
     const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
@@ -2400,6 +2400,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // The boot cover is opaque. A render here would synchronously upload the
       // very textures that warm() is deliberately spreading over multiple frames.
       if (scr === 'boot' && level.hood?.city) return
+      if (coming.current) return // (its pictures are on their way back under the loading card: nothing in the street moves, and no count begins, before he can see it)
       const playing = scr === 'playing'
       // The physics stick is live on every pointer event. Paint its latest
       // position only once per frame, even on high-rate touchscreens.

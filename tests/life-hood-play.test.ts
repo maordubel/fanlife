@@ -252,6 +252,14 @@ describe('the mission ends after its game, never instead of it (25.12.2026)', ()
     expect(Object.entries(CHALLENGES).filter(([k, c]) => c.kind === 'play' && c.at === 'ground' && c.skill !== 'pace' && !IN_THE_END.has(k)).map(([k]) => k)).toEqual(['md01-turnstile/tuck'])
     expect(IN_THE_END.has(COUNTS_IT_IN)).toBe(true)
   })
+  it('nothing in the street moves while its pictures come back under the loading card', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    const held = host.indexOf('if (coming.current) return'), clock = host.indexOf('clockRef.current = clockAfter(clockRef.current, real)')
+    expect(held).toBeGreaterThan(0)
+    expect(clock).toBeGreaterThan(held)
+    // let go in both ends: the pictures are up, or he left before they were
+    expect(host.match(/coming\.current = false/g)?.length).toBe(2)
+  })
   it('the stand does not empty round him while he plays in it', () => {
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(/const stays = \(\) => [^\n]*pgStood\.current/.test(host)).toBe(true)
