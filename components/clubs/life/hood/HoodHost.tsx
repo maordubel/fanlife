@@ -2332,7 +2332,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // life has reached, each time the street is given back to him at a new hour (a new life, a mission taken, a new chapter).
   const [slate, setSlate] = useState<{id: number; place: string; when: string; /** two hours have just gone by: it has the glass to itself */ alone: boolean} | null>(null), slateKey = useRef(''), slateT = useRef(0)
   /** nobody has gone home yet: from the last whistle until what is asked there is answered, whatever the hour */
-  const stays = () => between.current || (pendingDone.current && whistled.current !== null && whistled.current === playRef.current.plan?.split('/')[0])
+  const stays = () => between.current || !!pgStood.current || (pendingDone.current && whistled.current !== null && whistled.current === playRef.current.plan?.split('/')[0])
   const slateNow = (force = true) => {
     const part = dayPart(clockRef.current), yr = plateTime(play.state.age, club.born, null, unsure).year
     // only a new part of the day or a new age fires it; taking a mission does not (accept.ts)

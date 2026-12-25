@@ -2,6 +2,7 @@
  * LIFE · the hood — the PLAY ways (owner round, 30.11.2026): walking somebody's pace, a steady hand, and the table that
  * hosts them. Pure machines, deterministic; a play way has no clock, and its partial is a flag, never a mark against him.
  */
+import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {PACE, PACE_SPEED, canHand, paceArrive, paceClean, pacePress, paceStart, paceStep, type Pace, type PaceEvent} from '@/lib/life/hood/pace'
 import {HOLD, holdClean, holdGust, holdProgress, holdSet, holdStart, holdStep, type Hold, type HoldEvent} from '@/lib/life/hood/hold'
@@ -250,6 +251,10 @@ describe('the mission ends after its game, never instead of it (25.12.2026)', ()
     // every hand played at the ground is on his step, but the one at the gate itself
     expect(Object.entries(CHALLENGES).filter(([k, c]) => c.kind === 'play' && c.at === 'ground' && c.skill !== 'pace' && !IN_THE_END.has(k)).map(([k]) => k)).toEqual(['md01-turnstile/tuck'])
     expect(IN_THE_END.has(COUNTS_IT_IN)).toBe(true)
+  })
+  it('the stand does not empty round him while he plays in it', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(/const stays = \(\) => [^\n]*pgStood\.current/.test(host)).toBe(true)
   })
   it('a walk ends with the walk, a glass he left is over, and nobody is asked somewhere else', () => {
     expect(playOwed(way('md02-green/follow'), level, at, false)).toBeNull(); expect(playOwed(way('md05-kickoff/pitch'), level, far, false)).toBeNull(); expect(playOwed(null, level, at, false)).toBeNull()
