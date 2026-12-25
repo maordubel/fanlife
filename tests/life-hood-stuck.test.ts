@@ -63,7 +63,7 @@ describe('a film never waits on a screen that refused it', () => {
     for (const at of ['playing', 'cupboard', 'dialogue'] as Screen[]) expect(reduce({...initialShell, screen: at}, {t: 'film'}).screen).toBe('film')
   })
   it('a bridge asked off the street waits in the queue; a film waits for the street; a refused start leaves no film behind', () => {
-    expect(host).toMatch(/if \(shellRef\.current\.screen !== 'playing'\) \{ bridgeQ\.current\.unshift\(b\); return \}/)
+    expect(host).toMatch(/if \(shellRef\.current\.screen !== 'playing' \|\| actOpen\.current\) \{ bridgeQ\.current\.unshift\(b\); return \}/)
     expect(host).toMatch(/if \(!filmCan\(\)\) \{ filmWait\.current\.push\(/)
     const start = host.slice(host.indexOf('const startFilm = useCallback'), host.indexOf('const playFilm = useCallback'))
     expect(start).toMatch(/if \(shellRef\.current\.screen === 'film'\) return\s+filmRef\.current = null/)

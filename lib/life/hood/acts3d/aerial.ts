@@ -194,7 +194,7 @@ const WORDS: PlugWords = {
   [`${K}.say.did`]: '“You brought us that. You did.”',
   [`${K}.say.gone`]: '“He’s gone. We’ll never know…”',
   [`${K}.say.street`]: '“GOOOAL!”',
-  [`${K}.say.heard-it`]: '“Hear that? That’s ours. That’s the whole street!”',
+  [`${K}.say.heard-it`]: '“Hear that? That’s ours. The whole street!”',
   'story.act3d.call.aerial.in': 'Got him!',
   'story.act3d.call.aerial.bus': 'The bus!',
   'story.act3d.call.aerial.goal': 'GOAL!',

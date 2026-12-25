@@ -17677,7 +17677,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.aerial.say.goal.one`: “…in the net! [rName]! GOAL!”
 - `story.act3d.aerial.say.goal.two`: “…[rName]! And now [rName2] as well! TWO!”
 - `story.act3d.aerial.say.gone`: “He’s gone. We’ll never know…”
-- `story.act3d.aerial.say.heard-it`: “Hear that? That’s ours. That’s the whole street!”
+- `story.act3d.aerial.say.heard-it`: “Hear that? That’s ours. The whole street!”
 - `story.act3d.aerial.say.left`: “Left!”
 - `story.act3d.aerial.say.name`: “…he’s through! He shoots, and it’s…”
 - `story.act3d.aerial.say.name.one`: “…[rName]! [rName], and it’s…”
