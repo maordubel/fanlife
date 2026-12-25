@@ -171,7 +171,7 @@ import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {coveredAt, viewOf} from '@/lib/life/hood/paper/engine'
 import {paperOf, type PaperId} from '@/lib/life/hood/paper/films'
 import {Paper} from './paper/Paper'
-import {AGE_FILM, askYear, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {AGE_FILM, askYear, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -229,7 +229,7 @@ import {gateNumber, GATE_MISSIONS, halfTicket} from '@/lib/life/hood/cinema/gate
 import {atStreetGate, districtGates as groundGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {groundEra} from '@/lib/life/hood/district/groundEra'
 import {gatedKey} from '@/lib/life/hood/story/tracks/scenes'
-import {actCut, chapterCut, chapterOf as cinemaChapter, flashCut, FLASH_BACK_AFTER, cardGate, gateAfter, gateCut, gateOnArrive, gateTears, gateOnRoute, headCut, lostNight, meetCut, nightKindOf, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
+import {actCut, chapterCut, chapterOf as cinemaChapter, cardGate, gateAfter, gateCut, gateOnArrive, gateTears, gateOnRoute, headCut, lostNight, meetCut, nightKindOf, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
@@ -1574,7 +1574,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const key = luckyLine(wr.view, {when: 'after', outcome: oc}); if (key) window.setTimeout(() => showBanner('minor', hoodWord(key)), 2200) } } }
       const list = beatsAfter({mission: fin.mission, approach: fin.approach, events: fin.events, delta: fin.delta, state: fin.play.state, night, canWatch: !!(night && watchForNight(club.id, night))})
       // (the year turns in this very save: the film that turns it is written with it, whatever becomes of the page before the card)
-      { const c = list.find(b => b.k === 'chapter'), st = playRef.current.state, yid = c?.k === 'chapter' && c.from !== null ? bridgeForAge(c.from, c.to, hasThing(st, 'scarf'), bridgeHolds(st, c.to)) : null
+      { const c = list.find(b => b.k === 'chapter'), st = playRef.current.state, yid = c?.k === 'chapter' && c.from !== null ? yearFilm(bridgeQ.current, bridgeForAge(c.from, c.to, bridgeHolds(st, c.to))) : null
         if (yid && c?.k === 'chapter' && c.from !== null && !filmSeen(st.flags, yid)) setPlay({...playRef.current, state: {...st, flags: {...st.flags, [AGE_FILM]: askYear(bridgeQ.current, {id: yid, ages: {from: c.from, to: c.to}, out: true}).flag}}}) }
       persist()
       if (fin.mission.kind === 'standing') showBanner('minor', w(`story.m.${fin.mission.id}.title`), w(remembered(fin.play.state, `story.m.${fin.mission.id}.aftermath`)))
@@ -1587,9 +1587,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (fa.cards.length) { setBeats(fa.cards); go({t: 'story'}) }
         else { const nx = focusOf(playRef.current); if (nx) showBanner('minor', hoodWord('hood.note.banner'), hoodWord('hood.note.banner.sub', {who: hoodWord(`hood.who.${nx.giver}`)})) }
       }
-      // the big night brings the cold open's flashes back, filled in; then the cards
       const fid0 = fin.mission.id
-      const cards0 = () => { if (fid0 === FLASH_BACK_AFTER) cinemaRef.current?.push(flashCut('replay')); cardsNow() }
+      const cards0 = () => cardsNow()
       // Pilot A (cinema/gate.ts): late, the stairs; shut, the wall; then whoever did not walk in holding Dad's hand finds him under the clock
       const seenAs = witnessOf(fin.play.state.flags, fid0), gates = gateAfter(fid0, {club: club.id, approach: fin.approach, choice: fin.choice, flags: fin.play.state.flags, witness: seenAs}).map(gateCut)
       const cards = () => (gates.length && cinemaRef.current ? cinemaRef.current.beat(gates, cards0) : cards0())
@@ -2299,11 +2298,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (here && i < 0) level.standers.push(s); else if (!here && i >= 0) level.standers.splice(i, 1) }
   }, [age, castStanders, level])
   // Dad is not in the street after the empty seat (the first match after him): his figure is not drawn
-  // BRIDGES asked for by the story: the chapter card of an age jump (the crane, or the scarf), and the day that turns into
+  // BRIDGES asked for by the story: the chapter card of an age that has its film (the 27 on paper; an age without one turns on its card), and the day that turns into
   // a matchday or out of one with the paper waiting. They wait in `bridgeQ` until he is back in the street.
   useEffect(() => { const b = beats[0]?.k === 'aftermath' && beats[1]?.k === 'chapter' ? beats[1] : beats[0]; if (b?.k !== 'chapter' || b.from === null) return
     const st = playRef.current.state
-    const id = bridgeForAge(b.from, b.to, hasThing(st, 'scarf'), bridgeHolds(st, b.to)), key = `age:${b.from}>${b.to}`
+    const id = yearFilm(bridgeQ.current, bridgeForAge(b.from, b.to, bridgeHolds(st, b.to))), key = `age:${b.from}>${b.to}`
     if (!id || bridgeSeen.current.has(key) || filmSeen(st.flags, id)) return
     bridgeSeen.current.add(key); const y = askYear(bridgeQ.current, {id, ages: {from: b.from, to: b.to}, out: true}); bridgeQ.current = y.q
     setPlay({...playRef.current, state: {...st, flags: {...st.flags, [AGE_FILM]: y.flag}}}); window.setTimeout(persist, 0) }, [beats, setPlay, persist])

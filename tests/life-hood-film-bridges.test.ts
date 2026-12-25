@@ -105,16 +105,16 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     expect(bridgeTitle('age-jump')).toBe('hood.bridge.age'); expect(bridgeTitle('street-to-stand')).toBeNull()
   })
   it('knows when each is due, and the walk home is never chosen for a night not lived to the whistle', () => {
-    // the age's own paper film; where it has none, the scarf at its two ages, else the crane
-    expect(bridgeForAge(7, 8, true)).toBe('paper-take-me'); expect(bridgeForAge(18, 19, true)).toBe('paper-platform'); expect(bridgeForAge(15, 16, true)).toBe('age-jump')
-    expect(bridgeForAge(23, 24, true)).toBe('same-scarf'); expect(bridgeForAge(23, 24, false)).toBe('age-jump'); expect(bridgeForAge(43, 46, true)).toBe('same-scarf')
+    // the age's own paper film; where it has none, none: the older crane and scarf are leftovers and nothing asks for them
+    expect(bridgeForAge(7, 8)).toBe('paper-take-me'); expect(bridgeForAge(18, 19)).toBe('paper-platform'); expect(bridgeForAge(15, 16)).toBeNull()
+    for (let from = 5; from < 80; from++) for (const to of [from + 1, from + 6]) { const id = bridgeForAge(from, to); expect(id === null || !!paperOfFilm(id), `${from} ${to}`).toBe(true) }
     // a life with no child in it is not shown one
-    expect(bridgeForAge(31, 48, true, () => true)).toBe('paper-two-passports'); expect(bridgeForAge(31, 48, true, () => false)).toBe('same-scarf'); expect(bridgeForAge(37, 38, false, () => false)).toBe('age-jump')
+    expect(bridgeForAge(31, 48, () => true)).toBe('paper-two-passports'); expect(bridgeForAge(31, 48, () => false)).toBeNull(); expect(bridgeForAge(37, 38, () => false)).toBeNull()
     // … nor one who said "No. Us is enough", or stands godfather, though every life lives the chapter of the news
     const life = (kids: string | undefined, done: string[]) => ({done, flags: kids ? {'love:kids': kids} : {}})
     for (const [to, film] of [[31, 'napkin'], [38, 'pencil-door'], [40, 'ten-slow'], [43, 'double-knot'], [48, 'two-passports']] as const) {
-      for (const no of ['none', 'godchild']) expect(bridgeForAge(to - 1, to, false, bridgeHolds(life(no, ['the-news', 'their-first']), to)), `${no} ${to}`).toBe('age-jump')
-      expect(bridgeForAge(to - 1, to, false, bridgeHolds(life(undefined, ['the-news']), to))).toBe(`paper-${film}`); expect(bridgeForAge(to - 1, to, false, bridgeHolds(life(undefined, []), to))).toBe('age-jump') }
+      for (const no of ['none', 'godchild']) expect(bridgeForAge(to - 1, to, bridgeHolds(life(no, ['the-news', 'their-first']), to)), `${no} ${to}`).toBeNull()
+      expect(bridgeForAge(to - 1, to, bridgeHolds(life(undefined, ['the-news']), to))).toBe(`paper-${film}`); expect(bridgeForAge(to - 1, to, bridgeHolds(life(undefined, []), to))).toBeNull() }
     // the two years on the prints are the chapter cards' own: one a card holds back is his age, on both, and time never runs back
     const plate = (held: number[]) => (a: number) => (held.includes(a) ? null : 1978 + a)
     expect(bridgeYears(13, 14, plate([]))).toEqual({from: '1991', to: '1992'}); expect(bridgeYears(13, 14, plate([14]))).toEqual({from: '13', to: '14'}); expect(bridgeYears(13, 14, plate([13]))).toEqual({from: '13', to: '14'})
@@ -122,8 +122,8 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     for (const id of BRIDGE_IDS) if (!paperOfFilm(id) && speaksOver(id)) for (const age of [6, 15, 25, 45]) for (let day = 0; day < 7; day++) expect(NARRATOR_WORDS[narrate({moment: id, age, day, week: 3, yesterday: null}).key as keyof typeof NARRATOR_WORDS], `${id} ${age}`).toBeTruthy()
     expect(speaksOver('shirt-in-street')).toBe(false)
     // six is where the life begins: its film stands before Act One, never as an age jump
-    expect(bridgeForAge(5, 6, false)).toBe('age-jump')
-    expect(bridgeForAge(8, 8, true)).toBeNull()
+    expect(bridgeForAge(5, 6)).toBeNull()
+    expect(bridgeForAge(8, 8)).toBeNull()
     expect(bridgeForDay(5, 6, false)).toBe('matchday-morning'); expect(bridgeForDay(6, 0, true)).toBe('morning-after'); expect(bridgeForDay(6, 0, false)).toBe('new-day'); expect(bridgeForDay(2, 3, true)).toBe('new-day'); expect(bridgeForDay(6, 6, true)).toBeNull()
     for (const [ours, theirs] of [[2, 1], [0, 3], [1, 1]] as const) expect(walkHomeOf({lived: false, ours, theirs})).toBeNull()
     expect(walkHomeOf({lived: true, ours: 2, theirs: 1})).toBe('walk-home-won'); expect(walkHomeOf({lived: true, ours: 0, theirs: 1})).toBe('walk-home-lost'); expect(walkHomeOf({lived: true, ours: 0, theirs: 0})).toBe('walk-home-drew')

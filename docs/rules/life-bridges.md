@@ -20,3 +20,10 @@ The owner: "new, relevant transitions must be created, not only existing ones im
 5. **What waits is in the save.** The year and its film are written in one save; the walk home and the first shirt in the street are kept until their day has gone (`BRIDGE_NEXT`).
 
 Held by `tests/life-hood-film-queue.test.ts`.
+
+## No leftovers of the older films (owner, 25.12.2026)
+
+"Make sure nothing is left of old films that are no longer relevant."
+
+1. **A year turns on its own paper film or on its card.** An age with no film of the 27 (or with one that is not true of this life) has none. The older crane (`age-jump`) and scarf (`same-scarf`) are asked for by nothing, and an old save that still holds one opens without it.
+2. **A film never brings back what was never shown.** The six flashes on the big night belonged to a cold open no life sees any more; they are not played.

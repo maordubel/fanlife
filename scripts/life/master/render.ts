@@ -579,8 +579,8 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       const st = LIFE_STAGES.find(s => it.age >= s.ages[0] && it.age <= s.ages[1]) ?? LIFE_STAGES[LIFE_STAGES.length - 1]!
       if (lastAge === -1 || stageOf(lastAge) !== st.id) body.push('', `## ${w(`story.stage.${st.id}`, it.age)} (${st.ages[0]}–${st.ages[1]}): ${w(st.question, it.age)}`, '', `*${w(st.theme, it.age)}*`)
       body.push('', `---`, '', `## Age ${it.age}${yearAt(it.age) ? ` · ${yearAt(it.age)}` : ''}`)
-      if (lastAge !== -1) { const a = bridgeForAge(lastAge, it.age, false) ?? 'age-jump', bare = bridgeForAge(lastAge, it.age, false, () => false) ?? 'age-jump', worn = bridgeForAge(lastAge, it.age, true) ?? a
-        body.push('', `*Time card: ${filmLine(a, it.age)}${bare !== a ? '; in a life with no child, ' + filmLine(bare, it.age) : ''}${worn !== a ? '; when he wears the scarf, ' + filmLine(worn, it.age) : ''}.*`) }
+      if (lastAge !== -1) { const a = bridgeForAge(lastAge, it.age), bare = bridgeForAge(lastAge, it.age, () => false)
+        body.push('', a ? `*Time card: ${filmLine(a, it.age)}${bare !== a ? '; in a life with no child, the chapter’s card alone' : ''}.*` : '*Time card: the chapter’s card alone, no film.*') }
       lastAge = it.age
     }
     body.push(...it.out())

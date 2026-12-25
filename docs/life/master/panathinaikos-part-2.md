@@ -65,7 +65,7 @@
 
 ## Age 45 · 2023
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 45 (2023) · The Shutters `the-shutters`
 
@@ -380,7 +380,7 @@
 
 ## Age 46 · 2024
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”; when he wears the scarf, the film “same-scarf” ([year] · the same colours): 3 shots (close, match, long); on screen: “Same colours. A different man inside them.” · “[year] · the same colours”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 46 (2024) · You can come for one evening `f26-one-evening`
 
@@ -533,7 +533,7 @@
 
 ## Age 48 · 2026
 
-*Time card: the film “paper-two-passports” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The same face. More of it.” · “Two of us, and nobody to ask.”; in a life with no child, the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the film “paper-two-passports” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The same face. More of it.” · “Two of us, and nobody to ask.”; in a life with no child, the chapter’s card alone.*
 
 ### Age 48 (2026) · Who is waiting for whom `f27-favour`
 
@@ -762,7 +762,7 @@
 
 ## Age 50
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 50 · Someone else’s first time `f28-their-first`
 
@@ -910,7 +910,7 @@
 
 ## Age 54
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 54 · The page left open `f29-open-page`
 
@@ -992,7 +992,7 @@
 
 ## Age 56
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 56 · Who Holds the Tickets `who-holds-the-tickets`
 
@@ -1064,7 +1064,7 @@
 
 ## Age 58
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 58 · The plan on the fridge `f30-tickets`
 

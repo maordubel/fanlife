@@ -522,11 +522,10 @@ export const ACT_IDS: readonly BridgeId[] = ['act-child'], ACT_MAX = 32, ACT_SHO
 export const PAPER_MAX = 13
 /** the words of a bridge's title insert (filled with age, year, town or nothing: never with a result) */
 export const bridgeTitle = (id: BridgeId): string | null => BRIDGES[id].title ?? null
-/** which bridge an age jump is: the paper film of that age, when it is true of this life; else, where he still has it, the
- *  scarf (once in his twenties, once in his forties); else the crane */
-export const SCARF_AGES: readonly number[] = [24, 46]
-export const bridgeForAge = (from: number, to: number, hasScarf: boolean, has?: (what: 'expecting' | 'child') => boolean): BridgeId | null => { if (to <= from) return null
-  const p = paperFor(to, has); return p ? `paper-${p}` : hasScarf && SCARF_AGES.some(a => from < a && to >= a) ? 'same-scarf' : 'age-jump' }
+/** the film a year turns on: the paper film of that age, when it is true of this life; else none, and the chapter's card turns
+ *  the year (owner, 25.12.2026: no leftovers of the older films; the crane and the scarf played there up to eleven times in a life) */
+export const bridgeForAge = (from: number, to: number, has?: (what: 'expecting' | 'child') => boolean): BridgeId | null => { if (to <= from) return null
+  const p = paperFor(to, has); return p ? `paper-${p}` : null }
 /** what a life holds of the films that need a child: his own on the way, his own. He may have said "No. Us is enough" or
  *  stand godfather (story/drama/love.ts → love:kids): the little one of his grown chapters is somebody else's, and no film shows him one */
 export const bridgeHolds = (st: {done: readonly string[]; flags: Readonly<Record<string, unknown>>}, to: number) => (what: 'expecting' | 'child'): boolean => {
@@ -566,11 +565,13 @@ type Flags = Readonly<Record<string, unknown>>
 export const filmSeen = (flags: Flags, id: string): boolean => String(flags[FILMS_SEEN] ?? '').split(' ').includes(id)
 /** the ask the save holds, for the age he is; anything older or unreadable is no ask */
 export const filmWaiting = (flags: Flags, age: number): BridgeAsk | null => { const [id, a, b] = String(flags[AGE_FILM] ?? '').split('|'), from = Number(a), to = Number(b)
-  return id && isBridge(id) && a && b && from < to && to === age && !(paperOfFilm(id) && filmSeen(flags, id)) ? {id, ages: {from, to}, out: true} : null }
+  return id && isBridge(id) && paperOfFilm(id) && a && b && from < to && to === age && !filmSeen(flags, id) ? {id, ages: {from, to}, out: true} : null }
 /** what is written when a year's film is asked for: one film at a time, so two years that turn before he is back in the street are one jump, from the age he last was */
 export const askYear = (q: readonly BridgeAsk[], ask: BridgeAsk & {ages: {from: number; to: number}}): {q: BridgeAsk[]; ask: BridgeAsk; flag: string} => { const old = q.find(b => b.ages)?.ages
   const one: BridgeAsk = {...ask, ages: {from: old ? Math.min(old.from, ask.ages.from) : ask.ages.from, to: ask.ages.to}}
   return {q: [...q.filter(b => !b.ages), one], ask: one, flag: `${one.id}|${one.ages!.from}|${one.ages!.to}`} }
+/** the year turned again before its film was seen, into an age that has none: the film that waits carries him the whole way */
+export const yearFilm = (q: readonly BridgeAsk[], id: BridgeId | null): BridgeId | null => id ?? q.find(b => b.ages)?.id ?? null
 /** and when it has been seen */
 export const yearSeen = (flags: Flags, id: string): Record<string, string> => ({[AGE_FILM]: '', ...(paperOfFilm(id) && !filmSeen(flags, id) ? {[FILMS_SEEN]: `${String(flags[FILMS_SEEN] ?? '')} ${id}`.trim()} : {})})
 /** the walk home, or the first shirt out in the street: written with the life while it waits, so a page loaded again does not lose it */
