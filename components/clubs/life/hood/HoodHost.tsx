@@ -107,7 +107,7 @@ import {loadStep} from '@/lib/life/hood/matchday'
 import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
-import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, owesTurn, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, missionWaits, owesTurn, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -1408,16 +1408,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const playRevealRef = useRef(playReveal); playRevealRef.current = playReveal
 
   const afterwardRef = useRef<() => void>(() => {})
-  /** the way whose turn waits behind its own game: first what he does there, then what he is asked about it */
-  const turnHeld = useRef<string | null>(null)
+  /** the street's time since which nothing is asked of him or played: a held turn comes a breath after the game */
+  const freeAt = useRef(0)
+  /** the open mission's own game is being asked or played (story/play.ts → missionWaits) */
+  const askedOrPlaying = () => (!!callRef.current?.mission && callRef.current.mission === playRef.current.plan?.split('/')[0]) || actOpen.current
   const afterward = useCallback(() => {
     if (shellRef.current.screen !== 'playing') return
     const run = runRef.current!
     // what he is being asked, and what he said yes to, are part of the mission: its end waits for them
     if (pendingDone.current && playRef.current.plan && !callRef.current && !actOpen.current) {
       // a turn about the game he has just played comes before the end, even when the last step was done first (story/play.ts → owesTurn)
-      const owed = owesTurn(playRef.current, turnHeld.current === playRef.current.plan), owedTalk = owed ? complicationTalk(owed, playRef.current.state, playRef.current.plan) : null
-      if (owedTalk) { turnHeld.current = null; setPlay({...playRef.current, asked: true}); openScript(owedTalk); return }
+      const owed = owesTurn(playRef.current), owedTalk = owed ? complicationTalk(owed, playRef.current.state, playRef.current.plan) : null
+      if (owedTalk) { setPlay({...playRef.current, asked: true}); openScript(owedTalk); return }
       pendingDone.current = false
       // a glass still up when the mission ends (a walk that arrives with its last step): it ends as it stands, never unanswered
       if (pgRef.current) { const g = pgRef.current; pgApply.current({g, ev: [{k: 'end', result: glassLeave(g)}]}) }
@@ -1513,9 +1515,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       land(false)
       return
     }
-    // (what the place asked of his hands comes before what he is asked about it: the turn waits for the game that was called, played or refused)
-    const due = wantsComplication(run, playRef.current), cm = due && (callRef.current?.mission || actOpen.current) ? null : due
-    turnHeld.current = due && !cm ? playRef.current.plan : cm ? null : turnHeld.current
+    // (what the place asked of his hands comes before what he is asked about it: the loop puts the turn to him a breath after the game, or after his no)
+    const cm = askedOrPlaying() ? null : wantsComplication(run, playRef.current)
     if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state, playRef.current.plan); if (c) openScript(c)
       // the narrator, years later: what happened, in his own voice (under five it is Dad's side of it: no voice)
       cinemaRef.current?.push(voCut(w(turnKey(cm, playRef.current.plan)), shellRef.current.name || null, {under5: playRef.current.state.age < 5, quiet: true})) }
@@ -1949,7 +1950,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       showBanner('minor', w(`story.act.react.${tier}.${h % 3}`, {who: namesRef.current[m.giver] ?? hoodWord(`hood.who.${m.giver}`)})) }
     if (pendingDone.current) window.setTimeout(() => afterwardRef.current(), 0)
     // a turn that waited for this game is put to him now (story/play.ts → wantsComplication)
-    else if (m?.turnAfterGame || turnHeld.current) window.setTimeout(() => afterwardRef.current(), 900)
+    else if (m?.turnAfterGame) window.setTimeout(() => afterwardRef.current(), 900)
   }, [setPlay, cue, persist, showBanner, w])
   /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
   const missRetry = useCallback(() => {
@@ -2304,10 +2305,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             }
           }
           // A person expecting him starts the exchange. Unrelated passers-by never seize control.
-          const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
+          const asking = askedOrPlaying(), waits = missionWaits(run, playRef.current, asking); if (asking) freeAt.current = run.sim.t
+          const waiting = !waits && discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
             shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
           const greet = waiting?.kind === 'talk' && Math.hypot(waiting.x-run.sim.x,waiting.z-run.sim.z)<waiting.r*.7
-          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : still ? (mounted ? {...IDLE, ride: mode} : IDLE) : mounted && !input.act /* a press is a person's: he puts a foot down for it */ ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input)
+          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : still ? (mounted ? {...IDLE, ride: mode} : IDLE) : mounted && !input.act /* a press is a person's: he puts a foot down for it */ ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input, STEP, waits)
           // somebody else's front door, for now: it holds him on the step, and says so once each time he comes to it
           { const shut = run.level.hood?.shut; let at: string | null = null
             for (const vp of Object.values(run.level.hood?.venues ?? {})) { const q = vp ? frontHeld(vp, run.sim.x, run.sim.z) : null; if (!q) continue; if (q.x !== run.sim.x) run.sim.vx = 0; if (q.z !== run.sim.z) run.sim.vz = 0; run.sim.x = q.x; run.sim.z = q.z }
@@ -2422,8 +2424,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             window.setTimeout(persist, 0) } }
         // THE CALL (story/call.ts): the moment of the game has come; the one who gives the mission asks him, or the moment itself does when he is not beside him
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current && !cineRef.current) {
-          const cl = callRef.current, st = playRef.current.state
-          if (cl && !cl.asked && sim.t >= cl.at) { const who = cl.mission ? missionById(cl.mission)?.giver ?? 'mate' : 'mate', p = stage?.personAt(who) ?? null, here = !!p && Math.hypot(p.x - sim.x, p.z - sim.z) < 7
+          const cl = callRef.current, st = playRef.current.state, tg = cl?.mission && !cl.asked && sim.t > cl.at - 10 ? stepTarget(run.level, sim) : null
+          // (he walked away from the question and has come to the next thing: it is put to him there, not later)
+          const come = !!tg && Math.hypot(tg.x - sim.x, tg.z - sim.z) < tg.r + 0.4
+          // a turn that waited for the game, or was open when he left the game: it is put to him now
+          if (!askedOrPlaying() && sim.t - freeAt.current > 0.9 && wantsComplication(run, playRef.current)) afterwardRef.current()
+          else if (cl && !cl.asked && (come || sim.t >= cl.at)) { const who = cl.mission ? missionById(cl.mission)?.giver ?? 'mate' : 'mate', p = stage?.personAt(who) ?? null, here = !!p && Math.hypot(p.x - sim.x, p.z - sim.z) < 7
             const script = callScript({act: cl.act, who, state: st, here, lead: !cl.mission, mission: cl.mission})
             if (cl.mission && !asksHim(st, who)) { callRef.current = null; setPlay({...playRef.current, state: applyEffects(st, callEffects({mission: cl.mission, act: cl.act, who, yes: false, state: st})).state}) } else callRef.current = {...cl, asked: true}
             openScript(script) }

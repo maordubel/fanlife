@@ -13,6 +13,7 @@ import {bagOf, carryOf} from '@/lib/life/hood/bag'
 import {districtModel, hudTarget, routeTo, jobPlaces, metresTo, placeNear, ringProgress} from '@/lib/life/hood/district'
 import {clearSave, parseSave, readSave, readSettings, restore, saveKey, snapshot, writeSave, writeSettings, type Store} from '@/lib/life/hood/save'
 import {hoodWord, type HoodKey} from '@/lib/life/hood/words'
+import {STEP} from '@/lib/life/rush/sim'
 import {isYellowHex} from '@/lib/isYellow'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {bannedColour} from '@/lib/life/rush-render/colour'
@@ -125,6 +126,14 @@ describe('shell · conversations', {timeout: 60_000}, () => {
     const ev = stepHood(r, {x: 0, z: 0, sprint: false, act: true})
     expect(ev.find(e => e.k === 'say')).toMatchObject({key: 'hood.say.dad.offer'})
     expect(ev.some(e => e.k === 'job')).toBe(false); expect(r.job).toBe('idle')
+  })
+  it('while the mission waits he walks in the street and stands on its next thing, and the step does not start; it does when he has answered', async () => {
+    const r = startHood(hoodLevel(await clubOf('hapoel-tel-aviv'), 1)); acceptJob(r)
+    const at = r.sim.step
+    for (let i = 0; i < 60 * 60; i++) expect(stepHood(r, hoodBot(r), STEP, true).some(e => e.k === 'step' || e.k === 'job')).toBe(false)
+    expect(r.sim.step).toBe(at); expect(r.job).toBe('active')
+    for (let i = 0; i < 60 * 60 && r.sim.step === at; i++) stepHood(r, hoodBot(r))
+    expect(r.sim.step).toBeGreaterThan(at)
   })
   it('a line without choices ends on a tap; every key of every script has words; a talk can always be left', async () => {
     const r = startHood(hoodLevel(await clubOf('celtic'), 1)), j = r.level.hood!.jobs[0]!

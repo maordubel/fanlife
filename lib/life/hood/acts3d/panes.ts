@@ -3,7 +3,7 @@
  * glass is a house with its front off: three rooms, or four, side by side, and somebody in each of them who is going about it
  * NOW. His thumb has hold of the WALL between two rooms. A room that is widened gets him: he walks out, along the front and
  * in. The ones that were squeezed go on without him, and it shows on them: a pot goes over, a child stands at the front with
- * a pot goes cold, a phone rings on, a friend looks at an empty chair.
+ * a coat half done up, a phone rings on, a friend looks at an empty chair.
  *
  *   three   the work, the home, the match: one evening, and the goal comes just as somebody goes quiet
  *   four    the week before: the cloth, the cards, the road, the drum, and one of the four is laughing

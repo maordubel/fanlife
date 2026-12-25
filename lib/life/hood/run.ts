@@ -77,9 +77,12 @@ export function lineFor(run: HoodRun, p: HoodPerson): string {
   return run.job === 'done' ? 'hood.say.neighbour.done' : 'hood.say.neighbour.idle'
 }
 
-export function stepHood(run: HoodRun, input: Input, dt = STEP): HoodEvent[] {
-  const {level, sim} = run
+/** `wait`: he is being asked something, or is about to be (story/play.ts → missionWaits). The street goes on and he walks in it; the mission's next step does not start before he has answered. */
+export function stepHood(run: HoodRun, input: Input, dt = STEP, wait = false): HoodEvent[] {
+  const {level, sim} = run, open = sim.step
+  if (wait) sim.step = level.steps.length
   stepSim(level, sim, input, dt)
+  if (wait) sim.step = open
   const out: HoodEvent[] = []
   let spoke = false
   for (const e of sim.events) {

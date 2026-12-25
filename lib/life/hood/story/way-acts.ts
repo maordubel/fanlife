@@ -228,6 +228,8 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>
   if (mine && at >= 0) return {act: mine.act, at, ...(mine.v ? {v: mine.v} : {})}
   return {act: spread && b.pool.includes(spread) ? spread : b.act, at: b.at, ...(b.v ? {v: b.v} : {})}
 }
+/** the step of the place a way's own game opens in, when it is given by its place (`IN_FULL_AT.go`): the mission's turn comes after it */
+export const opensAt = (m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): number | null => (IN_FULL_AT[`${m.id}/${approachId}`]?.go ? wayAct(m, approachId)?.at ?? null : null)
 /** the same, as the body that carries it would play it, before the spread (the asker's map is generated from this: no loop) */
 export const bodyWayAct = (m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): WayAct | null => {
   const b = wayActBase(m, approachId, m.giver)

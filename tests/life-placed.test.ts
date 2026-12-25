@@ -7,9 +7,10 @@ import {describe, expect, it} from 'vitest'
 import '@/lib/life/hood/acts/acts'
 import {def3d, goesUnknown, newAct3d} from '@/lib/life/hood/acts3d'
 import type {FlightS} from '@/lib/life/hood/acts3d/flight'
+import type {HoodRun} from '@/lib/life/hood/run'
 import {seaClose} from '@/lib/life/hood/city'
 import {missionById, newLife} from '@/lib/life/hood/story/director'
-import {newPlay, owesTurn} from '@/lib/life/hood/story/play'
+import {missionWaits, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
 import {IN_FULL, IN_FULL_AT, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -58,9 +59,15 @@ describe('the six have a place in the story', () => {
   it('the last bus is theirs, and whether he boards it is still to be asked: no game puts him on one first', () => {
     expect(['bus-fare', 'four-journeys', 'last-bus', 'platform-run', 'straight-face']).not.toContain(wayAct(missionById('m10-rival-bus')!, 'rival')?.act)
   })
-  it('a turn held back behind the way’s own game is still asked before the end, once', () => {
-    const at = {...newPlay({...newLife(), age: 18, open: {id: 'the-only-bus', approach: 'board'}}), plan: 'the-only-bus/board'}
-    expect(owesTurn(at)).toBeNull(); expect(owesTurn(at, true)?.id).toBe('the-only-bus'); expect(owesTurn({...at, asked: true}, true)).toBeNull(); expect(owesTurn({...at, choice: 'truth'}, true)).toBeNull()
+  it('first what he does, then what he is asked about it: nothing of the mission moves on while a game is called, played or its turn is due', () => {
+    const at = (plan: string) => ({...newPlay({...newLife(), age: 18, open: {id: plan.split('/')[0]!, approach: plan.split('/')[1]!}}), plan}), run = (step: number, steps: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps}]}}}) as unknown as HoodRun
+    // on their bus: due as soon as he has got on, so it is held while the ride is called or played, and then asked
+    const bus = at('the-only-bus/board')
+    expect(wantsComplication(run(1, 3), bus)?.id).toBe('the-only-bus'); expect(missionWaits(run(1, 3), bus, true)).toBe(true); expect(missionWaits(run(1, 3), bus, false)).toBe(true); expect(missionWaits(run(1, 3), {...bus, choice: 'truth'}, false)).toBe(false)
+    // the gap in the fence: his friend's word is not yet the night under the stand, and he saw you comes after it
+    const fence = at('no-ticket/fence')
+    expect(wantsComplication(run(1, 3), fence)).toBeNull(); expect(missionWaits(run(1, 3), fence, false)).toBe(false); expect(wantsComplication(run(2, 3), fence)?.id).toBe('no-ticket')
+    expect(wantsComplication(run(1, 2), at('no-ticket/ask-dad'))?.id).toBe('no-ticket')
   })
   it('among the other side he is in nobody’s shirt, and in his own everywhere else', () => {
     const open = (id: string, v?: string) => goesUnknown(newAct3d(id as never, {seed: 1, v}))
