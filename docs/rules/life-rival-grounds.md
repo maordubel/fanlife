@@ -4,9 +4,10 @@ Owner, 25.12.2026: "start work on the stadiums of AEK and Olympiacos", then: put
 
 - **Two measured models:** Nikos Goumas (1979 to 2003) and Karaiskakis (from 2004), built by `scripts/life/blender/rivals/` on Leoforos's kit. For a night at one of them this replaces the ground that is nobody's (rule life-three-away-grounds); every other away night keeps the three.
 - **An away night there puts him behind the far goal,** looking at the home side's own end, whichever stand is his at home. The crowd round him and the boards are in the home side's colours. Decided from the record's home side and date, never night by night.
+- **What the words put on him, the picture shows.** Panathinaikos's two nights there are crossed with the scarf under a coat, so a dark coat covers whatever he wears until the night is over and the scarf is not drawn (`lib/life/hood/lentCoat.ts`). It is his mate's: it never enters the cupboard.
 - **Only in their years.** `lib/life/hood/rivals/ground.ts` holds the dates. Outside them, and in the two seasons AEK's ground was closed, no model is drawn and no picture claims to be that ground.
 - **One reading for every measured ground:** `lib/life/hood/measured.ts` and `look/measuredBowl.ts`. A new ground is a plan, a parts file and a few lines of data, never a second copy of the drawing.
 - **Nothing of the clubs is taken:** no crest, no sponsor. Boards carry our own things in the club's ink (rule life-own-products). A gate has a number only where a source gives it.
 - **The rest of both clubs still waits** for the final approval (rule life-two-pilots). What is ready and what is missing: `docs/life/aek-olympiacos-ready.md`.
 
-Held by `tests/life-rival-grounds.test.ts`.
+Held by `tests/life-rival-grounds.test.ts` and `tests/life-lent-coat.test.ts`.
