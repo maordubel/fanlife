@@ -122,7 +122,7 @@ export const CARD_WORDS: Record<string, string> = {
     s: {stub: '“There. That was the free-throw line.”', brooms: '“Brooms, shutters, the box. Who’s still here?”', end: '“Lights off. One by one.”'}}),
   ...card('m20-barrys-step', {title: 'His step, her door', offer: '“Twenty years on that step, and today it’s taken. Find us a spot.”', again: '“The terrace. Near post.”', done: '“We can still see the post.”',
     a: {step: 'Look for a spot beside him', front: 'Go down to the front alone', tub: 'Take the old tub to her door'},
-    c: 'Years on, outside her kitchen door. What do you bring?', cc: {'the-tub': 'The old food tub', 'the-photo': 'The shirt photo', 'the-song': 'Hum the old song'},
+    c: 'Later, outside her kitchen door. What do you bring?', cc: {'the-tub': 'The old food tub', 'the-photo': 'The shirt photo', 'the-song': 'Hum the old song'},
     z: 'The door opens a crack. “You better have a good story.”', zz: {truth: 'Tell her the truth', excuse: 'Make an excuse'},
     after: 'Next week you tell it on the step. He laughs at the wrong part.',
     s: {step: '“Slide along. Not the front. Beside me.”', tub: '“She’ll want the tub back. And the truth.”', end: '“Same step next week.”'}}),

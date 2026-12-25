@@ -22,6 +22,9 @@ const CORE_SET = new Set(CORE)
 export const isCore = (id: string): boolean => CORE_SET.has(id)
 /** the shared chapters lived before the main chapter of their own age (the first morning comes before the first match) */
 export const BEFORE_SAME_AGE: ReadonlySet<string> = new Set(['open-radio', 'open-wall'])
+/** a club's own station whose recorded night came before the night the main chapter of the same age stands on: that
+ *  chapter waits for it, so no life walks back to an earlier night (held by tests/life-plate-year.test.ts) */
+export const NIGHT_BEFORE: Readonly<Record<string, string>> = {'know-in-time': 'hta-another-home', 'away-abroad': 'hta-sixteen-years', 'first-away': 'pao-the-chair'}
 
 /** (the life also moves on to a shared chapter's own age: `director.nextAge`) */
 const stageIx = (age: number): number => { const i = STAGES.findIndex(s => age >= s.ages[0] && age <= s.ages[1]); return i < 0 ? STAGES.length - 1 : i }
@@ -48,6 +51,8 @@ const grace = (id: string): number => (id.startsWith('bio-') ? 1 : 0)
  */
 export function heldBy(state: Pick<StoryState, 'age' | 'done'>, next: Pick<Mission, 'id' | 'age'> | null, available: (id: string) => boolean): string | null {
   if (!next) return null
+  const station = NIGHT_BEFORE[next.id]
+  if (station && state.age === next.age && !state.done.includes(station) && available(station)) return station
   for (const id of CORE) {
     if (state.done.includes(id) || !available(id)) continue
     const c = [...CHAPTERS, ...CHAPTERS_LATE].find(x => x.id === id)!

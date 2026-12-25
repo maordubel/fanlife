@@ -25,7 +25,7 @@ export const FAMILY_ACTS: Readonly<Record<string, Readonly<Record<string, string
 
 const HAND: Readonly<Record<string, string>> = {
   // the terrace and the seat
-  'pao-dads-seat/his-card': 'ticket-desk find-my-people', 'stand-through-it/sing-through': 'terrace-echo encore-beat', 'ul01-wrong-song/club-song': 'terrace-echo encore-beat',
+  'pao-dads-seat/his-card': 'ticket-desk find-my-people', 'stand-through-it/to-the-end': 'four-sightlines touchline-mic', 'stand-through-it/sing-through': 'terrace-echo encore-beat', 'ul01-wrong-song/club-song': 'terrace-echo encore-beat',
   'ul01-wrong-song/quiet': 'four-sightlines touchline-mic', 'f09-place/leader': 'dads-pace concourse-walk',
   'pao-first-look/front-place': 'four-sightlines spot-the-shirt', 'hpt-final/low-kid': 'four-sightlines find-my-people', 'ata-first-page/shoulders': 'four-sightlines spot-the-shirt',
   'm20-barrys-step/front': 'four-sightlines spot-the-shirt', 'local-hta/near': 'four-sightlines spot-the-shirt', 'm23-eye-level/rail': 'four-sightlines spot-the-shirt',
@@ -121,7 +121,7 @@ const HAND: Readonly<Record<string, string>> = {
   'hall-the-door/the-door': 'four-journeys platform-run dads-pace', 'home-a-sentence/phone-down': 'keepsake-give cup-table', 'home-a-sentence/say-it-now': 'three-yeses keepsake-give',
   'home-encore/before-the-doors': 'platform-run concourse-walk terrace-echo', 'home-second-lid/the-box': 'pocket-check', 'home-small-boots/the-laces': 'lost-scarf', 'home-small-boots/the-table': 'three-yeses keepsake-give',
   'home-the-seat/the-tray': 'concourse-walk pocket-check', 'home-the-word/the-window': 'penalty-wall street-football', 'home-two-keys/the-tokens': 'keepsake-give three-yeses', 'hta-how-many/board': 'programme-hunt',
-  'hta-how-many/dads-radio': 'touchline-mic four-sightlines', 'hta-how-many/radio': 'concourse-walk', 'intl-scarf/the-shift-lead': 'find-my-people concourse-walk', 'intl-two-languages/read-it-back': 'phone-call',
+  'hta-how-many/dads-radio': 'touchline-mic four-sightlines', 'hta-how-many/radio': 'find-my-people four-sightlines', 'intl-scarf/the-shift-lead': 'find-my-people concourse-walk', 'intl-two-languages/read-it-back': 'phone-call',
   'intl-two-languages/the-desk': 'late-shift', 'kiosk-shift/the-round': 'four-journeys platform-run', 'kiosk-till/the-till': 'coin-count late-shift', 'kit-albums/flip': 'sticker-triangle packet-open',
   'kit-bag/ask': 'spot-the-shirt', 'kit-bag/saucer': 'coin-count', 'kit-close-the-bag/the-log': 'ticket-desk pocket-check', 'kit-wear-it/kit-room': 'kit-detective ticket-desk',
   'last-knock/knock': 'ticket-desk keepsake-give', 'last-knock/second-knock': 'keepsake-give pocket-check', 'lead-the-way/main-street': 'dads-pace four-journeys', 'lead-the-way/sweets': 'coin-count spot-the-shirt',
@@ -147,7 +147,7 @@ const HAND: Readonly<Record<string, string>> = {
   'six-short/car': 'cuff-roll', 'sponsor-second/on-the-date': 'coin-count', 'stand-through-it/the-picture': 'one-exposure', 'steward-spots/the-sign': 'concourse-walk banner-crew',
   'street-five-marks/five-papers': 'programme-hunt ticket-desk', 'street-kiosk-quiz/the-hint': 'spot-the-shirt programme-hunt', 'street-kiosk-quiz/three-cards': 'kit-detective programme-hunt',
   'street-shutters/last-customer': 'late-shift coin-count', 'street-the-name/the-margin': 'fanzine-deadline ticket-desk', 'sunday-call/ring': 'phone-call',
-  'sunday-table/dads-pace': 'dads-pace concourse-walk', 'sunday-table/three-seats': 'ticket-desk coin-count', 'the-banner/old-sheets': 'tifo-mosaic banner-crew', 'the-coupon/ask-dad': 'three-yeses',
+  'sunday-table/dads-pace': 'dads-pace concourse-walk', 'sunday-table/three-seats': 'ticket-desk coin-count', 'the-banner/old-sheets': 'tifo-mosaic banner-crew', 'the-coupon/ask-dad': 'kit-detective coin-count',
   'the-drift/ask-around': 'find-my-people ticket-desk', 'the-end/count-them-in': 'terrace-echo encore-beat', 'the-key/sweep-it-out': 'crate-shift shirt-rescue', 'the-new-gate/a-piece-of-the-old': 'keepsake-give pocket-check',
   'the-news/at-the-ground': 'dads-pace keepsake-give', 'the-same-step/bring-her': 'dads-pace concourse-walk', 'the-same-step/the-flask': 'pocket-check', 'the-shutters/the-last-paper': 'late-shift coin-count',
   'the-way-home/slowly': 'dads-pace find-my-people', 'the-way-home/the-old-route': 'four-journeys dads-pace', 'the-way-in-thing/flag': 'print-room tifo-mosaic', 'the-way-in/old-hand': 'terrace-echo dads-pace',

@@ -13,6 +13,7 @@ import {doorPerson} from './script/found'
 import {SEASON_AFTER, SEASON_MEMORIES} from './script/season'
 import {CARD_AFTER} from './script/cards'
 import {FUN_MEMORIES} from './script/fun'
+import {ANSWER_MEMORIES} from './script/answers'
 import {flagsAsLived} from './script/act-owner'
 import {TRACK_MEMORIES} from './tracks/scenes'
 import {CANON_AFTER} from './canon'
@@ -45,6 +46,9 @@ export const GOLD_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: 
   // the two big nights he was not at: the card speaks of where he was, not of the terrace he was missing from
   {key: 'story.m.hta-cup-stall.aftermath', when: s => met(s, 'story:how:hta-cup-stall', 'tv-with-dad'), to: 'story.m.hta-cup-stall.aftermath.home'},
   {key: 'story.m.hta-sixteen-years.aftermath', when: s => met(s, 'story:how:hta-sixteen-years', 'elsewhere'), to: 'story.m.hta-sixteen-years.aftermath.far'},
+  // the thread is the fence's: with Dad through the front, or on the crate by the radio, the card is of that night
+  {key: 'story.m.no-ticket.aftermath', when: s => met(s, 'story:how:no-ticket', 'ask-dad'), to: 'story.m.no-ticket.aftermath.with-dad'},
+  {key: 'story.m.no-ticket.aftermath', when: s => met(s, 'story:how:no-ticket', 'radio'), to: 'story.m.no-ticket.aftermath.radio'},
   // the very end: the mate's idle word after the walk home
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'stop-at-the-corner'), to: 'story.gold.the-way-home.stop-at-the-corner'},
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'straight-home'), to: 'story.gold.the-way-home.straight-home'},
@@ -187,6 +191,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.found-morning.offer', when: on('bio:hall'), to: 'story.m.found-morning.offer.hall'},
   {key: 'story.m.found-morning.offer', when: on('script:OPEN:hall-invite'), to: 'story.m.found-morning.offer.ball'},
   {key: 'story.m.found-morning.offer', when: is('script:F22:small', 'did'), to: 'story.m.found-morning.offer.notice'},
+  // the card of the answer he gave, where the scene's own card is true of another answer only (script/answers.ts)
+  ...ANSWER_MEMORIES,
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
 

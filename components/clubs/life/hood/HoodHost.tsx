@@ -56,7 +56,7 @@ import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
 import {addStoryWords, storyKnown} from '@/lib/life/hood/story/words'
 import {playerMeet, playerFace, signedKeepWords, type MeetPlace} from '@/lib/life/hood/story/drama/players'
-import {greatAt, greatKeepWords, greatRowsOf, greatWatch, greatYears} from '@/lib/life/hood/story/drama/great'
+import {greatAt, nightDays, greatKeepWords, greatRowsOf, greatWatch, greatYears} from '@/lib/life/hood/story/drama/great'
 import {checkInDue, CHECK_INS} from '@/lib/life/hood/story/drama/checkins'
 import {entryHook, exitHook, sayHook, withHook} from '@/lib/life/hood/story/drama/hooks'
 import {LIFE_DECISIONS} from '@/lib/life/hood/story/drama/love'
@@ -143,6 +143,7 @@ import type {EntryHandoff} from '@/lib/life/entry'
 import {steerFrame, toWorld, wayTo, type SteerFrame, type Way} from '@/lib/life/hood/steer'
 import {TOLD_R, TV_DWELL, TV_R, eveningSeconds, fixtureOf, goalDue, goalFlag, isLate, knewHow, ourGoals, radioTonight, toldBy, tonightOf, tvTonight, workTonight} from '@/lib/life/hood/matchday'
 import {afterLines, remembered} from '@/lib/life/hood/story/remember'
+import {endSaid} from '@/lib/life/hood/story/script/answers'
 import {heistLines, heistOf, TICKET_PRICE, versionOf, wasOf} from '@/lib/life/hood/story/heist'
 import {endCard, LAST, LAST_SHOT} from '@/lib/life/hood/story/ending'
 import {EndCard} from './EndCard'
@@ -218,7 +219,7 @@ import {cineDress, type CineDress} from '@/lib/life/hood/cine/dress'
 import type {CineFilm, CineId} from '@/lib/life/hood/cine/types'
 import {kitWearNow} from '@/lib/life/hood/kitWear'
 import {bannedColour} from '@/lib/life/rush-render/colour'
-import {BRIDGES as BRIDGE_HOW, bridgeKey, chapterCard, firstHint, lifeSoFar, newlyOpen, previously, whoCard, FIRST, type FirstHint as FirstHintId} from '@/lib/life/hood/entry'
+import {BRIDGES as BRIDGE_HOW, bridgeKey, chapterCard, plateTime, unsureAges, firstHint, lifeSoFar, newlyOpen, previously, whoCard, FIRST, type FirstHint as FirstHintId} from '@/lib/life/hood/entry'
 import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {REVEAL_FRAME_ID, albumHeld, has as hasThing, revealById, revealFlag, revealFrame, revealLength, revealShots, revealsIn, revealStamp, revealStampSub, type RevealId, type RevealShot} from '@/lib/life/hood/reveal'
 import {EntryCard, FirstHint, LifeSoFar, type EntryView} from './EntryCard'
@@ -458,6 +459,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [])
   const [beats, setBeats] = useState<Beat[]>([]), [flow, setFlow] = useState<FlowManifest | null>(null)
   const nights: Readonly<Record<string, ArchiveRef>> = useMemo(() => club.nights ?? {}, [club.nights])
+  /** the ages at which no year is said beside a recorded night of another year (entry.ts) */
+  const unsure = useMemo(() => unsureAges(club.born, nights, missionById), [club.born, nights])
   const [caps, setCaps] = useState<{id: number; spot: string; key: string}[]>([]), [kick, setKick] = useState(false), [shoot, setShoot] = useState(false), aimEl = useRef<HTMLDivElement | null>(null), /** his hand is on the dial (tune.ts) */ lateRef = useRef<string | null>(null), /** the song he is leading at the barrier (chant.ts) */ chantRef = useRef<Chant | null>(null), [chanting, setChanting] = useState(false), /** the ball at the threshold (threshold.ts): `due` once the first talk is over */ threshRef = useRef<Threshold | 'due' | null>(null), threshPress = useRef(false), /** the screenplay scene that is there where he stands (scenes.ts) */ sceneRef = useRef<string | null>(null), [sceneNow, setSceneNow] = useState<string | null>(null), /** a directed moment waiting for the film to end (gesture.ts) */ gestureRef = useRef<{id: 'long-way'; mission: string} | null>(null), /** Mum's loaf (bread.ts) */ breadRef = useRef<Bread | null>(null), /** the card he holds as the end counts to three (display.ts) */ dispRef = useRef<Display | null>(null), [lifting, setLifting] = useState(false), /** a match scene's thing held up for a moment: after the card goes up, as he arrives (matchday-scenes.ts → raiseNow) */ raiseRef = useRef<{until: number; lifted: boolean}>({until: 0, lifted: false}), /** the test stand's match scene (`__hoodSurge`) */ qaScene = useRef<string | null>(null), /** the camera lifted in the stand (shutter.ts), and where he stands with it */ shutRef = useRef<Shutter | null>(null), angleRef = useRef<Angle>('barrier'), [shooting, setShooting] = useState(false), insideRef = useRef(true), tvSince = useRef<number | null>(null), tuneRef = useRef<Tune | null>(null), [tuning, setTuning] = useState(false), /** a game to two on the court (courtGame.ts) */ gameRef = useRef<CourtGame | null>(null), [gameOn, setGameOn] = useState(false)
   // the play glass (playGlass.ts): a mission way that is PLAYED. The machine lives in a ref and is stepped with the street;
   // the component hears only of a new view, and what moves every frame is written straight onto its element
@@ -836,20 +839,20 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** THE GREAT NIGHTS (story/drama/great.ts): the build-up and the night of one of the club's great archive nights, the
    *  morning after, and years later "where were you that night?"; one a day, only the archive's own rows (things.great) */
   const greatHere = useCallback((place: string): boolean => {
-    const g = greatAt({rows: greatRowsOf(club.things?.great), born: club.born ?? null, place, state: playRef.current.state})
+    const st = playRef.current.state, g = greatAt({rows: greatRowsOf(club.things?.great), born: club.born ?? null, place, state: st, ...nightDays(club.nights ?? {}, st, offersOf(st).map(x => x.mission.id))})
     if (!g) return false
     addHoodWords(g.words); addStoryWords(g.storyWords); openBuilt(g.drama); return true
   }, [club, openBuilt])
   /** a person of his life reaches him between scenes, remembering what he really chose (story/drama/checkins.ts): one a day */
   const checkInHere = useCallback((): boolean => {
     const pl = playRef.current, st = pl.state
-    const due = checkInDue(st, (who, age) => { const c = castEntry(who); return !c || (age >= c.from && age <= c.to) })
+    const due = checkInDue({...st, born: club.born ?? null}, (who, age) => { const c = castEntry(who); return !c || (age >= c.from && age <= c.to) })
     if (!due) return false
     const c = castEntry(due.ci.who), name = c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${due.ci.who}.role`) : hoodWord(`dr.who.${due.ci.who}`)
     setPlay({...pl, state: applyEffects(st, due.fx).state}); window.setTimeout(persist, 0)
     showBanner('major', `${name} · ${hoodWord(`ci.how.${due.how}`)}`, `“${hoodWord(`ci.${due.ci.id}`, localRef.current)}”`, 5200)
     return true
-  }, [club.id, persist, setPlay, showBanner])
+  }, [club.id, club.born, persist, setPlay, showBanner])
   /** what a person (or a place, `at:<place>`) has for him now: THE WORKER's own conversation first on its club, then the hood's dramas */
   const storyFor = useCallback((who: string, /** the ground and the hall keep their talk on a matchday too (THE WORKER's gate, its stand) */ duringPlan = false): {worker: {conv: string; branch: number}} | {drama: string} | null => {
     if (playRef.current.plan && !duringPlan) return null
@@ -869,7 +872,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a step's line that opens a real act (story/script): the act opens when this talk ends
     sayRef.current = key.startsWith('story.s.') ? key : null
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
-    let script = key.startsWith('story.s.') ? talkScript(who, key, {job: 'active', giver: who, offerKey: ''}) : storyTalk(playRef.current, who)
+    let script = key.startsWith('story.s.') ? endSaid(talkScript(who, key, {job: 'active', giver: who, offerKey: ''}), key, playRef.current.choice) : storyTalk(playRef.current, who)
     // The street knows (streetTalk.ts): before anybody offers him anything he talks about the club, from its own record
     // for the year this life is in. A mission is reached through a conversation, not picked off a list.
     if (!key.startsWith('story.s.') && !playRef.current.plan && (who === 'dad' || who === 'mate' || who === 'kiosk' || who === 'neighbour')) {
@@ -1356,7 +1359,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a bridge opens only over the street: asked over a card or a panel, it waits in the queue for the street (audit 21.12.2026)
     if (shellRef.current.screen !== 'playing') { bridgeQ.current.unshift(b); return }
     const ps = playRef.current.state, st = hood.stand, hero = {x: run.sim.x, z: run.sim.z}, home = b.id.startsWith('walk-home')
-    const yr = (a: number) => yearOf(club.born, a), ages = b.ages ?? null, y = yr(ps.age), tk = bridgeTitle(b.id)
+    const yr = (a: number) => yearOf(club.born, a), ages = b.ages ?? null, y = plateTime(ps.age, club.born, null, unsure).year, tk = bridgeTitle(b.id)
     const vars = {age: String(ps.age), year: y === null ? '' : String(y), town: club.town ? clubShown(club.town) : ''}
     const title = !tk ? null : hoodWord(tk === 'hood.bridge.age' && !(y !== null && club.town) ? (y !== null ? 'hood.bridge.age.year' : 'hood.bridge.age.bare') : tk === 'hood.bridge.scarf' && y === null ? 'hood.bridge.scarf.bare' : tk, vars)
     // the bill on the wall: only when both years are known and the decade really changed
@@ -1451,7 +1454,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const key = luckyLine(wr.view, {when: 'after', outcome: oc}); if (key) window.setTimeout(() => showBanner('minor', hoodWord(key)), 2200) } } }
       const list = beatsAfter({mission: fin.mission, approach: fin.approach, events: fin.events, delta: fin.delta, state: fin.play.state, night, canWatch: !!(night && watchForNight(club.id, night))})
       persist()
-      if (fin.mission.kind === 'standing') showBanner('minor', w(`story.m.${fin.mission.id}.title`), w(`story.m.${fin.mission.id}.aftermath`))
+      if (fin.mission.kind === 'standing') showBanner('minor', w(`story.m.${fin.mission.id}.title`), w(remembered(fin.play.state, `story.m.${fin.mission.id}.aftermath`)))
       // the paper the morning after, the stage's recap, and the next offer made at the high (the giver calls him over)
       const back = BACK_IN_TIME[fin.mission.id], fa = feelAfterCards(feelRef.current, {run, sl, play: fin.play, cards: list, mission: fin.mission, delta: fin.delta, events: fin.events, night, back: back ? nightOf(back) : null})
       showNotes(fa.notes)
@@ -1774,7 +1777,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const open = () => {
       heardRef.current = nextMissions(p.state).map(o => o.mission.id)
       if (chapterAt) { setBeats([openingBeat(p.state)]); go({t: 'story'}); return }
-      const nm = shellRef.current.name || heroDefault, card = whoCard({name: nm, age: p.state.age, town: club.town ? clubShown(club.town) : null, year: yearOf(club.born, p.state.age)})
+      const nm = shellRef.current.name || heroDefault, card = whoCard({name: nm, age: p.state.age, town: club.town ? clubShown(club.town) : null, year: plateTime(p.state.age, club.born, null, unsure).year})
       setEntry({kind: 'who', kicker: card.kicker, name: card.name, lines: card.lines, go: card.go}); go({t: 'story'})
     }
     // every life opens on that day (firstTime.ts), the first time at the ground with his father, cut to the owner's music: no control, no clock, no result; then who he is, then his room
@@ -2177,14 +2180,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const [slate, setSlate] = useState<{id: number; place: string; when: string} | null>(null), slateKey = useRef(''), slateT = useRef(0)
   useEffect(() => {
     if (shell.screen !== 'playing') return
-    const part = dayPart(clockRef.current), yr = yearOf(club.born, play.state.age)
+    const part = dayPart(clockRef.current), yr = plateTime(play.state.age, club.born, null, unsure).year
     // only a new part of the day or a new age fires it; taking a mission does not (accept.ts)
     if (!slateMayFire(slateKey.current, part, play.state.age)) return
     slateKey.current = slateKeyOf(part, play.state.age)
     window.clearTimeout(slateT.current)
     setSlate({id: Date.now(), place: clubShown(club.town ?? club.skin.name), when: [w(`hood.slate.day.${part}`), clockLabel(clockRef.current), yr ? String(yr) : ''].filter(Boolean).join(' · ')})
     slateT.current = window.setTimeout(() => setSlate(null), OPEN.slateMs)
-  }, [shell.screen, play.state.age, club.born, club.town, club.skin.name, w])
+  }, [shell.screen, play.state.age, club.born, club.town, club.skin.name, unsure, w])
   // the loading mark can never stick: it ends at the cap whatever happens
   useEffect(() => { if (!opening) return; const t = window.setTimeout(() => { openAt.current = null; setOpening(false) }, OPEN.capMs); return () => window.clearTimeout(t) }, [opening])
   // the QA stand reads what a frame costs
@@ -2977,9 +2980,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     cinemaAfter.current = afterMission
     const cn = cinemaRef.current
     if (!cn) return
-    if (afterMission) { cn.push(voCut(w(`story.m.${afterMission}.aftermath`), shell.name || null, {under5: play.state.age < 5, quiet: true})); return }
+    if (afterMission) { cn.push(voCut(w(remembered(play.state, `story.m.${afterMission}.aftermath`)), shell.name || null, {under5: play.state.age < 5, quiet: true})); return }
     if (was) { const m = missionById(was); if (m) cn.push(headCut(m, {spine: cinemaChapter(was) !== null, night: nightKindOf(was) !== null, lost: lostNight(nights[was])}, w)) }
-  }, [afterMission, w, shell.name, play.state.age, nights])
+  }, [afterMission, w, shell.name, play.state, nights])
   // an act of the life begins (a new stage): the kiosk's story closes the last one, then the act's title
   const stageNow = stageOfAge(play.state.age), stageWas = useRef<string | null>(null)
   useEffect(() => {
@@ -3139,7 +3142,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const wearShop = useMemo(() => shopWear(printTop, printHat, wearPrinted), [wearPrinted, printTop?.ref, printHat?.ref]) // eslint-disable-line react-hooks/exhaustive-deps
   const wearRefK = useRef<KitWear | null>(null); wearRefK.current = wearShop
   /* the cupboard: what the life kept, with when and how (cupboard.ts) */
-  const keepSources = useMemo<KeepSource[]>(() => [...MISSIONS.flatMap(m => m.aftermath.flatMap(e => 'keep' in e ? [{keep: e.keep, mission: m.id, age: m.age}] : [])), ...STREET_KEEPS.map(k => ({keep: k.keep, mission: k.scene, age: k.from, lineKey: `hood.scene.${k.scene}.${k.pick}.after`}))], [])
+  const keepSources = useMemo<KeepSource[]>(() => [...MISSIONS.flatMap(m => [...new Set([...m.aftermath, ...m.approaches.flatMap(a => a.effects)].flatMap(e => 'keep' in e ? [e.keep] : []))].map(keep => ({keep, mission: m.id, age: m.age}))), ...STREET_KEEPS.map(k => ({keep: k.keep, mission: k.scene, age: k.from, lineKey: `hood.scene.${k.scene}.${k.pick}.after`}))], [])
   const nightYears = useMemo(() => greatYears(greatRowsOf(club.things?.great)), [club.things])
   /** a kept thing's one name, one drawing and one year, on every screen (keepName.ts) */
   const keepIs = useCallback((id: string) => { const f = playRef.current.state.flags; return {nameKey: keepKey(id, f, storyKnown), look: keepLook(id, f), year: keepYear(id, {flags: f, born: club.born, nights: nightYears, age: keepSources.find(q => q.keep === id && playRef.current.state.done.includes(q.mission))?.age ?? null})} }, [club.born, nightYears, keepSources])
@@ -3175,7 +3178,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const big = !!b.next && !!heistOf(b.next), bn = big ? nights[b.next!] : null, yr = yearOf(club.born, b.to), bigNight = big ? [club.town, bn ? view(bn, 'sides').kicker : yr === null ? null : String(yr)].filter(Boolean).join(' · ') || null : null
       const when = b.from === null ? w('story.begin') : yrs === 1 ? w('story.later.1') : w('story.later.n', {k: w(`story.num.${Math.min(6, yrs)}`)})
       // every time jump: the age, the year only when the Fitter knows it, the town, and what changed (entry.ts)
-      const cc = chapterCard({to: b.to, from: b.from, year: yearOf(club.born, b.to), town: club.town ? clubShown(club.town) : null, next: b.next}), sayL = (l: {key: string; vars?: Record<string, string>}) => w(l.key, l.vars)
+      const at = plateTime(b.to, club.born, b.next ? nights[b.next]?.year : null, unsure), cc = chapterCard({to: b.to, from: b.from, aged: at.age !== null, year: at.year, town: club.town ? clubShown(club.town) : null, next: b.next}), sayL = (l: {key: string; vars?: Record<string, string>}) => w(l.key, l.vars)
       if (b.next) shownCard.current = b.next
       return {kind: 'chapter', kicker: `${w(`story.stage.${b.stage}`)} · ${w('story.chapter', {n: String(n)})}`, title: b.next ? w(`story.m.${b.next}.title`) : w(`story.stage.${b.stage}`), lines: [`${when} ${sayL(cc.stamp)}`, ...(cc.changed ? [sayL(cc.changed)] : []), ...(b.from === null || stageOfAge(b.from) !== b.stage ? [w(`story.theme.${b.stage}`)] : []), ...(echo ? [w(`story.moment.${echo.mission}.${echo.id}.later`)] : []), ...(bigNight ? [bigNight] : [])], chips: [], archive: null, plate: plateFor(b.next, n), go: w('story.card.continue')}
     }

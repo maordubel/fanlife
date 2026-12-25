@@ -52,14 +52,14 @@ export const ARCS_GROWN: readonly Drama[] = [
   ], [
     c('come', 'Turn up at eight with your hands', [['n', 'Third floor, no lift, a fridge. He doesn’t say thank you. He buys the food.']], 'Third floor, no lift. You came at eight.', 'He flexes his back at you: the fridge.', {aff: 2, trust: 2, act: 'crate-shift'}),
     c('mate', 'Send your mate instead', [['yaron', 'Your mate’s fine. I asked you.']], 'You sent someone else. He noticed.', 'He says your mate’s name, pointedly.', {aff: 0, trust: -1}),
-    c('no', '“Not Saturday. Sunday, sure.”', [['yaron', 'Better “no” today than “on my way” till tomorrow. Sunday.']], 'An honest no and a real Sunday.', 'He nods: Sunday man.', {aff: 1, trust: 1}),
+    c('no', '“Not Saturday. Sunday, sure.”', [['yaron', 'Better “no” today than “on my way” till tomorrow. Sunday.']], 'An honest no and a real Sunday.', 'He points at the calendar: Sunday man.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-yaron']}}),
   d('yaron-call', 'yaron', 34, 48, 'The call back', bible('yaron', 'payoff'), [
     ['yaron', 'Remember the fridge? I’ve got a kid moving out now. Third floor again. I’m too old for fridges.', 'smile'],
   ], [
     c('again', 'Turn up again, at eight', [['n', 'His kid, your back, the same kind of fridge. You both laugh on the second landing.']], 'The fridge again, twenty years on.', 'He laughs before he says hello.', {aff: 3, trust: 2, needs: {has: ['dr:yaron-hands']}}),
     c('van', 'Book him a van and two lads', [['yaron', 'You’ve gone posh.'], ['n', 'He’s pleased anyway.']], 'You sorted it with money. He’s pleased anyway.', 'He calls you “the van”.', {aff: 1, trust: 1}),
-    c('advice', 'Give advice, not hands', [['yaron', 'I asked for hands.']], 'Advice where hands were asked for.', 'He nods, politely.', {aff: 0, trust: 0}),
+    c('advice', 'Give advice, not hands', [['yaron', 'I asked for hands.']], 'Advice where hands were asked for.', 'He says thank you, politely, and changes the subject.', {aff: 0, trust: 0}),
   ], {needs: {has: ['dr:yaron-hands']}}),
 
   /* ASAF — the gate organiser: hands, not shouting */
@@ -69,7 +69,7 @@ export const ARCS_GROWN: readonly Drama[] = [
   ], [
     c('sheet', 'Carry the sheet, an hour early', [['asaf', 'I didn’t ask twice. That’s already more than most do on their first night.']], 'An hour early, the sheet on your shoulder.', 'He hands you the sheet’s corner.', {aff: 2, trust: 2, act: 'banner-crew', after: ['The sheet went up level in one go.', 'A sag in the middle, fixed in the second half.', 'It went up crooked. The whole end sang anyway.']}),
     c('names', 'Coordinate who comes, instead of carrying', [['asaf', 'Make sure each one confirmed. Not just read out in a group.']], 'You count the hands now.', 'He asks for your count.', {aff: 1, trust: 2, act: 'who-was-there'}),
-    c('fan', '“I haven’t the room for a job.”', [['asaf', 'Then come as a fan. When you can take something on, we’ll talk.']], 'Honest. He’ll ask again one day.', 'He nods at you, not unkindly.', {aff: 1, trust: 1}),
+    c('fan', '“I haven’t the room for a job.”', [['asaf', 'Then come as a fan. When you can take something on, we’ll talk.']], 'Honest. He’ll ask again one day.', 'He holds out one end of the cloth to you, in case.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-asaf']}}),
   d('asaf-looking', 'asaf', 34, 48, 'They’re looking at you', [...bible('asaf', 'payoff'), W('T03')], [
     ['asaf', 'Look at them.'], ['hero', 'What?'],
@@ -93,7 +93,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['uli', 'Where’s your friend?'], ['hero', 'With everyone.'], ['uli', 'That word again.', 'close'],
   ], [
     c('ring', 'Ring him now, before anyone leaves', [['n', '“I’m by the car. You’re by ‘everyone’.” He was waiting the whole time.']], 'You rang. Nobody left behind.', 'He checks the back seat count with you.', {aff: 2, trust: 2, act: 'phone-call'}),
-    c('wait', 'Stay and wait with Uli by the car', [['uli', 'Ten minutes. Then we look.']], 'You waited by the car with him.', 'He nods at the car: you wait.', {aff: 1, trust: 2}),
+    c('wait', 'Stay and wait with him by the car', [['uli', 'Ten minutes. Then we look.']], 'You waited by the car with him.', 'He counts you again and leaves the engine off: you wait.', {aff: 1, trust: 2}),
     c('go', 'Assume he’s fine and go', [['n', 'He managed in the end. That doesn’t mean it was fine.']], 'He got home. It wasn’t fine.', 'He counts heads twice when you’re there.', {aff: -1, trust: -2}),
   ], {needs: {has: ['dr:uli-list']}}),
 
@@ -101,7 +101,7 @@ export const ARCS_GROWN: readonly Drama[] = [
   d('erez-kit', 'crowd-erez', 24, 32, 'Show the next one', [...bible('crowd-erez', 'pressure'), W('T01')], [
     ['crowd-erez', 'Everything back in order. Now show the next one where everything is. Nobody hoards know-how so they’ll be needed.', 'close'],
   ], [
-    c('show', 'Show the new lad where everything goes', [['n', 'Ten minutes, every shelf, every key. The lad repeats it back. Erez nods.']], 'The next one knows where everything is. You told him.', 'He tosses you the store key.', {aff: 2, trust: 2, act: 'print-room', after: ['The screen came out clean. The new lad did the second pull himself.', 'Smudged corner. Still went up.', 'Ink everywhere. Erez laughed for the first time all year.']}),
+    c('show', 'Show the new lad where everything goes', [['n', 'Ten minutes, every shelf, every key. The lad repeats it back. Not one mistake.']], 'The next one knows where everything is. You told him.', 'He tosses you the store key.', {aff: 2, trust: 2, act: 'print-room', after: ['The screen came out clean. The new lad did the second pull himself.', 'Smudged corner. Still went up.', 'Ink everywhere. He laughed for the first time all year.']}),
     c('mine', 'Keep the system in your head', [['crowd-erez', 'Then you can never miss a night.']], 'Only you know where things are. That’s a trap.', 'He asks where the tape is, pointedly.', {aff: 0, trust: -1}),
     c('label', 'Label every shelf', [['crowd-erez', 'Labels. Why didn’t anyone… fine. Labels.']], 'Labels on every shelf.', 'He reads a label out loud as you pass.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-crowd-erez']}}),
@@ -126,7 +126,7 @@ export const ARCS_GROWN: readonly Drama[] = [
   ], [
     c('place', 'Give him a place and a job', [['n', 'He starts at the table. In half an hour he is telling someone else where the urn is.']], 'He found a place. You gave it.', 'She seats the new ones next to you.', {aff: 2, trust: 2}),
     c('story', 'Tell him one short story first', [['crowd-inbal', 'Short. I’m timing.']], 'One short story, timed.', 'She mimes a stopwatch at you.', {aff: 1, trust: 1}),
-    c('hour', 'Tell him all about the old days', [['n', 'He leaves at the break. Inbal looks at you.']], 'He left at the break.', 'She raises her eyebrows.', {aff: -1, trust: -1}),
+    c('hour', 'Tell him all about the old days', [['n', 'He leaves at the break. She looks at you.']], 'He left at the break.', 'She raises her eyebrows.', {aff: -1, trust: -1}),
   ], {needs: {has: ['dr:inbal-handover']}}),
 
   /* SHANI — the photographer on the trips: consent and credit */
@@ -135,7 +135,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['n', 'Your first piece for the fanzine. Her picture on top, without her name.'],
   ], [
     c('credit', 'Pull it, ask her, and credit her properly', [['crowd-shani', 'Now the credit goes on properly.']], 'Her name under her picture. She noticed.', 'She shows you her next frame first.', {aff: 2, trust: 3, act: 'fanzine-deadline', after: ['Fits the column, credit and all.', 'Cut the wrong line, then the right one.', 'Ran long. You cut your own line, not hers.']}),
-    c('memory', 'Run it as “how I remember it”, without the photo', [['crowd-shani', 'Fair. “How I remember it,” not “how it was.”']], 'Your memory, labelled as memory.', 'She nods: fair.', {aff: 1, trust: 2}),
+    c('memory', 'Run it as “how I remember it”, without the photo', [['crowd-shani', 'Fair. “How I remember it,” not “how it was.”']], 'Your memory, labelled as memory.', 'She lowers the camera: fair.', {aff: 1, trust: 2}),
     c('run', 'Run it as it is', [['crowd-shani', 'Then I don’t ask you next time either.']], 'You used her picture without asking.', 'She keeps the lens cap on as you come.', {aff: -1, trust: -2}),
   ], {needs: {has: ['scene:cb-crowd-shani']}}),
   d('shani-left-behind', 'crowd-shani', 34, 48, 'The ones left behind', bible('crowd-shani', 'payoff'), [
@@ -160,7 +160,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['n', 'A guest wants to play. There’s one place.'],
   ], [
     c('keep', 'Keep him in, and add another game for the guest', [['metuki', 'Thanks for remembering.'], ['hero', 'It was a promise, not a reminder.']], 'You kept his place. A promise, not a reminder.', 'He brings two pairs of boots now, just in case.', {aff: 3, trust: 3, act: 'combo-two'}),
-    c('ask', 'Ask him if he’d swap — and accept a no', [['metuki', 'I want to play today. I got ready for it.'], ['n', 'You keep what you agreed.']], 'You asked, he said no, you kept your word.', 'He nods: you asked.', {aff: 1, trust: 2}),
+    c('ask', 'Ask him if he’d swap — and accept a no', [['metuki', 'I want to play today. I got ready for it.'], ['n', 'You keep what you agreed.']], 'You asked, he said no, you kept your word.', 'He ticks something on his list: you asked.', {aff: 1, trust: 2}),
     c('swap', 'Swap him without asking', [['metuki', 'I’m going home. You sort out the arrangements.']], 'You swapped him without asking. He went home.', 'He keeps his distance.', {aff: -2, trust: -2}),
   ], {needs: {has: ['dr:metuki-in-the-photo']}}),
 
@@ -171,7 +171,7 @@ export const ARCS_GROWN: readonly Drama[] = [
   ], [
     c('one', 'Host one guest, with your home agreeing', [['roma', 'One, not three. Understood.']], 'One guest, asked, agreed.', 'He brings one guest at a time now.', {aff: 2, trust: 2, act: 'keepsake-give'}),
     c('find', 'Find another host and make sure he said yes', [['roma', 'One whole yes. Rare. Hold on to it.']], 'A whole yes, found.', 'He calls you “the yes man”.', {aff: 1, trust: 2, act: 'phone-call'}),
-    c('no', 'Say now that you can’t', [['roma', 'Good that you said before they reached the doorstep.']], 'An early no. Better than a late yes.', 'He nods: early no.', {aff: 1, trust: 1}),
+    c('no', 'Say now that you can’t', [['roma', 'Good that you said before they reached the doorstep.']], 'An early no. Better than a late yes.', 'He shows you one finger: an early no.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-roma']}}),
   d('roma-two-things', 'roma', 32, 48, 'Two things can be true', [...bible('roma', 'payoff'), W('C03'), W('Q05')], [
     ['n', 'A city abroad, a long way from {stadium}. The night is over.'],
@@ -202,18 +202,18 @@ export const ARCS_GROWN: readonly Drama[] = [
 
   /* EREZ FROM AWAY — the dry rival */
   d('erez-away-stats', 'fan-erez-haifa', 22, 30, 'The dry rival', bible('fan-erez-haifa', 'pressure'), [
-    ['fan-erez-haifa', 'You lot sing like you’re winning. Statistically you aren’t.', 'close'],
+    ['fan-erez-haifa', 'You sing like you’re winning. (beat) You aren’t.', 'close'],
   ], [
-    c('sing', 'Sing louder', [['fan-erez-haifa', '…that’s not an argument.'], ['n', 'He’s smiling, though.']], 'You out-sang a statistic.', 'He holds up a number at you; you sing.', {aff: 1, trust: 0, act: 'terrace-echo'}),
+    c('sing', 'Sing louder', [['fan-erez-haifa', '…that’s not an argument.'], ['n', 'He’s smiling, though.']], 'You out-sang him.', 'He holds up a number at you; you sing.', {aff: 1, trust: 0, act: 'terrace-echo'}),
     c('numbers', 'Argue numbers back', [['n', 'Twenty minutes of numbers. You both enjoy it more than the game.']], 'Twenty minutes of numbers, enjoyed.', 'He has a new number for you every time.', {aff: 2, trust: 1}),
-    c('ignore', 'Ignore him', [['fan-erez-haifa', 'Statistically expected.']], 'He expected that.', 'He nods, dry as ever.', {aff: 0, trust: 0}),
+    c('ignore', 'Ignore him', [['fan-erez-haifa', 'Expected.']], 'He expected that.', 'He raises one eyebrow, dry as ever.', {aff: 0, trust: 0}),
   ], {needs: {has: ['scene:cb-fan-erez-haifa']}}),
   d('erez-away-penalty', 'fan-erez-haifa', 31, 37, 'Five a side', bible('fan-erez-haifa', 'payoff'), [
-    ['fan-erez-haifa', 'Five a side, your lot against mine. Penalties decide. Statistically you lose.', 'smile'],
+    ['fan-erez-haifa', 'Five a side, your lot against mine. Penalties decide. (beat) You lose.', 'smile'],
   ], [
     c('take', 'Take the last penalty', [['n', 'He dives the wrong way. He says it was statistically the right way.']], 'The last penalty was yours.', 'He mimes diving the wrong way.', {aff: 2, trust: 1, act: 'penalty-wall', after: ['Top corner. He applauded, drily.', 'In off the post. “Variance.”', 'Saved. “Expected.” He bought the drinks anyway.']}),
     c('give', 'Give the last one to the youngest', [['n', 'The kid scores. Both teams lift him.']], 'You gave the kid the kick. Both teams lifted him.', 'He nods at you: the kid.', {aff: 2, trust: 2}),
-    c('ref', 'Referee instead', [['fan-erez-haifa', 'A neutral. From your lot. Statistically impossible.']], 'You refereed. Neutral, nearly.', 'He calls you “ref”.', {aff: 1, trust: 1}),
+    c('ref', 'Referee instead', [['fan-erez-haifa', 'A neutral. From your lot. Now I’ve seen it all.']], 'You refereed. Neutral, nearly.', 'He calls you “ref”.', {aff: 1, trust: 1}),
   ], {needs: {has: ['dr:erez-away-stats']}}),
 
   /* YEVGENY — the leader in the stand */
@@ -227,7 +227,7 @@ export const ARCS_GROWN: readonly Drama[] = [
   d('yevgeny-boots', 'yevgeny', 34, 48, 'Not somebody’s boots', [...bible('yevgeny', 'payoff'), W('Y02')], [
     ['yevgeny', 'I’m stepping into the role we agreed. Not into somebody’s boots.', 'close'],
   ], [
-    c('yes', '“Exactly.”', [['n', 'He runs the end his way. It is a little different. It works.']], 'His way, agreed. It works.', 'He nods at the end: his way.', {aff: 2, trust: 2, needs: {has: ['dr:yevgeny-lead']}}),
+    c('yes', '“Exactly.”', [['n', 'He runs the end his way. It is a little different. It works.']], 'His way, agreed. It works.', 'He lifts the megaphone an inch: his way.', {aff: 2, trust: 2, needs: {has: ['dr:yevgeny-lead']}}),
     c('help', 'Offer to stand beside him the first month', [['yevgeny', 'Beside. Not in front.']], 'Beside him, not in front.', 'He makes room beside him.', {aff: 2, trust: 1}),
     c('advice', 'Tell him how you used to do it', [['yevgeny', 'I know how you used to do it.']], 'He knew how you used to do it.', 'He listens politely.', {aff: 0, trust: 0}),
   ], {needs: {has: ['dr:yevgeny-lead']}}),
@@ -270,16 +270,16 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['dor', 'Who said I’m coming with you?'], ['hero', 'I thought we were on the same page.'],
     ['dor', 'We support the same team. That’s not the same thing.', 'close'],
   ], [
-    c('plan', 'Ask what her plan is, and join if it fits', [['dor', 'I organise, you help. All right?'], ['hero', 'All right. Without grabbing the wheel.']], 'Her plan, your help.', 'She hands you the leaflets to fold.', {aff: 2, trust: 2, act: 'leaflet-ledger'}),
-    c('other', 'Suggest an evening without football', [['dor', 'You know how to do that?'], ['hero', 'We haven’t tried yet.']], 'An evening without football. Trying.', 'She asks what you did that wasn’t football.', {aff: 1, trust: 1}),
-    c('friends', 'Stay friends and agree you didn’t plan together', [['dor', 'Great. Now there’s nothing to guess.']], 'Nothing to guess. Comfortable.', 'She waves, easy.', {aff: 1, trust: 2}),
+    c('plan', 'Ask what his plan is, and join if it fits', [['dor', 'I organise, you help. All right?'], ['hero', 'All right. Without grabbing the wheel.']], 'His plan, your help.', 'He hands you the leaflets to fold.', {aff: 2, trust: 2, act: 'leaflet-ledger'}),
+    c('other', 'Suggest an evening without football', [['dor', 'You know how to do that?'], ['hero', 'We haven’t tried yet.']], 'An evening without football. Trying.', 'He asks what you did that wasn’t football.', {aff: 1, trust: 1}),
+    c('friends', 'Stay friends and agree you didn’t plan together', [['dor', 'Great. Now there’s nothing to guess.']], 'Nothing to guess. Comfortable.', 'He waves, easy.', {aff: 1, trust: 2}),
   ], {needs: {has: ['scene:cb-dor']}}),
   d('dor-leaflet', 'dor', 38, 48, 'The first leaflet', bible('dor', 'payoff'), [
-    ['dor', '(a yellowed leaflet, folded in four) The first one. I kept it. Your handwriting on the back. You wrote the date wrong.', 'smile'],
+    ['dor', '(a yellowed leaflet, worn at the corners) The first one. I kept it. Your handwriting on the back. You wrote the date wrong.', 'smile'],
   ], [
-    c('frame', 'Frame it, wrong date and all', [['n', 'Behind glass, the wrong date, both your names.']], 'The first leaflet, framed, wrong date and all.', 'She points at the frame on her wall.', {aff: 2, trust: 2, fx: [{keep: 'first-leaflet'}]}),
-    c('fix', 'Correct the date in pen', [['dor', 'Don’t you dare.']], 'You tried to fix it. She stopped you, rightly.', 'She hides the leaflet when you come, laughing.', {aff: 1, trust: 1}),
-    c('new', 'Write a new one together', [['n', 'A new leaflet, the right date this time. Somebody will keep it.']], 'A new leaflet, for somebody to keep.', 'She hands you a pen.', {aff: 2, trust: 2, act: 'fanzine-deadline'}),
+    c('frame', 'Frame it, wrong date and all', [['n', 'Behind glass, the wrong date, both your names.']], 'The first leaflet, framed, wrong date and all.', 'He points at the frame on his wall.', {aff: 2, trust: 2, fx: [{keep: 'first-leaflet'}]}),
+    c('fix', 'Correct the date in pen', [['dor', 'Don’t you dare.']], 'You tried to fix it. He stopped you, rightly.', 'He hides the leaflet when you come, laughing.', {aff: 1, trust: 1}),
+    c('new', 'Write a new one together', [['n', 'A new leaflet, the right date this time. Somebody will keep it.']], 'A new leaflet, for somebody to keep.', 'He hands you a pen.', {aff: 2, trust: 2, act: 'fanzine-deadline'}),
   ], {needs: {has: ['dr:dor-not-for-me']}}),
 
   /* LIOR — the one on the phones */
@@ -291,7 +291,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     c('watch', '“Watch your own game a minute.”', [['n', 'He puts the phone in his pocket. For eleven minutes.']], 'Eleven minutes of the game, phone away.', 'He shows you his pocket: phone away.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-crowd-lior']}}),
   d('lior-caption', 'crowd-lior', 40, 48, 'One caption', bible('crowd-lior', 'payoff'), [
-    ['crowd-lior', 'Shani and I still argue about one caption. Fifteen years. You decide.', 'close'],
+    ['crowd-lior', 'She and I still argue about one caption. Fifteen years. You decide.', 'close'],
   ], [
     c('exact', 'The exact one: “This night.”', [['crowd-lior', '“This night.” …good. Even she’ll take that.']], '“This night.” Both agreed, at last.', 'He shows you the caption, framed.', {aff: 2, trust: 2}),
     c('both', 'Run both captions', [['n', 'Two captions, one picture. Nobody wins. Everybody laughs.']], 'Two captions. Nobody won.', 'He laughs: two captions.', {aff: 1, trust: 1}),
@@ -310,7 +310,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['crowd-noam', 'I want to record the bridge between the two versions. On the next trip. Will you sing the old one?', 'close'],
   ], [
     c('sing', 'Sing the old version on the bus', [['n', 'The bus joins on the second line. He records it all.']], 'The old version, recorded on the bus.', 'He plays you the recording, every time.', {aff: 3, trust: 2, act: 'terrace-echo'}),
-    c('dad', 'Bring your father to sing it', [['n', 'Dad sings it, slower, the old way. Noam cries.']], 'Your father’s version, recorded.', 'He asks after your father’s voice.', {aff: 2, trust: 2, fx: [{bond: 'dad', n: 1}]}),
+    c('dad', 'Bring your father to sing it', [['n', 'Dad sings it, slower, the old way. The collector cries.']], 'Your father’s version, recorded.', 'He asks after your father’s voice.', {aff: 2, trust: 2, fx: [{bond: 'dad', n: 1}]}),
     c('no', '“I don’t sing.”', [['crowd-noam', 'Everyone sings on a bus.']], 'You didn’t sing. Everyone else did.', 'He hums at you, teasing.', {aff: 0, trust: 0}),
   ], {needs: {has: ['dr:noam-where-from']}}),
 
@@ -319,7 +319,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['crowd-maya', 'We’re coordinating help. I can tell you what’s missing, if that suits you.'], ['hero', 'Tell me one thing.'],
     ['crowd-maya', 'Being with someone who doesn’t want to be alone.', 'close'],
   ], [
-    c('stay', 'Stay with the person who asked for company', [['crowd-maya', 'Thank you. No need to take a picture.']], 'You stayed with someone who didn’t want to be alone. No picture.', 'She nods at you: thank you.', {aff: 2, trust: 2}),
+    c('stay', 'Stay with the person who asked for company', [['crowd-maya', 'Thank you. No need to take a picture.']], 'You stayed with someone who didn’t want to be alone. No picture.', 'She hands you the last sandwich: thank you.', {aff: 2, trust: 2}),
     c('task', 'Take one small, agreed task', [['crowd-maya', 'I’ll send only what we agreed.']], 'One thing you could keep.', 'She sends you one task, no more.', {aff: 1, trust: 2, act: 'lost-child'}),
     c('not-now', '“Not now.”', [['crowd-maya', 'That’s fine. There’s nothing to explain.']], 'Not now. Nothing to explain.', 'She nods, easy.', {aff: 0, trust: 1}),
   ], {needs: {has: ['scene:cb-crowd-maya']}}),
@@ -359,7 +359,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['n', 'His last night in town. Nobody knows what to say in which language.'],
     ['nico', '(he hums your song, the slow one, in his accent)', 'warm'],
   ], [
-    c('hum', 'Hum it back', [['n', 'Two men humming a terrace song, not in tune. Lina laughs till she cries.']], 'You hummed it back.', 'He hums the first bar on the phone.', {aff: 2, trust: 2, needs: {has: ['dr:nico-play']}}),
+    c('hum', 'Hum it back', [['n', 'Two men humming a terrace song, not in tune. Behind you somebody laughs till she cries.']], 'You hummed it back.', 'He hums the first bar on the phone.', {aff: 2, trust: 2, needs: {has: ['dr:nico-play']}}),
     c('scarf', 'Give him your scarf', [['n', 'He puts it on wrong. You fix it. He doesn’t take it off.']], 'Your scarf is across the border now.', 'He sends a photo: your scarf at his ground.', {aff: 3, trust: 2, act: 'keepsake-give', fx: [{flag: 'gave:scarf-abroad', v: true}]}),
     c('silence', 'Just sit', [['n', 'Quiet. It is enough.']], 'Quiet together. Enough.', 'He sits beside you without a word.', {aff: 1, trust: 1}),
   ], {needs: {has: ['dr:nico-play']}}),
@@ -393,7 +393,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['alex', 'You’re going for the big one with your father. Fine. Give me a date you’re back. A clear one.', 'close'],
   ], [
     c('date', 'Give him a date, in writing', [['n', 'He writes it in his diary first. You are back that day.']], 'A clear date. Kept.', 'He writes your dates in his diary first.', {aff: 2, trust: 3}),
-    c('cover', 'Find cover for the days you’re away', [['alex', 'You sort things. Go.']], 'Covered. He told you to go.', 'He nods: you sort things.', {aff: 2, trust: 2}),
+    c('cover', 'Find cover for the days you’re away', [['alex', 'You sort things. Go.']], 'Covered. He told you to go.', 'He takes his coat off the chair for you.', {aff: 2, trust: 2}),
     c('sometime', '“Sometime that week.”', [['alex', '“Sometime.”'], ['n', 'He writes it in red.']], '“Sometime.” In red.', 'He asks for the date in writing.', {aff: -1, trust: -1}),
   ], {needs: {has: ['dr:alex-key']}}),
 
@@ -410,7 +410,7 @@ export const ARCS_GROWN: readonly Drama[] = [
   ], [
     c('reserve', 'Keep the reserve, promise less today', [['michal', 'Fewer promises today, more room later.']], 'A reserve kept. Fewer promises.', 'She shows you the reserve, untouched.', {aff: 2, trust: 2, act: 'coin-count'}),
     c('partner', 'Bring in a partner and write the real title', [['michal', 'Partner. No inflating.']], 'Partner, not owner. No inflating.', 'She calls you “partner”, exactly.', {aff: 1, trust: 2}),
-    c('out', 'Pull out', [['michal', 'A business decision. Not a disgrace.']], 'You pulled out. Not a disgrace.', 'She nods: business.', {aff: 1, trust: 1}),
+    c('out', 'Pull out', [['michal', 'A business decision. Not a disgrace.']], 'You pulled out. Not a disgrace.', 'She closes one folder and opens another: business.', {aff: 1, trust: 1}),
   ], {needs: {has: ['dr:michal-team']}}),
 
   /* ADAM — the one who wants it done today */
@@ -433,9 +433,9 @@ export const ARCS_GROWN: readonly Drama[] = [
   d('neta-credit', 'neta-katamin', 32, 39, 'Who did what', [...bible('neta-katamin', 'pressure'), W('N04')], [
     ['neta-katamin', 'Write down who did what. On the poster. Everyone.', 'close'],
   ], [
-    c('all', 'Write everyone, even who brought the cables', [['gur-katamin', 'Finally, a prize for my talent.']], 'Everyone on the poster, cables included.', 'She points at the poster: everyone.', {aff: 2, trust: 2, act: 'print-room'}),
-    c('band', 'Just the band', [['neta-katamin', 'The band didn’t carry the speakers.']], 'Just the band. The speakers carried themselves?', 'She adds a name to the poster in pen.', {aff: 0, trust: 0}),
-    c('ask', 'Ask each person how they want to be credited', [['n', 'One says “a friend”. One wants their nickname. One wants their mum’s name.']], 'Each credit asked for.', 'She asks you to do the credits every time.', {aff: 2, trust: 3}),
+    c('all', 'Write everyone, even who brought the cables', [['gur-katamin', 'Finally, a prize for my talent.']], 'Everyone on the poster, cables included.', 'He points at the poster: everyone.', {aff: 2, trust: 2, act: 'print-room'}),
+    c('band', 'Just the band', [['neta-katamin', 'The band didn’t carry the speakers.']], 'Just the band. The speakers carried themselves?', 'He adds a name to the poster in pen.', {aff: 0, trust: 0}),
+    c('ask', 'Ask each person how they want to be credited', [['n', 'One says “a friend”. One wants their nickname. One wants their mum’s name.']], 'Each credit asked for.', 'He asks you to do the credits every time.', {aff: 2, trust: 3}),
   ], {needs: {has: ['scene:cb-neta-katamin']}}),
   d('gur-tempo', 'gur-katamin', 32, 41, 'Not the whole room keeps the same tempo', [...bible('gur-katamin', 'pressure'), W('N04')], [
     ['gur-katamin', 'He came in early. Again. Count us in. You keep time like a terrace — no mercy.', 'close'],

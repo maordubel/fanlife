@@ -16,9 +16,9 @@ import type {Effect} from '../types'
 /** the same flags as index.ts (kept local: index.ts imports these words) */
 const dramaFlag = (id: string) => `dr:${id}`, affFlag = (who: string) => `aff:${who}`
 
-export type How = 'note' | 'text' | 'call' | 'shout'
+export type How = 'note' | 'text' | 'call' | 'shout' | 'postcard'
 export type CheckIn = {id: string; who: string; /** the drama it remembers */ after: string; /** the choice(s) it answers (absent: any) */ choice?: readonly string[]
-  /** weeks after that drama, at the soonest */ wait?: number; /** fondness at least (`aff:<who>`) */ fond?: number; line: string; fx?: Effect[]}
+  /** weeks after that drama, at the soonest */ wait?: number; /** it always comes this way */ how?: How; /** fondness at least (`aff:<who>`) */ fond?: number; line: string; fx?: Effect[]}
 
 const ci = (id: string, who: string, after: string, choice: string | readonly string[] | null, line: string, o: Partial<CheckIn> = {}): CheckIn =>
   ({id, who, after, ...(choice ? {choice: typeof choice === 'string' ? [choice] : choice} : {}), line, ...o})
@@ -48,12 +48,12 @@ export const CHECK_INS: readonly CheckIn[] = [
   ci('sok-frame', 'soko', 'gx-sok-04', 'frame', 'The frame is up. People stop in front of it and look for themselves. Somebody cried today. A good cry.'),
   ci('sok-thousand', 'soko', 'gx-sok-02', null, 'A thousand stubs in the archive tonight. A thousand nights somebody kept. Come and see the boxes.', {wait: 30, fond: 1}),
   // AMIT: the paper, the page, the byline
-  ci('ami-letter', 'amit', 'amit-wrong-number', 'letter', 'THEY PRINTED IT. Page eleven, bottom left. Our names. Your dad’s going to frame it, I bet you.', {fx: [{keep: 'friends-first-page'}]}),
+  ci('ami-letter', 'amit', 'amit-wrong-number', 'letter', 'They didn’t print it. I kept a copy.'),
   ci('ami-laugh', 'amit', 'amit-wrong-number', 'laugh', 'You went and laughed with them. Fine. I still wrote the letter. Nobody printed it. Fine.'),
   ci('ami-page', 'amit', 'amit-arts-page', 'keep', 'You kept the page? Nobody keeps my pages. I’m going to write one worth keeping now. About football.'),
   ci('ami-byline', 'amit', 'amit-arts-page', 'football', 'You asked when I’d write about football. Saturday, in {paper}. My name. Your team. Read it before the match.', {wait: 12, fond: 1}),
   // EFI: the promise and the chair
-  ci('efi-promise', 'efi', 'efi-promise', 'promise', '“Whatever happens, I’m there.” I wrote it on the inside of my scarf. Don’t make me cross it out.', {fx: [{flag: 'promise:efi-there', v: 'made'}]}),
+  ci('efi-promise', 'efi', 'efi-promise', 'promise', '“Whatever happens, I’m there.” I wrote it on the inside of my scarf. Don’t make me cross it out.'),
   ci('efi-maybe', 'efi', 'efi-promise', 'maybe', '“If I can.” I know what that means. It means you’re honest. Come if you can.'),
   ci('efi-stack', 'efi', 'efi-checked', 'stack', 'You stacked chairs with me instead of explaining. That was the best explanation.'),
   ci('efi-was', 'efi', 'efi-checked', 'excuse', 'No money, no way. I know. Next time, tell me before. I’d have found a way with you.'),
@@ -68,10 +68,10 @@ export const CHECK_INS: readonly CheckIn[] = [
   ci('rac-sit', 'rachel', 'rachel-song', 'sit', 'You stayed for two songs. I’ll remember that longer than any result.'),
   // LIRON: hands and valves
   ci('lir-own', 'liron', 'liron-static', 'own', 'Left a broken radio on your step. Yours now. Find what’s wrong. Don’t ask me.', {fx: [{keep: 'dead-radio'}]}),
-  ci('lir-shop', 'liron', 'liron-drawer', 'shop', 'The shop. I signed for it. Small. Smells of solder. Come and fix the first one with me.', {wait: 6, fond: 1}),
+  ci('lir-shop', 'liron', 'liron-drawer', 'shop', 'The shop’s open. Smells of solder. You’re first.', {wait: 6, fond: 1}),
   ci('lir-back', 'liron', 'liron-drawer', 'back', 'You gave it back. It works. I play the match on it every week now.'),
   // THE USHER, THE VENDOR, ALIZA, MELAMED, DUDU, LIMOR: the ground's own people
-  ci('ush-ticket', 'usher', 'usher-last-night', 'ticket', 'Your stub is in my coat pocket. I’ve kept every coat I ever wore on that door. It’ll be fine there.'),
+  ci('ush-ticket', 'usher', 'usher-last-night', 'ticket', 'Two halves. Don’t glue them.'),
   ci('ven-take', 'vendor', 'vendor-gone', 'take', 'Somebody said a boy took my tray home. Keep it. Fill it with something.'),
   ci('ali-add', 'crowd-aliza', 'aliza-tin', 'add', 'Your stub is in the tin. With your mate’s name in pencil. That’s how it starts.', {fx: [{keep: 'tin-of-stubs'}]}),
   ci('mel-first', 'melamed', 'melamed-rhythm', ['first', 'second'], 'The stand took your rhythm tonight. Whole end. Didn’t you hear? Of course you heard.'),
@@ -82,30 +82,34 @@ export const CHECK_INS: readonly CheckIn[] = [
   ci('yos-names', 'yosef', 'yosef-eight', 'names', 'Your volunteers all came. Thirty-one names with a yes. The place has never been this clean.'),
   ci('yar-again', 'yaron', 'yaron-call', 'again', 'Eight o’clock, again. You know what that is? That’s a habit. Habits build stadiums.'),
   ci('asa-pass', 'asaf', 'asaf-looking', 'pass', 'The young one you handed it to: she’s better than both of us. Proud of you for seeing it.'),
-  ci('uli-ring', 'uli', 'uli-left-behind', 'ring', 'You rang him. He was at the wrong station. Two hours later we were all home. That’s a list.'),
+  ci('uli-ring', 'uli', 'uli-left-behind', 'ring', 'He was by the car. The whole time.'),
   ci('uli-go', 'uli', 'uli-left-behind', 'go', 'He got home at five in the morning. He’s fine. He didn’t say your name. He didn’t have to.'),
   ci('sha-credit', 'crowd-shani', 'shani-my-photo', 'credit', 'Saw my name under the photo. First time anyone asked. I printed it out for my mum.'),
   ci('met-in', 'metuki', 'metuki-in-the-photo', 'in', 'The photo. Me in the middle. My daughter has it as her phone. She says I look happy. I was.'),
   ci('aze-banter', 'fan-azoulay', 'azoulay-plate', 'banter', 'Breakfast. You owe me. Or I owe you. Come on Sunday and we’ll argue about who.'),
   ci('yev-help', 'yevgeny', 'yevgeny-boots', 'help', 'First month done. You stood there the whole time and said nothing. That was the help.'),
-  ci('yon-play', 'yonatan', 'yonatan-recording', 'play', 'Your terrible bass is on the final mix. I left it in. It’s the best thing on it.'),
-  ci('mel-wish', 'melanie', 'melanie-plans', 'wish', 'Arrived. New city, no team yet, nobody in {colour}. I walked past a ground today and thought of you shouting.'),
+  ci('yon-play', 'yonatan', 'yonatan-recording', 'play', 'Your tambourine is in. Off the beat. It stays.'),
+  ci('mel-wish', 'melanie', 'melanie-plans', 'wish', 'New city. Nobody in {colour}. Walked past a ground today and thought of you shouting.', {how: 'postcard'}),
   ci('dor-frame', 'dor', 'dor-leaflet', 'frame', 'Wrong date and all, it’s on our wall. People ask about it. I tell them the whole story.'),
   ci('may-take', 'crowd-maya', 'maya-thanks', ['take', 'ticket'], 'He talks about that match every day. Every day. I didn’t know he could still be that loud.'),
-  ci('tam-read', 'tamar', 'tamar-finished', 'read', 'You read all forty pages in one night. I know because you texted at three. I’m writing the next forty.'),
+  ci('tam-read', 'tamar', 'tamar-finished', 'read', 'You rang at one. I’m writing the next forty.'),
   ci('nic-scarf', 'nico', 'nico-quiet', 'scarf', 'Your scarf is on the hook by my door. I touch it on the way out. I don’t know why. I do know why.'),
-  ci('gur-record', 'gur-katamin', 'band-night', 'record', 'The recording of the band night: four hundred people listened who couldn’t come. One of them was ninety.'),
+  ci('gur-record', 'gur-katamin', 'band-night', 'record', 'Six people got the recording. One is ninety.'),
 ]
 
 export const CI_DAY = 'ci-day'
 export const ciFlag = (id: string) => `ci:${id}`
 const num = (v: unknown) => (typeof v === 'number' ? v : Number(v) || 0)
 
-/** the way a person reaches him at this age: a note or a shout for a boy, a text for a teenager, a call for a man */
-export const howAt = (age: number, id: string): How => age < 13 ? (id.length % 2 ? 'note' : 'shout') : age < 20 ? 'text' : (id.length % 3 ? 'call' : 'text')
+/** the first year anybody reaches him by text: before it a teenager gets a note, a shout from the street or the house phone */
+export const TEXTS_FROM = 2000
+const BEFORE: readonly How[] = ['note', 'shout', 'call']
+/** the way a person reaches him at this age, in that year: a note or a shout for a boy, a text for a teenager, a call for a man */
+export const howAt = (age: number, id: string, year = TEXTS_FROM): How => age < 13 ? (id.length % 2 ? 'note' : 'shout')
+  : year < TEXTS_FROM ? (age < 20 ? BEFORE[id.length % 3]! : id.length % 3 ? 'call' : 'note') : age < 20 ? 'text' : (id.length % 3 ? 'call' : 'text')
 
 /** the check-in due now, or null (one a day, after the wait, the choice he really made, the person still in his life) */
-export function checkInDue(s: {age: number; week: number; day: number; flags: Readonly<Record<string, unknown>>}, inWindow: (who: string, age: number) => boolean, pool: readonly CheckIn[] = CHECK_INS): {ci: CheckIn; how: How; fx: Effect[]} | null {
+export function checkInDue(s: {age: number; week: number; day: number; flags: Readonly<Record<string, unknown>>; /** the year he was born (absent: today’s ways) */ born?: number | null}, inWindow: (who: string, age: number) => boolean, pool: readonly CheckIn[] = CHECK_INS): {ci: CheckIn; how: How; fx: Effect[]} | null {
   const today = `${s.week}:${s.day}`
   if (s.flags[CI_DAY] === today) return null
   for (const c of pool) {
@@ -117,11 +121,11 @@ export function checkInDue(s: {age: number; week: number; day: number; flags: Re
     if (s.week < at + (c.wait ?? 2)) continue
     if (c.fond !== undefined && num(s.flags[affFlag(c.who)]) < c.fond) continue
     if (!inWindow(c.who, s.age)) continue
-    return {ci: c, how: howAt(s.age, c.id), fx: [{flag: CI_DAY, v: today}, {flag: ciFlag(c.id), v: true}, ...(c.fx ?? [])]}
+    return {ci: c, how: c.how ?? howAt(s.age, c.id, s.born ? s.born + s.age : undefined), fx: [{flag: CI_DAY, v: today}, {flag: ciFlag(c.id), v: true}, ...(c.fx ?? [])]}
   }
   return null
 }
 export const checkInWords = (): Record<string, string> => ({
   ...Object.fromEntries(CHECK_INS.map(c => [`ci.${c.id}`, c.line])),
-  'ci.how.note': 'A note through the door', 'ci.how.text': 'A text', 'ci.how.call': 'On the phone', 'ci.how.shout': 'Shouted across the street',
+  'ci.how.note': 'A note through the door', 'ci.how.text': 'A text', 'ci.how.call': 'On the phone', 'ci.how.shout': 'Shouted across the street', 'ci.how.postcard': 'A postcard',
 })

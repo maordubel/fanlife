@@ -27,6 +27,7 @@ import {ARCS_GROWN} from './arcs-grown'
 import {LOVE} from './love'
 import {WORKER_ADULT} from './worker-adult'
 import {DRAMA_KEEPS} from './keeps'
+import {TWINS, originalOf, twinAnswer} from './twins'
 import {WORKER_NOTE_WORDS} from './worker'
 import {askFor, askScript} from './ask'
 export {DRAMA_KEEPS} from './keeps'
@@ -78,7 +79,10 @@ export function dramaFor(o: {who: string; club: string; state: S & {week?: numbe
   const mine = DRAMAS.filter(d => d.who === o.who && (!d.club || d.club === o.club))
   // a person of the cast book meets him first (his own meeting); only a drama marked `first` comes before it
   const metFirst = !firsts.has(o.who) && !isStreet(o.who) && o.who !== 'home' ? !!s.flags[`scene:cb-${o.who}`] || o.who === 'organiser' : true
-  return mine.filter(d => s.age >= d.from && s.age <= d.to && !s.flags[dramaFlag(d.id)] && condOk(s, d.needs) && (d.after ?? []).every(m => s.done.includes(m)) && (d.first || metFirst))
+  // one conversation, once (twins.ts): on THE WORKER's club its own scene is played, and the one written from it only when
+  // the years of the original have gone by unlived
+  const twice = (d: Clubbed) => { const t = TWINS[d.id]; if (t) return !!s.flags[dramaFlag(t.of)]; const w = originalOf(d.id), o1 = w ? DRAMAS.find(x => x.id === w) : null; return !!o1 && o1.club === o.club && s.age <= o1.to }
+  return mine.filter(d => s.age >= d.from && s.age <= d.to && !s.flags[dramaFlag(d.id)] && !twice(d) && condOk(s, d.needs) && (d.after ?? []).every(m => s.done.includes(m)) && (d.first || metFirst))
     .sort((a, b) => a.from - b.from)[0] ?? ask()
 }
 
@@ -128,6 +132,8 @@ export function dramaChoose(d: Clubbed, choiceId: string, short: boolean, s: S &
   const fx: Effect[] = [...((sh ? sh.fx : c.fx) ?? [])]
   fx.push({flag: dramaFlag(d.id), v: sh ? `${c.id}!short` : c.id})
   if (s.week !== undefined) fx.push({flag: dramaWeekFlag(d.who), v: s.week}, {flag: `drw:${d.id}`, v: s.week})
+  const twin = twinAnswer(d.id, c.id)
+  if (twin) { fx.push({flag: dramaFlag(twin.id), v: twin.answer}); if (s.week !== undefined) fx.push({flag: `drw:${twin.id}`, v: s.week}) }
   // fondness and trust: a street person's bond; anybody else's two numbers (castBook's `aff:` / `trust:`)
   if (isStreet(d.who)) { if (aff) fx.push({bond: d.who, n: aff}) }
   else if (d.who !== 'home') {

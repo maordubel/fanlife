@@ -164,7 +164,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   // three walls that are not the one sprayed at the corner (mini-games wave 0): the yard watched from the side, the walk
   // that cools him down, and asking at home before the paint
   'open-wall': {watch: ['four-sightlines', 'spot-the-shirt', 'chalk-goal']},
-  'm11-wall': {cool: ['dads-pace', 'concourse-walk', 'phone-call']},
+  'm11-wall': {cool: ['four-journeys', 'penalty-wall']},
   'home-red-wall': {'ask-first': ['three-yeses', 'phone-call', 'pocket-check']},
   'oly-unfold': {screen: ['spot-the-shirt', 'four-sightlines'], corridor: ['terrace-echo', 'encore-beat'], phone: ['phone-call']},
   'who-holds-the-tickets': {'hand-them-out': ['three-yeses', 'ticket-desk'], 'the-young-one': ['keepsake-give', 'ticket-desk'], 'meet-at-the-corner': ['find-my-people', 'platform-run']},
