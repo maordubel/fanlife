@@ -615,7 +615,7 @@
 .lgStamp { position: absolute; z-index: 4; inset-inline-start: 6vw; inset-block-end: calc(11vh + 24px); margin: 0; padding: .04em .16em; font: var(--fw-head) var(--fs-poster)/var(--lh-1) var(--lg-head); text-transform: uppercase; animation: lgStampIn var(--m-state) var(--e-spring) both; }
 @keyframes lgStampIn { from { transform: scale(1.35); opacity: 0; } to { transform: none; opacity: 1; } }
 /* the chapter card (City of God): two lines, the act and its question, over the moving picture */
-.lgChapter { position: absolute; z-index: 4; inset-inline: 6vw; inset-block-start: calc(11vh + 60px); margin: 0; display: flex; flex-direction: column; gap: 6px; justify-self: start; inline-size: fit-content; padding: 10px 16px 12px; text-transform: uppercase; }
+.lgChapter { position: absolute; z-index: 4; inset-inline: 6vw; inset-block-start: calc(11vh + 72px); margin: 0; display: flex; flex-direction: column; gap: 6px; justify-self: start; inline-size: fit-content; padding: 10px 16px 12px; text-transform: uppercase; }
 .lgChapter span[data-n='0'] { font: var(--fw-head) var(--fs-line)/var(--lh-3) var(--lg-head); letter-spacing: var(--ls-label); animation: lgChapIn var(--m-move) var(--e-out) both; }
 .lgChapter span[data-n='1'] { font: var(--fw-head) var(--fs-h1)/var(--lh-1) var(--lg-head); animation: lgChapIn var(--m-move) .25s var(--e-out) both; }
 @keyframes lgChapIn { from { opacity: 0; transform: translateY(10px); } }

@@ -4073,7 +4073,7 @@
         "grade",
         "encode-webp"
       ],
-      "confidence": 3,
+      "confidence": 2,
       "noteHe": "הדפסים אפורים לסרטוני המעבר, חתוכים מתמונות המשחק שלנו בסקריפט scripts/life/paper/prints.py."
     },
     {
@@ -4124,7 +4124,7 @@
         "grade",
         "encode-webp"
       ],
-      "confidence": 3,
+      "confidence": 2,
       "noteHe": "חפצים, דמויות והדפסים מספריית האמנות של מאור, מופחתים לאפור עיתון; הצבע הוא מסכה שמתמלאת בצבע המועדון."
     }
   ]

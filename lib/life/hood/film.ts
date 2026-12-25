@@ -338,7 +338,7 @@ const DIAL_TO_FLOODLIGHT: Film = {
   shots: [
     {dur: 1.2, lens: 'plate', insert: 'dial', cue: 'radio', at: (k, g) => ({scarf: worn(g), cam: closeCam(g, k), hero: stand(g.H, fwd(g), {mood: 'neutral', lookDown: 0.3}), other: none(g)})},
     {dur: 1.6, lens: 'match', cue: 'crowd', caption: 'hood.bridge.floodlight', at: (k, g) => ({scarf: worn(g), cam: cam(add(g.H, g.u, -1.7), 1.2, add(g.H, g.u, 30), mix(13, 14.5, ease(k)), 30), hero: stand(g.H, fwd(g), {mood: 'surprised', lookDown: -0.5}), other: none(g)})},
-    {dur: 2.0, lens: 'crane', caption: 'hood.bridge.floodlight', at: (k, g) => ({scarf: worn(g), cam: cam(add(add(g.H, g.u, -5), g.r, 0.6), mix(7.5, 3.2, ease(k)), add(g.H, g.u, 9), mix(3, 1.6, ease(k)), 48), hero: stand(g.H, fwd(g), {mood: 'smile', lookDown: -0.3}), other: none(g)})},
+    {dur: 2.0, lens: 'crane', caption: 'hood.bridge.floodlight', at: (k, g) => ({scarf: worn(g), cam: cam(add(add(g.H, g.u, mix(-4.4, -3.4, ease(k))), g.r, 0.5), mix(2.9, 1.7, ease(k)), add(g.H, g.u, 9), mix(2.6, 1.5, ease(k)), 48), hero: stand(g.H, fwd(g), {mood: 'smile', lookDown: -0.3}), other: none(g)})},
   ],
 }
 
