@@ -4681,6 +4681,7 @@
     "lib/life/content/era.ts",
     "lib/life/flowArtSpec.ts",
     "lib/life/hood/cast.ts",
+    "lib/life/hood/petMind.ts",
     "lib/life/hood/story/drama/players.ts",
     "lib/life/hood/story/grownup.ts",
     "lib/life/hood/story/narrator.ts",
@@ -6294,6 +6295,7 @@
    "usedIn": [
     "lib/life/content/chapterFriends.ts",
     "lib/life/hood/acts3d/panes.ts",
+    "lib/life/hood/petMind.ts",
     "lib/life/hood/places/frame.ts",
     "lib/life/hood/places/home.ts",
     "lib/life/hood/speech/where.ts",
@@ -9367,6 +9369,7 @@
     "lib/life/content/chapter2015newhall.ts",
     "lib/life/content/goals.ts",
     "lib/life/hood/acts3d/panes.ts",
+    "lib/life/hood/petMind.ts",
     "lib/life/hood/places/home.ts",
     "lib/life/hood/places/venue.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
