@@ -1,0 +1,32 @@
+/* LIFE · the paper films (lib/life/hood/paper): newsprint, faded prints, big outlined years, typed strips. The colours are the kept
+   things' own (keep.module.css → .obj, on the same box): paper, ink, and the two colours the page already wears. */
+.paper.paper { --k-wood-d: color-mix(in srgb, var(--life-scene-roof-tan) 46%, var(--life-scene-navy)); position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; aspect-ratio: auto; inline-size: auto; block-size: auto; direction: ltr; --u: 1px; }
+.sheet { position: absolute; inset: 0; overflow: hidden; background: var(--k-paper2); }
+.sheet > * { position: absolute; inset-block-start: 0; left: 0; margin: 0; will-change: transform; visibility: hidden; }
+/* drawn at a third of its size and carried by the camera: a soft sheet needs no more, and a phone keeps its memory */
+.sheet > .ground { visibility: visible; inline-size: calc(var(--tile) * 10); block-size: calc(var(--tile) * 10); margin-inline-start: calc(var(--tile) * -4); margin-block-start: calc(var(--tile) * -4); background: url('/life/paper/sheet.webp') 0 0 / var(--tile) var(--tile); transform-origin: calc(var(--tile) * 4) calc(var(--tile) * 4); }
+.photo, .cut, .thing { display: block; }
+.photo { padding: calc(7 * var(--u)) calc(7 * var(--u)) calc(20 * var(--u)); background: var(--k-white); box-shadow: 0 calc(3 * var(--u)) calc(9 * var(--u)) var(--k-shade); }
+.photo img, .cut img { display: block; inline-size: 100%; block-size: auto; }
+.photo::before { content: ''; position: absolute; inset-block-start: calc(-9 * var(--u)); inset-inline-start: 38%; inline-size: 24%; block-size: calc(19 * var(--u)); background: color-mix(in srgb, var(--k-club) 78%, transparent); transform: rotate(-3deg); }
+.cut img, .thing svg { filter: drop-shadow(0 calc(5 * var(--u)) calc(5 * var(--u)) var(--k-shade)); }
+.cut i { position: absolute; inset: 0; background: var(--k-club); mix-blend-mode: multiply; -webkit-mask: var(--mask) 0 0 / 100% 100% no-repeat; mask: var(--mask) 0 0 / 100% 100% no-repeat; }
+.art.art { inline-size: 100%; max-inline-size: none; }
+.drawn { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.say { padding: calc(9 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u)); background: var(--k-white); color: var(--k-ink); font: 700 calc(24 * var(--u))/1.16 'Courier Prime', 'Miriam Libre', 'Courier New', monospace; text-align: center; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) var(--k-shade); clip-path: polygon(0 5%, 3% 0, 34% 3%, 61% 0, 97% 4%, 100% 0, 99.2% 48%, 100% 97%, 70% 100%, 40% 96.5%, 8% 100%, 0 96%, .9% 50%); }
+/* a phone on its side is a wide, low sheet: the line is set larger, so it is read as fast */
+@media (orientation: landscape) and (max-height: 540px) { .say { font-size: calc(30 * var(--u)); } .pen { font-size: calc(32 * var(--u)); } }
+.say [data-off], .pen [data-off] { visibility: hidden; }
+.pen { color: var(--k-pen); font: 700 calc(27 * var(--u))/1.2 'Courier Prime', 'Miriam Libre', 'Courier New', monospace; font-style: italic; text-align: center; }
+.year { font: 400 calc(330 * var(--u))/1 var(--lg-head); white-space: nowrap; color: transparent; -webkit-text-stroke: calc(5 * var(--u)) var(--k-ink); }
+.print { box-sizing: content-box; inline-size: var(--vw); block-size: var(--vh); border: calc(22 * var(--u)) solid var(--k-white); border-block-end-width: calc(22 * var(--u)); box-shadow: 0 calc(8 * var(--u)) calc(26 * var(--u)) var(--k-shade); }
+.print i { position: absolute; inset-block-start: calc(-52 * var(--u)); inline-size: calc(120 * var(--u)); block-size: calc(44 * var(--u)); background: color-mix(in srgb, var(--k-club) 82%, transparent); }
+.print i:first-child { inset-inline-start: -8%; transform: rotate(-32deg); } .print i:last-child { inset-inline-end: -8%; transform: rotate(31deg); }
+.title { padding: calc(5 * var(--u)) calc(13 * var(--u)); background: var(--k-ink); color: var(--k-white); font: 700 calc(19 * var(--u))/1.2 var(--lg-body); white-space: nowrap; }
+.wash { position: absolute; inset: 0; opacity: 0; }
+.sheet > .wash { visibility: visible; right: 0; inset-block-end: 0; z-index: 1; will-change: opacity; }
+.sheet > .say { z-index: 2; }
+.wash[data-kind='flash'] { background: var(--k-fibre); } .wash[data-kind='dark'] { background: var(--k-dark); } .wash[data-kind='black'] { background: var(--life-scene-black); }
+.wash[data-kind='blue'] { background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--k-pen) 30%, transparent), var(--k-dark) 88%); }
+.lens { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 52%, color-mix(in srgb, var(--life-scene-black) 38%, transparent) 118%); }
+.said { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }

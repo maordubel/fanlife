@@ -4046,6 +4046,86 @@
       ],
       "confidence": 2,
       "noteHe": "כיתובים וסמלים שנחתכו מציורי החולצות של הבעלים ומתצלומי הארכיון שבריפו, כדי שכל חולצה תישא את הסמל והספונסר של העיצוב שלה. הסימנים שייכים לבעליהם."
+    },
+    {
+      "key": "life-paper-prints",
+      "kind": "backdrop",
+      "origin": "maor-upload",
+      "folder": "public/life/paper",
+      "match": [
+        "kitchen.webp",
+        "classroom.webp",
+        "room.webp",
+        "hall.webp",
+        "home.webp",
+        "airport.webp",
+        "bus.webp",
+        "store.webp",
+        "passport.webp",
+        "basketball.webp",
+        "hand.webp",
+        "sheet.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "FAN LIFE's own LIFE art (public/life/art, public/life/games/hands.webp); the sheet is drawn in code",
+      "treatment": [
+        "crop",
+        "grade",
+        "encode-webp"
+      ],
+      "confidence": 3,
+      "noteHe": "הדפסים אפורים לסרטוני המעבר, חתוכים מתמונות המשחק שלנו בסקריפט scripts/life/paper/prints.py."
+    },
+    {
+      "key": "life-paper-drive",
+      "kind": "prop",
+      "origin": "maor-upload",
+      "folder": "public/life/paper",
+      "match": [
+        "bigdrum-c.webp",
+        "bigdrum.webp",
+        "boombox.webp",
+        "bootlaces.webp",
+        "bus-seat-c.webp",
+        "bus-seat.webp",
+        "child-hand-c.webp",
+        "child-hand.webp",
+        "envelope.webp",
+        "home-radio.webp",
+        "hug-c.webp",
+        "hug.webp",
+        "keys-c.webp",
+        "keys.webp",
+        "kitbag-c.webp",
+        "kitbag.webp",
+        "leaf.webp",
+        "newspaper-c.webp",
+        "newspaper.webp",
+        "old-c.webp",
+        "old.webp",
+        "phone10.webp",
+        "phone99.webp",
+        "scarf-c.webp",
+        "scarf.webp",
+        "shirt-c.webp",
+        "shirt.webp",
+        "team-bus.webp",
+        "ticket-c.webp",
+        "ticket.webp",
+        "transistor.webp",
+        "tv80.webp",
+        "walk-c.webp",
+        "walk.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "The owner's art library on Google Drive, by file id (scripts/life/paper/drive.py)",
+      "treatment": [
+        "cut-from-sheet",
+        "grade",
+        "encode-webp"
+      ],
+      "confidence": 3,
+      "noteHe": "חפצים, דמויות והדפסים מספריית האמנות של מאור, מופחתים לאפור עיתון; הצבע הוא מסכה שמתמלאת בצבע המועדון."
     }
   ]
 }

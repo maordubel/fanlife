@@ -1607,6 +1607,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   let poleDodge = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
+  let filmOn: {who: string | null} | null = null /* whom, or what, a shot at home is on: told at its cut */
+  let filmSide = 0, filmRaw: import('../hood/film').FilmCam | null = null
+  let orbT = 1e9, orbSpan = 1, orbTurn = 0, orbFov = 58; const orbPos = new THREE.Vector3(), orbLook = new THREE.Vector3()
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let hang: {c: {x: number; z: number}; h: Hang} | null = null, busSeen = false
   const lensAt = {x: 0, z: 0}
@@ -2014,7 +2017,31 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
 
     ambNow = lifeDress ? lifeDress.update(sim, view.hood?.amb ?? null, t, dt, view.hood?.street ?? null) : null
     pedal(pedals, sim.ride ? sim.speed : 0, dt) // (before he is posed: his feet and the pedals are the same moment's)
-    const film = level.hood ? view.film ?? null : null
+    // whatever solid stands between a lens and the two people (a post, a tree, a stall, a wall the plan does not know):
+    // a ray from the lens to the middle of the pair, against the scene's opaque things, not the people themselves
+    const blocked = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, gap = 0.5) => {
+      rayFrom.set(ax, ay, az); rayDir.set(bx - ax, by - ay, bz - az); const len = rayDir.length(); if (len < 0.3) return false
+      rayCaster.set(rayFrom, rayDir.divideScalar(len)); rayCaster.near = 0; rayCaster.far = len - gap
+      if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
+        const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
+        for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
+        list.push(m) }); fastRays(list) }
+      const hit = rayCaster.intersectObjects(occluders, false).length > 0; rayCaster.far = Infinity; return hit
+    }
+    // A FILM'S SHOT IS NEVER TAKEN THROUGH A THING: his street decides where he stands, and a planter, a car or a balcony may
+    // stand where the shot wants its lens. At the cut the whole picture (the lens and the way he faces) turns round him to the
+    // first side from which he, and what the shot looks at, can be seen for as long as it lasts; it holds that side to the next cut.
+    const film = ((f: import('../hood/film').FilmFrame | null): import('../hood/film').FilmFrame | null => {
+      if (!f || f.street || !f.span || f.cast.length || (level.hood?.home && roomAt(level.hood.home, f.hero.x, f.hero.z))) return f
+      const H = f.hero, gy = stood.get(hero)?.y ?? hero.position.y, spin = (c: import('../hood/film').FilmCam, a: number) => { const cs = Math.cos(a), sn = Math.sin(a), q = (x: number, z: number) => ({x: H.x + (x - H.x) * cs - (z - H.z) * sn, z: H.z + (x - H.x) * sn + (z - H.z) * cs}), p = q(c.x, c.z), l = q(c.lx, c.lz); return {...c, x: p.x, z: p.z, lx: l.x, lz: l.z} }
+      if (f.cut) { const raw = filmRaw && Math.hypot(filmRaw.x - f.cam.x, filmRaw.y - f.cam.y, filmRaw.z - f.cam.z) < 0.4 ? [filmSide] : [] // (the same lens again: it stays where it is)
+        const seen = (far: number) => (a: number) => f.span!.every(c0 => { const c = spin(c0, a), d = Math.hypot(c.lx - c.x, c.ly - c.y, c.lz - c.z) || 1, r = Math.min(0.92, far / d), top = child ? 1.0 : 1.55
+          return !blocked(H.x, gy + top, H.z, c.x, c.y, c.z, 0) && !blocked(H.x, gy + top * 0.78, H.z, c.x, c.y, c.z, 0) && (Math.hypot(c.lx - H.x, c.lz - H.z) < 2 || !blocked(c.x, c.y, c.z, c.x + (c.lx - c.x) * r, c.y + (c.ly - c.y) * r, c.z + (c.lz - c.z) * r, 0)) })
+        const sides = [...raw, 0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6, 2.2, -2.2, Math.PI]
+        filmSide = sides.find(seen(12)) ?? sides.find(seen(4)) ?? 0 } // (a look along the street has a street in it, not the wall across it)
+      filmRaw = f.cam; if (!filmSide) return f
+      return {...f, cam: spin(f.cam, filmSide), hero: {...H, face: H.pose.speed ? H.face : H.face - filmSide}}
+    })(level.hood ? view.film ?? null : null)
     const af = level.hood && !film ? view.arena ?? null : null
     arena?.update(af, dt, warmOn); if (!af) setOf = ''
     { const fl = af && arena ? arena.floor(af) : null; if (fl !== actFloor) { actFloor = fl; for (const x of standers) stood.delete(x) } }
@@ -2124,10 +2151,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
-      const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42
+      const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42, cutNow = film.cut && !film.street // (the game's own frame is not cut to: he turns in it)
       const act = (fig: THREE.Object3D, a: import('../hood/film').FilmActor, isHero: boolean) => {
-        fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); if (film.cut) standOn(fig, dt, true)
-        if (film.cut) fig.rotation.y = a.face; else turnTo(fig, a.face, dt, 9, 7)
+        fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); if (cutNow) standOn(fig, dt, true)
+        if (cutNow) fig.rotation.y = a.face; else turnTo(fig, a.face, dt, 9, 7)
         // (a hand goes to the boy; HIS hand, in a film with his own child in it, goes to the child)
         const kidA = isHero ? film.cast.find(c => c.who === 'kid') : null
         const p = a.pose, r = p.reach && !isHero ? {x: film.hero.x, y: p.reach === 'chest' ? chest : shoulder, z: film.hero.z} : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
@@ -2135,7 +2162,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         const gy = stood.get(fig)?.y ?? fig.position.y, up = (q: import('../hood/film').FilmPoint | null | undefined) => (q ? {x: q.x, y: q.y + gy, z: q.z} : q)
         const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, r)
         // a cut opens on the pose the shot is in, never on the way to it from the last one
-        if (film.cut) { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2); cutPoses.push(() => { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2) }) }
+        if (cutNow) { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2); cutPoses.push(() => { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2) }) }
         pose(fig, fp, t, dt)
       }
       if (film.cut && (film.open !== undefined || film.empty !== undefined || film.roar !== undefined)) { const eye = {x: film.cam.x, z: film.cam.z}, folk = [film.hero, ...film.cast], gone = !!film.empty, open = !!film.open
@@ -2324,20 +2351,25 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     { const up = level.hood ? view.film?.hero.up ?? 0 : 0, c = up ? stood.get(hero) : undefined; if (c) hero.position.y = c.y + up }
     if (!busRide) busSeen = false
     clipTop.constant = 1e6 // (the chase sets the flat's cutaway below; a film, an act or the eyes never cut)
-    if (film) {
+    if (film && !film.street) {
       let c = film.cam
       // in his flat a film is shot from inside the room, never from behind a wall (owner, 15.12.2026: "a wall that hides
       // everything"): at each cut the shot turns round him to the side with the most room, then the arm comes in to fit
       const hmF = level.hood?.home && roomAt(level.hood.home, film.hero.x, film.hero.z) ? level.hood.home : null
       if (hmF) { if (!flatWallList) flatWallList = flatWalls(hmF)
-        const H = hero.position, chestY = H.y + (child ? 0.9 : 1.3), turn = (x: number, z: number, a: number) => { const dx = x - H.x, dz = z - H.z, cs = Math.cos(a), sn = Math.sin(a); return {x: H.x + dx * cs - dz * sn, z: H.z + dx * sn + dz * cs} }
+        // whoever (or whatever) the shot is ON is what the room is searched round: Dad in the doorway is Dad's picture and his radio
+        // the radio's; it is him when the shot looks at him, or at nothing in the room
+        if (film.cut) { const near = (a: {x: number; z: number}) => Math.hypot(a.x - c.lx, a.z - c.lz) < 0.75, who = near(hero.position) || !roomAt(hmF, c.lx, c.lz) ? null : film.cast.find(near)?.who ?? null
+          filmOn = who ? {who} : film.lens === 'close' && !near(hero.position) && roomAt(hmF, c.lx, c.lz) ? {who: null} : null }
+        const him = filmOn?.who ? film.cast.find(a => a.who === filmOn!.who) : null, on = him ? {x: him.x, z: him.z, who: him.who as string | null} : filmOn && !filmOn.who ? {x: c.lx, z: c.lz, who: null} : null
+        const H = on ? tmp3.set(on.x, hero.position.y, on.z).clone() : hero.position, chestY = on && !on.who ? H.y + c.ly : H.y + (child && !on ? 0.9 : 1.3), turn = (x: number, z: number, a: number) => { const dx = x - H.x, dz = z - H.z, cs = Math.cos(a), sn = Math.sin(a); return {x: H.x + dx * cs - dz * sn, z: H.z + dx * sn + dz * cs} }
         if (film.cut) { let best = 0, bestK = -1
           for (const a of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5, -2.5, Math.PI]) { const q = turn(c.x, c.z, a), k = armInFlat(hmF, {x: H.x, y: chestY, z: H.z}, {x: q.x, y: c.y, z: q.z}, flatWallList).k
             if (k > bestK + 0.08) { best = a; bestK = k } if (k >= 0.95) break }
           filmTurn = best }
         const q = turn(c.x, c.z, filmTurn), l = turn(c.lx, c.lz, filmTurn), A = armInFlat(hmF, {x: H.x, y: chestY, z: H.z}, {x: q.x, y: c.y, z: q.z}, flatWallList)
         // and it looks at HIM: in a room the picture is the boy, not the far side of a street that is not there
-        const close = film.lens === 'close', ly = H.y + (child ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
+        const close = film.lens === 'close', ly = on && !on.who ? H.y + c.ly : H.y + (child && !on ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
       if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
@@ -2346,7 +2378,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       for (const o of seeThrough) o.visible = true
       seeThrough.length = 0
       if (hmF) { const hp = homeGroup ??= scene.getObjectByName('home') ?? null
-        if (hp) { chest.set(hero.position.x, hero.position.y + (child ? 0.9 : 1.3), hero.position.z); rayDir.subVectors(chest, cam.position); const len = rayDir.length()
+        const sub = filmOn?.who ? film.cast.find(a => a.who === filmOn!.who) ?? film.hero : film.hero
+        if (hp && !(filmOn && !filmOn.who)) { chest.set(sub.x, hero.position.y + (child && sub === film.hero ? 0.9 : 1.3), sub.z); rayDir.subVectors(chest, cam.position); const len = rayDir.length()
           if (len > 0.5) { rayCaster.set(cam.position, rayDir.divideScalar(len)); rayCaster.near = 0; rayCaster.far = len - 0.35
             for (const h of rayCaster.intersectObject(hp, true)) { const o = h.object as THREE.Mesh
               if (!o.isMesh || o.userData.role === 'cut' || !o.visible || (o as THREE.InstancedMesh).isInstancedMesh) continue
@@ -2629,9 +2662,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     // ONE camera (owner, 6.12.2026: "one consistent camera in every space, no jumpy changes"): a change of lens family
     // (the street's chase, the one lens indoors, a mission's corner) is an eased move from where the lens was, lifted a
     // little over the wall it crosses, never a cut. Films, talks and the first-person eyes keep their own frames.
-    { const fam = view.film || view.ending ? 'film' : view.cam !== 'chase' ? 'eyes' : 'street' // (one rig: a door is no change of lens)
+    { const fam = (view.film && !view.film.street) || view.ending ? 'film' : view.cam !== 'chase' ? 'eyes' : 'street' // (one rig: a door is no change of lens)
       if (fam !== lensFam) { const ease = lensFam !== '' && fam !== 'film' && lensFam !== 'film' && fam !== 'eyes' && lensFam !== 'eyes'
-        blendT = ease ? 0 : 1e9; if (ease) { blendPos.copy(prevPos); blendQ.copy(prevQ); blendFov = prevFov } blendDoor = false; lensFam = fam }
+        blendT = ease ? 0 : 1e9; if (ease) { blendPos.copy(prevPos); blendQ.copy(prevQ); blendFov = prevFov } blendDoor = false
+        // a film that ends in the street hands the lens over as a move (owner, 25.12.2026: "as if you watch a film that has to go on in the game")
+        orbT = lensFam === 'film' && fam === 'street' && !reduced && !!level.hood ? -1 : 1e9; if (orbT < 0) { orbPos.copy(prevPos); orbFov = prevFov; orbLook.set(0, 0, -1).applyQuaternion(prevQ) }
+        lensFam = fam }
       // (the street and the flat hand over in a longer glide with no hop: the hop lifted it into the facade over the door;
       // the facade itself is cut by the near plane while the lens passes it, below)
       const doorway = blendDoor, span = reduced ? 0.35 : doorway ? 1.0 : 0.7
@@ -2640,17 +2676,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         cam.quaternion.slerpQuaternions(blendQ, cam.quaternion, e); cam.fov = blendFov + (cam.fov - blendFov) * e }
       prevPos.copy(cam.position); prevQ.copy(cam.quaternion); prevFov = cam.fov }
     if (level.hood) {
-      // whatever solid stands between a lens and the two people (a post, a tree, a stall, a wall the plan does not know):
-      // a ray from the lens to the middle of the pair, against the scene's opaque things, not the people themselves
-      const blocked = (ax: number, ay: number, az: number, bx: number, by: number, bz: number) => {
-        rayFrom.set(ax, ay, az); rayDir.set(bx - ax, by - ay, bz - az); const len = rayDir.length(); if (len < 0.3) return false
-        rayCaster.set(rayFrom, rayDir.divideScalar(len)); rayCaster.far = len - 0.5
-        if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
-          const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
-          for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
-          list.push(m) }); fastRays(list) }
-        return rayCaster.intersectObjects(occluders, false).length > 0
-      }
+      // THE HANDOVER: from the film's last picture the lens goes round him, at his own height, into the street's place behind
+      // his back; he has the stick all the way. The side with a clear view of him is taken; with none, or from far off, it cuts.
+      if (orbT < 1e8) { const hx = hero.position.x, hz = hero.position.z, hy = hero.position.y + (child ? 0.95 : 1.35)
+        const r0 = Math.hypot(orbPos.x - hx, orbPos.z - hz), r1 = Math.hypot(cam.position.x - hx, cam.position.z - hz), a0 = Math.atan2(orbPos.x - hx, orbPos.z - hz), a1 = Math.atan2(cam.position.x - hx, cam.position.z - hz)
+        if (orbT < 0) { orbT = 0; let da = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)); const y0 = orbPos.y, y1 = cam.position.y
+          const clear = (d: number) => [0.25, 0.5, 0.75].every(u => { const a = a0 + d * u, rr = r0 + (r1 - r0) * u; return !blocked(hx, hy, hz, hx + Math.sin(a) * rr, y0 + (y1 - y0) * u, hz + Math.cos(a) * rr) })
+          if (r0 > 14 || talkDir || view.arena) orbT = 1e9; else if (!clear(da)) { da -= Math.sign(da || 1) * 2 * Math.PI; if (Math.abs(da) > 4.4 || !clear(da)) orbT = 1e9 }
+          orbTurn = da; orbSpan = 0.75 + 0.3 * Math.abs(da) }
+        if (orbT < orbSpan) { orbT += dtReal; const u = Math.min(1, orbT / orbSpan), e = u * u * u * (u * (u * 6 - 15) + 10), a = a1 - orbTurn * (1 - e), rr = r0 + (r1 - r0) * e
+          tmp3.set(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(r1 + 2).add(cam.position); tmp.copy(orbLook).multiplyScalar(r0).add(orbPos).lerp(tmp3, e)
+          cam.position.set(hx + Math.sin(a) * rr, orbPos.y + (cam.position.y - orbPos.y) * e, hz + Math.cos(a) * rr); cam.lookAt(tmp); cam.fov = orbFov + (cam.fov - orbFov) * e } else orbT = 1e9 }
       // A conversation is held, not watched from the kerb: over the boy's shoulder onto the face that speaks; for a line that
       // matters, round to the side so both of them are in the picture. The lens takes the side that has room (never a facade,
       // never the kiosk), eases in and out, and with reduced motion it cuts.

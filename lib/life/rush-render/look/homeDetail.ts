@@ -140,11 +140,20 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
       put(mat('#5b3b2b', {roughness: 0.6}), {...fx(0.09), z0: zc - 0.15, z1: zc + 0.15}, top, top + 0.19)
       put(chrome, {x0: x0 + 0.09, x1: x0 + 0.095, z0: zc - 0.12, z1: zc + 0.02}, top + 0.04, top + 0.15)
       put(dark, {x0: x0 + 0.04, x1: x0 + 0.05, z0: zc - 0.14, z1: zc + 0.14}, top + 0.19, top + 0.23)
-    } else if (kit.radio === 'radio-cassette') { // the cassette radio: two speakers, the deck between them, a handle and an aerial
+    } else if (kit.radio === 'radio-cassette') { // the cassette radio: two speakers in chrome rings, the deck between them, the lit dial over it, a handle and an aerial
+      const face = x0 + 0.14, round = (r: number, h: number, m: Parameters<typeof turned>[1], x: number, yy: number, z: number) => turned(new THREE.CylinderGeometry(r, r, h, 28), m, x, yy, z, 0, Math.PI / 2)
       put(mat('#2c2d30', {roughness: 0.4}), {...fx(0.14), z0: zc - 0.27, z1: zc + 0.27}, top, top + 0.26)
-      for (const dz of [-0.17, 0.17]) { turned(new THREE.CylinderGeometry(0.075, 0.075, 0.012, 20), mat('#3e3f43', {roughness: 0.9}), x0 + 0.145, top + 0.12, zc + dz, 0, Math.PI / 2) }
-      put(chrome, {x0: x0 + 0.14, x1: x0 + 0.145, z0: zc - 0.07, z1: zc + 0.07}, top + 0.07, top + 0.17)
-      put(chrome, {x0: x0 + 0.05, x1: x0 + 0.08, z0: zc - 0.2, z1: zc + 0.2}, top + 0.26, top + 0.29)
+      for (const dz of [-0.18, 0.18]) { round(0.082, 0.01, chrome, face, top + 0.1, zc + dz); round(0.074, 0.016, black, face, top + 0.1, zc + dz); round(0.05, 0.019, mat('#3e3f43', {roughness: 0.9}), face, top + 0.1, zc + dz); round(0.018, 0.026, dark, face, top + 0.1, zc + dz) }
+      // the deck's little window, its two hubs, and the keys under it
+      put(chrome, {x0: face, x1: face + 0.004, z0: zc - 0.085, z1: zc + 0.085}, top + 0.055, top + 0.155); put(black, {x0: face, x1: face + 0.007, z0: zc - 0.076, z1: zc + 0.076}, top + 0.064, top + 0.146)
+      for (const dz of [-0.035, 0.035]) round(0.017, 0.012, cream, face + 0.004, top + 0.105, zc + dz)
+      for (let k = 0; k < 5; k++) put(cream, {x0: face, x1: face + 0.016, z0: zc - 0.078 + k * 0.032, z1: zc - 0.05 + k * 0.032}, top + 0.018, top + 0.04)
+      // the dial: warm in the half dark, its needle on the match
+      put(mat('#f2d9a4', {roughness: 0.4, emissive: new THREE.Color('#e8a94f'), emissiveIntensity: 0.75}), {x0: face, x1: face + 0.005, z0: zc - 0.17, z1: zc + 0.17}, top + 0.194, top + 0.236)
+      for (let k = 0; k < 15; k++) put(dark, {x0: face, x1: face + 0.0065, z0: zc - 0.155 + k * 0.022, z1: zc - 0.153 + k * 0.022}, top + (k % 3 ? 0.218 : 0.208), top + 0.232)
+      put(mat('#c8321f', {roughness: 0.4}), {x0: face, x1: face + 0.009, z0: zc + 0.045, z1: zc + 0.05}, top + 0.192, top + 0.238)
+      for (const dz of [-0.22, 0.22]) round(0.022, 0.03, chrome, face + 0.008, top + 0.215, zc + dz)
+      put(chrome, {x0: x0 + 0.05, x1: x0 + 0.08, z0: zc - 0.2, z1: zc + 0.2}, top + 0.3, top + 0.32); for (const dz of [-0.2, 0.185]) put(chrome, {x0: x0 + 0.05, x1: x0 + 0.08, z0: zc + dz, z1: zc + dz + 0.015}, top + 0.26, top + 0.32)
       put(chrome, {x0: x0 + 0.03, x1: x0 + 0.04, z0: zc + 0.24, z1: zc + 0.25}, top + 0.26, top + 0.62)
     } else { // the hi-fi: amplifier, tuner and deck stacked, two speakers either side
       for (let k = 0; k < 3; k++) put(k === 1 ? mat('#3a3b3f', {roughness: 0.3}) : black, {...fx(0.3), z0: zc - 0.2, z1: zc + 0.2}, top + k * 0.09, top + k * 0.09 + 0.085)

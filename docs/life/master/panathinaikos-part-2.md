@@ -1,5 +1,77 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+## Age 56
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 56 · Who Holds the Tickets `who-holds-the-tickets`
+
+*Chapter · Adult · given by Kostas at The corner · matchday · 16:50 (afternoon)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A chapter of the spine.
+- **Who wants what:** Kostas gives it: “You’ve got the tickets this time. Who are you taking?”
+- **What changes:** keeps “A spare ticket, never used” in the Box
+- **Playable action:** He plays “The table”: A yes for every job. Before it: fetch ticket at Home → talk to Kostas.
+- **Establishing shot:** Wide on The corner (on Αλεξάνδρας), afternoon, 16:50. Slate: on Αλεξάνδρας · afternoon · 16:50.
+- **Blocking:** Kostas at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the turnstiles they stop. They have never been in.”). During “The table” the camera does not move: precision input.
+- **Important prop:** A spare ticket, never used · ticket
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Take them through your gate → no line: the aftermath card says it · Go in their way → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “You’ve got the tickets this time. Who are you taking?” · need: Kostas asks it · collision “At the turnstiles they stop. They have never been in.” · approaches: 2 steps in the first way · play: The table: A yes for every job · complication: Take them through your gate / Go in their way · payoff the aftermath card · aftermath: keeps “A spare ticket, never used” in the Box
+
+**The offer**
+
+> **Kostas:** “You’ve got the tickets this time. Who are you taking?”
+
+- If he comes back while it is open — Kostas: “The tickets. They’re in your pocket.”
+- When it is done — Kostas: “They’ll talk about this one.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Hand them out yourself** `hand-them-out`
+   1. Fetch 2 × ticket at Home — objective: “Take the tickets”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
+   2. Talk to Kostas (The corner): Kostas: “You’re buying the pies, then.”
+   - **What this way changes:** Kostas +1 (bond)
+
+2. **The young one from the pitch** `the-young-one`
+   1. Fetch ticket at Home — objective: “Take the tickets”
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
+   - **What this way changes:** The little one +1 (bond)
+
+3. **Meet at the corner, like always** `meet-at-the-corner`
+   1. Go to The corner (on Αλεξάνδρας) — objective: “To the corner”
+      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Steer through gaps toward the bus door. Drag toward an opening. Keep moving to the door. If the bus goes, swipe up for the other bus or wait for a taxi. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
+   - **What this way changes:** reputation +1
+
+**The turn (told as it happens, after his first step)**
+
+> “At the turnstiles they stop. They have never been in.”
+
+- **Take them through your gate** `your-gate` → the life remembers `story:tickets` = your-gate · reputation +1
+- **Go in their way** `their-way` → the life remembers `story:tickets` = their-way · The little one +1 (bond)
+
+**The one last step every way ends on:** Talk to Foteini (Home): Foteini: “Through their eyes: the steps, the light, a sound like a wave. And you, ahead, not looking back.”
+
+**Aftermath**
+
+> A spare ticket you never needed, folded in your wallet.
+
+- **What is true afterwards, whatever he chose:** keeps “A spare ticket, never used” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.who-holds-the-tickets`: “The envelope is in your pocket this time. You check it at every corner.”
+- `story.s.who-holds-the-tickets.neighbour`: “Take the young one. They’ve never been.”
+
+---
+
 ## Age 58
 
 *Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
@@ -162,7 +234,7 @@
 
 ## Age 60
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the film “paper-hold-tight” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “Hold tight.”.*
 
 ### Age 60 · The evening we chose `f31-chosen`
 
