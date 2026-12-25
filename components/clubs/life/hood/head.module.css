@@ -18,6 +18,8 @@
 .count > p img { inline-size: 26px; block-size: 26px; } .count > p em { margin: 0; margin-inline-start: auto; }
 .count > p b { font-size: var(--fs-8); }
 .out { flex: none; align-self: flex-start; display: grid; place-items: center; inline-size: 48px; block-size: 48px; border: 0; border-radius: var(--r-3); background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); }
+/* one step back points the way the screen is read from */
+.out[data-back]:dir(rtl) svg { transform: scaleX(-1); }
 .out svg { inline-size: 22px; block-size: 22px; }
 .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-radius: var(--r-4); background: var(--lg-panel); box-shadow: var(--sh-panel); padding: 4px; gap: 2px; }
 .tabs button { display: grid; justify-items: center; align-content: center; gap: 4px; min-block-size: 56px; padding: 6px 2px; border: 0; border-radius: var(--r-3); background: none; color: var(--lg-cream-dim); transition: transform var(--m-press) var(--e-out), background-color var(--m-state); }

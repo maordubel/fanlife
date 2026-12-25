@@ -107,7 +107,7 @@ export const scoreShown = (home: string, h: number, a: number, away: string): st
 /** who meets whom */
 export const sidesShown = (home: string, away: string): string => (screenLang() === 'he' ? `${n(home)} נגד ${n(away)}` : `${home} v ${away}`)
 /** a man the archive names, as his name is written in the player's language (scripts/life/i18n/album-names.ts) */
-export const manShown = (name: string): string => n(name)
+export const manShown = (name: string): string => tr('arc.' + name) ?? name.replace(/ \((?:athlete|footballer)[^)]*\)$/, '')
 /** a club's name on the screen: in his language where the table has it */
 export const clubShown = (name: string): string => pieces(name)
 /** a bus stop's: "HaYarkon/Trumpeldor". The map is today's: before the light rail ran (2023) its station is only the street */
