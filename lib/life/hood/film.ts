@@ -555,7 +555,8 @@ export const BRIDGE_GAP = 20
 export const bridgeDue = (q: readonly BridgeAsk[], h: BridgeHere): number => { if (h.busy) return -1
   const here = (b: BridgeAsk): boolean => (isMorningBridge(b.id) ? h.inRoom && h.morning : !b.out || (!h.inGround && !h.inRoom)) && (!b.from || Math.hypot(h.x - b.from.x, h.z - b.from.z) >= (b.far ?? 0)), year = q.findIndex(b => b.ages && here(b))
   const home = year < 0 ? -1 : q.findIndex(b => b.id.startsWith('walk-home') && here(b)); if (home >= 0) return home
-  return year >= 0 ? year : h.since < BRIDGE_GAP ? -1 : q.findIndex(here) }
+  // (no morning and no road is seen at the new age while the film that turns it still waits)
+  return year >= 0 ? year : h.since < BRIDGE_GAP || q.some(b => b.ages) ? -1 : q.findIndex(here) }
 /**
  * THE FILM OF HIS YEAR IS PART OF HIS SAVE: asked for when the chapter turns, written down with the life, and struck off when
  * it has played (or been skipped). A page loaded again in between still opens on it, and no life sees the same one twice.
@@ -572,6 +573,11 @@ export const askYear = (q: readonly BridgeAsk[], ask: BridgeAsk & {ages: {from: 
   return {q: [...q.filter(b => !b.ages), one], ask: one, flag: `${one.id}|${one.ages!.from}|${one.ages!.to}`} }
 /** and when it has been seen */
 export const yearSeen = (flags: Flags, id: string): Record<string, string> => ({[AGE_FILM]: '', ...(paperOfFilm(id) && !filmSeen(flags, id) ? {[FILMS_SEEN]: `${String(flags[FILMS_SEEN] ?? '')} ${id}`.trim()} : {})})
+/** the walk home, or the first shirt out in the street: written with the life while it waits, so a page loaded again does not lose it */
+export const BRIDGE_NEXT = 'film:next'
+export const bridgeNote = (b: BridgeAsk & {until: number}): string => `${b.id}|${b.until}`
+export const bridgeKept = (flags: Flags, today: number): BridgeAsk | null => { const [id, u] = String(flags[BRIDGE_NEXT] ?? '').split('|'), until = Number(u)
+  return id && u && isBridge(id) && until >= today ? {id, out: true, until} : null }
 /** the decade a bill on the wall is of */
 export const decadeOf = (year: number): number => Math.floor(year / 10) * 10
 

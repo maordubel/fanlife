@@ -8,3 +8,15 @@ The owner: "new, relevant transitions must be created, not only existing ones im
 - A `match` shot is the same frame as an earlier one with one thing changed. The age jump's body and street bills turn under the shot marked `turn` (the host sets the old age when the film opens and the new one at the mark, or when it is skipped).
 - The story asks, the street answers: triggers push to the host's queue (`bridgeQ`) and a bridge plays when he is back in the street. Pure deciders live beside the data: `bridgeForAge`, `bridgeForDay`, `walkHomeOf`.
 - Guard: `tests/life-hood-film-bridges.test.ts` (words exist and cannot carry a score, the skip, the reduced variant, lengths, the match cuts, the goal film taken along the barrier).
+
+## No film twice, none at the wrong moment, all of them his (owner, 25.12.2026)
+
+"No films twice, no films that jump in at the wrong time, always the newest graphics and the newest clothing, and everything always in step with the player's real game and his save."
+
+1. **One at a time, in order.** The walk to the ground, then the ticket in his hand; the gate and the barrier are not two films in a row (`BRIDGE_GAP`). While the film of his new year waits, nothing else is shown at the new age.
+2. **A film never closes a game.** The goal's film and the kick-off wait until the game in his hands is over.
+3. **The hour holds.** Kick-off only when the ground fills. A film of a morning that a talk asked for waits for his room in the morning, that day, or is not shown.
+4. **He wears what he has on.** A night staged as a film dresses him from the street (season, shop, name on the back); the team wears its shirt of that year.
+5. **What waits is in the save.** The year and its film are written in one save; the walk home and the first shirt in the street are kept until their day has gone (`BRIDGE_NEXT`).
+
+Held by `tests/life-hood-film-queue.test.ts`.
