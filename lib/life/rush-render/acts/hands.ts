@@ -9,6 +9,7 @@ import * as THREE from 'three'
 import type {ArenaFrame, L3, PawScene, StallScene, SwapScene, TossScene} from '@/lib/life/hood/acts3d/types'
 import {COINS, coinAt, goodAt, STALL} from '@/lib/life/hood/acts3d/stall'
 import {SWAP} from '@/lib/life/hood/acts3d/swap'
+import {PEN} from '@/lib/life/hood/acts3d/shelter'
 import {swapDeck} from '@/lib/life/hood/swapDeck'
 import {loadPet, newPlay, playPet, standPet, type PetBody} from '../look/petBody'
 import {stickerFace} from '../look/stickerFace'
@@ -101,18 +102,18 @@ export function createHands(o: {
     if (deckV !== swapDeck.v) { deckV = swapDeck.v; faces.clear() }
     const cafe = s.v === 'cafe', y0 = cafe ? 0.77 : 0.012; yard.visible = !cafe && !!yard.userData.in; table.visible = cafe && !!table.userData.in; clear(near, under, shine)
     let n = 0; const card = (m: THREE.Material, at: L3, pitch = 0, yaw = 0, roll = 0, k = 1) => { const x = cards[n++]; if (!x) return; x.visible = true; x.material = m; x.position.set(-at.u, at.y, at.v); x.rotation.set(pitch, yaw, roll, 'YXZ'); x.scale.setScalar(k) }
-    const lift = cafe ? 0.25 : 0, P: L3 = {u: SWAP.pack.u, y: SWAP.pack.y + lift, v: SWAP.pack.v}, tilt = -0.72, between: L3 = {u: 0, y: y0 + 0.004, v: cafe ? 1.12 : 0.98}
+    const lift = cafe ? 0.25 : 0, P: L3 = {u: SWAP.pack.u, y: SWAP.pack.y + lift, v: SWAP.pack.v}, tilt = -0.72, /** in his own two hands a card is as big as they can hold */ PK = 0.74, between: L3 = {u: 0, y: y0 + 0.004, v: cafe ? 1.12 : 0.98}
     if (s.phase === 'show' || s.phase === 'riffle' || s.phase === 'answer') {
       // the man he is missing, held up where he can see him and cannot reach him
-      const far = s.phase === 'answer' && s.offer?.good ? s.ground : 0, hers: L3 = {u: -0.17 + 0.08 * s.tell, y: 0.84 + lift - 0.1 * s.tell, v: SWAP.hisV - 0.44 - 0.12 * s.tell + (cafe ? 0.3 : 0)}, rise = s.phase === 'show' ? Math.min(1, f.t < 1 ? f.t * 2 : 1) : 1
-      card(faceOf('theirs', s.deal), mix({...hers, y: hers.y - 0.3 * (1 - rise)}, {u: 0.12, y: P.y, v: P.v + 0.12}, far * far), -1.28 + 0.5 * far, 0.12 * (1 - far) + (f.still ? 0 : 0.02 * Math.sin(f.t * 40) * s.tell), 0, 1.12)
+      const far = s.phase === 'answer' && s.offer?.good ? s.ground : 0, hers: L3 = {u: -0.15 + 0.08 * s.tell, y: 0.84 + lift - 0.1 * s.tell, v: SWAP.hisV - 0.44 - 0.12 * s.tell + (cafe ? 0.3 : 0)}, rise = s.phase === 'show' ? Math.min(1, f.t < 1 ? f.t * 2 : 1) : 1
+      card(faceOf('theirs', s.deal), mix({...hers, y: hers.y - 0.3 * (1 - rise)}, {u: 0.12, y: P.y, v: P.v + 0.12}, far * far), -1.28 + 0.5 * far, 0.12 * (1 - far) + (f.still ? 0 : 0.02 * Math.sin(f.t * 40) * s.tell), 0, 1.12 - 0.27 * (1 - far))
       if (s.phase !== 'answer') more(shine, {...hers, y: hers.y + 0.02, v: hers.v + 0.06}, 0.5, 0, 0, o.accent, cafe ? 0.12 : 0.22)
       // his own pack under his thumb: three on top of one another, the last one still going over
       const down = s.phase === 'answer' && s.offer ? 1 : 0, topAt = mix(P, {...between, v: between.v - 0.2, y: between.y + 0.1}, 0.5 * s.pull)
-      for (let i = 3; i > 0; i--) card(faceOf('mine', s.top + i), {u: P.u - 0.006 * i, y: P.y - 0.006 * i, v: P.v + 0.008 * i}, tilt, 0.05 * i)
-      if (!down) card(faceOf('mine', s.top), topAt, tilt + 0.5 * s.pull, 0)
-      if (s.flip < 1 && s.phase === 'riffle' && !down) card(faceOf('mine', s.top + 99), {u: P.u, y: P.y + 0.2 * s.flip, v: P.v + 0.18 * s.flip}, tilt - 1.9 * s.flip, 0, 0, 1 - 0.35 * s.flip)
-      if (s.offer) { const k = s.offer.k, e = 1 - (1 - k) ** 2; card(faceOf('mine', s.offer.top), mix(P, between, e), tilt * (1 - e), 0.2 * e); if (s.offer.good && k >= 1) more(near, {...between, y: between.y + 0.01}, 0.62, 0, 0, o.accent, 0.9) }
+      for (let i = 3; i > 0; i--) card(faceOf('mine', s.top + i), {u: P.u - 0.006 * i, y: P.y - 0.006 * i, v: P.v + 0.008 * i}, tilt, 0.05 * i, 0, PK)
+      if (!down) card(faceOf('mine', s.top), topAt, tilt + 0.5 * s.pull, 0, 0, PK + (1 - PK) * s.pull)
+      if (s.flip < 1 && s.phase === 'riffle' && !down) card(faceOf('mine', s.top + 99), {u: P.u, y: P.y + 0.2 * s.flip, v: P.v + 0.18 * s.flip}, tilt - 1.9 * s.flip, 0, 0, PK * (1 - 0.35 * s.flip))
+      if (s.offer) { const k = s.offer.k, e = 1 - (1 - k) ** 2; card(faceOf('mine', s.offer.top), mix(P, between, e), tilt * (1 - e), 0.2 * e, 0, PK + (1 - PK) * e); if (s.offer.good && k >= 1) more(near, {...between, y: between.y + 0.01}, 0.62, 0, 0, o.accent, 0.9) }
       more(under, {...between, y: y0 - 0.004}, 0.5)
     } else {
       for (let i = 0; i < 2; i++) card(faceOf('theirs', 3 + i), {u: 0.62 - i * 0.05, y: y0 + 0.003 * i, v: cafe ? 0.62 : 1.0 + i * 0.03}, 0, 0.3 + 0.4 * i)
@@ -132,10 +133,10 @@ export function createHands(o: {
     ball.geometry = o.ball.geometry; ball.material = o.ball.material; ball.position.set(-s.ball.u, s.ball.y, s.ball.v); roll += Math.hypot(s.ball.u - was.u, s.ball.v - was.v) * 6; was = {...s.ball}; ball.rotation.set(roll, 0, 0); ball.scale.setScalar(1.05)
     spare.forEach((m, i) => { m.geometry = o.ball.geometry; m.material = o.ball.material; m.visible = !gate; m.position.set(-(1.2 + i * 0.26), 0.11, -0.95 + (i % 2) * 0.12); m.rotation.set(i, i * 2, 0) })
     more(soles, {u: s.ball.u, y: 0.03, v: s.ball.v}, 0.5)
-    for (const m of s.men) { if (!gate) more(soles, {u: m.u, y: 0.03, v: m.v}, 1); if (m.alone > 0) { const p = {u: m.u, y: gate ? 2.62 : 0.04, v: gate ? 4.28 : m.v}; more(free, p, 0.95, 0, 0, o.accent, 1.1); more(free, p, 0.95 + 1.5 * m.alone, 0, 0, o.accent, 0.35 + 0.5 * m.alone) } }
+    for (const m of s.men) { if (!gate) more(soles, {u: m.u, y: 0.03, v: m.v}, 1); if (m.alone > 0) { const p = {u: m.u, y: gate ? 2.215 : 0.04, v: gate ? 4.33 : m.v}, k = gate ? 0.62 : 0.95; more(free, p, k, 0, 0, o.accent, 1.1); more(free, p, k + (gate ? 0.8 : 1.5) * m.alone, 0, 0, o.accent, 0.35 + 0.5 * m.alone) } }
     for (const c of f.cast) if (c.who === 'steward') more(soles, {...c.at, y: 0.03}, 1)
     s.path.forEach((p, i) => { if (i < 11) more(dots, p, 0.13 + 0.008 * i, 0, 0, s.bad ? o.warn : '#ffffff', 0.55 + 0.045 * i) })
-    if (s.land) { const p = {...s.land, y: gate ? 2.64 : 0.045}; more(spot, p, 0.95, 0, 0, s.bad ? o.warn : '#ffffff', 1); more(spot, p, 0.42, 0, 0, s.bad ? o.warn : '#ffffff', 0.9) }
+    if (s.land) { const p = {...s.land, y: gate ? 2.225 : 0.045, v: gate ? 4.33 : s.land.v}; more(spot, p, gate ? 0.62 : 0.95, 0, 0, s.bad ? o.warn : '#ffffff', 1); more(spot, p, gate ? 0.28 : 0.42, 0, 0, s.bad ? o.warn : '#ffffff', 0.9) }
     if (!gate) end.update({lift: [s.roar, s.goal ? 1 : s.roar * 0.8, s.roar], roar: s.roar, wait: null, dim: false, drum: 0, showDrum: false, t: f.t, still: f.still})
     sent(dots, spot, free, soles)
   }
@@ -159,7 +160,7 @@ export function createHands(o: {
     if (s.phase === 'near' && s.v === 'first') more(about, {u: s.dog.u, y: 0.035, v: s.dog.v}, 1.9 + 0.7 * s.fear + (back && !f.still ? 0.08 * Math.sin(f.t * 9) : 0), 0, 0, back ? o.warn : s.body === 'unsure' ? o.chalk : o.accent, 1)
     if (s.phase === 'hand') { const h = f.hero.pose.reachR; if (h) { more(good, h, 0.46, Math.PI * 0.45, 0, o.chalk, 0.9); more(good, h, 0.46 * (1 - 0.75 * s.held) + 0.06, Math.PI * 0.45, 0, o.accent, 1) } }
     if (s.zone) more(good, {u: s.zone.u, y: s.zone.y, v: s.dog.v - 0.3}, 0.27 + (f.still ? 0 : 0.03 * Math.sin(f.t * 4)), 0, 0, o.chalk, 1)
-    brush.visible = !!s.brush && !!brush.userData.in; if (s.brush) { brush.position.set(-s.brush.u, Math.max(0.52, s.brush.y), s.dog.v - 0.02); brush.rotation.set(0, Math.PI / 2, 0) }
+    brush.visible = !!s.brush && !!brush.userData.in; if (s.brush) { brush.position.set(-s.brush.u, PEN.back, s.dog.v); brush.rotation.set(0, Math.PI / 2, 0) }
     // the lead hangs between his hand and the collar, and never pulls tight
     if (s.lead > 0.05) { const c: L3 = {u: s.dog.u - Math.sin(s.dog.face) * 0.26, y: 0.52, v: s.dog.v + Math.cos(s.dog.face) * 0.26}, h: L3 = {u: -hand.x, y: hand.y, v: hand.z}, N = 11, pt = (k: number): L3 => { const p = mix(h, c, k); return {...p, y: p.y - 0.17 * 4 * k * (1 - k)} }
       if (hand.lengthSq()) for (let i = 0; i < Math.floor(N * s.lead); i++) { const a = pt(i / N), b = pt((i + 1) / N), dx = -(b.u - a.u), dy = b.y - a.y, dz = b.v - a.v, L = Math.hypot(dx, dy, dz); more(leash, mix(a, b, 0.5), [0.014, 0.014, L * 1.05], Math.atan2(dx, dz), 0, undefined, 1, -Math.asin(dy / Math.max(1e-4, L))) } }

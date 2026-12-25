@@ -16,6 +16,7 @@ import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import {folkAt, type LevelFolk, type LevelScene} from '@/lib/life/hood/acts3d/level'
 import type {ArenaFrame} from '@/lib/life/hood/acts3d/types'
 import {GAIN} from './film'
+import {shoemaker} from './set'
 import type {ActPicture, PictureKit} from './plugs'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
@@ -65,10 +66,8 @@ export function drawLevel(o: PictureKit): ActPicture {
 
   /* ─── the people, their feet and their shoes ─── */
   const folk = crowd(G, lite ? 56 : 92, {step: true, up: true}), under = shades(lite ? 150 : 230, G, 'feet'), long = shades(lite ? 34 : 60, day, 'long-shade'), feet: (Feet | null)[] = [null, null, null, null]
-  const half = (r: number, sx: number, sy: number, sz: number, z: number, c: string) => part(new THREE.SphereGeometry(r, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2).scale(sx, sy, sz).translate(0, 0.022, z), c)
-  const sole = (c: string) => { const s = new THREE.Shape(); s.moveTo(-0.034, -0.14); s.quadraticCurveTo(0, -0.16, 0.034, -0.14); s.quadraticCurveTo(0.03, -0.03, 0.049, 0.06); s.quadraticCurveTo(0.048, 0.155, 0, 0.158); s.quadraticCurveTo(-0.048, 0.155, -0.049, 0.06); s.quadraticCurveTo(-0.03, -0.03, -0.034, -0.14); return part(new THREE.ExtrudeGeometry(s, {depth: 0.024, bevelEnabled: false, curveSegments: 3}).rotateX(-Math.PI / 2), c) }
-  /** a shoe, its toe to −z as the walkers' are: heel, toe, the tongue and the neck a trouser goes into */
-  const shoe = (upper: string, below: string, lace: string) => built(sole(below), half(0.05, 0.94, 1.15, 1.5, -0.075, upper), half(0.05, 0.82, 1.7, 1.35, 0.068, upper), part(new THREE.CylinderGeometry(0.036, 0.046, 0.075, 9, 1).translate(0, 0.085, 0.062), upper), ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.05, 0.007, 0.012).rotateX(0.5).translate(0, 0.088 - 0.012 * i, -0.012 - 0.026 * i), lace)))
+  /** a shoe, its toe to −z as the walkers' are (`set.ts`, one shoe for every act) */
+  const {half, shoe} = shoemaker(part, built)
   // (the crowd's take their colour from the place: a light upper, a dark sole of the same)
   const shoes = inst(shoe('#ffffff', '#5a5a5a', '#c9c9c9'), o.paint, lite ? 76 : 136, 'shoes', G, true), gHis = shoe(HIS.upper, HIS.sole, HIS.lace), his = inst(gHis, o.paint, 6, 'his-shoes', G), held = mk(gHis, o.paint, 'his-shoe', G)
   const sock = inst(built(half(0.05, 1.02, 1.25, 1.75, -0.05, LOOK.paper), half(0.05, 0.95, 1.9, 1.45, 0.062, LOOK.paper)), o.paint, 1, 'sock', G)

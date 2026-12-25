@@ -22,7 +22,7 @@ const RUST = '#8a5236', RUST_DARK = '#5d3826', IRON = '#8b9298'
 const OUT = 0.05
 /** where each thing lies once it is on the friend's blanket (or before it leaves it) */
 const PILE: Partial<Record<JobId, {at: L3; yaw: number; pitch: number}>> = {
-  seat: {at: {u: -0.62, y: 0.2, v: 1.98}, yaw: 0.35, pitch: 0}, clock: {at: {u: -1.12, y: 0.27, v: 2.26}, yaw: -0.2, pitch: 0.22}, bell: {at: {u: -0.42, y: 0.12, v: 1.62}, yaw: 0.5, pitch: 0},
+  seat: {at: {u: -0.62, y: 0.2, v: 1.98}, yaw: 0.35, pitch: 0}, clock: {at: {u: -1.12, y: 0.27, v: 2.26}, yaw: -0.2, pitch: 0.22}, /* on its side, the bracket under it: standing on its lip it looked hung on the air */ bell: {at: {u: -0.42, y: 0.145, v: 1.56}, yaw: 0.5, pitch: 1.5},
   rail: {at: {u: -0.92, y: 0.06, v: 2.36}, yaw: 0.05, pitch: 1.5}, board: {at: {u: -1.0, y: 0.04, v: 1.86}, yaw: 0.25, pitch: 0},
 }
 const palm = new THREE.Vector3(), way = new THREE.Vector3(), white = '#ffffff'

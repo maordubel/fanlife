@@ -26,6 +26,19 @@ export function rigFor(model: THREE.Object3D, scene: THREE.Object3D): Rig | null
   const b: Record<string, THREE.Object3D> = {}; model.traverse(o => { if ((o as THREE.Bone).isBone) b[o.name] ??= o }); r.hands = handsOf(b, A); return r
 }
 const thigh = new THREE.Vector3(), f = new THREE.Vector3(), p = new THREE.Vector3()
+const ahead = new THREE.Vector3(), under = new THREE.Vector3()
+/** one hand in another's, two people walking side by side: the arms hang to it, the palm of the grown one (`over`) faces back and
+ *  closes on it, the other one's faces forward inside. `to` (the body's own space) moves to its side of the two palms. */
+export function handInHand(r: Rig, s: Side, to: V3, over: boolean, turn: THREE.Quaternion): void {
+  ahead.subVectors(to, r.j[('upperarm_' + s) as 'upperarm_l'].p).normalize(); under.set(over ? -signOf(s) * 0.35 : signOf(s) * -0.35, 0, over ? -1 : 1)
+  handTurn(turn, r.A, s, ahead, under); to.z += (over ? 0.021 : -0.017) * r.A.k
+}
+/** a hand laid on a table, a counter, a set: the fingers away from him and flat, the palm down on the wood (`to`, the body's own space) */
+/** `up`: the hand is under what it carries, the palm up and the fingers forward along its bottom */
+export function flatHand(r: Rig, s: Side, to: V3, turn: THREE.Quaternion, up = false): void {
+  ahead.subVectors(to, r.j[('upperarm_' + s) as 'upperarm_l'].p).setY(0); if (ahead.lengthSq() < 1e-6) ahead.set(0, 0, 1)
+  ahead.normalize(); if (up) { ahead.x *= 0.4; ahead.y = 0.12 } else ahead.y = -0.18; handTurn(turn, r.A, s, ahead, under.set(0, up ? 1 : -1, 0))
+}
 /** a hand laid on his own thigh where the thigh is now: the wrist, the elbow's way and the hand's turn */
 export function lapAim(r: Rig, s: Side, at: V3, pole: V3, turn: THREE.Quaternion): void {
   const H = r.j[('thigh_' + s) as 'thigh_l'].p, K = r.j[('calf_' + s) as 'calf_l'].p, k = r.A.k, d = signOf(s)

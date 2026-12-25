@@ -102,7 +102,7 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
   const e = setOf(d.kind) || d.kind === 'carry' ? null : o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
   const heroNow = e && k < 1 ? {...hero, at: {u: e.from.u + (hero.at.u - e.from.u) * k, y: hero.at.y, v: e.from.v + (hero.at.v - e.from.v) * k}, face: Math.atan2(-(hero.at.u - e.from.u), hero.at.v - e.from.v || 1e-3), pose: {speed: e.k < 1 ? 1.6 : 0}} : hero
   const shaken: ArenaCam = {...cam, at: {u: cam.at.u + o.shake.u, y: cam.at.y + o.shake.y, v: cam.at.v}, rate: e && e.k < 1 ? 2.6 : cam.rate}, lens = o.film ? framed(o.film, o.aspect, o.center) : shaken
-  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, ...(goesUnknown(s) ? {plain: true} : {}), cast: d.cast(s, inFilm), scene: d.scene(s), fx: fxAlive(s), t: s.t, ...(o.film && o.filmT !== undefined ? {filmT: o.filmT} : {}), still: o.still, ...(o.hold ? {hold: o.hold} : {}), ...(d.clock ? {clock: d.clock(s)} : {})}
+  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, ...(goesUnknown(s) ? {plain: true} : {}), cast: d.cast(s, inFilm), scene: d.scene(s), fx: fxAlive(s), t: s.t, ...(o.film && o.filmT !== undefined ? {filmT: o.filmT} : {}), ...(s.done && (o.film || o.still) && o.filmT === undefined ? {last: true as const} : {}), still: o.still, ...(o.hold ? {hold: o.hold} : {}), ...(d.clock ? {clock: d.clock(s)} : {})}
 }
 
 /* ─────────── where an act is played ─────────── */

@@ -6,8 +6,11 @@
  * move. A good one is a chance; three in a row and the whole end is up. The last one is a goal, and he is the one person in
  * the ground who does not see it: he is already looking for the other ball (a true story, of another boy, in another town).
  *
- *   gate    outside the wall: it came over, and they are waiting for it on the steps on the other side. A steward walks along
- *           the wall. Only the man he has just passed is free: it goes behind his back, or it comes back down to him.
+ *   gate    outside the wall of the practice ground: it came over, and three of the team stand on their steps behind it, seen
+ *           from the waist up, and ask for it with both arms. A steward walks along the wall. Only the man he has just passed
+ *           is free: it goes behind his back, or it comes back down to him. Nobody scores here: the last one is a thank you.
+ *           (owner, 25.12.2026: "the picture had nothing to do with the game". The steps were higher than the wall, so whoever
+ *           waited for the ball could not be seen, and somebody had drawn a goal on the wall to shoot at.)
  */
 import type {ActCue} from '../acts/acts'
 import type {ActId} from '../story/script/types'
@@ -15,7 +18,7 @@ import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDe
 
 export const BALL_BACK = 'ball-back' as unknown as ActId
 /** the line, the part of the pitch they move in, how long one of them is alone, and what counts as in his hands */
-export const TOSS = {line: 1, v0: 3.4, v1: 9.6, uMax: 2.7, freeS: 2.7, gapS: 0.8, quick: 2.6, near: 0.62, reach: 1.25, limitS: 54, balls: 9, hands: {u: 0.02, y: 1.18, v: 0.34}, g: 9.8, wallV: 4.2, wallY: 2.52, stepY: 1.35, stepV: 5.3, /** the steward's walk under the wall, what he stands at its end before he turns, and how long a man is behind his back */ beat: {v: 3.75, uMax: 1.72, standS: 0.75, speed: 0.8, run: 3, freeS: 2}} as const
+export const TOSS = {line: 1, v0: 3.4, v1: 9.6, uMax: 2.7, freeS: 2.7, gapS: 0.8, quick: 2.6, near: 0.62, reach: 1.25, limitS: 54, balls: 9, hands: {u: 0.02, y: 1.18, v: 0.34}, g: 9.8, wallV: 4.2, wallY: 2.3, stepY: 1.5, stepV: 4.92, /** the steward's walk under the wall, what he stands at its end before he turns, and how long a man is behind his back */ beat: {v: 3.75, uMax: 1.72, standS: 0.75, speed: 0.8, run: 3, freeS: 2}} as const
 export type Man = {u: number; v: number; y: number; tu: number; tv: number; ours: boolean; run: number; /** which of ours he keeps close to */ on: number}
 export type TossS = Act3dState & {kind: 'toss'; v: 'pitch' | 'gate'; men: Man[]; free: number; freeAt: number; phase: 'in' | 'held' | 'fly' | 'after' | 'end'; phaseT: number; heldAt: number; draw: {x: number; y: number; aspect: number} | null; pull: {u: number; v: number} | null
   ball: L3; flight: {from: L3; to: L3; T: number; t0: number; up: number; short: boolean; /** it left his hands while the steward could see where it goes */ seen: boolean} | null; got: number | null; given: number; good: number; exact: number; quickN: number; chain: number; best: number; lost: number; roar: number; goal: boolean; call: ActCall | null; inFrom: L3; /** the man under the wall, and whether it came down to him */ guard: {u: number; dir: 1 | -1; /** at the end of his walk: how long he has stood there */ stood: number} | null; took: boolean; next: () => number}
@@ -80,9 +83,9 @@ export function tossStep(s: TossS, dt: number): ActCue[] {
     // nobody up there put a hand out while he was looking: down it comes, into his
     if (s.took && s.guard) { const k = clamp(s.phaseT / 0.7), a = s.inFrom; s.ball = {u: lerp(a.u, s.guard.u, k), y: lerp(a.y, 1.15, k) + 2.8 * k * (1 - k), v: lerp(a.v, TOSS.beat.v - 0.32, k)} }
     if (s.got !== null && s.v === 'pitch') { const m = s.men[s.got]!, k = clamp((s.phaseT - 0.25) / 0.8); s.ball = {u: lerp(m.u, m.u > 0 ? 7 : -7, k * k), y: k > 0 ? 0.12 : 1, v: lerp(m.v, 13, k)} } else if (s.got !== null) { const m = s.men[s.got]!; s.ball = {u: m.u, y: m.y + 1.5, v: m.v - 0.25} }
-    if (s.goal && s.phaseT > 1.15) { go(s, 'end'); say(s, 'goalback', true); ev.push('crowd-roar', 'horn'); burst(s, 'confetti', {u: 0, y: 2.4, v: 3}, 30) }
-    else if (!s.goal && s.phaseT > 1.25) { if (s.t >= s.limit || s.given >= TOSS.balls) { go(s, 'end'); ev.push('whistle') } else { const u = (s.next() - 0.5) * 3.6, v = 3.4 + s.next() * 2; s.inFrom = s.took && s.guard ? {u: s.guard.u, y: 0.12, v: 3.1} : {u, y: 0.12, v: s.v === 'gate' ? 2.9 : v}; s.got = null; s.took = false; go(s, 'in'); ev.push('kick') } } }
-  if (s.phase === 'held' && s.t >= s.limit + 5) { go(s, 'end'); ev.push('whistle') }
+    if (s.goal && s.phaseT > 1.15) { const gate = s.v === 'gate'; go(s, 'end'); say(s, gate ? 'thanks' : 'goalback', true); ev.push(...(gate ? ['clap' as const, 'crowd-murmur' as const] : ['crowd-roar' as const, 'horn' as const])); if (!gate) burst(s, 'confetti', {u: 0, y: 2.4, v: 3}, 30) }
+    else if (!s.goal && s.phaseT > 1.25) { if (s.t >= s.limit || s.given >= TOSS.balls) { go(s, 'end'); ev.push(s.v === 'gate' ? 'clap' : 'whistle') } else { const u = (s.next() - 0.5) * 3.6, v = 3.4 + s.next() * 2; s.inFrom = s.took && s.guard ? {u: s.guard.u, y: 0.12, v: 3.1} : {u, y: 0.12, v: s.v === 'gate' ? 2.9 : v}; s.got = null; s.took = false; go(s, 'in'); ev.push('kick') } } }
+  if (s.phase === 'held' && s.t >= s.limit + 5) { go(s, 'end'); ev.push(s.v === 'gate' ? 'clap' : 'whistle') }
   if (s.phase === 'end' && s.phaseT > 2.2) { s.done = true; ev.push('objective') }
   return ev
 }
@@ -116,22 +119,27 @@ export const tossStars = (s: TossS): Stars => capped(s, (s.good >= 6 && s.lost <
 
 export const TOSS_DEF: Act3dDef<TossS> = {
   kind: 'toss', start: o => tossStart(o), step: tossStep, input: tossInput, tap: tossTap, stars: tossStars,
-  result: s => resultOf(tossStars(s), {'act:ball:good': s.good, 'act:ball:goal': s.goal, 'crew:ball:quick': s.quickN}),
-  words: s => ({goal: `story.act3d.toss.goal.${s.phase === 'end' ? (s.goal ? 'goal' : 'done') : s.v === 'gate' ? (alone(s, s.free) > 0 ? 'gate' : 'gate.wait') : alone(s, s.free) > 0 ? 'free' : 'wait'}`, hint: `story.act3d.toss.hint${s.v === 'gate' ? '.gate' : ''}`}),
+  result: s => resultOf(tossStars(s), {'act:ball:good': s.good, 'act:ball:goal': s.goal && s.v === 'pitch', 'crew:ball:quick': s.quickN}),
+  words: s => ({goal: `story.act3d.toss.goal.${s.phase === 'end' ? (s.v === 'gate' ? 'gate.end' : s.goal ? 'goal' : 'done') : s.v === 'gate' ? (alone(s, s.free) > 0 ? 'gate' : 'gate.wait') : alone(s, s.free) > 0 ? 'free' : 'wait'}`, hint: `story.act3d.toss.hint${s.v === 'gate' ? '.gate' : ''}`}),
   say: s => (s.t < 2.6 ? {key: `story.act3d.toss.say.${s.v}`, who: 'neighbour'} : s.took && s.phase === 'after' ? {key: 'story.act3d.toss.say.steward', who: 'steward'} : null),
   meter: s => clamp(s.t / s.limit), plane: () => null, score: s => s.good, clock: s => (s.v === 'gate' ? 16 * 60 + 30 : 17 * 60 + 20),
   scene: s => { const a = s.pull ? arc(s, s.pull) : null; return {k: 'toss', v: s.v, ball: {...s.ball}, roar: s.roar, men: s.men.map((m, i) => ({u: m.u, v: m.v, y: m.y, ours: m.ours, alone: alone(s, i)})), path: a ? Array.from({length: 11}, (_, i) => onArc(a, (i + 1) / 11)) : [], land: a ? {...a.to} : null, bad: !!a?.short, goal: s.phase === 'end' && s.goal} },
-  hero: s => { const up = !!s.pull, k = s.phase === 'fly' ? clamp((s.t - (s.flight?.t0 ?? s.t)) / 0.25) : 0, b = s.ball, hold = s.phase === 'held' || (s.phase === 'in' && s.phaseT > 0.55), end = s.phase === 'end'
+  hero: s => { const up = !!s.pull, k = s.phase === 'fly' ? clamp((s.t - (s.flight?.t0 ?? s.t)) / 0.25) : 0, b = s.ball, hold = s.phase === 'held' || (s.phase === 'in' && s.phaseT > 0.55), end = s.phase === 'end', back = end && s.goal && s.v === 'pitch', over = end && s.v === 'gate'
     // at the goal he has his back to it: there is another ball by the boards
-    return {at: {u: end && s.goal ? 1.15 : 0, y: 0, v: end && s.goal ? -0.7 : 0}, face: end && s.goal ? Math.PI * 0.86 : s.pull ? -Math.atan2(s.pull.u, s.pull.v) * 0.8 : 0, pose: {speed: 0, lean: up ? -0.16 : k > 0 && k < 1 ? 0.22 : 0, effort: up ? 0.5 : 0, mood: end ? (s.goal ? 'surprised' : 'smile') : 'neutral', crouch: end && s.goal && s.phaseT < 0.9 ? 0.7 : 0, celebrate: end && s.goal && s.phaseT > 1.1,
+    return {at: {u: back ? 1.15 : 0, y: 0, v: back ? -0.7 : 0}, face: back ? Math.PI * 0.86 : s.pull ? -Math.atan2(s.pull.u, s.pull.v) * 0.8 : 0, pose: {speed: 0, lean: up ? -0.16 : k > 0 && k < 1 ? 0.22 : 0, effort: up ? 0.5 : 0, mood: back ? 'surprised' : over ? 'laugh' : end ? 'smile' : 'neutral', gesture: over ? 'wave' : null, crouch: back && s.phaseT < 0.9 ? 0.7 : 0, celebrate: back && s.phaseT > 1.1,
       ...(hold ? {grip: 0.4, reachR: {u: b.u + 0.12, y: b.y, v: b.v - 0.02}, reachL: {u: b.u - 0.12, y: b.y, v: b.v - 0.02}} : k > 0 && k < 1 ? {reachR: {u: 0.14, y: 1.45, v: 0.5}, reachL: {u: -0.14, y: 1.45, v: 0.5}} : {})}} },
-  cast: s => { const out: (ArenaActor & {who: string})[] = s.men.map((m, i) => { const wave = alone(s, i) > 0.1, moving = m.run > 0, got = s.got === i && s.phase === 'after'
-    return {who: m.ours ? `man:${i}` : `man:${i}`, at: {u: m.u, y: m.y, v: m.v}, face: moving && !wave ? -Math.atan2(m.tu - m.u, m.tv - m.v) : Math.PI + Math.atan2(-m.u, m.v) * 0.6, pose: {speed: m.run, effort: moving ? 0.4 : 0, gesture: wave && !got ? 'wave' : null, mood: got ? 'laugh' : 'neutral', celebrate: s.phase === 'end' && s.goal && m.ours, /* whoever marks a man stands low, his arms wide */ ...(!m.ours && !moving && s.phase !== 'end' ? {crouch: 0.3, lean: 0.12, reachR: {u: m.u + 0.5, y: m.y + 1.08, v: m.v - 0.2}, reachL: {u: m.u - 0.5, y: m.y + 1.08, v: m.v - 0.2}} : {})}} })
+  cast: s => { const gate = s.v === 'gate', out: (ArenaActor & {who: string})[] = s.men.map((m, i) => { const wave = alone(s, i) > 0.1, moving = m.run > 0, got = s.got === i && s.phase === 'after', end = s.phase === 'end'
+    // at the wall they face him, and what they do with their arms is the whole game: both up, high and wide, he throws to this one
+    // (that is seen over the top of a wall and on a small glass, where one waving hand is not); the others lean and wait
+    const face = moving && !wave ? -Math.atan2(m.tu - m.u, m.tv - m.v) : Math.PI + Math.atan2(-m.u, m.v) * 0.6, sway = 0.09 * Math.sin(s.t * 7 + i), up = (o: number, y: number, v: number) => ({reachR: {u: m.u - o, y: m.y + y, v: m.v + v}, reachL: {u: m.u + o, y: m.y + y, v: m.v + v}})
+    const arms: Partial<ArenaActor['pose']> = got ? {grip: 0.4, ...up(0.12, 1.5, -0.27)} : end ? {} : wave && gate ? up(0.36 + sway, 1.94, -0.1) : gate ? up(0.3, 1.02, -0.3) : {}
+    return {who: `play:${i}`, at: {u: m.u, y: m.y, v: m.v}, face, pose: {speed: m.run, effort: moving ? 0.4 : 0, lean: gate && !wave && !got && !end ? 0.14 : 0, gesture: (wave && !got && !gate) || (gate && end && i === 1) ? 'wave' : null, mood: got || (gate && end) ? 'laugh' : wave ? 'smile' : 'neutral', celebrate: end && (s.goal || (gate && s.good > 1)) && m.ours && !(gate && i === 1), ...arms, /* whoever marks a man stands low, his arms wide */ ...(!m.ours && !moving && s.phase !== 'end' ? {crouch: 0.3, lean: 0.12, reachR: {u: m.u + 0.5, y: m.y + 1.08, v: m.v - 0.2}, reachL: {u: m.u - 0.5, y: m.y + 1.08, v: m.v - 0.2}} : {})}} })
     // the man under the wall: his back is the whole game. With the ball in his arms he looks at the one who threw it
     const g = s.guard; if (g) { const has = s.took && s.phase === 'after' && s.phaseT > 0.55, chase = !!s.flight?.seen || (s.took && !has), b = s.ball, to = s.flight?.seen ? s.flight.to.u : b.u, moves = s.phase !== 'end' && !has && (chase ? Math.abs(to - g.u) > 0.05 : !g.stood), walks = moves || !!g.stood, dir = chase ? Math.sign(to - g.u) || 1 : g.dir
       out.push({who: 'steward', at: {u: g.u, y: 0, v: TOSS.beat.v}, face: walks ? (-Math.PI / 2) * dir : Math.PI, pose: {speed: moves ? (chase ? TOSS.beat.run : TOSS.beat.speed) : 0, mood: has ? 'proud' : 'neutral', ...(has ? {grip: 0.4, reachR: {u: b.u - 0.12, y: b.y, v: b.v + 0.02}, reachL: {u: b.u + 0.12, y: b.y, v: b.v + 0.02}} : {})}}) }
     return out },
   cam: (s, aspect) => { const tall = aspect < 1, a = s.pull?.u ?? 0
+    if (s.phase === 'end' && s.v === 'gate') return {at: {u: 1.05, y: 1.3, v: -2.2}, look: {u: -0.05, y: 1.95, v: 4.2}, fov: tall ? 58 : 44, rate: 3}
     if (s.phase === 'end') return s.goal ? {at: {u: 1.5, y: 1.35, v: -3.1}, look: {u: 0.75, y: 1.45, v: 2.2}, fov: tall ? 56 : 42, rate: 3} : {at: {u: 1.1, y: 1.5, v: 2.7}, look: {u: 0, y: 1.05, v: 0}, fov: tall ? 50 : 38, rate: 3}
-    return s.v === 'gate' ? {at: {u: 0.55 + a * 0.08, y: 1.75, v: -3.3}, look: {u: a * 0.25, y: 2.0, v: 4.2}, fov: tall ? 60 : 46, rate: 4} : {at: {u: 0.5 + a * 0.12, y: 2.75, v: -3.0}, look: {u: a * 0.35, y: 0.9, v: 5.6}, fov: tall ? 60 : 46, rate: 4} },
+    return s.v === 'gate' ? {at: {u: 0.42 + a * 0.08, y: 1.85, v: -2.9}, look: {u: 0.05 + a * 0.2, y: 1.95, v: 4.2}, fov: tall ? 56 : 44, rate: 4} : {at: {u: 0.5 + a * 0.12, y: 2.75, v: -3.0}, look: {u: a * 0.35, y: 0.9, v: 5.6}, fov: tall ? 60 : 46, rate: 4} },
 }

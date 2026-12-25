@@ -220,8 +220,8 @@ function hero(s: HushS): Actor {
   const pose: FacePose = {speed: 0, mood: happy, lookY: f.lookY + 0.035 * shake, lookDown: clamp(f.lookDown + 0.14 * gulp, -0.5, 0.7), eyeX: clamp(s.trem * 1.1 * Math.sin(s.t * 21), -1, 1), eyeY: -0.3 * gulp, speak: talk, effort: s.trem > 0.25 || (s.on && s.show > 0.5) ? 0.65 : 0.1, lean: 0.03 + 0.03 * s.turn, grip: 0.35 + 0.5 * s.trem}
   const at = {...H.at}; let face = f.face
   // his hands lie flat and apart on the table, where she can see them: nothing in his body may be read a second way (rule life-mini-games-hand 42)
-  if (s.v === 'kitchen') { pose.reachL = p3(-0.03, 0.765, 0.38); pose.reachR = p3(0.43, 0.765, 0.38); pose.grip = 0.15 + 0.3 * s.trem }
-  if (s.v === 'board') { const run = end === 'gap' ? smooth((s.pt - 1.3) / 1.1) : 0; pose.knees = run < 0.05; pose.crouch = run < 0.05 ? 1 : 0.35; if (run > 0) { at.v = -1.0 * run; at.u = lerp(0.25, 0.34, run); face = lerp(face, Math.PI, run); pose.speed = 1.7 * Math.sin(Math.PI * clamp(run)) } else if (end === 'ball' && s.pt > RULE.say) { pose.reachL = p3(0.01, 0.47, 0.3); pose.reachR = p3(0.27, 0.47, 0.3); pose.grip = 0.25 } else { /* both hands on the knee that is up, his own */ pose.reachR = p3(0.33, 0.47, 0.32); pose.reachL = p3(0.27, 0.46, 0.28); pose.grip = 0.35 } }
+  if (s.v === 'kitchen') { pose.reachL = p3(-0.03, 0.765, 0.38); pose.reachR = p3(0.43, 0.765, 0.38); pose.grip = 0.15 + 0.3 * s.trem; /* his eyes go up to her, his chin does not */ pose.lookDown = Math.max(-0.22, pose.lookDown ?? 0) }
+  if (s.v === 'board') { const run = end === 'gap' ? smooth((s.pt - 1.3) / 1.1) : 0; pose.knees = run < 0.05; pose.crouch = run < 0.05 ? 1 : 0.35; if (run > 0) { at.v = -1.0 * run; at.u = lerp(0.25, 0.34, run); face = lerp(face, Math.PI, run); pose.speed = 1.7 * Math.sin(Math.PI * clamp(run)) } else if (end === 'ball' && s.pt > RULE.say) { pose.reachL = p3(0.035, 0.49, 0.3); pose.reachR = p3(0.245, 0.49, 0.3); pose.grip = 0.12 } else { /* both hands on the knee that is up, one over the other (measured on the body, 25.12.2026: they hung before his lap) */ pose.reachR = p3(0.17, 0.53, 0.19); pose.reachL = p3(0.09, 0.5, 0.25); pose.grip = 0; pose.flat = true } }
   if (s.v === 'dad') { pose.reachR = p3(0.43, 0.66 - 0.05 * s.show + 0.006 * shake, 0.2); pose.grip = s.phase === 'seen' ? 0 : 0.9 * (1 - 0.5 * s.show) }
   if (s.v === 'ofir') { if (end === 'ball' && s.pt < 0.9) pose.gesture = 'kick'; if (s.phase === 'seen') pose.lean = 0.12 }
   if (s.v === 'scarf') { const laid = laidOf(s), hem = p3(0.39, 0.9, 0.16); pose.reachR = laid > 0 && laid < 1 ? mix(hem, p3(0.03, 0.8, 0.6), smooth(laid * 1.4)) : laid >= 1 ? p3(0.12, 0.78, 0.4) : hem; pose.reachL = p3(0.12, 0.775, 0.34); pose.grip = 0.8 }
@@ -252,7 +252,7 @@ function cast(s: HushS): (Actor & {who: string})[] {
     if (end === 'ball') { a.pose.mood = 'warm'; if (k < 0.6) { a.pose.reachL = p3(-0.12, 0.2 + 0.4 * k, 0.32); a.pose.reachR = p3(0.06, 0.2 + 0.4 * k, 0.32) } }
     if (s.phase === 'quiet') { a.pose.mood = 'proud'; a.pose.lookY = 0; a.pose.lookDown = 0.55; a.pose.reachR = p3(-0.17, 0.24, 0.32); a.pose.grip = 0.3 }
     const both: (Actor & {who: string})[] = [{who: P.who, ...a}]
-    if (s.phase === 'seen') { a.pose.lookDown = -0.5; a.pose.mood = late < 0.7 ? 'surprised' : 'worried'; both.push({who: 'steward', at: p3(0.3, 0, -1.75), face: 0.1, pose: {speed: 0, mood: late > 0.8 ? 'warm' : 'neutral', lookDown: 0.5, lookY: 0.1, lean: 0.14, speak: talk, reachR: p3(0.62, 1.5, -1.2), grip: 0.7}}) }
+    if (s.phase === 'seen') { a.pose.lookDown = -0.5; a.pose.mood = late < 0.7 ? 'surprised' : 'worried'; both.push({who: 'steward', at: p3(0.3, 0, -1.75), face: 0.1, pose: {speed: 0, mood: late > 0.8 ? 'warm' : 'neutral', lookDown: 0.5, lookY: 0.1, lean: 0.14, speak: talk, reachR: p3(0.6, 1.42, -1.3), grip: 0.7}}) }
     return both
   }
   if (s.v === 'dad') {

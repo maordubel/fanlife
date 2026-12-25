@@ -85,7 +85,9 @@ export function underSleeve(skin: THREE.BufferGeometry, names: readonly string[]
   // the cuff's shortest reach along the arm: the sleeve's lowest ring, read on the points that hang round the arm's far half
   for (const s of sides) { const far: number[] = []; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).sub(s.p); const t = v.dot(s.ax); if (t > s.L * 0.3 && v.addScaledVector(s.ax, -t).length() < 0.14 * scale) far.push(t) } far.sort((a, b) => a - b); s.end = far.length ? far[Math.floor(far.length * 0.9)]! - s.L * 0.1 : 0 }
   const hid = new Uint8Array(Q.count)
-  for (let i = 0; i < Q.count; i++) for (const s of sides) { v.fromBufferAttribute(Q, i); if (space) v.applyMatrix4(space); v.sub(s.p); const t = v.dot(s.ax); if (t > -0.06 * scale && t < s.end && v.addScaledVector(s.ax, -t).length() < 0.1 * scale) hid[i] = 1 }
+  for (let i = 0; i < Q.count; i++) for (const s of sides) { v.fromBufferAttribute(Q, i); if (space) v.applyMatrix4(space); v.sub(s.p); const t = v.dot(s.ax); if (t > -0.06 * scale && t < s.end && v.addScaledVector(s.ax, -t).length() < 0.1 * scale) hid[i] = 1
+    // and his shoulder blades: with both arms up they came out through the back of the shirt
+    v.fromBufferAttribute(Q, i); if (space) v.applyMatrix4(space); if (v.z < s.p.z && v.y < s.p.y + 0.03 * scale && v.y > s.p.y - 0.35 * scale && v.x * Math.sign(s.p.x) > 0 && Math.abs(v.x) < Math.abs(s.p.x) + 0.02 * scale) hid[i] = 1 }
   const I = skin.index, keep: number[] = []; for (let i = 0; i < I.count; i += 3) { const a = I.getX(i), b = I.getX(i + 1), c = I.getX(i + 2); if (!(hid[a] && hid[b] && hid[c])) keep.push(a, b, c) }
   const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(skin.attributes)) g.setAttribute(n, a); g.morphAttributes = skin.morphAttributes; g.morphTargetsRelative = skin.morphTargetsRelative; g.setIndex(keep); return g
 }

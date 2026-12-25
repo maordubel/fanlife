@@ -86,7 +86,7 @@ export function createTailor(t: Tailor) {
       if (o.shoe && short && (o.shoe.cut === 'high' || o.shoe.cut === 'boot')) for (const s of [0, 1] as const) add(once(`${who}|ankle|${s}`, () => ankle(body, s, t.lite)), topMat({...o, top: {...o.top, b: o.shoe.cut === 'boot' ? o.shoe.b : o.shoe.a}}, plain, 1, true), 'outfit_ankle')
       if (legs && !skirted && (bare || !short)) for (const m of meshes) if (m.name === 'Shoes') m.geometry = once(`${who}|low|${short}|${m.geometry.uuid}`, () => lowShoes(m, body, space.copy(inv).multiply(m.matrixWorld), short ? 0.1 : 0.14))!
       if (legs && skirted) add(once(`${who}|skirt`, () => skirt(body, t.lite)), legMat(o, plain, 0), 'outfit_skirt')
-      const p = add(once(`${who}|pieces|${o.top.cut}|${jersey || shirt}|${o.pieces.map(q => q.id + q.a + q.b).join('|')}`, () => sewPieces(body, o, tone, t.lite, jersey || shirt)), pieceMat, 'outfit_pieces')
+      const p = add(once(`${who}|pieces|${o.top.cut}|${jersey || shirt}|${o.pieces.map(q => q.id + q.a + q.b + (q.id === 'newspaper' ? o.bottom.a : '')).join('|')}`, () => sewPieces(body, o, tone, t.lite, jersey || shirt)), pieceMat, 'outfit_pieces')
       if (o.hatPrint) add(once(`${who}|bucket`, () => bucketHat(body)), hatMat(o.hatPrint), 'outfit_hat')
       if (head && hs !== 1) { head.scale.setScalar(hs); model.updateMatrixWorld(true) }
       return {worn: p, shirt}

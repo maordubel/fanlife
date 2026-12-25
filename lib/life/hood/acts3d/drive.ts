@@ -90,6 +90,6 @@ export const RIDE_DEF: Act3dDef<RideS> = {
     return {at: {u: LEFT, y: 0.16, v: 0}, face: s.phase === 'end' || s.phase === 'stop' ? -0.6 : talk ? -0.12 : 0, pose: {speed: 0, sit: true, lean: 0.03 + n, grip: 0.95, mood: s.hush > 1 ? 'worried' : s.tale ? 'smile' : 'neutral', reachL: grip(-1), reachR: grip(1)}} },
   cast: s => { const n = clamp(-s.a * 0.026, -0.12, 0.2), told = !!s.tale; return [{who: 'dad', at: {u: 0.4, y: 0.16, v: 0}, face: s.phase === 'end' ? 0.5 : told ? 0.42 : 0.08, pose: {speed: 0, sit: true, lean: 0.02 + n, mood: s.hush > 1 ? 'surprised' : told ? 'warm' : 'neutral', lookDown: told ? 0 : 0.05, ...(told && Math.floor(s.tale!.got * 0.7) % 2 ? {reachL: {u: 0.16, y: 1.12, v: 0.34}} : {})}}] },
   cam: (s, aspect) => { const tall = aspect < 1, n = lerp(0, 0.1, clamp(-s.a / 8))
-    if (s.phase === 'end' || s.phase === 'stop') return {at: {u: -0.95, y: 1.7, v: 2.1}, look: {u: 0.12, y: 1.05, v: -0.1}, fov: tall ? 56 : 42, rate: 2}
+    if (s.phase === 'end' || s.phase === 'stop') return {at: {u: -0.5, y: 1.86, v: tall ? 2.55 : 2.1}, look: {u: 0.02, y: tall ? 0.98 : 1.1, v: 0}, fov: tall ? 60 : 44, rate: 2}
     return {at: {u: 0.03, y: 1.95 - n * 0.4, v: -2.1 + n}, look: {u: 0.02, y: 0.98 - n, v: 1.7}, fov: tall ? 62 : 46, rate: 5} },
 }

@@ -40,7 +40,7 @@ const smooth = (k: number): number => { const x = clamp(k); return x * x * (3 - 
 /** he stands on the chair at the window; the set is on the table, his father over it, his mother by the counter */
 const BOY = p3(-0.22, CHAIR_Y, -0.66), SET = p3(0.12, TABLE_Y, 0.42), DAD = p3(0.3, 0, -0.06), MUM = p3(0.72, 0, -0.62)
 /** his fist round the wire: the lens looks at him from the kitchen, so the glass's right is −u */
-export const fist = (s: Pick<AerialS, 'x' | 'y'>): L3 => p3(BOY.u - 0.12 - 0.24 * s.x, 1.62 + 0.23 * s.y - 0.05 * s.x * s.x, BOY.v + 0.2)
+export const fist = (s: Pick<AerialS, 'x' | 'y'>): L3 => p3(BOY.u - 0.2 - 0.2 * s.x, 1.64 + 0.21 * s.y - 0.05 * s.x * s.x, BOY.v + 0.2)
 export const tipOf = (s: Pick<AerialS, 'x' | 'y'>): L3 => { const f = fist(s); return p3(f.u - 0.13 * s.x, f.y + 0.4, f.v - 0.03) }
 
 function start(o: {act: Act3dState['act']; seed: number; level: number; v?: string}): AerialS {
@@ -108,16 +108,18 @@ export const aerialStars = (s: AerialS): Stars => capped(s, (s.phase === 'goal' 
 function hero(s: AerialS): ArenaActor {
   const f = fist(s), up = s.phase === 'goal' && s.pt > 0.25, out = s.phase === 'street' && s.pt > 0.9
   const pose: ArenaPose & {lookY?: number} = {speed: 0, grip: 0.95, reachR: f, lean: 0.03, lookDown: -0.32 - 0.12 * s.y, lookY: -0.25 * s.x, effort: clamp(0.35 + 0.5 * s.arm), mood: s.phase === 'name' ? 'worried' : s.sig > 0.8 ? 'smile' : 'neutral'}
-  if (up || out) { pose.mood = 'laugh'; pose.celebrate = up; pose.lookDown = 0.18; pose.lookY = 0.5; if (up) { delete pose.reachR; pose.grip = 0 } }
+  if (up || out) { pose.mood = 'laugh'; pose.celebrate = up; pose.lookDown = 0.18; pose.lookY = 0.5; if (up) /* the wire stays in his fist, over everybody (it stood in the air beside him, 25.12.2026) */ pose.reachR = {u: f.u + 0.06, y: f.y + 0.05 + 0.03 * Math.sin(s.pt * 9), v: f.v} }
   return {at: BOY, face: up || out ? 0.55 * -1 : 0.12 * s.x, pose}
 }
 /** Dad with his ear on the set, and the one hand that says where: the coach's line without a word on it */
 function cast(s: AerialS): (ArenaActor & {who: string})[] {
   const goal = s.phase === 'goal' && s.pt > 0.2, out = s.phase === 'street' && s.pt > 1.1, rough = !goal && !out && s.sig < 0.72, h = smooth((0.75 - s.sig) / 0.4), dx = clamp((s.sx - s.x) * 1.6, -1, 1), dy = clamp((s.sy - s.y) * 1.6, -1, 1)
-  const rest = p3(0.24, TABLE_Y + 0.12, 0.38), shows = p3(DAD.u - 0.05 - 0.36 * dx, 1.42 + 0.34 * dy, 0.26)
-  const dad: ArenaActor = {at: DAD, face: goal || out ? -0.85 : -0.12, pose: {speed: 0, lean: goal ? 0 : out ? 0.02 : 0.2 - 0.1 * h, lookDown: goal || out ? -0.12 : 0.42 - 0.4 * h, mood: goal || out ? 'laugh' : s.phase === 'name' ? 'worried' : rough ? 'neutral' : 'smile', celebrate: goal && s.pt < 2.6, grip: 0.4,
-    ...(goal ? (s.pt > 2.6 ? {reachR: p3(-0.12, 1.25, -0.42), reachL: p3(0.0, 1.0, -0.36)} : {}) : {reachL: p3(0.42, TABLE_Y + 0.02, 0.4), reachR: out ? rest : mix(rest, shows, h)})} as ArenaPose}
-  const mum: ArenaActor = {at: MUM, face: goal || out ? -0.35 : -0.5, pose: {speed: 0, mood: goal || out ? 'laugh' : s.phase === 'name' ? 'surprised' : 'warm', celebrate: goal && s.pt > 0.5 && s.pt < 2.9, lookDown: goal ? -0.1 : 0.12, lean: s.phase === 'name' ? 0.1 : 0.03, ...(goal ? {} : {reachR: p3(0.42, 1.14, -0.6), reachL: p3(0.66, 1.08, -0.54), grip: 0.7})}}
+  // a hand on each side of the set, and each points only to its own side: his right is at the left of the glass, for he looks at us
+  const far = 1 - smooth((dx + 0.3) / 0.6), up = 1.34 + 0.27 * dy
+  const right = mix(p3(0.47, TABLE_Y + 0.03, 0.4), p3(DAD.u + 0.33 + 0.16 * clamp(-dx), up, 0.24), h * far), left = mix(p3(-0.12, TABLE_Y + 0.03, 0.36), p3(DAD.u - 0.34 - 0.2 * clamp(dx), up, 0.2), h * (1 - far))
+  const dad: ArenaActor = {at: DAD, /* after the shout he turns to the boy at the window, the arm on that side round him */ face: goal && s.pt > 2.6 ? 1.3 : goal || out ? -0.6 : -0.12, pose: {speed: 0, lean: goal ? 0 : out ? 0.02 : 0.2 - 0.1 * h, lookDown: goal || out ? -0.12 : 0.42 - 0.4 * h, mood: goal || out ? 'laugh' : s.phase === 'name' ? 'worried' : rough ? 'neutral' : 'smile', celebrate: goal && s.pt < 2.6, grip: 0.3, flat: goal || out ? false : h < 0.35 ? true : far > 0.5 ? 'l' : 'r',
+    ...(goal ? (s.pt > 2.6 ? {reachL: p3(-0.08, 1.36, -0.56)} : {}) : {reachR: right, reachL: left})} as ArenaPose}
+  const mum: ArenaActor = {at: MUM, face: goal || out ? -0.35 : -0.5, pose: {speed: 0, mood: goal || out ? 'laugh' : s.phase === 'name' ? 'surprised' : 'warm', celebrate: goal && s.pt > 0.5 && s.pt < 2.9, lookDown: goal ? -0.1 : 0.12, lean: s.phase === 'name' ? 0.1 : 0.03}}
   return [{who: 'dad', ...dad}, {who: 'mum', ...mum}]
 }
 const scene = (s: AerialS): AerialScene => ({k: 'aerial', v: s.v, phase: s.phase, pt: s.pt, hand: fist(s), tip: tipOf(s), lean: s.x, sig: s.sig, dial: clamp(0.5 + 0.42 * (s.sx - s.x) * (1 - s.sig)), shake: s.arm * (s.hand || s.held ? 1 : 0.4), bus: s.bused && s.t - s.bus < 1.9 ? Math.sin((Math.PI * (s.t - s.bus)) / 1.9) : 0, heard: clamp(s.heard / AER.need)})
@@ -136,7 +138,7 @@ const entry = (): FilmShot[] => [
   shot(1.9, [p3(0.1, 1.0, 1.35), p3(-0.12, 1.15, -0.5), 40], [p3(-0.04, 1.3, 1.5), p3(-0.38, 1.62, -0.6), 38], 'step')]
 function exit(s: AerialS, _hero: L3, good: boolean): FilmShot[] {
   const c = aerialCam(s, 0.46)
-  return good ? [shot(7, [c.at, c.look, c.fov], [p3(0.02, 1.5, 2.35), p3(-0.02, 1.34, -0.4), 40])] : [shot(7, [c.at, c.look, c.fov], [p3(-0.1, 1.55, 2.3), p3(-0.26, 1.6, -1.4), 38])]
+  return good ? [shot(7, [c.at, c.look, c.fov], [p3(0.02, 1.5, 2.35), p3(-0.02, 1.34, -0.4), 40])] : [shot(7, [c.at, c.look, c.fov], [p3(-0.05, 1.55, 2.75), p3(0.02, 1.5, -1.4), 42])]
 }
 
 const K = 'story.act3d.aerial'

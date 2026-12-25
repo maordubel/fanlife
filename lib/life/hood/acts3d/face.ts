@@ -215,7 +215,7 @@ function faceCast(s: FaceS): Extra[] {
   const v = s.v, look = lookOf(s), near = smooth(s.doubt), last = s.way ?? s.found[s.found.length - 1], found = s.phase === 'found', end = s.phase === 'end', open = found || end, q = open ? smooth(s.pt / 0.6) : 0
   const {looks, friend} = WHO[v], dark = darkOf(s), hand = open && last === 'hand', shoulder = V(-0.17, v === 'bus' ? 1.44 : 1.0, 0.0)
   // the one who looks: his head comes round to the glass, and the surer he is the nearer he stands; found out, he is right there, or he turns his back
-  const turned = v === 'bus' ? 2.0 : v === 'awake' ? 1.9 : 1.3, seen = !open ? look : last === 'away' ? 0 : 1, u = v === 'awake' ? -0.215 : -0.19, v0 = v === 'bus' ? -0.78 : v === 'awake' ? -0.92 : -1.0, up = hand && v !== 'bus' ? q : 0
+  const turned = v === 'bus' ? 2.0 : v === 'awake' ? 1.9 : 1.3, seen = !open ? look : last === 'away' ? 0 : 1, u = v === 'awake' ? -0.155 : -0.19, v0 = v === 'bus' ? -0.78 : v === 'awake' ? -0.92 : -1.0, up = hand && v !== 'bus' ? q : 0
   const him: Extra = {who: looks, at: v === 'bus' ? V(u - (open ? 0.1 * q : 0), 0, v0 + 0.14 * near + (open && last !== 'away' ? 0.12 * q : 0)) : V(lerp(u, -0.27, up), 0, lerp(v0, -0.44, up)), face: turned * (1 - seen) + (open && last === 'away' ? 0.7 * q : 0), pose: {speed: up > 0 && up < 1 ? 0.9 : 0, sit: v === 'bluff' && up <= 0, lean: v === 'bluff' && up > 0 ? 0.3 * up : (v === 'bus' ? 0.1 : 0.22) * near * look, joy: 0, lookDown: v === 'awake' && seen < 0.5 ? 0.25 : 0,
     mood: open ? (last === 'laugh' || (last === 'told' && v !== 'awake') ? 'laugh' : last === 'away' ? 'neutral' : last === 'hand' || last === 'held' ? 'warm' : 'neutral') : dark > 0.4 && v === 'bus' ? 'worried' : near > 0.55 ? 'surprised' : look > 0.4 ? 'neutral' : v === 'bus' ? 'laugh' : 'neutral',
     ...(hand && q > 0.7 ? {reachR: shoulder, grip: 0.4} : v === 'bluff' && !open ? {reachR: V(0.06, 0.83, v0 + 0.36)} : {})}}
@@ -256,6 +256,8 @@ function faceEntry(s: FaceS): FilmShot[] {
 function faceExit(s: FaceS, _hero: L3, good: boolean): FilmShot[] {
   const y = eyeY(s.v)
   // the window goes away with him in it, somebody beside him; or from inside, his back and a dark pane
+  // (a price is named to somebody: the two of them from the first moment)
+  if (good && s.v === 'bluff') return [shot(8, [V(-0.4, y + 0.18, 3.5), V(-0.02, y + 0.06, 0), 34], [V(-0.55, y + 0.25, 4.1), V(-0.02, y + 0.1, 0), 34])]
   return good ? [shot(3, [V(0.05, y, 1.8), V(-0.03, y - 0.05, 0), 32], [V(-0.05, y + 0.01, 1.95), V(-0.03, y - 0.05, 0), 32]), shot(6, [V(-0.05, y + 0.01, 1.95), V(-0.03, y - 0.05, 0), 32], s.v === 'bus' ? [V(-1.5, y - 0.1, 4.3), V(0.3, y - 0.15, 0), 36] : [V(-0.55, y + 0.25, 4.1), V(-0.02, y + 0.1, 0), 34])]
     : [s.v === 'bluff' ? shot(8, [V(1.0, y + 0.12, -1.75), V(0, y - 0.12, 0.2), 40], [V(1.5, y + 0.3, -2.35), V(0, y - 0.2, 0.3), 44]) : s.v === 'awake' ? shot(8, [V(-1.3, y + 0.22, -1.5), V(0, y - 0.12, 0.2), 42], [V(-1.9, y + 0.4, -2.3), V(0.05, y - 0.2, 0.1), 46]) : shot(8, [V(-1.35, y + 0.16, -0.8), V(0, y - 0.1, 0.2), 42], [V(-1.95, y + 0.26, -1.0), V(0.05, y - 0.15, 0), 50])]
 }

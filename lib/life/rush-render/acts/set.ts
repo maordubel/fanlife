@@ -51,12 +51,20 @@ export function painted(root: THREE.Object3D, paint: Readonly<Record<string, str
   const out = all.length ? mergeGeometries(all, false) : null; all.forEach(g => g.dispose()); return out
 }
 
+/** one shoe for every act that shows one: a sole cut to a foot, the heel, the toe, the tongue, the neck a trouser goes into, three laces. Its toe to −z */
+export function shoemaker(part: (g: THREE.BufferGeometry, c: string) => THREE.BufferGeometry, built: (...g: THREE.BufferGeometry[]) => THREE.BufferGeometry) {
+  const half = (r: number, sx: number, sy: number, sz: number, z: number, c: string) => part(new THREE.SphereGeometry(r, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2).scale(sx, sy, sz).translate(0, 0.022, z), c)
+  const sole = (c: string) => { const s = new THREE.Shape(); s.moveTo(-0.034, -0.14); s.quadraticCurveTo(0, -0.16, 0.034, -0.14); s.quadraticCurveTo(0.03, -0.03, 0.049, 0.06); s.quadraticCurveTo(0.048, 0.155, 0, 0.158); s.quadraticCurveTo(-0.048, 0.155, -0.049, 0.06); s.quadraticCurveTo(-0.03, -0.03, -0.034, -0.14); return part(new THREE.ExtrudeGeometry(s, {depth: 0.024, bevelEnabled: false, curveSegments: 3}).rotateX(-Math.PI / 2), c) }
+  const shoe = (upper: string, below: string, lace: string) => built(sole(below), half(0.05, 0.94, 1.15, 1.5, -0.075, upper), half(0.05, 0.82, 1.7, 1.35, 0.068, upper), part(new THREE.CylinderGeometry(0.036, 0.046, 0.075, 9, 1).translate(0, 0.085, 0.062), upper), ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.05, 0.007, 0.012).rotateX(0.5).translate(0, 0.088 - 0.012 * i, -0.012 - 0.026 * i), lace)))
+  return {half, shoe}
+}
 /** the crowd's own cloth: his top takes his shirt's colour and his scarf the club's second; a part of the end that sings is lit */
 export function crowdMaterial(keep: Keep, map: THREE.Texture | null, light: {value: THREE.Vector3}, scarf: {value: THREE.Color}, walks = false): THREE.MeshStandardMaterial {
   // (their hair is cut out of its picture: without the cut its empty places are drawn white)
   const m = keep(new THREE.MeshStandardMaterial({map, roughness: 0.85, alphaTest: 0.45, side: THREE.DoubleSide}))
   m.onBeforeCompile = sh => { sh.uniforms.uPart = light; sh.uniforms.uScarf = scarf
-    sh.vertexShader = 'attribute vec3 aMask;\nuniform vec3 uPart;\nuniform vec3 uScarf;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
+    sh.vertexShader = 'attribute vec3 aMask;\nuniform vec3 uPart;\nuniform vec3 uScarf;\nvarying vec2 vSkin;\n' + sh.vertexShader.replace('#include <color_vertex>', `#include <color_vertex>
+        vSkin = vec2(0.0);
         #ifdef USE_INSTANCING_COLOR
         vColor = mix(vec3(1.0), instanceColor.xyz, aMask.r) * mix(vec3(1.0), uScarf, aMask.b);
         #endif
@@ -64,9 +72,13 @@ export function crowdMaterial(keep: Keep, map: THREE.Texture | null, light: {val
         // nobody's trousers, hair and skin are his neighbour's: told by his height, the one thing that goes with him when he walks
         float tall = length(instanceMatrix[1].xyz), own = 0.96 + 0.24 * sin(tall * 977.0), warm = 0.05 * sin(tall * 1533.1);
         vColor *= mix(vec3(own + warm, own, own - warm), vec3(1.0), max(aMask.r, aMask.b));
+        vSkin = vec2(1.0 - max(aMask.r, aMask.b), fract(tall * 431.7));
         float px = instanceMatrix[3].x;
         vColor *= px > ${END.aisle.toFixed(1)} ? uPart.x : px < -${END.aisle.toFixed(1)} ? uPart.z : uPart.y;
         #endif`)
+    // the light of the street washed every face to the same chalk (25.12.2026): what is skin in the picture is warm again, and nobody's is his neighbour's
+    sh.fragmentShader = 'varying vec2 vSkin;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        { vec3 c = diffuseColor.rgb; float skin = vSkin.x * smoothstep(0.03, 0.14, c.r - c.b) * smoothstep(0.16, 0.34, c.r) * step(c.b, c.g + 0.02); diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.94, 0.76, 0.62), vec3(0.66, 0.46, 0.34), vSkin.y * vSkin.y), skin); }`)
     // a person on his way: `aGo` (0 … 1, one step of each foot) between the four moments of it
     if (walks) sh.vertexShader = 'attribute vec3 aStep1;\nattribute vec3 aStep2;\nattribute vec3 aStep3;\nattribute float aGo;\n' + sh.vertexShader.replace('#include <begin_vertex>', `float go = fract(aGo) * 4.0; vec3 transformed = go < 1.0 ? mix(position, aStep1, go) : go < 2.0 ? mix(aStep1, aStep2, go - 1.0) : go < 3.0 ? mix(aStep2, aStep3, go - 2.0) : mix(aStep3, position, go - 3.0);`) }
   m.customProgramCacheKey = () => (walks ? 'life-end-walk' : 'life-end-crowd'); return m
@@ -128,6 +140,17 @@ export function createEnd(o: {keep: Keep; lite: boolean; film: Film; blob: THREE
   const cap = [0, 1, 2, 3].map(w => Math.max(1, fans.filter(f => f.who === w).length))
   const mesh = (w: number, up: boolean) => { const im = new THREE.InstancedMesh(low, lowMat, cap[w]!); im.name = `acts3d-end-${w}${up ? '-up' : ''}`; im.count = 0; im.frustumCulled = false; im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap[w]! * 3), 3); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); group.add(im); return im }
   const down = [0, 1, 2, 3].map(w => mesh(w, false)), up = [0, 1, 2, 3].map(w => mesh(w, true))
+  // whoever stands round him is the near body of the same man (`near-*`): the far ones are cut for thirty metres, and in the last picture of a night they stood at his shoulder (25.12.2026)
+  const NEAR = lite ? 14 : 30, close = [0, 1, 2, 3].map(w => mesh(w, false)), closeUp = [0, 1, 2, 3].map(w => mesh(w, true)); for (const im of [...close, ...closeUp]) { im.name += '-near'; im.castShadow = !lite }
+  let nearIn = '', nearAsked = '', spot = '', beside = new Set<Fan>()
+  function needNear() {
+    const era = crowdOf(o.year()); if (nearAsked === era) return; nearAsked = era
+    void loadSet(era.replace('crowd', 'near') as SetId).then(g => { if (!g || nearAsked !== era) { if (!g) nearAsked = ''; return }
+      const mats = new Map<number, THREE.MeshStandardMaterial>()
+      for (const x of peopleOf(g)) { const im = (x.pose === 'up' ? closeUp : x.pose === 'stand' ? close : [])[x.who]; if (!im) continue
+        let mt = mats.get(x.who); if (!mt) mats.set(x.who, mt = body(x.map)); im.geometry = keep(x.geo); (im as THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>).material = mt }
+      nearIn = era })
+  }
 
   // a man and the concrete touch: the dark under each pair of feet (a phone draws the steps nearest to him)
   const feet = new THREE.InstancedMesh(keep(new THREE.PlaneGeometry(0.62, 0.5).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: o.blob, transparent: true, depthWrite: false, opacity: 0.6})), fans.length); feet.name = 'acts3d-end-feet'; feet.count = 0; feet.frustumCulled = false; feet.instanceMatrix.setUsage(THREE.DynamicDrawUsage); group.add(feet)
@@ -151,19 +174,22 @@ export function createEnd(o: {keep: Keep; lite: boolean; film: Film; blob: THREE
   return {
     group, need, come: () => coming,
     update(f) {
-      const at = [0, 0, 0, 0], ut = [0, 0, 0, 0]; let under = 0
+      const at = [0, 0, 0, 0], ut = [0, 0, 0, 0], ct = [0, 0, 0, 0], cu = [0, 0, 0, 0]; let under = 0
+      const him = f.clear?.[0]; if (him) needNear()
+      if (him && nearIn) { const key = `${him.x.toFixed(1)},${him.z.toFixed(1)}`; if (key !== spot) { spot = key; const d = (a: Fan) => Math.hypot(a.x - him.x, (a.z - him.z) * 1.3); beside = new Set(fans.filter(a => d(a) < 6).sort((a, b) => d(a) - d(b)).slice(0, NEAR + 8)) } } else if (beside.size) { beside = new Set(); spot = '' }
+      let left = NEAR
       for (let i = 0; i < 3; i++) { lift[i] = f.lift[i] ?? 0; const wait = f.wait === i && !f.still ? 0.35 + 0.35 * Math.sin(f.t * 7) : f.wait === i ? 0.5 : 0; light.value.setComponent(i, (f.dim ? 0.62 : 0.86) + 0.75 * Math.min(1, lift[i]! * 1.3) + wait + 0.12 * f.roar) }
       for (const a of fans) {
         // the ones the cloth is over hold it up from underneath: nobody sees them
-        if (f.under && a.z < END.v0 + f.under - 0.5 && Math.abs(a.x) < 4.5) continue
+        if (f.under && a.z < END.v0 + f.under + 0.35 && Math.abs(a.x) < 4.7) continue
         if (f.clear?.some(c => Math.abs(a.x - c.x) < 0.55 && Math.abs(a.z - c.z) < 0.6 || Math.abs(a.x - c.x) < 0.9 && a.z < c.z && a.z > c.z - 5)) continue
         const L = lift[a.part]!, loud = Math.sin(f.t * 1.7 + a.ph * 3) > 1.25 - 0.75 * f.roar, on = L > a.th || (loud && !f.dim)
         const hop = f.still ? 0 : on ? Math.abs(Math.sin(f.t * 8 + a.ph * 0.35)) * 0.17 * Math.min(1, L + 0.35) : 0, sway = f.still ? 0 : Math.sin(f.t * 1.6 + a.ph) * 0.03 * (1 + f.roar)
-        const im = (on ? up : down)[a.who]!, n = on ? ut[a.who]!++ : at[a.who]!++
+        const by = left > 0 && beside.has(a) && !!left--, im = (by ? on ? closeUp : close : on ? up : down)[a.who]!, n = (by ? on ? cu : ct : on ? ut : at)[a.who]!++
         im.setMatrixAt(n, m4.compose(p.set(a.x, a.y + hop, a.z), q.setFromEuler(e.set(0, (a.ph - 3.14) * 0.09, sway)), s.set(a.k, a.k * a.tall, a.k))); im.setColorAt(n, a.col)
         if (a.y < near) feet.setMatrixAt(under++, m4.makeTranslation(a.x, a.y + 0.012, a.z))
       }
-      for (const [set, n] of [[down, at], [up, ut]] as const) set.forEach((im, w) => { im.count = n[w]!; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true })
+      for (const [set, n] of [[down, at], [up, ut], [close, ct], [closeUp, cu]] as const) set.forEach((im, w) => { im.count = n[w]!; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true })
       feet.count = under; feet.instanceMatrix.needsUpdate = true; let n = 0
       if (flags.userData.in) for (const a of poles) { if (f.under && a.z < END.v0 + f.under) continue
         flags.setMatrixAt(n, m4.compose(p.set(a.x + 0.3, a.y + 1, a.z), q.setFromEuler(e.set(-0.12, f.still ? 0 : Math.sin(f.t * 1.4 + a.ph) * 0.5, f.still ? 0.1 : Math.sin(f.t * (1.6 + f.roar) + a.ph) * (0.18 + 0.22 * f.roar))), s.set(1, 1, 1))); flags.setColorAt(n, n % 2 ? tone.set(o.b) : tone.set(o.a)); n++ }

@@ -111,6 +111,15 @@ export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false, through =
   return m
 }
 
+/** a mouth is in the shade of its own lips: teeth take how bright the light is and none of its colour (under a night sky white
+ *  teeth came out blue, and every laugh after dark was a blue mouth, 25.12.2026) */
+export function shadeTeeth<T extends THREE.Material>(m: T): T {
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', '{ float toothL = dot(outgoingLight, vec3(.2126, .7152, .0722)); outgoingLight = toothL * vec3(.86, .77, .67); }\n#include <opaque_fragment>') }
+  m.customProgramCacheKey = () => 'life-teeth'
+  m.needsUpdate = true
+  return m
+}
+
 /** a fixed, small lift (never scaled by the hour): eyes, teeth, cloth */
 export function lift(m: THREE.MeshStandardMaterial, k: number, colour?: THREE.ColorRepresentation): THREE.MeshStandardMaterial {
   if (colour !== undefined) m.emissive.set(colour)

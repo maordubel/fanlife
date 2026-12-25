@@ -258,18 +258,18 @@ function doing(s: PanesS, i: number, p: {u: number; v: number}, f: number): Body
     case 'office': return here ? {face: to, pose: {mood, reachR: at3(p, -0.26, 1.06, -0.1), grip: 0.7, lookDown: 0.2}} : {face: out + 0.2, pose: {mood, lookDown: f > 0.5 ? 0.45 : 0.05, reachR: at3(p, 0.16, f > 0.5 ? 1.2 : 1.16, -0.26), reachL: f > 0.5 ? at3(p, 0.02, 1.2, -0.27) : null, grip: 0.8}}
     case 'kitchen': return here ? {face: to, pose: {mood: 'laugh', joy: 0.6, reachL: null}} : {face: out + 0.12 * Math.sin(t * 0.8), pose: {mood, lookDown: f > 0.8 ? 0.35 : -0.1, reachR: f > 0.3 ? at3(p, 0.05, 1.0, -0.17) : null, grip: 0.8}}
     case 'stand': return s.roar > 0.25 ? {face: out, pose: {celebrate: true, mood: 'laugh', joy: 1}} : here ? {face: out + 0.2, pose: {mood: 'laugh', joy: 0.7, reachR: at3(p, -0.24, 1.36, -0.2)}} : {face: f > 0.35 ? out - 0.95 : out, pose: {mood, lookDown: f > 0.35 ? 0.4 : 0, gesture: f > 0.7 ? 'wave' : null}}
-    case 'cards': return {face: here ? out + 0.3 : f > 0.35 ? out - 0.7 : out, pose: {mood: here ? 'smile' : f > 0.35 ? 'warm' : 'neutral', lean: f > 0.35 && !here ? 0.12 : 0.05, lookDown: here ? 0.35 : f > 0.35 ? -0.12 : 0.45, reachR: at3(p, 0.14, 0.97 + (here ? 0.05 * beat : 0), -0.3), reachL: at3(p, -0.16, 0.97, -0.28), grip: 0.5}}
+    case 'cards': return {face: here ? out + 0.3 : f > 0.35 ? out - 0.7 : out, pose: {mood: here ? 'smile' : f > 0.35 ? 'warm' : 'neutral', lean: f > 0.35 && !here ? 0.12 : 0.05, lookDown: here ? 0.35 : f > 0.35 ? -0.12 : 0.45, reachR: at3(p, 0.21, 0.99 + (here ? 0.05 * beat : 0), -0.3), reachL: at3(p, -0.21, 0.99, -0.28), grip: 0.5}}
     case 'road': return here ? {face: to, pose: {mood: 'laugh', joy: 0.4}} : {face: Math.cos(t * (1.1 + 0.7 * f) + i) > 0 ? -Math.PI / 2 - 0.3 : Math.PI / 2 + 0.3, pose: {speed: 0.8 + 0.6 * f, mood: f > 0.4 ? 'worried' : 'neutral'}}
     case 'drum': return {face: out + (f > 0.6 && !here ? 0.5 : 0.1), pose: {mood, joy: here ? 0.7 : 0, effort: here ? 0.7 : 0.25, grip: 1, lookDown: f > 0.6 ? 0.3 : 0.1, reachR: at3(p, 0.12, f > 0.75 && !here ? 0.95 : 1.02 + 0.3 * beat, -0.36), reachL: at3(p, -0.2, 0.96, -0.22)}}
     case 'hall': return here ? {face: to, pose: {mood: 'warm'}} : {face: f > 0.3 ? out - 0.25 : out + 0.5, pose: {mood: f > 0.3 ? 'worried' : 'neutral', reachL: f > 0.3 ? at3(p, -0.25, 0.8, 0.02) : null, grip: 1, lookDown: 0.1}}
     case 'press': return here ? {face: out + 0.45, pose: {mood, effort: 0.8, grip: 1, lookDown: 0.3, reachR: at3(p, 0.2, 1.02 + 0.16 * Math.sin(t * 5), -0.3 + 0.14 * Math.cos(t * 5))}} : {face: out + 0.2, pose: {mood, effort: 0.4, grip: 1, lookDown: f > 0.4 ? 0.5 : 0.25, reachR: at3(p, 0.2, f > 0.4 ? 1.0 : 1.02 + 0.13 * Math.sin(t * 3), f > 0.4 ? -0.3 : -0.3 + 0.12 * Math.cos(t * 3))}}
-    case 'bed': return {face: here ? to : out, pose: {mood: here ? 'warm' : 'worried', lookDown: here ? 0 : -0.1, reachR: at3(p, 0.06, 1.0, -0.18), grip: 0.9}}
-    case 'lockers': return here ? {face: to, pose: {mood: 'proud', reachR: at3(p, -0.26, 1.0, -0.12), grip: 0.6}} : f < 0.3 ? {face: out + 0.3, pose: {knees: true, lookDown: 0.45, reachR: at3(p, 0.16, 0.32, -0.44), reachL: at3(p, -0.14, 0.3, -0.44), grip: 0.6}} : {face: out - 0.3 * f, pose: {mood: 'worried', reachR: at3(p, 0.2, 1.3, 0.02), reachL: at3(p, -0.36, 1.0, -0.04), grip: 1, lookDown: 0.1}}
+    case 'bed': return {face: here ? to : out, pose: {mood: here ? 'warm' : 'worried', lookDown: here ? 0 : -0.1}}
+    case 'lockers': return here ? {face: to, pose: {mood: 'proud', reachR: at3(p, -0.26, 1.0, -0.12), grip: 0.6}} : f < 0.3 ? {face: out + 0.3, pose: {knees: true, lookDown: 0.45, reachR: at3(p, 0.16, 0.32, -0.44), reachL: at3(p, -0.14, 0.3, -0.44), grip: 0.6}} : {face: out - 0.3 * f, pose: {mood: 'worried', reachR: at3(p, 0.2, 1.2, -0.24), grip: 1, lookDown: 0.1}}
     case 'mics': return {face: here ? out + 0.35 : f > 0.4 ? out + 1 : out, pose: {mood, lookDown: f > 0.4 && !here ? 0.35 : 0.05, reachR: at3(p, 0.16, 0.95 + (here ? 0 : 0.12 * beat), -0.32), reachL: f > 0.4 && !here ? null : at3(p, -0.18, 0.95, -0.3), grip: 0.4}}
     // side by side at its two ends, both turned to it: two men lifting a sofa, never two men head to head
     case 'sofa': { const y = here ? 0.82 : 0.76 - 0.06 * f; return {face: 0.82, pose: {mood: here ? 'laugh' : mood, effort: here ? 0.7 : 1, crouch: here ? 0 : 0.25 + 0.3 * f, lean: 0.06, lookDown: 0.2, grip: 1, reachR: at3(p, -0.14, y, 0.41), reachL: at3(p, -0.42, y, 0.11)}} }
     case 'ward': return here ? {face: to, pose: {mood: 'proud', joy: 0.8}} : {face: Math.cos(t * (1.1 + 0.7 * f) + i) > 0 ? -Math.PI / 2 - 0.3 : Math.PI / 2 + 0.3, pose: {speed: 0.7 + 0.7 * f, mood: 'worried', lookDown: 0.2}}
-    case 'soup': return here ? {face: to, pose: {mood: 'warm', lookDown: 0.15, reachR: at3(p, -0.18, 1.0, -0.2), grip: 0.7}} : {face: out + 0.15, pose: {mood, lookDown: 0.45, reachR: at3(p, 0.16, 1.0 - 0.1 * f, -0.3), reachL: at3(p, -0.16, 1.0 - 0.1 * f, -0.3), grip: 0.7}}
+    case 'soup': return here ? {face: to, pose: {mood: 'warm', lookDown: 0.15, reachR: at3(p, -0.18, 1.0, -0.2), grip: 0.7}} : {face: out + 0.15, pose: {mood, lookDown: 0.45, reachR: at3(p, 0.16, 1.06 - 0.04 * f, -0.3), reachL: at3(p, -0.16, 1.06 - 0.04 * f, -0.3), grip: 0.7}}
     default: return {face: out, pose: {mood}}
   }
 }
@@ -283,7 +283,7 @@ function helping(s: PanesS, i: number): Body {
     case 'kitchen': return first ? {face: -0.5, pose: {reachR: at3(p, 0.18, 1.02, 0.42), effort: 0.6, grip: 0.8, mood: 'surprised'}} : {face: to, pose: {knees: true, reachR: at3(p, d - 0.12, 0.86, -0.12), reachL: at3(p, d - 0.12, 0.88, 0.08), grip: 0.6, mood: 'warm'}}
     case 'stand': return s.roar > 0.25 ? {face: Math.PI, pose: {celebrate: true, mood: 'laugh', joy: 1}} : {face: Math.PI - 0.25, pose: {mood: 'smile', joy: 0.6, reachL: at3(p, Math.min(0.42, d - 0.08), 1.36, 0.06)}}
     case 'cloth': return {face: Math.PI - 0.3, pose: {knees: true, lookDown: 0.5, effort: 0.6, grip: 1, mood: 'laugh', reachR: at3(p, 0.1 + 0.16 * Math.sin(t * 3), 0.16, -0.42)}}
-    case 'cards': return {face: Math.PI - 0.35, pose: {lookDown: 0.35, mood: 'smile', reachR: at3(p, 0.2, 0.98 + 0.06 * Math.abs(Math.sin(t * 5)), -0.3), reachL: at3(p, -0.08, 0.98, -0.3), grip: 0.6}}
+    case 'cards': return {face: Math.PI - 0.35, pose: {lookDown: 0.35, mood: 'smile', reachR: at3(p, 0.2, 1.05 + 0.06 * Math.abs(Math.sin(t * 5)), -0.32), reachL: at3(p, -0.16, 1.05, -0.32), grip: 0.6}}
     case 'road': return {face: to, pose: {mood: 'laugh', reachL: at3(p, Math.min(0.44, d - 0.1), 1.3, -0.04), grip: 0.3, gesture: 'point'}}
     case 'drum': return {face: Math.PI - 0.4, pose: {mood: 'laugh', joy: 0.7, effort: 0.6, reachR: at3(p, 0.06, 1.14 + 0.16 * Math.abs(Math.sin(t * Math.PI * 1.05)), -0.3), reachL: at3(p, -0.06, 1.2 - 0.1 * Math.abs(Math.sin(t * Math.PI * 1.05)), -0.3)}}
     case 'hall': return first ? {face: to, pose: {reachL: at3(p, 0.16, 1.46, -0.05), grip: 1}} : {face: to, pose: {mood: 'warm', reachR: at3(p, Math.min(0.42, d - 0.1), 1.24, -0.06), grip: 0.4}}
@@ -302,8 +302,9 @@ function helping(s: PanesS, i: number): Body {
 const outside = (s: PanesS, slot: number): {u: number; v: number; k: number} => ({u: [-0.62, 0.6, 1.02, -1.02][slot]!, v: HOUSE.lip + 0.02 * slot, k: clamp((s.phaseT - 0.35 - 0.18 * slot) / 1.5)})
 function heroOf(s: PanesS): ArenaActor {
   const y0 = {u: s.at.u, y: 0, v: s.at.v}
-  if (s.here >= 0 && s.going < 0.9) { const b = helping(s, s.here); return {at: y0, face: b.face, pose: {speed: 0, ...b.pose}} }
-  if (s.phase === 'end' && s.goal < 0 && s.going < 0.5) return {at: y0, face: Math.PI + 0.12, pose: {speed: 0, mood: s.out === 'all' ? 'laugh' : 'worried', joy: s.out === 'all' ? 0.8 : 0, lookDown: s.out === 'all' ? 0 : 0.35, reachR: s.out === 'all' && s.v === 'three' ? at3(y0, 0.1, 1.24, -0.26) : null, grip: 0.9}}
+  // (the night is over: he lets go of what was in his hands and stands there with them, 25.12.2026)
+  if (s.here >= 0 && s.going < 0.9 && !(s.phase === 'end' && s.out === 'all')) { const b = helping(s, s.here); return {at: y0, face: b.face, pose: {speed: 0, ...b.pose}} }
+  if (s.phase === 'end' && (s.goal < 0 || s.here >= 0) && s.going < 0.9) return {at: y0, face: Math.PI + 0.12, pose: {speed: 0, mood: s.out === 'all' ? 'laugh' : 'worried', joy: s.out === 'all' ? 0.8 : 0, lookDown: s.out === 'all' ? 0 : 0.35, reachR: s.out === 'all' && s.v === 'three' ? at3(y0, 0.1, 1.24, -0.26) : null, grip: 0.9}}
   const inside = s.room >= 0, leaving = inside && s.room !== s.goal, side = s.goal >= 0 ? Math.sign(middle(s, s.goal) - s.at.u) : Math.sign(-s.at.u)
   // at the start he stands before the house and looks at all of it
   if (s.going < 0.15) return {at: y0, face: 0.85 + 0.2 * Math.sin(s.t * 0.9), pose: {speed: 0, mood: 'neutral', lookDown: 0}}

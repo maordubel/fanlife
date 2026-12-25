@@ -145,7 +145,7 @@ export const CHANT_DEF: Act3dDef<ChantS> = {
   // his arms are the finger: they go up with it and toward the part he calls; when he lets go both are thrown up
   hero: s => { if (!s.lead) return rowHero(s)
     const won = (s.phase === 'rest' && s.roar > 0.3 && s.phaseT > 0.05) || (s.done && s.inTime > 0), a = s.arm, l = s.lean
-    return {at: {u: 0, y: 0, v: 0}, face: -l * 0.7, pose: {speed: 0, celebrate: won, gesture: null, joy: 0.4 + 0.6 * s.roar, mood: s.roar > 0.6 ? 'laugh' : 'smile', scarfUp: false, crouch: !won && s.phase === 'raise' ? 0.12 * (1 - a) : 0,
+    return {at: {u: 0, y: 0, v: 0}, face: s.done && s.inTime > 0 ? Math.PI - 0.12 /* they sing it alone now: he turns his back on them and looks at us */ : -l * 0.7, pose: {speed: 0, celebrate: won, gesture: null, joy: 0.4 + 0.6 * s.roar, mood: s.roar > 0.6 ? 'laugh' : 'smile', scarfUp: false, crouch: !won && s.phase === 'raise' ? 0.12 * (1 - a) : 0,
       ...(!won && a > 0.03 ? {reachR: {u: 0.36 + l * 0.7, y: 0.95 + 0.98 * a, v: 0.42 - 0.12 * a}, reachL: {u: -0.36 + l * 0.7, y: 0.95 + 0.98 * a, v: 0.42 - 0.12 * a}} : {})}} },
   cast: s => { if (!s.lead) return [...rowFans(s), {who: 'mate', at: {...IN_ROW, u: -0.95}, face: Math.PI - 0.12, pose: {speed: 0, celebrate: s.lift[1] > 0.5, joy: s.roar, mood: s.roar > 0.5 ? 'laugh' : 'smile'}}]
     const hit = s.phase === 'hold' && !ripe(s) ? Math.abs(Math.sin(s.phaseT * 9)) : 0

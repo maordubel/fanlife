@@ -243,7 +243,7 @@ const onStep = (s: SquareS): boolean => s.v === 'line' && s.done && s.end === 'o
 function rowActor(s: SquareS, i: number): ArenaActor {
   const u = ROW.u(i), v = ROW.v(i), k = scarves(s)[i]!, y = handY(k, i), out = ROW.out + (k > 1 ? 0.04 * (k - 1) : -0.06 * clamp(k)), sulk = i === s.boy + 1 && s.t - s.stiffT < SQUARE.sulkS && s.phase === 'arm', sings = s.phase === 'end' ? s.end === 'open' : s.phase === 'sing' && k > 1.3
   // the one whose turn it is looks away, or at the hand that comes down beside him; after it he looks up
-  const look = i === 0 ? 0.12 : s.phase === 'arm' && i === s.boy + 1 ? (s.boy === 1 ? -0.5 : i === 3 && waitsNow(s) ? -0.75 * smooth(s.rest / 0.5) : 0) : 0
+  const look = i === 0 ? 0.12 : s.phase === 'arm' && i === s.boy + 1 ? (s.boy === 1 ? -0.3 : i === 3 && waitsNow(s) ? -0.75 * smooth(s.rest / 0.5) : 0) : 0
   const mood = sings ? 'laugh' : sulk ? 'worried' : i === 0 ? 'warm' : k > 0.8 ? 'smile' : 'neutral'
   return {at: V(u, 0, v), face: look, pose: {speed: 0, joy: sings ? 0.35 : 0, mood, lookDown: i > 0 && s.phase === 'arm' && i === s.boy + 1 && !sulk ? 0.22 : 0, reachR: V(u + out, y, v + ROW.fore), reachL: V(u - out, y, v + ROW.fore), grip: 0.9}}
 }
@@ -315,7 +315,7 @@ function squareEntry(s: SquareS): FilmShot[] {
 function squareExit(s: SquareS, hero: L3, good: boolean): FilmShot[] {
   if (s.v === 'line') return good && s.end === 'open' ? [STEP_SHOT] : [shot(8, [V(-1.3, 2.05, -4.2), V(-0.5, 1.15, 1.5), 42], [V(-1.8, 2.5, -5.4), V(-0.5, 1.0, 1.5), 44])]
   // up and away until it is only a square with a light in it; or the same picture with him alone in it
-  return good ? [shot(9, [V(-1.4, 7.5, -10.5), V(0, 0.4, 0), 38], [V(-0.4, 15.5, -13), V(0, 0, -2.2), 44])] : [shot(9, [V(1.6, 3.6, hero.v - 4.4), V(0, 0.9, hero.v), 34], [V(0.6, 12.5, hero.v - 9), V(0, 0, hero.v - 2.6), 40])]
+  return good ? [shot(9, /* (the two of them over the card) */ [V(-1.4, 7.5, -10.5), V(0, 0, -2.6), 40], [V(-0.4, 15.5, -13), V(0, 0, -5.6), 48])] : [shot(9, [V(1.6, 3.6, hero.v - 4.4), V(0, 0.2, hero.v), 40], [V(0.6, 12.5, hero.v - 9), V(0, 0, hero.v - 4.4), 46])]
 }
 
 const ctl = (id: string, keys: readonly string[], hold = false): Control => ({id, label: `story.act3d.square.ctl.${id}`, hold, keys})

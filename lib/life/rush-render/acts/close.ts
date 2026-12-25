@@ -111,7 +111,7 @@ export function createClose(o: {
   const LOAD: Record<CloseKind, () => Promise<unknown>[]> = {
     hand: () => [piece(id('street'), way, TOWN, EVENING), dress(folk)],
     cab: () => [piece(id('street'), road, TOWN, NIGHT), piece(id('cab'), car, {...TOWN, paper: '#d9d6cd', wood: '#75604f', dark: '#30343b'}, INSIDE), piece(id('cab-door'), doors, {...TOWN, paper: '#d9d6cd', dark: '#30343b'}, INSIDE), piece(id('flag'), cloth, {cloth: o.cA, wood: '#6a5238'}, {cloth: 1.5})],
-    mark: () => [piece(id('field'), pitch, {...TOWN, turf: '#56794a', grass: '#4a6f40', leaf: '#3f5a3c', wood: '#8a7350', worn: '#565f3a', bark: '#5b4a3a', awning: '#8fb0ba'}, FIELD), dress(parents)],
+    mark: () => [piece(id('field'), pitch, {...TOWN, turf: '#56794a', grass: '#4a6f40', leaf: '#3f5a3c', wood: '#8a7350', worn: '#4b6339', bark: '#4a5138', awning: '#8fb0ba'}, FIELD), dress(parents)],
   }
   const need = (k: CloseKind) => { if (typeof window !== 'undefined' && !asked.has(k)) asked.set(k, Promise.all(LOAD[k]()).then(all => { if (all.includes(false)) asked.delete(k) }, () => { asked.delete(k) })) }
   return {groups, need, come: k => { need(k); return asked.get(k) ?? Promise.resolve() }, draw(f) { const s = f.scene; if (s.k === 'hand') drawHand(s, f); else if (s.k === 'cab') drawCab(s, f); else if (s.k === 'mark') drawMark(s, f) }}

@@ -15,7 +15,7 @@ the models' index (docs/life/models.md) does not hold; everything else a game sh
   press     the hand press on its table, its crank and the knife that comes down on a pile; megaphone: the leader's
   counter   the stall from the seller's side: the board, the tray, the crate under it; the goods on it (goods-*)
   corner    the wall the stickers are thrown at, its paving and the bags beside it; table: the cafe's, for the same game
-  touch     the side of the pitch where the ball boy stands; wall-end: the back of the ground, seen from the street
+  touch     the side of the pitch where the ball boy stands; wall-end: the practice ground, seen from the street over its wall
   pen       the shelter's own yard: a kennel, a blanket, a bowl, the wire; brush: what a dog is brushed with
   cab       the old cab with its roof off: seats, wheel, meter, the lamp on it; cab-door: one of its doors, on its hinge
   field     the neighbourhood's pitch from the edge of the box: the worn grass, the bench, the goal behind him with its net
@@ -626,6 +626,26 @@ def corner():
     for k in range(2):
         for i in range(4 + k): b.quad([(1.15 + i * .06, V - .004, 1.5 - k * .24), (1.162 + i * .06, V - .004, 1.5 - k * .24), (1.168 + i * .06, V - .004, 1.66 - k * .24), (1.156 + i * .06, V - .004, 1.66 - k * .24)], 'line')
         b.quad([(1.12, V - .005, 1.53 - k * .24), (1.12, V - .005, 1.518 - k * .24), (1.4, V - .005, 1.62 - k * .24), (1.4, V - .005, 1.632 - k * .24)], 'line')
+    # what a school yard's wall carries: a barred window, a pipe, two notices, and the washing of the block over it
+    b.box((-1.5, V - .03, 1.25), (-.5, V, 2.3), 'concrete', 2); b.box((-1.42, V - .035, 1.33), (-.58, V - .02, 2.22), 'dark', 2)
+    for i in range(6): b.tube((-1.36 + i * .144, V - .06, 1.33), (-1.36 + i * .144, V - .06, 2.22), .011, 'steel', 6)
+    b.box((-1.42, V - .045, 1.76), (-.58, V - .03, 1.8), 'line', 2); b.tube((2.1, V - .07, 0), (2.1, V - .07, H), .045, 'steel', 8)
+    for i, (x, z, m) in enumerate(((.42, 1.28, 'paper'), (.76, 1.24, 'club'))):
+        b.box((x, V - .02, z), (x + .3, V - .006, z + .42), m, 1); b.box((x + .04, V - .024, z + .27), (x + .26, V - .018, z + .37), 'dark' if m == 'paper' else 'line', 1)
+        for k in range(3): b.box((x + .04, V - .024, z + .06 + k * .06), (x + .25 - .05 * k, V - .018, z + .08 + k * .06), 'dark' if m == 'paper' else 'line', 1)
+    rope = lambda x: 2.52 - .16 * (1 - (x / 3) ** 2)
+    for i in range(12): x0, x1 = -3 + i * .5, -2.5 + i * .5; b.tube((x0, V - .4, rope(x0)), (x1, V - .4, rope(x1)), .006, 'dark', 5)
+    for x, m, w, h in ((-1.9, 'paper', .34, .46), (-.25, 'club', .3, .44), (.35, 'line', .3, .42), (1.35, 'club', .3, .46), (2.0, 'paper', .36, .5)):
+        z = rope(x); body = [(x - w * .32, z), (x - w * .75, z - .12), (x - w * .62, z - .22), (x - w * .42, z - .16), (x - w * .42, z - h), (x + w * .42, z - h), (x + w * .42, z - .16), (x + w * .62, z - .22), (x + w * .75, z - .12), (x + w * .32, z)]
+        f = [(q, V - .4 - .03 * math.sin(9 * q), t) for q, t in body]; b.quad([f[0], f[3], f[6], f[9]], m); b.quad([f[3], f[4], f[5], f[6]], m); b.quad([f[0], f[1], f[2], f[3]], m); b.quad([f[6], f[7], f[8], f[9]], m)
+    # and the yard behind him, for the lens that turns round at the end: its low wall, its railing, the block across
+    B = -2.4; b.box((-3.4, B - .2, 0), (3.4, B, .7), 'club', 8); b.box((-3.4, B - .24, .7), (3.4, B + .03, .78), 'concrete', 8)
+    for i in range(29): b.tube((-3.36 + i * .24, B - .1, .78), (-3.36 + i * .24, B - .1, 1.75), .012, 'steel', 6)
+    b.tube((-3.4, B - .1, 1.72), (3.4, B - .1, 1.72), .02, 'steel', 6); b.box((-9, B - 6, -.02), (9, B - .2, 0), 'track', 6)
+    for x0, x1, h, m in ((-9, -3.2, 5.4, 'plaster'), (-3.1, 2.6, 6.6, 'concrete'), (2.7, 9, 4.8, 'plaster')):
+        b.box((x0, B - 6.4, 0), (x1, B - 5.2, h), m, 6)
+        for z in range(int(h / 1.5)):
+            for k in range(int((x1 - x0) / 1.3)): x = x0 + .45 + k * 1.3; b.box((x, B - 5.2, .7 + z * 1.5), (x + .6, B - 5.16, 1.55 + z * 1.5), 'dark', 1); b.box((x - .22, B - 5.2, .7 + z * 1.5), (x, B - 5.14, 1.55 + z * 1.5), 'club' if (z + k) % 3 == 0 else 'track', 1); b.box((x - .1, B - 5.2, .62 + z * 1.5), (x + .7, B - 4.98, .68 + z * 1.5), 'concrete', 1)
     b.done(); export('corner')
 
 
@@ -633,6 +653,7 @@ def table():
     """the cafe's: its top at zero, a metre and a half away from him, worn where cups stood"""
     fresh(); b = Build('table'); 
     for i in range(6): x0 = -.46 + i * .1545; b.box((x0, -.2, -.035), (x0 + .148, 1.25, 0), 'wood' if i % 2 else 'door', 1); 
+    b.box((-.462, -.2, -.05), (.466, 1.25, -.036), 'dark') # what the boards lie on: his shirt was seen between them
     b.box((-.48, -.22, -.05), (.48, -.2, .002), 'dark'); b.box((-.48, 1.25, -.05), (.48, 1.27, .002), 'dark')
     for x in (-.4, .4):
         for y in (-.1, 1.15): b.tube((x, y, -.76), (x, y, -.035), .025, 'dark', 8)
@@ -640,7 +661,30 @@ def table():
     for x, y in ((-.36, .1), (.37, .9)):
         b.tube((x, y, 0), (x, y, .008), .062, 'paper', 16, .066, caps=True); b.tube((x, y, .008), (x, y, .062), .03, 'paper', 14, .037); b.tube((x, y, .052), (x, y, .053), .034, 'dark', 14, caps=True)
         b.tube((x + .036, y, .022), (x + .058, y, .036), .005, 'paper', 6)
-    b.grid((-3, 3.4, -.76), (3, 3.4, -.76), (3, 3.4, 2.2), (-3, 3.4, 2.2), 10, 6, 'plaster'); b.box((-3, 3.37, -.76), (3, 3.4, .25), 'club', 10)
+    # the cafe round it: boards to a sitting man's shoulder, over them the shelf of bottles, the team of some old year in its frames, a scarf pinned up
+    W = 3.4; b.grid((-3, W, -.76), (3, W, -.76), (3, W, 2.2), (-3, W, 2.2), 10, 6, 'plaster'); b.box((-3, W - .05, .3), (3, W, .36), 'dark', 10); b.box((-3, W - .03, -.76), (3, W, -.62), 'dark', 10)
+    for i in range(24): b.box((-3 + i * .25 + .008, W - .03, -.62), (-3 + (i + 1) * .25 - .008, W, .3), 'club', 1)
+    r = random.Random(12); b.box((-1.5, W - .26, .86), (.35, W, .9), 'wood', 4)
+    for x in (-1.35, -.55, .22): b.box((x, W - .22, .72), (x + .04, W, .86), 'dark', 1)
+    x = -1.44
+    while x < .22:
+        w, h, m = r.uniform(.034, .046), r.uniform(.2, .3), r.choice(['dark', 'club', 'door', 'paper', 'wood', 'club'])
+        if r.random() < .75: b.tube((x + w, W - .13, .9), (x + w, W - .13, .9 + h * .62), w, m, 10, w * .96); b.tube((x + w, W - .13, .9 + h * .62), (x + w, W - .13, .9 + h * .76), w * .96, m, 10, w * .34); b.tube((x + w, W - .13, .9 + h * .76), (x + w, W - .13, .9 + h), w * .34, m, 8, caps=True); b.tube((x + w, W - .13, .9 + h * .18), (x + w, W - .13, .9 + h * .44), w * 1.03, 'paper' if m != 'paper' else 'club', 10)
+        else: b.tube((x + w, W - .13, .9), (x + w, W - .13, .99), .03, 'paper', 10, .038)
+        x += w * 2 + r.uniform(.012, .06)
+    for x, z, w, h in ((.58, .72, .5, .36), (1.22, .8, .34, .44), (-1.98, .62, .36, .46)):
+        b.box((x, W - .035, z), (x + w, W, z + h), 'dark', 2); b.box((x + .03, W - .04, z + .03), (x + w - .03, W - .03, z + h - .03), 'paper', 2)
+        n = int((w - .1) / .062)                                             # a team photograph: two rows of small men
+        for row in range(2):
+            for k in range(n): q = x + .06 + k * .062 + row * .02; zz = z + .07 + row * .1; b.box((q, W - .043 - .001 * row, zz), (q + .042, W - .039, zz + .075), 'club' if h < .4 or row else 'dark', 1); b.tube((q + .021, W - .044, zz + .092), (q + .021, W - .04, zz + .092), .014, 'wood', 8, caps=True)
+    for i in range(9): b.quad([(.62 + i * .1, W - .02, 1.3 + .05 * math.sin(i * .5)), (.72 + i * .1, W - .02, 1.3 + .05 * math.sin((i + 1) * .5)), (.72 + i * .1, W - .02, 1.46 + .05 * math.sin((i + 1) * .5)), (.62 + i * .1, W - .02, 1.46 + .05 * math.sin(i * .5))], 'club' if i % 2 else 'line')
+    # the front of it, for the lens that turns round at the end: a wide window on the street, the door, two empty tables
+    B = -2.0; b.box((-3, B - .12, -.76), (3, B, .05), 'club', 8); b.box((-3, B - .12, 1.6), (3, B, 2.2), 'plaster', 8); b.box((-3, B - .14, .05), (3, B + .06, .11), 'wood', 8)
+    for x in (-3, -1.62, -.12, 1.4, 2.88): b.box((x, B - .1, .05), (x + .12, B, 1.6), 'dark', 2)
+    b.box((-3, B - .3, .05), (3, B - .28, 1.6), 'pane', 8); b.box((-3, B - .06, 1.0), (3, B - .03, 1.04), 'dark', 8)
+    for x in (-1.5, 1.45):
+        b.tube((x, -1.25, -.05), (x, -1.25, -.01), .34, 'wood', 20, caps=True); b.tube((x, -1.25, -.76), (x, -1.25, -.05), .03, 'dark', 8); b.tube((x + .1, -1.2, -.01), (x + .1, -1.2, .06), .03, 'paper', 12, .036)
+    for x in (-3, 3): b.grid((x, B, -.76), (x, W, -.76), (x, W, 2.2), (x, B, 2.2), 6, 4, 'plaster')
     b.done(); export('table')
 
 
@@ -648,8 +692,10 @@ def table():
 def touch():
     fresh(); b = Build('touch')
     b.grid((-16, -4, -.01), (16, -4, -.01), (16, .55, -.01), (-16, .55, -.01), 24, 4, 'track', 3)
-    for i in range(16): x0 = -16 + i * 2; b.grid((x0, .55, 0), (x0 + 2, .55, 0), (x0 + 2, 20, 0), (x0, 20, 0), 2, 14, 'grass' if i % 2 else 'turf', 3)
-    b.box((-16, .96, .001), (16, 1.08, .012), 'line', 24); b.box((-.05, 1.0, .001), (.07, 20, .01), 'line', 1)
+    for i in range(17): x0 = -16.5 + i * 2; b.grid((x0, .55, 0), (x0 + 2, .55, 0), (x0 + 2, 20, 0), (x0, 20, 0), 2, 14, 'grass' if i % 2 else 'turf', 3)
+    b.box((-16, .96, .001), (16, 1.08, .012), 'line', 24)
+    # (flat, and between the corners of the grass: the light is baked into those, and a line that lay on one drew a dark road)
+    b.quad([(-.06, 1.0, .012), (.06, 1.0, .012), (.06, 20, .012), (-.06, 20, .012)], 'line')
     n = 28
     for i in range(n): a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n; p = lambda a, r: (math.cos(a) * r, 15 + math.sin(a) * r, .01); b.quad([p(a0, 5.9), p(a0, 6.02), p(a1, 6.02), p(a1, 5.9)], 'line')
     # his own corner of it: the net of balls, two cones, a towel over the board
@@ -659,22 +705,34 @@ def touch():
 
 
 def wall_end():
-    """the ground from the street: the wall a ball comes over, and where it goes back"""
-    fresh(); b = Build('wall-end'); V = 4.2
-    b.grid((-9, -4, 0), (9, -4, 0), (9, V, 0), (-9, V, 0), 18, 8, 'track', 3)
-    b.grid((-9, V, 0), (9, V, 0), (9, V, 2.4), (-9, V, 2.4), 18, 5, 'plaster'); b.box((-9, V - .02, 0), (9, V, .9), 'club', 18); b.box((-9, V - .06, 2.4), (9, V + .3, 2.52), 'concrete', 18)
-    for i in range(5): x = -7 + i * 3.5; b.box((x - .16, V - .12, 0), (x + .16, V, 2.4), 'concrete', 1)
-    for i in range(7): y, z = V + .3 + i * .8, 2.0 + i * .42; b.box((-9, y, 0), (9, y + .8, z), 'concrete', 18)
-    b.box((-6.2, V - .04, 0), (-4.6, V - .01, 2.2), 'door', 3); b.box((-6.3, V - .06, 2.2), (-4.5, V, 2.3), 'line', 2)
-    # what a street leaves on such a wall: a goal in chalk with its keeper's cross, old notices, ivy coming over, the lamp
-    for a, c in (((-.9, .05), (-.9, 1.5)), ((-.9, 1.5), (1.5, 1.5)), ((1.5, 1.5), (1.5, .05))): b.box((min(a[0], c[0]) - .03, V - .035, min(a[1], c[1])), (max(a[0], c[0]) + .03, V - .02, max(a[1], c[1]) + .05), 'line', 2)
+    """the club's own practice ground from the street: a wall he cannot see over, and behind it the steps they stand on, looking over it for their ball"""
+    fresh(); b = Build('wall-end'); V, H = 4.2, 2.1
+    b.grid((-9, -4, 0), (9, -4, 0), (9, 3.1, 0), (-9, 3.1, 0), 18, 7, 'track', 3); b.box((-9, 3.1, -.02), (9, 3.22, .07), 'concrete', 18); b.grid((-9, 3.22, .07), (9, 3.22, .07), (9, V, .07), (-9, V, .07), 18, 2, 'pave', 1.2)
+    b.grid((-9, V, 0), (9, V, 0), (9, V, H), (-9, V, H), 18, 5, 'plaster'); b.box((-9, V - .015, .07), (9, V, .62), 'club', 18); b.box((-9, V - .02, .62), (9, V, .68), 'line', 18); b.box((-9, V - .07, H), (9, V + .26, H + .1), 'concrete', 18)
+    for x in (-6.2, -2.75, 2.75, 6.2): b.box((x - .16, V - .09, .07), (x + .16, V, H), 'plaster', 1); b.box((x - .2, V - .12, H + .02), (x + .2, V + .28, H + .18), 'concrete', 1)
+    # seven steps up from it, a white edge on each, two rails to lean on, and the back of it in the club's own colour
+    for i in range(6):
+        y, z = V + .3 + i * .85, 1.5 + i * .4; b.box((-9, y, .3), (9, y + .85, z), 'concrete', 18); b.box((-9, y - .004, z - .07), (9, y + .05, z + .004), 'line', 18)
+    for x0, x1, i in ((-3.4, -1.5, 3), (.9, 2.9, 3), (-1.0, .4, 5)):
+        y, z = V + .4 + i * .85, 1.5 + i * .4
+        for x in (x0, (x0 + x1) / 2, x1): b.tube((x, y, z), (x, y, z + 1.0), .03, 'steel', 7)
+        b.tube((x0, y, z + 1.0), (x1, y, z + 1.0), .035, 'steel', 8)
+    b.box((-9, V + 5.5, 3.2), (9, V + 5.62, 4.5), 'club', 18); b.box((-9, V + 5.46, 4.4), (9, V + 5.66, 4.52), 'line', 18)
+    # the lamps of the ground over it, and the tops of its trees
+    for x in (-2.7, 3.3):
+        b.tube((x, V + 7, 0), (x, V + 7, 9.2), .1, 'steel', 8, .06); b.box((x - .75, V + 6.9, 8.6), (x + .75, V + 7.02, 9.6), 'steel', 2)
+        for i in range(8): cx, cz = x - .54 + (i % 4) * .36, 8.86 + (i // 4) * .46; b.box((cx - .13, V + 6.86, cz - .15), (cx + .13, V + 6.9, cz + .15), 'lamp', 1)
     r = random.Random(4)
-    for i in range(9):
-        x, z, w = 2.1 + (i % 5) * .42 + r.uniform(-.05, .05), 1.0 + (i // 5) * .56 + r.uniform(-.06, .06), r.uniform(.3, .38); b.box((x, V - .035 - .004 * i, z), (x + w, V - .02, z + .48), 'paper', 1); b.box((x + .04, V - .04 - .004 * i, z + .3), (x + w - .04, V - .034 - .004 * i, z + .42), 'club' if i % 3 else 'dark', 1)
-        for k in range(3): b.box((x + .05, V - .04 - .004 * i, z + .06 + k * .07), (x + w - .05 - .05 * k, V - .034 - .004 * i, z + .085 + k * .07), 'dark', 1)
-    for i in range(170):
-        x, z = -3.9 + r.random() ** 1.4 * 2.4, 2.56 - r.random() ** 2 * 1.7; q = r.uniform(.05, .11); b.quad([(x - q, V - .07 - r.random() * .05, z), (x, V - .1, z - q), (x + q, V - .07 - r.random() * .05, z), (x, V - .12, z + q)], 'leaf')
-    b.tube((-1.9, V - .5, 0), (-1.9, V - .5, 4.2), .05, 'steel', 8); b.tube((-1.9, V - .5, 4.2), (-1.2, V - 1.0, 4.35), .035, 'steel', 7); b.box((-1.3, V - 1.2, 4.28), (-1.0, V - .85, 4.36), 'steel', 1)
+    for cx, cz, n in ((-1.1, 4.9, 90), (.9, 5.0, 110), (5.2, 5.2, 90), (-5.6, 5.1, 90)):
+        for i in range(n):
+            a, t = r.random() * 6.283, r.random() ** .5; x, z, y, q = cx + math.cos(a) * t * 1.0, cz + math.sin(a) * t * .62, V + 8 + r.random() * .8, r.uniform(.12, .24); b.quad([(x - q, y, z), (x, y - .1, z - q), (x + q, y, z), (x, y - .12, z + q)], 'leaf')
+    # what a street leaves on such a wall: the players' door, two old notices, a creeper over the corner
+    b.box((-4.9, V - .03, .07), (-3.9, V - .005, 1.95), 'door', 3); b.box((-5.0, V - .05, 1.95), (-3.8, V, 2.03), 'line', 2)
+    for i in range(3):
+        x, z = 1.66 + i * .36, 1.0 + .05 * (i % 2); b.box((x, V - .02 - .003 * i, z), (x + .3, V - .008, z + .42), 'paper', 1); b.box((x + .04, V - .026 - .003 * i, z + .26), (x + .26, V - .019 - .003 * i, z + .37), 'club' if i % 2 else 'dark', 1)
+        for k in range(3): b.box((x + .04, V - .026 - .003 * i, z + .05 + k * .06), (x + .24 - .04 * k, V - .019 - .003 * i, z + .07 + k * .06), 'dark', 1)
+    for i in range(150):
+        x, z = -2.62 - r.random() ** 1.3 * 1.5, H + .14 - r.random() ** 2 * 1.3; q = r.uniform(.05, .1); b.quad([(x - q, V - .1 - r.random() * .05, z), (x, V - .13, z - q), (x + q, V - .1 - r.random() * .05, z), (x, V - .15, z + q)], 'leaf')
     b.done(); export('wall-end')
 
 
@@ -710,6 +768,15 @@ def pen():
     for a in range(16): a0, a1 = a * math.pi / 8, (a + 1) * math.pi / 8; b.tube((-1.5 + math.cos(a0) * .2, Y1 - .08, 1.45 + math.sin(a0) * .2), (-1.5 + math.cos(a1) * .2, Y1 - .08, 1.45 + math.sin(a1) * .2), .022, 'leaf', 6)
     b.box((-.4, Y1 - .035, 1.35), (.35, Y1 - .01, 1.85), 'paper', 1)
     for i in range(4): b.box((-.33, Y1 - .04, 1.45 + i * .09), (.05 + .06 * (i % 3), Y1 - .035, 1.475 + i * .09), 'dark')
+    # beyond the wire: earth, a hedge with some height, two trees and the blocks of the street (it was a black sea, 25.12.2026)
+    b.box((-26, -10, -.05), (26, 24, -.012), 'grass', 8)
+    for s in (-1, 1):
+        b.box((min(s * 4.9, s * 5.5), Y0 - 4, 0), (max(s * 4.9, s * 5.5), Y1 + 6, 1.15), 'leaf', 6)
+        for k, y in enumerate((1.2, 6.4)): b.tube((s * 6.6, y, 0), (s * 6.6, y, 2.6), .13, 'wood', 8); [b.tube((s * 6.6 + dx, y + dy, z), (s * 6.6 + dx, y + dy, z + h), rad, 'leaf', 9, rad * .55, caps=True) for dx, dy, z, h, rad in ((0, 0, 2.2, 1.5, 1.15), (.5, .6, 2.6, 1.2, .8), (-.4, -.7, 2.7, 1.3, .75))]
+        for k, (y0, y1, h, m) in enumerate(((-6, 1.5, 6.2, 'plaster'), (2.2, 9.5, 7.6, 'concrete'), (10.2, 18, 5.6, 'plaster'))):
+            x0, x1 = min(s * 11, s * 15), max(s * 11, s * 15); b.box((x0, y0, 0), (x1, y1, h), m, 6)
+            for z in range(int(h / 1.6)):
+                for n in range(int((y1 - y0) / 1.5)): y = y0 + .5 + n * 1.5; b.box((min(s * 10.96, s * 11.02), y, .8 + z * 1.6), (max(s * 10.96, s * 11.02), y + .7, 1.75 + z * 1.6), 'dark', 1)
     b.done(); export('pen')
 
 
@@ -782,9 +849,9 @@ def bucket():
 
 # ── the hand press ── (acts3d/press.ts: PRESS) the sheet goes in from the near side, over the drum, and comes out at the back
 def press():
-    fresh(); b = Build('press')
-    b.box((-1.7, -.75, -.06), (1.7, 1.25, 0), 'wood', 8)
-    for x in (-1.55, 1.55):
+    fresh(); b = Build('press')                                            # the table ends at the wheel: whoever turns it stands beside it
+    b.box((-1.7, -.75, -.06), (.59, 1.25, 0), 'wood', 8)
+    for x in (-1.55, .5):
         for y in (-.62, 1.1): b.box((x - .05, y - .05, -.92), (x + .05, y + .05, -.06), 'wood', 2)
     for s in (-1, 1):                                                   # its two cheeks, cast
         x = s * .52; pr = [(-.42, 0), (.5, 0), (.44, .1), (.3, .2), (.24, .46), (.12, .6), (-.12, .6), (-.24, .46), (-.3, .2), (-.4, .1)]
@@ -798,7 +865,7 @@ def press():
     for x, y, m in ((-1.35, .75, 'club'), (-1.08, .95, 'dark')): b.tube((x, y, 0), (x, y, .16), .1, 'steel', 12); b.tube((x, y, .155), (x, y, .158), .094, m, 12, caps=True)
     b.box((-1.5, -.45, 0), (-1.02, .2, .2), 'paper', 3)
     for i in range(7): b.box((-1.503, -.453, .02 + i * .028), (-1.017, .203, .023 + i * .028), 'dark')
-    b.tube((1.35, .95, 0), (1.35, .95, .03), .14, 'dark', 12, caps=True); b.tube((1.35, .95, .03), (1.35, .9, .62), .014, 'dark', 6); b.tube((1.35, .9, .62), (1.08, .62, .78), .014, 'dark', 6); b.tube((1.08, .62, .78), (.98, .52, .62), .05, 'club', 12, .13); b.tube((.985, .525, .635), (.98, .52, .628), .09, 'lamp', 12, caps=True)
+    b.tube((-1.52, 1.08, 0), (-1.52, 1.08, .03), .14, 'dark', 12, caps=True); b.tube((-1.52, 1.08, .03), (-1.52, 1.04, .62), .014, 'dark', 6); b.tube((-1.52, 1.04, .62), (-1.25, .76, .78), .014, 'dark', 6); b.tube((-1.25, .76, .78), (-1.15, .66, .62), .05, 'club', 12, .13); b.tube((-1.155, .665, .635), (-1.15, .66, .628), .09, 'lamp', 12, caps=True)
     b.done(); export('press')
 
 
@@ -807,7 +874,7 @@ def crank():
     fresh(); b = Build('crank'); b.tube((-.02, 0, 0), (.05, 0, 0), .05, 'steel', 12, caps=True)
     for i in range(5): a = i * 2 * math.pi / 5; b.tube((.02, 0, 0), (.02, math.cos(a) * .3, math.sin(a) * .3), .016, 'dark', 6)
     for i in range(28): a0, a1 = i * math.pi / 14, (i + 1) * math.pi / 14; b.tube((.02, math.cos(a0) * .31, math.sin(a0) * .31), (.02, math.cos(a1) * .31, math.sin(a1) * .31), .02, 'club', 7)
-    b.tube((.02, 0, .31), (.2, 0, .31), .026, 'wood', 10, caps=True); b.done(smooth=True, ao=False); export('crank')
+    b.tube((.02, 0, .22), (.2, 0, .22), .022, 'wood', 10, caps=True); b.done(smooth=True, ao=False); export('crank')
 
 
 def guillotine():
@@ -843,6 +910,20 @@ def stride(o, body):
         for j, i in enumerate(at): key.data[j].co = S[k][i] + Vector((0, 0, low[0] - low[k]))
 
 
+def shins(o, up=.34):
+    """the body has no leg where its skirt hangs; with her arms up the skirt rises and she stood on two loose boots (25.12.2026): the open tops of the legs go on up, under it"""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(o.data); uv = bm.loops.layers.uv.active; bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if .1 < v.co.z < .5], dist=.0004)
+    lo = min(v.co.z for v in bm.verts); rim = [e for e in bm.edges if e.is_boundary and all(.2 < v.co.z - lo < .46 and abs(v.co.x) < .3 for v in e.verts) and e.link_faces[0].calc_center_median().z < sum(v.co.z for v in e.verts) / 2]
+    at = {v: next(l[uv].uv.copy() for l in v.link_loops) for e in rim for v in e.verts}
+    new = [g for g in bmesh.ops.extrude_edge_only(bm, edges=rim)['geom'] if isinstance(g, bmesh.types.BMVert)]
+    skin = {v: at[min(at, key=lambda q: (q.co - v.co).length_squared)] for v in new}; at.update(skin)
+    for f in {f for v in new for f in v.link_faces}:
+        for l in f.loops: l[uv].uv = at[l.vert]
+    for v in new: v.co.z += up
+    print('  shins', len(rim), flush=True); bm.to_mesh(o.data); bm.free()
+
+
 def people(poses, faces, prefix, step=False):
     for era, bodies in PERIODS.items():
         fresh(); kept = []
@@ -856,6 +937,7 @@ def people(poses, faces, prefix, step=False):
                 if len(parts) > 1: bpy.ops.object.join()
                 o = bpy.context.view_layer.objects.active; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
                 for x in [x for x in new if x.name in bpy.data.objects and x != o and x.type != 'MESH']: bpy.data.objects.remove(x)
+                if body == 'look-mother' and not step: shins(o)
                 tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
                 m = o.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, faces / tris); m.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d')
                 o.name = o.data.name = f'{bi}-{pose}'
@@ -900,10 +982,10 @@ def cab():
     # inside: the floor, the dash with the meter on it, the wheel on his side, two benches with a worn seam
     b.grid((-W + .06, S - .1, .2), (W - .06, S - .1, .2), (W - .06, F, .2), (-W + .06, F, .2), 6, 6, 'dark', 1, bump=.004)
     b.box((-W + .06, S - .12, .5), (W - .06, S + .12, .9), 'dark', 6); b.box((-.12, S - .06, .9), (.12, S + .08, 1.03), 'dark', 1); b.box((-.1, S + .08, .92), (.1, S + .088, 1.01), 'red', 1)
-    cx, cy, cz = .4, S + .3, .93; n = 22; R = lambda a, r=.185: (cx + math.cos(a) * r, cy - math.sin(a) * r * .45, cz + math.sin(a) * r * .89)
+    cx, cy, cz = .4, S + .1, .99; n = 22; R = lambda a, r=.185: (cx + math.cos(a) * r, cy - math.sin(a) * r * .45, cz + math.sin(a) * r * .89)
     for i in range(n): b.tube(R(2 * math.pi * i / n), R(2 * math.pi * (i + 1) / n), .015, 'dark', 6)
     for a in (math.pi, 0, -math.pi / 2): b.tube((cx, cy, cz), R(a), .012, 'steel', 5)
-    b.tube((cx, cy, cz), (cx, S + .1, .78), .025, 'dark', 7)
+    b.tube((cx, cy, cz), (cx, S - .04, .86), .025, 'dark', 7)
     def bench(y, x0, x1, back):
         for i in range(4):
             a, c = y - .3 + i * .15, y - .3 + (i + 1) * .15; b.box((x0, a + .004, .34), (x1, c - .004, .5 + .012 * (i % 2)), 'wood', 4)

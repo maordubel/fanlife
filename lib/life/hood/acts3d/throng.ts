@@ -232,13 +232,13 @@ function dadOf(s: ThrongS): ArenaActor | null {
   if (s.v === 'against') return null
   const e = s.phase === 'end' ? ease(clamp(s.pt / 1.5)) : 0
   if (s.v === 'legs') {
-    if (s.phase === 'end') { const lost = s.end === 'lost', from: L3 = lost ? {u: 1.5, y: 0, v: 2.1} : {u: 0.1, y: 0, v: 2.4}, at = {u: lerp(from.u, 0.02, e), y: 0, v: lerp(from.v, 0.62, e)}, down = s.pt > 1.45; return {at, face: Math.PI - (lost ? 0.75 * (1 - e) : 0), pose: {speed: down ? 0 : 1.9, mood: down ? 'warm' : 'worried', lookDown: down ? 0.12 : 0.45, ...(down ? {knees: true, grip: 0.8, reachR: {u: -0.2, y: 0.9, v: 0.12}} : {})}} }
+    if (s.phase === 'end') { const lost = s.end === 'lost', from: L3 = lost ? {u: 1.5, y: 0, v: 2.1} : {u: 0.1, y: 0, v: 2.4}, at = {u: lerp(from.u, 0.02, e), y: 0, v: lerp(from.v, 0.62, e)}, down = s.pt > 1.45; return {at, face: Math.PI - (lost ? 0.75 * (1 - e) : 0), pose: {speed: down ? 0 : 1.9, mood: down ? 'warm' : 'worried', lookDown: down ? 0.12 : 0.45, ...(down ? {knees: true, grip: lost ? 0.8 : 0.25, reachR: {u: -0.2, y: 0.9, v: 0.12}, /* the shoe he found, held out where it is seen; or his other hand on the boy too */ reachL: lost ? {u: 0.4, y: 0.6, v: 0.3} : {u: 0.17, y: 0.8, v: 0.06}} : {})}} }
     return {at: {u: s.dadU - s.x, y: 0, v: THRONG.ahead - come(s) * THRONG.d + s.far}, face: 0.12 * Math.sin(s.t * 0.8), pose: {speed: 1.1, mood: 'neutral', grip: 1}}
   }
-  const side: L3 = {u: 0.42, y: 0, v: 0.06}
+  const side: L3 = {u: 0.42, y: 0, v: -0.08}
   if (s.beside || s.phase === 'end') { const k = s.phase === 'end' && s.end !== 'before' ? e : 1, from: L3 = s.end === 'over' ? {u: 0.5, y: 0, v: 2.3} : {u: 0.3, y: 0, v: 0.9}, come2 = s.end === 'over' && k < 0.98, jump = jumpOf(s)
     // he does not look at first: his hand comes down on the boy's shoulder, and then he does
-    return {at: {u: lerp(from.u, side.u, k), y: 0.12 * jump * Math.abs(Math.sin(s.t * 6.2 + 0.6)), v: lerp(from.v, side.v, k)}, face: come2 ? Math.PI : s.phase === 'end' ? (s.pt > 1.7 ? 0.75 : 0.1) : 0, pose: {speed: come2 ? 1.6 : 0, mood: s.phase === 'end' ? 'smile' : jump > 0.3 ? 'laugh' : 'neutral', lookDown: s.phase === 'end' && s.pt > 1.7 ? 0.5 : 0, grip: 0.9, ...(s.phase === 'end' && !come2 ? {reachL: {u: 0.06, y: 1.12, v: 0.05}} : {}), ...(jump > 0.3 ? {reachR: {u: 0.62, y: 2.05, v: 0.25}} : {reachR: {u: 0.62, y: 1.15, v: 0.3}})}} }
+    return {at: {u: lerp(from.u, side.u, k), y: 0.12 * jump * Math.abs(Math.sin(s.t * 6.2 + 0.6)), v: lerp(from.v, side.v, k)}, face: come2 ? Math.PI : s.phase === 'end' ? (s.pt > 1.7 ? 0.75 : 0.1) : 0, pose: {speed: come2 ? 1.6 : 0, mood: s.phase === 'end' ? 'smile' : jump > 0.3 ? 'laugh' : 'neutral', lookDown: s.phase === 'end' && s.pt > 1.7 ? 0.5 : 0, grip: 0.9, ...(s.phase === 'end' && !come2 ? {reachL: {u: 0.06, y: 1.14, v: 0.1}} : {}), ...(jump > 0.3 ? {reachR: {u: 0.62, y: 2.05, v: 0.25}} : {})}} }
   const at = {u: s.dadU - s.x, y: 0, v: THRONG.ahead - come(s) * THRONG.d + s.far}
   return {at, face: 0, pose: {speed: 0, mood: 'neutral', grip: 1, reachR: {u: at.u + 0.12, y: 2 + 0.03 * Math.sin(s.t * 3), v: at.v + 0.08}}}
 }
@@ -248,19 +248,20 @@ const speaker = (s: ThrongS): string | null => { if (!s.turn) return null; const
 function heroOf(s: ThrongS): ArenaActor {
   const at = heroAt(s), hand = s.pull ?? s.thru, y = HAND_Y[s.v], moving = s.thru ? 1.3 : s.v === 'legs' && s.phase === 'go' ? 0.85 : 0, base: ArenaPose = {speed: moving, mood: 'neutral', lookDown: s.v === 'legs' ? -0.1 : -0.25, grip: 0.9}
   if (s.phase === 'end') {
-    if (s.v === 'legs') return {at, face: 0, pose: {speed: 0, mood: s.pt > 1.2 ? 'smile' : 'worried', lookDown: s.pt > 1.45 ? 0 : -0.35, grip: 0.8, ...(s.pt > 1.45 ? {reachR: {u: 0.2, y: 0.98, v: 0.42}} : {reachR: {u: 0.12, y: 1.2, v: 0.4}})}}
+    if (s.v === 'legs') return {at, face: 0, pose: {speed: 0, mood: s.pt > 1.2 ? 'smile' : 'worried', lookDown: s.pt > 1.45 ? 0 : -0.35, ...(s.pt > 1.45 ? {} : {grip: 0.8}), ...(s.pt > 1.45 ? {/* laid on his father's shoulder */ reachR: {u: 0.17, y: 1.03, v: 0.41}, grip: 0.3} : {reachR: {u: 0.12, y: 1.2, v: 0.4}})}}
     if (s.v === 'rows') return {at, face: s.pt > 1.7 ? -0.5 : 0, pose: {speed: 0, mood: s.end === 'over' && s.pt < 1.2 ? 'worried' : 'smile', lookDown: s.pt > 1.7 ? -0.45 : -0.1}}
-    return s.end === 'across' ? {at, face: 0.7 * ease(clamp((s.pt - 2) / 0.8)), pose: {speed: 0, mood: s.pt > 1 ? 'smile' : 'neutral', panting: s.pt < 1.4, ...(s.pt > 1.2 ? {reachR: {u: at.u + 0.12, y: 1.08, v: at.v + 0.24}, grip: 1} : {})}} : {at, face: 0.4, pose: {speed: 0, mood: 'neutral', panting: true, lookDown: 0.1, reachL: {u: at.u - 0.02, y: 1.16, v: 0.2}, grip: 1}}
+    return s.end === 'across' ? {at, face: 0.7 * ease(clamp((s.pt - 2) / 0.8)), pose: {speed: 0, mood: s.pt > 1 ? 'smile' : 'neutral', panting: s.pt < 1.4, ...(s.pt > 1.2 ? {reachR: {u: at.u + 0.17, y: 1.24, v: at.v + 0.32}, grip: 1} : {})}} : {at, face: 0.4, pose: {speed: 0, mood: 'neutral', panting: true, lookDown: 0.1, reachL: {u: at.u - 0.06, y: 1.14, v: 0.3}, grip: 1}}
   }
   if (s.phase === 'part') { const down = clamp(s.pt / 0.6) * (1 - s.room); return {at, face: s.room > 0.4 ? 0.6 * Math.sin(s.pt * 2.2) : 0, pose: {...base, speed: s.pt < 0.9 ? 0.8 : 0, mood: 'worried', lean: 0.18 * down, lookDown: s.room > 0.4 ? -0.3 : 0.4, ...(s.room > 0.4 ? {} : {reachR: {u: at.u + 0.12, y: 1.05, v: at.v + 0.5}})}} }
   if (s.phase === 'swell') { const on = !!s.finger || s.hold, u = s.beside ? 0.24 : gapU(s, s.lane) + 0.12; return {at, face: 0, pose: {...base, speed: 0, mood: s.pt > 1 ? (on ? 'laugh' : 'surprised') : 'surprised', ...(on ? {reachR: {u, y: 1.05, v: s.beside ? 0.16 : THRONG.ahead - 0.16}, grip: 1} : {})}} }
   // the near hand is on the coat; the other one is out in front of him, or over what he hides
   const pose = {...base}
   if (s.twist === 'snag') return {at: {...at, v: at.v - 0.08}, face: 0.7, pose: {...pose, speed: 0, lean: -0.14, mood: 'surprised', lookDown: 0.4, reachL: {u: at.u - 0.12, y: 0.8, v: -0.2}}}
-  const other: L3 = s.v === 'against' ? {u: at.u + 0.02, y: s.twist === 'scarf' ? 1.13 : 1.17, v: at.v + 0.2} : {u: at.u + 0.02, y: y + 0.06, v: at.v + 0.42}
-  if (hand && hand.side && s.slip < 0.62) { const j = hand.side < 0 ? hand.g - 1 : hand.g, him = throngBodies(s).find(b => b.id === s.row * 16 + mod(j, 16)), edge: L3 = {u: him ? him.u - hand.side * THRONG.half * 0.9 : gapU(s, hand.g), y, v: Math.max(at.v + 0.16, (him?.v ?? rowV(s, s.row)) - 0.12)}; Object.assign(pose, hand.side > 0 ? {reachR: edge, reachL: other} : {reachL: edge, reachR: other}, {grip: 1, lean: 0.1}) }
+  const near = (p: L3): L3 => ({...p, u: clamp(p.u, at.u - 0.5, at.u + 0.5), v: Math.min(p.v, at.v + 0.6)}) // (as far as an arm goes with his back straight: he steps to a coat, he does not dive for it)
+  const other: L3 = s.v === 'against' ? {u: at.u - 0.04, y: s.twist === 'scarf' ? 1.13 : 1.17, v: at.v + 0.36} : {u: at.u + 0.02, y: y + 0.06, v: at.v + 0.42}
+  if (hand && hand.side && s.slip < 0.62) { const j = hand.side < 0 ? hand.g - 1 : hand.g, him = throngBodies(s).find(b => b.id === s.row * 16 + mod(j, 16)), edge: L3 = {u: him ? him.u - hand.side * THRONG.half * 0.9 : gapU(s, hand.g), y, v: Math.max(at.v + 0.16, (him?.v ?? rowV(s, s.row)) - 0.12)}; Object.assign(pose, hand.side > 0 ? {reachR: near(edge), reachL: other} : {reachL: near(edge), reachR: other}, {grip: 1, lean: 0.1}) }
   else if (s.v === 'against') pose.reachL = other
-  else if (s.pull) pose.reachR = {u: gapU(s, s.pull.g), y, v: rowV(s, s.row) - 0.1}
+  else if (s.pull) pose.reachR = near({u: gapU(s, s.pull.g), y, v: rowV(s, s.row) - 0.1})
   return {at, face: s.turn ? 0 : hand ? -0.5 * (hand.g - s.lane) * (1 - clamp(s.slip)) : 0, pose: {...pose, mood: s.turn ? 'surprised' : s.twist === 'scarf' ? 'worried' : 'neutral', ...(s.turn ? {lookDown: -0.45} : {})}}
 }
 function castOf(s: ThrongS): (ArenaActor & {who: string})[] {
@@ -299,7 +300,7 @@ const DEF: Act3dDef<ThrongS> = {
       shoe: s.v === 'legs' && (s.phase === 'end' || (s.phase === 'part' && s.pt > 0.7)) ? {u: 0.34, y: s.phase === 'part' ? 0.18 * Math.max(0, Math.sin(Math.PI * clamp((s.pt - 0.7) / 0.5))) : 0, v: -0.42} : null, scarf: s.v !== 'against' ? null : s.twist === 'scarf' || s.end === 'across' ? 'out' : 'in', snag: s.twist === 'snag', dust: s.v === 'legs' ? (s.phase === 'part' ? 1 : 0.5) : 0, end: s.end} },
   hero: heroOf, cast: castOf,
   cam: (s, aspect) => { const tall = aspect < 1, E = EYE[s.v], fov = (n: number) => (tall ? n : n * 0.74)
-    if (s.phase === 'end') return s.v === 'legs' ? {at: at(0.62, 1.02, -0.8), look: at(0, 0.84, 0.32), fov: fov(60), rate: 2.2} : s.v === 'rows' ? {at: at(0.35, 1.4, 1.38), look: at(0.16, 1.22, 0), fov: fov(60), rate: 2.2} : s.end === 'across' ? {at: at(0.35, 1.35, 1.35), look: at(-0.02, 1.2, -0.1), fov: fov(58), rate: 2.2} : {at: at(0.75, 1.35, 1.2), look: at(-0.25, 1.2, 0.05), fov: fov(62), rate: 2.2}
+    if (s.phase === 'end') return s.v === 'legs' ? {at: at(0.8, 1.35, -1.2), look: at(0, 0.8, 0.32), fov: fov(60), rate: 2.2} : s.v === 'rows' ? {at: at(0.35, 1.4, 1.38), look: at(0.16, 1.22, 0), fov: fov(60), rate: 2.2} : s.end === 'across' ? {at: at(0.35, 1.35, 1.35), look: at(-0.02, 1.2, -0.1), fov: fov(58), rate: 2.2} : {at: at(0.75, 1.35, 1.2), look: at(-0.25, 1.2, 0.05), fov: fov(62), rate: 2.2}
     if (s.phase === 'part' && s.pt > 1.2) return {at: at(0.5, 0.55, -0.95), look: at(-0.05, 0.85, 1), fov: fov(64), rate: 2.4}
     if (s.phase === 'swell' && s.beside) return {at: at(0.18, 1.62, -1.2), look: at(0.14, 1.3, 2.4), fov: fov(64), rate: 2.4}
     // it leans in as the gap opens, and is pushed up with everybody when they jump
@@ -334,12 +335,12 @@ export const THRONG_PLUG = plug<ThrongS>({
     shot(1.7, [at(0, 1.22, 0.72), at(-0.1, 1.12, -0.02), 56], [at(0.01, 1.14, 0.7), at(-0.1, 1.08, -0.02), 46], 'heart'),
     shot(1.6, [at(0.3, 2.3, 0.2), at(0, 1.9, 9), 48], [at(0.2, 2.45, 0.7), at(0, 1.9, 11), 42], 'step'),
   ]),
-  exit: (s, _hero, good) => (s.v === 'legs' ? good ? [shot(4.5, [at(0.62, 1.0, -0.8), at(0, 0.85, 0.32), 58], [at(0.4, 2.75, -0.95), at(0, 0.7, 0.4), 50], 'keep')]
+  exit: (s, _hero, good) => (s.v === 'legs' ? good ? [shot(4.5, /* both of them over the card: his father's face is the prize (it was cut at the moustache, 25.12.2026) */ [at(0.8, 1.35, -1.2), at(0, 0.74, 0.32), 58], [at(0.55, 2.6, -1.35), at(0, 0.55, 0.4), 52], 'keep')]
     // his shoe, and past it the two of them
     : [shot(4.5, [at(0.62, 0.3, -0.92), at(0.05, 0.6, 0.35), 54], [at(0.75, 0.42, -0.98), at(0.02, 0.75, 0.4), 46], 'heart')]
-    : s.v === 'rows' ? good ? [shot(4.5, [at(-0.1, 1.55, -1.45), at(0.2, 1.2, 1.2), 54], [at(0.1, 2.35, -2.45), at(0.15, 1.0, 5), 54], 'crowd-swell')]
+    : s.v === 'rows' ? good ? [shot(4.5, /* his father's head in it (25.12.2026) */ [at(-0.35, 1.75, -2.3), at(0.2, 0.75, 1.2), 56], [at(0.1, 2.35, -2.9), at(0.15, 0.7, 3), 56], 'crowd-swell')]
       : [shot(4.5, [at(-0.1, 1.4, 1.35), at(0.1, 1.25, 0), 48], [at(0.3, 2.9, 2.2), at(0.05, 1.0, 0), 54], 'keep')]
-      : good ? [shot(4.5, [at(0.3, 1.3, 1.25), at(-0.02, 1.2, -0.1), 48], [at(0.5, 1.45, 2.6), at(0, 1.2, -0.6), 40], 'keep')]
+      : good ? [shot(4.5, [at(0.5, 1.45, 1.9), at(0, 1.02, -0.1), 52], [at(0.6, 1.5, 2.7), at(0, 1.0, -0.6), 44], 'keep')]
         : [shot(4.5, [at(0.7, 1.35, 1.15), at(-0.25, 1.15, 0.05), 54], [at(0.6, 2.8, 2.4), at(-0.2, 0.9, 0), 50], 'door')]),
   track: 'steps-to-the-terrace',
   // under the coats it is a sound from another room; for one second there is none; then all of it

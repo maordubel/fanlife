@@ -11,7 +11,7 @@ import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDe
 
 export const PRESS_NIGHT = 'press-night' as unknown as ActId
 /** the table's top, and the press on it: its middle, the wheel at its right cheek (build.py: press, crank) */
-export const PRESS = {y: 0.92, v: 0.95, wheel: {u: 0.6, y: 1.28, v: 0.95}, limitS: 60, sheets: 24, per: 2, slow: 0.45, fine: [0.62, 1.5] as const, hot: 1.75, jamPull: 0.3, tear: 1.15, cuts: 2, cutV: 1.1} as const
+export const PRESS = {y: 0.92, v: 0.95, wheel: {u: 0.6, y: 1.28, v: 0.95}, /** how far from its middle the handle is */ pin: 0.22, limitS: 60, sheets: 24, per: 2, slow: 0.45, fine: [0.62, 1.5] as const, hot: 1.75, jamPull: 0.3, tear: 1.15, cuts: 2, cutV: 1.1} as const
 export type PressS = Act3dState & {kind: 'press'; phase: 'square' | 'turn' | 'jam' | 'cut' | 'done'; phaseT: number
   /** the sheet on the near board: off its line, askew, and how far it is pushed in (0..1) */
   sheet: {x: number; r: number; in: number}; grab: {x: number; y: number; at: number} | null; ang: number | null; wheel: number; speed: number; heat: number; fed: number; good: number; blots: number; torn: number; jamAt: number; pulled: number
@@ -87,7 +87,7 @@ const uncut = (s: Pick<PressS, 'phase' | 'cuts'>): boolean => s.phase === 'done'
 /** the night ran out before the paper did: there is not enough to throw up, and his friend turns the sack over to see */
 export const short = (s: Pick<PressS, 'phase' | 'good' | 'cuts'>): boolean => s.phase === 'done' && (uncut(s) || s.good < PRESS.sheets * 0.5)
 /** his two hands on the mouth of it, and two shakes */
-export const sackHands = (t: number): {reachR: L3; reachL: L3} => { const y = 1.12 + 0.07 * Math.sin(Math.min(t, 2.4) * 11) * Math.max(0, 1 - t / 2.4); return {reachR: {u: -1.66, y, v: 1.66}, reachL: {u: -1.32, y, v: 1.46}} }
+export const sackHands = (t: number): {reachR: L3; reachL: L3} => { const y = 1.12 + 0.07 * Math.sin(Math.min(t, 2.4) * 11) * Math.max(0, 1 - t / 2.4); return {reachR: {u: -0.75, y, v: 2.62}, reachL: {u: -0.36, y, v: 2.52}} }
 export const pressStars = (s: PressS): Stars => capped(s, (s.cuts >= PRESS.cuts && s.good >= PRESS.sheets - 4 && !s.torn && straight(s) ? 3 : s.good >= PRESS.sheets * 0.6 && s.fed >= PRESS.sheets ? 2 : s.good >= 6 ? 1 : 0) as Stars)
 
 export const PRESS_DEF: Act3dDef<PressS> = {
@@ -99,13 +99,14 @@ export const PRESS_DEF: Act3dDef<PressS> = {
   plane: () => null, score: () => 0, clock: () => 17 * 60 + 30,
   scene: s => ({k: 'press', phase: s.phase, sheet: {...s.sheet}, wheel: s.wheel, speed: s.speed, heat: s.heat, fed: s.fed, good: s.good, blots: s.blots, pulled: clamp(s.pulled / PRESS.jamPull), cuts: s.cuts, knife: Math.max(s.knife * 0.75, clamp(1 - (s.t - s.fallT) / 0.3)), throwT: s.phase === 'done' ? s.phaseT : -1, few: uncut(s) ? 0 : short(s) ? s.good : null}),
   hero: s => { const w = PRESS.wheel, a = s.wheel * Math.PI * 2, on = s.phase === 'turn', q = s.sheet
-    return {at: {u: on ? 0.36 : s.phase === 'jam' ? 0.2 : 0, y: 0, v: 0.04}, face: on ? -0.06 : 0, pose: {speed: 0, lookDown: s.phase === 'done' ? (short(s) ? 0.45 : 0) : 0.7, grip: 1, effort: on ? 0.3 : 0.1, mood: s.phase === 'done' ? (short(s) ? 'worried' : 'laugh') : 'neutral', celebrate: s.phase === 'done' && !short(s) && s.phaseT > 0.45,
-      ...(s.phase === 'done' ? {} : on ? {reachR: {u: w.u + 0.11, y: w.y + Math.cos(a) * 0.31, v: w.v - Math.sin(a) * 0.31}, reachL: {u: 0, y: PRESS.y + 0.12, v: 0.46}} : s.phase === 'jam' ? {reachR: {u: 0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}, reachL: {u: -0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}}
-        : s.phase === 'cut' ? {reachR: {u: 0.78, y: PRESS.y + 0.34 - 0.26 * s.knife, v: 0.34}, reachL: {u: -0.24, y: PRESS.y + 0.09, v: 0.36}} : {reachR: {u: 0.24 + q.x, y: PRESS.y + 0.13, v: 0.1 + 0.32 * q.in}, reachL: {u: -0.24 + q.x, y: PRESS.y + 0.13, v: 0.1 + 0.32 * q.in}})}} },
-  cast: s => [{who: 'mate', at: {u: s.phase === 'done' ? lerp(-1.02, -1.25, clamp(s.phaseT / 0.5)) : -1.02, y: 0, v: 1.95}, face: Math.PI + 0.55, pose: short(s) ? {speed: 0, lookDown: 0.6, mood: 'worried' as const, grip: 1, ...sackHands(s.phaseT)} : {speed: 0, lookDown: s.phase === 'done' ? 0 : 0.5, mood: s.phase === 'jam' ? 'worried' : 'smile', celebrate: s.phase === 'done' && s.phaseT > 0.45, reachR: s.phase === 'turn' ? {u: -0.58, y: PRESS.y + 0.12, v: 1.6} : null}}],
+    // at the wheel he stands behind it, clear of the table, and his fist goes round with the handle (from over the table no arm reached it, 25.12.2026)
+    return {at: on ? {u: 0.86, y: 0, v: w.v - 0.44} : {u: s.phase === 'jam' ? 0.2 : 0, y: 0, v: 0.04}, face: on ? -0.12 : 0, pose: {speed: 0, lookDown: s.phase === 'done' ? (short(s) ? 0.45 : 0) : 0.7, grip: 1, effort: on ? 0.3 : 0.1, mood: s.phase === 'done' ? (short(s) ? 'worried' : 'laugh') : 'neutral', celebrate: s.phase === 'done' && !short(s) && s.phaseT > 0.45,
+      ...(s.phase === 'done' ? {} : on ? {reachR: {u: w.u + 0.13, y: w.y + Math.cos(a) * PRESS.pin, v: w.v - Math.sin(a) * PRESS.pin}} : s.phase === 'jam' ? {reachR: {u: 0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}, reachL: {u: -0.12, y: PRESS.y + 0.2, v: 0.62 - 0.25 * clamp(s.pulled / PRESS.jamPull)}}
+        : s.phase === 'cut' ? {flat: 'l' as const, reachR: {u: 0.78, y: PRESS.y + 0.34 - 0.26 * s.knife, v: 0.34}, reachL: {u: -0.24, y: PRESS.y + 0.09, v: 0.36}} : {flat: true, reachR: {u: 0.24 + q.x, y: PRESS.y + 0.16, v: 0.2 + 0.22 * q.in}, reachL: {u: -0.24 + q.x, y: PRESS.y + 0.16, v: 0.2 + 0.22 * q.in}})}} },
+  cast: s => [{who: 'mate', /* past the end of the table: he stood inside it, its lamp on his head (25.12.2026) */ at: short(s) ? {u: -0.5, y: 0, v: 3} : {u: -0.9, y: 0, v: 2.62}, face: short(s) ? Math.PI + 0.25 : Math.PI + 0.35, pose: short(s) ? {speed: 0, lookDown: 0.6, mood: 'worried' as const, grip: 1, ...sackHands(s.phaseT)} : {speed: 0, lookDown: s.phase === 'done' ? 0 : 0.5, mood: s.phase === 'jam' ? 'worried' : 'smile', celebrate: s.phase === 'done' && s.phaseT > 0.45, reachR: s.phase === 'turn' ? {u: -0.72, y: PRESS.y + 0.1, v: 2.12} : null}}],
   // the paper from straight above while his hands are on it; the wheel from across the press, his face behind it and the sheets coming at us
   cam: (s, aspect) => { const tall = aspect < 1
     if (s.phase === 'done') return {at: {u: 0.9, y: 1.7, v: 3.3}, look: {u: -0.25, y: 1.35, v: 0.6}, fov: tall ? 56 : 42, rate: 3}
-    return s.phase === 'turn' ? {at: {u: 0.24, y: tall ? 2.6 : 2, v: tall ? 3.5 : 2.9}, look: {u: 0.24, y: tall ? 0.86 : 1.1, v: 0.7}, fov: tall ? 57 : 38, rate: 3}
+    return s.phase === 'turn' ? {at: {u: 0.42, y: tall ? 2.5 : 2, v: tall ? 4 : 3.2}, look: {u: 0.42, y: tall ? 0.9 : 1.1, v: 0.8}, fov: tall ? 60 : 42, rate: 3}
       : {at: {u: 0, y: tall ? 3.15 : 2.7, v: 0.86}, look: {u: 0, y: PRESS.y, v: 0.62}, fov: tall ? 52 : 46, rate: 4} },
 }

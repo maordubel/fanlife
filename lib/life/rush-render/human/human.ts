@@ -43,7 +43,7 @@ import {cheerAim, fingers, guardArm, layOne, newArms, palmOf, partHands, remembe
 import {handsOf, SHAPES, type Shape, type ShapeName} from './fingers'
 import {layHold, newHold, type HoldIn, type HoldName} from './holds'
 import {readJoint, readRig, rigOf, type Rig} from './rig'
-import {CLIP_HOLD, lapAim, onSkirt} from './settle'
+import {CLIP_HOLD, flatHand, handInHand, lapAim, onSkirt} from './settle'
 import {newStance, stand, type Stance, seatFeet} from './stance'
 import {goToward, newToward, type Toward} from './toward'
 
@@ -572,7 +572,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
     for (const m of tongues) m.removeFromParent()
-    if(o.outfit && !o.outfit.only){ /* the outfit has its own */ }
+    // the outfit has its own things; his curls are his, whatever he wears (his father lost them with every change of shirt and was another man, 25.12.2026)
+    if(o.outfit && !o.outfit.only){ if(a.look)accessories(model,a.id,x.lite,period(a.id),true) }
     else if(a.look)accessories(model,a.id,x.lite,period(a.id))
     else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
     { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
@@ -724,7 +725,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const sm = src as THREE.SkinnedMesh, bones: THREE.Bone[] = []
       for (const b of sm.skeleton.bones) { const mine = model.getObjectByName(b.name) as THREE.Bone | undefined; if (!mine) return; bones.push(mine) }
       const map = (sm.material as THREE.MeshStandardMaterial).map ?? null, o = h.o
-      const top = look ? '#ffffff' : '#' + new THREE.Color(o.top).lerp(WHITE, 0.12).getHexString()
+      const top = look ? '#ffffff' : /* his jacket stays his jacket past the line: a friend ran across an alley and changed from red to blue (25.12.2026) */ '#' + new THREE.Color(o.outfit?.top?.a ?? o.top).lerp(WHITE, 0.12).getHexString()
       const trim = look ? '#ffffff' : o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString())
       const fit = o.outfit?.only ? null : o.outfit, legs = fit ? [fit.bottom.a, /shorts|skirt/.test(fit.bottom.cut) ? '#dcae90' : fit.bottom.a] as const : null, key = `lod|${map?.uuid ?? 'none'}|${top}|${trim}|${legs ?? ''}`
       let mat = mats.get(key)
@@ -1278,7 +1279,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     stand(rig, h.stance!, h.root, onFeet > 0.35 ? 1 : 0, dt, live)
     // what he reaches for is further than his arm: he bends to it (toward.ts), before the arms are laid
     if (!st.ride && !(wired && HELD_FACE.eyes)) { REACHES.r = R ? h.model.worldToLocal(REACH_R.set(R.x, R.y, R.z)) : null; REACHES.l = L ? h.model.worldToLocal(REACH_L.set(L.x, L.y, L.z)) : null
-      if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live) }
+      if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live, st.palm ? 0.6 * rig.A.hand : 0) }
     if (sit && !st.ride) { const down = h.acts.get('sit.full')?.w ?? 0; if (down > 0.6) seatFeet(rig, (down - 0.6) / 0.4) }
     // what the arms are doing: a gesture's own pose, then his idle's, then what his standing clip was drawn as
     const calm = still > 0.4 && !sit && !kneel
@@ -1303,7 +1304,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       W.shape = SHAPES[run * moving > 0.4 ? 'loose' : gest ? GEST_HAND[gest] ?? 'rest' : cheer ? 'fist' : st.wave && s === 'r' ? 'open' : st.carry ? 'hold' : 'rest']
       if (gest === 'wave' && s === 'l') W.shape = SHAPES.rest
       if (cheer) W.straight = 0.85; else if (run * moving > 0.4) W.straight = 0.5
-      if (to) { W.key = 'reach'; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)) }
+      W.palm = false; W.grasp = 0; const under = st.flat === 'under' || st.flat === (s === 'r' ? 'under-r' : 'under-l'); if (to) { W.key = 'reach'; W.palm = !!st.palm; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)); if (st.flat === true || st.flat === s || under) { W.turn = TURN; flatHand(rig, s, AT, TURN, under); W.shape = SHAPES.laid } else if (st.joins?.hand === s) { W.turn = TURN; handInHand(rig, s, AT, st.joins.over, TURN); W.shape = SHAPES.grip } }
       else if (cheer && cheerAim(rig, s, AT)) { W.key = 'cheer'; W.at = AT }
       // hand in hand: the same height over the ground for the man and the child
       else if ((gest === 'hold' && s === 'r') || (gest === 'held' && s === 'l')) { W.key = 'hand'; W.at = AT.set(side * 0.27 / sc, 0.74 / sc, 0.03 / sc) }
@@ -1311,7 +1312,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       else if (lap) { W.key = 'lap'; W.at = AT; W.pole = POLE; W.turn = TURN; lapAim(rig, s, AT, POLE, TURN); W.shape = SHAPES.laid }
       // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
       else if (s === 'l' && h.carries && !sit && !kneel && !cheer) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
-      if (st.grip && (to || !aim)) W.shape = mixShape(W.shape, SHAPES.grip, st.grip)
+      if (st.joins?.hand === s && to) W.shape = mixShape(SHAPES.rest, SHAPES.grip, st.joins.over ? 0.62 : 0.42); else if (st.grip && st.flat !== true && st.flat !== s && !under && to) /* a hand that has nothing in it does not hold: it hangs open beside him (fists on nothing, 25.12.2026) */ { W.shape = mixShape(W.shape, SHAPES.grip, st.grip); W.grasp = Math.min(1, st.grip) }
       const a = h.arms![s]
       layOne(rig, h.arms!, s, W, dt, live)
       // (a child on his shoulders, somebody in his arms: that is not his own body)
@@ -1364,7 +1365,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   S.blink -= dt
   if (S.blink < 0) S.blink = Math.random() < 0.18 ? 0.36 : 2.2 + Math.random() * 3.8
   const blinkSpan = rhythm?.[0] ?? .17
-  const shut = S.blink < blinkSpan ? Math.sin((S.blink / blinkSpan) * Math.PI) : 0
+  const shut = S.blink < blinkSpan && !st.awake ? Math.sin((S.blink / blinkSpan) * Math.PI) : 0
   for (let i = 0; i < F.length; i++) F[i] = F[i]! + (row[i]! - F[i]!) * fr
   const sk = st.speak ?? (st.talk ? 1 : 0)
   // A hint of asymmetry at rest, fading completely when a directed expression takes over.

@@ -295,15 +295,15 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
     return f.found ? [shot(7, [v3(1.6, 1.7, GATE_V - 3.4), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.1, 0)), 48], [v3(0.6, 2.2, GATE_V - 5), near(v3(FRISK.van.u - 1.4, 0, GATE_V + FRISK.van.v), v3(0, 1.2, 0)), 50])]
       : [shot(8, [v3(0.3, IN_END.y + 1.6, IN_END.v - 4.8), v3(0, IN_END.y + 1.6, IN_END.v), 50], [v3(-1.9, IN_END.y + 3.1, IN_END.v - 7.6), v3(0, IN_END.y + 1.5, IN_END.v + 1), 52])]
   }
-  if (s.kind === 'sneak') { const x = s as SneakS
+  if (s.kind === 'sneak') { const x = s as SneakS, open = hero.u > 0 ? -1 : 1 // (the side of the alley he does not stand at: with the alley turned round the lens was inside its wall, 25.12.2026)
     // over the shutter's side of it: him, out of breath, and nobody behind; else the alley closes over him from above
-    if (x.run > 0) return good ? [shot(7, [at(1.7, 1.1, 3.0), at(0, 1.3, 0), 46], [at(-0.4, 1.4, 3.6), at(0, 1.4, 0), 42])] : [shot(8, [at(1.2, 1.6, 2.8), at(0, 1.1, -1.5), 48], [at(1.8, 2.8, 4.6), at(0, 0.8, -2), 50])]
-    return good ? [shot(7, [at(1.3, 1.2, 2.9), at(0, 1.2, -0.5), 48], [at(-0.5, 1.5, 3.7), at(0, 1.2, -0.6), 46])] : [shot(8, [at(0.4, 3.0, -3.0), at(0, 1, 0.6), 48], [at(0.4, 7.5, -4.6), at(0, 0.4, 1), 50])] }
+    if (x.run > 0) return good ? [shot(7, [at(1.7 * open, 1.1, 3.0), at(0, 1.3, 0), 46], [at(0.4 * open, 1.4, 3.6), at(0, 1.4, 0), 42])] : [shot(8, [at(1.2 * open, 1.6, 2.8), at(0, 1.1, -1.5), 48], [at(1.8 * open, 2.8, 4.6), at(0, 0.8, -2), 50])]
+    return good ? [shot(7, /* from the side the wall leaves open: the post of the shutter stood across it, and his friend behind his head (25.12.2026) */ [at(2.0 * open, 1.25, 2.7), at(0.1 * open, 1.2, -0.5), 46], [at(1.45 * open, 1.45, 3.1), at(0.15 * open, 1.2, -0.7), 48])] : [shot(8, [at(0.4 * open, 3.0, -3.0), at(0, 1, 0.6), 48], [at(0.4 * open, 7.5, -4.6), at(0, 0.4, 1), 50])] }
   // his face first, then up, until the whole column is in it; or low behind the last wheel
   if (s.kind === 'convoy') return good ? [shot(2.6, [at(0.95, 1.45, 2.1), at(-0.06, 1.18, 0), 36], [at(0.7, 1.5, 2.0), at(-0.05, 1.2, 0), 34]), shot(6, [at(1.0, 3.6, 2.2), at(0, 0.6, -3.5), 52], [at(0.5, 6.6, 2.6), at(0, 0.2, -7.5), 56])] : [shot(8, [at(-1.4, 1.5, -3.0), at(0, 1, 3), 46], [at(-1.8, 2.1, -6.5), at(0, 1, 4), 46])]
   if (s.kind === 'march') return good ? [shot(8, [at(0.7, 1.5, 2.8), at(0, 1.2, 0), 46], [at(0.2, 2.9, 3.9), at(0, 0.7, -2.2), 60])] : [shot(8, [at(-1, 1.7, -2.4), at(0, 1.2, 3), 46], [at(-1.5, 2.4, -5), at(0, 1, 4), 46])]
   // from the van's side: all of them, and behind them a hotel that nobody is asleep in; or the blue light on his face
-  if (s.kind === 'wake') return !good || (s as WakeS).phase === 'caught' ? [shot(8, [at(-1.2, 1.5, 2.6), at(0, 1.4, 0), 42], [at(-1.8, 1.7, 3.8), at(0, 1.3, 0), 44])] : [shot(8, [v3(0.5, 1.5, -7.4), v3(1.2, 2.2, 2), 50], [v3(-0.4, 1.5, -9.4), v3(0.2, 6.6, HOTEL.v), 60])]
+  if (s.kind === 'wake') return !good || (s as WakeS).phase === 'caught' ? [shot(8, [at(-1.2, 1.5, 2.6), at(0, 1.4, 0), 42], [at(-1.8, 1.7, 3.8), at(0, 1.3, 0), 44])] : [shot(8, [v3(0.5, 1.5, -7.4), v3(1.2, 2.2, 2), 50], [v3(1.7, 1.45, -8.6), v3(1.5, 5.6, HOTEL.v), 62])]
   // from the lamp down: the whole of it, drying
   // or down to the strip that stayed white, and the two who stand over it
   if (s.kind === 'cloth' && !good) { const b = bare(s as ClothS), k = b.u > 0 ? -1 : 1; return [shot(8, [v3(1.1, 7.2, -2.6), v3(0, 0, 5), 50], [v3(b.u + 1.3 * k, 2.5, b.v - 3.0), v3(b.u, 0.25, b.v + 0.2), 46])] }
@@ -314,31 +314,33 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'mosaic') return [shot(8, [v3(1.4, 2.6, -5.5), v3(0, 3.9, 8), 50], good ? [v3(-1.2, 6.4, -13.5), v3(0, 4.3, 8), 54] : [v3(3.4, 3.4, -9), v3(0.8, 4.0, 8), 50])]
   // it comes down round the two of them
   // or a sack turned over, and nothing in it
-  if (s.kind === 'press' && short(s as PressS)) return [shot(8, [v3(0.35, 1.5, -0.5), v3(-1.3, 1.15, 1.8), 46], [v3(-0.35, 1.3, 0.1), v3(-1.42, 0.95, 1.75), 36])]
+  if (s.kind === 'press' && short(s as PressS)) return [shot(8, /* past him, never through the back of his head */ [v3(1.35, 1.75, 1.35), v3(-0.45, 1.02, 2.8), 56], [v3(1.15, 1.66, 1.5), v3(-0.45, 1.0, 2.8), 54])]
   if (s.kind === 'press') return [shot(8, [v3(1.5, 1.35, 3.3), v3(-0.3, 1.35, 0.6), 46], good ? [v3(1.0, 1.0, 3.5), v3(-0.3, 1.7, 0.6), 52] : [v3(1.6, 1.9, 2.4), v3(0.2, 0.9, 0.9), 42])]
   // his face, and then who he did it for
   // the stall: his hand in the tray under the lamp; or an empty road and a table to fold
   if (s.kind === 'stall') return good ? [shot(7, [v3(0.9, 1.6, 2.2), v3(-0.1, 1.15, 0.2), 42], [v3(0.35, 1.45, 1.8), v3(0, 1.15, 0.15), 36])] : [shot(8, [v3(-1.4, 1.9, -1.8), v3(0.2, 1.0, 1.6), 46], [v3(-2.0, 2.6, -3.0), v3(0.1, 0.9, 1.6), 48])]
-  if (s.kind === 'swap') return good ? [shot(7, [v3(0.8, 0.95, 1.9), v3(0, 0.95, 0.1), 42], [v3(0.35, 1.0, 1.75), v3(0, 1.0, 0.1), 36])] : [shot(8, [v3(0.8, 1.5, -1.0), v3(-0.1, 0.75, 1.5), 46], [v3(1.3, 2.0, -1.6), v3(0, 0.6, 1.6), 48])]
+  // in the café the table is between them: him across it, over the cards
+  if (s.kind === 'swap' && s.v === 'cafe') return [shot(8, [v3(0.62, 1.42, -0.3), v3(-0.72, 0.98, 1.7), 50], [v3(0.8, 1.5, -0.55), v3(-0.7, 0.98, 1.7), 48])]
+  if (s.kind === 'swap') return good ? [shot(7, /* the two of them down on the paving, from beside the wall: his face, and the friend's past it */ [v3(2.3, 1.0, 1.9), v3(-0.3, 0.8, 0.2), 46], [v3(2.0, 0.92, 1.7), v3(-0.3, 0.78, 0.2), 42])] : [shot(8, /* (from behind his head nobody saw either of them, 25.12.2026) */ [v3(1.7, 1.0, 1.75), v3(-0.25, 0.8, 0.3), 48], [v3(2.3, 1.25, 2.1), v3(-0.25, 0.75, 0.4), 50])]
   // the boy on the line: he is looking for the other ball, and behind him the whole ground is up
-  if (s.kind === 'toss') return good ? [shot(7, [at(0.9, 1.0, -2.3), at(-0.2, 1.35, 2.5), 50], [at(0.4, 1.5, -3.2), at(-0.1, 1.7, 4), 52])] : [shot(8, [at(1.2, 1.1, 2.2), at(0, 1.0, 0), 44], [at(1.8, 1.7, 3.4), at(0, 0.9, 0), 46])]
-  if (s.kind === 'paw') return good ? [shot(8, [v3(1.0, 0.75, hero.v - 2.4), at(-0.2, 0.75, 0), 44], [v3(0.6, 0.85, hero.v - 3.2), at(-0.2, 0.85, 0), 46])] : [shot(8, [v3(1.6, 1.3, 0.6), v3(-0.4, 0.4, 3.4), 44], [v3(2.0, 1.9, -0.4), v3(-0.3, 0.4, 3.2), 48])]
+  if (s.kind === 'toss') return good ? [shot(7, [at(0.9, 1.0, -2.3), at(-0.2, 1.35, 2.5), 50], [at(0.15, 1.45, -3.5), at(0.05, 1.7, 4), 54])] : [shot(8, [at(1.2, 1.1, 2.2), at(0, 1.0, 0), 44], [at(1.8, 1.7, 3.4), at(0, 0.9, 0), 46])]
+  if (s.kind === 'paw') return good ? [shot(8, /* the two of them, him and the dog beside him, from its first moment */ [v3(0.7, 0.8, hero.v - 3.9), at(-0.38, 0.72, 0), 46], [v3(0.45, 0.88, hero.v - 4.7), at(-0.36, 0.78, 0), 46])] : [shot(8, [v3(1.6, 1.3, 0.6), v3(-0.4, 0.4, 3.4), 44], [v3(2.0, 1.9, -0.4), v3(-0.3, 0.4, 3.2), 48])]
   // his hand: from low, the two of them against the street lamps; or a boy who holds on with both
-  // he let go himself once, and found it again: it ends on the two hands
-  if (s.kind === 'hand' && (s as HandS).chose) { const h = (s as HandS).hand; return [shot(8, [at(0.9, 1.1, -1.6), at(-0.3, 1.0, 0.4), 44], [v3(h.u + 0.35, h.y + 0.12, 1.45), v3(h.u, h.y, 0.42), 28])] }
-  if (s.kind === 'hand') return good ? [shot(8, [at(0.9, 0.95, -3.5), at(-0.3, 1.25, 1), 50], [at(0.4, 1.4, -4.8), at(-0.25, 1.25, 2), 50])] : [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.0, 1.5), at(-0.3, 0.95, 0), 34])]
+  // he let go himself once, and found it again: from the two hands, back to the two of them
+  if (s.kind === 'hand' && (s as HandS).chose) { const h = (s as HandS).hand; return [shot(8, /* the two of them, and the two hands in the middle of it */ [v3(h.u + 0.25, 1.15, 3.1), v3(h.u, 1.05, 0.42), 48], [v3(h.u + 0.1, 1.22, 3.8), v3(h.u, 1.0, 0.4), 50])] }
+  if (s.kind === 'hand') return good ? [shot(8, [at(0.9, 0.95, -3.5), at(-0.3, 1.25, 1), 50], [at(0.4, 1.4, -4.8), at(-0.25, 1.25, 2), 50])] : [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.05, 2.1), at(-0.2, 1.0, 0), 44])]
   // one of them is still on the pavement: from his shoes, up him, to his hands on his collar (he looks after the cab, and the lens stands where it went)
   if (s.kind === 'cab' && !good && outside(s as CabS).length) { const p = outside(s as CabS)[0]!.at, to = (d: number, y: number) => v3(p.u + 0.81 * d, y, p.v - 0.59 * d); return [shot(7, [to(1.5, 0.24), to(0, 0.1), 40], [to(1.6, 1.42), to(0, 1.4), 38])] }
   // the cab goes; whoever is on the pavement watches it go
-  if (s.kind === 'cab')  return good ? [shot(7, [v3(0.9, 1.95, -0.9 - (s as CabS).drove), v3(0, 1.0, 2.1 - (s as CabS).drove), 46], [v3(-0.5, 1.7, -0.5 - (s as CabS).drove), v3(0, 1.0, 2.2 - (s as CabS).drove), 44])] : [shot(8, [v3(0.6, 1.4, 2.8), v3(-1.9, 1.1, 0.9), 44], [v3(1.4, 2.4, 5.2), v3(-1.9, 0.9, 0.6), 48])]
+  if (s.kind === 'cab')  return good ? [shot(7, /* over the heads in front, on whoever is squeezed in the back (the driver's cap was the picture) */ [v3(0.45, 2.3, -1.3 - (s as CabS).drove), v3(0, 1.15, 2.0 - (s as CabS).drove), 46], [v3(-0.2, 2.5, -1.5 - (s as CabS).drove), v3(0, 1.12, 2.0 - (s as CabS).drove), 47])] : [shot(8, [v3(0.6, 1.4, 2.8), v3(-1.9, 1.1, 0.9), 44], [v3(1.4, 2.4, 5.2), v3(-1.9, 0.9, 0.6), 48])]
   // the pitch goes quiet round him, or it does not
   if (s.kind === 'mark') return good && !(s as MarkS).goals ? [shot(7, [at(0.9, 0.8, 3.0), at(-0.2, 1.2, 0), 48], [at(0.3, 1.5, 4.0), at(-0.2, 1.2, 0), 50])] : [shot(8, [at(1.2, 1.5, -2.2), at(0, 0.9, 2), 46], [at(1.7, 2.6, -4), at(0, 0.7, 2), 50])]
   // the small one on the shoulders, from in front with the crowd behind; or his hands still over the eyes
   if (s.kind === 'up') { const u = (s as UpS).u; return good ? [shot(8, [v3(u + 0.8, 1.4, -2.3), v3(u + 0.1, 1.66, 0), 44], [v3(u + 0.4, 1.9, -3.5), v3(u + 0.1, 1.5, 0), 50])] : [shot(8, [v3(u - 1.0, 1.8, -2.4), v3(u, 1.6, 0), 46], [v3(u - 0.6, 1.7, -2.0), v3(u, 1.66, 0), 38])] }
   // the engine is off; the two of them, or the glass that is empty
-  if (s.kind === 'ride') return good && (s as RideS).heard.length ? [shot(8, [v3(-0.9, 1.45, 1.95), v3(0.05, 1.05, -0.1), 46], [v3(-0.45, 1.5, 2.2), v3(0.05, 1.05, -0.1), 44])] : [shot(8, [v3(0.5, 1.4, 1.6), v3(0, 0.98, 0.5), 44], good ? [v3(0.7, 1.5, 2.0), v3(0.05, 1.02, 0.2), 46] : [v3(0.25, 1.25, 1.1), v3(0, 0.97, 0.62), 32])]
+  if (s.kind === 'ride') return good && (s as RideS).heard.length ? [shot(8, [v3(-0.9, 1.45, 1.95), v3(0.05, 1.05, -0.1), 46], [v3(-0.3, 1.5, 2.45), v3(0.05, 1.05, -0.1), 50])] : [shot(8, [v3(0.5, 1.4, 1.6), v3(0, 0.98, 0.5), 44], good ? [v3(0.7, 1.5, 2.0), v3(0.05, 1.02, 0.2), 46] : [v3(0.25, 1.25, 1.1), v3(0, 0.97, 0.62), 32])]
   // it goes, with everybody in the windows; or the one it left stands in the bay
-  if (s.kind === 'bus') return good && (s as BusS).late === 'on' ? [shot(7, [v3(DOOR.u + 2.4, 1.2, -3.6), v3(DOOR.u - 1.6, 1.8, 1), 50], [v3(DOOR.u + 1.2, 1.9, -5.2), v3(DOOR.u - 2.0, 1.7, 1), 52])] : [shot(8, [v3(DOOR.u - 2.4, 1.3, -2.6), v3(DOOR.u + 0.4, 1.1, 0.5), 46], good ? [v3(DOOR.u - 3.0, 2.2, -4.4), v3(DOOR.u + 0.5, 0.9, 0.6), 50] : [v3(DOOR.u - 1.6, 1.5, -2.2), v3(DOOR.u + 0.5, 1.0, 0.7), 40])]
+  if (s.kind === 'bus') return good && (s as BusS).late === 'on' ? [shot(7, [v3(DOOR.u + 1.45, 1.45, -3.0), v3(DOOR.u + 1.23, 1.3, 0.2), 48], [v3(DOOR.u + 0.9, 1.6, -4.0), v3(DOOR.u + 1.2, 1.45, 0.3), 50])] : [shot(8, [v3(DOOR.u - 2.4, 1.3, -2.6), v3(DOOR.u + 0.4, 1.1, 0.5), 46], good ? [v3(DOOR.u - 3.0, 2.2, -4.4), v3(DOOR.u + 0.5, 0.9, 0.6), 50] : [v3(DOOR.u - 1.6, 1.5, -2.2), v3(DOOR.u + 0.5, 1.0, 0.7), 40])]
   // up and away from him until every window is in it; or round to his face, with nobody behind him
   if (s.kind === 'roof') { const at = (u: number, y: number, v: number) => v3(hero.u + u, y, hero.v + v); return good && (s as RoofS).out !== 'left' ? [shot(8, [at(0.9, 1.5, -2.7), at(-0.1, 1.7, 4), 48], [at(0.3, 3.7, -7.2), at(0, 1.9, 9), 54])] : [shot(8, [at(1.0, 1.2, 2.5), at(-0.1, 1.05, 0), 44], [at(1.7, 2.6, 4.2), at(0, 0.8, -1), 48])] }
   if (s.kind === 'capo') return good ? [shot(2.4, [v3(0.6, 2.1, 2.6), v3(0, 1.98, 0.4), 34], [v3(0.4, 2.15, 2.4), v3(0, 2.0, 0.4), 30]), shot(6, [v3(0.8, 2.7, -2.4), v3(0, 3, 7), 52], [v3(-0.6, 4.4, -7.5), v3(0, 3.2, 8), 56])] : [shot(8, [v3(-0.9, 2.5, -2.2), v3(0, 2.2, 3), 46], [v3(-1.5, 2.9, -5), v3(0, 1.8, 4), 48])]
@@ -347,19 +349,19 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   // nobody came in: one boy sings it alone, with a whole end behind him that looks
   if (s.kind === 'chant' && !good && !allUp(s as ChantS)) return [shot(8, [at(0.2, 1.7, -2.4), at(1.0, 1.4, 1.4), 46], [at(2.3, 1.55, -0.9), at(1.35, 1.45, 1.1), 36])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
-    ? [shot(8, s.kind === 'rope' ? [at(0.3, 2.9, -3.2), at(0, 2.3, 5), 52] : [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(s.kind === 'rope' ? -0.5 : -1.2, s.kind === 'rope' ? 4.2 : 3.6, -7.5), at(0, 2.7, 9), 56])]
+    ? [shot(8, s.kind === 'rope' ? [at(0.3, 2.9, -3.2), at(0, 2.3, 5), 52] : [at(0.6, 1.15, -3.0), at(0.1, 1.7, 3), 50], s.kind === 'rope' ? [at(-0.5, 4.2, -7.5), at(0, 2.7, 9), 56] : [at(-0.5, 1.3, -3.9), at(0.05, 1.75, 3), 52])]
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]
   // the crates hide his face: from the side, the stack still standing and the stall behind it
   if (s.kind === 'carry' && good) return [shot(7, [at(2.5, 1.35, -1.9), at(-0.2, 1.4, 0.5), 50], [at(3, 1.55, -0.4), at(-0.2, 1.45, 0.6), 50])]
   // the bus stands at the kerb beside him: the lens stays on the road side of it
-  if (s.kind === 'run' && (s as RunS).way === 'leave') return (s as RunS).end === 'back' ? [shot(7, [at(1.2, 0.7, 2.2), at(0, 0.6, 0), 44], [at(0.9, 0.8, 1.8), at(0, 0.6, 0), 40])] : [shot(8, [at(0.4, 1.6, -1.6), at(0, 1.3, 6), 42], [at(0.8, 3.4, -7), at(0, 1, 8), 52])]
+  if (s.kind === 'run' && (s as RunS).way === 'leave') return (s as RunS).end === 'back' ? [shot(7, [at(1.3, 0.9, -3.0), at(0, 1.0, 0), 44], [at(0.8, 1.0, -2.6), at(0, 1.05, 0), 44])] : [shot(8, [at(0.4, 1.6, -1.6), at(0, 1.3, 6), 42], [at(0.8, 3.4, -7), at(0, 1, 8), 52])]
   if (s.kind === 'run' && good) return [shot(7, [at(0.1, 1.05, 3.2), at(0, 1.4, 0), 48], [at(-1.2, 1.35, 4.1), at(0.1, 1.45, 0), 46])]
   // the wall: the two of them with their backs on it; or he stands there and the friend holds the ball
   if (s.kind === 'rally') return good ? [shot(8, [v3(0.9, 1.1, RALLY.feetV - 3.2), v3(0, 1.0, RALLY.feetV), 48], [v3(-0.4, 1.4, RALLY.feetV - 4.3), v3(0, 1.0, RALLY.feetV), 50])] : [shot(8, [at(-1.2, 1.5, -2.6), at(0, 1.15, 0), 44], [at(-1.9, 2.3, -4.2), at(0, 1.0, 0.5), 46])]
   // the caps: a fist closing over all of them, from the ground; or an empty bit of paving before a wall
-  if (s.kind === 'caps') return good ? [shot(7, [v3(0.9, 0.7, -3.0), v3(0.1, 0.9, 0), 48], [v3(0.3, 1.2, -4.0), v3(0.1, 1.0, 0), 50])] : [shot(8, [v3(0.5, 0.9, 1.0), v3(0, 0.05, CAPS.wallV - 0.3), 46], [v3(0.9, 1.7, 0.1), v3(0, 0.05, CAPS.wallV - 0.4), 50])]
+  if (s.kind === 'caps') return good ? [shot(7, [v3(0.6, 0.9, -1.8), v3(0.1, 0.95, 0), 54], /* (this side of the yard's low wall: from behind it the wall was the picture) */ [v3(0.25, 1.2, -2.2), v3(0.08, 0.95, 0), 62])] : [shot(8, [v3(0.5, 0.9, 1.0), v3(0, 0.05, CAPS.wallV - 0.3), 46], [v3(0.9, 1.7, 0.1), v3(0, 0.05, CAPS.wallV - 0.4), 50])]
   // the yard: they run back together, the jackets behind them; or he walks away from it alone
-  if (s.kind === 'moves') return good ? [shot(8, [at(1.3, 1.1, -3.2), at(0.1, 1.0, 0), 48], [at(-0.4, 1.6, -4.6), at(0.1, 1.0, 0.3), 50])] : [shot(8, [at(-1.2, 1.7, -2.6), at(0, 1.1, 3), 46], [at(-1.8, 3.0, -5.4), at(0, 0.8, 4), 50])]
+  if (s.kind === 'moves') return good ? [shot(8, [at(1.3, 1.1, -3.2), at(0.1, 1.0, 0), 48], [at(-0.2, 1.6, -4.9), at(0.32, 1.0, 0.3), 52])] : [shot(8, [at(-1.2, 1.7, -2.6), at(0, 1.1, 3), 46], [at(-1.8, 3.0, -5.4), at(0, 0.8, 4), 50])]
   // the street: round in front of him when he made it (his face is the picture), away from his back when he did not
   return good
     ? [shot(7, [at(1.9, 1.05, 3.1), at(0, 1.4, 0), 46], [at(-0.6, 1.3, 3.7), at(0, 1.4, 0), 44])]

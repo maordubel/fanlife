@@ -35,6 +35,8 @@ export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | '
   /** where his hands go (the skinned people reach with IK) */
   reachR?: L3 | null; reachL?: L3 | null
   /** his fingers closed round what is there (0 … 1) */
+  /** his hands are laid flat on what they reach (a table, a counter), palms down; `under`: they are under what he carries, palms up */ flat?: boolean | 'r' | 'l' | 'under' | 'under-r' | 'under-l'
+  /** this hand of his is in somebody's; the grown one's is `over` */ joins?: {hand: 'r' | 'l'; over: boolean}
   grip?: number
   /** on a saddle (the riders of the convoy) */
   sit?: boolean}
@@ -130,6 +132,8 @@ export type ArenaFrame = {
   cam: ArenaCam
   /** seconds into the entry film, while it is on (the act's own clock has not started) */
   filmT?: number
+  /** the last picture, over the card: the renderer turns the lens so the face in it is whole (project.ts → keepFace) */
+  last?: true
   /** the stage turns it on while the act's place is still going up and nobody is shown: the act and its film wait for it */
   hold?: {on: boolean}
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */

@@ -88,7 +88,7 @@
 
 .hands { display: grid; gap: 12px; direction: ltr; }
 .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.ctl { min-block-size: 56px; padding: 6px 20px; border: 0; border-radius: var(--r-5); background: var(--lg-cream); color: var(--lg-navy); font: var(--fw-head) var(--fs-7)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; touch-action: none; margin-inline-start: auto; animation: pop .3s var(--e-spring) both; }
+.ctl { min-block-size: 56px; padding: 6px 20px; border: 0; border-radius: var(--r-5); background: var(--lg-cream); color: var(--lg-navy); font: var(--fw-head) var(--fs-7)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; touch-action: none; margin-inline-start: auto; animation: rise .3s var(--e-spring) both; }
 .ctl:active { transform: scale(.95); }
 .ctl + .ctl { margin-inline-start: 0; }
 /* three answers side by side: each a little narrower, so the last one stays on the smallest glass */

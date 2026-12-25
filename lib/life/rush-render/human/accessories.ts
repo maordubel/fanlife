@@ -27,7 +27,8 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
   ]),28,.0029,5,false))
   const grown=new Map<string,THREE.BufferGeometry>(),curlMats=new Map<string,THREE.Material>()
   // `age`: 0 the childhood's years, 1 from 1990, 2 from 2006 (human.ts period): his curls go grey with him
-  return (model:THREE.Object3D,id:string,lite:boolean,age=0)=>{
+  // `hairOnly`: he is dressed from the wardrobe, which brings its own watch, ring and band
+  return (model:THREE.Object3D,id:string,lite:boolean,age=0,hairOnly=false)=>{
     const name=id.replace(/^look-hta-/,'')
     const own=CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
     const geo=cut&&head?grown.get(id)??curlsFor(model,cut):null
@@ -37,6 +38,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
       const mat=curlMats.get(tone)??keep(new THREE.MeshStandardMaterial({color:colour,vertexColors:true,roughness:.8}));curlMats.set(tone,mat)
       const mesh=new THREE.Mesh(geo,mat);mesh.name='Curls';mesh.castShadow=!lite;head.add(mesh)
     }
+    if(hairOnly)return
     const add=(parent:THREE.Object3D,g:THREE.BufferGeometry,m:THREE.Material,label:string)=>{
       const piece=new THREE.Mesh(g,m);piece.name=label;parent.add(piece);return piece
     }

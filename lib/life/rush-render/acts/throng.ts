@@ -10,6 +10,7 @@ import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import type {ThrongScene} from '@/lib/life/hood/acts3d/throng'
 import {GAIN, TOWN, type Finish} from './film'
+import {shoemaker} from './set'
 import type {ActPicture, PictureKit} from './plugs'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
@@ -39,10 +40,20 @@ export function drawThrong(o: PictureKit): ActPicture {
   /* the people behind the people */
   const folk = crowd(G, lite ? 20 : 34, {step: true, up: true}), feet = shades(90, G, 'feet')
   /* what he follows, and what only looks like it */
-  const bag = mk(gBox, o.paint, 'dad-bag', G), other = mk(gBox, o.paint, 'bag', G), paper = mk(gBox, o.paint, 'goods-paper', G), sheet = mk(built(box(0.3, 0.42, 0.006, -0.15, 0, 0, LOOK.paper), box(0.3, 0.42, 0.006, 0.15, 0, 0.02, LOOK.paperShade), ...Array.from({length: 6}, (_, i) => box(0.23, 0.012, 0.01, i % 2 ? 0.15 : -0.15, 0.14 - Math.floor(i / 2) * 0.1, i % 2 ? 0.026 : 0.006, LOOK.paperDark))), o.paint, 'sheet', G), scarf = mk(gBox, o.paint, 'goods-scarf', G)
-  // the end of his scarf under somebody's shoe: a strip in two colours from his neck to the ground behind him
-  const tail = mk(built(...Array.from({length: 10}, (_, i) => box(0.12, 0.012, 0.1, 0, 0, -0.05 - i * 0.1, i % 2 ? o.cB : o.cA, 'cloth'))), o.paint, 'scarf-tail', G)
-  const shoe = mk(built(part(new THREE.SphereGeometry(0.05, 10, 7).scale(0.85, 0.62, 1.5).translate(0, 0.036, 0.045), LOOK.leather, 'dark'), part(new THREE.SphereGeometry(0.046, 10, 7).scale(0.84, 0.9, 1.05).translate(0, 0.045, -0.04), LOOK.leather), box(0.076, 0.014, 0.2, 0, 0.007, 0.008, LOOK.woodDark), box(0.05, 0.008, 0.02, 0, 0.066, 0.04, LOOK.fabric), box(0.05, 0.008, 0.02, 0, 0.074, 0.012, LOOK.fabric)), o.paint, 'shoe', G)
+  const bag = mk(gBox, o.paint, 'dad-bag', G), other = mk(gBox, o.paint, 'bag', G), paper = mk(gBox, o.paint, 'goods-paper', G), sheet = mk(built(box(0.3, 0.42, 0.006, -0.15, 0, 0, LOOK.paper), box(0.3, 0.42, 0.006, 0.15, 0, 0.02, LOOK.paperShade), ...Array.from({length: 6}, (_, i) => box(0.23, 0.012, 0.01, i % 2 ? 0.15 : -0.15, 0.14 - Math.floor(i / 2) * 0.1, i % 2 ? 0.026 : 0.006, LOOK.paperDark))), o.paint, 'sheet', G)
+  // knitted cloth, gathered at `y` 0 and hanging: narrow where it is held, wider and loose at its end, its bands in two colours, a fringe
+  // (one length of cloth bent along its hang, not slats: it stood in steps like a ladder, 25.12.2026)
+  const cloth = (len: number, w0: number, w1: number, x: number, z: number, seed: number) => {
+    const hang = (y: number) => { const k = Math.min(1, -y / len); return {w: w0 + (w1 - w0) * Math.min(1, k * 2.4) ** 0.7, q: Math.sin(k * 5.2 + seed) * 0.014 * k, fold: 0.007 * (1 - 0.6 * k)} }
+    const bent = (g: THREE.BufferGeometry) => { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const h = hang(p.getY(i)), u = p.getX(i); p.setXYZ(i, x + 0.6 * h.q + u * h.w, p.getY(i), z + h.q + p.getZ(i) + h.fold * Math.cos(u * Math.PI * 3)) } g.computeVertexNormals(); return g }
+    const n = Math.max(3, Math.round(len / 0.075)), b = len / n
+    return [...Array.from({length: n}, (_, i) => part(bent(new THREE.BoxGeometry(1, b, 0.012, 6, 4, 1).translate(0, -(i + 0.5) * b, 0)), i % 2 ? o.cB : o.cA, 'cloth')),
+      ...Array.from({length: 9}, (_, i) => part(bent(new THREE.BoxGeometry(0.06, 0.05, 0.006).translate(-0.46 + i * 0.115, -len - 0.022, 0)), i % 2 ? o.cA : o.cB, 'cloth'))] }
+  // his own scarf in his fist, on the other side: both its ends come out under the hand, a bunch of it over the thumb
+  const drape = mk(built(...cloth(0.5, 0.045, 0.1, -0.012, 0.012, 0.3), ...cloth(0.36, 0.045, 0.1, 0.016, -0.014, 1.9), part(new THREE.SphereGeometry(0.03, 10, 8).scale(1, 0.62, 0.8).translate(0, 0.047, 0), o.cA, 'cloth')), o.paint, 'scarf-drape', G)
+  // the end of his scarf under somebody's shoe, or hanging out under his coat
+  const tail = mk(built(...cloth(0.86, 0.1, 0.12, 0, 0, 0.8)), o.paint, 'scarf-tail', G)
+  const shoe = mk(shoemaker(part, built).shoe(LOOK.leather, LOOK.woodDark, LOOK.fabric), o.paint, 'shoe', G)
 
   /* what tells him where: light through a gap, a ring where the hand goes. Laid over, not added: they are there at noon */
   const soft = {map: o.soft, real: true}, shaft = cues(8, G, 'shaft', soft), sun = cues(3, G, 'low-sun', soft), dust = cues(26, G, 'dust', soft), marks = cues(3, G, 'hand-ring')
@@ -51,7 +62,7 @@ export function drawThrong(o: PictureKit): ActPicture {
 
   let asked: Promise<unknown> | null = null
   const ask = () => { end.need(); if (typeof window === 'undefined' || asked) return
-    asked = Promise.all([piece('touch', grass, TOWN, GAIN.day), piece('street', road, TOWN, GAIN.night), piece('signal', lamps, TOWN, GAIN.night), piece('bag', bag, {...TOWN, dark: LOOK.leather, line: o.chalk}, GAIN.day), piece('bag', other, {...TOWN, club: LOOK.steelDark, dark: LOOK.shadow}, GAIN.day), piece('goods-paper', paper, {...TOWN, club: LOOK.inkDark}, GAIN.day), piece('goods-scarf', scarf, TOWN, GAIN.day), dress(folk)]).then(x => { if (x.includes(false)) asked = null }, () => { asked = null }) }
+    asked = Promise.all([piece('touch', grass, TOWN, GAIN.day), piece('street', road, TOWN, GAIN.night), piece('signal', lamps, TOWN, GAIN.night), piece('bag', bag, {...TOWN, dark: LOOK.leather, line: o.chalk}, GAIN.day), piece('bag', other, {...TOWN, club: LOOK.steelDark, dark: LOOK.shadow}, GAIN.day), piece('goods-paper', paper, {...TOWN, club: LOOK.inkDark}, GAIN.day), dress(folk)]).then(x => { if (x.includes(false)) asked = null }, () => { asked = null }) }
 
   /** the bag, or the paper, the way a hand has it: at the palm, hanging or held up */
   const put = (m: THREE.Mesh, at: L3, k: number, yaw: number, pitch = 0) => { m.visible = !!m.userData.in; m.position.set(-at.u, at.y, at.v); m.rotation.set(pitch, yaw, 0, 'YXZ'); m.scale.setScalar(k) }
@@ -89,11 +100,11 @@ export function drawThrong(o: PictureKit): ActPicture {
     if (s.dust > 0) for (let i = 0; i < (lite ? 12 : 26); i++) { const k = mod(wob(i) + T * (0.05 + 0.05 * wob(i * 3)), 1), v = mod(wob(i * 7) * 7 - g * 0.6, 7) - 0.8; more(dust, {u: (wob(i * 5) - 0.5) * 3.6, y: 0.12 + 0.55 * k, v}, (0.7 + 0.9 * k) * (0.6 + 0.6 * s.dust), 0, 0, LOOK.dustHi, 0.22 * Math.sin(Math.PI * k) * (0.5 + 0.5 * s.dust)) }
 
     // the things
-    bag.visible = paper.visible = scarf.visible = other.visible = false; sheet.visible = s.v === 'rows' && !!s.decoy
+    bag.visible = paper.visible = drape.visible = other.visible = false; sheet.visible = s.v === 'rows' && !!s.decoy
     if (s.decoy && s.v === 'legs') put(other, s.decoy, 0.8, 0.25)
     if (s.decoy && s.v === 'rows') { sheet.position.set(-s.decoy.u, s.decoy.y, s.decoy.v); sheet.rotation.set(-0.25, f.still ? 0 : 0.05 * Math.sin(f.t * 1.7), 0) }
     // (the same strip hangs out from under his coat when a shoulder has knocked it loose)
-    const out = s.scarf === 'out' && s.phase === 'go'; tail.visible = s.snag || out; if (tail.visible) { tail.position.set(-(f.hero.at.u - (out ? 0.13 : 0.03)), out ? 0.94 : 0.86, f.hero.at.v - 0.13); tail.rotation.set(out ? -1.42 : -0.78, f.still ? 0 : 0.06 * Math.sin(f.t * (out ? 3 : 30)), 0); tail.scale.setScalar(out ? 0.6 : 1) }
+    const out = s.scarf === 'out' && s.phase === 'go'; tail.visible = s.snag || out; if (tail.visible) { tail.position.set(-(f.hero.at.u - (out ? 0.09 : 0.03)), 0.9, f.hero.at.v - 0.09); tail.rotation.set(out ? 0.06 : 0.92, 0, f.still ? 0 : 0.05 * Math.sin(f.t * (out ? 3 : 30))); tail.scale.setScalar(out ? 0.62 : 1) }
     shoe.visible = !!s.shoe; if (s.shoe) { shoe.position.set(-s.shoe.u, s.shoe.y, s.shoe.v); shoe.rotation.set(s.shoe.y * 6, 2.3, s.shoe.y ? 0.6 : 0.25); more(feet, {...s.shoe, y: 0.017}, 0.26) }
     sent(...all)
   }
@@ -107,8 +118,8 @@ export function drawThrong(o: PictureKit): ActPicture {
       if (s.v === 'legs' && s.phase !== 'end') inHand('dad', 'r', bag, 0.86, 0.3, 0.75)
       // over their heads, and at the end in the hand that is not on the boy's shoulder
       if (s.v === 'rows') inHand('dad', 'r', paper, 1.5, -0.05, 0.15, -Math.PI / 2 + 0.2)
-      // his shoe comes back in his father's hand
-      if (s.v === 'legs' && s.phase === 'end' && s.pt > 1.45 && grip('dad', 'l', palm, way)) { G.updateWorldMatrix(true, false); G.worldToLocal(palm); shoe.position.copy(palm); shoe.position.y -= 0.05; shoe.rotation.set(0.5, 0.7, 0) }
-      if (s.end === 'across' && s.pt > 1.3) inHand('hero', 'r', scarf, 0.8, 0.07, 0.4, 0.5)
+      // his shoe comes back in his father's hand, when he was lost ("Got you. And one shoe"); when he was not, both stay in the dust
+      if (s.v === 'legs' && s.phase === 'end' && s.end === 'lost' && s.pt > 1.45 && grip('dad', 'l', palm, way)) { G.updateWorldMatrix(true, false); G.worldToLocal(palm); shoe.position.copy(palm); shoe.position.y += 0.012; shoe.rotation.set(0.12, 0.9, 0) }
+      if (s.end === 'across' && s.pt > 1.3) if (grip('hero', 'r', palm, way)) { G.updateWorldMatrix(true, false); G.worldToLocal(palm); drape.visible = true; drape.position.copy(palm); drape.position.y -= 0.03; drape.rotation.set(0, 0.5, f.still ? 0 : 0.03 * Math.sin(f.t * 2.1)) }
     }}
 }

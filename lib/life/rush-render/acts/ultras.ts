@@ -200,9 +200,11 @@ export function createUltras(o: {
       if (s.market) for (const d of [-1, 1]) { const c = Math.cos(t.yaw), n = Math.sin(t.yaw), a = d * 4.75, b = 1.6 + 3.4 * wob(t.side * 3 + d); more(stalls, {u: t.u + c * a - n * b, y: 0.1, v: t.v + n * a + c * b}, 1, t.yaw + (d > 0 ? 0 : -Math.PI)) } }
     bike(f.hero.at, 0, (f.hero.pose.dive ?? 0) * 1.12, 0); f.cast.forEach(c => bike(c.at, c.face, 0, 0))
     s.riders.forEach((r, i) => { if (i === 0 && f.cast.length) return
+      // the column's own are drawn for the distance: none of them rides through the lens, or stands a step from it at the gate (25.12.2026)
+      if (Math.hypot(r.at.u - f.cam.at.u, r.at.v - f.cam.at.v) < 5.2 && f.cam.at.y < 2.4) return
       bike(r.at, r.face, r.lean * 0.67, r.lost ? 0.6 : 0); more(riders.ride[r.who % 4]!, {...r.at, y: 0.2}, 1, r.face + Math.PI, -r.lean * 0.67, pick(r.who))
       if (r.wait) more(waiting, {...r.at, y: 0.04}, 2, 0, 0, o.accent, 1)
-      if (r.who % 3 === 1) more(flags, {u: r.at.u + Math.sin(r.face) * 0.5, y: 0.75, v: r.at.v - Math.cos(r.face) * 0.5}, 0.8, r.face + Math.PI / 2 + (f.still ? 0 : 0.16 * Math.sin(f.t * 7 + i)), 0, r.who % 2 ? o.cA : o.cB, 1) })
+      if (r.who % 3 === 1) more(flags, {u: r.at.u + Math.sin(r.face) * 0.5, y: 0.75, v: r.at.v - Math.cos(r.face) * 0.5}, 0.8, /* it streams out from the column: straight behind him it was a red stick in the air */ r.face + Math.PI / 2 + (r.at.u > f.hero.at.u ? 0.7 : -0.7) + (f.still ? 0 : 0.16 * Math.sin(f.t * 7 + i)), 0, r.who % 2 ? o.cA : o.cB, 1) })
     for (const l of s.lights) { more(signals, {...l.at, y: 0.14}, 1.15, l.face); const y = l.red ? 3.68 : 3.04; more(tails, {u: l.at.u, y, v: l.at.v - 0.35}, l.red ? 0.8 : 0.7, l.face, 0, l.red ? red : go, 1.2); more(dim, {...l.at, y: 0.155}, 0.5) }
     for (const t of s.things) { if (t.k === 'car') { more(cars, t.at, 1, t.face); more(dim, {...t.at, y: 0.03}, [2.8, 1, 5.4], t.face) } else if (t.k === 'cart') { more(dim, {...t.at, y: 0.03}, [2, 1, 1.7], t.face); more(marksOf.fruit, t.at, 1.5, t.face) } else { more(dim, {...t.at, y: 0.03}, 1.7, t.face); more(marksOf[t.k], {...t.at, y: 0}, 1.6, t.face); more(beamsC, {...t.at, y: 0.04}, 3, 0, 0, TOWN.lamp, 0.4) } }
     arch.visible = !!s.gate && !!arch.userData.in; if (s.gate) { const c = Math.cos(s.gate.face), n = Math.sin(s.gate.face); arch.position.set(-(s.gate.at.u + n * 6.6), 0.16, s.gate.at.v - c * 6.6); arch.rotation.y = s.gate.face }

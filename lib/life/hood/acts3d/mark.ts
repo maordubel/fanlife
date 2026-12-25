@@ -123,5 +123,7 @@ export const MARK_DEF: Act3dDef<MarkS> = {
     // six heads over one wrist
     if (s.phase === 'set' && lastOne(s) && s.phaseT < MARK.watchS - 0.45) return {at: {u: WATCH.u - (tall ? 2.6 : 2.3), y: 1.56, v: WATCH.v - 0.25}, look: {u: WATCH.u, y: 1.36, v: WATCH.v}, fov: tall ? 54 : 40, rate: 11}
     if (s.phase === 'past') return {at: {u: s.at.u * 0.7 + 0.8, y: 1.75, v: s.at.v + 1.9}, look: {u: 0, y: 0.95, v: MARK.goalV}, fov: tall ? 50 : 36, rate: 4.2}
-    return {at: {u: s.at.u * 0.62 + 0.25, y: 2.45, v: s.at.v - 3.3}, look: {u: lerp(s.at.u, s.him.u, 0.55) * 0.8, y: 0.55, v: s.at.v + 2.6}, fov: tall ? 60 : 44, rate: 5} },
+    // behind him on the line between the two of them, so both are in it wherever the next one comes from (he was off the glass at every new ball, 25.12.2026)
+    const lie = clamp((s.at.u - s.him.u) / Math.max(3.2, s.him.v - s.at.v + 1), -0.5, 0.5)
+    return {at: {u: s.at.u + lie * 3.1 + 0.22, y: 2.45, v: s.at.v - 3.3}, look: {u: lerp(s.at.u, s.him.u, 0.45), y: 0.55, v: s.at.v + 2.6}, fov: tall ? 60 : 44, rate: 5} },
 }

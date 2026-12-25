@@ -13,7 +13,7 @@ import {loadForDevice} from '../look/packed'
 import {mendSeams} from './seams'
 import {easeCloth} from './cloth'
 import {wholeLegs} from './shins'
-import {EYE_LIFT, lift, shadeSkin, TEETH_LIFT} from './skin'
+import {EYE_LIFT, lift, shadeSkin, shadeTeeth, TEETH_LIFT} from './skin'
 
 export const CAST = ['boy', 'girl', 'teen', 'father', 'father_heavy', 'mother', 'mother_heavy', 'grandfather', 'grandmother'] as const
 export type CastId = typeof CAST[number]
@@ -146,7 +146,7 @@ function dress(scene: THREE.Object3D, hi = false): void {
       if (n === 'skin' && hi && mat.roughnessMap) { mat.roughness = 1; mat.metalness = 0; mat.envMapIntensity = 1.1; shadeSkin(mat, false, true) }
       else if (n === 'skin') { mat.roughness = 0.6; mat.envMapIntensity = 1.1; shadeSkin(mat) }
       else if (n.endsWith('_eyes')) { mat.roughness = 0.08; mat.envMapIntensity = 1.6; mat.emissiveMap = mat.map; lift(mat, EYE_LIFT, '#ffffff') }
-      else if (n.endsWith('_teeth')) { mat.emissiveMap = mat.map; lift(mat, TEETH_LIFT, '#fff2e6'); mat.roughness = 0.35 }
+      else if (n.endsWith('_teeth')) { mat.emissiveMap = mat.map; lift(mat, TEETH_LIFT, '#fff2e6'); mat.roughness = 0.35; shadeTeeth(mat) }
       // a look's hair material is named plain `hair`: the same cut-out and both faces, or its cards draw as solid sheets
       else if (n.endsWith('_hair') || n === 'hair') { mat.roughness = 0.62; mat.emissiveMap = null; lift(mat, 0, '#000000'); mat.alphaTest = 0.4; mat.side = THREE.DoubleSide
         // on the high tier a card's edge is softened by the multisampled coverage, not cut at one threshold
