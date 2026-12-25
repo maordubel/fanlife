@@ -370,7 +370,7 @@ export const CARD_AFTER: readonly {mission: string; when: (s: S) => boolean; key
   ...(['straight', 'crooked'] as const).map(v => ({mission: 'm04-last-square', when: is('script:F08:paste', v), key: `story.mem.card.paste.${v}`})),
   ...(['won', 'lost', 'bent'] as const).map(v => ({mission: 'm04-last-square', when: is('script:F08:flick', v), key: `story.mem.card.flick.${v}`})),
   ...(['tied', 'left'] as const).map(v => ({mission: 'm06-double-knot', when: is('script:F02:kid', v), key: `story.mem.card.kid.${v}`})),
-  ...(['level', 'crooked'] as const).map(v => ({mission: 'm09-wind', when: is('script:banner:held', v), key: `story.mem.card.banner.${v}`})),
+  ...(['level', 'crooked'] as const).map(v => ({mission: 'm09-wind', when: (st: S) => st.flags['script:banner:held'] === v && st.flags['story:how:m09-wind'] !== 'run', key: `story.mem.card.banner.${v}`})),
   {mission: 'm12-paycheck', when: is('script:F13:debt', 'paid'), key: 'story.mem.card.debt.paid'},
   // (the piles left it short, and then he paid it all the same: nothing waits)
   {mission: 'm12-paycheck', when: st => st.flags['script:F13:debt'] === 'owed' && st.flags['script:F13:first'] !== 'repaid', key: 'story.mem.card.debt.owed'},

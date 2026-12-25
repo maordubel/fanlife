@@ -55,6 +55,8 @@ import type {ActCue, ActResult} from '@/lib/life/hood/acts/acts'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import {useActFlow} from '../acts/ActShell'
 import {GlassShell} from '../acts/GlassShell'
+import {thingOnCard} from '@/lib/life/hood/saidThing'
+import {KeepObject} from '../KeepObject'
 import css from './acts3d.module.css'
 import {actControl, controlValue, controlsNow, controlsOf} from '@/lib/life/hood/acts/controls'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
@@ -215,8 +217,11 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   // the one the end asked leads it; everybody else starts it from his row, under its own name (story/call.ts)
   const leads = s.kind === 'chant' && (s as ChantS).lead
   const own = (key: string) => (v && `${key}.${v}` in ACTS3D_WORDS ? `${key}.${v}` : key)
-  const sw: W = (key, extra) => { const at = key === introGoalKey(act) ? `story.act3d.do.${act}` : key; return own(at) !== at ? w(own(at), extra) : named(key, extra) }
-  const named: W = (key, extra) => leads && key === `story.act.${act}.title` ? w(`story.act.${act}.lead.title`) : leads && key === introGoalKey(act) ? w(`story.act.${act}.lead.do`) : key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : s.kind === 'run' && key === 'story.act.' + act + '.title' ? w('story.act3d.title.run') : key === introGoalKey(act) ? w(`story.act3d.do.${act}${VARIANT[how] ? '.' + VARIANT[how] : ''}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : (key === `story.act.${act}.title` || key === `story.act.${act}.cut.2`) && VARIANT[how] ? w(`${key}.${VARIANT[how]}`) : w(key, extra)
+  // (`said` is handed the words, or nothing but the keys: the shell draws what the line it really says names)
+  const said = (w: W) => { const sw: W = (key, extra) => { const at = key === introGoalKey(act) ? `story.act3d.do.${act}` : key; return own(at) !== at ? w(own(at), extra) : named(key, extra) }
+    const named: W = (key, extra) => leads && key === `story.act.${act}.title` ? w(`story.act.${act}.lead.title`) : leads && key === introGoalKey(act) ? w(`story.act.${act}.lead.do`) : key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : s.kind === 'run' && key === 'story.act.' + act + '.title' ? w('story.act3d.title.run') : key === introGoalKey(act) ? w(`story.act3d.do.${act}${VARIANT[how] ? '.' + VARIANT[how] : ''}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : (key === `story.act.${act}.title` || key === `story.act.${act}.cut.2`) && VARIANT[how] ? w(`${key}.${VARIANT[how]}`) : w(key, extra)
+    return sw }
+  const sw = said(w), keyOf = said(k => k)
 
   // the pins over the street: the swipe's power against the band; the bus's clock; the stack's lean
   const kind = s.kind
@@ -227,6 +232,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   // what the friend in it says, over his own head (or from behind, when he is behind you)
   const lastCall = (s as unknown as {call?: ActCall | null}).call
   const bark = (playing || s.done) && !(lastCall && s.t - lastCall.at < 1.2) ? d.say?.(s) ?? null : null, mateAt = bark ? (bark.who === 'hero' ? frameRef.current?.hero.at : frameRef.current?.cast.find(c => c.who === bark.who)?.at) : null
+  const barkThing = bark ? thingOnCard(null, bark.key) : undefined
   const overHead = (y: number) => mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + y, v: mateAt.v}) : null, usual = bark ? overHead((bark.who === 'hero' && tall ? tall + 0.2 : undefined) ?? plugOf(kind)?.mouth?.(bark.who, s) ?? (kind === 'ride' ? 1.42 : kind === 'up' && bark.who === 'kid' ? 0.98 : 2)) : null, /* no room for it up there: his own line hangs right over his hair, not at his feet */ close = bark?.who === 'hero' && tall && usual?.front && usual.y <= 0.2 ? overHead(tall + 0.04) : null
   const mouth = close ?? usual, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ roofLine = kind === 'roof' && (s as RoofS).phase === 'line', heard = !feet && !roofLine && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > (cueUp ? 0.2 : 0.12) && mouth.y < 0.8
   // his head is at the top of the glass: the words go under the picture, never across it
@@ -246,12 +252,12 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
 
   return (
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
-      <GlassShell w={sw} act={act} stage={placeSaid(d.kind) ? stage : undefined} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced}
+      <GlassShell w={sw} keyOf={k => keyOf(k)} act={act} stage={placeSaid(d.kind) ? stage : undefined} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced}
         playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={letGo} />}
         controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (!on && (cancelled || flow.paused)) { letGo(); return } if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
         onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
-        hint={playing ? w(d.words(s).goal) : null} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />
+        hint={playing ? w(d.words(s).goal) : null} hintKey={d.words(s).goal} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />
       {/* the road rushing past: only as fast as he is */}
       {rush > 0.02 && <div className={css.rush} aria-hidden="true" style={{'--k': String(rush), '--a': `${Math.floor(life.current * 24) * 47 % 360}deg`} as CSSProperties} />}
       {called && <p className={css.splash} data-life="act-call" data-good={called.good} key={called.key + called.at} role="status"><span style={{'--n': w(called.key).length} as CSSProperties}>{w(called.key)}</span></p>}
@@ -263,7 +269,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
         {kind === 'frisk' && friskDots(s as FriskS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.spot} data-on={d.on} style={{left: g.x * 100 + '%', top: g.y * 100 + '%'}} /> })}
         {kind === 'sneak' && sneakPins(s as SneakS).map(d => { const g = glassOf(lens, aspect, d.at); return g.front && <span key={d.k} className={css.hear} data-what={d.what} style={{left: `${Math.min(0.94, Math.max(0.06, g.x)) * 100}%`, top: `${Math.min(0.86, Math.max(0.1, g.y)) * 100}%`}}>{d.what === 'come' ? '' : d.what === 'hey' ? '!' : '?'}</span> })}
         {kind === 'wake' && (s as WakeS).phase === 'count' && <span className={css.count} data-dark={clockOf(s as WakeS) === null}>{clockOf(s as WakeS) ?? '·'}</span>}
-        {bark && <p className={css.say} key={bark.key} data-life="act-say" data-behind={!heard} data-feet={feet || undefined} data-under={under || undefined} style={heard ? {left: `${Math.min(0.67, Math.max(0.33, mouth!.x)) * 100}%`, top: `${mouth!.y * 100}%`} : aside ? {left: aside} : undefined}>{w(bark.key)}</p>}
+        {bark && <p className={css.say} key={bark.key} data-life="act-say" data-thing={barkThing ? 'true' : undefined} data-behind={!heard} data-feet={feet || undefined} data-under={under || undefined} style={heard ? {left: `${Math.min(0.67, Math.max(0.33, mouth!.x)) * 100}%`, top: `${mouth!.y * 100}%`} : aside ? {left: aside} : undefined}>{barkThing && <KeepObject art={barkThing.art} id={barkThing.id} size="s" />}<span>{w(bark.key)}</span></p>}
         {/* where the voice is: it is found with the thumb, and it does not stay */}
         {kind === 'roof' && (s as RoofS).phase === 'line' && (s as RoofS).swap <= 0 && <span className={css.voice} data-on={(s as RoofS).clear > 0.36} style={{left: (s as RoofS).spot.x * 100 + '%', top: (s as RoofS).spot.y * 100 + '%', '--k': String((s as RoofS).clear), '--arm': String(1 - (s as RoofS).tired)} as CSSProperties}><i /></span>}
         {busPin?.front && <span className={css.bus} style={{insetInlineStart: `${Math.min(0.9, Math.max(0.1, busPin.x)) * 100}%`, insetBlockStart: `${Math.min(0.7, Math.max(0.14, busPin.y)) * 100}%`}} data-late={busLeft <= 5}>{`0:${String(Math.ceil(busLeft)).padStart(2, '0')}`}</span>}

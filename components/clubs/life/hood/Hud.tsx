@@ -17,6 +17,7 @@ import {actionView, BREATH_LOW, becameReady, DESK_ACTIONS, haptic, HOTKEYS, PHON
 import {Spin} from './Spin'
 import type {Art} from '@/lib/life/hood/keepArt'
 import {cardBus} from './card/bus'
+import {KeepObject} from './KeepObject'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {Wordmark} from './Screens'
 import css from './hood.module.css'
@@ -32,7 +33,7 @@ export type HudProps = {
   /** the mission's name (or where he is): the card's title */ title?: string
   /** how far through the open mission: the marks beside the line */ steps?: {n: number; of: number} | null
   kicker: string; objective: string; free: boolean; hasTarget: boolean
-  place: string | null; banner: Banner | null; near: string | null; cash: number
+  place: string | null; banner: Banner | null; near: string | null; /** what the way on is about, drawn in the button's own place for an icon */ nearThing?: {id: string; art: Art; year?: number | null}; cash: number
   /** the objective is the notebook's door */ onNotebook?: () => void
   /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean; /** found and not stuck in yet */ hand?: number} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
@@ -43,7 +44,7 @@ export type HudProps = {
   /** the feel pass: the open mission's clock and its reason, the promises, the watcher, carrying, a find's warmth */
   feel?: FeelHud | null
   /** his inner voice, one line at a time over the street */
-  voice?: {id: number; text: string; /** who says it: the name stands first on the strip; none = his own voice */ who?: string} | null
+  voice?: {id: number; text: string; /** who says it: the name stands first on the strip; none = his own voice */ who?: string; /** what the line names, drawn beside it (saidThing.ts) */ thing?: {id: string; art: Art; year?: number | null}} | null
   /** how much the club is his, 0–100 (never popped, only shown) */
   heart?: number
   /** a mission is opening: the loading mark sits in the objective pill (accept.ts) */
@@ -203,10 +204,10 @@ export function Hud(p: HudProps) {
       </div>
 
       {/* the thing in reach says so beside itself (the host moves it there); a tap does it */}
-      {p.near && <div ref={refs.use} className={ui.use} data-at="rest" data-life="hood-use"><button type="button" className="min-h-tap" dir={langDir(screenLang())} onClick={p.onTalk}><i aria-hidden="true"><Icon n="talk" /></i><kbd aria-hidden="true">{HOTKEYS.talk}</kbd><span role="status">{p.near}</span></button></div>}
+      {p.near && <div ref={refs.use} className={ui.use} data-at="rest" data-life="hood-use"><button type="button" className="min-h-tap" dir={langDir(screenLang())} onClick={p.onTalk}>{p.nearThing ? <KeepObject art={p.nearThing.art} id={p.nearThing.id} year={p.nearThing.year} size="s" /> : <i aria-hidden="true"><Icon n="talk" /></i>}<kbd aria-hidden="true">{HOTKEYS.talk}</kbd><span role="status">{p.near}</span></button></div>}
 
       {/* speech, and his inner voice: one strip low in the middle, the speaker first */}
-      {p.voice && <p className={ui.voice} dir={langDir(screenLang())} key={p.voice.id} role="status">{p.voice.who && <b>{p.voice.who}</b>}{p.voice.text}</p>}
+      {p.voice && <p className={ui.voice} data-thing={p.voice.thing ? 'true' : undefined} dir={langDir(screenLang())} key={p.voice.id} role="status">{p.voice.thing && <KeepObject art={p.voice.thing.art} id={p.voice.thing.id} year={p.voice.thing.year} size="s" />}<span>{p.voice.who && <b>{p.voice.who}</b>}{p.voice.text}</span></p>}
 
       {p.touch && (
         <>

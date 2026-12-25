@@ -56,9 +56,11 @@ export const actFlagFor = (mission: string, key: string): string => {
   return !owner || owner === mission ? key : `script:${mission}:act:${key.replace(/^(script|act):/, '')}`
 }
 
+/** a prize belongs to the mission that promised it: the same game played for something else gives none */
+const PRIZE_OF: Readonly<Record<string, string>> = {'tournament-shirt': 'arc-f-tournament'}
 /** what an act's result changes in the life when `mission` opened it: the owner's keys for the owner, the mission's own for a replay */
 export function missionActEffects(mission: string, r: ActResult): Effect[] {
-  return actEffects(mission, r).map(e => ('flag' in e && e.flag in r.flags ? {...e, flag: actFlagFor(mission, e.flag)} : e)) as Effect[]
+  return actEffects(mission, r).filter(e => !('keep' in e) || (PRIZE_OF[e.keep] ?? mission) === mission).map(e => ('flag' in e && e.flag in r.flags ? {...e, flag: actFlagFor(mission, e.flag)} : e)) as Effect[]
 }
 
 /**

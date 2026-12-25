@@ -28,6 +28,8 @@
 /* the friend's line, over his own head; when he is behind you it comes from the bottom of the street */
 .say{position:absolute;transform:translate(-50%,-100%);inline-size:max-content;max-inline-size:min(62vw,17rem);margin:0;padding:8px 13px;border-radius:var(--r-4);background:var(--lg-cream);color:var(--lg-navy);font:var(--fw-strong) var(--fs-5)/var(--lh-3) var(--lg-body);text-align:center;text-wrap:balance;box-shadow:var(--sh-lift);animation:say .18s var(--e-out)}
 .say::after{content:'';position:absolute;inset-block-start:calc(100% - 1px);inset-inline-start:calc(50% - 7px);border:7px solid transparent;border-block-start-color:var(--lg-cream)}
+.say[data-thing=true]{display:flex;align-items:center;gap:8px;padding-inline-start:8px;text-align:start}
+.say[data-thing=true] svg{inline-size:2.9rem}
 .say[data-behind=true]{left:50%;top:78%}
 .say[data-feet=true]{left:41%;top:89%;max-inline-size:56vw}
 .say[data-under=true]{left:50%;top:78%;max-inline-size:88vw}

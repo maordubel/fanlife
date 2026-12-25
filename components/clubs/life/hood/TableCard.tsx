@@ -9,6 +9,8 @@
  */
 import type {TableView} from '@/lib/life/hood/story/heist'
 import {LgCard} from './card/Card'
+import {thingOnCard} from '@/lib/life/hood/saidThing'
+import {KeepObject} from './KeepObject'
 import c from './card/card.module.css'
 
 type W = (k: string, v?: Record<string, string>) => string
@@ -19,6 +21,7 @@ export function TableCard({w, view, onPick, onClose}: {w: W; view: TableView; on
       <ol className={c.list}>
         {view.items.map(it => (
           <li key={it.need} data-state={it.state} data-lead={it.lead ? 'true' : undefined}>
+            {(t => t && <KeepObject art={t.art} id={t.id} size="s" className={c.listThing} />)(thingOnCard(null, it.way ? `story.heist.a.${it.way}` : null, `story.heist.q.${it.need}`, ...it.ways.map(x => `story.heist.a.${x.id}`)))}
             <span className={c.q}>{w(`story.heist.q.${it.need}`)}</span>
             {it.state !== 'done' && <small>{w(it.lead ? 'story.heist.table.must' : 'story.heist.table.extra')}</small>}
             {it.lead && it.state !== 'done' && <small data-life="hood-table-why">{w(view.why)}</small>}

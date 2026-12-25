@@ -78,7 +78,7 @@ export const ARC_ACT_WORDS: Record<string, string> = {
     bark: {taking: '“They’re taking them!”', empty: '“Got one for me?”'}}),
   ...act('combo-two', {title: 'Pass, one-two, shot', tap: 'Play the move', meter: 'Moves',
     scene: 'A street cage, two on two, the last round.', do: 'Three moves, each in time', goal: {pass: 'Pass: swipe left', 'one-two': 'One-two: swipe up', shot: 'Shoot: swipe right'}, hint: {pass: '“Now!”', 'one-two': '“Give and go!”', shot: '“Hit it!”'},
-    story: {won: 'Three moves, like the yard. The shirt is yours.', lost: 'The move broke. Next year.'},
+    story: {won: 'Three moves, like the yard. The last one went in.', lost: 'The move broke. One chance, and it went.'},
     bark: {pass: '“Good ball.”', 'one-two': '“Again!”', goal: '“GOAL!”', broke: '“Lost it.”'}}),
   ...act('exhibition', {title: 'The exhibition', tap: 'Into the next case', meter: 'Placed',
     scene: 'A hall with five glass cases and the things of a life on a table.', do: 'Every thing in a case', goal: {pick: 'Choose a thing', place: 'Into its case'}, hint: {pick: '“Think first.”', place: '“It stays where you put it.”'},

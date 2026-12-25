@@ -232,6 +232,7 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
   background: var(--strip);
   pointer-events: none; animation: hudIn var(--m-move) var(--e-out) both;
 }
+.voice[data-thing='true'] { display: flex; align-items: center; gap: 10px; padding-inline-start: 10px; text-align: start; }
 .voice b { font-weight: var(--fw-strong); }
 .voice b::after { content: ': '; white-space: pre; }
 

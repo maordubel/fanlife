@@ -351,7 +351,7 @@ export const PATH_WORDS: Record<string, string> = {
     {date: '“On time. Thank you. Now go.”', end: '“A sponsor who leaves the room. Rare.”'}]),
   /* LIFE */
   ...pw('life-adaptor', ['One more socket adaptor', '“There’s work abroad. A room too. Real?”', '“Home. The case.”', '“Pack only what’s yours.”',
-    {pack: 'Pack your own things', 'leave-one': 'Leave one thing with a friend'}, 'First match night there, Dad rings at home time.',
+    {pack: 'Pack your own things', 'leave-one': 'Leave one thing with a friend'}, 'Two suitcases by the door. Dad asks what time kick-off is over there.',
     {move: 'Move and settle', 'short-stay': 'Try a short stay', decline: 'Stay home'}, 'Two clocks now, or one.',
     {pack: '“Adaptor. You’ll need two.”', leave: '“I’ll keep it safe. You’ll want it back.”', end: '“Ring me at kick-off. Our time.”'}]),
   ...pw('life-the-song', ['The song with your name in it', '“They’ve put you in a song. Not a nice one.”', '“The stand.”', '“Some things can be repaired.”',
