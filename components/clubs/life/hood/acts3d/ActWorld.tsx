@@ -102,7 +102,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const hold = useRef({on: true}), held = useRef(0)
   const [juice] = useState(()=>({current:newJuice()})), still = useRef(reduced), life = useRef(0), stamped = useRef(false)
   // the act's film (film.ts): its entry under the title, its exit after the last touch
-  const entryFilm = useRef(entryFilmOf(act, demo.current)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
+  const entryFilm = useRef(entryFilmOf(act, demo.current, tall)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
   const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}})
   const [, setTick] = useState(0), [goes, setGoes] = useState(0), [finger, setFinger] = useState<{x: number; y: number} | null>(null)
   const flow = useActFlow({reduced, calm: !!plugOf(def3d(act).kind)?.calm})

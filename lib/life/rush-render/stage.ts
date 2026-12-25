@@ -2078,6 +2078,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     const af = pushIn ? null : actNow
     if (af?.hold) af.hold.on = false // (held from its first frame, so the card never blinks before the lens has set off; its place may hold it again below)
     arena?.update(pushIn && actNow ? actNow : af, dt, warmOn); if (!af) setOf = ''
+    if (view.film || af) heroStood = 0   // he has not been standing about: he was in a film, or in a game
     { const fl = af && arena ? arena.floor(af) : null; if (fl !== actFloor) { actFloor = fl; for (const x of standers) stood.delete(x) } }
     // the act's own ground is his while he plays it: no parked car, cart or passer-by between the lens and the game
     if (af?.act !== stagedAct || af?.anchor !== stagedAt) { stagedAct = af?.act; stagedAt = af?.anchor; const an = af?.anchor, k = af?.scene.k ?? 'kick'

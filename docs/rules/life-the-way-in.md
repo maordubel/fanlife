@@ -9,3 +9,4 @@ The owner: "I want the transition films and the entries into missions to pass ve
 5. **Reduced motion has none of it:** the mission opens on its own lens and the lens stands still.
 6. A new mission or mini-game that opens in any other way fails `tests/life-way-in.test.ts` or has a row here that says why. An act drawn by its own shell uses the same push (`View.into`).
 7. **Looked at, not assumed:** the way in is photographed as a sequence, on a phone's glass, before it ships.
+8. **A picture of him has his face in it.** The same act is played at six and at sixty, so an entry shot that looks at him rides up or down with his height, as little as it takes (`film.ts → faceIn`, 25.12.2026: a shirt with no head opened “Run for it”). A picture of his hands, his shoes or the way ahead stays as it was framed.
