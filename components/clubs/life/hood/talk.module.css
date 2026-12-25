@@ -102,7 +102,7 @@
 .row { display: flex; justify-content: center; gap: 6px; }
 .choice[data-role='minor'] { min-block-size: 48px; padding: 6px 14px; background: var(--lg-panel); color: var(--lg-cream); box-shadow: var(--sh-panel); font-weight: var(--fw-body); font-size: calc(var(--fs-4) * var(--hud-scale, 1)); }
 .choice[data-role='minor'] svg { flex: none; inline-size: 17px; block-size: 17px; opacity: .8; }
-[dir='rtl'] .choice[data-role='minor'] svg { transform: scaleX(-1); }
+.choice[data-role='minor']:dir(rtl) svg { transform: scaleX(-1); }
 @media (hover: hover) and (pointer: fine) { .choice:hover { transform: translateY(-2px); } }
 @media (hover: none), (pointer: coarse) { .choice > [class*='key' i] { display: none; } }
 .choice:active { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); transform: scale(.97); }

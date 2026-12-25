@@ -795,7 +795,14 @@
 .lgTab { min-inline-size: 48px; padding-inline: 10px; font-size: var(--fs-3); white-space: nowrap; }
 .lgPwTabs button { flex: 1; padding-inline: 6px; }
 .lgTab[aria-current='true'], .lgSetTabs button[aria-selected='true'], .lgPwTabs button[aria-selected='true'] { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); }
-@media (min-width: 900px) { .lgPwTabs { display: none; } .lgSetTabs button { text-align: start; min-block-size: 52px; } }
+.lgSetTabs svg { flex: none; inline-size: 22px; block-size: 22px; }
+/* on a phone the five sit in one row, as the bag's own row does (head.module.css) */
+@media (max-width: 899px) {
+  .lgSetTabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 4px; border-radius: var(--r-4); background: var(--lg-panel); box-shadow: var(--sh-panel); }
+  .lgSetTabs button { display: grid; justify-items: center; align-content: center; gap: 4px; min-block-size: 56px; padding: 6px 2px; background: none; box-shadow: none; font-size: var(--fs-3); }
+  .lgSetTabs button span { max-inline-size: 100%; text-align: center; text-wrap: balance; }
+}
+@media (min-width: 900px) { .lgPwTabs { display: none; } .lgSetTabs button { display: flex; align-items: center; gap: 12px; text-align: start; min-block-size: 52px; } }
 
 /* a thing his hands do in the street: a strip in the panel family, its meter red where it counts */
 .lgPlay { position: absolute; inset-inline: 10px; inset-block-end: calc(var(--lg-safe-b) + 146px); z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding: 8px 12px; max-block-size: 96px; color: var(--lg-cream); pointer-events: auto; animation: lgRise var(--m-state) var(--e-out) both; }

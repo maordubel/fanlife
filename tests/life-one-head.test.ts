@@ -10,6 +10,12 @@ describe('LIFE · one head for every screen that is his', () => {
     expect(names.length).toBeGreaterThan(200)
     expect(names.filter(n => !/[\u05d0-\u05ea]/.test(he[`arc.${n}`] ?? '')).length).toBe(0)
   }, 120_000)
+  it('every man of both clubs’ albums is written in Hebrew and in Greek', () => {
+    for (const [l, own] of [['he', /[\u05d0-\u05ea]/], ['el', /[\u0370-\u03ff]/]] as const) {
+      const t = JSON.parse(fs.readFileSync(`lib/life/hood/i18n/archive.${l}.json`, 'utf8')) as Record<string, string>
+      for (const id of ['hapoel-tel-aviv', 'panathinaikos']) expect(lifeMen(id).map(m => m.name).filter(n => { const said = t[`arc.${n}`] ?? ''; return !own.test(said) || /[A-Za-z]/.test(said) }), `${id} ${l}`).toEqual([])
+    }
+  }, 120_000)
   it('each of the four wears the shared head', () => {
     for (const f of ['BagScreen', 'Cupboard', 'AlbumScreen', 'NotebookScreen']) expect(fs.readFileSync(`components/clubs/life/hood/${f}.tsx`, 'utf8'), f).toContain('<ScreenHead')
   })
