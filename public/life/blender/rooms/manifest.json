@@ -1,5 +1,5 @@
 {
- "note": "LIFE rooms kit: the two shops, the flat (Tel Aviv / Athens) and the stand tunnel, modelled and baked in Blender 4.2 LTS by scripts/life/blender/rooms/ (shop.py, flat.py, tunnel.py, kit.py), packed by pack.py. Bakes are light only, grey.",
+ "note": "LIFE rooms kit: the two shops, the flat (Tel Aviv / Athens) and the three ways in to a stand, modelled and baked in Blender by scripts/life/blender/rooms/ (shop.py, flat.py, wayin.py, kit.py), packed by pack.py. Bakes are light only, grey.",
  "hdri": {
   "id": "kloofendal_48d_partly_cloudy_puresky",
   "site": "Poly Haven",
@@ -389,11 +389,50 @@
     "shell": "shop-lod1-shell-light.webp"
    }
   },
-  "tunnel-lod0": {
-   "glb": "tunnel-lod0.glb",
-   "light": "tunnel-lod0-light.webp",
+  "way-leo-lod0": {
+   "glb": "way-leo-lod0.glb",
+   "light": "way-leo-lod0-light.webp",
    "lightPx": 1024,
-   "triangles": 4268,
+   "triangles": 5856,
+   "parts": [
+    "base.black",
+    "base.clubp",
+    "base.clubs",
+    "base.concrete",
+    "base.iron",
+    "base.lamp",
+    "base.paper",
+    "base.steel",
+    "base.wall",
+    "ultras.clubp",
+    "ultras.clubs",
+    "ultras.paper"
+   ],
+   "samples": 96
+  },
+  "way-leo-lod1": {
+   "glb": "way-leo-lod1.glb",
+   "light": "way-leo-lod1-light.webp",
+   "lightPx": 512,
+   "triangles": 2116,
+   "parts": [
+    "base.clubp",
+    "base.clubs",
+    "base.concrete",
+    "base.lamp",
+    "base.solid",
+    "base.wall",
+    "ultras.clubp",
+    "ultras.clubs",
+    "ultras.solid"
+   ],
+   "samples": 64
+  },
+  "way-new-lod0": {
+   "glb": "way-new-lod0.glb",
+   "light": "way-new-lod0-light.webp",
+   "lightPx": 1024,
+   "triangles": 5492,
    "parts": [
     "base.black",
     "base.clubp",
@@ -408,11 +447,11 @@
    ],
    "samples": 96
   },
-  "tunnel-lod1": {
-   "glb": "tunnel-lod1.glb",
-   "light": "tunnel-lod1-light.webp",
+  "way-new-lod1": {
+   "glb": "way-new-lod1.glb",
+   "light": "way-new-lod1-light.webp",
    "lightPx": 512,
-   "triangles": 992,
+   "triangles": 1828,
    "parts": [
     "base.clubp",
     "base.clubs",
@@ -424,7 +463,40 @@
     "ultras.clubs",
     "ultras.solid"
    ],
-   "samples": 48
+   "samples": 64
+  },
+  "way-old-lod0": {
+   "glb": "way-old-lod0.glb",
+   "light": "way-old-lod0-light.webp",
+   "lightPx": 1024,
+   "triangles": 7740,
+   "parts": [
+    "base.concrete",
+    "base.foot",
+    "base.iron",
+    "base.lamp",
+    "base.paper",
+    "ultras.clubp",
+    "ultras.clubs",
+    "ultras.paper"
+   ],
+   "samples": 96
+  },
+  "way-old-lod1": {
+   "glb": "way-old-lod1.glb",
+   "light": "way-old-lod1-light.webp",
+   "lightPx": 512,
+   "triangles": 2724,
+   "parts": [
+    "base.concrete",
+    "base.foot",
+    "base.lamp",
+    "base.solid",
+    "ultras.clubp",
+    "ultras.clubs",
+    "ultras.solid"
+   ],
+   "samples": 64
   }
  },
  "files": [
@@ -717,28 +789,6 @@
    "sha1": "c9175ade8246aa0b"
   },
   {
-   "file": "tunnel-lod0.glb",
-   "bytes": 90100,
-   "sha1": "cb6fd77ebd708e0c"
-  },
-  {
-   "file": "tunnel-lod0-light.webp",
-   "bytes": 31846,
-   "px": 1024,
-   "sha1": "ad79ead4ab554c50"
-  },
-  {
-   "file": "tunnel-lod1.glb",
-   "bytes": 31232,
-   "sha1": "376f0207c7b49e77"
-  },
-  {
-   "file": "tunnel-lod1-light.webp",
-   "bytes": 9932,
-   "px": 512,
-   "sha1": "080ab3c85cca4d4b"
-  },
-  {
    "file": "parquet-color-1024.webp",
    "bytes": 111612,
    "px": 1024,
@@ -797,6 +847,72 @@
    "bytes": 11706,
    "px": 512,
    "sha1": "ea7e141c90273b42"
+  },
+  {
+   "file": "way-leo-lod0.glb",
+   "bytes": 140160,
+   "sha1": "39040e7fa94ca6cd"
+  },
+  {
+   "file": "way-leo-lod0-light.webp",
+   "bytes": 53828,
+   "px": 1024,
+   "sha1": "a27246e15ff5c5cf"
+  },
+  {
+   "file": "way-leo-lod1.glb",
+   "bytes": 58304,
+   "sha1": "0f3bdddb2de1dbfd"
+  },
+  {
+   "file": "way-leo-lod1-light.webp",
+   "bytes": 19400,
+   "px": 512,
+   "sha1": "624a3bf5b184ac9a"
+  },
+  {
+   "file": "way-new-lod0.glb",
+   "bytes": 132208,
+   "sha1": "c63c20cf48c4dfb1"
+  },
+  {
+   "file": "way-new-lod0-light.webp",
+   "bytes": 66264,
+   "px": 1024,
+   "sha1": "bea00340617eb633"
+  },
+  {
+   "file": "way-new-lod1.glb",
+   "bytes": 52612,
+   "sha1": "f2dc804b75fe6140"
+  },
+  {
+   "file": "way-new-lod1-light.webp",
+   "bytes": 22972,
+   "px": 512,
+   "sha1": "7d1f82e248b96c96"
+  },
+  {
+   "file": "way-old-lod0.glb",
+   "bytes": 175792,
+   "sha1": "d3b46af0ef243343"
+  },
+  {
+   "file": "way-old-lod0-light.webp",
+   "bytes": 70222,
+   "px": 1024,
+   "sha1": "e9d41e46358aaefa"
+  },
+  {
+   "file": "way-old-lod1.glb",
+   "bytes": 68788,
+   "sha1": "d3e7f4af88bc70e7"
+  },
+  {
+   "file": "way-old-lod1-light.webp",
+   "bytes": 24910,
+   "px": 512,
+   "sha1": "917e681ab0486b86"
   }
  ]
 }

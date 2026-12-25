@@ -19,6 +19,7 @@ import {shopPlan, shopSites} from './places/shop'
 import {VENUES, solidThings, venuePlan, venueSites, type VenueId, type VenuePlan} from './places/venue'
 import {fixtures} from './places/fixtures'
 import {frontRows, standFloor, standPlan, walkwayCrowd} from './places/stand'
+import {wayPeople} from './places/wayIn'
 import {look, rng, type Car, type Level, type Look, type Pickup, type Stander, type Step, type Walker} from '@/lib/life/rush/level'
 import {knownLook} from '@/lib/life/rush/call'
 import type {MissionSpec} from '@/lib/life/rush/spec'
@@ -116,6 +117,9 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   // the two rows he looks down on: short and tall, half of them in their own clothes, caps here and there (off the place itself, so the street's own draws stay where they were)
   for (const [i, w] of frontRows(plan, r).entries()) { const kit = r() < 0.9, scarf = r() < 0.6, k = (n: number) => ((i * 7 + n * 5) % 11) / 11
     standers.push({x: w.x, z: w.z, face: w.face, look: look(r, {kit: kit && k(1) < 0.6, scarf: scarf || k(2) < 0.4, cap: k(3) < 0.2, size: 0.86 + k(4) * 0.24}), role: 'fan', crew: 'terrace'}) }
+
+  // on the way in (places/wayIn.ts): the man at the turnstile and whoever leans on the stairs (their own stream: nobody else moves)
+  { const wr = rng(seed ^ 9_181_777); for (const w of wayPeople(plan)) standers.push({x: w.x, z: w.z, face: w.face, look: look(wr, w.steward ? {kit: false, scarf: false, cap: true, top: 1, size: 1.02} : {kit: wr() < 0.7, scarf: wr() < 0.8}), role: 'fan', crew: 'terrace'}) }
 
   const flat = homePlan(door, walk, homeSetTown(CLUB_TOWN[club.id]))
   // Every club shares the architecture. Only Tel Aviv can resolve the historic plates.

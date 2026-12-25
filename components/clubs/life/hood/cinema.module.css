@@ -68,9 +68,6 @@
 .cnStage p { margin: 6px 0 0; max-inline-size: 34rem; font-family: var(--lg-body); font-size: var(--fs-6); line-height: var(--lh-4); color: var(--lg-cream-dim); animation: cnUp .8s var(--e-out) .9s both; }
 
 /* FLASH — the cold open: words cut to black on the drum */
-.cnFlash { pointer-events: auto; position: absolute; inset: 0; display: grid; place-content: center; padding-inline: 24px; background: var(--life-scene-black); animation: cnFadeHold var(--cn-ms) ease both; }
-.cnFlash span { grid-area: 1 / 1; text-align: center; font-size: var(--fs-h2); line-height: 1; text-transform: uppercase; opacity: 0; animation: cnBeat .5s steps(1) forwards; }
-.cnFlash p { grid-area: 1 / 1; align-self: end; margin: 0; padding-block-start: 70vh; font-family: var(--lg-body); font-size: var(--fs-line); color: var(--lg-cream-dim); text-align: center; opacity: 0; animation: cnUp .6s var(--e-out) both; }
 
 /* GATE — the threshold beat (gate.ts): the thing in close-up, the line, one verb; the press tears, opens or lands */
 .cnGate { position: absolute; inset: 0; display: grid; align-content: end; justify-items: center; gap: 12px; padding-block: 18px calc(16vh + var(--lg-safe-b)); padding-inline: 20px; text-align: center;
@@ -112,7 +109,6 @@
 @keyframes cnBlink { 50% { opacity: 0; } }
 @keyframes cnUp { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes cnSlide { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes cnBeat { 0% { opacity: 1; } 100% { opacity: 0; } }
 
 @media (orientation: landscape) and (max-height: 520px) {
   .cnHead { inset-block-start: calc(12px + var(--lg-safe-t)); inline-size: min(46vw, 22rem); }
@@ -121,6 +117,4 @@
 @media (prefers-reduced-motion: reduce) {
   .cnLayer *, .cnLayer *::before, .cnLayer *::after { animation: none !important; }
   .cnFreeze::before, .cnBars::before, .cnBars::after { display: none; }
-  .cnFlash span { opacity: 0; }
-  .cnFlash span:last-of-type, .cnFlash p { opacity: 1; }
 }

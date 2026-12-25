@@ -5,6 +5,7 @@ import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import * as T from 'three'
 import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
+import {seesHim} from '@/lib/life/hood/places/wayIn'
 import type {StandCtx} from './stand'
 import {oldBowl} from './bloomfieldOld'
 import {rivalGround} from '@/lib/life/hood/rivals/ground'
@@ -383,11 +384,11 @@ export function terraceSeason(c: StandCtx) {
     // Knotted scarves on the walkway rail. Leave the gangways and the centre sightline open.
     for(const x of [-10.2,-4.1,3.8,11.9]){
       const z=p.railZ
-      part('block',x,1.128,z,.205,.048,.124,red)
+      part('block',x,p.floor+1.128,z,.205,.048,.124,red)
       for(const side of [-1,1]){
         const end=side<0?6:8
-        for(let i=0;i<end;i++)part('block',x,1.086-i*.08,z+side*.057,.21,.082,.026,i%3===2?ivory:red)
-        for(let j=-4;j<=4;j++)part('rod',x+j*.022,1.094-end*.08,z+side*.058,.012,.064,.012,ivory)
+        for(let i=0;i<end;i++)part('block',x,p.floor+1.086-i*.08,z+side*.057,.21,.082,.026,i%3===2?ivory:red)
+        for(let j=-4;j<=4;j++)part('rod',x+j*.022,p.floor+1.094-end*.08,z+side*.058,.012,.064,.012,ivory)
       }
     }
     for(let r=0;r<12;r++){
@@ -446,7 +447,7 @@ export function terraceSeason(c: StandCtx) {
     for(const side of [-1,1]){
       const board=new T.Mesh(pane,paper)
       board.scale.set(2.06,1.03,1)
-      board.position.set(side*(p.gate.w*.5-.07),2.14,p.tunnel.z0+2.65)
+      board.position.set(side*(p.gate.w*.5-.07),p.floor+2.14,p.tunnel.z0+1.3)
       board.rotation.y=-side*Math.PI/2;root.add(board)
     }
   }
@@ -455,7 +456,7 @@ export function terraceSeason(c: StandCtx) {
   let endView=false, yearNow=1988
   // the real people could not be had: the plain figures stand in for them until they arrive
   let noPeople=false
-  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},arrived:()=>{noPeople=false;plainRoot.visible=false},failed:()=>{noPeople=true;plainRoot.visible=!quiet}}):null
+  const people=c.eye&&c.pilotClub&&typeof window!=='undefined'?terracePeople({lite,uniforms:{hero:heroPos,time:clock,roar,sides:pulse},seen:(eye,s)=>seesHim(p,eye,s),arrived:()=>{noPeople=false;plainRoot.visible=false},failed:()=>{noPeople=true;plainRoot.visible=!quiet}}):null
   function behindGoal(modern:boolean,mode:number){
     const near=pitch.z1, centre=near-52, rise=modern?18:athens?8.7:10.4
     const rake=athens ? .48 : .425, run=rise/Math.tan(rake), length=rise/Math.sin(rake)
@@ -644,18 +645,6 @@ export function terraceSeason(c: StandCtx) {
     }
     }
     if(modern&&c.pilotClub==='hapoel-tel-aviv')newBoards()
-    // The tunnel and its lamps are part of the continuous walk into the ground. (The pilots' tunnel is modelled, with its own
-    // paint and lamps, and dressed by look/tunnelDress.ts: this one stood inside it, a second band and a row of posts.)
-    if(!made)for(const side of [-1,1]){
-      const x=side*(p.gate.w*.5-.035)
-      part('block',x,.48,p.tunnel.z0+5.5,.053,.94,11,mode===0?shadow:red)
-      part('block',x,1.09,p.tunnel.z0+5.5,.053,.082,11,ivory)
-      for(let k=0;k<4;k++){
-        const z=p.tunnel.z0+1.3+2.7*k
-        part('block',x-side*.01,2.1,z,.061,2.6,.068,metal)
-        part('lamp',side*1.07,3.349,z,1.04,.054,.21,'#fff6df')
-      }
-    }
     // The safe walking route and the engine's first two rows remain in their original places.
     for(let i=0;i<p.terrace.rows;i++){
       const y=rowY(p,i),z=rowZ(p,i)

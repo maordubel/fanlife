@@ -1,6 +1,6 @@
 # LIFE · the rooms' Blender kit
 
-The family's flat and the tunnel under the stand, modelled at real scale in headless Blender and baked. The work follows
+The family's flat and the three ways in to a stand, modelled at real scale in headless Blender and baked. The work follows
 the imported pack (rule life-blender-skills-pack): `blender-director`, then `archviz` (real scale), `realistic-style`
 and its PBR values, `materials`/`texture-workflow` (CC0 sets), `lighting` (motivated lights only: the sky through the
 openings and the game's own lamps), `lod-pipeline` (LOD0 desk, LOD1 phone), `set-dressing` (the football corner, the
@@ -10,7 +10,7 @@ kitchen run) and `qa-review` (`preview.py`).
 |---|---|---|---|
 | `flat-il` | the flat in Tel Aviv, Haifa, Petah Tikva (`look/home.ts`) | ~12k tris, 23 draws, bake 1024 | ~3.4k tris, 8 draws, bake 512 |
 | `flat-gr` | the flat in Athens | the same, louvred leaves for the trisol | the same |
-| `tunnel` | the tunnel under the stand, both gates (`look/stand.ts`); `ultras.*` only through the ultras' gate | bake 1024 | bake 512 |
+| `way-old`, `way-leo`, `way-new` | the way in to a stand: turnstile, stairs up, mouth (`look/wayIn.ts`, numbers in `hood/places/wayIn.ts`); `ultras.*` only through the ultras' gate | 5.5k to 7.7k tris, bake 1024 | 1.8k to 2.7k tris, 7 to 9 draws, bake 512 |
 
 Each room is modelled in the plan's own frame (`lib/life/hood/places/home.ts`, `stand.ts`) and only where the plan
 already has a thing, so no collision moves. It is one mesh whose material slots are `<group>.<surface>`. It has two UVs:
@@ -33,10 +33,13 @@ H=$S/ph/kloofendal_48d_partly_cloudy_puresky_1k.hdr
 for t in il gr; do
   blender -b --factory-startup --python scripts/life/blender/rooms/flat.py -- --town $t --lod 0 --px 1024 --samples 256 --out $S/bake --hdri $H
   blender -b --factory-startup --python scripts/life/blender/rooms/flat.py -- --town $t --lod 1 --px 512 --samples 96 --out $S/bake --hdri $H; done
-blender -b --factory-startup --python scripts/life/blender/rooms/tunnel.py -- --lod 0 --px 1024 --samples 256 --out $S/bake --hdri $H
-blender -b --factory-startup --python scripts/life/blender/rooms/tunnel.py -- --lod 1 --px 512 --samples 96 --out $S/bake --hdri $H
+for w in old leo new; do
+  blender -b --factory-startup --python scripts/life/blender/rooms/wayin.py -- --style $w --lod 0 --px 1024 --samples 96 --out $S/bake
+  blender -b --factory-startup --python scripts/life/blender/rooms/wayin.py -- --style $w --lod 1 --px 512 --samples 64 --out $S/bake; done
 # 3. pack: GLBs, bakes and CC0 sets as WebP into public/life/blender/rooms/, with manifest.json
 python3 scripts/life/blender/rooms/pack.py $S/bake $S/acg $S/ph
+# (only the models of $S/bake, beside what is there)
+python3 scripts/life/blender/rooms/pack.py $S/bake - - --assets
 # (only some CC0 sets, no bake: `-` for the bake and the sets by name)
 python3 scripts/life/blender/rooms/pack.py - $S/acg $S/ph parquet oak
 # 4. look and check

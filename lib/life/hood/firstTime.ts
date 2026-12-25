@@ -73,7 +73,7 @@ const shots: Shot[] = [
   {dur: 3, lens: 'dolly', cue: 'murmur', roar: 0, air: {smoke: 0.5, shells: 0}, marks: [{at: 0.05, say: 'story.narr.first-time.1'}], at: (k, g) => {
     const T = g.P ?? g.H, m = k * 3 * 0.95, boy = add(add(T, g.u, m), g.r, -0.25), dad = add(boy, g.r, 0.46), f = fwd(g), hand = add(add(boy, g.r, 0.24), g.u, 0.03 + Math.sin(m * 4) * 0.03)
     const c = add(add(boy, g.u, -2.5), g.r, 0.24), l = add(add(boy, g.u, 5), g.r, 0.24)
-    return {cam: {x: c.x, y: 0.86, z: c.z, lx: l.x, ly: 1.25, lz: l.z, fov: g.tall ? 58 : 46, near: 0.1},
+    return {cam: {x: c.x, y: (g.Py ?? 0) + 0.86, z: c.z, lx: l.x, ly: (g.Py ?? 0) + 1.25, lz: l.z, fov: g.tall ? 58 : 46, near: 0.1},
       hero: actor(boy, f, {speed: 0.95, mood: 'surprised', look: pt(add(boy, g.u, 6), 2.2), handR: pt(hand, 0.72), grip: 0.7}), other: actor(dad, f, {speed: 0.95, mood: 'smile', handL: pt(hand, 0.8), grip: 0.7, look: pt(boy, EYE)})} }},
   // 2 WHAT HE SEES: a wall of backs, and the smoke over them in the light. No pitch: the first sight of it is his father's to give (10)
   {dur: 2, lens: 'close', cue: 'crowd', roar: 0.15, open: true, air: {smoke: 1, shells: 1}, at: (k, g) => ({cam: lens(g, 0, mix(-0.06, 0.06, k), 0.92, 1.2, mix(-0.12, 0.1, k), g.tall ? mix(1.1, 1.42, ease(k)) : mix(1.7, 1.96, ease(k)), g.tall ? 60 : 36),

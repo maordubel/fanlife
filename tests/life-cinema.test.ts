@@ -9,7 +9,7 @@ import {LIFE_SPINE, LIFE_MISSIONS} from '@/lib/life/hood/story/stages'
 import {storyWord} from '@/lib/life/hood/story/words'
 import {hoodWord} from '@/lib/life/hood/words'
 import {
-  CHAPTERS, CUT_MS, FAMILIES, FILED_ACTS, NIGHT_KIND, actCut, chapterCut, chapterOf, cutMs, familyOf, firstPerson, flashCut, headCut, isSpeech, lostNight,
+  CHAPTERS, CUT_MS, FAMILIES, FILED_ACTS, NIGHT_KIND, actCut, chapterCut, chapterOf, cutMs, familyOf, firstPerson, headCut, isSpeech, lostNight,
   meetCut, missionVoiceLines, nightKindOf, roadCut, stageCut, voCut, voiceId, voiceable,
 } from '@/lib/life/hood/cinema'
 
@@ -84,15 +84,13 @@ describe('LIFE · cinema · the cuts', () => {
     expect(lostNight({match: {homeGoals: 1, awayGoals: 6, us: 'away'}})).toBe(false)
     expect(lostNight(null)).toBe(false)
   })
-  it('titles the acts of the life and the roads, and keeps the flashes a life comes back to', () => {
+  it('titles the acts of the life and the roads', () => {
     for (const st of ['child', 'teen', 'young', 'adult'] as const) {
       const c = stageCut(st, word)
       expect(c.k === 'stage' && c.text.length).toBeGreaterThan(20)
       expect(hoodWord(`cinema.stage.${st}.title`)).not.toBe(`cinema.stage.${st}.title`)
     }
     expect(roadCut('The terrace')).toMatchObject({k: 'road', road: 'The terrace'})
-    expect(flashCut('cold')).toMatchObject({k: 'flash', set: 'cold'})
-    for (let i = 0; i < 6; i++) expect(hoodWord(`cinema.flash.${i}`)).not.toBe(`cinema.flash.${i}`)
   })
   it('keeps every cut short enough to stay out of the player’s way, and as long as its voice', () => {
     expect(Math.max(...Object.values(CUT_MS))).toBeLessThanOrEqual(6500)

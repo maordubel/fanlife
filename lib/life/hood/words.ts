@@ -112,10 +112,10 @@ const EN = {
   'film.with-dad.1': '“Stay close. At the gate you hold my hand.”', 'film.with-dad.2': '“Now you know the way.”',
   'film.same-step.1': 'The same step. He sees over the coats now.', 'film.same-step.2': '“Go on. I know my way.”',
   'film.kick-off.1': 'Kick-off.', 'film.kick-off.3': 'Then the whole ground, at once.',
-  'hood.bridge.age': 'Age {age} · {year} · {town}', 'hood.bridge.age.year': 'Age {age} · {year}', 'hood.bridge.age.bare': 'Age {age}', 'hood.bridge.bill': '{decade}s', 'hood.bridge.scarf': '{year} · the same colours', 'hood.bridge.scarf.bare': 'The same colours',
+  'hood.bridge.age': 'Age {age} · {year} · {town}', 'hood.bridge.age.year': 'Age {age} · {year}', 'hood.bridge.age.bare': 'Age {age}',
   'hood.bridge.matchday': 'Matchday', 'hood.bridge.morning': 'Morning · age {age}', 'hood.bridge.act.child': 'Act One · Who gave it to you', 'hood.film.name.dad': 'Dad.', 'hood.film.name.me': 'Me. Six.', 'hood.bridge.floodlight': 'The lights are on over the roofs.', 'hood.bridge.stand': 'Through the dark. Then the green.', 'hood.bridge.after': 'The morning after · the paper is on the table',
   'hood.bridge.home.won': 'The whole street sang it home.', 'hood.bridge.home.lost': 'Nobody said much on the way back.', 'hood.bridge.home.drew': '“We’ll see them again.”', 'hood.bridge.shirt': 'The street saw it before he said a word.',
-  'film.hook.age-jump': 'Everything changed. One thing never did.', 'film.hook.same-scarf': 'Same colours. A different man inside them.',
+  
   'film.hook.matchday-morning': 'Hours to go. Nobody in this house is calm.', 'film.hook.dial-to-floodlight': 'First you hear it. Then you see it.',
   'film.hook.street-to-stand': 'A few hundred steps to the place you were made for.', 'film.hook.walk-home-won': 'Tonight the whole street walks taller. Tomorrow it wants more.',
   'film.hook.walk-home-lost': 'The longest walk home. And next week you go back anyway.', 'film.hook.walk-home-drew': 'Not a win, not a loss. Still a story somebody will tell.',

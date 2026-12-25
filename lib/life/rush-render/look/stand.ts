@@ -13,11 +13,12 @@ import {terraceSeason, type Support} from './terraceSeason'
 import * as THREE from 'three'
 import {wallSkin} from './wallSkin'
 import {dressTunnel} from './tunnelDress'
-import {dressGate, LEAF} from './gateHouse'
+import {dressGate} from './gateHouse'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import type {RivalId} from '@/lib/life/hood/rivals/ground'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
-import {loadRoomKit, type RoomKit} from './roomKit'
+import {dressWay} from './wayIn'
+import {WAY} from '@/lib/life/hood/places/wayIn'
 import {layFloor} from './roomKit'
 import {outdoorPaper, outdoorQuads, upright} from './outdoorPrint'
 import {boardAds, PRINTED_FROM} from '@/lib/life/outdoorAds'
@@ -56,55 +57,43 @@ export function dressStand(c: StandCtx): StandDress {
   const concrete = keep(std('#8d8980', {roughness: 0.9})), dark = keep(std('#3a3d45', {roughness: 0.9})), steel = keep(std('#b8b3aa', {metalness: 0.5, roughness: 0.4}))
   const shirts = [skin.p, skin.s, '#f3efe6'].filter(h => !c.banned(h)); if (!shirts.length) shirts.push('#f3efe6')
 
-  /* the tunnel: a floor, two walls, a low roof; the light is at the far end */
-  const tz = (p.tunnel.z0 + p.wallZ) / 2, tl = p.wallZ - p.tunnel.z0
-  const floorMat = keep(c.floor(std('#77736b', {roughness: 0.92})))
-  const tunnelDrawn = [put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)]
+  /* the house the way in goes through: its outer walls and its roof */
+  const tl = p.wallZ - p.tunnel.z0
   // old Bloomfield's own face stands round the way in: there the tunnel is a concrete house of its own width under the raking
   // beams, not a forty-metre dark mass in front of the gates (phone frames, 23.12.2026)
   const own = READY.stand && (c.pilotClub === 'panathinaikos' || (c.pilotClub === 'hapoel-tel-aviv' && !!oldBloomfield(c.calendar?.() ?? 1990))), side = own ? 0.7 : 20
   const mass = own ? wallSkin(std, keep, lite, '#a39a8b') : dark
-  for (const sx of [-1, 1]) tunnelDrawn.push(put(mass, side, 3.4, tl, sx * (p.gate.w / 2 + side / 2), 1.7, tz))
-  tunnelDrawn.push(put(mass, p.gate.w + side * 2, 0.5, tl, 0, 3.65, tz))
+  // two heights, as the way inside: low over the concourse, high over the stairs and the landing (places/wayIn.ts)
+  const low = WAY.foot + 1.1, wide = p.gate.w + side * 2 + 0.4
+  for (const [from, to, high] of [[0, low, 3.4], [low, tl, 5.95]] as const) { const len = to - from, mz = p.wallZ - (from + to) / 2
+    for (const sx of [-1, 1]) put(mass, side, high, len, sx * (p.gate.w / 2 + side / 2 + 0.2), high / 2, mz)
+    put(mass, wide, 0.35, len, 0, high + 0.17, mz) }
+  put(mass, wide, 2.4, 0.2, 0, 4.7, p.wallZ - low - 0.02) // the step of its roof
   // from the pavement beside the gate its house is painted as the ground round it: the dark foot to a man's reach, on the side
   // and round the corner, and the club's name over it (tunnelDress.ts; it was a bare grey slab, frames 24.12.2026)
   if (own) { const foot = wallSkin(std, keep, lite, '#4f4d4a'), out = p.gate.w / 2 + side + 0.2
-    for (const sx of [-1, 1]) { put(foot, 0.04, FOOT, tl, sx * out, FOOT / 2, tz); put(foot, side + 0.02, FOOT, 0.04, sx * (out - side / 2), FOOT / 2, p.wallZ + 0.005) } }
-  /* the tunnel made in Blender (roomKit.ts; scripts/life/blender/rooms/tunnel.py): block walls painted in the club's colour
-     with a band of the second, the terrace's raking beams overhead with their battens, the drain, the handrail, the light
-     baked; the ultras' end wears its stickers. The drawn tunnel stands until it arrives and stays if it fails. Its sides
-     stay as the street's dark mass beyond the tunnel's own walls (nothing of the bowl shows through) */
-  let tunnelKit: RoomKit | null = null, standGone = false
-  keep({dispose: () => { standGone = true; tunnelKit?.dispose(); tunnelKit = null }})
-  if (READY.stand && typeof window !== 'undefined' && p.wallZ - p.tunnel.z0 >= 10.5) void loadRoomKit('tunnel', lite, {clubP: shirts[0]!, clubS: shirts[1] ?? '#f3efe6'}).then(k => {
-    if (!k || standGone) { k?.dispose(); return }
-    tunnelKit = k; k.group.position.set(0, 0, p.wallZ); scene.add(k.group); k.group.updateMatrixWorld(true)
-    // its pieces stand loose in the scene, as the drawn tunnel did, so a phone's far cut (look/phoneCull.ts rootFar) reaches them
-    for (const m of [...k.group.children]) scene.attach(m)
-    tunnelDrawn[0]!.removeFromParent(); tunnelDrawn[3]!.removeFromParent()
-    for (const m of [tunnelDrawn[1]!, tunnelDrawn[2]!]) { m.scale.y = 3.4; m.position.x = Math.sign(m.position.x) * (p.gate.w / 2 + side / 2 + 0.2) }
-    tunnelEnd()
-  })
+    for (const sx of [-1, 1]) { put(foot, 0.04, FOOT, tl, sx * out, FOOT / 2, p.wallZ - tl / 2); put(foot, side + 0.02, FOOT, 0.04, sx * (out - side / 2), FOOT / 2, p.wallZ + 0.005) } }
+  /* the way itself (look/wayIn.ts): the turnstile, the stairs up and the mouth, by the ground and the year */
+  const way = dressWay({scene, plan: p, lite, model: READY.stand, club: c.pilotClub, awayAt: c.awayAt, colours: [shirts[0]!, shirts[1] ?? '#f3efe6'], std, keep})
+  const wayNow = (year: number, eyeZ?: number, hero?: {z: number}) => way.update({year, heroZ: hero?.z ?? null, eyeZ: eyeZ ?? null, lit: c.lit?.() ?? 0, ultras: c.standView?.() === 'ultras'})
   // the pilots' tunnels are dressed: the club's name on one wall, its pictures on the other (look/tunnelDress.ts)
-  if (READY.stand && venueSigns(c.pilotClub).club) dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2, from: LEAF.w + 0.3} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std})
+  const hangs = READY.stand && venueSigns(c.pilotClub).club ? dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std}) : []
   // the mouth is a gate: its concrete frame, the barred light and the plate over it, its two iron leaves thrown open
-  if (own) dressGate({scene, wallZ: p.wallZ, halfW: p.gate.w / 2, plate: venueSigns(c.pilotClub).gate ?? '', paint: (c.calendar?.() ?? 1990) >= 1990 ? '#8e1f1a' : '#a8472a', concrete: b => put(mass, b.sx, b.sy, b.sz, b.x, b.y, b.z), std, keep, lite})
-  /** the ultras' end wears the stickers, the family stand's gate is clean */
-  const tunnelEnd = () => { const on = c.standView?.() === 'ultras'; for (const m of tunnelKit?.parts.ultras ?? []) m.visible = on }
+  if (own) dressGate({scene, wallZ: p.wallZ, halfW: p.gate.w / 2, plate: venueSigns(c.pilotClub).gate ?? '', paint: c.pilotClub === 'panathinaikos' ? '#1f4a36' /* Leoforos's sheet doors are dark green (docs/life/leoforos-reference.md) */ : (c.calendar?.() ?? 1990) >= 1990 ? '#8e1f1a' : '#a8472a', concrete: b => put(mass, b.sx, b.sy, b.sz, b.x, b.y, b.z), std, keep, lite})
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16
   const wd = p.walkway.z1 - p.walkway.z0 + 0.3, wz = (p.walkway.z0 + p.walkway.z1) / 2
-  put(keep(c.pilotClub ? std('#8b867c', {roughness: 0.95}) : c.floor(std('#807c73', {roughness: 0.9}))), ww, 0.1, wd, 0, -0.05, wz)
+  put(keep(c.pilotClub ? std('#8b867c', {roughness: 0.95}) : c.floor(std('#807c73', {roughness: 0.9}))), ww, p.floor + 0.05, wd, 0, p.floor / 2 - 0.025, wz)
   // cast concrete in its real metres under his feet (the street's loom tile shone there like crumpled foil)
   if (c.pilotClub) { const g = keep(new THREE.PlaneGeometry(ww, wd).rotateX(-Math.PI / 2)), u = g.attributes.uv!; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * ww, u.getY(i) * wd)
-    const m = new THREE.Mesh(g, layFloor(keep(std('#8b867c', {roughness: 0.95})), 'concrete', lite, '#b4aea3')); m.position.set(0, 0.004, wz); m.receiveShadow = true; m.name = 'stand-walkway'; scene.add(m) }
+    const m = new THREE.Mesh(g, layFloor(keep(std('#8b867c', {roughness: 0.95})), 'concrete', lite, '#b4aea3')); m.position.set(0, p.floor + 0.004, wz); m.receiveShadow = true; m.name = 'stand-walkway'; scene.add(m) }
   // the barrier, open at the two gangways (places/stand.ts → GANGWAY): three lengths of rail
-  for (const [a, b] of [[-ww / 2, -GANGWAY.x - GANGWAY.half], [-GANGWAY.x + GANGWAY.half, GANGWAY.x - GANGWAY.half], [GANGWAY.x + GANGWAY.half, ww / 2]] as const) { const L = b - a, mx = (a + b) / 2; put(steel, L, 0.08, 0.08, mx, 1.08, p.railZ); put(steel, L, 0.06, 0.06, mx, 0.6, p.railZ) }
+  for (const [a, b] of [[-ww / 2, -GANGWAY.x - GANGWAY.half], [-GANGWAY.x + GANGWAY.half, GANGWAY.x - GANGWAY.half], [GANGWAY.x + GANGWAY.half, ww / 2]] as const) { const L = b - a, mx = (a + b) / 2; put(steel, L, 0.08, 0.08, mx, p.floor + 1.08, p.railZ); put(steel, L, 0.06, 0.06, mx, p.floor + 0.6, p.railZ) }
   const legs = new THREE.InstancedMesh(box, steel, Math.ceil(ww / 2.4) + 1); let li = 0
-  for (let x = -ww / 2; x <= ww / 2 && li < legs.count; x += 2.4) { m4.makeScale(0.07, 1.08, 0.07).setPosition(x, 0.54, p.railZ); legs.setMatrixAt(li++, m4) }
+  for (let x = -ww / 2; x <= ww / 2 && li < legs.count; x += 2.4) { m4.makeScale(0.07, 1.08, 0.07).setPosition(x, p.floor + 0.54, p.railZ); legs.setMatrixAt(li++, m4) }
   legs.count = li; scene.add(legs)
-  if (!c.calendar) for (const sx of [-1, 1]) put(dark, 0.4, 6, 60, sx * (ww / 2 + 0.2), -1, p.walkway.z0 - 18)
+  if (!c.calendar) for (const sx of [-1, 1]) put(dark, 0.4, 6, 60, sx * (ww / 2 + 0.2), p.floor - 1, p.walkway.z0 - 18)
 
   /* the terrace: treads going down to the pitch */
   const t = p.terrace, tw = t.x1 - t.x0
@@ -208,7 +197,7 @@ export function dressStand(c: StandCtx): StandDress {
     const season = terraceSeason(c)
     const calendar = c.calendar
     return {people: 0, dispose: season.dispose, update(t, roar, eyeZ, hero, ball, eyeX = 0) {
-      tunnelEnd()
+      wayNow(calendar() ?? 1988, eyeZ, hero); for (const h of hangs) h.visible = !c.awayAt?.()
       orient(c.standView?.()==='ultras')
       billow(t, roar ?? 0, ball)
       const yr = calendar(); reprint(yr); ourBoards(!c.awayAt?.())
@@ -256,7 +245,7 @@ export function dressStand(c: StandCtx): StandDress {
     scene.add(m) }
   void near
   let seen = true
-  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { tunnelEnd(); billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
+  return {people: n, update(t: number, roar = 0, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null) { wayNow(2010, eyeZ, hero); billow(t, roar, ball); live.uT.value = t; live.uRoar.value = roar; if (hero) live.uHero.value.set(hero.x, hero.y, hero.z)
     // layers, never `visible`: off the camera's layer while the ground's front stands between the lens and them
     const now = !c.quiet?.() && (eyeZ === undefined || eyeZ < p.wallZ + STAND_SEEN)
     if (now !== seen) { seen = now; for (const m of [body, leg, head]) m.layers.mask = now ? 1 : 2 } }}

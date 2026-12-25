@@ -10,7 +10,7 @@ READY.home = READY.shop = READY.stand = true
 /**
  * The rooms made in Blender (scripts/life/blender/rooms/, rule life-blender-skills-pack): every source CC0 and named,
  * every file the game asks for present, textures no bigger than 1K (512 on the phone), the phone's build a handful of
- * draws, no yellow in a set, and the code that lays them wired where the flat and the tunnel are built.
+ * draws, no yellow in a set, and the code that lays them wired where the flat and the way in are built.
  */
 const ROOT = join(process.cwd(), 'public/life/blender/rooms')
 const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8')) as {
@@ -32,7 +32,7 @@ describe('LIFE rooms kit', () => {
   })
 
   it('ships every file the game asks for, for every room and tier', () => {
-    for (const asset of ['flat-il', 'flat-gr', 'tunnel'] as const) for (const lite of [false, true]) {
+    for (const asset of ['flat-il', 'flat-gr', 'way-old', 'way-leo', 'way-new'] as const) for (const lite of [false, true]) {
       expect(existsSync(pub(roomFile(asset, lite))), roomFile(asset, lite)).toBe(true)
       expect(existsSync(pub(roomLight(asset, lite))), roomLight(asset, lite)).toBe(true)
     }
@@ -65,14 +65,14 @@ describe('LIFE rooms kit', () => {
     expect(flatOf('ath')).toBe('flat-gr'); expect(flatOf(null)).toBeNull(); expect(flatOf('mad')).toBeNull()
   })
 
-  it('wires the kit where the flat and the tunnel are built, and keeps the drawn rooms until it arrives', () => {
+  it('wires the kit where the flat and the way in to the stand are built, and keeps the drawn rooms until it arrives', () => {
     const home = readFileSync(join(process.cwd(), 'lib/life/rush-render/look/home.ts'), 'utf8')
-    const stand = readFileSync(join(process.cwd(), 'lib/life/rush-render/look/stand.ts'), 'utf8')
+    const stand = readFileSync(join(process.cwd(), 'lib/life/rush-render/look/wayIn.ts'), 'utf8')
     const stage = readFileSync(join(process.cwd(), 'lib/life/rush-render/stage.ts'), 'utf8')
     expect(home).toMatch(/loadRoomKit\(asset, c\.lite/)
     expect(home).toMatch(/for \(const o of kitTakes\) o\.removeFromParent\(\)/)
     expect(home).toMatch(/k\.parts\.hang/)  // the hung parts go with the walls while the lens films
-    expect(stand).toMatch(/loadRoomKit\('tunnel', lite/)
+    expect(stand).toMatch(/loadRoomKit\(`way-\$\{style\}`, lite/)
     expect(stage).toMatch(/arrivals\.track\('home-rooms', hd\.real\)/)
     // the phone's door cull still binds to the flat's own group, which the kit is added to
     expect(stage).toMatch(/homePortal\(homeObj/)
