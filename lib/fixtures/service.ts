@@ -1,11 +1,20 @@
 import 'server-only'
 import {FIXTURE_TEAMS} from './teams'
 import {lastForClub, nextForClub} from './provider'
+import {readWake, writeWake} from '@/lib/perf/wake'
 import type {Fixture, FixtureDiagnostic, FixtureFeed, Result} from './types'
 
 const OK_TTL = 6 * 3600_000
 const FAIL_TTL = 10 * 60_000
-let cache: {at: number; ttl: number; feed: FixtureFeed} | null = null
+type Kept = {at: number; ttl: number; feed: FixtureFeed}
+let cache: Kept | null = null
+let woke: Promise<void> | null = null
+
+/** A kept feed is hours or days old: a match that is over is not "next", and a copy with no time or list is no copy. */
+export function awake(k: Kept, now = Date.now()): Kept | null {
+  if (!Array.isArray(k.feed.fixtures) || !(k.at <= now) || !(k.ttl > 0)) return null
+  return {...k, feed: {...k.feed, fixtures: k.feed.fixtures.filter(f => Date.parse(f.kickoff) + (f.dateOnly ? 24 : 2) * 3600_000 > now)}}
+}
 
 async function get(url: string): Promise<unknown> {
   const res = await fetch(url, {signal: AbortSignal.timeout(8000), next: {revalidate: 6 * 3600}, headers: {accept: 'application/json'}})
@@ -22,6 +31,9 @@ let inflight: Promise<FixtureFeed> | null = null
  * fan out 17 clubs × 3 provider requests twice, and no page waits on the provider once any feed exists.
  */
 export async function getFixtureFeed(now = new Date()): Promise<FixtureFeed> {
+  // a server that just woke reads the feed the last one kept (25.12.2026): it asked the provider for every club again, three
+  // requests each, before the front page was whole. An old copy is answered too, and refreshed behind (rules 104, 105)
+  await (woke ??= readWake<Kept>('fixtures').then(k => { if (!cache && k?.feed) cache = awake(k) }))
   if (cache && now.getTime() - cache.at < cache.ttl) return cache.feed
   const refresh = (inflight ??= fetchFeed(now).finally(() => { inflight = null }))
   if (cache) { refresh.catch(() => undefined); return cache.feed }
@@ -56,5 +68,6 @@ async function fetchFeed(now: Date): Promise<FixtureFeed> {
     source: 'thesportsdb', generatedAt: now.toISOString(), fixtures, results, diagnostics,
   }
   cache = {at: now.getTime(), ttl: failed ? FAIL_TTL : OK_TTL, feed}
+  if (feed.status !== 'unavailable') void writeWake('fixtures', cache)
   return feed
 }
