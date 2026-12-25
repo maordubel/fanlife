@@ -48,9 +48,7 @@ def project(cam, yaw, pitch, vfov, X, roll=0.0):
 
 stand = next(s for s in plan['stands'] if s['id'] == plan['seat']['stand'])
 def row_place(row):
-    L = stand.get('landing'); t = stand['tread']
-    d = (row + 1) * t + (L['depth'] if L and row >= L['after'] else 0) - t / 2
-    y = L['after'] * stand['rise'] + (row + 1 - L['after']) * L['rise'] if L and row >= L['after'] else (row + 1) * stand['rise']
+    d, y = (row + .5) * stand['tread'], (row + 1) * stand['rise']
     return stand['v0'] + d, y + stand.get('base', 0)
 
 def fit(row, eye):

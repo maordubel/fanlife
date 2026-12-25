@@ -28,6 +28,9 @@ blender -b -P scripts/life/blender/ussishkin/render_pairs.py -- <work> <frames> 
 
 # 6. pairs, game: the same cameras through the game's own renderer, with draw calls and triangles
 node scripts/life/blender/ussishkin/game_shots.mjs <out> [A0347 bank door ...] --frames <frames> [--lite] [--code] [--skin other]
+
+# 7. the posters' sheet (FAN LIFE's own art, one WebP per tier; the places are lib/life/hood/places/hallAds.ts)
+node --import tsx scripts/life/blender/ussishkin/ads.mjs                      # -> public/life/hall-ads/ and AD_BUILD
 ```
 
 `<work>` and `<out>` are scratch folders; nothing in them is committed. After a rebuild run
