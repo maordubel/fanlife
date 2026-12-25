@@ -729,7 +729,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; stageWas.current = null; stageDue.current = null; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
     feelRef.current = newFeel({born: club.born, country: club.country, name: shellRef.current.name})
     if (probe) (window as unknown as {__hood?: unknown}).__hood = runRef.current
-    muteInd.current = true; setPlay(p); muteInd.current = false; syncOffers(runRef.current, sl, p)
+    muteInd.current = true; setPlay(p); muteInd.current = false; stageRef.current?.setAge(p.state.age); syncOffers(runRef.current, sl, p)
     setJobState(runRef.current.job); setObjIx(-1); setWaypoint(null); waypointRef.current = null; setWear(true); wearRef.current = true; pendingDone.current = false; holdRef.current = null; matchEnd.current = null; liveM.current = null; setMatchMin(null); setPlace(null); setTalk(null); setBeats([])
     // what his hands held in the life before never comes into this one (audit 21.12.2026: Quit → Continue reopened the old
     // act and wrote its keys; Try again on the bus kept riding over the restored place). The album claims stay: they are the account's.
@@ -752,7 +752,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // the story: a save from before it starts the story at its beginning; an open mission comes back where it stood
     const st = s.story, plan = st?.plan && sl.plans[st.plan] && st.state.open && planKey(st.state.open.id, st.state.open.approach) === planWay(st.plan) ? sl.plans[st.plan]! : null
     const p: StoryPlay = st ? {state: plan ? st.state : {...st.state, open: null}, plan: plan ? st!.plan : null, choice: plan ? st!.choice : null, asked: false} : newPlay()
-    muteInd.current = true; setPlay(p); muteInd.current = false
+    muteInd.current = true; setPlay(p); muteInd.current = false; stageRef.current?.setAge(p.state.age)
     // the things named while playing are called what they were called then
     addStoryWords({...greatKeepWords(greatRowsOf(club.things?.great), p.state.keeps), ...signedKeepWords(club.things?.cards ?? [], p.state)})
     if (plan) {
@@ -1307,9 +1307,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     while (l.length < self.length - 1 && self[l.length]! <= t) l.push(self[l.length]!)
     l.push(t); soundRef.current?.play('tick')
     if (l.length >= TOUCHES[fm.shot]!.self.length) setGlass(g => (g ? {...g, prompt: null, touch: false} : g)) }, [])
+  const playBridgeRef = useRef<(b: BridgeAsk) => void>(() => {})
   const endFilm = useCallback(() => {
     // (the still card of reduced motion has no film behind it: it is left by the screen it is on)
     if (!filmRef.current && shellRef.current.screen !== 'film') return
+    const was = filmRef.current?.id
     // a film that hands him back somewhere else (film.ts → ends): his body is where the film left it, facing the same way
     { const fm = filmRef.current, run = runRef.current, at = fm && !('reveal' in fm && fm.reveal) && run ? filmEnds(fm.id, fm.world) : null
       if (at && run) { const q = handBack(run.level, at.x, at.z); run.sim.x = q.x; run.sim.z = q.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
@@ -1319,6 +1321,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     go({t: 'filmDone'})
     const then = afterFilm.current; afterFilm.current = null
     then?.()
+    // the walk home and the film of his next year are ONE sequence: the year opens on the walk's last frame, with no street between them
+    if (was?.startsWith('walk-home') && shellRef.current.screen === 'playing' && !filmRef.current) { const i = bridgeQ.current.findIndex(q => q.ages); if (i >= 0) { const [year] = bridgeQ.current.splice(i, 1); playBridgeRef.current?.(year!) } }
   }, [go])
   const endFilmRef = useRef(endFilm); endFilmRef.current = endFilm
   /**
@@ -1400,7 +1404,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     afterFilm.current = null
     startFilm()
   }, [startFilm, level, club])
-  const playBridgeRef = useRef(playBridge); playBridgeRef.current = playBridge
+  playBridgeRef.current = playBridge
   /**
    * A THING COMES INTO HIS LIFE (reveal.ts): a push-in on his hands, the thing on him, a sound and one line; the first
    * time he wears it, once round him so he sees himself in it; then the HUD stamp. A chapter whose film has just staged
@@ -1673,7 +1677,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const nx = o.next ? workerNext(o.next, playRef.current.state, club.id) : null
         if (nx) window.setTimeout(() => { if (shellRef.current.screen === 'playing') openWorker(nx) }, 650)
         else if (o.act) { dramaActRef.current = {id: o.drama, choice: o.choice}; window.clearTimeout(timers.current.act); timers.current.act = window.setTimeout(() => setAct(o.act), 700) }
-        else if (o.bridge) { const br = o.bridge; window.clearTimeout(timers.current.bridge); timers.current.bridge = window.setTimeout(() => playBridge({id: br}), 700) }
+        else if (o.bridge && (o.bridge !== 'dial-to-floodlight' || groundFull({matchday: true, clock: clockRef.current}))) { const br = o.bridge; window.clearTimeout(timers.current.bridge); timers.current.bridge = window.setTimeout(() => playBridge({id: br}), 700) }
         else if (o.night && nights[o.night]) window.setTimeout(() => { if (shellRef.current.screen === 'playing') { setBeats([{k: 'watch', mission: o.night!, night: nights[o.night!]!}]); go({t: 'story'}) } }, 900)
       } }
     { const say = sayRef.current, pl = playRef.current; sayRef.current = null

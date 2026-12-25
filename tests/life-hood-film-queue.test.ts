@@ -37,6 +37,10 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     // but he walks home from the chapter's last night at the age he lived it, and only then the year turns, with no gap
     const night: BridgeAsk[] = [year[0]!, year[1]!, {id: 'walk-home-won', out: true}]
     expect(bridgeDue(night, {...HERE, since: 0})).toBe(2); expect(bridgeDue(night.slice(0, 2), {...HERE, since: 0})).toBe(1)
+    // on the glass the two are one sequence: the year opens as the walk ends, with no street between them
+    expect(host).toMatch(/was\?\.startsWith\('walk-home'\) && shellRef\.current\.screen === 'playing'[^\n]*playBridgeRef\.current/)
+    // a life left between the two and taken up again wears its own age
+    expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)
     const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
     expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
   })
