@@ -41,6 +41,9 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
   /** a close-up opens out of the thing the street's lens has just gone into */ into?: boolean
   controls: readonly GlassControl[]; onControl: (id: string, on: boolean, cancelled?: boolean) => void
 }) {
+  /** he touched the glass while the lens was still on its way: the count begins when it is there, never over the street */
+  const [hurried, setHurried] = useState(false), begin = useRef(flow.start); begin.current = flow.start
+  useEffect(() => { if (hurried && !arriving) { setHurried(false); begin.current() } }, [hurried, arriving])
   const {phase} = flow, beat = phase === 'count' ? countBeat(flow.countT) : null
   const [buttons, setButtons] = useState(false), help = useRef<HTMLButtonElement>(null)
   useEffect(() => { try { setButtons(localStorage.getItem(BUTTONS_KEY) === '1') } catch { /* a private window: the glass way */ } }, [])
@@ -93,7 +96,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
 
       {phase === 'intro' && (<>
           {/* the way in is the film, never a card with a button on it (rule life-one-yes): it goes by itself, and a touch anywhere hurries it */}
-          <button type="button" className={css.hurry} data-life="act-play" onClick={flow.start} aria-label={w('story.act.shell.play')} autoFocus />
+          <button type="button" className={css.hurry} data-life="act-play" onClick={() => { if (arriving) setHurried(true); else flow.start() }} aria-label={w('story.act.shell.play')} autoFocus />
           <button type="button" className={css.icon + ' ' + css.early + ' min-h-tap'} data-life="act-done" onClick={onLeave} aria-label={w('story.act.leave')}><CloseIcon /></button>
         <div className={css.intro} data-lead="">
           <div className={css.cut} data-life="act-cut" aria-hidden="true">{line && <span key={line}>{line}</span>}</div>

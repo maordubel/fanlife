@@ -15,7 +15,7 @@ export type P3 = {x: number; y: number; z: number}
 export type Lens = {pos: P3; look: P3; fov: number}
 
 /** seconds: the push into the thing, what is left of it after the cut, and the swing from one lens to the next */
-export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this (metres) is another place */ far: 50, /** the push ends this close to the thing */ close: 0.9, /** and creeps on this long, at most, while the other side is being built */ wait: 1.6, creep: 0.12, zoom: 0.62, carry: 0.3} as const
+export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this (metres) is another place */ far: 50, /** the push ends this close to the thing */ close: 0.9, /** and this close to a face */ face: 1.25, /** with nobody there it looks this far up the street */ ahead: 7, /** and creeps on this long, at most, while the other side is being built */ wait: 1.6, creep: 0.12, zoom: 0.62, carry: 0.3} as const
 
 const clamp = (k: number) => Math.max(0, Math.min(1, k)), mix = (a: number, b: number, k: number) => a + (b - a) * k
 const ease = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
@@ -35,11 +35,11 @@ export function swing(a: Lens, b: Lens, him: P3, k: number): Lens {
 }
 
 /** the push: from his shoulder into the thing, never back, quickest at the cut */
-export function push(a: Lens, to: P3, k: number): Lens {
-  const e = clamp(k) ** 2, d = Math.hypot(to.x - a.pos.x, to.y - a.pos.y, to.z - a.pos.z) || 1, go = Math.max(0, d - WAY_IN.close) / d
+export function push(a: Lens, to: P3, k: number, /** what it looks at on the way: a face it stops in front of, or the street ahead (never the pavement) */ at: {look?: P3; close?: number} = {}): Lens {
+  const e = clamp(k) ** 2, d = Math.hypot(to.x - a.pos.x, to.y - a.pos.y, to.z - a.pos.z) || 1, go = Math.max(0, d - (at.close ?? WAY_IN.close)) / d
   // (past the end it creeps on: the picture never stands still while it waits)
   const on = 1 - WAY_IN.creep * (1 - Math.exp(-Math.max(0, k - 1)))
-  return {pos: mixP(a.pos, to, go * e), look: mixP(a.look, to, ease(Math.min(1, k * 1.8))), fov: mix(a.fov, a.fov * WAY_IN.zoom, e) * on}
+  return {pos: mixP(a.pos, to, go * e), look: mixP(a.look, at.look ?? to, ease(Math.min(1, k * 1.8))), fov: mix(a.fov, a.fov * WAY_IN.zoom, e) * on}
 }
 /** the first picture after the cut goes on the way the push was going: wider, and closing to its own width */
 export const landing = (fov: number, t: number): number => fov * (1 + WAY_IN.carry * (1 - clamp(t / WAY_IN.land)) ** 2)

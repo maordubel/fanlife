@@ -1619,7 +1619,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let poleDodge = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
-  let wayAt: import('../hood/acts3d/types').Anchor | 'near' | undefined, swingOf: {t: number; from: WayLens} | null = null, pushIn: {t: number; from: WayLens; to: P3} | null = null, landT: number | null = null /* the way into an act and through its film (acts3d/entry.ts) */
+  const wayEyes = new THREE.Vector3()
+  let wayAt: import('../hood/acts3d/types').Anchor | 'near' | undefined, swingOf: {t: number; from: WayLens} | null = null, pushIn: {t: number; from: WayLens; to: P3; at: {look?: P3; close?: number}} | null = null, landT: number | null = null /* the way into an act and through its film (acts3d/entry.ts) */
   const plainP = (v: {x: number; y: number; z: number}): P3 => ({x: v.x, y: v.y, z: v.z})
   let filmOn: {who: string | null} | null = null /* whom, or what, a shot at home is on: told at its cut */
   let mast: FloodMast | null = null, mastOn = false
@@ -2067,9 +2068,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (wayTo && !actNow?.still) { const from: WayLens = {pos: {...plainP(camPos)}, look: {...plainP(camLook)}, fov: cam.fov}
         if (!actNow || Math.hypot(actNow.anchor.x - sim.x, actNow.anchor.z - sim.z) > WAY_IN.far) { if (actNow) void arena?.soon(actNow.scene.k)
           // whoever he stands before, else what is right in front of him
-          let to: P3 = {x: hero.position.x + Math.sin(sim.heading) * 2.2, y: hero.position.y + (child ? 0.95 : 1.3), z: hero.position.z + Math.cos(sim.heading) * 2.2}, best = 3.6
-          for (const f of named.values()) { if (f === hero || !f.visible) continue; const d = Math.hypot(f.position.x - hero.position.x, f.position.z - hero.position.z); if (d < best) { best = d; to = {x: f.position.x, y: f.position.y + 1.25, z: f.position.z} } }
-          pushIn = {t: 0, from, to} } else swingOf = {t: 0, from} } }
+          const ey = hero.position.y + (child ? 1.05 : 1.45), on = (n: number): P3 => ({x: hero.position.x + Math.sin(sim.heading) * n, y: ey, z: hero.position.z + Math.cos(sim.heading) * n})
+          let to = on(2.2), at: {look?: P3; close?: number} = {look: on(WAY_IN.ahead)}, best = 3.6
+          for (const f of named.values()) { if (f === hero || !f.visible) continue; const d = Math.hypot(f.position.x - hero.position.x, f.position.z - hero.position.z); if (d < best) { best = d; const e = humanPoint(f, 'eyes', wayEyes); to = e ? {...plainP(e)} : {x: f.position.x, y: f.position.y + 1.5, z: f.position.z}; at = {close: WAY_IN.face} } }
+          pushIn = {t: 0, from, to, at} } else swingOf = {t: 0, from} } }
     if (pushIn && !actNow) pushIn.t = Math.min(WAY_IN.push, pushIn.t + dt) // (a close-up lies over the picture: the lens stays in the thing until it is left)
     if (pushIn && actNow) { pushIn.t += dt; if (actNow.hold) actNow.hold.on = true; // (the other side is built while the lens is on its way; if it is not there yet the lens creeps on in, and never opens on half a place)
       if (pushIn.t >= WAY_IN.push && (!setHalf() || pushIn.t >= WAY_IN.push + WAY_IN.wait)) { pushIn = null; landT = 0 } }
@@ -2436,7 +2438,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (Math.hypot(c.pos.x - sim.x, c.pos.z - sim.z) > 200) actFar = true
       cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (pushIn) {
-      const v = push(pushIn.from, pushIn.to, pushIn.t / WAY_IN.push)
+      const v = push(pushIn.from, pushIn.to, pushIn.t / WAY_IN.push, pushIn.at)
       camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (actFar) {
       // and cut back to him in the street
