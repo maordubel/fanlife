@@ -68,6 +68,6 @@ export function oldManNight(done: readonly string[], nights: Readonly<Record<str
   return null
 }
 /** the things the street's people leave on the shelf */
-export const STREET_KEEPS: readonly {keep: string; scene: string; from: number}[] = STREET_SCENES.flatMap(s => s.picks.flatMap(q => (q.fx.keep ? [{keep: q.fx.keep, scene: s.id, from: s.from}] : [])))
+export const STREET_KEEPS: readonly {keep: string; scene: string; /** the answer that gave it */ pick: string; from: number}[] = STREET_SCENES.flatMap(s => s.picks.flatMap(q => (q.fx.keep ? [{keep: q.fx.keep, scene: s.id, pick: q.id, from: s.from}] : [])))
 /** the mends that show (the seamstress): keep id → mended */
 export const mendedOf = (flags: Readonly<Record<string, unknown>>): string[] => Object.keys(flags).filter(k => k.startsWith('mend:') && flags[k]).map(k => k.slice(5))

@@ -111,7 +111,8 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
   }
   const has = (salt: number, rate: number) => dice(w.id, salt) < rate
   // a sliver of a wall (a cut corner, a step in the plan): the same plaster, a pipe down it where there is room
-  if (w.L < 2.3 && !w.own) {
+  // (and the half metre beside a place's front: a balcony there hung its washing over the place's board)
+  if (w.L < 2.3 && (!w.own || w.L < 0.9)) {
     for (let f = 0; f < fl; f++) put(w.L > 1.5 && !w.main ? 't_small' : 't_blank', 0.5, f * STOREY)
     put(look.roof, 0.5, fl * STOREY); if (w.L > 0.8) for (let f = 0; f < fl; f++) put('d_pipe', 0.5, f * STOREY, {dx: -1.2})
     return out

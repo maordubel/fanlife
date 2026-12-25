@@ -188,6 +188,9 @@
 /* with a second line under it the words stand on the one panel (the major one too: its own rule above has no ground) */
 .banner:has(> span), .banner[data-major='true']:has(> span) { transform: none; padding: 12px 20px 13px; background: var(--lg-panel); box-shadow: inset 0 3px 0 var(--lg-club), var(--sh-panel); color: var(--lg-cream); animation: laneIn 300ms var(--e-out) both; }
 .banner:has(> span)::before { display: none; }
+/* a thing he has just been given: the thing itself, then its name; on a plate, so the drawing is never on the brush */
+.banner[data-thing='true'] { transform: none; display: grid; grid-template-columns: 4.5rem auto; column-gap: 12px; align-items: center; text-align: start; padding: 8px 18px 8px 10px; background: var(--lg-panel); box-shadow: inset 0 3px 0 var(--lg-club), var(--sh-panel); color: var(--lg-cream); animation: laneIn 300ms var(--e-out) both; }
+.banner[data-thing='true']::before { display: none; } .banner[data-thing='true']:has(> span) .bannerThing { grid-row: span 2; } .banner[data-thing='true'] b { font-size: var(--fs-6); line-height: var(--lh-3); }
 :is(.toast, .place, .banner)[data-phase='exit'] { animation: laneOut 220ms ease-in both; }
 
 /* the reward stamp: the turnstile's rubber stamp, thumped onto his ticket stub (the masthead), in the club's ink —
@@ -228,7 +231,7 @@
 .face span { font-size: var(--fs-4); font-weight: var(--fw-strong); color: var(--ink); }
 /* a gesture: the thing his hands do, drawn, beside the words */
 .pick { --i: 0; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px; min-block-size: 64px; padding: 8px 14px; border-radius: var(--r-3); border: 2px solid var(--ink); background: transparent; color: var(--ink); text-align: start; font-size: var(--fs-6); line-height: var(--lh-3); cursor: pointer; transition: transform var(--m-press) var(--e-out), background-color var(--m-state), color var(--m-state); animation: cardBtnIn 420ms var(--e-out) both; animation-delay: calc(160ms + var(--i) * 70ms); }
-.pick svg { inline-size: 40px; block-size: 40px; color: var(--ink); }
+.pick svg { inline-size: 40px; block-size: 40px; color: var(--ink); } .pick svg.held { inline-size: 50px; block-size: auto; margin-inline-start: -4px; }
 @media (hover: hover) and (pointer: fine) { .pick:hover { background: var(--lg-ink); color: var(--lg-paper); transform: scale(1.02); } .pick:hover svg { color: var(--lg-accent); } }
 .pick:active { transform: scale(1.02, .92); }
 @media (min-width: 900px) { .wrap[data-kind='dialog'][data-plate='true'] { align-content: end; justify-items: start; padding-inline: 6vw; padding-block-end: 6vh; } .wrap[data-plate='true'] .paper { inline-size: min(100%, 34rem); } }

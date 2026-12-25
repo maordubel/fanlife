@@ -1,0 +1,36 @@
+/* LIFE · the hood — the drawn things (KeepObject.tsx). The materials are here, once: paper, ink, metal, wood, and the club's two
+   colours as the page already wears them. Paper is lit by a lamp, never by a screen: every light tone leans warm, none is yellow. */
+.obj {
+  --k-club: var(--lg-club, var(--life-scene-awning-red)); --k-club-d: color-mix(in srgb, var(--k-club) 74%, var(--life-scene-black));
+  --k-two: var(--lg-accent-2, var(--life-scene-white)); --k-two-d: color-mix(in srgb, var(--k-two) 82%, var(--life-scene-black));
+  --k-white: color-mix(in srgb, var(--life-scene-white) 88%, var(--life-scene-awning-cream)); --k-paper: color-mix(in srgb, var(--life-scene-white) 62%, var(--life-scene-awning-cream)); --k-paper2: color-mix(in srgb, var(--life-scene-awning-cream) 90%, var(--life-scene-roof-brown));
+  --k-old: color-mix(in srgb, var(--life-scene-awning-cream) 78%, var(--life-scene-roof-brown)); --k-fibre: var(--life-scene-white); --k-ink: var(--life-scene-navy); --k-soft: color-mix(in srgb, var(--life-scene-navy) 52%, var(--life-scene-awning-cream)); --k-faint: color-mix(in srgb, var(--life-scene-navy) 26%, transparent);
+  --k-pencil: color-mix(in srgb, var(--life-scene-navy) 66%, var(--life-scene-white)); --k-pen: color-mix(in srgb, var(--life-scene-car-blue) 78%, var(--life-scene-navy)); --k-red: var(--life-scene-car-red);
+  --k-metal: var(--life-scene-car-grey); --k-metal-l: color-mix(in srgb, var(--life-scene-car-grey) 32%, var(--life-scene-white)); --k-metal-d: color-mix(in srgb, var(--life-scene-car-grey) 58%, var(--life-scene-navy));
+  --k-wood: color-mix(in srgb, var(--life-scene-roof-tan) 72%, var(--life-scene-roof-brown)); --k-wood-d: color-mix(in srgb, var(--life-scene-roof-brown) 78%, var(--life-scene-navy)); --k-dark: var(--life-scene-navy); --k-dark2: color-mix(in srgb, var(--life-scene-car-charcoal) 82%, var(--life-scene-white));
+  /* somebody else's: neither of the club's two colours, and nobody's in particular */
+  --k-other: color-mix(in srgb, var(--life-scene-roof-teal) 70%, var(--life-scene-car-grey)); --k-other-d: color-mix(in srgb, var(--life-scene-roof-teal) 60%, var(--life-scene-navy));
+  --k-green: var(--life-scene-grass); --k-orange: var(--life-scene-window); --k-skin: var(--life-scene-skin); --k-glass: color-mix(in srgb, var(--life-scene-car-blue) 22%, var(--life-scene-white)); --k-shade: color-mix(in srgb, var(--life-scene-black) 26%, transparent); --k-light: color-mix(in srgb, var(--life-scene-white) 62%, transparent);
+  display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; overflow: visible; fill: none; stroke: none;
+}
+.obj text { font-family: inherit; }
+.s { inline-size: 3.5rem; flex: none; }
+.m { max-inline-size: 7rem; }
+.l { max-inline-size: 17.5rem; }
+
+.table { display: flex; justify-content: center; align-items: flex-start; gap: var(--s-3); margin-block: var(--s-3) var(--s-2); perspective: 60rem; }
+.landed { flex: 0 1 15rem; min-inline-size: 0; display: grid; justify-items: center; animation: kLand var(--m-slow) var(--e-out) both; transform-origin: 50% 90%; }
+/* on a dialog the thing is an aside: the answers stay on the first screen of a phone */
+.table[data-small='true'] { margin-block: var(--s-2) 0; } .table[data-small='true'] .landed { flex-basis: 7.5rem; }
+.table[data-n='2'] .landed { flex-basis: 9.5rem; } .table[data-n='3'] .landed { flex-basis: 7rem; }
+.landed[data-i='1'], .landed[data-i='2'] { animation-delay: var(--m-press); }
+.landed .obj { filter: drop-shadow(0 .5rem .6rem color-mix(in srgb, var(--life-scene-black) 34%, transparent)); }
+@keyframes kLand { from { opacity: 0; transform: translateY(-2.2rem) rotateX(24deg) scale(1.12); } 70% { opacity: 1; transform: translateY(.18rem) rotateX(0) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* the gate: the tear. The steward's half goes up and out of the picture, his own drops into his hand */
+.gate { display: block; inline-size: min(17.5rem, 74vw); filter: drop-shadow(0 .6rem .9rem color-mix(in srgb, var(--life-scene-black) 60%, transparent)); }
+.gate :is([data-half='start'], [data-half='end']) { transform-box: fill-box; transform-origin: 50% 50%; animation: kGone var(--m-slow) var(--e-out) both; }
+.gate [data-half='end'] { animation-name: kMine; }
+@keyframes kGone { 0% { transform: translate(6px, 0); } 100% { transform: translate(-34px, -26px) rotate(-15deg); opacity: .2; } }
+@keyframes kMine { 0% { transform: translate(-6px, 0); } 60% { transform: translate(0, 7px) rotate(5deg); } 100% { transform: translate(0, 4px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .landed, .gate :is([data-half='start'], [data-half='end']) { animation: none; } }

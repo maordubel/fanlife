@@ -14,8 +14,8 @@
 .scene button:active, .scene button[data-over] { background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); transform: scale(.97); }
 .scene button:focus-visible, .scene button[data-over] { outline: 3px solid var(--lg-cream); outline-offset: 2px; }
 .grip { justify-self: center; display: flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding-inline: 8px 16px; border-radius: var(--r-pill); background: var(--lg-panel); box-shadow: var(--sh-panel); font-size: var(--fs-2); font-weight: var(--fw-strong); color: var(--lg-cream); touch-action: none; user-select: none; cursor: grab; }
-.grip span { pointer-events: none; position: relative; transform: var(--move, none); z-index: 1; display: grid; place-items: center; inline-size: 44px; block-size: 36px; background: var(--lg-paper); color: var(--lg-ink); border-radius: var(--r-3); box-shadow: var(--sh-lift); }
-.grip span svg { inline-size: 34px; block-size: 26px; }
+.grip span { pointer-events: none; position: relative; transform: var(--move, none); z-index: 1; display: grid; place-items: center; inline-size: 64px; block-size: 48px; background: var(--lg-paper); color: var(--lg-ink); border-radius: var(--r-3); box-shadow: var(--sh-lift); }
+.grip span svg { inline-size: 60px; block-size: 45px; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
 .scene button[data-role='minor'] { min-block-size: 48px; justify-content: center; padding-block: 6px; background: var(--lg-panel); color: var(--lg-cream); box-shadow: var(--sh-panel); font-weight: var(--fw-body); font-size: calc(var(--fs-4) * var(--hud-scale, 1)); }
 .scene button[data-role='minor'] > b { flex: none; max-inline-size: 100%; }

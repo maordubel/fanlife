@@ -248,6 +248,11 @@ export const NAMED_AFTER = 12
 export const NAMED_FURTHER = 20
 /** how far outside the picture somebody is before he gives his body up to those inside it, metres */
 export const UNSEEN_BY = 4
+/** on a phone this many more people, past the full bodies, wear their light one (one draw, ~4k triangles): in a crowd at the gate
+ *  the ninth in the picture stood three metres from the boy as a figure of a hundred triangles (24.12.2026) */
+export const LIGHT_MORE = 4
+/** what a person fills in the picture: the middle of him, metres round it */
+const bodyReach = (height: number) => 0.75 + 0.6 * height / 1.75
 /** who is dressed first when there are more people than bodies: the player and the spoken-to (below zero), then the nearest. A
  *  person of the story further than NAMED_AFTER comes just after those nearer than that and before the rest */
 export const bodyOrder = (dist: number, named: boolean) => !named || dist < 0 || dist >= 1e8 ? dist : dist > NAMED_AFTER + 2 ? NAMED_AFTER + dist / 1e3 : Math.max(0, dist - 2)
@@ -813,6 +818,9 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         // the eight bodies go to who can be seen: a person well outside the lens waits behind everybody inside it (the nearest were
         // mostly behind the boy, 23.12.2026, and Dad ahead of him went without), and is dressed at once when the lens turns to him
         if (lensCut && h.dist >= 0 && h.dist < 1e8 && (sb.center.set(v1.x, v1.y + 0.9, v1.z), sb.radius = UNSEEN_BY, !lensF.intersectsSphere(sb))) { h.order += 1e4; h.tierAt = undefined }
+        // and who is near the lens but not in the picture waits behind who is in it: seven people at the camera's back held seven of
+        // the eight, and the two the boy stood in front of went without (the gate, 24.12.2026)
+        else if (lensCut && h.dist >= 0 && h.dist < 1e8 && (sb.center.y = v1.y + 0.9 * h.o.height / 1.75, sb.radius = bodyReach(h.o.height), !lensF.intersectsSphere(sb))) { h.order += 1e3; h.tierAt = undefined }
         h.tier = named && h.dist >= 0 && h.dist < 1e8 ? Math.max(0, h.dist - NAMED_FURTHER) : h.dist
       }
       const order = all.slice().sort((p, q) => p.order! - q.order!), clockNow = performance.now() / 1000
@@ -825,11 +833,11 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE
           if (far !== h.far) { h.far = far; for (const f of h.fine) f.layers.mask = far ? 2 : 1 } }
         // enter and leave the skinned body at two distances and hold it half a second (skinTier.ts): no flicker at the line
-        const on = skinnedNext({was: h.skinned, slot: i < x.max, dist: h.tier!, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
+        const on = skinnedNext({was: h.skinned, slot: i < x.max || !!x.lite && !!h.lod && i < x.max + LIGHT_MORE, dist: h.tier!, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true; h.tierAt = clockNow }
         // past LOD_BODY metres a phone draws his light body on the same bones (one draw, ~4k triangles) instead of the full one
-        if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && d > LOD_BODY + (h.lodOn ? -0.6 : 0.6) }
-        { const shown = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = 0.75 + 0.6 * h.o.height / 1.75, !lensF.intersectsSphere(sb)))
+        if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && (i >= x.max - (h.lodOn ? 1 : 0) || d > LOD_BODY + (h.lodOn ? -0.6 : 0.6)) }
+        { const shown = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = bodyReach(h.o.height), !lensF.intersectsSphere(sb)))
           if (h.model) h.model.visible = shown && !(h.lod && h.lodOn)
           if (h.lod) h.lod.visible = shown && !!h.lodOn }
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it

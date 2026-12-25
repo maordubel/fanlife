@@ -93,6 +93,8 @@ const EN = {
   'story.o.collect.battery': 'Pick up the batteries', 'story.o.collect.bag': 'Carry the bags', 'story.o.collect.cloth': 'Fetch the cloth', 'story.o.collect.bottle': 'Collect the empties', 'story.o.collect.ticket': 'Take the tickets', 'story.o.collect.scarf': 'Fetch your scarf',
   'story.o.collect.sticker': 'Get the stickers', 'story.o.collect.tape': 'Get the tape', 'story.o.collect.sandwich': 'Pick up something to eat', 'story.o.collect.paint': 'Get the paint', 'story.o.collect.coin': 'Find a coin', 'story.o.collect.paper': 'Take the papers',
   // what is kept
+  // (a thing named by how the night went, or by its family when its own name is not at hand: keepName.ts)
+  'story.kept.ticket.whole': 'A ticket nobody tore', 'story.kept.mates-stub': 'Your mate’s stub', 'story.kept.stub': 'Your ticket stub', 'story.kept.paper': 'The back page', 'story.kept.shirt': 'A signed shirt', 'story.kept.photo': 'A photo with one of ours', 'story.kept.sticker': 'A signed sticker', 'story.kept.scarf': 'A signed scarf',
   'story.keep.scarf': 'The first scarf', 'story.keep.shirt': 'The first shirt', 'story.keep.ticket': 'Half a ticket', 'story.keep.album': 'The album', 'story.keep.banner-corner': 'A corner of the banner', 'story.keep.fence-thread': 'A thread from the fence', 'story.keep.box': 'The Box itself',
 
   /* the moments (moments.ts): a gesture at a chapter's last line, remembered a chapter later */
@@ -232,6 +234,9 @@ export const STORY_WORDS: Record<string, string> = {...CALL_WORDS, ...DRAMA_KEEP
 
 /** words that arrive while playing (a player's signed things: story/drama/players.ts) */
 export const addStoryWords = (w: Record<string, string>): void => { Object.assign(STORY_WORDS, w) }
+
+/** whether a key has words now (in the screen's language or in English) */
+export const storyKnown = (key: string): boolean => (tr(key) ?? STORY_WORDS[key]) !== undefined
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = tr(key) ?? STORY_WORDS[key] ?? key

@@ -63,7 +63,7 @@ export function personNear(run: HoodRun): HoodPerson | null {
 /** the named place he is in (the nearest whose circle holds him), or null on the street between them */
 export function placeAt(level: Level, x: number, z: number): HoodPlace | null {
   let best: HoodPlace | null = null, bd = Infinity
-  for (const p of level.hood!.places) { const d = Math.hypot(p.x - x, p.z - z); if (d < p.r && d < bd) { bd = d; best = p } }
+  for (const p of level.hood!.places) { if (level.hood!.shut?.has(p.id)) continue; const d = Math.hypot(p.x - x, p.z - z); if (d < p.r && d < bd) { bd = d; best = p } }
   return best
 }
 

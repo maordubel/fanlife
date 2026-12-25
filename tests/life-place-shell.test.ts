@@ -1,6 +1,8 @@
 import {describe, expect, it} from 'vitest'
 import {VENUES, venuePlan} from '@/lib/life/hood/places/venue'
 import {frontPieces} from '@/lib/life/rush-render/look/cityFronts'
+import EL from '@/lib/life/hood/i18n/el.json'
+import HE from '@/lib/life/hood/i18n/he.json'
 import {placeShell} from '@/lib/life/rush-render/look/placeShell'
 
 /** LIFE · a place he walks into is the ground floor of a house (owner, 23.12.2026), never a bare box */
@@ -27,10 +29,10 @@ describe('LIFE · the house round a place', () => {
 })
 
 describe('LIFE · what is written over a door', () => {
-  it('is in the town\'s own language, and a home has a number and no board', async () => {
-    const {doorSign, HOME_PLACES} = await import('@/lib/life/hood/places/venueSigns')
+  it('is in the town\'s own language, and a home has a number and no board until its moment', async () => {
+    const {doorSign, homeSign, HOME_PLACES} = await import('@/lib/life/hood/places/venueSigns')
     for (const id of VENUES) {
-      if (HOME_PLACES.has(id)) { expect(doorSign('panathinaikos', id, 'x')).toBeNull(); continue }
+      if (HOME_PLACES.has(id)) { expect(doorSign('panathinaikos', id, 'x')).toBeNull(); expect(homeSign('panathinaikos', id, 'x'), id).toBe((EL as Record<string, string>)[`hood.place.${id}`]); expect(homeSign('hapoel-tel-aviv', id, 'x'), id).toBe((HE as Record<string, string>)[`hood.place.${id}`]); continue }
       expect(doorSign('panathinaikos', id, 'x'), id).toMatch(/^[Α-Ω ]+$/); expect(doorSign('hapoel-tel-aviv', id, 'x'), id).toMatch(/^[א-ת ]+$/); expect(doorSign('arsenal', id, 'The café')).toBe('The café')
     }
   })

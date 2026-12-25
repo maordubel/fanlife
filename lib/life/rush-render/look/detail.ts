@@ -9,7 +9,7 @@
  */
 import * as THREE from 'three'
 
-type Item = {o: THREE.Object3D; r: number; near: boolean; held: boolean}
+type Item = {o: THREE.Object3D; /** the middle of the thing itself: a mesh built where it stands has its own zero at the world's (a place's sign was measured from there, and was gone up close: 24.12.2026) */ c: THREE.Vector3; r: number; near: boolean; held: boolean}
 export type Detail = {
   /** look for small meshes that arrived since the last look */
   scan(): void
@@ -38,18 +38,20 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
       if ((Array.isArray(mat) ? mat : [mat]).some(k => k?.userData?.dayFixed || k?.blending === THREE.AdditiveBlending || (k as THREE.Material & {fog?: boolean})?.fog === false)) return
       // a stretch of small things merged into one mesh (town.ts extras) says how far it reads: `userData.detail`, in metres of one
       const own = typeof m.userData?.detail === 'number' ? m.userData.detail as number : null
-      if (own !== null) { items.push({o, r: own, near: true, held: false}); return }
       if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
+      const c = m.geometry.boundingSphere?.center.clone() ?? new THREE.Vector3()
+      if (own !== null) { items.push({o, c, r: own, near: true, held: false}); return }
       m.getWorldScale(sc)
       const r = (m.geometry.boundingSphere?.radius ?? 9) * Math.max(Math.abs(sc.x), Math.abs(sc.y), Math.abs(sc.z))
       if (!(r > 0) || r > SMALL) return
-      items.push({o, r: Math.max(0.35, r), near: true, held: false})
+      items.push({o, c, r: Math.max(0.35, r), near: true, held: false})
     })
   }
-  const dist2 = (it: Item) => { const e = it.o.matrixWorld.elements; return v.set(e[12]! - eyeAt.x, 0, e[14]! - eyeAt.z).lengthSq() }
+  const dist2 = (it: Item) => { v.copy(it.c).applyMatrix4(it.o.matrixWorld).sub(eyeAt); v.y = 0; return v.lengthSq() }
   function update(eye: THREE.Vector3) {
-    eyeAt.copy(eye)
-    const n = Math.min(items.length, 160)
+    // (the lens jumped: a cut to a place ends on its door, and a hundred and sixty a frame brought it back half a second late)
+    const jump = eyeAt.distanceToSquared(eye) > 64; eyeAt.copy(eye)
+    const n = jump ? items.length : Math.min(items.length, 160)
     for (let k = 0; k < n; k++) {
       const it = items[cursor++ % items.length]!, reach = REACH * it.r
       const near = dist2(it) < reach * reach

@@ -103,6 +103,9 @@ describe('a great night is told as it was', () => {
     expect(told(far, 'mate', 'radio', 15)).toMatch(/mate/); expect(told(near, 'mate', 'radio', 15)).toMatch(/radio/); expect(told(near, 'dad', 'radio', 9)).toMatch(/father/); expect(told(near, 'partner', 'radio', 28)).toMatch(/next room/); expect(told(near, 'crew', 'inside', 25)).toMatch(/crew/)
     // they ran for the bus together: missed or not, they were together
     expect(told(near, 'mate', 'radio', 25, 'bus')).toMatch(/mate/); expect(told(near, 'partner', 'radio', 28, 'bus')).toMatch(/other half, hoarse/); expect(told(near, 'crew', 'outside', 25, 'ticket-desk')).toMatch(/crew/)
+    // … and a man alone who missed it was alone, at a shop's window
+    expect(told(near, 'alone', 'radio', 40, 'bus')).toMatch(/radio/)
+    { const k = greatKey(near), v = memoryDrama(near, life({age: 52, flags: {[`pres:${nightId(k)}`]: 'radio', [`gn-in:${k}`]: 'bus'}}), 'ground')!; expect(v.drama.choices.find(x => x.id === 'true')!.lines[0]!.text).toMatch(/shop radio/) }
     // nobody to name is said, never played as a game of names
     const who = (p: string, way = '') => { const k = greatKey(near); return memoryDrama(near, life({age: 37, flags: {[`pres:${nightId(k)}`]: p, [`gn-with:${k}`]: 'crew', [`gn-age:${k}`]: 25, ...(way ? {[`gn-in:${k}`]: way} : {})}}), 'ground')!.drama.choices.find(x => x.id === 'who')! }
     for (const p of ['radio', 'home', 'outside']) { expect(who(p).act, p).toBeUndefined(); expect(who(p).note, p).not.toMatch(/named/) }

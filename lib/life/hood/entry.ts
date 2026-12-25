@@ -19,6 +19,9 @@
  * table), the PREVIOUSLY card of a life that is continued, and THE LIFE SO FAR page of the notebook.
  */
 import type {Mission, StoryState} from './story/types'
+import {stubKept} from './cupboard'
+import {wasOf} from './story/heist'
+import {witnessFlag} from './story/miss'
 import {isCore} from './story/order'
 
 type Line = {key: string; vars?: Record<string, string>}
@@ -97,11 +100,11 @@ export function previously(state: Pick<StoryState, 'done' | 'age'>, byId: (id: s
 
 /* ───────────── the notebook: your life so far ───────────── */
 
-export type Stub = {id: string; title: string; age: number; stage: string; /** the way he took (a word key), when he took one */ how: string | null; matchday: boolean; core: boolean}
+export type Stub = {id: string; title: string; age: number; stage: string; /** the way he took (a word key), when he took one */ how: string | null; matchday: boolean; /** he went through the turnstile that day: a stub was torn */ stub: boolean; core: boolean}
 /** every chapter he has lived, in the order he lived it: a stub each, stamped with the age and the way */
-export function lifeSoFar(state: Pick<StoryState, 'done' | 'flags'>, byId: (id: string) => Pick<Mission, 'id' | 'kind' | 'age' | 'stage' | 'day'> | null): Stub[] {
-  return state.done.map(byId).filter((m): m is Pick<Mission, 'id' | 'kind' | 'age' | 'stage' | 'day'> => !!m && (m.kind === 'main' || isCore(m.id))).map(m => {
+export function lifeSoFar(state: Pick<StoryState, 'done' | 'flags'>, byId: (id: string) => Pick<Mission, 'id' | 'kind' | 'age' | 'stage' | 'day' | 'place' | 'converge' | 'approaches'> | null): Stub[] {
+  return state.done.map(byId).filter((m): m is Pick<Mission, 'id' | 'kind' | 'age' | 'stage' | 'day' | 'place' | 'converge' | 'approaches'> => !!m && (m.kind === 'main' || isCore(m.id))).map(m => {
     const a = state.flags[`story:how:${m.id}`]
-    return {id: m.id, title: `story.m.${m.id}.title`, age: m.age, stage: m.stage, how: typeof a === 'string' && a !== 'skip' ? `story.m.${m.id}.a.${a}` : null, matchday: m.day === 'matchday', core: isCore(m.id)}
+    return {id: m.id, title: `story.m.${m.id}.title`, age: m.age, stage: m.stage, how: typeof a === 'string' && a !== 'skip' ? `story.m.${m.id}.a.${a}` : null, matchday: m.day === 'matchday', stub: stubKept(m, state.flags) && [null, 'inside'].includes(wasOf(state.flags, m.id)) && state.flags[witnessFlag(m.id)] !== 'heard-outside', core: isCore(m.id)}
   })
 }
