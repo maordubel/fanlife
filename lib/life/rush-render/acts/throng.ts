@@ -22,7 +22,7 @@ const palm = new THREE.Vector3(), way = new THREE.Vector3()
 
 export function drawThrong(o: PictureKit): ActPicture {
   const {lite, end} = o, {film, group, mk, inst, more, clear, sent, piece, part, built, cues, close, shades, gBox, crowd, dress, pick} = o.bench
-  const G = group('acts3d-throng'), field = film.ground('grass', G, {hour: 'day'}), town = film.ground('asphalt', G, {hour: 'night'}); field.mesh.position.y = -DOWN - 0.04; town.mesh.position.y = -0.17
+  const G = group('acts3d-throng'), field = film.ground('grass', G, {hour: 'day'}), town = film.ground('asphalt', G, {hour: 'night'}), dusk = film.ground('asphalt', G, {hour: 'evening'}); field.mesh.position.y = -DOWN - 0.04; town.mesh.position.y = dusk.mesh.position.y = -0.17
   const box = (w: number, h: number, d: number, x: number, y: number, z: number, c: string, as?: Finish) => part(new THREE.BoxGeometry(w, h, d).translate(x, y, z), c, as)
 
   /* the ground: a bank of earth, or steps, or the road of the town */
@@ -58,14 +58,14 @@ export function drawThrong(o: PictureKit): ActPicture {
 
   function draw(f: ArenaFrame) {
     const s = f.scene as ThrongScene; if (s.k !== 'throng') return
-    clear(...all); const night = s.v === 'against', T = f.still ? 0 : f.t, g = s.ground, filming = f.filmT !== undefined
-    field.mesh.visible = !night; town.mesh.visible = night; town.slide(g); bank.visible = s.v === 'legs'; steps.visible = s.v === 'rows'; rail.visible = wall.visible = !night; grass.visible = !night && !!grass.userData.in
+    clear(...all); const night = s.v === 'against', lit = night && !s.early, T = f.still ? 0 : f.t, g = s.ground, filming = f.filmT !== undefined
+    field.mesh.visible = !night; town.mesh.visible = lit; dusk.mesh.visible = night && !lit; town.slide(g); dusk.slide(g); bank.visible = s.v === 'legs'; steps.visible = s.v === 'rows'; rail.visible = wall.visible = !night; grass.visible = !night && !!grass.userData.in
     if (!night) { end.group.position.set(0, -DOWN, ACROSS); const wild = Math.max(s.jump, s.v === 'legs' && s.phase !== 'end' ? 0.35 : 0.08); end.update({lift: [wild * 0.8, wild, wild * 0.8], roar: Math.max(0.12, wild) * (1 - s.hush), wait: null, dim: false, drum: 0, showDrum: false, t: f.t, still: f.still}) }
     // the ground goes past under him: the edges of the steps, the stones of the bank, the paper people drop
     if (s.v === 'rows') for (let i = 0; i < 14; i++) { const v = mod(i * 0.92 - g, 12.9) - 6.3; if (v < EDGE - 0.3) more(lips, {u: 0, y: 0, v}) }
     if (s.v === 'legs') for (let i = 0; i < 40; i++) { const v = mod(wob(i) * 12 - g, 12) - 5.6; if (v < EDGE - 0.4) more(stones, {u: (wob(i * 3) - 0.5) * 5.5 - s.x, y: 0, v}, 0.6 + wob(i * 7), wob(i * 5) * 6) }
     for (let i = 0; i < (lite ? 14 : 26); i++) { const v = mod(wob(i + 40) * 12 - g, 12) - 5.6; if (night || v < EDGE - 0.4) more(litter, {u: (wob(i * 3 + 9) - 0.5) * 5 - s.x, y: 0.006 + 0.0004 * i, v}, 1, wob(i * 5) * 6) }
-    if (night) { for (let i = -1; i < 4; i++) more(road, {u: -s.x * 0.5, y: -0.14, v: i * 8 - mod(g, 8)}); for (const u of [-2.7, 2.7]) { more(lamps, {u: u - s.x * 0.5, y: 0, v: s.exitV + 1.1}, 1); more(shaft, {u: u - s.x * 0.5, y: 2.8, v: s.exitV + 1.0}, [1.5, 1.5, 1], 0, 0, LOOK.glowSoft, 0.5) } more(shaft, {u: 0, y: 1.5, v: s.exitV + 1.8}, [5.5, 3.6, 1], 0, 0, TOWN.glow, 0.38) }
+    if (night) { for (let i = -1; i < 4; i++) more(road, {u: -s.x * 0.5, y: -0.14, v: i * 8 - mod(g, 8)}); for (const u of [-2.7, 2.7]) { more(lamps, {u: u - s.x * 0.5, y: 0, v: s.exitV + 1.1}, 1); if (lit) more(shaft, {u: u - s.x * 0.5, y: 2.8, v: s.exitV + 1.0}, [1.5, 1.5, 1], 0, 0, LOOK.glowSoft, 0.5) } more(shaft, {u: 0, y: 1.5, v: s.exitV + 1.8}, [5.5, 3.6, 1], 0, 0, lit ? TOWN.glow : LOOK.dustHi, lit ? 0.38 : 0.3) }
     // the low sun behind them on the bank
     if (s.v === 'legs') { more(sun, {u: 1.1 - s.x * 0.3, y: 3.1, v: 15}, [9, 7, 1], 0, 0, LOOK.dustHi, 0.45); more(sun, {u: 1.1 - s.x * 0.3, y: 3.1, v: 14.6}, [2.6, 2.6, 1], 0, 0, TOWN.glow, 0.8) }
 

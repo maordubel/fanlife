@@ -87,14 +87,15 @@ export function stepHood(run: HoodRun, input: Input, dt = STEP, wait = false): H
   // (rule life-one-yes) he has come to the one he was sent to: the talk begins, and nobody presses for it
   const at = wait || run.job !== 'active' ? undefined : level.steps[open]
   if (at?.kind === 'talk' && Math.hypot(at.x - sim.x, at.z - sim.z) < Math.min(at.r, ARRIVED) && !input.act) input = {...input, act: true}
+  const whose = level.steps[open]?.who as PersonId | undefined
   if (wait) sim.step = level.steps.length
   stepSim(level, sim, input, dt)
   if (wait) sim.step = open
   const out: HoodEvent[] = []
   let spoke = false
   for (const e of sim.events) {
-    // a step's line is said by whoever stands at the step (a story line's key does not name its speaker)
-    if (e.k === 'talk') { out.push({k: 'say', who: personNear(run)?.id ?? (e.key.split('.')[2] ?? 'dad') as PersonId, key: e.key}); spoke = true }
+    // a step's line is said by the one it was written for; only a step that names nobody is said by whoever stands at it
+    if (e.k === 'talk') { out.push({k: 'say', who: whose ?? personNear(run)?.id ?? (e.key.split('.')[2] ?? 'dad') as PersonId, key: e.key}); spoke = true }
     else if (e.k === 'step') out.push({k: 'step', next: e.next})
     else if (e.k === 'pickup') out.push({k: 'pickup', kind: e.kind})
     else if (e.k === 'hit') out.push({k: 'hit'})

@@ -2,6 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {needOf, rightGap, songOf, THRONG, THRONG_ID, THRONG_PLUG, throngBodies, type ThrongS} from '@/lib/life/hood/acts3d/throng'
 import {entryFilm, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
 import {glassOf, touchOn} from '@/lib/life/hood/acts3d/project'
+import {goesUnknown} from '@/lib/life/hood/acts3d'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import type {L3} from '@/lib/life/hood/acts3d/types'
 
@@ -124,5 +125,10 @@ describe('through the bodies · the picture', () => {
       // and it does not drift off him: his head is still on the glass when the last shot ends
       for (const good of [true, false]) { const p = glassOf(filmCam(THRONG_PLUG.exit(s, who[0]!, good), 4.4, true)!.cam, PHONE, {...who[0]!, y: 1.05}); expect(p.front).toBe(true); for (const k of ['x', 'y'] as const) { expect(p[k], `${v} exit ${good} ends ${k}`).toBeGreaterThan(0.03); expect(p[k], `${v} exit ${good} ends ${k}`).toBeLessThan(0.97) } }
       for (const a of who) { const p = glassOf(c, PHONE, {u: a.u, y: 1.0, v: a.v}); expect(p.front).toBe(true); expect(p.x, v).toBeGreaterThan(0.06); expect(p.x, v).toBeLessThan(0.94); expect(p.y).toBeGreaterThan(0.2); expect(p.y).toBeLessThan(0.85) } }
+  })
+  it('a mission in the afternoon meets them in the afternoon: the same crowd, the same hand, the last sun and not the lamps', () => {
+    const day = make('against-day'), night = make('against')
+    expect(day.v).toBe('against'); expect(D.clock!(day)).toBeLessThan(18 * 60); expect(D.clock!(night)).toBeGreaterThan(20 * 60); expect(goesUnknown(day)).toBe(true)
+    until(day, hand(day)); expect(endOf(day)).toBe('across'); expect(D.stars(day)).toBe(3)
   })
 })

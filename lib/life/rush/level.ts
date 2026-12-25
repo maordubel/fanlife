@@ -118,6 +118,8 @@ export type Step = {
   npc: Look | null
   /** words key of what he says when you talk to him (`npc.*`) */
   say: string | null
+  /** whose words they are (a story step): never whoever happens to stand nearer */
+  who?: string
   /** game seconds the step costs (buying a ticket takes time) */
   cost: number
   /** seconds to hold still (stop) */
