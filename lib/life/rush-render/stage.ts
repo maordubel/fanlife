@@ -25,6 +25,7 @@ import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js'
 import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import {phoneEdges, restore, shed} from './look/edges'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import type {RivalId} from '@/lib/life/hood/rivals/ground'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
 import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
@@ -269,7 +270,7 @@ let addGen = 0
 
 /** what the yard's other boys wear: nobody's colours */
 const BOYS = ['#5c7480', '#8a8478', '#4f5b52', '#6d5a66'] as const
-export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the rival's ground tonight is played at */ awayAt?: () => RivalId | null; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -547,13 +548,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const lamp = new THREE.Mesh(box, keep(new THREE.MeshBasicMaterial({color: C('#eaf2ff').multiplyScalar(night ? 7 : 1.5), toneMapped: false, fog: false}))); lamp.scale.set(12, 6, 1.2); lamp.position.set(x, 84, zz); lamp.lookAt(0, 0, 0); stad.add(lamp)
       if (night) { const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#dfe9ff').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}))); halo.scale.set(70, 70, 1); halo.position.set(x, 84, zz); stad.add(halo); towers.push(halo) }
     }
-    // (old Bloomfield has its own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
+    // (old Bloomfield and Leoforos have their own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
     if (inside) {
-      if (!(level.hood?.city?.district.club === 'hapoel-tel-aviv' && READY.stand && oldBloomfield(level.hood.year ?? 1990))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
+      if (!(READY.stand && (level.hood?.city?.district.club === 'panathinaikos' || (level.hood?.city?.district.club === 'hapoel-tel-aviv' && oldBloomfield(level.hood.year ?? 1990))))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({eye: cam, lit: () => day?.light.lit ?? 1, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, lit: () => day?.light.lit ?? 1, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, awayAt:o.awayAt, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'

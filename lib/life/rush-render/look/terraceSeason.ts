@@ -7,6 +7,10 @@ import {READY} from '@/lib/life/hood/ready'
 import {rowY, rowZ, FRONT, GANGWAY} from '@/lib/life/hood/places/stand'
 import type {StandCtx} from './stand'
 import {oldBowl} from './bloomfieldOld'
+import {rivalGround} from '@/lib/life/hood/rivals/ground'
+import {groundTonight} from './groundTonight'
+import {leoforosBowl} from './leoforosBowl'
+import {rivalBowl} from './rivalBowl'
 import {terracePeople, type TerraceSpot} from './terracePeople'
 
 type Zone = 0 | 1 | 2
@@ -398,9 +402,10 @@ export function terraceSeason(c: StandCtx) {
 
   const fill=keep(new T.DirectionalLight('#e7efff',1.72));fill.position.set(6,14,-20)
   let epoch=-1
-  // old Bloomfield, measured and modelled (look/bloomfieldOld.ts): once its bowl is up, nothing of the ground is drawn here
+  // old Bloomfield and Leoforos, measured and modelled (look/bloomfieldOld.ts, look/leoforosBowl.ts): once its bowl is up, nothing of the ground is drawn here
   // but the people, the grass and the way in; until then, and if it never arrives, the ground drawn in code stands
-  const old=READY.stand&&c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):null
+  const home=!READY.stand?null:c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):c.pilotClub==='panathinaikos'?leoforosBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):rivalGround(c.pilotClub)?rivalBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]},rivalGround(c.pilotClub)!):null
+  const old=home&&c.awayAt?groundTonight(home,{scene,plan:p,lite,night:c.night,keep},c.awayAt):home
   let real=false
   const athens=c.pilotClub==='panathinaikos'
   const made=READY.stand&&!!venueSigns(c.pilotClub).club

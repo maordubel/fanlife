@@ -135,6 +135,7 @@ import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, rowY, rowZ, throughGate, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
+import {rivalNight, type RivalId} from '@/lib/life/hood/rivals/ground'
 import {awayNight, endNameKey, nightGround, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, turnBack, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {ConcourseBar, PitchBar} from './StandBars'
 import {CityMap} from './CityMap'
@@ -507,6 +508,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** the stand he watches from (rule life-stand-gates): settled in the street by who he goes with and the story, and fixed
    *  by the gate he really walks through (standRoute.ts). There is no choice in the tunnel. */
   const standMode=useRef<Stand>('family')
+  // a night at a rival's real ground (hood/rivals/ground.ts): he is behind the goal there, whichever stand is his at home
+  const awayAt=useRef<RivalId|null>(null), awayTonight=(mission:string|null|undefined)=>{const n=liveM.current?.night??(mission?nights[mission]:null); return n?.match&&nightGround(n)==='away'?rivalNight(n.match.home,n.on):null}
   const routeRef = useRef<{night: string; locked: boolean; called: boolean} | null>(null), [routeNow, setRouteNow] = useState<StandRoute | null>(null), [inGround, setInGround] = useState(false)
   /** sim.t of the last time a gate turned him back (a child at the end's gate): the line once every few seconds */
   const turnAt = useRef(-1e9)
@@ -727,7 +730,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     comesRef.current=null;cameRef.current=new Set();errandRef.current=null;idleRef.current=0;leaveCompany(companyRef.current);companyRef.current=null;leaveBeside(besideRef.current);besideRef.current=null;qaBeside.current=null
     runRef.current = startHood(level)
     gateCutAt.current = -1e9; gateNights.current.clear(); turnAt.current = -1e9
-    routeRef.current = null; setRouteNow(null); standMode.current = 'family'
+    routeRef.current = null; setRouteNow(null); standMode.current = 'family'; awayAt.current = null
     race.current = null; rideMode.current = 'walk'; rideNow.current = {no: null, on: false, hold: 0}; stageRef.current?.leaveBike?.(); lastStreet.current=null
     clockRef.current = clock0
     cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
@@ -1911,7 +1914,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a night away (the archive has us as the away side): no gate of ours to name or to play (rule life-gate-numbers)
     const ground = nightGround(mission ? nights[mission] : null), away = ground !== 'home'
     const r = standRoute(club.id, stand, {endName: endNameRef.current, away: ground === 'home' ? null : ground})
-    routeRef.current = {night, locked: true, called: true}; standMode.current = stand; setRouteNow(r)
+    routeRef.current = {night, locked: true, called: true}; standMode.current = stand; awayAt.current = awayTonight(mission); setRouteNow(r)
     setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...routeFlags(stand, night, mission)}}}); window.setTimeout(persist, 0)
     // the gate beat. A scripted mission (cinema/gate.ts GATE_MISSIONS) keeps its own: played already if he came in by the
     // door, or played by the 'ground' arrival as the cut lands him inside the ground's place (the stub torn, the
@@ -2138,7 +2141,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>standMode.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>awayAt.current?'ultras':standMode.current, awayAt:()=>awayAt.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now(); box('built')
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
@@ -2520,7 +2523,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             if (routeRef.current?.night !== night) { routeRef.current = {night, locked: false, called: false}; setRouteNow(null) }
             const rt = routeRef.current
             if (!rt.locked) {
-              standMode.current = storyStand()
+              standMode.current = storyStand(); awayAt.current = awayTonight(playRef.current.plan?.split('/')[0])
               // the callback: as he nears the ground, where he stood the last home night (once)
               const awayNow = awayNight(nights[playRef.current.plan?.split('/')[0] ?? ''])
               if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = awayNow ? null : routeCallback(st0.flags, night)

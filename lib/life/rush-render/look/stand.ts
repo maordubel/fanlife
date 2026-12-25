@@ -15,6 +15,7 @@ import {wallSkin} from './wallSkin'
 import {dressTunnel} from './tunnelDress'
 import {dressGate, LEAF} from './gateHouse'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
+import type {RivalId} from '@/lib/life/hood/rivals/ground'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {loadRoomKit, type RoomKit} from './roomKit'
 import {layFloor} from './roomKit'
@@ -28,7 +29,7 @@ export type StandCtx = {
   field?: THREE.Group
   /** how far the lamps are on (daylight.ts → lit): the evening sky inside the gate comes with them */ lit?: () => number
   standView?: () => 'family' | 'ultras'; /** flags on the end because of him (0..5) */ brought?: () => number
-  pilotClub?: string
+  pilotClub?: string; /** the rival's ground tonight is played at, when it is (hood/rivals/ground.ts) */ awayAt?: () => RivalId | null
   calendar?: () => number | null; support?: () => Support; reduced?: boolean
   scene: THREE.Scene; plan: StandPlan; skin: VoxelSkin; lite: boolean; night: boolean; rnd: () => number
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -61,7 +62,7 @@ export function dressStand(c: StandCtx): StandDress {
   const tunnelDrawn = [put(floorMat, p.gate.w, 0.1, tl + 2, 0, -0.05, tz + 1)]
   // old Bloomfield's own face stands round the way in: there the tunnel is a concrete house of its own width under the raking
   // beams, not a forty-metre dark mass in front of the gates (phone frames, 23.12.2026)
-  const own = c.pilotClub === 'hapoel-tel-aviv' && READY.stand && !!oldBloomfield(c.calendar?.() ?? 1990), side = own ? 0.7 : 20
+  const own = READY.stand && (c.pilotClub === 'panathinaikos' || (c.pilotClub === 'hapoel-tel-aviv' && !!oldBloomfield(c.calendar?.() ?? 1990))), side = own ? 0.7 : 20
   const mass = own ? wallSkin(std, keep, lite, '#a39a8b') : dark
   for (const sx of [-1, 1]) tunnelDrawn.push(put(mass, side, 3.4, tl, sx * (p.gate.w / 2 + side / 2), 1.7, tz))
   tunnelDrawn.push(put(mass, p.gate.w + side * 2, 0.5, tl, 0, 3.65, tz))
@@ -177,10 +178,12 @@ export function dressStand(c: StandCtx): StandDress {
   // our own products on the faces that look at the grass (lib/life/outdoorAds.ts): painted until 2000, printed after
   const adYear = () => c.calendar?.() ?? 2010, adGeo = (year: number) => { const ads = boardAds(year)
     return keep(outdoorQuads(Array.from({length: nb}, (_, k) => [[g.z0 - 2.15, 0], [g.z1 + 2.15, Math.PI]].map(([z, face], j) => upright(ads[(k * 3 + j * 5) % ads.length]!, g.x0 + 3 + k * 6, g.y + 0.06, z!, face!, 5.7, 0.88))).flat(), 0.012)) }
-  let adOld = adYear() < PRINTED_FROM; const pitchAds = new THREE.Mesh(adGeo(adYear()), outdoorPaper({lite, ink: (c.pilotClub ?? '') === 'hapoel-tel-aviv' ? null : shirts[0]!, keep, alive: () => !adsGone, shown: () => { pitchAds.visible = true }}))
+  let adOld = adYear() < PRINTED_FROM, printed = false; const pitchAds = new THREE.Mesh(adGeo(adYear()), outdoorPaper({lite, ink: (c.pilotClub ?? '') === 'hapoel-tel-aviv' ? null : shirts[0]!, keep, alive: () => !adsGone, shown: () => { printed = true; pitchAds.visible = boards.visible }}))
   let adsGone = false; keep({dispose: () => { adsGone = true }})
   pitchAds.name = 'pitch-ads'; pitchAds.visible = false; scene.add(pitchAds)
   const reprint = (year: number | null) => { const old = (year ?? 2010) < PRINTED_FROM; if (old !== adOld) { adOld = old; pitchAds.geometry = adGeo(year ?? 2010) } }
+  /** at a rival's own ground the boards are that ground's, in its colours (look/groundTonight.ts) */
+  const ourBoards = (on: boolean) => { if (boards.visible !== on) { boards.visible = on; pitchAds.visible = on && printed } }
   for(const mesh of scene.children.slice(firstPitchMesh)) field.add(mesh)
   // Rotate around midfield, then bring the near goal line to the old touchline.
   // Leave the pitch simulation, replay coordinates and net impact tests in metres.
@@ -208,7 +211,7 @@ export function dressStand(c: StandCtx): StandDress {
       tunnelEnd()
       orient(c.standView?.()==='ultras')
       billow(t, roar ?? 0, ball)
-      const yr = calendar(); reprint(yr)
+      const yr = calendar(); reprint(yr); ourBoards(!c.awayAt?.())
       // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
       const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < p.terrace.x1 + 4 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
       // the ground's inside is deeper than its outline: from the street behind the far stand its people hung in the air over the road

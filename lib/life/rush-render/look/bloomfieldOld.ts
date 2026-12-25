@@ -3,6 +3,7 @@ import type {StandPlan} from '@/lib/life/hood/places/stand'
 import {cutWay} from './cutWay'
 import {oldBloomfield, type OldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {farRows, toStand, type OldView} from '@/lib/life/hood/bloomfield/slots'
+import type {Stretch} from '@/lib/life/hood/away/slots'
 import PLAN from '@/lib/life/hood/bloomfield/plan.json'
 import DAY from '@/lib/life/hood/bloomfield/day.json'
 import BOARDS from '@/lib/life/hood/bloomfield/boards.json'
@@ -61,23 +62,8 @@ export function oldBowl(c: Ctx) {
   }
   const hide = () => { if (!root.visible) return; root.visible = false; steps(true) }
 
-  /** the far stands' people: a picture of a row a stretch (hood/bloomfield/slots.ts), all of them one draw */
-  const sheets = new Map<string, T.MeshStandardMaterial>()
-  const people = (year: number, view: OldView): T.Mesh => {
-    const rows = farRows(view, year, {lite: c.lite, seed: year}), seated = !!rows[0]?.seated, H = seated ? 1.32 : 1.86, N = rows.length
-    const P = new Float32Array(N * 12), U = new Float32Array(N * 8), S = new Float32Array(N * 4), Nn = new Float32Array(N * 12), I = new Uint32Array(N * 6); let s = 7
-    const r = () => (s = (s * 16807) % 2147483647) / 2147483647
-    rows.forEach((p, i) => { const cx = Math.cos(p.yaw), sx = -Math.sin(p.yaw), u0 = Math.floor(r() * PEOPLE) / PEOPLE, du = p.width / (PEOPLE * 0.54), v0 = p.side === 'ours' ? 0.5 : 0, w = p.width / 2, ph = r() * 6.28
-      for (const [k, a, b] of [[0, -1, 0], [1, 1, 0], [2, 1, 1], [3, -1, 1]] as const) { const j = i * 4 + k
-        P.set([p.x + a * w * cx, p.y + b * H, p.z + a * w * sx + c.plan.terrace.z0], j * 3); U.set([u0 + (a + 1) / 2 * du, v0 + b * 0.498], j * 2); Nn.set([Math.sin(p.yaw) * 0.8, 0.6, Math.cos(p.yaw) * 0.8], j * 3); S[j] = ph + b * 100 }
-      I.set([0, 1, 2, 0, 2, 3].map(q => q + i * 4), i * 6) })
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.setAttribute('normal', new T.BufferAttribute(Nn, 3)); g.setAttribute('sway', new T.BufferAttribute(S, 1)); g.setIndex(new T.BufferAttribute(I, 1))
-    const key = String(seated); let mat = sheets.get(key)
-    if (!mat) { mat = c.keep(new T.MeshStandardMaterial({map: c.keep(rowPicture(seated, c.colours, c.theirs ?? '#dcd9d0')), alphaTest: 0.5, side: T.DoubleSide, roughness: 0.95}))
-      mat.onBeforeCompile = sh => { thin(sh); sh.uniforms.uT = clock; sh.uniforms.uRoar = roar; sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\nattribute float sway;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  float sTop = step(50.0, sway), sPh = sway - sTop * 100.0;\n  transformed.y += uRoar * abs(sin(uT * 6.2 + sPh)) * 0.22 + sTop * sin(uT * 1.4 + sPh) * 0.012;') }
-      mat.customProgramCacheKey = () => 'old-bloomfield-rows'; sheets.set(key, mat) }
-    const m = new T.Mesh(g, mat); m.name = 'old-bloomfield-people'; m.userData.noMirror = true; m.userData.role = 'crowd'; return m
-  }
+  const crowdOf = farCrowd({lite: c.lite, keep: c.keep, colours: c.colours, theirs: c.theirs, z0: c.plan.terrace.z0, clock, roar})
+  const people = (year: number, view: OldView): T.Mesh => crowdOf(farRows(view, year, {lite: c.lite, seed: year}))
   return {
     show, hide,
     day(on: boolean) { if (on === dayOn) return; dayOn = on; if (crowd) crowd.visible = on; for (const o of dayThings) o.visible = on },
@@ -90,10 +76,31 @@ export function oldBowl(c: Ctx) {
   }
 }
 
+/** the far stands' people of a measured ground (old Bloomfield, Leoforos): a picture of a row a stretch, all of them one draw */
+export function farCrowd(c: {lite: boolean; keep: <X extends {dispose(): void}>(x: X) => X; colours: readonly string[]; theirs?: string; z0: number; clock: {value: number}; roar: {value: number}}) {
+  const {clock, roar} = c
+  const sheets = new Map<string, T.MeshStandardMaterial>()
+  return (rows: readonly Stretch[]): T.Mesh => {
+    const seated = !!rows[0]?.seated, H = seated ? 1.32 : 1.86, N = rows.length
+    const P = new Float32Array(N * 12), U = new Float32Array(N * 8), S = new Float32Array(N * 4), Nn = new Float32Array(N * 12), I = new Uint32Array(N * 6); let s = 7
+    const r = () => (s = (s * 16807) % 2147483647) / 2147483647
+    rows.forEach((p, i) => { const cx = Math.cos(p.yaw), sx = -Math.sin(p.yaw), u0 = Math.floor(r() * PEOPLE) / PEOPLE, du = p.width / (PEOPLE * 0.54), v0 = p.side === 'ours' ? 0.5 : 0, w = p.width / 2, ph = r() * 6.28
+      for (const [k, a, b] of [[0, -1, 0], [1, 1, 0], [2, 1, 1], [3, -1, 1]] as const) { const j = i * 4 + k
+        P.set([p.x + a * w * cx, p.y + b * H, p.z + a * w * sx + c.z0], j * 3); U.set([u0 + (a + 1) / 2 * du, v0 + b * 0.498], j * 2); Nn.set([Math.sin(p.yaw) * 0.8, 0.6, Math.cos(p.yaw) * 0.8], j * 3); S[j] = ph + b * 100 }
+      I.set([0, 1, 2, 0, 2, 3].map(q => q + i * 4), i * 6) })
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.setAttribute('normal', new T.BufferAttribute(Nn, 3)); g.setAttribute('sway', new T.BufferAttribute(S, 1)); g.setIndex(new T.BufferAttribute(I, 1))
+    const key = String(seated); let mat = sheets.get(key)
+    if (!mat) { mat = c.keep(new T.MeshStandardMaterial({map: c.keep(rowPicture(seated, c.colours, c.theirs ?? '#dcd9d0')), alphaTest: 0.5, side: T.DoubleSide, roughness: 0.95}))
+      mat.onBeforeCompile = sh => { thin(sh); sh.uniforms.uT = clock; sh.uniforms.uRoar = roar; sh.vertexShader = 'uniform float uT;\nuniform float uRoar;\nattribute float sway;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  float sTop = step(50.0, sway), sPh = sway - sTop * 100.0;\n  transformed.y += uRoar * abs(sin(uT * 6.2 + sPh)) * 0.22 + sTop * sin(uT * 1.4 + sPh) * 0.012;') }
+      mat.customProgramCacheKey = () => 'old-bloomfield-rows'; sheets.set(key, mat) }
+    const m = new T.Mesh(g, mat); m.name = 'old-bloomfield-people'; m.userData.noMirror = true; m.userData.role = 'crowd'; return m
+  }
+}
+
 /** the street's haze is made for a kilometre of town; across one pitch the air is clear, and the far stand keeps its colour */
 const HAZE = 0.32
 const thin = (sh: {fragmentShader: string}) => { sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', T.ShaderChunk.fog_fragment.replace(/fogDensity/g, `(fogDensity * ${HAZE.toFixed(2)})`)) }
-function clearer(m: T.Material) {
+export function clearer(m: T.Material) {
   if (m.userData.thinAir || (m as T.MeshBasicMaterial).fog === false) return
   const was = m.onBeforeCompile, key = m.customProgramCacheKey?.() ?? ''; m.userData.thinAir = true
   m.onBeforeCompile = (sh, r) => { was.call(m, sh, r); thin(sh) }; m.customProgramCacheKey = () => `${key}|thin`; m.needsUpdate = true

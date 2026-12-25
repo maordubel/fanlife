@@ -2808,8 +2808,7 @@
     "lib/life/rush-render/acts/level.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
-    "lib/life/rush-render/look/bloomfieldOld.ts",
-    "lib/life/rush-render/look/leoforosOutside.ts"
+    "lib/life/rush-render/look/bloomfieldOld.ts"
    ]
   },
   {
@@ -2848,7 +2847,235 @@
     "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/turn.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts",
+    "lib/life/rush-render/look/leoforosBowl.ts",
+    "lib/life/rush-render/look/leoforosOutside.ts",
+    "lib/life/rush-render/look/rivalBowl.ts"
+   ]
+  },
+  {
+   "id": "goumas/inside-seats",
+   "kind": "ground",
+   "tags": [
+    "stadium",
+    "stand",
+    "seats",
+    "pitch",
+    "floodlight",
+    "matchday",
+    "away"
+   ],
+   "from": 1998,
+   "to": 2003,
+   "town": null,
+   "club": "aek-athens",
+   "file": "/life/goumas/inside-seats.glb",
+   "phone": null,
+   "far": null,
+   "kb": 1501,
+   "phoneKb": null,
+   "tris": 75234,
+   "farTris": null,
+   "draws": 23,
+   "size": [
+    1793.56,
+    216.22,
+    2889.44
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "goumas/inside-terrace",
+   "kind": "ground",
+   "tags": [
+    "stadium",
+    "terrace",
+    "stand",
+    "pitch",
+    "floodlight",
+    "matchday",
+    "away"
+   ],
+   "from": 1979,
+   "to": 1997,
+   "town": null,
+   "club": "aek-athens",
+   "file": "/life/goumas/inside-terrace.glb",
+   "phone": null,
+   "far": null,
+   "kb": 945,
+   "phoneKb": null,
+   "tris": 48594,
+   "farTris": null,
+   "draws": 17,
+   "size": [
+    1793.56,
+    216.22,
+    2889.44
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "karaiskakis/inside-seats",
+   "kind": "ground",
+   "tags": [
+    "stadium",
+    "stand",
+    "seats",
+    "roof",
+    "pitch",
+    "matchday",
+    "away"
+   ],
+   "from": 2004,
+   "to": null,
+   "town": null,
+   "club": "olympiacos",
+   "file": "/life/karaiskakis/inside-seats.glb",
+   "phone": null,
+   "far": null,
+   "kb": 1906,
+   "phoneKb": null,
+   "tris": 98096,
+   "farTris": null,
+   "draws": 17,
+   "size": [
+    211.48,
+    36.9,
+    172.56
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "leoforos/inside-seats",
+   "kind": "ground",
+   "tags": [
+    "stadium",
+    "stand",
+    "seats",
+    "pitch",
+    "floodlight",
+    "matchday"
+   ],
+   "from": 2001,
+   "to": null,
+   "town": null,
+   "club": "panathinaikos",
+   "file": "/life/leoforos/inside-seats.glb",
+   "phone": null,
+   "far": null,
+   "kb": 2318,
+   "phoneKb": null,
+   "tris": 118766,
+   "farTris": null,
+   "draws": 25,
+   "size": [
+    798.52,
+    70.9,
+    816.94
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "leoforos/inside-terrace",
+   "kind": "ground",
+   "tags": [
+    "stadium",
+    "terrace",
+    "stand",
+    "pitch",
+    "floodlight",
+    "matchday"
+   ],
+   "from": null,
+   "to": 2000,
+   "town": null,
+   "club": "panathinaikos",
+   "file": "/life/leoforos/inside-terrace.glb",
+   "phone": null,
+   "far": null,
+   "kb": 863,
+   "phoneKb": null,
+   "tris": 45206,
+   "farTris": null,
+   "draws": 11,
+   "size": [
+    798.52,
+    70.9,
+    816.94
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "leoforos/outside",
+   "kind": "ground",
+   "tags": [
+    "stadium",
+    "gate",
+    "wall",
+    "matchday",
+    "approach"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": "panathinaikos",
+   "file": "/life/leoforos/outside.glb",
+   "phone": null,
+   "far": null,
+   "kb": 230,
+   "phoneKb": null,
+   "tris": 12508,
+   "farTris": null,
+   "draws": 8,
+   "size": [
+    171.27,
+    31.05,
+    116.33
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/clubs/life/hta-canon.ts",
+    "lib/life/content/chapter1996army.ts",
+    "lib/life/content/chapter2000double.ts",
+    "lib/life/content/chapter2018return.ts",
+    "lib/life/content/chapter2024home.ts",
+    "lib/life/content/chapterOwner.ts",
+    "lib/life/content/retry1986.ts",
+    "lib/life/hood/story/canon.ts",
+    "lib/life/hood/story/drama/arcs-young.ts",
+    "lib/life/hood/story/drama/great.ts",
+    "lib/life/hood/story/drama/types.ts",
+    "lib/life/hood/story/drama/worker-talks.gen.ts",
+    "lib/life/hood/story/matchday-card.ts",
+    "lib/life/hood/story/script/chapters.ts",
+    "lib/life/hood/story/script/paths-young.ts",
+    "lib/life/rush-render/acts/hush.ts",
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts",
+    "lib/life/types.ts",
+    "lib/life/universal/screenplay/later.ts",
+    "lib/life/universal/screenplay/master/early.ts"
    ]
   },
   {
@@ -11869,7 +12096,6 @@
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/look/district.ts",
-    "lib/life/rush-render/look/leoforosOutside.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/rush-render/look/shopGoods.ts",
     "lib/life/rush-render/look/things.ts",
