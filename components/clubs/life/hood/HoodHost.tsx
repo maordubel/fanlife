@@ -891,6 +891,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (!key.startsWith('story.s.')) { const f = storyFor(who); if (f) { playStory(f); return } }
     // he spoke to the first giver himself, before the offer opened: this is that offer, and it is not made twice (life-one-yes)
     if (wokeRef.current && feelRef.current.pending && who === (focusOf(playRef.current)?.giver ?? 'dad')) firstMade()
+    // whoever has something for him has now said it: a "later" said here is respected too, and one still on their way over has arrived
+    { const fm = playRef.current.plan || key.startsWith('story.s.') ? null : focusOf(playRef.current), cs = comesRef.current
+      if (fm && fm.giver === who) { cameRef.current.add('first').add(fm.id); if (cs?.who === who && cs.leg === 'to') { comesRef.current = {...cs, leg: 'with', t: 0}; errandRef.current = null } } }
     // a step's line that opens a real act (story/script): the act opens when this talk ends
     sayRef.current = key.startsWith('story.s.') ? key : null
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
