@@ -82,7 +82,7 @@ import {inStand as inGround, standHeight, underRoar} from '@/lib/life/hood/place
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
-import {landing, mixP, push, swing, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
+import {landing, mixP, push, swing, toFace, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
 import {onStage, toLocal} from '@/lib/life/hood/acts3d'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
@@ -2442,7 +2442,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     } else if (pushIn) {
       // (somebody on his way over is followed: the lens went where he had been, through him, and waited on a bare wall)
       { const e = pushIn.who?.visible ? humanPoint(pushIn.who, 'eyes', wayEyes) : null; if (e) pushIn.to = mixP(pushIn.to, plainP(e), Math.min(1, dt * 6)) }
-      const v = push(pushIn.from, pushIn.to, pushIn.t / WAY_IN.push, pushIn.at)
+      const v = pushIn.who ? toFace(pushIn.from, pushIn.to, pushIn.who.rotation.y, pushIn.t / WAY_IN.push) : push(pushIn.from, pushIn.to, pushIn.t / WAY_IN.push, pushIn.at)
       camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; cam.position.copy(camPos); cam.lookAt(camLook)
     } else if (actFar) {
       // and cut back to him in the street
@@ -2894,7 +2894,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     else cam.updateProjectionMatrix()
     matchToday = !!view.hood?.matchday
     if (outfits && !film && (wearAt += dtReal) > 0.4) { wearAt = 0; cam.getWorldDirection(viewDir); outfits.tick(f => { const x = f.position.x - cam.position.x, z = f.position.z - cam.position.z, d = Math.hypot(x, z); return !f.visible || d > 60 || d > 3 && (x * viewDir.x + z * viewDir.z) / d < 0.2 }) }
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
     if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }
     // where he got off, it waits on its stand until he is far from it

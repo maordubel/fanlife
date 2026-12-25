@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {IN_WORLD, def3d, lensNow, lensOf, newAct3d} from '@/lib/life/hood/acts3d'
-import {landing, leaned, push, swing, tense, WAY_IN, type Lens} from '@/lib/life/hood/acts3d/entry'
+import {landing, leaned, push, swing, tense, toFace, WAY_IN, type Lens} from '@/lib/life/hood/acts3d/entry'
 
 const him = {x: 0, y: 0, z: 0}, lens = (x: number, z: number, y = 1.4, fov = 50): Lens => ({pos: {x, y, z}, look: {x: 0, y: 1.2, z: 0}, fov})
 const steps = (f: (k: number) => Lens) => Array.from({length: 61}, (_, i) => f(i / 60))
@@ -19,6 +19,14 @@ describe('the way into a mission is one camera move (docs/rules/life-the-way-in.
     const to = {x: 0, y: 1.2, z: -3}, v = steps(k => push(lens(0.4, 3), to, k)), far = v.map(p => Math.hypot(p.pos.x - to.x, p.pos.y - to.y, p.pos.z - to.z))
     for (let i = 1; i < v.length; i++) { expect(far[i]!).toBeLessThanOrEqual(far[i - 1]! + 1e-9); expect(v[i]!.fov).toBeLessThanOrEqual(v[i - 1]!.fov) }
     expect(far[60]!).toBeCloseTo(WAY_IN.close, 3); expect(far[59]! - far[60]!).toBeGreaterThan(far[29]! - far[30]!)
+  })
+  it('into somebody: to his face from wherever the lens stands, round him and never through his head (25.12.2026: it went through Dad to a bare wall)', () => {
+    const eyes = {x: 0, y: 1.65, z: 0}
+    for (let i = 0; i < 24; i++) for (const r of [1.8, 2.6, 3.4]) { const w = i / 24 * Math.PI * 2, from = {pos: {x: Math.sin(w) * r, y: 1.9, z: Math.cos(w) * r}, look: {x: 1, y: 1, z: -2}, fov: 50}
+      const v = steps(k => toFace(from, eyes, 0.4, k)), end = v[60]!
+      for (const p of v) expect(Math.hypot(p.pos.x, p.pos.y - eyes.y, p.pos.z), 'through him').toBeGreaterThan(1)
+      for (const k of ['x', 'y', 'z'] as const) { expect(v[0]!.pos[k]).toBeCloseTo(from.pos[k], 5); expect(end.look[k]).toBeCloseTo(eyes[k], 5) }
+      const off = Math.atan2(end.pos.x, end.pos.z) - 0.4; expect(Math.abs(Math.atan2(Math.sin(off), Math.cos(off))), 'his face, not the back of his head').toBeLessThan(WAY_IN.turned + 0.01) }
   })
   it('the picture after the cut goes on the same way and comes to rest', () => {
     const v = Array.from({length: 40}, (_, i) => landing(40, (i / 39) * WAY_IN.land))

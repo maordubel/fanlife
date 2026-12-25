@@ -15,7 +15,7 @@ export type P3 = {x: number; y: number; z: number}
 export type Lens = {pos: P3; look: P3; fov: number}
 
 /** seconds: the push into the thing, what is left of it after the cut, and the swing from one lens to the next */
-export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this (metres) is another place */ far: 50, /** the push ends this close to the thing */ close: 0.9, /** and this close to a face */ face: 1.25, /** with nobody there it looks this far up the street */ ahead: 7, /** and creeps on this long, at most, while the other side is being built */ wait: 1.6, creep: 0.12, zoom: 0.62, carry: 0.3} as const
+export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this (metres) is another place */ far: 50, /** the push ends this close to the thing */ close: 0.9, /** and this close to a face */ face: 1.25, /** his back is to the lens past this turn, and it stops this far to the side of his nose (radians) */ turned: 1.2, side: 0.65, /** with nobody there it looks this far up the street */ ahead: 7, /** and creeps on this long, at most, while the other side is being built */ wait: 1.6, creep: 0.12, zoom: 0.62, carry: 0.3} as const
 
 const clamp = (k: number) => Math.max(0, Math.min(1, k)), mix = (a: number, b: number, k: number) => a + (b - a) * k
 const ease = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
@@ -40,6 +40,15 @@ export function push(a: Lens, to: P3, k: number, /** what it looks at on the way
   // (past the end it creeps on: the picture never stands still while it waits)
   const on = 1 - WAY_IN.creep * (1 - Math.exp(-Math.max(0, k - 1)))
   return {pos: mixP(a.pos, to, go * e), look: mixP(a.look, at.look ?? to, ease(Math.min(1, k * 1.8))), fov: mix(a.fov, a.fov * WAY_IN.zoom, e) * on}
+}
+/** the push into somebody who has his back to the lens: round him to his face, the short way, never through him to the wall behind.
+ *  `faces`: the way he looks (the figure's own turn). A face that is already towards the lens is gone into straight */
+export function toFace(a: Lens, eyes: P3, faces: number, k: number): Lens {
+  const at = Math.atan2(a.pos.x - eyes.x, a.pos.z - eyes.z), off = Math.atan2(Math.sin(at - faces), Math.cos(at - faces))
+  if (Math.abs(off) <= WAY_IN.turned) return push(a, eyes, k, {close: WAY_IN.face})
+  const w = faces + Math.sign(off) * WAY_IN.side, b: Lens = {pos: {x: eyes.x + Math.sin(w) * WAY_IN.face, y: eyes.y, z: eyes.z + Math.cos(w) * WAY_IN.face}, look: eyes, fov: a.fov * WAY_IN.zoom}
+  const v = swing(a, b, eyes, Math.min(1, k)), on = 1 - WAY_IN.creep * (1 - Math.exp(-Math.max(0, k - 1)))
+  return {...v, look: mixP(a.look, eyes, ease(Math.min(1, k * 1.8))), fov: v.fov * on}
 }
 /** the first picture after the cut goes on the way the push was going: wider, and closing to its own width */
 export const landing = (fov: number, t: number): number => fov * (1 + WAY_IN.carry * (1 - clamp(t / WAY_IN.land)) ** 2)
