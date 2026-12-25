@@ -18,6 +18,7 @@
  */
 import {LIFE_SPINE} from '../story/stages'
 import type {StageId} from '../story/types'
+import type {Said} from '../saidThing'
 import {familyOf, type Family} from './families'
 import {firstPerson, isSpeech} from './firstPerson'
 import {voiceable, voiceId, type VoiceRole} from './voice'
@@ -30,7 +31,7 @@ export type CinemaCut =
   | {id: string; k: 'act'; family: Family; dir: 'in' | 'out'}
   | {id: string; k: 'vo'; text: string; role: VoiceRole; voice: string | null; quiet?: boolean}
   | {id: string; k: 'head'; who: HeadWho; line: string; text: string; voice: string | null}
-  | {id: string; k: 'road'; road: string}
+  | {id: string; k: 'road'; road: string; /** the thing the road's name is about, drawn on its card */ thing?: Said}
   | {id: string; k: 'stage'; stage: StageId; n: number; text: string; voice: string | null}
   | {id: string; k: 'flash'; set: 'cold' | 'replay'}
   | {id: string; k: 'take'; mission: string; kicker: string | null}
@@ -89,7 +90,7 @@ export const takeCut = (mission: string, kicker: string | null): CinemaCut => ({
 export const gateCut = (g: GateCall): CinemaCut => ({id: cid('gate'), k: 'gate', phase: g.phase, half: g.half, mission: g.mission, gate: g.gate, ...(g.cry ? {cry: g.cry} : {})})
 
 /** the first step on a road */
-export const roadCut = (road: string): CinemaCut => ({id: cid('road'), k: 'road', road})
+export const roadCut = (road: string, thing?: Said | null): CinemaCut => ({id: cid('road'), k: 'road', road, ...(thing ? {thing} : {})})
 
 const STAGE_N: Readonly<Record<StageId, number>> = {child: 1, teen: 2, young: 3, adult: 4}
 /** a new part of the life */

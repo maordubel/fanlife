@@ -363,20 +363,22 @@ type S = {flags: Record<string, string | number | boolean>}
 /** he went one of these ways (a save from before the way was written down is taken at its word) */
 const wentBy = (m: keyof typeof PATH_WAYS, how: unknown) => how === undefined || (PATH_WAYS[m] as readonly string[]).includes(String(how))
 const is = (f: string, v: string | number | boolean) => (st: S) => st.flags[f] === v
+/** the older memory of a game is said only where his answer's own card (answers.ts) does not already tell it; a save from before the answer was kept hears it as it did */
+const saidBy = (m: string, ...a: readonly string[]) => (st: S) => { const met = st.flags[`story:met:${m}`]; return met === undefined || a.includes(String(met)) }
 export const CARD_AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
   ...(['true', 'false'] as const).map(v => ({mission: 'm03-rafis-bank', when: is('script:F03:honest', v === 'true'), key: `story.mem.card.honest.${v}`})),
   ...(['straight', 'crooked'] as const).map(v => ({mission: 'm04-last-square', when: is('script:F08:paste', v), key: `story.mem.card.paste.${v}`})),
   ...(['won', 'lost', 'bent'] as const).map(v => ({mission: 'm04-last-square', when: is('script:F08:flick', v), key: `story.mem.card.flick.${v}`})),
   ...(['tied', 'left'] as const).map(v => ({mission: 'm06-double-knot', when: is('script:F02:kid', v), key: `story.mem.card.kid.${v}`})),
-  ...(['level', 'crooked'] as const).map(v => ({mission: 'm09-wind', when: is('script:banner:held', v), key: `story.mem.card.banner.${v}`})),
+  ...(['level', 'crooked'] as const).map(v => ({mission: 'm09-wind', when: (st: S) => st.flags['script:banner:held'] === v && st.flags['story:how:m09-wind'] !== 'run', key: `story.mem.card.banner.${v}`})),
   {mission: 'm12-paycheck', when: is('script:F13:debt', 'paid'), key: 'story.mem.card.debt.paid'},
   // (the piles left it short, and then he paid it all the same: nothing waits)
   {mission: 'm12-paycheck', when: st => st.flags['script:F13:debt'] === 'owed' && st.flags['script:F13:first'] !== 'repaid', key: 'story.mem.card.debt.owed'},
-  ...(['genuine', 'copy'] as const).map(v => ({mission: 'm13-one-chair', when: is('script:F14:gift', v), key: `story.mem.card.gift.${v}`})),
-  ...(['held', 'collapsed'] as const).map(v => ({mission: 'm14-two-jobs', when: is('script:F15:delegation', v), key: `story.mem.card.deputy.${v}`})),
+  ...(['genuine', 'copy'] as const).map(v => ({mission: 'm13-one-chair', when: (st: S) => is('script:F14:gift', v)(st) && saidBy('m13-one-chair', 'give')(st), key: `story.mem.card.gift.${v}`})),
+  ...(['held', 'collapsed'] as const).map(v => ({mission: 'm14-two-jobs', when: (st: S) => is('script:F15:delegation', v)(st) && saidBy('m14-two-jobs', 'trust-him')(st), key: `story.mem.card.deputy.${v}`})),
   ...(['early', 'late', 'missed'] as const).map(v => ({mission: 'm17-two-circles', when: is('script:F18:call', v), key: `story.mem.card.call.${v}`})),
   ...(['matched', 'second-look'] as const).map(v => ({mission: 'm18-loupe', when: is('script:F19:seam', v), key: `story.mem.card.seam.${v}`})),
-  ...(['worker', 'talker'] as const).map(v => ({mission: 'm19-ghost-hall', when: is('script:F22:key', v), key: `story.mem.card.key.${v}`})),
+  ...(['worker', 'talker'] as const).map(v => ({mission: 'm19-ghost-hall', when: (st: S) => is('script:F22:key', v)(st) && saidBy('m19-ghost-hall')(st), key: `story.mem.card.key.${v}`})),
   {mission: 'm22-dads-pace', when: st => !!st.flags['script:F27:fare-back'], key: 'story.mem.card.fare-back'},
   // a card that plays one of the paths' acts: said by how the act went (its own grade, `act:<mission>`), and only on the way
   // whose game the words are about (he who nodded and walked on moved no cups)

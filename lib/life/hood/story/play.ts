@@ -238,8 +238,12 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
 
 /** the ways lived somewhere else than the rest of their mission: their turn is said where he is, with the same answers (`<mission>/<way>`) */
 export const TURN_ELSEWHERE: readonly string[] = ['hta-cup-stall/tv-with-dad', 'hta-sixteen-years/elsewhere']
-/** the words of the turn he is given: the mission's, or his way's own when he is living it elsewhere */
-export const turnKey = (m: Mission, plan?: string | null): string => plan && TURN_ELSEWHERE.includes(plan) ? `story.turn.${plan.replace('/', '.')}` : `story.m.${m.id}.c`
+/** the ways whose own first line already answered the mission's question: they are asked their own, with the same answers (words: `script/words-turns.ts`) */
+export const TURN_OF_THE_WAY: ReadonlySet<string> = new Set([
+  'aek-other-room/now', 'aek-return-it/tear', 'oly-unfold/corridor', 'stp-ink-runs/skip-letter', 'fen-busy-line/own-up', 'raj-stamp/by-hand', 'raj-after-a-loss/let-dad', 'raj-changed-hand/record', 'zri-through-the-window/ask', 'zri-which-cup/friend-shows', 'home-a-sentence/say-it-now', 'draw-the-window/the-holder', 'intl-scarf/the-shift-lead', 'r-story-s3/ask-someone', 'found-morning/trained-hand', 'first-away/the-crew', 'no-ticket/ask-dad', 'no-ticket/radio', 'the-window/own-up', 'md12-back/seat', 'the-window/work-it-off',
+])
+/** the words of the turn he is given: the mission's, or his way's own */
+export const turnKey = (m: Mission, plan?: string | null): string => plan && (TURN_ELSEWHERE.includes(plan) || TURN_OF_THE_WAY.has(plan)) ? `story.turn.${plan.replace('/', '.')}` : `story.m.${m.id}.c`
 
 /** the complication, told as it happens: nobody in the street says it, he answers it (or leaves it, and it comes back) */
 export function complicationTalk(m: Mission, state?: StoryState, plan?: string | null): TalkScript | null {

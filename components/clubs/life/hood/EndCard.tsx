@@ -15,6 +15,9 @@ import {HEAD, bodyFont, headFont, loadHead} from '@/lib/life/type'
 import {END_CARD_INK} from '@/lib/life/hood/endCardInk'
 import type {EndCard as Model} from '@/lib/life/hood/story/ending'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
+import {insertOf} from '@/lib/life/hood/keepArt'
+import {enLine} from '@/lib/life/hood/saidThing'
+import {KeepInsert} from './KeepObject'
 import css from './hood.module.css'
 import {useHoldLane} from './card/bus'
 
@@ -129,6 +132,7 @@ export function EndCard({w, card, club, page, onClose, rival = null, onAlbum, on
         <div className={css.lgEndLife}>
           <h2>{[card.roleKey ? w(card.roleKey) : w(card.becameKey), card.identityKey ? w(card.identityKey) : null].filter(Boolean).join(' · ')}</h2>
           <p>{line}</p>
+          <KeepInsert small things={insertOf([], [card.lineKey, card.becameLineKey, card.wealthKey, card.loveKey, card.kidsKey, card.companyKey, card.roleKey, card.identityKey].map(enLine).filter(Boolean).join(' '))} />
           <p>{w(card.becameLineKey)} {w(card.wealthKey)}</p>
           <p>{w(card.loveKey)} {w(card.kidsKey)} {w(card.companyKey)}</p>
           {rival && <p>{w(rival)}</p>}

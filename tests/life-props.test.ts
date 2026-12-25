@@ -11,7 +11,11 @@ import {ITEM_ART, KEEP_ART, bagArt, eraOf, eraFor, insertOf, keepArt, ticketNow,
 import {noteOfKeep} from '@/lib/life/hood/keepFrom'
 import {DRAMAS, choiceKey, dramaFlag} from '@/lib/life/hood/story/drama'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
-import {thingOfAnswer, thingsOfBeats} from '@/lib/life/hood/saidThing'
+import {thingOfAnswer, thingOnCard, thingsOfBeats} from '@/lib/life/hood/saidThing'
+import {fresh} from '@/components/clubs/life/hood/lately'
+import {BRIDGES} from '@/lib/life/hood/entry'
+import {TableCard} from '@/components/clubs/life/hood/TableCard'
+import {EntryCard} from '@/components/clubs/life/hood/EntryCard'
 import {cupboardOf, stubKept} from '@/lib/life/hood/cupboard'
 import {gateTears} from '@/lib/life/hood/cinema'
 import {cameNow, cameOf, keepKey, keepLook, keepYear} from '@/lib/life/hood/keepName'
@@ -117,10 +121,43 @@ describe('the word table', () => {
     for (const [line, b] of Object.entries(STAGED)) { const t = thingsOfBeats(line, b).flatMap(x => (x ? [x.id] : [])); expect(new Set(t).size, line).toBe(t.length) }
     expect(thingOfAnswer('story.m.no-ticket-money.a.coupon')!.art).toMatchObject({look: 'paper'})
   })
-  it('a card shows what went in the Box first, and otherwise the thing its line names', () => {
-    expect(insertOf(['first-stub'], 'A radio on the sill.').map(x => x.id)).toEqual(['first-stub'])
+  it('beside the one thing that went in the Box, the other thing the line names, and never two drawings of one kind', () => {
+    expect(insertOf(['first-stub'], 'The stub is in the Box and the scarf is on the hook.').map(x => x.art.look)).toEqual(['stub', 'scarf'])
+    expect(insertOf(['first-stub'], 'The ticket in your pocket.').map(x => x.id)).toEqual(['first-stub'])
+    expect(insertOf(['first-stub', 'scarf'], 'The radio on the shelf.')).toHaveLength(2)
+  })
+  it('a thing held out a moment ago is not held out again, by a voice, a talk or the narrator', () => {
+    expect(fresh('qa-thing', 'one', 0)).toBe(true); expect(fresh('qa-thing', 'one', 10)).toBe(true)
+    expect(fresh('qa-thing', 'two', 44_000)).toBe(false); expect(fresh('qa-thing', 'two', 46_000)).toBe(true)
+  })
+  it('his voice, a place seen for the first time and what a scene leaves show the thing they name', () => {
+    for (const [k, id] of [['feel.cb.dads-shirt', 'shirt'], ['hood.reveal.home', 'radio'], ['hood.scene.the-mirror.see', 'scarf'], ['story.narr.act-child.1', 'radio']] as const) expect(thingOnCard(null, k)?.id, k).toBe(id)
+  })
+  it('a chapter is led into with the thing its bridge names, drawn', () => {
+    const named = Object.keys(BRIDGES).map(id => enLine(`story.entry.bridge.${id}`)).filter((x): x is string => !!x && thingsIn(x).length > 0)
+    expect(named.length).toBeGreaterThan(20)
+    for (const x of named) expect(insertOf([], x), x).toHaveLength(1)
+  })
+  it('Dad’s list draws the thing of each question, and WHO YOU ARE the ticket he sleeps with', () => {
+    const w = (k: string) => enLine(k) ?? k, noop = () => {}
+    const list = renderToStaticMarkup(React.createElement(TableCard, {w, onPick: noop, onClose: noop, view: {night: 'qa', version: 'gate', why: 'story.heist.the-end.first', items: [{need: 'money', mission: 'qa', state: 'open', way: null, ways: [], lead: true}]} as never}))
+    expect(list).toContain('data-look="ticket"')
+    const who = renderToStaticMarkup(React.createElement(EntryCard, {w, crest: null, onGo: noop, view: {kind: 'who', kicker: {key: 'story.entry.who.kicker'}, name: 'x', lines: [{key: 'story.entry.who.line'}], go: 'story.entry.who.go'}}))
+    expect(who).toContain('data-look="stub"')
+  })
+  it('a card shows what went in the Box first, and then the thing its line names', () => {
+    expect(insertOf(['first-stub'], 'A radio on the sill.').map(x => x.id)).toEqual(['first-stub', 'radio'])
     expect(insertOf([], 'A radio on the sill.').map(x => x.id)).toEqual(['radio'])
     expect(insertOf([], 'Nobody spoke.')).toEqual([])
+    // one thing under two names is one drawing: the postcard is "the card", the sheet that came home is "one sheet", a key on a string is one key
+    for (const [id, line] of [['first-postcard', 'By post, two cards wait together.'], ['tifo-sheet', 'One sheet comes home with you.'], ['the-key', 'A key on a string. Heavier than it looks.']] as const) expect(insertOf([id], line), id).toHaveLength(1)
+    expect(thingsIn('Whatever happened to the banner, one thread of it came home on your sleeve.')[0]?.thing.art).toMatchObject({v: 'theirs'})
+    expect(insertOf(['spare-ticket'], 'Half a ticket stays in your pocket.')).toHaveLength(1)
+    expect(thingsIn('He puts the needle down. The whole room knows this one.')).toEqual([])
+    // a comparison is not a thing, nor is a promise for one day
+    for (const x of ['I wore it like a medal.', 'Heavy as a box.', 'One day he will keep a ticket back for you.', 'he will give you the ball back.']) expect(thingsIn(x), x).toEqual([])
+    expect(thingsIn('He plays with the ball like a man.').map(f => f.thing.id)).toEqual(['ball'])
+    expect(thingsIn('It crackles, and then a roar comes out of it. I didn’t know a box could do that.')).toEqual([])
   })
 })
 

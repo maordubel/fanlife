@@ -2,16 +2,16 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-18253 story lines read, 3252 name a thing a hand could hold, in 1211 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2351.
+18609 story lines read, 3377 name a thing a hand could hold, in 1237 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2413.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 1426 (61%) |
-| the mini-game that is about it | 328 | 87 (4%) |
-| a model in the room, or in the street | 241 | 124 (5%) |
-| **nothing, the word alone** | 1773 | **714 (30%)** |
+| an object drawn on the glass | 9 | 1946 (81%) |
+| the mini-game that is about it | 330 | 34 (1%) |
+| a model in the room, or in the street | 244 | 116 (5%) |
+| **nothing, the word alone** | 1830 | **317 (13%)** |
 
-A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once.
+A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
 ## What he keeps: 292 things, 12 he carries
 
@@ -74,13 +74,14 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 | where | count | why |
 |---|---|---|
-| the words of the mini-games | 264 | A line inside a game names a thing the game is not about (a coat, a ring that fills). The game itself is the picture. |
-| missions | 60 | The line is a title, a second thing on a card that already shows one, or a hint. One thing is drawn for each line of a card. |
-| dramas | 30 | The same: a title, or a shout whose bubble holds nothing. |
-| street scenes and first meetings | 84 | What he answers after the choice is a line over the street, with no card to put a thing on. |
-| his own voice | 78 | A line over the street or on the card's edge. Words only, by design. |
-| told over a film, the way in, the ending, the plan | 95 | The film, the matchday or the plan's own card is the picture; no thing is drawn beside the words. |
-| the rest | 103 | First-visit lines of a place, clues, givers, tracks: a word on a banner made from text, not from a key. |
+| never printed | 43 | What a person wants, does with his hands and is like, and the note that ties two clubs' nights: written for whoever directs the scene. The player never reads it. |
+| the words of the mini-games | 139 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
+| missions | 37 | The line is a title, a hint, or a second and third thing in one sentence. One thing is drawn for each line, two at most on a card. |
+| dramas | 31 | The same: a title, or a shout whose bubble holds nothing. |
+| street scenes | 14 | A title, or a second thing in the sentence beside the one that is drawn. |
+| his own voice | 14 | A second thing in the sentence, or a line on the edge of a card. |
+| told over a film, the way in, the ending, the plan | 19 | A second thing in the sentence, or a button. |
+| the rest | 20 | Buttons, and a second thing in one line. |
 
 ### In the missions and the dramas, one by one
 
@@ -96,6 +97,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | drama gx-sok-03 | box | `dr.gx-sok-03.c.write.note` |
 | drama gx-sok-04 | box | `dr.gx-sok-04.c.frame.note` |
 | drama vendor-gone | box | `dr.vendor-gone.c.take.note` |
+| drama aliza-tin-given | half-ticket | `dr.aliza-tin-given.c.keep.note` |
 | drama aliza-tin-given | box | `dr.aliza-tin-given.c.keep.note` |
 | drama erez-last-set | coat | `dr.erez-last-set.c.down.l0` |
 | drama metuki-in-the-photo | phone | `dr.metuki-in-the-photo.c.in.stay` |
@@ -119,60 +121,37 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | mission the-way-in | shoes | `story.s.heist.the-way-in.road` |
 | mission f03-window | card | `story.m.f03-window.again` |
 | mission know-in-time | phone | `story.m.know-in-time.again` |
-| mission the-room | card | `story.m.the-room.aftermath` |
-| mission their-banner | banner | `story.m.their-banner.aftermath` |
-| mission the-coach | box | `story.m.the-coach.aftermath` |
 | mission the-far-job | half-ticket | `story.m.the-far-job.aftermath` |
-| mission the-promise | half-ticket | `story.m.the-promise.aftermath` |
 | mission the-promise | ticket | `story.m.the-promise.aftermath.witness` |
-| mission the-calendar | pen | `story.m.the-calendar.aftermath` |
-| mission the-new-gate | box | `story.m.the-new-gate.aftermath` |
 | mission the-new-gate | half-ticket | `story.m.the-new-gate.aftermath` |
 | mission the-bucket | box | `story.m.the-bucket.aftermath` |
 | mission handed-on | programme | `story.s.handed-on.after` |
-| mission who-holds-the-tickets | money | `story.m.who-holds-the-tickets.aftermath` |
 | mission no-reserved-place | cup | `story.mem.ultra.friend` |
 | mission the-way-in-thing | aerial | `story.s.heist.thing.radio` |
-| mission no-ticket | medal | `story.m.no-ticket.aftermath` |
 | mission nobody-went-home-thing | cup | `story.pay.prep.confetti` |
 | mission f10-way | money | `story.pay.square.kid` |
-| mission oly-hands-up | drawing | `story.m.oly-hands-up.aftermath` |
 | mission hpt-final | keys | `story.miss.hpt-final.hint` |
 | mission hpt-final | half-ticket | `story.m.hpt-final.aftermath.way.tickets` |
-| mission hpt-final | money | `story.m.hpt-final.aftermath.way.tickets` |
-| mission pao-dads-seat | money | `story.m.pao-dads-seat.aftermath` |
 | mission ata-third-drawing | drawing | `story.m.ata-third-drawing.title` |
-| mission cel-folding-chair | half-ticket | `story.m.cel-folding-chair.aftermath.way.kiosk` |
 | mission cel-way-home | flag | `story.miss.cel-way-home.hint` |
 | mission cel-way-home | card | `story.m.cel-way-home.aftermath.missed` |
-| mission stp-next-hands | sheet | `story.m.stp-next-hands.aftermath.way.sign` |
-| mission par-chalk | radio | `story.m.par-chalk.aftermath.way.stones` |
-| mission par-empty-side | chalk | `story.m.par-empty-side.aftermath.way.letter` |
 | mission raj-two-sides | card | `story.m.raj-two-sides.title` |
-| mission raj-two-sides | pen | `story.m.raj-two-sides.aftermath.way.corner-for-home` |
-| mission raj-two-sides | radio | `story.m.raj-two-sides.aftermath.missed` |
-| mission raj-after-a-loss | pen | `story.m.raj-after-a-loss.offer` |
 | mission zri-six-marks | cassette | `story.miss.zri-six-marks.hint` |
-| mission zri-six-marks | phone | `story.m.zri-six-marks.aftermath.missed` |
 | mission hta-cup-stall | drum | `story.m.hta-cup-stall.c` |
-| mission local-pao | note | `story.m.local-pao.aftermath` |
 | mission local-oly | pen | `story.m.local-oly.c.swap` |
-| mission m02-left-foot | list | `story.m.m02-left-foot.aftermath` |
 | mission m20-barrys-step | photo | `story.m.m20-barrys-step.c.the-photo` |
+| mission street-five-marks | money | `story.m.street-five-marks.aftermath.sketch` |
+| mission turn-boardroom | envelope | `story.m.turn-boardroom.aftermath.favour` |
+| mission fanzine-letter | letter | `story.s.fanzine-letter.end` |
 | mission f06-envelope | envelope | `story.m.f06-envelope.title` |
-| mission last-away | scarf | `story.m.last-away.aftermath` |
 | mission last-away | two-tickets | `story.mem.famend.light` |
 | mission md07-flag | flag | `story.m.md07-flag.title` |
 | mission md20-bench | crate | `story.s.md20-bench.kit` |
-| mission found-whistle | whistle | `story.m.found-whistle.aftermath` |
 | mission loyal-paint | paint | `story.m.loyal-paint.title` |
-| mission bus-saturday | flask | `story.m.bus-saturday.c` |
 | mission intl-names | badge | `story.m.intl-names.title` |
 | mission intl-scarf | scarf | `story.m.intl-scarf.title` |
-| mission fanzine-letter | letter | `story.s.fanzine-letter.end` |
 | mission doc-rebuild | ticket | `story.m.doc-rebuild.offer` |
 | mission kiosk-till | note | `story.s.kiosk-till.till` |
-| mission r-abroad-s4 | key | `story.m.r-abroad-s4.aftermath` |
 | mission r-abroad-s4 | cup | `story.m.r-abroad-s4.aftermath` |
 | mission drive-the-theory | pen | `story.gold.flag.drive-book` |
 | mission pay-back | tin | `story.m.pay-back.a.coin` |
@@ -181,113 +160,112 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 | thing | nodes | object | game | model | nothing |
 |---|---|---|---|---|---|
-| radio | 129 | 82 | 2 | 10 | 35 |
-| photo | 103 | 69 | 1 | 8 | 25 |
-| ticket | 101 | 64 | 7 | 8 | 22 |
-| shirt | 101 | 58 | 7 | 8 | 28 |
-| scarf | 90 | 47 | 5 | 4 | 34 |
-| coat | 83 | 38 | · | 4 | 41 |
-| ball | 69 | 35 | 9 | 5 | 20 |
-| box | 67 | 46 | · | 2 | 19 |
-| card | 64 | 33 | 4 | 1 | 26 |
-| list | 63 | 46 | · | · | 17 |
-| banner | 53 | 35 | 3 | 1 | 14 |
-| key | 51 | 38 | · | 2 | 11 |
-| bag | 51 | 29 | 4 | 5 | 13 |
-| coin | 49 | 26 | 3 | 2 | 18 |
-| newspaper | 46 | 18 | · | 6 | 22 |
-| cup | 45 | 30 | · | 2 | 13 |
-| pen | 44 | 28 | 1 | · | 15 |
-| drum | 43 | 18 | 7 | 1 | 17 |
-| note | 40 | 25 | · | 2 | 13 |
-| album | 39 | 17 | 4 | 7 | 11 |
-| half-ticket | 37 | 28 | · | · | 9 |
-| two-tickets | 37 | 25 | 1 | 2 | 9 |
-| notebook | 37 | 28 | · | 2 | 7 |
-| shoes | 36 | 18 | · | 1 | 17 |
-| phone | 36 | 22 | 2 | 2 | 10 |
-| flag | 32 | 17 | · | 1 | 14 |
-| keys | 26 | 14 | 2 | · | 10 |
-| drawing | 25 | 20 | · | · | 5 |
-| tin | 24 | 18 | · | · | 6 |
-| crate | 22 | 12 | 1 | 1 | 8 |
-| paint | 22 | 10 | 2 | 1 | 9 |
-| programme | 21 | 15 | 1 | · | 5 |
-| sticker | 20 | 10 | 2 | 4 | 4 |
-| chalk | 20 | 13 | 1 | · | 6 |
-| book | 20 | 14 | · | 1 | 5 |
-| boots | 20 | 13 | · | 1 | 6 |
-| aerial | 19 | 9 | · | 1 | 9 |
-| badge | 19 | 10 | 2 | · | 7 |
-| picture | 18 | 13 | 1 | · | 4 |
-| cassette | 18 | 11 | · | · | 7 |
-| poster | 18 | 13 | · | 1 | 4 |
-| money | 16 | 4 | 1 | 2 | 9 |
-| envelope | 16 | 8 | 1 | 1 | 6 |
-| ballot | 15 | 13 | · | · | 2 |
-| sheet | 15 | 11 | · | · | 4 |
-| cap | 14 | 5 | · | 2 | 7 |
-| sign | 14 | 9 | · | · | 5 |
+| radio | 128 | 106 | · | 9 | 13 |
+| photo | 103 | 81 | · | 7 | 15 |
+| ticket | 101 | 73 | 6 | 8 | 14 |
+| shirt | 100 | 80 | 4 | 8 | 8 |
+| scarf | 93 | 73 | 2 | 4 | 14 |
+| coat | 87 | 65 | · | 4 | 18 |
+| ball | 69 | 51 | 3 | 5 | 10 |
+| box | 67 | 55 | · | 1 | 11 |
+| card | 67 | 53 | 2 | 1 | 11 |
+| list | 63 | 59 | · | · | 4 |
+| banner | 54 | 45 | · | 1 | 8 |
+| bag | 53 | 44 | 1 | 5 | 3 |
+| key | 51 | 46 | · | 2 | 3 |
+| pen | 50 | 43 | · | · | 7 |
+| coin | 49 | 38 | 1 | 2 | 8 |
+| newspaper | 47 | 31 | · | 5 | 11 |
+| cup | 46 | 37 | · | 2 | 7 |
+| drum | 44 | 34 | 1 | 1 | 8 |
+| note | 41 | 33 | · | 2 | 6 |
+| shoes | 40 | 37 | · | 1 | 2 |
+| album | 40 | 29 | 2 | 5 | 4 |
+| half-ticket | 38 | 33 | · | · | 5 |
+| phone | 38 | 30 | 1 | 2 | 5 |
+| two-tickets | 37 | 28 | 1 | 2 | 6 |
+| notebook | 37 | 32 | · | 2 | 3 |
+| flag | 33 | 24 | · | 1 | 8 |
+| keys | 29 | 24 | 1 | · | 4 |
+| drawing | 26 | 24 | · | · | 2 |
+| tin | 24 | 22 | · | · | 2 |
+| paint | 23 | 14 | 2 | 1 | 6 |
+| programme | 22 | 19 | 1 | · | 2 |
+| crate | 22 | 16 | · | 1 | 5 |
+| cassette | 21 | 18 | · | · | 3 |
+| envelope | 21 | 15 | · | 1 | 5 |
+| boots | 21 | 16 | · | 1 | 4 |
+| picture | 20 | 16 | 1 | · | 3 |
+| sticker | 20 | 15 | · | 4 | 1 |
+| chalk | 20 | 19 | · | · | 1 |
+| book | 20 | 18 | · | 1 | 1 |
+| aerial | 19 | 13 | · | 1 | 5 |
+| badge | 19 | 15 | 1 | · | 3 |
+| money | 18 | 12 | 1 | 1 | 4 |
+| poster | 18 | 17 | · | 1 | · |
+| ballot | 16 | 16 | · | · | · |
+| sheet | 16 | 14 | · | · | 2 |
+| camera | 15 | 14 | · | 1 | · |
+| cap | 14 | 8 | · | 2 | 4 |
+| sign | 14 | 13 | · | · | 1 |
+| plate | 14 | 10 | · | 2 | 2 |
 | ledger | 13 | 9 | 1 | 3 | · |
-| map | 13 | 10 | · | 1 | 2 |
-| sandwich | 13 | 8 | · | · | 5 |
+| map | 13 | 11 | · | 1 | 1 |
 | postcard | 12 | 11 | · | · | 1 |
 | battery | 12 | 10 | · | · | 2 |
-| letter | 12 | 9 | · | · | 3 |
-| leaflet | 12 | 8 | 2 | · | 2 |
-| camera | 12 | 9 | · | 1 | 2 |
-| receipt | 11 | 8 | · | 2 | 1 |
-| calendar | 11 | 6 | · | 4 | 1 |
-| bib | 11 | 6 | · | 2 | 3 |
-| tray | 11 | 8 | · | 1 | 2 |
-| rope | 11 | 6 | · | · | 5 |
-| plate | 11 | 7 | · | 2 | 2 |
-| bedsheet | 10 | 5 | · | · | 5 |
+| letter | 12 | 10 | · | · | 2 |
+| receipt | 12 | 10 | · | 2 | · |
+| leaflet | 12 | 12 | · | · | · |
+| calendar | 12 | 8 | · | 3 | 1 |
+| sandwich | 12 | 11 | · | · | 1 |
+| clipping | 11 | 8 | · | · | 3 |
+| megaphone | 11 | 10 | · | · | 1 |
+| tray | 11 | 9 | · | 1 | 1 |
+| rope | 11 | 8 | · | · | 3 |
+| bedsheet | 10 | 9 | · | · | 1 |
 | bucket | 10 | 6 | · | · | 4 |
-| clipping | 10 | 6 | · | · | 4 |
-| megaphone | 10 | 7 | · | · | 3 |
-| season-card | 9 | 7 | · | · | 2 |
-| cups | 9 | 4 | 1 | · | 4 |
-| wall-phone | 9 | 6 | 1 | · | 2 |
-| packet | 8 | 5 | 1 | 1 | 1 |
-| microphone | 8 | 4 | 1 | · | 3 |
-| bottle | 8 | 5 | · | 2 | 1 |
-| television | 8 | 6 | · | 2 | · |
-| torch | 8 | 2 | 2 | · | 4 |
-| their-banner | 7 | 5 | · | · | 2 |
-| slip | 7 | 3 | · | · | 4 |
-| whistle | 7 | 2 | · | · | 5 |
-| flask | 7 | 6 | · | · | 1 |
-| thread | 7 | 5 | · | · | 2 |
-| fanzine | 6 | 5 | · | · | 1 |
-| shop-bag | 6 | 4 | · | 1 | 1 |
+| bib | 10 | 6 | · | 2 | 2 |
+| cups | 10 | 6 | 1 | · | 3 |
+| season-card | 9 | 9 | · | · | · |
+| wall-phone | 9 | 8 | 1 | · | · |
+| television | 9 | 7 | · | 2 | · |
+| packet | 8 | 7 | · | 1 | · |
+| microphone | 8 | 7 | · | · | 1 |
+| flask | 8 | 8 | · | · | · |
+| bottle | 8 | 6 | · | 2 | · |
+| torch | 8 | 6 | · | · | 2 |
+| their-banner | 7 | 6 | · | · | 1 |
+| slip | 7 | 6 | · | · | 1 |
+| thread | 7 | 6 | · | · | 1 |
+| fanzine | 6 | 6 | · | · | · |
+| shop-bag | 6 | 5 | · | 1 | · |
 | sticky-tape | 5 | 5 | · | · | · |
-| cake | 5 | 2 | · | · | 3 |
+| whistle | 5 | 4 | · | · | 1 |
+| cake | 5 | 4 | · | · | 1 |
+| passport | 5 | 3 | · | · | 2 |
 | spoon | 5 | 4 | · | · | 1 |
-| pot | 5 | 3 | 2 | · | · |
+| pot | 5 | 5 | · | · | · |
 | headphones | 4 | 4 | · | · | · |
-| sweets | 4 | 2 | · | · | 2 |
-| passport | 4 | 2 | · | · | 2 |
+| seeds | 4 | 4 | · | · | · |
+| sweets | 4 | 3 | · | · | 1 |
 | team-sheet | 4 | 4 | · | · | · |
-| ladder | 4 | 3 | 1 | · | · |
-| disc | 3 | 2 | · | · | 1 |
-| seeds | 3 | 1 | · | · | 2 |
-| needle | 3 | · | · | · | 3 |
-| tool | 3 | 2 | · | · | 1 |
+| ladder | 4 | 4 | · | · | · |
+| disc | 3 | 3 | · | · | · |
+| suitcase | 3 | 1 | · | · | 2 |
+| string | 3 | 2 | · | · | 1 |
+| needle | 3 | 2 | · | · | 1 |
+| tool | 3 | 3 | · | · | · |
 | press-pass | 2 | 2 | · | · | · |
 | whistle-worn | 2 | 1 | · | · | 1 |
 | trophy | 2 | 2 | · | · | · |
-| suitcase | 2 | · | · | · | 2 |
 | receiver | 2 | 1 | · | · | 1 |
-| phonecard | 2 | 1 | · | · | 1 |
-| flare | 2 | · | 1 | · | 1 |
-| guitar | 2 | 1 | · | · | 1 |
-| ring | 2 | 1 | · | · | 1 |
-| string | 2 | 2 | · | · | · |
+| phonecard | 2 | 2 | · | · | · |
+| flare | 2 | 1 | · | · | 1 |
+| guitar | 2 | 2 | · | · | · |
+| ring | 2 | 2 | · | · | · |
 | licence | 2 | 2 | · | · | · |
-| medal | 2 | · | · | · | 2 |
 | glasses | 2 | 2 | · | · | · |
-| blanket | 2 | 1 | · | · | 1 |
+| blanket | 2 | 2 | · | · | · |
 | member-card | 1 | 1 | · | · | · |
 | clock | 1 | · | · | 1 | · |
 | scissors | 1 | 1 | · | · | · |
@@ -295,4 +273,4 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 ## Words no table knows
 
-After an article, 12 times or more, neither a thing nor named as not one: age (13).
+None. Every word that stands after an article 12 times or more is a thing in the table or is named in `NOT_A_THING` (props.ts) with what it is.

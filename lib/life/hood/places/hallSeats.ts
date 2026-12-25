@@ -12,9 +12,14 @@ export type HallSeat = {stand: string; row: number; /** along the bank */ a: num
 /** the shells' spacing along a row, from S1's lettering (17 shells between two stairs, A 01:37) */
 export const SEAT_PITCH = 0.456
 
+/** S2's shells that were gone (A 03:31, 03:35): row from the front, place along it; the seventh row's stub by the oblique wall had none */
+const S2_GONE: readonly (readonly [number, number])[] = [[7, -7.02], [5, -7.87], [11, -2.89], [2, 2.2], [6, 5.7]]
+
 /** a row's stretches of seats between its ends and its stairs */
 export function rowRuns(s: BowlStand, r: number): [number, number][] {
-  const mid = rowDepth(s, r) - s.tread / 2, [a0, a1] = bankSpan(s, mid), lo = s.from ? s.from[r]! : a0
+  const mid = rowDepth(s, r) - s.tread / 2, [a0, b1] = bankSpan(s, mid),
+    // where the oblique wall has taken a stair, the row stops at the stair's near side (A 03:35)
+    a1 = s.cut ? Math.min(b1, ...s.aisles.filter(m => r >= aisleRows(s, m) && b1 > m - HALL.aisle).map(m => m - HALL.aisle + 0.08)) : b1, lo = s.from ? s.from[r]! : a0
   const cuts = s.face === 'x0' ? (s.stairs ?? []).map(m => [m - 0.5, m + 0.5] as const) : s.aisles.filter(m => r < aisleRows(s, m)).map(m => [m - HALL.aisle, m + HALL.aisle] as const)
   const out: [number, number][] = []; let a = lo + 0.08
   for (const [p, q] of [...cuts].sort((x, y) => x[0] - y[0])) { if (p - a > SEAT_PITCH) out.push([a, p]); a = Math.max(a, q) }
@@ -31,10 +36,12 @@ export function hallSeats(stands: readonly BowlStand[] = HALL_STANDS): HallSeat[
       // S1's three lettered blocks are counted from E1 toward E2, the way the club's name reads from the court
       const block = s.id === 'near' ? (c > 3 && c < 11.5 ? 0 : c > -5.8 && c < 3 ? 1 : c < -5.8 ? 2 : -1) : -1
       for (let k = 0; k < n; k++) {
+        const at = lo + (k + 0.5) * step
+        if (s.id === 'far' && S2_GONE.some(([q, u]) => q === r && Math.abs(at - u) < step / 2 + 0.01)) continue
         const paint: SeatPaint = s.id === 'near'
           ? (S1_LETTERS[block]?.[r]?.[k] === 'b' ? 'letter' : (k + r) % 2 ? 'a' : 'b')
           : s.id === 'far' ? (r >= 3 && r <= 7 && c > s.aisles[0]! && c < s.aisles[1]! ? 'dark' : 'pale') : 'end'
-        out.push({stand: s.id, row: r, a: s.id === 'near' ? hi - (k + 0.5) * step : lo + (k + 0.5) * step, y, d, paint})
+        out.push({stand: s.id, row: r, a: s.id === 'near' ? hi - (k + 0.5) * step : at, y, d, paint})
       }
     }
   }

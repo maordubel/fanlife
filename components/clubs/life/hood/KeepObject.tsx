@@ -2,7 +2,8 @@
  * LIFE · the hood — A THING, DRAWN (keepArt.ts says what it is, keep/ draws it): one component for the bag, the Box, the card that
  * closes a mission, the ticket in his hand, a bubble. Three sizes: `s` beside a line, `m` on a shelf, `l` laid on the table.
  */
-import {useId} from 'react'
+import {shownOnCard} from './lately'
+import {createContext, useContext, useEffect, useId} from 'react'
 import {eraFor, tiltOf, type Art, type Insert, type Look} from '@/lib/life/hood/keepArt'
 import {Defs, type Draw} from './keep/parts'
 import * as P from './keep/paper'
@@ -19,12 +20,15 @@ const DRAW: Readonly<Record<Look, Draw>> = {
 }
 export const LOOKS = Object.keys(DRAW) as Look[]
 
+/** the street's year, for every card under it: a phone drawn on a pause card at sixty is that year's phone. A thing whose own year nobody knows says so with `null`, and is not made today's */
+export const ThingYear = createContext<number | null>(null)
+
 export function KeepObject({art, id = art.look, size = 'm', year, row = null, label, tilt = true, className = ''}: {
   art: Art; id?: string; size?: 's' | 'm' | 'l'; /** the street's year: how a ticket was made then */ year?: number | null
   /** the archive's own line, only when the caller has it */ row?: {date?: string | null; result?: string | null} | null
   /** its name, when nothing beside it says it */ label?: string; tilt?: boolean; className?: string
 }) {
-  const u = useId().replace(/[^a-zA-Z0-9]/g, ''), c = {art, id, u, small: size === 's', fine: size === 'l', era: eraFor(art, year), row}
+  const now = useContext(ThingYear), u = useId().replace(/[^a-zA-Z0-9]/g, ''), c = {art, id, u, small: size === 's', fine: size === 'l', era: eraFor(art, year === undefined ? now : year), row}
   return (
     <svg className={`${s.obj} ${s[size]} ${className}`} viewBox="0 0 160 120" data-look={art.look} data-era={art.look === 'ticket' || art.look === 'stub' ? c.era : undefined} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       <Defs c={c} /><g transform={tilt && size !== 's' ? `rotate(${tiltOf(id)} 80 60)` : undefined}>{DRAW[art.look](c)}</g>
@@ -34,8 +38,11 @@ export function KeepObject({art, id = art.look, size = 'm', year, row = null, la
 
 /** what lands on the table when a thing is his: the thing, big (its name is on the card already). One settle, none for whoever asked for less motion */
 export function KeepInsert({things, year, row, small}: {things: readonly Insert[]; /** beside a line on a dialog, not the card's own picture */ small?: boolean; year?: number | null; row?: {date?: string | null; result?: string | null} | null}) {
+  // a card tells the one memory what it showed: the talk after it does not hold the same thing out again (lately.ts)
+  const ids = things.map(t => t.id).join(' ')
+  useEffect(() => shownOnCard(things), [ids]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!things.length) return null
-  return <div className={s.table} data-n={things.length} data-small={small || undefined} data-life="hood-insert">{things.map((t, i) => <span key={t.id} className={s.landed} data-i={i}><KeepObject art={t.art} id={t.id} size={small ? 'm' : 'l'} year={t.year ?? year} row={row} /></span>)}</div>
+  return <div className={s.table} data-n={things.length} data-small={small || undefined} data-life="hood-insert">{things.map((t, i) => <span key={t.id} className={s.landed} data-i={i}><KeepObject art={t.art} id={t.id} size={small ? 'm' : 'l'} year={t.year ?? year ?? undefined} row={row} /></span>)}</div>
 }
 
 /** the ticket at the gate: whole in his hand; at the press it tears, his half stays and the steward's goes (`late`: torn already) */

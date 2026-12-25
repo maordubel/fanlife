@@ -29,6 +29,7 @@ import {enLine, thingOfAnswer, thingOnCard, thingsOfBeats} from '@/lib/life/hood
 import {ITEM_ART, KEEP_ART, insertOf, keepArt} from '@/lib/life/hood/keepArt'
 import {THINGS, thingsIn} from '@/lib/life/hood/thingWords'
 import {screenKeys} from './ledger'
+import {introGoalKey} from '@/lib/life/hood/acts/shell'
 import '@/lib/life/hood/acts/acts'
 
 export const OUT_MD = 'docs/life/props.md', OUT_JSON = 'docs/life/props.json'
@@ -54,7 +55,7 @@ const BEFORE = {keeps: new Set(['box', 'album', 'ticket', 'shirt']), items: new 
 /** the lines that are the story (the shop's prices, the map's labels and the settings are not) */
 const STORY = /^(story\.(m|s|s1|mem|miss|moment|narr|heist|pay|canon|play|end|gold|call|entry|promise|path|track|turn|idle|giver|act|act3d|keep|item)|dr|hood\.(scene|cb|ultra|echo|say|home|clue|reveal|venue|gesture)|feel|sp)\./
 
-type Way = 'bubble' | 'answer' | 'card' | 'banner' | 'dialog' | 'thing' | 'word'
+type Way = 'game' | 'bubble' | 'answer' | 'card' | 'banner' | 'dialog' | 'thing' | 'word'
 /** where a line is printed, by its key: the screens that draw a thing beside it, or `word` (a button, a title, a caption) */
 function wayOf(k: string): Way {
   if (/^story\.(keep|item)\./.test(k)) return 'thing'
@@ -64,7 +65,32 @@ function wayOf(k: string): Way {
   if (/^story\.m\.[^.]+\.(a|c|z)\.[^.]+$/.test(k) || /^dr\.[^.]+\.c\.[^.]+(\.short)?$/.test(k) || /^hood\.ultra\.[^.]+\.(yes|no)$/.test(k) || /^story\.moment\.[^.]+\.[^.]+$/.test(k) || (/^hood\.scene\.[^.]+\.[^.]+$/.test(k) && !/\.(see|kicker|title|say)$/.test(k))) return 'answer'
   if (/^dr\..+\.(note|stay)$/.test(k) || /^dr\..+\.act\.[a-z]+$/.test(k) || /^hood\.(cb\.[^.]+\.stay|echo)\./.test(k)) return 'banner'
   if (/^hood\.scene\..+\.say$/.test(k) || /^story\.miss\.[^.]+$/.test(k)) return 'dialog'
+  // the street's own strips and slips: his voice, a miss's echo, the way into a place, a gesture, what a scene leaves; a line said over a film
+  if (/^feel\.(cb|v|n|seed|echo)\./.test(k) || /^story\.(play|path|canon\.cb|entry\.how|entry\.who\.line)(\.|$)/.test(k) || /^hood\.(clue\.|ultra\.[^.]+\.(good|poor)$)/.test(k) || /^hood\.(reveal|gesture)\./.test(k) || /^hood\.scene\..+\.(after|see)$/.test(k) || /^story\.(narr|entry\.bridge)\./.test(k) || /^story\.call\.lead\.(clean|part|slip)$/.test(k)) return 'banner'
+  // what is asked before a game, and what the coins go on, are talks like any other (Talk.tsx)
+  if (/^story\.call\..+\.(ask\d*|left|again|not-asked)$/.test(k) || /^feel\.(spend\..+\.line|bargain\.(price|no|ok|thanks))$/.test(k) || /^story\.heist\.(table|.+\.word)$/.test(k)) return 'bubble'
+  if (/^story\.call\..+\.(yes|no)$/.test(k) || /^feel\.spend\./.test(k) || /^feel\.bargain\./.test(k)) return 'answer'
+  // Dad's list and the last card (TableCard.tsx, EndCard.tsx)
+  if (/^story\.heist\.(q|a)\./.test(k) || /^story\.end\.(line|became|wealth|love|kids|company)\./.test(k)) return 'banner'
+  if (/^story\.(act|act3d)\./.test(k)) return 'game'
   return 'word'
+}
+/**
+ * The mini-game's own cards (GlassShell.tsx): before it (the job, else its title, else a cut of its film), after it (what came
+ * of it), in the pause (the guide), and over a head in the game. One thing a card, so a second one in it is still a word.
+ */
+function gameThing(k: string): string | null {
+  const own = thingOnCard(null, k)?.id ?? null
+  if (!own) return null
+  // before it: one thing for the whole card (a version's words end with its name, or carry it before the word)
+  const m = /^story\.act\.([^.]+)(\..+?)?\.(?:title|cut\.\d)(\.[^.]+)?$/.exec(k)
+  if (m) {
+    const at = `story.act.${m[1]}${m[2] ?? ''}`, v = m[3] ?? '', goal = m[2] || v ? null : thingOnCard(null, introGoalKey(m[1]! as never))?.id
+    return goal ?? thingOnCard(null, `${at}.title${v}`, `${at}.title`, ...[1, 2, 3].flatMap(n => [`${at}.cut.${n}${v}`, `${at}.cut.${n}`]))?.id ?? null
+  }
+  if (k === introGoalKey(k.split('.')[2]! as never)) return own
+  // after it and in the pause; over a head only in a game in the street. A cue, a control, a meter, a call under the thumb is printed with no drawing
+  return /^story\.act\..+\.(story(\..+)?|stat|detail)$/.test(k) || /^story\.act3d\.(stat\.|[^.]+\.say\.)/.test(k) ? own : null
 }
 
 type Room = {place: string; props: {object: string}[]}
@@ -74,7 +100,7 @@ const inRoom = new Map<string, Set<string>>()
 for (const r of ROOMS) { const s = inRoom.get(r.place) ?? new Set<string>(); for (const p of r.props) for (const t of idsIn(p.object)) s.add(t); inRoom.set(r.place, s) }
 
 const actsOf = (m: Mission): string[] => [...new Set(m.approaches.flatMap(a => [wayAct(m, a.id)?.act ?? '', ...a.steps.map(s => (s.do === 'talk' ? actAfterSay(s.say) ?? '' : ''))]).filter(Boolean))]
-const keptBy = (m: Mission): string[] => m.aftermath.flatMap(e => ('keep' in e ? [e.keep] : []))
+const keptBy = (m: Mission): string[] => [...m.aftermath, ...m.approaches.flatMap(a => a.effects)].flatMap(e => ('keep' in e ? [e.keep] : []))
 
 export type Report = {
   lines: number; naming: number; nodes: number; pairs: Pair[]; before: Record<How, number>
@@ -116,7 +142,8 @@ export function propsReport(): Report {
     let shown: string[] = [], was: string[] = []
     if (way === 'bubble') { shown = thingsOfBeats(k, beats ?? beatsOf('x', en)).flatMap(x => (x ? [x.id] : [])); was = (beats ?? []).flatMap(b => (b.prop ? [b.prop] : [])) }
     else if (way === 'answer') { const t = thingOfAnswer(k); shown = t ? [t.id] : [] }
-    else if (way === 'card') { const kept = m && !after.has(k) ? keptBy(m) : [], got = insertOf(kept, en); shown = got.flatMap(g => [g.id, ...idsIn(enLine(`story.keep.${g.id}`))]); was = kept.filter(x => BEFORE.keeps.has(x)).flatMap(x => idsIn(enLine(`story.keep.${x}`))) }
+    else if (way === 'card') { const kept = m && !after.has(k) ? keptBy(m) : [], got = insertOf(kept, en); shown = got.flatMap(g => [g.id, ...idsIn(enLine(`story.keep.${g.id}`)), ...said.filter(t => THINGS.find(x => x.id === t)?.art?.look === g.art.look)]); was = kept.filter(x => BEFORE.keeps.has(x)).flatMap(x => idsIn(enLine(`story.keep.${x}`))) }
+    else if (way === 'game') { const t = gameThing(k); shown = t ? [t] : [] }
     else if (way === 'banner' || way === 'dialog') { const t = thingOnCard(null, k); shown = t ? [t.id] : [] }
     else if (way === 'thing') { const id = k.split('.').slice(2).join('.'), item = k.startsWith('story.item.'), art = item ? ITEM_ART[id] : keepArt(id); shown = art && art.look !== 'nothing' ? said : []; was = (item ? BEFORE.items : BEFORE.keeps).has(id) ? said : [] }
     for (const t of said) put(node, t, shown.includes(t) ? 'object' : 'nothing', way, was.includes(t) ? 'object' : 'nothing', k)
@@ -141,11 +168,11 @@ export function propsReport(): Report {
 
 /** frequent words after an article that are not a thing in a hand, by what they are. Named one by one, so a new one shows up */
 export const NOT_A_THING: Readonly<Record<string, string>> = {
-  'people and creatures': 'kiosk friend friends man men mate boy boys kid kids coach father crowd dad driver child crew team mother family guest person steward neighbour group rival gang partner passenger stranger others fan fans club people ones band',
-  'places and what is built into them': 'corner table wall door doors window bus street gate gates seat seats ground hall room stand counter chair chairs pitch bench road drawer fence car rail stop kitchen stairs shelf terrace roof square van floor fridge yard cupboard flat desk rows row stall station shop school home workshop bar barrier hook bed doorway shutter touchline place spot side front top middle edge end stop bell board clock steps step queue case frame glass address',
-  'time and the match': 'life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set',
-  'hands, faces, sleeves': 'hand hands finger thumb face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold',
-  'words, sums and feelings': 'way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
+  'people and creatures': 'drummer kiosk friend friends man men mate boy boys kid kids coach father crowd dad driver child crew team mother family guest person steward neighbour group rival gang partner passenger stranger others fan fans club people ones band',
+  'places and what is built into them': 'corridor bottom hole corner table wall door doors window bus street gate gates seat seats ground hall room stand counter chair chairs pitch bench road drawer fence car rail stop kitchen stairs shelf terrace roof square van floor fridge yard cupboard flat desk rows row stall station shop school home workshop bar barrier hook bed doorway shutter touchline place spot side front top middle edge end stop bell board clock steps step queue case frame glass address',
+  'time and the match': 'age days year rain lights life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set',
+  'hands, faces, sleeves': 'foot hand hands finger thumb mouth face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold',
+  'words, sums and feelings': 'message move way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
   // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got)
   'the same word for something else': 'box ring ticket screen',
   'describing the word after it': 'one first old own whole last other back same next second of new is small little long more big was away wrong two empty right real short good third left different far best older late young only open hundred isn’t slow spare few full goes ordinary bare till to for in on by and the you at too times folded money a',
@@ -171,13 +198,14 @@ export const countOf = (r: Report): Record<How, number> => Object.fromEntries(HO
 const cell = (n: number) => (n ? String(n) : '·')
 /** why a word is still alone: where its line is printed */
 const WHY: readonly [RegExp, string, string][] = [
-  [/^game /, 'the words of the mini-games', 'A line inside a game names a thing the game is not about (a coat, a ring that fills). The game itself is the picture.'],
-  [/^mission /, 'missions', 'The line is a title, a second thing on a card that already shows one, or a hint. One thing is drawn for each line of a card.'],
+  [/^(story\.(giver|track)|hood\.cb) /, 'never printed', 'What a person wants, does with his hands and is like, and the note that ties two clubs\' nights: written for whoever directs the scene. The player never reads it.'],
+  [/^game /, 'the words of the mini-games', 'What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed.'],
+  [/^mission /, 'missions', 'The line is a title, a hint, or a second and third thing in one sentence. One thing is drawn for each line, two at most on a card.'],
   [/^drama /, 'dramas', 'The same: a title, or a shout whose bubble holds nothing.'],
-  [/^hood\.(scene|cb) /, 'street scenes and first meetings', 'What he answers after the choice is a line over the street, with no card to put a thing on.'],
-  [/^feel\./, 'his own voice', 'A line over the street or on the card\'s edge. Words only, by design.'],
-  [/^story\.(narr|entry|end|heist|play|call) /, 'told over a film, the way in, the ending, the plan', 'The film, the matchday or the plan\'s own card is the picture; no thing is drawn beside the words.'],
-  [/./, 'the rest', 'First-visit lines of a place, clues, givers, tracks: a word on a banner made from text, not from a key.'],
+  [/^hood\.scene /, 'street scenes', 'A title, or a second thing in the sentence beside the one that is drawn.'],
+  [/^feel\./, 'his own voice', 'A second thing in the sentence, or a line on the edge of a card.'],
+  [/^story\.(narr|entry|end|heist|play|call) /, 'told over a film, the way in, the ending, the plan', 'A second thing in the sentence, or a button.'],
+  [/./, 'the rest', 'Buttons, and a second thing in one line.'],
 ]
 export function page(r: Report): string {
   const now = countOf(r), pct = (n: number) => `${Math.round(n / r.pairs.length * 100)}%`, open = r.pairs.filter(p => p.how === 'nothing')
@@ -189,7 +217,7 @@ export function page(r: Report): string {
     `${r.lines} story lines read, ${r.naming} name a thing a hand could hold, in ${r.nodes} nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: ${r.pairs.length}.`, '',
     '| carried by | before 24.12.2026 | now |', '|---|---|---|',
     `| an object drawn on the glass | ${r.before.object} | ${now.object} (${pct(now.object)}) |`, `| the mini-game that is about it | ${r.before.act} | ${now.act} (${pct(now.act)}) |`, `| a model in the room, or in the street | ${r.before.model} | ${now.model} (${pct(now.model)}) |`, `| **nothing, the word alone** | ${r.before.nothing} | **${now.nothing} (${pct(now.nothing)})** |`, '',
-    'A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once.', '',
+    'A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad\'s list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.', '',
     `## What he keeps: ${r.keeps.length} things, ${r.items.length} he carries`, '', 'Every one has its own row. `nothing` is a thing the sentence itself says is not an object (a promise, a name).', '',
     '| drawn as | how many | which |', '|---|---|---|', ...[...looks].sort((a, b) => b[1].length - a[1].length).map(([l, ids]) => `| ${l} | ${ids.length} | ${ids.slice(0, 6).join(', ')}${ids.length > 6 ? ' …' : ''} |`), '',
     '## Still a word alone', '', '| where | count | why |', '|---|---|---|', ...groups.map(g => `| ${g.name} | ${g.mine.length} | ${g.why} |`), '',

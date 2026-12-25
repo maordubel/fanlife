@@ -19,6 +19,7 @@ import {accept, ahead, endDay, isFinished, missionById, newLife, nextMissions, r
 import {beatsAfter, newPlay, startAt, storyTalk} from '@/lib/life/hood/story/play'
 import {CORE, expired, isCore, isElective} from '@/lib/life/hood/story/order'
 import {CHAPTERS, CHAPTERS_LATE} from '@/lib/life/hood/story/script'
+import {LIFE_MISSIONS} from '@/lib/life/hood/story/stages'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {remembered} from '@/lib/life/hood/story/remember'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
@@ -156,6 +157,8 @@ describe('the order of a life · seeded lives', {timeout: 300_000}, () => {
 
   it('every bridge beat and every chapter card has its words', () => {
     for (const id of Object.keys(BRIDGES)) { expect(missionById(id), id).toBeTruthy(); expect(word(bridgeKey(id)!), id).toBe(true); expect(word(`story.entry.how.${BRIDGES[id]}`)).toBe(true) }
+    // no chapter of the life, from the first morning to the last, opens without the thing that leads to it
+    expect(LIFE_MISSIONS.filter(m => (m.kind === 'main' || isCore(m.id)) && !bridgeKey(m.id)).map(m => m.id)).toEqual([])
     expect(newlyOpen(['a'], ['a', 'f01-drawer', 'zzz'])).toEqual(['f01-drawer'])
     for (const k of ['story.entry.stamp.full', 'story.entry.stamp.year', 'story.entry.stamp.town', 'story.entry.stamp.age', 'story.entry.prev.kicker', 'story.entry.prev.line', 'story.entry.prev.now', 'story.entry.prev.go', 'story.entry.life.title', 'story.entry.life.none', 'story.entry.call', 'story.entry.hint.done']) expect(word(k), k).toBe(true)
     // no date, score or club in the entry's own words

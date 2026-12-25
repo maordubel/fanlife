@@ -1,5 +1,479 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+## Age 58
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 58 · The plan on the fridge `f30-tickets`
+
+*Shared chapter · Adult · given by Kostas at Home · any day · 18:10 (sunset)*
+
+**Open when:** after “The page left open”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Kostas gives it: “One more big match, and this time somebody has to plan it. Whose evening is it?”
+- **What changes:** keeps “The plan” in the Box · the life remembers `script:F30:pace` = everyone (when the life remembers `script:F30:way` = easy) · the life remembers `script:F30:pace` = child-led (when the life remembers `script:F30:way` = shared) · Kostas +1 (bond)
+- **Playable action:** He plays “The real one”: Find the real shirt. Before it: talk to Kostas.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), the gold hour, 18:10. Slate: on Θεοφάνους · the gold hour · 18:10.
+- **Blocking:** Kostas at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Dad can’t do steps. The young ones can’t do slow. You can’t find your…”). During “The real one” the camera does not move: precision input.
+- **Important prop:** The plan
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** The direct way, if it suits all → no line: the aftermath card says it · Pay for the easier way → no line: the aftermath card says it · Let someone else lead a part → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “One more big match, and this time somebody has to plan it. Whose evening is it?” · need: Kostas asks it · collision “Dad can’t do steps. The young ones can’t do slow. You can’t find your glasses. Which way?” · approaches: 1 step in the first way · play: The real one: Find the real shirt · complication: The direct way, if it suits all / Pay for the easier way / Let someone else lead a part · payoff the aftermath card · aftermath: keeps “The plan” in the Box · the life remembers `script:F30:pace` = everyone (when the life remembers `script:F30:way` = easy) · the life remembers `script:F30:pace` = child-led (when the life remembers `script:F30:way` = shared) · Kostas +1 (bond)
+
+**The offer**
+
+> **Kostas:** “One more big match, and this time somebody has to plan it. Whose evening is it?”
+
+- If he comes back while it is open — Kostas: “The kitchen. One big match, and it needs one plan.”
+- When it is done — Kostas: “Last time you planned it, we saw the second half.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Invite someone into the plan** `invite`
+   1. Talk to Kostas (The corner): Kostas: “Bring the old shirt. Make sure it’s the real one.”
+      - **Mini-game on this line:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle.
+   - **What this way changes:** the life remembers `script:F30:plan` = invite · Kostas +2 (bond)
+
+2. **A whole evening at home** `home`
+   1. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+   2. Talk to Kostas (The corner): Kostas: “An evening in. Count what’s in the jar first.”
+      - **Mini-game on this line:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
+   - **What this way changes:** the life remembers `script:F30:plan` = home · +2 coins
+
+3. **An evening for yourself** `self`
+   1. Talk to Vangelis (Kiosk corner): Vangelis: “Your own way, then. The last one that gets you there is at the corner. Run.”
+      - **Mini-game on this line:** “Run for the bus” (`last-bus`) — Run. Catch the bus before it goes. How: Hold to sprint. Let go to breathe. Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on.
+   - **What this way changes:** the life remembers `script:F30:plan` = self
+
+**The turn (told as it happens, after his first step)**
+
+> “Dad can’t do steps. The young ones can’t do slow. You can’t find your glasses. Which way?”
+
+- **The direct way, if it suits all** `direct` → the life remembers `script:F30:way` = direct · Dad -1 (bond)
+- **Pay for the easier way** `easy` → the life remembers `script:F30:way` = easy · -4 coins · Dad +1 (bond)
+- **Let someone else lead a part** `lead` → the life remembers `script:F30:way` = shared · The little one +2 (bond)
+
+**The last word (on the last step, asked by Kostas)**
+
+> “At the wardrobe: what do you take?”
+
+- **Wear something with a history** `wear` → the life remembers `script:F30:take` = worn
+- **A small thing to show someone** `show` → the life remembers `script:F30:take` = carried · Kostas +1 (bond)
+- **Go without a keepsake** `none` → the life remembers `script:F30:take` = none
+
+**The one last step every way ends on:** Talk to Kostas (The corner): Kostas: “Then it’s settled.”
+
+**Aftermath**
+
+> The plan is on the fridge. One more big match, and it is yours.
+
+- **What is true afterwards, whatever he chose:** keeps “The plan” in the Box · the life remembers `script:F30:pace` = everyone (when the life remembers `script:F30:way` = easy) · the life remembers `script:F30:pace` = child-led (when the life remembers `script:F30:way` = shared) · Kostas +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f30-tickets`: “A clean page on the fridge, and a pen on a string beside it. Nobody has dared yet.”
+
+### Age 58 · Two seats, one dinosaur `m24-two-tickets`
+
+*Small job · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Open when:** the life remembers `script:F12:done`; not after “The road home”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
+- **Who wants what:** Dad gives it: “Europe? At my age? They let dinosaurs through?”
+- **What changes:** keeps “Two tickets, side by side” in the Box
+- **Playable action:** He plays “Written or spoken”: Sort every card by the rule. Before it: talk to Vangelis.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), the gold hour, 18:10. Slate: on Θεοφάνους · the gold hour · 18:10.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The tunnel. Floodlights ahead. He breathes in.”). During “Written or spoken” the camera does not move: precision input.
+- **Important prop:** Two tickets, side by side
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Step out at his pace → no line: the aftermath card says it · Go first and wave him on → no line: the aftermath card says it · Let your host lead the way → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Europe? At my age? They let dinosaurs through?” · need: Dad asks it · collision “The tunnel. Floodlights ahead. He breathes in.” · approaches: 1 step in the first way · play: Written or spoken: Sort every card by the rule · complication: Step out at his pace / Go first and wave him on / Let your host lead the way · payoff the aftermath card · aftermath: keeps “Two tickets, side by side” in the Box
+
+**The offer**
+
+> **Dad:** “Europe? At my age? They let dinosaurs through?”
+
+- If he comes back while it is open — Dad: “The tickets. Two, side by side.”
+- When it is done — Dad: “Same smell. Exactly the same.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Get two seats together at the window** `window`
+   1. Talk to Vangelis (Kiosk corner): Vangelis: “Two. Together. Aisle for him.”
+      - **Mini-game on this line:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead.
+   - **What this way changes:** the life remembers `script:F30:tickets` = window
+
+2. **Knock on his door with the tickets** `knock`
+   1. Talk to Dad (Home): Dad: “Two tickets. You and me.”
+   2. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
+   - **What this way changes:** the life remembers `script:F30:tickets` = knocked · Dad +1 (bond)
+
+3. **Ring the friend in their town** `host` — open when: the life remembers `script:F16:host`
+   1. Talk to Foteini (Home): Foteini: “My door’s open. Bring your father.”
+      - **Mini-game on this line:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together.
+   2. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+   - **What this way changes:** the life remembers `script:F31:host` = greeted · Foteini +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “The tunnel. Floodlights ahead. He breathes in.”
+
+- **Step out at his pace** `his-pace` → the life remembers `script:F31:tunnel` = his-pace · Dad +1 (bond)
+- **Go first and wave him on** `early` → the life remembers `script:F31:tunnel` = early
+- **Let your host lead the way** `the-host` → the life remembers `script:F31:tunnel` = with-host
+
+**The last word (on the last step)**
+
+> “At the rail he waits for your nod.”
+
+- **Give him the nod for the song** `the-nod` → the life remembers `script:F32:end` = chant · Dad +2 (bond)
+- **Hand him one last keepsake** `keepsake` → the life remembers `script:F32:end` = keepsake · the last keepsake is held by Dad
+- **Just walk back out together** `walk` → the life remembers `script:F32:end` = walk · Dad +1 (bond)
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Go on. Give me the cue.”
+
+**Aftermath**
+
+> He carried you to the first. You took him to this one.
+
+- **What is true afterwards, whatever he chose:** keeps “Two tickets, side by side” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.mem.card.m24-two-tickets.clean`: “Sorted at the window, no slips.”
+- `story.mem.card.m24-two-tickets.part`: “A slip at the window. Sorted in the end.”
+
+---
+
+## Age 60
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 60 · The evening we chose `f31-chosen`
+
+*Shared chapter · Adult · given by Kostas at The ground · matchday · 16:50 (afternoon)*
+
+**Open when:** after “The plan on the fridge”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off; urgency. A shared chapter of every life.
+- **Who wants what:** Kostas gives it: “This is the match we picked. All of us, one gate, one song. You lead or I do?”
+- **What changes:** keeps “The evening we chose” in the Box
+- **Playable action:** He plays “Start the song”: Start it in your row, and bring the end with you. Before it: fetch ticket at Home → talk to Kostas → reach The ground.
+- **Establishing shot:** Wide on The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου), afternoon, 16:50. Slate: Apostolos Nikolaidis Stadium on Π. Κυριάκου · afternoon · 16:50.
+- **Blocking:** Kostas at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The song starts, and all of them are looking at the pitch. You are lo…”). During “Start the song” the camera does not move: precision input.
+- **Important prop:** The evening we chose · ticket
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Stay inside it, with them → no line: the aftermath card says it · Capture one thing → no line: the aftermath card says it · Step away if you need to → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “This is the match we picked. All of us, one gate, one song. You lead or I do?” · need: Kostas asks it · collision “The song starts, and all of them are looking at the pitch. You are looking at them.” · approaches: 3 steps in the first way · play: Start the song: Start it in your row, and bring the end with you · complication: Stay inside it, with them / Capture one thing / Step away if you need to · payoff the aftermath card · aftermath: keeps “The evening we chose” in the Box
+
+**The offer**
+
+> **Kostas:** “This is the match we picked. All of us, one gate, one song. You lead or I do?”
+
+- If he comes back while it is open — Kostas: “The ground. The evening we chose.”
+- When it is done — Kostas: “You picked it. Now sing.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Lead, the way you prepared** `lead`
+   1. Fetch ticket at Home — objective: “Take the tickets”
+   2. Talk to Kostas (The corner): Kostas: “Your end, your song. Start it.”
+      - **Mini-game on this line:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go.
+   3. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+   - **What this way changes:** the life remembers `script:F31:start` = led
+
+2. **Walk beside, let them choose** `beside`
+   1. Talk to Kostas (The corner): Kostas: “I’ll pick the song. You keep the time.”
+      - **Mini-game on this line:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go.
+   2. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+   - **What this way changes:** the life remembers `script:F31:start` = beside · Kostas +2 (bond)
+
+3. **Change the plan, for a real reason** `change`
+   1. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
+   - **What this way changes:** the life remembers `script:F31:start` = changed
+
+**The turn (told as it happens, after his first step)**
+
+> “The song starts, and all of them are looking at the pitch. You are looking at them.”
+
+- **Stay inside it, with them** `stay` → the life remembers `script:F31:during` = stayed · Kostas +2 (bond)
+- **Capture one thing** `record` → the life remembers `script:F31:during` = captured
+- **Step away if you need to** `step` → the life remembers `script:F31:during` = stepped
+
+**The last word (on the last step, asked by Kostas)**
+
+> “Back in the kitchen, the radio on. Who do you tell?”
+
+- **Someone close and awake** `call` → the life remembers `script:F31:told` = called · Kostas +1 (bond)
+- **Whoever is here** `here` → the life remembers `script:F31:told` = here · Kostas +2 (bond)
+- **Keep it to yourself** `self` → the life remembers `script:F31:told` = kept
+
+**The one last step every way ends on:** Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+
+**Aftermath**
+
+> The match you chose, and the ones who came.
+
+- **What is true afterwards, whatever he chose:** keeps “The evening we chose” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f31-chosen`: “Kostas has put a cross on the fixture list. Only one.”
+- `story.m.f31-chosen.offer.child-led`: “They want to lead again. Do you let them?”
+- `story.m.f31-chosen.offer.everyone`: “Easy way again, so all of us make it. You lead or I do?”
+
+### Age 60 · The road home `f32-road`
+
+*Shared chapter · Adult · given by Kostas at The ground · any day · 17:30 (sunset)*
+
+**Open when:** after “The evening we chose”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Kostas gives it: “Walking back? Same road as always.”
+- **What changes:** keeps “The road home” in the Box · the life remembers `script:F32:carried` = handed-on (when the life remembers `script:F32:stay` = handed) · the life remembers `script:F32:carried` = kept (when the life remembers `script:F32:stay` = kept) · Kostas +1 (bond)
+- **Playable action:** He plays “The encore”: Press on the line. Before it: talk to Kostas → reach Home.
+- **Establishing shot:** Wide on The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου), the gold hour, 17:30. Slate: Apostolos Nikolaidis Stadium on Π. Κυριάκου · the gold hour · 17:30.
+- **Blocking:** Kostas at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At home, the things on the shelf. What stays with whom?”). During “The encore” the camera does not move: precision input.
+- **Important prop:** The road home
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Keep it, no need to pass it all on → no line: the aftermath card says it · Offer it to someone who wants it → no line: the aftermath card says it · Tell it, or not, without an object → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “Walking back? Same road as always.” · need: Kostas asks it · collision “At home, the things on the shelf. What stays with whom?” · approaches: 2 steps in the first way · play: The encore: Press on the line · complication: Keep it, no need to pass it all on / Offer it to someone who wants it / Tell it, or not, without an object · payoff the aftermath card · aftermath: keeps “The road home” in the Box · the life remembers `script:F32:carried` = handed-on (when the life remembers `script:F32:stay` = handed) · the life remembers `script:F32:carried` = kept (when the life remembers `script:F32:stay` = kept) · Kostas +1 (bond)
+
+**The offer**
+
+> **Kostas:** “Walking back? Same road as always.”
+
+- If he comes back while it is open — Kostas: “The road home.”
+- When it is done — Kostas: “Goodnight. Tomorrow you’re on my side.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Lead, the way you know** `lead`
+   1. Talk to Kostas (The corner): Kostas: “Lead the song on the way, then. We’ll answer.”
+      - **Mini-game on this line:** “The encore” (`encore-beat`) — Press on the line. How: Press as the note hits the line. Hold to its end. Each note has a different length. Start as it meets the line, keep pressing and lift your finger at its tail.
+   2. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+   - **What this way changes:** the life remembers `script:F32:way` = led
+
+2. **Let the other choose** `let`
+   1. Talk to Kostas (The corner): Kostas: “You choose. I’ve chosen enough roads.”
+   2. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
+   - **What this way changes:** the life remembers `script:F32:way` = let · Kostas +2 (bond)
+
+3. **Stay a moment longer** `linger`
+   1. Go to The pitch (Αθλητικό Κέντρο ΟΝΑ Δήμος Αθηναίων on Μοσχοβίτη) — objective: “To the pitch”
+   2. Talk to Kostas (The corner): Kostas: “The chalk squares are still on the old wall. One more go?”
+      - **Mini-game on this line:** “The wall” (`penalty-wall`) — One touch each, off the wall. How: Flick when the ball is at your foot. One touch each. The ball leaves the way your finger went: wide makes him run, the chalk square is a point by itself. First to five.
+   - **What this way changes:** the life remembers `script:F32:way` = lingered
+
+**The turn (told as it happens, after his first step)**
+
+> “At home, the things on the shelf. What stays with whom?”
+
+- **Keep it, no need to pass it all on** `keep` → the life remembers `script:F32:stay` = kept · The little one -1 (bond)
+- **Offer it to someone who wants it** `offer` → the life remembers `script:F32:stay` = handed · Kostas +2 (bond) · The little one +1 (bond)
+- **Tell it, or not, without an object** `tell` → the life remembers `script:F32:stay` = told · The little one +1 (bond)
+
+**The last word (on the last step, asked by Kostas)**
+
+> “One more Saturday, at the window.”
+
+- **Choose something to tell** `tell` → the life remembers `script:F32:end` = told · Kostas +2 (bond)
+- **Keep it private** `private` → the life remembers `script:F32:end` = private
+- **Look once more at what you gathered** `look` → the life remembers `script:F32:end` = looked
+
+**The one last step every way ends on:** Talk to Kostas (The corner): Kostas: “Home. Same door as always.”
+
+**Aftermath**
+
+> He walks the last stretch backwards, still talking. He did that at six.
+
+- **What is true afterwards, whatever he chose:** keeps “The road home” in the Box · the life remembers `script:F32:carried` = handed-on (when the life remembers `script:F32:stay` = handed) · the life remembers `script:F32:carried` = kept (when the life remembers `script:F32:stay` = kept) · Kostas +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f32-road`: “The lights at the ground go off, bank by bank.”
+
+### Age 60 · Two away tickets `last-knock`
+
+*Shared chapter · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Open when:** after “The road home”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Dad gives it: “Somebody at the door. Oh. It’s you.”
+- **What changes:** keeps “Two away tickets” in the Box
+- **Playable action:** He plays “Written or spoken”: Sort every card by the rule. Before it: reach Home.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), the gold hour, 18:10. Slate: on Θεοφάνους · the gold hour · 18:10.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Saturday is somebody’s job too. Who covers yours?”). During “Written or spoken” the camera does not move: precision input.
+- **Important prop:** Two away tickets
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Ask someone to cover for you → no line: the aftermath card says it · Take the day, and pay for it → no line: the aftermath card says it · Nothing to cover. Pack a sandwich → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Somebody at the door. Oh. It’s you.” · need: Dad asks it · collision “Saturday is somebody’s job too. Who covers yours?” · approaches: 1 step in the first way · play: Written or spoken: Sort every card by the rule · complication: Ask someone to cover for you / Take the day, and pay for it / Nothing to cover. Pack a sandwich · payoff the aftermath card · aftermath: keeps “Two away tickets” in the Box
+
+**The offer**
+
+> **Dad:** “Somebody at the door. Oh. It’s you.”
+
+- If he comes back while it is open — Dad: “Knock again. He’s putting his coat on.”
+- When it is done — Dad: “Good shoes. It’s that kind of trip.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Knock, and ask him to an away game** `knock`
+   1. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+      - **Mini-game opens here:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead. Scene: A desk with two trays and a stack of cards.
+   - **What this way changes:** the life remembers `script:LAST:asked` = close · Dad +2 (bond)
+
+2. **Wait, and knock a second time** `second-knock`
+   1. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
+   - **What this way changes:** the life remembers `script:LAST:asked` = distant · Dad +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “Saturday is somebody’s job too. Who covers yours?”
+
+- **Ask someone to cover for you** `cover` → the life remembers `script:LAST:handover` = covered · Kostas +1 (bond)
+- **Take the day, and pay for it** `own-day` → the life remembers `script:LAST:handover` = cost · -2 coins
+- **Nothing to cover. Pack a sandwich** `sandwich` → the life remembers `script:LAST:handover` = ordinary
+
+**The last word (on the last step, asked by Dad)**
+
+> “Two tickets on the table. Who holds them?”
+
+- **You hold them, this time** `hold-them` → the life remembers `script:LAST:tickets` = you · promise “the last away”: made
+- **Let him hold them** `he-holds` → the life remembers `script:LAST:tickets` = dad · the away tickets is held by Dad · promise “the last away”: made
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “What time do we leave?”
+
+**Aftermath**
+
+> “Two tickets on the table. Count them. Two.” He said it when you were eight. Tonight you say it to him.
+
+- **What is true afterwards, whatever he chose:** keeps “Two away tickets” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.last-knock`: “Dad’s door. You still knock the way he taught you: two, then one.”
+- `story.m.last-knock.offer.kept`: “Somebody at the door. Oh. It’s you. Still got everything on that shelf?”
+- `story.s.last-knock.knock`: “An away game? Bus, or the kind where they take your toothpaste?”
+- `story.s.last-knock.second`: “I heard the first one. I was finding my coat.”
+
+### Age 60 · Through the tunnel `last-away`
+
+*Shared chapter · Adult · given by Dad at Travel hub · any day · 14:00 (midday)*
+
+**Open when:** after “A seat for Dad”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Dad gives it: “Coats in front of us. Can you see?”
+- **What changes:** the life remembers `story:last-away-with-dad` — opens: “The Way Home” (the-way-home) · keeps “The last away day, with Dad” in the Box · promise “the last away”: kept (when promise “the last away”: made) · promise “bring it back”: kept (when promise “bring it back”: made)
+- **Playable action:** talk to Dad → reach Travel hub
+- **Establishing shot:** Wide on Travel hub (Alexandras/Soutsou on Αλεξάνδρας), midday, 14:00. Slate: Alexandras/Soutsou on Αλεξάνδρας · midday · 14:00.
+- **Blocking:** Dad at Travel hub; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“His hand on your arm. Listen. The crowd, under the talking. One breat…”).
+- **Important prop:** The last away day, with Dad
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Lead it → no line: the aftermath card says it · Join late → no line: the aftermath card says it · Listen, shoulder to shoulder → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Travel hub; the next person with something for him is marked.
+- **Contract (§4):** hook “Coats in front of us. Can you see?” · need: Dad asks it · collision “His hand on your arm. Listen. The crowd, under the talking. One breath, and then the firs…” · approaches: 2 steps in the first way · play: the walk and the talk of his own steps · complication: Lead it / Join late / Listen, shoulder to shoulder · payoff the aftermath card · aftermath: the life remembers `story:last-away-with-dad` — opens: “The Way Home” (the-way-home) · keeps “The last away day, with Dad” in the Box · promise “the last away”: kept (when promise “the last away”: made) · promise “bring it back”: kept (when promise “bring it back”: made)
+
+**The offer**
+
+> **Dad:** “Coats in front of us. Can you see?”
+
+- If he comes back while it is open — Dad: “Stay with me through the tunnel.”
+- When it is done — Dad: “That’s it. That’s the one.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Offer him a hand** `hand`
+   1. Talk to Dad (Home): Dad: “I was going to ask if you could see.”
+   2. Go to Travel hub (Alexandras/Soutsou on Αλεξάνδρας) — objective: “To the travel hub”
+   - **Challenge:** PLAY with his pace at Travel hub beside Dad (slow, somebody old). No clock; a weaker ending is a partial, never a mark against him.
+   - Played clean: “Step for step, his pace, all the way through.”
+   - Played in part: “You went ahead once. He caught you up, laughing.”
+   - **What this way changes:** the life remembers `script:LAST:tunnel` = hand · Dad +2 (bond)
+
+2. **Wait at his pace** `his-pace`
+   1. Talk to Dad (Home): Dad: “I’ve had longer to practise this bit.”
+      - **Mini-game on this line:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call.
+   2. Go to Travel hub (Alexandras/Soutsou on Αλεξάνδρας) — objective: “To the travel hub”
+   - **What this way changes:** the life remembers `script:LAST:tunnel` = pace · Dad +1 (bond)
+
+3. **Let a younger fan see** `the-young-one`
+   1. Go to Travel hub (Alexandras/Soutsou on Αλεξάνδρας) — objective: “To the travel hub”
+   2. Talk to Dad (Home): Dad: “Let the kid in front. We know what it looks like.”
+      - **Mini-game on this line:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Tap two fans to swap them. Put kids in front. Arrange each column from shortest in front to tallest behind. Watch for late arrivals who block someone’s view.
+   - **What this way changes:** the life remembers `script:LAST:tunnel` = gave-the-view · reputation +1
+
+**The turn (told as it happens, after his first step)**
+
+> “His hand on your arm. Listen. The crowd, under the talking. One breath, and then the first chant.”
+
+- **Lead it** `lead` → the life remembers `script:LAST:chant` = led
+- **Join late** `late` → the life remembers `script:LAST:chant` = late
+- **Listen, shoulder to shoulder** `listen` → the life remembers `script:LAST:chant` = listened · Dad +1 (bond)
+
+**The last word (on the last step, asked by Dad)**
+
+> “After, a table, a cup of tea. Who was there?”
+
+- **Write both names** `names` → the life remembers `script:LAST:table` = names
+- **Give him the ticket** `give-ticket` → the life remembers `script:LAST:table` = ticket-given · the the last ticket is held by Dad · Dad +1 (bond)
+- **Leave it in your pocket** `pocket` → the life remembers `script:LAST:table` = pocket · keeps “The last ticket” in the Box
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “My first, I remember the shoulders. Yours, I remember your hand. This one, I’m keeping all of it.”
+
+**Aftermath**
+
+> On the way back he sleeps on your shoulder, snoring. His scarf goes round him twice now. You don’t move till the last stop.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:last-away-with-dad` — opens: “The Way Home” (the-way-home) · keeps “The last away day, with Dad” in the Box · promise “the last away”: kept (when promise “the last away”: made) · promise “bring it back”: kept (when promise “bring it back”: made)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.last-away`: “A tunnel, and a wall of coats. This time you are the tall one.”
+
 ### Age 60 · The Way Home `the-way-home`
 
 *Chapter · Adult · given by Kostas at The ground · any day · 17:30 (sunset)*
@@ -62,6 +536,7 @@
 
 **Every other line of this scene (variants the life chooses by what it remembers)**
 
+- `story.entry.bridge.the-way-home`: “The same road. It has got longer, or you have got slower.”
 - `story.gold.the-way-home.stop-at-the-corner`: “You stopped at the corner. The kid waiting there asked me who you were. I told him.”
 - `story.gold.the-way-home.straight-home`: “You nodded and walked on. He’ll wait for somebody else. That’s what the corner is for.”
 - `story.m.the-way-home.offer.given`: “The youngest locked up last night. Walk back with me, the old way.”
@@ -18996,7 +19471,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.canon.cb.bus`: “Last cup, you were on the 18:30 with a banner on your knees.”
 - `story.canon.cb.dads-set`: “Dad watched basketball once, for you. He hasn’t mentioned it. He hasn’t forgotten.”
 - `story.canon.cb.his-hand`: “Four days ago he held on past the whistle. He hasn’t really let go.”
-- `story.canon.cb.note`: “Efi still has your signed note. Folded in four, in his coat.”
+- `story.canon.cb.note`: “Ilias still has your signed note. Folded in four, in his coat.”
 - `story.canon.cb.ofir`: “Ofir still asks what your face looked like that night.”
 - `story.canon.cb.radio`: “Last final, a small radio far away, and the cup still came home. This one you’ll see.”
 - `story.canon.cb.second-half`: “Last cup you came in at the second half. Not this time.”
@@ -19072,7 +19547,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.hint.walk.keys`: “WASD to walk. Dad is waiting.”
 - `story.entry.hint.walk.touch`: “Move the circle to walk. Dad is waiting.”
 - `story.entry.how.dad`: “Dad”
+- `story.entry.how.home`: “At home”
 - `story.entry.how.mate`: “Your mate”
+- `story.entry.how.mobile`: “Your phone”
 - `story.entry.how.mum`: “Mum”
 - `story.entry.how.note`: “A note on the table”
 - `story.entry.how.paper`: “The paper”
@@ -19091,6 +19568,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.room.door`: “Marios’s room”
 - `story.entry.stamp.age`: “Age [age]”
 - `story.entry.stamp.full`: “Age [age] · [year] · Athens”
+- `story.entry.stamp.night`: “The year is [year] · Athens”
+- `story.entry.stamp.night.bare`: “The year is [year]”
 - `story.entry.stamp.town`: “Age [age] · Athens”
 - `story.entry.stamp.year`: “Age [age] · [year]”
 - `story.entry.who.age`: “Age [age]”
@@ -19103,7 +19582,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.giver`
 
 - `story.giver.adam.voice`: “Today, not tomorrow. Tomorrow is for excuses.”
-- `story.giver.alex.voice`: “Another city, the same feeling. Ring me when you land.”
+- `story.giver.alex.voice`: “Is it the football again?”
 - `story.giver.amit.voice`: “Check it twice. Print it once.”
 - `story.giver.asaf.voice`: “The gate opens at five. We’re there at three.”
 - `story.giver.barry.voice`: “Two steps up, left of the post. Mine since before you were born.”
@@ -19120,7 +19599,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.giver.dad.tic`: “He folds the paper open at the fixtures before he says good morning.”
 - `story.giver.dad.voice`: “Same step. Don’t be late: it’s rude to the team.”
 - `story.giver.dad.want`: “One more season on the same step, with you beside him.”
-- `story.giver.dor.voice`: “I kept the first leaflet. I keep everything.”
+- `story.giver.dor.voice`: “I wrote a page. You read the headline.”
 - `story.giver.efi.voice`: “Last one out stacks the chairs. Today that’s you.”
 - `story.giver.fan-azoulay.voice`: “Eat. You can hate us on a full stomach.”
 - `story.giver.fan-erez-haifa.voice`: “Nice season. For you.”
@@ -19137,33 +19616,32 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.giver.mate.want`: “To be the one who found the way in first.”
 - `story.giver.melamed.voice`: “Feel it in your chest first. Then hit it.”
 - `story.giver.melanie.voice`: “My evening counts too. Ask me what it is.”
-- `story.giver.metuki.voice`: “Not on my list? Then you’re walking.”
+- `story.giver.metuki.voice`: “No problem. I’ll worry meanwhile.”
 - `story.giver.michal.voice`: “Nothing closes while I’ve got the key.”
 - `story.giver.neighbour.tic`: “Waters the plant on the landing whether it needs it or not.”
-- `story.giver.neighbour.voice`: “I’m not nosy. The walls are thin.”
+- `story.giver.neighbour.voice`: “It’s not nosiness. The walls are thin.”
 - `story.giver.neighbour.want`: “A quiet stairwell on matchday.”
 - `story.giver.neta-katamin.voice`: “The bass is the floor. Everybody else stands on it.”
-- `story.giver.nico.voice`: “On my side of the border, you are my guest.”
+- `story.giver.nico.voice`: “I wasn’t ready either.”
 - `story.giver.organiser.voice`: “Name on the list, money in the envelope, seat on the bus.”
 - `story.giver.rachel.voice`: “Eat first. Then go and save the world.”
 - `story.giver.roma.voice`: “My city, my door. You get the good sofa.”
-- `story.giver.shlomi-tattoo.voice`: “See this? Ink never loses.”
-- `story.giver.soko.voice`: “If nobody writes it down, it didn’t happen.”
-- `story.giver.tamar.voice`: “Tell me one thing that isn’t football. Just one.”
-- `story.giver.teacher.voice`: “Homework first. Then the match.”
+- `story.giver.soko.voice`: “Later. I’m writing down ‘later’.”
+- `story.giver.tamar.voice`: “You read the end first?”
+- `story.giver.teacher.voice`: “Interesting. You said that yesterday.”
 - `story.giver.uli.voice`: “I drive, you read the signs, nobody touches the radio.”
 - `story.giver.usher.voice`: “Row, seat, smile. Next.”
 - `story.giver.vendor.voice`: “Hot, cold, cheap. Pick two.”
 - `story.giver.veteran.voice`: “I’ve seen worse. I’ve seen better. I came anyway.”
-- `story.giver.yaron.voice`: “I’ll drive. You bring the sandwiches.”
+- `story.giver.yaron.voice`: “I don’t swap shifts.”
 - `story.giver.yevgeny.voice`: “Nobody sits. Not for ninety minutes, not for anything.”
-- `story.giver.yonatan.voice`: “Ten minutes. No football. I’ve got a song.”
-- `story.giver.yosef.voice`: “One voice first. Then the whole end.”
+- `story.giver.yonatan.voice`: “One earphone. Ten minutes.”
+- `story.giver.yosef.voice`: “If I stop, do you carry on?”
 
 ### `story.gold`
 
 - `story.gold.flag.alone-first-gate`: “You went through the gate alone at eight. Today you led somebody else to it.”
-- `story.gold.flag.bet-azoulay`: “Azoulay paid the bet: a coffee and a nod, in front of his own lot.”
+- `story.gold.flag.bet-azoulay`: “The other lot’s man paid the bet: a coffee, in front of his own.”
 - `story.gold.flag.bus-away.gave`: “The one you gave your away seat to, years back, is on this bus too. He has kept the seat beside him empty.”
 - `story.gold.flag.bus-away.owed`: “The big man who made up your fare is on the list. You square it, in ink, before anyone sits down.”
 - `story.gold.flag.bus-cup.seat`: “Your first morning tomorrow. You paid for a seat on the cup bus once: this one’s free. Be at the corner early.”
@@ -19175,16 +19653,16 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.gold.flag.drive-guessed`: “You guessed the signs at the theory. The examiner didn’t. One more lesson, and learn them this time.”
 - `story.gold.flag.drive-lessons`: “Three lessons, and you still check the mirror twice. Good. Eight o’clock. Wear a shirt with a collar.”
 - `story.gold.flag.drive-theory-passed`: “The theory pass is in your pocket, folded in four. The examiner asks for it and you have it.”
-- `story.gold.flag.gate-end.new`: “You buy your own seat at your friends’ end. Barry would have shrugged and come along.”
-- `story.gold.flag.gate-end.old`: “You buy your own seat at Barry’s end, two steps up from where he stood.”
-- `story.gold.flag.helps-organiser`: “Michel keeps you the seat by the door: the helper’s seat.”
-- `story.gold.flag.list-first.gap`: “There is still a gap at the top of Soko’s list, where your name would be. He leaves it.”
-- `story.gold.flag.list-first.written`: “Your name is first on Soko’s list. The others ask you how.”
+- `story.gold.flag.gate-end.new`: “You buy your own seat at your friends’ end. The old man would have shrugged and come along.”
+- `story.gold.flag.gate-end.old`: “You buy your own seat at the old man’s end, two steps up from where he stood.”
+- `story.gold.flag.helps-organiser`: “The man with the list keeps you the seat by the door: the helper’s seat.”
+- `story.gold.flag.list-first.gap`: “There is still a gap at the top of the list, where your name would be. Nobody fills it.”
+- `story.gold.flag.list-first.written`: “Your name is first on the list. The others ask you how.”
 - `story.gold.flag.list-minibus`: “The minibus names you kept: Kostas’s is on every trip, in your handwriting.”
 - `story.gold.flag.owe-crew`: “Remember when coins came over the heads for you? You still owe the crew for that ticket. There’s a kid at the coach door now. Short.”
 - `story.gold.flag.owe-group`: “Remember the pot the group passed you? There’s a kid at the coach door now, short. Your turn to pass it.”
-- `story.gold.flag.photo-names`: “Soko’s photo from the trips, the names written on the back: you show the little one which name is yours.”
-- `story.gold.flag.proof-witness`: “Soko still has you down as a witness. In his book, you saw it.”
+- `story.gold.flag.photo-names`: “The photo from the trips, the names written on the back: you show the little one which name is yours.”
+- `story.gold.flag.proof-witness`: “The record keeper still has you down as a witness. In his book, you saw it.”
 - `story.gold.flag.ring-home`: “You ring home from the kiosk phone, as she asked. Mum picks up on the first ring.”
 - `story.gold.flag.scarf-abroad`: “My cupboard is too full and the top shelf is too high for me now. The scarf you gave away over the border isn’t in it. Good. Come and take what is yours.”
 
@@ -19752,11 +20230,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.narr.age-jump.man.1`: “And then I was the one getting up early on a Saturday to wake someone.”
 - `story.narr.age-jump.man.2`: “Dad got slower. The walk to the ground got longer. We never took a shortcut.”
 - `story.narr.age-jump.man.3`: “Time is a funny thing in a stand. It stops for ninety minutes and then it runs.”
-- `story.narr.age-jump.teen.1`: “Then I was sixteen, and everything was very serious.”
+- `story.narr.age-jump.teen.1`: “Then I was [age], and everything was very serious.”
 - `story.narr.age-jump.teen.2`: “Somewhere in there my voice broke. Mostly in the stands.”
 - `story.narr.age-jump.teen.3`: “The shirt fit. The boy inside it didn’t, yet.”
 - `story.narr.age-jump.young.1`: “Then the years started going faster. Nobody warns you about that.”
-- `story.narr.age-jump.young.2`: “I left home, mostly. Saturdays didn’t.”
+- `story.narr.age-jump.young.2`: “I grew up, mostly. Saturdays didn’t.”
 - `story.narr.age-jump.young.3`: “Work, rent, the bus. And in between, the club.”
 - `story.narr.dial-to-floodlight.1`: “The lights came on over the roofs, and the whole street turned its head.”
 - `story.narr.dial-to-floodlight.2`: “From our window you could see the floodlights. That was enough to know where to go.”

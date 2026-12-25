@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
     // budget (the deployment was paused on 10.11.2026). Aggressive scrapers that send no visitors are refused outright.
     rules: [
       { userAgent: '*', allow: '/', disallow: ['/qa/', '/master/', '/api/', '/*?'] },
-      { userAgent: ['Bytespider', 'PetalBot', 'CCBot', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot'], disallow: '/' },
+      { userAgent: ['Bytespider', 'PetalBot', 'CCBot', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'SERankingBacklinksBot'], disallow: '/' },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-392 models. 91 of them are named by no file of the game's code: the first place to look for something new.
+401 models. 91 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -135,7 +135,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
-| `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +13 |
+| `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +14 |
 | `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +16 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
 | `scans/ath/ath-graffiti-row` | place, scan, graffiti, row | any | panathinaikos | 17987 | 398 | 30.44 · 7.06 · 4.54 | scans |
@@ -194,6 +194,15 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
+| `products/coach-ticket` | ticket, coach, bus, away day, dad, SIX O’CLOCK | 1978– | every club | 32 | 10 | 0.15 · 0.01 · 0.06 | products |
+| `products/gate5-seeds` | sunflower seeds, bag, snack, terrace, kiosk, GATE 5 | 1978– | every club | 500 | 24 | 0.12 · 0.2 · 0.11 | products, hallBowl |
+| `products/kol-tin` | throat sweets, tin, gift, singing, KOL | 1978– | every club | 332 | 21 | 0.09 · 0.02 · 0.06 | products, hallBowl |
+| `products/leah-bottle` | bottle, soft drink, drink, kiosk, bench, LEAH | 1978– | every club | 1964 | 61 | 0.07 · 0.19 · 0.07 | products, hallBowl |
+| `products/leah-crate` | crate, bottles, soft drink, kiosk, bench, carry, LEAH | 1978– | every club | 2272 | 111 | 0.4 · 0.2 · 0.3 | products |
+| `products/lucky-box` | shirt, box, gift, superstition, LUCKY | 1978– | every club | 12 | 10 | 0.26 · 0.34 · 0.04 | products |
+| `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, hallBowl |
+| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, hallBowl |
+| `products/sunny-crate` | crate, bottles, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 1408 | 80 | 0.4 · 0.24 · 0.3 | products |
 | `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress, hallBowl |
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
@@ -203,7 +212,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, worker-talks.gen +2 |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
 | `props/bed` | bed | any | every club | 5356 | 447 | 0.9 · 1.2 · 2 | chapterFriends, panes, frame +17 |
-| `props/bench` | bench, changing room | any | every club | 630 | 220 | 1.16 · 0.89 · 0.5 | HoodHost, adultQuestsB, flight +31 |
+| `props/bench` | bench, changing room | any | every club | 630 | 220 | 1.16 · 0.89 · 0.5 | HoodHost, adultQuestsB, flight +32 |
 | `props/binder` | binder | any | every club | 1759 | 194 | 0.58 · 0.02 · 0.2 | venueDress, homeStory |
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | venueDress, flat |
 | `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | venueDress, homeStory |
@@ -340,7 +349,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +15 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +180 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +181 |
 
 ## Grounds
 
@@ -356,7 +365,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
 | `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, hands, level +4 |
 | `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | hush, set, turn +1 |
-| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 7654 | 236 | 43.7 · 11.53 · 45.94 | hallAsset |
+| `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 8288 | 256 | 43.7 · 11.53 · 45.94 | hallAsset |
 
 ## The games
 
@@ -421,7 +430,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | flight, hands, set +4 |
 | `games/store` | storeroom, room, warehouse, inside, rival | any | every club | 2142 | 71 | 6.4 · 2.8 · 15.05 | set, turn, ultras |
 | `games/street` | street, road, houses, convoy, march, modular | any | every club | 3132 | 106 | 21.2 · 10.71 · 8.5 | close, flight, hands +8 |
-| `games/table` | cafe table, table, stickers, cards | any | every club | 672 | 28 | 6 · 2.99 · 6 | flight, hands, hush +10 |
+| `games/table` | cafe table, table, stickers, cards | any | every club | 672 | 28 | 6 · 2.99 · 6 | flight, hands, hush +11 |
 | `games/tabor` | drum, tabor, march, music, supporters | any | every club | 732 | 31 | 0.52 · 0.3 · 0.51 | flight, set, ultras |
 | `games/touch` | touchline, pitch, boards, ball boy, ground | any | every club | 1426 | 40 | 32 · 0.71 · 25.02 | face, hands, last +2 |
 | `games/walk-00s` | crowd, supporters, walking, riding, march, instanced | 1995–2014 | every club | 4158 | 142 | 1.13 · 1.84 · 0.91 | set |

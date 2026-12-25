@@ -29,6 +29,8 @@ async function shoot(o: Ask) {
     cam.fov = 2 * Math.atan(o.h / o.w / 2 / o.cam.f) * 180 / Math.PI; cam.updateProjectionMatrix()
   } else hallCamera(cam, plan, o.shot ?? 'bank')
   await new Promise(done => setTimeout(done, 350)) // the props' small files
+  const posters = hall?.group.getObjectByName('hall-posters') as T.Mesh<T.BufferGeometry, T.MeshBasicMaterial> | undefined
+  for (let i = 0; posters && !posters.material.map && i < 100; i++) await new Promise(done => setTimeout(done, 80))
   gl.render(scene, cam)
   const stats = {calls: gl.info.render.calls, triangles: gl.info.render.triangles}
   hall?.dispose(); return stats

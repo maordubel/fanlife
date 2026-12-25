@@ -10,7 +10,7 @@
  * A printed thing carries no price, seat, gate or date of its own: `row` is the archive's own line, handed in by the caller.
  * No club, crest or sponsor is named: the colours are the livery the screen already wears.
  */
-import {thingIn} from './thingWords'
+import {thingsIn} from './thingWords'
 
 export type Look =
   | 'ticket' | 'stub' | 'card' | 'programme' | 'photo' | 'scarf' | 'shirt' | 'key' | 'postcard' | 'paper' | 'letter' | 'envelope' | 'receipt' | 'clipping' | 'newspaper'
@@ -124,11 +124,15 @@ export const ticketNow = (o: {bought: boolean; through: boolean}): Art | null =>
 
 /** what lands on the table with a card: what went in the Box, else the first thing the line itself names */
 export type Insert = {id: string; art: Art; /** its name, when it has one (a kept thing) */ nameKey?: string; /** the year it was made, when it is not the street's */ year?: number | null}
+/** two names of one thing: the card he is shown is the postcard he kept, the sheet in his hand is the sheet that came home */
+const ONE_THING: readonly (readonly string[])[] = [['stub', 'ticket'], ['postcard', 'card'], ['sheet', 'paper:sheet'], ['key:string', 'thread:string']]
+const sameThing = (x: Art, y: Art) => x.look === y.look || ONE_THING.some(g => { const is = (a: Art) => g.includes(a.look) || g.includes(`${a.look}:${a.v}`); return is(x) && is(y) })
 export function insertOf(kept: readonly string[], line?: string | null, is: (id: string) => {look: Art | null; nameKey: string; year?: number | null} = id => ({look: keepArt(id), nameKey: `story.keep.${id}`})): Insert[] {
   const got = kept.flatMap((k): Insert[] => { const {look, nameKey, year} = is(k); return look ? [{id: k, art: look, nameKey, ...(year ? {year} : {})}] : [] })
-  if (got.length) return got.slice(0, 2)
-  const said = thingIn(line)
-  return said ? [{id: said.thing.id, art: said.thing.art!}] : []
+  if (got.length >= 2) return got.slice(0, 2)
+  // beside one kept thing, the first other thing the line names (never a second drawing of the same kind)
+  const said = thingsIn(line ?? '').find(f => f.thing.art && !got.some(g => sameThing(g.art, f.thing.art!)))
+  return said ? [...got, {id: said.thing.id, art: said.thing.art!}] : got
 }
 
 /** a thing's own small angle, off its id, never off a die: the shelf looks the same every time it is opened (THE WORKER) */

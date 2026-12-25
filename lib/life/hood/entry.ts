@@ -59,23 +59,45 @@ export const firstGoal = (offers: readonly {mission: Pick<Mission, 'id' | 'giver
 /* ───────────── the chapter card and the bridge beat ───────────── */
 
 /** how a chapter reaches him before anybody offers it: a voice, a note, the phone in the hall, the paper on the table */
-export type BridgeHow = 'dad' | 'mum' | 'mate' | 'note' | 'phone' | 'paper' | 'street' | 'radio'
+export type BridgeHow = 'dad' | 'mum' | 'mate' | 'note' | 'phone' | 'paper' | 'street' | 'radio' | 'home' | 'mobile'
 export const BRIDGES: Readonly<Record<string, BridgeHow>> = {
   'open-radio': 'dad', 'open-wall': 'street', 'first-noise': 'radio', 'f01-drawer': 'dad', 'six-short': 'street', 'f02-colour': 'mum', 'the-way-in': 'note',
   'monday-colours': 'mate', 'the-window': 'street', 'f03-window': 'street', 'f04-round': 'dad', 'missing-square': 'mate', 'f05-after': 'mate', 'f06-envelope': 'street',
   'her-seat': 'phone', 'f07-holder': 'mate', 'lead-the-way': 'dad', 'the-banner': 'mate', 'no-ticket': 'paper', 'the-box': 'dad', 'the-wall': 'street', 'know-in-time': 'phone',
   'first-away': 'note', 'dads-hero': 'street', 'f08-table': 'street', 'too-dear': 'paper', 'the-end': 'mate', 'the-road': 'street', 'the-room': 'note', 'the-same-step': 'dad',
   'f09-place': 'dad', 'stand-through-it': 'dad', 'f10-way': 'street', 'the-only-bus': 'note', 'the-steps': 'phone', 'f11-last': 'street', 'own-seat': 'paper', 'f12-face': 'street',
+  // the grown years: every chapter to the end
+  'away-abroad': 'note', 'f13-wage': 'street', 'the-drift': 'street', 'just-there': 'street', 'sunday-table': 'dad', 'the-coach': 'street', 'the-far-job': 'note', 'the-vote': 'note',
+  'their-banner': 'mate', 'f14-evening': 'mate', 'the-promise': 'home', 'f15-trusted': 'street', 'the-calendar': 'note', 'f16-bigger': 'paper', 'the-new-gate': 'paper',
+  'f17-almost': 'street', 'the-news': 'home', 'f18-diary': 'mum', 'arms-up': 'street', 'f19-shelf': 'home', 'the-armchair': 'dad', 'their-first': 'home', 'f20-picture': 'mate',
+  'dads-last-away': 'dad', 'f21-place': 'street', 'their-saturday': 'home', 'f22-left': 'street', 'the-empty-seat': 'dad', 'f23-not-kept': 'mate', 'dads-cupboard': 'dad',
+  'the-bucket': 'radio', 'f24-elsewhere': 'home', 'nobody-went-home': 'street', 'f25-ordinary': 'street', 'no-reserved-place': 'mate', 'f26-one-evening': 'street', 'handed-on': 'home',
+  'f27-favour': 'mobile', 'the-key': 'street', 'f28-their-first': 'street', 'f29-open-page': 'mate', 'who-holds-the-tickets': 'street', 'f30-tickets': 'home', 'the-way-home': 'street',
+  'f31-chosen': 'mate', 'f32-road': 'street', 'last-knock': 'dad', 'last-away': 'street',
 }
 export const bridgeKey = (mission: string): string | null => (BRIDGES[mission] ? `story.entry.bridge.${mission}` : null)
 
 export type ChapterCard = {kicker: Line; stamp: Line; title: string | null; changed: Line | null}
 /** every time jump gets one: the age, the year only when the Fitter knows the life's birth year, the town, and what changed */
-export function chapterCard(o: {to: number; from: number | null; year: number | null; town: string | null; next: string | null}): ChapterCard {
+/** the ages at which a recorded night does not fall in the year his age says (the Fitter may take a night a year or two
+ *  either side; the night never moves). At those ages the screen prints the night's own year on the night, and no year at
+ *  all beside it: a year is printed only when it is sure, and no two plates of a life ever contradict each other */
+export function unsureAges(born: number | null | undefined, nights: Readonly<Record<string, {year: number} | undefined>>, byId: (id: string) => Pick<Mission, 'kind' | 'age'> | null | undefined): ReadonlySet<number> {
+  const out = new Set<number>()
+  if (typeof born === 'number') for (const [id, n] of Object.entries(nights)) { const m = byId(id); if (m?.kind === 'main' && n && n.year !== born + m.age) out.add(m.age) }
+  return out
+}
+/** what a chapter's plate says of time: his age and the year when they agree; the night's own year alone when they do not */
+export function plateTime(age: number, born: number | null | undefined, night: number | null | undefined, unsure: ReadonlySet<number> = new Set()): {age: number | null; year: number | null} {
+  if (typeof born !== 'number') return {age, year: null}
+  if (typeof night === 'number') return {age: night === born + age ? age : null, year: night}
+  return {age, year: unsure.has(age) ? null : born + age}
+}
+export function chapterCard(o: {to: number; from: number | null; year: number | null; town: string | null; next: string | null; /** false: the night's year stands alone (`plateTime`) */ aged?: boolean}): ChapterCard {
   const v: Record<string, string> = {age: String(o.to)}
   if (o.year !== null) v.year = String(o.year)
   if (o.town) v.town = o.town
-  const stamp = {key: o.year !== null && o.town ? 'story.entry.stamp.full' : o.year !== null ? 'story.entry.stamp.year' : o.town ? 'story.entry.stamp.town' : 'story.entry.stamp.age', vars: v}
+  const stamp = {key: o.aged === false && o.year !== null ? (o.town ? 'story.entry.stamp.night' : 'story.entry.stamp.night.bare') : o.year !== null && o.town ? 'story.entry.stamp.full' : o.year !== null ? 'story.entry.stamp.year' : o.town ? 'story.entry.stamp.town' : 'story.entry.stamp.age', vars: v}
   const b = o.next ? bridgeKey(o.next) : null
   const yrs = o.from === null ? 0 : o.to - o.from
   // (a var that is itself a key is said in words by the host)

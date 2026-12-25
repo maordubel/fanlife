@@ -3,6 +3,7 @@ import {actDone, actInput, actResult, actStep, actTap, newAct} from '@/lib/life/
 import {ARC_ACTS} from '@/lib/life/hood/acts/arc-ids'
 import {RAID, beamAt, inBeam, LOST, SIGN, signY, COMBO, CREST, LEDGER, lastShirt, rackAt, type Raid, type Lost, type Combo, type Crest, type Ledger} from '@/lib/life/hood/acts/arcs'
 import {ARCS} from '@/lib/life/hood/story/script/arcs'
+import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {missionById} from '@/lib/life/hood/story/director'
 import {HANDS_WORDS} from '@/lib/life/hood/story/script/words-hands'
@@ -91,6 +92,9 @@ describe('the beats play as written', () => {
     const dirs = {L: [at(0.6, 0.5), at(0.3, 0.5)], U: [at(0.5, 0.6), at(0.5, 0.3)], R: [at(0.3, 0.5), at(0.6, 0.5)]} as const
     for (let k = 0; k < 3; k++) { actStep(s as never, s.at[k]! - s.t); const [a, b] = dirs[COMBO.dir[COMBO.moves[k]!]]; swipe(s as never, a, b) }
     expect(actResult(s as never)).toMatchObject({grade: 'clean', keep: 'tournament-shirt'})
+    // the prize is the tournament's: the same three moves in the yard at fifteen win no shirt
+    const keeps = (m: string) => missionActEffects(m, actResult(s as never)).flatMap(e => ('keep' in e ? [e.keep] : []))
+    expect(keeps('arc-f-tournament')).toEqual(['tournament-shirt']); expect(keeps('md21-first-touch')).toEqual([])
     const l = newAct('combo-two' as never, {seed: 1}) as unknown as Combo
     actStep(l as never, l.at[0]! + COMBO.win + 0.1); expect(actResult(l as never).flags['script:ARC:tournament']).toBe('lost')
   })

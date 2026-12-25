@@ -15,6 +15,7 @@ import {beatsOf, nextIn, onGlass, paceMs, plain, SPEECH, type Act, type Beat} fr
 import {Icon} from './Icons'
 import {Bubble, type Ink} from './Bubble'
 import {heldOut, thingOfAnswer, thingsOfBeats} from '@/lib/life/hood/saidThing'
+import {fresh} from './lately'
 import {KeepObject} from './KeepObject'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {Key} from './kit/Kit'
@@ -35,10 +36,6 @@ function ActGlyph({n}: {n: Act}) {
     : n === 'silent' ? <><circle cx="16" cy="16" r="11" /><path d="M11 20h10M12 13h.1M20 13h.1" /></>
     : <path d="M14 5h-8v22h8M18 10l7 6-7 6M25 16H12" />}</g></svg>
 }
-
-/** a thing shown a moment ago is not held out again: the same ticket three lines running is a sticker album, not a talk */
-const lately = new Map<string, {line: string; at: number}>(), AGAIN_MS = 45_000
-const fresh = (id: string, line: string): boolean => { const was = lately.get(id), now = Date.now(); if (was && was.line !== line && now - was.at < AGAIN_MS) return false; lately.set(id, {line, at: now}); return true }
 
 export function Talk({auto = false, narration = false, portrait, face, node, name, w, reduced, year, at, faceOf, nameOf, sideOf, onGo, onChoose, onLeave, onTyping, onSaid}: {
   auto?: boolean; /** nobody in the picture says this line: the teller does */ narration?: boolean; portrait: string; /** the speaker's painted face, for a voice that is not in the picture */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean; /** the street's year: how a ticket was made then */ year?: number | null

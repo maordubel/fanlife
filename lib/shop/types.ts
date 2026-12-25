@@ -114,8 +114,12 @@ export const qualityOf=(p:ShopProduct)=>p.printify?.quality??(()=>{const m=/\((\
  * /shop). The id is written once, when the print is made, so it decides even when the flag is missing or wrong. The one place that
  * still reads the bare flag is the check-up's 24-hour clearing: it deletes at Printify, so a record whose flag disagrees with its
  * id waits for the owner.
+ * And by its words (25.12.2026): "Bring in from Printify" gave a print whose record was gone here a new id and no flag, so one
+ * "Show everything on sale" would have sold it. The sentence every personal print is made with travels with it to Printify and back.
  */
-export const isPersonal=(p:Pick<ShopProduct,'id'|'personal'>)=>!!p.personal||!!p.id?.startsWith('personal.')
+export const PERSONAL_WORDS={xi:'One supporter’s eleven, drawn by FAN LIFE',souvenir:'A FAN LIFE souvenir, drawn from the club’s own record'} as const
+const saysPersonal=(d?:string)=>{if(!d)return false;const t=d.replace(/&(rsquo|#8217|#x2019|#39|apos);|'/gi,'’').replace(/<[^>]+>|&nbsp;/g,' ').replace(/\s+/g,' ');return Object.values(PERSONAL_WORDS).some(w=>t.includes(w))}
+export const isPersonal=(p:Pick<ShopProduct,'id'|'personal'>&{description?:string})=>!!p.personal||!!p.id?.startsWith('personal.')||saysPersonal(p.description)
 export const isPublic=(p:ShopProduct)=>!isPersonal(p)&&p.visible&&p.status==='live'&&!!p.printify?.url&&p.printify.images.length>0&&qualityOf(p)>=MIN_QUALITY
 /** the storefront's shelf for a product: by kind, and for a catalogue product by its name */
 export function shelfOf(kind:Kind,catalogue?:string):Shelf{

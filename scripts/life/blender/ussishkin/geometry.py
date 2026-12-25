@@ -13,7 +13,7 @@ Atlases (one object and one exported material each):
   billboard the front's billboard face                    (no texture, the skin's picture at run time)
 """
 import math
-from common import Acc, SH, ST, FX, HALL
+from common import Acc, SH, ST, FX, HALL, PLAN
 
 ATLASES = ['envelope', 'roof', 'stands', 'steel', 'fixtures', 'exterior', 'glass', 'window', 'billboard']
 G, E2, E1 = SH['gable'], SH['endE2'], SH['endE1']
@@ -42,16 +42,12 @@ def wall_at(line, v):
 
 
 def row_height(s, r):
-    L, y0 = s.get('landing'), s.get('base', 0)
-    if L and r >= L['after']:
-        return y0 + L['after'] * s['rise'] + (r + 1 - L['after']) * L['rise']
-    return y0 + (r + 1) * s['rise']
+    return s.get('base', 0) + (r + 1) * s['rise']
 
 
 def row_depth(s, r):
     """depth of row r's far edge from the lip"""
-    L = s.get('landing')
-    return (r + 1) * s['tread'] + (L['depth'] if L and r >= L['after'] else 0)
+    return (r + 1) * s['tread']
 
 
 def bank_span(s, t):
@@ -108,7 +104,7 @@ def build(acc):
     corridor(env, fx, steel, end)
     frames(steel)
     for s in ST:
-        terraces(s, stands, steel, glass)
+        terraces(s, stands, steel)
     s2_front(steel, glass, fx, far)
     s1_front(steel, glass, fx, near)
     baskets(steel, glass, fx)
@@ -256,7 +252,7 @@ def prism(acc, pts, v, half):
         acc.quad_to([(ua, ya, v - half), (ub, yb, v - half), (ub, yb, v + half), (ua, ya, v + half)], (n[0], n[1], 0), 'steel')
 
 
-def terraces(s, stands, steel, glass):
+def terraces(s, stands, steel):
     """one bank, row by row to its own slanted ends; its stairs; the broad red parapets on the ends (A 03:27, 03:33, 03:51)"""
     face, rows, sid = s['face'], s['rows'], s['id']
     gap = HALL['aisle']
@@ -269,7 +265,6 @@ def terraces(s, stands, steel, glass):
     else:
         W = lambda a, y, d: (s['u1'] - d, y, a)
         fwd, side = (1, 0, 0), lambda k: (0, 0, k)
-    L = s.get('landing')
     q = lambda pts, n, paint: stands.quad_to([W(*p) for p in pts], n, paint)
     climb = {m: aisle_rows(s, m) for m in s['aisles']} if face != 'x0' else {}
     frm = s.get('from')
@@ -277,20 +272,6 @@ def terraces(s, stands, steel, glass):
     for r in range(rows):
         h, d = row_height(s, r), row_depth(s, r)
         d0 = d - s['tread']
-        if L and r == L['after']:   # the cross-aisle, its red rail with glass between the stairs (A 03:29-03:31)
-            a, b = bank_span(s, d0)
-            q([(a, ph, pd), (b, ph, pd), (b, ph, d0), (a, ph, d0)], (0, 1, 0), 'concrete-tread')
-            edges = [a] + [x for m in sorted(climb) for x in (m - gap, m + gap)] + [b]
-            for i in range(0, len(edges), 2):
-                e0, e1 = edges[i] + .06, edges[i + 1] - .06
-                for (dd, y0, y1) in ((pd - .06, ph, ph + .8), (d0 - .05, ph, ph + 1.18)):
-                    steel.beam(W(e0, y1, dd), W(e1, y1, dd), .06, .06, 'steel')
-                    n = max(1, int(round((e1 - e0) / 1.6)))
-                    for k in range(n + 1):
-                        x = e0 + (e1 - e0) * k / n
-                        steel.beam(W(x, y0, dd), W(x, y1, dd), .045, .045, 'steel')
-                    glass.quad_to([W(e0, y0 + .08, dd), W(e1, y0 + .08, dd), W(e1, y1, dd), W(e0, y1, dd)], fwd, 'glass')
-            pd = d0
         a0, a1 = bank_span(s, d)
         p0, p1 = bank_span(s, pd)
         if frm:
@@ -322,13 +303,13 @@ def terraces(s, stands, steel, glass):
             q([(m - gap, h + .004, pd), (m + gap, h + .004, pd), (m + gap, h + .004, d), (m - gap, h + .004, d)], (0, 1, 0), paint)
             q([(m - gap, base, pd - .004), (m + gap, base, pd - .004), (m + gap, h, pd - .004), (m - gap, h, pd - .004)], fwd, paint)
             hh, half = ph + (h - ph) / 2, s['tread'] / 2
-            if r > 0 and not (L and r == L['after']):   # the half step
+            if r > 0:   # the half step
                 q([(m - gap, hh, pd - half), (m + gap, hh, pd - half), (m + gap, hh, pd), (m - gap, hh, pd)], (0, 1, 0), paint)
                 q([(m - gap, ph, pd - half), (m + gap, ph, pd - half), (m + gap, hh, pd - half), (m - gap, hh, pd - half)], fwd, paint)
-            if sid == 'far' and m < 0:   # S2's red and white stair: red risers, pale treads (A 03:31)
-                steel.quad_to([W(m - gap, base, pd - .008), W(m + gap, base, pd - .008), W(m + gap, h, pd - .008), W(m - gap, h, pd - .008)], fwd, 'steel')
-                if r > 0 and not (L and r == L['after']):
-                    steel.quad_to([W(m - gap, ph, pd - half - .008), W(m + gap, ph, pd - half - .008), W(m + gap, hh, pd - half - .008), W(m - gap, hh, pd - half - .008)], fwd, 'steel')
+            if sid == 'far':   # S2's two red and white stairs: the half step's face red, the row's own pale (A 03:31, B 00:00)
+                y0, dd = (ph, pd - half) if r > 0 else (base, pd)
+                y1 = hh if r > 0 else h
+                steel.quad_to([W(m - gap, y0, dd - .008), W(m + gap, y0, dd - .008), W(m + gap, y1, dd - .008), W(m - gap, y1, dd - .008)], fwd, 'steel')
         ph, pd = h, d
     top, depth = ph, pd
     if face == 'x0':
@@ -373,25 +354,53 @@ def terraces(s, stands, steel, glass):
 
 
 def s2_front(steel, glass, fx, far):
-    """S2's low red wall with divided glass above, open at its two stairs; the red desk, stands and boxes before it
-    (A 01:37 foreground, A 03:29-03:33, C 12:30)"""
-    sc = FX['screenS2']; gap = HALL['aisle']; h0 = .62
+    """the one leaning perspex screen that shields the players' bench, open at the two stairs (owner, 25.12.2026; A 01:37,
+    A 03:28-03:35); the scorers' red desk with its side table and box; the red legs of the long boards on either hand"""
+    sc = FX['screenS2']; gap = HALL['aisle']; v, hw, hm = sc['v'], sc['wall'], sc['mid']; hi = sc['high']
+    lean = lambda y: v - .045 + sc['lean'] * (y - hm)
     edges = [sc['u0']] + [x for m in sorted(far['aisles']) for x in (m - gap, m + gap)] + [sc['u1']]
     for i in range(0, len(edges), 2):
         a, b = edges[i], edges[i + 1]
-        steel.box(a, b, 0, h0, sc['v'] - .1, sc['v'], 'steel', skip=('-y',))
-        n = max(1, int(round((b - a) / sc['panel'])))
+        steel.box(a, b, 0, hw, v - .08, v, 'steel', skip=('-y',))
+        steel.box(a, b, hw, hw + .035, v - .1, v + .02, 'steel')
+        n = max(1, int(round((b - a) / sc['pane'])))
         for k in range(n + 1):
             u = a + (b - a) * k / n
-            steel.box(u - .025, u + .025, h0, sc['h'], sc['v'] - .07, sc['v'] - .02, 'steel', skip=('-y',))
-        steel.box(a, b, sc['h'], sc['h'] + .05, sc['v'] - .08, sc['v'] - .01, 'steel')
-        glass.quad_to([(a, h0, sc['v'] - .045), (b, h0, sc['v'] - .045), (b, sc['h'], sc['v'] - .045), (a, sc['h'], sc['v'] - .045)], (0, 0, 1), 'glass')
-    d = FX['desk']   # the scorers' desk: a long red box with a taller one beside it (A 03:31)
-    steel.box(d['u0'], d['u1'], .06, d['h'], d['v0'], d['v1'], 'steel', skip=('-y',))
-    steel.box(d['u0'] - .06, d['u1'] + .06, d['h'], d['h'] + .05, d['v0'] - .02, d['v1'] + .06, 'steel')
-    steel.box(3.2, 3.75, 0, .97, -9.35, -8.85, 'steel', skip=('-y',))
-    # two benches' red frames stand behind the boards at either end; a black bin (A 03:33)
-    fx.cone(11.3, -9.0, 0, .62, .2, .25, 'fixture-dark', 12, (False, True))
+            steel.box(u - .014, u + .014, hw, hm, v - .06, v - .03, 'steel', skip=('-y',))
+        steel.box(a, b, hm, hm + .04, v - .07, v - .02, 'steel')
+        glass.quad_to([(a, hw, v - .045), (b, hw, v - .045), (b, hm, v - .045), (a, hm, v - .045)], (0, 0, 1), 'glass')
+        cuts = [a] + [x for x in (hi['u0'], hi['u1']) if a < x < b] + [b]   # the leaning tier, taller in the middle
+        for p, q in zip(cuts, cuts[1:]):
+            tall = hi['u0'] <= (p + q) / 2 <= hi['u1']; top = hi['top'] if tall else sc['top']
+            glass.quad_to([(p, hm, lean(hm)), (q, hm, lean(hm)), (q, top, lean(top)), (p, top, lean(top))], (0, .4, 1), 'glass')
+            steel.beam((p, top, lean(top)), (q, top, lean(top)), .045, .045, 'steel')
+            n = max(1, int(round((q - p) / sc['upper'])))
+            for k in range(n + 1):
+                u = p + (q - p) * k / n
+                steel.beam((u, hm, lean(hm)), (u, top, lean(top)), .035, .035, 'steel')
+            if tall:   # its first pane keeps the lower tier's rail
+                steel.beam((p, sc['top'], lean(sc['top'])), (p + (q - p) / n, sc['top'], lean(sc['top'])), .03, .03, 'steel')
+    e = sc['end']
+    steel.box(e['u0'], e['u1'], 0, e['h'], v - .02, v + .06, 'steel', skip=('-y',))
+    # the desk (A 03:31): a red box off the floor on black feet, its top a hand wider; the low table; the tall red box
+    d = FX['desk']; v0, v1 = d['v0'], d['v1']
+    for t in (d, FX['side']):
+        steel.box(t['u0'], t['u1'], .12, t['h'], v0 + .06, v1, 'steel')
+        steel.box(t['u0'] - .02, t['u1'] + .02, t['h'], t['h'] + .04, v0, v1 + .05, 'steel')
+        for u in (t['u0'] + .08, t['u1'] - .08):
+            for w in (v0 + .12, v1 - .08):
+                fx.box(u - .03, u + .03, 0, .12, w - .03, w + .03, 'fixture-dark', skip=('-y',))
+    t = FX['redBox']
+    steel.box(t['u0'], t['u1'], .03, t['h'], v0 + .04, v1, 'steel')
+    for b in PLAN['s2Boards']:   # the long boards' red legs and rails; their faces are the skin's
+        w = b['v'] - .03
+        steel.box(b['u0'] - .03, b['u1'] + .03, b['y0'] - .06, b['y0'], w - .04, w + .04, 'steel')
+        steel.box(b['u0'] - .03, b['u1'] + .03, b['y1'], b['y1'] + .035, w - .03, w + .03, 'steel')
+        fx.box(b['u0'], b['u1'], b['y0'], b['y1'], w - .01, w + .01, 'pad-white')
+        for k in range(5):
+            u = b['u0'] + (b['u1'] - b['u0']) * k / 4
+            steel.beam((u, 0, w - .02), (u, b['y1'], w - .02), .05, .05, 'steel'); steel.beam((u, .02, w - .3), (u, b['y0'], w - .02), .04, .04, 'steel')
+    fx.cone(11.3, -9.0, 0, .62, .2, .25, 'fixture-dark', 12, (False, True))   # a black bin (A 03:33)
 
 
 def s1_front(steel, glass, fx, near):

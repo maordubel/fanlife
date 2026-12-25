@@ -163,10 +163,10 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'f01-drawer': {spoon: ['drawer-pull']},
   'bio-hall': {'the-ball': ['keepsake-give']},
   'fen-busy-line': {tune: ['radio-dial'], 'own-up': ['phone-call', 'three-yeses']},
-  // three walls that are not the one sprayed at the corner (mini-games wave 0): the yard watched from the side, the walk
-  // that cools him down, and asking at home before the paint
+  // three walls that are not the one sprayed at the corner (mini-games wave 0): the yard watched from the side, the ball
+  // on the school wall that cools the two of them down, and asking at home before the paint
   'open-wall': {watch: ['four-sightlines', 'spot-the-shirt', 'chalk-goal']},
-  'm11-wall': {cool: ['dads-pace', 'concourse-walk', 'phone-call']},
+  'm11-wall': {cool: ['penalty-wall', 'tile-flick']},
   'home-red-wall': {'ask-first': ['three-yeses', 'phone-call', 'pocket-check']},
   'oly-unfold': {screen: ['spot-the-shirt', 'four-sightlines'], corridor: ['terrace-echo', 'encore-beat'], phone: ['phone-call']},
   'who-holds-the-tickets': {'hand-them-out': ['three-yeses', 'ticket-desk'], 'the-young-one': ['keepsake-give', 'ticket-desk'], 'meet-at-the-corner': ['find-my-people', 'platform-run']},
@@ -175,9 +175,10 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
 /**
  * the street's own small missions whose moment IS a game (Wave 4, item 12): the ball found, or the one short at the pitch,
  * is a kick-about with the mate in goal. It opens after the way's own step (the ball found), or, with `at`, when he reaches
- * that place (the pitch, not the school gate on the way).
+ * that place (the pitch, not the school gate on the way). `or`: the other ball games of the same yard, for the days he plays
+ * again before he has done anything else (`fresh-act.ts`): never a game without a ball.
  */
-export const STORY_MINIS: Readonly<Record<string, {act: ActId; at?: string}>> = {'lost-ball': {act: 'street-football'}, kickabout: {act: 'street-football', at: 'pitch'}}
+export const STORY_MINIS: Readonly<Record<string, {act: ActId; at?: string; or: readonly ActId[]}>> = {'lost-ball': {act: 'street-football', or: ['penalty-wall']}, kickabout: {act: 'street-football', at: 'pitch', or: ['penalty-wall', 'first-touch']}}
 /** a chapter's act that is a card act plays this variant of it */
 const CHAPTER_VARIANT: Readonly<Record<string, string>> = {'the-calendar': 'tasks'}
 
@@ -288,7 +289,7 @@ export function wayActBase(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'pla
   const order = [...steps.keys()].sort((x, y) => rank(steps[x]!) - rank(steps[y]!) || x - y)
   const setAt = (i: number) => placeSet(stepPlace(m, steps[i]!))
   const fitOf = (act: ActId, from: number) => (actFits(act, setAt(from)) ? from : order.find(i => actFits(act, setAt(i))) ?? from)
-  if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1; return {act: mini.act, at: pi >= 0 ? pi : fitOf(mini.act, at), pool: [mini.act]} }
+  if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1, i = pi >= 0 ? pi : fitOf(mini.act, at); return {act: mini.act, at: i, pool: [mini.act]} }
   const firstWay = m.approaches.find(x => x.steps.length && !alreadyPlays(m, x))?.id === approachId
   // a way chosen by hand beats its chapter's one game
   const hand = HAND_ACTS[m.id]?.[approachId] ?? lineActs(m.id, approachId)

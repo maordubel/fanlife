@@ -55,7 +55,7 @@ export const PATH_WORDS: Record<string, string> = {
     {in: 'Say your name out loud', outside: 'Stay by the door. Don’t breathe'}, 'You know where the hall is now. It knows you too.',
     {echo: '“Listen. It bounces back before it lands.”', end: '“The small door. I leave it open Tuesdays.”'}]),
   ...pw('hall-last-hands', ['Last pair of hands', '“Far end of the row is mine. You take that one.”', '“The hall. Chairs.”', '“The key’s yours tonight.”',
-    {'the-row': 'Carry the row with her', 'the-key': 'Bring the bag for the key'}, 'The chant starts outside. The chairs are half done.',
+    {'the-row': 'Carry the row with him', 'the-key': 'Bring the bag for the key'}, 'The chant starts outside. The chairs are half done.',
     {together: 'Finish together', chant: 'Go for the chant, someone else closes'}, 'Whoever locks up decides who gets asked next.',
     {row: '“In time. Turn at the door. Don’t rush me.”', end: '“Lock it. Then it’s yours to open.”'}]),
   ...pw('hall-guarantor', ['Guarantor', '“They need a name on a line. It isn’t a small line.”', '“The hall. The pen.”', '“Some lines you can’t take back.”',
@@ -351,7 +351,7 @@ export const PATH_WORDS: Record<string, string> = {
     {date: '“On time. Thank you. Now go.”', end: '“A sponsor who leaves the room. Rare.”'}]),
   /* LIFE */
   ...pw('life-adaptor', ['One more socket adaptor', '“There’s work abroad. A room too. Real?”', '“Home. The case.”', '“Pack only what’s yours.”',
-    {pack: 'Pack your own things', 'leave-one': 'Leave one thing with a friend'}, 'First match night there, Dad rings at home time.',
+    {pack: 'Pack your own things', 'leave-one': 'Leave one thing with a friend'}, 'Two suitcases by the door. Dad asks what time kick-off is over there.',
     {move: 'Move and settle', 'short-stay': 'Try a short stay', decline: 'Stay home'}, 'Two clocks now, or one.',
     {pack: '“Adaptor. You’ll need two.”', leave: '“I’ll keep it safe. You’ll want it back.”', end: '“Ring me at kick-off. Our time.”'}]),
   ...pw('life-the-song', ['The song with your name in it', '“They’ve put you in a song. Not a nice one.”', '“The stand.”', '“Some things can be repaired.”',

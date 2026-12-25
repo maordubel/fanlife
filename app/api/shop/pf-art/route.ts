@@ -11,13 +11,14 @@ export const maxDuration=60
  *
  * UNDER LOAD (8.12.2026: a set of eight products sent Printful to fetch ~200 files at once and the one small server answered
  * 503 to everyone): every file is drawn once — the same address asked again waits for the same drawing and is answered from
- * memory — at most two drawings run at a time, and each picture is fetched once. Memory stays bounded (a few recent files).
+ * memory — one drawing runs at a time (25.12.2026: two of them peak at 1.0–1.3 GB
+ * beside the site in a 2 GB server, and the hourly run went down with it), and each picture is fetched once. Memory stays bounded (a few recent files).
  */
 const FILES=new Map<string,Promise<Buffer>>(),SOURCES=new Map<string,Promise<Buffer>>()
 const keep=<T,>(m:Map<string,T>,k:string,v:T,max:number)=>{m.delete(k);m.set(k,v);while(m.size>max)m.delete(m.keys().next().value!);return v}
 let running=0;const waiting:(()=>void)[]=[]
 async function slot<T>(fn:()=>Promise<T>):Promise<T>{
- if(running>=2)await new Promise<void>(r=>waiting.push(r))
+ if(running>=1)await new Promise<void>(r=>waiting.push(r))
  running++;try{return await fn()}finally{running--;waiting.shift()?.()}
 }
 const source=(from:string)=>SOURCES.get(from)??keep(SOURCES,from,fetch(from,{signal:AbortSignal.timeout(45e3)}).then(async r=>{if(!r.ok)throw new Error('source');return Buffer.from(await r.arrayBuffer())}).catch(e=>{SOURCES.delete(from);throw e}),3)

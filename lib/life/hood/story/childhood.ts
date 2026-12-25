@@ -127,7 +127,7 @@ export const CHILDHOOD: Mission[] = ([
     ...child, id: 'no-ticket', age: 12, giver: 'mate', place: 'corner', day: 'matchday', episode: 'S1E5', template: 'sneak-in',
     approaches: [
       // (the ground is the converge: the fence way walks to the gap behind the pitch and on to the ground once)
-      a('fence', [talk('mate', 'story.s.no-ticket.crew'), go('pitch')], [{rep: 2}, {flag: 'story:night', v: 'inside'}]),
+      a('fence', [talk('mate', 'story.s.no-ticket.crew'), go('pitch')], [{rep: 2}, {flag: 'story:night', v: 'inside'}, {keep: 'fence-thread'}]),
       a('ask-dad', [talk('dad', 'story.s.no-ticket.ask')], [{bond: 'dad', n: 2}, {flag: 'story:night', v: 'with-dad'}]),
       // no ticket and no way in: he stays on the kiosk's crate and the night comes to him by radio (never through the gate)
       {...a('radio', [talk('kiosk', 'story.s.no-ticket.radio')], [{bond: 'kiosk', n: 2}, {flag: 'story:night', v: 'radio'}]), stays: true},
@@ -135,7 +135,7 @@ export const CHILDHOOD: Mission[] = ([
     complication: {choices: [{id: 'truth', effects: [{bond: 'dad', n: 2}]}, {id: 'cover', effects: [{bond: 'mate', n: 2}, {bond: 'dad', n: -1}]}]},
     // the night is lived at the ground, to the whistle (rule life-matchday-day C); on the radio way it is lived on the kiosk's crate (Approach.stays); Dad's word, one for each way, waits for the card after it (matchday-day.ts → DAY_AFTER)
     converge: go('ground'),
-    aftermath: [{keep: 'fence-thread'}, {flag: 'story:dad-knows'}],
+    aftermath: [{flag: 'story:dad-knows'}],
   },
   /* 10 — the Box */
   {
