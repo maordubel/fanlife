@@ -305,6 +305,8 @@ import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} fr
 
 /** the places walked into through a door (a door sound each time he comes in) */
 const INDOOR = new Set(['club-store', 'fanlife-store', 'cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'business', 'hall', 'adult_home', 'flat_cheap', 'flat_average', 'flat_luxury'])
+/** ms before the act's title leaves the glass at which somebody may set off for him: they arrive as it goes, never under it */
+const TITLE_TAIL = 2600
 export type HoodHostProps = {/** the version the server wrote this page with (hood/fresh.ts) */ build?: string | null; entry?: EntryHandoff; club: HoodClub; rehearsal?:string; /** the owner's session: shows the Report button (rule life-admin-desk) */ owner?: boolean; /** the real district (lib/life/hood/district, `?city=1` while round 1 is reviewed): the hood stands on the club's real streets */ district?: import('@/lib/life/hood/district/build').District | null; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
 
 /** where the intro's camera subject stands on each beat: along the main street, mid-block, never on a crossing */
@@ -821,7 +823,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const d = hooked(d0); registerBuilt(d)
     const script = dramaScript(d, playRef.current.state)
     dramaRef.current = {id, out: null}; sayRef.current = null
-    setTalk({script, id: script.start}); go({t: 'talk'}); cinemaRef.current?.settle()
+    setTalk({script, id: script.start}); go({t: 'talk'}); cinemaRef.current?.settle(); cinemaRef.current?.untitle()
   }, [go, hooked])
   /** THE WORKER's own conversation (its club only, story/drama/worker.ts): its branch's effects land as it opens */
   const [workerOn, setWorkerOn] = useState(false)
@@ -1037,6 +1039,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [shell.screen === 'playing']) // eslint-disable-line react-hooks/exhaustive-deps
   const sayRef = useRef<string | null>(null)
   const openScript = useCallback((script: TalkScript) => {
+    cinemaRef.current?.untitle()
     setTalk({script, id: script.start}); go({t: 'talk'})
     // the first time somebody of the street speaks to him in this life: a freeze frame, his name, one line
     if (!script.narration) { const ps = playRef.current.state, met = new Set(Object.keys(ps.flags).filter(k => k.startsWith('cinema:met:')).map(k => k.slice(11)))
@@ -2328,7 +2331,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             if (by || besideRef.current) besideRef.current = stayBeside(besideRef.current, run, by, shellRef.current.screen === 'playing' ? STEP : 0) }
           // they come to him (comes.ts): whoever has something for him walks over, and the talk opens when they are in front of him
           { const pl = playRef.current, playing_ = shellRef.current.screen === 'playing', fm = pl.plan ? null : focusOf(pl)
-            const free = playing_ && !pg0 && !busRef.current && !driving && !besideRef.current && !callRef.current && !cineRef.current && !askedOrPlaying() && !bridgeQ.current.some(q => q.ages) /* the film of his new year is seen before anybody comes with that year's news */ && (!level.hood?.home || !roomAt(level.hood.home, run.sim.x, run.sim.z))
+            const free = playing_ && !pg0 && !busRef.current && !driving && !besideRef.current && !callRef.current && !cineRef.current && !askedOrPlaying() && !bridgeQ.current.some(q => q.ages) /* the film of his new year is seen before anybody comes with that year's news */ && (cinemaRef.current?.titled() ?? 0) < TITLE_TAIL && (!level.hood?.home || !roomAt(level.hood.home, run.sim.x, run.sim.z))
             if (!free || pl.plan) idleRef.current = 0; else idleRef.current += STEP
             if (!comesRef.current) { const first = wokeRef.current && !!feelRef.current.pending && free && !cameRef.current.has('first')
               const who = first ? fm?.giver ?? 'dad' : wokeRef.current ? null : whoComes({free, plan: pl.plan, giver: fm?.giver, mission: fm?.id, came: cameRef.current, idle: idleRef.current})
@@ -3056,7 +3059,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     stageDue.current = null; cinemaRef.current?.push(stageCut(stageNow, w))
   }, [stageNow, screen, w, ready])
   // a mini-game opens: its family's cut (families.ts)
-  useEffect(() => { if (playAct && cinemaAct.current !== playAct) { cinemaAct.current = playAct; cinemaRef.current?.settle(); if (!world) cinemaRef.current?.push(actCut(playAct, 'in')) } }, [playAct, world])
+  useEffect(() => { if (playAct && cinemaAct.current !== playAct) { cinemaAct.current = playAct; cinemaRef.current?.settle(); cinemaRef.current?.untitle(); if (!world) cinemaRef.current?.push(actCut(playAct, 'in')) } }, [playAct, world])
   // a painted Flow plate first, else THE WORKER's universal room or street (Tel Aviv's own streets only for Tel Aviv)
   // the town this club's pictures were painted for, and the people of that part of the world (rule life-flow-art)
   const flowTown = CLUB_TOWN[club.id] ?? null, folk = flowTown ? TOWN_PEOPLE[flowTown] : null
