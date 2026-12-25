@@ -499,7 +499,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }
   const pgOpen = useRef<(ask: PlayAsk) => void>(() => {}), pgBack = useRef<() => void>(() => {}), /** where he stood when a game of the end began (challenge/table.ts → IN_THE_END): he is on his step for it, and given back after */ pgStood = useRef<{x: number; z: number; heading: number; key: string} | null>(null)
   pgBack.current = () => {
-    const run = runRef.current, from = pgStood.current, on = () => { if (pendingDone.current) afterwardRef.current() }
+    const run = runRef.current, from = pgStood.current, 
+      // the end of the mission waits for a paused street, an open map, a hidden page: it is asked for again until the street is back
+      on = (): void => { if (!pendingDone.current || !run || runRef.current !== run) return; if (shellRef.current.screen === 'playing') afterwardRef.current(); else window.setTimeout(on, 600) }
     if (!run || !from) { on(); return }
     const back = () => { if (runRef.current !== run) return; pgStood.current = null; run.sim.x = from.x; run.sim.z = from.z; run.sim.heading = from.heading; run.sim.vx = 0; run.sim.vz = 0; on() }
     // the end has counted the first ball in: it rolls (once a matchday)
@@ -3039,7 +3041,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const kicker = active ? (openNight ? nightLine(openNight) : w('story.active.kicker', {title: w(job!.titleKey), n: String(objIx - job!.from + 1), m: String(job!.steps)}))
     : focus ? w('story.next.kicker', {stage: stageWord, n: String(play.state.age), day: w(`story.day.${play.state.day}`)}) : waypoint ? w('hood.hud.waypoint') : w('hood.kicker')
   // (a quest starts by his own act: after the first chapter nobody is put on the glass for him; he has only heard about them)
-  const objective = active ? (pgView?.skill === 'pace' ? w('hood.play.pace.goal', {place: w(`hood.place.${pgView.at}`)}) : w(stepKey!)) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
+  // a game of the end is played inside the ground: the glass says where he is, never the way there
+  const inEnd = active && !!pgView && IN_THE_END.has(play.plan ?? '')
+  const objective = active ? (inEnd ? w('hood.place.ground') : pgView?.skill === 'pace' ? w('hood.play.pace.goal', {place: w(`hood.place.${pgView.at}`)}) : w(stepKey!)) : tracked ? w('story.next.life', {who: names[focus!.giver] ?? w(`hood.who.${focus!.giver}`)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
   objRef.current = active ? objective : null
   // GUIDANCE: what each guide event does (guide.ts). Never a card: a line in the world's voice, the call of the one who has something for him
   guideEv.current = (e: GuideEv) => {
@@ -3417,7 +3421,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       <Hud
         opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing' || !!world || !!busView} touch={touch} cam={cam} sprintOn={sprintOn} ride={discoverCity && !insideRef.current ? {mode: rideMode.current, no: rideNow.current.no, onNext: () => { const all = rides(streetYear), i = all.indexOf(rideMode.current); rideMode.current = all[(i + 1) % all.length]!; refreshRide(n => n + 1)
           const why = rideMode.current !== 'walk' && level.hood && noRide(level.hood, {x: runRef.current?.sim.x ?? 0, z: runRef.current?.sim.z ?? 0, holding: !!runRef.current?.sim.holding, company: !!level.escort}); if (why) showBanner('minor', w('hood.ride.off'), w(`hood.ride.no.${why}`)) }} : undefined} ghost={!firstEvening && coach && ghost && !pgView} onCoachOk={() => setCoach(false)} learn={!!hint && hint.step === 'walk' && !hintLater.current}
-        title={active ? w(job!.titleKey) : undefined} steps={active ? {n: objIx - job!.from + 1, of: job!.steps} : null} kicker={active && !openNight ? '' : kicker} objective={objective} free={!active} hasTarget={!!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
+        title={active ? w(job!.titleKey) : undefined} steps={active ? {n: objIx - job!.from + 1, of: job!.steps} : null} kicker={active && !openNight ? '' : kicker} objective={objective} free={!active} hasTarget={!inEnd && !!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
         place={hint || firstEvening ? null : placeName} first={!!hint} banner={banner} near={slate?.alone ? null : hudNear} nearThing={hudNear === nearUse ? thingOnCard(streetYear, nearSee) : undefined} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
         onTalk={() => { act.current = true }} onSprint={setSprintOn} onTable={!play.plan && tableOpenFor(play.state, aheadOf(play.state)) ? () => setTableOn(true) : undefined}
