@@ -134,7 +134,7 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
   it('every chapter of the matchday chain plays a game of the match on at least one way, and no way plays a game of the street', () => {
     // the match day's own games: seeing it, singing it, finding your people in it, moving through the ground, reading it
     const MATCH_GAMES = ['four-sightlines', 'one-exposure', 'touchline-mic', 'spot-the-shirt', 'kit-detective', 'who-was-there',
-      'terrace-echo', 'encore-beat', 'tifo-mosaic', 'banner-crew', 'find-my-people', 'concourse-walk', 'four-journeys', 'dads-pace',
+      'terrace-echo', 'encore-beat', 'tifo-mosaic', 'banner-crew', 'find-my-people', 'through-crowd', 'concourse-walk', 'four-journeys', 'dads-pace',
       'ticket-desk', 'programme-hunt', 'coin-count', 'lost-scarf', 'radio-dial', 'late-shift']
     // the drawer, the cuff, the shirt memory and the keepsake are the home's and the street's, not the ground's
     const STREET = ['drawer-pull', 'cuff-roll', 'shirt-memory', 'keepsake-give']

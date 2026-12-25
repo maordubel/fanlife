@@ -93,7 +93,6 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'md06-run/share': 'terrace-echo',
   'md06-run/track': 'programme-hunt',
   'md10-other-end/listen': 'encore-beat',
-  'md11-halftime/concourse': 'dads-pace',
   'md14-three-rows/hand': 'encore-beat',
   'md15-last-stretch/help': 'find-my-people',
   'md20-bench/warm': 'first-touch',

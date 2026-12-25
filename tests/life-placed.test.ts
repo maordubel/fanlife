@@ -18,6 +18,7 @@ import {readFileSync} from 'node:fs'
 import {ULTRAS} from '@/lib/life/hood/story/ultras'
 import {actVariant} from '@/lib/life/hood/story/script'
 import {TURN_ACTS, turnAct} from '@/lib/life/hood/story/call'
+import {CHALLENGES} from '@/lib/life/hood/story/challenge/table'
 import {IN_FULL, IN_FULL_AT, TURN_ON_THE_WAY, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 
@@ -151,7 +152,9 @@ describe('the six have a place in the story', () => {
 describe('a game says its way’s line', () => {
   it('nobody who watches a match is handed a shirt rail or a microphone, and nobody who goes alone walks with a friend', () => {
     const on = (m: string, a: string) => wayAct(missionById(m)!, a)?.act
-    for (const [m, a] of [['md05-kickoff', 'pitch'], ['md06-run', 'track'], ['md06-run', 'zone'], ['md03-warmup', 'runner'], ['md09-argument', 'hear'], ['md13-board', 'number'], ['md13-board', 'unknown'], ['md12-back', 'gap'], ['md07-flag', 'shift'], ['md11-halftime', 'stay'], ['m23-eye-level', 'rail'], ['local-hta', 'near']] as const) expect(['spot-the-shirt', 'touchline-mic'], `${m}/${a}`).not.toContain(on(m, a))
+    for (const [m, a] of [['md05-kickoff', 'pitch'], ['md06-run', 'zone'], ['md13-board', 'number'], ['md12-back', 'gap'], ['md06-run', 'track'], ['md03-warmup', 'runner'], ['md09-argument', 'hear'], ['md13-board', 'unknown'], ['md07-flag', 'shift'], ['md11-halftime', 'stay'], ['m23-eye-level', 'rail'], ['local-hta', 'near']] as const) expect(['spot-the-shirt', 'touchline-mic'], `${m}/${a}`).not.toContain(on(m, a))
     expect(on('m20-barrys-step', 'front')).toBe('four-sightlines')
+    // and a way that is only watching is played standing in the end, never at a table or on a pitch of its own
+    for (const k of ['md05-kickoff/pitch', 'md06-run/zone', 'md08-goal/steady', 'md12-back/gap']) expect(CHALLENGES[k]?.kind, k).toBe('play')
   })
 })

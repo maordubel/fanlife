@@ -124,6 +124,17 @@ export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {
   }
   return {notes, talk, play}
 }
+/**
+ * The mission's end waits for its game (25.12.2026: a way whose last step is the very place it is played at was over as he
+ * arrived, and its game never opened). A pace is the walk itself and ends with it. `up`: whether its glass is on the screen.
+ *  `open`: he stands where it is played and nobody has asked him yet; `wait`: it is being played; null: nothing is owed.
+ */
+export function playOwed(ch: ChallengeRun | null, level: Level, sim: {x: number; z: number}, up: boolean): 'open' | 'wait' | null {
+  if (!ch || ch.c.kind !== 'play' || ch.c.skill === 'pace' || ch.played !== null) return null
+  if (ch.asked) return up ? 'wait' : null
+  const at = ch.c.at, place = level.hood!.places.find(q => q.id === at)
+  return place && Math.hypot(place.x - sim.x, place.z - sim.z) < Math.min(place.r, 6) ? 'open' : null
+}
 /** the last step of the open job that is a talk with `who` (−1: none; the walk sets off at once) */
 export function paceAfter(level: Level, who: string | undefined): number {
   const p = level.hood!.people.find(q => q.id === who), j = level.hood!.jobs[0]!

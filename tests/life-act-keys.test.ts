@@ -5,7 +5,7 @@ import {join} from 'node:path'
 import {keyDown, keyUp, type KeyNow} from '@/lib/life/hood/acts3d/keys'
 
 const now = (o: Partial<KeyNow> = {}): KeyNow => ({phase: 'play', paused: false, done: false, ...o})
-const down = (o: Partial<KeyNow & {known: boolean; repeat: boolean; once: boolean}> = {}) => keyDown({...now(), known: true, repeat: false, once: true, ...o})
+const down = (o: Partial<KeyNow & {known: boolean; repeat: boolean; once: boolean; presses: boolean}> = {}) => keyDown({...now(), known: true, repeat: false, once: true, presses: true, ...o})
 
 describe('the keyboard and the glass', () => {
   it('a press while it is played is his hand, and a key held down is one press', () => {
@@ -16,7 +16,7 @@ describe('the keyboard and the glass', () => {
     for (const o of [{paused: true}, {phase: 'intro'}, {phase: 'count'}, {phase: 'result', done: true}] as Partial<KeyNow>[]) { expect(down(o)).toBe('page'); expect(keyUp({...now(o), held: true})).toBe('page') }
   })
   it('a key still down when the end comes does not press “Again”', () => {
-    expect(down({done: true, repeat: true})).toBe('drop'); expect(down({phase: 'result', done: true, repeat: true})).toBe('drop')
+    expect(down({done: true, repeat: true})).toBe('drop'); expect(down({phase: 'result', done: true, repeat: true})).toBe('drop'); expect(down({phase: 'result', done: true, repeat: true, presses: false})).toBe('page')
   })
   it('a key let go during the film never reaches the game, and one it does not know is the page’s', () => {
     expect(keyUp({...now({phase: 'intro'}), held: true})).toBe('page'); expect(down({known: false})).toBe('page'); expect(down({known: false, repeat: true})).toBe('page')
