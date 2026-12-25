@@ -1,8 +1,12 @@
 // FAN LIFE's front door on Cloud Run (or a Space), behind a Cloudflare Worker (deploy/space/worker.js).
 // HF routes by Host, so the Worker must send the Space's own host; it puts the visitor's host in X-Fanlife-Host.
 // This front door gives that host back to Next (tenant hosts, metadata, server-action origin checks all read Host).
+import { createHash } from 'node:crypto'
+import { promises as fs } from 'node:fs'
 import http from 'node:http'
 import net from 'node:net'
+import path from 'node:path'
+import { promisify } from 'node:util'
 import zlib from 'node:zlib'
 import { pathToFileURL } from 'node:url'
 const UP = { host: '127.0.0.1', port: 3000 }
@@ -26,9 +30,9 @@ export function fix(req, status, h) {
 // 80 s each, and a visitor's page plus the links Next prefetches is such a burst. A public page is the same for every
 // visitor (the server reads the host, the path and ?lang — never a visitor's cookie), so a rendered page is kept on a
 // shelf and answered from it: fresh for a minute, then still answered at once while one render refreshes it behind
-// (rules 104, 105). Five minutes since 24.12.2026: at one, the renders alone took more than Google's free month of server
-// time, and the visitor is answered from the shelf either way. Never the desk, an API, a signed page, a non-GET, the owner's own session, or a page that set a cookie.
-export const FRESH_MS = 5 * 60_000
+// (rules 104, 105). Fifteen minutes since 25.12.2026 (five on 24.12): the renders behind took most of Google's free server time,
+// and the visitor is answered from the shelf either way. A change the owner saves in the desk ages the whole shelf at once. Never the desk, an API, a signed page, a non-GET, the owner's own session, or a page that set a cookie.
+export const FRESH_MS = 15 * 60_000
 export const STALE_MS = 12 * 3600_000
 const MAX_ENTRIES = 400
 const MAX_BODY = 3 * 1024 * 1024
@@ -71,6 +75,8 @@ export function makeShelf(now = () => Date.now()) {
       m.delete(key); m.set(key, e) // most recently used last
       return { ...e, state: age <= FRESH_MS ? 'hit' : 'stale' }
     },
+    /** The owner changed something: every page is still answered at once, and rendered again behind its next visitor. */
+    age() { for (const e of m.values()) e.at = Math.min(e.at, now() - FRESH_MS - 1) },
     put(key, status, headers, body) {
       m.delete(key)
       // kept twice: as rendered, and packed for every visitor whose browser (or edge) takes gzip
@@ -95,6 +101,69 @@ var c=document.createElement('div');c.setAttribute('aria-busy','true');c.style.c
 function again(){if(++n<14)setTimeout(ask,1200);else c.remove()}
 function ask(){fetch(location.href,{headers:{accept:'text/html'},credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf(file)>=0)return again();try{sessionStorage.setItem(k,String(past+1))}catch(e){}location.reload()}).catch(again)}
 ask()})();`
+// ── What never needs the site at all (25.12.2026, rule cloud-free-tier) ──────────────────────────────────────────────
+// Every second a request is open is counted. A day's measure: scanners asking for `/.env` were given a rendered 404 page
+// (up to 14 s each), a backlink robot read whole club pages, and eBay's notice of every closed account in the world went
+// through Next. The front door answers them itself.
+const SCAN = /(^|\/)\.(?!well-known(\/|$))[a-z_]|\.(php\d?|aspx?|jsp|cgi|sql|bak|ini|ya?ml)$|^\/(api\/)?(config|env|openapi|swagger|credentials|secrets)\.(js|json)$|^\/(wp-|wordpress|phpmyadmin|cgi-bin|actuator|vendor\/|(auth|rest|storage)\/v1(\/|$))/i
+/** robots that send no visitors; robots.txt names the same ones (app/robots.ts) */
+const REFUSED = /SERankingB|Bytespider|PetalBot|CCBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot/i
+export function refusal(req) {
+  const p = String(req.url || '').split('?')[0]
+  if (SCAN.test(p)) return 404
+  return p !== '/robots.txt' && REFUSED.test(String(req.headers['user-agent'] || '')) ? 403 : 0
+}
+// eBay's notice: Next keeps the names of our own buyers, hashed, in this file (lib/shop/ebay/store.ts). A notice about
+// anybody else is answered here; a possible buyer, a file older than ten minutes or an unreadable notice goes to Next.
+export const EBAY_PATH = '/api/shop/ebay/deletion'
+export const EBAY_FILE = '/tmp/fl-ebay-buyers.json'
+export const nameHash = (s) => createHash('sha256').update(String(s)).digest('hex')
+export function stranger(body, list, ageMs) {
+  try {
+    if (!Array.isArray(list) || !(ageMs >= 0 && ageMs < 600_000)) return false
+    const d = JSON.parse(body).notification.data, who = [d.username, d.userId].filter((x) => typeof x === 'string' && x)
+    return who.length > 0 && !who.some((w) => list.includes(nameHash(w)))
+  } catch { return false }
+}
+async function isStranger(body) {
+  try {
+    const [st, text] = await Promise.all([fs.stat(EBAY_FILE), fs.readFile(EBAY_FILE, 'utf8')])
+    return stranger(body, JSON.parse(text), Date.now() - st.mtimeMs)
+  } catch { return false }
+}
+const read = (req, max) => new Promise((ok, no) => {
+  const parts = []; let n = 0
+  req.on('data', (c) => { n += c.length; if (n > max) no(new Error('too big')); else parts.push(c) })
+  req.on('end', () => ok(Buffer.concat(parts))); req.on('error', no)
+})
+// The build's own browser files, straight from the disk: their names are content hashes. Packed once, kept while they are asked for.
+const gzip = promisify(zlib.gzip)
+const TYPES = { js: 'application/javascript; charset=UTF-8', css: 'text/css; charset=UTF-8', woff2: 'font/woff2', json: 'application/json; charset=UTF-8', map: 'application/json; charset=UTF-8' }
+const packed = new Map()
+let packedBytes = 0
+export function staticFile(req, root = path.resolve('.next/static')) {
+  if (req.method !== 'GET' || req.headers.range) return null
+  let p
+  try { p = decodeURIComponent(String(req.url || '').split('?')[0]) } catch { return null }
+  if (!p.startsWith('/_next/static/') || p.includes('\0')) return null
+  const file = path.resolve(root, p.slice('/_next/static/'.length)), type = TYPES[path.extname(file).slice(1)]
+  return type && file.startsWith(root + path.sep) ? { file, type } : null
+}
+async function sendStatic(req, res, hit) {
+  const text = hit.type !== TYPES.woff2, gz = text && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''))
+  let out = gz ? packed.get(hit.file) : null
+  if (!out) {
+    try { out = await fs.readFile(hit.file) } catch { return false }
+    if (gz) {
+      out = await gzip(out, { level: 6 })
+      if (!packed.has(hit.file)) { packed.set(hit.file, out); packedBytes += out.length }
+      while (packedBytes > 48 * 1048576) { const [k, v] = packed.entries().next().value; packed.delete(k); packedBytes -= v.length }
+    }
+  }
+  res.writeHead(200, { 'content-type': hit.type, 'cache-control': 'public, max-age=31536000, immutable', ...(text ? { vary: 'Accept-Encoding' } : {}), ...(gz ? { 'content-encoding': 'gzip' } : {}), 'content-length': String(out.length) })
+  res.end(out)
+  return true
+}
 const shelf = makeShelf()
 const renewing = new Map()
 const HOP = ['content-length', 'content-encoding', 'transfer-encoding', 'connection', 'keep-alive']
@@ -158,6 +227,15 @@ const server = http.createServer(async (req, res) => {
     res.end(OLDER_SCRIPT)
     return
   }
+  const no = refusal(req)
+  if (no) { req.resume(); res.writeHead(no, { 'content-type': 'text/plain', 'cache-control': 'no-store' }); res.end(no === 404 ? 'Not found' : 'Forbidden'); return }
+  const asset = staticFile(req)
+  if (asset && await sendStatic(req, res, asset)) return
+  let sent = null
+  if (req.method === 'POST' && String(req.url || '').split('?')[0] === EBAY_PATH) {
+    try { sent = await read(req, 65536) } catch { res.writeHead(413); res.end(); return }
+    if (await isStranger(sent.toString('utf8'))) { res.writeHead(204, { 'cache-control': 'no-store' }); res.end(); return }
+  }
   const key = shelfKey(req)
   let kept = key ? shelf.get(key) : null
   // the page is being rendered right now (the table is still being laid, or another visitor asked first): join that
@@ -181,6 +259,7 @@ const server = http.createServer(async (req, res) => {
   }
   const up = http.request({ ...UP, method: req.method, path: req.url, headers }, (r) => {
     const status = r.statusCode || 502
+    if (status < 400 && req.method !== 'GET' && req.method !== 'HEAD' && String(req.url).startsWith('/api/master/') && String(req.headers.cookie || '').includes('fan-life-admin=')) shelf.age()
     if (olderBuild(req.method, req.url, status)) {
       r.resume()
       res.writeHead(302, { location: OLDER_PATH, 'cache-control': 'no-store' })
@@ -199,7 +278,7 @@ const server = http.createServer(async (req, res) => {
   })
   up.on('error', () => { settle(); if (!res.headersSent) res.writeHead(502); res.end('starting') })
   res.on('close', () => { if (!res.writableEnded) settle() })
-  req.pipe(up)
+  if (sent) up.end(sent); else req.pipe(up)
 })
 // open the door only once Next answers, so the platform's startup probe never routes a visitor to a cold server
 const ready = () => new Promise((ok) => {
