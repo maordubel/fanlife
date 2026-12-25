@@ -2076,6 +2076,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     if (pushIn && actNow) { pushIn.t += dt; if (actNow.hold) actNow.hold.on = true; // (the other side is built while the lens is on its way; if it is not there yet the lens creeps on in, and never opens on half a place)
       if (pushIn.t >= WAY_IN.push && (!setHalf() || pushIn.t >= WAY_IN.push + WAY_IN.wait)) { pushIn = null; landT = 0 } }
     const af = pushIn ? null : actNow
+    if (af?.hold) af.hold.on = false // (held from its first frame, so the card never blinks before the lens has set off; its place may hold it again below)
     arena?.update(pushIn && actNow ? actNow : af, dt, warmOn); if (!af) setOf = ''
     { const fl = af && arena ? arena.floor(af) : null; if (fl !== actFloor) { actFloor = fl; for (const x of standers) stood.delete(x) } }
     // the act's own ground is his while he plays it: no parked car, cart or passer-by between the lens and the game

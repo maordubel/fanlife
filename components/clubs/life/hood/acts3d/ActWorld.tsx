@@ -99,7 +99,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v, coast}), [act, level, mode, v, coast])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
   /** nobody stands in the picture yet (stage.ts): the film and the act wait, five seconds at the very most */
-  const hold = useRef({on: false}), held = useRef(0)
+  const hold = useRef({on: true}), held = useRef(0)
   const [juice] = useState(()=>({current:newJuice()})), still = useRef(reduced), life = useRef(0), stamped = useRef(false)
   // the act's film (film.ts): its entry under the title, its exit after the last touch
   const entryFilm = useRef(entryFilmOf(act, demo.current)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
