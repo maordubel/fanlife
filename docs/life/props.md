@@ -8,8 +8,8 @@ Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand.
 |---|---|---|
 | an object drawn on the glass | 9 | 1946 (81%) |
 | the mini-game that is about it | 330 | 34 (1%) |
-| a model in the room, or in the street | 244 | 116 (5%) |
-| **nothing, the word alone** | 1830 | **317 (13%)** |
+| a model in the room, or in the street | 243 | 116 (5%) |
+| **nothing, the word alone** | 1831 | **317 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 

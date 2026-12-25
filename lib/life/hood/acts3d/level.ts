@@ -250,10 +250,10 @@ type Cast = ArenaActor & {who: string}
 const bent = (h: number): ArenaPose => (h > 0.86 ? {knees: true} : h > 0.03 ? {crouch: h / 0.86} : {})
 /** the child's hand in his, before it slips */
 const HOLD: L3 = {u: -0.31, y: 0.8, v: 0.14}
-function hero(s: LevelS): ArenaActor {
+function hero(s: LevelS, film = false): ArenaActor {
   const {at, yaw, h} = s, up = lerp(1.57, 1.08, smooth(h)), ahead = lerp(0.17, 0.36, smooth(h)), walk = s.phase === 'walk' || (s.phase === 'come' && s.out === 'bench'), before = (r: number, y: number, a: number) => by(at, yaw, r, y, a)
   const pose: ArenaPose = {speed: walk ? 1.5 : 0, mood: s.phase === 'end' ? 'smile' : s.phase === 'meet' ? 'warm' : 'worried', lookDown: s.phase === 'pick' ? 0.6 : s.phase === 'meet' && s.v === 'father' ? lerp(0.5, 0, h) : 0, ...(walk ? {} : bent(h))}
-  if (s.phase === 'let') { if (s.v === 'father' && s.phaseT < 0.6) { pose.reachL = HOLD; pose.grip = 0.7; pose.mood = 'smile' } else if (s.v === 'third') pose.mood = s.phaseT < 0.6 ? 'smile' : 'surprised'; else pose.mood = 'surprised' }
+  if (s.phase === 'let') { if (s.v === 'father' && s.phaseT < GONE_S && (!s.late || film)) { pose.reachL = HOLD; pose.grip = 0.7; pose.mood = 'smile' } else if (s.v === 'third') pose.mood = s.phaseT < 0.6 ? 'smile' : 'surprised'; else pose.mood = 'surprised' }
   // hands round the mouth for a name; two fingers for a whistle
   const calls = s.phase === 'look' ? Math.max(smooth(s.breath * 1.5), s.voice < 0.7 ? 1 : 0) : 0
   if (calls > 0.15) { pose.reachR = before(0.07, up, ahead); if (s.v === 'father') pose.reachL = before(-0.07, up, ahead) }
@@ -268,12 +268,12 @@ function hero(s: LevelS): ArenaActor {
   }
   return {at: l3(at), face: yaw, pose}
 }
-function cast(s: LevelS): Cast[] {
+function cast(s: LevelS, film = false): Cast[] {
   const out: Cast[] = [], {at, yaw} = s, over = s.phase === 'end', k = s.phase === 'come' ? smooth(s.phaseT / COME_S) : 1, put = (who: string, p: P2, face: number, pose: ArenaPose, clear = true) => out.push({who, at: l3(clear ? aside(roomOf(s), p) : p), face, pose}), facingHim = yaw + Math.PI
   if (s.v === 'father') {
     // his father beside him, the paper folded: he has stood where the child stands now
     if (!s.late && s.leg === 0 && s.phase !== 'come' && !over) put('dad', {u: 1.15, v: 1.9}, s.phase === 'let' ? 0.3 : Math.atan2(-(at.u - 1.15), at.v - 1.9), {speed: 0, mood: s.phase === 'let' ? 'warm' : 'worried', reachL: by({u: 1.15, v: 1.9}, s.phase === 'let' ? 0.3 : 2.6, -0.2, 1.02, 0.3), grip: 0.5})
-    if (s.phase === 'let' && (!s.late || s.phaseT < 0.1)) { const run = clamp((s.phaseT - 0.6) / 1.3), p = {u: lerp(-0.6, -1.5, run), v: lerp(0.1, 2.1, run)}; put('kid', p, run > 0 ? 0.42 : 0, {speed: run > 0 && run < 1 ? 1.7 : 0, mood: 'laugh', ...(s.phaseT < 0.6 ? {reachR: HOLD, grip: 0.7} : {})}, false) }
+    if (s.phase === 'let' && (!s.late || film)) { const run = clamp((s.phaseT - 0.6) / 1.3), p = {u: lerp(-0.6, -1.5, run), v: lerp(0.1, 2.1, run)}; put('kid', p, run > 0 ? 0.42 : 0, {speed: run > 0 && run < 1 ? 1.7 : 0, mood: 'laugh', ...(s.phaseT < 0.6 ? {reachR: HOLD, grip: 0.7} : {})}, false) }
     // between him and the place he looks for stand two backs; a man on his knees, and they step aside and look down
     const m = markOf(s), eyes = s.out === 'eyes', backs = m.k === 'shoe' ? [['guard:2', 0.6]] as const : [['guard:0', 0.46], ['guard:1', 0.7]] as const, o = smooth(s.open), base = s.phase === 'walk' ? s.from : at, look = s.phase === 'look' || s.phase === 'walk' || s.phase === 'let' || (eyes && s.phase === 'meet')
     if (look) { const from = eyes && s.phase === 'meet' ? s.from : base, d = Math.hypot(m.at.u - from.u, m.at.v - from.v); backs.forEach(([who, f], i) => { const his = m.k === 'twin' && i === 1, sd = i ? -1 : 1, p = by(from, m.yaw, lerp(0.3 * (1 - f), sd * (his ? 0.62 : 0.86), o), 0, d * f), him = Math.atan2(-(at.u - p.u), at.v - p.v)

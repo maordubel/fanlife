@@ -86,6 +86,8 @@ export function drawLevel(o: PictureKit): ActPicture {
   }
   /** the whole scene this stands in: the street's sun is there, and the bodies of the cast */
   const top = () => { let x: THREE.Object3D = G; while (x.parent) x = x.parent; return x }
+  /** he is dressed and the stage has let him in front of the lens (stage.ts → warmNew holds a new coat off its layer): never a pair of shoes with nobody in them */
+  const stands = (im: THREE.Object3D) => !!im.userData.in && im.layers.isEnabled(0)
   /** the low sun as the street has it, so the light and the long shades between the legs lie the way his own shadow does */
   const sun = {yaw: 0.62, reach: 2, asked: false}
   function findSun() {
@@ -126,7 +128,7 @@ export function drawLevel(o: PictureKit): ActPicture {
     if (list !== s.folk) { list = s.folk; was = new Float32Array(s.folk.length * 2).fill(NaN) }
     const snap = film || dt < 0 || dt > 0.4, q = 1 - Math.exp(-Math.max(0, dt) * 7), eye = f.cam.at, lu = f.cam.look.u - eye.u, lv = f.cam.look.v - eye.v, L = Math.hypot(lu, lv) || 1, sung = s.out === 'sung'
     for (let i = 0; i < s.folk.length; i++) { if (lite && i % 3 === 2) continue
-      const p = s.folk[i]!, w = p.who; if (!folk.step[w]!.userData.in) continue
+      const p = s.folk[i]!, w = p.who; if (!stands(folk.step[w]!)) continue
       folkAt(s, p, f.t, here); const a = was[i * 2]!, b = was[i * 2 + 1]!, near = Math.abs(here.v - b) < 3 && !snap
       const u = was[i * 2] = near ? a + (here.u - a) * q : here.u, v = was[i * 2 + 1] = near && !p.sp ? b + (here.v - b) * q : here.v
       const du = u - eye.u, dv = v - eye.v, d = Math.hypot(du, dv); if (d > 0.9 && (du * lu + dv * lv) / (d * L) < 0.6) continue
@@ -146,13 +148,13 @@ export function drawLevel(o: PictureKit): ActPicture {
     const m0 = s.marks[0]!, m1 = s.marks[1]!, passed = s.leg > 0 || s.phase === 'walk'
     if (father) {
       const one = folk.step[1]!, him = Math.atan2(-(s.at.u - m0.at.u), s.at.v - m0.at.v), face = passed || s.leg > 0 ? him : m0.yaw + 0.5, yaw = face + Math.PI, go = feet[1]?.rest ?? 0
-      if (one.userData.in && !over) { const n = more(one, {u: m0.at.u, y: 0, v: m0.at.v}, TWIN, yaw, 0, LOOK.fabric); if (n >= 0) folk.go[1]?.setX(n, go); more(under, {...m0.at, y: 0.024, v: m0.at.v}, 0.7); shod(his, 1, m0.at.u, m0.at.v, yaw, TWIN, go, 1.12) }
+      if (stands(one) && !over) { const n = more(one, {u: m0.at.u, y: 0, v: m0.at.v}, TWIN, yaw, 0, LOOK.fabric); if (n >= 0) folk.go[1]?.setX(n, go); more(under, {...m0.at, y: 0.024, v: m0.at.v}, 0.7); shod(his, 1, m0.at.u, m0.at.v, yaw, TWIN, go, 1.12) }
       if (s.shoe === 'lost' && s.leg < 2 && !over) { const p = {u: m1.at.u, y: 0.012, v: m1.at.v}; more(under, {...p, y: 0.026}, 0.42); more(his, {...p, y: 0.045}, 0.86, m1.yaw + 1.9, 1.25) }
       // his own two feet: one shoe, one sock; both before he ran, and both again at the end
       const kid = f.cast.find(c => c.who === 'kid'); if (kid) { const both = s.phase === 'let' || (s.shoe === 'on' && s.k0 > 1.1), k = 0.86; dressed(his, kid, 1, k); dressed(both ? his : sock, kid, -1, k) }
     } else {
       // three old men and one paper: they stand, and everybody goes round them
-      for (let i = 0; i < 3; i++) { const w = (i * 2) % 4, im = folk.step[w]!; if (!im.userData.in) break; const a = i * 2.1 + m0.yaw + 0.4, u = m0.at.u - Math.sin(a) * 0.56, v = m0.at.v + Math.cos(a) * 0.56, yaw = a + Math.PI + Math.PI, go = feet[w]?.rest ?? 0, n = more(im, {u, y: 0, v}, 0.95 + 0.02 * i, yaw, 0, [LOOK.coat4, LOOK.coat2, LOOK.coat6][i]); if (n >= 0) folk.go[w]?.setX(n, go); more(under, {u, y: 0.022, v}, 0.95); shod(shoes, w, u, v, yaw, 0.96, go, 1.1, LOOK.leather) }
+      for (let i = 0; i < 3; i++) { const w = (i * 2) % 4, im = folk.step[w]!; if (!stands(im)) break; const a = i * 2.1 + m0.yaw + 0.4, u = m0.at.u - Math.sin(a) * 0.56, v = m0.at.v + Math.cos(a) * 0.56, yaw = a + Math.PI + Math.PI, go = feet[w]?.rest ?? 0, n = more(im, {u, y: 0, v}, 0.95 + 0.02 * i, yaw, 0, [LOOK.coat4, LOOK.coat2, LOOK.coat6][i]); if (n >= 0) folk.go[w]?.setX(n, go); more(under, {u, y: 0.022, v}, 0.95); shod(shoes, w, u, v, yaw, 0.96, go, 1.1, LOOK.leather) }
       if (papers.userData.in) more(papers, {u: m0.at.u, y: 1.12, v: m0.at.v}, 2.3, m0.yaw + 0.8, 0.1, undefined, 1, 1.1)
       bench.visible = s.out === 'bench'; if (bench.visible) { const a = f.cast.find(c => c.who === 'dad'), b = f.cast.find(c => c.who === 'neighbour'); if (a && b) { bench.position.set(-(a.at.u + b.at.u) / 2, 0, (a.at.v + b.at.v) / 2); bench.rotation.y = a.face; more(under, {u: (a.at.u + b.at.u) / 2, y: 0.021, v: (a.at.v + b.at.v) / 2}, [2.3, 1, 1.3], a.face) } }
     }

@@ -94,7 +94,7 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   // each way plays the moment it is (the note shown at the hall door, the till counted, the 18:30 run, Dad's pace through
   // Gate 7, the drum behind the goal at Gate 5, the radio far away). The pilots keep what they have.
   'hta-another-home': {'the-note': 'ticket-desk', broom: 'shirt-rescue', 'the-door': 'terrace-echo'},
-  'hta-cup-stall': {'hand-it-over': 'last-bus', 'close-it': 'crate-shift', 'tv-with-dad': 'spot-the-shirt'},
+  'hta-cup-stall': {'hand-it-over': 'last-bus', 'close-it': 'crate-shift', 'tv-with-dad': 'programme-hunt'},
   'hta-sixteen-years': {'stand-with-him': 'four-sightlines', early: 'ticket-desk', 'dads-car': 'dads-pace', elsewhere: 'radio-dial'},
   'hta-four-days': {crowd: 'find-my-people', 'the-steps': 'four-sightlines'},
   'hta-the-double': {'gate-7': 'dads-pace', 'gate-5': 'drum-tempo'},
@@ -109,7 +109,8 @@ export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<strin
   ...MD_SCENE_ACTS, ...HTA_SCENE_ACTS,
 }
 /* what a moment on the terrace is, for the hand lists below: watching it, answering it, moving through it, finding someone */
-const WATCH: readonly ActId[] = ['four-sightlines', 'spot-the-shirt', 'touchline-mic', 'find-my-people', 'programme-hunt']
+// (watching a match is not picking the real shirt off a rail, nor holding somebody's microphone)
+const WATCH: readonly ActId[] = ['four-sightlines', 'find-my-people', 'programme-hunt']
 const ANSWER: readonly ActId[] = ['terrace-echo', 'encore-beat', 'lost-scarf', 'banner-crew']
 const MOVE: readonly ActId[] = ['concourse-walk', 'dads-pace', 'find-my-people', 'platform-run', 'four-journeys']
 const FIND: readonly ActId[] = ['find-my-people', 'concourse-walk', 'spot-the-shirt']
@@ -134,18 +135,18 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'md16-whistle': {clap: ['drum-tempo'], together: l('concourse-walk', 'dads-pace', MOVE), quiet: ['who-was-there', 'four-sightlines']},
   'md18-way-out': {friends: l('four-journeys', 'platform-run', MOVE), meet: ['find-my-people', 'dads-pace']},
   'md19-morning': {read: ['programme-hunt', 'fanzine-deadline'], listen: ['radio-dial'], draw: ['chalk-goal']},
-  'md03-warmup': {runner: ['spot-the-shirt'], pattern: ['tifo-mosaic', 'chalk-goal'], keeper: ['programme-hunt']},
+  'md03-warmup': {runner: ['four-sightlines', 'find-my-people'], pattern: ['tifo-mosaic', 'chalk-goal'], keeper: ['programme-hunt']},
   'md04-response': {scarf: l('lost-scarf', 'banner-crew', ANSWER), listen: l('terrace-echo', 'encore-beat', ANSWER)},
-  'md11-halftime': {stay: ['programme-hunt', 'spot-the-shirt', 'four-sightlines'], buy: ['coin-count', 'late-shift', 'crate-shift'], concourse: l('concourse-walk', MOVE)},
-  'md12-back': {gap: ['four-sightlines', 'spot-the-shirt'], wait: ['find-my-people', 'concourse-walk']},
+  'md11-halftime': {stay: ['programme-hunt', 'four-sightlines'], buy: ['coin-count', 'late-shift', 'crate-shift'], concourse: l('concourse-walk', MOVE)},
+  'md12-back': {gap: ['find-my-people', 'terrace-echo'] /* from the opening: his mate is up there, keeping the place */, wait: ['find-my-people', 'concourse-walk']},
   // (ask: his mate is already telling him how it went, so nobody has to be found: they walk up together while he tells it)
-  'md07-flag': {shift: l('spot-the-shirt', 'four-sightlines', 'one-exposure'), ask: ['concourse-walk']},
+  'md07-flag': {shift: ['four-sightlines', 'one-exposure'], ask: ['concourse-walk']},
   'md15-last-stretch': {stay: l('encore-beat', ANSWER, WATCH), help: ['four-sightlines', 'find-my-people'], early: l('platform-run', 'four-journeys', 'phone-call', MOVE)},
-  'md06-run': {track: l('touchline-mic', WATCH), zone: ['touchline-mic'], share: l('find-my-people', ANSWER)},
+  'md06-run': {track: ['four-sightlines', 'find-my-people', 'programme-hunt'], zone: ['touchline-mic'], share: l('find-my-people', ANSWER)},
   'md09-argument': {tiles: ['kit-detective', 'programme-hunt', 'touchline-mic', 'ticket-desk'], unsure: l('ticket-desk', RECALL), hear: ['four-sightlines', 'touchline-mic']},
   'md10-other-end': {listen: l('terrace-echo', ANSWER), pitch: l('four-sightlines', WATCH)},
   'md13-board': {number: ['touchline-mic', 'kit-detective'], sheet: l('programme-hunt', RECALL), unknown: ['four-sightlines', 'find-my-people', 'touchline-mic']},
-  'md17-photo': {frame: ['one-exposure'], own: l('one-exposure', WATCH), away: l('terrace-echo', ANSWER)},
+  'md17-photo': {frame: ['one-exposure'], own: ['one-exposure'], away: l('terrace-echo', ANSWER)},
   'md14-three-rows': {hand: l('terrace-echo', ANSWER), watch: l('banner-crew', ANSWER, WATCH)},
   'md20-bench': {warm: l('dust-trials', BALL), shape: l('chalk-goal', BALL), kit: ['kit-detective', 'spot-the-shirt', 'shirt-memory']},
   'md21-first-touch': {return: ['combo-two'], turn: ['dust-trials', 'first-touch']},
@@ -154,7 +155,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'md24-shirt-after': {return: ['shirt-memory', 'keepsake-give', 'pocket-check'], log: ['programme-hunt', 'kit-detective'], ask: ['keepsake-give', 'shirt-memory', 'pocket-check']},
   // chapters of the written life whose one game came back within three nodes of the same game (audit 21.12.2026)
   'missing-square': {swap: ['sticker-triangle'], packets: ['packet-open', 'coin-count'], 'play-for-it': ['tile-flick', 'penalty-wall']},
-  'the-armchair': {'sit-with-dad': ['spot-the-shirt', 'cuff-roll'], 'read-it-later': ['coin-count', 'late-shift'], 'bring-the-little-one': ['keepsake-give', 'shirt-memory']},
+  'the-armchair': {'sit-with-dad': ['radio-dial', 'cuff-roll'], 'read-it-later': ['coin-count', 'late-shift'], 'bring-the-little-one': ['keepsake-give', 'shirt-memory']},
   'their-saturday': {'go-to-theirs': ['find-my-people', 'four-sightlines', 'encore-beat'], 'radio-in-one-ear': ['radio-dial', 'coin-count'], 'swap-with-dad': ['three-yeses', 'keepsake-give']},
   // ways the spread had filled from the place's pool with a game the moment is not (review 21.12.2026)
   'f02-colour': {wear: ['lost-scarf'], carry: ['find-my-people', 'keepsake-give']},

@@ -172,8 +172,9 @@ export type Act3dDef<S extends Act3dState = Act3dState> = {
   /** the aim plane a touch is projected on (null: the touch is read on the glass only) */
   plane(s: S): {n: L3; d: number} | null
   scene(s: S): ArenaScene
-  hero(s: S): ArenaActor
-  cast(s: S): (ArenaActor & {who: string})[]
+  /** (`film`: while his entry film is on: a version may show there what is already gone when he plays) */
+  hero(s: S, film?: boolean): ArenaActor
+  cast(s: S, film?: boolean): (ArenaActor & {who: string})[]
   /** the framing, for a glass of this aspect (a phone held upright sees wider) */
   cam(s: S, aspect: number): ArenaCam
   /** the hour it is played at (minutes of the day); absent: the street's own */

@@ -261,6 +261,16 @@ export function owesTurn(play: StoryPlay): Mission | null {
   return m?.complication && ((m.turnAtWhistle && play.state.flags[FLARE_OUT] !== m.id) || (m.turnAfterGame && playedIt(m, play))) ? m : null
 }
 
+/**
+ * When what is owed at the end is asked. A turn of the last whistle needs the whistle: heard from the stand it is asked now;
+ * on a night the archive has no row for, the match goes by first with no name, no score and no goal ('match'); lived anywhere
+ * else (at the kiosk's radio, behind the counter, at a shut gate), or walked out of early, it never happened to him (null).
+ */
+export function turnNow(owed: Mission | null, o: {place: 'barrier' | 'radio' | null; end: 'full-time' | 'left' | null}): 'ask' | 'match' | null {
+  if (!owed?.turnAtWhistle) return owed ? 'ask' : null
+  return o.place !== 'barrier' || o.end === 'left' ? null : o.end === 'full-time' ? 'ask' : 'match'
+}
+
 /** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version. */
 const TURNS = new Map<string, number>()
 const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) { const way = plan.split('/')[1] ?? '', wrote = m.approaches.some(a => a.id === way) ? stepsOf(m, way).length : steps; TURNS.set(k, turnStep(m, way, Math.min(steps, wrote))) } return TURNS.get(k)! }

@@ -167,7 +167,7 @@
 
 3. **Head for the front rail** `rail`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
    2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** the life remembers `script:F28:first` = rail
 
@@ -2277,7 +2277,7 @@
 
 2. **Go down to the front alone** `front`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together. Scene: The concourse, loud and packed. Whoever came with you walks a step behind..
    2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** the life remembers `script:F23:step` = front
 
@@ -3712,7 +3712,7 @@
 3. **Suggest somewhere else** `elsewhere`
    1. Talk to Ofir (The corner): Ofir: “Sit. Say nothing. Perfect.”
    2. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
-      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down. Scene: Coins on a window sill under a price card.
+      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
    - **What this way changes:** the life remembers `script:F25:hour` = elsewhere
 
 **The turn (told as it happens, after his first step)**
@@ -4182,17 +4182,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A step on a road of his own.
 - **Who wants what:** Batya gives it: “New board, new gate. Some faces stayed.”
 - **What changes:** keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
-- **Playable action:** He plays “The real one”: Find the real shirt. Before it: reach The ground.
+- **Playable action:** He plays “The loupe”: Find the odd seam. Before it: reach The ground.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2022. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2022.
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The old gate is a wall now. A steward is watching. He knows your face.”). During “The real one” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The old gate is a wall now. A steward is watching. He knows your face.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** What stayed
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be a plain supporter → no line: the aftermath card says it · Take a new role, if asked → no line: the aftermath card says it · Stay at a distance → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “New board, new gate. Some faces stayed.” · need: Batya asks it · collision “The old gate is a wall now. A steward is watching. He knows your face.” · approaches: 1 step in the first way · play: The real one: Find the real shirt · complication: Be a plain supporter / Take a new role, if asked / Stay at a distance · payoff the aftermath card · aftermath: keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
+- **Contract (§4):** hook “New board, new gate. Some faces stayed.” · need: Batya asks it · collision “The old gate is a wall now. A steward is watching. He knows your face.” · approaches: 1 step in the first way · play: The loupe: Find the odd seam · complication: Be a plain supporter / Take a new role, if asked / Stay at a distance · payoff the aftermath card · aftermath: keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
 
 **The offer**
 
@@ -4205,7 +4205,7 @@
 
 1. **Read the new board** `the-board`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot. Scene: Old prints and a glass loupe on a table.
    - **What this way changes:** nothing material
 
 2. **Come in by the old gate** `the-gate`

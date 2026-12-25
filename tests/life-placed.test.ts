@@ -11,7 +11,7 @@ import type {HoodRun} from '@/lib/life/hood/run'
 import {seaClose} from '@/lib/life/hood/city'
 import {MISSIONS, missionById, newLife, resolve, stepsOf} from '@/lib/life/hood/story/director'
 import {FLARE_OUT} from '@/lib/life/hood/story/flare'
-import {dueNow, missionWaits, newPlay, owesTurn, wantsComplication} from '@/lib/life/hood/story/play'
+import {dueNow, missionWaits, newPlay, owesTurn, turnNow, wantsComplication} from '@/lib/life/hood/story/play'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
 import {readFileSync} from 'node:fs'
@@ -77,6 +77,11 @@ describe('the six have a place in the story', () => {
     const id = 'nobody-went-home', m = missionById(id)!, st = {...newLife(), age: m.age, open: {id, approach: 'the-fence'}}, play = (flags: Record<string, string> = {}) => ({...newPlay({...st, flags}), plan: `${id}/the-fence`}), run = (step: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps: 2}]}}}) as unknown as HoodRun
     expect(m.turnAtWhistle).toBe(true); for (const step of [0, 1, 2]) expect(wantsComplication(run(step), play())).toBeNull()
     expect(owesTurn(play())?.id).toBe(id); expect(owesTurn({...play(), choice: 'lift-them'})).toBeNull(); expect(owesTurn({...play(), asked: true})).toBeNull(); expect(owesTurn(play({[FLARE_OUT]: id}))).toBeNull()
+    // a night the archive has no row for has its whistle too; away from the stand, or gone before the end, there is nobody to lose there
+    const owed = owesTurn(play()), at = (place: 'barrier' | 'radio' | null, end: 'full-time' | 'left' | null) => turnNow(owed, {place, end})
+    expect(at('barrier', 'full-time')).toBe('ask'); expect(at('barrier', null)).toBe('match'); expect(at('barrier', 'left')).toBeNull()
+    for (const end of ['full-time', null] as const) { expect(at('radio', end)).toBeNull(); expect(at(null, end)).toBeNull() }
+    expect(turnNow(null, {place: 'barrier', end: null})).toBeNull(); expect(turnNow(missionById('hta-the-roof')!, {place: null, end: 'left'})).toBe('ask')
     // nobody asked him: nobody answers for him
     expect(resolve(st).state.flags[`story:met:${id}`]).toBeUndefined(); expect(resolve(st, 'lift-them').state.flags[`story:met:${id}`]).toBe('lift-them')
     expect(wayActVariant(m, 'the-fence', 'eye-level' as never)).toBe('late'); expect(wayActVariant(m, 'the-fence', wayAct(m, 'the-fence')!.act)).not.toBe('late')

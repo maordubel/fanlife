@@ -29,7 +29,8 @@ describe('eye level · playing it', () => {
   it('a hand that goes to his height finds him itself, on every seed', () => { for (const v of VS) for (let seed = 1; seed < 25; seed++) { const s = hand(make(seed, v)); expect(s.done, `${v} ${seed}`).toBe(true); expect(found(s)).toBe(v === 'father' ? 'eyes' : 'whistle'); expect(levelStars(s), `${v} ${seed} ${s.worry}`).toBe(3); if (v === 'father') expect(s.shoe).toBe(true) } })
   it('after the last whistle of the big night: at night, no grandfather, no hand to hold, and he is found the same way', () => {
     for (let seed = 1; seed < 13; seed++) { const s = make(seed, 'late'), who = new Set<string>(), goals = new Set<string>(), said = new Set<string>()
-      expect(D.cast(s).some(c => c.who === 'kid')).toBe(true)   // (his film still has the hand in it, a minute ago)
+      // (his film still has the hand in it, a minute ago; the count before he plays does not)
+      expect(D.cast(s, true).some(c => c.who === 'kid')).toBe(true); expect(D.hero(s, true).pose.reachL).toBeTruthy(); expect(D.cast(s).some(c => c.who === 'kid')).toBe(false); expect(D.hero(s).pose.reachL).toBeFalsy()
       levelStep(s, DT); expect(s.phase).toBe('let'); expect(D.cast(s).some(c => c.who === 'kid')).toBe(false); expect(s.v).toBe('father')
       const t = hand(make(seed, 'late')); run(make(seed, 'late'), x => { if (x.t > 0) goals.add(D.words(x).goal); D.cast(x).forEach(c => who.add(c.who)); const b = D.say!(x); if (b) said.add(b.key) }, 30)
       expect(found(t), `${seed}`).toBe('eyes'); expect(levelStars(t)).toBe(3); expect(who.has('dad')).toBe(false); expect(goals.has('story.act3d.level.goal.with')).toBe(false); expect(said.has('story.act3d.level.say.dad')).toBe(false) }
