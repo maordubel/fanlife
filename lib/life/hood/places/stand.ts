@@ -4,16 +4,19 @@
  * the rows going down in front of him full of backs, the pitch, the far stand. It is the same level and the same picture
  * as the street (no cut, no second scene): he walks in and he walks out.
  *
- * He stands at street height. The terrace goes DOWN from the walkway to a pitch sunk below the street, so a boy sees
+ * The way in climbs (places/wayIn.ts): the walkway is a flight of stairs above the street. The terrace goes DOWN from it to a pitch sunk below the street, so a boy sees
  * what a boy sees: the backs of the row in front, and the pitch only between them.
  * Pure: numbers only. The level (`hood/level.ts`) lays its floor from this; the picture (`rush-render/look/stand.ts`) builds it.
  */
+import {LIFT, wayY} from './wayIn'
+
 export type Rect = {x0: number; x1: number; z0: number; z1: number}
 export type StandPlan = {
   /** the outer wall the gate is cut through (its street face) */ wallZ: number
   /** the opening in the wall and the tunnel behind it */ gate: {w: number; h: number}
   tunnel: Rect
-  /** the walkway at the top of the terrace: where he may stand, at street height */ walkway: Rect
+  /** the walkway at the top of the terrace: where he may stand, a flight of stairs above the street */ walkway: Rect
+  /** the walkway's height over the street */ floor: number
   /** the crush barrier along the walkway's front edge */ railZ: number
   /** the rows below the walkway: `rows` steps of `depth` going down `riser` each, toward the pitch (−z) */
   terrace: {x0: number; x1: number; z0: number; rows: number; depth: number; riser: number}
@@ -27,12 +30,13 @@ export const STAND = {tunnel: 11, walkway: 9, halfWalk: 15, rows: 18, depth: 1, 
 /** `gateZ` is where the street's floor ends (the hood level's gate line) */
 export function standPlan(gateZ: number): StandPlan {
   const wallZ = gateZ - 4, t0 = wallZ - STAND.tunnel, w0 = t0 - STAND.walkway
-  const drop = STAND.rows * STAND.riser, py = -(drop + 0.7)
+  const drop = STAND.rows * STAND.riser, py = LIFT - (drop + 0.7)
   const pz1 = w0 - STAND.rows * STAND.depth - STAND.gap, pz0 = pz1 - STAND.pitchW
   return {
     wallZ, gate: {w: 6, h: 5.4},
     tunnel: {x0: -2.6, x1: 2.6, z0: t0, z1: gateZ + 1},
     walkway: {x0: -STAND.halfWalk, x1: STAND.halfWalk, z0: w0, z1: t0},
+    floor: LIFT,
     railZ: w0 - 0.15,
     terrace: {x0: -STAND.halfWalk - 8, x1: STAND.halfWalk + 8, z0: w0, rows: STAND.rows, depth: STAND.depth, riser: STAND.riser},
     pitch: {x0: -STAND.pitchL / 2, x1: STAND.pitchL / 2, z0: pz0, z1: pz1, y: py},
@@ -61,7 +65,7 @@ export const throughGate = (p: StandPlan, x: number, z: number) => z < p.wallZ &
 /** somebody who jumps when the terrace does: a man between the wall and the pitch, the width of the terrace, and nobody in the street behind */
 export const underRoar = (p: StandPlan, x: number, z: number) => z < p.wallZ && z > p.pitch.z1 && x >= p.terrace.x0 && x <= p.terrace.x1
 /** the height of a terrace row's tread (row 0 is the first below the walkway) and of a far row */
-export const rowY = (p: StandPlan, row: number) => -(row + 1) * p.terrace.riser
+export const rowY = (p: StandPlan, row: number) => p.floor - (row + 1) * p.terrace.riser
 export const rowZ = (p: StandPlan, row: number) => p.terrace.z0 - (row + 0.5) * p.terrace.depth
 export const farY = (p: StandPlan, row: number) => p.far.y + row * p.far.riser
 export const farZ = (p: StandPlan, row: number) => p.far.z0 - (row + 0.5) * p.far.depth
@@ -88,9 +92,10 @@ export function frontRows(p: StandPlan, r: () => number): {x: number; z: number;
   for (let row = 0; row < FRONT.rows; row++) for (let x = -FRONT.half + 0.4 + (row % 2) * 0.35; x < FRONT.half; x += 0.72) { if (r() < 0.14) continue; out.push({x: x + (r() - 0.5) * 0.12, z: rowZ(p, row), face: Math.PI + (r() - 0.5) * 0.3}) }
   return out
 }
-/** the height under a point inside the ground: the walkway and the tunnel are the street's height, the rows go down */
+/** the height under a point inside the ground: the stairs up, the walkway, the rows going down; null outside it */
 export function standHeight(p: StandPlan, x: number, z: number): number | null {
-  if (z > p.terrace.z0 || z < p.terrace.z0 - p.terrace.rows * p.terrace.depth || x < p.terrace.x0 || x > p.terrace.x1) return null
+  if (z > p.terrace.z0) return z >= p.wallZ ? null : z > p.tunnel.z0 ? (Math.abs(x) <= p.gate.w / 2 ? wayY(p.wallZ - z) : null) : x >= p.terrace.x0 && x <= p.terrace.x1 ? p.floor : null
+  if ( z < p.terrace.z0 - p.terrace.rows * p.terrace.depth || x < p.terrace.x0 || x > p.terrace.x1) return null
   return rowY(p, Math.min(p.terrace.rows - 1, Math.floor((p.terrace.z0 - z) / p.terrace.depth)))
 }
 /** in the tunnel under the stand: the concourse (U15) */

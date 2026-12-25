@@ -4,7 +4,7 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 
 /**
  * LIFE · the rooms made in Blender (scripts/life/blender/rooms/, README there): the family's flat in a Tel Aviv or an
- * Athens block and the tunnel under the stand, modelled at real scale and baked. One GLB per room and tier: LOD0 for the
+ * Athens block and the three ways in to a stand, modelled at real scale and baked. One GLB per room and tier: LOD0 for the
  * desk, LOD1 for the phone (no bevels, fewer slats, a 512 bake). Each mesh in the file is one group and one surface
  * (`base.floor`, `hang.glass`, `ultras.clubp`): one draw each, no texture inside. This lays the CC0 sets (ambientCG,
  * Poly Haven) by surface name, in metres, and multiplies the baked light into every surface through its second UV.
@@ -17,7 +17,7 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
  * Nothing waits for this: the room drawn in code stands until the kit arrives, and stays if it fails.
  */
 export const ROOM_KIT_ROOT = '/life/blender/rooms/'
-export type RoomAsset = 'flat-il' | 'flat-gr' | 'tunnel' | 'shop'
+export type RoomAsset = 'flat-il' | 'flat-gr' | 'way-old' | 'way-leo' | 'way-new' | 'shop'
 /** the CC0 sets by name, and the metres one tile covers (pack.py → manifest.json `sets`) */
 const SETS = {'terrazzo-il': 1.6, 'terrazzo-gr': 0.8, tile: 1.05, concrete: 2.0, paint: 2.0, wood: 1.0, brick: 1.3, parquet: 2.4, oak: 1.7} as const
 export type SetName = keyof typeof SETS
@@ -133,6 +133,9 @@ function surfaceOf(name: string, paint: RoomPaint): {set?: SetName; color: strin
     case 'alu': return {color: '#e8eaec', rough: 0.38, metal: 1}
     // galvanised, half metal: with no sky to mirror indoors a full metal reads black
     case 'steel': return {color: '#c3c7ca', rough: 0.35, metal: 0.45}
+    // the way in: concrete painted dark to a man's reach, and black iron
+    case 'foot': return {set: 'concrete', color: '#7d7a78', rough: 0.8, normal: 0.7}
+    case 'iron': return {color: '#38363a', rough: 0.55, metal: 0.3}
     case 'enamel': return {color: '#ebe8e0', rough: 0.3}
     case 'black': return {color: '#18181a', rough: 0.5}
     case 'paint': return {color: '#ece8dc', rough: 0.45}

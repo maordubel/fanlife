@@ -19,7 +19,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageEnhance, ImageStat
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from denoise import den  # noqa: E402
 
 BAKE, ACG, PH = (Path(a) for a in sys.argv[1:4])
 root = Path(__file__).resolve().parents[4]
@@ -70,10 +74,14 @@ def yellowish(im):
     return n / (64 * 64)
 
 
-ONLY = sys.argv[4:]
+# `--assets`: the models in BAKE alone go in beside what is there (the ways in to the stand); the CC0 sets are not touched
+NOTE = ('LIFE rooms kit: the two shops, the flat (Tel Aviv / Athens) and the three ways in to a stand, modelled and baked in Blender by '
+        'scripts/life/blender/rooms/ (shop.py, flat.py, wayin.py, kit.py), packed by pack.py. Bakes are light only, grey.')
+ADD = '--assets' in sys.argv
+ONLY = [x for x in sys.argv[4:] if x != '--assets']
 files, sources, sets = [], {}, {}
 for name, (site, aid, maps, metres, mean, sat) in SETS.items():
-    if ONLY and name not in ONLY:
+    if ADD or (ONLY and name not in ONLY):
         continue
     base = ACG / aid if site == 'ambientCG' else PH
     sources[aid] = src(site, aid)
@@ -97,7 +105,7 @@ for name, (site, aid, maps, metres, mean, sat) in SETS.items():
             files.append(f)
     sets[name] = entry
 
-if ONLY:
+if ONLY and not ADD:
     m = json.loads((out / 'manifest.json').read_text())
     new = {f['file'] for f in files}
     m['sources'].update(sources), m['sets'].update(sets)
@@ -124,9 +132,20 @@ for meta in sorted(BAKE.glob('*.json')):
         files.append(save(clean(Image.open(BAKE / f'{tag}-{g}-light.png').convert('L')), f'{tag}-{g}-light.webp', 88))
         assets[tag].setdefault('groupLights', {})[g] = f'{tag}-{g}-light.webp'
 
+if ADD:
+    m = json.loads((out / 'manifest.json').read_text())
+    m['assets'].update(assets)
+    new = {f['file'] for f in files}
+    m['files'] = [f for f in m['files'] if f['file'] not in new] + files
+    m['files'] = [f for f in m['files'] if (out / f['file']).exists()]
+    m['assets'] = {k: v for k, v in m['assets'].items() if (out / v['glb']).exists()}
+    m['note'] = NOTE
+    (out / 'manifest.json').write_text(json.dumps(m, indent=1) + '\n')
+    print('packed', len(files), 'files', sum(f['bytes'] for f in files) // 1024, 'KB')
+    sys.exit()
+
 manifest = {
-    'note': 'LIFE rooms kit: the two shops, the flat (Tel Aviv / Athens) and the stand tunnel, modelled and baked in Blender 4.2 LTS by '
-            'scripts/life/blender/rooms/ (shop.py, flat.py, tunnel.py, kit.py), packed by pack.py. Bakes are light only, grey.',
+    'note': NOTE,
     'hdri': {'id': 'kloofendal_48d_partly_cloudy_puresky', 'site': 'Poly Haven', 'url': 'https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky',
              'use': 'the sky light in the bake only; not shipped', **CC0},
     'sources': sources, 'sets': sets, 'assets': assets, 'files': files,

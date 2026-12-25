@@ -15,8 +15,8 @@ import math
 import os
 import sys
 
+import bpy  # first: the module build brings bmesh with it
 import bmesh
-import bpy
 from mathutils import Matrix, Vector
 
 
@@ -226,7 +226,7 @@ def world_hdri(path, strength=0.5):
     bg.inputs['Strength'].default_value = strength
 
 
-def bake(ob, px, samples, out_png, target=0.8, lift=0.3):
+def bake(ob, px, samples, out_png, target=0.8, lift=0.3, power=0.75):
     """bake the light onto `Lightmap`, grey it, lift its shadows and set its median; an 8-bit PNG"""
     import numpy as np
     s = bpy.context.scene
@@ -264,7 +264,7 @@ def bake(ob, px, samples, out_png, target=0.8, lift=0.3):
         k = np.where(cov, acc / np.maximum(w, 1e-6), k)
     med = float(np.median(k[cov])) if cov.any() else 1.0
     v = np.clip(k / (med * 2.2), 0, 1)  # the median at 0.45 of full, the brightest pools clip at 2.2x
-    v = lift + (1 - lift) * np.power(v, 0.75)
+    v = lift + (1 - lift) * np.power(v, power)
     v = np.clip(v * (target / float(np.median(v[cov]))), 0, 1) if cov.any() else v
     v = np.where(cov, v, target)
     out = np.dstack([v, v, v, np.ones_like(v)]).astype(np.float32)

@@ -6,6 +6,8 @@
  * the barrier) stay first: a fixture's spot is offered only where nothing richer already is.
  * Pure: numbers only, from the level's own plans.
  */
+import {STAND} from './stand'
+import {WAY} from './wayIn'
 import {ROOMS, shapeOf, type VenueSpot} from './venue'
 import type {Rect} from './lens'
 import type {CourtPlan} from './court'
@@ -44,7 +46,7 @@ export function fixtures(o: FixtureInput): FixtureSpot[] {
   out.push(...spread('bus', 'Stop', box(o.bus.x, o.bus.z, 3.2, 5)))
   if (o.hall) out.push(...spread('hall', 'Community hall', o.hall.court, 1.0))
   out.push(...spread('ground', 'Entrance', box(0, o.gateZ + 4, 9, 4)))
-  if (o.stand) out.push(...spread('concourse', 'Tunnel and concourse', o.stand.tunnel, 0.5), ...spread('terrace', 'Stand', o.stand.walkway, 0.8))
+  if (o.stand) out.push(...spread('concourse', 'Tunnel and concourse', {...o.stand.tunnel, z0: o.stand.tunnel.z0 + STAND.tunnel - WAY.t0 + 0.4} /* before the turnstile: nothing to stop for on the stairs */, 0.5), ...spread('terrace', 'Stand', o.stand.walkway, 0.8))
   return out
 }
 

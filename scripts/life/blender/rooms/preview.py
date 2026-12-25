@@ -37,6 +37,8 @@ for m in bpy.data.materials:
     mix.inputs['A'].default_value = base
     nt.links.new(t.outputs['Color'], mix.inputs['B'])
     nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
+    if o.get('glow'):  # a closed room lets no world light in: show the bake itself
+        nt.links.new(mix.outputs['Result'], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = float(o['glow'])
 for ob in bpy.data.objects:
     if ob.type == 'MESH' and ob.data.uv_layers and len(ob.data.uv_layers) > 1:
         ob.data.uv_layers[1].name = 'UVMap.001'

@@ -1,16 +1,23 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {bodyFor, readLists, terraceCast} from '@/lib/life/rush-render/look/terracePeople'
+import {bodyFor, readLists, TERRACE_TIERS, terraceCast} from '@/lib/life/rush-render/look/terracePeople'
 import {warmUpMen} from '@/lib/life/rush-render/look/pitchBodies'
 
 /** the people of the steps and the men on the grass (look/terracePeople.ts, look/pitchBodies.ts) */
 describe('the terrace is made of people', () => {
-  const file = readFileSync('public/life/assets/cast/terrace.bin'), lists = readLists(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer)!
-  it('has three lighter shapes for every body of every decade, each lighter than the last', () => {
+  const file = readFileSync('public/life/assets/cast/terrace-2.bin'), lists = readLists(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer)!
+  it('has four lighter shapes for every body of every decade, each lighter than the last', () => {
     for (const id of [...terraceCast(1985), ...terraceCast(2005), ...terraceCast(2024), 'teen' as const]) {
-      const l = lists.get(id)!; expect(l, id).toHaveLength(3)
+      const l = lists.get(id)!; expect(l, id).toHaveLength(4)
       l.forEach(x => expect(x.length % 3).toBe(0))
-      expect(l[0]!.length / 3).toBeLessThanOrEqual(1500); expect(l[1]!.length / 3).toBeLessThanOrEqual(660); expect(l[2]!.length).toBeLessThan(l[1]!.length)
+      expect(l[0]!.length / 3).toBeLessThanOrEqual(1500); expect(l[1]!.length / 3).toBeLessThanOrEqual(660); expect(l[2]!.length / 3).toBeLessThanOrEqual(260); expect(l[3]!.length / 3).toBeLessThanOrEqual(150)
+    }
+  })
+  it('a full end of eight hundred weighs under 250 thousand triangles on a phone', () => {
+    for (const year of [1985, 2005, 2024]) {
+      const cast = terraceCast(year).map(id => [4700, ...lists.get(id)!.map(l => l.length / 3)]), tiers = TERRACE_TIERS.lite; let sum = 0
+      for (let i = 0; i < 800; i++) { let k = 0, at = i; while (k < tiers.length && at >= tiers[k]!) at -= tiers[k++]!; sum += cast[bodyFor({tall: 1, phase: (i * 0.618) % 1}, i)]![k]! }
+      expect(sum, String(year)).toBeLessThan(250_000)
     }
   })
   it('names only vertices its body has', () => {

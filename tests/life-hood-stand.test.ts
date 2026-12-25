@@ -18,14 +18,14 @@ describe('LIFE · the stand is part of the street (lib/life/hood/places/stand.ts
     expect(inStand(p, 0, p.walkway.z0 - 4.5)).toBe(true)           // and along the rows below
     expect(inStand(p, p.tunnel.x1 + 2, p.wallZ)).toBe(false)       // nor the wall
   })
-  it('goes down to a pitch below the street and up again across it', () => {
-    expect(rowY(p, 0)).toBeLessThan(0)
+  it('climbs to the walkway, goes down to a pitch below the street and up again across it', () => {
+    expect(p.floor).toBeGreaterThan(2); expect(rowY(p, 0)).toBeCloseTo(p.floor - p.terrace.riser); expect(p.pitch.y).toBeLessThan(0)
     for (let i = 1; i < p.terrace.rows; i++) { expect(rowY(p, i)).toBeLessThan(rowY(p, i - 1)); expect(rowZ(p, i)).toBeLessThan(rowZ(p, i - 1)) }
     expect(p.pitch.y).toBeLessThan(rowY(p, p.terrace.rows - 1))
     expect(p.pitch.z1).toBeLessThan(rowZ(p, p.terrace.rows - 1))
     expect(p.pitch.x1 - p.pitch.x0).toBeGreaterThanOrEqual(100); expect(p.pitch.z1 - p.pitch.z0).toBeGreaterThanOrEqual(64)
     expect(p.far.z0).toBeLessThan(p.pitch.z0)
-    expect(standHeight(p, 0, rowZ(p, 3))).toBeCloseTo(rowY(p, 3)); expect(standHeight(p, 0, p.walkway.z0 + 1)).toBeNull()
+    expect(standHeight(p, 0, rowZ(p, 3))).toBeCloseTo(rowY(p, 3)); expect(standHeight(p, 0, p.walkway.z0 + 1)).toBe(p.floor); expect(standHeight(p, 0, p.wallZ + 1)).toBeNull()
   })
   it('leaves him the way from the tunnel to the barrier, and stands everybody where there is floor or a row', () => {
     for (const seed of [1, 7, 42]) {
