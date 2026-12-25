@@ -2550,7 +2550,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
         occT += dt
         if (occT > 0.07) { occT = 0
           rayDir.subVectors(cam.position, chest); const len = rayDir.length()
-          if (len > 1.2) { rayCaster.set(chest, rayDir.divideScalar(len)); rayCaster.near = 0.35; rayCaster.far = len
+          if (len > 1.2) { rayCaster.set(chest, rayDir.divideScalar(len)); rayCaster.near = pilotCity ? 0.08 : 0.35; rayCaster.far = len // (he may stand against the wall itself)
             if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
               const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
               for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
@@ -2566,7 +2566,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
             if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.userData.dayWall)) wide=true
             else if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2 && kept(h)) }) }
             rayCaster.near = 0
-            pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - 0.4) / len : 1
+            pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - (pilotCity ? .62 : .4)) / len : 1 /* (a window's bars and its shutters stand out of the wall) */
             if (pilotCity && hit && wide) pull = Math.min(pull,pullWant)
             // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
@@ -2575,7 +2575,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
             // behind it, and comes round there slowly. Never while he walks or while the player turns the picture himself
             if (pilotCity && !homeRoom && !led && sp < 0.3 && !userLook && lookAge > 0.8 && lens) {
               const occNow = performance.now() / 1000, armAt = (d: number) => { rayDir.set(-Math.sin(lens!.yaw + d) * back, high - chest.y + floorY, -Math.cos(lens!.yaw + d) * back); const l = rayDir.length()
-                rayCaster.set(chest, rayDir.divideScalar(l)); rayCaster.near = 0.35; rayCaster.far = l; const h = rayCaster.intersectObjects(occluders!, false).find(kept); rayCaster.near = 0; return h ? h.distance / l : 1 }
+                rayCaster.set(chest, rayDir.divideScalar(l)); rayCaster.near = 0.08; rayCaster.far = l; const h = rayCaster.intersectObjects(occluders!, false).find(kept); rayCaster.near = 0; return h ? h.distance / l : 1 }
               if (pull < 0.6 && freeYaw === null && occNow - freeAsk > 0.5) { freeAsk = occNow; for (const d of [0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6]) if (armAt(d) > 0.85) { freeYaw = lens.yaw + d; break } }
             } else freeYaw = null
             rayCaster.far = Infinity } }

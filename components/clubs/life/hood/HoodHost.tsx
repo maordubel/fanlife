@@ -285,7 +285,7 @@ import {FullscreenRow} from './FullscreenRow'
 import {backStep, holdsBack, popGuard, stickOf, translate, type KeyBinds} from '@/lib/life/hood/keymap'
 import {TOUCHES} from '@/lib/life/hood/firstTime'
 import {lookPrompt} from '@/lib/life/hood/help/prompts'
-import {capOf, capShowing, crowdRose, type Cap} from '@/lib/life/hood/soundCaption'
+import {capOf, capShowing, crowdRose, type Cap, captionWanted} from '@/lib/life/hood/soundCaption'
 import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} from '@/lib/life/hood/archivePreview'
 
 /** the places walked into through a door (a door sound each time he comes in) */
@@ -532,7 +532,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** a cue, when sound is on (every cue is one of the game's own recordings, with a synthesised fallback) */
   // U10: story sounds as words, sound on or off (soundCaption.ts)
   const capOn = useRef(true), [cap, setCap] = useState<Cap>(null), capRef = useRef<Cap>(null)
-  const caption = useCallback((name: string) => { if (!capOn.current) return; const c = capOf(name, performance.now() / 1000, capRef.current); if (c !== capRef.current) { capRef.current = c; setCap(c) } }, [])
+  const caption = useCallback((name: string) => { if (!capOn.current || !captionWanted(name, soundOn.current)) return; const c = capOf(name, performance.now() / 1000, capRef.current); if (c !== capRef.current) { capRef.current = c; setCap(c) } }, [])
   const cue = useCallback((name: string) => { if (soundOn.current) soundRef.current?.play(name); caption(name) }, [caption])
   /** the cinema layer (rule life-cinema-layer): the game played as the screenplay book's film */
   /** the family car (drive/): where it stands or goes, and whether he is at the wheel; the stick as he last held it */
