@@ -9,7 +9,6 @@
  * ADOPT_MAX of each; the adopted ones are his and live with him.
  * Pure: data, flags and the dog's few rules for where he is in the flat. Nothing here changes a result or a chapter.
  */
-import type {HomePlan} from './places/home'
 
 export type PetKind = 'dog' | 'cat'
 export type Coat = {base: string; patch: string; nose: string; eyes: string}
@@ -57,34 +56,5 @@ export function adoptedPets(flags: Flags): Pet[] {
   return out
 }
 
-/* ───────────── DUBEL in the flat ───────────── */
-export type DogMode = 'lie' | 'trot' | 'sit'
-export type DogState = {x: number; z: number; face: number; mode: DogMode; /** seconds since he last saw the hero in the flat */ alone: number; /** the gait's phase (legs, tail) */ ph: number}
-/** his bed on the living-room floor, by the sofa; TUL's place on the sofa itself */
-export const dogBed = (p: HomePlan) => ({x: p.rooms.living.x0 + 1.8, z: p.door.z - 1.5})
-export const catSpot = (p: HomePlan) => ({x: p.rooms.living.x0 + 0.6, z: p.door.z - 0.4, y: p.y + 0.62})
-export const newDog = (p: HomePlan): DogState => ({...dogBed(p), face: Math.PI / 2, mode: 'lie', alone: 99, ph: 0})
-const inside = (p: HomePlan, x: number, z: number) => Object.values(p.rooms).some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)
-const blocked = (p: HomePlan, x: number, z: number) => p.things.some(t => t.h > 0.3 && x > t.x0 - 0.2 && x < t.x1 + 0.2 && z > t.z0 - 0.2 && z < t.z1 + 0.2)
-/** one step: he gets up when the hero comes in, trots to him, sits at his feet; after half a minute alone he goes back to bed.
- *  `view` (the lens's yaw): he sits on the lens's side of the hero's feet, a step in front of him, so the picture has him
- *  (a phone's narrow frame lost a dog sitting at his side). */
-export function dogStep(s: DogState, p: HomePlan, hero: {x: number; z: number; view?: number} | null, dt: number): DogState {
-  const here = !!hero && inside(p, hero.x, hero.z)
-  const alone = here ? 0 : s.alone + dt
-  let goal: {x: number; z: number} | null = here ? hero! : alone > 30 ? dogBed(p) : null, stop = here ? 1.1 : 0.05
-  if (here && hero!.view !== undefined) { const fx = hero!.x + Math.sin(hero!.view) * 0.95, fz = hero!.z + Math.cos(hero!.view) * 0.95
-    if (inside(p, fx, fz) && !blocked(p, fx, fz)) { goal = {x: fx, z: fz}; stop = 0.06 } }
-  if (!goal) return {...s, alone, mode: s.mode === 'trot' ? 'sit' : s.mode, ph: s.ph + dt * 0.3}
-  const dx = goal.x - s.x, dz = goal.z - s.z, d = Math.hypot(dx, dz)
-  // sitting, he looks up at the hero
-  if (d <= stop + 0.03) return {...s, alone, mode: here ? 'sit' : 'lie', ph: s.ph + dt * 0.3, face: here ? Math.atan2(hero!.x - s.x, hero!.z - s.z) : s.face}
-  const v = Math.min(here ? 2.4 : 1.2, d * 2), step = Math.min(d - stop, v * dt)
-  const nx = s.x + (dx / d) * step, nz = s.z + (dz / d) * step
-  // furniture: slide along whichever axis is open, else wait a moment (he is a dog; he finds his way round)
-  const [x, z] = !blocked(p, nx, nz) && inside(p, nx, nz) ? [nx, nz] : !blocked(p, nx, s.z) && inside(p, nx, s.z) ? [nx, s.z] : !blocked(p, s.x, nz) && inside(p, s.x, nz) ? [s.x, nz] : [s.x, s.z]
-  const want = Math.atan2(dx, dz), turn = Math.atan2(Math.sin(want - s.face), Math.cos(want - s.face))
-  return {x, z, face: s.face + turn * Math.min(1, dt * 8), mode: 'trot', alone, ph: s.ph + dt * (v / 0.9)}
-}
-/** within reach to stroke him (the hero's use: hood.pet.use) */
-export const nearDog = (s: DogState, x: number, z: number) => Math.hypot(s.x - x, s.z - z) < 1.5
+/* what the two of them do in the flat all day is petMind.ts */
+export {atDoor, catSpot, dogBed} from './petMind'

@@ -57,7 +57,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
 | `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +13 |
 | `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +2 |
-| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +30 |
+| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +31 |
 | `assets/jersey/12-arms` | shirt, jersey, kit, arms | any | every club | 8260 | 100 |  | **not named in code** |
 | `assets/jersey/12-crew` | shirt, jersey, kit, crew | any | every club | 48383 | 435 |  | **not named in code** |
 | `assets/jersey/12-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 13826 | 155 |  | **not named in code** |
@@ -211,7 +211,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +7 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, worker-talks.gen +2 |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
-| `props/bed` | bed | any | every club | 5356 | 447 | 0.9 · 1.2 · 2 | chapterFriends, panes, frame +17 |
+| `props/bed` | bed | any | every club | 5356 | 447 | 0.9 · 1.2 · 2 | chapterFriends, panes, petMind +18 |
 | `props/bench` | bench, changing room | any | every club | 630 | 220 | 1.16 · 0.89 · 0.5 | HoodHost, adultQuestsB, flight +32 |
 | `props/binder` | binder | any | every club | 1759 | 194 | 0.58 · 0.02 · 0.2 | venueDress, homeStory |
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | venueDress, flat |
@@ -305,7 +305,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/shutter-door` | shutter, door | any | every club | 1104 | 265 | 3.08 · 2.4 · 0.3 | **not named in code** |
 | `props/shutter-window` | shutter, window | any | every club | 1104 | 249 | 5.1 · 1.85 · 0.3 | **not named in code** |
 | `props/side-table` | side, table | any | every club | 2100 | 212 | 0.55 · 0.55 · 0.45 | venueDress, homeStory, venue |
-| `props/sofa` | sofa | any | every club | 4101 | 378 | 1.57 · 0.8 · 0.66 | chapter2012growth, chapter2015newhall, goals +21 |
+| `props/sofa` | sofa | any | every club | 4101 | 378 | 1.57 · 0.8 · 0.66 | chapter2012growth, chapter2015newhall, goals +22 |
 | `props/sofa-3` | sofa | any | every club | 4499 | 380 | 2.73 · 1.12 · 0.92 | **not named in code** |
 | `props/sofa-leather` | sofa, leather | any | every club | 2728 | 325 | 1.81 · 0.71 · 0.82 | venue |
 | `props/spectacles` | spectacles | any | every club | 1598 | 246 | 0.16 · 0.05 · 0.15 | **not named in code** |
