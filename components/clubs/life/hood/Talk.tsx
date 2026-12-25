@@ -13,7 +13,9 @@ import {headRect, place, type Mouth, type Rect, type Slot} from '@/lib/life/hood
 import {ANSWERS, PASSES, spokenBy, stagedBeats} from '@/lib/life/hood/speech/staged'
 import {beatsOf, nextIn, onGlass, paceMs, plain, SPEECH, type Act, type Beat} from '@/lib/life/hood/speech/speech'
 import {Icon} from './Icons'
-import {Bubble, Thing, type Ink} from './Bubble'
+import {Bubble, type Ink} from './Bubble'
+import {heldOut, thingOfAnswer, thingsOfBeats} from '@/lib/life/hood/saidThing'
+import {KeepObject} from './KeepObject'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {Key} from './kit/Kit'
 import css from './talk.module.css'
@@ -34,8 +36,12 @@ function ActGlyph({n}: {n: Act}) {
     : <path d="M14 5h-8v22h8M18 10l7 6-7 6M25 16H12" />}</g></svg>
 }
 
-export function Talk({auto = false, narration = false, portrait, face, node, name, w, reduced, at, faceOf, nameOf, sideOf, onGo, onChoose, onLeave, onTyping, onSaid}: {
-  auto?: boolean; /** nobody in the picture says this line: the teller does */ narration?: boolean; portrait: string; /** the speaker's painted face, for a voice that is not in the picture */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean
+/** a thing shown a moment ago is not held out again: the same ticket three lines running is a sticker album, not a talk */
+const lately = new Map<string, {line: string; at: number}>(), AGAIN_MS = 45_000
+const fresh = (id: string, line: string): boolean => { const was = lately.get(id), now = Date.now(); if (was && was.line !== line && now - was.at < AGAIN_MS) return false; lately.set(id, {line, at: now}); return true }
+
+export function Talk({auto = false, narration = false, portrait, face, node, name, w, reduced, year, at, faceOf, nameOf, sideOf, onGo, onChoose, onLeave, onTyping, onSaid}: {
+  auto?: boolean; /** nobody in the picture says this line: the teller does */ narration?: boolean; portrait: string; /** the speaker's painted face, for a voice that is not in the picture */ face?: string | null; node: TalkNode; name: string; w: W; reduced: boolean; /** the street's year: how a ticket was made then */ year?: number | null
   /** where somebody's mouth is on the glass now (stage.ts → voiceAt), or null when it is not in the picture */ at?: (who: string) => Mouth | null
   faceOf?: (who: string) => string | null; nameOf?: (who: string) => string; /** is he of the hero's own side: his edge is the club's */ sideOf?: (who: string) => boolean
   onGo: () => void; onChoose: (i: number) => void; onLeave: () => void; /** the speaker's lips */ onTyping?: (typing: boolean) => void; onSaid?: (s: Said | null) => void}) {
@@ -46,6 +52,8 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   const choices = node.choices ?? []
   // his answer is said, and answered, before it takes effect: the run of beats that follows a pick
   const [answer, setAnswer] = useState<{i: number; beats: readonly Beat[]; act?: Act} | null>(null), beats = answer?.beats ?? own
+  // the thing each beat names, beside its words (saidThing.ts)
+  const things = useMemo(() => thingsOfBeats(node.line, beats).map(t => (t && fresh(t.id, node.line) ? t : null)), [node.line, beats])
   const [ix, setIx] = useState(0), last = ix >= beats.length - 1, open = !answer && choices.length > 0 && last
   const action = auto && !staged ? actionFor(choices) : null
   const done = useRef(false), root = useRef<HTMLDivElement>(null)
@@ -144,10 +152,10 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
 
   const picks = choices.flatMap((c, i) => MINOR_CHOICE.test(c.key) ? [] : [i]), minors = choices.flatMap((c, i) => MINOR_CHOICE.test(c.key) ? [i] : [])
   const wide = picks.length === 2 && picks.every(i => w(ANSWERS[choices[i]!.key]?.key ?? choices[i]!.key).length <= 18)
-  const reply = (i: number, role: 'pick' | 'minor', n: number) => { const c = choices[i]!, a = ANSWERS[c.key]; return (
+  const reply = (i: number, role: 'pick' | 'minor', n: number) => { const c = choices[i]!, a = ANSWERS[c.key], held = a?.prop ? heldOut(a.prop) : a?.act || role === 'minor' ? null : thingOfAnswer(a?.key ?? c.key); return (
     <button key={c.key} type="button" className={css.choice + ' min-h-tap'} data-role={role} data-act={a?.act} style={{'--n': n} as CSSProperties} onClick={() => pick(i)}>
       {role === 'minor' ? <Icon n={/other|more|else/.test(c.key) ? 'talk' : 'leave'} /> : <Key>{i + 1}</Key>}
-      {a?.act && <span className={css.act}><ActGlyph n={a.act} /></span>}{a?.prop && <span className={css.act}><Thing n={a.prop} /></span>}
+      {a?.act && <span className={css.act}><ActGlyph n={a.act} /></span>}{held && <span className={css.held}><KeepObject art={held.art} id={held.id} size="s" year={year} /></span>}
       <span>{plain(w(a?.key ?? c.key))}</span>
     </button>) }
   const inkOf = (who: string): Ink => who === 'hero' ? 'hero' : (sideOf ? sideOf(who) : who === 'dad' || who === 'mum' || who === 'mate') ? 'side' : 'other'
@@ -164,7 +172,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
         {shown.map(k => { const b = beats[k]!, id = run + k, voice = b.as ?? 'talk', docked = (voice === 'phone' || (docks[id] ?? !at?.(b.who))) && b.who !== 'crowd' && b.who !== 'n' && b.who !== 'radio' && voice !== 'aside' && voice !== 'thought'
           const f = docked ? faceOf ? faceOf(b.who) : b.who === speaker ? face ?? null : null : null
           const nm = b.who === 'hero' || b.who === 'n' || b.who === 'crowd' || b.who === 'radio' || voice === 'aside' ? null : docked || (k === 0 && !answer) ? (nameOf ? nameOf(b.who) : name) : null
-          return <Bubble key={id} id={id} text={say(b)} voice={voice} ink={inkOf(b.who)} name={nm || null} face={f} prop={b.prop} loud={b.loud} cut={b.cut && k < ix}
+          return <Bubble key={id} id={id} text={say(b)} voice={voice} ink={inkOf(b.who)} name={nm || null} face={f} thing={things[k]} year={year} loud={b.loud} cut={b.cut && k < ix}
             root={el => { (boxes.current[id] ??= {el: null, tail: null, slot: null}).el = el }} tail={el => { (boxes.current[id] ??= {el: null, tail: null, slot: null}).tail = el }} /> })}
       </div>
       <button type="button" className={css.leave + ' min-h-tap'} data-leave="" aria-label={w('hood.talk.leave')} onClick={() => { if (answer && !done.current) { done.current = true; onChoose(answer.i) } else onLeave() }}><Icon n="leave" /></button>

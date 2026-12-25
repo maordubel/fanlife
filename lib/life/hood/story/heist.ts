@@ -202,6 +202,14 @@ export function nightEffects(s: S, night: string): Effect[] {
   return [{flag: wasFlag(night), v}, ...(s.flags[`stand:goal:${night}`] ? [] : [{flag: `stand:goal:${night}`, v: VERSION_HOW[v]}])]
 }
 
+/** a stub is torn at a turnstile: a night heard from the gate or on the radio leaves none (from behind the counter only his
+ *  mate's came home: `keepName.ts` calls it that) */
+const TORN: Readonly<Record<string, string>> = {'the-promise': 'two-tickets'}
+export function leaves(s: S, m: Pick<Mission, 'id' | 'aftermath'>): readonly Effect[] {
+  const v = versionOf(s, m.id)
+  return v === 'gate' || v === 'radio' ? m.aftermath.filter(e => !('keep' in e && TORN[m.id] === e.keep)) : m.aftermath
+}
+
 /** the version a night was lived in (for the stub, the aftermath and Monday) */
 export const wasOf = (flags: Readonly<Record<string, unknown>>, night: string): HeistVersion | null => {
   const v = flags[wasFlag(night)]

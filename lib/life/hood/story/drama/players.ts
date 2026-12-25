@@ -23,6 +23,21 @@ export const albumSticker = (id: string) => /^[a-z0-9-]+:\d+$/.test(id)
 export const MEET_DAY = 'pl-day'
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h }
 
+type Signed = 'scarf' | 'sticker' | 'photo' | 'shirt'
+const slug = (c: CardThing) => (c.code || c.id).toLowerCase().replace(/[^a-z0-9-]+/g, '-')
+const signedKeep = (what: Signed, c: CardThing) => `w-${what}-${slug(c)}`
+/** the season of the shirt he signed */
+const signedShirt = (c: CardThing) => `signed-shirt:${slug(c)}`
+const signedName = (what: Signed, player: string, shirt: number | null) => what === 'photo' ? mk('A photo with {player}', {player}) : what === 'shirt' ? mk('Your {shirt} shirt, signed by {player}', {shirt: String(shirt ?? ''), player})
+  : what === 'sticker' ? mk('{player}’s sticker, signed on the back', {player}) : mk('Your scarf, signed by {player}', {player})
+/** the names of what the club's men signed for him, from the club's own cards: a life opened again calls them the same */
+export function signedKeepWords(cards: readonly CardThing[], s: {keeps: readonly string[]; flags: Readonly<Record<string, unknown>>}): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (s.keeps.some(k => k.startsWith('w-'))) for (const c of cards) for (const what of ['scarf', 'sticker', 'photo', 'shirt'] as const) { const keep = signedKeep(what, c), y = Number(s.flags[signedShirt(c)])
+    if (s.keeps.includes(keep) && (what !== 'shirt' || y)) out[`story.keep.${keep}`] = signedName(what, nameOf(c.name), y || null) }
+  return out
+}
+
 /** the words of the four meetings; `{player}` is filled with the man's own name when the meeting is built */
 type Tpl = {at: MeetPlace[]; lines: [string, string][]; choices: [string, string, [string, string][], string][]}
 const T: Record<Band, Tpl> = {
@@ -102,7 +117,7 @@ export function playerMeet(o: {club: string; cards: readonly CardThing[]; born: 
     const fx: Effect[] = []
     const signs = cid === 'scarf' || cid === 'sticker' || cid === 'photo' || cid === 'shirt'
     if (signs && albumSticker(card.id)) fx.push({flag: signedFlag(card.id)})
-    if (signs) { const keep = `w-${cid}-${card.code || card.id}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-'); fx.push({keep}); keepWords[`story.keep.${keep}`] = cid === 'photo' ? fill('A photo with {player}') : cid === 'shirt' ? fill('Your {shirt} shirt, signed by {player}') : cid === 'sticker' ? fill('{player}’s sticker, signed on the back') : fill('Your scarf, signed by {player}') }
+    if (signs) { const keep = signedKeep(cid, card); fx.push({keep}); if (cid === 'shirt') fx.push({flag: signedShirt(card), v: String(shirt)}); keepWords[`story.keep.${keep}`] = signedName(cid, name, shirt) }
     if (cid === 'dad') fx.push({bond: 'dad', n: 2})
     if (cid === 'respect' || cid === 'quiet' || cid === 'leave') fx.push({rep: 1})
     if (cid === 'season') fx.push({flag: `knew:${card.id}`, v: bs?.label ?? true})

@@ -185,6 +185,9 @@ const PRES_AFTER: Record<Presence, string> = {
 }
 /** his radio was the kiosk's: the same night, told from the counter */
 const KIOSK_SAID = 'At the kiosk. He heard it first, then all of us.', KIOSK_TOLD = 'You tell it from the kiosk: his radio on the counter, nobody buying anything.'
+/** he missed the last bus: it came to him on a shop's radio */
+const GLASS_SAID = 'On a shop radio, with my nose to the glass.', GLASS_TOLD = 'You tell it from the shop window: a radio inside, your nose to the glass.'
+const heardAt = (way: unknown, p: Presence, kiosk: string, glass: string): string | null => (p !== 'radio' ? null : way === 'kiosk' ? kiosk : way === 'bus' ? glass : null)
 const TOLD_WITH: Record<Company | 'home' | 'kiosk' | 'wall' | 'next-room', string> = {
   dad: 'Your father. You say him first.', mate: 'Your mate, and his scarf.', crew: 'The crew, every one of them, by name.',
   alone: 'Nobody, you came alone. Then everybody around you.', partner: 'Your other half, hoarse for a week after.', child: 'The little one, on your shoulders.',
@@ -196,7 +199,7 @@ function besideHim(r: GreatRow, company: Company, p: Presence, age: number, way:
   // his father takes him by the hand wherever they hear it; a boy's mate stands with him at the radio on a night abroad
   if (company === 'dad' || ((company === 'mate' || company === 'crew') && farAway(r) && age < TRIP_AGE)) return TOLD_WITH[company === 'crew' ? 'mate' : company]
   // they set out together and missed the bus, or the gate was shut on them: they were together all the same
-  if (way && way !== 'kiosk' && way !== 'trip') return TOLD_WITH[company] ?? TOLD_WITH.alone
+  if (way && way !== 'kiosk' && way !== 'trip' && company !== 'alone') return TOLD_WITH[company] ?? TOLD_WITH.alone
   if (p === 'radio' || p === 'home') return way === 'kiosk' ? TOLD_WITH.kiosk : TOLD_WITH[company === 'partner' ? 'next-room' : 'home']
   return p === 'outside' ? TOLD_WITH.wall : TOLD_WITH[company] ?? TOLD_WITH.alone
 }
@@ -258,7 +261,6 @@ export function nightDrama(r: GreatRow, s: State, place: string, street: string 
   const far = farAway(r), rout = r.kind === 'rout', big = r.kind === 'title' || r.kind === 'final', kind = mk(KIND[r.kind]), goes = far && s.age >= TRIP_AGE
   const said = far ? (company === 'crew' && !goes ? FAR.mate : FAR[company]) : rout ? PLAIN[company] : company === 'dad' && before ? DAD_AGAIN[(before - 1) % DAD_AGAIN.length]! : near
   const mark: Effect[] = [{flag: GREAT_WATCH, v: k}, {flag: dayFlag(k), v: today}, {flag: ageFlag(k), v: s.age}, {flag: withFlag(k), v: company}]
-  const stub = `gn-stub-${k}`
   const inn = insideAct(company, s.age, r.kind, n.year, rout ? 1 : before), ia = inn.act === 'ticket-desk' ? IN_AFTER['ticket-desk']! : IN_AFTER.inside!
   const bond: Effect[] = company === 'dad' ? [{bond: 'dad', n: 1}] : company === 'mate' || company === 'crew' ? [{bond: 'mate', n: 1}] : company === 'partner' ? [{bond: 'partner', n: 1}] : company === 'child' ? [{bond: 'child', n: 1}] : []
   const pays = company !== 'dad'
@@ -272,13 +274,13 @@ export function nightDrama(r: GreatRow, s: State, place: string, street: string 
     ...(goes ? [{id: 'trip', label: 'Go. Passport, scarf, two shirts', lines: ln([['n', 'A plane, a bus, a corner of somebody else’s ground. All of you in one corner, louder than the rest.']]), note: 'You were there, in the away corner.', act: 'pocket-check' as const, presence: 'inside' as const, aff: 0, trust: 0,
       actAfter: {clean: 'Passport, ticket, scarf. In that order. You were the first in the line.', scrappy: 'The ticket was in the other pocket. It always is.', missed: 'The scarf stayed on the chair. Somebody in the corner lent you half of his.'},
       // the little one and his other half stay at home: who was beside him that night is told as it was
-      fx: [...mark, ...(company === 'child' || company === 'partner' ? [{flag: withFlag(k), v: 'alone'}] : bond), {flag: inFlag(k), v: 'trip'}, {money: -FAR_FARE}, {keep: stub}], needs: {money: FAR_FARE},
+      fx: [...mark, ...(company === 'child' || company === 'partner' ? [{flag: withFlag(k), v: 'alone'}] : bond), {flag: inFlag(k), v: 'trip'}, {money: -FAR_FARE}], needs: {money: FAR_FARE},
       short: {label: 'You count the fare twice. Home, and the radio', lines: ln([['n', walkLine(GREAT_WAY.radio, street)]]), note: 'No fare. You heard it at home, on the radio.', presence: 'radio' as const, fx: mark}}] : []),
   ]
   const coach = outOfTown(r)
   const atHome = (): DChoice[] => [
     {id: 'in', label: inn.label, lines: ln([['n', walkLine(wayOf('in', inn.act), street)], ['n', inn.said]]), note: rout ? 'An ordinary night' : mk('In for {kind}{along}.', {kind, along: along && mk(along)}), act: inn.act, actAfter: {clean: ia[0], scrappy: ia[1], missed: ia[2]}, presence: 'inside', aff: 0, trust: 0,
-      fx: [...mark, {flag: inFlag(k), v: inn.act}, ...(pays ? [{money: -TICKET * (company === 'child' ? 2 : 1)}] : []), ...bond, {keep: stub}], ...(pays ? {needs: {money: TICKET * (company === 'child' ? 2 : 1)}, short: radioShort} : {})},
+      fx: [...mark, {flag: inFlag(k), v: inn.act}, ...(pays ? [{money: -TICKET * (company === 'child' ? 2 : 1)}] : []), ...bond], ...(pays ? {needs: {money: TICKET * (company === 'child' ? 2 : 1)}, short: radioShort} : {})},
     {id: 'bus', label: coach ? mk('Run for the supporters’ coach{along}', {along: along && mk(along)}) : mk('Run for the last bus{along}', {along: along && mk(along)}), lines: ln(coach ? [['n', 'The coach, engine running, scarves out of every window.']] : [['n', walkLine(GREAT_WAY.bus, street)], ['n', 'The last bus, standing room only, scarves out of every window.']]), note: coach ? 'The coach. In as it kicked off.' : 'The last bus. In as it kicked off.', act: 'last-bus', presence: 'late', aff: 0, trust: 0,
       actAfter: {clean: 'Through the turnstile as the whistle goes. You are in.', scrappy: 'In at kick-off, out of breath, up the steps two at a time.', missed: coach ? 'The coach pulls away without you. You hear it on a shop radio, nose to the glass.' : 'The bus pulls away without you. You hear it on a shop radio, nose to the glass.'},
       fx: [...mark, {flag: inFlag(k), v: 'bus'}, {money: -FARE}, ...bond], needs: {money: FARE},
@@ -295,7 +297,7 @@ export function nightDrama(r: GreatRow, s: State, place: string, street: string 
     ['n', big || (!before && !rout && !r.out) ? mk('{day}. The kind of night people talk about for years.', {day}) : far ? mk('{day}. Every window on the street has a radio in it.', {day}) : mk('{day}. The street empties early.', {day})],
   ])
   const drama = {id, origin: origin(r, 'night'), who: `at:${place}`, from: s.age, to: s.age, title: rout ? 'An ordinary night' : mk('The build-up · {kind}', {kind}), lines, choices, openFx: [{flag: GREAT_TODAY, v: today}] as Effect[]}
-  return {drama, words: wordsOf(drama), storyWords: {[`story.keep.${stub}`]: mk('Your ticket stub: {title}', {title: titleShown(n.title)!})}, kind: 'night', row: r}
+  return {drama, words: wordsOf(drama), storyWords: {}, kind: 'night', row: r}
 }
 
 /** THE MORNING AFTER: the street talks about the night's heroes (only the names the archive records for that match) */
@@ -305,7 +307,7 @@ const PAPER: Record<string, [string, string]> = {
   home: ['neighbour', 'The neighbour waves the paper over the fence'],
 }
 export function morningDrama(r: GreatRow, s: State, place: string): Built {
-  const k = greatKey(r), id = morningId(k), n = r.night, [sp, paper] = PAPER[place] ?? PAPER.kiosk!, h0 = heroesOf(n), h = {names: h0.names.map(nameOf), scorers: h0.scorers}, first = h.scorers ? h.names[0]! : '', title = titleShown(n.title)!, kiosk = s.flags[inFlag(k)] === 'kiosk' && s.flags[`pres:${nightId(k)}`] === 'radio'
+  const k = greatKey(r), id = morningId(k), n = r.night, [sp, paper] = PAPER[place] ?? PAPER.kiosk!, h0 = heroesOf(n), h = {names: h0.names.map(nameOf), scorers: h0.scorers}, first = h.scorers ? h.names[0]! : '', title = titleShown(n.title)!
   const pres = isPresence(s.flags[`pres:${nightId(k)}`]) ? s.flags[`pres:${nightId(k)}`] as Presence : 'home'
   const keep = `gn-paper-${k}`, today = todayOf(s)
   const cheer = r.out ? 'Won it. Still out. Proud anyway.' : h.scorers ? (h.names.length === 1 ? mk('{first}! Did you see {first}? I’ll be saying that name till I die.', {first}) : mk('{names}! I’ll be saying those names till I die.', {names: list(h.names)}))
@@ -315,7 +317,7 @@ export function morningDrama(r: GreatRow, s: State, place: string): Built {
     {id: 'paper', label: 'Buy the paper and keep the back page', lines: ln([['n', 'You fold it so the score is on the outside.']]), note: mk('The back page is yours: “{title}”.', {title}), needs: {money: FARE}, fx: [{money: -FARE}, {keep}], aff: 0, trust: 0,
       short: {label: 'Read it over somebody’s shoulder', lines: ln([['n', 'You read it twice over a stranger’s shoulder. He lets you.']]), note: 'You read the paper over a stranger’s shoulder.'}},
     {id: 'sing', label: sing, lines: ln([['n', 'The street joins in by the second line.']]), note: h.scorers ? mk('You sang {first} down the street. The street sang back.', {first}) : 'You sang it down the street. The street sang back.', fx: [{rep: 1}], aff: 0, trust: 0},
-    {id: 'tell', label: 'Tell them where you were', lines: ln([['n', kiosk ? KIOSK_TOLD : PRES_TOLD[pres]]]), note: 'You told it as it was.', fx: [{bond: sp, n: 1}], aff: 0, trust: 0},
+    {id: 'tell', label: 'Tell them where you were', lines: ln([['n', heardAt(s.flags[inFlag(k)], pres, KIOSK_TOLD, GLASS_TOLD) ?? PRES_TOLD[pres]]]), note: 'You told it as it was.', fx: [{bond: sp, n: 1}], aff: 0, trust: 0},
   ]
   const drama = {id, origin: origin(r, 'morning'), who: `at:${place}`, from: s.age, to: s.age, title: mk('The morning after · {kind}', {kind: mk(KIND[r.kind])}),
     lines: ln([['n', mk('The morning after. {paper}: “{title}”.', {paper: mk(paper), title})], [sp, cheer]]), choices, openFx: [{flag: GREAT_TODAY, v: today}] as Effect[]}
@@ -330,7 +332,7 @@ export function memoryDrama(r: GreatRow, s: State, place: string): Built | null 
   const asker = s.age >= 30 && little ? 'child' : 'mate'
   const beside = besideHim(r, company, p, Number(s.flags[ageFlag(k)] ?? s.age), s.flags[inFlag(k)])
   const choices: DChoice[] = [
-    {id: 'true', label: 'Tell it as it was', lines: ln([['hero', p === 'radio' && s.flags[inFlag(k)] === 'kiosk' ? KIOSK_SAID : PRES_SAID[p]]]), note: 'You told it as it was.', aff: 0, trust: 0, fx: [{rep: 1}]},
+    {id: 'true', label: 'Tell it as it was', lines: ln([['hero', heardAt(s.flags[inFlag(k)], p, KIOSK_SAID, GLASS_SAID) ?? PRES_SAID[p]]]), note: 'You told it as it was.', aff: 0, trust: 0, fx: [{rep: 1}]},
     // nobody to name, or a hundred he never knew: said, not played
     {id: 'who', label: 'Name everyone who was with you', lines: ln([['n', beside]]), aff: 0, trust: 0,
       ...(beside === TOLD_WITH.home ? {note: 'You said it plainly: you and the radio.'} : beside === TOLD_WITH.wall ? {note: 'You never learned their names. You remember the noise.'}
@@ -373,6 +375,18 @@ export function greatAt(o: {rows: readonly GreatRow[]; born: number | null; plac
   return null
 }
 
+/** the names of what these nights left him (their stubs, their back pages), from the club's own rows: a life opened again calls them the same */
+export function greatKeepWords(rows: readonly GreatRow[], keeps: readonly string[]): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const r of rows) { const k = greatKey(r), title = titleShown(r.night.title)
+    if (!title) continue
+    if (keeps.includes(`gn-stub-${k}`)) out[`story.keep.gn-stub-${k}`] = mk('Your ticket stub: {title}', {title})
+    if (keeps.includes(`gn-paper-${k}`)) out[`story.keep.gn-paper-${k}`] = mk('The back page: “{title}”', {title}) }
+  return out
+}
+/** the year of each night, by its key */
+export const greatYears = (rows: readonly GreatRow[]): Record<string, number> => Object.fromEntries(rows.flatMap(r => (r.night.on ? [[greatKey(r), Number(r.night.on.slice(0, 4))]] : [])))
+
 /** what the act did to the presence: a ticket desk missed is a night outside, a last bus missed a night on the radio; never higher */
 export function afterAct(choice: string, tier: unknown, was: Presence, inAct: unknown = null): Presence {
   if (tier !== 'missed' || choice.endsWith('!short')) return was
@@ -392,5 +406,8 @@ export function greatWatch(rows: readonly GreatRow[], flags: Readonly<Record<str
   let pres: Presence | null = isPresence(was) ? was : null
   if (pres) { const now = afterAct(choice, flags[`dr:${id}:act`], pres, flags[inFlag(k)]); if (now !== pres) { fx.push({flag: `pres:${id}`, v: now}); pres = now } }
   if (!r) return {night: null, mission: id, fx, storyWords: {}}
-  return {night: r.night, mission: id, fx, storyWords: {[`story.m.${id}.title`]: titleShown(r.night.title)!, [`story.m.${id}.aftermath`]: mk(pres ? PRES_AFTER[pres] : PRES_AFTER.home)}}
+  // the stub is torn at the turnstile: only a night he got into leaves one
+  const stub = `gn-stub-${k}`, inn = pres === 'inside' || pres === 'late'
+  if (inn) fx.push({keep: stub})
+  return {night: r.night, mission: id, fx, storyWords: {...(inn ? greatKeepWords([r], [stub]) : {}), [`story.m.${id}.title`]: titleShown(r.night.title)!, [`story.m.${id}.aftermath`]: mk(pres ? PRES_AFTER[pres] : PRES_AFTER.home)}}
 }

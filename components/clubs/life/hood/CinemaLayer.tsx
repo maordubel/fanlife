@@ -7,6 +7,8 @@
  * Rule: life-cinema-layer. Words: CINEMA_WORDS (hood words).
  */
 import {useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef} from 'react'
+import {GateTicket} from './KeepObject'
+import {useHoldLane} from './card/bus'
 import css from './cinema.module.css'
 import {voicePlay, voiceStop} from '../voicePipe'
 import {CUT_CUE, cutMs, GATE, GATE_BEATS, gateWords, VOICE_MANIFEST, voiceUrl, type CinemaCut} from '@/lib/life/hood/cinema'
@@ -37,12 +39,14 @@ type Props = {
   /** the score comes back up when the layer is cleared (a voice ducks it through the voice pipeline) */
   duck: (on: boolean) => void
   reduced: boolean
+  /** the street's year: how the ticket at the gate was made */
+  year?: number | null
 }
 
 type Shown = {cut: CinemaCut; ms: number}
 const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash', 'take', 'gate'])
 
-export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, duck, reduced}, ref) {
+export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, duck, reduced, year}, ref) {
   const [main, setMain] = useState<Shown | null>(null), [vo, setVo] = useState<Shown | null>(null), [head, setHead] = useState<Shown | null>(null)
   const q = useRef<CinemaCut[]>([]), busy = useRef(false), timers = useRef<number[]>([])
   const voiceMan = useRef<Record<string, number> | null>(null)
@@ -122,6 +126,8 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut
+  // what he is given at the gate is shown when the gate's own beat has gone (the banner lay half dark under it)
+  useHoldLane(m?.k === 'gate')
   return (
     <div className={css.cnLayer} data-life="hood-cinema" aria-live="polite">
       {m?.k === 'meet' && main && (<>
@@ -139,7 +145,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
         return (
           <div className={css.cnGate} data-phase={m.phase} data-done={done ? '' : undefined} style={style(main.ms)} data-life="cinema-gate">
             <small>{w(gw.kicker, gv)}</small>
-            <div className={css.cnGateThing} aria-hidden="true"><i /><i /></div>
+            {m.phase === 'in' || m.phase === 'late' ? <div aria-hidden="true"><GateTicket key={String(done)} torn={done} late={m.phase === 'late'} year={year} /></div> : <div className={css.cnGateThing} aria-hidden="true"><i /><i /></div>}
             <p>{w(done ? gw.done : gw.line, gv)}</p>
             {!done && <button type="button" className="min-h-tap" data-verb={GATE_BEATS[m.phase].verb} onClick={() => pressRef.current?.()}>{w(gw.verb)}</button>}
           </div>

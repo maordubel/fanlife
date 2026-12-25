@@ -16,6 +16,7 @@ import {palmOf} from '@/lib/life/rush-render/human/arms'
 import {createTroupe, humanOf, type HumanOptions, type Troupe} from '@/lib/life/rush-render/human/human'
 import {CAST, loadChar, loadLod} from '@/lib/life/rush-render/human/kit'
 import {readRig, toBind, type Rig} from '@/lib/life/rush-render/human/rig'
+import {mouthOf} from '@/lib/life/rush-render/human/mouth'
 import {mendSeams} from '@/lib/life/rush-render/human/seams'
 import {wholeLegs} from '@/lib/life/rush-render/human/shins'
 import {rigFor, settle} from '@/lib/life/rush-render/human/settle'
@@ -154,6 +155,19 @@ describe('the clothes', () => {
       if (c === 'girl' || c === 'grandmother') expect(lap, c).toBe(true)
       if (c === 'father' || c === 'teen') expect(lap, c).toBe(false)
       expect(anatomyOf(asset.scene), c).not.toBeNull()
+    }
+  })
+})
+
+describe('an open mouth', () => {
+  it('is a dark hollow that faces whoever looks at him, on every body', async () => {
+    for (const id of CAST) {
+      const a0 = await loadChar(id), A = anatomyOf(a0.scene)!, m = mouthOf(a0.scene, A); if (!m) continue
+      const g = m.mesh.geometry, p = g.getAttribute('position'), n = g.getAttribute('color'), I = g.index!, back = A.q.head!, e1 = new THREE.Vector3(), e2 = new THREE.Vector3(); let toward = 0, dark = 0
+      for (let f = 0; f < I.count; f += 3) { if (n.getX(I.getX(f)) > 0.1) continue
+        a.fromBufferAttribute(p, I.getX(f)).applyQuaternion(back); b.fromBufferAttribute(p, I.getX(f + 1)).applyQuaternion(back); c.fromBufferAttribute(p, I.getX(f + 2)).applyQuaternion(back)
+        const w = e1.subVectors(b, a).cross(e2.subVectors(c, a)); if (w.lengthSq() < 1e-16) continue; dark++; if (w.z > -1e-9) toward++ }
+      expect(dark, id).toBeGreaterThan(20); expect(toward / dark, id).toBeGreaterThan(0.95)
     }
   })
 })

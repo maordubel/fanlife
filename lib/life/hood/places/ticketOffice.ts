@@ -1,11 +1,17 @@
 /**
  * LIFE · the ticket office: the window sells this week's match. One ticket a week, at the screenplay's one price
- * (`TICKET_PRICE`, the kiosk window's own), and the stub stays: the first one goes in his Box. Pure.
+ * (`TICKET_PRICE`, the kiosk window's own). It is whole until the gate; the bar tears it, and only then is there a stub: the
+ * first one goes in his Box (`tornAtGate`). Pure.
  */
+import {ticketNow, type Art} from '../keepArt'
 import {TICKET_PRICE} from '../story/heist'
 import type {StoryState} from '../story/types'
 
 export const ticketFlag = (week: number): string => `ticket:week:${week}`
+/** … and torn at the gate this week: from then on it is a stub */
+export const tornFlag = (week: number): string => `ticket:torn:${week}`
+/** this week's ticket as he holds it: whole until the bar turns, then its stub; null when he bought none */
+export const ticketHand = (s: Pick<StoryState, 'flags' | 'week'>): Art | null => ticketNow({bought: !!s.flags[ticketFlag(s.week)], through: !!s.flags[tornFlag(s.week)]})
 export const STUB_KEEP = 'first-stub'
 export type TicketAt = 'window' | 'price' | 'seat' | 'queue'
 
@@ -24,5 +30,11 @@ export function atTicketOffice(s: StoryState, at: TicketAt): TicketOutcome {
   if (at === 'seat') return {say: have ? 'seat' : 'none', state: s}
   if (have) return {say: 'have', state: s}
   if (s.money < TICKET_PRICE) return {say: 'broke', state: s}
-  return {say: 'bought', state: {...s, money: s.money - TICKET_PRICE, flags: {...s.flags, [ticketFlag(s.week)]: true}, keeps: s.keeps.includes(STUB_KEEP) ? s.keeps : [...s.keeps, STUB_KEEP]}}
+  return {say: 'bought', state: {...s, money: s.money - TICKET_PRICE, flags: {...s.flags, [ticketFlag(s.week)]: true}}}
+}
+
+/** through the gate with this week's ticket: torn once, and the first stub of his life is his now (null: no ticket, or torn already) */
+export function tornAtGate(s: StoryState): StoryState | null {
+  if (!s.flags[ticketFlag(s.week)] || s.flags[tornFlag(s.week)]) return null
+  return {...s, flags: {...s.flags, [tornFlag(s.week)]: true}, keeps: s.keeps.includes(STUB_KEEP) ? s.keeps : [...s.keeps, STUB_KEEP]}
 }

@@ -86,9 +86,7 @@
 .cnGateThing i:first-child { flex-grow: 1.6; border-inline-end: 2px dashed color-mix(in srgb, var(--life-scene-black) 45%, transparent); background-image: linear-gradient(to bottom, transparent 30%, var(--lg-accent) 30% 44%, transparent 44%); }
 .cnGate[data-done] .cnGateThing i:first-child { transform: translate(-46px, -18px) rotate(-14deg); opacity: .25; }
 .cnGate[data-done] .cnGateThing i:last-child { transform: translateY(4px) rotate(4deg); }
-/* late: already torn, the bar of the turnstile across it; shut: a slab of wall; the clock: a face */
-.cnGate[data-phase='late'] .cnGateThing i:first-child { opacity: 0; }
-.cnGate[data-phase='late'] .cnGateThing { background: linear-gradient(to bottom, transparent 46%, var(--lg-cream-dim) 46% 54%, transparent 54%); }
+/* the way in and the late gate hold the drawn ticket (KeepObject.tsx → GateTicket); shut: a slab of wall; the clock: a face */
 .cnGate[data-phase='shut'] .cnGateThing i { background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--lg-cream) 35%, var(--life-scene-black)) 0 14px, color-mix(in srgb, var(--lg-cream) 25%, var(--life-scene-black)) 14px 16px); border: 0; border-radius: 0; }
 .cnGate[data-phase='shut'][data-done] .cnGateThing i { transform: scale(1.04); animation: cnShake .12s linear 6; }
 .cnGate[data-phase='clock'] .cnGateThing { inline-size: 64px; }
