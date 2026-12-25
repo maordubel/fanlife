@@ -13,7 +13,7 @@ export function KeyBindsRow({w, binds, onChange}: {w: (k: string) => string; bin
     return () => window.removeEventListener('keydown', k, true)
   }, [wait, binds, onChange])
   return (
-    <section className={css.lgRows} aria-labelledby="hood-keys-head" data-life="hood-keys">
+    <section className={`${css.lgRows} ${css.lgKeysOnly}`} aria-labelledby="hood-keys-head" data-life="hood-keys">
       <h2 id="hood-keys-head" className={css.lgKicker}>{w('hood.keys.title')}</h2>
       {KEY_ACTIONS.map(a => (
         <div key={a} className={css.lgRow}><span>{w(`hood.keys.${a}`)}</span>

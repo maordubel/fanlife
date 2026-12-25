@@ -5,6 +5,7 @@ import {useState} from 'react'
 import {SLIP_PAY, slipPay, type SlipQuestion} from '@/lib/life/hood/slip'
 import {Icon} from './Icons'
 import css from './hood.module.css'
+import {Strip} from './ScreenHead'
 import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -26,7 +27,7 @@ export function Slip({w, slip, triviaHref, onPaid, onClose}: {w: W; slip: SlipQu
       <div className={css.lgBar}><span className={css.lgBrandMark}>{w('hood.brand')}</span><button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button></div>
       <div className={css.lgSlipPaper}>
         <p className={css.lgKicker}>{w('hood.slip.kicker')}</p>
-        <h1 className={css.lgH1}>{w('hood.slip.title')}</h1>
+        <Strip>{w('hood.slip.title')}</Strip>
         {done ? (
           <div className={css.lgSlipEnd}>
             <b>{w('hood.slip.done', {right: String(sum.right), all: String(slip.length)})}</b>

@@ -53,10 +53,8 @@ export function reduce(s: Shell, e: ShellEvent): Shell {
     case 'continue': return at === 'title' && s.hasSave ? go(s, 'playing', null, {name: e.name ?? s.name}) : s
     case 'open': {
       if (e.to === 'pause') return at === 'playing' ? go(s, 'pause') : s
-      if (e.to === 'map' || e.to === 'bag' || e.to === 'cupboard') { const tab = (x: Screen) => x === 'map' || x === 'bag' || x === 'cupboard'; return at === 'playing' || at === 'pause' || tab(at) ? go(s, e.to, tab(at) ? s.back : at) : s }
-      // the album opens from the street or from the bag, and closes back to where it was opened
-      if (e.to === 'album') return at === 'playing' || at === 'bag' || at === 'pause' ? go(s, 'album', at === 'bag' ? s.back ?? 'playing' : at) : s
-      if (e.to === 'notebook') return at === 'playing' || at === 'pause' ? go(s, 'notebook', at) : s
+      // his five screens are one family (ScreenHead.tsx): from any to any, and closing any of them gives back where he came from
+      if (e.to === 'map' || e.to === 'bag' || e.to === 'cupboard' || e.to === 'album' || e.to === 'notebook') { const tab = (x: Screen) => x === 'map' || x === 'bag' || x === 'cupboard' || x === 'album' || x === 'notebook'; return at === 'playing' || at === 'pause' || tab(at) ? go(s, e.to, tab(at) ? s.back : at) : s }
       if (e.to === 'slip') return at === 'playing' || at === 'dialogue' ? go(s, 'slip', 'playing') : s
       // a shop opens from its counter in the street (a talk), and gives the street back
       if (e.to === 'store') return at === 'playing' || at === 'dialogue' ? go(s, 'store', 'playing') : s
