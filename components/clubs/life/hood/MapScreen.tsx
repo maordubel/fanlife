@@ -320,7 +320,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             {route && route.length > 1 && (() => { const pts = route.map(p => { const q = project(p.x, p.z); return `${q.x},${q.y}` }).join(' '); return <g><polyline points={pts} className={css.routeCase} data-light={light} /><polyline points={pts} className={css.route} data-light={light} style={{stroke: light ? accent : mark}} /></g> })()}
           </g>
           {goalS && <g transform={`translate(${goalS.x} ${goalS.y})`} aria-hidden="true"><line x1={0} y1={0} x2={0} y2={-30} className={css.flagPole} /><path d="M0 -30 L18 -24 L0 -18 Z" style={{fill: mark}} className={css.flagCloth} /><ellipse rx={7} ry={3} className={css.flagBase} /></g>}
-          {(district?.marks ?? []).map(m => { const s = toScreen(m.at.x, m.at.z), d = drawing(m.glyph as Glyph, 'standing'); if (!d || s.x < -60 || s.x > mapW + 60 || s.y < -20 || s.y > dim.h + 90) return null
+          {/* a promenade is a street along the sea, drawn as one: no sign of it stands on the houses */(district?.marks ?? []).filter(m => m.glyph !== 'promenade').map(m => { const s = toScreen(m.at.x, m.at.z), d = drawing(m.glyph as Glyph, 'standing'); if (!d || s.x < -60 || s.x > mapW + 60 || s.y < -20 || s.y > dim.h + 90) return null
             const k = Math.min(Math.max(view.s, 46 / d.h), 96 / d.h, 84 / d.w); return <g key={m.id} transform={`translate(${s.x} ${s.y}) scale(${k} ${-k})`} className={css.cInk} pointerEvents="none"><LandmarkParts parts={d.parts} /></g> })}
           {givers.map(g => {
             const s = toScreen(g.x, g.z, 2.2)
