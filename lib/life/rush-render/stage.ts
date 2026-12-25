@@ -78,7 +78,8 @@ import {hallCamera} from './look/hallBowl'
 import {HALL, hallCornerLens, hallHeight, inHall, inHallWay} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
 import {FIRST_TIME_CAST} from '@/lib/life/hood/firstTime'
-import {inStand as inGround, standHeight, underRoar} from '@/lib/life/hood/places/stand'
+import {inStand as inGround, inTunnel, standHeight, underRoar} from '@/lib/life/hood/places/stand'
+import {EYES, eyesNow, wayCeiling, wayDark, waySlope} from '@/lib/life/hood/places/wayIn'
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
@@ -1193,7 +1194,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let setOf = '', setWait = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
   /** something of the act's set is still being compiled off the camera (or none of it is there yet) */
   const setHalf = (): boolean => { let half = false, any = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh) { any = true; if (!o.layers.isEnabled(0)) half = true } }); return half || !any }
-  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
+  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, eyesK = 0, eyesBare = renderer.toneMappingExposure, eyesSet = -1, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
@@ -1737,6 +1738,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     else if (--scanIn <= 0) { scanIn = 120; warmNew() }
     if (--propsIn <= 0) { propsIn = 12; propKeep.near(sim.x, sim.z) }
     horizon?.update(view.arena?.clock ?? clock); horizon?.follow(cam.position.x, cam.position.z)
+    // out of the street into the dark under the stand his eyes open, and the ground is white for a moment when he comes out into it
+    { const st = level.hood?.stand, dark = reduced || view.arena ? 0 : st && inTunnel(st, sim.x, sim.z) ? wayDark(st.wallZ - sim.z) : level.hood?.hall && inHallWay(level.hood.hall, sim.x, sim.z) ? 0.6 : 0
+      eyesK = reduced ? 0 : eyesNow(eyesK, dark, dt); 
+      // (the daylight writes the exposure only when the hour moves: the eyes' share is taken off the one they set before it is laid again)
+      if (renderer.toneMappingExposure !== eyesSet) eyesBare = renderer.toneMappingExposure
+      const k = eyesK > 0.004 ? 1 + EYES.open * eyesK : 1; eyesSet = eyesBare * k; renderer.toneMappingExposure = eyesSet; eyesSet = renderer.toneMappingExposure }
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0} : null
     t += dt
@@ -2563,7 +2570,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const roomMix = inK * inK * (3 - 2 * inK)
       // the hall's corridor and the ways in under its end bank are low: the lens comes in at his shoulder, under their
       // ceiling, so the way ahead is the picture and not the lintel
-      wayK += ((level.hood?.hall && inHallWay(level.hood.hall, sim.x, sim.z) ? 1 : 0) - wayK) * Math.min(1, dt * 4)
+      const upWay = level.hood?.stand && inTunnel(level.hood.stand, sim.x, sim.z) ? level.hood.stand : null, wayD = upWay ? upWay.wallZ - sim.z : -1
+      wayK += (((level.hood?.hall && inHallWay(level.hood.hall, sim.x, sim.z)) || (upWay && wayD < 10.4) ? 1 : 0) - wayK) * Math.min(1, dt * 4)
       const wayRig = {back: 2.2 + pace * 0.03, high: child ? 1.42 : 1.72, side: 0.06, ahead: 3, lookY: child ? 1.02 : 1.36, fov: 60 + pace * 0.4}
       const rig0 = followCity ? mixRig(mixRig(outside, insideRig, roomMix), wayRig, wayK * wayK * (3 - 2 * wayK)) : mixRig(chaseRig(true, child, sp), roomRig(child, sp), roomMix)
       // the bus ride under a drone (owner, 19.12.2026): it rises off the stop, hangs high and behind over the line so the
@@ -2595,6 +2603,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
         // (a lens left looking at a wall, coming out of a side street, turns up the street as soon as he stands in it)
         if (mv === null && lens) { const a = Math.abs(Math.atan2(Math.sin(lens.yaw - Math.PI), Math.cos(lens.yaw - Math.PI))); if (a > 0.5 && a < Math.PI - 0.5) mv = a < Math.PI / 2 ? Math.PI : 0 }
       }
+      // on the way in to the stand the picture is the way: up the stairs or down them, never square at a wall (his stick is read
+      // against the picture, so a lens that turned with a side step walked him into the wall beside the stairs)
+      if (upWay && mv !== null) mv = Math.cos(mv) < 0.25 ? Math.PI : 0
       // set down somewhere else (a door, a bus, a scene): the lens is behind him there, not where it last looked
       if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) { lens = {yaw: heading, at: 0}; freeYaw = null }
       lensAt.x = sim.x; lensAt.z = sim.z
@@ -2708,6 +2719,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       }
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
+      // up the stairs the lens climbs behind him, low, under the soffit, and looks where the light is; coming down it looks down them
+      if (level.hood?.stand && wayK > 0.02) { const st = level.hood.stand, c = st.wallZ - cam.position.z
+        if (upWay) rigLook.y += (waySlope(wayD - fz * (ahead + 0.8)) - waySlope(wayD)) * 0.95
+        if (c > -0.4 && c < 11.2 && Math.abs(cam.position.x) < 4) { cam.position.x = THREE.MathUtils.clamp(cam.position.x, -2.6, 2.6); cam.position.y = Math.max(waySlope(c) + 0.55, Math.min(wayCeiling(c) - 0.12, cam.position.y)) } }
       // on the walkway at the top of the terrace the picture is the ground: the lens rises a little over the heads in front
       // and looks down the terrace to the pitch while he faces it (it still follows him; it only lifts its eye)
       { const sp0 = level.hood?.stand, onW = !!sp0 && sim.x >= sp0.terrace.x0 && sim.x <= sp0.terrace.x1 && sim.z >= sp0.terrace.z0 - sp0.terrace.rows * sp0.terrace.depth && sim.z <= sp0.walkway.z1

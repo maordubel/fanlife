@@ -19,7 +19,7 @@ Owner, 19.12.2026: "Each stand gets its own entrance, according to where it real
   - the sound: the long side claps (`crowd-claps`); the end has its voice (the owner's terrace song at Hapoel's ground only, the end's rising crowd elsewhere);
   - what follows: the aftermath line (`hood.route.after.*`) and the callback the next home night (`hood.route.callback.*`).
 - **The concourse never chooses the stand.** It keeps meet, look and enter. A test fails if a gate choice comes back to it.
-- **Short walk in.** Through either gate on a crowd day, a match cut puts him at the tunnel's mouth, a step from the walkway. The historical result never changes with the route.
+- **Short walk in.** Through either gate on a crowd day, a match cut puts him just inside it; the turnstile, the stairs and the mouth are his to walk (since 25.12.2026, life-stand-stairs). The historical result never changes with the route.
 - **Where the real gates meet the playable door** (`doorGates` in district/standGates.ts, #876): the data says which real gate the door is (the nearer of the two); nothing assumes it. At Bloomfield the door is the real Gate 5 at the north end, and Gate 7 on the east touchline (the family stand) is the other way in from the street. There is one trigger per gate: the other gate's threshold (`atStreetGate`) and the door each feed the night's route lock in HoodHost (`enterRoute`), so a gate fires once a night. At Leoforos neither gate is the door, so the door takes the night's stand as the street and the story settled it (Gate 13 for the lads).
 
 ### Review of #867 (21.12.2026)

@@ -44,12 +44,12 @@ export function oldBowl(c: Ctx) {
     const key = `${part}:${view}:${era.roof}:${!!parts.get('matchday')}`; if (key === shown) { if (!root.visible) { root.visible = true; steps(false) } return true }
     shown = key; root.clear(); dayThings.length = 0; crowd?.geometry.dispose()
     const at = PLAN.own[view].at as [number, number], ground = new T.Group(); ground.rotation.y = PLAN.own[view].turn * Math.PI / 180
-    ground.position.set(view === 'family' ? at[1] : at[0], -PLAN.own.y, c.plan.terrace.z0 + (view === 'family' ? -at[0] : at[1]))
+    ground.position.set(view === 'family' ? at[1] : at[0], c.plan.floor - PLAN.own.y, c.plan.terrace.z0 + (view === 'family' ? -at[0] : at[1]))
     for (const [name, mesh] of m.nodes) { const zone = name.split('.')[0]!; if (HIDDEN[view].includes(zone) || (zone === 'roof' && !era.roof)) continue
       clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
     // the day itself: sheets on the wall at the grass and flags on the rim, on his own steps what people brought and dropped
     ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; mesh.visible = dayOn; dayThings.push(mesh); ground.add(mesh) }
-    ground.add(boards(view, era.banks === 'seats')); crowd = people(year, view); crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
+    ground.add(boards(view, era.banks === 'seats')); crowd = people(year, view); crowd.position.y = c.plan.floor; crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
     lamps = m.materials.get('lamp') as T.MeshBasicMaterial | undefined; steps(false)
     return true
   }
@@ -70,7 +70,7 @@ export function oldBowl(c: Ctx) {
     /** bring a year's files in ahead of time; shows nothing */
     fetch(year: number) { const era = oldBloomfield(year); if (era) { ask(era.banks === 'seats' ? 'inside-seats' : 'inside-terrace'); ask('matchday') } },
     /** the floodlights are burning (look/daylight.ts dims every lit thing by the hour) */ lit: () => !!lamps && lamps.color.r > 0.9,
-    /** where the masts' heads are in the world, for their glow at night */ heads: (view: OldView) => (PLAN.masts as [number, number][]).map(([x, z]) => { const p = toStand(view, x, PLAN.mast.top - 2, z); return {x: p.x, y: p.y, z: p.z + c.plan.terrace.z0} }),
+    /** where the masts' heads are in the world, for their glow at night */ heads: (view: OldView) => (PLAN.masts as [number, number][]).map(([x, z]) => { const p = toStand(view, x, PLAN.mast.top - 2, z); return {x: p.x, y: p.y + c.plan.floor, z: p.z + c.plan.terrace.z0} }),
     update(t: number, energy: number) { clock.value = t; breeze.value = t; roar.value = energy },
     dispose() { live = false; crowd?.geometry.dispose(); c.scene.remove(root) },
   }

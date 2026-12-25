@@ -35,10 +35,10 @@ export function measuredBowl(c: Ctx, G: MeasuredGround) {
     const key = `${part}:${view}:${G.key(year)}`; if (key === shown) { if (!root.visible) { root.visible = true; steps(false) } return true }
     shown = key; root.clear(); crowd?.geometry.dispose()
     const at = own.at as [number, number], ground = new T.Group(); ground.name = `${G.name}-ground`; ground.rotation.y = own.turn * Math.PI / 180
-    ground.position.set(view === 'family' ? -at[0] : view === 'visitors' ? at[1] : -at[1], -G.own.y, c.plan.terrace.z0 + (view === 'family' ? -at[1] : view === 'visitors' ? -at[0] : at[0]))
+    ground.position.set(view === 'family' ? -at[0] : view === 'visitors' ? at[1] : -at[1], c.plan.floor - G.own.y, c.plan.terrace.z0 + (view === 'family' ? -at[1] : view === 'visitors' ? -at[0] : at[0]))
     for (const [name, mesh] of m.nodes) { if (!G.shows(name, view, year)) continue
       clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; mesh.rotation.y = view === 'visitors' && name.startsWith('own-ultras') ? Math.PI : 0; ground.add(mesh) }   // away, his own end is the same end turned round
-    ground.add(boards(view, year)); crowd = crowdOf(G.rows(view, year, c.lite)); crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
+    ground.add(boards(view, year)); crowd = crowdOf(G.rows(view, year, c.lite)); crowd.position.y = c.plan.floor; crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
     lamps = m.materials.get('lamp') as T.MeshBasicMaterial | undefined; steps(false)
     return true
   }
