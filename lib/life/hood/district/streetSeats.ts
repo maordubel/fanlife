@@ -13,7 +13,7 @@ import type {District} from './build'
 
 type V = {x: number; z: number}
 export type Seat = {x: number; z: number; /** where the sitter looks (radians, the game's yaw) */ face: number}
-export type Terrace = {kind: 'cafe' | 'beach'; x: number; z: number; /** the street's heading at the terrace */ ry: number; seats: Seat[]}
+export type Terrace = {kind: 'cafe' | 'beach'; x: number; z: number; /** the street's heading at the terrace */ ry: number; seats: Seat[]; /** the game is on this table (dadTable.ts) */ board?: true}
 export type StreetSeats = {cafes: Terrace[]; beach: Terrace[]}
 
 const rng = (s: number) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 }

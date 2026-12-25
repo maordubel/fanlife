@@ -37,7 +37,8 @@ import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
-import {instanceProp, type PropId} from './props'
+import {instanceProp, placeProp, type PropId} from './props'
+import {productProp} from '@/lib/life/products'
 import {kitKiosks, kitLamps, kitShelters} from './kitDress'
 import {createFleet, type Fleet} from './fleet'
 import {createThings, thingFor, type Spot, type StreetThings, type ThingUse} from './things'
@@ -1900,14 +1901,14 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
    plastic one); boxes stand in until the real CC0 pieces arrive (props.ts), as everywhere else in the district. */
 function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   const {keep} = x, std = (c: string, o: THREE.MeshStandardMaterialParameters = {}) => keep(new THREE.MeshStandardMaterial({color: x.banned(c) ? '#8a8f99' : c, roughness: 0.7, ...o}))
-  const chairs: Put[] = [], beach: Put[] = [], tables: Put[] = [], laid: (Spot & {pair: boolean})[] = [], poles: Put[] = [], canopies: Put[][] = [[], [], []], towels: Put[] = []
+  const chairs: Put[] = [], beach: Put[] = [], tables: Put[] = [], laid: (Spot & {pair: boolean; board?: true})[] = [], poles: Put[] = [], canopies: Put[][] = [[], [], []], towels: Put[] = []
   const chairId = seatProp(x.year), old = chairId === 'wooden-chair'
   for (const t of seats.cafes) {
     for (const q of t.seats) chairs.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48})
     // one round table between each pair (or before a lone sitter)
     const done: {x: number; z: number}[] = []
     for (const q of t.seats) { const tx = q.x + Math.sin(q.face) * 0.62, tz = q.z + Math.cos(q.face) * 0.62
-      if (done.some(o => Math.hypot(o.x - tx, o.z - tz) < 0.5)) continue; done.push({x: tx, z: tz}); laid.push({x: tx, z: tz, ry: q.face, pair: t.seats.some(o => o !== q && Math.hypot(o.x - tx, o.z - tz) < 0.9)}); tables.push({x: tx, y: 0.37, z: tz, ry: t.ry, sx: 0.7, sy: 0.74, sz: 0.7}) }
+      if (done.some(o => Math.hypot(o.x - tx, o.z - tz) < 0.5)) continue; done.push({x: tx, z: tz}); laid.push({x: tx, z: tz, ry: q.face, pair: t.seats.some(o => o !== q && Math.hypot(o.x - tx, o.z - tz) < 0.9), ...(t.board ? {board: true as const} : {})}); tables.push({x: tx, y: 0.37, z: tz, ry: t.ry, sx: 0.7, sy: 0.74, sz: 0.7}) }
   }
   seats.beach.forEach((t, i) => {
     for (const q of t.seats) { beach.push({x: q.x, y: 0.43, z: q.z, ry: q.face, sx: 0.46, sy: 0.86, sz: 0.48}); towels.push({x: q.x + Math.sin(q.face) * 0.9, y: 0.012, z: q.z + Math.cos(q.face) * 0.9, ry: q.face + 0.2, sx: 0.8, sy: 0.02, sz: 1.6}) }
@@ -1928,10 +1929,15 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   drawn.push(...batch(G, keep, new THREE.CylinderGeometry(0.045, 0.05, 0.95, 8), std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-stem'))
   drawn.push(...batch(G, keep, foot, std('#2b2f36', {metalness: 0.6, roughness: 0.4}), tables, false, 'district-cafe-foot'))
   // the real tables (street.json: set-cafe, set-tavli): marble and iron with the cups on it, and where two sit, a backgammon board
-  const board = (q: Spot & {pair: boolean}) => q.pair && byPlace(q, 5) < (x.town === 'ath' ? 0.5 : 0.35)
+  const board = (q: Spot & {pair: boolean; board?: true}) => !!q.board || q.pair && byPlace(q, 5) < (x.town === 'ath' ? 0.5 : 0.35)
   void Promise.all([[false, 'cafe'], [true, 'tavli']].map(([b, use]) => { const l = laid.filter(q => board(q) === b); return !l.length || THINGS.stand(use as 'cafe', l.map(q => ({x: q.x, z: q.z, ry: (q.ry ?? 0) + (b ? Math.PI / 2 : 0)}))) })).then(ok => {
     if (ok.every(Boolean)) for (const o of [...chairBoxes, ...drawn]) o.removeFromParent()
     else realPieces(G, keep, chairId, chairBoxes, chairs, 'district-seat', {shadow: !x.lite}) })
+  // the grown-ups' own things on Dad's table (rule life-tarantino-law): two SUNNYs and a pack of MAVRO,
+  // on the free side of the board. A child's day has them in the picture and never in his hands
+  for (const q of laid) if (q.board) { const ry = (q.ry ?? 0) + Math.PI / 2, c = Math.cos(ry), s = Math.sin(ry), on = (id: 'sunny-bottle' | 'mavro-pack', u: number, v: number, turn: number) =>
+    placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn}, keep)
+    on('sunny-bottle', -0.32, -0.12, 0.4); on('sunny-bottle', 0.24, 0.27, -0.7); on('mavro-pack', 0.3, -0.24, 0.5) }
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
   // canvas in the beach's own colours: faded red, blue and cream, never yellow
   const CANVAS = ['#c8553d', '#3d6fb4', '#efe6d4']

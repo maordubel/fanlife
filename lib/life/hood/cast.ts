@@ -105,7 +105,7 @@ export const HOOD_CAST: Readonly<Record<CastWho, CastPerson>> = {
     temperament: 'Gruff and warm at once; patient and amused across the table; hoarse and furious only when he has lost the boy in a crowd.',
     does: ['tickets', 'the way', 'a back to stand behind', '“right, we’re going”', 'small surprises', 'later: the one who needs him'],
     bonds: [{to: 'hero', is: 'his son; keeps the place beside him'}, {to: 'mum', is: 'forty years of not being asked twice'}, {to: 'neighbour', is: 'she has known him since before the boy was born, and worries whether he eats'}, {to: 'elder', is: 'the same end of the ground for years'}],
-    voice: {register: 'short, dry, a newspaper folded in his hand', habits: ['orders that are really care (“stand where you stand; just stand”)', 'a question back instead of an answer', 'never explains why it matters', 'remembers what was promised and says so once']},
+    voice: {register: 'short, dry, said over the backgammon board', habits: ['orders that are really care (“stand where you stand; just stand”)', 'a question back instead of an answer', 'never explains why it matters', 'remembers what was promised and says so once']},
     ageOffset: 30,
     faces: [[0, 'faceKobi'], [12, 'faceKobi90'], [32, 'faceKobi62'], [39, 'faceKobi72']],
     looks: {

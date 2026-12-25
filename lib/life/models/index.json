@@ -5893,6 +5893,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
+    "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/hallBowl.ts"
    ]
   },
@@ -5928,6 +5929,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
+    "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/hallBowl.ts"
    ]
   },
@@ -12215,7 +12217,9 @@
     1.82
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/seatsRound.ts"
+   ]
   },
   {
    "id": "studio/street/set-domino",
@@ -12243,7 +12247,9 @@
     2.24
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/seatsRound.ts"
+   ]
   },
   {
    "id": "studio/street/set-garage",
@@ -12445,7 +12451,9 @@
     0.66
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/seatsRound.ts"
+   ]
   },
   {
    "id": "studio/street/set-tyres",

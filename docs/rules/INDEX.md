@@ -435,5 +435,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-pets-have-a-mind](life-pets-have-a-mind.md) · LIFE: DUBEL meets him at the door, has errands and a ball he brings; TUL keeps her own hours; each line about them once in a life (25.12.2026)
 - [life-touch-the-world](life-touch-the-world.md) · LIFE: a tap on a person, an animal or a thing and he goes there himself and it begins; the button stays (25.12.2026)
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models; the boy never smokes and never drinks (25.12.2026)
+- [life-near-home](life-near-home.md) · LIFE: childhood is an easy walk from his door (kiosk 60 m, mate 70, court 130, school 180); Dad's hands are empty and he sits at backgammon by the door; nobody only stands and waits (25.12.2026)
+- [life-tarantino-law](life-tarantino-law.md) · LIFE: every scene and set where one of our own products belongs has it, the same ones across the decades; no blank or real label (25.12.2026)
 - [one-parsed-state](one-parsed-state.md) · The control file is parsed once for the whole server; what `readState()` returns is shared and never changed; a memo key holds only what the answer reads (25.12.2026)
 - [wake-copy](wake-copy.md) · A server that wakes reads what the last one worked out (open gates, fixtures) from the store; the key names everything the answer depends on (25.12.2026)

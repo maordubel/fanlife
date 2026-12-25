@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {describe,expect,it} from 'vitest'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {hoodLevel,type HoodClub} from '@/lib/life/hood/level'
-import {inArea} from '@/lib/life/rush/level'
+import {openGround} from '@/lib/life/rush/sim'
 import {behindFront} from '@/lib/life/hood/district/footprints'
 import {actionFor} from '@/lib/life/hood/district/actions'
 import {attention,cityStory} from '@/lib/life/hood/district/direction'
@@ -28,7 +28,8 @@ describe('LIFE city scene direction',()=>{
       if(c.work) expect(body?.work).toMatchObject({x:c.work.x,z:c.work.z})
     }
     for(const p of [...h.places,...(h.cast??[])]){
-      expect(inArea(l,p.x,p.z),p.id).toBe(true)
+      // (the sim's own rule: the kiosk of Athens has an open square at its back)
+      expect(openGround(l,p.x,p.z),p.id).toBe(true)
       expect(behindFront(h.city!.district,p.x,p.z),p.id).toBe(false)
     }
   })

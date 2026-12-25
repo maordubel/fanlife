@@ -13,7 +13,9 @@ describe('LIFE · the seated city (cafés and the beach)', () => {
     const l = cityLevel(base, raw, 1), seats = l.hood!.city!.seats!
     expect(seats.cafes.length).toBeGreaterThan(2)
     const sitters = l.standers.filter(s => s.sit)
-    expect(sitters.length).toBe([...seats.cafes, ...seats.beach].reduce((n, t) => n + t.seats.length, 0))
+    // (one chair is Dad's own, at the table by his door: he is the story's, not one of the crowd)
+    expect(l.hood!.people.filter(p => p.seat)).toHaveLength(1)
+    expect(sitters.length).toBe([...seats.cafes, ...seats.beach].reduce((n, t) => n + t.seats.length, 0) - 1)
     // every sitter where a body may stand: never moved off his chair
     for (const s of sitters) expect(openGround(l, s.x, s.z)).toBe(true)
     // the same seed lays the same city

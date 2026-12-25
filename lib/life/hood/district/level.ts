@@ -14,6 +14,8 @@ import {cumOf,shelterOf} from './bus'
 import {roomOf, streetObject} from './direction'
 import {pavementRun, addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
 import {inWall} from './clear'
+import {dadTable} from './dadTable'
+import {nearHome} from './nearHome'
 import {streetTrees, trunkSolids} from './streetTrees'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
@@ -74,8 +76,9 @@ const lengthOf = (p: V[]) => p.reduce((s, q, i) => i ? s + Math.hypot(q.x - p[i 
 export type CityRooms = {lots: Rect[]}
 
 /** the cut of the pilot cities whose plans stand beside their streets (20.12.2026); a save without it, or with an older
- *  one, was made on the cut before and is carried into its room's new lot on restore (save.ts) */
-export const CITY_LAYOUT = 2
+ *  one, was made on the cut before and is carried into its room's new lot on restore (save.ts). 3: his childhood's places
+ *  stand round his own door (nearHome.ts) */
+export const CITY_LAYOUT = 3
 
 /** the name of the named street nearest a point (a door's address) */
 function nearestStreet(d: District, p: V): string | null {
@@ -89,7 +92,7 @@ function nearestStreet(d: District, p: V): string | null {
 /** the hood level, on the real district */
 export function cityLevel(base: Level, raw: District, seed: number): Level {
   const hood = base.hood; if (!hood) return base
-  const d = fitWalks(centred(raw))
+  const d = fitWalks(nearHome(centred(raw), -raw.rooms.find(r => r.id === 'ground')!.door.x))
   const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
   const R = (id: RoomId): DRoom | undefined => d.rooms.find(r => r.id === id)
   // a door the source data put on the carriageway (Tel Aviv's meeting corner sat in the middle of the Geula junction: report
@@ -335,6 +338,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       if(city.hood?.cast) city.hood={...city.hood, cast: city.hood.cast.map(c=>Math.hypot(c.x-s.x,c.z-s.z)<0.01?{...c,x:q.x,z:q.z,...(c.work?{work:{...c.work,x:c.work.x+q.x-s.x,z:c.work.z+q.z-s.z}}:{})}:c)}
       return {...q,work:{...s.work!,x:s.work!.x+q.x-s.x,z:s.work!.z+q.z-s.z}} }
     city.standers=city.standers.map(s=>{ const i=own(s); return i>=0 ? {...s,x:folk[i]!.x,z:folk[i]!.z} : s.work && !s.sit && onRoad(d,s.x,s.z,0) ? withWork(s) : s.sit||s.work ? here(land(s)) : stand(s) }); city.pickups=city.pickups.map(land)
+    // a named passer-by who made room is spoken to where he stands now
+    if(city.hood?.cast) city.hood={...city.hood, cast: city.hood.cast.map(c=>{ const b=city.standers.find(s=>s.cast?.id===c.id); return b && (b.x!==c.x||b.z!==c.z) ? {...c,x:b.x,z:b.z,...(b.work&&c.work?{work:{...c.work,x:b.work.x,z:b.work.z}}:{})} : c })}
     // he steps out of his front door onto the pavement, never onto the asphalt (owner's report, 19.12.2026: "located in the
     // middle of the road, not a good spot")
     city.start=standSpot(city,city.start.x,city.start.z)
@@ -349,9 +354,16 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   // the cafés' terraces and the beach (owner, 19.12.2026): seated people where the sim lets a body stand, the furniture
   // under them drawn from the same list (look/district.ts)
   { const trunks = streetTrees(d, lots) // a table stands between its chairs, 0.62 m ahead of each: no trunk in its reach
-    const seats = streetSeats(d, {seed, open: (x, z) => openGround(city, x, z) && !trunks.some(t => Math.hypot(t.x - x, t.z - z) < 1.4)}), rs = rng(seed ^ 0x5ea7)
+    const seats = streetSeats(d, {seed, open: (x, z) => openGround(city, x, z) && !onRoad(d, x, z, 0) && !trunks.some(t => Math.hypot(t.x - x, t.z - z) < 1.4)}), rs = rng(seed ^ 0x5ea7)
+    // Dad's own table by his door: he sits down to it, and the solid body the sim knows with him
+    const dad = city.hood?.people.find(p => p.id === 'dad'), tb = pilot && dad ? dadTable({dad, door: city.start, ok: (x, z) => openGround(city, x, z) && !city.standers.some(s => !(s.hidden && Math.hypot(s.x - dad.x, s.z - dad.z) < 0.01) && Math.hypot(s.x - x, s.z - z) < 0.7) && !trunks.some(t => Math.hypot(t.x - x, t.z - z) < 0.9) && !onRoad(d, x, z, 0.2)}) : null
+    if (tb && dad) { const at = {x: tb.dad.x, z: tb.dad.z}, his = (q: V) => Math.hypot(q.x - dad.x, q.z - dad.z) < 0.01
+      city.standers = city.standers.map(s => s.hidden && his(s) ? {...s, ...at} : s)
+      city.hood = {...city.hood!, people: city.hood!.people.map(p => p === dad ? {...p, ...at, seat: tb.dad} : p)}
+      const old = (o: {x: number; z: number; face: number}, sit: boolean): Stander => ({x: o.x, z: o.z, face: o.face, ...(sit ? {sit: true} : {}), role: 'fan', look: look(rs, {kit: false, scarf: false, cap: rs() < 0.4})})
+      city.standers.push(old(tb.friend, true)); if (tb.watcher) city.standers.push(old(tb.watcher, false)) }
     for (const t of [...seats.cafes, ...seats.beach]) for (const q of t.seats) city.standers.push({x: q.x, z: q.z, face: q.face, sit: true, role: 'fan', look: look(rs, {kit: rs() < 0.12, scarf: false, cap: t.kind === 'beach' ? rs() < 0.5 : rs() < 0.15})})
-    if (city.hood?.city) city.hood = {...city.hood, city: {...city.hood.city, seats}} }
+    if (city.hood?.city) city.hood = {...city.hood, city: {...city.hood.city, seats: tb ? {...seats, cafes: [...seats.cafes, tb.terrace]} : seats}} }
   if(pilot){
     // Leave the prop at its authored location. Travel and mission targets use its accessible side.
     H.places.forEach(place=>{
