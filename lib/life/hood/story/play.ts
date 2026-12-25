@@ -249,9 +249,9 @@ export function complicationTalk(m: Mission, state?: StoryState, plan?: string |
 
 const playedIt = (m: Mission, play: StoryPlay): boolean => { const a = play.state.flags[`act:${m.id}`]; return a !== undefined && a !== 'left' }
 /** his last step was done before the game was (he walked away from the call and came back to it): its turn is still owed before the end */
-export function owesTurn(play: StoryPlay): Mission | null {
+export function owesTurn(play: StoryPlay, /** its turn was held back behind the way's own game, and he is done with that */ held = false): Mission | null {
   const m = play.plan && !play.choice && !play.asked ? missionById(play.plan.split('/')[0]!) : null
-  return m?.turnAfterGame && m.complication && playedIt(m, play) ? m : null
+  return m?.complication && (m.turnAfterGame ? playedIt(m, play) : held) ? m : null
 }
 
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */

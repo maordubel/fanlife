@@ -263,7 +263,7 @@ export const SPREAD_POOL: Readonly<Partial<Record<SetId, readonly ActId[]>>> = {
  * the ways and lines below, the screenplay's chapters and the cards as written. A way anywhere else gives it up for the next
  * game of its pool (`way-acts-spread.ts`); a line elsewhere was rewritten to the game its moment is.
  */
-export const WHO_WAS_THERE: ReadonlySet<string> = new Set([
+export const WHO_WAS_THERE: ReadonlySet<string> = new Set(['ul09-split/neutral', 
   'md16-whistle/quiet', 'the-vote/count-hands', 'cel-folding-chair/stand-here', 'old-photo/look',
   'line:story.s.last-away.hand', 'line:story.s.crowd-the-work.sleeve', 'line:story.s.r-reg-s2.argue',
 ])

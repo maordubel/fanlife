@@ -8,7 +8,8 @@ import '@/lib/life/hood/acts/acts'
 import {def3d, goesUnknown, newAct3d} from '@/lib/life/hood/acts3d'
 import type {FlightS} from '@/lib/life/hood/acts3d/flight'
 import {seaClose} from '@/lib/life/hood/city'
-import {missionById} from '@/lib/life/hood/story/director'
+import {missionById, newLife} from '@/lib/life/hood/story/director'
+import {newPlay, owesTurn} from '@/lib/life/hood/story/play'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
 import {IN_FULL, IN_FULL_AT, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
@@ -50,6 +51,16 @@ describe('the six have a place in the story', () => {
     const m = missionById('no-ticket')!, at = wayAct(m, 'fence')!.at, steps = m.approaches.find(x => x.id === 'fence')!.steps
     expect(steps.slice(0, at + 1).some(s => s.do === 'talk' && s.say === 'story.s.no-ticket.crew')).toBe(true); expect(steps[at]).toMatchObject({do: 'reach', at: 'pitch'})
     expect(STORY_WORDS['story.act.hold-tongue.story.board-seen' as never] as string).not.toMatch(/ticket/)
+  })
+  it('the evening in three rooms has his father’s table in it, and no child nobody asked him about', () => {
+    const s = newAct3d('three-windows' as never, {seed: 1}); expect(def3d(s.act).cast(s).map(c => c.who)).toEqual(expect.arrayContaining(['dad', 'mate'])); expect(def3d(s.act).cast(s).some(c => c.who === 'kid')).toBe(false)
+  })
+  it('the last bus is theirs, and whether he boards it is still to be asked: no game puts him on one first', () => {
+    expect(['bus-fare', 'four-journeys', 'last-bus', 'platform-run', 'straight-face']).not.toContain(wayAct(missionById('m10-rival-bus')!, 'rival')?.act)
+  })
+  it('a turn held back behind the way’s own game is still asked before the end, once', () => {
+    const at = {...newPlay({...newLife(), age: 18, open: {id: 'the-only-bus', approach: 'board'}}), plan: 'the-only-bus/board'}
+    expect(owesTurn(at)).toBeNull(); expect(owesTurn(at, true)?.id).toBe('the-only-bus'); expect(owesTurn({...at, asked: true}, true)).toBeNull(); expect(owesTurn({...at, choice: 'truth'}, true)).toBeNull()
   })
   it('among the other side he is in nobody’s shirt, and in his own everywhere else', () => {
     const open = (id: string, v?: string) => goesUnknown(newAct3d(id as never, {seed: 1, v}))

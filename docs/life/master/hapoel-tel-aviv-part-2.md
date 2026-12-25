@@ -10477,9 +10477,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.panes.say.drum.end`: “I played until I couldn’t feel my hands.”
 - `story.act3d.panes.say.drum.there`: “There. Now it’s a heart.”
 - `story.act3d.panes.say.drum.want`: “I can’t hold the beat on my own.”
-- `story.act3d.panes.say.home.end`: “I did the top one by myself.”
-- `story.act3d.panes.say.home.there`: “You do the top one.”
-- `story.act3d.panes.say.home.want`: “Dad? I’ve got my coat on.”
 - `story.act3d.panes.say.line.end`: “I wanted to see if you’d notice.”
 - `story.act3d.panes.say.line.there`: “Put it down. Look at me a second.”
 - `story.act3d.panes.say.line.want`: “It’s for you. All night, for you.”
@@ -10506,6 +10503,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.panes.say.sofa.end`: “It’s still on the stairs. I slept there.”
 - `story.act3d.panes.say.sofa.there`: “On three. No, after three.”
 - `story.act3d.panes.say.sofa.want`: “It’s stuck in the stairs. So am I.”
+- `story.act3d.panes.say.table.end`: “I put the lid on. For tomorrow.”
+- `story.act3d.panes.say.table.there`: “There you are. Taste it.”
+- `story.act3d.panes.say.table.want`: “The pot’s still warm. Are you coming?”
 - `story.act3d.panes.say.team.end`: “Nobody came down. So we went home.”
 - `story.act3d.panes.say.team.there`: “All right. Training’s at nine.”
 - `story.act3d.panes.say.team.want`: “We heard. Now you tell us.”
@@ -10688,7 +10688,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stall.goal.done`: “Sold out. Kick-off”
 - `story.act3d.stall.goal.give`: “Slide each one what they want”
 - `story.act3d.stall.goal.hush`: “Nothing to see here”
-- `story.act3d.stall.goal.light`: “Kick-off. A light evening”
+- `story.act3d.stall.goal.light`: “Kick-off. The takings are light”
 - `story.act3d.stall.goal.open`: “Gone. Lift the cloth”
 - `story.act3d.stall.goal.usual`: “The usual.” Remember?”
 - `story.act3d.stall.goal.wait`: “Here they come”

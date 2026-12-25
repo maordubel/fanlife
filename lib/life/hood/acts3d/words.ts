@@ -560,7 +560,7 @@ export const ACTS3D_WORDS: Record<string, string> = {
   'story.act3d.stall.goal.hush': 'Nothing to see here',
   'story.act3d.stall.goal.open': 'Gone. Lift the cloth',
   'story.act3d.stall.goal.done': 'Sold out. Kick-off',
-  'story.act3d.stall.goal.light': 'Kick-off. A light evening',
+  'story.act3d.stall.goal.light': 'Kick-off. The takings are light',
   'story.act3d.stall.hint.cup': 'Whoever looks down the road goes first.',
   'story.act3d.stall.hint.kiosk': 'Remember who took what.',
   'story.act3d.stall.say.cup': '“You sell, I watch the corner.”',

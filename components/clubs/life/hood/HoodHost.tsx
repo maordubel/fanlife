@@ -1408,14 +1408,16 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const playRevealRef = useRef(playReveal); playRevealRef.current = playReveal
 
   const afterwardRef = useRef<() => void>(() => {})
+  /** the way whose turn waits behind its own game: first what he does there, then what he is asked about it */
+  const turnHeld = useRef<string | null>(null)
   const afterward = useCallback(() => {
     if (shellRef.current.screen !== 'playing') return
     const run = runRef.current!
     // what he is being asked, and what he said yes to, are part of the mission: its end waits for them
     if (pendingDone.current && playRef.current.plan && !callRef.current && !actOpen.current) {
       // a turn about the game he has just played comes before the end, even when the last step was done first (story/play.ts → owesTurn)
-      const owed = owesTurn(playRef.current), owedTalk = owed ? complicationTalk(owed, playRef.current.state, playRef.current.plan) : null
-      if (owedTalk) { setPlay({...playRef.current, asked: true}); openScript(owedTalk); return }
+      const owed = owesTurn(playRef.current, turnHeld.current === playRef.current.plan), owedTalk = owed ? complicationTalk(owed, playRef.current.state, playRef.current.plan) : null
+      if (owedTalk) { turnHeld.current = null; setPlay({...playRef.current, asked: true}); openScript(owedTalk); return }
       pendingDone.current = false
       // a glass still up when the mission ends (a walk that arrives with its last step): it ends as it stands, never unanswered
       if (pgRef.current) { const g = pgRef.current; pgApply.current({g, ev: [{k: 'end', result: glassLeave(g)}]}) }
@@ -1511,7 +1513,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       land(false)
       return
     }
-    const cm = wantsComplication(run, playRef.current)
+    // (what the place asked of his hands comes before what he is asked about it: the turn waits for the game that was called, played or refused)
+    const due = wantsComplication(run, playRef.current), cm = due && (callRef.current?.mission || actOpen.current) ? null : due
+    turnHeld.current = due && !cm ? playRef.current.plan : cm ? null : turnHeld.current
     if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state, playRef.current.plan); if (c) openScript(c)
       // the narrator, years later: what happened, in his own voice (under five it is Dad's side of it: no voice)
       cinemaRef.current?.push(voCut(w(turnKey(cm, playRef.current.plan)), shellRef.current.name || null, {under5: playRef.current.state.age < 5, quiet: true})) }
@@ -1945,7 +1949,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       showBanner('minor', w(`story.act.react.${tier}.${h % 3}`, {who: namesRef.current[m.giver] ?? hoodWord(`hood.who.${m.giver}`)})) }
     if (pendingDone.current) window.setTimeout(() => afterwardRef.current(), 0)
     // a turn that waited for this game is put to him now (story/play.ts → wantsComplication)
-    else if (m?.turnAfterGame) window.setTimeout(() => afterwardRef.current(), 900)
+    else if (m?.turnAfterGame || turnHeld.current) window.setTimeout(() => afterwardRef.current(), 900)
   }, [setPlay, cue, persist, showBanner, w])
   /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
   const missRetry = useCallback(() => {

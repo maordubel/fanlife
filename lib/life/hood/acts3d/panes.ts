@@ -3,7 +3,7 @@
  * glass is a house with its front off: three rooms, or four, side by side, and somebody in each of them who is going about it
  * NOW. His thumb has hold of the WALL between two rooms. A room that is widened gets him: he walks out, along the front and
  * in. The ones that were squeezed go on without him, and it shows on them: a pot goes over, a child stands at the front with
- * a coat, a phone rings on, a friend looks at an empty chair.
+ * a pot goes cold, a phone rings on, a friend looks at an empty chair.
  *
  *   three   the work, the home, the match: one evening, and the goal comes just as somebody goes quiet
  *   four    the week before: the cloth, the cards, the road, the drum, and one of the four is laughing
@@ -28,7 +28,7 @@ type Room = {id: string; set: RoomSet; /** who is in it (null: they have no face
 /** `loud`: everybody looks at that room; `quiet`: meanwhile this one says nothing at all, and has to be SEEN; `rate`: how fast a room sours */
 type Night = {rooms: readonly Room[]; open: number; w: number; min: number; wide: number; clock: number; twist: 'roar' | 'laugh' | 'dark' | 'narrow' | 'window'; loud: number; quiet: number; helper: number; rate: number; air: number}
 const NIGHTS: Readonly<Record<PanesV, Night>> = {
-  three: {open: 3, w: 2.7, min: 0.5, wide: 0.56, clock: 1145, twist: 'roar', loud: 2, quiet: 1, helper: 2, rate: 0.98, air: 0.55, rooms: [{id: 'work', set: 'office', who: 'guard:1', cue: 'phone'}, {id: 'home', set: 'kitchen', who: 'kid', cue: 'door'}, {id: 'match', set: 'stand', who: 'mate', cue: 'crowd-murmur'}]},
+  three: {open: 3, w: 2.7, min: 0.5, wide: 0.56, clock: 1145, twist: 'roar', loud: 2, quiet: 1, helper: 2, rate: 0.98, air: 0.55, rooms: [{id: 'work', set: 'office', who: 'guard:1', cue: 'phone'}, {id: 'table', set: 'soup', who: 'dad', cue: 'tick'}, {id: 'match', set: 'stand', who: 'mate', cue: 'crowd-murmur'}]},
   four: {open: 4, w: 3, min: 0.44, wide: 0.5, clock: 1290, twist: 'laugh', loud: 0, quiet: 2, helper: 3, rate: 0.64, air: 0.16, rooms: [{id: 'cloth', set: 'cloth', who: null, cue: 'roll'}, {id: 'cards', set: 'cards', who: 'boy:0', cue: 'page'}, {id: 'road', set: 'road', who: 'boy:1', cue: 'step'}, {id: 'drum', set: 'drum', who: 'mate', cue: 'drum'}]},
   night: {open: 3, w: 2.7, min: 0.5, wide: 0.56, clock: 60, twist: 'dark', loud: -1, quiet: 2, helper: 1, rate: 0.98, air: 0, rooms: [{id: 'line', set: 'hall', who: 'row:3', cue: 'phone'}, {id: 'paper', set: 'press', who: 'mate', cue: 'page'}, {id: 'sleep', set: 'bed', who: 'kid', cue: 'door'}]},
   week: {open: 3, w: 2.7, min: 0.42, wide: 0.56, clock: 1330, twist: 'narrow', loud: -1, quiet: 1, helper: 2, rate: 0.98, air: 0.2, rooms: [{id: 'bank', set: 'office', who: 'guard:1', cue: 'phone'}, {id: 'team', set: 'lockers', who: 'man:1', cue: 'bounce'}, {id: 'mics', set: 'mics', who: 'mate', cue: 'crowd-murmur'}]},
@@ -386,7 +386,7 @@ const WORDS: PlugWords = {
   'story.act.three-windows.cut.1.row': 'It all happens this week',
   'story.act.three-windows.cut.2.row': 'Kick-off is at eight',
   'story.act.three-windows.cut.3.row': 'And the row has to be full',
-  'story.act.three-windows.story.all': 'They all came out and found each other on one step: the office, the coat and the empty chair. Somebody had cut a watermelon.',
+  'story.act.three-windows.story.all': 'They all came out and found each other on one step: the office, the pot and the empty chair. Somebody had cut a watermelon.',
   'story.act.three-windows.story.all.four': 'Four rooms came out on the same beat. Forty people, and nobody was lost.',
   'story.act.three-windows.story.all.night': 'By morning the phone was quiet, the paper was dry and the child was asleep. So were you, on the stairs.',
   'story.act.three-windows.story.all.week': 'You looked each of them in the eye. Then you went home and slept in your shoes.',
@@ -397,8 +397,8 @@ const WORDS: PlugWords = {
   'story.act.three-windows.story.late.week': 'Seven days, and what you remember is the corridor.',
   'story.act.three-windows.story.late.row': 'You were in your seat by eight. There was room on both sides.',
   'story.act.three-windows.story.work': 'The report went out on time. The coat went back on its hook.',
-  'story.act.three-windows.story.home': 'You did up the top button. The rest of the evening managed without you.',
-  'story.act.three-windows.story.match': 'You sat in the chair he had kept. At home a coat was buttoned without you.',
+  'story.act.three-windows.story.table': 'You ate with him while it was still hot. The rest of the evening managed without you.',
+  'story.act.three-windows.story.match': 'You sat in the chair he had kept. At home the pot went back on the stove, with its lid on.',
   'story.act.three-windows.story.cloth': 'It is the best cloth you ever made. One of you is still out there looking for the gate.',
   'story.act.three-windows.story.cards': 'Every card is on its seat, and you know who he was looking at.',
   'story.act.three-windows.story.road': 'You went and brought him back. The rest got done without you, crooked and loud.',
@@ -444,9 +444,9 @@ const WORDS: PlugWords = {
   'story.act3d.panes.say.work.want': '“It goes out tonight. Are you here?”',
   'story.act3d.panes.say.work.there': '“Good. Here. And here.”',
   'story.act3d.panes.say.work.end': '“I sent it without you. It’s fine.”',
-  'story.act3d.panes.say.home.want': '“Dad? I’ve got my coat on.”',
-  'story.act3d.panes.say.home.there': '“You do the top one.”',
-  'story.act3d.panes.say.home.end': '“I did the top one by myself.”',
+  'story.act3d.panes.say.table.want': '“The pot’s still warm. Are you coming?”',
+  'story.act3d.panes.say.table.there': '“There you are. Taste it.”',
+  'story.act3d.panes.say.table.end': '“I put the lid on. For tomorrow.”',
   'story.act3d.panes.say.match.want': '“I’m keeping your chair! Where are you?”',
   'story.act3d.panes.say.match.there': '“Sit. Don’t talk. Sit.”',
   'story.act3d.panes.say.match.end': '“I told them all the chair was taken.”',

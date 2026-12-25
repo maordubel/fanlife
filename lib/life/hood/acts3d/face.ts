@@ -231,7 +231,7 @@ function faceCast(s: FaceS): Extra[] {
   if (v === 'bluff') out.push({who: friend, at: V(0.74, 0, -0.12), face: lerp(0.5, -0.2, near), pose: {speed: 0, sit: true, joy: 0, mood: near > 0.5 ? 'worried' : open && (last === 'told' || last === 'laugh') ? 'laugh' : 'neutral', lookDown: 0.1}}, {who: 'guard:0', at: V(-0.95, 0, -1.55), face: 0.35 + 0.5 * Math.sin(s.t * 0.35), pose: {speed: 0, mood: 'neutral', lookDown: 0.15}})
   return out
 }
-/** the moment that is not like the others: the bus holds its breath for the radio, the night lamp goes, the bulb over the counter dips */
+/** the moment that is not like the others: the bus holds its breath for last night’s goal, the night lamp goes, the bulb over the counter dips */
 function darkOf(s: FaceS): number { if (s.phase !== 'play' || !beatOf(s).big) return 0; const b = beatOf(s); return smooth(s.pt / 0.5) * (1 - smooth((s.pt - b.lead - b.look) / 0.6)) }
 
 function faceSay(s: FaceS): {key: string; who: string} | null {
@@ -277,7 +277,7 @@ export const FACE_PLUG = plug<FaceS>({
     return p && !s.hold && s.passed < TEACH && showing(s, p) > 0.15 ? {line: L(`face-${up}${p}`), hot: true} : {line: ''}
   },
   calm: true, stat: s => ({key: 'story.act3d.stat.face', vars: {n: String(s.passed), of: String(s.tried)}}), entry: faceEntry, exit: faceExit, track: 'maps-of-copper-and-clay',
-  // the bus sings until the radio speaks, and holds its breath on the last question; the two rooms are quiet rooms
+  // the bus sings until somebody calls for quiet, and holds its breath on the last question; the two rooms are quiet rooms
   air: (s, ph) => ({name: 'crowd-real-murmur', level: s.v !== 'bus' ? 0.015 : ph === 'result' ? 0.2 : s.phase === 'end' && s.way === 'told' ? 0.4 : isLast(s) || darkOf(s) > 0.4 ? 0.04 : 0.3}),
   demo: 0.8, mouth: who => (who === 'kid' ? 1.12 : who === 'guard:1' || who === 'mate' ? 1.42 : 1.86),
   guide: ['Hold it', 'Your thumb on whatever gives you away', 'It comes up by itself: a lip, a brow, a lid. Lay your thumb on it in the glass and hold until it passes. It only counts while they look. If they see it, the ride turns.'],
@@ -334,6 +334,6 @@ export const FACE_PLUG = plug<FaceS>({
       look: lookOf(s), doubt: s.doubt, dark: darkOf(s), way: s.way ?? s.found[s.found.length - 1] ?? null, last: isLast(s), gone: s.gone?.p ?? null, goneT: s.gone ? s.t - s.gone.at : 9, night: clamp((s.n + (s.phase === 'end' ? 1 : 0)) / s.beats.length)}),
     hero: faceHero, cast: faceCast, cam: faceCam,
     // the hour is the light on his face: street lamps going by, the last blue turning to morning, one bulb
-    clock: s => (s.v === 'awake' ? Math.round(lerp(4 * 60 + 58, 6 * 60 + 20, smooth((s.n + (s.phase === 'end' ? 1 : 0)) / s.beats.length))) : s.v === 'bluff' ? 19 * 60 : 18 * 60 + 52), score: s => s.passed,
+    clock: s => (s.v === 'awake' ? Math.round(lerp(4 * 60 + 58, 6 * 60 + 20, smooth((s.n + (s.phase === 'end' ? 1 : 0)) / s.beats.length))) : s.v === 'bluff' ? 19 * 60 : /* the first bus, on his first morning at work: still dark enough for the glass to be a mirror */ 5 * 60 + 20), score: s => s.passed,
   },
 })

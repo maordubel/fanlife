@@ -7,9 +7,9 @@ Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand.
 | carried by | before 24.12.2026 | now |
 |---|---|---|
 | an object drawn on the glass | 9 | 1425 (61%) |
-| the mini-game that is about it | 325 | 84 (4%) |
+| the mini-game that is about it | 327 | 86 (4%) |
 | a model in the room, or in the street | 241 | 124 (5%) |
-| **nothing, the word alone** | 1768 | **710 (30%)** |
+| **nothing, the word alone** | 1766 | **708 (30%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once.
 
@@ -74,7 +74,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 | where | count | why |
 |---|---|---|
-| the words of the mini-games | 261 | A line inside a game names a thing the game is not about (a coat, a ring that fills). The game itself is the picture. |
+| the words of the mini-games | 259 | A line inside a game names a thing the game is not about (a coat, a ring that fills). The game itself is the picture. |
 | missions | 60 | The line is a title, a second thing on a card that already shows one, or a hint. One thing is drawn for each line of a card. |
 | dramas | 30 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes and first meetings | 84 | What he answers after the choice is a line over the street, with no card to put a thing on. |
@@ -186,12 +186,12 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | ticket | 101 | 64 | 7 | 8 | 22 |
 | shirt | 101 | 58 | 7 | 8 | 28 |
 | scarf | 89 | 47 | 4 | 4 | 34 |
-| coat | 83 | 38 | · | 4 | 41 |
+| coat | 82 | 38 | · | 4 | 40 |
 | ball | 69 | 35 | 9 | 5 | 20 |
 | box | 67 | 46 | · | 2 | 19 |
 | card | 64 | 33 | 4 | 1 | 26 |
 | list | 61 | 46 | · | · | 15 |
-| banner | 54 | 35 | 3 | 1 | 15 |
+| banner | 53 | 35 | 3 | 1 | 14 |
 | key | 51 | 38 | · | 2 | 11 |
 | bag | 51 | 29 | 4 | 5 | 13 |
 | coin | 49 | 26 | 3 | 2 | 18 |
@@ -264,6 +264,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | sticky-tape | 5 | 5 | · | · | · |
 | cake | 5 | 2 | · | · | 3 |
 | spoon | 5 | 4 | · | · | 1 |
+| pot | 5 | 3 | 2 | · | · |
 | headphones | 4 | 4 | · | · | · |
 | sweets | 4 | 2 | · | · | 2 |
 | passport | 4 | 2 | · | · | 2 |
@@ -273,7 +274,6 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | seeds | 3 | 1 | · | · | 2 |
 | needle | 3 | · | · | · | 3 |
 | tool | 3 | 2 | · | · | 1 |
-| pot | 3 | 3 | · | · | · |
 | press-pass | 2 | 2 | · | · | · |
 | whistle-worn | 2 | 1 | · | · | 1 |
 | trophy | 2 | 2 | · | · | · |
