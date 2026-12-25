@@ -91,6 +91,19 @@ month_of() {
     | jq -c '[.timeSeries[]? | {key: .resource.labels.service_name, value: ([.points[].value | (.doubleValue // (.int64Value | tonumber))] | add | round)}] | from_entries'
 }
 
+# the last 48 hours of one metric, hour by hour: {"last24": n, "before24": n, "hours": [[hour, n], ...], "by": {service: n}}
+lately() {
+  curl -fsS -G -H "Authorization: Bearer $(gcloud auth print-access-token)" "https://monitoring.googleapis.com/v3/projects/$P/timeSeries" \
+    --data-urlencode "filter=metric.type=\"run.googleapis.com/$1\"" \
+    --data-urlencode "interval.startTime=$(date -u -d '48 hours ago' +%Y-%m-%dT%H:00:00Z)" --data-urlencode "interval.endTime=$(date -u +%Y-%m-%dT%H:00:00Z)" \
+    --data-urlencode 'aggregation.alignmentPeriod=3600s' --data-urlencode 'aggregation.perSeriesAligner=ALIGN_SUM' \
+    --data-urlencode 'aggregation.crossSeriesReducer=REDUCE_SUM' --data-urlencode 'aggregation.groupByFields=resource.label.service_name' \
+    | jq -c --arg cut "$(date -u -d '24 hours ago' +%Y-%m-%dT%H:00:00Z)" '[.timeSeries[]? | .resource.labels.service_name as $s | .points[] | {s: $s, t: .interval.endTime, v: (.value | (.doubleValue // (.int64Value | tonumber)))}]
+      | {last24: (map(select(.t > $cut).v) | add // 0 | round), before24: (map(select(.t <= $cut).v) | add // 0 | round),
+         by: (map(select(.t > $cut)) | group_by(.s) | map({key: .[0].s, value: (map(.v) | add | round)}) | from_entries),
+         hours: (map(select(.t > $cut)) | group_by(.t) | map([.[0].t[11:13], (map(.v) | add | round)]))}'
+}
+
 # the free tier of the whole billing account, request-based: 180,000 vCPU-seconds, 360,000 GiB-seconds, 2,000,000 requests a month
 usage() {
   local bad=0 line name metric free by sum pct day days
@@ -103,6 +116,7 @@ usage() {
     fi
     sum=$(jq -r '[.[]] | add // 0' <<<"$by"); pct=$((sum * 100 / free))
     echo "$name: $sum of $free free ($pct%), $((sum * days / day)) by the end of the month at this pace · $by"
+    echo "  a free day is $((free / days)); the last 24 hours: $(lately "$metric" || echo 'not read')"
     if [ "$pct" -ge "$USAGE_MAX" ]; then echo "::error title=Cloud Run nears its free tier::$name at $pct% on day $day of $days"; bad=1; fi
   done
   return "$bad"

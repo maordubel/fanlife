@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest'
-import {FRESH_MS,OLDER_SCRIPT,olderBuild,SITE_HOST,STALE_MS,makeShelf,shelfKey,shelvable,warmList} from '../deploy/space/proxy.mjs'
+import {FRESH_MS,nameHash,OLDER_SCRIPT,refusal,staticFile,stranger,olderBuild,SITE_HOST,STALE_MS,makeShelf,shelfKey,shelvable,warmList} from '../deploy/space/proxy.mjs'
 
 const get=(url:string,headers:Record<string,string>={})=>({method:'GET',url,headers:{accept:'text/html',host:'x.run.app','x-fanlife-host':'fanlife.dubelteam.com',...headers}})
 describe('the front door\'s page shelf (13.11.2026)',()=>{
@@ -33,6 +33,26 @@ describe('the front door\'s page shelf (13.11.2026)',()=>{
   for(const f of ['/_next/static/chunks/4821-73c77b8ce45411c7.js','/_next/static/css/87b43e0b065ae15c.css','/api/version'])expect(olderBuild('GET',f,404)).toBe(false)   // a lazy file must never reload a game that is being played
   expect(()=>new Function(OLDER_SCRIPT)).not.toThrow()
  })
+ it('answers scanners and visitorless robots itself, and nobody else (25.12.2026)',()=>{
+  for(const p of ['/.env','/api/.env','/.git/config','/config.json','/config.js?x=1','/api/env.js','/wp-login.php','/rest/v1/','/auth/v1/settings'])expect(refusal(get(p)),p).toBe(404)
+  for(const p of ['/','/clubs/paok','/.well-known/security.txt','/auth/callback?code=1','/api/shop','/manifest.webmanifest','/sw.js','/sitemap.xml','/life/config/a.json','/storage-tips'])expect(refusal(get(p)),p).toBe(0)
+  const bot=(p:string,ua:string)=>refusal(get(p,{'user-agent':ua}))
+  expect(bot('/clubs','Mozilla/5.0 (compatible; SERankingBacklinksBot/1.0)')).toBe(403);expect(bot('/robots.txt','SERankingBacklinksBot/1.0')).toBe(0)
+  for(const ua of ['Googlebot/2.1','bingbot/2.0','Applebot/0.1','facebookexternalhit/1.1','meta-webindexer/1.1'])expect(bot('/clubs',ua),ua).toBe(0)
+ })
+ it('an eBay notice reaches the site only when it may be about our own buyer (25.12.2026)',()=>{
+  const body=(username:string)=>JSON.stringify({notification:{data:{username,userId:'u1'}}}),list=[nameHash('dad')]
+  expect(stranger(body('someone'),list,1000)).toBe(true);expect(stranger(body('dad'),list,1000)).toBe(false)
+  expect(stranger(body('someone'),list,600_001)).toBe(false);expect(stranger(body('someone'),null,1000)).toBe(false);expect(stranger('not json',list,1000)).toBe(false);expect(stranger('{}',list,1000)).toBe(false)
+ })
+ it('reads only the build\'s own browser files from the disk',()=>{
+  expect(staticFile(get('/_next/static/chunks/app/clubs/%5Bclub%5D/page-1a.js?dpl=1'),'/b')).toEqual({file:'/b/chunks/app/clubs/[club]/page-1a.js',type:'application/javascript; charset=UTF-8'})
+  for(const p of ['/_next/static/../../server.js','/_next/static/%2e%2e/%2e%2e/server.js','/_next/image?url=x','/life/a.js'])expect(staticFile(get(p),'/b'),p).toBeNull()
+  expect(staticFile(get('/_next/static/a.js',{range:'bytes=0-1'}),'/b')).toBeNull()
+ })
+ it('a change in the desk ages every page: still answered, rendered again behind',()=>{
+  let t=1e9;const s=makeShelf(()=>t);s.put('a',200,{},Buffer.from('x'));expect(s.get('a')?.state).toBe('hit');s.age();expect(s.get('a')?.state).toBe('stale');s.put('a',200,{},Buffer.from('y'));t+=1000;expect(s.get('a')?.state).toBe('hit')
+ })
  it('shelves only a whole 200 page that set no cookie',()=>{
   expect(shelvable(200,{'content-type':'text/html; charset=utf-8'},1000)).toBe(true)
   expect(shelvable(200,{'content-type':'text/x-component'},1000)).toBe(true)
@@ -41,7 +61,7 @@ describe('the front door\'s page shelf (13.11.2026)',()=>{
   expect(shelvable(200,{'content-type':'application/json'},1000)).toBe(false)
   expect(shelvable(200,{'content-type':'text/html'},50*1024*1024)).toBe(false)
  })
- it('answers fresh for five minutes, stale while it is renewed, and forgets after half a day',()=>{
+ it('answers fresh for fifteen minutes, stale while it is renewed, and forgets after half a day',()=>{
   let t=0;const s=makeShelf(()=>t)
   s.put('k',200,{},Buffer.from('<html>page</html>'))
   expect(s.get('k')!.state).toBe('hit')
