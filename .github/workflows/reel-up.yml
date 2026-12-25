@@ -1,0 +1,16 @@
+name: Reel to social-reels release (one-off)
+on:
+  push:
+    branches: [tools/reel-up]
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sfL -o reel-life-reveal.mp4 https://raw.githubusercontent.com/maordubel/fanlife/yt-up/story-films/reel-life-reveal.mp4
+          ls -la reel-life-reveal.mp4
+          gh release upload social-reels reel-life-reveal.mp4 --clobber -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
