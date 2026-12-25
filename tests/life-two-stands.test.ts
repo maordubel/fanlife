@@ -9,7 +9,8 @@ import {gateCut} from '@/lib/life/hood/cinema/plan'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {atStreetGate, districtGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {hoodLevel, type HoodClub} from '@/lib/life/hood/level'
-import {inStand, inTunnel, onWalkway} from '@/lib/life/hood/places/stand'
+import {inStand, inTunnel, standHeight} from '@/lib/life/hood/places/stand'
+import {WAY} from '@/lib/life/hood/places/wayIn'
 import {openGround} from '@/lib/life/rush/sim'
 import {endNameKey} from '@/lib/life/hood/standRoute'
 import {HOOD_WORDS, hoodWord} from '@/lib/life/hood/words'
@@ -105,12 +106,13 @@ describe('a number on a route label comes from CLUB_GATES alone (rule life-gate-
 })
 
 describe('the routes in the real street', () => {
-  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: the match cut lands in the tunnel, a step from the walkway`, () => {
+  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: the match cut lands just inside the gate, the turnstile and the stairs ahead`, () => {
     const raw = JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8'))
     const l = cityLevel(hoodLevel({id, cast: {}, skin: {}} as unknown as HoodClub, 1), raw, 1), h = l.hood!, sp = h.stand!
     const c = gateLanding(sp)
     expect(inTunnel(sp, c.x, c.z)).toBe(true); expect(openGround(l, c.x, c.z)).toBe(true)
-    expect(sp.walkway.z1 - c.z).toBeGreaterThan(-3.01); expect(onWalkway(sp, c.x, c.z - 3)).toBe(true)
+    // short of the turnstile, at the street's height, looking up the stairs
+    expect(sp.wallZ - c.z).toBeLessThan(WAY.t0); expect(standHeight(sp, c.x, c.z)).toBe(0); expect(c.heading).toBe(Math.PI)
     // still inside the ground's own place, so the night's arrival plays as before
     const gp = h.places.find(p => p.id === 'ground')!; expect(Math.hypot(c.x - gp.x, c.z - gp.z)).toBeLessThan(gp.r)
     const dg = doorGates(districtGates(h.city!.district), h.city!.district.rooms.find(r => r.id === 'ground')!.door)

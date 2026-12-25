@@ -1,15 +1,20 @@
 /**
  * LIFE · the lighter shapes of a supporter's body. `<id>-lod1.glb` is about 4,200 triangles; a terrace holds hundreds of
- * people. Each body gets three shorter lists of triangles over the SAME vertices (so the same skeleton, picture and mask
- * serve every one): public/life/assets/cast/terrace.bin, read by lib/life/rush-render/look/terracePeople.ts.
+ * people. Each body gets four shorter lists of triangles over the SAME vertices (so the same skeleton, picture and mask
+ * serve every one): public/life/assets/cast/terrace-2.bin, read by lib/life/rush-render/look/terracePeople.ts.
  *   node scripts/life/crowd/lighter.mjs
- * File: 'LTP1', then for each body and level (order of BODIES, LEVELS) a uint32 count and its uint16 indices, padded to 4.
+ * File: 'LTP2', then for each body and level (order of BODIES, LEVELS, then FAR) a uint32 count and its uint16 indices, padded to 4.
+ * The far shapes may close a seam of the picture (`Permissive`), which the simplifier in the repository (0.18, three's) cannot:
+ *   npm i --prefix /tmp/mo meshoptimizer@1.3.0 --ignore-scripts && MESHOPT=/tmp/mo/node_modules/meshoptimizer node scripts/life/crowd/lighter.mjs
  */
 import fs from 'node:fs'
 import {MeshoptDecoder as D} from 'meshoptimizer/meshopt_decoder.module.js'
 import {MeshoptSimplifier as S} from 'meshoptimizer/meshopt_simplifier.module.js'
 export const BODIES = ['look-fan-man-80s', 'look-fan-older-80s', 'look-fan-teen-80s', 'father_heavy', 'mother', 'look-fan-man-00s', 'look-fan-older-00s', 'look-fan-teen-00s', 'look-fan-man-20s', 'look-fan-older-20s', 'look-fan-teen-20s', 'teen']
-export const LEVELS = [1500, 650, 260]
+export const LEVELS = [1500, 650]
+/** the far ones: a person a few centimetres tall on the glass, and a thumbnail's height */
+export const FAR = [260, 150]
+const {MeshoptSimplifier: F} = await import((process.env.MESHOPT ?? '/tmp/mo/node_modules/meshoptimizer') + '/meshopt_simplifier.js')
 /**
  * What nobody can see is taken out before the shapes are made lighter: skin under a shirt, a scalp under hair. A lighter
  * shape moves a surface by up to a centimetre, and a scalp left under its hair came through it in patches.
@@ -33,8 +38,8 @@ function shown(pos, idx) {
   return Uint32Array.from(out)
 }
 const CAST = 'public/life/assets/cast/'
-await Promise.all([D.ready, S.ready])
-const out = [Buffer.from('LTP1')]
+await Promise.all([D.ready, S.ready, F.ready])
+const out = [Buffer.from('LTP2')]
 for (const id of BODIES) {
   const b = fs.readFileSync(`${CAST}${id}-lod1.glb`), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)), bin = b.subarray(28 + n)
   const view = i => { const v = j.bufferViews[i], e = v.extensions?.EXT_meshopt_compression; if (!e) return {u: Uint8Array.from(bin.subarray(v.byteOffset ?? 0, (v.byteOffset ?? 0) + v.byteLength)), st: v.byteStride}
@@ -48,5 +53,11 @@ for (const id of BODIES) {
     const [r, err] = S.simplify(open, pos, 3, Math.min(open.length, t * 3), 1, []), pad = r.length % 2, h = Buffer.alloc(4); h.writeUInt32LE(r.length)
     out.push(h, Buffer.from(Uint16Array.from(r).buffer), Buffer.alloc(pad * 2)); console.log(id, t, r.length / 3, err.toFixed(3))
   }
+  // (the picture is weighed with the shape, so a shirt never takes its colour from a face)
+  { const ta = j.accessors[pr.attributes.TEXCOORD_0], tv = view(ta.bufferView), td = new DataView(tv.u.buffer), uv = new Float32Array(ta.count * 2), size = {5126: 4, 5123: 2, 5122: 2, 5121: 1, 5120: 1}[ta.componentType]
+    const read = {5126: o => td.getFloat32(o, true), 5123: o => td.getUint16(o, true) / 65535, 5122: o => td.getInt16(o, true) / 32767, 5121: o => td.getUint8(o) / 255, 5120: o => td.getInt8(o) / 127}[ta.componentType]
+    for (let i = 0; i < ta.count; i++) for (let k = 0; k < 2; k++) uv[i * 2 + k] = read(i * tv.st + k * size + (ta.byteOffset ?? 0))
+    for (const t of FAR) { const [r, err] = F.simplifyWithAttributes(open, pos, 3, uv, 2, [0.6, 0.6], null, t * 3, 1, ['Permissive', 'Prune']), pad = r.length % 2, h = Buffer.alloc(4); h.writeUInt32LE(r.length)
+    out.push(h, Buffer.from(Uint16Array.from(r).buffer), Buffer.alloc(pad * 2)); console.log(id, t, r.length / 3, err.toFixed(3)) } }
 }
-fs.writeFileSync(`${CAST}terrace.bin`, Buffer.concat(out)); console.log(fs.statSync(`${CAST}terrace.bin`).size)
+fs.writeFileSync(`${CAST}terrace-2.bin`, Buffer.concat(out)); console.log(fs.statSync(`${CAST}terrace-2.bin`).size)

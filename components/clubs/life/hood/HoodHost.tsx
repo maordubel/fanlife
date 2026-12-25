@@ -135,6 +135,7 @@ import {direct, moodOf, musicMoment, musicPlace, type MusicPlace} from '@/lib/li
 import {setSfxSink} from '@/lib/life/hood/sfx'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
+import {passedBar, WAY, wayOpen, wayX} from '@/lib/life/hood/places/wayIn'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, rowY, rowZ, throughGate, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
@@ -1357,7 +1358,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const sp = level.hood!.stand; if (!sp) { then?.(); return }
       const hero = {x: 2.7, z: rowZ(sp, 7)}
       run.sim.x = hero.x; run.sim.z = hero.z; run.sim.vx = 0; run.sim.vz = 0
-      filmRef.current = {id, t: 0, world: {hero, who: {x: hero.x + 0.52, z: hero.z}, toward: {x: hero.x, z: hero.z - 10}, y: rowY(sp, 7), place: {x: 0, z: sp.tunnel.z0 + 4.2}, touched: {}, tall: window.innerWidth < window.innerHeight * 0.8, small: true}, shot: -1, cues: filmCues(id), says: filmSays(id), frame: null}
+      filmRef.current = {id, t: 0, world: {hero, who: {x: hero.x + 0.52, z: hero.z}, toward: {x: hero.x, z: hero.z - 10}, y: rowY(sp, 7), place: {x: 0, z: sp.tunnel.z0 + 2.4}, placeY: sp.floor, touched: {}, tall: window.innerWidth < window.innerHeight * 0.8, small: true}, shot: -1, cues: filmCues(id), says: filmSays(id), frame: null}
       afterFilm.current = then; startFilm(); return
     }
     // inside the ground the picture looks at the pitch, and whoever is in it stands beside him at the barrier
@@ -1365,7 +1366,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if ((id === 'kick-off' || id === 'the-goal') && st) {
       // who is at the barrier with him: Dad until the steps are too much for him (the-empty-seat: he listens at home), his own child from their first day
       const ps = playRef.current.state, lived = (m: string) => ps.done.includes(m) || of === m
-      filmRef.current = {id, t: 0, world: {hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: lived('the-empty-seat')}, shot: -1, cues: filmCues(id), frame: null}
+      filmRef.current = {id, t: 0, world: {hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), floor: st.floor, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: lived('the-empty-seat')}, shot: -1, cues: filmCues(id), frame: null}
       afterFilm.current = then; startFilm(); return
     }
     // a scene between two people is played where the other one stands: beside him if he is already there, else a step
@@ -1487,7 +1488,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // out in the city the film looks up his own street, the way that goes toward the ground, not at the ground through the houses
     const yaw = level.hood?.city ? streetYawAt(level, heroAt.x, heroAt.z) : null, sense = yaw === null ? 1 : Math.sign(Math.sin(yaw) * (level.goal.x - heroAt.x) + Math.cos(yaw) * (level.goal.z - heroAt.z)) || 1
     const upStreet = yaw === null ? null : {x: heroAt.x + Math.sin(yaw) * sense * 60, z: heroAt.z + Math.cos(yaw) * sense * 60}
-    filmRef.current = {id: b.id, t: 0, world: {at: act ? radioIn(hm) : undefined, atOut: act ? {x: 1, z: 0} : undefined, hero: heroAt, who, toward: actToward ?? (b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : upStreet ?? {x: level.goal.x, z: level.goal.z}), seenFrom: act ? inside : level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: (year?.from ?? ps.age) < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, face: run.sim.heading, scarf: hasThing(ps, 'scarf') && wearRef.current && !underCoat(playRef.current.plan), door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id).filter(c => c.cue !== 'hush'), frame: null}
+    filmRef.current = {id: b.id, t: 0, world: {at: act ? radioIn(hm) : undefined, atOut: act ? {x: 1, z: 0} : undefined, hero: heroAt, who, toward: actToward ?? (b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : upStreet ?? {x: level.goal.x, z: level.goal.z}), seenFrom: act ? inside : level.start, floor: b.id === 'street-to-stand' && st ? st.floor : undefined, tall: window.innerWidth < window.innerHeight * 0.8, small: (year?.from ?? ps.age) < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, face: run.sim.heading, scarf: hasThing(ps, 'scarf') && wearRef.current && !underCoat(playRef.current.plan), door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id).filter(c => c.cue !== 'hush'), frame: null}
     // (a film that walks him: along the pavement he is on, never onto the road or into a house)
     filmRef.current.world = filmWay(b.id, filmRef.current.world, (x, z) => { const q = handBack(level, x, z); return Math.hypot(q.x - x, q.z - z) < 0.5 })
     afterFilm.current = null
@@ -2046,10 +2047,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     else if (away || pl.state.flags[tornFlag(pl.state.week)]) cue(r.cue)
     else { const gc = gateOnRoute(club.id, stand, night, r.cue, halfTicket({choice: pl.choice, flags: pl.state.flags}))
       cinemaRef.current?.push(gateCut(gc)) }
-    // the match cut: from the gate to the tunnel's mouth, the walkway a step ahead
+    // the match cut: from the gate to just inside it. The turnstile, the stairs and the mouth are his own to walk (owner, 25.12.2026)
     const at = gateLanding(sp); run.sim.x = at.x; run.sim.z = at.z; run.sim.heading = at.heading; run.sim.vx = 0; run.sim.vz = 0
   }
   /** an act played in the street has its own entry and exit film (acts3d/film.ts): the family's cut would be a second one (rule life-direction-craft) */
+  /** how deep in the way he was a step ago: the turnstile's bar is heard as he crosses it */ const wayAt = useRef(-9), rose = useRef(-99)
   const inWorldRef = useRef(false); inWorldRef.current = !!world
   /** an act is over: what it left lands on the life (its flags, the grade, a keep when it makes one); the street goes on */
   const actDone = useCallback((r: ActResult) => {
@@ -2504,6 +2506,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           run.sim.lungs = lungsOf(playRef.current.state)
           const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : still ? (mounted ? {...IDLE, ride: mode} : IDLE) : mounted && !input.act /* a press is a person's: he puts a foot down for it */ ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input, STEP, waits)
           // somebody else's front door, for now: it holds him on the step, and says so once each time he comes to it
+          // through the turnstile (places/wayIn.ts): its rails lead him to the one open lane as he walks, and the bar clacks as it gives
+          { const sp = run.level.hood?.stand; if (sp && run.sim.z < sp.wallZ + 1 && !driving) { const x = wayX(sp, run.sim.x, run.sim.z); if (x !== run.sim.x) { run.sim.x = x; run.sim.vx = 0 }
+            const d = sp.wallZ - run.sim.z; if (inTunnel(sp, run.sim.x, run.sim.z) && passedBar(wayAt.current, d) && shellRef.current.screen === 'playing') cue('turnstile')
+            // out of the mouth on a full day: the ground rises to him (the first time, the film of it has its own sound)
+            if (wayAt.current < 11 && d >= 11 && d < 12 && run.sim.t - rose.current > 40 && !filmRef.current && groundFull({matchday: playRef.current.state.day === 6, clock: clockRef.current})) { rose.current = run.sim.t; cue('swell') }
+            wayAt.current = d } }
           { const shut = run.level.hood?.shut; let at: string | null = null
             for (const vp of Object.values(run.level.hood?.venues ?? {})) { const q = vp ? frontHeld(vp, run.sim.x, run.sim.z) : null; if (!q) continue; if (q.x !== run.sim.x) run.sim.vx = 0; if (q.z !== run.sim.z) run.sim.vz = 0; run.sim.x = q.x; run.sim.z = q.z }
             if (shut?.size) for (const id of HOMES) { const vp = shut.has(id) ? run.level.hood?.venues?.[id] : null, z = vp ? heldAt(vp, run.sim.x, run.sim.z) : null; if (z === null) continue; run.sim.z = z; run.sim.vz = 0; if (vp && atDoor(vp, run.sim.x)) at = id }
@@ -2553,7 +2561,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !pendingDone.current) { const inG = !!sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z))
           const pgNow = pgRef.current, busy = !!gameRef.current || !!chantRef.current || !!cineRef.current || askedOrPlaying() || run.job === 'active' || (!!pgNow && pgNow.skill !== 'pace'), part = dayPart(clockRef.current)
           // (once a matchday, kept in the life so a reload does not play it again)
-          if (sp && groundFull({matchday: ps.day === 6, clock: clockRef.current}) && inG && !busy && !atBarrier(sp, sim.x, sim.z) && ps.flags['stand:kick-off'] !== key && ps.flags['bridge:gate'] !== key) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'bridge:gate': key}}}); window.setTimeout(persist, 0); playBridgeRef.current({id: 'street-to-stand'}) }
+          if (sp && groundFull({matchday: ps.day === 6, clock: clockRef.current}) && inG && !busy && !atBarrier(sp, sim.x, sim.z) && sim.z < sp.tunnel.z0 + 0.7 /* at the mouth, the stairs behind him: that is where it opens */ && ps.flags['stand:kick-off'] !== key && ps.flags['bridge:gate'] !== key) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'bridge:gate': key}}}); window.setTimeout(persist, 0); playBridgeRef.current({id: 'street-to-stand'}) }
           else { const q = bridgeQ.current, i = bridgeDue(q, {x: sim.x, z: sim.z, inGround: inG, inRoom: !!level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) !== null, morning: part === 'dawn' || part === 'morning', busy, since: sim.t - filmEnd.current})
             if (i >= 0) { const [b] = q.splice(i, 1); playBridgeRef.current(b!) } } }
         if (sp && fno % 10 === 0 && scr === 'playing' && !pgStood.current && ps.day === 6 && ps.flags['stand:kick-off'] !== key && !actOpen.current && (groundFull({matchday: true, clock: clockRef.current}) || clockRef.current % 1440 >= GATES_FILL && !!tonight()) && atBarrier(sp, sim.x, sim.z)) { // (late is late, but it is never a morning, and an evening with no match in it is over when the ground empties)
@@ -2667,7 +2675,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const sec = Lc && Lc.t0 !== null ? sim.t - Lc.t0 : -1, on = Lc && sec >= 0 && sec < Lc.tl.seconds && !matchEnd.current && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z))
             setMatchMin(m0 => { const m1 = on && Lc ? minuteAt(sec, Lc.tl.seconds) : null; return m0 === m1 ? m0 : m1 }) } }
         // U14 / U15: on a matchday the walkway is the terrace and the tunnel is the concourse (terrace.ts, concourse.ts)
-        if (fno % 10 === 0) { const Lz = liveM.current, crowd = !!Lz || playRef.current.state.day === MATCHDAY, z = sp && crowd ? (onWalkway(sp, sim.x, sim.z) ? 'walkway' as const : inTunnel(sp, sim.x, sim.z) ? 'tunnel' as const : null) : null
+        if (fno % 10 === 0) { const Lz = liveM.current, crowd = !!Lz || playRef.current.state.day === MATCHDAY, z = sp && crowd ? (onWalkway(sp, sim.x, sim.z) ? 'walkway' as const : inTunnel(sp, sim.x, sim.z) && sp.wallZ - sim.z < WAY.t0 /* before the turnstile: nothing lies over the climb */ ? 'tunnel' as const : null) : null
           // the playable door in the shut years (groundEra.ts): the gate is fenced, so he stays on the street side of it
           if (sp && scr === 'playing' && groundShut() && sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) { sim.z = sp.wallZ + 1.5; sim.vx = 0; sim.vz = 0; sim.heading = 0 }
           // the two routes in (standRoute.ts): settled in the street, fixed at the gate he walks through
@@ -2767,18 +2775,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         insideRef.current = inside }
       if (sights.length && fno % 10 === 5 && scr === 'playing' && !filmRef.current) { const sg = sightAt(sights, sim.x, sim.z, sightSeen.current); if (sg) { sightSeen.current.add(sg.id); window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text: w(sg.key), thing: shownOnce(sg.key)}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) } }
       const snd = soundOn.current ? soundRef.current : null
-      // through the gate on a matchday: the stub torn, the bar's clack, and the ground opens up (matchday audit 18.12.2026: the turnstile was a box; a ticket is torn whether or not anybody hears it)
+      // through the gate on a matchday: the stub torn (the bar's clack is the bar's own, as he goes through it), and the ground opens up (matchday audit 18.12.2026: the turnstile was a box; a ticket is torn whether or not anybody hears it)
       if (fno % 20 === 0) { const inside = !!level.hood?.stand && throughGate(level.hood.stand, sim.x, sim.z)
         if (inside && !gateWas.current && playRef.current.state.day === 6 && scr === 'playing') {
-          // (the gate's own beat has torn one already: the bar turns, and nothing is torn twice)
-          const st = playRef.current.state, cut = [...gateRef.current].some(id => st.open?.id === id); if (!(cut && gateTears(st.open!.id)) && !st.flags[tornFlag(st.week)]) cue('ticket-tear'); window.setTimeout(() => cue('turnstile'), cut ? 0 : 380)
+          // (the gate's own beat has torn one already: nothing is torn twice)
+          const st = playRef.current.state, cut = [...gateRef.current].some(id => st.open?.id === id); if (!(cut && gateTears(st.open!.id)) && !st.flags[tornFlag(st.week)]) cue('ticket-tear')
           // the ticket bought at the window this week (places/ticketOffice.ts): the steward tears it and waves him in
           { const torn = tornAtGate(st); if (torn) { setPlay({...playRef.current, state: torn}); window.setTimeout(persist, 0); showBanner('minor', hoodWord('hood.ticket.gate'), hoodWord('hood.ticket.gate.sub'), 2600, {id: 'first-stub', art: ticketHand(torn)!, year: yearRef.current}) } } }
         gateWas.current = inside }
       if ((snd || capOn.current) && fno % 20 === 0) {
         // the room he is in, as the ear hears it: its tone, how much street comes through the walls, the floor under his feet
-        const hr = level.hood, rk = roomKind({home: hr?.home ? roomAt(hr.home, sim.x, sim.z) : null, school: hr?.yard ? schoolRoomAt(hr.yard, sim.x, sim.z) : null, yard: !!hr?.yard && inYard(hr.yard, sim.x, sim.z), stand: !!hr?.stand && (inStand(hr.stand, sim.x, sim.z) || atBarrier(hr.stand, sim.x, sim.z)), place: atPlaceRef.current, green: greenAt(hr?.city?.district, sim.x, sim.z)})
-        const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6 && !HALL_NIGHTS.includes(playRef.current.plan?.split('/')[0] ?? ''), live: !!liveM.current && liveM.current.t0 !== null, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue', room: rk, town: townOfClub(club.id)})
+        const hr = level.hood, rk = roomKind({home: hr?.home ? roomAt(hr.home, sim.x, sim.z) : null, school: hr?.yard ? schoolRoomAt(hr.yard, sim.x, sim.z) : null, yard: !!hr?.yard && inYard(hr.yard, sim.x, sim.z), tunnel: !!hr?.stand && inTunnel(hr.stand, sim.x, sim.z) && hr.stand.wallZ - sim.z < 9.4, stand: !!hr?.stand && (inStand(hr.stand, sim.x, sim.z) || atBarrier(hr.stand, sim.x, sim.z)), place: atPlaceRef.current, green: greenAt(hr?.city?.district, sim.x, sim.z)})
+        const g = level.goal, sc = soundScene({clock: clockRef.current, toGround: Math.hypot(sim.x - g.x, sim.z - g.z), matchday: playRef.current.state.day === 6 && !HALL_NIGHTS.includes(playRef.current.plan?.split('/')[0] ?? ''), live: !!liveM.current && liveM.current.t0 !== null, speed: sim.speed, sprinting: sim.sprinting, covered: isFull(scr) || isCrane(scr), talking: scr === 'dialogue', room: rk, way: hr?.stand && inTunnel(hr.stand, sim.x, sim.z) ? wayOpen(hr.stand.wallZ - sim.z) : undefined, town: townOfClub(club.id)})
         snd?.room(sc.room?.name ?? null, sc.room?.level ?? 0); snd?.loop('street', sc.street.name, sc.street.level); snd?.loop('ground', sc.ground?.name ?? null, sc.ground?.level ?? 0); snd?.loop('stand', sc.stand?.name ?? null, sc.stand?.level ?? 0)
         // an act has the sound of its own place (acts3d/film.ts → airOf): at the end the street is not heard at all
         { const air = arenaRef.current?.air ?? null; snd?.loop('act', air?.name ?? null, air?.level ?? 0); if (air) { snd?.loop('street', sc.street.name, 0.02); snd?.loop('ground', null, 0); snd?.loop('stand', null, 0) } }

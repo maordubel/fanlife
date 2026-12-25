@@ -5,6 +5,7 @@
  * gate is behind a goal, at an end. Of the two long sides and the two ends, the ones on the side he comes from (the walk
  * to the ground, or the ground's door) are taken. Pure.
  */
+import {WAY} from '../places/wayIn'
 import {leoforosGate, leoforosPlace} from '../leoforos/street'
 import {groundWall} from './groundPlot'
 export type V = {x: number; z: number}
@@ -117,8 +118,7 @@ export function doorGates(g: StandGates | null, door: V | null, near = 12): {doo
 }
 /** within reach of a street gate's threshold (he walks up to the turnstiles) */
 export const atStreetGate = (g: {x: number; z: number} | null | undefined, x: number, z: number, reach = 4.5): boolean => !!g && Math.hypot(g.x - x, g.z - z) < reach
-/** where the cut from a street gate lands him: the tunnel's mouth, a step from the walkway, facing the pitch */
-export const GATE_CUT_IN = 2.5
-export function gateLanding(p: {tunnel: {x0: number; x1: number; z0: number}}): {x: number; z: number; heading: number} {
-  return {x: (p.tunnel.x0 + p.tunnel.x1) / 2, z: p.tunnel.z0 + GATE_CUT_IN, heading: Math.PI}
+/** where the cut from a street gate lands him: just inside it, the turnstile and the stairs ahead (places/wayIn.ts): he goes up himself */
+export function gateLanding(p: {wallZ: number; tunnel: {x0: number; x1: number}}): {x: number; z: number; heading: number} {
+  return {x: (p.tunnel.x0 + p.tunnel.x1) / 2, z: p.wallZ - WAY.land, heading: Math.PI}
 }

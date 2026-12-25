@@ -79,7 +79,7 @@ const PIN: Readonly<Record<string, string>> = {
   'pao-other-side': 'mate', 'pao-same-coat': 'mate',
   // the approved script's own evenings (half-scarf.ts): the kitchen is his mother's, the running is his friend's
   'half-a-loaf': 'rachel', 'other-half': 'rachel', 'wrong-shirt': 'mate', 'the-photo': 'mate', 'rubber-band': 'mate', 'good-tickets': 'mate',
-  'lost-ball': 'rachel', 'pao-wall': 'mate', 'raj-wall': 'mate', 'ul08-loud-one': 'rachel', 'md19-morning': 'rachel', 'pao-circle': 'rachel',
+  'lost-ball': 'rachel', 'pao-wall': 'mate', 'ul08-loud-one': 'rachel', 'md19-morning': 'rachel', 'pao-circle': 'rachel',
   // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own
   // photo, stories, car and first folding chair; the kiosk man closing his own shop; the mother who grounds him
   'old-photo': 'dad', 'dads-stories': 'dad', 'hpt-final': 'dad', 'hpt-scarf': 'dad', 'cel-folding-chair': 'dad', 'raj-after-a-loss': 'dad',
