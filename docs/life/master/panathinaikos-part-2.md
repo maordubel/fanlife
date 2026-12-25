@@ -1,5 +1,819 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+### Age 45–48 (2023) · The bridge between versions `noam-recording`
+
+*Conversation · with Makis (the song collector) · The press desk · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-noam, GX-ARC:payoff*
+
+**Open when:** after the conversation “Where each thing came from”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Makis: The word that differs between two versions of a chant.
+- **What changes:** The old version, recorded on the bus. · Your father’s version, recorded. · You didn’t sing. Everyone else did.
+- **Playable action:** He chooses: Sing the old version on the bus / Bring your father to sing it / “I don’t sing.”
+- **Establishing shot:** Wide on The press desk (on Αλεξάνδρας), midday, 14:00, 2023. Slate: on Αλεξάνδρας · midday · 14:00 · 2023.
+- **Blocking:** Makis at The press desk: Gets stuck on which version came first; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The press desk (on Αλεξάνδρας) at 14:00. Medium: Makis and him, a two-shot at the hook. Close: on the turning point (“I want to record the bridge between the two versions. On the next tri…”), and on every line the script marks close. Hold on Makis after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Sing the old version on the bus → “The bus joins on the second line. He records it all.” · Bring your father to sing it → “Dad sings it, slower, the old way. The collector cries.” · “I don’t sing.” → Makis: “Everyone sings on a bus.”
+- **Handoff back to gameplay:** the mini-game “Start the song”. Then control returns in the street at The press desk.
+- **Contract (§4):** hook “I want to record the bridge between the two versions. On the next trip. Will you sing the…” · need: Makis wants: The word that differs between two versions of a chant. · collision “I want to record the bridge between the two versions. On the next trip. Will you sing the…” · approaches: 3 answers · play: the conversation · complication: Sing the old version on the bus / Bring your father to sing it / “I don’t sing.” · payoff “The bus joins on the second line. He records it all.” · aftermath: The old version, recorded on the bus. · Your father’s version, recorded. · You didn’t sing. Everyone else did.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “The old version, recorded on the bus.” Or “You didn’t sing. Everyone else did.”*
+
+> **Makis:** *(close)* “I want to record the bridge between the two versions. On the next trip. Will you sing the old one?”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Sing the old version on the bus** `sing`
+  > *The bus joins on the second line. He records it all.*
+  - **What stays:** “The old version, recorded on the bus.” · later he is greeted: “He plays you the recording, every time.”
+  - **Effects:** fondness +3 · trust +2
+  - **Mini-game:** “Start the song” (`terrace-echo`) — Start it in your row, and bring the end with you. How: Drag up to raise them. Hold. Let go. Your finger is your arms. Drag up and the end rises; later, carry your hand across for every part. All standing? Hold until the drum stops, then let go.
+
+- **Bring your father to sing it** `dad`
+  > *Dad sings it, slower, the old way. The collector cries.*
+  - **What stays:** “Your father’s version, recorded.” · later he is greeted: “He asks after your father’s voice.”
+  - **Effects:** Dad +1 (bond) · fondness +2 · trust +2
+
+- **“I don’t sing.”** `no`
+  > **Makis:** “Everyone sings on a bus.”
+  - **What stays:** “You didn’t sing. Everyone else did.” · later he is greeted: “He hums at you, teasing.”
+  - **Effects:** remembered only
+
+### Age 45–48 (2023) · Who asked for you `maya-thanks`
+
+*Conversation · with Rena (the one who knows who needs help) · Travel hub · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-maya, GX-ARC:payoff*
+
+**Open when:** after the conversation “One thing”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Rena: To learn not to offer help out loud before the person in front of her.
+- **What changes:** You took him back to a game after thirty years. · A game on his radio, with him. · A ticket and a lift. He went.
+- **Playable action:** He chooses: Take him to the next game / Listen with him at his flat / Get him a ticket and a lift
+- **Establishing shot:** Wide on Travel hub (Alexandras/Soutsou on Αλεξάνδρας), midday, 14:00, 2023. Slate: Alexandras/Soutsou on Αλεξάνδρας · midday · 14:00 · 2023.
+- **Blocking:** Rena at Travel hub: Keeps a note with a spare driver’s number; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Rena and him, a two-shot at the hook. Close: on the turning point (“The man you sat with. He asked for you by name. He wants to come to a…”), and on every line the script marks close. Hold on Rena after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Take him to the next game → “He stands the whole ninety minutes. He says he’d forgotten the noise.” · Listen with him at his flat → “His radio, your ears, his commentary on the commentary.” · Get him a ticket and a lift → “He goes. He sends a photo of the stand.”
+- **Handoff back to gameplay:** the mini-game “The concourse”. Then control returns in the street at Travel hub.
+- **Contract (§4):** hook “The man you sat with. He asked for you by name. He wants to come to a game. He hasn’t bee…” · need: Rena wants: To learn not to offer help out loud before the person in front of her. · collision “The man you sat with. He asked for you by name. He wants to come to a game. He hasn’t bee…” · approaches: 3 answers · play: the conversation · complication: Take him to the next game / Listen with him at his flat / Get him a ticket and a lift · payoff “He stands the whole ninety minutes. He says he’d forgotten the noise.” · aftermath: You took him back to a game after thirty years. · A game on his radio, with him. · A ticket and a lift. He went.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Rena will remember what you do next. For years.*
+
+> **Rena:** *(close)* “The man you sat with. He asked for you by name. He wants to come to a game. He hasn’t been in thirty years.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Take him to the next game** `take`
+  > *He stands the whole ninety minutes. He says he’d forgotten the noise.*
+  - **What stays:** “You took him back to a game after thirty years.” · later he is greeted: “She tells you he’s been to three since.”
+  - **Effects:** fondness +3 · trust +2
+  - **Mini-game:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together.
+
+- **Listen with him at his flat** `radio`
+  > *His radio, your ears, his commentary on the commentary.*
+  - **What stays:** “A game on his radio, with him.” · later he is greeted: “She says he talks about “the radio night”.”
+  - **Effects:** fondness +2 · trust +2 · he lived the night: radio
+
+- **Get him a ticket and a lift** `ticket`
+  > *He goes. He sends a photo of the stand.*
+  - **What stays:** “A ticket and a lift. He went.” · later he is greeted: “She shows you his photo.”
+  - **Effects:** fondness +1 · trust +1
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `may-take` · Rena · after “take / ticket”: “He talks about that match every day. Every day. I didn’t know he could still be that loud.”
+
+### Age 45–48 (2023) · On Monday you still have to open `michal-monday`
+
+*Conversation · with Katerina (the one who keeps what’s open) · The club office · played once; a person offers at most one a week*
+
+*Source: GOLD-02:michal, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#O03, the-worker:lib/life/content/screenplay/scenes.json#O05*
+
+**Open when:** after the conversation “On the team, or on the slide”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Katerina: For a meeting to end with one person who knows what happens tomorrow morning.
+- **What changes:** A reserve kept. Fewer promises. · Partner, not owner. No inflating. · You pulled out. Not a disgrace.
+- **Playable action:** He chooses: Keep the reserve, promise less today / Bring in a partner and write the real title / Pull out
+- **Establishing shot:** Wide on The club office (on Π. Κυριάκου), midday, 14:00, 2023. Slate: on Π. Κυριάκου · midday · 14:00 · 2023.
+- **Blocking:** Katerina at The club office: Keeps everything still open on a separate copy; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The club office (on Π. Κυριάκου) at 14:00. Medium: Katerina and him, a two-shot at the hook. Close: on the turning point (“And on Monday, what do you pay with? Money you have and money that lo…”), and on every line the script marks close. Hold on Katerina after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Keep the reserve, promise less today → Katerina: “Fewer promises today, more room later.” · Bring in a partner and write the real title → Katerina: “Partner. No inflating.” · Pull out → Katerina: “A business decision. Not a disgrace.”
+- **Handoff back to gameplay:** the mini-game “The window”. Then control returns in the street at The club office.
+- **Contract (§4):** hook “And on Monday, what do you pay with? Money you have and money that looks like you have ar…” · need: Katerina wants: For a meeting to end with one person who knows what happens tomorrow morning. · collision “And on Monday, what do you pay with? Money you have and money that looks like you have ar…” · approaches: 3 answers · play: the conversation · complication: Keep the reserve, promise less today / Bring in a partner and write the real title / Pull out · payoff “Fewer promises today, more room later.” · aftermath: A reserve kept. Fewer promises. · Partner, not owner. No inflating. · You pulled out. Not a disgrace.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “A reserve kept. Fewer promises.” Or “You pulled out. Not a disgrace.”*
+
+> **Katerina:** *(close)* “And on Monday, what do you pay with? Money you have and money that looks like you have aren’t the same conversation.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Keep the reserve, promise less today** `reserve`
+  > **Katerina:** “Fewer promises today, more room later.”
+  - **What stays:** “A reserve kept. Fewer promises.” · later he is greeted: “She shows you the reserve, untouched.”
+  - **Effects:** fondness +2 · trust +2
+  - **Mini-game:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
+
+- **Bring in a partner and write the real title** `partner`
+  > **Katerina:** “Partner. No inflating.”
+  - **What stays:** “Partner, not owner. No inflating.” · later he is greeted: “She calls you “partner”, exactly.”
+  - **Effects:** fondness +1 · trust +2
+
+- **Pull out** `out`
+  > **Katerina:** “A business decision. Not a disgrace.”
+  - **What stays:** “You pulled out. Not a disgrace.” · later he is greeted: “She closes one folder and opens another: business.”
+  - **Effects:** fondness +1 · trust +1
+
+### Age 45–48 (2023) · You still check `adam-checks`
+
+*Conversation · with Sokratis (the one who wants it done today) · The shop floor · played once; a person offers at most one a week*
+
+*Source: GOLD-02:adam, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#O05*
+
+**Open when:** after the conversation “Done today”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Sokratis: Small decisions that can be carried out at once.
+- **What changes:** Solved, not answered. Your first goal. · Three goals, checked monthly. · Not trust: leaving. He said so.
+- **Playable action:** He chooses: Fans’ service first: time to an answer / Three goals, and you check each monthly / “I trust you. Don’t bother me.”
+- **Establishing shot:** Wide on The shop floor (Πιέτρης on Πανόρμου), midday, 14:00, 2023. Slate: Πιέτρης on Πανόρμου · midday · 14:00 · 2023.
+- **Blocking:** Sokratis at The shop floor: Hates seeing people give an hour to a meeting that comes to nothing; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The shop floor (Πιέτρης on Πανόρμου) at 14:00. Medium: Sokratis and him, a two-shot at the hook. Close: on the turning point (“We deliver. You’re still responsible for checking. Three goals. Which…”), and on every line the script marks close. Hold on Sokratis after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Fans’ service first: time to an answer → Sokratis: “Not just how many got an answer. How many got it solved.” · Three goals, and you check each monthly → Sokratis: “You don’t hide behind the appointment. Good.” · “I trust you. Don’t bother me.” → Sokratis: “That’s not trust. That’s leaving.”
+- **Handoff back to gameplay:** the mini-game “Sort it”. Then control returns in the street at The shop floor.
+- **Contract (§4):** hook “We deliver. You’re still responsible for checking. Three goals. Which three?” · need: Sokratis wants: Small decisions that can be carried out at once. · collision “We deliver. You’re still responsible for checking. Three goals. Which three?” · approaches: 3 answers · play: the conversation · complication: Fans’ service first: time to an answer / Three goals, and you check each monthly / “I trust you. Don’t bother me.” · payoff “Not just how many got an answer. How many got it solved.” · aftermath: Solved, not answered. Your first goal. · Three goals, checked monthly. · Not trust: leaving. He said so.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “Solved, not answered. Your first goal.” Or “Not trust: leaving. He said so.”*
+
+> **Sokratis:** *(close)* “We deliver. You’re still responsible for checking. Three goals. Which three?”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Fans’ service first: time to an answer** `service`
+  > **Sokratis:** “Not just how many got an answer. How many got it solved.”
+  - **What stays:** “Solved, not answered. Your first goal.” · later he is greeted: “He sends you the “solved” number weekly.”
+  - **Effects:** fondness +2 · trust +2
+  - **Mini-game:** “Sort it” (`kit-detective`) — Your coins from her change. How: Tap an item, then tap its matching pile. Check the details on the objects. Pick an item and tap a destination. You can also drag it there.
+
+- **Three goals, and you check each monthly** `three`
+  > **Sokratis:** “You don’t hide behind the appointment. Good.”
+  - **What stays:** “Three goals, checked monthly.” · later he is greeted: “He brings the three goals to every meeting.”
+  - **Effects:** fondness +2 · trust +3
+
+- **“I trust you. Don’t bother me.”** `trust`
+  > **Sokratis:** “That’s not trust. That’s leaving.”
+  - **What stays:** “Not trust: leaving. He said so.” · later he is greeted: “He reports to someone else now.”
+  - **Effects:** fondness -1 · trust -2
+
+---
+
+## Age 46 · 2024
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”; when he wears the scarf, the film “same-scarf” ([year] · the same colours): 3 shots (close, match, long); on screen: “Same colours. A different man inside them.” · “[year] · the same colours”.*
+
+### Age 46 (2024) · You can come for one evening `f26-one-evening`
+
+*Shared chapter · Adult · given by Kostas at The ground · matchday · 16:50 (afternoon)*
+
+**Open when:** after “An ordinary Saturday”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off; patience. A shared chapter of every life.
+- **Who wants what:** Kostas gives it: “The banner crew needs hands tonight. Just the one evening.”
+- **What changes:** keeps “The card for one evening” in the Box · the life remembers `script:F26:job` = handed-on (when the life remembers `script:F26:place` = helped) · the life remembers `script:F26:job` = taken-back (when the life remembers `script:F26:place` = reclaim) · Kostas +1 (bond)
+- **Playable action:** He plays “The banner”: Raise it over the whole end. Before it: talk to Kostas.
+- **Establishing shot:** Wide on The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου), afternoon, 16:50, 2024. Slate: Apostolos Nikolaidis Stadium on Π. Κυριάκου · afternoon · 16:50 · 2024.
+- **Blocking:** Kostas at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the gate, someone is already doing your old job. It is the boy who…”). During “The banner” the camera does not move: precision input.
+- **Important prop:** The card for one evening
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Be in the crowd → no line: the aftermath card says it · Offer a small hand → no line: the aftermath card says it · Say you’d like to take it up again → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “The banner crew needs hands tonight. Just the one evening.” · need: Kostas asks it · collision “At the gate, someone is already doing your old job. It is the boy whose scarf you once ti…” · approaches: 1 step in the first way · play: The banner: Raise it over the whole end · complication: Be in the crowd / Offer a small hand / Say you’d like to take it up again · payoff the aftermath card · aftermath: keeps “The card for one evening” in the Box · the life remembers `script:F26:job` = handed-on (when the life remembers `script:F26:place` = helped) · the life remembers `script:F26:job` = taken-back (when the life remembers `script:F26:place` = reclaim) · Kostas +1 (bond)
+
+**The offer**
+
+> **Kostas:** “The banner crew needs hands tonight. Just the one evening.”
+
+- If he comes back while it is open — Kostas: “The ground. Tonight only.”
+- When it is done — Kostas: “Look at him. He ties it better than you did.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Say yes to the evening** `come`
+   1. Talk to Kostas (The corner): Kostas: “On three, lift. Then keep it level.”
+      - **Mini-game on this line:** “The banner” (`banner-crew`) — Raise it over the whole end. How: Pull down when the crew pulls. Three of you on the ropes. When they crouch and pull, swipe down with them and the banner climbs over the end. Pull off the beat and it goes crooked.
+   - **What this way changes:** the life remembers `script:F26:answer` = come · Kostas +2 (bond) · promise “another saturday”: kept (when promise “another saturday”: made)
+
+2. **Come only for after** `after`
+   1. Talk to Vangelis (Kiosk corner): Vangelis: “Late rush at the hatch. Count the float with me.”
+      - **Mini-game on this line:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down.
+   - **What this way changes:** the life remembers `script:F26:answer` = after · Kostas +1 (bond)
+
+3. **Say not this time** `not`
+   1. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
+   2. Talk to Foteini (Home): Foteini: “Not tonight? Fair. It’ll ask again.”
+   - **What this way changes:** the life remembers `script:F26:answer` = declined
+
+**The turn (told as it happens, after his first step)**
+
+> “At the gate, someone is already doing your old job. It is the boy whose scarf you once tied.”
+
+- **Be in the crowd** `crowd` → the life remembers `script:F26:place` = crowd · Kostas -1 (bond)
+- **Offer a small hand** `help` → the life remembers `script:F26:place` = helped · Kostas +1 (bond) · leans toward the maker life — opens: “The banner room” (bio-maker), “One letter out” (display-one-letter), “One wall” (home-red-wall), “The back row sings late” (crowd-sings-late), “Who holds the edge” (r-ter-s1) and 1 more
+- **Say you’d like to take it up again** `back` → the life remembers `script:F26:place` = reclaim · the life remembers `script:F26:process` = new · reputation +1 · Kostas -1 (bond)
+
+**The last word (on the last step, asked by Kostas)**
+
+> “At the stop, after: how was it?”
+
+- **Set another time** `again` → the life remembers `script:F26:after` = again · promise “another evening”: made · Kostas +2 (bond)
+- **Keep it as one evening** `once` → the life remembers `script:F26:after` = once
+- **Say it is still hard** `hard` → the life remembers `script:F26:after` = hard · Kostas +1 (bond)
+
+**The one last step every way ends on:** Talk to Kostas (The corner): Kostas: “One evening. You came.”
+
+**Aftermath**
+
+> A card for one evening. It counts either way.
+
+- **What is true afterwards, whatever he chose:** keeps “The card for one evening” in the Box · the life remembers `script:F26:job` = handed-on (when the life remembers `script:F26:place` = helped) · the life remembers `script:F26:job` = taken-back (when the life remembers `script:F26:place` = reclaim) · Kostas +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f26-one-evening`: “Drops of paint on the pavement, all the way from the ground to your door.”
+
+### Age 46 (2024) · No Reserved Place `no-reserved-place`
+
+*Chapter · Adult · given by Kostas at The corner · any day · 14:00 (midday)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Kostas gives it: “I’ve been away too long. I don’t know where anyone stands any more. Show me?”
+- **What changes:** the life remembers `story:back-together` · Kostas +2 (bond) · keeps “The first scarf” in the Box (only if the life remembers `story:scarf` = given)
+- **Playable action:** He plays “The crowd”: Find him. Before it: reach The ground.
+- **Establishing shot:** Wide on The corner (on Αλεξάνδρας), midday, 14:00, 2024. Slate: on Αλεξάνδρας · midday · 14:00 · 2024.
+- **Blocking:** Kostas at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 14:00. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“So where do we stand now?” Everybody still argues about that.”). During “The crowd” the camera does not move: precision input.
+- **Important prop:** The first scarf
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** The old step → no line: the aftermath card says it · Somewhere new, together → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “I’ve been away too long. I don’t know where anyone stands any more. Show me?” · need: Kostas asks it · collision “So where do we stand now?” Everybody still argues about that.” · approaches: 1 step in the first way · play: The crowd: Find him · complication: The old step / Somewhere new, together · payoff the aftermath card · aftermath: the life remembers `story:back-together` · Kostas +2 (bond) · keeps “The first scarf” in the Box (only if the life remembers `story:scarf` = given)
+
+**The offer**
+
+> **Kostas:** “I’ve been away too long. I don’t know where anyone stands any more. Show me?”
+
+- If he comes back while it is open — Kostas: “Show me where we stand now.”
+- When it is done — Kostas: “No reserved place. But friends. That’ll do.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Show him the ground** `show-him`
+   1. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
+   - **What this way changes:** Kostas +1 (bond)
+
+2. **Meet at the old wall first** `the-old-wall`
+   1. Go to The corner (on Αλεξάνδρας) — objective: “To the corner”
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
+   2. Talk to Vangelis (Kiosk corner): Vangelis: “Look who it is. Back page first, still?”
+   - **What this way changes:** Vangelis +1 (bond)
+
+3. **You are the one coming home: see her first** `coming-home` — open when: the life remembers `story:route:far`
+   1. Talk to Foteini (Home): Foteini: “You came back. He kept you every back page. They’re in a pile.”
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot. Scene: Old prints and a glass loupe on a table.
+   - **What this way changes:** Foteini +2 (bond) · the life remembers `story:came-home`
+
+**The turn (told as it happens, after his first step)**
+
+> “So where do we stand now?” Everybody still argues about that.”
+
+- **The old step** `the-old-step` → Kostas +2 (bond)
+- **Somewhere new, together** `a-new-one` → reputation +1
+
+**The one last step every way ends on:** Talk to Kostas (The corner): Kostas: “Thought you wouldn’t come. Me too.”
+
+**Aftermath**
+
+> Two older men on the same step, pretending not to be moved.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:back-together` · Kostas +2 (bond) · keeps “The first scarf” in the Box (only if the life remembers `story:scarf` = given)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.no-reserved-place`: “Kostas’s old scarf, out of a drawer after years. It smells of the drawer.”
+- `story.gold.no-reserved-place.a-new-one`: “We found somewhere new, together. The tickets are yours this time. Which gate is ours now? Who are you taking?”
+- `story.gold.no-reserved-place.the-old-step`: “You took me back to the old step. So the tickets are yours this time: the old gate, I bet. Who are you taking?”
+- `story.m.no-reserved-place.offer.back`: “Since your dad’s last trip I’ve counted the weeks. Show me where we stand now.”
+- `story.m.no-reserved-place.offer.drifted`: “I was no good at ringing. Nor were you. Show me where we stand now?”
+- `story.m.no-reserved-place.offer.reminded`: “You never let me disappear. Show me where we stand now.”
+- `story.m.no-reserved-place.scarf-back`: “Here. I kept it. Eighteen was a long time ago.”
+
+---
+
+## Age 48 · 2026
+
+*Time card: the film “paper-two-passports” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The same face. More of it.” · “Two of us, and nobody to ask.”; in a life with no child, the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 48 (2026) · Who is waiting for whom `f27-favour`
+
+*Shared chapter · Adult · given by Vangelis (as Spyros) at Kiosk corner · any day · 10:20 (morning)*
+
+**Open when:** after “You can come for one evening”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A shared chapter of every life.
+- **Who wants what:** Vangelis gives it: “You once took me home when I couldn’t. Now I need a hand.”
+- **What changes:** keeps “The note on a favour” in the Box
+- **Playable action:** He plays “The first shift”: Glass left, cans right, on the beat. Before it: fetch bag at Kiosk corner.
+- **Establishing shot:** Wide on Kiosk corner (on Κηφισίας), morning, 10:20, 2026. Slate: on Κηφισίας · morning · 10:20 · 2026.
+- **Blocking:** Vangelis at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Kiosk corner (on Κηφισίας) at 10:20. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The van is at the corner an hour early. Half of it isn’t packed.”). During “The first shift” the camera does not move: precision input.
+- **Important prop:** The note on a favour · bag
+- **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Pay him to wait → no line: the aftermath card says it · Ask for a partner → no line: the aftermath card says it · Promise less, keep it → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
+- **Contract (§4):** hook “You once took me home when I couldn’t. Now I need a hand.” · need: Vangelis asks it · collision “The van is at the corner an hour early. Half of it isn’t packed.” · approaches: 1 step in the first way · play: The first shift: Glass left, cans right, on the beat · complication: Pay him to wait / Ask for a partner / Promise less, keep it · payoff the aftermath card · aftermath: keeps “The note on a favour” in the Box
+
+**The offer**
+
+> **Vangelis:** “You once took me home when I couldn’t. Now I need a hand.”
+
+- If he comes back while it is open — Vangelis: “The kiosk. The favour.”
+- When it is done — Vangelis: “It went somewhere. That’s the point of a favour.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Give it back to him, his way** `him`
+   1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
+      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand. Scene: A stockroom, crates coming off a van, then a foreman counting notes into an open hand..
+   - **Challenge:** CARRY: no running with it; 2 knocks in the street is a slip.
+   - **What this way changes:** the life remembers `script:F27:favour` = returned · Vangelis +2 (bond)
+
+2. **Help someone else, and say where it began** `pass`
+   1. Talk to Kostas (The corner): Kostas: “Tell him it started at the kiosk.”
+      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Tap the tray with what they ordered. The slip shows the order. Tap its tray or drag the slip there. Clear new orders as they arrive. Scene: A counter with three trays and order slips on a rail.
+   - **What this way changes:** the life remembers `script:F27:favour` = passed · Vangelis +1 (bond) · Kostas +1 (bond)
+
+3. **Say you can’t right now** `later`
+   1. Go to Kiosk corner (on Κηφισίας) — objective: “To the kiosk corner”
+      - **Mini-game opens here:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Remember the cups. Put each one back. Use two taps or drag a cup to its original position. Watch for a nudge. Tap when the glasses line up or swipe down to walk away. Scene: A café table with cups, a salt shaker and a line drawn in spilt sugar. A rival fan leans in..
+   2. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+   - **What this way changes:** the life remembers `script:F27:favour` = later · promise “the favour”: made
+
+**The turn (told as it happens, after his first step)**
+
+> “The van is at the corner an hour early. Half of it isn’t packed.”
+
+- **Pay him to wait** `fit` → the life remembers `script:F27:plan` = adjusted · -3 coins
+- **Ask for a partner** `share` → the life remembers `script:F27:plan` = shared · Kostas +2 (bond)
+- **Promise less, keep it** `small` → the life remembers `script:F27:plan` = smaller
+
+**The last word (on the last step, asked by The old man next door)**
+
+> “In his kitchen: you don’t have to pay me back.”
+
+- **Keep the first terms** `terms` → the life remembers `script:F27:close` = terms · promise “the favour”: kept (when promise “the favour”: made)
+- **Give him something, if he wants** `give` → the life remembers `script:F27:close` = object · the favour note is held by Vangelis · Vangelis +2 (bond)
+- **Keep the story, no object** `story` → the life remembers `script:F27:close` = story
+
+**The one last step every way ends on:** Talk to Vangelis (Kiosk corner): Vangelis: “Now we’re even. We were always even.”
+
+**Aftermath**
+
+> A note on a favour. Not a receipt. A reminder that it went somewhere.
+
+- **What is true afterwards, whatever he chose:** keeps “The note on a favour” in the Box
+- **If he misses it (soft):** “The bag slipped on his steps.” · hint: “Slowly. His steps are older than you.”
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f27-favour`: “Late. A message from the kiosk: “Are you up?””
+- `story.m.f27-favour.offer.handed-on`: “The boy runs the crew now. He says it’s because of you. And I need a hand.”
+- `story.m.f27-favour.offer.taken-back`: “Back on the crew at your age. Then you won’t mind a favour.”
+- `story.s.f27-favour.him`: “Mind the steps with that. Slowly.”
+
+### Age 48 (2026) · Handed On `handed-on`
+
+*Chapter · Adult · given by Foteini at Home · any day · 18:10 (sunset)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Foteini gives it: “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.”
+- **What changes:** the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
+- **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: fetch scarf at Home.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), the gold hour, 18:10, 2026. Slate: on Θεοφάνους · the gold hour · 18:10 · 2026.
+- **Blocking:** Foteini at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””). During “From your hand to theirs” the camera does not move: precision input.
+- **Important prop:** An empty space on the shelf · scarf
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Tell them, and give it → no line: the aftermath card says it · Say it can wait until they ask again → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.” · need: Foteini asks it · collision “They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.”” · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: Tell them, and give it / Say it can wait until they ask again · payoff the aftermath card · aftermath: the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
+
+**The offer**
+
+> **Foteini:** “Bring the Box down. It’s time. Your dad’s coming round: he wants to see you give it.”
+
+- If he comes back while it is open — Foteini: “The Box. Bring it down.”
+- When it is done — Foteini: “There. That’s how it goes. That’s how it always went.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Start with the scarf** `the-scarf`
+   1. Fetch scarf at Home — objective: “Fetch your scarf”
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
+   - **What this way changes:** The little one +2 (bond)
+
+2. **Walk them past every place first** `walk-it-with-them`
+   1. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+   - **Challenge:** PLAY with his pace at The ground beside The little one, pointing at The pitch, School. No clock; a weaker ending is a partial, never a mark against him.
+   - Played clean: “You stop where they stop. They tell you the street you grew up in.”
+   - Played in part: “You walked it fast. They said it was fine. It was not the same.”
+   - **What this way changes:** The little one +1 (bond) · reputation +1
+
+3. **Let them choose one thing** `let-them-choose`
+   1. Talk to Foteini (Home): Foteini: “Let them pick. Your dad let you pick, once. You picked the noisy one.”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
+   - **What this way changes:** Dad +2 (bond) · the life remembers `story:they-chose`
+
+**The turn (told as it happens, after his first step)**
+
+> “They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””
+
+- **Tell them, and give it** `give-it` → the life remembers `story:handed` = given
+- **Say it can wait until they ask again** `keep-it-for-later` → the life remembers `story:handed` = later
+
+**The one last step every way ends on:** Talk to Foteini (Home): Foteini: “Your dad’s box had three things in it. A ticket, a coat button, a chewed programme. He called it plenty.”
+
+**Aftermath**
+
+> It went round you twice. Round them it goes once: they are as tall as you now. On the shelf, a gap the size of a scarf.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:handed-on` · keeps “An empty space on the shelf” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.child.handed-on`: “You tie it. No. I’ll do it.”
+- `story.child.handed-on.chose`: “I’ll choose. But I want to see the whole Box first.”
+- `story.entry.bridge.handed-on`: “The Box on its shelf, level with your eyes. You used to need a chair.”
+- `story.m.handed-on.a.the-scarf.back`: “Start with the scarf your mate gave back”
+- `story.m.handed-on.aftermath.later`: “The scarf goes back on top, where a hand can reach it. The rest of the shelf is empty.”
+- `story.m.last-knock.offer.handed-on`: “Somebody at the door. Oh. It’s you. You gave the old things away, he says. Not all of them, I hope.”
+
+### Age 48 (2026) · Walking his pace `m22-dads-pace`
+
+*Small job · Adult · given by Dad at The ground · any day · 17:30 (sunset)*
+
+**Open when:** the life remembers `script:F12:done`.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
+- **Who wants what:** Dad gives it: “No steps tonight, a chair by the gate. And now no bus. Slow down. I’m not chasing the ba…”
+- **What changes:** keeps “The walk home at his pace” in the Box
+- **Playable action:** He plays “His hand”: Get home on his hand. Before it: reach The ground → talk to Dad.
+- **Establishing shot:** Wide on The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου), the gold hour, 17:30, 2026. Slate: Apostolos Nikolaidis Stadium on Π. Κυριάκου · the gold hour · 17:30 · 2026.
+- **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the crossing he stops for breath.”). During “His hand” the camera does not move: precision input.
+- **Important prop:** The walk home at his pace
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Sit on the bench a while → no line: the aftermath card says it · Ask him about the old days → no line: the aftermath card says it · Call for a ride → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “No steps tonight, a chair by the gate. And now no bus. Slow down. I’m not chasing the ba…” · need: Dad asks it · collision “At the crossing he stops for breath.” · approaches: 2 steps in the first way · play: His hand: Get home on his hand · complication: Sit on the bench a while / Ask him about the old days / Call for a ride · payoff the aftermath card · aftermath: keeps “The walk home at his pace” in the Box
+
+**The offer**
+
+> **Dad:** “No steps tonight, a chair by the gate. And now no bus. Slow down. I’m not chasing the ball any more.”
+
+- If he comes back while it is open — Dad: “The way home. His pace.”
+- When it is done — Dad: “Used to carry you. Now look.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Walk beside him** `walk`
+   1. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
+   2. Talk to Dad (Home): Dad: “Not ahead. Not behind. Here.”
+      - **Mini-game opens here:** “His hand” (`dads-hand`, old) — Get home on his hand. How: Hold the two hands. Do not let go. Your finger holds the two hands. People come: take the hands to the other side, or up, over a small one. When it is quiet he talks. Lost him? Stay put, hand up.
+   - **What this way changes:** the life remembers `script:F27:home` = walked
+
+2. **Wait at the stop with him** `wait`
+   1. Go to The corner (on Αλεξάνδρας) — objective: “To the corner”
+   2. Talk to Dad (Home): Dad: “Not ahead. Not behind. Here.”
+      - **Mini-game opens here:** “His hand” (`dads-hand`, old) — Get home on his hand. How: Hold the two hands. Do not let go. Your finger holds the two hands. People come: take the hands to the other side, or up, over a small one. When it is quiet he talks. Lost him? Stay put, hand up.
+   - **What this way changes:** the life remembers `script:F27:home` = waited
+
+3. **Ring the driver you once paid for** `the-cab` — open when: the life remembers `script:F11:fare-covered`
+   1. Talk to Dad (Home): Dad: “Put your wallet away. I’ve waited years for this.”
+   2. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
+   - **What this way changes:** the life remembers `script:F27:home` = cab · the life remembers `script:F27:fare-back`
+
+**The turn (told as it happens, after his first step)**
+
+> “At the crossing he stops for breath.”
+
+- **Sit on the bench a while** `bench` → the life remembers `script:F27:rest` = bench · Dad +1 (bond)
+- **Ask him about the old days** `talk` → the life remembers `script:F27:rest` = talked · Dad +2 (bond)
+- **Call for a ride** `call` → the life remembers `script:F27:rest` = called
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Same time next season.”
+
+**Aftermath**
+
+> Home at his speed. The street was quieter for it.
+
+- **What is true afterwards, whatever he chose:** keeps “The walk home at his pace” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.mem.card.m22-dads-pace.clean`: “Home on time, every stop made.”
+- `story.mem.card.m22-dads-pace.part`: “Home late. He did not mind.”
+
+---
+
+## Age 50
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 50 · Someone else’s first time `f28-their-first`
+
+*Shared chapter · Adult · given by Foteini at Home · matchday · 16:50 (afternoon)*
+
+**Open when:** after “Who is waiting for whom”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off; patience. A shared chapter of every life.
+- **Who wants what:** Foteini gives it: “The little one’s first match. He asks what to bring.”
+- **What changes:** the life remembers `script:F28:took-someone`
+- **Playable action:** He plays “The crowd”: Find him. Before it: fetch scarf at Home → talk to Foteini.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), afternoon, 16:50. Slate: on Θεοφάνους · afternoon · 16:50.
+- **Blocking:** Foteini at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 16:50, the street walking toward the ground. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the top of the steps he lets go of your hand. He has seen a way th…”). During “The crowd” the camera does not move: precision input.
+- **Important prop:** scarf · sticker
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Go where he wants → no line: the aftermath card says it · Ask for a bit more time → no line: the aftermath card says it · Part a while, with a plan he can use → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “The little one’s first match. He asks what to bring.” · need: Foteini asks it · collision “At the top of the steps he lets go of your hand. He has seen a way through. You haven’t.” · approaches: 2 steps in the first way · play: The crowd: Find him · complication: Go where he wants / Ask for a bit more time / Part a while, with a plan he can use · payoff the aftermath card · aftermath: the life remembers `script:F28:took-someone`
+
+**The offer**
+
+> **Foteini:** “The little one’s first match. He asks what to bring.”
+
+- If he comes back while it is open — Foteini: “He’s ready by the door.”
+- When it is done — Foteini: “He told me all of it. Twice.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Lend him your scarf** `lend`
+   1. Fetch scarf at Home — objective: “Fetch your scarf”
+   2. Talk to Foteini (Home): Foteini: “Lend it? He’ll wear it till it’s his. Watch him in the crowd.”
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue.
+   - **What this way changes:** the life remembers `script:F28:bring` = lent · The little one +2 (bond) · the lent scarf is held by The little one
+
+2. **Give him something to keep** `give`
+   1. Fetch sticker at Kiosk corner — objective: “Get the stickers”
+      - **Mini-game opens here:** “The packet” (`packet-open`) — Open it along the seam. How: Slide slowly across the seam. Move sideways without tearing the foil. Tap a sticker to reveal it. Drag duplicates left and new stickers right. Scene: A sealed sticker packet on a bench.
+   - **What this way changes:** the life remembers `script:F28:bring` = gave · The little one +3 (bond) · -1 coins
+
+3. **Tell him he needs nothing** `nothing`
+   1. Talk to Foteini (Home): Foteini: “Nothing? Then hold his hand. And find him if he wanders.”
+      - **Mini-game on this line:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue.
+   - **What this way changes:** the life remembers `script:F28:bring` = nothing · The little one +2 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “At the top of the steps he lets go of your hand. He has seen a way through. You haven’t.”
+
+- **Go where he wants** `go` → the life remembers `script:F28:moment` = went · The little one +2 (bond)
+- **Ask for a bit more time** `time` → the life remembers `script:F28:moment` = asked · The little one +1 (bond)
+- **Part a while, with a plan he can use** `safe` → the life remembers `script:F28:moment` = planned
+
+**The last word (on the last step, asked by Foteini)**
+
+> “At the stop on the way home. What does he remember?”
+
+- **Listen, and let it be his** `hear` → the life remembers `script:F28:memory` = heard · The little one +2 (bond)
+- **Tell a moment of yours** `mine` → the life remembers `script:F28:memory` = shared · The little one +1 (bond)
+- **Ask if he’d come again** `again` → the life remembers `script:F28:memory` = asked · promise “bring him again”: made
+
+**The one last step every way ends on:** Go to The corner (on Αλεξάνδρας) — objective: “To the corner”
+
+**Aftermath**
+
+> Somebody else’s first time. You were the one holding the hand.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:F28:took-someone`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f28-their-first`: “A child outside in a shirt down to the knees, asking everyone who passes what time it is.”
+
+### Age 50 · The Key `the-key`
+
+*Chapter · Adult · given by Vangelis at Kiosk corner · any day · 10:20 (morning)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Vangelis gives it: “The shutters are down for good. One evening, though. Open it up for the lot of you.”
+- **What changes:** keeps “A key on a string” in the Box
+- **Playable action:** He plays “Arms full”: Carry the crates without dropping one. Before it: fetch bag at Kiosk corner.
+- **Establishing shot:** Wide on Kiosk corner (on Κηφισίας), morning, 10:20. Slate: on Κηφισίας · morning · 10:20.
+- **Blocking:** Vangelis at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Kiosk corner (on Κηφισίας) at 10:20. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Midnight. Somebody has to lock up.”). During “Arms full” the camera does not move: precision input.
+- **Important prop:** A key on a string · bag · battery
+- **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Give the key to the youngest → no line: the aftermath card says it · Stay last, like he did → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
+- **Contract (§4):** hook “The shutters are down for good. One evening, though. Open it up for the lot of you.” · need: Vangelis asks it · collision “Midnight. Somebody has to lock up.” · approaches: 1 step in the first way · play: Arms full: Carry the crates without dropping one · complication: Give the key to the youngest / Stay last, like he did · payoff the aftermath card · aftermath: keeps “A key on a string” in the Box
+
+**The offer**
+
+> **Vangelis:** “The shutters are down for good. One evening, though. Open it up for the lot of you.”
+
+- If he comes back while it is open — Vangelis: “The key’s on the hook. One evening.”
+- When it is done — Vangelis: “Lights on in here again. Who’d have thought.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Sweep it out first** `sweep-it-out`
+   1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
+      - **Mini-game opens here:** “Arms full” (`shirt-rescue`) — Carry the crates without dropping one. How: Hold to walk. Slide to the side it leans. Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop. Scene: A stack of crates in your arms, all the way to the stall.
+   - **What this way changes:** Vangelis +1 (bond)
+
+2. **Get the old radio going** `the-old-radio`
+   1. Fetch battery at Kiosk corner — objective: “Pick up the batteries”
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
+   - **What this way changes:** reputation +1
+
+3. **Call them in, one by one** `call-them-in`
+   1. Talk to Kostas (The corner): Kostas: “An evening? I’ll bring the chairs.”
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
+   2. Talk to Foteini (Home): Foteini: “I’ll bring the cake. Don’t argue.”
+   - **What this way changes:** Kostas +1 (bond) · Foteini +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “Midnight. Somebody has to lock up.”
+
+- **Give the key to the youngest** `give-the-key` → the life remembers `story:key` = given · The little one +1 (bond)
+- **Stay last, like he did** `last-out` → the life remembers `story:key` = kept · reputation +1
+
+**The one last step every way ends on:** Talk to Vangelis (Kiosk corner): Vangelis: “Same walls. Louder.”
+
+**Aftermath**
+
+> A key on a string. Heavier than it looks.
+
+- **What is true afterwards, whatever he chose:** keeps “A key on a string” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.the-key`: “The kiosk shutter is halfway down, in the middle of the day.”
+- `story.keep.the-key`: “A key on a string”
+
+---
+
+## Age 54
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 54 · The page left open `f29-open-page`
+
+*Shared chapter · Adult · given by Kostas at Home · any day · 18:10 (sunset)*
+
+**Open when:** after “Someone else’s first time”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Kostas gives it: “Found this in a box. Your old things. Want to look?”
+- **What changes:** keeps “The page left open” in the Box
+- **Playable action:** He plays “Rolled cuffs”: Roll each cuff up three times. Before it: reach Home → talk to Kostas.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), the gold hour, 18:10. Slate: on Θεοφάνους · the gold hour · 18:10.
+- **Blocking:** Kostas at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Who held this before you?”). During “Rolled cuffs” the camera does not move: precision input.
+- **Important prop:** The page left open
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Tell who gave it → no line: the aftermath card says it · Tell what it cost → no line: the aftermath card says it · Admit you don’t remember it all → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Found this in a box. Your old things. Want to look?” · need: Kostas asks it · collision “Who held this before you?” · approaches: 2 steps in the first way · play: Rolled cuffs: Roll each cuff up three times · complication: Tell who gave it / Tell what it cost / Admit you don’t remember it all · payoff the aftermath card · aftermath: keeps “The page left open” in the Box
+
+**The offer**
+
+> **Kostas:** “Found this in a box. Your old things. Want to look?”
+
+- If he comes back while it is open — Kostas: “The box is on your bed.”
+- When it is done — Kostas: “Too big at seven, too small now. There must have been one good year.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Begin with the one you loved** `loved`
+   1. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+   2. Talk to Kostas (The corner): Kostas: “The old shirt’s in here. It’s seen better days. Gently.”
+      - **Mini-game on this line:** “Rolled cuffs” (`cuff-roll`) — Roll each cuff up three times. How: Swipe up a short distance on one sleeve. Roll each cuff three times. Start on the fabric and keep your strokes short and even on both sides.
+   - **What this way changes:** the life remembers `script:F29:start` = loved · Kostas +2 (bond)
+
+2. **Begin with what is missing** `gap`
+   1. Talk to Kostas (The corner): Kostas: “The old shirt’s in here. It’s seen better days. Gently.”
+      - **Mini-game on this line:** “Rolled cuffs” (`cuff-roll`) — Roll each cuff up three times. How: Swipe up a short distance on one sleeve. Roll each cuff three times. Start on the fabric and keep your strokes short and even on both sides.
+   - **What this way changes:** the life remembers `script:F29:start` = gap · Kostas +1 (bond)
+
+3. **Close it and talk of something else** `close`
+   1. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
+   - **What this way changes:** the life remembers `script:F29:start` = closed
+
+**The turn (told as it happens, after his first step)**
+
+> “Who held this before you?”
+
+- **Tell who gave it** `who` → the life remembers `script:F29:told` = giver · Kostas +1 (bond)
+- **Tell what it cost** `paid` → the life remembers `script:F29:told` = cost
+- **Admit you don’t remember it all** `forget` → the life remembers `script:F29:told` = unsure
+
+**The last word (on the last step, asked by Kostas)**
+
+> “Looking at the photos: where does it go now?”
+
+- **Keep it, somewhere of your own** `keep` → the life remembers `script:F29:fate` = kept
+- **Give one piece to someone who wants it** `pass` → the life remembers `script:F29:fate` = passed · the page piece is held by Kostas · Kostas +2 (bond)
+- **Take one thing to the next evening** `carry` → the life remembers `script:F29:fate` = carry · Kostas +1 (bond)
+
+**The one last step every way ends on:** Go to Home (on Θεοφάνους) — objective: “Back to the front door”
+
+**Aftermath**
+
+> The page left open.
+
+- **What is true afterwards, whatever he chose:** keeps “The page left open” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f29-open-page`: “Kostas at the door, dust up to his elbows and a box under his arm.”
+
+---
+
 ## Age 56
 
 *Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*

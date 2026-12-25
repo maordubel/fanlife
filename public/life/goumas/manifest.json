@@ -1,0 +1,69 @@
+{
+ "note": "Nikos Goumas, Nea Filadelfeia (1979 to 2003), modelled and baked in Blender by scripts/life/blender/rivals/ (README.md). The photographs were used to measure places and shapes; no pixel of one is here.",
+ "licence": "own geometry and bake; its pictures are old Bloomfield's sheet (public/life/bloomfield/manifest.json)",
+ "treatment": [
+  "bake",
+  "meshopt"
+ ],
+ "brands": "no real one: the boards are blank here; the game hangs its own invented products on them (lib/life/outdoorAds.ts)",
+ "triangles": 123828,
+ "bytes": 2505340,
+ "files": [
+  {
+   "file": "inside-terrace.glb",
+   "bytes": 968032,
+   "sha256": "37071b92aed2c50cc07edc0979f2e47c9bebda2e560f4cfdc991757c87799870",
+   "triangles": 48594,
+   "nodes": {
+    "bowl.mesh": 192,
+    "bowl.trim": 23332,
+    "deck.mesh": 16,
+    "deck.trim": 794,
+    "east.mesh": 40,
+    "east.trim": 4340,
+    "far.trim": 2394,
+    "gallery.trim": 388,
+    "masts.lamp": 840,
+    "masts.trim": 2152,
+    "own-family.mesh": 36,
+    "own-family.trim": 3416,
+    "own-ultras.trim": 3546,
+    "roof.trim": 216,
+    "south.mesh": 36,
+    "south.trim": 3056,
+    "west.trim": 3800
+   }
+  },
+  {
+   "file": "inside-seats.glb",
+   "bytes": 1537308,
+   "sha256": "fafcf18663e7102ea4e625db617313053aa3db45491d13d81eac9978385db4b7",
+   "triangles": 75234,
+   "nodes": {
+    "bowl.mesh": 192,
+    "bowl.trim": 23332,
+    "bowl-mix.trim": 14664,
+    "deck.mesh": 16,
+    "deck.trim": 794,
+    "east.mesh": 40,
+    "east.trim": 4340,
+    "east-mix.trim": 3240,
+    "far.trim": 2394,
+    "gallery.trim": 388,
+    "masts.lamp": 840,
+    "masts.trim": 2152,
+    "own-family.mesh": 36,
+    "own-family.trim": 3416,
+    "own-family-mix.trim": 2376,
+    "own-ultras.trim": 3546,
+    "own-ultras-mix.trim": 2508,
+    "roof.trim": 216,
+    "south.mesh": 36,
+    "south.trim": 3056,
+    "south-mix.trim": 2028,
+    "west.trim": 3800,
+    "west-mix.trim": 1824
+   }
+  }
+ ]
+}

@@ -136,6 +136,7 @@ import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, rowY, rowZ, throughGate, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
+import {rivalNight, type RivalId} from '@/lib/life/hood/rivals/ground'
 import {awayNight, endNameKey, nightGround, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, turnBack, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {ConcourseBar, PitchBar} from './StandBars'
 import {CityMap} from './CityMap'
@@ -148,6 +149,7 @@ import {TOLD_R, TV_DWELL, TV_R, eveningSeconds, fixtureOf, goalDue, goalFlag, is
 import {afterLines, remembered} from '@/lib/life/hood/story/remember'
 import {endSaid} from '@/lib/life/hood/story/script/answers'
 import {heistLines, heistOf, TICKET_PRICE, versionOf, wasOf} from '@/lib/life/hood/story/heist'
+import {lungsOf, smokes} from '@/lib/life/hood/story/habits'
 import {endCard, LAST, LAST_SHOT} from '@/lib/life/hood/story/ending'
 import {EndCard} from './EndCard'
 import {TableCard} from './TableCard'
@@ -512,6 +514,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** the stand he watches from (rule life-stand-gates): settled in the street by who he goes with and the story, and fixed
    *  by the gate he really walks through (standRoute.ts). There is no choice in the tunnel. */
   const standMode=useRef<Stand>('family')
+  // a night at a rival's real ground (hood/rivals/ground.ts): he is behind the goal there, whichever stand is his at home
+  const awayAt=useRef<RivalId|null>(null), awayTonight=(mission:string|null|undefined)=>{const n=liveM.current?.night??(mission?nights[mission]:null); return n?.match&&nightGround(n)==='away'?rivalNight(n.match.home,n.on):null}
   const routeRef = useRef<{night: string; locked: boolean; called: boolean} | null>(null), [routeNow, setRouteNow] = useState<StandRoute | null>(null), [inGround, setInGround] = useState(false)
   /** sim.t of the last time a gate turned him back (a child at the end's gate): the line once every few seconds */
   const turnAt = useRef(-1e9)
@@ -732,7 +736,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     comesRef.current=null;cameRef.current=new Set();errandRef.current=null;idleRef.current=0;leaveCompany(companyRef.current);companyRef.current=null;leaveBeside(besideRef.current);besideRef.current=null;qaBeside.current=null
     runRef.current = startHood(level)
     gateCutAt.current = -1e9; gateNights.current.clear(); turnAt.current = -1e9
-    routeRef.current = null; setRouteNow(null); standMode.current = 'family'
+    routeRef.current = null; setRouteNow(null); standMode.current = 'family'; awayAt.current = null
     race.current = null; rideMode.current = 'walk'; rideNow.current = {no: null, on: false, hold: 0}; stageRef.current?.leaveBike?.(); lastStreet.current=null
     clockRef.current = clock0
     cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; stageWas.current = null; stageDue.current = null; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
@@ -1944,7 +1948,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a night away (the archive has us as the away side): no gate of ours to name or to play (rule life-gate-numbers)
     const ground = nightGround(mission ? nights[mission] : null), away = ground !== 'home'
     const r = standRoute(club.id, stand, {endName: endNameRef.current, away: ground === 'home' ? null : ground})
-    routeRef.current = {night, locked: true, called: true}; standMode.current = stand; setRouteNow(r)
+    routeRef.current = {night, locked: true, called: true}; standMode.current = stand; awayAt.current = awayTonight(mission); setRouteNow(r)
     setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...routeFlags(stand, night, mission)}}}); window.setTimeout(persist, 0)
     // the gate beat. A scripted mission (cinema/gate.ts GATE_MISSIONS) keeps its own: played already if he came in by the
     // door, or played by the 'ground' arrival as the cut lands him inside the ground's place (the stub torn, the
@@ -2174,7 +2178,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>standMode.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>awayAt.current?'ultras':standMode.current, awayAt:()=>awayAt.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now(); box('built')
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
@@ -2389,6 +2393,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           const waiting = !waits && discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
             shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
           const greet = waiting?.kind === 'talk' && Math.hypot(waiting.x-run.sim.x,waiting.z-run.sim.z)<waiting.r*.7
+          run.sim.lungs = lungsOf(playRef.current.state)
           const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : still ? (mounted ? {...IDLE, ride: mode} : IDLE) : mounted && !input.act /* a press is a person's: he puts a foot down for it */ ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input, STEP, waits)
           // somebody else's front door, for now: it holds him on the step, and says so once each time he comes to it
           { const shut = run.level.hood?.shut; let at: string | null = null
@@ -2556,7 +2561,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             if (routeRef.current?.night !== night) { routeRef.current = {night, locked: false, called: false}; setRouteNow(null) }
             const rt = routeRef.current
             if (!rt.locked) {
-              standMode.current = storyStand()
+              standMode.current = storyStand(); awayAt.current = awayTonight(playRef.current.plan?.split('/')[0])
               // the callback: as he nears the ground, where he stood the last home night (once)
               const awayNow = awayNight(nights[playRef.current.plan?.split('/')[0] ?? ''])
               if (!rt.called && sim.z >= sp.wallZ && sim.z < sp.wallZ + 40) { rt.called = true; const last = awayNow ? null : routeCallback(st0.flags, night)
@@ -2841,7 +2846,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       stage.render(shown, {hall, cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), halved: isCrane(scr) && scr !== 'cutscene' && scr !== 'intro', film: fm?.frame ?? cold, arena: arenaRef.current, hood: {matchday: playRef.current.state.day === 6, groundFull: groundFull({matchday: playRef.current.state.day === 6, clock: clockRef.current, live: !!liveM.current && liveM.current.t0 !== null, film: !!fm}), relations: discoverCity ? playRef.current.state.flags : undefined, lens: playRef.current.plan ? focusOf(playRef.current)?.lens ?? null : null, chant: 0, match: (() => { const Lm = liveM.current; return Lm && Lm.t0 !== null ? {tl: Lm.tl, sec: sim.t - Lm.t0} : null })(), courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: hasThing(playRef.current.state, 'shirt') || !!wornDesign(playRef.current.state.flags), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, giver: (() => { if (!playing || playRef.current.plan) return null; const f = focusOf(playRef.current), q = f ? level.hood?.people.find(x => x.id === f.giver) : null; return q ? {x: q.x, z: q.z} : null })(), job: run.job, ...(() => { const ps = playRef.current.state, sc = sceneOfId(playRef.current.plan?.split('/')[0]) ?? (probe ? sceneOfId(qaScene.current) : null), has = hasThing(ps, 'scarf'), r = raiseRef.current, up = performance.now() / 1000 < r.until
         // a scarf he lost or gave away is never put back on him: a scene with no scarf to raise raises the flag (matchday-day.ts → heldProp)
         const raised = raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
-        return {scarf: (has && wearRef.current) || raised === 'scarf', raise: !!raised, surge: surgeNow(raised), hold: raised ?? (sc ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
+        return {scarf: (has && wearRef.current) || raised === 'scarf', raise: !!raised, smokes: smokes(ps) && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) && !(level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z)) && !atPlaceRef.current, surge: surgeNow(raised), hold: raised ?? (sc ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && (!tk!.script.narration || besideHim(tn, sim, level.hood?.people)) && !onPhone(tn.line) ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current

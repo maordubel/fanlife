@@ -12,7 +12,7 @@ import {halfAt, signOf, surfaceAt, type Anatomy, type Side, type V3} from './ana
 import {SHAPES, type Shape, type ShapeName} from './fingers'
 
 export const HOLD_NAMES = ['clasp', 'crossed', 'pockets', 'behind', 'phone', 'paper', 'count', 'bounce', 'drum', 'slap', 'camera', 'watch', 'hip',
-  'open', 'point', 'shrug', 'lift', 'thumb', 'give', 'carryKid', 'play', 'lap'] as const
+  'open', 'point', 'shrug', 'lift', 'thumb', 'give', 'carryKid', 'play', 'lap', 'smoke', 'beer'] as const
 export type HoldName = typeof HOLD_NAMES[number]
 /** one hand of a pose, on the body of the bind pose */
 export type Aim = {on: boolean; at: V3; pole: V3; /** the fingers' way and the palm's */ f: V3; p: V3; shape: Shape
@@ -38,6 +38,8 @@ function put(s: Side, at: N3, f: N3, p: N3, pole: N3, shape: ShapeName, touch = 
 function pair(at: N3, f: N3, p: N3, pole: N3, shape: ShapeName, touch = false, share = 0.6): void {
   put('r', at, f, p, pole, shape, touch, share); put('l', [-at[0], at[1], at[2]], [-f[0], f[1], f[2]], [-p[0], p[1], p[2]], [-pole[0], pole[1], pole[2]], shape, touch, share)
 }
+/** his lips, in metres of a 1.75 m body */
+const mouth = () => ({y: (A.p.eye_l?.y ?? A.p.head!.y + 0.04 * A.k) / A.k - 0.068, z: (A.p.eye_l?.z ?? 0.13 * A.k) / A.k + 0.018})
 const up = (x: number) => Math.max(0, Math.sin(x))
 
 /** a pose onto `out` (the same object every time: nothing is made per frame) */
@@ -94,6 +96,12 @@ export function layHold(out: Hold, name: HoldName, body: Anatomy, i: HoldIn): Ho
     // his hands on the child's shins, in front of his own shoulders
     case 'carryKid': pair([-0.155, 1.31, front(0.1, 1.31) + 0.085], [0.42, 0.86, -0.1], [0.55, -0.2, -0.8], [-0.7, -1, 0.15], 'hold', true, 1); break
     case 'play': put('r', [-0.1 + Math.sin(i.g * 0.9 + i.seed) * 0.08, 0.97, 0.33], [0.2, -0.3, 0.93], [0.15, -0.9, -0.35], [-0.5, -1, -0.4], 'pinch', false, 0.9); break
+    // the cigarette between his fingers at his side, and now and then at his lips (`beat`): the hand comes up in front of the face
+    case 'smoke': { const e = i.beat, m = mouth(), l = (a: number, b: number) => a + (b - a) * e
+      put('r', [l(-0.27, -0.075), l(0.98, m.y - 0.13), l(0.2, m.z + 0.09)], [l(0.12, 0.42), l(0.1, 0.86), l(1, -0.28)], [l(0.96, 0.3), l(-0.2, 0.05), l(0, -0.95)], [l(-0.6, -0.8), -1, l(-0.7, 0.1)], 'smoke', false, 0.8 + 0.2 * e); break }
+    // the bottle by its neck's foot at his belly, and up for a mouthful
+    case 'beer': { const e = i.beat, m = mouth(), l = (a: number, b: number) => a + (b - a) * e, z = Math.max(front(0.12, 1.08) + 0.13, 0.24)
+      put('r', [l(-0.19, -0.095), l(1.07, m.y + 0.02), l(z, m.z + 0.135)], [l(0.3, 1), l(0.05, 0), l(0.95, 0)], [l(0.95, 0), l(0, -0.86), l(-0.3, 0.5)], [l(-0.5, -1), l(-1, -0.45), l(-0.4, 0)], 'grip', false, 0.85 + 0.15 * e); break }
     // on his thighs when he sits: laid from the thigh bones where they are (settle.ts)
     case 'lap': break
   }

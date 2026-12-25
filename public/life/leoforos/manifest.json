@@ -1,0 +1,81 @@
+{
+ "note": "Leoforos (Apostolos Nikolaidis), modelled and baked in Blender by scripts/life/blender/leoforos/ (README.md). The photographs were used to measure places and shapes; no pixel of one is here.",
+ "licence": "own geometry and bake; its pictures are old Bloomfield's sheet (public/life/bloomfield/manifest.json)",
+ "treatment": [
+  "bake",
+  "meshopt"
+ ],
+ "brands": "no real one: the boards are blank here; the game hangs its own invented products on them (lib/life/outdoorAds.ts)",
+ "triangles": 176480,
+ "bytes": 3492272,
+ "files": [
+  {
+   "file": "inside-terrace.glb",
+   "bytes": 883464,
+   "sha256": "1f8d73ed41a6b8029d6e6e358e1d725781061e2561dc16e8116b80eae15ed374",
+   "triangles": 45206,
+   "nodes": {
+    "bowl.mesh": 100,
+    "bowl.trim": 19316,
+    "far.trim": 8868,
+    "masts.lamp": 840,
+    "masts.trim": 2152,
+    "own-family.trim": 2840,
+    "own-ultras.mesh": 44,
+    "own-ultras.trim": 4462,
+    "south.trim": 1682,
+    "west.mesh": 36,
+    "west.trim": 4866
+   }
+  },
+  {
+   "file": "inside-seats.glb",
+   "bytes": 2373176,
+   "sha256": "a9a336637182318cdcfff181ef97dcf26c5409a1c6d0b57d60399f3910e50c3f",
+   "triangles": 118766,
+   "nodes": {
+    "bowl.mesh": 116,
+    "bowl.trim": 19296,
+    "bowl-late.trim": 9786,
+    "bowl-mix.trim": 9786,
+    "far.trim": 8868,
+    "masts.lamp": 840,
+    "masts.trim": 2152,
+    "own-family.trim": 3136,
+    "own-family-late.trim": 2376,
+    "own-family-mix.trim": 2376,
+    "own-ultras.mesh": 44,
+    "own-ultras.trim": 4462,
+    "own-ultras-late.trim": 3432,
+    "own-ultras-mix.trim": 3432,
+    "roof-north.lamp": 204,
+    "roof-north.trim": 16696,
+    "roof-south.lamp": 204,
+    "roof-south.trim": 16400,
+    "south.trim": 1978,
+    "south-late.trim": 1482,
+    "south-mix.trim": 1482,
+    "west.mesh": 36,
+    "west.trim": 4866,
+    "west-late.trim": 2658,
+    "west-mix.trim": 2658
+   }
+  },
+  {
+   "file": "outside.glb",
+   "bytes": 235632,
+   "sha256": "38dd4e63032d6db35d0d72f2619e7475c0e385f617829ccb2d808b3fbbd9dd34",
+   "triangles": 12508,
+   "nodes": {
+    "deck-late.trim": 264,
+    "deck-mix.trim": 264,
+    "deck-terrace.trim": 264,
+    "masts.lamp": 840,
+    "masts.trim": 2152,
+    "roof.trim": 3890,
+    "shell.lamp": 168,
+    "shell.trim": 4666
+   }
+  }
+ ]
+}

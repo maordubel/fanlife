@@ -57,6 +57,15 @@ export const CHECK_INS: readonly CheckIn[] = [
   ci('efi-maybe', 'efi', 'efi-promise', 'maybe', '“If I can.” I know what that means. It means you’re honest. Come if you can.'),
   ci('efi-stack', 'efi', 'efi-checked', 'stack', 'You stacked chairs with me instead of explaining. That was the best explanation.'),
   ci('efi-was', 'efi', 'efi-checked', 'excuse', 'No money, no way. I know. Next time, tell me before. I’d have found a way with you.'),
+  // REBELLION: what he lit, what he left, and who noticed (rebel.ts)
+  ci('smk-mate', 'mate', 'smk-match', 'drag', 'I found the matchbox in my jacket. One burnt match. I’m keeping it. That was a terrible cigarette.', {wait: 6}),
+  ci('smk-mate-blow', 'mate', 'smk-match', 'blow', 'You owe me a match. I’m not joking. One match. I counted.', {wait: 3}),
+  ci('smk-dad', 'dad', 'smk-chair', 'drawer', 'I went into the drawer for a ticket. It’s still there. You’re still winning.', {wait: 8}),
+  ci('smk-dad-own', 'dad', 'smk-chair', 'own', 'I heard you on the stairs last night. I knew which floor you were on.', {wait: 10}),
+  ci('smk-winger', 'pl-winger', 'smk-lap', 'bin', 'Second corner flag. I’ll be there on Thursday. Bring your legs and the rest of you.', {wait: 2}),
+  ci('smk-efi', 'efi', 'smk-row', 'last', 'A year today. I still have your packet. It has gone brown. Come and see what you didn’t smoke.', {wait: 40}),
+  ci('beer-dudu', 'crowd-dudu', 'beer-crate', 'keep-up', 'I wrote the second half down for you. Two goals. One of them good. Next time you see it yourself.', {wait: 2}),
+  ci('beer-yaron', 'yaron', 'beer-keys', 'drive', 'You were angry for a week. I counted. I would have stood there for two.', {wait: 2}),
   // KEREN: her songs, her night
   ci('ker-song', 'keren', 'keren-not-tell', 'song', 'You heard the song before the score. Nobody does that. I wrote another one. Want it before the next match?'),
   ci('ker-come', 'keren', 'keren-her-night', 'come', 'You came. You missed the match and you came. I played the last song looking at you.', {fond: 1}),

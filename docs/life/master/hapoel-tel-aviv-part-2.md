@@ -1,5 +1,808 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 34–41 (2012) · The last set `erez-last-set`
+
+*Conversation · with Erez (the set builder) · The workshop · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-erez, GX-ARC:payoff*
+
+**Open when:** after the conversation “Show the next one”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); warmth. A conversation that leaves something behind.
+- **Who wants what:** Erez: Credit for whoever finishes the edges no one sees.
+- **What changes:** You took down the old set, carefully. · Quick, good, and the old one gone. · Two young ones learned it.
+- **Playable action:** He chooses: Take the old one down with him, carefully / Just build the new one / Bring two young ones to learn it
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2012. Slate: on Yaavets · midday · 14:00 · 2012.
+- **Blocking:** Erez at The workshop: Stands on the cloth to steady it, which drives the photographer mad; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Erez and him, a two-shot at the hook. Close: on the turning point (“Last one I build. Hands. Help me take the old one down first — it’s b…”). Hold on Erez after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** A board from the old set
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Take the old one down with him, carefully → “Under the paint, the first coat. Your colours as a boy.” · Just build the new one → “Quick and good. The old one goes in a skip.” · Bring two young ones to learn it → Erez: “Now you’re talking.”
+- **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
+- **Contract (§4):** hook “Last one I build. Hands. Help me take the old one down first — it’s been up since you wer…” · need: Erez wants: Credit for whoever finishes the edges no one sees. · collision “Last one I build. Hands. Help me take the old one down first — it’s been up since you wer…” · approaches: 3 answers · play: the conversation · complication: Take the old one down with him, carefully / Just build the new one / Bring two young ones to learn it · payoff “Under the paint, the first coat. Your colours as a boy.” · aftermath: You took down the old set, carefully. · Quick, good, and the old one gone. · Two young ones learned it.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “You took down the old set, carefully.” Or: “Two young ones learned it.”*
+
+> **Erez:** *(warm)* “Last one I build. Hands. Help me take the old one down first — it’s been up since you were a boy.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Take the old one down with him, carefully** `down`
+  > *Under the paint, the first coat. Your colours as a boy.*
+  - **What stays:** “You took down the old set, carefully.” · later he is greeted: “He keeps a board of the old set by the door.”
+  - **Effects:** keeps “A board from the old set” in the Box · fondness +2 · trust +2
+
+- **Just build the new one** `build`
+  > *Quick and good. The old one goes in a skip.*
+  - **What stays:** “Quick, good, and the old one gone.” · later he is greeted: “He looks at the skip when you pass.”
+  - **Effects:** trust +1
+
+- **Bring two young ones to learn it** `young`
+  > **Erez:** “Now you’re talking.”
+  - **What stays:** “Two young ones learned it.” · later he is greeted: “He points at the two young ones, building.”
+  - **Effects:** fondness +2 · trust +2
+
+### Age 34–48 (2012) · The ones left behind `shani-left-behind`
+
+*Conversation · with Shani (the photographer on the trips) · Travel hub · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-shani, GX-ARC:payoff*
+
+**Open when:** after the conversation “My photo. Your sentence”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Shani: To photograph the ones left behind, from the side.
+- **What changes:** You stood with the ones left behind. · You found her the people. · You wouldn’t fake it. She knew.
+- **Playable action:** He chooses: Stand in it, with the ones who didn’t make it that day / Find her the people / “I was always there. It wouldn’t be true.”
+- **Establishing shot:** Wide on Travel hub (Elifelet on Simtat Shlush), midday, 14:00, 2012. Slate: Elifelet on Simtat Shlush · midday · 14:00 · 2012.
+- **Blocking:** Shani at Travel hub: Keeps a missed frame because someone touched the camera to help her; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Shani and him, a two-shot at the hook. Close: on the turning point (“Twenty years I’ve photographed the ones who were there. I want one of…”), and on every line the script marks close. Hold on Shani after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Stand in it, with the ones who didn’t make it that day → “A row of people who weren’t there, holding the stubs they never used.” · Find her the people → “You ring round. Six come. They bring the stubs.” · “I was always there. It wouldn’t be true.” → Shani: “Good. That’s why I asked you to help, not to pose.”
+- **Handoff back to gameplay:** the mini-game “One exposure”. Then control returns in the street at Travel hub.
+- **Contract (§4):** hook “Twenty years I’ve photographed the ones who were there. I want one of the ones who were l…” · need: Shani wants: To photograph the ones left behind, from the side. · collision “Twenty years I’ve photographed the ones who were there. I want one of the ones who were l…” · approaches: 3 answers · play: the conversation · complication: Stand in it, with the ones who didn’t make it that day / Find her the people / “I was always there. It wouldn’t be true.” · payoff “A row of people who weren’t there, holding the stubs they never used.” · aftermath: You stood with the ones left behind. · You found her the people. · You wouldn’t fake it. She knew.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “You stood with the ones left behind.” Or: “You wouldn’t fake it. She knew.”*
+
+> **Shani:** *(close)* “Twenty years I’ve photographed the ones who were there. I want one of the ones who were left behind. Will you stand in it?”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Stand in it, with the ones who didn’t make it that day** `stand` — only when after the conversation “My photo. Your sentence”
+  > *A row of people who weren’t there, holding the stubs they never used.*
+  - **What stays:** “You stood with the ones left behind.” · later he is greeted: “She hangs that one in her hall.”
+  - **Effects:** fondness +2 · trust +2
+  - **Mini-game:** “One exposure” (`one-exposure`) — Frame them all, then press. How: Slide up to widen the frame. Tap the shutter once. Move sideways to centre everyone. Drag up to zoom out. Wait for open eyes before taking the only photograph.
+    - clean: “Everyone in, the one at the edge too.”
+    - scrappy: “One head cut. She kept it.”
+    - missed: “Blurred. She called it honest.”
+
+- **Find her the people** `find`
+  > *You ring round. Six come. They bring the stubs.*
+  - **What stays:** “You found her the people.” · later he is greeted: “She sends you the print.”
+  - **Effects:** fondness +2 · trust +1
+
+- **“I was always there. It wouldn’t be true.”** `no`
+  > **Shani:** “Good. That’s why I asked you to help, not to pose.”
+  - **What stays:** “You wouldn’t fake it. She knew.” · later he is greeted: “She nods: true.”
+  - **Effects:** fondness +1 · trust +2
+
+### Age 34–48 (2012) · A promise, not a reminder `metuki-promise`
+
+*Conversation · with Metuki (the one with the list) · Travel hub · played once; a person offers at most one a week*
+
+*Source: GOLD-02:metuki, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#I03*
+
+**Open when:** after the conversation “This time you’re in it”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Metuki: For the list to serve the people in it.
+- **What changes:** You kept his place. A promise, not a reminder. · You asked, he said no, you kept your word. · You swapped him without asking. He went home.
+- **Playable action:** He chooses: Keep him in, and add another game for the guest / Ask him if he’d swap — and accept a no / Swap him without asking
+- **Establishing shot:** Wide on Travel hub (Elifelet on Simtat Shlush), midday, 14:00, 2012. Slate: Elifelet on Simtat Shlush · midday · 14:00 · 2012.
+- **Blocking:** Metuki at Travel hub: Folds the page in seating order; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Metuki and him, a two-shot at the hook. Close: on the turning point (“A guest wants to play. There’s one place.”), and on every line the script marks close. Hold on Metuki after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 2 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Keep him in, and add another game for the guest → Metuki: “Thanks for remembering.” · Ask him if he’d swap — and accept a no → Metuki: “I want to play today. I got ready for it.” · Swap him without asking → Metuki: “I’m going home. You sort out the arrangements.”
+- **Handoff back to gameplay:** the mini-game “Pass, one-two, shot”. Then control returns in the street at Travel hub.
+- **Contract (§4):** hook “I thought today I was in. You told me.” · need: Metuki wants: For the list to serve the people in it. · collision “A guest wants to play. There’s one place.” · approaches: 3 answers · play: the conversation · complication: Keep him in, and add another game for the guest / Ask him if he’d swap — and accept a no / Swap him without asking · payoff “Thanks for remembering.” · aftermath: You kept his place. A promise, not a reminder. · You asked, he said no, you kept your word. · You swapped him without asking. He went home.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “You kept his place. A promise, not a reminder.” Or “You swapped him without asking. He went home.”*
+
+> **Metuki:** *(close)* “I thought today I was in. You told me.”
+> *A guest wants to play. There’s one place.*
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Keep him in, and add another game for the guest** `keep`
+  > **Metuki:** “Thanks for remembering.”
+  > **Pogi:** “It was a promise, not a reminder.”
+  - **What stays:** “You kept his place. A promise, not a reminder.” · later he is greeted: “He brings two pairs of boots now, just in case.”
+  - **Effects:** fondness +3 · trust +3
+  - **Mini-game:** “Pass, one-two, shot” (`combo-two`) — Pass: swipe left. How: Swipe left, up, then right as each move lights. Wait for each cue. Swipe left to pass, up for the return, then right to shoot. There is only one chance per move.
+
+- **Ask him if he’d swap — and accept a no** `ask`
+  > **Metuki:** “I want to play today. I got ready for it.”
+  > *You keep what you agreed.*
+  - **What stays:** “You asked, he said no, you kept your word.” · later he is greeted: “He ticks something on his list: you asked.”
+  - **Effects:** fondness +1 · trust +2
+
+- **Swap him without asking** `swap`
+  > **Metuki:** “I’m going home. You sort out the arrangements.”
+  - **What stays:** “You swapped him without asking. He went home.” · later he is greeted: “He keeps his distance.”
+  - **Effects:** fondness -2 · trust -2
+
+### Age 34–48 (2012) · Not somebody’s boots `yevgeny-boots`
+
+*Conversation · with Yevgeny (the leader in the stand) · The ground · played once; a person offers at most one a week*
+
+*Source: GOLD-02:yevgeny, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#Y02*
+
+**Open when:** after the conversation “If I lead, I decide”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Yevgeny: Someone to tell him what the back row didn’t hear.
+- **What changes:** His way, agreed. It works. · Beside him, not in front. · He knew how you used to do it.
+- **Playable action:** He chooses: “Exactly.” / Offer to stand beside him the first month / Tell him how you used to do it
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2012. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2012.
+- **Blocking:** Yevgeny at The ground: Asks a friend to correct him backstage; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Yevgeny and him, a two-shot at the hook. Close: on the turning point (“I’m stepping into the role we agreed. Not into somebody’s boots.”), and on every line the script marks close. Hold on Yevgeny after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** “Exactly.” → “He runs the end his way. It is a little different. It works.” · Offer to stand beside him the first month → Yevgeny: “Beside. Not in front.” · Tell him how you used to do it → Yevgeny: “I know how you used to do it.”
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “I’m stepping into the role we agreed. Not into somebody’s boots.” · need: Yevgeny wants: Someone to tell him what the back row didn’t hear. · collision “I’m stepping into the role we agreed. Not into somebody’s boots.” · approaches: 3 answers · play: the conversation · complication: “Exactly.” / Offer to stand beside him the first month / Tell him how you used to do it · payoff “He runs the end his way. It is a little different. It works.” · aftermath: His way, agreed. It works. · Beside him, not in front. · He knew how you used to do it.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Whatever you say now, Yevgeny will bring it up again. Count on it.*
+
+> **Yevgeny:** *(close)* “I’m stepping into the role we agreed. Not into somebody’s boots.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **“Exactly.”** `yes` — only when after the conversation “If I lead, I decide”
+  > *He runs the end his way. It is a little different. It works.*
+  - **What stays:** “His way, agreed. It works.” · later he is greeted: “He lifts the megaphone an inch: his way.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Offer to stand beside him the first month** `help`
+  > **Yevgeny:** “Beside. Not in front.”
+  - **What stays:** “Beside him, not in front.” · later he is greeted: “He makes room beside him.”
+  - **Effects:** fondness +2 · trust +1
+
+- **Tell him how you used to do it** `advice`
+  > **Yevgeny:** “I know how you used to do it.”
+  - **What stays:** “He knew how you used to do it.” · later he is greeted: “He listens politely.”
+  - **Effects:** remembered only
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `yev-help` · Yevgeny · after “help”: “First month done. You stood there the whole time and said nothing. That was the help.”
+
+### Age 34–36 (2012) · Three cups and the same promise `w-n01`
+
+*THE WORKER conversation · with Dad · Home · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#N01, the-worker:docs/life/SCREENPLAY-2000-2026.md#N01*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. One of THE WORKER’s conversations.
+- **Who wants what:** Dad gives it: “Another final.”
+- **What changes:** Something for the Box · You were there. · They will remember it · You lived it at home. · You caught it late.
+- **Playable action:** He chooses: Pick a game and sort the house out in advance / Watch with Kobi and keep another evening for my own life / Skip the watching and keep another commitment
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), afternoon, 16:50, 2012. Slate: on Shalom Aleichem · afternoon · 16:50 · 2012.
+- **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“And there’s also Friday dinner. That still needs notice.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** Cups memory
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 4 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Pick a game and sort the house out in advance → Rachel: “You’re saying it now, so we can manage.” · Watch with Kobi and keep another evening for my own life → Dad: “We’ve already got a regular spot.” · Skip the watching and keep another commitment → Rachel: “I don’t need you to prove anything.”
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Another final.” · need: Dad asks it · collision “And there’s also Friday dinner. That still needs notice.” · approaches: 3 answers · play: the conversation · complication: Pick a game and sort the house out in advance / Watch with Kobi and keep another evening for my own life / Skip the watching and keep another commitment · payoff “You’re saying it now, so we can manage.” · aftermath: Something for the Box · You were there. · They will remember it · You lived it at home. · You caught it late.
+
+**The scene, word for word**
+
+> **HOOK (the-night):** *The result is already written down somewhere. Where you are when it happens is not.*
+
+> **Dad:** “Another final.”
+> **Pogi:** “You say it like it’s a special offer.”
+> **Dad:** “I say it because once there weren’t any.”
+> **Rachel:** “And there’s also Friday dinner. That still needs notice.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Pick a game and sort the house out in advance** `1`
+  > **Rachel:** “You’re saying it now, so we can manage.”
+  > **Pogi:** “I’m writing that sentence down.”
+  - **What stays:** “Something for the Box · You were there.”
+  - **Effects:** keeps “Cups memory” in the Box · he lived the night: inside
+
+- **Watch with Kobi and keep another evening for my own life** `2`
+  > **Dad:** “We’ve already got a regular spot.”
+  > **Pogi:** “On your sofa or mine?”
+  > **Dad:** “Don’t rush the transfer of ownership.”
+  - **What stays:** “They will remember it · You lived it at home.”
+  - **Effects:** fondness +1 · he lived the night: home
+
+- **Skip the watching and keep another commitment** `3`
+  > **Rachel:** “I don’t need you to prove anything.”
+  > **Pogi:** “I’m not proving. I want to be here.”
+  - **What stays:** “You caught it late.”
+  - **Effects:** the life remembers `w:cups2012` = personal_priority · he lived the night: late
+
+**The night it belongs to:** “Three cups and the same promise” (`w-n01`) — a personal chapter on this club (no READY row): no date, no score.
+- **YouTube:** no recorded link.
+
+### Age 34–36 (2012) · Five years and a few keys `w-n02`
+
+*THE WORKER conversation · with Efi (the older boy from the hall) · The workshop · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#N02, the-worker:docs/life/SCREENPLAY-2000-2026.md#N02*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Efi: The second the hall empties and you hear only soles.
+- **What changes:** They will remember it · Something for the Box. · Your choice. It stays with this life.
+- **Playable action:** He chooses: Celebrate with whoever worked with me along the way / Meet a new volunteer and show him how to join / Be happy from far away and listen to Efi
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2012. Slate: on Yaavets · midday · 14:00 · 2012.
+- **Blocking:** Efi at The workshop: Checks the work before he hands over a key; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Exactly.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** Basket photo · Basket received photo
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Celebrate with whoever worked with me along the way → Yosef: “Now we can say it held.” · Meet a new volunteer and show him how to join → Inbal: “Don’t tell him about the old days for an hour.” · Be happy from far away and listen to Efi → Efi: “You should see the faces here.”
+- **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
+- **Contract (§4):** hook “Remember the start?” · need: Efi wants: The second the hall empties and you hear only soles. · collision “Exactly.” · approaches: 3 answers · play: the conversation · complication: Celebrate with whoever worked with me along the way / Meet a new volunteer and show him how to join / Be happy from far away and listen to Efi · payoff “Now we can say it held.” · aftermath: They will remember it · Something for the Box. · Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “They will remember it · Something for the Box.” Or: “They will remember it · Something for the Box.”*
+
+> **Efi:** “Remember the start?”
+> **Yosef:** “Wait, everyone remembers a different start.”
+> **Shachor:** “I remember who gave back a key.”
+> **Pogi:** “You’re never letting that go?”
+> **Shachor:** “Exactly.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Celebrate with whoever worked with me along the way** `1`
+  > **Yosef:** “Now we can say it held.”
+  > **Pogi:** “And now?”
+  > **Yosef:** “Now it has to hold tomorrow too.”
+  - **What stays:** “They will remember it · Something for the Box.”
+  - **Effects:** keeps “Basket photo” in the Box · reputation +1 · Yosef: fondness 1, trust 0
+
+- **Meet a new volunteer and show him how to join** `2`
+  > **Inbal:** “Don’t tell him about the old days for an hour.”
+  > **Pogi:** “Five minutes?”
+  > **Inbal:** “First give him a place.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** reputation +1
+
+- **Be happy from far away and listen to Efi** `3`
+  > **Efi:** “You should see the faces here.”
+  > **Pogi:** “Send one without your finger on the lens.”
+  - **What stays:** “They will remember it · Something for the Box.”
+  - **Effects:** keeps “Basket received photo” in the Box · fondness +1
+
+### Age 34–36 (2012) · “Owner” is a big word `w-n03`
+
+*THE WORKER conversation · with Freddy (the friend from the base) · The supporters’ café · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#N03, the-worker:docs/life/SCREENPLAY-2000-2026.md#N03*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Freddy: To win the argument — and, better, to have his mind changed.
+- **What changes:** Your choice. It stays with this life.
+- **Playable action:** He chooses: Check the document and prepare questions before deciding / Join a defined piece of community work / Stay a fan with no official role
+- **Establishing shot:** Wide on The supporters’ café (Gazoz Beach on Herbert Samuel), midday, 14:00, 2012. Slate: Gazoz Beach on Herbert Samuel · midday · 14:00 · 2012.
+- **Blocking:** Freddy at The supporters’ café: Draws a margin round every note he makes; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The supporters’ café (Gazoz Beach on Herbert Samuel) at 14:00. Medium: Freddy and him, a two-shot at the hook. Close: on the turning point (“First read what they’re offering you.”). Hold on Freddy after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Check the document and prepare questions before deciding → Freddy: “Now there’s a question someone can answer.” · Join a defined piece of community work → Yosef: “What are you taking on?” · Stay a fan with no official role → Freddy: “That’s a clear answer too.”
+- **Handoff back to gameplay:** Control returns in the street at The supporters’ café; the next person with something for him is marked.
+- **Contract (§4):** hook “So are we the owners?” · need: Freddy wants: To win the argument — and, better, to have his mind changed. · collision “First read what they’re offering you.” · approaches: 3 answers · play: the conversation · complication: Check the document and prepare questions before deciding / Join a defined piece of community work / Stay a fan with no official role · payoff “Now there’s a question someone can answer.” · aftermath: Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “Your choice. It stays with this life.” Or “Your choice. It stays with this life.”*
+
+> **Pogi:** “So are we the owners?”
+> **Freddy:** “Depends what you mean by “we” and by “owners”.”
+> **Ofir:** “He means we can sack a manager.”
+> **Freddy:** “Then start from the start.”
+> **Yosef:** “First read what they’re offering you.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Check the document and prepare questions before deciding** `1`
+  > **Freddy:** “Now there’s a question someone can answer.”
+  > **Pogi:** “Before, there was only shouting.”
+  > **Freddy:** “That has its place too. Not instead of a clause.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** remembered only
+
+- **Join a defined piece of community work** `2`
+  > **Yosef:** “What are you taking on?”
+  > **Pogi:** “One meeting. Without promising a whole year.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** reputation +1
+
+- **Stay a fan with no official role** `3`
+  > **Freddy:** “That’s a clear answer too.”
+  > **Pogi:** “I want to understand, not necessarily run it.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:governance2012` = observer
+
+### Age 34–46 (2012) · His first game `w-l07`
+
+*THE WORKER conversation · with Dad · Home · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#L07, the-worker:docs/life/SCREENPLAY-2000-2026.md#L07*
+
+**Open when:** is close to The little one.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Dad gives it: “Do we have to stay till the end?”
+- **What changes:** Something for the Box. · Your choice. It stays with this life. · Something left open. It will come back.
+- **Playable action:** He chooses: Agree we can leave, and listen to him as it happens / Watch at home first and decide together later / Say we have to stay, then hear that he doesn’t want to
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2012. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2012.
+- **Blocking:** Dad at Home; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“He doesn’t believe you. I understand him.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** Child first match memory
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Agree we can leave, and listen to him as it happens → The little one: “Then I want to try.” · Watch at home first and decide together later → The little one: “Can you talk here?” · Say we have to stay, then hear that he doesn’t want to → The little one: “Then I don’t want to come.”
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Do we have to stay till the end?” · need: Dad asks it · collision “He doesn’t believe you. I understand him.” · approaches: 3 answers · play: the conversation · complication: Agree we can leave, and listen to him as it happens / Watch at home first and decide together later / Say we have to stay, then hear that he doesn’t want to · payoff “Then I want to try.” · aftermath: Something for the Box. · Your choice. It stays with this life. · Something left open. It will come back.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “Something for the Box.” Or “Something left open. It will come back.”*
+
+> **The little one:** “Do we have to stay till the end?”
+> **Pogi:** “No.”
+> **The little one:** “Even if there’s a goal?”
+> **Pogi:** “Even then.”
+> **Dad:** “He doesn’t believe you. I understand him.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Agree we can leave, and listen to him as it happens** `1`
+  > **The little one:** “Then I want to try.”
+  > **Pogi:** “You tell me when it’s enough.”
+  - **What stays:** “Something for the Box.”
+  - **Effects:** the life remembers `w:child_first_match` = exit_agreed · keeps “Child first match memory” in the Box
+
+- **Watch at home first and decide together later** `2`
+  > **The little one:** “Can you talk here?”
+  > **Pogi:** “With us, you can there too. At home you hear better.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:child_first_match` = tv
+
+- **Say we have to stay, then hear that he doesn’t want to** `3`
+  > **The little one:** “Then I don’t want to come.”
+  > **Pogi:** “Fine. We won’t go like that.”
+  - **What stays:** “Something left open. It will come back.”
+  - **Effects:** the life remembers `w:child_first_match` = declined · the life remembers `open:child_felt_pressured`
+
+### Age 34–36 (2012) · Who opens when you don’t come `w-t02`
+
+*THE WORKER conversation · with Yevgeny (the leader in the stand) · The ground · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#T02, the-worker:docs/life/SCREENPLAY-2000-2026.md#T02*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Yevgeny: Someone to tell him what the back row didn’t hear.
+- **What changes:** Your choice. It stays with this life.
+- **Playable action:** He chooses: Give him authority and agree limits beforehand / Run a smaller role together / Give up the responsibility and hand it over before the event
+- **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2012. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2012.
+- **Blocking:** Yevgeny at The ground: Asks a friend to correct him backstage; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Yevgeny and him, a two-shot at the hook. Close: on the turning point (“Then that’s what we’re here for.”). Hold on Yevgeny after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Give him authority and agree limits beforehand → Yevgeny: “Now I know when to decide and when to ring.” · Run a smaller role together → Asaf: “Small and done beats big and waiting for you.” · Give up the responsibility and hand it over before the event → Yevgeny: “I’ll take it. Pass on the information.”
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “If you let me lead, I decide some of the things.” · need: Yevgeny wants: Someone to tell him what the back row didn’t hear. · collision “Then that’s what we’re here for.” · approaches: 3 answers · play: the conversation · complication: Give him authority and agree limits beforehand / Run a smaller role together / Give up the responsibility and hand it over before the event · payoff “Now I know when to decide and when to ring.” · aftermath: Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “Your choice. It stays with this life.” Or: “Your choice. It stays with this life.”*
+
+> **Yevgeny:** “If you let me lead, I decide some of the things.”
+> **Pogi:** “Of course.”
+> **Yevgeny:** “Even if it’s not exactly how you do it.”
+> **Pogi:** “That part I came a bit less ready for.”
+> **Asaf:** “Then that’s what we’re here for.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Give him authority and agree limits beforehand** `1`
+  > **Yevgeny:** “Now I know when to decide and when to ring.”
+  > **Pogi:** “And I know when not to interfere.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** reputation +1
+
+- **Run a smaller role together** `2`
+  > **Asaf:** “Small and done beats big and waiting for you.”
+  > **Pogi:** “Agreed.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** reputation +1
+
+- **Give up the responsibility and hand it over before the event** `3`
+  > **Yevgeny:** “I’ll take it. Pass on the information.”
+  > **Pogi:** “It’s all here.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:terrace_role` = former
+
+---
+
+## Age 35 · 2013
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 35 (2013) · Who did the work? `crowd-the-work`
+
+*Road scene · Adult · given by Batya (as Barry) at School · any day · 07:35 (morning)*
+
+**Open when:** not after “The Way Home”; any of: after “Who was cropped out?” / the road “Club archivist” is open / the road “Club archivist” is open / the road “Trusted witness” is open / the road “Trusted witness” is open / the road “Keeper of the keys” is open / the road “Keeper of the keys” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Batya gives it: “Two of them, one photo, whose name goes on it?”
+- **What changes:** reputation +1
+- **Playable action:** He plays “Who was there”: Everyone back where they stood. Before it: talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2013. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2013.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The caption is pencil. The memories disagree.”). During “Who was there” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Attach the checked names → no line: the aftermath card says it · Leave the gap honest → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Two of them, one photo, whose name goes on it?” · need: Batya asks it · collision “The caption is pencil. The memories disagree.” · approaches: 1 step in the first way · play: Who was there: Everyone back where they stood · complication: Attach the checked names / Leave the gap honest · payoff the aftermath card · aftermath: reputation +1
+
+**The offer**
+
+> **Batya:** “Two of them, one photo, whose name goes on it?”
+
+- If he comes back while it is open — Batya: “The hall. The photo.”
+- When it is done — Batya: “Credit is evidence.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Take the photo out of its sleeve** `the-sleeve`
+   1. Talk to Batya (Home): Batya: “Careful. The caption’s only pencil.”
+      - **Mini-game on this line:** “Who was there” (`who-was-there`) — Everyone back where they stood. How: Remember the faces. Tap a photo, then its place. Look carefully before they walk off. Put the photos below back where each one stood.
+   - **What this way changes:** nothing material
+
+2. **Hear both volunteers** `two-volunteers`
+   1. Talk to Ofir (The corner): Ofir: “I carried it. No, I did.”
+   2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+      - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Tap an item, then tap its matching pile. Check the details on the objects. Pick an item and tap a destination. You can also drag it there. Scene: Things on a table above two or three piles.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “The caption is pencil. The memories disagree.”
+
+- **Attach the checked names** `names` → the life remembers `script:CROWD.02:credit` = checked · the road “Club archivist” is open — opens: “Who did the work?” (crowd-the-work), “The argument on a ticket” (crowd-the-ticket)
+- **Leave the gap honest** `gap` → the life remembers `script:CROWD.02:credit` = gap
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Write what we know. Leave room for the rest.”
+
+**Aftermath**
+
+> A name where it’s proven, a gap where it isn’t.
+
+- **What is true afterwards, whatever he chose:** reputation +1
+
+### Age 35 (2013) · The name below the line `bus-below-the-line`
+
+*Road scene · Adult · given by Batya at School · any day · 07:35 (morning)*
+
+**Open when:** after “One vote you cannot cast”; the life remembers `script:BUS.05:mandate`; not after “Handed On”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Batya gives it: “Everything on the table. Sign or walk.”
+- **What changes:** reputation +1
+- **Playable action:** He plays “The loupe”: Find the odd seam. Before it: talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2013. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2013.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The clock on the wall says it closes soon.”). During “The loupe” the camera does not move: precision input.
+- **Important prop:** paper
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Sign → no line: the aftermath card says it · Walk away → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Everything on the table. Sign or walk.” · need: Batya asks it · collision “The clock on the wall says it closes soon.” · approaches: 1 step in the first way · play: The loupe: Find the odd seam · complication: Sign / Walk away · payoff the aftermath card · aftermath: reputation +1
+
+**The offer**
+
+> **Batya:** “Everything on the table. Sign or walk.”
+
+- If he comes back while it is open — Batya: “The meeting room.”
+- When it is done — Batya: “Two shots: the name, then the hands.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Check every proof on time** `on-time`
+   1. Talk to Batya (Home): Batya: “Payroll. Funds apart. Floor. Record. Mandate.”
+      - **Mini-game on this line:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot.
+   - **What this way changes:** nothing material
+
+2. **Bring the papers** `the-hands`
+   1. Fetch paper at Home — objective: “Take the papers”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “The clock on the wall says it closes soon.”
+
+- **Sign** `sign` → the life remembers `script:BUS.06:name` = signed · keeps “The boardroom key” in the Box
+- **Walk away** `decline` → the life remembers `script:BUS.06:name` = declined
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “The key to the room. Yours, in pencil.”
+
+**Aftermath**
+
+> In this telling, a name below the line. Only in this telling.
+
+- **What is true afterwards, whatever he chose:** reputation +1
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.bus-below-the-line.aftermath.decline`: “In this telling, the line stays empty. Only in this telling.”
+- `story.s.bus-below-the-line.end.decline`: “You left the pen. Nobody does.”
+
+### Age 35 (2013) · Three empty chairs `life-three-chairs`
+
+*Road scene · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Open when:** not after “Their Saturday”; any of: the life remembers `script:HOME.09:breach` / the road “A narrowed life” is open / the road “A narrowed life” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Dad gives it: “Three times now. Three chairs.”
+- **What changes:** Dad +1 (bond)
+- **Playable action:** He plays “Three windows”: Be in three places at once. Before it: talk to Dad.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2013. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2013.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A late shift, a missed meal, a missed lift.”). During “Three windows” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Accept company → no line: the aftermath card says it · Say what it cost them → no line: the aftermath card says it · Carry on as before → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “Three times now. Three chairs.” · need: Dad asks it · collision “A late shift, a missed meal, a missed lift.” · approaches: 1 step in the first way · play: Three windows: Be in three places at once · complication: Accept company / Say what it cost them / Carry on as before · payoff the aftermath card · aftermath: Dad +1 (bond)
+
+**The offer**
+
+> **Dad:** “Three times now. Three chairs.”
+
+- If he comes back while it is open — Dad: “Home. The table.”
+- When it is done — Dad: “Ring next time. Even if it’s to say no.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Look at the three chairs** `the-chairs`
+   1. Talk to Dad (Home): Dad: “I kept your seat. Three times.”
+      - **Mini-game opens here:** “Three windows” (`three-windows`) — Be in three places at once. How: Drag a wall. The wide room gets you. The rooms share one evening. Drag the wall between two, or tap a room: you go where it is widest. The others wait, and it shows. Hold a room and your friend goes there.
+   - **What this way changes:** nothing material
+
+2. **Face the friend who waited** `the-lift`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
+   2. Talk to Ofir (The corner): Ofir: “I waited an hour.”
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “A late shift, a missed meal, a missed lift.”
+
+- **Accept company** `company` → the life remembers `script:LIFE.03:help` = company · the life remembers `script:LIFE.03:turned` — opens: “The ordinary Tuesday” (life-tuesday) · the road “Rebuilding” is open — opens: “The second lid” (home-second-lid), “Two homes, one date” (street-two-homes)
+- **Say what it cost them** `acknowledge` → the life remembers `script:LIFE.03:help` = owned · the life remembers `script:LIFE.03:turned` — opens: “The ordinary Tuesday” (life-tuesday) · the road “Rebuilding” is open — opens: “The second lid” (home-second-lid), “Two homes, one date” (street-two-homes)
+- **Carry on as before** `continue` → the life remembers `script:LIFE.03:help` = unresolved · the road “A narrowed life” is open — opens: “Three empty chairs” (life-three-chairs)
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “I’m still here. That’s not nothing.”
+
+**Aftermath**
+
+> A week later the chair is still there. Nobody has put a coat on it.
+
+- **What is true afterwards, whatever he chose:** Dad +1 (bond)
+
+### Age 35–37 (2013) · Not the whole room keeps the same tempo `w-n04`
+
+*THE WORKER conversation · with Gur (the drummer of the band) · The workshop · played once; a person offers at most one a week · THE WORKER’s own canon, this club only*
+
+*Source: the-worker:lib/life/content/screenplay/scenes.json#N04, the-worker:docs/life/SCREENPLAY-2000-2026.md#N04*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). One of THE WORKER’s conversations.
+- **Who wants what:** Gur: The second when someone who never played comes in on time.
+- **What changes:** Something for the Box. · They will remember it. · Your choice. It stays with this life.
+- **Playable action:** He chooses: Help produce an evening and credit whoever made it / Stay and talk with Yonatan after rehearsal / Come and listen without taking on more work
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2013. Slate: on Yaavets · midday · 14:00 · 2013.
+- **Blocking:** Gur at The workshop: Holds the silence between two strikes; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Gur and him, a two-shot at the hook. Close: on the turning point (“First listen to each other. Then make noise.”). Hold on Gur after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** Rehearsal note
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Help produce an evening and credit whoever made it → Neta: “Write down who did what.” · Stay and talk with Yonatan after rehearsal → Yonatan: “Ten minutes without football?” · Come and listen without taking on more work → Melamed: “Listening is a skill too.”
+- **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
+- **Contract (§4):** hook “He came in early.” · need: Gur wants: The second when someone who never played comes in on time. · collision “First listen to each other. Then make noise.” · approaches: 3 answers · play: the conversation · complication: Help produce an evening and credit whoever made it / Stay and talk with Yonatan after rehearsal / Come and listen without taking on more work · payoff “Write down who did what.” · aftermath: Something for the Box. · They will remember it. · Your choice. It stays with this life.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “Something for the Box.” Or: “Your choice. It stays with this life.”*
+
+> **Gur:** “He came in early.”
+> **Yonatan:** “I’m the only one who came in on time.”
+> **Neta:** “Are you talking about the bar or about the derby?”
+> **Pogi:** “Do you have to choose here?”
+> **Melamed:** “First listen to each other. Then make noise.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Help produce an evening and credit whoever made it** `1`
+  > **Neta:** “Write down who did what.”
+  > **Pogi:** “I’m writing who brought cables too.”
+  > **Gur:** “Finally, a prize for my talent.”
+  - **What stays:** “Something for the Box.”
+  - **Effects:** keeps “Rehearsal note” in the Box
+
+- **Stay and talk with Yonatan after rehearsal** `2`
+  > **Yonatan:** “Ten minutes without football?”
+  > **Pogi:** “You start.”
+  > **Yonatan:** “I’ve got a song ready.”
+  > **Pogi:** “We said no football.”
+  - **What stays:** “They will remember it.”
+  - **Effects:** Yonatan: fondness 1, trust 0
+
+- **Come and listen without taking on more work** `3`
+  > **Melamed:** “Listening is a skill too.”
+  > **Pogi:** “Tell Amit that.”
+  - **What stays:** “Your choice. It stays with this life.”
+  - **Effects:** the life remembers `w:culture2013` = listener
+
+---
+
+## Age 36 · 2014
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 36 (2014) · It used to be here `f21-place`
+
+*Shared chapter · Adult · given by Rafi (as Barry) at The corner · any day · 14:00 (midday)*
+
+**Open when:** after “Someone missing from the picture”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A shared chapter of every life.
+- **Who wants what:** Rafi gives it: “The stop where we met is gone. There’s a new one. And there’s the old story.”
+- **What changes:** keeps “A map with one new mark” in the Box · the life remembers `script:F21:bench` = found (when the life remembers `script:F21:mark` = searched) · The little one +1 (bond)
+- **Playable action:** He plays “Cups on the café table”: Look at the goal you both saw. Before it: talk to Rafi → reach The corner.
+- **Establishing shot:** Wide on The corner (on Geula), midday, 14:00, 2014. Slate: on Geula · midday · 14:00 · 2014.
+- **Blocking:** Rafi at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Along the old stretch, not a single mark is left. Then, in the counci…”). During “Cups on the café table” the camera does not move: precision input.
+- **Important prop:** A map with one new mark
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Search it together → no line: the aftermath card says it · Show what you carry from then → no line: the aftermath card says it · Start something new here → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “The stop where we met is gone. There’s a new one. And there’s the old story.” · need: Rafi asks it · collision “Along the old stretch, not a single mark is left. Then, in the council yard: the green be…” · approaches: 2 steps in the first way · play: Cups on the café table: Look at the goal you both saw · complication: Search it together / Show what you carry from then / Start something new here · payoff the aftermath card · aftermath: keeps “A map with one new mark” in the Box · the life remembers `script:F21:bench` = found (when the life remembers `script:F21:mark` = searched) · The little one +1 (bond)
+
+**The offer**
+
+> **Rafi:** “The stop where we met is gone. There’s a new one. And there’s the old story.”
+
+- If he comes back while it is open — Rafi: “The corner. Where it used to be.”
+- When it is done — Rafi: “In pen. Let them try and move it now.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Listen to the old memory** `listen`
+   1. Talk to Rafi (Kiosk corner): Rafi: “Here. Right here. The bench was green.”
+   2. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Remember the cups. Put each one back. Use two taps or drag a cup to its original position. Watch for a nudge. Tap when the glasses line up or swipe down to walk away. Scene: A café table with cups, a salt shaker and a line drawn in spilt sugar. A rival fan leans in..
+   - **What this way changes:** the life remembers `script:F21:stop` = memory · Rafi +2 (bond)
+
+2. **Follow the new one** `follow`
+   1. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+   2. Talk to Ofir (The corner): Ofir: “The new stop’s over there. And the last one’s already moving. Run!”
+      - **Mini-game on this line:** “Run for the bus” (`last-bus`) — Run. Catch the bus before it goes. How: Hold to sprint. Let go to breathe. Hold to sprint; it costs breath, and a jog gives it back. Swipe or use the arrows to change lane, up to hop. Your friend may stop: go back for him or go on.
+   - **What this way changes:** the life remembers `script:F21:stop` = new · The little one +1 (bond)
+
+3. **Meet both, separately** `both`
+   1. Talk to Rafi (Kiosk corner): Rafi: “Here. Right here. The bench was green.”
+   2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
+      - **Mini-game opens here:** “Chalk on the table” (`chalk-goal`) — Look. Remember where they stood. How: Remember the positions. Put each piece back. Memorise the play. Once the pieces move below the pitch, tap one and tap its old position or drag it back. Scene: A kitchen table with a chalk goal. Four pieces wait in a row below it..
+   3. Go to The corner (on Geula) — objective: “To the corner”
+   - **What this way changes:** the life remembers `script:F21:stop` = both
+
+**The turn (told as it happens, after his first step)**
+
+> “Along the old stretch, not a single mark is left. Then, in the council yard: the green bench, tagged for scrap.”
+
+- **Search it together** `search` → the life remembers `script:F21:mark` = searched · Ofir +1 (bond) · The little one -1 (bond)
+- **Show what you carry from then** `show` → the life remembers `script:F21:mark` = shown · the life remembers `script:F21:held` = kept · The little one +1 (bond)
+- **Start something new here** `ritual` → the life remembers `script:F21:mark` = ritual · leans toward the maker life — opens: “The banner room” (bio-maker), “One letter out” (display-one-letter), “One wall” (home-red-wall), “The back row sings late” (crowd-sings-late), “Who holds the edge” (r-ter-s1) and 1 more · Rafi -1 (bond)
+
+**The last word (on the last step, asked by Ofir)**
+
+> “A child asks where you’ll all meet next time.”
+
+- **Take the new place** `accept` → the life remembers `script:F21:place` = new · The little one +1 (bond)
+- **Keep the old custom too** `old` → the life remembers `script:F21:place` = both
+- **Say you don’t know yet** `unsure` → the life remembers `script:F21:place` = open
+
+**The one last step every way ends on:** Talk to Rafi (Kiosk corner): Rafi: “Mark it on the map. Then it exists.”
+
+**Aftermath**
+
+> A map with one new mark on it, put there by you.
+
+- **What is true afterwards, whatever he chose:** keeps “A map with one new mark” in the Box · the life remembers `script:F21:bench` = found (when the life remembers `script:F21:mark` = searched) · The little one +1 (bond)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.f21-place`: “A new bus stop up the road. The old one left a clean square on the pavement.”
+
 ### Age 36 (2014) · The Passenger Seat `dads-last-away`
 
 *Chapter · Adult · given by Dad at The corner · matchday · 16:50 (afternoon)*

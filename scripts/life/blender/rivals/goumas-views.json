@@ -1,0 +1,8 @@
+{
+ "night": {"pos": [112, 13.3, 0], "yaw": -1.5708, "pitch": -0.09, "f": 0.75, "view": "family", "year": 1999},
+ "own": {"pos": [-91, 7.8, 2], "yaw": 1.5708, "pitch": -0.05, "f": 0.62, "view": "ultras", "year": 1989},
+ "seat": {"pos": [2, 7.8, 60], "yaw": 0, "pitch": -0.05, "f": 0.62, "view": "family", "year": 1999},
+ "deck": {"pos": [-20, 1.7, 14], "yaw": -1.75, "pitch": 0.06, "f": 0.8, "view": "family", "year": 1989},
+ "away": {"pos": [91, 7.8, 2], "yaw": -1.5708, "pitch": -0.03, "f": 0.62, "view": "visitors", "year": 1995},
+ "away-side": {"pos": [40, 9, -20], "yaw": 1.9, "pitch": -0.1, "f": 0.6, "view": "visitors", "year": 1995}
+}

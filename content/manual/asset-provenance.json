@@ -2703,9 +2703,63 @@
         "de-yellow"
       ],
       "confidence": 2,
-      "noteHe": "סדרת המוצרים הבדויים של עולם המשחק. נבנו בבלנדר ותוויותיהם צוירו בסקריפט, הכול במאגר. מוצרי המבוגרים (MAVRO, SUNNY) הם תפאורה בלבד: הילד לעולם לא מעשן ולא שותה.",
+      "noteHe": "סדרת המוצרים הבדויים של עולם המשחק. נבנו בבלנדר ותוויותיהם צוירו בסקריפט, הכול במאגר. מוצרי המבוגרים (MAVRO, SUNNY) הם תפאורה בלבד: לפני גיל 16 הדמות לא מעשנת ולא שותה.",
       "match": [
         "*.glb"
+      ]
+    },
+    {
+      "key": "life-leoforos",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/leoforos",
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "sourceTitle": "FanLife LIFE • Leoforos, modelled and baked in Blender by scripts/life/blender/leoforos/ (own geometry). The blocks seen over the rim follow OpenStreetMap footprints (© OpenStreetMap contributors, ODbL). Pictures were measured for place and shape only; none of their pixels is in the files.",
+      "treatment": [
+        "bake",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "אצטדיון לאופורוס, נמדד מתצלומים ונבנה בבלנדר מסקריפטים שבמאגר. הבניינים שמעבר לשפה לפי OpenStreetMap ברישיון ODbL. התצלומים שימשו למדידה בלבד.",
+      "match": [
+        "*.glb",
+        "manifest.json"
+      ]
+    },
+    {
+      "key": "life-goumas",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/goumas",
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "sourceTitle": "FanLife LIFE • Nikos Goumas (Nea Filadelfeia, 1979 to 2003), modelled and baked in Blender by scripts/life/blender/rivals/ (own geometry). The blocks seen over the rim follow OpenStreetMap (© OpenStreetMap contributors, ODbL). Pictures and published drawings were measured for place and shape only; none of their pixels is in the files.",
+      "treatment": [
+        "bake",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "אצטדיון ניקוס גומאס בנאה פילאדלפיה, נמדד ונבנה בבלנדר מסקריפטים שבמאגר. נתוני OpenStreetMap ברישיון ODbL. תצלומים שימשו למדידה בלבד.",
+      "match": [
+        "*.glb",
+        "manifest.json"
+      ]
+    },
+    {
+      "key": "life-karaiskakis",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/karaiskakis",
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "sourceTitle": "FanLife LIFE • Karaiskakis (as rebuilt in 2004), modelled and baked in Blender by scripts/life/blender/rivals/ (own geometry). The outline follows OpenStreetMap (© OpenStreetMap contributors, ODbL). Pictures and published drawings were measured for place and shape only; none of their pixels is in the files.",
+      "treatment": [
+        "bake",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "אצטדיון קראיסקאקיס של 2004, נמדד ונבנה בבלנדר מסקריפטים שבמאגר. נתוני OpenStreetMap ברישיון ODbL. תצלומים שימשו למדידה בלבד.",
+      "match": [
+        "*.glb",
+        "manifest.json"
       ]
     },
     {

@@ -3,6 +3,10 @@ import * as THREE from 'three'
 // Fractional changes in girth, never bone length. The same field dresses skin and sleeves.
 type Build = [arm: number, forearm: number, chest: number, waist: number, thigh: number]
 const fits: Record<string, Build> = {
+  // the sportsmen (castBook.ts pl-, bb-): shoulders and thighs of people who train, a waist to match
+  'cast:pl-winger':[.08,.07,.085,-.1,.13],'cast:pl-keeper':[.15,.11,.1,-.07,.11],'cast:pl-stopper':[.16,.13,.1,.07,.12],
+  'cast:bb-guard':[.08,.1,.075,-.1,.1],'cast:bb-centre':[.08,.13,.11,-.07,.12],'cast:bb-forward':[.05,.09,.085,-.12,.09],
+  'cast:bb-shooter':[.02,.05,.02,-.06,.09],
   'hta-kobi': [.04,.08,-.025,-.054,-.02],
   'hta-rachel': [-.01,-.02,.012,-.018,.015],
   'hta-kiosk': [.09,.11,.036,.055,.025],
@@ -47,7 +51,8 @@ export function fitCast(model: THREE.Object3D, id: string, cache: Map<THREE.Buff
     if(!position || !skinWeight || !skinIndex)return
     const axes=mesh.skeleton.bones.map((bone,i)=>{
       const part=bone.name.replace(/_[lr]$/,'')
-      const amount=part==='upperarm'?fit[0]:part==='lowerarm'?fit[1]:part==='spine_03'||part==='spine_02'?fit[2]:part==='spine_01'?fit[3]:part==='thigh'?fit[4]:0
+      const sleeve=name.startsWith('cast:')&&mesh.name.startsWith('Clothes')?1.9:1 // a sleeve grows more than the arm in it
+      const amount=part==='upperarm'?fit[0]*sleeve:part==='lowerarm'?fit[1]:part==='spine_03'||part==='spine_02'?fit[2]:part==='spine_01'?fit[3]:part==='thigh'?fit[4]:0
       if(!amount)return null
       const local=mesh.skeleton.boneInverses[i]!.clone().multiply(mesh.bindMatrix)
       return {local,back:local.clone().invert(),amount}

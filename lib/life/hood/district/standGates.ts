@@ -5,6 +5,7 @@
  * gate is behind a goal, at an end. Of the two long sides and the two ends, the ones on the side he comes from (the walk
  * to the ground, or the ground's door) are taken. Pure.
  */
+import {leoforosGate, leoforosPlace} from '../leoforos/street'
 import {groundWall} from './groundPlot'
 export type V = {x: number; z: number}
 export type StandGate = {x: number; z: number; /** the way he faces walking in (atan2(dx, dz), the sim's heading) */ ry: number; /** the half-width of the face along the wall, metres */ span: number}
@@ -39,6 +40,8 @@ export function groundPitch(shape: readonly V[], green: readonly {kind: string; 
 export const GROUND_SIDES: Readonly<Record<string, {family?: number; ultras?: number; source: string; confidence: 'high' | 'medium' | 'low'}>> = {
   'hapoel-tel-aviv': {family: 90, ultras: 0, confidence: 'medium',
     source: 'he.wikipedia אצטדיון בלומפילד, gate table (gates 13/1/2 west, 4/5, 7/8 east, 10/11; blocks numbered round the ground); maccabi-tlv.co.il stadium information (West: gates 1, 2/13; East: gates 7/8; South: sections 10 and 11). Gates 4/5 at the north end because sections 10 and 11 are on the southern side and west and east are sourced.'},
+  panathinaikos: {family: 180, ultras: 270, confidence: 'high',
+    source: 'the ground\'s own plan (Wikimedia Commons, Leoforos_Stadium_map): gates 13 and 14 on the west curve, 9 to 11 by Tsocha street, 2 to 4 on Alexandras avenue; el.wikipedia Στάδιο Απόστολος Νικολαΐδης. That his family sits by Tsocha street is the game\'s own choice (docs/life/leoforos-reference.md)'},
 }
 
 /** a compass bearing in the district's frame (`District.turn`, degrees): the unit way it points in the game's x, z */
@@ -95,7 +98,9 @@ export function districtGates(d: {streets?: Parameters<typeof groundWall>[0]['st
   if (!shape || shape.length < 4 || !door) return null
   const real = d.club ? GROUND_SIDES[d.club] : undefined, turn = d.turn
   const sides = real && turn != null ? {...(real.family != null ? {family: bearingIn(turn, real.family)} : {}), ...(real.ultras != null ? {ultras: bearingIn(turn, real.ultras)} : {})} : undefined
-  return standGates(shape, door, groundPitch(shape, d.green), sides)
+  const gates = standGates(shape, door, groundPitch(shape, d.green), sides), g = d.groundShape, leoforos = gates && d.club === 'panathinaikos' && g ? leoforosPlace(open(g)) : null
+  // Leoforos: Gate 13 is where the ground's own plan has it, on the west curve; the family stand's way in is Gate 10, under it
+  return gates && leoforos ? {...gates, ultras: {...gates.ultras, ...leoforosGate(leoforos, 13)}, family: {...gates.family, ...leoforosGate(leoforos, 10)}} : gates
 }
 
 /**

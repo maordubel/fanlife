@@ -19,7 +19,7 @@ export function adQuads(ads: readonly HungAd[] = HUNG_ADS) {
 }
 
 /** the sheet as this club hangs it: as printed, or in its one ink on the same paper */
-function inked(img: HTMLImageElement, ink: string | null): HTMLImageElement | HTMLCanvasElement {
+export function inked(img: HTMLImageElement, ink: string | null): HTMLImageElement | HTMLCanvasElement {
   if (!ink) return img
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height
   const x = c.getContext('2d'); if (!x) return img

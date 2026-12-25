@@ -8,7 +8,7 @@ import {dressHome} from '@/lib/life/rush-render/look/home'
 import {dressStand} from '@/lib/life/rush-render/look/stand'
 import {setRoomKitLoader} from '@/lib/life/rush-render/look/roomKit'
 import {homePlan, homeLens} from '@/lib/life/hood/places/home'
-import {standPlan} from '@/lib/life/hood/places/stand'
+import {rowY, rowZ, standPlan} from '@/lib/life/hood/places/stand'
 import {dressShop} from '@/lib/life/rush-render/look/shop'
 import {shopPlan, shopLens} from '@/lib/life/hood/places/shop'
 import {placesLook} from '@/lib/life/hood/places/worker'
@@ -58,10 +58,13 @@ if (room === 'home') {
   real = new Promise(r => setTimeout(() => r(true), 8000))
 } else {
   const plan = standPlan(0)
-  const st = dressStand({scene, plan, skin, lite, night: true, rnd: (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647 })(), keep, std, floor: m => m, banned: () => false, standView: () => (q.get('view') === 'family' ? 'family' : 'ultras')})
+  // `stand`: from his place on the steps, by day, in the year's own ground; `tunnel`: down the way in, by night
+  const steps = room === 'stand'
+  const st = dressStand({scene, plan, skin, lite, night: !steps, ...(steps ? {pilotClub: club, calendar: () => year} : {}), rnd: (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647 })(), keep, std, floor: m => m, banned: () => false, standView: () => (q.get('view') === 'family' ? 'family' : 'ultras')})
   const tl = new THREE.PointLight('#fff1dc', 20, 14, 1.4); tl.position.set(0, 3, plan.wallZ - 5); scene.add(tl)
   cam.fov = 60; cam.position.set(1.2, 1.65, plan.wallZ + 1.5); cam.lookAt(-0.3, 1.4, plan.wallZ - 11)
-  ;(window as unknown as {__tick: (t: number) => void}).__tick = t => st.update(t)
+  if (steps) { scene.background = new THREE.Color('#bcd3e6'); scene.add(new THREE.HemisphereLight('#dfe8f2', '#4a4036', 1.6)); key.intensity = 2; const row = Number(q.get('row') ?? 3); cam.position.set(0, rowY(plan, row) + 1.7, rowZ(plan, row)); cam.lookAt(0, plan.pitch.y + 2, (plan.pitch.z0 + plan.pitch.z1) / 2) }
+  ;(window as unknown as {__tick: (t: number) => void}).__tick = t => st.update(t, 0, cam.position.z, {x: cam.position.x, y: cam.position.y, z: cam.position.z})
   real = new Promise(r => setTimeout(() => r(true), 6000))
 }
 cam.aspect = W / H; cam.updateProjectionMatrix()

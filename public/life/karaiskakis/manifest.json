@@ -1,0 +1,38 @@
+{
+ "note": "Karaiskakis as rebuilt in 2004, modelled and baked in Blender by scripts/life/blender/rivals/ (README.md). The photographs were used to measure places and shapes; no pixel of one is here.",
+ "licence": "own geometry and bake; its pictures are old Bloomfield's sheet (public/life/bloomfield/manifest.json)",
+ "treatment": [
+  "bake",
+  "meshopt"
+ ],
+ "brands": "no real one: the boards are blank here; the game hangs its own invented products on them (lib/life/outdoorAds.ts)",
+ "triangles": 98096,
+ "bytes": 1951644,
+ "files": [
+  {
+   "file": "inside-seats.glb",
+   "bytes": 1951644,
+   "sha256": "9afd7b45765b6ccedf085bcf2b34e97bd4d563e0df43128daafd4ad4d25559cb",
+   "triangles": 98096,
+   "nodes": {
+    "bowl.mesh": 20,
+    "bowl.trim": 26636,
+    "bowl-mix.trim": 17244,
+    "east.trim": 3792,
+    "east-mix.trim": 3078,
+    "own-family.trim": 2960,
+    "own-family-mix.trim": 2376,
+    "own-ultras.trim": 3540,
+    "own-ultras-mix.trim": 3384,
+    "roof.lamp": 2040,
+    "roof.trim": 16484,
+    "screens.trim": 56,
+    "south.trim": 2776,
+    "south-mix.trim": 1800,
+    "trusses.trim": 5040,
+    "west.trim": 3792,
+    "west-mix.trim": 3078
+   }
+  }
+ ]
+}

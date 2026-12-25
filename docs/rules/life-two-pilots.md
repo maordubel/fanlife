@@ -7,3 +7,4 @@ The owner: "I don't understand why you are working on files of other clubs besid
 3. **Shared engine work is allowed** when the two pilots need it. Another club may feel it; it gets no words or art of its own from it.
 4. **Generated documents:** the canon ledger's pages and the master script are written and held to the code for the two pilots; `ledger.json`, the index the tests read, still lists every club. The other clubs' files stay as they are, and are rebuilt when their turn comes. The baseline check (no blocked node, no dangling read) still covers every club, so nothing breaks unseen.
 5. **After the approval** the clubs return to the list, and the same round is done for each of them.
+6. **One exception, on the owner's order of 25.12.2026:** the stadiums of AEK and Olympiacos are built already (rule life-rival-grounds). They are the pilots' away grounds first; nothing else of the two clubs changes.
