@@ -1,10 +1,11 @@
 # What the games remember and nobody asks about
 
-Written by `node --import tsx scripts/life/story/flags-unread.ts`. 117 of 158 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
+Written by `node --import tsx scripts/life/story/flags-unread.ts`. 119 of 161 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
 
 | Game file | Keys |
 |---|---|
 | `acts.ts` | `script:OPEN:mum-held` · `script:OPEN:touches` · `script:F01:pulls` · `script:F03:counted` · `script:F06:new` · `script:F06:doubles` · `script:F11:timetable` |
+| `aerial.ts` | `script:first-voice:end` · `script:first-voice:back` |
 | `arcs.ts` | `script:F09:raid` · `script:F15:drum` · `script:F21:guarantee` · `script:F22:crest` · `script:F22:leak` · `script:F22:kit` · `script:F22:badge` · `script:JOB:child` · `script:ARC:pile` · `script:ARC:leaflets` · `script:ARC:tournament` · `script:ARC:exhibit` · `script:ARC:gifted-shown` |
 | `ballback.ts` | `act:ball:good` · `act:ball:goal` |
 | `bible.ts` | `script:F05:chalk` · `script:F16:toast` · `script:F16:table` · `script:F07:ball` · `script:F07:fouls` · `script:F31:together` · `script:F10:way` · `script:F11:kid` · `script:F13:van` · `script:F13:dropped` · `script:F17:live` · `script:F17:steady` · `script:F27:pace` · `script:F27:called` · `script:F03:cuffs` · `script:F14:gave` · `script:F14:to` · `script:F26:encore` |

@@ -215,7 +215,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/bench` | bench, changing room | any | every club | 630 | 220 | 1.16 · 0.89 · 0.5 | HoodHost, adultQuestsB, flight +32 |
 | `props/binder` | binder | any | every club | 1759 | 194 | 0.58 · 0.02 · 0.2 | venueDress, homeStory |
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | venueDress, flat |
-| `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | venueDress, homeStory |
+| `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | engine, films, venueDress +1 |
 | `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, tables +14 |
 | `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory |
 | `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +47 |
@@ -232,7 +232,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/clay-pot` | clay, pot | any | every club | 2098 | 232 | 0.27 · 0.22 · 0.26 | **not named in code** |
 | `props/cleaner` | cleaner | any | every club | 1600 | 181 | 0.16 · 0.32 · 0.12 | home |
 | `props/clipboard` | clipboard | any | every club | 1600 | 150 | 0.23 · 0.04 · 0.34 | venue |
-| `props/clock` | clock | any | every club | 2107 | 256 | 0.32 · 0.32 · 0.05 | GlassShell, beats, callbackBeats +56 |
+| `props/clock` | clock | any | every club | 2107 | 256 | 0.32 · 0.32 · 0.05 | GlassShell, beats, callbackBeats +58 |
 | `props/coffee-table` | coffee, table | 1975–2002 | every club | 952 | 222 | 1.8 · 0.55 · 0.66 | venueDress, where, worker-talks.gen +2 |
 | `props/coffee-table-round` | coffee, table, round | 2003– | every club | 4044 | 286 | 1.3 · 0.49 · 1.3 | homeStory |
 | `props/covered-car` | covered, car | any | every club | 4577 | 395 | 1.79 · 1.41 · 4.35 | **not named in code** |
@@ -349,7 +349,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +16 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +181 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +183 |
 
 ## Grounds
 

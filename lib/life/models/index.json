@@ -6468,6 +6468,8 @@
    ],
    "source": "https://polyhaven.com/a/boombox",
    "usedIn": [
+    "lib/life/hood/paper/engine.ts",
+    "lib/life/hood/paper/films.ts",
     "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
@@ -7104,6 +7106,8 @@
     "lib/life/hood/district/sights.ts",
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/music.ts",
+    "lib/life/hood/paper/engine.ts",
+    "lib/life/hood/paper/films.ts",
     "lib/life/hood/places/venue.ts",
     "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
@@ -10701,6 +10705,8 @@
     "lib/life/hood/map/atlas.ts",
     "lib/life/hood/matchday.ts",
     "lib/life/hood/music.ts",
+    "lib/life/hood/paper/engine.ts",
+    "lib/life/hood/paper/films.ts",
     "lib/life/hood/places/fixtures.ts",
     "lib/life/hood/ready.ts",
     "lib/life/hood/scenes.ts",
