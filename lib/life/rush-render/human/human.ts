@@ -223,8 +223,10 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
  * thumb's side up). Read from the bones after the pose, so what he holds never floats beside him.
  */
 const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), g3 = new THREE.Vector3(), g4 = new THREE.Vector3()
-export function humanGrip(fig: THREE.Object3D | null | undefined, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3): boolean {
+export function humanGrip(fig: THREE.Object3D | null | undefined, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3): boolean {
   const h = humanOf(fig); if (!h?.model || !h.skinned) return false
+  // the crown of his head, and which way it is up: a hat goes where the head goes
+  if (side === 'h') { const hd = h.b.head; if (!hd) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); hd.getWorldPosition(at); axis.set(0, 1, 0); at.y += 0.115 * h.scale; return true }
   const bone = (n: string) => h.model!.getObjectByName(`${n}_${side}`), wrist = h.b[`hand_${side}`], mid = bone('middle_01'), tip = bone('middle_03'), index = bone('index_01'), pinky = bone('pinky_01')
   if (!wrist || !mid || !tip || !index || !pinky) return false
   h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
@@ -853,8 +855,8 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         // enter and leave the skinned body at two distances and hold it half a second (skinTier.ts): no flicker at the line
         const on = skinnedNext({was: h.skinned, slot: i < x.max || !!x.lite && !!h.lod && i < x.max + LIGHT_MORE, dist: h.tier!, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true; h.tierAt = clockNow }
-        // past LOD_BODY metres a phone draws his light body on the same bones (one draw, ~4k triangles) instead of the full one
-        if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && (i >= x.max - (h.lodOn ? 1 : 0) || d > LOD_BODY + (h.lodOn ? -0.6 : 0.6)) }
+        // (`whole`: a game's one far man keeps his own clothes) past LOD_BODY metres a phone draws his light body on the same bones (one draw, ~4k triangles) instead of the full one
+        if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && !h.root.userData.whole && (i >= x.max - (h.lodOn ? 1 : 0) || d > LOD_BODY + (h.lodOn ? -0.6 : 0.6)) }
         { const shown = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = bodyReach(h.o.height), !lensF.intersectsSphere(sb)))
           if (h.model) h.model.visible = shown && !(h.lod && h.lodOn)
           if (h.lod) h.lod.visible = shown && !!h.lodOn }

@@ -4,6 +4,7 @@
  * grain of old paint, drawn once for each colour on one small sheet. Its colour is the place's own (never yellow).
  */
 import * as THREE from 'three'
+import {painted} from './painted'
 
 export const LEAF_PAINTS = ['#46645b', '#6a3a30', '#435a70', '#5d4a3c'] as const
 /** a door's own paint, among those its club's picture may show (rule 95: no rival's colour on any door) */
@@ -14,8 +15,10 @@ export const leafPaint = (id: string, banned: (hex: string) => boolean = () => f
 export const LEAF = {glass: [0.17, 0.07, 0.66, 0.4], panels: [[0.17, 0.53, 0.66, 0.14], [0.17, 0.71, 0.66, 0.16]], kick: [0.06, 0.91, 0.88, 0.07]} as const
 
 export function leafTexture(paint: string, glazed: boolean): THREE.CanvasTexture {
-  const W = 256, H = 576, c = document.createElement('canvas'); c.width = W; c.height = H
-  const g = c.getContext('2d')!, tone = (k: number) => '#' + new THREE.Color(paint).multiplyScalar(k).getHexString()
+  return painted(256, 576, g => paintLeaf(g, paint, glazed))
+}
+function paintLeaf(g: CanvasRenderingContext2D, paint: string, glazed: boolean): void {
+  const W = 256, H = 576, tone = (k: number) => '#' + new THREE.Color(paint).multiplyScalar(k).getHexString()
   g.fillStyle = paint; g.fillRect(0, 0, W, H)
   // the brush, top to bottom
   for (let i = 0; i < 150; i++) { const x = (i * 97.3) % W, k = ((i * 53) % 17) / 17; g.fillStyle = k > 0.5 ? `rgba(255,255,255,${0.015 + k * 0.02})` : `rgba(0,0,0,${0.02 + k * 0.05})`; g.fillRect(x, (i * 211) % H - 120, 1 + (i % 3), 120 + (i * 71) % 300) }
@@ -31,5 +34,4 @@ export function leafTexture(paint: string, glazed: boolean): THREE.CanvasTexture
   { const [x, y, w, h] = [LEAF.kick[0] * W, LEAF.kick[1] * H, LEAF.kick[2] * W, LEAF.kick[3] * H], m = g.createLinearGradient(0, y, 0, y + h); m.addColorStop(0, '#a7aaad'); m.addColorStop(1, '#74777b'); g.fillStyle = m; g.fillRect(x, y, w, h); g.fillStyle = 'rgba(0,0,0,.16)'; for (let i = 0; i < 9; i++) g.fillRect(x + (i * 67) % w, y + (i * 13) % h, 26, 2) }
   // the edges take the dirt of hands and years
   const e = g.createLinearGradient(0, 0, W, 0); e.addColorStop(0, 'rgba(0,0,0,.3)'); e.addColorStop(0.05, 'rgba(0,0,0,0)'); e.addColorStop(0.95, 'rgba(0,0,0,0)'); e.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = e; g.fillRect(0, 0, W, H)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }

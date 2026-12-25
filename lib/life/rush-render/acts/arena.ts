@@ -45,7 +45,7 @@ export type Arena = {
   /** the act's own ground under his feet (the yard's slab), or null: the street's */
   floor(f: ArenaFrame): number | null
   /** after the bodies are posed: the flare, the ropes and the drum's stick go into the hands that hold them (`grip` reads a palm) */
-  hold(f: ArenaFrame, grip: (who: string, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3) => boolean): void
+  hold(f: ArenaFrame, grip: (who: string, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3) => boolean): void
   /** the act is being asked of him (story/call.ts): its set and its crowd are fetched while he answers; resolves with what is then to be warmed */
   soon(k: ArenaFrame['scene']['k']): Promise<THREE.Object3D | null>
   dispose(): void

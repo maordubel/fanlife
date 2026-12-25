@@ -24,6 +24,16 @@ describe('LIFE · the card queue: nothing piles up', () => {
     expect(ids(q, goes + CARD_SPEC.toast.exitMs)).toContain('c')
   })
 
+  it('the same words are never stacked on themselves, and may come back once they are gone', () => {
+    const say = (id: string): QCard<string> => ({...card(id, 'toast'), same: 'the corner dropped'})
+    let q = push(emptyQueue<string>(), say('a'), 0)
+    q = push(push(q, say('b'), 100), card('other', 'toast'), 100)
+    expect(ids(step(q, STAGGER_MS + 100), STAGGER_MS + 100)).toEqual(['a', 'other'])
+    const gone = CARD_SPEC.toast.enterMs + CARD_SPEC.toast.dwellMs! + CARD_SPEC.toast.exitMs + STAGGER_MS
+    const later = gone + CARD_SPEC.toast.exitMs + STAGGER_MS
+    expect(ids(step(push(step(q, gone), say('c'), gone), later), later)).toContain('c')
+  })
+
   it('one cause, one card: an id is never shown twice', () => {
     let q = push(emptyQueue<string>(), card('a', 'toast'), 0)
     q = push(q, card('a', 'toast'), 10)

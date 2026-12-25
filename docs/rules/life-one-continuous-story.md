@@ -7,5 +7,5 @@
 - The choice is how the player leaves an action, never an answer button. Being caught goes on into a scene and never to a retry screen.
 - The big one, the debt and the envelope are invented (GOLD EXTRA). They never touch a match, a date, a result or a real person, and no invented person is to blame for a real event.
 - Any change to the script passes `node docs/life/direction/universal/check.mjs`.
-- **Not yet approved:** the hooligan life as written ("a little more" than the current rules allow). Until the owner says yes, the current rules hold in the game.
+- **The hooligan's life was approved on 25.12.2026**, with its limits: [life-hooligan-life](life-hooligan-life.md).
 - Build order: chapters 5 and 6 first, as in the script's README.

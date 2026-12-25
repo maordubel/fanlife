@@ -13,6 +13,7 @@ import {drawTurn} from './turn'
 import {drawPanes} from './panes'
 import {drawFace} from './face'
 import {drawFlight} from './flight'
+import {drawSquare} from './square'
 import {drawAerial} from './aerial'
 
 export type PictureKit = {
@@ -39,10 +40,10 @@ export type ActPicture = {
   /** the end is far off or he stands on its steps: he is as high as the act says */
   steps?: boolean
 }
-const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, aerial: drawAerial}
+const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, square: drawSquare, aerial: drawAerial}
 export const isPlug = (k: string): k is PlugKind => k in MAKE
 /**
- * A picture is built the first time its act is asked for, never at the street's opening: together the seven hold more
+ * A picture is built the first time its act is asked for, never at the street's opening: together they hold more
  * geometry than every other act (12.6 of 14.8 MB on a phone), and most lives open one or none of them on a given evening.
  * Until then its place in the scene is an empty group.
  */

@@ -4,6 +4,7 @@
  * painted on them is `signArt.ts`. One picture and one mesh a place: the board's face and both faces of the blade share it.
  */
 import * as THREE from 'three'
+import {painted} from './painted'
 import {FANLIFE_LOGO} from '@/lib/brand/logos'
 import {emblemAt, paintSeal, paintSign, SHINES, SIGN, type SignInk} from './signArt'
 
@@ -21,12 +22,12 @@ const mark = (src: string) => { let m = marks.get(src); if (!m) { m = new Promis
 
 /** the sign's picture; our roundel is stamped on it the moment it has loaded */
 export function signPicture(id: string, name: string, ink: SignInk): THREE.CanvasTexture {
-  const c = document.createElement('canvas'); c.width = SIGN.w; c.height = SIGN.h
-  const g = c.getContext('2d')!; paintSign(g, id, name, ink)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
-  if (typeof Image !== 'undefined') void mark(id === 'fanlife_store' ? FANLIFE_LOGO[512] : FANLIFE_LOGO.mono).then(i => { if (!i) return
-    if (id === 'fanlife_store') { const e = emblemAt(name); g.drawImage(i, e.x - SIGN.emblem, e.y - SIGN.emblem, SIGN.emblem * 2, SIGN.emblem * 2) } else paintSeal(g, name, i)
-    t.needsUpdate = true })
+  let seal: HTMLImageElement | null = null
+  const t = painted(SIGN.w, SIGN.h, g => {
+    paintSign(g, id, name, ink); if (!seal) return
+    if (id === 'fanlife_store') { const e = emblemAt(name); g.drawImage(seal, e.x - SIGN.emblem, e.y - SIGN.emblem, SIGN.emblem * 2, SIGN.emblem * 2) } else paintSeal(g, name, seal)
+  }, 8)
+  if (typeof Image !== 'undefined') void mark(id === 'fanlife_store' ? FANLIFE_LOGO[512] : FANLIFE_LOGO.mono).then(i => { if (i) { seal = i; t.needsUpdate = true } })
   return t
 }
 /** the round blade cut out of the same picture: the emblem on both of its faces */

@@ -36,7 +36,7 @@ export const STALE_MS = 9000
 /** at most this many things wait; the oldest small ones go first */
 export const WAIT_MAX = 8
 
-export type QCard<V = unknown> = {id: string; kind: CardKind; view: V; /** stays until dismissed, whatever its kind's dwell */ hold?: boolean}
+export type QCard<V = unknown> = {id: string; kind: CardKind; view: V; /** stays until dismissed, whatever its kind's dwell */ hold?: boolean; /** the words it says: while they are on the glass or waiting, they are not said a second time */ same?: string}
 export type Shown<V = unknown> = {card: QCard<V>; since: number; /** when its exit began (it is on its way out) */ leaving: number | null}
 export type CardQueue<V = unknown> = {shown: Shown<V>[]; waiting: {card: QCard<V>; at: number}[]; seen: readonly string[]; /** modals mounted outside the queue (a screen that is a card) */ outside: number}
 
@@ -47,6 +47,7 @@ const SEEN_MAX = 200
 /** one cause = one card: an id already seen is never shown again */
 export function push<V>(q: CardQueue<V>, card: QCard<V>, now: number): CardQueue<V> {
   if (q.seen.includes(card.id)) return q
+  if (card.same && (q.shown.some(s => s.leaving === null && s.card.same === card.same) || q.waiting.some(w => w.card.same === card.same))) return q
   const seen = [...q.seen, card.id].slice(-SEEN_MAX)
   let waiting = [...q.waiting, {card, at: now}]
   if (waiting.length > WAIT_MAX) {

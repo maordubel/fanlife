@@ -12,7 +12,7 @@
  * little on a slip (never under reduced motion), chalk, sparks and dust fly in the street, a sound and a buzz.
  */
 import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
-import {def3d, frameOf, lensNow, newAct3d, placeSaid, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {def3d, endsAt, frameOf, lensNow, newAct3d, placeSaid, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
 import type {ActCall, ArenaCam} from '@/lib/life/hood/acts3d/types'
 import {carryTilt, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {liveCue} from '@/lib/life/hood/acts/touchGuide'
@@ -59,6 +59,7 @@ import {thingOnCard} from '@/lib/life/hood/saidThing'
 import {KeepObject} from '../KeepObject'
 import css from './acts3d.module.css'
 import {actControl, controlValue, controlsNow, controlsOf} from '@/lib/life/hood/acts/controls'
+import {keyDown, keyUp} from '@/lib/life/hood/acts3d/keys'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -173,10 +174,12 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   // U35 on a keyboard: arrows or A step the aim, Space is held for the power and let go to strike
   useEffect(() => {
     const ctl = controlsOf(act); if (!ctl.length) return
-    const find = (k: string) => ctl.find(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase()))
+    // (two of an act's buttons may share a key: the one on the glass now is the one that is meant)
+    const find = (k: string) => { const all = ctl.filter(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase())), now = all.length > 1 ? controlsNow(st.current).map(c => c.id) : []; return all.find(c => now.includes(c.id)) ?? all[0] }
     const down = (e: KeyboardEvent) => { const k = st.current as KickS; if (k.kind === 'kick' && k.his && flow.phase === 'play' && !flow.paused && /^Arrow(Left|Right|Down)$/.test(e.key)) { e.preventDefault(); feel(dive(k, e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0), 'touch', null); return }
-      const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || st.current.done) return; e.preventDefault(); /* one touch is one press: a key held down does not play the wall */ if (e.repeat && (c.hold || st.current.kind === 'rally')) return; feel(actControl(st.current as never, c.id, true), 'touch', null) }
-    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); if (flow.paused) return feel(actControl(st.current as never, c.id, false), 'touch', null) }
+      const c = find(e.key), on = keyDown({phase: flow.phase, paused: flow.paused, done: st.current.done, known: !!c, repeat: e.repeat, presses: e.key === ' ' || e.key === 'Enter', /* one touch is one press: a key held down does not play the wall */ once: !!c?.hold || st.current.kind === 'rally' || !!plugOf(st.current.kind)})
+      if (on !== 'page') e.preventDefault(); if (c && on === 'game') feel(actControl(st.current as never, c.id, true), 'touch', null) }
+    const up = (e: KeyboardEvent) => { const c = find(e.key); if (keyUp({phase: flow.phase, paused: flow.paused, done: st.current.done, held: !!c?.hold}) !== 'game') return; e.preventDefault(); feel(actControl(st.current as never, c!.id, false), 'touch', null) }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
   }) // eslint-disable-line react-hooks/exhaustive-deps
@@ -210,8 +213,10 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   // a finger or a key let go while the game stands still is never heard: what was held is let go as it stops
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(()=>{if(flow.paused)letGo()},[flow.paused])
-  const end = (): {x: number; z: number} | null => { const f = frameRef.current; if (!f) return null; const a = f.anchor, h = f.hero.at; return {x: a.x + Math.sin(a.yaw) * h.v - Math.cos(a.yaw) * h.u, z: a.z + Math.cos(a.yaw) * h.v + Math.sin(a.yaw) * h.u} }
-  const retry = () => { st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
+  const end = (): {x: number; z: number} | null => { const f = frameRef.current; return f ? endsAt(st.current.kind, f.anchor, f.hero.at) : null }
+  /** what he already did stands: leaving in the middle of another go keeps the last one he finished */
+  const kept = useRef<ReturnType<typeof d.result> | null>(null)
+  const retry = () => { if (st.current.done) kept.current = d.result(st.current); st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
   const result = s.done ? d.result(s) : null
   const kind0 = s.kind
   const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: !!plugOf(kind0)?.none?.(s) || (kind0 === 'frisk' && (s as FriskS).found) || (kind0 === 'run' && (s as RunS).way === 'leave') || (kind0 === 'wake' && (s as WakeS).phase === 'caught') || (kind0 === 'sneak' && (s as SneakS).lost)} : null
@@ -259,7 +264,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
         playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={letGo} />}
         controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (!on && (cancelled || flow.paused)) { letGo(); return } if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
-        onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(d.result(s), end())}
+        onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(!s.done && kept.current ? kept.current : d.result(s), end())}
         hint={playing ? w(d.words(s).goal) : null} hintKey={d.words(s).goal} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />
       {/* the road rushing past: only as fast as he is */}
       {rush > 0.02 && <div className={css.rush} aria-hidden="true" style={{'--k': String(rush), '--a': `${Math.floor(life.current * 24) * 47 % 360}deg`} as CSSProperties} />}

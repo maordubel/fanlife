@@ -11,7 +11,7 @@ import {STORY_WORDS} from '@/lib/life/hood/story/words'
 describe('the turn of a mission', () => {
   it('every way leaves room for it: he is on the road when it comes', () => {
     const none: string[] = []
-    for (const m of MISSIONS) if (m.complication && !m.turnAfterGame) for (const a of m.approaches) {
+    for (const m of MISSIONS) if (m.complication && !m.turnAfterGame && !m.turnAtWhistle) for (const a of m.approaches) {
       if (a.steps.length + (m.converge && !a.stays ? 1 : 0) < 2) none.push(`${m.id}/${a.id}`)
     }
     expect(none).toEqual([])

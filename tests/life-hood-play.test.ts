@@ -2,12 +2,13 @@
  * LIFE · the hood — the PLAY ways (owner round, 30.11.2026): walking somebody's pace, a steady hand, and the table that
  * hosts them. Pure machines, deterministic; a play way has no clock, and its partial is a flag, never a mark against him.
  */
+import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {PACE, PACE_SPEED, canHand, paceArrive, paceClean, pacePress, paceStart, paceStep, type Pace, type PaceEvent} from '@/lib/life/hood/pace'
 import {HOLD, holdClean, holdGust, holdProgress, holdSet, holdStart, holdStep, type Hold, type HoldEvent} from '@/lib/life/hood/hold'
 import {MISSIONS, STORY_WORDS} from '@/lib/life/hood/story'
-import {CHALLENGES, CLEAN, PLAY_CLEAN, PLAY_PART, SLIP, clockOf, playWord} from '@/lib/life/hood/story/challenge/table'
-import type {PlayAsk} from '@/lib/life/hood/story/challenge/run'
+import {CHALLENGES, CLEAN, COUNTS_IT_IN, IN_THE_END, PLAY_CLEAN, PLAY_PART, SLIP, clockOf, playWord} from '@/lib/life/hood/story/challenge/table'
+import {playDone, playOwed, type ChallengeRun, type PlayAsk} from '@/lib/life/hood/story/challenge/run'
 import {COMPANION, carry, carryHome, carryTo, companionGap, companionSpeed, companionStart, companionStep, crossingAt, crossingsBetween} from '@/lib/life/hood/companion'
 import {glassEsc, glassBar, glassHold, glassLeave, glassMeter, glassPick, glassPress, glassSig, glassStart, glassStep, glassView, glassKeys, playBot, tripClean} from '@/lib/life/hood/playGlass'
 import type {ShirtEye} from '@/lib/life/hood/shirtEye'
@@ -230,5 +231,33 @@ describe('a pace never stalls at the place (audit 14.12, P0-02)', async () => {
     for (; steps < 400 && !g.result; steps++) g = glassStep(g, 0.1, {x: 0, z: -78, sprinting: false, places}).g
     expect(g.result).toBe('part')
     expect(steps * 0.1).toBeLessThanOrEqual(GLASS.catchUp + 0.5)
+  })
+})
+
+describe('the mission ends after its game, never instead of it (25.12.2026)', () => {
+  const level = {hood: {places: [{id: 'ground', x: 0, z: -80, r: 26}]}} as unknown as Parameters<typeof playOwed>[1]
+  const way = (k: string): ChallengeRun => ({key: k, c: CHALLENGES[k]!, asked: false, played: null} as unknown as ChallengeRun)
+  const at = {x: 0, z: -78}, far = {x: 0, z: -20}
+  it('a way whose last step is the place itself opens its game there, waits for it, and only then is over', () => {
+    for (const k of ['md05-kickoff/pitch', 'md08-goal/steady', 'md04-response/answer', 'md14-three-rows/match']) {
+      const ch = way(k)
+      expect(playOwed(ch, level, at, false), k).toBe('open'); ch.asked = true
+      expect(playOwed(ch, level, at, true), k).toBe('wait'); expect(playOwed(ch, level, far, true), k).toBe('wait')
+      playDone(ch, 'clean'); expect(playOwed(ch, level, at, false), k).toBeNull()
+    }
+  })
+  it('a game of the end is one of the ways that are played, at the ground, and never the turnstile’s', () => {
+    for (const k of IN_THE_END) { const c = CHALLENGES[k]; expect(c?.kind === 'play' && c.at === 'ground' && c.skill !== 'pace', k).toBe(true) }
+    // every hand played at the ground is on his step, but the one at the gate itself
+    expect(Object.entries(CHALLENGES).filter(([k, c]) => c.kind === 'play' && c.at === 'ground' && c.skill !== 'pace' && !IN_THE_END.has(k)).map(([k]) => k)).toEqual(['md01-turnstile/tuck'])
+    expect(IN_THE_END.has(COUNTS_IT_IN)).toBe(true)
+  })
+  it('the stand does not empty round him while he plays in it', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(/const stays = \(\) => [^\n]*pgStood\.current/.test(host)).toBe(true)
+  })
+  it('a walk ends with the walk, a glass he left is over, and nobody is asked somewhere else', () => {
+    expect(playOwed(way('md02-green/follow'), level, at, false)).toBeNull(); expect(playOwed(way('md05-kickoff/pitch'), level, far, false)).toBeNull(); expect(playOwed(null, level, at, false)).toBeNull()
+    const ch = way('md05-kickoff/pitch'); ch.asked = true; expect(playOwed(ch, level, at, false)).toBeNull()
   })
 })

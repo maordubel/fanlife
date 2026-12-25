@@ -85,6 +85,11 @@ const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   'know-in-time/phone-box': {kind: 'play', skill: 'tune', at: 'corner'},
   'first-away/pack-the-bag': {kind: 'spend', at: 'kiosk', offers: [{id: 'food', units: 1, effects: [{flag: 'feel:packed-food'}]}, {id: 'card', units: 1, effects: [{flag: 'feel:packed-card'}]}, {id: 'both', units: 2, effects: [{flag: 'feel:packed-both'}]}]},
   'the-end/paint-night': {kind: 'play', skill: 'hold', at: 'pitch', who: 'mate'},
+  // “hold steady and watch”: his scarf up, level, while the end jumps
+  'md08-goal/steady': {kind: 'play', skill: 'hold', at: 'ground', who: 'dad'},
+  // “watch the pitch”: the end counts the first ball in, and he is on it; “guess where the ball will go”: he calls the gap, on three
+  'md05-kickoff/pitch': {kind: 'play', skill: 'count', at: 'ground'},
+  'md06-run/zone': {kind: 'play', skill: 'count', at: 'ground', who: 'mate'}, 'md12-back/gap': {kind: 'play', skill: 'count', at: 'ground'},
   'the-same-step/early': {kind: 'play', skill: 'pace', at: 'ground', who: 'dad', slow: true},
   'the-room/the-fanzine': {kind: 'play', skill: 'eye', at: 'kiosk'},
   // on his own
@@ -141,6 +146,7 @@ export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
   'md01-turnstile/tuck': [{flag: 'script:MD01:snagged'}], 'md02-green/follow': [{flag: 'script:MD02:waited-at-top'}],
   'md04-response/answer': [{flag: 'script:MD04:early'}], 'md12-back/seat': [{flag: 'script:MD12:on-the-stairs'}],
   'md07-flag/lower': [{flag: 'script:MD07:drifted'}],
+  'md08-goal/steady': [{flag: 'script:MD08:scarf-dipped'}], 'md05-kickoff/pitch': [{flag: 'script:MD05:early'}], 'md06-run/zone': [{flag: 'script:MD06:called-late'}], 'md12-back/gap': [{flag: 'script:MD12:half-a-pitch'}],
   'md10-other-end/tempo': [{flag: 'script:MD10:lost-the-beat'}], 'md14-three-rows/match': [{flag: 'script:MD14:last-row-late'}],
   'md21-first-touch/space': [{flag: 'script:MD21:bobbled'}], 'md22-three-passes/space': [{flag: 'script:MD22:ran-long'}],
   'the-wall/kick-first': [{flag: 'story:end-of-the-row'}],
@@ -151,6 +157,13 @@ export const PLAY_PART: Readonly<Record<string, Effect[]>> = {
   'the-vote/count-hands': [{flag: 'story:hand-up-early'}],
   'handed-on/walk-it-with-them': [{bond: 'child', n: 1}],
 }
+/**
+ * Played standing in the end, never at the gate he came by (25.12.2026): the song, the count, the scarf, the goal. He is put on his step
+ * for it and given back where he stood (HoodHost `pgOpen`), as every game with a set of its own does (`acts3d/index.ts endsAt`).
+ */
+export const IN_THE_END: ReadonlySet<string> = new Set(['md04-response/answer', 'md05-kickoff/pitch', 'md06-run/zone', 'md07-flag/lower', 'md08-goal/steady', 'md10-other-end/tempo', 'md12-back/gap', 'md14-three-rows/match'])
+/** the count that ends in the first ball: the kick-off film follows it, once a matchday */
+export const COUNTS_IT_IN = 'md05-kickoff/pitch'
 /** what a PLAY way's clean ending adds on top of `CLEAN.play` */
 export const PLAY_CLEAN: Readonly<Record<string, Effect[]>> = {
   'the-wall/kick-first': [{flag: 'story:crew-saw-the-shot'}],

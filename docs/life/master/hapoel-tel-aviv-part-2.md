@@ -1047,7 +1047,7 @@
 
 3. **Head for the front rail** `rail`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
    2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** the life remembers `script:F28:first` = rail
 
@@ -3157,7 +3157,7 @@
 
 2. **Go down to the front alone** `front`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Tap two fans to swap them. Put kids in front. Arrange each column from shortest in front to tallest behind. Watch for late arrivals who block someone’s view. Scene: Terrace steps, tall and small people, the pitch beyond.
    2. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
    - **What this way changes:** the life remembers `script:F23:step` = front
 
@@ -4663,8 +4663,8 @@
 
 2. **Down by the fence** `the-fence`
    1. Go to The pitch (on HaRav Kook) — objective: “To the pitch”
+      - **Mini-game opens here:** “Sightlines” (`four-sightlines`) — Let every small one see. How: Tap two fans to swap them. Put kids in front. Arrange each column from shortest in front to tallest behind. Watch for late arrivals who block someone’s view. Scene: Terrace steps, tall and small people, the pitch beyond.
    2. Talk to Ofir (The corner): Ofir: “I’m not missing this.” He’s still in his work boots, running to catch you.”
-      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
    - **What this way changes:** The little one +1 (bond)
 
 3. **Ring them when you lose them** `ring-them`
@@ -4799,7 +4799,7 @@
 
 2. **Find your mate** `mate`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Steer through gaps toward the bus door. Drag toward an opening. Keep moving to the door. If the bus goes, swipe up for the other bus or wait for a taxi. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
    2. Talk to Ofir (The corner): Ofir: “Thought you’d never ask.”
    - **What this way changes:** Ofir +1 (bond)
 
@@ -5062,17 +5062,17 @@
 - **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A step on a road of his own.
 - **Who wants what:** Batya gives it: “New board, new gate. Some faces stayed.”
 - **What changes:** keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
-- **Playable action:** He plays “Twenty seconds live”: Keep the mic in the cue. Before it: reach The ground.
+- **Playable action:** He plays “The loupe”: Find the odd seam. Before it: reach The ground.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), the gold hour, 17:30, 2022. Slate: Bloomfield Stadium on Sheerit Israel · the gold hour · 17:30 · 2022.
 - **Blocking:** Batya at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The old gate is a wall now. A steward is watching. He knows your face.”). During “Twenty seconds live” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The old gate is a wall now. A steward is watching. He knows your face.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** What stayed
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
 - **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be a plain supporter → no line: the aftermath card says it · Take a new role, if asked → no line: the aftermath card says it · Stay at a distance → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “New board, new gate. Some faces stayed.” · need: Batya asks it · collision “The old gate is a wall now. A steward is watching. He knows your face.” · approaches: 1 step in the first way · play: Twenty seconds live: Keep the mic in the cue · complication: Be a plain supporter / Take a new role, if asked / Stay at a distance · payoff the aftermath card · aftermath: keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
+- **Contract (§4):** hook “New board, new gate. Some faces stayed.” · need: Batya asks it · collision “The old gate is a wall now. A steward is watching. He knows your face.” · approaches: 1 step in the first way · play: The loupe: Find the odd seam · complication: Be a plain supporter / Take a new role, if asked / Stay at a distance · payoff the aftermath card · aftermath: keeps “What stayed” in the Box · the life remembers `script:R-DIST:lived`
 
 **The offer**
 
@@ -5085,7 +5085,7 @@
 
 1. **Read the new board** `the-board`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “Twenty seconds live” (`touchline-mic`) — Keep the mic in the cue. How: Keep the microphone inside the target. Hold the mic steady, tap when the correct shirt number appears, then pull down to get the microphone back. Scene: A touchline, a producer counting down, a sub board lighting up numbers..
+      - **Mini-game opens here:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot. Scene: Old prints and a glass loupe on a table.
    - **What this way changes:** nothing material
 
 2. **Come in by the old gate** `the-gate`
@@ -10738,6 +10738,20 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.sneak-take`: “Don’t move…”
 - `story.act.cue.sneak-throw`: “Tap the ground to throw a stone”
 - `story.act.cue.sneak-under`: “Swipe down, under it!”
+- `story.act.cue.square-again`: “Breathe, and hold again”
+- `story.act.cue.square-back`: “He took one. Slide up”
+- `story.act.cue.square-calm`: “They are leaning in. Hold”
+- `story.act.cue.square-coat`: “His hand is in his coat. Hold”
+- `story.act.cue.square-fast`: “Too fast. Again, slower”
+- `story.act.cue.square-go`: “Let go, and walk home”
+- `story.act.cue.square-hat`: “Slide down: hat off”
+- `story.act.cue.square-light`: “Hold until the light changes”
+- `story.act.cue.square-look`: “Stop there. Let him look at you”
+- `story.act.cue.square-low`: “Slide down, slowly”
+- `story.act.cue.square-palm`: “His palm is up. Hold yours up”
+- `story.act.cue.square-sing`: “Hold: sing one line”
+- `story.act.cue.square-stand`: “Hold! Nobody moves”
+- `story.act.cue.square-step`: “Slide up: one step”
 - `story.act.cue.stall-cloth`: “Drag down from the top!”
 - `story.act.cue.stall-coin`: “Slide the coins over”
 - `story.act.cue.stall-good`: “Slide it across to them”
@@ -10798,6 +10812,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.derby-eve.touch`: “Left: drum. Right: horn.”
 - `story.act.derby-eve.verb`: “Wake”
 - `story.act.eye-level.cut.1`: “A small hand in yours”
+- `story.act.eye-level.cut.1.late`: “His hand, a minute ago”
 - `story.act.eye-level.cut.1.third`: “Somebody else’s city”
 - `story.act.eye-level.cut.2`: “His shoes. Remember them”
 - `story.act.eye-level.cut.2.third`: “His shoes: brown, as ever”
@@ -10915,6 +10930,22 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.tier.clean`: “Clean”
 - `story.act.tier.missed`: “Missed”
 - `story.act.tier.scrappy`: “Scrappy”
+- `story.act.two-minutes.cut.1`: “A hundred on each side”
+- `story.act.two-minutes.cut.1.line`: “Three boys and a tight scarf”
+- `story.act.two-minutes.cut.2`: “And you in the middle”
+- `story.act.two-minutes.cut.2.line`: “You know that row”
+- `story.act.two-minutes.detail`: “Say it with your hand and the man opposite says it back. Slide up for a step, hold for an open palm, slide down for your hat. Hurry, and both sides lean in.”
+- `story.act.two-minutes.detail.line`: “Slide down slowly: your hand goes down, and the hand beside it. Pull, and the scarf snaps tight. When all three are down, hold to sing a line, and see who comes in.”
+- `story.act.two-minutes.story.broke`: “The lamps went out and they all ran. You were asked questions until morning, and your name is on a list for two years.”
+- `story.act.two-minutes.story.home`: “Two hundred people went home. You never told anybody, and there was nobody to tell.”
+- `story.act.two-minutes.story.open`: “The gate opened. One of them stayed on the step, with a lip that had swollen. You sat down beside him.”
+- `story.act.two-minutes.story.stood`: “They stood there until the last whistle. You went in by the other gate.”
+- `story.act.two-minutes.title`: “Two minutes of quiet”
+- `story.act.two-minutes.title.line`: “Three lines”
+- `story.act.two-minutes.touch`: “Up: a step. Hold: stand. Down: hat off”
+- `story.act.two-minutes.touch.line`: “Slide down slowly. Then hold, and sing”
+- `story.act.two-minutes.verb`: “Walk out”
+- `story.act.two-minutes.verb.line`: “Take the end”
 
 ### `story.act3d`
 
@@ -11212,6 +11243,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.slow`: “Bell”
 - `story.act3d.call.softhump`: “Like a bed”
 - `story.act3d.call.sold`: “Sold out”
+- `story.act3d.call.square-answer`: “They answer”
+- `story.act3d.call.square-coat`: “An empty hand”
+- `story.act3d.call.square-stood`: “They stood”
 - `story.act3d.call.squeezed`: “Doors shut. Barely”
 - `story.act3d.call.stands`: “It stands!”
 - `story.act3d.call.station`: “You stopped”
@@ -11346,6 +11380,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.convoy-ride.market`: “Remember the way he told you”
 - `story.act3d.do.derby-eve`: “Wake the hotel, and be gone”
 - `story.act3d.do.eye-level`: “Find him before the match does”
+- `story.act3d.do.eye-level.late`: “Nobody goes home. Find him”
 - `story.act3d.do.eye-level.third`: “This time it is your father”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
@@ -11353,6 +11388,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.shelter-shift`: “Let the dog choose you”
 - `story.act3d.do.stall-shift`: “Sell the board before kick-off”
 - `story.act3d.do.swap-wall`: “Get the missing man off them”
+- `story.act3d.do.two-minutes`: “Get to the middle, and home”
+- `story.act3d.do.two-minutes.line`: “Lower the hands, open the gate”
+- `story.act3d.do.two-minutes.quiet`: “Get to the middle, and home”
 - `story.act3d.face.ctl.brow`: “Brow”
 - `story.act3d.face.ctl.let`: “Let it out”
 - `story.act3d.face.ctl.lids`: “Eyes”
@@ -11607,6 +11645,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.sneak.pyro`: “Two friends, two boxes, two torches”
 - `story.act3d.how.sneak.raid`: “Which door? Then in and out”
 - `story.act3d.how.sneak.slip`: “Near is quiet, far is loud”
+- `story.act3d.how.square`: “Up: a step. Hold: stand.”
+- `story.act3d.how.square.line`: “Slide down. Slowly.”
 - `story.act3d.how.stall`: “Slide it over the board”
 - `story.act3d.how.swap`: “Flick up, pull down”
 - `story.act3d.how.throng`: “Thumb into a gap, pull aside, hold”
@@ -11732,6 +11772,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.level.say.end.brought`: “Found him for you. This one’s on me.”
 - `story.act3d.level.say.end.eyes`: “I stood still. Like you.”
 - `story.act3d.level.say.end.eyes.hand`: “You took ages. Can we go in?”
+- `story.act3d.level.say.end.eyes.late`: “You took ages. Did you hear us?”
 - `story.act3d.level.say.end.stood`: “You stood still. Good boy.”
 - `story.act3d.level.say.end.sung`: “Did you hear? They sang my song!”
 - `story.act3d.level.say.end.whistle`: “Forty years I’ve been teaching you that.”
@@ -12020,6 +12061,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.score.hush`: “seconds of silence”
 - `story.act3d.score.level`: “Found”
 - `story.act3d.score.panes`: “you came”
+- `story.act3d.score.square`: “steps”
 - `story.act3d.score.throng`: “People passed”
 - `story.act3d.sneak.ctl.go`: “Now”
 - `story.act3d.sneak.ctl.throw`: “Throw”
@@ -12044,6 +12086,36 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.sneak.say.paint`: “White paint. Still wet.”
 - `story.act3d.sneak.say.pyro`: “Put it down slowly. Slowly!”
 - `story.act3d.sneak.say.walk`: “That’s you, son. Out we go.”
+- `story.act3d.square.ctl.hat`: “Hat off”
+- `story.act3d.square.ctl.low`: “Lower”
+- `story.act3d.square.ctl.palm`: “Palm”
+- `story.act3d.square.ctl.sing`: “Sing”
+- `story.act3d.square.ctl.step`: “Step”
+- `story.act3d.square.goal.answer`: “He says it back”
+- `story.act3d.square.goal.arm`: “Lower the hand beside you”
+- `story.act3d.square.goal.broke`: “They all run”
+- `story.act3d.square.goal.crash`: “Something broke. Stand”
+- `story.act3d.square.goal.hat`: “The middle”
+- `story.act3d.square.goal.his`: “His word. Say it back”
+- `story.act3d.square.goal.home`: “Everybody goes home”
+- `story.act3d.square.goal.light`: “Wait for the light”
+- `story.act3d.square.goal.mine`: “Your word”
+- `story.act3d.square.goal.open`: “They open”
+- `story.act3d.square.goal.pass`: “And the next one”
+- `story.act3d.square.goal.show`: “Nobody has moved yet”
+- `story.act3d.square.goal.sing`: “Sing, and see who comes in”
+- `story.act3d.square.goal.stood`: “They are still standing”
+- `story.act3d.square.hint`: “Up, hold, or down”
+- `story.act3d.square.hint-line`: “Down, slowly”
+- `story.act3d.square.say.answer`: “Want them to fear you, or answer you?”
+- `story.act3d.square.say.crash`: “Who threw that? Who?”
+- `story.act3d.square.say.go`: “One step. Let him answer.”
+- `story.act3d.square.say.home`: “Good night.”
+- `story.act3d.square.say.light`: “Who is that light for?”
+- `story.act3d.square.say.line`: “Nobody gets through here.”
+- `story.act3d.square.say.open`: “There. They answered.”
+- `story.act3d.square.say.stiff`: “Don’t pull me!”
+- `story.act3d.square.say.who`: “Who are you, anyway?”
 - `story.act3d.stall.ctl.cloth`: “The cloth”
 - `story.act3d.stall.ctl.serve`: “Serve the next one”
 - `story.act3d.stall.goal.change`: “Now the change, coin by coin”
@@ -12129,6 +12201,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.sneak.raid.chased`: “Out, with them behind you”
 - `story.act3d.stat.sneak.raid.quiet`: “In and out, not a sound”
 - `story.act3d.stat.sneak.slip`: “Past the torch”
+- `story.act3d.stat.square`: “[n] steps, and nobody ran”
+- `story.act3d.stat.square.broke`: “They all ran. You were still standing”
+- `story.act3d.stat.square.line`: “[n] pairs of hands came down”
 - `story.act3d.stat.stall`: “Served: [of] · in the tin: [n]”
 - `story.act3d.stat.stall.fined`: “Served: [of] · [n] left after the man in the coat”
 - `story.act3d.stat.swap`: “You took: [n] · gave: [of]”
@@ -12199,6 +12274,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.rope`: “Pull”
 - `story.act3d.tap.run`: “Run for me”
 - `story.act3d.tap.sneak`: “Follow your mate”
+- `story.act3d.tap.square`: “Say it with your hand”
 - `story.act3d.tap.stall`: “Serve”
 - `story.act3d.tap.swap`: “Next card”
 - `story.act3d.tap.throng`: “Next gap”
@@ -12709,6 +12785,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.turn-and-take.left`: “Somebody else turns them. He doesn’t know what they were holding.”
 - `story.call.act.turn-and-take.no`: “I can’t do this one”
 - `story.call.act.turn-and-take.yes`: “Give me the spanner”
+- `story.call.act.two-minutes.ask`: “Two crowds and nobody in the middle. Will you walk out?”
+- `story.call.act.two-minutes.left`: “You go home the long way round. You hear it from there.”
+- `story.call.act.two-minutes.no`: “Not me”
+- `story.call.act.two-minutes.yes`: “I’ll walk”
 - `story.call.act.who-was-there.ask`: “Where did each one stand? Do you remember?”
 - `story.call.act.who-was-there.left`: “Nobody says. One place in the picture stays a question.”
 - `story.call.act.who-was-there.no`: “Not any more”
@@ -13545,6 +13625,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.ultra.gear`: “The cloth you carried through the alley is patched now. It still goes up.”
 - `story.mem.ultra.raid.chased`: “That alley got a new shutter. You know exactly why.”
 - `story.mem.ultra.raid.quiet`: “They still argue about who left the storeroom open. Nobody did.”
+- `story.mem.ultra.square.home`: “A man you don’t know lifts his hat to you across the street. You lift yours.”
+- `story.mem.ultra.square.line`: “A boy from the gate leads the song tonight. He leaves a gap for the answer.”
+- `story.mem.ultra.square.listed`: “The steward looks at a paper, then at you. Your name is still on it.”
+- `story.mem.ultra.square.stayed`: “Somebody else walked out there that night. He was nineteen.”
 
 ### `story.midweek`
 

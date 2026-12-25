@@ -99,6 +99,8 @@ export type Mission = {
   shared?: readonly string[]
   /** the turn speaks of the mission's game: it is asked once that game has been played (or refused), never before it */
   turnAfterGame?: true
+  /** the turn is said at the last whistle: it is asked when the match is over, before the end, and never on the road there */
+  turnAtWhistle?: true
   /** the oldest he can be when it is still offered: its words are said to a child (none: it never closes) */
   until?: number
   /** the last word (the screenplay's third scene): asked on the last step, answered before the end; changes people,

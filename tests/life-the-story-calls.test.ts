@@ -1,7 +1,10 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {EARNED, CALL_NO, CALL_YES, LET_DOWN, TIRED_OF_ASKING, askKey, asksHim, callEffects, callKey, callScript, endCall, leadsIt, noFlag, roleOf, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
-import {applyEffects, newLife} from '@/lib/life/hood/story/director'
+import {OWED, OWED_TURN, OWED_ULTRA, askAgain, owed, owedCall, EARNED, CALL_NO, CALL_YES, LET_DOWN, TIRED_OF_ASKING, askKey, asksHim, callEffects, callKey, callScript, endCall, leadsIt, noFlag, roleOf, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
+import {recentOf} from '@/lib/life/hood/story/fresh-act'
+import {ultraFirst} from '@/lib/life/hood/story/ultras'
+import {accept, applyEffects, newLife} from '@/lib/life/hood/story/director'
+import {startAt} from '@/lib/life/hood/story/play'
 import {spread} from '@/scripts/life/story/way-acts'
 import {OWN_CALL, OWN_TWICE} from '@/lib/life/hood/story/call-words'
 import {actAfterSay} from '@/lib/life/hood/story/script'
@@ -21,10 +24,27 @@ const life = (flags: Record<string, string | number | boolean> = {}, age = 20): 
 const does = (s: StoryState, fx: Parameters<typeof applyEffects>[1]): StoryState => applyEffects(s, fx).state
 
 describe('the story calls', () => {
+  it('so do the terrace’s own question and the turn that opened a game; a life that owes neither is left as it was', () => {
+    const base = {'square:walked': true, 'acts:recent': 'coin-count two-minutes'}, u = askAgain({...base, [OWED_ULTRA]: 'f26-one-evening|line', 'ultra:f26-one-evening': 'yes', 'ultra:job:line': true})
+    expect(u.turn).toBe(false); expect(u.flags).toEqual({'square:walked': true, 'acts:recent': 'coin-count'})
+    const s = {...startAt('hapoel-tel-aviv', 'f26-one-evening'), age: 46}; expect(ultraFirst({id: 'f26-one-evening', way: 'come', giver: 'mate', state: {...s, flags: u.flags}, flares: false, recent: recentOf(u.flags)})).toBe('line')
+    const t = askAgain({'acts:recent': 'eye-level', [OWED_TURN]: true}); expect(t).toEqual({turn: true, flags: {}})
+    const same = {'acts:recent': 'eye-level', 'ultra:job:line': true}; expect(askAgain(same)).toEqual({turn: false, flags: same})
+  })
+  it('the question names the game: a wall of backs is his father’s bag, and a street that comes at him is not', () => {
+    const LEGS = askKey('through-crowd', 'md08-goal'), BUS = askKey('through-crowd', 'm10-rival-bus'); expect(LEGS).toBe(askKey('through-crowd', 'md12-back')); expect(BUS).not.toBe(LEGS); expect(BUS.endsWith('2')).toBe(true)
+  })
+  it('a page closed in the middle of a game finds the same question waiting, and nobody else’s', () => {
+    const st = (flags: Record<string, string>) => ({...startAt('hapoel-tel-aviv', 'm10-rival-bus'), flags}) as StoryState, own = {[OWED]: owed('m10-rival-bus', 'through-crowd')}
+    expect(owedCall(st(own), 'm10-rival-bus/crowd')).toEqual({mission: 'm10-rival-bus', act: 'through-crowd'})
+    expect(owedCall(st({...own, 'act:m10-rival-bus': 'left'}), 'm10-rival-bus/crowd')).toBeNull(); expect(owedCall(st({...own, 'act:m10-rival-bus': 'clean'}), 'm10-rival-bus/crowd')).toBeNull()
+    expect(owedCall(st(own), 'the-only-bus/board')).toBeNull(); expect(owedCall(st(own), null)).toBeNull(); expect(owedCall(st({}), 'm10-rival-bus/crowd')).toBeNull()
+    const s = startAt('hapoel-tel-aviv', 'm10-rival-bus'); expect(accept({...s, flags: {...s.flags, [OWED]: 'the-only-bus|straight-face'}}, 'm10-rival-bus', 'crowd').flags[OWED]).toBeUndefined()
+  })
   it('an act is opened only by an answer of his, never by a place', () => {
     const opens = Array.from(HOST.matchAll(/setAct\(([^)]*)\)/g), m => m[1]!).filter(a => a !== 'null').sort()
-    // the way he chose in the talk, which was his yes (`cl.act`, rule life-one-yes), yes to the call, the flare and the end's big night he said yes to (`u.job`; `j` is the playtest door), the cloth he has just drawn for the answer he gave and the act it was drawn for (`dp.then`), a drama's own answer, and the playtest door (`id`)
-    expect(opens).toEqual(['CLOTH_ROLL', 'GATE_FLARE', 'ULTRAS[j].act', 'ULTRAS[u.job].act', 'c.act', 'cl.act', 'dp.then', 'id', 'o.act'])
+    // the way he chose in the talk, which was his yes (`cl.act`, rule life-one-yes), yes to the call, the flare and the end's big night he said yes to (`u.job`; `j` is the playtest door), the cloth he has just drawn for the answer he gave and the act it was drawn for (`dp.then`), a drama's own answer, an answer that is itself the going (`ta`, call.ts → turnAct), and the playtest door (`id`)
+    expect(opens).toEqual(['CLOTH_ROLL', 'GATE_FLARE', 'ULTRAS[j].act', 'ULTRAS[u.job].act', 'c.act', 'cl.act', 'dp.then', 'id', 'o.act', 'ta'])
     expect(HOST).toMatch(/saidYes\(\{mission: cl\.mission, plan: playRef\.current\.plan\}\)[\s\S]{0,400}yes: true[\s\S]{0,60}setAct\(cl\.act\)/)
     expect(HOST).toMatch(/if \(u\.yes\)[^\n]*setAct\(ULTRAS\[u\.job\]\.act\)/)
     expect(HOST).toMatch(/if \(yes && c\)[^\n]*setAct\(c\.act\)/)
