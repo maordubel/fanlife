@@ -388,9 +388,19 @@ export const TURN_ON_THE_WAY: ReadonlySet<string> = new Set([
   'hta-cup-stall', // the queue is at the stall he is leaving
   'md18-way-out', // he loses his father in the push before he finds him by the lamp post
   'the-window/own-up', 'f03-window', 'organiser-shift/ask-her', 'cup-static/next-door', 'away-the-list/both-riders', 'fanzine-proof/show-the-proof',
-  'fanzine-letter/the-page', 'coach-rotate/the-shy-one', 'ata-the-window/whistle', 'loyal-taxi/the-cafe',
+  'fanzine-letter/the-page', 'fanzine-letter/the-letter', 'coach-rotate/the-shy-one', 'ata-the-window/whistle', 'loyal-taxi/the-cafe',
+  // he is still where the question finds him: at the gate, on the stairs, at the bell; the way's last step is what he does about it
+  'f06-envelope/buy', 'f20-picture/pose', 'f30-tickets/home', 'm06-double-knot/bolt', 'm09-wind/run', 'm09-wind/deputy', 'hall-small-to-sew/stencil',
+  'home-the-seat/move-a-step', 'doc-rebuild/shoes-and-ticket', 'kit-dry-top/the-peg', 'ul08-loud-one/repair', 'badge-duty/the-desk',
+  'aek-leaves-early/leave-with-him', 'oly-dont-throw/let-him', 'f10-way/stay', 'f15-trusted/later', 'f26-one-evening/not', 'm01-frequency/yard',
+  'm12-paycheck/dad', 'm22-dads-pace/the-cab', 'md12-back/seat', 'md15-last-stretch/early', 'ul01-wrong-song/move', 'ul05-banner/own-design', 'zri-the-coat',
+  // his way has a line that answers it already: asked as near to that line as it can be, until the way has a turn of its own (the script's)
+  'aek-other-room/now', 'aek-return-it/tear', 'oly-unfold/corridor', 'ata-dont-throw/unfold', 'stp-ink-runs/skip-letter', 'par-after-the-lead/rub-out',
+  'fen-busy-line/own-up', 'raj-stamp/by-hand', 'raj-after-a-loss/let-dad', 'raj-changed-hand/record', 'zri-through-the-window/ask', 'zri-which-cup/friend-shows',
+  'home-a-sentence/say-it-now', 'draw-the-window/the-holder', 'intl-scarf/the-shift-lead', 'r-story-s3/ask-someone', 'local-uni/ask', 'found-morning/trained-hand',
+  'r-comm-s3/open-the-tin', 'move-down/the-mates-sofa',
 ])
-/** the step after which a way's turn is asked, of the `steps` it has on the road (never before its game) */
+/** the step after which a way's turn is asked, of the `steps` the way is written with, its end counted (never before its game) */
 export function turnStep(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string, steps: number): number {
   const last = Math.max(0, steps - 2), early = TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(`${m.id}/${approachId}`)
   return Math.min(last, Math.max(opensAt(m, approachId) ?? 0, early ? last - 1 : last))

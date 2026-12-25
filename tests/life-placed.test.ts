@@ -71,7 +71,8 @@ describe('the six have a place in the story', () => {
     expect(wantsComplication(run(1, 2), at('no-ticket/ask-dad'))?.id).toBe('no-ticket')
     // he would not get on, and walks to the next one: he has not arrived anywhere yet, so nobody asks why he looks like that
     expect(wantsComplication(run(1, 3), at('the-only-bus/refuse'))).toBeNull(); expect(wantsComplication(run(2, 3), at('the-only-bus/refuse'))?.id).toBe('the-only-bus')
-    // the police line is on the road, before the wrong gate
+    // the police line is on the road, before the wrong gate (and inside the ground there is one step more, the rail: the same moment)
+    expect(wantsComplication(run(2, 6), at('the-promise/the-final'))).toBeNull(); expect(wantsComplication(run(3, 6), at('the-promise/the-final'))?.id).toBe('the-promise')
     expect(wantsComplication(run(3, 5), at('the-promise/the-final'))?.id).toBe('the-promise')
   })
   it('a turn written for the road is a real way of a real mission', () => {

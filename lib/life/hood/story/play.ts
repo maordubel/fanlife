@@ -21,7 +21,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
-import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, walkAway, waits} from './director'
+import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, walkAway, waits} from './director'
 import {cityStory} from '../district/direction'
 import {routeTo} from '../district'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
@@ -29,6 +29,7 @@ import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
 import {STORY_WORDS} from './words'
+import {FLARE_OUT} from './flare'
 import {turnStep} from './way-acts'
 import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
@@ -255,9 +256,9 @@ export function owesTurn(play: StoryPlay): Mission | null {
   return m?.turnAfterGame && m.complication && playedIt(m, play) ? m : null
 }
 
-/** `turnStep`, read once for a plan (the loop asks every frame) */
+/** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version. */
 const TURNS = new Map<string, number>()
-const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) TURNS.set(k, turnStep(m, plan.split('/')[1] ?? '', steps)); return TURNS.get(k)! }
+const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) { const way = plan.split('/')[1] ?? '', wrote = m.approaches.some(a => a.id === way) ? stepsOf(m, way).length : steps; TURNS.set(k, turnStep(m, way, Math.min(steps, wrote))) } return TURNS.get(k)! }
 
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */
 export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null {
@@ -385,8 +386,10 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   if (!play.plan) throw new Error('STORY_NOTHING_OPEN')
   const [id, approach] = play.plan.split('/') as [string, string]
   const mission = missionById(id)!
-  const out = resolve(play.state, play.choice ?? undefined)
-  const choice = mission.complication && !(mission.turnAfterGame && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
+  // (he was taken out with the flare before the question came: nobody answers it for him)
+  const unasked = !play.choice && play.state.flags[FLARE_OUT] === id
+  const out = resolve(play.state, play.choice ?? (unasked ? null : undefined))
+  const choice = mission.complication && !unasked && !(mission.turnAfterGame && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
   const next = newPlay(commitMatchday(out.state, mission, approach))
   syncOffers(run, sl, next)
