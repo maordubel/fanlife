@@ -16,6 +16,7 @@ import {storyNights, type ChosenNights} from '@/lib/life/hood/story/night'
 import {TRACKS, stationId} from '@/lib/life/hood/story/tracks'
 import {missionById} from '@/lib/life/hood/story/director'
 import {localNights} from './local-nights'
+import {radioMatch} from './radio-match'
 import {trackNights} from './tracks'
 import {WORKER_NIGHTS, workerNights} from './worker-nights'
 
@@ -47,7 +48,9 @@ const workerFootball = (club: string): Record<string, ArchiveRef> =>
  */
 export function lifeNights(view: ClubArchiveView, club: string, born: number | null, chosen: ChosenNights = {}, worker = true): LifeNights {
   const track = ownTrackNights(club), fixed = {...track, ...workerFootball(club)}
-  const life = storyNights(view, born, undefined, chosen, fixed, id => missionById(id)?.age, track)
+  const chapters = storyNights(view, born, undefined, chosen, fixed, id => missionById(id)?.age, track)
+  // the match on the kitchen radio, before any of them (`radio-match.ts`)
+  const life = {...chapters, ...radioMatch(view, club, born, {...chapters, ...fixed})}
   const locals = localNights(view, born, {...life, ...fixed})
   const all = {...life, ...locals, ...track, ...(worker ? workerNights(club) : {})}
   return {life, fixed, lived: all, all}

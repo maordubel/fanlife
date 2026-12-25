@@ -20,7 +20,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   'story.entry.stamp.full': 'Age {age} · {year} · {town}', 'story.entry.stamp.year': 'Age {age} · {year}', 'story.entry.stamp.town': 'Age {age} · {town}', 'story.entry.stamp.age': 'Age {age}',
   'story.entry.changed': 'What changed',
   // the bridge beats: why a chapter opens (a voice, a note, the phone, the paper on the table)
-  'story.entry.bridge.open-radio': 'Dad, from the living room: “{name}! Three stations, all rain. Come here.”',
+  'story.entry.bridge.open-radio': 'Dad, at the door: “{name}! They’re playing, and I’ve lost the man!”',
   'story.entry.bridge.open-wall': 'A ball against the wall outside. Again. Somebody is counting goals out loud.',
   'story.entry.bridge.first-noise': 'Matchday. The radio on the sideboard has gone quiet, and Dad keeps looking at it.',
   'story.entry.bridge.f01-drawer': 'Dad is on his knees by the drawer in the bedroom, swearing at it quietly.',
@@ -120,7 +120,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   'story.mem.the-way-in.aftermath.goal': 'Late on, the whole ground goes up at once and takes you with it. Dad’s hand finds your collar so you don’t fly off. Nobody walks out: everyone floats. Half a ticket goes in your pocket.',
   'story.mem.idle.dad.way-in.goal': '“{name}. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”',
   'story.mem.idle.dad.way-in': '“{name}. Still got your half of the ticket? Course you have.”',
-  'story.mem.idle.dad.radio': '“{name}, my aerial man. Nobody breathe till half-time.”',
+  'story.mem.idle.dad.radio': '“{name}, my aerial man. How’s the arm?”',
   'story.mem.idle.mate.score': '“{name}! You looked right and went left. Do it again tomorrow.”',
   'story.mem.idle.mate.assist': '“{name}! Same pass tomorrow. I’ll say I meant it.”',
   'story.mem.idle.mate.wall': '“{name}. Jackets are posts. Tomorrow, same time.”',

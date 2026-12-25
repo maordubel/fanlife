@@ -4,9 +4,12 @@
  * Flags: `script:<scene>:<what>` (the screenplay's persistent effects), `bio:lean:<bio>` (the early biographies, `bio.ts`),
  * `promise:<id>` and `owner:<thing>` (read by the indicators: "Promise recorded", "… is Amit's now").
  */
-import type {Chapter} from './types'
+import type {ActId, Chapter} from './types'
 import {get, go, lean, owner, promise, sf, talk} from './types'
+import {AERIAL_ID} from '../../acts3d/aerial'
 
+/** the first game of a life (acts3d/aerial.ts): a game of its own file, named as the script names every game */
+const FIRST_VOICE = AERIAL_ID as unknown as ActId
 const s = (id: string, k: string) => `story.s.${id}.${k}`
 
 export const CHAPTERS: readonly Chapter[] = [
@@ -14,12 +17,12 @@ export const CHAPTERS: readonly Chapter[] = [
   {id: 'open-radio', scenes: ['OPEN.02', 'OPEN.03'], age: 6, giver: ['dad', 'dad'], place: 'home', day: 'any', after: null, mood: 'slow', verbs: ['radio-dial'], fail: 'none',
     ways: [
       {id: 'aerial', steps: [talk('dad', s('open-radio', 'aerial'))], fx: [sf('OPEN', 'radio', 'aerial'), lean('family')]},
-      {id: 'sill', steps: [go('home'), talk('dad', s('open-radio', 'sill'))], fx: [sf('OPEN', 'radio', 'sill')]},
+      {id: 'sill', steps: [talk('dad', s('open-radio', 'sill'))], fx: [sf('OPEN', 'radio', 'sill')]},
     ],
     turn: [{id: 'higher', fx: [{bond: 'dad', n: 1}]}, {id: 'mum-holds', fx: [sf('OPEN', 'mum-held'), lean('family')]}, {id: 'save-it', fx: [promise('second-half', 'made'), sf('OPEN', 'left-early')]}],
-    close: null, converge: talk('dad', s('open-radio', 'end')),
+    close: null, turnAfterGame: true, converge: talk('dad', s('open-radio', 'end')),
     aftermath: [sf('OPEN', 'radio-shared'), {bond: 'dad', n: 1}],
-    acts: {[s('open-radio', 'aerial')]: 'radio-dial', [s('open-radio', 'sill')]: 'radio-dial'}},
+    acts: {[s('open-radio', 'aerial')]: FIRST_VOICE, [s('open-radio', 'sill')]: FIRST_VOICE}},
   /* OPEN.04 — the wall in the yard: the first game in the street */
   {id: 'open-wall', scenes: ['OPEN.04'], age: 6, giver: ['mate', 'mate'], place: 'pitch', day: 'any', after: null, mood: 'fast', verbs: ['first-touch', 'street-two'], fail: 'none',
     ways: [

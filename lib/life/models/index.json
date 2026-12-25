@@ -2110,6 +2110,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/aerial.ts",
     "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
@@ -2151,6 +2152,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/aerial.ts",
     "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/hush.ts",
@@ -6710,6 +6712,7 @@
    ],
    "source": "https://polyhaven.com/a/painted_wooden_chair_01",
    "usedIn": [
+    "lib/life/rush-render/acts/aerial.ts",
     "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/look/home.ts"
    ]
@@ -10437,6 +10440,7 @@
     "lib/life/hood/acts/scenes/radio.ts",
     "lib/life/hood/acts/scenes/unpack.ts",
     "lib/life/hood/acts/stage.ts",
+    "lib/life/hood/acts3d/aerial.ts",
     "lib/life/hood/acts3d/carry.ts",
     "lib/life/hood/acts3d/convoy.ts",
     "lib/life/hood/acts3d/flight.ts",
@@ -10456,6 +10460,7 @@
     "lib/life/hood/decided.ts",
     "lib/life/hood/district.ts",
     "lib/life/hood/district/build.ts",
+    "lib/life/hood/district/comes.ts",
     "lib/life/hood/district/direction.ts",
     "lib/life/hood/district/level.ts",
     "lib/life/hood/entry.ts",

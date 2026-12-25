@@ -77,9 +77,16 @@ export function lineFor(run: HoodRun, p: HoodPerson): string {
   return run.job === 'done' ? 'hood.say.neighbour.done' : 'hood.say.neighbour.idle'
 }
 
+/** how near the one he was sent to a talk begins by itself */
+export const ARRIVED = 2.6
+/** how near the giver a yes is said to his face: the first step, a word with him, is then part of the yes */
+const NEAR_YES = 12
 /** `wait`: he is being asked something, or is about to be (story/play.ts → missionWaits). The street goes on and he walks in it; the mission's next step does not start before he has answered. */
 export function stepHood(run: HoodRun, input: Input, dt = STEP, wait = false): HoodEvent[] {
   const {level, sim} = run, open = sim.step
+  // (rule life-one-yes) he has come to the one he was sent to: the talk begins, and nobody presses for it
+  const at = wait || run.job !== 'active' ? undefined : level.steps[open]
+  if (at?.kind === 'talk' && Math.hypot(at.x - sim.x, at.z - sim.z) < Math.min(at.r, ARRIVED) && !input.act) input = {...input, act: true}
   if (wait) sim.step = level.steps.length
   stepSim(level, sim, input, dt)
   if (wait) sim.step = open
@@ -130,7 +137,10 @@ export function acceptJob(run: HoodRun, id?: string, as?: HoodJob): HoodEvent[] 
   // (owner, 19.12.2026: "no second approach to the same person to start a mission") a way whose first step is a word with
   // the giver he is standing beside is said now, as part of saying yes: the job opens on its second step
   const s0 = run.level.steps[j.from], g = h.people.find(p => p.id === j.giver)
-  if (s0?.kind === 'talk' && g && j.steps > 1 && Math.hypot(s0.x - g.x, s0.z - g.z) < 0.5 && Math.hypot(run.sim.x - g.x, run.sim.z - g.z) < Math.max(s0.r, 2.5) * 2) {
+  // (25.12.2026: he may have walked over to him, so his spot is where he set off from; and whoever has just said yes to a man
+  // down the street is not sent the last steps to say it again)
+  const spot = g ? g.from ?? g : null
+  if (s0?.kind === 'talk' && g && spot && j.steps > 1 && Math.hypot(s0.x - spot.x, s0.z - spot.z) < 0.5 && Math.hypot(run.sim.x - g.x, run.sim.z - g.z) < NEAR_YES) {
     run.sim.step = j.from + 1
     return [{k: 'job', state: 'start', id: j.id}, ...(s0.say ? [{k: 'say' as const, who: g.id, key: s0.say}] : []), {k: 'step', next: run.sim.step}]
   }

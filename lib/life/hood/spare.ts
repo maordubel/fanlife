@@ -28,7 +28,7 @@ export const SPARE_MS = 7 * 86_400_000
 
 /** what the picture weighs on a phone, by date: raise it when a round makes the picture lighter. A death or a ceiling written
  *  under another weight says nothing about this one (22.12.2026: the page the old weight killed left the new one on light) */
-export const WEIGHT = '2026-12-23b' // (b: the round that crashed phones that morning, PR 922, wrote ceilings under the plain date; its fix, 924, and the lighter 927 did not raise it, so a phone it killed was held soft for a week)
+export const WEIGHT = '2026-12-25a' // (the card holds only what is round him, look/cold.ts: about half the pictures at the opening and a third after a walk. The letter counts a day's rounds)
 
 type Mark = {rung: Rung; at: number; tab: string; /** the weight it was written under */ w?: string}
 const read = (s: Store | null, k: string): Mark | null => {

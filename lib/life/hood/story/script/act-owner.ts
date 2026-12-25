@@ -12,6 +12,7 @@ import type {Effect} from '../types'
 import {SCRIPT_MISSIONS, actAfterSay} from './index'
 import {CARDS, actVariant} from './cards'
 import type {ActId} from './types'
+import {plugAct} from '../../acts3d/plugs'
 
 let owners: Map<string, string> | null = null
 /** the cards replay a chapter's scenes; a chapter that writes a key itself owns it before any card */
@@ -29,6 +30,9 @@ export function missionActs(): {mission: string; age: number; act: ActId}[] {
 
 /** the keys an act writes when this mission plays it (its tap way to the end, with the mission's variant) */
 const keysOf = (mission: string, act: ActId): string[] => {
+  // (a game of one file has no flat twin: it is played in the street, by its own tap way)
+  const plug = plugAct(act)
+  if (plug) { const d = plug.def, s = d.start({act: act as never, seed: 1, level: 1}); for (let i = 0; i < 2800 && !s.done; i++) { if (i % 10 === 0) d.tap(s); d.step(s, 0.05) } return Object.keys(d.result(s).flags) }
   const s = newAct(act, {seed: 1, v: actVariant(mission, act)})
   for (let i = 0; i < 1400 && !actDone(s); i++) { if (i % 10 === 0) actTap(s, {x: 0.5, y: 0.2}); actStep(s, 0.05) }
   return Object.keys(actResult(s).flags)
