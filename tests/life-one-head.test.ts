@@ -16,6 +16,10 @@ describe('LIFE · one head for every screen that is his', () => {
       for (const id of ['hapoel-tel-aviv', 'panathinaikos']) expect(lifeMen(id).map(m => m.name).filter(n => { const said = t[`arc.${n}`] ?? ''; return !own.test(said) || /[A-Za-z]/.test(said) }), `${id} ${l}`).toEqual([])
     }
   }, 120_000)
+  it('a man a passer-by names is said in his language, never as the archive files him', () => {
+    expect(fs.readFileSync('lib/life/hood/streetTalk.ts', 'utf8')).not.toMatch(/(player|other): \w+\.name\b/)
+    expect(fs.readFileSync('components/clubs/life/hood/ClubBreak.tsx', 'utf8')).not.toMatch(/\}\{m\.name\}|m\?\.name/)
+  })
   it('each of the four wears the shared head', () => {
     for (const f of ['BagScreen', 'Cupboard', 'AlbumScreen', 'NotebookScreen']) expect(fs.readFileSync(`components/clubs/life/hood/${f}.tsx`, 'utf8'), f).toContain('<ScreenHead')
   })
