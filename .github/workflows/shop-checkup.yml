@@ -60,3 +60,5 @@ jobs:
           code=$(curl --silent --show-error --max-time 120 -X POST -o pf.json -w '%{http_code}' -H "Authorization: Bearer $CRON_SECRET" -H 'Content-Type: application/json' -d '{}' "$URL/api/master/shop/printful")
           cat pf.json; echo
           if [ "$code" != "200" ]; then echo "::error title=Printful line answered $code::$(head -c 300 pf.json)"; exit 1; fi
+          # a product that could not be dressed again is named here, not lost
+          python3 -c "import json;u=json.load(open('pf.json')).get('upgraded') or {};print('dressed again',u.get('done',0));[print('::warning title=Printful::'+n.replace(chr(10),' ')) for n in u.get('failed',[])+[t+' waits for the desk (three starts)' for t in u.get('stuck',[])]]"

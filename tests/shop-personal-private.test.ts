@@ -42,3 +42,20 @@ describe('a supporter’s own print',()=>{
   expect(stored().filter(isPersonal).map(p=>p.id)).toEqual([ID])
  })
 })
+
+describe('a supporter’s print brought back from Printify (25.12.2026)',()=>{
+ const XI='Dad’s All-Time XI — Celtic, 4-3-3. One supporter’s eleven, drawn by FAN LIFE and printed to order.'
+ it('is known by its words when its id and flag are gone, so "Show everything" cannot sell it',async()=>{
+  store([product({}),product({id:'fanlife.printify-15de039689',description:XI})])
+  expect((await publicShop()).products.map(p=>p.id)).toEqual(['olympiacos.own-1.poster'])
+  expect(isPersonal({id:'x',description:'<p>One supporter&#39;s eleven, drawn by  FAN LIFE</p>'})).toBe(true)
+  expect(isPersonal({id:'x',description:'A FAN LIFE original, printed to order'})).toBe(false)
+ })
+ it('is not brought in; a product of the shop is',async()=>{
+  store([])
+  const row=(id:string,description:string)=>({id,title:'T',description,blueprint_id:1,print_provider_id:1,visible:true,is_locked:false,variants:[],images:[]})
+  press.client.mockResolvedValue({products:async()=>({current_page:1,last_page:1,data:[row('aaaaaaaaaaaa',XI),row('bbbbbbbbbbbb','Mug · A FAN LIFE souvenir, drawn from the club’s own record'),row('cccccccccccc','A quiet hoodie')]})})
+  expect((await desk(new Request('http://x/api/master/shop',{method:'POST',body:JSON.stringify({action:'import'})}))).status).toBe(200)
+  expect(stored().map(p=>p.printify?.productId)).toEqual(['cccccccccccc'])
+ })
+})

@@ -24,10 +24,10 @@ export async function POST(r:Request){
  const b=await r.json().catch(()=>({})) as Record<string,unknown>,action=cron?'finish':String(b.action??'')
  try{
   switch(action){
-   case 'finish':{const first=await finishMockups().catch(()=>0),healed=await healPhotos(8).catch(()=>0),up=await upgradeArt(cron?3:2).catch(()=>({done:0,failed:[] as string[]})),got=await importFromStore().catch(()=>[]),again=await retryFailed(cron?4:2).catch(()=>({tried:0,made:0})),asked=await remock(cron?8:4).catch(()=>0),n=first+await finishMockups().catch(()=>0);if(n||got.length||again.made)forgetPublicShop();return json({finished:n,imported:got.length,retried:again,asked,healed,upgraded:up,...(cron?{}:await state())})}
+   case 'finish':{const first=await finishMockups().catch(()=>0),healed=await healPhotos(8).catch(()=>0),up=await upgradeArt(cron?1:2).catch(e=>({done:0,failed:[String((e as Error)?.message||e).slice(0,200)],stuck:[] as string[]})),got=await importFromStore().catch(()=>[]),again=await retryFailed(cron?4:2).catch(()=>({tried:0,made:0})),asked=await remock(cron?8:4).catch(()=>0),n=first+await finishMockups().catch(()=>0);if(n||got.length||again.made)forgetPublicShop();return json({finished:n,imported:got.length,retried:again,asked,healed,upgraded:up,...(cron?{}:await state())})}
    // collect the mock-ups Printful has finished, nothing else (a short call: the desk's refresh and a stuck queue)
    case 'collect':{const n=await finishMockups();forgetPublicShop();return json({finished:n,...await state()})}
-   case 'upgrade':{const up=await upgradeArt(2);await finishMockups().catch(()=>0);forgetPublicShop();return json({upgraded:up,...await state()})}
+   case 'upgrade':{const up=await upgradeArt(2,true);await finishMockups().catch(()=>0);forgetPublicShop();return json({upgraded:up,...await state()})}
    case 'retry':{const ids=(Array.isArray(b.ids)?b.ids:[]).filter((k):k is string=>typeof k==='string').slice(0,8);const out=await retryFailed(8,ids.length?ids:undefined);await finishMockups().catch(()=>0);forgetPublicShop();return json({...out,...await state()})}
    case 'inspire':{const keys=(Array.isArray(b.keys)?b.keys:[]).filter((k):k is string=>typeof k==='string').slice(0,12);if(!keys.length)return json({error:'Tick at least one product.'},400)
     const made=await inspireFrom(String(b.id??''),keys);await finishMockups().catch(()=>0);forgetPublicShop();return json({made:made.length,failed:made.filter(p=>p.status==='error').map(p=>`${p.title}: ${p.error}`),...await state()})}
