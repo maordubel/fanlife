@@ -6,6 +6,7 @@
  *
  * A name from cameras.json uses that solved camera; `door baseline bank chairs desk shirts memory` are the game's own
  * shots. With --frames each picture is laid beside its still. --code draws the fallback (no Blender building).
+ * --cam u,y,v,yaw,pitch,f,day|night adds a shot named `cam` from anywhere in the bowl.
  * Software GL: the draw calls and triangles are true, the milliseconds are not a phone's.
  */
 import {build} from 'esbuild'
@@ -21,7 +22,8 @@ const args = process.argv.slice(2), opt = {}, names = []
 for (let i = 0; i < args.length; i++) { const a = args[i]; if (a === '--lite' || a === '--code') opt[a.slice(2)] = true; else if (a.startsWith('--')) opt[a.slice(2)] = args[++i]; else names.push(a) }
 const out = names.shift(); if (!out) { console.error('usage: game_shots.mjs <out> [shots] [--frames dir]'); process.exit(2) }
 mkdirSync(out, {recursive: true})
-const cams = JSON.parse(readFileSync(path.join(here, 'cameras.json'), 'utf8')).shots, shots = names.length ? names : Object.keys(cams)
+const cams = JSON.parse(readFileSync(path.join(here, 'cameras.json'), 'utf8')).shots, shots = names.length || opt.cam ? names : Object.keys(cams)
+if (opt.cam) { const [u, y, v, yaw, pitch, f, mood] = opt.cam.split(','); cams.cam = {ref: 'none', pos: [+u, +y, +v], angles: [+yaw, +pitch, 0], f: +f, mood}; if (!shots.includes('cam')) shots.push('cam') }
 const [w, h] = (opt.size || '960x540').split('x').map(Number), skin = opt.skin || 'hapoel'
 const kit = skin === 'hapoel' ? {ink: '#c8102e', paper: '#ffffff', name: 'Hapoel Tel Aviv', initials: 'HTA'} : {ink: '#13784a', paper: '#f4f1ea', name: 'Another Club', initials: 'AC'}
 const js = (await build({entryPoints: [path.join(here, 'game/entry.ts')], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2020', alias: {'@': root}, logLevel: 'error', define: {'process.env.NODE_ENV': '"production"'}, banner: {js: 'var process={env:{}};'}})).outputFiles[0].text

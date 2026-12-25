@@ -1,9 +1,11 @@
 import {headFont} from '../../type'
 import * as T from 'three'
 import {aisleRows, bankSpan, bowlToWorld, e2Inside, e2Outside, fromLip, HALL, HALL_ARROW, HALL_FIXTURES, HALL_SHELL, hallCentre, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
+import {HUNG_ADS, S2_BOARDS, S2_BOARD_V} from '../../hood/places/hallAds'
 import {hallSeats, type HallSeat, type SeatPaint} from '../../hood/places/hallSeats'
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
 import {banner, cloth, courtBoard, printFloor, type HallKit} from './hallPrint'
+import {adQuads, hangAds} from './hallAdPrint'
 import {renderWall} from './hallStreet'
 import {placeProp} from './props'
 import type {HallAsset} from './hallAsset'
@@ -40,7 +42,9 @@ function varnish(m:T.MeshBasicMaterial,dim:boolean) {
       vec2 p = vec2((vMapUv.x-.5)*32.,(.5-vMapUv.y)*20.);
       vec3 ray = normalize(vCourt-cameraPosition);
       vec2 d = ray.xz;
-      float grain = texture2D(map,fract(vMapUv*vec2(2.4,3.8))).g;
+      // the grain is read off one bare patch of the parquet, mirrored: read off the whole floor it printed ghosts of its signs
+      vec2 bare = abs(fract(p*vec2(.19,.23))*2.-1.);
+      float grain = texture2D(map,vec2(.581,.34)+bare*vec2(.1,.32)).g;
       float scratch = fract(52.982 * fract(dot(floor(p*vec2(38.,64.)),vec2(.06711,.005837))));
       float wobble = (grain-.16)*.85+(scratch-.5)*.24;
       vec2 wall = (vec2(${wallU},${wallV})-sign(d)*p)/max(abs(d),vec2(.001));
@@ -226,12 +230,21 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     span(-11.4,.9,7.02,7.55,-21,-20.82,steel)   // the band behind S2's top row (A 03:31)
     for (const st of plan.bowl.stands) terrace(st)
-    // S2's low red wall and the divided glass on it, open at its stairs (A 03:29-03:33, C 13:00)
+    // the one leaning perspex screen that shields the players' bench, open at the two stairs (owner, 25.12.2026; A 01:37, A 03:28-03:35)
     { const sc=F.screenS2, far=plan.bowl.stands.find(b => b.id==='far')!, g=HALL.aisle, ed=[sc.u0,...[...far.aisles].sort((a,b)=>a-b).flatMap(m=>[m-g,m+g]),sc.u1]
-      for (let i=0;i<ed.length;i+=2) { const a=ed[i]!, b=ed[i+1]!, n=Math.max(1,Math.round((b-a)/sc.panel))
-        span(a,b,0,.62,sc.v-.1,sc.v,steel); panel(glass,[(a+b)/2,(.62+sc.h)/2,sc.v-.045],b-a,sc.h-.62,0); span(a,b,sc.h,sc.h+.05,sc.v-.08,sc.v-.01,steel)
-        for (let k=0;k<=n;k++) { const u=a+(b-a)*k/n; span(u-.025,u+.025,.62,sc.h,sc.v-.07,sc.v-.02,steel) } }
-      const d=F.desk; span(d.u0,d.u1,.06,d.h,d.v0,d.v1,steel); span(3.2,3.75,0,.97,-9.35,-8.85,steel) }
+      const out=(y:number)=>sc.v-.045+sc.lean*(y-sc.mid), tilt=Math.atan(sc.lean)
+      for (let i=0;i<ed.length;i+=2) { const a=ed[i]!, b=ed[i+1]!, n=Math.max(1,Math.round((b-a)/sc.pane))
+        span(a,b,0,sc.wall,sc.v-.08,sc.v,steel); panel(glass,[(a+b)/2,(sc.wall+sc.mid)/2,sc.v-.045],b-a,sc.mid-sc.wall); span(a,b,sc.mid,sc.mid+.04,sc.v-.07,sc.v-.02,steel)
+        for (let k=0;k<=n;k++) { const u=a+(b-a)*k/n; span(u-.014,u+.014,sc.wall,sc.mid,sc.v-.06,sc.v-.03,steel) }
+        const cuts=[a,...[sc.high.u0,sc.high.u1].filter(x=>x>a&&x<b),b]
+        for (let j=1;j<cuts.length;j++) { const p=cuts[j-1]!, q=cuts[j]!, m=(p+q)/2, top=m>=sc.high.u0&&m<=sc.high.u1?sc.high.top:sc.top, c=Math.max(1,Math.round((q-p)/sc.upper)), y=(sc.mid+top)/2
+          panel(glass,[m,y,out(y)],q-p,(top-sc.mid)/Math.cos(tilt),0,tilt); rod([p,top,out(top)],[q,top,out(top)],.045,steel,true)
+          for (let k=0;k<=c;k++) { const u=p+(q-p)*k/c; rod([u,sc.mid,out(sc.mid)],[u,top,out(top)],.035,steel,true) } } }
+      span(sc.end.u0,sc.end.u1,0,sc.end.h,sc.v-.02,sc.v+.06,steel)
+      const d=F.desk; for (const t of [d,F.side]) { span(t.u0,t.u1,.12,t.h,d.v0+.06,d.v1,steel); span(t.u0-.02,t.u1+.02,t.h,t.h+.04,d.v0,d.v1+.05,steel) }
+      span(F.redBox.u0,F.redBox.u1,.03,F.redBox.h,d.v0+.04,d.v1,steel)
+      for (const q of S2_BOARDS) { const w=S2_BOARD_V-.03; span(q.u0,q.u1,q.y0,q.y1,w-.01,w+.01,bone); for (const y of [q.y0-.03,q.y1+.017]) span(q.u0-.03,q.u1+.03,y-.02,y+.02,w-.03,w+.03,steel)
+        for (let k=0;k<5;k++) { const u=q.u0+(q.u1-q.u0)*k/4; span(u-.025,u+.025,0,q.y1,w-.05,w-.01,steel) } } }
     // the baskets: E1's off the wall on red arms over a padded post, E2's off the frame's column on white arms (A 03:41, 03:55)
     const bd = F.board
     for (const rim of F.rims) {
@@ -270,7 +283,6 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     let prevD = 0, prevH = 0
     for (let r=0;r<st.rows;r++) {
       const h=rowHeight(st,r), d=rowDepth(st,r), d0=d-st.tread, [s0,b1]=bankSpan(st,(d0+d)/2), b0=st.from?st.from[r]!:s0
-      if (st.landing && r===st.landing.after) slab(b0,b1,0,prevH,prevD,d0,'#8f8984')
       if (tun) for (const [a,b,y0] of ways) slab(Math.max(a,b0),Math.min(b,b1),y0,h,d0,d,r%2?'#6d6763':'#78716c')
       else slab(b0,b1,0,h,d0,d,r%2?'#6d6763':'#78716c')
       slab(b0,b1,h-.003,h+.009,d0,d0+.06,'#b2aca3')
@@ -287,9 +299,6 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     // the broad red parapet up each slanting end (A 03:27, 03:41, 03:51)
     for (const e of [0,1] as const) rod(at(bankSpan(st,0)[e],.6,0),at(bankSpan(st,depth)[e],top+.45,depth),.3,steel,true)
-    if (st.landing) { const ld=st.landing.after*st.tread+.05, lh=(st.base??0)+st.landing.after*st.rise, [a,b]=bankSpan(st,ld), g=HALL.aisle
-      const ed=[a,...[...st.aisles].sort((x,y)=>x-y).flatMap(m=>[m-g,m+g]),b]
-      for (let i=0;i<ed.length;i+=2) rod(at(ed[i]!,lh+.8,ld),at(ed[i+1]!,lh+.8,ld),.05,steel,true) }
   }
 
   /* ================= THE SKIN (always: the club's seats, floor, boards, flags; the crowd; the clocks' faces) ================= */
@@ -309,6 +318,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     }
     crest.src=kit.crest
   }
+  // the posters, each on a board that carried one (hallAds.ts): blank until their sheet arrives
+  const posters=material({color:dim?'#747c92':'#f4f0ea'})
+  { const hung=new T.Mesh(keep(adQuads(HUNG_ADS.filter(q=>!q.match||packed))),posters); hung.name='hall-posters'; group.add(hung) }
+  hangAds({material:posters,floor,floorMap:map,ink:historic?null:ink,lite,keep,alive:()=>alive})
   // lit lenses under the lamps (the housings are the building's)
   const glow=keep(new T.SpriteMaterial({map:halo,blending:T.AdditiveBlending,transparent:true,opacity:dim?.42:.66,depthWrite:false,fog:false}))
   F.lamps.u.forEach((u,i) => F.lamps.v.forEach((v,j) => {
@@ -320,10 +333,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   const sheen = dim ? '#747c92' : '#ffffff'
   const word = (title:string,inv=false)=>material({color:sheen,map:texture(banner(kit,title,inv,rnd)),side:T.DoubleSide})
   const name=word(kit.name.toUpperCase())
-  // a painted board: grey letters on white, no folds (the long board over E2, B 00:00) and the club's mark in its own ink
+  // a painted board: grey letters on white, no folds (the long board over E2, B 00:00)
   const painted = (text:string,col:string,w:number,h:number,field='#efebe2')=>material({color:sheen,map:texture(cloth(w,h,c=>{ c.fillStyle=field;c.fillRect(0,0,w,h)
     c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.font=headFont(Math.round(h*.62));c.fillText(text,w/2,h*.54,w*.9) }))})
-  const place=painted(original && era>=1980 && era<=2006 ? 'USSISHKIN' : kit.name.toUpperCase(),'#77797d',1024,144), mark=painted(kit.initials,ink,512,160), inverse=painted(kit.name.toUpperCase(),paper,1024,128,ink)
+  const place=painted(original && era>=1980 && era<=2006 ? 'USSISHKIN' : kit.name.toUpperCase(),'#77797d',1024,144)
   // An unplayed clock (no invented match result).
   const board = material({map:texture(cloth(768,304,c=>{
     c.fillStyle='#141617';c.fillRect(0,0,768,304)
@@ -363,22 +376,15 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       for (const s of [-1,1]) if (dy) rod([s<0?b.u0:b.u1,F.clothY.top+dy,0],[s<0?b.u0:b.u1,F.clothY.top+.4,0],.015,metal) } }
   panel(board,[F.boardE1.u-.17,F.boardE1.y,F.boardE1.v],F.boardE1.w-.1,F.boardE1.h-.1,-pi/2)
   // E1, thing by thing (A 03:37-03:43): the big panel beside the basket, the one above it, the flags high on the green wall,
-  // the long banner by the deep bank. The planes and the club's two colours; no sponsor's mark on any of them.
+  // the long banner by the deep bank. The posters on the panels are FAN LIFE's own (hallAds.ts); no real sponsor's mark.
   { const E=S.endE1, on=(v0:number,v1:number,y0:number,y1:number,d:number,col:T.ColorRepresentation)=>span(E-d,E-d+.03,y0,y1,v0,v1,col)
-    on(.43,6.1,.09,2.6,.07,ink); on(1.6,4.9,.8,2.2,.08,paper); on(1.85,4.65,.95,2.05,.09,ink); on(3.9,6,2.9,4.46,.07,ink); on(6.8,7.6,4.6,7.3,.06,paper)
-    panel(mark,[E-.1,1.5,3.25],2.6,.82,-pi/2)
+    on(6.8,7.6,4.6,7.3,.06,paper)
     for (const [a,b,y0,y1] of [[-3.9,-2.5,4.85,6.85],[-6.7,-5.3,6.3,8]] as const) { on(a,b,y0,y1,.31,paper); on(a+.15,a+.33,y0,y1,.32,ink); on(b-.33,b-.15,y0,y1,.32,ink) } }
   // the courtside boards. S1: white panels between two rails, the club's own words on them (A 03:47)
   { const b = F.boardsS1, n = 12, w=(b.u1-b.u0)/n, sheet=material({color:sheen,map:texture(courtBoard(kit,historic))})
     for (let j=0;j<n;j++) panel(sheet,[b.u0+w*(j+.5),b.h/2,b.v-.035],w-.03,b.h-.05,pi) }
-  // E2: four tall boards, coloured and pale in turn (A 03:55, A 01:37)
-  { const b = F.boardsE2, w = (b.v1-b.v0)/b.panels, blue = historic ? '#2a5f9e' : ink
-    for (let j=0;j<b.panels;j++) { const v=b.v1-w*(j+.5), odd=j%2===1, field=odd?'#f1efea':blue
-      span(b.u,b.u+.06,.02,b.h,v-w/2+.015,v+w/2-.015,field); span(b.u+.05,b.u+.066,.02,.3,v-w/2+.015,v+w/2-.015,odd?blue:'#f1efea')
-      if (!historic) panel(odd?mark:inverse,[b.u+.07,.86,v],w*(odd?.42:.86),odd?w*.13:w*.108,pi/2) } }
-  // S2's side: the long boards on red legs on either hand (A 03:29, 03:35)
-  if (frame.shot !== 'chairs') span(-11.6,-5.7,.7,1.4,-9.4,-9.36,'#eeece6')
-  if (frame.shot !== 'desk' && frame.shot !== 'shirts') span(4.7,10.6,.47,1.3,-9.4,-9.36,'#eeece6')
+  // E2: four tall boards (A 03:55, A 01:37); their posters hang on them
+  { const b=F.boardsE2, w=(b.v1-b.v0)/b.panels; for (let j=0;j<b.panels;j++) { const v=b.v1-w*(j+.5); span(b.u,b.u+.06,.02,b.h,v-w/2+.015,v+w/2-.015,'#d9d5cc') } }
   // the hall's name or the club's along E2's long board and high behind the deep bank (B 00:00, A 03:47)
   { const y=(F.boardWall.y0+F.boardWall.y1)/2, h=F.boardWall.y1-F.boardWall.y0-.08, w=h*7
     for (const v of [9.8,2,-5]) { const i=v>6?0:1, a=S.e2In[i]!, b=S.e2In[i+1]!, ry=Math.atan2(a[1]-b[1],b[0]-a[0]); panel(place,[e2Inside(v)+.08,y,v],w,h,ry) }
@@ -393,7 +399,10 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       c.fillStyle = '#b8682a'; c.fillRect(160, 30, 42, 60); c.fillStyle = '#f6f2e6'; c.fillRect(160, 24, 42, 12); c.strokeStyle = '#f6f2e6'; c.lineWidth = 4; c.strokeRect(160, 24, 42, 66) }))})
     panel(menu, [k.u0 + .14, 2.1, kv], kw * .9, kw * .45, pi / 2)
     for (const dv of [-.45, .45]) placeProp(group, 'stool', {x: k.u1 + .45, y: 0, z: kv + dv, turn: dv * 2, h: .62})
-    for (const [dy, dv] of [[0, -.3], [.26, -.28], [0, .32]] as const) placeProp(group, 'crate', {x: k.u0 + .35, y: dy, z: kv + dv, face: 'x+', h: .25, tint: '#8a2f2f', tintK: .55})
+    if (historic) { // what it sells is the game's own (lib/life/products.ts)
+      placeProp(group, 'product:leah-crate', {x: k.u1 + .34, y: 0, z: kv + kw * .5 + .3, face: 'x+'}); placeProp(group, 'product:sunny-crate', {x: k.u1 + .32, y: .19, z: kv + kw * .5 + .31, face: 'x+', turn: .14})
+      for (const [id, dx, dv, turn] of [['leah-bottle', .4, -.62, .2], ['leah-bottle', .42, -.52, -.3], ['sunny-bottle', .4, -.36, .1], ['gate5-seeds', .38, -.1, .1], ['gate5-seeds', .36, .06, -.14], ['kol-tin', .5, .26, .1], ['mavro-pack', .28, .44, -.1], ['mavro-pack', .28, .54, .16]] as const) placeProp(group, `product:${id}`, {x: k.u0 + dx, y: 1.145, z: kv + dv, face: 'x+', turn})
+    } else for (const [dy, dv] of [[0, -.3], [.26, -.28], [0, .32]] as const) placeProp(group, 'crate', {x: k.u0 + .35, y: dy, z: kv + dv, face: 'x+', h: .25, tint: '#8a2f2f', tintK: .55})
     placeProp(group, 'a-board', {x: k.u1 + 1.3, y: 0, z: kv + kw * .55, face: 'x+', turn: .5, h: 1.1})
     const wu = (wc.u0 + wc.u1) / 2, wv = (wc.v0 + wc.v1) / 2
     box(wu, 1.3, wv, wc.u1 - wc.u0, 2.6, wc.v1 - wc.v0, '#cfd6d4'); box(wc.u1 + .01, 1.05, wv, .03, 2.1, .9, '#4a6a7a')
@@ -410,7 +419,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
       HALL_ARROW.forEach((w,i) => c.fillText(w,154,68+i*48,172)) })),color:dim?'#8a8f9c':'#ffffff'})
     panel(arrow,[e2Inside(dv)-.03,1.72,dv],.62,.46,-pi/2) }
 
-  // seats and people, bank by bank: each bank's own pitch, its aisles, S2's cross-aisle, E2's way in
+  // seats and people, bank by bank: each bank's own pitch, its aisles, E2's way in
   const shade=['#201b1a','#57382e','#341d18','#171719']
   const skin=['#db936b','#ac6747','#f2b88e','#8f5942','#683f34']
   const sb = seatBowl()
@@ -499,20 +508,52 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     for(let k=0;k<5;k++) for(let j=0;j<12;j++) for(const d of [-.5,.5])
       rod(net(j+k/2,k),net(j+k/2+d,k+1),.01,bone,true)
   }
-  // The two team benches in front of S2 (A 03:31): white plastic chairs; on a match day under a red-framed angled shelter (C 05:30)
+  // the players' side of the hall, under the leaning screen: benches of bucket seats on a printed base (A 03:31), and the table
+  const [red,grey]=[historic?'#c4262f':ink,'#8d9094'], bv=F.benchV
+  const props=frame.shot==='desk'||frame.shot==='shirts'||frame.shot==='chairs'
+  /** somebody sitting with his face to the court */
+  const sitter=(x:number,seatY:number,v:number,shirt:T.ColorRepresentation,legs:T.ColorRepresentation,arms:'knees'|'table'='knees')=>{
+    const tone=skin[Math.floor(rnd()*skin.length)]!, k=.94+rnd()*.1, lean=arms==='table'?.1:rnd()*.14, sh=seatY+.56*k
+    add('bell',[x,seatY+.3*k,v+lean*.5],[.44,.62*k,.31],shirt,new T.Quaternion().setFromEuler(new T.Euler(lean*.9,0,0)))
+    add('head',[x,sh,v+lean],[.45,.2,.29],shirt); add('head',[x,sh+.25,v+lean+.03],[.235,.3,.255],tone); add('head',[x,sh+.33,v+lean+.01],[.25,.19,.265],shade[Math.floor(rnd()*shade.length)]!)
+    for (const j of [-1,1]) { const knee:V=[x+j*.12,seatY+.05,v+.44], hand:V=arms==='table'?[x+j*.13,seatY+.3,v+.5]:[x+j*.1,seatY+.14,v+.38]
+      rod([x+j*.09,seatY+.07,v],knee,.16,legs,true); rod(knee,[x+j*.13,.1,v+.42],.115,legs,true); box(x+j*.13,.05,v+.48,.1,.09,.27,bone)
+      const elbow:V=[x+j*.27,seatY+.27,v+lean+.12]; rod([x+j*.2,sh,v+lean],elbow,.115,shirt,true); rod(elbow,hand,.085,arms==='table'?shirt:tone,true) }
+  }
   F.benches.forEach((b,i) => {
-    if (i ? frame.shot==='desk'||frame.shot==='shirts' : frame.shot==='chairs') return
-    const x=b.u, v0=-8.95, half=b.half
-    for(let j=-5;j<=5;j++) {
-      const u=x+j*(half*2-.5)/10
-      box(u,.68,v0-.23,.44,.46,.06,bone,-.125); box(u,.45,v0+.03,.44,.06,.44,bone)
-      for (const k of [-.18,.18]) box(u+k,.22,v0+.18,.04,.44,.04,bone)
-    }
-    if (!packed) return
-    for (const j of [-1,0,1]) { rod([x+j*half,0,v0-.37],[x+j*half,2.22,v0-.37],.049,steel); rod([x+j*half,2.22,v0-.37],[x+j*half,2.01,v0+.7],.049,steel) }
-    panel(glass,[x,2.116,v0+.17],half*2,1.1,0,-1.38)
-    box(x,2.01,v0+.7,half*2+.1,.062,.047,steel)
+    if (i===1 ? frame.shot==='desk'||frame.shot==='shirts' : i===0 && frame.shot==='chairs') return
+    const n=Math.round(b.half*2/.475), w=b.half*2/n
+    span(b.u-b.half,b.u+b.half,.03,.33,bv-.2,bv+.225,historic?'#235c93':mix(ink,.8)); span(b.u-b.half-.02,b.u+b.half+.02,.33,.37,bv-.22,bv+.24,grey)
+    for (const s of [-1,1]) { span(b.u+s*b.half-.02,b.u+s*b.half+.02,.03,.62,bv-.24,bv+.24,grey); if (i===2) rod([b.u+s*b.half,.6,bv+.2],[b.u+s*b.half,.86,bv-.26],.04,grey,true) }
+    if (i===2) rod([b.u-b.half,.86,bv-.27],[b.u+b.half,.86,bv-.27],.035,historic?'#5a4a86':grey,true)
+    for (let j=0;j<n;j++) { const x=b.u-b.half+w*(j+.5), tone=mix(red,.9+rnd()*.16)
+      box(x,.415,bv,.42,.05,.4,tone,-.05); add('seat',[x,i===2?.63:.58,bv-.2],[.42,i===2?.42:.33,.07],tone,new T.Quaternion().setFromEuler(new T.Euler(-.2,0,0)))
+      for (const s of [-1,1]) box(x+s*.2,.47,bv-.03,.03,.1,.34,tone,-.05)
+      if (packed && !props && (i<2 ? j!==3 : j!==1)) sitter(x,.42,bv-.03,i===1?paper:i===2?'#2b2f3b':rnd()<.7?ink:mix(ink,.7),i===2?'#20232b':i===1?mix(paper,.8):mix(ink,.62))
+      else if (j%4===2) { box(x,.46,bv+.02,.3,.045,.3,paper,0,.2); box(x+.02,.33,bv+.215,.2,.24,.012,paper) } }
+    if (i<2) { const x=b.u+(i?1:-1)*(b.half+.36) // the crate of Leah by the bench's outer end
+      if (historic) { placeProp(group,'product:leah-crate',{x,y:0,z:bv,turn:i?-.12:.1}); return }
+      box(x,.13,bv,.42,.24,.3,mix(ink,.7)); for (let q=0;q<6;q++) { add('pipe',[x-.13+.13*(q%3),.3,bv-.07+.14*Math.floor(q/3)],[.075,.22,.075],'#cfe2ea'); add('pipe',[x-.13+.13*(q%3),.425,bv-.07+.14*Math.floor(q/3)],[.04,.035,.04],red) } }
   })
+  // the scorers' table: the clock's console and the scoreboard's, the shot clock's box, the possession arrow, the horn, the
+  // microphone, the sheet and its pens, the foul paddles; the red lamp and the balls on their rack beside it
+  { const d=F.desk, y=d.h+.04, m=F.side.h+.04, c=(d.u0+d.u1)/2, face=(x:number,yy:number,v:number,w:number,h:number,dd:number,col:string)=>box(x,yy+h/2,v,w,h,dd,col)
+    for (const [x,lit] of [[d.u0+.32,'#ff4a33'],[c+.12,'#6fd08a']] as const) { face(x,y,-9.12,.4,.1,.28,'#24262c'); box(x,y+.13,-9.08,.36,.02,.2,'#33363e',-.35); for (let q=0;q<8;q++) box(x-.13+.085*(q%4),y+.125+.03*Math.floor(q/4),-9.17+.07*Math.floor(q/4)+.02,.04,.018,.04,q===2?lit:'#c9ccd2',-.35) }
+    face(d.u1-.3,y,-9.1,.26,.3,.2,'#1c1d21'); box(d.u1-.3,y+.16,-8.995,.2,.2,.012,packed?'#ff5a3a':'#4a2a2a')
+    box(c-.32,y+.1,-8.98,.36,.2,.05,'#1c1d21'); box(c-.34,y+.1,-8.95,.17,.045,.012,red); box(c-.44,y+.1,-8.95,.075,.075,.012,red,0,0,pi/4)
+    add('pipe',[c+.45,y+.03,-8.98],[.13,.06,.13],red); add('bell',[c+.45,y+.11,-8.98],[.16,.1,.16],red)
+    rod([c+.62,y,-9.05],[c+.66,y+.27,-9.2],.014,metal); add('head',[c+.66,y+.29,-9.21],[.055,.065,.055],'#1c1d21')
+    for (const [x,r] of [[d.u0+.72,.1],[c-.08,-.06]] as const) { box(x,y+.006,-9.12,.3,.012,.21,'#f1eee6',0,r); for (let q=0;q<5;q++) box(x,y+.014,-9.19+q*.034,.24,.003,.006,'#8b8f98',0,r); rod([x+.18,y+.012,-9.17],[x+.2,y+.012,-9.03],.013,'#235c93') }
+    for (let q=0;q<5;q++) { rod([F.side.u0+.16+q*.1,m,-9.24],[F.side.u0+.16+q*.1,m+.2,-9.24],.016,'#c9b7a2'); add('pipe',[F.side.u0+.16+q*.1,m+.25,-9.24],[.13,.012,.13],q===4?red:'#f3f0ea',new T.Quaternion().setFromEuler(new T.Euler(pi/2,0,0))) }
+    face(F.side.u1-.27,m,-9.12,.36,.02,.26,'#30333b'); box(F.side.u1-.27,m+.14,-8.98,.36,.24,.015,'#30333b',.2)
+    if (historic) for (const [id,x,yy,z,turn] of [['leah-bottle',d.u0+.565,y,-8.93,.1],['leah-bottle',F.side.u0+.62,m,-8.94,-.2],['gate5-seeds',F.side.u0+.13,m,-8.95,.2],['kol-tin',d.u1-.08,y,-8.92,.3]] as const) placeProp(group,`product:${id}`,{x,y:yy,z,turn})
+    else for (const x of [F.side.u0+.68,d.u1-.62]) { add('pipe',[x,(x<.4?m:y)+.1,-9.2],[.065,.2,.065],'#c8344a'); add('pipe',[x,(x<.4?m:y)+.225,-9.2],[.03,.07,.03],'#c8344a'); add('pipe',[x,(x<.4?m:y)+.1,-9.2],[.068,.07,.068],'#f3f0ea') }
+    rod([F.redBox.u0+.3,F.redBox.h,-9.1],[F.redBox.u0+.3,F.redBox.h+.34,-9.1],.03,grey); add('head',[F.redBox.u0+.3,F.redBox.h+.39,-9.1],[.13,.15,.13],packed?'#ff4430':'#8c2a26')
+    for (const x of [F.side.u0+.3,F.side.u1-.25,d.u0+.35,d.u0+.95,d.u0+1.5,d.u1-.3]) { box(x,.45,-9.74,.4,.045,.38,'#2a2c33'); box(x,.72,-9.93,.4,.36,.04,'#2a2c33',-.1); for (const j of [-.17,.17]) { rod([x+j,.44,-9.6],[x+j,0,-9.57],.022,grey); rod([x+j,.6,-9.92],[x+j,0,-9.96],.022,grey) }
+      if (packed && !props) sitter(x,.46,-9.72,x>d.u1-.4||x<0?'#26345a':'#5d6067','#1e2026','table') }
+    if (!props) { const bx=-11.35, z=-8.75 // the rack of match balls past the far bench
+      for (const s of [-.42,.42]) { rod([bx+s,0,z-.13],[bx+s,.8,z],.03,grey); rod([bx+s,0,z+.13],[bx+s,.8,z],.03,grey) }
+      for (const [q,yy] of [[0,.24],[1,.52],[2,.8]] as const) { rod([bx-.42,yy,z],[bx+.42,yy,z],.025,grey); for (let j=0;j<3-(q===2?1:0);j++) add('head',[bx-.27+j*.27,yy+.13,z],[.24,.24,.24],mix('#d66528',.85+rnd()*.25)) } } }
   if (frame.shot==='chairs'||frame.shot==='shirts'||frame.shot==='desk') {
     for(let i=0;i<6;i++) for(let j=0;j<(i%3===0?1:5);j++) {
       const x=-7.65-i*.65,h=.46+j*.126,z=-8.24+j*.045
@@ -620,7 +661,8 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     players.forEach(([x,z],i)=>shadows.setMatrixAt(i,new T.Matrix4().makeRotationX(-pi/2).scale(new T.Vector3(1.37,1.02,1)).setPosition(x,.035,z)))
     group.add(shadows)
   }
-  for(const b of F.benches) panel(contact,[b.u,.034,-8.95],7,1.6,0,-pi/2)
+  for(const b of F.benches) panel(contact,[b.u,.034,F.benchV+.1],b.half*2+1.8,1.5,0,-pi/2)
+  panel(contact,[(F.side.u0+F.desk.u1)/2,.033,-9.05],5,1.6,0,-pi/2)
   if (frame.shot==='chairs'||frame.shot==='shirts'||frame.shot==='desk') {
     for(let i=0;i<6;i++)panel(contact,[-7.65-i*.65,.024,-8.24],1.55,1.62,0,-pi/2)
     panel(contact,[5.1,.024,-8.35],6,2.4,0,-pi/2)

@@ -22,9 +22,9 @@ import type {Rect} from './lens'
 export type StandFace = 'z' | 'near' | 'x0'
 /** a bank in the bowl's frame: `z` (S2) rises toward its back (−v), `near` (S1) toward its back (+v), `x0` toward E2's back (−u).
  *  `tread`/`rise` are its own (the banks do not share a pitch); `aisles` are the stair centres across it (u for the long
- *  banks; for E2, v of the ways in under its seats), the first one the one nearest its middle; `landing` is a flat cross-aisle after that many rows (S2). */
+ *  banks; for E2, v of the ways in under its seats), the first one the one nearest its middle */
 export type BowlStand = {id: string; u0: number; u1: number; v0: number; v1: number; rows: number; face: StandFace
-  tread: number; rise: number; aisles: number[]; landing?: {after: number; depth: number; rise: number}; tunnel?: number
+  tread: number; rise: number; aisles: number[]; tunnel?: number
   /** the platform the first riser stands on (E2's rows start above head height, over the ways in) */ base?: number
   /** how far each end moves along the bank for every metre back: the ends are not square to the court */ slant?: readonly [number, number]
   /** the hall's oblique corner takes the bank's +u end: at depth t it ends at u − k·t where that is shorter */ cut?: {u: number; k: number}
@@ -90,13 +90,13 @@ export function e1Inside(v: number) { const c = HALL_SHELL.cut; return v >= c.v0
 
 /**
  * THE BANKS (every row and aisle solved from A 01:37, A 03:27-03:57 and D 0:28 with one set of cameras; the rows' fit is
- * under a pixel). S1: 14 rows in three blocks and a narrow one by E1, red/grey shells. S2: three rows, a cross-aisle, eleven
- * more, pale shells, its E1 end cut by the oblique wall. E2: up to five red rows on a platform above the ways in, fewer
+ * under a pixel). S1: 14 rows in three blocks and a narrow one by E1, red/grey shells. S2: 14 even rows with nothing
+ * standing among them (owner, 25.12.2026; A 03:28, 03:31 and 03:35 solved together, 0.8 px), pale shells, its E1 end cut by the oblique wall. E2: up to five red rows on a platform above the ways in, fewer
  * toward the pale bank. E1: a solid wall, no seats.
  * Handedness (rule life-ussishkin-handedness): coming in from E2, S2 (pale) is on the LEFT (−v), S1 (deep) on the RIGHT (+v).
  */
 export const HALL_STANDS: readonly BowlStand[] = [
-  {id: 'far', u0: -12.4, u1: 10.8, v0: -20.68, v1: -9.9, rows: 14, face: 'z', tread: 0.709, rise: 0.443, base: 0.024, aisles: [-4.65, 4.7], landing: {after: 3, depth: 0.85, rise: 0.443}, slant: [0.185, 0], cut: {u: 12, k: 1.1}},
+  {id: 'far', u0: -12.33, u1: 10.8, v0: -20.828, v1: -10.3, rows: 14, face: 'z', tread: 0.752, rise: 0.456, base: -0.15, aisles: [-4.65, 4.7], slant: [0.185, 0], cut: {u: 11.56, k: 1.1}},
   // the rows start on a platform: `tunnel` is the half width of the ways in under them, at the court's floor (owner, 17.12.2026)
   {id: 'end-w', u0: -20.4, u1: -16.65, v0: -12.9, v1: 13.4, rows: 5, face: 'x0', tread: 0.75, rise: 0.45, base: 1.5, aisles: [HALL.doorV, -8.6], tunnel: 0.7, from: [-12.5, -11, -8.5, 0, 5.6], stairs: [9.3]},
   {id: 'near', u0: -15.3, u1: 13.7, v0: 10.86, v1: 21.066, rows: 14, face: 'near', tread: HALL.row, rise: HALL.rise, base: 0.205, aisles: [2.8, -5.85, 11.75, -14.65], slant: [0, 0.258]},
@@ -114,18 +114,12 @@ export function bankSpan(s: BowlStand, t: number): [number, number] {
   const a = s.face === 'x0' ? s.v0 : s.u0, b = s.face === 'x0' ? s.v1 : s.u1
   return [a + (s.slant?.[0] ?? 0) * t, Math.min(b + (s.slant?.[1] ?? 0) * t, s.cut ? s.cut.u - s.cut.k * t : Infinity)]
 }
-/** the step height (above the hall's floor) at a distance `t` from a stand's lip: the rows, the cross-aisle's flat landing */
+/** the step height (above the hall's floor) at a distance `t` from a stand's lip */
 export function stepAt(s: BowlStand, t: number) {
-  const L = s.landing, y0 = s.base ?? 0
-  if (L && t >= L.after * s.tread) {
-    if (t < L.after * s.tread + L.depth) return y0 + L.after * s.rise
-    const r = Math.min(s.rows - 1, Math.floor((t - L.depth) / s.tread))
-    return y0 + L.after * s.rise + (r + 1 - L.after) * L.rise
-  }
-  return y0 + (Math.max(0, Math.min(s.rows - 1, Math.floor(t / s.tread))) + 1) * s.rise
+  return (s.base ?? 0) + (Math.max(0, Math.min(s.rows - 1, Math.floor(t / s.tread))) + 1) * s.rise
 }
-/** the height of row r's tread (its seat's floor), counting S2's upper flight */
-export function rowHeight(s: BowlStand, r: number) { const L = s.landing, y0 = s.base ?? 0; return L && r >= L.after ? y0 + L.after * s.rise + (r + 1 - L.after) * L.rise : y0 + (r + 1) * s.rise }
+/** the height of row r's tread (its seat's floor) */
+export function rowHeight(s: BowlStand, r: number) { return (s.base ?? 0) + (r + 1) * s.rise }
 /** how many rows of a long bank a stair at `m` climbs before the bank's slanted end takes it */
 export function aisleRows(s: BowlStand, m: number) {
   let n = 0
@@ -134,8 +128,8 @@ export function aisleRows(s: BowlStand, m: number) {
 }
 /** a bank's top row height */
 export const standTop = (s: BowlStand) => rowHeight(s, s.rows - 1)
-/** the far edge of row r (its depth from the lip), counting the landing */
-export function rowDepth(s: BowlStand, r: number) { return (r + 1) * s.tread + (s.landing && r >= s.landing.after ? s.landing.depth : 0) }
+/** the far edge of row r (its depth from the lip) */
+export function rowDepth(s: BowlStand, r: number) { return (r + 1) * s.tread }
 /** the supporter's seat (B 00:00, solved from its landmarks by fit_seat.py: docs/life/ussishkin/camera.md): S1, the
  *  deep bank, on the E1 side of the halfway line. The eye is 1.2 m above its tread (an ergonomic estimate, not measured). */
 export const SEAT = {stand: 'near', row: 3, u: 3.59, eye: 1.2} as const
@@ -171,9 +165,15 @@ export const HALL_FIXTURES = {
   /** the courtside lines: S1's low boards, E2's four tall boards, S2's low red wall with the glass above it (A 01:37, A 03:29-03:33) */
   boardsS1: {v: 9.1, u0: -14.6, u1: 13.3, h: 1.0},
   boardsE2: {u: -16.0, v0: -7.2, v1: 8.66, h: 1.47, panels: 4},
-  screenS2: {v: -9.5, u0: -12.2, u1: 10.6, h: 1.3, panel: 1.6},
-  /** in front of S2 on the floor (A 03:31): the scorers' red desk between the stairs, the two team benches beside them */
-  desk: {u0: -2.4, u1: 2.6, v0: -9.3, v1: -8.7, h: 0.82}, benches: [{u: -8.1, half: 2.6}, {u: 8.0, half: 2.6}],
+  /** the one screen that shields the players' bench from the pale bank (owner, 25.12.2026; A 01:37, A 03:28-03:35): a red
+   *  wall, upright perspex in narrow panes, and over it a tier that leans out toward the court, taller in the middle.
+   *  The two stairs stay open in the game (the left one's was shut); `end` is the solid red wall past the right one */
+  screenS2: {v: -10.22, u0: -12.2, u1: 10, wall: 0.69, mid: 1.34, top: 1.89, lean: 0.42, pane: 0.53, upper: 1.2, high: {u0: -2.7, u1: 3.5, top: 2.27}, end: {u0: 5.3, u1: 6.9, h: 1.35}},
+  /** in front of S2 on the floor (A 03:31): the scorers' long red desk, the lower table at its side and the red box beyond it;
+   *  the short bench of red bucket seats on its blue printed base (it stood half across the stair: moved clear of it), and
+   *  the two teams' on either hand, of the same make */
+  desk: {u0: 0.47, u1: 2.66, v0: -9.4, v1: -8.8, h: 0.82}, side: {u0: -0.61, u1: 0.46, h: 0.65}, redBox: {u0: 3.3, u1: 3.9, h: 0.97},
+  benches: [{u: -7.55, half: 2.15}, {u: 7.65, half: 2.15}, {u: -2.95, half: 0.95}], benchV: -9.12,
   /** the bell lamps on rods between the frames (D 0:28, A 02:00): rows along u, columns across v, their mouths' height */
   lamps: {u: [-12.6, -8.7, -4.9, -1, 2.9, 6.8, 10.9], v: [-11.7, -3.3, 4.65, 14.5], y: 8.9},
   /** the four-sided board over the centre circle (owner, 17.12.2026; C 12:30 shows two faces). Lowered for a match (B 00:00,
@@ -247,8 +247,7 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
     } else {
       const lip = face === 'z' ? v1 : v0, at = (t: number) => face === 'z' ? lip - t : lip + t
       const band = (t0: number, t1: number, a: number, b: number) => R(a, b, Math.min(at(t0), at(t1)), Math.max(at(t0), at(t1)))
-      for (const m of s.aisles) { const n = aisleRows(s, m); floor.push(band(-0.55, rowDepth(s, n - 1), m - gap, m + gap)) }
-      if (s.landing) { const t = s.landing.after * s.tread; floor.push(band(t, t + s.landing.depth, bankSpan(s, t)[0] + 0.3, bankSpan(s, t + s.landing.depth)[1] - 0.3)) }
+      for (const m of s.aisles) { const n = aisleRows(s, m); floor.push(band(face === 'z' ? -0.95 : -0.55, rowDepth(s, n - 1), m - gap, m + gap)) }
       // the seats, row by row, so the solid follows the slanted ends; open along the stairs and the supporter's own row
       const cuts = [...s.aisles].sort((a, b) => a - b)
       for (let r = 0; r < s.rows; r++) {
@@ -267,8 +266,8 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
   { const f = HALL_SHELL.frames[3]; things.push({...R(f.u0 - 0.2, f.u0 + 0.2, f.v - 0.15, f.v + 0.15), id: 'column', h: 9}) }
   // the scorers' desk and the team benches in front of S2 (A 03:31, C 05:30; B 00:00 shows the bench side across from S1)
   const F = HALL_FIXTURES
-  things.push({...R(F.desk.u0, F.desk.u1, F.desk.v0, F.desk.v1), id: 'desk', h: F.desk.h})
-  F.benches.forEach((b, i) => things.push({...R(b.u - b.half, b.u + b.half, -9.3, -8.6), id: 'bench-' + (i ? 1 : -1), h: .95}))
+  things.push({...R(F.side.u0, F.desk.u1, F.desk.v0, F.desk.v1), id: 'desk', h: F.desk.h}, {...R(F.redBox.u0, F.redBox.u1, F.desk.v0, F.desk.v1), id: 'desk-box', h: F.redBox.h})
+  F.benches.forEach((b, i) => things.push({...R(b.u - b.half, b.u + b.half, F.benchV - 0.3, F.benchV + 0.3), id: 'bench-' + (i === 2 ? 'short' : i ? 1 : -1), h: .95}))
   const lot = {...R(U0, U1, -V, V1)}; lot.z1 += 0.4
   const d = toWorld(c, U0, dv), sb = seatBowl(), seat = toWorld(c, sb.u, sb.v)
   return {
@@ -295,7 +294,7 @@ export function hallCornerLens(h: HallPlan, x: number, z: number): number | null
   return inHall(h, x, z) && u > end.u1 - 1 && u < deep.u0 + 1.6 && v > 5 && v < deep.v0 ? c.x + deep.v0 - 0.3 + 4 * Math.max(0, v - 8.6) : null
 }
 
-/** the height of the floor under a point on a stand (a row's step, S2's landing), or null off the stands */
+/** the height of the floor under a point on a stand (a row's step), or null off the stands */
 export function hallHeight(p: HallPlan, x: number, z: number): number | null {
   const {u, v} = toBowl(hallCentre(p), x, z)
   for (const s of p.bowl.stands) {

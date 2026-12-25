@@ -33,9 +33,11 @@ export function printFloor(kit: HallKit, year: number, lite: boolean, rnd: () =>
     }
     c.lineWidth = 0.068; c.strokeStyle = '#fff6db'; c.fillStyle = kit.ink
     c.globalAlpha = 0.79
-    // the advertising strips along both sidelines and four panels inside the court, blank (A 03:27-03:57, B 00:00)
+    // the advertising strips along both sidelines and four panels inside the court (A 03:27-03:57, B 00:00); their posters come with the sheet (hallAdPrint.ts)
     c.save(); c.globalAlpha = .8; c.fillStyle = '#dfe2e4'; c.fillRect(-14, -8.95, 28, .95); c.fillRect(-9, 6.3, 17, 1.12)
     c.fillStyle = '#93a9c2'; for (let k = 0; k < 9; k++) { c.fillRect(-13 + 3*k, -8.75, 1.8, .55); if (k > 1 && k < 7) c.fillRect(-13 + 3*k, 6.55, 1.8, .6) }
+    c.fillStyle = '#eef0ee'; c.font = headFont(.42); c.textAlign = 'center'; c.textBaseline = 'middle'
+    for (let k = 0; k < 9; k++) { c.fillText('FAN LIFE', -12.1 + 3*k, -8.46, 1.6); if (k > 1 && k < 7) c.fillText('FAN LIFE', -12.1 + 3*k, 6.87, 1.6) }
     c.fillStyle = '#e4e2dc'; for (const x of [-5.8, 2.1]) for (const y of [-5.6, 4]) c.fillRect(x, y, 3.7, 1.6)
     c.restore()
     for (const dir of [-1, 1]) {

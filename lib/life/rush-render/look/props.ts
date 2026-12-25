@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import type {ProductModel} from '../../products'
 import {loadForDevice} from './packed'
 
 /**
@@ -29,7 +30,8 @@ export const PROPS = [
   'wooden-stool', 'folding-stool', 'picnic-table', 'wet-floor', 'fire-alarm', 'extinguisher', 'security-camera', 'fluorescent', 'projector-screen',
   'hanging-lamp', 'caged-lamp', 'trash-can', 'aircon', 'utility-box', 'utility-box-2', 'street-lamp', 'street-lamp-2', 'manhole', 'shutter-door',
   'shutter-window', 'barrier', 'tyre', 'covered-car', 'gas-bottle', 'cement-bag', 'ladder', 'toolbox', 'security-light', 'hydrant'] as const
-export type PropId = (typeof PROPS)[number]
+/** a piece by its name, or one of FAN LIFE's own products (lib/life/products.ts), which live in their own folder */
+export type PropId = (typeof PROPS)[number] | `product:${ProductModel}`
 export type Face = 'x+' | 'x-' | 'z+' | 'z-'
 
 export interface PropPlace {
@@ -63,7 +65,7 @@ export function setPropLoader(l: ((id: PropId) => Promise<THREE.Object3D | null>
 let LOAD: (id: PropId) => Promise<THREE.Object3D | null> = fetchPiece
 function fetchPiece(id: PropId): Promise<THREE.Object3D | null> {
   if (typeof window === 'undefined') return Promise.resolve(null)
-  return loadForDevice(loader(), ROOT + id + '.glb').then(g => {
+  return loadForDevice(loader(), (id.startsWith('product:') ? '/life/products/' + id.slice(8) : ROOT + id) + '.glb').then(g => {
     // a piece's pivot is the middle of its floor print, so `y` is the floor it stands on
     const box = new THREE.Box3().setFromObject(g.scene), c = box.getCenter(new THREE.Vector3())
     const pivot = new THREE.Group(); g.scene.position.set(-c.x, -box.min.y, -c.z); pivot.add(g.scene)
