@@ -1,0 +1,543 @@
+{
+  "commit": "e21aab0d722b04317e1c1dae7149b806ecebfe52",
+  "size": "390x844",
+  "night": false,
+  "lite": true,
+  "frame": true,
+  "year": 1995,
+  "gl": "swiftshader",
+  "clubs": {
+    "hapoel-tel-aviv": {
+      "buildMs": 1601,
+      "buildings": 1984,
+      "streets": 712,
+      "errors": [],
+      "maxCalls": 274,
+      "medianCalls": 174,
+      "maxTriangles": 565519,
+      "views": [
+        {
+          "file": "00-route-0.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            21.964638427155787,
+            3.9000000000000004,
+            5.909993774402605,
+            26.451205242814048,
+            1.7,
+            -19.699979248008685
+          ],
+          "calls": 274,
+          "triangles": 565519,
+          "programs": 49,
+          "geometries": 245,
+          "textures": 91,
+          "firstMs": 1722,
+          "submitMs": 6.9,
+          "view": "route-0"
+        },
+        {
+          "file": "01-route-1.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            220.7366853430006,
+            3.9000000000000004,
+            65.79988784775256,
+            220.57771552333122,
+            1.7,
+            39.800373840824776
+          ],
+          "calls": 271,
+          "triangles": 451869,
+          "programs": 53,
+          "geometries": 265,
+          "textures": 105,
+          "firstMs": 190,
+          "submitMs": 3.7,
+          "view": "route-1"
+        },
+        {
+          "file": "02-route-2.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            225.1584729014612,
+            3.9000000000000004,
+            -304.8162675677086,
+            227.0717569951293,
+            1.7,
+            -330.74577477430466
+          ],
+          "calls": 247,
+          "triangles": 435016,
+          "programs": 53,
+          "geometries": 273,
+          "textures": 117,
+          "firstMs": 55,
+          "submitMs": 4.4,
+          "view": "route-2"
+        },
+        {
+          "file": "03-route-3.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            226.26198115561547,
+            3.9000000000000004,
+            -668.2089124000889,
+            231.19339614794848,
+            1.7,
+            -693.7369586663701
+          ],
+          "calls": 173,
+          "triangles": 302081,
+          "programs": 53,
+          "geometries": 274,
+          "textures": 120,
+          "firstMs": 14,
+          "submitMs": 4.3,
+          "view": "route-3"
+        },
+        {
+          "file": "04-route-4.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            198.66582564569202,
+            3.9000000000000004,
+            -1003.308171036594,
+            203.5805811810266,
+            1.7,
+            -1028.8394298780202
+          ],
+          "calls": 179,
+          "triangles": 334106,
+          "programs": 53,
+          "geometries": 278,
+          "textures": 123,
+          "firstMs": 19,
+          "submitMs": 3.6,
+          "view": "route-4"
+        },
+        {
+          "file": "05-route-5.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            213.73898795606223,
+            3.9000000000000004,
+            -1242.6906426722394,
+            209.2367068131259,
+            1.7,
+            -1268.2978577592019
+          ],
+          "calls": 163,
+          "triangles": 345610,
+          "programs": 53,
+          "geometries": 282,
+          "textures": 127,
+          "firstMs": 15,
+          "submitMs": 3.1,
+          "view": "route-5"
+        },
+        {
+          "file": "06-route-6.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            306.31084063981655,
+            3.9000000000000004,
+            -1342.0266736314895,
+            287.6305312006114,
+            1.7,
+            -1360.1110878950353
+          ],
+          "calls": 163,
+          "triangles": 317888,
+          "programs": 53,
+          "geometries": 287,
+          "textures": 128,
+          "firstMs": 9,
+          "submitMs": 2.9,
+          "view": "route-6"
+        },
+        {
+          "file": "07-route-7.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            393.94591738231213,
+            3.9000000000000004,
+            -1504.772448716928,
+            369.0469420589596,
+            1.7,
+            -1512.2585042769065
+          ],
+          "calls": 174,
+          "triangles": 341923,
+          "programs": 53,
+          "geometries": 291,
+          "textures": 128,
+          "firstMs": 8,
+          "submitMs": 3,
+          "view": "route-7"
+        },
+        {
+          "file": "08-route-8.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            309.84197199438654,
+            3.9000000000000004,
+            -1549.132022216261,
+            284.5267600187115,
+            1.7,
+            -1555.0599259457963
+          ],
+          "calls": 150,
+          "triangles": 352967,
+          "programs": 53,
+          "geometries": 292,
+          "textures": 128,
+          "firstMs": 5,
+          "submitMs": 2.3,
+          "view": "route-8"
+        },
+        {
+          "file": "09-route-9.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            161.12162659963815,
+            3.9000000000000004,
+            -1572.693625439087,
+            136.32791133453958,
+            1.7,
+            -1580.5212485363766
+          ],
+          "calls": 178,
+          "triangles": 363601,
+          "programs": 53,
+          "geometries": 297,
+          "textures": 128,
+          "firstMs": 8,
+          "submitMs": 2.6,
+          "view": "route-9"
+        },
+        {
+          "file": "33-gate-family.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            -66.97827241950519,
+            2.9,
+            -1657.1701189893938,
+            -44.98274012015676,
+            4.7,
+            -1657.6134685899576
+          ],
+          "calls": 164,
+          "triangles": 336645,
+          "programs": 53,
+          "geometries": 298,
+          "textures": 128,
+          "firstMs": 5,
+          "submitMs": 2.4,
+          "view": "gate-family"
+        },
+        {
+          "file": "34-gate-ultras.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            0.26943652428948756,
+            2.9,
+            -1595.520509240402,
+            -0.17391307627435504,
+            4.7,
+            -1617.5160415397504
+          ],
+          "calls": 158,
+          "triangles": 335442,
+          "programs": 53,
+          "geometries": 301,
+          "textures": 128,
+          "firstMs": 5,
+          "submitMs": 2.3,
+          "view": "gate-ultras"
+        }
+      ]
+    },
+    "panathinaikos": {
+      "buildMs": 684,
+      "buildings": 760,
+      "streets": 198,
+      "errors": [],
+      "maxCalls": 211,
+      "medianCalls": 163,
+      "maxTriangles": 336520,
+      "views": [
+        {
+          "file": "00-route-0.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            1.1948089434240887,
+            3.9000000000000004,
+            6.899077832601978,
+            1.6506368552530382,
+            1.7,
+            -19.09692610867326
+          ],
+          "calls": 211,
+          "triangles": 328526,
+          "programs": 46,
+          "geometries": 176,
+          "textures": 114,
+          "firstMs": 1639,
+          "submitMs": 5.5,
+          "view": "route-0"
+        },
+        {
+          "file": "01-route-1.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            -88.49972320132527,
+            3.9000000000000004,
+            -3.390453518612084,
+            -82.00092266224912,
+            1.7,
+            -28.565154937959715
+          ],
+          "calls": 164,
+          "triangles": 255403,
+          "programs": 46,
+          "geometries": 183,
+          "textures": 119,
+          "firstMs": 16,
+          "submitMs": 3,
+          "view": "route-1"
+        },
+        {
+          "file": "02-route-2.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            -76.9945720670824,
+            3.9000000000000004,
+            -38.315767991956015,
+            -70.08475977639202,
+            1.7,
+            -63.38077336014663
+          ],
+          "calls": 160,
+          "triangles": 256710,
+          "programs": 46,
+          "geometries": 183,
+          "textures": 119,
+          "firstMs": 5,
+          "submitMs": 3.1,
+          "view": "route-2"
+        },
+        {
+          "file": "03-route-3.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            -12.260453380231885,
+            3.9000000000000004,
+            -288.1056556624827,
+            -11.131822065893715,
+            1.7,
+            -314.0811477917244
+          ],
+          "calls": 172,
+          "triangles": 259039,
+          "programs": 46,
+          "geometries": 191,
+          "textures": 126,
+          "firstMs": 27,
+          "submitMs": 3.3,
+          "view": "route-3"
+        },
+        {
+          "file": "04-route-4.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            8.076159006332068,
+            3.9000000000000004,
+            -369.50258655714913,
+            7.312803312226441,
+            1.7,
+            -395.4913781428362
+          ],
+          "calls": 163,
+          "triangles": 236478,
+          "programs": 47,
+          "geometries": 196,
+          "textures": 132,
+          "firstMs": 37,
+          "submitMs": 4.4,
+          "view": "route-4"
+        },
+        {
+          "file": "05-route-5.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            34.02835455195514,
+            3.9000000000000004,
+            -466.67249596534595,
+            27.83881816014954,
+            1.7,
+            -491.92501344884676
+          ],
+          "calls": 150,
+          "triangles": 205516,
+          "programs": 48,
+          "geometries": 204,
+          "textures": 137,
+          "firstMs": 20,
+          "submitMs": 3.1,
+          "view": "route-5"
+        },
+        {
+          "file": "06-route-6.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            83.59937656689993,
+            3.9000000000000004,
+            -599.0135083325873,
+            57.60207811033351,
+            1.7,
+            -599.3883055580424
+          ],
+          "calls": 140,
+          "triangles": 169712,
+          "programs": 49,
+          "geometries": 215,
+          "textures": 138,
+          "firstMs": 8,
+          "submitMs": 2.3,
+          "view": "route-6"
+        },
+        {
+          "file": "30-gate-family.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            -72.97671640631997,
+            2.9,
+            -613.6430805123484,
+            -51.64636752136754,
+            4.7,
+            -608.2564102564103
+          ],
+          "calls": 139,
+          "triangles": 195090,
+          "programs": 49,
+          "geometries": 219,
+          "textures": 138,
+          "firstMs": 6,
+          "submitMs": 2.3,
+          "view": "gate-family"
+        },
+        {
+          "file": "31-gate-ultras.jpg",
+          "people": {
+            "made": 44,
+            "skinned": 4,
+            "far": 40
+          },
+          "camera": [
+            8.728492601719728,
+            2.9,
+            -700.5817816096826,
+            5.604724596391261,
+            4.7,
+            -678.8046818613486
+          ],
+          "calls": 199,
+          "triangles": 336520,
+          "programs": 49,
+          "geometries": 229,
+          "textures": 138,
+          "firstMs": 7,
+          "submitMs": 2.8,
+          "view": "gate-ultras"
+        }
+      ]
+    }
+  },
+  "budget": {
+    "calls": 500,
+    "triangles": 600000,
+    "over": []
+  },
+  "seconds": 152
+}

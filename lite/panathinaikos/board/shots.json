@@ -1,0 +1,31 @@
+{
+  "club": "panathinaikos",
+  "year": 1995,
+  "commit": "e21aab0d722b04317e1c1dae7149b806ecebfe52",
+  "duration": 6,
+  "beats": [
+    {
+      "src": "shot-0.jpg",
+      "view": "route-0",
+      "start": 0,
+      "duration": 2,
+      "check": "Readable skyline"
+    },
+    {
+      "src": "shot-1.jpg",
+      "view": "route-3",
+      "start": 2,
+      "duration": 2,
+      "check": "Walking direction"
+    },
+    {
+      "src": "shot-2.jpg",
+      "view": "route-6",
+      "start": 4,
+      "duration": 2,
+      "check": "Approach clear"
+    }
+  ],
+  "skip": "return to current state",
+  "progress": false
+}
