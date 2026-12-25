@@ -107,7 +107,7 @@ import {loadStep} from '@/lib/life/hood/matchday'
 import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
-import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, missionWaits, owesTurn, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, dueNow, missionWaits, owesTurn, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -726,7 +726,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // what his hands held in the life before never comes into this one (audit 21.12.2026: Quit → Continue reopened the old
     // act and wrote its keys; Try again on the bus kept riding over the restored place). The album claims stay: they are the account's.
     window.clearTimeout(timers.current.act); window.clearTimeout(timers.current.bridge); filmWait.current = []
-    setAct(null); callRef.current = null; tonightRef.current = false; dramaActRef.current = null; dramaRef.current = null; sayRef.current = null
+    setAct(null); callRef.current = null; freeAt.current = 0; turnOpen.current = false; turnAgain.current = 0; tonightRef.current = false; dramaActRef.current = null; dramaRef.current = null; sayRef.current = null
     busRef.current = null; stageRef.current?.setBusRide?.(null); setBusView(null); setBusPick(null); if (carRef.current) carRef.current = {car: {...carRef.current.car, v: 0}, driving: false}
     gameRef.current = null; setGameOn(false); chantRef.current = null; setChanting(false); breadRef.current = null
     cineRef.current = false; setCine(null); afterCine.current = null
@@ -923,7 +923,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    * asks him. `asked`: the question is on the glass; `at`: when it may be put (the street's clock; the line before it is said
    * out first, and a question he walked away from comes back). `night`: the end asks its leader whether he is on tonight.
    */
-  const callRef = useRef<{act: ActId; mission: string | null; asked: boolean; at: number; night?: string} | null>(null), tonightRef = useRef(false)
+  const callRef = useRef<{act: ActId; mission: string | null; asked: boolean; at: number; /** he left it once: it is put to him again */ again?: true; night?: string} | null>(null), tonightRef = useRef(false)
   /** the QA stand only: the scene an act is opened in */
   const qaV = useRef<string | undefined>(undefined)
   const callFor = useCallback((asked: ActId, mission: string) => { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/')
@@ -1411,6 +1411,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const afterwardRef = useRef<() => void>(() => {})
   /** the street's time since which nothing is asked of him or played: a held turn comes a breath after the game */
   const freeAt = useRef(0)
+  /** the turn is open on the glass; and, when he left it unanswered, when it is put to him again */
+  const turnOpen = useRef(false), turnAgain = useRef(0)
   /** the open mission's own game is being asked or played (story/play.ts → missionWaits) */
   const askedOrPlaying = () => (!!callRef.current?.mission && callRef.current.mission === playRef.current.plan?.split('/')[0]) || actOpen.current
   const afterward = useCallback(() => {
@@ -1517,12 +1519,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       return
     }
     // (what the place asked of his hands comes before what he is asked about it: the loop puts the turn to him a breath after the game, or after his no)
-    const cm = askedOrPlaying() ? null : wantsComplication(run, playRef.current)
-    if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state, playRef.current.plan); if (c) openScript(c)
+    const cm = askedOrPlaying() || run.sim.t < turnAgain.current ? null : wantsComplication(run, playRef.current)
+    if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state, playRef.current.plan); if (c) { turnOpen.current = true; openScript(c) }
       // the narrator, years later: what happened, in his own voice (under five it is Dad's side of it: no voice)
       cinemaRef.current?.push(voCut(w(turnKey(cm, playRef.current.plan)), shellRef.current.name || null, {under5: playRef.current.state.age < 5, quiet: true})) }
     // a shared chapter's last word, on its last step (story/play.ts → wantsClose)
-    else { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
+    else if (!askedOrPlaying()) { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
   }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, playCine, cue])
 
   afterwardRef.current = afterward
@@ -1641,7 +1643,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const endTalk = useCallback(() => {
     setTalk(null); go({t: 'talkEnd'})
     // he walked away from the question: it is put to him again in a while
-    if (callRef.current?.asked) callRef.current = {...callRef.current, asked: false, at: (runRef.current?.sim.t ?? 0) + 14}
+    if (callRef.current?.asked) callRef.current = {...callRef.current, asked: false, again: true, at: (runRef.current?.sim.t ?? 0) + 14}
+    // the same for the mission's turn: it is never answered for him because he looked away
+    if (turnOpen.current) { turnOpen.current = false; const pl = playRef.current; if (pl.plan && !pl.choice) { setPlay({...pl, asked: false}); turnAgain.current = (runRef.current?.sim.t ?? 0) + 14 } }
     // a drama has ended: the line that says what stayed, then the game of his hands, the film, or the night's own link
     { const dr = dramaRef.current; dramaRef.current = null
       const o = dr?.out
@@ -1720,7 +1724,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
     } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); dirty = true }
     else if (a?.k === 'skipped') { pendingDone.current = true; setJobState(run.job); dirty = true }
-    else if (a?.k === 'dropped') { missRef.current = null; setJobState(run.job); setObjIx(-1); dirty = true
+    else if (a?.k === 'dropped') { missRef.current = null; if (callRef.current?.mission) callRef.current = null; setJobState(run.job); setObjIx(-1); dirty = true
       // a dropped mission takes its held night with it: no full time lands later on no plan (play.ts → holdAfter)
       if (holdRef.current && !holdAfter(a, holdRef.current)) { holdRef.current = null; matchEnd.current = null; pendingDone.current = false; outSince.current = null; setMatchMin(null) } }
     // the table sat at for the first time: it opens at once
@@ -2262,7 +2266,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           // Enter stand: he walks himself up the tunnel; a touch on the stick takes the walk back
           const wk = walkInRef.current, moving = Math.abs(raw.x) + Math.abs(raw.z) > 0.1
           if (wk && moving) { walkInRef.current = null; if (wk.floor) floorApi.current?.walkCancelled() }
-          const input = wk && !moving && !pg0 ? walkTo(runRef.current!, wk) : pg0 && pg0.skill !== 'pace' ? IDLE : feelRef.current.ch?.c.kind === 'carry' ? {...base, sprint: false} : base
+          let input = wk && !moving && !pg0 ? walkTo(runRef.current!, wk) : pg0 && pg0.skill !== 'pace' ? IDLE : feelRef.current.ch?.c.kind === 'carry' ? {...base, sprint: false} : base
           // the things of the flat he can use (places/home.ts): the cupboard, the paper on the table, the radio
           if (input.act && shellRef.current.screen === 'playing' && useRef_.current && !(discoverCity && run.job==='active' && level.steps[run.sim.step]?.kind==='talk' && Math.hypot(level.steps[run.sim.step]!.x-run.sim.x,level.steps[run.sim.step]!.z-run.sim.z)<level.steps[run.sim.step]!.r)) { act.current = false; actOn(useRef_.current); acc = 0; break }
           // at the wheel (drive/): the stick is the pedals and the wheel; the street goes on round him, and he is where the car is
@@ -2307,6 +2311,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           }
           // A person expecting him starts the exchange. Unrelated passers-by never seize control.
           const asking = askedOrPlaying(), waits = missionWaits(run, playRef.current, asking); if (asking) freeAt.current = run.sim.t
+          // he speaks to the one the way goes on with, and a question is still open: it is put to him now, not a word about the weather
+          { const s0 = waits && input.act && !actOpen.current && shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
+            if (s0?.kind === 'talk' && Math.hypot(s0.x - run.sim.x, s0.z - run.sim.z) < s0.r) { input = {...input, act: false}; if (callRef.current) { if (!callRef.current.asked) callRef.current = {...callRef.current, at: 0} } else { turnAgain.current = 0; freeAt.current = -9 } } }
           const waiting = !waits && discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
             shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
           const greet = waiting?.kind === 'talk' && Math.hypot(waiting.x-run.sim.x,waiting.z-run.sim.z)<waiting.r*.7
@@ -2425,11 +2432,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             window.setTimeout(persist, 0) } }
         // THE CALL (story/call.ts): the moment of the game has come; the one who gives the mission asks him, or the moment itself does when he is not beside him
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current && !cineRef.current) {
-          const cl = callRef.current, st = playRef.current.state, tg = cl?.mission && !cl.asked && sim.t > cl.at - 10 ? stepTarget(run.level, sim) : null
+          const cl = callRef.current, st = playRef.current.state, left = !cl ? turnAgain.current : cl.mission && cl.again && !cl.asked ? cl.at : 0, tg = left && sim.t > left - 10 ? stepTarget(run.level, sim) : null
           // (he walked away from the question and has come to the next thing: it is put to him there, not later)
           const come = !!tg && Math.hypot(tg.x - sim.x, tg.z - sim.z) < tg.r + 0.4
           // a turn that waited for the game, or was open when he left the game: it is put to him now
-          if (!askedOrPlaying() && sim.t - freeAt.current > 0.9 && wantsComplication(run, playRef.current)) afterwardRef.current()
+          if (!askedOrPlaying() && sim.t - freeAt.current > 0.9 && (come || sim.t >= turnAgain.current) && dueNow(run, playRef.current)) { turnAgain.current = 0; afterwardRef.current() }
           else if (cl && !cl.asked && (come || sim.t >= cl.at)) { const who = cl.mission ? missionById(cl.mission)?.giver ?? 'mate' : 'mate', p = stage?.personAt(who) ?? null, here = !!p && Math.hypot(p.x - sim.x, p.z - sim.z) < 7
             const script = callScript({act: cl.act, who, state: st, here, lead: !cl.mission, mission: cl.mission})
             if (cl.mission && !asksHim(st, who)) { callRef.current = null; setPlay({...playRef.current, state: applyEffects(st, callEffects({mission: cl.mission, act: cl.act, who, yes: false, state: st})).state}) } else callRef.current = {...cl, asked: true}

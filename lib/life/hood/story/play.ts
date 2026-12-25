@@ -29,7 +29,7 @@ import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
 import {STORY_WORDS} from './words'
-import {opensAt} from './way-acts'
+import {turnStep} from './way-acts'
 import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
@@ -255,6 +255,10 @@ export function owesTurn(play: StoryPlay): Mission | null {
   return m?.turnAfterGame && m.complication && playedIt(m, play) ? m : null
 }
 
+/** `turnStep`, read once for a plan (the loop asks every frame) */
+const TURNS = new Map<string, number>()
+const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) TURNS.set(k, turnStep(m, plan.split('/')[1] ?? '', steps)); return TURNS.get(k)! }
+
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */
 export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null {
   if (!play.plan || play.choice || play.asked || run.job !== 'active') return null
@@ -262,19 +266,21 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   const j = run.level.hood!.jobs[0]
   if (!m?.complication || !j) return null
   // a turn about the game waits for the game (`act:<mission>`: how it went), and is not put to one who would not play it
-  if (m.turnAfterGame && !playedIt(m, play)) return null
-  // a way whose own game opens in a place further on (way-acts.ts → IN_FULL_AT.go) asks when he has been there
-  const at = opensAt(m, play.plan.split('/')[1] ?? '')
-  if (at !== null && run.sim.step <= j.from + at) return null
+  if (m.turnAfterGame) { if (!playedIt(m, play)) return null }
+  // every other turn is asked where it is written for: at the end of his way, after his game (way-acts.ts → turnStep)
+  else if (run.sim.step <= j.from + turnStepOf(play.plan, m, j.steps)) return null
   return run.sim.step > j.from && run.sim.step < j.from + j.steps ? m : null
 }
 
+/** what the open mission has to ask him now: its turn, then its last word */
+export const dueNow = (run: HoodRun, play: StoryPlay): Mission | null => wantsComplication(run, play) ?? wantsClose(run, play)
+
 /**
  * First what he does, then what he is asked about it (rule life-mini-games-hand 34). `busy`: the way's own game is being called
- * or played. The turn is not put to him meanwhile (`wantsComplication` and not busy), and the mission's next step waits for
- * both: without this the last line of a way was said before its game, and a short way ended before its question.
+ * or played. The turn and the last word are not put to him meanwhile (`dueNow` and not busy), and the mission's next step
+ * waits for all of them: without this the last line of a way was said before its game, and a short way ended before its question.
  */
-export const missionWaits = (run: HoodRun, play: StoryPlay, busy: boolean): boolean => run.job === 'active' && !!play.plan && (busy || !!wantsComplication(run, play))
+export const missionWaits = (run: HoodRun, play: StoryPlay, busy: boolean): boolean => run.job === 'active' && !!play.plan && (busy || !!dueNow(run, play))
 
 /** the last word, told as it happens (the screenplay's third scene): who asks it is heard, the answer lands at once */
 export const closeFlag = (mission: string) => `story:close:${mission}`

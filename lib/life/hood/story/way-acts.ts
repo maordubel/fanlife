@@ -228,8 +228,6 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>
   if (mine && at >= 0) return {act: mine.act, at, ...(mine.v ? {v: mine.v} : {})}
   return {act: spread && b.pool.includes(spread) ? spread : b.act, at: b.at, ...(b.v ? {v: b.v} : {})}
 }
-/** the step of the place a way's own game opens in, when it is given by its place (`IN_FULL_AT.go`): the mission's turn comes after it */
-export const opensAt = (m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): number | null => (IN_FULL_AT[`${m.id}/${approachId}`]?.go ? wayAct(m, approachId)?.at ?? null : null)
 /** the same, as the body that carries it would play it, before the spread (the asker's map is generated from this: no loop) */
 export const bodyWayAct = (m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): WayAct | null => {
   const b = wayActBase(m, approachId, m.giver)
@@ -366,6 +364,36 @@ export function gameAfterTalk(m: Pick<Mission, 'id' | 'approaches' | 'giver' | '
   const arr = arrivalLine(m, approachId)
   if (!arr) return wordAct(m, approachId, say)
   return m && approachId && say === arr ? wayAct(m, approachId)?.act ?? null : null
+}
+
+/**
+ * The step a way's own game opens after (its own game, or a line's act), counted from its first: the mission's turn never
+ * comes before it (`turnStep`, rule life-mini-games-hand 34). Null when it opens with the way's first step,
+ * or when the way ends with it.
+ */
+export function opensAt(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string): number | null {
+  const way = m.approaches.find(x => x.id === approachId); if (!way) return null
+  const said = way.steps.findIndex(s => s.do === 'talk' && actAfterSay(s.say) !== null), at = wayAct(m, approachId)?.at ?? said
+  return at > 0 && at + 1 < way.steps.length + (way.stays ? 0 : 1) ? at : null
+}
+
+/**
+ * The turn of a mission is written for the place his way arrives at: the gate, the corner, the door with his finger on the
+ * bell. It is asked when only the way's end is ahead of him. These are the ones written for the road before the way's last
+ * line (that line answers the turn, or comes after it), a mission or one way of it.
+ */
+export const TURN_ON_THE_WAY: ReadonlySet<string> = new Set([
+  'the-promise', // the police line is on the road; the wrong gate comes after it
+  'too-dear', // the coins are counted at the coach door; the far gate comes after the ride
+  'hta-cup-stall', // the queue is at the stall he is leaving
+  'md18-way-out', // he loses his father in the push before he finds him by the lamp post
+  'the-window/own-up', 'f03-window', 'organiser-shift/ask-her', 'cup-static/next-door', 'away-the-list/both-riders', 'fanzine-proof/show-the-proof',
+  'fanzine-letter/the-page', 'coach-rotate/the-shy-one', 'ata-the-window/whistle', 'loyal-taxi/the-cafe',
+])
+/** the step after which a way's turn is asked, of the `steps` it has on the road (never before its game) */
+export function turnStep(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string, steps: number): number {
+  const last = Math.max(0, steps - 2), early = TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(`${m.id}/${approachId}`)
+  return Math.min(last, Math.max(opensAt(m, approachId) ?? 0, early ? last - 1 : last))
 }
 
 /** the variant the way's game plays in (a card act opened by a chapter of the written life) */
