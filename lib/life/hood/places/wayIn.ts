@@ -22,7 +22,7 @@ export const wayY = (d: number): number => d < WAY.foot ? 0 : Math.min(WAY.steps
 /** the same as a slope: what a lens and a hand on the rail follow */
 export const waySlope = (d: number): number => Math.max(0, Math.min(1, (d - WAY.foot + 0.1) / (TOP - WAY.foot + 0.1))) * LIFT
 /** the underside of what is over his head (the lowest beam, where there are beams) */
-export const wayCeiling = (d: number): number => 2.62 + Math.max(0, Math.min(1, (d - WAY.foot - 0.9) / (TOP - WAY.foot - 1.1))) * 2.4
+export const wayCeiling = (d: number): number => (d < WAY.foot + 0.6 ? 2.62 : 2.9 + Math.max(0, Math.min(1, (d - WAY.foot - 1) / (TOP - WAY.foot - 1.2))) * 2.1)
 /** how far up he has come, 0 at the foot of the stairs, 1 on the landing */
 export const wayClimb = (d: number): number => waySlope(d) / LIFT
 
