@@ -38,7 +38,7 @@ export type Pair = {node: string; thing: string; lines: number; how: How; by: st
 
 /** what each game puts in his hands. Only what the game itself draws; a game about people or roads has no row */
 export const ACT_SHOWS: Readonly<Record<string, readonly string[]>> = {
-  'radio-dial': ['radio'], 'packet-open': ['packet', 'sticker', 'album'], 'coin-count': ['coin', 'money'], 'first-touch': ['ball'], 'street-football': ['ball'], 'penalty-wall': ['ball'], 'ball-back': ['ball'], 'dust-trials': ['ball'], 'chalk-goal': ['chalk', 'ball'],
+  'radio-dial': ['radio'], 'first-voice': ['radio'], 'packet-open': ['packet', 'sticker', 'album'], 'coin-count': ['coin', 'money'], 'first-touch': ['ball'], 'street-football': ['ball'], 'penalty-wall': ['ball'], 'ball-back': ['ball'], 'dust-trials': ['ball'], 'chalk-goal': ['chalk', 'ball'],
   'banner-crew': ['banner', 'bedsheet', 'paint'], 'cloth-roll': ['banner', 'bedsheet', 'paint'], 'tifo-mosaic': ['mosaic-sheet', 'sheet', 'banner'], 'mosaic-raise': ['mosaic-sheet', 'sheet', 'banner'],
   'spot-the-shirt': ['shirt'], 'shirt-rescue': ['shirt'], 'shirt-memory': ['shirt'], 'kit-detective': ['shirt'], 'crest-kit': ['shirt', 'badge'], 'cuff-roll': ['shirt'],
   'sticker-triangle': ['sticker', 'album'], 'swap-wall': ['sticker', 'album'], 'lost-scarf': ['scarf'], 'programme-hunt': ['programme'], 'ticket-desk': ['ticket', 'two-tickets', 'card'], 'pocket-check': ['key', 'keys', 'ticket', 'two-tickets', 'card', 'coin'],

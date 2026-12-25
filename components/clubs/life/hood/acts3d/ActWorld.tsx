@@ -105,10 +105,11 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const entryFilm = useRef(entryFilmOf(act, demo.current)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
   const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}})
   const [, setTick] = useState(0), [goes, setGoes] = useState(0), [finger, setFinger] = useState<{x: number; y: number} | null>(null)
-  const flow = useActFlow({reduced})
+  const flow = useActFlow({reduced, calm: !!plugOf(def3d(act).kind)?.calm})
   const paused=useRef(false);paused.current=flow.paused
   const phase = useRef(flow.phase); phase.current = flow.phase
   const finish = useRef(flow.finish); finish.current = flow.finish
+  const begin = useRef(flow.start); begin.current = flow.start
   const d = def3d(act)
   const feel = (evs: ActCue[], src: 'touch' | 'step', at: {x: number; y: number} | null = null) => { if (evs.length) { actSound(evs); juiceCues(juice.current, evs, src, at) } }
 
@@ -127,7 +128,9 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
       let s = st.current
       if (wait) { if (ph === 'intro') s = demo.current }
       else if (ph === 'intro') {
-        // the act plays itself under the title (its tap way, silent), and starts again when it is over
+        // the film leads in and the act begins in its last frame: nobody presses anything (rule life-one-yes). With motion turned down he reads the goal, and it begins
+        if (life.current > (still.current ? 2 : Math.max(ENTRY_S, filmLength(entryFilm.current)) + 0.1)) begin.current()
+        // (until then the act plays itself, its tap way, silent)
         s = demo.current
         if (life.current > Math.max(ENTRY_S, still.current ? 0 : filmLength(entryFilm.current)) && !s.done) { demoT.current += dt; if (demoT.current >= (plugOf(s.kind)?.demo ?? DEMO_TAP[s.kind] ?? 1)) { demoT.current = 0; d.tap(s) } d.step(s, dt) }
         if (s.done && (demoEnd.current += dt) > 1.5) { demo.current = make(DEMO.seed); demoT.current = 0; demoEnd.current = 0 }

@@ -18,11 +18,11 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   /* ── the opening, at home: his bed, and a voice through the wall that gives him somewhere to be ── */
   'wk.bed|b1|l0': [b('hero', 'bed.1', {as: 'thought'}), b('hero', 'bed.2', {as: 'thought', cut: true}), b('dad', 'bed.3', {as: 'shout', over: true}), b('hero', 'bed.4', {as: 'thought'})],
   /* the radio (OPEN.02): the match is on, the voice drowns, and Dad runs out of hands */
-  'story.m.open-radio.offer': [b('radio', 'radio.1', {as: 'radio', cut: true}), b('dad', 'radio.2', {as: 'shout', over: true, mood: 'worried', gesture: 'shrug'}), b('dad', 'radio.3', {mood: 'worried', gesture: 'open'}), b('dad', 'radio.4', {mood: 'smile', gesture: 'point', prop: 'radio'})],
+  'story.m.open-radio.offer': [b('radio', 'radio.0', {as: 'radio'}), b('radio', 'radio.1', {as: 'radio', cut: true}), b('dad', 'radio.2', {as: 'shout', over: true, mood: 'worried', gesture: 'shrug'}), b('dad', 'radio.3', {mood: 'worried', gesture: 'open'}), b('dad', 'radio.4', {mood: 'smile', gesture: 'point'})],
   'story.m.open-radio.again': [b('dad', 'radio.again', {as: 'shout', mood: 'laugh', gesture: 'point'})],
-  'story.s.open-radio.aerial': [b('dad', 'aerial.1', {gesture: 'point', mood: 'neutral'}), b('dad', 'aerial.2', {as: 'shout', mood: 'worried'}), b('hero', 'aerial.3', {shot: 'close'}), b('dad', 'aerial.4', {mood: 'laugh', shot: 'two'})],
+  'story.s.open-radio.aerial': [b('dad', 'aerial.1', {as: 'whisper', gesture: 'point', mood: 'neutral'}), b('hero', 'aerial.2', {shot: 'close'}), b('dad', 'aerial.3', {mood: 'smile', shot: 'two'})],
   'story.s.open-radio.sill': [b('dad', 'sill.1', {gesture: 'point', mood: 'warm'}), b('hero', 'sill.2', {}), b('dad', 'sill.3', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
-  'story.m.open-radio.c': [b('radio', 'cable.1', {as: 'radio', cut: true}), b('dad', 'cable.2', {as: 'shout', over: true, mood: 'surprised', gesture: 'point'}), b('dad', 'cable.3', {mood: 'worried'})],
+  'story.m.open-radio.c': [b('radio', 'cable.1', {as: 'radio', cut: true}), b('dad', 'cable.2', {mood: 'warm', gesture: 'point'}), b('dad', 'cable.3', {mood: 'smile'})],
   'story.s.open-radio.end': [b('dad', 'found.1', {as: 'whisper', mood: 'surprised', gesture: 'nod'}), b('dad', 'found.2', {mood: 'smile'}), b('hero', 'found.3', {shot: 'close'}), b('dad', 'found.4', {as: 'whisper', mood: 'proud', gesture: 'ruffle', shot: 'close'})],
 
   /* ── the night on the roof (chapter 5): one radio, one building, and the only one light enough to climb. In both lives; Dad comes home wet in the first ── */
@@ -63,8 +63,8 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
 export const ANSWERS: Readonly<Record<string, Answer>> = {
   'story.m.open-radio.a.aerial': {key: 'sp.radio.a.aerial', act: 'give', reply: [b('dad', 'radio.a.aerial.r', {mood: 'smile', gesture: 'give'})]},
   'story.m.open-radio.a.sill': {key: 'sp.radio.a.sill', reply: [b('dad', 'radio.a.sill.r', {mood: 'surprised', cut: true})]},
-  'story.m.open-radio.c.higher': {key: 'sp.cable.higher', reply: [b('dad', 'cable.higher.r', {as: 'whisper', mood: 'worried'})]},
-  'story.m.open-radio.c.mum-holds': {key: 'sp.cable.mum', as: 'shout', reply: [b('dad', 'cable.mum.r', {mood: 'laugh', gesture: 'laugh'})]},
+  'story.m.open-radio.c.higher': {key: 'sp.cable.higher', reply: [b('dad', 'cable.higher.r', {mood: 'proud'})]},
+  'story.m.open-radio.c.mum-holds': {key: 'sp.cable.mum', as: 'shout', reply: [b('dad', 'cable.mum.r', {mood: 'warm', gesture: 'open'})]},
   'story.m.open-radio.c.save-it': {key: 'sp.cable.save', reply: [b('dad', 'cable.save.r', {mood: 'warm', gesture: 'thumb'})]},
   'story.m.the-way-in.a.with-dad': {key: 'sp.two.dad', reply: [b('dad', 'two.dad.r', {mood: 'laugh', gesture: 'ruffle'})]},
   'story.m.the-way-in.a.short-cut': {key: 'sp.two.mate', reply: [b('dad', 'two.mate.r', {mood: 'warm', gesture: 'point'})]},

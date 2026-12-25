@@ -118,6 +118,11 @@
 
 /* ── before and after: the poster's words on the picture ── */
 .intro, .result { position: absolute; inset-inline: 0; inset-block-end: 0; max-block-size: 100%; overflow-y: auto; touch-action: pan-y; display: grid; gap: 12px; padding: 20px 20px calc(var(--lg-safe-b, 0px) + 18px); animation: rise .45s var(--e-spring) both; }
+/* the lead-in: a line over the film. The picture stays his; a touch anywhere hurries it */
+.hurry { position: absolute; inset: 0; border: 0; background: none; }
+.hurry:focus-visible { outline: 3px solid var(--lg-cream); outline-offset: -6px; }
+.early { position: absolute; inset-block-start: calc(var(--lg-safe-t, 0px) + 10px); inset-inline-start: 14px; }
+.intro[data-lead] { pointer-events: none; padding-block-end: calc(var(--lg-safe-b, 0px) + 40px); }
 .where { display: inline-flex; align-items: center; gap: 6px; margin: 0; font: var(--fw-strong) var(--fs-4)/var(--lh-3) var(--lg-body); }
 .where svg { inline-size: 18px; block-size: 18px; }
 .title { margin: 0; font: var(--fw-head) var(--fs-poster)/var(--lh-1) var(--lg-head); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }

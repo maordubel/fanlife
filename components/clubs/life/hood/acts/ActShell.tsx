@@ -14,12 +14,14 @@ import {langDir, screenLang} from '@/lib/life/hood/lang'
 type W = (k: string, extra?: Record<string, string>) => string
 const buzz = (p: number | number[]) => { try { navigator.vibrate?.(p) } catch { /* no buzz here */ } }
 
-/** the flow of one act: intro → count → play → result, and Retry straight back into the count */
-export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
+/** the flow of one act: its film → count → play → result, and Retry straight back into the count. A quiet act (a kitchen, a
+ *  vigil) has no count: three numbers and a whistle over a held breath are another game's */
+export function useActFlow(o: {reduced?: boolean; calm?: boolean; onGo?: () => void} = {}) {
   const [phase, setPhase] = useState<ShellPhase>('intro')
   const [paused, setPaused] = useState(false)
   const [countT, setCountT] = useState(0)
   const go = useRef(o.onGo); go.current = o.onGo
+  const calm = useRef(!!o.calm); calm.current = !!o.calm
   useEffect(() => {
     if (phase !== 'count') return
     const t0 = performance.now(); let last = -1, raf = 0
@@ -33,7 +35,7 @@ export function useActFlow(o: {reduced?: boolean; onGo?: () => void} = {}) {
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)
   }, [phase])
-  const start = useCallback(() => { setCountT(0); setPhase('count') }, [])
+  const start = useCallback(() => { setCountT(0); setPhase(p => p === 'play' || p === 'count' ? p : calm.current ? 'play' : 'count') }, [])
   const finish = useCallback(() => setPhase('result'), [])
   return {phase, paused, setPaused, countT, start, finish, retry: start}
 }
