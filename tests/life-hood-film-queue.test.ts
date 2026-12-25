@@ -45,7 +45,8 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host).toMatch(/const free = playing_ [^\n]*!bridgeQ\.current\.some\(q => q\.ages \|\| q\.id\.startsWith\('walk-home'\)\)/)
     // nor under the title of the act: they set off as it leaves, and a talk or a game he opens himself takes the glass from it
     expect(host).toMatch(/const free = playing_ [^\n]*titled\(\) \?\? 0\) < TITLE_TAIL/)
-    expect(host.match(/cinemaRef\.current\?\.untitle\(\)/g)).toHaveLength(3)
+    expect(host).toMatch(/titled\(\) \?\? 0\) < TITLE_TAIL && offerNow\(/)
+    expect(host).toMatch(/if \(shell\.screen === 'dialogue'\) cinemaRef\.current\?\.untitle\(\)/)
     // a life left between the two and taken up again wears its own age
     expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)
     const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]

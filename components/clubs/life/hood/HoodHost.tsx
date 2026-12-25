@@ -823,7 +823,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const d = hooked(d0); registerBuilt(d)
     const script = dramaScript(d, playRef.current.state)
     dramaRef.current = {id, out: null}; sayRef.current = null
-    setTalk({script, id: script.start}); go({t: 'talk'}); cinemaRef.current?.settle(); cinemaRef.current?.untitle()
+    setTalk({script, id: script.start}); go({t: 'talk'}); cinemaRef.current?.settle()
   }, [go, hooked])
   /** THE WORKER's own conversation (its club only, story/drama/worker.ts): its branch's effects land as it opens */
   const [workerOn, setWorkerOn] = useState(false)
@@ -988,6 +988,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}
   }, [shell.screen === 'spray']) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (shell.screen === 'playing') backRef.current = false }, [shell.screen])
+  // whoever opened the talk, the act's title gives it the glass
+  useEffect(() => { if (shell.screen === 'dialogue') cinemaRef.current?.untitle() }, [shell.screen])
   // (what the narrator may call yesterday: the last chapter lived, and the day it was lived on)
   useEffect(() => { const d = play.state.done; if (d.length) lastDone.current = {id: d[d.length - 1]!, day: dayIndex(play.state.week, play.state.day)} }, [play.state.done.length]) // eslint-disable-line react-hooks/exhaustive-deps
   // U09 lives over the shop: anything that takes the screen away closes it (no stale preview waiting under a film)
@@ -1039,7 +1041,6 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [shell.screen === 'playing']) // eslint-disable-line react-hooks/exhaustive-deps
   const sayRef = useRef<string | null>(null)
   const openScript = useCallback((script: TalkScript) => {
-    cinemaRef.current?.untitle()
     setTalk({script, id: script.start}); go({t: 'talk'})
     // the first time somebody of the street speaks to him in this life: a freeze frame, his name, one line
     if (!script.narration) { const ps = playRef.current.state, met = new Set(Object.keys(ps.flags).filter(k => k.startsWith('cinema:met:')).map(k => k.slice(11)))
@@ -2444,7 +2445,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (wokeRef.current && fno % 6 === 0 && scr === 'playing') { const pt = feelRef.current.pending
           if (!pt) wokeRef.current = false
           else { const gv = focusOf(playRef.current)?.giver ?? 'dad', gp = level.hood!.people.find(q => q.id === gv)
-            if (comesRef.current?.leg !== 'to' && offerNow({home: level.hood!.home, hero: sim, giver: gp})) { wokeRef.current = false; feelRef.current.pending = null; if (!playRef.current.state.flags[THRESHOLD.flag]) threshRef.current = 'due'; openScript(pt) } } }
+            if (comesRef.current?.leg !== 'to' && (cinemaRef.current?.titled() ?? 0) < TITLE_TAIL && offerNow({home: level.hood!.home, hero: sim, giver: gp})) { wokeRef.current = false; feelRef.current.pending = null; if (!playRef.current.state.flags[THRESHOLD.flag]) threshRef.current = 'due'; openScript(pt) } } }
         // the ball at the threshold (threshold.ts): once the first talk is over it rolls to his feet; passing it back is his
         if (scr === 'playing' && threshRef.current) { const now = performance.now() / 1000
           if (threshRef.current === 'due') { threshRef.current = thresholdStart(now, sim); const cur = playRef.current.state; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [THRESHOLD.flag]: 'rolled'}}}) }
