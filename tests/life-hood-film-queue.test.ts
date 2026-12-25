@@ -31,6 +31,9 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     const q: BridgeAsk[] = [{id: 'walk-home-lost', out: true}]
     expect(bridgeDue(q, {...HERE, inGround: true})).toBe(-1); expect(bridgeDue(q, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(q, HERE)).toBe(0)
     expect(bridgeDue(q, {...HERE, busy: true})).toBe(-1); expect(bridgeDue(q, {...HERE, since: BRIDGE_GAP - 1})).toBe(-1)
+    // the film of his age is the turn of the year itself: first of all that wait, and at once
+    const year: BridgeAsk[] = [{id: 'walk-home-lost', out: true}, {id: 'age-jump', out: true, ages: {from: 12, to: 13}}]
+    expect(bridgeDue(year, {...HERE, since: 0})).toBe(1); expect(bridgeDue(year, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(year, {...HERE, busy: true})).toBe(-1)
     const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
     expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
   })

@@ -547,9 +547,11 @@ export const bridgesAlive = (q: readonly BridgeAsk[], today: number): BridgeAsk[
 export type BridgeHere = {x: number; z: number; inGround: boolean; inRoom: boolean; /** dawn or morning */ morning: boolean; /** his hands are busy (a glass that is not a walk, a game on the court, a song he leads) */ busy: boolean; /** seconds of street since the last film ended */ since: number}
 /** a bridge never follows a film at once */
 export const BRIDGE_GAP = 20
-/** the first bridge of the queue that may play here and now, or -1 */
-export const bridgeDue = (q: readonly BridgeAsk[], h: BridgeHere): number => h.busy || h.since < BRIDGE_GAP ? -1 : q.findIndex(b =>
-  (isMorningBridge(b.id) ? h.inRoom && h.morning : !b.out || (!h.inGround && !h.inRoom)) && (!b.from || Math.hypot(h.x - b.from.x, h.z - b.from.z) >= (b.far ?? 0)))
+/** the first bridge of the queue that may play here and now, or -1. The film of his age goes before every other and waits for
+ *  no gap: the chapter's card has just turned the year, and the film IS that turn (nothing plays between the two) */
+export const bridgeDue = (q: readonly BridgeAsk[], h: BridgeHere): number => { if (h.busy) return -1
+  const here = (b: BridgeAsk) => (isMorningBridge(b.id) ? h.inRoom && h.morning : !b.out || (!h.inGround && !h.inRoom)) && (!b.from || Math.hypot(h.x - b.from.x, h.z - b.from.z) >= (b.far ?? 0)), year = q.findIndex(b => b.ages && here(b))
+  return year >= 0 ? year : h.since < BRIDGE_GAP ? -1 : q.findIndex(here) }
 /** the decade a bill on the wall is of */
 export const decadeOf = (year: number): number => Math.floor(year / 10) * 10
 
