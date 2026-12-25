@@ -1701,7 +1701,6 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (day) { day.set(view.arena?.clock ?? clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
     else if (--scanIn <= 0) { scanIn = 120; warmNew() }
     if (--propsIn <= 0) { propsIn = 12; propKeep.near(sim.x, sim.z) }
-    detail?.update(cam.position)
     horizon?.update(view.arena?.clock ?? clock); horizon?.follow(cam.position.x, cam.position.z)
     if (vt) talkT += dt
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0} : null
@@ -2564,7 +2563,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
             // a post or a bicycle is not a wall: the lens comes in only for a thing wide enough to hide him (the same line
             // half a metre to the side is blocked too). Thin things near the lens are cut by its near plane instead.
             let wide = false
-            if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.userData.dayWall)) wide=true
+            if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.name.startsWith('front:') || hit.object.userData.dayWall)) wide=true
             else if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2 && kept(h)) }) }
             rayCaster.near = 0
             pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - (pilotCity ? .62 : .4)) / len : 1 /* (a window's bars and its shutters stand out of the wall) */
@@ -2837,6 +2836,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       // with the last place's cuts
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
+    detail?.update(cam.position) // (after the camera is set: a hard cut drew one frame with the last place's small things)
     districtDress?.view(cam); laneFleet?.update(cam)
     cutPeople()
     { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }

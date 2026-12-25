@@ -27,7 +27,7 @@ export const homesShut = (s: Life): ReadonlySet<string> => new Set(HOMES.filter(
 
 /** he walks up to a shut home as to a wall: where he is held along its whole front, or null when he is not at it (in the
  *  city a front is drawn and not solid, so holding the doorway alone let him in beside it: review, 24.12.2026) */
-export const DOOR_HOLD = 0.45
+export const DOOR_HOLD = 0.55
 type Front = {door: {x: number; w: number}; lot: {x0: number; x1: number}; frontZ: number; dir: number}
 /** he is at the door itself, and not along the wall beside it */
 export const atDoor = (p: Pick<Front, 'door'>, x: number): boolean => Math.abs(x - p.door.x) < p.door.w / 2 + 0.3
