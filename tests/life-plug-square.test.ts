@@ -80,6 +80,15 @@ describe('two-minutes · the hand', () => {
       if (w && !on && i % 12 === 0) { expect(SQUARE_PLUG.shows(b, w), w).toBe(true); SQUARE_PLUG.press(b, w, true); if (hold) { on = w; at = i } else SQUARE_PLUG.press(b, w, false) } D.step(b, DT) }
     expect(b.done).toBe(true); expect(b.assist).toBe(false); expect(['home', 'open']).toContain(endOf(b)); expect(D.stars(b)).toBeGreaterThan(1)
   })
+  it('a hand that never goes up for the light still goes home, and one that goes up late is not kept there', () => {
+    const until = (seed = 5) => { let at: SquareS | null = null; const s = make('quiet', seed); hand(s, {each: x => { if (x.phase === 'light' && !at) at = structuredClone(x) }}); return at! }
+    const s = until(); if (s.up !== null) SQUARE_PLUG.cancel(s); idle(s); expect(s.done).toBe(true); expect(endOf(s)).toBe('home')
+    for (const late of [2, 9.2, 10, 13, 13.9]) { const q = until(); SQUARE_PLUG.cancel(q); while (q.pt < late && q.phase === 'light') D.step(q, DT); SQUARE_PLUG.press(q, 'palm', true); const t = q.t; for (let i = 0; i < MAX && !q.done; i++) D.step(q, DT); expect(endOf(q), `${late}`).toBe('home'); expect(q.t - t, `${late}`).toBeLessThan(30) }
+  })
+  it('a tap left over from the arms never cuts the first line short', () => {
+    const s = make('line'); let lines = 0, was = false; for (let i = 0; i < MAX && s.phase !== 'sing'; i++) { if (i % 24 === 0) D.tap(s); D.step(s, DT) }
+    expect(s.phase).toBe('sing'); expect(s.auto).toBe(0); touch(s, 'down', 0.5); for (let i = 0; i < MAX && s.line < 1; i++) { D.step(s, DT); if (was && !s.breath && s.line < 1) lines++; was = s.breath } expect(s.line).toBe(1); expect(lines).toBe(0)
+  })
   it('a call on the phone says nothing for him', () => {
     const s = make('quiet'); while (s.phase !== 'mine') D.step(s, DT); touch(s, 'down', 0.6); for (let i = 0; i < 30; i++) D.step(s, DT); expect(s.up).not.toBeNull(); const n = s.me.n; SQUARE_PLUG.cancel(s); expect(s.up).toBeNull(); expect(s.me.n).toBe(n); expect(hand(s).end).toBe('home')
   })
@@ -95,9 +104,9 @@ describe('two-minutes · the hand', () => {
 
 describe('two-minutes · the picture', () => {
   it('nobody touches anybody: the two men never come nearer than an arm and a half each, and he never touches a boy', () => {
-    for (const play of [(s: SquareS) => hand(s), (s: SquareS) => idle(s)]) { const s = make('quiet', 3), seen: number[] = [], step = D.step; void play
-      for (let i = 0; i < MAX && !s.done; i++) { if (i % 20 === 0) D.tap(s); step(s, DT); const h = D.hero(s), g = D.cast(s)[0]!; seen.push(Math.hypot(h.at.u - g.at.u, h.at.v - g.at.v)) }
-      expect(Math.min(...seen)).toBeGreaterThan(1.7) }
+    const near = (s: SquareS) => { const h = D.hero(s), g = D.cast(s)[0]!; return Math.hypot(h.at.u - g.at.u, h.at.v - g.at.v) }, hands = {good: (s: SquareS) => hand(s, {each: x => seen.push(near(x))}), idle: (s: SquareS) => { for (let i = 0; i < MAX && !s.done; i++) { D.step(s, DT); seen.push(near(s)) } }, taps: (s: SquareS) => { for (let i = 0; i < MAX && !s.done; i++) { if (i % 20 === 0) D.tap(s); D.step(s, DT); seen.push(near(s)) } }}
+    let seen: number[] = []
+    for (const [k, play] of Object.entries(hands)) for (const seed of [3, 8]) { seen = []; const s = make('quiet', seed); play(s); expect(s.done, k).toBe(true); expect(seen.length, k).toBeGreaterThan(600); expect(Math.min(...seen), `${k} ${seed}`).toBeGreaterThan(1.7) }
     lower(make('line'), 0.55, s => { if (s.done) return; const h = D.hero(s), boys = D.cast(s).filter(c => c.who.startsWith('teen:')); expect(boys).toHaveLength(3); for (const q of [h.pose.reachR!, h.pose.reachL!]) for (const b of boys) expect(Math.hypot(q.u - b.at.u, q.v - b.at.v)).toBeGreaterThan(0.4) })
   })
   it('high over the square both men are on the glass all the way, and nobody is big enough to have a face', () => {
@@ -111,6 +120,10 @@ describe('two-minutes · the picture', () => {
     const s = make('quiet'); while (!s.done) { D.step(s, DT); if (s.phase === 'broke' && s.pt > 2.4) { const g = glassOf(lensOf(s, ASPECT), ASPECT, {...D.hero(s).at, y: 1}); expect(g.y).toBeGreaterThan(0.2); expect(g.y).toBeLessThan(0.7) } }
     const x = SQUARE_PLUG.exit(s, D.hero(s).at, false)[0]!, g = glassOf({...x.b, rate: 1}, ASPECT, {...D.hero(s).at, y: 1}); expect(g.y).toBeGreaterThan(0.12); expect(g.y).toBeLessThan(0.45); expect(SQUARE_PLUG.stat(s).key).toBe('story.act3d.stat.square.broke')
     const q = lower(make('line')), e = SQUARE_PLUG.exit(q, D.hero(q).at, true)[0]!; for (const c of [D.hero(q), D.cast(q)[0]!]) { const h = glassOf({...e.b, rate: 1}, ASPECT, {...c.at, y: 1.2}); expect(h.x).toBeGreaterThan(0.1); expect(h.x).toBeLessThan(0.9); expect(h.y).toBeGreaterThan(0.1); expect(h.y).toBeLessThan(0.45) }
+  })
+  it('on the step, before his last shot begins, both of them are already on the glass', () => {
+    const s = lower(make('line')), c = D.cam(s, ASPECT); expect(s.done).toBe(true); expect(c.rate).toBeGreaterThan(100); expect(c.at).toEqual(SQUARE_PLUG.exit(s, D.hero(s).at, true)[0]!.a.at)
+    for (const q of [D.hero(s), D.cast(s)[0]!]) { const g = glassOf(lensOf(s, ASPECT), ASPECT, {...q.at, y: 1.1}); expect(g.x).toBeGreaterThan(0.05); expect(g.x).toBeLessThan(0.95); expect(g.y).toBeGreaterThan(0.1); expect(g.y).toBeLessThan(0.9) }
   })
   it('at the gate the hand that goes down and the hand beside it are in the middle of the glass, clear of the thumb', () => {
     lower(make('line'), 0.55, s => { if (s.phase !== 'arm') return; const lens = lensOf(s, ASPECT); for (const u of [ROW.u(s.boy), ROW.u(s.boy + 1)]) { const g = glassOf(lens, ASPECT, {u, y: 1.1, v: 0.1}), top = glassOf(lens, ASPECT, {u, y: 1.85, v: 0}); expect(g.x).toBeGreaterThan(0.08); expect(g.x).toBeLessThan(0.92); expect(top.y).toBeGreaterThan(0.12); expect(g.y).toBeLessThan(0.66) } })

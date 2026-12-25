@@ -9,8 +9,9 @@ import {def3d, goesUnknown, newAct3d} from '@/lib/life/hood/acts3d'
 import type {FlightS} from '@/lib/life/hood/acts3d/flight'
 import type {HoodRun} from '@/lib/life/hood/run'
 import {seaClose} from '@/lib/life/hood/city'
-import {MISSIONS, missionById, newLife, stepsOf} from '@/lib/life/hood/story/director'
-import {dueNow, missionWaits, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
+import {MISSIONS, missionById, newLife, resolve, stepsOf} from '@/lib/life/hood/story/director'
+import {FLARE_OUT} from '@/lib/life/hood/story/flare'
+import {dueNow, missionWaits, newPlay, owesTurn, wantsComplication} from '@/lib/life/hood/story/play'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
 import {readFileSync} from 'node:fs'
@@ -59,18 +60,26 @@ describe('the six have a place in the story', () => {
   })
   /** the six and the two minutes, version by version: what no way, no answer and no big night opens is said in the open debts, and nothing else is */
   it('a version nobody opens yet is written down as waiting for its chapter', () => {
-    const ALL: Record<string, readonly string[]> = {'eye-level': ['father', 'third'], 'hold-tongue': ['kitchen', 'board', 'dad', 'ofir', 'scarf'], 'straight-face': ['bus', 'awake', 'bluff'], 'three-windows': ['three', 'four', 'night', 'week', 'row'], 'turn-and-take': ['down', 'up', 'leak'], 'run-for-it': ['ball', 'yards', 'their-street', 'catch', 'market', 'bait', 'crowd', 'sound', 'retell'], 'through-crowd': ['legs', 'rows', 'against'], 'two-minutes': ['quiet', 'line']}
+    const ALL: Record<string, readonly string[]> = {'eye-level': ['father', 'third', 'late'], 'hold-tongue': ['kitchen', 'board', 'dad', 'ofir', 'scarf'], 'straight-face': ['bus', 'awake', 'bluff'], 'three-windows': ['three', 'four', 'night', 'week', 'row'], 'turn-and-take': ['down', 'up', 'leak'], 'run-for-it': ['ball', 'yards', 'their-street', 'catch', 'market', 'bait', 'crowd', 'sound', 'retell'], 'through-crowd': ['legs', 'rows', 'against'], 'two-minutes': ['quiet', 'line']}
     const open = new Set<string>(), add = (act: string, v?: string) => { if (ALL[act]) open.add(`${act}/${v ?? ALL[act]![0]}`) }
     for (const m of MISSIONS) for (const a of m.approaches) { const w = wayAct(m, a.id); if (w) add(w.act, actVariant(m.id, w.act) ?? wayActVariant(m, a.id, w.act)) }
-    for (const a of Object.values(TURN_ACTS)) add(a); for (const u of Object.values(ULTRAS)) add(u.act, u.v)
+    for (const [k, a] of Object.entries(TURN_ACTS)) { const [m, c] = k.split('/') as [string, string]; add(a, wayActVariant(missionById(m)!, c, a)) } for (const u of Object.values(ULTRAS)) add(u.act, u.v)
     const waits = Object.entries(ALL).flatMap(([a, vs]) => vs.map(v => `${a}/${v}`)).filter(k => !open.has(k))
     const row = readFileSync('docs/life/open-debts.md', 'utf8').split('\n').find(l => l.includes('no chapter opens them yet'))!, cell = row.split('|')[2]!.split('. Each was')[0]!
     const said = cell.split(';').flatMap(part => { const [, act = '', one, rest = ''] = /`([a-z-]+)(?:\/([a-z-]+))?`\s*(.*)/.exec(part) ?? []; return one ? [`${act}/${one}`] : rest.split(',').map(v => `${act}/${v.trim()}`) })
-    expect(said.sort()).toEqual(waits.sort()); expect(row).toContain('Twenty-one'); expect(waits).toHaveLength(21)
+    expect(said.sort()).toEqual(waits.sort()); expect(row).toContain('Twenty-two'); expect(waits).toHaveLength(22)
   })
   it('looking for the little one opens on the answer that says so, on the night the script says it', () => {
     for (const k of Object.keys(TURN_ACTS)) { const [m, c] = k.split('/') as [string, string]; expect(missionById(m)!.complication!.choices.some(x => x.id === c), k).toBe(true); expect(turnAct(m, `story:answer:${c}`)).toBe('eye-level') }
     expect(turnAct('the-steps', 'story:answer:lift-them')).toBeNull(); expect(STORY_WORDS['story.m.nobody-went-home.c' as never] as string).toMatch(/the little one isn’t there/)
+  })
+  it('it is asked after the last whistle, never on the road there, and never of one who was taken out', () => {
+    const id = 'nobody-went-home', m = missionById(id)!, st = {...newLife(), age: m.age, open: {id, approach: 'the-fence'}}, play = (flags: Record<string, string> = {}) => ({...newPlay({...st, flags}), plan: `${id}/the-fence`}), run = (step: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps: 2}]}}}) as unknown as HoodRun
+    expect(m.turnAtWhistle).toBe(true); for (const step of [0, 1, 2]) expect(wantsComplication(run(step), play())).toBeNull()
+    expect(owesTurn(play())?.id).toBe(id); expect(owesTurn({...play(), choice: 'lift-them'})).toBeNull(); expect(owesTurn({...play(), asked: true})).toBeNull(); expect(owesTurn(play({[FLARE_OUT]: id}))).toBeNull()
+    // nobody asked him: nobody answers for him
+    expect(resolve(st).state.flags[`story:met:${id}`]).toBeUndefined(); expect(resolve(st, 'lift-them').state.flags[`story:met:${id}`]).toBe('lift-them')
+    expect(wayActVariant(m, 'the-fence', 'eye-level' as never)).toBe('late'); expect(wayActVariant(m, 'the-fence', wayAct(m, 'the-fence')!.act)).not.toBe('late')
   })
   it('he is through the gap before he is under the stand, and the usher lets him pass without a ticket in his hand', () => {
     const m = missionById('no-ticket')!, at = wayAct(m, 'fence')!.at, steps = m.approaches.find(x => x.id === 'fence')!.steps
@@ -110,7 +119,7 @@ describe('the six have a place in the story', () => {
       const id = `${m.id}/${a.id}`, play = {...newPlay({...newLife(), age: m.age, open: {id: m.id, approach: a.id}, flags: {[`act:${m.id}`]: 'clean'}}), plan: id}, run = (step: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps}]}}}) as unknown as HoodRun
       // the steps after which the question is due: never one before the game's own, and always at least one (a turn about the game waits for the game itself)
       const due = Array.from({length: steps}, (_, s) => s).filter(s => wantsComplication(run(s), play))
-      if (!due.length) lost.push(id); else if (!m.turnAfterGame && ((due[0]! <= game && game + 1 < steps) || due[0]! < steps - (TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(id) ? 2 : 1))) early.push(id)
+      if (!due.length) { if (!(m.turnAtWhistle && owesTurn(play)?.id === m.id)) lost.push(id) } else if (!m.turnAfterGame && !m.turnAtWhistle && ((due[0]! <= game && game + 1 < steps) || due[0]! < steps - (TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(id) ? 2 : 1))) early.push(id)
       // the last word waits for the answer
       if (m.close && dueNow(run(steps - 1), {...play, choice: m.complication.choices[0]!.id}) !== m) lost.push(`${id} (close)`)
     }

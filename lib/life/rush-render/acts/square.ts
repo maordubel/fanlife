@@ -47,7 +47,7 @@ export function drawSquare(o: PictureKit): ActPicture {
   const lit = o.basic({color: '#7d5b42', transparent: false}); lit.depthWrite = true; mk(built(...panes.filter(p => p.on).map(p => box(0.05, 1, 0.75, p.side * 10.48, p.y, p.z, TOWN.glow, 'plain'))), lit, 'awake', N)
   const seat = (x: number, z: number) => [box(0.42, 0.05, 1.7, x, 0.44, z, TOWN.wood, 'wood'), ...[-0.65, 0.65].map(d => box(0.36, 0.42, 0.07, x, 0.21, z + d, TOWN.steel, 'steel'))]
   mk(built(...seat(-6.4, -6.2), ...seat(6.4, 6.6), ...ends.flatMap(d => [rod(0.06, 5.2, d * 5.2, 2.6, d * 4.6, TOWN.steel, 'steel'), box(0.5, 0.09, 0.2, d * 4.95, 5.2, d * 4.6, TOWN.steel, 'steel')])), o.paint, 'benches', N)
-  const posts = ends.map(d => ({u: -d * 4.9, v: d * 4.6})), lampG = glows(4, N, 'lamps'), lampP = pools(12, N, 'lamplight'), wet = pools(6, N, 'signal-light'), sig = inst(gBox, o.paint, 2, 'signal', N), sigG = glows(2, N, 'signal-lamp'), feet = shades(150, N, 'feet')
+  const posts = ends.map(d => ({u: -d * 4.9, v: d * 4.6})), lampG = glows(4, N, 'lamps'), lampP = pools(12, N, 'lamplight'), wet = pools(6, N, 'signal-light'), sig = inst(gBox, o.paint, 2, 'signal', N), sigG = glows(2, N, 'signal-lamp'), feet = shades(lite ? 150 : 210, N, 'feet')
   const folk = crowd(N, lite ? 34 : 48, {step: true}), thrown = mk(built(film.part(new THREE.CylinderGeometry(0.05, 0.06, 0.24, 8), LOOK.steelHi, 'glass')), o.paint, 'thrown', N)
   /* where his next step falls, and the palm */
   const next = cues(2, N, 'next-step', {flat: true}), open = cues(2, root, 'open-palm'); open.renderOrder = 6

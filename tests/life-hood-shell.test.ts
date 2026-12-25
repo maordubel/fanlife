@@ -142,7 +142,7 @@ describe('shell · conversations', {timeout: 60_000}, () => {
     const sl = storyLevel(hoodLevel(await clubOf('hapoel-tel-aviv'), 1)), late: string[] = []; let rails = 0
     for (const [plan, p] of Object.entries(sl.plans)) {
       const [id, way] = plan.split('/') as [string, string], m = missionById(id)
-      if (!p || !m?.complication || m.turnAfterGame || !m.approaches.some(a => a.id === way)) continue
+      if (!p || !m?.complication || m.turnAfterGame || m.turnAtWhistle || !m.approaches.some(a => a.id === way)) continue
       const wrote = stepsOf(m, way).length, n = p.job.steps, play = {...newPlay({...newLife(), age: m.age, open: {id, approach: way}}), plan}
       if (n > wrote) rails++
       const due = Array.from({length: n}, (_, s) => s).find(s => wantsComplication({job: 'active', sim: {step: s}, level: {hood: {jobs: [{from: 0, steps: n}]}}} as unknown as HoodRun, play))

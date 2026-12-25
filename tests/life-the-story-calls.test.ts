@@ -1,6 +1,8 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {OWED, owed, owedCall, EARNED, CALL_NO, CALL_YES, LET_DOWN, TIRED_OF_ASKING, askKey, asksHim, callEffects, callKey, callScript, endCall, leadsIt, noFlag, roleOf, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
+import {OWED, OWED_TURN, OWED_ULTRA, askAgain, owed, owedCall, EARNED, CALL_NO, CALL_YES, LET_DOWN, TIRED_OF_ASKING, askKey, asksHim, callEffects, callKey, callScript, endCall, leadsIt, noFlag, roleOf, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
+import {recentOf} from '@/lib/life/hood/story/fresh-act'
+import {ultraFirst} from '@/lib/life/hood/story/ultras'
 import {accept, applyEffects, newLife} from '@/lib/life/hood/story/director'
 import {startAt} from '@/lib/life/hood/story/play'
 import {spread} from '@/scripts/life/story/way-acts'
@@ -22,6 +24,16 @@ const life = (flags: Record<string, string | number | boolean> = {}, age = 20): 
 const does = (s: StoryState, fx: Parameters<typeof applyEffects>[1]): StoryState => applyEffects(s, fx).state
 
 describe('the story calls', () => {
+  it('so do the terrace’s own question and the turn that opened a game; a life that owes neither is left as it was', () => {
+    const base = {'square:walked': true, 'acts:recent': 'coin-count two-minutes'}, u = askAgain({...base, [OWED_ULTRA]: 'f26-one-evening|line', 'ultra:f26-one-evening': 'yes', 'ultra:job:line': true})
+    expect(u.turn).toBe(false); expect(u.flags).toEqual({'square:walked': true, 'acts:recent': 'coin-count'})
+    const s = {...startAt('hapoel-tel-aviv', 'f26-one-evening'), age: 46}; expect(ultraFirst({id: 'f26-one-evening', way: 'come', giver: 'mate', state: {...s, flags: u.flags}, flares: false, recent: recentOf(u.flags)})).toBe('line')
+    const t = askAgain({'acts:recent': 'eye-level', [OWED_TURN]: true}); expect(t).toEqual({turn: true, flags: {}})
+    const same = {'acts:recent': 'eye-level', 'ultra:job:line': true}; expect(askAgain(same)).toEqual({turn: false, flags: same})
+  })
+  it('the question names the game: a wall of backs is his father’s bag, and a street that comes at him is not', () => {
+    const LEGS = askKey('through-crowd', 'md08-goal'), BUS = askKey('through-crowd', 'm10-rival-bus'); expect(LEGS).toBe(askKey('through-crowd', 'md12-back')); expect(BUS).not.toBe(LEGS); expect(BUS.endsWith('2')).toBe(true)
+  })
   it('a page closed in the middle of a game finds the same question waiting, and nobody else’s', () => {
     const st = (flags: Record<string, string>) => ({...startAt('hapoel-tel-aviv', 'm10-rival-bus'), flags}) as StoryState, own = {[OWED]: owed('m10-rival-bus', 'through-crowd')}
     expect(owedCall(st(own), 'm10-rival-bus/crowd')).toEqual({mission: 'm10-rival-bus', act: 'through-crowd'})

@@ -173,8 +173,8 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
     // (two of an act's buttons may share a key: the one on the glass now is the one that is meant)
     const find = (k: string) => { const all = ctl.filter(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase())), now = all.length > 1 ? controlsNow(st.current).map(c => c.id) : []; return all.find(c => now.includes(c.id)) ?? all[0] }
     const down = (e: KeyboardEvent) => { const k = st.current as KickS; if (k.kind === 'kick' && k.his && flow.phase === 'play' && !flow.paused && /^Arrow(Left|Right|Down)$/.test(e.key)) { e.preventDefault(); feel(dive(k, e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0), 'touch', null); return }
-      const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || st.current.done) return; e.preventDefault(); /* one touch is one press: a key held down does not play the wall */ if (e.repeat && (c.hold || st.current.kind === 'rally')) return; feel(actControl(st.current as never, c.id, true), 'touch', null) }
-    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); if (flow.paused) return feel(actControl(st.current as never, c.id, false), 'touch', null) }
+      const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || st.current.done) return; e.preventDefault(); /* one touch is one press: a key held down does not play the wall */ if (e.repeat && (c.hold || st.current.kind === 'rally' || plugOf(st.current.kind))) return; feel(actControl(st.current as never, c.id, true), 'touch', null) }
+    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); /* (stopped: what was held is already let go, by letGo) */ if (!flow.paused) feel(actControl(st.current as never, c.id, false), 'touch', null) }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
   }) // eslint-disable-line react-hooks/exhaustive-deps

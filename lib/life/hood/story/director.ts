@@ -201,7 +201,7 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
   const skipped = !!m.quiet && state.open.approach === SKIP
   const how = skipped ? {id: SKIP, steps: [], effects: []} : m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
   const events: StoryEvent[] = []
-  const picked = skipped || choice === null || (m.turnAfterGame && !choice) ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
+  const picked = skipped || choice === null || ((m.turnAfterGame || m.turnAtWhistle) && !choice) ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
   // a big night lands the night he prepared for (heist.ts): the version, and how he knew it

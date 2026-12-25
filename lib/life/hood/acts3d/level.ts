@@ -9,6 +9,9 @@
  *   third   (chapter 27) the lost one is his FATHER, at night, in somebody else's city, with his own son at his sleeve.
  *           The twist: down there every shoe is brown. The answer is above the heads, and it is the old man's whistle.
  *
+ *   late    the father's own, after the last whistle of the big night: nobody goes home, the lamps are on, and the hand in
+ *           his is a minute ago. His own father is in his chair at home by then, so he is not in it.
+ *
  * The forty seconds are said once and then only heard (the heart, the crowd). A lost one is always found: only who found
  * him, how, and what he says are different. Pure: a seed, a clock, no dice.
  */
@@ -29,11 +32,11 @@ type Found = 'eyes' | 'sung' | 'brought' | 'whistle' | 'stood' | 'bench'
 type Phase = 'let' | 'look' | 'walk' | 'pick' | 'meet' | 'come' | 'end'
 /** the lens on its own round: what it goes round, which way from it, how far, how high, and what it looks at */
 type Lens = {u: number; v: number; az: number; r: number; y: number; lu: number; ly: number; lv: number}
-export type LevelS = Act3dState & {kind: 'level'; v: 'father' | 'third'; phase: Phase; phaseT: number; side: 1 | -1; folk: readonly LevelFolk[]; marks: readonly LevelMark[]; leg: number; legT: number
+export type LevelS = Act3dState & {kind: 'level'; v: 'father' | 'third'; /** the father's own, at night, when the match is over */ late: boolean; phase: Phase; phaseT: number; side: 1 | -1; folk: readonly LevelFolk[]; marks: readonly LevelMark[]; leg: number; legT: number
   at: P2; from: P2; to: P2; h: number; yaw: number; /** the thumb: where it is, and what his height and look were when it came down */ thumb: {x: number; y: number; x0: number; y0: number; h: number; yaw: number} | null; /** a tap or a button on its way */ aim: {h: number | null; yaw: number | null}; turn: number
   still: number; breath: number; cool: number; voice: number; called: number; shouts: number; tries: number; wrong: number; worry: number; beat: number; hint: number; quiet: number; open: number; shoe: boolean; knew: {down: boolean; look: boolean; call: boolean}
   out: Found | null; level: number; hug: boolean; call: ActCall | null; line: {key: string; who: string; at: number; s: number} | null; lens: Lens}
-export type LevelScene = {k: 'level'; v: LevelS['v']; phase: Phase; h: number; at: P2; yaw: number; side: 1 | -1; folk: readonly LevelFolk[]; marks: readonly LevelMark[]; leg: number; open: number; breath: number; /** seconds since he called (9: long ago), and whether it was answered */ voice: number; hint: number; worry: number; shoe: 'lost' | 'hand' | 'on' | null; level: number; out: Found | null; room: number; lens: Lens; k0: number}
+export type LevelScene = {k: 'level'; v: LevelS['v']; late: boolean; phase: Phase; h: number; at: P2; yaw: number; side: 1 | -1; folk: readonly LevelFolk[]; marks: readonly LevelMark[]; leg: number; open: number; breath: number; /** seconds since he called (9: long ago), and whether it was answered */ voice: number; hint: number; worry: number; shoe: 'lost' | 'hand' | 'on' | null; level: number; out: Found | null; room: number; lens: Lens; k0: number}
 
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 const smooth = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
@@ -109,11 +112,11 @@ function follow(s: LevelS, dt: number): void {
 /* ─── the rules ─── */
 export function levelStart(o: {act: LevelS['act']; seed: number; level: number; v?: string}): LevelS {
   const v = o.v === 'third' ? 'third' : 'father'
-  const s: LevelS = {act: o.act, kind: 'level', v, t: 0, done: false, lv: o.level, limit: 110, assist: false, fx: [], seed: o.seed, phase: 'let', phaseT: 0, ...deal(o.seed, v), leg: 0, legT: 0, at: {u: 0, v: 0}, from: {u: 0, v: 0}, to: {u: 0, v: 0}, h: 0, yaw: 0, thumb: null, aim: {h: null, yaw: null}, turn: 0,
+  const s: LevelS = {act: o.act, kind: 'level', v, late: o.v === 'late', t: 0, done: false, lv: o.level, limit: 110, assist: false, fx: [], seed: o.seed, phase: 'let', phaseT: 0, ...deal(o.seed, v), leg: 0, legT: 0, at: {u: 0, v: 0}, from: {u: 0, v: 0}, to: {u: 0, v: 0}, h: 0, yaw: 0, thumb: null, aim: {h: null, yaw: null}, turn: 0,
     still: 0, breath: 0, cool: 0, voice: 9, called: 0, shouts: 0, tries: 0, wrong: 0, worry: 0, beat: 0, hint: 0, quiet: 0, open: 0, shoe: false, knew: {down: false, look: false, call: false}, out: null, level: 0, hug: false, call: null, line: null, lens: {u: 0, v: 0, az: 0, r: 0, y: 0, lu: 0, ly: 0, lv: 0}}
   s.lens = lensFor(s); return s
 }
-const LET_S = 2.1
+const LET_S = 2.1, GONE_S = 0.6
 const stamp = (s: LevelS, key: string, good: boolean) => { s.call = {key: `story.act3d.call.level.${key}`, at: s.t, good} }
 const speak = (s: LevelS, key: string, who: string, secs = 2.8, wait = 0) => { s.line = {key: `story.act3d.level.say.${key}`, who, at: s.t + wait, s: secs} }
 /** a new moment of it: his thumb stays where it is and starts again from how he stands now */
@@ -153,7 +156,7 @@ function next(s: LevelS): void { s.leg++; s.legT = 0; s.open = 0; s.quiet = 0; s
 
 export function levelStep(s: LevelS, dt: number): ActCue[] {
   if (s.done) return []
-  const ev: ActCue[] = []; s.t += dt; s.phaseT += dt; s.legT += dt; s.voice += dt; s.cool = Math.max(0, s.cool - dt); s.hint = Math.max(0, s.hint - dt / 3.2)
+  const ev: ActCue[] = []; if (s.late && s.phase === 'let' && s.phaseT < GONE_S) s.phaseT = GONE_S - 1e-4 /* his hand was a minute ago: the film says it */; s.t += dt; s.phaseT += dt; s.legT += dt; s.voice += dt; s.cool = Math.max(0, s.cool - dt); s.hint = Math.max(0, s.hint - dt / 3.2)
   const moves = s.phase === 'look' || s.phase === 'meet', q = 1 - Math.exp(-dt * 13)
   if (moves) {
     const f = s.thumb, h0 = s.h, y0 = s.yaw
@@ -168,7 +171,7 @@ export function levelStep(s: LevelS, dt: number): ActCue[] {
     if (h0 > LEVEL.high && s.h <= LEVEL.high) ev.push('tick')
     if (Math.abs(s.yaw - y0) > 0.002 && Math.abs(wrap(s.yaw)) > 0.35) s.knew.look = true
   }
-  if (s.phase === 'let') { if (s.phaseT > 0.6 && s.phaseT - dt <= 0.6) { stamp(s, 'gone', false); ev.push('crowd-murmur', 'gauge-down') } if (s.phaseT > LET_S) { to(s, 'look'); s.legT = 0; if (s.v === 'father') speak(s, 'dad', 'dad', 3.4, 2.2) } }
+  if (s.phase === 'let') { if (s.phaseT > 0.6 && s.phaseT - dt <= 0.6) { stamp(s, 'gone', false); ev.push('crowd-murmur', 'gauge-down') } if (s.phaseT > LET_S) { to(s, 'look'); s.legT = 0; if (s.v === 'father' && !s.late) speak(s, 'dad', 'dad', 3.4, 2.2) } }
   else if (s.phase === 'look') {
     s.worry = clamp(s.worry + dt / (LEVEL.worryS - 2 * s.lv)); s.quiet += dt
     // no clock after the first look: his own heart
@@ -199,7 +202,7 @@ export function levelStep(s: LevelS, dt: number): ActCue[] {
     // the last of it: not to him, to his eyes. A thumb that does not know is helped
     if (!s.thumb && s.phaseT > 5) s.aim.h = s.v === 'father' ? 1 : 0
     const at = s.v === 'father' ? s.h > LEVEL.eyes : s.h < 1 - LEVEL.eyes, was = s.level; s.level = clamp(s.level + (at ? dt / 0.7 : -dt * 2)); if (at && was === 0) ev.push('tick')
-    if (s.level >= 1) { s.hug = !!s.thumb || s.assist; stamp(s, 'level', true); speak(s, `end.${s.out}${s.out === 'eyes' && !s.hug ? '.hand' : ''}`, s.v === 'father' ? 'kid' : 'dad', 6, 0.9); burst(s, 'confetti', by(s.at, s.yaw, 0, 2, 0.4), 12); ends(s, s.out!, 'end'); ev.push('objective', 'keep') }
+    if (s.level >= 1) { s.hug = !!s.thumb || s.assist; stamp(s, 'level', true); speak(s, `end.${s.out}${s.out === 'eyes' && !s.hug ? s.late ? '.late' : '.hand' : ''}`, s.v === 'father' ? 'kid' : 'dad', 6, 0.9); burst(s, 'confetti', by(s.at, s.yaw, 0, 2, 0.4), 12); ends(s, s.out!, 'end'); ev.push('objective', 'keep') }
   } else if (s.phase === 'come') {
     if (s.out === 'bench') { const k = smooth(s.phaseT / COME_S); s.at = {u: lerp(s.from.u, s.to.u, k), v: lerp(s.from.v, s.to.v, k)}; s.yaw += wrap(benchYaw(s) - s.yaw) * Math.min(1, dt * 3) }
     const low = s.out === 'sung' || s.out === 'brought' ? smooth((s.phaseT - COME_S * 0.55) / 0.9) : 0; s.h += (low - s.h) * (1 - Math.exp(-dt * 7))
@@ -269,8 +272,8 @@ function cast(s: LevelS): Cast[] {
   const out: Cast[] = [], {at, yaw} = s, over = s.phase === 'end', k = s.phase === 'come' ? smooth(s.phaseT / COME_S) : 1, put = (who: string, p: P2, face: number, pose: ArenaPose, clear = true) => out.push({who, at: l3(clear ? aside(roomOf(s), p) : p), face, pose}), facingHim = yaw + Math.PI
   if (s.v === 'father') {
     // his father beside him, the paper folded: he has stood where the child stands now
-    if (s.leg === 0 && s.phase !== 'come' && !over) put('dad', {u: 1.15, v: 1.9}, s.phase === 'let' ? 0.3 : Math.atan2(-(at.u - 1.15), at.v - 1.9), {speed: 0, mood: s.phase === 'let' ? 'warm' : 'worried', reachL: by({u: 1.15, v: 1.9}, s.phase === 'let' ? 0.3 : 2.6, -0.2, 1.02, 0.3), grip: 0.5})
-    if (s.phase === 'let') { const run = clamp((s.phaseT - 0.6) / 1.3), p = {u: lerp(-0.6, -1.5, run), v: lerp(0.1, 2.1, run)}; put('kid', p, run > 0 ? 0.42 : 0, {speed: run > 0 && run < 1 ? 1.7 : 0, mood: 'laugh', ...(s.phaseT < 0.6 ? {reachR: HOLD, grip: 0.7} : {})}, false) }
+    if (!s.late && s.leg === 0 && s.phase !== 'come' && !over) put('dad', {u: 1.15, v: 1.9}, s.phase === 'let' ? 0.3 : Math.atan2(-(at.u - 1.15), at.v - 1.9), {speed: 0, mood: s.phase === 'let' ? 'warm' : 'worried', reachL: by({u: 1.15, v: 1.9}, s.phase === 'let' ? 0.3 : 2.6, -0.2, 1.02, 0.3), grip: 0.5})
+    if (s.phase === 'let' && (!s.late || s.phaseT < 0.1)) { const run = clamp((s.phaseT - 0.6) / 1.3), p = {u: lerp(-0.6, -1.5, run), v: lerp(0.1, 2.1, run)}; put('kid', p, run > 0 ? 0.42 : 0, {speed: run > 0 && run < 1 ? 1.7 : 0, mood: 'laugh', ...(s.phaseT < 0.6 ? {reachR: HOLD, grip: 0.7} : {})}, false) }
     // between him and the place he looks for stand two backs; a man on his knees, and they step aside and look down
     const m = markOf(s), eyes = s.out === 'eyes', backs = m.k === 'shoe' ? [['guard:2', 0.6]] as const : [['guard:0', 0.46], ['guard:1', 0.7]] as const, o = smooth(s.open), base = s.phase === 'walk' ? s.from : at, look = s.phase === 'look' || s.phase === 'walk' || s.phase === 'let' || (eyes && s.phase === 'meet')
     if (look) { const from = eyes && s.phase === 'meet' ? s.from : base, d = Math.hypot(m.at.u - from.u, m.at.v - from.v); backs.forEach(([who, f], i) => { const his = m.k === 'twin' && i === 1, sd = i ? -1 : 1, p = by(from, m.yaw, lerp(0.3 * (1 - f), sd * (his ? 0.62 : 0.86), o), 0, d * f), him = Math.atan2(-(at.u - p.u), at.v - p.v)
@@ -297,7 +300,7 @@ function cast(s: LevelS): Cast[] {
 /** how much room they give: they close in when the hand is gone, and open again when he has found him */
 const roomFor = (s: LevelS): number => (s.phase === 'let' ? lerp(2.15, 1.05, smooth(s.phaseT / 1.8)) : s.phase === 'come' ? lerp(1.05, 2.3, smooth(s.phaseT / 1.6)) : s.phase === 'meet' ? lerp(1.05, 1.9, smooth(s.phaseT)) : s.phase === 'end' ? 2.4 : 1.05)
 const roomOf = (s: LevelS) => ({at: s.at, room: roomFor(s), lens: s.lens})
-const scene = (s: LevelS): LevelScene => ({k: 'level', v: s.v, phase: s.phase, h: s.h, at: {...s.at}, yaw: s.yaw, side: s.side, folk: s.folk, marks: s.marks, leg: s.leg, open: s.open, breath: s.breath, voice: Math.min(9, s.voice), hint: s.hint, worry: s.worry, shoe: s.v === 'third' ? null : s.phase === 'end' && s.out === 'eyes' ? 'on' : s.shoe ? 'hand' : 'lost', level: s.level, out: s.out, room: roomFor(s), lens: {...s.lens}, k0: s.phaseT})
+const scene = (s: LevelS): LevelScene => ({k: 'level', v: s.v, late: s.late, phase: s.phase, h: s.h, at: {...s.at}, yaw: s.yaw, side: s.side, folk: s.folk, marks: s.marks, leg: s.leg, open: s.open, breath: s.breath, voice: Math.min(9, s.voice), hint: s.hint, worry: s.worry, shoe: s.v === 'third' ? null : s.phase === 'end' && s.out === 'eyes' ? 'on' : s.shoe ? 'hand' : 'lost', level: s.level, out: s.out, room: roomFor(s), lens: {...s.lens}, k0: s.phaseT})
 const cam = (s: LevelS, aspect: number): ArenaCam => { const c = s.lens, p = go(c, c.az, c.r), close = s.phase === 'meet' || s.phase === 'end', low = smooth(s.h); return {at: l3(p, c.y), look: {u: c.lu, y: c.ly, v: c.lv}, fov: aspect < 1 ? (close ? 52 : lerp(62, 52, low)) : close ? 38 : lerp(46, 40, low), rate: 16} }
 
 /* ─── its film: the hand, the shoes, and then only heads ─── */
@@ -370,7 +373,7 @@ export const LEVEL_PLUG = plug<LevelS>({
   air: (s, phase) => (phase === 'intro' ? {name: 'crowd-real-murmur', level: 0.3} : phase === 'result' ? {name: 'crowd-real-after', level: 0.28} : s.out === 'sung' ? {name: 'crowd-real-build', level: 0.75} : {name: 'crowd-real-murmur', level: s.phase === 'meet' || s.phase === 'end' ? 0.08 : lerp(0.62, 0.12, smooth(s.h)) + 0.14 * s.worry}),
   guide: ['Go down to his height', 'Down: kneel. Sideways: look. Still: call.', 'Your thumb is how tall you are. Down: you see between the legs. Sideways: you look round. Keep still and you call his name. Up: you stand and see over the heads.'],
   def: {
-    kind: 'level', start: levelStart, step: levelStep, input: levelInput, tap: levelTap, stars: levelStars, plane: () => null, score: s => s.leg, meter: s => clamp((s.out ? 3 : s.leg) / 3), clock: s => (s.v === 'third' ? 20 * 60 + 35 : 17 * 60 + 12),
+    kind: 'level', start: levelStart, step: levelStep, input: levelInput, tap: levelTap, stars: levelStars, plane: () => null, score: s => s.leg, meter: s => clamp((s.out ? 3 : s.leg) / 3), clock: s => (s.v === 'third' ? 20 * 60 + 35 : s.late ? 22 * 60 + 10 : 17 * 60 + 12),
     result: s => resultOf(levelStars(s), {'script:eye-level:found': s.out ?? (s.v === 'third' ? 'bench' : 'brought'), 'script:eye-level:hug': s.hug, 'script:eye-level:calls': s.called, ...(s.v === 'father' ? {'script:eye-level:shoe': s.shoe} : {'script:eye-level:whistled': s.out === 'whistle'})}),
     words: s => ({goal: `story.act3d.level.goal.${goalOf(s)}`, hint: `story.act3d.level.hint${s.v === 'third' ? '.third' : ''}`}),
     say: s => (s.phase === 'let' && s.v === 'third' && s.phaseT > 0.7 ? {key: 'story.act3d.level.say.mate', who: 'mate'} : s.line && s.t >= s.line.at && s.t < s.line.at + s.line.s ? {key: s.line.key, who: s.line.who} : null),
@@ -382,6 +385,7 @@ export const LEVEL_PLUG = plug<LevelS>({
     'story.act.eye-level.cut.1': 'A small hand in yours',
     'story.act.eye-level.cut.2': 'His shoes. Remember them',
     'story.act.eye-level.cut.3': 'And then only heads',
+    'story.act.eye-level.cut.1.late': 'His hand, a minute ago',
     'story.act.eye-level.cut.1.third': 'Somebody else’s city',
     'story.act.eye-level.cut.2.third': 'His shoes: brown, as ever',
     'story.act.eye-level.cut.3.third': 'He was right behind us',
@@ -392,6 +396,7 @@ export const LEVEL_PLUG = plug<LevelS>({
     'story.act.eye-level.story.stood': 'You stood still, and he found you. As it always was.',
     'story.act.eye-level.story.bench': 'He was not alone for a minute. Somebody sat with him.',
     'story.act3d.do.eye-level': 'Find him before the match does',
+    'story.act3d.do.eye-level.late': 'Nobody goes home. Find him',
     'story.act3d.do.eye-level.third': 'This time it is your father',
     'story.act3d.how.level': 'Your thumb is your height. Down to kneel, sideways to look, still to call.',
     'story.act3d.tap.level': 'Look for him',
@@ -449,6 +454,7 @@ export const LEVEL_PLUG = plug<LevelS>({
     'story.act3d.level.say.answer': '“That’s his! That’s Grandpa’s whistle!”',
     'story.act3d.level.say.end.eyes': '“I stood still. Like you.”',
     'story.act3d.level.say.end.eyes.hand': '“You took ages. Can we go in?”',
+    'story.act3d.level.say.end.eyes.late': '“You took ages. Did you hear us?”',
     'story.act3d.level.say.end.sung': '“Did you hear? They sang my song!”',
     'story.act3d.level.say.end.brought': '“Found him for you. This one’s on me.”',
     'story.act3d.level.say.end.whistle': '“Forty years I’ve been teaching you that.”',

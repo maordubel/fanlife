@@ -136,9 +136,10 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'md19-morning': {read: ['programme-hunt', 'fanzine-deadline'], listen: ['radio-dial'], draw: ['chalk-goal']},
   'md03-warmup': {runner: ['spot-the-shirt'], pattern: ['tifo-mosaic', 'chalk-goal'], keeper: ['programme-hunt']},
   'md04-response': {scarf: l('lost-scarf', 'banner-crew', ANSWER), listen: l('terrace-echo', 'encore-beat', ANSWER)},
-  'md11-halftime': {stay: l('touchline-mic', WATCH), buy: ['coin-count', 'late-shift', 'crate-shift'], concourse: l('concourse-walk', MOVE)},
-  'md12-back': {gap: ['four-sightlines', 'touchline-mic'], wait: ['find-my-people', 'concourse-walk']},
-  'md07-flag': {shift: l('four-sightlines', 'concourse-walk', WATCH), ask: l('touchline-mic', FIND, 'ticket-desk')},
+  'md11-halftime': {stay: ['programme-hunt', 'spot-the-shirt', 'four-sightlines'], buy: ['coin-count', 'late-shift', 'crate-shift'], concourse: l('concourse-walk', MOVE)},
+  'md12-back': {gap: ['four-sightlines', 'spot-the-shirt'], wait: ['find-my-people', 'concourse-walk']},
+  // (ask: his mate is already telling him how it went, so nobody has to be found: they walk up together while he tells it)
+  'md07-flag': {shift: l('spot-the-shirt', 'four-sightlines', 'one-exposure'), ask: ['concourse-walk']},
   'md15-last-stretch': {stay: l('encore-beat', ANSWER, WATCH), help: ['four-sightlines', 'find-my-people'], early: l('platform-run', 'four-journeys', 'phone-call', MOVE)},
   'md06-run': {track: l('touchline-mic', WATCH), zone: ['touchline-mic'], share: l('find-my-people', ANSWER)},
   'md09-argument': {tiles: ['kit-detective', 'programme-hunt', 'touchline-mic', 'ticket-desk'], unsure: l('ticket-desk', RECALL), hear: ['four-sightlines', 'touchline-mic']},
@@ -410,10 +411,11 @@ export function turnStep(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place
 }
 
 /** the variant the way's game plays in (a card act opened by a chapter of the written life) */
-export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'> | null, approachId: string | undefined, act: ActId): string | undefined {
+export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place' | 'turnAtWhistle'> | null, approachId: string | undefined, act: ActId): string | undefined {
   if (!m || !approachId) return undefined
   const w = wayAct(m, approachId)
-  return w?.act === act ? w.v : undefined
+  // (the answer that is itself the going has its own version: call.ts → TURN_ACTS)
+  return w?.act === act ? w.v : m.turnAtWhistle && (act as string) === 'eye-level' ? 'late' : undefined
 }
 
 /**

@@ -257,7 +257,8 @@ const playedIt = (m: Mission, play: StoryPlay): boolean => { const a = play.stat
 /** his last step was done before the game was (he walked away from the call and came back to it): its turn is still owed before the end */
 export function owesTurn(play: StoryPlay): Mission | null {
   const m = play.plan && !play.choice && !play.asked ? missionById(play.plan.split('/')[0]!) : null
-  return m?.turnAfterGame && m.complication && playedIt(m, play) ? m : null
+  // (one who was taken out before the whistle hears nothing from inside)
+  return m?.complication && ((m.turnAtWhistle && play.state.flags[FLARE_OUT] !== m.id) || (m.turnAfterGame && playedIt(m, play))) ? m : null
 }
 
 /** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version. */
@@ -269,7 +270,8 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   if (!play.plan || play.choice || play.asked || run.job !== 'active') return null
   const m = missionById(play.plan.split('/')[0]!)
   const j = run.level.hood!.jobs[0]
-  if (!m?.complication || !j) return null
+  // (a turn of the last whistle is the end's: `owesTurn`)
+  if (!m?.complication || !j || m.turnAtWhistle) return null
   // a turn about the game waits for the game (`act:<mission>`: how it went), and is not put to one who would not play it
   if (m.turnAfterGame) { if (!playedIt(m, play)) return null }
   // every other turn is asked where it is written for: at the end of his way, after his game (way-acts.ts → turnStep)
@@ -393,7 +395,7 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   // (he was taken out with the flare before the question came: nobody answers it for him)
   const unasked = !play.choice && play.state.flags[FLARE_OUT] === id
   const out = resolve(play.state, play.choice ?? (unasked ? null : undefined))
-  const choice = mission.complication && !unasked && !(mission.turnAfterGame && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
+  const choice = mission.complication && !unasked && !((mission.turnAfterGame || mission.turnAtWhistle) && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
   const next = newPlay(commitMatchday(out.state, mission, approach))
   syncOffers(run, sl, next)

@@ -17479,6 +17479,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.derby-eve.touch`: “Left: drum. Right: horn.”
 - `story.act.derby-eve.verb`: “Wake”
 - `story.act.eye-level.cut.1`: “A small hand in yours”
+- `story.act.eye-level.cut.1.late`: “His hand, a minute ago”
 - `story.act.eye-level.cut.1.third`: “Somebody else’s city”
 - `story.act.eye-level.cut.2`: “His shoes. Remember them”
 - `story.act.eye-level.cut.2.third`: “His shoes: brown, as ever”
@@ -18012,6 +18013,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.convoy-ride.market`: “Remember the way he told you”
 - `story.act3d.do.derby-eve`: “Wake the hotel, and be gone”
 - `story.act3d.do.eye-level`: “Find him before the match does”
+- `story.act3d.do.eye-level.late`: “Nobody goes home. Find him”
 - `story.act3d.do.eye-level.third`: “This time it is your father”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
@@ -18402,6 +18404,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.level.say.end.brought`: “Found him for you. This one’s on me.”
 - `story.act3d.level.say.end.eyes`: “I stood still. Like you.”
 - `story.act3d.level.say.end.eyes.hand`: “You took ages. Can we go in?”
+- `story.act3d.level.say.end.eyes.late`: “You took ages. Did you hear us?”
 - `story.act3d.level.say.end.stood`: “You stood still. Good boy.”
 - `story.act3d.level.say.end.sung`: “Did you hear? They sang my song!”
 - `story.act3d.level.say.end.whistle`: “Forty years I’ve been teaching you that.”

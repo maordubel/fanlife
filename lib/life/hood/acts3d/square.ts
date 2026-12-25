@@ -147,7 +147,7 @@ function quietStep(s: SquareS, dt: number): ActCue[] {
       break
     }
     // nothing to do but stand there, with a hand up, until a light has gone round for nobody
-    case 'light': s.heat = Math.max(0, s.heat - 0.05 * dt); if (s.pt > 14) s.held = SQUARE.lightS; if (s.held > SQUARE.lightS && !s.green) { s.green = true; ev.push('click') } if (s.green && (s.up === null || s.held > SQUARE.lightS + 1.6)) { over(s, 'home'); ev.push('door') } break
+    case 'light': s.heat = Math.max(0, s.heat - 0.05 * dt); if ((s.held > SQUARE.lightS || s.pt > 14) && !s.green) { s.green = true; ev.push('click') } if (s.green && (s.up === null || s.held > SQUARE.lightS + 1.6)) { over(s, 'home'); ev.push('door') } break
     case 'broke': if (s.pt > SQUARE.brokeS) { s.done = true; ev.push('gauge-down') } return ev
     default: if (s.pt > SQUARE.endS) { s.done = true; ev.push('keep') } return ev
   }
@@ -178,7 +178,7 @@ function lineStep(s: SquareS, dt: number): ActCue[] {
       if (s.pull > 0.95) { s.rest += dt; if (s.rest > SQUARE.restS) { s.low[s.boy] = 1; s.low[s.boy + 1] = 1; ev.push('sticker'); go(s, 'pass') } }
       return ev
     }
-    case 'pass': if (s.pt > 1.15) { s.boy++; s.pull = s.want = s.rest = 0; if (s.thumb) s.thumb.spent = true; if (s.boy >= SQUARE.boys) { s.boy = SQUARE.boys - 1; go(s, 'sing'); s.breath = false } else go(s, 'arm'); ev.push('tick') } return ev
+    case 'pass': if (s.pt > 1.15) { s.boy++; s.pull = s.want = s.rest = 0; if (s.thumb) s.thumb.spent = true; if (s.boy >= SQUARE.boys) { s.boy = SQUARE.boys - 1; go(s, 'sing'); s.breath = false; s.auto = 0 } else go(s, 'arm'); ev.push('tick') } return ev
     // one line to a breath: alone, with the boy beside him, with all of them; and the last one is answered from the other side
     case 'sing': {
       if (s.breath) { s.sung += dt / SQUARE.lineS; if (s.sung >= 1) { s.line++; s.sung = 0; s.breath = false; if (s.thumb) s.thumb.spent = true; s.auto = 0; ev.push(s.line >= 3 ? 'crowd-roar' : 'clap'); if (s.line >= 3) { s.call = {key: 'story.act3d.call.square-answer', at: s.t, good: true}; over(s, 'open') } } }
@@ -274,6 +274,8 @@ function squareCast(s: SquareS): Extra[] {
 /* ─── the lens: high over the square, so nobody has a face; close to the hands on the line ─── */
 function squareCam(s: SquareS, aspect: number): ArenaCam {
   const wide = aspect > 0.7
+  // they sit on the step: a cut to it, the same picture its last shot begins with
+  if (onStep(s)) return {...STEP_SHOT.a, rate: 999}
   if (s.v === 'line') {
     if (s.phase === 'sing' || s.phase === 'end') return wide ? {at: V(3.0, 1.75, 4.9), look: V(0, 1.2, -0.2), fov: 38, rate: 1.8} : {at: V(5.6, 2, 4.2), look: V(0.4, 1.2, -0.1), fov: 38, rate: 1.8}
     // the two hands it is about, and both faces over them
@@ -302,6 +304,8 @@ function squareSay(s: SquareS): {key: string; who: string} | null {
 
 /* ─── its film ─── */
 const shot = (s: number, a: [L3, L3, number], b: [L3, L3, number], cue?: FilmShot['cue'], stay?: true): FilmShot => ({s, a: {at: a[0], look: a[1], fov: a[2]}, b: {at: b[0], look: b[1], fov: b[2]}, ...(cue ? {cue} : {}), ...(stay ? {stay} : {})})
+/** the two of them on the step: his last picture, and the frame it begins from */
+const STEP_SHOT: FilmShot = shot(9, [V(1.0, 1.45, 3.2), V(0.02, 0.62, -1.62), 34], [V(0.6, 1.35, 2.6), V(0.02, 0.62, -1.62), 33])
 function squareEntry(s: SquareS): FilmShot[] {
   // the square from the roofs with nobody in the middle of it; then his back, and how far it is
   if (s.v === 'quiet') return [shot(2.6, [V(-2, 15, -13), V(0, 0, 0.5), 44], [V(-0.6, 13.2, -12.4), V(0, 0, 0.2), 42], 'click'), shot(2.2, [V(-1.2, 3.1, -13.4), V(0, 1.2, 0), 36], [V(-0.9, 2.8, -12.4), V(0, 1.2, 0), 35], 'heart', true)]
@@ -309,7 +313,7 @@ function squareEntry(s: SquareS): FilmShot[] {
   return [shot(2.4, [V(-1.3, 2.05, -4.2), V(-0.5, 1.15, 1.5), 42], [V(-0.7, 1.9, -3.7), V(-0.5, 1.2, 1.5), 40], 'crowd-murmur'), shot(2.2, [V(3.2, 1.7, 5.4), V(0.7, 1.1, 0), 36], [V(2.2, 1.65, 5.2), V(0.9, 1.12, 0), 33], 'step', true)]
 }
 function squareExit(s: SquareS, hero: L3, good: boolean): FilmShot[] {
-  if (s.v === 'line') return good && s.end === 'open' ? [shot(9, [V(1.0, 1.45, 3.2), V(0.02, 0.62, -1.62), 34], [V(0.6, 1.35, 2.6), V(0.02, 0.62, -1.62), 33])] : [shot(8, [V(-1.3, 2.05, -4.2), V(-0.5, 1.15, 1.5), 42], [V(-1.8, 2.5, -5.4), V(-0.5, 1.0, 1.5), 44])]
+  if (s.v === 'line') return good && s.end === 'open' ? [STEP_SHOT] : [shot(8, [V(-1.3, 2.05, -4.2), V(-0.5, 1.15, 1.5), 42], [V(-1.8, 2.5, -5.4), V(-0.5, 1.0, 1.5), 44])]
   // up and away until it is only a square with a light in it; or the same picture with him alone in it
   return good ? [shot(9, [V(-1.4, 7.5, -10.5), V(0, 0.4, 0), 38], [V(-0.4, 15.5, -13), V(0, 0, -2.2), 44])] : [shot(9, [V(1.6, 3.6, hero.v - 4.4), V(0, 0.9, hero.v), 34], [V(0.6, 12.5, hero.v - 9), V(0, 0, hero.v - 2.6), 40])]
 }

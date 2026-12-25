@@ -3,6 +3,7 @@
  * from above shirts, a flag and the gate; from below legs, shoes and the light that lies on the concrete between them.
  *
  *   father  the forecourt of the gate late in the afternoon: everybody stands and waits, in the club's colours
+ *           (`late`: the same place after the last whistle, under its two lamps, with no sun to throw a shade)
  *   third   the car park of somebody else's ground at night: everybody walks, in nobody's colours, under two lamps
  *
  * Reused: the Blender gate, street, car park, flag and folded paper; the walkers of the period; the cast's bodies.
@@ -51,8 +52,8 @@ function foot(a: Float32Array, f: number, go: number, c: number): number { const
 
 export function drawLevel(o: PictureKit): ActPicture {
   const {lite, accent, chalk} = o, {group, mk, inst, more, clear, sent, piece, part, built, shades, cues, close, film, gBox, gPlane, gFlat, TOWN, crowd, dress, pick} = o.bench
-  const G = group('acts3d-level'), day = new THREE.Group(), night = new THREE.Group(); G.add(day, night)
-  film.ground('asphalt', day, {hour: 'evening'}); film.ground('asphalt', night, {hour: 'night'})
+  const G = group('acts3d-level'), day = new THREE.Group(), night = new THREE.Group(), sunlit = new THREE.Group(), dark = new THREE.Group(); G.add(day, night, sunlit, dark)
+  film.ground('asphalt', sunlit, {hour: 'evening'}); film.ground('asphalt', dark, {hour: 'night'})
 
   /* ─── the two places ─── */
   const gate = mk(gBox, o.stone, 'gate', day), street = inst(gBox, o.stone, 2, 'street', day), flags = inst(gBox, film.cloth, 6, 'flags', day, true)
@@ -117,7 +118,7 @@ export function drawLevel(o: PictureKit): ActPicture {
   function draw(f: ArenaFrame) {
     if (f.scene.k !== 'level') return
     const s: LevelScene = f.scene, father = s.v === 'father', low = smooth(s.h), over = s.phase === 'end' || s.phase === 'come', film = f.t < 0.02, dt = f.t - lastT, still = f.still
-    day.visible = father; night.visible = !father; lastT = f.t; worn.length = 0; if (father && (dt < 0 || !sun.asked)) findSun()
+    const lit = father && !s.late; day.visible = father; night.visible = !father; sunlit.visible = lit; dark.visible = !lit; lastT = f.t; worn.length = 0; if (lit && (dt < 0 || !sun.asked)) findSun()
     clear(street, flags, long, ...folk.step, ...folk.up, under, shoes, his, sock, papers, patches, voice, rings, way, looks)
     if (father) { for (let i = 0; i < 2; i++) more(street, {u: 0, y: -0.02, v: -17.1 - 8.5 * i}); for (let i = 0; i < 6; i++) more(flags, {u: [-4.6, -2.1, 0.7, 3.1, 5.2, -5.6][i]!, y: 0.95, v: [8.6, 9.8, 8.9, 9.9, 7.2, 5.4][i]!}, 1.18, 0.25 + (still ? 0 : 0.45 * Math.sin(f.t * 1.3 + i * 1.7)), still ? 0 : 0.12 * Math.sin(f.t * 1.7 + i), i % 3 === 1 ? o.cB : o.cA, 1) }
 
@@ -137,7 +138,7 @@ export function drawLevel(o: PictureKit): ActPicture {
       if (n < 0) continue
       if (!up) folk.go[w]?.setX(n, go)
       more(under, {u, y: 0.018 + (i % 5) * 0.0006, v}, 0.92)
-      if (father && d < 9) more(long, {u: u - Math.sin(sun.yaw) * sun.reach * 0.5, y: 0.0165, v: v + Math.cos(sun.yaw) * sun.reach * 0.5}, [0.62, 1, sun.reach * 1.35], sun.yaw)
+      if (lit && d < 9) more(long, {u: u - Math.sin(sun.yaw) * sun.reach * 0.5, y: 0.0165, v: v + Math.cos(sun.yaw) * sun.reach * 0.5}, [0.62, 1, sun.reach * 1.35], sun.yaw)
       if (!up && d < 7.5) shod(shoes, w, u, v, yaw, p.size, go, 1.06, SHOES[s.v][p.tint % 6]) }
     for (const a of [f.hero, ...f.cast]) more(under, {...a.at, y: 0.023}, a.pose.sit ? 1.3 : 0.9)
 
@@ -157,11 +158,11 @@ export function drawLevel(o: PictureKit): ActPicture {
     }
 
     /* the light lies on the ground between them: seen from down there */
-    light.opacity = father ? 0.2 + 0.5 * low : 0.3 + 0.4 * low
-    const warm = father ? '#ffe0c6' : '#e8e4ee'
-    if (father) for (let i = 0; i < (lite ? 20 : 34); i++) more(patches, {u: -5.4 + 10.8 * wob(i * 5 + 1), y: 0.012, v: -4 + 11.5 * wob(i * 7 + 2)}, [0.38 + 0.4 * wob(i), 1, 2.6 + 2 * wob(i + 4)], sun.yaw, 0, warm)
+    light.opacity = lit ? 0.2 + 0.5 * low : 0.3 + 0.4 * low
+    const warm = lit ? '#ffe0c6' : '#e8e4ee'
+    if (lit) for (let i = 0; i < (lite ? 20 : 34); i++) more(patches, {u: -5.4 + 10.8 * wob(i * 5 + 1), y: 0.012, v: -4 + 11.5 * wob(i * 7 + 2)}, [0.38 + 0.4 * wob(i), 1, 2.6 + 2 * wob(i + 4)], sun.yaw, 0, warm)
     else { for (const x of [-8.6, 8.6]) more(patches, {u: x, y: 0.012, v: 4.1}, 9, 0, 0, warm); more(patches, {u: 0, y: 0.013, v: -8}, [13, 1, 7], 0, 0, warm); for (let i = 0; i < 9; i++) more(patches, {u: -5 + 10 * wob(i * 5 + 1), y: 0.014, v: -6 + 12 * wob(i * 7 + 2)}, [1 + wob(i), 1, 1.6 + wob(i + 4)], 0.3, 0, warm) }
-    const at = s.marks[Math.min(s.leg, 2)]!; if (!over) more(patches, {...at.at, y: 0.016}, father ? [1.3, 1, 2.5] : 2.6, sun.yaw, 0, warm)
+    const at = s.marks[Math.min(s.leg, 2)]!; if (!over) more(patches, {...at.at, y: 0.016}, lit ? [1.3, 1, 2.5] : 2.6, lit ? sun.yaw : 0, 0, warm)
 
     /* what answers him: his breath closing in, his voice going out over the ground, and the way when he is lost himself */
     if (s.phase === 'look') {

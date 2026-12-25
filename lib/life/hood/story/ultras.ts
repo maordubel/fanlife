@@ -74,7 +74,7 @@ export const ULTRAS: Readonly<Record<UltraJob, Job>> = {
   bus: {act: BUS_LIST, ages: [19, 60], who: 'mate', ways: ['away-exits', 'travel-last-rider', 'away-other-table']},
   // the square at night, and the row of boys at the gate twenty years after it (acts3d/square.ts): only who walked out is asked
   square: {act: SQUARE_ID as ActId, v: 'quiet', ages: [18, 60], who: 'neighbour', ways: ['r-ter-s2']},
-  line: {act: SQUARE_ID as ActId, v: 'line', ages: [40, 60], who: 'mate', after: 'square:walked', ways: ['f26-one-evening/come', 'f26-one-evening/after']},
+  line: {act: SQUARE_ID as ActId, v: 'line', ages: [40, 60], who: 'mate', after: 'square:walked', ways: ['f26-one-evening/come']},
   eve: {act: DERBY_EVE, ages: [18, 60], who: 'mate', ways: ['m10-rival-bus', 'their-banner/the-decoy', 'intl-scarf']},
 }
 /** never before these years, whoever opens it */
@@ -122,9 +122,9 @@ function answer(o: {job: UltraJob; mission: string; yes: boolean; state: S}): Ef
   return o.job === 'dad' || who === 'neighbour' ? [said] : [said, {bond: who, n: -1}, {flag: noFlag(who), v: Math.min(TIRED_OF_ASKING, num(o.state.flags[noFlag(who)]) + 1)}]
 }
 /** what it leaves: who trusts him more, his standing on the end, and the line that says how it went */
-export function ultraDone(o: {job: UltraJob; tier: string; state: S; /** what the act itself says it paid */ pay?: number}): {fx: Effect[]; key: string} {
+export function ultraDone(o: {job: UltraJob; tier: string; state: S; /** what the act itself says it paid */ pay?: number; /** he walked off in the middle of it */ half?: boolean}): {fx: Effect[]; key: string} {
   const ok = o.tier !== 'missed', who = ULTRAS[o.job].who, pay = Math.min(PAY_MOST, Math.max(0, Math.floor(num(o.pay) / 3))), quiet = QUIET.includes(o.job)
-  return {key: `hood.ultra.${o.job}.${ok ? 'good' : 'poor'}`, fx: [...(pay ? [{money: pay}] : []), ...(ok ? [{bond: who, n: 1}, ...(quiet ? [] : [{flag: STANDING, v: num(o.state.flags[STANDING]) + 1}])] : [])]}
+  return {key: `hood.ultra.${o.job}.${o.half && (o.job === 'square' || o.job === 'line') ? 'half' : ok ? 'good' : 'poor'}`, fx: [...(pay ? [{money: pay}] : []), ...(ok ? [{bond: who, n: 1}, ...(quiet ? [] : [{flag: STANDING, v: num(o.state.flags[STANDING]) + 1}])] : [])]}
 }
 /** what stands on his end because of his own hands: the pieces he got through, and a flag for a street and for a road he led (0..5) */
 export const broughtTo = (flags: S['flags']): number => Math.min(3, num(flags['ultras:gear'])) + (num(flags['ultras:march']) >= 13 ? 1 : 0) + (num(flags['ultras:convoy']) >= 5 ? 1 : 0)

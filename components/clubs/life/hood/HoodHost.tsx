@@ -245,7 +245,7 @@ import {ultraTalk, ACT_FROM, ULTRAS, broughtTo, ultraAsk, ultraDone, ultraFirst,
 import {trackOf} from '@/lib/life/hood/acts3d/film'
 import {anchorFor, anchorInCity, def3d, isInWorld, setOf, toLocal, type ArenaFrame} from '@/lib/life/hood/acts3d'
 import {actVariant, type ActId} from '@/lib/life/hood/story/script'
-import {OWED, owed, owedCall, turnAct, ASKED, CALL_NO, CALL_YES, HERE, asksHim, callEffects, callScript, endCall, leadsIt, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
+import {OWED, OWED_TURN, OWED_ULTRA, askAgain, owed, owedCall, turnAct, ASKED, CALL_NO, CALL_YES, HERE, asksHim, callEffects, callScript, endCall, leadsIt, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
 import {freshAct, RECENT, recentOf, withRecent} from '@/lib/life/hood/story/fresh-act'
 import {gameAfterTalk, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
@@ -748,7 +748,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     missRef.current = s.miss ?? null
     // the story: a save from before it starts the story at its beginning; an open mission comes back where it stood
     const st = s.story, plan = st?.plan && sl.plans[st.plan] && st.state.open && planKey(st.state.open.id, st.state.open.approach) === planWay(st.plan) ? sl.plans[st.plan]! : null
-    const p: StoryPlay = st ? {state: plan ? st.state : {...st.state, open: null}, plan: plan ? st!.plan : null, choice: plan ? st!.choice : null, asked: false} : newPlay()
+    // (what he said yes to and never finished is put to him again: call.ts → askAgain)
+    const again = st ? askAgain(st.state.flags) : null
+    const p: StoryPlay = st ? {state: {...st.state, flags: again!.flags, ...(plan ? {} : {open: null})}, plan: plan ? st!.plan : null, choice: plan && !again!.turn ? st!.choice : null, asked: false} : newPlay()
     muteInd.current = true; setPlay(p); muteInd.current = false
     // the things named while playing are called what they were called then
     addStoryWords({...greatKeepWords(greatRowsOf(club.things?.great), p.state.keeps), ...signedKeepWords(club.things?.cards ?? [], p.state)})
@@ -1432,7 +1434,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // what he is being asked, and what he said yes to, are part of the mission: its end waits for them
     if (pendingDone.current && playRef.current.plan && !callRef.current && !actOpen.current) {
       // a turn about the game he has just played comes before the end, even when the last step was done first (story/play.ts → owesTurn)
-      const owed = owesTurn(playRef.current), owedTalk = owed ? complicationTalk(owed, playRef.current.state, playRef.current.plan) : null
+      /* (he walked out before the whistle: nobody turns round to look for him there) */ const owed = matchEnd.current === 'left' ? null : owesTurn(playRef.current), owedTalk = owed ? complicationTalk(owed, playRef.current.state, playRef.current.plan) : null
       if (owedTalk) { setPlay({...playRef.current, asked: true}); openScript(owedTalk); return }
       pendingDone.current = false
       // a glass still up when the mission ends (a walk that arrives with its last step): it ends as it stands, never unanswered
@@ -1708,7 +1710,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     { const u = ultraOf(s.effect)
       if (u) { const st = playRef.current.state, mission = playRef.current.plan?.split('/')[0] ?? ''
         setPlay({...playRef.current, state: applyEffects(st, ultraEffects({job: u.job, mission, yes: u.yes, state: st})).state})
-        if (u.yes) { ultraRef.current = {job: u.job, v: ultraV(u.job, st.age, flaresAllowed(club.id, yearOf(club.born, st.age)))}; setTalk(null); go({t: 'talkEnd'}); setPlay({...playRef.current, state: {...playRef.current.state, flags: {...playRef.current.state.flags, [RECENT]: withRecent(playRef.current.state.flags, ULTRAS[u.job].act)}}}); setAct(ULTRAS[u.job].act) } else if (s.node) setTalk({...talk, id: s.node.id}); else endTalk()
+        if (u.yes) { ultraRef.current = {job: u.job, v: ultraV(u.job, st.age, flaresAllowed(club.id, yearOf(club.born, st.age)))}; setTalk(null); go({t: 'talkEnd'}); setPlay({...playRef.current, state: {...playRef.current.state, flags: {...playRef.current.state.flags, [RECENT]: withRecent(playRef.current.state.flags, ULTRAS[u.job].act), [OWED_ULTRA]: `${mission}|${u.job}`}}}); setAct(ULTRAS[u.job].act) } else if (s.node) setTalk({...talk, id: s.node.id}); else endTalk()
         window.setTimeout(persist, 0); return } }
     if (s.effect === 'hood:slip') { setTalk(null); go({t: 'open', to: 'slip'}); return }
     if (s.effect === 'hood:table') { setTalk(null); go({t: 'talkEnd'}); setTableOn(true); return }
@@ -1742,7 +1744,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (s.effect && /^story:heist:.+:table$/.test(s.effect) && out.play !== before) window.setTimeout(() => setTableOn(true), 0)
     // an answer that is itself the going: he said he would look for them, and he is looking (call.ts → turnAct)
     { const ta = !s.node && out.play !== before ? turnAct(before.plan?.split('/')[0], s.effect) : null
-      if (ta) { turnOpen.current = false; const p = playRef.current; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [RECENT]: withRecent(p.state.flags, ta)}}}); setTalk(null); go({t: 'talkEnd'}); setAct(ta); window.setTimeout(persist, 0); return } }
+      if (ta) { turnOpen.current = false; const p = playRef.current; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [RECENT]: withRecent(p.state.flags, ta), [OWED_TURN]: true}}}); setTalk(null); go({t: 'talkEnd'}); setAct(ta); window.setTimeout(persist, 0); return } }
     // one save per accept: endTalk saves when the talk ends here; a talk that goes on saves once, deferred
     if (s.node) { setTalk({...talk, id: s.node.id}); if (dirty) window.setTimeout(persist, 0) } else endTalk()
   }, [discoverCity,talk, endTalk, sl, setPlay, showBanner, w, persist, showNotes, cue, cinemaAccept])
@@ -1919,7 +1921,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const actDone = useCallback((r: ActResult) => {
     const act = cinemaAct.current
     if (cinemaAct.current) { if (!inWorldRef.current) cinemaRef.current?.push(actCut(cinemaAct.current, 'out')); cinemaAct.current = null }
-    const pl = playRef.current, id = pl.plan?.split('/')[0] ?? actMission.current
+    // (played or left, it is behind him: a page closed from here on asks nothing again)
+    const pl = {...playRef.current, state: {...playRef.current.state, flags: Object.fromEntries(Object.entries(playRef.current.state.flags).filter(([k]) => k !== OWED_TURN && k !== OWED_ULTRA))}}, id = pl.plan?.split('/')[0] ?? actMission.current
     // the cloth is painted: it is carried to where it goes up (story/display.ts), and only that one is the mission's
     { const dp = drawnRef.current
       if (dp?.then && act === CLOTH_ROLL) { setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...r.flags}}}); setDisp({act: dp.then, made: dp.made}); setAct(dp.then); window.setTimeout(persist, 0); return }
@@ -1939,7 +1942,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       return act === SHELTER_SHIFT && r.flags['shelter:max'] ? bringMax(flags, age, week) : flags }
     // the end's big nights (story/ultras.ts): what he brought is on the stand from now on, and the one who asked remembers
     { const u = ultraRef.current; ultraRef.current = null
-      if (u) { const o = ultraDone({job: u.job, tier: r.tier ?? (r.grade === 'clean' ? 'clean' : 'scrappy'), state: pl.state, pay: Number(r.flags['act:stall:pay'] ?? 0)}), st = applyEffects(pl.state, o.fx).state
+      if (u) { const o = ultraDone({job: u.job, tier: r.tier ?? (r.grade === 'clean' ? 'clean' : 'scrappy'), state: pl.state, pay: Number(r.flags['act:stall:pay'] ?? 0), half: !('script:two-minutes:end' in r.flags)}), st = applyEffects(pl.state, o.fx).state
         setPlay({...pl, state: {...st, flags: settled({...st.flags, ...r.flags}, st.age, st.week)}}); showBanner('minor', w(o.key), undefined, undefined, shownOnce(o.key)); cue(r.grade === 'clean' ? 'keep' : 'close'); window.setTimeout(persist, 0)
         if (pendingDone.current) window.setTimeout(() => afterwardRef.current(), 0)
         return } }
@@ -2448,7 +2451,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current) { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid === TITLE_NIGHT ? missionById(mid) : null, vl = viewOwed(pl.state.flags, mm, ap)
           if (mm && vl) { const by = besideNow(mm, ap, {met: true, held: false, over: false}); besideRef.current = stayBeside(besideRef.current, run, by, 0); if (by) openTalkRef.current(by, vl) } }
         // whoever gave him the way has one more thing to ask, and says it himself while they still stand together (story/ultras.ts)
-        if (fno % 10 === 5) { if (scr !== 'playing' || shellRef.current.screen !== 'playing' || filmRef.current || actOpen.current || cineRef.current || callRef.current) askAt.current = sim.t + 1
+        if (fno % 10 === 5) { if (scr !== 'playing' || shellRef.current.screen !== 'playing' || filmRef.current || actOpen.current || cineRef.current || callRef.current || pgRef.current || pgCarry.current) askAt.current = sim.t + 1
           else if (sim.t > askAt.current && !holdRef.current && level.hood?.city && !askedOrPlaying() && !dueNow(run, playRef.current)) { const st = playRef.current.state, [mid = '', way = ''] = (playRef.current.plan ?? '').split('/'), m = missionById(mid), p = m ? stage?.personAt(m.giver) ?? null : null
             const j = m && p && Math.hypot(p.x - sim.x, p.z - sim.z) < 9 ? ultraFirst({id: mid, way, giver: m.giver, state: st, flares: flaresAllowed(club.id, yearOf(club.born, st.age)), recent: recentOf(st.flags)}) : null
             if (j && putRef.current !== `${mid}:${j}`) { putRef.current = `${mid}:${j}`; stageRef.current?.actSoon?.(def3d(ULTRAS[j].act).kind); openScript(ultraTalk(j)) } } }

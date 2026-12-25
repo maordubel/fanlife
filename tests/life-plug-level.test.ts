@@ -27,6 +27,16 @@ const stuck = (s: LevelS, h: 0 | 1, away: boolean) => run(s, x => { if (x.phase 
 
 describe('eye level · playing it', () => {
   it('a hand that goes to his height finds him itself, on every seed', () => { for (const v of VS) for (let seed = 1; seed < 25; seed++) { const s = hand(make(seed, v)); expect(s.done, `${v} ${seed}`).toBe(true); expect(found(s)).toBe(v === 'father' ? 'eyes' : 'whistle'); expect(levelStars(s), `${v} ${seed} ${s.worry}`).toBe(3); if (v === 'father') expect(s.shoe).toBe(true) } })
+  it('after the last whistle of the big night: at night, no grandfather, no hand to hold, and he is found the same way', () => {
+    for (let seed = 1; seed < 13; seed++) { const s = make(seed, 'late'), who = new Set<string>(), goals = new Set<string>(), said = new Set<string>()
+      expect(D.cast(s).some(c => c.who === 'kid')).toBe(true)   // (his film still has the hand in it, a minute ago)
+      levelStep(s, DT); expect(s.phase).toBe('let'); expect(D.cast(s).some(c => c.who === 'kid')).toBe(false); expect(s.v).toBe('father')
+      const t = hand(make(seed, 'late')); run(make(seed, 'late'), x => { if (x.t > 0) goals.add(D.words(x).goal); D.cast(x).forEach(c => who.add(c.who)); const b = D.say!(x); if (b) said.add(b.key) }, 30)
+      expect(found(t), `${seed}`).toBe('eyes'); expect(levelStars(t)).toBe(3); expect(who.has('dad')).toBe(false); expect(goals.has('story.act3d.level.goal.with')).toBe(false); expect(said.has('story.act3d.level.say.dad')).toBe(false) }
+    expect(D.clock!(make(1, 'late'))).toBeGreaterThan(21 * 60); expect(make(1, 'father').late).toBe(false)
+    for (const k of ['story.act.eye-level.cut.1', 'story.act3d.do.eye-level', 'story.act3d.level.say.end.eyes']) expect(ACTS3D_WORDS[`${k}.late`], k).toBeTruthy()
+    expect(Object.values(LEVEL_PLUG.words).filter(x => /go in\?/.test(x))).toHaveLength(1)
+  })
   it('a slow hand finds him too, for two stars', () => { const s = hand(make(3, 'father'), {slow: 980}); expect(found(s)).toBe('eyes'); expect(levelStars(s)).toBe(2) })
   it('one touch at a time finishes it, and is never the best of it', () => { for (const v of VS) for (let seed = 1; seed < 12; seed++) { const s = run(make(seed, v), (x, i) => { if (i % 15 === 0) levelTap(x) }); expect(s.t, v).toBeLessThan(40); expect(found(s)).toBe(v === 'father' ? 'eyes' : 'whistle'); expect(levelStars(s)).toBe(2) } })
   it('the buttons alone finish it', () => { for (const v of VS) for (let seed = 1; seed < 12; seed++) {

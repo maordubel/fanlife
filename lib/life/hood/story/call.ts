@@ -31,13 +31,13 @@ export const callGroup = (act: string): CallGroup => { const g = GROUP[act], f =
 
 /** the words of the question: the game's own (what his hand is about to do), else its kind's */
 export const callKey = (act: string, lead = false): string => (lead ? 'story.call.lead' : OWN_CALL.has(act) ? `story.call.act.${act}` : `story.call.${callGroup(act)}`)
+/** where only one of the two is true: a street that comes at him is not a wall of backs, and a wall of backs is not a street that comes at him */
+const ASKS: Readonly<Record<string, 0 | 1>> = {'m10-rival-bus': 1, 'md08-goal': 0, 'md12-back': 0}
 /** the games a life plays most are asked in two ways; which one belongs to the mission, so a scene always asks the same.
  *  Neither of the two says he did it before: the mission picks, and it may well be the first time */
-/** a street that comes at him is not a wall of backs: this one is asked the way it is */
-const ASKS_SECOND: ReadonlySet<string> = new Set(['m10-rival-bus'])
 export const askKey = (act: string, mission?: string | null, lead = false): string => {
   let h = 0; for (const c of mission ?? '') h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return `${callKey(act, lead)}.ask${!lead && OWN_TWICE.has(act) && (h % 2 || ASKS_SECOND.has(mission ?? '')) ? '2' : ''}`
+  return `${callKey(act, lead)}.ask${!lead && OWN_TWICE.has(act) && (ASKS[mission ?? ''] ?? h % 2) ? '2' : ''}`
 }
 
 export const callFlag = (mission: string) => `call:${mission}`, noFlag = (who: string) => `call-no:${who}`
@@ -67,6 +67,18 @@ export function callScript(o: {act: ActId; who: PersonId; state: S; here: boolea
 export const OWED = 'call:open'
 export const owed = (mission: string, act: string): string => `${mission}|${act}`
 export const owedCall = (s: S, plan: string | null | undefined): {mission: string; act: ActId} | null => { const m = /^([^|]+)\|(.+)$/.exec(String(s.flags[OWED] ?? '')), mission = m?.[1]; return m && mission && plan?.split('/')[0] === mission && s.flags[`act:${mission}`] === undefined ? {mission, act: m[2] as ActId} : null }
+/** the same for the two questions that are not a mission's call: the terrace's own (`ultras.ts`: what he said yes to) and an answer that is itself the going */
+export const OWED_ULTRA = 'ultra:open', OWED_TURN = 'turn:open'
+/** a life as it is read back: what he said yes to and never finished is asked again, at its own time (the turn is unanswered, the terrace's question unput) */
+export function askAgain(flags: S['flags']): {flags: S['flags']; turn: boolean} {
+  const u = /^([^|]+)\|(.+)$/.exec(String(flags[OWED_ULTRA] ?? '')), turn = !!flags[OWED_TURN]
+  if (!u && !turn) return {flags, turn}
+  const next = {...flags}; delete next[OWED_ULTRA]; delete next[OWED_TURN]
+  if (u) { delete next[`ultra:${u[1]}`]; delete next[`ultra:job:${u[2]}`] }
+  // (the game he never played is not one he has just played: fresh-act.ts)
+  const played = String(next['acts:recent'] ?? '').split(' ').slice(0, -1).join(' '); if (played) next['acts:recent'] = played; else delete next['acts:recent']
+  return {flags: next, turn}
+}
 /** what his answer leaves in the life at once (how well he then does it is the act's own) */
 export function callEffects(o: {mission: string; act: ActId; who: PersonId; yes: boolean; state: S}): Effect[] {
   const g = callGroup(o.act), own = {flag: callFlag(o.mission), v: o.yes ? 'yes' : 'no'}
