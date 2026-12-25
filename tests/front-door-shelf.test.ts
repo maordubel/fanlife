@@ -33,7 +33,7 @@ describe('the front door\'s page shelf (13.11.2026)',()=>{
   expect(shelfKey(get('/',{accept:'*/*','sec-fetch-dest':'document'}))).toBe(home)
   expect(shelfKey(get('/',{accept:'*/*','sec-fetch-dest':'empty'}))).toBeNull()
   // the lines that keep a personal page off the shelf hold for them too
-  for(const h of [{cookie:'fan-life-admin=abc'},{cookie:'fan-life-tester=abc'},{authorization:'Bearer x'},{range:'bytes=0-10'}])expect(shelfKey(get('/',{accept:'*/*',...h}))).toBeNull()
+  for(const h of [{cookie:'fan-life-admin=abc'},{cookie:'fan-life-tester=abc'},{authorization:'Bearer x'},{range:'bytes=0-10'}] as Record<string,string>[])expect(shelfKey(get('/',{accept:'*/*',...h}))).toBeNull()
   for(const p of ['/api/version','/master/admin','/auth/callback'])expect(shelfKey(get(p,{accept:'*/*'}))).toBeNull()
  })
  it('a page of a build whose files are gone reloads into the new one (24.12.2026)',()=>{
