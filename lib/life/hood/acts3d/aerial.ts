@@ -159,7 +159,7 @@ const WORDS: PlugWords = {
   'story.act.first-voice.cut.1': 'The whole match is in there',
   'story.act.first-voice.cut.1.one': '{rDay}. The whole match is in there',
   'story.act.first-voice.cut.1.two': '{rDay}. The whole match is in there',
-  'story.act.first-voice.cut.2': 'And yours is the only free arm',
+  'story.act.first-voice.cut.2': 'Yours is the only free arm',
   'story.act.first-voice.story.goal': 'You held a wire over your head, and the goal came down it into the kitchen.',
   'story.act.first-voice.story.street': 'The goal came in at the window, from every kitchen in the street but yours.',
   'story.act3d.do.first-voice': 'Find him, and don’t lose him',
@@ -215,8 +215,8 @@ export const AERIAL_PLUG = plug<AerialS>({
   cue: (s, L) => !playing(s) ? {line: ''} : s.phase === 'name' ? (s.pt > 1.6 && s.pt < 5 ? {line: L('aerial-far'), hot: true} : {line: ''}) : s.t < 6 && s.phase === 'find' && !isIn(s) ? {line: L('aerial-slide')} : isIn(s) && s.phase === 'find' ? {line: L('aerial-hold'), hot: true} : !s.hand && !s.held && !s.assist && s.y < 0 ? {line: L('aerial-rest')} : {line: ''},
   stat: s => ({key: `story.act3d.stat.aerial.${s.phase === 'street' ? 'street' : 'goal'}`, vars: {n: String(Math.round(s.back))}}),
   entry, exit,
-  // rain on the set while it is lost, the ground itself when it is found
-  air: (s, phase) => phase !== 'play' ? {name: 'amb-radio', level: 0.12} : s.phase === 'goal' ? {name: 'crowd-real-murmur', level: 0.5} : s.sig > 0.72 ? {name: 'crowd-real-murmur', level: 0.12 + 0.3 * s.sig} : {name: 'amb-radio', level: 0.1 + 0.22 * (1 - s.sig)},
+  // the owner's own transistor while it is lost (the drawn hiss is muted for good), the ground itself when it is found
+  air: (s, phase) => phase !== 'play' ? {name: 'radio-open', level: 0.12} : s.phase === 'goal' ? {name: 'crowd-real-murmur', level: 0.5} : s.sig > 0.72 ? {name: 'crowd-real-murmur', level: 0.12 + 0.3 * s.sig} : {name: 'radio-open', level: 0.1 + 0.22 * (1 - s.sig)},
   mouth: who => (who === 'dad' ? 1.86 : who === 'mum' ? 1.75 : 1.3),
   def: {
     kind: 'aerial', start, step, input, tap, stars: aerialStars,
