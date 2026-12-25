@@ -562,7 +562,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** where he was one street step ago: the picture is drawn between it and now (smooth on any screen rate) */
   const prevSim = useRef<{x: number; z: number; heading: number; t: number} | null>(null)
   if (!carRef.current) { const hc = homeCar(roads); if (hc) carRef.current = {car: hc, driving: false} }
-  const cinemaRef = useRef<CinemaHandle | null>(null), cinemaAct = useRef<string | null>(null), cinemaAfter = useRef<string | null>(null)
+  const cinemaRef = useRef<CinemaHandle | null>(null), cinemaAct = useRef<string | null>(null), cinemaAfter = useRef<string | null>(null), /** the act of the life he was last seen in (null: a life just begun or loaded, set silently), and the one whose title is still to come */ stageWas = useRef<string | null>(null), stageDue = useRef<string | null>(null)
   const reducedEff = reduced || settings.reduced || osReduced
   const reducedRef = useRef(reducedEff); reducedRef.current = reducedEff
   const touchRef = useRef(touch); touchRef.current = touch
@@ -726,7 +726,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     routeRef.current = null; setRouteNow(null); standMode.current = 'family'
     race.current = null; rideMode.current = 'walk'; rideNow.current = {no: null, on: false, hold: 0}; stageRef.current?.leaveBike?.(); lastStreet.current=null
     clockRef.current = clock0
-    cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
+    cardsRef.current = []; setCards([]); setFound(null); shirtsRef.current = []; setShirts([]); slipRef.current = null; missRef.current = null; setMissFail(null); missLand.current = null; filmRef.current = null; setGlass(null); afterFilm.current = null; filmEnd.current = -1e9; stageWas.current = null; stageDue.current = null; bridgeQ.current = []; bridgeSeen.current.clear(); turnRef.current = null; dayWas.current = null; pgRef.current = null
     feelRef.current = newFeel({born: club.born, country: club.country, name: shellRef.current.name})
     if (probe) (window as unknown as {__hood?: unknown}).__hood = runRef.current
     muteInd.current = true; setPlay(p); muteInd.current = false; syncOffers(runRef.current, sl, p)
@@ -3002,7 +3002,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (was) { const m = missionById(was); if (m) cn.push(headCut(m, {spine: cinemaChapter(was) !== null, night: nightKindOf(was) !== null, lost: lostNight(nights[was])}, w)) }
   }, [afterMission, w, shell.name, play.state, nights])
   // an act of the life begins (a new stage): the kiosk's story closes the last one, then the act's title
-  const stageNow = stageOfAge(play.state.age), stageWas = useRef<string | null>(null), stageDue = useRef<string | null>(null)
+  const stageNow = stageOfAge(play.state.age)
   useEffect(() => {
     // only a stage he grows into while he plays: a life loaded from a save, or the QA stand's chapter, sets it silently
     if (!ready || screen === 'boot') return

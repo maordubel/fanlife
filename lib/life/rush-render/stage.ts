@@ -34,6 +34,7 @@ import {dressCity} from './city'
 import {READY} from '../hood/ready'
 import {oldBloomfield} from '../hood/bloomfield/era'
 import {mountGate} from './look/gateExterior'
+import {MAST, floodMast, type FloodMast} from './look/floodMast'
 import {dressStand, STAND_SEEN} from './look/stand'
 import {dressHome} from './look/home'
 import {dressRoom} from './look/room'
@@ -1609,6 +1610,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   let filmOn: {who: string | null} | null = null /* whom, or what, a shot at home is on: told at its cut */
+  let mast: FloodMast | null = null, mastOn = false
   let filmSide = 0, filmRaw: import('../hood/film').FilmCam | null = null
   let steerTo: number | null = null, orbT = 1e9, orbSpan = 1, orbTurn = 0, orbFov = 58; const orbPos = new THREE.Vector3(), orbLook = new THREE.Vector3()
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
@@ -2036,13 +2038,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (!f || f.street || !f.span || f.cast.length || (level.hood?.home && roomAt(level.hood.home, f.hero.x, f.hero.z))) return f
       const H = f.hero, gy = stood.get(hero)?.y ?? hero.position.y, spin = (c: import('../hood/film').FilmCam, a: number) => { const cs = Math.cos(a), sn = Math.sin(a), q = (x: number, z: number) => ({x: H.x + (x - H.x) * cs - (z - H.z) * sn, z: H.z + (x - H.x) * sn + (z - H.z) * cs}), p = q(c.x, c.z), l = q(c.lx, c.lz); return {...c, x: p.x, z: p.z, lx: l.x, lz: l.z} }
       if (f.cut) { const raw = filmRaw && Math.hypot(filmRaw.x - f.cam.x, filmRaw.y - f.cam.y, filmRaw.z - f.cam.z) < 0.4 ? [filmSide] : [] // (the same lens again: it stays where it is)
+        const lit = (a: number) => { if (f.flood === undefined) return true; const c = spin(f.cam, a), l = Math.hypot(c.lx - c.x, c.lz - c.z) || 1, dir = {x: (c.lx - c.x) / l, z: (c.lz - c.z) / l}; mast ??= floodMast(glowTex)
+          for (let up: number = MAST.from; up <= MAST.to; up += MAST.step) { const p = mast.head(c, dir, up); if (!blocked(c.x, c.y, c.z, p.x, p.y - 2, p.z, 0)) { mast.stand(p, dir, gy); return true } } return false }
         const seen = (far: number) => (a: number) => f.span!.every(c0 => { const c = spin(c0, a), d = Math.hypot(c.lx - c.x, c.ly - c.y, c.lz - c.z) || 1, r = Math.min(0.92, far / d), top = child ? 1.0 : 1.55
           return !blocked(H.x, gy + top, H.z, c.x, c.y, c.z, 0) && !blocked(H.x, gy + top * 0.78, H.z, c.x, c.y, c.z, 0) && (Math.hypot(c.lx - H.x, c.lz - H.z) < 2 || !blocked(c.x, c.y, c.z, c.x + (c.lx - c.x) * r, c.y + (c.ly - c.y) * r, c.z + (c.lz - c.z) * r, 0)) })
         const sides = [...raw, 0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6, 2.2, -2.2, Math.PI]
-        filmSide = sides.find(seen(12)) ?? sides.find(seen(4)) ?? 0 } // (a look along the street has a street in it, not the wall across it)
+        filmSide = (f.flood === undefined ? undefined : sides.find(a => lit(a) && seen(12)(a)) ?? sides.find(a => lit(a) && seen(4)(a))) ?? sides.find(seen(12)) ?? sides.find(seen(4)) ?? 0; mastOn = f.flood !== undefined && lit(filmSide) } // (a look along the street has a street in it, not the wall across it)
       filmRaw = f.cam; if (!filmSide) return f
       return {...f, cam: spin(f.cam, filmSide), hero: {...H, face: H.pose.speed ? H.face : H.face - filmSide}}
     })(level.hood ? view.film ?? null : null)
+    if (mast) { if (!mast.root.parent) scene.add(mast.root); if (mastOn && film?.flood !== undefined) mast.light(film.flood); else mast.root.visible = false }
     const af = level.hood && !film ? view.arena ?? null : null
     arena?.update(af, dt, warmOn); if (!af) setOf = ''
     { const fl = af && arena ? arena.floor(af) : null; if (fl !== actFloor) { actFloor = fl; for (const x of standers) stood.delete(x) } }
@@ -2686,12 +2691,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (orbT < 1e8) { const hx = hero.position.x, hz = hero.position.z, hy = hero.position.y + (child ? 0.95 : 1.35)
         const r0 = Math.hypot(orbPos.x - hx, orbPos.z - hz), r1 = Math.hypot(cam.position.x - hx, cam.position.z - hz), a0 = Math.atan2(orbPos.x - hx, orbPos.z - hz), a1 = Math.atan2(cam.position.x - hx, cam.position.z - hz)
         if (orbT < 0) { orbT = 0; let da = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)); const y0 = orbPos.y, y1 = cam.position.y
-          const clear = (d: number) => [0.25, 0.5, 0.75].every(u => { const a = a0 + d * u, rr = r0 + (r1 - r0) * u; return !blocked(hx, hy, hz, hx + Math.sin(a) * rr, y0 + (y1 - y0) * u, hz + Math.cos(a) * rr) })
-          if (r0 > 14 || talkDir || view.arena) orbT = 1e9; else if (!clear(da)) { da -= Math.sign(da || 1) * 2 * Math.PI; if (Math.abs(da) > 4.4 || !clear(da)) orbT = 1e9 }
+          const clear = (d: number) => [0.15, 0.3, 0.45, 0.6, 0.75, 0.9].every(u => { const a = a0 + d * u, rr = r0 + (r1 - r0) * u; const px = hx + Math.sin(a) * rr, pz = hz + Math.cos(a) * rr; return !blocked(hx, hy, hz, px, y0 + (y1 - y0) * u, pz) && !people.some(p => { const vx = hx - px, vz = hz - pz, q = Math.max(0, Math.min(0.8, ((p.x - px) * vx + (p.z - pz) * vz) / (vx * vx + vz * vz || 1))); return Math.hypot(p.x - px - vx * q, p.z - pz - vz * q) < 0.7 }) })
+          if (r0 > (Math.abs(da) > 1 ? 6 : 14) || talkDir || view.arena || (orbLook.x * (hx - orbPos.x) + orbLook.z * (hz - orbPos.z)) / (r0 || 1) < 0.6 * Math.hypot(orbLook.x, orbLook.z)) orbT = 1e9; else if (!clear(da)) { da -= Math.sign(da || 1) * 2 * Math.PI; if (Math.abs(da) > 4.4 || !clear(da)) orbT = 1e9 }
           orbTurn = da; orbSpan = 0.75 + 0.3 * Math.abs(da) }
         steerTo = orbT < orbSpan ? a1 + Math.PI : null
         if (orbT < orbSpan) { orbT += dtReal; const u = Math.min(1, orbT / orbSpan), e = u * u * u * (u * (u * 6 - 15) + 10), a = a1 - orbTurn * (1 - e), rr = r0 + (r1 - r0) * e
-          tmp3.set(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(r1 + 2).add(cam.position); tmp.copy(orbLook).multiplyScalar(r0).add(orbPos).lerp(tmp3, e)
+          tmp3.set(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(r1 + 2).add(cam.position); tmp.copy(orbLook).multiplyScalar(r0).add(orbPos)
+          // (the look stays on HIM most of the way round, and goes up the street only when the lens is behind his back)
+          if (Math.abs(orbTurn) > 1) { const on = Math.min(1, u * 3), up = Math.max(0, (e - 0.6) / 0.4); tmp.lerp(tmp2.set(hx, hy - 0.1, hz), on * on * (3 - 2 * on)).lerp(tmp3, up * up * (3 - 2 * up)) } else tmp.lerp(tmp3, e)
           cam.position.set(hx + Math.sin(a) * rr, orbPos.y + (cam.position.y - orbPos.y) * e, hz + Math.cos(a) * rr); cam.lookAt(tmp); cam.fov = orbFov + (cam.fov - orbFov) * e } else orbT = 1e9 } else steerTo = null
       // A conversation is held, not watched from the kerb: over the boy's shoulder onto the face that speaks; for a line that
       // matters, round to the side so both of them are in the picture. The lens takes the side that has room (never a facade,
