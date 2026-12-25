@@ -81,6 +81,7 @@ export const LINE_HOLDS: Readonly<Record<string, readonly number[]>> = {
   "m24-two-tickets/host": [1],
   "nobody-went-home/the-fence": [0],
   "oly-hands-up/stand": [1],
+  "pao-other-side/with-him": [1],
   "photo-refusal/the-wide-one": [1],
   "photo-reunion/step-back": [1],
   "pitch-with-them/the-long-ball": [1],

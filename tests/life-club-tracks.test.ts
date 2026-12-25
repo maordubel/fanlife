@@ -18,9 +18,9 @@ const CLUBS = ['hapoel-petah-tikva', 'aek-athens', 'panathinaikos', 'olympiacos'
 const PERSONS = ['dad', 'mate', 'kiosk', 'neighbour'], PLACES = ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground']
 
 describe('the eleven club tracks', () => {
-  // (the roof is the approved story's own chapter, docs/life/direction/universal: it stands beside the book's stations on the two pilots)
+  // (the roof is the approved story's own chapter, docs/life/direction/universal: it stands beside the book's stations on the two pilots; the two away nights at the rivals' own grounds are the owner's, 25.12.2026)
   it('every club of the book has a track of four to six stations, and Hapoel Tel Aviv its registry layer', () => {
-    for (const c of CLUBS) { const t = TRACKS.find(x => x.club === c); expect(t, c).toBeTruthy(); expect(t!.stations.length, c).toBeGreaterThanOrEqual(4); expect(t!.stations.filter(s => s.n !== 'the-roof').length, c).toBeLessThanOrEqual(6) }
+    for (const c of CLUBS) { const t = TRACKS.find(x => x.club === c); expect(t, c).toBeTruthy(); expect(t!.stations.length, c).toBeGreaterThanOrEqual(4); expect(t!.stations.filter(s => !['the-roof', 'other-side', 'same-coat'].includes(s.n)).length, c).toBeLessThanOrEqual(6) }
     expect(TRACKS.find(t => t.club === 'hapoel-tel-aviv')?.stations.length).toBeGreaterThan(0)
   })
 
@@ -77,7 +77,8 @@ describe('the eleven club tracks', () => {
         const file = JSON.parse(readFileSync(n.src.archive, 'utf8')) as {matches?: {value?: {on?: string; name?: string; score?: string}}[]; archive?: {value?: {on?: string; name?: string; score?: string}}[]}
         const rows = [...(file.matches ?? []), ...(file.archive ?? [])].map(w => w.value ?? {}).filter(v => v.on === n.on)
         const score = `${n.score[0]}-${n.score[1]}`
-        expect(rows.some(v => (v.score === score || (v.name ?? '').includes(score)) && (v.name ?? '').includes(n.home.split(' ')[0]!)), `${id} ${n.on} ${n.home} ${score} in ${n.src.archive}`).toBe(true)
+        // (a source in Greek writes AEK in its own letters)
+        expect(rows.some(v => (v.score === score || (v.name ?? '').includes(score)) && (v.name ?? '').replace('ΑΕΚ', 'AEK').includes(n.home.split(' ')[0]!)), `${id} ${n.on} ${n.home} ${score} in ${n.src.archive}`).toBe(true)
       }
     })
   })

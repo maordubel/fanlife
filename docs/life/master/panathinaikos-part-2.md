@@ -1,5 +1,181 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+### Age 44 (2022) · The exhibition `arc-f-exhibition`
+
+*Small job · Adult · given by Vangelis (as Spyros) at The corner · any day · 14:00 (midday)*
+
+**Open when:** after “The street tournament”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A small job of the street.
+- **Who wants what:** Vangelis gives it: “The supporters’ hall wants an exhibition. Your things, and the ones people gave you.”
+- **What changes:** the life remembers `script:ARC-F:exhibited`
+- **Playable action:** He plays “The exhibition”: Choose a thing. Before it: talk to Vangelis.
+- **Establishing shot:** Wide on The corner (on Αλεξάνδρας), midday, 14:00, 2022. Slate: on Αλεξάνδρας · midday · 14:00 · 2022.
+- **Blocking:** Vangelis at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 14:00. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An old man points at a scarf in the case. “That was mine.””). During “The exhibition” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Put the givers’ names on the cards → no line: the aftermath card says it · Let the things speak for themselves → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “The supporters’ hall wants an exhibition. Your things, and the ones people gave you.” · need: Vangelis asks it · collision “An old man points at a scarf in the case. “That was mine.”” · approaches: 1 step in the first way · play: The exhibition: Choose a thing · complication: Put the givers’ names on the cards / Let the things speak for themselves · payoff the aftermath card · aftermath: the life remembers `script:ARC-F:exhibited`
+
+**The offer**
+
+> **Vangelis:** “The supporters’ hall wants an exhibition. Your things, and the ones people gave you.”
+
+- If he comes back while it is open — Vangelis: “The hall. The cases.”
+- When it is done — Vangelis: “Every thing in its case. Every giver named.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Lay it out yourself** `curate`
+   1. Talk to Vangelis (Kiosk corner): Vangelis: “Once it’s in the case, it stays. Think.”
+      - **Mini-game on this line:** “The exhibition” (`exhibition`) — Choose a thing. How: Tap an item, then an empty display case. Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final.
+   - **What this way changes:** the life remembers `script:ARC-F:curator`
+
+2. **Ask the givers first** `givers`
+   1. Talk to Foteini (Home): Foteini: “Ask them. They’ll tell you the whole story.”
+      - **Mini-game on this line:** “The exhibition” (`exhibition`) — Choose a thing. How: Tap an item, then an empty display case. Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final.
+   - **What this way changes:** the life remembers `script:ARC-F:asked-givers` · Foteini +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “An old man points at a scarf in the case. “That was mine.””
+
+- **Put the givers’ names on the cards** `their-names` → the life remembers `script:ARC-F:names-on-cards`
+- **Let the things speak for themselves** `no-names` → the life remembers `script:ARC-F:no-names`
+
+**The one last step every way ends on:** Talk to Vangelis (Kiosk corner): Vangelis: “People will come for this.”
+
+**Aftermath**
+
+> The cases remember who gave what. One of those shirts will be on a back in a far stand one day.
+
+- **What is true afterwards, whatever he chose:** the life remembers `script:ARC-F:exhibited`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.arc-f-exhibition.aftermath.no-names`: “The cases have no names on them. The old man stands by his until closing time.”
+
+---
+
+## Age 45 · 2023
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 45 (2023) · The Shutters `the-shutters`
+
+*Small job · Adult · given by Vangelis at Kiosk corner · any day · 10:20 (morning)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
+- **Who wants what:** Vangelis gives it: “I’m closing up for good at the end of the month. Help me clear the shelves?”
+- **What changes:** keeps “The kiosk’s sign” in the Box · keeps “The album” in the Box (only if the life remembers `story:sold-album`)
+- **Playable action:** He plays “The first shift”: Glass left, cans right, on the beat. Before it: fetch bag at Kiosk corner.
+- **Establishing shot:** Wide on Kiosk corner (on Κηφισίας), morning, 10:20, 2023. Slate: on Κηφισίας · morning · 10:20 · 2023.
+- **Blocking:** Vangelis at Kiosk corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Kiosk corner (on Κηφισίας) at 10:20. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The first shift” the camera does not move: precision input.
+- **Important prop:** The kiosk’s sign · The album · bag · paper
+- **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
+- **Outcome reaction:** the aftermath card says what stayed
+- **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
+- **Contract (§4):** hook “I’m closing up for good at the end of the month. Help me clear the shelves?” · need: Vangelis asks it · collision none written · approaches: 1 step in the first way · play: The first shift: Glass left, cans right, on the beat · complication: none · payoff the aftermath card · aftermath: keeps “The kiosk’s sign” in the Box · keeps “The album” in the Box (only if the life remembers `story:sold-album`)
+
+**The offer**
+
+> **Vangelis:** “I’m closing up for good at the end of the month. Help me clear the shelves?”
+
+- If he comes back while it is open — Vangelis: “The shelves. Whenever you can.”
+- When it is done — Vangelis: “Take the sign. You read it every day for most of your life.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Help clear the shelves** `help-clear`
+   1. Fetch 2 × bag at Kiosk corner — objective: “Carry the bags”
+      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand. Scene: A stockroom, crates coming off a van, then a foreman counting notes into an open hand..
+   - **What this way changes:** Vangelis +2 (bond)
+
+2. **Buy the last paper** `the-last-paper`
+   1. Fetch paper at Kiosk corner — objective: “Take the papers”
+      - **Mini-game opens here:** “The counter” (`late-shift`) — Match every order before handover. How: Tap the tray with what they ordered. The slip shows the order. Tap its tray or drag the slip there. Clear new orders as they arrive. Scene: A counter with three trays and order slips on a rail.
+   - **What this way changes:** Vangelis +1 (bond)
+
+**The one last step every way ends on:** Talk to Vangelis (Kiosk corner): Vangelis: “Back page first. I know. I always knew.”
+
+**Aftermath**
+
+> The street is quieter without the radio at the counter.
+
+- **What is true afterwards, whatever he chose:** keeps “The kiosk’s sign” in the Box · keeps “The album” in the Box (only if the life remembers `story:sold-album`)
+
+### Age 45 (2023) · The argument on a ticket `crowd-the-ticket`
+
+*Road scene · Adult · given by Foteini (as Spyros) at The ground · any day · 17:30 (sunset)*
+
+**Open when:** not after “The Way Home”; any of: after “Who did the work?” / the road “Club archivist” is open / the road “Club archivist” is open / the road “Matchday diarist” is open / the road “Matchday diarist” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Foteini gives it: “You were there. Draw what you saw.”
+- **What changes:** keeps “Two captions” in the Box
+- **Playable action:** He plays “Sort it”: Your coins from her change. Before it: fetch paper at Kiosk corner.
+- **Establishing shot:** Wide on The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου), the gold hour, 17:30, 2023. Slate: Apostolos Nikolaidis Stadium on Π. Κυριάκου · the gold hour · 17:30 · 2023.
+- **Blocking:** Foteini at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “Sort it” the camera does not move: precision input.
+- **Important prop:** Two captions · paper
+- **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
+- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Compare the sources → no line: the aftermath card says it · Keep both views → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “You were there. Draw what you saw.” · need: Foteini asks it · collision “Your drawing and the record don’t agree.” · approaches: 1 step in the first way · play: Sort it: Your coins from her change · complication: Compare the sources / Keep both views · payoff the aftermath card · aftermath: keeps “Two captions” in the Box
+
+**The offer**
+
+> **Foteini:** “You were there. Draw what you saw.”
+
+- If he comes back while it is open — Foteini: “The stand. Pencil.”
+- When it is done — Foteini: “A record and a memory are two things.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Sketch what you saw** `sketch-it`
+   1. Fetch paper at Kiosk corner — objective: “Take the papers”
+      - **Mini-game opens here:** “Sort it” (`kit-detective`) — Your coins from her change. How: Tap an item, then tap its matching pile. Check the details on the objects. Pick an item and tap a destination. You can also drag it there. Scene: Things on a table above two or three piles.
+   - **What this way changes:** nothing material
+
+2. **Fetch the record** `the-record`
+   1. Talk to Foteini (Home): Foteini: “The record says otherwise. Look.”
+      - **Mini-game on this line:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “Your drawing and the record don’t agree.”
+
+- **Compare the sources** `compare` → the life remembers `script:CROWD.03:sources` = compared
+- **Keep both views** `both` → the life remembers `script:CROWD.03:sources` = two-captions
+
+**The one last step every way ends on:** Talk to Foteini (Home): Foteini: “Keep both. Let them argue in a hundred years.”
+
+**Aftermath**
+
+> Two captions, one ticket, nothing invented.
+
+- **What is true afterwards, whatever he chose:** keeps “Two captions” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.s.crowd-the-ticket.sketch`: “From your step. What did you see?”
+
 ### Age 45–48 (2023) · The bridge between versions `noam-recording`
 
 *Conversation · with Makis (the song collector) · The press desk · played once; a person offers at most one a week*
@@ -20680,6 +20856,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.europe-tickets`: “Two tickets, side by side”
 - `story.keep.evening-note`: “A note from that evening”
 - `story.keep.exhibition-card`: “The exhibition card”
+- `story.keep.far-side-ticket`: “A ticket from the far side of town”
 - `story.keep.favour-note`: “The note on a favour”
 - `story.keep.favourite-sticker`: “Your favourite sticker”
 - `story.keep.fence-thread`: “A thread from the fence”
@@ -20742,6 +20919,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.named-card`: “The card with a name”
 - `story.keep.night-ticket`: “The night the last one had gone”
 - `story.keep.old-set-board`: “A board from the old set”
+- `story.keep.one-button-coat`: “An old coat with one button”
 - `story.keep.one-evening-card`: “The card for one evening”
 - `story.keep.one-way-ticket`: “A one-way ticket”
 - `story.keep.other-whistle`: “The quiet after the other whistle”

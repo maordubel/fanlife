@@ -3,10 +3,10 @@
   "object": 9,
   "act": 328,
   "model": 244,
-  "nothing": 1867
+  "nothing": 1876
  },
  "now": {
-  "object": 1980,
+  "object": 1989,
   "act": 34,
   "model": 116,
   "nothing": 318
@@ -16,8 +16,8 @@
   "photo": 16,
   "ticket": 14,
   "shirt": 8,
-  "scarf": 14,
   "coat": 17,
+  "scarf": 14,
   "ball": 10,
   "box": 11,
   "card": 11,

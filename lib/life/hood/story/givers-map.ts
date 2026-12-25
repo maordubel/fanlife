@@ -87,7 +87,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'found-morning': 'efi',
   'found-whistle': 'efi',
   'found-yeses': 'dor',
-  'gang-after-loss': 'neighbour',
+  'gang-after-loss': 'keren',
   'gang-gate': 'barry',
   'gang-results': 'amit',
   'grounded': 'rachel',

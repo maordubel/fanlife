@@ -27,8 +27,14 @@ export const PANATHINAIKOS: Track = {club: 'panathinaikos', key: 'pao', born: ti
   // 17: Dad's seat, for one night, without Dad (GOLD EXTRA: a new beat on a recorded night, no history changed)
   {n: 'dads-seat', year: 1995, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['ticket-desk', 'find-my-people'], keep: 'dads-card', fail: 'none',
     ways: [{id: 'his-card', steps: [t('dad'), go('ground')]}, {id: 'early', steps: [go('ground')]}], choices: ['his-row', 'with-mates']},
+  // 21: across the city to the rival's own ground, with the scarf under a coat (the ground is drawn from the record: rivals/ground.ts)
+  {n: 'other-side', year: 1999, giver: ['crowd-noam', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-journeys', 'terrace-echo'], keep: 'far-side-ticket', fail: 'none',
+    ways: [{id: 'with-him', steps: [t('mate'), go('ground')]}, {id: 'alone-early', steps: [go('ground'), t('mate')]}], choices: ['fever', 'one-button']},
   {n: 'first-look', year: 2004, giver: ['crowd-noam', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-sightlines', 'find-my-people'], keep: 'cup-final-ticket', fail: 'none',
     ways: [{id: 'steady', steps: [t('mate'), go('ground')]}, {id: 'front-place', steps: [go('ground'), t('mate')]}], choices: ['hold-on', 'give-place']},
   {n: 'call-me', year: 2008, giver: ['crowd-noam', 'mate'], place: 'home', where: 'home', day: 'matchday', verbs: ['radio-dial', 'late-shift'], keep: 'his-version', fail: 'soft',
     ways: [{id: 'wait-call', steps: [go('home'), t('mate')]}, {id: 'broadcast', steps: [t('kiosk'), t('mate')], challenge: both('kiosk', 'mate')}], choices: ['tell-him', 'let-him-tell']},
+  // 44: the same two, the same coat, the other rival's ground
+  {n: 'same-coat', year: 2022, giver: ['crowd-noam', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['four-journeys', 'find-my-people'], keep: 'one-button-coat', fail: 'none',
+    ways: [{id: 'by-train', steps: [t('mate'), go('ground')]}, {id: 'strangers', steps: [go('ground'), t('mate')]}], choices: ['hold-breath', 'leave-open']},
 ]}
