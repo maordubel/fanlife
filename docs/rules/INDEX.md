@@ -22,6 +22,8 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - `life-guidance.md` — clear how to go on: a soft light and an edge glow toward the one with the next thing, the way on the ground after 25 s lost, two tips from 40 s (can be turned off), what now on the objective
 - `life-wakes-in-his-room.md` — a new life begins in his own room; Dad's first offer is made outside, face to face; the cold open sees Dad from the street; who hears the radio first; Mum's loaf, three ends
 - `life-the-court.md` — the neighbourhood pitch is an open asphalt court among the blocks (a lot of its own beside the second side street); the story's place keeps its point at its mouth
+- [life-map-draws-what-it-shows](life-map-draws-what-it-shows.md) · LIFE: on a phone the map writes only the city it shows, and the street under a full screen rests (25.12.2026)
+- [life-map-reveals-on-time](life-map-reveals-on-time.md) · LIFE: a place is on the map, with its 3D drawing, only from the moment the story tells him of it; never a question mark
 - `life-ways-of-knowing.md` — how he knew of the night's goal is kept (seen · heard · radio · told); each stands on the archive row; the newest night only
 - `life-the-note.md` — a second leg's chapter hands him the note: the first night from the archive on its back, he turns it over, writes or folds; who went through is never said
 - `life-gestures.md` — a directed moment is one picture, one line, three things his hands can do (the long way home at the barrier; the way home that ends the life); never an answer box

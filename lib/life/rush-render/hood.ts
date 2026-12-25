@@ -4,6 +4,8 @@
  * It only DRESSES (the level says where everything is). Every colour goes through the club's colour policy.
  */
 import * as THREE from 'three'
+import {hangSign, SIGN_WIDE} from './look/placeSign'
+import {doorSign, SCHOOL_EN} from '@/lib/life/hood/places/venueSigns'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level, Look} from '@/lib/life/rush/level'
 import type {Sim} from '@/lib/life/rush/sim'
@@ -29,6 +31,7 @@ export type HoodDress = {
   update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
 }
 export type HoodCtx = {
+  /** whose town it is (its signs are in its own language) */ club?: string | null
   detailed?: boolean
   scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; level: Level; skin: VoxelSkin; night: boolean; lite?: boolean
   banned: (hex: string) => boolean; tint: THREE.Color
@@ -81,7 +84,8 @@ export function dressHood(x: HoodCtx): HoodDress {
     mesh(box, std('#2b2f3a'), s.x, 3.3, zf, 5.1, 0.25, 0.4)
     // a gate with a yard behind it stands open (look/school.ts hangs its two leaves); a gate that is only a front is shut
     if (!hood.yard) for (let i = -6; i <= 6; i++) mesh(box, std('#2b2f3a'), s.x + i * 0.3, 0.9, zf + 0.05, 0.05, 1.8, 0.05)
-    mesh(keep(new THREE.PlaneGeometry(4, 0.8)), keep(new THREE.MeshBasicMaterial({map: marks(ok(skin.p, '#2c4d8a'), '#f3efe6'), toneMapped: false})), s.x, 3.9, zf + 0.25)
+    // its name on a real board in the town's language (owner, 25.12.2026: the one here was painted with invented letters)
+    scene.add(hangSign({id: 'school', name: doorSign(x.club, 'school', SCHOOL_EN)!, ink: {p: ok(skin.p, '#2c4d8a'), s: ok(skin.s, '#f3efe6')}, night, x: s.x, y: 4.02, z: zf + 0.12, dir: -1, wide: SIGN_WIDE + 0.4, keep, box: (hex, bx, bz, w, d, y0, y1) => { mesh(box, std(hex), bx, (y0 + y1) / 2, bz, w, y1 - y0, d) }}))
     for (const sd of [-1, 1]) for (let i = 0; i < 14; i++) mesh(box, std('#2b2f3a'), s.x + sd * (3.4 + i * 0.4), 0.8, zf + 0.05, 0.04, 1.6, 0.04) }
 
   /* the pitch at the end of the side street: lines and two small goals, a hard surface (never a rival's green). With a court

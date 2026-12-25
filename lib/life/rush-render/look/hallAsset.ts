@@ -12,7 +12,7 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 export const HALL_ASSET_ROOT = '/life/ussishkin/'
 /** which bake this is: the manifest's own hash, written by pack.mjs and held by test. The files keep their names and are cached
  *  for a day at the edge and in the browser, so without it a new bake's maps land on the old building (23.12.2026) */
-export const HALL_BUILD = '3c65f631'
+export const HALL_BUILD = 'dc259405'
 export const HALL_MODEL = `/life/ussishkin/arena.glb?v=${HALL_BUILD}`
 export type HallAtlas = 'envelope' | 'roof' | 'stands' | 'steel' | 'fixtures' | 'exterior'
 /** the atlases with a colour map, and those that also carry a normal map */

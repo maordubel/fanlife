@@ -27,6 +27,7 @@ MID = (0, 0)
 DV = HALL['doorV']
 # the street door's lintel (its leaves are 2.1 high, look/thresholds.ts) and the ceiling of the ways in under E2
 LINTEL, WAY = 2.14, 1.95
+LOB = PLAN['lobby']
 
 
 def roof_y(u):
@@ -102,6 +103,7 @@ def build(acc):
 
     walls(env, win, steel, fx)
     corridor(env, fx, steel, end)
+    lobby(env, fx, steel, stands)
     frames(steel)
     for s in ST:
         terraces(s, stands, steel)
@@ -142,7 +144,10 @@ def walls(env, win, steel, fx):
     face((E1, VU), C0, 0, WHITE, S['e1'], 1.15, True, ((0, .6),))
     face(C0, C1, 0, WHITE, S['s2'], 1.5, True, ((.46, 1),))
     face(C1, (IN[-1][0], -VU), 0, 0, S['s2'], 1.5, False, ())   # no light behind the pale bank (A 03:29-03:31)
-    face((IN[-1][0], -VU), IN[2], 0, WHITE2, S['e2'], 1.5, rib='green-dark')
+    face((IN[-1][0], -VU), IN[2], WHITE2, WHITE2, S['e2'], 1.5, rib='green-dark')
+    lk = LOB['link']   # its white foot, open where the corridor comes through into the lobby (owner, 25.12.2026)
+    for va, vb, y in ((-VU, lk['v0'], 0), (lk['v0'], lk['v1'], WAY), (lk['v1'], IN[2][1], 0)):
+        env.wall((wall_at(IN, va), va), (wall_at(IN, vb), vb), y, WHITE2, 'white-wall', MID)
     face(IN[2], IN[1], CTOP, WHITE2, S['e2'], 1.5, rib='green-dark')
     face(IN[1], (E2, VU), CTOP, WHITE2, S['e2'], 1.5, rib='green-dark')
     face((E2, VU), (E1, VU), 0, 0, S['s1'], 1.55)
@@ -168,9 +173,9 @@ def walls(env, win, steel, fx):
 
 def corridor(env, fx, steel, end):
     """the passage behind and under E2 (owner, 17.12.2026; D 0:21-0:26: white plaster, dark skirting, glossy red floor)"""
-    t = .3
-    outer = [(OUT[0][0] + t, 17.4), (OUT[1][0] + t, OUT[1][1]), (wall_at(OUT, -10.6) + t, -10.6)]
-    inner = [(E2, 17.4), IN[1], (wall_at(IN, -10.6), -10.6)]
+    t = .3; ce = LOB['corridor']
+    outer = [(OUT[0][0] + t, 17.4), (OUT[1][0] + t, OUT[1][1]), (wall_at(OUT, ce) + t, ce)]
+    inner = [(E2, 17.4), IN[1], IN[2], (wall_at(IN, ce), ce)]
     ring = outer + inner[::-1]
     env.quad_to([(u, .004, v) for u, v in ring], (0, 1, 0), 'corridor-floor')
     env.quad_to([(u, CTOP, v) for u, v in ring], (0, -1, 0), 'corridor')
@@ -188,7 +193,7 @@ def corridor(env, fx, steel, end):
             if y0 == 0:
                 fx.wall((at(a), a), (at(b), b), 0, .16, 'corridor-skirt', toward, .015)
     run(outer, [doorway], c, LINTEL)
-    gaps = [(m - tun, m + tun) for m in ways]
+    gaps = [(m - tun, m + tun) for m in ways] + [(LOB['link']['v0'], LOB['link']['v1'])]
     run(inner, gaps, c, WAY)
     for q, w in ((outer, inner),):
         env.wall(q[0], w[0], 0, CTOP, 'corridor', c)
@@ -208,9 +213,98 @@ def corridor(env, fx, steel, end):
     for v in (8.2, 4.4, -.6):
         u = wall_at(OUT, v) + t
         fx.wall((u, v + .55), (wall_at(OUT, v - .55) + t, v - .55), 0, 2.1, 'door-red', c, .03)
-    for v in (14.8, 7.4, 3.6, -.4, -4.6, -8.2):
+    for v in (14.8, 7.4, 3.6, -.4, -4.6, -8.2, -12.4):
         u = (wall_at(OUT, v) + wall_at(IN, v)) / 2 + .1
         fx.box(u - .05, u + .05, CTOP - .09, CTOP - .02, v - .62, v + .62, 'tube', skip=('+y',))
+
+
+def lobby(env, fx, steel, stands):
+    """the room under the stand, between E2's end and S2's red flank (owner, 25.12.2026): the corridor's own plaster,
+    skirting and red floor, a wide doorway to the court, the counter and its kitchen across the far end"""
+    top, roof, fr, side, stub, back = LOB['top'], LOB['roof'], LOB['front'], LOB['side'], LOB['stub'], LOB['back']
+    east = lambda v: LOB['seats'] - LOB['flank'] + LOB['slant'] * (LOB['lip'] - v)
+    west = lambda v: wall_at(IN, v)
+    c = ((west(-15) + east(-15)) / 2, -15)
+    ring = [(side, fr), (east(fr), fr), (east(back), back), (west(back), back), (west(stub), stub), (side, stub)]
+    env.quad_to([(u, .006, v) for u, v in ring], (0, 1, 0), 'corridor-floor')
+    env.quad_to([(u, top, v) for u, v in ring], (0, -1, 0), 'corridor')
+    stands.quad_to([(u, roof, v) for u, v in ring], (0, 1, 0), 'concrete-tread')
+    d = LOB['door']; tc = LOB['counter']; lk = LOB['link']
+    # inside: S2's flank, the back, the turned wall (the hall's own white there: plastered over up to the ceiling), E2's end
+    env.wall((east(fr), fr), (east(back), back), 0, top, 'corridor', c)
+    env.wall((east(back), back), (west(back), back), 0, top, 'door-white', c)
+    env.wall((west(stub), stub), (side, stub), 0, top, 'corridor', c)
+    env.wall((side, stub), (side, fr), 0, top, 'corridor', c)
+    for a, b in (((east(fr), fr), (east(tc[1]), tc[1])), ((west(tc[1]), tc[1]), (west(lk['v0']), lk['v0'])), ((west(lk['v1']), lk['v1']), (west(stub), stub)), ((west(stub), stub), (side, stub)), ((side, stub), (side, fr))):
+        fx.wall(a, b, 0, .16, 'corridor-skirt', c, .015)
+        steel.wall(a, b, 1.06, 1.13, 'steel', c, .012)   # the painted line at a child's height, as in the corridor
+    # the wall to the court, 14 cm thick, its doorway and the red frame round it
+    for v, seen, paint in ((fr, MID, 'white-wall'), (fr - .14, c, 'corridor')):
+        hi = roof if seen is MID else top
+        env.wall((side, v), (d['u0'], v), 0, hi, paint, seen); env.wall((d['u1'], v), (east(fr), v), 0, hi, paint, seen)
+        env.wall((d['u0'], v), (d['u1'], v), d['h'], hi, paint, seen)
+    steel.box(d['u0'] - .09, d['u0'] + .05, 0, d['h'], fr - .2, fr + .06, 'steel', skip=('-y',)); steel.box(d['u1'] - .05, d['u1'] + .09, 0, d['h'], fr - .2, fr + .06, 'steel', skip=('-y',))
+    steel.box(d['u0'] - .09, d['u1'] + .09, d['h'] - .05, d['h'] + .09, fr - .2, fr + .06, 'steel')
+    fx.wall((side, fr), (d['u0'] - .09, fr), 0, .2, 'corridor-skirt', MID, .015); fx.wall((d['u1'] + .09, fr), (east(fr), fr), 0, .2, 'corridor-skirt', MID, .015)
+    # its head: a red band, and the rail round the roof over it
+    steel.box(side, east(fr) + .02, roof - .22, roof + .03, fr - .02, fr + .05, 'steel')
+    for y in (roof + .42, roof + .8):
+        steel.beam((side, y, fr - .05), (east(fr), y, fr - .05), .05, .05, 'steel')
+    for k in range(5):
+        u = side + (east(fr) - side) * k / 4
+        steel.beam((u, roof, fr - .05), (u, roof + .8, fr - .05), .045, .045, 'steel')
+    # the way through the turned wall, framed both sides
+    for v in (lk['v0'], lk['v1']):
+        s = 1 if v == lk['v1'] else -1
+        for seen in (MID, (-23, -14)):
+            steel.slab((west(v), v), (west(v + s * .12), v + s * .12), 0, WAY + .1, .05, 'steel', seen)
+    for seen in (MID, (-23, -14)):
+        steel.slab((west(lk['v0']), lk['v0']), (west(lk['v1']), lk['v1']), WAY, WAY + .1, .05, 'steel', seen)
+    # the tubes, the pipe along S2's flank
+    for v in (-12.2, -15, -19.6):
+        u = (west(min(v, stub)) + east(v)) / 2 + (.5 if v > stub else 0)
+        fx.box(u - .62, u + .62, top - .1, top - .02, v - .05, v + .05, 'tube', skip=('+y',))
+    fx.beam((east(fr) - .12, top - .16, fr - .2), (east(back) - .12, top - .16, back), .09, .09, 'fixture-grey')
+    kiosk(fx, steel, west, east, tc, back, top)
+
+
+def kiosk(fx, steel, west, east, tc, back, top):
+    """the hamburger counter: a red front with a steel shelf, the hatch over it, the griddle under its hood, the fryer, the
+    fridge with its glass door, the shelf of cups. Everything is ours: no maker's name"""
+    f, b = tc; a0, a1 = west(f) + .06, east(b) - .05; c = ((a0 + a1) / 2, -14)
+    steel.box(a0, a1, .12, .98, b + .06, f, 'steel', skip=('-y', '+y')); fx.box(a0 + .02, a1 - .02, 0, .12, b + .1, f - .05, 'fixture-dark', skip=('-y', '+y'))
+    fx.box(a0 - .02, a1, .98, 1.03, b, f + .1, 'fixture-grey')
+    n = 7
+    for k in range(n):   # white slats on the front
+        u = a0 + (a1 - a0) * (k + .5) / n
+        fx.box(u - .15, u + .15, .26, .84, f, f + .02, 'pad-white', skip=('-v',))
+    # the hatch: its head with room for the board, two posts
+    fx.box(a0, a1, 2.18, top, f - .1, f, 'fixture-dark', skip=('+y',)); steel.box(a0, a1, 2.12, 2.18, f - .14, f + .06, 'steel')
+    for u in (a0 + .05, a1 - .05):
+        steel.box(u - .04, u + .04, 1.03, 2.12, f - .1, f - .02, 'steel', skip=('-y', '+y'))
+    # the kitchen along the back wall
+    w0, w1 = west(back + .7) + .1, east(back) - .06; q = back + .02
+    fx.box(w0, w0 + 1.02, 0, .9, q, q + .62, 'fixture-grey', skip=('-y', '-v')); fx.box(w0 + .04, w0 + .98, .9, .94, q + .06, q + .58, 'fixture-dark')   # the griddle
+    for i in range(3):
+        for j in range(2):
+            fx.cone(w0 + .22 + i * .28, q + .2 + j * .22, .94, .965, .075, .07, 'patty', 8, (False, True))
+    fx.box(w0 - .02, w0 + 1.06, 1.72, 2.1, q, q + .66, 'fixture-grey'); fx.box(w0 + .34, w0 + .7, 2.1, top, q, q + .34, 'fixture-grey', skip=('+y', '-y'))   # its hood
+    fx.box(w0 + 1.08, w0 + 1.62, 0, .92, q, q + .6, 'pad-white', skip=('-y', '-v')); fx.box(w0 + 1.14, w0 + 1.56, .92, .98, q + .1, q + .5, 'fixture-dark')   # the fryer
+    fx.box(w1 - .74, w1, 0, 1.92, q, q + .62, 'pad-white', skip=('-y', '-v')); fx.box(w1 - .67, w1 - .07, .3, 1.62, q + .62, q + .635, 'glass-dark', skip=('-v',)); steel.box(w1 - .74, w1, 1.68, 1.92, q + .62, q + .65, 'steel', skip=('-v',))
+    for k, y in enumerate((.55, .9, 1.25)):   # the bottles behind its glass
+        for i in range(5):
+            fx.box(w1 - .62 + i * .115, w1 - .55 + i * .115, y, y + .2, q + .636, q + .65, ('steel-dull', 'pad-white')[(i + k) % 2], skip=('-v',))
+    # on the counter: three trays of hamburgers, the till, a tower of cups
+    y = 1.03; v = (f + b) / 2 + .1
+    for i in range(3):
+        u = a0 + .95 + i * .3
+        if i == 0:
+            fx.box(u - .16, u + .76, y, y + .02, v - .15, v + .17, 'fixture-dark', skip=('-y',))
+        fx.cone(u, v, y + .02, y + .05, .068, .075, 'bun', 10); fx.cone(u, v, y + .05, y + .075, .08, .08, 'patty', 10); fx.cone(u, v, y + .075, y + .088, .09, .086, 'lettuce', 10, (True, True))
+        fx.cone(u, v, y + .088, y + .115, .08, .072, 'bun', 10); fx.cone(u, v, y + .115, y + .142, .072, .03, 'bun', 10, (False, True))
+    fx.box(a1 - .62, a1 - .28, y, y + .18, v - .16, v + .14, 'fixture-grey', skip=('-y',)); fx.box(a1 - .58, a1 - .32, y + .18, y + .32, v - .02, v + .02, 'fixture-dark')
+    for k in range(5):
+        fx.cone(a0 + .3, v, y + k * .05, y + k * .05 + .1, .036, .045, 'pad-white', 8, (False, True))
 
 
 def frames(steel):

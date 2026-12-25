@@ -433,7 +433,8 @@
    "usedIn": [
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
-    "lib/life/rush-render/human/accessories.ts"
+    "lib/life/rush-render/human/accessories.ts",
+    "lib/life/rush-render/look/court.ts"
    ]
   },
   {
@@ -3094,9 +3095,9 @@
    "file": "/life/ussishkin/arena.glb",
    "phone": null,
    "far": null,
-   "kb": 256,
+   "kb": 295,
    "phoneKb": null,
-   "tris": 8288,
+   "tris": 9620,
    "farTris": null,
    "draws": 9,
    "size": [
@@ -5992,8 +5993,7 @@
    ],
    "source": "https://polyhaven.com/a/standing_chalkboard_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/hood/places/venueDress.ts"
    ]
   },
   {
@@ -7249,7 +7249,6 @@
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/thingWords.ts",
     "lib/life/rush-render/acts/face.ts",
-    "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/rush-render/look/venue.ts",
     "lib/life/universal/content/night.ts",
     "lib/life/world/scenes.ts"
@@ -7797,6 +7796,7 @@
    "source": "https://polyhaven.com/a/hanging_picture_frame_01",
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
+    "lib/life/hood/map/hallArt.ts",
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",
     "lib/life/hood/realGoods.ts",
@@ -9596,7 +9596,6 @@
    "source": "https://polyhaven.com/a/metal_stool_02",
    "usedIn": [
     "lib/life/rush-render/acts/panes.ts",
-    "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/universal/screenplay/town.ts"
    ]
   },
@@ -10703,8 +10702,10 @@
     "lib/life/hood/level.ts",
     "lib/life/hood/liveMatch.ts",
     "lib/life/hood/map/atlas.ts",
+    "lib/life/hood/map/placeArt.ts",
     "lib/life/hood/matchday.ts",
     "lib/life/hood/music.ts",
+    "lib/life/hood/notebook.ts",
     "lib/life/hood/paper/engine.ts",
     "lib/life/hood/paper/films.ts",
     "lib/life/hood/places/fixtures.ts",
@@ -10881,6 +10882,7 @@
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/era.ts",
+    "lib/life/hood/places/court.ts",
     "lib/life/hood/story/drama/checkins.ts",
     "lib/life/hood/story/drama/rebel.ts",
     "lib/life/rush-render/acts/arena.ts",

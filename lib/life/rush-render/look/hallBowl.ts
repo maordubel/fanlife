@@ -1,11 +1,13 @@
 import {headFont} from '../../type'
 import * as T from 'three'
-import {aisleRows, bankSpan, bowlToWorld, e2Inside, e2Outside, fromLip, HALL, HALL_ARROW, HALL_FIXTURES, HALL_SHELL, hallCentre, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
+import {aisleRows, bankSpan, bowlToWorld, e2Inside, e2Outside, fromLip, HALL, HALL_ARROW, HALL_FIXTURES, HALL_LOBBY, HALL_SHELL, hallCentre, lobbyEast, rowDepth, rowHeight, SEAT, SEAT_VIEW, seatBowl, standTop, stepAt, type BowlStand, type HallPlan} from '../../hood/places/hall'
 import {HUNG_ADS, S2_BOARDS, S2_BOARD_V} from '../../hood/places/hallAds'
 import {hallSeats, type HallSeat, type SeatPaint} from '../../hood/places/hallSeats'
 import {hallMood, type HallFrame, type HallShot} from '../../hood/places/hallStory'
 import {banner, cloth, courtBoard, printFloor, type HallKit} from './hallPrint'
 import {adQuads, hangAds} from './hallAdPrint'
+import {hangTurning} from './outdoorPrint'
+import {boardAds} from '../../outdoorAds'
 import {renderWall} from './hallStreet'
 import {placeProp} from './props'
 import type {HallAsset} from './hallAsset'
@@ -154,6 +156,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   }
   const material = (args:T.MeshBasicMaterialParameters) => keep(new T.MeshBasicMaterial({...args,fog:false,toneMapped:false}))
   const plane=keep(new T.PlaneGeometry())
+  let turned: ReturnType<typeof hangTurning> | null = null
   function panel(mat:T.MeshBasicMaterial, pos:V, w:number,h:number,ry=0,rx=0) {
     const m=new T.Mesh(plane,mat); m.position.set(...pos); m.rotation.set(rx,ry,0,'YXZ'); m.scale.set(w,h,1); group.add(m);return m
   }
@@ -382,33 +385,59 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
     for (const [a,b,y0,y1] of [[-3.9,-2.5,4.85,6.85],[-6.7,-5.3,6.3,8]] as const) { on(a,b,y0,y1,.31,paper); on(a+.15,a+.33,y0,y1,.32,ink); on(b-.33,b-.15,y0,y1,.32,ink) } }
   // the courtside boards. S1: white panels between two rails, the club's own words on them (A 03:47)
   { const b = F.boardsS1, n = 12, w=(b.u1-b.u0)/n, sheet=material({color:sheen,map:texture(courtBoard(kit,historic))})
-    for (let j=0;j<n;j++) panel(sheet,[b.u0+w*(j+.5),b.h/2,b.v-.035],w-.03,b.h-.05,pi) }
+    for (let j=0;j<n;j++) panel(sheet,[b.u0+w*(j+.5),b.h/2,b.v-.035],w-.03,b.h-.05,pi)
+    // and our own advertisements on them, a pair of panels each, turning (owner, 25.12.2026)
+    const each=(b.u1-b.u0)/6, ads=boardAds(era), v=b.v-.04
+    turned=hangTurning({name:'hall-turning-ads',lite,ink:original?null:ink,tint:dim?'#9298a6':'#ffffff',keep,alive:()=>alive,off:.012,
+      boards:Array.from({length:6},(_,j)=>{ const l=b.u1-each*j-.03, r=l-each+.06; return [[l,.05,v],[r,.05,v],[r,b.h-.05,v],[l,b.h-.05,v]] as const }),
+      list:historic?ads.flatMap((a,i)=>i%5===4?[a,null]:[a]):ads})
+    group.add(turned.mesh); turned.at(0) }
   // E2: four tall boards (A 03:55, A 01:37); their posters hang on them
   { const b=F.boardsE2, w=(b.v1-b.v0)/b.panels; for (let j=0;j<b.panels;j++) { const v=b.v1-w*(j+.5); span(b.u,b.u+.06,.02,b.h,v-w/2+.015,v+w/2-.015,'#d9d5cc') } }
   // the hall's name or the club's along E2's long board and high behind the deep bank (B 00:00, A 03:47)
   { const y=(F.boardWall.y0+F.boardWall.y1)/2, h=F.boardWall.y1-F.boardWall.y0-.08, w=h*7
     for (const v of [9.8,2,-5]) { const i=v>6?0:1, a=S.e2In[i]!, b=S.e2In[i+1]!, ry=Math.atan2(a[1]-b[1],b[0]-a[0]); panel(place,[e2Inside(v)+.08,y,v],w,h,ry) }
     panel(name,[3.65,8.05,S.upperV-.1],4.6,.58,pi) }
-  // the corridor behind E2 (owner, 17.12.2026): the burger-and-beer kiosk by S2's way in, the toilets by S1's
-  { const k = plan.bowl.kiosk, wc = plan.bowl.toilets
-    const ku = (k.u0 + k.u1) / 2, kv = (k.v0 + k.v1) / 2, kw = k.v1 - k.v0
-    box(ku, .55, kv, k.u1 - k.u0, 1.1, kw, '#7a2a2a'); box(ku + .05, 1.12, kv, k.u1 - k.u0 + .18, .05, kw + .1, '#c9c2b4')
-    box(k.u0 + .05, 1.7, kv, .08, 1.2, kw, '#3a3a3e'); box(k.u0 + .1, 1.7, kv - kw * .2, .02, .5, .5, '#e6eef0')
-    const menu = material({map: texture(cloth(256, 128, c => { c.fillStyle = '#20232b'; c.fillRect(0, 0, 256, 128)
-      c.fillStyle = '#c98a5c'; c.beginPath(); c.ellipse(64, 50, 36, 16, 0, Math.PI, 0); c.fill(); c.fillStyle = '#7a3b1e'; c.fillRect(28, 56, 72, 10); c.fillStyle = '#4f8a3c'; c.fillRect(30, 52, 68, 4); c.fillStyle = '#c98a5c'; c.fillRect(30, 68, 68, 12)
-      c.fillStyle = '#b8682a'; c.fillRect(160, 30, 42, 60); c.fillStyle = '#f6f2e6'; c.fillRect(160, 24, 42, 12); c.strokeStyle = '#f6f2e6'; c.lineWidth = 4; c.strokeRect(160, 24, 42, 66) }))})
-    panel(menu, [k.u0 + .14, 2.1, kv], kw * .9, kw * .45, pi / 2)
-    for (const dv of [-.45, .45]) placeProp(group, 'stool', {x: k.u1 + .45, y: 0, z: kv + dv, turn: dv * 2, h: .62})
-    if (historic) { // what it sells is the game's own (lib/life/products.ts)
-      placeProp(group, 'product:leah-crate', {x: k.u1 + .34, y: 0, z: kv + kw * .5 + .3, face: 'x+'}); placeProp(group, 'product:sunny-crate', {x: k.u1 + .32, y: .19, z: kv + kw * .5 + .31, face: 'x+', turn: .14})
-      for (const [id, dx, dv, turn] of [['leah-bottle', .4, -.62, .2], ['leah-bottle', .42, -.52, -.3], ['sunny-bottle', .4, -.36, .1], ['gate5-seeds', .38, -.1, .1], ['gate5-seeds', .36, .06, -.14], ['kol-tin', .5, .26, .1], ['mavro-pack', .28, .44, -.1], ['mavro-pack', .28, .54, .16]] as const) placeProp(group, `product:${id}`, {x: k.u0 + dx, y: 1.145, z: kv + dv, face: 'x+', turn})
-    } else for (const [dy, dv] of [[0, -.3], [.26, -.28], [0, .32]] as const) placeProp(group, 'crate', {x: k.u0 + .35, y: dy, z: kv + dv, face: 'x+', h: .25, tint: '#8a2f2f', tintK: .55})
-    placeProp(group, 'a-board', {x: k.u1 + 1.3, y: 0, z: kv + kw * .55, face: 'x+', turn: .5, h: 1.1})
-    const wu = (wc.u0 + wc.u1) / 2, wv = (wc.v0 + wc.v1) / 2
-    box(wu, 1.3, wv, wc.u1 - wc.u0, 2.6, wc.v1 - wc.v0, '#cfd6d4'); box(wc.u1 + .01, 1.05, wv, .03, 2.1, .9, '#4a6a7a')
-    const sign = material({map: texture(cloth(128, 64, c => { c.fillStyle = '#f2f2ee'; c.fillRect(0, 0, 128, 64); c.fillStyle = '#2b3a4a'
-      for (const x of [36, 92]) { c.beginPath(); c.arc(x, 14, 7, 0, 7); c.fill(); x === 36 ? c.fillRect(x - 7, 23, 14, 30) : (c.beginPath(), c.moveTo(x, 22), c.lineTo(x - 12, 54), c.lineTo(x + 12, 54), c.fill()) } }))})
-    panel(sign, [wc.u1 + .03, 2.3, wv], .5, .25, pi / 2) }
+  // the lobby's counter and the toilets' doors (owner, 25.12.2026; places/hall.ts HALL_LOBBY). The words are the hall's own.
+  const sheet = (w: number, h: number, paint: (c: CanvasRenderingContext2D) => void) => material({map: texture(cloth(w, h, paint)), color: dim ? '#9aa0ad' : '#ffffff'})
+  const says = (words: string, back: string, fore: string) => sheet(256, 64, c => { c.fillStyle = back; c.fillRect(0, 0, 256, 64); c.strokeStyle = fore; c.lineWidth = 3; c.strokeRect(6, 6, 244, 52); c.fillStyle = fore; c.font = headFont(38); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(words, 128, 34, 226) })
+  const signInk = historic ? '#b3232b' : ink
+  { const k = plan.bowl.kiosk, L = HALL_LOBBY, mid = (k.u0 + k.u1) / 2, kw = k.u1 - k.u0
+    // the menu, lit, on the hatch's head; the stall's name under it is the room's own (כניסה over the doorway to the court)
+    const menu = sheet(768, 144, c => { c.fillStyle = '#1b1d24'; c.fillRect(0, 0, 768, 144); c.fillStyle = signInk; c.fillRect(0, 0, 768, 7); c.fillRect(0, 137, 768, 7)
+      const bun = (x: number, y: number, r: number) => { c.fillStyle = '#c07a4a'; c.beginPath(); c.ellipse(x, y - r * .2, r, r * .62, 0, pi, 0); c.fill(); c.fillStyle = '#f3e6d2'; for (const [a, b] of [[-.5, -.48], [-.1, -.6], [.32, -.52], [.62, -.34]] as const) { c.beginPath(); c.ellipse(x + a * r, y + b * r, r * .07, r * .04, .4, 0, 7); c.fill() }
+        c.fillStyle = '#5c9150'; c.beginPath(); for (let q = 0; q <= 12; q++) c.lineTo(x - r * 1.06 + r * 2.12 * q / 12, y - r * .16 + (q % 2 ? r * .13 : 0)); c.lineTo(x + r, y - r * .2); c.lineTo(x - r, y - r * .2); c.fill()
+        c.fillStyle = '#b8323a'; c.fillRect(x - r * .92, y - r * .05, r * 1.84, r * .1); c.fillStyle = '#5a2f1f'; c.fillRect(x - r, y + r * .05, r * 2, r * .24); c.fillStyle = '#c07a4a'; c.beginPath(); c.roundRect(x - r * .97, y + r * .3, r * 1.94, r * .32, r * .14); c.fill() }
+      bun(96, 82, 56); bun(672, 82, 56)
+      c.fillStyle = '#fbf4e6'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = headFont(62); c.fillText('המבורגר', 384, 52, 400); c.font = headFont(30); c.fillStyle = '#e9b9a4'; c.fillText('צ׳יפס · גרעינים · שתייה קרה', 384, 108, 420) })
+    panel(menu, [mid, 2.46, L.counter[0] + .012], kw - .12, .5)
+    if (!asset) { box(mid, .52, (k.v0 + k.v1) / 2, kw, 1.03, k.v1 - k.v0, historic ? '#9c262d' : bright); box(mid, 2.46, L.counter[0] - .05, kw, .58, .1, '#26262b') }
+    // what it sells is the game's own (lib/life/products.ts), on the counter, before it and on the wall
+    const cy = 1.03, cv = L.counter[0] - .16
+    for (const [id, du, turn] of [['mavro-pack', .52, -.1], ['mavro-pack', .61, .16], ['leah-bottle', 1.72, .2], ['leah-bottle', 1.84, -.3], ['sunny-bottle', 1.98, .1], ['gate5-seeds', 2.14, .1], ['gate5-seeds', 2.26, -.14]] as const) if (du < kw - .7) placeProp(group, `product:${id}`, {x: k.u0 + du, y: cy, z: cv, face: 'z+', turn})
+    placeProp(group, 'product:leah-crate', {x: k.u0 + .42, y: 0, z: L.counter[0] + .3, face: 'z+'}); placeProp(group, 'product:sunny-crate', {x: k.u0 + .44, y: .19, z: L.counter[0] + .31, face: 'z+', turn: .14})
+    // over the doorway: the way to the court from inside, the counter from the court
+    const d = L.door, dm = (d.u0 + d.u1) / 2
+    panel(says('מזנון', '#f2ece0', signInk), [dm, d.h + .38, L.front + .075], 1.5, .37); panel(says('לאולם', signInk, '#fbf4e6'), [dm, d.h + .3, L.front - .16], 1.2, .3, pi)
+    { const v = (L.link.v0 + L.link.v1) / 2, a = Math.atan2(e2Inside(L.link.v1) - e2Inside(L.link.v0), L.link.v1 - L.link.v0)
+      panel(says('מזנון', '#f2ece0', signInk), [e2Inside(v) - .05, 2.24, v], .9, .22, -pi / 2 + a); panel(says('יציאה', '#f2ece0', signInk), [e2Inside(v) + .06, 2.36, v], .9, .22, pi / 2 + a) }
+    if (!asset) { // the room's own walls, when the building is drawn here
+      const w = '#dcd6ca', E = lobbyEast, slabV = (u0: number, u1: number, y0: number, y1: number) => span(u0, u1, y0, y1, L.front - .14, L.front, w)
+      slabV(L.side, d.u0, 0, L.roof); slabV(d.u1, E(L.front), 0, L.roof); slabV(d.u0, d.u1, d.h, L.roof); span(L.side - .06, L.side, 0, L.roof, L.stub, L.front, w); span(e2Inside(L.stub), L.side, 0, L.roof, L.stub - .05, L.stub, w)
+      span(L.side, E(L.back), L.top, L.top + .1, L.back, L.front, '#cfc8ba') } }
+  // two doors in the corridor's inner wall: hers and his, painted leaves in the hall's red frames, the word and the figure
+  { const wc = plan.bowl.toilets, face = wc.u0 + .15 - .03
+    const leaf = (word: string, woman: boolean) => sheet(256, 512, c => {
+      c.fillStyle = historic ? '#a3262d' : ink; c.fillRect(0, 0, 256, 512); c.fillStyle = '#dfe3e1'; c.fillRect(20, 20, 216, 492); const sh = c.createLinearGradient(20, 0, 236, 0); sh.addColorStop(0, '#00000026'); sh.addColorStop(.12, '#00000000'); sh.addColorStop(1, '#0000001a'); c.fillStyle = sh; c.fillRect(20, 20, 216, 492)
+      c.strokeStyle = '#a9b0ae'; c.lineWidth = 3; c.strokeRect(44, 280, 168, 176); c.fillStyle = '#9aa1a3'; c.fillRect(20, 474, 216, 38); c.fillStyle = '#5b6166'; c.fillRect(196, 258, 26, 9); c.beginPath(); c.arc(202, 262, 10, 0, 7); c.fill()
+      c.fillStyle = signInk; c.beginPath(); c.roundRect(60, 60, 136, 176, 10); c.fill(); c.fillStyle = '#fbf6ec'
+      c.beginPath(); c.arc(128, 88, 13, 0, 7); c.fill(); c.lineCap = 'round'; c.strokeStyle = '#fbf6ec'
+      if (woman) { c.beginPath(); c.moveTo(128, 100); c.lineTo(102, 160); c.lineTo(154, 160); c.fill(); c.lineWidth = 9; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(128 + s * 8, 108); c.lineTo(128 + s * 28, 140); c.moveTo(128 + s * 9, 158); c.lineTo(128 + s * 9, 180); c.stroke() } }
+      else { c.beginPath(); c.roundRect(112, 104, 32, 48, 8); c.fill(); c.lineWidth = 11; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(128 + s * 20, 110); c.lineTo(128 + s * 23, 146); c.moveTo(128 + s * 8, 148); c.lineTo(128 + s * 8, 180); c.stroke() } }
+      c.font = headFont(40); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(word, 128, 212, 124) })
+    for (const [k, word, woman] of [[.22, 'נשים', true], [.78, 'גברים', false]] as const) { const v = wc.v0 + (wc.v1 - wc.v0) * k
+      panel(leaf(word, woman), [face - .035, 1.06, v], 1.06, 2.12, -pi / 2)
+      for (const s of [-1, 1]) box(face - .03, 1.06, v + s * .56, .1, 2.12, .08, steel); box(face - .03, 2.15, v, .1, .08, 1.2, steel) } }
 
   // the arrow that sends you in, on the corridor's wall to the right of the way in (D 0:21): the hall's own notice
   { const dv=HALL.doorV+(plan.bowl.stands.find(b => b.face==='x0')!.tunnel ?? 1)+.62
@@ -676,6 +705,7 @@ export function buildHall(plan: HallPlan, kit: HallKit, frame: HallFrame, origin
   group.add(ball)
   const bounce=frame.shot==='door'||frame.shot==='baseline'
   const animate=(t:number)=>{
+    turned?.at(t)
     if(packed) for(let j=1;j<7;j++) {
       const beat = (t*1.65+((j-1)%3+1)*.14)%1
       sway[j]!.position.y=.115*Math.sin(pi*beat)**2
