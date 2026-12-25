@@ -125,7 +125,7 @@
 
 3. **Ring the friend in their town** `host` — open when: the life remembers `script:F16:host`
    1. Talk to Foteini (Home): Foteini: “My door’s open. Bring your father.”
-      - **Mini-game on this line:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together.
+      - **Mini-game on this line:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together.
    2. Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
    - **What this way changes:** the life remembers `script:F31:host` = greeted · Foteini +1 (bond)
 

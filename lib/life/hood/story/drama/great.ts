@@ -350,6 +350,8 @@ export const MORNING_PLACES: readonly string[] = ['kiosk', 'corner', 'home']
 export const MEMORY_PLACES: readonly string[] = ['ground', 'corner', 'kiosk', 'hall']
 const weekOf = (v: unknown): number | null => { const w = typeof v === 'string' ? Number(v.split(':')[0]) : NaN; return Number.isFinite(w) ? w : null }
 
+/** what is in front of him at this age: a station of younger years he never took does not hold a great night back for the rest of his life */
+export const waitingNow = (state: {age: number}, offered: readonly {id: string; age: number}[]): string[] => offered.filter(m => m.age >= state.age).map(m => m.id)
 /** the days of the recorded nights behind him (chapters and conversations he has lived) and in front of him now */
 export function nightDays(nights: Readonly<Record<string, {on?: string | null; precision?: string} | undefined>>, state: {done: readonly string[]; flags: Readonly<Record<string, unknown>>}, offered: readonly string[]): {lived: string[]; ahead: string[]} {
   const day = (id: string) => { const n = nights[id]; return n?.precision === 'day' && n.on ? [n.on] : [] }

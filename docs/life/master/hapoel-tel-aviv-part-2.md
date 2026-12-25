@@ -95,7 +95,7 @@
 
 3. **Walk round it first** `walk`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together. Scene: The concourse, loud and packed. Whoever came with you walks a step behind..
+      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together. Scene: The concourse, loud and packed. Whoever came with you walks a step behind..
    2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
    - **What this way changes:** the life remembers `script:F21:hall` = walked
 
@@ -945,7 +945,7 @@
 
 2. **Step outside before selection** `step-outside`
    1. Go to The corner (on Geula) — objective: “To the corner”
-      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together. Scene: The concourse, loud and packed. Whoever came with you walks a step behind..
+      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together. Scene: The concourse, loud and packed. Whoever came with you walks a step behind..
    - **What this way changes:** nothing material
 
 **The turn (told as it happens, after his first step)**
@@ -4143,7 +4143,7 @@
 
 1. **Stand by the empty spot** `the-spot`
    1. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
-      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together. Scene: The concourse, loud and packed. Whoever came with you walks a step behind..
+      - **Mini-game opens here:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together. Scene: The concourse, loud and packed. Whoever came with you walks a step behind..
    - **What this way changes:** nothing material
 
 2. **Walk past it** `walk-by`
@@ -4550,7 +4550,7 @@
   > *He stands the whole ninety minutes. He says he’d forgotten the noise.*
   - **What stays:** “You took him back to a game after thirty years.” · later he is greeted: “She tells you he’s been to three since.”
   - **Effects:** fondness +3 · trust +2
-  - **Mini-game:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together.
+  - **Mini-game:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together.
 
 - **Listen with him at his flat** `radio`
   > *His radio, your ears, his commentary on the commentary.*
@@ -6616,7 +6616,7 @@
 
 3. **Ring the friend in their town** `host` — open when: the life remembers `script:F16:host`
    1. Talk to Batya (Home): Batya: “My door’s open. Bring your father.”
-      - **Mini-game on this line:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let Dad catch up if you get separated. Reach the terrace together.
+      - **Mini-game on this line:** “The concourse” (`concourse-walk`) — To the steps, side by side. How: Drag toward the steps. Stay close together. Steer through gaps in the crowd. Let the one beside you catch up if you get separated. Reach the terrace together.
    2. Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
    - **What this way changes:** the life remembers `script:F31:host` = greeted · Batya +1 (bond)
 

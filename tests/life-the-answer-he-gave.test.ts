@@ -4,6 +4,7 @@ import el from '@/lib/life/hood/i18n/el.json'
 import {missionById, newLife} from '@/lib/life/hood/story'
 import {remembered} from '@/lib/life/hood/story/remember'
 import {CARD_OF, END_OF, endLine, endSaid} from '@/lib/life/hood/story/script/answers'
+import {CARD_AFTER} from '@/lib/life/hood/story/script/cards'
 import {ANSWER_WORDS} from '@/lib/life/hood/story/script/words-answers'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {talkScript} from '@/lib/life/hood/talk'
@@ -24,6 +25,14 @@ describe('the ending of the answer he gave', () => {
       if (as.includes(c.id)) expect(said, `${id}/${c.id}`).toBe(`${key}.${c.id}`)
       else expect(said, `${id}/${c.id}`).not.toMatch(new RegExp(`\\.aftermath\\.(${as.join('|')})$`))
     }
+  })
+  it('no older memory of the game tells the same decision again, or tells it the other way', () => {
+    const says = (m: string, met: string, flags: Record<string, string>) => CARD_AFTER.filter(x => x.mission === m && x.when(st({[`story:met:${m}`]: met, ...flags}))).map(x => x.key)
+    for (const key of ['worker', 'talker']) for (const c of missionById('m19-ghost-hall')!.complication!.choices) expect(says('m19-ghost-hall', c.id, {'script:F22:key': key}), c.id).toEqual([])
+    for (const c of missionById('m13-one-chair')!.complication!.choices) expect(says('m13-one-chair', c.id, {'script:F14:gift': 'genuine'}), c.id).toHaveLength(c.id === 'give' ? 1 : 0)
+    for (const c of missionById('m14-two-jobs')!.complication!.choices) expect(says('m14-two-jobs', c.id, {'script:F15:delegation': 'collapsed'}), c.id).toHaveLength(c.id === 'trust-him' ? 1 : 0)
+    // a save from before the answer was written down hears what it always heard
+    expect(CARD_AFTER.filter(x => x.mission === 'm19-ghost-hall' && x.when(st({'script:F22:key': 'worker'})))).toHaveLength(1)
   })
   it('swaps the last line alone, and only a line the scene has', () => {
     for (const [id, as] of Object.entries(END_OF)) { const key = `story.s.${id}.end`

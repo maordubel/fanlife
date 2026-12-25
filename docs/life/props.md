@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-18516 story lines read, 3378 name a thing a hand could hold, in 1235 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2419.
+18516 story lines read, 3379 name a thing a hand could hold, in 1235 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2418.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 1476 (61%) |
-| the mini-game that is about it | 329 | 85 (4%) |
+| an object drawn on the glass | 9 | 1477 (61%) |
+| the mini-game that is about it | 330 | 85 (4%) |
 | a model in the room, or in the street | 244 | 124 (5%) |
-| **nothing, the word alone** | 1837 | **734 (30%)** |
+| **nothing, the word alone** | 1835 | **732 (30%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once.
 
@@ -75,12 +75,12 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | where | count | why |
 |---|---|---|
 | the words of the mini-games | 259 | A line inside a game names a thing the game is not about (a coat, a ring that fills). The game itself is the picture. |
-| missions | 66 | The line is a title, a second thing on a card that already shows one, or a hint. One thing is drawn for each line of a card. |
+| missions | 65 | The line is a title, a second thing on a card that already shows one, or a hint. One thing is drawn for each line of a card. |
 | dramas | 31 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes and first meetings | 83 | What he answers after the choice is a line over the street, with no card to put a thing on. |
 | his own voice | 78 | A line over the street or on the card's edge. Words only, by design. |
 | told over a film, the way in, the ending, the plan | 116 | The film, the matchday or the plan's own card is the picture; no thing is drawn beside the words. |
-| the rest | 101 | First-visit lines of a place, clues, givers, tracks: a word on a banner made from text, not from a key. |
+| the rest | 100 | First-visit lines of a place, clues, givers, tracks: a word on a banner made from text, not from a key. |
 
 ### In the missions and the dramas, one by one
 
@@ -167,7 +167,6 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | mission radio-late-sub | cassette | `story.m.radio-late-sub.aftermath.let-it-go` |
 | mission fanzine-letter | letter | `story.s.fanzine-letter.end` |
 | mission travel-last-rider | picture | `story.m.travel-last-rider.aftermath.next-coach` |
-| mission bio-family | flask | `story.m.bio-family.aftermath.with-mum` |
 | mission f06-envelope | envelope | `story.m.f06-envelope.title` |
 | mission last-away | scarf | `story.m.last-away.aftermath` |
 | mission last-away | two-tickets | `story.mem.famend.light` |
@@ -188,14 +187,14 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 | thing | nodes | object | game | model | nothing |
 |---|---|---|---|---|---|
-| radio | 131 | 83 | 2 | 10 | 36 |
+| radio | 130 | 83 | 2 | 10 | 35 |
 | ticket | 103 | 65 | 7 | 8 | 23 |
 | photo | 103 | 69 | 1 | 8 | 25 |
 | shirt | 101 | 58 | 7 | 8 | 28 |
-| scarf | 91 | 49 | 4 | 4 | 34 |
+| scarf | 92 | 50 | 4 | 4 | 34 |
 | coat | 86 | 40 | · | 4 | 42 |
+| ball | 69 | 35 | 9 | 5 | 20 |
 | box | 68 | 47 | · | 2 | 19 |
-| ball | 68 | 34 | 9 | 5 | 20 |
 | card | 67 | 35 | 4 | 1 | 27 |
 | list | 61 | 48 | · | · | 13 |
 | banner | 55 | 37 | 3 | 1 | 14 |
@@ -217,9 +216,9 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | keys | 29 | 16 | 2 | · | 11 |
 | drawing | 26 | 21 | · | · | 5 |
 | tin | 24 | 18 | · | · | 6 |
-| crate | 23 | 13 | 1 | 1 | 8 |
 | paint | 23 | 10 | 2 | 1 | 10 |
 | programme | 22 | 16 | 1 | · | 5 |
+| crate | 22 | 12 | 1 | 1 | 8 |
 | cassette | 21 | 13 | · | · | 8 |
 | envelope | 21 | 11 | 1 | 1 | 8 |
 | boots | 21 | 13 | · | 1 | 7 |
@@ -255,11 +254,11 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | cups | 10 | 5 | 1 | · | 4 |
 | cap | 10 | 4 | · | 2 | 4 |
 | season-card | 9 | 7 | · | · | 2 |
-| flask | 9 | 7 | · | · | 2 |
 | wall-phone | 9 | 6 | 1 | · | 2 |
 | television | 9 | 6 | · | 2 | 1 |
 | packet | 8 | 5 | 1 | 1 | 1 |
 | microphone | 8 | 4 | 1 | · | 3 |
+| flask | 8 | 7 | · | · | 1 |
 | bottle | 8 | 5 | · | 2 | 1 |
 | torch | 8 | 2 | 2 | · | 4 |
 | their-banner | 7 | 5 | · | · | 2 |

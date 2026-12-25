@@ -75,7 +75,7 @@ export const CARD_WORDS: Record<string, string> = {
     after: 'A way home you will still be talking about.',
     s: {crowd: '“Gaps. Look for the gaps.”', rival: '“That’s the last one. It’s theirs.”', end: '“Free rides for life, he says.”'}}),
   ...card('m11-wall', {title: 'Wall of shame or wall of honour', offer: '“Rip him down. Kissed the badge, then signed for them.”', again: '“The frame. Your wall.”', done: '“It’s your wall.”',
-    a: {frame: 'Go and deal with the frame', dad: 'Ask Dad first', cool: 'Walk it off first'},
+    a: {frame: 'Go and deal with the frame', dad: 'Ask Dad first', cool: 'Cool off first: a ball and a wall'},
     c: 'Dad stops in the hall. You don’t erase a goal, he says.', cc: {'his-side': 'Side with {mate}', 'the-goal': 'Side with Dad', sorry: 'Say sorry for what you shouted'},
     after: 'Whatever is on the back of the frame waits for the next clear-out.',
     s: {frame: '“Straighten it, or take it down. Pick.”', dad: '“Take it down if you want. The goal stays a goal.”', end: '“Fine. Your call.”'}}),

@@ -25,6 +25,9 @@ export const BEFORE_SAME_AGE: ReadonlySet<string> = new Set(['open-radio', 'open
 /** a club's own station whose recorded night came before the night the main chapter of the same age stands on: that
  *  chapter waits for it, so no life walks back to an earlier night (held by tests/life-plate-year.test.ts) */
 export const NIGHT_BEFORE: Readonly<Record<string, string>> = {'know-in-time': 'hta-another-home', 'away-abroad': 'hta-sixteen-years', 'first-away': 'pao-the-chair'}
+/** the other way round: a club's own station whose night came after the night of a main chapter of younger years waits for that chapter, as long as it is still in front of him */
+export const NIGHT_AFTER: Readonly<Record<string, string>> = {'hta-how-many': 'no-ticket'}
+export const tooSoon = (id: string, state: Pick<StoryState, 'done'>, isAhead: (chapter: string) => boolean): boolean => { const c = NIGHT_AFTER[id]; return !!c && !state.done.includes(c) && isAhead(c) }
 
 /** (the life also moves on to a shared chapter's own age: `director.nextAge`) */
 const stageIx = (age: number): number => { const i = STAGES.findIndex(s => age >= s.ages[0] && age <= s.ages[1]); return i < 0 ? STAGES.length - 1 : i }

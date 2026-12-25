@@ -149,7 +149,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'm08-dust-pitch': 'coach',
   'm09-wind': 'crowd-dudu',
   'm10-rival-bus': 'organiser',
-  'm11-wall': 'asaf',
+  'm11-wall': 'efi',
   'm13-one-chair': 'keren',
   'm14-two-jobs': 'asaf',
   'm15-espresso': 'crowd-shani',

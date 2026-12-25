@@ -72,7 +72,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   'story.entry.bridge.the-promise': 'The fixture list on your wall, one night circled twice. The second circle isn’t yours.',
   'story.entry.bridge.f15-trusted': 'A ring of keys on the kiosk counter. Nobody will say whose.',
   'story.entry.bridge.the-calendar': 'A note by your cup, in handwriting that isn’t yours: “Saturday. My mother.”',
-  'story.entry.bridge.f16-bigger': 'No match in the paper for two weeks. You read the rest of it. There’s a world in there.',
+  'story.entry.bridge.f16-bigger': 'You have read the whole paper, the back pages too. There’s a world in there.',
   'story.entry.bridge.the-new-gate': 'A picture of the new gate in the paper, so clean that nobody could have leaned on it yet.',
   'story.entry.bridge.f17-almost': 'The whole street is doing sums on the backs of receipts.',
   'story.entry.bridge.the-news': 'A small picture folded in your wallet. You have looked at it ten times since lunch.',

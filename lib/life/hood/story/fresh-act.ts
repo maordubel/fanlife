@@ -10,7 +10,7 @@ import {actFits, placeOfAct, placeSet} from '../acts/stage'
 import {isInWorld, def3d} from '../acts3d'
 import type {ActId} from './script/types'
 import type {Mission} from './types'
-import {ARC_GAMES, SPREAD_POOL, wayAct, wayActBase} from './way-acts'
+import {ARC_GAMES, SPREAD_POOL, STORY_MINIS, wayAct, wayActBase} from './way-acts'
 
 /** how many games back a game may not come from */
 export const FRESH = 4
@@ -43,7 +43,7 @@ export function freshAct(act: ActId, m: Mission | null | undefined, approachId: 
   const w = wayAct(m, approachId); if (!w || w.act !== act || w.v) return act
   const base = wayActBase(m, approachId); if (!base || base.pool.length < 2) return act
   const set = placeSet(placeOfAct(m, approachId, w.at))
-  const wide = m.kind === 'standing' || m.kind === 'side' ? (SPREAD_POOL[set ?? 'home'] ?? []) : []
+  const wide = !STORY_MINIS[m.id] && (m.kind === 'standing' || m.kind === 'side') ? (SPREAD_POOL[set ?? 'home'] ?? []) : []
   const pool = [...new Set([...base.pool, ...wide])].filter(x => x !== act && !ARC_GAMES.has(x) && actFits(x, set) && !old.has(gameOf(x)))
   return pool[0] ?? act
 }

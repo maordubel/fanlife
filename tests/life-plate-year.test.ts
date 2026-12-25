@@ -10,8 +10,10 @@ import {plateTime, unsureAges} from '@/lib/life/hood/entry'
 import {LIFE_PILOTS} from '@/lib/life/hood/pilots'
 import {LIFE_MISSIONS, LIFE_SPINE} from '@/lib/life/hood/story/stages'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
-import {NIGHT_BEFORE, heldBy} from '@/lib/life/hood/story/order'
-import {greatAt, greatNights, nightDays} from '@/lib/life/hood/story/drama/great'
+import {NIGHT_AFTER, NIGHT_BEFORE, heldBy} from '@/lib/life/hood/story/order'
+import {greatAt, greatNights, nightDays, waitingNow} from '@/lib/life/hood/story/drama/great'
+import {missionById, newLife, nextMissions} from '@/lib/life/hood/story'
+import {SPINE} from '@/lib/life/hood/story/director'
 import {greatRows} from '@/lib/clubs/life/great'
 
 describe('the plate of a chapter', () => {
@@ -59,6 +61,20 @@ describe('the nights of a life come in the order of their dates', () => {
     expect(heldBy({age: 13, done: [station]}, next, has)).toBeNull()
     expect(heldBy({age: 13, done: []}, next, () => false)).toBeNull()
     expect(heldBy({age: 14, done: []}, next, has)).toBeNull()
+  })
+  it('a station whose night came after a younger chapter’s waits for that chapter, and only while it is in front of him', () => {
+    for (const [station, chapter] of Object.entries(NIGHT_AFTER)) {
+      const m = missionById(station)!, at = SPINE.findIndex(s => s.includes(chapter)), before = SPINE.slice(0, at).map(s => s[0]!)
+      const life = (done: string[]) => ({...newLife(), age: m.age, done, flags: Object.fromEntries((m.needs?.has ?? []).map(f => [f, '1']))}), on = (done: string[]) => nextMissions(life(done)).some(o => o.mission.id === station)
+      expect(at, chapter).toBeGreaterThan(0)
+      expect(on(before), station).toBe(false); expect(on([...before, chapter]), station).toBe(true)
+      expect(on([...before, SPINE[at + 1]![0]!]), `${station}: a save that went past the chapter`).toBe(true)
+    }
+  })
+  it('a station he skipped years ago never closes the great nights', () => {
+    const offered = [{id: 'old', age: 7}, {id: 'now', age: 20}, {id: 'later', age: 24}]
+    expect(waitingNow({age: 20}, offered)).toEqual(['now', 'later'])
+    expect(nightDays({old: {on: '1985-03-06', precision: 'day'}, now: {on: '1998-01-02', precision: 'day'}}, {done: [], flags: {}}, waitingNow({age: 20}, offered)).ahead).toEqual(['1998-01-02'])
   })
   it('the days behind him and in front of him are read from what he lived', () => {
     const n = {a: {on: '1990-01-02', precision: 'day'}, b: {on: '1991-01-02', precision: 'day'}, 'w-x': {on: '1992-01-02', precision: 'day'}, c: {on: null, precision: 'year'}}

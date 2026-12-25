@@ -56,7 +56,7 @@ import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
 import {addStoryWords, storyKnown} from '@/lib/life/hood/story/words'
 import {playerMeet, playerFace, signedKeepWords, type MeetPlace} from '@/lib/life/hood/story/drama/players'
-import {greatAt, nightDays, greatKeepWords, greatRowsOf, greatWatch, greatYears} from '@/lib/life/hood/story/drama/great'
+import {greatAt, nightDays, waitingNow, greatKeepWords, greatRowsOf, greatWatch, greatYears} from '@/lib/life/hood/story/drama/great'
 import {checkInDue, CHECK_INS} from '@/lib/life/hood/story/drama/checkins'
 import {entryHook, exitHook, sayHook, withHook} from '@/lib/life/hood/story/drama/hooks'
 import {LIFE_DECISIONS} from '@/lib/life/hood/story/drama/love'
@@ -839,7 +839,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** THE GREAT NIGHTS (story/drama/great.ts): the build-up and the night of one of the club's great archive nights, the
    *  morning after, and years later "where were you that night?"; one a day, only the archive's own rows (things.great) */
   const greatHere = useCallback((place: string): boolean => {
-    const st = playRef.current.state, g = greatAt({rows: greatRowsOf(club.things?.great), born: club.born ?? null, place, state: st, ...nightDays(club.nights ?? {}, st, offersOf(st).map(x => x.mission.id))})
+    const st = playRef.current.state, g = greatAt({rows: greatRowsOf(club.things?.great), born: club.born ?? null, place, state: st, ...nightDays(club.nights ?? {}, st, waitingNow(st, offersOf(st).map(x => x.mission)))})
     if (!g) return false
     addHoodWords(g.words); addStoryWords(g.storyWords); openBuilt(g.drama); return true
   }, [club, openBuilt])
