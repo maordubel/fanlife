@@ -6,7 +6,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {PLUGS, plugOf} from '@/lib/life/hood/acts3d/plugs'
-import {newAct3d, def3d, IN_WORLD, isInWorld, setOf, anchorFor, toWorld, toLocal, frameOf, lensOf, tierOf, type Act3dState} from '@/lib/life/hood/acts3d'
+import {endsAt, newAct3d, def3d, IN_WORLD, isInWorld, setOf, anchorFor, toWorld, toLocal, frameOf, lensOf, tierOf, type Act3dState} from '@/lib/life/hood/acts3d'
 import {hud3d, stat3d, story3d} from '@/lib/life/hood/acts3d/shell3d'
 import {SCRIPT_WORDS} from '@/lib/life/hood/story/script/words'
 import {storyWord} from '@/lib/life/hood/story/words'
@@ -204,6 +204,8 @@ describe('acts3d · the rope and the chant', () => {
     expect(t.inTime).toBe(t.rounds); expect(def3d('terrace-echo').stars(t)).toBe(2)
   })
   it('the acts of the end are played at the end, the others where he stands', () => {
+    // a game with a set of its own is played out past the city: it leaves him where he stood, never at the city's edge
+    for (const id of IN_WORLD) { const k = def3d(id)!.kind, a = {x: 5, z: 7, yaw: 0}; if (setOf(k)) expect(endsAt(k, setOf(k)!, {u: 1, v: 2}), id).toBeNull(); else expect(endsAt(k, a, {u: 1, v: 2}), id).toEqual(toWorld(a, {u: 1, v: 2})) }
     expect(setOf('chant')).toBe(setOf('rope')); expect(setOf('chant')).not.toBeNull(); for (const k of ['kick', 'run', 'carry', 'spray'] as const) expect(setOf(k)).toBeNull()
   })
 })

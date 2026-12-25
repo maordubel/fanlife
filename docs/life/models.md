@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-392 models. 92 of them are named by no file of the game's code: the first place to look for something new.
+392 models. 91 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -340,7 +340,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
 | `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +15 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +177 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +180 |
 
 ## Grounds
 
@@ -382,7 +382,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/flag` | flag, terrace, supporters, matchday | any | every club | 132 | 8 | 1.92 · 3.1 · 0.22 | close, flight, hands +4 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
 | `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 1812 | 67 | 1.98 · 0.96 · 3.42 | last, set, shopSet |
-| `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | **not named in code** |
+| `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | square |
 | `games/goods-cone` | sunflower seeds, paper cone, goods, kiosk | any | every club | 368 | 19 | 0.12 · 0.18 · 0.11 | **not named in code** |
 | `games/goods-cup` | cup, drink, goods, stall | any | every club | 216 | 12 | 0.11 · 0.16 · 0.11 | **not named in code** |
 | `games/goods-drink` | bottle, drink, goods, kiosk | any | every club | 152 | 11 | 0.07 · 0.21 · 0.07 | **not named in code** |
@@ -417,7 +417,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/roller` | roller, paint, tool, hand, banner | any | every club | 124 | 10 | 1.07 · 1.13 · 1.38 | matchday, set |
 | `games/shelf` | shelf, storeroom, boxes, furniture | any | every club | 402 | 21 | 1.9 · 1.92 · 0.6 | set, ultras, district +2 |
 | `games/shutter` | shutter, garage door, storeroom, exit | any | every club | 404 | 15 | 5.9 · 3.22 · 0.1 | set, ultras, district +2 |
-| `games/signal` | traffic light, signal, street, road | any | every club | 90 | 9 | 0.42 · 3.3 · 0.38 | set, throng, ultras +1 |
+| `games/signal` | traffic light, signal, street, road | any | every club | 90 | 9 | 0.42 · 3.3 · 0.38 | set, square, throng +2 |
 | `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | flight, hands, set +4 |
 | `games/store` | storeroom, room, warehouse, inside, rival | any | every club | 2142 | 71 | 6.4 · 2.8 · 15.05 | set, turn, ultras |
 | `games/street` | street, road, houses, convoy, march, modular | any | every club | 3132 | 106 | 21.2 · 10.71 · 8.5 | close, flight, hands +8 |

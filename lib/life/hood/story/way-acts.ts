@@ -56,6 +56,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'hta-the-roof/ladder': {act: ROOF_RUN, say: 'story.s.hta-the-roof.ladder'}, 'hta-the-roof/tape': {act: ROOF_RUN, say: 'story.s.hta-the-roof.tape'},
   // through the gap behind the pitch and under the stand: not a word while they pass (he is through it first, and only then under them)
   'no-ticket/fence': {act: HUSH_ID as unknown as ActId, go: 'pitch', v: 'board'},
+  // the first goal he is inside of: the whole end moves, and he is as high as a coat; a year on he is late back to his step, and between them stand a hundred backs
+  'md08-goal/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.md08-goal.crowd', v: 'legs'}, 'md12-back/wait': {act: THRONG_ID as unknown as ActId, say: 'story.s.md12-back.wait', v: 'rows'},
   // the last bus of an away night: through their crowd as it comes the other way
   'm10-rival-bus/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.m10-rival-bus.crowd', v: 'against'},
   // he shouts, he walks slowly, and they come after him and not after the banner

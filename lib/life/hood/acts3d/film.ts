@@ -43,7 +43,7 @@ import type {Act3dState, ArenaCam, Kind, L3} from './types'
 
 type View = {at: L3; look: L3; fov: number}
 export type FilmShot = {s: number; a: View; b: View; cue?: SfxName; /** the title stays on this one (the act's own lens stands too close under it) */ stay?: true}
-export type FilmAir = {name: string; level: number}
+export type FilmAir = {name: string; level: number; /** the place alone is heard: no music over it */ dry?: true}
 /** a cut: the lens is there at once; within a shot it follows the eased path */
 export const CUT = 1000
 

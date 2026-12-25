@@ -44,6 +44,8 @@ const l3 = (p: P2, y = 0): L3 => ({u: p.u, y, v: p.v})
 const by = (p: P2, a: number, right: number, y: number, ahead: number): L3 => l3(go(go(p, a, ahead), a - Math.PI / 2, right), y)
 
 /* ─── the place, dealt once ─── */
+/** how far a child stands from a man who has gone down on his knees to him: an arm's length, two faces and the air between them */
+const HOLD_D = 0.74
 function deal(seed: number, v: LevelS['v']): Pick<LevelS, 'side' | 'folk' | 'marks'> {
   const n = seeded(seed), side = n() < 0.5 ? 1 : -1, folk: LevelFolk[] = [], one = (): Omit<LevelFolk, 'u' | 'v' | 'sp' | 'turn'> => ({who: Math.floor(n() * 4) % 4, size: 0.96 + 0.1 * n(), tint: Math.floor(n() * 997)}), marks: LevelMark[] = []
   const add = (k: Leg, from: P2, yaw: number, d: number, low: boolean) => { marks.push({k, at: go(from, yaw, d), yaw, low}); return go(from, yaw, d) }
@@ -256,7 +258,7 @@ function hero(s: LevelS): ArenaActor {
   if (s.shoe && s.phase !== 'end' && !pose.reachR && s.phase !== 'pick') { pose.reachR = before(0.24, lerp(1.02, 0.72, smooth(h)), 0.3); pose.grip = 0.6 }
   if (s.phase === 'end') {
     const k = smooth(s.phaseT / 0.7)
-    if (s.out === 'eyes' || s.out === 'sung') { if (s.hug) { pose.reachL = before(-0.15, 0.92, lerp(0.38, 0.5, k)); pose.reachR = before(0.15, 0.76, lerp(0.38, 0.5, k)); pose.grip = 0.55 * k; pose.lean = 0.12 * k; pose.joy = 1 } else pose.reachR = before(-0.12, 0.78, 0.52) }
+    if (s.out === 'eyes' || s.out === 'sung') { if (s.hug) { /* two hands on two small shoulders, and nothing between their eyes */ pose.reachL = before(-0.14, 0.92, lerp(0.4, HOLD_D - 0.12, k)); pose.reachR = before(0.14, 0.92, lerp(0.4, HOLD_D - 0.12, k)); pose.grip = 0.4 * k; pose.mood = 'laugh' } else pose.reachR = before(-0.12, 0.78, 0.52) }
     else if (s.out === 'brought') pose.reachR = before(-0.1, 0.8, 0.55)
     else if (s.out === 'whistle') { pose.reachR = before(0.19, 1.46, lerp(0.3, 0.62, k)); pose.grip = 0.5 * k; pose.mood = 'laugh' }
     else if (s.out === 'stood') pose.reachR = before(-0.22, 1.36, 0.12)
@@ -274,8 +276,8 @@ function cast(s: LevelS): Cast[] {
     if (look) { const from = eyes && s.phase === 'meet' ? s.from : base, d = Math.hypot(m.at.u - from.u, m.at.v - from.v); backs.forEach(([who, f], i) => { const his = m.k === 'twin' && i === 1, sd = i ? -1 : 1, p = by(from, m.yaw, lerp(0.3 * (1 - f), sd * (his ? 0.62 : 0.86), o), 0, d * f), him = Math.atan2(-(at.u - p.u), at.v - p.v)
       put(who, p, m.yaw + (him - m.yaw) * smooth(o * 1.6 - 0.5), {speed: 0, mood: o > 0.5 ? 'warm' : 'neutral', lookDown: o > 0.5 ? 0.45 * s.h : 0, ...(his && s.phase === 'walk' && s.phaseT < 1.2 ? {gesture: 'point' as const} : {})}) }) }
     // two eyes that do not move
-    if (m.k === 'child' && (look || (over && eyes))) { const heard = eyes ? 1 : 0, happy = over; const hugs = over && s.hug, by0 = hugs ? by(at, yaw, 0, 0, lerp(0.86, 0.5, smooth(s.phaseT / 0.7))) : m.at; put('kid', by0, hugs ? yaw + Math.PI : m.yaw + Math.PI, {speed: 0, mood: happy ? 'laugh' : heard ? 'smile' : 'worried', lookDown: heard ? lerp(-0.45, 0, clamp(s.h * (s.phase === 'walk' ? 0 : 1))) : 0.35, ...(over ? (s.hug ? {/* round his neck, not at his face */ reachL: by(at, yaw, 0.17, 1.2, -0.04), reachR: by(at, yaw, -0.17, 1.24, -0.04), lean: 0.1} : {reachR: by(at, yaw, -0.12, 0.78, 0.52)}) : {})}, false) }
-    if (s.out === 'sung') put('kid', by(at, yaw, 0.05, 0, lerp(4.6, FACE.father, k)), facingHim, {speed: over ? 0 : k < 0.96 ? 1.5 : 0, mood: 'laugh', joy: 1, celebrate: !over && s.phaseT < COME_S - 0.5, ...(over ? {/* round his neck, not at his face */ reachL: by(at, yaw, 0.17, 1.2, -0.04), reachR: by(at, yaw, -0.17, 1.24, -0.04), lean: 0.1} : {})}, false)
+    if (m.k === 'child' && (look || (over && eyes))) { const heard = eyes ? 1 : 0, happy = over; const hugs = over && s.hug, by0 = hugs ? by(at, yaw, 0, 0, lerp(0.86, HOLD_D, smooth(s.phaseT / 0.7))) : m.at; put('kid', by0, hugs ? yaw + Math.PI : m.yaw + Math.PI, {speed: 0, mood: happy ? 'laugh' : heard ? 'smile' : 'worried', lookDown: heard ? lerp(-0.45, 0, clamp(s.h * (s.phase === 'walk' ? 0 : 1))) : 0.35, ...(over ? (s.hug ? {/* he holds on to the arms that hold him */ reachL: by(at, yaw, 0.17, 0.8, HOLD_D - 0.3), reachR: by(at, yaw, -0.17, 0.8, HOLD_D - 0.3), grip: 0.5} : {reachR: by(at, yaw, -0.12, 0.78, 0.52)}) : {})}, false) }
+    if (s.out === 'sung') put('kid', by(at, yaw, 0.05, 0, lerp(4.6, FACE.father, k)), facingHim, {speed: over ? 0 : k < 0.96 ? 1.5 : 0, mood: 'laugh', joy: 1, celebrate: !over && s.phaseT < COME_S - 0.5, ...(over ? {/* he holds on to the arms that hold him */ reachL: by(at, yaw, 0.17, 0.8, HOLD_D - 0.3), reachR: by(at, yaw, -0.17, 0.8, HOLD_D - 0.3), grip: 0.5} : {})}, false)
     if (s.out === 'brought') { const d = lerp(4.6, 0.92, k), hold = by(at, yaw, 0.2, 0.86, d); put('neighbour', by(at, yaw, 0.52, 0, d + 0.14), facingHim, {speed: k < 0.96 ? 1.4 : 0, mood: 'warm', lookDown: 0.25, reachR: hold, grip: 0.7}, false); put('kid', by(at, yaw, -0.08, 0, d), facingHim, {speed: k < 0.96 ? 1.4 : 0, mood: over ? 'smile' : 'neutral', reachL: hold, ...(over ? {reachR: by(at, yaw, -0.1, 0.8, 0.55)} : {}), grip: 0.6}, false) }
   } else {
     // his son at his sleeve; when he knows which way, he shows it
@@ -314,10 +316,16 @@ function entry(s: LevelS): FilmShot[] {
     shot(1.6, [v3(-1.15, 0.3, 1.55), v3(-0.6, 0.13, 0.16), 44], [v3(-1.05, 0.27, 1.35), v3(-0.6, 0.11, 0.16), 38], 'step'),
     shot(2, [v3(0.55, 0.75, -1.8), v3(-0.1, 0.75, 3), 58], [v3(0.62, 2, -1.9), v3(0.05, 1.74, 4), 60], 'heart')]
 }
+/** the side of the two of them with the fewest people standing close behind it: their faces are the picture, not a stranger's belt */
+function clearSide(s: LevelS): 1 | -1 {
+  const sc = scene(s), out: P2 = {u: 0, v: 0}, mid = by(s.at, s.yaw, 0, 0, 0.4); let far = 0
+  for (const f of s.folk) { folkAt(sc, f, s.t, out); const du = out.u - mid.u, dv = out.v - mid.v, a = by({u: 0, v: 0}, s.yaw, 1, 0, 0), side = du * a.u + dv * a.v, along = Math.abs(-du * a.v + dv * a.u); if (along < 1.1 && Math.abs(side) < 5) far += Math.sign(side) / Math.max(1, Math.abs(side)) }
+  return far > 0 ? -1 : 1
+}
 function exit(s: LevelS, _hero: L3, good: boolean): FilmShot[] {
-  const {at, yaw} = s, eye = s.v === 'father' ? 1.05 : 1.42, mid = by(at, yaw, 0, eye, 0.4), w = (r: number, y: number, a: number) => by(at, yaw, r, y, a)
+  const {at, yaw} = s, eye = s.v === 'father' ? 1.05 : 1.42, mid = by(at, yaw, 0, eye, 0.4), q = good ? clearSide(s) : 1, w = (r: number, y: number, a: number) => by(at, yaw, r * q, y, a)
   // close on two faces at one height, then up through the heads until they are two among all of them
-  if (good) return [shot(3.6, [w(1.75, eye + 0.12, 0.05), mid, 40], [w(1.6, eye + 0.1, 0.15), mid, 33]), shot(7, [w(2.3, 2.7, -1.6), mid, 46], [w(3.6, 5.4, -4.2), w(0, 1.1, 1.2), 50])]
+  if (good) return [shot(3.6, [w(1.75, eye + 0.12, 0.05), mid, 40], [w(1.6, eye + 0.1, 0.15), mid, 38]), shot(7, [w(2.3, 2.7, -1.6), mid, 46], [w(3.6, 5.4, -4.2), w(0, 1.1, 1.2), 50])]
   return [shot(8, [w(-2.4, 3.1, -2.6), w(0, 1, 0.3), 46], [w(-3.4, 4.4, -4.4), w(0.2, 1.1, 1.4), 44])]
 }
 

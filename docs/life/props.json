@@ -1,15 +1,15 @@
 {
  "before": {
   "object": 9,
-  "act": 327,
+  "act": 328,
   "model": 241,
-  "nothing": 1766
+  "nothing": 1773
  },
  "now": {
-  "object": 1425,
-  "act": 86,
+  "object": 1426,
+  "act": 87,
   "model": 124,
-  "nothing": 708
+  "nothing": 714
  },
  "open": {
   "radio": 35,
@@ -17,11 +17,11 @@
   "ticket": 22,
   "shirt": 28,
   "scarf": 34,
-  "coat": 40,
+  "coat": 41,
   "ball": 20,
   "box": 19,
   "card": 26,
-  "list": 15,
+  "list": 17,
   "banner": 14,
   "key": 11,
   "bag": 13,
@@ -57,6 +57,7 @@
   "envelope": 6,
   "ballot": 2,
   "sheet": 4,
+  "cap": 7,
   "sign": 5,
   "map": 2,
   "sandwich": 5,
@@ -75,7 +76,6 @@
   "bucket": 4,
   "clipping": 4,
   "megaphone": 3,
-  "cap": 4,
   "season-card": 2,
   "cups": 4,
   "wall-phone": 2,

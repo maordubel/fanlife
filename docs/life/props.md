@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-18160 story lines read, 3242 name a thing a hand could hold, in 1208 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2343.
+18253 story lines read, 3252 name a thing a hand could hold, in 1211 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2351.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 1425 (61%) |
-| the mini-game that is about it | 327 | 86 (4%) |
+| an object drawn on the glass | 9 | 1426 (61%) |
+| the mini-game that is about it | 328 | 87 (4%) |
 | a model in the room, or in the street | 241 | 124 (5%) |
-| **nothing, the word alone** | 1766 | **708 (30%)** |
+| **nothing, the word alone** | 1773 | **714 (30%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once.
 
@@ -74,13 +74,13 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 | where | count | why |
 |---|---|---|
-| the words of the mini-games | 259 | A line inside a game names a thing the game is not about (a coat, a ring that fills). The game itself is the picture. |
+| the words of the mini-games | 264 | A line inside a game names a thing the game is not about (a coat, a ring that fills). The game itself is the picture. |
 | missions | 60 | The line is a title, a second thing on a card that already shows one, or a hint. One thing is drawn for each line of a card. |
 | dramas | 30 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes and first meetings | 84 | What he answers after the choice is a line over the street, with no card to put a thing on. |
 | his own voice | 78 | A line over the street or on the card's edge. Words only, by design. |
 | told over a film, the way in, the ending, the plan | 95 | The film, the matchday or the plan's own card is the picture; no thing is drawn beside the words. |
-| the rest | 102 | First-visit lines of a place, clues, givers, tracks: a word on a banner made from text, not from a key. |
+| the rest | 103 | First-visit lines of a place, clues, givers, tracks: a word on a banner made from text, not from a key. |
 
 ### In the missions and the dramas, one by one
 
@@ -185,12 +185,12 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | photo | 103 | 69 | 1 | 8 | 25 |
 | ticket | 101 | 64 | 7 | 8 | 22 |
 | shirt | 101 | 58 | 7 | 8 | 28 |
-| scarf | 89 | 47 | 4 | 4 | 34 |
-| coat | 82 | 38 | · | 4 | 40 |
+| scarf | 90 | 47 | 5 | 4 | 34 |
+| coat | 83 | 38 | · | 4 | 41 |
 | ball | 69 | 35 | 9 | 5 | 20 |
 | box | 67 | 46 | · | 2 | 19 |
 | card | 64 | 33 | 4 | 1 | 26 |
-| list | 61 | 46 | · | · | 15 |
+| list | 63 | 46 | · | · | 17 |
 | banner | 53 | 35 | 3 | 1 | 14 |
 | key | 51 | 38 | · | 2 | 11 |
 | bag | 51 | 29 | 4 | 5 | 13 |
@@ -226,6 +226,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | envelope | 16 | 8 | 1 | 1 | 6 |
 | ballot | 15 | 13 | · | · | 2 |
 | sheet | 15 | 11 | · | · | 4 |
+| cap | 14 | 5 | · | 2 | 7 |
 | sign | 14 | 9 | · | · | 5 |
 | ledger | 13 | 9 | 1 | 3 | · |
 | map | 13 | 10 | · | 1 | 2 |
@@ -245,7 +246,6 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | bucket | 10 | 6 | · | · | 4 |
 | clipping | 10 | 6 | · | · | 4 |
 | megaphone | 10 | 7 | · | · | 3 |
-| cap | 10 | 4 | · | 2 | 4 |
 | season-card | 9 | 7 | · | · | 2 |
 | cups | 9 | 4 | 1 | · | 4 |
 | wall-phone | 9 | 6 | 1 | · | 2 |
@@ -295,4 +295,4 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 ## Words no table knows
 
-None. Every word that stands after an article 12 times or more is a thing in the table or is named in `NOT_A_THING` (props.ts) with what it is.
+After an article, 12 times or more, neither a thing nor named as not one: age (13).

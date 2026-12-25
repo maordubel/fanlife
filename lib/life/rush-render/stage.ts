@@ -100,7 +100,7 @@ import {dressFlow, type FlowDress} from './look/flowStreet'
 import {BESIDE, besideAt, castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type HumanOptions, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {createStreetOutfits, type Worn} from './streetOutfits'
-import {HAND_IDLES, IN_HAND, type Wearer} from '../wardrobe/types'
+import {HAND_IDLES, IN_HAND, type Outfit, type Wearer} from '../wardrobe/types'
 import {wearerOf} from '../wardrobe/pick'
 import {groundFromHit, standY} from './human/footing'
 import {CAST_BOOK} from '@/lib/life/hood/castBook'
@@ -989,7 +989,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   /** the knitted scarf goes on when the set has nothing at the neck already */
   const scarfWith = (w: Worn | null, on: boolean) => w ? w.outfit!.scarf || on && !w.outfit!.pieces.some(p => /^(scarf|neckerchief|mask|lanyard|camera|whistle|headphones|sling|chest|drum)/.test(p.id)) ? scarfOf : null : on ? scarfOf : null
   /** the people a scene brings (the gate, the torches, the pitch, a film's child): each has his own line in the wardrobe too, and changes with the years */
+  /** clothes with nothing on them: somebody a game brings who may wear nobody's colour */
+  const plainWear = (id: string, cut: 'bomber' | 'hoodie', a: string, b: string): Outfit => ({id: `plain-${id}`, key: `plain-${cut}-${a}`, top: {cut, a, b, c: b, long: true}, kit: null, bottom: {cut: 'jeans', a: '#2b2f38', b: '#2b2f38'}, shoes: null, pieces: [], hat: false, scarf: false})
   const sceneFig = (who: string, cast: CastId, o: HumanOptions, old: () => THREE.Group, fits: Wearer = 'man') => {
+    if (o.outfit) return troupe!.make(cast, o, old) // what he wears was said by whoever brought him
     const ask = {who, seed: 1, fits, fan: false}, w = outfits!.of(ask), f = troupe!.make(cast, w ? {...o, steward: false, ...w, scarf: scarfWith(w, !!o.scarf)} : o, old)
     outfits!.on(f, ask, w); return f
   }
@@ -2172,6 +2175,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (troupe && !named.has('elder') && wa.cast.some(c => c.who === 'elder')) { const g = sceneFig('barry', BARRY.body, {top: bannedColour(BARRY.top!, skin) ? '#5d5a52' : BARRY.top!, pants: '#33363d', hair: BARRY.hair, height: BARRY.height, face: 'barry', scarf: null, pack: false, rank: 1, seed: 91}, () => figOf({kit: false, top: '#5d5a52', longSleeves: true, pants: '#33363d', hair: '#aea7a0', hairStyle: 'short', skinTone: SKIN_TONES[2]}), 'elder'); scene.add(g); named.set('elder', g); watchers.push(g); troupe.wear(g, storyLook('elder', 32, spec.skin, lookRows)) }
       // the big one on the second roof (acts3d/roof.ts): fourteen, a coat that was somebody else's first
       if (troupe && !named.has('big') && wa.cast.some(c => c.who === 'big')) { const g = sceneFig('big', castFor({teen: true}), {top: '#46525c', pants: '#2b2f38', height: 1.66, scarf: null, pack: false, rank: 1, seed: 77, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#46525c', longSleeves: true, pants: '#2b2f38', hair: HAIR[1], hairStyle: 'short', skinTone: SKIN_TONES[2]})); scene.add(g); named.set('big', g); watchers.push(g) }
+      // the man on the other side of the square, in a jacket of nobody's colour, and twenty years later three across a gate: sixteen, in hoodies (acts3d/square.ts)
+      if (troupe && !named.has('opposite') && wa.cast.some(c => c.who === 'opposite')) { const g = sceneFig('opposite', castFor({female: false, pick: 5}), {top: '#3b4149', pants: '#23272f', height: 1.8, scarf: null, pack: false, rank: 1, seed: 63, drop: ['Acc_glasses_round', 'Acc_beanie', 'Acc_cap_flat'], outfit: plainWear('opposite', 'bomber', '#3b4149', '#262a31')}, () => figOf({kit: false, top: '#3b4149', longSleeves: true, pants: '#23272f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[2]})); g.userData.whole = true; scene.add(g); named.set('opposite', g); watchers.push(g) }
+      for (const c of wa.cast) if (troupe && c.who.startsWith('teen:') && !named.has(c.who)) { const i = Number(c.who.slice(5)), top = ['#4b5a66', '#5a5148', '#3d4a50'][i % 3]!, g = sceneFig(c.who, castFor({teen: true}), {top, pants: '#2b2f38', hair: HAIR[i % 3], skin: SKIN_TONES[(i * 2) % 3], height: 1.69 + 0.03 * ((i * 2) % 3), scarf: null, pack: false, rank: 1, seed: 71 + i, drop: ['Acc_glasses_round', 'Acc_beanie', 'Acc_cap_flat'], outfit: plainWear(c.who, 'hoodie', top, '#2b2f38')}, () => figOf({kit: false, top, longSleeves: true, pants: '#2b2f38', hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[(i * 2) % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // the men on the pitch (acts3d/ballback.ts): three in the club's colour, two in nobody's
       for (const c of wa.cast) if (troupe && c.who.startsWith('man:') && !named.has(c.who)) { const i = Number(c.who.slice(4)), ours = i < 3, g = sceneFig(c.who, castFor({female: false, grey: false, heavy: false, pick: 2 + i}), {top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', height: 1.77 + 0.03 * (i % 3), scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round']}, () => figOf({kit: ours, top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // the yard's other boys (acts3d/moves.ts): his own age whatever it is, in nobody's colours

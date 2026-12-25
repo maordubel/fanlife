@@ -238,11 +238,11 @@ import {TEEN_WALL} from '@/lib/life/hood/story/tracks/wall'
 import {ActCard} from './ActCard'
 import {ActWorld} from './acts3d/ActWorld'
 import {FLARE_AGE, GATE_FLARE} from '@/lib/life/hood/acts3d/frisk'
-import {ultraTalk, ACT_FROM, ULTRAS, broughtTo, ultraAsk, ultraDone, ultraEffects, ultraOf, ultraV, withUltra, type UltraJob} from '@/lib/life/hood/story/ultras'
+import {ultraTalk, ACT_FROM, ULTRAS, broughtTo, ultraAsk, ultraDone, ultraFirst, ultraEffects, ultraOf, ultraV, withUltra, type UltraJob} from '@/lib/life/hood/story/ultras'
 import {trackOf} from '@/lib/life/hood/acts3d/film'
 import {anchorFor, anchorInCity, def3d, isInWorld, setOf, toLocal, type ArenaFrame} from '@/lib/life/hood/acts3d'
 import {actVariant, type ActId} from '@/lib/life/hood/story/script'
-import {ASKED, CALL_NO, CALL_YES, HERE, asksHim, callEffects, callScript, endCall, leadsIt, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
+import {OWED, owed, owedCall, turnAct, ASKED, CALL_NO, CALL_YES, HERE, asksHim, callEffects, callScript, endCall, leadsIt, standingFor, tonightEffects} from '@/lib/life/hood/story/call'
 import {freshAct, RECENT, recentOf, withRecent} from '@/lib/life/hood/story/fresh-act'
 import {gameAfterTalk, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
@@ -726,7 +726,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // what his hands held in the life before never comes into this one (audit 21.12.2026: Quit → Continue reopened the old
     // act and wrote its keys; Try again on the bus kept riding over the restored place). The album claims stay: they are the account's.
     window.clearTimeout(timers.current.act); window.clearTimeout(timers.current.bridge); filmWait.current = []
-    setAct(null); callRef.current = null; freeAt.current = 0; turnOpen.current = false; turnAgain.current = 0; tonightRef.current = false; dramaActRef.current = null; dramaRef.current = null; sayRef.current = null
+    setAct(null); callRef.current = null; freeAt.current = 0; askAt.current = 0; putRef.current = ''; turnOpen.current = false; turnAgain.current = 0; tonightRef.current = false; dramaActRef.current = null; dramaRef.current = null; sayRef.current = null
     busRef.current = null; stageRef.current?.setBusRide?.(null); setBusView(null); setBusPick(null); if (carRef.current) carRef.current = {car: {...carRef.current.car, v: 0}, driving: false}
     gameRef.current = null; setGameOn(false); chantRef.current = null; setChanting(false); breadRef.current = null
     cineRef.current = false; setCine(null); afterCine.current = null
@@ -755,6 +755,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const way = missionById(st!.state.open!.id)?.approaches.find(x => x.id === st!.state.open!.approach), from = savedLayout(s)
       run.sim.step = loadStep(s.step, plan.job.from, plan.job.steps, k => way ? mapStep(way, from, k) : k)
       keepOff(run, sl, p)
+      // the page was closed while a game was being asked or played: the same question waits for him (call.ts → owedCall)
+      const o = owedCall(p.state, p.plan); if (o) callRef.current = {act: o.act, mission: o.mission, asked: false, at: run.sim.t + 2.5}
     } else { run.job = 'idle'; syncOffers(run, sl, p) }
     const closed = homesShut({age: p.state.age, flags: p.state.flags, mission: p.state.open?.id ?? null}); outOfShut(run, closed)
     setJobState(run.job); setObjIx(openStep(run)); { const to = s.waypoint && closed.has(s.waypoint) ? null : s.waypoint; setWaypoint(to); waypointRef.current = to } setWear(s.wear); wearRef.current = s.wear
@@ -928,8 +930,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const qaV = useRef<string | undefined>(undefined)
   const callFor = useCallback((asked: ActId, mission: string) => { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/')
     // never the game he has just played, wherever his own order has led him (story/fresh-act.ts)
-    const act = freshAct(asked, missionById(mission), mid === mission ? ap : undefined, recentOf(pl.state.flags)); setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [RECENT]: withRecent(pl.state.flags, act)}}})
-    callRef.current = {act, mission, asked: false, at: (runRef.current?.sim.t ?? 0) + 0.6}; const d = def3d(act); if (d) stageRef.current?.actSoon?.(d.kind) }, [])
+    const act = freshAct(asked, missionById(mission), mid === mission ? ap : undefined, recentOf(pl.state.flags)); setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [RECENT]: withRecent(pl.state.flags, act), [OWED]: owed(mission, act)}}}); window.setTimeout(() => persist(), 0)
+    callRef.current = {act, mission, asked: false, at: (runRef.current?.sim.t ?? 0) + 0.6}; const d = def3d(act); if (d) stageRef.current?.actSoon?.(d.kind) }, [persist, setPlay])
   /** the mission an act was opened under: it is written there even when the mission ends in the frame the act does (audit 21.12.2026) */
   const actMission = useRef<string | null>(null)
   // the cards on the table are the album's own: who he is missing this year, and what he holds (swapDeck.ts)
@@ -1411,6 +1413,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const afterwardRef = useRef<() => void>(() => {})
   /** the street's time since which nothing is asked of him or played: a held turn comes a breath after the game */
   const freeAt = useRef(0)
+  /** when the one who gave him the way may put his own question (story/ultras.ts → ultraFirst), and the one already put: a question he walked away from waits until he talks to him */
+  const askAt = useRef(0), putRef = useRef('')
   /** the turn is open on the glass; and, when he left it unanswered, when it is put to him again */
   const turnOpen = useRef(false), turnAgain = useRef(0)
   /** the open mission's own game is being asked or played (story/play.ts → missionWaits) */
@@ -1697,7 +1701,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     { const u = ultraOf(s.effect)
       if (u) { const st = playRef.current.state, mission = playRef.current.plan?.split('/')[0] ?? ''
         setPlay({...playRef.current, state: applyEffects(st, ultraEffects({job: u.job, mission, yes: u.yes, state: st})).state})
-        if (u.yes) { ultraRef.current = {job: u.job, v: ultraV(u.job, st.age, flaresAllowed(club.id, yearOf(club.born, st.age)))}; setTalk(null); go({t: 'talkEnd'}); setAct(ULTRAS[u.job].act) } else if (s.node) setTalk({...talk, id: s.node.id}); else endTalk()
+        if (u.yes) { ultraRef.current = {job: u.job, v: ultraV(u.job, st.age, flaresAllowed(club.id, yearOf(club.born, st.age)))}; setTalk(null); go({t: 'talkEnd'}); setPlay({...playRef.current, state: {...playRef.current.state, flags: {...playRef.current.state.flags, [RECENT]: withRecent(playRef.current.state.flags, ULTRAS[u.job].act)}}}); setAct(ULTRAS[u.job].act) } else if (s.node) setTalk({...talk, id: s.node.id}); else endTalk()
         window.setTimeout(persist, 0); return } }
     if (s.effect === 'hood:slip') { setTalk(null); go({t: 'open', to: 'slip'}); return }
     if (s.effect === 'hood:table') { setTalk(null); go({t: 'talkEnd'}); setTableOn(true); return }
@@ -1729,6 +1733,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (holdRef.current && !holdAfter(a, holdRef.current)) { holdRef.current = null; matchEnd.current = null; pendingDone.current = false; outSince.current = null; setMatchMin(null) } }
     // the table sat at for the first time: it opens at once
     if (s.effect && /^story:heist:.+:table$/.test(s.effect) && out.play !== before) window.setTimeout(() => setTableOn(true), 0)
+    // an answer that is itself the going: he said he would look for them, and he is looking (call.ts → turnAct)
+    { const ta = !s.node && out.play !== before ? turnAct(before.plan?.split('/')[0], s.effect) : null
+      if (ta) { turnOpen.current = false; const p = playRef.current; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [RECENT]: withRecent(p.state.flags, ta)}}}); setTalk(null); go({t: 'talkEnd'}); setAct(ta); window.setTimeout(persist, 0); return } }
     // one save per accept: endTalk saves when the talk ends here; a talk that goes on saves once, deferred
     if (s.node) { setTalk({...talk, id: s.node.id}); if (dirty) window.setTimeout(persist, 0) } else endTalk()
   }, [discoverCity,talk, endTalk, sl, setPlay, showBanner, w, persist, showNotes, cue, cinemaAccept])
@@ -2433,6 +2440,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the lads' view still owed after a reload (title-night.ts → viewOwed): beside him again, and the line again
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current) { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid === TITLE_NIGHT ? missionById(mid) : null, vl = viewOwed(pl.state.flags, mm, ap)
           if (mm && vl) { const by = besideNow(mm, ap, {met: true, held: false, over: false}); besideRef.current = stayBeside(besideRef.current, run, by, 0); if (by) openTalkRef.current(by, vl) } }
+        // whoever gave him the way has one more thing to ask, and says it himself while they still stand together (story/ultras.ts)
+        if (fno % 10 === 5) { if (scr !== 'playing' || shellRef.current.screen !== 'playing' || filmRef.current || actOpen.current || cineRef.current || callRef.current) askAt.current = sim.t + 1
+          else if (sim.t > askAt.current && !holdRef.current && level.hood?.city && !askedOrPlaying() && !dueNow(run, playRef.current)) { const st = playRef.current.state, [mid = '', way = ''] = (playRef.current.plan ?? '').split('/'), m = missionById(mid), p = m ? stage?.personAt(m.giver) ?? null : null
+            const j = m && p && Math.hypot(p.x - sim.x, p.z - sim.z) < 9 ? ultraFirst({id: mid, way, giver: m.giver, state: st, flares: flaresAllowed(club.id, yearOf(club.born, st.age)), recent: recentOf(st.flags)}) : null
+            if (j && putRef.current !== `${mid}:${j}`) { putRef.current = `${mid}:${j}`; stageRef.current?.actSoon?.(def3d(ULTRAS[j].act).kind); openScript(ultraTalk(j)) } } }
         // THE CALL (story/call.ts): the moment of the game has come; the one who gives the mission asks him, or the moment itself does when he is not beside him
         if (fno % 10 === 5 && scr === 'playing' && shellRef.current.screen === 'playing' && !filmRef.current && !actOpen.current && !cineRef.current) {
           const cl = callRef.current, st = playRef.current.state, left = !cl ? turnAgain.current : cl.mission && cl.again && !cl.asked ? cl.at : 0, tg = left && sim.t > left - 10 ? stepTarget(run.level, sim) : null
@@ -2603,7 +2615,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const mp: MusicPlace = musicPlace({inHome: !!h?.home && roomAt(h.home, sim.x, sim.z) !== null, inSchool: !!h?.yard && (inYard(h.yard, sim.x, sim.z) || schoolRoomAt(h.yard, sim.x, sim.z) !== null), inStand: !!h?.stand && (inStand(h.stand, sim.x, sim.z) || atBarrier(h.stand, sim.x, sim.z)), nearKiosk: atPlaceRef.current === 'kiosk'})
         const mu = direct({act: arenaRef.current ? trackOf(arenaRef.current.act) : null, place: mp, town: townOfClub(club.id), clock: clockRef.current, dayIx: dayIndex(ps.week, ps.day), matchday: ps.day === 6, mood: open ? moodOf({id: open.id, challenge: feelRef.current.ch?.c.kind ?? null}) : null, talking: scr === 'dialogue', moment: musicMoment(scr, !!dramaRef.current, endOpenRef.current), film: !!filmRef.current, crowd: Math.min(1, (sc.ground?.level ?? 0) * 2), covered: isFull(scr) || isCrane(scr), volume: musicVol.current, quiet: reducedRef.current})
         // (a film cut to a track of the owner's plays it itself, below, on every frame)
-        if (!(filmRef.current && !filmRef.current.reveal && filmHasScore(filmRef.current.id))) { /* an act that asks for no sound at all (airOf level 0) stops the music inside the note */ const cut = arenaRef.current?.air?.level === 0; snd?.music(mu.track, cut ? 0 : mu.level, cut ? 0.06 : mu.fade) }
+        if (!(filmRef.current && !filmRef.current.reveal && filmHasScore(filmRef.current.id))) { /* an act that asks for no sound at all (airOf level 0) stops the music inside the note */ const cut = arenaRef.current?.air?.level === 0 || !!arenaRef.current?.air?.dry; snd?.music(mu.track, cut ? 0 : mu.level, cut ? 0.06 : mu.fade) }
         surface = sc.floor
       }
       if (snd && playing && stepGap > 0) { stepIn -= real; if (stepIn <= 0) { stepIn = stepGap; snd.setSurface(surface); snd.play('step') } } else stepIn = 0.1

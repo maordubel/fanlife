@@ -14,6 +14,7 @@ import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {CORE, expired, heldBy, isCore, isLocal} from './order'
 import {keptFlag, metFlag} from './title-night'
+import {OWED} from './call'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
 export type {StoryEvent, StoryState}
 
@@ -116,6 +117,8 @@ export function accept(state: StoryState, missionId: string, approachId: string)
   if (!o) throw new Error(`STORY_NOT_OFFERED: ${missionId}`)
   if (!o.approaches.some(a => a.id === approachId)) throw new Error(`STORY_APPROACH: ${missionId}.${approachId}`)
   const open = {id: missionId, approach: approachId}
+  // the game an earlier mission still owed him is not this one's (call.ts → owedCall)
+  if (state.flags[OWED] !== undefined) { const {[OWED]: _, ...flags} = state.flags; state = {...state, flags} }
   // a job of the week is done again: its game is played again (the last time's grade would say it had already been)
   if (o.mission.kind === 'standing' && state.flags[`act:${missionId}`] !== undefined) { const flags = {...state.flags}; delete flags[`act:${missionId}`]; return {...state, flags, open} }
   return {...state, open}

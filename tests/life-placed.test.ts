@@ -13,6 +13,10 @@ import {MISSIONS, missionById, newLife, stepsOf} from '@/lib/life/hood/story/dir
 import {dueNow, missionWaits, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
+import {readFileSync} from 'node:fs'
+import {ULTRAS} from '@/lib/life/hood/story/ultras'
+import {actVariant} from '@/lib/life/hood/story/script'
+import {TURN_ACTS, turnAct} from '@/lib/life/hood/story/call'
 import {IN_FULL, IN_FULL_AT, TURN_ON_THE_WAY, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 
@@ -40,6 +44,10 @@ describe('the six have a place in the story', () => {
       'no-ticket/fence': 'truth cover',
       // he rode it: what he says about it at work is the turn
       'the-only-bus/board': 'truth excuse silence',
+      // under the coats in the wave of the goal; whether he tells it is the turn
+      'md08-goal/crowd': 'did-you quiet',
+      // back to his step after the break; what he says about being late is the turn
+      'md12-back/wait': 'kept-it no-matter',
       // through the crowd to the bay; which bus he takes there is the turn
       'm10-rival-bus/crowd': 'board refuse fare',
       'the-new-gate/a-piece-of-the-old': 'a-new-step where-dad-stands',
@@ -48,6 +56,21 @@ describe('the six have a place in the story', () => {
       // one more evening of three chairs; what he does about the three he missed is the turn
       'life-three-chairs/the-chairs': 'company acknowledge continue',
     })
+  })
+  /** the six and the two minutes, version by version: what no way, no answer and no big night opens is said in the open debts, and nothing else is */
+  it('a version nobody opens yet is written down as waiting for its chapter', () => {
+    const ALL: Record<string, readonly string[]> = {'eye-level': ['father', 'third'], 'hold-tongue': ['kitchen', 'board', 'dad', 'ofir', 'scarf'], 'straight-face': ['bus', 'awake', 'bluff'], 'three-windows': ['three', 'four', 'night', 'week', 'row'], 'turn-and-take': ['down', 'up', 'leak'], 'run-for-it': ['ball', 'yards', 'their-street', 'catch', 'market', 'bait', 'crowd', 'sound', 'retell'], 'through-crowd': ['legs', 'rows', 'against'], 'two-minutes': ['quiet', 'line']}
+    const open = new Set<string>(), add = (act: string, v?: string) => { if (ALL[act]) open.add(`${act}/${v ?? ALL[act]![0]}`) }
+    for (const m of MISSIONS) for (const a of m.approaches) { const w = wayAct(m, a.id); if (w) add(w.act, actVariant(m.id, w.act) ?? wayActVariant(m, a.id, w.act)) }
+    for (const a of Object.values(TURN_ACTS)) add(a); for (const u of Object.values(ULTRAS)) add(u.act, u.v)
+    const waits = Object.entries(ALL).flatMap(([a, vs]) => vs.map(v => `${a}/${v}`)).filter(k => !open.has(k))
+    const row = readFileSync('docs/life/open-debts.md', 'utf8').split('\n').find(l => l.includes('no chapter opens them yet'))!, cell = row.split('|')[2]!.split('. Each was')[0]!
+    const said = cell.split(';').flatMap(part => { const [, act = '', one, rest = ''] = /`([a-z-]+)(?:\/([a-z-]+))?`\s*(.*)/.exec(part) ?? []; return one ? [`${act}/${one}`] : rest.split(',').map(v => `${act}/${v.trim()}`) })
+    expect(said.sort()).toEqual(waits.sort()); expect(row).toContain('Twenty-one'); expect(waits).toHaveLength(21)
+  })
+  it('looking for the little one opens on the answer that says so, on the night the script says it', () => {
+    for (const k of Object.keys(TURN_ACTS)) { const [m, c] = k.split('/') as [string, string]; expect(missionById(m)!.complication!.choices.some(x => x.id === c), k).toBe(true); expect(turnAct(m, `story:answer:${c}`)).toBe('eye-level') }
+    expect(turnAct('the-steps', 'story:answer:lift-them')).toBeNull(); expect(STORY_WORDS['story.m.nobody-went-home.c' as never] as string).toMatch(/the little one isn’t there/)
   })
   it('he is through the gap before he is under the stand, and the usher lets him pass without a ticket in his hand', () => {
     const m = missionById('no-ticket')!, at = wayAct(m, 'fence')!.at, steps = m.approaches.find(x => x.id === 'fence')!.steps

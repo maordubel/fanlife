@@ -20,7 +20,8 @@ import {crowdMaterial, crowdOf, loadSet, painted, peopleOf, type SetId} from './
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type UltraKind = 'sneak' | 'convoy' | 'march' | 'wake'
 export const isUltra = (k: string): k is UltraKind => k === 'sneak' || k === 'convoy' || k === 'march' || k === 'wake'
-export type Grip = (who: string, side: 'l' | 'r', at: THREE.Vector3, axis: THREE.Vector3) => boolean
+/** where a hand has something (`h`: where a hat sits on a head) */
+export type Grip = (who: string, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3) => boolean
 /** the bench these sets are built on: the matchday's four (matchday.ts) are built on the same one */
 export type Bench = {
   /** the one finish (film.ts): grounds, contact, a wall, a rope, a net, the paint an hour leaves */

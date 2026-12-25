@@ -33,9 +33,11 @@ export const callGroup = (act: string): CallGroup => { const g = GROUP[act], f =
 export const callKey = (act: string, lead = false): string => (lead ? 'story.call.lead' : OWN_CALL.has(act) ? `story.call.act.${act}` : `story.call.${callGroup(act)}`)
 /** the games a life plays most are asked in two ways; which one belongs to the mission, so a scene always asks the same.
  *  Neither of the two says he did it before: the mission picks, and it may well be the first time */
+/** a street that comes at him is not a wall of backs: this one is asked the way it is */
+const ASKS_SECOND: ReadonlySet<string> = new Set(['m10-rival-bus'])
 export const askKey = (act: string, mission?: string | null, lead = false): string => {
   let h = 0; for (const c of mission ?? '') h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return `${callKey(act, lead)}.ask${!lead && OWN_TWICE.has(act) && h % 2 ? '2' : ''}`
+  return `${callKey(act, lead)}.ask${!lead && OWN_TWICE.has(act) && (h % 2 || ASKS_SECOND.has(mission ?? '')) ? '2' : ''}`
 }
 
 export const callFlag = (mission: string) => `call:${mission}`, noFlag = (who: string) => `call-no:${who}`
@@ -57,6 +59,14 @@ export function callScript(o: {act: ActId; who: PersonId; state: S; here: boolea
     ask: said('ask', ask, {choices}), left: said('left', `${k}.left`, {speaker: 'n', next: null}),
   }}
 }
+/**
+ * The game that is being asked or played is kept in the save until it is answered (open-debts.md): a page closed in the
+ * middle of it finds the same question waiting. `act:<mission>` is written by a game that was played and by a no, so
+ * whatever is still unwritten is still owed.
+ */
+export const OWED = 'call:open'
+export const owed = (mission: string, act: string): string => `${mission}|${act}`
+export const owedCall = (s: S, plan: string | null | undefined): {mission: string; act: ActId} | null => { const m = /^([^|]+)\|(.+)$/.exec(String(s.flags[OWED] ?? '')), mission = m?.[1]; return m && mission && plan?.split('/')[0] === mission && s.flags[`act:${mission}`] === undefined ? {mission, act: m[2] as ActId} : null }
 /** what his answer leaves in the life at once (how well he then does it is the act's own) */
 export function callEffects(o: {mission: string; act: ActId; who: PersonId; yes: boolean; state: S}): Effect[] {
   const g = callGroup(o.act), own = {flag: callFlag(o.mission), v: o.yes ? 'yes' : 'no'}
@@ -100,3 +110,10 @@ export const tonightEffects = (s: S, yes: boolean): Effect[] => {
 /** does he lead in this act, or is he one of the row? The end is led only by the one it asked (or where the book itself hands it to him) */
 export const leadsIt = (o: {plan: string | null; drama: string | null; tonight: boolean; flags: S['flags']}): boolean =>
   o.tonight || !!o.drama?.startsWith('gx-end') || o.plan === 'f31-chosen/lead' || roleOf(o.flags) === 'leads'
+
+/**
+ * An answer that is itself the going: "Find them and lift them up" is not followed by another question, it is followed by the
+ * looking (acts3d/level.ts). `<mission>/<answer>`: the game that opens as he says it.
+ */
+export const TURN_ACTS: Readonly<Record<string, ActId>> = {'nobody-went-home/lift-them': 'eye-level' as unknown as ActId, 'nobody-went-home/the-old-crew': 'eye-level' as unknown as ActId}
+export const turnAct = (mission: string | null | undefined, effect: string | null | undefined): ActId | null => { const m = /^story:answer:(.+)$/.exec(effect ?? ''); return m && mission ? TURN_ACTS[`${mission}/${m[1]}`] ?? null : null }

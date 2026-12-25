@@ -46,7 +46,7 @@ export const ACT_SHOWS: Readonly<Record<string, readonly string[]>> = {
   // built in the 3D scene of the game (lib/life/rush-render/acts: ultras.ts, roof.ts, panes.ts and those named below)
   'raid-slip': ['torch'], sneak: ['torch'], 'march-walk': ['drum', 'flag', 'flare'], march: ['drum', 'flag', 'flare'], 'derby-eve': ['drum'], wake: ['drum'], 'roof-run': ['ladder'], roof: ['ladder'], 'three-windows': ['phone', 'mobile', 'banner', 'pot'], three: ['phone', 'mobile', 'banner', 'pot'], panes: ['phone', 'mobile', 'banner', 'pot'],
   // (throng.ts, flight.ts, turn.ts, hush.ts: his father's bag among the legs, the bag in the market, the tin for what fell, the beam and the ball under the stand)
-  'through-crowd': ['bag', 'scarf', 'newspaper'], throng: ['bag', 'scarf', 'newspaper'], 'run-for-it': ['bag', 'drum'], flight: ['bag', 'drum'], 'turn-and-take': ['tin'], turn: ['tin'], 'hold-tongue': ['torch', 'ball'], hush: ['torch', 'ball'],
+  'through-crowd': ['bag', 'scarf', 'newspaper'], throng: ['bag', 'scarf', 'newspaper'], 'two-minutes': ['scarf'], square: ['scarf'], 'run-for-it': ['bag', 'drum'], flight: ['bag', 'drum'], 'turn-and-take': ['tin'], turn: ['tin'], 'hold-tongue': ['torch', 'ball'], hush: ['torch', 'ball'],
 }
 /** the picture as it was before 24.12.2026: five small signs a written beat could hold out, four painted things in the bag, his shirt */
 const BEFORE = {keeps: new Set(['box', 'album', 'ticket', 'shirt']), items: new Set(['battery', 'paper', 'ticket', 'sticker'])}

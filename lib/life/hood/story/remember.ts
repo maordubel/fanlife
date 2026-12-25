@@ -229,6 +229,11 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'their-first', when: on('crew:day:eve'), key: 'story.mem.ultra.eve'},
   {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'quiet'), key: 'story.mem.ultra.raid.quiet'},
   {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'chased'), key: 'story.mem.ultra.raid.chased'},
+  // the square at night, and the boys at the gate (acts3d/square.ts): said once, and never as a medal
+  {mission: 'r-ter-s3', when: is('script:two-minutes:end', 'home'), key: 'story.mem.ultra.square.home'},
+  {mission: 'r-ter-s3', when: s => s.flags['square:listed'] === true, key: 'story.mem.ultra.square.listed'},
+  {mission: 'r-ter-s3', when: on('square:stayed'), key: 'story.mem.ultra.square.stayed'},
+  {mission: 'f27-favour', when: on('square:line'), key: 'story.mem.ultra.square.line'},
   // his display (story/display.ts): the cloth, the cards, the paper, the megaphone
   {mission: 'the-end', when: is('act:cloth-roll:out', 'clean'), key: 'story.mem.display.cloth'},
   {mission: 'their-first', when: on('crew:mosaic'), key: 'story.mem.display.mosaic'},

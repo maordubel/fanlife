@@ -26,16 +26,18 @@ import {BALL_BACK} from '../acts3d/ballback'
 import {SHELTER_SHIFT} from '../acts3d/shelter'
 import {ONE_TAXI} from '../acts3d/cab'
 import {BUS_LIST} from '../acts3d/bus'
+import {SQUARE_ID} from '../acts3d/square'
 import {STANDING, TIRED_OF_ASKING, asksHim, noFlag} from './call'
 
 type S = Pick<StoryState, 'flags' | 'age'>
 const num = (v: unknown): number => Number(v ?? 0) || 0
-export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve', 'press', 'display', 'swap', 'bar', 'cup', 'till', 'ball', 'gate', 'shelter', 'max', 'cab', 'bus'] as const
+export const ULTRA_JOBS = ['dad', 'gear', 'friend', 'march', 'pyro', 'convoy', 'market', 'eve', 'press', 'display', 'swap', 'bar', 'cup', 'till', 'ball', 'gate', 'shelter', 'max', 'cab', 'bus', 'square', 'line'] as const
 export type UltraJob = (typeof ULTRA_JOBS)[number]
 type Job = {act: ActId; v?: string; ages: readonly [number, number]; who: PersonId; /** burned only where and when terraces burned them */ fire?: true; /** asked only of whoever has this behind him */ after?: string; ways: readonly string[]}
 
-/** what is not the end's business: his standing up there does not come from a dog or a sticker */
-export const QUIET: readonly UltraJob[] = ['dad', 'swap', 'bar', 'till', 'gate', 'shelter', 'max', 'cab', 'bus']
+/** what is not the end's business: his standing up there does not come from a dog or a sticker; and a night on the square
+ *  is a price, never a prize (rule life-hooligan-life) */
+export const QUIET: readonly UltraJob[] = ['dad', 'swap', 'bar', 'till', 'gate', 'shelter', 'max', 'cab', 'bus', 'square', 'line']
 /** a third of what went through the tin is his, and never more than a good evening's */
 export const PAY_MOST = 24
 
@@ -70,18 +72,28 @@ export const ULTRAS: Readonly<Record<UltraJob, Job>> = {
   cab: {act: ONE_TAXI, v: 'pool', ages: [17, 40], who: 'mate', ways: ['midweek-game', 'bio-away/the-fare', 'f16-bigger/trip']},
   // the bus of an ordinary away: its belly, then its door (acts3d/bus.ts)
   bus: {act: BUS_LIST, ages: [19, 60], who: 'mate', ways: ['away-exits', 'travel-last-rider', 'away-other-table']},
+  // the square at night, and the row of boys at the gate twenty years after it (acts3d/square.ts): only who walked out is asked
+  square: {act: SQUARE_ID as ActId, v: 'quiet', ages: [18, 60], who: 'neighbour', ways: ['r-ter-s2']},
+  line: {act: SQUARE_ID as ActId, v: 'line', ages: [40, 60], who: 'mate', after: 'square:walked', ways: ['f26-one-evening/come', 'f26-one-evening/after']},
   eve: {act: DERBY_EVE, ages: [18, 60], who: 'mate', ways: ['m10-rival-bus', 'their-banner/the-decoy', 'intl-scarf']},
 }
 /** never before these years, whoever opens it */
-export const ACT_FROM: Readonly<Record<string, number>> = {[STOREROOM]: 18, [CONVOY_RIDE]: 18, [DERBY_EVE]: 18}
+export const ACT_FROM: Readonly<Record<string, number>> = {[STOREROOM]: 18, [CONVOY_RIDE]: 18, [DERBY_EVE]: 18, [SQUARE_ID]: 18}
 export const askedFlag = (mission: string) => `ultra:${mission}`
 
+/** he was asked for this once in his life: after that it is asked only when he stops to talk */
+export const jobFlag = (j: UltraJob) => `ultra:job:${j}`
 export type UltraOf = {id: string; way: string; giver: string; state: S; /** this club, this year (`cine/films.ts`) */ flares: boolean}
 /** what he is asked for on this mission, once: null when there is nothing true here, or nobody asks him any more */
 export function ultraAsk(o: UltraOf): UltraJob | null {
   const {age, flags} = o.state
   if (flags[askedFlag(o.id)] || !asksHim(o.state, o.giver)) return null
   return ULTRA_JOBS.find(j => { const u = ULTRAS[j]; return u.who === o.giver && age >= u.ages[0] && age <= u.ages[1] && (!u.fire || o.flares) && (!u.after || !!flags[u.after]) && !(j === 'shelter' && flags['crew:day:care']) && !(j === 'max' && flags['shelter:max']) && u.ways.some(w => w === o.id || w === `${o.id}/${o.way}`) }) ?? null
+}
+/** what whoever gave him the way says next without being spoken to: the first time in his life, and never the game he has just played */
+export function ultraFirst(o: UltraOf & {recent: readonly string[]}): UltraJob | null {
+  const j = ultraAsk(o)
+  return j && !o.state.flags[jobFlag(j)] && !o.recent.includes(ULTRAS[j].act) ? j : null
 }
 /** how it is played: the walk up is lit by a grown man, where they are lit */
 export const ultraV = (j: UltraJob, age: number, flares: boolean): string | undefined => (j === 'march' && age >= FIRE_AGE && flares ? 'fire' : ULTRAS[j].v)
@@ -99,8 +111,13 @@ export function withUltra(script: TalkScript, j: UltraJob): TalkScript {
 export const ultraTalk = (j: UltraJob): TalkScript => { const t = withUltra({who: ULTRAS[j].who as TalkScript['who'], start: 'end', nodes: {}}, j); t.nodes['ultra-left']!.next = null; return t }
 /** the answer itself, whatever comes of it */
 export function ultraEffects(o: {job: UltraJob; mission: string; yes: boolean; state: S}): Effect[] {
+  return [{flag: jobFlag(o.job), v: true}, ...answer(o)]
+}
+function answer(o: {job: UltraJob; mission: string; yes: boolean; state: S}): Effect[] {
   const who = ULTRAS[o.job].who, said: Effect = {flag: askedFlag(o.mission), v: o.yes ? 'yes' : 'no'}
   if (o.yes) return [said, {flag: noFlag(who), v: 0}]
+  // it happens without him: somebody else walked out there (story/remember.ts)
+  if (o.job === 'square') return [said, {flag: 'square:stayed', v: true}]
   // his father only holds out a hand: a boy who is shy today loses nothing with him
   return o.job === 'dad' || who === 'neighbour' ? [said] : [said, {bond: who, n: -1}, {flag: noFlag(who), v: Math.min(TIRED_OF_ASKING, num(o.state.flags[noFlag(who)]) + 1)}]
 }
