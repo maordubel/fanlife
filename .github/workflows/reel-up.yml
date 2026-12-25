@@ -9,8 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sfL -o reel-life-reveal.mp4 https://raw.githubusercontent.com/maordubel/fanlife/yt-up/story-films/reel-life-reveal.mp4
-          ls -la reel-life-reveal.mp4
+          B=https://raw.githubusercontent.com/maordubel/fanlife/yt-up/story-films
+          curl -sfL -o reel-life-reveal.mp4 $B/reel-life-reveal.mp4
           gh release upload social-reels reel-life-reveal.mp4 --clobber -R ${{ github.repository }}
+          for i in 1 2 3 4 5 6; do curl -sfL -o lifecar-$i.png $B/lifecar-$i.png; done
+          curl -sfL -o lifecover-1.jpg $B/f_1.jpg
+          gh release upload social-pictures lifecar-1.png lifecar-2.png lifecar-3.png lifecar-4.png lifecar-5.png lifecar-6.png lifecover-1.jpg --clobber -R ${{ github.repository }}
+          ls -la
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
