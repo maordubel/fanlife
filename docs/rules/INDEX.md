@@ -428,4 +428,6 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-phone-card](life-phone-card.md) · LIFE: a phone holds on its graphics card only what is round him; the rest is put down and goes up again before it is seen (25.12.2026)
 - [life-one-head](life-one-head.md) · LIFE: one head for every screen that is his (torn strip, one row of five), his real picture in the bag, men in his alphabet, a first-time line leaves with its screen (25.12.2026)
 - [life-closet](life-closet.md) · LIFE: he dresses as he likes (tops, trousers, shoes, head, extras), one catalogue sewn by the street's own tailor, bought or won, our marks and never a maker's (25.12.2026)
+- [life-pets-have-a-mind](life-pets-have-a-mind.md) · LIFE: DUBEL meets him at the door, has errands and a ball he brings; TUL keeps her own hours; each line about them once in a life (25.12.2026)
+- [life-touch-the-world](life-touch-the-world.md) · LIFE: a tap on a person, an animal or a thing and he goes there himself and it begins; the button stays (25.12.2026)
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models; the boy never smokes and never drinks (25.12.2026)

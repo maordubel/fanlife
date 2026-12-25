@@ -2,17 +2,18 @@
  * LIFE · the family's animals in their flat (rules: lib/life/hood/pets.ts): DUBEL, the pit bull and boxer mix, and TUL, the
  * grey tabby. Their real bodies come from public/life/pets (look/petBody.ts) when the hero is near; the shapes drawn here
  * in code stand in until a body is on the screen, and stay when no file comes.
- * DUBEL gets up when the hero comes in, trots to him, wags, sits at his feet; alone, he looks round for him, goes back to
- * bed and yawns. TUL sleeps curled on the sofa and sits up when the hero stands beside her.
+ * What the two of them do is hood/petMind.ts: he meets him at the door, has errands of his own and a ball he brings; she
+ * sleeps, stretches, takes the warm place on the floor. Here it is only drawn.
  */
 import * as THREE from 'three'
 import type {HomePlan} from '@/lib/life/hood/places/home'
 import {onceDrawn} from './props'
 import {loadPet, newPlay, playPet, standPet, type PetBody, type PetFile, type PetPlay} from './petBody'
-import {catSpot, DUBEL, TUL, dogStep, newDog, type DogState, type Pet} from '@/lib/life/hood/pets'
+import {DUBEL, TUL, type Pet} from '@/lib/life/hood/pets'
+import {catSpot, kickBall, newPets, petsStep, strokeCat, strokeDog, type HeroAt, type Pets} from '@/lib/life/hood/petMind'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-export type PetsDress = {update(hero: {x: number; z: number; view?: number} | null, dt: number, t: number): void; dog(): DogState; group: THREE.Group}
+export type PetsDress = {update(hero: HeroAt | null, dt: number, t: number): void; dog(): Pets['dog']; now(): Pets; /** he does something with them (hood/petMind.ts) */ play(what: 'stroke-dog' | 'stroke-cat' | 'kick', hero: {x: number; z: number; face: number}): void; group: THREE.Group}
 
 const mat = (keep: Keep, hex: string, rough = 0.86) => keep(new THREE.MeshStandardMaterial({color: hex, roughness: rough, metalness: 0}))
 
@@ -111,33 +112,37 @@ export function dressPets(c: {parent: THREE.Object3D; plan: HomePlan; keep: Keep
   const cs = catSpot(c.plan); catAt.position.set(cs.x, cs.y, cs.z)
   const real = {dog: bodies(dogAt, d.g, {far: 'dubel-lod1', near: 'dubel'}, c.keep), cat: bodies(catAt, cat.g, {far: 'tul-lod1', near: 'tul'}, c.keep)}
   const dogPlay: PetPlay = newPlay('lying'), catPlay: PetPlay = newPlay('asleep')
-  let s = newDog(c.plan), lie = 1, still = 0, feel = 0, dogY = c.plan.y, catY = cs.y, awake = 0
+  let all = newPets(c.plan), s = all.dog, lie = 1, still = 0, catStill = 0, feel = 0, dogY = c.plan.y, sofaY = cs.y
+  // the ball he brings: an old small leather one, chewed soft
+  const ball = new THREE.Mesh(c.keep(new THREE.IcosahedronGeometry(0.062, 2)), mat(c.keep, '#b9a68c', 0.95)); ball.name = 'pet-ball'; ball.castShadow = true; group.add(ball)
   return {
     group,
-    dog: () => s,
+    dog: () => s, now: () => all,
+    play(what, hero) { all = what === 'kick' ? kickBall(all, c.plan, hero, hero.face) : what === 'stroke-dog' ? strokeDog(all) : strokeCat(all); s = all.dog },
     update(hero, dt, t) {
       dt = Math.min(dt, 0.1)
       if (hero && inHome(c.plan, hero.x, hero.z, 9)) { real.dog.ask(1); real.cat.ask(1) }
       if (hero && inHome(c.plan, hero.x, hero.z, 1)) { real.dog.ask(2); real.cat.ask(2) }
-      const body = real.dog.now(), was = s
-      s = dogStep(s, c.plan, hero, dt)
+      const body = real.dog.now(), was = s, wasCat = all.cat, rolled = all.ball
+      all = petsStep(all, c.plan, hero, dt); s = all.dog
       // he gets up before he goes: no dog slides along the floor lying down
-      if (body && dogPlay.down > 0 && s.mode !== 'lie') s = {...s, x: was.x, z: was.z}
+      if (body && dogPlay.down > 0 && s.mode !== 'lie') { s = {...s, x: was.x, z: was.z}; all = {...all, dog: s} }
+      ball.position.set(all.ball.x, c.plan.y + all.ball.y, all.ball.z); { const m = Math.hypot(all.ball.x - rolled.x, all.ball.z - rolled.z); if (m > 0 && !all.ball.held) ball.rotation.x += m / 0.062 }
       const metres = Math.hypot(s.x - was.x, s.z - was.z)
       still = metres > 0.0005 ? 0 : still + dt
       // what they lie on is measured on the room itself, now and then, while they rest
       feel -= dt
       if (feel < 0 && hero && inHome(c.plan, hero.x, hero.z, 3)) { feel = 2.5
         if (still > 0.2) dogY = restOn(c.parent, group, s.x, s.z, c.plan.y + 0.3, c.plan.y - 0.05) ?? c.plan.y
-        catY = restOn(c.parent, group, cs.x, cs.z, cs.y + 0.35, c.plan.y + 0.2) ?? cs.y }
+        sofaY = restOn(c.parent, group, cs.x, cs.z, cs.y + 0.35, c.plan.y + 0.2) ?? cs.y }
       const goY = still > 0.2 ? dogY : c.plan.y
       dogAt.position.set(s.x, dogAt.position.y + (goY - dogAt.position.y) * (t < 1 || !dogAt.position.y ? 1 : Math.min(1, dt * 6)), s.z); dogAt.rotation.y = s.face
-      catAt.position.y = catY
+      const q = all.cat; catAt.position.set(q.x, c.plan.y + (sofaY - c.plan.y) * q.up + Math.sin(q.up * Math.PI) * 0.12, q.z)
       if (body) {
         // he comes, stands a moment wagging, then sits; left alone he stands and looks round for the hero
-        const v = metres / Math.max(dt, 0.001), here = s.alone === 0
-        const want = s.mode === 'lie' ? 'lying' : metres > 0.0005 ? (v < 1 ? 'walk' : 'trot') : !here ? 'look' : still < 2.2 ? 'idle' : 'sit'
-        playPet(body, dogPlay, 'dog', want, metres, dt, here && s.mode !== 'lie' ? (want === 'idle' ? 1 : want === 'trot' ? 0.3 : 0.6 * (0.5 + 0.5 * Math.sin(t * 0.5))) : 0)
+        const v = metres / Math.max(dt, 0.001), here = s.alone === 0, glad = s.act === 'greet' || s.act === 'stroked' || s.act === 'wait' || s.act === 'bring'
+        const want = s.mode === 'lie' ? 'lying' : metres > 0.0005 ? (v < 1 ? 'walk' : 'trot') : s.mode === 'sit' ? (still < 0.5 ? 'idle' : 'sit') : !here || s.act === 'cat' ? 'look' : 'idle'
+        playPet(body, dogPlay, 'dog', want, metres, dt, s.mode === 'lie' ? 0 : glad ? 1 : here ? (want === 'trot' ? 0.3 : 0.6 * (0.5 + 0.5 * Math.sin(t * 0.5))) : 0)
       } else {
         // the drawn dog: lying folds the legs and lowers the barrel; sitting drops the hind end; trotting swings the legs in pairs
         lie += ((s.mode === 'lie' ? 1 : 0) - lie) * Math.min(1, dt * 3)
@@ -150,9 +155,8 @@ export function dressPets(c: {parent: THREE.Object3D; plan: HomePlan; keep: Keep
       }
       const her = real.cat.now()
       if (her) {
-        // she sits up when he stands beside her, and curls up again a while after he has gone
-        awake = hero && Math.hypot(hero.x - cs.x, hero.z - cs.z) < 1.1 ? 10 : awake - dt
-        playPet(her, catPlay, 'cat', awake > 0 ? 'sit' : 'asleep', 0, dt)
+        const m = Math.hypot(q.x - wasCat.x, q.z - wasCat.z); catStill = q.mode === 'walk' ? 0 : catStill + dt
+        her.group.rotation.y = q.face; playPet(her, catPlay, 'cat', q.mode === 'asleep' ? 'asleep' : q.mode === 'sit' ? 'sit' : q.mode === 'walk' ? 'walk' : 'idle', q.mode === 'walk' ? m : 0, dt)
       } else {
         cat.body.scale.y = 0.62 + Math.sin(t * 1.7) * 0.018
         cat.tail.rotation.y = Math.max(0, Math.sin(t * 0.37)) ** 8 * 0.25

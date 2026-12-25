@@ -69,6 +69,9 @@
 
 /* ───── the picture ───── */
 .lgCanvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; transition: filter var(--m-move) var(--e-out), transform var(--m-slow) var(--e-out); }
+/* where his finger touched the world: a chalk ring that opens once (touch.ts) */
+.lgTouch { position: absolute; z-index: 3; inline-size: 56px; block-size: 56px; margin: -28px; border: 3px solid var(--lg-paper); border-radius: 50%; pointer-events: none; animation: lgTouch var(--m-slow) var(--e-out) both; }
+@keyframes lgTouch { from { transform: scale(.3); opacity: 1; } to { transform: scale(1); opacity: 0; } }
 .lgCanvas[data-look='title'] { filter: blur(3px) brightness(.62) saturate(1.1); transform: scale(1.04); }
 .lgCanvas[data-look='dim'] { filter: blur(8px) brightness(.42); transform: scale(1.03); }
 .lgVeil { position: absolute; inset: 0; pointer-events: none; transition: opacity var(--m-move); }
