@@ -31,9 +31,12 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     const q: BridgeAsk[] = [{id: 'walk-home-lost', out: true}]
     expect(bridgeDue(q, {...HERE, inGround: true})).toBe(-1); expect(bridgeDue(q, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(q, HERE)).toBe(0)
     expect(bridgeDue(q, {...HERE, busy: true})).toBe(-1); expect(bridgeDue(q, {...HERE, since: BRIDGE_GAP - 1})).toBe(-1)
-    // the film of his age is the turn of the year itself: first of all that wait, and at once
-    const year: BridgeAsk[] = [{id: 'walk-home-lost', out: true}, {id: 'age-jump', out: true, ages: {from: 12, to: 13}}]
+    // the film of his age is the turn of the year itself: before every other that waits, and at once
+    const year: BridgeAsk[] = [{id: 'shirt-in-street', out: true}, {id: 'age-jump', out: true, ages: {from: 12, to: 13}}]
     expect(bridgeDue(year, {...HERE, since: 0})).toBe(1); expect(bridgeDue(year, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(year, {...HERE, busy: true})).toBe(-1)
+    // but he walks home from the chapter's last night at the age he lived it, and only then the year turns, with no gap
+    const night: BridgeAsk[] = [year[0]!, year[1]!, {id: 'walk-home-won', out: true}]
+    expect(bridgeDue(night, {...HERE, since: 0})).toBe(2); expect(bridgeDue(night.slice(0, 2), {...HERE, since: 0})).toBe(1)
     const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
     expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
   })
@@ -61,6 +64,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host).toMatch(/if \(!filmRef\.current && shellRef\.current\.screen !== 'film'\) return/)
     expect(host).toMatch(/if \(!e\.repeat\) \{? ?act\.current = true/)
     expect(host).toMatch(/act\.current = false; pgHold\.current = false;/)
+    expect(host, 'the lamp is lit in the evening').toMatch(/groundFull\(\{matchday: true, clock: clockRef\.current\}\) && playRef\.current\.state\.flags\['bridge:dial'\]/)
     expect(host).toMatch(/'bridge:dial'/); expect(host).toMatch(/'bridge:gate'/)
   })
 })

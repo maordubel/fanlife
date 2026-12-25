@@ -30,7 +30,7 @@ export type FilmInsert = 'shirt' | 'scarf' | 'night' | /** a bridge's glass: the
 export type FilmFrame = {/** a floodlight stands over the roofs in this shot, this bright (0 … 1); absent: none */ flood?: number; /** told at a cut of a bridge: where the lens stands as the shot opens, half way and as it ends (the stage takes a side that is clear for all of it) */ span?: FilmCam[]; /** the picture is the street's own lens (Shot.street) */ street?: boolean; /** seconds into the shot */ sec?: number; air?: Shot['air']; roar?: number; empty?: boolean; open?: boolean; /** how this shot is cut and graded (null: plain) */ fx?: FilmFx | null; id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean; /** the film's child has the scarf on in this frame (absent: on) */ kidScarf?: boolean; /** the scarf is round his neck in this frame (absent: as the life has it) */ scarf?: boolean; /** a thing held up in the picture (the season's real shirt): where it is, which way it faces, how wide */ prop: FilmProp | null; /** how the shot is taken (bridges) */ lens?: FilmLens; /** the body and the bills turn to the new age as this shot opens (the host does it under the cut) */ mark?: 'turn'; /** the hour the street is lit by in this shot (minutes), when the shot is of another hour than now */ clock?: number}
 export type FilmProp = {kind: 'shirt'; x: number; y: number; z: number; face: number; w: number}
 /** where the film is played: he stands at `hero`, the other person at `who`, the ground lies toward `toward` */
-export type FilmWorld = {/** the way he faced in the game as the film began */ face?: number; y?: number; place?: {x: number; z: number}; touched?: Record<number, number[]>; /** a place in the picture the film needs (Act One: Dad's radio) */ at?: {x: number; z: number}; /** the way that thing faces (his radio looks into the room from the sideboard) */ atOut?: {x: number; z: number}; hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** where the other person is looked at from when he himself is behind a wall (the cold open of a life that wakes in his room: Dad is seen from the street) */ seenFrom?: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean; /** he is a child (under twelve): `kick-off` is seen from his height */ small?: boolean; /** he brings a child of his own now (after `their-first`): the child is at his other side */ kid?: boolean; /** Dad listens at home now (after `the-empty-seat`: the steps have beaten him): he is not cast at the ground */ listening?: boolean; /** reduced motion: every shot is one held frame (a cut, no move) */ still?: boolean; /** he has the scarf and wears it: only then may a bridge show it on him */ scarf?: boolean; /** the door of his home (the scarf was caught in it once) */ door?: {x: number; z: number}}
+export type FilmWorld = {/** he is handed back where he stood, not where the film left him (filmWay) */ stay?: boolean; /** the way he faced in the game as the film began */ face?: number; y?: number; place?: {x: number; z: number}; touched?: Record<number, number[]>; /** a place in the picture the film needs (Act One: Dad's radio) */ at?: {x: number; z: number}; /** the way that thing faces (his radio looks into the room from the sideboard) */ atOut?: {x: number; z: number}; hero: {x: number; z: number}; who: {x: number; z: number}; toward: {x: number; z: number}; /** where the other person is looked at from when he himself is behind a wall (the cold open of a life that wakes in his room: Dad is seen from the street) */ seenFrom?: {x: number; z: number}; /** a phone held upright: two people do not fit side by side, so the two-shots are taken over a shoulder or from further back */ tall?: boolean; /** he is a child (under twelve): `kick-off` is seen from his height */ small?: boolean; /** he brings a child of his own now (after `their-first`): the child is at his other side */ kid?: boolean; /** Dad listens at home now (after `the-empty-seat`: the steps have beaten him): he is not cast at the ground */ listening?: boolean; /** reduced motion: every shot is one held frame (a cut, no move) */ still?: boolean; /** he has the scarf and wears it: only then may a bridge show it on him */ scarf?: boolean; /** the door of his home (the scarf was caught in it once) */ door?: {x: number; z: number}}
 
 /**
  * THE CUT (owner, 15.12.2026: "a lot of editing, after Trainspotting, City of God, Forrest Gump, The Last Dance"): how a
@@ -408,12 +408,12 @@ export const NOTICERS = ['mate', 'neighbour'] as const
 const SHIRT_IN_STREET: Film = {
   kind: 'bridge', with: null, after: null,
   // (he has walked: the game has him where the film leaves him)
-  ends: g => ({...add(g.H, g.a, 4.4), face: face({x: 0, z: 0}, g.a)}),
+  ends: g => ({...add(g.H, g.u, 4.4), face: face({x: 0, z: 0}, g.u)}),
   shots: [
-    {dur: 1.4, lens: 'dolly', cue: 'murmur', at: (k, g) => { const n = {x: -g.a.z, z: g.a.x}, p = add(g.H, g.a, mix(0, 2.2, k))
-      return {cam: cam(add(add(p, g.a, 0.6), n, 2.3), 0.9, p, 1.0, 40), hero: stand(p, face({x: 0, z: 0}, g.a), {speed: 1.5, mood: 'proud', joy: 0.8}), other: none(g)} }},
-    {dur: 2.6, lens: 'long', caption: 'hood.bridge.shirt', at: (k, g) => { const n = {x: -g.a.z, z: g.a.x}, p = add(g.H, g.a, mix(2.2, 4.4, k)), m = add(add(g.H, g.a, 3.4), n, -1.5), nb = add(add(g.H, g.a, 5.4), n, 1.5)
-      return {cam: cam(add(add(g.H, g.a, 9), n, 0.4), 1.2, p, 1.1, g.tall ? 34 : 27), hero: stand(p, face({x: 0, z: 0}, g.a), {speed: 1.5, mood: 'laugh', joy: 1}), other: none(g),
+    {dur: 1.4, lens: 'dolly', cue: 'murmur', at: (k, g) => { const n = {x: -g.u.z, z: g.u.x}, p = add(g.H, g.u, mix(0, 2.2, k))
+      return {cam: cam(add(add(p, g.u, 0.6), n, 2.3), 0.9, p, 1.0, 40), hero: stand(p, face({x: 0, z: 0}, g.u), {speed: 1.5, mood: 'proud', joy: 0.8}), other: none(g)} }},
+    {dur: 2.6, lens: 'long', caption: 'hood.bridge.shirt', at: (k, g) => { const n = {x: -g.u.z, z: g.u.x}, p = add(g.H, g.u, mix(2.2, 4.4, k)), m = add(add(g.H, g.u, 3.4), n, -1.5), nb = add(add(g.H, g.u, 5.4), n, 1.5)
+      return {cam: cam(add(add(g.H, g.u, 9), n, 0.4), 1.2, p, 1.1, g.tall ? 34 : 27), hero: stand(p, face({x: 0, z: 0}, g.u), {speed: 1.5, mood: 'laugh', joy: 1}), other: none(g),
         more: [{...m, who: NOTICERS[0], face: face(m, p), pose: {mood: k > 0.25 ? 'surprised' : 'neutral', gesture: k > 0.4 ? 'thumb' : null}}, {...nb, who: NOTICERS[1], face: face(nb, p), pose: {mood: k > 0.55 ? 'smile' : 'neutral', gesture: k > 0.7 ? 'wave' : null}}]} }},
   ],
 }
@@ -548,9 +548,11 @@ export type BridgeHere = {x: number; z: number; inGround: boolean; inRoom: boole
 /** a bridge never follows a film at once */
 export const BRIDGE_GAP = 20
 /** the first bridge of the queue that may play here and now, or -1. The film of his age goes before every other and waits for
- *  no gap: the chapter's card has just turned the year, and the film IS that turn (nothing plays between the two) */
+ *  no gap: the chapter's card has just turned the year, and the film IS that turn. Only the walk home from the night that
+ *  ended the chapter comes before it, for he was still the younger one on that walk; then the year follows at once */
 export const bridgeDue = (q: readonly BridgeAsk[], h: BridgeHere): number => { if (h.busy) return -1
-  const here = (b: BridgeAsk) => (isMorningBridge(b.id) ? h.inRoom && h.morning : !b.out || (!h.inGround && !h.inRoom)) && (!b.from || Math.hypot(h.x - b.from.x, h.z - b.from.z) >= (b.far ?? 0)), year = q.findIndex(b => b.ages && here(b))
+  const here = (b: BridgeAsk): boolean => (isMorningBridge(b.id) ? h.inRoom && h.morning : !b.out || (!h.inGround && !h.inRoom)) && (!b.from || Math.hypot(h.x - b.from.x, h.z - b.from.z) >= (b.far ?? 0)), year = q.findIndex(b => b.ages && here(b))
+  const home = year < 0 ? -1 : q.findIndex(b => b.id.startsWith('walk-home') && here(b)); if (home >= 0) return home
   return year >= 0 ? year : h.since < BRIDGE_GAP ? -1 : q.findIndex(here) }
 /** the decade a bill on the wall is of */
 export const decadeOf = (year: number): number => Math.floor(year / 10) * 10
@@ -624,11 +626,20 @@ export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): F
   // reduced motion: a held frame, so nobody walks on the spot in it
   const held = (a: FilmActor): FilmActor => (w.still ? {...a, pose: {...a.pose, speed: 0, celebrate: false}} : a)
   const sec = tt - t0, roar = (s.marks ?? []).reduce<number | undefined>((r, m) => (m.roar !== undefined && sec >= m.at ? m.roar : r), s.roar)
-  return {...(isBridge(id) && !s.street ? {span: i !== prevShot && !w.still ? [f.cam, s.at(0.5, geo).cam, s.at(1, geo).cam] : [f.cam]} : {}), sec, street: s.street, flood: s.flood?.(k), air: s.air, roar, empty: s.empty, open: s.open, fx: s.fx ?? null, id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: held(f.hero), cast: [...(w.listening || film.with === null ? [] : [{...held(f.other), who: film.with}]), ...(f.more ?? []).map(m => ({...held(m), who: m.who}))], lens: s.lens, mark: s.mark, clock: s.clock, caption: s.captionBy?.(geo) ?? s.caption ?? null, insert: s.insert ?? null, done: t >= total, prop: f.prop ?? null, scarf: f.scarf, kidScarf: f.kidScarf}
+  return {...(isBridge(id) && !s.street ? {span: i !== prevShot && !w.still ? [f.cam, s.at(0.5, geo).cam, s.at(1, geo).cam] : [f.cam]} : {}), sec, street: s.street, flood: s.flood?.(w.still ? 0.5 : k), air: s.air, roar, empty: s.empty, open: s.open, fx: s.fx ?? null, id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: held(f.hero), cast: [...(w.listening || film.with === null ? [] : [{...held(f.other), who: film.with}]), ...(f.more ?? []).map(m => ({...held(m), who: m.who}))], lens: s.lens, mark: s.mark, clock: s.clock, caption: s.captionBy?.(geo) ?? s.caption ?? null, insert: s.insert ?? null, done: t >= total, prop: f.prop ?? null, scarf: f.scarf, kidScarf: f.kidScarf}
 }
 
 /** where a film leaves his body when it hands him back (null: where it found him) */
 export function filmEnds(id: FilmId, w: FilmWorld): {x: number; z: number; face: number} | null {
-  const f = FILMS[id].ends; if (!f) return null
+  const f = FILMS[id].ends; if (!f || w.stay) return null
   return f(geoOf(w))
+}
+/** a film that walks him down his street keeps him on the pavement: up the street, else down it, else a few degrees off it (a
+ *  pavement bends, a kiosk stands on it); where no way is open, the film plays and he is handed back where he stood */
+export function filmWay(id: FilmId, w: FilmWorld, stands: (x: number, z: number) => boolean): FilmWorld {
+  const dx = w.toward.x - w.hero.x, dz = w.toward.z - w.hero.z, at = (a: number): FilmWorld => ({...w, toward: {x: w.hero.x + dx * Math.cos(a) - dz * Math.sin(a), z: w.hero.z + dx * Math.sin(a) + dz * Math.cos(a)}})
+  for (const off of [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6]) for (const turn of [0, Math.PI]) {
+    const v = off || turn ? at(off + turn) : w, e = filmEnds(id, v)
+    if (!e || [0.25, 0.5, 0.75, 1].every(k => stands(w.hero.x + (e.x - w.hero.x) * k, w.hero.z + (e.z - w.hero.z) * k))) return v }
+  return {...w, stay: true}
 }

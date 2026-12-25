@@ -3217,6 +3217,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     const t0 = performance.now(), texs: THREE.Texture[] = []
     warmOn = true
     lightKeeper.adopt()
+    // (the floodlight of the film into a matchday: made here, hidden, so its first cut compiles nothing)
+    if (level.hood?.home && !mast) { mast = keep(floodMast()); mast.root.visible = false; scene.add(mast.root) }
     scene.updateMatrixWorld(true)
     scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) if (!warmed.has(m)) { warmed.add(m); settled.add(m); texOf(m, texs) } })
     const uniq = [...new Set(texs)], scanEnd = performance.now()

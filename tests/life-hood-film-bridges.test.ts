@@ -147,6 +147,8 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
   it('the lights are on over the roofs because a light is there, and it is out of the picture before the street is his', () => {
     const fs = frames('dial-to-floodlight'), up = fs.filter(f => f.flood !== undefined)
     expect(Math.max(...up.map(f => f.flood!))).toBe(1); expect(up.at(-1)!.flood).toBeLessThan(0.05); expect(up[0]!.flood).toBe(0)
+    // reduced motion: a held frame of a lit street keeps its light
+    const held = frames('dial-to-floodlight', {...W, still: true}).filter(f => f.flood !== undefined); expect(held.length).toBeGreaterThan(0); expect(held.every(f => f.flood === 1)).toBe(true)
     for (const id of BRIDGE_IDS) if (id !== 'dial-to-floodlight') expect(frames(id).every(f => f.flood === undefined), id).toBe(true)
   })
   it('the act of a life is titled only when he grows into it: a life begun or loaded says nothing twice', () => {
