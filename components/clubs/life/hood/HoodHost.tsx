@@ -128,7 +128,7 @@ import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, f
 import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
 import {OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
 import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} from '@/lib/life/hood/daylight'
-import {groundFull, lastWhistle} from '@/lib/life/hood/groundDay'
+import {GATES_FILL, groundFull, lastWhistle} from '@/lib/life/hood/groundDay'
 import {crewsNow} from '@/lib/life/hood/crews'
 import {cityAir, greenAt, roomKind, soundScene} from '@/lib/life/hood/soundScene'
 import {direct, moodOf, musicMoment, musicPlace, type MusicPlace} from '@/lib/life/hood/music'
@@ -171,7 +171,7 @@ import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {coveredAt, viewOf} from '@/lib/life/hood/paper/engine'
 import {paperOf, type PaperId} from '@/lib/life/hood/paper/films'
 import {Paper} from './paper/Paper'
-import {AGE_FILM, askYear, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearSeen, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {AGE_FILM, askYear, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -179,6 +179,7 @@ import {Film, type FilmGlass} from './Film'
 import {Cupboard} from './Cupboard'
 import {Slip} from './Slip'
 import {echoFor, momentOf, MOMENTS} from '@/lib/life/hood/story/moments'
+import {lentCoat, underCoat} from '@/lib/life/hood/lentCoat'
 import {closetWear, clothOf, garment, onFlag, SLOTS, toggleWear, wearFlag, type ClosetState, type Slot} from '@/lib/life/hood/closet'
 import {mixOf, railOf, saleOf, wonBy, type Tile} from '@/lib/life/hood/dressing'
 import {wearKey} from '@/lib/life/hood/stores'
@@ -562,7 +563,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // the street's brain (streetBrain.ts): who he is to the street right now, rebuilt only when the life, the clothes or the part of the day change
   const brainRef = useRef(newBrain()), brainLog = useRef<({t: number; who: string} & Reaction)[]>([]), streetMemo = useRef<{key: unknown; wear: boolean; part: string; ctx: StreetCtx} | null>(null)
   const streetNow = useCallback((): StreetCtx => {
-    const ps = playRef.current.state, part = dayPart(clockRef.current), on = wearRef.current, m = streetMemo.current
+    const ps = playRef.current.state, part = dayPart(clockRef.current), on = wearRef.current && !underCoat(playRef.current.plan), m = streetMemo.current
     if (m && m.key === ps && m.wear === on && m.part === part) return m.ctx
     const wv = wardRef.current?.view, shirt = on && hasThing(ps, 'shirt')
     const ctx: StreetCtx = {wear: {shirt, year: shirt ? wv?.worn ?? null : null, lucky: shirt && !!wv && wv.worn !== null && wv.worn === wv.lucky, scarf: on && hasThing(ps, 'scarf')}, last: lastLived(ps.flags, ps), part, matchday: ps.day === 6, rep: ps.rep, deeds: {three: Number(ps.flags[THREE_FLAG]) || 0}, seed}
@@ -1432,8 +1433,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const ps = playRef.current.state, night = CINE_NIGHT[id] ? nights[CINE_NIGHT[id]!] ?? null : null
     const year = typeof club.born === 'number' ? club.born + CINE_AGE[id] : night?.year ?? null
     // (he wears in it what he has on in the street: the season, the shop's top, the name on his back; the team wears its own of that year)
-    const kit = kitWearNow(club.things, year), on = wearRef.current ? wearRefK.current : null
-    const film = cineFilm(id, {night, club: club.id, year, scarf: wearRef.current && ps.keeps.includes('scarf')})
+    const kit = kitWearNow(club.things, year), mine = wearRefK.current, on = wearRef.current || mine?.outfit?.parts?.top ? mine : null
+    const film = cineFilm(id, {night, club: club.id, year, scarf: wearRef.current && !underCoat(playRef.current.plan) && ps.keeps.includes('scarf')})
     setCine({film, dress: cineDress(club.skin, h => bannedColour(h, club.skin), kit), year, heroTop: on ? {top: on.main, trim: on.collar, worn: on.worn, print: on.print ?? null} : null})
     cineRef.current = true; cineAt.current = performance.now(); afterCine.current = then; go({t: 'film'})
   }, [club, go, nights])
@@ -1445,6 +1446,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [go])
   const endCineRef = useRef(endCine); endCineRef.current = endCine
   /** a bridge that belongs to something he has just lived (the walk home, the shirt out in the street): asked for, and written with the life until it opens */
+  // a morning's film is asked for by the day and, now and then, by a talk: it is one film
+  const askMorning = useCallback((id: BridgeId, today: number) => { const key = `am:${id}:${today}`; if (bridgeSeen.current.has(key)) return; bridgeSeen.current.add(key); bridgeQ.current.push({id, until: today}) }, [])
   const askBridge = useRef((_b: BridgeAsk & {until: number}) => {}); askBridge.current = b => { bridgeQ.current.push(b); const p0 = playRef.current; setPlay({...p0, state: {...p0.state, flags: {...p0.state.flags, [BRIDGE_NEXT]: bridgeNote(b)}}}); window.setTimeout(persist, 0) }
   /**
    * A BRIDGE opens where he stands (film.ts → BRIDGES): the same camera, the same frame on the glass, skippable anywhere.
@@ -1485,7 +1488,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // out in the city the film looks up his own street, the way that goes toward the ground, not at the ground through the houses
     const yaw = level.hood?.city ? streetYawAt(level, heroAt.x, heroAt.z) : null, sense = yaw === null ? 1 : Math.sign(Math.sin(yaw) * (level.goal.x - heroAt.x) + Math.cos(yaw) * (level.goal.z - heroAt.z)) || 1
     const upStreet = yaw === null ? null : {x: heroAt.x + Math.sin(yaw) * sense * 60, z: heroAt.z + Math.cos(yaw) * sense * 60}
-    filmRef.current = {id: b.id, t: 0, world: {at: act ? radioIn(hm) : undefined, atOut: act ? {x: 1, z: 0} : undefined, hero: heroAt, who, toward: actToward ?? (b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : upStreet ?? {x: level.goal.x, z: level.goal.z}), seenFrom: act ? inside : level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: (year?.from ?? ps.age) < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, face: run.sim.heading, scarf: hasThing(ps, 'scarf') && wearRef.current, door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id).filter(c => c.cue !== 'hush'), frame: null}
+    filmRef.current = {id: b.id, t: 0, world: {at: act ? radioIn(hm) : undefined, atOut: act ? {x: 1, z: 0} : undefined, hero: heroAt, who, toward: actToward ?? (b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : upStreet ?? {x: level.goal.x, z: level.goal.z}), seenFrom: act ? inside : level.start, tall: window.innerWidth < window.innerHeight * 0.8, small: (year?.from ?? ps.age) < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, face: run.sim.heading, scarf: hasThing(ps, 'scarf') && wearRef.current && !underCoat(playRef.current.plan), door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id).filter(c => c.cue !== 'hush'), frame: null}
     // (a film that walks him: along the pavement he is on, never onto the road or into a house)
     filmRef.current.world = filmWay(b.id, filmRef.current.world, (x, z) => { const q = handBack(level, x, z); return Math.hypot(q.x - x, q.z - z) < 0.5 })
     afterFilm.current = null
@@ -1792,7 +1795,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const nx = o.next ? workerNext(o.next, playRef.current.state, club.id) : null
         if (nx) window.setTimeout(() => { if (shellRef.current.screen === 'playing') openWorker(nx) }, 650)
         else if (o.act) { dramaActRef.current = {id: o.drama, choice: o.choice}; window.clearTimeout(timers.current.act); timers.current.act = window.setTimeout(() => setAct(o.act), 700) }
-        else if (o.bridge && isMorningBridge(o.bridge)) { const s0 = playRef.current.state; bridgeQ.current.push({id: o.bridge, until: dayIndex(s0.week, s0.day)}) } // (a morning's film is seen in a morning, or not at all)
+        else if (o.bridge && isMorningBridge(o.bridge)) { const s0 = playRef.current.state; askMorning(o.bridge, dayIndex(s0.week, s0.day)) } // (a morning's film is seen in a morning, or not at all)
         else if (o.bridge && ((o.bridge !== 'dial-to-floodlight' && o.bridge !== 'street-to-stand') || groundFull({matchday: true, clock: clockRef.current})) && !(o.bridge === 'street-to-stand' && playRef.current.state.flags['bridge:gate'] === `w${playRef.current.state.week}d${playRef.current.state.day}`)) { const br = o.bridge
           if (br === 'street-to-stand') { const p0 = playRef.current; setPlay({...p0, state: {...p0.state, flags: {...p0.state.flags, 'bridge:gate': `w${p0.state.week}d${p0.state.day}`}}}) }
           window.clearTimeout(timers.current.bridge); timers.current.bridge = window.setTimeout(() => playBridge({id: br}), 700) }
@@ -2314,7 +2317,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (was.week !== weekNow) { const f = st.flags, wg = Number(f['ledger:wage']) || 0, rn = Number(f['ledger:rent']) || 0, cr = Number(f['ledger:car']) || 0
       if (wg || rn || cr) showBanner(f['flat:behind'] ? 'major' : 'minor', hoodWord('hood.payday.title'), [wg ? hoodWord('hood.payday.wage', {n: String(wg)}) : '', rn ? hoodWord('hood.payday.rent', {n: String(rn)}) : '', cr ? hoodWord('hood.payday.car', {n: String(cr)}) : '', f['flat:behind'] ? hoodWord('hood.payday.behind') : hoodWord('hood.payday.left', {n: String(st.money)})].filter(Boolean).join(' · ')) }
     // (a morning's bridge plays in his room in the morning light, today, or not at all: film.ts → bridgeDue)
-    if (id && level.hood?.home) bridgeQ.current.push({id, until: dayIndex(weekNow, dayNow)}) }, [ready, dayNow, weekNow, nights, level])
+    if (id && level.hood?.home) askMorning(id, dayIndex(weekNow, dayNow)) }, [ready, dayNow, weekNow, nights, level])
   // what is pasted up in his street: the club's own, of his own years, and the stickers he has found (hood/boards.ts)
   useEffect(() => { if (!ready) return; const now = yearOf(club.born, age), kits = (club.things?.kits ?? []).filter(k => now !== null && k.year <= now)
     stageRef.current?.setShops({club: [...kits].sort((a, b) => b.year - a.year).map(k => k.src), fanlife: [...kits].sort((a, b) => a.year - b.year).map(k => k.src)}) }, [ready, age, club.things, club.born])
@@ -2392,7 +2395,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     let slowTalk=0,lastShot='',stillUntil=0,probeAgain=0
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
-      if (goRef.current && (filmRef.current || arenaRef.current)) goRef.current = null // a film or a game took him from there: the walk a tap began is over
+      if (goRef.current && (filmRef.current || arenaRef.current || actOpen.current || cineRef.current)) goRef.current = null // a film or a game took him from there: the walk a tap began is over
       const real = Math.min((now - last) / 1000, 0.25); last = now
       const stage = stageRef.current, run = runRef.current!
       if (!stage) return
@@ -2555,7 +2558,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           if (sp && groundFull({matchday: ps.day === 6, clock: clockRef.current}) && inG && !busy && !atBarrier(sp, sim.x, sim.z) && ps.flags['stand:kick-off'] !== key && ps.flags['bridge:gate'] !== key) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'bridge:gate': key}}}); window.setTimeout(persist, 0); playBridgeRef.current({id: 'street-to-stand'}) }
           else { const q = bridgeQ.current, i = bridgeDue(q, {x: sim.x, z: sim.z, inGround: inG, inRoom: !!level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) !== null, morning: part === 'dawn' || part === 'morning', busy, since: sim.t - filmEnd.current})
             if (i >= 0) { const [b] = q.splice(i, 1); playBridgeRef.current(b!) } } }
-        if (sp && fno % 10 === 0 && scr === 'playing' && !pgStood.current && ps.day === 6 && ps.flags['stand:kick-off'] !== key && !actOpen.current && groundFull({matchday: true, clock: clockRef.current}) && atBarrier(sp, sim.x, sim.z)) {
+        if (sp && fno % 10 === 0 && scr === 'playing' && !pgStood.current && ps.day === 6 && ps.flags['stand:kick-off'] !== key && !actOpen.current && (groundFull({matchday: true, clock: clockRef.current}) || clockRef.current % 1440 >= GATES_FILL && !!tonight()) && atBarrier(sp, sim.x, sim.z)) { // (late is late, but it is never a morning, and an evening with no match in it is over when the ground empties)
           setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; cue('whistle'); cue('swell'); { const lk = wardRef.current ? luckyLine(wardRef.current.view, {when: 'turn'}) : null; if (lk) window.setTimeout(() => showBanner('minor', hoodWord(lk)), 600) }
           // (straight from the film of the gate to the barrier: the whistle is enough, one film does not follow another)
           if (sim.t - filmEnd.current >= BRIDGE_GAP) playFilm('kick-off', null)
@@ -2959,8 +2962,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       }else{lastShot='';slowTalk=0;probeAgain=0}
       stage.render(shown, {hall, cam: (playing || scr === 'dialogue') && !fm ? camRef.current : 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: isCrane(scr), halved: isCrane(scr) && scr !== 'cutscene' && scr !== 'intro', film: fm?.frame ?? cold, into: flatAct.current && !reducedRef.current, arena: arenaRef.current, hood: {matchday: playRef.current.state.day === 6, groundFull: groundFull({matchday: playRef.current.state.day === 6, clock: clockRef.current, live: !!liveM.current && liveM.current.t0 !== null, film: !!fm || stays()}), relations: discoverCity ? playRef.current.state.flags : undefined, lens: playRef.current.plan ? focusOf(playRef.current)?.lens ?? null : null, chant: 0, match: (() => { const Lm = liveM.current; return Lm && Lm.t0 !== null ? {tl: Lm.tl, sec: sim.t - Lm.t0} : null })(), courtBall: gameRef.current && level.hood?.court ? gameBall(gameRef.current, performance.now() / 1000, level.hood.court, sim) : threshRef.current && threshRef.current !== 'due' ? thresholdBall(threshRef.current, performance.now() / 1000) : null, doorScarf: doorScarfThere(playRef.current.state), shirt: hasThing(playRef.current.state, 'shirt') || !!wornDesign(playRef.current.state.flags), kit: shirtRef.current, wear: wearRefK.current, way: playing ? wayRef.current : null, giver: (() => { if (!playing || playRef.current.plan) return null; const f = focusOf(playRef.current), q = f ? level.hood?.people.find(x => x.id === f.giver) : null; return q ? {x: q.x, z: q.z} : null })(), job: run.job, ...(() => { const ps = playRef.current.state, sc = sceneOfId(playRef.current.plan?.split('/')[0]) ?? (probe ? sceneOfId(qaScene.current) : null), has = hasThing(ps, 'scarf'), r = raiseRef.current, up = performance.now() / 1000 < r.until
         // a scarf he lost or gave away is never put back on him: a scene with no scarf to raise raises the flag (matchday-day.ts → heldProp)
-        const raised = raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
-        return {scarf: (has && wearRef.current) || raised === 'scarf', raise: !!raised, smokes: smokes(ps) && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) && !(level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z)) && !atPlaceRef.current, surge: surgeNow(raised), hold: raised ?? (sc ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
+        // (under a coat nothing goes up: the scarf stays where the story put it, lentCoat.ts)
+        const coat = underCoat(playRef.current.plan), raised = coat ? null : raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
+        return {scarf: (has && wearRef.current && !coat) || raised === 'scarf', raise: !!raised, smokes: smokes(ps) && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) && !(level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z)) && !atPlaceRef.current, surge: surgeNow(raised), hold: raised ?? (sc && !coat ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && (!tk!.script.narration || besideHim(tn, sim, level.hood?.people)) && !onPhone(tn.line) ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current
@@ -3373,8 +3377,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const [tryOn, setTryOn] = useState<string | null>(null), tried = garment(tryOn), closet: ClosetState = {flags: play.state.flags, done: play.state.done, year: yearOf(club.born, play.state.age)}
   const wornKey = `${SLOTS.map(s => play.state.flags[onFlag(s)] ?? '').join('|')}|${tryOn ?? ''}|${closet.year}|${play.state.done.length}`
   const wearMine = useMemo(() => closetWear(tried ? {...closet, flags: {...closet.flags, [wearFlag(tried.id)]: true, [onFlag(tried.slot)]: tried.id}} : closet, wearShop, clothOf(club.id, club.skin)), [wearShop, wornKey, club.id, club.skin]) // eslint-disable-line react-hooks/exhaustive-deps
-  const wearRefK = useRef<KitWear | null>(null); wearRefK.current = wearMine
   const dressScreen = shell.screen === 'cupboard' || shell.screen === 'store' && shopNow?.mode.m === 'rail'
+  // (before a mirror the coat is off: what he taps is what he sees)
+  const wearRefK = useRef<KitWear | null>(null), wearCoat = dressScreen ? null : play.plan; wearRefK.current = useMemo(() => lentCoat(wearCoat, wearMine), [wearCoat, wearMine])
   useEffect(() => { if (!dressScreen) { setTryOn(null); return } // the cloth is on him within a few frames, a new picture of a garment a moment later
     const take = () => { const st = stageRef.current; st?.dress({shirt: wearRef.current && playRef.current.state.keeps.includes('shirt'), wear: wearRefK.current}); setMePhoto(st?.heroPhoto(true) ?? null) }, ts = [60, 420, 1300].map(ms => window.setTimeout(take, ms)); return () => ts.forEach(t => window.clearTimeout(t)) }, [dressScreen, wearMine?.key, wear])
   const putOn = (flags: ClosetState['flags'], t: Tile): ClosetState['flags'] => t.kind === 'print' ? togglePrint(flags, t.ref) : t.kind === 'shirt' ? chooseShirt(club.things, {...wardState, flags}, Number(t.ref)) : toggleWear({...closet, flags}, t.ref)
@@ -3387,7 +3392,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // a chapter left him something to wear: said once, when the street is his again
   const doneSeen = useRef(play.state.done.length), wonWear = useRef<string | null>(null)
   useEffect(() => { const d = play.state.done; if (d.length === doneSeen.current + 1) wonWear.current = wonBy(d[d.length - 1]!, closet.year)[0]?.id ?? wonWear.current; doneSeen.current = d.length }, [play.state.done.length]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (shell.screen !== 'playing' || !wonWear.current) return; const t = window.setTimeout(() => { const id = wonWear.current; if (!id || shellRef.current.screen !== 'playing') return; wonWear.current = null; showBanner('minor', w('hood.wear.new'), w(`hood.wear.${id}`), 3200) }, 2600); return () => window.clearTimeout(t) }, [shell.screen, play.state.done.length]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (shell.screen !== 'playing' || !wonWear.current) return; const t = window.setTimeout(() => { const id = wonWear.current; if (!id || shellRef.current.screen !== 'playing') return; wonWear.current = null; showBanner('minor', w(`hood.wear.${id}`), w(`hood.wear.from.${id}`), 4200) }, 2600); return () => window.clearTimeout(t) }, [shell.screen, play.state.done.length]) // eslint-disable-line react-hooks/exhaustive-deps
   // the team's shirt of the year he is in is read before a night of that year is filmed (playCine asks for it at once)
   useEffect(() => { if (typeof club.born === 'number') void loadKitWear(club.things, club.born + play.state.age, {main: club.skin.p, second: club.skin.s}) }, [play.state.age, club.born, club.things, club.skin.p, club.skin.s])
   /* the cupboard: what the life kept, with when and how (cupboard.ts) */

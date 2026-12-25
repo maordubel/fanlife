@@ -109,10 +109,10 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host).toMatch(/if \(walk\) playFilm\(walk, inside\); else if \(due === 'film'\) playFilm\('first-arrival', inside\)/)
     // a goal and the kick-off wait for a game he is in; no kick-off in a morning; no second film at the barrier
     expect(host).toMatch(/fno % 10 === 0 && scr === 'playing' && !actOpen\.current [^\n]*Lv\.sent </)
-    expect(host).toMatch(/!actOpen\.current && groundFull\(\{matchday: true, clock: clockRef\.current\}\) && atBarrier/)
+    expect(host).toMatch(/!actOpen\.current && \(groundFull\(\{matchday: true, clock: clockRef\.current\}\) \|\| clockRef\.current % 1440 >= GATES_FILL && !!tonight\(\)\) && atBarrier/)
     expect(host).toMatch(/filmEnd\.current >= BRIDGE_GAP\) playFilm\('kick-off', null\)/)
     // the film of a night wears what he wears in the street
-    expect(host).toMatch(/on = wearRef\.current \? wearRefK\.current : null/)
+    expect(host).toMatch(/mine = wearRefK\.current, on = wearRef\.current \|\| mine\?\.outfit\?\.parts\?\.top \? mine : null/)
     // the new age and the film that turns it are written in one save
     expect(host).toMatch(/\[AGE_FILM\]: askYear\(bridgeQ\.current[^\n]*\n\s*persist\(\)/)
   })

@@ -26,7 +26,7 @@ export function trackMissions(t: Track): Mission[] {
       steps: w.steps.map((st, i) => st.do === 'talk' && !st.say ? {...st, say: `story.s.${id}.${w.id}${w.steps.slice(0, i).some(x => x.do === 'talk') ? '.2' : ''}`} : st)}))
     return {
       id, kind: 'side', stage: stageAt(age), age, giver: who, place: s.place, day: s.day,
-      needs: {has: [trackFlag(t.club), ...(prev ? [`story:done:${prev}`] : [])]},
+      needs: {has: [trackFlag(t.club), ...[...new Set([prev, s.after ? stationId(t, {n: s.after}) : null])].flatMap(x => x ? [`story:done:${x}`] : [])]},
       approaches,
       complication: {choices: s.choices.map(c => ({id: c, effects: [{flag: `track:${id}`, v: c}]}))},
       // a station held at the barrier to the whistle ends at its ground (the live match follows), not with a word at home

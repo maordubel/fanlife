@@ -15,7 +15,7 @@ Written on the owner's word, 25.12.2026: "write a note for whoever develops AEK 
 
 - **It switches itself on.** `lib/life/hood/rivals/ground.ts` ties each ground to its club. The day a pilot stage opens with `pilotClub` set to one of these ids, `look/terraceSeason.ts` draws his ground in the years it stood as modelled, with its crowd, in both seats of the scene (`ultras`, `family`). Nothing else has to be called.
 - **What is known of each ground**, with its sources and its gaps: `docs/life/athens-rivals-reference.md`. Rebuild and pictures: `scripts/life/blender/rivals/README.md`. The rule: `docs/rules/life-rival-grounds.md`.
-- **As an away ground they are in the game now.** On a night the record puts at one of the two, in the years it stood as modelled, the visiting club's supporter stands behind the goal at the far end and looks at Gate 7 or at the Skepasti (`rivalNight()` in the same file, `look/groundTonight.ts`). On 25.12.2026 no playable match night of Panathinaikos is at either ground yet; the script session has been asked for one at each.
+- **As an away ground they are in the game now.** On a night the record puts at one of the two, in the years it stood as modelled, the visiting club's supporter stands behind the goal at the far end and looks at Gate 7 or at the Skepasti (`rivalNight()` in the same file, `look/groundTonight.ts`). Panathinaikos has one playable night at each: 26.9.1999 at Nikos Goumas (`pao-other-side`) and 11.5.2022 at Karaiskakis (`pao-same-coat`). In both he and his mate go in with the scarf under a coat, so nothing is claimed about where visitors stood.
 
 ## Missing
 

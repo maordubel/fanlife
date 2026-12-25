@@ -15,7 +15,7 @@ export type P3 = {x: number; y: number; z: number}
 export type Lens = {pos: P3; look: P3; fov: number}
 
 /** seconds: the push into the thing, what is left of it after the cut, and the swing from one lens to the next */
-export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this (metres) is another place */ far: 50, /** the push ends this close to the thing */ close: 0.9, /** and this close to a face */ face: 1.25, /** his back is to the lens past this turn, and it stops this far to the side of his nose (radians) */ turned: 1.2, side: 0.65, /** with nobody there it looks this far up the street */ ahead: 7, /** and creeps on this long, at most, while the other side is being built */ wait: 1.6, creep: 0.12, zoom: 0.62, carry: 0.3} as const
+export const WAY_IN = {push: 0.62, land: 0.7, swing: 0.95, /** farther than this (metres) is another place */ far: 50, /** the push ends this close to the thing */ close: 0.9, /** and this close to a face */ face: 1.25, /** his back is to the lens past this turn, and it stops this far to the side of his nose (radians) */ turned: 1.2, side: 0.65, nose: 0.5, /** and it passes the hero's own head this wide */ head: 0.5, /** it goes up a street that is open for this long, never into the wall he stands before */ open: 4, /** with nobody there it looks this far up the street */ ahead: 7, /** and creeps on this long, at most, while the other side is being built */ wait: 1.6, creep: 0.12, zoom: 0.62, carry: 0.3} as const
 
 const clamp = (k: number) => Math.max(0, Math.min(1, k)), mix = (a: number, b: number, k: number) => a + (b - a) * k
 const ease = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }
@@ -41,14 +41,31 @@ export function push(a: Lens, to: P3, k: number, /** what it looks at on the way
   const on = 1 - WAY_IN.creep * (1 - Math.exp(-Math.max(0, k - 1)))
   return {pos: mixP(a.pos, to, go * e), look: mixP(a.look, at.look ?? to, ease(Math.min(1, k * 1.8))), fov: mix(a.fov, a.fov * WAY_IN.zoom, e) * on}
 }
-/** the push into somebody who has his back to the lens: round him to his face, the short way, never through him to the wall behind.
- *  `faces`: the way he looks (the figure's own turn). A face that is already towards the lens is gone into straight */
-export function toFace(a: Lens, eyes: P3, faces: number, k: number): Lens {
-  const at = Math.atan2(a.pos.x - eyes.x, a.pos.z - eyes.z), off = Math.atan2(Math.sin(at - faces), Math.cos(at - faces))
-  if (Math.abs(off) <= WAY_IN.turned) return push(a, eyes, k, {close: WAY_IN.face})
-  const w = faces + Math.sign(off) * WAY_IN.side, b: Lens = {pos: {x: eyes.x + Math.sin(w) * WAY_IN.face, y: eyes.y, z: eyes.z + Math.cos(w) * WAY_IN.face}, look: eyes, fov: a.fov * WAY_IN.zoom}
-  const v = swing(a, b, eyes, Math.min(1, k)), on = 1 - WAY_IN.creep * (1 - Math.exp(-Math.max(0, k - 1)))
-  return {...v, look: mixP(a.look, eyes, ease(Math.min(1, k * 1.8))), fov: v.fov * on}
+export type FaceSide = {/** the side it stops on */ w: number; /** his back is to it: it goes round him */ round: boolean; /** this way round */ dir: number}
+/** from which side the lens looks into somebody's face: asked once, when the push begins, so it never changes its mind on the way.
+ *  A little to the side of his nose always (the one he looks at stands there), on the side the lens comes from; `round`: his back is to it */
+export function faceSide(a: Lens, eyes: P3, /** the way he looks (the figure's own turn) */ faces: number): FaceSide {
+  const at = Math.atan2(a.pos.x - eyes.x, a.pos.z - eyes.z), off = Math.atan2(Math.sin(at - faces), Math.cos(at - faces)), round = Math.abs(off) > WAY_IN.turned
+  return {w: faces + (Math.sign(off) || 1) * (round ? WAY_IN.side : Math.max(WAY_IN.nose, Math.abs(off))), round, dir: -(Math.sign(off) || 1)}
+}
+/** the push into somebody: straight to his face, or round him to it, never through him to the wall behind; and past the hero's own head, not through it */
+export function toFace(a: Lens, eyes: P3, side: FaceSide, k: number, him?: P3): Lens {
+  const b: Lens = {pos: {x: eyes.x + Math.sin(side.w) * WAY_IN.face, y: eyes.y, z: eyes.z + Math.cos(side.w) * WAY_IN.face}, look: eyes, fov: a.fov * WAY_IN.zoom}
+  const c = clamp(k), on = 1 - WAY_IN.creep * (1 - Math.exp(-Math.max(0, k - 1))), e = side.round ? ease(c) : c * c, v = {pos: mixP(a.pos, b.pos, e), fov: mix(a.fov, b.fov, e)}
+  if (side.round) { // (an arc about him all the way, however he moves: the way round is not chosen again)
+    const at = Math.atan2(a.pos.x - eyes.x, a.pos.z - eyes.z), t = Math.atan2(Math.sin(side.w - at), Math.cos(side.w - at)), turn = t * side.dir < -1.5 ? t + side.dir * Math.PI * 2 : t
+    const w = at + turn * e, r = mix(Math.hypot(a.pos.x - eyes.x, a.pos.z - eyes.z), WAY_IN.face, e); v.pos = {x: eyes.x + Math.sin(w) * r, y: v.pos.y, z: eyes.z + Math.cos(w) * r}
+  }
+  const pos = him && !side.round ? beside(a.pos, b.pos, v.pos, him) : v.pos
+  return {pos, look: mixP(a.look, eyes, ease(Math.min(1, k * 1.8))), fov: v.fov * on}
+}
+/** a straight way that would pass through the hero's head leans out beside it, and comes back */
+function beside(a: P3, b: P3, p: P3, him: P3): P3 {
+  const dx = b.x - a.x, dz = b.z - a.z, n = Math.hypot(dx, dz) || 1, ux = dx / n, uz = dz / n, rx = p.x - him.x, rz = p.z - him.z
+  const along = rx * ux + rz * uz, lat = rx * -uz + rz * ux, short = WAY_IN.head - Math.abs(lat); if (short <= 0) return p
+  // (nothing at either end: the way starts and ends where it should)
+  const f = Math.exp(-((along / WAY_IN.head) ** 2)), o = (lat < 0 ? -1 : 1) * short * f, run = clamp(Math.hypot(p.x - a.x, p.z - a.z) / 0.5) * clamp(Math.hypot(p.x - b.x, p.z - b.z) / 0.5)
+  return {x: p.x - uz * o * run, y: p.y, z: p.z + ux * o * run}
 }
 /** the first picture after the cut goes on the way the push was going: wider, and closing to its own width */
 export const landing = (fov: number, t: number): number => fov * (1 + WAY_IN.carry * (1 - clamp(t / WAY_IN.land)) ** 2)

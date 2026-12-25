@@ -60,8 +60,10 @@ export const TRACK_RECORDS: Readonly<Record<string, TrackStationRecord>> = {
   'pao-first-to-see': {night: n('1987-12-09', 'Panathinaikos', 5, 1, 'Honvéd', A(PAO + 'wave-auto.json')), films: [ctx('QEMxE54X5vQ')]},
   'pao-the-chair': {night: n('1992-11-04', 'Juventus', 0, 0, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [ctx('q6osXPVz58Q')]},
   'pao-dads-seat': {night: n('1995-11-22', 'Panathinaikos', 2, 0, 'AaB', A(PAO + 'wave-auto.json')), films: [ctx('i2y8uy2gx54')]},
+  'pao-other-side': {night: n('1999-09-26', 'AEK Athens', 1, 2, 'Panathinaikos', A(AEK + 'wave-deep-history-2026-10-08.json')), films: [ctx('Va9_UkPXoGU')]},
   'pao-first-look': {night: n('2004-05-08', 'Panathinaikos', 3, 1, 'Olympiacos', A(PAO + 'wave-parity-2026-10-06.json')), films: [m('g048UokW2iI'), ours('4rdUKojVOiE')]},
   'pao-call-me': {night: n('2008-11-26', 'Inter', 0, 1, 'Panathinaikos', A(PAO + 'wave-auto.json')), films: [m('pZOWhTlmkac'), ours('qK2p4-7SC5U')]},
+  'pao-same-coat': {night: n('2022-05-11', 'Olympiacos', 1, 2, 'Panathinaikos', A(PAO + 'wave-four-clubs-2026-10-08.json')), films: [ctx('yVuApmYWKjM')]},
 
   'ata-first-page': {night: n('1988-04-20', 'Atalanta', 1, 2, 'Mechelen', A(ATA + 'core.json')), films: [m('iRfGFAfBsD0')]},
   'ata-other-city': {night: n('2020-02-19', 'Atalanta', 4, 1, 'Valencia CF', A(ATA + 'wave-history-2026-10-20.json')), films: [m('HyDVbmbYG2c'), ours('ft9K5YywahE')]},
@@ -162,6 +164,7 @@ export const TRACK_FACTS: Readonly<Record<string, TrackFacts>> = {
   'pao-dads-seat': {comp: 'UEFA Champions League', scorers: [['Alexandros Alexoudis', 1], ['Georgios Georgiadis', 38]]},
   'pao-first-look': {comp: 'Greek Cup final'},
   'pao-call-me': {comp: 'UEFA Champions League', scorers: [['Josu Sarriegi', 69]]},
+  'pao-other-side': {comp: 'Greek league'}, 'pao-same-coat': {comp: 'Super League play-offs'},
   'ata-first-page': {comp: 'European Cup Winners\' Cup', scorers: [['Oliviero Garlini', 39]]},
   'ata-other-city': {comp: 'UEFA Champions League 2019/20'}, 'ata-the-window': {comp: 'UEFA Champions League 2019/20'}, 'ata-dont-throw': {comp: 'UEFA Champions League 2019/20'},
   'ata-third-drawing': {comp: 'UEFA Europa League 2023/24'},

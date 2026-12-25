@@ -40,6 +40,8 @@ export type Station = {
   where: 'stand' | 'home' | 'street' | 'away'
   day: 'any' | 'matchday'
   ways: Way[]
+  /** another station this one speaks of: it is not offered before that one was lived */
+  after?: string
   /** the complication's answers (the line is `story.m.<id>.c`) */
   choices: [string, string, ...string[]]
   /** the turn speaks of the game: asked after it. The last age its words fit (`Mission`) */

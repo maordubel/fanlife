@@ -1,14 +1,14 @@
 {
  "before": {
   "object": 9,
-  "act": 329,
-  "model": 243,
-  "nothing": 1877
+  "act": 328,
+  "model": 244,
+  "nothing": 1885
  },
  "now": {
-  "object": 1987,
-  "act": 34,
-  "model": 116,
+  "object": 1995,
+  "act": 33,
+  "model": 117,
   "nothing": 321
  },
  "open": {
@@ -16,8 +16,8 @@
   "photo": 16,
   "ticket": 14,
   "shirt": 8,
-  "scarf": 14,
   "coat": 18,
+  "scarf": 14,
   "ball": 10,
   "box": 11,
   "card": 11,

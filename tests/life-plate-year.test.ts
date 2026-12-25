@@ -56,11 +56,15 @@ describe('the nights of a life come in the order of their dates', () => {
     expect(kept).toBeGreaterThan(5)
   }, 180_000)
   it('the chapter waits for the station whose night came first, at that age only, and never when there is none', () => {
-    const next = {id: 'know-in-time', age: 13}, station = NIGHT_BEFORE['know-in-time']!, has = (id: string) => id === station
+    const next = {id: 'know-in-time', age: 13}, station = NIGHT_BEFORE['know-in-time']![0]!, has = (id: string) => id === station
     expect(heldBy({age: 13, done: []}, next, has)).toBe(station)
     expect(heldBy({age: 13, done: [station]}, next, has)).toBeNull()
     expect(heldBy({age: 13, done: []}, next, () => false)).toBeNull()
     expect(heldBy({age: 14, done: []}, next, has)).toBeNull()
+    // (one chapter may wait for a station of each club: every life has its own, and only that one)
+    for (const [id, stations] of Object.entries(NIGHT_BEFORE)) for (const s of stations) {
+      const m = missionById(id)!; expect(missionById(s)!.age, `${s} before ${id}`).toBe(m.age); expect(heldBy({age: m.age, done: []}, m, x => x === s)).toBe(s)
+    }
   })
   it('a station whose night came after a younger chapter’s waits for that chapter, and only while it is in front of him', () => {
     for (const [station, chapter] of Object.entries(NIGHT_AFTER)) {

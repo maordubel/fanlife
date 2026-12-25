@@ -74,12 +74,16 @@ export const TRACK_SCENES: Readonly<Record<string, StationScene>> = {
   'pao-the-chair': {ways: {turn: 'You turned the chair. He saw the end for himself, and nobody had to say it.', front: 'You told it to the end. The pencil stayed on the table: nothing to circle.'},
     back: {'turn-chair': 'I turned a chair for someone once. Tonight somebody turns one for me.', 'tell-him': 'I told a whole night to the man behind me. I tell things now.'}},
   'pao-dads-seat': {ways: {'his-card': 'You were still looking for the seat, his card in your hand, when the whole row stood up.', early: 'You were in before anyone. The seat wasn’t even warm when the whole row stood up.'},
-    back: {'his-row': 'I sat in Dad’s seat once. Tonight I give my place away.', 'with-mates': 'I left Dad’s seat empty once, for my mates. Tonight I keep a place for someone.'}},
+    back: {'his-row': 'I sat in Dad’s seat once. Tonight nobody may know my seat.', 'with-mates': 'I left Dad’s seat empty once, for my mates. Tonight it is one mate and one coat.'}},
+  'pao-other-side': {ways: {'with-him': 'You and {mate} stood in the wrong crowd with the right scarf. Only the two of you knew.', 'alone-early': 'You were there long before {mate}, sweating like a man with a secret.'},
+    back: {fever: 'I once said I had a fever. Tonight I do, and so does everyone.', 'one-button': 'I opened one button once. Tonight the coat stays at home.'}},
   'pao-first-look': {ways: {steady: 'You held him steady in the crush. He saw it, and you saw him see it.', 'front-place': 'He had the front place. He told you the final all the way home.'},
     back: {'hold-on': 'I held him up. He calls me first now, every time.', 'give-place': 'I gave him my place. Tonight he keeps his promise.'}},
   'pao-call-me': {ways: {'wait-call': 'The phone rang and he was shouting before you said a word.', broadcast: 'The kiosk radio on the avenue. You had it a breath before he did.'},
     missed: 'The kiosk shutter came down at the anthem. He rang from his friend’s and told it twice, once for each of you.',
-    back: {'tell-him': 'I told him I already knew. He laughed. On the away day I tell Dad nothing first.', 'let-him-tell': 'I let him tell it. On the away day, Dad tells it to me.'}},
+    back: {'tell-him': 'I told him I already knew. He laughed. He still rings first.', 'let-him-tell': 'I let him tell it. He has told it every year since.'}},
+  'pao-same-coat': {ways: {'by-train': 'You sat across from {mate} the whole line and never looked at him. Your shoulders were shaking.', strangers: 'Two strangers in one row, with one smile and one bad idea about a coat.'},
+    back: {'hold-breath': 'I held my breath across a whole city once. Today, with Dad, I breathe.', 'leave-open': 'I left the coat open that night. Today Dad does up my top button.'}},
 
   /* ── Olympiacos: the fold ── */
   'oly-fold': {ways: {'with-dad': 'You walked up with him. The fold was the first thing he taught you.', kiosk: 'The ticket from the kiosk, then his fold. It never tore.'},

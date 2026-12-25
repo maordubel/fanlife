@@ -132,7 +132,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
     turn: [['disclose', [sf('INTL.02', 'favour', 'disclosed'), sf('INTL.02', 'clean')]], ['favour', [sf('INTL.02', 'favour', 'granted'), bond('mate', 1)]]],
     aftermath: [], acts: {plan: 'three-yeses'}},
   {id: 'intl-two-languages', scenes: ['INTL.03'], age: 29, giver: NEIGHBOUR, place: 'ground', day: 'matchday', after: 'intl-scarf', has: ['script:INTL.02:clean'], until: UNTIL.midlife, mood: 'slow', verbs: ['late-shift'],
-    ways: [['read-it-back', [go('ground'), t('neighbour', 'read')]], ['the-desk', [go('kiosk'), go('ground')]]],
+    ways: [['read-it-back', [go('ground'), t('neighbour', 'read')]], ['the-desk', [go('ground')]]],
     turn: [['finish', [sf('INTL.03', 'desk', 'finished'), keep('venue-lanyard')]], ['leave', [sf('INTL.03', 'desk', 'left')]]],
     aftermath: [], acts: {read: 'phone-call'}},
 

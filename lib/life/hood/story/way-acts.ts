@@ -64,6 +64,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'their-banner/the-decoy': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.their-banner.mate', v: 'bait'},
   // three times a seat was kept for him, and tonight all three want him again
   'life-three-chairs/the-chairs': {act: PANES_ID as unknown as ActId, say: 'story.s.life-three-chairs.chairs'},
+  // across the city among the other colours, the scarf under a coat: nothing may show on his face
+  'pao-other-side/with-him': {act: FACE_ID as unknown as ActId, say: 'story.s.pao-other-side.with-him'},
   'pao-the-roof/ladder': {act: ROOF_RUN, say: 'story.s.pao-the-roof.ladder'}, 'pao-the-roof/tape': {act: ROOF_RUN, say: 'story.s.pao-the-roof.tape'},
 }
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */

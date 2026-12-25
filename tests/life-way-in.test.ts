@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {IN_WORLD, def3d, lensNow, lensOf, newAct3d} from '@/lib/life/hood/acts3d'
-import {landing, leaned, push, swing, tense, toFace, WAY_IN, type Lens} from '@/lib/life/hood/acts3d/entry'
+import {faceSide, landing, leaned, push, swing, tense, toFace, WAY_IN, type Lens} from '@/lib/life/hood/acts3d/entry'
 
 const him = {x: 0, y: 0, z: 0}, lens = (x: number, z: number, y = 1.4, fov = 50): Lens => ({pos: {x, y, z}, look: {x: 0, y: 1.2, z: 0}, fov})
 const steps = (f: (k: number) => Lens) => Array.from({length: 61}, (_, i) => f(i / 60))
@@ -21,12 +21,18 @@ describe('the way into a mission is one camera move (docs/rules/life-the-way-in.
     expect(far[60]!).toBeCloseTo(WAY_IN.close, 3); expect(far[59]! - far[60]!).toBeGreaterThan(far[29]! - far[30]!)
   })
   it('into somebody: to his face from wherever the lens stands, round him and never through his head (25.12.2026: it went through Dad to a bare wall)', () => {
-    const eyes = {x: 0, y: 1.65, z: 0}
+    const eyes = {x: 0, y: 1.65, z: 0}, go = (from: Lens, faces: number, him?: {x: number; y: number; z: number}, at = (_: number) => eyes) => { const side = faceSide(from, eyes, faces); return steps(k => toFace(from, at(k), side, k, him)) }
     for (let i = 0; i < 24; i++) for (const r of [1.8, 2.6, 3.4]) { const w = i / 24 * Math.PI * 2, from = {pos: {x: Math.sin(w) * r, y: 1.9, z: Math.cos(w) * r}, look: {x: 1, y: 1, z: -2}, fov: 50}
-      const v = steps(k => toFace(from, eyes, 0.4, k)), end = v[60]!
+      const v = go(from, 0.4), end = v[60]!
       for (const p of v) expect(Math.hypot(p.pos.x, p.pos.y - eyes.y, p.pos.z), 'through him').toBeGreaterThan(1)
       for (const k of ['x', 'y', 'z'] as const) { expect(v[0]!.pos[k]).toBeCloseTo(from.pos[k], 5); expect(end.look[k]).toBeCloseTo(eyes[k], 5) }
-      const off = Math.atan2(end.pos.x, end.pos.z) - 0.4; expect(Math.abs(Math.atan2(Math.sin(off), Math.cos(off))), 'his face, not the back of his head').toBeLessThan(WAY_IN.turned + 0.01) }
+      const off = Math.atan2(end.pos.x, end.pos.z) - 0.4; expect(Math.abs(Math.atan2(Math.sin(off), Math.cos(off))), 'his face, not the back of his head').toBeLessThan(WAY_IN.turned + 0.01)
+      // he is still walking up: the lens goes with him and never changes its mind on the way
+      const m = go(from, 0.4, undefined, k => ({x: 0.7 * k, y: 1.65, z: -0.6 * k})); for (let q = 1; q < m.length; q++) expect(Math.hypot(m[q]!.pos.x - m[q - 1]!.pos.x, m[q]!.pos.z - m[q - 1]!.pos.z), 'a jump').toBeLessThan(0.4) }
+    // a grown hero stands between the lens and the one he talks to: past his head, not through it, and not at rest behind it
+    for (const d of [1, 1.4, 2.2, 3.2]) { const hero = {x: 0, y: 0, z: d}, from = {pos: {x: 0.1, y: 1.9, z: d + 3}, look: {x: 0, y: 1.4, z: 0}, fov: 50}, v = go(from, 0, hero)
+      for (const p of v) expect(Math.hypot(p.pos.x - hero.x, p.pos.z - hero.z), `through his own head at ${d} m`).toBeGreaterThan(0.4)
+      for (let q = 1; q < v.length; q++) expect(Math.hypot(v[q]!.pos.x - v[q - 1]!.pos.x, v[q]!.pos.z - v[q - 1]!.pos.z), 'a jump').toBeLessThan(0.3) }
   })
   it('the picture after the cut goes on the same way and comes to rest', () => {
     const v = Array.from({length: 40}, (_, i) => landing(40, (i / 39) * WAY_IN.land))

@@ -4592,7 +4592,7 @@
 3. **Suggest somewhere else** `elsewhere`
    1. Talk to Ofir (The corner): Ofir: “Sit. Say nothing. Perfect.”
    2. Go to Kiosk corner (SoGood on Luria) — objective: “To the kiosk corner”
-      - **Mini-game opens here:** “The real one” (`spot-the-shirt`) — Find the real shirt. How: Slide the lens over the shirts, then tap the real one. Compare the details before the shuffle. Follow the genuine shirt and tap it once the shirts settle. Scene: Three shirts on a rail and a reference card.
+      - **Mini-game opens here:** “The window” (`coin-count`) — Coins in a row against the card. How: Tap real coins to put them on the sill. Add the coins to cover the price. Leave metal washers behind. You can also drag each coin down. Scene: Coins on a window sill under a price card.
    - **What this way changes:** the life remembers `script:F25:hour` = elsewhere
 
 **The turn (told as it happens, after his first step)**
@@ -13203,6 +13203,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.europe-tickets`: “Two tickets, side by side”
 - `story.keep.evening-note`: “A note from that evening”
 - `story.keep.exhibition-card`: “The exhibition card”
+- `story.keep.far-side-ticket`: “A ticket from the far side of town”
 - `story.keep.favour-note`: “The note on a favour”
 - `story.keep.favourite-sticker`: “Your favourite sticker”
 - `story.keep.fence-thread`: “A thread from the fence”
@@ -13265,6 +13266,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.named-card`: “The card with a name”
 - `story.keep.night-ticket`: “The night the last one had gone”
 - `story.keep.old-set-board`: “A board from the old set”
+- `story.keep.one-button-coat`: “An old coat with one button”
 - `story.keep.one-evening-card`: “The card for one evening”
 - `story.keep.one-way-ticket`: “A one-way ticket”
 - `story.keep.other-whistle`: “The quiet after the other whistle”

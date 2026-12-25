@@ -2,18 +2,18 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-18962 story lines read, 3452 name a thing a hand could hold, in 1260 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2458.
+18998 story lines read, 3469 name a thing a hand could hold, in 1267 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2466.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 1987 (81%) |
-| the mini-game that is about it | 329 | 34 (1%) |
-| a model in the room, or in the street | 243 | 116 (5%) |
-| **nothing, the word alone** | 1877 | **321 (13%)** |
+| an object drawn on the glass | 9 | 1995 (81%) |
+| the mini-game that is about it | 328 | 33 (1%) |
+| a model in the room, or in the street | 244 | 117 (5%) |
+| **nothing, the word alone** | 1885 | **321 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
-## What he keeps: 292 things, 12 he carries
+## What he keeps: 294 things, 12 he carries
 
 Every one has its own row. `nothing` is a thing the sentence itself says is not an object (a promise, a name).
 
@@ -22,7 +22,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | paper | 39 | fridge-list, calendar-page, two-scores, six-squares, w-table2017-personal-copy, empty-scorebox … |
 | nothing | 29 | the-usual, the-telling, the-tune, what-stayed, empty-shelf, my-place … |
 | photo | 23 | photo-beside, after-photo, touchline-photo, coat-photo, board-photo, closed-door-photo … |
-| ticket | 21 | final-ticket, final-stub, first-new-ticket, spare-ticket, folded-ticket, cracked-ticket … |
+| ticket | 22 | final-ticket, final-stub, first-new-ticket, spare-ticket, folded-ticket, cracked-ticket … |
 | card | 14 | season-card, dads-card, member-card, licence, liaison-card, quiz-card … |
 | shirt | 12 | shirt, second-shirt, small-shirt, giant-shirt, rolled-cuffs, gift-shirt … |
 | book | 12 | the-open-page, last-copy, first-issue, w-double2010-personal-page, w-europe2010-page, the-diary … |
@@ -46,6 +46,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | lanyard | 3 | press-pass, duty-badge, venue-lanyard |
 | sign | 3 | kiosk-sign, coach-sign, old-set-board |
 | map | 3 | paper-map, map-with-a-mark, road-map |
+| coat | 2 | one-button-coat, the-coat |
 | bib | 2 | trial-bib, steward-bib |
 | letter | 2 | letter, mandate-letter |
 | phone | 2 | two-recordings, w-earned-interview-clip |
@@ -53,7 +54,6 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | whistle | 2 | the-first-whistle, coach-whistle |
 | box | 2 | box, tin-of-stubs |
 | bracket | 1 | cardboard-bracket |
-| coat | 1 | the-coat |
 | patch | 1 | sleeve-patch |
 | sheet | 1 | tifo-sheet |
 | newspaper | 1 | friends-first-page |
@@ -163,10 +163,10 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 |---|---|---|---|---|---|
 | radio | 127 | 105 | · | 9 | 13 |
 | photo | 104 | 81 | · | 7 | 16 |
-| ticket | 102 | 74 | 6 | 8 | 14 |
+| ticket | 103 | 75 | 5 | 9 | 14 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
-| scarf | 94 | 74 | 2 | 4 | 14 |
-| coat | 91 | 69 | · | 4 | 18 |
+| coat | 97 | 75 | · | 4 | 18 |
+| scarf | 95 | 75 | 2 | 4 | 14 |
 | ball | 78 | 60 | 3 | 5 | 10 |
 | box | 68 | 56 | · | 1 | 11 |
 | card | 67 | 53 | 2 | 1 | 11 |

@@ -24,7 +24,7 @@ export const isCore = (id: string): boolean => CORE_SET.has(id)
 export const BEFORE_SAME_AGE: ReadonlySet<string> = new Set(['open-radio', 'open-wall'])
 /** a club's own station whose recorded night came before the night the main chapter of the same age stands on: that
  *  chapter waits for it, so no life walks back to an earlier night (held by tests/life-plate-year.test.ts) */
-export const NIGHT_BEFORE: Readonly<Record<string, string>> = {'know-in-time': 'hta-another-home', 'away-abroad': 'hta-sixteen-years', 'first-away': 'pao-the-chair'}
+export const NIGHT_BEFORE: Readonly<Record<string, readonly string[]>> = {'know-in-time': ['hta-another-home'], 'away-abroad': ['hta-sixteen-years', 'pao-other-side'], 'first-away': ['pao-the-chair']}
 /** the other way round: a club's own station whose night came after the night of a main chapter of younger years waits for that chapter, as long as it is still in front of him */
 export const NIGHT_AFTER: Readonly<Record<string, string>> = {'hta-how-many': 'no-ticket'}
 export const tooSoon = (id: string, state: Pick<StoryState, 'done'>, isAhead: (chapter: string) => boolean): boolean => { const c = NIGHT_AFTER[id]; return !!c && !state.done.includes(c) && isAhead(c) }
@@ -54,8 +54,8 @@ const grace = (id: string): number => (id.startsWith('bio-') ? 1 : 0)
  */
 export function heldBy(state: Pick<StoryState, 'age' | 'done'>, next: Pick<Mission, 'id' | 'age'> | null, available: (id: string) => boolean): string | null {
   if (!next) return null
-  const station = NIGHT_BEFORE[next.id]
-  if (station && state.age === next.age && !state.done.includes(station) && available(station)) return station
+  const station = state.age === next.age ? NIGHT_BEFORE[next.id]?.find(s => !state.done.includes(s) && available(s)) : undefined
+  if (station) return station
   for (const id of CORE) {
     if (state.done.includes(id) || !available(id)) continue
     const c = [...CHAPTERS, ...CHAPTERS_LATE].find(x => x.id === id)!

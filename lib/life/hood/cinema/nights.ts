@@ -21,7 +21,7 @@ export const NIGHT_KIND: Readonly<Record<string, NightKind>> = {
   // AEK Athens
   'aek-empty-side': 'stand', 'aek-other-room': 'radio', 'aek-leaves-early': 'stand', 'aek-return-it': 'stand', 'aek-six-results': 'screen',
   // Panathinaikos
-  'pao-circle': 'radio', 'pao-the-roof': 'radio', 'pao-first-to-see': 'stand', 'pao-the-chair': 'screen', 'pao-dads-seat': 'stand', 'pao-first-look': 'stand', 'pao-call-me': 'line', 'local-pao': 'screen',
+  'pao-circle': 'radio', 'pao-the-roof': 'radio', 'pao-first-to-see': 'stand', 'pao-the-chair': 'screen', 'pao-dads-seat': 'stand', 'pao-other-side': 'stand', 'pao-first-look': 'stand', 'pao-call-me': 'line', 'pao-same-coat': 'stand', 'local-pao': 'screen',
   // Olympiacos
   'oly-fold': 'stand', 'oly-dont-throw': 'stand', 'oly-unfold': 'screen', 'oly-may-slot': 'screen', 'oly-hands-up': 'stand', 'local-oly': 'radio',
   // Atalanta
