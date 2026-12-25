@@ -424,4 +424,5 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-one-yes](life-one-yes.md) · LIFE: the way he chose is his yes and it begins by itself; people walk up to him; no card before a game, nothing laid over one, nothing said twice (25.12.2026)
 - [life-the-first-mission](life-the-first-mission.md) · LIFE: the first mission stands on a real match, is given by his father in need, is one gesture, and ends on the question the next chapter answers (25.12.2026)
 - [life-phone-card](life-phone-card.md) · LIFE: a phone holds on its graphics card only what is round him; the rest is put down and goes up again before it is seen (25.12.2026)
+- [life-one-head](life-one-head.md) · LIFE: one head for every screen that is his (torn strip, one row of five), his real picture in the bag, men in his alphabet, a first-time line leaves with its screen (25.12.2026)
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models; the boy never smokes and never drinks (25.12.2026)
