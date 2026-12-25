@@ -62,5 +62,5 @@ export function wayStyle(club: string | null | undefined, year: number, away?: R
 
 /** who is on the way in on a match day, out of its middle: by the turnstile, on the stairs, on the landing. `face` 0 looks back at the street */
 export const wayPeople = (p: StandPlan): {x: number; z: number; face: number; steward?: true}[] => ([
-  [1.5, 2.5, -0.9, 1], [-2.15, 5.1, 2.7], [2.2, 6.9, 3.5], [-2.2, 9.5, 1.9], [2.25, 9.9, 4.1],
+  [1.5, 2.5, -0.9, 1], [-2.15, 5.1, 2.7], [2.25, 9.9, 4.1], // (three: each is a whole person close to a phone's lens)
 ] as const).map(([x, d, face, s]) => ({x, z: p.wallZ - d, face, ...(s ? {steward: true as const} : {})}))

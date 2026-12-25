@@ -2712,7 +2712,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
             rayCaster.far = Infinity } }
         if (freeYaw !== null && lens) { const left = Math.atan2(Math.sin(freeYaw - lens.yaw), Math.cos(freeYaw - lens.yaw)); if (Math.abs(left) < 0.03 || sp >= 0.3 || userLook || led) freeYaw = null; else lens = {...lens, yaw: lens.yaw + left * Math.min(1, dt * 2.2)} }
         // (on the way in to the stand the lens is kept inside it by its own numbers, below: a beam overhead never pulls it onto his neck)
-        if (upWay && wayD > 0.5) pullWant = 1
+        { const st = level.hood.stand, c = st ? st.wallZ - cam.position.z : -1; if (st && ((upWay && wayD > 0.5) || (c > 0 && c < 11.6 && Math.abs(cam.position.x) < 3))) pullWant = 1 }
         pull += (pullWant - pull) * (handed ? 1 : pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
@@ -2722,16 +2722,18 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const ahead = followCity ? rig.ahead * Math.min(1, pull) : rig.ahead
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
       // up the stairs the lens climbs behind him, low, under the soffit, and looks where the light is; coming down it looks down them
-      if (level.hood?.stand && wayK > 0.02) { const st = level.hood.stand, c = st.wallZ - cam.position.z
+      let lensOut = 1 // how far the lens itself is out of the mouth: it rises over the heads only then, never through the soffit
+      if (level.hood?.stand) { const st = level.hood.stand, c = st.wallZ - cam.position.z
         if (upWay) rigLook.y += (waySlope(wayD - fz * (ahead + 0.8)) - waySlope(wayD)) * 0.55
-        if (c > -0.4 && c < 11.2 && Math.abs(cam.position.x) < 4) { cam.position.x = THREE.MathUtils.clamp(cam.position.x, -2.6, 2.6); cam.position.y = Math.max(waySlope(c) + 0.55, Math.min(wayCeiling(c) - 0.12, cam.position.y)) } }
+        if (c > -0.4 && c < 11.4 && Math.abs(cam.position.x) < 4) { lensOut = 0; cam.position.x = THREE.MathUtils.clamp(cam.position.x, -2.6, 2.6); cam.position.y = Math.max(waySlope(c) + 0.55, Math.min(wayCeiling(c) - 0.12, cam.position.y)) }
+        else if (c >= 11.4 && Math.abs(cam.position.x) < 4) lensOut = Math.min(1, (c - 11.4) / 1.6) }
       // on the walkway at the top of the terrace the picture is the ground: the lens rises a little over the heads in front
       // and looks down the terrace to the pitch while he faces it (it still follows him; it only lifts its eye)
       { const sp0 = level.hood?.stand, onW = !!sp0 && sim.x >= sp0.terrace.x0 && sim.x <= sp0.terrace.x1 && sim.z >= sp0.terrace.z0 - sp0.terrace.rows * sp0.terrace.depth && sim.z <= sp0.walkway.z1
         standK += ((onW ? 1 : 0) - standK) * Math.min(1, dt * 2.5)
         if (standK > 0.01 && sp0) { const toPitch = Math.max(0, -fz) // facing the pitch (−z): how much
           const e = standK * toPitch, py = sp0.pitch.y + 1.5, far = sim.z - (sp0.walkway.z0 - sp0.pitch.z1) - 12
-          rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * STAND_CAMERA[o.standView?.() ?? 'family'] } }
+          rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * lensOut * STAND_CAMERA[o.standView?.() ?? 'family'] } }
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
       camLook.lerp(rigLook, handed ? 1 : followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
