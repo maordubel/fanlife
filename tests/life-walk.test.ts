@@ -31,6 +31,6 @@ describe('the way to the light', () => {
   it('keeps the map, the car and the bag off the glass until he has talked to his father', () => {
     const css = read('components/clubs/life/hood/hud.module.css')
     expect(css).toContain(".hud[data-first='true'] :is(.stub, .mapBtn)")
-    expect(read('components/clubs/life/hood/HoodHost.tsx')).toContain('place={hint ? null : placeName} first={!!hint}')
+    expect(read('components/clubs/life/hood/HoodHost.tsx')).toContain('place={hint || firstEvening ? null : placeName} first={!!hint}')
   })
 })

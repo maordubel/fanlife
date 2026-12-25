@@ -227,6 +227,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 
 ## Brand, design and mobile
 
+- [drive-library-first](drive-library-first.md) · Before anything that is seen is drawn, the owner's Drive library and its index are opened: graphics and inspirations first (25.12.2026)
 - [8](008.md) · Design tokens only, in TWO scoped systems
 - [yellow-hapoel-only](yellow-hapoel-only.md) · The no-yellow rule is Hapoel Tel Aviv's only: `lib/brand/yellowBan.ts → yellowBanned` (Hapoel, THE WORKER's host, art, brand, shell); other clubs and the club-less hub may show yellow; rival-colour rules unchanged (1.12.2026)
 - [9](009.md) · RTL-first
@@ -417,4 +418,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [album-spots](album-spots.md) · THE ALBUM on every page that names a man: one component in three sizes, five open men a day, an empty frame until he is held, a link that lands on his page (24.12.2026)
 - [life-hooligan-life](life-hooligan-life.md) · LIFE: the hooligan's life is approved: urgency and fear, no blow in a close shot, no blood, no button that hits; always a price, never a prize (owner, 25.12.2026)
 - [printful-line-survives](printful-line-survives.md) · Printful: one drawing at a time, one product a run, saved as it finishes; a supporter's print is known by its words as well as its id (25.12.2026)
+- [life-one-yes](life-one-yes.md) · LIFE: the way he chose is his yes and it begins by itself; people walk up to him; no card before a game, nothing laid over one, nothing said twice (25.12.2026)
+- [life-the-first-mission](life-the-first-mission.md) · LIFE: the first mission stands on a real match, is given by his father in need, is one gesture, and ends on the question the next chapter answers (25.12.2026)
+- [life-phone-card](life-phone-card.md) · LIFE: a phone holds on its graphics card only what is round him; the rest is put down and goes up again before it is seen (25.12.2026)
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models; the boy never smokes and never drinks (25.12.2026)

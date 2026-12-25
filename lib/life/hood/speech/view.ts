@@ -4,6 +4,7 @@
  */
 import type {Feel, TalkGesture, TalkMood, TalkNode} from '../talk'
 import type {Act, Beat} from './speech'
+import {stagedBeats} from './staged'
 
 type Said = {who: string; beat: Beat; ix: number; staged: boolean; act?: Act; hit?: boolean}
 const ALIAS: Readonly<Record<string, string>> = {kobi: 'dad', ofir: 'mate', pogi: 'hero', shopkeeper: 'kiosk'}
@@ -20,6 +21,11 @@ export function talkView(script: string, n: TalkNode, feel: Feel, said: Said | n
     speak: lips && his ? 1 : 0, mine: lips && who === 'hero' ? 1 : 0,
     hands: said?.act ? HANDS[said.act] ?? null : b && who === 'hero' ? b.gesture ?? null : null, punch: said && said.beat.as === 'shout' ? `${key}:${said.ix}` : null,
     want: b?.shot ? (b.shot === 'close' ? 'hero' : 'other') : who === 'hero' ? 'hero' : who === n.who || who === (ALIAS[n.who] ?? n.who) ? 'other' : null, at: `${key}:${said?.ix ?? 0}`, hit: said?.hit ? `${key}:${said.ix}` : null}
+}
+
+/** a turn is told by nobody, but when the one who has a line in it stands beside him, they are in the picture as they say it */
+export const besideHim = (n: Pick<TalkNode, 'who' | 'line'>, me: {x: number; z: number}, people: readonly {id: string; x: number; z: number; gone?: boolean}[] | undefined): boolean => {
+  const p = people?.find(q => q.id === n.who); return !!p && !p.gone && Math.hypot(p.x - me.x, p.z - me.z) < 3.2 && !!stagedBeats(n.line)?.some(b => (ALIAS[b.who] ?? b.who) === n.who || b.who === 'them')
 }
 
 /** the cutting rule: the lens goes to the face a beat asks for, and then holds it for two beats at least, so an exchange of short lines

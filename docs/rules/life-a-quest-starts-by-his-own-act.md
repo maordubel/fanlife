@@ -8,3 +8,5 @@ The owner's improvement report (§2, §3): the street must not hand the player h
 4. **Tracking is his choice.** "Look for" puts that person on the glass and on the way marks (`tracksGiver`); "Mark the way" does the same for a place. Finishing a chapter clears it.
 5. A chapter still begins only from its giver, by a choice in the talk, and can be left (rule `life-story-watch`).
 6. Still to make: a promise with an hour (somebody waits at the kiosk at six, and remembers if he did not come), the notebook written in his hand.
+
+Amended 25.12.2026 by rule `life-one-yes`: the giver walks over to him; the yes is still his.

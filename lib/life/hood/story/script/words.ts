@@ -32,11 +32,11 @@ export const SCRIPT_WORDS: Record<string, string> = {
   ...HANDS_WORDS,
   ...VARIANT_WORDS,
   'story.script.kicker': 'From the screenplay',
-  ...ch('open-radio', {title: 'Morning light', offer: '“Come here. Three stations and every one of them is rain.”', again: '“The aerial. Hold it where it sings.”', done: '“Nobody breathe till half-time.”',
-    a: {aerial: 'Hold the aerial for him', sill: 'Try it on the window sill'},
-    c: 'The cable snags and the voice drowns in hiss.', cc: {higher: 'Higher. Hold it there.', 'mum-holds': 'Ask Mum to hold the cable', 'save-it': 'Go out. He’ll save you the second half'},
-    after: 'The kitchen radio found its station, and the house leaned in to listen.',
-    s: {aerial: '“Higher. Higher. That’s my ear, not the aerial.”', sill: '“The sill, then. Radios like a view.”', end: '“That’s it. That’s the one.”'}}),
+  ...ch('open-radio', {title: 'The voice in the rain', offer: '“The whole street’s got the match. We’ve got rain. You’ve got the only free arm in the house.”', again: '“The chair’s at the window. He’s drowning in there!”', done: '“Keep that arm. We’ll be needing it.”',
+    a: {aerial: 'Hold the aerial for him', sill: 'Reach for the window'},
+    c: 'Your arm is shaking, and the match isn’t over.', cc: {higher: 'Hold it to the end', 'mum-holds': 'Hand it to Mum and sit by Dad', 'save-it': 'Go down to the others. He’ll save you the rest'},
+    after: 'You were six. The first match of your life was a voice, and you held it up.',
+    s: {aerial: '“If he shouts a name, you don’t breathe.”', sill: '“He’s out there somewhere, over the roofs. Go and get him.”', end: '“Next time you won’t have to ask what it looks like.”'}}),
   ...ch('open-wall', {title: 'The wall', offer: '“Jackets are posts. Last goal wins. You in?”', again: '“Yard. Now. Before they pick sides.”', done: '“His name? Nobody knows. Nobody asks.”',
     a: {pass: 'Play the pass', shoot: 'Go for goal', watch: 'Watch from the wall'},
     c: 'A bigger boy takes the ball. He only goes left. At the gate somebody bounces an orange ball, twice.', cc: {'back-with-me': 'After him. He’s twice your size', 'his-left-foot': 'Don’t run. Watch that left foot', 'with-efi': 'Follow the orange ball'},
@@ -142,7 +142,7 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.act.last-bus.title': 'The last bus', 'story.act.last-bus.goal': 'Run. Catch the bus before it goes',
   'story.act.last-bus.hint': 'Sprint, then let go before you run dry. The arrows are a shortcut.', 'story.act.last-bus.tap': 'Run for me', 'story.act.last-bus.meter': 'The road to the bus', 'story.act.last-bus.scene': 'A street, and a bus about to leave',
   /* what an act leaves, said on the street afterwards */
-  'story.mem.act.station.clear': 'You held the station yourself. Dad never forgets who found it.', 'story.mem.act.station.with-mum': 'Mum held the cable and you found it. Two hands, one station.', 'story.mem.act.station.hiss': 'It never came clear. You all listened to the hiss and guessed.',
+  'story.mem.act.station.clear': 'You brought the voice back yourself. Dad never forgets who found it.', 'story.mem.act.station.with-mum': 'You lost the voice and found it again, and the whole kitchen shouted at once.', 'story.mem.act.station.hiss': 'The voice never came back. The street told you, through the window.',
   'story.mem.act.touch.assist': 'Your pass found his run. He told everyone it was his idea.', 'story.mem.act.touch.score': 'Between the jackets. The good jacket, too.', 'story.mem.act.touch.recovered': 'You lost it, then chased it back. That counted for more.',
   'story.mem.act.drawer.stub': 'Inside: a ticket stub, soft as cloth.', 'story.mem.act.drawer.badge': 'Inside: a little enamel badge, one corner chipped.', 'story.mem.act.drawer.photo': 'Inside: a creased photo of people shouting.', 'story.mem.act.drawer.pennant': 'Inside: a faded pennant, folded twice.',
   'story.mem.act.drawer.again': 'You think of the thing in the drawer, the one that was there before you.',
@@ -165,7 +165,9 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.keep.road-thing': 'Something small from the road', 'story.keep.night-ticket': 'The night the last one had gone', 'story.keep.the-poster': 'The poster, folded',
 
   /* promises (the indicator says "Promise recorded / kept / broken"; these name what) */
-  'story.promise.second-half': 'Dad saves you the second half', 'story.promise.show-again': 'See it again tomorrow', 'story.promise.kiosk-favour': 'A favour owed to the kiosk',
+  'story.radio.sides': 'What a match',
+  'story.radio.day': 'One afternoon',
+  'story.promise.second-half': 'Dad saves you the rest of the match', 'story.promise.show-again': 'See it again tomorrow', 'story.promise.kiosk-favour': 'A favour owed to the kiosk',
   'story.promise.mend-tyre': 'Mend his bike tyre', 'story.promise.meet-again': 'Meet again', 'story.promise.an-evening': 'Another evening with Dad', 'story.promise.pay-back': 'Pay the loan back',
 
   /* the eight early biographies */

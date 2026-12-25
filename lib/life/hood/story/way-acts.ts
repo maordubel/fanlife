@@ -431,3 +431,7 @@ export function wayStage(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place
   const at = w?.act === act ? w.at : said >= 0 ? said : null
   return actStage({act, place: m ? placeOfAct(m, approachId, at) : null, year, club})
 }
+
+/** he has chosen a way in the talk, and the game belongs to that way: the choice was his yes (rule life-one-yes). The call
+ *  (`call.ts`) is for a moment nobody has asked him about yet: the end's megaphone, a drama, a mission with no way chosen */
+export const saidYes = (o: {mission: string; plan: string | null}): boolean => { const [mid, ap] = (o.plan ?? '').split('/'); return mid === o.mission && !!ap }

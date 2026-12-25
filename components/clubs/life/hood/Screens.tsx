@@ -217,6 +217,16 @@ export function StoryCard({view, onGo, onRemember, reduced = false, extra}: {ext
     const key = (e: KeyboardEvent) => { if (!document.querySelector('dialog[data-life="club-break"][open]') && !e.repeat && e.key.toLowerCase() === 'e') { e.preventDefault(); e.stopImmediatePropagation(); onRemember() } }
     window.addEventListener('keydown', key, true); return () => window.removeEventListener('keydown', key, true)
   }, [view.remember, onRemember])
+  // a chapter's card is read, not pressed (rule life-one-yes): it goes on by itself when there has been time to read it. A
+  // touch on the page holds it, and the button still goes at once; what a night left behind (the aftermath) waits for him
+  const go = useRef(onGo); go.current = onGo
+  const reads = view.kind === 'chapter' && !reduced && !extra ? Math.min(8000, 2600 + 260 * [view.title, ...view.lines].join(' ').split(/\s+/).length) : 0
+  useEffect(() => {
+    if (!reads) return
+    const t = window.setTimeout(() => go.current(), reads), hold = () => window.clearTimeout(t)
+    window.addEventListener('pointerdown', hold); window.addEventListener('keydown', hold)
+    return () => { hold(); window.removeEventListener('pointerdown', hold); window.removeEventListener('keydown', hold) }
+  }, [reads])
   return (
     <LgCard kind="chapter" label={view.title} kicker={view.kicker} title={view.title} plate={view.plate} life="hood-story"
       tone={view.kind === 'aftermath' ? 'warm' : 'note'} key={view.title}

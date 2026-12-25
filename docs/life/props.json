@@ -1,12 +1,12 @@
 {
  "before": {
   "object": 9,
-  "act": 330,
+  "act": 329,
   "model": 243,
   "nothing": 1831
  },
  "now": {
-  "object": 1946,
+  "object": 1945,
   "act": 34,
   "model": 116,
   "nothing": 317
@@ -48,10 +48,10 @@
   "envelope": 5,
   "boots": 4,
   "picture": 3,
+  "aerial": 5,
   "sticker": 1,
   "chalk": 1,
   "book": 1,
-  "aerial": 5,
   "badge": 3,
   "money": 4,
   "sheet": 2,
@@ -67,11 +67,11 @@
   "clipping": 3,
   "megaphone": 1,
   "tray": 1,
-  "rope": 3,
   "bedsheet": 1,
   "bucket": 4,
   "bib": 2,
   "cups": 3,
+  "rope": 3,
   "microphone": 1,
   "torch": 2,
   "their-banner": 1,

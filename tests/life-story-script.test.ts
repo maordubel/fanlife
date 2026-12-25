@@ -12,6 +12,7 @@ import {failOf} from '@/lib/life/hood/story/miss'
 import {accept, applyEffects, missionById, newLife, nextMissions, resolve, endDay} from '@/lib/life/hood/story/director'
 import {startAt} from '@/lib/life/hood/story/play'
 import {indicatorsFor} from '@/lib/life/hood/story/indicators'
+import {plugAct} from '@/lib/life/hood/acts3d/plugs'
 import {QUESTS} from '@/lib/life/hood/story/tracks'
 import {CAST_WHO} from '@/lib/life/hood/cast'
 import {remembered} from '@/lib/life/hood/story/remember'
@@ -119,7 +120,7 @@ describe('the shared chapters', () => {
 
   it('every act a chapter opens is a known act, opened by one of its own step lines', () => {
     for (const c of CHAPTERS) for (const [say, act] of Object.entries(c.acts ?? {})) {
-      expect(ACTS).toContain(act)
+      expect(ACTS.includes(act) || !!plugAct(act), act).toBe(true)
       expect(actAfterSay(say)).toBe(act)
       expect(c.ways.some(w => w.steps.some(st => st.do === 'talk' && st.say === say)), say).toBe(true)
     }
