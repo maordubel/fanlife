@@ -2374,7 +2374,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           // a tap on somebody or something: he goes there himself, and the moment he can, it begins. The stick takes him back
           let gone: Input | null = null
           { const g = goRef.current, rn = runRef.current!
-            if (g && (moving || raw.act || pg0 || carRef.current?.driving || busRef.current || performance.now() / 1000 - g.since > TAP.giveUp)) goRef.current = null
+            if (g && (moving || raw.act || pg0 || pgStood.current || actOpen.current || shellRef.current.screen !== 'playing' || carRef.current?.driving || busRef.current || performance.now() / 1000 - g.since > TAP.giveUp)) goRef.current = null
             else if (g) { if (g.t.k === 'dog' || g.t.k === 'cat') { const d = stageRef.current?.pet?.(), q = g.t.k === 'dog' ? d : d?.cat; if (q) g.t = {...g.t, x: q.x, z: q.z} }
               const there = g.t.k === 'person' ? personNear(rn)?.id === g.t.id : Math.hypot(g.t.x - rn.sim.x, g.t.z - rn.sim.z) < g.t.r * 0.9
               if (there && g.on) { goRef.current = null; act.current = false; g.on(); acc = 0; break }
@@ -3026,7 +3026,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     return out
   }
   const touchWorld = (cx: number, cy: number) => {
-    const st = stageRef.current, cv = canvasRef.current, rn = runRef.current; if (!st || !cv || !rn || shellRef.current.screen !== 'playing' || arenaRef.current || filmRef.current || pgRef.current || busRef.current || carRef.current?.driving) return
+    const st = stageRef.current, cv = canvasRef.current, rn = runRef.current; if (!st || !cv || !rn || shellRef.current.screen !== 'playing' || arenaRef.current || filmRef.current || pgRef.current || pgStood.current || actOpen.current || busRef.current || carRef.current?.driving) return
     const b = cv.getBoundingClientRect(), list = touchList(), hit = touched(st.ray((cx - b.left) / b.width * 2 - 1, 1 - (cy - b.top) / b.height * 2), list, rn.sim, level.hood?.home && roomAt(level.hood.home, rn.sim.x, rn.sim.z) ? level.hood.home.y : 0.1)
     if (!hit) return
     const lv = rn.level, way = hit.k === 'person' ? [] : Math.hypot(hit.x - rn.sim.x, hit.z - rn.sim.z) < hit.r * 0.9 ? [] : pathTo((x, z) => openGround(lv, x, z), rn.sim, hit, hit.r * 0.85)

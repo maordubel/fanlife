@@ -21,5 +21,10 @@ describe('a tap on the world', () => {
     expect(Math.hypot(a.x + 2, a.z)).toBeLessThan(0.8)
     expect(pathTo((x, z) => open(x, z) && x > 1, {x: 3, z: 0}, {x: -2, z: 0}, 0.8)).toBeNull()
   })
+  it('a game stops the walk a tap began, and a tap under a game sends him nowhere', () => {
+    const s = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), stop = /if \(g && \(([^\n]*)goRef\.current = null/.exec(s)?.[1] ?? '', from = s.slice(s.indexOf('const touchWorld'), s.indexOf('const touchWorld') + 700)
+    for (const open of ['actOpen.current', 'pgStood.current']) { expect(stop).toContain(open); expect(from).toContain(open) }
+    expect(stop).toContain("shellRef.current.screen !== 'playing'")
+  })
   it('does nothing the button could not: the host sends every tap through the same press', () => { const s = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), i = s.indexOf('const touchWorld'); expect(i).toBeGreaterThan(0); expect(s).toMatch(/goRef\.current = null; act\.current = true/) })
 })
