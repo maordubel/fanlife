@@ -70,6 +70,9 @@ bank is on the left (rule life-ussishkin-handedness; `tests/life-ussishkin-orien
 | Four-sided board over the centre, low on a match day and wound up when empty | B 00:00, C 20:30; A 01:37, D 0:28; owner 17.12 | VERIFIED (both heights) | `scoreboard.match / idle` |
 | Strings of little red and white shirts: S1's front, E2's end, under the pale bank's frame; S1's lower and slantwise on a match day | A 01:37, 03:28-03:31, D 0:28; B 00:00 | VERIFIED | `pennants`, `pennantMatch` |
 | Two long white cloths under the middle frame | D 0:28, B 00:00 | VERIFIED | `cloths` |
+| The lobby under the stand, between E2's end and S2: doorway to the court, hamburger counter, a second way to the corridor | owner 25.12.2026, from memory ("this is really the main door in the original picture, but make adjustments") | OWNER; its sizes INFERRED | `HALL_LOBBY`, `lobby()`, `kiosk()` |
+| The toilets, two doors in the corridor's inner wall | owner 25.12.2026 | OWNER | `hallBowl.ts` |
+| S1's low boards change their advertisements | owner 25.12.2026 (ours, not a period fact) | FAN LIFE | `outdoorPrint.ts hangTurning` |
 
 ## Court and skin
 

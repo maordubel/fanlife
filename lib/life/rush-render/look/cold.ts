@@ -50,12 +50,14 @@ export function coldKeeper(d: ColdDeps): Cold {
     return ball.applyMatrix4(o.matrixWorld)
   }
   /** is it drawn now, or near enough to be drawn at a turn of his head (or, hidden, at the opening of a door) */
-  const wanted = (s: THREE.Sphere | null, up: boolean, me: {x: number; z: number}): boolean => {
+  const wanted = (o: THREE.Object3D, s: THREE.Sphere | null, up: boolean, me: {x: number; z: number}): boolean => {
     if (!s) return up
     if (!(s.radius >= 0)) return false
     const c = s.center, far = Math.min(Math.hypot(c.x - me.x, c.z - me.z), Math.hypot(c.x - d.cam.position.x, c.z - d.cam.position.z)) - s.radius
     if (!up) return far < reach.door && s.radius < reach.door
-    return far < reach.near || frustum.intersectsSphere(rim.set(c, s.radius + COLD.rim))
+    // a speck far off is left out of a phone's lens (phoneCull.ts, by its layer): in front of him or not, it holds no picture
+    // (report 20261225123229: a street of 17 minutes held 595 of them when the card gave out)
+    return far < reach.near || d.cam.layers.test(o.layers) && frustum.intersectsSphere(rim.set(c, s.radius + COLD.rim))
   }
   const wake = (o: THREE.Mesh) => { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); for (const t of tex) if (cold.delete(t)) d.send(t); waiting.delete(o) }
   const lent = (t: THREE.Texture) => !!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
@@ -76,7 +78,7 @@ export function coldKeeper(d: ColdDeps): Cold {
       const mesh = it.o as THREE.Mesh, up = it.on && it.o.visible
       if (mesh.material && mesh.geometry) {
         for (const m of mats(mesh)) r.met.add(m)
-        if (wanted(where(mesh), up, me)) { seen.set(mesh.geometry, r.at); for (const m of mats(mesh)) for (const t of of(m, r.turn)) { seen.set(t, r.at); if (cold.delete(t)) d.send(t) } }
+        if (wanted(mesh, where(mesh), up, me)) { seen.set(mesh.geometry, r.at); for (const m of mats(mesh)) for (const t of of(m, r.turn)) { seen.set(t, r.at); if (cold.delete(t)) d.send(t) } }
         else r.away.push(mesh)
       }
       for (const c of it.o.children) r.todo.push({o: c, on: up})
@@ -107,7 +109,7 @@ export function coldKeeper(d: ColdDeps): Cold {
       slow = Math.max(slow, performance.now() - a)
       // what this very frame shows goes up now; what is only near him goes up two at a time
       const me = d.me(); let soon = COLD.soon
-      for (const [o, s] of waiting) { if (!wanted(s, true, me)) continue; const now = !(s.radius < 1e5) || frustum.intersectsSphere(s); if ((now || soon > 0) && shown(o)) { if (!now) soon--; wake(o) } }
+      for (const [o, s] of waiting) { if (!wanted(o, s, true, me)) continue; const now = !(s.radius < 1e5) || d.cam.layers.test(o.layers) && frustum.intersectsSphere(s); if ((now || soon > 0) && shown(o)) { if (!now) soon--; wake(o) } }
     },
     look(now) { lens(); round = null; const r = begin(now); visit(r, Infinity); finish(r); next = now + COLD.every },
     isCold: t => cold.has(t),

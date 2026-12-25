@@ -74,6 +74,13 @@ const screws = (g: G, b: Box, c: string) => { for (const x of [b.x + 16, b.x + b
 /* ───────────── the boards: one a place. `b` is the whole board, `t` the part of it the name has ───────────── */
 type Paint = (g: G, name: string, b: Box, t: Box, i: SignInk, r: () => number) => void
 const BOARD: Readonly<Record<string, Paint>> = {
+  // THE SCHOOL (owner, 25.12.2026: the board over its gate was made of invented letters): enamelled tiles in a ring of the
+  // club's colour, a row of pencils at the foot, the name fired into them
+  school: (g, n, b, t, i, r) => { round(g, b, 10); inside(g, () => { const s = b.h / 5; for (let y = 0; y < 5; y++) for (let x = 0; x * s < b.w; x++) { const edge = y === 0 || y === 4; g.fillStyle = mix(edge ? ((x + y) % 2 ? i.p : '#e6ebec') : '#eef1f0', r() < .5 ? '#ffffff' : '#20303c', r() * .07); g.fillRect(b.x + x * s, b.y + y * s, s, s) }
+      g.strokeStyle = 'rgba(40,52,62,.28)'; g.lineWidth = 1.4; g.beginPath(); for (let y = 1; y < 5; y++) { g.moveTo(b.x, b.y + y * s); g.lineTo(b.x + b.w, b.y + y * s) } for (let x = 1; x * s < b.w; x++) { g.moveTo(b.x + x * s, b.y); g.lineTo(b.x + x * s, b.y + b.h) } g.stroke()
+      g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(b.x, b.y, b.w, b.h * .16) })
+    g.lineWidth = 6; g.strokeStyle = '#2c3a4c'; round(g, {x: b.x + 3, y: b.y + 3, w: b.w - 6, h: b.h - 6}, 8); g.stroke()
+    letters(g, n, {x: t.x, y: t.y + t.h * .16, w: t.w, h: t.h * .68}, {fill: '#22384f', max: 92, cut: 'rgba(255,255,255,.8)'}); screws(g, b, STEEL) },
   // THE CAFÉ: an enamelled board with a scalloped foot like its awning, sign-writer's letters with a thrown shade
   cafe: (g, n, b, t, i) => { const base = mix(i.p, '#1a0d08', 0.34), top = {...b, h: b.h - 26}
     round(g, top, 26); g.fillStyle = base; g.fill(); for (let k = 0, w = (b.w - 28) / 26; k < 26; k++) { const x = b.x + 14 + k * w; g.fillStyle = k % 2 ? CREAM : i.p; g.beginPath(); g.arc(x + w / 2, b.y + b.h - 34, w / 2, 0, Math.PI); g.lineTo(x, b.y + b.h - 44); g.lineTo(x + w, b.y + b.h - 44); g.fill() }
@@ -149,6 +156,9 @@ type Emblem = (g: G, i: SignInk) => void
 const bar = (g: G, x: number, y: number, w: number, h: number, c: string, a = 0) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.fillRect(-w / 2, -h / 2, w, h); g.restore() }
 /** the disc is 100 units round, its middle at 0,0 */
 const EMBLEM: Readonly<Record<string, {ground: (i: SignInk) => string; rim: (i: SignInk) => string; draw: Emblem}>> = {
+  // an open book, a pencil across it, the ball of the break on top
+  school: {ground: () => '#2c4a63', rim: () => CREAM, draw: (g, i) => { for (const s of [-1, 1]) { path(g, [[0, -6], [s * 24, -20], [s * 66, -14], [s * 66, 46], [s * 24, 40], [0, 54]]); g.fillStyle = s < 0 ? CREAM : mix(CREAM, '#000000', .1); g.fill(); g.strokeStyle = '#8b98a2'; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(s * 14, 8 + k * 13); g.lineTo(s * 56, 4 + k * 13); g.stroke() } }
+    bar(g, 0, 44, 13, 112, i.p, 1.2); ball(g, 0, -36, 28) }},
   // a cup from above: the football is in the coffee
   cafe: {ground: () => CREAM, rim: i => i.p, draw: (g, i) => { g.strokeStyle = i.p; g.lineWidth = 14; g.beginPath(); g.arc(58, 6, 19, -1.3, 1.3); g.stroke(); disc(g, -6, 6, 59, i.p); disc(g, -6, 6, 50, '#fffaf1'); disc(g, -6, 6, 43, '#6b3f27'); ball(g, -6, 6, 31, '#e9cfb4', '#4a2817') }},
   // a brush and a roller crossed behind the ball

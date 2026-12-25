@@ -19,6 +19,17 @@ export function tracksGiver(o: {done: number; looking: string | null; giver: str
 }
 
 export const BEEN = 'been:'
+/** …and the ones the story has told him of: from the moment it sends him there the map shows it, not a minute sooner (owner, 25.12.2026) */
+export const TOLD = 'told:'
+/** does he know of a place? His home and the ground always (a supporter knows the way); another by standing in it, or by the story's word */
+export const knowsPlace = (flags: Readonly<Record<string, unknown>>, id: string): boolean => id === 'home' || id === 'ground' || !!flags[BEEN + id] || !!flags[TOLD + id]
+/** the place the story points at now: the one whose ground its mark stands on, or none (a mark in the open street tells of nothing) */
+export function placeAt(target: {x: number; z: number} | null, places: readonly {id: string; x: number; z: number; r: number}[]): string | null {
+  if (!target) return null
+  let best: string | null = null, bd = Infinity
+  for (const p of places) { const d = Math.hypot(p.x - target.x, p.z - target.z); if (d < p.r + 6 && d < bd) { best = p.id; bd = d } }
+  return best
+}
 /** the places he has set foot in, from the life's flags, in the order the street has them */
 export const placesBeen = (flags: Readonly<Record<string, unknown>>, order: readonly string[]): string[] => order.filter(id => !!flags[BEEN + id])
 

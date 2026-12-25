@@ -207,7 +207,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   const H = {...hood}
   if (H.home) H.home = shifted(H.home, off('home').x, off('home').z)
   if (H.yard) H.yard = shifted(H.yard, off('school').x, off('school').z)
-  if (H.court) H.court = shifted(H.court, off('pitch').x, off('pitch').z)
+  if (H.court) { const lot = (H.court = shifted(H.court, off('pitch').x, off('pitch').z)).lot
+    // the court IS the mapped pitch under it: a second, turned one never lies beneath its asphalt (owner, 25.12.2026)
+    d.green = d.green.filter(g => !((g.kind === 'pitch' || g.kind === 'playground') && g.p.every(q => q.x > lot.x0 - 6 && q.x < lot.x1 + 6 && q.z > lot.z0 - 6 && q.z < lot.z1 + 6))) }
   if (H.hall) H.hall = shifted(H.hall, off('hall').x, off('hall').z)
   if (H.stand) H.stand = shifted(H.stand, off('ground').x, off('ground').z)
   if (H.shops) H.shops = {club: shifted(H.shops.club, off('club-store').x, off('club-store').z), fanlife: shifted(H.shops.fanlife, off('fanlife-store').x, off('fanlife-store').z)}

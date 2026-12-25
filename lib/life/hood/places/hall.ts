@@ -74,6 +74,23 @@ export const HALL_SHELL = {
 } as const
 
 export const HALL = {wide: HALL_SHELL.endE1 - HALL_SHELL.gable, deep: HALL_SHELL.outerV + HALL_SHELL.outerV2, eaves: HALL_SHELL.lean.wall, ridge: HALL_SHELL.lean.ridge, door: 1.9, doorV: 10.2, row: 0.729, rise: 0.455, aisle: 0.6, y: 0.16} as const
+/**
+ * THE LOBBY (owner, 25.12.2026, from the hall itself: "close this empty space into an inside room that sits under the
+ * stand, put the hamburger kiosk there, and one more way in and out of the hall"). The dark corner between E2's end and
+ * S2's raked side, closed by a wall to the court with a wide doorway in it, under a low ceiling; the corridor behind E2 is
+ * carried on past the way in to S2 and opens into it, so the hall has a second road from the street to the court. The
+ * counter stands across its far end. Its sides are the building's own: the turned wall behind E2, and S2's red flank.
+ */
+export const HALL_LOBBY = {
+  /** the wall to the court, and the wall that shuts E2's open end off */ front: -10.5, side: -16.5, stub: -12.95,
+  /** the back, by the river wall; the ceiling, the top of the front wall over it */ back: -21.1, top: 2.75, roof: 3,
+  /** the doorway to the court */ door: {u0: -15.75, u1: -13.95, h: 2.15},
+  /** where the corridor now ends, and its way through the turned wall */ corridor: -15.5, link: {v0: -14.95, v1: -13.35},
+  /** the counter's front and back */ counter: [-18, -18.62],
+  /** how far S2's red flank stands out of its seats, and its slant */ flank: 0.86, slant: 0.185, lip: -10.3, seats: -12.33,
+} as const
+/** the lobby's side under S2, at v */
+export const lobbyEast = (v: number) => HALL_LOBBY.seats - HALL_LOBBY.flank + HALL_LOBBY.slant * (HALL_LOBBY.lip - v)
 const U0 = HALL_SHELL.gable, U1 = HALL_SHELL.endE1, V = HALL_SHELL.outerV2, V1 = HALL_SHELL.outerV
 
 /** a wall given by its corners (u,v), read at v */
@@ -219,10 +236,11 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
   const stands = HALL_STANDS.map(s => ({...s, aisles: [...s.aisles]}))
   const far = stands[0]!, end = stands[1]!, near = stands[2]!, dv = HALL.doorV, tun = end.tunnel!
   // the corridor behind E2, from the door across to the pale bank's way in; it follows the wall as it turns
-  const corridor = {u0: U0 + 0.35, u1: HALL_SHELL.endE2 - 0.15, v0: -10.2, v1: 17}
-  // the kiosk on the way to S2 (on the left coming in), the toilets on S1's side (on the right): owner, 17.12.2026
-  const kiosk = {u0: e2Outside(-3.7) + 0.3, u1: e2Outside(-3.7) + 0.95, v0: -4.6, v1: -2.8}
-  const toilets = {u0: U0 + 0.35, u1: U0 + 1.2, v0: 13.6, v1: 15.7}
+  const corridor = {u0: U0 + 0.35, u1: HALL_SHELL.endE2 - 0.15, v0: HALL_LOBBY.corridor + 0.3, v1: 17}
+  // the kiosk across the lobby's far end (owner, 25.12.2026), the toilets' two doors in the corridor's inner wall on S1's side
+  const LB = HALL_LOBBY
+  const kiosk = {u0: e2Inside(LB.counter[0]) + 0.1, u1: lobbyEast(LB.counter[0]) - 0.02, v0: LB.counter[1], v1: LB.counter[0]}
+  const toilets = {u0: HALL_SHELL.endE2 - 0.15, u1: HALL_SHELL.endE2, v0: 12.35, v1: 15.35}
   const floor: Rect[] = [
     // the street door in the front and the way straight through under the seats
     R(U0 - 0.8, U0 + 0.6, dv - HALL.door / 2 + 0.15, dv + HALL.door / 2 - 0.15),
@@ -232,7 +250,10 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
     // the corner between E2 and S1 where the way in comes out; S1's own walk behind its boards; the players' corner by E1
     R(-16.7, -14.7, 8.9, near.v0), R(-15.2, 13.7, 9.25, near.v0 + 0.05), R(13.4, U1 - 0.3, 8.9, near.v0),
   ]
-  for (let v = 6; v > corridor.v0; v -= 1.8) { const b = Math.max(corridor.v0, v - 1.8); floor.push(R(e2Outside(b) + 0.35, e2Inside(v) - 0.15, b, v + 0.02)) }
+  for (let v = 6, d = 1.8; v > corridor.v0; v -= d) { d = v > -8.5 ? 1.8 : 0.7; const b = Math.max(corridor.v0, v - d); floor.push(R(e2Outside(b) + 0.35, e2Inside(v) - 0.15, b, v + 0.02)) }
+  // the lobby: its doorway to the court, its floor stepped along the turned wall, the way through that wall to the corridor
+  floor.push(R(LB.door.u0 + 0.25, LB.door.u1 - 0.25, LB.front - 0.4, -9.2), R(LB.side + 0.3, lobbyEast(LB.front) - 0.25, LB.stub, LB.front - 0.3), R(e2Inside(LB.link.v0) - 0.9, e2Inside(LB.link.v0) + 0.8, LB.link.v0 + 0.25, LB.link.v1 - 0.25))
+  for (let v = LB.stub + 0.02; v > LB.counter[0] + 0.3; v -= 1) { const b = Math.max(LB.counter[0] + 0.25, v - 1); floor.push(R(e2Inside(b) + 0.3, lobbyEast(v) - 0.25, b, v)) }
   const things: HallPlan['things'] = []
   const gap = HALL.aisle
   for (const s of stands) {
@@ -264,6 +285,7 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
   things.push({...R(kiosk.u0, kiosk.u1, kiosk.v0, kiosk.v1), id: 'kiosk', h: 2.3}, {...R(toilets.u0, toilets.u1, toilets.v0, toilets.v1), id: 'toilets', h: 2.6})
   // the red column beside the way in (A 03:55): he passes between it and S1's end, never through it
   { const f = HALL_SHELL.frames[3]; things.push({...R(f.u0 - 0.2, f.u0 + 0.2, f.v - 0.15, f.v + 0.15), id: 'column', h: 9}) }
+  { const f = HALL_SHELL.frames[0]; things.push({...R(f.u0 - 0.2, f.u0 + 0.2, f.v - 0.15, f.v + 0.15), id: 'lobby-column', h: 9}) }
   // the scorers' desk and the team benches in front of S2 (A 03:31, C 05:30; B 00:00 shows the bench side across from S1)
   const F = HALL_FIXTURES
   things.push({...R(F.side.u0, F.desk.u1, F.desk.v0, F.desk.v1), id: 'desk', h: F.desk.h}, {...R(F.redBox.u0, F.redBox.u1, F.desk.v0, F.desk.v1), id: 'desk-box', h: F.redBox.h})
@@ -281,7 +303,9 @@ export function hallPlan(crossing: number, sideW: number, side: number): HallPla
 /** inside the hall's walls */
 export const inHall = (h: HallPlan, x: number, z: number): boolean => x >= h.lot.x0 && x <= h.lot.x1 && z >= h.lot.z0 && z < h.frontZ
 /** behind the end bank's lip: the street door, the corridor and the ways in, all under a low ceiling */
-export const inHallWay = (h: HallPlan, x: number, z: number): boolean => inHall(h, x, z) && toBowl(hallCentre(h), x, z).u < h.bowl.stands.find(s => s.face === 'x0')!.u1
+export const inHallWay = (h: HallPlan, x: number, z: number): boolean => inHall(h, x, z) && toBowl(hallCentre(h), x, z).u < h.bowl.stands.find(s => s.face === 'x0')!.u1 || inLobby(h, x, z)
+/** in the lobby under the stand, or in the doorway to it */
+export const inLobby = (h: HallPlan, x: number, z: number): boolean => { const {u, v} = toBowl(hallCentre(h), x, z); return v < HALL_LOBBY.front + 0.6 && u > e2Inside(v) && u < Math.min(lobbyEast(v), HALL_LOBBY.door.u1 + (v > HALL_LOBBY.front ? 0 : 9)) }
 /** the lens stays under the roof and inside the walls while he is in the hall */
 export function hallLens(h: HallPlan, x: number, z: number): {x: number; z: number} {
   return {x: Math.max(h.lot.x0 + 1, Math.min(h.lot.x1 - 1, x)), z: Math.max(h.lot.z0 + 1, Math.min(h.frontZ - 0.8, z))}
@@ -300,6 +324,9 @@ export function hallHeight(p: HallPlan, x: number, z: number): number | null {
   for (const s of p.bowl.stands) {
     const t = fromLip(s, u, v), a = s.face === 'x0' ? v : u, [a0, a1] = bankSpan(s, Math.max(0, t))
     if (t < 0 || t > rowDepth(s, s.rows - 1) || a < a0 || a > a1) continue
+    // the wall behind E2 turns in under its seats: past it he is in the corridor (owner, 25.12.2026: there he was stood on
+    // the row over his head, inside the wall), and a row that stops short of here has no step to stand on
+    if (s.face === 'x0' && (u < e2Inside(v) || (s.from && a < s.from[Math.min(s.rows - 1, Math.floor(t / s.tread))]!))) continue
     if (s.tunnel && s.aisles.some(m => Math.abs(v - m) < s.tunnel!)) return null
     return HALL.y + stepAt(s, t)
   }

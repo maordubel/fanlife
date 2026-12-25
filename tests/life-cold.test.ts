@@ -39,6 +39,12 @@ describe('what the card puts down (rule life-phone-card)', () => {
     for (let t = 0; t < COLD.rest * 3; t += 0.5) s.keeper.frame(t)
     expect(s.log.down).toBe(0)
   })
+  it('a far thing the lens leaves out holds no picture, and has it again the moment it is drawn', () => {
+    const s = street(6); s.me.z = 0; s.cam.position.set(0, 2, -5); s.cam.lookAt(0, 2, 50); s.walls[4]!.layers.mask = 0; let t = 0
+    for (; t < COLD.rest * 3; t += 0.5) s.keeper.frame(t)
+    expect(s.card.has(s.map(4))).toBe(false); expect(s.card.has(s.map(5))).toBe(true)
+    s.walls[4]!.layers.mask = 1; s.keeper.frame(t + 0.1); expect(s.card.has(s.map(4))).toBe(true)
+  })
   it('a picture two things share stays while one of them is near', () => {
     const s = street(6); (s.walls[5]!.material as THREE.MeshStandardMaterial).map = s.map(0)
     s.stand(0, 0, COLD.rest * 3)

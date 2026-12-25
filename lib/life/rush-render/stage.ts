@@ -237,8 +237,9 @@ export type Stage = {
    *  textures, the facades' pictures), at most `capMs`; the player's and Dad's looks up to HERO_CAP_MS (rule
    *  life-hero-waited-for); never rejects (arrivals.ts). The full city is not waited for: it fades in (look/wideCity.ts) */
   settle(capMs?: number): Promise<SettleReport>
-  /** on a phone: the street's pictures leave the card while a film plays over it, and come back after */
-  rest(on: boolean): Promise<void> | null
+  /** on a phone: the street's pictures leave the card while a film plays over it, and come back after. `light` (the map is
+   *  over it): only what the frame is drawn into leaves, and it is back at once; a phone that fell before gives back all */
+  rest(on: boolean, light?: boolean): Promise<void> | null
   /** the QA stand only: every shader program built so far, by name and the start of its key */
   programs(): string[]
   /** the QA stand only: every texture the scene's materials read now, by name or size */
@@ -674,7 +675,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   if (level.place === 'street' && level.hood?.city) {
     // the real district (look/district.ts): its streets, blocks, green and lamps; the ground's bowl at its gate
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
-    districtDress = dressDistrict({scene, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
+    districtDress = dressDistrict({scene, groves: level.hood.court ? [{...level.hood.court.palm, palm: true}, ...level.hood.court.trees] : undefined, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
       paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), way: level.hood.stand ? new THREE.Box3(new THREE.Vector3(-level.hood.stand.gate.w / 2, 0.03, level.hood.stand.walkway.z0), new THREE.Vector3(level.hood.stand.gate.w / 2, 3.4, level.hood.stand.wallZ)) : undefined, sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door, places: Object.values(level.hood.venues ?? {}).filter((v): v is NonNullable<typeof v> => !!v),
       home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
@@ -1115,7 +1116,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
   const doorLights: THREE.PointLight[] = []
-  const hoodDress: HoodDress | null = level.hood ? dressHood({detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L0, id) => { const nb = neighbourBody(streetYear()), his = heroAgeNow() + 30; /* his father goes grey with the years; a dressed look does it by itself (human.ts period) */ const L = id === 'dad' && his >= 50 ? {...L0, hex: {...L0.hex, hair: his >= 62 ? '#a8a199' : '#6f655b'}} as Look : L0; const f = lookFig(L, {rank: 1, who: id === 'neighbour' && nb.female ? undefined : id ?? undefined, years: () => heroAgeNow() + (id === 'mate' ? 0 : id === 'dad' ? 30 : 45), female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined, idle: id ? signatureIdle(id, null, streetYear()) : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
+  const hoodDress: HoodDress | null = level.hood ? dressHood({club: spec.skin, detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L0, id) => { const nb = neighbourBody(streetYear()), his = heroAgeNow() + 30; /* his father goes grey with the years; a dressed look does it by itself (human.ts period) */ const L = id === 'dad' && his >= 50 ? {...L0, hex: {...L0.hex, hair: his >= 62 ? '#a8a199' : '#6f655b'}} as Look : L0; const f = lookFig(L, {rank: 1, who: id === 'neighbour' && nb.female ? undefined : id ?? undefined, years: () => heroAgeNow() + (id === 'mate' ? 0 : id === 'dad' ? 30 : 45), female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined, idle: id ? signatureIdle(id, null, streetYear()) : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the physical acts' props (acts/arena.ts): built with the street so they are warmed with it
   const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z), lite, year: () => streetYear()}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
@@ -1163,7 +1164,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`), club: level.hood?.city?.district.club}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   const kerbs = [...((scene.userData.kerbCars ?? []) as {x: number; z: number; ry: number}[])]
-  if (level.hood?.court) { try { kerbs.push(...dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337)}).parked) } catch (e) { builtFail('pitch', e) } }
+  if (level.hood?.court) { try { kerbs.push(...dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337), town: !!level.hood.city, planted: districtDress?.courtTrees === true, year: level.hood.year ?? 2000, ink: spec.skin === 'hapoel-tel-aviv' ? null : skin.p, alive: () => !gone}).parked) } catch (e) { builtFail('pitch', e) } }
   if (kerbs.length) void (districtDress?.fleet ?? laneFleet)?.park(kerbs)
   // every doorway's door, mat, lamp and the way-out spill (look/thresholds.ts; owner, 17.12.2026: coming in, going out, finding the way)
   let thresholds: Thresholds | null = null
@@ -3197,9 +3198,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   /** a film plays over the street in a picture of its own: on a phone the street gives the card back until it ends (owner,
    *  22.12.2026: it falls in the film or in the street after it), then everything goes up again, cut, before it is drawn */
   let restRun = 0
-  const rest = (on: boolean): Promise<void> | null => {
+  let lightRest = false
+  const rest = (on: boolean, light = false): Promise<void> | null => {
     if (!picCap || (!on && !resting)) return null
     const run = ++restRun
+    if (on && light && !resting && !gpuHurt()) { resting = lightRest = true; composer.setSize(32, 32); return Promise.resolve() }
+    if (!on && lightRest) { lightRest = false; applyScale(); resting = false; return null }
+    lightRest = false
     if (on) { resting = true; for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32); return Promise.resolve() }
     return (async () => {
       await new Promise<void>(r => setTimeout(r, 250)) // the film's card is given back a moment after its picture closes
@@ -3269,6 +3274,25 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       check()
     })
   }
+  /** everything that is drawn, sent to the compiler a handful at a time. `hour`: the lamps as they will be at the other hour */
+  const spreadCompile = async (hour: (() => () => void) | null, onK?: (k: number) => void, many = 36, gapMs = 0): Promise<void> => {
+    const list: THREE.Object3D[] = [], met = new Set<string>()
+    scene.traverse(o => { const mesh = o as THREE.Mesh, mat = mesh.material as THREE.Material | THREE.Material[] | undefined; if (!mat) return
+      // what else makes a program besides its material: how the thing is moved, what its shape carries, whether a shadow falls on it
+      const how = [(o as THREE.SkinnedMesh).isSkinnedMesh, (o as THREE.InstancedMesh).isInstancedMesh, !!(o as THREE.InstancedMesh).instanceColor, o.receiveShadow, o.type, Object.keys(mesh.geometry?.attributes ?? {}).join(), !!mesh.morphTargetInfluences?.length].join('|')
+      let fresh = false; for (const m of Array.isArray(mat) ? mat : [mat]) { const k = m.uuid + how; if (!met.has(k)) { met.add(k); fresh = true } }
+      if (fresh) list.push(o) })
+    for (let i = 0; i < list.length; i += many) {
+      if (restRun < 0) return
+      const root = new THREE.Group(); root.children = list.slice(i, i + many) // a view of them, never their parent
+      const back = hour?.(), done = compileSafe(root, cam, scene); back?.(); root.children = []
+      await done; onK?.(Math.min(1, (i + many) / list.length)); if (gapMs) await new Promise(r => setTimeout(r, gapMs)); else await nextFrame()
+    }
+  }
+  const lateLamps = (lamps: readonly THREE.Light[]) => { if (!lamps.length) return
+    const later = setTimeout(() => { const swap = () => { const was = lamps.map(l => l.visible), on = !was.some(Boolean); lamps.forEach(l => { l.visible = on }); return () => lamps.forEach((l, i) => { l.visible = was[i]! }) }
+      void spreadCompile(swap, undefined, 10, 700).catch(() => undefined) }, gpuHurt() ? 45_000 : 20_000)
+    keep({dispose: () => clearTimeout(later)}) }
   const warmUp = async (onProgress?: (k: number) => void): Promise<WarmReport> => {
     const t0 = performance.now(), texs: THREE.Texture[] = []
     warmOn = true
@@ -3286,7 +3310,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     onProgress?.(0.6)
     // both lamp states: the lamps and door lights come on and go off with the hour, and a light count is a program key
     const lamps: THREE.Light[] = [...lampLights, ...doorLights], was = lamps.map(l => l.visible)
-    const states = lamps.length ? [true, false] : [true]
+    // on a phone the hour's own lamps only, a few things at a time: the whole street sent to the compiler twice in one breath,
+    // on top of its pictures, is where a phone lost the card (25.12.2026: 181 programs, two and a half seconds after the
+    // pictures). The other hour's programs are made later, while he plays, one handful a second
+    const onHand = phone && !!level.hood
+    if (onHand) { await spreadCompile(null, k => onProgress?.(0.6 + 0.4 * k)); lateLamps(lamps) }
+    const states = onHand ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
       lamps.forEach(l => { l.visible = states[k]! })
       await compileSafe(scene, cam)

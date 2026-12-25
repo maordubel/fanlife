@@ -10,7 +10,7 @@ import {inYard, schoolRoomAt} from './places/school'
 import {inStand} from './places/stand'
 import {inShop} from './places/shop'
 import {inVenue, venueRoomAt} from './places/venue'
-import {bowlToWorld, HALL, HALL_SHELL, inHall} from './places/hall'
+import {bowlToWorld, HALL, HALL_SHELL, inHall, HALL_LOBBY, e2Inside, inLobby} from './places/hall'
 import type {Way, WayRoom} from './steer'
 
 export function hoodWay(level: Level): Way {
@@ -29,6 +29,9 @@ export function hoodWay(level: Level): Way {
       rooms.push({inside: (x, z) => venueRoomAt(vp, x, z) === room, door: {x: mx, z: edge}, out: {x: mx, z: edge - vp.dir * 1.0}, in: {x: mx, z: edge + vp.dir * 1.0}}) }
     rooms.push({inside: (x, z) => inVenue(vp, x, z), door: {x: vp.door.x, z: vp.door.z}, out: {x: vp.door.x, z: vp.door.z - vp.dir * 1.2}, in: {x: vp.door.x, z: vp.door.z + vp.dir * 1.0}}) }
   if (h?.hall) { const hl = h.hall, dv = HALL.doorV, W = (u: number, v: number) => { const p = bowlToWorld(hl, u, v); return {x: p.x, z: p.z} }
+    // the lobby under the stand has its own way to the corridor (places/hall.ts HALL_LOBBY)
+    const lv = (HALL_LOBBY.link.v0 + HALL_LOBBY.link.v1) / 2
+    rooms.push({inside: (x, z) => inHall(hl, x, z) && inLobby(hl, x, z), door: W(e2Inside(lv), lv), out: W(e2Inside(lv) - 0.9, lv), in: W(e2Inside(lv) + 1, lv)})
     const gap = W(-15.4, 8.9), top = W(HALL_SHELL.endE2 + 0.1, dv)
     // from the court: round E2's boards into the corner by the deep bank, under E2's seats to the corridor, then out of the door
     rooms.push({inside: (x, z) => inHall(hl, x, z) && x < gap.x - 0.1 && z < W(-16.1, 0).z, door: gap, out: W(-15.6, 10.2), in: W(-14.6, 7.8)})
