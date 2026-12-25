@@ -63,6 +63,8 @@ describe('the six have a place in the story', () => {
       'half-a-loaf/the-yards': 'not-yet all-of-it',
       // out of their street; the turn is where he was running to, when training is over
       'wrong-shirt/as-it-is': 'beside-him run-ahead',
+      // the same street with the seams out, against their own people coming home singing: the turn is the same
+      'wrong-shirt/inside-out': 'beside-him run-ahead',
       // he told it as big as he liked; the turn is a game in the yard
       'f05-after/bigger': 'win outside judge',
       // one question in each, and it is the game's

@@ -126,6 +126,8 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   // Pilot B (knowing.ts): checked against a second radio, or a stranger's word passed down the row unchecked
   {key: 'story.m.hta-how-many.aftermath', when: is('track:hta-how-many', 'check-it'), to: 'story.m.hta-how-many.aftermath.checked'},
   {key: 'story.m.hta-how-many.aftermath', when: s => s.flags['track:hta-how-many'] === 'pass-it-now' && s.flags['track:hta-how-many:way'] === 'board', to: 'story.m.hta-how-many.aftermath.rumour'},
+  // the yards cost him half of the old scarf (half-scarf.ts); the road only cost the bread
+  {key: 'story.m.half-a-loaf.aftermath', when: on('story:half-scarf'), to: 'story.mem.half-a-loaf.aftermath.scarf'},
   // the promise to his mate, as the night was lived (heist.ts → wasOf): at the gate, or behind the counter, there are no two
   // stubs and no "here we are at the whistle"; inside, the long way round is remembered
   {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'gate'), to: 'story.m.the-promise.aftermath.gate'},

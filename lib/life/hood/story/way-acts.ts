@@ -57,7 +57,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   // through the gap behind the pitch and under the stand: not a word while they pass (he is through it first, and only then under them)
   'no-ticket/fence': {act: HUSH_ID as unknown as ActId, go: 'pitch', v: 'board'},
   // the approved script's own evenings (half-scarf.ts): the running is in the game, and it starts on the word that sends him
-  'half-a-loaf/the-yards': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.half-a-loaf.yards', v: 'yards'}, 'wrong-shirt/as-it-is': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.wrong-shirt.as-it-is', v: 'their-street'},
+  'half-a-loaf/the-yards': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.half-a-loaf.yards', v: 'yards'}, 'wrong-shirt/inside-out': {act: THRONG_ID as unknown as ActId, say: 'story.s.wrong-shirt.inside-out', v: 'against'},
+  'wrong-shirt/as-it-is': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.wrong-shirt.as-it-is', v: 'their-street'},
   'the-photo/after-it': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.the-photo.after-it', v: 'catch'}, 'good-tickets/after-him': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.good-tickets.after-him', v: 'market'},
   'other-half/sit-down': {act: HUSH_ID as unknown as ActId, say: 'story.s.other-half.sit-down', v: 'scarf'}, 'rubber-band/sit': {act: HUSH_ID as unknown as ActId, say: 'story.s.rubber-band.sit', v: 'ofir'},
   // “Bigger? How much bigger?”: he is on the table already, and the class comes in from the corridor

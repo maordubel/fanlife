@@ -7,6 +7,9 @@
  * His mother asks two of them herself, at home (`scripts/life/story/givers.ts`); the street's body for a word at home is
  * Dad's, so the lines of the second are Dad's.
  *
+ * The scarf that tears is not his first one (that one is a keep of his, whole for life): it is the old one from the hook by the
+ * door. The yards and their street both cost him half of it (`story:half-scarf`), and it is what comes back at thirteen.
+ *
  * Every way is a word with somebody, not a walk: the running is in the game. Two of them end where the script puts
  * their question (`turnAtEnd`): the kitchen door, the emptied steps; and where the answer is itself the going
  * (`call.ts → TURN_ACTS`) a second, quiet game opens on it: the yards and then the kitchen, their street and then Dad's hand.
@@ -23,11 +26,11 @@ export const HALF_SCARF_CHILD: Mission[] = [
   {
     ...child, id: 'half-a-loaf', age: 6, giver: 'dad', place: 'home', day: 'any', hour: 17 * 60 + 15, needs: {has: ['story:done:first-noise']}, turnAfterGame: true, turnAtEnd: true,
     approaches: [
-      a('the-yards', [talk('mate', s('half-a-loaf', 'yards'))], [{bond: 'mate', n: 1}]),
+      a('the-yards', [talk('mate', s('half-a-loaf', 'yards'))], [{bond: 'mate', n: 1}, {flag: 'story:half-scarf'}]),
       a('the-road', [talk('mate', s('half-a-loaf', 'road'))], [{rep: 1}]),
     ],
     complication: {choices: [{id: 'not-yet', effects: [{bond: 'mate', n: 1}]}, {id: 'all-of-it', effects: [{bond: 'dad', n: 1}]}]},
-    converge: {do: 'reach', at: 'home'}, aftermath: [{flag: 'story:big-ones'}],
+    converge: {do: 'reach', at: 'home'}, aftermath: [{bond: 'dad', n: 1}],
   },
   /* chapter 4 · the shirt, their street, and then beside Dad: the evening of an open training, so nobody misses a match for it */
   {
@@ -52,7 +55,7 @@ export const HALF_SCARF_CHILD: Mission[] = [
   {
     ...child, id: 'rubber-band', age: 11, giver: 'mate', place: 'school', day: 'any', hour: 18 * 60, needs: {has: ['story:done:the-photo']}, complication: null,
     approaches: [
-      a('sit', [talk('mate', s('rubber-band', 'sit'))], [{bond: 'mate', n: 1}, {flag: 'story:he-nearly-said'}]),
+      a('sit', [talk('mate', s('rubber-band', 'sit'))], [{bond: 'mate', n: 2}]),
       a('kick', [talk('mate', s('rubber-band', 'kick'))], [{bond: 'mate', n: 1}]),
     ],
     converge: talk('mate', s('rubber-band', 'end')), aftermath: [{rep: 1}],
@@ -64,10 +67,10 @@ export const HALF_SCARF_TEEN: Mission[] = [
   {
     ...teen, id: 'other-half', age: 13, giver: 'dad', place: 'home', day: 'any', hour: 21 * 60 + 50, needs: {has: ['story:half-scarf']}, complication: null,
     approaches: [
-      a('sit-down', [talk('dad', s('other-half', 'sit-down'))], [{flag: 'story:told-mum'}, {bond: 'dad', n: 1}]),
+      a('sit-down', [talk('dad', s('other-half', 'sit-down'))], [{bond: 'dad', n: 2}]),
       a('beside-it', [talk('dad', s('other-half', 'beside-it'))], [{bond: 'dad', n: 1}]),
     ],
-    converge: talk('dad', s('other-half', 'end')), aftermath: [{flag: 'story:both-halves'}],
+    converge: talk('dad', s('other-half', 'end')), aftermath: [{rep: 1}],
   },
   /* chapter 10 · good tickets, one seat */
   {
@@ -76,6 +79,6 @@ export const HALF_SCARF_TEEN: Mission[] = [
       a('after-him', [talk('mate', s('good-tickets', 'after-him'))], [{bond: 'mate', n: 1}]),
       a('warn-them', [talk('neighbour', s('good-tickets', 'warn-them'))], [{rep: 2}]),
     ],
-    converge: talk('mate', s('good-tickets', 'end')), aftermath: [{flag: 'story:one-seat'}],
+    converge: talk('mate', s('good-tickets', 'end')), aftermath: [{rep: 1}],
   },
 ]

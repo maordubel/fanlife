@@ -19696,7 +19696,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.hush.ans.scarf.seen`: “And what’s that under the coat?”
 - `story.act3d.hush.ans.scarf.silent`: “He ate here too. Go to bed.”
 - `story.act3d.hush.ask.board`: “I keep things here that nobody may find. Now you’re one of them.”
-- `story.act3d.hush.ask.dad`: “They asked you whose you are. So what did you say?”
+- `story.act3d.hush.ask.dad`: “If they asked whose you are, what did you say?”
 - `story.act3d.hush.ask.kitchen`: “How much was half a loaf?”
 - `story.act3d.hush.ask.ofir`: “Say somebody found something. Till when is it finding, and since when is it stealing?”
 - `story.act3d.hush.ask.scarf`: “Somebody was here. Very polite. He asked about a boy. Who is he?”
@@ -19720,7 +19720,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.hush.say.dad.scarf`: “I didn’t say.”
 - `story.act3d.hush.say.kitchen.ball`: “It isn’t mine. It’s my friend’s.”
 - `story.act3d.hush.say.kitchen.clock`: “There was a queue at the baker’s.”
-- `story.act3d.hush.say.kitchen.knee`: “They chased us. I fell with the bread.”
+- `story.act3d.hush.say.kitchen.knee`: “I fell. With the bread.”
 - `story.act3d.hush.say.ofir.ball`: “Catch!”
 - `story.act3d.hush.say.ofir.face`: “Till tomorrow.”
 - `story.act3d.hush.say.ofir.mark`: “Depends whose it is.”
