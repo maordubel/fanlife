@@ -1,5 +1,7 @@
 import {describe, expect, it} from 'vitest'
-import {COMES, roundTheCorner, stride, whoComes} from '@/lib/life/hood/district/comes'
+import {readFileSync} from 'node:fs'
+import {COMES, roundTheCorner, staysWith, stride, whoComes} from '@/lib/life/hood/district/comes'
+import {besideHim} from '@/lib/life/hood/speech/view'
 
 const all = () => true
 describe('they come to him (rule life-one-yes)', () => {
@@ -26,5 +28,21 @@ describe('they come to him (rule life-one-yes)', () => {
     expect(whoComes({...o, plan: 'open-radio/x'})).toBeNull()
     expect(whoComes({...o, idle: 1})).toBeNull()
     expect(whoComes({...o, free: false})).toBeNull()
+  })
+  it('stays at his side while the next thing to do is a word with them, and only then', () => {
+    expect(staysWith({plan: 'open-radio/dial'}, 'dad', {kind: 'talk'}, 'dad')).toBe(true)
+    expect(staysWith({plan: 'open-radio/dial'}, 'dad', {kind: 'reach'}, 'dad')).toBe(false)
+    expect(staysWith({plan: null}, 'dad', {kind: 'talk'}, 'dad')).toBe(false)
+  })
+  it('a turn in the middle shows whoever has a line in it and stands beside him', () => {
+    const n = {who: 'dad' as const, line: 'story.m.open-radio.c'}, me = {x: 0, z: 0}
+    expect(besideHim(n, me, [{id: 'dad', x: 0, z: 1.9}])).toBe(true)
+    expect(besideHim(n, me, [{id: 'dad', x: 0, z: 30}])).toBe(false)
+    expect(besideHim({...n, line: 'no.such.line'}, me, [{id: 'dad', x: 0, z: 1.9}])).toBe(false)
+  })
+  it('the first evening is one story: no other tale opens before it is done', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(src).toContain('if (!playRef.current.state.done.length) return null')
+    expect(src).toContain('!wokeRef.current && playRef.current.state.done.length > 0) window')
   })
 })

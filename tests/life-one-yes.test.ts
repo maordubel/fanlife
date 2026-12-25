@@ -5,7 +5,7 @@ import {newAct3d, def3d} from '@/lib/life/hood/acts3d'
 import {radioMatch, RADIO_MISSION} from '@/lib/clubs/life/radio-match'
 import {radioOf} from '@/lib/life/hood/story/radio'
 import {saidYes} from '@/lib/life/hood/story/way-acts'
-import type {ActId} from '@/lib/life/hood/acts'
+import type {ActId} from '@/lib/life/hood/acts/acts'
 import type {ClubArchiveView} from '@/lib/life/rush/archive'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 

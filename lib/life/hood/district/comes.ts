@@ -45,18 +45,23 @@ export function setOff(run: HoodRun, who: string): Comes | null {
   const open = (x: number, z: number) => ground(level, x, z), gap = Math.hypot(p.x - sim.x, p.z - sim.z)
   const from = gap > COMES.far ? roundTheCorner(open, sim) : {x: p.x, z: p.z}; if (!from) return null
   const actor = carry(who, level.hood!.people, level.standers); if (!actor) return null
-  carryTo(actor, from.x, from.z)
+  p.from = {x: p.x, z: p.z}; carryTo(actor, from.x, from.z)
   return {run, who, actor, x: from.x, z: from.z, leg: 'to', t: 0, stuck: 0, side: 1}
 }
 
-/** one step of the street. `here` is said once: they stand in front of him. `talking`: the talk is open, so they stand; after it they go home. */
-export function comesStep(c: Comes, run: HoodRun, dt: number, talking: boolean): {c: Comes | null; here: boolean} {
+/** the words he still owes them, and they him, are where they stand now, not on the spot they left */
+const bind = (c: Comes): void => { const h = c.actor.home; for (const s of c.run.level.steps) if (s.kind === 'talk' && !c.actor.bodies.includes(s) && Math.hypot(s.x - h.x, s.z - h.z) < 0.3) c.actor.bodies.push(s) }
+
+/** one step of the street. `here` is said once: they stand in front of him. `stay`: something is still open between them, so they stay with him, and walk along when he walks; after it they go home. */
+export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c: Comes | null; here: boolean} {
   const {sim, level} = run, open = (x: number, z: number) => ground(level, x, z)
   if (c.run !== run) { // a fresh street (the yes itself lays one): the same person, where he stands, on their way home
     const actor = carry(c.who, level.hood?.people ?? [], level.standers); if (!actor) return {c: null, here: false}
+    const p = level.hood!.people.find(q => q.id === c.who)!; if (p.from) actor.home = {...p.from}; else p.from = {...actor.home}
     c = {...c, run, actor, leg: c.leg === 'to' ? 'home' : c.leg, t: 0}
   }
   const t = c.t + dt, gap = Math.hypot(c.x - sim.x, c.z - sim.z)
+  bind(c)
   const put = (n: Comes): Comes => { carryTo(n.actor, n.x, n.z); return n }
   if (c.leg === 'to') {
     if (gap <= COMES.near) return {c: put({...c, leg: 'with', t: 0}), here: true}
@@ -65,15 +70,22 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, talking: boolean):
     return {c: put(s ? {...c, ...s, t, stuck: 0} : {...c, t, stuck: c.stuck + dt, side: c.side === 1 ? -1 : 1}), here: false}
   }
   if (c.leg === 'with') {
-    if (talking) return {c: put({...c, t: 0}), here: false}
+    if (stay) {
+      if (gap <= COMES.near + 0.6) return {c: put({...c, t: 0}), here: false}
+      const s = stride(open, c, sim, Math.min(gap - COMES.near, (gap > 6 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side)
+      return {c: put(s ? {...c, ...s, t: 0} : {...c, t: 0, side: c.side === 1 ? -1 : 1}), here: false}
+    }
     return {c: put(t > 1.2 ? {...c, leg: 'home', t: 0, stuck: 0} : {...c, t}), here: false}
   }
   const h = c.actor.home, left = Math.hypot(h.x - c.x, h.z - c.z)
   // home, or nobody sees the last of the way
-  if (left < 0.15 || (gap > COMES.seen && Math.hypot(h.x - sim.x, h.z - sim.z) > COMES.seen)) { carryTo(c.actor, h.x, h.z); return {c: null, here: false} }
+  if (left < 0.15 || (gap > COMES.seen && Math.hypot(h.x - sim.x, h.z - sim.z) > COMES.seen)) { carryTo(c.actor, h.x, h.z); const p = level.hood?.people.find(q => q.id === c.who); if (p) p.from = undefined; return {c: null, here: false} }
   const s = stride(open, c, h, Math.min(left, COMES.pace * dt), c.side)
   return {c: put(s ? {...c, ...s, t} : {...c, t, side: c.side === 1 ? -1 : 1}), here: false}
 }
+
+/** the giver of what he is doing stays at his side while the next thing to do is a word with them */
+export const staysWith = (play: {plan: string | null}, who: string, step: {kind: string} | null | undefined, giver: string | null | undefined): boolean => !!play.plan && giver === who && step?.kind === 'talk'
 
 /** who walks over to him now: between two chapters, out in the street, with nothing asked of him, once he has had a moment of his own */
 export function whoComes(o: {free: boolean; plan: string | null; giver: string | null | undefined; mission: string | null | undefined; came: ReadonlySet<string>; idle: number}): string | null {

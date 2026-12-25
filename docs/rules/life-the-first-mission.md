@@ -7,3 +7,4 @@
 3. **The first game is one gesture**: the finger moves, the arm follows (`acts3d/aerial.ts`). Dad's hand and the lit dial say where, not a text. The voice is lost at the moment of the name, and he brings it back.
 4. **It ends on a question, not on a score**: "Dad. What does it look like?" The next chapter is the answer.
 5. A change here goes to the universal script too, in its own words.
+6. **The first evening is one story.** Until the first mission is done no great night, drama, check-in, place name or explanation of the screen opens in front of it. After a game on a set of its own he stands where he stood, beside whoever he was with, and whoever has the next word for him is in the picture as they say it. The evening opens at the hour the mission is played in.
