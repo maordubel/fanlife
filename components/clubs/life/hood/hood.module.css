@@ -178,6 +178,8 @@
 .lgStoryDate { font-weight: var(--fw-strong); }
 .lgStoryResult { font-family: var(--lg-head); font-size: var(--fs-8); line-height: var(--lh-2); }
 /* THE WORKER's painted things: a face in the talk, an item in the bag, the Box on the aftermath */
+/* the drawn things (KeepObject.tsx) in the bag, and on the Box's shelf */
+.lgSlot svg.lgSlotThing, .lgBagPage .lgSlot svg.lgSlotThing { inline-size: 64px; block-size: 48px; } .lgDetailThing { margin-block-end: 6px; }
 .lgSlotArt { inline-size: 34px; block-size: 34px; object-fit: contain; }
 .lgDetailArt { display: block; max-inline-size: 160px; max-block-size: 110px; object-fit: contain; margin-block-end: 6px; }
 .lgStoryArt { align-self: flex-start; max-inline-size: 132px; max-block-size: 96px; object-fit: contain; filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--lg-navy) 80%, transparent)); }
@@ -294,9 +296,10 @@
 .lgCupNote { margin: 0; font-size: var(--fs-2); line-height: var(--lh-4); color: var(--lg-cream-dim); }
 .lgCupSide { display: grid; gap: 16px; align-content: start; }
 .lgCupShelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.lgCupShelf li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px; border-radius: var(--r-4); background: var(--lg-panel); box-shadow: var(--sh-panel); border-block-end: 4px solid color-mix(in srgb, var(--lg-cream) 22%, transparent); }
+.lgCupShelf li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px; border-radius: var(--r-4); background: var(--lg-panel); box-shadow: var(--sh-panel); border-block-end: 4px solid color-mix(in srgb, var(--lg-cream) 22%, transparent); }
 .lgCupShelf li > img, .lgCupShelf li > span { inline-size: 64px; block-size: 64px; border-radius: var(--r-3); object-fit: cover; background: var(--lg-navy-3); display: grid; place-items: center; }
 .lgCupShelf li > span svg { inline-size: 26px; block-size: 26px; opacity: .7; }
+.lgCupShelf li > span.lgShelfThing { background: none; } .lgCupShelf li > span.lgShelfThing svg { inline-size: 72px; block-size: 54px; opacity: 1; }
 .lgCupShelf div { display: grid; gap: 4px; justify-items: start; }
 .lgCupShelf b { font-family: var(--lg-head); font-size: var(--fs-5); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .lgCupShelf p { margin: 0; font-size: var(--fs-2); line-height: var(--lh-4); color: var(--lg-cream-dim); }

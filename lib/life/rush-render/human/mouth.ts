@@ -29,7 +29,9 @@ function measure(scene: THREE.Object3D, A: Anatomy): Mouth | null {
   // open to the front: the back half of a ball, its rim behind the lips
   const ball = new THREE.SphereGeometry(1, 10, 6, 0, Math.PI).rotateY(Math.PI).scale(s.x * 0.5, s.y * 0.46, s.z * 0.5), bp = ball.getAttribute('position')
   for (let i = 0; i < bp.count; i++) { pos.push(bp.getX(i), bp.getY(i), bp.getZ(i)); col.push(DARK.r, DARK.g, DARK.b) }
-  idx.push(...(ball.index!.array as Uint16Array)); ball.dispose()
+  // (turned to face the lips: the back half of a ball faces away, and was never drawn)
+  const bi = ball.index!.array; for (let f = 0; f < bi.length; f += 3) idx.push(bi[f]!, bi[f + 2]!, bi[f + 1]!)
+  ball.dispose()
   if (welded && !upper.isEmpty()) {
     const u = upper.getSize(new THREE.Vector3()), n = 12, w = u.x * 0.46, y0 = upper.min.y - c.y - 0.0035 * A.k, zf = upper.max.z - c.z - 0.001 * A.k, base = pos.length / 3
     for (let i = 0; i <= n; i++) { const a = (i / n - 0.5) * 2.5, side = Math.abs(i / n - 0.5) * 2, lit = 1 - 0.75 * side * side * side

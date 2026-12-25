@@ -5,13 +5,14 @@
  * calls `useHoldLane` so the small things wait for it instead of piling on top.
  */
 import {useEffect, useSyncExternalStore} from 'react'
+import type {Art} from '@/lib/life/hood/keepArt'
 import {dismiss as qDismiss, emptyQueue, holdOutside, nextChange, push, step, type CardQueue, type QCard} from '@/lib/life/hood/cards'
 
 /** what a lane card prints, every word already looked up */
 export type LaneView =
   | {t: 'toast'; text: string; tone: 'up' | 'down' | 'note'; icon?: 'trust' | 'promise' | 'owner' | 'keep' | 'gave' | 'money' | 'rep' | 'witness' | 'place'}
   | {t: 'place'; kicker: string; title: string}
-  | {t: 'banner'; title: string; sub?: string; major: boolean}
+  | {t: 'banner'; title: string; sub?: string; major: boolean; /** the thing it is about, drawn (keepArt.ts) */ thing?: {id: string; art: Art; year?: number | null}}
   | {t: 'stamp'; text: string; kind: 'done' | 'missed' | 'carried' | 'let-go'}
 
 let q: CardQueue<LaneView> = emptyQueue()

@@ -3,6 +3,8 @@
 import {langDir, LANGS, screenLang} from '@/lib/life/hood/lang'
 import {useEffect, useId, useRef, useState, type ReactNode} from 'react'
 import {MUSIC_STEPS, type HoodSettings} from '@/lib/life/hood/save'
+import type {Insert} from '@/lib/life/hood/keepArt'
+import {KeepInsert} from './KeepObject'
 import {Icon} from './Icons'
 import {CardBtn, LgCard} from './card/Card'
 import {useHoldLane} from './card/bus'
@@ -197,6 +199,8 @@ export type StoryCardView = {
   plate: string | null
   /** a painted thing beside it: what went in the Box, the bus ticket, the paper */
   art?: string | null
+  /** what went in the Box, or the thing the line itself names, drawn: it lands on the table under the words (keepArt.ts → insertOf) */
+  things?: readonly Insert[]; /** the street's year: how a ticket was made then */ year?: number | null
   /** the paper the archive's line is printed on */
   paper?: string | null
   go: string
@@ -219,6 +223,7 @@ export function StoryCard({view, onGo, onRemember, reduced = false, extra}: {ext
       actions={<>{view.remember && onRemember && <CardBtn quiet onClick={onRemember} disabled={view.remember.done} life="hood-story-remember">{view.remember.label}</CardBtn>}<CardBtn primary onClick={onGo}>{view.go}</CardBtn></>}>
       {view.lines.map((l, i) => <p key={i}>{l}</p>)}
       {extra}
+      {view.things && <KeepInsert things={view.things} year={view.year} row={view.archive} />}
       {view.art && <img className={css.lgStoryArt} src={view.art} alt="" decoding="async" />}
       {view.chips.length > 0 && <ul className={css.lgStoryChips}>{view.chips.map((c, i) => <li key={i} data-tone={c.tone}><small>{c.label}</small><b>{c.value}</b></li>)}</ul>}
       {view.archive && (

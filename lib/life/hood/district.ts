@@ -77,7 +77,7 @@ export function districtModel(level: Level, run?: Pick<HoodRun, 'job' | 'sim' | 
   return {
     bounds: rect(b.x0, b.x1, b.z0 - 48, b.z1),
     streets, blocks: clear, pitch, ground,
-    places: h.places.map(p => ({id: p.id, key: p.key, descKey: `${p.key}.desc`, x: p.x, y: p.z, r: p.r, job: jobs.has(p.id)})),
+    places: h.places.filter(p => !h.shut?.has(p.id)).map(p => ({id: p.id, key: p.key, descKey: `${p.key}.desc`, x: p.x, y: p.z, r: p.r, job: jobs.has(p.id)})),
     kiosk: k ? rect(k.x0, k.x1, k.z0, k.z1) : rect(0, 0, 0, 0),
   }
 }

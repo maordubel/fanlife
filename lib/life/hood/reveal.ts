@@ -103,6 +103,8 @@ export function revealsIn(events: readonly StoryEvent[], flags: Readonly<Record<
   const out: Reveal[] = []
   for (const e of events) {
     if (e.k !== 'kept') continue
+    // the first ticket, heard from outside: whole in his pocket, so there is no stub to stage
+    if (e.id === 'ticket' && flags['story:witness:the-way-in'] === 'heard-outside') continue
     const r = revealOfKeep(e.id)
     if (r && r.id !== 'album' && !flags[revealFlag(r.id)] && !out.includes(r)) out.push(r)
   }

@@ -194,7 +194,8 @@ function codeFiles(dir: string, out: string[] = []): string[] {
   for (const f of readdirSync(dir)) {
     const p = path.join(dir, f)
     if (statSync(p).isDirectory()) codeFiles(p, out)
-    else if (/\.(ts|tsx)$/.test(f) && !/words[^/]*\.ts$/.test(f)) out.push(p)
+    // (the drawings of the things name every keep and say "car" and "licence" of a picture: that is not reading a flag back)
+    else if (/\.(ts|tsx)$/.test(f) && !/words[^/]*\.ts$/.test(f) && !/(\/keepArt\.ts|\/keep\/[a-z]+\.tsx)$/.test(p)) out.push(p)
   }
   return out
 }

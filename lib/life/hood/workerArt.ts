@@ -37,12 +37,6 @@ export function workerPlate(mission: string | null, town: string | null | undefi
 const FACES: Readonly<Record<string, string>> = {kiosk: `${U}/faceVendor.webp`, neighbour: `${U}/faceWoman.webp`}
 export const workerFace = (who: string): string | null => FACES[who] ?? null
 
-/** the art of a thing in the Kit bag, the Box or the aftermath (by bag id, `keep:<id>` or `carry:<kind>`) */
-const PROPS: Readonly<Record<string, string>> = {
-  bag: `${U}/propSportsBag.webp`, 'keep:box': `${U}/propRedBox.webp`, 'keep:album': `${U}/propAlbum.webp`, 'keep:ticket': `${U}/propTicketsPair.webp`, ticket: `${U}/propTicketsPair.webp`,
-  'carry:battery': `${U}/propRadio.webp`, 'carry:paper': `${U}/propNewspaper.webp`, 'carry:ticket': `${U}/propTicketsPair.webp`, 'carry:sticker': `${U}/propAlbum.webp`,
-}
-export const workerProp = (id: string): string | null => PROPS[id] ?? null
 /** the paper the archive's line is printed on, and the score sheet beside it */
 export const WORKER_PAPER = `${U}/propNewspaper.webp`, WORKER_SCORE = `${U}/propScorePaper.webp`
 /** Tel Aviv only: the bus ticket of the way to the ground, the pools coupon of the week's papers */
@@ -52,4 +46,4 @@ export function workerDoc(mission: string, town: string | null | undefined): str
 }
 
 /** every file this module names (for the test that holds them to the catalogue) */
-export const WORKER_ART_USED: readonly string[] = [...new Set([...Object.values(PLATES), ...Object.values(TLV_PLATES), ...Object.values(FACES), ...Object.values(PROPS), WORKER_PAPER, WORKER_SCORE, `${T}/docEggedLira.webp`, `${T}/docToto4085.webp`])]
+export const WORKER_ART_USED: readonly string[] = [...new Set([...Object.values(PLATES), ...Object.values(TLV_PLATES), ...Object.values(FACES), WORKER_PAPER, WORKER_SCORE, `${T}/docEggedLira.webp`, `${T}/docToto4085.webp`])]

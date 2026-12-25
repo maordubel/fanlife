@@ -4,6 +4,7 @@
  * PREVIOUSLY when a life is continued. A ticket, not a form: his name big, the stamp (age · year · town), the people, one
  * line, one button. Drawn on the UI round's card system (LgCard). No words in code.
  */
+import {KeepObject} from './KeepObject'
 import css from './entry.module.css'
 import {CardBtn, LgCard} from './card/Card'
 
@@ -32,7 +33,7 @@ export function FirstHint({text, step, hand, later, onLater}: {text: string; ste
 }
 
 /** the notebook's page: the chapters he has lived, as stamped stubs (entry.ts → lifeSoFar) */
-export function LifeSoFar({w, stubs}: {w: W; stubs: {id: string; title: string; age: number; how: string | null; matchday: boolean}[]}) {
+export function LifeSoFar({w, stubs}: {w: W; stubs: {id: string; title: string; age: number; how: string | null; matchday: boolean; stub: boolean}[]}) {
   return (
     <section className={css.life} data-life="hood-life-so-far">
       <p className={css.kicker}>{w('story.entry.life.title')}</p>
@@ -40,6 +41,7 @@ export function LifeSoFar({w, stubs}: {w: W; stubs: {id: string; title: string; 
         <ol className={css.stubs}>{stubs.map((s, i) => {
           const how = s.how ? w(s.how) : null
           return <li key={s.id} data-ground={s.matchday ? 'true' : undefined} style={{['--tilt' as string]: `${((i * 37) % 7) - 3}deg`}}>
+            {s.stub && <KeepObject art={{look: 'stub', v: 'match'}} id={s.id} size="s" className={css.stubArt} />}
             <b>{w(s.title)}</b><span>{w('story.entry.life.age', {age: String(s.age)})}{s.matchday ? ` · ${w('story.entry.life.ground')}` : ''}</span>
             {how && !how.startsWith('story.') && <small>{how}</small>}
           </li>

@@ -82,6 +82,21 @@ describe('a far person is the far body: one packed draw', () => {
     for (const h of [hero, near, mid, far, behind, passer, ...crowd, ...back]) { h.model = null as never; h.lod = null as never }
     troupe.dispose()
   })
+  it('in a crowd the bodies go to who is in the picture, and the next few wear a light one', () => {
+    const troupe = createTroupe({max: 8, lite: true}), scene = new THREE.Scene(); scene.add(troupe.shadows, troupe.far)
+    const man = (x: number, z: number, rank = 3) => { const f = troupe.make('father', {top: '#2a2d36', height: 1.76, rank, seed: 7}, () => new THREE.Group()); f.position.set(x, 0, z); scene.add(f)
+      const h = humanOf(f)!; h.model = new THREE.Group() as never; h.lod = new THREE.Group() as never; return h }
+    const hero = man(0, -4, 0), back = Array.from({length: 7}, (_, k) => man((k - 3) * 0.6, 2)), front = Array.from({length: 11}, (_, k) => man((k % 3 - 1) * 0.7, -6 - k * 0.4))
+    const cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 200); cam.position.set(0, 1.6, 0); cam.updateMatrixWorld(true); scene.updateMatrixWorld(true)
+    troupe.update(cam.position, null, undefined, cam)
+    expect(front.map(h => h.model!.visible)).toEqual(front.map((_, k) => k < 7))              // the seven nearest in the picture: whole
+    expect(front.map(h => h.lod!.visible)).toEqual(front.map((_, k) => k >= 7))               // the four after them: light, never the doll
+    expect(back.every(h => !h.model!.visible && !h.lod!.visible)).toBe(true)
+    cam.rotation.y = Math.PI; cam.updateMatrixWorld(true); troupe.update(cam.position, null, undefined, cam)
+    expect(back.slice(1, 6).every(h => h.model!.visible)).toBe(true)                          // the lens turns: at once
+    for (const h of [hero, ...back, ...front]) { h.model = null as never; h.lod = null as never }
+    troupe.dispose()
+  })
   it('a far person keeps the trousers, skin and hair he has up close', () => {
     const pool = farBodies(2), c = new THREE.Color('#fff'), a = pool.mesh.geometry.getAttribute('aWear'), look = {pants: '#ff0000', skin: '#00ff00', hair: '#0000ff'}
     pool.begin(); pool.put('a', 0, 0, 30, 0, 1.76, c, look); pool.put('b', 1, 0, 30, 0, 1.76, c); pool.end()

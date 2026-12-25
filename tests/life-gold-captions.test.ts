@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {CAP, CAPTIONED, capOf, capShowing, crowdRose} from '@/lib/life/hood/soundCaption'
+import {CAP, CAPTIONED, capOf, capShowing, crowdRose, captionWanted} from '@/lib/life/hood/soundCaption'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
 import {DEFAULT_SETTINGS, readSettings} from '@/lib/life/hood/save'
 
@@ -24,5 +24,9 @@ describe('story sounds as words', () => {
     expect(readSettings(store as never).captions).toBe(true)
     mem.set('fanlife.life.hood.settings.v1', JSON.stringify({captions: false})); expect(readSettings(store as never).captions).toBe(false)
     expect(HOOD_WORDS['hood.pause.captions.on']).toBeTruthy(); expect(HOOD_WORDS['hood.pause.captions.off']).toBeTruthy()
+  })
+  it('the town\'s background is written only while the sound is off; the story\'s sounds always', () => {
+    for (const n of ['turnstile', 'crowd', 'gulls']) { expect(captionWanted(n, true), n).toBe(false); expect(captionWanted(n, false), n).toBe(true) }
+    for (const n of ['whistle', 'roar', 'radio']) expect(captionWanted(n, true), n).toBe(true)
   })
 })

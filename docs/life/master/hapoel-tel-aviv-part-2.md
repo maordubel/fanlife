@@ -6607,7 +6607,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
   - Two, please. One for him. His first one like this.
   - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad · the life remembers `gn-in:7cc177b9ab30` = ticket-desk · Dad +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 1-0 Maccabi Tel Aviv” in the Box
+  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad · the life remembers `gn-in:7cc177b9ab30` = ticket-desk · Dad +1 (bond)
 
 - **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -6744,7 +6744,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
   - Two, please. One for him. His first one like this.
   - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad · the life remembers `gn-in:2e44a693bad0` = ticket-desk · Dad +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 1-2 Hapoel Tel Aviv” in the Box
+  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = 2e44a693bad0 · the life remembers `gn-day:2e44a693bad0` = 1:1 · the life remembers `gn-age:2e44a693bad0` = 9 · the life remembers `gn-with:2e44a693bad0` = dad · the life remembers `gn-in:2e44a693bad0` = ticket-desk · Dad +1 (bond)
 
 - **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -6820,7 +6820,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
   - Two. He knows the way.
   - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “An ordinary night” · the life remembers `gn-watch` = a8e16d0a96f2 · the life remembers `gn-day:a8e16d0a96f2` = 1:1 · the life remembers `gn-age:a8e16d0a96f2` = 10 · the life remembers `gn-with:a8e16d0a96f2` = dad · the life remembers `gn-in:a8e16d0a96f2` = ticket-desk · Dad +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 6-1 Hapoel Beit She'an” in the Box
+  - what stays: “An ordinary night” · the life remembers `gn-watch` = a8e16d0a96f2 · the life remembers `gn-day:a8e16d0a96f2` = 1:1 · the life remembers `gn-age:a8e16d0a96f2` = 10 · the life remembers `gn-with:a8e16d0a96f2` = dad · the life remembers `gn-in:a8e16d0a96f2` = ticket-desk · Dad +1 (bond)
 
 - **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -6896,7 +6896,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
   - Two, please. One for him. His first one like this.
   - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad · the life remembers `gn-in:de4e8881f16f` = ticket-desk · Dad +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 0-1 Hapoel Tel Aviv” in the Box
+  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = de4e8881f16f · the life remembers `gn-day:de4e8881f16f` = 1:1 · the life remembers `gn-age:de4e8881f16f` = 12 · the life remembers `gn-with:de4e8881f16f` = dad · the life remembers `gn-in:de4e8881f16f` = ticket-desk · Dad +1 (bond)
 
 - **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -6973,7 +6973,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Under the stand, the drum already going. You find the beat.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew · the life remembers `gn-in:de0ff55fcc00` = drum-tempo · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 2-4 Hapoel Tel Aviv” in the Box
+  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = de0ff55fcc00 · the life remembers `gn-day:de0ff55fcc00` = 1:1 · the life remembers `gn-age:de0ff55fcc00` = 16 · the life remembers `gn-with:de0ff55fcc00` = crew · the life remembers `gn-in:de0ff55fcc00` = drum-tempo · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -7050,7 +7050,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Forty metres of cloth and six of you under it.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew · the life remembers `gn-in:159ced319df4` = banner-crew · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 1-3 Hapoel Tel Aviv” in the Box
+  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 159ced319df4 · the life remembers `gn-day:159ced319df4` = 1:1 · the life remembers `gn-age:159ced319df4` = 18 · the life remembers `gn-with:159ced319df4` = crew · the life remembers `gn-in:159ced319df4` = banner-crew · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -7127,7 +7127,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Forty metres of cloth and six of you under it.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 60e7f864b0e3 · the life remembers `gn-day:60e7f864b0e3` = 1:1 · the life remembers `gn-age:60e7f864b0e3` = 19 · the life remembers `gn-with:60e7f864b0e3` = crew · the life remembers `gn-in:60e7f864b0e3` = banner-crew · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 1-0 Maccabi Tel Aviv” in the Box
+  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 60e7f864b0e3 · the life remembers `gn-day:60e7f864b0e3` = 1:1 · the life remembers `gn-age:60e7f864b0e3` = 19 · the life remembers `gn-with:60e7f864b0e3` = crew · the life remembers `gn-in:60e7f864b0e3` = banner-crew · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -7204,7 +7204,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = dded47efaf16 · the life remembers `gn-day:dded47efaf16` = 1:1 · the life remembers `gn-age:dded47efaf16` = 20 · the life remembers `gn-with:dded47efaf16` = crew · the life remembers `gn-in:dded47efaf16` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 1-0 Strømsgodset” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = dded47efaf16 · the life remembers `gn-day:dded47efaf16` = 1:1 · the life remembers `gn-age:dded47efaf16` = 20 · the life remembers `gn-with:dded47efaf16` = crew · the life remembers `gn-in:dded47efaf16` = tifo-mosaic · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -7281,7 +7281,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 80641170a5b9 · the life remembers `gn-day:80641170a5b9` = 1:1 · the life remembers `gn-age:80641170a5b9` = 21 · the life remembers `gn-with:80641170a5b9` = crew · the life remembers `gn-in:80641170a5b9` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 2-1 Yerevan” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 80641170a5b9 · the life remembers `gn-day:80641170a5b9` = 1:1 · the life remembers `gn-age:80641170a5b9` = 21 · the life remembers `gn-with:80641170a5b9` = crew · the life remembers `gn-in:80641170a5b9` = tifo-mosaic · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -7358,7 +7358,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Forty metres of cloth and six of you under it.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew · the life remembers `gn-in:6ca98f22d3f7` = banner-crew · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Maccabi Tel Aviv 0-1 Hapoel Tel Aviv” in the Box
+  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = 6ca98f22d3f7 · the life remembers `gn-day:6ca98f22d3f7` = 1:1 · the life remembers `gn-age:6ca98f22d3f7` = 22 · the life remembers `gn-with:6ca98f22d3f7` = crew · the life remembers `gn-in:6ca98f22d3f7` = banner-crew · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -7444,7 +7444,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A plane, a bus, a corner of somebody else’s ground. All of you in one corner, louder than the rest.
   - after the game: clean “Passport, ticket, scarf. In that order. You were the first in the line.” · scrappy “The ticket was in the other pocket. It always is.” · missed “The scarf stayed on the chair. Somebody in the corner lent you half of his.”
   - if he cannot: **You count the fare twice. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 82e3d8fc6a83 · the life remembers `gn-day:82e3d8fc6a83` = 1:1 · the life remembers `gn-age:82e3d8fc6a83` = 23 · the life remembers `gn-with:82e3d8fc6a83` = crew · Ofir +1 (bond) · the life remembers `gn-in:82e3d8fc6a83` = trip · -6 coins · keeps “Your ticket stub: Lokomotiv Moscow 0-1 Hapoel Tel Aviv” in the Box
+  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 82e3d8fc6a83 · the life remembers `gn-day:82e3d8fc6a83` = 1:1 · the life remembers `gn-age:82e3d8fc6a83` = 23 · the life remembers `gn-with:82e3d8fc6a83` = crew · Ofir +1 (bond) · the life remembers `gn-in:82e3d8fc6a83` = trip · -6 coins
 
 #### The morning after · a European night · age 23 · morning
 
@@ -7511,7 +7511,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A plane, a bus, a corner of somebody else’s ground. All of you in one corner, louder than the rest.
   - after the game: clean “Passport, ticket, scarf. In that order. You were the first in the line.” · scrappy “The ticket was in the other pocket. It always is.” · missed “The scarf stayed on the chair. Somebody in the corner lent you half of his.”
   - if he cannot: **You count the fare twice. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 1152f194ed8e · the life remembers `gn-day:1152f194ed8e` = 1:1 · the life remembers `gn-age:1152f194ed8e` = 24 · the life remembers `gn-with:1152f194ed8e` = crew · Ofir +1 (bond) · the life remembers `gn-in:1152f194ed8e` = trip · -6 coins · keeps “Your ticket stub: Karnten 0-4 Hapoel Tel Aviv” in the Box
+  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 1152f194ed8e · the life remembers `gn-day:1152f194ed8e` = 1:1 · the life remembers `gn-age:1152f194ed8e` = 24 · the life remembers `gn-with:1152f194ed8e` = crew · Ofir +1 (bond) · the life remembers `gn-in:1152f194ed8e` = trip · -6 coins
 
 #### The morning after · a European night · age 24 · morning
 
@@ -7578,7 +7578,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A plane, a bus, a corner of somebody else’s ground. All of you in one corner, louder than the rest.
   - after the game: clean “Passport, ticket, scarf. In that order. You were the first in the line.” · scrappy “The ticket was in the other pocket. It always is.” · missed “The scarf stayed on the chair. Somebody in the corner lent you half of his.”
   - if he cannot: **You count the fare twice. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 94cc8d3db607 · the life remembers `gn-day:94cc8d3db607` = 1:1 · the life remembers `gn-age:94cc8d3db607` = 25 · the life remembers `gn-with:94cc8d3db607` = crew · Ofir +1 (bond) · the life remembers `gn-in:94cc8d3db607` = trip · -6 coins · keeps “Your ticket stub: Banants Yerevan 1-2 Hapoel Tel Aviv” in the Box
+  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 94cc8d3db607 · the life remembers `gn-day:94cc8d3db607` = 1:1 · the life remembers `gn-age:94cc8d3db607` = 25 · the life remembers `gn-with:94cc8d3db607` = crew · Ofir +1 (bond) · the life remembers `gn-in:94cc8d3db607` = trip · -6 coins
 
 #### The morning after · a European night · age 25 · morning
 
@@ -7636,7 +7636,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Under the stand, the drum already going. You find the beat.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “An ordinary night” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone · the life remembers `gn-in:d745e40dd194` = drum-tempo · -3 coins · keeps “Your ticket stub: Beitar Kiryat Gat 0-5 Hapoel Tel Aviv” in the Box
+  - what stays: “An ordinary night” · the life remembers `gn-watch` = d745e40dd194 · the life remembers `gn-day:d745e40dd194` = 1:1 · the life remembers `gn-age:d745e40dd194` = 26 · the life remembers `gn-with:d745e40dd194` = alone · the life remembers `gn-in:d745e40dd194` = drum-tempo · -3 coins
 
 - **Run for the supporters’ coach** — mini-game: `last-bus` (needs 1 coins)
   - The coach, engine running, scarves out of every window.
@@ -7712,7 +7712,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Forty metres of cloth and six of you under it.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = fac19703ef97 · the life remembers `gn-day:fac19703ef97` = 1:1 · the life remembers `gn-age:fac19703ef97` = 27 · the life remembers `gn-with:fac19703ef97` = crew · the life remembers `gn-in:fac19703ef97` = banner-crew · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 2-0 Maccabi Tel Aviv” in the Box
+  - what stays: “In for the derby with the crew.” · the life remembers `gn-watch` = fac19703ef97 · the life remembers `gn-day:fac19703ef97` = 1:1 · the life remembers `gn-age:fac19703ef97` = 27 · the life remembers `gn-with:fac19703ef97` = crew · the life remembers `gn-in:fac19703ef97` = banner-crew · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -7798,7 +7798,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A plane, a bus, a corner of somebody else’s ground. All of you in one corner, louder than the rest.
   - after the game: clean “Passport, ticket, scarf. In that order. You were the first in the line.” · scrappy “The ticket was in the other pocket. It always is.” · missed “The scarf stayed on the chair. Somebody in the corner lent you half of his.”
   - if he cannot: **You count the fare twice. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = f83944420fd7 · the life remembers `gn-day:f83944420fd7` = 1:1 · the life remembers `gn-age:f83944420fd7` = 28 · the life remembers `gn-with:f83944420fd7` = crew · Ofir +1 (bond) · the life remembers `gn-in:f83944420fd7` = trip · -6 coins · keeps “Your ticket stub: Paris Saint-Germain 2-4 Hapoel Tel Aviv” in the Box
+  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = f83944420fd7 · the life remembers `gn-day:f83944420fd7` = 1:1 · the life remembers `gn-age:f83944420fd7` = 28 · the life remembers `gn-with:f83944420fd7` = crew · Ofir +1 (bond) · the life remembers `gn-in:f83944420fd7` = trip · -6 coins
 
 #### The morning after · a European night · age 28 · morning
 
@@ -7865,7 +7865,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A plane, a bus, a corner of somebody else’s ground. All of you in one corner, louder than the rest.
   - after the game: clean “Passport, ticket, scarf. In that order. You were the first in the line.” · scrappy “The ticket was in the other pocket. It always is.” · missed “The scarf stayed on the chair. Somebody in the corner lent you half of his.”
   - if he cannot: **You count the fare twice. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = a601c3ffa7d2 · the life remembers `gn-day:a601c3ffa7d2` = 1:1 · the life remembers `gn-age:a601c3ffa7d2` = 29 · the life remembers `gn-with:a601c3ffa7d2` = crew · Ofir +1 (bond) · the life remembers `gn-in:a601c3ffa7d2` = trip · -6 coins · keeps “Your ticket stub: Getafe 1-2 Hapoel Tel Aviv” in the Box
+  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = a601c3ffa7d2 · the life remembers `gn-day:a601c3ffa7d2` = 1:1 · the life remembers `gn-age:a601c3ffa7d2` = 29 · the life remembers `gn-with:a601c3ffa7d2` = crew · Ofir +1 (bond) · the life remembers `gn-in:a601c3ffa7d2` = trip · -6 coins
 
 #### The morning after · a European night · age 29 · morning
 
@@ -7923,7 +7923,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = f5fdf347c785 · the life remembers `gn-day:f5fdf347c785` = 1:1 · the life remembers `gn-age:f5fdf347c785` = 30 · the life remembers `gn-with:f5fdf347c785` = crew · the life remembers `gn-in:f5fdf347c785` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 3-0 Vojvodina Novi Sad” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = f5fdf347c785 · the life remembers `gn-day:f5fdf347c785` = 1:1 · the life remembers `gn-age:f5fdf347c785` = 30 · the life remembers `gn-with:f5fdf347c785` = crew · the life remembers `gn-in:f5fdf347c785` = tifo-mosaic · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -8000,7 +8000,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 1976c20f7056 · the life remembers `gn-day:1976c20f7056` = 1:1 · the life remembers `gn-age:1976c20f7056` = 31 · the life remembers `gn-with:1976c20f7056` = crew · the life remembers `gn-in:1976c20f7056` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 1-0 Hamburger SV” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 1976c20f7056 · the life remembers `gn-day:1976c20f7056` = 1:1 · the life remembers `gn-age:1976c20f7056` = 31 · the life remembers `gn-with:1976c20f7056` = crew · the life remembers `gn-in:1976c20f7056` = tifo-mosaic · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -8086,7 +8086,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A plane, a bus, a corner of somebody else’s ground. All of you in one corner, louder than the rest.
   - after the game: clean “Passport, ticket, scarf. In that order. You were the first in the line.” · scrappy “The ticket was in the other pocket. It always is.” · missed “The scarf stayed on the chair. Somebody in the corner lent you half of his.”
   - if he cannot: **You count the fare twice. Home, and the radio** — Your kitchen. The radio, the dial, the door left open to the street. (No fare. You heard it at home, on the radio.)
-  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew · Ofir +1 (bond) · the life remembers `gn-in:965d9024a1f0` = trip · -6 coins · keeps “Your ticket stub: Red Bull Salzburg 2-3 Hapoel Tel Aviv” in the Box
+  - what stays: “You were there, in the away corner.” · the life remembers `gn-watch` = 965d9024a1f0 · the life remembers `gn-day:965d9024a1f0` = 1:1 · the life remembers `gn-age:965d9024a1f0` = 32 · the life remembers `gn-with:965d9024a1f0` = crew · Ofir +1 (bond) · the life remembers `gn-in:965d9024a1f0` = trip · -6 coins
 
 #### The morning after · a European night · age 32 · morning
 
@@ -8144,7 +8144,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 10ade9aec1d2 · the life remembers `gn-day:10ade9aec1d2` = 1:1 · the life remembers `gn-age:10ade9aec1d2` = 33 · the life remembers `gn-with:10ade9aec1d2` = crew · the life remembers `gn-in:10ade9aec1d2` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 2-0 Legia Warsaw” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 10ade9aec1d2 · the life remembers `gn-day:10ade9aec1d2` = 1:1 · the life remembers `gn-age:10ade9aec1d2` = 33 · the life remembers `gn-with:10ade9aec1d2` = crew · the life remembers `gn-in:10ade9aec1d2` = tifo-mosaic · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -8221,7 +8221,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - A coloured card on every seat. Yours is a corner.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 6b7b6b23080e · the life remembers `gn-day:6b7b6b23080e` = 1:1 · the life remembers `gn-age:6b7b6b23080e` = 34 · the life remembers `gn-with:6b7b6b23080e` = crew · the life remembers `gn-in:6b7b6b23080e` = tifo-mosaic · -3 coins · Ofir +1 (bond) · keeps “Your ticket stub: Hapoel Tel Aviv 2-0 Académica de Coimbra” in the Box
+  - what stays: “In for a European night with the crew.” · the life remembers `gn-watch` = 6b7b6b23080e · the life remembers `gn-day:6b7b6b23080e` = 1:1 · the life remembers `gn-age:6b7b6b23080e` = 34 · the life remembers `gn-with:6b7b6b23080e` = crew · the life remembers `gn-in:6b7b6b23080e` = tifo-mosaic · -3 coins · Ofir +1 (bond)
 
 - **Run for the last bus with the crew** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -8298,7 +8298,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Under the stand, the drum already going. You find the beat.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “An ordinary night” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone · the life remembers `gn-in:ab0ae968ec5c` = drum-tempo · -3 coins · keeps “Your ticket stub: Hapoel Ramat HaSharon 0-5 Hapoel Tel Aviv” in the Box
+  - what stays: “An ordinary night” · the life remembers `gn-watch` = ab0ae968ec5c · the life remembers `gn-day:ab0ae968ec5c` = 1:1 · the life remembers `gn-age:ab0ae968ec5c` = 35 · the life remembers `gn-with:ab0ae968ec5c` = alone · the life remembers `gn-in:ab0ae968ec5c` = drum-tempo · -3 coins
 
 - **Run for the supporters’ coach** — mini-game: `last-bus` (needs 1 coins)
   - The coach, engine running, scarves out of every window.
@@ -8374,7 +8374,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - You lift the phone, then lower it. Look first.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the derby.” · the life remembers `gn-watch` = baa408cf99e6 · the life remembers `gn-day:baa408cf99e6` = 1:1 · the life remembers `gn-age:baa408cf99e6` = 36 · the life remembers `gn-with:baa408cf99e6` = alone · the life remembers `gn-in:baa408cf99e6` = one-exposure · -3 coins · keeps “Your ticket stub: Hapoel Tel Aviv 3-1 Maccabi Tel Aviv” in the Box
+  - what stays: “In for the derby.” · the life remembers `gn-watch` = baa408cf99e6 · the life remembers `gn-day:baa408cf99e6` = 1:1 · the life remembers `gn-age:baa408cf99e6` = 36 · the life remembers `gn-with:baa408cf99e6` = alone · the life remembers `gn-in:baa408cf99e6` = one-exposure · -3 coins
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -8451,7 +8451,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - Under the stand, the drum already going. You find the beat.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “An ordinary night” · the life remembers `gn-watch` = d6f94cf79e18 · the life remembers `gn-day:d6f94cf79e18` = 1:1 · the life remembers `gn-age:d6f94cf79e18` = 41 · the life remembers `gn-with:d6f94cf79e18` = alone · the life remembers `gn-in:d6f94cf79e18` = drum-tempo · -3 coins · keeps “Your ticket stub: Hapoel Tel Aviv 6-0 Maccabi Petah Tikva” in the Box
+  - what stays: “An ordinary night” · the life remembers `gn-watch` = d6f94cf79e18 · the life remembers `gn-day:d6f94cf79e18` = 1:1 · the life remembers `gn-age:d6f94cf79e18` = 41 · the life remembers `gn-with:d6f94cf79e18` = alone · the life remembers `gn-in:d6f94cf79e18` = drum-tempo · -3 coins
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -8528,7 +8528,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
   - You lift the phone, then lower it. Look first.
   - after the game: clean “Your part of it worked. The whole ground saw it.” · scrappy “Not perfect. Nobody noticed. Everybody sang.” · missed “You lost it for a minute. The night carried you anyway.”
   - if he cannot: **No money for a ticket. Home, and the radio** — You count it twice. It isn’t there. Home, then, with the radio on loud. Your kitchen. The radio, the dial, the door left open to the street. (No ticket. You heard it at home, on the radio.)
-  - what stays: “In for the final.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · the life remembers `gn-in:hapoel-tel-aviv-daily-matc-n6hm45` = one-exposure · -3 coins · keeps “Your ticket stub: Maccabi Tel Aviv 2–3 Hapoel Tel Aviv” in the Box
+  - what stays: “In for the final.” · the life remembers `gn-watch` = hapoel-tel-aviv-daily-matc-n6hm45 · the life remembers `gn-day:hapoel-tel-aviv-daily-matc-n6hm45` = 1:1 · the life remembers `gn-age:hapoel-tel-aviv-daily-matc-n6hm45` = 48 · the life remembers `gn-with:hapoel-tel-aviv-daily-matc-n6hm45` = alone · the life remembers `gn-in:hapoel-tel-aviv-daily-matc-n6hm45` = one-exposure · -3 coins
 
 - **Run for the last bus** — mini-game: `last-bus` (needs 1 coins)
   - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
@@ -11978,6 +11978,14 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.kept`
 
 - `story.kept`: “Into the Box: [thing]”
+- `story.kept.mates-stub`: “Your mate’s stub”
+- `story.kept.paper`: “The back page”
+- `story.kept.photo`: “A photo with one of ours”
+- `story.kept.scarf`: “A signed scarf”
+- `story.kept.shirt`: “A signed shirt”
+- `story.kept.sticker`: “A signed sticker”
+- `story.kept.stub`: “Your ticket stub”
+- `story.kept.ticket.whole`: “A ticket nobody tore”
 
 ### `story.know`
 

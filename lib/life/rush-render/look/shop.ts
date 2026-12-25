@@ -9,13 +9,13 @@
  * pennants of every colour and the FAN LIFE mark on the back wall (GOLD_REF_04/05). Plain boxes are ONE instanced mesh;
  * the shirts are planes that take the real kit drawings when the host hands them over (`setShirts`).
  */
-import {headFont} from '../../type'
 import {READY} from '@/lib/life/hood/ready'
 import * as THREE from 'three'
 import {roomCut, type CutRoom} from './roomCut'
 import {surfaceMaterial} from './surfaces'
 import {placeProp} from './props'
 import {CUT_WALL} from './home'
+import {hangSign, signPicture} from './placeSign'
 import {clearStock} from './shopGoods'
 import {loadRoomKit, type RoomKit} from './roomKit'
 import {loadShopSet, type ShopSet} from './shopSet'
@@ -41,17 +41,6 @@ export type ShopDress = {
 }
 
 const EVERY = ['#c8102e', '#0b3d91', '#1f7a3a', '#f2f2f2', '#111111', '#7a2a1a', '#e05a1a', '#5a2a82'] as const
-
-/** a sign: big condensed letters on a board (canvas), as the bible asks: no invented logo, the shop's own words */
-function signTexture(text: string, bg: string, fg: string): THREE.CanvasTexture {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 192
-  const g = c.getContext('2d')!; g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height)
-  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'
-  let size = 132; g.font = headFont(size)
-  while (g.measureText(text).width > c.width - 80 && size > 40) { size -= 6; g.font = headFont(size) }
-  g.fillText(text.toUpperCase(), c.width / 2, c.height / 2 + 6)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
-}
 
 export function dressShop(c: ShopCtx): ShopDress {
   const {scene, plan: p, keep, std, rnd} = c
@@ -100,9 +89,10 @@ export function dressShop(c: ShopCtx): ShopDress {
   into = boxes
   const glass = keep(new THREE.MeshStandardMaterial({color: '#cfe0ea', transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0.1, depthWrite: false}))
   for (const [x0, x1] of [[L.x0 + 0.5, D.x - D.w / 2 - 0.12], [D.x + D.w / 2 + 0.12, L.x1 - 0.5]] as const) { const g = new THREE.Mesh(box, glass); g.scale.set(x1 - x0, 2.45, 0.03); g.position.set((x0 + x1) / 2, y + 0.45 + 1.225, inward(fz, 0.08)); scene.add(g) }
-  const signT = keep(signTexture(c.sign, fan ? '#14161a' : club, fan ? '#ffffff' : second))
-  const signM = new THREE.Mesh(keep(new THREE.PlaneGeometry(L.x1 - L.x0 - 1.2, 1.05)), keep(new THREE.MeshBasicMaterial({map: signT, toneMapped: false})))
-  signM.position.set((L.x0 + L.x1) / 2, y + 3.45, inward(fz, -0.04)); signM.rotation.y = d > 0 ? Math.PI : 0; scene.add(signM)
+  /* the sign over the awning: the club's shop wears the home shirt, FAN LIFE's store our own roundel (signArt.ts) */
+  into = front
+  const ink = {p: club, s: second}, signM = hangSign({id: fan ? 'fanlife_store' : 'club_store', name: c.sign, ink, night: c.night, x: (L.x0 + L.x1) / 2, y: y + 3.95, z: fz, dir: d, wide: 6, blade: D.x < (L.x0 + L.x1) / 2 ? L.x0 + 1 : L.x1 - 1, keep, box: at})
+  into = boxes; scene.add(signM)
   // the awning, striped in the shop's two colours, over the whole front
   for (let i = 0; i < 13; i++) { const x = L.x0 + 0.5 + i; at(i % 2 ? (fan ? HOUSE : second) : (fan ? '#14161a' : club), x, inward(fz, -0.7), 1.0, 1.4, y + 2.95, y + 3.02, 0) }
   // the door's two glass leaves folded back: the shop is open
@@ -234,10 +224,10 @@ export function dressShop(c: ShopCtx): ShopDress {
   const boxesM = pack(boxes); const ceilM = pack(ceil), frontM = pack(front); frontM.userData.role = 'cut'; ceilM.userData.role = 'cut'
 
   /* the store's name on the back wall over the counter, big (GOLD_REF_04: FAN LIFE STORE; GOLD_REF_03: the club's name) */
-  if (!p.set) { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.sign, fan ? '#f4f2ee' : club, fan ? '#14161a' : second)), toneMapped: false})))
+  if (!p.set) { const inner = new THREE.Mesh(keep(new THREE.PlaneGeometry(4.6, 1.15)), keep(new THREE.MeshBasicMaterial({map: keep(signPicture(fan ? 'fanlife_store' : 'club_store', c.sign, ink)), transparent: true, alphaTest: 0.08, toneMapped: false})))
     inner.position.set(L.x0 + 7.5, y + 2.65, inward(back, -0.05)); inner.rotation.y = d > 0 ? Math.PI : 0; scene.add(inner) }
   /* the Swap Room: its lit sign over the curtain at the back (FAN LIFE's store; the curtain opens his real closet) */
-  if (fan && c.swap && !p.set) { const f = p.rooms.fitting, sw = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.9, 0.48)), keep(new THREE.MeshBasicMaterial({map: keep(signTexture(c.swap, '#14161a', '#ff3b5c')), toneMapped: false})))
+  if (fan && c.swap && !p.set) { const f = p.rooms.fitting, sw = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.9, 0.475)), keep(new THREE.MeshBasicMaterial({map: keep(signPicture('swap_room', c.swap, ink)), transparent: true, alphaTest: 0.08, toneMapped: false})))
     sw.position.set((f.x0 + f.x1) / 2, y + 2.5, inward(fz, 11.0)); sw.rotation.y = d > 0 ? Math.PI : 0; scene.add(sw) }
   /* the shirts: one plane each, a plain colour until the kit drawings arrive */
   const shirtGeo = keep(new THREE.PlaneGeometry(1, 1)), shirts: THREE.Mesh[] = []

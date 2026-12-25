@@ -14,8 +14,13 @@ const DOOR: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   'hapoel-tel-aviv': {cafe: 'הקפה של האוהדים', workshop: 'הסדנה', ticket: 'קופות', office: 'משרדי המועדון', media: 'דסק העיתונות', station: 'תחנת הנסיעות', business: 'רצפת המפעל', training: 'מגרש האימונים', park: 'הכיכר השקטה'},
   panathinaikos: {cafe: 'ΤΟ ΚΑΦΕΝΕΙΟ ΤΩΝ ΟΠΑΔΩΝ', workshop: 'ΤΟ ΕΡΓΑΣΤΗΡΙ', ticket: 'ΤΑΜΕΙΑ', office: 'ΤΑ ΓΡΑΦΕΙΑ ΤΗΣ ΠΑΕ', media: 'Ο ΤΥΠΟΣ', station: 'ΣΤΑΘΜΟΣ', business: 'ΤΟ ΕΡΓΟΣΤΑΣΙΟ', training: 'ΠΡΟΠΟΝΗΤΙΚΟ', park: 'Η ΗΣΥΧΗ ΠΛΑΤΕΙΑ'},
 }
-/** somebody's home has a number by its door, never a shop's board */
+/** somebody's home has a number by its door and no board; the name of his own goes up when the story comes to it (`homeSign`, hood/homesShown.ts) */
 export const HOME_PLACES: ReadonlySet<string> = new Set(['adult_home', 'flat_cheap', 'flat_average', 'flat_luxury'])
 export const doorSign = (club: string | null | undefined, place: string, fallback: string): string | null => HOME_PLACES.has(place) ? null : DOOR[club ?? '']?.[place] ?? fallback
+const HOME: typeof DOOR = {
+  'hapoel-tel-aviv': {adult_home: 'המקום שלך', flat_cheap: 'החדר ליד האצטדיון', flat_average: 'הדירה ליד הכיכר', flat_luxury: 'הדירה בצד השני של העיר'},
+  panathinaikos: {adult_home: 'Το δικό σου σπίτι', flat_cheap: 'Το δωμάτιο δίπλα στο γήπεδο', flat_average: 'Το διαμέρισμα στην πλατεία', flat_luxury: 'Το διαμέρισμα στην άλλη άκρη'},
+}
+export const homeSign = (club: string | null | undefined, place: string, fallback: string): string => HOME[club ?? '']?.[place] ?? fallback
 /** a club's board with no name of its own to write */
 export const MATCH_BOARD = 'MATCH DAY'

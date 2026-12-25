@@ -9,7 +9,7 @@
  *   · the week walks to matchday (day 6) and starts again; a chapter moves the life on to its own age.
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
-import {isLead, isMonday, isPrep, nightEffects} from './heist'
+import {isLead, isMonday, isPrep, leaves, nightEffects} from './heist'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {CORE, expired, heldBy, isCore, isLocal} from './order'
@@ -201,7 +201,7 @@ export function resolve(state: StoryState, choice?: string): {state: StoryState;
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
   // a big night lands the night he prepared for (heist.ts): the version, and how he knew it
-  s = apply(s, [...m.aftermath, ...nightEffects(s, m.id)], events)
+  s = apply(s, [...leaves(s, m), ...nightEffects(s, m.id)], events)
   s.flags[`story:how:${m.id}`] = how.id
   if (picked) s.flags[`story:met:${m.id}`] = picked.id
   // the route he leans into follows the last fork's lean (a lean, not a lock)

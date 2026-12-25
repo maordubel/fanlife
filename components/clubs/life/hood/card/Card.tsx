@@ -14,6 +14,7 @@ import {useEffect, useRef, type CSSProperties, type ReactNode} from 'react'
 import type {CardKind} from '@/lib/life/hood/cards'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {onGlass} from '@/lib/life/hood/cards'
+import {KeepObject} from '../KeepObject'
 import {useHoldLane, useLane, type LaneView} from './bus'
 import c from './card.module.css'
 
@@ -120,7 +121,7 @@ export function CardLane({reduced}: {reduced?: boolean}) {
       <ol className={c.lane} dir={langDir(screenLang())} aria-live="polite" data-life="hood-lane" data-reduced={!!reduced}>
         {top.map(({card, phase}) => {
           const v = card.view
-          if (v.t === 'banner') return <li key={card.id} className={c.banner} data-major={v.major} data-phase={phase}><b>{v.title}</b>{v.sub && <span>{v.sub}</span>}</li>
+          if (v.t === 'banner') return <li key={card.id} className={c.banner} data-major={v.major} data-thing={v.thing ? 'true' : undefined} data-phase={phase}>{v.thing && <KeepObject art={v.thing.art} id={v.thing.id} year={v.thing.year} className={c.bannerThing} />}<b>{v.title}</b>{v.sub && <span>{v.sub}</span>}</li>
           if (v.t === 'place') return <li key={card.id} className={c.place} data-phase={phase} data-life="hood-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={TOAST_ICON.place} /></svg><span><small>{v.kicker}</small><b>{v.title}</b></span></li>
           if (v.t === 'toast') return <li key={card.id} className={c.toast} data-tone={v.tone} data-phase={phase} data-kind={v.icon}><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={TOAST_ICON[v.icon ?? 'rep']} /></svg></i><span>{v.text}</span></li>
           return null
