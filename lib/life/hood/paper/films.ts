@@ -136,7 +136,7 @@ export const PAPERS = {
   /** 21 · the blue light of a telephone is the blue light of a room at night: the same quiet, his ticket under the cushion */
   'blue-light': {to: 33, beats: [
     beat(2.7, [cut('phone10', 0, -60, 210, {r: 6}), d('pulse', 0, 112, 320, {in: 0.3, run: 1.7, v: 'beep'}), say('film.paper.blue-light.1', 0.45)], {z: 1.04, wash: [{at: 0, dur: 2.7, kind: 'blue', a: 0.55, hold: true}], cues: [[0.5, 'tick'], [1.1, 'tick'], [1.7, 'tick']]}),
-    beat(3.4, [cut('tv80', 0, -96, 330, {r: -2}), d('pulse', 0, -92, 190, {in: 0.1, run: 2, v: 'beep'}), cut('ticket', 30, 118, 190, {in: 1.15, how: 'right', r: -9}), say('film.paper.blue-light.2', 0.8, 236)], {go: {x: 420, y: 30}, push: 0.1, wash: [{at: 0, dur: 1.6, kind: 'blue', a: 0.5}], cues: [[0.5, 'tick'], [1.1, 'tick'], [1.25, 'page'], [1.7, 'tick']]}),
+    beat(3.4, [cut('tv80', 0, -96, 330, {r: -2}), d('pulse', 0, -92, 190, {in: 0.1, run: 2, v: 'beep'}), cut('ticket', 30, 118, 190, {in: 1.15, how: 'right', r: -9}), say('film.paper.blue-light.2', 0.8, 236)], {go: {x: 420, y: 30}, push: 0.1, wash: [{at: 0, dur: 2.4, kind: 'blue', a: 0.5}], cues: [[0.5, 'tick'], [1.1, 'tick'], [1.25, 'page'], [1.7, 'tick']]}),
   ]},
   /** 23 · a child grows between the two posts of a door, a pencil line at a time, and the windows of the street go out */
   'pencil-door': {to: 38, beats: [
@@ -156,7 +156,7 @@ export const PAPERS = {
   /** 26 · his old passport and his new one: the same face, more stamps, and a night path in a city they cannot say */
   'two-passports': {to: 48, beats: [
     beat(2.7, [cut('passport', -44, -30, 220, {r: -10}), cut('passport', 40, 6, 232, {r: 5, in: 0.55, how: 'drop'}), d('ink', 14, -36, 104, {in: 1.1, how: 'stamp', r: -10}), d('ink', 74, 30, 96, {in: 1.4, how: 'stamp', r: 16, v: 'square'}), d('ink', 6, 74, 92, {in: 1.7, how: 'stamp', r: 4}), say('film.paper.two-passports.1', 0.5, 240)], {z: 1.02, cues: [[0.6, 'page'], [1.1, 'stamp'], [1.4, 'stamp'], [1.7, 'stamp']]}),
-    beat(3.1, [art('map', 0, -90, 376, {r: -2}), d('chalkline', 0, -110, 250, {in: 0.4, run: 1.5, v: 'path'}), cut('hug', 40, 60, 176, {in: 0.6, how: 'up', r: 2}), say('film.paper.two-passports.2', 0.8)], {go: {x: 450, y: 60}, wash: [{at: 0, dur: 2.8, kind: 'dark', a: 0.38, hold: true}], cues: [[0.5, 'after']]}),
+    beat(3.1, [art('map', 0, -90, 376, {r: -2}), d('chalkline', 0, -110, 250, {in: 0.4, run: 1.5, v: 'path'}), cut('hug', 40, 60, 176, {in: 0.6, how: 'up', r: 2}), say('film.paper.two-passports.2', 0.8)], {go: {x: 450, y: 60}, wash: [{at: 0, dur: 3.1, kind: 'dark', a: 0.38, hold: true}], cues: [[0.5, 'after']]}),
   ]},
   /** 27 · a big palm, a small palm in it. Black. Two people breathing. "Hold tight." */
   'hold-tight': {to: 60, beats: [

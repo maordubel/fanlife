@@ -2563,7 +2563,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const fx = Math.sin(lens.yaw), fz = Math.cos(lens.yaw)
       const drop = Math.max(0, view.intro) / 2.4
       const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, floorY + Math.max(child ? 0.55 : 0.8, high - lookPitch * 0.9) + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
-      camPos.lerp(target, followCity ? 1 - Math.exp(-7 * dt) : Math.min(dt * 3.5, 1))
+      // the first street step after a film: the rig stands at once in its own place, so the handover below knows where it is going
+      const handed = lensFam === 'film'
+      camPos.lerp(target, handed ? 1 : followCity ? 1 - Math.exp(-7 * dt) : Math.min(dt * 3.5, 1))
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
       if (!realCity && !homeRoom && dusk && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
@@ -2634,7 +2636,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
             } else freeYaw = null
             rayCaster.far = Infinity } }
         if (freeYaw !== null && lens) { const left = Math.atan2(Math.sin(freeYaw - lens.yaw), Math.cos(freeYaw - lens.yaw)); if (Math.abs(left) < 0.03 || sp >= 0.3 || userLook || led) freeYaw = null; else lens = {...lens, yaw: lens.yaw + left * Math.min(1, dt * 2.2)} }
-        pull += (pullWant - pull) * (pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
+        pull += (pullWant - pull) * (handed ? 1 : pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
         offHome(cam.position, sim, dt)
@@ -2651,8 +2653,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           rigLook.lerp(tmp2.set(sim.x + fx * 14, py, far), e * 0.85); cam.position.y += e * STAND_CAMERA[o.standView?.() ?? 'family'] } }
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
-      camLook.lerp(rigLook, followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
-      const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov + (sim.ride || sim.sprinting ? Math.min(sp, 9) * 0.4 : 0); cam.fov += (fov - cam.fov) * Math.min(dt * 4, 1)
+      camLook.lerp(rigLook, handed ? 1 : followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
+      const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov + (sim.ride || sim.sprinting ? Math.min(sp, 9) * 0.4 : 0); cam.fov += (fov - cam.fov) * (handed ? 1 : Math.min(dt * 4, 1))
     } else {
       const hb = reduced ? 0 : Math.sin(t * (6 + sp * 1.2)) * 0.055 * Math.min(sp / 6, 1.4)
       cam.position.set(sim.x + jx, eyeH() + hb + jy + breath - (level.place === 'yard' && !sim.sprinting ? 0.35 : 0), sim.z)

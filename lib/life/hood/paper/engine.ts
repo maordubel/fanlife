@@ -108,13 +108,16 @@ export const focusOf = (L: Layout, i: number, t: number): number => {
   const a = L.at[i]!, z = L.at[i + 1] ?? L.len - CLOSE
   return mix(0.34, 1, Math.min(i || L.open ? smooth((t - a + 0.1) / 0.5) : 1, 1 - smooth((t - z) / 0.6)))
 }
+/** a light that is held goes out while the lens travels, never in one frame */
+const FADE = 0.55
 export type WashNow = {kind: Wash['kind']; a: number} | null
-export function washAt(f: Paper, L: Layout, t: number, /** a held frame has its light whole: nothing comes or goes in it */ still = false): WashNow {
+export function washAt(f: Paper, L: Layout, t: number, /** a held frame has the light of the middle of its beat, whole: nothing comes or goes in it */ still = false): WashNow {
   // the photograph is taken: the light of it is still on the glass when the film opens
   if (L.open && t < 0.5) return {kind: 'flash', a: (1 - smooth(t / 0.5)) * 0.9}
   let best: WashNow = null
-  f.beats.forEach((b, i) => { for (const w of b.wash ?? []) { const s = t - L.at[i]! - w.at; if (s < 0 || s > w.dur) continue
-    const k = s / w.dur, a = w.a * (w.kind === 'flash' ? (1 - k) ** 2 : still ? 1 : Math.min(1, k * 5, w.hold ? 1 : (1 - k) * 5)); if (!best || a > best.a) best = {kind: w.kind, a} } })
+  f.beats.forEach((b, i) => { const sec = t - L.at[i]!, held = still && sec >= 0 && sec < b.dur
+    for (const w of b.wash ?? []) { const x = (held ? b.dur / 2 : sec) - w.at, over = w.hold && !held ? FADE : 0; if (x < 0 || x > w.dur + over) continue
+      const k = Math.min(1, x / w.dur), a = w.a * (w.kind === 'flash' ? (1 - k) ** 2 : held ? 1 : Math.min(1, k * 5, w.hold ? 1 - smooth((x - w.dur) / FADE) : (1 - k) * 5)); if (!best || a > best.a) best = {kind: w.kind, a} } })
   return best
 }
 /** the sounds of the film by its own second */

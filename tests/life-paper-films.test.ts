@@ -86,6 +86,11 @@ describe('LIFE · the paper films: the 27 transitions of the approved script (li
     const f = paperOf('hold-tight'), L = layoutOf(f, viewOf(390, 844)), t = heldAt(f, L, L.at[1]! + 1)
     expect(washAt(f, L, t, true)).toEqual({kind: 'black', a: 0.94})
   })
+  it('its light never blinks: a dark, a blue or a black comes and goes over the journey, never in one frame (the lamp that fails is the one that may)', () => {
+    for (const [id, f] of films) { const L = layoutOf(f, viewOf(390, 844)); let p = 0
+      for (let t = 0.6; t < L.len; t += 1 / 60) { const q = washAt(f, L, t), a = q && q.kind !== 'flash' ? q.a : 0
+        if (!(id === 'mended' && t > 2.2 + 1.7 && t < 2.8 + 1.7)) expect(p - a, `${id} at ${t.toFixed(2)}`).toBeLessThan(0.12); p = a } }
+  })
   it('the street under the sheet follows the lens to the frame: its own easing is off while the paper is on, and back after it', () => {
     const src = readFileSync('components/clubs/life/hood/paper/Paper.tsx', 'utf8'), css = readFileSync('components/clubs/life/hood/hood.module.css', 'utf8')
     expect(css).toMatch(/\.lgCanvas \{[^}]*transition:/); expect(src).toContain("cv.style.transition = 'none'"); expect(src).toContain("cv.style.transition = ''")
