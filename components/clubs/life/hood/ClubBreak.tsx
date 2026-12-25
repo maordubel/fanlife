@@ -10,7 +10,7 @@ import type {SlipQuestion} from '@/lib/life/hood/slip'
 import {revealMove} from './round-actions'
 import {hoodWord as w} from '@/lib/life/hood/words'
 import {slateDate} from '@/lib/life/watch/slate'
-import {clubShown} from '@/lib/life/hood/i18n/archive'
+import {clubShown, manShown} from '@/lib/life/hood/i18n/archive'
 import {screenLang} from '@/lib/life/hood/lang'
 import {played,sayOf,type RumbleRecord} from '@/lib/life/hood/rumbleTable'
 import {Icon} from './Icons'
@@ -182,7 +182,7 @@ function KitQuiz({round:r,back}:Game<'shirt'>){
 const roleName=(k:string)=>w('hood.break.role.'+k)
 function Mystery({round:{target,men},back}:Game<'cow'>){
   const [level,set]=useState(1),[guess,choose]=useState<Man>()
-  const clues=[target.roles.map(roleName).join(' / '),w('hood.break.cow.from',{year:String(target.from)}),w('hood.break.cow.initials',{initials:target.name.split(/\s+/).map(p=>p.charAt(0)).join(' ')})]
+  const clues=[target.roles.map(roleName).join(' / '),w('hood.break.cow.from',{year:String(target.from)}),w('hood.break.cow.initials',{initials:manShown(target.name).split(/\s+/).map(p=>p.charAt(0)).join(' ')})]
   return <div className={css.pick}><small>{w('hood.break.cow.kicker',{state:guess?w('hood.break.cow.revealed'):w('hood.break.cow.clues',{n:String(level)})})}</small>
     <div className={css.caseFile}><div className={css.face} aria-hidden>?</div>
     <div>{clues.slice(0,guess?3:level).map((s,i)=><p key={i}>{s}</p>)}</div></div>
@@ -202,8 +202,8 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
   const [xi,set]=useState(()=>shape.map((role,i)=>men.find(m=>m.id===team?.split('|')[i]&&m.roles.includes(role))))
   const [slot,open]=useState<number|null>(null),[filter,search]=useState('')
   const full=xi.every(Boolean),n=xi.filter(Boolean).length
-  const candidates=slot===null?[]:men.filter(m=>m.roles.includes(shape[slot]!)&&(!xi.includes(m)||m===xi[slot])&&m.name.toLowerCase().includes(filter.toLowerCase()))
-    .sort((a,b)=>Number(b.name===vote)-Number(a.name===vote)||b.from-a.from||a.name.localeCompare(b.name))
+  const candidates=slot===null?[]:men.filter(m=>m.roles.includes(shape[slot]!)&&(!xi.includes(m)||m===xi[slot])&&[m.name,manShown(m.name)].some(n=>n.toLowerCase().includes(filter.toLowerCase())))
+    .sort((a,b)=>Number(b.name===vote)-Number(a.name===vote)||b.from-a.from||manShown(a.name).localeCompare(manShown(b.name)))
   const [notice,tell]=useState('')
   function put(i:number,m:Man){
     const next=xi.map((p,j)=>j===i?m:p)
@@ -215,7 +215,7 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
     {slot===null?<><div className={css.field}>
       {[9,5,1,0].map((start,j)=><div key={j} className={css.unit}>{shape.slice(start,start+[2,4,4,1][j]!).map((role,k)=>{
         const i=start+k,m=xi[i]
-        return <button type="button" className="min-h-tap" key={i} data-slot={i} aria-label={roleName(role)+' '+(m?.name??w('hood.break.xi.empty'))} onClick={()=>{open(i);search('');tell('')}}><i>{m?i+1:'+'}</i><span>{m&&m.name===vote?'★ ':''}{m?.name.split(' ').pop()??role}</span></button>
+        return <button type="button" className="min-h-tap" key={i} data-slot={i} aria-label={roleName(role)+' '+(m?manShown(m.name):w('hood.break.xi.empty'))} onClick={()=>{open(i);search('');tell('')}}><i>{m?i+1:'+'}</i><span>{m&&m.name===vote?'★ ':''}{m?manShown(m.name).split(' ').pop():role}</span></button>
       })}</div>)}
     </div>
     <p className={css.tip}>{w(full?'hood.break.xi.change':'hood.break.xi.choose')}</p>
@@ -225,7 +225,7 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
       <input className={css.search+' min-h-tap'} type="search" aria-label={w('hood.break.xi.find')} placeholder={w('hood.break.xi.find')} value={filter} onChange={e=>search(e.target.value)}/>
       <button type="button" className="min-h-tap" onClick={()=>open(null)}>{w('hood.break.xi.sheet')}</button>
       {notice&&<p role="status">{notice}</p>}
-      <div className={css.roster}>{candidates.map(m=><button type="button" className="min-h-tap" key={m.id} onClick={()=>put(slot,m)}>{m.name===vote?'★ ':''}{m.name}<small>{m.from}</small></button>)}{!candidates.length&&<p>{w('hood.break.xi.none')}</p>}</div>
+      <div className={css.roster}>{candidates.map(m=><button type="button" className="min-h-tap" key={m.id} onClick={()=>put(slot,m)}>{m.name===vote?'★ ':''}{manShown(m.name)}<small>{m.from}</small></button>)}{!candidates.length&&<p>{w('hood.break.xi.none')}</p>}</div>
     </>}
   </>
 }

@@ -219,7 +219,7 @@ import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, arrivalDue, openingFilm, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
 import {CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
-import {clubShown, stopNames} from '@/lib/life/hood/i18n/archive'
+import {clubShown, manShown, stopNames} from '@/lib/life/hood/i18n/archive'
 import {addPortLines, clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
 import {Cine} from './Cine'
 import {CINE_AGE, CINE_NIGHT, CINE_SKIP_AFTER, cineFilm, cineFor, flaresAllowed} from '@/lib/life/hood/cine/films'
@@ -1681,7 +1681,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const held = () => { if (!actOpen.current) return false; heldPlace.current = id; return true }
     if (f) window.setTimeout(() => { if (!held() && shellRef.current.screen === 'playing' && (live || !playRef.current.plan)) playStory(f) }, 500)
     else if (signedNewRef.current) { const n = signedNewRef.current; signedNewRef.current = null
-      showBanner('major', hoodWord('dr.signed'), n.map(c => club.things?.cards.find(k => k.id === c)?.name ?? '').filter(Boolean).join(' · '), 3200) }
+      showBanner('major', hoodWord('dr.signed'), n.map(c => manShown(club.things?.cards.find(k => k.id === c)?.name ?? '')).filter(Boolean).join(' · '), 3200) }
     else if ((!playRef.current.plan || live) && !wokeRef.current && playRef.current.state.done.length > 0) window.setTimeout(() => { if (!held() && shellRef.current.screen === 'playing' && !wokeRef.current && !(!playRef.current.plan && (checkInHere() || greatHere(id)))) meetHere(id) }, 700)
   }, [go, storyFor, playStory, checkInHere, greatHere, meetHere, showBanner, club.things])
   // the act is over and he is still where the place's arrival waited: it is asked now
@@ -2818,7 +2818,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const wp = tg ? wayTo(way, sim, via ?? tg) : null; wayRef.current = wp
         const metres = path ? Math.round(path.reduce((sum, p, i) => i ? sum + Math.hypot(p.x - path[i - 1]!.x, p.z - path[i - 1]!.z) : sum, 0)) : tg ? metresTo(run, tg) : 0
         if (hud.arrow.current) { hud.arrow.current.style.opacity = wp ? '1' : '0'; if (wp) hud.arrow.current.style.transform = `rotate(${-(Math.atan2(wp.x - sim.x, wp.z - sim.z) - stage.viewYaw())}rad)` }
-        if (hud.dist.current) hud.dist.current.textContent = tg ? (tg.kind === 'waypoint' && wayLabelRef.current ? `${wayLabelRef.current} · ` : '') + hoodWord('guide.edge.step', {m: String(metres)}) + (race.current ? ` · ${Math.ceil(race.current.left)}s` : '') : ''
+        if (hud.dist.current) hud.dist.current.textContent = tg ? (tg.kind === 'waypoint' && wayLabelRef.current ? `${wayLabelRef.current} · ` : '') + hoodWord('guide.edge.step', {m: String(metres)}) + (race.current ? ` · 0:${String(Math.max(0, Math.ceil(race.current.left))).padStart(2, '0')}` : '') : ''
         if (fm && hud.dist.current && tg?.kind === 'giver') hud.dist.current.textContent = hoodWord('guide.edge', {who: namesRef.current[fm.giver] ?? '', m: String(metres)})
         // GUIDANCE: what he is after (the open step, else the person with the next thing), the clock of no progress, the edge glow
         { const gp = fm ? run.level.hood!.people.find(q => q.id === fm.giver) ?? null : null, st0 = run.job === 'active' && !pgStood.current ? stepTarget(run.level, sim) : null, gt = st0 ?? (gp ? {x: gp.x, z: gp.z} : null)
@@ -2830,7 +2830,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const up = 96, low = 104, at0 = pr && box ? edgeAt({x: pr.x, y: pr.y - up, behind: !pr.visible}, box.width, box.height - up - low, 48) : null, at = at0 && box && offHero({...at0, y: at0.y + up}, box.width, box.height) // (between the mission card and the pill)
             ed.dataset.on = at ? 'true' : 'false'
             if (at) { ed.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`; (ed.firstElementChild as HTMLElement | null)?.style.setProperty('transform', `rotate(${at.angle}rad)`)
-              const lb = ed.lastElementChild as HTMLElement | null; if (lb) lb.textContent = st0 || !fm ? hoodWord('guide.edge.step', {m: String(Math.round(gd!))}) : hoodWord('guide.edge', {who: namesRef.current[fm.giver] ?? hoodWord(`hood.who.${fm.giver}`), m: String(Math.round(gd!))}) } } }
+              // (one distance on the screen: the walk the card above counts, when both speak of the same one)
+              const m = String(gt && tg && Math.hypot(tg.x - gt.x, tg.z - gt.z) < 3 ? metres : Math.round(gd!)), lb = ed.lastElementChild as HTMLElement | null; if (lb) lb.textContent = st0 || !fm ? hoodWord('guide.edge.step', {m}) : hoodWord('guide.edge', {who: namesRef.current[fm.giver] ?? hoodWord(`hood.who.${fm.giver}`), m}) } } }
         const np = personNear(run)?.id ?? null
         // At street level the club news is overheard, leaving the interaction for the offer.
         if (np && discoverCity && scr==='playing' && !busRef.current && !carRef.current?.driving &&

@@ -36,20 +36,20 @@ export function streetLine(o: {who: StreetWho; things: HoodThings | null | undef
   // the street knows the family (rule life-cast-is-the-workers): the father is a name to everybody but his son
   const family = o.dad && (who === 'kiosk' || who === 'neighbour') ? {key: `hood.street.${who}.family`, vars: {dad: o.dad}} : null
   if (who === 'kiosk') {
-    if (man) topics.push(o.have.includes(man.id) ? {key: 'hood.street.kiosk.have', vars: {player: man.name}} : {key: 'hood.street.kiosk.sticker', vars: {player: man.name}})
+    if (man) topics.push(o.have.includes(man.id) ? {key: 'hood.street.kiosk.have', vars: {player: manShown(man.name)}} : {key: 'hood.street.kiosk.sticker', vars: {player: manShown(man.name)}})
     if (kitNow) topics.push({key: 'hood.street.kiosk.shirt', vars: {season: kitNow.season}})
   } else if (who === 'mate') {
-    if (man) topics.push({key: 'hood.street.mate.be', vars: {player: man.name}})
+    if (man) topics.push({key: 'hood.street.mate.be', vars: {player: manShown(man.name)}})
     const two = at(now, turn + 2)
-    if (man && two && two.id !== man.id) topics.push({key: 'hood.street.mate.swap', vars: {player: two.name, other: man.name}})
+    if (man && two && two.id !== man.id) topics.push({key: 'hood.street.mate.swap', vars: {player: manShown(two.name), other: manShown(man.name)}})
   } else if (who === 'dad') {
     if (night) topics.push({key: 'hood.street.dad.night', vars: {date: night.date!, result: night.result!}})
-    if (man) topics.push({key: 'hood.street.dad.watch', vars: {player: man.name}})
+    if (man) topics.push({key: 'hood.street.dad.watch', vars: {player: manShown(man.name)}})
   } else {
     const elder = at(old, turn)
     if (elder) topics.push({key: 'hood.street.neighbour.old', vars: {player: manShown(elder.name), from: String(elder.from)}})
     if (night) topics.push({key: 'hood.street.neighbour.night', vars: {date: night.date!}})
-    if (man) topics.push({key: 'hood.street.neighbour.new', vars: {player: man.name}})
+    if (man) topics.push({key: 'hood.street.neighbour.new', vars: {player: manShown(man.name)}})
   }
   if (family) topics.push(family)
   return at(topics.filter((t): t is StreetLine => !!t), turn)
