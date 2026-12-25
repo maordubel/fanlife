@@ -8,6 +8,7 @@
  */
 import {ROOMS, shapeOf, type VenueSpot} from './venue'
 import type {Rect} from './lens'
+import type {CourtPlan} from './court'
 
 export type FixtureSpot = VenueSpot & {place: string}
 
@@ -24,7 +25,7 @@ export function spread(place: string, room: string, q: Rect, m = 0.6): FixtureSp
 export type FixtureInput = {
   home?: {rooms: Record<'hall' | 'living' | 'kitchen' | 'room', Rect>}
   kiosk: {x: number; z: number}; corner: {x: number; z: number}
-  yard?: {yard: Rect; rooms: {class: Rect}}; court?: {floor: Rect}
+  yard?: {yard: Rect; rooms: {class: Rect}}; court?: Pick<CourtPlan, 'centre' | 'lines' | 'benches' | 'tap'>
   bus: {x: number; z: number}; hall?: {court: Rect}
   gateZ: number; stand?: {tunnel: Rect; walkway: Rect}
 }
@@ -36,7 +37,10 @@ export function fixtures(o: FixtureInput): FixtureSpot[] {
   out.push(...spread('kiosk', 'Counter', box(o.kiosk.x + 2.6, o.kiosk.z, 3.2, 4.2)))
   out.push(...spread('corner', 'Sticker wall', box(o.corner.x - 1.2, o.corner.z, 3.6, 4.4)))
   if (o.yard) out.push(...spread('school', 'Classroom', o.yard.rooms.class), ...spread('school', 'Yard', o.yard.yard))
-  if (o.court) out.push(...spread('pitch', 'Court', o.court.floor, 1.0))
+  // the court's things are where they are drawn (look/court.ts): the ball in the circle, the goal, the bench, the tap (they were spots on bare asphalt)
+  if (o.court) { const c = o.court, mid = (b: Rect) => ({x: (b.x0 + b.x1) / 2, z: b.z0 - 0.35}), at: Record<string, {x: number; z: number}> = {
+    ball: {x: c.centre.x, z: c.lines.z0 + 1.2}, goals: {x: c.lines.x0 + 0.7, z: c.centre.z}, cones: {x: c.lines.x1 - 1.6, z: c.lines.z1 - 1.2}, 'bib rack': mid(c.benches[1]!), bench: mid(c.benches[0]!), 'water bottle': {x: c.tap.x, z: c.tap.z + 0.5}}
+    out.push(...spread('pitch', 'Court', c.lines, 1.0).map(s => ({...s, ...(at[s.object] ?? {})}))) }
   out.push(...spread('bus', 'Stop', box(o.bus.x, o.bus.z, 3.2, 5)))
   if (o.hall) out.push(...spread('hall', 'Community hall', o.hall.court, 1.0))
   out.push(...spread('ground', 'Entrance', box(0, o.gateZ + 4, 9, 4)))

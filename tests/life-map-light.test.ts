@@ -2,6 +2,10 @@
 import {existsSync, readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {decodeWide, type WideRaw} from '@/lib/life/hood/district/wide'
+import {hallArt, hallHold} from '@/lib/life/hood/map/hallArt'
+import {placeHold, placesArt, shown} from '@/lib/life/hood/map/placeArt'
+import {knowsPlace, placeAt} from '@/lib/life/hood/notebook'
+import {hallPlan} from '@/lib/life/hood/places/hall'
 import {flatPath, WIDE_KEPT, WIDE_TILE, wideMap, wideStep, type Box, type WideDrawing} from '@/lib/life/hood/map/wideTiles'
 
 const chars = (d: WideDrawing) => d.base.reduce((s, b) => s + b.d.length, 0) + d.squares.reduce((s, q) => s + q.houses.length + q.roads.reduce((t, r) => t + r[1].length, 0), 0)
@@ -31,4 +35,31 @@ it('the street rests under the map, and the map lands without a blur on a phone'
   const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), css = readFileSync('components/clubs/life/hood/map.module.css', 'utf8'), stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
   expect(host).toMatch(/rest\(inFilm \|\| onMap, onMap\)/); expect(css).not.toMatch(/blur\(/); expect(css).toMatch(/pointer: coarse\) \{ \.view \{ animation: none/)
   expect(stage).toMatch(/spreadCompile\(null/)
+})
+describe('the hall on the map (owner, 25.12.2026)', () => {
+  it('stands up beside the ground, whole numbers, held at a thumb\'s size and never into the ground', () => {
+    const g = hallArt(hallPlan(-60, 5, 40)), all = [g.shadow, ...g.roof, g.ribs, g.ridge, g.outline, ...g.walls.map(w => w.d)].join('')
+    expect(all).not.toMatch(/NaN|Infinity/); expect(all.length).toBeLessThan(9000); expect(g.top).toBeLessThan(g.c.y)
+    expect(hallHold(g.size, 4.2, 190)).toBe(1); expect(hallHold(g.size, 0.5, 190) * g.size * 0.5).toBeGreaterThan(50)
+    for (const s of [0.05, 0.1, 0.2, 0.4, 0.8]) expect(hallHold(g.size, s, 190) * g.size * s).toBeLessThan(Math.max(190 * s * 0.75, g.size * s + 1))
+  })
+})
+describe('every place on the map has its drawing, and none before he knows of it (owner, 25.12.2026)', () => {
+  const spots = ['home', 'kiosk', 'corner', 'school', 'pitch', 'cafe', 'club-store', 'fanlife-store', 'ticket', 'station', 'workshop', 'park', 'training', 'office', 'media', 'business', 'adult_home', 'flat_cheap', 'flat_average', 'flat_luxury'].map((id, i) => ({id, place: id, x: i * 40, z: 0}))
+  const level = {hood: {}} as never
+  it('draws all of them for a boy who has been everywhere, in the map\'s own colours', () => {
+    const list = placesArt(level, spots, () => true); expect(list.map(a => a.id).sort()).toEqual(spots.map(s => s.id).sort())
+    for (const a of list) { expect(a.pieces.map(p => p.d).join('')).not.toMatch(/NaN|Infinity/); expect(a.up).toBeGreaterThan(0) }
+    const css = readFileSync('app/globals.css', 'utf8'); for (const f of new Set(list.flatMap(a => a.pieces.flatMap(p => [p.f, p.s ?? 'none'])))) if (f !== 'none' && f !== 'club') expect(css, f).toContain(`--life-map-${f}:`)
+  })
+  it('draws only what he knows, and the screen asks the same question for the hall', () => {
+    expect(placesArt(level, spots, id => id === 'home').map(a => a.id)).toEqual(['home']); expect(shown('hall', () => false)).toBe(false); expect(shown('bus-0' as never, null)).toBe(true); expect(shown(null, () => false)).toBe(true)
+    const src = readFileSync('components/clubs/life/hood/MapScreen.tsx', 'utf8'); expect(src).toContain("shown('hall', travel?.known ?? null)"); expect(src).toContain('model.places.filter(p => ids.has(p.id))'); expect(src).not.toMatch(/clue\(|'\?'|>\?</)
+  })
+  it('knows a place by standing in it or by the story\'s word, and never by a question mark', () => {
+    expect(['home', 'ground', 'hall', 'cafe', 'pitch'].filter(id => knowsPlace({'been:cafe': true, 'told:hall': true}, id))).toEqual(['home', 'ground', 'hall', 'cafe'])
+    const at = [{id: 'hall', x: 0, z: 0, r: 9}, {id: 'cafe', x: 40, z: 0, r: 6}]
+    expect(placeAt({x: 5, z: 5}, at)).toBe('hall'); expect(placeAt({x: 38, z: 2}, at)).toBe('cafe'); expect(placeAt({x: 20, z: 0}, at)).toBe(null); expect(placeAt(null, at)).toBe(null)
+  })
+  it('stands them up close by and leaves the far view to the marks', () => { expect(placeHold(4.2)).toBe(1); expect(placeHold(2)).toBeGreaterThan(1); expect(placeHold(1)).toBe(0) })
 })

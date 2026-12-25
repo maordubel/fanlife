@@ -153,15 +153,11 @@
   background: var(--m-sign); border: 2px solid var(--m-ink); box-shadow: 0 3px 0 var(--m-ink);
   font: var(--fw-head) var(--fs-6)/1 var(--lg-head); letter-spacing: var(--ls-tight); white-space: nowrap; transition: transform var(--m-state) var(--m-ease);
 }
-.board[data-hidden='true'] { background: var(--m-paper); color: var(--m-ink); }
-.hiddenBadge { position: absolute; inset-block-start: -8px; inset-inline-end: -8px; inline-size: 18px; block-size: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--m-ink); color: var(--m-paper); font: var(--fw-strong) var(--fs-1)/1 var(--lg-body); font-style: normal; }
 .mark { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin: -6px 0; border-radius: 50%; background: radial-gradient(circle at 50% 30%, var(--life-map-foam), var(--life-map-paper) 72%); border: 2.5px solid var(--m-ink); color: var(--m-ink); flex: none; }
 .board[data-place='true'] { padding-inline: 0 14px; border-radius: var(--r-pill); gap: 8px; border-width: 0; box-shadow: 0 4px 0 var(--m-ink); }
-.post[data-near='false'] .board[data-place='true'], .post[data-on='false'] .board[data-hidden='true'] { padding-inline-end: 0; }
+.post[data-near='false'] .board[data-place='true'] { padding-inline-end: 0; }
 .post[data-near='false'][data-on='true'] .board[data-place='true'], .post[data-near='false'][data-way='true'] .board[data-place='true'] { padding-inline-end: 14px; }
 /* a place not found yet: a small pale disc with a dashed edge; its picture shows through, its name does not */
-.board[data-hidden='true'] .mark { inline-size: 36px; block-size: 36px; border-style: dashed; border-width: 2px; background: var(--m-paper); }
-.board[data-hidden='true'] .mark svg { opacity: .5; }
 .post[data-kind='landmark'] .board { min-block-size: 30px; font-size: var(--fs-3); background: var(--m-paper); color: var(--m-ink); }
 .post[data-on='true'] .board, .post[data-way='true'] .board { color: var(--m-on-accent, var(--m-ink)); transform: scale(1.06); transform-origin: 50% 100%; }
 .post:focus-visible .board { outline: 3px solid var(--m-cream); outline-offset: 2px; }
@@ -169,7 +165,6 @@
 .tail { position: relative; inline-size: 18px; block-size: 14px; margin-block-start: -3px; color: var(--m-sign); }
 .tail::before { content: ''; position: absolute; inset: 0; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .tail::after { content: ''; position: absolute; inset-inline: -2px; inset-block-end: -4px; block-size: 7px; border-radius: 50%; background: var(--m-ink); opacity: .28; z-index: -1; }
-.tail[data-hidden='true'] { inline-size: 12px; block-size: 9px; color: var(--m-ink); }
 .keepBadge, .jobBadge { position: absolute; inset-block-start: -9px; display: grid; place-items: center; font: var(--fw-strong) var(--fs-1)/1 var(--lg-body); font-style: normal; border: 2px solid var(--m-ink); border-radius: 50%; }
 .keepBadge { inset-inline-end: -10px; inline-size: 20px; block-size: 20px; background: var(--m-paper); color: var(--m-ink); }
 .keepBadge::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px dashed var(--m-ink); opacity: .5; }
@@ -323,5 +318,13 @@
 .gMast { stroke: var(--life-map-ink); stroke-width: 2.4; }
 .gLamp { fill: var(--life-map-stone); stroke: var(--life-map-ink); stroke-width: 1.2; } .gLamp[data-on='true'] { fill: var(--life-map-foam); }
 .gGlow { fill: var(--life-map-foam); opacity: .5; }
+/* every place he knows, a small inked model */
+.places path { stroke: var(--life-map-ink); stroke-width: .32; stroke-linejoin: round; stroke-linecap: round; }
+/* the hall: green ribs, white foot, red doors, the billboard in the club's colour */
+.hall path { stroke-linejoin: round; }
+.hRoof { fill: var(--life-map-tree); } .hRoofLit { fill: var(--life-map-tree-light); } .hGreen { fill: var(--life-map-tree); stroke: var(--life-map-ink); stroke-width: .6; } .hGreenDark { fill: var(--life-map-tree-dark); }
+.hRibs { fill: none; stroke: var(--life-map-tree-dark); stroke-width: .5; opacity: .7; } .hRidge { fill: none; stroke: var(--life-map-lane); stroke-width: 1; }
+.hPane { fill: var(--life-map-foam); } .hRed { fill: var(--life-map-roof-tile-dark); } .hSign { fill: var(--life-map-sea-deep); } .hFrame { fill: var(--life-map-ink); } .hBill { fill: var(--club); }
+.hRim { fill: none; stroke: var(--life-map-ink); stroke-width: .9; } .hBall { fill: var(--life-map-roof-tile-light); stroke: var(--life-map-ink); } .hSeam { fill: none; stroke: var(--life-map-ink); } .hWords { fill: none; stroke: var(--life-map-lane); stroke-width: 1; }
 .gGate { fill: var(--life-map-sign); stroke: var(--life-map-lane); stroke-width: 1.4; }
 .gGateNo { fill: var(--life-map-lane); font-weight: 900; font-size: 6.4px; }

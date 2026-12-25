@@ -11,7 +11,7 @@ import {nearby as signalAt} from '@/lib/life/hood/district/secrets'
  * Nothing here ends the game: a device that cannot draw the street shows a card, nothing else is a fail state.
  */
 import {leaveBeside,leaveCompany,stayBeside,walkTogether,type Beside,type Company} from '@/lib/life/hood/district/company'
-import {clue, deadline, fare, rides, type Ride} from '@/lib/life/hood/journey'
+import {deadline, fare, rides, type Ride} from '@/lib/life/hood/journey'
 import {ScreenHead, type KitTab} from './ScreenHead'
 import {firstUse, FIRST_USE_MS, replayTips, type FirstUse} from '@/lib/life/hood/firstUse'
 import {idsOfYears, yearsOfSave} from '@/lib/life/hood/kitIds'
@@ -272,7 +272,7 @@ import {DREAM_FLAG, canDream, dreamNews, dreamOf, dreamSaid, dreamView, type Dre
 import {GestureCard} from './GestureCard'
 import {AFTER_LOSS_VIEW, ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, comfortAfter, comfortFlag, comfortFor, type Comfort, longWayAfter, longWayNow, wayHomeAfter, wayHomeNow, wayHomeView, type LongWay, type WayHome} from '@/lib/life/hood/gesture'
 import {noteFlag, noteHow, noteOf} from '@/lib/life/hood/note'
-import {BEEN, notebookOf, tracksGiver} from '@/lib/life/hood/notebook'
+import {BEEN, knowsPlace, notebookOf, TOLD, placeAt, tracksGiver} from '@/lib/life/hood/notebook'
 import {offerNow, stepSpot} from '@/lib/life/hood/opening'
 import {stickAt as stickPush, STICK} from '@/lib/life/hood/stick'
 import {strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
@@ -2069,7 +2069,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [])
   useEffect(() => { camRef.current = cam }, [cam])
   useEffect(() => { sprintRef.current = sprintOn }, [sprintOn])
-  useEffect(() => { waypointRef.current = waypoint; wayLabelRef.current = waypoint ? discoverCity && waypoint !== 'home' && !playRef.current.state.flags[BEEN+waypoint] ? clue(waypoint) : w(`hood.place.${waypoint}`) : '' }, [waypoint, w])
+  useEffect(() => { waypointRef.current = waypoint; wayLabelRef.current = waypoint ? w(`hood.place.${waypoint}`) : '' }, [waypoint, w])
   useEffect(() => { wearRef.current = wear }, [wear])
   useEffect(() => {
     if (!ready || shellRef.current.screen !== 'boot') return
@@ -2355,7 +2355,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
                 cue(signal.sound)
                 showBanner('minor', signal.title, signal.hint + ' · ' + hoodWord('hood.race.secs', {n: String(Math.ceil(trial.left))}))
                 if (trial.left < trial.half || band === 2) trial.close = true
-              } else if (!trial.close && trial.left < trial.half) { trial.close = true; cue('objective'); showBanner('minor', hoodWord('hood.race.left', {n: String(Math.ceil(trial.left))}),clue(trial.id)) }
+              } else if (!trial.close && trial.left < trial.half) { trial.close = true; cue('objective'); showBanner('minor', hoodWord('hood.race.left', {n: String(Math.ceil(trial.left))}),hoodWord(`hood.place.${trial.id}`)) }
             }
           }
           // A person expecting him starts the exchange. Unrelated passers-by never seize control.
@@ -2735,7 +2735,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const gv = giversOf(playRef.current), ppl = level.hood!.people
             const list = [...(gv.main ? [gv.main] : []).map(id => ({id, main: true})), ...gv.side.map(id => ({id, main: false}))].flatMap(g => { const p = ppl.find(q => q.id === g.id); return p ? [{x: p.x, z: p.z, main: g.main}] : [] })
             const miniTarget = hudTarget(run, waypointRef.current, gv.main ?? null)
-            drawAtlasMini(c, size, level, sim, {year: yearRef.current, accent: inkFor(club.skin, club.id), heading: sim.heading, givers: list, route: level.hood?.city ? path : miniTarget ? routeTo(level, sim, miniTarget) : null, places: level.hood!.places.filter(p => !level.hood!.shut?.has(p.id)).map(p => ({x: p.x, z: p.z, job: false}))})
+            drawAtlasMini(c, size, level, sim, {year: yearRef.current, accent: inkFor(club.skin, club.id), heading: sim.heading, givers: list, route: level.hood?.city ? path : miniTarget ? routeTo(level, sim, miniTarget) : null, places: level.hood!.places.filter(p => !level.hood!.shut?.has(p.id) && (!discoverCity || knowsPlace(playRef.current.state.flags, p.id))).map(p => ({x: p.x, z: p.z, job: false}))})
           }
         }
         if (tick % 6 === 0) {
@@ -2948,8 +2948,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const run = runRef.current!, job = level.hood!.jobs[0] ?? null
   const stepKey = objIx >= 0 ? level.steps[objIx]?.key : null
   const active = jobState === 'active' && !!stepKey && !!job
-  const known = (id:string) => !shutHomes.has(id) && (id==='home' || !!play.state.flags[BEEN+id])
-  const wayName = waypoint ? discoverCity && !known(waypoint) ? clue(waypoint) : w(`hood.place.${waypoint}`) : ''
+  const known = (id:string) => !shutHomes.has(id) && knowsPlace(play.state.flags, id)
+  const wayName = waypoint ? w(`hood.place.${waypoint}`) : ''
   const cab = (id: PlaceId) => {
     const p = level.hood?.places.find(q=>q.id===id), st = playRef.current.state
     const x = st.flags['cabX:'+id], z = st.flags['cabZ:'+id]
@@ -2961,6 +2961,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // the HUD names what is in front of him: the step of the open mission, or the PERSON who has something for him.
   // Never the next mission's title: he reaches it by walking up and talking (streetTalk.ts), not off a list.
   const focus = play.plan ? null : focusOf(play)
+  // the right moment (owner, 25.12.2026): when the story, or a way it set, first points at a place, the place is told and stays on his map
+  const toldNow = discoverCity && ready ? waypoint ?? placeAt(hudTarget(run, null, focus?.giver ?? null), level.hood?.places ?? []) : null
+  useEffect(() => { const pl = playRef.current; if (!toldNow || knowsPlace(pl.state.flags, toldNow)) return
+    setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [TOLD + toldNow]: true}}}); window.setTimeout(persist, 0) }, [toldNow, setPlay, persist])
   // the city place the story points at now (lib/life/hood/city/beats.ts): the map marks it, the horizon lights it
   const cityPoint = (() => { const m = focusOf(play); return cityBeat(club.id, m?.id ?? null, m?.place ?? null) })()
   const cityMark = cityPoint?.landmark ?? null
@@ -3419,7 +3423,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {screen === 'map' && cityOpen && <CityMap w={w} club={club.id} year={streetYear ?? CITY_TODAY} canTravel={tripNow({age: play.state.age, matchday: play.state.day === 6, busy: !!play.plan, flags: play.state.flags})}
         onDistrict={() => setCityOpen(false)} onClose={() => { setCityOpen(false); go({t: 'back'}) }}
         onTravel={() => { setCityOpen(false); go({t: 'back'}); window.setTimeout(() => { setBeats([{k: 'gesture', id: 'trip', mission: 'way'}]); go({t: 'story'}) }, 0) }} />}
-      {screen === 'map' && <MapScreen lang={langEff} tonight={!groundEra(club.id, streetYear)?.closed && groundFull({matchday: play.state.day === 6, clock: clockRef.current})} club={club.id} beat={cityPoint} year={streetYear} keeps={play.state.keeps} target={hudTarget(run, waypoint, tracked ? focus!.giver : null)} objective={objective} clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={hot} onAccent={onHot} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} onCity={cityOf(club.id) ? () => setCityOpen(true) : undefined} travel={discoverCity ? {known,mode:rideMode.current,change:m=>{rideMode.current=m;refreshRide(n=>n+1)},
+      {screen === 'map' && <MapScreen lang={langEff} tonight={!groundEra(club.id, streetYear)?.closed && groundFull({matchday: play.state.day === 6, clock: clockRef.current})} club={club.id} beat={cityPoint} year={streetYear} keeps={play.state.keeps} target={hudTarget(run, waypoint, tracked ? focus!.giver : null)} objective={objective} clock={clockLabel(clockRef.current)} w={w} run={run} waypoint={waypoint} wayLabel={wayName} accent={hot} onAccent={onHot} mapKey={mapKey} reduced={reducedEff} givers={giverMarks} aerial={aerial} onWaypoint={id => { setWaypoint(id); waypointRef.current = id; persist() }} onClose={() => go({t: 'back'})} onTab={() => go({t: 'open', to: 'bag'})} onCity={cityOf(club.id) ? () => setCityOpen(true) : undefined} travel={discoverCity ? {known,fresh:id=>!play.state.flags[BEEN+id] && id!=='home' && id!=='ground',mode:rideMode.current,change:m=>{rideMode.current=m;refreshRide(n=>n+1)},
         price:id=>cab(id)?.cost??null,cash:play.state.money,
         taxi:id=>{
           const trip=cab(id), pl=playRef.current
@@ -3430,10 +3434,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         },
         race:id=>{
           const p=level.hood?.places.find(q=>q.id===id)
-          if(!p || known(id) || busRef.current || carRef.current?.driving) return
+          if(!p || play.state.flags[BEEN+id] || busRef.current || carRef.current?.driving) return
           const left=deadline(Math.hypot(p.x-run.sim.x,p.z-run.sim.z))
           race.current={id,left,half:left/2,close:false,band:0,x:p.x,z:p.z}; waypointRef.current=id; setWaypoint(id)
-          go({t:'back'}); cue('objective'); showBanner('minor',clue(id),hoodWord('hood.race.optional', {n: String(left)}))
+          go({t:'back'}); cue('objective'); showBanner('minor',w(`hood.place.${id}`),hoodWord('hood.race.optional', {n: String(left)}))
         }} : undefined} />}
       <div ref={aimEl} className={css.lgAim} hidden role="img" aria-label={w(pgView?.skill === 'tune' ? 'hood.tune.label' : pgView?.skill === 'count' ? 'hood.display.label' : chanting ? 'hood.chant.label' : lifting ? 'hood.display.label' : shooting ? 'hood.frame.label' : tuning ? 'hood.tune.label' : 'hood.aim.label')} style={{'--zone': String(AIM.zone)} as React.CSSProperties}>{kick && <AimPath className={css.lgAimPath} />}<PowerArc className={css.lgAimArc} /></div>
       {pgView && screen === 'playing' && (pgView.skill === 'eye' && pgView.eye
