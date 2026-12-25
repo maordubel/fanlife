@@ -429,3 +429,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-pets-have-a-mind](life-pets-have-a-mind.md) · LIFE: DUBEL meets him at the door, has errands and a ball he brings; TUL keeps her own hours; each line about them once in a life (25.12.2026)
 - [life-touch-the-world](life-touch-the-world.md) · LIFE: a tap on a person, an animal or a thing and he goes there himself and it begins; the button stays (25.12.2026)
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models; the boy never smokes and never drinks (25.12.2026)
+- [one-parsed-state](one-parsed-state.md) · The control file is parsed once for the whole server; what `readState()` returns is shared and never changed; a memo key holds only what the answer reads (25.12.2026)
