@@ -149,7 +149,7 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
       for (const dz of [-0.035, 0.035]) round(0.017, 0.012, cream, face + 0.004, top + 0.105, zc + dz)
       for (let k = 0; k < 5; k++) put(cream, {x0: face, x1: face + 0.016, z0: zc - 0.078 + k * 0.032, z1: zc - 0.05 + k * 0.032}, top + 0.018, top + 0.04)
       // the dial: warm in the half dark, its needle on the match
-      put(mat('#f2d9a4', {roughness: 0.4, emissive: new THREE.Color('#e8a94f'), emissiveIntensity: 0.75}), {x0: face, x1: face + 0.005, z0: zc - 0.17, z1: zc + 0.17}, top + 0.194, top + 0.236)
+      put(mat('#f0dccb', {roughness: 0.4, emissive: new THREE.Color('#ffb991'), emissiveIntensity: 0.75}), {x0: face, x1: face + 0.005, z0: zc - 0.17, z1: zc + 0.17}, top + 0.194, top + 0.236)
       for (let k = 0; k < 15; k++) put(dark, {x0: face, x1: face + 0.0065, z0: zc - 0.155 + k * 0.022, z1: zc - 0.153 + k * 0.022}, top + (k % 3 ? 0.218 : 0.208), top + 0.232)
       put(mat('#c8321f', {roughness: 0.4}), {x0: face, x1: face + 0.009, z0: zc + 0.045, z1: zc + 0.05}, top + 0.192, top + 0.238)
       for (const dz of [-0.22, 0.22]) round(0.022, 0.03, chrome, face + 0.008, top + 0.215, zc + dz)
