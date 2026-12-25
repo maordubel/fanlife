@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-18784 story lines read, 3446 name a thing a hand could hold, in 1254 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2451.
+18856 story lines read, 3439 name a thing a hand could hold, in 1255 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2448.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 1983 (81%) |
-| the mini-game that is about it | 329 | 34 (1%) |
+| an object drawn on the glass | 9 | 1980 (81%) |
+| the mini-game that is about it | 328 | 34 (1%) |
 | a model in the room, or in the street | 244 | 116 (5%) |
-| **nothing, the word alone** | 1869 | **318 (13%)** |
+| **nothing, the word alone** | 1867 | **318 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -161,7 +161,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 | thing | nodes | object | game | model | nothing |
 |---|---|---|---|---|---|
-| radio | 128 | 106 | · | 9 | 13 |
+| radio | 127 | 105 | · | 9 | 13 |
 | photo | 104 | 81 | · | 7 | 16 |
 | ticket | 102 | 74 | 6 | 8 | 14 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
@@ -179,7 +179,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | newspaper | 47 | 31 | · | 5 | 11 |
 | cup | 47 | 38 | · | 2 | 7 |
 | drum | 44 | 34 | 1 | 1 | 8 |
-| shoes | 42 | 39 | · | 1 | 2 |
+| shoes | 41 | 38 | · | 1 | 2 |
 | note | 41 | 33 | · | 2 | 6 |
 | album | 40 | 29 | 2 | 5 | 4 |
 | half-ticket | 38 | 33 | · | · | 5 |
@@ -197,10 +197,10 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | cassette | 21 | 18 | · | · | 3 |
 | envelope | 21 | 15 | · | 1 | 5 |
 | picture | 20 | 16 | 1 | · | 3 |
+| aerial | 20 | 14 | · | 1 | 5 |
 | sticker | 20 | 15 | · | 4 | 1 |
 | chalk | 20 | 19 | · | · | 1 |
 | book | 20 | 18 | · | 1 | 1 |
-| aerial | 19 | 13 | · | 1 | 5 |
 | badge | 19 | 15 | 1 | · | 3 |
 | money | 18 | 12 | 1 | 1 | 4 |
 | poster | 18 | 17 | · | 1 | · |
@@ -218,17 +218,17 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | receipt | 12 | 10 | · | 2 | · |
 | leaflet | 12 | 12 | · | · | · |
 | calendar | 12 | 8 | · | 3 | 1 |
-| bottle | 12 | 9 | · | 2 | 1 |
 | sandwich | 12 | 11 | · | · | 1 |
 | clipping | 11 | 8 | · | · | 3 |
 | megaphone | 11 | 10 | · | · | 1 |
 | bib | 11 | 7 | · | 2 | 2 |
+| bottle | 11 | 8 | · | 2 | 1 |
 | tray | 11 | 9 | · | 1 | 1 |
-| rope | 11 | 8 | · | · | 3 |
 | bedsheet | 10 | 9 | · | · | 1 |
 | bucket | 10 | 6 | · | · | 4 |
 | cups | 10 | 6 | 1 | · | 3 |
 | cap | 10 | 6 | · | 2 | 2 |
+| rope | 10 | 7 | · | · | 3 |
 | season-card | 9 | 9 | · | · | · |
 | wall-phone | 9 | 8 | 1 | · | · |
 | television | 9 | 7 | · | 2 | · |

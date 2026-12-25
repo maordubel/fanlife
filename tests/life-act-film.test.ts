@@ -5,7 +5,8 @@ import {bare, CLOTH, CLOTH_DEF, clothStart} from '@/lib/life/hood/acts3d/cloth'
 import {mosaicStart, upsideDown} from '@/lib/life/hood/acts3d/mosaic'
 import {PRESS, PRESS_DEF, pressStart, short} from '@/lib/life/hood/acts3d/press'
 import type {Act3dState} from '@/lib/life/hood/acts3d/types'
-import {airOf, CUT, entryFilm, entryOf, TEMPO, exitOf, filmCam, filmLength, trackOf} from '@/lib/life/hood/acts3d/film'
+import {airOf, CUT, entryFilm, faceIn, entryOf, TEMPO, exitOf, filmCam, filmLength, trackOf} from '@/lib/life/hood/acts3d/film'
+import {glassOf} from '@/lib/life/hood/acts3d/project'
 import {cabStart, ONE_TAXI, outside} from '@/lib/life/hood/acts3d/cab'
 import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
 import {FILED_ACTS} from '@/lib/life/hood/cinema/families'
@@ -26,6 +27,16 @@ describe('every act in the street is a film (docs/rules/life-every-act-is-a-film
     for (const x of [...f, ...exitOf(s, hero, true), ...exitOf(s, hero, false)]) for (const v of [x.a, x.b]) { expect(v.at.y).toBeGreaterThan(0.2); expect(Math.hypot(v.at.u - v.look.u, v.at.y - v.look.y, v.at.v - v.look.v)).toBeGreaterThan(0.6) }
     if (id !== ('gate-flare' as string)) expect(exitOf(s, hero, true)).not.toEqual(exitOf(s, hero, false))
     for (const ph of ['intro', 'play', 'result']) { const a = airOf(s, ph); if (a) expect(recorded[a.name]?.source ?? '').toMatch(/^maor-/) }
+  })
+  it('a picture of him has his face in it, whether he is six or sixty (25.12.2026: a shirt with no head opened Run for it)', () => {
+    for (const id of IN_WORLD) for (const tall of [1.15, 1.45, 1.8]) {
+      const s = newAct3d(id, {seed: 7}), h = def3d(id).hero(s), p = h.pose as {crouch?: number; knees?: boolean; sit?: boolean}; if (p.crouch || p.knees || p.sit) continue
+      entryFilm(id, s, tall).forEach((x, i) => { for (const v of [x.a, x.b]) { if (Math.hypot(v.look.u - h.at.u, v.look.v - h.at.v) > 0.35 || v.look.y - h.at.y < 0.8) continue
+        const c = {...v, rate: CUT}, at = (k: number) => glassOf(c, 0.46, {u: h.at.u, y: h.at.y + tall * k, v: h.at.v}), chest = at(0.62), head = at(0.92)
+        if (chest.front && chest.x > 0.2 && chest.x < 0.8 && chest.y > 0 && chest.y < 1) expect(head.y, `${id} shot ${i + 1} at ${tall} m`).toBeGreaterThan(-0.02) } }) }
+    // what already holds his face, and a picture of something else, is left exactly as it was framed
+    const own = {at: {u: 0.5, y: 1.1, v: 2.5}, look: {u: 0, y: 1, v: 0}, fov: 40}, shoes = {at: {u: 0.5, y: 0.4, v: 1.5}, look: {u: 0, y: 0.1, v: 0}, fov: 40}
+    expect(faceIn(own, {u: 0, y: 0, v: 0}, 1.2)).toBe(own); expect(faceIn(shoes, {u: 0, y: 0, v: 0}, 1.8)).toBe(shoes)
   })
   it('one taxi, somebody left: from his shoes up to his collar, and the lens stands before his face (the court, 8)', () => {
     const s = cabStart({act: ONE_TAXI, seed: 4, level: 0}); s.phase = 'end'; for (const x of s.all.slice(1)) x.seat = 'front'

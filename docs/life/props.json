@@ -1,12 +1,12 @@
 {
  "before": {
   "object": 9,
-  "act": 329,
+  "act": 328,
   "model": 244,
-  "nothing": 1869
+  "nothing": 1867
  },
  "now": {
-  "object": 1983,
+  "object": 1980,
   "act": 34,
   "model": 116,
   "nothing": 318
@@ -48,10 +48,10 @@
   "cassette": 3,
   "envelope": 5,
   "picture": 3,
+  "aerial": 5,
   "sticker": 1,
   "chalk": 1,
   "book": 1,
-  "aerial": 5,
   "badge": 3,
   "money": 4,
   "sheet": 2,
@@ -62,17 +62,17 @@
   "map": 1,
   "battery": 2,
   "calendar": 1,
-  "bottle": 1,
   "sandwich": 1,
   "clipping": 3,
   "megaphone": 1,
   "bib": 2,
+  "bottle": 1,
   "tray": 1,
-  "rope": 3,
   "bedsheet": 1,
   "bucket": 4,
   "cups": 3,
   "cap": 2,
+  "rope": 3,
   "microphone": 1,
   "torch": 2,
   "their-banner": 1,

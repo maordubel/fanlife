@@ -35,7 +35,7 @@ import {CLUB_COLOUR, fillPorted, WORKER_CLUB, type WBranch, type WChoice} from '
 import {CAST_BOOK, NEIGHBOUR_SCENES, castBookName, castEntry, type CastEntry} from '@/lib/life/hood/castBook'
 import {castName, castWhoAt, packNamesOf, type CastWho} from '@/lib/life/hood/cast'
 import {BECAME, COMPANY, WEALTH, LOVE_END} from '@/lib/life/hood/story/ending'
-import {filmAfter, filmShots, filmWords, bridgeTitle, walkHomeOf, isBridge, type FilmId} from '@/lib/life/hood/film'
+import {filmAfter, filmShots, filmWords, bridgeForAge, bridgeTitle, walkHomeOf, isBridge, type FilmId} from '@/lib/life/hood/film'
 import {ARRIVAL_COVERED, toTheGround} from '@/lib/life/hood/arrival'
 import {stubKept} from '@/lib/life/hood/cupboard'
 import {goalsOf, ourGoals} from '@/lib/life/hood/matchday'
@@ -579,7 +579,8 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
       const st = LIFE_STAGES.find(s => it.age >= s.ages[0] && it.age <= s.ages[1]) ?? LIFE_STAGES[LIFE_STAGES.length - 1]!
       if (lastAge === -1 || stageOf(lastAge) !== st.id) body.push('', `## ${w(`story.stage.${st.id}`, it.age)} (${st.ages[0]}–${st.ages[1]}): ${w(st.question, it.age)}`, '', `*${w(st.theme, it.age)}*`)
       body.push('', `---`, '', `## Age ${it.age}${yearAt(it.age) ? ` · ${yearAt(it.age)}` : ''}`)
-      if (lastAge !== -1) { const a = 'age-jump' as const; body.push('', `*Time card: ${filmLine(a, it.age)}${(lastAge < 19 && it.age >= 19) || (lastAge < 48 && it.age >= 48) ? '; when he wears the scarf, ' + filmLine('same-scarf', it.age) : ''}.*`) }
+      if (lastAge !== -1) { const a = bridgeForAge(lastAge, it.age, false) ?? 'age-jump', bare = bridgeForAge(lastAge, it.age, false, () => false) ?? 'age-jump', worn = bridgeForAge(lastAge, it.age, true) ?? a
+        body.push('', `*Time card: ${filmLine(a, it.age)}${bare !== a ? '; in a life with no child, ' + filmLine(bare, it.age) : ''}${worn !== a ? '; when he wears the scarf, ' + filmLine(worn, it.age) : ''}.*`) }
       lastAge = it.age
     }
     body.push(...it.out())

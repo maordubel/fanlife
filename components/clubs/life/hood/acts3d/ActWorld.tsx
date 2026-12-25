@@ -12,7 +12,7 @@
  * little on a slip (never under reduced motion), chalk, sparks and dust fly in the street, a sound and a buzz.
  */
 import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
-import {def3d, frameOf, lensOf, newAct3d, placeSaid, steady, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {def3d, frameOf, lensNow, newAct3d, placeSaid, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
 import type {ActCall, ArenaCam} from '@/lib/life/hood/acts3d/types'
 import {carryTilt, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {liveCue} from '@/lib/life/hood/acts/touchGuide'
@@ -99,10 +99,10 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v, coast}), [act, level, mode, v, coast])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
   /** nobody stands in the picture yet (stage.ts): the film and the act wait, five seconds at the very most */
-  const hold = useRef({on: false}), held = useRef(0)
+  const hold = useRef({on: true}), held = useRef(0)
   const [juice] = useState(()=>({current:newJuice()})), still = useRef(reduced), life = useRef(0), stamped = useRef(false)
   // the act's film (film.ts): its entry under the title, its exit after the last touch
-  const entryFilm = useRef(entryFilmOf(act, demo.current)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
+  const entryFilm = useRef(entryFilmOf(act, demo.current, tall)), exitFilm = useRef<ReturnType<typeof exitOf> | null>(null), exitT = useRef(0), shotOn = useRef(-1)
   const view = useRef({aspect: 0.5, center: {x: 0.5, y: 0.5}})
   const [, setTick] = useState(0), [goes, setGoes] = useState(0), [finger, setFinger] = useState<{x: number; y: number} | null>(null)
   const flow = useActFlow({reduced, calm: !!plugOf(def3d(act).kind)?.calm})
@@ -183,7 +183,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const s = st.current, playing = !flow.paused && flow.phase === 'play' && !s.done, {aspect, center} = view.current
   /** a finger on the glass, 0..1 of the whole glass (the 3D picture is the whole glass, whatever covers part of it) */
   const pt = (e: React.PointerEvent) => { const r = wrap.current!.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height} }
-  const lens = lensOf(steady(s, still.current), aspect, center)
+  const lens = lensNow(s, aspect, center, still.current)
   /** where the finger meets the act's aim plane, through the act's own (unshaken) lens */
   const aimOf = (p: {x: number; y: number}) => { const pl = d.plane(s); return pl ? touchOn(lens, aspect, p.x, p.y, pl) : null }
   const touch = (k: 'down' | 'move' | 'up', e: React.PointerEvent) => {
@@ -255,7 +255,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
 
   return (
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
-      <GlassShell w={sw} keyOf={k => keyOf(k)} act={act} stage={placeSaid(d.kind) ? stage : undefined} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced}
+      <GlassShell w={sw} keyOf={k => keyOf(k)} act={act} stage={placeSaid(d.kind) ? stage : undefined} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced} arriving={flow.phase === 'intro' && hold.current.on && held.current < 5}
         playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={letGo} />}
         controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (!on && (cancelled || flow.paused)) { letGo(); return } if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}

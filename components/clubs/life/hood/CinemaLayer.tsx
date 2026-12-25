@@ -22,6 +22,10 @@ export type CinemaHandle = {
   clear: () => void
   /** a talk or a game is opening: the titles over it go, on the glass and waiting. A beat the host waits on stays */
   settle: () => void
+  /** how long the title of an act still has the glass, in ms (0: none; one still waiting for its turn never ends by itself) */
+  titled: () => number
+  /** he opened a talk or a game himself under the act's title: the title and its voice give way */
+  untitle: () => void
   /** stop the voice at once: the film narrator (useVoice) is about to speak, and one voice speaks at a time */
   hush: () => void
 }
@@ -95,12 +99,12 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     if (c.k === 'meet' || c.k === 'flash') cue('flash')
     if (c.k === 'chapter' || c.k === 'road' || c.k === 'take') cue('page')
     const ms = reduced ? Math.max(1800, cutMs(c, voiceSec)) : cutMs(c, voiceSec)
-    setMain({cut: c, ms})
+    setMain({cut: c, ms}); titleEnd.current = performance.now() + ms
     // (a title that was settled away has no clock left: it must not end the one after it)
     later(() => { if (shown.current?.id !== c.id) return; const f = thenOf.current.get(c.id); thenOf.current.delete(c.id); next(); f?.() }, ms)
   }, [cue, reduced, speak])
   const pressRef = useRef<(() => void) | null>(null)
-  const shown = useRef<CinemaCut | null>(null)
+  const shown = useRef<CinemaCut | null>(null), titleEnd = useRef(0)
 
   const push = useCallback((c: CinemaCut | null) => {
     if (!c) return
@@ -133,7 +137,14 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     if (shown.current && !held(shown.current)) next()
   }, [next])
 
-  useImperativeHandle(ref, () => ({push, beat, clear: () => { q.current = []; thenOf.current.clear(); busy.current = false; shown.current = null; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, settle, hush: () => voiceStop('line')}), [push, beat, settle, duck])
+  const titled = useCallback(() => q.current.some(c => c.k === 'stage') ? Infinity : shown.current?.k === 'stage' ? Math.max(0, titleEnd.current - performance.now()) : 0, [])
+  const untitle = useCallback(() => {
+    const was = shown.current?.k === 'stage'
+    q.current = q.current.filter(c => c.k !== 'stage')
+    if (was) { voiceStop('line'); next() }
+  }, [next])
+
+  useImperativeHandle(ref, () => ({push, beat, clear: () => { q.current = []; thenOf.current.clear(); busy.current = false; shown.current = null; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, settle, titled, untitle, hush: () => voiceStop('line')}), [push, beat, settle, titled, untitle, duck])
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut

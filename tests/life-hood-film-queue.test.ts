@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
-import {BRIDGE_GAP, bridgeDue, bridgesAlive, dayIndex, isMorningBridge, type BridgeAsk, type BridgeHere} from '@/lib/life/hood/film'
+import {BRIDGE_NEXT, bridgeKept, bridgeNote, AGE_FILM, askYear, BRIDGE_GAP, bridgeDue, bridgeForAge, filmSeen, filmWaiting, yearSeen, bridgesAlive, dayIndex, isMorningBridge, type BridgeAsk, type BridgeHere} from '@/lib/life/hood/film'
 import {COMPANION, companionStart, companionStep, paceFrom} from '@/lib/life/hood/companion'
 import {PACE} from '@/lib/life/hood/pace'
 import {glassKey} from '@/lib/life/hood/playGlass'
@@ -31,8 +31,45 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     const q: BridgeAsk[] = [{id: 'walk-home-lost', out: true}]
     expect(bridgeDue(q, {...HERE, inGround: true})).toBe(-1); expect(bridgeDue(q, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(q, HERE)).toBe(0)
     expect(bridgeDue(q, {...HERE, busy: true})).toBe(-1); expect(bridgeDue(q, {...HERE, since: BRIDGE_GAP - 1})).toBe(-1)
+    // the film of his age is the turn of the year itself: before every other that waits, and at once
+    const year: BridgeAsk[] = [{id: 'shirt-in-street', out: true}, {id: 'age-jump', out: true, ages: {from: 12, to: 13}}]
+    expect(bridgeDue(year, {...HERE, since: 0})).toBe(1); expect(bridgeDue(year, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(year, {...HERE, busy: true})).toBe(-1)
+    // but he walks home from the chapter's last night at the age he lived it, and only then the year turns, with no gap
+    const night: BridgeAsk[] = [year[0]!, year[1]!, {id: 'walk-home-won', out: true}]
+    expect(bridgeDue(night, {...HERE, since: 0})).toBe(2); expect(bridgeDue(night.slice(0, 2), {...HERE, since: 0})).toBe(1)
+    // on the glass the two are one sequence: the year opens as the walk ends, with no street between them
+    expect(host).toMatch(/was\?\.startsWith\('walk-home'\) && shellRef\.current\.screen === 'playing'[^\n]*playBridgeRef\.current/)
+    // one tap ends one film: the second tap, or a held Escape, never takes the film that has just opened
+    expect(host).toContain('performance.now() - filmFrom.current >= 500'); expect(host).toContain('onSkip={skipFilm}'); expect(host).toMatch(/if \(!e\.repeat\) skipFilm\(\)/)
+    // nobody walks up to him with the new year's news before its film
+    expect(host).toMatch(/const free = playing_ [^\n]*!bridgeQ\.current\.some\(q => q\.ages \|\| q\.id\.startsWith\('walk-home'\)\)/)
+    // nor under the title of the act: they set off as it leaves, and a talk or a game he opens himself takes the glass from it
+    expect(host).toMatch(/const free = playing_ [^\n]*titled\(\) \?\? 0\) < TITLE_TAIL/)
+    expect(host).toMatch(/titled\(\) \?\? 0\) === 0 && offerNow\(/)
+    // spoken to by himself before that, the giver makes the same offer once
+    expect(host).toMatch(/if \(wokeRef\.current && feelRef\.current\.pending && who === [^\n]+\) firstMade\(\)/)
+    // and a "later" in a talk he opened himself is respected: nobody walks over with the same thing
+    expect(host).toMatch(/if \(fm && fm\.giver === who\) \{ cameRef\.current\.add\('first'\)\.add\(fm\.id\)/)
+    expect(host.match(/cinemaRef\.current\?\.untitle\(\)/g)).toHaveLength(2)
+    // a life left between the two and taken up again wears its own age
+    expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)
     const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
     expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
+  })
+  it('the film of his year is in his save: a page loaded again still opens on it, once, and no life sees it twice', () => {
+    const id = bridgeForAge(6, 7, false)!, one = askYear([], {id, ages: {from: 6, to: 7}, out: true}); expect(id).toMatch(/^paper-/)
+    const flags: Record<string, unknown> = {[AGE_FILM]: one.flag}
+    // the page went before it played: the same ask comes back with the life, for the age it was asked at and no other
+    expect(filmWaiting(flags, 7)).toEqual({id, ages: {from: 6, to: 7}, out: true}); expect(filmWaiting(flags, 8)).toBeNull()
+    // it has played or been skipped: nothing waits, and the save remembers it
+    const after = {...flags, ...yearSeen(flags, id)}; expect(filmWaiting(after, 7)).toBeNull(); expect(filmSeen(after, id)).toBe(true); expect(filmWaiting({...after, [AGE_FILM]: one.flag}, 7)).toBeNull()
+    // an old save, or a broken word in it, is a life with no film waiting
+    for (const f of [{}, {[AGE_FILM]: 'nothing'}, {[AGE_FILM]: 'age-jump|7|7'}, {[AGE_FILM]: 'x|6|7'}]) expect(filmWaiting(f, 7)).toBeNull()
+    // two years that turned before he was back in the street: one film, the last one, from the age he was
+    const two = askYear([{id: 'shirt-in-street', out: true}, one.ask], {id: 'age-jump', ages: {from: 7, to: 9}, out: true})
+    expect(two.q.filter(b => b.ages)).toEqual([{id: 'age-jump', ages: {from: 6, to: 9}, out: true}]); expect(two.q).toHaveLength(2); expect(filmWaiting({[AGE_FILM]: two.flag}, 9)?.ages).toEqual({from: 6, to: 9})
+    // and the host reads it when a life is loaded, and strikes it off when the film ends
+    expect(host).toContain('filmWaiting(p.state.flags, p.state.age)'); expect(host).toContain('...yearSeen(cur.flags, was)')
   })
   it('Escape never leaves a glass: a number picks, and nothing else is the glass\'s key', () => {
     expect(glassKey('Escape', 3)).toBeNull(); expect(glassKey('Escape', 0)).toBeNull()
@@ -58,6 +95,25 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host).toMatch(/if \(!filmRef\.current && shellRef\.current\.screen !== 'film'\) return/)
     expect(host).toMatch(/if \(!e\.repeat\) \{? ?act\.current = true/)
     expect(host).toMatch(/act\.current = false; pgHold\.current = false;/)
+    expect(host, 'the lamp is lit in the evening').toMatch(/groundFull\(\{matchday: true, clock: clockRef\.current\}\) && playRef\.current\.state\.flags\['bridge:dial'\]/)
     expect(host).toMatch(/'bridge:dial'/); expect(host).toMatch(/'bridge:gate'/)
+  })
+  // owner, 25.12.2026: "no film twice, none at the wrong moment, always what he wears now, always his own save"
+  it('one film never lies over another, or over the game in his hands, and what waits is in the save', () => {
+    const q: BridgeAsk[] = [{id: 'new-day'}, {id: 'age-jump', ages: {from: 9, to: 10}, out: true}]
+    expect(bridgeDue(q, {...HERE, inRoom: true, morning: true}), 'a morning at the new age, before the film that turns it').toBe(-1)
+    expect(bridgeDue(q, HERE)).toBe(1)
+    const kept = {[BRIDGE_NEXT]: bridgeNote({id: 'walk-home-won', out: true, until: 20})}
+    expect(bridgeKept(kept, 20)).toEqual({id: 'walk-home-won', out: true, until: 20}); expect(bridgeKept(kept, 21), 'its day has gone').toBeNull(); expect(bridgeKept({}, 1)).toBeNull(); expect(bridgeKept({[BRIDGE_NEXT]: 'nothing|30'}, 1)).toBeNull()
+    // the walk to the ground, and only then the ticket in his hand
+    expect(host).toMatch(/if \(walk\) playFilm\(walk, inside\); else if \(due === 'film'\) playFilm\('first-arrival', inside\)/)
+    // a goal and the kick-off wait for a game he is in; no kick-off in a morning; no second film at the barrier
+    expect(host).toMatch(/fno % 10 === 0 && scr === 'playing' && !actOpen\.current [^\n]*Lv\.sent </)
+    expect(host).toMatch(/!actOpen\.current && groundFull\(\{matchday: true, clock: clockRef\.current\}\) && atBarrier/)
+    expect(host).toMatch(/filmEnd\.current >= BRIDGE_GAP\) playFilm\('kick-off', null\)/)
+    // the film of a night wears what he wears in the street
+    expect(host).toMatch(/on = wearRef\.current \? wearRefK\.current : null/)
+    // the new age and the film that turns it are written in one save
+    expect(host).toMatch(/\[AGE_FILM\]: askYear\(bridgeQ\.current[^\n]*\n\s*persist\(\)/)
   })
 })

@@ -111,6 +111,8 @@ export const homeKeep = (p: HomePlan): Rect => ({x0: p.rooms.living.x0 + 0.4, x1
 export const homeLens = (p: HomePlan, at: {x: number; z: number}, far = 1): FollowLens => followLens(homeKeep(p), p.y, at, HOME_LENS, far)
 
 /** the things in the flat he can use, and how near he has to stand */
+/** where the radio itself is: on the sideboard against the long wall, looking into the room (look/homeDetail.ts stands it there) */
+export const radioIn = (p: HomePlan): {x: number; z: number} => { const sb = p.things.find(t => t.id === 'sideboard'); return sb ? {x: sb.x0 + 0.2, z: sb.z0 + 0.62} : p.spots.radio }
 export type HomeUse = 'cupboard' | 'table' | 'radio' | /** the scarf's end caught in the door of his room (the opening; `scarf` says it is still there) */ 'scarf'
 /** where the scarf hangs caught: the jamb of his room's doorway */
 export const doorScarfAt = (p: HomePlan): {x: number; z: number} => ({x: p.wallX - HOME.hall - 1.12, z: p.door.z - 3})
