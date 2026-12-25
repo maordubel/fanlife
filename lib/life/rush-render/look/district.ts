@@ -29,6 +29,8 @@ import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {dressOldOutside} from './bloomfieldOld'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {groundDay, clothOf} from './groundDay'
+import {bent, hangOutdoor, outdoorPaper, outdoorQuads, upright, type Hung} from './outdoorPrint'
+import {boardAds, roofAds, streetAds} from '@/lib/life/outdoorAds'
 import {reflectStreet} from './vehicleFinish'
 import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
@@ -723,6 +725,20 @@ function whole(fn: () => void) {
   shareFate(mine); for (const im of mine) im.userData.whole = id
   outer?.push(...mine)
 }
+/** our own products on the street's boards (look/outdoorPrint.ts): the posters of one block are one draw, and they leave the lens
+ *  with the board they hang on. Call it inside the board's own `whole`; a board stays blank until the sheet is there */
+function hangStreet(x: DistrictCtx, G: THREE.Group, club: string, hung: readonly Hung[], o: {name: string; glow?: number; small?: boolean}) {
+  if (!hung.length) return
+  const made: THREE.InstancedMesh[] = [], cells = new Map<string, Hung[]>(), span = o.small ? 96 : 192
+  for (const h of hung) { const k = Math.floor(h.p[0][0] / span) + ':' + Math.floor(h.p[0][2] / span), c = cells.get(k); if (c) c.push(h); else cells.set(k, [h]) }
+  // Hapoel's town prints in every ink; another club's in its own, so no rival's colour hangs on its streets
+  const paper = outdoorPaper({lite: x.lite, ink: club === 'hapoel-tel-aviv' ? null : (clothOf(club)?.main ?? '#2b2e33'), keep: x.keep, alive: () => !G.userData.gone, glow: o.glow, shown: () => { for (const m of made) m.visible = true }})
+  for (const list of cells.values()) {
+    const im = x.keep(new THREE.InstancedMesh(x.keep(outdoorQuads(list, 0.02)), paper, 1)); im.setMatrixAt(0, M4.identity()); im.computeBoundingSphere()
+    im.name = o.name; im.visible = false; im.receiveShadow = true; if (o.small) im.userData.detail = 1; else im.userData.mid = true
+    G.add(im); made.push(im); WHOLE?.push(im)
+  }
+}
 /** the things whose parts do not share one fate (empty when the district is laid right) */
 export function wholeSplit(G: THREE.Object3D): string[] {
   const by = new Map<number, Set<Fate>>(), names = new Map<number, string>()
@@ -1270,7 +1286,11 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     if (era?.closed) { const hoard: Put[] = []
       for (const q of every(closed, 3, 0)) { const o = out(q), hx = q.x + q.nx * o * 9, hz = q.z + q.nz * o * 9; if (atEntrance({x: hx, z: hz}, door, 1.5)) continue
         hoard.push({x: hx, y: 1.2, z: hz, ry: q.ry, sx: 0.08, sy: 2.4, sz: 3}) }
-      batch(envelope, keep, box.clone(), std('#e4e3de', {roughness: 0.8}), hoard, false, 'district-ground-hoarding') }
+      batch(envelope, keep, box.clone(), std('#e4e3de', {roughness: 0.8}), hoard, false, 'district-ground-hoarding')
+      // the site's boards were sold like any other: ours, one to a panel, looking at the street
+      const mid = closed.reduce((a, p) => ({x: a.x + p.x / closed.length, z: a.z + p.z / closed.length}), {x: 0, z: 0}), ads = boardAds(x.year ?? 2017)
+      envelope.add(hangOutdoor(hoard.map((h, i) => { const nx = Math.cos(h.ry ?? 0), nz = -Math.sin(h.ry ?? 0), s = Math.sign((h.x - mid.x) * nx + (h.z - mid.z) * nz) || 1; return upright(ads[i % ads.length]!, h.x + nx * s * 0.04, 1.05, h.z + nz * s * 0.04, Math.atan2(nx * s, nz * s), 2.86, 0.6) }),
+        {name: 'district-hoarding-ads', lite, ink: d.club === 'hapoel-tel-aviv' ? null : clothOf(d.club)?.main ?? '#2b2e33', keep, alive: () => !G.userData.gone})) }
     // the floodlights by the ground's era (groundEra.ts): the old ground's four masts at the corners of the pitch's own frame;
     // after the rebuild, no masts, the lights carried on the two massive steel trusses over the long sides
     const masts: Put[] = [], heads: Put[] = []
@@ -1512,11 +1532,14 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
   /* Tel Aviv's round poster pillars on the pavements (the city's own; Athens has none) */
   if (tlv) {
     const cols: Put[] = [], caps: Put[] = []
-    for (const s of d.streets) { if (s.road <= 0 || s.walk < 2.2) continue; for (const q of every(s.p, 140, (r() < 0.5 ? 1 : -1) * (s.road / 2 + s.walk * 0.6), 40 + r() * 80)) { if (!near(q, 60) || cols.length >= 16) continue; cols.push({x: q.x, y: 1.45, z: q.z, ry: r() * 6.28, sx: 0.55, sy: 2.9, sz: 0.55}); caps.push({x: q.x, y: 3.05, z: q.z, sx: 0.66, sy: 0.4, sz: 0.66}) } }
+    for (const s of d.streets) { if (s.road <= 0 || s.walk < 2.2) continue; for (const q of every(s.p, 140, (r() < 0.5 ? 1 : -1) * (s.road / 2 + s.walk * 0.6), 40 + r() * 80)) { if (!near(q, 60) || cols.length >= 16 || roadAt(d, q.x, q.z, 0.7)) continue; cols.push({x: q.x, y: 1.45, z: q.z, ry: r() * 6.28, sx: 0.55, sy: 2.9, sz: 0.55}); caps.push({x: q.x, y: 2.88, z: q.z, sx: 0.66, sy: 0.4, sz: 0.66}) } }
     // the poster pillar and its cap: one thing, one fate (whole)
     whole(() => {
     batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 20, 1, true), keep(new THREE.MeshStandardMaterial({map: posters, roughness: 0.85})), cols, !lite, 'district-poster-pillar')
     batch(G, keep, new THREE.SphereGeometry(1, 14, 6, 0, 6.29, 0, 1.6), std('#3e5a48', {roughness: 0.5, metalness: 0.3}), caps)
+    // three printed sheets round it, pasted over the old ones
+    const ads = streetAds(x.year ?? 2000); let k = 0
+    hangStreet(x, G, d.club, cols.flatMap(c => [0, 1, 2].flatMap(s => bent(ads[k++ % ads.length]!, c.x, 0.72, c.z, (c.ry ?? 0) + s * 2.094, 0.56, 1.14, 1.71))), {name: 'district-pillar-ads'})
     })
   }
 
@@ -1534,6 +1557,8 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
     // the roof billboard on its legs: one thing, one fate (whole)
     whole(() => {
     batch(G, keep, box.clone(), keep(new THREE.MeshStandardMaterial({map: art, roughness: 0.6, emissive: new THREE.Color('#ffffff'), emissiveMap: art, emissiveIntensity: x.night ? 0.55 : 0})), faces, false, 'district-billboard')
+    const ads = roofAds(x.year ?? 2000)
+    hangStreet(x, G, d.club, faces.flatMap((f, i) => [0, Math.PI].map((back, j) => { const a = (f.ry ?? 0) + back; return upright(ads[(i + j * 3) % ads.length]!, f.x + Math.sin(a) * 0.1, f.y - 1.7, f.z + Math.cos(a) * 0.1, a, 8, 3.4) })), {name: 'district-billboard-ads', glow: x.night ? 0.6 : 0})
     batch(G, keep, box.clone(), std('#4a4d52', {metalness: 0.6}), legs)
     })
   }
@@ -1994,6 +2019,10 @@ function dressBus(x: DistrictCtx, G: THREE.Group, d: District): ((t: number, rid
   frame.push(...batch(G, keep, box.clone(), std('#3d4249', {metalness: 0.5}), posts), ...batch(G, keep, box.clone(), std('#6b6f75', {metalness: 0.4}), seats),
     ...batch(G, keep, box.clone(), std('#2b2e33'), poles), ...batch(G, keep, box.clone(), std('#e8e3d6'), signs))
   shelter.push(...frame)
+  // a framed poster inside every shelter: on the glass from 2000, on the concrete stop's back wall before it
+  const old = (x.year ?? 1995) < 2000, ads = streetAds(x.year ?? 1995)
+  hangStreet(x, G, d.club, frames.flatMap((f, i) => { const nx = Math.cos(f.ry), nz = -Math.sin(f.ry), tx = Math.sin(f.ry), tz = Math.cos(f.ry), face = f.ry - Math.PI / 2
+    return (old ? [-0.7, 0.7] : [1.05]).map((u, j) => upright(ads[(i * 2 + 1 + j * 4) % ads.length]!, f.x + nx * (old ? 0.64 : 0.71) + tx * u, old ? 0.66 : 0.62, f.z + nz * (old ? 0.64 : 0.71) + tz * u, face, old ? 0.62 : 1.05, old ? 0.93 : 1.58)) }), {name: 'district-shelter-ads', glow: x.night && !old ? 0.7 : 0})
   })
   // the old concrete stop of the years before the glass ones; its open side to the road
   void ((x.year ?? 1995) < 2000 ? THINGS.stand('stop', frames.map(f => ({x: f.x, z: f.z, ry: f.ry - Math.PI / 2})), shelter) : Promise.resolve(false)).then(ok => ok || kitShelters(G, x, frames, frame))

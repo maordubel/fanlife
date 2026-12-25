@@ -136,7 +136,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +14 |
-| `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +16 |
+| `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +18 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
 | `scans/ath/ath-graffiti-row` | place, scan, graffiti, row | any | panathinaikos | 17987 | 398 | 30.44 · 7.06 · 4.54 | scans |
 | `scans/ath/ath-hydrant-faded` | dress, scan, hydrant, faded | any | panathinaikos | 944 | 43 | 0.25 · 0.62 · 0.2 | scans |
@@ -348,18 +348,18 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/home-flat` | room, home, walls | any | every club | 96940 | 959 | 10.98 · 2.98 · 13.48 | shopSet |
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
-| `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +15 |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +178 |
+| `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +16 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +179 |
 
 ## Grounds
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `blender/ground/floodlight-head` | stadium, floodlight, lamp, terrace | any | every club | 654 | 49 | 1.04 · 1.06 · 1 | district |
-| `bloomfield/inside-seats` | stadium, stand, terrace, pitch, floodlight, matchday | any | hapoel-tel-aviv | 71738 | 1330 | 162.08 · 39.85 · 159.6 | bloomfieldAsset, bloomfieldOld |
-| `bloomfield/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, chant | any | hapoel-tel-aviv | 59740 | 1047 | 165.67 · 40.07 · 159.6 | bloomfieldAsset, bloomfieldOld |
-| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 230 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +46 |
-| `bloomfield/outside` | stadium, gate, matchday, approach | any | hapoel-tel-aviv | 45964 | 845 | 102.05 · 39.94 · 97.82 | hta-canon, chapter1996army, chapter2000double +18 |
+| `bloomfield/inside-seats` | stadium, stand, terrace, pitch, floodlight, matchday | any | hapoel-tel-aviv | 76518 | 1424 | 181 · 45.82 · 275.23 | bloomfieldAsset, bloomfieldOld |
+| `bloomfield/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, chant | any | hapoel-tel-aviv | 62322 | 1103 | 184.58 · 45.82 · 275.23 | bloomfieldAsset, bloomfieldOld |
+| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 234 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +46 |
+| `bloomfield/outside` | stadium, gate, matchday, approach | any | hapoel-tel-aviv | 46062 | 852 | 102.05 · 39.94 · 97.82 | hta-canon, chapter1996army, chapter2000double +18 |
 | `games/crowd-00s` | crowd, supporters, terrace, matchday, instanced | 1995–2014 | every club | 5117 | 115 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-20s` | crowd, supporters, terrace, matchday, instanced | 2015– | every club | 5119 | 113 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 118 | 0.72 · 2 · 0.43 | set |
@@ -445,7 +445,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `fauna/kiosk-dog` | dog, animal, kiosk | any | every club | 1950 | 289 |  | flight, matchday, kioskDog |
-| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 598 |  | HoodHost, pets, hands +2 |
+| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 598 |  | HoodHost, pets, outdoorAds +3 |
 | `pets/tul` | dog, animal, companion | any | every club | 13904 | 495 |  | HoodHost, pets, petBody +1 |
 | `studio/small/cat-black` | cat, animal, alley | any | every club | 4687 | 475 | 0.51 · 0.56 · 0.74 | things |
 | `studio/small/cat-tabby` | cat, animal, alley | any | every club | 2724 | 584 | 0.14 · 0.3 · 0.59 | things |

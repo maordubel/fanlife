@@ -44,7 +44,7 @@ export function outfitOf(s: WearSet, seed: number, c: Cloth, o: {year: number; h
   const kit = s.top.cut === 'jersey' ? kitYear(s.top.kit, o.year, n(9), o.hasKit ?? (() => false)) : null
   // a season the archive has no shirt for: a plain shirt in the club's colours, never an invented kit
   const top = s.top.cut === 'jersey' ? {cut: 'training' as const, a: c.p, b: c.s, c: c.s, long: false}
-    : (() => { const a = hue(s.top.a, 1, c.p), b = hue(s.top.b, 2, a); return {cut: s.top.cut, a, b, c: hue(s.top.c, 3, b), long: s.top.sleeves ? s.top.sleeves === 'long' : LONG.has(s.top.cut)} })()
+    : (() => { const a = hue(s.top.a, 1, c.p), b = hue(s.top.b, 2, a); return {cut: s.top.cut, a, b, c: hue(s.top.c, 3, b), long: s.top.sleeves ? s.top.sleeves === 'long' : LONG.has(s.top.cut), ...(s.top.no ? {no: s.top.no} : {})} })()
   let ba = hue(s.bottom.a, 4, '#2f323a')
   // never the trousers of the top's own colour, unless the set says a suit or a tracksuit
   if (ba === top.a && !(s.top.cut !== 'jersey' && s.bottom.a === s.top.a)) ba = '#2f323a'

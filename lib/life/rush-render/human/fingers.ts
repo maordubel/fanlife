@@ -27,6 +27,8 @@ export const SHAPES = {
   /** a runner's loose fist */
   loose: shape(0.5, 0.58, 0.64, 0.7, 0.8, 0, 0),
   pinch: shape(0.4, 0.55, 0.74, 0.86, 0.5, 1, 0.05),
+  /** a cigarette between the first two, the others folded away */
+  smoke: shape(0.14, 0.2, 0.52, 0.66, 0.45, 0.45, 0.02),
   point: shape(-0.17, 0.95, 1, 1, 0.95, 0, 0),
   thumb: shape(1, 1, 1, 1, -1, 0, 0),
 } as const satisfies Record<string, Shape>

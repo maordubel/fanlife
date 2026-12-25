@@ -6,7 +6,7 @@
 
 | nodes | implemented | mapped | blocked | walked by a seeded life | with a mini-game | conversations (dramas) | no question |
 |---|---|---|---|---|---|---|---|
-| 394 | 394 | 0 | 0 | 365 | 394 | 213 | 0 |
+| 394 | 394 | 0 | 0 | 365 | 394 | 221 | 0 |
 
 **Matchday nodes by decade** (the calendar year of his age on this track; a station carries its own night's year; a written chapter's real night is the Fitter's, not this): 1980s 21 · 1990s 27 · 2000s 18 · 2010s 7 · 2020s 2 · undated 3.
 
@@ -18,7 +18,7 @@
 **Across every club** (details in `ledger.json`)
 
 - **Dangling reads** (a flag read, set by nothing): 0
-- **Dead flags** (set, read by nothing in the data or the code): 0
+- **Dead flags** (set, read by nothing in the data or the code): 7
 - **Missions with no hook line** (no `.offer`): 0
 - **Missions with on-screen lines with no words:** 0
 - **Acts referenced but not registered:** 0

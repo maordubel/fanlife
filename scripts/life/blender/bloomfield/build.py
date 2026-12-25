@@ -5,6 +5,7 @@ picture and are shown together become one node, `<zone>.<material>`. Prints and 
 import sys, json, math, time, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import numpy as np
+import bpy  # noqa: F401  (as a module, it brings mathutils)
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 import bowl

@@ -139,6 +139,7 @@ export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'c
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
     /** the thing a match scene has him hold up (the scarf, a flag, the card), raised now or at our goal (rush-render/held.ts) */ hold?: Held | null
+    /** he smokes, and he is outdoors: left standing a while, he lights one (story/habits.ts) */ smokes?: boolean
     /** the end goes up in song with him as he holds his thing up (story/matchday-scenes.ts → surgeNow) */ surge?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
@@ -1336,6 +1337,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // getting on and off (hood/riding.ts MOUNT): how far he is on it (0 beside … 1 on), how fast he rides (0 … 1, up on the
   // pedals), and where the bicycle stands from the sim's point, which is his feet: it goes under him, then the two drift back
   // onto the point as they ride. `parked` is where he left it: it waits there
+  /** how long he has stood still outdoors */ let heroStood = 0
   let mountK = 0, fastK = 0, riding = false, parked = false
   const bikeOff = {x: 0, z: 0}
   const besideHim = () => besideAt(mountK) * bikeSize()
@@ -2235,11 +2237,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           // our goal at the ground: the whole end goes up and he goes up with it, the scarf over his head (matchday audit 18.12.2026)
           // a match scene's thing held up (rule life-matchday-day A): the card down the row, the song he leads, the whistle, the arrival;
           // the flag and the card are drawn in his hand (held.ts), the scarf is his own
+          heroStood = sp < 0.15 && !sim.ride && mountK <= 0 && !view.hood?.talk ? heroStood + dt : 0
+          const lit = !!view.hood?.smokes && heroStood > 8
           const hp = holdPose({roarK, raise: !!view.hood?.raise || surge.on, slow: sp < 0.6, stand: !!standDress, ride: !!sim.ride || mountK > 0})
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
-          else pose(hero, {cycle: mountK > 0 ? onBike() : null, speed: sim.ride || mountK > 0 ? 0 : sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: mountK > 0 ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: mountK > 0 ? onBike() : null, speed: sim.ride || mountK > 0 ? 0 : sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: mountK > 0 ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null, ...(lit ? {idle: 'smoke' as const} : {})}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)

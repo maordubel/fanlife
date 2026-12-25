@@ -5,7 +5,9 @@ import {oldBloomfield, type OldBloomfield} from '@/lib/life/hood/bloomfield/era'
 import {farRows, toStand, type OldView} from '@/lib/life/hood/bloomfield/slots'
 import PLAN from '@/lib/life/hood/bloomfield/plan.json'
 import DAY from '@/lib/life/hood/bloomfield/day.json'
+import BOARDS from '@/lib/life/hood/bloomfield/boards.json'
 import RAILS from '@/lib/life/hood/bloomfield/rails.json'
+import {outdoorPaper, outdoorQuads, type Hung} from './outdoorPrint'
 import {breeze, loadOldBloomfield, type OldModel, type OldPart} from './bloomfieldAsset'
 
 /**
@@ -19,6 +21,9 @@ type Ctx = {scene: T.Scene; plan: StandPlan; lite: boolean; night: boolean; keep
 const OWN_STEPS = ['stand-treads', 'stand-nosing'] as const
 /** the zones a view leaves out: the stand he is in is drawn by its own end instead */
 export const HIDDEN: Readonly<Record<OldView, readonly string[]>> = {family: ['east', 'own-ultras'], ultras: ['north', 'own-family']}
+
+/** the boards one of his ends sees: those of the stand he is in are drawn by its own end instead */
+export const oldBoards = (view: OldView, seats: boolean): Hung[] => (BOARDS[seats ? 'seats' : 'terrace'] as unknown as (Hung & {zone: string})[]).filter(b => !HIDDEN[view].includes(b.zone))
 
 export function oldBowl(c: Ctx) {
   const root = new T.Group(); root.name = 'old-bloomfield'; root.visible = false; c.scene.add(root)
@@ -43,9 +48,16 @@ export function oldBowl(c: Ctx) {
       clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; ground.add(mesh) }
     // the day itself: sheets on the wall at the grass and flags on the rim, on his own steps what people brought and dropped
     ask('matchday'); const day = parts.get('matchday'); if (day) for (const [name, mesh] of day.nodes) if (dayShows(name, view, era)) { clearer(mesh.material as T.Material); mesh.receiveShadow = !c.lite; mesh.userData.noMirror = true; mesh.visible = dayOn; dayThings.push(mesh); ground.add(mesh) }
-    crowd = people(year, view); crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
+    ground.add(boards(view, era.banks === 'seats')); crowd = people(year, view); crowd.visible = dayOn; root.add(ground, crowd); root.visible = true
     lamps = m.materials.get('lamp') as T.MeshBasicMaterial | undefined; steps(false)
     return true
+  }
+  /** our own products on the boards that carried advertisements (hood/bloomfield/boards.json): one mesh, one sheet */
+  const hung = new Map<string, T.BufferGeometry>(); let paper: T.MeshStandardMaterial | null = null, posters: T.Mesh | null = null, printed = false
+  const boards = (view: OldView, seats: boolean): T.Mesh => {
+    const key = `${view}:${seats}`; let g = hung.get(key); if (!g) { g = c.keep(outdoorQuads(oldBoards(view, seats))); hung.set(key, g) }
+    paper ??= outdoorPaper({lite: c.lite, ink: null, keep: c.keep, alive: () => live, shown: () => { printed = true; if (posters) posters.visible = true }}); clearer(paper)
+    posters = new T.Mesh(g, paper); posters.name = 'old-bloomfield-ads'; posters.visible = printed; posters.receiveShadow = !c.lite; posters.userData.noMirror = true; return posters
   }
   const hide = () => { if (!root.visible) return; root.visible = false; steps(true) }
 

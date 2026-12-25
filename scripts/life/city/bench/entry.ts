@@ -144,6 +144,10 @@ window.__bench = {
     for (const [n, b, u] of [['district-parked', 5.5, 2.2], ['district-kiosk', 7, 2.4], ['district-bus-shelter', 8, 2.6]] as const) { const p = firstOf(n); if (p) close('close-' + n.slice(9), p, b, u) }
     const bus = scene.getObjectByName('district-bus')
     if (bus) { const p = bus.getWorldPosition(new THREE.Vector3()), ry = bus.rotation.y; list.push({name: 'close-bus', x: p.x + Math.cos(ry) * 9 + Math.sin(ry) * 7, y: 3.2, z: p.z - Math.sin(ry) * 9 + Math.cos(ry) * 7, tx: p.x, ty: 1.4, tz: p.z}) }
+    // our own products on the street's boards: a close look at the first few of each kind (BENCH_VIEWS=ad-)
+    scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || !/^district-(pillar|billboard|shelter)-ads$/.test(m.name) || list.filter(v => v.name.startsWith('ad-' + m.name.slice(9, -4))).length >= 3) return
+      const p = m.geometry.getAttribute('position'), n = m.geometry.getAttribute('normal'), roof = m.name.includes('billboard'), c = new THREE.Vector3(), q = new THREE.Vector3(); for (let i = 0; i < 4; i++) c.add(q.fromBufferAttribute(p, i)); c.divideScalar(4)
+      const b = roof ? 17 : 4.2, x = c.x + n.getX(0) * b + n.getZ(0) * b * 0.35, z = c.z + n.getZ(0) * b - n.getX(0) * b * 0.35; list.push({name: `ad-${m.name.slice(9, -4)}-${list.length}`, x, y: roof ? c.y - 2 : 1.7, z, tx: c.x, ty: c.y, tz: c.z}) })
     // every part of one thing shares one fate (a kiosk's roof never stays where its body has gone)
     return {build: Math.round(build), views: list.map(v => v.name), buildings: d.buildings.length, streets: d.streets.length, split: wholeSplit(dress.group)}
   },

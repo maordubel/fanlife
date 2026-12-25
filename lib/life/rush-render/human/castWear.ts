@@ -106,6 +106,14 @@ export const CAST_WEAR: Record<string, CastWear> = {
   'gur-katamin': W('father', 1.79, [.05, .04, .03, .13, .22, .6, .2, .26], {eyes: '#7a4a26', hair: '#3b291c', top: '#3a3a3e', pants: '#2c2e34', mark: 'drumsticks in his back pocket'}, [0.5, -0.3, 0.3, 0.7, 0.3, -0.2], 'wry'),
   veteran: W('grandfather', 1.7, [-.03, -.09, .13, .145, .14, 1, 0, .12], {eyes: '#4e2e16', hair: '#bdb9b2', top: '#cfc9b8', pants: '#5a5446', moustache: true, glasses: true, mark: 'grey moustache, glasses pushed up, short sleeves'}, [0.1, 0.4, -0.3, 0.2, -0.4, -0.6], 'kind'),
   coach: W('father', 1.8, [.1, -.03, .05, .17, .08, .82, .08, .14], {eyes: '#4e2e16', hair: '#3a2e24', moustache: true, top: '#2c3a54', pants: '#2c3a54', mark: 'the training top, the whistle'}, [0.4, 0.4, -0.4, -0.4, -0.3, 0.6], 'stern'),
+  // the players: built by what they do. A winger all leg, a keeper all arm, a centre-half who stopped, a guard, a giant, a shooter
+  'pl-winger': W('father', 1.8, [-.1, -.1, .02, .05, .3, .58, .18, .04], {eyes: '#24160e', hair: '#1a1310', top: '#2f5f62', pants: '#1f2025', mark: 'light on his feet, curls, the ball on one crack'}, [-0.7, -0.1, 0.6, 0.5, 0.2, -0.4], 'eager'),
+  'pl-keeper': W('father', 1.92, [.14, -.04, .09, .15, .07, .7, .04, .16], {eyes: '#66726a', hair: '#6a4a30', top: '#3a3f48', pants: '#1f2025', mark: 'long arms, the gloves strapped twice'}, [0.1, 0.9, -0.5, -0.2, -0.5, 0.3], 'busy'),
+  'pl-stopper': W('father', 1.89, [.16, .02, .15, .22, .12, .9, .14, .3], {eyes: '#24160e', hair: '#2a2624', top: '#7a3a46', pants: '#3a3f48', moustache: true, mark: 'a broken nose, the moustache, the leg on a chair'}, [0.8, 0.2, -0.6, 0.1, 0.2, 0.8], 'wry'),
+  'bb-guard': W('father', 1.93, [-.02, -.11, .08, .02, .2, .52, .1, .2], {eyes: '#7a4a26', hair: '#1e1713', top: '#ece7de', pants: '#1f2025', beard: true, mark: 'cropped hair, a short beard, the ball in the wrong hand'}, [-0.3, 0.6, 0.2, -0.1, 0.3, 0.1], 'sly'),
+  'bb-centre': W('father', 2.13, [.09, .09, .0, .13, .26, .56, .24, .1], {eyes: '#24160e', hair: '#0f0c0b', top: '#1f2a4a', pants: '#1f2025', mark: 'two metres and a bit, the slow smile'}, [0.5, 0.4, 0.3, 0.9, 0.9, -0.5], 'warm'),
+  'bb-forward': W('father', 2.05, [-.08, -.02, .06, .04, .16, .66, .12, .06], {eyes: '#2e1c12', hair: '#0f0c0b', top: '#ece7de', pants: '#1f2025', beard: true, mark: 'long and light, the left lace tied twice, a look over the roofs'}, [-0.5, 0.8, -0.1, 0.4, 0.6, 0.4], 'dreamy'),
+  'bb-shooter': W('mother', 1.86, [-.05, -.06, -.02, .19, .07, .7, .12, 0], {eyes: '#4f6a42', hair: '#2b1c13', top: '#7a3a46', pants: '#1f2025', mark: 'the long plait, the count under her breath'}, [-0.1, 0.5, 0.0, -0.4, 0.1, 0.7], 'proud'),
   'ilan-broadcast': W('father', 1.78, [.108, .048, .07, .043, .04, .68, 0, .24], {eyes: '#7a4a26', hair: '#2f2a24', top: '#3e4452', pants: '#2e3038', glasses: true, mark: 'the broadcaster’s headset'}, [0.2, -0.1, 0.5, 0.8, 0.2, -0.2], 'eager'),
 }
 

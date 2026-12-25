@@ -109,7 +109,7 @@ export type Human = {
   mixer: THREE.AnimationMixer | null; acts: Map<string, Act>; b: Record<string, THREE.Object3D>; qb: Record<string, THREE.Quaternion>; qi: Record<string, THREE.Quaternion>
   mem: {b: THREE.Object3D; base: THREE.Quaternion; last: THREE.Quaternion}[]; morph: {inf: number[]; i: number}[][]; /** a skirt on a lap (cloth.ts) */ lap: {inf: number[]; i: number; l: number; r: number}[]; mouth: THREE.Object3D[]; tails: THREE.Object3D[]; /** the stand-in's far tier, one merged mesh (`mergeFigure`) */ merged?: THREE.Mesh | null; /** what reads only up close (brows, lashes, eyes, mouth, catch-lights): off the camera's layer past FINE metres */ fine: THREE.Object3D[]; far: boolean; pack: THREE.Object3D | null; scarf: THREE.Object3D[]; blob: THREE.Object3D | null
   /** what his idle has in his hand (a phone, a paper, a camera) or bounces (a ball): one small mesh, posed after the arms */
-  prop?: THREE.Mesh | null
+  prop?: THREE.Mesh | null; /** a smoker's breath */ puff?: THREE.Sprite | null; /** a thing for an idle he was not dressed with (the player's own cigarette) */ give?: (idle: IdleKind) => void
   /** what he wears and carries over his clothes, one mesh (outfit.ts) */
   worn?: THREE.SkinnedMesh | null; /** his left hand is full; he has a drum on him */ carries?: boolean; drum?: boolean
   /** his light body (`<asset>-lod1.glb`, ~4k triangles) on his own bones, drawn instead of the full one past LOD_BODY metres on a phone */
@@ -342,13 +342,24 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
   // shared small things: the scarf's cloth, a bag, a catch-light, the shadow under the feet
   const accessories=makeAccessories(keep)
+  /** what an idle holds, put on him once: one small shared mesh (not on the body: it is placed at the hand in the world each frame) */
+  const propOf = (h: Human, idle: IdleKind | null | undefined) => {
+    const kind = idle === 'bounce' ? 'ball' : idle ? HOLDS[idle] : undefined; if (!kind || h.prop?.userData.kind === kind) return
+    const mat = kind === 'ball' && h.o.face?.startsWith('bb-') ? props.basket : props.mat[kind]
+    if (h.prop) { h.prop.geometry = props.geo[kind]; h.prop.material = mat }
+    else { h.prop = new THREE.Mesh(props.geo[kind], mat); h.prop.name = 'idle-prop'; h.prop.castShadow = false; h.prop.visible = false; h.prop.scale.setScalar(1 / h.scale); h.root.add(h.prop) }
+    h.prop.userData.kind = kind
+    if (kind === 'cig' && !h.puff) { h.puff = new THREE.Sprite(props.smoke); h.puff.name = 'idle-smoke'; h.puff.visible = false; h.root.add(h.puff) }
+  }
   const tailorOf = createTailor({lite: !!x.lite, keep, mat})
   const geo = {...scarfRing(keep), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
   // what an idle holds (hood/streetWear.ts HOLDS): a mobile, a folded paper, a camera, the mate's ball — shared by everybody
   const props = {
-    geo: {phone: keep(new THREE.BoxGeometry(0.058, 0.118, 0.016)), paper: keep(new THREE.BoxGeometry(0.29, 0.21, 0.008)), camera: keep(new THREE.BoxGeometry(0.13, 0.085, 0.075)), ball: keep(new THREE.IcosahedronGeometry(0.11, 1))},
-    mat: {phone: keep(new THREE.MeshStandardMaterial({color: '#2a2d33', roughness: 0.45})), paper: keep(new THREE.MeshStandardMaterial({color: '#e4ddcc', roughness: 0.95})), camera: keep(new THREE.MeshStandardMaterial({color: '#26262a', roughness: 0.55})), ball: keep(new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: 0.7}))},
+    geo: {phone: keep(new THREE.BoxGeometry(0.058, 0.118, 0.016)), paper: keep(new THREE.BoxGeometry(0.29, 0.21, 0.008)), camera: keep(new THREE.BoxGeometry(0.13, 0.085, 0.075)), ball: keep(new THREE.IcosahedronGeometry(0.11, 1)), cig: keep(cigarette()), bottle: keep(beerBottle())},
+    mat: {phone: keep(new THREE.MeshStandardMaterial({color: '#2a2d33', roughness: 0.45})), paper: keep(new THREE.MeshStandardMaterial({color: '#e4ddcc', roughness: 0.95})), camera: keep(new THREE.MeshStandardMaterial({color: '#26262a', roughness: 0.55})), ball: keep(new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: 0.7})), cig: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.9})), bottle: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.22}))},
+    basket: keep(new THREE.MeshStandardMaterial({color: '#b5602c', roughness: 0.82})),
+    smoke: keep(new THREE.SpriteMaterial({map: typeof document === 'undefined' ? null : keep(puff()), color: '#dfe2e6', transparent: true, opacity: 0.55, depthWrite: false})),
   }
   // Attach the fringe to the animated scarf tail without adding any draws per person.
   const woven = x.streetLight && !x.lite ? (() => {
@@ -460,14 +471,12 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       }) }
     h.asset = a; h.model = model
     if (x.lite && (o.rank ?? 2) > 0) lightBody(h, a, model)
-    h.scale = clamp(o.height / a.height, o.child ? 0.62 : 0.9, o.child ? 1.12 : 1.1)
+    h.scale = clamp(o.height / a.height, o.child ? 0.62 : 0.9, o.child ? 1.12 : o.height > 1.9 ? 1.22 : 1.1)
     h.root.scale.setScalar(h.scale)
     // his build: the same body a little broader or slighter (a street of one body, told apart by more than its shirt)
     if (o.build && Math.abs(o.build - 1) > 0.005) { const bw = clamp(o.build, 0.94, 1.08); model.scale.set(bw, 1, bw) }
     // what his idle holds: one small shared mesh, on him (not on the body: it is placed at the hand in the world each frame)
-    { const kind = o.idle === 'bounce' ? 'ball' : o.idle ? HOLDS[o.idle] : undefined
-      if (kind && !h.prop) { const pm = new THREE.Mesh(props.geo[kind], props.mat[kind]); pm.name = 'idle-prop'; pm.castShadow = false; pm.visible = false; pm.scale.setScalar(1 / h.scale); h.root.add(pm); h.prop = pm }
-      else if (h.prop) h.prop.scale.setScalar(1 / h.scale) }
+    h.give = i => propOf(h, i); propOf(h, o.idle); if (h.prop) h.prop.scale.setScalar(1 / h.scale)
     const tone = o.skin ? new THREE.Color(o.skin) : null
     if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05) }
     const tongues: THREE.Object3D[] = []
@@ -851,6 +860,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           if (h.lod) h.lod.visible = shown && !!h.lodOn }
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
+        if (h.puff && !on) h.puff.visible = false
         const wasFar = h.farOn; h.farOn = false
         // the far body: not the player, not who is spoken to once his own body is here, not somebody sitting; packed into the troupe's one draw
         if (!(on && h.model) && h.dist < 1e8 && (h.dist >= 0 || !h.model) && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > (x.lite ? DOLL_TO + (wasFar ? -1 : 0) : farFrom))) {
@@ -939,8 +949,37 @@ const ARMS = new Set(['hand_on_shoulder', 'hug', 'ruffle_hair', 'put_scarf_on', 
 const GEST_HAND: Partial<Record<Gesture, ShapeName>> = {shoulder: 'laid', ruffle: 'rest', wave: 'open', cheer: 'fist', scarfOn: 'pinch', hug: 'laid', hold: 'hold', held: 'hold', nod: 'rest', laugh: 'loose', kick: 'loose'}
 /** a gesture whose arms are a pose of their own (holds.ts); the others are the clip's */
 const GEST_HOLD: Partial<Record<Gesture, HoldName>> = {open: 'open', point: 'point', shrug: 'shrug', lift: 'lift', thumb: 'thumb', give: 'give', carryKid: 'carryKid', play: 'play'}
+/** where his lips are now, in the body's own frame: under his eyes, carried by his head */
+function lips(rig: Rig, out: THREE.Vector3): THREE.Vector3 {
+  const A = rig.A, k = A.k, eye = A.p.eye_l, head = A.p.head!
+  out.set(0, (eye ? eye.y - head.y : 0.04 * k) - 0.068 * k, (eye ? eye.z - head.z : 0.1 * k) + 0.018 * k)
+  LIP_Q.copy(A.q.head!).invert().premultiply(rig.j.head.q)
+  return out.applyQuaternion(LIP_Q).add(rig.j.head.p)
+}
+const LIP_Q = new THREE.Quaternion()
+/** a cigarette: 9 cm, its filter toward −y and its ember at +y; a little thicker than life, so it reads across a street */
+function cigarette(): THREE.BufferGeometry {
+  return paintedParts([[new THREE.CylinderGeometry(0.0055, 0.0055, 0.062, 7).translate(0, 0.008, 0), '#f1efe9'], [new THREE.CylinderGeometry(0.0057, 0.0057, 0.026, 7).translate(0, -0.036, 0), '#c98a55'], [new THREE.SphereGeometry(0.0062, 7, 5).translate(0, 0.04, 0), '#ff6a2a']])
+}
+/** a bottle of SUNNY (lib/life/products.ts) in the fist: brown glass, its blue label, a pale cap; the neck toward +y */
+function beerBottle(): THREE.BufferGeometry {
+  const v = (x: number, y: number) => new THREE.Vector2(x, y)
+  return paintedParts([[new THREE.LatheGeometry([v(0, -0.09), v(0.029, -0.09), v(0.031, -0.083), v(0.031, 0.03), v(0.026, 0.055), v(0.0135, 0.085), v(0.0125, 0.135), v(0.014, 0.137), v(0.014, 0.143), v(0, 0.143)], 12), '#4a2612'], [new THREE.CylinderGeometry(0.0316, 0.0316, 0.066, 12, 1, true).translate(0, -0.03, 0), '#2f6fb0'], [new THREE.CylinderGeometry(0.0319, 0.0319, 0.02, 12, 1, true).translate(0, -0.026, 0), '#f4efe4']])
+}
+function paintedParts(list: readonly (readonly [THREE.BufferGeometry, string])[]): THREE.BufferGeometry {
+  const gs = list.map(([g, c]) => { const n = g.attributes.position!.count, col = new THREE.Color(c), a = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.toArray(a, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g })
+  const out = mergeGeometries(gs) ?? gs[0]!; for (const g of gs) if (g !== out) g.dispose(); return out
+}
+/** a soft round of breath */
+function puff(): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')
+  if (g) for (const [x, y, r, a] of [[30, 34, 27, .7], [22, 28, 16, .4], [42, 26, 15, .4]] as const) { const k = g.createRadialGradient(x, y, 0, x, y, r); k.addColorStop(0, `rgba(255,255,255,${a})`); k.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = k; g.fillRect(0, 0, 64, 64) }
+  return new THREE.CanvasTexture(c)
+}
 /** where an idle's hands are */
-const IDLE_HOLD: Partial<Record<IdleKind, HoldName>> = {loose: 'clasp', hip: 'hip', crossed: 'crossed', pockets: 'pockets', behind: 'behind', phone: 'phone', paper: 'paper', count: 'count', bounce: 'bounce', camera: 'camera', watch: 'watch', drum: 'slap'}
+const IDLE_HOLD: Partial<Record<IdleKind, HoldName>> = {loose: 'clasp', hip: 'hip', crossed: 'crossed', pockets: 'pockets', behind: 'behind', phone: 'phone', paper: 'paper', count: 'count', bounce: 'bounce', camera: 'camera', watch: 'watch', drum: 'slap', smoke: 'smoke', beer: 'beer'}
+/** a drag or a mouthful: every so many seconds, for a part of them */
+const SIP: Record<'smoke' | 'beer', readonly [number, number]> = {smoke: [10, 0.24], beer: [16, 0.2]}
 /** how far down an idle looks (radians of the head) */
 const IDLE_DOWN: Partial<Record<IdleKind, number>> = {phone: 0.42, paper: 0.34, count: 0.45, drum: 0.12, bounce: 0.3, pockets: 0.04}
 
@@ -1249,7 +1288,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     let holdW = 1
     if (hold) {
       HOLD_IN.t = tb; HOLD_IN.phase = phase0; HOLD_IN.seed = S.seed; HOLD_IN.g = S.gT; HOLD_IN.yaw = st.gestureYaw ?? 0; HOLD_IN.drum = !!h.drum
-      HOLD_IN.beat = hold === 'watch' ? idleBeat(tb, phase0, 9, 0.22) : hold === 'camera' ? idleBeat(tb, phase0, 12, 0.28) : 1
+      HOLD_IN.beat = hold === 'watch' ? idleBeat(tb, phase0, 9, 0.22) : hold === 'camera' ? idleBeat(tb, phase0, 12, 0.28) : hold === 'smoke' || hold === 'beer' ? idleBeat(tb, phase0, ...SIP[hold]) : 1
       layHold(HOLD, hold, rig.A, HOLD_IN); if (hold === 'shrug') holdW = ov?.ik ? ov.ik / 0.6 : 0
     }
     // a lens that waits for his eyes moves the whole body to it, once he stands and before his hands reach (acts/face.ts)
@@ -1283,15 +1322,26 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
 
   for (let i = 0; i < h.mem.length; i++) { const m = h.mem[i]!; m.last.copy(m.b.quaternion) }
 
+  if (idleK && idleK !== h.o.idle && HOLDS[idleK]) h.give?.(idleK)
   /* what his idle holds, in the hand that holds it, turned to his face (the ball drops from the hand to the ground and back) */
   if (h.prop) {
-    const kind = idleK === 'bounce' ? 'ball' : idleK ? HOLDS[idleK] : undefined, w = h.arms ? Math.min(h.arms.r.w, kind === 'ball' || kind === 'phone' ? 1 : h.arms.l.w) : 0
+    const kind = idleK === 'bounce' ? 'ball' : idleK ? HOLDS[idleK] : undefined, w = h.arms ? Math.min(h.arms.r.w, kind === 'ball' || kind === 'phone' || kind === 'cig' || kind === 'bottle' ? 1 : h.arms.l.w) : 0
     const on = !!kind && !!rig && still > 0.6 && w > 0.75
     h.prop.visible = on
     if (on && rig) {
       const P = h.prop, bw = h.model.scale, J = rig.j.hand_r
-      palmOf(rig, 'r', v1, kind === 'ball' ? 0.9 : 1.05)
-      if (kind === 'phone') {
+      palmOf(rig, 'r', v1, kind === 'ball' ? 0.9 : kind === 'bottle' ? 0.72 : 1.05)
+      if (kind === 'cig' || kind === 'bottle') {
+        // the cigarette crosses the fingers and points away from the palm; the bottle stands in the fist, its neck by the thumb
+        q2.copy(J.q).multiply(q1.copy(rig.A.q.hand_r!).invert()); v2.copy(rig.A.palm.r).applyQuaternion(q2); AT.copy(rig.A.point.r).applyQuaternion(q2)
+        POLE.crossVectors(AT, v2).normalize(); AT.crossVectors(v2, POLE).normalize()
+        if (kind === 'cig') { v1.addScaledVector(AT, 0.06 * rig.A.k).addScaledVector(v2, 0.005); P.quaternion.setFromRotationMatrix(M4.makeBasis(POLE, v2.negate(), AT)) }
+        else { v1.addScaledVector(v2, 0.03 * rig.A.k); P.quaternion.setFromRotationMatrix(M4.makeBasis(AT, POLE, v2)) }
+        // at his lips: the filter, or the neck, is turned to his mouth, whatever the hand is doing
+        const b = idleBeat(tb, phase0, ...SIP[kind === 'cig' ? 'smoke' : 'beer'])
+        if (b > 0.01) { lips(rig, AT); v2.subVectors(AT, v1).normalize(); if (kind === 'cig') { v1.lerp(v2.clone().multiplyScalar(-0.046 * rig.A.k).add(AT), smooth(0.7, 1, b)); v2.negate() }
+          P.quaternion.slerp(q1.setFromUnitVectors(UP_Y, v2), b) }
+      } else if (kind === 'phone') {
         // it lies along the fingers, its face the way the palm faces
         q2.copy(J.q).multiply(q1.copy(rig.A.q.hand_r!).invert()); v2.copy(rig.A.palm.r).applyQuaternion(q2); AT.copy(rig.A.point.r).applyQuaternion(q2)
         v1.addScaledVector(v2, 0.026 * rig.A.k); POLE.crossVectors(AT, v2).normalize(); AT.crossVectors(v2, POLE)
@@ -1299,8 +1349,12 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       } else if (kind === 'ball') { const f = (tb * 1.5 + phase0) % 1, top = v1.y - 0.13 / sc, gy = 0.11 / sc; v1.y = gy + (top - gy) * Math.abs(Math.cos(f * Math.PI)) }
       else { palmOf(rig, 'l', v2, 1.05); v1.lerp(v2, 0.5); if (kind === 'paper') v1.y += 0.05 / sc }
       P.position.copy(v1.multiply(bw))
-      if (kind !== 'ball' && kind !== 'phone') { v2.copy(rig.j.head.p); v2.y += 0.08 * rig.A.k; M4.lookAt(v2, v1, UP_Y); P.quaternion.setFromRotationMatrix(M4) }
+      if (kind !== 'ball' && kind !== 'phone' && kind !== 'cig' && kind !== 'bottle') { v2.copy(rig.j.head.p); v2.y += 0.08 * rig.A.k; M4.lookAt(v2, v1, UP_Y); P.quaternion.setFromRotationMatrix(M4) }
     }
+    // the breath he lets out after the drag: one soft puff from the lips, forward and up, gone in three seconds
+    if (h.puff) { const f = (tb / SIP.smoke[0] + phase0) % 1, u = (f - SIP.smoke[1]) * SIP.smoke[0] / 3, out = on && h.dist < 18 && u > 0 && u < 1
+      h.puff.visible = !!out
+      if (out && rig) { lips(rig, v2); h.puff.position.set(v2.x, v2.y + u * 0.22 * rig.A.k, v2.z + (0.05 + u * 0.36) * rig.A.k).multiply(h.model.scale); h.puff.scale.setScalar((0.07 + u * 0.3) * Math.sin(Math.PI * Math.min(1, 0.15 + u * 0.85)) + 0.001) } }
   }
 
   /* the face: a feeling eased in, a blink, the lips of the line being said */
@@ -1387,7 +1441,9 @@ export function headScale(o: {child?: boolean; height: number}, measured: {frac:
   const id = measured.id, want = o.child ? childHeadFrac(o.height) : id === 'teen' || id.includes('ofir') || id.includes('friend') || id.includes('amit') || id.includes('efi') ? HEAD_FRAC.teen
     : /grandmother|mother|rachel|neighbour|keren/.test(id) ? HEAD_FRAC.woman : /grandfather|kiosk/.test(id) ? HEAD_FRAC.elder : HEAD_FRAC.man
   // a bigger head also stands taller by about its own growth: 3% over the plain ratio lands inside the tolerance
-  return clamp(want / measured.frac * (o.child ? 1.03 : 1.01), 0.97, 1.32)
+  // and past a metre ninety a man grows in his legs and arms, not in his head
+  const tall = !o.child && o.height > 1.9 ? Math.pow(1.86 / o.height, 0.8) : 1
+  return clamp(want * tall / measured.frac * (o.child ? 1.03 : 1.01), tall < 1 ? 0.86 : 0.97, 1.32)
 }
 const HEAD_MEASURE = new Map<string, {frac: number; id: string} | null>()
 /** a body's own head, measured once in its bind pose: 2 × (skull top − eye line) over its standing height */

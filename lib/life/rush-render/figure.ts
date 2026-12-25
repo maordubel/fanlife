@@ -22,6 +22,8 @@ const IDLE_ARM: Partial<Record<IdleKind, readonly [ArmPose | null, ArmPose | nul
   hip: [[0.15, -0.62, -1.7], null, 0, 0],
   phone: [null, [-0.55, -0.2, -1.8], 0.8, 0.35],
   paper: [[-0.55, 0.18, -1.35], [-0.55, -0.18, -1.35], 0.7, 0.3],
+  smoke: [null, [-0.25, -0.25, -1.2], 0.6, 0],
+  beer: [null, [-0.35, -0.15, -1.5], 1, 0],
   camera: [[-0.55, 0.18, -1.35], [-0.55, -0.18, -1.35], 0.7, 0],
 }
 /** ease a shoulder and its elbow towards an idle pose by `w` */

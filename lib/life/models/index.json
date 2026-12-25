@@ -57,6 +57,7 @@
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
     "lib/life/hood/pets.ts",
+    "lib/life/outdoorAds.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/look/petBody.ts",
     "lib/life/rush-render/look/pets.ts"
@@ -2492,15 +2493,15 @@
    "file": "/life/bloomfield/inside-seats.glb",
    "phone": null,
    "far": null,
-   "kb": 1330,
+   "kb": 1424,
    "phoneKb": null,
-   "tris": 71738,
+   "tris": 76518,
    "farTris": null,
    "draws": 11,
    "size": [
-    162.08,
-    39.85,
-    159.6
+    181,
+    45.82,
+    275.23
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -2527,15 +2528,15 @@
    "file": "/life/bloomfield/inside-terrace.glb",
    "phone": null,
    "far": null,
-   "kb": 1047,
+   "kb": 1103,
    "phoneKb": null,
-   "tris": 59740,
+   "tris": 62322,
    "farTris": null,
    "draws": 16,
    "size": [
-    165.67,
-    40.07,
-    159.6
+    184.58,
+    45.82,
+    275.23
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -2559,7 +2560,7 @@
    "file": "/life/bloomfield/matchday.glb",
    "phone": null,
    "far": null,
-   "kb": 230,
+   "kb": 234,
    "phoneKb": null,
    "tris": 16322,
    "farTris": null,
@@ -2638,9 +2639,9 @@
    "file": "/life/bloomfield/outside.glb",
    "phone": null,
    "far": null,
-   "kb": 845,
+   "kb": 852,
    "phoneKb": null,
-   "tris": 45964,
+   "tris": 46062,
    "farTris": null,
    "draws": 16,
    "size": [
@@ -10330,6 +10331,7 @@
     "lib/life/hood/soundScene.ts",
     "lib/life/hood/story/script/cards.ts",
     "lib/life/hood/story/script/chapters-late.ts",
+    "lib/life/outdoorAds.ts",
     "lib/life/runtime/audio.ts",
     "lib/life/rush-render/cine/ground.ts",
     "lib/life/rush-render/look/roomKit.ts",
@@ -10473,6 +10475,7 @@
     "lib/life/hood/story/drama/great.ts",
     "lib/life/hood/story/drama/index.ts",
     "lib/life/hood/story/drama/love.ts",
+    "lib/life/hood/story/drama/rebel.ts",
     "lib/life/hood/story/drama/restore.ts",
     "lib/life/hood/story/drama/types.ts",
     "lib/life/hood/story/drama/worker-adult.ts",
@@ -10637,6 +10640,8 @@
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/era.ts",
+    "lib/life/hood/story/drama/checkins.ts",
+    "lib/life/hood/story/drama/rebel.ts",
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/ultras.ts",

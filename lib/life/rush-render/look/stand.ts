@@ -18,6 +18,8 @@ import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {loadRoomKit, type RoomKit} from './roomKit'
 import {layFloor} from './roomKit'
+import {outdoorPaper, outdoorQuads, upright} from './outdoorPrint'
+import {boardAds, PRINTED_FROM} from '@/lib/life/outdoorAds'
 import {FRONT, GANGWAY, farY, farZ, rowY, rowZ, type StandPlan} from '@/lib/life/hood/places/stand'
 
 export type StandCtx = {
@@ -172,6 +174,13 @@ export function dressStand(c: StandCtx): StandDress {
   const nb = Math.floor(gl / 6), boards = new THREE.InstancedMesh(box, keep(std('#ffffff', {roughness: 0.5})), nb * 2)
   for (let k = 0; k < nb; k++) for (const [j, z] of [g.z1 + 2.2, g.z0 - 2.2].entries()) { m4.makeScale(5.8, 0.9, 0.1).setPosition(g.x0 + 3 + k * 6, g.y + 0.5, z); boards.setMatrixAt(k * 2 + j, m4); boards.setColorAt(k * 2 + j, col.set(shirts[(k + j) % shirts.length]!)) }
   scene.add(boards)
+  // our own products on the faces that look at the grass (lib/life/outdoorAds.ts): painted until 2000, printed after
+  const adYear = () => c.calendar?.() ?? 2010, adGeo = (year: number) => { const ads = boardAds(year)
+    return keep(outdoorQuads(Array.from({length: nb}, (_, k) => [[g.z0 - 2.15, 0], [g.z1 + 2.15, Math.PI]].map(([z, face], j) => upright(ads[(k * 3 + j * 5) % ads.length]!, g.x0 + 3 + k * 6, g.y + 0.06, z!, face!, 5.7, 0.88))).flat(), 0.012)) }
+  let adOld = adYear() < PRINTED_FROM; const pitchAds = new THREE.Mesh(adGeo(adYear()), outdoorPaper({lite, ink: (c.pilotClub ?? '') === 'hapoel-tel-aviv' ? null : shirts[0]!, keep, alive: () => !adsGone, shown: () => { pitchAds.visible = true }}))
+  let adsGone = false; keep({dispose: () => { adsGone = true }})
+  pitchAds.name = 'pitch-ads'; pitchAds.visible = false; scene.add(pitchAds)
+  const reprint = (year: number | null) => { const old = (year ?? 2010) < PRINTED_FROM; if (old !== adOld) { adOld = old; pitchAds.geometry = adGeo(year ?? 2010) } }
   for(const mesh of scene.children.slice(firstPitchMesh)) field.add(mesh)
   // Rotate around midfield, then bring the near goal line to the old touchline.
   // Leave the pitch simulation, replay coordinates and net impact tests in metres.
@@ -199,7 +208,7 @@ export function dressStand(c: StandCtx): StandDress {
       tunnelEnd()
       orient(c.standView?.()==='ultras')
       billow(t, roar ?? 0, ball)
-      const yr = calendar()
+      const yr = calendar(); reprint(yr)
       // the inside and the street share the map: beside the ground, or before its wall away from the gate, there is no inside
       const inSet = eyeZ === undefined || (eyeZ < p.wallZ ? Math.abs(eyeX) < p.terrace.x1 + 4 : eyeZ < p.wallZ + STAND_SEEN && Math.abs(eyeX) < p.gate.w / 2 + 5)
       // the ground's inside is deeper than its outline: from the street behind the far stand its people hung in the air over the road

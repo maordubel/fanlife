@@ -8,7 +8,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 PLAN = json.loads((HERE.parents[3] / 'lib/life/hood/bloomfield/plan.json').read_text())
 T = PLAN['trim']; TS = T['size']; TT = T['tall']; BAND = T['bands']; K = PLAN['bank']; GRASS = PLAN['own']['y']
 CON, OLD, PALE = (.62, .565, .475), (.49, .445, .37), (.80, .77, .71)                          # weathered grey-beige; PALE is the worn edge of a stair
-SEAT, NAVY, ROYAL = (.40, .49, .60), (.055, .095, .20), (.03, .10, .50)     # grey-blue, the east front's dark band, the west block
+SEAT, ROYAL, PURPLE = (.40, .435, .475), (.03, .11, .46), (.050, .036, .17)     # overcast grey (the walk round the grass, c. 2010), the west block: blue below, violet above
+OCHRE = (.74,.42,.17)                                                                     # the painted edge of the seats' stairs: seen orange to yellow; kept on the orange side (no yellow on this club's ground)
 STRIP, RED, WHITE, BLUE, STEEL, SLATE, CREAM, BRICK = (.40, .17, .15), (.52, .05, .055), (.90, .90, .88), (.08, .27, .50), (.50, .52, .53), (.10, .115, .135), (.90, .83, .69), (.47, .060, .042)
 
 
@@ -149,21 +150,21 @@ def build(G, era='seats', outside=True, coarse=1, pave=True):
         q = lambda d0, y_0, d1, y_1, band, col, f, da=None, **kw: M.quad(P(a, d0, y_0), P(b, d0, y_0), P(b, d1, y_1), P(a, d1, y_1), band, col, f, u=w, u0=u0, **kw)
         if notch: continue
         # the bank: a tread and a riser a row, cut by the rim's own line
-        n = math.ceil(max(Da, Db) / dp - .02); seat = ROYAL if vip else SEAT
+        n = math.ceil(max(Da, Db) / dp - .02); seat = ROYAL if vip else SEAT; n = min(n, round(BOX / dp)) if vip and not bare else n
         r = 0
         while r < n:
             c = min(coarse, n - r); d0, d1, y = r * dp, (r + c) * dp, y0 + r * rs; ia, ib, oa, ob = min(d0, Da), min(d0, Db), min(d1, Da), min(d1, Db); depth = d0 + dp / 2
             open_ = (vom or jamb) and d0 < PLAN['vom']['depth'] - .01
             if not open_:
-                put('con'); t = tint(BRICK if bare and stair else CS if stair else CT, .06); ri = tint(BRICK, .12) if bare and (stair or r in bands) else tuple(k * .92 for k in t)
+                put('con'); t = tint(BRICK if bare and stair else tuple(o * .62 + c_ * .38 for o, c_ in zip(OCHRE, CS)) if stair else CT, .06); ri = tint(BRICK, .12) if bare and (stair or r in bands) else tuple(k * .92 for k in t)
                 if coarse == 1:
                     M.quad(P(a, ia, y), P(b, ib, y), P(b, ob, y), P(a, oa, y), 'step', t, up, u=w, u0=u0)
                     if d1 < max(Da, Db): M.quad(P(a, oa, y), P(b, ob, y), P(b, ob, y + rs), P(a, oa, y + rs), 'riser', foot(ri, .5 if bare else .7), inn, u=w, u0=u0)
                 else: M.quad(P(a, ia, y), P(b, ib, y), P(b, ob, y + (ob - ib) / dp * rs), P(a, oa, y + (oa - ia) / dp * rs), 'step', t, up, u=w, u0=u0)
                 if stair and coarse == 1 and min(Da, Db) > d1:                                   # the half step, its edge pale
-                    M.quad(P(a, d1 - .4, y + rs / 2), P(b, d1 - .4, y + rs / 2), P(b, d1, y + rs / 2), P(a, d1, y + rs / 2), 'step', BRICK if bare else PALE, up, u=w, v=(0, .5)); M.quad(P(a, d1 - .4, y), P(b, d1 - .4, y), P(b, d1 - .4, y + rs / 2), P(a, d1 - .4, y + rs / 2), 'riser', BRICK if bare else CON, inn, u=w, v=(0, .5))
+                    M.quad(P(a, d1 - .4, y + rs / 2), P(b, d1 - .4, y + rs / 2), P(b, d1, y + rs / 2), P(a, d1, y + rs / 2), 'step', BRICK if bare else OCHRE, up, u=w, v=(0, .5)); M.quad(P(a, d1 - .4, y), P(b, d1 - .4, y), P(b, d1 - .4, y + rs / 2), P(a, d1 - .4, y + rs / 2), 'riser', BRICK if bare else tuple(k * .8 for k in OCHRE), inn, u=w, v=(0, .5))
                 if not bare and not stair and min(Da, Db) > d0 + dp * .8 and coarse == 1:                      # the row of seats: the pan, then the back, unrolled
-                    put('seats'); g = .04; e = tint(seat, .1); s0, s1, s2 = d1 - .46, d1 - .10, d1 - .04
+                    put('seats'); g = .04; e = tint(PURPLE if vip and r >= 6 else seat, .1); s0, s1, s2 = d1 - .46, d1 - .10, d1 - .04
                     ga, gb = a + g, b - g; k = lambda s, d, yy: P(s, d, y + yy)
                     M.quad(k(ga, s0, .42), k(gb, s0, .42), k(gb, s1, .38), k(ga, s1, .38), 'seat', e, up, u=w - 2 * g, u0=u0, v=(0, .46))
                     M.quad(k(ga, s1, .38), k(gb, s1, .38), k(gb, s2, .80), k(ga, s2, .80), 'seat', e, inn, u=w - 2 * g, u0=u0, v=(.46, 1))
@@ -186,7 +187,7 @@ def build(G, era='seats', outside=True, coarse=1, pave=True):
         through = tun or (vom and vom[2])
         ai = K['aisle']; fw = .3; ra, rb = max(0, Fa - ai - fw), max(0, Fb - ai - fw); nr = 0 if through else int(round(min(ra, rb) / dp + .2))
         if not through: q(-ai, y0, 0, y0, 'step', tint(CT), up)
-        front = NAVY if side == 'east' else ROYAL if side == 'west' else SEAT; dug = side == 'west' and any(p[0] < z < p[1] for p in PLAN['west']['dugouts'])
+        front = ROYAL if side == 'west' else SEAT; dug = side == 'west' and any(p[0] < z < p[1] for p in PLAN['west']['dugouts'])
         if dug: nr = min(nr, 1)
         for r in range(nr):
             e0 = -ai - r * dp; y = y0 - (r + 1) * rs; last = r == nr - 1; e1a, e1b = (-Fa + fw, -Fb + fw) if last else (e0 - dp, e0 - dp)
@@ -217,14 +218,15 @@ def build(G, era='seats', outside=True, coarse=1, pave=True):
         put('rim'); M.quad(P(a, Da + .3, ya - 1.1), P(b, Db + .3, yb - 1.1), P(b, Db + .3, yb + h), P(a, Da + .3, ya + h), 'wall', CON, -inn, u=w, u0=u0)
         cor = (side == 'south' and x < -36) or (side == 'west' and z > 0)
         roofed = not bare and side == 'west' and -52 < z < 52                                      # (from 1993 the roof's own back stands here; the terrace GLB keeps its fence)
-        if not roofed: (meshed if bare else fence)(M, G, zone, a, b, Da + .15, Db + .15, ya + h, yb + h, side, x, cor, tint)
+        if not roofed: (meshed if bare else fence)(M, G, zone, a, b, Da + .15, Db + .15, ya + h, yb + h, side, x, cor or not outside, tint)
         if bare and not through: pitch_fence(M, G, zone, a, b, Fa, Fb)
     if outside:
         import under; under.build(M, G, tint, zone=lambda s: G.own(s) + '-u', pave=pave); under.house(M, G, tint)
     if bare: press(M, G, tint); roof(M, tint); masts(M, old=True)
-    else: notch_(M, G); roof(M, tint); benches(M); masts(M)
-    board(M)
+    else: notch_(M, G); awning(M); roof(M, tint); boxes(M, G); benches(M); masts(M)
+    board(M, bare)
     for w in ('family', 'ultras'): own_end(M, G, w, tint, bare)
+    if not outside: hung(M, era, tint); police(M, tint); jaffa(M)
     trees(M, 1.7 if bare else 1)
     return M
 
@@ -249,7 +251,7 @@ def meshed(M, G, zone, a, b, da, db, ya, yb, side, x, bare, tint):
         if i < k: M.bar(P(s, d, y - .3), P(s, d, y + H), .085, C)
     for y in (.06, H - .04): M.bar(P(a, da, ya + y), P(b, db, yb + y), .05, C)
     M.layer = f'{zone}.mesh'; M.quad(P(a, da, ya), P(b, db, yb), P(b, db, yb + H), P(a, da, ya + H), 'mesh', (.30, .05, .03), inn)
-    if int(a // 13) % 3 == 1: M.layer = f'{zone}.boards'; [M.quad(P(a, da + e, ya + 1.45), P(b, db + e, yb + 1.45), P(b, db + e, yb + 2.4), P(a, da + e, ya + 2.4), 'panel', tint((.80, .78, .72), .05), f) for e, f in ((-.07, inn), (.07, -inn))]
+    if bare is not True and int(a // 13) % 3 == 1: M.layer = f'{zone}.boards'; [M.quad(P(a, da + e, ya + 1.45), P(b, db + e, yb + 1.45), P(b, db + e, yb + 2.4), P(a, da + e, ya + 2.4), 'panel', tint((.80, .78, .72), .05), f) for e, f in ((-.07, inn), (.07, -inn))]
 
 
 def pitch_fence(M, G, zone, a, b, Fa, Fb):
@@ -290,9 +292,93 @@ def notch_(M, G):
         M.layer = 'east.fence'; M.bar(P(s, 0, y0 + 1.6), P(s, D, rim_y(D) + 1.6), .05)
         for i in range(8): e = D * i / 7; M.bar(P(s, e, y0 + e / 2 + .6), P(s, e, y0 + e / 2 + 1.6), .05)
         M.layer = 'east.con'
-    c = PLAN['notch']['canopy']; M.layer = 'canopy.con'; y = c['y']; C = [(c['x0'], c['z0']), (c['x0'], c['z1']), (c['x1'], c['z1']), (c['x1'], c['z0'])]; q = [v3((p[0], y + (.0 if i < 2 else .5), p[1])) for i, p in enumerate(C)]
-    M.quad(*q, 'roof', WHITE, up); M.quad(*[p - v3((0, .08, 0)) for p in q], 'roof', OLD, (0, -1, 0)); M.quad(q[0], q[1], q[1] - v3((0, .45, 0)), q[0] - v3((0, .45, 0)), 'paint', ROYAL, (-1, 0, 0))
-    for p in q: M.bar(p, (p[0], y0 + .1, p[2]), .12, WHITE)
+
+
+BOX = 10.8
+
+
+def awning(M):
+    """the players' way out: a blue awning on hoops from the grass to the wall, its edge in scallops with a white hem, white
+    sheets down its sides, the wall at its end with the boards on it (the walk round the grass, c. 2010)"""
+    A = PLAN['tunnelTop']['awning']; z0, h, y0, up_ = A['z'], A['half'], A['eaves'], A['rise']; n = 8; BLU, HEM, SHEET = (.022, .055, .22), (.85, .85, .82), (.74, .71, .62); M.layer = 'canopy.con'
+    arc = lambda k, r=1.0: (z0 - h * r * math.cos(math.pi * k / n), y0 + A['side'] + (up_ - A['side']) * r * math.sin(math.pi * k / n)); bays = np.linspace(A['x0'], A['x1'], 5)
+    for i, (a, b) in enumerate(zip(bays, bays[1:])):
+        for k in range(n):
+            (p, q), (r, t) = arc(k), arc(k + 1); o = v3((0, (q + t) / 2 - y0 + .3, (p + r) / 2 - z0)); c = tuple(v * (1.12 if i % 2 else .92) for v in BLU); d = .05 * math.sin(math.pi * (k + .5) / n)
+            M.quad((a, q, p), (b, q - d, p), (b, t - d, r), (a, t, r), 'paint', c, o); M.quad((a, q - .02, p), (b, q - d - .02, p), (b, t - d - .02, r), (a, t - .02, r), 'paint', tuple(v * .5 for v in BLU), -o)
+        for sg in (-1, 1):
+            z = z0 + sg * h; m = 5; [M.quad((a, y0, z), (b, y0, z), (b, y0 + A['side'], z), (a, y0 + A['side'], z), 'paint', tuple(v * (1.12 if i % 2 else .92) for v in BLU), (0, 0, f)) for f in (1, -1)]
+            for j in range(m):                                                                      # the scallops: two slopes to each, a white hem under
+                x_ = [a + (b - a) * (j + f) / m for f in (0, .28, .72, 1)]; y_ = [y0 - .10, y0 - .30, y0 - .30, y0 - .10]
+                for f in (1, -1):
+                    for u in range(3): M.quad((x_[u], y_[u], z), (x_[u + 1], y_[u + 1], z), (x_[u + 1], y0 + .02, z), (x_[u], y0 + .02, z), 'paint', BLU, (0, 0, f)); M.quad((x_[u], y_[u] - .045, z + sg * .006 * f), (x_[u + 1], y_[u + 1] - .045, z + sg * .006 * f), (x_[u + 1], y_[u + 1] + .01, z + sg * .006 * f), (x_[u], y_[u] + .01, z + sg * .006 * f), 'paint', HEM, (0, 0, f))
+            if i: [M.quad((a + .05, .15, z - sg * .04), (b - .05, .22, z - sg * .04), (b - .05, y0 - .02, z - sg * .04), (a + .05, y0 - .02, z - sg * .04), 'panel', SHEET, (0, 0, f)) for f in (1, -1)]
+            else: M.bar((a, 1.0, z), (b, 1.0, z), .05); M.bar((a, .5, z), (b, .5, z), .04)
+    for x in bays:                                                                                  # the hoops
+        for sg in (-1, 1): M.bar((x, 0, z0 + sg * h), (x, y0, z0 + sg * h), .07)
+        for k in range(n): (p, q), (r, t) = arc(k, .965), arc(k + 1, .965); M.bar((x + .05, q - .04, p), (x + .05, t - .04, r), .06)
+    x = A['x0'] - .01                                                                               # the front: cloth to the top of the hoop, the scallops under it
+    for k in range(n): (p, q), (r, t) = arc(k), arc(k + 1); M.quad((x, y0 - .02, p), (x, y0 - .02, r), (x, t, r), (x, q, p), 'paint', BLU, (-1, 0, 0))
+    for k in range(6): a, b = z0 - h + 2 * h * k / 6, z0 - h + 2 * h * (k + 1) / 6; m = (a + b) / 2; M.quad((x, y0 - .12, a), (x, y0 - .32, m - .1), (x, y0 - .32, m + .1), (x, y0 - .12, b), 'paint', BLU, (-1, 0, 0)); M.quad((x, y0 - .12, a), (x, y0 - .12, b), (x, y0, b), (x, y0, a), 'paint', BLU, (-1, 0, 0)); M.bar((x - .01, y0 - .33, m - .1), (x - .01, y0 - .33, m + .1), .03, HEM); M.bar((x - .01, y0 - .12, a), (x - .01, y0 - .33, m - .1), .03, HEM); M.bar((x - .01, y0 - .33, m + .1), (x - .01, y0 - .12, b), .03, HEM)
+    t = PLAN['tunnelTop']; z = t['z']; bx = t['board'][0] + .08                                       # the wall at its end: white sheets, a dark way through
+    for a, b in ((z[0], z0 - h), (z0 + h, z[1])): M.quad((bx, .2, a), (bx, .2, b), (bx, t['board'][1], b), (bx, t['board'][1], a), 'panel', SHEET, (-1, 0, 0))
+    M.quad((bx, .2, z0 - h), (bx, .2, z0 + h), (bx, t['board'][1], z0 + h), (bx, t['board'][1], z0 - h), 'paint', (.03, .03, .035), (-1, 0, 0))
+    c, fw, u, v = v3((bx - .35, 3.0, z[0] - .15)), norm(v3((-1, .55, -.35))), v3((0, 0, 0)), None; u = norm(np.cross(fw, (0, 1, 0))); v = np.cross(u, fw); ring = [c + (u * math.cos(k * math.pi / 5) + v * math.sin(k * math.pi / 5)) * .42 for k in range(10)]   # the dish of the television crew
+    for k in range(10): [M.quad(c - fw * .1, ring[k], ring[(k + 1) % 10], c - fw * .1 + v * .001, 'paint', (.70, .71, .72), f) for f in (fw, -fw)]
+    M.bar(c - fw * .1, c + fw * .35, .03); M.bar(c - fw * .1, (bx, 2.4, z[0] - .1), .06)
+
+
+def boxes(M, G):
+    """the glazed boxes across the top of the west block: two dark bands of glass between white ones, under the roof"""
+    l = G.l; z0, z1 = PLAN['west']['vip']; zs = np.linspace(z0 + .2, z1 - .2, 9); P = lambda z, d, y: (lambda q: v3((q[0], y, z)))(l.pt(l.near(-49.6, z), d, 0)); inn, up = (1, 0, 0), (0, 1, 0); M.layer = 'west.con'
+    y0 = K['y'] + BOX / K['depth'] * K['riser']; rows = ((y0 - .1, y0 + .9, 0), (y0 + .9, y0 + 2.3, 1), (y0 + 2.3, y0 + 2.75, 0), (y0 + 2.75, y0 + 4.15, 1), (y0 + 4.15, y0 + 4.7, 0))
+    for a, b in zip(zs, zs[1:]):
+        for lo, hi, glass in rows:
+            d = BOX + (.22 if glass else 0); M.quad(P(a, d, lo), P(b, d, lo), P(b, d, hi), P(a, d, hi), 'paint' if glass else 'panel', (.030, .036, .045) if glass else (.74, .75, .75), inn)
+            if glass: M.bar(P(a, BOX + .1, lo), P(a, BOX + .1, hi), .1, (.66, .67, .68))
+        M.quad(P(a, BOX, rows[-1][1]), P(b, BOX, rows[-1][1]), P(b, 15.4, rows[-1][1]), P(a, 15.4, rows[-1][1]), 'panel', (.5, .5, .5), up)
+    for z, f in ((zs[0], -1), (zs[-1], 1)): M.quad(P(z, BOX, y0 - .1), P(z, 15.4, y0 + 1.5), P(z, 15.4, rows[-1][1]), P(z, BOX, rows[-1][1]), 'panel', (.62, .63, .63), (0, 0, f))
+
+
+def hung(M, era, tint):
+    """the boards' own bodies: a sheet and its back, an edge of steel, legs where nothing else holds them. The poster on the
+    face is the game's (boards.json, look/outdoorPrint.ts), three centimetres in front"""
+    for b in json.loads((HERE.parents[3] / 'lib/life/hood/bloomfield/boards.json').read_text())[era]:
+        if b['ad'] == 'awning': continue
+        p = [v3(q) for q in b['p']]; n = norm(np.cross(p[1] - p[0], p[3] - p[0])); n = n if np.dot(n, (-p[0][0], 0, -p[0][2])) > 0 else -n; M.layer = {'board': 'board.steel'}.get(b['zone'], b['zone'] + '.boards'); q = [x - n * .03 for x in p]
+        M.quad(*q, 'panel', tint((.62, .61, .58), .04), n); M.quad(*[x - n * .05 for x in q], 'panel', tint((.34, .35, .36), .06), -n)
+        for i in range(4): M.bar(q[i] - n * .025, q[(i + 1) % 4] - n * .025, .07, (.42, .43, .44))
+        if b['ad'] in ('tunnel', 'oval', 'name'):
+            for t in np.linspace(.06, .94, 5): f = p[0] + (p[1] - p[0]) * t - n * .14; g = p[3] + (p[2] - p[3]) * t - n * .14; M.bar(f - v3((0, 1.6, 0)), g, .08); M.bar(f - v3((0, .3, 0)) - n * 1.1, g - v3((0, .3, 0)), .05)
+
+
+def police(M, tint):
+    """over the north rim, east of the halfway line: the long pale building with a square tower and a red and white lattice mast
+    (the walk round the grass, frames 55 to 62: by bearing, its distance a judgement)"""
+    M.layer = 'trees.con'; W = (.66, .56, .42); X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1); z = -118; M.box((41, 7.6, z - 7), (21, 7.6, 7), (X, Y, Z), 'wall', W, skip=(3,)); M.box((41, 15.4, z - 7), (21.3, .35, 7.3), (X, Y, Z), 'paint', PALE); M.box((40.5, 19.5, z - 6), (3.4, 4.6, 3.4), (X, Y, Z), 'wall', W, skip=(3,)); M.box((40.5, 24.3, z - 6), (3.8, .3, 3.8), (X, Y, Z), 'paint', PALE)
+    for y in (6.2, 9.4, 12.6):
+        for i in range(17): x = 21.8 + i * 2.4; M.quad((x - .55, y - .8, z + .03), (x + .55, y - .8, z + .03), (x + .55, y + .8, z + .03), (x - .55, y + .8, z + .03), 'paint', (.06, .065, .075), Z)
+    for y in (18.6, 21.8): [M.quad((x - .6, y - .9, z - 2.57), (x + .6, y - .9, z - 2.57), (x + .6, y + .9, z - 2.57), (x - .6, y + .9, z - 2.57), 'paint', (.06, .065, .075), Z) for x in (39.2, 41.8)]
+    n = 10; r = lambda k: 1.5 - 1.1 * k / n; c = lambda k, a: v3((40.5 + r(k) * [-1, 1, 1, -1][a % 4], 24.5 + 2.1 * k, z - 6 + r(k) * [-1, -1, 1, 1][a % 4]))
+    for k in range(n):
+        C = (.52, .06, .05) if k % 4 < 2 else (.80, .79, .77)
+        for a in range(4): M.bar(c(k, a), c(k + 1, a), .16, C); M.bar(c(k, a), c(k + 1, a + 1), .09, C); M.bar(c(k + 1, a), c(k + 1, a + 1), .09, C)
+
+
+def jaffa(M):
+    """beyond the south-west corner: a pale block of seven floors, a long ochre house with a cream end, a round dark tower
+    (the walk round the grass, frames 22 to 32: bearings measured from the corner's mast, the distances a judgement)"""
+    M.layer = 'trees.con'; eye = (38.0, -1.9); at = lambda th, D: (eye[0] + D * math.sin(th), eye[1] - D * math.cos(th)); PANE = (.05, .055, .065)
+    def wall(p, q, top, col, cols, rows, y0=3.0, tall=1.5, wide=.5):
+        p, q = np.array(p), np.array(q); d = (q - p) / np.hypot(*(q - p)); n = np.array([-d[1], d[0]]); n = n if np.dot(n, np.array(eye) - p) > 0 else -n; W = lambda t, y, o=0.0: (*(lambda v: (v[0], y, v[1]))(p + (q - p) * t + n * o),); f = (n[0], 0, n[1])
+        M.quad(W(0, 0), W(1, 0), W(1, top), W(0, top), 'wall', col, f, u=float(np.hypot(*(q - p))) / 3); M.quad(W(0, top - .5, .15), W(1, top - .5, .15), W(1, top + .3, .15), W(0, top + .3, .15), 'paint', tuple(v * .8 for v in col), f)
+        for i in range(cols):
+            for j in range(rows): t = (i + .5) / cols; h = wide * .5 / cols; y = y0 + (top - y0 - 1) * j / rows + .6; M.quad(W(t - h, y, .05), W(t + h, y, .05), W(t + h, y + tall, .05), W(t - h, y + tall, .05), 'paint', PANE, f)
+    PALEW, OCH, CRM = (.60, .52, .43), (.62, .40, .24), (.66, .56, .42)
+    a, m, b = at(3.762, 178), at(3.825, 170), at(3.905, 176); wall(a, m, 25.8, PALEW, 6, 7, tall=1.2); wall(m, b, 26.6, PALEW, 6, 7, tall=1.2); M.bar((m[0], 26, m[1]), (m[0], 35, m[1]), .5, (.3, .3, .32))
+    a, b, c = at(3.847, 168), at(3.958, 140), at(4.012, 146); wall(a, b, 19.6, OCH, 12, 5, wide=.42); wall(b, c, 20.5, CRM, 3, 4, wide=.3)
+    x, z = at(4.017, 158); n = 14; P = lambda k, y: (x + 4.5 * math.cos(2 * math.pi * k / n), y, z + 4.5 * math.sin(2 * math.pi * k / n))
+    for k in range(n): o = (math.cos(2 * math.pi * (k + .5) / n), 0, math.sin(2 * math.pi * (k + .5) / n)); M.quad(P(k, 0), P(k + 1, 0), P(k + 1, 24), P(k, 24), 'paint', (.12, .13, .145), o); M.quad(P(k, 23.3), P(k + 1, 23.3), P(k + 1, 24.4), P(k, 24.4), 'paint', (.20, .21, .23), o)
 
 
 def roof(M, tint):
@@ -306,18 +392,19 @@ def roof(M, tint):
     for i in range(n):
         m0, m1 = (f[i] + b[i]) / 2, (f[i + 1] + b[i + 1]) / 2; w = np.linalg.norm(f[i + 1] - f[i])
         for a, c, d, e in ((f[i], f[i + 1], m1, m0), (m0, m1, b[i + 1], b[i])):                      # the ribs run from front to back
-            M.quad(a, e, d, c, 'roof', tint(PALE, .02), up, v=(0, 1) if i % 2 else (1, 0)); M.quad(a - lift, e - lift, d - lift, c - lift, 'roof', (.62, .63, .65), dn)
-        o = v3((1, 0, 0)); M.quad(f[i] - lift * 2.6, f[i + 1] - lift * 2.6, f[i + 1] + lift * .3, f[i] + lift * .3, 'paint', (.045, .09, .23), o); M.quad(f[i] - lift * 2.6, f[i + 1] - lift * 2.6, f[i + 1] + lift * .3, f[i] + lift * .3, 'paint', WHITE, -o); M.quad(b[i] - lift * 1.6, b[i + 1] - lift * 1.6, b[i + 1], b[i], 'paint', WHITE, -o)
+            M.quad(a, e, d, c, 'roof', tint(PALE, .02), up, v=(0, 1) if i % 2 else (1, 0)); M.quad(a - lift, e - lift, d - lift, c - lift, 'roof', (.105, .11, .135), dn)
+        o = v3((1, 0, 0)); M.quad(f[i] - lift * 2.6, f[i + 1] - lift * 2.6, f[i + 1] + lift * .3, f[i] + lift * .3, 'paint', (.045, .09, .23), o); M.quad(f[i] - lift * 2.6, f[i + 1] - lift * 2.6, f[i + 1] + lift * .3, f[i] + lift * .3, 'paint', (.10, .11, .14), -o); M.quad(b[i] - lift * 1.6, b[i + 1] - lift * 1.6, b[i + 1], b[i], 'paint', WHITE, -o)
     for e, s in ((0, -1), (n, 1)): M.quad(f[e] - lift, b[e] - lift, b[e], f[e], 'paint', WHITE, (0, 0, s))
+    DIM = (.24, .25, .27)                                                                          # from the grass the roof is one dark sheet, its lattice hardly paler
     M.layer = 'roof.steel'
     for i in range(0, n + 1, 2):                                                                   # a cantilever truss a bay: two chords, the web, a column at the back
         A, B = f[i] - v3((0, .45, 0)), b[i] - v3((0, .4, 0)); d = B - A; C, E = A + d * .06, B - v3((0, 2.3, 0))
-        M.bar(A, B, .14, WHITE); M.bar(C, E, .14, WHITE); k = 7
-        for j in range(k): p, q = A + d * (.06 + .94 * j / k), C + (E - C) * (j + 1) / k; M.bar(p, q, .08, WHITE); M.bar(q, A + d * (.06 + .94 * (j + 1) / k), .08, WHITE)
-        M.bar((B[0] + .4, 6, B[2]), B, .34, WHITE); s = B * .28 + A * .72
+        M.bar(A, B, .14, DIM); M.bar(C, E, .14, DIM); k = 7
+        for j in range(k): p, q = A + d * (.06 + .94 * j / k), C + (E - C) * (j + 1) / k; M.bar(p, q, .08, DIM); M.bar(q, A + d * (.06 + .94 * (j + 1) / k), .08, DIM)
+        M.bar((B[0] + .4, 6, B[2]), B, .34, DIM); s = B * .28 + A * .72
     for i in range(n):                                                                             # the lattice girder along the front edge, small lamps on it
         A, B = f[i] - v3((.3, .5, 0)), f[i + 1] - v3((.3, .5, 0)); dn1 = v3((0, 1.05, 0)); h = (A + B) / 2 - dn1
-        M.bar(A, B, .11, WHITE); M.bar(A - dn1, B - dn1, .11, WHITE); M.bar(A, h, .06, WHITE); M.bar(h, B, .06, WHITE); M.bar(A, A - dn1, .07, WHITE)
+        M.bar(A, B, .11, DIM); M.bar(A - dn1, B - dn1, .11, DIM); M.bar(A, h, .06, DIM); M.bar(h, B, .06, DIM); M.bar(A, A - dn1, .07, DIM)
         M.box(f[i] + v3((.15, .28, 0)), (.12, .13, .2), ((1, 0, 0), (0, 1, 0), (0, 0, 1)), 'paint', (.06, .06, .065))
 
 
@@ -386,7 +473,7 @@ def old_mast(M, x, z):
             M.layer = 'masts.steel'; M.box(p - fw * .15, (.13, .27, .27), (fw, vv, u), 'steel', (.42, .43, .45), skip=(0,))
 
 
-def board(M):
+def board(M, bare=False):
     """the scoreboard: a steel lattice behind the rim, over the notch at the halfway line"""
     s = PLAN['scoreboard']; M.layer = 'board.steel'; x0, x1 = s['x'], s['x'] + s['deep']; zs = np.linspace(s['z0'], s['z1'], 6); ys = np.linspace(s['y0'], s['y1'], 5)
     for x in (x0, x1):
@@ -397,7 +484,12 @@ def board(M):
         for a, b in zip(zs, zs[1:]): M.bar((x0, y, a), (x1, y, b), .05, WHITE)
     for a, b in zip(zs, zs[1:]):
         for c, d in zip(ys, ys[1:]): M.bar((x1, c, a), (x1, d, b), .06, WHITE)
-    M.quad((x0 - .06, s['y0'] + .2, zs[0]), (x0 - .06, s['y0'] + .2, zs[-1]), (x0 - .06, s['y1'], zs[-1]), (x0 - .06, s['y1'], zs[0]), 'panel', (.1, .11, .13), (-1, 0, 0)); M.quad((x0 + .06, s['y0'] + .2, zs[0]), (x0 + .06, s['y0'] + .2, zs[-1]), (x0 + .06, s['y1'], zs[-1]), (x0 + .06, s['y1'], zs[0]), 'panel', BLUE, (1, 0, 0))
+    f = lambda x, a, b, lo, hi, col, band='panel', n=(-1, 0, 0): M.quad((x, lo, a), (x, lo, b), (x, hi, b), (x, hi, a), band, col, n); z0, z1, y0, y1, hd = s['z0'], s['z1'], s['y0'], s['y1'], s['head']; w = z1 - z0
+    f(x0 - .06, z0, z1, y0, hd, (.030, .034, .042)); f(x0 + .06, z0, z1, y0, y1, (.30, .32, .34), n=(1, 0, 0))
+    for a, b in (((z0, y0), (z1, y0)), ((z0, hd), (z1, hd)), ((z0, y1), (z1, y1)), ((z0, y0), (z0, y1)), ((z1, y0), (z1, y1))): M.bar((x0 - .12, a[1], a[0]), (x0 - .12, b[1], b[0]), .16, (.72, .70, .64))
+    for a, b, lo, hi in ((.05, .45, .84, .93), (.55, .95, .84, .93), (.35, .66, .52, .70), (.35, .66, .10, .28)): f(x0 - .08, z0 + w * a, z0 + w * b, y0 + (hd - y0) * lo, y0 + (hd - y0) * hi, (.085, .018, .018), 'paint')     # its lamps, out: two names, a clock, a score
+    if not bare:                                                                                      # the band of glass under it: the press
+        a0, a1 = z0 + 1.3, z1 - 1.3; f(x0 + .1, a0, a1, y0 - 1.65, y0 - .1, (.028, .032, .040), 'paint'); [M.bar((x0 + .04, y0 - 1.7, z), (x0 + .04, y0, z), .1, (.30, .31, .32)) for z in np.linspace(a0, a1, 5)]; M.bar((x0 + .04, y0 - 1.7, a0), (x0 + .04, y0 - 1.7, a1), .14, (.66, .64, .58))
 
 
 def own_end(M, G, which, tint, bare=False):
@@ -420,7 +512,7 @@ def own_end(M, G, which, tint, bare=False):
                 worn = tint(tuple(k + (g - k) * (.62 if abs((a + b) / 2 - (x0 + x1) / 2) < .3 else .12) for k, g in zip(CS, CT)), .05) if stair and bare else None                 # paint walked off the middle of the stair
                 t = worn or tint(CS if stair else CT, .07 if stair else .13); u0 = (a * 1.37) % 8; lay('con'); ri = tint(BRICK, .1) if bare and (stair or rows - 1 - r in bands) else tuple(k * .92 for k in t)
                 M.quad(W(a, y, z0), W(b, y, z0), W(b, y, z1), W(a, y, z1), 'step', t, up, u=b - a, u0=u0); M.quad(W(a, y, z1), W(b, y, z1), W(b, y + ris, z1), W(a, y + ris, z1), 'riser', foot(ri, .5 if bare else .7), inn, u=b - a, u0=u0)
-                if stair: M.quad(W(a, y + ris / 2, z1 - .42), W(b, y + ris / 2, z1 - .42), W(b, y + ris / 2, z1), W(a, y + ris / 2, z1), 'step', BRICK if bare else PALE, up, u=b - a, v=(0, .5)); M.quad(W(a, y, z1 - .42), W(b, y, z1 - .42), W(b, y + ris / 2, z1 - .42), W(a, y + ris / 2, z1 - .42), 'riser', CS, inn, u=b - a, v=(0, .5))
+                if stair: M.quad(W(a, y + ris / 2, z1 - .42), W(b, y + ris / 2, z1 - .42), W(b, y + ris / 2, z1), W(a, y + ris / 2, z1), 'step', BRICK if bare else OCHRE, up, u=b - a, v=(0, .5)); M.quad(W(a, y, z1 - .42), W(b, y, z1 - .42), W(b, y + ris / 2, z1 - .42), W(a, y + ris / 2, z1 - .42), 'riser', CS, inn, u=b - a, v=(0, .5))
                 elif b - a > .6 and not bare:
                     lay('seats'); e = tint(seatc, .1); q = lambda x, d, yy: W(x, y + yy, z1 - d); c0, c1 = a + .06, b - .06; L = c1 - c0
                     M.quad(q(c0, .48, .43), q(c1, .48, .43), q(c1, .10, .39), q(c0, .10, .39), 'seat', e, up, u=L, u0=u0, v=(0, .46)); M.quad(q(c0, .10, .39), q(c1, .10, .39), q(c1, .04, .81), q(c0, .04, .81), 'seat', e, inn, u=L, u0=u0, v=(.46, 1)); M.quad(q(c0, .04, .81), q(c1, .04, .81), q(c1, .06, .37), q(c0, .06, .37), 'seatback', e, -inn, u=L, u0=u0)
@@ -444,7 +536,7 @@ def own_end(M, G, which, tint, bare=False):
         M.quad(W(a, yt, zt), W(b, yt, zt), W(b, yt + PARA, zt), W(a, yt + PARA, zt), 'wall', BRICK if bare else CON, inn, v=(0, .3)); M.quad(W(a, yt + PARA, zt), W(b, yt + PARA, zt), W(b, yt + PARA, zt + .3), W(a, yt + PARA, zt + .3), 'paint', CON, up)
         lay('fence'); m = (a + b) / 2; [M.bar(W(x, yt, zt + .15), W(x, yt + 3, zt + .15), .08) for x in (a, m)]; [M.bar(W(a, yt + y, zt + .15), W(b, yt + y, zt + .15), .05) for y in (.95, 1.4, 3)]
         if bare: lay('mesh'); M.quad(W(a, yt + PARA, zt + .15), W(b, yt + PARA, zt + .15), W(b, yt + 3, zt + .15), W(a, yt + 3, zt + .15), 'mesh', (.30, .05, .03), inn); lay('con'); continue
-        lay('boards'); k = RED if int(a // 4) % 2 else SLATE; M.quad(W(a, yt + 1.6, zt + .1), W(b, yt + 1.6, zt + .1), W(b, yt + 2.75, zt + .1), W(a, yt + 2.75, zt + .1), 'panel', tint(k), inn); lay('con')
+        lay('con')
     for sg in (-1, 1):                                                                                # the cheeks: from the rows' foot to the rim, over both levels
         s = cuts[sg][2]; D, F = l.at(s)[4], l.at(s)[5]; ds = sorted({-F, *np.linspace(-F, D, 14), D}); z_of = lambda d: L_(l.pt(s, d, 0))[1]
         own = lambda z: (0 if z >= 0 else max(-rows * ris, z / o['depth'] * ris)) + GRASS; bank = lambda d: K['y'] + max(0, d) / K['depth'] * K['riser'] if d > -K['aisle'] else max(1.2, K['y'] + (d + K['aisle']) / 2)
