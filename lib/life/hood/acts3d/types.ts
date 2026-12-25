@@ -18,13 +18,14 @@ import type {TurnScene} from './turn'
 import type {PanesScene} from './panes'
 import type {FaceScene} from './face'
 import type {FlightScene} from './flight'
+import type {SquareScene} from './square'
 import type {AerialScene} from './aerial'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
 export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus' | 'rally' | 'caps' | 'moves' | 'roof' | PlugKind
 /** the acts entered as one file each (`plug.ts`) */
-export type PlugKind = 'throng' | 'hush' | 'level' | 'turn' | 'panes' | 'face' | 'flight' | 'aerial'
+export type PlugKind = 'throng' | 'hush' | 'level' | 'turn' | 'panes' | 'face' | 'flight' | 'square' | 'aerial'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -120,7 +121,7 @@ export type RallyScene = {k: 'rally'; ball: L3; due: {u: number; k: number; mine
 export type CapsScene = {k: 'caps'; caps: readonly {u: number; v: number; yaw: number; mine: boolean; out: boolean; counts: boolean}[]; left: [number, number]; ready: {u: number; v: number; mine: boolean} | null; line: {from: L3; a: number; len: number; p: number} | null; patches: readonly {k: 'sand' | 'wet'; u: number; v: number; r: number}[]; best: {u: number; v: number; mine: boolean; gap: number} | null; look: boolean; score: [number, number]}
 /** the give and go (moves.ts) */
 export type MovesScene = {k: 'moves'; ball: L3; path: readonly L3[]; spot: {u: number; v: number; k: number} | null; mine: boolean; left: number; goalV: number; postU: number; net: {u: number; y: number; k: number} | null}
-export type ArenaScene = AerialScene | FlightScene | ThrongScene | HushScene | LevelScene | TurnScene | PanesScene | FaceScene | RallyScene | CapsScene | MovesScene | RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+export type ArenaScene = SquareScene | AerialScene | FlightScene | ThrongScene | HushScene | LevelScene | TurnScene | PanesScene | FaceScene | RallyScene | CapsScene | MovesScene | RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId
@@ -132,7 +133,7 @@ export type ArenaFrame = {
   /** the stage turns it on while the act's place is still going up and nobody is shown: the act and its film wait for it */
   hold?: {on: boolean}
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
-  air?: {name: string; level: number} | null
+  air?: {name: string; level: number; dry?: true} | null
   hero: ArenaActor
   /** he is among them and may not be known: his club's shirt is not on him */
   plain?: boolean
@@ -172,8 +173,9 @@ export type Act3dDef<S extends Act3dState = Act3dState> = {
   /** the aim plane a touch is projected on (null: the touch is read on the glass only) */
   plane(s: S): {n: L3; d: number} | null
   scene(s: S): ArenaScene
-  hero(s: S): ArenaActor
-  cast(s: S): (ArenaActor & {who: string})[]
+  /** (`film`: while his entry film is on: a version may show there what is already gone when he plays) */
+  hero(s: S, film?: boolean): ArenaActor
+  cast(s: S, film?: boolean): (ArenaActor & {who: string})[]
   /** the framing, for a glass of this aspect (a phone held upright sees wider) */
   cam(s: S, aspect: number): ArenaCam
   /** the hour it is played at (minutes of the day); absent: the street's own */

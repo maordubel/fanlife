@@ -8,7 +8,7 @@ Every ruling: verdict · what was heard [where]: the one change. The benches jud
 
 | Applied in the engines | Not applied, and why |
 |---|---|
-| 1 (one chalk line, `rush-render/look/guide.ts`), 2, 7 (cloth, mosaic, press, chant, hand), 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 24, 25, 26, 27, 28, 36, 37 (a scarf on the wall, no letters), 39, 40, 42, 43, 45, 48, 49 | 7 for the roof: the script round holds that file. 38: waits for the owner. 47: two ways in the yard are called "shoot"; a pass would answer another question than the one asked, so it is the script's to change first |
+| 1 (one chalk line, `rush-render/look/guide.ts`), 2, 7 (cloth, mosaic, press, chant, hand), 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 24, 25, 26, 27, 28, 36, 37 (a scarf on the wall, no letters), 38, 39, 40, 42, 43, 45, 48, 49 | 7 for the roof: the script round holds that file. 47: two ways in the yard are called "shoot"; a pass would answer another question than the one asked, so it is the script's to change first |
 
 The story round's: 3, 5, 17, 20, 22, 23, 35, 41, 44, 46. Ruling 4 and 6 (which game a scene opens) are its too: the engine keeps the five silences, and a scene that does not ask for one never opens it.
 
@@ -90,6 +90,7 @@ The story round's: 3, 5, 17, 20, 22, 23, 35, 41, 44, 46. Ruling 4 and 6 (which g
    He sprays a small scarf beside him, and the words are only said in the dark. EN “You were ours.” HE “היית שלנו.” EL «Ήσουν δικός μας.»
 38. SHARPEN · Hooligan peak, two minutes of silence [gap-grown.txt:58]
    Ask the owner before building. The proposal: a step, a stop, a hat off, and the man opposite does the same; no blow is ever playable; something breaks far away and nobody is seen hurt.
+   **Approved by the owner on 25.12.2026 and built** (`lib/life/hood/acts3d/square.ts`; rule life-hooligan-life).
 39. SHARPEN · VISA shirt, the band [lib/life/shirts.ts:126]
    Take the band to the shirt's white or its dark blue in the act textures.
 40. SHARPEN · capo-lead, the wrong song [gap-grown.txt:70]

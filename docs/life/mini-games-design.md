@@ -176,6 +176,7 @@ Each is one file of rules (`lib/life/hood/acts3d/<kind>.ts`) and one picture (`l
 | Three windows (`three-windows`) | The thumb has hold of the WALL between two rooms. A room that is widened gets him | A house with its front off, the whole evening on one glass | The people in the rooms: a pot, a coat, a ringing phone, an empty chair | He is always in the right place and always missing from two others |
 | Straight face (`straight-face`) | One thumb lies on the part of his own reflection that is giving him away, and holds it until it passes | His face in a dark window, the size of a face | The face itself, and the eyes of the one behind him in the same glass | Everybody has had to not laugh |
 | Run for it (`run-for-it`) | Aside is a lane, up is a jump, down is a slide, and each place has one verb of its own that is HELD | Behind him, low; once in every stretch it turns and looks at him from the front | Who is near, how near, and what his hand is doing | It answers while the finger is still moving, and nothing it was told is lost |
+| Two minutes of quiet (`two-minutes`) | Up is a step, held is an open palm, down is a hat off; and the man opposite says it back. At the gate: a slow way down, then a breath held for one line | High over an empty square, nobody has a face; at the gate, two hands and a scarf between them | The two crowds, which lean in when he hurries, and the colour of a traffic light on the road | He speaks and is answered. It is the only one in which standing still wins |
 
 ### Where each one plays, how it differs, and what the story keeps
 
@@ -207,6 +208,8 @@ Each is one file of rules (`lib/life/hood/acts3d/<kind>.ts`) and one picture (`l
 | `run-for-it/crowd` | Everybody hugs; aside twice and he is out | `pita`, `limp`, `megaphone` | the same |
 | `run-for-it/sound` | He stops and listens for his own drum | `bought`, `swapped`, `told`, `decoy` | the same |
 | `run-for-it/retell` | The same moves on a table, told by somebody who exaggerates | `exact`, `lion`, `mate`, `bell` | the same |
+| `two-minutes/quiet` | A hundred on each side at night; something breaks far off half way, and once a hand goes into a jacket and comes out empty | `home`, `broke` | `script:two-minutes:end`, `square:walked`, `square:listed` |
+| `two-minutes/line` | Three boys across a gate; each lowers his hand only to a slow one, and the third has to look at him first | `open`, `stood` | the same, and `square:line` |
 | `through-crowd/legs`, `rows`, `against` | below | below | below |
 
 ### Through the bodies (`through-crowd`, kind `throng`)

@@ -118,7 +118,7 @@ export const ADULT: Mission[] = ([
   },
   /* 8 — the night nobody went home: find them in the crowd, then ring him */
   {
-    ...adult, id: 'nobody-went-home', age: 44, giver: 'neighbour', place: 'ground', day: 'matchday', template: 'title-night',
+    ...adult, id: 'nobody-went-home', age: 44, turnAtWhistle: true, giver: 'neighbour', place: 'ground', day: 'matchday', template: 'title-night',
     approaches: [
       // (the ground is the converge: every way walks to it once, at the end)
       a('the-old-step', [talk('kiosk', 'story.s.nobody-went-home.step')], [{rep: 1}]),

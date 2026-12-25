@@ -27,6 +27,17 @@ const stuck = (s: LevelS, h: 0 | 1, away: boolean) => run(s, x => { if (x.phase 
 
 describe('eye level · playing it', () => {
   it('a hand that goes to his height finds him itself, on every seed', () => { for (const v of VS) for (let seed = 1; seed < 25; seed++) { const s = hand(make(seed, v)); expect(s.done, `${v} ${seed}`).toBe(true); expect(found(s)).toBe(v === 'father' ? 'eyes' : 'whistle'); expect(levelStars(s), `${v} ${seed} ${s.worry}`).toBe(3); if (v === 'father') expect(s.shoe).toBe(true) } })
+  it('after the last whistle of the big night: at night, no grandfather, no hand to hold, and he is found the same way', () => {
+    for (let seed = 1; seed < 13; seed++) { const s = make(seed, 'late'), who = new Set<string>(), goals = new Set<string>(), said = new Set<string>()
+      // (his film still has the hand in it, a minute ago; the count before he plays does not)
+      expect(D.cast(s, true).some(c => c.who === 'kid')).toBe(true); expect(D.hero(s, true).pose.reachL).toBeTruthy(); expect(D.cast(s).some(c => c.who === 'kid')).toBe(false); expect(D.hero(s).pose.reachL).toBeFalsy()
+      levelStep(s, DT); expect(s.phase).toBe('let'); expect(D.cast(s).some(c => c.who === 'kid')).toBe(false); expect(s.v).toBe('father')
+      const t = hand(make(seed, 'late')); run(make(seed, 'late'), x => { if (x.t > 0) goals.add(D.words(x).goal); D.cast(x).forEach(c => who.add(c.who)); const b = D.say!(x); if (b) said.add(b.key) }, 30)
+      expect(found(t), `${seed}`).toBe('eyes'); expect(levelStars(t)).toBe(3); expect(who.has('dad')).toBe(false); expect(goals.has('story.act3d.level.goal.with')).toBe(false); expect(said.has('story.act3d.level.say.dad')).toBe(false) }
+    expect(D.clock!(make(1, 'late'))).toBeGreaterThan(21 * 60); expect(make(1, 'father').late).toBe(false)
+    for (const k of ['story.act.eye-level.cut.1', 'story.act3d.do.eye-level', 'story.act3d.level.say.end.eyes']) expect(ACTS3D_WORDS[`${k}.late`], k).toBeTruthy()
+    expect(Object.values(LEVEL_PLUG.words).filter(x => /go in\?/.test(x))).toHaveLength(1)
+  })
   it('a slow hand finds him too, for two stars', () => { const s = hand(make(3, 'father'), {slow: 980}); expect(found(s)).toBe('eyes'); expect(levelStars(s)).toBe(2) })
   it('one touch at a time finishes it, and is never the best of it', () => { for (const v of VS) for (let seed = 1; seed < 12; seed++) { const s = run(make(seed, v), (x, i) => { if (i % 15 === 0) levelTap(x) }); expect(s.t, v).toBeLessThan(40); expect(found(s)).toBe(v === 'father' ? 'eyes' : 'whistle'); expect(levelStars(s)).toBe(2) } })
   it('the buttons alone finish it', () => { for (const v of VS) for (let seed = 1; seed < 12; seed++) {
@@ -75,5 +86,5 @@ describe('eye level · the picture', () => {
     for (let seed = 1; seed < 20; seed++) { const s = make(seed), sc = D.scene(s) as LevelScene; for (const m of s.marks) for (const f of sc.folk) expect(Math.hypot(f.u - m.at.u, f.v - m.at.v)).toBeGreaterThan(0.7) }
     const s = make(3); while (s.phase === 'let') levelStep(s, DT); const p = {u: s.at.u + 1.2, v: s.at.v - 1.3}; let last = aside(D.scene(s) as LevelScene, p); for (let i = 0; i < 400; i++) { s.turn = 1; s.quiet = 0; levelStep(s, DT); if (s.phase !== 'look') break; const now = aside(D.scene(s) as LevelScene, p); expect(Math.hypot(now.u - last.u, now.v - last.v)).toBeLessThan(0.45); last = now } })
   it('nobody walks out of the place, and a face at the end is at his own height', () => { for (const v of VS) for (let seed = 1; seed < 40; seed++) for (const m of make(seed, v).marks) { expect(Math.abs(m.at.u)).toBeLessThan(6.6); expect(m.at.v).toBeGreaterThan(-9.5); expect(m.at.v).toBeLessThan(9) }
-    const s = hand(make(1)), kid = D.cast(s).find(c => c.who === 'kid')!, him = D.hero(s); expect(him.pose.knees).toBe(true); expect(Math.hypot(kid.at.u - him.at.u, kid.at.v - him.at.v)).toBeCloseTo(s.hug ? 0.5 : 0.8, 1); expect(Math.abs(wrap(kid.face - him.face - Math.PI))).toBeLessThan(0.3) })
+    const s = hand(make(1)), kid = D.cast(s).find(c => c.who === 'kid')!, him = D.hero(s); expect(him.pose.knees).toBe(true); expect(Math.hypot(kid.at.u - him.at.u, kid.at.v - him.at.v)).toBeCloseTo(s.hug ? 0.74 : 0.8, 1); expect(Math.hypot(kid.at.u - him.at.u, kid.at.v - him.at.v)).toBeGreaterThan(0.65); expect(Math.abs(wrap(kid.face - him.face - Math.PI))).toBeLessThan(0.3) })
 })

@@ -112,7 +112,7 @@ export function Hud(p: HudProps) {
   }
   const quietAct = (id: ActionId) => id === 'sprint' && p.ride && p.ride.mode !== 'walk' && !p.ride.no ? w('hood.ride.fast') : w(`hud.act.${id}`)
   // the banner and the place go through the one card queue (never piled on the toasts)
-  useEffect(() => { if (p.banner) cardBus.say({id: `banner:${p.banner.id}`, kind: p.banner.kind === 'major' ? 'popup' : 'toast', view: {t: 'banner', title: p.banner.title, sub: p.banner.sub, thing: p.banner.thing, major: p.banner.kind === 'major'}}) }, [p.banner?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (p.banner) cardBus.say({id: `banner:${p.banner.id}`, same: `${p.banner.title}|${p.banner.sub ?? ''}`, kind: p.banner.kind === 'major' ? 'popup' : 'toast', view: {t: 'banner', title: p.banner.title, sub: p.banner.sub, thing: p.banner.thing, major: p.banner.kind === 'major'}}) }, [p.banner?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const placeN = useRef(0)
   useEffect(() => { if (p.place) cardBus.say({id: `place:${p.place}:${++placeN.current}`, kind: 'toast', view: {t: 'place', kicker: w('hood.hud.you'), title: p.place}}) }, [p.place]) // eslint-disable-line react-hooks/exhaustive-deps
   // where the reading cluster ends: the lane, the story's chips and stamps (outside the HUD) start under it

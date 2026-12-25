@@ -24,7 +24,7 @@ const VARIANTS: Partial<Record<string, readonly string[]>> = {
   'ball-back': ['pitch'], 'one-taxi': ['pool'], 'terrace-echo': ['lead'], 'convoy-ride': ['market'], 'straight-face': ['awake', 'bus', 'bluff'],
   'run-for-it': ['yards', 'their-street', 'catch', 'market', 'bait', 'crowd', 'sound', 'retell'], 'dads-hand': ['old'], 'hold-tongue': ['board', 'dad', 'ofir', 'scarf'],
   'eye-level': ['third'], 'march-walk': ['dad', 'fire'], 'three-windows': ['four', 'night', 'week', 'row'], 'last-bus': ['leave', 'street'], 'shelter-shift': ['first', 'max'],
-  'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against'], 'turn-and-take': ['up', 'leak'],
+  'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against'], 'turn-and-take': ['up', 'leak'], 'two-minutes': ['quiet', 'line'],
 }
 /** played by a boy: the reach is held to on his body too */
 const BOYS_OWN: ReadonlySet<string> = new Set(['hold-tongue', 'first-touch', 'street-football', 'dads-hand'])
