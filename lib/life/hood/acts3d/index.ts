@@ -60,8 +60,8 @@ export const IN_WORLD: readonly ActId[] = Object.keys(DEFS) as ActId[]
 export const isInWorld = (id: string): id is ActId => id in DEFS
 export const def3d = (id: string): Act3dDef => DEFS[id]!
 
-export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: string; v?: string}): Act3dState {
-  return def3d(id).start({act: id, seed: o.seed, level: clamp(o.level ?? 0, 0, 2), mode: o.mode, v: o.v})
+export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: string; v?: string; coast?: boolean}): Act3dState {
+  return def3d(id).start({act: id, seed: o.seed, level: clamp(o.level ?? 0, 0, 2), mode: o.mode, v: o.v, coast: o.coast})
 }
 
 /** the act's lens, the bodies and the props, for the renderer (`rush-render/acts/arena.ts`) */
@@ -84,6 +84,10 @@ export function framed(c: ArenaCam, aspect: number, center: {x: number; y: numbe
 
 /** with less motion the roof's lens neither flickers with the lightning nor widens with the run (the picture and what is laid over it use the same one) */
 export const steady = (s: Act3dState, still: boolean): Act3dState => (still && s.kind === 'roof' ? {...s, strikes: [], speed: 0} as Act3dState : s)
+/** the games where he hides whose he is: a hidden scarf over an open shirt hides nothing (`<act>/<variant>`) */
+const UNKNOWN: ReadonlySet<string> = new Set(['straight-face/bus', 'through-crowd/against'])
+export const goesUnknown = (s: Act3dState): boolean => UNKNOWN.has(`${s.act}/${(s as {v?: string}).v ?? ''}`)
+
 export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}; /** the film's lens while one is on (film.ts), and the place's sound */ film?: ArenaCam | null; /** seconds into the entry film, while it is on */ filmT?: number; air?: ArenaFrame['air']; hold?: ArenaFrame['hold']}): ArenaFrame {
   const d = def3d(s.act), cam = lensOf(steady(s, o.still), o.aspect, o.center), hero = d.hero(s)
   // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
@@ -92,7 +96,7 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
   const e = setOf(d.kind) || d.kind === 'carry' ? null : o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
   const heroNow = e && k < 1 ? {...hero, at: {u: e.from.u + (hero.at.u - e.from.u) * k, y: hero.at.y, v: e.from.v + (hero.at.v - e.from.v) * k}, face: Math.atan2(-(hero.at.u - e.from.u), hero.at.v - e.from.v || 1e-3), pose: {speed: e.k < 1 ? 1.6 : 0}} : hero
   const shaken: ArenaCam = {...cam, at: {u: cam.at.u + o.shake.u, y: cam.at.y + o.shake.y, v: cam.at.v}, rate: e && e.k < 1 ? 2.6 : cam.rate}, lens = o.film ? framed(o.film, o.aspect, o.center) : shaken
-  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, ...(o.film && o.filmT !== undefined ? {filmT: o.filmT} : {}), still: o.still, ...(o.hold ? {hold: o.hold} : {}), ...(d.clock ? {clock: d.clock(s)} : {})}
+  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, ...(goesUnknown(s) ? {plain: true} : {}), cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, ...(o.film && o.filmT !== undefined ? {filmT: o.filmT} : {}), still: o.still, ...(o.hold ? {hold: o.hold} : {}), ...(d.clock ? {clock: d.clock(s)} : {})}
 }
 
 /* ─────────── where an act is played ─────────── */

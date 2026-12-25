@@ -133,6 +133,8 @@ export type ArenaFrame = {
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
   air?: {name: string; level: number} | null
   hero: ArenaActor
+  /** he is among them and may not be known: his club's shirt is not on him */
+  plain?: boolean
   /** the street's own people playing a part (the keeper kid, the runner, the crew, the crowd): `who` is a cast id */
   cast: (ArenaActor & {who: string})[]
   scene: ArenaScene
@@ -153,7 +155,7 @@ export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | nul
 export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number}
 export type Act3dDef<S extends Act3dState = Act3dState> = {
   kind: Kind
-  start(o: {act: ActId; seed: number; level: number; mode?: string; v?: string}): S
+  start(o: {act: ActId; seed: number; level: number; mode?: string; v?: string; /** false: the sea is not a run away in this town */ coast?: boolean}): S
   step(s: S, dt: number): ActCue[]
   input(s: S, i: Touch3): ActCue[]
   /** the tap way: the act played with one big button and no timing or steady hand (it caps the stars at two) */

@@ -84,7 +84,7 @@ describe('LIFE · the act is played where he is (acts/stage.ts, owner 19.12.2026
     expect(actStage({act: 'terrace-echo', place: 'home', year: 1990, club: 'celtic'})).toMatchObject({live: true, plate: null})
   })
 
-  it('the story\'s own mini-games open where they are true: the street game in the street or on the pitch, the rail at home, the fare at the stop', () => {
+  it('the story\'s own mini-games open where they are true: the street game in the street or on the pitch, the rail at home, the last ride on their bus', () => {
     const stage = (id: string, way: string) => { const m = MISSIONS.find(x => x.id === id)!; const w = wayAct(m, way)!; return wayStage(m, way, w.act, 'hapoel-tel-aviv', 1990) }
     for (const [id, way] of [['lost-ball', 'search'], ['lost-ball', 'ask'], ['kickabout', 'play'], ['kickabout', 'bring-all']] as const) {
       const s = stage(id, way)
@@ -93,7 +93,7 @@ describe('LIFE · the act is played where he is (acts/stage.ts, owner 19.12.2026
     }
     expect(stage('dads-cupboard', 'his-shirts')).toMatchObject({act: 'shirt-memory', set: 'home', room: 'living'})
     const bus = stage('the-only-bus', 'board')
-    expect(bus.act).toBe('bus-fare')
+    expect(bus.act).toBe('straight-face')
     expect(['bus', 'street', 'corner']).toContain(bus.set)
     expect(actStage({act: 'bus-fare', place: 'home', year: 1990, club: 'panathinaikos'}).set).toBe('bus')
   })

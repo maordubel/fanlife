@@ -44,22 +44,24 @@ const ROOF_RUN = 'roof-run' as unknown as ActId
 /** where the display and the print are the whole of the way, and his mate is beside him: played in the world, with his own design (`acts3d/{mosaic,press}.ts`) */
 export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC_RAISE, 'stand-through-it/with-dad': MOSAIC_RAISE, 'r-ter-s3/carry-it-in': MOSAIC_RAISE, 'r-ter-s4/the-tunnel': MOSAIC_RAISE, 'the-arts-page/print-room': PRESS_NIGHT, 'the-bucket/the-banner': PRESS_NIGHT,
   // the old place comes apart one bolt at a time, and the van takes three
-  'the-new-gate/a-piece-of-the-old': TURN_ID as unknown as ActId}
-/** the wave of the hands (acts3d/{hand,cab,mark}.ts): each opens on the line of whoever asks for it, in the variant of that year */
-export const IN_FULL_AT: Readonly<Record<string, {act: ActId; say: string; v?: string}>> = {
+  'the-new-gate/a-piece-of-the-old': TURN_ID as unknown as ActId,
+  // the first morning at work, and the only bus on time is theirs: he rides it, at the back, with nothing said
+  'the-only-bus/board': FACE_ID as unknown as ActId}
+/** the wave of the hands (acts3d/{hand,cab,mark}.ts): each opens on the line of whoever asks for it (`say`), or where he gets to (`go`), in the variant of that year */
+export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({say: string; go?: never} | {go: string; say?: never})>> = {
   'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
   'loyal-taxi/pool-it': {act: ONE_TAXI, say: 'story.s.loyal-taxi.pool'}, 'md23-defend/track': {act: HOLD_RESULT, say: 'story.s.md23-defend.track'},
   'their-first/shoulders': {act: ON_SHOULDERS, say: 'story.s.their-first.dad'}, 'dads-last-away/drive-him': {act: DRIVE_DAD, say: 'story.s.dads-last-away.drive'}, 'the-coach/the-list': {act: BUS_LIST, say: 'story.s.the-coach.mate'},
   // the climb begins on the word of whoever stays below, never on the roll of tape
   'hta-the-roof/ladder': {act: ROOF_RUN, say: 'story.s.hta-the-roof.ladder'}, 'hta-the-roof/tape': {act: ROOF_RUN, say: 'story.s.hta-the-roof.tape'},
-  // through the fence and under the stand: not a word while they pass. And the money nobody may tell his mother about
-  'no-ticket/fence': {act: HUSH_ID as unknown as ActId, say: 'story.s.no-ticket.crew', v: 'board'}, 'too-dear/dads-overtime': {act: HUSH_ID as unknown as ActId, say: 'story.s.too-dear.dad'},
-  // the last bus of an away night: through their crowd as it comes the other way, or on their own bus with the scarf in the bag
-  'm10-rival-bus/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.m10-rival-bus.crowd', v: 'against'}, 'm10-rival-bus/rival': {act: FACE_ID as unknown as ActId, say: 'story.s.m10-rival-bus.rival'},
+  // through the gap behind the pitch and under the stand: not a word while they pass (he is through it first, and only then under them)
+  'no-ticket/fence': {act: HUSH_ID as unknown as ActId, go: 'pitch', v: 'board'},
+  // the last bus of an away night: through their crowd as it comes the other way
+  'm10-rival-bus/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.m10-rival-bus.crowd', v: 'against'},
   // he shouts, he walks slowly, and they come after him and not after the banner
   'their-banner/the-decoy': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.their-banner.mate', v: 'bait'},
-  // the school show and the match, circled in both colours, and one of him
-  'street-two-homes/pin-the-date': {act: PANES_ID as unknown as ActId, say: 'story.s.street-two-homes.date'},
+  // three times a seat was kept for him, and tonight all three want him again
+  'life-three-chairs/the-chairs': {act: PANES_ID as unknown as ActId, say: 'story.s.life-three-chairs.chairs'},
   'pao-the-roof/ladder': {act: ROOF_RUN, say: 'story.s.pao-the-roof.ladder'}, 'pao-the-roof/tape': {act: ROOF_RUN, say: 'story.s.pao-the-roof.tape'},
 }
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
@@ -222,7 +224,7 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>
   if (!b) return null
   const spread = SPREAD[`${m.id}/${approachId}`], full = IN_FULL[`${m.id}/${approachId}`]
   if (full) return {act: full, at: b.at}
-  const mine = IN_FULL_AT[`${m.id}/${approachId}`], at = mine ? m.approaches.find(x => x.id === approachId)!.steps.findIndex(st => st.do === 'talk' && st.say === mine.say) : -1
+  const mine = IN_FULL_AT[`${m.id}/${approachId}`], at = mine ? m.approaches.find(x => x.id === approachId)!.steps.findIndex(st => (mine.say ? st.do === 'talk' && st.say === mine.say : st.do === 'reach' && st.at === mine.go)) : -1
   if (mine && at >= 0) return {act: mine.act, at, ...(mine.v ? {v: mine.v} : {})}
   return {act: spread && b.pool.includes(spread) ? spread : b.act, at: b.at, ...(b.v ? {v: b.v} : {})}
 }

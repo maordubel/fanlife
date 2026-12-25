@@ -79,8 +79,10 @@ function ghostLine(s: KickS, lens: ArenaCam, aspect: number, k: number): {x: num
   return Array.from({length: n}, (_, i) => { const q = i / 23; return {x: a.x + (z.x - a.x) * q + 0.13 * Math.sin(Math.PI * q) * Math.sign(a.x - z.x), y: a.y + (z.y - a.y) * q} })
 }
 
-export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = false, stage, anchor, from, frameRef, onDone}: {
+export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced = false, stage, anchor, from, frameRef, onDone}: {
   w: W; act: ActId; seed: number; mode?: string; v?: string; level?: number; reduced?: boolean
+  /** the sea is a run away in this town (`city/index.ts → seaClose`) */
+  coast?: boolean
   /** how tall he is today, in metres: what he says stands over his own head at six and at sixty */
   tall?: number
   /** where it is played (`acts/stage.ts`): the street itself is the set; the intro says where he is */
@@ -92,7 +94,7 @@ export function ActWorld({w, act, seed, mode, v, tall, level = 0, reduced = fals
   onDone: (r: ActResult, end: {x: number; z: number} | null) => void
 }) {
   const wrap = useRef<HTMLDivElement>(null)
-  const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v}), [act, level, mode, v])
+  const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v, coast}), [act, level, mode, v, coast])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
   /** nobody stands in the picture yet (stage.ts): the film and the act wait, five seconds at the very most */
   const hold = useRef({on: false}), held = useRef(0)

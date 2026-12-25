@@ -83,6 +83,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'local-hta/near': 'spot-the-shirt',
   'loyal-taxi/the-cafe': 'coin-count',
   'm09-wind/run': 'platform-run',
+  'm10-rival-bus/rival': 'four-journeys',
   'm16-twenty-seconds/pass': 'four-sightlines',
   'm17-two-circles/just-go': 'drawer-pull',
   'm18-loupe/the-knot': 'kit-detective',

@@ -29,6 +29,8 @@ export const CITY_PROFILES: Readonly<Record<string, CityProfile>> = Object.fromE
 
 /** the club's city, or null for a club with no profile yet (the map and the street then stay as they were) */
 export const cityOf = (club: string | null | undefined): CityProfile | null => (club && CITY_PROFILES[club]) || null
+/** the open water is a run away from the ground (an act may end in it); a town with no profile has none */
+export const seaClose = (club: string | null | undefined): boolean => !!cityOf(club)?.water.some(x => x.kind === 'sea' && x.shore <= 1.5)
 
 /** the year a city is read in when the street has none: today */
 export const CITY_TODAY = 2026

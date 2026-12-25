@@ -371,7 +371,7 @@ const WORDS: PlugWords = {
   'story.act.three-windows.title.night': 'The third night',
   'story.act.three-windows.title.week': 'Seven days awake',
   'story.act.three-windows.title.row': 'The whole row',
-  'story.act.three-windows.cut.1': 'Seven in the evening',
+  'story.act.three-windows.cut.1': 'One more evening like that',
   'story.act.three-windows.cut.2': 'Each of them said: only you',
   'story.act.three-windows.cut.3': 'And there is one of you',
   'story.act.three-windows.cut.1.four': 'Forty people, one gate',

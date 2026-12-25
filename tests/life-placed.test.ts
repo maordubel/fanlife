@@ -5,6 +5,9 @@
  */
 import {describe, expect, it} from 'vitest'
 import '@/lib/life/hood/acts/acts'
+import {def3d, goesUnknown, newAct3d} from '@/lib/life/hood/acts3d'
+import type {FlightS} from '@/lib/life/hood/acts3d/flight'
+import {seaClose} from '@/lib/life/hood/city'
 import {missionById} from '@/lib/life/hood/story/director'
 import {storyOrder} from '@/lib/life/hood/story/story-order'
 import {IN_FULL, IN_FULL_AT, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
@@ -18,8 +21,46 @@ describe('the six have a place in the story', () => {
   it.each(PLACED.map(p => [...p]))('%s plays %s', (key, act, v) => {
     const [m, way] = key!.split('/') as [string, string], mission = missionById(m)!, a = wayAct(mission, way)
     expect(a?.act).toBe(act); expect(wayActVariant(mission, way, act as never)).toBe(v)
-    // the word that opens it is a line of that way, and it has words
-    const o = IN_FULL_AT[key!]; if (o) { const st = mission.approaches.find(x => x.id === way)!.steps[a!.at]!; expect(st.do === 'talk' && st.say).toBe(o.say); expect(STORY_WORDS[o.say as never]).toBeTruthy() }
+    // the word that opens it is a line of that way, and it has words; or he has got to the place it happens in
+    const o = IN_FULL_AT[key!], st = mission.approaches.find(x => x.id === way)!.steps[a!.at]!
+    if (o?.say) { expect(st.do === 'talk' && st.say).toBe(o.say); expect(STORY_WORDS[o.say as never]).toBeTruthy() }
+    if (o?.go) expect(st).toMatchObject({do: 'reach', at: o.go})
+  })
+  /**
+   * A mission asks one question of its own (its turn), and a game may not answer it first. Each of these was read against
+   * its mission's turn; a turn that changes brings the game back to be read again.
+   */
+  it('a game does not answer the question its mission still has to ask', () => {
+    const turns = Object.fromEntries(PLACED.map(([key]) => [key, missionById(key!.split('/')[0]!)!.complication?.choices.map(c => c.id).join(' ') ?? '']))
+    expect(turns).toEqual({
+      // under the stand he is seen or he is not; whether Dad is told comes after
+      'no-ticket/fence': 'truth cover',
+      // he rode it: what he says about it at work is the turn
+      'the-only-bus/board': 'truth excuse silence',
+      // through the crowd to the bay; which bus he takes there is the turn
+      'm10-rival-bus/crowd': 'board refuse fare',
+      'the-new-gate/a-piece-of-the-old': 'a-new-step where-dad-stands',
+      // led away from the storeroom; the steward with the torch is the turn
+      'their-banner/the-decoy': 'run leave-it',
+      // one more evening of three chairs; what he does about the three he missed is the turn
+      'life-three-chairs/the-chairs': 'company acknowledge continue',
+    })
+  })
+  it('he is through the gap before he is under the stand, and the usher lets him pass without a ticket in his hand', () => {
+    const m = missionById('no-ticket')!, at = wayAct(m, 'fence')!.at, steps = m.approaches.find(x => x.id === 'fence')!.steps
+    expect(steps.slice(0, at + 1).some(s => s.do === 'talk' && s.say === 'story.s.no-ticket.crew')).toBe(true); expect(steps[at]).toMatchObject({do: 'reach', at: 'pitch'})
+    expect(STORY_WORDS['story.act.hold-tongue.story.board-seen' as never] as string).not.toMatch(/ticket/)
+  })
+  it('among the other side he is in nobody’s shirt, and in his own everywhere else', () => {
+    const open = (id: string, v?: string) => goesUnknown(newAct3d(id as never, {seed: 1, v}))
+    expect(open('straight-face', 'bus')).toBe(true); expect(open('straight-face')).toBe(true); expect(open('through-crowd', 'against')).toBe(true)
+    expect(open('straight-face', 'awake')).toBe(false); expect(open('through-crowd', 'rows')).toBe(false); expect(open('run-for-it', 'bait')).toBe(false)
+  })
+  it('the sea is offered only where it is a run away', () => {
+    expect(seaClose('hapoel-tel-aviv')).toBe(true); expect(seaClose('panathinaikos')).toBe(false); expect(seaClose('aek-athens')).toBe(false); expect(seaClose(null)).toBe(false)
+    const last = (coast: boolean) => { const s = newAct3d('run-for-it' as never, {seed: 3, v: 'bait', coast}) as FlightS; s.phase = 'last'; s.pt = 1; return s }
+    const swipe = (s: FlightS) => { const d = def3d('run-for-it'); d.input(s, {k: 'down', p: {x: 0.7, y: 0.5}, t: 0, aim: null}); d.input(s, {k: 'move', p: {x: 0.3, y: 0.5}, t: 0.1, aim: null}); d.input(s, {k: 'up', p: {x: 0.3, y: 0.5}, t: 0.12, aim: null}); return s.out }
+    expect(swipe(last(true))).toBe('sea'); expect(swipe(last(false))).toBe('home')
   })
   it.each(['hapoel-tel-aviv', 'panathinaikos'])('%s meets all six, and none twice within three chapters', club => {
     const order = storyOrder(club), at = PLACED.map(([key, act]) => ({act, i: order.findIndex(m => m.id === key!.split('/')[0])}))

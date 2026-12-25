@@ -221,7 +221,7 @@ function hero(s: HushS): Actor {
   const at = {...H.at}; let face = f.face
   // his hands lie flat and apart on the table, where she can see them: nothing in his body may be read a second way (rule life-mini-games-hand 42)
   if (s.v === 'kitchen') { pose.reachL = p3(-0.03, 0.765, 0.38); pose.reachR = p3(0.43, 0.765, 0.38); pose.grip = 0.15 + 0.3 * s.trem }
-  if (s.v === 'board') { const run = end === 'gap' ? smooth((s.pt - 1.3) / 1.1) : 0; pose.knees = run < 0.05; pose.crouch = run < 0.05 ? 1 : 0.35; if (run > 0) { at.v = -1.0 * run; at.u = lerp(0.25, 0.34, run); face = lerp(face, Math.PI, run); pose.speed = 1.7 * Math.sin(Math.PI * clamp(run)) } else if (end === 'ball' && s.pt > RULE.say) { pose.reachL = p3(0.05, 0.52, 0.3); pose.reachR = p3(0.24, 0.52, 0.3); pose.grip = 0.6 } else { /* both hands on the knee that is up, his own */ pose.reachR = p3(0.33, 0.47, 0.32); pose.reachL = p3(0.27, 0.46, 0.28); pose.grip = 0.35 } }
+  if (s.v === 'board') { const run = end === 'gap' ? smooth((s.pt - 1.3) / 1.1) : 0; pose.knees = run < 0.05; pose.crouch = run < 0.05 ? 1 : 0.35; if (run > 0) { at.v = -1.0 * run; at.u = lerp(0.25, 0.34, run); face = lerp(face, Math.PI, run); pose.speed = 1.7 * Math.sin(Math.PI * clamp(run)) } else if (end === 'ball' && s.pt > RULE.say) { pose.reachL = p3(0.01, 0.47, 0.3); pose.reachR = p3(0.27, 0.47, 0.3); pose.grip = 0.25 } else { /* both hands on the knee that is up, his own */ pose.reachR = p3(0.33, 0.47, 0.32); pose.reachL = p3(0.27, 0.46, 0.28); pose.grip = 0.35 } }
   if (s.v === 'dad') { pose.reachR = p3(0.43, 0.66 - 0.05 * s.show + 0.006 * shake, 0.2); pose.grip = s.phase === 'seen' ? 0 : 0.9 * (1 - 0.5 * s.show) }
   if (s.v === 'ofir') { if (end === 'ball' && s.pt < 0.9) pose.gesture = 'kick'; if (s.phase === 'seen') pose.lean = 0.12 }
   if (s.v === 'scarf') { const laid = laidOf(s), hem = p3(0.39, 0.9, 0.16); pose.reachR = laid > 0 && laid < 1 ? mix(hem, p3(0.03, 0.8, 0.6), smooth(laid * 1.4)) : laid >= 1 ? p3(0.12, 0.78, 0.4) : hem; pose.reachL = p3(0.12, 0.775, 0.34); pose.grip = 0.8 }
@@ -342,7 +342,7 @@ const WORDS: PlugWords = {
   'story.act.hold-tongue.story.board-gap': 'He banged on the planks with both hands so that they would look at him. You didn’t look back.',
   'story.act.hold-tongue.story.board-ball': 'You held it with two hands in the dark. It weighed like something that matters.',
   'story.act.hold-tongue.story.board-silent': 'A ticket, a marble, a photo with a corner missing. Now two people know.',
-  'story.act.hold-tongue.story.board-seen': 'The old usher looked at the two of you for a long time. Then he punched you a ticket.',
+  'story.act.hold-tongue.story.board-seen': 'The old usher looked at the two of you for a long time. Then he put out his torch.',
   'story.act.hold-tongue.story.dad-pitch': 'He nodded, slowly, as if you had passed something he had to pass too.',
   'story.act.hold-tongue.story.dad-hand': 'He looked away. He said it was the sun.',
   'story.act.hold-tongue.story.dad-scarf': 'Two people who didn’t say it, walking home with one scarf.',
@@ -398,7 +398,7 @@ const WORDS: PlugWords = {
   'story.act3d.hush.say.board.ball': '“Can I hold it?”',
   'story.act3d.hush.ans.board.ball': '“Two hands. It’s older than both of us.”',
   'story.act3d.hush.ans.board.silent': '“You can keep quiet. Look what’s down here.”',
-  'story.act3d.hush.ans.board.seen': '“First time? Then sit. In a seat.”',
+  'story.act3d.hush.ans.board.seen': '“First time? Then I saw nobody.”',
   'story.act3d.hush.say.dad.pitch': '“Theirs.”',
   'story.act3d.hush.ans.dad.pitch': '“Good answer.”',
   'story.act3d.hush.say.dad.hand': '“Yours.”',

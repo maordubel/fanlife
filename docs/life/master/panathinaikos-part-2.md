@@ -16755,6 +16755,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.flight-lace`: “The lace. Hold to tie it”
 - `story.act.cue.flight-last-bait`: “Left: the sea. Right: a door. Up: shout. Hold: stay”
 - `story.act.cue.flight-last-crowd`: “Up: the megaphone. Aside: after him”
+- `story.act.cue.flight-last-inland`: “Aside: a door. Up: shout. Hold: stay”
 - `story.act.cue.flight-last-retell`: “Aside: his turn. Hold: finish it yourself”
 - `story.act.cue.flight-last-sound`: “Hold: tell him. Up: buy it. Aside: swap”
 - `story.act.cue.flight-last-yards`: “Up: her basket. Aside: the sheet. Hold: turn round”
@@ -17566,7 +17567,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.face.say.bus.5`: “Start us a song. Go on.”
 - `story.act3d.face.say.bus.6`: “What’s so funny out there?”
 - `story.act3d.face.say.bus.away`: “I didn’t see a thing.”
-- `story.act3d.face.say.bus.big`: “Quiet! The radio… no. They scored.”
+- `story.act3d.face.say.bus.big`: “Quiet! It’s last night’s goal again.”
 - `story.act3d.face.say.bus.breath`: “Me neither. Keep singing.”
 - `story.act3d.face.say.bus.first`: “You’re new here. Where from?”
 - `story.act3d.face.say.bus.hand`: “Easy. Everybody has a home.”
@@ -17773,7 +17774,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.hush.ans.board.ball`: “Two hands. It’s older than both of us.”
 - `story.act3d.hush.ans.board.gap`: “Go! The noise is on me.”
 - `story.act3d.hush.ans.board.pal`: “Fifth. Fifth on the bench. Come when I’m first.”
-- `story.act3d.hush.ans.board.seen`: “First time? Then sit. In a seat.”
+- `story.act3d.hush.ans.board.seen`: “First time? Then I saw nobody.”
 - `story.act3d.hush.ans.board.silent`: “You can keep quiet. Look what’s down here.”
 - `story.act3d.hush.ans.dad.hand`: “That sun. Right in the eyes.”
 - `story.act3d.hush.ans.dad.pitch`: “Good answer.”

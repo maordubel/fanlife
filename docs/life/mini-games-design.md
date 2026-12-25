@@ -203,7 +203,7 @@ Each is one file of rules (`lib/life/hood/acts3d/<kind>.ts`) and one picture (`l
 | `run-for-it/their-street` | Hold still and he turns his shirt inside out as he runs | `step`, `right-way`, `silent`, `seam` | the same |
 | `run-for-it/catch` | He is the one who runs after | `whole`, `headless`, `seen`, `bench` | the same |
 | `run-for-it/market` | A friend closes one side | `money`, `part`, `closed`, `melons` | the same |
-| `run-for-it/bait` | He slows, ties a lace, and lets them see him | `sea`, `home`, `doors`, `ten-steps`, `turned-back` | the same |
+| `run-for-it/bait` | He slows, ties a lace, and lets them see him | `sea` (only where it is a run away, `seaClose`), `home`, `doors`, `ten-steps`, `turned-back` | the same |
 | `run-for-it/crowd` | Everybody hugs; aside twice and he is out | `pita`, `limp`, `megaphone` | the same |
 | `run-for-it/sound` | He stops and listens for his own drum | `bought`, `swapped`, `told`, `decoy` | the same |
 | `run-for-it/retell` | The same moves on a table, told by somebody who exaggerates | `exact`, `lion`, `mate`, `bell` | the same |
