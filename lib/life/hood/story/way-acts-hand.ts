@@ -25,7 +25,7 @@ export const FAMILY_ACTS: Readonly<Record<string, Readonly<Record<string, string
 
 const HAND: Readonly<Record<string, string>> = {
   // the terrace and the seat
-  'pao-dads-seat/early': 'four-sightlines find-my-people', 'pao-dads-seat/his-card': 'ticket-desk find-my-people', 'stand-through-it/to-the-end': 'four-sightlines terrace-echo', 'stand-through-it/sing-through': 'terrace-echo encore-beat', 'ul01-wrong-song/club-song': 'terrace-echo encore-beat',
+  'pao-dads-seat/early': 'four-sightlines find-my-people', 'pao-dads-seat/his-card': 'ticket-desk find-my-people', 'stand-through-it/to-the-end': 'four-sightlines banner-crew', 'stand-through-it/sing-through': 'terrace-echo', 'ul01-wrong-song/club-song': 'terrace-echo encore-beat',
   'ul01-wrong-song/quiet': 'four-sightlines find-my-people', 'f09-place/leader': 'dads-pace concourse-walk',
   'pao-first-look/front-place': 'four-sightlines spot-the-shirt', 'hpt-final/low-kid': 'four-sightlines find-my-people', 'ata-first-page/shoulders': 'four-sightlines spot-the-shirt',
   'm20-barrys-step/front': 'four-sightlines spot-the-shirt', 'local-hta/near': 'four-sightlines spot-the-shirt', 'm23-eye-level/rail': 'four-sightlines spot-the-shirt',
