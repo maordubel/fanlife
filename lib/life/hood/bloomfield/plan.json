@@ -141,14 +141,16 @@
  "notch": {
   "at": [48.9, 0.2],
   "w": 8.6,
-  "ramp": 11,
-  "canopy": {
-   "x0": 54.6,
-   "x1": 61.8,
-   "z0": -3.6,
-   "z1": 3.4,
-   "y": 5.6
-  }
+  "ramp": 11
+ },
+ "tunnelTop": {
+  "note": "over the players' way out, seen from the grass (walk round it, c. 2010): the blue awning on hoops, the big board, the white one leaning behind it (what the aerials show as a small white roof at x 54.6, y 5.6), the ground's own name under the press band. x, foot, head",
+  "awning": {"x0": 45.0, "x1": 52.4, "z": 0.2, "half": 1.65, "eaves": 1.95, "side": 0.45, "rise": 1.1},
+  "z": [-4.05, 4.45],
+  "board": [52.6, 3.15, 5.1],
+  "oval": [54.4, 5.0, 6.5, 0.9],
+  "name": [65.2, 9.95, 11.5],
+  "strip": [1.7, 2.7], "nameZ": [-4.05, 4.45]
  },
  "tunnel": {
   "at": [0.8, -62.7],
@@ -196,9 +198,11 @@
   "x": 67.4,
   "z0": -4.7,
   "z1": 6.4,
-  "y0": 12.6,
+  "y0": 13.6,
   "y1": 20.0,
-  "deep": 1.5
+  "head": 18.3,
+  "deep": 1.5,
+  "note": "the box, its advertising head and the glass band of the press under it, re-measured from the walk round the grass (c. 2010) with the west block as the lens's measure"
  },
  "fence": {
   "h": 3.0,

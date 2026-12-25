@@ -7,7 +7,7 @@
  * inside) was laid over the streets as one box of 132 × 142 m, which cut Sheerit Israel, HaThiya and Leoforos Alexandras.
  * Pure.
  */
-import {leoforos} from '@/lib/life/rush-render/look/frontage'
+import {leoforosPlace, leoforosWall} from '../leoforos/street'
 import type {District} from './build'
 
 type V = {x: number; z: number}
@@ -36,8 +36,17 @@ export function bloomfieldRing(pad = 0): V[] {
 
 const inside = (p: readonly V[], x: number, z: number) => { let k = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if ((a.z > z) !== (b.z > z) && x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x) k = !k } return k }
 
-/** Bloomfield set inside its streets: its outline, its grass and its gate. Any other district comes back as it was. */
+/** Leoforos: the map gives the pitch alone, so the gaps round it were filled with blocks of flats that stood on the stands.
+ *  None of those is real: every one that touches the measured ground, or the pavement round it, goes. */
+function clearLeoforos<D extends District>(d: D): D {
+  const wall = groundWall(d); if (!wall || wall.length < 12) return d
+  const c = {x: wall.reduce((a, p) => a + p.x, 0) / wall.length, z: wall.reduce((a, p) => a + p.z, 0) / wall.length}, out = wall.map(p => { const L = Math.hypot(p.x - c.x, p.z - c.z), k = 1 + 9 / L; return {x: c.x + (p.x - c.x) * k, z: c.z + (p.z - c.z) * k} })
+  return {...d, buildings: d.buildings.filter(b => b.src !== 'fill' || !(b.p.some(p => inside(out, p.x, p.z)) || out.some(p => inside(b.p, p.x, p.z))))}
+}
+
+/** Bloomfield set inside its streets: its outline, its grass and its gate. Leoforos loses the invented blocks on its stands; any other district comes back as it was. */
 export function settleGround<D extends District>(d: D): D {
+  if (d.club === 'panathinaikos') return clearLeoforos(d)
   if (d.club !== 'hapoel-tel-aviv' || !d.groundShape?.length) return d
   const old = d.groundShape, mid = (p: readonly V[]) => ({x: p.reduce((a, q) => a + q.x, 0) / p.length, z: p.reduce((a, q) => a + q.z, 0) / p.length})
   const span = (p: readonly V[]) => Math.max(...p.map(q => q.x)) - Math.min(...p.map(q => q.x)), ring = bloomfieldRing()
@@ -55,7 +64,8 @@ export function settleGround<D extends District>(d: D): D {
 export function groundWall(d: Pick<District, 'club' | 'streets'> & {groundShape?: readonly V[] | null}): V[] | null {
   const g = d.groundShape; if (!g || g.length < 4) return null
   const a = g[0]!, b = g[g.length - 1]!, open = [...(a.x === b.x && a.z === b.z ? g.slice(0, -1) : g)]
-  return d.club === 'panathinaikos' ? leoforos(open, d.streets) : open
+  const leoforos = d.club === 'panathinaikos' ? leoforosPlace(open) : null // the map gives Leoforos's pitch, the measured ground its walls
+  return leoforos ? leoforosWall(leoforos) : open
 }
 
 /** the ground as slices of its own outline, for everything that asks "is this built on?"; `plan`: the way in and the terrace

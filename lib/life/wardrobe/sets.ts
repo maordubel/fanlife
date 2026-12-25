@@ -11,6 +11,8 @@ import type {Bottom, Hues, Piece, Top, TopCut, WearSet, Wearer} from './types'
 
 const T = (cut: TopCut, a: Hues, b?: Hues, c?: Hues, sleeves?: 'short' | 'long'): Top => ({cut, a, b, c, sleeves})
 const B = (cut: Bottom['cut'], a: Hues, b?: Hues): Bottom => ({cut, a, b})
+/** a basketball vest over a tee, its number on the chest and the back (4 to 15, the numbers a team wore) */
+const VEST = (no: number): Top => ({cut: 'singlet', a: 'club', b: 'club2', c: '#f0ece4', sleeves: 'short', no})
 const KIT: Top = {cut: 'jersey', kit: 'season'}, RECENT: Top = {cut: 'jersey', kit: 'recent'}, OLD: Top = {cut: 'jersey', kit: 'old'}
 const JEAN = ['#4b6382', '#38506e', '#60789a'] as const, FADED = ['#7f95ad', '#8fa3b8'] as const, DARK = ['#24272e', '#2f323a', '#1f2530'] as const
 const CREAM = '#ece4d4', WHITE = '#f0ece4', BLACK = '#222327', NAVY = '#1b2a4a', KHAKI = '#a88d6e', SAND = '#c9b298', OLIVE = '#59603f', GREY = '#8b8d92', BROWN = '#5c4635'
@@ -105,6 +107,15 @@ export const SETS: readonly WearSet[] = [
   named('gur-sticks', 'gur-katamin', ['man'], T('check', '#3a3a3e', '#7a3a38'), B('jeans', '#2c3444'), [['wraps', '#26272b']], 'the flannel shirt, taped wrists', {shoes: '#cfccc5'}),
   named('veteran', 'veteran', ['elder', 'man'], T('shirt', '#cfc9b8', '#b9b29f'), B('trousers', '#5a5146'), [['neckerchief', 'club', 'club2']], 'short sleeves, the old club kerchief', {shoes: BROWN}),
   named('coach', 'coach', ['man'], T('training', '#2c3a54', '#d8dbe0', undefined, 'long'), B('joggers', '#2c3a54', '#d8dbe0'), [['whistle', '#c8ccd2', 'club']], 'the training top, the whistle', {shoes: WHITE}),
+  // the players: the season's own shirt on a match day, the training ground's things on every other
+  named('winger-match', 'pl-winger', MEN, KIT, B('shorts', 'club2', 'club'), [['wristband', 'club2', 'club']], 'the season’s shirt out of his shorts', {when: 'match', shoes: BLACK}),
+  named('winger-day', 'pl-winger', ['teen', 'man', 'boy'], T('training', 'club', 'club2'), B('shorts', '#1f2025', 'club2'), [['wristband', WHITE, 'club']], 'the training top, a white band on the wrist', {shoes: BLACK}),
+  named('keeper-day', 'pl-keeper', MEN, T('training', '#3a4048', 'club', undefined, 'long'), B('joggers', '#1f2025', 'club'), [['wraps', WHITE]], 'long grey sleeves, taped wrists', {shoes: BLACK}),
+  named('stopper-old', 'pl-stopper', ['man'], T('track', 'deep', 'club2'), B('trousers', '#34363d'), [['chain', '#c8ccd2']], 'the track top of a team that is only a photo now', {shoes: BROWN}),
+  named('guard-vest', 'bb-guard', MEN, VEST(7), B('shorts', 'club', 'club2'), [['wristband', WHITE, 'club']], 'the number seven vest over a white tee', {shoes: WHITE}),
+  named('centre-vest', 'bb-centre', ['man'], VEST(15), B('shorts', 'club', 'club2'), [['headband', WHITE, 'club'], ['wristband', WHITE, 'club']], 'the number fifteen vest, the headband', {shoes: WHITE}),
+  named('forward-vest', 'bb-forward', MEN, VEST(11), B('shorts', 'club', 'club2'), [['wristband', 'club', 'club2']], 'the number eleven vest, one band on the wrist', {shoes: WHITE}),
+  named('shooter-vest', 'bb-shooter', ['woman', 'teen'], VEST(9), B('shorts', 'club', 'club2'), [['headband', 'club', 'club2']], 'the number nine vest, the band that holds her hair', {shoes: WHITE}),
   named('ilan-headset', 'ilan-broadcast', ['man'], T('blazer', '#3e4452', '#d8dde4'), B('trousers', '#2e3038'), [['headphones', '#26272b', '#8b8d92'], ['lanyard', 'club', WHITE]], 'the broadcaster’s jacket, the headset', {shoes: BLACK}),
 
   /* ---- the active terrace ---- */

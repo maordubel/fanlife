@@ -49,6 +49,6 @@ const bytes = files.reduce((s, f) => s + f.bytes, 0)
 writeFileSync(join(out, 'manifest.json'), JSON.stringify({
   note: 'Bloomfield before the rebuild of 2016-2019, modelled and baked in Blender by scripts/life/blender/bloomfield/ (README.md). The photographs were used to measure places and shapes; no pixel of any picture is in these files.',
   licence: 'own geometry and bake; the concrete, plaster and metal grain is from ambientCG (CC0 1.0), see content/manual/asset-provenance.json', licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  treatment: ['bake', 'meshopt', 'encode-webp'], brands: 'none: the boards are plain or the club\'s cloth; no company\'s name or mark', deyellowedTexels: moved + (before?.deyellowedTexels ?? 0), bytes, files}, null, 1) + '\n')
+  treatment: ['bake', 'meshopt', 'encode-webp'], brands: 'no real one: the boards are blank here; the game hangs its own invented products on them (lib/life/outdoorAds.ts)', deyellowedTexels: moved + (before?.deyellowedTexels ?? 0), bytes, files}, null, 1) + '\n')
 console.log('PACKED', files.length, 'files', bytes, 'bytes, texels moved out of yellow', moved)
 for (const f of files) console.log(f.file, f.bytes)

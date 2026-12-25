@@ -10,7 +10,12 @@ import {releaseLoaded} from './hallAsset'
  * Nothing waits for it: the ground drawn in code stands until a part has arrived, and stays if it never does.
  */
 export const OLD_BLOOMFIELD_ROOT = '/life/bloomfield/'
-export type OldPart = 'inside-terrace' | 'inside-seats' | 'outside' | 'matchday'
+export type OldPart = 'inside-terrace' | 'inside-seats' | 'outside' | 'matchday' | LeoforosPart | RivalPart
+/** Leoforos's own files, on the same sheet of pictures (scripts/life/blender/leoforos/) */
+export type LeoforosPart = 'leoforos/inside-terrace' | 'leoforos/inside-seats' | 'leoforos/outside'
+/** the two Athens rivals' grounds, on the same sheet too (scripts/life/blender/rivals/) */
+export type RivalPart = 'goumas/inside-terrace' | 'goumas/inside-seats' | 'karaiskakis/inside-seats'
+export const partFile = (part: OldPart) => part.includes('/') ? `/life/${part}.glb` : `${OLD_BLOOMFIELD_ROOT}${part}.glb`
 export type OldModel = {/** one mesh a node, by its name */ nodes: Map<string, T.Mesh>; materials: Map<string, T.Material>}
 export const trimFile = (kind: 'color' | 'normal' | 'orm', lite: boolean) => `${OLD_BLOOMFIELD_ROOT}trim-${kind}-${lite ? 1024 : 2048}.webp`
 
@@ -40,7 +45,7 @@ const daySheet = (lite: boolean) => { let p = DAY.get(lite)
   if (!p) { p = new T.TextureLoader().loadAsync(dayFile()).then(t => { t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.anisotropy = lite ? 4 : 8; return {day: t} }, () => null); DAY.set(lite, p); void p.then(t => { if (!t) DAY.delete(lite) }) }
   return p }
 const GLB = new Map<OldPart, Promise<GLTF | null>>()
-const model = (part: OldPart) => { let p = GLB.get(part); if (!p) { p = loader().loadAsync(`${OLD_BLOOMFIELD_ROOT}${part}.glb`).catch(() => null); GLB.set(part, p); void p.then(g => { if (!g) GLB.delete(part) }) } return p }
+const model = (part: OldPart) => { let p = GLB.get(part); if (!p) { p = loader().loadAsync(partFile(part)).catch(() => null); GLB.set(part, p); void p.then(g => { if (!g) GLB.delete(part) }) } return p }
 let LOAD: OldLoad = async (part, lite) => { if (typeof window === 'undefined') return null; const [gltf, tex] = await Promise.all([model(part), part === 'matchday' ? daySheet(lite) : textures(lite)]); return gltf && tex ? {gltf, tex} : null }
 const REAL = LOAD
 /** test seam: a harness hands in its own loader, or null for the real one */

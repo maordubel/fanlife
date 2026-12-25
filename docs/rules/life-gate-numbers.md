@@ -16,4 +16,4 @@ Owner, 19.12.2026, about Hapoel Tel Aviv's Gate 7 and Gate 5: "Of course they ap
 - **No recorded gates.** A club with no recorded gates keeps the unnumbered words ("The gate", "His stand", "Behind the goal"). A number is never guessed.
 - **A home night only.** An away ground's gate is not ours to name. `cardGate` lists the home nights whose card names a gate.
 
-- Panathinaikos (Leoforos): Gate 13 is the ultras end (owner confirmed, 19.12.2026). No family-stand number is recorded, so the family beats stay unnumbered.
+- Panathinaikos (Leoforos): Gate 13 is the ultras end (owner confirmed, 19.12.2026). No family-stand number is recorded, so the family beats stay unnumbered. The numbers on the walls are the ground's own fourteen, from its plan (rule life-leoforos-measured).

@@ -10,6 +10,7 @@ Owner, 22.12.2026: build three grounds that serve all the clubs, one in the styl
   - `quarter`: an away match at home in the league or a cup.
   - `bowl`: a domestic final, any neutral ground in the club's own country, and an away match whose record names a big open ground.
   - `europe`: an away match in a continental competition, and any night the record puts outside the club's country.
+- A night at AEK's Nikos Goumas or at Karaiskakis, in the years they stood as modelled, belongs in the real one (owner, 25.12.2026; rule life-rival-grounds).
 - A home night keeps the club's own ground. So does a record that does not say; it is listed as unknown, never guessed.
 - A night lived by a radio, a screen or a telephone has no ground. Basketball stays in the hall.
 - The three grounds are nobody's. They stand for a kind of place. No real ground is copied, no name, sponsor or mark appears, and no lettering is invented for them. What a scene says of the venue stays what the record says.

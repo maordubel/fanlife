@@ -10,6 +10,11 @@ Before the rebuild of 2016–2019 Bloomfield stands on **leaning monolithic conc
 - **Names.** three.js takes the dot out of a node's name on loading. A zone is read with `nodeName` (`look/bloomfieldAsset.ts`), never from `mesh.name`: without it every year and both ends of the ground are drawn at once.
 - **The lawn** before the rebuild is plain and worn, bare at the goalmouths and along the touchlines; the striped lawn belongs to the rebuilt ground.
 - **The inside and the street share one map.** The inside is drawn only for a lens within the width of his own terrace or at the gate.
-- No company's name or mark on any board, and no yellow: the boards are plain or the club's cloth.
+- **Boards.** No real company's name or mark, and no yellow. Every board that carried an advert carries one of ours: LIFE's invented products and
+  the house's own titles (rule life-own-products). A board that was grey or blank in the photograph was a board not yet sold (owner, 25.12.2026:
+  "למלא את כל מקומות הפרסום, לא להשאיר אפור"), so none is left empty. Where each one hung is in `lib/life/hood/bloomfield/boards.json`, written by
+  `scripts/life/blender/bloomfield/boards.py`, with the frame it was seen in.
+- **The seats' years** follow the walk round the grass filmed about 2010: grey-blue seats all round, royal blue and purple in the middle of the west,
+  the scoreboard over the players' way out with its awning, the police building north-east and the two hotels south-west beyond the rim.
 
 Held by `tests/life-bloomfield-old.test.ts`.

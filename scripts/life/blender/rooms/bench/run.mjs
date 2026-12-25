@@ -28,12 +28,12 @@ const port = server.address().port
 const browser = await chromium.launch({executablePath: process.env.BENCH_CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
 const SCENES = (process.env.ROOMS || 'hta-1986:home:hapoel-tel-aviv:1986,hta-2005:home:hapoel-tel-aviv:2005,pao-1986:home:panathinaikos:1986,tunnel-ultras:tunnel:hapoel-tel-aviv:1986').split(',').map(s => s.split(':'))
 const KITS = (process.env.KITS || '0,1').split(',').map(Number)
-const TIERS = [{name: 'desk', w: 1366, h: 768, dpr: 2, lite: 0}, {name: 'phone', w: 390, h: 844, dpr: 1, lite: 1}]
+const TIERS = [{name: 'desk', w: 1366, h: 768, dpr: 2, lite: 0}, {name: 'phone', w: 390, h: 844, dpr: 1, lite: 1}].filter(t => !process.env.TIER || t.name === process.env.TIER)
 const rep = []
 for (const [name, room, club, year] of SCENES) for (const t of TIERS) for (const kit of KITS) {
   const page = await browser.newPage({viewport: {width: t.w, height: t.h}, deviceScaleFactor: t.dpr})
   const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 200)))
-  await page.goto(`http://127.0.0.1:${port}/?room=${room}&club=${club}&year=${year}&lite=${t.lite}&kit=${kit}&shop=${process.env.SHOP || 'club'}`)
+  await page.goto(`http://127.0.0.1:${port}/?room=${room}&club=${club}&year=${year}&lite=${t.lite}&kit=${kit}&shop=${process.env.SHOP || 'club'}&view=${process.env.VIEW || 'ultras'}`)
   await page.waitForFunction(() => window.__bench?.ready, null, {timeout: 600000, polling: 500})
   const b = await page.evaluate(() => window.__bench)
   const file = `${kit ? 'after' : 'before'}-${name}-${t.name}-${t.w}x${t.h}.jpg`

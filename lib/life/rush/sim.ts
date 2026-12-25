@@ -62,6 +62,7 @@ export type Sim = {
   x: number; z: number; vx: number; vz: number; heading: number
   speed: number
   stamina: number
+  /** a smoker's chest: how much of it is left (absent: all of it) */ lungs?: number
   stagger: number
   sprinting: boolean
   /** carry: whether the load is in his arms; steal: whether he has their banner */
@@ -387,7 +388,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     // stopping are quick, so a tap of the stick is a step and letting go is standing still (no sliding to a halt).
     const free = !!level.hood
     const drain = free ? (input.ride ? 0.045 : 0.07) : level.verb === 'carry' && s.holding ? 0.42 : 0.3
-    s.stamina = clamp(s.stamina + (s.sprinting ? -drain : free ? 0.5 : 0.16) * dt, 0, 1)
+    s.stamina = clamp(s.stamina + (s.sprinting ? -drain / (s.lungs ?? 1) : (free ? 0.5 : 0.16) * (s.lungs ?? 1)) * dt, 0, 1)
     const top = (free && input.ride ? sprint * (input.ride === 'bike' ? 1.32 : 1.55) : s.sprinting ? sprint : !free && s.stamina < 0.25 ? tired : walk) * (s.stagger > 0 ? 0.35 : 1)
     // the grip is how fast he gets up to pace (wet ground is slower), never the pace itself
     // (owner, 6.12.2026: "smooth, instant movement"): in the hood he gets up to pace faster than before and stops faster
