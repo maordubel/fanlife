@@ -367,7 +367,7 @@ export function MapScreen({travel, w, run, waypoint, wayLabel, onWaypoint, onClo
             {near && stands.map(st => { const q = toScreen(st.x, st.z, 8); return <text key={st.id} x={q.x} y={q.y} textAnchor="middle" className={css.cLabel} data-kind="stand">{w(`city.stand.${st.id}`)}</text> })}
           </g>}
           <g transform={`translate(${me.x} ${me.y})`} aria-hidden="true" className={css.me}>
-            {district && <g><rect x={-23} y={-44} width={46} height={20} rx={6} fill="var(--life-map-ink)" /><text x={0} y={-30} textAnchor="middle" fontSize={12} fontWeight={800} fill="var(--life-map-paper)">{w('hood.map.pin.you')}</text></g>}
+            {district && <g><rect x={-23} y={16} width={46} height={20} rx={6} fill="var(--life-map-ink)" /><text x={0} y={30} textAnchor="middle" fontSize={12} fontWeight={800} fill="var(--life-map-paper)">{w('hood.map.pin.you')}</text></g>}
             {!reduced && <circle r={24} className={css.mePulse} style={{stroke: mark}} />}
             <ellipse rx={13} ry={6} cy={3} className={css.meShadow} />
             <circle r={12} className={css.meDisc} style={{stroke: mark}} />
