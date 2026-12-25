@@ -51,8 +51,9 @@ const cid = (k: string) => `${k}:${Date.now().toString(36)}:${(seq++).toString(3
 const hash = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h }
 
 /** the first time a person of the street speaks to him in this life */
+/** (his father and his mother are nobody he meets: they were there first. The rest are met once) */
 export const meetCut = (who: string, met: ReadonlySet<string>): CinemaCut | null =>
-  (['dad', 'mum', 'mate', 'kiosk', 'neighbour', 'elder'] as const).includes(who as HeadWho) && !met.has(who) ? {id: cid('meet'), k: 'meet', who: who as HeadWho} : null
+  (['mate', 'kiosk', 'neighbour', 'elder'] as readonly string[]).includes(who) && !met.has(who) ? {id: cid('meet'), k: 'meet', who: who as HeadWho} : null
 
 /** a spine chapter is taken */
 export const chapterCut = (mission: string): CinemaCut | null => { const n = chapterOf(mission); return n ? {id: cid('chapter'), k: 'chapter', n, mission} : null }

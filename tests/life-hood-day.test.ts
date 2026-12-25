@@ -65,7 +65,9 @@ describe('LIFE · the day (lib/life/hood/daylight.ts)', () => {
     expect([0, 6, 9, 13, 16, 17.9, 19, 20, 22].map(h => dayPart(h * 60))).toEqual(['night', 'dawn', 'morning', 'midday', 'afternoon', 'sunset', 'dusk', 'evening', 'night'])
   })
   it('keeps one clock: it only runs forward, wraps at midnight and reads as HH:MM', () => {
-    expect(clockLabel(FIRST_CLOCK)).toBe('16:50')
+    expect(clockLabel(FIRST_CLOCK)).toBe('17:40')
+    // the first yes never jumps the hour
+    expect(clockForMission(FIRST_CLOCK, {day: 'any', place: 'home', kind: 'main'})).toBe(FIRST_CLOCK)
     expect(clockAfter(H(23, 59), 3)).toBeCloseTo(1, 5)
     expect(clockAfter(H(10), -50)).toBe(H(10))
     expect(wrapDay(-1)).toBe(DAY_MINUTES - 1)

@@ -48,6 +48,7 @@ import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type BusR
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {beaconNear, lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
+import {coldKeeper, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
 import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
@@ -235,7 +236,7 @@ export type Stage = {
   dispose(): void
 }
 export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
-export type StageStats = {/** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** why it is as sharp as it is: its picture was lost before, the card can smooth, the sharpest it may go */ held?: {hurt: boolean; can: boolean; top: number}; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** pictures and shapes on the card that are followed, and pictures put down (look/cold.ts) */ cold?: {held: number; cold: number; ms: number}; /** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** why it is as sharp as it is: its picture was lost before, the card can smooth, the sharpest it may go */ held?: {hurt: boolean; can: boolean; top: number}; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -2192,7 +2193,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
-      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus', put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); fig.userData.seatY = seats || (lifted && a.y > 0.25) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
+      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); fig.userData.seatY = seats || (lifted && a.y > 0.25) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
       // he is nobody's: the scarf is off his neck too (it is seen once, in the film, with his hand over it, and then it is inside)
       if (af.plain && !((af.act as string) === 'through-crowd' && af.filmT !== undefined && af.filmT < 2.9)) (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
@@ -2909,6 +2910,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     }
     detail?.update(cam.position) // (after the camera is set: a hard cut drew one frame with the last place's small things)
     districtDress?.view(cam); laneFleet?.update(cam)
+    if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
     cutPeople()
     { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
@@ -3131,12 +3133,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     try { sendCut(t, picCap, whole, () => renderer.initTexture(t)) } catch { /* drawn on first use instead */ }
     return true
   }
+  /** what nobody has looked at for a while leaves the card, and comes back before it is seen (look/cold.ts) */
+  const cold: Cold | null = phone && level.hood ? coldKeeper({tight: gpuHurt(), scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard: t => !!(renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture, send: t => { upload(t) }, forget: (t, by) => { uploaded.delete(t); whole.delete(t.source); for (const m of by) uploaded.delete(m) }}) : null
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
-  const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(ts) }
+  const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(cold ? ts.filter(t => !cold.isCold(t)) : ts) }
   let resting = false
   /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
   async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
-  const forgetCard = () => { uploaded = new WeakSet(); whole = new WeakSet() }
+  const forgetCard = () => { uploaded = new WeakSet(); whole = new WeakSet(); cold?.reset() }
   // a card given back by the phone starts empty: its pictures go up cut again, never at the size of their files
   if (picCap) { const again = () => { forgetCard(); if (!resting) for (const t of streetPictures()) upload(t) }; canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => canvas.removeEventListener('webglcontextrestored', again)}) }
   /** a film plays over the street in a picture of its own: on a phone the street gives the card back until it ends (owner,
@@ -3173,8 +3177,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       for (const m of Array.isArray(mat) ? mat : [mat]) { if (!warmed.has(m)) { warmed.add(m); isNew = true; texOf(m, freshTex) } if (!scanned.has(m)) { scanned.add(m); texOf(m, texs) } }
       if (isNew) fresh.push(o)
     })
+    if (cold && fresh.length) { cold.look(performance.now() / 1000); for (let i = freshTex.length; i--;) if (cold.isCold(freshTex[i]!)) freshTex.splice(i, 1) }
     let n = 0
-    for (const tx of texs) if (upload(tx) && ++n >= 6) break // a few a look: an upload is never a hitch of its own
+    for (const tx of texs) if (!cold?.isCold(tx) && upload(tx) && ++n >= 6) break // a few a look: an upload is never a hitch of its own
     if (!fresh.length) return
     lateWarm += fresh.length
     // held off the camera's layer (never `visible`: the game's own show/hide stays the game's; rush-render/lens.ts)
@@ -3221,7 +3226,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (level.hood?.home && !mast) { mast = keep(floodMast()); mast.root.visible = false; scene.add(mast.root) }
     scene.updateMatrixWorld(true)
     scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) if (!warmed.has(m)) { warmed.add(m); settled.add(m); texOf(m, texs) } })
-    const uniq = [...new Set(texs)], scanEnd = performance.now()
+    // on a phone only what is in reach of his eyes goes up now; the rest of the town goes up as he comes to it (look/cold.ts)
+    cold?.look(performance.now() / 1000)
+    const uniq = [...new Set(texs)].filter(t => !cold?.isCold(t)), scanEnd = performance.now()
     let sliceStart = scanEnd, batch = 0
     for (let i = 0; i < uniq.length; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.(0.6 * (i + 1) / uniq.length); await nextFrame(); batch = 0; sliceStart = performance.now() } }
     const uploadEnd = performance.now()
@@ -3260,7 +3267,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     }
     return {n, skinned: sk, looks: looks.size, idles, feet}
   }
-  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, smooth, held: {hurt: gpuHurt(), can: canSm, top: sharp ? sharp.max : dprMax}, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  const stats = (): StageStats => ({failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, cold: cold?.count(), dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, smooth, held: {hurt: gpuHurt(), can: canSm, top: sharp ? sharp.max : dprMax}, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
   let crowdNow: {danger: number; since: number | null; phase: string} | null = null
   const pickAt = (nx: number, ny: number) => {

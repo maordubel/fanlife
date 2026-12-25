@@ -15,6 +15,8 @@ import {onPhone} from './diet'
 
 export const HELPER = '/life/lib/basis/'
 const TRY_MS = 12_000
+/** a helper that answered once may still stop in the middle of a file: after this long the desk's own file is read */
+const READ_MS = 45_000
 type Reader = Pick<KTX2Loader, 'loadAsync' | 'dispose'>
 
 /** which packed forms this device's card reads, asked once on a drawing surface that is given straight back */
@@ -51,6 +53,12 @@ async function using<T>(job: (r: Reader | null) => Promise<T>): Promise<T> {
   }
 }
 
+/** one file read in good time; a helper that stopped is given back, and the next file asks a new one */
+async function read<T>(r: Reader, p: Promise<T>): Promise<T> {
+  const had = READER
+  try { return await within(p, READ_MS) } catch (e) { if ((e as Error).message === 'no answer' && READER === had) { READER = null; r.dispose() } throw e }
+}
+
 /** every picture the file names for a material is there */
 export function whole(g: Pick<GLTF, 'scene' | 'parser'>): boolean {
   const named = (g.parser.json as {materials?: {name?: string; normalTexture?: unknown; pbrMetallicRoughness?: {baseColorTexture?: unknown; metallicRoughnessTexture?: unknown}}[]}).materials ?? []
@@ -69,7 +77,7 @@ export function whole(g: Pick<GLTF, 'scene' | 'parser'>): boolean {
 export async function loadForDevice(l: GLTFLoader, url: string, phone = onPhone()): Promise<GLTF> {
   const g = phone ? await using(async r => {
     if (!r) return null
-    try { const m = await l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb')); return whole(m) ? m : null } catch { return null /* the desk's file, below */ }
+    try { const m = await read(r, l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb'))); return whole(m) ? m : null } catch { return null /* the desk's file, below */ }
   }) : null
   return g ?? l.loadAsync(url)
 }
@@ -79,6 +87,6 @@ const LOOSE = new Map<string, Promise<THREE.Texture>>()
  *  once, however many surfaces ask: each gets its own texture over the same picture. One that failed is forgotten */
 export function packedPicture(url: string): Promise<THREE.Texture> {
   let p = LOOSE.get(url)
-  if (!p) { p = using(async r => { if (!r) throw new Error('no reader'); return await r.loadAsync(url) as THREE.Texture }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
+  if (!p) { p = using(async r => { if (!r) throw new Error('no reader'); return await read(r, r.loadAsync(url)) as THREE.Texture }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
   return p.then(t => t.clone())
 }

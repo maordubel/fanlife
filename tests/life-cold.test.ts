@@ -1,0 +1,47 @@
+import * as THREE from 'three'
+import {describe, expect, it} from 'vitest'
+import {COLD, coldKeeper, putDown} from '@/lib/life/rush-render/look/cold'
+
+/** a street of walls, one every 100 m, each with its own picture */
+function street(n: number) {
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 5000), me = {x: 0, z: 0}, card = new Set<THREE.Texture>(), log = {sent: 0, down: 0}
+  const walls = Array.from({length: n}, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), new THREE.MeshStandardMaterial({map: new THREE.Texture()})); m.position.set(0, 0, i * 100); m.updateMatrixWorld(); scene.add(m); return m })
+  const map = (i: number) => (walls[i]!.material as THREE.MeshStandardMaterial).map!
+  walls.forEach((_, i) => { card.add(map(i)); map(i).addEventListener('dispose', () => { card.delete(map(i)); log.down++ }) })
+  const keeper = coldKeeper({scene, cam, me: () => me, pictures: (m, out) => { const t = (m as THREE.MeshStandardMaterial).map; if (t) out.push(t) }, onCard: t => card.has(t), send: t => { card.add(t); log.sent++ }, forget: () => undefined})
+  /** he stands at the wall `i` for a while, looking down the street away from the rest */
+  const stand = (i: number, from: number, sec: number, ahead = -1) => { me.z = i * 100; cam.position.set(0, 2, me.z - 5); cam.lookAt(0, 2, me.z + 50 * ahead); for (let t = 0; t < sec; t += 0.25) keeper.frame(from + t); return from + sec }
+  return {walls, map, card, log, keeper, stand, cam, me}
+}
+
+describe('what the card puts down (rule life-phone-card)', () => {
+  it('the longest unseen goes first, and never all at once', () => {
+    const seen = new Map([['a', 0], ['b', 5], ['c', 40]])
+    expect(putDown(seen, 41, 18, 24)).toEqual(['a', 'b'])
+    expect(putDown(seen, 41, 18, 1)).toEqual(['a'])
+  })
+  it('a long walk holds what is round him, not the whole way he came', () => {
+    const s = street(40); let t = 0
+    for (let i = 0; i < 40; i++) t = s.stand(i, t, 6, 1)
+    t = s.stand(39, t, COLD.rest + 6, 1)
+    expect(s.card.has(s.map(39))).toBe(true)
+    expect(s.card.size).toBeLessThan(8)
+  })
+  it('what he comes back to is on the card before the frame that shows it', () => {
+    const s = street(6); const t = s.stand(0, 0, COLD.rest * 3)
+    expect(s.card.has(s.map(5))).toBe(false)
+    // a jump across town, between two looks
+    s.me.z = 500; s.cam.position.set(0, 2, 480); s.cam.lookAt(0, 2, 520); s.keeper.frame(t + 0.1)
+    expect(s.card.has(s.map(5))).toBe(true)
+  })
+  it('a far thing he is looking at stays', () => {
+    const s = street(6); s.me.z = 0; s.cam.position.set(0, 2, -5); s.cam.lookAt(0, 2, 50)
+    for (let t = 0; t < COLD.rest * 3; t += 0.5) s.keeper.frame(t)
+    expect(s.log.down).toBe(0)
+  })
+  it('a picture two things share stays while one of them is near', () => {
+    const s = street(6); (s.walls[5]!.material as THREE.MeshStandardMaterial).map = s.map(0)
+    s.stand(0, 0, COLD.rest * 3)
+    expect(s.card.has(s.map(0))).toBe(true)
+  })
+})

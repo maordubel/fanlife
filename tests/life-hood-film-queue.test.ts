@@ -41,6 +41,8 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host).toMatch(/was\?\.startsWith\('walk-home'\) && shellRef\.current\.screen === 'playing'[^\n]*playBridgeRef\.current/)
     // one tap ends one film: the second tap, or a held Escape, never takes the film that has just opened
     expect(host).toContain('performance.now() - filmFrom.current >= 500'); expect(host).toContain('onSkip={skipFilm}'); expect(host).toMatch(/if \(!e\.repeat\) skipFilm\(\)/)
+    // nobody walks up to him with the new year's news before its film
+    expect(host).toMatch(/const free = playing_ [^\n]*!bridgeQ\.current\.some\(q => q\.ages\)/)
     // a life left between the two and taken up again wears its own age
     expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)
     const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]

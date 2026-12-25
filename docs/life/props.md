@@ -2,12 +2,12 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-18516 story lines read, 3367 name a thing a hand could hold, in 1234 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2405.
+18574 story lines read, 3363 name a thing a hand could hold, in 1235 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2404.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 1941 (81%) |
-| the mini-game that is about it | 329 | 34 (1%) |
+| an object drawn on the glass | 9 | 1940 (81%) |
+| the mini-game that is about it | 328 | 34 (1%) |
 | a model in the room, or in the street | 244 | 116 (5%) |
 | **nothing, the word alone** | 1823 | **314 (13%)** |
 
@@ -160,7 +160,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 | thing | nodes | object | game | model | nothing |
 |---|---|---|---|---|---|
-| radio | 128 | 106 | · | 9 | 13 |
+| radio | 127 | 105 | · | 9 | 13 |
 | photo | 103 | 81 | · | 7 | 15 |
 | ticket | 101 | 73 | 6 | 8 | 14 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
@@ -196,10 +196,10 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | envelope | 21 | 15 | · | 1 | 5 |
 | boots | 21 | 16 | · | 1 | 4 |
 | picture | 20 | 16 | 1 | · | 3 |
+| aerial | 20 | 14 | · | 1 | 5 |
 | sticker | 20 | 15 | · | 4 | 1 |
 | chalk | 20 | 19 | · | · | 1 |
 | book | 20 | 18 | · | 1 | 1 |
-| aerial | 19 | 13 | · | 1 | 5 |
 | badge | 19 | 15 | 1 | · | 3 |
 | money | 18 | 12 | 1 | 1 | 4 |
 | poster | 18 | 17 | · | 1 | · |
@@ -220,12 +220,12 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | clipping | 11 | 8 | · | · | 3 |
 | megaphone | 11 | 10 | · | · | 1 |
 | tray | 11 | 9 | · | 1 | 1 |
-| rope | 11 | 8 | · | · | 3 |
 | bedsheet | 10 | 9 | · | · | 1 |
 | bucket | 10 | 6 | · | · | 4 |
 | bib | 10 | 6 | · | 2 | 2 |
 | cups | 10 | 6 | 1 | · | 3 |
 | cap | 10 | 6 | · | 2 | 2 |
+| rope | 10 | 7 | · | · | 3 |
 | season-card | 9 | 9 | · | · | · |
 | wall-phone | 9 | 8 | 1 | · | · |
 | television | 9 | 7 | · | 2 | · |

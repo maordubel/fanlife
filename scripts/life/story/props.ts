@@ -38,7 +38,7 @@ export type Pair = {node: string; thing: string; lines: number; how: How; by: st
 
 /** what each game puts in his hands. Only what the game itself draws; a game about people or roads has no row */
 export const ACT_SHOWS: Readonly<Record<string, readonly string[]>> = {
-  'radio-dial': ['radio'], 'packet-open': ['packet', 'sticker', 'album'], 'coin-count': ['coin', 'money'], 'first-touch': ['ball'], 'street-football': ['ball'], 'penalty-wall': ['ball'], 'ball-back': ['ball'], 'dust-trials': ['ball'], 'chalk-goal': ['chalk', 'ball'],
+  'radio-dial': ['radio'], 'first-voice': ['radio'], 'packet-open': ['packet', 'sticker', 'album'], 'coin-count': ['coin', 'money'], 'first-touch': ['ball'], 'street-football': ['ball'], 'penalty-wall': ['ball'], 'ball-back': ['ball'], 'dust-trials': ['ball'], 'chalk-goal': ['chalk', 'ball'],
   'banner-crew': ['banner', 'bedsheet', 'paint'], 'cloth-roll': ['banner', 'bedsheet', 'paint'], 'tifo-mosaic': ['mosaic-sheet', 'sheet', 'banner'], 'mosaic-raise': ['mosaic-sheet', 'sheet', 'banner'],
   'spot-the-shirt': ['shirt'], 'shirt-rescue': ['shirt'], 'shirt-memory': ['shirt'], 'kit-detective': ['shirt'], 'crest-kit': ['shirt', 'badge'], 'cuff-roll': ['shirt'],
   'sticker-triangle': ['sticker', 'album'], 'swap-wall': ['sticker', 'album'], 'lost-scarf': ['scarf'], 'programme-hunt': ['programme'], 'ticket-desk': ['ticket', 'two-tickets', 'card'], 'pocket-check': ['key', 'keys', 'ticket', 'two-tickets', 'card', 'coin'],
@@ -173,8 +173,8 @@ export const NOT_A_THING: Readonly<Record<string, string>> = {
   'time and the match': 'days year rain lights life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set',
   'hands, faces, sleeves': 'foot hand hands finger thumb mouth face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold',
   'words, sums and feelings': 'message move way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
-  // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got)
-  'the same word for something else': 'box ring ticket screen',
+  // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got, a radio he does without)
+  'the same word for something else': 'box ring ticket screen radio',
   'describing the word after it': 'one first old own whole last other back same next second of new is small little long more big was away wrong two empty right real short good third left different far best older late young only open hundred isn’t slow spare few full goes ordinary bare till to for in on by and the you at too times folded money a',
 }
 const NOT = new Set(Object.values(NOT_A_THING).join(' ').split(' '))

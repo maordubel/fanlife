@@ -22,6 +22,7 @@ Maor Harel owns every app here and works alone, with Claude as the whole enginee
 - **Design is original and built for the phone first.** Each product has its own identity (never a template), mobile and desktop are two designs, touch targets are at least 44px, and the Dubel Team credit stays in the footer.
 - **Our own things first.** The owner's Drive (tagged index), this repository and THE WORKER are searched before anything is drawn or imported (rule our-own-art-first).
 - **Import before you build.** Look for a ready-made tool, asset or dataset first and log it in `docs/fanlife/import-register.md` (rule import-first). LIFE work follows the master bible (rule life-master-bible).
+- **Import before you build.** Look for a ready-made tool, asset or dataset first and log it in `docs/fanlife/import-register.md` (rule import-first). For anything that is seen, the owner's Drive library comes first: `docs/fanlife/drive-library/index.json` (rule drive-library-first). LIFE work follows the master bible (rule life-master-bible).
 - **Say what you noticed.** If you see an upgrade, a reuse or a risk beyond the task, give it one line at the end of the report. He asked for this.
 
 ## How to work a task
