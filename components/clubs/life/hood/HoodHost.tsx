@@ -166,7 +166,7 @@ import {Film, type FilmGlass} from './Film'
 import {Cupboard} from './Cupboard'
 import {Slip} from './Slip'
 import {echoFor, momentOf, MOMENTS} from '@/lib/life/hood/story/moments'
-import {ownedPrints, shopWear, togglePrint, wornHat, wornPrint as wornDesign} from '@/lib/life/hood/shopWear'
+import {intoShirt, ownedPrints, shopWear, togglePrint, wornHat, wornPrint as wornDesign} from '@/lib/life/hood/shopWear'
 import {kitCard, loadKitWear, type KitWear} from '@/lib/life/hood/kitWear'
 import {buyAtKiosk, kioskWindow, reserveShirt, chooseShirt, luckyLine, outcomeOf, recordNight, retireShirt, setLucky, wardrobe, wearAgain, type WardState, type WardrobeView} from '@/lib/life/hood/wardrobe'
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
@@ -1240,6 +1240,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const run = runRef.current!, who = level.hood!.people.find(q => q.id === filmWith(id)) ?? (id === 'last-shot' ? {x: run.sim.x + 0.62, z: run.sim.z} : undefined)
     // the shirt and the scarf: once he has them on, the first person of the street to see says so (a line, once; flag wear:*)
     let then = thenIn
+    if (id === 'first-shirt') { const ps = playRef.current.state, flags = intoShirt(ps.flags); if (flags !== ps.flags) { setPlay({...playRef.current, state: {...ps, flags}}); window.setTimeout(persist, 0) } }
     if (id === 'first-shirt' || id === 'the-scarf') {
       const wf = id === 'first-shirt' ? 'wear:shirt' : 'wear:scarf'
       then = () => { thenIn?.(); const ps = playRef.current.state; if (ps.flags[wf]) return
