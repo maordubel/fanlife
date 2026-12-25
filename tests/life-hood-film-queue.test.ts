@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
-import {BRIDGE_NEXT, bridgeKept, bridgeNote, AGE_FILM, askYear, BRIDGE_GAP, bridgeDue, bridgeForAge, filmSeen, filmWaiting, yearSeen, bridgesAlive, dayIndex, isMorningBridge, type BridgeAsk, type BridgeHere} from '@/lib/life/hood/film'
+import {BRIDGE_NEXT, bridgeKept, bridgeNote, AGE_FILM, askYear, BRIDGE_GAP, bridgeDue, bridgeForAge, yearFilm, filmSeen, filmWaiting, yearSeen, bridgesAlive, dayIndex, isMorningBridge, type BridgeAsk, type BridgeHere} from '@/lib/life/hood/film'
 import {COMPANION, companionStart, companionStep, paceFrom} from '@/lib/life/hood/companion'
 import {PACE} from '@/lib/life/hood/pace'
 import {glassKey} from '@/lib/life/hood/playGlass'
@@ -15,11 +15,11 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(bridgesAlive(q, dayIndex(4, 0))).toHaveLength(1)
     expect(bridgesAlive(q, dayIndex(4, 1))).toHaveLength(0)
     // an age jump has no last day; a morning's bridge has only its own
-    expect(bridgesAlive([{id: 'age-jump'}, {id: 'morning-after', until: dayIndex(4, 0)}], dayIndex(4, 1)).map(b => b.id)).toEqual(['age-jump'])
+    expect(bridgesAlive([{id: 'paper-press'}, {id: 'morning-after', until: dayIndex(4, 0)}], dayIndex(4, 1)).map(b => b.id)).toEqual(['paper-press'])
     expect(host).not.toMatch(/filter\(q => !q\.id\.startsWith\('walk-home'\)\)/)
   })
   it('a morning\'s bridge plays in his room in the morning, or waits and is never played elsewhere', () => {
-    expect(isMorningBridge('morning-after')).toBe(true); expect(isMorningBridge('matchday-morning')).toBe(true); expect(isMorningBridge('age-jump')).toBe(false)
+    expect(isMorningBridge('morning-after')).toBe(true); expect(isMorningBridge('matchday-morning')).toBe(true); expect(isMorningBridge('paper-press')).toBe(false)
     for (const id of ['morning-after', 'matchday-morning'] as const) { const q: BridgeAsk[] = [{id}]
       expect(bridgeDue(q, {...HERE, inGround: true}), 'in the stand at night').toBe(-1)
       expect(bridgeDue(q, HERE), 'in the street at dusk').toBe(-1)
@@ -32,7 +32,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(bridgeDue(q, {...HERE, inGround: true})).toBe(-1); expect(bridgeDue(q, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(q, HERE)).toBe(0)
     expect(bridgeDue(q, {...HERE, busy: true})).toBe(-1); expect(bridgeDue(q, {...HERE, since: BRIDGE_GAP - 1})).toBe(-1)
     // the film of his age is the turn of the year itself: before every other that waits, and at once
-    const year: BridgeAsk[] = [{id: 'shirt-in-street', out: true}, {id: 'age-jump', out: true, ages: {from: 12, to: 13}}]
+    const year: BridgeAsk[] = [{id: 'shirt-in-street', out: true}, {id: 'paper-press', out: true, ages: {from: 12, to: 13}}]
     expect(bridgeDue(year, {...HERE, since: 0})).toBe(1); expect(bridgeDue(year, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(year, {...HERE, busy: true})).toBe(-1)
     // but he walks home from the chapter's last night at the age he lived it, and only then the year turns, with no gap
     const night: BridgeAsk[] = [year[0]!, year[1]!, {id: 'walk-home-won', out: true}]
@@ -53,21 +53,23 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host.match(/cinemaRef\.current\?\.untitle\(\)/g)).toHaveLength(2)
     // a life left between the two and taken up again wears its own age
     expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)
-    const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
+    const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'paper-press', out: true}]
     expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
   })
   it('the film of his year is in his save: a page loaded again still opens on it, once, and no life sees it twice', () => {
-    const id = bridgeForAge(6, 7, false)!, one = askYear([], {id, ages: {from: 6, to: 7}, out: true}); expect(id).toMatch(/^paper-/)
+    const id = bridgeForAge(6, 7)!, one = askYear([], {id, ages: {from: 6, to: 7}, out: true}); expect(id).toMatch(/^paper-/)
     const flags: Record<string, unknown> = {[AGE_FILM]: one.flag}
     // the page went before it played: the same ask comes back with the life, for the age it was asked at and no other
     expect(filmWaiting(flags, 7)).toEqual({id, ages: {from: 6, to: 7}, out: true}); expect(filmWaiting(flags, 8)).toBeNull()
     // it has played or been skipped: nothing waits, and the save remembers it
     const after = {...flags, ...yearSeen(flags, id)}; expect(filmWaiting(after, 7)).toBeNull(); expect(filmSeen(after, id)).toBe(true); expect(filmWaiting({...after, [AGE_FILM]: one.flag}, 7)).toBeNull()
     // an old save, or a broken word in it, is a life with no film waiting
-    for (const f of [{}, {[AGE_FILM]: 'nothing'}, {[AGE_FILM]: 'age-jump|7|7'}, {[AGE_FILM]: 'x|6|7'}]) expect(filmWaiting(f, 7)).toBeNull()
+    for (const f of [{}, {[AGE_FILM]: 'nothing'}, {[AGE_FILM]: 'paper-one-short|7|7'}, {[AGE_FILM]: 'x|6|7'}, /* a save from before the 27 */ {[AGE_FILM]: 'age-jump|6|7'}, {[AGE_FILM]: 'same-scarf|6|7'}]) expect(filmWaiting(f, 7)).toBeNull()
     // two years that turned before he was back in the street: one film, the last one, from the age he was
-    const two = askYear([{id: 'shirt-in-street', out: true}, one.ask], {id: 'age-jump', ages: {from: 7, to: 9}, out: true})
-    expect(two.q.filter(b => b.ages)).toEqual([{id: 'age-jump', ages: {from: 6, to: 9}, out: true}]); expect(two.q).toHaveLength(2); expect(filmWaiting({[AGE_FILM]: two.flag}, 9)?.ages).toEqual({from: 6, to: 9})
+    const two = askYear([{id: 'shirt-in-street', out: true}, one.ask], {id: 'paper-press', ages: {from: 7, to: 9}, out: true})
+    expect(two.q.filter(b => b.ages)).toEqual([{id: 'paper-press', ages: {from: 6, to: 9}, out: true}]); expect(two.q).toHaveLength(2); expect(filmWaiting({[AGE_FILM]: two.flag}, 9)?.ages).toEqual({from: 6, to: 9})
+    // a second year with no film of its own: the one that waits carries him all the way, and with none waiting there is none
+    expect(yearFilm(one.q, null)).toBe(id); expect(yearFilm([], null)).toBeNull(); expect(yearFilm(one.q, 'paper-press')).toBe('paper-press')
     // and the host reads it when a life is loaded, and strikes it off when the film ends
     expect(host).toContain('filmWaiting(p.state.flags, p.state.age)'); expect(host).toContain('...yearSeen(cur.flags, was)')
   })
@@ -100,7 +102,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
   })
   // owner, 25.12.2026: "no film twice, none at the wrong moment, always what he wears now, always his own save"
   it('one film never lies over another, or over the game in his hands, and what waits is in the save', () => {
-    const q: BridgeAsk[] = [{id: 'new-day'}, {id: 'age-jump', ages: {from: 9, to: 10}, out: true}]
+    const q: BridgeAsk[] = [{id: 'new-day'}, {id: 'paper-press', ages: {from: 9, to: 10}, out: true}]
     expect(bridgeDue(q, {...HERE, inRoom: true, morning: true}), 'a morning at the new age, before the film that turns it').toBe(-1)
     expect(bridgeDue(q, HERE)).toBe(1)
     const kept = {[BRIDGE_NEXT]: bridgeNote({id: 'walk-home-won', out: true, until: 20})}

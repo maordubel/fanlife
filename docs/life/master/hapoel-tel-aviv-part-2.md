@@ -1,69 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
-### Age 34 (2012) · The second lid `home-second-lid`
-
-*Road scene · Adult · given by Dad at Home · any day · 18:10 (sunset)*
-
-**Open when:** not after “Their Saturday”; any of: the road “Returned supporter” is open / the road “Returned supporter” is open / the road “Family first” is open / the road “Family first” is open / the road “Rebuilding” is open / the road “Rebuilding” is open / the life remembers `script:HOME.08:house`.
-
-**Direction**
-
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
-- **Who wants what:** Dad gives it: “I’ve eaten. Honestly.”
-- **What changes:** keeps “Her recipe card” in the Box
-- **Playable action:** He plays “Cups on the café table”: Look at the goal you both saw. Before it: talk to Dad.
-- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2012. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2012.
-- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He insists he’s eaten. The container is nearly full.”). During “Cups on the café table” the camera does not move: precision input.
-- **Important prop:** Her recipe card · tin
-- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
-- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
-- **Outcome reaction:** Stay and eat with him → no line: the aftermath card says it · Tell the truth, take a smaller box → no line: the aftermath card says it · Bring the box back next visit → no line: the aftermath card says it
-- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
-- **Contract (§4):** hook “I’ve eaten. Honestly.” · need: Dad asks it · collision “He insists he’s eaten. The container is nearly full.” · approaches: 1 step in the first way · play: Cups on the café table: Look at the goal you both saw · complication: Stay and eat with him / Tell the truth, take a smaller box / Bring the box back next visit · payoff the aftermath card · aftermath: keeps “Her recipe card” in the Box
-
-**The offer**
-
-> **Dad:** “I’ve eaten. Honestly.”
-
-- If he comes back while it is open — Dad: “Home. Sit with him.”
-- When it is done — Dad: “She puts the lid down when someone sits.”
-
-**How he does it (2 ways; the ones with no condition are always open)**
-
-1. **Sit and share the meal** `sit`
-   1. Talk to Dad (Home): Dad: “Sit. It tastes better with two.”
-      - **Mini-game on this line:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Remember the cups. Put each one back. Use two taps or drag a cup to its original position. Watch for a nudge. Tap when the glasses line up or swipe down to walk away.
-   - **What this way changes:** nothing material
-
-2. **Bring a box for later** `the-box`
-   1. Fetch tin at Kiosk corner — objective: “Pick up the collection tin”
-      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
-   - **What this way changes:** nothing material
-
-**The turn (told as it happens, after his first step)**
-
-> “He insists he’s eaten. The container is nearly full.”
-
-- **Stay and eat with him** `eat` → the life remembers `script:HOME.10:meal` = stayed · Dad +2 (bond)
-- **Tell the truth, take a smaller box** `smaller-box` → the life remembers `script:HOME.10:meal` = smaller · Dad +1 (bond)
-- **Bring the box back next visit** `return-it` → the life remembers `script:HOME.10:meal` = returned · promise “the lid”: made
-
-**The one last step every way ends on:** Talk to Dad (Home): Dad: “Same day next week. Bring the lid.”
-
-**Aftermath**
-
-> Three people, one meal, and a recipe you keep.
-
-- **What is true afterwards, whatever he chose:** keeps “Her recipe card” in the Box
-
-**Every other line of this scene (variants the life chooses by what it remembers)**
-
-- `story.m.home-second-lid.aftermath.return-it`: “The box comes back washed. Mum lifts the lid and checks that you ate.”
-- `story.m.home-second-lid.aftermath.smaller-box`: “A smaller box, and the truth with it. Next week Mum cooks for two.”
-- `story.s.home-second-lid.box`: “Take it. She makes too much.”
-
 ### Age 34 (2012) · From crew to the boardroom `turn-boardroom`
 
 *Road scene · Adult · given by Ofir at School · any day · 07:35 (morning)*
@@ -782,7 +718,7 @@
 
 ## Age 35 · 2013
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 35 (2013) · Who did the work? `crowd-the-work`
 
@@ -1023,7 +959,7 @@
 
 ## Age 36 · 2014
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 36 (2014) · It used to be here `f21-place`
 
@@ -1907,7 +1843,7 @@
 
 ## Age 37 · 2015
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 37 (2015) · His Stories `dads-stories`
 
@@ -2206,7 +2142,7 @@
 
 ## Age 38 · 2016
 
-*Time card: the film “paper-pencil-door” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “A pencil line every summer.” · “The street went to bed. We didn’t.”; in a life with no child, the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the film “paper-pencil-door” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “A pencil line every summer.” · “The street went to bed. We didn’t.”; in a life with no child, the chapter’s card alone.*
 
 ### Age 38 (2016) · What is left now `f22-left`
 
@@ -2752,7 +2688,7 @@
 
 ## Age 39 · 2017
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 39 (2017) · The hall before the signature `found-morning`
 
@@ -3263,7 +3199,7 @@
 
 ## Age 40 · 2018
 
-*Time card: the film “paper-ten-slow” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “Ten minutes slow. He set it daily.” · “One of us grew. One of us didn’t.”; in a life with no child, the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the film “paper-ten-slow” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “Ten minutes slow. He set it daily.” · “One of us grew. One of us didn’t.”; in a life with no child, the chapter’s card alone.*
 
 ### Age 40 (2018) · The place that was not kept `f23-not-kept`
 
@@ -3861,7 +3797,7 @@
 
 ## Age 41 · 2019
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 41 (2019) · The Cupboard `dads-cupboard`
 
@@ -4045,7 +3981,7 @@
 
 ## Age 42 · 2020
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 42 (2020) · The years that were elsewhere `f24-elsewhere`
 
@@ -4719,7 +4655,7 @@
 
 ## Age 43 · 2021
 
-*Time card: the film “paper-double-knot” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The last coin out of the bucket.” · “I still check the knot.”; in a life with no child, the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the film “paper-double-knot” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The last coin out of the bucket.” · “I still check the knot.”; in a life with no child, the chapter’s card alone.*
 
 ### Age 43 (2021) · He invited you to eat `r-dist-s3`
 
@@ -4842,7 +4778,7 @@
 
 ## Age 44 · 2022
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 44 (2022) · An ordinary Saturday `f25-ordinary`
 
@@ -5532,7 +5468,7 @@
 
 ## Age 45 · 2023
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 45 (2023) · The Shutters `the-shutters`
 
@@ -6060,7 +5996,7 @@
 
 ## Age 46 · 2024
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”; when he wears the scarf, the film “same-scarf” ([year] · the same colours): 3 shots (close, match, long); on screen: “Same colours. A different man inside them.” · “[year] · the same colours”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 46 (2024) · You can come for one evening `f26-one-evening`
 
@@ -6374,7 +6310,7 @@
 
 ## Age 47 · 2025
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 47–48 (2025) · From the small hall to Europe `w-z06`
 
@@ -6913,7 +6849,7 @@
 
 ## Age 48 · 2026
 
-*Time card: the film “paper-two-passports” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The same face. More of it.” · “Two of us, and nobody to ask.”; in a life with no child, the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the film “paper-two-passports” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The same face. More of it.” · “Two of us, and nobody to ask.”; in a life with no child, the chapter’s card alone.*
 
 ### Age 48 (2026) · Who is waiting for whom `f27-favour`
 
@@ -7370,7 +7306,7 @@
 
 ## Age 50
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 50 · Someone else’s first time `f28-their-first`
 
@@ -7518,7 +7454,7 @@
 
 ## Age 54
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 54 · The page left open `f29-open-page`
 
@@ -7600,7 +7536,7 @@
 
 ## Age 56
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 56 · Who Holds the Tickets `who-holds-the-tickets`
 
@@ -7672,7 +7608,7 @@
 
 ## Age 58
 
-*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+*Time card: the chapter’s card alone, no film.*
 
 ### Age 58 · The plan on the fridge `f30-tickets`
 
@@ -13942,17 +13878,6 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.narr.act-child.1`: “The first thing I remember is the light under the door, and Dad’s radio on the other side of it. Everything after that, I learned in this street.”
 - `story.narr.act-child.2`: “I was six. The world was one street long, and at the end of it, the floodlights.”
-- `story.narr.age-jump.child.1`: “Then I grew. It happens while you are not looking.”
-- `story.narr.age-jump.child.2`: “Years go by in a street the way the trams do: you only notice the ones you missed.”
-- `story.narr.age-jump.man.1`: “And then I was the one getting up early on a Saturday to wake someone.”
-- `story.narr.age-jump.man.2`: “Dad got slower. The walk to the ground got longer. We never took a shortcut.”
-- `story.narr.age-jump.man.3`: “Time is a funny thing in a stand. It stops for ninety minutes and then it runs.”
-- `story.narr.age-jump.teen.1`: “Then I was [age], and everything was very serious.”
-- `story.narr.age-jump.teen.2`: “Somewhere in there my voice broke. Mostly in the stands.”
-- `story.narr.age-jump.teen.3`: “The shirt fit. The boy inside it didn’t, yet.”
-- `story.narr.age-jump.young.1`: “Then the years started going faster. Nobody warns you about that.”
-- `story.narr.age-jump.young.2`: “I grew up, mostly. Saturdays didn’t.”
-- `story.narr.age-jump.young.3`: “Work, rent, the bus. And in between, the club.”
 - `story.narr.dial-to-floodlight.1`: “The lights came on over the roofs, and the whole street turned its head.”
 - `story.narr.dial-to-floodlight.2`: “From our window you could see the floodlights. That was enough to know where to go.”
 - `story.narr.dial-to-floodlight.3`: “On a match night the street had one direction.”
@@ -14007,9 +13932,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.narr.new-day.young.3`: “Some mornings I still heard the kiosk shutter in my sleep.”
 - `story.narr.new-day.young.4`: “Dad called every morning. He never said why. He didn’t have to.”
 - `story.narr.new-day.young.5`: “The street had new faces. They were standing exactly where the old ones used to.”
-- `story.narr.same-scarf.1`: “Same scarf. Older neck.”
-- `story.narr.same-scarf.2`: “I never washed it. Mum tried twice.”
-- `story.narr.same-scarf.3`: “Some things you keep because they keep you.”
 - `story.narr.street-to-stand.1`: “Then the tunnel, and then the green. I have never got used to the green.”
 - `story.narr.street-to-stand.2`: “You hear it before you see it. Then you see it, and you forget to breathe.”
 - `story.narr.street-to-stand.3`: “Dad squeezed my hand at the top of the steps. Every time.”
