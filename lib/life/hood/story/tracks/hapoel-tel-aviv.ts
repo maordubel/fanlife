@@ -26,7 +26,7 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
   // shut first and the second half (late, its own entry), or the set at home with Dad, who does not do basketball but does
   // his son (the canon's television). The final itself is never played: the walk after is.
   {n: 'cup-stall', year: 1993, giver: ['efi', 'mate'], place: 'kiosk', where: 'street', day: 'matchday', verbs: ['late-shift', 'ticket-desk'], keep: null, flags: ['track:hta:stall'], fail: 'soft',
-    ways: [{id: 'hand-it-over', steps: [t('kiosk'), t('mate')]}, {id: 'close-it', steps: [get('kiosk', 'bag', 2), t('kiosk')], challenge: careful(2)}, {id: 'tv-with-dad', steps: [go('home'), t('dad')], stays: true}], choices: ['shut-it', 'trust-him']},
+    ways: [{id: 'hand-it-over', steps: [t('kiosk')]}, {id: 'close-it', steps: [get('kiosk', 'bag', 2), t('kiosk')], challenge: careful(2)}, {id: 'tv-with-dad', steps: [go('home'), t('dad')], stays: true}], choices: ['shut-it', 'trust-him']},
   // Pilot C (1996–97): his father's gate (the family stand, the long side) or his friends' (the end behind the goal, rule
   // life-stand-gates): two places, two sounds (cinema/gate.ts),
   // and the Double remembers which (feel/voice.ts → CALLBACKS). The gate numbers stay off the glass until the owner says them.

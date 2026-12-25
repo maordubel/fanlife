@@ -6,6 +6,7 @@
  * Authored fiction only: the four people of the hood, six places, no club, no date, no score. Words in `words.ts`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {HALF_SCARF_CHILD} from './half-scarf'
 import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
@@ -159,6 +160,7 @@ export const CHILDHOOD_SPINE: readonly (readonly string[])[] = [
 const side = {stage: 'child', kind: 'side', template: null, episode: null, complication: null, day: 'any'} as const
 /** optional, once each: they open as the life goes on and never block it */
 export const CHILDHOOD_SIDES: Mission[] = [
+  ...HALF_SCARF_CHILD,
   {...side, id: 'old-photo', age: 6, giver: 'dad', place: 'home', approaches: [a('look', [go('home')], [{bond: 'dad', n: 1}])], converge: talk('dad', 'story.s.old-photo.dad'), aftermath: [{flag: 'story:saw-photo'}]},
   {...side, id: 'lost-ball', age: 7, giver: 'mate', place: 'pitch', needs: {has: ['story:done:first-noise']}, approaches: [a('search', [go('pitch'), get('corner', 'bag')], [{bond: 'mate', n: 1}]), a('ask', [talk('neighbour', 'story.s.lost-ball.neighbour')], [{bond: 'neighbour', n: 1}])], converge: talk('mate', 'story.s.lost-ball.mate'), aftermath: [{rep: 1}]},
   {...side, id: 'pay-back', age: 8, giver: 'kiosk', place: 'kiosk', needs: {has: ['story:owes-kiosk'], money: 1}, approaches: [a('coin', [get('home', 'coin')], [{money: -1}]), a('work', [get('kiosk', 'bag', 2)], [{bond: 'kiosk', n: 1}])], converge: talk('kiosk', 'story.s.pay-back.kiosk'), aftermath: [{flag: 'story:owes-kiosk', v: false}, {bond: 'kiosk', n: 1}]},

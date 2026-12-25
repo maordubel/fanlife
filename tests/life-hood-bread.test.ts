@@ -6,6 +6,8 @@ describe('LIFE · the bread (lib/life/hood/bread.ts) — a short errand with thr
   const o = {age: 8, week: 3, matchday: false, busy: false, flags: {}}
   it('Mum calls once a week, to a boy, never on matchday or over a chapter', () => {
     expect(breadNow(o)).toBe(true)
+    // the first loaf of his life is the chapter's: no second one on the same doorstep
+    expect(breadNow({...o, age: 6, flags: {}})).toBe(false); expect(breadNow({...o, age: 6, flags: {'story:done:half-a-loaf': true}})).toBe(true); expect(breadNow({...o, age: 8, flags: {}})).toBe(true)
     expect(breadNow({...o, age: BREAD.to + 1})).toBe(false); expect(breadNow({...o, matchday: true})).toBe(false); expect(breadNow({...o, busy: true})).toBe(false)
     expect(breadNow({...o, flags: {[breadFlag(3)]: 'home'}})).toBe(false); expect(breadNow({...o, week: 4, flags: {[breadFlag(3)]: 'home'}})).toBe(true)
   })

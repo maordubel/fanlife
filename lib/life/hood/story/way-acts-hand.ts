@@ -69,6 +69,7 @@ const HAND: Readonly<Record<string, string>> = {
   'raj-changed-hand/record': 'radio-dial drawer-pull', 'fen-dads-side/neighbours': 'radio-dial keepsake-give', 'fen-dads-side/record': 'radio-dial programme-hunt', 'zri-six-marks/voice': 'radio-dial phone-call', 'local-par/turn-over': 'radio-dial drawer-pull', 'r-story-s4/the-tape': 'radio-dial drawer-pull',
   'ul06-gate/radio': 'radio-dial', 'zri-the-coat/radio-outside': 'radio-dial phone-call', 'hpt-rotterdam/wait': 'radio-dial spot-the-shirt', 
   // the ball, only where a ball is
+  'half-a-loaf/the-road': 'penalty-wall street-football',
   'hall-the-door/bounce': 'penalty-wall street-football', 'm01-frequency/yard': 'street-football first-touch', 'm02-left-foot/wall': 'penalty-wall tile-flick', 'coach-rotate/the-shy-one': 'street-football penalty-wall',
   'pitch-with-them/the-long-ball': 'first-touch penalty-wall', 'f14-evening/stay': 'street-football first-touch dust-trials',
   // the walk, the road
@@ -79,6 +80,7 @@ const HAND: Readonly<Record<string, string>> = {
   'drive-the-lights/to-the-ground': 'drive-dad radio-dial', 'ul02-marker/went': 'four-journeys platform-run', 'loyal-paint/the-route': 'programme-hunt fanzine-deadline', 'away-abroad/drive-all-night': 'programme-hunt radio-dial',
   'f14-evening/go': 'find-my-people spot-the-shirt', 'f22-left/group': 'find-my-people one-exposure', 'f23-not-kept/here': 'find-my-people', 'the-end/lookout': 'find-my-people four-sightlines', 
   // the picture
+  'the-photo/ask-for-it': 'who-was-there one-exposure', 'wrong-shirt/inside-out': 'concourse-walk dads-pace', 'rubber-band/kick': 'first-touch street-football', 'other-half/beside-it': 'keepsake-give', 'good-tickets/warn-them': 'ticket-desk three-yeses',
   'photo-refusal/the-wide-one': 'one-exposure', 'photo-reunion/step-back': 'one-exposure find-my-people', 'f20-picture/wait': 'one-exposure find-my-people', 'f20-picture/pose': 'one-exposure spot-the-shirt', 'ata-third-drawing/three-views': 'one-exposure four-sightlines',
   // the counter, the crates, the coins
   'pay-back/work': 'crate-shift late-shift', 'kiosk-shift/stock': 'crate-shift late-shift', 'f13-wage/full': 'crate-shift late-shift', 'f13-wage/refuse': 'three-yeses coin-count', 'the-week/the-shift': 'late-shift crate-shift', 'papers/counter': 'late-shift coin-count',

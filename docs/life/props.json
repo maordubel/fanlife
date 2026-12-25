@@ -1,23 +1,23 @@
 {
  "before": {
   "object": 9,
-  "act": 328,
+  "act": 334,
   "model": 244,
-  "nothing": 1885
+  "nothing": 1889
  },
  "now": {
-  "object": 1995,
+  "object": 2004,
   "act": 33,
   "model": 117,
-  "nothing": 321
+  "nothing": 322
  },
  "open": {
   "radio": 13,
   "photo": 16,
   "ticket": 14,
   "shirt": 8,
-  "coat": 18,
   "scarf": 14,
+  "coat": 18,
   "ball": 10,
   "box": 11,
   "card": 11,
@@ -27,14 +27,14 @@
   "key": 3,
   "pen": 7,
   "coin": 8,
-  "newspaper": 11,
+  "newspaper": 12,
   "cup": 7,
   "drum": 8,
   "shoes": 2,
   "note": 6,
   "album": 4,
-  "half-ticket": 5,
   "two-tickets": 6,
+  "half-ticket": 5,
   "phone": 5,
   "notebook": 3,
   "flag": 8,

@@ -64,7 +64,7 @@ export const FOUND: readonly Chapter[] = [
   {id: 'found-yeses', scenes: ['FOUND.02'], age: 39, giver: ['mate', 'mate'], place: 'school', day: 'any', after: 'found-morning', mood: 'slow', verbs: ['who-was-there', 'late-shift'], fail: 'none',
     ways: [
       {id: 'the-table', steps: [go('school'), talk('mate', s('found-yeses', 'table'))], fx: [sf('FOUND', 'asked', 'table')]},
-      {id: 'one-by-one', steps: [talk('kiosk', s('found-yeses', 'cashbook')), talk('mate', s('found-yeses', 'table'))], fx: [sf('FOUND', 'asked', 'each'), {bond: 'kiosk', n: 1}]},
+      {id: 'one-by-one', steps: [talk('kiosk', s('found-yeses', 'cashbook'))], fx: [sf('FOUND', 'asked', 'each'), {bond: 'kiosk', n: 1}]},
     ],
     turn: [
       {id: 'separate-cashbook', fx: [sf('FOUND', 'books', 'separate'), {rep: 1}]},

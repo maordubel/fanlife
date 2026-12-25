@@ -1,5 +1,306 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 34 (2012) · The second lid `home-second-lid`
+
+*Road scene · Adult · given by Dad at Home · any day · 18:10 (sunset)*
+
+**Open when:** not after “Their Saturday”; any of: the road “Returned supporter” is open / the road “Returned supporter” is open / the road “Family first” is open / the road “Family first” is open / the road “Rebuilding” is open / the road “Rebuilding” is open / the life remembers `script:HOME.08:house`.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Dad gives it: “I’ve eaten. Honestly.”
+- **What changes:** keeps “Her recipe card” in the Box
+- **Playable action:** He plays “Cups on the café table”: Look at the goal you both saw. Before it: talk to Dad.
+- **Establishing shot:** Wide on Home (on Shalom Aleichem), the gold hour, 18:10, 2012. Slate: on Shalom Aleichem · the gold hour · 18:10 · 2012.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He insists he’s eaten. The container is nearly full.”). During “Cups on the café table” the camera does not move: precision input.
+- **Important prop:** Her recipe card · tin
+- **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
+- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Stay and eat with him → no line: the aftermath card says it · Tell the truth, take a smaller box → no line: the aftermath card says it · Bring the box back next visit → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “I’ve eaten. Honestly.” · need: Dad asks it · collision “He insists he’s eaten. The container is nearly full.” · approaches: 1 step in the first way · play: Cups on the café table: Look at the goal you both saw · complication: Stay and eat with him / Tell the truth, take a smaller box / Bring the box back next visit · payoff the aftermath card · aftermath: keeps “Her recipe card” in the Box
+
+**The offer**
+
+> **Dad:** “I’ve eaten. Honestly.”
+
+- If he comes back while it is open — Dad: “Home. Sit with him.”
+- When it is done — Dad: “She puts the lid down when someone sits.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Sit and share the meal** `sit`
+   1. Talk to Dad (Home): Dad: “Sit. It tastes better with two.”
+      - **Mini-game on this line:** “Cups on the café table” (`cup-table`) — Look at the goal you both saw. How: Remember the cups. Put each one back. Use two taps or drag a cup to its original position. Watch for a nudge. Tap when the glasses line up or swipe down to walk away.
+   - **What this way changes:** nothing material
+
+2. **Bring a box for later** `the-box`
+   1. Fetch tin at Kiosk corner — objective: “Pick up the collection tin”
+      - **Mini-game opens here:** “The door” (`pocket-check`) — Keys, two tickets, the card. How: Tap keys, two tickets, your card and the token. Tap an object to pack it. Tap inside the pocket to unpack. Take the essentials before filling the last space. Scene: A hall table and a coat by the door.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “He insists he’s eaten. The container is nearly full.”
+
+- **Stay and eat with him** `eat` → the life remembers `script:HOME.10:meal` = stayed · Dad +2 (bond)
+- **Tell the truth, take a smaller box** `smaller-box` → the life remembers `script:HOME.10:meal` = smaller · Dad +1 (bond)
+- **Bring the box back next visit** `return-it` → the life remembers `script:HOME.10:meal` = returned · promise “the lid”: made
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Same day next week. Bring the lid.”
+
+**Aftermath**
+
+> Three people, one meal, and a recipe you keep.
+
+- **What is true afterwards, whatever he chose:** keeps “Her recipe card” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.home-second-lid.aftermath.return-it`: “The box comes back washed. Mum lifts the lid and checks that you ate.”
+- `story.m.home-second-lid.aftermath.smaller-box`: “A smaller box, and the truth with it. Next week Mum cooks for two.”
+- `story.s.home-second-lid.box`: “Take it. She makes too much.”
+
+### Age 34 (2012) · From crew to the boardroom `turn-boardroom`
+
+*Road scene · Adult · given by Ofir at School · any day · 07:35 (morning)*
+
+**Open when:** the life remembers `script:BUS.03:clean`; not after “Handed On”; any of: after “From crew to duty” / the life remembers `script:DISPLAY.04:stopped` / the road “The bridge between two stands” is open / the road “The bridge between two stands” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Ofir gives it: “The old crew wants match tickets. Quietly.”
+- **What changes:** nothing material: what he chose is remembered
+- **Playable action:** He plays “Written or spoken”: Sort every card by the rule. Before it: talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2012. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2012.
+- **Blocking:** Ofir at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The ask is quiet. The answer won’t be.”). During “Written or spoken” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Disclose the past, public terms → no line: the aftermath card says it · Grant the favour → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “The old crew wants match tickets. Quietly.” · need: Ofir asks it · collision “The ask is quiet. The answer won’t be.” · approaches: 1 step in the first way · play: Written or spoken: Sort every card by the rule · complication: Disclose the past, public terms / Grant the favour · payoff the aftermath card · aftermath: remembered by the life
+
+**The offer**
+
+> **Ofir:** “The old crew wants match tickets. Quietly.”
+
+- If he comes back while it is open — Ofir: “The meeting room.”
+- When it is done — Ofir: “The past is visible. Good.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Ask for a public hearing** `the-hearing`
+   1. Talk to Batya (Home): Batya: “Two witnesses. Both affected. Both heard.”
+      - **Mini-game on this line:** “Written or spoken” (`ticket-desk`) — Sort every card by the rule. How: Swipe left for written, right for spoken. Read each card. Written proof belongs on the left. A spoken promise belongs on the right. You can tap the two buttons instead.
+   - **What this way changes:** nothing material
+
+2. **Meet the old crew** `the-old-crew`
+   1. Go to The corner (on Geula) — objective: “To the corner”
+      - **Mini-game opens here:** “The crowd” (`find-my-people`) — Find him. How: Pan across the crowd. Tap the matching scarf. Move the crowd sideways and look for the supporter in your colours. Tap the person, or call out for a clue. Scene: A crowd seen from inside it.
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “The ask is quiet. The answer won’t be.”
+
+- **Disclose the past, public terms** `disclose` → the life remembers `script:TURN.02:past` = public · the road “Club owner, in pencil” is open — opens: “The number not on a shirt” (r-owner-s1)
+- **Grant the favour** `favour` → the life remembers `script:TURN.02:past` = favour
+
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “Daylight. That’s the only way.”
+
+**Aftermath**
+
+> Two of the old crew nod at you in the corridor. The third looks at his shoes.
+
+- **What is true afterwards, whatever he chose:** nothing material
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.turn-boardroom.aftermath.favour`: “The tickets went out in a plain envelope. The crew nod at you in the corridor. The rest of the board has stopped.”
+- `story.s.turn-boardroom.crew`: “Just a few. For old times.”
+- `story.s.turn-boardroom.end.favour`: “Quietly, they said. Listen to it.”
+
+### Age 34 (2012) · Opening night `curator-opening`
+
+*Road scene · Adult · given by Batya (as Barry) at School · any day · 07:35 (morning)*
+
+**Open when:** after “The empty hanger”; not after “The Way Home”; any of: the road “Exhibition curator” is open / the road “Exhibition curator” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
+- **Who wants what:** Batya gives it: “Loans in, credits right, doors on time.”
+- **What changes:** reputation +1 · the life remembers `script:JOB16:held`
+- **Playable action:** He plays “Sort it”: Your coins from her change. Before it: talk to Batya.
+- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2012. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2012.
+- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“One credit is missing. Doors in ten.”). During “Sort it” the camera does not move: precision input.
+- **Important prop:** bag
+- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Open on time → no line: the aftermath card says it · Open late, fix it first → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
+- **Contract (§4):** hook “Loans in, credits right, doors on time.” · need: Batya asks it · collision “One credit is missing. Doors in ten.” · approaches: 1 step in the first way · play: Sort it: Your coins from her change · complication: Open on time / Open late, fix it first · payoff the aftermath card · aftermath: reputation +1 · the life remembers `script:JOB16:held`
+
+**The offer**
+
+> **Batya:** “Loans in, credits right, doors on time.”
+
+- If he comes back while it is open — Batya: “The hall.”
+- When it is done — Batya: “Every object has a name.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Check every credit** `the-credits`
+   1. Talk to Batya (Home): Batya: “Object, owner, lender. All three.”
+      - **Mini-game on this line:** “Sort it” (`kit-detective`) — Your coins from her change. How: Tap an item, then tap its matching pile. Check the details on the objects. Pick an item and tap a destination. You can also drag it there.
+   - **What this way changes:** nothing material
+
+2. **Bring the last loan in** `the-loans`
+   1. Fetch bag at Home — objective: “Carry the bags”
+      - **Mini-game opens here:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand. Scene: A stockroom, crates coming off a van, then a foreman counting notes into an open hand..
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “One credit is missing. Doors in ten.”
+
+- **Open on time** `on-time` → the life remembers `script:JOB16:opening` = on-time · keeps “The exhibition card” in the Box
+- **Open late, fix it first** `late` → the life remembers `script:JOB16:opening` = late
+
+**The one last step every way ends on:** Talk to Batya (Home): Batya: “Doors open.”
+
+**Aftermath**
+
+> The exhibition opened. Everyone’s name is on the wall.
+
+- **What is true afterwards, whatever he chose:** reputation +1 · the life remembers `script:JOB16:held`
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.m.curator-opening.aftermath.on-time`: “The doors opened on the minute. One card on the wall was blank, and its owner found it first.”
+
+### Age 34–48 (2012) · The call back `yaron-call`
+
+*Conversation · with Yaron (the friend from the service) · The quiet square · played once; a person offers at most one a week*
+
+*Source: GOLD-02:yaron, GX-ARC:payoff*
+
+**Open when:** after the conversation “A pair of hands”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); a smile. A conversation that leaves something behind.
+- **Who wants what:** Yaron: To leave at the end of one shift without explaining himself to anyone.
+- **What changes:** The fridge again, twenty years on. · You sorted it with money. He’s pleased anyway. · Advice where hands were asked for.
+- **Playable action:** He chooses: Turn up again, at eight / Book him a van and two lads / Give advice, not hands
+- **Establishing shot:** Wide on The quiet square (HaKovshim on HaKovshim), midday, 14:00, 2012. Slate: HaKovshim on HaKovshim · midday · 14:00 · 2012.
+- **Blocking:** Yaron at The quiet square: Marks his rota in pen on the back of an old ticket; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Yaron and him, a two-shot at the hook. Close: on the turning point (“Remember the fridge? I’ve got a kid moving out now. Third floor again…”). Hold on Yaron after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Turn up again, at eight → “His kid, your back, the same kind of fridge. You both laugh on the second landing.” · Book him a van and two lads → Yaron: “You’ve gone posh.” · Give advice, not hands → Yaron: “I asked for hands.”
+- **Handoff back to gameplay:** Control returns in the street at The quiet square; the next person with something for him is marked.
+- **Contract (§4):** hook “Remember the fridge? I’ve got a kid moving out now. Third floor again. I’m too old for fr…” · need: Yaron wants: To leave at the end of one shift without explaining himself to anyone. · collision “Remember the fridge? I’ve got a kid moving out now. Third floor again. I’m too old for fr…” · approaches: 3 answers · play: the conversation · complication: Turn up again, at eight / Book him a van and two lads / Give advice, not hands · payoff “His kid, your back, the same kind of fridge. You both laugh on the second landing.” · aftermath: The fridge again, twenty years on. · You sorted it with money. He’s pleased anyway. · Advice where hands were asked for.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Yaron will remember what you do next. For years.*
+
+> **Yaron:** *(smile)* “Remember the fridge? I’ve got a kid moving out now. Third floor again. I’m too old for fridges.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Turn up again, at eight** `again` — only when after the conversation “A pair of hands”
+  > *His kid, your back, the same kind of fridge. You both laugh on the second landing.*
+  - **What stays:** “The fridge again, twenty years on.” · later he is greeted: “He laughs before he says hello.”
+  - **Effects:** fondness +3 · trust +2
+
+- **Book him a van and two lads** `van`
+  > **Yaron:** “You’ve gone posh.”
+  > *He’s pleased anyway.*
+  - **What stays:** “You sorted it with money. He’s pleased anyway.” · later he is greeted: “He calls you “the van”.”
+  - **Effects:** fondness +1 · trust +1
+
+- **Give advice, not hands** `advice`
+  > **Yaron:** “I asked for hands.”
+  - **What stays:** “Advice where hands were asked for.” · later he is greeted: “He says thank you, politely, and changes the subject.”
+  - **Effects:** remembered only
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `yar-again` · Yaron · after “again”: “Eight o’clock, again. You know what that is? That’s a habit. Habits build stadiums.”
+
+### Age 34–48 (2012) · They’re looking at you `asaf-looking`
+
+*Conversation · with Asaf (the gate organiser) · The workshop · played once; a person offers at most one a week*
+
+*Source: GOLD-02:asaf, GX-ARC:payoff, the-worker:lib/life/content/screenplay/scenes.json#T03*
+
+**Open when:** after the conversation “Not whoever shouts loudest”.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Asaf: For people to see who built the display before it went up.
+- **What changes:** You led the end. He stood behind you. · One role, learned properly. · You handed it on. Your years stay.
+- **Playable action:** He chooses: Hand out the jobs, ask who can, and do it / Ask to learn one role first / Find someone younger and hand it on
+- **Establishing shot:** Wide on The workshop (on Yaavets), midday, 14:00, 2012. Slate: on Yaavets · midday · 14:00 · 2012.
+- **Blocking:** Asaf at The workshop: Hands out jobs on scraps of paper; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Asaf and him, a two-shot at the hook. Close: on the turning point (“They’re waiting for you to tell them what we do. Today I’m helping yo…”), and on every line the script marks close. Hold on Asaf after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 3 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Hand out the jobs, ask who can, and do it → Asaf: “Now let them work.” · Ask to learn one role first → Asaf: “That’s a good start. And no, I didn’t demote you. This isn’t the army.” · Find someone younger and hand it on → Asaf: “The role moves on. Your years stay.”
+- **Handoff back to gameplay:** the mini-game “The mosaic”. Then control returns in the street at The workshop.
+- **Contract (§4):** hook “Look at them.” · need: Asaf wants: For people to see who built the display before it went up. · collision “They’re waiting for you to tell them what we do. Today I’m helping you.” · approaches: 3 answers · play: the conversation · complication: Hand out the jobs, ask who can, and do it / Ask to learn one role first / Find someone younger and hand it on · payoff “Now let them work.” · aftermath: You led the end. He stood behind you. · One role, learned properly. · You handed it on. Your years stay.
+
+**The scene, word for word**
+
+> **HOOK (callback):** *Whatever you say now, Asaf will bring it up again. Count on it.*
+
+> **Asaf:** “Look at them.”
+> **Pogi:** “What?”
+> **Asaf:** *(close)* “They’re waiting for you to tell them what we do. Today I’m helping you.”
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Hand out the jobs, ask who can, and do it** `lead` — only when after the conversation “Not whoever shouts loudest”
+  > **Asaf:** “Now let them work.”
+  > **Pogi:** “I already want to fix everything.”
+  > **Asaf:** “Then start with yourself.”
+  - **What stays:** “You led the end. He stood behind you.” · later he is greeted: “He stands a step behind you now.”
+  - **Effects:** fondness +2 · trust +3
+  - **Mini-game:** “The mosaic” (`tifo-mosaic`) — Match the plan. How: Tap the big tiles to copy the small pattern. Each tap flips one tile. Match all sixteen to the sample. Watch for gusts that change a tile you already fixed.
+    - clean: “The mosaic came up perfect. He didn’t clap. He nodded.”
+    - scrappy: “Two blocks wrong. Nobody in the stand noticed.”
+    - missed: “It came up muddled and the stand loved it anyway.”
+
+- **Ask to learn one role first** `learn`
+  > **Asaf:** “That’s a good start. And no, I didn’t demote you. This isn’t the army.”
+  - **What stays:** “One role, learned properly.” · later he is greeted: “He gives you one job, the same one, every week.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Find someone younger and hand it on** `pass`
+  > **Asaf:** “The role moves on. Your years stay.”
+  - **What stays:** “You handed it on. Your years stay.” · later he is greeted: “He points at your successor: your pick.”
+  - **Effects:** fondness +1 · trust +2
+
+**Check-ins that answer this conversation (between scenes, one a day, read once)**
+
+- `asa-pass` · Asaf · after “pass”: “The young one you handed it to: she’s better than both of us. Proud of you for seeing it.”
+
 ### Age 34–41 (2012) · The last set `erez-last-set`
 
 *Conversation · with Erez (the set builder) · The workshop · played once; a person offers at most one a week*
@@ -2579,8 +2880,6 @@
 
 2. **Ask each one on their own** `one-by-one`
    1. Talk to Rafi (Kiosk corner): Rafi: “The book stays open. Anyone can read it. That’s the rule.”
-      - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too.
-   2. Talk to Ofir (The corner): Ofir: “Write down who can do Tuesday. Then who can do the rest.”
       - **Mini-game on this line:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too.
    - **What this way changes:** the life remembers `script:FOUND:asked` = each · Rafi +1 (bond)
 

@@ -10,14 +10,18 @@
  * With no coin in his pocket the kiosk man writes it on the slate: a note of trust, and he remembers that too.
  * Once a week, while he is a boy. Walking away from it loses nothing.
  */
-export const BREAD = {from: 6, to: 11, /** seconds from Mum's call until the shutter is half down */ shut: 150, /** how near the kiosk the loaf is his to ask for */ reach: 4}
+export const BREAD = {from: 6, to: 11, /** up to this age the first loaf is the chapter's */ first: 7, /** seconds from Mum's call until the shutter is half down */ shut: 150, /** how near the kiosk the loaf is his to ask for */ reach: 4}
 export type BreadPhase = 'out' | 'bag'
 export type Bread = {phase: BreadPhase; t0: number; /** the mate is holding the bag at the court */ held: boolean; /** it went on the slate */ slate: boolean}
 export type BreadEnd = 'home' | 'held' | 'late'
 export const breadFlag = (week: number) => `bread:w${week}`
-/** Mum calls after him as he steps out: a boy, a day that is not matchday, no chapter open, not yet this week */
+/**
+ * Mum calls after him as he steps out: a boy, a day that is not matchday, no chapter open, not yet this week. The first
+ * loaf of his life is a chapter (`story/half-scarf.ts → half-a-loaf`), so while he is six or seven and it is still to
+ * come she does not send him for one here too; after it, every week has its loaf.
+ */
 export const breadNow = (o: {age: number; week: number; matchday: boolean; busy: boolean; flags: Readonly<Record<string, unknown>>}): boolean =>
-  o.age >= BREAD.from && o.age <= BREAD.to && !o.matchday && !o.busy && !o.flags[breadFlag(o.week)]
+  o.age >= BREAD.from && o.age <= BREAD.to && (!!o.flags['story:done:half-a-loaf'] || o.age > BREAD.first) && !o.matchday && !o.busy && !o.flags[breadFlag(o.week)]
 export const breadStart = (now: number): Bread => ({phase: 'out', t0: now, held: false, slate: false})
 export const breadShut = (b: Bread, now: number) => now - b.t0 > BREAD.shut
 /** how much of the evening is left before the shutter, 1 → 0 (the glass draws it) */

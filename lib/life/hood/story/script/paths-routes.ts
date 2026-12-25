@@ -99,7 +99,7 @@ export const ROUTE_SCENES: readonly PathScene[] = [
       [['take', [sf('R-ABROAD', 'case', 'took'), sf('R-ABROAD', 'item', 'abroad'), rep()]], ['leave', [sf('R-ABROAD', 'case', 'lent'), sf('R-ABROAD', 'item', 'with-friend'), bond('mate', 3)]], ['empty', [sf('R-ABROAD', 'case', 'none'), rep(2)]]], [], 'who-was-there', 'pocket-check'],
     ['S2', NEIGHBOUR, 'home', [['the-laptop', [go('home'), t('neighbour', 'hour')]], ['the-local-bar', [go('kiosk'), go('home')]]],
       [['watch', [sf('R-ABROAD', 'hour', 'local-gathering'), bond('neighbour', 2)]], ['brief', [sf('R-ABROAD', 'hour', 'brief-contact'), bond('mate', 2)]], ['late', [sf('R-ABROAD', 'hour', 'later-update'), rep(), bond('mate', 1)]]], [], 'four-journeys', null],
-    ['S3', DAD, 'home', [['the-table', [go('home'), t('dad', 'table')]], ['the-old-crowd', [t('mate', 'crowd'), go('home')]]],
+    ['S3', DAD, 'home', [['the-table', [go('home'), t('dad', 'table')]], ['the-old-crowd', [go('corner')]]],
       [['family', [sf('R-ABROAD', 'visit', 'family'), bond('dad', 3), rep()]], ['friends', [sf('R-ABROAD', 'visit', 'friends'), bond('mate', 3)]], ['both', [sf('R-ABROAD', 'visit', 'joint'), rep()]]], [], 'who-was-there', null],
     ['S4', DAD, 'home', [['the-banner', [go('home'), t('dad', 'yours')]], ['a-match-there', [get('kiosk', 'ticket'), go('home')]]],
       [['life', [sf('R-ABROAD', 'welcome', 'showed-life'), rep(2), bond('dad', 2)]], ['game', [sf('R-ABROAD', 'welcome', 'went-out'), coins(-3), bond('dad', 3)]], ['stay', [sf('R-ABROAD', 'welcome', 'stayed-in'), bond('dad', 2), rep()]]], [keep('two-clocks')], 'who-was-there', null],

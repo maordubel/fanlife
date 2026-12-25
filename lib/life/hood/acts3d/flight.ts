@@ -67,8 +67,8 @@ const SHORT = {fence: 'up', crates: 'up', tyres: 'up', dog: 'up', car: 'up', tab
 type Way = {/** metres of every stretch */ segs: readonly number[]; pace: readonly [number, number]; /** seconds between two things, first and last */ step: readonly [number, number]; gap: number; up: readonly ThingK[]; down: readonly ThingK[]; side: readonly ThingK[]; arms: readonly Arm[]; looks: readonly number[]; last: number; clock: number}
 /** the eight stories: how long, how fast, what lies in the way, and the hour */
 export const WAYS: Record<FlightV, Way> = {
-  yards: {segs: [54, 58, 60], pace: [4.5, 5.6], step: [1, 0.76], gap: 4, up: ['fence', 'crates', 'fence'], down: ['sheet', 'sheet'], side: ['bin', 'crates'], arms: ['short', 'clear', 'bad'], looks: [0, 1], last: 4.4, clock: 18 * 60 + 40},
-  'their-street': {segs: [56, 60, 56], pace: [4.3, 5.2], step: [1.08, 0.86], gap: 4.4, up: ['crates', 'tyres'], down: ['plank'], side: ['bin', 'cart'], arms: ['short', 'clear', 'bad'], looks: [], last: 9.4, clock: 16 * 60},
+  yards: {segs: [54, 58, 60], pace: [4.5, 5.6], step: [1, 0.76], gap: 4, up: ['fence', 'crates', 'fence'], down: ['sheet', 'sheet'], side: ['bin', 'crates'], arms: ['short', 'clear', 'bad'], looks: [0, 1], last: 4.4, clock: 17 * 60 + 25},
+  'their-street': {segs: [56, 60, 56], pace: [4.3, 5.2], step: [1.08, 0.86], gap: 4.4, up: ['crates', 'tyres'], down: ['plank'], side: ['bin', 'cart'], arms: ['short', 'clear', 'bad'], looks: [], last: 9.4, clock: 17 * 60 + 10},
   catch: {segs: [52, 56, 62], pace: [4.6, 5.6], step: [1, 0.78], gap: 11, up: ['fence', 'crates'], down: ['sheet'], side: ['bin'], arms: ['up', 'stalls', 'road'], looks: [0], last: 5.4, clock: 8 * 60},
   market: {segs: [58, 62, 70], pace: [5, 6.1], step: [0.98, 0.74], gap: 11, up: ['crates', 'tyres'], down: ['awning', 'plank'], side: ['cart', 'bin'], arms: ['up', 'stalls', 'road'], looks: [0], last: 5.4, clock: 12 * 60 + 20},
   bait: {segs: [58, 60, 62], pace: [5, 6], step: [1.02, 0.78], gap: 4.6, up: ['crates', 'table', 'tyres'], down: ['plank', 'awning'], side: ['bin', 'cart'], arms: ['clear', 'bad', 'clear'], looks: [0, 1, 2], last: 4.6, clock: 23 * 60 + 30},
