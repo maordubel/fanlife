@@ -19,6 +19,7 @@ import { isOwner } from '@/lib/features-server'
 
 import { readDistrict } from '@/lib/life/hood/district/load'
 import { WorldQa } from './WorldQa'
+import { PaperQa } from './PaperQa'
 import { SpectorProbe } from './SpectorProbe'
 
 export const metadata: Metadata = { robots: { index: false, follow: false } }
@@ -36,6 +37,8 @@ export default async function LifeWorldQaPage({ searchParams }: { searchParams: 
   if (!qaAllowed() && !isOwner()) notFound()
   const club = await loadClub(searchParams.club ?? 'hapoel-tel-aviv')
   if (!club || !isPilot(club.data.identity.id)) notFound()
+  // the paper films alone, held at a second (scripts/life/paper/sheet.cjs): `?paper=press&t=3.2`; without `t` the film runs
+  if (searchParams.paper) return <PaperQa film={searchParams.paper} t={searchParams.t} club={club.data.identity.id} still={searchParams.still === '1'} lang={searchParams.lang ?? 'en'} hold={searchParams.has ?? 'child scarf'} />
   const district = await readDistrict(club.data.identity.id)
   if (!district || district.club !== club.data.identity.id) notFound()
   const pack = clubLife(club.data)

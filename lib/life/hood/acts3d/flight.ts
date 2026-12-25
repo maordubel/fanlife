@@ -634,7 +634,7 @@ const shot = (s: number, a: readonly number[], b: readonly number[], cue?: FilmS
 function entry(s: FlightS): FilmShot[] {
   const him = shot(1.6, [0.55, 1.1, 2.5, 0, 0.98, 0, 40], [0.4, 1.12, 2.15, 0, 1, 0, 37], 'step'), way = shot(1.8, [0.9, 0.5, -2.6, 0, 0.9, 6, 50], [0.4, 1.35, -3.3, 0, 0.95, 5, 56])
   switch (s.v) {
-    case 'yards': return [shot(1.8, [0.3, 0.55, 1.5, -0.3, 0.95, -5, 46], [0.2, 0.6, 1.1, -0.2, 0.95, -5, 42], 'crowd-hush'), him, way]
+    case 'yards': return [/* past his elbow: the three of them, coming. (it stood square behind his belt, and all that was seen was a shirt with no head) */ shot(1.8, [-0.78, 0.6, 1.3, 0.45, 0.95, -5, 55], [-0.7, 0.66, 0.9, 0.4, 0.95, -5, 51], 'crowd-hush'), him, way]
     case 'their-street': return [him, shot(1.8, [1.3, 1.5, 4.6, 0, 0.9, -4, 44], [0.8, 1.7, 5.4, 0, 0.85, -4, 42], 'heart'), way]
     case 'bait': return [shot(1.8, [0.5, 1.2, 1.9, -0.2, 1.2, -5, 42], [0.35, 1.25, 1.5, -0.2, 1.2, -5, 38], 'crowd-hush'), him, way]
     case 'catch': case 'market': return [shot(1.8, [-0.6, 0.8, 7.4, 0, 1.2, 12, 44], [-0.4, 0.95, 8, 0, 1.2, 12, 38], 'page'), him, way]

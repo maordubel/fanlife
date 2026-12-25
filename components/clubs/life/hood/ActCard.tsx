@@ -234,7 +234,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   if (said.current.line !== cue.line) said.current = {line: cue.line, at: s.t}
   return (
     <div ref={box} className={css.lgAct} data-tier={tier ?? undefined} style={{'--aspect': px.w / px.h} as CSSProperties}>
-      <GlassShell w={w} keyOf={keyOf} act={act} stage={stage} flow={flow} cue={hintText ? {...cue, line: hintText} : cue} teach={!!hintText || !!cue.hot || s.t - said.current.at < 3.2} gesture onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced}
+      <GlassShell w={w} keyOf={keyOf} act={act} stage={stage} flow={flow} cue={hintText ? {...cue, line: hintText} : cue} teach={!!hintText || !!cue.hot || s.t - said.current.at < 3.2} gesture onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced} into
         playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={hint ? w(words.hint) : null} hintKey={keyOf(words.hint)}
         controls={controlsOf(act).map(c => ({id: c.id, label: w(c.label), hold: c.hold, thumb: c.hold, value: controlValue(st.current, c.id)}))}
         onControl={(id, on) => { if (!live()) return; feel(actControl(st.current, id, on), 'touch', null) }}

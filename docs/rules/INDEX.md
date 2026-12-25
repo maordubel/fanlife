@@ -22,6 +22,8 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - `life-guidance.md` — clear how to go on: a soft light and an edge glow toward the one with the next thing, the way on the ground after 25 s lost, two tips from 40 s (can be turned off), what now on the objective
 - `life-wakes-in-his-room.md` — a new life begins in his own room; Dad's first offer is made outside, face to face; the cold open sees Dad from the street; who hears the radio first; Mum's loaf, three ends
 - `life-the-court.md` — the neighbourhood pitch is an open asphalt court among the blocks (a lot of its own beside the second side street); the story's place keeps its point at its mouth
+- [life-map-draws-what-it-shows](life-map-draws-what-it-shows.md) · LIFE: on a phone the map writes only the city it shows, and the street under a full screen rests (25.12.2026)
+- [life-map-reveals-on-time](life-map-reveals-on-time.md) · LIFE: a place is on the map, with its 3D drawing, only from the moment the story tells him of it; never a question mark
 - `life-ways-of-knowing.md` — how he knew of the night's goal is kept (seen · heard · radio · told); each stands on the archive row; the newest night only
 - `life-the-note.md` — a second leg's chapter hands him the note: the first night from the archive on its back, he turns it over, writes or folds; who went through is never said
 - `life-gestures.md` — a directed moment is one picture, one line, three things his hands can do (the long way home at the barrier; the way home that ends the life); never an answer box
@@ -394,6 +396,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-models-one-index](life-models-one-index.md) · LIFE: one index of every 3D model (`lib/life/models`); a scene asks it before a new one is made, and a new one enters it in the same pull request
 - [life-mini-games-hand](life-mini-games-hand.md) · LIFE: one run and one yard-football engine, the ball flies the drawn line, a friend asks and answers in his own words, no clock without a story reason, Royal Rumble at the café with no man from the future, a new game is one file of rules and one picture, a voice outside the picture has no tail (24.12.2026)
 - [every act is a film](life-every-act-is-a-film.md) — LIFE: entry, play and exit are directed for every mission and mini-game, with its own sound and its people in the right clothes (owner, 23.12.2026)
+- [the way in](life-the-way-in.md) — LIFE: every mission is entered through a thing, in one camera move, with no cut and no screen between; the lens leans in as he plays (owner, 24.12.2026)
 - [one type](life-one-type.md) — LIFE: two faces named once, the same line in the same face in every language, Hebrew read from the right (owner, 23.12.2026)
 - [our tools](life-use-our-tools.md) — LIFE: every job goes through the director, the scripts, the editor, VOX, HyperFrames, the one engine and our own graphics, and the report says so (owner, 23.12.2026)
 - [the story calls](life-the-story-calls.md) — LIFE: a game begins only when the script brings him to it and somebody asks; yes and no both change the life, and a role is earned before it is offered (owner, 23.12.2026)
@@ -419,6 +422,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-bus-everywhere](life-bus-everywhere.md) · LIFE: a bus stop is a short walk from every street of the map, real stops first, and a ride joins any two of them by road (24.12.2026)
 - [album-spots](album-spots.md) · THE ALBUM on every page that names a man: one component in three sizes, five open men a day, an empty frame until he is held, a link that lands on his page (24.12.2026)
 - [printful-line-survives](printful-line-survives.md) · Printful: one drawing at a time, one product a run, saved as it finishes; a supporter's print is known by its words as well as its id (25.12.2026)
+- [our-own-art-first](our-own-art-first.md) · Before drawing or importing: the owner's Drive by its tagged index, this repository, THE WORKER; taken by id in a script, one treatment, the club's colour as a mask; the pull request says what came from where (owner, 25.12.2026)
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models, and the house's own titles (BROKEN COLLECTIVE, KYPSELI TAPES, DUBEL TEAM, DUBID, TAKE ME OUT, OFFSIDES, LEGENDS MANAGER) on every advertising place; the world smokes and drinks, he may from sixteen, never as a prize (25.12.2026)
 - [owner-standing-craft](owner-standing-craft.md) · every task: the owner's Drive is read first, the skills, plugins and Blender are used, and the picture is the highest the phone holds (25.12.2026)
 - [life-one-yes](life-one-yes.md) · LIFE: the way he chose is his yes and it begins by itself; people walk up to him; no card before a game, nothing laid over one, nothing said twice (25.12.2026)
@@ -429,6 +433,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-pets-have-a-mind](life-pets-have-a-mind.md) · LIFE: DUBEL meets him at the door, has errands and a ball he brings; TUL keeps her own hours; each line about them once in a life (25.12.2026)
 - [life-touch-the-world](life-touch-the-world.md) · LIFE: a tap on a person, an animal or a thing and he goes there himself and it begins; the button stays (25.12.2026)
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models; the boy never smokes and never drinks (25.12.2026)
-- [life-map-draws-what-it-shows](life-map-draws-what-it-shows.md) · LIFE: on a phone the map writes only the city it shows, and the street under a full screen rests (25.12.2026)
-- [life-map-reveals-on-time](life-map-reveals-on-time.md) · LIFE: a place is on the map, with its 3D drawing, only from the moment the story tells him of it; never a question mark
 - [one-parsed-state](one-parsed-state.md) · The control file is parsed once for the whole server; what `readState()` returns is shared and never changed; a memo key holds only what the answer reads (25.12.2026)
