@@ -28,7 +28,7 @@ const HAND: Readonly<Record<string, string>> = {
   'pao-dads-seat/early': 'four-sightlines find-my-people', 'pao-dads-seat/his-card': 'ticket-desk find-my-people', 'stand-through-it/to-the-end': 'four-sightlines banner-crew', 'stand-through-it/sing-through': 'terrace-echo', 'ul01-wrong-song/club-song': 'terrace-echo encore-beat',
   'ul01-wrong-song/quiet': 'four-sightlines find-my-people', 'f09-place/leader': 'dads-pace concourse-walk',
   'pao-first-look/front-place': 'four-sightlines spot-the-shirt', 'hpt-final/low-kid': 'four-sightlines find-my-people', 'ata-first-page/shoulders': 'four-sightlines spot-the-shirt',
-  'm20-barrys-step/front': 'four-sightlines find-my-people concourse-walk', 'local-hta/near': 'four-sightlines find-my-people concourse-walk', 'm23-eye-level/rail': 'four-sightlines find-my-people concourse-walk',
+  'm20-barrys-step/front': 'four-sightlines', 'local-hta/near': 'four-sightlines find-my-people', 'm23-eye-level/rail': 'four-sightlines find-my-people',
   'cel-folding-chair/stand-here': 'terrace-echo encore-beat find-my-people', 'local-hta/radio': 'radio-dial touchline-mic', 
   'ata-dont-throw/sit': 'four-sightlines find-my-people', 'raj-empty-bench/stay': 'four-sightlines spot-the-shirt',
   'zri-the-coat/stay': 'four-sightlines find-my-people', 'lead-the-way/the-pitch': 'four-sightlines spot-the-shirt',

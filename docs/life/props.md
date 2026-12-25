@@ -7,9 +7,9 @@ Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand.
 | carried by | before 24.12.2026 | now |
 |---|---|---|
 | an object drawn on the glass | 9 | 1945 (81%) |
-| the mini-game that is about it | 329 | 34 (1%) |
+| the mini-game that is about it | 331 | 34 (1%) |
 | a model in the room, or in the street | 243 | 116 (5%) |
-| **nothing, the word alone** | 1831 | **317 (13%)** |
+| **nothing, the word alone** | 1829 | **317 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 

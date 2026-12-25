@@ -147,3 +147,11 @@ describe('the six have a place in the story', () => {
     for (const a of at) for (const b of at) if (a !== b && a.act === b.act && a.i !== b.i) expect(Math.abs(a.i - b.i), a.act).toBeGreaterThan(3)
   })
 })
+
+describe('a game says its way’s line', () => {
+  it('nobody who watches a match is handed a shirt rail or a microphone, and nobody who goes alone walks with a friend', () => {
+    const on = (m: string, a: string) => wayAct(missionById(m)!, a)?.act
+    for (const [m, a] of [['md05-kickoff', 'pitch'], ['md06-run', 'track'], ['md06-run', 'zone'], ['md03-warmup', 'runner'], ['md09-argument', 'hear'], ['md13-board', 'number'], ['md13-board', 'unknown'], ['md12-back', 'gap'], ['md07-flag', 'shift'], ['md11-halftime', 'stay'], ['m23-eye-level', 'rail'], ['local-hta', 'near']] as const) expect(['spot-the-shirt', 'touchline-mic'], `${m}/${a}`).not.toContain(on(m, a))
+    expect(on('m20-barrys-step', 'front')).toBe('four-sightlines')
+  })
+})

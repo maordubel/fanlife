@@ -16,6 +16,7 @@
  * him, how, and what he says are different. Pure: a seed, a clock, no dice.
  */
 import type {ActCue} from '../acts/acts'
+import {LAST_WHISTLE} from '../groundDay'
 import type {FilmShot} from './film'
 import {plug} from './plug'
 import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dState, type ArenaActor, type ArenaCam, type ArenaPose, type L3, type Stars} from './types'
@@ -373,7 +374,7 @@ export const LEVEL_PLUG = plug<LevelS>({
   air: (s, phase) => (phase === 'intro' ? {name: 'crowd-real-murmur', level: 0.3} : phase === 'result' ? {name: 'crowd-real-after', level: 0.28} : s.out === 'sung' ? {name: 'crowd-real-build', level: 0.75} : {name: 'crowd-real-murmur', level: s.phase === 'meet' || s.phase === 'end' ? 0.08 : lerp(0.62, 0.12, smooth(s.h)) + 0.14 * s.worry}),
   guide: ['Go down to his height', 'Down: kneel. Sideways: look. Still: call.', 'Your thumb is how tall you are. Down: you see between the legs. Sideways: you look round. Keep still and you call his name. Up: you stand and see over the heads.'],
   def: {
-    kind: 'level', start: levelStart, step: levelStep, input: levelInput, tap: levelTap, stars: levelStars, plane: () => null, score: s => s.leg, meter: s => clamp((s.out ? 3 : s.leg) / 3), clock: s => (s.v === 'third' ? 20 * 60 + 35 : s.late ? 22 * 60 + 10 : 17 * 60 + 12),
+    kind: 'level', start: levelStart, step: levelStep, input: levelInput, tap: levelTap, stars: levelStars, plane: () => null, score: s => s.leg, meter: s => clamp((s.out ? 3 : s.leg) / 3), clock: s => (s.v === 'third' ? 20 * 60 + 35 : s.late ? LAST_WHISTLE + 4 : 17 * 60 + 12),
     result: s => resultOf(levelStars(s), {'script:eye-level:found': s.out ?? (s.v === 'third' ? 'bench' : 'brought'), 'script:eye-level:hug': s.hug, 'script:eye-level:calls': s.called, ...(s.v === 'father' ? {'script:eye-level:shoe': s.shoe} : {'script:eye-level:whistled': s.out === 'whistle'})}),
     words: s => ({goal: `story.act3d.level.goal.${goalOf(s)}`, hint: `story.act3d.level.hint${s.v === 'third' ? '.third' : ''}`}),
     say: s => (s.phase === 'let' && s.v === 'third' && s.phaseT > 0.7 ? {key: 'story.act3d.level.say.mate', who: 'mate'} : s.line && s.t >= s.line.at && s.t < s.line.at + s.line.s ? {key: s.line.key, who: s.line.who} : null),

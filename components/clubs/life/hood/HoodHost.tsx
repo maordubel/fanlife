@@ -125,7 +125,7 @@ import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, f
 import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
 import {OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
 import {clockAfter, clockForMission, clockLabel, dayPart, FIRST_CLOCK, wrapDay} from '@/lib/life/hood/daylight'
-import {groundFull} from '@/lib/life/hood/groundDay'
+import {groundFull, LAST_WHISTLE} from '@/lib/life/hood/groundDay'
 import {crewsNow} from '@/lib/life/hood/crews'
 import {cityAir, greenAt, roomKind, soundScene} from '@/lib/life/hood/soundScene'
 import {direct, moodOf, musicMoment, musicPlace, type MusicPlace} from '@/lib/life/hood/music'
@@ -492,7 +492,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     }
   }
   const ambRef = useRef<AmbState | null>(null), talkRef = useRef<{script: TalkScript; id: string} | null>(null), typingRef = useRef(false), capEls = useRef<Record<number, HTMLElement | null>>({}), capsRef = useRef<{id: number; spot: string; key: string}[]>([])
-  const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), /** the last whistle of a night the archive has no row for, heard; and the minutes before it */ whistled = useRef<string | null>(null), between = useRef(false), unwritten = useRef<(id: string) => void>(() => undefined), wearRef = useRef(true), /** a new life woke in his room: the first offer waits until he is out beside its giver (opening.ts) */ wokeRef = useRef(false)
+  const waypointRef = useRef<PlaceId | null>(null), wayLabelRef = useRef(''), pendingDone = useRef(false), /** the last whistle of a night the archive has no row for, heard; and the minutes before it */ whistled = useRef<string | null>(null), between = useRef(false), slateRef = useRef<(force?: boolean) => void>(() => undefined), unwritten = useRef<(id: string) => void>(() => undefined), wearRef = useRef(true), /** a new life woke in his room: the first offer waits until he is out beside its giver (opening.ts) */ wokeRef = useRef(false)
   const actOneRef = useRef(false)
   const storeRef = useRef<ReturnType<typeof browserStore>>(null)
   const timers = useRef<{banner: number; place: number; voice: number; what?: number; first?: number; /** a drama's act and bridge, 700 ms after its talk */ act?: number; bridge?: number}>({banner: 0, place: 0, voice: 0}), bannerId = useRef(0)
@@ -1560,9 +1560,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   unwritten.current = id => {
     const run = runRef.current!, ps = playRef.current.state, key = `w${ps.week}d${ps.day}`, on = () => runRef.current === run && pendingDone.current && playRef.current.plan?.split('/')[0] === id
     between.current = true; stageRef.current?.actSoon?.('level')
-    // (whatever is up when it ends, a film or the map, is let end first)
-    const end = () => { if (!on()) { between.current = false; return } if (filmRef.current || shellRef.current.screen !== 'playing') { window.setTimeout(end, 400); return }
-      cue('whistle'); cue('roar'); window.setTimeout(() => { between.current = false; if (on()) { whistled.current = id; afterwardRef.current() } }, 1400) }
+    // (whatever is up, a film, the map or the notebook, is let end first: both when the match is over and when he is asked)
+    const free = () => !filmRef.current && shellRef.current.screen === 'playing', ask = () => { if (on() && !free()) { window.setTimeout(ask, 400); return } between.current = false; if (on()) { whistled.current = id; afterwardRef.current() } }
+    // two hours have gone by between the two whistles: it is that hour now, in that light, and the slate says so (rule life-one-yes 7)
+    const end = () => { if (on() && !free()) { window.setTimeout(end, 400); return } if (!on()) { between.current = false; return }
+      if (clockAt === undefined) clockRef.current = LAST_WHISTLE; slateRef.current(); window.setTimeout(() => { cue('whistle'); cue('roar') }, 700); window.setTimeout(ask, 2600) }
     if (ps.flags['stand:kick-off'] === key) { end(); return }
     setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = run.sim.t; cue('whistle'); cue('swell'); playFilm('kick-off', end, id)
   }
@@ -2222,16 +2224,17 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // The slate. A documentary says where and when before it shows anything: the town, the part of the day and the year the
   // life has reached, each time the street is given back to him at a new hour (a new life, a mission taken, a new chapter).
   const [slate, setSlate] = useState<{id: number; place: string; when: string} | null>(null), slateKey = useRef(''), slateT = useRef(0)
-  useEffect(() => {
-    if (shell.screen !== 'playing') return
+  const slateNow = (force = true) => {
     const part = dayPart(clockRef.current), yr = plateTime(play.state.age, club.born, null, unsure).year
     // only a new part of the day or a new age fires it; taking a mission does not (accept.ts)
-    if (!slateMayFire(slateKey.current, part, play.state.age)) return
+    if (!force && !slateMayFire(slateKey.current, part, play.state.age)) return
     slateKey.current = slateKeyOf(part, play.state.age)
     window.clearTimeout(slateT.current)
     setSlate({id: Date.now(), place: clubShown(club.town ?? club.skin.name), when: [w(`hood.slate.day.${part}`), clockLabel(clockRef.current), yr ? String(yr) : ''].filter(Boolean).join(' · ')})
     slateT.current = window.setTimeout(() => setSlate(null), OPEN.slateMs)
-  }, [shell.screen, play.state.age, club.born, club.town, club.skin.name, unsure, w])
+  }
+  slateRef.current = slateNow
+  useEffect(() => { if (shell.screen === 'playing') slateRef.current(false) }, [shell.screen, play.state.age, club.born, club.town, club.skin.name, unsure, w])
   // the loading mark can never stick: it ends at the cap whatever happens
   useEffect(() => { if (!opening) return; const t = window.setTimeout(() => { openAt.current = null; setOpening(false) }, OPEN.capMs); return () => window.clearTimeout(t) }, [opening])
   // the QA stand reads what a frame costs

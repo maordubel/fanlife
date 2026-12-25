@@ -59,6 +59,7 @@ import {thingOnCard} from '@/lib/life/hood/saidThing'
 import {KeepObject} from '../KeepObject'
 import css from './acts3d.module.css'
 import {actControl, controlValue, controlsNow, controlsOf} from '@/lib/life/hood/acts/controls'
+import {keyDown, keyUp} from '@/lib/life/hood/acts3d/keys'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 
 type W = (k: string, extra?: Record<string, string>) => string
@@ -176,8 +177,9 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
     // (two of an act's buttons may share a key: the one on the glass now is the one that is meant)
     const find = (k: string) => { const all = ctl.filter(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase())), now = all.length > 1 ? controlsNow(st.current).map(c => c.id) : []; return all.find(c => now.includes(c.id)) ?? all[0] }
     const down = (e: KeyboardEvent) => { const k = st.current as KickS; if (k.kind === 'kick' && k.his && flow.phase === 'play' && !flow.paused && /^Arrow(Left|Right|Down)$/.test(e.key)) { e.preventDefault(); feel(dive(k, e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0), 'touch', null); return }
-      const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || st.current.done) return; e.preventDefault(); /* one touch is one press: a key held down does not play the wall */ if (e.repeat && (c.hold || st.current.kind === 'rally' || plugOf(st.current.kind))) return; feel(actControl(st.current as never, c.id, true), 'touch', null) }
-    const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; /* (a button that has the focus is still pressed by the space bar) */ if (flow.phase === 'play' && !flow.paused) e.preventDefault(); /* (stopped: what was held is already let go, by letGo) */ if (!flow.paused) feel(actControl(st.current as never, c.id, false), 'touch', null) }
+      const c = find(e.key), on = keyDown({phase: flow.phase, paused: flow.paused, done: st.current.done, known: !!c, repeat: e.repeat, /* one touch is one press: a key held down does not play the wall */ once: !!c?.hold || st.current.kind === 'rally' || !!plugOf(st.current.kind)})
+      if (on !== 'page') e.preventDefault(); if (c && on === 'game') feel(actControl(st.current as never, c.id, true), 'touch', null) }
+    const up = (e: KeyboardEvent) => { const c = find(e.key); if (keyUp({phase: flow.phase, paused: flow.paused, done: st.current.done, held: !!c?.hold}) !== 'game') return; e.preventDefault(); feel(actControl(st.current as never, c!.id, false), 'touch', null) }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up)
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
   }) // eslint-disable-line react-hooks/exhaustive-deps
