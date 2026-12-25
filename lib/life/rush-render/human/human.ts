@@ -559,7 +559,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         m.material = mat('bib|' + base.uuid + '|' + m.geometry.uuid, base, c => stewardBib(c, m.geometry))
       }
       // last, over every finish: the cloth under a raised arm
-      if (nm === 'tint_top' && (!a.look || a.id.startsWith('look-hero')) || nm === 'tint_trim' && !a.look) if (!o.outfit || o.outfit.only) openSleeves(m.material as THREE.MeshStandardMaterial)
+      if (nm === 'tint_top' && (!a.look || a.id.startsWith('look-hero')) || nm === 'tint_trim' && !a.look) if (!o.outfit || o.outfit.only && !o.outfit.parts?.top) openSleeves(m.material as THREE.MeshStandardMaterial)
       if (x.lite) m.castShadow = false
       // (the kit's tongue lies over the teeth: an open mouth showed it before them. What is behind the teeth is mouth.ts)
       if (/Tongue/.test(n.name + (n.parent?.name ?? ''))) { tongues.push(m); return }
@@ -638,7 +638,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     model.traverse(n => { const m = n as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return; const nm = (m.material as THREE.Material).name; if (COVERED.test(nm)) tops.push(m); else if (m.name === 'Body') skins.push(m) })
     const host = skins[0] ?? tops[0]; if (!host) return
     // the store's sweatshirt: a round-necked body of its own, and his look's own sleeves sewn to it at the shoulder
-    const sweat = !want && !!own2?.outfit.print, arms = !sweat && longSleeved(tops)
+    const sweat = !want && !!(own2?.outfit.print || own2?.outfit.whole), arms = !sweat && longSleeved(tops)
     // his bones as he was built, before any clip moved them
     model.updateMatrixWorld(true)
     const inv = model.matrixWorld.clone().invert(), bones: THREE.Bone[] = []; model.traverse(n => { if ((n as THREE.Bone).isBone) bones.push(n as THREE.Bone) })
@@ -672,7 +672,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|own|${m.id}`; let g = fitted.get(key); if (!g) { g = keep(underSleeve(m.geometry, names, rest, cloth, scale, rest[n]!.clone().multiply(m.skeleton.boneInverses[i]!).multiply(m.bindMatrix))); fitted.set(key, g) } m.geometry = g }
       // under a sweatshirt his own chest and shoulders are not drawn: the open neck of the shirt he came in would show through
       if (sweat) for (const m of skins) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|limbs|${m.id}`; let g = fitted.get(key); if (!g) { g = limbsOnly(m); fitted.set(key, g) } m.geometry = g }
-      for (const m of tops) { const f = sweat ? tailorOf.frame(own2!.who) : null; if (f && m.geometry.getAttribute('aCoat')) m.material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012); else m.visible = false }
+      for (const m of tops) { if (sweat) m.castShadow = false; const f = sweat ? tailorOf.frame(own2!.who) : null; if (f && m.geometry.getAttribute('aCoat')) m.material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012); else m.visible = false }
       if (sweat) model.traverse(n => { if (n.name === 'outfit_sleeve') { const f = tailorOf.frame(own2!.who); if (f) (n as THREE.Mesh).material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012) } })
     }).catch(e => warnOnce('jersey', e))
     inflight.set(p, h); void p.finally(() => inflight.delete(p))

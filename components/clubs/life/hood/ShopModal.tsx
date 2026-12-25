@@ -19,9 +19,9 @@ import st from './store.module.css'
 import type {SwapView} from '@/lib/life/hood/swapRoom'
 
 type W = (k: string, extra?: Record<string, string>) => string
-export type ShopMode = {m: 'inspect'; key: string} | {m: 'fitting'} | {m: 'heritage'; i: number} | {m: 'bag'} | {m: 'confirm'} | {m: 'note'; key: string} | {m: 'print'; key: string} | {m: 'swap'}
+export type ShopMode = {m: 'inspect'; key: string} | {m: 'fitting'} | {m: 'heritage'; i: number} | {m: 'bag'} | {m: 'confirm'} | {m: 'note'; key: string} | {m: 'print'; key: string} | {m: 'swap'} | /** the clothes rail (Dressing.tsx, drawn by the host) */ {m: 'rail'}
 
-const label = (w: W, i: Item) => i.type === 'shirt' ? w('hood.shop.item.shirt', {season: i.kit.season}) : i.type === 'print' ? w(`hood.shop.item.print.${i.garment}`, {design: i.title}) : w(`hood.shop.item.${i.id}`, {store: w(`hood.store.${i.store}`)})
+const label = (w: W, i: Item) => i.type === 'shirt' ? w('hood.shop.item.shirt', {season: i.kit.season}) : i.type === 'print' ? w(`hood.shop.item.print.${i.garment}`, {design: i.title}) : i.type === 'wear' ? w(`hood.wear.${i.id}`) : w(`hood.shop.item.${i.id}`, {store: w(`hood.store.${i.store}`)})
 
 function Picture({i, turned}: {i: Item; turned: boolean}) {
   return i.type !== 'acc'
@@ -78,6 +78,7 @@ export function ShopModal({w, store, mode, held, wearing, basket, onMode, onAdd,
     )
   }
 
+  if (mode.m === 'rail') return null
   if (mode.m === 'print') {
     const i = all(mode.key); if (!i || i.type !== 'shirt' || !canPrint(i, store.id) || !onPrint) return null
     const d = draft ?? BLANK, view = shown ?? BLANK, num = d.number
