@@ -15,6 +15,8 @@ import sc from './screens.module.css'
 /** a wire hanger, drawn: every shirt hangs on one, an empty one waits for the next */
 const Hanger = () => <svg className={sc.hanger} viewBox="0 0 60 30" aria-hidden="true"><path d="M30 9a4.5 4.5 0 1 1 4.5-4.5M30 9v4L4 27h52L30 13" /></svg>
 
+import {ScreenHead, type KitTab} from './ScreenHead'
+
 type W = (k: string, extra?: Record<string, string>) => string
 
 function Tag({w, k}: {w: W; k: Kept}) {
@@ -22,20 +24,14 @@ function Tag({w, k}: {w: W; k: Kept}) {
   return <small className={css.lgCupWhen}>{k.year !== null ? w('hood.cup.when', {age: String(k.age), year: String(k.year)}) : w('hood.cup.when.age', {age: String(k.age)})}</small>
 }
 
-export function Cupboard({rounds, w, c, crest, links, onBuy, onFilm, onClose, onTab, shop = [], onShop, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {rounds?: import('react').ReactNode; /** the FAN LIFE store's own line, his (shopWear.ts): a tap puts it on or takes it off */ shop?: readonly ShopThing[]; onShop?: (ref: string) => void; w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; nameKey: string; look: Art | null; year: number | null; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: 'map' | 'bag') => void}) {
+export function Cupboard({rounds, w, c, crest, links, onBuy, onFilm, onClose, onTab, without, shop = [], onShop, ward = null, kiosk = null, onWear, onLucky, onRetire, onAgain, realShop = null, onRealShop, canGive, onGive, given = [], memories = []}: {rounds?: import('react').ReactNode; /** the FAN LIFE store's own line, his (shopWear.ts): a tap puts it on or takes it off */ shop?: readonly ShopThing[]; onShop?: (ref: string) => void; w: W; /** U17 · the aftermaths he chose to remember */ memories?: readonly {id: string; title: string}[]; /** U07 · Given to: what he gave away and to whom (give.ts) */ given?: readonly {thing: string; nameKey: string; look: Art | null; year: number | null; to: string}[]; /** the real shop's door, from eighteen only (`realShop.ts`) */ realShop?: string | null; onRealShop?: () => void; /** U28: a kept thing he may give away (give.ts) */ canGive?: (id: string) => boolean; onGive?: (id: string) => void; /** his shirts: tap one to put it on (`wardrobe.ts`) */ ward?: WardrobeView | null; /** the shirt in the kiosk's window, only when he came from the kiosk counter */ kiosk?: KioskWindow | null; onWear?: (year: number) => void; onLucky?: (year: number | null) => void; onRetire?: (year: number) => void; onAgain?: (year: number) => void; c: Model; crest: string | null; links: {album: string; kits: string; archive: string}; onBuy: (year: number) => void; onFilm: (id: FilmId) => void; onClose: () => void; onTab: (to: KitTab) => void; /** what this life has nothing behind yet */ without?: readonly KitTab[]}) {
   useHoldLane()
   const things = c.shelf.filter(k => k.id !== 'shirt'), first = c.shelf.find(k => k.id === 'shirt') ?? null
   return (
     <section className={css.lgScreen + ' ' + css.lgCup} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.cup.title')} data-life="hood-cupboard">
-      <div className={css.lgBar}>
-        <span className={css.lgBrandMark}>{w('hood.brand')}</span>
-        <div className={css.lgTabs}><button type="button" className={css.lgTab} onClick={() => onTab('map')}>{w('hood.tab.map')}</button><button type="button" className={css.lgTab} onClick={() => onTab('bag')}>{w('hood.tab.bag')}</button><button type="button" className={css.lgTab} aria-current="true">{w('hood.cup.tab')}</button></div>
-        <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>
-      </div>
-      <header className={css.lgCupHead}>
-        <div><p className={css.lgKicker}>{w('hood.cup.kicker')}</p><h1 className={css.lgH1}>{w('hood.cup.title')}</h1></div>
+      <ScreenHead w={w} title={w('hood.cup.title')} kicker={w('hood.cup.kicker')} at="cupboard" onTab={onTab} without={without} onClose={onClose}>
         <p className={css.lgCupPride}>{crest && <img src={crest} alt="" decoding="async" />}<b>{String(c.total)}</b><span>{w('hood.cup.pride')}</span><em>{w('hood.cup.money', {n: String(c.money)})}</em></p>
-      </header>
+      </ScreenHead>
       <div className={css.lgCupBody}>
         {rounds}
         {c.dads && (

@@ -7,6 +7,7 @@
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useMemo, useState} from 'react'
 import css from './hood.module.css'
+import {Strip} from './ScreenHead'
 import {Icon} from './Icons'
 import st from './help.module.css'
 import {actCard, cardReady, HELP_ACTS, LINES, searchHelp, TOPICS, type Topic} from '@/lib/life/hood/help/guide'
@@ -32,7 +33,7 @@ export function HelpGuide({w, onBack}: {w: W; onBack: () => void}) {
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.help.title')} data-life="hood-help">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={open ? () => setOpen(null) : onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 48}} /></div>
-      <h1 className={css.lgH1}>{open ? w(`hood.guide.${open}.title`) : w('hood.help.title')}</h1>
+      <Strip>{open ? w(`hood.guide.${open}.title`) : w('hood.help.title')}</Strip>
       {!open && <>
         <label className={st.search}><span className="sr-only">{w('hood.guide.search')}</span>
           <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={w('hood.guide.search')} data-life="hood-help-search" className="min-h-tap" /></label>
