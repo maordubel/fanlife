@@ -34,6 +34,8 @@ import {CAPS} from './caps'
 import {MOVES} from './moves'
 import {HOTEL} from './wake'
 import {plugAct, plugOf} from './plugs'
+import {def3d} from './index'
+import {glassOf} from './project'
 import {alone, type MarchS} from './march'
 import {silence, type CapoS} from './capo'
 import type {SneakS} from './sneak'
@@ -178,7 +180,8 @@ export function entryOf(s: Act3dState): FilmShot[] {
       // the stand, from his eyes
       shot(2, [v3(0.7, 2.6, -1.8), v3(0, 3.2, 8), 54], [v3(0.35, 2.5, -1.0), v3(0, 3.3, 8), 50], 'crowd-swell'),
       // his face, and behind it the match he will not see
-      shot(1.8, [v3(0.9, 2.0, 2.9), v3(0, 1.9, 0.4), 38], [v3(0.55, 2.05, 2.5), v3(0, 1.95, 0.4), 32], 'drum'),
+      // (from the side of his free hand: the megaphone stood between the lens and his face)
+      shot(1.8, [v3(-0.95, 2.0, 2.9), v3(0, 1.9, 0.4), 38], [v3(-0.6, 2.05, 2.5), v3(0, 1.95, 0.4), 32], 'drum'),
     ]
     case 'stall': return [
       // the board, laid out: everything he has to sell tonight
@@ -265,9 +268,21 @@ export const TEMPO: Readonly<Partial<Record<MusicTrack, number>>> = {
 }
 
 /** the entry as it is shown: every cut lands on a beat of the act's own track */
-export function entryFilm(act: string, s: Act3dState): FilmShot[] {
-  const bpm = TEMPO[trackOf(act) ?? 'hustle'] ?? 120, beat = 60 / bpm
-  return entryOf(s).map(x => ({...x, s: Math.max(2, Math.round(x.s / beat)) * beat}))
+export function entryFilm(act: string, s: Act3dState, tall?: number): FilmShot[] {
+  const bpm = TEMPO[trackOf(act) ?? 'hustle'] ?? 120, beat = 60 / bpm, hero = def3d(act).hero(s), p = hero.pose as {crouch?: number; knees?: boolean; sit?: boolean}
+  const up = tall && !p.crouch && !p.knees && !p.sit
+  return entryOf(s).map(x => ({...x, ...(up ? {a: faceIn(x.a, hero.at, tall), b: faceIn(x.b, hero.at, tall)} : {}), s: Math.max(2, Math.round(x.s / beat)) * beat}))
+}
+/** a picture of HIM keeps his face in it whether he is six or sixty: the lens goes up or down with him, as little as it takes.
+ *  A picture of his hands, his shoes or the way ahead is left as it was framed */
+export const FACE = {top: 0.17, low: 0.46, aspect: 0.46} as const
+export function faceIn(l: FilmShot['a'], him: L3, tall: number): FilmShot['a'] {
+  if (Math.hypot(l.look.u - him.u, l.look.v - him.v) > 0.35 || l.look.y - him.y < 0.8 || Math.hypot(l.at.u - him.u, l.at.v - him.v) > 3.6) return l
+  const face = {u: him.u, y: him.y + tall * 0.92, v: him.v}, lift = (d: number) => ({...l, at: {...l.at, y: l.at.y + d}, look: {...l.look, y: l.look.y + d}})
+  const seen = (d: number) => glassOf({...lift(d), rate: CUT}, FACE.aspect, face).y, now = seen(0); if (now >= FACE.top && now <= FACE.low) return l
+  const want = now < FACE.top ? FACE.top : FACE.low; let a = -1.2, b = 1.2
+  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (seen(m) < want) a = m; else b = m }
+  return lift(Math.max(0.3 - l.at.y, (a + b) / 2))
 }
 
 /** the picture after the last touch: how well it went (`good`: at least two stars) decides which way it moves */

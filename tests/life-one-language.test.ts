@@ -25,6 +25,7 @@ const PICTURE: readonly [string, RegExp, string][] = [
   ['hood/shop-floor.module.css', /^\.glass$/, 'the mirror’s frame and the dark around it'],
   ['hood/acts/GlassShell.module.css', /^\.count span$/, '3 · 2 · 1 fills the glass'],
   ['hood/acts3d/acts3d.module.css', /^\.(count|splash span|level)$/, 'a count and a shout that fill the glass, and the arch of the lean'],
+  ['hood/paper/paper.module.css', /^\.(photo|say|pen|year|print|title)$/, 'a paper film: prints, typed strips and years lie on one sheet the camera flies over, so they are sized in the sheet’s own unit (--u)'],
   ['hood/hood.module.css', /:focus-visible$/, 'the ring that keeps the focus readable on any picture'],
   ['hood/hood.module.css', /^(\.lgFound|\.lgDial span|0%|50%|100%)$/, 'light: what was found glows, the lamp behind the dial, the breathing stick'],
   ['hood/card/card.module.css', /^\.toast\[data-tone='up'\]$/, 'light: a gain glows in the club’s colour'],

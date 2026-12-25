@@ -32,6 +32,16 @@ describe('durable control state',()=>{
   expect((await readState()).clubs.find(c=>c.id===id)!.gaps).toEqual(['durable check'])
   expect(storageInfo().durable).toBe(true)
  })
+ it('a page render reads and parses the control file once, however often it asks, and a save is seen at once (25.12.2026)',async()=>{
+  const store=memoryStore();useDurableStore(store);await mutate(()=>true)
+  const read=store.read.bind(store);let reads=0
+  store.read=async(...a)=>{if(a[0]==='control.json')reads++;return read(...a)}
+  const all=await Promise.all(Array.from({length:30},()=>readState()))
+  expect(reads).toBe(1);expect(all.every(s=>s===all[0])).toBe(true)
+  expect(()=>{all[0]!.clubs[0]!.gaps.push('x')}).toThrow() // shared, so nobody may change it
+  await mutate(s=>{s.clubs[0]!.gaps=['saved'];return true})
+  expect((await readState()).clubs[0]!.gaps).toEqual(['saved'])
+ })
  it('a write that lost the race re-applies on the newer state instead of overwriting it',async()=>{
   const store=memoryStore();useDurableStore(store)
   await mutate(s=>{s.clubs[0]!.gaps=['a'];return true})

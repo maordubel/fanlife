@@ -11,7 +11,8 @@ export type HubClub={id:string;name:string;city:string;gates:Record<string,HubGa
 export async function hubModels(clubs:readonly ({id:string;name:string;city:string}&AccessControl)[],locale:string):Promise<{model:HubClub[];strict:HubClub[]}>{
  const preview=evaluationMode()
  // the front page's heaviest step, shared by every visitor on a warm instance for five minutes (lib/perf/memo.ts)
- return memo(`hub:${locale}:${preview}:${JSON.stringify(clubs)}`,300_000,()=>hubModelsNow(clubs,locale,preview))
+ // the key holds only what the model reads: a club's whole record carries its findings, 1.4 MB for all of them (25.12.2026)
+ return memo(`hub:${locale}:${preview}:${JSON.stringify(clubs.map(c=>[c.id,c.name,c.city,c.status,c.gates]))}`,300_000,()=>hubModelsNow(clubs,locale,preview))
 }
 async function hubModelsNow(clubs:readonly ({id:string;name:string;city:string}&AccessControl)[],locale:string,preview:boolean):Promise<{model:HubClub[];strict:HubClub[]}>{
  if(!preview){const m=await hubModel(clubs,locale,false);return {model:m,strict:m}}

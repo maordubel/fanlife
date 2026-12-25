@@ -23,6 +23,8 @@ export const NARR_COUNT: Record<string, number> = {
   'same-scarf': 3, 'street-to-stand': 3, 'dial-to-floodlight': 3, 'the-goal': 4,
 }
 const STAGED = new Set(['new-day', 'matchday-morning', 'age-jump'])
+/** whether he has a line for this film at all: one without (the shirt in the street) has its own words, and he is silent over it */
+export const speaksOver = (id: string): id is Moment => (STAGED.has(id) ? `${id}.child` : id) in NARR_COUNT
 
 export function narrate(c: NarrCtx): Narr {
   const st = stageOf(c.age)

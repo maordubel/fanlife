@@ -25,9 +25,8 @@ function withIds(s:State):State{for(const c of s.clubs)for(const f of c.findings
 const CONTROL='control.json'
 const parse=(text:string)=>withHold(withIds(withRegistry(JSON.parse(text))))
 /** The control state and, when a durable store is connected, the ETag it was read at (for a conditional write). */
-/** Public pages may share a read this instance made in the last second (one page render reads the state several times); a SAVE always
- *  re-reads (`mutate` passes 0), and the store answers an unchanged file with 304, so even that costs no download. */
-const PAGE_READ_MS=1000
+/** Public pages share one PARSED state for this long; a SAVE always re-reads the store (`mutate`) and drops the shared copy. */
+const PAGE_READ_MS=10_000
 async function readWithTag(maxAgeMs=0,shared=false):Promise<{state:State;etag:string|null}>{const d=durable();if(d){const r=await d.read(CONTROL,shared?{maxAgeMs,soft:false}:{fresh:true});return r?{state:parse(r.text),etag:r.etag}:{state:withHold(withIds(withRegistry(seedState()))),etag:null}}
  try{return{state:parse(await readFile(path.join(root(),CONTROL),'utf8')),etag:null}}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return{state:withHold(withIds(withRegistry(seedState()))),etag:null};throw e}}
 /** The last error the durable store gave on a read, for the admin's storage line; null once a read succeeds. */
@@ -38,7 +37,25 @@ const health=globalThis as typeof globalThis & {fanStoreError?:string|null;fanLa
  * so nothing is saved somewhere that will vanish. After a refusal the store is left alone for a minute — asking again on every
  * page view is what spends a capped plan's operations.
  */
-export async function readState():Promise<State>{
+export function readState():Promise<State>{
+ const d=durable();if(!d)return readStateNow() // the local file: read as it is
+ const kept=pageRead.kept
+ if(kept&&kept.store===d&&Date.now()-kept.at<PAGE_READ_MS)return kept.value
+ const mine={store:d,at:Date.now(),value:readStateNow().then(guard)}
+ pageRead.kept=mine
+ mine.value.catch(()=>{if(pageRead.kept===mine)pageRead.kept=null})
+ return mine.value
+}
+/**
+ * One parsed state for the whole server (25.12.2026). The control file had grown to 1.6 MB (the clubs' findings) and every `readState()`
+ * parsed it again; the front page asks about thirty times a render (once per club for LIFE's door alone), which was most of its 2–5 s
+ * on Cloud Run's CPU. globalThis: Next gives every route its own copy of this module. What it returns is shared, so a reader never
+ * changes it: outside production it is frozen, and a test that tries fails.
+ */
+const pageRead=((globalThis as {fanPageRead?:{kept:{store:unknown;at:number;value:Promise<State>}|null}}).fanPageRead??={kept:null})
+function guard(s:State):State{if(process.env.NODE_ENV!=='production')deepFreeze(s);return s}
+function deepFreeze(v:unknown){if(v&&typeof v==='object'&&!Object.isFrozen(v)){Object.freeze(v);for(const x of Object.values(v))deepFreeze(x)}}
+async function readStateNow():Promise<State>{
  if(durable()&&health.fanFailAt&&Date.now()-health.fanFailAt<RETRY_MS)return fallback()
  try{const r=(await readWithTag(PAGE_READ_MS,true)).state;health.fanStoreError=null;health.fanFailAt=0;remember(r);return r}
  catch(e){if(!durable())throw e;health.fanStoreError=String((e as Error)?.message||e).slice(0,300);health.fanFailAt=Date.now();console.error('[fan-life] durable store read failed:',health.fanStoreError)
@@ -72,9 +89,9 @@ const pause=(attempt:number)=>new Promise<void>(r=>setTimeout(r,Math.min(1200,60
 const WRITE_ATTEMPTS=24
 export function mutate<T>(fn:(s:State)=>T):Promise<T>{const op=(globals.fanWrites||Promise.resolve()).then(async()=>{const d=durable()
  if(d){// optimistic: read with its ETag, apply, write only if nobody wrote in between; otherwise wait a beat, re-read and re-apply
-  for(let attempt=0;attempt<WRITE_ATTEMPTS;attempt++){if(attempt)await pause(attempt);const {state:s,etag}=await readWithTag();const result=fn(s);s.revision++;await rotateAudit(s);if(await d.write(CONTROL,JSON.stringify(s),etag)){remember(s);return result}}
+  for(let attempt=0;attempt<WRITE_ATTEMPTS;attempt++){if(attempt)await pause(attempt);const {state:s,etag}=await readWithTag();const result=fn(s);s.revision++;await rotateAudit(s);const won=await d.write(CONTROL,JSON.stringify(s),etag);pageRead.kept=null;if(won){remember(s);return result}}
   throw new Error(`The control room is busy: ${WRITE_ATTEMPTS} attempts lost the race to other saves. Wait a few seconds and try again.`)}
- const s=await readState();const result=fn(s);s.revision++;await mkdir(root(),{recursive:true});await rotateAudit(s);const temp=path.join(root(),`${randomUUID()}.tmp`);await writeFile(temp,JSON.stringify(s),{mode:0o600});await rename(temp,path.join(root(),CONTROL));return result});globals.fanWrites=op.catch(()=>undefined);return op}
+ const {state:s}=await readWithTag();const result=fn(s);s.revision++;await mkdir(root(),{recursive:true});await rotateAudit(s);const temp=path.join(root(),`${randomUUID()}.tmp`);await writeFile(temp,JSON.stringify(s),{mode:0o600});await rename(temp,path.join(root(),CONTROL));return result});globals.fanWrites=op.catch(()=>undefined);return op}
 /** Archived months, newest first, for the control room or an export. */
 export async function auditArchiveMonths():Promise<string[]>{const d=durable();if(d)return(await d.list(`${AUDIT_ARCHIVE_DIR}/`)).map(f=>f.split('/').pop()!).filter(f=>/^(\d{4}-\d{2}|undated)\.jsonl$/.test(f)).map(f=>f.slice(0,-6)).sort().reverse();try{return(await readdir(path.join(root(),AUDIT_ARCHIVE_DIR))).filter(f=>/^(\d{4}-\d{2}|undated)\.jsonl$/.test(f)).map(f=>f.slice(0,-6)).sort().reverse()}catch{return[]}}
 export async function readAuditArchive(month:string):Promise<AuditEntry[]>{if(!/^(\d{4}-\d{2}|undated)$/.test(month))throw new Error('Unknown archive month.');const d=durable();if(d){const r=await d.read(`${AUDIT_ARCHIVE_DIR}/${month}.jsonl`);return(r?.text||'').split('\n').filter(Boolean).map(l=>JSON.parse(l) as AuditEntry)}try{return(await readFile(path.join(root(),AUDIT_ARCHIVE_DIR,`${month}.jsonl`),'utf8')).split('\n').filter(Boolean).map(l=>JSON.parse(l) as AuditEntry)}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return[];throw e}}
