@@ -20,7 +20,10 @@ import type {MarkS} from './mark'
 import type {UpS} from './shoulders'
 import type {RideS} from './drive'
 import {DOOR, type BusS} from './bus'
-import type {ChantS} from './chant'
+import {allUp, type ChantS} from './chant'
+import {bare, type ClothS} from './cloth'
+import {upsideDown, type MosaicS} from './mosaic'
+import {short, type PressS} from './press'
 import type {FriskS} from './frisk'
 import {FRISK, GATE_V, IN_END} from './frisk'
 import {KICK3, type KickS} from './kick'
@@ -287,10 +290,16 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   // from the van's side: all of them, and behind them a hotel that nobody is asleep in; or the blue light on his face
   if (s.kind === 'wake') return !good || (s as WakeS).phase === 'caught' ? [shot(8, [at(-1.2, 1.5, 2.6), at(0, 1.4, 0), 42], [at(-1.8, 1.7, 3.8), at(0, 1.3, 0), 44])] : [shot(8, [v3(0.5, 1.5, -7.4), v3(1.2, 2.2, 2), 50], [v3(-0.4, 1.5, -9.4), v3(0.2, 6.6, HOTEL.v), 60])]
   // from the lamp down: the whole of it, drying
+  // or down to the strip that stayed white, and the two who stand over it
+  if (s.kind === 'cloth' && !good) { const b = bare(s as ClothS), k = b.u > 0 ? -1 : 1; return [shot(8, [v3(1.1, 7.2, -2.6), v3(0, 0, 5), 50], [v3(b.u + 1.3 * k, 2.5, b.v - 3.0), v3(b.u, 0.25, b.v + 0.2), 46])] }
   if (s.kind === 'cloth') return [shot(8, [v3(1.1, 7.2, -2.6), v3(0, 0, 5), 50], good ? [v3(0, 13.2, -3.4), v3(0, 0, 5.4), 52] : [v3(0.6, 10.5, -3.6), v3(0, 0, 5), 52])]
   // the photograph everybody keeps: from the pitch, a little up
+  // or the one man in it who still holds his upside down
+  if (s.kind === 'mosaic' && !good) { const w = upsideDown(s as MosaicS); if (w) return [shot(8, [v3(1.4, 2.6, -5.5), v3(0, 3.9, 8), 50], [v3(w.u * 0.8 + 0.4, w.y + 1.1, w.v - 3.2), v3(w.u, w.y + 0.5, w.v), 34])] }
   if (s.kind === 'mosaic') return [shot(8, [v3(1.4, 2.6, -5.5), v3(0, 3.9, 8), 50], good ? [v3(-1.2, 6.4, -13.5), v3(0, 4.3, 8), 54] : [v3(3.4, 3.4, -9), v3(0.8, 4.0, 8), 50])]
   // it comes down round the two of them
+  // or a sack turned over, and nothing in it
+  if (s.kind === 'press' && short(s as PressS)) return [shot(8, [v3(0.35, 1.5, -0.5), v3(-1.3, 1.15, 1.8), 46], [v3(-0.35, 1.3, 0.1), v3(-1.42, 0.95, 1.75), 36])]
   if (s.kind === 'press') return [shot(8, [v3(1.5, 1.35, 3.3), v3(-0.3, 1.35, 0.6), 46], good ? [v3(1.0, 1.0, 3.5), v3(-0.3, 1.7, 0.6), 52] : [v3(1.6, 1.9, 2.4), v3(0.2, 0.9, 0.9), 42])]
   // his face, and then who he did it for
   // the stall: his hand in the tray under the lamp; or an empty road and a table to fold
@@ -300,6 +309,8 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'toss') return good ? [shot(7, [at(0.9, 1.0, -2.3), at(-0.2, 1.35, 2.5), 50], [at(0.4, 1.5, -3.2), at(-0.1, 1.7, 4), 52])] : [shot(8, [at(1.2, 1.1, 2.2), at(0, 1.0, 0), 44], [at(1.8, 1.7, 3.4), at(0, 0.9, 0), 46])]
   if (s.kind === 'paw') return good ? [shot(8, [v3(1.0, 0.75, hero.v - 2.4), at(-0.2, 0.75, 0), 44], [v3(0.6, 0.85, hero.v - 3.2), at(-0.2, 0.85, 0), 46])] : [shot(8, [v3(1.6, 1.3, 0.6), v3(-0.4, 0.4, 3.4), 44], [v3(2.0, 1.9, -0.4), v3(-0.3, 0.4, 3.2), 48])]
   // his hand: from low, the two of them against the street lamps; or a boy who holds on with both
+  // he let go himself once, and found it again: it ends on the two hands
+  if (s.kind === 'hand' && (s as HandS).chose) { const h = (s as HandS).hand; return [shot(8, [at(0.9, 1.1, -1.6), at(-0.3, 1.0, 0.4), 44], [v3(h.u + 0.35, h.y + 0.12, 1.45), v3(h.u, h.y, 0.42), 28])] }
   if (s.kind === 'hand') return good ? [shot(8, [at(0.9, 0.95, -3.5), at(-0.3, 1.25, 1), 50], [at(0.4, 1.4, -4.8), at(-0.25, 1.25, 2), 50])] : [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.0, 1.5), at(-0.3, 0.95, 0), 34])]
   // one of them is still on the pavement: from his shoes, up him, to his hands on his collar (he looks after the cab, and the lens stands where it went)
   if (s.kind === 'cab' && !good && outside(s as CabS).length) { const p = outside(s as CabS)[0]!.at, to = (d: number, y: number) => v3(p.u + 0.81 * d, y, p.v - 0.59 * d); return [shot(7, [to(1.5, 0.24), to(0, 0.1), 40], [to(1.6, 1.42), to(0, 1.4), 38])] }
@@ -318,6 +329,8 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'capo') return good ? [shot(2.4, [v3(0.6, 2.1, 2.6), v3(0, 1.98, 0.4), 34], [v3(0.4, 2.15, 2.4), v3(0, 2.0, 0.4), 30]), shot(6, [v3(0.8, 2.7, -2.4), v3(0, 3, 7), 52], [v3(-0.6, 4.4, -7.5), v3(0, 3.2, 8), 56])] : [shot(8, [v3(-0.9, 2.5, -2.2), v3(0, 2.2, 3), 46], [v3(-1.5, 2.9, -5), v3(0, 1.8, 4), 48])]
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
+  // nobody came in: one boy sings it alone, with a whole end behind him that looks
+  if (s.kind === 'chant' && !good && !allUp(s as ChantS)) return [shot(8, [at(0.2, 1.7, -2.4), at(1.0, 1.4, 1.4), 46], [at(2.3, 1.55, -0.9), at(1.35, 1.45, 1.1), 36])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
     ? [shot(8, s.kind === 'rope' ? [at(0.3, 2.9, -3.2), at(0, 2.3, 5), 52] : [at(1.5, 1.2, -2.6), at(0, 2.2, 5), 52], [at(s.kind === 'rope' ? -0.5 : -1.2, s.kind === 'rope' ? 4.2 : 3.6, -7.5), at(0, 2.7, 9), 56])]
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]

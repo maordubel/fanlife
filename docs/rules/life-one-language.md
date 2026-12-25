@@ -27,6 +27,8 @@ The game grew one screen at a time, and each screen brought its own button, its 
 3. **Never**: a slanted button, an italic (Hebrew and Greek have none, and a slant in one language is another design), `!important` outside reduced motion, left and right in place of start and end, a target under 48px (a smaller drawing carries a `::after` field that is).
 4. **Paper is paper.** What is printed in the world (a card, a ticket, the notebook, the shirt rail, the case file) stays paper and keeps its drawing. The language is for what the player presses and reads.
 
+5. **Every game wears one shell.** What is played (an act in the street, a table, the wall he sprays) is drawn in `acts/GlassShell.module.css`: the round close at the start edge, the score or the cans at the top, one line that teaches, one round button under the thumb and the hand that does it for him. No game brings a panel, a slider or a row of buttons of its own (the wall did until 24.12.2026).
+
 ## How to add a value
 
 Take the nearest name. If none fits, the design is off before the scale is. When a new name is truly needed, add it on `.lgRoot`, write here what it is for, and add it to the list in the test, all in one pull request.

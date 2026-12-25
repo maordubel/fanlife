@@ -77,6 +77,15 @@ describe('on the one engine, and in the story', () => {
     let at = 0; while (!s.done && s.t < 130) { if (s.t > at) { at = s.t + 0.6; const c = controlsNow(s as never)[0]!; actControl(s as never, c.id, true); actControl(s as never, c.id, false) } d.step(s, 0.1); for (const aspect of [0.46, 1.7]) { const f = frameOf(s, {x: 0, z: 0, yaw: 0} as never, {aspect, still: false, entry: null, shake: {u: 0, y: 0}}); expect(Number.isFinite(f.cam.at.u + f.cam.look.v + f.hero.at.v + f.hero.face)).toBe(true); expect(JSON.stringify(f)).not.toContain('null,null') } }
     expect(s.done).toBe(true)
   })
-  it.each(Object.entries(IN_FULL_AT))('%s opens it on the line of whoever asks', (key, o) => { const [m, way] = key.split('/') as [string, string], mission = missionById(m)!, a = wayAct(mission, way); expect(a?.act).toBe(o.act); const st = mission.approaches.find(x => x.id === way)!.steps[a!.at]!; expect(st.do === 'talk' && st.say).toBe(o.say); expect(wayActVariant(mission, way, o.act)).toBe(o.v) })
+  it.each(Object.entries(IN_FULL_AT))('%s opens it on the line of whoever asks, or where he has to be', (key, o) => { const [m, way] = key.split('/') as [string, string], mission = missionById(m)!, a = wayAct(mission, way); expect(a?.act).toBe(o.act); const st = mission.approaches.find(x => x.id === way)!.steps[a!.at]!; expect(st.do === 'talk' ? st.say : st.do === 'reach' && st.at).toBe(o.say ?? o.go); expect(wayActVariant(mission, way, o.act)).toBe(o.v) })
   it('five and one cab: asked after a late night, and it is about friends, not about the end', () => { const state = {age: 19, flags: {}} as never; expect(ultraAsk({id: 'midweek-game', way: 'play', giver: 'mate', state, flares: false})).toBe('cab'); expect(ultraDone({job: 'cab', tier: 'clean', state}).fx).toEqual([{bond: 'mate', n: 1}]) })
+})
+
+describe('two hands that hold', () => {
+  it('are where both of them reach: a grown man with a straight arm, a small boy with a bent one', () => {
+    for (const v of ['first', 'old'] as const) { const s = handStart({act: ID.hand as never, seed: 1, level: 1, v}), d = HAND_DEF.cast!(s).find(c => c.who === 'dad')!, h = HAND_DEF.hero(s)
+      const grown = v === 'first' ? {at: d.at, side: 0.19, j: d.pose.reachR!} : {at: h.at, side: 0.19, j: h.pose.reachR!}
+      // shoulder 1.42 up and 0.19 out, an arm to the wrist 0.54
+      expect(Math.hypot(grown.j.u - (grown.at.u + (v === 'first' ? 1 : 1) * grown.side), grown.j.y - 1.42, grown.j.v - grown.at.v), v).toBeLessThan(0.54) }
+  })
 })

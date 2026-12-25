@@ -240,7 +240,7 @@ function dadOf(s: ThrongS): ArenaActor | null {
     // he does not look at first: his hand comes down on the boy's shoulder, and then he does
     return {at: {u: lerp(from.u, side.u, k), y: 0.12 * jump * Math.abs(Math.sin(s.t * 6.2 + 0.6)), v: lerp(from.v, side.v, k)}, face: come2 ? Math.PI : s.phase === 'end' ? (s.pt > 1.7 ? 0.75 : 0.1) : 0, pose: {speed: come2 ? 1.6 : 0, mood: s.phase === 'end' ? 'smile' : jump > 0.3 ? 'laugh' : 'neutral', lookDown: s.phase === 'end' && s.pt > 1.7 ? 0.5 : 0, grip: 0.9, ...(s.phase === 'end' && !come2 ? {reachL: {u: 0.06, y: 1.12, v: 0.05}} : {}), ...(jump > 0.3 ? {reachR: {u: 0.62, y: 2.05, v: 0.25}} : {reachR: {u: 0.62, y: 1.15, v: 0.3}})}} }
   const at = {u: s.dadU - s.x, y: 0, v: THRONG.ahead - come(s) * THRONG.d + s.far}
-  return {at, face: 0, pose: {speed: 0, mood: 'neutral', grip: 1, reachR: {u: at.u + 0.12, y: 2.12 + 0.03 * Math.sin(s.t * 3), v: at.v + 0.08}}}
+  return {at, face: 0, pose: {speed: 0, mood: 'neutral', grip: 1, reachR: {u: at.u + 0.12, y: 2 + 0.03 * Math.sin(s.t * 3), v: at.v + 0.08}}}
 }
 /** whoever turned round, whoever holds him, whoever lets him wait: the one who speaks */
 const speaker = (s: ThrongS): string | null => { if (!s.turn) return null; const n = nameOf(s, s.turn.r, s.turn.j); return n }
@@ -250,14 +250,14 @@ function heroOf(s: ThrongS): ArenaActor {
   if (s.phase === 'end') {
     if (s.v === 'legs') return {at, face: 0, pose: {speed: 0, mood: s.pt > 1.2 ? 'smile' : 'worried', lookDown: s.pt > 1.45 ? 0 : -0.35, grip: 0.8, ...(s.pt > 1.45 ? {reachR: {u: 0.2, y: 0.98, v: 0.42}} : {reachR: {u: 0.12, y: 1.2, v: 0.4}})}}
     if (s.v === 'rows') return {at, face: s.pt > 1.7 ? -0.5 : 0, pose: {speed: 0, mood: s.end === 'over' && s.pt < 1.2 ? 'worried' : 'smile', lookDown: s.pt > 1.7 ? -0.45 : -0.1}}
-    return s.end === 'across' ? {at, face: 0.7 * ease(clamp((s.pt - 2) / 0.8)), pose: {speed: 0, mood: s.pt > 1 ? 'smile' : 'neutral', panting: s.pt < 1.4, ...(s.pt > 1.2 ? {reachR: {u: at.u + 0.12, y: 1.08, v: at.v + 0.24}, grip: 1} : {})}} : {at, face: 0.4, pose: {speed: 0, mood: 'neutral', panting: true, lookDown: 0.1, reachL: {u: at.u - 0.02, y: 1.02, v: 0.2}, grip: 1}}
+    return s.end === 'across' ? {at, face: 0.7 * ease(clamp((s.pt - 2) / 0.8)), pose: {speed: 0, mood: s.pt > 1 ? 'smile' : 'neutral', panting: s.pt < 1.4, ...(s.pt > 1.2 ? {reachR: {u: at.u + 0.12, y: 1.08, v: at.v + 0.24}, grip: 1} : {})}} : {at, face: 0.4, pose: {speed: 0, mood: 'neutral', panting: true, lookDown: 0.1, reachL: {u: at.u - 0.02, y: 1.16, v: 0.2}, grip: 1}}
   }
   if (s.phase === 'part') { const down = clamp(s.pt / 0.6) * (1 - s.room); return {at, face: s.room > 0.4 ? 0.6 * Math.sin(s.pt * 2.2) : 0, pose: {...base, speed: s.pt < 0.9 ? 0.8 : 0, mood: 'worried', lean: 0.18 * down, lookDown: s.room > 0.4 ? -0.3 : 0.4, ...(s.room > 0.4 ? {} : {reachR: {u: at.u + 0.12, y: 1.05, v: at.v + 0.5}})}} }
   if (s.phase === 'swell') { const on = !!s.finger || s.hold, u = s.beside ? 0.24 : gapU(s, s.lane) + 0.12; return {at, face: 0, pose: {...base, speed: 0, mood: s.pt > 1 ? (on ? 'laugh' : 'surprised') : 'surprised', ...(on ? {reachR: {u, y: 1.05, v: s.beside ? 0.16 : THRONG.ahead - 0.16}, grip: 1} : {})}} }
   // the near hand is on the coat; the other one is out in front of him, or over what he hides
   const pose = {...base}
   if (s.twist === 'snag') return {at: {...at, v: at.v - 0.08}, face: 0.7, pose: {...pose, speed: 0, lean: -0.14, mood: 'surprised', lookDown: 0.4, reachL: {u: at.u - 0.12, y: 0.8, v: -0.2}}}
-  const other: L3 = s.v === 'against' ? {u: at.u + 0.02, y: s.twist === 'scarf' ? 0.85 : 1.02, v: at.v + 0.17} : {u: at.u + 0.02, y: y + 0.06, v: at.v + 0.42}
+  const other: L3 = s.v === 'against' ? {u: at.u + 0.02, y: s.twist === 'scarf' ? 1.13 : 1.17, v: at.v + 0.2} : {u: at.u + 0.02, y: y + 0.06, v: at.v + 0.42}
   if (hand && hand.side && s.slip < 0.62) { const j = hand.side < 0 ? hand.g - 1 : hand.g, him = throngBodies(s).find(b => b.id === s.row * 16 + mod(j, 16)), edge: L3 = {u: him ? him.u - hand.side * THRONG.half * 0.9 : gapU(s, hand.g), y, v: Math.max(at.v + 0.16, (him?.v ?? rowV(s, s.row)) - 0.12)}; Object.assign(pose, hand.side > 0 ? {reachR: edge, reachL: other} : {reachL: edge, reachR: other}, {grip: 1, lean: 0.1}) }
   else if (s.v === 'against') pose.reachL = other
   else if (s.pull) pose.reachR = {u: gapU(s, s.pull.g), y, v: rowV(s, s.row) - 0.1}
@@ -355,7 +355,7 @@ export const THRONG_PLUG = plug<ThrongS>({
     'story.act.through-crowd.cut.3.legs': 'And you, as high as a knee',
     'story.act.through-crowd.cut.1.against': 'All of them, coming this way',
     'story.act.through-crowd.cut.2.against': 'The scarf goes inside',
-    'story.act.through-crowd.cut.3.against': 'Your street is over there',
+    'story.act.through-crowd.cut.3.against': 'Your stop is over there',
     'story.act.through-crowd.story.kept': 'You came out of it without your shoes, and you never lost sight of him.', 'story.act.through-crowd.story.lost': 'For one minute you were nobody’s. Then a hand came down through all of it.', 'story.act.through-crowd.story.before': 'You got to him before the goal. He did not look, he only made room.', 'story.act.through-crowd.story.goal': 'You were among strangers when it went in. Every one of them hugged you.', 'story.act.through-crowd.story.over': 'A man you did not know held you up, and over all the heads Dad saw you.', 'story.act.through-crowd.story.across': 'You went through all of them. On the other side it was quiet.', 'story.act.through-crowd.story.carried': 'The street took you back one corner. You waited in a doorway till the song was gone.',
     'story.act3d.do.through-crowd': 'Find him among the backs',
     'story.act3d.do.through-crowd.legs': 'Follow Dad’s bag', 'story.act3d.do.through-crowd.rows': 'Find Dad’s newspaper', 'story.act3d.do.through-crowd.against': 'Get across, scarf hidden',

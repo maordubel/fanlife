@@ -6,6 +6,7 @@
 import {headFont} from '../../../type'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
+import {pen} from './kit'
 import {alpha, beacon, hash, lin, mix, noShadow, paper, rad, rr, shade, texture, TAU, type G} from './paint'
 import {sprite, type SpriteId} from './sprites'
 
@@ -117,5 +118,5 @@ export function paperName(g: G, W: number, H: number, o: {y: number; x0: number;
   g.fillStyle = o.club; g.fillRect(W * 0.12, H * 0.28, W * 0.18, H * 0.05); scribble(g, W * 0.34, H * 0.3, W * 0.38, 1, H * 0.05, LOOK.inkDark, 9); scribble(g, W * 0.14, H * 0.39, W * 0.66, 3, H * 0.04, alpha(LOOK.inkDark, 0.4), 5)
   g.lineCap = 'round'; g.strokeStyle = alpha(LOOK.inkDark, 0.5); g.lineWidth = 4; g.beginPath(); g.moveTo(W * o.x0, H * (o.y + 0.035)); g.lineTo(W * o.x1, H * (o.y + 0.035)); g.stroke()
   g.strokeStyle = LOOK.inkBlue; g.lineWidth = 10; g.beginPath(); g.moveTo(W * o.x0, at(0)); for (let x = o.x0; x <= to; x += 0.008) g.lineTo(W * x, at(x - o.x0)); if (o.k > 0) g.stroke()
-  if (o.k < 1) beacon(g, W * to, at(to - o.x0), W * 0.04, o.now, LOOK.stampRed, o.still); sprite(g, 'pen', W * to + W * 0.1, at(to - o.x0) + 4, {h: H * 0.22})
+  if (o.k < 1) beacon(g, W * to, at(to - o.x0), W * 0.04, o.now, LOOK.stampRed, o.still); pen(g, W * to, at(to - o.x0) + 4, H * 0.22)
 }

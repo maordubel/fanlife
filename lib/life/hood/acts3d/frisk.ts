@@ -155,7 +155,7 @@ export function flareOf(s: FriskS): {at: L3; lit: number; big?: boolean; by: 'he
   if (s.phase === 'hide') { if (s.pt > 1.2) return null; const low = PLACE[s.pick!].y < 0.7, q = atBody(b.at, b.face, low ? {r: -0.16, y: 0.2, f: 0.4} : PLACE[s.pick!]); return {at: back({...q, y: q.y + 0.1 * (1 - ease((s.pt - 0.6) / 0.6))}), lit: 0, by: 'hero'} }
   // led away: it is in the steward's pocket, both his hands are on him
   if (s.phase === 'caught') { const h = stewardHand(s); return h ? {at: back({...h, y: h.y + 0.08}), lit: 0, by: 'steward'} : null }
-  if (s.phase === 'end') return {at: {u: 0.25, y: IN_END.y + 2.12 + 0.05 * Math.sin(s.t * 3), v: IN_END.v - 0.18}, lit: ease((s.pt - 0.9) / 0.5), big: true, by: 'hero'}
+  if (s.phase === 'end') return {at: {u: 0.25, y: IN_END.y + 2 + 0.05 * Math.sin(s.t * 3), v: IN_END.v - 0.18}, lit: ease((s.pt - 0.9) / 0.5), big: true, by: 'hero'}
   return null
 }
 function stewardHand(s: FriskS): L3 | null {
@@ -180,7 +180,7 @@ function steward(s: FriskS): Body {
 }
 
 export function friskHero(s: FriskS): ArenaActor {
-  if (s.phase === 'end') return {at: {...IN_END}, face: Math.PI, pose: {speed: 0, grip: 1, mood: 'laugh', joy: 1, reachR: {u: 0.25, y: IN_END.y + 2.02, v: IN_END.v - 0.18}, reachL: s.pt > 0.9 ? {u: -0.34, y: IN_END.y + 1.95, v: IN_END.v - 0.12} : null}}
+  if (s.phase === 'end') return {at: {...IN_END}, face: Math.PI, pose: {speed: 0, grip: 1, mood: 'laugh', joy: 1, reachR: {u: 0.25, y: IN_END.y + 1.9, v: IN_END.v - 0.18}, reachL: s.pt > 0.9 ? {u: -0.34, y: IN_END.y + 1.84, v: IN_END.v - 0.12} : null}}
   const b = body(s), at = back({u: b.at.u, y: 0, v: b.at.v}), to = (p: {r: number; y: number; f: number}) => back(atBody(b.at, b.face, p))
   // for his foot he goes all the way down (half a kneel puts the arm through the leg)
   const low = s.pick === 'sole' || s.pick === 'sock' ? 1.67 : 0
@@ -201,15 +201,17 @@ export function friskCast(s: FriskS): (ArenaActor & {who: string})[] {
   if (s.watch !== null) { const q = queueAt(s.watch), sub = onOther(s), hero = friskHero(sub), go = q.through; return [...friskCast(sub).filter(c => c.who === 'steward').map(c => (go > 0 ? {...c, pose: {speed: 0, gesture: 'point' as const, mood: 'warm' as const}} : c)), {who: 'mate', at: back({u: 0.98, y: 0, v: 0.45}), face: 0.2, pose: {speed: 0, mood: 'neutral', lean: 0.05}},
     {who: `man:${q.man}`, ...hero, at: {...hero.at, u: -0.9 * ease(go * 2.5), v: hero.at.v + 2.6 * go}, pose: go > 0 ? {speed: 1.9, mood: 'smile'} : hero.pose}, ...(q.man ? [through(0)] : [{who: 'man:1', at: back({u: -0.25 * (1 - go), y: 0, v: FRISK.mark - 1.7 * (1 - go)}), face: 0, pose: {speed: go > 0 ? 1.9 : 0, mood: 'neutral' as const}}])] }
   const w = steward(s), out: (ArenaActor & {who: string})[] = s.two ? [through(0), through(1)] : []
-  let pose: ArenaActor['pose'] = {speed: 0, mood: 'neutral'}
+  let pose: ArenaActor['pose'] = {speed: 0, mood: 'neutral'}, aside = 0
   if (s.phase === 'search' && s.i < s.order.length) { const k = s.order[s.i]!, p = PLACE[k], on = ease(touching(s) * 1.4), away = atBody(w.at, w.face, {r: 0.2, y: 1.1, f: 0.3}), away2 = atBody(w.at, w.face, {r: -0.2, y: 1.1, f: 0.3}), m = Math.max(0.12, Math.abs(p.r))
-    pose = {speed: s.pt < pat(s) * 0.4 && s.i > 0 && PLACE[s.order[s.i - 1]!].rear !== p.rear ? 1.2 : 0, crouch: k === 'sock' ? 0.95 * on : k === 'pocket' ? 0.25 * on : 0, lookDown: 0.4, reachR: back(mix(away, atBody({u: 0, v: FRISK.mark}, 0, {...p, r: p.rear ? m : -m}), on)), reachL: back(mix(away2, atBody({u: 0, v: FRISK.mark}, 0, {...p, r: p.rear ? -m : m}), on))} }
+    // for a leg he goes down on a knee beside the man, never bent double in front of him
+    aside = k === 'sock' ? 0.5 * on : k === 'pocket' ? 0.36 * on : 0
+    pose = {speed: s.pt < pat(s) * 0.4 && s.i > 0 && PLACE[s.order[s.i - 1]!].rear !== p.rear ? 1.2 : 0, knees: k === 'sock' && on > 0.45, crouch: 0, lookDown: 0.4, reachR: back(mix(away, atBody({u: 0, v: FRISK.mark}, 0, {...p, r: p.rear ? m : -m}), on)), reachL: back(mix(away2, atBody({u: 0, v: FRISK.mark}, 0, {...p, r: p.rear ? -m : m}), on))} }
   // the three he never reaches: he looks at the shoes, or he looks away
   else if (s.phase === 'search') pose = {speed: 0, lookDown: s.pick === 'sole' ? 0.9 : 0, mood: s.pick === 'sole' ? 'neutral' : 'worried'}
   else if (s.phase === 'caught') pose = {speed: 0, mood: 'proud', grip: s.pt > 0.3 ? 1 : 0, reachR: back(stewardHand(s)!)}
   else if (s.phase === 'pass') pose = {speed: 0, gesture: s.pt < 1.8 ? 'point' : null, mood: 'warm'}
   else if (s.phase === 'led') pose = {speed: 1.25, /* one hand round his arm, the other on his wrists */ grip: 0.8, reachR: back(atBody(body(s).at, body(s).face, {r: -0.2, y: 1.2, f: -0.1})), reachL: back(atBody(body(s).at, body(s).face, {r: 0.0, y: 1.04, f: -0.26})), mood: 'neutral'}
-  out.push({who: 'steward', at: back({u: w.at.u, y: 0, v: w.at.v}), face: w.face, pose})
+  out.push({who: 'steward', at: back({u: w.at.u + aside, y: 0, v: w.at.v}), face: w.face, pose})
   // his mate: at his shoulder while he chooses, through the gate first, and looking back
   const m = s.phase === 'pick' || s.phase === 'hide' ? {at: {u: 0.98, v: 0.45}, face: Math.PI - 0.75} : {at: {u: 1.35, v: 8.2}, face: Math.PI}
   out.push({who: 'mate', at: back({...m.at, y: 0}), face: m.face, pose: {speed: 0, mood: s.phase === 'caught' || s.phase === 'led' ? 'worried' : s.phase === 'hide' ? 'laugh' : 'smile', joy: 0.6}})

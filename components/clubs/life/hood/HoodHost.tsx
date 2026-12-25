@@ -92,6 +92,7 @@ import {unquote} from '@/lib/life/hood/speech/speech'
 import {STAND_TALKS} from '@/lib/life/hood/speech/staged'
 import {onPhone} from '@/lib/life/hood/speech/where'
 import {ourSide, talkView} from '@/lib/life/hood/speech/view'
+import {isMother} from '@/lib/life/hood/looks'
 import {Cinematic, Pause, Settings, StoryCard, type StoryCardView} from './Screens'
 import {Boot, NameEntry, Title, Walk} from './Walk'
 import {walkEra} from '@/lib/life/hood/walk'
@@ -106,7 +107,7 @@ import {loadStep} from '@/lib/life/hood/matchday'
 import {mapStep, savedLayout} from '@/lib/life/hood/story/pace'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
-import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, owesTurn, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {holdAfter, withoutDrop, walkTo, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, missionWaits, owesTurn, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -135,7 +136,7 @@ import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
 import {awayNight, endNameKey, nightGround, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, turnBack, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {ConcourseBar, PitchBar} from './StandBars'
 import {CityMap} from './CityMap'
-import {CITY_TODAY, cityOf} from '@/lib/life/hood/city'
+import {CITY_TODAY, cityOf, seaClose} from '@/lib/life/hood/city'
 import {TravelSheet} from './TravelSheet'
 import {BusSheet, BusStrip} from './BusSheet'
 import type {EntryHandoff} from '@/lib/life/entry'
@@ -246,7 +247,7 @@ import {freshAct, RECENT, recentOf, withRecent} from '@/lib/life/hood/story/fres
 import {gameAfterTalk, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
-import {reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
+import {bareWall, designOf, reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
 import {decalFlag, sprayedFlag, wallDue} from '@/lib/life/hood/story/tracks'
 import {yellowBanned} from '@/lib/brand/yellowBan'
 import {isYellowHex} from '@/lib/isYellow'
@@ -1408,6 +1409,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const playRevealRef = useRef(playReveal); playRevealRef.current = playReveal
 
   const afterwardRef = useRef<() => void>(() => {})
+  /** the street's time since which nothing is asked of him or played: a held turn comes a breath after the game */
+  const freeAt = useRef(0)
+  /** the open mission's own game is being asked or played (story/play.ts → missionWaits) */
+  const askedOrPlaying = () => (!!callRef.current?.mission && callRef.current.mission === playRef.current.plan?.split('/')[0]) || actOpen.current
   const afterward = useCallback(() => {
     if (shellRef.current.screen !== 'playing') return
     const run = runRef.current!
@@ -1511,7 +1516,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       land(false)
       return
     }
-    const cm = wantsComplication(run, playRef.current)
+    // (what the place asked of his hands comes before what he is asked about it: the loop puts the turn to him a breath after the game, or after his no)
+    const cm = askedOrPlaying() ? null : wantsComplication(run, playRef.current)
     if (cm) { setPlay({...playRef.current, asked: true}); const c = complicationTalk(cm, playRef.current.state, playRef.current.plan); if (c) openScript(c)
       // the narrator, years later: what happened, in his own voice (under five it is Dad's side of it: no voice)
       cinemaRef.current?.push(voCut(w(turnKey(cm, playRef.current.plan)), shellRef.current.name || null, {under5: playRef.current.state.age < 5, quiet: true})) }
@@ -1809,7 +1815,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { if (playAct && SHOWS_IT.includes(playAct)) void hangDisplay(displayBench, playRef.current.state.flags, w) }, [playAct]) // eslint-disable-line react-hooks/exhaustive-deps
   const sprayDone = useCallback((r: SprayResult, decal: string) => {
     const pl = playRef.current, id = pl.plan?.split('/')[0] ?? null
-    if (id) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [sprayedFlag(id)]: r.grade, [decalFlag(id)]: decal, ...(id === TEEN_WALL && /[1-9]/.test(decal) ? {'crew:wall': true} : {})}}})
+    // he left before any paint went up: nothing was done, so nothing is written, and the wall is still there for him
+    if (bareWall(r, decal)) { go({t: 'sprayDone'}); cue('page'); return }
+    if (id) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [sprayedFlag(id)]: r.grade, [decalFlag(id)]: decal, ...(id === TEEN_WALL ? {'crew:wall': true} : {})}}})
     if (r.grade === 'out' && feelRef.current.ch) feelRef.current.ch.late = true
     go({t: 'sprayDone'}); cue(r.grade === 'clean' ? 'crowd-claps' : 'objective'); window.setTimeout(persist, 0)
     showBanner('minor', hoodWord(reactionKey(r)))
@@ -2298,10 +2306,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             }
           }
           // A person expecting him starts the exchange. Unrelated passers-by never seize control.
-          const waiting = discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
+          const asking = askedOrPlaying(), waits = missionWaits(run, playRef.current, asking); if (asking) freeAt.current = run.sim.t
+          const waiting = !waits && discoverCity && run.job === 'active' && !pg0 && !wk && !waypointRef.current && !feelRef.current.ch && !actOpen.current &&
             shellRef.current.screen === 'playing' ? level.steps[run.sim.step] : null
           const greet = waiting?.kind === 'talk' && Math.hypot(waiting.x-run.sim.x,waiting.z-run.sim.z)<waiting.r*.7
-          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : still ? (mounted ? {...IDLE, ride: mode} : IDLE) : mounted && !input.act /* a press is a person's: he puts a foot down for it */ ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input)
+          const ev = stepHood(run, driving || (discoverCity && busRef.current) || busPickRef.current !== null ? IDLE : greet ? {...IDLE,act:true} : still ? (mounted ? {...IDLE, ride: mode} : IDLE) : mounted && !input.act /* a press is a person's: he puts a foot down for it */ ? {...input,ride:mode} : input === base ? strutStep(strutRef.current, Object.assign(strutIn.current, input), STEP, strollOf(strollMemo.current, playRef.current.state.age, run.level), run.sim.stamina > 0.05) : input, STEP, waits)
           // somebody else's front door, for now: it holds him on the step, and says so once each time he comes to it
           { const shut = run.level.hood?.shut; let at: string | null = null
             for (const vp of Object.values(run.level.hood?.venues ?? {})) { const q = vp ? frontHeld(vp, run.sim.x, run.sim.z) : null; if (!q) continue; if (q.x !== run.sim.x) run.sim.vx = 0; if (q.z !== run.sim.z) run.sim.vz = 0; run.sim.x = q.x; run.sim.z = q.z }
@@ -2416,8 +2425,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             window.setTimeout(persist, 0) } }
         // THE CALL (story/call.ts): the moment of the game has come; the one who gives the mission asks him, or the moment itself does when he is not beside him
         if (fno % 10 === 5 && scr === 'playing' && !filmRef.current && !actOpen.current && !cineRef.current) {
-          const cl = callRef.current, st = playRef.current.state
-          if (cl && !cl.asked && sim.t >= cl.at) { const who = cl.mission ? missionById(cl.mission)?.giver ?? 'mate' : 'mate', p = stage?.personAt(who) ?? null, here = !!p && Math.hypot(p.x - sim.x, p.z - sim.z) < 7
+          const cl = callRef.current, st = playRef.current.state, tg = cl?.mission && !cl.asked && sim.t > cl.at - 10 ? stepTarget(run.level, sim) : null
+          // (he walked away from the question and has come to the next thing: it is put to him there, not later)
+          const come = !!tg && Math.hypot(tg.x - sim.x, tg.z - sim.z) < tg.r + 0.4
+          // a turn that waited for the game, or was open when he left the game: it is put to him now
+          if (!askedOrPlaying() && sim.t - freeAt.current > 0.9 && wantsComplication(run, playRef.current)) afterwardRef.current()
+          else if (cl && !cl.asked && (come || sim.t >= cl.at)) { const who = cl.mission ? missionById(cl.mission)?.giver ?? 'mate' : 'mate', p = stage?.personAt(who) ?? null, here = !!p && Math.hypot(p.x - sim.x, p.z - sim.z) < 7
             const script = callScript({act: cl.act, who, state: st, here, lead: !cl.mission, mission: cl.mission})
             if (cl.mission && !asksHim(st, who)) { callRef.current = null; setPlay({...playRef.current, state: applyEffects(st, callEffects({mission: cl.mission, act: cl.act, who, yes: false, state: st})).state}) } else callRef.current = {...cl, asked: true}
             openScript(script) }
@@ -2674,7 +2687,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the action bar: breath, a knock's wait, somebody in reach (read off the sim; the sim is not touched)
         if (tick % 2 === 0) { if (sim.stagger <= 0) knockOf.current = 0; else if (sim.stagger > knockOf.current) knockOf.current = sim.stagger; paintActions(hud.acts.current, {stamina: sim.stamina, stagger: sim.stagger, staggerOf: knockOf.current, sprinting: sim.sprinting, near: nearNow.current, eyes: camRef.current === 'eyes'}, (id, st) => w(touchRef.current ? 'hud.act.label.touch' : 'hud.act.label', {act: w(`hud.act.${id}`), state: w(`hud.state.${st}`), key: id === 'sprint' ? 'Shift' : id === 'cam' ? 'V' : id === 'talk' ? 'E' : id === 'map' ? 'M' : 'B'})) }
       }
-      const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film' || floorMoves(scr, floorBusy.current)
+      const live = playing || isCrane(scr) || scr === 'dialogue' || scr === 'film' || /* the wall he sprays: its lens walks up to it */ scr === 'spray' || floorMoves(scr, floorBusy.current)
       const narrate = (nk: string) => { const tx = storyWord(nk as never, {}); setNarr({key: nk, text: tx}); /* a line stays for as long as it is said, then the picture is left alone */ window.setTimeout(() => setNarr(n => n?.key === nk ? null : n), (1.6 + tx.split(/\s+/).length * 0.42) * 1000); voiceSay.current(nk.endsWith('.dad') ? 'dad' : 'narrator', nk, tx) }
       // a film moment: the seconds are counted here, the frame is the stage's, the glass hears only of a new shot
       const fm = scr === 'film' ? filmRef.current : null
@@ -3021,14 +3034,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** his name on this club, or his role */
   /** a drama's speaker (story/drama): the hero, a person of the street, one of the cast book, or a role with no body */
   /** THE WORKER's own names for the family roles (Kobi is Dad, Ofir the little one, Pogi the hero) speak as the club's people */
-  function speakerName(sp: string): string { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? '' : sp === 'hero' ? (shell.name || heroDefault) : sp in names ? names[sp]! : castEntry(sp) ? castNameOf(sp) : sp === 'child' || sp === 'partner' ? w(`hood.who.${sp}`) : w(`dr.who.${sp}`) }
+  function speakerName(sp: string): string { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? '' : isMother(sp) ? castName(club.id, 'mum', packNamesOf(club), hoodWord) ?? hoodWord('hood.who.mum') : sp === 'hero' ? (shell.name || heroDefault) : sp in names ? names[sp]! : castEntry(sp) ? castNameOf(sp) : sp === 'child' || sp === 'partner' ? w(`hood.who.${sp}`) : w(`dr.who.${sp}`) }
   speakerRef.current = speakerName
-  function speakerFace(sp: string): string | null { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? null : sp in names ? faceOf(sp) : sp.startsWith('player:') ? playerFace(club.things?.cards ?? [], sp) : dramaFace(club.id, sp, play.state.age) }
+  function speakerFace(sp: string): string | null { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? null : isMother(sp) ? faceOf('mum') : sp in names ? faceOf(sp) : sp.startsWith('player:') ? playerFace(club.things?.cards ?? [], sp) : dramaFace(club.id, sp, play.state.age) }
   function wd(k: string, extra: Record<string, string> = {}): string { return w(k, {...FARES, ...extra}) }
   /** a voice of a beat (rule life-speech): the crowd, the radio and the teller have no name and no face of their own */
   function voiceName(who: string): string { return who === 'crowd' || who === 'radio' ? '' : speakerName(who) || (names[who] ?? '') }
   function voiceFace(who: string): string | null { return who === 'crowd' || who === 'radio' || who === 'n' ? null : speakerFace(who) }
-  function castNameOf(id: string): string { const c = castEntry(id); return c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${id}.role`) : id }
+  function castNameOf(id: string): string { if (isMother(id)) return speakerName(id); const c = castEntry(id); return c ? castBookName(club.id, c, hoodWord) ?? hoodWord(`hood.cb.${id}.role`) : id }
   /** DUBEL in reach (wherever he has trotted to) or TUL on the sofa */
   function petUseAt(hp: NonNullable<NonNullable<typeof level.hood>['home']>, x: number, z: number): 'dog' | 'cat' | null {
     const d = stageRef.current?.pet?.(); if (d && Math.hypot(d.x - x, d.z - z) < 1.3) return 'dog'
@@ -3466,7 +3479,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {settings.perf && ready && screen !== 'pause' && screen !== 'settings' && screen !== 'help' && <PerfMeter w={w} stats={() => stageRef.current?.stats()} bootMs={warmRep.current?.boot ?? null} />}
       <Indicators w={w} items={inds} thing={keepIs} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
       {playAct && screen === 'playing' && !world && <ActCard key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={qaV.current ?? actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} onDone={actDone} />}
-      {playAct && screen === 'playing' && world && <ActWorld key={playAct} w={w} tall={heroBody(play.state.age).height} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={qaV.current ?? (ultraRef.current ? ultraRef.current.v : playAct === 'terrace-echo' ? (leadsIt({plan: play.plan, drama: dramaActRef.current?.id ?? null, tonight: tonightRef.current, flags: play.state.flags}) ? 'lead' : 'row') : actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct))} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} anchor={world.anchor} from={world.from} frameRef={arenaRef}
+      {playAct && screen === 'playing' && world && <ActWorld key={playAct} w={w} coast={seaClose(club.id)} tall={heroBody(play.state.age).height} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={qaV.current ?? (ultraRef.current ? ultraRef.current.v : playAct === 'terrace-echo' ? (leadsIt({plan: play.plan, drama: dramaActRef.current?.id ?? null, tonight: tonightRef.current, flags: play.state.flags}) ? 'lead' : 'row') : actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct))} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} anchor={world.anchor} from={world.from} frameRef={arenaRef}
         onDone={(r, end) => { const sm = runRef.current?.sim; if (end && sm) { const q = handBack(level, end.x, end.z); sm.x = q.x; sm.z = q.z; sm.vx = 0; sm.vz = 0 } arenaRef.current = null; actDone(r) }} />}
       {drawing && screen === 'playing' && <DisplayDesk w={w} bench={displayBench} flags={play.state.flags} cue={cue} reduced={reducedEff} onLeave={() => { cinemaAct.current = askedAct; actDone({grade: 'part', tier: 'missed', flags: {}, keep: null}) }}
         onReady={o => { const pl = playRef.current, a = askedAct!; if (o.made) { setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, ...o.flags}}}); window.setTimeout(persist, 0) } setDisp(o.roll ? {act: CLOTH_ROLL, then: a, made: true} : {act: a, made: o.made}); if (o.roll) setAct(CLOTH_ROLL) }} />}
@@ -3474,7 +3487,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {cafeTable && <CafeRoom things={club.things ?? undefined} club={club.id} year={yearOf(club.born,age)} age={age} seed={cafeDay} at={cafeTable} reduced={reducedEff} save={saveRound} paid={play.state.flags['club:win']===cafeDay} rival={names.mate ?? hoodWord('hood.who.mate')} record={recordOf(play.state.flags)} face={faceOf('mate')} cue={cue}
         vote={String(play.state.flags['club:vote']??'')} team={String(play.state.flags['club:team']??'')} tallies={{quiz: String(play.state.flags['club:quiz']??''), paper: String(play.state.flags['club:paper']??''), road: String(play.state.flags['club:road']??'')}} back={() => setCafeTable(null)}
         onAlbum={club.things?.cards.length ? () => { setCafeTable(null); if (age >= ULTRAS.bar.ages[0] && age <= ULTRAS.bar.ages[1]) openScript(ultraTalk('bar')); else go({t: 'open', to: 'album'}) } : null} />}
-      {screen === 'spray' && <SprayWall w={w} palette={sprayPal} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
+      {screen === 'spray' && <SprayWall w={w} palette={sprayPal} design={designOf(playRef.current.plan?.split('/')[0])} cue={cue} onDone={sprayDone} world={sprayWorld ? {...sprayWorld, frameRef: arenaRef} : null} />}
       {firstLine && <div key={firstLine.id} className={css.lgFirst} role="status" data-life="hood-first" data-on={firstLine.key.slice(11)}><b>{w('hood.first.label')}</b><span>{w(firstLine.key)}</span><button type="button" className="min-h-tap" onClick={() => setFirstLine(null)}>{w('hood.first.close')}</button></div>}
       {screen === 'missed' && missFail && <MissedCard w={w} fail={missFail} onRetry={missRetry} onCarry={missCarry} />}
       {screen === 'slip' && slipFrozen.current.length > 0 && <Slip w={w} slip={slipFrozen.current} triviaHref={`${clubHref}/play`} onPaid={onSlipPaid} onClose={() => go({t: 'back'})} />}

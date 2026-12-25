@@ -8,21 +8,25 @@
  *            the shake wears off as he sprays.
  *   SPRAY  — hold to spray: the pressure ramps up over a moment; near the wall the line is thin and hard, far it is wide
  *            and soft; mist drifts past every line (overspray); hold still too long and the paint runs (a drip).
- *   STENCIL— place a card on the wall, spray over it, lift it: a hard edge. It is also the TAP way: tap to place, tap to
- *            spray it in, no steady hand needed.
+ *   CARD   — for the last colour a friend holds a card on the wall; he sprays over it and it comes off: a hard edge.
  *   LAYERS — outline, then fill, then the light; each is its own colour of the club's own (never a rival's, never yellow
  *            on a club that bans it: the caller hands the palette in already filtered).
  *   PAINT  — every can runs out; the meter shows it, the can coughs as it ends.
+ * It goes on by itself: a colour that is up is followed by the next can (`sprayFlow`), and the last one by a step back.
  * One clear goal (the design's three layers), about half a minute of paint, no letters anywhere (shapes and colours
  * only). The result is an object of the story: a DECAL kept with the life (`decalOf`), which the street can show on that
  * wall and talk about. Rule: docs/rules/life-missed-it-and-retry.md (its fail is the station's own: soft).
  */
+import {TEEN_WALL} from './story/tracks/wall'
 
 export const SPRAY_W = 48, SPRAY_H = 30
 export type Layer = 0 | 1 | 2
 export const LAYERS = ['outline', 'fill', 'light'] as const
 /** the cards a boy can cut: shapes only, never a letter */
-export type StencilShape = 'star' | 'stripe' | 'ball'
+export type StencilShape = 'star' | 'stripe' | 'ball' | 'bars'
+/** what goes up: the club's ring, or a scarf left on the wall for somebody (the court's ruling 37) */
+export type WallDesign = 'ring' | 'scarf'
+export const designOf = (mission: string | null | undefined): WallDesign => (mission && mission !== TEEN_WALL ? 'scarf' : 'ring')
 export type Stencil = {shape: StencilShape; x: number; y: number; lifted: boolean}
 export type Drip = {x: number; y: number; len: number; layer: Layer}
 export type SprayEvent = 'rattle' | 'hiss' | 'sputter' | 'drip' | 'low' | 'empty' | 'place' | 'lift' | 'layer' | 'covered'
@@ -46,6 +50,9 @@ export type SprayState = {
   warnedLow: boolean
   /** the layers whose part is covered enough (each lands once, with a pop) */
   covered: [boolean, boolean, boolean]
+  design: WallDesign
+  /** seconds since this colour was up (or its can ran out); below zero: still at it */
+  landT: number
 }
 
 export const SPRAY = {
@@ -60,12 +67,12 @@ export const SPRAY = {
   /** the overspray ring, as a share of the line's radius, and what it leaves */
   mist: 1.9, mistAmount: 0.06,
   /** what a layer must cover of its own part of the design to count */
-  enough: 0.6,
+  enough: 0.7,
 } as const
 
 const cells = SPRAY_W * SPRAY_H
-export function newSpray(): SprayState {
-  return {paint: [new Float32Array(cells), new Float32Array(cells), new Float32Array(cells)], layer: 0, shake: 0, can: [1, 1, 1], pressure: 0, still: 0, last: null, drips: [], stencil: null, t: 0, warnedLow: false, covered: [false, false, false]}
+export function newSpray(design: WallDesign = 'ring'): SprayState {
+  return {paint: [new Float32Array(cells), new Float32Array(cells), new Float32Array(cells)], layer: 0, shake: 0, can: [1, 1, 1], pressure: 0, still: 0, last: null, drips: [], stencil: null, t: 0, warnedLow: false, covered: [false, false, false], design, landT: -1}
 }
 
 /**
@@ -73,24 +80,34 @@ export function newSpray(): SprayState {
  * Shapes only. `inDesign(layer, x, y)` says whether a cell belongs to that layer's part.
  */
 const CX = SPRAY_W / 2, CY = SPRAY_H / 2
-export function inDesign(layer: Layer, x: number, y: number): boolean {
+/** a shirt's three stripes, across a ring (one slanted bar over a red disc read as a road sign) */
+const stripes = (dx: number, more: number): boolean => Math.abs(dx) < 1.5 + more || Math.abs(Math.abs(dx) - 5.5) < 1.25 + more
+export function inDesign(layer: Layer, x: number, y: number, design: WallDesign = 'ring'): boolean {
+  if (design === 'scarf') {
+    // laid across the wall with a wave in it, two bars at each end, and its fringe
+    const u = x + 0.5 - CX, v = (y + 0.5 - CY) - 2.2 * Math.sin(u * 0.17), a = Math.abs(u), b = Math.abs(v)
+    if (layer === 0) return (a < 17.5 && b >= 4.2 && b < 5.8) || (a >= 16 && a < 17.5 && b < 5.8) || (a >= 17.5 && a < 21 && b < 5.8 && Math.floor(y) % 2 === 0)
+    if (layer === 1) return a < 16 && b < 4.2
+    return b < 4.2 && ((a > 8 && a < 10) || (a > 12 && a < 14))
+  }
   const dx = (x + 0.5 - CX) / 1.0, dy = (y + 0.5 - CY) * 1.45, r = Math.hypot(dx, dy)
   if (layer === 0) return r >= 10 && r <= 12.5
   if (layer === 1) return r < 10
-  return r < 10 && Math.abs(dy + dx * 0.55 + 2) < 1.6
+  return r < 10 && stripes(dx, 0)
 }
-export const designCells = (layer: Layer): number => { let n = 0; for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (inDesign(layer, x, y)) n++; return n }
+export const designCells = (layer: Layer, design: WallDesign = 'ring'): number => { let n = 0; for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (inDesign(layer, x, y, design)) n++; return n }
 
 /** a card's cut-out: the cells it lets paint through */
 export function stencilLets(st: Stencil, x: number, y: number): boolean {
   const dx = x + 0.5 - st.x, dy = y + 0.5 - st.y
-  if (st.shape === 'stripe') return Math.abs(dy * 1.45 + dx * 0.55 + 2) < 1.9 && Math.abs(dx) < 11
+  if (st.shape === 'bars') return inDesign(2, x - Math.round(st.x - CX), y - Math.round(st.y - CY), 'scarf')
+  if (st.shape === 'stripe') return Math.hypot(dx, dy * 1.45) < 10 && stripes(dx, 0)
   if (st.shape === 'ball') return Math.hypot(dx, dy * 1.45) < 9.5
   const a = Math.atan2(dy * 1.45, dx), r = Math.hypot(dx, dy * 1.45), k = 0.55 + 0.45 * Math.cos(a * 5)
   return r < 4 + 5 * k
 }
 /** the card that fits the layer he is on (the tap way) */
-export const stencilFor = (layer: Layer): StencilShape => (layer === 2 ? 'stripe' : layer === 1 ? 'ball' : 'star')
+export const stencilFor = (layer: Layer, design: WallDesign = 'ring'): StencilShape => (design === 'scarf' && layer === 2 ? 'bars' : layer === 2 ? 'stripe' : layer === 1 ? 'ball' : 'star')
 
 /** shake the can: each shake adds, and rattles */
 export function shake(s: SprayState, amount = 0.22): SprayEvent[] {
@@ -98,7 +115,7 @@ export function shake(s: SprayState, amount = 0.22): SprayEvent[] {
   return ['rattle']
 }
 
-export function placeStencil(s: SprayState, x: number, y: number): SprayEvent[] { s.stencil = {shape: stencilFor(s.layer), x, y, lifted: false}; return ['place'] }
+export function placeStencil(s: SprayState, x: number, y: number): SprayEvent[] { s.stencil = {shape: stencilFor(s.layer, s.design), x, y, lifted: false}; return ['place'] }
 export function liftStencil(s: SprayState): SprayEvent[] { if (!s.stencil) return []; s.stencil = null; return ['lift'] }
 
 /**
@@ -145,48 +162,84 @@ export function sprayStep(s: SprayState, o: {dt: number; at: {x: number; y: numb
 /** how much of a layer's own part of the design is painted (0..1) */
 export function layerCover(s: SprayState, l: Layer): number {
   let n = 0, on = 0
-  for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (inDesign(l, x, y)) { n++; if (s.paint[l]![y * SPRAY_W + x]! > 0.35) on++ }
+  for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (inDesign(l, x, y, s.design)) { n++; if (s.paint[l]![y * SPRAY_W + x]! > 0.35) on++ }
   return n ? on / n : 0
 }
 
 /** the next colour: outline → fill → light (the can of the new layer is full and unshaken) */
 export function nextLayer(s: SprayState): SprayEvent[] {
   if (s.layer >= 2) return []
-  s.layer = (s.layer + 1) as Layer; s.shake = 0; s.warnedLow = false; s.stencil = null
+  s.layer = (s.layer + 1) as Layer; s.shake = 0; s.warnedLow = false; s.stencil = null; s.landT = -1; s.last = null
   return ['layer']
 }
 
-/** the tap way: the layer's card placed on its part, and sprayed in over a second and a half, no steady hand */
-export function tapLayer(s: SprayState): SprayEvent[] {
-  // the fill and the light go in through their card; the ring is walked round freehand
-  const ev: SprayEvent[] = [...(s.layer === 0 ? [] : placeStencil(s, CX, CY)), ...shake(s, 1)]
-  // the ring is walked round once, the fill spirals out through its card, the light is drawn across through its card
-  const N = 140
-  for (let k = 0; k < N; k++) {
-    const a = (k / N) * Math.PI * 2 * (s.layer === 1 ? 3 : 1), rr = s.layer === 0 ? 11.2 : 1.5 + 7.5 * k / N
-    const at = s.layer === 2 ? {x: CX - 10 + (k / N) * 20, y: CY - (2 + (-10 + (k / N) * 20) * 0.55) / 1.45} : {x: CX + Math.cos(a) * rr, y: CY + (Math.sin(a) * rr) / 1.45}
-    sprayStep(s, {dt: 1 / 20, at, dist: s.layer === 1 ? 0.8 : 0.2})
+/** how far from the wall he holds each can: the line is close, the fill stands back, the card is in between */
+export const HAND_DIST = [0.2, 0.8, 0.3] as const
+/** a colour that is up is looked at for a moment, then the next one is in his hand; after the last one he steps back */
+export const LAND_S = 0.7
+/** while his finger is still on the wall he is finishing it: the next can waits for the finger, but not for ever */
+export const HOLD_S = 2.4
+export function sprayFlow(s: SprayState, dt: number, spraying = false): 'next' | 'done' | null {
+  if (s.landT < 0 && (s.covered[s.layer] || s.can[s.layer]! <= 0)) s.landT = 0
+  if (s.landT < 0) return null
+  s.landT += dt
+  return s.landT < (spraying && s.can[s.layer]! > 0 ? HOLD_S : LAND_S) ? null : s.layer < 2 ? 'next' : 'done'
+}
+/** the next can; for the last colour the friend holds the card up */
+export function nextCan(s: SprayState): SprayEvent[] { const ev = nextLayer(s); if (s.layer === 2) ev.push(...placeStencil(s, CX, CY)); return ev }
+
+/** where a hand that does it for him goes, 0..1 through this colour */
+export function handPath(s: Pick<SprayState, 'design' | 'layer'>, k: number): {x: number; y: number} {
+  if (s.design === 'scarf') {
+    const wave = (u: number) => 2.2 * Math.sin(u * 0.17), at = (u: number, v: number) => ({x: CX + u, y: CY + v + wave(u)})
+    if (s.layer === 0) { const q = k * 5; return q < 1.8 ? at(-20 + (q / 1.8) * 40, -5) : q < 2.4 ? at(18.5, -5 + ((q - 1.8) / 0.6) * 10) : q < 4.2 ? at(20 - ((q - 2.4) / 1.8) * 40, 5) : at(-18.5, 5 - ((q - 4.2) / 0.8) * 10) }
+    if (s.layer === 1) return at(-15 + k * 30, 2.4 * Math.sin(k * Math.PI * 9))
+    const bar = Math.min(3, Math.floor(k * 4)); return at([-13, -9, 9, 13][bar]!, -4 + 8 * (k * 4 - bar))
   }
-  ev.push(...liftStencil(s))
+  // the ring is walked round once, the fill spirals out, the stripes come down one by one
+  const a = k * Math.PI * 2 * (s.layer === 1 ? 3 : 1), rr = s.layer === 0 ? 11.2 : 1.5 + 7.5 * k, bar3 = Math.min(2, Math.floor(k * 3))
+  return s.layer === 2 ? {x: CX + [-5.5, 0, 5.5][bar3]!, y: CY + (-1 + 2 * (k * 3 - bar3)) * [5.6, 6.7, 5.6][bar3]!} : {x: CX + Math.cos(a) * rr, y: CY + (Math.sin(a) * rr) / 1.45}
+}
+const TAP_N = 140
+/** a stretch of that way, `from`..`to` of its steps: the tap plays it over a second or two, so he sees it done */
+export function tapWalk(s: SprayState, from: number, to: number): {x: number; y: number} {
+  for (let k = from; k < Math.min(TAP_N, to); k++) sprayStep(s, {dt: 1 / 20, at: handPath(s, k / TAP_N), dist: HAND_DIST[s.layer]})
+  return handPath(s, Math.min(1, to / TAP_N))
+}
+export const TAP_STEPS = TAP_N
+/** the whole of it at once */
+export function tapLayer(s: SprayState): SprayEvent[] {
+  const ev: SprayEvent[] = [...(s.layer === 2 && !s.stencil ? placeStencil(s, CX, CY) : []), ...shake(s, 1)]
+  tapWalk(s, 0, TAP_N); ev.push(...liftStencil(s))
   return ev
 }
 
 export type SprayResult = {grade: 'clean' | 'part' | 'out'; cover: [number, number, number]; spill: number; drips: number}
+/** less than this of every layer is no paint to speak of */
+const BARE = 0.05
+/** he left before paint went up: neither the picture kept of the wall nor the wall itself has any to speak of */
+export const bareWall = (r: Pick<SprayResult, 'cover'>, decal: string): boolean => !/[1-9]/.test(decal) && Math.max(...r.cover) < BARE
 /** how the piece came out: every layer on its part (clean), some (part), or the paint ran out before the outline was up (out) */
 export function sprayResult(s: SprayState): SprayResult {
-  const cover = ([0, 1, 2] as Layer[]).map(l => { let n = 0, on = 0; for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (inDesign(l, x, y)) { n++; if (s.paint[l]![y * SPRAY_W + x]! > 0.35) on++ } return n ? on / n : 0 }) as [number, number, number]
+  const cover = ([0, 1, 2] as Layer[]).map(l => layerCover(s, l)) as [number, number, number]
   let spill = 0, out = 0
-  for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (!inDesign(0, x, y) && !inDesign(1, x, y)) { out++; if (Math.max(s.paint[0]![y * SPRAY_W + x]!, s.paint[1]![y * SPRAY_W + x]!, s.paint[2]![y * SPRAY_W + x]!) > 0.35) spill++ }
+  for (let y = 0; y < SPRAY_H; y++) for (let x = 0; x < SPRAY_W; x++) if (!inDesign(0, x, y, s.design) && !inDesign(1, x, y, s.design)) { out++; if (Math.max(s.paint[0]![y * SPRAY_W + x]!, s.paint[1]![y * SPRAY_W + x]!, s.paint[2]![y * SPRAY_W + x]!) > 0.35) spill++ }
   const grade = cover[0] < SPRAY.enough && s.can[0] <= 0 ? 'out' : cover.every(c => c >= SPRAY.enough) ? 'clean' : 'part'
   return {grade, cover, spill: out ? spill / out : 0, drips: s.drips.length}
 }
 
 /** the piece, kept with the life: a 12×8 picture, one character a cell (0 bare, 1–3 the top layer there) */
 export function decalOf(s: SprayState): string {
+  // a faint piece is still a piece: when no cell is well covered but the wall is not bare, its strongest marks are the picture
+  const pic = decalAt(s, 0.3); if (/[1-9]/.test(pic) || Math.max(layerCover(s, 0), layerCover(s, 1), layerCover(s, 2)) < BARE) return pic
+  for (let least = 0.15; least > 0.004; least /= 2) { const faint = decalAt(s, least); if (/[1-9]/.test(faint)) return faint }
+  return pic
+}
+function decalAt(s: SprayState, least: number): string {
   const W = 12, H = 8, out: string[] = []
   for (let j = 0; j < H; j++) { let row = ''; for (let i = 0; i < W; i++) {
     let top = 0
-    for (const l of [2, 1, 0] as Layer[]) { let sum = 0, n = 0; for (let y = Math.floor(j * SPRAY_H / H); y < Math.floor((j + 1) * SPRAY_H / H); y++) for (let x = Math.floor(i * SPRAY_W / W); x < Math.floor((i + 1) * SPRAY_W / W); x++) { sum += s.paint[l]![y * SPRAY_W + x]!; n++ } if (n && sum / n > 0.3) { top = l + 1; break } }
+    for (const l of [2, 1, 0] as Layer[]) { let sum = 0, n = 0; for (let y = Math.floor(j * SPRAY_H / H); y < Math.floor((j + 1) * SPRAY_H / H); y++) for (let x = Math.floor(i * SPRAY_W / W); x < Math.floor((i + 1) * SPRAY_W / W); x++) { sum += s.paint[l]![y * SPRAY_W + x]!; n++ } if (n && sum / n > least) { top = l + 1; break } }
     row += String(top) } out.push(row) }
   return out.join('/')
 }

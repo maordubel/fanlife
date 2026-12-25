@@ -57,7 +57,7 @@ export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; 
 export type RopeScene = {k: 'rope'; wall: {v: number; w: number; h: number}; banner: {h: number; tilt: number; ripple: number}; pull: number; beat: number; window: number}
 export type ChantScene = {k: 'chant'; /** he stands in the row, not on the track: no drum down there */ row?: boolean; /** how far each part of the end is off its feet (left, middle, right) */ lift: readonly number[]; roar: number; /** the drum is showing it, he only watches */ call: boolean; /** the part they wait for, while the end helps him */ wait: number | null; drum: number}
 /** the wall (spray.ts): the piece is painted on the canvas the spray game draws, laid on the bricks where he stands */
-export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean}
+export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; /** the colour in the can he holds */ ink: string}
 /** the gate (frisk.ts): the way into the end, then his step in it with the flare lit */
 export type FriskScene = {k: 'frisk'; set: 'gate' | 'end'; flare: {at: L3; lit: number; big?: boolean; /** whose right hand holds it (the renderer puts it in his palm) */ by: string} | null; van: {u: number; v: number}; roar: number}
 /** what stands in an alley or a storeroom: something to be behind */
@@ -84,7 +84,7 @@ export type ClothScene = {k: 'cloth'; seed: number; roller: {u: number; v: numbe
 /** the end as one picture (mosaic.ts): every card from its plain side (0) to its painted one (1) */
 export type MosaicScene = {k: 'mosaic'; card: Float32Array; wrong: readonly {u: number; v: number; fixed: number}[]; hand: {u: number; v: number} | null; gust: {u: number; v: number; k: number; held: number; saved: boolean} | null; flash: number; roar: number}
 /** the hand press on its table (press.ts) */
-export type PressScene = {k: 'press'; phase: 'square' | 'turn' | 'jam' | 'cut' | 'done'; sheet: {x: number; r: number; in: number}; wheel: number; speed: number; heat: number; fed: number; good: number; blots: number; pulled: number; cuts: number; knife: number; /** seconds since the paper went up, or -1 */ throwT: number}
+export type PressScene = {k: 'press'; phase: 'square' | 'turn' | 'jam' | 'cut' | 'done'; sheet: {x: number; r: number; in: number}; wheel: number; speed: number; heat: number; fed: number; good: number; blots: number; pulled: number; cuts: number; knife: number; /** seconds since the paper went up, or -1 */ throwT: number; /** too little was printed to throw up: how many; null: there was enough */ few: number | null}
 /** he faces the end with the megaphone (capo.ts) */
 export type CapoScene = {k: 'capo'; lift: readonly number[]; roar: number; look: number; face: 0 | 1 | 2; beat: number; near: number; window: number; call: number; answer: {block: 0 | 1 | 2; k: number; good: boolean} | null}
 /** the board he sells across (stall.ts): what is on it, what is in his hand, and what each of them is waiting for */
@@ -128,9 +128,13 @@ export type ArenaFrame = {
   cam: ArenaCam
   /** seconds into the entry film, while it is on (the act's own clock has not started) */
   filmT?: number
+  /** the stage turns it on while the act's place is still going up and nobody is shown: the act and its film wait for it */
+  hold?: {on: boolean}
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
   air?: {name: string; level: number} | null
   hero: ArenaActor
+  /** he is among them and may not be known: his club's shirt is not on him */
+  plain?: boolean
   /** the street's own people playing a part (the keeper kid, the runner, the crew, the crowd): `who` is a cast id */
   cast: (ArenaActor & {who: string})[]
   scene: ArenaScene
@@ -151,7 +155,7 @@ export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | nul
 export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number}
 export type Act3dDef<S extends Act3dState = Act3dState> = {
   kind: Kind
-  start(o: {act: ActId; seed: number; level: number; mode?: string; v?: string}): S
+  start(o: {act: ActId; seed: number; level: number; mode?: string; v?: string; /** false: the sea is not a run away in this town */ coast?: boolean}): S
   step(s: S, dt: number): ActCue[]
   input(s: S, i: Touch3): ActCue[]
   /** the tap way: the act played with one big button and no timing or steady hand (it caps the stars at two) */

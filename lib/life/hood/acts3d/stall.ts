@@ -20,7 +20,7 @@ export const GOODS: Readonly<Record<'cup' | 'kiosk', readonly Good[]>> = {cup: [
 const PRICE: Readonly<Record<Good, number>> = {scarf: 7, cap: 6, cup: 2, flag: 4, cone: 3, drink: 2, paper: 4}
 export const COINS = [1, 2, 5] as const
 /** the board's top and middle (build.py: counter), where what is on it stands, where they stand, and the man's own pavement */
-export const STALL = {y: 0.92, v: 0.68, goodV: 0.82, goodU: [-0.36, -0.12, 0.12, 0.36], /** the till stands a thumb up the glass, never at its foot */ coinV: 0.585, coinY: 0.045, coinU: [-0.22, 0, 0.22], slots: [{u: -0.39, v: 1.8}, {u: 0.02, v: 2.4}, {u: 0.39, v: 1.8}], manV: 4.4, manS: 7.4, manU: 5.2, sees: 1.25, limitS: 56, inS: 0.85, outS: 0.9, bodies: 5, /** two steps away */ back: 0.62} as const
+export const STALL = {y: 0.92, v: 0.68, goodV: 0.82, goodU: [-0.36, -0.12, 0.12, 0.36], /** the till stands a thumb up the glass, never at its foot */ coinV: 0.585, coinY: 0.045, coinU: [-0.22, 0, 0.22], slots: [{u: -0.39, v: 1.8}, {u: 0.02, v: 2.75}, {u: 0.39, v: 1.8}], manV: 4.4, manS: 7.4, manU: 5.2, sees: 1.25, limitS: 56, inS: 0.85, outS: 0.9, bodies: 5, /** two steps away */ back: 0.62} as const
 export type Buyer = {slot: 0 | 1 | 2; who: number; want: number; due: number; got: number; pays: number; k: 'come' | 'want' | 'pay' | 'go'; t0: number; /** when he came to the board, and how long he gives it */ at: number; wait: number; happy: boolean; /** he only says "the usual" */ usual: boolean; hurry: boolean}
 export type StallS = Act3dState & {kind: 'stall'; v: 'cup' | 'kiosk'; buyers: Buyer[]; came: number; served: number; lost: number; money: number; tips: number; streak: number; best: number; wrong: number; nextIn: number; bought: Record<number, number>
   grab: {k: 'good' | 'coin'; i: number; p: L3; from: L3} | {k: 'cloth'; y: number; was: number} | null; cloth: number; shut: boolean
@@ -77,7 +77,7 @@ export function stallStep(s: StallS, dt: number): ActCue[] {
   if (s.v === 'cup' && !s.man && s.men < 2 && s.t > (s.men ? 37 : 17) + 0.001) { s.man = {t0: s.t, caught: false}; s.men++; ev.push('whistle'); say(s, 'coat', false) }
   const u = manU(s)
   if (u !== null) { if (Math.abs(u) < STALL.sees && s.cloth < 0.75 && !s.man!.caught) { s.man!.caught = true; s.caught++; s.money = Math.max(0, s.money - 8); s.streak = 0; s.shut = true; s.grab = null; say(s, 'fined', false); ev.push('crowd-groan') } if (u > STALL.manU) { s.man = null; s.shut = false; ev.push('objective') } }
-  if (s.t >= s.limit || (!open && !s.buyers.length && !s.man)) { s.endT = s.t; s.shut = false; s.grab = null; say(s, 'sold', true); burst(s, 'confetti', {u: 0, y: 1.2, v: 0.6}, 16); ev.push('coins', 'clap') }
+  if (s.t >= s.limit || (!open && !s.buyers.length && !s.man)) { s.endT = s.t; s.shut = false; s.grab = null; if (stallStars(s) > 0) { say(s, 'sold', true); burst(s, 'confetti', {u: 0, y: 1.2, v: 0.6}, 16); ev.push('coins', 'clap') } else ev.push('gauge-down') }
   return ev
 }
 
@@ -144,15 +144,15 @@ function buyerActor(s: StallS, b: Buyer): ArenaActor & {who: string} {
 export const STALL_DEF: Act3dDef<StallS> = {
   kind: 'stall', start: o => stallStart(o), step: stallStep, input: stallInput, tap: stallTap, stars: stallStars,
   result: s => resultOf(stallStars(s), {'act:stall:pay': s.money, 'act:stall:caught': s.caught, 'crew:stall:served': s.served}),
-  words: s => { const u = manU(s), b = urgent(s); return {goal: `story.act3d.stall.goal.${s.endT >= 0 ? 'done' : u !== null && u < STALL.sees ? (s.shut ? 'hush' : 'cloth') : s.shut ? 'open' : !b ? 'wait' : b.k === 'pay' ? 'change' : b.usual ? 'usual' : 'give'}`, hint: `story.act3d.stall.hint.${s.v}`} },
+  words: s => { const u = manU(s), b = urgent(s); return {goal: `story.act3d.stall.goal.${s.endT >= 0 ? (stallStars(s) > 0 ? 'done' : 'light') : u !== null && u < STALL.sees ? (s.shut ? 'hush' : 'cloth') : s.shut ? 'open' : !b ? 'wait' : b.k === 'pay' ? 'change' : b.usual ? 'usual' : 'give'}`, hint: `story.act3d.stall.hint.${s.v}`} },
   say: s => { const u = manU(s); return s.t < 3 ? {key: `story.act3d.stall.say.${s.v}`, who: 'mate'} : u !== null && u < -2.2 ? {key: 'story.act3d.stall.say.coat', who: 'mate'} : null },
   meter: s => clamp(s.t / s.limit), plane: () => ({n: {u: 0, y: 1, v: 0}, d: STALL.y + 0.04}), score: s => s.money, clock: s => (s.v === 'kiosk' ? 16 * 60 + 20 : 18 * 60),
   scene: s => ({k: 'stall', v: s.v, goods: GOODS[s.v], held: s.grab && s.grab.k !== 'cloth' ? {k: s.grab.k, i: s.grab.i, at: {u: s.grab.p.u, y: STALL.y + 0.06, v: Math.min(1.7, s.grab.p.v)}} : null, cloth: s.cloth, money: s.money,
     buyers: s.buyers.filter(b => b.k === 'want' || b.k === 'pay').map(b => ({slot: b.slot, want: b.want, due: b.k === 'pay' ? b.due - b.got : null, left: left(b, s.t), hurry: b.hurry, usual: b.usual && s.t - b.at < 4.5})),
     fly: s.fly.map(f => ({k: f.k, i: f.i, from: f.from, to: f.to, t: clamp((s.t - f.t0) / 0.26), back: f.back})), man: manU(s)}),
   hero: s => { const g = s.grab && s.grab.k !== 'cloth' ? s.grab : null, f = s.fly[s.fly.length - 1], live = f && !f.back && s.t - f.t0 < 0.3 ? f : null, over = s.cloth
-    const R: L3 = g ? {u: g.p.u + 0.03, y: STALL.y + 0.08, v: Math.min(1.12, g.p.v - 0.05)} : live ? {u: live.to.u * 0.7, y: 1.02, v: 1.0} : {u: 0.4 - 0.05 * over, y: STALL.y + 0.05 + 0.1 * over, v: 0.4 + 0.5 * over}, L: L3 = {u: -0.4 + 0.05 * over, y: STALL.y + 0.05 + 0.1 * over, v: 0.4 + 0.5 * over}
-    return {at: {u: 0, y: 0, v: -0.1}, face: 0, pose: {speed: 0, lookDown: 0.2, mood: 'warm', grip: g ? 0.8 : 0.3, reachR: R, reachL: L, celebrate: s.endT >= 0 && s.t - s.endT > 0.5}} },
+    const R: L3 = g ? {u: g.p.u + 0.03, y: STALL.y + 0.08, v: Math.min(1.12, g.p.v - 0.05)} : live ? {u: live.to.u * 0.7, y: 1.02, v: 1.0} : {u: 0.4 - 0.05 * over, y: STALL.y + 0.05 + 0.1 * over, v: 0.4 + 0.36 * over}, L: L3 = {u: -0.4 + 0.05 * over, y: STALL.y + 0.05 + 0.1 * over, v: 0.4 + 0.36 * over}
+    return {at: {u: 0, y: 0, v: -0.1}, face: 0, pose: {speed: 0, lookDown: s.endT >= 0 && !stallStars(s) ? 0.55 : 0.2, mood: s.endT >= 0 && !stallStars(s) ? 'worried' : 'warm', grip: g ? 0.8 : 0.3, reachR: R, reachL: L, celebrate: s.endT >= 0 && stallStars(s) > 0 && s.t - s.endT > 0.5}} },
   cast: s => { const u = manU(s); return [...s.buyers.map(b => buyerActor(s, b)), {who: 'mate', at: {u: -1.42, y: 0, v: 0.62}, face: -0.9, pose: {speed: 0, mood: s.man && !s.shut ? 'worried' : 'smile', gesture: s.man && !s.shut ? 'point' : null}},
     ...(u !== null ? [{who: 'guard:1', at: {u, y: 0, v: STALL.manV}, face: -Math.PI / 2 - (Math.abs(u) < 1.6 ? 0.7 * (1 - Math.abs(u) / 1.6) : 0), pose: {speed: Math.abs(u) < STALL.sees ? 1.1 : 1.5, mood: 'neutral' as const}}] : [])] },
   // his own eyes, a little higher: his hands on the board, their faces over it

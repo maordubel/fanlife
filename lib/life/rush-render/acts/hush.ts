@@ -83,7 +83,7 @@ export function drawHush(o: PictureKit): ActPicture {
     const ball = mk(o.ball.geometry, o.ball.material as THREE.Material, 'ball', g), steam = inst(gPlane, steamMap, 7, 'steam', g)
     // the knee: skin where the cloth is not, and the threads round it
     const knee = mk(built(shape(new THREE.CircleGeometry(0.026, 7).scale(1.15, 0.9, 1).rotateZ(0.3), 0, 0, 0.002, '#7e4a3b', 'cloth'), shape(new THREE.CircleGeometry(0.011, 6).scale(1.5, 0.8, 1), 0.004, -0.002, 0.004, '#6a2620', 'cloth'), ...Array.from({length: 9}, (_, i) => shape(new THREE.PlaneGeometry(0.0022, 0.012 + 0.012 * wob(i)).rotateZ(i * 0.7 + wob(i + 3)), 0.029 * Math.sin(i * 0.7), 0.023 * Math.cos(i * 0.7), 0.005, '#c9c4b8', 'cloth'))), film.paint, 'torn-knee', g)
-    knee.position.set(-0.26, 0.36, 0.1); knee.castShadow = false
+    knee.position.set(-0.12, 0.36, 0.1); knee.castShadow = false
     const sky = lit(new THREE.PlaneGeometry(0.72, 0.8).translate(1.2, 1.65, -1.395), '#c98a68', 'window', g); sky.castShadow = false
     const thread = mk(built(shape(new THREE.CylinderGeometry(0.0025, 0.0025, 1, 5).translate(0, 0.5, 0), 0, 0, 0, TOWN.paper, 'cloth')), film.paint, 'thread', g)
     return {g, draw(s, f) {
@@ -94,7 +94,7 @@ export function drawHush(o: PictureKit): ActPicture {
       clear(steam, bulb); for (let i = 0; i < 7; i++) { const k = f.still ? (i + 0.5) / 7 : (T * 0.22 + i / 7) % 1; more(steam, {u: -0.36 + 0.05 * Math.sin(i * 2 + k * 4), y: 1.1 + 0.62 * k, v: -1.0}, (0.1 + 0.28 * k) * Math.sin(Math.PI * k) * (1 + hop)) }
       more(bulb, {u: 0, y: 2.05, v: 0.3}, 0.7, 0, 0, TOWN.lamp, gloom > 0 ? 0 : 0.4); sent(steam, bulb)
       const sew = f.cast[0]?.pose.knees ? f.cast[0].pose.reachR : null; thread.visible = !!sew
-      if (sew) { a3.set(-0.26, 0.37, 0.12); x3.set(-sew.u, sew.y, sew.v).sub(a3); thread.position.copy(a3); thread.scale.set(1, x3.length(), 1); thread.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, x3.normalize()) }
+      if (sew) { a3.set(knee.position.x, knee.position.y + 0.005, knee.position.z + 0.006); /* from the tear itself to her fingers */ x3.set(-sew.u, sew.y, sew.v).sub(a3); thread.position.copy(a3); thread.scale.set(1, x3.length(), 1); thread.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, x3.normalize()) }
     }}
   }
 
@@ -105,6 +105,10 @@ export function drawHush(o: PictureKit): ActPicture {
     mk(built(box(0.62, 1.55, 0.05, -1.42, 0.8, -1.36, ROOM.enamel, 'steel', 'night'), box(0.04, 1.55, 0.55, -1.71, 0.8, -1.1, ROOM.enamel, 'steel', 'night'), box(0.04, 1.55, 0.55, -1.13, 0.8, -1.1, ROOM.enamel, 'steel', 'night'), box(0.62, 0.04, 0.55, -1.42, 1.58, -1.1, ROOM.enamel, 'steel', 'night'), box(0.05, 1.5, 0.56, -1.09, 0.8, -0.56, ROOM.enamel, 'steel', 'night')), film.paint, 'fridge', g)
     const inside = lit(new THREE.PlaneGeometry(0.54, 1.46).translate(-1.42, 0.8, -1.33), '#dfe9ea', 'fridge-light', g), shelves = mk(built(...[0.45, 0.8, 1.15].map(y => box(0.54, 0.015, 0.4, -1.42, y, -1.12, TOWN.steel, 'steel', 'night')), rod(0.04, 0.24, -1.56, 0.93, -1.12, TOWN.paper, 'glass', 'night'), rod(0.07, 0.1, -1.36, 0.51, -1.1, POT, 'steel', 'night'), box(0.2, 0.09, 0.16, -1.38, 1.2, -1.1, '#8f9c98', 'plain', 'night')), film.paint, 'fridge-shelves', g); inside.castShadow = shelves.castShadow = false
     const glass = glows(3, g, 'cold-light'), sky = lit(new THREE.PlaneGeometry(0.72, 0.8).translate(1.2, 1.65, -1.395), '#18202c', 'window', g); sky.castShadow = false
+    // a cloth is laid for a guest, and it hangs well below the edge: nobody who sits here is seen under the table
+    mk(built(box(1.36, 0.003, 0.74, 0, TABLE + 0.0015, 0.64, TOWN.paper, 'cloth', 'night'), ...Array.from({length: 17}, (_, i) => box(0.081, 0.5 + 0.012 * wob(i), 0.012, -0.64 + i * 0.08, TABLE - 0.25, 1.01 + (i % 2 ? 0.006 : 0), TOWN.paper, 'cloth', 'night')), ...[-0.68, 0.68].map(x => box(0.01, 0.5, 0.74, x, TABLE - 0.25, 0.64, TOWN.paper, 'cloth', 'night')),
+      // the good one: two woven lines near the hem
+      ...[[0.36, 0.035], [0.42, 0.012]].map(([y, h]) => box(1.37, h!, 0.022, 0, TABLE - y!, 1.013, o.cA, 'cloth', 'night'))), film.paint, 'cloth', g)
     const hers = mk(half('night'), film.paint, 'half-hers', g), his = mk(half('night'), film.paint, 'half-his', g); hers.rotation.set(-Math.PI / 2, 0, 0.42); hers.position.set(0.125, TABLE + 0.012, 0.52); hers.scale.set(0.9, 0.78, 1)
     const plate = mk(built(rod(0.085, 0.012, 0, 0.006, 0, TOWN.paper, 'line', 'night', 0.12, 28), rod(0.118, 0.008, 0, 0.015, 0, TOWN.paper, 'line', 'night', 0.124, 28), shape(new THREE.SphereGeometry(0.075, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.55, 1), 0, 0.018, 0, '#e2ddcf', 'plaster', 'night'), ...Array.from({length: 9}, (_, i) => box(0.014, 0.008, 0.012, 0.045 * Math.sin(i * 2.4), 0.056 - 0.012 * (i % 3), 0.045 * Math.cos(i * 2.4), i % 2 ? '#9a5a35' : '#5d7a4c', 'plain', 'night')), box(0.012, 0.004, 0.17, 0.17, 0.004, 0, TOWN.steel, 'steel', 'night')), film.paint, 'plate', g)
     // the guest's own plate, empty, at the end where the chair is pushed out
@@ -117,7 +121,7 @@ export function drawHush(o: PictureKit): ActPicture {
       const fall = J?.k === 'drip' ? (J.t % 0.7) / 0.7 : (f.t % 5) / 0.6; drop.visible = fall < 1 && !f.still; drop.position.set(-0.7, 1.09 - 0.2 * fall * fall, -1.17)
       // his half: at his coat it comes out as he shakes, down to nearly all of it; and then on the table, beside hers
       const h = f.hero.at, k = ramp(0, 1, s.laid), hem = 0.2 + 0.72 * Math.min(1, s.show) + 0.02 * Math.sin(f.t * 30) * s.trem, pull = s.end === 'scarf-seen' ? ramp(1, 2.6, s.pt) : 0, on = Math.max(k, pull)
-      his.position.set(THREE.MathUtils.lerp(-h.u - 0.05, -0.035, on), THREE.MathUtils.lerp(0.93, TABLE + 0.014, on) + 0.12 * Math.sin(Math.PI * on), THREE.MathUtils.lerp(h.v + 0.15, 0.53, on)); his.rotation.set(-Math.PI / 2 * on, 0, THREE.MathUtils.lerp(0.06 + 0.05 * Math.sin(f.t * 1.3) * (f.still ? 0 : 1), 0.42, on)); his.scale.set(THREE.MathUtils.lerp(0.62, 0.9, on), THREE.MathUtils.lerp(hem * 0.78, 0.78, on), 1)
+      his.position.set(THREE.MathUtils.lerp(-h.u - 0.15, -0.035, on), THREE.MathUtils.lerp(0.9, TABLE + 0.014, on) + 0.12 * Math.sin(Math.PI * on), THREE.MathUtils.lerp(h.v + 0.2, 0.53, on)); his.rotation.set(-Math.PI / 2 * on, 0, THREE.MathUtils.lerp(0.06 + 0.05 * Math.sin(f.t * 1.3) * (f.still ? 0 : 1), 0.42, on)); his.scale.set(THREE.MathUtils.lerp(0.62, 0.9, on), THREE.MathUtils.lerp(hem * 0.78, 0.78, on), 1)
     }}
   }
 
@@ -133,8 +137,9 @@ export function drawHush(o: PictureKit): ActPicture {
     // the world out there is one warm wall of light, as the dark sees it
     const out = lit(new THREE.PlaneGeometry(9, 4).translate(0, 1.6, -3.4), '#a5674a', 'outside', g), slits = lit((() => { const all = Array.from({length: 8}, (_, i) => { const t = tread(i); return new THREE.PlaneGeometry(4, 0.05).rotateX(Math.PI / 2).translate(0, t.y + 0.03, t.z + 0.145) }); const n = all.map(x => x.toNonIndexed()), a = new Float32Array(n.reduce((k, x) => k + x.getAttribute('position').array.length, 0)); let at = 0; for (const x of n) { a.set(x.getAttribute('position').array, at); at += x.getAttribute('position').array.length; x.dispose() } all.forEach(x => x.dispose()); const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(a, 3)); return q })(), '#c98a62', 'slits', g); out.castShadow = slits.castShadow = false
     const pivot = new THREE.Group(); pivot.position.set(-0.6, 1.98, -0.69); g.add(pivot); mk(built(...[0, 1, 2].map(i => box(W + 0.008, 1.96, 0.03, 0.09 + i * 0.186, -0.99, 0, i === 1 ? old : plank, 'wood', 'evening')), box(0.54, 0.09, 0.03, 0.27, -0.5, 0.03, old, 'wood', 'evening')), film.paint, 'loose-board', pivot)
-    // an old ball, brown as a chestnut, and the tin
-    const ball = mk(built(shape(new THREE.SphereGeometry(0.13, 26, 18), 0, 0, 0, '#a4552f', 'cloth', 'evening'), ...[0, 1, 2].map(i => shape(new THREE.TorusGeometry(0.1305, 0.0022, 5, 36).rotateY(i * Math.PI / 3), 0, 0, 0, '#3a221a', 'dark', 'evening'))), film.paint, 'old-ball', g)
+    // an old football, its white gone the brown of tea, and the tin
+    const tan = (o.ball.material as THREE.MeshStandardMaterial).clone(); tan.color.set('#b98a5c'); keep(tan)
+    const ball = mk(o.ball.geometry, tan, 'old-ball', g); ball.scale.setScalar(1.18)
     const tin = new THREE.Group(); tin.position.copy(TIN); g.add(tin); mk(built(box(0.24, 0.006, 0.15, 0, 0.006, 0, '#77807c', 'steel', 'evening'), box(0.24, 0.07, 0.006, 0, 0.038, 0.075, '#4d6470', 'steel', 'evening'), box(0.24, 0.07, 0.006, 0, 0.038, -0.075, '#4d6470', 'steel', 'evening'), box(0.006, 0.07, 0.15, -0.12, 0.038, 0, '#4d6470', 'steel', 'evening'), box(0.006, 0.07, 0.15, 0.12, 0.038, 0, '#4d6470', 'steel', 'evening'),
       shape(new THREE.BoxGeometry(0.1, 0.002, 0.045).rotateY(0.3), -0.045, 0.045, 0.02, TOWN.paper, 'paper', 'evening'), shape(new THREE.BoxGeometry(0.1, 0.002, 0.045).rotateY(-0.2), -0.03, 0.049, -0.02, o.cA, 'paper', 'evening'), shape(new THREE.BoxGeometry(0.075, 0.002, 0.095).rotateY(0.12), 0.055, 0.047, -0.01, '#b9aa92', 'paper', 'evening'), shape(new THREE.BoxGeometry(0.06, 0.0022, 0.07).rotateY(0.12), 0.055, 0.0484, -0.012, '#6d6257', 'paper', 'evening'), shape(new THREE.SphereGeometry(0.014, 12, 10), 0.08, 0.06, 0.05, '#7fa8b5', 'glass', 'evening')), film.paint, 'tin', tin)
     const lid = mk(built(box(0.25, 0.02, 0.16, 0, 0.005, 0.08, '#4d6470', 'steel', 'evening'), box(0.12, 0.002, 0.08, 0, 0.0165, 0.08, '#8fa3a8', 'steel', 'evening')), film.paint, 'tin-lid', tin); lid.position.set(0, 0.074, -0.08)

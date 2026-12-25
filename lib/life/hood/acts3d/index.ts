@@ -60,8 +60,8 @@ export const IN_WORLD: readonly ActId[] = Object.keys(DEFS) as ActId[]
 export const isInWorld = (id: string): id is ActId => id in DEFS
 export const def3d = (id: string): Act3dDef => DEFS[id]!
 
-export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: string; v?: string}): Act3dState {
-  return def3d(id).start({act: id, seed: o.seed, level: clamp(o.level ?? 0, 0, 2), mode: o.mode, v: o.v})
+export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: string; v?: string; coast?: boolean}): Act3dState {
+  return def3d(id).start({act: id, seed: o.seed, level: clamp(o.level ?? 0, 0, 2), mode: o.mode, v: o.v, coast: o.coast})
 }
 
 /** the act's lens, the bodies and the props, for the renderer (`rush-render/acts/arena.ts`) */
@@ -84,7 +84,11 @@ export function framed(c: ArenaCam, aspect: number, center: {x: number; y: numbe
 
 /** with less motion the roof's lens neither flickers with the lightning nor widens with the run (the picture and what is laid over it use the same one) */
 export const steady = (s: Act3dState, still: boolean): Act3dState => (still && s.kind === 'roof' ? {...s, strikes: [], speed: 0} as Act3dState : s)
-export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}; /** the film's lens while one is on (film.ts), and the place's sound */ film?: ArenaCam | null; /** seconds into the entry film, while it is on */ filmT?: number; air?: ArenaFrame['air']}): ArenaFrame {
+/** the games where he hides whose he is: a hidden scarf over an open shirt hides nothing (`<act>/<variant>`) */
+const UNKNOWN: ReadonlySet<string> = new Set(['straight-face/bus', 'through-crowd/against'])
+export const goesUnknown = (s: Act3dState): boolean => UNKNOWN.has(`${s.act}/${(s as {v?: string}).v ?? ''}`)
+
+export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still: boolean; entry: {k: number; from: L3} | null; shake: {u: number; y: number}; center?: {x: number; y: number}; /** the film's lens while one is on (film.ts), and the place's sound */ film?: ArenaCam | null; /** seconds into the entry film, while it is on */ filmT?: number; air?: ArenaFrame['air']; hold?: ArenaFrame['hold']}): ArenaFrame {
   const d = def3d(s.act), cam = lensOf(steady(s, o.still), o.aspect, o.center), hero = d.hero(s)
   // the entry: he walks from where he stood to his mark while the camera glides to the framing (nothing loads)
   // (a place of its own is cut to, not walked to: there he is already at his mark, or on his saddle)
@@ -92,7 +96,7 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
   const e = setOf(d.kind) || d.kind === 'carry' ? null : o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1
   const heroNow = e && k < 1 ? {...hero, at: {u: e.from.u + (hero.at.u - e.from.u) * k, y: hero.at.y, v: e.from.v + (hero.at.v - e.from.v) * k}, face: Math.atan2(-(hero.at.u - e.from.u), hero.at.v - e.from.v || 1e-3), pose: {speed: e.k < 1 ? 1.6 : 0}} : hero
   const shaken: ArenaCam = {...cam, at: {u: cam.at.u + o.shake.u, y: cam.at.y + o.shake.y, v: cam.at.v}, rate: e && e.k < 1 ? 2.6 : cam.rate}, lens = o.film ? framed(o.film, o.aspect, o.center) : shaken
-  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, ...(o.film && o.filmT !== undefined ? {filmT: o.filmT} : {}), still: o.still, ...(d.clock ? {clock: d.clock(s)} : {})}
+  return {act: s.act, anchor, cam: lens, air: o.air ?? null, hero: heroNow, ...(goesUnknown(s) ? {plain: true} : {}), cast: d.cast(s), scene: d.scene(s), fx: fxAlive(s), t: s.t, ...(o.film && o.filmT !== undefined ? {filmT: o.filmT} : {}), still: o.still, ...(o.hold ? {hold: o.hold} : {}), ...(d.clock ? {clock: d.clock(s)} : {})}
 }
 
 /* ─────────── where an act is played ─────────── */
@@ -104,6 +108,8 @@ export function frameOf(s: Act3dState, anchor: Anchor, o: {aspect: number; still
 /** the ultras' own sets (`rush-render/acts/ultras.ts`) stand in the same empty place: an alley, a storeroom, a road, a hotel */
 const OWN_SET: ReadonlySet<Kind> = new Set<Kind>(['sneak', 'convoy', 'march', 'wake', 'cloth', 'mosaic', 'press', 'capo', 'stall', 'swap', 'toss', 'paw', 'hand', 'cab', 'mark', 'up', 'ride', 'bus', 'rally', 'caps', 'moves', 'roof', ...PLUGS.map(p => p.kind)])
 export const TERRACE_AT: Anchor = {x: 900, z: 0, yaw: 0}
+/** the card names the mission's place only where the act is played there: a kitchen, a road or an alley of its own is told by the film's own line */
+export const placeSaid = (kind: Kind): boolean => !OWN_SET.has(kind)
 export const setOf = (kind: Kind): Anchor | null => (kind === 'chant' || kind === 'rope' || kind === 'frisk' || OWN_SET.has(kind) ? TERRACE_AT : null)
 
 
@@ -198,7 +204,7 @@ export const toLocal = (a: Anchor, p: {x: number; z: number}): {u: number; v: nu
 /* ─────────── the wall (spray.ts) in the street ─────────── */
 
 /** the piece on the wall: in front of him, at his reach; the lens over his shoulder, close enough to read the paint */
-export const SPRAY3 = {wallV: 1.9, piece: {u: 0, y: 1.45, w: 2.4, h: 1.5}} as const
+export const SPRAY3 = {wallV: 1.9, /** how near he stands to it, and how far to the side of his own paint (his head hid a third of the piece) */ near: 0.92, side: 0.44, walk: 1.3, piece: {u: 0, y: 1.45, w: 2.4, h: 1.5}} as const
 export const sprayPlane = {n: {u: 0, y: 0, v: 1}, d: SPRAY3.wallV - 0.02} as const
 export function sprayLens(aspect: number, center: {x: number; y: number} = {x: 0.5, y: 0.5}): ArenaCam {
   const tall = aspect < 1, c: ArenaCam = {at: {u: tall ? 0.55 : 0.9, y: tall ? 1.75 : 1.65, v: tall ? -2.5 : -1.7}, look: {u: 0, y: SPRAY3.piece.y, v: SPRAY3.wallV}, fov: tall ? 62 : 50, rate: 5}
@@ -212,11 +218,13 @@ export function sprayCell(p: L3 | null, cols: number, rows: number): {x: number;
   const {u, y, w, h} = SPRAY3.piece, x = ((p.u - (u - w / 2)) / w) * cols, yy = ((y + h / 2 - p.y) / h) * rows
   return x < -2 || x > cols + 2 || yy < -2 || yy > rows + 2 ? null : {x: clamp(x, 0, cols - 0.01), y: clamp(yy, 0, rows - 0.01)}
 }
+/** the other way: a cell of the piece → where it is on the wall */
+export const sprayPoint = (c: {x: number; y: number}, cols: number, rows: number): L3 => { const {u, y, w, h} = SPRAY3.piece; return {u: u - w / 2 + (c.x / cols) * w, y: y + h / 2 - (c.y / rows) * h, v: sprayPlane.d} }
 /** the wall's frame: the piece on the bricks, him at it with the can up where his finger sprays */
-export function sprayFrame(o: {anchor: Anchor; aspect: number; center?: {x: number; y: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; t: number; still: boolean; entry: {k: number; from: L3} | null}): ArenaFrame {
-  const cam = sprayLens(o.aspect, o.center), hand = o.aim ? {u: o.aim.u * 0.55, y: clamp(o.aim.y, 0.9, 2.1), v: SPRAY3.wallV - 0.75} : {u: 0.25, y: 1.25, v: 0.45}
+export function sprayFrame(o: {anchor: Anchor; aspect: number; center?: {x: number; y: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; ink: string; /** where he stands along the wall, how fast he goes along it, how hard the can is shaken (0..1) */ stand: number; speed: number; rattle: number; t: number; still: boolean; entry: {k: number; from: L3} | null}): ArenaFrame {
+  const cam = sprayLens(o.aspect, o.center), u0 = o.stand, hand = o.aim ? {u: u0 + 0.2 + clamp((o.aim.u - u0 - 0.2) * 0.8, -0.3, 0.4), y: clamp(o.aim.y - 0.04, 0.9, 1.95), v: SPRAY3.wallV - 0.52} : {u: u0 + 0.27, y: 1.16 + (o.still ? 0 : 0.09 * o.rattle * Math.sin(o.t * 34)), v: SPRAY3.near + 0.32}
   const e = o.entry, k = e ? e.k * e.k * (3 - 2 * e.k) : 1, walking = !!e && k < 1
-  const at = walking ? {u: e.from.u * (1 - k), y: 0, v: e.from.v * (1 - k)} : {u: 0, y: 0, v: 0}
-  return {act: 'spray' as ActId, anchor: o.anchor, cam, hero: {at, face: walking ? Math.atan2(e.from.u, -e.from.v || 1e-3) : 0, pose: walking ? {speed: 1.6} : {speed: 0, reachR: hand, gesture: null, effort: o.hiss ? 0.5 : 0.2, mood: 'neutral'}}, cast: [],
-    scene: {k: 'spray', wall: {v: SPRAY3.wallV, w: 6, h: 3.4}, piece: {...SPRAY3.piece}, canvas: o.canvas, aim: o.aim, hiss: o.hiss}, fx: [], t: o.t, still: o.still}
+  const at = walking ? {u: e.from.u * (1 - k) + u0 * k, y: 0, v: e.from.v * (1 - k) + SPRAY3.near * k} : {u: u0, y: 0, v: SPRAY3.near}
+  return {act: 'spray' as ActId, anchor: o.anchor, cam, hero: {at, face: walking ? Math.atan2(e.from.u, -e.from.v || 1e-3) : 0, pose: walking ? {speed: 1.6} : {speed: o.speed, reachR: hand, grip: 0.85, gesture: null, effort: o.hiss ? 0.5 : 0.2, mood: 'neutral'}}, cast: [],
+    scene: {k: 'spray', wall: {v: SPRAY3.wallV, w: 6, h: 3.4}, piece: {...SPRAY3.piece}, canvas: o.canvas, aim: o.aim, hiss: o.hiss, ink: o.ink}, fx: [], t: o.t, still: o.still}
 }

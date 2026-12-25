@@ -15,7 +15,7 @@ import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDe
 
 export const DADS_HAND = 'dads-hand' as unknown as ActId
 /** the hands' place between the two, how far they can be taken, how near the finger has to be, and the way home */
-export const HAND = {v: 0.5, y: 0.86, yUp: 1.42, uMax: 0.58, near: 0.17, home: 34, far: 13, limitS: 75, wide: 0.27, lowY: 1.2, /** how much of the two of them goes with the hands */ with: 0.92, /** how far off the middle a grown one walks */ pass: 0.5, seeEvery: 2.3, seeFor: 1.25, breathS: 3.4} as const
+export const HAND = {v: 0.5, /** where a grown man's straight arm and a boy's bent one meet */ y: 0.96, yUp: 1.42, uMax: 0.58, near: 0.17, home: 34, far: 13, limitS: 75, wide: 0.27, lowY: 1.2, /** how much of the two of them goes with the hands */ with: 0.92, /** how far off the middle a grown one walks */ pass: 0.5, seeEvery: 2.3, seeFor: 1.25, breathS: 3.4} as const
 /** somebody coming the other way: down the left of them, the right, or a small one straight through the middle */
 export type Comer = {id: number; k: 'left' | 'right' | 'small'; v: number; who: number; done: boolean; hit: boolean}
 export type HandS = Act3dState & {kind: 'hand'; v: 'first' | 'old'; phase: 'walk' | 'lost' | 'found' | 'end'; phaseT: number; along: number; speed: number; hand: {u: number; y: number}; finger: {u: number; y: number} | null; grip: number; let: number; /** it was opened, not pulled apart */ chose: number; slips: number
@@ -42,7 +42,7 @@ export function handStep(s: HandS, dt: number): ActCue[] {
   const ev: ActCue[] = [], old = s.v === 'old'; s.t += dt; s.phaseT += dt; s.pull = Math.max(0, s.pull - dt * 2.2)
   if (s.phase === 'walk') {
     // the hands go where the finger goes, as far as two arms allow
-    const f = s.finger, tu = f ? clamp(f.u, -HAND.uMax, HAND.uMax) : 0, ty = f ? clamp(f.y, 0.62, HAND.yUp) : HAND.y, q = Math.min(1, dt * (old ? 5 : 8)), du = (tu - s.hand.u) * q, dy = (ty - s.hand.y) * q
+    const f = s.finger, tu = f ? clamp(f.u, -HAND.uMax, HAND.uMax) : 0, ty = f ? clamp(f.y, 0.9, HAND.yUp) : HAND.y, q = Math.min(1, dt * (old ? 5 : 8)), du = (tu - s.hand.u) * q, dy = (ty - s.hand.y) * q
     s.hand.u += du; s.hand.y += dy
     // the pace is his. The old one is pulled along by a hand that will not keep still
     const breath = !!s.stop, tug = old ? Math.hypot(du, dy) / Math.max(1e-3, dt) : 0, want = breath ? 0 : old ? 0.78 : 1.18 + 0.1 * s.lv + 0.12 * clamp(s.along / HAND.home)
@@ -109,7 +109,7 @@ export const HAND_DEF: Act3dDef<HandS> = {
     const joint: L3 = {u: h.u, y: h.y, v: HAND.v}
     return {at, face: s.phase === 'end' ? (old ? -0.5 : 0.5) : 0, pose: {speed: walk ? s.speed : 0, mood: s.tale || s.phase === 'end' ? 'smile' : s.pull > 0.4 ? 'worried' : 'neutral', lookDown: old ? 0.15 : -0.2 - 0.25 * s.pull, lean: 0.3 * s.pull, grip: 0.8, ...(old ? {reachR: joint} : {reachL: joint})}} },
   cast: s => { const old = s.v === 'old', out: (ArenaActor & {who: string})[] = [], h = s.hand, side = h.u * HAND.with, joint: L3 = {u: h.u, y: h.y, v: HAND.v}, with2 = s.phase === 'walk' || s.phase === 'end'
-    const d = with2 ? (old ? {u: 0.32 + side, v: 0.42} : {u: -0.37 + side, v: 0.72}) : s.dad, close = d.v < 1.6
+    const d = with2 ? (old ? {u: 0.32 + side, v: 0.42} : {u: -0.34 + side, v: 0.6}) : s.dad, close = d.v < 1.6
     out.push({who: 'dad', at: {u: d.u, y: 0, v: d.v}, face: with2 ? (s.phase === 'end' ? (old ? 0.5 : -0.5) : s.tale ? -0.25 : 0) : s.phase === 'lost' ? Math.PI + (1 - looking(s)) * 1.3 * Math.sin(s.seeT * 1.4 + 0.6) : Math.PI, pose: {speed: with2 ? s.speed : s.phase === 'found' && !close ? 1.9 : 0, mood: s.phase === 'lost' ? 'worried' : s.tale || s.phase === 'end' ? 'warm' : 'neutral', lookDown: s.tale || (s.phase === 'end' && !old) ? 0.35 : s.phase === 'found' && close ? 0.5 : 0, ...(old && s.stop ? {panting: true, lean: 0.16} : {}), ...(s.phase === 'lost' && looking(s) > 0.5 && s.up > 0.4 ? {gesture: 'wave' as const} : {}), grip: 0.8, ...(with2 ? (old ? {reachL: joint} : {reachR: joint}) : s.phase === 'found' && close ? {reachR: {u: 0.1, y: 0.95, v: 0.5}} : {})}})
     // whoever is nearest is a real body; behind them the crowd is the crowd's
     for (const c of s.comers.filter(x => x.k !== 'small' && x.v < 9).slice(0, 2)) out.push({who: `guard:${c.id % 3}`, at: {u: (c.k === 'left' ? -1 : 1) * HAND.pass, y: 0, v: c.v}, face: Math.PI, pose: {speed: old ? 0.8 : 1.25, mood: 'neutral', lookDown: 0.1}})

@@ -8,7 +8,7 @@ Every ruling: verdict · what was heard [where]: the one change. The benches jud
 
 | Applied in the engines | Not applied, and why |
 |---|---|
-| 1 (one chalk line, `rush-render/look/guide.ts`), 2, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 24, 25, 26, 27, 28, 36, 39, 40, 42, 43, 45, 48, 49 | 7: one picture per outcome still waits for its own round of film. 37: the wall has no design to choose from yet; it needs a scarf to spray, and no letter on the wall. 38: waits for the owner. 47: two ways in the yard are called "shoot"; a pass would answer another question than the one asked, so it is the script's to change first |
+| 1 (one chalk line, `rush-render/look/guide.ts`), 2, 7 (cloth, mosaic, press, chant, hand), 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 21, 24, 25, 26, 27, 28, 36, 37 (a scarf on the wall, no letters), 39, 40, 42, 43, 45, 48, 49 | 7 for the roof: the script round holds that file. 38: waits for the owner. 47: two ways in the yard are called "shoot"; a pass would answer another question than the one asked, so it is the script's to change first |
 
 The story round's: 3, 5, 17, 20, 22, 23, 35, 41, 44, 46. Ruling 4 and 6 (which game a scene opens) are its too: the engine keeps the five silences, and a scene that does not ask for one never opens it.
 

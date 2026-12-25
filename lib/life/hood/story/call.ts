@@ -31,7 +31,8 @@ export const callGroup = (act: string): CallGroup => { const g = GROUP[act], f =
 
 /** the words of the question: the game's own (what his hand is about to do), else its kind's */
 export const callKey = (act: string, lead = false): string => (lead ? 'story.call.lead' : OWN_CALL.has(act) ? `story.call.act.${act}` : `story.call.${callGroup(act)}`)
-/** the games a life plays most are asked in two ways; which one belongs to the mission, so a scene always asks the same */
+/** the games a life plays most are asked in two ways; which one belongs to the mission, so a scene always asks the same.
+ *  Neither of the two says he did it before: the mission picks, and it may well be the first time */
 export const askKey = (act: string, mission?: string | null, lead = false): string => {
   let h = 0; for (const c of mission ?? '') h = (h * 31 + c.charCodeAt(0)) >>> 0
   return `${callKey(act, lead)}.ask${!lead && OWN_TWICE.has(act) && h % 2 ? '2' : ''}`

@@ -10,7 +10,7 @@
 import type {ActCue} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {place, scribble} from './ground'
-import {apart, clamp, ease, end, flags, fresh, holding, outro, over, reach, thumb, type Played} from './kit'
+import {apart, clamp, ease, end, flags, fresh, holding, holds, outro, over, reach, thumb, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, disc, grain, lin, mix, noShadow, paper, rad, rr, shade, TAU, vignette, type G} from './paint'
 import {prop, sprite} from './sprites'
@@ -80,10 +80,10 @@ registerVariant<Silence>({
     if (q > 25.5 && q < 30 && !s.out) { const z = still ? 0 : Math.sin(now * 40) * 4 * u; prop(g, 'propPhone2010', X(0.42) + z, Y(0.93), Y(0.17), 1.2); disc(g, X(0.42) + z, Y(0.93), X(0.09), alpha(LOOK.sky, 0.18)) }
     // the microphone, and the thumb over its mouth. Over the last ten seconds the thumb is the heaviest thing he ever held
     const tired = clamp((q - 28) / 12) * (still || s.full ? 0 : 1), sh = Math.sin(now * 23) * 3.4 * u * tired, mx = X(SILENCE.mic.x) + sh * 0.4, my = Y(SILENCE.mic.y)
-    mic(g, mx, my, u)
+    holds(g, 'grip', mx - 6 * u, my + 330 * u, Y(1), 1.08, () => mic(g, mx, my, u), {sleeve: LOOK.coat3, flip: true})
     if (!s.out && !shut(s)) { const z = still ? 0.5 : (now * 1.3) % 1; g.strokeStyle = alpha(LOOK.paper, 0.9 * (1 - z)); g.lineWidth = 7 * u; g.beginPath(); g.arc(mx, my, X(0.2 + 0.09 * z), 0, TAU); g.stroke() }
     if (q > 0) holding(g, mx, my, X(0.262), q / SILENCE.holdS, s.full ? ink.accent : LOOK.paper)
-    fist(g, mx, my, u); const c = ease(s.cover); thumb(g, mx + X(0.012) + sh + X(0.2) * (1 - c), my + Y(0.005) + Y(0.15) * (1 - c), X(0.235), -0.5 + 0.5 * (1 - c), LOOK.skin)
+    const c = ease(s.cover); thumb(g, mx - X(0.03) + sh + X(0.22) * (1 - c), my - Y(0.03) + Y(0.17) * (1 - c), X(0.15), -0.95 + 0.3 * (1 - c))
     if (c < 0.4 && !s.out && s.quiet > 0 && !still) for (let i = 0; i < 3; i++) { const z = (now * 1.6 + i / 3) % 1; g.strokeStyle = alpha(LOOK.glow, 0.8 * (1 - z)); g.lineWidth = 6 * u; g.beginPath(); g.arc(mx, my, X(0.2 + 0.4 * z), 0, TAU); g.stroke() }
     if (s.out === 'forty' || s.out === 'breath') { g.fillStyle = rad(g, X(0.5), Y(0.35), 0, X(0.9), [[0, alpha(LOOK.glowSoft, 0.32 * ease(k * 1.6))], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, 0, W, H) }
     vignette(g, W, H, 0.45 + 0.2 * hush); grain(g, W, H, 0.03)
@@ -91,16 +91,12 @@ registerVariant<Silence>({
 })
 /** the head of the microphone from the front: a steel net, a ring, the body, and the switch he does not use */
 function mic(g: G, x: number, y: number, u: number): void {
-  const r = 138 * u; shade(g, 34 * u, 18 * u, 0.7); g.beginPath(); g.moveTo(x - 74 * u, y + r * 0.8); g.lineTo(x - 56 * u, y + 520 * u); g.lineTo(x + 56 * u, y + 520 * u); g.lineTo(x + 74 * u, y + r * 0.8); g.closePath(); g.fillStyle = lin(g, x - 74 * u, 0, x + 74 * u, 0, [[0, LOOK.night], [0.32, LOOK.steelDark], [1, LOOK.night]]); g.fill()
+  const r = 138 * u; shade(g, 34 * u, 18 * u, 0.7); g.beginPath(); g.moveTo(x - 74 * u, y + r * 0.8); g.quadraticCurveTo(x - 46 * u, y + r * 1.5, x - 42 * u, y + 520 * u); g.lineTo(x + 42 * u, y + 520 * u); g.quadraticCurveTo(x + 46 * u, y + r * 1.5, x + 74 * u, y + r * 0.8); g.closePath(); g.fillStyle = lin(g, x - 74 * u, 0, x + 74 * u, 0, [[0, LOOK.night], [0.32, LOOK.steelDark], [1, LOOK.night]]); g.fill()
   disc(g, x, y, r, LOOK.steelDark); noShadow(g); g.save(); g.beginPath(); g.arc(x, y, r * 0.96, 0, TAU); g.clip(); g.fillStyle = rad(g, x - r * 0.35, y - r * 0.4, r * 0.1, r * 1.35, [[0, LOOK.chrome], [0.5, LOOK.steel], [1, LOOK.night]]); g.fillRect(x - r, y - r, r * 2, r * 2)
   g.strokeStyle = alpha(LOOK.night, 0.6); g.lineWidth = 3.4 * u; for (let i = -11; i <= 11; i++) { const q = i * 15 * u; g.beginPath(); g.moveTo(x + q - r, y - r); g.quadraticCurveTo(x + q * 1.15, y, x + q + r, y + r); g.moveTo(x + q + r, y - r); g.quadraticCurveTo(x + q * 1.15, y, x + q - r, y + r); g.stroke() }
   g.strokeStyle = alpha(LOOK.white, 0.18); g.lineWidth = 1.6 * u; for (let i = -11; i <= 11; i++) { const q = i * 15 * u + 2 * u; g.beginPath(); g.moveTo(x + q - r, y - r); g.quadraticCurveTo(x + q * 1.15, y, x + q + r, y + r); g.stroke() } g.restore()
   g.strokeStyle = LOOK.chromeDark; g.lineWidth = 18 * u; g.beginPath(); g.arc(x, y, r * 0.99, 0.3, Math.PI - 0.3); g.stroke(); g.strokeStyle = alpha(LOOK.chromeHi, 0.6); g.lineWidth = 4 * u; g.beginPath(); g.arc(x, y, r * 1.02, 0.5, Math.PI - 0.5); g.stroke()
   rr(g, x - 13 * u, y + 262 * u, 26 * u, 58 * u, 12 * u); g.fillStyle = LOOK.shadow; g.fill(); rr(g, x - 10 * u, y + 265 * u, 20 * u, 27 * u, 9 * u); g.fillStyle = LOOK.chrome; g.fill()
-}
-/** the other fingers, round the body of it */
-function fist(g: G, x: number, y: number, u: number): void {
-  for (let i = 3; i >= 0; i--) { const fy = y + (196 + i * 62) * u, w = (116 - i * 5) * u; shade(g, 12 * u, 8 * u, 0.55); rr(g, x - w * 0.86, fy - 31 * u, w * 1.72, 60 * u, 30 * u); g.fillStyle = lin(g, 0, fy - 31 * u, 0, fy + 30 * u, [[0, LOOK.skinHi], [0.35, LOOK.skin], [1, LOOK.skinShade]]); g.fill(); noShadow(g); g.strokeStyle = alpha(LOOK.skinShade, 0.55); g.lineWidth = 2.4 * u; g.beginPath(); g.moveTo(x - w * 0.2, fy - 20 * u); g.quadraticCurveTo(x - w * 0.14, fy, x - w * 0.2, fy + 18 * u); g.stroke() }
 }
 function desk(g: G, W: number, H: number, u: number): void {
   const y = H * 0.78; shade(g, 26 * u, -10 * u, 0.6); g.fillStyle = lin(g, 0, y, 0, H, [[0, mix(LOOK.felt, LOOK.night, 0.35)], [1, LOOK.night]]); g.fillRect(0, y, W, H - y); noShadow(g); g.fillStyle = alpha(LOOK.woodLight, 0.7); g.fillRect(0, y, W, 6 * u)

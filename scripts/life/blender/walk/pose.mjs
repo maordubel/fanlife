@@ -1,7 +1,7 @@
 /* A person of the street, posed by one of the game's own clips and written as a plain still mesh for Blender: the same
    body, clothes and movement the player will meet, so a picture made in Blender and the street are one world.
    node scripts/life/blender/walk/pose.mjs <folder with gltf-transform, meshoptimizer, sharp> <jobs.json> <out folder>
-   jobs: [{out, body: 'assets/cast/boy.glb', clip, t: 0..1 of the clip, hide: ['Acc_', ...], over: [{clip, t, bones: 'regex'}], turn: {bone: [x, y, z]}}] */
+   jobs: [{out, body: 'assets/cast/boy.glb', clip, t: 0..1 of the clip, hide: ['Acc_', ...], over: [{clip, t, bones: 'regex'}], turn: {bone: [x, y, z]}, hand: {bone of the right hand: [across the palm, along it, out of it]}, on: 'regex of bones: a second file with only what they move'}] */
 import fs from 'node:fs'; import path from 'node:path'; import {createRequire} from 'node:module'; import {pathToFileURL} from 'node:url'
 import * as THREE from 'three'
 const [tools, jobsAt, out] = process.argv.slice(2), need = createRequire(path.resolve(tools, 'x.js')), im = n => import(pathToFileURL(need.resolve(n)).href)
@@ -27,6 +27,10 @@ for (const j of JSON.parse(fs.readFileSync(jobsAt, 'utf8'))) {
   for (const o of j.over ?? []) lay(o.clip, o.t ?? 0, new RegExp(o.bones))
   for (const [b, [x, y, z]] of Object.entries(j.turn ?? {})) by[b].quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z)))
   for (const o of O.values()) if (!o.parent) o.updateMatrixWorld(true)
+  // his right hand round something: every finger bone turned about the hand's own axes (across the palm, along it, out of it)
+  if (j.hand) { const w = b => by[b].getWorldPosition(new THREE.Vector3()), h = w('hand_r'), up = w('middle_01_r').sub(h).normalize(), n = w('index_01_r').sub(h).cross(w('pinky_01_r').sub(h)).normalize(), r = up.clone().cross(n).normalize()
+    for (const [b, [x, y, z]] of Object.entries(j.hand)) { const o = by[b], pq = o.parent.getWorldQuaternion(new THREE.Quaternion()), W = o.getWorldQuaternion(new THREE.Quaternion())
+      const T = new THREE.Quaternion().setFromAxisAngle(n, z).multiply(new THREE.Quaternion().setFromAxisAngle(up, y)).multiply(new THREE.Quaternion().setFromAxisAngle(r, x)); o.quaternion.copy(pq.invert().multiply(T.multiply(W))); o.updateMatrixWorld(true) } }
   const p = new THREE.Vector3(), v = new THREE.Vector3(), m = new THREE.Matrix4(), q = new THREE.Vector3(), nn = new THREE.Vector3()
   for (const n of R.listNodes()) { const me = n.getMesh(), sk = n.getSkin(); if (!me) continue
     if ((j.hide ?? []).some(h => n.getName().startsWith(h))) { n.setMesh(null); continue }
@@ -35,6 +39,7 @@ for (const j of JSON.parse(fs.readFileSync(jobsAt, 'utf8'))) {
         const A = [], B = [], a = [], w = [], Pa = new Float32Array(P.getCount() * 3), Na = N && new Float32Array(P.getCount() * 3)
         for (let i = 0; i < P.getCount(); i++) { JI.getElement(i, a); W.getElement(i, w); v.fromArray(P.getElement(i, A)); if (N) nn.fromArray(N.getElement(i, B)); p.set(0, 0, 0); q.set(0, 0, 0); let s = 0
           for (let c = 0; c < 4; c++) { if (!w[c]) continue; s += w[c]; m.copy(J[a[c]]); p.addScaledVector(v.clone().applyMatrix4(m), w[c]); if (N) q.addScaledVector(nn.clone().transformDirection(m), w[c]) }
+          if (j.on) { let best = 0; for (let c = 1; c < 4; c++) if (w[c] > w[best]) best = c; (pr.on ??= [])[i] = new RegExp(j.on).test(sk.listJoints()[a[best]].getName()) }
           p.multiplyScalar(1 / (s || 1)).toArray(Pa, i * 3); if (N) q.normalize().toArray(Na, i * 3) }
         pr.setAttribute('POSITION', d.createAccessor().setType('VEC3').setArray(Pa).setBuffer(R.listBuffers()[0])); if (N) pr.setAttribute('NORMAL', d.createAccessor().setType('VEC3').setArray(Na).setBuffer(R.listBuffers()[0]))
         for (const s of ['JOINTS_0', 'WEIGHTS_0', 'TANGENT']) pr.setAttribute(s, null); for (const t of pr.listTargets()) pr.removeTarget(t) }
@@ -44,5 +49,7 @@ for (const j of JSON.parse(fs.readFileSync(jobsAt, 'utf8'))) {
   for (const s of R.listSkins()) s.dispose(); for (const a of R.listAnimations()) a.dispose(); for (const n of R.listNodes()) if (!n.getMesh()) n.dispose()
   for (const e of R.listExtensionsUsed()) if (/meshopt|quant|webp/i.test(e.extensionName)) e.dispose()
   await d.transform(prune()); await io.write(path.join(out, j.out + '.glb'), d)
-  const J = {}; for (const b of ['pelvis', 'head', 'neck_01', 'hand_l', 'hand_r', 'foot_l', 'foot_r', 'spine_03', 'lowerarm_r', 'index_01_r', 'middle_01_r', 'pinky_01_r']) if (by[b]) J[b] = by[b].getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))
+  // and once more, only what is moved by the bones of `on` (the fingers that lie over what the hand holds)
+  if (j.on) { for (const n of R.listNodes()) { const me = n.getMesh(); let any = false; for (const pr of me?.listPrimitives() ?? []) { const I = pr.getIndices(), A = I ? [...I.getArray()] : [], K = []; if (pr.on) for (let i = 0; i < A.length; i += 3) if (pr.on[A[i]] && pr.on[A[i + 1]] && pr.on[A[i + 2]]) K.push(A[i], A[i + 1], A[i + 2]); if (K.length) { any = true; pr.setIndices(d.createAccessor().setType('SCALAR').setArray(new Uint32Array(K)).setBuffer(R.listBuffers()[0])) } else pr.dispose() } if (!any) n.dispose() } await io.write(path.join(out, j.out + '-on.glb'), d) }
+  const J = {}; for (const b of ['pelvis', 'head', 'neck_01', 'hand_l', 'hand_r', 'foot_l', 'foot_r', 'spine_03', 'lowerarm_r', 'index_01_r', 'middle_01_r', 'pinky_01_r', 'thumb_01_r', 'thumb_02_r', 'thumb_03_r']) if (by[b]) J[b] = by[b].getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))
   fs.writeFileSync(path.join(out, j.out + '.json'), JSON.stringify(J)); console.log(j.out, 'hip0', hip0.toArray().map(x => +x.toFixed(2)).join(), JSON.stringify(J)) }

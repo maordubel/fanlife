@@ -6,6 +6,10 @@
 import {describe, expect, it} from 'vitest'
 import {closeOn, fistAt, free, savedMode, SPOT, thingFlag, THINGS, TURN, TURN_ID, TURN_PLUG, turnStart, turnStep, weightOf, type JobId, type TurnS} from '@/lib/life/hood/acts3d/turn'
 import {glassOf, touchOn} from '@/lib/life/hood/acts3d/project'
+import * as THREE from 'three'
+import {frameOf} from '@/lib/life/hood/acts3d/index'
+import {drawTurn} from '@/lib/life/rush-render/acts/turn'
+import {lifeBench} from './fixtures/life-bench'
 import {story3d} from '@/lib/life/hood/acts3d/shell3d'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import type {ArenaCam, L3} from '@/lib/life/hood/acts3d/types'
@@ -113,4 +117,17 @@ describe('turn-and-take · the words', () => {
     const need = new Set<string>([`story.act.${TURN_ID}.title`, `story.act3d.do.${TURN_ID}`, 'story.act3d.how.turn', 'story.act3d.tap.turn', 'story.act3d.stat.turn', ...P.controls.map(c => c.label)])
     for (const v of VS) for (const seed of [2, 7, 13]) for (const h of [GOOD, {...GOOD, drops: 1, calm: 0}, {...GOOD, stop: (s: TurnS) => s.t > 20}, {hard: 4, easy: 4}] as Hand[]) { const s = make(v, seed), look = () => { const w = P.def.words(s); need.add(w.goal).add(w.hint); const b = P.def.say!(s); if (b) { need.add(b.key); expect([...P.def.cast(s).map(c => c.who)]).toContain(b.who) } if (s.call) need.add(s.call.key); P.cue(s, k => { need.add(`story.act.cue.${k}`); return k }); need.add(P.stat(s).key) }; thumb(s, {...h, stop: q => { look(); return h.stop?.(q) ?? false }}); look() }
     for (const k of need) expect(P.words[k], k).toBeTruthy() })
+})
+
+describe('the spanner is in his hand', () => {
+  it('its far end lies where his fist is, whichever way round', () => {
+    const g = drawTurn(lifeBench() as never)
+    for (const ang of [0.3, 1.6, 2.9, -1.1]) {
+      const s = make('down'); s.i = s.jobs.findIndex(j => j.id === 'bell'); s.b = 0; s.phase = 'turn'; s.ang = ang
+      g.draw(frameOf(s as never, {x: 0, z: 0, yaw: 0} as never, {aspect: ASPECT, still: true, entry: null, shake: {u: 0, y: 0}} as never) as never)
+      let m: THREE.Object3D | null = null; g.group.traverse(o => { if (o.name.endsWith('spanner')) m = o }); const o = m as unknown as THREE.Object3D; o.updateMatrixWorld(true)
+      const tip = new THREE.Vector3(-TURN.arm, 0, 0).applyMatrix4(o.matrixWorld), f = fistAt(SPOT.bell.bolts[0]!, ang, !!SPOT.bell.floor)
+      expect(Math.hypot(-tip.x - f.u, tip.y - f.y), String(ang)).toBeLessThan(0.02)
+    }
+  })
 })

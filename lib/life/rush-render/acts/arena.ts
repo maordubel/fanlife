@@ -220,6 +220,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   // the wall: the spray game's own canvas laid on the bricks (its texture follows the paint), and the can's mist
   const sprayG = new THREE.Group(); root.add(sprayG)
   const mPiece = basic({color: INK.glow, opacity: 1}), piece = mk(gPlane, mPiece, 'acts3d-piece', sprayG)
+  // the can in his fist: a tin body, a band and a cap of the colour in it, and the paint in the air between it and the wall
+  const mTin = std({color: INK.chalk, roughness: 0.32, metalness: 0.5}), mInk = std({color: INK.chalk, roughness: 0.55}), mMist = basic({map: soft, color: INK.chalk, opacity: 0.3}), canG = new THREE.Group(), mist = Array.from({length: 6}, () => mk(gPlane, mMist, 'acts3d-mist', sprayG)), nozzle = new THREE.Vector3()
+  canG.name = 'acts3d-can'; sprayG.add(canG); mk(keep(new THREE.CylinderGeometry(0.032, 0.032, 0.155, 18)), mTin, 'acts3d-tin', canG); mk(keep(new THREE.CylinderGeometry(0.0326, 0.0326, 0.06, 18)), mInk, 'acts3d-band', canG).position.y = -0.02; mk(keep(new THREE.CylinderGeometry(0.015, 0.031, 0.02, 18)), mTin, 'acts3d-neck', canG).position.y = 0.087; mk(keep(new THREE.CylinderGeometry(0.01, 0.01, 0.022, 10)), mInk, 'acts3d-nozzle', canG).position.y = 0.107
   let pieceTex: THREE.CanvasTexture | null = null, pieceOf: HTMLCanvasElement | null = null, pieceTick = 0
   // THE GATE: the way in (one built piece), the flare in his hand, the van it can end in; and the light of a lit one
   const friskG = new THREE.Group(); root.add(friskG)
@@ -536,6 +539,11 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
           L(ropeG, palmA); L(ropeG, palmB); const up = palmA.y >= palmB.y ? palmA : palmB; strand(i, up, up === palmA ? palmB : palmA, 0.16 * (1 - s.pull))
         })
         ropes.done(roped * ROPE_SEG)
+      } else if (s.k === 'spray') {
+        canG.visible = grip('hero', 'r', palmA, axisA); for (const m of mist) m.visible = canG.visible && s.hiss && !!s.aim; if (!canG.visible) return
+        sprayG.updateWorldMatrix(true, false); L(sprayG, palmA); mInk.color.set(s.ink); mMist.color.set(s.ink)
+        canG.position.set(palmA.x, palmA.y + 0.03, palmA.z + 0.015); canG.rotation.set(0.12, 0, s.hiss ? 0 : 0.1); nozzle.set(palmA.x, palmA.y + 0.14, palmA.z + 0.05)
+        if (s.hiss && s.aim) mist.forEach((m, i) => { const a = f.still ? (i + 0.5) / 6 : (f.t * 3.4 + i / 6) % 1; axisB.set(-s.aim!.u, s.aim!.y, s.aim!.v - 0.03); m.position.lerpVectors(nozzle, axisB, a); m.rotation.set(0, Math.PI, 0); m.scale.setScalar(0.05 + 0.3 * a) })
       } else if (s.k === 'chant') {
         beater.visible = grip('mate', 'r', palmA, axisA); if (!beater.visible) return
         chantG.updateWorldMatrix(true, false); if (axisA.y < 0) axisA.negate()

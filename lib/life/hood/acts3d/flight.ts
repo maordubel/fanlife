@@ -41,7 +41,7 @@ type Out = 'sheet' | 'basket' | 'stood' | 'half-scarf' | 'step' | 'silent' | 'ri
 type Say = {key: string; who: string; at: number}
 type Thumb = {p: {x: number; y: number}; id: number; dir: Move | null; last: number; friend: 0 | 1 | null}
 
-export type FlightS = Act3dState & {kind: 'flight'; v: FlightV; phase: 'run' | 'last' | 'end'; pt: number; out: Out | null
+export type FlightS = Act3dState & {kind: 'flight'; v: FlightV; /** no sea within a run of here (the last choice offers a door on either side) */ inland: boolean; phase: 'run' | 'last' | 'end'; pt: number; out: Out | null
   /** metres behind him, where this stretch began, which stretch, and which way it goes */
   d: number; from: number; seg: number; way: Arm; base: number; speed: number
   lane: number; u: number; hop: number; high: number; hung: boolean; duck: number; stumble: number; moveAt: number; moved: Move | null; wall: number
@@ -118,9 +118,9 @@ function lay(s: FlightS): void {
 }
 const shuffled = <T>(a: readonly T[], r: () => number): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)) % (i + 1); [b[i], b[j]] = [b[j]!, b[i]!] } return b }
 
-function start(o: {act: FlightS['act']; seed: number; level: number; v?: string}): FlightS {
+function start(o: {act: FlightS['act']; seed: number; level: number; v?: string; coast?: boolean}): FlightS {
   const v: FlightV = isV(o.v) ? o.v : 'yards'
-  const s: FlightS = {act: o.act, kind: 'flight', t: 0, done: false, lv: o.level, limit: 120, assist: false, fx: [], seed: o.seed, v, phase: 'run', pt: 0, out: null, d: 0, from: 0, seg: 0, way: 'clear', base: 0, speed: 0,
+  const s: FlightS = {act: o.act, kind: 'flight', t: 0, done: false, lv: o.level, limit: 120, assist: false, fx: [], seed: o.seed, v, inland: o.coast === false, phase: 'run', pt: 0, out: null, d: 0, from: 0, seg: 0, way: 'clear', base: 0, speed: 0,
     lane: 1, u: 0, hop: 0, high: 0.8, hung: false, duck: 0, stumble: 0, moveAt: -9, moved: null, wall: 0, buf: null, due: null, things: [], fork: null, looks: [], n: 0,
     gap: WAYS[v].gap, grab: 0, torn: false, blind: 0, pack: v === 'their-street' ? 2 : 3, men: 3, far: 0, thumb: null, still: 0, btn: false, helped: 0, own: 0,
     sheet: 0, thrown: -9, turn: 0, lace: 0, hug: null, warm: 0, boost: 0, sent: [-99, -99], prey: {u: 0, to: 0, next: 2, hand: 0}, found: 0, listen: 0, heard: 0, beat: 0, rings: [], rattleAt: 0,
@@ -275,7 +275,7 @@ function lastMove(s: FlightS, m: Move): ActCue[] {
   const aside = m === 'left' || m === 'right'
   switch (s.v) {
     case 'yards': return finish(s, m === 'up' ? 'basket' : aside ? 'sheet' : 'stood')
-    case 'bait': return finish(s, m === 'left' ? 'sea' : m === 'right' ? 'home' : m === 'up' ? 'doors' : 'ten-steps')
+    case 'bait': return finish(s, m === 'left' && !s.inland ? 'sea' : aside ? 'home' : m === 'up' ? 'doors' : 'ten-steps')
     case 'crowd': return finish(s, m === 'up' ? 'megaphone' : followed(s))
     case 'sound': return finish(s, m === 'up' ? 'bought' : aside ? 'swapped' : 'told')
     default: return finish(s, aside ? 'mate' : ownStory(s))
@@ -469,7 +469,7 @@ function hero(s: FlightS): ArenaActor {
   if (s.grab > 0) { pose.lean = -0.25; pose.mood = 'surprised'; pose.dive = 0.18 * Math.sin(s.t * 22) }
   if (s.hug) { pose.speed = 0; pose.lean = 0.06; pose.mood = s.hug.warm > 0.2 ? 'laugh' : 'surprised'; pose.dive = 0.16 * Math.sin(s.hug.shake * 2.4 + s.t * 9) * (s.hug.shake ? 1 : 0.3); if (s.hug.warm > 0.2) pose.celebrate = true }
   if (s.v === 'their-street' && on && s.turn < 1) { pose.gesture = 'lift'; pose.lookDown = 0.4 }
-  if (s.v === 'bait' && on && !air && !s.duck) { pose.speed = 0; pose.crouch = 0.85; pose.lookDown = 0.6; pose.lean = 0.3; pose.reachR = P(s.u + 0.08, s.base + 0.14, 0.3); pose.reachL = P(s.u - 0.08, s.base + 0.14, 0.3) }
+  if (s.v === 'bait' && on && !air && !s.duck) { pose.speed = 0; pose.knees = true; pose.lookDown = 0.6; pose.lean = 0.3; pose.reachR = P(s.u + 0.18, s.base + 0.12, 0.42); pose.reachL = P(s.u - 0.14, s.base + 0.1, 0.44) }
   if (s.v === 'sound' && s.listen > 0.3) { pose.speed = 0; pose.lean = 0.05; pose.panting = true; pose.gesture = null; pose.reachR = P(s.u + 0.16, 1.62, 0.02); pose.mood = 'neutral' }
   if (s.phase === 'last' && s.v === 'their-street' && s.pt > 5.4) { pose.effort = 0.1; pose.lean = 0; pose.mood = 'neutral'; if (s.big > 0) pose.gesture = 'lift' }
   return A(P(s.u, y, 0), s.v === 'bait' && on ? -0.35 : 0, pose)
@@ -487,7 +487,7 @@ function pack(s: FlightS): Cast[] {
   return who.slice(0, n).map((w, i) => {
     const [du, dv] = FAN[i]!, lost = s.v === 'their-street' && s.turn >= 1, v = -(Math.max(s.gap, 0.3) + 0.45 + dv * (s.grab > 0 ? 0.6 : 1) + 0.12 * Math.sin(s.t * 1.7 + i * 2)), j = theirHop(s, v), near = i === 0 && s.gap < 1.5 && s.blind <= 0, u = clear(s, (near ? s.u + du * 0.62 : s.u * 0.55 + du) + 0.14 * Math.sin(s.t * 1.3 + i * 2.2), v)
     const pose: ArenaPose = {speed: s.speed + 0.4, effort: 0.8, lean: 0.2, mood: s.blind > 0 ? 'surprised' : lost ? 'surprised' : 'neutral', crouch: j.duck ? 0.9 : j.y > s.base + 0.1 ? 0.4 : 0}
-    if (near) { pose.reachR = P(s.u - 0.05, s.base + 1.05, s.grab > 0 ? -0.1 : -0.28); pose.grip = s.grab > 0 ? 1 : 0.2; pose.lean = 0.34 }
+    if (near) { /* an arm's length toward his collar, and no further than an arm is */ const to = P(s.u - 0.05, s.base + 1.15, s.grab > 0 ? -0.1 : -0.28), far = Math.hypot(to.u - u, to.v - v), q = Math.min(1, 0.58 / Math.max(far, 0.01)); pose.reachR = P(lerp(u, to.u, q), to.y, lerp(v, to.v, q)); pose.grip = s.grab > 0 ? 1 : 0.2; pose.lean = 0.34 }
     if (s.blind > 0) { pose.reachR = P(u + 0.12, 1.5, v + 0.2); pose.reachL = P(u - 0.12, 1.5, v + 0.2); pose.lean = -0.1; pose.dive = 0.2 * Math.sin(s.t * 12 + i) }
     if (lost && i > 0) pose.lookDown = -0.1
     return C(w, P(u, j.y, v), lost ? 0.5 * Math.sin(s.t * 1.8 + i) : 0, pose)
@@ -695,7 +695,7 @@ const goalOf = (s: FlightS): string => `${K}goal.${s.v}${s.phase === 'run' ? '' 
 
 function cueOf(s: FlightS): {key: string; hot?: boolean} {
   if (s.phase === 'end') return {key: ''}
-  if (s.phase === 'last') return s.v === 'their-street' ? {key: s.pt > 5.4 ? 'flight-back' : 'flight-step', hot: s.pt > 2.2 && s.pt < 5.4} : {key: after(s.v) ? 'flight-pages' : `flight-last-${s.v}`, hot: true}
+  if (s.phase === 'last') return s.v === 'their-street' ? {key: s.pt > 5.4 ? 'flight-back' : 'flight-step', hot: s.pt > 2.2 && s.pt < 5.4} : {key: after(s.v) ? 'flight-pages' : s.v === 'bait' && s.inland ? 'flight-last-inland' : `flight-last-${s.v}`, hot: true}
   if (s.grab > 0) return {key: 'flight-grab', hot: true}
   if (s.hug) return {key: 'flight-hug', hot: true}
   if (s.sheet > 0 && s.learnt.own < 2) return {key: 'flight-throw', hot: true}
@@ -743,7 +743,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     'story.act.run-for-it.title.yards': 'Run for it', 'story.act.run-for-it.title.their-street': 'The wrong shirt', 'story.act.run-for-it.title.catch': 'The photo', 'story.act.run-for-it.title.market': 'The bag', 'story.act.run-for-it.title.bait': 'Not that way', 'story.act.run-for-it.title.crowd': 'A happy city', 'story.act.run-for-it.title.sound': 'After the drum',
     'story.act.run-for-it.title.retell': 'As it happened', 'story.act.run-for-it.cut.1': 'The ball is gone', 'story.act.run-for-it.cut.2': 'Three of them. Big', 'story.act.run-for-it.cut.3': 'You know these yards',
     'story.act.run-for-it.cut.1.their-street': 'Look what you’re wearing', 'story.act.run-for-it.cut.2.their-street': 'They already have', 'story.act.run-for-it.cut.3.their-street': 'Six streets to the bus', 'story.act.run-for-it.cut.1.catch': 'It’s you in the paper', 'story.act.run-for-it.cut.2.catch': 'And they have it', 'story.act.run-for-it.cut.3.catch': 'Before the bell',
-    'story.act.run-for-it.cut.1.market': 'Your money is in that bag', 'story.act.run-for-it.cut.2.market': 'The tickets are not', 'story.act.run-for-it.cut.3.market': 'He knows the market. You?', 'story.act.run-for-it.cut.1.bait': 'They’re at the wrong house', 'story.act.run-for-it.cut.2.bait': 'They need somebody to follow', 'story.act.run-for-it.cut.3.bait': 'Let it be you',
+    'story.act.run-for-it.cut.1.market': 'Your money is in that bag', 'story.act.run-for-it.cut.2.market': 'The tickets are not', 'story.act.run-for-it.cut.3.market': 'He knows the market. You?', 'story.act.run-for-it.cut.1.bait': 'They guard the storeroom', 'story.act.run-for-it.cut.2.bait': 'They need somebody to follow', 'story.act.run-for-it.cut.3.bait': 'Let it be you',
     'story.act.run-for-it.cut.1.crowd': 'Everybody is outside', 'story.act.run-for-it.cut.2.crowd': 'One of them limps', 'story.act.run-for-it.cut.3.crowd': 'You know that walk', 'story.act.run-for-it.cut.1.sound': 'Somebody is playing it', 'story.act.run-for-it.cut.2.sound': 'Yours has a coin inside', 'story.act.run-for-it.cut.3.sound': 'Nobody else knows that',
     'story.act.run-for-it.cut.1.retell': 'They weren’t there', 'story.act.run-for-it.cut.2.retell': 'You were', 'story.act.run-for-it.cut.3.retell': 'So get on the table',
     'story.act3d.do.run-for-it': 'Get away through the yards',
@@ -771,7 +771,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     'story.act3d.flight.hint.bait': 'Too far and they turn back. Hold, and he stops to tie his lace.', 'story.act3d.flight.hint.crowd': 'Two swipes out of a hug. Or hold, and hug back.', 'story.act3d.flight.hint.sound': 'Hold still to listen. Yours has a second, small ring.', 'story.act3d.flight.hint.retell': 'Keep your finger down and yesterday gets bigger.',
     'story.act3d.flight.ctl.left': 'Left', 'story.act3d.flight.ctl.up': 'Jump', 'story.act3d.flight.ctl.down': 'Slide', 'story.act3d.flight.ctl.right': 'Right', 'story.act3d.flight.ctl.take': 'Take the sheet', 'story.act3d.flight.ctl.shirt': 'Turn the shirt', 'story.act3d.flight.ctl.lace': 'Tie the lace', 'story.act3d.flight.ctl.hug': 'Hug back',
     'story.act3d.flight.ctl.listen': 'Listen', 'story.act3d.flight.ctl.bigger': 'Bigger', 'story.act3d.flight.ctl.friend-l': 'Friend, left', 'story.act3d.flight.ctl.friend-r': 'Friend, right',
-    'story.act.cue.flight-back': 'He’s one of them now. Or hold, and turn it back', 'story.act.cue.flight-step': 'The back step. Up, when it passes', 'story.act.cue.flight-pages': 'Two of them matter', 'story.act.cue.flight-last-yards': 'Up: her basket. Aside: the sheet. Hold: turn round', 'story.act.cue.flight-last-bait': 'Left: the sea. Right: a door. Up: shout. Hold: stay',
+    'story.act.cue.flight-back': 'He’s one of them now. Or hold, and turn it back', 'story.act.cue.flight-step': 'The back step. Up, when it passes', 'story.act.cue.flight-pages': 'Two of them matter', 'story.act.cue.flight-last-yards': 'Up: her basket. Aside: the sheet. Hold: turn round', 'story.act.cue.flight-last-bait': 'Left: the sea. Right: a door. Up: shout. Hold: stay', 'story.act.cue.flight-last-inland': 'Aside: a door. Up: shout. Hold: stay',
     'story.act.cue.flight-last-crowd': 'Up: the megaphone. Aside: after him', 'story.act.cue.flight-last-sound': 'Hold: tell him. Up: buy it. Aside: swap', 'story.act.cue.flight-last-retell': 'Aside: his turn. Hold: finish it yourself', 'story.act.cue.flight-grab': 'Any way at all. Pull!', 'story.act.cue.flight-hug': 'Shake it off, or hold and hug back',
     'story.act.cue.flight-throw': 'Let go, and it flies', 'story.act.cue.flight-far': 'You’re losing them. Hold', 'story.act.cue.flight-lace': 'The lace. Hold to tie it', 'story.act.cue.flight-listen': 'Hold still and listen', 'story.act.cue.flight-ring': 'Which one rattles?', 'story.act.cue.flight-sign': 'Which way did he go?', 'story.act.cue.flight-ways': 'Over, between, or the road',
     'story.act.cue.flight-arch': 'Aim for the light', 'story.act.cue.flight-sheet': 'Down, and keep your finger there', 'story.act.cue.flight-side': 'Swipe aside', 'story.act.cue.flight-up': 'Swipe up', 'story.act.cue.flight-down': 'Swipe down', 'story.act.cue.flight-shirt': 'Hold: turn the shirt inside out', 'story.act.cue.flight-friend': 'Flick a friend to close a side',
@@ -797,7 +797,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     'story.act.run-for-it.story.right-way': 'You turned it back to the right side, in the middle of their street.', 'story.act.run-for-it.story.seam': 'A seam went. The hand that pulled it also picked you up.', 'story.act.run-for-it.story.whole': 'The page is yours, with your face on it. Tonight it goes on the wall.', 'story.act.run-for-it.story.headless': 'You got the page back without your head. You know whose knee it is.',
     'story.act.run-for-it.story.seen': 'He has the picture. He looked at it, and then at you, for quite a while.', 'story.act.run-for-it.story.bench': 'Two on one bench outside the office. By the end you’d told him all of it.', 'story.act.run-for-it.story.money': 'It’s all back, to the last coin. The bag stays in the market.', 'story.act.run-for-it.story.part': 'Some of it came back. Somebody will have to listen on the radio.',
     'story.act.run-for-it.story.closed': 'You closed both sides and touched nobody. He held the bag out himself.', 'story.act.run-for-it.story.melons': 'No money, no tickets, no coach. You got there on top of the melons.', 'story.act.run-for-it.story.sea': 'You went in up to your neck. They stood on the pier looking much too far out.',
-    'story.act.run-for-it.story.home': 'He opened the door and stood in it. He never asked what you’d done.', 'story.act.run-for-it.story.doors': 'You shouted, and the whole street came out in its vests.', 'story.act.run-for-it.story.ten-steps': 'Ten steps, and then none. He let go of your shirt before you asked.', 'story.act.run-for-it.story.pledge': 'They kept your scarf, as a pledge. The house was quiet all night.',
+    'story.act.run-for-it.story.home': 'He opened the door and stood in it. He never asked what you’d done.', 'story.act.run-for-it.story.doors': 'You shouted, and the whole street came out in its vests.', 'story.act.run-for-it.story.ten-steps': 'Ten steps, and then none. He let go of your shirt before you asked.', 'story.act.run-for-it.story.pledge': 'They kept your scarf, as a pledge. While they went through your pockets, nobody looked the other way.',
     'story.act.run-for-it.story.turned-back': 'You were too fast. When you looked round they were already on their way back.', 'story.act.run-for-it.story.limp': 'Behind the last arch it was him. He waited for you to say it first.', 'story.act.run-for-it.story.pita': 'You lost him. You found a bench, half a sandwich, and somebody who also wasn’t dancing.',
     'story.act.run-for-it.story.megaphone': 'You said a name from the roof of a car. In the back row somebody took his hat off.', 'story.act.run-for-it.story.told': 'You told him where the coin came from. He gave it back and asked for nothing.', 'story.act.run-for-it.story.bought': 'You paid for your own drum. He counted the money twice and you let him.',
     'story.act.run-for-it.story.swapped': 'One drum for another. Only yours has something to say on the way home.', 'story.act.run-for-it.story.decoy': 'The same size, the same skin. You shook it, and nothing rattled.', 'story.act.run-for-it.story.exact': 'You told it as it was. Nobody laughed at the end, and that was better.', 'story.act.run-for-it.story.lion': 'From today there was a lion in the yards. Two of them swear they saw it.',

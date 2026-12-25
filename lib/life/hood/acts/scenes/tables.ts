@@ -11,7 +11,7 @@ import {squashed} from '../juice'
 import {COUNTER, MOSAIC, nextGust, type Counter, type Mosaic} from '../paths'
 import {chalkArrow, closing, clubOf, COATS, concrete, foot, lettering, photo, place, plank, scribble, shirt} from './ground'
 import type {Scene} from './index'
-import {ease, reach} from './kit'
+import {ease, pen, reach} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, disc, hash, lin, mix, noShadow, paper, rad, rr, shade, tabletop, TAU, texture, vignette, wood, type G} from './paint'
 import {prop, sprite, type SpriteId} from './sprites'
@@ -192,7 +192,7 @@ export const signScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   g.fillStyle = alpha(club, 0.08); rr(g, W * 0.12, H * 0.545, W * 0.76, H * 0.15, 12); g.fill()
   const line = (to: number) => { g.beginPath(); for (let x = SIGN.x0; x <= to + 0.001; x += 0.008) { const y = signY(x); if (x === SIGN.x0) g.moveTo(W * x, H * y); else g.lineTo(W * x, H * y) } g.stroke() }
   g.strokeStyle = alpha(LOOK.inkDark, 0.5); g.lineWidth = 5; g.lineCap = 'round'; g.setLineDash([2, 14]); line(SIGN.x1); g.setLineDash([]); g.strokeStyle = LOOK.inkBlue; g.lineWidth = 10; if (k > 0) line(SIGN.x0 + (SIGN.x1 - SIGN.x0) * k)
-  const x = SIGN.x0 + (SIGN.x1 - SIGN.x0) * k, py = signY(x); if (k < 1) beacon(g, W * x, H * py, W * 0.04, now, LOOK.stampRed, fx.reduced); sprite(g, 'pen', W * x + W * 0.1, H * py + 4, {h: H * 0.22})
+  const x = SIGN.x0 + (SIGN.x1 - SIGN.x0) * k, py = signY(x); if (k < 1) beacon(g, W * x, H * py, W * 0.04, now, LOOK.stampRed, fx.reduced); pen(g, W * x, H * py + 4, H * 0.22)
   if (s.ink < 0.05 && !s.done) { g.globalAlpha = 0.75; chalkArrow(g, W * 0.5, H * 0.81 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 2.5)) * 10), W * 0.035, Math.PI / 2, LOOK.inkDark); g.globalAlpha = 1 }
 }}
 
@@ -201,7 +201,12 @@ export function crestMark(g: G, k: CrestId, x: number, y: number, r: number, c: 
   g.save(); g.translate(x, y); g.fillStyle = c; g.strokeStyle = c; g.lineWidth = r * 0.2; g.lineCap = 'round'
   if (k === 'wheel') { g.beginPath(); g.arc(0, 0, r * 0.8, 0, TAU); g.stroke(); for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * TAU / 8); g.fillRect(-r * 0.13, -r * 1.08, r * 0.26, r * 0.32); g.fillRect(-r * 0.05, -r * 0.75, r * 0.1, r * 0.75); g.restore() } g.beginPath(); g.arc(0, 0, r * 0.24, 0, TAU); g.fill() }
   else if (k === 'star') { g.beginPath(); for (let j = 0; j < 10; j++) { const a = j * Math.PI / 5, d = r * (j % 2 ? 0.45 : 1.08); g.lineTo(Math.sin(a) * d, -Math.cos(a) * d) } g.closePath(); g.fill() }
-  else { for (const m of [-1, 1]) { g.save(); g.scale(m, 1); g.rotate(-0.5); rr(g, -r * 0.05, -r * 0.26, r * 1.05, r * 0.5, r * 0.22); g.fill(); g.restore() } g.beginPath(); g.arc(0, 0, r * 0.42, 0, TAU); g.fill() }
+  else {
+    // two hands that hold each other: a wrist and a cuff from either side, one palm, and the four fingers of the other over it
+    for (const m of [-1, 1]) { g.save(); g.scale(m, 1); g.rotate(0.3); rr(g, r * 0.2, -r * 0.24, r * 0.78, r * 0.48, r * 0.12); g.fill(); rr(g, r * 0.98, -r * 0.34, r * 0.24, r * 0.68, r * 0.08); g.fill(); g.restore() }
+    rr(g, -r * 0.5, -r * 0.42, r, r * 0.8, r * 0.3); g.fill(); g.save(); g.rotate(-0.42); rr(g, -r * 0.46, -r * 0.62, r * 0.66, r * 0.26, r * 0.13); g.fill(); g.restore()
+    g.save(); g.rotate(0.3); g.strokeStyle = LOOK.paper; g.lineWidth = r * 0.08; for (let i = 0; i < 4; i++) { rr(g, -r * 0.44 + i * r * 0.03, -r * 0.27 + i * r * 0.17, r * 0.62, r * 0.17, r * 0.08); g.fill(); g.stroke() } g.restore()
+  }
   g.restore()
 }
 export const crestScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {

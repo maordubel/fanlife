@@ -9,7 +9,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import type {ArenaFrame, CapoScene, ClothScene, L3, MosaicScene, PressScene} from '@/lib/life/hood/acts3d/types'
 import {CLOTH, POTS, ROLL} from '@/lib/life/hood/acts3d/cloth'
 import {CARDS, cardPos} from '@/lib/life/hood/acts3d/mosaic'
-import {PRESS} from '@/lib/life/hood/acts3d/press'
+import {PRESS, sackHands} from '@/lib/life/hood/acts3d/press'
 import {displayArt} from '@/lib/life/hood/displayArt'
 import {printOn} from '@/lib/life/hood/studioDraw'
 import type {End} from './set'
@@ -118,6 +118,8 @@ export function createMatchday(o: {
   const raw = mk(gLeaf, mBlank, 'sheet', P), pile = inst(gLeaf, mLeaf, PRESS.sheets + 2, 'pile', P), coming = mk(gLeaf, mLeaf, 'coming', P), stuck = mk(gLeaf, mLeaf, 'stuck', P), edge = mk(gBox, o.paint, 'edge', P); edge.geometry = built(part(new THREE.BoxGeometry(SW - 0.01, 1, SH - 0.01).translate(0, 0.5, 0), '#efe9dc'))
   // the hard edge under the knife: a pile, cut across
   const halves = [-1, 1].map(() => mk(gLeaf, mLeaf, 'half', P)), rain = inst(gPlane, std({map: leaf.t, side: THREE.DoubleSide, roughness: 0.8}), lite ? 110 : 180, 'rain', P), guide = glows(3, P, 'turn', o.ring), hot = glows(2, P, 'hot')
+  // the sack the paper was going to go home in, held by the bottom with its mouth to the floor
+  const sack = mk(new THREE.LatheGeometry([[0.02, 0], [0.13, -0.01], [0.2, -0.1], [0.17, -0.28], [0.22, -0.46], [0.27, -0.58]].map(([x, y]) => new THREE.Vector2(x!, y!)), 14), std({color: '#a08a66', side: THREE.DoubleSide, roughness: 0.95}), 'sack', P); sack.visible = false
   let leafV = -1
   function ink() { const g = blank.g; g.fillStyle = '#f3eee2'; g.fillRect(0, 0, 32, 32); blank.t.needsUpdate = true
     // two up on a sheet: the knife makes two of one
@@ -143,7 +145,11 @@ export function createMatchday(o: {
     if (s.phase === 'turn') { const ok = s.speed >= PRESS.fine[0] && s.speed <= PRESS.fine[1]; more(guide, {u: PRESS.wheel.u + 0.16, y: PRESS.wheel.y, v: PRESS.wheel.v}, 0.86, 0, 0, s.speed > PRESS.fine[1] ? '#ff8a6b' : ok ? o.accent : o.chalk, ok ? 0.9 : 0.5) }
     if (s.heat > 0.15) more(hot, {u: 0, y: y0 + 0.5, v: v0 - 0.2}, 0.9, 0, 0, '#ff7a55', 0.5 * s.heat)
     // his own paper, thrown up at the lamp to see it fall
-    if (s.throwT >= 0) for (let i = 0; i < rain.instanceMatrix.count; i++) { const t = Math.max(0, s.throwT - 0.35 - 0.2 * wob(i * 3)), a = wob(i) * 6.283, r = (0.4 + 1.5 * wob(i + 40)) * Math.min(1, t * 1.6), y = 1.15 + (3.2 + wob(i + 7)) * t - 1.9 * t * t; if (!t) continue
+    sack.visible = s.few !== null && s.throwT >= 0
+    if (sack.visible) { const h = sackHands(f.still ? 9 : s.throwT), q = f.still ? 0 : 0.14 * Math.sin(s.throwT * 11) * Math.max(0, 1 - s.throwT / 2.4); sack.position.set(-(h.reachR.u + h.reachL.u) / 2, h.reachR.y + 0.03, (h.reachR.v + h.reachL.v) / 2); sack.rotation.set(q, -0.55, q * 0.6); sack.scale.set(1, 1, 0.62)
+      // two or three of them, off the floor of it
+      for (let i = 0; i < Math.min(3, s.few!); i++) { const t = Math.max(0, s.throwT - 0.5 - i * 0.45), y = Math.max(0.03, h.reachR.y - 0.55 - 0.75 * t); if (t) more(rain, {u: -1.49 + 0.3 * Math.sin(t * 2.6 + i * 2) + 0.12 * i, y, v: 1.56 + 0.2 * Math.cos(t * 2 + i)}, [0.13, 0.15, 1], i + (y > 0.04 ? t * 2 : 0), y > 0.04 ? Math.sin(t * 4) * 0.8 : Math.PI / 2, undefined, 1, 0) } }
+    else if (s.throwT >= 0) for (let i = 0; i < rain.instanceMatrix.count; i++) { const t = Math.max(0, s.throwT - 0.35 - 0.2 * wob(i * 3)), a = wob(i) * 6.283, r = (0.4 + 1.5 * wob(i + 40)) * Math.min(1, t * 1.6), y = 1.15 + (3.2 + wob(i + 7)) * t - 1.9 * t * t; if (!t) continue
       more(rain, {u: Math.cos(a) * r + (f.still ? 0 : 0.12 * Math.sin(f.t * 4 + i)), y: Math.max(y0 * 0.2, y), v: 0.55 + Math.sin(a) * r}, [0.13, 0.15, 1], a + f.t * (1 + wob(i)), f.t * 2.2 * wob(i + 3), undefined, 1, a * 2 + f.t * 3) }
     sent(pile, rain, guide, hot)
   }

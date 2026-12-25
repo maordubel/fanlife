@@ -35,7 +35,8 @@ describe('the bible’s mini-games are registered, worded and opened by their mi
     expect(opens('m03-rafis-bank')).toContain('cuff-roll')
     expect(opens('m07-chalk')).toEqual(['chalk-goal'])
     expect(opens('m08-dust-pitch')).toContain('dust-trials')
-    expect(opens('m10-rival-bus')).toEqual(['platform-run'])
+    // (the crowd between him and the last bus is played in the street, gap by gap: way-acts, through-crowd `against`)
+    expect(opens('m10-rival-bus')).toEqual([])
     expect(opens('m12-paycheck')).toEqual(['crate-shift', 'kit-detective']) /* the foreman's notes, and then what he does with them */
     expect(opens('m13-one-chair')).toContain('keepsake-give')
     expect(opens('m15-espresso')).toEqual(['cup-table'])

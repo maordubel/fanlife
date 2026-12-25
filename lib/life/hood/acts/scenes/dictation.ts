@@ -87,7 +87,7 @@ registerVariant<Dictate>({
     // the street through the glass of the box, and the man who waits for the phone with his back to it
     place(g, W, H, fx, 0.3, LOOK.street); g.fillStyle = rad(g, X(0.72), Y(0.05), 0, X(0.7), [[0, alpha(LOOK.glowSoft, 0.4)], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, 0, W, Y(0.4))
     const turned = s.out !== null && k > 0.18, gone = s.out === 'named' ? ease((k - 0.45) * 2) : 0, near = s.out && s.out !== 'named' ? ease((k - 0.2) * 1.6) : 0, sway = fx.reduced ? 0 : Math.sin(now * 0.9) * 5 * u
-    if (!turned) sprite(g, 'b-man0', X(0.73) + sway, Y(0.52), {h: Y(0.56), tint: LOOK.coat3}); else sprite(g, 'f-man', X(0.73 + gone * 0.45), Y(0.33 + near * 0.04), {h: Y(0.33 + near * 0.05), tint: LOOK.coat3, alpha: 1 - gone})
+    if (!turned) sprite(g, 'b-man0', X(0.73) + sway, Y(0.72), {h: Y(0.66), tint: LOOK.coat3}); else sprite(g, 'f-man', X(0.73 + gone * 0.45), Y(0.33 + near * 0.04), {h: Y(0.33 + near * 0.05), tint: LOOK.coat3, alpha: 1 - gone})
     booth(g, W, H, now, fx.reduced)
     receiver(g, X(0.21), Y(0.15), u, s.out !== null)
     // the pad, the pencil, and the line his voice is on

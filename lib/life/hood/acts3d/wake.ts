@@ -99,10 +99,11 @@ export function wakeHero(s: WakeS): ArenaActor {
 }
 export function wakeCast(s: WakeS): (ArenaActor & {who: string})[] {
   const wait = s.phase === 'count', go = s.phase === 'gone' ? clamp(s.pt / 1.7) : 0, run = go > 0 && go < 1, fire = s.rockets.length ? pulse(s, s.rockets[s.rockets.length - 1]!.t0, 0.9) : 0
-  const one = (who: string, u: number, v: number, pose: ArenaActor['pose'], face = 0) => ({who, at: {u: lerp(u, VAN.u - 1, go), y: 0, v: lerp(v, VAN.v + 0.9, go)}, face: run ? -2.4 : face, pose: run ? {speed: 3, mood: 'laugh' as const, joy: 1} : pose})
+  // (one behind the other at the van's door, never all on one spot)
+  const one = (who: string, u: number, v: number, pose: ArenaActor['pose'], face = 0, last = 0) => ({who, at: {u: lerp(u, VAN.u - 1 + 0.25 * last, go), y: 0, v: lerp(v, VAN.v + 1.2 + 0.6 * last, go)}, face: run ? -2.4 : face, pose: run ? {speed: 3, mood: 'laugh' as const, joy: 1} : pose})
   // his mate has the clock, and then the rockets; the other two are the voices
   return [one('mate', 1.45, 1.1, wait ? {speed: 0, crouch: 0.4, mood: 'neutral', lookDown: 0.5, ...(clockOf(s) !== null ? {grip: 1, reachR: {u: 1.3, y: 1.1, v: 1.5}, reachL: {u: 1.55, y: 1.1, v: 1.5}} : {})} : {speed: 0, mood: 'laugh', joy: 1, crouch: 0.6 * fire, lookDown: 0.5 * fire}, 0.2),
-    one('row:1', -1.5, 0.7, wait ? {speed: 0, crouch: 0.5, mood: 'neutral'} : {speed: 0, joy: 1, mood: 'laugh', celebrate: s.phase === 'noise'}, -0.1), one('row:2', -2.4, 1.5, wait ? {speed: 0, crouch: 0.5, mood: 'neutral'} : {speed: 0, joy: 1, mood: 'laugh', scarfUp: s.phase === 'noise'}, -0.15)]
+    one('row:1', -1.5, 0.7, wait ? {speed: 0, crouch: 0.5, mood: 'neutral'} : {speed: 0, joy: 1, mood: 'laugh', celebrate: s.phase === 'noise'}, -0.1, 1), one('row:2', -2.4, 1.5, wait ? {speed: 0, crouch: 0.5, mood: 'neutral'} : {speed: 0, joy: 1, mood: 'laugh', scarfUp: s.phase === 'noise'}, -0.15, 2)]
 }
 export function wakeScene(s: WakeS): WakeScene {
   return {k: 'wake', lit: s.lit, blue: blueOf(s), drum: pulse(s, s.drum.at), horn: pulse(s, s.horn.at, 0.5), bus: s.phase === 'gone', granny: s.lit[s.granny]! > 0.5 ? 1 : 0,

@@ -122,6 +122,9 @@ describe('LIFE · one graphic language (rule life-one-language)', () => {
     for (const [f, r] of parsed) r.walkDecls(d => { if (d.important && !still(d.parent as Container)) got[f] = (got[f] ?? 0) + 1 })
     expect(got).toEqual(MUST)
   })
+  it('every game wears the one shell, and brings no slider and no row of its own', () => {
+    for (const f of ['SprayWall.tsx', 'ActCard.tsx', 'acts3d/ActWorld.tsx']) { const src = readFileSync(`components/clubs/life/hood/${f}`, 'utf8'); expect(src, f).toMatch(/GlassShell/); expect(src, f).not.toMatch(/type="range"|<select/) }
+  })
   it('a button is a whole finger: 48px, or a field round it that is', () => {
     const bad: string[] = []
     for (const [f, r] of parsed) { const base = f.split('/').pop()!, on = new Set<string>()

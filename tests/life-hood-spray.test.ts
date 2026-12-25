@@ -1,7 +1,8 @@
 /** LIFE · THE WALL: the graffiti piece is the real act (spray.ts) — and every club's track has its wall. */
+import {SPRAY3, sprayFrame, type L3} from '@/lib/life/hood/acts3d'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {SPRAY, SPRAY_FEEL, DECAL_RE, SPRAY_H, SPRAY_W, decalOf, designCells, newSpray, nextLayer, placeStencil, shake, sprayPalette, sprayResult, sprayStep, tapLayer, type SprayState} from '@/lib/life/hood/spray'
+import {bareWall, SPRAY, SPRAY_FEEL, DECAL_RE, SPRAY_H, SPRAY_W, decalOf, designCells, designOf, layerCover, newSpray, nextCan, nextLayer, sprayFlow, placeStencil, shake, sprayPalette, sprayResult, sprayStep, tapLayer, type SprayState} from '@/lib/life/hood/spray'
 import {TRACKS, WALLS, wallDue, wallId} from '@/lib/life/hood/story/tracks'
 import {missionById} from '@/lib/life/hood/story/director'
 import {failOf} from '@/lib/life/hood/story/miss'
@@ -61,6 +62,18 @@ describe('the piece', () => {
     // a full can at full pressure is a few seconds short of a quarter minute: three of them are the piece's half minute
     expect(SPRAY.canSeconds * 3).toBeGreaterThanOrEqual(20); expect(SPRAY.canSeconds * 3).toBeLessThanOrEqual(60)
   })
+  it('a wall for somebody is a scarf, the wall of the end is the ring; both come up the tap way', () => {
+    expect(designOf('oly-wall')).toBe('scarf'); expect(designOf('the-wall')).toBe('ring'); expect(designOf(null)).toBe('ring')
+    for (const d of ['ring', 'scarf'] as const) { const s = newSpray(d); for (const l of [0, 1, 2] as const) { expect(designCells(l, d), d).toBeGreaterThan(10); if (l === 2) expect(s.stencil).not.toBeNull(); tapLayer(s); expect(layerCover(s, l), `${d} ${l}`).toBeGreaterThanOrEqual(SPRAY.enough); if (l < 2) nextCan(s) }
+      expect(sprayResult(s).grade, d).toBe('clean') }
+  })
+  it('it goes on by itself: a colour that is up brings the next can, the last one ends it, and an empty can never holds him', () => {
+    const s = newSpray('scarf'); expect(sprayFlow(s, 1)).toBeNull()
+    s.covered[0] = true; expect(sprayFlow(s, 0.1)).toBeNull(); expect(sprayFlow(s, 1)).toBe('next'); nextCan(s); expect(s.layer).toBe(1); expect(sprayFlow(s, 1)).toBeNull()
+    // his finger is still on the wall: the next can waits for it, and not for ever; an empty can waits for nobody
+    { const f = newSpray('scarf'); f.covered[0] = true; expect(sprayFlow(f, 1, true)).toBeNull(); expect(sprayFlow(f, 0.01)).toBe('next'); const g = newSpray('scarf'); g.covered[0] = true; expect(sprayFlow(g, 3, true)).toBe('next') }
+    s.can[1] = 0; expect(sprayFlow(s, 1)).toBe('next'); nextCan(s); expect(s.stencil?.shape).toBe('bars'); s.covered[2] = true; expect(sprayFlow(s, 1)).toBe('done')
+  })
   it('paint that ran out before the outline is the soft slip', () => {
     const s = newSpray(); shake(s, 1); for (let k = 0; k < 3000 && s.can[0]! > 0; k++) sprayStep(s, {dt: 1 / 60, at: {x: 2, y: 2}, dist: 1})
     expect(sprayResult(s).grade).toBe('out')
@@ -97,5 +110,38 @@ describe('every club has its wall', () => {
     expect(wallDue({place: 'corner', open: 'oly-wall', flags: {'spray:oly-wall': 'clean'}})).toBe(false)
     expect(wallDue({place: 'kiosk', open: 'oly-wall', flags: {}})).toBe(false)
     expect(wallDue({place: 'corner', open: 'oly-unfold', flags: {}})).toBe(false)
+  })
+  it('a wall he left bare is still his to paint; one he touched is a piece, however little of it is up', () => {
+    const s = newSpray(); expect(bareWall(sprayResult(s), decalOf(s))).toBe(true)
+    expect(bareWall({cover: [0.2, 0, 0]}, '000')).toBe(false); expect(bareWall({cover: [0, 0, 0]}, '010')).toBe(false)
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), done = host.slice(host.indexOf('const sprayDone = '), host.indexOf('const sprayDone = ') + 900)
+    expect(done.indexOf('bareWall(r, decal)')).toBeGreaterThan(0); expect(done.indexOf('bareWall(r, decal)'), 'before a word is written').toBeLessThan(done.indexOf('sprayedFlag(id)'))
+  })
+})
+
+describe('the wall in the street', () => {
+  it('is a living picture: the seconds go on while he sprays, or the lens never reaches the wall (24.12.2026)', () => {
+    const live = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8').split('\n').find(l => l.includes('const live = playing ||'))!
+    expect(live).toContain("scr === 'spray'")
+  })
+})
+
+describe('he and his paint', () => {
+  it('he stands beside what he sprays, near enough to spray it, and walks along with it', () => {
+    const at = (stand: number, aim: L3 | null) => sprayFrame({anchor: {x: 0, z: 0, yaw: 0} as never, aspect: 0.46, canvas: null, aim, hiss: !!aim, ink: '#ffffff', stand, speed: 0, rattle: 0, t: 1, still: true, entry: null})
+    for (const u of [-1.1, -0.4, 0.3, 1.1]) { const f = at(u - SPRAY3.side, {u, y: 1.5, v: SPRAY3.wallV - 0.02}), h = f.hero.pose.reachR!
+      expect(u - f.hero.at.u, 'his head is off it').toBeGreaterThan(0.4)
+      expect(Math.hypot(h.u - f.hero.at.u - 0.19, h.y - 1.42, h.v - f.hero.at.v), 'an arm').toBeLessThan(0.58)
+      expect(SPRAY3.wallV - h.v, 'a can from the wall').toBeGreaterThan(0.3) }
+    expect((at(0, null).scene as {ink?: string}).ink).toBe('#ffffff')
+  })
+})
+
+describe('a faint piece', () => {
+  it('is kept as a picture and never as an empty wall', () => {
+    // a scatter of drops: it is on the wall, and no cell of the kept picture is well covered
+    const s = newSpray(); for (let i = 0; i < s.paint[0]!.length; i += 6) s.paint[0]![i] = 0.9
+    const r = sprayResult(s), d = decalOf(s)
+    expect(Math.max(...r.cover)).toBeGreaterThanOrEqual(0.05); expect(d).toMatch(DECAL_RE); expect(d).toMatch(/[1-9]/); expect(bareWall(r, d)).toBe(false)
   })
 })

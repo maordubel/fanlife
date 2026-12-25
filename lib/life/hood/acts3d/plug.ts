@@ -49,7 +49,7 @@ export type Plug<S extends Act3dState = Act3dState> = {
   /** seconds between the presses of the title's demo (1e9: the title never plays it for him) */
   demo: number
   /** how high over his feet a bubble hangs for this speaker (2 when absent) */
-  mouth?(who: string): number
+  mouth?(who: string, s?: S): number
   /** `[verb, touch, detail]`: the Play button, the line under the title, the pause card */
   guide: readonly [string, string, string]
   words: PlugWords

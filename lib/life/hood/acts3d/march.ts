@@ -103,7 +103,7 @@ export function marchStep(s: MarchS, dt: number): ActCue[] {
   if (!dad && !s.hushed && s.along > s.ward[0] - 5) { s.hushed = true; say(s, 'hush') }
   if (!dad && s.along > s.ward[1] && s.along - s.v * dt <= s.ward[1] && s.woke < 3) { s.call = {key: 'story.act3d.call.quiet', at: s.t, good: true}; s.loud = clamp(s.loud + 0.3); ev.push('keep') }
   s.most = Math.max(s.most, walking(s))
-  if (s.along >= s.len || s.t >= s.limit) { s.over = s.t; const ok = s.along >= s.len; if (ok && fireAtGate(s)) join(s, 4); s.call = {key: ok ? 'story.act3d.call.gate' : 'story.act3d.call.late', at: s.t, good: ok}; ev.push(ok ? 'crowd-roar' : 'bounce', 'objective') }
+  if (s.along >= s.len || s.t >= s.limit) { s.over = s.t; const ok = s.along >= s.len; if (ok && fireAtGate(s)) join(s, 4); s.call = {key: ok ? 'story.act3d.call.gate' : 'story.act3d.call.late', at: s.t, good: ok}; /* they roar only when he brought them in */ if (!ok) ev.push('bounce'); else if (marchStars(s) >= 2) ev.push('crowd-roar'); ev.push('objective') }
   return ev
 }
 export const fireAtGate = (s: MarchS): boolean => s.lit !== null && (s.over || s.t) - s.lit < WALK.burn
@@ -140,19 +140,21 @@ const spot = (s: MarchS, i: number, p: Walker): L3 => {
   return {u: lerp(p.side * 7.5, to.u, e) + p.side * gone * 7, y: 0, v: lerp(to.v - 1, to.v, e) - gone * 5}
 }
 const beatK = (s: MarchS) => clamp(1 - (s.t - s.beatAt) / 0.26)
+/** they came with him: arms go up at the gate only when there is a march behind him */
+const glad = (s: MarchS): boolean => !!s.over && marchStars(s) >= 2
 export function marchHero(s: MarchS): ArenaActor {
   const b = beatK(s), end = !!s.over, up = hushing(s), solo = alone(s), dad = s.way === 'dad', held = s.lit !== null && s.t - s.lit < WALK.burn
-  if (dad) return {at: {u: 0.2, y: 0, v: 0}, face: 0, pose: {speed: s.v, mood: solo ? 'neutral' : end || s.loud > 0.55 ? 'laugh' : 'smile', joy: solo ? 0 : s.loud, celebrate: end, ...(end ? {} : {grip: 0.8, reachL: {u: -0.24, y: 0.92, v: 0.04}, reachR: {u: 0.5 - 0.2 * b, y: 1.05 + 0.12 * b, v: 0.34}})}}
+  if (dad) return {at: {u: 0.2, y: 0, v: 0}, face: 0, pose: {speed: s.v, mood: solo ? 'neutral' : glad(s) || s.loud > 0.55 ? 'laugh' : 'smile', joy: solo ? 0 : s.loud, celebrate: glad(s), ...(end ? {} : {grip: 0.8, reachL: {u: -0.24, y: 0.92, v: 0.04}, reachR: {u: 0.5 - 0.2 * b, y: 1.05 + 0.12 * b, v: 0.34}})}}
   const hit = {u: 0.16, y: 1.16 - 0.17 * b, v: 0.46}
-  return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: s.v, mood: end ? 'laugh' : up ? 'neutral' : s.loud > 0.5 ? 'laugh' : 'smile', joy: s.loud, grip: 1, celebrate: end && s.way !== 'fire',
+  return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: s.v, mood: end ? (glad(s) ? 'laugh' : 'worried') : up ? 'neutral' : s.loud > 0.5 ? 'laugh' : 'smile', joy: s.loud, grip: 1, celebrate: glad(s) && s.way !== 'fire',
     ...(end && s.way !== 'fire' ? {} : {reachR: up ? {u: 0.34, y: 2.02, v: 0.12} : held ? {u: 0.42, y: 2.08, v: 0.1} : hit, reachL: held && !up ? {u: 0.1, y: 1.14 - 0.15 * b, v: 0.44} : {u: -0.2, y: 1.12, v: 0.42}})}}
 }
 export function marchCast(s: MarchS): (ArenaActor & {who: string})[] {
   const end = !!s.over, solo = alone(s), sing = hushing(s) || inWard(s) || solo ? 0 : s.loud
   // his free hand claps on the drum; when it stops he looks down, and listens
   const k = clamp(1 - (WALK.dadBeat - (s.drumT - s.t)) / 0.26)
-  if (s.way === 'dad') return [{who: 'dad', at: {u: -0.5, y: 0, v: 0.02}, face: 0, pose: {speed: s.v, mood: !solo && s.loud > 0.4 ? 'laugh' : 'smile', joy: sing, lookDown: solo ? 0.45 : 0, ...(end ? {celebrate: true} : {grip: 0.8, reachR: {u: -0.24, y: 0.92, v: 0.04}, ...(solo ? {} : {reachL: {u: -0.8 + 0.2 * k, y: 1.18 + 0.1 * k, v: 0.36}})})}}]
-  return [{who: 'mate', at: {u: -1.05, y: 0, v: -0.35}, face: 0, pose: {speed: s.v, mood: sing > 0.4 ? 'laugh' : 'smile', joy: sing, celebrate: end}}, {who: 'row:1', at: {u: 1.1, y: 0, v: -0.55}, face: 0, pose: {speed: s.v, mood: 'smile', joy: sing, celebrate: end, scarfUp: !end && sing > 0.6}}]
+  if (s.way === 'dad') return [{who: 'dad', at: {u: -0.5, y: 0, v: 0.02}, face: 0, pose: {speed: s.v, mood: !solo && s.loud > 0.4 ? 'laugh' : 'smile', joy: sing, lookDown: solo ? 0.45 : 0, ...(end ? {celebrate: glad(s)} : {grip: 0.8, reachR: {u: -0.24, y: 0.92, v: 0.04}, ...(solo ? {} : {reachL: {u: -0.8 + 0.2 * k, y: 1.18 + 0.1 * k, v: 0.36}})})}}]
+  return [{who: 'mate', at: {u: -1.05, y: 0, v: -0.35}, face: 0, pose: {speed: s.v, mood: sing > 0.4 ? 'laugh' : 'smile', joy: sing, celebrate: glad(s)}}, {who: 'row:1', at: {u: 1.1, y: 0, v: -0.55}, face: 0, pose: {speed: s.v, mood: 'smile', joy: sing, celebrate: glad(s), scarfUp: !end && sing > 0.6}}]
 }
 export function marchScene(s: MarchS): MarchScene {
   let i = 0; const burn = s.lit === null ? 0 : clamp(1 - Math.max(0, s.t - s.lit - WALK.burn + 2) / 2) * clamp((s.t - s.lit) / 0.4), hush = hushing(s) || inWard(s) || alone(s)

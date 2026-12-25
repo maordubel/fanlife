@@ -1,6 +1,10 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {IN_WORLD, def3d, newAct3d} from '@/lib/life/hood/acts3d'
+import {bare, CLOTH, CLOTH_DEF, clothStart} from '@/lib/life/hood/acts3d/cloth'
+import {mosaicStart, upsideDown} from '@/lib/life/hood/acts3d/mosaic'
+import {PRESS, PRESS_DEF, pressStart, short} from '@/lib/life/hood/acts3d/press'
+import type {Act3dState} from '@/lib/life/hood/acts3d/types'
 import {airOf, CUT, entryFilm, entryOf, TEMPO, exitOf, filmCam, filmLength, trackOf} from '@/lib/life/hood/acts3d/film'
 import {cabStart, ONE_TAXI, outside} from '@/lib/life/hood/acts3d/cab'
 import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
@@ -50,5 +54,29 @@ describe('the entry film goes through the house crew (rule life-use-our-tools)',
       })
       expect(FILED_ACTS, `${id} belongs to a family of the cinema layer`).toContain(id)
     }
+  })
+})
+
+/* the court's ruling 7: one picture per outcome, and it is of what is missing */
+describe('a night that did not come out ends on its own picture', () => {
+  const O = {u: 0, y: 0, v: 0}, last = (s: Act3dState) => exitOf(s, O, false).at(-1)!.b.look
+  it('the cloth: on the strip that stayed white, and one of them points at it', () => {
+    const s = clothStart({act: 'cloth-roll' as never, seed: 4, level: 1}); s.paint.fill(1); for (let j = 10; j < 16; j++) for (let i = 20; i < 26; i++) s.paint[j * CLOTH.cols + i] = -1; s.n = CLOTH.cols * CLOTH.rows * 0.7; s.endT = 0.5
+    const b = bare(s); expect(b.u).toBeGreaterThan(1); expect(last(s).u).toBeCloseTo(b.u); expect(CLOTH_DEF.cast!(s).some(c => c.pose.gesture === 'point')).toBe(true) })
+  it('the mosaic: on a man who still holds his upside down', () => {
+    const s = mosaicStart({act: 'tifo-mosaic' as never, seed: 4, level: 1}), w = upsideDown(s)!; expect(s.wrong.some(x => x.u === w.u && x.v === w.v)).toBe(true); expect(last(s).u).toBe(w.u); for (const x of s.wrong) x.fixed = 1; expect(upsideDown(s)).toBeNull() })
+  it('the press: a sack turned over, held by two hands, and nothing thrown up', () => {
+    const s = pressStart({act: 'print-room' as never, seed: 4, level: 1}); s.phase = 'done'; s.good = 3; expect(short(s)).toBe(true); const m = PRESS_DEF.cast!(s)[0]!; expect(m.pose.celebrate ?? false).toBe(false); expect(m.pose.reachL && m.pose.reachR).toBeTruthy()
+    s.good = PRESS.sheets; s.cuts = 4; expect(short(s)).toBe(false); expect(PRESS_DEF.cast!(s)[0]!.pose.reachL).toBeUndefined() })
+})
+
+describe('nobody cheers for what did not come off', () => {
+  for (const id of IN_WORLD) it(`${id}: left alone to its end, his arms stay down`, () => {
+    const d = def3d(id), s = newAct3d(id, {seed: 7}); let n = 0
+    while (!s.done && n++ < 60 * 240) d.step(s, 1 / 60)
+    if (!s.done || d.stars(s) > 0) return
+    // (the whole end may roar for a goal he had no hand in, and what flew then is the goal's; he and his own do not)
+    const up = [d.hero(s), ...d.cast?.(s) ?? []].filter(a => !((a as {who?: string}).who ?? '').startsWith('row:')).filter(a => a.pose.celebrate || a.pose.gesture === 'cheer').map(a => (a as {who?: string}).who ?? 'hero')
+    expect(up).toEqual([]); expect(s.fx.filter(f => f.k === 'confetti' && s.t - f.t0 < 2.5).length).toBe(0)
   })
 })

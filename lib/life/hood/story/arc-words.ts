@@ -525,7 +525,7 @@ const EN = {
   'story.mem.cafe.string': 'The string of cuttings hangs over the counter now, in the right order. You hung it.',
   'story.mem.crew.run': 'He still tells it to anyone who listens: the bus was right there, and you went back for him.',
   'story.mem.crew.rumble': 'Your score is still chalked up at the café. Nobody dared wipe it.',
-  'story.mem.crew.wall': 'The wall at the corner has been painted over twice. They kept your letters.',
+  'story.mem.crew.wall': 'The wall at the corner has been painted over twice. They kept your circle.',
   'story.mem.crew.march': 'On the way up somebody shouts for the front row. They mean you.',
   'story.mem.crew.banner': 'The knots at the corner are yours. They hold.',
   'story.mem.crew.trade': 'Between two pages of the album: the double he swapped you in the yard.',

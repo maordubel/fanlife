@@ -463,33 +463,6 @@
 @keyframes lgDialGlow { from { opacity: 0; transform: scale(.82); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1.12); } }
 @media (min-width: 900px) { .lgBridgeTitle { font-size: var(--fs-8); } }
 @media (prefers-reduced-motion: reduce) { .lgBill, .lgDial, .lgDial span, .lgDial i, .lgBridgeTitle { animation: none; } .lgBill b[data-new='true'] { animation: none; clip-path: inset(0); } }
-/* ───────── THE WALL (lib/life/hood/spray.ts): the piece, the can, the hands ───────── */
-.lgSpray { gap: 10px; }
-.lgSprayTop { display: grid; gap: 4px; }
-.lgSprayGoal { margin: 0; font-family: var(--lg-head); font-size: var(--fs-9); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream); }
-.lgSprayHint { margin: 0; font-size: var(--fs-3); line-height: var(--lh-4); color: var(--lg-cream-dim); }
-.lgSprayWall { inline-size: 100%; aspect-ratio: 48 / 30; border-radius: var(--r-2); touch-action: none; cursor: crosshair; box-shadow: var(--sh-lift); }
-.lgSprayMeters { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream-dim); }
-.lgSprayMeter { position: relative; display: block; padding-block-start: 10px; }
-.lgSprayMeter i { position: absolute; inset-block-start: 0; inset-inline-start: 0; block-size: 6px; border-radius: var(--r-pill); background: var(--lg-cream); transition: inline-size var(--m-state) linear; }
-.lgSprayMeter[data-low='true'] { color: var(--lg-cream); animation: lgSprayLow 1s steps(2) infinite; }
-.lgSprayChips { display: flex; gap: 6px; }
-.lgSprayChips b { inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid var(--lg-line); opacity: .45; }
-.lgSprayChips b[data-on='true'] { opacity: 1; border-color: var(--lg-cream); transform: scale(1.15); }
-.lgSprayDist { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; min-block-size: 48px; font-size: var(--fs-2); color: var(--lg-cream-dim); }
-.lgSprayDist input { inline-size: 100%; min-block-size: 48px; accent-color: var(--lg-accent); }
-.lgSprayBtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-@keyframes lgSprayLow { 50% { opacity: .4; } }
-/* the acts (ActCard): the same card as the wall, the scene a little squarer on a phone */
-.lgScreen.lgAct, .lgScreen.lgAct[data-solid='true'] { z-index: 80; background: var(--lg-navy); }
-@media (min-width: 900px) {
-  .lgSpray { padding-inline: max(18px, calc((100% - 64rem) / 2)); display: grid; grid-template-columns: minmax(0, 1fr) 20rem; align-content: center; column-gap: 24px; }
-  .lgSprayTop { grid-column: 1 / -1; }
-  .lgSprayWall { grid-column: 1; grid-row: 2 / span 3; }
-  .lgSprayMeters, .lgSprayDist, .lgSprayBtns { grid-column: 2; }
-  .lgSprayBtns { grid-template-columns: 1fr 1fr; }
-}
-@media (prefers-reduced-motion: reduce) { .lgSprayMeter[data-low='true'] { animation: none; } .lgSprayMeter i { transition: none; } }
 
 /* his thumb side (HudSettings): the ghost stick stands where his thumb is */
 .lgStickGhost[data-hand='left'] { inset-inline: auto 22px; }

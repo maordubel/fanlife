@@ -115,7 +115,7 @@ describe('the silence · the picture', () => {
   })
   it('whoever speaks has room for his words over his head, on the glass of a phone', () => {
     const bad = new Set<string>()
-    for (const v of V) for (const i of [0, 1, 2, null]) { const s = start(v); s.auto = true; for (let n = 0; n < 3000 && !s.done; n++) { if (s.phase === 'hold' && s.t > 12 && !s.on && i !== null) { s.look = i; P.press(s, 'say', true) } D.step(s, DT); const b = D.say!(s); if (!b) continue; const who = b.who === 'hero' ? D.hero(s) : D.cast(s).find(c => c.who === b.who)!, g = glassOf(hushCam(s), A, {...who.at, y: who.at.y + P.mouth!(b.who)}); if (g.x < 0.04 || g.x > 0.96 || g.y < 0.085 || g.y > 0.6) bad.add(`${b.key} ${g.x.toFixed(2)} ${g.y.toFixed(2)}`) } }
+    for (const v of V) for (const i of [0, 1, 2, null]) { const s = start(v); s.auto = true; for (let n = 0; n < 3000 && !s.done; n++) { if (s.phase === 'hold' && s.t > 12 && !s.on && i !== null) { s.look = i; P.press(s, 'say', true) } D.step(s, DT); const b = D.say!(s); if (!b) continue; const who = b.who === 'hero' ? D.hero(s) : D.cast(s).find(c => c.who === b.who)!, g = glassOf(hushCam(s), A, {...who.at, y: who.at.y + P.mouth!(b.who, s)}); if (g.x < 0.04 || g.x > 0.96 || g.y < 0.085 || g.y > 0.6) bad.add(`${b.key} ${g.x.toFixed(2)} ${g.y.toFixed(2)}`) } }
     expect([...bad]).toEqual([])
   })
   it('every place, every end, every jolt is drawn with no broken number, within a phone\'s budget', () => {

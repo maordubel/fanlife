@@ -172,7 +172,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
   {id: 'life-three-chairs', scenes: ['LIFE.03'], age: 35, giver: DAD, place: 'home', open: ['script:HOME.09:breach', ...openedBy('T24')], until: UNTIL.thirties, mood: 'slow', verbs: ['late-shift'],
     ways: [['the-chairs', [go('home'), t('dad', 'chairs')]], ['the-lift', [go('corner'), t('mate', 'lift')]]],
     turn: [['company', [sf('LIFE.03', 'help', 'company'), sf('LIFE.03', 'turned'), ...opens('T25')]], ['acknowledge', [sf('LIFE.03', 'help', 'owned'), sf('LIFE.03', 'turned'), ...opens('T25')]], ['continue', [sf('LIFE.03', 'help', 'unresolved'), ...opens('T24')]]],
-    aftermath: [bond('dad')], acts: {chairs: 'keepsake-give'}},
+    aftermath: [bond('dad')]},
   {id: 'life-tuesday', scenes: ['LIFE.04'], age: 36, giver: KIOSK, place: 'kiosk', after: 'life-three-chairs', has: ['script:LIFE.03:turned'], until: UNTIL.life, mood: 'slow', verbs: ['late-shift'],
     ways: [['the-shift', [go('kiosk'), t('kiosk', 'shift')]], ['the-meal', [go('home'), t('mate', 'meal')]]],
     turn: [['two-commitments', [sf('LIFE.04', 'repair', 'rebuilding'), {rep: 1}]], ['miss-one', [sf('LIFE.04', 'repair', 'setback')]], ['company', [sf('LIFE.04', 'repair', 'supported'), bond('mate', 2)]]],

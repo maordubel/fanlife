@@ -131,9 +131,11 @@ describe('the 24 playable mission cards', () => {
       for (const [act, v] of Object.entries(c.vary ?? {})) { expect(Object.values(c.acts ?? {})).toContain(act); expect(CARD_VARIANTS[act as keyof typeof CARD_VARIANTS]).toContain(v) }
     }
     // every mini-game the checklist names is an act (spray-wall is the wall's own scene, not a card act; the walk home at
-    // Dad's pace is played whole, on his hand: acts3d/hand.ts through IN_FULL_AT)
+    // Dad's pace is played whole, on his hand: acts3d/hand.ts through IN_FULL_AT; and the last bus of an away night goes
+    // through their crowd, acts3d/throng.ts, where it was a platform to run along)
     const named = new Set(CARDS.flatMap(c => Object.values(c.acts ?? {})))
-    for (const id of ['radio-dial', 'first-touch', 'terrace-echo', 'kit-detective', 'sticker-triangle', 'tile-flick', 'ticket-desk', 'lost-scarf', 'who-was-there', 'one-exposure', 'penalty-wall', 'programme-hunt', 'four-sightlines', 'late-shift', 'banner-crew', 'phone-call', 'chalk-goal', 'cup-table', 'dust-trials', 'platform-run', 'concourse-walk', 'crate-shift', 'touchline-mic', 'cuff-roll', 'keepsake-give', 'encore-beat']) expect(named.has(id as never), id).toBe(true)
+    for (const id of ['radio-dial', 'first-touch', 'terrace-echo', 'kit-detective', 'sticker-triangle', 'tile-flick', 'ticket-desk', 'lost-scarf', 'who-was-there', 'one-exposure', 'penalty-wall', 'programme-hunt', 'four-sightlines', 'late-shift', 'banner-crew', 'phone-call', 'chalk-goal', 'cup-table', 'dust-trials', 'concourse-walk', 'crate-shift', 'touchline-mic', 'cuff-roll', 'keepsake-give', 'encore-beat']) expect(named.has(id as never), id).toBe(true)
+    expect(IN_FULL_AT['m10-rival-bus/crowd']!.act).toBe('through-crowd')
     expect(actVariant(null, 'kit-detective')).toBe('match')
     expect(actVariant(null, 'radio-dial')).toBeUndefined()
     // the paths' and the chapters' acts the cards open are registered by their owners, once

@@ -231,7 +231,7 @@ function faceCast(s: FaceS): Extra[] {
   if (v === 'bluff') out.push({who: friend, at: V(0.74, 0, -0.12), face: lerp(0.5, -0.2, near), pose: {speed: 0, sit: true, joy: 0, mood: near > 0.5 ? 'worried' : open && (last === 'told' || last === 'laugh') ? 'laugh' : 'neutral', lookDown: 0.1}}, {who: 'guard:0', at: V(-0.95, 0, -1.55), face: 0.35 + 0.5 * Math.sin(s.t * 0.35), pose: {speed: 0, mood: 'neutral', lookDown: 0.15}})
   return out
 }
-/** the moment that is not like the others: the bus holds its breath for the radio, the night lamp goes, the bulb over the counter dips */
+/** the moment that is not like the others: the bus holds its breath for last night’s goal, the night lamp goes, the bulb over the counter dips */
 function darkOf(s: FaceS): number { if (s.phase !== 'play' || !beatOf(s).big) return 0; const b = beatOf(s); return smooth(s.pt / 0.5) * (1 - smooth((s.pt - b.lead - b.look) / 0.6)) }
 
 function faceSay(s: FaceS): {key: string; who: string} | null {
@@ -277,13 +277,13 @@ export const FACE_PLUG = plug<FaceS>({
     return p && !s.hold && s.passed < TEACH && showing(s, p) > 0.15 ? {line: L(`face-${up}${p}`), hot: true} : {line: ''}
   },
   calm: true, stat: s => ({key: 'story.act3d.stat.face', vars: {n: String(s.passed), of: String(s.tried)}}), entry: faceEntry, exit: faceExit, track: 'maps-of-copper-and-clay',
-  // the bus sings until the radio speaks, and holds its breath on the last question; the two rooms are quiet rooms
+  // the bus sings until somebody calls for quiet, and holds its breath on the last question; the two rooms are quiet rooms
   air: (s, ph) => ({name: 'crowd-real-murmur', level: s.v !== 'bus' ? 0.015 : ph === 'result' ? 0.2 : s.phase === 'end' && s.way === 'told' ? 0.4 : isLast(s) || darkOf(s) > 0.4 ? 0.04 : 0.3}),
   demo: 0.8, mouth: who => (who === 'kid' ? 1.12 : who === 'guard:1' || who === 'mate' ? 1.42 : 1.86),
-  guide: ['Hold it', 'Your thumb on whatever gives you away', 'It comes up by itself: a lip, a brow, a lid. Lay your thumb on it in the glass and hold until it passes. It only counts while they look. If they see it, the night turns.'],
+  guide: ['Hold it', 'Your thumb on whatever gives you away', 'It comes up by itself: a lip, a brow, a lid. Lay your thumb on it in the glass and hold until it passes. It only counts while they look. If they see it, the ride turns.'],
   words: {
     'story.act.straight-face.title': 'Straight face', 'story.act.straight-face.title.awake': 'Eyes open', 'story.act.straight-face.title.bluff': 'What is it worth',
-    'story.act.straight-face.cut.1': 'Everyone sings. For them', 'story.act.straight-face.cut.2': 'A night window is a mirror',
+    'story.act.straight-face.cut.1': 'Everyone sings. For them', 'story.act.straight-face.cut.2': 'Dark glass is a mirror',
     'story.act.straight-face.cut.1.awake': 'You said you would wait up', 'story.act.straight-face.cut.2.awake': 'The glass sees you nod off',
     'story.act.straight-face.cut.1.bluff': 'One kiosk, and three want it', 'story.act.straight-face.cut.2.bluff': 'You only act like a buyer',
     'story.act.straight-face.verb.awake': 'Stay up', 'story.act.straight-face.touch.awake': 'Your thumb on whatever falls, and push it up',
@@ -293,7 +293,7 @@ export const FACE_PLUG = plug<FaceS>({
     'story.act.straight-face.story.told': 'You said it out loud. It went quiet, then somebody laughed, and then the whole bus.',
     'story.act.straight-face.story.laugh': 'You both burst out laughing. He never told the others why.',
     'story.act.straight-face.story.away': 'He saw, and he turned his head. You got off one stop early, on your own.',
-    'story.act.straight-face.story.hand': 'A hand on the shoulder. “This is your stop, isn’t it?” It was a long walk back.',
+    'story.act.straight-face.story.hand': 'A hand on the shoulder. “This is your stop, isn’t it?” It was a long walk to work.',
     'story.act.straight-face.story.held.awake': 'The key turned at first light. You were the one who said “shh, they’re asleep.”',
     'story.act.straight-face.story.told.awake': 'You let your eyes close at last. In the morning there was a blanket on you.',
     'story.act.straight-face.story.laugh.awake': 'You both got the giggles at four in the morning, and after that nobody was tired.',
@@ -315,7 +315,7 @@ export const FACE_PLUG = plug<FaceS>({
     'story.act.cue.face-up-mouth': 'A yawn: push it up', 'story.act.cue.face-up-brow': 'The head drops: push it up', 'story.act.cue.face-up-lids': 'Push your eyes open', 'story.act.cue.face-up-last': 'Push up. Or pull down and let them close',
     'story.act3d.face.ctl.mouth': 'Mouth', 'story.act3d.face.ctl.brow': 'Brow', 'story.act3d.face.ctl.lids': 'Eyes', 'story.act3d.face.ctl.let': 'Let it out', 'story.act3d.call.face-held': 'Not a muscle',
     'story.act3d.face.say.bus.first': '“You’re new here. Where from?”', 'story.act3d.face.say.bus.1': '“Why aren’t you singing?”', 'story.act3d.face.say.bus.2': '“Which street, exactly?”', 'story.act3d.face.say.bus.3': '“I know you from somewhere.”', 'story.act3d.face.say.bus.4': '“Who did you come with?”', 'story.act3d.face.say.bus.5': '“Start us a song. Go on.”', 'story.act3d.face.say.bus.6': '“What’s so funny out there?”',
-    'story.act3d.face.say.bus.big': '“Quiet! The radio… no. They scored.”', 'story.act3d.face.say.bus.last': '“Look at me. Whose are you?”', 'story.act3d.face.say.bus.breath': '“Me neither. Keep singing.”',
+    'story.act3d.face.say.bus.big': '“Quiet! It’s last night’s goal again.”', 'story.act3d.face.say.bus.last': '“Look at me. Whose are you?”', 'story.act3d.face.say.bus.breath': '“Me neither. Keep singing.”',
     'story.act3d.face.say.bus.laugh': '“You’re not one of us, are you?”', 'story.act3d.face.say.bus.away': '“I didn’t see a thing.”', 'story.act3d.face.say.bus.hand': '“Easy. Everybody has a home.”', 'story.act3d.face.say.bus.held': '“Next time we sit together.”', 'story.act3d.face.say.bus.told': '“Yours? No. The other ones.”',
     'story.act3d.face.say.awake.first': '“Are you awake?”', 'story.act3d.face.say.awake.1': '“Did you hear that?”', 'story.act3d.face.say.awake.2': '“What time is it now?”', 'story.act3d.face.say.awake.3': '“Is that them?”', 'story.act3d.face.say.awake.4': '“Tell me about the match.”', 'story.act3d.face.say.awake.5': '“Your eyes were closed.”', 'story.act3d.face.say.awake.6': '“Are they still far?”',
     'story.act3d.face.say.awake.big': '“The lamp went out!”', 'story.act3d.face.say.awake.last': '“The door! Are you awake?”', 'story.act3d.face.say.awake.breath': '“It’s getting light.”',
@@ -334,6 +334,6 @@ export const FACE_PLUG = plug<FaceS>({
       look: lookOf(s), doubt: s.doubt, dark: darkOf(s), way: s.way ?? s.found[s.found.length - 1] ?? null, last: isLast(s), gone: s.gone?.p ?? null, goneT: s.gone ? s.t - s.gone.at : 9, night: clamp((s.n + (s.phase === 'end' ? 1 : 0)) / s.beats.length)}),
     hero: faceHero, cast: faceCast, cam: faceCam,
     // the hour is the light on his face: street lamps going by, the last blue turning to morning, one bulb
-    clock: s => (s.v === 'awake' ? Math.round(lerp(4 * 60 + 58, 6 * 60 + 20, smooth((s.n + (s.phase === 'end' ? 1 : 0)) / s.beats.length))) : s.v === 'bluff' ? 19 * 60 : 18 * 60 + 52), score: s => s.passed,
+    clock: s => (s.v === 'awake' ? Math.round(lerp(4 * 60 + 58, 6 * 60 + 20, smooth((s.n + (s.phase === 'end' ? 1 : 0)) / s.beats.length))) : s.v === 'bluff' ? 19 * 60 : /* the first bus, on his first morning at work: still dark enough for the glass to be a mirror */ 5 * 60 + 20), score: s => s.passed,
   },
 })

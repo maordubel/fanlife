@@ -9,14 +9,14 @@ const wallWords = (id: string): Record<string, string> => ({
   [`story.m.${id}.title`]: 'Paint the Wall', [`story.m.${id}.offer`]: '“The big one’s this week. There’s a bare wall on the corner on the way up. Coming?”',
   [`story.m.${id}.again`]: '“Cans, then the corner.”', [`story.m.${id}.done`]: '“Now everyone going up sees it.”',
   [`story.m.${id}.a.cans`]: 'Fetch two cans from the kiosk', [`story.m.${id}.a.with-friend`]: 'Go with him, he has the cans',
-  [`story.s.${id}.with-friend`]: '“Shake it till it rattles. Close is sharp, far is soft.”', [`story.s.${id}.end`]: '“Leave it. Let it dry. They’ll walk past it tonight.”',
+  [`story.s.${id}.with-friend`]: '“Shake it till it rattles. Keep your hand moving, or it runs.”', [`story.s.${id}.end`]: '“Leave it. Let it dry. They’ll walk past it tonight.”',
   [`story.m.${id}.c`]: 'A car slows at the corner. The piece is nearly done.', [`story.m.${id}.c.sign-with-a-shape`]: 'Finish it with your own shape', [`story.m.${id}.c.leave-it-bare`]: 'Leave it as it is',
   [`story.m.${id}.aftermath`]: 'A piece on the corner wall, in the colours. People going up will see it.',
 })
 export const TRACK_WORDS: Record<string, string> = {
   ...Object.fromEntries(WALL_KEYS.flatMap(k => Object.entries(wallWords(`${k}-wall`)))),
   'story.keep.the-wall-piece': 'The piece on the corner wall',
-  'story.miss.wall': 'The can coughed and died before the outline closed.', 'story.miss.wall.hint': '“Shake it first. Hold it close for the line, and keep moving.”',
+  'story.miss.wall': 'The can coughed and died before the outline closed.', 'story.miss.wall.hint': '“Shake it first, and keep your hand moving.”',
 
   /* ── MISSED IT: the written life ── */
   'story.miss.flare': 'They found it at the gate. The roar came through the wall of the van.',

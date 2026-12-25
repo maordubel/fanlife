@@ -8,7 +8,7 @@ import type {VariantState} from '../registry'
 import {lettering, scribble} from './ground'
 import {LOOK} from './look'
 import {alpha, lin, mix, noShadow, paper, rad, rr, shade, TAU, type G} from './paint'
-import {sprite} from './sprites'
+import {gripped, sprite, type GripId} from './sprites'
 
 /** a variant's state: how it ended (null: still his), and when; the act closes a breath later, so the end is seen */
 export type Played<A extends string, V extends string, O extends string> = VariantState & {act: A; v: V; lv: number; out: O | null; endT: number}
@@ -37,29 +37,33 @@ export const fromRight = (txt: string): boolean => /[\u0590-\u05ff]/.test(txt)
 export function reach(g: G, id: 'palm' | 'palm-boy', x: number, y: number, h: number, a: number, o: {sleeve?: string; flip?: boolean; alpha?: number} = {}): void {
   g.save(); g.translate(x, y); g.rotate(a); if (o.flip) g.scale(-1, 1); g.globalAlpha *= o.alpha ?? 1
   shade(g, h * 0.05, h * 0.025, 0.5); sprite(g, id, 0, h * 0.6, {h}); noShadow(g)
-  if (o.sleeve) {
-    const w = h * 0.27, y0 = h * 0.29
-    shade(g, h * 0.05, -h * 0.01, 0.4); rr(g, -w / 2, y0, w, h * 0.8, w * 0.16); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(o.sleeve, LOOK.shadow, 0.35)], [0.35, mix(o.sleeve, LOOK.white, 0.1)], [1, mix(o.sleeve, LOOK.shadow, 0.5)]]); g.fill(); noShadow(g)
-    g.fillStyle = alpha(LOOK.shadow, 0.28); g.fillRect(-w / 2, y0 + h * 0.05, w, h * 0.008)
-  }
+  if (o.sleeve) cuff(g, h, o.sleeve)
   g.restore()
 }
-/** the end of a thumb seen from its nail: the tip on (x, y), as wide as `w`, coming from below and turned by `a` */
-export function thumb(g: G, x: number, y: number, w: number, a: number, tone: string = LOOK.skin): void {
-  g.save(); g.translate(x, y); g.rotate(a)
-  const shape = () => { g.beginPath(); g.moveTo(-w * 0.5, w * 3.4); g.bezierCurveTo(-w * 0.54, w * 2, -w * 0.36, w * 1.5, -w * 0.46, w * 0.62); g.bezierCurveTo(-w * 0.56, -w * 0.06, -w * 0.26, -w * 0.32, 0, -w * 0.32); g.bezierCurveTo(w * 0.26, -w * 0.32, w * 0.56, -w * 0.06, w * 0.46, w * 0.62); g.bezierCurveTo(w * 0.36, w * 1.5, w * 0.6, w * 2, w * 0.62, w * 3.4); g.closePath() }
-  shade(g, w * 0.22, w * 0.08, 0.55); shape(); g.fillStyle = tone; g.fill(); noShadow(g)
-  g.save(); shape(); g.clip()
-  g.fillStyle = lin(g, -w * 0.56, 0, w * 0.6, 0, [[0, alpha(LOOK.skinShade, 0.75)], [0.32, alpha(LOOK.skinHi, 0.4)], [0.62, alpha(LOOK.skinHi, 0)], [1, alpha(LOOK.skinShade, 0.95)]]); g.fillRect(-w, -w, w * 2, w * 5)
-  // the two creases of the joint
-  g.strokeStyle = alpha(LOOK.skinShade, 0.8); g.lineWidth = w * 0.03; g.lineCap = 'round'
-  for (const [q, r] of [[1.14, 0.2], [1.26, 0.26], [1.36, 0.18]] as const) { g.beginPath(); g.moveTo(-w * r, w * q); g.quadraticCurveTo(0, w * (q + 0.09), w * r, w * q); g.stroke() }
-  g.restore()
-  // the nail
-  g.beginPath(); g.ellipse(0, w * 0.16, w * 0.29, w * 0.35, 0, 0, TAU); g.fillStyle = rad(g, -w * 0.08, 0, w * 0.04, w * 0.46, [[0, mix(LOOK.nail, LOOK.white, 0.4)], [1, LOOK.nail]]); g.fill(); g.strokeStyle = alpha(LOOK.skinShade, 0.6); g.lineWidth = w * 0.025; g.stroke()
-  g.beginPath(); g.ellipse(0, -w * 0.12, w * 0.2, w * 0.055, 0, Math.PI, TAU); g.fillStyle = alpha(LOOK.white, 0.7); g.fill()
-  g.restore()
+/**
+ * a hand that HOLDS: `what` is drawn between the hand and the fingers that lie over it, in the scene's own coordinates.
+ * The middle of its palm is on (x, y), `h` is the same hand as in `reach`, `a` turns it (a handle that stands up lies in a
+ * hand that comes from the side: about ±1.1). `grip` goes round a handle, `pinch` takes something flat under the thumb.
+ */
+export function holds(g: G, id: GripId, x: number, y: number, h: number, a: number, what: () => void, o: {sleeve?: string; flip?: boolean} = {}): void {
+  const q = h / 726, put = (on: boolean) => { g.save(); g.translate(x, y); g.rotate(a); if (o.flip) g.scale(-1, 1); if (on) shade(g, h * 0.018, h * 0.01, 0.5); else shade(g, h * 0.05, h * 0.025, 0.5); gripped(g, id, q, on); noShadow(g); if (!on && o.sleeve) cuff(g, h, o.sleeve); g.restore() }
+  put(false); what(); put(true)
 }
+function cuff(g: G, h: number, sleeve: string): void {
+  const w = h * 0.27, y0 = h * 0.29
+  shade(g, h * 0.05, -h * 0.01, 0.4); rr(g, -w / 2, y0, w, h * 0.8, w * 0.16); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(sleeve, LOOK.shadow, 0.35)], [0.35, mix(sleeve, LOOK.white, 0.1)], [1, mix(sleeve, LOOK.shadow, 0.5)]]); g.fill(); noShadow(g)
+  g.fillStyle = alpha(LOOK.shadow, 0.28); g.fillRect(-w / 2, y0 + h * 0.05, w, h * 0.008)
+}
+/** his own thumb from above, its nail to us and the hand it belongs to: the tip on (x, y), as wide as `w`, turned by `a`; `flip`: the left hand's */
+export function thumb(g: G, x: number, y: number, w: number, a: number, o: {flip?: boolean} = {}): void {
+  g.save(); g.translate(x, y); g.rotate(a); if (o.flip) g.scale(-1, 1); shade(g, w * 0.3, w * 0.12, 0.5); gripped(g, 'thumb', w / 60); noShadow(g); g.restore()
+}
+/** his hand writes: the nib on (x, y), a pen as tall as `h`; the hand lies under the line, so what comes next is still seen */
+export function pen(g: G, x: number, y: number, h: number): void {
+  g.save(); g.translate(x, y); g.rotate(0.42); wields(g, h * 0.2, h * -0.26, h * 0.24, -0.62, () => { sprite(g, 'pen', h * 0.39, 0, {h}) }); g.restore()
+}
+/** a hand seen from above that wields something long (a stick, a pen): `what` is drawn under it, and its thumb lies along it at (x, y) */
+export function wields(g: G, x: number, y: number, w: number, a: number, what: () => void, o: {flip?: boolean} = {}): void { what(); thumb(g, x, y, w, a, o) }
 /** a strip of paper with something said on it; `h` is its height */
 export function strip(g: G, txt: string, x: number, y: number, w: number, h: number, o: {rot?: number; color?: string; ink?: string; lift?: number; size?: number} = {}): void {
   paper(g, x, y, w, h, {rot: o.rot, color: o.color, lift: o.lift, r: 4})

@@ -11,7 +11,7 @@ import * as THREE from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {farFigure, type Gesture, type Pose} from '../figure'
-import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
+import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, lookNow, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {LAP, STEP_L, STEP_R} from './cloth'
 import {mouthOf} from './mouth'
@@ -45,6 +45,7 @@ import {layHold, newHold, type HoldIn, type HoldName} from './holds'
 import {readJoint, readRig, rigOf, type Rig} from './rig'
 import {CLIP_HOLD, lapAim, onSkirt} from './settle'
 import {newStance, stand, type Stance, seatFeet} from './stance'
+import {goToward, newToward, type Toward} from './toward'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -114,8 +115,8 @@ export type Human = {
   /** his light body (`<asset>-lod1.glb`, ~4k triangles) on his own bones, drawn instead of the full one past LOD_BODY metres on a phone */
   lod?: THREE.SkinnedMesh | null; lodOn?: boolean
   /** his skeleton as the hands and feet see it, his two arms and his feet on the ground (rig.ts, arms.ts, stance.ts) */
-  rig?: Rig | null; arms?: Arms; stance?: Stance
-  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
+  rig?: Rig | null; arms?: Arms; stance?: Stance; /** how he bends to what is further than his arm (toward.ts) */ toward?: Toward
+  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when he was made, seconds (swap.ts `fresh`) */ madeAt?: number; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
   make(cast: CastId, o: HumanOptions, fallback: () => THREE.Group): THREE.Group
@@ -128,6 +129,8 @@ export type Troupe = {
   update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}, cam?: THREE.Camera): void
   /** the picture is behind the boot card (`true`, the start: a look goes on at once) or open (it waits for an unseen moment) */
   unseen(on: boolean): void
+  /** his look is on its way, or waits for a moment nobody sees */
+  coming(fig: THREE.Object3D): boolean
   /** the lens cut: every look that is waiting goes on in this frame */
   cut(): void
   /** resolves when every look asked for so far (or only `fig`'s) has arrived or failed; the boot card's gate waits on it (arrivals.ts) */
@@ -148,6 +151,7 @@ const smooth = (a: number, b: number, x: number) => { const u = clamp((x - a) / 
 function idleBeat(tp: number, phase: number, every: number, share: number) { const f = (tp / every + phase) % 1; return smooth(0, share * 0.25, f) * (1 - smooth(share * 0.75, share, f)) }
 /** an idle hand target on the body: metres on a 1.75 m man, scaled to him (`k`), in the root's frame (`sc` its scale) */
 function onBody(root: THREE.Object3D, out: THREE.Vector3, k: number, sc: number, x: number, y: number, z: number) { return root.localToWorld(out.set(x * k / sc, y * k / sc, z * k / sc)) }
+const REACH_R = new THREE.Vector3(), REACH_L = new THREE.Vector3(), REACHES: {l: THREE.Vector3 | null; r: THREE.Vector3 | null} = {l: null, r: null}
 const LEG = new THREE.Vector3()
 const PROC = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'eye_l', 'eye_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'clavicle_l', 'clavicle_r'] as const
 /** bones turned by hand after the clips. The mixer only writes a bone when its own result changed, so each keeps what the
@@ -560,7 +564,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
     if(o.outfit && !o.outfit.only){ /* the outfit has its own */ }
     else if(a.look)accessories(model,a.id,x.lite,period(a.id))
     else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
-    { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero)
+    { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
     h.root.add(model)
@@ -757,7 +761,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         skinned: (o.rank ?? 2) <= 1, dist: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), scale: 1, dead: false}
       root.userData = {human: h, J: new Proxy({}, {get: () => DUMMY}), scarf: [], meshes: [], materials: [], face: {eyes: [], irises: [], brows: [], tails: []}, blink: 0, phase: 0, child: !!o.child, tall: o.height / 1.87,
         pose: (fig: THREE.Object3D, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void) => poseHuman(h, st, t, dt, classicPose)}
-      all.push(h)
+      h.madeAt = performance.now() / 1000; all.push(h)
       // a phone downloads five bodies: whoever is not among them is played by his stand-in
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
@@ -771,15 +775,19 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       const o = {...h.o, ...patch}
       if (h.cast === cast && Math.abs(o.height - h.o.height) < 0.005 && !!o.child === !!h.o.child && !!o.pack === !!h.o.pack && o.top === h.o.top && o.trim === h.o.trim && o.leadFallback === h.o.leadFallback && o.kitKey === h.o.kitKey && o.outfit?.key === h.o.outfit?.key && o.jersey?.tex === h.o.jersey?.tex) return
       h.o = o; h.cast = cast
+      // he is already in a look: he is dressed again in it now, never through his plain body first (it was seen for a frame when
+      // the scarf went on, 24.12.2026)
+      const lk = looks.get(h), worn = lk && h.asset?.id === lk.asset ? lookNow(lk, !x.lite || !!o.hero) : null
       strip(h)
       const u = h.root.userData as {child: boolean; tall: number}
       u.child = !!o.child; u.tall = o.height / 1.87
+      if (worn) { build(h, worn); return }
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
       else loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
       if (o.hero && !x.lite) heroHi(h, cast, id)
       // a body that changed (the boy grew) is dressed again in whatever look he was given
-      const lk = looks.get(h); if (lk) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
+      if (lk) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
     },
     wear(fig, look) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
@@ -797,6 +805,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       inflight.set(p, h); void p.finally(() => inflight.delete(p))
     },
     unseen(on) { hidden = on },
+    coming(fig) { const h = humanOf(fig); return !!h && (waiting.has(h) || [...inflight.values()].includes(h)) },
     cut() { cutNow = true },
     async dressing(fig) { const only = fig ? humanOf(fig) : null
       // (a look that has just gone on asks for its shirt: the shirt is waited for too)
@@ -868,7 +877,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
           if (gone || h.dead || looks.get(h) !== w.look) { waiting.delete(h); continue }
           h.root.getWorldPosition(v1)
           const drawn = h.dist < 1e8, inView = drawn && (!cam || frustum.intersectsSphere(bs.set(v1.setY(v1.y + h.o.height / 2), Math.max(0.8, h.o.height * 0.7))))
-          if (!swapNow({unseen: hidden, cut: cutNow, inView, dist: drawn ? v1.distanceTo(eye) : Infinity, heldFor: now - w.at})) continue
+          if (!swapNow({unseen: hidden, cut: cutNow, inView, dist: drawn ? v1.distanceTo(eye) : Infinity, heldFor: now - w.at, fresh: now - (h.madeAt ?? 0) < 0.7})) continue
           waiting.delete(h); strip(h); build(h, w.a)
         }
       }
@@ -1226,6 +1235,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     readRig(rig)
     const onFeet = sit || kneel > 0 || kickClip || gest === 'kick' || st.stumble ? 0 : still
     stand(rig, h.stance!, h.root, onFeet > 0.35 ? 1 : 0, dt, live)
+    // what he reaches for is further than his arm: he bends to it (toward.ts), before the arms are laid
+    if (!st.ride && !(wired && HELD_FACE.eyes)) { REACHES.r = R ? h.model.worldToLocal(REACH_R.set(R.x, R.y, R.z)) : null; REACHES.l = L ? h.model.worldToLocal(REACH_L.set(L.x, L.y, L.z)) : null
+      if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live) }
     if (sit && !st.ride) { const down = h.acts.get('sit.full')?.w ?? 0; if (down > 0.6) seatFeet(rig, (down - 0.6) / 0.4) }
     // what the arms are doing: a gesture's own pose, then his idle's, then what his standing clip was drawn as
     const calm = still > 0.4 && !sit && !kneel

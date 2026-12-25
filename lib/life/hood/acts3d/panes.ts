@@ -3,7 +3,7 @@
  * glass is a house with its front off: three rooms, or four, side by side, and somebody in each of them who is going about it
  * NOW. His thumb has hold of the WALL between two rooms. A room that is widened gets him: he walks out, along the front and
  * in. The ones that were squeezed go on without him, and it shows on them: a pot goes over, a child stands at the front with
- * a coat, a phone rings on, a friend looks at an empty chair.
+ * a coat half done up, a phone rings on, a friend looks at an empty chair.
  *
  *   three   the work, the home, the match: one evening, and the goal comes just as somebody goes quiet
  *   four    the week before: the cloth, the cards, the road, the drum, and one of the four is laughing
@@ -28,7 +28,7 @@ type Room = {id: string; set: RoomSet; /** who is in it (null: they have no face
 /** `loud`: everybody looks at that room; `quiet`: meanwhile this one says nothing at all, and has to be SEEN; `rate`: how fast a room sours */
 type Night = {rooms: readonly Room[]; open: number; w: number; min: number; wide: number; clock: number; twist: 'roar' | 'laugh' | 'dark' | 'narrow' | 'window'; loud: number; quiet: number; helper: number; rate: number; air: number}
 const NIGHTS: Readonly<Record<PanesV, Night>> = {
-  three: {open: 3, w: 2.7, min: 0.5, wide: 0.56, clock: 1145, twist: 'roar', loud: 2, quiet: 1, helper: 2, rate: 0.98, air: 0.55, rooms: [{id: 'work', set: 'office', who: 'guard:1', cue: 'phone'}, {id: 'home', set: 'kitchen', who: 'kid', cue: 'door'}, {id: 'match', set: 'stand', who: 'mate', cue: 'crowd-murmur'}]},
+  three: {open: 3, w: 2.7, min: 0.5, wide: 0.56, clock: 1145, twist: 'roar', loud: 2, quiet: 1, helper: 2, rate: 0.98, air: 0.55, rooms: [{id: 'work', set: 'office', who: 'guard:1', cue: 'phone'}, {id: 'table', set: 'soup', who: 'dad', cue: 'tick'}, {id: 'match', set: 'stand', who: 'mate', cue: 'crowd-murmur'}]},
   four: {open: 4, w: 3, min: 0.44, wide: 0.5, clock: 1290, twist: 'laugh', loud: 0, quiet: 2, helper: 3, rate: 0.64, air: 0.16, rooms: [{id: 'cloth', set: 'cloth', who: null, cue: 'roll'}, {id: 'cards', set: 'cards', who: 'boy:0', cue: 'page'}, {id: 'road', set: 'road', who: 'boy:1', cue: 'step'}, {id: 'drum', set: 'drum', who: 'mate', cue: 'drum'}]},
   night: {open: 3, w: 2.7, min: 0.5, wide: 0.56, clock: 60, twist: 'dark', loud: -1, quiet: 2, helper: 1, rate: 0.98, air: 0, rooms: [{id: 'line', set: 'hall', who: 'row:3', cue: 'phone'}, {id: 'paper', set: 'press', who: 'mate', cue: 'page'}, {id: 'sleep', set: 'bed', who: 'kid', cue: 'door'}]},
   week: {open: 3, w: 2.7, min: 0.42, wide: 0.56, clock: 1330, twist: 'narrow', loud: -1, quiet: 1, helper: 2, rate: 0.98, air: 0.2, rooms: [{id: 'bank', set: 'office', who: 'guard:1', cue: 'phone'}, {id: 'team', set: 'lockers', who: 'man:1', cue: 'bounce'}, {id: 'mics', set: 'mics', who: 'mate', cue: 'crowd-murmur'}]},
@@ -67,8 +67,10 @@ function panesStart(o: {act: PanesS['act']; seed: number; level: number; v?: str
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [order[i], order[j]] = [order[j]!, order[i]!] }
   // one, then another, then two at once; what nobody announces; and two at once again before everything is at once
   const plan = [4.6, 11, 17.2, 18.6, 30.6, 33.4].map((at, i) => ({at: at + (next() - 0.5) * 1.1 - 0.4 * o.level, room: order[i % n.open]!}))
-  return {act: o.act, kind: 'panes', v, t: 0, done: false, lv: o.level, limit: PANES.playS, assist: false, fx: [], seed: o.seed, phase: 'play', phaseT: 0, w: order.map(() => 1 / n.open), to: order.map(() => 1 / n.open), need: order.map(() => PANES.was - 0.06 * next()), goal: -1, room: -1, here: -1, hereT: 0, at: {u: 0, v: 0}, going: 0,
+  const s: PanesS = {act: o.act, kind: 'panes', v, t: 0, done: false, lv: o.level, limit: PANES.playS, assist: false, fx: [], seed: o.seed, phase: 'play', phaseT: 0, w: order.map(() => 1 / n.open), to: order.map(() => 1 / n.open), need: order.map(() => PANES.was - 0.06 * next()), goal: -1, room: -1, here: -1, hereT: 0, at: {u: 0, v: 0}, going: 0,
     hold: null, plan, asks: [], sent: null, sends: PANES.sends, sentTo: 'none', came: 0, asked: 0, got: order.map(() => 0), lost: order.map(() => 0), saw: null, twisted: false, dark: 0, days: 0, last: false, fair: 0, whole: 0, drags: 0, rung: -9, call: null, said: null, out: null, lines: [], roar: 0}
+  // he starts beside a wall of the house and not before a window: nobody behind him is covered by his back
+  s.at.u = edges(s)[n.open - 1]!; return s
 }
 
 /* ─────────── the walls ─────────── */
@@ -245,7 +247,7 @@ export type PanesScene = {k: 'panes'; v: PanesV; w: number; seams: number[]; hel
 function placeOf(s: PanesS, i: number): {u: number; v: number; fwd: number} {
   const set = night(s).rooms[i]!.set, q = s.need[i]!, wants = s.asks.some(a => a.room === i), sour = clamp((0.58 - q) / 0.3) * (s.here === i ? 0 : 1), fwd = Math.max(sour, wants && s.here !== i ? 0.85 : 0)
   const pace = (set === 'road' || set === 'ward') && s.here !== i ? Math.sin(s.t * (1.1 + 0.7 * fwd) + i) * clamp(wideOf(s, i) / 2 - 0.3, 0, 0.5) : 0, still = set === 'sofa' || BEHIND.has(set)
-  return {u: keepIn(s, i, middle(s, i) + (pace || beside(s, i))), v: HOUSE.front + (still ? (set === 'sofa' ? 0.8 : 1) : lerp(1, 0.4, fwd)), fwd}
+  return {u: keepIn(s, i, middle(s, i) + (pace || beside(s, i))), v: HOUSE.front + (still ? (set === 'sofa' ? 0.74 : 1) : lerp(lerp(1, 0.4, fwd), 1.08, s.sent?.room === i ? clamp(friendK(s) / 0.7) : 0)), fwd}
 }
 const at3 = (p: {u: number; v: number}, u: number, y: number, v: number): L3 => ({u: p.u + u, y, v: p.v + v})
 type Body = {face: number; pose: ArenaPose}
@@ -253,18 +255,19 @@ type Body = {face: number; pose: ArenaPose}
 function doing(s: PanesS, i: number, p: {u: number; v: number}, f: number): Body {
   const set = night(s).rooms[i]!.set, here = s.here === i && s.phase !== 'end' || standsIn(s, i), t = s.t, out = Math.PI, to = Math.PI / 2 + 0.42, beat = Math.abs(Math.sin(t * Math.PI * (here ? 1.05 : 0.7))), mood: ArenaPose['mood'] = here ? 'smile' : f > 0.5 ? 'worried' : 'neutral'
   switch (set) {
-    case 'office': return here ? {face: to, pose: {mood, reachR: at3(p, -0.26, 1.06, -0.1), grip: 0.7, lookDown: 0.2}} : {face: out + 0.2, pose: {mood, lookDown: f > 0.5 ? 0.45 : 0.05, reachR: at3(p, 0.16, f > 0.5 ? 1.18 : 1.0, -0.26), reachL: f > 0.5 ? at3(p, 0.02, 1.2, -0.27) : null, grip: 0.8}}
-    case 'kitchen': return here ? {face: to, pose: {mood: 'laugh', joy: 0.6, reachL: null}} : {face: out + 0.12 * Math.sin(t * 0.8), pose: {mood, lookDown: f > 0.8 ? 0.35 : -0.1, reachR: f > 0.3 ? at3(p, 0.17, 0.66, -0.12) : null, grip: 0.8}}
+    case 'office': return here ? {face: to, pose: {mood, reachR: at3(p, -0.26, 1.06, -0.1), grip: 0.7, lookDown: 0.2}} : {face: out + 0.2, pose: {mood, lookDown: f > 0.5 ? 0.45 : 0.05, reachR: at3(p, 0.16, f > 0.5 ? 1.2 : 1.16, -0.26), reachL: f > 0.5 ? at3(p, 0.02, 1.2, -0.27) : null, grip: 0.8}}
+    case 'kitchen': return here ? {face: to, pose: {mood: 'laugh', joy: 0.6, reachL: null}} : {face: out + 0.12 * Math.sin(t * 0.8), pose: {mood, lookDown: f > 0.8 ? 0.35 : -0.1, reachR: f > 0.3 ? at3(p, 0.05, 1.0, -0.17) : null, grip: 0.8}}
     case 'stand': return s.roar > 0.25 ? {face: out, pose: {celebrate: true, mood: 'laugh', joy: 1}} : here ? {face: out + 0.2, pose: {mood: 'laugh', joy: 0.7, reachR: at3(p, -0.24, 1.36, -0.2)}} : {face: f > 0.35 ? out - 0.95 : out, pose: {mood, lookDown: f > 0.35 ? 0.4 : 0, gesture: f > 0.7 ? 'wave' : null}}
     case 'cards': return {face: here ? out + 0.3 : f > 0.35 ? out - 0.7 : out, pose: {mood: here ? 'smile' : f > 0.35 ? 'warm' : 'neutral', lean: f > 0.35 && !here ? 0.12 : 0.05, lookDown: here ? 0.35 : f > 0.35 ? -0.12 : 0.45, reachR: at3(p, 0.14, 0.97 + (here ? 0.05 * beat : 0), -0.3), reachL: at3(p, -0.16, 0.97, -0.28), grip: 0.5}}
     case 'road': return here ? {face: to, pose: {mood: 'laugh', joy: 0.4}} : {face: Math.cos(t * (1.1 + 0.7 * f) + i) > 0 ? -Math.PI / 2 - 0.3 : Math.PI / 2 + 0.3, pose: {speed: 0.8 + 0.6 * f, mood: f > 0.4 ? 'worried' : 'neutral'}}
     case 'drum': return {face: out + (f > 0.6 && !here ? 0.5 : 0.1), pose: {mood, joy: here ? 0.7 : 0, effort: here ? 0.7 : 0.25, grip: 1, lookDown: f > 0.6 ? 0.3 : 0.1, reachR: at3(p, 0.12, f > 0.75 && !here ? 0.95 : 1.02 + 0.3 * beat, -0.36), reachL: at3(p, -0.2, 0.96, -0.22)}}
-    case 'hall': return here ? {face: to, pose: {mood: 'warm'}} : {face: f > 0.3 ? out - 0.25 : out + 0.5, pose: {mood: f > 0.3 ? 'worried' : 'neutral', reachL: f > 0.3 ? at3(p, -0.25, 0.68, 0.02) : null, grip: 1, lookDown: 0.1}}
+    case 'hall': return here ? {face: to, pose: {mood: 'warm'}} : {face: f > 0.3 ? out - 0.25 : out + 0.5, pose: {mood: f > 0.3 ? 'worried' : 'neutral', reachL: f > 0.3 ? at3(p, -0.25, 0.8, 0.02) : null, grip: 1, lookDown: 0.1}}
     case 'press': return here ? {face: out + 0.45, pose: {mood, effort: 0.8, grip: 1, lookDown: 0.3, reachR: at3(p, 0.2, 1.02 + 0.16 * Math.sin(t * 5), -0.3 + 0.14 * Math.cos(t * 5))}} : {face: out + 0.2, pose: {mood, effort: 0.4, grip: 1, lookDown: f > 0.4 ? 0.5 : 0.25, reachR: at3(p, 0.2, f > 0.4 ? 1.0 : 1.02 + 0.13 * Math.sin(t * 3), f > 0.4 ? -0.3 : -0.3 + 0.12 * Math.cos(t * 3))}}
-    case 'bed': return {face: here ? to : out, pose: {mood: here ? 'warm' : 'worried', lookDown: here ? 0 : -0.1, reachR: at3(p, 0.1, 0.72, -0.16), grip: 0.9}}
-    case 'lockers': return here ? {face: to, pose: {mood: 'proud', reachR: at3(p, -0.26, 1.0, -0.12), grip: 0.6}} : f < 0.3 ? {face: out + 0.3, pose: {crouch: 0.7, lookDown: 0.45, reachR: at3(p, 0.08, 0.3, -0.34), reachL: at3(p, -0.08, 0.3, -0.34), grip: 0.6}} : {face: out - 0.3 * f, pose: {mood: 'worried', reachR: at3(p, 0.2, 1.3, 0.02), grip: 1, lookDown: 0.1}}
-    case 'mics': return {face: here ? out + 0.35 : f > 0.4 ? out + 1 : out, pose: {mood, lookDown: f > 0.4 && !here ? 0.35 : 0.05, reachR: at3(p, 0.16, 0.95 + (here ? 0 : 0.12 * beat), -0.32), reachL: at3(p, -0.18, 0.95, -0.3), grip: 0.4}}
-    case 'sofa': return {face: Math.PI / 2 + 0.25, pose: {mood: here ? 'laugh' : mood, effort: here ? 0.7 : 1, crouch: here ? 0 : 0.35 + 0.4 * f, lean: 0.1, lookDown: 0.25, grip: 1, reachR: at3(p, -0.3, here ? 0.82 : 0.56 - 0.2 * f, -0.18), reachL: at3(p, -0.3, here ? 0.82 : 0.56 - 0.2 * f, 0.14)}}
+    case 'bed': return {face: here ? to : out, pose: {mood: here ? 'warm' : 'worried', lookDown: here ? 0 : -0.1, reachR: at3(p, 0.06, 1.0, -0.18), grip: 0.9}}
+    case 'lockers': return here ? {face: to, pose: {mood: 'proud', reachR: at3(p, -0.26, 1.0, -0.12), grip: 0.6}} : f < 0.3 ? {face: out + 0.3, pose: {knees: true, lookDown: 0.45, reachR: at3(p, 0.16, 0.32, -0.44), reachL: at3(p, -0.14, 0.3, -0.44), grip: 0.6}} : {face: out - 0.3 * f, pose: {mood: 'worried', reachR: at3(p, 0.2, 1.3, 0.02), reachL: at3(p, -0.36, 1.0, -0.04), grip: 1, lookDown: 0.1}}
+    case 'mics': return {face: here ? out + 0.35 : f > 0.4 ? out + 1 : out, pose: {mood, lookDown: f > 0.4 && !here ? 0.35 : 0.05, reachR: at3(p, 0.16, 0.95 + (here ? 0 : 0.12 * beat), -0.32), reachL: f > 0.4 && !here ? null : at3(p, -0.18, 0.95, -0.3), grip: 0.4}}
+    // side by side at its two ends, both turned to it: two men lifting a sofa, never two men head to head
+    case 'sofa': { const y = here ? 0.82 : 0.76 - 0.06 * f; return {face: 0.82, pose: {mood: here ? 'laugh' : mood, effort: here ? 0.7 : 1, crouch: here ? 0 : 0.25 + 0.3 * f, lean: 0.06, lookDown: 0.2, grip: 1, reachR: at3(p, -0.14, y, 0.41), reachL: at3(p, -0.42, y, 0.11)}} }
     case 'ward': return here ? {face: to, pose: {mood: 'proud', joy: 0.8}} : {face: Math.cos(t * (1.1 + 0.7 * f) + i) > 0 ? -Math.PI / 2 - 0.3 : Math.PI / 2 + 0.3, pose: {speed: 0.7 + 0.7 * f, mood: 'worried', lookDown: 0.2}}
     case 'soup': return here ? {face: to, pose: {mood: 'warm', lookDown: 0.15, reachR: at3(p, -0.18, 1.0, -0.2), grip: 0.7}} : {face: out + 0.15, pose: {mood, lookDown: 0.45, reachR: at3(p, 0.16, 1.0 - 0.1 * f, -0.3), reachL: at3(p, -0.16, 1.0 - 0.1 * f, -0.3), grip: 0.7}}
     default: return {face: out, pose: {mood}}
@@ -288,7 +291,7 @@ function helping(s: PanesS, i: number): Body {
     case 'bed': return {face: to, pose: {knees: true, mood: 'warm', lookDown: 0.2, reachR: at3(p, Math.min(0.4, d - 0.06), 0.8, -0.06), grip: 0.3}}
     case 'lockers': return {face: to, pose: {mood: 'neutral', reachR: at3(p, d * 0.5, 1.0, -0.12), grip: 0.7}}
     case 'mics': return {face: Math.PI, pose: {lean: 0.12, mood: 'neutral', effort: 0.3, reachR: at3(p, 0.2, 0.93, -0.32), reachL: at3(p, -0.2, 0.93, -0.32), grip: 0.2}}
-    case 'sofa': return {face: -Math.PI / 2 - 0.25, pose: {effort: 0.9, lean: 0.1, mood: 'laugh', grip: 1, reachR: at3(p, 0.28, 0.82, 0.14), reachL: at3(p, 0.28, 0.82, -0.18)}}
+    case 'sofa': return {face: -0.82, pose: {effort: 0.9, lean: 0.06, mood: 'laugh', grip: 1, reachR: at3(p, 0.42, 0.84, 0.11), reachL: at3(p, 0.14, 0.84, 0.41)}}
     // two hours old: both arms, and he does not move
     case 'ward': return {face: Math.PI - 0.3, pose: {lookDown: 0.5, mood: 'warm', joy: 0.4, grip: 0.4, reachR: at3(p, -0.1, 1.12, -0.26), reachL: at3(p, 0.14, 1.1, -0.27)}}
     case 'soup': return {face: Math.PI - 0.35, pose: {mood: 'warm', lookDown: 0.3, grip: 0.8, reachR: at3(p, 0.1, 1.02 + 0.16 * clamp(Math.sin(t * 2.2)), -0.28)}}
@@ -303,7 +306,7 @@ function heroOf(s: PanesS): ArenaActor {
   if (s.phase === 'end' && s.goal < 0 && s.going < 0.5) return {at: y0, face: Math.PI + 0.12, pose: {speed: 0, mood: s.out === 'all' ? 'laugh' : 'worried', joy: s.out === 'all' ? 0.8 : 0, lookDown: s.out === 'all' ? 0 : 0.35, reachR: s.out === 'all' && s.v === 'three' ? at3(y0, 0.1, 1.24, -0.26) : null, grip: 0.9}}
   const inside = s.room >= 0, leaving = inside && s.room !== s.goal, side = s.goal >= 0 ? Math.sign(middle(s, s.goal) - s.at.u) : Math.sign(-s.at.u)
   // at the start he stands before the house and looks at all of it
-  if (s.going < 0.15) return {at: y0, face: 0.25 * Math.sin(s.t * 0.9), pose: {speed: 0, mood: 'neutral', lookDown: 0}}
+  if (s.going < 0.15) return {at: y0, face: 0.85 + 0.2 * Math.sin(s.t * 0.9), pose: {speed: 0, mood: 'neutral', lookDown: 0}}
   return {at: y0, face: leaving ? Math.PI : inside ? 0 : side > 0 ? -Math.PI / 2 : Math.PI / 2, pose: {speed: Math.min(3.4, s.going), mood: 'worried', effort: 0.4}}
 }
 function castOf(s: PanesS): (ArenaActor & {who: string})[] {
@@ -315,7 +318,7 @@ function castOf(s: PanesS): (ArenaActor & {who: string})[] {
     const p = placeOf(s, i)
     if (s.phase === 'end' && s.out === 'all') { const o = outside(s, out.length), a = clamp(o.k / 0.4), b = clamp((o.k - 0.4) / 0.6), v = lerp(p.v, o.v, a), u = lerp(p.u, o.u, b); out.push({who: r.who, at: {u, y: 0, v}, face: b >= 1 ? Math.PI + (u < 0 ? -0.35 : 0.35) : a < 1 ? Math.PI : o.u > p.u ? -Math.PI / 2 : Math.PI / 2, pose: {speed: b >= 1 || o.k <= 0 ? 0 : 1.6, mood: 'laugh', joy: 0.8}}); return }
     if (i === hi && s.sent && k > 0) {
-      const j = s.sent.room, q = {u: keepIn(s, j, middle(s, j) - beside(s, j)), v: deepOf(s, j)}, back = s.t > (s.sent.at + s.sent.until) / 2, a = clamp(k / 0.3), b = clamp((k - 0.3) / 0.45), c = clamp((k - 0.75) / 0.25), lane = HOUSE.lip - 0.45
+      const j = s.sent.room, q = {u: keepIn(s, j, middle(s, j) - beside(s, j)), v: HOUSE.front + 0.5}, back = s.t > (s.sent.at + s.sent.until) / 2, a = clamp(k / 0.3), b = clamp((k - 0.3) / 0.45), c = clamp((k - 0.75) / 0.25), lane = HOUSE.lip - 0.45
       const at = c > 0 ? {u: q.u, y: 0, v: lerp(lane, q.v, c)} : b > 0 ? {u: lerp(p.u, q.u, b), y: 0, v: lane} : {u: p.u, y: 0, v: lerp(p.v, lane, a)}, side = q.u > p.u !== back ? -Math.PI / 2 : Math.PI / 2
       out.push({who: r.who, at, face: k >= 0.98 ? -Math.PI / 2 - 0.42 : c > 0 ? (back ? Math.PI : 0) : b > 0 ? side : back ? 0 : Math.PI, pose: k >= 0.98 ? {speed: 0, mood: 'smile', reachR: at3(at, 0.2, 1.05, -0.12), grip: 0.4} : {speed: 3, mood: 'neutral', effort: 0.4}}); return
     }
@@ -368,7 +371,7 @@ const WORDS: PlugWords = {
   'story.act.three-windows.title.night': 'The third night',
   'story.act.three-windows.title.week': 'Seven days awake',
   'story.act.three-windows.title.row': 'The whole row',
-  'story.act.three-windows.cut.1': 'Seven in the evening',
+  'story.act.three-windows.cut.1': 'One more evening like that',
   'story.act.three-windows.cut.2': 'Each of them said: only you',
   'story.act.three-windows.cut.3': 'And there is one of you',
   'story.act.three-windows.cut.1.four': 'Forty people, one gate',
@@ -383,7 +386,7 @@ const WORDS: PlugWords = {
   'story.act.three-windows.cut.1.row': 'It all happens this week',
   'story.act.three-windows.cut.2.row': 'Kick-off is at eight',
   'story.act.three-windows.cut.3.row': 'And the row has to be full',
-  'story.act.three-windows.story.all': 'They all came out and found each other on one step: the office, the coat and the empty chair. Somebody had cut a watermelon.',
+  'story.act.three-windows.story.all': 'They all came out and found each other on one step: the office, the pot and the empty chair. Somebody had cut a watermelon.',
   'story.act.three-windows.story.all.four': 'Four rooms came out on the same beat. Forty people, and nobody was lost.',
   'story.act.three-windows.story.all.night': 'By morning the phone was quiet, the paper was dry and the child was asleep. So were you, on the stairs.',
   'story.act.three-windows.story.all.week': 'You looked each of them in the eye. Then you went home and slept in your shoes.',
@@ -394,8 +397,8 @@ const WORDS: PlugWords = {
   'story.act.three-windows.story.late.week': 'Seven days, and what you remember is the corridor.',
   'story.act.three-windows.story.late.row': 'You were in your seat by eight. There was room on both sides.',
   'story.act.three-windows.story.work': 'The report went out on time. The coat went back on its hook.',
-  'story.act.three-windows.story.home': 'You did up the top button. The rest of the evening managed without you.',
-  'story.act.three-windows.story.match': 'You sat in the chair he had kept. At home a coat was buttoned without you.',
+  'story.act.three-windows.story.table': 'You ate with him while it was still hot. The rest of the evening managed without you.',
+  'story.act.three-windows.story.match': 'You sat in the chair he had kept. At home the pot went back on the stove, with its lid on.',
   'story.act.three-windows.story.cloth': 'It is the best cloth you ever made. One of you is still out there looking for the gate.',
   'story.act.three-windows.story.cards': 'Every card is on its seat, and you know who he was looking at.',
   'story.act.three-windows.story.road': 'You went and brought him back. The rest got done without you, crooked and loud.',
@@ -441,9 +444,9 @@ const WORDS: PlugWords = {
   'story.act3d.panes.say.work.want': '“It goes out tonight. Are you here?”',
   'story.act3d.panes.say.work.there': '“Good. Here. And here.”',
   'story.act3d.panes.say.work.end': '“I sent it without you. It’s fine.”',
-  'story.act3d.panes.say.home.want': '“Dad? I’ve got my coat on.”',
-  'story.act3d.panes.say.home.there': '“You do the top one.”',
-  'story.act3d.panes.say.home.end': '“I did the top one by myself.”',
+  'story.act3d.panes.say.table.want': '“The pot’s still warm. Are you coming?”',
+  'story.act3d.panes.say.table.there': '“There you are. Taste it.”',
+  'story.act3d.panes.say.table.end': '“I put the lid on. For tomorrow.”',
   'story.act3d.panes.say.match.want': '“I’m keeping your chair! Where are you?”',
   'story.act3d.panes.say.match.there': '“Sit. Don’t talk. Sit.”',
   'story.act3d.panes.say.match.end': '“I told them all the chair was taken.”',
