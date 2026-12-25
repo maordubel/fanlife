@@ -431,3 +431,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-own-products](life-own-products.md) · LIFE: our own invented brands (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), one list for the script, the posters and the 3D models; the boy never smokes and never drinks (25.12.2026)
 - [life-map-draws-what-it-shows](life-map-draws-what-it-shows.md) · LIFE: on a phone the map writes only the city it shows, and the street under a full screen rests (25.12.2026)
 - [life-map-reveals-on-time](life-map-reveals-on-time.md) · LIFE: a place is on the map, with its 3D drawing, only from the moment the story tells him of it; never a question mark
+- [one-parsed-state](one-parsed-state.md) · The control file is parsed once for the whole server; what `readState()` returns is shared and never changed; a memo key holds only what the answer reads (25.12.2026)

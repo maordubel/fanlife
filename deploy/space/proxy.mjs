@@ -43,6 +43,13 @@ const NOISE = /^(utm_[a-z]+|fbclid|gclid|mc_[a-z]+|ref)$/i
 const PREVIEW = /facebookexternalhit|facebot|meta-external|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|pinterestbot/i
 export const isPreview = (req) => PREVIEW.test(String(req.headers['user-agent'] || ''))
 const RSC_HEADERS = ['rsc', 'next-router-prefetch', 'next-router-state-tree', 'next-url']
+// Does this request want the page itself? A browser says text/html. A link checker, an uptime monitor, curl and many robots say only
+// `Accept: */*` (or nothing) and get the same bytes from Next, so they read the same shelf (25.12.2026: each took a full render, 2-5 s
+// of the free CPU, 20-30 s on a sleeping instance). A script's own fetch() also says */*, but its browser marks it Sec-Fetch-Dest: empty.
+const wantsPage = (req) => {
+  const accept = String(req.headers.accept || '').trim(), dest = String(req.headers['sec-fetch-dest'] || '')
+  return accept.includes('text/html') || ((!accept || accept.includes('*/*')) && (!dest || dest === 'document'))
+}
 /** The shelf key of a request, or null when it must always reach the server. */
 export function shelfKey(req) {
   const preview = isPreview(req)
@@ -54,7 +61,7 @@ export function shelfKey(req) {
   if (NEVER.test(u.pathname) || /\.[a-zA-Z0-9]+$/.test(u.pathname)) return null
   for (const k of [...u.searchParams.keys()]) if (NOISE.test(k)) u.searchParams.delete(k)
   u.searchParams.sort()
-  const kind = req.headers.rsc ? 'rsc' : preview || String(req.headers.accept || '').includes('text/html') ? 'html' : 'other'
+  const kind = req.headers.rsc ? 'rsc' : preview || wantsPage(req) ? 'html' : 'other'
   if (kind === 'other') return null
   return [String(req.headers['x-fanlife-host'] || req.headers.host || ''), u.pathname, u.searchParams.toString(), kind, ...RSC_HEADERS.map((h) => String(req.headers[h] || ''))].join('\n')
 }

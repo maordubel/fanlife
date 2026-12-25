@@ -27,6 +27,15 @@ describe('the front door\'s page shelf (13.11.2026)',()=>{
   expect(bot('/master/admin')).toBeNull();expect(bot('/',{cookie:'fan-life-admin=abc'})).toBeNull()
   expect(shelfKey(get('/',{range:'bytes=0-10'}))).toBeNull()                      // anyone else who asks for a piece still reaches the server
  })
+ it('curl, a monitor and a robot that accept anything read the same shelved page; a script\'s own fetch does not (25.12.2026)',()=>{
+  const home=shelfKey(get('/'))
+  for(const accept of ['*/*','','image/*, */*;q=0.8'])expect(shelfKey(get('/',{accept})),accept).toBe(home)
+  expect(shelfKey(get('/',{accept:'*/*','sec-fetch-dest':'document'}))).toBe(home)
+  expect(shelfKey(get('/',{accept:'*/*','sec-fetch-dest':'empty'}))).toBeNull()
+  // the lines that keep a personal page off the shelf hold for them too
+  for(const h of [{cookie:'fan-life-admin=abc'},{cookie:'fan-life-tester=abc'},{authorization:'Bearer x'},{range:'bytes=0-10'}] as Record<string,string>[])expect(shelfKey(get('/',{accept:'*/*',...h}))).toBeNull()
+  for(const p of ['/api/version','/master/admin','/auth/callback'])expect(shelfKey(get(p,{accept:'*/*'}))).toBeNull()
+ })
  it('a page of a build whose files are gone reloads into the new one (24.12.2026)',()=>{
   expect(olderBuild('GET','/_next/static/chunks/webpack-73c77b8ce45411c7.js?dpl=746eca9e73e8',404)).toBe(true)
   expect(olderBuild('GET','/_next/static/chunks/webpack-73c77b8ce45411c7.js',200)).toBe(false)
