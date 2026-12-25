@@ -42,7 +42,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     // one tap ends one film: the second tap, or a held Escape, never takes the film that has just opened
     expect(host).toContain('performance.now() - filmFrom.current >= 500'); expect(host).toContain('onSkip={skipFilm}'); expect(host).toMatch(/if \(!e\.repeat\) skipFilm\(\)/)
     // nobody walks up to him with the new year's news before its film
-    expect(host).toMatch(/const free = playing_ [^\n]*!bridgeQ\.current\.some\(q => q\.ages\)/)
+    expect(host).toMatch(/const free = playing_ [^\n]*!bridgeQ\.current\.some\(q => q\.ages \|\| q\.id\.startsWith\('walk-home'\)\)/)
     // nor under the title of the act: they set off as it leaves, and a talk or a game he opens himself takes the glass from it
     expect(host).toMatch(/const free = playing_ [^\n]*titled\(\) \?\? 0\) < TITLE_TAIL/)
     expect(host.match(/cinemaRef\.current\?\.untitle\(\)/g)).toHaveLength(3)
