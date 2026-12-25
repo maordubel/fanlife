@@ -11,7 +11,8 @@
 import type * as THREE from 'three'
 import type {GLTF, GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {KTX2Loader} from 'three/examples/jsm/loaders/KTX2Loader.js'
-import {onPhone} from './diet'
+import {dropMips, onPhone, thinPacked} from './diet'
+import {gpuHurt} from './sharp'
 
 export const HELPER = '/life/lib/basis/'
 const TRY_MS = 12_000
@@ -77,7 +78,7 @@ export function whole(g: Pick<GLTF, 'scene' | 'parser'>): boolean {
 export async function loadForDevice(l: GLTFLoader, url: string, phone = onPhone()): Promise<GLTF> {
   const g = phone ? await using(async r => {
     if (!r) return null
-    try { const m = await read(r, l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb'))); return whole(m) ? m : null } catch { return null /* the desk's file, below */ }
+    try { const m = await read(r, l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb'))); if (!whole(m)) return null; if (gpuHurt()) thinPacked(m.scene); return m } catch { return null /* the desk's file, below */ }
   }) : null
   return g ?? l.loadAsync(url)
 }
@@ -87,6 +88,6 @@ const LOOSE = new Map<string, Promise<THREE.Texture>>()
  *  once, however many surfaces ask: each gets its own texture over the same picture. One that failed is forgotten */
 export function packedPicture(url: string): Promise<THREE.Texture> {
   let p = LOOSE.get(url)
-  if (!p) { p = using(async r => { if (!r) throw new Error('no reader'); return await read(r, r.loadAsync(url)) as THREE.Texture }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
+  if (!p) { p = using(async r => { if (!r) throw new Error('no reader'); const t = await read(r, r.loadAsync(url)) as THREE.CompressedTexture; if (gpuHurt() && t.isCompressedTexture) dropMips(t, 512); return t as THREE.Texture }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
   return p.then(t => t.clone())
 }

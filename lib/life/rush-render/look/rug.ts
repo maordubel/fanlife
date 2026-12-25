@@ -2,12 +2,16 @@
  * LIFE · a woven rug: one flat plane with one drawn picture (border, field, a small repeated figure, the weave and a
  * little wear), instead of strips of coloured board on the floor (frames of 23.12.2026).
  */
-import * as THREE from 'three'
+import type * as THREE from 'three'
+import {painted} from './painted'
 
 export type RugKind = 'diamonds' | 'stripes' | 'plain'
 
 export function rugTexture(kind: RugKind, base: string, ivory: string, accent: string): THREE.CanvasTexture {
-  const W = 768, H = 512, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d')!
+  return painted(768, 512, g => weave(g, kind, base, ivory, accent), 8)
+}
+function weave(g: CanvasRenderingContext2D, kind: RugKind, base: string, ivory: string, accent: string): void {
+  const W = 768, H = 512
   g.fillStyle = base; g.fillRect(0, 0, W, H)
   const line = (inset: number, w: number, col: string) => { g.strokeStyle = col; g.lineWidth = w; g.strokeRect(inset, inset, W - inset * 2, H - inset * 2) }
   line(26, 7, ivory); line(48, 16, accent); line(68, 3, ivory)
@@ -23,5 +27,4 @@ export function rugTexture(kind: RugKind, base: string, ivory: string, accent: s
   const wear = g.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, W * 0.42); wear.addColorStop(0, 'rgba(225,212,190,.16)'); wear.addColorStop(1, 'rgba(225,212,190,0)'); g.fillStyle = wear; g.fillRect(0, 0, W, H)
   // the fringe at both ends
   for (let y = 0; y < H; y += 6) { g.fillStyle = ivory; g.fillRect(0, y, 14, 4); g.fillRect(W - 14, y, 14, 4) }
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t
 }

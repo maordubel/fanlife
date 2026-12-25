@@ -74,6 +74,10 @@
 @keyframes lgTouch { from { transform: scale(.3); opacity: 1; } to { transform: scale(1); opacity: 0; } }
 .lgCanvas[data-look='title'] { filter: blur(3px) brightness(.62) saturate(1.1); transform: scale(1.04); }
 .lgCanvas[data-look='dim'] { filter: blur(8px) brightness(.42); transform: scale(1.03); }
+/* the map is a sheet of its own: nothing of the street is seen through it, so the street is not blurred and not held for it */
+.lgCanvas[data-look='off'] { visibility: hidden; transition: visibility 0s var(--m-slow); }
+/* and the buttons left under it have nothing to frost */
+.lgCanvas[data-look='off'] ~ *, .lgCanvas[data-look='off'] ~ * * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .lgVeil { position: absolute; inset: 0; pointer-events: none; transition: opacity var(--m-move); }
 .lgVeil[data-v='title'] { background: linear-gradient(to top, var(--lg-navy) 4%, color-mix(in srgb, var(--lg-navy) 78%, transparent) 42%, color-mix(in srgb, var(--lg-navy) 18%, transparent) 100%); }
 .lgVeil[data-v='none'] { opacity: 0; }

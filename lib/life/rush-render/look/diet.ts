@@ -61,6 +61,16 @@ export function dropMips(t: THREE.CompressedTexture, most: number): boolean {
   t.mipmaps = all.slice(k); t.image = {width: all[k]!.width, height: all[k]!.height} as never; return true
 }
 
+/** on the spare rung a packed picture keeps 512 of its colour (and of a face's skin) and 256 of its relief, and what it leaves out is let go as the
+ *  file is read: every room's pictures waited whole in memory for a visit that may never come (25.12.2026: 128 MB of them) */
+export const packedCap = (t: Pick<THREE.Texture, 'colorSpace'>, of = ''): number => t.colorSpace === 'srgb' || /skin/i.test(of) ? 512 : 256
+export function thinPacked(root: THREE.Object3D): void {
+  root.traverse(o => {
+    const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
+    for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) for (const v of Object.values(m)) if ((v as THREE.CompressedTexture | null)?.isCompressedTexture) dropMips(v as THREE.CompressedTexture, packedCap(v as THREE.Texture, m.name))
+  })
+}
+
 /**
  * Sends a texture to one renderer's card at a size this device can hold. The file's own picture stays the texture's source
  * (the browser drops its pixels by itself when memory is short); only the smaller drawing is sent. `whole`: pictures already

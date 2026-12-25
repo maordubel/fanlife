@@ -4,6 +4,7 @@
  * Its glass is painted, not cut: a door is a small thing that swings, and one sheet costs the phone nothing.
  */
 import * as THREE from 'three'
+import {painted} from './painted'
 import {boards, corrugated, disc, fill, line, mix, plaster, poly, roll, type G, type Ink} from './placeFront'
 
 export const LEAF = {w: 0.8, h: 2.1} as const
@@ -34,7 +35,6 @@ export function paintDoor(g: G, id: string, ink: Ink): void { const p = PAINT[id
 /** the leaf's picture and its frame's colour, or null for a doorway that is not a place's (and where nothing can be painted) */
 export function doorOf(id: string, ink: Ink): {map: THREE.CanvasTexture; frame: string} | null {
   const p = PAINT[id]; if (!p || typeof document === 'undefined') return null
-  const c = document.createElement('canvas'); c.width = 176; c.height = Math.round(176 * H / W); const g = c.getContext('2d'); if (!g) return null
-  g.setTransform(c.width / W, 0, 0, -c.height / H, 0, c.height); paintDoor(g, id, ink)
-  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; return {map, frame: p.frame}
+  const w = 176, h = Math.round(176 * H / W)
+  return {map: painted(w, h, g => { g.setTransform(w / W, 0, 0, -h / H, 0, h); paintDoor(g, id, ink) }), frame: p.frame}
 }
