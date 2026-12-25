@@ -2,7 +2,7 @@
  * LIFE · the pose bench: every body of the kit in every way it can stand, hold and gesture, as the game itself poses it.
  *
  *   node scripts/life/pose/bench.mjs <out> [pose ...]        # npm run life:pose-bench -- <out>
- *     --yaw 0.6 --view hands|full --set bodies|street|canon --size 1800x700 --at 4
+ *     --yaw 0.6 --view hands|upper|full --set bodies|street|canon --size 1800x700 --at 4
  *
  * A pose is an idle of the street (`pockets`), a gesture (`g:open`), `sit`, `sit-talk`, `talk`, `walk`, `run`, or a body of the
  * crowd, baked once and held still (`still:cheer`; `far:cheer` its light body).
@@ -16,10 +16,12 @@ import {fileURLToPath} from 'node:url'
 import sharp from 'sharp'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
-export const IDLES = ['weight', 'hip', 'loose', 'talk', 'crossed', 'pockets', 'behind', 'phone', 'paper', 'count', 'bounce', 'drum', 'camera', 'watch', 'point']
+export const IDLES = ['weight', 'hip', 'loose', 'talk', 'crossed', 'pockets', 'behind', 'phone', 'paper', 'count', 'bounce', 'drum', 'camera', 'watch', 'point', 'smoke', 'beer']
 export const GESTURES = ['open', 'point', 'shoulder', 'ruffle', 'wave', 'lift', 'thumb', 'cheer', 'nod', 'laugh', 'shrug', 'give', 'scarfOn', 'hug', 'hold', 'held', 'carryKid', 'play', 'kick']
 const HEIGHT = {boy: 1.3, girl: 1.28, teen: 1.72, father: 1.8, father_heavy: 1.8, mother: 1.66, mother_heavy: 1.64, grandfather: 1.74, grandmother: 1.6}
 export const SETS = {
+  players: ['pl-winger', 'pl-keeper', 'pl-stopper', 'bb-guard', 'bb-centre', 'bb-forward', 'bb-shooter'].map(own => ({own, cast: 'father', height: 1.8})),
+  near: [['father', 1.8, .3], ['mother', 1.66, 0], ['grandfather', 1.74, .8]].map(([cast, height, phase]) => ({cast, height, phase})),
   bodies: Object.entries(HEIGHT).map(([cast, height]) => ({cast, height, child: cast === 'boy' || cast === 'girl'})),
   canon: [['father', 'look-hta-kobi', 1.82], ['mother', 'look-hta-rachel', 1.64], ['grandfather', 'look-hta-kiosk', 1.74], ['grandmother', 'look-hta-neighbour', 1.6], ['boy', 'look-hta-pogi-8', 1.3, true], ['teen', 'look-hta-amit', 1.75], ['father', 'look-hta-efi', 1.8], ['mother', 'look-hta-keren', 1.66], ['teen', 'look-hta-ofir', 1.7]].map(([cast, look, height, child]) => ({cast, look, height, child})),
 }

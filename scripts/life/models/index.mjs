@@ -53,7 +53,7 @@ const rows = [...fam].map(([id, t]) => {
   else if (id.startsWith('assets/jersey/')) { kind = 'person'; tags = ['shirt', 'jersey', 'kit', ...name.split('-').filter(w => !/^\d/.test(w))]; source = 'cloth simulated in Blender in this repository (scripts/kits/jersey), the shirt the kit book dresses' }
   else if (id.startsWith('assets/clips/')) { kind = 'movement'; tags = ['animation', 'clips', 'walk', 'run', 'cheer', 'sit', 'talk']; source = 'public/life/assets/manifest.json' }
   else { const c = cur.other[id]; tags = split(c?.tags); club = c?.club ?? null; town = c?.town ?? null; from = c?.from ?? null; to = c?.to ?? null; use = c?.use ?? ''
-    kind = /bloomfield|ussishkin|ground\/|games\/(terrace|crowd|gate)/.test(id) ? 'ground' : /rooms|models\/home/.test(id) ? 'room' : /pets|fauna/.test(id) ? 'animal' : dir === 'games' ? 'game' : dir === 'products' ? 'prop' : 'street'; if (c?.source) source = c.source }
+    kind = /bloomfield|ussishkin|leoforos|goumas|karaiskakis|ground\/|games\/(terrace|crowd|gate)/.test(id) ? 'ground' : /rooms|models\/home/.test(id) ? 'room' : /pets|fauna/.test(id) ? 'animal' : dir === 'games' ? 'game' : dir === 'products' ? 'prop' : 'street'; if (c?.source) source = c.source }
   // some are never named one by one: a list chooses them (a year's cars, a decade's looks, a street's scans)
   const by = kind === 'vehicle' ? 'lib/life/rush-render/look/fleet.ts' : /^look-/.test(name) ? 'lib/life/hood/looks.ts' : dir === 'scans' ? 'lib/life/rush-render/look/scans.ts' : null
   const used = dir === 'games' ? usedIn(name, main).filter(x => x.startsWith('lib/life/rush-render/')) : [...new Set([...usedIn(name, main), ...(by ? [by] : [])])].sort()

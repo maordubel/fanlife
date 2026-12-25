@@ -58,7 +58,10 @@ Two aerial photographs of the ground before the rebuild (one from the east, one 
 | Scoreboard | behind the halfway line of the east stand in every year before the rebuild | owner; both aerials | high |
 | Pitch fence | mesh round the grass until the works of 2000–2002 | he.wikipedia (its removal) | high |
 | Terraces | bare cream concrete with red edges before the seats | street and terrace pictures; the capacity table | medium |
-| Seats' colours | pale grey-blue in most of the bowl, a dark navy front band on the east, a royal blue block in the middle of the west (read off a faded photograph, so the shade is approximate) | the aerials | medium |
+| Seats' colours | grey-blue all round, the east's front rows too (the navy band read off the faded aerial is shadow); royal blue rows low on the west, purple above them in the middle | a ten-second walk round the grass, about 2010; the aerials | high |
+| Boards | eight on the east rim right of the scoreboard and one left of it, thirteen along the north rim, a twelve-panel fascia along the south rim, two loose ones at the south-west wall; about 5.8 m wide each | the walk, by bearing from the players' way out | high (places); south words inferred |
+| Boards before the seats | places from the old terrace picture | painted, not a photograph | low |
+| Behind the rim | the police building and its red mast north-east; a pale block, an ochre one and a round dark tower south-west | the walk (bearings); distances estimated | high (bearing), low (distance) |
 | Gate doors | orange until 1989, red from 1990 | **a guess**: one 1980s-looking picture has orange doors, the others red | low |
 | Queue rails | white until 1999, red from 2000 | **a guess** | low |
 

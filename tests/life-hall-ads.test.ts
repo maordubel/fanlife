@@ -62,7 +62,7 @@ describe('our own products', () => {
     for (const p of PRODUCTS) { expect(p.slogan.length * p.line.length, p.id).toBeGreaterThan(0); expect(p.models.length, p.id).toBeGreaterThan(0)
       for (const m of p.models) { const f = `public/life/products/${m}`; expect(existsSync(f + '.glb') && existsSync(f + '-m.glb'), m).toBe(true); expect(readFileSync(f + '-m.glb').length).toBeLessThanOrEqual(readFileSync(f + '.glb').length); expect(readFileSync(f + '.glb').length, m).toBeLessThan(130_000) } }
   })
-  it('the cigarettes and the beer are never for the boy', () => {
-    expect(PRODUCTS.filter(p => p.adults).map(p => p.id)).toEqual(['mavro', 'sunny']); expect(forTheBoy().some(p => /cigar|beer/.test(p.kind))).toBe(false)
+  it('the cigarettes and the beer are not for him before sixteen', () => {
+    expect(PRODUCTS.filter(p => p.adults).map(p => p.id)).toEqual(['mavro', 'sunny']); for (const age of [undefined, 6, 15]) expect(forTheBoy(age).some(p => /cigar|beer/.test(p.kind)), String(age)).toBe(false); expect(forTheBoy(16).length).toBe(PRODUCTS.length)
   })
 })

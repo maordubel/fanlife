@@ -25,6 +25,7 @@ import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js'
 import {SMAAPass} from 'three/examples/jsm/postprocessing/SMAAPass.js'
 import {phoneEdges, restore, shed} from './look/edges'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import type {RivalId} from '@/lib/life/hood/rivals/ground'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
 import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
@@ -140,6 +141,7 @@ export type View = {hall?: import('../hood/places/hallStory').HallFrame; cam: 'c
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
     /** the thing a match scene has him hold up (the scarf, a flag, the card), raised now or at our goal (rush-render/held.ts) */ hold?: Held | null
+    /** he smokes, and he is outdoors: left standing a while, he lights one (story/habits.ts) */ smokes?: boolean
     /** the end goes up in song with him as he holds his thing up (story/matchday-scenes.ts → surgeNow) */ surge?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
@@ -271,7 +273,7 @@ let addGen = 0
 
 /** what the yard's other boys wear: nobody's colours */
 const BOYS = ['#5c7480', '#8a8478', '#4f5b52', '#6d5a66'] as const
-export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the rival's ground tonight is played at */ awayAt?: () => RivalId | null; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -549,13 +551,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
       const lamp = new THREE.Mesh(box, keep(new THREE.MeshBasicMaterial({color: C('#eaf2ff').multiplyScalar(night ? 7 : 1.5), toneMapped: false, fog: false}))); lamp.scale.set(12, 6, 1.2); lamp.position.set(x, 84, zz); lamp.lookAt(0, 0, 0); stad.add(lamp)
       if (night) { const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#dfe9ff').multiplyScalar(1.4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false}))); halo.scale.set(70, 70, 1); halo.position.set(x, 84, zz); stad.add(halo); towers.push(halo) }
     }
-    // (old Bloomfield has its own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
+    // (old Bloomfield and Leoforos have their own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
     if (inside) {
-      if (!(level.hood?.city?.district.club === 'hapoel-tel-aviv' && READY.stand && oldBloomfield(level.hood.year ?? 1990))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
+      if (!(READY.stand && (level.hood?.city?.district.club === 'panathinaikos' || (level.hood?.city?.district.club === 'hapoel-tel-aviv' && oldBloomfield(level.hood.year ?? 1990))))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
-      standDress = dressStand({eye: cam, lit: () => day?.light.lit ?? 1, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
+      standDress = dressStand({eye: cam, lit: () => day?.light.lit ?? 1, quiet: () => groundQuiet, hide: () => terraceHide, peopled: how => { peopled = how }, field:matchField, standView:o.standView, awayAt:o.awayAt, brought:o.broughtTo, pilotClub: pilotCity ? cityClub : undefined, calendar: o.terraceCalendar?.() != null ? o.terraceCalendar : pilotCity ? () => level.hood?.year ?? 1988 : undefined, support: o.terraceCue, reduced, scene, plan: inside, skin, lite, night, rnd: standRnd, keep, std, floor: standFloor, banned: h => bannedColour(h, skin)})
       // the match on the pitch (pitchPlay.ts): twenty-two shapes in two colours and a ball, played from the night's timeline
       { const ours = bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, lum = (h: string) => { const c = C(h); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 }
         const theirs = lum(ours) > 0.5 ? '#23252b' : '#efe9dc'
@@ -1340,6 +1342,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   // getting on and off (hood/riding.ts MOUNT): how far he is on it (0 beside … 1 on), how fast he rides (0 … 1, up on the
   // pedals), and where the bicycle stands from the sim's point, which is his feet: it goes under him, then the two drift back
   // onto the point as they ride. `parked` is where he left it: it waits there
+  /** how long he has stood still outdoors */ let heroStood = 0
   let mountK = 0, fastK = 0, riding = false, parked = false
   const bikeOff = {x: 0, z: 0}
   const besideHim = () => besideAt(mountK) * bikeSize()
@@ -2237,11 +2240,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           // our goal at the ground: the whole end goes up and he goes up with it, the scarf over his head (matchday audit 18.12.2026)
           // a match scene's thing held up (rule life-matchday-day A): the card down the row, the song he leads, the whistle, the arrival;
           // the flag and the card are drawn in his hand (held.ts), the scarf is his own
+          heroStood = sp < 0.15 && !sim.ride && mountK <= 0 && !view.hood?.talk ? heroStood + dt : 0
+          const lit = !!view.hood?.smokes && heroStood > 8
           const hp = holdPose({roarK, raise: !!view.hood?.raise || surge.on, slow: sp < 0.6, stand: !!standDress, ride: !!sim.ride || mountK > 0})
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
-          else pose(hero, {cycle: mountK > 0 ? onBike() : null, speed: sim.ride || mountK > 0 ? 0 : sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: mountK > 0 ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null}, t, dt)
+          else pose(hero, {cycle: mountK > 0 ? onBike() : null, speed: sim.ride || mountK > 0 ? 0 : sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: mountK > 0 ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null, ...(lit ? {idle: 'smoke' as const} : {})}, t, dt)
         }
       }
       else pose(hero, {speed: sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.9 : tired ? 0.7 : Math.min(sp / 9, 0.5), panting: tired, stumble: sim.stagger > 0.5, lean: sim.sprinting ? 0.1 : 0, carry: carrying, crouch: level.place === 'yard' && !sim.sprinting ? 0.55 : 0}, t, dt)

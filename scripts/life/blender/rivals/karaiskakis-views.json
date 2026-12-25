@@ -1,0 +1,8 @@
+{
+ "own": {"pos": [-81.7, 7.8, 2], "yaw": 1.5708, "pitch": -0.02, "f": 0.62, "view": "ultras", "year": 2010},
+ "seat": {"pos": [2, 7.8, 62], "yaw": 0, "pitch": 0.02, "f": 0.62, "view": "family", "year": 2010},
+ "gate7": {"pos": [30, 1.8, 0], "yaw": -1.5708, "pitch": 0.1, "f": 0.75, "view": "family", "year": 2010},
+ "air": {"pos": [120, 90, 130], "yaw": -0.76, "pitch": -0.45, "f": 0.9, "view": "family", "year": 2010},
+ "away": {"pos": [81.7, 7.8, 2], "yaw": -1.5708, "pitch": -0.03, "f": 0.62, "view": "visitors", "year": 2010},
+ "away-side": {"pos": [40, 9, -20], "yaw": 1.9, "pitch": -0.1, "f": 0.6, "view": "visitors", "year": 2010}
+}

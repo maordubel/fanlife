@@ -10,3 +10,9 @@ Source: GOLD `02_CHARACTER_BIBLE.md` (57 dossiers), `19_CAST_DIRECTION.md`, and 
 - Documented real people (Michel, Omer Hermesh, Shachor, Shalom Tikva, Shavit Elimelech, Shaul Eisenberg, Eli Tabib, Ofer Yannay) get no body, no meeting and no invented line: public record only. Superseded 17.12.2026 (rule life-restoration-cast): the owner cancelled the exclusion of real people; on THE WORKER's club they stand in the street and speak THE WORKER's lines (Shachor, Omer Hermesh, Michel as the organiser), and the one meeting is now followed by the person's dramas.
 - Ilan's and Batya's own beats are home scenes (`ilan-broadcast` before 2000, `batya-pot` around 2019).
 - The FAN LIFE clerk explains the two editions ("That one is a physical product") only where the real shop is open (18+); under 18 it is "This one lives in your game".
+
+**The players** (owner, 25.12.2026: "שחקני כדורגל צריכים להיות מחוטבים יותר, שחקני כדורסל צריכים להיות גבוהים יותר, וחלקם שחורי עור"). Seven invented
+people of the cast book play or played: `pl-` for football, `bb-` for basketball, with a local name at every club. Their bodies are trained
+(`fitCast.ts`, `cast:<id>`): chest and thighs up, waist down. Basketball stands above the street (1.86 to 2.13 m, the head not growing with the height),
+and two of its players are Black men who came from America, each with a life of his own beyond the court. None of them is, or hints at, a real player.
+Look at them: `node scripts/life/pose/bench.mjs <out> own --set players --view full`.

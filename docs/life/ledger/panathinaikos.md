@@ -6,7 +6,7 @@
 
 | nodes | implemented | mapped | blocked | walked by a seeded life | with a mini-game | conversations (dramas) | no question |
 |---|---|---|---|---|---|---|---|
-| 386 | 386 | 0 | 0 | 352 | 386 | 99 | 0 |
+| 386 | 386 | 0 | 0 | 352 | 386 | 107 | 0 |
 
 **Matchday nodes by decade** (the calendar year of his age on this track; a station carries its own night's year; a written chapter's real night is the Fitter's, not this): 1980s 23 · 1990s 25 · 2000s 18 · 2010s 7 · 2020s 2 · undated 3.
 
@@ -18,7 +18,7 @@
 **Across every club** (details in `ledger.json`)
 
 - **Dangling reads** (a flag read, set by nothing): 0
-- **Dead flags** (set, read by nothing in the data or the code): 0
+- **Dead flags** (set, read by nothing in the data or the code): 7
 - **Missions with no hook line** (no `.offer`): 0
 - **Missions with on-screen lines with no words:** 0
 - **Acts referenced but not registered:** 0
@@ -40,7 +40,7 @@
 | 5 | `m02-left-foot` | small-job | 6 (1984) | pitch | mate | story/script/cards.ts | “We’re a goal down. Drop your shoulder, wait, then thread it to me.” | thread<br>shoot<br>wall [penalty-wall] | Chalk posts, one clean pass. The yard keeps a list of these.<br>keeps: yard-chalk<br>flags: script:F07:trial-invite, script:OPEN:amit-clue, bio:lean:yard, script:OPEN:hall-invite, bio:lean:hall | bio-hall, bio-yard, civic-leaflet, draw-jackets-cup, hall-the-door, kit-bag … | bio-hall, bio-yard, civic-leaflet, draw-jackets-cup, hall-the-door, kit-bag … (9) | **implemented** · walked |
 | 6 | `old-photo` | small-job | 6 (1984) | home | dad | story/childhood.ts | “There’s a photo on the shelf by the door. Have a look, then ask me.” | look [who-was-there] | A small boy on big shoulders, outside the same gate.<br>flags: story:saw-photo | — | code:closet.ts, code:coverage.ts, code:workerArt.ts | **implemented** · walked |
 | 7 | `kickabout` | standing | 6 (1984) | pitch | mate | story/childhood.ts | “We’re one short at the pitch. We’re always one short.” | play [street-football] (timed)<br>bring-all [street-football] (timed) | Dark before anyone admits it is. | — | code:actions.ts, code:door.ts, code:remember.ts, code:workerArt.ts | **implemented** · walked |
-| 8 | `papers` | standing | 6 (1984) | kiosk | kiosk | story/childhood.ts | “Nose off my glass, sir. No coins? Then take the papers round before the street wakes up.” | round [four-journeys] (timed)<br>counter [late-shift] (carry) | Ink on your fingers and something in your pocket. | — | code:actions.ts, code:activities.ts, code:coverage.ts, code:district.ts, code:gigs.ts, code:leoforosOutside.ts … (11) | **implemented** · walked |
+| 8 | `papers` | standing | 6 (1984) | kiosk | kiosk | story/childhood.ts | “Nose off my glass, sir. No coins? Then take the papers round before the street wakes up.” | round [four-journeys] (timed)<br>counter [late-shift] (carry) | Ink on your fingers and something in your pocket. | — | code:actions.ts, code:activities.ts, code:coverage.ts, code:district.ts, code:gigs.ts, code:restore.ts … (10) | **implemented** · walked |
 | 9 | `six-short` | chapter | 7 (1985) | kiosk | kiosk | story/childhood.ts<br>episode S1E2, template bottle-run | “That shirt in the window? Twenty. You have fourteen, I’ve seen you count. I can find you a morning’s work.” | crates [crate-shift] (carry)<br>car [cuff-roll] (timed)<br>bottles [crate-shift] (timed) | You wear it to bed. Nobody tells you not to.<br>keeps: shirt<br>flags: story:shirt, story:owes-kiosk | the-way-in, pay-back | code:entry.ts, code:film.ts, code:flowRef.ts, code:moments.ts, code:remember.ts, code:reveal.ts … (11) | **implemented** · walked |
 | 10 | `f01-drawer` | shared | 7 (1985) | home | dad (dad) | story/script/chapters.ts<br>F01-S1, F01-S2, F01-S3 | “This drawer has decided today is not the day. Give us a hand?” | pull<br>spoon [drawer-pull]<br>play [first-touch] | A thing from before you were born. Not yours. Yours to remember.<br>keeps: drawer-memory, drawer-drawing<br>flags: script:F01:asked, script:F01:held, script:F01:place, bio:lean:family, promise:show-again, bio:lean:maker | bio-family, bio-maker, crowd-sings-late, display-one-letter, f02-colour, home-red-wall … | bio-family, bio-maker, code:cards.ts, code:chapters.ts, code:entry.ts, code:remember.ts … (16) | **implemented** · walked |
 | 11 | `f02-colour` | shared | 7 (1985) | home | dad (dad) | story/script/chapters.ts<br>F02-S1, F02-S2, F02-S3 | “It’s cold out. There’s a scarf on the chair.” | wear [lost-scarf]<br>carry [keepsake-give]<br>leave [sticker-triangle] | Nobody asked you to choose. You chose.<br>keeps: the-colour<br>flags: promise:show-again, script:F02:met, bio:lean:yard, script:F02:sentence, script:F02:told, bio:lean:family | bio-family, bio-yard, draw-jackets-cup, f03-window, home-red-wall, home-the-seat … | bio-family, bio-yard, code:actions.ts, code:cards.ts, code:chapters.ts, code:entry.ts … (14) | **implemented** · walked |

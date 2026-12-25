@@ -45,6 +45,21 @@ float coLine(float d, float h) { float w = max(fwidth(d), .0006); return 1. - sm
 float coStep(float e, float x) { float w = max(fwidth(x), .0006); return smoothstep(e - w, e + w, x); }
 float coBars(float x, float p, float h) { float d = abs(fract(x / p) - .5) * p, w = max(fwidth(x), .0006); return mix(1. - smoothstep(h * .5 - w * .5, h * .5 + w * .5, d), h / p, smoothstep(p * .4, p * 1.2, w)); }
 vec2 coHash(vec2 p) { p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
+/** a block numeral, seven bars of cloth: 0 … 9 */
+float coDig(vec2 p, float n) {
+  float w = .16, a = abs(p.x), h = 0.;                   // p: x −.5 … .5, y −.8 … .8
+  #define coBar(X, Y, LX, LY) (step(abs(p.x - X), LX) * step(abs(p.y - Y), LY))
+  float A1 = step(.5, abs(n - 1.)) * step(.5, abs(n - 4.)), G = step(.5, abs(n - 1.)) * step(.5, abs(n - 7.)) * step(.5, n), D = A1 * step(.5, abs(n - 7.));
+  float F = step(.5, abs(n - 1.)) * step(.5, abs(n - 2.)) * step(.5, abs(n - 3.)) * step(.5, abs(n - 7.)), E = mod(n, 2.) < .5 ? step(.5, abs(n - 4.)) : 0.;
+  float T = step(.5, abs(n - 5.)) * step(.5, abs(n - 6.)), R = step(.5, abs(n - 2.));
+  h = max(h, A1 * coBar(0., .8, .5, w)); h = max(h, G * coBar(0., 0., .5, w)); h = max(h, D * coBar(0., -.8, .5, w));
+  h = max(h, F * coBar(-.5, .4, w, .56)); h = max(h, T * coBar(.5, .4, w, .56)); h = max(h, E * coBar(-.5, -.4, w, .56)); return max(h, R * coBar(.5, -.4, w, .56));
+}
+/** the number, z metres high in half: one numeral in the middle, or two side by side */
+float coNum(float x, float y, float n, float z) {
+  if (n < .5 || abs(y) > z * 1.2) return 0.; vec2 p = vec2(x, y) / z;
+  if (n < 9.5) return coDig(p, n); return max(coDig(p + vec2(.76, 0.), floor(n / 10.)), coDig(p - vec2(.76, 0.), mod(n, 10.)));
+}
 vec3 coTop(vec4 c, float cut, float neck) {
   vec3 A = coA, B = coB, C = coC, o = A;
   float x = c.x, y = c.y, s = c.w, front = step(0., c.z), ax = abs(x), sleeve = smoothstep(.08, .16, s);
@@ -91,7 +106,13 @@ vec3 coTop(vec4 c, float cut, float neck) {
     seam += mid * coLine(y - .15, .0028) * step(abs(ax - .1), .055) + mid * coLine(t - .2, .002) * step(abs(x - .095), .04) + coLine(s - .95, .004); }
   else if (cut < 15.5) { float sh = max(sleeve, coStep(0., .035 + ax * .42 - t)); o = mix(A, B, sh * step(.001, distance(A, B))); o = mix(o, A, max(cuff, coLine(t - .0, .012))); seam = coLine(sh - .5, .2) * .25; }
   else if (cut < 16.5) { float bibx = coStep(0., .148 - ax + smoothstep(.12, .0, t) * -.03), w = (1. - sleeve) * bibx * coStep(.05, y); w *= 1. - mid * coStep(0., .12 - t - ax * 1.6); o = mix(A, B, w); float ed = w * (coLine(.148 - ax, .009) + coLine(y - .055, .007)); o = mix(o, C, clamp(ed, 0., 1.)); vec2 b = vec2(x, t - (front > .5 ? .24 : .26)); float r = length(b); o = mix(o, C, w * coLine(r - .062, .006)); o = mix(o, C, w * coLine(b.y - .02, .006) * step(abs(b.x), .042)); o = mix(o, C, w * coLine(b.y + .012, .012) * step(abs(b.x), .042)); }
-  else { float g = .5 + .5 * sin(y * 37. + x * 19.) * sin(x * 31. - y * 11.); o = A * (.94 + .12 * g); vec2 b = vec2(x, t - .225); float r = length(b); float pr = mid * (coLine(r - .066, .008) + (1. - coStep(.044, r)) * step(.35, coHash(floor(b * 90.)).x)); o = mix(o, B, clamp(pr, 0., 1.) * .72); }
+  else if (cut < 17.5) { float g = .5 + .5 * sin(y * 37. + x * 19.) * sin(x * 31. - y * 11.); o = A * (.94 + .12 * g); vec2 b = vec2(x, t - .225); float r = length(b); float pr = mid * (coLine(r - .066, .008) + (1. - coStep(.044, r)) * step(.35, coHash(floor(b * 90.)).x)); o = mix(o, B, clamp(pr, 0., 1.) * .72); }
+  else {                                                 // a basketball vest over a tee: cut-away arms, a scooped neck, two pipings, the number
+    float hole = ax - .148 - smoothstep(.2, .3, t) * .045 + smoothstep(.1, .0, t) * .02, scoop = t - (front > .5 ? .105 : .045) + ax * ax * 6.;
+    float vst = (1. - sleeve) * (1. - coStep(0., hole)) * coStep(0., scoop); o = mix(C, A, vst);
+    float ed = (1. - sleeve) * clamp(coLine(hole + .008, .0075) * coStep(-.004, scoop) + coLine(scoop - .008, .0075) * (1. - coStep(0., hole)), 0., 1.); o = mix(o, B, ed);
+    o = mix(o, B, vst * coLine(y - .03, .006)); seam = (1. - sleeve) * coLine(c.z, .0014) * .5 + coLine(s - .3, .003) * sleeve * .5;
+    float w = coNum((c.z < 0. ? -x : x), y - (neck - (front > .5 ? .27 : .235)), floor(coP.z * 100. + .5), front > .5 ? .062 : .095); o = mix(o, B, w * vst); }
   o = mix(o, o * .52, clamp(seam, 0., 1.) * .8); o = mix(o, min(o * 1.7 + .1, vec3(.92)), clamp(hi, 0., 1.) * .75);
   return o;
 }
@@ -122,14 +143,14 @@ vec3 coLeg(vec4 c, float cut) {
   o = mix(o, o * .55, clamp(seam, 0., 1.) * .7); return mix(o, min(o * 1.5 + .06, vec3(.9)), clamp(hi, 0., 1.) * .6);
 }
 `
-type Cut = {kind: 'top'; cut: TopCut; a: string; b: string; c: string; neck: number; /** the store's picture over it (life/store/prints.ts) */ print?: {body: THREE.Texture; arm: THREE.Texture}; /** under a skirt: the top gives way to it below this height (metres of a grown man, from its hem) */ under?: number; /** its own sleeve ends here (0 … 1 of the arm): a longer one is worn over it; under zero: only the sleeve is there, from this far down */ arm?: number} | {kind: 'leg'; cut: BottomCut; a: string; b: string; /** shorts end here (metres of a grown man, from the sole) */ knee: number; /** the shirt's hem falls from here (his hip) */ hip?: number; /** under a loose shirt: the trousers end here, so their waist never comes through it */ waist?: number}
+type Cut = {kind: 'top'; cut: TopCut; a: string; b: string; c: string; /** the vest's number */ no?: number; neck: number; /** the store's picture over it (life/store/prints.ts) */ print?: {body: THREE.Texture; arm: THREE.Texture}; /** under a skirt: the top gives way to it below this height (metres of a grown man, from its hem) */ under?: number; /** its own sleeve ends here (0 … 1 of the arm): a longer one is worn over it; under zero: only the sleeve is there, from this far down */ arm?: number} | {kind: 'leg'; cut: BottomCut; a: string; b: string; /** shorts end here (metres of a grown man, from the sole) */ knee: number; /** the shirt's hem falls from here (his hip) */ hip?: number; /** under a loose shirt: the trousers end here, so their waist never comes through it */ waist?: number}
 /** what gives way where two garments meet: the trousers under a hem, a blouse under a skirt. It is drawn that far behind where it
  *  stands, so in no stride does the cloth beneath come through the cloth over it and tear its edge */
 const BEHIND = 0.04
 /** the cut goes on a material: the asset's own shading stays under it as folds, its own colour does not */
 export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
   const soft = (hex: string) => { const k = new THREE.Color(hex); k.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); return k }
-  const u = {coA: {value: soft(c.a)}, coB: {value: soft(c.b)}, coC: {value: soft(c.kind === 'top' ? c.c : c.b)}, coP: {value: c.kind === 'top' ? new THREE.Vector4(TOP_CUTS.indexOf(c.cut), c.neck, 0, c.arm ?? 0) : new THREE.Vector4(BOTTOM_CUTS.indexOf(c.cut), c.waist ?? 0, 1, c.knee)}}
+  const u = {coA: {value: soft(c.a)}, coB: {value: soft(c.b)}, coC: {value: soft(c.kind === 'top' ? c.c : c.b)}, coP: {value: c.kind === 'top' ? new THREE.Vector4(TOP_CUTS.indexOf(c.cut), c.neck, (c.no ?? 0) / 100, c.arm ?? 0) : new THREE.Vector4(BOTTOM_CUTS.indexOf(c.cut), c.waist ?? 0, 1, c.knee)}}
   // the height the other garment ends at, and which side of it gives way (trousers above, a blouse below)
   const over = c.kind === 'leg' ? c.hip : c.under, give = {value: new THREE.Vector3(over ?? 0, over === undefined ? 0 : c.kind === 'leg' ? 1 : -1, BEHIND)}
   const print = c.kind === 'top' ? c.print : undefined
@@ -152,5 +173,5 @@ export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
       diffuseColor.rgb *= coP.z > .5 ? coLeg(vCoat, coP.x) : ${print ? 'coPrint(vCoat, coP.y)' : 'coTop(vCoat, coP.x, coP.y)'};
       if (coP.z > .5 && coP.w > 0.) diffuseColor.rgb *= 1. - .35 * coLine(vCoat.y - coP.w - .022, .0018);`)
   }
-  m.customProgramCacheKey = () => key + (print ? '-life-coat-print-1' : '-life-coat-6')
+  m.customProgramCacheKey = () => key + (print ? '-life-coat-print-1' : '-life-coat-7')
 }
