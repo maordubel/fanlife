@@ -14,7 +14,7 @@
 @keyframes mOpen { from { opacity: 0; } to { opacity: 1; } }
 .view { position: absolute; inset: 0; touch-action: none; cursor: grab; animation: mLand .6s var(--m-ease) both; transform-origin: 50% 45%; }
 .view:active { cursor: grabbing; }
-@keyframes mLand { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes mLand { from { transform: scale(1.06); filter: blur(2px); } to { transform: none; filter: none; } }
 .map[data-desk='true'] .view { inset-inline-end: 380px; }
 .svg { display: block; }
 /* the real city past the playable district (rule life-full-city): drawn quieter, and drawn fast */
