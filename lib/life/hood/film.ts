@@ -449,7 +449,7 @@ const clearTo = (c: FilmCam, p: V, y = 1, margin = 1.4): FilmCam => ({...c, near
 const acOut = (g: Geo, n = 1.5) => (g.door ? add(g.door, g.out, -n) : g.H)
 /** up the street from the pavement outside his door (not from his room) */
 const acUp = (g: Geo) => unit(acOut(g), g.T ?? add(acOut(g), g.u, 10), g.u)
-const AC_DOOR: Shot = {dur: 3.2, lens: 'long', cue: 'click', fx: {grade: 'super8'}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.d, mix(-1.25, -0.95, ease(k))), g.r, 0.38), mix(1.0, 1.05, k), g.K, mix(1.55, 1.48, ease(k)), g.tall ? 44 : 36), near: 0.2},
+const AC_DOOR: Shot = {dur: 3.2, lens: 'long', cue: 'click', fx: {grade: 'super8'}, at: (k, g) => ({cam: {...cam(add(add(g.H, g.d, mix(-1.25, -0.95, ease(k))), g.r, g.tall ? 0.6 : 0.38), mix(1.0, 1.05, k), g.K, mix(1.55, 1.48, ease(k)), g.tall ? 44 : 36), near: 0.2},
   hero: stand(g.H, face(g.H, g.K), {mood: 'smile', lookDown: -0.4}), other: stand(g.K, face(g.K, g.H), {mood: k < 0.4 ? 'warm' : 'smile', gesture: k > 0.35 ? 'wave' : null, lookDown: 0.3})})}
 const AC_STREET: Shot = {dur: 3.6, lens: 'long', cue: 'crowd', fx: {grade: 'raw'}, at: (k, g) => { const e = ease(Math.min(1, k * 1.5)), D = acOut(g, mix(0.1, 1.5, e)), U = acUp(g), f = k < 0.62 ? face(g.door ?? g.H, D) : face({x: 0, z: 0}, U)
   return {cam: clearTo(cam(add(add(acOut(g), U, mix(5.0, 4.2, ease(k))), g.out, -0.4), 1.35, add(D, U, 0.3), 1.0, g.tall ? 46 : 38), D), hero: stand(D, f, {speed: k < 0.6 ? 1.6 : 0, mood: k < 0.6 ? 'laugh' : 'surprised', lookDown: k < 0.6 ? 0 : -0.35, joy: 1}), other: none(g)} }}
@@ -515,7 +515,7 @@ export const BRIDGE_MAX = 8, BRIDGE_SHOT_MAX = 2.9
 /** an ACT opener is the one long transition (owner, 15.12.2026: the player lives the film): up to 18 s, the film hands him the stick in its last shot */
 export const ACT_IDS: readonly BridgeId[] = ['act-child'], ACT_MAX = 32, ACT_SHOT_MAX = 6
 /** a paper film is one move of one lens, and has room for the print he leaves and the one he goes into */
-export const PAPER_MAX = 12
+export const PAPER_MAX = 13
 /** the words of a bridge's title insert (filled with age, year, town or nothing: never with a result) */
 export const bridgeTitle = (id: BridgeId): string | null => BRIDGES[id].title ?? null
 /** which bridge an age jump is: the paper film of that age, when it is true of this life; else, where he still has it, the
@@ -523,6 +523,13 @@ export const bridgeTitle = (id: BridgeId): string | null => BRIDGES[id].title ??
 export const SCARF_AGES: readonly number[] = [24, 46]
 export const bridgeForAge = (from: number, to: number, hasScarf: boolean, has?: (what: 'expecting' | 'child') => boolean): BridgeId | null => { if (to <= from) return null
   const p = paperFor(to, has); return p ? `paper-${p}` : hasScarf && SCARF_AGES.some(a => from < a && to >= a) ? 'same-scarf' : 'age-jump' }
+/** what a life holds of the films that need a child: his own on the way, his own. He may have said "No. Us is enough" or
+ *  stand godfather (story/drama/love.ts → love:kids): the little one of his grown chapters is somebody else's, and no film shows him one */
+export const bridgeHolds = (st: {done: readonly string[]; flags: Readonly<Record<string, unknown>>}, to: number) => (what: 'expecting' | 'child'): boolean => {
+  const kids = st.flags['love:kids'], news = st.done.includes('the-news') || !!st.flags['story:expecting']; if (kids === 'none' || kids === 'godchild') return false
+  return what === 'expecting' ? news : st.done.includes('their-first') || (news && to > 31) }
+/** the two years of an age film, as his chapter cards say them: a year a card holds back is his age here, on both prints */
+export const bridgeYears = (from: number, to: number, plate: (age: number) => number | null): {from: string; to: string} => { const a = plate(from), b = plate(to), ok = a !== null && b !== null && a < b; return {from: String(ok ? a : from), to: String(ok ? b : to)} }
 /** which bridge a new day is: into a matchday, or out of one when last night's paper is waiting */
 export const bridgeForDay = (prev: number, now: number, paper: boolean): BridgeId | null => now === prev ? null : now === 6 ? 'matchday-morning' : prev === 6 && paper ? 'morning-after' : 'new-day'
 /** the walk home after a night LIVED TO THE WHISTLE; null until then (the picture of the walk is itself the result) */

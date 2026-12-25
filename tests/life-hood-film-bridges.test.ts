@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
-import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeTitle, decadeOf, filmCues, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, decadeOf, filmCues, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {PAPER_IDS} from '@/lib/life/hood/paper/films'
 import {hoodWord} from '@/lib/life/hood/words'
 import {initialShell, reduce, type Shell} from '@/lib/life/hood/shell'
@@ -108,6 +108,14 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     expect(bridgeForAge(23, 24, true)).toBe('same-scarf'); expect(bridgeForAge(23, 24, false)).toBe('age-jump'); expect(bridgeForAge(43, 46, true)).toBe('same-scarf')
     // a life with no child in it is not shown one
     expect(bridgeForAge(31, 48, true, () => true)).toBe('paper-two-passports'); expect(bridgeForAge(31, 48, true, () => false)).toBe('same-scarf'); expect(bridgeForAge(37, 38, false, () => false)).toBe('age-jump')
+    // … nor one who said "No. Us is enough", or stands godfather, though every life lives the chapter of the news
+    const life = (kids: string | undefined, done: string[]) => ({done, flags: kids ? {'love:kids': kids} : {}})
+    for (const [to, film] of [[31, 'napkin'], [38, 'pencil-door'], [40, 'ten-slow'], [43, 'double-knot'], [48, 'two-passports']] as const) {
+      for (const no of ['none', 'godchild']) expect(bridgeForAge(to - 1, to, false, bridgeHolds(life(no, ['the-news', 'their-first']), to)), `${no} ${to}`).toBe('age-jump')
+      expect(bridgeForAge(to - 1, to, false, bridgeHolds(life(undefined, ['the-news']), to))).toBe(`paper-${film}`); expect(bridgeForAge(to - 1, to, false, bridgeHolds(life(undefined, []), to))).toBe('age-jump') }
+    // the two years on the prints are the chapter cards' own: one a card holds back is his age, on both, and time never runs back
+    const plate = (held: number[]) => (a: number) => (held.includes(a) ? null : 1978 + a)
+    expect(bridgeYears(13, 14, plate([]))).toEqual({from: '1991', to: '1992'}); expect(bridgeYears(13, 14, plate([14]))).toEqual({from: '13', to: '14'}); expect(bridgeYears(13, 14, plate([13]))).toEqual({from: '13', to: '14'})
     // six is where the life begins: its film stands before Act One, never as an age jump
     expect(bridgeForAge(5, 6, false)).toBe('age-jump')
     expect(bridgeForAge(8, 8, true)).toBeNull()

@@ -33,7 +33,7 @@ export type Thing = {
 } & ({k: 'art'; art: Art} | {k: 'print'; src: typeof PRINTS[number]} | {k: 'cut'; src: typeof CUTS[number]} | {k: 'say'; key: string} | {k: 'pen'; key: string} | {k: 'drawn'; d: Drawn; n?: number; v?: string})
 /** a wash over the whole picture: the photographer's flash, a dark, the blue of a screen */
 export type Wash = {at: number; dur: number; kind: 'flash' | 'dark' | 'blue' | 'black'; a: number; /** how it goes: in and out, or in and held to the end of the beat */ hold?: boolean}
-export type Beat = {dur: number; /** where it lies from the beat before it */ go?: Pt; /** how near: 1 is 390 units across */ z?: number; /** how much nearer by its end */ push?: number; things: readonly Thing[]; cues?: readonly (readonly [number, string])[]; wash?: readonly Wash[]}
+export type Beat = {dur: number; /** where it lies from the beat before it */ go?: Pt; /** how near: 1 is 390 units across */ z?: number; /** how much nearer by its end */ push?: number; things: readonly Thing[]; /** a sound, its second, and `seen` when the picture already says what it is (a drawer borrows the door's sound: "[A door]" would be untrue) */ cues?: readonly (readonly [number, string, 'seen'?])[]; wash?: readonly Wash[]}
 export type Paper = {to: number; /** opens on the things, not on a print of him (the first one: there is no year before it) */ cold?: boolean; /** nothing plays under it */ silent?: boolean; beats: readonly Beat[]}
 
 /** the seconds of the print it opens on, of the glide between places, and of the print it goes down into */
@@ -109,19 +109,19 @@ export const focusOf = (L: Layout, i: number, t: number): number => {
   return mix(0.34, 1, Math.min(i || L.open ? smooth((t - a + 0.1) / 0.5) : 1, 1 - smooth((t - z) / 0.6)))
 }
 export type WashNow = {kind: Wash['kind']; a: number} | null
-export function washAt(f: Paper, L: Layout, t: number): WashNow {
+export function washAt(f: Paper, L: Layout, t: number, /** a held frame has its light whole: nothing comes or goes in it */ still = false): WashNow {
   // the photograph is taken: the light of it is still on the glass when the film opens
   if (L.open && t < 0.5) return {kind: 'flash', a: (1 - smooth(t / 0.5)) * 0.9}
   let best: WashNow = null
   f.beats.forEach((b, i) => { for (const w of b.wash ?? []) { const s = t - L.at[i]! - w.at; if (s < 0 || s > w.dur) continue
-    const k = s / w.dur, a = w.a * (w.kind === 'flash' ? (1 - k) ** 2 : Math.min(1, k * 5, w.hold ? 1 : (1 - k) * 5)); if (!best || a > best.a) best = {kind: w.kind, a} } })
+    const k = s / w.dur, a = w.a * (w.kind === 'flash' ? (1 - k) ** 2 : still ? 1 : Math.min(1, k * 5, w.hold ? 1 : (1 - k) * 5)); if (!best || a > best.a) best = {kind: w.kind, a} } })
   return best
 }
 /** the sounds of the film by its own second */
-export function paperCues(f: Paper): {at: number; cue: string}[] {
-  const out: {at: number; cue: string}[] = f.cold ? [] : [{at: 0, cue: 'flash'}]
+export function paperCues(f: Paper): {at: number; cue: string; seen?: boolean}[] {
+  const out: {at: number; cue: string; seen?: boolean}[] = f.cold ? [] : [{at: 0, cue: 'flash'}]
   let t = f.cold ? 0 : OPEN
-  for (const b of f.beats) { for (const [at, cue] of b.cues ?? []) out.push({at: t + at, cue}); t += b.dur }
+  for (const b of f.beats) { for (const [at, cue, seen] of b.cues ?? []) out.push({at: t + at, cue, ...(seen ? {seen: true} : {})}); t += b.dur }
   out.push({at: t + 0.85, cue: 'year'})
   return out.sort((a, b) => a.at - b.at)
 }

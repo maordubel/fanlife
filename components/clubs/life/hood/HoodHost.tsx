@@ -164,7 +164,7 @@ import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {coveredAt, viewOf} from '@/lib/life/hood/paper/engine'
 import {paperOf, type PaperId} from '@/lib/life/hood/paper/films'
 import {Paper} from './paper/Paper'
-import {bridgeDue, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmHasScore, filmSays, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, bridgeTitle, bridgesAlive, dayIndex, decadeOf, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmHasScore, filmSays, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, type BridgeAsk, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -533,7 +533,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   // MISSED IT (story/miss.ts): the life as it stood before the decision now being played, the card when it slipped, and the rest of the ending it holds back
   const missRef = useRef<MissSnap | null>(null), [missFail, setMissFail] = useState<Fail | null>(null), missLand = useRef<((witness: boolean) => void) | null>(null)
-  const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string}[]; /** lines said inside a shot */ says?: {at: number; say: string}[]; /** seconds its first picture has waited */ held?: number; frame: FilmFrame | null; /** a thing coming into his life, staged (reveal.ts): its own shots, not a film of film.ts */ reveal?: {id: RevealId; shots: RevealShot[]}} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), /** sim.t when the last film ended (a bridge never follows a film at once) */ filmEnd = useRef(-1e9), bannerBusy = useRef(0), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{/** the paper film that plays, and the two years on its prints */ paper?: {id: PaperId; from: string; to: string; year: number | null} | null; title: string | null; bill: {from: string; to: string} | null} | null>(null)
+  const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string; seen?: boolean}[]; /** lines said inside a shot */ says?: {at: number; say: string}[]; /** seconds its first picture has waited */ held?: number; frame: FilmFrame | null; /** a thing coming into his life, staged (reveal.ts): its own shots, not a film of film.ts */ reveal?: {id: RevealId; shots: RevealShot[]}} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), /** sim.t when the last film ended (a bridge never follows a film at once) */ filmEnd = useRef(-1e9), bannerBusy = useRef(0), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{/** the paper film that plays, and the two years on its prints */ paper?: {id: PaperId; from: string; to: string; year: number | null} | null; title: string | null; bill: {from: string; to: string} | null} | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
   // the street as the way-finder reads it: the main road, its side streets, and the places with one way in
   const way = useMemo<Way>(() => hoodWay(level), [level])
@@ -555,7 +555,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // U10: story sounds as words, sound on or off (soundCaption.ts)
   const capOn = useRef(true), [cap, setCap] = useState<Cap>(null), capRef = useRef<Cap>(null)
   const caption = useCallback((name: string) => { if (!capOn.current || !captionWanted(name, soundOn.current)) return; const c = capOf(name, performance.now() / 1000, capRef.current); if (c !== capRef.current) { capRef.current = c; setCap(c) } }, [])
-  const cue = useCallback((name: string) => { if (soundOn.current) soundRef.current?.play(name); caption(name) }, [caption])
+  const cue = useCallback((name: string, /** the picture already says what it is */ seen = false) => { if (soundOn.current) soundRef.current?.play(name); if (!seen) caption(name) }, [caption])
   /** the cinema layer (rule life-cinema-layer): the game played as the screenplay book's film */
   /** the family car (drive/): where it stands or goes, and whether he is at the wheel; the stick as he last held it */
   const carRef = useRef<{car: CarState; driving: boolean} | null>(null), rawRef = useRef({x: 0, y: 0})
@@ -1371,7 +1371,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const title = !tk ? null : hoodWord(tk === 'hood.bridge.age' && !(y !== null && club.town) ? (y !== null ? 'hood.bridge.age.year' : 'hood.bridge.age.bare') : tk === 'hood.bridge.scarf' && y === null ? 'hood.bridge.scarf.bare' : tk, vars)
     // the bill on the wall: only when both years are known and the decade really changed
     const y0 = ages ? yr(ages.from) : null, y1 = ages ? yr(ages.to) : null, bill = y0 !== null && y1 !== null && decadeOf(y0) !== decadeOf(y1) ? {from: hoodWord('hood.bridge.bill', {decade: String(decadeOf(y0))}), to: hoodWord('hood.bridge.bill', {decade: String(decadeOf(y1))})} : null
-    setFilmTitle({title, bill, paper: pid && {id: pid, from: String(y0 ?? ages?.from ?? ''), to: String(y1 ?? y ?? ps.age), year: y1 ?? y}}); setFilmNight(null); setFilmGoal(null); setFilmStill(false)
+    setFilmTitle({title, bill, paper: pid && {id: pid, ...(ages ? bridgeYears(ages.from, ages.to, a => plateTime(a, club.born, null, unsure).year) : {from: '', to: String(y ?? ps.age)}), year: y1 ?? y}}); setFilmNight(null); setFilmGoal(null); setFilmStill(false)
     // (an act opener speaks shot by shot: film.ts → fx.say)
     // (a paper film says its own few words, typed)
     if (b.id !== 'act-child' && !pid) { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
@@ -2160,8 +2160,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // BRIDGES asked for by the story: the chapter card of an age jump (the crane, or the scarf), and the day that turns into
   // a matchday or out of one with the paper waiting. They wait in `bridgeQ` until he is back in the street.
   useEffect(() => { const b = beats[0]?.k === 'aftermath' && beats[1]?.k === 'chapter' ? beats[1] : beats[0]; if (b?.k !== 'chapter' || b.from === null) return
-    const st = playRef.current.state, news = st.done.includes('the-news') || !!st.flags['story:expecting']
-    const id = bridgeForAge(b.from, b.to, hasThing(st, 'scarf'), what => (what === 'expecting' ? news : st.done.includes('their-first') || (news && b.to > 31))), key = `age:${b.from}>${b.to}`
+    const st = playRef.current.state
+    const id = bridgeForAge(b.from, b.to, hasThing(st, 'scarf'), bridgeHolds(st, b.to)), key = `age:${b.from}>${b.to}`
     if (id && !bridgeSeen.current.has(key)) { bridgeSeen.current.add(key); bridgeQ.current.push({id, ages: {from: b.from, to: b.to}, out: true}) } }, [beats])
   const dayNow = play.state.day, weekNow = play.state.week
   useEffect(() => { const was = dayWas.current; dayWas.current = {week: weekNow, day: dayNow}
@@ -2241,7 +2241,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const raw = {x: (k.KeyD || edge.has('KeyD') || k.ArrowRight || edge.has('ArrowRight') ? 1 : 0) - (k.KeyA || edge.has('KeyA') || k.ArrowLeft || edge.has('ArrowLeft') ? 1 : 0) + stick.current.x + gx, y: (k.KeyS || edge.has('KeyS') || k.ArrowDown || edge.has('ArrowDown') ? 1 : 0) - (k.KeyW || edge.has('KeyW') || k.ArrowUp || edge.has('ArrowUp') ? 1 : 0) + stick.current.y + gy}
       edge.clear()
       rawRef.current = raw
-      steerRef.current = steerFrame(lookPtr.current.id !== -1 ? null : steerRef.current, raw, stageRef.current?.viewYaw() ?? Math.PI)
+      steerRef.current = steerFrame(lookPtr.current.id !== -1 ? null : steerRef.current, raw, stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI)
       const {x, z} = toWorld(raw, steerRef.current.ref)
       return {x, z, sprint: !!(k.ShiftLeft || k.ShiftRight) || sprintRef.current || gRun, act: act.current}
     }
@@ -2733,7 +2733,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // cut to music: the film's seconds are the track's own, so every cut falls on its beat; with the sound off or the file late it keeps its own time
         { const sc = fm.reveal ? null : filmScoreAt(fm.id, fm.t, fm.world.touched); if (!sc && !fm.reveal && filmHasScore(fm.id)) soundRef.current?.music(null, 0, 0.12)
           if (sc) { const at = soundRef.current?.filmMusic(sc.track, sc.from, sc.level * Math.min(1, musicVol.current / 0.8), fm.t, sc.open) ?? null; if (at !== null && Math.abs(at - fm.t) < 1.2) fm.t += Math.max(-real * 0.5, (at - fm.t) * Math.min(1, real * 6)) } }
-        while (fm.cues.length && fm.cues[0]!.at <= fm.t) cue(fm.cues.shift()!.cue)
+        while (fm.cues.length && fm.cues[0]!.at <= fm.t) { const c = fm.cues.shift()!; cue(c.cue, c.seen) }
         while (fm.says?.length && fm.says[0]!.at <= fm.t) narrate(fm.says.shift()!.say)
         const fr = fm.reveal ? revealFrame(fm.reveal.id, fm.reveal.shots, fm.t, fm.world, fm.shot) : filmFrame(fm.id, fm.t, fm.world, fm.shot)
         if (fm.held && fm.t === 0) for (const a of [fr.hero, ...fr.cast]) a.pose = {...a.pose, speed: 0}
@@ -2742,8 +2742,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         { const len = fm.reveal ? revealLength(fm.reveal.shots) : filmLength(fm.id)
           if (fm.t >= len && speaking.current && fm.t < len + 6) fm.t = Math.min(fm.t, len + 6)
           else if (fm.t >= len) { endFilmRef.current(); return } }
-        // under a paper film the street is drawn only while a print of it is in the picture
-        { const pid = fm.reveal ? null : paperOfFilm(fm.id); if (pid && fm.t > 0.4 && coveredAt(paperOf(pid), viewOf(window.innerWidth, window.innerHeight), fm.t)) return }
+        // under a paper film the street is drawn only while a print of it is in the picture (the step is counted all the same: the music listens by it)
+        { const pid = fm.reveal ? null : paperOfFilm(fm.id); if (pid && fm.t > 0.4 && coveredAt(paperOf(pid), viewOf(window.innerWidth, window.innerHeight), fm.t)) { fno++; return } }
       }
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is
       // drawn once and kept, so a menu never runs the phone hot. The title's slow crane is drawn every other frame.
@@ -3505,7 +3505,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         actions={<><CardBtn quiet onClick={() => { const f = cloudFork; setCloudFork(null); cloudRev.current = f.rev; cloudHold.current = false; persist(true) }} life="hood-fork-here">{w('hood.fork.here')}</CardBtn><CardBtn primary onClick={() => { const f = cloudFork; setCloudFork(null); if (writeSave(storeRef.current, club.id, {...f.save, rev: f.rev})) window.location.reload() }} life="hood-fork-there">{w('hood.fork.there')}</CardBtn></>}>
         <p>{w('hood.fork.sub', {here: String(play.state.age), there: String(cloudFork.save.story?.state.age ?? '?')})}</p></LgCard>}
       {leave && <LeaveCard w={w} leave={leave} onStay={() => setLeave(null)} />}
-      {settings.captions !== false && cap && capShowing(cap, performance.now() / 1000) && <SoundCap low={screen === 'film' && !!filmTitle?.paper} key={cap.key + cap.at} text={w(cap.key as HoodKey)} onGone={() => setCap(null)} />}
+      {settings.captions !== false && cap && capShowing(cap, performance.now() / 1000) && <SoundCap film={screen === 'film'} low={screen === 'film' && !!filmTitle?.paper} key={cap.key + cap.at} text={w(cap.key as HoodKey)} onGone={() => setCap(null)} />}
       {settings.perf && ready && screen !== 'pause' && screen !== 'settings' && screen !== 'help' && <PerfMeter w={w} stats={() => stageRef.current?.stats()} bootMs={warmRep.current?.boot ?? null} />}
       <Indicators w={w} items={inds} thing={keepIs} stamp={stamp} name={who => namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
       {playAct && screen === 'playing' && !world && <ActCard key={playAct} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={qaV.current ?? actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} onDone={actDone} />}

@@ -1,8 +1,9 @@
 import {existsSync, readFileSync, readdirSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {CLOSE, CUTS, DIVE, DRAWN, GLIDE, OPEN, PRINTS, TINTED, coveredAt, holeAt, layoutOf, lensAt, paperCues, paperLength, paperTurn, thingAt, viewOf} from '@/lib/life/hood/paper/engine'
+import {CLOSE, CUTS, DIVE, DRAWN, OPEN, PRINTS, TINTED, coveredAt, heldAt, holeAt, layoutOf, lensAt, paperCues, paperLength, paperTurn, thingAt, viewOf, washAt} from '@/lib/life/hood/paper/engine'
 import {PAPER_IDS, paperFor, paperOf, paperWords} from '@/lib/life/hood/paper/films'
 import {PAPER_WORDS} from '@/lib/life/hood/paper/words'
+import {CAPTIONED} from '@/lib/life/hood/soundCaption'
 import {filmFrame, filmLength, filmShots, type FilmWorld} from '@/lib/life/hood/film'
 import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
@@ -11,6 +12,7 @@ import {page} from '../scripts/life/paper/direction'
 /** a phone upright, a phone lying down, a tablet, a desk */
 const GLASS = [[390, 844], [844, 390], [820, 1180], [1440, 900]] as const
 const films = PAPER_IDS.map(id => [id, paperOf(id)] as const)
+const order = (line: string) => PAPER_IDS.indexOf(line.split(':')[0] as typeof PAPER_IDS[number])
 
 describe('LIFE · the paper films: the 27 transitions of the approved script (lib/life/hood/paper)', () => {
   it('has the 27, each at an age of its own, in the order of the life; the first is the only one with no year before it', () => {
@@ -54,8 +56,8 @@ describe('LIFE · the paper films: the 27 transitions of the approved script (li
     expect(HE['film.paper.bread.1']).toMatch(/[א-ת]/); expect(EL['film.paper.bread.1']).toMatch(/[α-ω]/)
     for (const [id, f] of films) f.beats.forEach((b, i) => { const lines = b.things.filter(t => t.k === 'say' || t.k === 'pen'); expect(lines.length, id).toBeLessThanOrEqual(2)
       for (const t of lines) { const text = (t as {key: string}).key, longest = Math.max(PAPER_WORDS[text]!.length, HE[text]!.length, EL[text]!.length)
-        // the lens stays another quarter of a second, and glides away with the line still on the paper
-        expect(b.dur + GLIDE - (t.in ?? 0) - longest / 27, `${text} (beat ${i})`).toBeGreaterThanOrEqual(0.8) } })
+        // the lens begins to leave a quarter of a second before the beat ends: the last letter has stood 0.6 s by then
+        expect(b.dur - 0.25 - 0.12 - (t.in ?? 0) - longest / 27, `${text} (beat ${i})`).toBeGreaterThanOrEqual(0.599) } })
   })
   it('every thing in it is a picture we have, inside the glass of a phone, and what a life may lack is asked for', () => {
     const art = readdirSync('public/life/paper')
@@ -75,6 +77,18 @@ describe('LIFE · the paper films: the 27 transitions of the approved script (li
       expect(len - CLOSE - (f.cold ? 0 : OPEN), id).toBeGreaterThan(4) }
     expect(paperOf('chalk').silent).toBe(true)
     const sounds = readFileSync('components/clubs/life/sound.ts', 'utf8'); for (const [id, f] of films) for (const c of paperCues(f)) expect(sounds.includes(`'${c.cue}'`) || sounds.includes(`${c.cue}:`), `${id}: ${c.cue}`).toBe(true)
+  })
+  it('a sound that is written says what it is: one the picture shows, or that borrows another thing\'s name, is played and not written', () => {
+    const said = films.flatMap(([id, f]) => paperCues(f).filter(c => !c.seen && CAPTIONED[c.cue]).map(c => `${id}: ${c.cue}`))
+    expect(said).toEqual(['mended: static', 'one-room: radio', 'one-room: static', 'press: schoolbell', 'today-note: door', 'today-note: door', 'bus-mic: whistle', 'pencil-door: static'].sort((a, b) => order(a) - order(b)))
+  })
+  it('with less motion asked for the light of a held frame is whole: the last line of a life is on black, not on bare paper', () => {
+    const f = paperOf('hold-tight'), L = layoutOf(f, viewOf(390, 844)), t = heldAt(f, L, L.at[1]! + 1)
+    expect(washAt(f, L, t, true)).toEqual({kind: 'black', a: 0.94})
+  })
+  it('the street under the sheet follows the lens to the frame: its own easing is off while the paper is on, and back after it', () => {
+    const src = readFileSync('components/clubs/life/hood/paper/Paper.tsx', 'utf8'), css = readFileSync('components/clubs/life/hood/hood.module.css', 'utf8')
+    expect(css).toMatch(/\.lgCanvas \{[^}]*transition:/); expect(src).toContain("cv.style.transition = 'none'"); expect(src).toContain("cv.style.transition = ''")
   })
   it('the written direction is the films themselves (scripts/life/paper/direction.ts)', () => { expect(readFileSync('docs/life/direction/transitions.md', 'utf8')).toBe(page) })
   it('is drawn by the page and by nothing else: no yellow, no raw colour, no word of its own in the code', () => {

@@ -158,6 +158,7 @@ export type Stage = {
   voiceAt(who: string): {x: number; y: number; r: number} | null
   /** the way the lens looks along the ground, as a yaw (the stick is read against it: `lib/life/hood/steer.ts`) */
   viewYaw(): number
+  /** the yaw the stick is read against: the street lens's own, also while the lens is still coming round out of a film */ steerYaw(/** his own heading, the answer in the one step before the lens has come back */ facing: number): number
   /** the player turns the view: `dyaw` round him (radians, + to the left), `dpitch` tips it (+ up); both added */
   look(dyaw: number, dpitch: number): void
   /** DUBEL, the family dog, where he is in the flat now (hood/pets.ts), for the hero's stroke */
@@ -1609,7 +1610,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   let lensFam = '', blendT = 1e9, blendFov = 50, prevFov = 50, blendDoor = false
   let filmOn: {who: string | null} | null = null /* whom, or what, a shot at home is on: told at its cut */
   let filmSide = 0, filmRaw: import('../hood/film').FilmCam | null = null
-  let orbT = 1e9, orbSpan = 1, orbTurn = 0, orbFov = 58; const orbPos = new THREE.Vector3(), orbLook = new THREE.Vector3()
+  let steerTo: number | null = null, orbT = 1e9, orbSpan = 1, orbTurn = 0, orbFov = 58; const orbPos = new THREE.Vector3(), orbLook = new THREE.Vector3()
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let hang: {c: {x: number; z: number}; h: Hang} | null = null, busSeen = false
   const lensAt = {x: 0, z: 0}
@@ -2684,9 +2685,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           const clear = (d: number) => [0.25, 0.5, 0.75].every(u => { const a = a0 + d * u, rr = r0 + (r1 - r0) * u; return !blocked(hx, hy, hz, hx + Math.sin(a) * rr, y0 + (y1 - y0) * u, hz + Math.cos(a) * rr) })
           if (r0 > 14 || talkDir || view.arena) orbT = 1e9; else if (!clear(da)) { da -= Math.sign(da || 1) * 2 * Math.PI; if (Math.abs(da) > 4.4 || !clear(da)) orbT = 1e9 }
           orbTurn = da; orbSpan = 0.75 + 0.3 * Math.abs(da) }
+        steerTo = orbT < orbSpan ? a1 + Math.PI : null
         if (orbT < orbSpan) { orbT += dtReal; const u = Math.min(1, orbT / orbSpan), e = u * u * u * (u * (u * 6 - 15) + 10), a = a1 - orbTurn * (1 - e), rr = r0 + (r1 - r0) * e
           tmp3.set(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(r1 + 2).add(cam.position); tmp.copy(orbLook).multiplyScalar(r0).add(orbPos).lerp(tmp3, e)
-          cam.position.set(hx + Math.sin(a) * rr, orbPos.y + (cam.position.y - orbPos.y) * e, hz + Math.cos(a) * rr); cam.lookAt(tmp); cam.fov = orbFov + (cam.fov - orbFov) * e } else orbT = 1e9 }
+          cam.position.set(hx + Math.sin(a) * rr, orbPos.y + (cam.position.y - orbPos.y) * e, hz + Math.cos(a) * rr); cam.lookAt(tmp); cam.fov = orbFov + (cam.fov - orbFov) * e } else orbT = 1e9 } else steerTo = null
       // A conversation is held, not watched from the kerb: over the boy's shoulder onto the face that speaks; for a line that
       // matters, round to the side so both of them are in the picture. The lens takes the side that has room (never a facade,
       // never the kiosk), eases in and out, and with reduced motion it cuts.
@@ -2805,17 +2807,19 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
     if (portraitQA) aimPortrait(portraitQA)
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     // an act has its own lens: the street's and the home's cuts would take him, the bus and the ball out of the picture
-    { let near = portraitQA ? portraitNear : shopLens ? 0.08 : level.hood && view.film ? view.film.cam.near ?? 0.05 : level.hood && view.arena ? 0.3 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : wayK > 0.02 ? 0.25 /* the hall's ways in are 1.4 wide: a far near plane cut their walls open */ : 1.6) : 0.05
+    // (a film that keeps the street's lens has the street's cuts too: its print of the street is the picture he plays in)
+    { const ownLens = !!view.film && !view.film.street
+      let near = portraitQA ? portraitNear : shopLens ? 0.08 : level.hood && ownLens ? view.film!.cam.near ?? 0.05 : level.hood && view.arena ? 0.3 : level.hood && view.cam === 'chase' && !view.hood?.talk && !view.brief ? (homeRoom !== null ? Math.max(0.45, nearIn) : wayK > 0.02 ? 0.25 /* the hall's ways in are 1.4 wide: a far near plane cut their walls open */ : 1.6) : 0.05
       // the flat's front wall between the lens and him (the hand-over at the door, a talk on the step): the near plane
       // stands just past the facade, so the lens films through it instead of filming its plaster
       const hmF = level.hood?.home
-      if (hmF && !view.film && !view.arena && !portraitQA && Math.abs(sim.z - hmF.door.z) < 8 && (sim.x < hmF.wallX) !== (cam.position.x < hmF.wallX)) { cam.getWorldDirection(viewDir)
+      if (hmF && !ownLens && !view.arena && !portraitQA && Math.abs(sim.z - hmF.door.z) < 8 && (sim.x < hmF.wallX) !== (cam.position.x < hmF.wallX)) { cam.getWorldDirection(viewDir)
         const t = (hmF.wallX - cam.position.x) / (Math.abs(viewDir.x) > 0.05 ? viewDir.x : NaN), toHim = Math.hypot(sim.x - cam.position.x, sim.z - cam.position.z)
         if (t > 0 && t + 0.15 < toHim - 0.5) near = Math.max(near, t + 0.15) }
       // ONE camera in the flat (owner, 15.12.2026): the lens stands where the street's rig puts it, often outside the home
       // block; everything between it and the flat (the block's own plaster, its balconies, the next wall) is cut by the near
       // plane, which stands where its line of sight enters the flat. Nothing in the flat is ever cut, nothing outside is moved.
-      if (hmF && !view.film && !view.arena && !portraitQA && view.cam === 'chase' && roomAt(hmF, sim.x, sim.z)) {
+      if (hmF && !ownLens && !view.arena && !portraitQA && view.cam === 'chase' && roomAt(hmF, sim.x, sim.z)) {
         const rs = Object.values(hmF.rooms), x0 = Math.min(...rs.map(r => r.x0)) - 0.2, x1 = Math.max(hmF.wallX, ...rs.map(r => r.x1)) + 0.2, z0 = Math.min(...rs.map(r => r.z0)) - 0.2, z1 = Math.max(...rs.map(r => r.z1)) + 0.2
         const px = cam.position.x, pz = cam.position.z
         if (px < x0 || px > x1 || pz < z0 || pz > z1) { cam.getWorldDirection(viewDir)
@@ -2826,7 +2830,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
           if (Number.isFinite(tin) && tin > 0 && tin < tout) near = Math.max(near, tin / g * 0.9) }
       }
       // In an alley the chase arm can be shorter than the normal 1.6 m near plane.
-      if (pilotCity && !homeRoom && !view.film && !view.arena && !portraitQA && view.cam==='chase' && pull<.995) {
+      if (pilotCity && !homeRoom && !ownLens && !view.arena && !portraitQA && view.cam==='chase' && pull<.995) {
         near=Math.min(near,Math.max(.06,Math.hypot(cam.position.x-sim.x,cam.position.z-sim.z)*.32))
       }
       if (cam.near !== near) cam.near = near }
@@ -2910,6 +2914,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   }
 
   const pv = new THREE.Vector3()
+  const steerYaw = (facing: number) => (lensFam === 'film' ? facing : steerTo === null ? viewYaw() : Math.atan2(Math.sin(steerTo), Math.cos(steerTo)))
   function viewYaw() { cam.getWorldDirection(viewDir); return Math.hypot(viewDir.x, viewDir.z) > 0.05 ? Math.atan2(viewDir.x, viewDir.z) : lens?.yaw ?? Math.PI }
   function project(x: number, y: number, z: number) {
     pv.set(x, y, z).project(cam)
@@ -3274,7 +3279,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** what 
   const textures = () => { const out = new Set<string>(); scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) { const t: THREE.Texture[] = []; texOf(m, t); for (const x of t) { const im = x.image as {width?: number; height?: number; src?: string} | null; out.add(`${x.uuid.slice(0, 6)} ${o.name || (o.parent?.name ?? '')} ${m.type} ${im?.src ? im.src.split('/').slice(-2).join('/') : `${im?.width ?? 0}x${im?.height ?? 0}`}`) } } }); return [...out] }
   const actSoon = (kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']) => { /* who is in the scene has his look here before it opens: nobody changes in front of him */ if ((kind === 'hush' || kind === 'flight') && troupe && lookRows.length) for (const m of [kind === 'hush' ? motherLook() : null, storyLook('elder', 32, spec.skin, lookRows)]) if (m) void loadLook(m, !lite).catch(() => undefined)
     void arena?.soon(kind).then(g => { if (g) return compileSafe(g, cam, scene) }).catch(() => undefined) }
-  return {actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, leaveBike: () => { parked = false; mountK = 0; fastK = 0; riding = false; bikeOff.x = 0; bikeOff.z = 0 }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+  return {actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, steerYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const d = pets?.dog(); return d ? {x: d.x, z: d.z, mode: d.mode} : null }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, leaveBike: () => { parked = false; mountK = 0; fastK = 0; riding = false; bikeOff.x = 0; bikeOff.z = 0 }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

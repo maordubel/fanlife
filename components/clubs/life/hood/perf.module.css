@@ -7,3 +7,6 @@
 .cap { position: fixed; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 80vw; inset-block-start: calc(var(--stack-b, 120px) + 12px); margin-block: 0; padding: 6px 12px; border-radius: var(--r-2); font: var(--fw-body) var(--fs-4)/var(--lh-4) var(--lg-body); background: var(--strip); color: var(--lg-cream); pointer-events: none; text-align: center; }
 @media (min-width: 900px) { .cap { inset-block: auto calc(110px + env(safe-area-inset-bottom)); } }
 .cap[data-low] { inset-block: auto calc(14px + env(safe-area-inset-bottom)); }
+/* a film's lines are read low in the picture: off an upright phone its sounds are written at the top, level with Skip */
+@media (min-width: 900px) { .cap[data-film] { inset-block: calc(20px + env(safe-area-inset-top)) auto; } }
+@media (min-width: 600px), (orientation: landscape) { .cap[data-low] { inset-block: calc(20px + env(safe-area-inset-top)) auto; } }

@@ -33,7 +33,9 @@ export function Paper({id, clock, still = false, from, to, title, year, w, canva
   useEffect(() => {
     const box = root.current; if (!box) return
     let raf = 0, live = true, wPx = 0, hPx = 0, V = viewOf(390, 720), L = layoutOf(film, V)
-    const cv = canvasRef.current?.() ?? null, typed = new Map<number, number>()
+    // the street's canvas eases its own transforms (the title's zoom): under this lens it follows to the frame
+    const cv = canvasRef.current?.() ?? null; if (cv) cv.style.transition = 'none'
+    const typed = new Map<number, number>()
     const place = (el: HTMLElement | null | undefined, x: number, y: number, scale: number, r: number, o: number) => { if (!el) return
       const off = o < 0.01 || x < -wPx * 0.9 || x > wPx * 1.9 || y < -hPx * 0.9 || y > hPx * 1.9
       if (off) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return }
@@ -63,11 +65,11 @@ export function Paper({id, clock, still = false, from, to, title, year, w, canva
           sh.style.clipPath = `path(evenodd, "M0 0H${wPx}V${hPx}H0ZM${pt(-1, -1)}L${pt(1, -1)}L${pt(1, 1)}L${pt(-1, 1)}Z")`
           if (cv) { cv.style.transformOrigin = '50% 50%'; cv.style.transform = `translate(${(h.x - wPx / 2).toFixed(2)}px, ${(h.y - hPx / 2).toFixed(2)}px) rotate(${h.r.toFixed(3)}deg) scale(${h.z.toFixed(4)})` } } }
       // the flash is on the glass, over everything; a dark is on the paper, under the typed lines, so a line is read in it
-      const ws = washAt(film, L, t); for (const el of [wash.current, shade.current]) if (el) { const mine = ws && (ws.kind === 'flash') === (el === wash.current), a = mine ? (still ? (ws.kind === 'flash' ? 0 : Math.min(ws.kind === 'black' ? 1 : 0.4, ws.a)) : ws.a) : 0; if (mine) el.dataset.kind = ws.kind; el.style.opacity = a.toFixed(3) }
+      const ws = washAt(film, L, t, still); for (const el of [wash.current, shade.current]) if (el) { const mine = ws && (ws.kind === 'flash') === (el === wash.current), a = mine ? (still ? (ws.kind === 'flash' ? 0 : Math.min(ws.kind === 'black' ? 1 : 0.4, ws.a)) : ws.a) : 0; if (mine) el.dataset.kind = ws.kind; el.style.opacity = a.toFixed(3) }
     }
     const loop = () => { if (!live) return; draw(); raf = requestAnimationFrame(loop) }
     draw(); raf = requestAnimationFrame(loop)
-    return () => { live = false; cancelAnimationFrame(raf); if (cv) { cv.style.transform = ''; cv.style.transformOrigin = '' } }
+    return () => { live = false; cancelAnimationFrame(raf); if (cv) { cv.style.transform = ''; cv.style.transformOrigin = ''; void cv.offsetWidth /* it is whole again before it may ease */; cv.style.transition = '' } }
   }, [film, things, still])
   const unit = (n: number) => `calc(${n} * var(--u))`
   return (
