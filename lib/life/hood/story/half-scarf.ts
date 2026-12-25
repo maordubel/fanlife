@@ -64,7 +64,7 @@ export const HALF_SCARF_TEEN: Mission[] = [
   {
     ...teen, id: 'other-half', age: 13, giver: 'dad', place: 'home', day: 'any', hour: 21 * 60 + 50, needs: {has: ['story:half-scarf']}, complication: null,
     approaches: [
-      a('sit-down', [talk('dad', s('other-half', 'sit-down'))], [{flag: 'story:told-mum'}]),
+      a('sit-down', [talk('dad', s('other-half', 'sit-down'))], [{flag: 'story:told-mum'}, {bond: 'dad', n: 1}]),
       a('beside-it', [talk('dad', s('other-half', 'beside-it'))], [{bond: 'dad', n: 1}]),
     ],
     converge: talk('dad', s('other-half', 'end')), aftermath: [{flag: 'story:both-halves'}],
