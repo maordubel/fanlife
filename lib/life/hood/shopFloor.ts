@@ -21,7 +21,7 @@ const TAKES: Record<SlotKind, readonly FloorForm[]> = {
   cap: ['cap'], shelf: ['mug', 'pillow', 'puzzle', 'case', 'book', 'sticker', 'other'], scarf: ['scarf'], frame: ['frame', 'poster'],
 }
 const PRINT_FORM = {tee: 'tee', sweat: 'hoodie', bucket: 'cap'} as const
-export const goodOfItem = (i: Item): FloorGood => ({key: i.key, form: i.type === 'shirt' ? 'shirt' : i.type === 'print' ? PRINT_FORM[i.garment] : i.id, src: i.type === 'shirt' ? i.kit.src : i.type === 'print' ? i.src : null, real: null, item: i})
+export const goodOfItem = (i: Item): FloorGood => ({key: i.key, form: i.type === 'shirt' ? 'shirt' : i.type === 'print' ? PRINT_FORM[i.garment] : i.type === 'wear' ? 'tee' : i.id, src: i.type === 'shirt' ? i.kit.src : i.type === 'acc' ? null : i.src, real: null, item: i})
 export const goodOfReal = (r: RealGood): FloorGood => ({key: r.key, form: r.form, src: r.pic, real: r, item: null})
 /** a real product takes at most this share of a kind's slots: the store's own shelves never empty of in-game goods */
 export const REAL_SHARE = 0.5
