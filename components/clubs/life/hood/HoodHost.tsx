@@ -3002,16 +3002,15 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (was) { const m = missionById(was); if (m) cn.push(headCut(m, {spine: cinemaChapter(was) !== null, night: nightKindOf(was) !== null, lost: lostNight(nights[was])}, w)) }
   }, [afterMission, w, shell.name, play.state, nights])
   // an act of the life begins (a new stage): the kiosk's story closes the last one, then the act's title
-  const stageNow = stageOfAge(play.state.age), stageWas = useRef<string | null>(null)
+  const stageNow = stageOfAge(play.state.age), stageWas = useRef<string | null>(null), stageDue = useRef<string | null>(null)
   useEffect(() => {
     // only a stage he grows into while he plays: a life loaded from a save, or the QA stand's chapter, sets it silently
     if (!ready || screen === 'boot') return
-    const was = stageWas.current
+    if (stageWas.current !== null && stageWas.current !== stageNow) stageDue.current = stageNow
     stageWas.current = stageNow
-    if (was === null || was === stageNow) return
-    const cn = cinemaRef.current
-    if (!cn) return
-    cn.push(stageCut(stageNow, w))
+    // the film of his age comes first and has the whole glass: the act's title waits for the street after it (never one over the other)
+    if (!stageDue.current || filmRef.current || bridgeQ.current.some(q => q.ages) || screen !== 'playing') return
+    stageDue.current = null; cinemaRef.current?.push(stageCut(stageNow, w))
   }, [stageNow, screen, w, ready])
   // a mini-game opens: its family's cut (families.ts)
   useEffect(() => { if (playAct && cinemaAct.current !== playAct) { cinemaAct.current = playAct; if (!world) cinemaRef.current?.push(actCut(playAct, 'in')) } }, [playAct, world])
