@@ -136,9 +136,10 @@ vec3 coLeg(vec4 c, float cut) {
   float hipF = front * coStep(.84, y);
   if (cut < .5) seam = side * .4 + front * coLine(out1, .0012) * .5;                                                  // trousers: a pressed crease
   else if (cut < 1.5 || cut > 5.5 && cut < 6.5 || cut > 7.5) { float wear = .5 + .5 * sin(y * 53. + x * 31.) * sin(c.z * 47. - y * 17.); float th = front * smoothstep(.45, .62, y) * (1. - smoothstep(.72, .86, y)) * (1. - smoothstep(.02, .07, abs(out1))); o = A * (.92 + .14 * wear) + vec3(.05, .055, .06) * th * .8; hi = side * .4; seam = side * .7 + hipF * coLine(ax - .06 - (.95 - y) * .5, .0018); }
-  else if (cut < 2.5 || cut > 4.5 && cut < 5.5) { float px = c.z, py = y - .56, b = step(.015, c.w) * step(abs(px), .062) * step(abs(py), .085); seam = side * .5 + b * (coLine(abs(px) - .06, .002) + coLine(py - .083, .003) + coLine(py - .045, .0022) + coLine(py + .083, .002)); o = mix(o, o * .93, b); }
-  else if (cut < 3.5) { float st = step(.015, c.w) * (coLine(c.z - .009, .0045) + coLine(c.z + .009, .0045)); o = mix(o, B, clamp(st, 0., 1.)); seam = coLine(y - .11, .004) * .6; }
-  else seam = side * .5;
+  if (cut > 8.5) { vec2 r = vec2(out1 + .004 * sin(y * 300.), y - (out1 * sign(x) * .1 + .5 + .012 * sign(x))) / vec2(.05, .02); vec2 q = vec2(out1 + .01, y - .66 - .02 * sign(x)) / vec2(.034, .011); float d = min(length(r), length(q)), hole = front * (1. - coStep(1., d)); o = mix(o, vec3(.55, .36, .26), hole); o = mix(o, vec3(.86), max(hole * coBars(y, .0062, .0026), front * coLine(d - 1.05, .16)) * .85); }
+  else if (cut > 1.5 && cut < 2.5 || cut > 4.5 && cut < 5.5) { float px = c.z, py = y - .56, b = step(.015, c.w) * step(abs(px), .062) * step(abs(py), .085); seam = side * .5 + b * (coLine(abs(px) - .06, .002) + coLine(py - .083, .003) + coLine(py - .045, .0022) + coLine(py + .083, .002)); o = mix(o, o * .93, b); }
+  else if (cut > 2.5 && cut < 3.5) { float st = step(.015, c.w) * (coLine(c.z - .009, .0045) + coLine(c.z + .009, .0045)); o = mix(o, B, clamp(st, 0., 1.)); seam = coLine(y - .11, .004) * .6; }
+  else if (cut > 3.5 && cut < 4.5 || cut > 6.5 && cut < 7.5) seam = side * .5;
   o = mix(o, o * .55, clamp(seam, 0., 1.) * .7); return mix(o, min(o * 1.5 + .06, vec3(.9)), clamp(hi, 0., 1.) * .6);
 }
 `
@@ -172,5 +173,5 @@ export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
       diffuseColor.rgb *= coP.z > .5 ? coLeg(vCoat, coP.x) : ${print ? 'coPrint(vCoat, coP.y)' : 'coTop(vCoat, coP.x, coP.y)'};
       if (coP.z > .5 && coP.w > 0.) diffuseColor.rgb *= 1. - .35 * coLine(vCoat.y - coP.w - .022, .0018);`)
   }
-  m.customProgramCacheKey = () => key + (print ? '-life-coat-print-1' : '-life-coat-5')
+  m.customProgramCacheKey = () => key + (print ? '-life-coat-print-1' : '-life-coat-7')
 }

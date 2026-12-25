@@ -21,19 +21,23 @@ import {kioskWindow, reservation, wardrobe, type WardState} from './wardrobe'
 import {realShopOf} from './realShop'
 import {printFile, printsFor, type PrintGarment, type PrintRef} from '../store/prints'
 import {printFlag} from './shopWear'
+import {closetForSale, hasWear, tileOf, wearFlag} from './closet'
 import {yearOf, type HoodThings, type KitThing} from './things'
 
 export type StoreId = 'club' | 'fanlife'
 export type ShirtKind = 'original' | 'reproduction'
 /** what kind of copy of a season he owns: `shirtkind:<year>` (absent: an original, as every shirt was before the shops) */
 export const kindFlag = (year: number) => `shirtkind:${year}`
+export const wearKey = (id: string) => `fanlife:wear:${id}`
 export const accFlag = (id: string) => `owned:acc:${id}`
 
 export type ShirtItem = {key: string; type: 'shirt'; kind: ShirtKind; kit: KitThing; price: number; owned: boolean}
 export type AccItem = {key: string; type: 'acc'; id: 'scarf' | 'cap'; store: StoreId; price: number; owned: boolean}
 /** something of the store's own line, by its design and garment */
 export type PrintItem = {key: string; type: 'print'; ref: PrintRef; garment: PrintGarment; title: string; src: string; price: number; owned: boolean}
-export type Item = ShirtItem | AccItem | PrintItem
+/** clothes for the street: trousers, shoes, a jacket (closet.ts) */
+export type WearItem = {key: string; type: 'wear'; id: string; src: string; price: number; owned: boolean}
+export type Item = ShirtItem | AccItem | PrintItem | WearItem
 
 /** a reproduction costs the same whatever its year; an original of an old season costs more the older it is (stock is rare) */
 export const REPRO_PRICE = 4, ACC_PRICE = {scarf: 2, cap: 2} as const, PRINT_PRICE: Readonly<Record<PrintGarment, number>> = {tee: 3, sweat: 5, bucket: 2}
@@ -51,6 +55,8 @@ export type Store = {
   accessories: AccItem[]
   /** the store's own designs: FULL PRINT first (the club shop has none) */
   prints: PrintItem[]
+  /** the clothes rail (the club shop has none) */
+  clothes: WearItem[]
   /** the heritage case: the club's shirts before he was born, looked at (they are on the wall here too, for a price) */
   heritage: KitThing[]
   /** the real shop's door at the terminal, or null (under eighteen) */
@@ -74,16 +80,17 @@ export function storeOf(id: StoreId, o: StoreCtx): Store {
   const win = id === 'club' ? kioskWindow(o.things, o.ward, o.money, o.week, o.day) : null, wi = win ? wall.find(x => x.kit.year === win.kit.year) : null
   const accessories: AccItem[] = (['scarf', 'cap'] as const).map(a => ({key: `${id}:acc:${a}`, type: 'acc', id: a, store: id, price: ACC_PRICE[a], owned: !!o.ward.flags[accFlag(`${id}:${a}`)]}))
   const prints: PrintItem[] = id === 'fanlife' ? printsFor(o.clubId, o.age).flatMap(d => d.garments.map(g => ({key: `fanlife:print:${d.id}.${g}`, type: 'print' as const, ref: `${d.id}.${g}` as PrintRef, garment: g, title: d.title, src: printFile(d.id, g), price: PRINT_PRICE[g], owned: !!o.ward.flags[printFlag(`${d.id}.${g}`)]}))) : []
+  const clothes: WearItem[] = id === 'fanlife' ? closetForSale(now).map(g => ({key: wearKey(g.id), type: 'wear' as const, id: g.id, src: tileOf(g, o.clubId), price: g.get.price, owned: hasWear(g, {flags: o.ward.flags, done: []})})) : []
   const heritage = typeof o.born === 'number' ? sold.filter(k => k.year < (o.born as number)).slice(0, 8) : []
   return {
-    id, wall, accessories, prints, heritage, real: realShopOf(o.clubId, o.age), money: o.money,
+    id, wall, accessories, prints, clothes, heritage, real: realShopOf(o.clubId, o.age), money: o.money,
     window: win && wi ? {item: {...wi, price: SHIRT_PRICE}, can: win.can, ...(win.until !== undefined ? {until: win.until} : {}), hold: !win.can && !reservation(o.ward, o.week, o.day)} : null,
   }
 }
 
 /** every item on this shop's shelves, by key (the window's own price first) */
 export function itemOf(s: Store, key: string): Item | null {
-  return [...(s.window ? [s.window.item] : []), ...s.wall, ...s.accessories, ...s.prints].find(i => i.key === key) ?? null
+  return [...(s.window ? [s.window.item] : []), ...s.wall, ...s.accessories, ...s.prints, ...s.clothes].find(i => i.key === key) ?? null
 }
 
 /** the basket: the virtual items only (the real shop's basket lives in the real shop); an owned item is never added twice */
@@ -107,6 +114,7 @@ export function commit(b: Basket, s: Store, ward: WardState): {bought: number[];
   for (const i of c.items) {
     if (i.type === 'shirt') { bought.add(i.kit.year); if (i.kind === 'original' || flags[kindFlag(i.kit.year)] !== 'original') flags[kindFlag(i.kit.year)] = i.kind }
     else if (i.type === 'print') flags[printFlag(i.ref)] = true
+    else if (i.type === 'wear') flags[wearFlag(i.id)] = true
     else flags[accFlag(`${i.store}:${i.id}`)] = true
   }
   return {bought: [...bought].sort((x, y) => x - y), flags, money: c.after}

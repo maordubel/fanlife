@@ -26,3 +26,5 @@ One index of clothes for everybody in LIFE but the player (his shirts are the ki
 **The people a scene brings** (the gateman, the men with the torches, the kickabout, a film's child) are `named` sets too, by their job there: `steward`, `guard:0`…, `man:0`…, `kid`, `x-man`. The stage makes them with `sceneFig`. A staged film (`rush-render/cine`) dresses everybody but the player from the same index, for the film's own year; their hands stay empty for its props.
 
 **Where two garments meet** the one beneath gives way (`coat.ts`, `BEHIND`): trousers under a hem and a blouse under a skirt are drawn a little behind where they stand, so no stride tears the edge.
+
+**The player’s own clothes** (rule `life-closet`, 25.12.2026) are the same tailor: `lib/life/hood/closet.ts` is the list (slot, first year, how it comes to him, cut), `closetWear` turns what is on into an outfit whose `parts` say which half it covers, `human/shoes.ts` draws the shoes, `hood/Dressing.tsx` is the changing room (cupboard and store rail), and `scripts/life/closet-shots.mjs tiles` takes each tile off the dressed body.

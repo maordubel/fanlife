@@ -9,6 +9,8 @@ import type {KitWear} from './kitWear'
 
 export type Flags = Readonly<Record<string, string | number | boolean>>
 export const WEAR_PRINT = 'wear:print', WEAR_HAT = 'wear:hat'
+/** a street top, and something on his head, of his own clothes (closet.ts): the shop's thing and they take each other's place */
+export const ON_TOP = 'on:top', ON_HEAD = 'on:head'
 export const printFlag = (ref: string) => `owned:print:${ref}`
 export type ShopThing = {ref: PrintRef; title: string; garment: PrintGarment; src: string; worn: boolean}
 
@@ -25,10 +27,10 @@ export function ownedPrints(flags: Flags): ShopThing[] {
 export function togglePrint(flags: Flags, ref: string): Flags {
   const p = printOf(ref); if (!p || !flags[printFlag(ref)]) return flags
   const k = p.garment === 'bucket' ? WEAR_HAT : WEAR_PRINT; if (flags[k] === ref) { const o = {...flags}; delete o[k]; return o }
-  return {...flags, [k]: ref}
+  const o = {...flags, [k]: ref}; delete (o as Record<string, unknown>)[k === WEAR_HAT ? ON_HEAD : ON_TOP]; return o
 }
-/** his first shirt has come: the shop's top comes off, so its film shows the shirt */
-export function intoShirt(flags: Flags): Flags { if (!flags[WEAR_PRINT]) return flags; const o = {...flags}; delete o[WEAR_PRINT]; return o }
+/** his first shirt has come: the shop's top and a street top come off, so its film shows the shirt */
+export function intoShirt(flags: Flags): Flags { if (!flags[WEAR_PRINT] && !flags[ON_TOP]) return flags; const o = {...flags}; delete o[WEAR_PRINT]; delete o[ON_TOP]; return o }
 /** what the body is given: the season's shirt he has on (`base`, or none) under or without the shop's things */
 export function shopWear(top: {d: PrintDesign; garment: PrintGarment} | null, hat: {d: PrintDesign} | null, base: KitWear | null): KitWear | null {
   if (!top && !hat) return base
