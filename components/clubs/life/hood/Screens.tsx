@@ -9,6 +9,7 @@ import {Icon} from './Icons'
 import {CardBtn, LgCard} from './card/Card'
 import {useHoldLane} from './card/bus'
 import css from './hood.module.css'
+import {Strip} from './ScreenHead'
 
 type W = (k: string, extra?: Record<string, string>) => string
 const LOGO = '/brand/life/life-logo-light'
@@ -66,7 +67,7 @@ export function Pause({w, mark, crest, club, name, thought, captions, onCaptions
   const items: [string, () => void, Ic, boolean?][] = [[w('hood.pause.resume'), onResume, 'play', true], [w('hood.pause.map'), onMap, 'map'], [w('hood.pause.bag'), onBag, 'bag'], ...(onCupboard ? [[w('hood.pause.cupboard'), onCupboard, 'trophy'] as [string, () => void, Ic]] : []), ...(onPeople ? [[w('hood.pause.people'), onPeople, 'people'] as [string, () => void, Ic]] : []), ...(onShops ? [[w('hood.pause.shops'), onShops, 'cart'] as [string, () => void, Ic]] : []), ...(onPhoto ? [[w('hood.pause.photo'), onPhoto, 'photo'] as [string, () => void, Ic]] : []), ...(onCaptions ? [[w(captions ? 'hood.pause.captions.on' : 'hood.pause.captions.off'), onCaptions, 'captions'] as [string, () => void, Ic]] : []), [w('hood.pause.settings'), onSettings, 'cog'], [w('hood.pause.help'), onHelp, 'help'], [w('hood.pause.quit'), onQuit, 'leave']]
   return (
     <section className={css.lgScreen + ' ' + css.lgPause} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.pause.title')} data-life="hood-pause">
-      <div className={css.lgPauseHead}><Brand w={w} mark={mark} /><h1 className={css.lgH1}>{w('hood.pause.title')}</h1><p className={css.lgClub} data-crest={!!crest} style={{margin: 0}}>{crest && <img src={crest} alt="" width={34} height={34} decoding="async" />}{[club, name].filter(Boolean).join(' · ')}</p></div>
+      <div className={css.lgPauseHead}><Brand w={w} mark={mark} /><Strip>{w('hood.pause.title')}</Strip><p className={css.lgClub} data-crest={!!crest} style={{margin: 0}}>{crest && <img src={crest} alt="" width={34} height={34} decoding="async" />}{[club, name].filter(Boolean).join(' · ')}</p></div>
       <div className={css.lgPauseList}>
         {items.map(([label, fn, icon, primary], i) => <button key={label} ref={i === 0 ? first : undefined} type="button" className={css.lgBtn + ' ' + css.lgTile} data-primary={!!primary} data-out={i === items.length - 1} style={{'--i': i} as React.CSSProperties} onClick={fn}><i aria-hidden="true"><Icon n={icon} /></i><span>{label}</span>{primary && <b aria-hidden="true"><Icon n="chevron" /></b>}</button>)}
       </div>
@@ -112,7 +113,7 @@ export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /*
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.set.title')} data-life="hood-settings">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 48}} /></div>
-      <h1 className={css.lgH1}>{w('hood.set.title')}</h1>
+      <Strip>{w('hood.set.title')}</Strip>
       <div className={css.lgSetWrap}>
         <div ref={tabsEl} className={css.lgSetTabs} role="tablist" aria-label={w('hood.set.title')} onKeyDown={onKey}>
           {SETTINGS_TABS.map(k => <button key={k} type="button" role="tab" id={`lg-set-tab-${k}`} aria-controls={`lg-set-${k}`} aria-selected={tab === k} tabIndex={tab === k ? 0 : -1} className="min-h-tap" data-life={`hood-set-tab-${k}`} onClick={() => setTab(k)}>{w(`hood.set.tab.${k}`)}</button>)}
@@ -169,7 +170,7 @@ export function Help({w, onBack}: {w: W; onBack: () => void}) {
   return (
     <section className={css.lgScreen + ' ' + css.lgPanelPage} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.help.title')} data-life="hood-help">
       <div className={css.lgBar}><button type="button" className={css.lgIconBtn} aria-label={w('hood.back')} onClick={onBack}><Icon n="back" /></button><span className={css.lgBrandMark}>{w('hood.brand')}</span><span style={{inlineSize: 48}} /></div>
-      <h1 className={css.lgH1}>{w('hood.help.title')}</h1>
+      <Strip>{w('hood.help.title')}</Strip>
       <div className={css.lgHelpCols}>
         <div className={css.lgHelpCol}><h2>{w('hood.help.touch')}</h2>{[1, 2, 3, 4].map(n => <p key={n}>{w(`hood.help.t${n}`)}</p>)}</div>
         <div className={css.lgHelpCol}><h2>{w('hood.help.keys')}</h2>{[1, 2, 3, 4].map(n => <p key={n}>{w(`hood.help.k${n}`)}</p>)}</div>

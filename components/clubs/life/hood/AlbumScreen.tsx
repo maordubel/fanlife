@@ -19,6 +19,8 @@ import {LifeSticker} from './LifeSticker'
 import {PageWhole} from './PageWhole'
 import {StickHand} from './StickHand'
 import {useHoldLane} from './card/bus'
+import {ScreenHead, type KitTab} from './ScreenHead'
+import {manShown} from '@/lib/life/hood/i18n/archive'
 import sc from './screens.module.css'
 
 /** how many slots one spread of the page shows: few and big (a phone sees 3 × 3) */
@@ -26,7 +28,7 @@ const SPREAD = 9
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false, onStick, onClose}: {w: W; pages: AlbumPage[]; /** THE ALBUM's wing: a pasted sticker wears its face */ wing?: StickerWing; crest: string | null; /** found and not stuck in yet, the oldest first (album.ts → handOf) */ hand: readonly string[]; reduced?: boolean; /** where a sticker is to be had this week, a line each */ where: string[]; /** this one is in the album now */ onStick: (id: string) => void; onClose: () => void}) {
+export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false, onStick, onClose, onTab}: {w: W; onTab: (to: KitTab) => void; pages: AlbumPage[]; /** THE ALBUM's wing: a pasted sticker wears its face */ wing?: StickerWing; crest: string | null; /** found and not stuck in yet, the oldest first (album.ts → handOf) */ hand: readonly string[]; reduced?: boolean; /** where a sticker is to be had this week, a line each */ where: string[]; /** this one is in the album now */ onStick: (id: string) => void; onClose: () => void}) {
   useHoldLane()
   const nowIx = Math.max(0, pages.findIndex(p => p.now))
   // it opens where the next sticker in his hand belongs, else on the season he is living
@@ -66,10 +68,7 @@ export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false
   const slots = page.slots.slice(at * SPREAD, at * SPREAD + SPREAD)
   return (
     <section className={css.lgScreen + ' ' + css.lgAlbum} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.album.title')} data-life="hood-album">
-      <div className={css.lgBar}>
-        <span className={css.lgBrandMark}>{w('hood.album.title')}</span>
-        <button type="button" className={css.lgIconBtn} aria-label={w('hood.close')} onClick={onClose}><Icon n="close" /></button>
-      </div>
+      <ScreenHead w={w} title={w('hood.album.title')} at="album" onTab={onTab} onClose={onClose} />
       <div className={css.lgAlbumBody}>
         {pages.length > 1 && (
           <nav className={css.lgAlbumSeasons} aria-label={w('hood.album.seasons')}>
@@ -99,13 +98,14 @@ export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false
                 {on ? (
                   <>
                     <span className={sc.albFace} data-face={wing ? 'album' : undefined}>{wing ? <LifeSticker card={s.card} wing={wing} /> : s.card.src ? <img src={s.card.src} alt="" loading="lazy" decoding="async" /> : s.card.kit ? <img src={s.card.kit} alt="" data-kit="true" loading="lazy" decoding="async" /> : page.kit ? <img src={page.kit.src} alt="" data-kit="true" loading="lazy" decoding="async" /> : null}<i className={sc.shine} aria-hidden="true" />{also.has(s.card.id) && <em className={sc.albAlso} title={w('hood.album.also')}><Icon n="check" /><span className="sr-only">{w('hood.album.also')}</span></em>}</span>
-                    <b>{s.card.name}</b>
+                    <b>{manShown(s.card.name)}</b>
                   </>
                 ) : (
                   <>
                     <span className={sc.albNo}>{s.no}</span>
                     {waits ? <span className={sc.albShade} aria-hidden="true"><LifeSticker card={s.card} wing={wing} /></span> : <svg className={sc.albGhost} viewBox="0 0 40 48" aria-hidden="true"><circle cx="20" cy="15" r="8" /><path d="M5 46c1-12 7-18 15-18s14 6 15 18z" /></svg>}
-                    {!waits && <small>{s.card.code || w('hood.album.out')}</small>}
+                    {/* as in a printed album: the frame already carries the man's name */}
+                    {!waits && <small dir="auto">{manShown(s.card.name)}</small>}
                   </>
                 )}
               </li>

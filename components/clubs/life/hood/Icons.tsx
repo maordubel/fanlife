@@ -1,7 +1,7 @@
 /** LIFE · the game — the icons, drawn inline (no icon library). All 24×24, stroke or fill from currentColor. */
 import type {ReactNode} from 'react'
 
-export type IconName = 'talk' | 'sprint' | 'pause' | 'bag' | 'map' | 'pin' | 'walk' | 'coin' | 'eye' | 'close' | 'check' | 'chevron' | 'scarf' | 'ticket' | 'pass' | 'battery' | 'back' | 'lock' | 'album' | 'people' | 'heart' | 'bike' | 'play' | 'cog' | 'help' | 'photo' | 'captions' | 'cart' | 'trophy' | 'leave'
+export type IconName = 'talk' | 'sprint' | 'pause' | 'bag' | 'map' | 'pin' | 'walk' | 'coin' | 'eye' | 'close' | 'check' | 'chevron' | 'scarf' | 'ticket' | 'pass' | 'battery' | 'back' | 'lock' | 'album' | 'shirt' | 'note' | 'people' | 'heart' | 'bike' | 'play' | 'cog' | 'help' | 'photo' | 'captions' | 'cart' | 'trophy' | 'leave'
 
 const S = {fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round'} as const
 const PATH: Record<IconName, ReactNode> = {
@@ -15,6 +15,8 @@ const PATH: Record<IconName, ReactNode> = {
   people: <g {...S}><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle cx="16.5" cy="9" r="2.4" /><path d="M15 14.2a4.6 4.6 0 0 1 5.5 4.8" /></g>,
   heart: <path {...S} d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z" />,
   album: <g {...S}><rect x="4.5" y="3.5" width="15" height="17" rx="2" /><path d="M9 3.5v17" /><rect x="11.5" y="7" width="5" height="6" rx=".8" /></g>,
+  shirt: <path {...S} d="M9 4l-6 3 2 5 2.5-1V20h9v-9L19 12l2-5-6-3a3 3 0 0 1-6 0z" />,
+  note: <g {...S}><path d="M6 3.5h12a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6" /><path d="M6 3.5v17M3.8 7.5h4M3.8 12h4M3.8 16.5h4M11 8.5h5M11 12.5h5" /></g>,
   pin: <g {...S}><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z" /><circle cx="12" cy="10" r="2.4" /></g>,
   coin: <g {...S}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v9M9.5 9.5h4a1.6 1.6 0 0 1 0 3h-3a1.6 1.6 0 0 0 0 3h4" /></g>,
   eye: <g {...S}><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="2.8" /></g>,

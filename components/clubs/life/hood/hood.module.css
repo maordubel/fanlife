@@ -316,6 +316,7 @@
 @media (min-width: 900px) {
   .lgCup { padding-inline: max(18px, calc((100% - 76rem) / 2)); }
   .lgCupBody { grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); align-items: start; gap: 22px; }
+  .lgCupBody > * { grid-column: 1 / -1; } .lgCupBody:has(> .lgCupSide) > .lgWard { grid-column: 1; } .lgCupBody > .lgCupSide { grid-column: 2; grid-row: 2 / span 4; }
   .lgCupPride b { font-size: var(--fs-11); }
 }
 
@@ -581,7 +582,8 @@
 @media (prefers-reduced-motion: reduce) { .lgFirst { animation: none; } }
 /* on a phone it never lies over the title and the close button of the screen it explains */
 @media (max-width: 899px) {
-  .lgFirst[data-on='map'], .lgFirst[data-on='shop'] { inset-block-start: calc(var(--lg-safe-t) + 84px); }
+  .lgFirst[data-on='shop'] { inset-block-start: calc(var(--lg-safe-t) + 84px); }
+  .lgFirst[data-on='map'] { inset-block-start: auto; inset-block-end: calc(var(--lg-safe-b) + 128px); inset-inline-end: 72px; }
   .lgFirst[data-on='cupboard'], .lgFirst[data-on='notebook'] { inset-block-start: auto; inset-block-end: calc(var(--lg-safe-b) + 16px); }
 }
 @media (min-width: 900px) { .lgFirst { inset-inline: auto 24px; inset-block-start: auto; inset-block-end: 24px; } }
@@ -865,3 +867,11 @@
 .lgSlipPaper :is(.lgKicker, .lgH1, .lgBrandMark) { color: inherit; text-shadow: none; }
 .lgSlipPaper .lgH1 { font-size: var(--fs-10); }
 .lgSlipPaper .lgBtn:not([data-primary='true']) { background: var(--lg-navy); }
+
+/* the bag: his own picture, taken in his street a moment ago, printed and pinned (stage.ts → heroPhoto) */
+.lgBagPage .lgPortrait[data-photo] { justify-self: center; inline-size: min(74vw, 330px); min-block-size: 0; padding: 10px 10px 44px; border-radius: var(--r-1); overflow: visible; background: var(--lg-paper); box-shadow: var(--sh-paper); transform: rotate(-1.6deg); }
+.lgPortrait[data-photo] img { display: block; inline-size: 100%; aspect-ratio: .74; object-fit: cover; }
+.lgPortrait[data-photo] small { inset-block-end: 12px; inset-inline: 14px; color: var(--lg-ink); font: var(--fw-head) var(--fs-6)/var(--lh-1) var(--lg-head); text-transform: none; }
+@media (min-width: 900px) { .lgBagPage .lgPortrait[data-photo] { inline-size: min(100% - 28px, 400px, 62vh); align-self: start; justify-self: start; } }
+/* a keyboard's keys are not a phone's business */
+@media not all and (any-pointer: fine) { .lgKeysOnly { display: none; } }
