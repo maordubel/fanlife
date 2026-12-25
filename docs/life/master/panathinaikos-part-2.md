@@ -21339,17 +21339,6 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.narr.act-child.1`: “The first thing I remember is the light under the door, and Dad’s radio on the other side of it. Everything after that, I learned in this street.”
 - `story.narr.act-child.2`: “I was six. The world was one street long, and at the end of it, the floodlights.”
-- `story.narr.age-jump.child.1`: “Then I grew. It happens while you are not looking.”
-- `story.narr.age-jump.child.2`: “Years go by in a street the way the trams do: you only notice the ones you missed.”
-- `story.narr.age-jump.man.1`: “And then I was the one getting up early on a Saturday to wake someone.”
-- `story.narr.age-jump.man.2`: “Dad got slower. The walk to the ground got longer. We never took a shortcut.”
-- `story.narr.age-jump.man.3`: “Time is a funny thing in a stand. It stops for ninety minutes and then it runs.”
-- `story.narr.age-jump.teen.1`: “Then I was [age], and everything was very serious.”
-- `story.narr.age-jump.teen.2`: “Somewhere in there my voice broke. Mostly in the stands.”
-- `story.narr.age-jump.teen.3`: “The shirt fit. The boy inside it didn’t, yet.”
-- `story.narr.age-jump.young.1`: “Then the years started going faster. Nobody warns you about that.”
-- `story.narr.age-jump.young.2`: “I grew up, mostly. Saturdays didn’t.”
-- `story.narr.age-jump.young.3`: “Work, rent, the bus. And in between, the club.”
 - `story.narr.dial-to-floodlight.1`: “The lights came on over the roofs, and the whole street turned its head.”
 - `story.narr.dial-to-floodlight.2`: “From our window you could see the floodlights. That was enough to know where to go.”
 - `story.narr.dial-to-floodlight.3`: “On a match night the street had one direction.”
@@ -21404,9 +21393,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.narr.new-day.young.3`: “Some mornings I still heard the kiosk shutter in my sleep.”
 - `story.narr.new-day.young.4`: “Dad called every morning. He never said why. He didn’t have to.”
 - `story.narr.new-day.young.5`: “The street had new faces. They were standing exactly where the old ones used to.”
-- `story.narr.same-scarf.1`: “Same scarf. Older neck.”
-- `story.narr.same-scarf.2`: “I never washed it. Mum tried twice.”
-- `story.narr.same-scarf.3`: “Some things you keep because they keep you.”
 - `story.narr.street-to-stand.1`: “Then the tunnel, and then the green. I have never got used to the green.”
 - `story.narr.street-to-stand.2`: “You hear it before you see it. Then you see it, and you forget to breathe.”
 - `story.narr.street-to-stand.3`: “Dad squeezed my hand at the top of the steps. Every time.”

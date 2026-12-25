@@ -15,11 +15,11 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(bridgesAlive(q, dayIndex(4, 0))).toHaveLength(1)
     expect(bridgesAlive(q, dayIndex(4, 1))).toHaveLength(0)
     // an age jump has no last day; a morning's bridge has only its own
-    expect(bridgesAlive([{id: 'age-jump'}, {id: 'morning-after', until: dayIndex(4, 0)}], dayIndex(4, 1)).map(b => b.id)).toEqual(['age-jump'])
+    expect(bridgesAlive([{id: 'paper-press'}, {id: 'morning-after', until: dayIndex(4, 0)}], dayIndex(4, 1)).map(b => b.id)).toEqual(['paper-press'])
     expect(host).not.toMatch(/filter\(q => !q\.id\.startsWith\('walk-home'\)\)/)
   })
   it('a morning\'s bridge plays in his room in the morning, or waits and is never played elsewhere', () => {
-    expect(isMorningBridge('morning-after')).toBe(true); expect(isMorningBridge('matchday-morning')).toBe(true); expect(isMorningBridge('age-jump')).toBe(false)
+    expect(isMorningBridge('morning-after')).toBe(true); expect(isMorningBridge('matchday-morning')).toBe(true); expect(isMorningBridge('paper-press')).toBe(false)
     for (const id of ['morning-after', 'matchday-morning'] as const) { const q: BridgeAsk[] = [{id}]
       expect(bridgeDue(q, {...HERE, inGround: true}), 'in the stand at night').toBe(-1)
       expect(bridgeDue(q, HERE), 'in the street at dusk').toBe(-1)
@@ -32,7 +32,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(bridgeDue(q, {...HERE, inGround: true})).toBe(-1); expect(bridgeDue(q, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(q, HERE)).toBe(0)
     expect(bridgeDue(q, {...HERE, busy: true})).toBe(-1); expect(bridgeDue(q, {...HERE, since: BRIDGE_GAP - 1})).toBe(-1)
     // the film of his age is the turn of the year itself: before every other that waits, and at once
-    const year: BridgeAsk[] = [{id: 'shirt-in-street', out: true}, {id: 'age-jump', out: true, ages: {from: 12, to: 13}}]
+    const year: BridgeAsk[] = [{id: 'shirt-in-street', out: true}, {id: 'paper-press', out: true, ages: {from: 12, to: 13}}]
     expect(bridgeDue(year, {...HERE, since: 0})).toBe(1); expect(bridgeDue(year, {...HERE, inRoom: true})).toBe(-1); expect(bridgeDue(year, {...HERE, busy: true})).toBe(-1)
     // but he walks home from the chapter's last night at the age he lived it, and only then the year turns, with no gap
     const night: BridgeAsk[] = [year[0]!, year[1]!, {id: 'walk-home-won', out: true}]
@@ -53,7 +53,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host.match(/cinemaRef\.current\?\.untitle\(\)/g)).toHaveLength(2)
     // a life left between the two and taken up again wears its own age
     expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)
-    const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'age-jump', out: true}]
+    const far: BridgeAsk[] = [{id: 'shirt-in-street', out: true, from: {x: 0, z: 0}, far: 9}, {id: 'paper-press', out: true}]
     expect(bridgeDue(far, HERE)).toBe(1); expect(bridgeDue(far, {...HERE, x: 9.5})).toBe(0)
   })
   it('the film of his year is in his save: a page loaded again still opens on it, once, and no life sees it twice', () => {
@@ -102,7 +102,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
   })
   // owner, 25.12.2026: "no film twice, none at the wrong moment, always what he wears now, always his own save"
   it('one film never lies over another, or over the game in his hands, and what waits is in the save', () => {
-    const q: BridgeAsk[] = [{id: 'new-day'}, {id: 'age-jump', ages: {from: 9, to: 10}, out: true}]
+    const q: BridgeAsk[] = [{id: 'new-day'}, {id: 'paper-press', ages: {from: 9, to: 10}, out: true}]
     expect(bridgeDue(q, {...HERE, inRoom: true, morning: true}), 'a morning at the new age, before the film that turns it').toBe(-1)
     expect(bridgeDue(q, HERE)).toBe(1)
     const kept = {[BRIDGE_NEXT]: bridgeNote({id: 'walk-home-won', out: true, until: 20})}

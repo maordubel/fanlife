@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
 import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
-import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, decadeOf, filmCues, filmEnds, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, filmCues, filmEnds, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {PAPER_IDS} from '@/lib/life/hood/paper/films'
 import {hoodWord} from '@/lib/life/hood/words'
 import {initialShell, reduce, type Shell} from '@/lib/life/hood/shell'
@@ -14,8 +14,8 @@ const SCORE = /\d\s*[-–:]\s*\d|\d\s*(?:st|nd|rd|th)\b|\bgoal\b|\bscore|\bwon\b
 const VARS = {age: '16', year: '1986', town: 'Tel Aviv', day: 'Saturday', decade: '1980', season: '1986', n: '1'}
 
 describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', () => {
-  it('makes the eight new transitions, the walk home in three pictures', () => {
-    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['age-jump', 'same-scarf', 'matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'act-child'])
+  it('makes the new transitions, the walk home in three pictures', () => {
+    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'act-child'])
     // and the 27 of the approved script, on paper (tests/life-paper-films.test.ts)
     expect(BRIDGE_IDS.filter(id => paperOfFilm(id))).toEqual(PAPER_IDS.map(id => `paper-${id}`)); expect(PAPER_IDS).toHaveLength(27)
     for (const id of BRIDGE_IDS) { expect(isBridge(id)).toBe(true); expect(MOMENT_FILMS as string[]).not.toContain(id) }
@@ -45,7 +45,6 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     // the walk home says nothing with a number in it at all, and no bridge shows the night's stub
     for (const id of BRIDGE_IDS) { if (id.startsWith('walk-home')) for (const k of filmWords(id)) expect(hoodWord(k), k).not.toMatch(/\d/)
       expect(frames(id).some(f => f.insert === 'night'), id).toBe(false) }
-    expect(hoodWord('hood.bridge.bill', VARS)).toBe('1980s')
   })
   it('every film has a skip: the shell leaves a film from any second of it, and the button is a touch target', () => {
     let s: Shell = {...initialShell, screen: 'playing'}
@@ -70,7 +69,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
       expect(fs[fs.length - 1]!.done, id).toBe(true)
     }
     const css = readFileSync('components/clubs/life/hood/hood.module.css', 'utf8')
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.lgBill, \.lgDial[^}]*animation: none/)
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.lgDial[^}]*animation: none/)
   })
   it('every frame is drawable in every world: finite, off the ground, never inside him', () => {
     const worlds: FilmWorld[] = [W, {...W, tall: true}, {...W, small: true}, {...W, kid: true}, {...W, listening: true}, {...W, door: undefined, scarf: false}, {hero: {x: 0, z: 0}, who: {x: 0, z: 0}, toward: {x: 0, z: 0}}]
@@ -88,21 +87,15 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
       expect(cuts, id).toBe(new Set(fs.map(f => f.shot)).size)
       if (w.listening) expect(fs.every(f => f.cast.every(c => c.who !== 'dad')), id).toBe(true) }
   })
-  it('the age jump is a match cut: the crane frame it opens on is the frame it comes back to, and the body turns under the bill', () => {
-    const fs = frames('age-jump'), first = fs.find(f => f.shot === 0)!, back = fs.find(f => f.shot === 2)!
-    for (const k of ['x', 'y', 'z', 'lx', 'ly', 'lz', 'fov'] as const) expect(back.cam[k], k).toBeCloseTo(first.cam[k], 2)
-    expect(back.lens).toBe('match'); expect(first.lens).toBe('crane')
-    expect(filmShots('age-jump').map(s => s.mark)).toEqual([null, 'turn', null]); expect(filmShots('age-jump')[1]!.insert).toBe('bill')
-    expect(first.cam.y).toBeGreaterThan(6)
-    // the scarf's own age cut: the door, then the neck
-    const sc = frames('same-scarf'); expect(filmShots('same-scarf')[1]!.mark).toBe('turn')
-    const door = sc.find(f => f.shot === 0)!; expect(Math.hypot(door.cam.lx - 9, door.cam.lz + 9)).toBeLessThan(0.01)
-    expect(sc.every(f => f.scarf === true)).toBe(true)
+  it('the older age films are gone, and nothing can ask for one', () => {
+    for (const old of ['age-jump', 'same-scarf']) expect(isBridge(old), old).toBe(false)
+  })
+  it('the morning after is a match cut', () => {
     // the morning after is the same frame at two hours
     const ma = frames('morning-after'), night = ma.find(f => f.shot === 0)!, day = ma.find(f => f.shot === 1)!
     for (const k of ['x', 'y', 'z', 'lx', 'ly', 'lz', 'fov'] as const) expect(day.cam[k], k).toBeCloseTo(night.cam[k], 2)
     expect(night.clock).toBeGreaterThan(22 * 60); expect(day.clock).toBeUndefined()
-    expect(bridgeTitle('age-jump')).toBe('hood.bridge.age'); expect(bridgeTitle('street-to-stand')).toBeNull()
+    expect(bridgeTitle('paper-press')).toBe('hood.bridge.age'); expect(bridgeTitle('street-to-stand')).toBeNull()
   })
   it('knows when each is due, and the walk home is never chosen for a night not lived to the whistle', () => {
     // the age's own paper film; where it has none, none: the older crane and scarf are leftovers and nothing asks for them
@@ -127,9 +120,8 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     expect(bridgeForDay(5, 6, false)).toBe('matchday-morning'); expect(bridgeForDay(6, 0, true)).toBe('morning-after'); expect(bridgeForDay(6, 0, false)).toBe('new-day'); expect(bridgeForDay(2, 3, true)).toBe('new-day'); expect(bridgeForDay(6, 6, true)).toBeNull()
     for (const [ours, theirs] of [[2, 1], [0, 3], [1, 1]] as const) expect(walkHomeOf({lived: false, ours, theirs})).toBeNull()
     expect(walkHomeOf({lived: true, ours: 2, theirs: 1})).toBe('walk-home-won'); expect(walkHomeOf({lived: true, ours: 0, theirs: 1})).toBe('walk-home-lost'); expect(walkHomeOf({lived: true, ours: 0, theirs: 0})).toBe('walk-home-drew')
-    expect(decadeOf(1978)).toBe(1970); expect(decadeOf(1983)).toBe(1980)
     // a bridge with nobody in it casts nobody; the walk home is with Dad; the street's heads turn in the shirt's
-    expect(filmWith('age-jump')).toBe(''); expect(filmWith('walk-home-lost')).toBe('dad')
+    expect(filmWith('new-day')).toBe(''); expect(filmWith('walk-home-lost')).toBe('dad')
     expect(new Set(frames('shirt-in-street').flatMap(f => f.cast.map(c => c.who)))).toEqual(new Set(['mate', 'neighbour']))
     for (const id of BRIDGE_IDS) if (!paperOfFilm(id)) for (const c of filmCues(id)) expect(['page', 'year', 'click', 'radio', 'crowd', 'murmur', 'swell', 'clap'], id).toContain(c.cue)
   })

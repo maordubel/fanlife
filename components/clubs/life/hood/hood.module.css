@@ -458,19 +458,15 @@
 [data-reduced='true'] .lgSpinSeam { animation: none; }
 .lgDoor { color: var(--life-scene-cream); }
 
-/* BRIDGES (film.ts): the glass of a transition. The bill on the wall a decade on, the radio dial that becomes the floodlight, the title (a year, an age, the town). */
-.lgBill, .lgDial { position: absolute; inset: 11vh 0; display: grid; place-content: center; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--lg-navy) 62%, transparent), color-mix(in srgb, var(--life-scene-black) 92%, transparent)); animation: lgFade .35s both; }
-.lgBill span { position: relative; display: grid; place-items: center; inline-size: min(56vw, 15rem); aspect-ratio: 3 / 4; background: color-mix(in srgb, var(--lg-cream) 82%, var(--lg-navy)); border: 6px solid var(--lg-cream); box-shadow: var(--sh-paper); transform: rotate(-1.5deg); overflow: hidden; }
-.lgBill b { grid-area: 1 / 1; font-family: var(--lg-head); font-size: var(--fs-h1); letter-spacing: var(--ls-label); color: color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
-.lgBill b[data-new='true'] { display: grid; place-items: center; inline-size: 100%; block-size: 100%; background: var(--lg-cream); color: var(--life-scene-black); clip-path: inset(0 0 100% 0); animation: lgBillPaste .9s var(--e-out) .55s forwards; }
+/* BRIDGES (film.ts): the glass of a transition. The radio dial that becomes the floodlight, the title (a year, an age, the town). */
+.lgDial { position: absolute; inset: 11vh 0; display: grid; place-content: center; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--lg-navy) 62%, transparent), color-mix(in srgb, var(--life-scene-black) 92%, transparent)); animation: lgFade .35s both; }
 .lgDial span { position: relative; display: block; inline-size: min(46vw, 12rem); aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--lg-cream); background: radial-gradient(circle, color-mix(in srgb, var(--lg-cream) 26%, transparent) 0 18%, transparent 19% 100%), repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--lg-cream) 70%, transparent) 0 1deg, transparent 1deg 15deg); box-shadow: 0 0 60px color-mix(in srgb, var(--lg-cream) 30%, transparent); animation: lgDialGlow 1.2s var(--e-out) both; }
 .lgDial i { position: absolute; inset-block: 8% 50%; inset-inline-start: calc(50% - 2px); inline-size: 4px; border-radius: var(--r-pill); background: var(--lg-cream); transform-origin: 50% 100%; animation: lgDialTurn 1.1s var(--e-out) both; }
 .lgBridgeTitle { position: absolute; inset-inline: 0; inset-block-end: calc(11vh + 18px + var(--lg-safe-b)); margin: 0 auto; inline-size: fit-content; max-inline-size: min(100% - 40px, 34rem); padding: 8px 16px; text-align: center; font: var(--fw-head) var(--fs-6)/var(--lh-3) var(--lg-head); letter-spacing: var(--ls-label); text-transform: uppercase; animation: lgFilmLine var(--m-move) var(--e-out) .2s both; }
-@keyframes lgBillPaste { to { clip-path: inset(0); } }
 @keyframes lgDialTurn { from { transform: rotate(-70deg); } to { transform: rotate(48deg); } }
 @keyframes lgDialGlow { from { opacity: 0; transform: scale(.82); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1.12); } }
 @media (min-width: 900px) { .lgBridgeTitle { font-size: var(--fs-8); } }
-@media (prefers-reduced-motion: reduce) { .lgBill, .lgDial, .lgDial span, .lgDial i, .lgBridgeTitle { animation: none; } .lgBill b[data-new='true'] { animation: none; clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .lgDial, .lgDial span, .lgDial i, .lgBridgeTitle { animation: none; } }
 
 /* his thumb side (HudSettings): the ghost stick stands where his thumb is */
 .lgStickGhost[data-hand='left'] { inset-inline: auto 22px; }

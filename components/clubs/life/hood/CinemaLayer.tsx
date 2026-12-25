@@ -2,7 +2,7 @@
 /**
  * LIFE · CINEMA — plays the cuts of the cinema layer (lib/life/hood/cinema) over the game, the narrator's voice under
  * them, and the documentary inset in the corner. No video file: every picture is the live one (rule life-films-live).
- * Three channels so nothing queues behind a voice: MAIN (meet, chapter, act, road, stage, flash), VO (the narrator's
+ * Three channels so nothing queues behind a voice: MAIN (meet, chapter, act, road, stage), VO (the narrator's
  * lower third) and HEAD (the inset). Nothing here takes the controls but the inset's close.
  * Rule: life-cinema-layer. Words: CINEMA_WORDS (hood words).
  */
@@ -50,7 +50,7 @@ type Props = {
 }
 
 type Shown = {cut: CinemaCut; ms: number}
-const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'flash', 'take', 'gate'])
+const MAIN_KINDS = new Set(['meet', 'chapter', 'act', 'road', 'stage', 'take', 'gate'])
 
 export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer({w, names, face, cue, soundOn, voicesOn, duck, reduced, year}, ref) {
   const [main, setMain] = useState<Shown | null>(null), [vo, setVo] = useState<Shown | null>(null), [head, setHead] = useState<Shown | null>(null)
@@ -96,7 +96,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     }
     const voiceSec = c.k === 'stage' ? speak(c.voice) : null
     if (c.k === 'act') cue(CUT_CUE[c.family][c.dir])
-    if (c.k === 'meet' || c.k === 'flash') cue('flash')
+    if (c.k === 'meet') cue('flash')
     if (c.k === 'chapter' || c.k === 'road' || c.k === 'take') cue('page')
     const ms = reduced ? Math.max(1800, cutMs(c, voiceSec)) : cutMs(c, voiceSec)
     setMain({cut: c, ms}); titleEnd.current = performance.now() + ms
@@ -176,12 +176,6 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
       {m?.k === 'stage' && main && (
         <div className={css.cnBars} style={{...style(main.ms), position: 'absolute', inset: 0}}>
           <div className={css.cnStage} style={style(main.ms)} data-life="cinema-stage"><small>{w('cinema.act.n', {n: String(m.n)})}</small><b>{w(`cinema.stage.${m.stage}.title`)}</b><p>{m.text}</p></div>
-        </div>
-      )}
-      {m?.k === 'flash' && main && (
-        <div className={css.cnFlash} style={style(main.ms)} data-life="cinema-flash" onClick={() => { q.current = q.current.filter(x => x.k !== 'flash'); setMain(null); busy.current = false; next() }}>
-          {[0, 1, 2, 3, 4, 5].map(i => <span key={i} style={{animationDelay: `${0.15 + i * 0.52}s`}}>{w(`cinema.flash.${i}`)}</span>)}
-          <p style={{animationDelay: '3.3s'}}>{w(m.set === 'cold' ? 'cinema.flash.vo' : 'cinema.flash.back')}</p>
         </div>
       )}
       {vo && vo.cut.k === 'vo' && !vo.cut.quiet && <p key={vo.cut.id} className={css.cnVo} style={style(vo.ms)} data-life="cinema-vo"><small>{w('cinema.vo')}</small>{vo.cut.text}</p>}
