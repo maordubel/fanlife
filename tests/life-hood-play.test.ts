@@ -254,7 +254,7 @@ describe('the mission ends after its game, never instead of it (25.12.2026)', ()
   })
   it('nothing in the street moves while its pictures come back under the loading card', () => {
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
-    const held = host.indexOf('if (coming.current) return'), clock = host.indexOf('clockRef.current = clockAfter(clockRef.current, real)')
+    const held = host.indexOf('if (coming.current) { act.current = false; return }'), clock = host.indexOf('clockRef.current = clockAfter(clockRef.current, real)')
     expect(held).toBeGreaterThan(0)
     expect(clock).toBeGreaterThan(held)
     // let go in both ends: the pictures are up, or he left before they were

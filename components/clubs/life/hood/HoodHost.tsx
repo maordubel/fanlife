@@ -2400,7 +2400,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // The boot cover is opaque. A render here would synchronously upload the
       // very textures that warm() is deliberately spreading over multiple frames.
       if (scr === 'boot' && level.hood?.city) return
-      if (coming.current) return // (its pictures are on their way back under the loading card: nothing in the street moves, and no count begins, before he can see it)
+      if (coming.current) { act.current = false; return } // (a press made under the card is nobody's; its pictures are on their way back under the loading card: nothing in the street moves, and no count begins, before he can see it)
       const playing = scr === 'playing'
       // The physics stick is live on every pointer event. Paint its latest
       // position only once per frame, even on high-rate touchscreens.
