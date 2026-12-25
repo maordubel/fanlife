@@ -11,7 +11,6 @@
  *  · HEAD     after a chapter or a real night: a documentary inset, the person today, one line (The Last Dance)
  *  · ROAD     the first step on a road (a route, a career): its title over the street
  *  · STAGE    a new part of the life: the act's title and the narrator's opening (the book's act openers)
- *  · FLASH    the cold open's flashes, and their return on the big night (City of God)
  *
  * Pure: the host asks, this answers with cuts; it never reads the picture. A cut never takes the controls (it plays over
  * the game, pointer events pass through) and is skippable; a head is a corner inset he can walk on under.
@@ -33,13 +32,12 @@ export type CinemaCut =
   | {id: string; k: 'head'; who: HeadWho; line: string; text: string; voice: string | null}
   | {id: string; k: 'road'; road: string; /** the thing the road's name is about, drawn on its card */ thing?: Said}
   | {id: string; k: 'stage'; stage: StageId; n: number; text: string; voice: string | null}
-  | {id: string; k: 'flash'; set: 'cold' | 'replay'}
   | {id: string; k: 'take'; mission: string; kicker: string | null}
   /** a threshold beat with one verb (gate.ts): the ticket shown and torn, the stairs, the wall, the clock, his father's or his friends' end */
   | {id: string; k: 'gate'; phase: GatePhase; half: boolean; mission: string; gate: string | null; cry?: string}
 
 /** how long each kind of cut stays (ms); a voiced cut stays at least as long as its voice */
-export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, flash: 4200, take: 2300, gate: GATE.ms}
+export const CUT_MS: Readonly<Record<CinemaCut['k'], number>> = {meet: 2600, chapter: 2600, act: 1400, vo: 5200, head: 6500, road: 2600, stage: 5600, take: 2300, gate: GATE.ms}
 
 /** the spine's chapters in order: chapter n is the n-th slot (a fork's four ways share one chapter) */
 const CHAPTER: ReadonlyMap<string, number> = new Map(LIFE_SPINE.flatMap((slot, i) => slot.map(id => [id, i + 1] as const)))
@@ -99,11 +97,6 @@ export function stageCut(stage: StageId, word: (k: string) => string): CinemaCut
   const text = word(`cinema.stage.${stage}.vo`)
   return {id: cid('stage'), k: 'stage', stage, n: STAGE_N[stage], text, voice: voiceId('hero', text)}
 }
-
-/** the cold open's flashes (before the first film of a life) and their return (on the big night) */
-export const flashCut = (set: 'cold' | 'replay'): CinemaCut => ({id: cid('flash'), k: 'flash', set})
-/** the chapter whose ending brings the flashes back, filled in */
-export const FLASH_BACK_AFTER = 'nobody-went-home'
 
 /** how long a cut holds, given how long its voice runs (seconds, when known) */
 export const cutMs = (c: CinemaCut, voiceSec: number | null = null): number => Math.max(CUT_MS[c.k], voiceSec ? Math.round(voiceSec * 1000) + 700 : 0)

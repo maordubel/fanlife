@@ -6,7 +6,7 @@
  * Pure: the moment (a morning, a walk home, the first light of a matchday, an age passing) and what the life holds
  * become one line. The same day always gets the same line; a life never hears the same line twice in a row.
  */
-export type Moment = 'act-child' | 'first-morning' | 'new-day' | 'matchday-morning' | 'morning-after' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'age-jump' | 'same-scarf' | 'street-to-stand' | 'dial-to-floodlight' | 'the-goal'
+export type Moment = 'act-child' | 'first-morning' | 'new-day' | 'matchday-morning' | 'morning-after' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'street-to-stand' | 'dial-to-floodlight' | 'the-goal'
 export type Stage = 'child' | 'teen' | 'young' | 'man'
 export const stageOf = (age: number): Stage => (age < 13 ? 'child' : age < 19 ? 'teen' : age < 31 ? 'young' : 'man')
 export type NarrCtx = {moment: Moment; age: number; day: number; week: number; /** the last chapter he lived, in words (its title), or null */ yesterday: string | null; /** last line said, so it is not said twice running */ last?: string | null}
@@ -19,10 +19,9 @@ export const NARR_COUNT: Record<string, number> = {
   'new-day.after': 5,
   'matchday-morning.child': 4, 'matchday-morning.teen': 3, 'matchday-morning.young': 3, 'matchday-morning.man': 3,
   'morning-after': 4, 'walk-home-won': 4, 'walk-home-lost': 4, 'walk-home-drew': 3,
-  'age-jump.child': 2, 'age-jump.teen': 3, 'age-jump.young': 3, 'age-jump.man': 3,
-  'same-scarf': 3, 'street-to-stand': 3, 'dial-to-floodlight': 3, 'the-goal': 4,
+  'street-to-stand': 3, 'dial-to-floodlight': 3, 'the-goal': 4,
 }
-const STAGED = new Set(['new-day', 'matchday-morning', 'age-jump'])
+const STAGED = new Set(['new-day', 'matchday-morning'])
 /** whether he has a line for this film at all: one without (the shirt in the street) has its own words, and he is silent over it */
 export const speaksOver = (id: string): id is Moment => (STAGED.has(id) ? `${id}.child` : id) in NARR_COUNT
 

@@ -16,7 +16,7 @@ import {paperCues, paperLength, paperTurn, DIVE} from './paper/engine'
 import {PAPER_IDS, paperFor, paperOf, paperWords, type PaperId} from './paper/films'
 
 /** a BRIDGE: a transition between two states of the life (an age, a morning, a gate, the way home), after THE WORKER's own cuts: short, no fact, skippable */
-export type BridgeId = 'age-jump' | 'same-scarf' | 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street' | 'new-day' | 'act-child' | `paper-${PaperId}`
+export type BridgeId = 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street' | 'new-day' | 'act-child' | `paper-${PaperId}`
 export type FilmId = 'last-shot' | 'the-scarf' | 'first-shirt' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | 'cold-open' | 'first-arrival' | 'first-time' | BridgeId
 /** how a shot is taken: from the crane, on a dolly, close, long, a picture on the glass, or the SAME frame as an earlier shot (a match cut) */
 export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
@@ -26,7 +26,7 @@ export type FilmPoint = {x: number; y: number; z: number}
 export type FilmPose = {/** the lips: a shout, a song (0 … 1) */ speak?: number; /** sitting on somebody's shoulders (`FilmActor.up` is the seat) */ ride?: boolean; speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | 'scarfOn' | 'ruffle' | 'hold' | 'held' | 'cheer' | 'carryKid' | null; /** down on one knee to a child (0 … 1) */ kneel?: number; /** where his right and his left hand are, in the world (a lace, a cheek, the other one's hand) */ handR?: FilmPoint | null; handL?: FilmPoint | null; /** what his eyes and head are on, in the world: instead of `lookDown` */ look?: FilmPoint | null; /** the lips, breath: he is out of breath */ panting?: boolean; /** how far his fingers are closed (0 … 1): round a hand */ grip?: number; /** the elbow hangs under the raised hand (0 … 1) */ hang?: number; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
 export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose; /** lifted off the ground this far (metres): a boy on his father's shoulders */ up?: number}
 export type FilmCam = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number; /** nothing nearer the lens than this is in the picture (a bollard, a post beside a lens that stands in the street) */ near?: number}
-export type FilmInsert = 'shirt' | 'scarf' | 'night' | /** a bridge's glass: the bill on the wall changing decade, the radio dial, the title (year, age, place: never a result) */ 'bill' | 'dial' | 'title' | null
+export type FilmInsert = 'shirt' | 'scarf' | 'night' | /** a bridge's glass: the radio dial, the title (year, age, place: never a result) */ 'dial' | 'title' | null
 export type FilmFrame = {/** a floodlight stands over the roofs in this shot, this bright (0 … 1); absent: none */ flood?: number; /** told at a cut of a bridge: where the lens stands as the shot opens, half way and as it ends (the stage takes a side that is clear for all of it) */ span?: FilmCam[]; /** the picture is the street's own lens (Shot.street) */ street?: boolean; /** seconds into the shot */ sec?: number; air?: Shot['air']; roar?: number; empty?: boolean; open?: boolean; /** how this shot is cut and graded (null: plain) */ fx?: FilmFx | null; id: FilmId; shot: number; /** the first frame of a shot: a cut, nothing eases across it */ cut: boolean; k: number; cam: FilmCam; hero: FilmActor; cast: (FilmActor & {who: string})[]; caption: string | null; insert: FilmInsert; done: boolean; /** the film's child has the scarf on in this frame (absent: on) */ kidScarf?: boolean; /** the scarf is round his neck in this frame (absent: as the life has it) */ scarf?: boolean; /** a thing held up in the picture (the season's real shirt): where it is, which way it faces, how wide */ prop: FilmProp | null; /** how the shot is taken (bridges) */ lens?: FilmLens; /** the body and the bills turn to the new age as this shot opens (the host does it under the cut) */ mark?: 'turn'; /** the hour the street is lit by in this shot (minutes), when the shot is of another hour than now */ clock?: number}
 export type FilmProp = {kind: 'shirt'; x: number; y: number; z: number; face: number; w: number}
 /** where the film is played: he stands at `hero`, the other person at `who`, the ground lies toward `toward` */
@@ -286,31 +286,9 @@ const FIRST_ARRIVAL: Film = {
 const fwd = (g: Geo) => face({x: 0, z: 0}, g.u)
 const none = (g: Geo): FilmActor => ({...g.H, face: fwd(g), pose: {}})
 const stand = (p: V, f: number, pose: FilmPose): FilmActor => ({...p, face: f, pose})
-/** the crane over his street: the frame the age jump opens on and comes back to */
-const craneCam = (g: Geo, k: number): FilmCam => cam(add(add(g.H, g.u, mix(-7.5, -6.6, ease(k))), g.r, 2.2), mix(8.2, 7.4, ease(k)), add(g.H, g.u, 5), 0.6, 46)
 /** close on him, from the front and a little to the side */
 const closeCam = (g: Geo, k: number, fov = 32): FilmCam => cam(add(add(g.H, g.u, mix(1.8, 1.65, ease(k))), g.r, -0.5), 1.12, g.H, 1.08, fov)
 const worn = (g: Geo, on = true) => (g.scarf ? on : undefined)
-
-/** the age jump: the crane over his street, the bill on the wall a decade on, and the SAME crane frame with the body he has grown into */
-const AGE_JUMP: Film = {
-  kind: 'bridge', with: null, after: null, title: 'hood.bridge.age',
-  shots: [
-    {dur: 1.8, lens: 'crane', at: (k, g) => ({cam: craneCam(g, k), hero: stand(g.H, fwd(g), {mood: 'neutral'}), other: none(g)})},
-    {dur: 2.0, lens: 'plate', insert: 'bill', cue: 'page', mark: 'turn', at: (_k, g) => ({cam: craneCam(g, 1), hero: stand(g.H, fwd(g), {mood: 'neutral'}), other: none(g)})},
-    {dur: 2.0, lens: 'match', insert: 'title', cue: 'year', at: (k, g) => ({cam: craneCam(g, k), hero: stand(g.H, fwd(g), {mood: 'proud', lookDown: -0.2}), other: none(g)})},
-  ],
-}
-
-/** the scarf that hung on his door is the scarf on a grown neck: the door, then the same colours close on him (older under the cut), then him in his street */
-const SAME_SCARF: Film = {
-  kind: 'bridge', with: null, after: null, title: 'hood.bridge.scarf',
-  shots: [
-    {dur: 1.6, lens: 'close', cue: 'click', at: (k, g) => ({scarf: worn(g), cam: g.door ? {...cam(add(g.door, g.out, mix(2.0, 1.7, ease(k))), 1.25, g.door, 1.2, 30), near: 0.3} : closeCam(g, k, 28), hero: stand(g.H, fwd(g), {mood: 'neutral', lookDown: 0.2}), other: none(g)})},
-    {dur: 1.4, lens: 'match', mark: 'turn', insert: 'title', cue: 'year', at: (k, g) => ({scarf: worn(g), cam: closeCam(g, k, 28), hero: stand(g.H, fwd(g), {mood: k < 0.5 ? 'warm' : 'proud', lookDown: mix(0.35, -0.1, ease(k))}), other: none(g)})},
-    {dur: 1.2, lens: 'long', at: (k, g) => ({scarf: worn(g), cam: cam(add(add(g.H, g.u, mix(-3.6, -4.2, ease(k))), g.r, 0.3), mix(1.3, 1.6, ease(k)), add(g.H, g.u, 10), 1.8, g.tall ? 48 : 42), hero: stand(g.H, fwd(g), {mood: 'proud', lookDown: -0.15}), other: none(g)})},
-  ],
-}
 
 /** a weekday becomes a matchday: the street in the morning from a dolly, the dial turning, the scarf taken up */
 const MATCHDAY_MORNING: Film = {
@@ -505,7 +483,7 @@ const PAPER_FILMS = Object.fromEntries(PAPER_IDS.map(id => [`paper-${id}`, paper
 /** the paper film a bridge is, or null */
 export const paperOfFilm = (id: string): PaperId | null => { const p = id.startsWith('paper-') ? id.slice(6) as PaperId : null; return p && PAPER_IDS.includes(p) ? p : null }
 
-const BRIDGES: Readonly<Record<BridgeId, Film>> = {'age-jump': AGE_JUMP, 'same-scarf': SAME_SCARF, 'matchday-morning': MATCHDAY_MORNING, 'dial-to-floodlight': DIAL_TO_FLOODLIGHT, 'street-to-stand': STREET_TO_STAND, 'walk-home-won': WALK_HOME_WON, 'walk-home-lost': WALK_HOME_LOST, 'walk-home-drew': WALK_HOME_DREW, 'morning-after': MORNING_AFTER, 'shirt-in-street': SHIRT_IN_STREET, 'new-day': NEW_DAY, 'act-child': ACT_CHILD, ...PAPER_FILMS}
+const BRIDGES: Readonly<Record<BridgeId, Film>> = {'matchday-morning': MATCHDAY_MORNING, 'dial-to-floodlight': DIAL_TO_FLOODLIGHT, 'street-to-stand': STREET_TO_STAND, 'walk-home-won': WALK_HOME_WON, 'walk-home-lost': WALK_HOME_LOST, 'walk-home-drew': WALK_HOME_DREW, 'morning-after': MORNING_AFTER, 'shirt-in-street': SHIRT_IN_STREET, 'new-day': NEW_DAY, 'act-child': ACT_CHILD, ...PAPER_FILMS}
 /**
  * The HOOK on every transition (owner, 17.12.2026: the studio's hook laws on the films between scenes): the last shot of
  * a bridge that carries no line of its own ends on an open loop toward the scene it leads into (`film.hook.<bridge>`).
@@ -522,11 +500,10 @@ export const ACT_IDS: readonly BridgeId[] = ['act-child'], ACT_MAX = 32, ACT_SHO
 export const PAPER_MAX = 13
 /** the words of a bridge's title insert (filled with age, year, town or nothing: never with a result) */
 export const bridgeTitle = (id: BridgeId): string | null => BRIDGES[id].title ?? null
-/** which bridge an age jump is: the paper film of that age, when it is true of this life; else, where he still has it, the
- *  scarf (once in his twenties, once in his forties); else the crane */
-export const SCARF_AGES: readonly number[] = [24, 46]
-export const bridgeForAge = (from: number, to: number, hasScarf: boolean, has?: (what: 'expecting' | 'child') => boolean): BridgeId | null => { if (to <= from) return null
-  const p = paperFor(to, has); return p ? `paper-${p}` : hasScarf && SCARF_AGES.some(a => from < a && to >= a) ? 'same-scarf' : 'age-jump' }
+/** the film a year turns on: the paper film of that age, when it is true of this life; else none, and the chapter's card turns
+ *  the year (owner, 25.12.2026: no leftovers of the older films; the crane and the scarf played there up to eleven times in a life) */
+export const bridgeForAge = (from: number, to: number, has?: (what: 'expecting' | 'child') => boolean): BridgeId | null => { if (to <= from) return null
+  const p = paperFor(to, has); return p ? `paper-${p}` : null }
 /** what a life holds of the films that need a child: his own on the way, his own. He may have said "No. Us is enough" or
  *  stand godfather (story/drama/love.ts → love:kids): the little one of his grown chapters is somebody else's, and no film shows him one */
 export const bridgeHolds = (st: {done: readonly string[]; flags: Readonly<Record<string, unknown>>}, to: number) => (what: 'expecting' | 'child'): boolean => {
@@ -566,11 +543,13 @@ type Flags = Readonly<Record<string, unknown>>
 export const filmSeen = (flags: Flags, id: string): boolean => String(flags[FILMS_SEEN] ?? '').split(' ').includes(id)
 /** the ask the save holds, for the age he is; anything older or unreadable is no ask */
 export const filmWaiting = (flags: Flags, age: number): BridgeAsk | null => { const [id, a, b] = String(flags[AGE_FILM] ?? '').split('|'), from = Number(a), to = Number(b)
-  return id && isBridge(id) && a && b && from < to && to === age && !(paperOfFilm(id) && filmSeen(flags, id)) ? {id, ages: {from, to}, out: true} : null }
+  return id && isBridge(id) && paperOfFilm(id) && a && b && from < to && to === age && !filmSeen(flags, id) ? {id, ages: {from, to}, out: true} : null }
 /** what is written when a year's film is asked for: one film at a time, so two years that turn before he is back in the street are one jump, from the age he last was */
 export const askYear = (q: readonly BridgeAsk[], ask: BridgeAsk & {ages: {from: number; to: number}}): {q: BridgeAsk[]; ask: BridgeAsk; flag: string} => { const old = q.find(b => b.ages)?.ages
   const one: BridgeAsk = {...ask, ages: {from: old ? Math.min(old.from, ask.ages.from) : ask.ages.from, to: ask.ages.to}}
   return {q: [...q.filter(b => !b.ages), one], ask: one, flag: `${one.id}|${one.ages!.from}|${one.ages!.to}`} }
+/** the year turned again before its film was seen, into an age that has none: the film that waits carries him the whole way */
+export const yearFilm = (q: readonly BridgeAsk[], id: BridgeId | null): BridgeId | null => id ?? q.find(b => b.ages)?.id ?? null
 /** and when it has been seen */
 export const yearSeen = (flags: Flags, id: string): Record<string, string> => ({[AGE_FILM]: '', ...(paperOfFilm(id) && !filmSeen(flags, id) ? {[FILMS_SEEN]: `${String(flags[FILMS_SEEN] ?? '')} ${id}`.trim()} : {})})
 /** the walk home, or the first shirt out in the street: written with the life while it waits, so a page loaded again does not lose it */
@@ -578,9 +557,6 @@ export const BRIDGE_NEXT = 'film:next'
 export const bridgeNote = (b: BridgeAsk & {until: number}): string => `${b.id}|${b.until}`
 export const bridgeKept = (flags: Flags, today: number): BridgeAsk | null => { const [id, u] = String(flags[BRIDGE_NEXT] ?? '').split('|'), until = Number(u)
   return id && u && isBridge(id) && until >= today ? {id, out: true, until} : null }
-/** the decade a bill on the wall is of */
-export const decadeOf = (year: number): number => Math.floor(year / 10) * 10
-
 /**
  * THE LAST SHOT (the owner's screenplay, the ending): the open cupboard, his rail, the shelf, the stubs. A second hand comes
  * into the frame and hangs its own first shirt: the season the game is played in, never a result (the future is open).

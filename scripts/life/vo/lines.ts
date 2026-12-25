@@ -29,7 +29,6 @@ for (const club of CLUBS) {
 }
 // the acts of the life and the documentary (the same for every club)
 for (const st of ['child', 'teen', 'young', 'adult']) add('hero', hoodWord(`cinema.stage.${st}.vo`))
-add('hero', hoodWord('cinema.flash.vo')); add('hero', hoodWord('cinema.flash.back'))
 const N: Record<string, number> = {dad: 5, mum: 3, mate: 4, kiosk: 4, neighbour: 4, elder: 2}
 for (const [who, n] of Object.entries(N)) for (let i = 0; i < n; i++) add(who as VoiceRole, hoodWord(`cinema.head.${who}.${i}`))
 for (let i = 0; i < 4; i++) for (const who of ['dad', 'mate', 'kiosk', 'neighbour', 'mum', 'elder'] as VoiceRole[]) add(who, hoodWord(`cinema.loss.${i}`))
