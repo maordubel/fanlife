@@ -53,15 +53,19 @@ bank is on the left (rule life-ussishkin-handedness; `tests/life-ussishkin-orien
 | Component | Reference | Status | Built as |
 |---|---|---|---|
 | S1: 14 rows, red and grey shells in a checkerboard, the club's name in blue shells, seat by seat | A 01:37, D 0:28, D 0:30 | VERIFIED | `HALL_STANDS near`, `S1_LETTERS`, `hallSeats.ts` (letters in Hapoel's skin only) |
-| S2: 3 rows, a cross-aisle with a glass rail, 11 rows, pale shells, a dark block between the stairs, a red and white stair | A 03:28-03:33 | VERIFIED | `HALL_STANDS far` |
+| S2: 14 even rows with nothing standing among them, pale shells, a dark block between the stairs, two red and white stairs | A 03:28, 03:31, 03:35 solved together, B 00:00; owner 25.12.2026 | VERIFIED | `HALL_STANDS far` |
 | E2: red rows on a platform, fewer toward the pale bank | A 03:55, A 01:37, B 00:00 | VERIFIED (look), INFERRED (each row's end) | `HALL_STANDS end-w` |
 | E1: no seats | A 03:37-03:41 | VERIFIED | none |
 | Broad red parapets up the banks' slanting ends | A 03:27, 03:41, 03:51 | VERIFIED | `terraces()` |
-| S2's low red wall with glass, open at its stairs; the red desk, the boards on legs | A 03:29-03:35 | VERIFIED | `s2_front()`, skin |
+| One perspex screen before S2, shielding the players' bench: a red wall, upright panes, a tier leaning to the court, taller in the middle | A 01:37, 03:28-03:35, B 00:00; owner 25.12.2026 | VERIFIED; the left stair's opening is the game's (it was shut) | `s2_front()` |
+| The scorers' long red desk, a lower table and a red box; the boards on red legs; a short bench of red shells on a blue printed base | A 03:28-03:35 | VERIFIED (the bench was half across the stair, moved clear) | `s2_front()`, skin |
+| A banner tied to the perspex behind the scorers on a match night | B 00:00 | VERIFIED | `HUNG_ADS`, match only |
+| The two teams' benches, the table's instruments, the ball rack | B 00:00 (people seated there) | INFERRED | skin |
+| Advertisements' places: E2's boards, S2's boards, E1's panels, the oblique wall, four squares and the strips on the floor | A 03:27-03:57, A 01:37, B 00:00 | VERIFIED (places); the art is FAN LIFE's | `hallAds.ts` |
 | S1's low white boards with the club's own words | A 03:45-03:51 | VERIFIED | skin, Hapoel only; other clubs their letters |
-| E2's four tall boards, blue and pale in turn | A 03:55, A 01:37 | VERIFIED (planes) | skin, blank |
+| E2's four tall boards, blue and pale in turn | A 03:55, A 01:37 | VERIFIED (planes) | skin, FAN LIFE's posters |
 | Glass partition up S1's middle stair; the players' corner by E1 with its curtain and handrails | A 03:43-03:53, D 0:30 | VERIFIED | `s1_front()` |
-| Bench shelter, red frame, angled glass, white chairs | C 05:30 | VERIFIED | skin, match days |
+| Bench shelter, red frame, angled glass, white chairs | C 05:30 | read again 25.12.2026: it is the perspex screen itself | `s2_front()` |
 | E1's basket on red arms over a padded post; E2's on white arms off the column | A 03:39-03:41; A 01:37, 03:55 | VERIFIED | `baskets()`, traced separately |
 | Four-sided board over the centre, low on a match day and wound up when empty | B 00:00, C 20:30; A 01:37, D 0:28; owner 17.12 | VERIFIED (both heights) | `scoreboard.match / idle` |
 | Strings of little red and white shirts: S1's front, E2's end, under the pale bank's frame; S1's lower and slantwise on a match day | A 01:37, 03:28-03:31, D 0:28; B 00:00 | VERIFIED | `pennants`, `pennantMatch` |

@@ -2675,6 +2675,40 @@
       ]
     },
     {
+      "key": "life-hall-ads",
+      "kind": "generated",
+      "origin": "procedural",
+      "folder": "public/life/hall-ads",
+      "sourceUrl": null,
+      "sourceTitle": "FanLife LIFE • the posters of the hall, drawn as vectors by scripts/life/blender/ussishkin/ads.mjs (own work; the house fonts; FAN LIFE's own mark)",
+      "treatment": [
+        "encode-webp",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "גיליון הפוסטרים של FAN LIFE לאולם, בסגנון פרסומות של פעם. צויר כולו בסקריפט שבמאגר. כל המוצרים בו בדויים ושלנו, ואין בו מותג אמיתי. תלוי רק במקומות שבהם היו פרסומות באולם המקורי.",
+      "match": [
+        "*.webp"
+      ]
+    },
+    {
+      "key": "life-own-products",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/products",
+      "sourceUrl": null,
+      "sourceTitle": "FanLife LIFE • our own fictional products (MAVRO, Leah, SUNNY, GATE 5, KOL, LUCKY, SIX O'CLOCK), modelled by scripts/life/products/build.py with labels by labels.mjs (own work)",
+      "treatment": [
+        "encode-webp",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "סדרת המוצרים הבדויים של עולם המשחק. נבנו בבלנדר ותוויותיהם צוירו בסקריפט, הכול במאגר. מוצרי המבוגרים (MAVRO, SUNNY) הם תפאורה בלבד: הילד לעולם לא מעשן ולא שותה.",
+      "match": [
+        "*.glb"
+      ]
+    },
+    {
       "key": "life-bloomfield-old",
       "kind": "backdrop",
       "origin": "procedural",

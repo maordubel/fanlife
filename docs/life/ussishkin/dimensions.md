@@ -21,13 +21,14 @@ places is now triangulated, not judged by proportion. That replaced most of the 
 | White wall below green ribs | 4.55 m at E1 and the oblique wall, 5.7 m at E2 | A 03:37, 03:55 | INFERRED |
 | Portal frames | 4, spanning the hall's length, at v -16.8, -6.6, 0, 9.3 | A 03:27-03:57 with D 0:28 | VERIFIED (count over the floor), INFERRED (planes) |
 | S1 | 14 rows, tread 0.729 m, rise 0.455 m, lip v 10.86, stairs at u 2.8, -5.85, 11.75, -14.65, top 6.58 m | every row's ends in A 01:37 and D 0:28 (under a pixel) | INFERRED |
-| S2 | 3 rows, a cross-aisle of 0.85 m, 11 rows; tread 0.709, rise 0.443, lip v -9.9, stairs at u -4.65 and 4.7, top 6.23 m, E1 end cut by the oblique wall | A 03:28-03:33 | INFERRED |
+| S2 | 14 rows, tread 0.752, rise 0.456, lip v -10.3, stairs at u -4.65 and 4.7, top 6.23 m, E1 end cut by the oblique wall | A 03:28, 03:31, 03:35 with A 01:37 (0.8 px) | INFERRED |
 | E2 | up to 5 rows on a 1.5 m platform, fewer toward the pale bank; tread 0.75, rise 0.45 | A 03:55, A 01:37, B 00:00 | INFERRED |
 | Seat spacing | 0.456 m (17 shells between two stairs) | S1's lettering, A 01:37 | INFERRED |
-| Seats drawn | 1,395 | the rows and the spacing above | INFERRED, not a capacity |
+| Seats drawn | 1,385 | the rows and the spacing above | INFERRED, not a capacity |
 | Rim | 3.05 m, 1.575 m in from the baseline | regulation | VERIFIED (rule) |
 | Backboard | 1.80 x 1.05 m, bottom 2.90 m | regulation | VERIFIED (rule) |
-| S2's front | red wall 0.62 m, glass to 1.3 m, posts every 1.6 m, v -9.5 | A 03:31, C 13:00 | INFERRED |
+| S2's screen | red wall 0.69 m, upright panes to 1.34 m every 0.53 m, a tier leaning 0.42 m a metre to 1.89 m and to 2.27 m between u -2.7 and 3.5; v -10.2 | A 03:28-03:35, A 01:37 |
+| Scorers' desk | u 0.47 to 2.66, 0.82 m high; side table 0.65 m, red box 0.97 m; v -9.4 to -8.8 | A 03:31 | INFERRED |
 | Four-sided board | 2.05 x 1.4 m, centre u -0.9 v 0; 5.2 m up on a match day, 7.65 m when the hall is empty | B 00:00; A 01:37 with D 0:28 | INFERRED |
 | Lamps | 7 x 4 grid, mouths 8.9 m up | D 0:28, A 02:00 | INFERRED |
 | Street door and the way in under E2 | one line at v 10.2; door 1.9 m wide, 2.1 m high; way in 1.4 m wide, 1.95 m high, its mouth between the red column (v 9.3) and S1's end (v 10.86) | the gap in A 03:55; D 0:19 (the door's half of the front) | INFERRED |
