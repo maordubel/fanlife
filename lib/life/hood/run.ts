@@ -77,9 +77,14 @@ export function lineFor(run: HoodRun, p: HoodPerson): string {
   return run.job === 'done' ? 'hood.say.neighbour.done' : 'hood.say.neighbour.idle'
 }
 
+/** how near the one he was sent to a talk begins by itself */
+export const ARRIVED = 2.6
 /** `wait`: he is being asked something, or is about to be (story/play.ts → missionWaits). The street goes on and he walks in it; the mission's next step does not start before he has answered. */
 export function stepHood(run: HoodRun, input: Input, dt = STEP, wait = false): HoodEvent[] {
   const {level, sim} = run, open = sim.step
+  // (rule life-one-yes) he has come to the one he was sent to: the talk begins, and nobody presses for it
+  const at = wait || run.job !== 'active' ? undefined : level.steps[open]
+  if (at?.kind === 'talk' && Math.hypot(at.x - sim.x, at.z - sim.z) < Math.min(at.r, ARRIVED) && !input.act) input = {...input, act: true}
   if (wait) sim.step = level.steps.length
   stepSim(level, sim, input, dt)
   if (wait) sim.step = open

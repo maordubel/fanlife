@@ -1,5 +1,82 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 36 (2014) · The Passenger Seat `dads-last-away`
+
+*Chapter · Adult · given by Dad at The corner · matchday · 16:50 (afternoon)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off; release when the night is won. A chapter of the spine.
+- **Who wants what:** Dad gives it: “An away trip. You drive. Today I sit in the passenger seat and you tell me the way.”
+- **What changes:** the life remembers `story:took-dad` · keeps “A receipt from a roadside stop” in the Box
+- **Playable action:** He plays “The seat beside you”: Get him there, and hear him out. Before it: fetch sandwich at Home → talk to Dad.
+- **Establishing shot:** Wide on The corner (on Geula), afternoon, 16:50, 2014. Slate: on Geula · afternoon · 16:50 · 2014.
+- **Blocking:** Dad at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Geula) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the stop halfway, Dad is tired. More tired than he will say.”). During “The seat beside you” the camera does not move: precision input.
+- **Important prop:** A receipt from a roadside stop · sandwich
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Turn back, and listen on the radio together → no line: the aftermath card says it · Carry on, slowly → no line: the aftermath card says it
+- **Handoff back to gameplay:** the watch card (a recorded link or nothing). Then control returns in the street at The corner.
+- **Contract (§4):** hook “An away trip. You drive. Today I sit in the passenger seat and you tell me the way.” · need: Dad asks it · collision “At the stop halfway, Dad is tired. More tired than he will say.” · approaches: 2 steps in the first way · play: The seat beside you: Get him there, and hear him out · complication: Turn back, and listen on the radio together / Carry on, slowly · payoff the aftermath card · aftermath: the life remembers `story:took-dad` · keeps “A receipt from a roadside stop” in the Box
+
+**The offer**
+
+> **Dad:** “An away trip. You drive. Today I sit in the passenger seat and you tell me the way.”
+
+- If he comes back while it is open — Dad: “The away. You drive. I complain.”
+- When it is done — Dad: “Thank you. That’s all. Thank you.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Drive him, sandwiches packed** `drive-him`
+   1. Fetch 2 × sandwich at Home — objective: “Pick up something to eat”
+   2. Talk to Dad (Home): Dad: “Is that tea? Then drive like it.”
+      - **Mini-game opens here:** “The seat beside you” (`drive-dad`) — Get him there, and hear him out. How: Push up a little: gas. Back: brake. Your thumb is your foot: up a little to go, back a little to slow. While the tea is still, he talks. Brake hard and the story stops. He will ask for a stop.
+   - **What this way changes:** Dad +2 (bond)
+
+2. **The coach, like before** `the-coach-like-before`
+   1. Talk to Rafi (Kiosk corner): Rafi: “The coach? I’ll find you two seats near the front. Near the door.”
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
+   - **What this way changes:** Rafi +1 (bond)
+
+3. **Ring Ofir, after all these years** `call-the-old-crew`
+   1. Talk to Ofir (The corner): Ofir: “Your dad? Away? I’m coming. I’d come for him even if not for you.”
+      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
+   - **What this way changes:** Ofir +2 (bond) · the life remembers `story:mate` = back
+
+**The turn (told as it happens, after his first step)**
+
+> “At the stop halfway, Dad is tired. More tired than he will say.”
+
+- **Turn back, and listen on the radio together** `turn-back` → Dad +2 (bond) · the life remembers `story:last-away` = turned-back
+- **Carry on, slowly** `slowly-on` → reputation +1 · the life remembers `story:last-away` = made-it
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Ask me tomorrow what the score was. I’ll tell you about the sandwich.”
+
+**Aftermath**
+
+> A receipt from a roadside stop: two teas, one sandwich, shared.
+
+- **What is true afterwards, whatever he chose:** the life remembers `story:took-dad` · keeps “A receipt from a roadside stop” in the Box
+
+**The night (the Fitter’s READY archive row, printed as recorded)**
+
+- **Date:** 2013-07-18 · **Competition / note, as filed:** UEFA Europa League
+- **As recorded:** Beroe Stara Zagora 1-4 Hapoel Tel Aviv · **opponent:** Beroe Stara Zagora · **result for the club:** won
+- **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
+- **Where he lives it:** not a walk into the ground.
+- **In the ground:** 5 goals the archive records (4 for the club) are lived on the live clock; how he knew the first one is kept (seen · heard · radio · told · late · tv · work).
+- **The walk home:** the bridge film “walk-home-won”.
+- **Watch:** the watch card is offered after the chapter (a tap loads the film; Continue is never blocked).
+- **YouTube (the match):** no recorded link of this match.
+- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.dads-last-away`: “Dad on the stairs with a flask and two cups. He has been ready since six.”
+
 ### Age 36 (2014) · The School Run `school-run`
 
 *This week (standing work) · Adult · given by Batya at School · any day · 07:35 (morning)*
@@ -7109,82 +7186,6 @@
 
 One a year at most, the most important, from age six. Only dated, sourced rows the archive marks as won; the date and the result exactly as recorded. Presence is kept as lived and never raised. Each choice opens its mini-game, then the watch card of that night.
 
-### 10 March 1984 · derby · Hapoel Tel Aviv 1-0 Maccabi Tel Aviv
-
-- **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
-
-#### The build-up · the derby · age 6 · night
-
-> **HOOK (countdown):** *The street has been counting all week. Three. Two…*
-> *All week the street talks about one thing: the derby against Maccabi Tel Aviv.*
-> **Dad:** Shoes on. I’ve waited years to take you to one like this.
-> *10 March 1984. The kind of night people talk about for years.*
-
-- **Queue with Dad at the ticket desk** — mini-game: `ticket-desk`
-  - Your door. Then the corner, scarves already out. Then the ticket window, the queue round the block. Then the gate, the steps, the stand.
-  - Two, please. One for him. His first one like this.
-  - after the game: clean “The last two tickets in the row. You are in.” · scrappy “The queue nearly beat you. In at the whistle.” · missed “The window shuts two in front of you. You hear it from outside, through the wall.”
-  - what stays: “In for the derby with Dad.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad · the life remembers `gn-in:7cc177b9ab30` = ticket-desk · Dad +1 (bond)
-
-- **Run for the last bus with Dad** — mini-game: `last-bus` (needs 1 coins)
-  - Your door. Then the corner, scarves already out. Then the stop, the last bus. Then the gate, the steps, the stand.
-  - The last bus, standing room only, scarves out of every window.
-  - after the game: clean “Through the turnstile as the whistle goes. You are in.” · scrappy “In at kick-off, out of breath, up the steps two at a time.” · missed “The bus pulls away without you. You hear it on a shop radio, nose to the glass.”
-  - if he cannot: **No fare. Walk it, and hear it from outside** — You walk. By the time you get there the gates are shut. Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it. (You walked. You heard it from outside the wall.)
-  - what stays: “The last bus. In as it kicked off.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad · the life remembers `gn-in:7cc177b9ab30` = bus · -1 coins · Dad +1 (bond)
-
-- **Stay in with the radio** — mini-game: `radio-dial`
-  - Your kitchen. The radio, the dial, the door left open to the street.
-  - The dial between two stations until the voice comes clear.
-  - after the game: clean “Clear as a bell. Every word of it.” · scrappy “Crackle, then the roar. Enough.” · missed “Static at the worst moment. You heard the street before the radio.”
-  - what stays: “You heard it on the radio, at home.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad
-
-- **No ticket. Stand outside under the lights** — mini-game: `terrace-echo`
-  - Your door. Then the corner, scarves already out. Then the gate, shut; the wall, and the roar over it.
-  - A hundred others without tickets, reading the game off the roar.
-  - after the game: clean “You read every chance off the noise. You knew the goal before the radio did.” · scrappy “Some of it you guessed. The last roar you didn’t need to.” · missed “The noise came in waves you couldn’t read. Then one you could.”
-  - what stays: “Outside the wall, reading it off the roar.” · the life remembers `gn-watch` = 7cc177b9ab30 · the life remembers `gn-day:7cc177b9ab30` = 1:1 · the life remembers `gn-age:7cc177b9ab30` = 6 · the life remembers `gn-with:7cc177b9ab30` = dad
-
-#### The morning after · the derby · age 6 · morning
-
-> **HOOK (paper):** *The paper knows the score. It doesn’t know where you were.*
-> *The morning after. The back page is pegged up on the kiosk: “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”.*
-> **Rafi:** Moshe Sinai! Did you see Moshe Sinai? I’ll be saying that name till I die.
-
-- **Buy the paper and keep the back page** (needs 1 coins)
-  - You fold it so the score is on the outside.
-  - if he cannot: **Read it over somebody’s shoulder** — You read it twice over a stranger’s shoulder. He lets you. (You read the paper over a stranger’s shoulder.)
-  - what stays: “The back page is yours: “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”.” · -1 coins · keeps “The back page: “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”” in the Box
-
-- **Sing “Moshe Sinai” down the street**
-  - The street joins in by the second line.
-  - what stays: “You sang Moshe Sinai down the street. The street sang back.” · reputation +1
-
-- **Tell them where you were**
-  - You tell it from home: the street knew before you did.
-  - what stays: “You told it as it was.” · Rafi +1 (bond)
-
-#### Where were you that night? · age 16 · memory
-
-> **HOOK (die-hard):** *Years later the score is easy. The question is where you were.*
-> *Years later, somebody brings it up, the way people do: 10 March 1984, “Hapoel Tel Aviv 1-0 Maccabi Tel Aviv”.*
-> **Ofir:** Where were you that night?
-
-- **Tell it as it was**
-  - **Pogi:** Inside. I was inside. I can still tell you where I stood.
-  - what stays: “You told it as it was.” · reputation +1
-
-- **Name everyone who was with you** — mini-game: `who-was-there`
-  - Nobody, you came alone. Then everybody around you.
-  - after the game: clean “Every name, in order. Nobody left out.” · scrappy “You missed one. You remember him on the way home.” · missed “The names blur. The night doesn’t.”
-  - what stays: “You named everybody who was with you that night.” · nothing material
-
-- **“Around.” Leave it at that**
-  - Some nights you keep for yourself.
-  - what stays: “You kept that night to yourself.” · nothing material
-
 ### 5 July 1986 · europe · Grazer AK 2-3 Hapoel Tel Aviv
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
@@ -9675,6 +9676,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.convoy-ride.title.market`: “Through the market”
 - `story.act.convoy-ride.touch`: “Thumb up: faster. Down: slower.”
 - `story.act.convoy-ride.verb`: “Ride”
+- `story.act.cue.aerial-far`: “He jumped. Go wide”
+- `story.act.cue.aerial-hold`: “Hold him there”
+- `story.act.cue.aerial-rest`: “Keep your finger down, or your arm drops”
+- `story.act.cue.aerial-slide`: “Slide your finger: your arm follows”
 - `story.act.cue.belongs`: “Tap where it belongs”
 - `story.act.cue.bus-cab`: “Seat fans and pay the driver”
 - `story.act.cue.bus-door`: “Flick up, or aside”
@@ -10110,6 +10115,36 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.act3d`
 
+- `story.act3d.aerial.ctl.down`: “Lower”
+- `story.act3d.aerial.ctl.left`: “Left”
+- `story.act3d.aerial.ctl.right`: “Right”
+- `story.act3d.aerial.ctl.up`: “Higher”
+- `story.act3d.aerial.goal.done`: “Goal!”
+- `story.act3d.aerial.goal.find`: “Find the voice”
+- `story.act3d.aerial.goal.follow`: “Stay with it”
+- `story.act3d.aerial.goal.name`: “Did it go in? Find him!”
+- `story.act3d.aerial.hint`: “Watch Dad’s hand.”
+- `story.act3d.aerial.say.did`: “You brought us that. You did.”
+- `story.act3d.aerial.say.down`: “Lower, lower.”
+- `story.act3d.aerial.say.first`: “Slowly. He’s in there somewhere.”
+- `story.act3d.aerial.say.goal`: “…in the net! Goal! GOAL!”
+- `story.act3d.aerial.say.goal.one`: “…in the net! [rName]! GOAL!”
+- `story.act3d.aerial.say.goal.two`: “…[rName]! And now [rName2] as well! TWO!”
+- `story.act3d.aerial.say.gone`: “He’s gone. We’ll never know…”
+- `story.act3d.aerial.say.heard-it`: “Hear that? That’s ours. That’s the whole street!”
+- `story.act3d.aerial.say.left`: “Left!”
+- `story.act3d.aerial.say.name`: “…he’s through! He shoots, and it’s…”
+- `story.act3d.aerial.say.name.one`: “…[rName]! [rName], and it’s…”
+- `story.act3d.aerial.say.no`: “No! Who? Did it go in?”
+- `story.act3d.aerial.say.play.0`: “…and welcome, if you’ve only just found us…”
+- `story.act3d.aerial.say.play.1`: “…no, it’s gone out. On we go…”
+- `story.act3d.aerial.say.play.2`: “…I can’t hear myself in here…”
+- `story.act3d.aerial.say.play.3`: “…and again they come, listen to that noise…”
+- `story.act3d.aerial.say.play.4`: “…here, here it comes…”
+- `story.act3d.aerial.say.right`: “Right!”
+- `story.act3d.aerial.say.street`: “GOOOAL!”
+- `story.act3d.aerial.say.there`: “There! Don’t move!”
+- `story.act3d.aerial.say.up`: “Higher!”
 - `story.act3d.bus.ctl.drop`: “Let go, or wave him aside”
 - `story.act3d.bus.ctl.next`: “The next one”
 - `story.act3d.bus.ctl.turn`: “Turn it, or let him on”
@@ -10155,6 +10190,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.cab.say.left`: “Hey! And me?”
 - `story.act3d.cab.say.pool`: “Five? I did not see that.”
 - `story.act3d.cab.say.walk`: “I’ll walk. I know the way.”
+- `story.act3d.call.aerial.bus`: “The bus!”
+- `story.act3d.call.aerial.goal`: “GOAL!”
+- `story.act3d.call.aerial.in`: “Got him!”
+- `story.act3d.call.aerial.street`: “Listen!”
 - `story.act3d.call.against`: “With the coat”
 - `story.act3d.call.alley`: “Shortcut!”
 - `story.act3d.call.allin`: “Like a glove”
@@ -10728,6 +10767,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.hand.tale.1`: “My father walked me out this way.”
 - `story.act3d.hand.tale.2`: “He never told me who to love.”
 - `story.act3d.hand.tale.3`: “Do not tell Mum about the ice cream.”
+- `story.act3d.how.aerial`: “Slide: your arm goes with your finger. Dad shows you where.”
 - `story.act3d.how.bus`: “Slide, turn, let go”
 - `story.act3d.how.cab`: “Drag them into the seats”
 - `story.act3d.how.capo`: “Turn, hold, let go on the drum”
@@ -11171,6 +11211,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.say.stitch`: “Wait… I’ve got a stitch!”
 - `story.act3d.run.say.with`: “Together, then. Come on!”
 - `story.act3d.run.say.won`: “Too slow! Again?”
+- `story.act3d.score.aerial`: “of the match heard”
 - `story.act3d.score.face`: “held”
 - `story.act3d.score.flight`: “close ones”
 - `story.act3d.score.hush`: “seconds of silence”
@@ -11216,6 +11257,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stall.say.coat`: “The coat! Cover it!”
 - `story.act3d.stall.say.cup`: “You sell, I watch the corner.”
 - `story.act3d.stall.say.kiosk`: “The till is yours. And no snacking.”
+- `story.act3d.stat.aerial.goal`: “Seconds without the voice: [n]”
+- `story.act3d.stat.aerial.street`: “The street told you first”
 - `story.act3d.stat.bus`: “[n] on board, and the promised seat was kept”
 - `story.act3d.stat.bus.left`: “[n] on board. One of them ran after the bus”
 - `story.act3d.stat.cab`: “All [n] of them in, [of] on the meter”
@@ -11324,6 +11367,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.swap.say.need`: “Need!”
 - `story.act3d.swap.say.start`: “Look who I have here.”
 - `story.act3d.swap.say.yard`: “To the wall. All of it.”
+- `story.act3d.tap.aerial`: “Dad moves your wrist”
 - `story.act3d.tap.bus`: “The next one”
 - `story.act3d.tap.cab`: “Seat the next one”
 - `story.act3d.tap.capo`: “Call”
@@ -11671,6 +11715,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.first-touch.left`: “They play on. The ball rolls past your shoes once.”
 - `story.call.act.first-touch.no`: “I’m only watching”
 - `story.call.act.first-touch.yes`: “Here, to me!”
+- `story.call.act.first-voice.ask`: “He’s drowning in there. Have you got a free arm?”
+- `story.call.act.first-voice.left`: “Dad holds it himself, with his ear a metre from the set. He hears every other word.”
+- `story.call.act.first-voice.no`: “Somebody else hold it”
+- `story.call.act.first-voice.yes`: “Give me the aerial”
 - `story.call.act.four-journeys.ask`: “It’s a way to go, and the clock’s running. Are you up for it?”
 - `story.call.act.four-journeys.ask2`: “Your legs are quicker than anybody’s. Will you go?”
 - `story.call.act.four-journeys.left`: “The way stays where it was. You hear later who took it.”
@@ -12583,9 +12631,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.rail.most`: “Most of the rail came back to you. Dad did the rest.”
 - `story.mem.act.rail.some`: “You mixed the shirts up. Dad did not mind; he told you each one.”
 - `story.mem.act.rail.whole`: “Every shirt found its twin. Dad hummed the whole time.”
-- `story.mem.act.station.clear`: “You held the station yourself. Dad never forgets who found it.”
-- `story.mem.act.station.hiss`: “It never came clear. You all listened to the hiss and guessed.”
-- `story.mem.act.station.with-mum`: “Mum held the cable and you found it. Two hands, one station.”
+- `story.mem.act.station.clear`: “You brought the voice back yourself. Dad never forgets who found it.”
+- `story.mem.act.station.hiss`: “The voice never came back. The street told you, through the window.”
+- `story.mem.act.station.with-mum`: “You lost the voice and found it again, and the whole kitchen shouted at once.”
 - `story.mem.act.street.close`: “Next goal wins, he said. It went on until it was dark.”
 - `story.mem.act.street.lost`: “He kept all five out. He still brings it up.”
 - `story.mem.act.street.won`: “Your mate tells it at school: three past him, and the bin moved.”
@@ -12658,7 +12706,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.gang.results`: “The one with the notebook writes tonight down before the whistle.”
 - `story.mem.hero.both`: “The man and the job were two things, you said. You were right.”
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
-- `story.mem.idle.dad.radio`: “Pogi, my aerial man. Nobody breathe till half-time.”
+- `story.mem.idle.dad.radio`: “Pogi, my aerial man. How’s the arm?”
 - `story.mem.idle.dad.way-in`: “Pogi. Still got your half of the ticket? Course you have.”
 - `story.mem.idle.dad.way-in.goal`: “Pogi. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Pogi. The shirt still fits? Course it does.”
@@ -12921,7 +12969,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.promise.return-loan`: “Return the loan”
 - `story.promise.ride-back`: “A ride owed”
 - `story.promise.same-spot`: “The same place next time”
-- `story.promise.second-half`: “Dad saves you the second half”
+- `story.promise.second-half`: “Dad saves you the rest of the match”
 - `story.promise.show-again`: “See it again tomorrow”
 - `story.promise.show-the-picture`: “Show them the picture”
 - `story.promise.talk-tomorrow`: “We talk tomorrow”
@@ -12939,6 +12987,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.question.child`: “Who gave it to you?”
 - `story.question.teen`: “What kind of supporter are you?”
 - `story.question.young`: “What does it cost you, and what will you give back?”
+
+### `story.radio`
+
+- `story.radio.day`: “One afternoon”
+- `story.radio.sides`: “What a match”
 
 ### `story.route`
 

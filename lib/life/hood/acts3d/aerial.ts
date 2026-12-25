@@ -32,7 +32,7 @@ export type AerialS = Act3dState & {kind: 'aerial'; v: AerialV; aspect: number; 
   /** the bus under the window: when it passes, and whether it has */ bus: number; bused: boolean; /** seconds it took him to bring the voice back */ back: number; arm: number; call: ActCall | null; line: number; next: () => number}
 export type AerialScene = {k: 'aerial'; v: AerialV; phase: Phase; pt: number; hand: L3; tip: L3; lean: number; sig: number; /** the needle on the dial, 0 … 1 */ dial: number; shake: number; bus: number; heard: number}
 
-export const AER = {/** the voice is in within this, and is felt from this far */ on: 0.3, warm: 1.25, /** the first catch, the match in pieces, the cut */ catch: 0.9, need: 7.5, followMax: 24, back: 0.65, lostMax: 14, end: 4.6, streetEnd: 5.4, limit: 70} as const
+export const AER = {/** left alone this long, his father lifts his arm for him */ helped: 9, /** the voice is in within this, and is felt from this far */ on: 0.3, warm: 1.25, /** the first catch, the match in pieces, the cut */ catch: 0.9, need: 7.5, followMax: 24, back: 0.65, lostMax: 14, end: 4.6, streetEnd: 5.4, limit: 70} as const
 export const TABLE_Y = 0.745, CHAIR_Y = 0.46
 const p3 = (u: number, y: number, v: number): L3 => ({u, y, v})
 const mix = (a: L3, b: L3, k: number): L3 => p3(lerp(a.u, b.u, k), lerp(a.y, b.y, k), lerp(a.v, b.v, k))
@@ -68,6 +68,8 @@ function step(s: AerialS, dt: number): ActCue[] {
   // his arm: it goes where the finger goes, it holds while the finger rests, it comes down when nobody asks it to stay up
   if (s.key.x || s.key.y) { s.tx = clamp(s.tx + s.key.x * dt * 1.25, -1, 1); s.ty = clamp(s.ty + s.key.y * dt * 1.25, -1, 1) }
   if (!s.hand && !s.held && !s.assist) s.ty = Math.max(-0.8, s.ty - dt * 0.32)
+  // a child who only looks: after a while his father takes the wrist and lifts it there, so the voice is found and the scene goes on
+  if (s.phase === 'find' && s.pt > AER.helped && !s.hand && !s.held) { const h = Math.min(1, dt * 1.6); s.tx += (s.px - s.tx) * h; s.ty += (s.py - s.ty) * h }
   s.arm = clamp(s.arm + dt * (s.y > 0.45 ? 0.07 : -0.12)); const w = Math.min(1, dt * 9); s.x += (s.tx - s.x) * w; s.y += (s.ty - s.y) * w
   // the voice walks
   if (s.phase === 'follow') { const k = 0.34 + 0.05 * s.lv, a = s.pt * k + s.seed % 6; s.px = 0.62 * Math.sin(a * 1.7 + 0.6); s.py = 0.28 + 0.5 * Math.sin(a * 1.13 + 2)

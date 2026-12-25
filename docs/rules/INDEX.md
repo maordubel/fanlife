@@ -416,3 +416,5 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-bus-everywhere](life-bus-everywhere.md) · LIFE: a bus stop is a short walk from every street of the map, real stops first, and a ride joins any two of them by road (24.12.2026)
 - [album-spots](album-spots.md) · THE ALBUM on every page that names a man: one component in three sizes, five open men a day, an empty frame until he is held, a link that lands on his page (24.12.2026)
 - [printful-line-survives](printful-line-survives.md) · Printful: one drawing at a time, one product a run, saved as it finishes; a supporter's print is known by its words as well as its id (25.12.2026)
+- [life-one-yes](life-one-yes.md) · LIFE: the way he chose is his yes and it begins by itself; people walk up to him; no card before a game, nothing laid over one, nothing said twice (25.12.2026)
+- [life-the-first-mission](life-the-first-mission.md) · LIFE: the first mission stands on a real match, is given by his father in need, is one gesture, and ends on the question the next chapter answers (25.12.2026)

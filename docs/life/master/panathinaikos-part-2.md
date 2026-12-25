@@ -1,5 +1,77 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+## Age 56
+
+*Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
+
+### Age 56 · Who Holds the Tickets `who-holds-the-tickets`
+
+*Chapter · Adult · given by Kostas at The corner · matchday · 16:50 (afternoon)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); the build toward kick-off. A chapter of the spine.
+- **Who wants what:** Kostas gives it: “You’ve got the tickets this time. Who are you taking?”
+- **What changes:** keeps “A spare ticket, never used” in the Box
+- **Playable action:** He plays “The table”: A yes for every job. Before it: fetch ticket at Home → talk to Kostas.
+- **Establishing shot:** Wide on The corner (on Αλεξάνδρας), afternoon, 16:50. Slate: on Αλεξάνδρας · afternoon · 16:50.
+- **Blocking:** Kostas at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the turnstiles they stop. They have never been in.”). During “The table” the camera does not move: precision input.
+- **Important prop:** A spare ticket, never used · ticket
+- **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
+- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Take them through your gate → no line: the aftermath card says it · Go in their way → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook “You’ve got the tickets this time. Who are you taking?” · need: Kostas asks it · collision “At the turnstiles they stop. They have never been in.” · approaches: 2 steps in the first way · play: The table: A yes for every job · complication: Take them through your gate / Go in their way · payoff the aftermath card · aftermath: keeps “A spare ticket, never used” in the Box
+
+**The offer**
+
+> **Kostas:** “You’ve got the tickets this time. Who are you taking?”
+
+- If he comes back while it is open — Kostas: “The tickets. They’re in your pocket.”
+- When it is done — Kostas: “They’ll talk about this one.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **Hand them out yourself** `hand-them-out`
+   1. Fetch 2 × ticket at Home — objective: “Take the tickets”
+      - **Mini-game opens here:** “The table” (`three-yeses`) — A yes for every job. How: Tap a job, then someone free that night. Compare the night on each job with the free nights below. Give each job to a different person. Dragging works too. Scene: A table with three jobs and three volunteers.
+   2. Talk to Kostas (The corner): Kostas: “You’re buying the pies, then.”
+   - **What this way changes:** Kostas +1 (bond)
+
+2. **The young one from the pitch** `the-young-one`
+   1. Fetch ticket at Home — objective: “Take the tickets”
+      - **Mini-game opens here:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs. Scene: One thing on a shelf, and an open hand below it..
+   - **What this way changes:** The little one +1 (bond)
+
+3. **Meet at the corner, like always** `meet-at-the-corner`
+   1. Go to The corner (on Αλεξάνδρας) — objective: “To the corner”
+      - **Mini-game opens here:** “The platform” (`platform-run`) — Get to the door before it shuts. How: Steer through gaps toward the bus door. Drag toward an opening. Keep moving to the door. If the bus goes, swipe up for the other bus or wait for a taxi. Scene: A crowded bus bay at night. Our bus is pulling out; another wears the rival crest..
+   - **What this way changes:** reputation +1
+
+**The turn (told as it happens, after his first step)**
+
+> “At the turnstiles they stop. They have never been in.”
+
+- **Take them through your gate** `your-gate` → the life remembers `story:tickets` = your-gate · reputation +1
+- **Go in their way** `their-way` → the life remembers `story:tickets` = their-way · The little one +1 (bond)
+
+**The one last step every way ends on:** Talk to Foteini (Home): Foteini: “Through their eyes: the steps, the light, a sound like a wave. And you, ahead, not looking back.”
+
+**Aftermath**
+
+> A spare ticket you never needed, folded in your wallet.
+
+- **What is true afterwards, whatever he chose:** keeps “A spare ticket, never used” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.who-holds-the-tickets`: “The envelope is in your pocket this time. You check it at every corner.”
+- `story.s.who-holds-the-tickets.neighbour`: “Take the young one. They’ve never been.”
+
+---
+
 ## Age 58
 
 *Time card: the film “age-jump” (Age [age] · [year] · [town]): 3 shots (crane, plate, match); on screen: “Everything changed. One thing never did.” · “Age [age] · [year] · [town]”.*
@@ -17150,6 +17222,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.convoy-ride.title.market`: “Through the market”
 - `story.act.convoy-ride.touch`: “Thumb up: faster. Down: slower.”
 - `story.act.convoy-ride.verb`: “Ride”
+- `story.act.cue.aerial-far`: “He jumped. Go wide”
+- `story.act.cue.aerial-hold`: “Hold him there”
+- `story.act.cue.aerial-rest`: “Keep your finger down, or your arm drops”
+- `story.act.cue.aerial-slide`: “Slide your finger: your arm follows”
 - `story.act.cue.belongs`: “Tap where it belongs”
 - `story.act.cue.bus-cab`: “Seat fans and pay the driver”
 - `story.act.cue.bus-door`: “Flick up, or aside”
@@ -17585,6 +17661,36 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.act3d`
 
+- `story.act3d.aerial.ctl.down`: “Lower”
+- `story.act3d.aerial.ctl.left`: “Left”
+- `story.act3d.aerial.ctl.right`: “Right”
+- `story.act3d.aerial.ctl.up`: “Higher”
+- `story.act3d.aerial.goal.done`: “Goal!”
+- `story.act3d.aerial.goal.find`: “Find the voice”
+- `story.act3d.aerial.goal.follow`: “Stay with it”
+- `story.act3d.aerial.goal.name`: “Did it go in? Find him!”
+- `story.act3d.aerial.hint`: “Watch Dad’s hand.”
+- `story.act3d.aerial.say.did`: “You brought us that. You did.”
+- `story.act3d.aerial.say.down`: “Lower, lower.”
+- `story.act3d.aerial.say.first`: “Slowly. He’s in there somewhere.”
+- `story.act3d.aerial.say.goal`: “…in the net! Goal! GOAL!”
+- `story.act3d.aerial.say.goal.one`: “…in the net! [rName]! GOAL!”
+- `story.act3d.aerial.say.goal.two`: “…[rName]! And now [rName2] as well! TWO!”
+- `story.act3d.aerial.say.gone`: “He’s gone. We’ll never know…”
+- `story.act3d.aerial.say.heard-it`: “Hear that? That’s ours. That’s the whole street!”
+- `story.act3d.aerial.say.left`: “Left!”
+- `story.act3d.aerial.say.name`: “…he’s through! He shoots, and it’s…”
+- `story.act3d.aerial.say.name.one`: “…[rName]! [rName], and it’s…”
+- `story.act3d.aerial.say.no`: “No! Who? Did it go in?”
+- `story.act3d.aerial.say.play.0`: “…and welcome, if you’ve only just found us…”
+- `story.act3d.aerial.say.play.1`: “…no, it’s gone out. On we go…”
+- `story.act3d.aerial.say.play.2`: “…I can’t hear myself in here…”
+- `story.act3d.aerial.say.play.3`: “…and again they come, listen to that noise…”
+- `story.act3d.aerial.say.play.4`: “…here, here it comes…”
+- `story.act3d.aerial.say.right`: “Right!”
+- `story.act3d.aerial.say.street`: “GOOOAL!”
+- `story.act3d.aerial.say.there`: “There! Don’t move!”
+- `story.act3d.aerial.say.up`: “Higher!”
 - `story.act3d.bus.ctl.drop`: “Let go, or wave him aside”
 - `story.act3d.bus.ctl.next`: “The next one”
 - `story.act3d.bus.ctl.turn`: “Turn it, or let him on”
@@ -17630,6 +17736,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.cab.say.left`: “Hey! And me?”
 - `story.act3d.cab.say.pool`: “Five? I did not see that.”
 - `story.act3d.cab.say.walk`: “I’ll walk. I know the way.”
+- `story.act3d.call.aerial.bus`: “The bus!”
+- `story.act3d.call.aerial.goal`: “GOAL!”
+- `story.act3d.call.aerial.in`: “Got him!”
+- `story.act3d.call.aerial.street`: “Listen!”
 - `story.act3d.call.against`: “With the coat”
 - `story.act3d.call.alley`: “Shortcut!”
 - `story.act3d.call.allin`: “Like a glove”
@@ -18203,6 +18313,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.hand.tale.1`: “My father walked me out this way.”
 - `story.act3d.hand.tale.2`: “He never told me who to love.”
 - `story.act3d.hand.tale.3`: “Do not tell Mum about the ice cream.”
+- `story.act3d.how.aerial`: “Slide: your arm goes with your finger. Dad shows you where.”
 - `story.act3d.how.bus`: “Slide, turn, let go”
 - `story.act3d.how.cab`: “Drag them into the seats”
 - `story.act3d.how.capo`: “Turn, hold, let go on the drum”
@@ -18646,6 +18757,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.say.stitch`: “Wait… I’ve got a stitch!”
 - `story.act3d.run.say.with`: “Together, then. Come on!”
 - `story.act3d.run.say.won`: “Too slow! Again?”
+- `story.act3d.score.aerial`: “of the match heard”
 - `story.act3d.score.face`: “held”
 - `story.act3d.score.flight`: “close ones”
 - `story.act3d.score.hush`: “seconds of silence”
@@ -18691,6 +18803,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stall.say.coat`: “The coat! Cover it!”
 - `story.act3d.stall.say.cup`: “You sell, I watch the corner.”
 - `story.act3d.stall.say.kiosk`: “The till is yours. And no snacking.”
+- `story.act3d.stat.aerial.goal`: “Seconds without the voice: [n]”
+- `story.act3d.stat.aerial.street`: “The street told you first”
 - `story.act3d.stat.bus`: “[n] on board, and the promised seat was kept”
 - `story.act3d.stat.bus.left`: “[n] on board. One of them ran after the bus”
 - `story.act3d.stat.cab`: “All [n] of them in, [of] on the meter”
@@ -18799,6 +18913,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.swap.say.need`: “Need!”
 - `story.act3d.swap.say.start`: “Look who I have here.”
 - `story.act3d.swap.say.yard`: “To the wall. All of it.”
+- `story.act3d.tap.aerial`: “Dad moves your wrist”
 - `story.act3d.tap.bus`: “The next one”
 - `story.act3d.tap.cab`: “Seat the next one”
 - `story.act3d.tap.capo`: “Call”
@@ -19146,6 +19261,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.first-touch.left`: “They play on. The ball rolls past your shoes once.”
 - `story.call.act.first-touch.no`: “I’m only watching”
 - `story.call.act.first-touch.yes`: “Here, to me!”
+- `story.call.act.first-voice.ask`: “He’s drowning in there. Have you got a free arm?”
+- `story.call.act.first-voice.left`: “Dad holds it himself, with his ear a metre from the set. He hears every other word.”
+- `story.call.act.first-voice.no`: “Somebody else hold it”
+- `story.call.act.first-voice.yes`: “Give me the aerial”
 - `story.call.act.four-journeys.ask`: “It’s a way to go, and the clock’s running. Are you up for it?”
 - `story.call.act.four-journeys.ask2`: “Your legs are quicker than anybody’s. Will you go?”
 - `story.call.act.four-journeys.left`: “The way stays where it was. You hear later who took it.”
@@ -20021,9 +20140,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.act.rail.most`: “Most of the rail came back to you. Dad did the rest.”
 - `story.mem.act.rail.some`: “You mixed the shirts up. Dad did not mind; he told you each one.”
 - `story.mem.act.rail.whole`: “Every shirt found its twin. Dad hummed the whole time.”
-- `story.mem.act.station.clear`: “You held the station yourself. Dad never forgets who found it.”
-- `story.mem.act.station.hiss`: “It never came clear. You all listened to the hiss and guessed.”
-- `story.mem.act.station.with-mum`: “Mum held the cable and you found it. Two hands, one station.”
+- `story.mem.act.station.clear`: “You brought the voice back yourself. Dad never forgets who found it.”
+- `story.mem.act.station.hiss`: “The voice never came back. The street told you, through the window.”
+- `story.mem.act.station.with-mum`: “You lost the voice and found it again, and the whole kitchen shouted at once.”
 - `story.mem.act.street.close`: “Next goal wins, he said. It went on until it was dark.”
 - `story.mem.act.street.lost`: “He kept all five out. He still brings it up.”
 - `story.mem.act.street.won`: “Your mate tells it at school: three past him, and the bin moved.”
@@ -20096,7 +20215,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.gang.results`: “The one with the notebook writes tonight down before the whistle.”
 - `story.mem.hero.both`: “The man and the job were two things, you said. You were right.”
 - `story.mem.hero.doubt`: “You never liked my hero. Say it again. I want to hear you argue.”
-- `story.mem.idle.dad.radio`: “Marios, my aerial man. Nobody breathe till half-time.”
+- `story.mem.idle.dad.radio`: “Marios, my aerial man. How’s the arm?”
 - `story.mem.idle.dad.way-in`: “Marios. Still got your half of the ticket? Course you have.”
 - `story.mem.idle.dad.way-in.goal`: “Marios. Eight years old and you saw that goal from my shoulders. Men waited half their lives for that.”
 - `story.mem.idle.kiosk.shirt`: “Marios. The shirt still fits? Course it does.”
@@ -20359,7 +20478,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.promise.return-loan`: “Return the loan”
 - `story.promise.ride-back`: “A ride owed”
 - `story.promise.same-spot`: “The same place next time”
-- `story.promise.second-half`: “Dad saves you the second half”
+- `story.promise.second-half`: “Dad saves you the rest of the match”
 - `story.promise.show-again`: “See it again tomorrow”
 - `story.promise.show-the-picture`: “Show them the picture”
 - `story.promise.talk-tomorrow`: “We talk tomorrow”
@@ -20377,6 +20496,11 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.question.child`: “Who gave it to you?”
 - `story.question.teen`: “What kind of supporter are you?”
 - `story.question.young`: “What does it cost you, and what will you give back?”
+
+### `story.radio`
+
+- `story.radio.day`: “One afternoon”
+- `story.radio.sides`: “What a match”
 
 ### `story.route`
 

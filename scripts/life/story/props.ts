@@ -173,8 +173,8 @@ export const NOT_A_THING: Readonly<Record<string, string>> = {
   'time and the match': 'days year rain lights life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set',
   'hands, faces, sleeves': 'foot hand hands finger thumb mouth face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold',
   'words, sums and feelings': 'message move way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
-  // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got)
-  'the same word for something else': 'box ring ticket screen',
+  // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got, a radio he does without)
+  'the same word for something else': 'box ring ticket screen radio',
   'describing the word after it': 'one first old own whole last other back same next second of new is small little long more big was away wrong two empty right real short good third left different far best older late young only open hundred isn’t slow spare few full goes ordinary bare till to for in on by and the you at too times folded money a',
 }
 const NOT = new Set(Object.values(NOT_A_THING).join(' ').split(' '))
