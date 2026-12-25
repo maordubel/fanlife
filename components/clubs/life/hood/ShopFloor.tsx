@@ -43,7 +43,7 @@ export type ShopFloorProps = {
   /** he walks there himself */ onWalk: (to: {x: number; z: number} | null) => void
   onPay: (shop: ShopId, keys: readonly string[]) => boolean
   /** what he has on now, and the store's own things among it */ wearing: KitWear | null; flags: Flags; onPrintWear: (ref: string) => void
-  onReserve: (year: number) => void; onWear: (year: number) => void; onArchive: () => void; onPrint: (shop: ShopId, key: string) => void
+  onReserve: (year: number) => void; onWear: (year: number) => void; onArchive: () => void; /** the clothes rail of the FAN LIFE store (Dressing.tsx) */ onRail?: () => void; onPrint: (shop: ShopId, key: string) => void
   /** out to the real shop, after a true save */ onLeave: (href: string) => void
   cue: (name: string) => void
   /** another screen of the game stands over the shop now: nothing is drawn, the visit is kept */ covered: boolean
@@ -158,7 +158,8 @@ export function ShopFloor(p: ShopFloorProps) {
     {free && near && <div ref={tag} className={f.tag} data-real={!!near.good.real} data-on="false" role="status" data-life="hood-floor-tag">
       <i aria-hidden="true" /><span>{kindLine(near.good)}</span><strong>{name(near.good)}</strong><em>{near.good.real ? w('hood.floor.tag.from', {price: realPrice(near.good.real.price, near.good.real.currency, lang)}) : near.good.item!.owned ? w('hood.floor.tag.owned') : coins(near.good.item!.price)}</em>
     </div>}
-    {free && shop && (floor.bags[shop].length > 0 || (shop === 'fanlife' && floor.bags.real.length > 0)) && <div className={f.arm} data-life="hood-floor-arm">
+    {free && shop && (floor.bags[shop].length > 0 || shop === 'fanlife' && (!!p.onRail || floor.bags.real.length > 0)) && <div className={f.arm} data-life="hood-floor-arm">
+      {shop === 'fanlife' && p.onRail && <button type="button" className={'min-h-tap'} data-life="hood-floor-btn-rail" onClick={() => { p.cue('pickup'); p.onRail!() }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a2 2 0 1 1 2-2M12 7.500V9l8.500 7c.9.8.4 2-.7 2H4.200c-1.100 0-1.600-1.200-.7-2L12 9" /></svg>{w('hood.wear.rail')}</button>}
       {floor.bags[shop].length > 0 && <button type="button" data-life="hood-floor-btn-counter" onClick={() => walk('counter')} className="min-h-tap"><b>{floor.bags[shop].length}</b>{w('hood.floor.counter')}</button>}
       {shop === 'fanlife' && floor.bags.real.length > 0 && <button type="button" data-life="hood-floor-btn-real-bag" data-real onClick={() => send({t: 'terminal'})} className="min-h-tap"><b>{floor.bags.real.length}</b>{w('hood.floor.real.bag')}</button>}
     </div>}

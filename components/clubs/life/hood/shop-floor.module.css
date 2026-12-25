@@ -9,9 +9,10 @@
 .tag em { font-weight: var(--fw-strong); font-size: var(--fs-4); }
 .tag[data-real='true'] { background: var(--lg-navy); color: var(--lg-cream); box-shadow: inset 0 0 0 1.5px var(--lg-cream), var(--sh-lift); }
 .tag[data-real='true'] > i { background: var(--lg-cream); }
-.arm { position: absolute; inset-inline: 12px; inset-block-start: calc(var(--lg-safe-t) + 128px); display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+.arm { position: absolute; inset-inline: 12px; inset-block-start: calc(var(--lg-safe-t) + 204px); display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
 .arm button { display: inline-flex; align-items: center; gap: 10px; min-block-size: 48px; padding-inline: 8px 16px; border: 0; border-radius: var(--r-pill); background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); font: var(--fw-head) var(--fs-4)/var(--lh-2) var(--lg-head); text-transform: uppercase; }
 .arm b { display: grid; place-items: center; min-inline-size: 32px; block-size: 32px; border-radius: var(--r-pill); background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); }
+.arm button svg { inline-size: 24px; block-size: 24px; margin-inline-start: 6px; } .arm button svg path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .arm button[data-real] b { background: var(--lg-cream); color: var(--lg-navy); }
 .turn { position: absolute; inset-inline: 0; inset-block: 0 32%; pointer-events: auto; touch-action: none; cursor: grab; }
 .turn:active { cursor: grabbing; }
