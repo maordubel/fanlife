@@ -884,9 +884,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [workerOn, club.id])
   const playStory = useCallback((f: NonNullable<ReturnType<typeof storyFor>>) => { if ('worker' in f) openWorker(f.worker); else openDrama(f.drama) }, [openWorker, openDrama])
   const capAt = useCallback((id: number, el: HTMLElement | null) => { if (el) capEls.current[id] = el; else delete capEls.current[id] }, [])
+  /** the first offer of a life is on the glass: nothing waits to make it again, and the ball is due */
+  const firstMade = useCallback(() => { wokeRef.current = false; feelRef.current.pending = null; if (!playRef.current.state.flags[THRESHOLD.flag]) threshRef.current = 'due' }, [])
   const openTalk = useCallback((who: PersonId, key: string) => {
     // a person of the street with a drama of his own this week plays it before anything else he says (story/drama)
     if (!key.startsWith('story.s.')) { const f = storyFor(who); if (f) { playStory(f); return } }
+    // he spoke to the first giver himself, before the offer opened: this is that offer, and it is not made twice (life-one-yes)
+    if (wokeRef.current && feelRef.current.pending && who === (focusOf(playRef.current)?.giver ?? 'dad')) firstMade()
     // a step's line that opens a real act (story/script): the act opens when this talk ends
     sayRef.current = key.startsWith('story.s.') ? key : null
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
@@ -921,7 +925,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a night held at the barrier is not left by a word (play.ts → withoutDrop)
     if (holdRef.current) script = withoutDrop(script)
     setTalk({script, id: script.start}); go({t: 'talk'})
-  }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory, discoverCity, level])
+  }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory, discoverCity, level, firstMade])
   const openTalkRef = useRef(openTalk); openTalkRef.current = openTalk
   /** the act a step's line opened (ActCard), and the line said last */
   const [askedAct, setAct] = useState<ActId | null>(null)
@@ -2445,7 +2449,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (wokeRef.current && fno % 6 === 0 && scr === 'playing') { const pt = feelRef.current.pending
           if (!pt) wokeRef.current = false
           else { const gv = focusOf(playRef.current)?.giver ?? 'dad', gp = level.hood!.people.find(q => q.id === gv)
-            if (comesRef.current?.leg !== 'to' && (cinemaRef.current?.titled() ?? 0) < TITLE_TAIL && offerNow({home: level.hood!.home, hero: sim, giver: gp})) { wokeRef.current = false; feelRef.current.pending = null; if (!playRef.current.state.flags[THRESHOLD.flag]) threshRef.current = 'due'; openScript(pt) } } }
+            if (comesRef.current?.leg !== 'to' && (cinemaRef.current?.titled() ?? 0) === 0 && offerNow({home: level.hood!.home, hero: sim, giver: gp})) { firstMade(); openScript(pt) } } }
         // the ball at the threshold (threshold.ts): once the first talk is over it rolls to his feet; passing it back is his
         if (scr === 'playing' && threshRef.current) { const now = performance.now() / 1000
           if (threshRef.current === 'due') { threshRef.current = thresholdStart(now, sim); const cur = playRef.current.state; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [THRESHOLD.flag]: 'rolled'}}}) }
