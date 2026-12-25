@@ -11,7 +11,8 @@ import {NEAR_MAX} from '@/lib/life/hood/district/nearHome'
 import {onRoad} from '@/lib/life/hood/district/footprints'
 import {signatureIdle, HOLDS} from '@/lib/life/hood/streetWear'
 import type {District} from '@/lib/life/hood/district/build'
-import {openGround} from '@/lib/life/rush/sim'
+import {openGround, streetYawAt} from '@/lib/life/rush/sim'
+import {anchorInCity} from '@/lib/life/hood/acts3d'
 
 describe.each(['hapoel-tel-aviv', 'panathinaikos'])('%s: near his door', club => {
   const raw = JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as District
@@ -21,6 +22,12 @@ describe.each(['hapoel-tel-aviv', 'panathinaikos'])('%s: near his door', club =>
   it('the mate, the kiosk, the court and the school are an easy walk', () => {
     expect(walk(who('kiosk'))).toBeLessThan(NEAR_MAX.kiosk!); expect(walk(who('mate'))).toBeLessThan(NEAR_MAX.corner!)
     expect(walk(h.court!.mouth)).toBeLessThan(NEAR_MAX.pitch!); expect(walk(h.yard!.door)).toBeLessThan(NEAR_MAX.school!)
+  })
+  it('a game asked for at any of them opens beside him, with its whole lane open', () => {
+    for (const id of ['home', 'kiosk', 'corner', 'pitch', 'school'] as const) { const r = d.rooms.find(q => q.id === id)!, at = {x: r.door.x + r.face.x * 3, z: r.door.z + r.face.z * 3}
+      for (const [kind, lane] of [['carry', 22], ['kick', 11]] as const) { const a = anchorInCity(kind, at, (x, z) => openGround(L, x, z), streetYawAt(L, at.x, at.z), L.paths)
+        expect(Math.hypot(a.x - at.x, a.z - at.z), `${id} ${kind}`).toBeLessThan(25)
+        for (let v = 0; v <= lane; v += 1) expect(openGround(L, a.x + Math.sin(a.yaw) * v, a.z + Math.cos(a.yaw) * v), `${id} ${kind} ${v}`).toBe(true) } }
   })
   it('each has the address of the street it stands on, and nobody stands on the asphalt', () => {
     for (const id of ['kiosk', 'corner', 'pitch', 'school']) expect(d.rooms.find(r => r.id === id)!.street, id).toBeTruthy()
