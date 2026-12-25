@@ -176,7 +176,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
  * that place (the pitch, not the school gate on the way). `or`: the other ball games of the same yard, for the days he plays
  * again before he has done anything else (`fresh-act.ts`): never a game without a ball.
  */
-export const STORY_MINIS: Readonly<Record<string, {act: ActId; at?: string; or: readonly ActId[]}>> = {'lost-ball': {act: 'street-football', or: ['penalty-wall']}, kickabout: {act: 'street-football', at: 'pitch', or: ['penalty-wall', 'first-touch', 'combo-two']}}
+export const STORY_MINIS: Readonly<Record<string, {act: ActId; at?: string; or: readonly ActId[]}>> = {'lost-ball': {act: 'street-football', or: ['penalty-wall']}, kickabout: {act: 'street-football', at: 'pitch', or: ['penalty-wall', 'first-touch']}}
 /** a chapter's act that is a card act plays this variant of it */
 const CHAPTER_VARIANT: Readonly<Record<string, string>> = {'the-calendar': 'tasks'}
 
@@ -287,7 +287,7 @@ export function wayActBase(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'pla
   const order = [...steps.keys()].sort((x, y) => rank(steps[x]!) - rank(steps[y]!) || x - y)
   const setAt = (i: number) => placeSet(stepPlace(m, steps[i]!))
   const fitOf = (act: ActId, from: number) => (actFits(act, setAt(from)) ? from : order.find(i => actFits(act, setAt(i))) ?? from)
-  if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1, i = pi >= 0 ? pi : fitOf(mini.act, at); return {act: mini.act, at: i, pool: [mini.act, ...mini.or.filter(x => actFits(x, setAt(i)))]} }
+  if (mini) { const pi = mini.at ? steps.findIndex(s => s.do === 'reach' && s.at === mini.at) : -1, i = pi >= 0 ? pi : fitOf(mini.act, at); return {act: mini.act, at: i, pool: [mini.act]} }
   const firstWay = m.approaches.find(x => x.steps.length && !alreadyPlays(m, x))?.id === approachId
   // a way chosen by hand beats its chapter's one game
   const hand = HAND_ACTS[m.id]?.[approachId] ?? lineActs(m.id, approachId)

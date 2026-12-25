@@ -54,6 +54,13 @@ describe('a life as it is lived (rule life-no-double)', () => {
     for (const k of NAMED) if (!k.startsWith('*')) { const [id, way] = k.split('/'); expect(MISSIONS.some(m => m.id === id && m.approaches.some(a => a.id === way)), `${k} is a way of the story`).toBe(true) }
     expect(held).toBeGreaterThanOrEqual(NAMED.size)
   })
+  it('the yard has more than one ball game: a kickabout after a kickabout is another one, and never a game without a ball', () => {
+    for (const [id, way] of [['kickabout', 'play'], ['kickabout', 'bring-all'], ['lost-ball', 'search']] as const) {
+      const m = missionById(id)!, first = wayAct(m, way)!.act
+      expect(first).toBe('street-football'); const next = freshAct(first, m, way, [first]); expect(next, id).not.toBe(first)
+      for (const r of [[first], [first, next], [first, 'penalty-wall', 'first-touch'], ['radio-dial', 'coin-count', first]]) expect(['street-football', 'penalty-wall', 'first-touch']).toContain(freshAct(first, m, way, r))
+    }
+  })
   it('a job of the week opens its game every time it is done, not once in a life', () => {
     let s: StoryState = newLife(), o = nextMissions(s).find(x => x.mission.kind === 'standing')
     for (let g = 0; g < 60 && !o; g++) { const f = nextMissions(s)[0]!; s = resolve(accept(s, f.mission.id, f.approaches[0]!.id)).state; o = nextMissions(s).find(x => x.mission.kind === 'standing') }

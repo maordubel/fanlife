@@ -41,9 +41,9 @@ export function freshAct(act: ActId, m: Mission | null | undefined, approachId: 
   const old = new Set(recent.slice(-FRESH).map(gameOf))
   if (!m || !approachId || isNamed(m.id, approachId) || !old.has(gameOf(act))) return act
   const w = wayAct(m, approachId); if (!w || w.act !== act || w.v) return act
-  const base = wayActBase(m, approachId); if (!base || base.pool.length < 2) return act
+  const mini = STORY_MINIS[m.id], base = wayActBase(m, approachId); if (!base || (base.pool.length < 2 && !mini)) return act
   const set = placeSet(placeOfAct(m, approachId, w.at))
-  const wide = !STORY_MINIS[m.id] && (m.kind === 'standing' || m.kind === 'side') ? (SPREAD_POOL[set ?? 'home'] ?? []) : []
+  const wide = mini ? mini.or : (m.kind === 'standing' || m.kind === 'side') ? (SPREAD_POOL[set ?? 'home'] ?? []) : []
   const pool = [...new Set([...base.pool, ...wide])].filter(x => x !== act && !ARC_GAMES.has(x) && actFits(x, set) && !old.has(gameOf(x)))
   return pool[0] ?? act
 }

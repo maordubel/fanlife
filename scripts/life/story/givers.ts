@@ -72,6 +72,7 @@ function authored(m: Mission): string | null {
 }
 /** the hand pass: who obviously asks it (only a person who is there at that age) */
 const PIN: Readonly<Record<string, string>> = {
+  'm11-wall': 'asaf',
   // the last bus of an away night is the organiser's: his bus, his list (the games on the way changed, the asker did not)
   'm10-rival-bus': 'organiser',
   // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own

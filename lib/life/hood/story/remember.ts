@@ -196,6 +196,7 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
 ]
 export const remembered = (s: S, key: string): string => MEMORIES.find(m => m.key === key && m.when(s))?.to ?? key
 
+const STREET = 'street-football'
 /** what somebody says on the aftermath card because of an older choice; then the child; then Mum */
 export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: string}[] = [
   // what the crew asked of him and he did (story/ultras.ts; the old side games' flags are still read): said once, years later, at missions both pilot clubs live
@@ -275,8 +276,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'f07-holder', when: is('script:F06:opened', 'torn'), key: 'story.mem.act.packet.torn-later'},
   {mission: 'f09-place', when: s => ((s.flags['script:F09:echo'] as number) ?? 0) >= 2, key: 'story.mem.act.echo.in-time'},
   {mission: 'f11-last', when: is('script:F18:call', 'early'), key: 'story.mem.act.night-call'},
-  // the story's own mini-games (acts/scenes: street football, the rail, the fare)
-  ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: is('script:KID:street', v), key: `story.mem.act.street.${v}`}))),
+  // the story's own mini-games (acts/scenes: street football, the rail, the fare); the street's own score is said only after a street game
+  ...(['lost-ball', 'kickabout'] as const).flatMap(m => (['won', 'close', 'lost'] as const).map(v => ({mission: m, when: (s: S) => s.flags['script:KID:street'] === v && String(s.flags['acts:recent'] ?? STREET).endsWith(STREET), key: `story.mem.act.street.${v}`}))),
   // (the rail of that very cupboard: the stub card plays the same game at seven, and that one is not his to hum about)
   ...(['whole', 'most', 'some'] as const).map(v => ({mission: 'dads-cupboard', when: (s: S) => s.flags['script:dads-cupboard:act:LATE:rail'] === v, key: `story.mem.act.rail.${v}`})),
   ...(['on-time', 'last-second', 'missed'] as const).map(v => ({mission: 'the-only-bus', when: is('script:BUS:fare', v), key: `story.mem.act.fare.${v}`})),
