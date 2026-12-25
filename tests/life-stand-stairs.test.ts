@@ -18,7 +18,7 @@ describe('LIFE · the way in to the stand', () => {
     expect(2 * WAY.riser + WAY.tread).toBeGreaterThan(0.58); expect(2 * WAY.riser + WAY.tread).toBeLessThan(0.66)
     expect(standHeight(p, 0, p.wallZ - 6)).toBeCloseTo(wayY(6)); expect(standHeight(p, 0, p.walkway.z1 - 1)).toBe(p.floor); expect(standHeight(p, 0, p.wallZ + 2)).toBeNull()
   })
-  it('keeps a grown man's room over every step', () => { each(d => expect(wayCeiling(d) - wayY(d), `at ${d}`).toBeGreaterThan(2.1)) })
+  it('leaves room over every step for a grown man', () => { each(d => expect(wayCeiling(d) - wayY(d), `at ${d}`).toBeGreaterThan(2.1)) })
   it('leads him through the one open lane both ways, and never stops him', () => {
     for (const dir of [1, -1]) for (const x0 of [-2.5, -1, 0, 1.7, 2.5]) { let x = x0; for (let k = 0; k <= 220; k++) { const d = dir > 0 ? k * 0.05 : 11 - k * 0.05; x = wayX(p, x, p.wallZ - d); expect(inStand(p, x, p.wallZ - d) || d === 0 || d >= 11).toBe(true); if (d > WAY.t0 && d < WAY.t1) expect(Math.abs(x)).toBeLessThanOrEqual(WAY.lane + 1e-9) } }
     expect(wayHalf(1, 2.6)).toBeGreaterThan(2); expect(wayHalf(7, 2.6)).toBeCloseTo(2.6)

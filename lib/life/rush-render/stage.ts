@@ -2704,13 +2704,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
             under = rayCaster.intersectObjects(occluders, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
             // he stands with his back to a wall and the lens is pressed to his head: it looks for the nearest side with street
             // behind it, and comes round there slowly. Never while he walks or while the player turns the picture himself
-            if (pilotCity && !homeRoom && !led && sp < 0.3 && !userLook && lookAge > 0.8 && lens) {
+            if (pilotCity && !homeRoom && !upWay && !led && sp < 0.3 && !userLook && lookAge > 0.8 && lens) {
               const occNow = performance.now() / 1000, armAt = (d: number) => { rayDir.set(-Math.sin(lens!.yaw + d) * back, high - chest.y + floorY, -Math.cos(lens!.yaw + d) * back); const l = rayDir.length()
                 rayCaster.set(chest, rayDir.divideScalar(l)); rayCaster.near = 0.08; rayCaster.far = l; const h = rayCaster.intersectObjects(occluders!, false).find(kept); rayCaster.near = 0; return h ? h.distance / l : 1 }
               if (pull < 0.6 && freeYaw === null && occNow - freeAsk > 0.5) { freeAsk = occNow; for (const d of [0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6]) if (armAt(d) > 0.85) { freeYaw = lens.yaw + d; break } }
             } else freeYaw = null
             rayCaster.far = Infinity } }
         if (freeYaw !== null && lens) { const left = Math.atan2(Math.sin(freeYaw - lens.yaw), Math.cos(freeYaw - lens.yaw)); if (Math.abs(left) < 0.03 || sp >= 0.3 || userLook || led) freeYaw = null; else lens = {...lens, yaw: lens.yaw + left * Math.min(1, dt * 2.2)} }
+        // (on the way in to the stand the lens is kept inside it by its own numbers, below: a beam overhead never pulls it onto his neck)
+        if (upWay && wayD > 0.5) pullWant = 1
         pull += (pullWant - pull) * (handed ? 1 : pilotCity ? 1 - Math.exp(-dt * (pullWant < pull ? 20 : 2.8)) : Math.min(1, dt * (pullWant < pull ? 16 : 2.2)))
         if (pull < 0.995) { cam.position.lerpVectors(chest, cam.position, pull); cam.position.y += (1 - pull) * (under ? 0.2 : pilotCity ? .5 : 1.1) }
         // beside his own front the lens stays outside the wall: he stands a step from it, too near for the line above to meet it
@@ -2721,7 +2723,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const rigLook = new THREE.Vector3(sim.x + fx * ahead - fz * side * 0.4, floorY + rig.lookY + lookPitch * 3.2, sim.z + fz * ahead + fx * side * 0.4)
       // up the stairs the lens climbs behind him, low, under the soffit, and looks where the light is; coming down it looks down them
       if (level.hood?.stand && wayK > 0.02) { const st = level.hood.stand, c = st.wallZ - cam.position.z
-        if (upWay) rigLook.y += (waySlope(wayD - fz * (ahead + 0.8)) - waySlope(wayD)) * 0.95
+        if (upWay) rigLook.y += (waySlope(wayD - fz * (ahead + 0.8)) - waySlope(wayD)) * 0.55
         if (c > -0.4 && c < 11.2 && Math.abs(cam.position.x) < 4) { cam.position.x = THREE.MathUtils.clamp(cam.position.x, -2.6, 2.6); cam.position.y = Math.max(waySlope(c) + 0.55, Math.min(wayCeiling(c) - 0.12, cam.position.y)) } }
       // on the walkway at the top of the terrace the picture is the ground: the lens rises a little over the heads in front
       // and looks down the terrace to the pitch while he faces it (it still follows him; it only lifts its eye)
