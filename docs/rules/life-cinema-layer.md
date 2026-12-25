@@ -11,7 +11,6 @@ The owner: "take the game's full script and, through the film script we made, gi
   - HEAD: a documentary inset with the person today, after a spine chapter or a real night. A lost night gets the words of a lost night.
   - ROAD: a road's title, the first time he steps on it.
   - STAGE: an act of the life's title and the narrator's opening.
-  - FLASH: the cold open's flashes, which come back on the big night.
 - **A cut never takes the controls.** Pointer events pass through it. Only the inset's close is a button. Every cut is under 6.5 s, or as long as its voice. Reduced motion holds every frame still.
 - **The voices are free and local:** Kokoro-82M (Apache-2.0), made by the Actions job `life-vo.yml` from `scripts/life/vo/lines.json` (`lines.ts`). The file is found by the hash of role and text. No file means the caption only, and nothing waits on a voice. A line with the player's typed name, a sound, or somebody else's quote is never voiced. The score ducks under the voice.
 - **No transition videos** (owner, 22.12.2026, rule life-films-live): the reel slots are gone, every picture is the live one.

@@ -82,13 +82,4 @@ export const CINEMA_WORDS: Readonly<Record<string, string>> = {
   'cinema.stage.young.vo': 'Nobody tells you the club gets more expensive the older you get. Not the tickets. The rest of it. I paid. I’d pay again. But I paid.',
   'cinema.stage.adult.vo': 'Then one day you turn round on the steps and there’s a small person behind you, looking up at you the way you looked up at your father.',
   'cinema.act.n': 'Act {n}',
-  // the cold open: flashes cut to black on a drum hit, and they come back on the big night
-  'cinema.flash.0': 'A scarf caught in a door',
-  'cinema.flash.1': 'A coin rolling into a drain',
-  'cinema.flash.2': 'Paper rolls on a staircase',
-  'cinema.flash.3': 'A coach pulling away',
-  'cinema.flash.4': 'A small hand let go in a crowd',
-  'cinema.flash.5': 'A blade of grass in a programme',
-  'cinema.flash.vo': 'To understand that last one, I have to start at the beginning.',
-  'cinema.flash.back': 'I had seen this before. This is it.',
 }
