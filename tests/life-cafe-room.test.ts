@@ -2,7 +2,7 @@
  * LIFE · the café as one room (mini-games wave 6): every thing in it is a game he knows, nothing in it is later than the
  * year he has reached, and the three games that are played only there are fair, quick and true.
  */
-import {existsSync, statSync} from 'node:fs'
+import {existsSync, readFileSync, statSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {buzzHit, buzzPick, buzzStart, buzzStep, buzzWon, CAFE_THINGS, cuttingsOf, eraOf, FACES, hisHand, isOpen, kmOff, lineStart, peg, pinPoints, placeOf, roadsOf, roadWon, SEAT_AT, SPOTS, STOPS, stopOf, tableOf, tallyAfter, tallyOf, typeS} from '@/lib/life/hood/cafe'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -75,4 +75,8 @@ describe('the cuttings and the board of the roads', () => {
     expect(pinPoints(kmOff(milan, {lat: 45.4, lng: 9.3}))).toBe(3); expect(pinPoints(kmOff(milan, {lat: 48.1, lng: 11.6}))).toBe(2); expect(pinPoints(kmOff(milan, {lat: 40.4, lng: -3.7}))).toBe(0); expect(roadWon(10)).toBe(true); expect(roadWon(9)).toBe(false)
   })
   it('the room keeps the evenings', () => { expect(tallyAfter('', true)).toBe('1-0'); expect(tallyAfter('1-0', false)).toBe('1-1'); expect(tallyOf('junk')).toEqual({w: 0, l: 0}) })
+  it('a night is said in his language: no English title stands on a team sheet', () => {
+    const src = readFileSync('components/clubs/life/hood/ClubBreak.tsx', 'utf8')
+    expect(src).toMatch(/nightShown\(r\.sheet\.name\)/); expect(src).toMatch(/<small>\{clubShown\(name\)\}<\/small>/)
+  })
 })

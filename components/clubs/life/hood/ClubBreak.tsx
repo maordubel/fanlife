@@ -10,7 +10,7 @@ import type {SlipQuestion} from '@/lib/life/hood/slip'
 import {revealMove} from './round-actions'
 import {hoodWord as w} from '@/lib/life/hood/words'
 import {slateDate} from '@/lib/life/watch/slate'
-import {clubShown, manShown} from '@/lib/life/hood/i18n/archive'
+import {clubShown, manShown, titleShown} from '@/lib/life/hood/i18n/archive'
 import {screenLang} from '@/lib/life/hood/lang'
 import {played,sayOf,type RumbleRecord} from '@/lib/life/hood/rumbleTable'
 import {Icon} from './Icons'
@@ -44,6 +44,8 @@ export function ClubBreak({things,club,year,mission,night,seed,reduced,age,kiosk
 /** the dialog hangs on the game itself, where the fonts and the colours of LIFE are (on the page's body it had neither) */
 export const rootOf=()=>document.querySelector<HTMLElement>('[data-lang][data-dir]')??document.body
 
+/** the night a team sheet is from: the archive's own title is English, so elsewhere it is said by its rival ("The title decider · against X") */
+const nightShown=(name:string):string=>{const rival=/· against (.+)$/.exec(name)?.[1];return rival?w('hood.break.goal.vs',{team:clubShown(rival)}):titleShown(name)??name}
 export function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...journal}:Journal & {colour?:string;round:Round;shelf:Pick<Shelf,'club'>&Partial<Shelf>;name:string;crest:string|null;reduced?:boolean;back:()=>void}){
   const ref=useRef<HTMLDialogElement>(null)
   const [run,setRun]=useState(0)
@@ -56,7 +58,7 @@ export function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...jou
   },[])
   return <dialog ref={ref} dir="ltr" data-life="club-break" className={css.game} aria-label={title(r.kind)} onCancel={e=>{e.preventDefault();back()}} onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
     <section className={css.inner} data-motion={!reduced} data-club={shelf.club} data-mode={r.kind} style={{'--club':colour??'var(--life-scene-brand-default)'} as React.CSSProperties}>
-      {r.kind!=='rumble'&&<header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{name}</small><h2>{title(r.kind)}</h2></div>
+      {r.kind!=='rumble'&&<header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{clubShown(name)}</small><h2>{title(r.kind)}</h2></div>
         <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}><Icon n="close"/></button></header>}
       {r.kind==='rumble'?<Cafe club={shelf.club} back={back} {...journal}/>:
       r.kind==='legends'?<Legends men={r.men} {...journal} back={back}/>:
@@ -65,7 +67,7 @@ export function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...jou
       r.kind==='shirt'?<KitQuiz round={r} back={back}/>:
       r.kind==='goal'?<Rebuild clip={r.clip} shelf={shelf as Shelf} reduced={reduced} back={back}/>:
       r.kind==='pairs'?<Pairs key={run} run={run} again={()=>setRun(run+1)} shirts={r.shirts} back={back}/>:
-      <Pick q={r.kind==='xi'?{...r.sheet.q,prompt:w('hood.break.xi.q'),options:r.sheet.q.options.map(clubShown),explain:w('hood.break.xi.from',{player:clubShown(r.sheet.q.options[r.sheet.q.right]!)})}:r.q} fixture={r.kind==='xi'?date(r.sheet.day)+' · '+clubShown(r.sheet.name):''} back={back}/>}
+      <Pick q={r.kind==='xi'?{...r.sheet.q,prompt:w('hood.break.xi.q'),options:r.sheet.q.options.map(clubShown),explain:w('hood.break.xi.from',{player:clubShown(r.sheet.q.options[r.sheet.q.right]!)})}:r.q} fixture={r.kind==='xi'?date(r.sheet.day)+' · '+nightShown(r.sheet.name):''} back={back}/>}
     </section>
   </dialog>
 }
