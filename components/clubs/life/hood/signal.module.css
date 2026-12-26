@@ -15,7 +15,8 @@
 :is(.input, .panel textarea)::placeholder { color: color-mix(in srgb, var(--lg-ink) 72%, var(--lg-paper)); opacity: 1; }
 
 .reportBtn {
-  position: absolute; inset-block-start: calc(8px + var(--lg-safe-t, 0px)); inset-inline-end: calc(64px + var(--lg-safe-r, 0px)); z-index: 70;
+  /* beside the pause, on its row: the prompt over a person never climbs so high (hood/hud.ts → promptAt), and the job card and the dial keep their places */
+  position: absolute; inset-block-start: calc(92px + var(--lg-safe-t, 0px)); inset-inline-end: calc(78px + var(--lg-safe-r, 0px)); z-index: 70;
   min-block-size: 48px; min-inline-size: 48px; padding: 6px 14px; border: 0; border-radius: var(--r-3); background: var(--lg-panel); box-shadow: var(--sh-panel); color: var(--lg-cream); font: var(--fw-head) var(--fs-4)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase;
 }
 .mark { position: absolute; inset: 0; z-index: 9998; cursor: crosshair; touch-action: none; }

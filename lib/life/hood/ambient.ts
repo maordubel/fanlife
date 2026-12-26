@@ -8,12 +8,14 @@
  * Nothing here is done for the player: people greet him because he came near; the ball comes to his feet and goes back only
  * when he presses TALK/USE beside it (or, left alone, rolls home). Deterministic: no clock but its own, no random.
  */
-import type {Level} from '@/lib/life/rush/level'
+import {walkerAt, type Level, type Walker} from '@/lib/life/rush/level'
+import {behindFront} from './district/footprints'
 
 export type AmbKind = 'balcony' | 'kiosk' | 'cat' | 'table' | 'kids' | 'hug' | 'pair' | 'shoulders' | 'mother' | 'trio'
 export type AmbSpot = {
   id: string; kind: AmbKind; x: number; z: number; /** the way it faces (yaw), standing */ face: number; /** head height of whoever speaks, for the caption */ y: number
   /** metres a second toward the ground (0 stands), wrapping inside `span` */ v: number; span: readonly [number, number]
+  /** in a real city: the pavement he walks, out and back */ way?: Walker
   r: number; lines: readonly string[]; /** seconds before it speaks again */ every: number
 }
 export type AmbCaption = {id: number; spot: string; key: string; t0: number; until: number}
@@ -25,8 +27,9 @@ const CAPTION_S = 3.6
 const wrap = (z: number, a: number, b: number) => { const n = b - a; return a + ((((z - a) % n) + n) % n) }
 
 /** where a spot is now (the ones that walk go down the street and come round again) */
-export function spotAt(s: AmbSpot, t: number): {x: number; z: number} {
-  return s.v ? {x: s.x, z: wrap(s.z - s.v * t, s.span[0], s.span[1])} : {x: s.x, z: s.z}
+export function spotAt(s: AmbSpot, t: number): {x: number; z: number; /** the way it walks */ face: number} {
+  if (s.way) return walkerAt(s.way, t)
+  return s.v ? {x: s.x, z: wrap(s.z - s.v * t, s.span[0], s.span[1]), face: s.face} : {x: s.x, z: s.z, face: s.face}
 }
 
 export function hoodAmbient(level: Level, lite = false): AmbState {
@@ -48,6 +51,18 @@ export function hoodAmbient(level: Level, lite = false): AmbState {
   ]
   if (kiosk) spots.push(stand('kiosk', 'kiosk', kiosk.x, kiosk.z, Math.PI / 2, 2.0, 9, ['hood.amb.kiosk.1', 'hood.amb.kiosk.2'], 45))
   if (!lite) { spots.push(stand('hug', 'hug', -(W - 1.8), c2 - 11, 0, 1.95, 13, ['hood.amb.hug.1', 'hood.amb.hug.2'])); spots.push(walk('trio', 'trio', -(W - 2.3), -176, 1.1, ['hood.amb.trio.1', 'hood.amb.trio.2'])) }
+  // A real city (owner, 26.12.2026: "figures pass through walls and fences"): these were set on the drawn street's own straight
+  // line, and in Tel Aviv and Athens that line runs through houses. There they walk the city's pavements, one group to a
+  // street, nearest his home first; and who would stand inside a house, or on a balcony with no wall behind it, is not there.
+  if (hood.city) {
+    const D = hood.city.district, home = level.start, free = level.walkers.filter(w => w.path && w.path.cum[w.path.cum.length - 1]! > 40)
+      .map(w => ({w, d: Math.min(...w.path!.pts.map(q => Math.hypot(q[0] - home.x, q[1] - home.z)))})).sort((a, b) => a.d - b.d), taken: Walker[] = []
+    for (const s of [...spots]) {
+      if (s.v) { const f = free.find(q => !taken.some(t => t === q.w || Math.hypot(t.path!.pts[0]![0] - q.w.path!.pts[0]![0], t.path!.pts[0]![1] - q.w.path!.pts[0]![1]) < 12)); if (f) { taken.push(f.w); s.way = {...f.w, v: s.v, z0: f.w.z0 + 9} } }
+      const out = s.v ? !s.way : s.kind === 'balcony' ? !behindFront(D, s.x + 1, s.z) : s.kind !== 'kids' && behindFront(D, s.x, s.z)
+      if (out) spots.splice(spots.indexOf(s), 1)
+    }
+  }
   const k = spots.find(s => s.kind === 'kids')!
   const ball: Ball = {x: k.x - 0.4, z: k.z, state: 'play', homeX: k.x - 0.4, wallX: -(W - 0.42), z0: k.z, fx: 0, fz: 0, tx: 0, tz: 0, p: 0, dur: 1, t0: 0, last: -6, kicks: 0, shoot: null}
   return {spots, t: 0, noticed: {}, said: {}, count: {}, captions: [], n: 0, ball, kickAt: -9}

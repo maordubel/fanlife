@@ -24,7 +24,7 @@ export type CourtPlan = {
   /** what he cannot walk through */ things: (Rect & {id: string; h: number})[]
 }
 
-export const COURT = {long: 19, deep: 13.5, wallH: 0.95, mouth: 3.4, fenceH: 3.6, /** the strip the cars stand on, beyond the eastern fence */ strip: 3.5} as const
+export const COURT = {long: 19, deep: 13.5, wallH: 0.95, /** the way in: wide enough for two to pass a third who stands there */ mouth: 5.4, fenceH: 3.6, /** the strip the cars stand on, beyond the eastern fence */ strip: 3.5} as const
 
 /** `pitch` is the story's place (in the side street), `side` the world's half width, `sideW` the side street's half width */
 export function courtPlan(pitch: {x: number; z: number}, side: number, sideW: number): CourtPlan {
