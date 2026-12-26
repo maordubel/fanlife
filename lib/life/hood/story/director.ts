@@ -111,6 +111,9 @@ export function nextMissions(state: StoryState): Offer[] {
   return [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
 }
 
+/** what happens on a matchday happens on the matchday (rule life-a-day-is-a-day): the days left of this week go by */
+export const toMatchday = (s: StoryState): StoryState => (s.day < MATCHDAY ? {...s, day: MATCHDAY} : s)
+
 /** he said yes to a person and picked a way: the mission is open, nothing else is offered until it ends */
 export function accept(state: StoryState, missionId: string, approachId: string): StoryState {
   if (state.open) throw new Error(`STORY_OPEN: ${state.open.id} is not finished`)
@@ -118,6 +121,7 @@ export function accept(state: StoryState, missionId: string, approachId: string)
   if (!o) throw new Error(`STORY_NOT_OFFERED: ${missionId}`)
   if (!o.approaches.some(a => a.id === approachId)) throw new Error(`STORY_APPROACH: ${missionId}.${approachId}`)
   const open = {id: missionId, approach: approachId}
+  if (o.mission.day === 'matchday') state = toMatchday(state)
   // the game an earlier mission still owed him is not this one's (call.ts → owedCall)
   if (state.flags[OWED] !== undefined) { const {[OWED]: _, ...flags} = state.flags; state = {...state, flags} }
   // a job of the week is done again: its game is played again (the last time's grade would say it had already been)

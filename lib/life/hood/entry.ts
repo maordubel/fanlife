@@ -18,6 +18,7 @@
  * the BRIDGE BEAT that tells him why a chapter has opened (a line from Dad, a note, a phone call, the paper on the
  * table), the PREVIOUSLY card of a life that is continued, and THE LIFE SO FAR page of the notebook.
  */
+import {LEAD_WORDS} from './story/lead-words'
 import type {Mission, StoryState} from './story/types'
 import {stubKept} from './cupboard'
 import {wasOf} from './story/heist'
@@ -80,6 +81,8 @@ export const BRIDGES: Readonly<Record<string, BridgeHow>> = {
   'f31-chosen': 'mate', 'f32-road': 'street', 'last-knock': 'dad', 'last-away': 'street',
 }
 export const bridgeKey = (mission: string): string | null => (BRIDGES[mission] ? `story.entry.bridge.${mission}` : null)
+/** the line that leads into a scene as its hour arrives (dayTurn.ts): its bridge, or its own line of the air (lead-words.ts). A week's small job and a talk at breakfast have none: the narrator speaks for the morning */
+export const leadKey = (mission: string): string | null => bridgeKey(mission) ?? (LEAD_WORDS[`story.lead.${mission}`] ? `story.lead.${mission}` : null)
 
 export type ChapterCard = {kicker: Line; stamp: Line; title: string | null; changed: Line | null}
 /** every time jump gets one: the age, the year only when the Fitter knows the life's birth year, the town, and what changed */
