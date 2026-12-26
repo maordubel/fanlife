@@ -7,7 +7,7 @@ import type {ActResult, Pt} from '../acts'
 import type {VariantState} from '../registry'
 import {lettering, scribble} from './ground'
 import {LOOK} from './look'
-import {alpha, lin, mix, noShadow, paper, rad, rr, shade, TAU, type G} from './paint'
+import {alpha, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, type G} from './paint'
 import {gripped, sprite, type GripId} from './sprites'
 
 /** a variant's state: how it ended (null: still his), and when; the act closes a breath later, so the end is seen */
@@ -54,16 +54,28 @@ function cuff(g: G, h: number, sleeve: string): void {
   shade(g, h * 0.05, -h * 0.01, 0.4); /* an arm comes from off the picture: a sleeve that ended in the air was a stump (26.12.2026) */ rr(g, -w / 2, y0, w, h * 4, w * 0.16); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(sleeve, LOOK.shadow, 0.35)], [0.35, mix(sleeve, LOOK.white, 0.1)], [1, mix(sleeve, LOOK.shadow, 0.5)]]); g.fill(); noShadow(g)
   g.fillStyle = alpha(LOOK.shadow, 0.28); g.fillRect(-w / 2, y0 + h * 0.05, w, h * 0.008)
 }
+/** the sleeve of a hand that is drawn whole with its arm: from (x, y) of the arm on, `w` wide, turned by `a`, and out of the picture */
+function sleeve(g: G, x: number, y: number, w: number, a: number, color: string): void {
+  g.save(); g.translate(x, y); g.rotate(a); shade(g, w * 0.16, -w * 0.04, 0.4); rr(g, -w / 2, 0, w, w * 12, w * 0.16); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(color, LOOK.shadow, 0.35)], [0.35, mix(color, LOOK.white, 0.1)], [1, mix(color, LOOK.shadow, 0.5)]]); g.fill(); noShadow(g)
+  g.fillStyle = alpha(LOOK.shadow, 0.28); g.fillRect(-w / 2, w * 0.2, w, w * 0.03); g.restore()
+}
+/** a hand photographed with its arm: the arm is cut under the sleeve's mouth, so no skin shows beside the cloth */
+function armed(g: G, id: GripId, x: number, y: number, w: number, a: number): void {
+  g.save(); g.beginPath(); g.rect(-2000, -2000, 4000, 2000 + y + 36); g.clip(); gripped(g, id, 1); g.restore(); noShadow(g); sleeve(g, x, y, w, a, LOOK.coat3)
+}
 /** his own thumb from above, its nail to us and the hand it belongs to: the tip on (x, y), as wide as `w`, turned by `a`; `flip`: the left hand's */
 export function thumb(g: G, x: number, y: number, w: number, a: number, o: {flip?: boolean} = {}): void {
   g.save(); g.translate(x, y); g.rotate(a); if (o.flip) g.scale(-1, 1); shade(g, w * 0.3, w * 0.12, 0.5); gripped(g, 'thumb', w / 60); noShadow(g); g.restore()
 }
-/** his hand writes: the nib on (x, y), a pen as tall as `h`; the hand lies under the line, so what comes next is still seen */
+/** his hand writes: the nib on (x, y); `h` is how tall the pen would stand. The pen is photographed in his fingers, and the hand lies under the line, so what comes next is still seen */
 export function pen(g: G, x: number, y: number, h: number): void {
-  g.save(); g.translate(x, y); g.rotate(0.42); wields(g, h * 0.2, h * -0.26, h * 0.24, -0.62, () => { sprite(g, 'pen', h * 0.39, 0, {h}) }); g.restore()
+  g.save(); g.translate(x, y); g.rotate(0.42); shade(g, h * 0.05, h * 0.03, 0.5); g.scale(h / 250, h / 250); armed(g, 'write', 216, 450, 178, 0.1); g.restore()
 }
-/** a hand seen from above that wields something long (a stick, a pen): `what` is drawn under it, and its thumb lies along it at (x, y) */
-export function wields(g: G, x: number, y: number, w: number, a: number, what: () => void, o: {flip?: boolean} = {}): void { what(); thumb(g, x, y, w, a, o) }
+/** a drum stick in his fist, its felt head on (x, y): `w` is how wide the head is, `a` turns it (0: his arm straight up from below, the stick to the left) */
+export function beats(g: G, x: number, y: number, w: number, a: number, o: {flip?: boolean} = {}): void {
+  g.save(); g.translate(x, y); g.rotate(a); if (o.flip) g.scale(-1, 1); shade(g, w * 0.3, w * 0.16, 0.5); g.save(); g.scale(w / 92, w / 92); armed(g, 'stick', 424, 410, 178, 0.17); g.restore()
+  shade(g, w * 0.2, w * 0.1, 0.4); disc(g, 0, 0, w / 2, rad(g, -w * 0.12, -w * 0.16, w * 0.04, w * 0.56, [[0, LOOK.white], [0.6, LOOK.paper], [1, LOOK.concrete]])); noShadow(g); g.restore()
+}
 /** a strip of paper with something said on it; `h` is its height */
 export function strip(g: G, txt: string, x: number, y: number, w: number, h: number, o: {rot?: number; color?: string; ink?: string; lift?: number; size?: number} = {}): void {
   paper(g, x, y, w, h, {rot: o.rot, color: o.color, lift: o.lift, r: 4})

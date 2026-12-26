@@ -11,7 +11,7 @@ import type {ActCue, Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {paintedWord} from '../variant-words'
 import {lettering, place, scribble} from './ground'
-import {apart, clamp, ease, flags, fresh, reach, thumb, type Played} from './kit'
+import {apart, clamp, ease, flags, fresh, holds, reach, thumb, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, grain, hash, lin, mix, noShadow, paper, rad, rr, shade, TAU, texture, vignette, type G} from './paint'
 
@@ -85,10 +85,9 @@ registerVariant<OldEnvelope>({
     for (let i = 0; i < 40; i++) { const y = (hash(i * 3) - (still ? 0 : now * 0.012 * (1 + hash(i)))) % 1, x = hash(i * 7) + (still ? 0 : Math.sin(now * 0.3 + i) * 0.02); g.fillStyle = alpha(LOOK.skinHi, 0.25 + 0.4 * hash(i)); g.beginPath(); g.arc(X(x), Y(y < 0 ? y + 1 : y), (1.4 + 2.2 * hash(i * 5)) * u, 0, TAU); g.fill() }
     const lift = ph === 'fold' || ph === 'read' ? ease(clamp(s.pt / 0.6) + (ph === 'read' ? 1 : 0)) : 0, ey = Y(0.52) + lift * Y(0.42), shiver = s.from && !still && (ph === 'band' || ph === 'flap') ? Math.sin(now * 31) * 1.2 * u : 0
     // his friend is beside him: a hand on the other end of it
-    reach(g, 'palm', X(1.02 - (s.mate ? 0.14 : 0)), ey + Y(0.1), Y(0.42), -1.35, {sleeve: LOOK.coat4})
     // what is inside, on its way out of the mouth
     if (ph === 'draw') { const up = s.k * Y(0.27); notes(g, X(0.5), ey - Y(0.15) - up * 0.8, u); paper(g, X(0.52), ey - Y(0.12) - up, X(0.5), Y(0.2), {rot: 0.02, color: LOOK.paperShade}) }
-    envelope(g, X(0.5) + shiver, ey, X(0.74), Y(0.4), u, ph === 'band' ? 0 : ph === 'flap' ? s.k : 1, s.tears)
+    holds(g, 'pinch', X(0.86), ey + Y(0.13), Y(0.42), -0.95, () => envelope(g, X(0.5) + shiver, ey, X(0.74), Y(0.4), u, ph === 'band' ? 0 : ph === 'flap' ? s.k : 1, s.tears), {sleeve: LOOK.coat4})
     if (!past('band')) band(g, X(0.5) + shiver, ey, X(0.74), Y(0.4), u, s.k, still ? 0 : now); else if (s.hurt && s.pt < 1 && ph === 'flap' && !still) for (let i = 0; i < 7; i++) { g.strokeStyle = alpha(LOOK.enamel, 1 - s.pt); g.lineWidth = 7 * u; g.beginPath(); const x = X(0.5 + (hash(i) - 0.5) * 1.1 * s.pt + (hash(i * 3) - 0.5) * 0.3), y = ey + (hash(i * 5) - 0.5) * 120 * u + s.pt * s.pt * 260 * u; g.arc(x, y, 15 * u, i, i + 2); g.stroke() }
     if (ph === 'fold' || ph === 'read') { notes(g, X(0.24), Y(0.9), u); page(g, W, H, u, ph === 'read' ? 1 : s.k, ph === 'read' ? s.pt : 0) }
     if (ph !== 'read' && !s.mate) {

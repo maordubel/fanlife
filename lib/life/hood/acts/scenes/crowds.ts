@@ -11,7 +11,7 @@ import {CROWD, crowdFace, type Crowd} from '../chapters2'
 import {isBlocked, STEPS, WITNESS, type Steps, type Witness} from '../paths'
 import {chalkArrow, closing, clubOf, COATS, concrete, FACES, farStand, foot, lettering, photo, pitch, place, pavement, road, tread} from './ground'
 import type {Scene} from './index'
-import {ease, holds, reach, wields} from './kit'
+import {beats, ease, holds, reach} from './kit'
 import {LOOK} from './look'
 import {alpha, mix, beacon, disc, hash, lin, noShadow, paper, rad, rr, shade, TAU, texture, verdictMark, vignette, wood} from './paint'
 import {prop, sprite, type SpriteId} from './sprites'
@@ -75,8 +75,9 @@ const CLUE: readonly SpriteId[] = ['f-old', 'f-mum', 'f-big', 'f-girl']
 const STOOD: readonly SpriteId[] = ['s-old', 's-mum', 's-big', 's-girl']
 export const witnessScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Witness, club = clubOf(ink), peek = WITNESS.peekS - s.lv
-  place(g, W, H, fx, 0.42, LOOK.concreteDark)
-  g.fillStyle = lin(g, 0, H * 0.1, 0, H * 0.74, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.7)]]); g.fillRect(0, 0, W, H * 0.74)
+  // the room behind them, and a floor they really stand on (they stood on the front of the teacher's desk)
+  place(g, W, H, fx, 0.36, LOOK.concreteDark); pavement(g, W, H, 0.3)
+  g.fillStyle = lin(g, 0, H * 0.3, 0, H * 0.74, [[0, alpha(LOOK.night, 0.5)], [0.25, alpha(LOOK.night, 0.1)], [1, alpha(LOOK.night, 0.45)]]); g.fillRect(-20, H * 0.3, W + 40, H * 0.44)
   for (const pl of [...s.places].sort((a, b) => a.p.y - b.p.y)) {
     const back = s.cards.some(c => c.placed && c.clue === pl.clue), slip = s.t - pl.shown < WITNESS.slipShowS
     const seen = back || slip ? 1 : Math.max(0, Math.min(1, peek + 0.6 - s.t)), x = W * pl.p.x, y = H * (pl.p.y + 0.11), h = H * 0.235
@@ -120,6 +121,7 @@ export const lostScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
     rr(g, x + W * 0.17, H * 0.79, W * 0.29, H * 0.18, 18); shade(g, 12, 5, 0.5); g.fillStyle = LOOK.paper; g.fill(); noShadow(g); g.beginPath(); g.moveTo(x + W * 0.175, H * 0.88); g.lineTo(x + W * 0.145, H * 0.905); g.lineTo(x + W * 0.175, H * 0.92); g.fill()
     list.forEach((q, i) => spotSign(g, q, x + W * (0.245 + i * 0.14), H * 0.875, W * 0.044, LOOK.inkDark))
   })
+  g.fillStyle = lin(g, 0, H * 0.94, 0, H * 1.01, [[0, alpha(LOOK.night, 0)], [1, LOOK.night]]); g.fillRect(-20, H * 0.94, W + 40, H * 0.1)
 }}
 
 /** LEAFLET LEDGER: people going past on a pavement, a pile that gets thin, and then a hand with nothing in it */
@@ -193,7 +195,7 @@ export const runScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     const M = (y: number) => W * (0.075 + 0.105 * Math.max(0, y))
     const draw: {y: number; go: () => void}[] = s.crowd.flatMap((c, i) => [-1, 1].map((m, j) => ({y: c.y + j * 0.004, go: () => { const x = W * (c.x + m * c.w * 0.55), y = H * (c.y + 0.035); foot(g, x, y, M(c.y) * 0.42, 0.55); sprite(g, walk(WALKERS[(i * 2 + j) % 6]!, s.t * Math.abs(c.v) * 4, i * 0.3 + j * 0.4), x, y, {m: M(c.y), tint: COATS[(i + j * 2) % 6]!, flip: c.v < 0}) }})))
     const step = s.aim ? Math.floor(s.t * 7) % 4 : 1
-    if (abroad) draw.push({y: s.dad.y, go: () => { /* beside him and a step behind, never walking through him */ const x = W * (s.dad.x + 0.075); foot(g, x, H * (s.dad.y + 0.035), M(s.dad.y) * 0.42); sprite(g, `b-dad${s.aim ? Math.floor(s.t * 6) % 4 : 1}` as SpriteId, x, H * (s.dad.y + 0.035), {m: M(s.dad.y), tint: LOOK.coat4}) }})
+    if (abroad) draw.push({y: s.dad.y, go: () => { /* beside him and a step behind, never walking through him */ const x = W * (s.dad.x + 0.1); foot(g, x, H * (s.dad.y + 0.035), M(s.dad.y) * 0.42); sprite(g, `b-dad${s.aim ? Math.floor(s.t * 6) % 4 : 1}` as SpriteId, x, H * (s.dad.y + 0.035), {m: M(s.dad.y), tint: LOOK.coat4}) }})
     draw.push({y: s.hero.y, go: () => { foot(g, W * s.hero.x, H * (s.hero.y + 0.035), M(s.hero.y) * 0.45, 0.65); sprite(g, (s.aim && !abroad ? `r-me${Math.floor(s.t * 8) % 3}` : `b-me${step}`) as SpriteId, W * s.hero.x, H * (s.hero.y + 0.035), {m: M(s.hero.y), tint: club}) }})
     if (s.aim) { g.strokeStyle = alpha(LOOK.paper, 0.7); g.lineWidth = 5; g.beginPath(); g.ellipse(W * s.aim.x, H * s.aim.y, W * 0.045, W * 0.016, 0, 0, TAU); g.stroke() }
     draw.sort((a, b) => a.y - b.y).forEach(d => d.go()); vignette(g, W, H, 0.35); return
@@ -262,7 +264,7 @@ export const drumScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   g.fillStyle = lin(g, 0, H * 0.6, 0, H, [[0, alpha(LOOK.night, 0)], [0.35, LOOK.night]]); g.fillRect(-20, H * 0.6, W + 40, H * 0.42)
   const hit = near < 0.1 ? 1 - near / 0.1 : 0, y = H * 1.03; sprite(g, 'drum', W * 0.5, y, {h: H * 0.37, tint: club})
   closing(g, W * 0.5, H * 0.79, W * 0.11, near * 2, near < 0.13, ink)
-  const r = -0.7 - 0.3 * (1 - hit), sy = H * (0.86 - 0.05 * (1 - hit)), d = H * 0.045; wields(g, W * 0.68 - Math.sin(r) * d, sy - H * 0.135 + Math.cos(r) * d, W * 0.075, r - 0.5, () => { sprite(g, 'stick', W * 0.68, sy, {h: H * 0.27, rot: r}) })
+  beats(g, W * (0.6 - 0.05 * hit), H * (0.725 + 0.055 * hit), W * 0.062, -0.1 - 0.2 * hit)
   for (let k = 0; k < 3; k++) { rr(g, W * (0.18 + k * 0.32) - W * 0.1, H * 0.655, W * 0.2, 10, 5); g.fillStyle = alpha(LOOK.paper, 0.25); g.fill(); rr(g, W * (0.18 + k * 0.32) - W * 0.1, H * 0.655, Math.max(10, W * 0.2 * s.tr.sections[k]!.coh), 10, 5); g.fillStyle = club; g.fill() }
   if (s.done && unity(s.tr) > 0.6) beacon(g, W * 0.5, H * 0.79, W * 0.3, now, LOOK.paper, fx.reduced)
 }}

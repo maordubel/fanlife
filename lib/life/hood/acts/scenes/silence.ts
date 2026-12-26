@@ -80,7 +80,7 @@ registerVariant<Silence>({
     if (q > 25.5 && q < 30 && !s.out) { const z = still ? 0 : Math.sin(now * 40) * 4 * u; prop(g, 'propPhone2010', X(0.42) + z, Y(0.93), Y(0.17), 1.2); disc(g, X(0.42) + z, Y(0.93), X(0.09), alpha(LOOK.sky, 0.18)) }
     // the microphone, and the thumb over its mouth. Over the last ten seconds the thumb is the heaviest thing he ever held
     const tired = clamp((q - 28) / 12) * (still || s.full ? 0 : 1), sh = Math.sin(now * 23) * 3.4 * u * tired, mx = X(SILENCE.mic.x) + sh * 0.4, my = Y(SILENCE.mic.y)
-    holds(g, 'grip', mx - 6 * u, my + 330 * u, Y(1), 1.08, () => mic(g, mx, my, u), {sleeve: LOOK.coat3, flip: true})
+    holds(g, 'grip', mx - 6 * u, my + 330 * u, Y(1), 1.26, () => mic(g, mx, my, u), {sleeve: LOOK.coat3, flip: true})
     if (!s.out && !shut(s)) { const z = still ? 0.5 : (now * 1.3) % 1; g.strokeStyle = alpha(LOOK.paper, 0.9 * (1 - z)); g.lineWidth = 7 * u; g.beginPath(); g.arc(mx, my, X(0.2 + 0.09 * z), 0, TAU); g.stroke() }
     if (q > 0) holding(g, mx, my, X(0.262), q / SILENCE.holdS, s.full ? ink.accent : LOOK.paper)
     const c = ease(s.cover); thumb(g, mx - X(0.03) + sh + X(0.22) * (1 - c), my - Y(0.03) + Y(0.17) * (1 - c), X(0.15), -0.95 + 0.3 * (1 - c))

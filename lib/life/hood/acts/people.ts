@@ -18,7 +18,7 @@ export type StillAsk = {
 }
 const NAMES: Readonly<Record<string, StillWho>> = {me: 'me', dad: 'dad', man: 'man', big: 'big', old: 'old', gran: 'gran', mum: 'mum', girl: 'girl', boy: 'boy', teen: 'teen', star: 'star'}
 /** the ids that are drawn before a street is there (the acts' own stand, a picture that did not come): the sheet's nearest body */
-export const PAPER: Readonly<Record<string, string>> = {'f-me': 'f-lad', 'n-me': 'f-lad', 'u-me': 'u-teen', 'f-dad': 'f-man', 'u-dad': 'u-man', 'k-me': 'k-teen', 's-man': 'w-man0', 's-me': 'w-teen0', 's-dad': 'w-man0', 's-boy': 'w-girl0', 's-mum': 'w-mum0', 's-old': 'w-old0', 's-girl': 'w-girl0', 's-teen': 'w-teen0', 's-big': 'w-big0',
+export const PAPER: Readonly<Record<string, string>> = {'h-man': 'b-man0', 'f-me': 'f-lad', 'n-me': 'f-lad', 'u-me': 'u-teen', 'f-dad': 'f-man', 'u-dad': 'u-man', 'k-me': 'k-teen', 's-man': 'w-man0', 's-me': 'w-teen0', 's-dad': 'w-man0', 's-boy': 'w-girl0', 's-mum': 'w-mum0', 's-old': 'w-old0', 's-girl': 'w-girl0', 's-teen': 'w-teen0', 's-big': 'w-big0',
   ...Object.fromEntries([0, 1, 2, 3].flatMap(n => [[`w-me${n}`, `w-teen${n}`], [`b-me${n}`, `b-teen${n}`], [`b-dad${n}`, `b-man${n}`], [`w-dad${n}`, `w-man${n}`]])),
   ...Object.fromEntries([0, 1, 2].map(n => [`r-me${n}`, `r-teen${n}`]))}
 /** who has clothes of his own: a scene's tint is not for him */
@@ -30,13 +30,13 @@ export function askOf(id: string): StillAsk | null {
   const had = asks.get(id); if (had !== undefined) return had
   let a: StillAsk | null = null
   const base = (who: StillWho, o: Partial<StillAsk>): StillAsk => ({id, who, do: 'stand', yaw: 0, n: 0, of: 1, bust: true, ...o})
-  const m = /^([fuwbrksn])-([a-z]+)(\d?)$/.exec(id), who = m ? NAMES[m[2]!] : undefined
+  const m = /^([fuwbrksnh])-([a-z]+)(\d?)$/.exec(id), who = m ? NAMES[m[2]!] : undefined
   if (id === 'friend' || id === 'friend-up') a = base('friend', id === 'friend' ? {} : {do: 'wave'})
   else if (id === 'cap-man') a = base('capman', {})
   else if (id === 'cap-teen') a = base('capteen', {})
   else if (m && who) {
     const n = Number(m[3] || 0)
-    a = m[1] === 'f' ? base(who, {}) : m[1] === 's' ? base(who, {bust: false}) : m[1] === 'n' ? base(who, {bare: true}) : m[1] === 'u' ? base(who, {do: 'cheer'}) : m[1] === 'w' ? base(who, {do: 'walk', yaw: 90, n, of: 4, bust: false})
+    a = m[1] === 'f' ? base(who, {}) : m[1] === 's' ? base(who, {bust: false}) : m[1] === 'n' ? base(who, {bare: true}) : m[1] === 'h' ? base(who, {yaw: 180}) : m[1] === 'u' ? base(who, {do: 'cheer'}) : m[1] === 'w' ? base(who, {do: 'walk', yaw: 90, n, of: 4, bust: false})
       : m[1] === 'b' ? base(who, {do: 'walk', yaw: 180, n, of: 4, bust: false}) : m[1] === 'r' ? base(who, {do: 'run', yaw: 180, n, of: 3, bust: false}) : base(who, {do: 'kick', yaw: 180, bust: false})
   }
   asks.set(id, a); return a

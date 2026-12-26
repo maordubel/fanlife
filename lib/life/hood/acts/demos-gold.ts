@@ -19,7 +19,7 @@ export function goldDemo(s: {act: string} & Record<string, unknown>): Stroke[] |
     case 'touchline-mic': return [{at: 0.2, dur: 2.2, pts: [P(MIC.cue.x + 0.08, MIC.cue.y + 0.06), P(MIC.cue.x, MIC.cue.y), P(MIC.cue.x - 0.01, MIC.cue.y + 0.01)]}]
     case 'dads-pace': { const p = s.period as number; return [tap(p, P(0.5, 0.6)), tap(p * 2 - 0.2 > 2.4 ? 2.3 : p * 2, P(0.5, 0.6))].filter(k => k.at < 2.45) }
     case 'cuff-roll': return [{at: 0.3, dur: 0.45, pts: [P(CUFFS.at[0].x, CUFFS.at[0].y), P(CUFFS.at[0].x, CUFFS.at[0].y - 0.12)]}, {at: 1.2, dur: 0.45, pts: [P(CUFFS.at[1].x, CUFFS.at[1].y), P(CUFFS.at[1].x, CUFFS.at[1].y - 0.12)]}]
-    case 'keepsake-give': return [{at: 0.2, dur: 2.2, pts: [P(0.5, 0.3), P(0.5, 0.6), P(GIVE.hands.x, GIVE.hands.y), P(GIVE.hands.x, GIVE.hands.y)]}]
+    case 'keepsake-give': return [{at: 0.2, dur: 2.2, pts: [P(GIVE.home.x, GIVE.home.y), P(0.5, 0.74), P(GIVE.hands.x, GIVE.hands.y), P(GIVE.hands.x, GIVE.hands.y)]}]
     case 'encore-beat': { const n = (s as unknown as Encore).notes[0]!; return [{at: n.at, dur: Math.min(n.len, 2.45 - n.at), pts: [P(0.5, 0.78), P(0.5, 0.78)]}] }
     case 'raid-slip': return [{at: 0.3, dur: 1.6, pts: [P(0.5, 0.9), P(0.5, 0.88)]}]
     case 'drum-tempo': return [tap(0.5, P(0.5, 0.8)), tap(1.0, P(0.5, 0.8)), {at: 1.3, dur: 0.3, pts: [P(0.3, 0.5), P(0.7, 0.5)]}, tap(2.0, P(0.5, 0.8))]

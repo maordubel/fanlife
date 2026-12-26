@@ -403,6 +403,8 @@ registerAct<Mic>({
       s.v = {x: s.v.x * 0.9 + Math.sin(s.t * 3.1 + s.r) * MIC.push * spike * dt, y: s.v.y * 0.9 + Math.cos(s.t * 2.3 + s.r * 0.5) * MIC.push * spike * dt}
       s.mic = {x: clamp(s.mic.x + s.v.x * (s.finger ? 0.35 : 1)), y: clamp(s.mic.y + s.v.y * (s.finger ? 0.35 : 1))}
       if (s.finger) s.mic = {x: s.mic.x + (s.finger.x - s.mic.x) * Math.min(1, dt * 6), y: s.mic.y + (s.finger.y - s.mic.y) * Math.min(1, dt * 6)}
+      // it stays within his arm: from under the face he is asking, never over it
+      s.mic = {x: Math.min(0.82, Math.max(0.26, s.mic.x)), y: Math.min(0.72, Math.max(0.37, s.mic.y))}
       if (dist(s.mic, MIC.cue) <= MIC.cueR) s.steady += dt
       if (spike > 1 && s.t - (s.bk?.t ?? -9) > 3) bark(s, 'crowd')
       if (s.t >= MIC.holdS) { s.phase = 'board'; s.finger = null; bark(s, 'board'); ev.push('whistle') }
@@ -527,7 +529,7 @@ export type KeepKind = 'shirt' | 'scarf' | 'badge'
 /** whose hand takes it: a child's two, or an old man's one */
 export type Taker = 'child' | 'old'
 export type Give = ExtraState & {act: 'keepsake-give'; lv: number; k: KeepKind; to: Taker; p: Pt; held: number | null; hold: number; gave: boolean; pt: number}
-export const GIVE = {home: {x: 0.5, y: 0.3}, hands: {x: 0.5, y: 0.8}, r: 0.13, holdS: 0.9, breath: 1.4, limitS: 30} as const
+export const GIVE = {home: {x: 0.5, y: 0.88}, hands: {x: 0.5, y: 0.6}, r: 0.13, holdS: 0.9, breath: 1.4, limitS: 30} as const
 const KEEPS: readonly KeepKind[] = ['shirt', 'scarf', 'badge'], TAKERS: readonly Taker[] = ['child', 'old']
 const giveIt = (s: Give): ActCue[] => { s.gave = true; s.pt = 0; s.held = null; s.p = {...GIVE.hands}; bark(s, `to.${s.to}`); return ['keep'] }
 registerAct<Give>({

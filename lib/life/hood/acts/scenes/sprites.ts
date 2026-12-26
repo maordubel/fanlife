@@ -14,7 +14,7 @@ type Frame = readonly [x: number, y: number, w: number, h: number, metres: numbe
 const AT = ATLAS as unknown as Record<string, Frame>
 type Sheet = keyof typeof ATLAS
 /** a hand or a thing off the sheet, or a person: `me` is the hero, `dad` his father, the rest the row's own people (people.ts) */
-export type SpriteId = Sheet | 'f-me' | 'u-me' | 'k-me' | 'n-me' | 'f-dad' | 'u-dad' | `${'w' | 'b'}-${'me' | 'dad'}${0 | 1 | 2 | 3}` | `r-me${0 | 1 | 2}`
+export type SpriteId = Sheet | 'h-man' | 'f-me' | 'u-me' | 'k-me' | 'n-me' | 'f-dad' | 'u-dad' | `${'w' | 'b'}-${'me' | 'dad'}${0 | 1 | 2 | 3}` | `r-me${0 | 1 | 2}`
   /** all of him, standing */ | `s-${'me' | 'dad' | 'man' | 'big' | 'old' | 'boy' | 'girl' | 'mum' | 'teen'}`
 export type SpriteOpt = {
   /** height in canvas pixels, or (people) canvas pixels a metre */
@@ -39,7 +39,7 @@ function sheet(path: string): HTMLImageElement | null {
 /** start the sheets on their way (the card asks while its intro is up); true once the people and the hands can be drawn */
 export const warmSprites = (): boolean => { const all = sheet('/life/games/hands.webp'), club = sheet('/life/games/hands-club.webp'), grips = sheet('/life/games/grips.webp'); return !!all && !!club && !!grips }
 /** a hand that holds (scripts/life/blender/hands/grips.py), the middle of its palm on (0, 0); `on`: only the fingers that lie over the thing. `q`: canvas pixels for one of the sheet's */
-export type GripId = 'grip' | 'grip-boy' | 'pinch' | 'pinch-boy' | 'thumb'
+export type GripId = 'grip' | 'grip-boy' | 'pinch' | 'pinch-boy' | 'thumb' | 'write' | 'stick'
 export function gripped(g: G, id: GripId, q: number, on = false): void {
   const im = sheet('/life/games/grips.webp'), [x, y, w, h, mx, my] = (GRIPS as unknown as Record<string, readonly [number, number, number, number, number, number]>)[on ? `${id}-on` : id]!
   if (im) g.drawImage(inHisSkin('/life/games/grips.webp', im), x, y, w, h, -mx * w * q, -my * h * q, w * q, h * q)
@@ -50,7 +50,7 @@ export function gripped(g: G, id: GripId, q: number, on = false): void {
 type Live = Still & {pic: HTMLCanvasElement | null}
 export type Photographer = (asks: readonly StillAsk[], fine?: boolean) => readonly Still[]
 const live = new Map<string, Live>(), wanted = new Map<string, StillAsk>()
-let camera: Photographer | null = null, since = 0, tried = 0
+let camera: Photographer | null = null, since = 0, tried = 0, missed = false
 /** seconds the picture waits for its people before it is drawn with the sheet's */
 const PEOPLE_S = 6
 /** the street behind this act takes the pictures; what he looks like is asked again for every act (he may have changed his shirt) */
@@ -62,15 +62,18 @@ export function openStudio(c: Photographer | null): void {
 /** the act is over: nobody takes pictures of a street that may be gone */
 export const closeStudio = (): void => { camera = null; wanted.clear() }
 const late = () => since > PEOPLE_S
+/** somebody is still to be photographed: the street behind the act has to keep dressing him, so it may not go to sleep yet */
+export const studioBusy = (): boolean => !!camera && wanted.size > 0
 /** one shot at most, a breath apart: called on every frame of the act */
 export function studioFrame(dt: number): void {
   if (!camera || !wanted.size) return
   since += dt; tried -= dt
   if (tried > 0) return
-  const all = [...wanted.values()], him = all.find(a => a.bust && ownClothes(a.who)), asks = him ? [him] : nextShot(all)
+  const all = [...wanted.values()], him = missed ? undefined : all.find(a => a.bust && ownClothes(a.who)), asks = him ? [him] : nextShot(all)
   tried = 0.12
   for (const s of camera(asks, !!him)) { live.set(s.id, {...s, pic: null}); wanted.delete(s.id) }
-  // whoever is still dressing does not hold the others up
+  // whoever is still dressing does not hold the others up: the next shot is of somebody else
+  missed = !!him && wanted.has(him.id)
   for (const a of asks) if (wanted.has(a.id)) { wanted.delete(a.id); wanted.set(a.id, a) }
 }
 /** everybody the picture asked for so far is in it (or he has waited long enough) */
@@ -125,7 +128,7 @@ function frameOf(id: string): {w: number; h: number; metres: number; mid: number
 }
 
 function cutOut(id: string, o: SpriteOpt, s: Live | null): HTMLCanvasElement | null {
-  const his = HANDS.has(id) ? tone() : null, key = `${id}|${s ? 'live' : ''}${his ?? ''}|${o.dark ?? ''}|${o.tint ?? ''}|${o.melt ? 1 : 0}`, had = cut.get(key)
+  const his = HANDS.has(id) ? tone() : null, key = `${s ? s.id : id}|${s ? 'live' : ''}${his ?? ''}|${o.dark ?? ''}|${o.tint ?? ''}|${o.melt ? 1 : 0}`, had = cut.get(key)
   if (had) return had
   if (typeof document === 'undefined') return null
   let c: HTMLCanvasElement | null = null

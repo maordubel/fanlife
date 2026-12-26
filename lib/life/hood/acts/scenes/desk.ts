@@ -17,7 +17,7 @@ import {YES, jobX} from '../last'
 import type {Column, Desk, Pull} from '../paths'
 import {COLUMN, PULL} from '../paths'
 import type {Fx, Ink} from '../registry'
-import {clubOf, COATS, FACES} from './ground'
+import {clubOf, COATS, FACES, place} from './ground'
 import {LOOK} from './look'
 import {sprite} from './sprites'
 import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rr, shade, tabletop, TAU, verdictMark, vignette, wood, type G} from './paint'
@@ -77,8 +77,11 @@ export const yesScene = {
 
 export const deskScene = {
   aspect: 0.8,
-  draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number) {
+  draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx?: Fx) {
     const s = st as Desk, u = W / 640
+    // at a gate, a kiosk or a bus the pile is a queue's: they wait in the light behind the brass rail. At home, in a class or an office it is only his table, and the room behind it (a queue of strangers stood in his kitchen until 26.12.2026)
+    if (['home', 'flat', 'school', 'office', 'hall', 'workshop', 'cafe'].includes(fx?.stage?.set ?? '')) place(g, W, H, fx, 0.4)
+    else {
     // the window: the queue outside under the street lamp, through the glass and over its brass rail
     g.fillStyle = lin(g, 0, 0, 0, H * 0.22, [[0, LOOK.night], [1, mix(LOOK.night, LOOK.glowDeep, 0.25)]]); g.fillRect(0, 0, W, H * 0.22)
     const waiting = Math.max(0, Math.min(6, s.cards.length - s.at))
@@ -90,6 +93,7 @@ export const deskScene = {
     const ry = H * 0.168; for (let k = 0; k <= 8; k++) { g.fillStyle = lin(g, W * k / 8 - 4 * u, 0, W * k / 8 + 4 * u, 0, [[0, LOOK.brassDark], [0.4, LOOK.brassHi], [1, LOOK.brassDark]]); g.fillRect(W * k / 8 - 4 * u, ry, 8 * u, H * 0.22 - ry) }
     shade(g, 8, 4, 0.5); g.fillStyle = lin(g, 0, ry - 6 * u, 0, ry + 6 * u, [[0, LOOK.brassHi], [1, LOOK.brassDark]]); g.fillRect(-20, ry - 6 * u, W + 40, 12 * u); noShadow(g)
     g.fillStyle = alpha(LOOK.glass, 0.12); g.fillRect(0, 0, W, H * 0.22)
+    }
     // the counter
     wood(g, 0, H * 0.22, W, H * 0.78, {seed: 61, base: LOOK.wood})
     g.fillStyle = alpha(LOOK.glowSoft, 0.08); g.fillRect(0, H * 0.22, W, H * 0.78)

@@ -78,7 +78,7 @@ registerVariant<GiveMegaphone>({
     const mx = X(s.p.x), my = Y(s.p.y) + tug + (drop + go) * Y(0.4); if (small > 0) reach(g, 'palm-boy', mx + X(0.19), Y(1.04 - 0.13 * small) + tug + go * Y(0.4), Y(0.34), -0.42, {sleeve: club})
     // his own hand round the grip, opening when he lets go
     const open = passed || s.out === 'dropped' ? ease(k * 3) : 0, horn = () => megaphone(g, mx, my, u * (1 - 0.1 * back), LOOK.paper, club, 0.05 + back * 0.12 + drop * 1.2)
-    if (open < 0.12) holds(g, 'grip', mx - 14 * u, my + 100 * u, Y(0.5), 1.02, horn, {sleeve: LOOK.coat3, flip: true})
+    if (open < 0.12) holds(g, 'grip', mx - 14 * u, my + 112 * u, Y(0.42), 1.24, horn, {sleeve: LOOK.coat3, flip: true})
     else { horn(); reach(g, 'palm', mx - X(0.035) - open * X(0.08), my + Y(0.12) - (go + drop) * Y(0.4) - open * Y(0.03), Y(0.44), 0.3 + open * 0.2, {sleeve: LOOK.coat3, flip: true}) }
     if (!s.held && !s.out) { beacon(g, mx, my, X(0.16), now, LOOK.white, still); for (let i = 0; i < 3; i++) { const q = still ? i / 3 : (now * 0.5 + i / 3) % 1; g.strokeStyle = alpha(LOOK.skinHi, 0.3 * Math.sin(q * Math.PI)); g.lineWidth = 5 * u; g.beginPath(); const x = mx + (i - 1) * 40 * u, y = my - (90 + q * 70) * u; g.moveTo(x, y); g.quadraticCurveTo(x + 14 * u, y - 16 * u, x, y - 32 * u); g.quadraticCurveTo(x - 14 * u, y - 48 * u, x, y - 62 * u); g.stroke() } }
     if (s.tugs >= 2 && !s.out) { const q = still ? 0.4 : (now * 1.4) % 1; g.strokeStyle = alpha(LOOK.white, 0.9 * (1 - q)); g.lineWidth = 8 * u; g.beginPath(); g.arc(mx, my, X(0.16 + 0.12 * q), 0, TAU); g.stroke() }

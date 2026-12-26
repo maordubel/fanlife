@@ -68,10 +68,8 @@ export const drawerScene = {
       if (on) { g.fillStyle = alpha(ink.accent, 0.18); g.beginPath(); g.ellipse(dx, hy, 90 * u, 42 * u, 0, 0, TAU); g.fill() }
       // the pull's way: an arrow down, under the handle
       g.fillStyle = alpha(on ? ink.accent : LOOK.paper, on ? 0.95 : 0.4); const ay = hy + 70 * u + (on ? 10 * u : 0); g.beginPath(); g.moveTo(dx, ay + 26 * u); g.lineTo(dx - 22 * u, ay); g.lineTo(dx + 22 * u, ay); g.closePath(); g.fill()
-      // Dad's count: the beats as two lamps over the dresser (one dim, TWO bright)
-      for (const k of [0, 1]) { const lit = k === 1 ? on : !on && off > 0.3; disc(g, W * (0.42 + k * 0.16), H * 0.08, (k ? 22 : 15) * u, lit ? (k ? ink.accent : LOOK.paper) : alpha(LOOK.paper, 0.15)) }
-      // the run of pulls on the count
-      for (let k = 0; k < Math.min(3, s.combo); k++) disc(g, W * (0.12 + k * 0.05), H * 0.08, 9 * u, ink.accent)
+      // his pulls on the count, one after another: a light along the top edge of the dresser (two lamps hung in the air over it until 26.12.2026)
+      for (let k = 0; k < 3; k++) { rr(g, W * (0.38 + k * 0.085), H * 0.134, W * 0.07, 9 * u, 4 * u); g.fillStyle = k < s.combo ? ink.accent : alpha(LOOK.shadow, 0.35); g.fill() }
     }
     // the gap round the drawer: how far it has given, as light coming out from inside
     g.fillStyle = rad(g, dx, dy, 10, W * 0.5, [[0, alpha(LOOK.glowSoft, 0.1 * out)], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, 0, W, H)

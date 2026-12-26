@@ -69,7 +69,7 @@ registerVariant<GiveNote>({
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, X(0.5), Y(0.2), 0, X(0.8), [[0, alpha(LOOK.skinHi, 0.12)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H); g.restore()
     for (const m of [0, 1]) { g.fillStyle = lin(g, m ? W : 0, 0, m ? X(0.84) : X(0.16), 0, [[0, LOOK.night], [1, mix(LOOK.night, LOOK.concreteDark, 0.6)]]); g.fillRect(m ? X(0.84) : 0, 0, X(0.16), H) } g.fillStyle = lin(g, 0, Y(0.68), 0, H, [[0, alpha(LOOK.night, 0)], [0.5, alpha(LOOK.night, 0.85)]]); g.fillRect(0, Y(0.68), W, Y(0.32))
     // the friend, at the edge of it, who looks at neither of them
-    sprite(g, 'f-man', X(0.01), Y(1.1), {h: Y(0.52), tint: LOOK.coat4, alpha: 0.95}); g.fillStyle = lin(g, 0, 0, X(0.3), 0, [[0, alpha(LOOK.night, 0.65)], [1, alpha(LOOK.night, 0)]]); g.fillRect(0, Y(0.45), X(0.3), Y(0.55))
+    sprite(g, 'f-man', X(-0.02), Y(1.34), {h: Y(0.78), tint: LOOK.coat4, alpha: 0.95}); g.fillStyle = lin(g, 0, 0, X(0.3), 0, [[0, alpha(LOOK.night, 0.65)], [1, alpha(LOOK.night, 0)]]); g.fillRect(0, Y(0.45), X(0.3), Y(0.95))
     // his hand
     const take = given ? ease(k * 2.2) : 0; if (gone < 0.12) reach(g, 'palm', X(0.56 + 0.2 * (1 - ease(s.hand)) * (1 - take)), Y(0.505 - 0.1 * (1 - ease(s.hand)) + 0.02 * take), Y(0.44), -2.05 - 0.4 * (1 - s.hand), {sleeve: mix(LOOK.night, LOOK.coat3, 0.6), alpha: clamp(s.hand * 4 + take * 4)})
     // the place where it can be held out, and the envelope with everything still in it

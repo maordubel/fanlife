@@ -83,7 +83,7 @@ export const mosaicScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx)
     // he looks over his card, his fingers round its two sides
     const who = (['f-teen', 'f-man', 'f-mum', 'f-old'] as const)[(j * 7 + r) % 4]!, up = closeUp(who, x, y - H * 0.028, H * 0.052); sprite(g, who, up.x, up.y, {h: up.h, tint: COATS[j % 6]!})
     shade(g, 12, 8, 0.5); card(x, y + H * 0.014, W * 0.196, H * 0.1, v, fx.reduced ? 1 : Math.cos(gust * TAU * 1.5)); noShadow(g)
-    for (const m of [-1, 1]) for (let q = 0; q < 3; q++) { g.fillStyle = q % 2 ? LOOK.skinShade : LOOK.skin; rr(g, x + m * W * 0.092 - W * 0.016, y + H * (0.018 + q * 0.0095), W * 0.032, H * 0.0088, 6); g.fill() }
+    for (const m of [-1, 1]) for (let q = 0; q < 3; q++) { g.fillStyle = q % 2 ? LOOK.skinShade : LOOK.skin; rr(g, x + m * W * 0.09 - W * 0.012, y + H * (0.02 + q * 0.008), W * 0.024, H * 0.0074, 6); g.fill() }
     if (gust > 0) { g.globalAlpha = gust; g.strokeStyle = ink.accent; g.lineWidth = 8; rr(g, x - W * 0.098, y - H * 0.036, W * 0.196, H * 0.1, 8); g.stroke(); g.globalAlpha = 1 }
   })
   const soon = Math.max(0, 1 - (nextGust(s) - s.t) / 1.5)
@@ -106,8 +106,6 @@ export const scarfScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   const s = st as unknown as Scarf, club = clubOf(ink), kid = s.phase === 'kid', cx = W * SCARF.c.x, cy = H * SCARF.c.y, k = Math.min(1, Math.abs(s.ang) / SCARF.loop)
   place(g, W, H, fx, 0.45)
   const ny = cy - H * 0.1, stand = closeUp(kid ? 'f-boy' : 'n-me', cx, ny, H * (kid ? 0.28 : 0.3)); sprite(g, kid ? 'f-boy' : 'n-me', stand.x, stand.y, {h: stand.h, tint: LOOK.coat3, melt: kid})
-  // the kitchen table he stands behind: nobody is cut off in the air
-  if (!kid) board(g, W, H, Math.min(H * 0.965, stand.y - H * 0.035))
   // the light falls off below the knot, so the hands' work is what is lit
   g.fillStyle = lin(g, 0, cy + H * 0.12, 0, H * 0.98, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.55)]]); g.fillRect(0, cy + H * 0.12, W, H)
   const w = W * 0.115, r = W * 0.15, bodyM = bodyAt(kid ? 'f-boy' : 'n-me', stand.x, stand.y, stand.h), wide = bodyM?.shoulderL && bodyM.shoulderR ? Math.min(W * 0.27, Math.abs(bodyM.shoulderL.x - bodyM.shoulderR.x) * 0.36) : W * 0.2
@@ -119,6 +117,8 @@ export const scarfScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   if (k > 0.02) knit(g, () => { g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, a, dir < 0) }, w * 0.9, club)
   if (k >= 1) { knit(g, () => { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + W * 0.06, H * 0.86) }, w, club); chalkArrow(g, W * 0.8, cy + H * 0.17 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 16), W * 0.065, Math.PI / 2, LOOK.white) }
   else { const x = cx + Math.cos(a) * r * 1.35, y = cy + Math.sin(a) * r * 1.35; beacon(g, x, y, W * 0.05, now, LOOK.white, fx.reduced); disc(g, x, y, W * 0.035, club); g.strokeStyle = LOOK.white; g.lineWidth = 5; g.stroke() }
+  // the kitchen table he stands behind: nobody is cut off in the air, and the long end lies on it
+  if (!kid) board(g, W, H, Math.min(H * 0.965, stand.y - H * 0.035))
   if (kid) { const left = Math.max(0, 1 - s.kidT / SCARF.kidS); g.lineWidth = 14; g.lineCap = 'round'; g.strokeStyle = alpha(LOOK.shadow, 0.5); g.beginPath(); g.moveTo(W * 0.25, H * 0.955); g.lineTo(W * 0.75, H * 0.955); g.stroke(); g.strokeStyle = left < 0.33 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.25, H * 0.955); g.lineTo(W * (0.25 + 0.5 * left), H * 0.955); g.stroke() }
 }}
 
@@ -179,7 +179,7 @@ export const cuffsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
     if (s.rolls[k] < CUFFS.per) chalkArrow(g, x + m * W * 0.125, y - H * 0.05 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 3 + k)) * 14), W * 0.045, -Math.PI / 2, LOOK.white)
   }
   // the kitchen table he stands behind
-  board(g, W, H, Math.min(H * 0.965, fy - H * 0.035))
+  board(g, W, H, H * 0.97)
 }}
 
 /** KEEPSAKE GIVE: one thing on a shelf, and whoever is there with an open hand */
@@ -192,17 +192,18 @@ export function keepThing(g: G, k: string, x: number, y: number, h: number, club
   if (gifted) { g.save(); g.translate(x + h * 0.42, y - h * 0.46); g.rotate(0.3); paper(g, 0, 0, h * 0.34, h * 0.22); g.fillStyle = LOOK.stampRed; g.beginPath(); const q = h * 0.065; g.moveTo(0, q); g.bezierCurveTo(-q * 2.1, -q * 0.5, -q * 0.9, -q * 1.7, 0, -q * 0.55); g.bezierCurveTo(q * 0.9, -q * 1.7, q * 2.1, -q * 0.5, 0, q); g.fill(); g.restore() }
 }
 export const giveScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
-  const s = st as unknown as Give, club = clubOf(ink), hx = W * GIVE.hands.x, hy = H * GIVE.hands.y; place(g, W, H, fx, 0.45)
-  wood(g, W * 0.05, H * 0.385, W * 0.9, H * 0.035, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight}); g.fillStyle = lin(g, 0, H * 0.42, 0, H * 0.47, [[0, alpha(LOOK.shadow, 0.55)], [1, alpha(LOOK.shadow, 0)]]); g.fillRect(W * 0.05, H * 0.42, W * 0.9, H * 0.05)
-  const child = s.to === 'child', back = s.gave && !fx.reduced ? ease(s.pt / 0.9) : 0, dy = H * 0.07 * back
-  if (child) sprite(g, 'f-boy', hx, H * 1.12, {h: H * 0.66, tint: s.gave ? club : LOOK.coat3}); else sprite(g, 'f-old', hx, H * 0.83, {h: H * 0.42, tint: LOOK.coat3})
-  // the table between them
-  shade(g, 26, -10, 0.55); g.fillStyle = LOOK.woodDark; g.fillRect(-20, H * 0.735, W + 40, 14); noShadow(g); wood(g, 0, H * 0.735, W, H * 0.265, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
-  // a child asks with both hands, palms up; an old man puts out one, in its sleeve, and does not hurry
-  if (child) for (const m of [-1, 1] as const) { g.save(); g.translate(hx + m * W * 0.095, hy + H * 0.005 + dy); g.rotate(m * 0.42); g.scale(m, 0.8); shade(g, 16, 10, 0.5); sprite(g, 'palm-boy', 0, H * 0.14, {h: H * 0.28, rot: Math.PI}); noShadow(g); g.restore() }
-  else reach(g, 'palm', hx, hy + dy + (fx.reduced ? 0 : Math.sin(now * 5.2) * 1.6), H * 0.42, Math.PI - 0.12, {sleeve: LOOK.coat3})
+  const s = st as unknown as Give, club = clubOf(ink), hx = W * GIVE.hands.x, hy = H * GIVE.hands.y, edge = H * 0.535; place(g, W, H, fx, 0.45)
+  // whoever it is for sits across the table, and it lies on this side of it (it stood on a shelf in the air, and his arm came down over his own face, until 26.12.2026)
+  const child = s.to === 'child', back = s.gave && !fx.reduced ? ease(s.pt / 0.9) : 0, dy = -H * 0.05 * back, coat = child && s.gave ? club : LOOK.coat3
+  if (child) sprite(g, 'f-boy', hx, H * 0.66, {h: H * 0.42, tint: coat}); else sprite(g, 'f-old', hx, H * 0.66, {h: H * 0.5, tint: coat})
+  shade(g, 26, -10, 0.55); g.fillStyle = LOOK.woodDark; g.fillRect(-20, edge, W + 40, 14); noShadow(g); wood(g, 0, edge, W, H - edge, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
+  // a child asks with both hands, palms up; an old man puts out one and does not hurry. The arms come from his shoulders, never from over his head
+  g.save(); g.beginPath(); g.rect(-W, edge, W * 3, H); g.clip()
+  if (child) for (const m of [-1, 1] as const) reach(g, 'palm-boy', hx + m * W * 0.088, hy + dy, H * 0.21, Math.PI + m * 0.5, {flip: m > 0})
+  else reach(g, 'palm', hx, hy + dy + (fx.reduced ? 0 : Math.sin(now * 5.2) * 1.6), H * 0.24, Math.PI + 0.95, {sleeve: coat, flip: true})
+  g.restore()
   if (s.held !== null) { beacon(g, hx, hy, W * GIVE.r * 0.9, now, LOOK.white, fx.reduced); if (s.hold > 0) { g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = LOOK.white; g.beginPath(); g.arc(hx, hy, W * 0.17, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, s.hold / GIVE.holdS)); g.stroke() } }
-  squashed(g, W * s.p.x, H * s.p.y + dy, s.held !== null ? fx.pop : 0, fx.reduced, () => keepThing(g, s.k, W * s.p.x, H * s.p.y + dy, W * (s.held !== null || s.gave ? 0.24 : 0.27), club))
+  squashed(g, W * s.p.x, H * s.p.y + dy, s.held !== null ? fx.pop : 0, fx.reduced, () => keepThing(g, s.k, W * s.p.x, H * s.p.y + dy, W * (s.held !== null || s.gave ? 0.24 : 0.3), club))
 }}
 
 /** GUARANTEE: a page, a dotted line, his own hand. The ink stays */
@@ -244,7 +245,8 @@ export const crestScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) 
     }
     for (let k = 0; k < CREST.need; k++) disc(g, W * (0.5 + (k - 3) * 0.07), H * 0.885, W * 0.018, k < n ? club : alpha(LOOK.paper, 0.4)); return
   }
-  shirt(g, W * CREST.shirt.x, H * (CREST.shirt.y + 0.02), W * 0.62, club)
+  // the shirt and the three drawings lie on his desk (they hung in the air of the office until 26.12.2026)
+  board(g, W, H, H * 0.035); shirt(g, W * CREST.shirt.x, H * (CREST.shirt.y + 0.02), W * 0.62, club)
   const cx = W * (CREST.shirt.x + 0.1), cy = H * (CREST.shirt.y - 0.045)
   if (s.crest) { shade(g, 10, 4, 0.4); disc(g, cx, cy, W * 0.066, LOOK.paper); noShadow(g); crestMark(g, s.crest, cx, cy, W * 0.045, club) } else { g.strokeStyle = LOOK.paper; g.lineWidth = 4; g.setLineDash([9, 8]); g.beginPath(); g.arc(cx, cy, W * 0.066, 0, TAU); g.stroke(); g.setLineDash([]); if (s.held) beacon(g, cx, cy, W * 0.07, now, LOOK.white, fx.reduced) }
   if (s.phase === 'radio') {

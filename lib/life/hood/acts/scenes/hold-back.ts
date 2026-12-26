@@ -12,7 +12,7 @@
 import {seeded, type ActCue, type Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {closing, clubOf, COATS, FACES, place, tread} from './ground'
-import {apart, clamp, ease, end, flags, fresh, holds, outro, over, reach, wields, type Played} from './kit'
+import {apart, beats, clamp, ease, end, flags, fresh, holds, outro, over, reach, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, coin, disc, grain, hash, lin, TAU, vignette, type G} from './paint'
 import {sprite, type SpriteId} from './sprites'
@@ -106,9 +106,9 @@ registerVariant<Hold>({
     if (!s.out) closing(g, dx, dy, W * 0.115, clamp(w / GAP), hot, ink)
     // their clap runs round the rim: his ring and their beat, side by side
     for (let q = 0; q < 14; q++) { const a = Math.PI + (q / 13) * Math.PI; disc(g, dx + Math.cos(a) * W * 0.27, dy - H * 0.004 + Math.sin(a) * W * 0.165, W * (0.006 + 0.008 * hop), alpha(run > 0.05 ? LOOK.glow : LOOK.paper, 0.35 + 0.6 * hop)) }
-    if (s.out !== 'handed') { const p = s.stick ?? {x: 0.62, y: 0.74 - 0.05 * clamp(struckT * 5)}; const sx = W * (p.x + 0.12), sy = H * (p.y + 0.145), r = -0.72 - 0.25 * clamp(struckT * 6), d = H * 0.05; wields(g, sx - Math.sin(r) * d, sy - H * 0.145 + Math.cos(r) * d, W * 0.075, r - 0.5, () => { sprite(g, 'stick', sx, sy, {h: H * 0.29, rot: r}) }) }
+    if (s.out !== 'handed') { const p = s.stick ?? {x: 0.62, y: 0.74 - 0.05 * clamp(struckT * 5)}; beats(g, W * p.x, H * p.y, W * 0.062, -0.3 + 0.2 * clamp(struckT * 6)) }
     // the owner of the drum holds out his hand
-    if (s.t > HOLD.handS && s.out !== 'held') { const inn = ease(clamp((s.t - HOLD.handS) / 0.7)), hx = W * (HOLD.hand.x + 0.3 * (1 - inn)), hy = H * HOLD.hand.y; if (s.out === 'handed') holds(g, 'grip', hx, hy, H * 0.42, -1.08, () => { sprite(g, 'stick', hx - W * 0.03, hy + H * 0.16, {h: H * 0.3, rot: -0.25}) }, {sleeve: LOOK.coat3}); else reach(g, 'palm', hx, hy, H * 0.42, -Math.PI / 2 + 0.18, {sleeve: LOOK.coat3}); if (s.stick && !s.out) beacon(g, hx, hy, W * 0.09, now, LOOK.white, fx.reduced); }
+    if (s.t > HOLD.handS && s.out !== 'held') { const inn = ease(clamp((s.t - HOLD.handS) / 0.7)), hx = W * (HOLD.hand.x + 0.3 * (1 - inn)), hy = H * HOLD.hand.y; if (s.out === 'handed') holds(g, 'grip', hx, hy, H * 0.42, -1.4, () => { sprite(g, 'stick', hx - W * 0.03, hy + H * 0.16, {h: H * 0.3, rot: -0.25}) }, {sleeve: LOOK.coat3}); else reach(g, 'palm', hx, hy, H * 0.42, -Math.PI / 2 + 0.18, {sleeve: LOOK.coat3}); if (s.stick && !s.out) beacon(g, hx, hy, W * 0.09, now, LOOK.white, fx.reduced); }
     // held to the last clap: they take him under the arms from both sides
     if (s.out === 'held') for (const m of [-1, 1] as const) reach(g, 'palm', W * (0.5 + m * (0.62 - 0.33 * ease(k * 1.6))), H * 0.93, H * 0.5, m * -1.25, {sleeve: m < 0 ? club : LOOK.coat4, flip: m > 0})
     vignette(g, W, H, 0.4); grain(g, W, H, 0.03)

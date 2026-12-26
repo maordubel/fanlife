@@ -50,7 +50,7 @@ export function drawThrong(o: PictureKit): ActPicture {
     return [...Array.from({length: n}, (_, i) => part(bent(new THREE.BoxGeometry(1, b, 0.012, 6, 4, 1).translate(0, -(i + 0.5) * b, 0)), i % 2 ? o.cB : o.cA, 'cloth')),
       ...Array.from({length: 9}, (_, i) => part(bent(new THREE.BoxGeometry(0.06, 0.05, 0.006).translate(-0.46 + i * 0.115, -len - 0.022, 0)), i % 2 ? o.cA : o.cB, 'cloth'))] }
   // his own scarf in his fist, on the other side: both its ends come out under the hand, a bunch of it over the thumb
-  const drape = mk(built(...cloth(0.5, 0.045, 0.1, -0.012, 0.012, 0.3), ...cloth(0.36, 0.045, 0.1, 0.016, -0.014, 1.9), part(new THREE.SphereGeometry(0.03, 10, 8).scale(1, 0.62, 0.8).translate(0, 0.047, 0), o.cA, 'cloth')), o.paint, 'scarf-drape', G)
+  const drape = mk(built(...cloth(0.5, 0.045, 0.1, -0.012, 0.012, 0.3), ...cloth(0.36, 0.045, 0.1, 0.016, -0.014, 1.9), part(new THREE.SphereGeometry(0.026, 12, 8).scale(1.1, 0.34, 0.8).translate(0, 0.036, 0), o.cA, 'cloth')), o.paint, 'scarf-drape', G)
   // the end of his scarf under somebody's shoe, or hanging out under his coat
   const tail = mk(built(...cloth(0.86, 0.1, 0.12, 0, 0, 0.8)), o.paint, 'scarf-tail', G)
   const shoe = mk(shoemaker(part, built).shoe(LOOK.leather, LOOK.woodDark, LOOK.fabric), o.paint, 'shoe', G)

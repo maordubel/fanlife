@@ -110,7 +110,7 @@ registerAct<Fare>({
     // the tray: a dish of steel; it glows while a coin is held
     const ty = Y(FARE.tray.y), tr = X(FARE.tray.r)
     g.save(); g.translate(X(FARE.tray.x), ty); g.scale(1, 0.8)
-    disc(g, 0, 0, tr, LOOK.chromeDark); disc(g, 0, -tr * 0.04, tr * 0.88, lin(g, 0, -tr, 0, tr, [[0, LOOK.chromeHi], [1, LOOK.chrome]]))
+    disc(g, 0, 0, tr, LOOK.chrome); disc(g, 0, tr * 0.02, tr * 0.93, LOOK.steelDark); disc(g, 0, tr * 0.05, tr * 0.88, lin(g, 0, -tr, 0, tr, [[0, LOOK.steelDark], [0.45, LOOK.steel], [1, LOOK.chromeDark]]))
     if (s.held !== null) { g.globalAlpha = 0.25 + 0.15 * Math.sin(now * 7); disc(g, 0, 0, tr * 0.88, ink.accent); g.globalAlpha = 1 }
     g.restore()
     // the doors: the clock is how far they have come in from the sides
