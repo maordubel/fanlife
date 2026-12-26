@@ -179,7 +179,8 @@ export function drawFlight(o: PictureKit): ActPicture {
     if (s.v === 'retell') {
       // they come in through the door one at a time; the last to come is still on his way to a place
       for (let i = 0; i < Math.ceil(s.kids); i++) { const k = clamp(s.kids - i), u = ((i % 5) - 2) * 0.92 + 0.3 * (wob(i * 7) - 0.5), v = 1.75 + Math.floor(i / 5) * 0.85 + 0.25 * wob(i * 3); if (s.front && Math.hypot(u - 0.35, v - 3.4) < 0.75) continue
-        put(i, {u: u + (-3.7 - u) * (1 - k), y: FLOOR, v: v + (4.6 - v) * (1 - k)}, 0.94 + 0.08 * wob(i * 5), 0.35 * u / 2.6, i % 5 === 1 ? pick(i) : COATS[i % COATS.length]!, s.joy > 0.55 && i % 3 !== 1, k < 1 ? k * 3 : WAIT) }
+        const at = {u: u + (-3.7 - u) * (1 - k), y: FLOOR, v: v + (4.6 - v) * (1 - k)}; more(dark, {...at, y: FLOOR + 0.024}, 0.9) /* (without it a child hung over the floor, 26.12.2026) */
+        put(i, at, 0.94 + 0.08 * wob(i * 5), 0.35 * u / 2.6, i % 5 === 1 ? pick(i) : COATS[i % COATS.length]!, s.joy > 0.55 && i % 3 !== 1, k < 1 ? k * 3 : WAIT) }
     } else if (s.v === 'crowd') {
       const n = o.lite ? 20 : 30, step = 2.05, span = (n / 2) * step, eye = f.cam.at
       for (let i = 0; i < n; i++) { const d = i % 2 ? 1 : -1, v = (((Math.floor(i / 2) * step + wob(i) - s.d) % span) + span) % span - 5, u = d * (2.35 + 1.35 * wob(i * 11)); if (Math.hypot(u - eye.u, v - eye.v) < 1.1 || (s.phase === 'end' && Math.abs(u) < 2.6 && v < 1.2 && v > -4)) continue

@@ -515,8 +515,10 @@ function cast(s: FlightS): Cast[] {
 }
 /** the four who walk with him down their last street */
 const walker = (i: number, pt: number): L3 => { const [u, v] = ([[-0.95, -0.7], [1, -0.35], [-1.35, -2], [1.25, -1.9]] as const)[i]!, k = 1 - clamp((pt - 5.2) / 1.2); return P(u, 0, v - 3 * k) }
+/** how many of the class are at his feet when it ends: the number on the card is the number in the picture (the bell leaves him one) */
+export const classOf = (s: Pick<FlightS, 'out' | 'kids'>): number => (s.out === 'bell' ? 1 : Math.round(s.kids))
 /** the friend on the next table, who was there; the rest of them are the class (drawn by the picture) */
-const room = (s: FlightS): Cast[] => [/* (near enough to be a boy at the edge of the glass: at 1.35 he was an arm without one, 26.12.2026) */ C('mate', P(-1.1, 0, 0.35), -0.9, {speed: 0, mood: s.big > 0.8 ? 'surprised' : 'laugh'}), C('boy:1', P(1.1, 0, 0.55), 0.9, {speed: 0, mood: 'laugh', joy: s.kids / 16, celebrate: s.big > 1.2})]
+const room = (s: FlightS): Cast[] => [/* (near enough to be a boy at the edge of the glass: at 1.35 he was an arm without one, 26.12.2026) */ C('mate', P(-1.0, 0, 0.35), -0.9, {speed: 0, mood: s.big > 0.8 ? 'surprised' : 'laugh'}), C('boy:1', P(1.0, 0, 0.55), 0.9, {speed: 0, mood: 'laugh', joy: s.kids / 16, celebrate: s.big > 1.2})]
 
 /* ─── before the end, and the ends: every one a picture of its own ─── */
 
@@ -670,7 +672,7 @@ function scene(s: FlightS): FlightScene {
     rings: s.fork ? s.rings.map(r => ({u: laneU(s, r.lane), v: s.fork!.v - s.d - 0.6, r: 0.5 + 2.6 * (s.t - r.t), k: (1 - (s.t - r.t) / 1.3) * (0.4 + 0.6 * s.listen), rattle: r.rattle && s.listen > 0.35})) : [],
     sheet: s.sheet, thrown: s.t - s.thrown, turn: s.turn, lace: s.lace > 0, prey: after(s.v) && s.phase === 'run' ? P(s.prey.u, s.base, s.gap + 0.8) : null,
     papers: s.phase === 'last' && after(s.v) ? s.papers.filter(p => !p.got && p.v > s.d - 3).map((p, i) => ({at: P(laneU(s, p.lane), 0.12 + Math.max(0, 1.7 - s.pt * (0.7 + 0.1 * (i % 4))) + 0.05 * Math.sin(s.t * 3 + i), p.v - s.d), good: p.good, roll: s.t * 1.3 + i})) : [],
-    props, kids: s.out === 'bell' ? 1 : s.kids, joy: s.v === 'retell' ? clamp(s.big / 1.2 + (s.stumble > 0 ? 0.4 : 0.15)) : s.v === 'crowd' ? 1 : 0, lion: s.out === 'lion' ? 1 : clamp((s.big - 0.95) / 0.25) * (s.v === 'retell' && s.phase === 'run' ? 1 : 0), watch: s.v === 'their-street' ? 1 - s.turn : 0,
+    props, kids: s.out ? classOf(s) : s.kids, joy: s.v === 'retell' ? clamp(s.big / 1.2 + (s.stumble > 0 ? 0.4 : 0.15)) : s.v === 'crowd' ? 1 : 0, lion: s.out === 'lion' ? 1 : clamp((s.big - 0.95) / 0.25) * (s.v === 'retell' && s.phase === 'run' ? 1 : 0), watch: s.v === 'their-street' ? 1 - s.turn : 0,
     ask: s.phase === 'last' && s.v === 'their-street' && Math.abs(stepV(s) - 0.4) < 2.4 ? P(1.55, 0.5, stepV(s)) : null}
 }
 
@@ -691,7 +693,7 @@ const flagsOf = (s: FlightS): Record<string, string | number | boolean> => {
     case 'bait': return {...out, [f('men')]: s.men}
     case 'crowd': return {...out, [f('hugs')]: s.warm, [f('signs')]: s.found}
     case 'sound': return {...out, [f('arches')]: s.found}
-    default: return {...out, [f('lions')]: s.lions, [f('class')]: Math.round(s.kids)}
+    default: return {...out, [f('lions')]: s.lions, [f('class')]: classOf(s)}
   }
 }
 const goalOf = (s: FlightS): string => `${K}goal.${s.v}${s.phase === 'run' ? '' : '.last'}`
@@ -735,7 +737,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     ...['take', 'shirt', 'lace', 'hug', 'listen', 'bigger'].map(x => verbButton(x)), {id: 'friend-l', label: `${K}ctl.friend-l`, keys: ['q']}, {id: 'friend-r', label: `${K}ctl.friend-r`, keys: ['e']}],
   shows, press, cancel, value: (s, id) => (id === 'shirt' ? s.turn : id === 'bigger' ? clamp(s.big / 1.2) : id === 'listen' ? s.listen : null),
   cue: (s, L) => { const c = cueOf(s); return {line: c.key ? L(c.key) : '', ...(c.hot ? {hot: true} : {})} }, calm: true,
-  stat: s => ({key: `story.act3d.stat.flight.${s.v === 'retell' ? 'class' : s.trips ? 'trips' : 'clean'}`, vars: {n: String(s.v === 'retell' ? Math.round(s.kids) : s.trips), near: String(s.near)}}),
+  stat: s => ({key: `story.act3d.stat.flight.${s.v === 'retell' ? 'class' : s.trips ? 'trips' : 'clean'}`, vars: {n: String(s.v === 'retell' ? classOf(s) : s.trips), near: String(s.near)}}),
   none: s => !!s.out && LOST.has(s.out),
   entry, exit, track: 'cobblestone-pursuit',
   air: (s, phase) => (s.v === 'crowd' ? {name: phase === 'result' ? 'crowd-real-after' : 'crowd-real-final', level: 0.5} : s.v === 'retell' ? {name: 'crowd-real-murmur', level: 0.16} : s.v === 'market' || s.v === 'catch' ? {name: 'amb-park', level: 0.35} : null),
@@ -753,7 +755,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     'story.act3d.do.run-for-it.yards': 'Get away through the yards', 'story.act3d.do.run-for-it.their-street': 'Get out of their street', 'story.act3d.do.run-for-it.catch': 'Get the paper back', 'story.act3d.do.run-for-it.market': 'Catch the man with the bag', 'story.act3d.do.run-for-it.bait': 'Lead them away', 'story.act3d.do.run-for-it.crowd': 'Follow the man who limps',
     'story.act3d.do.run-for-it.sound': 'Follow the drum', 'story.act3d.do.run-for-it.retell': 'Show them how it was',
     'story.act3d.how.flight': 'He runs by himself. Swipe aside, up, down.', 'story.act3d.tap.flight': 'Tap: he does the next thing right', 'story.act3d.score.flight': 'close ones',
-    'story.act3d.stat.flight.clean': 'Not one stumble', 'story.act3d.stat.flight.trips': 'Stumbles: {n}', 'story.act3d.stat.flight.class': 'Children in the room: {n}',
+    'story.act3d.stat.flight.clean': 'Not one stumble', 'story.act3d.stat.flight.trips': 'Stumbles: {n}', 'story.act3d.stat.flight.class': 'Children who came to hear: {n}',
     'story.act3d.flight.goal.yards': 'Don’t let them reach you',
     'story.act3d.flight.goal.yards.last': 'A wall. Now what?',
     'story.act3d.flight.goal.their-street': 'Out of their street',

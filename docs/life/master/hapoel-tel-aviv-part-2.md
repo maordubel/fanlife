@@ -12833,7 +12833,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.convoy`: “[n] of [of] at the gate together”
 - `story.act3d.stat.convoy.alone`: “You arrived alone”
 - `story.act3d.stat.face`: “You held [n] of [of]”
-- `story.act3d.stat.flight.class`: “Children in the room: [n]”
+- `story.act3d.stat.flight.class`: “Children who came to hear: [n]”
 - `story.act3d.stat.flight.clean`: “Not one stumble”
 - `story.act3d.stat.flight.trips`: “Stumbles: [n]”
 - `story.act3d.stat.frisk.calm`: “Not a drop of sweat”
