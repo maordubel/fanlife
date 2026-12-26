@@ -49,7 +49,7 @@ describe('LIFE · no skin through the hair', () => {
  *  what is asked is that the locks stand over it, at every age he has, never inside the head, and that a phone can carry them. */
 describe('LIFE · a haircut of locks covers the head it was made for', () => {
   const heads: [string, number][] = [['pogi-6', 0], ['pogi-8', 0], ['pogi-12', 0], ['pogi-15', 0], ['pogi-18', 0], ['pogi-adult', 0], ['pogi-adult', 2], ['kobi', 0], ['kobi', 2], ['kobi', 3], ['rachel', 0], ['rachel', 2], ['rachel', 3], ['amit', 0], ['efi', 0], ['keren', 0], ['kiosk', 0], ['neighbour', 0],
-    ['amit-teen', 0], ['amit-adult', 0], ['amit-adult', 2], ['efi-teen', 0], ['efi-adult', 0], ['efi-adult', 2], ['keren-teen', 0], ['keren-adult', 0], ['ilan', 0], ['barry', 0], ['yonatan', 0]]
+    ['ofir', 0], ['ofir-teen', 0], ['ofir-adult', 0], ['ofir-adult', 2], ['amit-teen', 0], ['amit-adult', 0], ['amit-adult', 2], ['efi-teen', 0], ['efi-adult', 0], ['efi-adult', 2], ['keren-teen', 0], ['keren-adult', 0], ['ilan', 0], ['barry', 0], ['yonatan', 0]]
   for (const [who, era] of heads) it(`${who} · ${era}`, async () => {
     const id = 'look-hta-' + who, g = groomOf(id, era)!, scene = await load(parts[who]?.[0] ?? id); expect(g, id).toBeTruthy()
     scene.updateMatrixWorld(true); portrait(scene, id, new Map(), era > 1, true, null, era); scene.updateMatrixWorld(true)
@@ -61,7 +61,7 @@ describe('LIFE · a haircut of locks covers the head it was made for', () => {
       const locks = still(hair), head = still(made.head), P = head.geometry.attributes.position!, N = head.geometry.attributes.normal!, F = made.head.geometry.getAttribute('faceAt'), ray = new THREE.Raycaster(), a = new THREE.Vector3(), n = new THREE.Vector3(); let scalp = 0, open = 0
       for (let i = 0; i < P.count; i++) { if (F.getY(i) < 1.6 || hairOver(F.getX(i), F.getY(i), F.getZ(i), g.line.high, g.line.temples, g.line.side ?? .2, 1) < .9) continue
         a.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i).normalize(); ray.set(a.addScaledVector(n, -0.004), n); ray.far = 0.14; scalp++; if (!ray.intersectObject(locks).length) open++ }
-      expect(scalp).toBeGreaterThan(80); expect(open / scalp, `${open} of ${scalp} open, ${tris} triangles`).toBeLessThan(g.cut === 'half' || g.cut === 'pony' ? 0.12 : 0.08) // combed back, it has a parting, and the parting is painted hair too
+      expect(scalp).toBeGreaterThan(era > 1 ? 70 : 80) /* a man going back at the temples has less of it to look at */; expect(open / scalp, `${open} of ${scalp} open, ${tris} triangles`).toBeLessThan(g.cut === 'half' || g.cut === 'pony' ? 0.12 : 0.08) // combed back, it has a parting, and the parting is painted hair too
     }
   }, 60_000)
 })

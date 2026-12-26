@@ -479,7 +479,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie') || !!o.outfit?.hat, hasHat = !!model.getObjectByName('Hair_hat'), two = wear.has('Hair2') && !hat && !!model.getObjectByName('Hair2')
       model.traverse(n => {
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
-        else if (x.streetLight && n.name === 'Look_scarf' && o.scarf) n.visible = false
+        else if (ownFace && n.name === 'Look_scarf' && o.scarf) n.visible = false
         else if (face && n.name === 'Acc_moustache') n.visible = false // his own is on his sheet
         else if (groom && n.name === 'BatyaCurls') n.visible = false // the curls of the old cut: she has her own hair now
         else if (n.name.startsWith('Acc_')) n.visible = wear.has(n.name)
@@ -599,9 +599,9 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       if (dict && inf) UNITS.forEach((u, i) => { const k = dict[u]; if (k !== undefined) h.morph[i]!.push({inf, i: k}) })
     })
     for (const m of tongues) m.removeFromParent()
-    if(o.outfit && !o.outfit.only){ /* the outfit has its own */ }
-    else if(a.look)accessories(model,a.id,x.lite,period(a.id))
-    else if(who && signature && o.rank!==0)accessories(model,who,x.lite)
+    const dressed=!!o.outfit && !o.outfit.only
+    if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed)
+    else if(!dressed && who && signature && o.rank!==0)accessories(model,who,x.lite)
     { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }

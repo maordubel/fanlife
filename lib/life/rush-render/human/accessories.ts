@@ -52,9 +52,10 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
   const wire=keep(new THREE.MeshStandardMaterial({color:'#5c5650',metalness:.5,roughness:.35})),glasses=new Map<string,Glasses>()
   const grown=new Map<string,THREE.BufferGeometry>(),curlMats=new Map<string,THREE.Material>()
   // `age`: 0 the childhood's years, 1 from 1990, 2 from 2006 (human.ts period): his curls go grey with him
-  return (model:THREE.Object3D,id:string,lite:boolean,age=0)=>{
+  // `dressed`: his clothes bring their own band, watch and chain; the rings in her ears and the glasses on his nose are theirs in any clothes
+  return (model:THREE.Object3D,id:string,lite:boolean,age=0,dressed=false)=>{
     const name=id.replace(/^look-hta-/,'')
-    const own=groomOf(id)?undefined:CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
+    const own=groomOf(id)||dressed?undefined:CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
     const geo=cut&&head?grown.get(id)??curlsFor(model,cut):null
     if(cut&&head&&geo){
       if(!grown.has(id))grown.set(id,keep(geo))
@@ -88,6 +89,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
       const bone=model.getObjectByName('head'),made=bone&&(glasses.get(id)??spectacles(model))
       if(bone&&made){if(!glasses.has(id)){keep(made.geo);glasses.set(id,made)};const g=add(bone,made.geo,wire,'Spectacles');g.position.copy(made.at);g.quaternion.copy(made.turn);g.scale.setScalar(made.unit)}
     }
+    if(dressed)return
     const ring=model.getObjectByName('ring_01_l')
     if(!lite && ring && ['kobi','rachel','kiosk','neighbour','pogi-adult'].includes(name)){
       const r=add(ring,circle,name==='kobi'?silver:brass,'WeddingBand')

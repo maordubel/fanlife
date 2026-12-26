@@ -4,6 +4,7 @@
  * landmarks; here the head is moved onto the sheet's proportions once, and the sheet's own face is laid on it by the pixel.
  */
 import * as THREE from 'three'
+import {pictureOf} from './pictures'
 import DATA from './faces.json'
 
 type Row = {tone: number[]; base: number[]; p: number[]; w: number[]}
@@ -36,7 +37,7 @@ const pictures = new Map<string, THREE.Texture>()
 function picture(face: string): THREE.Texture | null {
   if (typeof document === 'undefined') return null
   let t = pictures.get(face)
-  if (!t) { t = new THREE.TextureLoader().load(`/life/assets/faces/${face}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.premultiplyAlpha = false; pictures.set(face, t) }
+  if (!t) { t = pictureOf(`/life/assets/faces/${face}.webp`, p => { p.colorSpace = THREE.SRGBColorSpace; p.anisotropy = 4; p.premultiplyAlpha = false }); pictures.set(face, t) }
   return t
 }
 /** the skin of the whole body in his sheet's tone */
@@ -61,5 +62,6 @@ export function paintFace(m: THREE.MeshStandardMaterial, face: string): void {
     diffuseColor.rgb = mix(diffuseColor.rgb, own.rgb * .9, own.a * smoothstep(-2.6, -1.7, vSheet.z)); }`)
   }
   m.customProgramCacheKey = () => key + '-sheet'
+  const had = m.userData.pictures as (() => THREE.Texture[]) | undefined; m.userData.pictures = () => [...(typeof had === 'function' ? had() : []), map] // the street sends it to the card before he is seen
   m.needsUpdate = true
 }

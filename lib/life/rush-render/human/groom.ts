@@ -5,6 +5,7 @@
  * on the body's own bones. Pure but for reading the head's surface; the same head gives the same hair every time.
  */
 import * as THREE from 'three'
+import {pictureOf} from './pictures'
 import {CROWN, hairOver, type Crop} from './hairline'
 
 export type Groom = {
@@ -40,8 +41,8 @@ const GROOMS: Readonly<Record<string, Groom>> = {
   'hta-ilan': {...BOY, colour: '#8f8a83', line: {...under('#8f8a83', 2.35, .6, .12), colour: '#5a5650'}, long: [2.2, 1.1, 1.0], lift: .3, wave: .1, sweep: -.7, fringe: .1},
   'hta-barry': {...CLOSE, colour: '#4b4540', line: {...under('#4b4540', 2.12, .5, .12), colour: '#2a2623'}, locks: 700, long: [1.25, .55, .55], lift: .38, sweep: -.2, wide: .46, fringe: .02},
   // Ofir: a short back and sides, a finger long on top and combed forward; it is grey and thin above the temples when he is fifty
-  'hta-ofir': {...CLOSE, long: [.8, .5, .5], lift: .3, fringe: .02}, 'hta-ofir-teen': {...CLOSE, line: under('#33281f', 1.92, .12, .12), long: [.95, .5, .5], lift: .3},
-  'hta-ofir-adult': {...CLOSE, line: under('#33281f', 2.12, .5, .12), long: [.85, .5, .5], lift: .3, fringe: .02},
+  'hta-ofir': {...CLOSE, long: [.9, .58, .58], wide: .6, lift: .3, fringe: .02}, 'hta-ofir-teen': {...CLOSE, line: under('#33281f', 1.92, .12, .12), long: [.95, .5, .5], lift: .3},
+  'hta-ofir-adult': {...CLOSE, line: under('#33281f', 2.12, .5, .12), long: [.95, .58, .58], wide: .6, lift: .3, fringe: .02},
   // straight and heavy, the fringe to one side
   'hta-amit': {...BOY, colour: '#33261e', line: under('#33261e', 1.9, .05, .12), long: [3.3, 1.9, 1.5], lift: .4, wave: .1, sweep: .8}, 'hta-amit-teen': {...BOY, colour: '#33261e', line: under('#33261e', 1.95, .05, .12), long: [3.3, 1.8, 1.5], lift: .4, wave: .12, sweep: .8},
   'hta-amit-adult': {...BOY, colour: '#33261e', line: under('#33261e', 2.05, .2, .12), long: [2.9, 1.7, 1.4], lift: .5, wave: .12, sweep: .9, fringe: .3},
@@ -56,7 +57,7 @@ const AGED: Readonly<Record<string, Readonly<Record<number, Partial<Groom>>>>> =
   'hta-rachel': {2: {colour: '#5a493d', line: {...under('#5a493d', 2.12, .2), locks: .12}, cut: 'chin', long: [3.4, 4.6, 3.8], locks: 470, wave: .36, lift: .5, wide: .8, fringe: 0}, 3: {colour: '#b3aea6', line: {...under('#b3aea6', 2.1, .25), colour: '#8a847c'}, cut: 'chin', long: [3.2, 3.5, 3.0], locks: 460, wave: .36, lift: .62, wide: .8, fringe: 0}},
   'hta-kobi': {2: {colour: '#8b847b', line: {...under('#8b847b', 2.25, .5), colour: '#5b554e'}, long: [1.6, 1.3, 1.2]}, 3: {colour: '#bdb8b0', line: {...under('#bdb8b0', 2.75, .95), colour: '#9a948b'}, long: [1.7, 1.7, 1.6], lift: .8}},
   'hta-efi-adult': {2: {colour: '#5a534d', line: {...under('#5a534d', 2.15, .35), colour: '#2f2a26'}}},
-  'hta-ofir-adult': {2: {colour: '#66605a', line: {...under('#66605a', 2.5, .95), colour: '#4a4540', thick: .8}, long: [.95, 1.0, 1.05], lift: .35}},
+  'hta-ofir-adult': {2: {colour: '#66605a', line: {...under('#66605a', 2.5, .95), colour: '#4a4540', thick: .8}, long: [1, 1.0, 1.05], wide: .6, lift: .35}},
   'hta-amit-adult': {2: {colour: '#5b5148', line: under('#5b5148', 2.1, .3, .12)}},
 }
 /** who has a haircut of locks, and which: his grey years have their own */
@@ -228,7 +229,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
 }
 
 let picture: THREE.Texture | null = null
-const strands = (): THREE.Texture | null => { if (typeof document === 'undefined') return null; if (!picture) { picture = new THREE.TextureLoader().load('/life/assets/hair/strands.webp'); picture.colorSpace = THREE.NoColorSpace; picture.anisotropy = 4 } return picture }
+const strands = (): THREE.Texture | null => { if (typeof document === 'undefined') return null; if (!picture) { picture = pictureOf('/life/assets/hair/strands.webp', p => { p.colorSpace = THREE.NoColorSpace; p.anisotropy = 4 }) } return picture }
 /** hair takes the light along itself: a soft band across the head, never a plastic spot */
 export function hairMaterial(colour: string, wisps = false): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({color: colour, map: strands(), vertexColors: true, roughness: .74, side: THREE.DoubleSide, alphaTest: .32}); m.name = 'groom'
