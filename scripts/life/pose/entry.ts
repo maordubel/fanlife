@@ -32,7 +32,7 @@ export async function row(o: Pick<Shot, 'who' | 'lite' | 'year' | 'decade' | 'ro
     const cw = p.own ? castWear(p.own) : null
     if (p.set) { const w = SETS.find(q => q.id === p.set); if (w) opt.outfit = outfitOf(w, 1, {club: p.club ?? 'hapoel-tel-aviv', p: p.club === 'panathinaikos' ? '#00693c' : '#c8102e', s: '#ffffff'} as never, {year: o.year ?? 1995}) }
     if (cw && p.own) { const fit = ownOutfit(p.own, {club: 'hapoel-tel-aviv', p: '#c8102e', s: '#ffffff'} as never, {age: 24, year: 1995, match: false} as never)
-      Object.assign(opt, {face: p.own, height: cw.height, hair: cw.hair, beard: cw.beard, moustache: cw.moustache, wear: {moustache: cw.moustache, beard: cw.beard, hair2: cw.hair2}, skin: castEntry(p.own)?.look.skin, idle: signatureIdle(p.own, castEntry(p.own)?.motion, 1995), ...(fit ? {outfit: fit} : {})}); p.cast = cw.body }
+      Object.assign(opt, {face: p.own, height: cw.height, hair: cw.hair, beard: cw.beard, moustache: cw.moustache, wear: {moustache: cw.moustache, beard: cw.beard, hair2: cw.hair2, glasses: cw.glasses, square: cw.specs === 'square'}, skin: castEntry(p.own)?.look.skin, idle: signatureIdle(p.own, castEntry(p.own)?.motion, 1995), ...(fit ? {outfit: fit} : {})}); p.cast = cw.body }
     const f = troupe.make(p.cast, o.pose?.idle ? {...opt, idle: o.pose.idle} : opt, () => new T.Group())
     f.position.x = (i - (o.who.length - 1) / 2) * 1.15; scene.add(f)
     const look = p.story ? storyRow(p.story, p.age ?? 10, p.club ?? 'hapoel-tel-aviv', o.decade ?? '80s') : p.look ? looks.find(l => l.asset === p.look) : null; if (look) troupe.wear(f, look)
@@ -59,7 +59,7 @@ async function shoot(o: Shot) {
   if (o.view === 'face') { // flat on, bare of hair, at rest: what scripts/life/faces/fit.py reads a face's points from (10 half eye spacings across)
     const out: unknown[] = [], cell = o.h, eyeL = new T.Vector3(), eyeR = new T.Vector3(), v = new T.Vector3(); gl.setScissorTest(true)
     for (const [i, f] of R.figs.entries()) { const h = humanOf(f), M = h?.model; if (!M) { out.push(null); continue }
-      M.traverse(x => { const m = x as T.SkinnedMesh; if (m.isSkinnedMesh) m.skeleton.pose(); if (/^(Hair|Curls|Acc_|BatyaCurls)/.test(x.name)) x.visible = false })
+      M.traverse(x => { const m = x as T.SkinnedMesh; if (m.isSkinnedMesh) m.skeleton.pose(); if (/^(Hair|Curls|Acc_|BatyaCurls|Groom|Wisps|Whiskers)/.test(x.name)) x.visible = false })
       f.rotation.set(0, 0, 0); R.scene.updateMatrixWorld(true); M.traverse(x => { const m = x as T.SkinnedMesh; if (m.isSkinnedMesh) m.skeleton.update() })
       M.getObjectByName('eye_l')!.getWorldPosition(eyeL); M.getObjectByName('eye_r')!.getWorldPosition(eyeR); const unit = eyeL.distanceTo(eyeR) / 2; eyeL.lerp(eyeR, 0.5)
       const cam = new T.OrthographicCamera(-5 * unit, 5 * unit, 5 * unit, -5 * unit, 0.01, 10); cam.position.set(eyeL.x, eyeL.y - unit, eyeL.z + 3); cam.lookAt(eyeL.x, eyeL.y - unit, eyeL.z); cam.updateMatrixWorld()

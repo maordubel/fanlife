@@ -216,10 +216,12 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
       for (const [th, w] of [[1.25, 0.1], [-1.3, 0.085]] as const) C.solid(soft(w * k, 0.12 * k, 0.05 * k), M(T.at(y.hip + 0.005 * k, th, 0.03 * k), new THREE.Euler(0, th, 0)), shade(a, 0.88), [['pelvis', 0.8], [th > 0 ? 'thigh_l' : 'thigh_r', 0.2]])
       const t = T.at(y.hip + 0.0 * k, -0.75, 0.034 * k); C.solid(new THREE.TorusGeometry(0.034 * k, 0.014 * k, 8, 18), M(t, new THREE.Euler(0, -0.75, 0)), '#d8d2c2', [['pelvis', 1]])  // a roll of tape
       for (let i = 0; i < 4; i++) { const g = T.at(y.hip + 0.0 * k, 0.62 + i * 0.075, 0.022 * k); C.solid(soft(0.018 * k, 0.1 * k, 0.018 * k), M(g, new THREE.Euler(0.1, 0.6, 0.06 * (i - 1.5))), b, [['pelvis', 0.7], ['thigh_l', 0.3]]) } },
-    'waist-jacket': (a, b) => { const y0 = y.hip + 0.085 * k, len = 0.34 * k; C.sheet(22, 12, (u, v) => { const th = PI + (u - .5) * PI * 1.32, yy = y0 - len * v; const p = T.at(Math.max(yy, y.hip - 0.12 * k), th, (0.016 + 0.018 * v + 0.006 * Math.sin(u * 22) * v) * k); p.y = yy + 0.02 * k * Math.cos(u * 14) * v; return p }, (_u, v) => v > .9 ? b : a)
+    'waist-jacket': (a, b) => { const y0 = y.hip + 0.085 * k, len = 0.27 * k; C.sheet(30, 12, (u, v) => { const th = PI + (u - .5) * PI * 1.32, yy = y0 - len * v; const p = T.at(Math.max(yy, y.hip - 0.05 * k), th, (0.017 + 0.04 * v + 0.006 * Math.sin(u * 22) * v) * k); p.y = yy + 0.006 * k * Math.cos(u * 14) * v; return p }, (_u, v) => v > .9 ? b : a)
       ring(y0 - 0.03 * k, y0 + 0.018 * k, 0.017 * k, a, 28, 3)
-      const kn = T.at(y0 - 0.01 * k, 0.05, 0.034 * k); C.solid(soft(0.06 * k, 0.052 * k, 0.045 * k), M(kn), shade(a, 0.9), [['pelvis', 1]])
-      for (const s of [-1, 1]) C.sheet(6, 9, (u, v) => { const an = u * PI * 2, r = (0.024 + 0.006 * v) * k; const p = T.at(y0 - (0.03 + 0.25 * v) * k, s * (0.08 + 0.12 * v), 0.034 * k); return p.add(V(Math.cos(an) * r, 0, Math.sin(an) * r * 0.6)) }, (_u, v) => v > .86 ? b : a) },
+      // tied over the hip, never in front: the two sleeves lie flat down the side of the thigh, folded cloth and not two rolls
+      const KN = 1.02, kn = T.at(y0 - 0.008 * k, KN, 0.026 * k); C.solid(soft(0.05 * k, 0.042 * k, 0.032 * k), M(kn, new THREE.Euler(0, KN, 0)), shade(a, 0.9), [['pelvis', 1]])
+      for (const s of [-1, 1]) C.sheet(6, 9, (u, v) => { const an = u * PI * 2, th = KN + s * (0.06 + 0.1 * v), w = (0.026 + 0.01 * v) * k, yy = y0 - (0.02 + (s > 0 ? 0.19 : 0.15) * v) * k; const p = T.at(Math.max(yy, y.hip - 0.05 * k), th, (0.03 + 0.006 * s + 0.026 * v) * k); p.y = yy
+        return p.add(V(Math.cos(th), 0, -Math.sin(th)).multiplyScalar(Math.cos(an) * w)).add(V(Math.sin(th), 0, Math.cos(th)).multiplyScalar(Math.sin(an) * 0.009 * k)) }, (_u, v) => v > .86 ? b : a) },
     apron: (a, b) => apron(a, b, true), 'half-apron': (a, b) => apron(a, b, false),
     drum: (a, b) => { const c = T.at(y.waist + 0.0 * k, 0, 0), w: Bind = [['spine_01', 0.6], ['spine_02', 0.4]], r = 0.165 * k, h = 0.2 * k, e = new THREE.Euler(0.28, 0, 0), p = V(0, y.waist - 0.02 * k, c.z + r + 0.035 * k), q = M(p, e)
       const cyl = (rr: number, hh: number, yy: number, hex: string, open = false) => C.solid(new THREE.CylinderGeometry(rr, rr, hh, lite ? 16 : 28, 1, open), q.clone().multiply(M(V(0, yy, 0))), hex, w)
@@ -337,6 +339,13 @@ export function trimBody(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, o:
     else if (o.arm > 0 && wa > 0.35) { m.getVertexPosition(i, p); p.applyMatrix4(space); const a = B.frame.arms[p.x >= 0 ? 0 : 1]!; if (p.sub(a.p).dot(a.ax) / a.len < o.arm) gone[i] = 1 } }
   const I = g.index, c = I ? I.count : n, keep: number[] = []
   for (let i = 0; i < c; i += 3) { const x = I ? I.getX(i) : i, y = I ? I.getX(i + 1) : i + 1, z = I ? I.getX(i + 2) : i + 2; if (!(gone[x] && gone[y] && gone[z])) keep.push(x, y, z) }
+  const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a); out.morphAttributes = g.morphAttributes; out.morphTargetsRelative = g.morphTargetsRelative; out.setIndex(keep); return out
+}
+/** the head's own skin runs down over his shoulders: what lies outside the ring of a collar is under his clothes, and came through them beside it */
+export function trimNeck(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4): THREE.BufferGeometry {
+  const g = m.geometry, I = g.index, n = g.getAttribute('position').count, off = new Uint8Array(n), p = V(0, 0, 0), keep: number[] = [], z = B.trunk.cz(B.y.neck)
+  for (let i = 0; i < n; i++) { m.getVertexPosition(i, p); p.applyMatrix4(space); if (p.y < B.y.neck + 0.03 * B.k && Math.hypot(p.x, (p.z - z) * 0.8) > 0.078 * B.k && (p.z < z + 0.02 * B.k || Math.abs(p.x) > 0.07 * B.k)) off[i] = 1 }
+  for (let i = 0; i < (I ? I.count : n); i += 3) { const [x, y, w] = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q) as [number, number, number]; if (!(off[x] || off[y] || off[w])) keep.push(x, y, w) }
   const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a); out.morphAttributes = g.morphAttributes; out.morphTargetsRelative = g.morphTargetsRelative; out.setIndex(keep); return out
 }
 /** a pair without what it has over the ankle (`top`): the sock is there under shorts, and a trouser leg is not pierced */

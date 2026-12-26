@@ -36,6 +36,8 @@ export function spread(): {map: Record<string, ActId>; orders: Record<string, Mi
   for (const m of all.values()) {
     of.set(m.id, of.get(m.id) ?? [])
     for (const a of m.approaches) { const b = wayActBase(m, a.id); if (b && !IN_FULL[`${m.id}/${a.id}`] && !IN_FULL_AT[`${m.id}/${a.id}`]) add(m.id, {key: `${m.id}/${a.id}`, pool: b.pool, nodes: [m.id]}, b.act) }
+    // (a scene played in full is a game he has just played: it is never moved, and the ways around it keep clear of it)
+    for (const a of m.approaches) { const f = IN_FULL[`${m.id}/${a.id}`] ?? IN_FULL_AT[`${m.id}/${a.id}`]?.act; if (f) add(m.id, {key: `full:${m.id}/${a.id}`, pool: [f], nodes: [m.id]}, f) }
     for (const a of m.approaches) for (const s of a.steps) if (s.do === 'talk') {
       const x = actAfterSay(s.say); if (!x) continue
       add(m.id, {key: `line:${s.say}`, pool: [x], nodes: [m.id]}, x)
@@ -81,7 +83,7 @@ export function spread(): {map: Record<string, ActId>; orders: Record<string, Mi
     if (!changed) break
   }
   const map: Record<string, ActId> = {}
-  for (const k of units.keys()) if (!k.startsWith('line:') && cur.get(k) !== base.get(k)) map[k] = cur.get(k)!
+  for (const k of units.keys()) if (!/^(line|full):/.test(k) && cur.get(k) !== base.get(k)) map[k] = cur.get(k)!
   return {map: Object.fromEntries(Object.entries(map).sort(([a], [b]) => a.localeCompare(b))), orders, acts}
 }
 

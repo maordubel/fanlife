@@ -81,6 +81,9 @@ const HAND: Readonly<Record<string, string>> = {
   'f14-evening/go': 'find-my-people spot-the-shirt', 'f22-left/group': 'find-my-people one-exposure', 'f23-not-kept/here': 'find-my-people', 'the-end/lookout': 'find-my-people four-sightlines', 
   // the picture
   'the-photo/ask-for-it': 'who-was-there one-exposure', 'rubber-band/kick': 'first-touch street-football', 'other-half/beside-it': 'keepsake-give', 'good-tickets/warn-them': 'ticket-desk three-yeses',
+  // the smaller evening of each night of the twelve lives (lives-nights.ts)
+  'a-third-short/on-you': 'coin-count', 'two-minutes/at-the-stop': 'find-my-people', 'one-phone-box/the-numbers': 'ticket-desk pocket-check', 'the-back-seat/up-front': 'last-bus four-journeys', 'this-ones-on-me/through-them': 'lost-child',
+  'bag-under-the-bed/down-to-the-stop': 'last-bus platform-run', 'forty-seconds/the-old-tape': 'radio-dial drawer-pull', 'seventeen-keys/once-more': 'four-journeys late-shift',
   // the smaller evening of each grown night (grown-nights.ts)
   'happy-city/the-kiosk': 'find-my-people', 'lent-drum/ring-round': 'phone-call', 'forty-people/the-tickets': 'ticket-desk', 'our-own-wall/the-lines': 'chalk-goal', 'wet-socks/the-yard': 'crate-shift',
   'until-morning/the-press': 'print-room', 'the-small-lamp/down-to-the-stop': 'last-bus find-my-people dads-pace', 'one-more-seat/hold-the-row': 'lost-scarf', 'count-them-back/his-arm': 'dads-pace',
@@ -100,7 +103,7 @@ const HAND: Readonly<Record<string, string>> = {
   // a word that asks for a yes
   'f12-face/defend': 'three-yeses phone-call', 'f12-face/ask': 'three-yeses sticker-triangle', 'f14-evening/swap': 'three-yeses fanzine-deadline', 'street-two-homes/ask-them': 'three-yeses ticket-desk', 'f24-elsewhere/meet': 'three-yeses spot-the-shirt',
   'scout-report/ask-consent': 'three-yeses ticket-desk', 'the-calendar/ask-first': 'three-yeses drawer-pull', 'oly-may-slot/swap-evening': 'three-yeses phone-call', 'local-cel/invite': 'three-yeses coin-count', 'the-news/kiosk-first': 'late-shift programme-hunt', 
-  'street-two-witnesses/a-quiet-meal': 'keepsake-give',
+  'street-two-witnesses/a-quiet-meal': 'cup-table',
   // read again line by line beside its game (24.12.2026): what he is asked to do is what his hand does
   'agent-big-number/the-coaches': 'chalk-goal find-my-people three-yeses', 'away-abroad/the-cheap-way': 'bus-fare platform-run four-journeys', 'away-exits/walk-by': 'dads-pace four-journeys',
   'away-somewhere/the-key': 'pocket-check drawer-pull', 'badge-after-shift/the-cup': 'cup-table keepsake-give',
@@ -108,7 +111,7 @@ const HAND: Readonly<Record<string, string>> = {
   'bio-kiosk/ledger': 'ticket-desk sticker-triangle', 'bio-kiosk/the-tin': 'packet-open sticker-triangle', 'bio-maker/drum': 'encore-beat terrace-echo',
   'bio-maker/paint': 'tifo-mosaic print-room banner-crew', 'bio-music/teardown': 'crate-shift shirt-rescue', 'bus-below-the-line/on-time': 'programme-hunt kit-detective', 'bus-below-the-line/the-hands': 'drawer-pull',
   'bus-envelope/weigh-the-drawer': 'ticket-desk late-shift', 'bus-minimum-order/two-proofs': 'programme-hunt kit-detective', 'bus-one-vote/the-ledger': 'ticket-desk programme-hunt',
-  'bus-one-vote/the-objection': 'three-yeses', 'bus-the-offer/the-deposit': 'coin-count drawer-pull', 'civic-their-money/ask-the-lead': 'three-yeses keepsake-give', 'coach-cones/eye-level': 'dust-trials four-sightlines',
+  'bus-one-vote/the-objection': 'three-yeses', 'bus-the-offer/the-deposit': 'coin-count drawer-pull', 'civic-their-money/ask-the-lead': 'three-yeses find-my-people', 'coach-cones/eye-level': 'dust-trials four-sightlines',
   'coach-cones/kneel': 'four-sightlines first-touch', 'crowd-the-ticket/sketch-it': 'chalk-goal kit-detective', 'curator-hanger/the-donor-note': 'print-room',
   'dads-cupboard/his-night': 'lost-scarf drawer-pull', 'dads-hero/old-hand': 'keepsake-give drawer-pull', 'dads-stories/tape-them': 'drawer-pull', 'display-one-letter/swap-places': 'banner-crew',
   'display-whose-idea/the-youngest': 'lost-scarf chalk-goal', 'display-wrong-end/the-edge': 'four-sightlines find-my-people', 'display-wrong-end/two-sketches': 'kit-detective chalk-goal',
@@ -146,7 +149,7 @@ const HAND: Readonly<Record<string, string>> = {
   'r-owner-s1/the-ledger': 'ticket-desk drawer-pull', 'r-owner-s1/the-window': 'kit-detective programme-hunt', 'r-owner-s2/the-partner': 'three-yeses ticket-desk',
   'r-owner-s3/the-shutter': 'coin-count late-shift', 'r-owner-s4/the-office': 'ticket-desk drawer-pull', 'r-reg-s1/the-flask': 'pocket-check coin-count', 'r-reg-s2/the-thing': 'ticket-desk', 'r-reg-s4/the-flag': 'banner-crew',
   'r-story-s2/the-anchor': 'programme-hunt ticket-desk', 'r-story-s3/ask-someone': 'find-my-people one-exposure', 'r-story-s4/the-kitchen': 'cup-table keepsake-give',
-  'r-ter-s5/the-long-way': 'dads-pace concourse-walk four-journeys', 'r-way-s2/count-again': 'find-my-people', 'r-way-s2/the-stop': 'keepsake-give four-journeys', 'r-way-s4/sit-down': 'cup-table radio-dial',
+  'r-ter-s5/the-long-way': 'dads-pace concourse-walk four-journeys', 'r-way-s2/count-again': 'find-my-people', 'r-way-s2/the-stop': 'keepsake-give four-journeys', 'r-way-s4/sit-down': 'radio-dial cup-table',
   'radio-aerial/swap': 'drawer-pull', 'radio-check/listen': 'radio-dial', 'radio-clean-channel/the-mic': 'radio-dial', 'radio-late-sub/the-board': 'touchline-mic',
   'radio-late-sub/the-clock': 'radio-dial four-sightlines', 'return-empty-corner/the-call': 'phone-call', 'return-quiet/the-step': 'four-sightlines terrace-echo',
   'six-short/car': 'cuff-roll', 'sponsor-second/on-the-date': 'coin-count', 'stand-through-it/the-picture': 'one-exposure', 'steward-spots/the-sign': 'concourse-walk banner-crew',

@@ -16,6 +16,7 @@ export type Crop = {
   /** a combed or a tousled fringe: how unevenly the line runs, lock by lock; how low the sideburn comes */ locks?: number; side?: number
   /** how close the hair comes round the ear: 0 cut clear of it, 1 touching it */ ear?: number
   /** how much of it there is on the whole head: 1 hair, a third the shadow of a shaved head */ bare?: number
+  /** the skin under his stubble takes the hair's own dark, its glow with it: a drawn face, whose picture has none of it */ deep?: boolean
 }
 /** who wears his hair cropped: Ofir at every age (THE WORKER's plates and the owner's sheet: a buzz cut), and the friend of the plain cast */
 export function cropOf(id: string, mature = false): Crop | null {
@@ -79,9 +80,9 @@ export function paintCrop(m: THREE.MeshStandardMaterial, c: Crop): void {
   const was = m.onBeforeCompile, key = m.customProgramCacheKey(), colour = new THREE.Color(c.colour), cut = new THREE.Vector4(c.high, c.temples, c.thick, c.stubble)
   m.onBeforeCompile = (sh, r) => {
     was.call(m, sh, r)
-    sh.uniforms.uCrop = {value: colour}; sh.uniforms.uCut = {value: cut}; sh.uniforms.uFringe = {value: new THREE.Vector4(c.locks ?? 0, c.side ?? .2, c.ear ?? 0, c.bare ?? 1)}
+    sh.uniforms.uCrop = {value: colour}; sh.uniforms.uCut = {value: cut}; sh.uniforms.uDeep = {value: c.deep ? 1 : 0}; sh.uniforms.uFringe = {value: new THREE.Vector4(c.locks ?? 0, c.side ?? .2, c.ear ?? 0, c.bare ?? 1)}
     sh.vertexShader = 'attribute vec3 faceAt;\nvarying vec3 vFace;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvFace = faceAt;')
-    sh.fragmentShader = `uniform vec3 uCrop; uniform vec4 uCut; uniform vec4 uFringe; varying vec3 vFace;
+    sh.fragmentShader = `uniform vec3 uCrop; uniform vec4 uCut; uniform vec4 uFringe; uniform float uDeep; varying vec3 vFace;
   float bump(float v, float at, float wide) { float d = (v - at) / wide; return exp(-d * d); }
   float hairHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   ${LINE}
@@ -102,9 +103,10 @@ export function paintCrop(m: THREE.MeshStandardMaterial, c: Crop): void {
   float jaw = max(smoothstep(-.3, .45, jawLine - vFace.y), bump(vFace.y, -1.62, .2) * smoothstep(1.35, .8, jawU));
   jaw *= smoothstep(-2.5, -1.7, vFace.z) * smoothstep(-5.2, -4.2, vFace.y) * (1.0 - bump(vFace.y, -2.03, .3) * smoothstep(1.15, .7, jawU));
   jaw *= uCut.w * (.55 + .45 * hairHash(floor(vFace.xy * 34.0)) * cropNear + .225 * (1.0 - cropNear));
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.36, .37, .41), jaw * (1.0 - crop));`)
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.36, .37, .41), jaw * (1.0 - crop));
+  diffuseColor.rgb = mix(diffuseColor.rgb, uCrop * 1.4, .6 * uDeep * jaw * (1.0 - crop));`)
       .replace('float lifeClose = ', 'float lifeClose = (1.0 - crop) * ') // the folds of the skin are not read off the hair (it came out in stripes)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= 1.0 - crop;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= (1.0 - crop) * (1.0 - .8 * uDeep * jaw);')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = mix(roughnessFactor, .86, crop);')
   }
   m.customProgramCacheKey = () => key + '-crop'

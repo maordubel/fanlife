@@ -46,7 +46,7 @@ export const ROUTE_SCENES: readonly PathScene[] = [
       [['go', [sf('R-TER', 'raid', 'go'), rep(2)]], ['lookout', [sf('R-TER', 'raid', 'lookout'), bond('neighbour', 3)]], ['declined', [sf('R-TER', 'raid', 'declined'), rep()]]], [], 'banner-crew', null],
     ['S3', ELDER, 'ground', [['roll-it', [get('home', 'cloth'), t('neighbour', 'tangle')]], ['carry-it-in', [go('ground'), t('mate', 'carry')]]],
       [['handle', [sf('R-TER', 'night', 'handled'), bond('neighbour', 3)]], ['pass', [sf('R-TER', 'night', 'passed'), bond('mate', 2), rep()]], ['smaller', [sf('R-TER', 'night', 'smaller'), rep(2), bond('mate', 2)]]], [], 'banner-crew', 'banner-crew'],
-    ['S4', NEIGHBOUR, 'ground', [['the-tunnel', [go('ground'), t('neighbour', 'started')]], ['the-sign', [get('kiosk', 'paint'), go('ground')]]],
+    ['S4', NEIGHBOUR, 'ground', [['the-tunnel', [go('ground'), t('neighbour', 'started')]], ['the-sign', [go('ground')]]],
       [['join', [sf('R-TER', 'next', 'joined'), bond('child', 3), rep()]], ['another', [sf('R-TER', 'next', 'another'), bond('child', 1), rep()]], ['leave', [sf('R-TER', 'next', 'left'), bond('child', 2)]]], [keep('banner-offcut')], 'banner-crew', null],
   ]}),
   /* R-WAY · the road: you are the one who knows which bus */
@@ -68,7 +68,7 @@ export const ROUTE_SCENES: readonly PathScene[] = [
       [['theirs', [sf('R-CREATE', 'version', 'theirs'), bond('mate', 3), rep()]], ['both', [sf('R-CREATE', 'version', 'both'), rep(2)]], ['stop', [sf('R-CREATE', 'version', 'withdrawn'), bond('mate', -2), rep()]]], [], 'terrace-echo', null],
     ['S3', ELDER, 'school', [['the-board', [go('school'), t('neighbour', 'evening')]], ['the-partner', [t('mate', 'partner'), go('school')]]],
       [['finish', [sf('R-CREATE', 'eve', 'finished'), rep()]], ['raw', [sf('R-CREATE', 'eve', 'raw'), rep(2)]], ['partner', [sf('R-CREATE', 'eve', 'partner'), bond('mate', 3)]]], [], 'print-room', 'print-room'],
-    ['S4', NEIGHBOUR, 'ground', [['the-terrace', [go('ground'), t('neighbour', 'singing')]], ['the-pitch-side', [go('pitch')]]],
+    ['S4', NEIGHBOUR, 'ground', [['the-terrace', [go('ground'), t('neighbour', 'singing')]], ['the-pitch-side', [t('neighbour', 'sign')]]],
       [['listen', [sf('R-CREATE', 'heard', 'quiet'), rep(2)]], ['tell', [sf('R-CREATE', 'heard', 'told'), bond('child', 2), rep()]], ['give', [sf('R-CREATE', 'heard', 'gave'), bond('child', 3), rep()]]], [keep('the-tune')], 'terrace-echo', null],
   ]}),
   /* R-STORY · the storyteller: you were always the one who asked */
