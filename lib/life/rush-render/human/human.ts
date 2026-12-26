@@ -47,7 +47,7 @@ import {readJoint, readRig, rigOf, type Rig} from './rig'
 import {CLIP_HOLD, lapAim, onSkirt} from './settle'
 import {cropOf, cropped, paintCrop, underOf} from './hairline'
 import {faceOf, paintFace, toneSkin} from './faces'
-import {groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from './groom'
+import {beardFor, groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from './groom'
 import {makeSwing, swing, type Swing} from './hairSwing'
 import {newStance, stand, type Stance, seatFeet} from './stance'
 import {goToward, newToward, type Toward} from './toward'
@@ -456,8 +456,8 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     const era=period(a.id), mature=era>=2
     dressedAt.set(h,era)
     let geometryCache=mature ? olderPortraits : portraits
-    const groom=ownFace ? groomOf(a.id, era) : null, face=ownFace && a.look ? faceOf(a.id, era) : null
-    const shaved=ownFace ? cropOf(a.id, mature) : null, crop=groom ? {...groom.line, stubble: shaved?.stubble ?? 0} : shaved ?? (ownFace ? underOf(a.id) : null)
+    const groom=ownFace ? groomOf(!a.look && o.face ? 'cast:' + o.face : a.id, era) : null, face=ownFace && a.look ? faceOf(a.id, era) : null
+    const shaved=ownFace ? cropOf(a.id, mature) : null, crop=groom ? {...groom.line, stubble: shaved?.stubble ?? groom.line.stubble} : shaved ?? (ownFace ? underOf(a.id) : null)
     const fallback=x.streetLight && !a.look ? o.leadFallback : undefined
     const portraitId=fallback ?? a.id
     const lead=ownFace ? leads[leadKey(portraitId)] : undefined
@@ -483,18 +483,20 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
         else if (ownFace && n.name === 'Look_scarf' && o.scarf) n.visible = false
         else if (face && n.name === 'Acc_moustache') n.visible = false // his own is on his sheet
+        else if (groom?.beard && (n.name === 'Acc_beard' || n.name === 'Acc_moustache')) n.visible = false // it grows on his own face now
         else if (groom && n.name === 'BatyaCurls') n.visible = false // the curls of the old cut: she has her own hair now
         else if (n.name.startsWith('Acc_')) n.visible = wear.has(n.name)
         else if (face && n.name === 'Brows') n.visible = false // his own are on his sheet
-        else if (n.name === 'Hair2') n.visible = two
+        else if (n.name === 'Hair2') n.visible = two && !groom
         else if (n.name === 'Hair_hat') n.visible = hat && hasHat && !groom
         else if (n.name === 'Hair' && (n as THREE.Mesh).isMesh) n.visible = !(ownFace && cropped(a.id)) && !groom && !two && !(hat && hasHat)
       }) }
-    if (groom) { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie') || !!o.outfit?.hat, k = `${a.id}|${era}${hat ? '|hat' : ''}`, w = groomFor(model, x.lite ? phoneGroom(groom) : groom, grooms.get(k), hat)
+    if (groom) { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie') || !!o.outfit?.hat, k = `${a.look ? a.id : own ?? a.id}|${era}${hat ? '|hat' : ''}`, w = groomFor(model, x.lite ? phoneGroom(groom) : groom, grooms.get(k), hat)
       if (w) { if (!grooms.has(k)) grooms.set(k, keep(w.geo)); let hm = mats.get('groom|' + groom.colour); if (!hm) { hm = hairMaterial(groom.colour); mats.set('groom|' + groom.colour, hm) }
         let soft = mats.get('wisps|' + groom.colour); if (!soft) { soft = hairMaterial(groom.colour, true); mats.set('wisps|' + groom.colour, soft) }
         const own3 = hairBones(w.head); h.hair = {bone: own3.swing, s: makeSwing()}
-        for (const [name, mat] of [['Groom', hm], ['Wisps', soft]] as const) { const g = new THREE.SkinnedMesh(w.geo, mat); g.name = name; g.bind(own3.skeleton, w.head.bindMatrix); g.castShadow = !x.lite && mat === hm; g.frustumCulled = w.head.frustumCulled; w.head.parent!.add(g); g.position.copy(w.head.position); g.quaternion.copy(w.head.quaternion); g.scale.copy(w.head.scale) } } }
+        for (const [name, mat] of [['Groom', hm], ['Wisps', soft]] as const) { const g = new THREE.SkinnedMesh(w.geo, mat); g.name = name; g.bind(own3.skeleton, w.head.bindMatrix); g.castShadow = !x.lite && mat === hm; g.frustumCulled = w.head.frustumCulled; w.head.parent!.add(g); g.position.copy(w.head.position); g.quaternion.copy(w.head.quaternion); g.scale.copy(w.head.scale) }
+        const bg = grooms.get(k + '|beard') ?? beardFor(model, x.lite ? phoneGroom(groom) : groom); if (bg) { if (!grooms.has(k + '|beard')) grooms.set(k + '|beard', keep(bg)); const g = new THREE.SkinnedMesh(bg, hm); g.name = 'Whiskers'; g.bind(own3.skeleton, w.head.bindMatrix); g.frustumCulled = w.head.frustumCulled; w.head.parent!.add(g); g.position.copy(w.head.position); g.quaternion.copy(w.head.quaternion); g.scale.copy(w.head.scale) } } }
     h.asset = a; h.model = model
     if (x.lite && (o.rank ?? 2) > 0) lightBody(h, a, model)
     h.scale = clamp(o.height / a.height, o.child ? 0.62 : 0.9, o.child ? 1.12 : o.height > 1.9 ? 1.22 : 1.1)
@@ -535,7 +537,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         const sculpted = h.identity && m.geometry.hasAttribute('color') && (finish === 'skin' || finish === 'hair')
         if (sculpted) {
           const base = m.material as THREE.MeshStandardMaterial
-          m.material = mat('portrait|' + portraitId + '|' + era + '|' + base.uuid, base, c => {
+          m.material = mat('portrait|' + portraitId + '|' + era + (own && groom ? '|' + own : '') + '|' + base.uuid, base, c => {
             c.vertexColors = true
             // a grown-up of the story keeps the hair colour he had as a child (storyLook.ts parts[4])
             if (a.look && finish === 'hair') tailor(a.id, c, x.year?.())
