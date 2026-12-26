@@ -1289,15 +1289,15 @@
    "file": "/life/games/jackets.glb",
    "phone": null,
    "far": null,
-   "kb": 20,
+   "kb": 29,
    "phoneKb": null,
-   "tris": 392,
+   "tris": 608,
    "farTris": null,
-   "draws": 3,
+   "draws": 5,
    "size": [
-    1.06,
-    0.41,
-    0.75
+    0.36,
+    0.49,
+    0.34
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -6174,6 +6174,7 @@
     "components/clubs/life/hood/ObjectAction.tsx",
     "lib/life/content/chapterStageA.ts",
     "lib/life/hood/acts/bible.ts",
+    "lib/life/hood/acts/heads.ts",
     "lib/life/hood/acts/scenes/plays.ts",
     "lib/life/hood/acts/scenes/tables.ts",
     "lib/life/hood/acts3d/hush.ts",

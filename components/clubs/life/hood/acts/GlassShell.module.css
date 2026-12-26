@@ -139,7 +139,7 @@
 .told { display: flex; align-items: center; gap: 14px; }
 .told .thing { flex: none; inline-size: 5rem; animation: rise .45s var(--e-spring) both; }
 .goal { margin: 0; font: var(--fw-strong) var(--fs-6)/var(--lh-4) var(--lg-body); text-wrap: pretty; }
-.go { display: flex; align-items: center; justify-content: center; gap: 12px; inline-size: 100%; min-block-size: 64px; margin-block-start: 4px; padding: 8px 18px; border: 0; border-radius: var(--r-3); background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); font: var(--fw-head) var(--fs-8)/1 var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; }
+.go { display: flex; align-items: center; justify-content: center; gap: 12px; inline-size: 100%; min-block-size: 64px; margin-block-start: 4px; padding: 8px 18px; border: 0; border-radius: var(--r-3); background: var(--lg-cloth, var(--lg-club)); color: var(--lg-on-hot, var(--lg-on-accent)); font: var(--fw-head) var(--fs-8)/1 var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; }
 .go svg { flex: none; inline-size: 24px; block-size: 24px; }
 .go:active { transform: scale(.97); }
 .go[data-second='true'] { background: var(--lg-panel); color: var(--lg-cream); box-shadow: var(--sh-panel); }

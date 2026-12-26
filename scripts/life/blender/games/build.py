@@ -1352,16 +1352,25 @@ def yard():
 
 
 def jackets():
-    """a goal post in a schoolyard: two coats dropped on a bag, a sleeve out"""
-    fresh(); b = Build('jackets'); r = random.Random(5)
-    b.box((-.2, -.14, 0), (.2, .14, .26), 'dark', 4)
-    for k, (m, z, w, a) in enumerate((('cloth', .25, .3, .15), ('club', .33, .26, -.4))):
-        n = 16; ring = lambda q, h, s: [(math.cos(2 * math.pi * i / n + a) * w * q * (1 + .16 * math.sin(3 * i + s)), math.sin(2 * math.pi * i / n + a) * w * .8 * q * (1 + .16 * math.cos(2 * i + s)), h + .018 * math.sin(4 * i + s)) for i in range(n)]
-        rows = [ring(1.12, max(.01, z - .2), k), ring(1.16, z - .1, k + 1), ring(1.0, z, k + 2), ring(.6, z + .05, k + 3), ring(.12, z + .06, k + 4)]
+    """a goal post in a schoolyard: a school bag that stands, a jumper folded over it. No sleeve lies out and nothing is
+    spread on the ground: two coats dropped on a bag read as somebody lying there (26.12.2026)"""
+    fresh(); b = Build('jackets'); n = 20
+    def ring(w, d, z, y=0.0, e=.45): return [(math.copysign(abs(math.cos(2 * math.pi * i / n)) ** e, math.cos(2 * math.pi * i / n)) * w, y + math.copysign(abs(math.sin(2 * math.pi * i / n)) ** e, math.sin(2 * math.pi * i / n)) * d, z) for i in range(n)]
+    def skin(rows, m):
         for A, B in zip(rows, rows[1:]):
             for i in range(n): b.quad([A[i], A[(i + 1) % n], B[(i + 1) % n], B[i]], m)
-        s = 1 if k else -1; p = [Vector((s * .2, -.1, z - .02)), Vector((s * .34, -.2, z - .16)), Vector((s * .4, -.3, .05)), Vector((s * .5, -.42, .035))]
-        for u, v, q, h in zip(p, p[1:], (.06, .055, .048), (.055, .048, .04)): b.tube(u, v, q, m, 9, h)
+    skin([ring(.15, .09, .004), ring(.175, .115, .03), ring(.18, .12, .16), ring(.172, .112, .31), ring(.14, .085, .4), ring(.07, .04, .432), ring(.004, .004, .436)], 'awning')
+    skin([ring(.11, .05, .05, -.1), ring(.125, .06, .07, -.1), ring(.12, .055, .19, -.1), ring(.1, .03, .215, -.1), ring(.004, .004, .22, -.1)], 'dark')
+    b.box((-.1, -.166, .168), (.1, -.158, .178), 'steel', 6)
+    # the jumper, folded in three and hung over the top: front, over, back; its light hem at both ends
+    prof = [(-.172, .235), (-.17, .3), (-.15, .39), (-.09, .452), (0, .468), (.09, .452), (.135, .38), (.142, .26)]
+    for t, w, m in ((0, .135, 'club'), (.022, .118, 'club')):
+        out = [(y * (1 + t * 2.2), z + t) for y, z in prof]
+        for (y0, z0), (y1, z1) in zip(out, out[1:]):
+            for x0, x1 in ((-w, 0), (0, w)): b.quad([(x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1)], m)
+        for sx in (-w, w):
+            for (y0, z0), (y1, z1) in zip(out, out[1:]): b.quad([(sx, y0, z0), (sx, y1, z1), (sx * .97, y1 * .9, z1 - .024), (sx * .97, y0 * .9, z0 - .024)] if sx > 0 else [(sx, y1, z1), (sx, y0, z0), (sx * .97, y0 * .9, z0 - .024), (sx * .97, y1 * .9, z1 - .024)], m)
+        y0, z0 = out[0]; b.box((-w, y0 - .006, z0 - .022), (w, y0 + .012, z0 + .006), 'line', 4)
     b.done(smooth=True); export('jackets')
 
 

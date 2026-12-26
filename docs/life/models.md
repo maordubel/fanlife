@@ -207,7 +207,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +38 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +39 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +7 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, worker-talks.gen +2 |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
@@ -412,7 +412,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/highway` | road, highway, trees, poles, rail | any | every club | 6060 | 173 | 60 · 7.29 · 24.26 | last, set |
 | `games/hotel` | hotel, building, windows, night, derby | any | every club | 6540 | 183 | 44 · 22.2 · 29.7 | set, ultras |
 | `games/hump` | speed hump, road | any | every club | 62 | 10 | 4.35 · 2.15 · 0.8 | last, set |
-| `games/jackets` | jackets, goal, jumpers, football, yard | any | every club | 392 | 20 | 1.06 · 0.41 · 0.75 | set, yard |
+| `games/jackets` | jackets, goal, jumpers, football, yard | any | every club | 608 | 29 | 0.36 · 0.49 · 0.34 | set, yard |
 | `games/lights` | traffic light, road, junction | any | every club | 568 | 23 | 4.29 · 4.78 · 1.04 | hush, last, set |
 | `games/load-bag` | bag, kit bag, luggage | any | every club | 350 | 16 | 0.58 · 0.61 · 0.35 | **not named in code** |
 | `games/load-cake` | cake, box, ribbon, luggage | any | every club | 100 | 7 | 0.57 · 0.3 · 0.51 | **not named in code** |
