@@ -234,7 +234,7 @@ function dadOf(s: ThrongS): ArenaActor | null {
   if (s.v === 'against') return null
   const e = s.phase === 'end' ? ease(clamp(s.pt / 1.5)) : 0
   if (s.v === 'legs') {
-    if (s.phase === 'end') { const lost = s.end === 'lost', from: L3 = lost ? {u: 1.5, y: 0, v: 2.1} : {u: 0.1, y: 0, v: 2.4}, at = {u: lerp(from.u, 0.02, e), y: 0, v: lerp(from.v, 0.62, e)}, down = s.pt > 1.45; return {at, face: Math.PI - (lost ? 0.75 * (1 - e) : 0), pose: {speed: down ? 0 : 1.9, mood: down ? 'warm' : 'worried', lookDown: down ? 0.12 : 0.45, ...(down ? {knees: true, grip: lost ? 0.8 : 0.25, reachR: {u: -0.2, y: 0.9, v: 0.12}, /* the shoe he found, held out where it is seen; or his other hand on the boy too */ reachL: lost ? {u: 0.4, y: 0.6, v: 0.3} : {u: 0.17, y: 0.8, v: 0.06}} : {})}} }
+    if (s.phase === 'end') { const lost = s.end === 'lost', from: L3 = lost ? {u: 1.5, y: 0, v: 2.1} : {u: 0.1, y: 0, v: 2.4}, at = {u: lerp(from.u, 0.02, e), y: 0, v: lerp(from.v, 0.62, e)}, down = s.pt > 1.45; return {at, face: Math.PI - (lost ? 0.75 * (1 - e) : 0), pose: {speed: down ? 0 : 1.9, mood: down ? 'warm' : 'worried', lookDown: down ? 0.12 : 0.45, ...(down ? {knees: true, grip: lost ? 0.8 : 0.05, /* on the boy's shoulder, open: it was half a fist in the air beside him (26.12.2026) */ reachR: {u: -0.12, y: 0.93, v: 0.0}, /* the shoe he found, held out where it is seen; or his other hand on the boy too */ reachL: lost ? {u: 0.4, y: 0.6, v: 0.3} : {u: 0.17, y: 0.8, v: 0.06}} : {})}} }
     return {at: {u: s.dadU - s.x, y: 0, v: THRONG.ahead - come(s) * THRONG.d + s.far}, face: 0.12 * Math.sin(s.t * 0.8), pose: {speed: 1.1, mood: 'neutral', grip: 1}}
   }
   const side: L3 = {u: 0.42, y: 0, v: -0.08}
