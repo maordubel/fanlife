@@ -86,3 +86,11 @@ export function turned(c0: ArenaCam, aspect: number, by: {dx: number; dy: number
   const {f, r, up} = lensBasis(c), th = 2 * Math.tan((c.fov * Math.PI) / 360), d = Math.hypot(c.look.u - c.at.u, c.look.y - c.at.y, c.look.v - c.at.v), a = -by.dx * th * aspect, b = by.dy * th
   return {...c, look: {u: c.at.u + (f.u + r.u * a + up.u * b) * d, y: c.at.y + (f.y + r.y * a + up.y * b) * d, v: c.at.v + (f.v + r.v * a + up.v * b) * d}}
 }
+/** A hand laid on him is laid on his SHOULDER, whatever his age: the acts say where a grown man's is, and on a boy of ten that is his
+ *  throat (his father stood holding him by the neck in the last picture, 26.12.2026). `tall`: his height; `from`: whose hand it is. */
+export const SHOULDER = {near: 0.3, low: 0.79, high: 1, out: 0.14} as const
+export function onShoulder<P extends {x: number; y: number; z: number}>(hand: P, him: {x: number; y: number; z: number}, tall: number, from: {x: number; z: number}): P {
+  const y = (hand.y - him.y) / tall; if (Math.hypot(hand.x - him.x, hand.z - him.z) > SHOULDER.near || y < SHOULDER.low || y > SHOULDER.high) return hand
+  const dx = from.x - him.x, dz = from.z - him.z, n = Math.hypot(dx, dz) || 1, side = ((hand.x - him.x) * dx + (hand.z - him.z) * dz) / n, more = Math.max(0, SHOULDER.out - side) / n
+  return {...hand, x: hand.x + dx * more, y: him.y + SHOULDER.low * tall, z: hand.z + dz * more}
+}

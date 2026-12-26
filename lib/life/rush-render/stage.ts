@@ -85,7 +85,7 @@ import {EYES, eyesNow, wayCeiling, wayDark, waySlope} from '@/lib/life/hood/plac
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
-import {keepFace, turned as lensTurned, type Head3} from '../hood/acts3d/project'
+import {keepFace, onShoulder, turned as lensTurned, type Head3} from '../hood/acts3d/project'
 import {faceSide, landing, mixP, push, swing, toFace, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
 import {onStage, toLocal, toWorld} from '@/lib/life/hood/acts3d'
 import {dressLife, type LifeDress} from './life'
@@ -2307,6 +2307,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (!filmKid && troupe && wa.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); scene.add(filmKid); named.set('kid', filmKid) }
       for (const g of watchers) g.visible = false
       rowFans.forEach(g => { g.visible = false })
+      // a hand on him is on his shoulder, on a boy and on a man (project.ts → onShoulder); not when somebody rides on him, and not while he sits or kneels
+      { const h = wa.hero, q = h.pose, tall = heroBody(heroAgeNow()).height; if (!lifted && !q.sit && !q.knees && !((q.crouch ?? 0) > 0.2)) for (const c of wa.cast) { const r = c.pose; if (r.reach) r.reach = onShoulder(r.reach, h, tall, c); if (r.reachL) r.reachL = onShoulder(r.reachL, h, tall, c) } }
       for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; /* whoever has a name wears his own clothes at every distance: his mate rode ten metres off in another shirt (26.12.2026) */ if (!f.userData.whole && !c.who.includes(':')) { f.userData.whole = true; ownClothes.add(f) } put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
       for (const [id, f] of named) if (f !== hero && f.visible && staged?.(f.position.x, f.position.z) && !wa.cast.some(c => c.who === id || named.get(c.who) === f)) { f.visible = false; aside.set(id, f) }
       // the place first, then the people: while a table or a wall of it is still being compiled off the camera nobody stands

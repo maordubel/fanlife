@@ -32,5 +32,6 @@ Owner, 25.12.2026, in meaning: the characters are being tightened in another cha
 23. **The place fits the deed** (26.12.2026). A ball over a wall is thrown from a street, not from a pitch to a pitch; crates come off a truck in a street; chairs, a sofa and poles are carried (`shirt-rescue`), never unloaded as bottles. No glow hangs in the air without a lamp.
 24. **The club's red is red.** Cloth in a game, in the crowd and on a card is the shirt's red (`redHeld`, `clothOf`, `--lg-cloth`), never the orange of a sign or of a warm evening.
 25. **The last picture has faces in it** (26.12.2026). He is in the middle, two people have a shoulder's room at each side (`FACE_ROOM`), nobody's raised arms grow out of somebody else's head, and nobody behind him is cut at the neck. A picture of two backs is not an ending.
+26. **A hand on somebody is on his shoulder, whatever his height** (26.12.2026). An act names the place on a grown man; on a boy of ten that is his throat. The stage lowers it to his own shoulder, on the side of whoever's hand it is (`onShoulder`, `tests/life-hand-on-shoulder.test.ts`).
 
 Proof: `tests/life-flat-doors.test.ts` opens every scene the way the card does; `tests/life-faces-in-picture.test.ts` looks at every last picture, and `tests/life-hands-reach.test.ts` plays every act on a man and on a boy and measures palms, crossings and laps.

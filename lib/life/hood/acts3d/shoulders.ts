@@ -15,7 +15,7 @@ import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDe
 export const ON_SHOULDERS = 'on-shoulders' as unknown as ActId
 export type Sight = 'walkout' | 'keeper' | 'tray' | 'corner' | 'miss' | 'roar'
 /** his eyes over the heads; the row of backs that hides the pitch; the touchline and the far side; how far he may step */
-export const UP = {uMax: 1.5, eyeY: 1.98, rowV: 1.5, gap: 0.42, speed: 1.9, need: 1.25, limitS: 66, sitY: 1.16, far: 14, near: 5.5} as const
+export const UP = {uMax: 1.5, eyeY: 1.98, rowV: 1.5, gap: 0.42, speed: 1.9, need: 1.25, limitS: 66, /** his thighs lie on the shoulders, under his father's chin (they were over his mouth, 26.12.2026) */ sitY: 1.09, far: 14, near: 5.5} as const
 /** what there is to see, where on the pitch, and how long it lasts */
 export const SIGHTS: readonly {k: Sight; at: number; lasts: number; u: number; v: number}[] = [
   {k: 'walkout', at: 4, lasts: 6.5, u: -3.6, v: 9}, {k: 'keeper', at: 13.5, lasts: 6, u: 3.2, v: 8}, {k: 'tray', at: 22.5, lasts: 5, u: -1.9, v: 2.7},
@@ -80,7 +80,7 @@ export const upStepSide = (s: UpS, by: number): ActCue[] => { s.want = clamp(s.w
 export const upPoint = (s: UpS, on: boolean): ActCue[] => { const x = sightOf(s); s.point = on && s.blind <= 0 ? (x ? {u: x.u, v: x.v} : {u: 0, v: 8}) : null; return on ? ['tick'] : [] }
 export const upStars = (s: UpS): Stars => capped(s, (s.phase !== 'end' && !s.done ? 0 : s.seen.length >= 5 && s.seen.includes('roar') ? 3 : s.seen.length >= 3 ? 2 : s.seen.length ? 1 : 0) as Stars)
 
-const HEAD = UP.sitY + 0.62
+const HEAD = 1.75
 /** how the boy is turned, and where his ankles hang from there: that is what is held (a man's hands stood in the air beside his boots, 25.12.2026) */
 const kidFace = (s: UpS): number => (s.phase === 'end' ? Math.PI - 0.25 : -clamp(s.look, -1.1, 1.1) * 0.35)
 const ankle = (s: UpS, d: number): L3 => { const f = kidFace(s); return {u: s.u - s.tip * 0.2 - Math.sin(f) * 0.345 + Math.cos(f) * d * 0.105, y: UP.sitY + 0.15, v: (s.phase === 'end' ? 0.06 : -0.06) + Math.cos(f) * 0.345 + Math.sin(f) * d * 0.105} }
@@ -94,7 +94,7 @@ export const UP_DEF: Act3dDef<UpS> = {
   hero: s => { const end = s.phase === 'end', lean = s.tip * 0.1, aim = s.point, k = aim ? Math.atan2(aim.u - s.u, aim.v) : 0
     return {at: {u: s.u, y: 0, v: 0}, face: end ? Math.PI - 0.2 : clamp(-k * 0.4, -0.5, 0.5), pose: {speed: Math.abs(s.vel) > 0.25 ? Math.min(1.1, Math.abs(s.vel)) : 0, lean, mood: s.blind > 0 ? 'surprised' : s.now?.k === 'roar' && s.now.got > 0 ? 'laugh' : 'warm', grip: 0.7, lookDown: -0.1, reachL: ankle(s, -1), reachR: aim ? {u: s.u + 0.26 + Math.sin(k) * 0.44, y: 1.6, v: Math.cos(k) * 0.5} : ankle(s, 1)}} },
   cast: s => { const end = s.phase === 'end', goal = s.now?.k === 'roar' && s.now.got >= UP.need, out: (ArenaActor & {who: string})[] = []
-    out.push({who: 'kid', at: {u: s.u - s.tip * 0.2, y: UP.sitY - 0.02 * Math.abs(s.tip), v: end ? 0.06 : -0.06}, face: kidFace(s), pose: {speed: 0, sit: true, lean: 0.06, mood: s.blind > 0 ? 'worried' : goal || end ? 'laugh' : s.now ? 'surprised' : 'smile', celebrate: goal, ...(goal ? {} : s.blind > 0 ? {reachL: {u: s.u - 0.06, y: 1.62, v: 0.16}, reachR: {u: s.u + 0.06, y: 1.62, v: 0.16}} : {flat: true, reachL: {u: s.u - 0.075 * (end ? -1 : 1), y: HEAD - 0.05, v: end ? -0.05 : 0.05}, reachR: {u: s.u + 0.075 * (end ? -1 : 1), y: HEAD - 0.05, v: end ? -0.05 : 0.05}})}})
+    out.push({who: 'kid', at: {u: s.u - s.tip * 0.2, y: UP.sitY - 0.02 * Math.abs(s.tip), v: end ? 0.06 : -0.06}, face: kidFace(s), pose: {speed: 0, sit: true, lean: 0.06, mood: s.blind > 0 ? 'worried' : goal || end ? 'laugh' : s.now ? 'surprised' : 'smile', celebrate: goal, ...(goal ? {} : s.blind > 0 ? {reachL: {u: s.u - 0.06, y: 1.62, v: 0.16}, reachR: {u: s.u + 0.06, y: 1.62, v: 0.16}} : {flat: true, reachL: {u: s.u - 0.055 * (end ? -1 : 1), y: HEAD - 0.05, v: end ? -0.05 : 0.05}, reachR: {u: s.u + 0.055 * (end ? -1 : 1), y: HEAD - 0.05, v: end ? -0.05 : 0.05}})}})
     // the five in front of him are people: they sway, and throw their arms up at the wrong moment
     s.backs.forEach((b, i) => { if (i < 5) out.push({who: `row:${i}`, at: {u: backAt(b, s.t), y: 0, v: UP.rowV}, face: 0.1 * Math.sin(s.t * 0.7 + i * 2), pose: {speed: 0, mood: 'neutral', /* nobody behind the small one throws his arms up in the last picture: they read as his (26.12.2026) */ celebrate: b.up > 0.5 && !(end && Math.abs(backAt(b, s.t) - s.u) < 1.1)}}) })
     // his own father, beside him, on the one side the whole time (he used to change sides in one frame, and stood half out of the picture, 26.12.2026): he does not look at the pitch much
