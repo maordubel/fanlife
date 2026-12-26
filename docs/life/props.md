@@ -2,12 +2,12 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19226 story lines read, 3519 name a thing a hand could hold, in 1286 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2511.
+19226 story lines read, 3521 name a thing a hand could hold, in 1286 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2512.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2031 (81%) |
-| the mini-game that is about it | 340 | 35 (1%) |
+| an object drawn on the glass | 13 | 2032 (81%) |
+| the mini-game that is about it | 341 | 35 (1%) |
 | a model in the room, or in the street | 247 | 118 (5%) |
 | **nothing, the word alone** | 1911 | **327 (13%)** |
 
@@ -202,7 +202,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | crate | 23 | 17 | · | 1 | 5 |
 | programme | 22 | 19 | 1 | · | 2 |
 | cassette | 22 | 19 | · | · | 3 |
-| envelope | 21 | 15 | · | 1 | 5 |
+| envelope | 22 | 16 | · | 1 | 5 |
 | picture | 20 | 16 | 1 | · | 3 |
 | aerial | 20 | 14 | · | 1 | 5 |
 | sticker | 20 | 15 | · | 4 | 1 |
