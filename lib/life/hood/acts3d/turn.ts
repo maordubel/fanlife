@@ -36,6 +36,7 @@ const p3 = (u: number, y: number, v: number): L3 => ({u, y, v})
 /** metres, revolutions, seconds */
 export const TURN = {wall: 2.5, room: 3, need: 2.1, rust: 0.36, stiff: 0.62, bite: 0.64, slipAt: 2.4, arm: 0.155, grace: 0.45, straight: 0.075, dry: 0.55, press: 5, let: 1.5, dark: 4.6, end: 3.4} as const
 /** where each thing is bolted: the same places in the old place and in the new one */
+const ease = (x: number): number => { const k = clamp(x); return k * k * (3 - 2 * k) }
 export const SPOT: Readonly<Record<JobId, Spot>> = {
   clock: {at: p3(0, 1.86, 2.42), bolts: [p3(0, 1.58, 2.44)], half: 0.2},
   bell: {at: p3(1.75, 1.5, 2.3), bolts: [p3(1.75, 1.74, 2.42)], half: 0.13},
@@ -330,7 +331,7 @@ function heroNow(s: TurnS): ArenaActor {
   if (s.phase === 'fell') return {at, face: h.face, pose: {...pose, crouch: 0.3 * clamp(s.pt / 0.4), lookDown: 0.7, mood: 'surprised'}}
   if (s.phase === 'give' && j) return {at, face: h.face, pose: {...pose, mood: s.v === 'up' && Math.abs(j.tilt) > TURN.straight ? 'worried' : 'smile', lookDown: 0.1, ...(s.v === 'up' || isLeak(j) ? {gesture: null} : {reachR: p3(h.u - 0.3, 1.08, h.v + 0.12)})}}
   if (s.phase === 'palm' && j && q) return {at, face: -0.2, pose: {...pose, effort: held(s) ? 0.8 : 0.2, mood: 'worried', lookDown: low(q.at.y) ? 0.5 : 0, knees: low(q.at.y), ...(held(s) ? {reachR: p3(q.at.u, q.at.y, q.at.v - 0.14), reachL: p3(q.at.u - 0.14, q.at.y + 0.04, q.at.v - 0.12), grip: 0.4} : {})}}
-  if (s.phase === 'end') return {at, face: s.v === 'down' ? (s.out === 'empty' ? 0.2 : LEFT) : s.out === 'hand' ? -0.2 : -0.5, pose: {speed: 0, mood: s.out === 'full' || s.out === 'dad' || s.out === 'plank' || s.out === 'dry' ? 'proud' : s.out === 'hand' ? 'laugh' : 'worried', lookDown: s.out === 'empty' || s.out === 'yard' ? 0.45 : 0, ...(s.out === 'hand' ? {reachR: p3(h.u + 0.34, 1.28, h.v + 0.44), grip: 0.4} : {}), celebrate: s.out === 'plank' && s.pt > 0.6}}
+  if (s.phase === 'end') return {at, face: s.v === 'down' ? (s.out === 'empty' ? 0.2 : LEFT) : s.out === 'hand' ? -0.2 : s.v === 'leak' ? /* from the pipe round to whoever looks: the last picture has his face in it */ lerp(-0.5, -2.7, ease((s.pt - 0.5) / 0.7)) : -0.5, pose: {speed: 0, mood: s.out === 'full' || s.out === 'dad' || s.out === 'plank' || s.out === 'dry' ? 'proud' : s.out === 'hand' ? 'laugh' : 'worried', lookDown: s.out === 'empty' || s.out === 'yard' ? 0.45 : 0, ...(s.out === 'hand' ? {reachR: p3(h.u + 0.34, 1.28, h.v + 0.44), grip: 0.4} : {}), celebrate: s.out === 'plank' && s.pt > 0.6}}
   return {at, face: h.face, pose: {...pose, mood: s.t - s.fellT < 1.6 ? 'surprised' : 'neutral'}}
 }
 function castNow(s: TurnS): (ArenaActor & {who: string})[] {
@@ -442,10 +443,10 @@ export const TURN_PLUG = plug<TurnS>({
     {s: 1.8, a: {at: p3(1.1, 1.05, 0.9), look: p3(0.36, 0.95, 2.36), fov: 34}, b: {at: p3(0.55, 1.6, 1.3), look: p3(0, 1.72, 2.42), fov: 36}, cue: 'gear-slow'}]),
   exit: (s, hero, good) => (s.v === 'up' ? (good
     // whoever sat down, from the height of whoever sits; and then the whole wall they made
-    ? [{s: 3, a: {at: p3(1.35, 0.95, -0.3), look: p3(0.72, 0.85, 1.9), fov: 44}, b: {at: p3(1.1, 1, 0), look: p3(0.72, 0.9, 1.9), fov: 38}}, {s: 7, a: {at: p3(0.6, 1.5, -2.6), look: p3(0.8, 1.15, 2.3), fov: 54}, b: {at: p3(0.3, 1.7, -4.4), look: p3(0.7, 1.2, 2.3), fov: 58}}]
+    ? [{s: 3, /* from the side nobody stands on: he was in it without his head (26.12.2026) */ a: {at: p3(0.12, 0.95, -0.5), look: p3(0.72, 0.8, 1.9), fov: 44}, b: {at: p3(0.25, 1, -0.2), look: p3(0.72, 0.84, 1.9), fov: 40}}, {s: 7, a: {at: p3(0.6, 1.5, -2.6), look: p3(0.8, 1.15, 2.3), fov: 54}, b: {at: p3(0.3, 1.7, -4.4), look: p3(0.7, 1.2, 2.3), fov: 58}}]
     : [{s: 8, a: {at: p3(1.9, 0.6, -1.4), look: p3(0.2, 1.1, 2.3), fov: 48}, b: {at: p3(2.4, 0.9, -2.6), look: p3(0.3, 1.2, 2.3), fov: 52}}])
   : s.v === 'leak' ? (good
-    ? [{s: 8, a: {at: p3(hero.u + 0.95, 0.95, hero.v - 1.9), look: p3(hero.u, 1.25, hero.v + 0.3), fov: 46}, b: {at: p3(hero.u + 0.5, 0.6, hero.v - 3), look: p3(hero.u, 1.15, hero.v + 0.5), fov: 52}}]
+    ? [{s: 8, a: {at: p3(hero.u - 0.36, 1.34, hero.v - 3.35), look: p3(hero.u - 0.66, 1.05, hero.v + 0.5), fov: 56}, b: {at: p3(hero.u - 0.4, 1.3, hero.v - 3.5), look: p3(hero.u - 0.64, 1.05, hero.v + 0.5), fov: 56}}]
     : [{s: 8, a: {at: p3(0.9, 1.7, 0.2), look: p3(0.7, 0.35, 2.3), fov: 48}, b: {at: p3(0.6, 1.9, -3), look: p3(0.7, 0.4, 2), fov: 54}}])
   : good
     // the two of them over what they took, and then away until the wall they took it from is in it (a chair without anybody was the picture, 25.12.2026)

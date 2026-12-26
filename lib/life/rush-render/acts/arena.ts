@@ -79,7 +79,7 @@ function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => voi
 /** a seeded wobble for hand-drawn chalk (the same stroke every time) */
 const UP = new THREE.Vector3(0, 1, 0), palmA = new THREE.Vector3(), palmB = new THREE.Vector3(), axisA = new THREE.Vector3(), axisB = new THREE.Vector3()
 /** a rope from the cloth to his hands: four lengths that sag, one between his fists, two that hang */
-const ROPE_SEG = 7
+const ROPE_SEG = 9
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) - 0.5 }
 /** a local point in the props' group (the group carries the anchor's turn: x is −u) */
 const at = (o: THREE.Object3D, p: L3, dy = 0) => o.position.set(-p.u, p.y + dy, p.v)
@@ -395,7 +395,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   function strand(i: number, up: THREE.Vector3, low: THREE.Vector3, sag: number) {
     const n = i * ROPE_SEG, top = tops[i]!; from.copy(top)
     for (let j = 1; j <= 4; j++) { const k = j / 4; to.lerpVectors(top, up, k); to.y -= sag * 4 * k * (1 - k); ropes.lay(n + j - 1, from, to); from.copy(to) }
-    ropes.lay(n + 4, up, low); ropes.lay(n + 5, low, to.set(low.x + 0.02, Math.max(0.16, low.y - 0.4), low.z - 0.02)); from.copy(to); ropes.lay(n + 6, from, to.set(low.x + 0.05, Math.max(0.1, low.y - 0.8), low.z - 0.08))
+    ropes.lay(n + 4, up, low); from.copy(low)
+    // the loose end is a rope: it falls, swings a little, and what is too long lies on the ground (two straight sticks hung from a fist, 26.12.2026)
+    for (const [j, x, y, z] of [[5, 0.02, 0.36, -0.03], [6, -0.015, 0.74, 0.0], [7, 0.03, low.y - 0.02, -0.05], [8, 0.2, low.y - 0.018, -0.2]] as const) { to.set(low.x + x, Math.max(0.02, low.y - y), low.z + z); ropes.lay(n + j, from, to); from.copy(to) }
   }
   function drawRope(s: RopeScene, f: ArenaFrame) {
     drawWall(null)
@@ -534,6 +536,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         // each rope comes down from the cloth through both of his fists, and its end hangs from the lower one
         ropeG.updateWorldMatrix(true, false)
         ;['hero', ...f.cast.map(c => c.who)].slice(0, 3).forEach((who, i) => {
+          // two ropes in two hands: his own through his right, the boy's through his left (one rope ran across him from fist to fist, a pipe with two corners, 26.12.2026)
+          if (s.two && i < 2) { if (!grip('hero', i ? 'l' : 'r', palmA, axisA)) return; L(ropeG, palmA); strand(i, palmA, palmB.copy(palmA).setY(palmA.y - 0.09), 0.1); return }
           if (!grip(who, 'l', palmA, axisA) || !grip(who, 'r', palmB, axisB)) return
           L(ropeG, palmA); L(ropeG, palmB); const up = palmA.y >= palmB.y ? palmA : palmB; strand(i, up, up === palmA ? palmB : palmA, 0.16 * (1 - s.pull))
         })

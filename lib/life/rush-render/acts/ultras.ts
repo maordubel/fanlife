@@ -10,6 +10,7 @@
  */
 import * as THREE from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {ArenaFrame, ConvoyScene, L3, MarchScene, SneakScene, WakeScene} from '@/lib/life/hood/acts3d/types'
 import {SNEAK} from '@/lib/life/hood/acts3d/sneak'
 import {HOTEL} from '@/lib/life/hood/acts3d/wake'
@@ -154,7 +155,7 @@ export function createUltras(o: {
   const sign = (name: string, ...parts: THREE.BufferGeometry[]) => { const g = built(...parts); return inst(g, paint, 3, 'clue-' + name, clues) }
   const signs = {
     paint: sign('paint', disc(0.13, 0.12, -0.05, '#f4f1e8', 1.3), disc(0.05, -0.08, -0.12, '#f4f1e8'), disc(0.035, -0.16, 0.02, '#f4f1e8'), disc(0.028, 0.31, -0.14, '#f4f1e8'), part(new THREE.CylinderGeometry(0.1, 0.09, 0.2, 16, 1).translate(-0.34, 0.1, -0.02), '#8d949b'), disc(0.092, -0.34, -0.02, '#f4f1e8', 1, 0.202), part(new THREE.BoxGeometry(0.035, 0.07, 0.008).translate(-0.31, 0.16, -0.125), '#f4f1e8')),
-    cloth: sign('cloth', part(new THREE.BoxGeometry(0.07, 0.34, 0.012).rotateZ(0.16).translate(0.5, 1.45, 0.16), '#efe6cf'), part(new THREE.BoxGeometry(0.02, 0.2, 0.01).rotateZ(-0.22).translate(0.45, 1.2, 0.15), '#efe6cf'), part(new THREE.BoxGeometry(0.014, 0.16, 0.01).rotateZ(0.3).translate(0.52, 1.18, 0.15), '#5a5650')),
+    cloth: sign('cloth', /* a corner of the banner, in the club's own cloth, shut in the hinge, and what frays out of it (two white boards stood in the air there, 26.12.2026) */ part((() => { const g = new THREE.PlaneGeometry(0.16, 0.3, 4, 6), p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const k = (p.getY(i) + 0.15) / 0.3; p.setX(i, p.getX(i) * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, 0.25 + k * 0.6))) - 0.02 * Math.sin(k * 7)); p.setZ(i, 0.02 * Math.sin(p.getX(i) * 40 + k * 3)) } const b = g.clone(); b.scale(1, 1, -1); const ix = b.index!; for (let i = 0; i < ix.count; i += 3) { const t = ix.getX(i); ix.setX(i, ix.getX(i + 1)); ix.setX(i + 1, t) } const m = mergeGeometries([g, b])!; m.computeVertexNormals(); return m.translate(0.52, 1.36, 0.15) })(), o.cA), ...[-0.03, 0, 0.035].map((x, k) => part(new THREE.BoxGeometry(0.007, 0.13 - k * 0.02, 0.004).rotateZ(0.2 * (k - 1)).translate(0.52 + x, 1.16, 0.15), o.cA))),
     bowl: sign('bowl', part(new THREE.CylinderGeometry(0.13, 0.09, 0.07, 18).translate(0.2, 0.035, -0.03), '#7d9aa3'), disc(0.108, 0.2, -0.03, '#efe9dc', 1, 0.071)),
     flour: sign('flour', disc(0.2, 0.05, -0.04, '#d9d3c6', 1.6), disc(0.09, -0.3, -0.1, '#d9d3c6'), part(new THREE.CylinderGeometry(0.15, 0.17, 0.42, 12).translate(-0.36, 0.21, 0.0), '#cdbf9f'), part(new THREE.CylinderGeometry(0.05, 0.13, 0.09, 12).translate(-0.36, 0.46, 0.0), '#bfae8a')),
   }

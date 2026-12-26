@@ -1210,7 +1210,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his own style of standing (bodyLanguage.ts): a weight shift of his own period and phase, a stoop by his age
   const style = styleOf(h)
   const idleWant = idleK === 'hip' ? 'idle_2' : idleK === 'loose' ? 'idle_3' : M && M.idle !== 'idle' ? M.idle : 'idle'
-  const idleName = a.clip(idleWant, 'lo') ? idleWant : 'idle'
+  // the clip of loosely held hands was drawn low: where no hold lifts them to his belly, both his hands lay in his lap the whole song (26.12.2026)
+  const low = idleWant === 'idle_3' && idleK !== 'loose' && (!!st.busy || talking || still <= 0.4 || !!upName), idleName = !low && a.clip(idleWant, 'lo') ? idleWant : 'idle'
   want(h, idleName, 'lo', lo * (1 - moving * (pw > 0.5 ? 1 : strides))); want(h, walkName, 'lo', lo * moving * strides * (1 - run) * (1 - pw)); want(h, runName, 'lo', lo * moving * strides * run * (1 - pw))
   want(h, idleName, 'up', bodyUp * (1 - moving)); want(h, walkName, 'up', bodyUp * moving * (1 - run) * (1 - pw)); want(h, runName, 'up', bodyUp * moving * run * (1 - pw))
   if (hasPair) want(h, pairWalk!, 'full', pw)
@@ -1325,13 +1326,14 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       if (gest === 'wave' && s === 'l') W.shape = SHAPES.rest
       if (cheer) W.straight = 0.85; else if (run * moving > 0.4) W.straight = 0.5
       W.palm = false; W.grasp = 0; const under = st.flat === 'under' || st.flat === (s === 'r' ? 'under-r' : 'under-l'); if (to) { W.key = 'reach'; W.palm = !!st.palm; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)); if (st.flat === true || st.flat === s || under) { W.turn = TURN; flatHand(rig, s, AT, TURN, under); W.shape = SHAPES.laid } else if (st.joins?.hand === s) { W.turn = TURN; handInHand(rig, s, AT, st.joins.over, TURN); W.shape = SHAPES.grip } }
-      else if (cheer && cheerAim(rig, s, AT)) { W.key = 'cheer'; W.at = AT }
+      // (what hangs from his hand hangs: a cushion stood upright over a raised fist, 26.12.2026)
+      else if (cheer && !(s === 'l' && h.carries && !sit && !kneel) && cheerAim(rig, s, AT)) { W.key = 'cheer'; W.at = AT }
       // hand in hand: the same height over the ground for the man and the child
       else if ((gest === 'hold' && s === 'r') || (gest === 'held' && s === 'l')) { W.key = 'hand'; W.at = AT.set(side * 0.27 / sc, 0.74 / sc, 0.03 / sc) }
       else if (aim) { W.key = hold!; W.aim = aim; W.w = holdW * aim.w; W.shape = aim.shape }
       else if (lap) { W.key = 'lap'; W.at = AT; W.pole = POLE; W.turn = TURN; lapAim(rig, s, AT, POLE, TURN); W.shape = SHAPES.laid }
       // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
-      else if (s === 'l' && h.carries && !sit && !kneel && !cheer) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
+      else if (s === 'l' && h.carries && !sit && !kneel) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
       if (st.joins?.hand === s && to) W.shape = mixShape(SHAPES.rest, SHAPES.grip, st.joins.over ? 0.62 : 0.42); else if (st.grip && st.flat !== true && st.flat !== s && !under && to) /* a hand that has nothing in it does not hold: it hangs open beside him (fists on nothing, 25.12.2026) */ { W.shape = mixShape(W.shape, SHAPES.grip, st.grip); W.grasp = Math.min(1, st.grip) }
       const a = h.arms![s]
       layOne(rig, h.arms!, s, W, dt, live)

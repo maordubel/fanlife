@@ -5,7 +5,7 @@
 import * as THREE from 'three'
 import type {Outfit} from '../../wardrobe/types'
 import {printFile} from '../../store/prints'
-import {coat, coatOf} from './coat'
+import {coat, coatOf, redHeld} from './coat'
 import {detail} from './finish'
 import {AFTER, shoe, shoeOf} from './shoes'
 import {ankle, bareLeg, bucketHat, longSleeve, lowShoes, cropped, tuckedHem, measure, sewPieces, skirt, sock, trimBody, type Body} from './outfit'
@@ -23,7 +23,7 @@ export function createTailor(t: Tailor) {
   const bodies = new Map<string, Body | null>(), cuts = new Map<string, THREE.BufferGeometry | null>(), space = new THREE.Matrix4()
   const pieceMat = t.keep(new THREE.MeshStandardMaterial({color: '#ffffff', vertexColors: true, roughness: 0.86, side: THREE.DoubleSide})); pieceMat.name = 'outfit_pieces'; detail(pieceMat, t.lite, 'cloth')
   const plain = t.keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.88, side: THREE.DoubleSide})); plain.name = 'outfit_cloth'
-  const tones = new Map<string, THREE.Color>(), tone = (hex: string) => { let c = tones.get(hex); if (!c) { c = new THREE.Color(hex); c.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); tones.set(hex, c) } return c }
+  const tones = new Map<string, THREE.Color>(), tone = (hex: string) => { let c = tones.get(hex); if (!c) { c = new THREE.Color(hex); c.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); /* a bright red leaves the film tone map orange (coat.ts) */ redHeld(c); tones.set(hex, c) } return c }
   const once = (key: string, make: () => THREE.BufferGeometry | null) => { let g = cuts.get(key); if (g === undefined) { g = make(); if (g) t.keep(g); cuts.set(key, g) } return g }
   // the store's pictures: the cloth's own colour until each arrives, one texture for everybody who wears it
   const pics = new Map<string, THREE.Texture>()

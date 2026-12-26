@@ -117,7 +117,7 @@ export function drawThrong(o: PictureKit): ActPicture {
       const inHand = (who: string, side: 'l' | 'r', m: THREE.Mesh, k: number, drop: number, yaw: number, pitch = 0) => { if (!m.userData.in || !grip(who, side, palm, way)) return; G.updateWorldMatrix(true, false); G.worldToLocal(palm); put(m, {u: -palm.x, y: palm.y - drop, v: palm.z}, k, yaw, pitch) }
       if (s.v === 'legs' && s.phase !== 'end') inHand('dad', 'r', bag, 0.86, 0.3, 0.75)
       // over their heads, and at the end in the hand that is not on the boy's shoulder
-      if (s.v === 'rows') inHand('dad', 'r', paper, 1.5, -0.05, 0.15, -Math.PI / 2 + 0.2)
+      if (s.v === 'rows') { const down = s.phase === 'end'; inHand('dad', 'r', paper, down ? 1.25 : 1.5, down ? 0.08 : -0.05, down ? -0.2 : 0.15, down ? Math.PI / 2 - 0.12 : -Math.PI / 2 + 0.2) } // (it is a sheet with one face: that one is turned to whoever looks)
       // his shoe comes back in his father's hand, when he was lost ("Got you. And one shoe"); when he was not, both stay in the dust
       if (s.v === 'legs' && s.phase === 'end' && s.end === 'lost' && s.pt > 1.45 && grip('dad', 'l', palm, way)) { G.updateWorldMatrix(true, false); G.worldToLocal(palm); shoe.position.copy(palm); shoe.position.y += 0.012; shoe.rotation.set(0.12, 0.9, 0) }
       if (s.end === 'across' && s.pt > 1.3) if (grip('hero', 'r', palm, way)) { G.updateWorldMatrix(true, false); G.worldToLocal(palm); drape.visible = true; drape.position.copy(palm); drape.position.y -= 0.03; drape.rotation.set(0, 0.5, f.still ? 0 : 0.03 * Math.sin(f.t * 2.1)) }

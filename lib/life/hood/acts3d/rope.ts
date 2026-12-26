@@ -111,7 +111,7 @@ export const ROPE_DEF: Act3dDef<RopeS> = {
   meter: s => s.h,
   plane: () => null,
   score: s => s.combo,
-  scene: s => ({k: 'rope', wall: {v: ROPE.wallV, w: 8, h: 5.6}, banner: {h: s.h, tilt: s.tilt, ripple: s.t}, pull: Math.max(0, 1 - (s.t - s.pullAt) / 0.35), beat: s.phase, window: windowOf(s) / beatOf(s)}),
+  scene: s => ({k: 'rope', wall: {v: ROPE.wallV, w: 8, h: 5.6}, banner: {h: s.h, tilt: s.tilt, ripple: s.t}, pull: Math.max(0, 1 - (s.t - s.pullAt) / 0.35), beat: s.phase, window: windowOf(s) / beatOf(s), two: holdsTwo(s)}),
   hero: s => { const k = Math.max(0, 1 - (s.t - s.pullAt) / 0.35), y = 1.46 - 0.42 * k
     if (holdsTwo(s)) return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, effort: 1, crouch: 0.25, grip: 1, mood: 'worried', reachR: {u: 0.12, y: 1.5 - 0.08 * k, v: 0.36}, reachL: {u: -0.56, y: 1.46 - 0.08 * k, v: 0.42}}}
     return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, effort: 0.5 + 0.5 * k, crouch: 0.2 * k, grip: 1, ...onRope(s, 0, y, 0.3), mood: s.up ? 'proud' : s.last === 'out' ? 'worried' : 'neutral', celebrate: s.done && s.up}} },

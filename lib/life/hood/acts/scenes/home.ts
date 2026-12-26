@@ -94,9 +94,12 @@ function thing(g: G, kind: PocketKind, x: number, y: number, r: number, ink: Ink
     for (let k = 0; k < 3; k++) { g.fillStyle = alpha(LOOK.paper, 0.8); g.fillRect(-r * 0.05, -r * 0.22 + k * r * 0.16, r * 0.5, r * 0.06) }
     disc(g, r * 0.4, r * 0.25, r * 0.1, LOOK.brassHi)
   } else if (kind === 'token') {
-    g.fillStyle = clubOf(ink); g.beginPath(); for (let k = 0; k < 12; k++) { const a = k * TAU / 12, rr2 = k % 2 ? r * 0.3 : r * 0.5; g[k ? 'lineTo' : 'moveTo'](Math.cos(a) * rr2, Math.sin(a) * rr2) } g.closePath(); g.fill(); noShadow(g)
-    disc(g, 0, 0, r * 0.2, LOOK.paper); g.strokeStyle = LOOK.brassHi; g.lineWidth = r * 0.05; g.beginPath(); g.arc(0, 0, r * 0.55, 0, TAU); g.stroke()
-  } else if (kind === 'umbrella') {
+    // an asimon: grey metal, a hole in the middle and a groove down each side of it (a star on a badge until 26.12.2026)
+    disc(g, 0, 0, r * 0.48, rad(g, -r * 0.16, -r * 0.18, r * 0.05, r * 0.62, [[0, LOOK.chromeHi], [0.55, LOOK.chrome], [1, LOOK.chromeDark]])); noShadow(g)
+    g.strokeStyle = alpha(LOOK.inkDark, 0.4); g.lineWidth = r * 0.04; g.beginPath(); g.arc(0, 0, r * 0.4, 0, TAU); g.stroke()
+    g.strokeStyle = alpha(LOOK.inkDark, 0.6); g.lineWidth = r * 0.08; for (const x of [-0.24, 0.24]) { g.beginPath(); g.moveTo(x * r, -r * 0.26); g.lineTo(x * r, r * 0.26); g.stroke() }
+    disc(g, 0, 0, r * 0.12, LOOK.shadow)
+  } else if (kind === 'umbrella') { g.rotate(0.7); g.scale(0.82, 0.95)
     g.fillStyle = LOOK.inkDark; g.beginPath(); g.moveTo(-r * 0.9, -r * 0.1); g.lineTo(r * 0.6, -r * 0.18); g.lineTo(r * 0.6, r * 0.18); g.lineTo(-r * 0.9, r * 0.1); g.closePath(); g.fill(); noShadow(g)
     g.strokeStyle = LOOK.leather; g.lineWidth = r * 0.1; g.beginPath(); g.arc(r * 0.75, r * 0.1, r * 0.15, -Math.PI / 2, Math.PI); g.stroke()
   } else if (kind === 'pass') {
@@ -140,9 +143,9 @@ export const pocketScene = {
     // five places: pips on the flap
     for (let k = 0; k < POCKET.room; k++) disc(g, c.x - 60 * u + k * 30 * u, c.y + 60 * u, 9 * u, k < inn.length ? ink.accent : alpha(LOOK.paper, 0.3))
     // the list pinned on the coat: what must go in, ticked as it does
-    paper(g, c.x + 10 * u, c.y - 180 * u, 170 * u, 130 * u, {rot: 0.05})
-    const need = NEEDED.map((kind, i) => ({kind, ok: inn.filter(x => x.kind === kind).length >= NEEDED.slice(0, i + 1).filter(x => x === kind).length}))
-    need.forEach((n, i) => { const x = c.x - 45 * u + (i % 2) * 80 * u, y = c.y - 212 * u + Math.floor(i / 2) * 60 * u; thing(g, n.kind, x, y, 34 * u, ink, i + 50, 0); if (n.ok) verdictMark(g, x + 20 * u, y + 6 * u, 20 * u, true, ink.accent) })
+    paper(g, c.x + 10 * u, c.y - 152 * u, 170 * u, 186 * u, {rot: 0.05})
+    const need = [...NEEDED, 'token' as PocketKind].map((kind, i) => ({kind, ok: inn.filter(x => x.kind === kind).length >= [...NEEDED, 'token' as PocketKind].slice(0, i + 1).filter(x => x === kind).length}))
+    need.forEach((n, i) => { const x = i === 4 ? c.x + 8 * u : c.x - 45 * u + (i % 2) * 80 * u, y = c.y - 212 * u + Math.floor(i / 2) * 60 * u; thing(g, n.kind, x, y, 34 * u, ink, i + 50, 0); if (n.ok) verdictMark(g, x + 20 * u, y + 6 * u, 20 * u, true, ink.accent) })
     disc(g, c.x + 10 * u, c.y - 240 * u, 7 * u, LOOK.stampRed)
     // the things on the table (the one in his fingers lifted)
     const order = [...s.items].filter(k => !k.in).sort((a, b) => (a.id === s.held ? 1 : 0) - (b.id === s.held ? 1 : 0))

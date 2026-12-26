@@ -255,7 +255,7 @@ export const ROOF_DEF: Act3dDef<RoofS> = {
     const pull = s.phase === 'hang', hold = s.phase === 'line' && s.swap > 0, d = s.t - s.dealAt, shown = b.at !== 'comes' || s.phase === 'line' || s.v - b.v < 9
     if (!shown) return out
     const grabs = s.deal === 'past' && d < 0.9
-    out.push({who: 'big', at: {u: b.u, y: 0, v: b.v}, face: pull ? Math.PI : b.at === 'waits' ? Math.PI : b.at === 'aside' ? (b.u > 0 ? 1.9 : -1.9) : b.at === 'here' ? 0.35 : 0,
+    out.push({who: 'big', at: {u: b.u, y: 0, v: b.v}, face: pull ? Math.PI : b.at === 'waits' ? Math.PI : b.at === 'aside' ? (b.u > 0 ? 1.9 : -1.9) : b.at === 'here' ? /* and at the end he turns to the one who held it */ (s.phase === 'end' && s.out !== 'left' && s.out !== 'lost' ? -0.25 : 0.35) : 0,
       pose: {speed: b.at === 'comes' ? 3.2 : 0, crouch: pull ? 0.55 : 0, lookDown: pull ? 0.7 : s.deal === 'owe' && d < 2.6 ? 0.5 : 0, mood: s.deal === 'word' || (s.phase === 'end' && s.out !== 'left' && s.out !== 'lost') ? 'warm' : 'neutral', grip: 0.8,
         ...(pull ? {reachR: {u: s.u + 0.16, y: Math.max(0, hangY(s) + 1.5), v: s.hangV}} : hold ? {reachR: cableAt(s)} : grabs ? {reachR: {u: s.u, y: 1.2, v: s.v}} : atToll(s) ? {reachR: {u: b.u + 0.1, y: 1.12, v: b.v - 0.55}} : {})}}); return out },
   cam: (s, aspect) => { const tall = aspect < 1, f = flashAt(s)

@@ -1717,7 +1717,10 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
     // nearer than the camera's reach: pulled in along its bearing, scaled so it keeps its size in the eye
     const dx = m.at.x - ctr.x, dz = m.at.z - ctr.z, D = Math.hypot(dx, dz) || 1, R = Math.min(D, SKY_REACH), k = R / D
     const T = new THREE.Group(); T.position.set(ctr.x + dx * k, 0, ctr.z + dz * k); T.scale.setScalar(k); T.name = 'district-skyline-' + m.id
-    const add = (g: THREE.BufferGeometry, mt: THREE.Material, y = 0) => { const o = new THREE.Mesh(x.keep(g), mt); o.position.y = y; o.renderOrder = -1; T.add(o); return o }
+    const add = (g: THREE.BufferGeometry, mt: THREE.Material, y = 0) => { const o = new THREE.Mesh(x.keep(g), mt); o.position.y = y; o.renderOrder = -1; T.add(o)
+      // it takes no fog, so it takes the hour from the air itself: at night it is a dark shape on the sky (a noon-white tower hung over a car park at midnight, 26.12.2026)
+      if (mt instanceof THREE.MeshStandardMaterial) { const day = mt.color.clone(), glow = mt.emissiveIntensity; o.onBeforeRender = (_r, sc) => { const air = (sc as THREE.Scene).fog?.color; if (!air) return; const dark = 1 - THREE.MathUtils.smoothstep(air.r * 0.3 + air.g * 0.6 + air.b * 0.1, 0.03, 0.25); mt.color.copy(day).lerp(air, dark * 0.8); mt.emissiveIntensity = glow * (1 - dark * 0.92) } }
+      return o }
     // a hill as a turned profile: wide skirts, a steep crown, green below and bare rock above (vertex colours, hazed)
     const hill = (radius: number, h: number, c: string, top: string | null, steep = 0.5) => {
       const prof = [[1, 0], [0.78, 0.16], [0.55, 0.42 - steep * 0.1], [0.32, 0.7], [0.14, 0.92], [0.04, 1], [0, 1]].map(([u, v]) => new THREE.Vector2(u! * radius, v! * h))

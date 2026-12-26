@@ -343,14 +343,14 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   // it goes, with everybody in the windows; or the one it left stands in the bay
   if (s.kind === 'bus') return good && (s as BusS).late === 'on' ? [shot(7, [v3(DOOR.u + 1.45, 1.45, -3.0), v3(DOOR.u + 1.23, 1.3, 0.2), 48], [v3(DOOR.u + 0.9, 1.6, -4.0), v3(DOOR.u + 1.2, 1.45, 0.3), 50])] : [shot(8, [v3(DOOR.u - 2.4, 1.3, -2.6), v3(DOOR.u + 0.4, 1.1, 0.5), 46], good ? [v3(DOOR.u - 3.0, 2.2, -4.4), v3(DOOR.u + 0.5, 0.9, 0.6), 50] : [v3(DOOR.u - 1.6, 1.5, -2.2), v3(DOOR.u + 0.5, 1.0, 0.7), 40])]
   // up and away from him until every window is in it; or round to his face, with nobody behind him
-  if (s.kind === 'roof') { const at = (u: number, y: number, v: number) => v3(hero.u + u, y, hero.v + v); return good && (s as RoofS).out !== 'left' ? [shot(8, [at(0.9, 1.5, -2.7), at(-0.1, 1.7, 4), 48], [at(0.3, 3.7, -7.2), at(0, 1.9, 9), 54])] : [shot(8, [at(1.0, 1.2, 2.5), at(-0.1, 1.05, 0), 44], [at(1.7, 2.6, 4.2), at(0, 0.8, -1), 48])] }
+  if (s.kind === 'roof') { const at = (u: number, y: number, v: number) => v3(hero.u + u, y, hero.v + v); return good && (s as RoofS).out !== 'left' ? /* what they did it for, and then who did it */ [shot(3.2, [at(0.9, 1.5, -2.7), at(-0.1, 1.7, 4), 48], [at(0.6, 2.2, -4.2), at(0, 1.8, 7), 50]), shot(8, [at(0.1, 1.5, 2.9), at(0.32, 1.02, 0), 44], [at(0.45, 1.42, 2.5), at(0.32, 1.06, 0), 44])] : [shot(8, [at(1.0, 1.2, 2.5), at(-0.1, 1.05, 0), 44], [at(1.7, 2.6, 4.2), at(0, 0.8, -1), 48])] }
   if (s.kind === 'capo') return good ? [shot(2.4, [v3(0.6, 2.1, 2.6), v3(0, 1.98, 0.4), 34], [v3(0.4, 2.15, 2.4), v3(0, 2.0, 0.4), 30]), shot(6, [v3(0.8, 2.7, -2.4), v3(0, 3, 7), 52], [v3(-0.6, 4.4, -7.5), v3(0, 3.2, 8), 56])] : [shot(8, [v3(-0.9, 2.5, -2.2), v3(0, 2.2, 3), 46], [v3(-1.5, 2.9, -5), v3(0, 1.8, 4), 48])]
   // the banner and the end are the picture: away and up, so all of it is in
   if (s.kind === 'chant' && !(s as ChantS).lead) return [shot(8, [v3(0.4, 3, 2.4), v3(0, 2.9, 6), 48], good ? [v3(-1.4, 4.2, -3.4), v3(0, 3.1, 8), 54] : [v3(-0.8, 2.9, 0.8), v3(0, 2.8, 6), 48])]
   // nobody came in: one boy sings it alone, with a whole end behind him that looks
   if (s.kind === 'chant' && !good && !allUp(s as ChantS)) return [shot(8, [at(0.2, 1.7, -2.4), at(1.0, 1.4, 1.4), 46], [at(2.3, 1.55, -0.9), at(1.35, 1.45, 1.1), 36])]
   if (s.kind === 'rope' || s.kind === 'chant') return good
-    ? [shot(8, s.kind === 'rope' ? [at(0.3, 2.9, -3.2), at(0, 2.3, 5), 52] : [at(0.6, 1.15, -3.0), at(0.1, 1.7, 3), 50], s.kind === 'rope' ? [at(-0.5, 4.2, -7.5), at(0, 2.7, 9), 56] : [at(-0.5, 1.3, -3.9), at(0.05, 1.75, 3), 52])]
+    ? [shot(8, s.kind === 'rope' ? /* all of it over the whole end, above the card (it was three metres of cloth and a boy's back, 26.12.2026) */ [at(0.5, 3.6, -7.5), at(0, 0.5, 8), 58] : [at(0.6, 1.15, -3.0), at(0.1, 1.7, 3), 50], s.kind === 'rope' ? [at(-0.4, 4.2, -11), at(0, 0.2, 9), 58] : [at(-0.5, 1.3, -3.9), at(0.05, 1.75, 3), 52])]
     : [shot(8, [at(-1.1, 1.75, -2.2), at(0, 1.4, 2), 46], [at(-1.7, 1.9, -4.6), at(0, 1.5, 4), 46])]
   // the crates hide his face: from the side, the stack still standing and the stall behind it
   if (s.kind === 'carry' && good) return [shot(7, [at(2.5, 1.35, -1.9), at(-0.2, 1.4, 0.5), 50], [at(3, 1.55, -0.4), at(-0.2, 1.45, 0.6), 50])]
