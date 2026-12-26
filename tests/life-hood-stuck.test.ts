@@ -9,7 +9,7 @@ import {loadClub} from '@/lib/clubs/resolver'
 import {clubLife} from '@/lib/clubs/life/pack'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {storyLevel} from '@/lib/life/hood/story/play'
-import {acceptJob, startHood} from '@/lib/life/hood/run'
+import {acceptJob, startHood, stepHood} from '@/lib/life/hood/run'
 import {MISSIONS, missionById} from '@/lib/life/hood/story'
 import {gameAfterTalk, wayAct, wordAct} from '@/lib/life/hood/story/way-acts'
 import {initialShell, reduce, type Screen} from '@/lib/life/hood/shell'
@@ -48,6 +48,14 @@ describe('a way that starts with a word opens its game when the word is said at 
     expect(owed).toBeGreaterThan(50)
     expect(unopened).toEqual([])
   }, 300_000)
+  it('a step’s words are said by the one they were written for, whoever stands nearer (seen 25.12.2026: Dad saying the mate’s line at the door)', async () => {
+    const sl = await slOf('panathinaikos'), plan = sl.plans['wrong-shirt/inside-out']!, run = startHood(sl.level), all = sl.level.hood!.people, mate = all.find(p => p.id === 'mate')!, dad = all.find(p => p.id === 'dad')!
+    const at = [mate.x, mate.z, dad.x, dad.z] as const, far = {x: mate.x + 60, z: mate.z}
+    run.sim.x = far.x; run.sim.z = far.z; expect(acceptJob(run, 'wrong-shirt', plan.job).some(e => e.k === 'say')).toBe(false)
+    const st = run.level.steps[run.sim.step]!; run.sim.x = st.x; run.sim.z = st.z; dad.x = st.x + 0.2; dad.z = st.z; mate.x = st.x + 1.6; mate.z = st.z
+    const said = stepHood(run, {x: 0, z: 0, sprint: false, act: true}).filter(e => e.k === 'say'); [mate.x, mate.z, dad.x, dad.z] = at
+    expect(said).toEqual([{k: 'say', who: 'mate', key: 'story.s.wrong-shirt.inside-out'}])
+  }, 120_000)
   it('the host hands the word said at accept to the end of the talk, and the end of the talk opens it through wordAct', () => {
     expect(host).toMatch(/if \(a\.said\) \{[^\n]*\n[^\n]*\n\s*sayRef\.current = said \}/)
     expect(host).toMatch(/a = gameAfterTalk\(missionById\(mid!\) \?\? null, ap, say\); if \(a\) callFor\(a, mid!\)/) // it is asked for, and his yes opens it (rule life-the-story-calls)
@@ -110,10 +118,11 @@ describe('every card has a way on', () => {
     expect(host).toMatch(/onClose=\{\(\) => \{ setCloudFork\(null\); cloudHold\.current = false \}\} closeLabel=\{w\('hood\.fork\.later'\)\}/)
   })
   it('the street that cannot open offers Try again and Leave, in words', () => {
-    const err = host.slice(host.indexOf("role=\"alertdialog\" aria-label={w('hood.boot.err')}"))
-    expect(err).toMatch(/hood-boot-retry">\{w\('hood\.boot\.retry'\)\}/)
+    // (Sorry.tsx since 26.12.2026: the way back opens the page anew)
+    const err = readFileSync('components/clubs/life/hood/Sorry.tsx', 'utf8'); expect(host).toMatch(/<Sorry w=\{w\} why=\{error \? 'err'/)
+    expect(err).toMatch(/life="hood-sorry-go">[^\n]*w\('hood\.sorry\.go'\)/)
     expect(err).toMatch(/hood-boot-leave">\{w\('hood\.boot\.leave'\)\}/)
-    for (const lang of ['he', 'el']) { const j = JSON.parse(readFileSync(`lib/life/hood/i18n/${lang}.json`, 'utf8')) as Record<string, string>; expect(j['hood.boot.retry'], lang).toBeTruthy(); expect(j['hood.boot.leave'], lang).toBeTruthy() }
+    for (const lang of ['he', 'el']) { const j = JSON.parse(readFileSync(`lib/life/hood/i18n/${lang}.json`, 'utf8')) as Record<string, string>; expect(j['hood.sorry.go'], lang).toBeTruthy(); expect(j['hood.boot.leave'], lang).toBeTruthy() }
   })
 })
 

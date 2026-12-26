@@ -44,8 +44,7 @@ import type {RideS} from '@/lib/life/hood/acts3d/drive'
 import type {BusS} from '@/lib/life/hood/acts3d/bus'
 import type {RoofS} from '@/lib/life/hood/acts3d/roof'
 import {plugOf} from '@/lib/life/hood/acts3d/plugs'
-import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
-import {hud3d, stat3d, story3d, streak3d} from '@/lib/life/hood/acts3d/shell3d'
+import {hud3d, stat3d, story3d, streak3d, wordOf} from '@/lib/life/hood/acts3d/shell3d'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {airOf, entryFilm as entryFilmOf, exitOf, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
 import {sfx} from '@/lib/life/hood/sfx'
@@ -224,7 +223,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const how = s.kind === 'sneak' ? 'sneak.' + (s as SneakS).job : s.kind === 'convoy' ? 'convoy.' + ((s as ConvoyS).market ? 'market' : 'parade') : s.kind === 'march' ? 'march.' + (s as MarchS).way : s.kind
   // the one the end asked leads it; everybody else starts it from his row, under its own name (story/call.ts)
   const leads = s.kind === 'chant' && (s as ChantS).lead
-  const own = (key: string) => (v && `${key}.${v}` in ACTS3D_WORDS ? `${key}.${v}` : key)
+  const own = (key: string) => wordOf(key, v)
   // (`said` is handed the words, or nothing but the keys: the shell draws what the line it really says names)
   const said = (w: W) => { const sw: W = (key, extra) => { const at = key === introGoalKey(act) ? `story.act3d.do.${act}` : key; return own(at) !== at ? w(own(at), extra) : named(key, extra) }
     const named: W = (key, extra) => leads && key === `story.act.${act}.title` ? w(`story.act.${act}.lead.title`) : leads && key === introGoalKey(act) ? w(`story.act.${act}.lead.do`) : key === 'story.act.' + act + '.how' ? w('story.act3d.how.' + how) : s.kind === 'run' && key === 'story.act.' + act + '.title' ? w('story.act3d.title.run') : key === introGoalKey(act) ? w(`story.act3d.do.${act}${VARIANT[how] ? '.' + VARIANT[how] : ''}`) : key === 'story.act.shell.kicker' ? w('story.act3d.ui.kicker') : (key === `story.act.${act}.title` || key === `story.act.${act}.cut.2`) && VARIANT[how] ? w(`${key}.${VARIANT[how]}`) : w(key, extra)

@@ -168,6 +168,8 @@ export function anchorFor(kind: Kind, at: {x: number; z: number}, st: StreetShap
   return {x, z, yaw: side > 0 ? Math.PI / 2 : -Math.PI / 2}
 }
 
+/** how near a street must be to be taken before the open ground he stands on, metres */
+const NEAR_WAY = 24
 /**
  * The real district (owner's screenshot 18.12.2026: "the mini-games don't work" — the yard opened on an empty dark
  * picture): the straight street's numbers above put the act hundreds of metres from him, in the void. In a district the
@@ -190,7 +192,8 @@ export function anchorInCity(kind: Kind, at: {x: number; z: number}, open: (x: n
   // the nearest mark with the whole way open; failing one, the longest way there is, a near one before a far one
   let best = {x: at.x, z: at.z, yaw: streetYaw ?? 0, score: -Infinity}
   // a run is run along a street: a mark on a way before any open square (it went through a building site's pillars, 23.12.2026)
-  if (kind === 'run' || kind === 'carry') marks.sort((a, b) => Number(a.yaws.length > 2) - Number(b.yaws.length > 2) || a.d - b.d)
+  // but only a way near him: open ground at his feet comes before a street round the block (41 m from the Athens court, 25.12.2026)
+  if (kind === 'run' || kind === 'carry') { const rank = (m: {d: number; yaws: number[]}) => (m.yaws.length > 2 ? 1 : m.d <= NEAR_WAY ? 0 : 2); marks.sort((a, b) => rank(a) - rank(b) || a.d - b.d) }
   for (const m of marks) for (const yaw of m.yaws) {
     const n = clear(m.x, m.z, yaw); if (n >= need) return {x: m.x, z: m.z, yaw}
     const score = n - m.d * 0.15; if (score > best.score) best = {x: m.x, z: m.z, yaw, score}

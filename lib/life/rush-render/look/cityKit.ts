@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {BAY, STOREY, baysOf, coatAge, coatOf, fitsKit, frontPieces, roofPieces, sheetOf, storeysOf, type FrontTown, type FrontWall, type Put} from './cityFronts'
 import {SHADOW_LAYER} from './kit'
-import {onPhone} from './diet'
+import {readsPacked} from './diet'
 import {packedPicture} from './packed'
 
 /**
@@ -180,7 +180,7 @@ export function cityGround(m: THREE.MeshStandardMaterial, name: 'pave' | 'road',
   // the hour of the day (look/daylight.ts) paints the ground over its first colour, and may have done so before the picture
   // came: the new colour is left where it reads it, and what it has painted until now is turned by the same measure
   const pale = () => { m.color.r *= to.r / Math.max(1e-4, was.r); m.color.g *= to.g / Math.max(1e-4, was.g); m.color.b *= to.b / Math.max(1e-4, was.b); m.userData.groundCol = to }
-  if (onPhone()) {
+  if (readsPacked()) {
     // a phone's are packed for its card (look/packed.ts): they join the ground when they are there, and it is plain until then
     const put = (k: 'map' | 'normalMap', n: string, srgb: boolean) => void packedPicture(`${DIR}${name}-${n}.ktx2`).then(x => { o.keep(x); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; x.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.repeat.set(...(o.times ?? [o.unit / metres, o.unit / metres])); m[k] = x; if (srgb) pale(); m.needsUpdate = true }, () => { if (typeof document === 'undefined') return; m[k] = t(n, srgb); if (srgb) pale(); m.needsUpdate = true })
     put('map', 'col', true); put('normalMap', 'nr', false)
@@ -202,7 +202,7 @@ async function fetchPack(lite: boolean): Promise<Pack | null> {
   if (typeof window === 'undefined') return null
   const tl = new THREE.TextureLoader(), T = lite ? 'm' : 'd'
 // a phone reads the walls and the leaves packed for its card, at the desk's own sharpness (scripts/life/studio/phone-pictures.mjs)
-  const phone = onPhone()
+  const phone = readsPacked()
   const tex = (n: string, srgb: boolean, repeat: boolean) => (phone && /-[md]$/.test(n) ? packedPicture(`${DIR}${n.replace(/-[md]$/, '')}.ktx2`).catch(() => tl.loadAsync(`${DIR}${n}.webp`)) : tl.loadAsync(`${DIR}${n}.webp`)).then(t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = lite ? 4 : 8; return t })
   const names = [['kWallA', `wall-a-col-${T}`, true, true], ['kWallAn', `wall-a-nr-${T}`, false, true], ['kWallB', `wall-b-col-${T}`, true, true], ['kWallBn', `wall-b-nr-${T}`, false, true], ['kTrim', `trim-col-${T}`, true, false], ['kTrimN', `trim-nr-${T}`, false, false], ['kAo', 'kit-ao', false, false], ['kFar', 'far-col', true, false], ['kMask', 'far-mask', false, false], ['leaf', `leaf-col-${T}`, true, false]] as const
   const [g, info, ...ts] = await Promise.all([new GLTFLoader().loadAsync(`${DIR}kit.glb`), fetch(`${DIR}kit.json`).then(r => r.json() as Promise<Info>), ...names.map(n => tex(n[1], n[2], n[3]))])

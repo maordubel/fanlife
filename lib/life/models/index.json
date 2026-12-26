@@ -4688,6 +4688,7 @@
     "lib/life/hood/petMind.ts",
     "lib/life/hood/story/drama/players.ts",
     "lib/life/hood/story/grownup.ts",
+    "lib/life/hood/story/half-scarf.ts",
     "lib/life/hood/story/narrator.ts",
     "lib/life/hood/story/script/bio.ts",
     "lib/life/hood/story/stages.ts",
@@ -5893,6 +5894,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
+    "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/hallBowl.ts"
    ]
   },
@@ -5928,6 +5930,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
+    "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/hallBowl.ts"
    ]
   },
@@ -10782,6 +10785,7 @@
     "lib/life/hood/story/fresh-act.ts",
     "lib/life/hood/story/givers.ts",
     "lib/life/hood/story/grownup.ts",
+    "lib/life/hood/story/half-scarf.ts",
     "lib/life/hood/story/heist.ts",
     "lib/life/hood/story/night.ts",
     "lib/life/hood/story/pace.ts",
@@ -12265,7 +12269,9 @@
     1.82
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/seatsRound.ts"
+   ]
   },
   {
    "id": "studio/street/set-domino",
@@ -12293,7 +12299,9 @@
     2.24
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/seatsRound.ts"
+   ]
   },
   {
    "id": "studio/street/set-garage",
@@ -12495,7 +12503,9 @@
     0.66
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/look/seatsRound.ts"
+   ]
   },
   {
    "id": "studio/street/set-tyres",

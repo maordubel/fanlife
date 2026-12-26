@@ -2,8 +2,9 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {SHADOW_LAYER} from './kit'
-import {onPhone} from './diet'
+import {readsPacked} from './diet'
 import {loadForDevice} from './packed'
+import {onceDrawn} from './props'
 
 /**
  * LIFE · the street's detailed things (cars, bicycles, bins, benches), each drawn at the detail its own distance earns.
@@ -62,7 +63,7 @@ async function fetchModel(path: string, phone = false): Promise<Raw | null> {
   } catch { return null }
 }
 /** one download a model for the whole visit (the device does not change in it); never rejects */
-export function loadModel(path: string, phone = onPhone()): Promise<Raw | null> {
+export function loadModel(path: string, phone = readsPacked()): Promise<Raw | null> {
   let p = CACHE.get(path); if (p) return p
   // a dropped file is asked for once more, and one that never came is forgotten: the next ask fetches again
   p = LOAD(path, phone).catch(() => null).then(r => r || typeof window === 'undefined' ? r : new Promise<void>(d => setTimeout(d, 1500)).then(() => LOAD(path, phone).catch(() => null)))
@@ -86,6 +87,8 @@ export type Field = {
   /** an act is staged here: nothing of this field stands where this says true (null: everything stands) */
   clear(gone: ((x: number, z: number) => boolean) | null): void
   update(cam: THREE.Camera, force?: boolean): void
+  /** said once, when a thing of this kind is really on the picture (its material ready, not only its file arrived) */
+  whenDrawn(kind: string, then: () => void): void
   /** what is on the lens now: item, level, distance (the plates and the lamps follow it) */
   readonly seen: readonly {item: Item; level: number; d: number}[]
   readonly tris: number
@@ -94,7 +97,7 @@ export type Field = {
 export function createField(o: FieldOptions, keep: Keep): Field {
   const group = new THREE.Group(); group.name = o.name; group.matrixAutoUpdate = false; group.userData.noMirror = true
   const models = new Map<string, Model>(), still: Item[][] = [], moving: Item[] = [], seen: {item: Item; level: number; d: number}[] = []
-  const pools = new Map<string, THREE.InstancedMesh>()
+  const pools = new Map<string, THREE.InstancedMesh>(), waits = new Map<string, () => void>()
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), WHITE = new THREE.Color('#ffffff')
   const fr = new THREE.Frustum(), ball = new THREE.Sphere(), eye = new THREE.Vector3(), was = new THREE.Matrix4()
   group.userData.standing = () => still.flat()
@@ -106,7 +109,9 @@ export function createField(o: FieldOptions, keep: Keep): Field {
     if (tint) im.setColorAt(0, WHITE)
     im.frustumCulled = false; im.receiveShadow = true; im.castShadow = false; im.name = `${o.name}:${key}`; im.count = 0
     if (had) { group.remove(had) }
-    pools.set(key, im); group.add(im); return im
+    pools.set(key, im); group.add(im)
+    const kind = key.slice(0, key.lastIndexOf(':')), told = waits.get(kind); if (told && !key.endsWith(':shade')) onceDrawn([im], () => { if (waits.delete(kind)) told() })
+    return im
   }
   const at = (it: Item) => M.compose(P.set(it.x, it.y ?? 0, it.z), Q.setFromAxisAngle(UP, it.ry ?? 0), S.setScalar(it.s ?? 1))
   const blob = o.contact ? contactMaterial(keep) : null, flat = o.contact ? keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)) : null
@@ -153,6 +158,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
   }
   return {
     clear: gone => { cleared = gone; dirty = true },
+    whenDrawn(kind, then) { const had = waits.get(kind); waits.set(kind, had ? () => { had(); then() } : then) },
     group, moving, seen, get tris() { return tris },
     add(m) { models.set(m.id, m); dirty = true }, has: k => models.has(k),
     put(items) { const l = [...items]; still.push(l); dirty = true; return () => { const i = still.indexOf(l); if (i >= 0) still.splice(i, 1); dirty = true } },

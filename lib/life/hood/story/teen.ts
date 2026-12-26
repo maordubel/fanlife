@@ -11,6 +11,7 @@
  * `arc-words.ts`. Sources per mission: `docs/life/LIFE-FULL-ARC-2026-11-24.md`.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
+import {HALF_SCARF_TEEN} from './half-scarf'
 import {withRoad} from './heist'
 
 const talk = (who: Extract<StoryStep, {do: 'talk'}>['who'], say: string): StoryStep => ({do: 'talk', who, say})
@@ -192,6 +193,7 @@ export const TEEN_SPINE: readonly (readonly string[])[] = [
 
 const side = {stage: 'teen', kind: 'side', template: null, episode: null, complication: null, day: 'any'} as const
 export const TEEN_SIDES: Mission[] = [
+  ...HALF_SCARF_TEEN,
   // the gang's three (the owner's screenplay, season 2): the one first at the gate, the one who remembers every result, the one who holds the group after a loss
   {...side, id: 'gang-gate', age: 13, giver: 'mate', place: 'corner', approaches: [a('run-with-him', [go('corner'), go('ground')], [{rep: 1}, {flag: 'story:gang', v: 'gate'}]), a('hold-the-place', [get('home', 'scarf'), go('ground')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'gate'}])], converge: talk('mate', 'story.s.gang-gate.after'), aftermath: []},
   {...side, id: 'gang-results', age: 14, giver: 'mate', place: 'school', approaches: [a('test-him', [go('school'), talk('mate', 'story.s.gang-results.test')], [{rep: 1}, {flag: 'story:gang', v: 'results'}]), a('the-notebook', [get('kiosk', 'paper'), go('school')], [{bond: 'mate', n: 1}, {flag: 'story:gang', v: 'results'}])], converge: talk('mate', 'story.s.gang-results.after'), aftermath: []},

@@ -31,6 +31,8 @@ export type SceneFacts = {
   day: 'any' | 'matchday'
   /** a mission's kind (the hour depends on it); a conversation is 'side' */
   missionKind?: 'main' | 'side' | 'standing'
+  /** its own hour, when the mission has one */
+  hour?: number
   /** the chapter's music mood (script chapters) */
   mood?: 'slow' | 'fast' | null
   /** the lines' own moods (dramas) */
@@ -102,7 +104,7 @@ const PART: Readonly<Record<DayPart, string>> = {night: 'night', dawn: 'dawn', m
 const H = (h: number, m = 0) => h * 60 + m
 
 /** the hour a scene is set at: a mission's own (`missionStart`); a conversation at its place's hour */
-export const sceneClock = (f: Pick<SceneFacts, 'day' | 'place' | 'missionKind'>): number => missionStart({day: f.day, place: f.place, kind: f.missionKind ?? 'side'})
+export const sceneClock = (f: Pick<SceneFacts, 'day' | 'place' | 'missionKind' | 'hour'>): number => missionStart({day: f.day, place: f.place, kind: f.missionKind ?? 'side', hour: f.hour})
 
 /** a line in quotation marks, unless it is already one whole quotation */
 export const q = (t: string): string => (/^“[^“]*$/.test(t) ? (t.endsWith('”') ? t : `${t}”`) : `“${t}”`)

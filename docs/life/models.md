@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-409 models. 91 of them are named by no file of the game's code: the first place to look for something new.
+409 models. 88 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -57,7 +57,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
 | `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +13 |
 | `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +2 |
-| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +31 |
+| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +32 |
 | `assets/jersey/12-arms` | shirt, jersey, kit, arms | any | every club | 8260 | 100 |  | **not named in code** |
 | `assets/jersey/12-crew` | shirt, jersey, kit, crew | any | every club | 48383 | 435 |  | **not named in code** |
 | `assets/jersey/12-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 13826 | 155 |  | **not named in code** |
@@ -178,15 +178,15 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/scarves` | scarf, supporters, stall, matchday | any | every club | 6000 | 649 | 1.22 · 1.52 · 0.45 | HoodHost, bus, types +9 |
 | `studio/street/scooter` | scooter, wheels, parade, pavement | any | every club | 12000 | 840 | 0.76 · 1.08 · 1.77 | HoodHost, journey, studio +5 |
 | `studio/street/set-build` | building work, alley, obstacle | any | every club | 13998 | 1064 | 3.86 · 0.69 · 2.19 | things |
-| `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | **not named in code** |
-| `studio/street/set-domino` | table, café, old men | any | every club | 17000 | 756 | 2.26 · 0.82 · 2.24 | **not named in code** |
+| `studio/street/set-cafe` | café, table, supporters, royal rumble | any | every club | 8843 | 661 | 0.67 · 0.86 · 1.82 | seatsRound |
+| `studio/street/set-domino` | table, café, old men | any | every club | 17000 | 756 | 2.26 · 0.82 · 2.24 | seatsRound |
 | `studio/street/set-garage` | garage, tyres, alley | any | every club | 12999 | 772 | 3.64 · 1.03 · 2.37 | district |
 | `studio/street/set-goal` | street football, school bags, ball, crate | any | every club | 7998 | 842 | 3.27 · 0.37 · 1.64 | **not named in code** |
 | `studio/street/set-home` | balcony, home, pavement | any | every club | 16000 | 887 | 2.49 · 1.35 · 0.85 | **not named in code** |
 | `studio/street/set-market` | market, stall, fruit, carry | any | every club | 18999 | 1025 | 3.1 · 2.4 · 2.58 | things |
 | `studio/street/set-rings` | café, table, alley | any | every club | 16998 | 1023 | 1.5 · 1.19 · 0.56 | **not named in code** |
 | `studio/street/set-school` | school, bags | any | every club | 8999 | 858 | 2.55 · 0.78 · 0.77 | **not named in code** |
-| `studio/street/set-tavli` | backgammon, café, table, old men | any | every club | 14999 | 700 | 1.93 · 0.86 · 0.66 | **not named in code** |
+| `studio/street/set-tavli` | backgammon, café, table, old men | any | every club | 14999 | 700 | 1.93 · 0.86 · 0.66 | seatsRound |
 | `studio/street/set-tyres` | tyres, garage, alley, obstacle | any | every club | 8999 | 685 | 1.22 · 0.71 · 1.04 | **not named in code** |
 | `vehicles/props` | lamp, kiosk, bus stop, shelter | any | every club | 517 | 27 | 3.1 · 7.07 · 4.55 | kit, kitDress, stage |
 
@@ -200,8 +200,8 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `products/leah-bottle` | bottle, soft drink, drink, kiosk, bench, LEAH | 1978– | every club | 1964 | 61 | 0.07 · 0.19 · 0.07 | products, hallBowl |
 | `products/leah-crate` | crate, bottles, soft drink, kiosk, bench, carry, LEAH | 1978– | every club | 2272 | 111 | 0.4 · 0.2 · 0.3 | products |
 | `products/lucky-box` | shirt, box, gift, superstition, LUCKY | 1978– | every club | 12 | 10 | 0.26 · 0.34 · 0.04 | products |
-| `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, hallBowl |
-| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, hallBowl |
+| `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, district, hallBowl |
+| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, district, hallBowl |
 | `products/sunny-crate` | crate, bottles, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 1408 | 80 | 0.4 · 0.24 · 0.3 | products |
 | `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress |
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
@@ -351,7 +351,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/way-leo` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5856 | 137 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-new` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5492 | 129 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-old` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 7740 | 172 | 8.1 · 6.48 · 11.72 | roomKit |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +188 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +189 |
 
 ## Grounds
 

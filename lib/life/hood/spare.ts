@@ -28,7 +28,7 @@ export const SPARE_MS = 7 * 86_400_000
 
 /** what the picture weighs on a phone, by date: raise it when a round makes the picture lighter. A death or a ceiling written
  *  under another weight says nothing about this one (22.12.2026: the page the old weight killed left the new one on light) */
-export const WEIGHT = '2026-12-25b' // (b: the map draws only the city it shows, the street rests under it, the opening compiles by the handful. a: the card holds only what is round him, look/cold.ts: about half the pictures at the opening and a third after a walk. The letter counts a day's rounds)
+export const WEIGHT = '2026-12-26' // (each picture as large on the card as it is seen, under one ceiling in megabytes, look/stream.ts: 342 MB became 262 on a street of Tel Aviv, 367 became 272 in Athens. 25.12, b: the map draws only the city it shows, the street rests under it, the opening compiles by the handful. a: the card holds only what is round him, look/cold.ts: about half the pictures at the opening and a third after a walk. The letter counts a day's rounds)
 
 type Mark = {rung: Rung; at: number; tab: string; /** the weight it was written under */ w?: string}
 const read = (s: Store | null, k: string): Mark | null => {
@@ -56,6 +56,8 @@ export function markUp(store: Store | null, on: Rung | null, tab: string, now = 
   if (on) return write(store, upKey, {rung: on, at: now, tab})
   if (read(store, upKey)?.tab === tab) write(store, upKey, null)
 }
+/** this window's own page was closed under him, whatever weight it had: read before the game is fetched (HoodDoor) */
+export const killedHere = (store: Store | null, tab: string): boolean => !!tab && read(store, upKey)?.tab === tab
 /** the rung a page was killed under: this window's own mark, or one no living window beats any more */
 function diedOn(store: Store | null, tab: string, now: number, coarse: boolean, any = false): Rung | null {
   const m = read(store, upKey), stale = coarse ? STALE_PHONE_MS : STALE_MS

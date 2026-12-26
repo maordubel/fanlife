@@ -4,7 +4,7 @@
  * choice is handed to the club's game (`/clubs/<id>/life`) once, in the current window, and carried out there.
  */
 export type EntryClub = {id: string; name: string; primary: string; on: string; crest: string | null; place: string; born: number | null}
-export type EntryHandoff = {club: string; go: 'new' | 'continue'; name?: string; at: number}
+export type EntryHandoff = {club: string; go: 'new' | 'continue'; name?: string; at: number; /** nobody chose it: the page before this one was killed while he played */ crashed?: boolean}
 
 // Same-document Next navigation only. A reload or duplicate tab cannot inherit a pending choice.
 type EntryWindow = Window & {lifeChoice?: EntryHandoff}

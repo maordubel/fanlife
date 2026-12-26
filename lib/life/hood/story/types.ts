@@ -72,6 +72,8 @@ export type Mission = {
   place: PlaceId
   /** a matchday mission waits for the end of the week; anything else is open on any day */
   day: 'any' | 'matchday'
+  /** minutes of the day it begins at, when its scene has an hour of its own (none: its place's, `daylight.ts → missionStart`) */
+  hour?: number
   needs?: Cond
   approaches: Approach[]
   /** main missions always have one; a side job may have none */
@@ -99,6 +101,9 @@ export type Mission = {
   shared?: readonly string[]
   /** the turn speaks of the mission's game: it is asked once that game has been played (or refused), never before it */
   turnAfterGame?: true
+  /** with `turnAfterGame`: the turn is said where the mission ends (at the kitchen door, on the emptied steps), so it is asked there, on
+   *  his last step, and never beside the friend he played with on the way */
+  turnAtEnd?: true
   /** the turn is said at the last whistle: it is asked when the match is over, before the end, and never on the road there */
   turnAtWhistle?: true
   /** the oldest he can be when it is still offered: its words are said to a child (none: it never closes) */

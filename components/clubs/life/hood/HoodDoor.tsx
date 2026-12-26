@@ -6,7 +6,9 @@
  */
 import {useEffect, useRef, useState} from 'react'
 import {keepFresh} from '@/lib/life/hood/fresh'
-import {takeEntry, type EntryHandoff} from '@/lib/life/entry'
+import {peekSave, takeEntry, type EntryHandoff} from '@/lib/life/entry'
+import {seesBack} from '@/lib/life/hood/comeBack'
+import {killedHere, sessionOf, upKey} from '@/lib/life/hood/spare'
 import dynamic from 'next/dynamic'
 import type {HoodHostProps} from './HoodHost'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -22,7 +24,11 @@ export function HoodDoor(props: Pick<HoodHostProps, 'club' | 'quality' | 'mark' 
     if (props.rehearsal || checked.current) return
     checked.current = true
     const choice = takeEntry(props.club.id)
-    if (!choice) { window.location.replace('/life'); return }
+    // the phone closed the page while he played and the browser opened it again: he is never sent to the front door for it
+    if (!choice) { let store: Storage | null = null; try { store = window.localStorage } catch { /* nothing to go back to */ }
+      const here = sessionOf(), club = props.club.id
+      if (peekSave(store, club) && (seesBack(here, club) || killedHere(store, here?.getItem(upKey) ?? ''))) { setEntry({club, go: 'continue', at: Date.now(), crashed: true}); return }
+      window.location.replace('/life'); return }
     setEntry(choice)
   }, [props.club.id, props.rehearsal])
   useEffect(() => {

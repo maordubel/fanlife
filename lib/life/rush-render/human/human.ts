@@ -361,7 +361,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
   // what an idle holds (hood/streetWear.ts HOLDS): a mobile, a folded paper, a camera, the mate's ball — shared by everybody
   const props = {
     geo: {phone: keep(new THREE.BoxGeometry(0.058, 0.118, 0.016)), paper: keep(new THREE.BoxGeometry(0.29, 0.21, 0.008)), camera: keep(new THREE.BoxGeometry(0.13, 0.085, 0.075)), ball: keep(new THREE.IcosahedronGeometry(0.11, 1)), cig: keep(cigarette()), bottle: keep(beerBottle())},
-    mat: {phone: keep(new THREE.MeshStandardMaterial({color: '#2a2d33', roughness: 0.45})), paper: keep(new THREE.MeshStandardMaterial({color: '#e4ddcc', roughness: 0.95})), camera: keep(new THREE.MeshStandardMaterial({color: '#26262a', roughness: 0.55})), ball: keep(new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: 0.7})), cig: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.9})), bottle: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.22}))},
+    mat: {phone: keep(new THREE.MeshStandardMaterial({color: '#2a2d33', roughness: 0.45})), paper: keep(new THREE.MeshStandardMaterial({color: '#efe8d8', map: keep(newsprint()), roughness: 0.95})), camera: keep(new THREE.MeshStandardMaterial({color: '#26262a', roughness: 0.55})), ball: keep(new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: 0.7})), cig: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.9})), bottle: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.22}))},
     basket: keep(new THREE.MeshStandardMaterial({color: '#b5602c', roughness: 0.82})),
     smoke: keep(new THREE.SpriteMaterial({map: typeof document === 'undefined' ? null : keep(puff()), color: '#dfe2e6', transparent: true, opacity: 0.55, depthWrite: false})),
   }
@@ -966,6 +966,17 @@ const LIP_Q = new THREE.Quaternion()
 /** a cigarette: 9 cm, its filter toward −y and its ember at +y; a little thicker than life, so it reads across a street */
 function cigarette(): THREE.BufferGeometry {
   return paintedParts([[new THREE.CylinderGeometry(0.0055, 0.0055, 0.062, 7).translate(0, 0.008, 0), '#f1efe9'], [new THREE.CylinderGeometry(0.0057, 0.0057, 0.026, 7).translate(0, -0.036, 0), '#c98a55'], [new THREE.SphereGeometry(0.0062, 7, 5).translate(0, 0.04, 0), '#ff6a2a']])
+}
+/** a folded newspaper's front page: a masthead, a picture and columns, so that what is in the hands reads as a newspaper and
+ *  not as a blank board (owner, 25.12.2026). No words: at this size they would be a smear */
+function newsprint(): THREE.DataTexture {
+  const w = 96, h = 72, px = new Uint8Array(w * h * 4)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const r = h - 1 - y, i = (y * w + x) * 4, edge = x < 5 || x > w - 6 || r < 4 || r > h - 5
+    const head = r >= 6 && r < 15 && x > 14 && x < 82 && (x * 7 + (r >> 2) * 3) % 11 < 8, rule = r === 18, photo = r >= 22 && r < 46 && x >= 8 && x < 48
+    const col = x < 50 ? r >= 50 : r >= 22, line = col && r % 3 === 0 && (x % 22) > 2 && ((x * 13 + r * 29) % 17 > 2)
+    const v = edge ? 255 : head ? 40 : rule ? 90 : photo ? 105 + ((x * 31 + r * 17) % 60) : line ? 120 : 255
+    px[i] = px[i + 1] = px[i + 2] = v; px[i + 3] = 255 }
+  const t = new THREE.DataTexture(px, w, h); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t
 }
 /** a bottle of SUNNY (lib/life/products.ts) in the fist: brown glass, its blue label, a pale cap; the neck toward +y */
 function beerBottle(): THREE.BufferGeometry {

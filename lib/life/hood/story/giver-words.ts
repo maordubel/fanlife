@@ -10,7 +10,7 @@
 export const GIVER_WORDS: Record<string, string> = {
   /* the street's four: one want, one tic, one voice */
   'story.giver.dad.want': 'One more season on the same step, with you beside him.',
-  'story.giver.dad.tic': 'He folds the paper open at the fixtures before he says good morning.',
+  'story.giver.dad.tic': 'Shakes the dice one time too many before he throws, and looks up when you come.',
   'story.giver.dad.voice': '“Same step. Don’t be late: it’s rude to the team.”',
   'story.giver.mate.want': 'To be the one who found the way in first.',
   'story.giver.mate.tic': 'He bounces a ball off the kerb while he talks.',

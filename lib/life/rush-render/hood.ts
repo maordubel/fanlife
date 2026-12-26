@@ -3,6 +3,7 @@
  * keeps the periptero `city.ts` already builds), the school gate, the small pitch, and the named people standing in the world.
  * It only DRESSES (the level says where everything is). Every colour goes through the club's colour policy.
  */
+import {upFrom} from '@/lib/life/hood/district/dadTable'
 import * as THREE from 'three'
 import {hangSign, SIGN_WIDE} from './look/placeSign'
 import {doorSign, SCHOOL_EN} from '@/lib/life/hood/places/venueSigns'
@@ -145,7 +146,9 @@ export function dressHood(x: HoodCtx): HoodDress {
         if (!talking) q.near = false
         if (talking && d > 0.01) { const g0 = talk?.gesture; if (g0 === 'shoulder' || g0 === 'ruffle' || g0 === 'scarfOn' || g0 === 'give' || talk?.beat) q.near = true
           // an arm's length, unless his hands have work on the boy: any nearer and his eyes on a child read as eyes on his own hands
-          const reach = small ? (q.near ? 0.72 : 1.0) : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go }
+          const reach = small ? (q.near ? 0.72 : 1.0) : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go
+          // from his table he gets up and steps out beside his chair, on the boy's side of it, and only then towards him
+          if (p.seat && Math.hypot(p.x - p.seat.x, p.z - p.seat.z) < 0.25) { const up = upFrom(p.seat, sim, reach); wx = up.x - p.x; wz = up.z - p.z } }
         const mx = wx - q.ox, mz = wz - q.oz, md = Math.hypot(mx, mz), stepLen = Math.min(md, 1.25 * dt)
         if (md > 0.001) { q.ox += mx / md * stepLen; q.oz += mz / md * stepLen }
         // somebody walked along the street (hood/companion.ts moves the person himself): his own movement is his stride
@@ -194,6 +197,12 @@ export function dressHood(x: HoodCtx): HoodDress {
           }
         } else {
           if (pv > 0.3) turnTo(f, Math.atan2(pdx, pdz), dt, 7, 5)
+          // at his table: on his chair, turned to the game, his hand on the board; he looks up when the boy comes near
+          const seat = p.seat && !p.from && !p.beside && mv < 0.3 && Math.hypot(f.position.x - p.seat.x, f.position.z - p.seat.z) < 0.25 ? p.seat : null
+          if (seat) { turnTo(f, seat.face, dt, 7, 5)
+            const up = d < 6, moves = !up && (t * 0.11) % 1 < 0.4
+            pose(f, {speed: 0, sit: true, mood: up ? 'warm' : moves ? 'smile' : 'neutral', gesture: moves ? 'play' : null, lookY: up ? lookAt(f, to, dt) : 0, gaze: up, lookDown: up ? 0.1 : 0.42, speak: amb?.captions.some(c => c.spot === p.id) ? 1 : 0}, t, dt)
+            continue }
           const nh = pv > 0.3 ? 0 : nearHim ? lookAt(f, to, dt) : 0
           const giver = live === p.id
           const hail = amb && p.id === 'kiosk' && amb.noticed.kiosk !== undefined && amb.t - amb.noticed.kiosk < 3.2

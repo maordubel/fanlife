@@ -56,6 +56,13 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'hta-the-roof/ladder': {act: ROOF_RUN, say: 'story.s.hta-the-roof.ladder'}, 'hta-the-roof/tape': {act: ROOF_RUN, say: 'story.s.hta-the-roof.tape'},
   // through the gap behind the pitch and under the stand: not a word while they pass (he is through it first, and only then under them)
   'no-ticket/fence': {act: HUSH_ID as unknown as ActId, go: 'pitch', v: 'board'},
+  // the approved script's own evenings (half-scarf.ts): the running is in the game, and it starts on the word that sends him
+  'half-a-loaf/the-yards': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.half-a-loaf.yards', v: 'yards'}, 'wrong-shirt/inside-out': {act: THRONG_ID as unknown as ActId, say: 'story.s.wrong-shirt.inside-out', v: 'against-day'},
+  'wrong-shirt/as-it-is': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.wrong-shirt.as-it-is', v: 'their-street'},
+  'the-photo/after-it': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.the-photo.after-it', v: 'catch'}, 'good-tickets/after-him': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.good-tickets.after-him', v: 'market'},
+  'other-half/sit-down': {act: HUSH_ID as unknown as ActId, say: 'story.s.other-half.sit-down', v: 'scarf'}, 'rubber-band/sit': {act: HUSH_ID as unknown as ActId, say: 'story.s.rubber-band.sit', v: 'ofir'},
+  // “Bigger? How much bigger?”: he is on the table already, and the class comes in from the corridor
+  'f05-after/bigger': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.f05-after.bigger', v: 'retell'},
   // the first goal he is inside of: the whole end moves, and he is as high as a coat; a year on he is late back to his step, and between them stand a hundred backs
   'md08-goal/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.md08-goal.crowd', v: 'legs'}, 'md12-back/wait': {act: THRONG_ID as unknown as ActId, say: 'story.s.md12-back.wait', v: 'rows'},
   // the last bus of an away night: through their crowd as it comes the other way
@@ -415,11 +422,15 @@ export function turnStep(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place
 }
 
 /** the variant the way's game plays in (a card act opened by a chapter of the written life) */
-export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place' | 'turnAtWhistle'> | null, approachId: string | undefined, act: ActId): string | undefined {
+/** the version an answer opens when it is itself the going (`call.ts → TURN_ACTS`), by mission */
+export const TURN_V: Readonly<Record<string, {act: string; v: string}>> = {
+  'nobody-went-home': {act: 'eye-level', v: 'late'}, 'half-a-loaf': {act: HUSH_ID, v: 'kitchen'}, 'wrong-shirt': {act: HUSH_ID, v: 'dad'},
+}
+export function wayActVariant(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'> | null, approachId: string | undefined, act: ActId): string | undefined {
   if (!m || !approachId) return undefined
   const w = wayAct(m, approachId)
-  // (the answer that is itself the going has its own version: call.ts → TURN_ACTS)
-  return w?.act === act ? w.v : m.turnAtWhistle && (act as string) === 'eye-level' ? 'late' : undefined
+  const t = TURN_V[m.id]
+  return w?.act === act ? w.v : t?.act === act ? t.v : undefined
 }
 
 /**

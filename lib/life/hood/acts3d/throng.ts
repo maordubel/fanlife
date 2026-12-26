@@ -30,14 +30,14 @@ type ThrongEnd = 'kept' | 'lost' | 'before' | 'goal' | 'over' | 'across' | 'carr
 export const THRONG = {w: 0.58, d: 1.1, ahead: 0.85, half: 0.2, stand: -0.1, light: 0.22, heavy: 0.3, over: 0.2, glass: 1.47, slip: 0.95, idle: 3.8, room: 1.55,
   rows: {legs: 11, rows: 10, against: 9}, song: 2.9, sing: 1.25, snagRow: 4, scarfRow: 3, giftRow: 6, limitS: 70, lens: {u: 0.29, v: -1.75}} as const
 type Pull = {g: number; /** which of the two is drawn aside: the one on the right (1) or on the left (−1); 0 not chosen yet */ side: -1 | 0 | 1; from: {x: number; y: number}; /** metres the finger asks for, and how far he has moved */ want: number; k: number; over: number; gain: number; /** drawn for him: one tap, one button */ auto: boolean; open: boolean}
-export type ThrongS = Act3dState & {kind: 'throng'; v: ThrongV; phase: 'go' | 'swell' | 'part' | 'end'; pt: number
+export type ThrongS = Act3dState & {kind: 'throng'; v: ThrongV; phase: 'go' | 'swell' | 'part' | 'end'; pt: number; /** the same crowd in the last sun, not under the lamps (`against-day`): a mission keeps its hour */ early: boolean
   /** the row before him, how many are left, the lane he stands in, the lane of what he follows */
   row: number; left: number; lane: number; dad: number; x: number; far: number; dadU: number
   pull: Pull | null; finger: {x: number; y: number} | null; hold: boolean; slip: number; thru: {g: number; j: number; side: -1 | 1; k: number} | null; shove: number; back: number; idle: number
   turn: {r: number; j: number; at: number; n: number} | null; twist: 'snag' | 'scarf' | null; free: number; twisted: number; shown: number
   sight: number; passed: number; wrong: number; turned: number; goalT: number; held: number; hung: boolean | null; beside: boolean; room: number; ground: number; end: ThrongEnd | null; call: ActCall | null; next: () => number}
 type ThrongBody = {id: number; u: number; y: number; v: number; face: number; who: number; /** a real body of the cast stands here: the crowd's own is not drawn */ near: string | null; up: boolean; size: number; walk: number}
-export type ThrongScene = {k: 'throng'; v: ThrongV; phase: ThrongS['phase']; pt: number; x: number; ground: number; bodies: readonly ThrongBody[]
+export type ThrongScene = {k: 'throng'; v: ThrongV; early: boolean; phase: ThrongS['phase']; pt: number; x: number; ground: number; bodies: readonly ThrongBody[]
   /** the gap he has his hand in, and the one that is right when he needs to be shown */
   gap: {u: number; y: number; v: number; open: number; shut: boolean} | null; hint: {u: number; y: number; v: number} | null
   /** what looks like it and is not: another man's bag, another man's paper */
@@ -57,9 +57,9 @@ export const needOf = (s: ThrongS, g: number, side: -1 | 0 | 1): number => (heav
 const openOf = (s: ThrongS): number => (s.pull ? clamp(s.pull.k / needOf(s, s.pull.g, s.pull.side)) : s.thru ? s.thru.k : 0)
 
 function throngStart(o: {act: ActId; seed: number; level: number; v?: string}): ThrongS {
-  const v: ThrongV = o.v === 'legs' || o.v === 'against' ? o.v : 'rows', next = seeded(o.seed * 7 + 3)
+  const early = o.v === 'against-day', v: ThrongV = early ? 'against' : o.v === 'legs' || o.v === 'against' ? o.v : 'rows', next = seeded(o.seed * 7 + 3)
   for (let i = 0; i < 3; i++) next()
-  return {act: o.act, kind: 'throng', v, t: 0, done: false, lv: o.level, limit: THRONG.limitS, assist: false, fx: [], seed: o.seed, phase: 'go', pt: 0, row: 0, left: THRONG.rows[v] + (o.level > 1 ? 1 : 0), lane: 0, dad: 0, x: 0, far: v === 'rows' ? 0.58 + 3 * THRONG.d : 0.58 + THRONG.d, dadU: 0,
+  return {act: o.act, kind: 'throng', v, t: 0, done: false, lv: o.level, limit: THRONG.limitS, assist: false, fx: [], seed: o.seed, early, phase: 'go', pt: 0, row: 0, left: THRONG.rows[v] + (o.level > 1 ? 1 : 0), lane: 0, dad: 0, x: 0, far: v === 'rows' ? 0.58 + 3 * THRONG.d : 0.58 + THRONG.d, dadU: 0,
     pull: null, finger: null, hold: false, slip: 0, thru: null, shove: 0, back: 0, idle: 0, turn: null, twist: null, free: 0, twisted: 0, shown: 0, sight: 1, passed: 0, wrong: 0, turned: 0, goalT: 24 - o.level + 2 * next(), held: 0, hung: null, beside: false, room: 0, ground: 0, end: null, call: null, next}
 }
 const say = (s: ThrongS, key: string, good: boolean) => { s.call = {key: `story.act3d.call.throng-${key}`, at: s.t, good} }
@@ -292,9 +292,9 @@ const DEF: Act3dDef<ThrongS> = {
     if (s.v === 'against' && s.row === THRONG.giftRow && s.phase === 'go' && s.pull?.g === rightGap(s) && !s.turn) { const n = nameOf(s, s.row, s.pull.g); return n ? {key: `${k}.gift`, who: n} : null }
     return null },
   meter: s => { const n = THRONG.rows[s.v] + (s.lv > 1 ? 1 : 0); return s.phase === 'end' || s.phase === 'part' ? 1 : clamp(1 - s.left / n) },
-  plane: () => ({n: {u: 0, y: 0, v: 1}, d: THRONG.ahead}), score: s => s.passed, clock: s => (s.v === 'legs' ? 17 * 60 + 20 : s.v === 'rows' ? 16 * 60 + 10 : 20 * 60 + 40),
+  plane: () => ({n: {u: 0, y: 0, v: 1}, d: THRONG.ahead}), score: s => s.passed, clock: s => (s.v === 'legs' ? 17 * 60 + 20 : s.v === 'rows' ? 16 * 60 + 10 : s.early ? 17 * 60 + 10 : 20 * 60 + 40),
   scene: s => { const hand = s.pull ?? (s.thru && s.slip < 0.7 ? s.thru : null), y = HAND_Y[s.v], v = rowV(s, s.row), right = rightGap(s), wrongLane = own(s, s.row, 0, 7) < 0.5 ? right - 1 : right + 1
-    return {k: 'throng', v: s.v, phase: s.phase, pt: s.pt, x: s.x, ground: s.ground + (s.row + come(s)) * THRONG.d, bodies: throngBodies(s),
+    return {k: 'throng', v: s.v, early: s.early, phase: s.phase, pt: s.pt, x: s.x, ground: s.ground + (s.row + come(s)) * THRONG.d, bodies: throngBodies(s),
       gap: hand && s.phase === 'go' ? {u: gapU(s, hand.g) + (hand.side || 0) * (s.pull ? s.pull.k / 2 : 0.12), y, v: v - 0.05, open: openOf(s), shut: songOf(s) > 0.4} : null, hint: hinted(s) ? {u: gapU(s, right), y, v: v - 0.05} : null,
       decoy: s.v !== 'against' && s.phase === 'go' && s.row > 2 && s.row % 3 !== 1 ? {u: gapU(s, wrongLane) + 0.04, y: s.v === 'legs' ? 0.52 : 1.62, v: v + THRONG.d - 0.24} : null, song: songOf(s), hush: s.phase === 'swell' && s.pt > -0.2 && s.pt < 1 ? 1 : 0, jump: jumpOf(s), room: s.room, exitV: THRONG.ahead + (s.left - come(s)) * THRONG.d,
       shoe: s.v === 'legs' && (s.phase === 'end' || (s.phase === 'part' && s.pt > 0.7)) ? {u: 0.34, y: s.phase === 'part' ? 0.18 * Math.max(0, Math.sin(Math.PI * clamp((s.pt - 0.7) / 0.5))) : 0, v: -0.42} : null, scarf: s.v !== 'against' ? null : s.twist === 'scarf' || s.end === 'across' ? 'out' : 'in', snag: s.twist === 'snag', dust: s.v === 'legs' ? (s.phase === 'part' ? 1 : 0.5) : 0, end: s.end} },
@@ -357,6 +357,8 @@ export const THRONG_PLUG = plug<ThrongS>({
     'story.act.through-crowd.cut.1.against': 'All of them, coming this way',
     'story.act.through-crowd.cut.2.against': 'The scarf goes inside',
     'story.act.through-crowd.cut.3.against': 'Your stop is over there',
+    // the afternoon in the other street: the shirt is inside out, and it is a ground he is on his way to
+    'story.act.through-crowd.cut.2.against-day': 'Seams out, scarf inside', 'story.act.through-crowd.cut.3.against-day': 'The ground is behind them',
     'story.act.through-crowd.story.kept': 'You came out of it without your shoes, and you never lost sight of him.', 'story.act.through-crowd.story.lost': 'For one minute you were nobody’s. Then a hand came down through all of it.', 'story.act.through-crowd.story.before': 'You got to him before the goal. He did not look, he only made room.', 'story.act.through-crowd.story.goal': 'You were among strangers when it went in. Every one of them hugged you.', 'story.act.through-crowd.story.over': 'A man you did not know held you up, and over all the heads Dad saw you.', 'story.act.through-crowd.story.across': 'You went through all of them. On the other side it was quiet.', 'story.act.through-crowd.story.carried': 'The street took you back one corner. You waited in a doorway till the song was gone.',
     'story.act3d.do.through-crowd': 'Find him among the backs',
     'story.act3d.do.through-crowd.legs': 'Follow Dad’s bag', 'story.act3d.do.through-crowd.rows': 'Find Dad’s newspaper', 'story.act3d.do.through-crowd.against': 'Get across, scarf hidden',

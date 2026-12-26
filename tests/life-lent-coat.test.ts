@@ -20,6 +20,8 @@ describe('the coat on the way to a rival’s ground', () => {
   it('is what the street and the films draw, and the scarf round his neck stays under it', () => {
     const s = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(s).toContain('lentCoat(wearCoat, wearMine)'); expect(s).toContain('raised = coat ? null : raiseNow('); expect(s).toContain('(has && wearRef.current && !coat) || raised')
+    // and nobody in a borrowed coat starts a song in the other end
+    expect(s).toContain('!underCoat(playRef.current.plan) && canChant(')
     // no place of the host reads the scarf round his neck without asking about the coat
     for (const m of s.matchAll(/scarf: [^,}]*wearRef\.current[^,}]*/g)) expect(m[0], m[0]).toMatch(/coat|underCoat/)
   })

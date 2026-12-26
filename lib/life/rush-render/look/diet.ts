@@ -10,6 +10,8 @@ import type * as THREE from 'three'
 
 /** a finger, not a mouse: a phone or a tablet */
 export const onPhone = (): boolean => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+/** the pictures this device reads: packed for its card on a phone, and on a computer with little memory; the files' own on a strong one */
+export const readsPacked = (phone = onPhone(), memory = typeof navigator === 'undefined' ? undefined : (navigator as Navigator & {deviceMemory?: number}).deviceMemory): boolean => phone || (memory !== undefined && memory <= 4)
 /** the street a device is given: a phone's own (what is behind walls left out, small things far off left out, the sunny road
  *  without its second drawing, the sharp ladder of look/sharp.ts) on High too. High on a phone used to be the desk's street,
  *  three to six times what a phone draws, so it fell to half its sharpness and 8 frames a second (22.12.2026) */
@@ -38,9 +40,11 @@ export function fitTo(w: number, h: number, cap: number): Sized | null {
   return {width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(h * k))}
 }
 
+/** sheets the game drew once and never draws on again (look/hallAdPrint.ts `inked`): they are sized and shared like a file's */
+export const ONCE = new WeakSet<object>()
 /** a loaded picture (a file's), never one the game paints or computes */
 const isLoaded = (img: unknown): img is CanvasImageSource & Sized =>
-  (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement) || (typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap)
+  (!!img && typeof img === 'object' && ONCE.has(img)) || (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement) || (typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap)
 
 const isFile = (img: unknown): img is HTMLImageElement => typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement
 
@@ -55,30 +59,13 @@ function draw(img: CanvasImageSource, to: Sized, on: HTMLCanvasElement): boolean
   return true
 }
 
-/** a packed picture is made lighter by leaving its largest drawings out (the spare rung only: packed, a 512 weighs a third of a megabyte) */
-export function dropMips(t: THREE.CompressedTexture, most: number): boolean {
-  const all = t.mipmaps ?? []; let k = 0; while (k < all.length - 1 && Math.max(all[k]!.width, all[k]!.height) > most) k++
-  if (!k) return false
-  t.mipmaps = all.slice(k); t.image = {width: all[k]!.width, height: all[k]!.height} as never; return true
-}
-
-/** on the spare rung a packed picture keeps 512 of its colour (and of a face's skin) and 256 of its relief, and what it leaves out is let go as the
- *  file is read: every room's pictures waited whole in memory for a visit that may never come (25.12.2026: 128 MB of them) */
-export const packedCap = (t: Pick<THREE.Texture, 'colorSpace'>, of = ''): number => t.colorSpace === 'srgb' || /skin/i.test(of) ? 512 : 256
-export function thinPacked(root: THREE.Object3D): void {
-  root.traverse(o => {
-    const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
-    for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) for (const v of Object.values(m)) if ((v as THREE.CompressedTexture | null)?.isCompressedTexture) dropMips(v as THREE.CompressedTexture, packedCap(v as THREE.Texture, m.name))
-  })
-}
-
 /**
  * Sends a texture to one renderer's card at a size this device can hold. The file's own picture stays the texture's source
  * (the browser drops its pixels by itself when memory is short); only the smaller drawing is sent. `whole`: pictures already
  * on this card at their own size, never swapped under it. True when it was made smaller.
  */
 export function sendCut(t: THREE.Texture, most: number, whole: WeakSet<object>, send: () => void): boolean {
-  if ((t as THREE.CompressedTexture).isCompressedTexture) { const cut = most > 0 && most <= 256 && !whole.has(t.source) && dropMips(t as THREE.CompressedTexture, most * 2); send(); return cut }
+  if ((t as THREE.CompressedTexture).isCompressedTexture) { send(); return false } // (its size is look/stream.ts's)
   const cap = capFor(t, most)
   const src = t.source as {data: unknown}, img = src.data
   if (whole.has(src) || !cap) { send(); return false }
@@ -90,8 +77,17 @@ export function sendCut(t: THREE.Texture, most: number, whole: WeakSet<object>, 
   return true
 }
 
-/** every loaded picture the materials under `root` read, sent cut; `done` remembers what this renderer already has */
-export function sendUnder(root: THREE.Object3D, cap: number, done: WeakSet<object>, whole: WeakSet<object>, send: (t: THREE.Texture) => void): void {
+/** a loaded picture sent no larger than `side`, for as long as it is asked at that size (look/stream.ts). The file's own stays its source */
+export function sendAt(t: THREE.Texture, side: number, send: () => void): void {
+  if (t.userData.size) { t.userData.at = side; send(); return } // (painted when needed: it paints itself at this size, look/painted.ts)
+  const src = t.source as {data: unknown}, img = src.data, to = side && isLoaded(img) ? fitTo(img.width, img.height, side) : null
+  if (!to || !draw(img as CanvasImageSource, to, scratch ??= document.createElement('canvas'))) { send(); return }
+  src.data = scratch
+  try { send() } finally { src.data = img }
+}
+
+/** every loaded picture the materials under `root` read, sent by `put`; `done` remembers what this renderer already has */
+export function sendUnder(root: THREE.Object3D, done: WeakSet<object>, put: (t: THREE.Texture) => void): void {
   root.traverse(o => {
     const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
     for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
@@ -100,8 +96,9 @@ export function sendUnder(root: THREE.Object3D, cap: number, done: WeakSet<objec
       for (const v of Object.values(m)) {
         const t = v as THREE.Texture | null
         if (!t || !t.isTexture || done.has(t)) continue
+        if (t.userData.size) { done.add(t); continue } // painted when needed: to ask for its picture is to paint it
         if (!t.source.data) { all = false; continue }
-        done.add(t); if (isLoaded(t.source.data) || (t as THREE.CompressedTexture).isCompressedTexture) sendCut(t, cap, whole, () => send(t))
+        done.add(t); if (isLoaded(t.source.data) || (t as THREE.CompressedTexture).isCompressedTexture) put(t)
       }
       if (all) done.add(m) // one still waiting for its picture is looked at again
     }

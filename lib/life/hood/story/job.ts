@@ -86,7 +86,7 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
     if (s.do === 'talk') {
       const p = hood.people.find(x => x.id === s.who)
       if (!p) throw new Error(`STORY_PERSON: ${s.who}`)
-      steps.push({...BASE, kind: 'talk', x: p.x, z: p.z, r: p.r, key: objectiveKey(s), say: s.say} as Step)
+      steps.push({...BASE, kind: 'talk', x: p.x, z: p.z, r: p.r, key: objectiveKey(s), say: s.say, who: s.who} as Step)
       return
     }
     if (s.do === 'reach' && s.at === 'school' && hood.hall && hallVisit(m.id)) {
