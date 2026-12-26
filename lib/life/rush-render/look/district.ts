@@ -1936,7 +1936,7 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   const board = (q: Spot & {pair: boolean; board?: true}) => !!q.board || q.pair && byPlace(q, 5) < (x.town === 'ath' ? 0.5 : 0.35)
   for (const b of [false, true]) { const l = laid.filter(q => board(q) === b), by = (p: Put) => l.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 0.9), mine = chairs.filter(by), tops = tables.filter(by); if (!l.length) continue
     const boxes = chair(mine), drawn = [...batch(G, keep, top, topMat, tops, !x.lite, 'district-cafe-table'), ...batch(G, keep, stem, iron, tops, false, 'district-cafe-stem'), ...batch(G, keep, foot, iron, tops, false, 'district-cafe-foot')]
-    const use = b ? 'tavli' : 'cafe', field = THINGS.field
+    const use = b ? 'tavli' : 'cafe', field = THINGS.field; THINGS.tops.push(...boxes, ...drawn) // (the drawn ones leave a game's ground too: a chair stood before the wall he painted, 26.12.2026)
     // the drawn ones stay under the sitters until the real ones are on the picture, never only until their file is in: for
     // some seconds in between people sat on nothing (25.12.2026)
     void THINGS.stand(use, l.map(q => ({x: q.x, z: q.z, ry: (q.ry ?? 0) + (b ? Math.PI / 2 : 0)}))).then(ok => {

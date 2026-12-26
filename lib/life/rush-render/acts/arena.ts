@@ -80,6 +80,8 @@ function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => voi
 const UP = new THREE.Vector3(0, 1, 0), palmA = new THREE.Vector3(), palmB = new THREE.Vector3(), axisA = new THREE.Vector3(), axisB = new THREE.Vector3()
 /** a rope from the cloth to his hands: four lengths that sag, one between his fists, two that hang */
 const ROPE_SEG = 9
+/** the bricks he paints on */
+const WALL_GREY = '#878a90'
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) - 0.5 }
 /** a local point in the props' group (the group carries the anchor's turn: x is −u) */
 const at = (o: THREE.Object3D, p: L3, dy = 0) => o.position.set(-p.u, p.y + dy, p.v)
@@ -309,6 +311,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   }
 
   let lastAct = '', lastFallen = 0, fallenAt: {u: number; v: number; r: number}[] = [], groundY = 0, parked = true
+  /** how far under (or over) the act's own floor the street is at a spot of the run: asked once for each thing that stands there */
+  let under: (u: number, v: number) => number = () => 0; const lowAt = new Map<string, number>()
+  const footOf = (u: number, v: number) => { const k = `${u.toFixed(1)}:${v.toFixed(1)}`; let y = lowAt.get(k); if (y === undefined) lowAt.set(k, y = under(u, v) - groundY); return y }
 
   /* ─── the kinds ─── */
   const net = film.net(14, 8), gNet = net.geometry, netRest = Float32Array.from(gNet.attributes.position!.array as ArrayLike<number>); let netStill = true; kick.add(net)
@@ -323,10 +328,10 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const court = mk(gFlat, basic({map: lines, opacity: 0.62}), 'acts3d-court', kick)
   court.position.set(0, 0.006, 3.8); court.rotation.y = Math.PI; court.scale.set(10, 1, 10)
 
-  const drawWall = (w: {v: number; w: number; h: number} | null) => {
+  const drawWall = (w: {v: number; w: number; h: number} | null, paint?: string) => {
     wall.visible = !!w; if (foot) foot.visible = !!w; if (!w) return
-    const of = `${w.w}x${w.h}`
-    if (walled !== of) { walled = of; let g = WALLS.get(of); if (!g) WALLS.set(of, g = film.wall(w.w, w.h)); wall.geometry = g; if (foot) { root.remove(foot); foot.geometry.dispose() } foot = film.contact([{x0: -w.w / 2, x1: w.w / 2, z0: -0.04, z1: 0.36}], 0.012, root, {reach: 0.34, k: 0.6}) }
+    const of = `${w.w}x${w.h}${paint ?? ''}`
+    if (walled !== of) { walled = of; let g = WALLS.get(of); if (!g) WALLS.set(of, g = film.wall(w.w, w.h, paint)); wall.geometry = g; if (foot) { root.remove(foot); foot.geometry.dispose() } foot = film.contact([{x0: -w.w / 2, x1: w.w / 2, z0: -0.04, z1: 0.36}], 0.012, root, {reach: 0.34, k: 0.6}) }
     wall.position.set(0, 0, w.v); foot?.position.set(0, 0, w.v)
   }
   function drawKick(s: KickScene, f: ArenaFrame) {
@@ -370,7 +375,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   function drawRun(s: RunScene, f: ArenaFrame) {
     drawWall(null)
     const n = {bin: 0, bench: 0, pram: 0}; bench.clear(underR); if (s.bus) bench.more(underR, {u: s.bus.u, y: 0.012, v: s.bus.v - 5}, [3.3, 1, 11.4])
-    for (const o of s.obstacles) { if (n[o.kind] >= 16) continue; bench.more(underR, {u: o.at.u, y: 0.015, v: o.at.v}, o.kind === 'bin' ? 0.85 : o.kind === 'bench' ? [1.6, 1, 0.8] : [0.9, 1, 1.2]); place(things[o.kind], n[o.kind]++, {u: o.at.u, y: o.hit ? 0.28 : 0, v: o.at.v}, [1, 1, 1], o.hit ? [0, 0.6, 1.4] : [0, wob(o.at.v) * 0.5, 0]) }
+    for (const o of s.obstacles) { if (n[o.kind] >= 16) continue; const foot = footOf(o.at.u, o.at.v); bench.more(underR, {u: o.at.u, y: foot + 0.015, v: o.at.v}, o.kind === 'bin' ? 0.85 : o.kind === 'bench' ? [1.6, 1, 0.8] : [0.9, 1, 1.2]); place(things[o.kind], n[o.kind]++, {u: o.at.u, y: foot + (o.hit ? 0.28 : 0), v: o.at.v}, [1, 1, 1], o.hit ? [0, 0.6, 1.4] : [0, wob(o.at.v) * 0.5, 0]) }
     bench.sent(underR); done(things.bin, n.bin); done(things.bench, n.bench); done(things.pram, n.pram)
     // the alleys: chalk arrows up the quick line, glowing while it is open
     let a = 0
@@ -435,7 +440,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     end.update({lift: s.lift, roar: s.roar, wait: s.wait, dim: s.call, drum: s.drum, showDrum: !s.row, t: f.t, still: f.still, ...(s.row ? {clear: [{x: -f.hero.at.u, z: f.hero.at.v}, ...f.cast.map(c => ({x: -c.at.u, z: c.at.v}))]} : {})})
   }
   function drawSpray(s: SprayScene) {
-    drawWall(s.wall)
+    // grey bricks: a club's red and its white are both read on them (on red ones the red was lost, and the street's lamps made them orange, 26.12.2026)
+    drawWall(s.wall, WALL_GREY)
     if (s.canvas !== pieceOf) { pieceTex?.dispose(); pieceOf = s.canvas; pieceTex = s.canvas ? new THREE.CanvasTexture(s.canvas) : null; if (pieceTex) pieceTex.colorSpace = THREE.SRGBColorSpace; mPiece.map = pieceTex; mPiece.needsUpdate = true }
     // the paint is uploaded every other picture (a phone's budget), every picture while the can hisses
     if (pieceTex && (s.hiss || ++pieceTick % 2 === 0)) pieceTex.needsUpdate = true
@@ -489,7 +495,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       }
       if (parked || f.act + f.anchor.x + f.anchor.z !== lastAct) {
         parked = false; lastAct = f.act + f.anchor.x + f.anchor.z; lastFallen = 0; fallenAt = []
-        groundY = o.ground(f.anchor.x, f.anchor.z)
+        // a road's height is the road's, not that of the kerb he set out from: a scooter and the bins hung a hand's width over the asphalt (26.12.2026)
+        const c = Math.cos(f.anchor.yaw), n = Math.sin(f.anchor.yaw); under = (u, v) => o.ground(f.anchor.x - u * c + v * n, f.anchor.z + u * n + v * c); lowAt.clear()
+        groundY = f.scene.k === 'run' ? [6, 14, 24, 36, 50].map(v => under(0, v)).sort((a, b) => a - b)[2]! : o.ground(f.anchor.x, f.anchor.z)
         root.position.set(f.anchor.x, 0, f.anchor.z); root.rotation.set(0, f.anchor.yaw, 0)
       }
       root.visible = true; need(f.scene.k); root.position.y = lift(f)

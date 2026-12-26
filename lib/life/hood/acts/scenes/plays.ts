@@ -89,7 +89,7 @@ export const micScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   g.fillStyle = lin(g, 0, H * 0.8, 0, H * 0.95, [[0, alpha(LOOK.night, 0)], [1, LOOK.night]]); g.fillRect(-20, H * 0.8, W + 40, H * 0.4)
   // his own arm, from his own side: it comes up from under the picture, and the mic stands under the mouth it asks, never over the face
   const x = hold ? s.mic.x : 0.72, y = hold ? s.mic.y - 0.064 : s.pulled ? 1.1 : 0.66, mr = hold ? (x - 0.5) * 0.4 : 0.2, md = W * 0.09, mc = H * y + W * 0.25
-  holds(g, 'grip', W * x - Math.sin(mr) * md, mc + Math.cos(mr) * md, W * 0.54, mr - 1.2, () => { sprite(g, 'mic', W * x, H * y + W * 0.545, {h: W * 0.6, rot: mr, tint: LOOK.steelDark}) }, {sleeve: LOOK.coat3})
+  /* once the arm is pulled out the mic went on lying in the dark with no hand on it (26.12.2026) */ if (hold || !s.pulled) holds(g, 'grip', W * x - Math.sin(mr) * md, mc + Math.cos(mr) * md, W * 0.54, mr - 1.2, () => { sprite(g, 'mic', W * x, H * y + W * 0.545, {h: W * 0.6, rot: mr, tint: LOOK.steelDark}) }, {sleeve: LOOK.coat3})
   // on air: the light goes down with the twenty seconds
   g.lineCap = 'round'; g.lineWidth = 12; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * 0.7, H * 0.965); g.stroke(); g.strokeStyle = MIC.live - s.t < 5 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * (0.3 + 0.4 * Math.max(0, 1 - s.t / MIC.live)), H * 0.965); g.stroke()
 }}
@@ -125,10 +125,11 @@ export const encoreScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
   const next = s.notes.find(n => n.hit === null && n.down === null), hot = !!next && Math.abs(s.t - next.at) <= ENCORE.win
   // on a terrace the line is his own two hands on two ropes from the roof: the scarves are tied between them, he pulls each one down and holds it as long as it is sung (they hung in the sky with nobody at either end, 26.12.2026)
   const wd = half(line) * 0.72, hy = H * line, hh = H * 0.3
-  const hung = () => { for (const [c, w] of [[alpha(LOOK.shadow, 0.6), 13], [LOOK.dust, 8]] as const) for (const m of [-1, 1]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.5 + m * half(-0.02) * 0.72, -H * 0.02); g.lineTo(W * 0.5 + m * half(1.05) * 0.72, H * 1.05); g.stroke() } cloths() }
+  const hung = () => { for (const [c, w] of [[alpha(LOOK.shadow, 0.6), 13], [LOOK.dust, 8]] as const) for (const m of [-1, 1]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); /* from the roof, which on a phone is far over the photograph */ g.moveTo(W * 0.5 + m * half(-0.9) * 0.72, -H * 0.9); g.lineTo(W * 0.5 + m * half(1.5) * 0.72, H * 1.5); g.stroke() } cloths() }
   if (gig) cloths(); else holds(g, 'grip', W * 0.5 - wd, hy, hh, 0.34, () => holds(g, 'grip', W * 0.5 + wd, hy, hh, -0.34, hung, {sleeve: club}), {sleeve: club, flip: true})
   if (gig) { g.lineWidth = hot || held ? 16 : 8; g.strokeStyle = hot || held ? LOOK.white : LOOK.paper; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.27, H * line); g.lineTo(W * 0.73, H * line); g.stroke() }
   if (held || (hot && !gig)) beacon(g, W * 0.5, H * line, W * 0.13, now, LOOK.white, fx.reduced)
   for (let k = 0; k < 7; k++) { const up = k / 7 < 0.25 + good, hop = fx.reduced ? 0 : Math.abs(Math.sin(now * 5 + k)) * 14; sprite(g, up ? (['u-teen', 'u-girl', 'u-man', 'u-mum'] as const)[k % 4]! : 'f-teen', W * (k * 0.165), H * 1.1 - hop, {h: H * 0.24, dark: LOOK.night}) }
+  /* under their shoulders it is dark, all the way down the glass */ g.fillStyle = lin(g, 0, H * 0.98, 0, H * 1.08, [[0, alpha(LOOK.night, 0)], [1, LOOK.night]]); g.fillRect(-20, H * 0.98, W + 40, H * 0.4)
   g.fillStyle = rad(g, W * 0.5, H * line, 0, W * 0.5, [[0, alpha(club, held ? 0.4 : 0.12)], [1, alpha(club, 0)]]); g.fillRect(0, 0, W, H)
 }}

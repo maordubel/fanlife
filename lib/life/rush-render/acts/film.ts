@@ -234,7 +234,7 @@ export type Film = {
   stone: THREE.MeshStandardMaterial; paint: THREE.MeshStandardMaterial; cloth: THREE.MeshStandardMaterial
   part: typeof part; built(...parts: THREE.BufferGeometry[]): THREE.BufferGeometry
   ground(kind: GroundKind, parent: THREE.Object3D, o?: {paint?: string; hour?: Hour}): Ground
-  wall(w: number, h: number): THREE.BufferGeometry
+  wall(w: number, h: number, paint?: string): THREE.BufferGeometry
   contact(things: readonly Rect[], y: number, parent: THREE.Object3D, o?: {k?: number; reach?: number}): THREE.Mesh | null
   guide(p?: THREE.MeshBasicMaterialParameters): THREE.MeshBasicMaterial
   cues(n: number, parent: THREE.Object3D, o?: {flat?: boolean; map?: THREE.Texture; real?: boolean}): THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>
@@ -278,7 +278,7 @@ export function createFilm(o: {keep: Keep; lite: boolean; chalk: string}): Film 
       const mesh = new THREE.Mesh(built(part(new THREE.CircleGeometry(96, 48).rotateX(-Math.PI / 2), c, name)), floor); mesh.name = 'acts3d-ground'; mesh.position.y = -0.03; mesh.receiveShadow = true; parent.add(mesh)
       const period = TILE[kind] * STAIN; return {mesh, slide(along) { mesh.position.z = -(((along % period) + period) % period) }}
     },
-    wall: (w, h) => built(part(new THREE.BoxGeometry(w, h, 0.32).translate(0, h / 2, 0.16), toned(new THREE.Color(), 'brick', '#a8614b', 1.35), 'brick'),
+    wall: (w, h, paint = '#a8614b') => built(part(new THREE.BoxGeometry(w, h, 0.32).translate(0, h / 2, 0.16), toned(new THREE.Color(), 'brick', paint, 1.35), 'brick'),
       part(new RoundedBoxGeometry(w + 0.06, 0.13, 0.4, 2, 0.02).translate(0, 0.055, 0.16), TOWN.concrete, 'concrete'), part(new RoundedBoxGeometry(w + 0.15, 0.11, 0.45, 2, 0.03).translate(0, h, 0.16), TOWN.concrete, 'concrete')),
     contact(things, y, parent, w = {}) { const m = contactShade([], things, y, keep, {reach: 0.22, k: 0.55, ...w}); if (m) { m.name = 'acts3d-contact'; parent.add(m) } return m },
     cues(n, parent, w = {}) {

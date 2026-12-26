@@ -27,6 +27,9 @@ export const coinsScene = {
     g.fillStyle = LOOK.concreteDark; g.fillRect(0, 0, W, H); texture(g, '/life/rush/tex/concrete-albedo.webp', 0, 0, W, H, 0.8, 'soft-light')
     g.fillStyle = lin(g, 0, -H * 0.3, 0, wy, [[0, LOOK.room], [1, LOOK.woodDark]]); g.fillRect(0, 0, W, wy)
     g.fillStyle = rad(g, W * 0.3, 0, 0, W * 0.6, [[0, alpha(LOOK.paper, 0.3)], [1, alpha(LOOK.paper, 0)]]); g.fillRect(0, 0, W, wy)
+    // on a hanger from the kiosk's rail: it was pinned to the air (26.12.2026)
+    g.fillStyle = lin(g, 0, -H * 0.205, 0, -H * 0.19, [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.beginPath(); g.rect(-20, -H * 0.205, W + 40, 12 * u); g.fill()
+    g.strokeStyle = LOOK.steelHi; g.lineWidth = 7 * u; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.28, -H * 0.195); g.quadraticCurveTo(W * 0.31, -H * 0.23, W * 0.312, -H * 0.19); g.quadraticCurveTo(W * 0.31, -H * 0.165, W * 0.29, -H * 0.155); g.lineTo(W * 0.29, -H * 0.1); g.stroke()
     shirt(g, W * 0.29, -H * 0.035, W * 0.44, clubOf(ink))
     g.fillStyle = alpha(LOOK.white, 0.1); g.beginPath(); g.moveTo(W * 0.62, -H * 0.4); g.lineTo(W * 0.8, -H * 0.4); g.lineTo(W * 0.52, wy); g.lineTo(W * 0.34, wy); g.fill() }
     // the price on its string, clear of the tin: how many lie on the sill is said by the line over the picture (its row of empty boxes read as letters that had not loaded, 26.12.2026)

@@ -69,4 +69,44 @@ describe('the people of the games', () => {
     const blue = new Color('#2244aa'), was = blue.clone(); expect(redHeld(blue).equals(was)).toBe(true)
     expect(fs.readFileSync('components/clubs/life/hood/keep.module.css', 'utf8')).toMatch(/--k-club: var\(--lg-cloth,/)
   })
+  it('whoever fills the glass is photographed again, alone and near', async () => {
+    const {closeUp, openStudio, closeStudio, studioFrame} = await import('../lib/life/hood/acts/scenes/sprites')
+    const asked: {ids: string[]; fine: boolean}[] = []
+    openStudio((asks, fine) => { asked.push({ids: asks.map(a => a.id), fine: !!fine}); return [] })
+    closeUp('f-star', 100, 100, 200); studioFrame(1); closeStudio()
+    expect(asked).toEqual([{ids: ['f-star'], fine: true}])
+  })
+  it('nobody comes in halfway without his photograph: the rehearsal asks for everybody the game can show', async () => {
+    const {openStudio, closeStudio, studioFrame} = await import('../lib/life/hood/acts/scenes/sprites'), {rehearse} = await import('../lib/life/hood/acts/rehearse')
+    const {sceneOf, SCENE_PX} = await import('../lib/life/hood/acts/scenes'), {variantOf, variants} = await import('../lib/life/hood/acts/registry'), {actDone, actStep, actTap, newAct} = await import('../lib/life/hood/acts/acts'), {IN_WORLD} = await import('../lib/life/hood/acts3d')
+    await import('../lib/life/hood/acts/scenes/variants')
+    const soft: unknown = new Proxy(() => soft, {get: (_t, k) => k === Symbol.toPrimitive ? () => 0 : k === 'width' ? 10 : k === 'data' ? new Uint8ClampedArray(4) : k === 'a' ? 1 : k === 'b' || k === 'e' || k === 'f' ? 0 : soft, set: () => true, apply: () => soft})
+    const ink = {bg: '#0f1a2b', b2: '#16243a', b3: '#22324c', cream: '#f6efe0', dim: '#b9b3a6', accent: '#b3272d', line: '#3b4a63', club: '#c8202f'}
+    type S = import('../lib/life/hood/acts/acts').ActState
+    const asked = (states: Iterable<S>): Set<string> => {
+      const ids = new Set<string>(); openStudio(asks => { asks.forEach(a => ids.add(a.id)); return [] })
+      for (const s of states) { const sc = sceneOf(s.act as never), own = variantOf(s as never), fx = {pop: 0, at: null, reduced: true, stage: {set: 'home', plate: null, hapoel: true}}, H = sc ? SCENE_PX.w / sc.aspect : SCENE_PX.h; if (sc) sc.draw(soft as never, SCENE_PX.w, H, s, ink as never, 0, fx as never); else own?.draw?.(soft as never, SCENE_PX.w, H, s as never, ink as never, 0, fx as never) }
+      for (let i = 0; i < 80; i++) studioFrame(0.2)
+      closeStudio(); return ids
+    }
+    function* played(act: string, v: string | undefined, seed: number): Generator<S> { const s = newAct(act as never, {seed, v, level: 1}) as S; for (let n = 0; n < 2400 && !actDone(s); n++) { if (n % 40 === 39 && n % 200 < 150) actTap(s); actStep(s, 1 / 30); if (n % 20 === 0) yield s } yield s }
+    const late: string[] = [], all: [string, string | undefined][] = [...['lost-scarf', 'touchline-mic', 'crate-shift', 'dads-pace', 'dust-trials', 'keepsake-give', 'cuff-roll', 'who-was-there', 'bus-fare', 'find-my-people', 'lost-child', 'leaflet-ledger', 'exhibition'].map(a => [a, undefined] as [string, undefined]), ...variants().filter(d => !(IN_WORLD as readonly string[]).includes(d.id)).map(d => [d.id, d.v] as [string, string])]
+    for (const [act, v] of all) { const first = asked(rehearse({act: act as never, seed: 3, v})); for (const id of asked(played(act, v, 11))) if (!first.has(id)) late.push(`${act}${v ? '#' + v : ''}: ${id}`) }
+    expect(asked(rehearse({act: 'lost-scarf', seed: 3}))).toContain('f-boy')
+    expect(late).toEqual([])
+  }, 60_000)
+  it('a shopping bag hangs from a hand, and a thing on the road stands on the road', async () => {
+    const THREE = await import('three'), {dressStreetLife} = await import('../lib/life/rush-render/look/streetLife')
+    const look = {kit: false, size: 1}, walkers = Array.from({length: 12}, (_, i) => ({x: i, z0: 0, span: [0, 20], v: 1, look})), scene = new THREE.Scene()
+    const life = dressStreetLife({scene, level: {walkers} as never, keep: (x: never) => x, seed: 5, night: false, lite: true} as never)!; life.update(1, {x: 5, z: 5})
+    const bags = scene.getObjectByName('street-bags') as InstanceType<typeof THREE.InstancedMesh>; bags.geometry.computeBoundingBox()
+    // the hand is the bag's own zero: its handles reach it, and the bag is under it, off the ground
+    expect(bags.geometry.boundingBox!.max.y).toBeGreaterThan(-0.02); expect(bags.geometry.boundingBox!.max.y).toBeLessThan(0.04); expect(0.78 + bags.geometry.boundingBox!.min.y).toBeGreaterThan(0.2)
+    expect(fs.readFileSync('lib/life/rush-render/look/streetLife.ts', 'utf8')).toMatch(/humanGrip\(near/)
+  })
+  it('only the night the last bus went takes out a phone', async () => {
+    const {actVariant} = await import('../lib/life/hood/story/script/cards'), {newAct, actStep, actDone} = await import('../lib/life/hood/acts/acts')
+    expect(actVariant('m22-dads-pace', 'dads-pace')).toBeUndefined(); for (const m of ['sunday-table', 'pao-first-look', 'last-away', null]) expect(actVariant(m, 'dads-pace'), String(m)).toBe('walk')
+    const s = newAct('dads-pace', {seed: 3, v: 'walk'}) as unknown as {phase: string}; for (let i = 0; i < 1200 && !actDone(s as never); i++) { actStep(s as never, 1 / 30); expect(s.phase).toBe('walk') } expect(actDone(s as never)).toBe(true)
+  })
 })

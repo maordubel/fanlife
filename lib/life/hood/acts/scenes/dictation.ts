@@ -114,13 +114,20 @@ registerVariant<Dictate>({
 function booth(g: G, W: number, H: number, now: number, still: boolean): void {
   const u = W / 720; g.fillStyle = lin(g, 0, 0, W, H * 0.4, [[0, alpha(LOOK.glass, 0.22)], [0.4, alpha(LOOK.glass, 0.04)], [1, alpha(LOOK.glass, 0.18)]]); g.fillRect(0, 0, W, H * 0.42)
   for (let i = 0; i < 26; i++) { const x = W * hash(i * 3), y = (H * 0.4 * (hash(i * 5) + (still ? 0 : now * 0.02 * (1 + hash(i))))) % (H * 0.4); g.fillStyle = alpha(LOOK.white, 0.25); g.beginPath(); g.ellipse(x, y, 2 * u, 5 * u, 0, 0, TAU); g.fill() }
-  shade(g, 12 * u, 0, 0.6); g.fillStyle = lin(g, 0, 0, 0, H * 0.4, [[0, LOOK.enamelHi], [1, LOOK.enamelDark]]); g.fillRect(W * 0.44, 0, 17 * u, H * 0.3); g.fillRect(0, 0, 20 * u, H); g.fillRect(W - 20 * u, 0, 20 * u, H); g.fillRect(0, 0, W, 16 * u); noShadow(g)
+  shade(g, 12 * u, 0, 0.6); g.fillStyle = lin(g, 0, 0, 0, H * 0.4, [[0, LOOK.steel], [1, LOOK.steelDark]]); /* steel posts, and the glass goes on up: the frame was burnt orange, and on a tall phone it was an orange wall (26.12.2026) */ g.fillRect(W * 0.44, -H * 0.5, 17 * u, H * 0.8); g.fillRect(0, 0, 20 * u, H); g.fillRect(W - 20 * u, 0, 20 * u, H); g.beginPath(); g.rect(0, -6 * u, W, 14 * u); g.fill(); noShadow(g)
   // the telephone on its wall
   shade(g, 18 * u, 10 * u, 0.6); rr(g, W * 0.045, H * 0.035, W * 0.36, H * 0.235, 16 * u); g.fillStyle = lin(g, 0, 0, W * 0.4, 0, [[0, LOOK.steelDark], [0.4, LOOK.steel], [1, LOOK.steelDark]]); g.fill(); noShadow(g)
   for (let i = 0; i < 12; i++) { const x = W * (0.285 + (i % 3) * 0.036), y = H * (0.085 + Math.floor(i / 3) * 0.034); disc(g, x, y, 10 * u, LOOK.night); disc(g, x, y - 2 * u, 8.5 * u, LOOK.chrome) }
   rr(g, W * 0.86, H * 0.12, W * 0.085, H * 0.15, 8 * u); g.fillStyle = LOOK.steelDark; g.fill(); g.fillStyle = LOOK.night; g.fillRect(W * 0.897, H * 0.145, 8 * u, H * 0.05); g.fillStyle = alpha(LOOK.chromeHi, 0.5); g.fillRect(W * 0.865, H * 0.123, W * 0.075, 4 * u)
 }
 function receiver(g: G, x: number, y: number, u: number, down: boolean): void {
+  // while he speaks it is at his own ear: an empty hook and the cord going to him (it leaned on the box with nobody's hand on it, 26.12.2026)
+  if (!down) {
+    g.lineCap = 'round'; shade(g, 8 * u, 5 * u, 0.6); g.strokeStyle = LOOK.night; g.lineWidth = 16 * u; g.beginPath(); g.moveTo(x - 62 * u, y - 44 * u); g.lineTo(x - 62 * u, y - 18 * u); g.lineTo(x - 14 * u, y - 18 * u); g.lineTo(x - 14 * u, y - 44 * u); g.stroke(); noShadow(g)
+    g.strokeStyle = alpha(LOOK.chromeHi, 0.35); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(x - 58 * u, y - 22 * u); g.lineTo(x - 18 * u, y - 22 * u); g.stroke()
+    g.strokeStyle = LOOK.night; g.lineWidth = 6 * u; g.beginPath(); for (let i = 0; i <= 90; i++) { const k = i / 90, cx = x - 40 * u - k * k * 190 * u, cy = y + 84 * u + Math.sin(k * Math.PI * 0.8) * 60 * u, q = k * TAU * 15; g.lineTo(cx + Math.cos(q) * 5 * u, cy + Math.sin(q) * 7 * u) } g.stroke()
+    return
+  }
   g.strokeStyle = LOOK.steelDark; g.lineWidth = 7 * u; g.beginPath(); g.moveTo(x - 60 * u, y + 90 * u); g.quadraticCurveTo(x - 150 * u, y + 150 * u, x - 70 * u, y + 190 * u); g.stroke()
   g.save(); g.translate(x, y); g.rotate(down ? 0 : -0.35); g.translate(down ? -34 * u : -20 * u, down ? 0 : 6 * u); shade(g, 14 * u, 8 * u, 0.7); g.strokeStyle = mix(LOOK.night, LOOK.bakelite, 0.4); g.lineCap = 'round'; g.lineWidth = 34 * u; g.beginPath(); g.moveTo(0, -78 * u); g.quadraticCurveTo(24 * u, 0, 0, 78 * u); g.stroke(); noShadow(g); g.lineWidth = 52 * u; for (const m of [-1, 1]) { g.beginPath(); g.moveTo(-7 * u, m * 80 * u); g.lineTo(-13 * u, m * 80 * u); g.stroke() }
   g.strokeStyle = alpha(LOOK.white, 0.22); g.lineWidth = 6 * u; g.beginPath(); g.moveTo(4 * u, -70 * u); g.quadraticCurveTo(28 * u, 0, 4 * u, 70 * u); g.stroke(); g.restore()

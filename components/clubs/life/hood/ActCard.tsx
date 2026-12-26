@@ -16,6 +16,7 @@ import {actControl, controlValue, controlsFor} from '@/lib/life/hood/acts/contro
 import {demoCursor, demoInputs, demoOf, type Stroke} from '@/lib/life/hood/acts/demos'
 import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
 import {alpha, spread, unspread} from '@/lib/life/hood/acts/scenes/paint'
+import {rehearse} from '@/lib/life/hood/acts/rehearse'
 import {closeStudio, openStudio, peopleIn, studioFrame, warmSprites, type Photographer} from '@/lib/life/hood/acts/scenes/sprites'
 import {clothOf, LOOK} from '@/lib/life/hood/acts/scenes/look'
 import type {Dial} from '@/lib/life/hood/acts/cards'
@@ -101,10 +102,13 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
       g.restore()
     }
     let notch = -1, lastSound = -500, reception = 0
+    // whoever comes in halfway is asked for before the clock starts (acts/rehearse.ts)
+    const wings = photosRef.current ? rehearse({act, seed, mode, v, level}) : null, dark = wings ? Object.assign(document.createElement('canvas'), {width: 8, height: 8}).getContext('2d') : null; let coming = !!wings && !!dark
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now
       const c = cv.current, g = c?.getContext('2d') ?? null, ph = phase.current
       if (paused.current || document.hidden) {raf=requestAnimationFrame(loop);return}
+      if (coming) { const q = wings!.next(); if (q.done) coming = false; else { dark!.setTransform(1, 0, 0, 1, 0, 0); paint(dark!, px.w, px.h, q.value, 0, {pop: 0, at: null, reduced: true}) } }
       studioFrame(dt)
       // the canvas is the whole phone; the picture he plays on sits in it, and what it stands on runs past its edges
       const n = pic.current, W = px.w, H = px.h
@@ -146,7 +150,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
         }
       } else {
         const s = st.current, j = juice.current, wasDone = actDone(s)
-        if (ph === 'play' && empty.current && empty.current < SHEETS_S && !(warmSprites() && peopleIn())) empty.current += dt
+        if (ph === 'play' && empty.current && empty.current < SHEETS_S && !(warmSprites() && !coming && peopleIn())) empty.current += dt
         else if (ph === 'play') {
           empty.current = 0
           const {frozen, tick} = juiceStep(j, dt, actLeft(s), wasDone)

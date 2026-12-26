@@ -59,8 +59,10 @@ export function openStudio(c: Photographer | null): void {
   for (const id of [...live.keys()]) { const a = askOf(id); if (!c || !a || ownClothes(a.who)) live.delete(id) }
   cut.clear()
 }
+/** who is seen from near in this act */
+const near = new Set<string>()
 /** the act is over: nobody takes pictures of a street that may be gone */
-export const closeStudio = (): void => { camera = null; wanted.clear() }
+export const closeStudio = (): void => { camera = null; wanted.clear(); near.clear() }
 const late = () => since > PEOPLE_S
 /** somebody is still to be photographed: the street behind the act has to keep dressing him, so it may not go to sleep yet */
 export const studioBusy = (): boolean => !!camera && wanted.size > 0
@@ -69,9 +71,9 @@ export function studioFrame(dt: number): void {
   if (!camera || !wanted.size) return
   since += dt; tried -= dt
   if (tried > 0) return
-  const all = [...wanted.values()], him = missed ? undefined : all.find(a => a.bust && ownClothes(a.who)), asks = him ? [him] : nextShot(all)
+  const all = [...wanted.values()], him = missed ? undefined : all.find(a => a.bust && (ownClothes(a.who) || near.has(a.id))), asks = him ? [him] : nextShot(all)
   tried = 0.12
-  for (const s of camera(asks, !!him)) { live.set(s.id, {...s, pic: null}); wanted.delete(s.id) }
+  for (const s of camera(asks, !!him)) { if (live.has(s.id)) for (const k of [...cut.keys()]) if (k.startsWith(s.id + '|')) cut.delete(k); live.set(s.id, {...s, pic: null}); wanted.delete(s.id) }
   // whoever is still dressing does not hold the others up: the next shot is of somebody else
   missed = !!him && wanted.has(him.id)
   for (const a of asks) if (wanted.has(a.id)) { wanted.delete(a.id); wanted.set(a.id, a) }
@@ -121,6 +123,8 @@ const paperOf = (id: string): string => id in AT ? id : PAPER[id] ?? 'f-man'
 function frameOf(id: string): {w: number; h: number; metres: number; mid: number; live: Live | null} | null {
   const a = camera ? askOf(id) : null
   if (a) { const s = live.get(id); if (s) return {w: s.w, h: s.h, metres: s.metres, mid: s.mid, live: s}; if (!wanted.has(id)) wanted.set(id, a)
+    // a stride is one shot: all its pictures are asked for with the first
+    if (a.of > 1) for (let n = 0; n < a.of; n++) { const q = id.slice(0, -1) + n, b = askOf(q); if (b && !live.has(q) && !wanted.has(q)) wanted.set(q, b) }
     // the other pictures of his stride are still on their way: the one that is in, never a shadow with nobody over it
     if (a.of > 1) for (let n = 0; n < a.of; n++) { const q = live.get(id.slice(0, -1) + n); if (q) return {w: q.w, h: q.h, metres: q.metres, mid: q.mid, live: q} }
     if (!late()) return null }
@@ -158,11 +162,18 @@ function cutOut(id: string, o: SpriteOpt, s: Live | null): HTMLCanvasElement | n
   cut.set(key, c)
   return c
 }
+/** he is seen from near: his next picture is of him alone, twice as fine */
+function closer(id: SpriteId): void {
+  if (!camera || near.has(id)) return
+  const a = askOf(id), s = live.get(id); if (!a?.bust || ownClothes(a.who)) return
+  near.add(id); if (!s || s.h / s.metres < 500) wanted.set(id, a)
+}
 /** a cut-out standing on (x, y): the middle of its foot, or of the edge it is cut at */
 export function sprite(g: G, id: SpriteId, x: number, y: number, o: SpriteOpt): boolean {
   const f = frameOf(id), c = f && cutOut(id, o, f.live)
   if (!f || !c) return false
   const h = o.h ?? f.metres * (o.m ?? 100), w = h * f.w / f.h
+  if (f.live && !o.dark && h > f.live.h * 1.7) closer(id)
   g.save(); g.translate(x, y); if (o.rot) { g.translate(0, -h / 2); g.rotate(o.rot); g.translate(0, h / 2) }
   if (o.flip) g.scale(-1, 1)
   if (o.alpha !== undefined) g.globalAlpha *= o.alpha
@@ -178,6 +189,8 @@ export function bodyAt(id: SpriteId, x: number, y: number, h: number): Partial<R
 }
 /** how to stand a person so that his neck is on (nx, ny) and his head is `head` pixels tall: a boy of six and a man of forty fill a close-up the same way */
 export function closeUp(id: SpriteId, nx: number, ny: number, head: number): {x: number; y: number; h: number} {
+  // a face that fills the phone is photographed on its own and near: out of the row it was seventy pixels of a head, drawn four times as big (26.12.2026)
+  closer(id)
   const s = live.get(id), n = s?.at.neck, v = n?.[1] ?? 0.36, h = head / v
   return {x: n && s ? nx - (n[0] - s.mid) * h * s.w / s.h : nx, y: ny + (1 - v) * h, h}
 }

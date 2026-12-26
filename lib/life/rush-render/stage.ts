@@ -936,11 +936,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let greetT = 0
   let clerkIs: {p: Person; at: 'till' | 'door'; was: Pick<Person, 'x' | 'z' | 'face' | 'work'>} | null = null
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
+  const firstWalker = people.length
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
   // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
   let streetLife: StreetLife | null = null
   const handsFull = new WeakSet<Look>()
-  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite, full: w => handsFull.has(w.look)}) } catch { streetLife = null } }
+  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite, full: w => handsFull.has(w.look), body: i => extras[firstWalker + i]}) } catch { streetLife = null } }
   // who comes and goes with the hour comes from the hood's own list (crews.ts): the host takes them off the level's standers
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
@@ -1007,6 +1008,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let roomY: ReturnType<typeof roomFloors> | null = null
   /** the act's own ground while one is played (acts/arena.ts): the yard's slab over the kerb */
   let actFloor: number | null = null
+  const topAt = new THREE.Matrix4()
   const groundAt = (x: number, z: number): number => {
     if (actFloor !== null) return actFloor
     if (!level.hood) return 0
@@ -2138,7 +2140,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       for (const r of rolled) r.rotation.z = 0
       rolled.clear()
       for (const f of [districtDress?.fleet, laneFleet || null, districtDress?.things]) f?.field.clear(staged)
-      for (const x of districtDress?.things?.tops ?? []) x.visible = !staged?.(x.position.x, x.position.z) }
+      for (const x of districtDress?.things?.tops ?? []) { const im = x as THREE.InstancedMesh; let on = !staged?.(x.position.x, x.position.z)
+        if (im.isInstancedMesh && staged) { on = true; for (let i = 0; i < im.count && on; i++) { im.getMatrixAt(i, topAt); on = !staged(topAt.elements[12]!, topAt.elements[14]!) } } x.visible = on } }
     const room = view.hall
     // Pause on S2's rear landing for the supporter view. Movement gives control straight back.
     const hallPlan = level.hood?.hall

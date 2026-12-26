@@ -441,8 +441,9 @@ registerAct<Mic>({
 })
 
 /* ─────────── DAD'S PACE · step when his foot lands, then the phone ─────────── */
-export type Pace = ExtraState & {act: 'dads-pace'; lv: number; phase: 'walk' | 'call'; pt: number; period: number; good: number; early: number; late: number; gap: number; leaned: number; out: boolean; called: boolean; press: Press}
-export const PACE = {walkS: 12, callS: 8, win: 0.2, period: 1.3, gapStep: 0.06, call: {x: 0.5, y: 0.72}, limitS: 24} as const
+/** `v: 'walk'`: the walk alone. Only the night the last bus went does anybody take out a phone (a boy of eight rang from a phone of 2020, and it was Dad on the screen, who was walking beside him; 26.12.2026) */
+export type Pace = ExtraState & {act: 'dads-pace'; v?: string; lv: number; phase: 'walk' | 'call'; pt: number; period: number; good: number; early: number; late: number; gap: number; leaned: number; out: boolean; called: boolean; press: Press}
+export const PACE = {walkS: 12, /** the walk is the whole game: a little longer */ moreS: 6, callS: 8, win: 0.2, period: 1.3, gapStep: 0.06, call: {x: 0.5, y: 0.72}, limitS: 24} as const
 /** the time of his next footfall after t, and of the nearest one */
 const footfall = (s: Pick<Pace, 'period' | 'pt'>) => { const k = Math.round(s.pt / s.period); return k * s.period }
 function paceStep(s: Pace, assisted: boolean): ActCue[] {
@@ -455,11 +456,12 @@ function paceStep(s: Pace, assisted: boolean): ActCue[] {
 }
 registerAct<Pace>({
   id: 'dads-pace', px: PORTRAIT,
-  start: o => ({extra: true, act: 'dads-pace', t: 0, done: false, lv: o.level ?? 0, phase: 'walk', pt: 0, period: PACE.period + (seeded(o.seed)() - 0.5) * 0.2, good: 0, early: 0, late: 0, gap: 0, leaned: 0, out: false, called: false, press: null}),
+  start: o => ({extra: true, act: 'dads-pace', v: o.v, t: 0, done: false, lv: o.level ?? 0, phase: 'walk', pt: 0, period: PACE.period + (seeded(o.seed)() - 0.5) * 0.2, good: 0, early: 0, late: 0, gap: 0, leaned: 0, out: false, called: false, press: null}),
   step: (s, dt) => {
     if (s.done) return []
     s.t += dt; s.pt += dt
-    if (s.phase === 'walk' && s.pt >= PACE.walkS) { s.phase = 'call'; s.pt = 0; return ['page'] }
+    if (s.phase === 'walk' && s.v === 'walk' && s.pt >= PACE.walkS + PACE.moreS) { s.done = true; return ['door', 'keep'] }
+    if (s.phase === 'walk' && s.v !== 'walk' && s.pt >= PACE.walkS) { s.phase = 'call'; s.pt = 0; return ['page'] }
     if (s.phase === 'call' && s.pt >= PACE.callS) { s.done = true; return ['door'] }
     if (s.t >= PACE.limitS && !s.done) s.done = true
     return []

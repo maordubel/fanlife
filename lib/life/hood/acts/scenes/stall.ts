@@ -71,7 +71,8 @@ export const spotScene = {
     const s = st as Spot, u = W / 640, club = clubOf(ink), sec = second(ink)
     tabletop(g, W, H, {cloth: true, scarf: fx.stage?.hapoel === false ? club : undefined, base: LOOK.cloth, lamp: {x: 0.5, y: 0.5}})
     // the stall's awning edge along the top
-    for (let k = 0; k < 10; k++) { g.fillStyle = k % 2 ? LOOK.paper : club; g.beginPath(); g.moveTo(k * W / 10, 0); g.lineTo((k + 1) * W / 10, 0); g.lineTo((k + 1) * W / 10, 30 * u); g.quadraticCurveTo((k + 0.5) * W / 10, 50 * u, k * W / 10, 30 * u); g.fill() }
+    for (let k = 0; k < 10; k++) { g.fillStyle = k % 2 ? LOOK.paper : club; g.beginPath(); /* its cloth goes on up out of the picture: a strip of it lay across the middle of the table (26.12.2026) */ g.moveTo(k * W / 10, -H); g.lineTo((k + 1) * W / 10, -H); g.lineTo((k + 1) * W / 10, 30 * u); g.quadraticCurveTo((k + 0.5) * W / 10, 50 * u, k * W / 10, 30 * u); g.fill() }
+    g.fillStyle = lin(g, 0, -H * 0.4, 0, 40 * u, [[0, alpha(LOOK.night, 0.92)], [0.75, alpha(LOOK.night, 0.45)], [1, alpha(LOOK.night, 0)]]); g.fillRect(0, -H, W, H + 40 * u)
     // the card he carries: the real shirt, drawn sharp (its three details)
     paper(g, W * 0.17, H * 0.19, W * 0.26, H * 0.2, {rot: -0.06})
     shirt(g, W * 0.17, H * 0.2, W * 0.18, {club, second: sec, sh: s.shirts[s.real], stitched: true})

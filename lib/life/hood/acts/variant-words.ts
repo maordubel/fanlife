@@ -164,6 +164,8 @@ export const VARIANT_WORDS: Record<string, string> = {
     'story.all': 'Seventeen doors, and nothing in your hand. You went to the match like that.', 'story.one': 'Sixteen are hers. One is in your pocket, and it opens nothing you need.',
     'story.ring': 'She took the ring from your hand. The stories stayed with you.',
   }),
+  ...scene('dads-pace.walk', {do: 'Walk at his pace', scene: 'A street, two of them side by side, one slower.', 'hint.walk': '“No hurry. We’ve got the whole street.”',
+    detail: 'Tap once each time his foot lands. Too early and you’re ahead of him. Too late and you’re behind.'}),
   ...scene('keepsake-give.scarf', {
     title: 'This one is on me', do: 'One hand stays on the child', hint: '“Don’t let go of him again.”', scene: 'An old man who found your child, a small hand in yours, a scarf over your arm',
     detail: 'One finger on the child’s hand, another holds the scarf out. With one thumb: hold his hand, offer, come back before it slips. The empty step beside you is an answer too.',

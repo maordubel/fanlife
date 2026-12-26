@@ -269,7 +269,7 @@ export function drawPanes(o: PictureKit): ActPicture {
   function wantCouch(): void { if (couchAsked) return; couchAsked = true; waits.push(loadProp('sofa').then(x => { if (x) stand(x, {u: 0, v: 0, yaw: Math.PI, s: [0.66, 0.78, 0.78]}, -1, couch) })) }
 
   /** where the people of the rooms stand: [across, back, turn] */
-  const PAINTERS = [[0.12, 1.35, 0.3], [0.58, 1.05, 0.9], [-0.5, 1.5, -0.8]] as const, DRUMMED = [[-0.08, 1.45, -0.2], [0.5, 1.6, 0.35]] as const, TEAM = [[0.02, 1.5, -0.4], [0.5, 1.58, 0.5]] as const, SEATS = [-0.02, 0.5, -0.5, 0.96] as const, FLOOD = [-0.6, -0.2, 0.2, 0.6] as const, EYES = [-0.36, 0.36] as const
+  const PAINTERS = [[0.12, 1.35, 0.3], [0.58, 1.05, 0.9], [-0.5, 1.5, -0.8]] as const, /* one, in the gap between him and the drum: the second stood behind the drummer and gave him three legs */ DRUMMED = [[-0.08, 1.45, -0.2]] as const, TEAM = [[0.02, 1.5, -0.4], [0.5, 1.58, 0.5]] as const, SEATS = [-0.02, 0.5, -0.5, 0.96] as const, FLOOD = [-0.6, -0.2, 0.2, 0.6] as const, EYES = [-0.36, 0.36] as const
   /** a narrow room keeps the thing it is about in sight: how far its things are moved over for it */
   const KEEPS: Partial<Record<RoomSet, number>> = {kitchen: 0.15, bed: -0.2, mics: 0.05, lockers: 0}
   let off = 0

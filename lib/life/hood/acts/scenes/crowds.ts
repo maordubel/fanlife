@@ -245,7 +245,7 @@ export const paceScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   if (!s.out) hand(() => { prop(g, 'propPhone2020', W * 0.5, y, H * 0.78) })
   if (!s.out) { chalkArrow(g, W * 0.5, H * 0.42 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 16), W * 0.07, -Math.PI / 2, LOOK.paper); return }
   // in his own hand: the phone hung over the road (26.12.2026)
-  hand(() => { prop(g, 'propPhone2020', W * 0.5, y, H * 0.78); sprite(g, 'f-dad', W * 0.5, H * 0.52, {h: H * 0.27, tint: LOOK.coat4, melt: true}) })
+  hand(() => { prop(g, 'propPhone2020', W * 0.5, y, H * 0.78); /* whoever he rings is not the man beside him */ sprite(g, 'friend', W * 0.5, H * 0.52, {h: H * 0.27, tint: LOOK.coat2, melt: true}) })
   beacon(g, W * PACE.call.x, H * PACE.call.y, W * 0.085, now, LOOK.white, fx.reduced); disc(g, W * PACE.call.x, H * PACE.call.y, W * 0.08, club)
   g.save(); g.translate(W * PACE.call.x, H * PACE.call.y); g.rotate(-0.8); g.strokeStyle = LOOK.white; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.arc(0, -W * 0.03, W * 0.04, 0.5, Math.PI - 0.5); g.stroke(); g.restore()
 }}
@@ -270,8 +270,8 @@ export const drumScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     tread(g, W, y - 2, H * 0.03, 0.3 + r * 0.16)
   }
   // the light on the block he faces: soft at its edges, and it ends on the people, not on a line
-  const tx = W * (0.18 + s.tr.target * 0.32); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(g, 0, 0, 0, H * 0.62, [[0, alpha(LOOK.glowSoft, 0.1)], [0.6, alpha(LOOK.glowSoft, 0.05)], [1, alpha(LOOK.glowSoft, 0)]])
-  for (let q = 0; q < 7; q++) { const e = 0.35 + q * 0.14; g.beginPath(); g.moveTo(tx - W * 0.05 * e, -10); g.lineTo(tx + W * 0.05 * e, -10); g.lineTo(tx + W * 0.19 * e, H * 0.62); g.lineTo(tx - W * 0.19 * e, H * 0.62); g.fill() } g.restore()
+  const tx = W * (0.18 + s.tr.target * 0.32); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(g, 0, -H * 0.35, 0, H * 0.62, [[0, alpha(LOOK.glowSoft, 0)], [0.5, alpha(LOOK.glowSoft, 0.07)], [0.75, alpha(LOOK.glowSoft, 0.05)], [1, alpha(LOOK.glowSoft, 0)]])
+  for (let q = 0; q < 7; q++) { const e = 0.35 + q * 0.14; g.beginPath(); g.moveTo(tx - W * 0.02 * e, -H * 0.4); g.lineTo(tx + W * 0.02 * e, -H * 0.4); g.lineTo(tx + W * 0.19 * e, H * 0.62); g.lineTo(tx - W * 0.19 * e, H * 0.62); g.fill() } g.restore()
   g.fillStyle = lin(g, 0, H * 0.6, 0, H, [[0, alpha(LOOK.night, 0)], [0.35, LOOK.night]]); g.fillRect(-20, H * 0.6, W + 40, H * 0.42)
   const hit = near < 0.1 ? 1 - near / 0.1 : 0, y = H * 1.03; sprite(g, 'drum', W * 0.5, y, {h: H * 0.37, tint: club})
   closing(g, W * 0.5, H * 0.79, W * 0.11, near * 2, near < 0.13, ink)
