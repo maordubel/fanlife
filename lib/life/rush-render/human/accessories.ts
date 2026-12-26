@@ -59,7 +59,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
   const grown=new Map<string,THREE.BufferGeometry>(),curlMats=new Map<string,THREE.Material>()
   // `age`: 0 the childhood's years, 1 from 1990, 2 from 2006 (human.ts period): his curls go grey with him
   // `dressed`: his clothes bring their own band, watch and chain; the rings in her ears and the glasses on his nose are theirs in any clothes
-  return (model:THREE.Object3D,id:string,lite:boolean,age=0,dressed=false)=>{
+  return (model:THREE.Object3D,id:string,lite:boolean,age=0,dressed=false,scarfed=false)=>{
     const name=id.replace(/^look-hta-/,'')
     const /* his curls are his whatever he wears */ own=groomOf(id)?undefined:CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
     const geo=cut&&head?grown.get(id)??curlsFor(model,cut):null
@@ -120,7 +120,8 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
         }
       }
     }
-    if(['rachel','pogi-adult','keren-adult','neighbour','yosef','keren','melanie','crowd-limor'].includes(name)){
+    // (a chain is under a scarf, not over it)
+    if(!scarfed&&['rachel','pogi-adult','keren-adult','neighbour','yosef','keren','melanie','crowd-limor'].includes(name)){
       const chest=model.getObjectByName('spine_03'),neck=model.getObjectByName('neck_01')
       if(chest && neck){
         model.updateMatrixWorld(true)

@@ -29,7 +29,7 @@ import {CLOTH_LIFT, lift, shadeSkin as applySkin} from './skin'
 import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import type {Neck} from '../../../kit/worn/record'
-import {COVERED, fitFor, fitPiece, loadArms, loadJersey, longSleeved, underSleeve} from './jersey'
+import {COVERED, fitFor, fitPiece, loadArms, loadJersey, longSleeved, underCollar, underSleeve} from './jersey'
 import {HOLDS, type IdleKind} from '../../hood/streetWear'
 import {skinnedNext} from './skinTier'
 import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
@@ -45,6 +45,7 @@ import {cheerAim, fingers, guardArm, layOne, newArms, palmOf, partHands, remembe
 import {handsOf, SHAPES, type Shape, type ShapeName} from './fingers'
 import {layHold, newHold, type HoldIn, type HoldName} from './holds'
 import {readJoint, readRig, rigOf, type Rig} from './rig'
+import {drape, frontOf, lieOn} from './scarfLie'
 import {CLIP_HOLD, flatHand, handInHand, lapAim, onSkirt} from './settle'
 import {cropOf, cropped, paintCrop, underOf} from './hairline'
 import {faceOf, paintFace, toneSkin} from './faces'
@@ -378,7 +379,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     if (kind === 'cig' && !h.puff) { h.puff = new THREE.Sprite(props.smoke); h.puff.name = 'idle-smoke'; h.puff.visible = false; h.root.add(h.puff) }
   }
   const tailorOf = createTailor({lite: !!x.lite, keep, mat})
-  const geo = {...scarfRing(keep), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
+  const geo = {...scarfRing(keep), tail: keep(new THREE.BoxGeometry(1, 1, 0.2).translate(0, -0.5, 0)), /** the same strip and bar with joints, for the end that lies on his chest */ long: keep(new THREE.BoxGeometry(1, 1, 0.2, 1, 8, 1).translate(0, -0.5, 0)), bar: keep(new THREE.BoxGeometry(1, 1, 0.24, 1, 3, 1).translate(0, -0.5, 0)), pack: keep(new THREE.CapsuleGeometry(0.5, 0.5, 5, 12)), strap: keep(new THREE.TorusGeometry(1, 0.11, 5, 14, Math.PI * 1.15)),
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
   // what an idle holds (hood/streetWear.ts HOLDS): a mobile, a folded paper, a camera, the mate's ball — shared by everybody
   const props = {
@@ -388,13 +389,14 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     smoke: keep(new THREE.SpriteMaterial({map: typeof document === 'undefined' ? null : keep(puff()), color: '#dfe2e6', transparent: true, opacity: 0.55, depthWrite: false})),
   }
   // Attach the fringe to the animated scarf tail without adding any draws per person.
-  const woven = x.streetLight && !x.lite ? (() => {
+  const weave = (body: THREE.BufferGeometry) => x.streetLight && !x.lite ? (() => {
     const tassels = Array.from({length: 10}, (_, i) =>
       new THREE.BoxGeometry(.061, .082 + .018 * (i % 3), .096).translate((i - 4.5) * .098, -1.032, 0))
-    const strip = mergeGeometries([geo.tail, ...tassels])
+    const strip = mergeGeometries([body, ...tassels])
     tassels.forEach(g => g.dispose())
-    return strip ? keep(strip) : geo.tail
-  })() : geo.tail
+    return strip ? keep(strip) : body
+  })() : body
+  const woven = weave(geo.tail), wovenLong = weave(geo.long)
   // the catch-light is a highlight, not a lamp: the day's lamps leave it alone (daylight.ts painted it dark glass by day — a black
   // dot in each eye at noon — and a glowing point after dark)
   const glintMat = keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#fff4e2').multiplyScalar(1.0), toneMapped: false, transparent: true, opacity: 0.45, depthWrite: false})); glintMat.userData.dayFixed = true
@@ -621,8 +623,8 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     })
     for (const m of tongues) m.removeFromParent()
     const dressed=!!o.outfit && !o.outfit.only
-    if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed)
-    else if((!dressed || who && SHADES.has(who)) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed)
+    if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed,!!o.scarf)
+    else if((!dressed || who && SHADES.has(who)) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed,!!o.scarf)
     { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
@@ -651,7 +653,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         if (over) tp.position.set(at.x + (back ? 0.034 : -0.034) * hs, at.y - 0.022 * hs, at.z + RL + 0.05 * hs)
         else tp.position.set(at.x - (back ? -0.05 : 0.062) * hs, at.y + (back ? 0.024 : 0.004) * hs, at.z + (back ? -R - 0.026 * hs : R * 0.75 + 0.02 * hs))
         const tl = new THREE.Mesh(woven, m), len = (over ? (back ? 0.33 : 0.3) : back ? 0.27 : 0.165) * hs; tl.scale.set(0.055 * hs, len, 0.06 * hs); tp.add(tl)
-        for (const at2 of [0.3, 0.58, 0.86]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.0562 * hs, 0.03 * hs, 0.066 * hs); bar.position.y = -len * at2 + 0.015 * hs; tp.add(bar) } chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
+        for (const at2 of [0.3, 0.58, 0.86]) { const bar = new THREE.Mesh(geo.tail, ms); bar.scale.set(0.0562 * hs, 0.03 * hs, 0.066 * hs); bar.position.y = -len * at2 + 0.015 * hs; tp.add(bar) } tp.userData.lie = {len, hs, loop: at.z + (0.01 + 0.008 * over) * hs + RL * 0.98}; chest.add(tp); h.tails.push(tp); h.scarf.push(tp) }
       h.scarf.forEach(s => s.traverse(n => { n.castShadow = !x.lite }))
     }
     if (o.pack) {
@@ -677,7 +679,21 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     h.carries = !!o.outfit?.pieces.some(p => IN_HAND.has(p.id)); h.drum = !!o.outfit?.pieces.some(p => p.id === 'drum')
     let own2: OwnShirt | null = null
     if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
+    layScarf(h, model)
     if (o.jersey || own2) dressJersey(h, a, model, portraitId, own2)
+  }
+  /** the front ends of his scarf lie on what he wears now (scarfLie.ts): asked when he is dressed, and again when his shirt changes */
+  const lies = new Map<string, {z: number; parts: THREE.BufferGeometry[]} | null>()
+  function layScarf(h: Human, model: THREE.Object3D): void {
+    const turn = h.qb.spine_03; if (!turn || !h.tails.length) return
+    // (people in the same clothes are measured once)
+    let wears = ''; model.traverse(n => { const m = n as THREE.SkinnedMesh; if (m.isSkinnedMesh && m.visible) wears += m.geometry.id + ',' })
+    for (const tp of h.tails) { const l = tp.userData.lie as {len: number; hs: number; loop: number} | undefined; if (!l || tp.userData.back) continue
+      const key = wears + [tp.position.x, tp.position.y, l.len, l.loop].map(n => n.toFixed(4)).join(), strips = tp.children as THREE.Mesh[]; let on = lies.get(key)
+      if (on === undefined) { const line = lieOn(frontOf(model, 'spine_03', turn, tp.position.x, 0.04 * l.hs, tp.position.y, l.len), 0.011 * l.hs, l.loop)
+        on = line && {z: line[0]!, parts: strips.map((m, i) => keep(drape(i ? geo.bar : wovenLong, line, l.len, m.scale, m.position.y)))}; lies.set(key, on) }
+      if (!on) continue
+      tp.position.z = on.z; tp.userData.tip = 0; strips.forEach((m, i) => { m.geometry = on.parts[i]! }) }
   }
   // a shirt fitted to a body is kept: he changes shirts more often than he changes bodies
   const fitted = new Map<string, THREE.BufferGeometry>()
@@ -720,10 +736,15 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       // his own bare arms: what the sleeve covers is not drawn, so no elbow comes through the cloth when he moves
       else if (cloth && !sweat) for (const m of skins) { const i = m.skeleton.bones.findIndex(b => b.name === 'upperarm_l'), n = names.indexOf('upperarm_l'); if (i < 0 || n < 0) continue
         const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|own|${m.id}`; let g = fitted.get(key); if (!g) { g = keep(underSleeve(m.geometry, names, rest, cloth, scale, rest[n]!.clone().multiply(m.skeleton.boneInverses[i]!).multiply(m.bindMatrix))); fitted.set(key, g) } m.geometry = g }
+      // nor what his head's skin has under the collar
+      if (want) model.traverse(n => { const m = n as THREE.SkinnedMesh, at = names.indexOf('neck_01'); if (!m.isSkinnedMesh || m.name !== 'Head' || at < 0 || m.userData.collared) return
+        const i = m.skeleton.bones.findIndex(b => b.name === 'neck_01'); if (i < 0) return
+        const key = `${who}|collar|${m.geometry.uuid}`; let g = fitted.get(key); if (!g) { g = keep(underCollar(m.geometry, new THREE.Vector3().setFromMatrixPosition(rest[at]!), scale, rest[at]!.clone().multiply(m.skeleton.boneInverses[i]!).multiply(m.bindMatrix))); fitted.set(key, g) } m.geometry = g; m.userData.collared = true })
       // under a sweatshirt his own chest and shoulders are not drawn: the open neck of the shirt he came in would show through
       if (sweat) for (const m of skins) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|limbs|${m.id}`; let g = fitted.get(key); if (!g) { g = limbsOnly(m); fitted.set(key, g) } m.geometry = g }
       for (const m of tops) { if (sweat) m.castShadow = false; const f = sweat ? tailorOf.frame(own2!.who) : null; if (f && m.geometry.getAttribute('aCoat')) m.material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012); else m.visible = false }
       if (sweat) model.traverse(n => { if (n.name === 'outfit_sleeve') { const f = tailorOf.frame(own2!.who); if (f) (n as THREE.Mesh).material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012) } })
+      layScarf(h, model)
     }).catch(e => warnOnce('jersey', e))
     inflight.set(p, h); void p.finally(() => inflight.delete(p))
   }
@@ -1483,7 +1504,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     const drag = rhythm && live ? 1 - Math.exp(-dt * (i ? 12 : 16)) : 1
     // the end in front lies on his chest and never goes into it; the one behind him flies out as he runs
     const free = Math.sin(S.ph * Math.PI * 4 + i) * 0.14 * moving + Math.sin(t * 1.7 + i + S.seed) * 0.035 - lean * 0.6
-    const pitchTarget = tp.userData.back ? Math.max(0.05, 0.1 + k * 0.7 + free) : Math.min(-0.3, -0.36 + k * 0.1 + free)
+    const tip = (tp.userData.tip as number | undefined) ?? 0.3
+    const pitchTarget = tp.userData.back ? Math.max(0.05, 0.1 + k * 0.7 + free) : Math.min(-tip, -tip + k * 0.1 + free)
     const swayTarget = (i ? 1 : -1) * (0.06 + k * 0.16) + clamp(S.yr * 0.06, -0.3, 0.3)
     tp.rotation.x += (pitchTarget - tp.rotation.x) * drag
     tp.rotation.z += (swayTarget - tp.rotation.z) * drag

@@ -139,7 +139,9 @@ export function drawSquare(o: PictureKit): ActPicture {
         if (f.filmT === undefined && s.palm !== null) { const p = hand('hero', 'r'); if (p.on) close(open, more(open, p, 0.5, 0, 0, o.accent, 1), 1 - 0.8 * s.palm) }
         sent(open); return
       }
-      if (s.done && s.end === 'open') { for (let i = 0; i < 4; i++) more(bars[i % 2]!, {u: 0.02, y: 0.4 - i * 0.1, v: -1.72}, [0.17, 0.1, 1]); sent(...bars); return }
+      if (s.done && s.end === 'open') { for (let i = 0; i < 4; i++) more(bars[i % 2]!, {u: 0.02, y: 0.4 - i * 0.1, v: -1.725}, [0.17, 0.1, 1])
+        // and the rest of it lies on the stone, or it is a strip stuck to the edge (26.12.2026)
+        for (let i = 0; i < 4; i++) more(bars[(i + 1) % 2]!, {u: 0.02, y: 0.449, v: -1.775 - i * 0.1}, [0.17, 0.104, 1], 0, 0, undefined, 1, -Math.PI / 2); sent(...bars); return }
       const who = ['hero', 'teen:0', 'teen:1', 'teen:2'], wide = (k: number) => lerp(0.13, 0.17, Math.min(1, k))
       for (let i = 0; i < 3; i++) { const a = hand(who[i]!, 'l'), b = hand(who[i + 1]!, 'r'); if (!a.on || !b.on) continue; const k = s.low[i]!, m = s.low[i + 1]!, soft = Math.min(1, (k + m) / 2); cloth(a, b, k > 1 || m > 1 ? 0.05 : 0.004 + 0.15 * soft, wide(soft)) }
       // the two ends nobody holds hang from the outer hands
