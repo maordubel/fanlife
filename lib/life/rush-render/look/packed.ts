@@ -11,14 +11,14 @@
 import type * as THREE from 'three'
 import type {GLTF, GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {KTX2Loader} from 'three/examples/jsm/loaders/KTX2Loader.js'
-import {dropMips, onPhone, thinPacked} from './diet'
-import {gpuHurt} from './sharp'
+import {readsPacked} from './diet'
+import {readsWith, takeIn} from './stream'
 
 export const HELPER = '/life/lib/basis/'
 const TRY_MS = 12_000
 /** a helper that answered once may still stop in the middle of a file: after this long the desk's own file is read */
 const READ_MS = 45_000
-type Reader = Pick<KTX2Loader, 'loadAsync' | 'dispose'>
+type Reader = Pick<KTX2Loader, 'loadAsync' | 'dispose'> & Partial<Pick<KTX2Loader, 'parse'>>
 
 /** which packed forms this device's card reads, asked once on a drawing surface that is given straight back */
 function forms(): string[] {
@@ -74,13 +74,66 @@ export function whole(g: Pick<GLTF, 'scene' | 'parser'>): boolean {
   return ok
 }
 
+type Json = {textures?: {extensions?: {KHR_texture_basisu?: {source?: number}}; source?: number}[]; images?: {bufferView?: number}[]; bufferViews?: {byteOffset?: number; byteLength: number}[]}
+/** where a model's pictures lie in its file, counted from the start of the file's data */
+export function picturesOf(json: Json): ({at: number; len: number} | null)[] {
+  return (json.textures ?? []).map(t => { const i = t.extensions?.KHR_texture_basisu?.source ?? t.source, v = i === undefined ? undefined : json.images?.[i]?.bufferView, b = v === undefined ? undefined : json.bufferViews?.[v]; return b ? {at: b.byteOffset ?? 0, len: b.byteLength} : null })
+}
+/** the model's large copies go to the store: the page keeps a small one, and reads the rest again when he comes near (look/stream.ts) */
+function storePictures(g: GLTF, url: string): void {
+  const where = picturesOf(g.parser.json as Json)
+  g.scene.traverse(o => {
+    const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
+    for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) for (const v of Object.values(m)) {
+      const t = v as THREE.Texture | null; if (!t || !(t as THREE.CompressedTexture).isCompressedTexture) continue
+      const i = (g.parser.associations.get(t) as {textures?: number} | undefined)?.textures, w = i === undefined ? null : where[i]
+      if (w) takeIn(t, {url, ...w})
+    }
+  })
+}
+
+/** a picture read again: its file is in the browser's own store by then. One file is read once for all it is asked for together */
+const FILES = new Map<string, Promise<ArrayBuffer>>()
+const fileOf = (url: string): Promise<ArrayBuffer> => {
+  let p = FILES.get(url)
+  if (!p) { p = fetch(url, {cache: 'force-cache'}).then(r => { if (!r.ok) throw new Error('no file'); return r.arrayBuffer() }); FILES.set(url, p); const done = () => { setTimeout(() => FILES.delete(url), 400) }; p.then(done, done) }
+  return p
+}
+/** the data of a model's file starts after its description */
+export const dataStart = (b: ArrayBuffer): number => 12 + 8 + new DataView(b).getUint32(12, true) + 8
+readsWith(from => using(async r => {
+  if (!r?.parse) throw new Error('no reader')
+  const file = await fileOf(from.url), at = from.at === undefined ? 0 : dataStart(file) + from.at, bytes = file.slice(at, from.len === undefined ? undefined : at + from.len)
+  const t = await read(r, new Promise<THREE.CompressedTexture>((ok, no) => { r.parse!(bytes, x => ok(x as THREE.CompressedTexture), no) }))
+  return t.mipmaps as unknown as {data: Uint8Array; width: number; height: number}[]
+}))
+
+/**
+ * Glass that bends what is behind it is drawn by three in a second full picture of the whole scene, sharp and smoothed, in
+ * every frame it is in view: a crate of bottles by the kiosk and the clock on his wall cost a second street and 42 MB of the
+ * card (measured 26.12.2026). Here glass is a clear, shining skin over what is behind it; what stands in the bottle is solid.
+ */
+export function plainGlass(root: THREE.Object3D): void {
+  root.traverse(o => {
+    const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
+    for (const x of Array.isArray(mat) ? mat : mat ? [mat] : []) {
+      const m = x as THREE.MeshPhysicalMaterial; if (!(m.transmission > 0)) continue
+      const see = m.transparent; m.transmission = 0
+      if (/glass/i.test(m.name)) { m.transparent = true; m.depthWrite = false; m.opacity = see || !m.map ? 0.22 : 0.82; m.roughness = Math.min(m.roughness, 0.12) }
+      m.needsUpdate = true
+    }
+  })
+}
+
 /** a phone reads its own packed copy of a model (`-m`), and the desk's file if that one fails; a desk reads its own */
-export async function loadForDevice(l: GLTFLoader, url: string, phone = onPhone()): Promise<GLTF> {
+export async function loadForDevice(l: GLTFLoader, url: string, phone = readsPacked()): Promise<GLTF> {
   const g = phone ? await using(async r => {
     if (!r) return null
-    try { const m = await read(r, l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb'))); if (!whole(m)) return null; if (gpuHurt()) thinPacked(m.scene); return m } catch { return null /* the desk's file, below */ }
+    try { const m = await read(r, l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb'))); if (!whole(m)) return null; storePictures(m, url.replace('.glb', '-m.glb')); return m } catch { return null /* the desk's file, below */ }
   }) : null
-  return g ?? l.loadAsync(url)
+  const got = g ?? await l.loadAsync(url)
+  plainGlass(got.scene)
+  return got
 }
 
 const LOOSE = new Map<string, Promise<THREE.Texture>>()
@@ -88,6 +141,6 @@ const LOOSE = new Map<string, Promise<THREE.Texture>>()
  *  once, however many surfaces ask: each gets its own texture over the same picture. One that failed is forgotten */
 export function packedPicture(url: string): Promise<THREE.Texture> {
   let p = LOOSE.get(url)
-  if (!p) { p = using(async r => { if (!r) throw new Error('no reader'); const t = await read(r, r.loadAsync(url)) as THREE.CompressedTexture; if (gpuHurt() && t.isCompressedTexture) dropMips(t, 512); return t as THREE.Texture }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
+  if (!p) { p = using(async r => { if (!r) throw new Error('no reader'); const t = await read(r, r.loadAsync(url)) as THREE.CompressedTexture; if (t.isCompressedTexture) takeIn(t, {url}); return t as THREE.Texture }); LOOSE.set(url, p); p.catch(() => LOOSE.delete(url)) }
   return p.then(t => t.clone())
 }

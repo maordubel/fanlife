@@ -110,10 +110,11 @@ describe('every card has a way on', () => {
     expect(host).toMatch(/onClose=\{\(\) => \{ setCloudFork\(null\); cloudHold\.current = false \}\} closeLabel=\{w\('hood\.fork\.later'\)\}/)
   })
   it('the street that cannot open offers Try again and Leave, in words', () => {
-    const err = host.slice(host.indexOf("role=\"alertdialog\" aria-label={w('hood.boot.err')}"))
-    expect(err).toMatch(/hood-boot-retry">\{w\('hood\.boot\.retry'\)\}/)
+    // (Sorry.tsx since 26.12.2026: the way back opens the page anew)
+    const err = readFileSync('components/clubs/life/hood/Sorry.tsx', 'utf8'); expect(host).toMatch(/<Sorry w=\{w\} why=\{error \? 'err'/)
+    expect(err).toMatch(/life="hood-sorry-go">[^\n]*w\('hood\.sorry\.go'\)/)
     expect(err).toMatch(/hood-boot-leave">\{w\('hood\.boot\.leave'\)\}/)
-    for (const lang of ['he', 'el']) { const j = JSON.parse(readFileSync(`lib/life/hood/i18n/${lang}.json`, 'utf8')) as Record<string, string>; expect(j['hood.boot.retry'], lang).toBeTruthy(); expect(j['hood.boot.leave'], lang).toBeTruthy() }
+    for (const lang of ['he', 'el']) { const j = JSON.parse(readFileSync(`lib/life/hood/i18n/${lang}.json`, 'utf8')) as Record<string, string>; expect(j['hood.sorry.go'], lang).toBeTruthy(); expect(j['hood.boot.leave'], lang).toBeTruthy() }
   })
 })
 

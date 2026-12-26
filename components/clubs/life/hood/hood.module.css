@@ -848,6 +848,10 @@
 .lgErr { position: absolute; inset: 0; z-index: 75; display: grid; place-items: center; padding: 18px; background: color-mix(in srgb, var(--lg-navy) 94%, transparent); }
 .lgErr .lgCard { gap: 14px; background: var(--lg-paper); box-shadow: var(--sh-paper); color: var(--lg-ink); }
 .lgErr .lgCard p { font-size: var(--fs-5); line-height: var(--lh-4); color: var(--lg-ink); }
+.lgErr[data-soft='true'] { background: color-mix(in srgb, var(--lg-navy) 58%, transparent); padding-block: calc(var(--lg-safe-t, 0px) + 18px) calc(var(--lg-safe-b, 0px) + 18px); }
+.lgErrBar { block-size: 6px; border-radius: var(--r-3); overflow: hidden; background: color-mix(in srgb, var(--lg-ink) 14%, transparent); }
+.lgErrBar i { display: block; block-size: 100%; background: var(--lg-club); transform-origin: 0 50%; transition: transform var(--m-move) var(--e-out); }
+.lgRoot[data-dir='rtl'] .lgErrBar i { transform-origin: 100% 50%; }
 .lgErrActions { display: grid; gap: 8px; }
 
 /* the end of a life: the question, the stub he can send, then what he became */

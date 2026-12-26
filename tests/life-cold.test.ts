@@ -50,4 +50,14 @@ describe('what the card puts down (rule life-phone-card)', () => {
     s.stand(0, 0, COLD.rest * 3)
     expect(s.card.has(s.map(0))).toBe(true)
   })
+  it('a person is asked for by where he stands, many of one thing by the nearest of them and its own width', () => {
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 5000), got = new Map<THREE.Texture, {w: number; far: number; span: number}>(); cam.position.set(0, 0, 0); cam.lookAt(0, 0, 50)
+    const mat = () => new THREE.MeshStandardMaterial({map: new THREE.Texture()})
+    const benches = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 8), mat(), 3), at = new THREE.Matrix4(); [30, 60, 2000].forEach((z, i) => benches.setMatrixAt(i, at.makeTranslation(0, 0, z))); benches.frustumCulled = false; scene.add(benches)
+    const man = new THREE.SkinnedMesh(new THREE.BoxGeometry(1, 2, 1), mat()); man.frustumCulled = false; man.position.set(0, 0, 41.5); scene.add(man); scene.updateMatrixWorld(true)
+    const k = coldKeeper({scene, cam, me: () => ({x: 0, z: 0}), pictures: (m, out) => { out.push((m as THREE.MeshStandardMaterial).map!) }, onCard: () => false, send: () => undefined, forget: () => undefined, ask: (t, w, far, span) => got.set(t, {w, far, span})})
+    k.look(0)
+    const b = got.get((benches.material as THREE.MeshStandardMaterial).map!)!, p = got.get((man.material as THREE.MeshStandardMaterial).map!)!
+    expect(b.w).toBeCloseTo(2, 1); expect(b.far).toBeCloseTo(29, 1); expect(p.far).toBeCloseTo(40, 1); expect(p.w).toBe(3)
+  })
 })

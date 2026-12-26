@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {SHADOW_LAYER} from './kit'
-import {onPhone} from './diet'
+import {readsPacked} from './diet'
 import {loadForDevice} from './packed'
 import {onceDrawn} from './props'
 
@@ -63,7 +63,7 @@ async function fetchModel(path: string, phone = false): Promise<Raw | null> {
   } catch { return null }
 }
 /** one download a model for the whole visit (the device does not change in it); never rejects */
-export function loadModel(path: string, phone = onPhone()): Promise<Raw | null> {
+export function loadModel(path: string, phone = readsPacked()): Promise<Raw | null> {
   let p = CACHE.get(path); if (p) return p
   // a dropped file is asked for once more, and one that never came is forgotten: the next ask fetches again
   p = LOAD(path, phone).catch(() => null).then(r => r || typeof window === 'undefined' ? r : new Promise<void>(d => setTimeout(d, 1500)).then(() => LOAD(path, phone).catch(() => null)))
