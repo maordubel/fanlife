@@ -1,15 +1,15 @@
 {
  "before": {
-  "object": 9,
-  "act": 335,
-  "model": 244,
-  "nothing": 1888
+  "object": 13,
+  "act": 333,
+  "model": 243,
+  "nothing": 1886
  },
  "now": {
   "object": 2002,
   "act": 34,
   "model": 117,
-  "nothing": 323
+  "nothing": 322
  },
  "open": {
   "radio": 13,
@@ -27,7 +27,7 @@
   "key": 3,
   "pen": 7,
   "coin": 8,
-  "newspaper": 12,
+  "newspaper": 11,
   "cup": 7,
   "drum": 8,
   "shoes": 2,

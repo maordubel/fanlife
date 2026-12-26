@@ -25,10 +25,21 @@ export type WorkerData = {talks: Record<string, WTalk>; words: Record<string, st
 /** the colour a club's people say when THE WORKER's people say “red” */
 export const CLUB_COLOUR: Readonly<Record<string, string>> = {'hapoel-tel-aviv': 'red', 'hapoel-petah-tikva': 'blue', 'aek-athens': 'yellow', panathinaikos: 'green', olympiacos: 'red', celtic: 'green', 'st-pauli': 'brown',
   'partizan-belgrade': 'black-and-white', fenerbahce: 'yellow-and-navy', 'raja-casablanca': 'green', 'zrinjski-mostar': 'red', atalanta: 'black-and-blue'}
+/** the same colour in Hebrew, by gender and number: him, her, them, them (f) */
+const HE_COLOUR: Readonly<Record<string, readonly [string, string, string, string]>> = {green: ['ירוק', 'ירוקה', 'ירוקים', 'ירוקות'], blue: ['כחול', 'כחולה', 'כחולים', 'כחולות'], yellow: ['צהוב', 'צהובה', 'צהובים', 'צהובות'], brown: ['חום', 'חומה', 'חומים', 'חומות']}
+const HE_RED: Readonly<Record<string, number>> = {'אדום': 0, 'אדומה': 1, 'אדומים': 2, 'אדומות': 3}
+/** red that is nobody's club: an editor's pen, a card, a light */
+const PLAIN_RED = /red (?:circle|pen|pencil|card|light|line|wine|eyes)|(?:עיגול|עט|כרטיס|אור|קו|יין|עיניים) (?:ב)?אדו/i
+/** THE WORKER's red is his club's: at another club the shirt, the scarf, the sign and the shout are that club's own colour (26.12.2026: the end of Panathinaikos shouted "Red") */
+export function ownColour(t: string, club: string): string {
+  const col = CLUB_COLOUR[club]; if (!col || col === 'red' || col.includes('-') || PLAIN_RED.test(t)) return t
+  const he = HE_COLOUR[col], en = t.replace(/\b(R|r)ed\b/g, (_, r: string) => r === 'R' ? col.charAt(0).toUpperCase() + col.slice(1) : col)
+  return he ? en.replace(/(^|[^א-ת])([ושהבלמכ]{0,3})(אדומים|אדומות|אדומה|אדום)(?![א-ת])/g, (_, b: string, a: string, w: string) => b + a + he[HE_RED[w]!]) : en
+}
 /** a ported line with the club's own names in it; an unknown name stays the role's own word */
 export function fillPorted(t: string, nameOf: (who: string) => string, club: string): string {
   const col = CLUB_COLOUR[club] ?? 'club'
-  return t.replace(/\{(\w+)\}/g, (m, k: string) => k === 'colour' ? col : k === 'Colour' ? col.charAt(0).toUpperCase() + col.slice(1) : nameOf(k) || m)
+  return ownColour(t, club).replace(/\{(\w+)\}/g, (m, k: string) => k === 'colour' ? col : k === 'Colour' ? col.charAt(0).toUpperCase() + col.slice(1) : nameOf(k) || m)
 }
 
 /**
@@ -57,7 +68,7 @@ let DATA: WorkerData | null = null
 /** THE WORKER's conversations, once (its club only); the words join the hood's table */
 export async function loadWorker(addWords: (w: Record<string, string>) => void, club: string = WORKER_CLUB, nameOf: (who: string) => string = () => ''): Promise<WorkerData> {
   if (!DATA) DATA = (await import('./worker-talks.gen')).DATA
-  addWords(club === WORKER_CLUB ? DATA.words : Object.fromEntries(Object.entries(DATA.words).map(([k, v]) => [k, DATA!.ported?.[k] ? fillPorted(DATA!.ported[k]!, nameOf, club) : v])))
+  addWords(club === WORKER_CLUB ? DATA.words : Object.fromEntries(Object.entries(DATA.words).map(([k, v]) => [k, DATA!.ported?.[k] ? fillPorted(DATA!.ported[k]!, nameOf, club) : ownColour(v, club)])))
   return DATA
 }
 /** (tests and the QA stand set the data directly) */

@@ -13,6 +13,7 @@ import type {Sim} from '@/lib/life/rush/sim'
 import type {AmbState} from '@/lib/life/hood/ambient'
 import {lookAt, pose, turnTo, type FigureData, type Gesture, type Mood} from './figure'
 import {humanPoint, isSkinned} from './human/human'
+import {atWork} from './business'
 import {dressEra} from './era'
 import {shutterTexture, signMarks} from './look/town'
 import {dressKiosk} from './look/places'
@@ -102,7 +103,7 @@ export function dressHood(x: HoodCtx): HoodDress {
 
   /* the people: named, solid in the sim. Each sees the boy coming, turns to him, and — in a conversation he started — comes
      a step nearer, bends to him if he is small, and says the line with his face and his hands (`talk.ts` → `feelOf`). */
-  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, ox: 0, oz: 0, lx: p.x, lz: p.z, near: false} })
+  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, at: atWork(p.id, scene, keep), ox: 0, oz: 0, lx: p.x, lz: p.z, near: false} })
   // over whoever waits to talk: LIFE's round "!" badge in the club's colour ringed in cream (the same mark as the street's,
   // stage.ts), facing the lens at every turn, never dimmed by the hour
   const badge = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = 64
@@ -138,7 +139,7 @@ export function dressHood(x: HoodCtx): HoodDress {
       held.visible = false; tails.forEach(m => { m.visible = false })
       for (const q of figs) {
         const {p, f} = q
-        if (film?.has(p.id)) continue
+        if (film?.has(p.id)) { q.at?.hide(); continue }
         const d = Math.hypot(sim.x - p.x, sim.z - p.z), nearHim = d < 14, talking = talk?.who === p.id
         const tall = (f.userData as {tall?: number}).tall ?? (f.scale.y || 1), small = child && tall > 0.86
         // he comes a step nearer to whoever he is talking to (never the other way round: nobody moves the player)
@@ -183,6 +184,8 @@ export function dressHood(x: HoodCtx): HoodDress {
               rL.set(nk.x - fx * out - rx * wide, nk.y + up, nk.z - fz * out - rz * wide).lerp(wr.set(mineL.x - fx * 0.06, mineL.y + 0.03, mineL.z - fz * 0.06), c)
               reach = a > 0.02 ? rR : null; reachL = a > 0.02 && d < 0.5 ? rL : null }
           }
+          // (what he was at stays by him: a broom in his left hand, a ball under his foot)
+          const by = q.at?.idle(f, {home: p, away: mv > 0.3 || !!p.from, child}); if (by && real && !reachL && !kneel) reachL = wl.set(by.x, by.y, by.z)
           if (real && talk.beat === 'scarf' && small) kneel = 1 // he stays down at the boy's eye level for the whole of it
           // his eyes are on the boy's, wherever the boy's are
           let down = kneel ? 0 : small ? (hands ? 0.14 : 0.02) : 0
@@ -208,8 +211,12 @@ export function dressHood(x: HoodCtx): HoodDress {
           const hail = amb && p.id === 'kiosk' && amb.noticed.kiosk !== undefined && amb.t - amb.noticed.kiosk < 3.2
           const calls = !!amb?.captions.some(c => c.spot === p.id)
           // he sees the boy coming and smiles; one hand calls him over, rests, calls again; open palms as he gets near
+          // busy with something of his own until the boy is near (business.ts), and it stays by him while he looks up
+          if (q.at) { const away = mv > 0.3 || !!p.from || !!p.beside
+            if (!away && q.at.work(f, {d, calls: calls || !!hail, child}, t, dt)) continue
+            q.at.idle(f, {home: p, away, child}) }
           pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
-            gesture: mv > 0.3 ? null : giver && d < 14 && d > 3.4 ? ((t * 0.15) % 1 < 0.45 ? 'wave' : null) : giver && d <= 3.4 && d > p.r ? 'open' : hail ? 'wave' : null,
+            gesture: mv > 0.3 ? null : giver && d < 14 && d > 3.4 ? ((t * 0.15) % 1 < 0.45 ? 'wave' : null) : giver && d <= 3.4 && d > p.r ? 'open' : hail || calls ? 'wave' : null,
             lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls ? 1 : 0}, t, dt)
         }
       }

@@ -220,6 +220,7 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
 .use[data-at='rest'] { inset-block: auto calc(var(--pad-b) + 72px); inset-inline: auto var(--pad-e); transform: none !important; }
 .use > button { pointer-events: auto; position: relative; display: inline-flex; align-items: center; gap: var(--s-2); min-block-size: 48px; max-inline-size: min(62vw, 20rem); padding-block: 4px; padding-inline: 8px 14px; border: 0; border-radius: var(--r-3); background: var(--lg-panel); color: var(--ink); box-shadow: var(--sh-panel); font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--t-md); line-height: var(--lh-3); letter-spacing: var(--ls-tight); text-transform: uppercase; text-align: start; cursor: pointer; animation: hudUse var(--m-state) var(--e-out) both; }
 .use[data-at='thing'] > button { transform: translate(-50%, -100%); }
+.use[data-hush='true'] { visibility: hidden; }
 .use > button > i { flex: none; inline-size: 28px; block-size: 28px; display: grid; place-items: center; border-radius: var(--r-2); background: var(--club); color: var(--lg-on-hot, var(--lg-on-accent)); }
 .use > button > i svg { inline-size: 16px; block-size: 16px; }
 .use > button:active { filter: brightness(1.15); }
