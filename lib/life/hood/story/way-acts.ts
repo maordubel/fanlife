@@ -47,6 +47,7 @@ export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC
   'the-new-gate/a-piece-of-the-old': TURN_ID as unknown as ActId,
   // the first morning at work, and the only bus on time is theirs: he rides it, at the back, with nothing said
   'the-only-bus/board': FACE_ID as unknown as ActId}
+const LEVEL_ID = 'eye-level' // (acts3d/level.ts)
 /** the wave of the hands (acts3d/{hand,cab,mark}.ts): each opens on the line of whoever asks for it (`say`), or where he gets to (`go`), in the variant of that year */
 export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({say: string; go?: never} | {go: string; say?: never})>> = {
   'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
@@ -69,6 +70,17 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'm10-rival-bus/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.m10-rival-bus.crowd', v: 'against'},
   // he shouts, he walks slowly, and they come after him and not after the banner
   'their-banner/the-decoy': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.their-banner.mate', v: 'bait'},
+  // the approved script's grown nights (grown-nights.ts): his friend's walk in a happy city, the coin in the drum, the week before
+  // the gate, a small hall from its first wall to its third night, a lamp by a small bed, the full row, and Dad in another city
+  'happy-city/the-walk': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.happy-city.walk', v: 'crowd'}, 'lent-drum/by-ear': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.lent-drum.by-ear', v: 'sound'},
+  'forty-people/all-of-it': {act: PANES_ID as unknown as ActId, say: 'story.s.forty-people.all-of-it', v: 'four'}, 'our-own-wall/hang-it': {act: TURN_ID as unknown as ActId, say: 'story.s.our-own-wall.hang-it', v: 'up'},
+  'wet-socks/by-hand': {act: TURN_ID as unknown as ActId, say: 'story.s.wet-socks.by-hand', v: 'leak'}, 'until-morning/all-three': {act: PANES_ID as unknown as ActId, say: 'story.s.until-morning.all-three', v: 'night'},
+  'the-small-lamp/beside-the-bed': {act: FACE_ID as unknown as ActId, say: 'story.s.the-small-lamp.bed', v: 'awake'}, 'one-more-seat/all-of-them': {act: PANES_ID as unknown as ActId, say: 'story.s.one-more-seat.all-of-them', v: 'row'},
+  'count-them-back/in-front': {act: LEVEL_ID as unknown as ActId, say: 'story.s.count-them-back.in-front', v: 'third'},
+  // the short cut comes out in the middle of everybody: a small hand in his, and then only heads
+  'their-first/the-short-cut': {act: LEVEL_ID as unknown as ActId, go: 'pitch', v: 'father'},
+  // the owner in pencil: the bank, the dressing room, the press, seven days; and a kiosk with one buyer too few
+  'r-owner-s3/the-shutter': {act: PANES_ID as unknown as ActId, say: 'story.s.r-owner-s3.week', v: 'week'}, 'the-shutters/the-third-buyer': {act: FACE_ID as unknown as ActId, say: 'story.s.the-shutters.buyer', v: 'bluff'},
   // three times a seat was kept for him, and tonight all three want him again
   'life-three-chairs/the-chairs': {act: PANES_ID as unknown as ActId, say: 'story.s.life-three-chairs.chairs'},
   // across the city among the other colours, the scarf under a coat: nothing may show on his face

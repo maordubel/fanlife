@@ -382,7 +382,7 @@ export const LEVEL_PLUG = plug<LevelS>({
   },
   words: {
     'story.act.eye-level.title': 'Eye level',
-    'story.act.eye-level.title.third': 'The third time',
+    'story.act.eye-level.title.third': 'Brown shoes',
     'story.act.eye-level.cut.1': 'A small hand in yours',
     'story.act.eye-level.cut.2': 'His shoes. Remember them',
     'story.act.eye-level.cut.3': 'And then only heads',

@@ -40,6 +40,10 @@ describe('they come to him (rule life-one-yes)', () => {
     expect(besideHim(n, me, [{id: 'dad', x: 0, z: 30}])).toBe(false)
     expect(besideHim({...n, line: 'no.such.line'}, me, [{id: 'dad', x: 0, z: 1.9}])).toBe(false)
   })
+  it('who set off with an errand keeps it when he has said yes to somebody else on the way', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(src).toContain('errandRef.current = {t, plan: playRef.current.plan}'); expect(src).toContain('if (free && er.plan === pl.plan) { openScript(er.t)')
+  })
   it('the first evening is one story: no other tale opens before it is done', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(src).toContain('if (!playRef.current.state.done.length) return null')

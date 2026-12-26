@@ -113,5 +113,7 @@ export const LINES: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.r-dist-s4.c': [b('n', 'r-dist-s4.turn.1', {as: 'aside'}), b('n', 'r-dist-s4.turn.2', {as: 'aside'}), b('n', 'r-dist-s4.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.r-owner-s1.c': [b('n', 'r-owner-s1.turn.1', {as: 'aside'}), b('n', 'r-owner-s1.turn.2', {as: 'aside'})],
   'story.m.r-owner-s2.c': [b('n', 'r-owner-s2.turn.1', {as: 'aside'}), b('n', 'r-owner-s2.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.forty-people.c': [b('n', 'forty-people.turn.1', {as: 'aside'}), b('n', 'forty-people.turn.2', {as: 'aside'}), b('n', 'forty-people.turn.3', {as: 'aside', shot: 'close'})],
+  'story.m.count-them-back.c': [b('n', 'count-them-back.turn.1', {as: 'aside'}), b('n', 'count-them-back.turn.2', {as: 'aside'}), b('n', 'count-them-back.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.r-owner-s3.c': [b('n', 'r-owner-s3.turn.1', {as: 'aside'}), b('n', 'r-owner-s3.turn.2', {as: 'aside'})],
 }

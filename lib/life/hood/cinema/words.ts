@@ -9,7 +9,7 @@ export const CINEMA_WORDS: Readonly<Record<string, string>> = {
   'cinema.meet.kiosk': 'The kiosk. The radio that never goes off.',
   'cinema.meet.neighbour': 'The neighbour. The door that always opens, with food behind it.',
   'cinema.meet.elder': 'The old man of the end. The same step for fifty years.',
-  'cinema.meet.later': 'He will matter later.',
+  'cinema.meet.later': 'One to remember.',
   'cinema.chapter': 'Chapter {n}',
   'cinema.chapter.story': 'The story of',
   'cinema.road': 'A road opens', 'cinema.take': 'Today',
