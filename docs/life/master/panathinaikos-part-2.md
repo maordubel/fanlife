@@ -5391,7 +5391,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   - On opening: reputation +1 · the life remembers `wk:ending:a5-close` = there
 
 - **Branch 3** — when: `life:a5:shirt` is `ofir-scarf` · he lives it: inside
-  > *Dad puts a hand on your shoulder and steers you inside. In an ordinary shirt, with Kostas's little scarf round your neck — and that's enough for someone by the fence to say “little red”.*
+  > *Dad puts a hand on your shoulder and steers you inside. In an ordinary shirt, with Kostas's little scarf round your neck — and that's enough for someone by the fence to say “little green”.*
   - On opening: reputation +1 · Kostas: fondness +1 · the life remembers `wk:ending:a5-close` = there
 
 - **Branch 4** — when: has `a5:plain` · he lives it: inside
@@ -8644,7 +8644,7 @@ The last away day: 9 lives × 4 companies × 3 answers at the door = 108 end car
   > **Despina:** “If you're going — go now, before your mum sees you.”
 
 - **Branch 2** — when: always
-  > *Despina's sitting on the step with a red scarf on her knees, pulling at a thread that's come loose.*
+  > *Despina's sitting on the step with a green scarf on her knees, pulling at a thread that's come loose.*
   > **Despina:** “It's my brother's. He left it on the bed, and he'll die without it.”
   > *She looks at you like someone who already knows where you're going.*
   - **What's it like there? On the terrace.** `ask` → Despina: fondness +1 · reputation +1 · then `keren-terrace`

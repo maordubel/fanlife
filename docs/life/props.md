@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19054 story lines read, 3483 name a thing a hand could hold, in 1270 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2475.
+19058 story lines read, 3483 name a thing a hand could hold, in 1270 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2475.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 2002 (81%) |
-| the mini-game that is about it | 336 | 34 (1%) |
-| a model in the room, or in the street | 244 | 117 (5%) |
-| **nothing, the word alone** | 1886 | **322 (13%)** |
+| an object drawn on the glass | 13 | 2002 (81%) |
+| the mini-game that is about it | 334 | 34 (1%) |
+| a model in the room, or in the street | 243 | 117 (5%) |
+| **nothing, the word alone** | 1885 | **322 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -167,7 +167,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | photo | 104 | 81 | · | 7 | 16 |
 | ticket | 103 | 75 | 5 | 9 | 14 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
-| scarf | 97 | 76 | 3 | 4 | 14 |
+| scarf | 98 | 77 | 3 | 4 | 14 |
 | coat | 97 | 75 | · | 4 | 18 |
 | ball | 80 | 62 | 3 | 5 | 10 |
 | box | 68 | 56 | · | 1 | 11 |
@@ -177,7 +177,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | bag | 53 | 44 | 1 | 5 | 3 |
 | key | 52 | 47 | · | 2 | 3 |
 | pen | 50 | 43 | · | · | 7 |
-| coin | 49 | 38 | 1 | 2 | 8 |
+| coin | 48 | 37 | 1 | 2 | 8 |
 | newspaper | 48 | 32 | · | 5 | 11 |
 | cup | 47 | 38 | · | 2 | 7 |
 | drum | 44 | 34 | 1 | 1 | 8 |

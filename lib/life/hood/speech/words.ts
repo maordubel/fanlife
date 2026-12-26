@@ -4,10 +4,12 @@
  * `i18n/speech.he.json` and `i18n/speech.el.json`, written as speech in each language, not translated word for word.
  * GOLD EXTRA wording: no fact, choice, effect or name in the scene it says is changed (staged.ts names the line each stands for).
  */
+import {FIRST_WORDS} from './words-first'
 import {LINE_WORDS} from './words-lines'
 
 export const SPEECH_WORDS: Record<string, string> = {
   ...LINE_WORDS,
+  ...FIRST_WORDS,
   'sp.bed.1': 'Still *warm*.',
   'sp.bed.2': 'Five more min—',
   'sp.bed.3': '{name}! I need your *hands*!',

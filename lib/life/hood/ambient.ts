@@ -53,7 +53,8 @@ export function hoodAmbient(level: Level, lite = false): AmbState {
   return {spots, t: 0, noticed: {}, said: {}, count: {}, captions: [], n: 0, ball, kickAt: -9}
 }
 
-function say(a: AmbState, spot: string, key: string, out: AmbEvent[]): void {
+/** a line of the street over somebody's head */
+export function say(a: AmbState, spot: string, key: string, out: AmbEvent[]): void {
   a.captions = a.captions.filter(c => c.spot !== spot)
   a.captions.push({id: ++a.n, spot, key, t0: a.t, until: a.t + CAPTION_S}); a.said[spot] = a.t
   out.push({k: 'caption', spot, key})

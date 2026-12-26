@@ -6185,6 +6185,7 @@
     "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/saidThing.ts",
     "lib/life/hood/speech/speech.ts",
+    "lib/life/hood/speech/staged-first.ts",
     "lib/life/hood/spray.ts",
     "lib/life/hood/story/call.ts",
     "lib/life/hood/story/drama/players.ts",
