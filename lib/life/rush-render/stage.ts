@@ -1225,7 +1225,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     __hoodPlaces: () => placesDress?.probe() ?? null })
   const seeThrough: THREE.Object3D[] = []
   /** an act's place is up before its people are shown: which act, how long is left to wait, frames it has been whole */
-  let setOf = '', setWait = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
+  let setOf = '', setWait = 0, setHim = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
   /** something of the act's set is still being compiled off the camera (or none of it is there yet) */
   const setHalf = (): boolean => { let half = false, any = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh) { any = true; if (!o.layers.isEnabled(0)) half = true } }); return half || !any }
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, eyesK = 0, eyesBare = renderer.toneMappingExposure, eyesSet = -1, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
@@ -2320,10 +2320,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       // the place first, then the people: while a table or a wall of it is still being compiled off the camera nobody stands
       // in half a set (his mother sat at no table in the first picture, 24.12.2026); four seconds at most, once an act;
       // and whoever has a face of their own is not shown in another's while theirs is on its way (his mate was one boy in the film and another in the goal, 26.12.2026)
-      if (af.act !== setOf) { setOf = af.act; setWait = 4; setCalm = 0; if (troupe && lookRows.length) for (const c of wa.cast) { const f = named.get(c.who), row = f && lookOf(c.who); if (f && row) troupe.wear(f, row) } } // (asked for here: the street may not have asked for him yet)
+      if (af.act !== setOf) { setOf = af.act; setWait = 4; setHim = 6; setCalm = 0; if (troupe && lookRows.length) for (const c of wa.cast) { const f = named.get(c.who), row = f && lookOf(c.who); if (f && row) troupe.wear(f, row) } } // (asked for here: the street may not have asked for him yet)
       if (setWait > 0) { let half = setHalf() || !!troupe?.coming(hero) // (he too: he stood at the gate in one shirt with his arms out, and played in another, 26.12.2026)
         for (const c of wa.cast) { const f = c.who.startsWith('row:') ? null : named.get(c.who); if (f && troupe?.coming(f)) half = true }
-        setWait -= dt; setCalm = half ? 0 : setCalm + 1; if (setCalm > 5) setWait = 0
+        setWait -= dt; if (setWait <= 0 && setHim > 0 && troupe?.coming(hero)) { setHim -= dt; setWait = 0.01 } /* he is on every frame of it: up to ten seconds for him */ setCalm = half ? 0 : setCalm + 1; if (setCalm > 5) setWait = 0
         if (af.hold) af.hold.on = half && setWait > 0
         if (half) { hero.visible = false; for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) f.visible = false } } }
       // what they hold goes into the hands as they are now (after the pose)
