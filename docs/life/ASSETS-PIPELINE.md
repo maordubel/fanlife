@@ -156,5 +156,5 @@ The leads no longer wear a MakeHuman face. `public/life/assets/faces/<id>.webp` 
 (Drive, `LIFE_REALISM_ASSET_DRAFTS/R6_character_reference`) or, where the Drive has none, off THE WORKER's plate
 (`public/life/art/face*.webp`); `scripts/life/faces/fit.py` says which is whose and solves how the head is moved to meet it.
 `public/life/assets/hair/strands.webp` is drawn in code (`strands.py`). `public/life/assets/portraits/<id>.webp` is the picture beside
-his words (`portraits.py`), from the same sources; `between.py` makes the one sheet between Mum's two, and the friends' twenties are the man's picture before the grey (`YOUNG`); `<id>-c.webp` is where the club's colour goes on his clothes. The landmarks and the
+his words (`portraits.py`), from the same sources; `between.py` makes the one sheet between Mum's two, `mend.py` gives Keren's damaged nineties plate its skin and its paper back (`+keren-90`: her picture from 13 to 31), and the friends' twenties are the man's picture before the grey (`YOUNG`); `<id>-c.webp` is where the club's colour goes on his clothes. The landmarks and the
 cut-outs are read with MediaPipe (Apache-2.0) at the desk; nothing of it ships. The sheets and the plates are the owner's own.

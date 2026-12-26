@@ -15,14 +15,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 # then: how light his skin is (linear), and what the picture needs: `calm` a hard-edged plate softened, `half` lit or turned from one side: the good half stands for both,
 # `rims` thin glasses taken off (Amit wears none), `grin` handled by itself
 WHO = {
-  'pogi-6': ('look-hta-pogi-6', 'hero-6', .43), 'pogi-8': ('look-hta-pogi-8', 'hero-6', .43), 'pogi-12': ('look-hta-pogi-12', 'hero-12', .41), 'pogi-15': ('look-hta-pogi-15', 'hero-15', .4), 'pogi-18': ('look-hta-pogi-18', 'hero-15', .4),
+  'pogi-6': ('look-hta-pogi-6', 'hero-6', .4), 'pogi-8': ('look-hta-pogi-8', 'hero-6', .4), 'pogi-12': ('look-hta-pogi-12', 'hero-12', .37), 'pogi-15': ('look-hta-pogi-15', 'hero-15', .36), 'pogi-18': ('look-hta-pogi-18', 'hero-15', .4),
   'pogi-adult': ('look-hta-pogi-adult', '@Pogi32', .37), 'pogi-adult-2': ('look-hta-pogi-adult', '@Pogi47', .37),
   'rachel': ('look-hta-rachel', 'mum-36', .4), 'rachel-2': ('look-hta-rachel', 'mum-57', .41), 'rachel-3': ('look-hta-rachel', 'mum-78', .42),
   'kobi': ('look-hta-kobi', 'dad-38', .38), 'kobi-2': ('look-hta-kobi', '@Kobi62', .36), 'kobi-3': ('look-hta-kobi', 'dad-82', .37, 'rims'),
   'ofir': ('look-hta-ofir', 'friend-8', .39), 'ofir-teen': ('look-hta-ofir-teen', '@Ofir90', .37, 'calm'), 'ofir-adult': ('look-hta-ofir-adult', '@Ofir40', .35), 'ofir-adult-2': ('look-hta-ofir-adult', 'friend-56', .36),
   'efi': ('look-hta-efi', '@Efi', .38, 'calm'), 'efi-teen': ('look-hta-efi-teen', '@Efi96', .38, 'calm'), 'efi-adult': ('look-hta-efi-adult', '@Efi44', .36),
   'amit': ('look-hta-amit', '@Amit', .41, 'calm hard'), 'amit-teen': ('look-hta-amit-teen', '@Amit', .4, 'calm hard'), 'amit-adult': ('look-hta-amit-adult', '@Amit40', .39, 'half rims'),
-  'keren': ('look-hta-keren', '@Keren', .4, 'calm half'), 'keren-teen': ('look-hta-keren-teen', '@Keren40', .39), 'keren-adult': ('look-hta-keren-adult', '@Keren40', .38),
+  'keren': ('look-hta-keren', '@Keren', .4, 'calm half'), 'keren-teen': ('look-hta-keren-teen', '+keren-90', .39), 'keren-adult': ('look-hta-keren-adult', '@Keren40', .38),
   'kiosk': ('look-hta-kiosk', 'rafi-56', .335), 'ilan': ('look-hta-ilan', 'kiosk-56', .37), 'neighbour': ('look-hta-neighbour', 'batya-60', .43), 'yonatan': ('look-hta-yonatan', 'wild-11', .4), 'barry': ('look-hta-barry', 'barry-60', .38, 'half'),
 }
 # single approved pictures of the Drive: the file, where the head is in it, how much larger it is read
@@ -39,6 +39,7 @@ def marks(img):
     if not r.face_landmarks: raise SystemExit('no face')
     h, w = img.shape[:2]; return np.array([[p.x * w, p.y * h] for p in r.face_landmarks[0]])
 def picture(name):
+    if name[0] == '+': return cv2.copyMakeBorder(cv2.imread(f'{SHEETS}/{name[1:]}.png'), 90, 90, 90, 90, cv2.BORDER_REPLICATE) # a plate mended by mend.py
     if name[0] == '@': im = cv2.imread(f'{ART}/face{name[1:]}.webp'); return cv2.copyMakeBorder(cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4), 90, 90, 90, 90, cv2.BORDER_REPLICATE)
     if name in WHOLE: f, (y0, y1, x0, x1), k = WHOLE[name]; return cv2.resize(cv2.imread(f'{SHEETS}/{f}')[y0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4)
     return cv2.resize(cv2.imread(f'{SHEETS}/{name}.png')[0:330, 250:620], None, fx=4, fy=4, interpolation=cv2.INTER_LANCZOS4)

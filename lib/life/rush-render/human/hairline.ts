@@ -90,7 +90,7 @@ export function paintCrop(m: THREE.MeshStandardMaterial, c: Crop): void {
   { float w = atan(vFace.x, vFace.z + 2.45) * 9.0 + vFace.y * .35, i = floor(w), t = w - i; float a0 = hairHash(vec2(i, 3.0)), a1 = hairHash(vec2(i + 1.0, 3.0));
     cropFar += uFringe.x * (mix(a0, a1, smoothstep(.55, 1.0, t)) - .5) - uFringe.x * .5 * abs(t - .5); }
   // single hairs: cells a hair wide round the head and a stubble's length down it, gone before they are smaller than a pixel
-  vec2 cropAt = vec2(atan(vFace.x, vFace.z + 2.45) * 46.0, vFace.y * 11.0);
+  float cropWay = atan(vFace.x, vFace.z + 2.45) * 104.0 + vFace.y * 1.3; vec2 cropAt = vec2(cropWay, vFace.y * 3.4 + hairHash(vec2(floor(cropWay), 7.0)) * 5.0);
   float cropNear = 1.0 - smoothstep(.35, 1.1, max(fwidth(cropAt.x), fwidth(cropAt.y)));
   float cropGrain = mix(.5, hairHash(floor(cropAt)), cropNear);
   float crop = smoothstep(-.17, .2, cropFar + (cropGrain - .5) * .26);

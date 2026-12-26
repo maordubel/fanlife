@@ -883,7 +883,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   // the player's own body and his father's must be loaded (a teenager preloads teen and father, never the boy)
   /** he is on the stand, or in the way in to it */
   let amongThem = false
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), cloth: hx => clubCloth(hx, skin.p, c => bannedColour(c, skin)), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), crowded: () => amongThem}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), cloth: hx => clubCloth(hx, skin.p, c => bannedColour(c, skin)), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), ownFaces: true, crowded: () => amongThem}) : null
   if (troupe) scene.add(troupe.shadows)
   // the far bodies are a phone's (a desk keeps every person as he was drawn)
   if (troupe && lite) scene.add(troupe.far)

@@ -15,6 +15,8 @@ describe('the picture beside his words', () => {
     expect([8, 20, 30, 46].map(a => at('mum', a))).toEqual(['rachel', 'rachel', 'rachel-2', 'rachel-3'])
     expect([8, 30, 46].map(a => at('dad', a))).toEqual(['kobi', 'kobi-2', 'kobi-3'])
     expect([8, 15, 26, 36, 45].map(a => at('mate', a))).toEqual(['ofir', 'ofir-teen', 'ofir-young', 'ofir-adult', 'ofir-adult-2'])
+    expect([8, 13, 15, 26, 36].map(a => at('keren', a))).toEqual(['keren', 'keren-teen', 'keren-teen', 'keren-teen', 'keren-adult'])
+    expect([8, 15, 26, 36].map(a => at('amit', a))).toEqual(['amit', 'amit', 'amit-young', 'amit-adult']) // the Drive has one picture of him before he is a man
   })
   it('one mother under both her names, and next door is Ilan until 1999 and Batya from 2000', () => {
     for (const a of AGES) expect(at('mum', a)).toBe(at('rachel', a))
@@ -26,6 +28,6 @@ describe('the picture beside his words', () => {
   it('knows no club: the same picture everywhere, and a person nobody drew has none', () => {
     expect(/hapoel|panathinaikos|club\.id/.test(readFileSync('lib/life/hood/portraits.ts', 'utf8'))).toBe(false)
     for (const who of ['n', 'crowd', 'radio', 'crowd-noam', 'child']) expect(at(who, 20), who).toBeNull()
-    expect(Object.keys(DATA).length).toBe(45)
+    expect(Object.keys(DATA).length).toBe(46)
   })
 })

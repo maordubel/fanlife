@@ -59,7 +59,7 @@ const hash = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return
  * A face made from a person's own picture moves less than a mask does (owner, 25.12.2026, of the wide grins: "stressful, disturbing").
  * The mouth and the cheeks keep `CALM` of a feeling, and give most of what is left to the words while he speaks.
  */
-const CALM = 0.62, SOFT = UNITS.map(u => /^mouth(Smile|Dimple|UpperUp|Press|Frown)|^cheek|^noseSneer/.test(u))
+const CALM = 0.42, SOFT = UNITS.map(u => /^mouth(Smile|Dimple|UpperUp|Press|Frown)|^cheek|^noseSneer/.test(u))
 export function calm(out: Float32Array, speaking: number): void {
   const k = CALM * (1 - 0.45 * Math.min(1, speaking))
   for (let i = 0; i < out.length; i++) if (SOFT[i]) out[i] = out[i]! * k

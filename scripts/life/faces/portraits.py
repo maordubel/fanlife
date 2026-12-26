@@ -16,7 +16,7 @@ fit = open(os.path.join(HERE, 'fit.py')).read(); WHO = eval(re.search(r'^WHO = (
 # the plates of the people no head was fitted for: the same picture their lines have always had
 MORE = {'aliza': '@Aliza', 'dudu': '@Dudu', 'limor': '@Limor', 'liron': '@Liron', 'melamed': '@Melamed', 'freddy': '@Freddy', 'asaf': '@Asaf', 'yaron': '@Yaron', 'yosef': '@Yosef', 'teacher': '@Teacher', 'usher': '@Usher', 'vendor': '@Vendor', 'soko': '@Soko', 'veteran': '@SupporterB', 'driver': '@Driver'}
 # one picture for two ages of one sheet (portraits.ts knows which years each stands for)
-SAME = {'pogi-8', 'pogi-18', 'amit-teen', 'keren-teen'}
+SAME = {'pogi-8', 'pogi-18', 'amit-teen'}
 # beads and a checked shirt are his own, not the club's
 PLAIN = {'melamed', 'ofir-adult-2'}
 BARE = {'amit-adult', 'amit-young'}
@@ -28,6 +28,7 @@ W, H = 312, 380  # the balloon's slot, for a phone's three pixels to one
 face = V.FaceLandmarker.create_from_options(V.FaceLandmarkerOptions(base_options=P.BaseOptions(model_asset_path=TASK), num_faces=1, min_face_detection_confidence=.15))
 seg = V.ImageSegmenter.create_from_options(V.ImageSegmenterOptions(base_options=P.BaseOptions(model_asset_path=SEG), output_confidence_masks=True, output_category_mask=False))
 def shot(name):
+    if name[0] == '+': return cv2.imread(f'{SHEETS}/{name[1:]}.png')
     if name[0] == '@': im = cv2.imread(f'{ART}/face{name[1:]}.webp'); return cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4)
     if name in WHOLE: f, _, k = WHOLE[name]; im = cv2.imread(f'{SHEETS}/{f}'); y1, x0, x1 = {'rafi-56': (420, 60, 460), 'batya-60': (1150, 60, 1130), 'barry-60': (330, 30, 410)}[name]; return cv2.resize(im[0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4)
     return cv2.resize(cv2.imread(f'{SHEETS}/{name}.png')[0:420, 230:640], None, fx=4, fy=4, interpolation=cv2.INTER_LANCZOS4)

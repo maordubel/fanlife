@@ -50,6 +50,10 @@ function profile(id: string) {
 }
 
 // Apply the offsets in the neutral pose once. Morph deltas, bone weights, gaze and lip sync stay intact.
+/** off the side view of a sheet, half eye spacings: nose out, chin back, ear up, ear back; and how lean the jaw is (a share of its width) */
+const ASIDE: Readonly<Record<string, readonly [number, number, number, number, number]>> = {
+  'hta-pogi-6': [.06, .2, .2, .2, .05], 'hta-pogi-8': [.08, .22, .2, .25, .07], 'hta-pogi-12': [.12, .25, .3, .4, .13], 'hta-pogi-15': [.12, .22, .3, .42, .15], 'hta-pogi-18': [.12, .2, .3, .4, .14],
+}
 export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false, pilot=false, face: string | null=null, era=mature ? 2 : 0) {
   const spec = profile(id)
   const left = model.getObjectByName('eye_l'), right = model.getObjectByName('eye_r')
@@ -67,6 +71,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
   const jaw=baseJaw+(adult?.075:young?.035:0)
   const beard=face?0:id==='look-hero-adult'?.22:adult?.49:young?.125:kobi?.21:rafi?.16:crop?0:baseBeard
   const smile=batya?.55:id==='look-hta-ofir'?.025:adult?.085:baseSmile
+  const aside=face?ASIDE[id.replace(/^look-/,'')]:undefined
   model.updateMatrixWorld(true)
   const eye = left.getWorldPosition(new THREE.Vector3()), other = right.getWorldPosition(new THREE.Vector3())
   const unit = eye.distanceTo(other) * .5
@@ -159,12 +164,23 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
           onSheet(face,x,y,sheet)
           dx=(sheet.x-x)*k;dy=(sheet.y-y)*k
           to[i*3]=sheet.x;to[i*3+1]=sheet.y;to[i*3+2]=z
+          // and what the sheet's own side view says: how far out the nose, how far back the chin, where the ear sits
+          if(aside){
+            const [noseOut,chinBack,earUp,earBack,slim]=aside,ear=ramp(u,2.25,2.75)*bell((z+3)/.95)*bell((y+.75)/1.5),under=ramp(-y,2.2,3.3)*(1-ramp(-y,4.4,6.2))
+            dz+=noseOut*bell(x/.55)*bell((y+1.05)/.62)*front-chinBack*under*ramp(z,-2.6,-.6)-earBack*ear
+            dy+=earUp*ear+chinBack*.7*under*bell((z+1.9)/1.1)
+            // the jaw's own line: the cheek is drawn in below the bone, and the soft place between the chin and the throat is lifted
+            const low=bell((y+2.9)/1.25)*ramp(z,-4.6,-3)*(1-.55*ramp(z,-1.1,-.2))
+            dx-=x*slim*low*ramp(u,.9,2.1);dy+=slim*3.4*bell((y+3.7)/.95)*bell((z+2.1)/1.2)*(1-.4*ramp(u,1,2.2))
+          }
           r=g=b=1
         }
         if(crop){
           const on=crownOf(p.set(x,y,z),crop.high,moved,turned)
           dx+=moved.x;dy+=moved.y;dz+=moved.z
           if(skull){p.fromBufferAttribute(src.attributes.normal as THREE.BufferAttribute,i).lerp(turned,on).normalize().toArray(skull,i*3)}
+          // his picture carries its own soft shadows: the head's sockets and nose are not to darken it a second time
+          if(skull && to){const k=.62*onFace(x,y,z);p.fromArray(skull,i*3).lerp(turned.set(x*.8,(y+.9)*.55,z+2.7).normalize(),k).normalize().toArray(skull,i*3)}
         }
       } else if(m.name==='Acc_cap_flat'){
         dy=rafi?.42*ramp(y,.45,2.1):0

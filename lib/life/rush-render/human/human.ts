@@ -335,7 +335,7 @@ function scarfRing(keep: <T extends {dispose(): void}>(g: T) => T): {ring: THREE
     const g = whole.clone(), out: number[] = []; for (let f = 0; f < ix.count; f += 6) if (((f / 6) % N % 5 > 2) === second) for (let k = 0; k < 6; k++) out.push(ix.getX(f + k)); g.setIndex(out); return keep(g) }
   const r = {ring: cut(false), ringB: cut(true)}; whole.dispose(); return r
 }
-export function createTroupe(x: {/** he is among the people of a stand */ crowded?: () => boolean; expressive?: boolean; streetLight?: boolean; max: number; lite: boolean; year?: () => number | null; /** the club's colour for a cloth that was drawn in red (colour.ts clubCloth): the same people wear every club */ cloth?: (hex: string) => string}): Troupe {
+export function createTroupe(x: {/** he is among the people of a stand */ crowded?: () => boolean; expressive?: boolean; streetLight?: boolean; /** his own face and hair, where the street's light is not (a film; rule life-one-face-every-club) */ ownFaces?: boolean; max: number; lite: boolean; year?: () => number | null; /** the club's colour for a cloth that was drawn in red (colour.ts clubCloth): the same people wear every club */ cloth?: (hex: string) => string}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   const portraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
@@ -348,7 +348,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     if(/^look-hta-(efi|amit|ofir|keren)-adult$/.test(id))return eraOf('friend',y)
     return id==='look-hta-pogi-adult' ? eraOf('hero',y) : 0
   }
-  const dressedAt=new WeakMap<Human,number>()
+  const dressedAt=new WeakMap<Human,number>(), ownFace = !!(x.streetLight || x.ownFaces)
   let gone = false
   const shadeSkinAt = (m: THREE.MeshStandardMaterial, through = false) => applySkin(m, x.streetLight, through)
   const mat = (key: string, src: THREE.Material, edit: (m: THREE.MeshStandardMaterial) => void) => { let m = mats.get(key); if (!m) { m = src.clone(); m.name = src.name; edit(m as THREE.MeshStandardMaterial); mats.set(key, m) } return m }
@@ -454,23 +454,23 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     const era=period(a.id), mature=era>=2
     dressedAt.set(h,era)
     let geometryCache=mature ? olderPortraits : portraits
-    const groom=x.streetLight ? groomOf(a.id, era) : null, face=x.streetLight && a.look ? faceOf(a.id, era) : null
-    const shaved=x.streetLight ? cropOf(a.id, mature) : null, crop=groom ? {...groom.line, stubble: shaved?.stubble ?? 0} : shaved ?? (x.streetLight ? underOf(a.id) : null)
+    const groom=ownFace ? groomOf(a.id, era) : null, face=ownFace && a.look ? faceOf(a.id, era) : null
+    const shaved=ownFace ? cropOf(a.id, mature) : null, crop=groom ? {...groom.line, stubble: shaved?.stubble ?? 0} : shaved ?? (ownFace ? underOf(a.id) : null)
     const fallback=x.streetLight && !a.look ? o.leadFallback : undefined
     const portraitId=fallback ?? a.id
-    const lead=x.streetLight ? leads[leadKey(portraitId)] : undefined
+    const lead=ownFace ? leads[leadKey(portraitId)] : undefined
     if(a.look?.rig || fallback){
       geometryCache=characterShapes.get(portraitId) ?? new Map()
       characterShapes.set(portraitId,geometryCache)
     }
     const own = o.face && !a.look ? 'cast:' + o.face : null
-    const who = x.streetLight ? (lead ? leadKey(portraitId) : a.look ? signatureName(a.id) : o.face) : undefined
+    const who = ownFace ? (lead ? leadKey(portraitId) : a.look ? signatureName(a.id) : o.face) : undefined
     const signature = who ? signatures[who] : undefined
     h.tell = signature ? [UNITS.indexOf(signature[0]),signature[1]] : undefined
     if (own) { geometryCache = characterShapes.get(own) ?? new Map(); characterShapes.set(own, geometryCache) }
     if (face) { const k = 'face:' + face; geometryCache = characterShapes.get(k) ?? new Map(); characterShapes.set(k, geometryCache) }
     h.ownFace = !!face
-    h.identity = x.streetLight || a.look || own ? portrait(model, own ?? portraitId, geometryCache, mature, !!x.streetLight, face, era) : undefined
+    h.identity = ownFace || a.look || own ? portrait(model, own ?? portraitId, geometryCache, mature, ownFace, face, era) : undefined
     // his body language: a cast person's from his temperament, the family's from the script, the street's varied, the player's sure of himself (motion.heroMotion)
     { const rank = o.rank ?? 2, street: Mien[] = ['warm', 'kind', 'dry', 'tired', 'eager', 'sly', 'busy', 'dreamy', 'proud', 'shy']
       const mien = lead ? lead.mien : who && castWear(who) ? castWear(who)?.mien : o.face ? castWear(o.face)?.mien : rank >= 2 ? street[Math.floor(h.s.seed * 7.3) % street.length] : undefined
@@ -486,7 +486,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         else if (face && n.name === 'Brows') n.visible = false // his own are on his sheet
         else if (n.name === 'Hair2') n.visible = two
         else if (n.name === 'Hair_hat') n.visible = hat && hasHat && !groom
-        else if (n.name === 'Hair' && (n as THREE.Mesh).isMesh) n.visible = !(x.streetLight && cropped(a.id)) && !groom && !two && !(hat && hasHat)
+        else if (n.name === 'Hair' && (n as THREE.Mesh).isMesh) n.visible = !(ownFace && cropped(a.id)) && !groom && !two && !(hat && hasHat)
       }) }
     if (groom) { const wear = wearOf(h, a), hat = wear.has('Acc_cap_flat') || wear.has('Acc_beanie') || !!o.outfit?.hat, k = `${a.id}|${era}${hat ? '|hat' : ''}`, w = groomFor(model, x.lite ? phoneGroom(groom) : groom, grooms.get(k), hat)
       if (w) { if (!grooms.has(k)) grooms.set(k, keep(w.geo)); let hm = mats.get('groom|' + groom.colour); if (!hm) { hm = hairMaterial(groom.colour); mats.set('groom|' + groom.colour, hm) }
@@ -527,7 +527,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
           // which the blue denim needs to stay jeans and not go near-black (JEANS_LIFT)
           if (dye) { tintLift(c.color.set(o.pants!), TINT_LIFT.pants); c.userData.dye = true; detail(c, x.lite, 'cloth') } else c.color.set(o.pants!).lerp(WHITE, JEANS_LIFT) }) }
       // Never edit shared asset materials. The troupe owns and reuses the clones.
-      if (x.streetLight || a.look) {
+      if (ownFace || a.look) {
         const finish = surface(nm)
         const sculpted = h.identity && m.geometry.hasAttribute('color') && (finish === 'skin' || finish === 'hair')
         if (sculpted) {

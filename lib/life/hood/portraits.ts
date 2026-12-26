@@ -28,8 +28,9 @@ export function portraitId(who: string, age: number, at: number | null): string 
   if (id === 'pogi') return age < 9 ? 'pogi-6' : age < 13 ? 'pogi-12' : age < 19 ? 'pogi-15' : eraOf('hero', year) ? 'pogi-adult-2' : 'pogi-adult'
   if (id === 'kobi' || id === 'rachel') { const e = eraOf('parent', year); return e > 2 ? id + '-3' : e > 1 ? id + '-2' : id }
   if (FRIENDS.has(id)) {
-    const stage = age < 13 ? id : age < 19 ? id + '-teen' : age < 32 && HAVE[id + '-young'] !== undefined ? id + '-young' : eraOf('friend', year) && HAVE[id + '-adult-2'] !== undefined ? id + '-adult-2' : id + '-adult'
-    return HAVE[stage] !== undefined ? stage : id === 'keren' ? 'keren-adult' : id
+    // Keren's nineties picture is hers from thirteen to thirty-one
+    const stage = age < 13 ? id : age < 19 || id === 'keren' && age < 32 ? id + '-teen' : age < 32 && HAVE[id + '-young'] !== undefined ? id + '-young' : eraOf('friend', year) && HAVE[id + '-adult-2'] !== undefined ? id + '-adult-2' : id + '-adult'
+    return HAVE[stage] !== undefined ? stage : id
   }
   return HAVE[id] !== undefined ? id : null
 }

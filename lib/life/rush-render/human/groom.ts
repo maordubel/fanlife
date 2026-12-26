@@ -17,18 +17,21 @@ export type Groom = {
   /** how high it stands, how much it waves, which way the fringe goes (−1 to his right, 1 to his left) */ lift: number; wave: number; sweep: number
   /** a lock's width */ wide: number
   /** how far over the hairline a fringe falls */ fringe: number
+  /** how much of the lift the sides keep (.45): less of it and they lie close */ sides?: number
 }
 /** the skin under the locks is their own shadow */
 const shade = (c: string) => '#' + new THREE.Color(c).multiplyScalar(.42).getHexString()
 const under = (colour: string, high: number, temples: number, side = -.1): Crop => ({colour: shade(colour), high, temples, thick: 1, stubble: 0, locks: .3, side, ear: 1})
 const BOY: Groom = {colour: '#412f25', line: under('#412f25', 1.95, .1, .12), cut: 'short', locks: 520, long: [3, 1.25, 1.1], lift: .62, wave: .24, sweep: .6, wide: .8, fringe: .85}
+/** the hero's: a tousled top off the forehead, a few strands let down on it, and the hair before his ears */
+const HIS: Groom = {...BOY, colour: '#443329', line: under('#443329', 2.2, .3, -.02), locks: 600, long: [3, 1.15, 1.15], lift: .8, wave: .15, sweep: .9, wide: .7, fringe: .75, sides: .12}
 const CLOSE: Groom = {...BOY, colour: '#33281f', line: under('#33281f', 1.86, .06, .12), locks: 760, long: [1.4, .8, .7], lift: .4, wave: .05, sweep: .15, wide: .5, fringe: .1}
 const CURLS: Groom = {colour: '#33271f', line: under('#2a201b', 1.95, .1), cut: 'bob', locks: 460, long: [1.9, 1.7, 1.6], lift: 1.05, wave: .36, sweep: .1, wide: .78, fringe: .9}
 const GROOMS: Readonly<Record<string, Groom>> = {
-  'hta-pogi-6': {...BOY, colour: '#4d382b', line: under('#4d382b', 1.9, .05, .12), long: [3.4, 1.6, 1.5], lift: .55, wave: .17, sweep: .7}, 'hta-pogi-8': {...BOY, colour: '#4a3529', line: under('#4a3529', 1.95, .05, .12), long: [3.2, 1.5, 1.4], lift: .45, wave: .18},
-  'hta-pogi-12': BOY, 'hta-pogi-15': {...BOY, long: [3.2, 1.3, 1.25], wave: .25}, 'hta-pogi-18': {...BOY, long: [2.9, 1.2, 1.1], wave: .25},
-  'hta-pogi-adult': {...BOY, colour: '#3a2a21', line: under('#3a2a21', 2.1, .3, .12), long: [2.4, 1.2, 1.1], wave: .23},
-  'hta-rachel': {colour: '#4a3327', line: {...under('#4a3327', 2.12, .16), locks: .12}, cut: 'half', locks: 420, long: [3.4, 9.6, 9.2], lift: .34, wave: .34, sweep: -.3, wide: .74, fringe: 1},
+  'hta-pogi-6': {...HIS, colour: '#4f3b2f', line: under('#4f3b2f', 2.1, .2, 0), long: [3.4, 1.5, 1.6], lift: .65, wave: .13, fringe: 1}, 'hta-pogi-8': {...HIS, colour: '#4c392e', line: under('#4c392e', 2.1, .2, 0), long: [3.3, 1.4, 1.5], lift: .65, wave: .14, fringe: .95},
+  'hta-pogi-12': HIS, 'hta-pogi-15': {...HIS, long: [3.2, 1.2, 1.3], wave: .18}, 'hta-pogi-18': {...HIS, long: [2.9, 1.1, 1.1], wave: .18},
+  'hta-pogi-adult': {...HIS, colour: '#3a2b22', line: under('#3a2b22', 2.2, .35, -.02), long: [3.1, 1.5, 1.6], lift: .95, wave: .3, fringe: .7, sides: .3},
+  'hta-rachel': {colour: '#43312a', line: {...under('#43312a', 2.02, .16), locks: .3}, cut: 'half', locks: 420, long: [3.4, 9.6, 9.2], lift: .34, wave: .34, sweep: -.3, wide: .66, fringe: 1},
   // dense black curls, close at the sides, a full head of them on top
   'hta-kobi': {...CURLS, colour: '#2c231e', line: under('#241c18', 2.05, .3), long: [1.7, 1.25, 1.3], fringe: .3},
   'hta-efi': {...CURLS, long: [2.5, 2.5, 2.4], lift: 1.15}, 'hta-efi-teen': {...CURLS, long: [2.4, 2.4, 2.2], lift: 1.1, fringe: .7}, 'hta-efi-adult': {...CURLS, line: under('#2a201b', 2.0, .2), long: [1.35, .9, .9], lift: .8, fringe: .2},
@@ -44,13 +47,13 @@ const GROOMS: Readonly<Record<string, Groom>> = {
   'hta-amit-adult': {...BOY, colour: '#33261e', line: under('#33261e', 2.05, .2, .12), long: [2.9, 1.7, 1.4], lift: .5, wave: .12, sweep: .9, fringe: .3},
   'hta-yonatan': {...BOY, colour: '#2b211b', line: under('#2b211b', 1.95, .1, .12), long: [2.7, 1.3, 1.4], lift: 1.1, wave: .16, sweep: -.6, fringe: .7},
   'hta-keren': {...CURLS, colour: '#33261f', line: under('#33261f', 1.9, .05), cut: 'pony', locks: 430, long: [3, 6.4, 5.6], lift: .3, wave: .2, sweep: 0, fringe: 1.05},
-  'hta-keren-teen': {...CURLS, colour: '#33261f', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 430, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0}, 'hta-keren-adult': {...CURLS, colour: '#33261f', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 430, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0},
+  'hta-keren-teen': {...CURLS, colour: '#33261f', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0}, 'hta-keren-adult': {...CURLS, colour: '#33261f', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0},
   'hta-neighbour': {colour: '#bf9a78', line: {...under('#bf9a78', 2.0, .1), colour: '#7a6048'}, cut: 'up', locks: 420, long: [3, 5, 5], lift: .6, wave: .22, sweep: .2, wide: .95, fringe: 0},
 }
 /** the years that show: 2 grey coming, 3 old (human.ts period) */
 const AGED: Readonly<Record<string, Readonly<Record<number, Partial<Groom>>>>> = {
-  'hta-pogi-adult': {2: {colour: '#6b5f56', line: under('#6b5f56', 2.2, .45, .12)}},
-  'hta-rachel': {2: {colour: '#5a493d', line: {...under('#5a493d', 2.12, .2), locks: .12}, cut: 'chin', long: [3.4, 4.6, 3.8], locks: 470, wave: .36, lift: .85, wide: .8, fringe: 0}, 3: {colour: '#b3aea6', line: {...under('#b3aea6', 2.1, .25), colour: '#8a847c'}, cut: 'chin', long: [3.2, 3.5, 3.0], locks: 460, wave: .36, lift: .95, wide: .8, fringe: 0}},
+  'hta-pogi-adult': {2: {colour: '#6b5f56', line: under('#6b5f56', 2.3, .45, -.02)}},
+  'hta-rachel': {2: {colour: '#5a493d', line: {...under('#5a493d', 2.12, .2), locks: .12}, cut: 'chin', long: [3.4, 4.6, 3.8], locks: 470, wave: .36, lift: .5, wide: .8, fringe: 0}, 3: {colour: '#b3aea6', line: {...under('#b3aea6', 2.1, .25), colour: '#8a847c'}, cut: 'chin', long: [3.2, 3.5, 3.0], locks: 460, wave: .36, lift: .62, wide: .8, fringe: 0}},
   'hta-kobi': {2: {colour: '#8b847b', line: {...under('#8b847b', 2.25, .5), colour: '#5b554e'}, long: [1.6, 1.3, 1.2]}, 3: {colour: '#bdb8b0', line: {...under('#bdb8b0', 2.75, .95), colour: '#9a948b'}, long: [1.7, 1.7, 1.6], lift: .8}},
   'hta-efi-adult': {2: {colour: '#5a534d', line: {...under('#5a534d', 2.15, .35), colour: '#2f2a26'}}},
   'hta-ofir-adult': {2: {colour: '#66605a', line: {...under('#66605a', 2.5, .95), colour: '#4a4540', thick: .8}, long: [.95, 1.0, 1.05], lift: .35}},
@@ -164,28 +167,34 @@ export function comb(g: Groom, scalp: Scalp): Hair {
     const x = roll() * total; let lo = 0, hi = sum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (sum[m]! < x) lo = m + 1; else hi = m }
     const i = tri[lo]!; let u = roll(), v = roll(); if (u + v > 1) { u = 1 - u; v = 1 - v }
     a.fromArray(scalp.points, scalp.index[i]! * 3); b.fromArray(scalp.points, scalp.index[i + 1]! * 3); c.fromArray(scalp.points, scalp.index[i + 2]! * 3)
-    const root = a.clone().addScaledVector(b.sub(a), u).addScaledVector(c.sub(a), v), gap = (tries < many * 20 ? .3 : .2)
+    const root = a.clone().addScaledVector(b.sub(a), u).addScaledVector(c.sub(a), v), gap = (tries < many * 20 ? .3 : .2) * (g.cut === 'half' ? .85 : 1)
     if (roots.some(k => k.distanceToSquared(root) < gap * gap)) continue
+    if (g.cut === 'half' && tries < many * 14 && root.z < -1.9 && roll() < .45) continue // most of her combed hair is over the forehead, where one looks
     roots.push(root)
     const top = S(root.y, .9, 2.6), back = S(-root.z, 2.6, 4.4), nape = back * (1 - S(root.y, -.6, 1.4)), front = S(root.z, -2.2, -.4) * top, shade = .82 + roll() * .28, col = Math.floor(roll() * 4)
     out(root, n); const path = [root.clone()], k0 = Math.max(1, egg(root))
     if (long && (all ? !(bangs && root.z > -2.1 + roll() * .5 && root.y > 1.2 && Math.abs(root.x) < 2) : root.y > .1 - .5 * back)) {
       // combed back to the knot, close at the sides, with a wave of air in it over the forehead
-      const N = 11, air = g.cut === 'up' ? .22 + .3 * roll() + .12 * front : g.cut === 'pony' ? .03 + .05 * roll() : .06 + .2 * front + .07 * roll(), puff = (g.cut === 'pony' ? .12 : 1) * S(root.z, -2.6, -.6) * (.55 + roll() * .9), sag = (1 - top) * (.55 + .5 * roll()), part = root.x - g.sweep * 2, away = Math.sign(part) * Math.min(1, Math.abs(part) / .9), ph = roll() * 6.28, slip = (roll() - .5) * .8
+      const N = 11, air = g.cut === 'up' ? .22 + .3 * roll() + .12 * front : g.cut === 'pony' ? .03 + .05 * roll() : .06 + .2 * front + .07 * roll(), puff = (g.cut === 'pony' ? .12 : g.cut === 'half' ? .62 : 1) * S(root.z, -2.6, -.6) * (.55 + roll() * .9), sag = (1 - top) * (.55 + .5 * roll()), part = root.x - g.sweep * 2, away = Math.sign(part) * Math.min(1, Math.abs(part) / .9), ph = roll() * 6.28, slip = (roll() - .5) * .8
       for (let s = 1; s <= N; s++) { const k = s / N; q.lerpVectors(root, knot, k); q.x += slip * Math.sin(k * 3.1) + away * puff * 1.5 * Math.sin(Math.min(1, k * 1.5) * 3.1); q.y -= (sag + puff * .55) * Math.sin(Math.min(1, k * 1.3) * 3.1); const m = (Math.max(k0, skull(q)) + air * Math.sin(Math.min(1, k * 1.25) * 3.1) + .02) / egg(q); q.set(q.x * m, CROWN.y + (q.y - CROWN.y) * m, -CROWN.z + (q.z + CROWN.z) * m)
         if (k > .85) q.lerp(knot, (k - .85) * 3); const ring = g.wave * (g.cut === 'half' ? .8 * Math.min(1, k * 4) * (1 - k) * (.55 + .45 * front) : .3 * front); q.x += Math.sin(ph + k * 9) * ring; if (g.cut === 'half') { q.y += Math.abs(Math.cos(ph + k * 11)) * ring * .35; q.z += Math.cos(ph + k * 9) * ring * .5 } path.push(q.clone()) }
       lock(path, g.wide * (.9 + roll() * .4), g.cut === 'half' ? 4 + col : col, shade, (roll() - .5) * .5); continue
     }
     const chin = g.cut === 'chin', curly = chin, L = (g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape) * (.75 + roll() * .45), N = chin ? 13 : curly ? 9 : 8, step = L / N
     f.copy(root).sub(whorl); f.x += g.sweep * 2.6 * front * (root.x * g.sweep > -1.4 ? 1 : .3); if (chin) { const away = root.x < -.7 ? -1 : 1; f.x += away * 5 * front; f.y += 1.2 * front; f.z -= 3.4 * front } f.addScaledVector(n, -f.dot(n)).normalize(); f.y -= .8 * (1 - top); f.normalize()
-    const stand = g.lift * (.35 + roll() * .9) * (.45 + .55 * top), ph = roll() * 6.28, fr = curly ? 2.1 : 1.15 + roll() * .5, own = (roll() - .5) * 1.0, over = chin ? front > .5 && Math.abs(root.x) < 1.2 ? .35 : 9 : g.fringe * (front > .3 ? .5 + .85 * roll() : .02 + .16 * roll())
+    const stand = g.lift * (.35 + roll() * .9) * ((g.sides ?? .45) + (1 - (g.sides ?? .45)) * top), ph = roll() * 6.28, fr = curly ? 2.1 : 1.15 + roll() * .5, own = (roll() - .5) * 1.0, over = chin ? front > .5 && Math.abs(root.x) < 1.2 ? .35 : 9 : g.fringe * (front > .3 ? .5 + .85 * roll() : .02 + .16 * roll())
     d.copy(f).addScaledVector(n, stand).normalize(); w.crossVectors(d, n).normalize(); d.addScaledVector(w, own * .6).normalize()
     const v0 = root.clone(), lay = k0 - 1 + .015 + roll() * .045 + (.05 + .1 * roll()) * top + (chin ? .06 + .16 * roll() : 0)
     for (let s = 1; s <= N; s++) {
-      const k = s / N; d.y -= (.16 + .1 * front) * step * (curly ? .9 : 1); out(v0, n); d.addScaledVector(n, -(.34 + .3 * k) * step).normalize(); v0.addScaledVector(d, step); clear(v0, lay, .1)
+      const k = s / N; d.y -= (.16 + .1 * front) * step * (curly ? .9 : 1); out(v0, n); d.addScaledVector(n, -(.34 + .3 * k) * step).normalize(); v0.addScaledVector(d, step)
+      // it falls beside her face, never over her eyes and cheeks
+      if (chin && v0.y < 1.5 && v0.z > -2.4) { const at = (2.5 + .25 * S(-v0.y, 0, 2)) * S(1.5 - v0.y, 0, .9), side0 = root.x < -.7 ? -1 : 1; if (v0.x * side0 < at) v0.x += (at * side0 - v0.x) * .7; v0.z = Math.min(v0.z, -.95 - .5 * S(1.5 - v0.y, 0, 1.2)) }
+      clear(v0, lay, .1)
       w.crossVectors(d, n).normalize(); const amp = g.wave * Math.min(1, k * 1.6) * (.3 + .7 * top); q.copy(v0).addScaledVector(w, amp * Math.sin(ph + fr * s * .78)).addScaledVector(n, amp * .6 * Math.cos(ph + fr * s * .78) + (front > .4 && k > .7 ? .12 * roll() : 0)); clear(q, lay * .8, .1); path.push(q.clone())
       if (s > 1 && hairOver(q.x, q.y, q.z, high, temples, side, 1) < -over) break // a fringe ends over the brows, a side over the ear
     }
+    // a root on the very edge gives no lock but a dot on the bare temple: the painted hair ends there by itself
+    if (path.length < 5 && hairOver(q.x, q.y, q.z, high, temples, side, 1) < 0 && hairOver(root.x, root.y, root.z, high, temples, side, 1) < .3) { roll(); roll(); continue }
     lock(path, g.wide * (.8 + roll() * .5), curly ? 4 + col : col, shade, (roll() - .5) * 1.1)
   }
   if (g.cut === 'up') {
@@ -203,9 +212,9 @@ export function comb(g: Groom, scalp: Scalp): Hair {
     // what falls: from the knot and from behind the ears, in long curls, over the back and in front of both shoulders
     const fall = g.locks - many
     for (let i = 0; i < fall; i++) {
-      const lead = !tail && i < fall * .3, wisp = lead && i % 4 === 0, s0 = roll() < .5 ? -1 : 1, forward = !tail && !lead && roll() < .42, way = lead ? .98 + roll() * .25 : forward ? .78 + roll() * .5 : tail ? 2.55 + roll() * .59 : 1.75 + roll() * 1.39
-      const from = wisp ? new V(s0 * (.35 + roll() * 1.3), 2.35 - roll() * .3, -.35 - roll() * .3) : lead ? new V(s0 * (1.0 + roll() * 1.2), 2.1 - roll() * .9, -.5 - roll() * .8) : forward ? new V(s0 * (2.5 + roll() * .3), 1.1 - roll() * 1.8, -2.9 - roll() * .9) : tail || roll() < .6 ? tail ? new V((roll() - .5) * .9, 3.35 + (roll() - .5) * .8, -5.5 - roll() * .3) : new V((roll() - .5) * 1.9, 2.7 + (roll() - .5) * 1.3, -5.2 - roll() * .4) : new V(s0 * (2.3 - roll() * 1.7), .9 - roll() * 2.2, -4 - roll() * 1.2)
-      const L = wisp ? 1.3 + roll() * .8 : lead ? 3.2 + roll() * 1.8 : (forward ? g.long[1] : g.long[2]) * (.74 + roll() * .34) + (from.y > 1.5 && !tail ? 2.2 : 0), N = lead ? 14 : 22, R = lead ? 2.95 + roll() * .3 : forward ? 3.1 + roll() * 1.5 : tail ? 3.6 + roll() * 1.5 : 3 + roll() * 1.4, ph = roll() * 6.28, coil = g.wave * (.7 + roll() * .7), hand = roll() < .5 ? -1 : 1, spin = (lead ? .7 : .8) + roll() * .28
+      const lead = !tail && i < fall * .24, wisp = lead && i % 3 === 0, s0 = roll() < .5 ? -1 : 1, forward = !tail && !lead && roll() < .42, way = lead ? .98 + roll() * .25 : forward ? .78 + roll() * .5 : tail ? 2.55 + roll() * .59 : 1.75 + roll() * 1.39
+      const from = wisp ? new V(s0 * (.1 + roll() * 1.6), 2.5 - roll() * .35, -.4 - roll() * .3) : lead ? new V(s0 * (1.0 + roll() * 1.2), 2.1 - roll() * .9, -.5 - roll() * .8) : forward ? new V(s0 * (2.5 + roll() * .3), 1.1 - roll() * 1.8, -2.9 - roll() * .9) : tail || roll() < .6 ? tail ? new V((roll() - .5) * .9, 3.35 + (roll() - .5) * .8, -5.5 - roll() * .3) : new V((roll() - .5) * 1.9, 2.7 + (roll() - .5) * 1.3, -5.2 - roll() * .4) : new V(s0 * (2.3 - roll() * 1.7), .9 - roll() * 2.2, -4 - roll() * 1.2)
+      const L = wisp ? .7 + roll() * .8 : lead ? 3.2 + roll() * 1.8 : (forward ? g.long[1] : g.long[2]) * (.74 + roll() * .34) + (from.y > 1.5 && !tail ? 2.2 : 0), N = lead ? 14 : 22, R = lead ? 2.95 + roll() * .3 : forward ? 3.1 + roll() * 1.5 : tail ? 3.6 + roll() * 1.5 : 3 + roll() * 1.4, ph = roll() * 6.28, coil = g.wave * (.7 + roll() * .7), hand = roll() < .5 ? -1 : 1, spin = (lead ? .7 : .8) + roll() * .28
       const v0 = new V(), path = [from.clone()], w0 = Math.atan2(Math.abs(from.x), from.z + 2.6), r0 = Math.hypot(from.x, from.z + 2.6), s1 = from.x < 0 ? -1 : 1, hop = from.y > 1.5 && !lead ? .5 + roll() * (tail ? .9 : .5) : .15
       for (let s = 1; s <= N; s++) {
         const k = s / N, at = w0 + (way - w0) * S(k, 0, lead ? .6 : .42), rr = r0 + (R - r0) * S(k, 0, .4) + (lead ? .35 * Math.sin(Math.min(1, k * 2.4) * 3.1) : hop * Math.sin(Math.min(1, k * 3) * 3.1))

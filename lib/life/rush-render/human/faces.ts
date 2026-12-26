@@ -47,14 +47,17 @@ export function toneSkin(m: THREE.MeshStandardMaterial, face: string): void {
 /** lays his face on the head's skin; call it after paintCrop, so the hair lies over the face. The geometry must carry `faceTo` */
 export function paintFace(m: THREE.MeshStandardMaterial, face: string): void {
   const map = picture(face); if (!map) return
+  const t = rows[face]!.tone, tone = new THREE.Vector3(t[0], t[1], t[2]).divideScalar(t[0]! * .2126 + t[1]! * .7152 + t[2]! * .0722)
   const was = m.onBeforeCompile, key = m.customProgramCacheKey()
   m.onBeforeCompile = (sh, r) => {
     was.call(m, sh, r)
-    sh.uniforms.uSheet = {value: map}
+    sh.uniforms.uSheet = {value: map}; sh.uniforms.uTone = {value: tone}
     sh.vertexShader = 'attribute vec3 faceTo;\nvarying vec3 vSheet;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvSheet = faceTo;')
-    sh.fragmentShader = 'uniform sampler2D uSheet; varying vec3 vSheet;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    sh.fragmentShader = 'uniform sampler2D uSheet; uniform vec3 uTone; varying vec3 vSheet;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   { vec2 at = (vSheet.xy - vec2(${BOX[0].toFixed(1)}, ${BOX[2].toFixed(1)})) / vec2(${(BOX[1] - BOX[0]).toFixed(1)}, ${(BOX[3] - BOX[2]).toFixed(1)});
     vec4 own = texture2D(uSheet, clamp(at, 0.0, 1.0));
+    // round his picture the drawn skin keeps its light and takes his colour: no line where the one ends and the other begins
+    diffuseColor.rgb = mix(diffuseColor.rgb, uTone * dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)), .75);
     diffuseColor.rgb = mix(diffuseColor.rgb, own.rgb * .9, own.a * smoothstep(-2.6, -1.7, vSheet.z)); }`)
   }
   m.customProgramCacheKey = () => key + '-sheet'
