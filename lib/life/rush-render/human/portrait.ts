@@ -52,6 +52,7 @@ function profile(id: string) {
 // Apply the offsets in the neutral pose once. Morph deltas, bone weights, gaze and lip sync stay intact.
 /** off the side view of a sheet, half eye spacings: nose out, chin back, ear up, ear back; and how lean the jaw is (a share of its width) */
 const ASIDE: Readonly<Record<string, readonly [number, number, number, number, number]>> = {
+  'hta-amit-adult': [.05, 0, .15, .35, .13],
   'hta-pogi-6': [.06, .2, .2, .2, .05], 'hta-pogi-8': [.08, .22, .2, .25, .07], 'hta-pogi-12': [.12, .25, .3, .4, .13], 'hta-pogi-15': [.12, .22, .3, .42, .15], 'hta-pogi-18': [.12, .2, .3, .4, .14],
 }
 export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false, pilot=false, face: string | null=null, era=mature ? 2 : 0) {
@@ -121,20 +122,20 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         const chin = bell((y + 2.67) / 1.02) * front
         const cheeks = bell((u - 1.52) / .72) * bell((y + .97) / .69) * front
         const ridge = bell(x / .52) * bell((y + 1.08) / .68) * front
-        const amp = cw ? 1.4 : 1  // the cast book's faces pushed further apart than the canon's (owner: "differentiate them")
+        const amp = cw ? 1.75 : 1  // the cast book's faces pushed further apart than the canon's (owner: "differentiate them")
         dx = x * amp * (jaw * chin * .57 + cheek * cheeks * .47 + nose * ridge)
         dz = amp * (jaw * chin * .68 + cheek * cheeks * .45 + nose * ridge)
         const socket = bell((u - 1) / .71) * bell((y - .08) / .46) * front
         if (cw || lead) {
           // width through the cheekbones and jaw, the chin's length, the eye's opening, the mouth's width, the lips' fullness
-          dx += x * wide * .085 * bell((y + 1.3) / 1.7) * ramp(z, -2.6, -.2)
-          dy -= chinL * .34 * bell((y + 2.8) / .75) * front
+          dx += x * wide * (cw ? .135 : .085) * bell((y + 1.3) / 1.7) * ramp(z, -2.6, -.2)
+          dy -= chinL * (cw ? .5 : .34) * bell((y + 2.8) / .75) * front
           const lidZone = bell((u - 1) / .55) * front
-          dy += (y - .08) * eyeO * .22 * lidZone * bell((y - .08) / .38)
+          dy += (y - .08) * eyeO * (cw ? .28 : .22) * lidZone * bell((y - .08) / .38)
           dx += (x - Math.sign(x)) * eyeO * .09 * lidZone * bell((y - .08) / .38)
           const mouthZone = bell(x / 1.25) * bell((y + 2.02) / .4) * front
-          dx += x * mouthW * .16 * mouthZone
-          dz += lipsF * .2 * bell(x / .85) * bell((y + 2.02) / .3) * front
+          dx += x * mouthW * (cw ? .19 : .16) * mouthZone
+          dz += lipsF * (cw ? .24 : .2) * bell(x / .85) * bell((y + 2.02) / .3) * front
         }
         const temple = ramp(u, 1.62, 2.94) * .18
         const hairline = ramp(y, 1.52, 3.8) * .29
@@ -185,7 +186,8 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
       } else if(m.name==='Acc_cap_flat'){
         dy=rafi?.42*ramp(y,.45,2.1):0
       } else if (m.name === 'Brows') {
-        dy = -.065 + brow * (.52 + .72 * bell((u - 1.32) / .46)) + x * .027 - slant * .16 * (1.45 - Math.min(u, 2.4))
+        dy = -.065 + brow * (.52 + .72 * bell((u - 1.32) / .46)) + x * .027 - slant * (cw ? .2 : .16) * (1.45 - Math.min(u, 2.4))
+        if (cw) dy += (cw.body.startsWith('mother') ? .4 : 1) * (.17 * bell((u - .55) / .42) - .12 * bell((u - 1.6) / .42)) // the drawn brows dive to the nose: thirty people scowled alike
         dz = .018
       } else if (m.name === 'Acc_moustache') {
         dy = (y + 1.88) * -.23 + .046 * bell(x / .55)

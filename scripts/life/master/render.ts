@@ -212,7 +212,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
   }
   const condText = (c: Cond | undefined, age: number): string | null => {
     if (!c) return null
-    const out = [...(c.has ?? []).map(f => flagText(f, undefined, age)), ...(c.not ?? []).map(f => `not ${flagText(f, undefined, age)}`), ...(c.money ? [`holds at least ${c.money} coins`] : []), ...(c.any?.length ? [`any of: ${c.any.map(f => flagText(f, undefined, age)).join(' / ')}`] : [])]
+    const out = [...(c.has ?? []).map(f => flagText(f, undefined, age)), ...(c.not ?? []).map(f => `not ${flagText(f, undefined, age)}`), ...(c.money ? [`holds at least ${c.money} coins`] : []), ...(c.any?.length ? [`any of: ${c.any.map(f => flagText(f, undefined, age)).join(' / ')}`] : []), ...(c.little ? ['a little one sleeps at his home (his own, or a godchild)'] : [])]
     return out.length ? out.join('; ') : null
   }
   function fxText(e: Effect, age: number): string {

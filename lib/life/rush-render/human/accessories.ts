@@ -15,9 +15,11 @@ function wristOf(model:THREE.Object3D,hand:THREE.Object3D):{cx:number;cz:number;
   const x=(b.max.x-b.min.x)/2+.002,z=(b.max.z-b.min.z)/2+.002
   return x<.012||z<.012||x>.06||z>.06?null:{cx:(b.max.x+b.min.x)/2,cz:(b.max.z+b.min.z)/2,x,z,r:z}
 }
-type Glasses={geo:THREE.BufferGeometry;at:THREE.Vector3;turn:THREE.Quaternion;unit:number}
+/** who is known by his sunglasses: his plate never shows him without them (public/life/art/faceDudu, faceLiron) */
+export const SHADES:ReadonlySet<string>=new Set(['crowd-dudu','liron'])
+type Glasses={geo:THREE.BufferGeometry;/** the dark glass, for those who wear it */lens?:THREE.BufferGeometry;at:THREE.Vector3;turn:THREE.Quaternion;unit:number}
 /** two rims, a bridge and two arms, in half eye spacings from between his eyes: every point just clear of his own skin */
-function spectacles(model:THREE.Object3D):Glasses|null{
+function spectacles(model:THREE.Object3D,dark=false):Glasses|null{
   let skull:THREE.SkinnedMesh|undefined;model.traverse(o=>{if(o.name==='Head'&&(o as THREE.SkinnedMesh).isSkinnedMesh)skull=o as THREE.SkinnedMesh})
   const bone=model.getObjectByName('head'),l=model.getObjectByName('eye_l'),r=model.getObjectByName('eye_r');if(!skull||!bone||!l||!r)return null
   model.updateMatrixWorld(true)
@@ -26,16 +28,20 @@ function spectacles(model:THREE.Object3D):Glasses|null{
   const front=(x:number,y:number)=>skin.reduce((z,p)=>Math.hypot(p.x-x,p.y-y)<.28?Math.max(z,p.z):z,-9),side=(z:number,s:number)=>skin.reduce((x,p)=>Math.abs(p.z-z)<.45&&Math.abs(p.y-.1)<.35?Math.max(x,p.x*s):x,0)
   const tube=(pts:THREE.Vector3[],closed:boolean)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,closed),closed?36:14,.032,5,closed),P=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z),parts:THREE.BufferGeometry[]=[]
   // the lenses stand in one plane, a little bent round the face, as far out as the nose and the cheeks ask
-  const LX=.84,LY=.64,CY=-.12,rim=(a:number)=>{const c=Math.cos(a),s=Math.sin(a);return [Math.sign(c)*Math.abs(c)**.8*LX,CY+Math.sign(s)*Math.abs(s)**.8*LY] as const};let stand=-9
+  const LX=dark?.9:.84,LY=dark?.7:.64,CY=dark?-.16:-.12,panes:THREE.BufferGeometry[]=[],rim=(a:number)=>{const c=Math.cos(a),s=Math.sin(a);return [Math.sign(c)*Math.abs(c)**.8*LX,CY+Math.sign(s)*Math.abs(s)**.8*LY] as const};let stand=-9
   for(let i=0;i<16;i++){const [x,y]=rim(i/16*Math.PI*2);for(const s of [-1,1]){const at=front(s+x,y);if(at>-3)stand=Math.max(stand,at+.16*(Math.abs(s+x)-.2)**2)}}
   const z=(x:number)=>stand+.07-.16*(Math.abs(x)-.2)**2
   for(const s of [-1,1]){
     parts.push(tube(Array.from({length:16},(_,i)=>{const [x,y]=rim(i/16*Math.PI*2);return P(s+x,y,z(s+x))}),true))
+    if(dark){ // a pane from the middle out to the rim, bent as the rim is
+      const n=20,pos=[s,CY,z(s)+.03],idx:number[]=[];for(let i=0;i<n;i++){const [x,y]=rim(i/n*Math.PI*2);pos.push(s+x,y,z(s+x));idx.push(0,i+1,(i+1)%n+1)}
+      const pane=new THREE.BufferGeometry();pane.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));pane.setIndex(idx);pane.computeVertexNormals();panes.push(pane)
+    }
     const x0=s*(1+LX),deep=(q:number)=>Math.max(side(q,s)+.07,Math.abs(x0)+.05)*s;parts.push(tube([P(x0,.02,z(x0)),P(deep(-.6),.06,Math.min(-.5,z(x0)-.25)),P(deep(-1.6),.08,-1.6),P(deep(-2.6),.1,-2.6)],false))
   }
   parts.push(tube([P(-.18,.05,z(.18)),P(0,.17,z(0)+.05),P(.18,.05,z(.18))],false))
-  const geo=mergeGeometries(parts);for(const g of parts)g.dispose()
-  return geo?{geo,at:bone.worldToLocal(eye.clone()),turn:bone.getWorldQuaternion(new THREE.Quaternion()).invert(),unit:unit/bone.getWorldScale(new THREE.Vector3()).x}:null
+  const geo=mergeGeometries(parts),lens=panes.length?mergeGeometries(panes):undefined;for(const g of [...parts,...panes])g.dispose()
+  return geo?{geo,lens,at:bone.worldToLocal(eye.clone()),turn:bone.getWorldQuaternion(new THREE.Quaternion()).invert(),unit:unit/bone.getWorldScale(new THREE.Vector3()).x}:null
 }
 export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:(hex:string)=>string=hex=>hex){
   const silver=keep(new THREE.MeshStandardMaterial({color:'#dedbd0',metalness:.56,roughness:.27}))
@@ -49,7 +55,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
     new THREE.Vector3(-.072,0,-.015),new THREE.Vector3(-.065,-.028,.07),
     new THREE.Vector3(0,-.12,.148),new THREE.Vector3(.065,-.028,.07),new THREE.Vector3(.072,0,-.015)
   ]),28,.0029,5,false))
-  const wire=keep(new THREE.MeshStandardMaterial({color:'#5c5650',metalness:.5,roughness:.35})),glasses=new Map<string,Glasses>()
+  const wire=keep(new THREE.MeshStandardMaterial({color:'#5c5650',metalness:.5,roughness:.35})),smoke=keep(new THREE.MeshStandardMaterial({color:'#17191c',metalness:.3,roughness:.16,side:THREE.DoubleSide})),glasses=new Map<string,Glasses>()
   const grown=new Map<string,THREE.BufferGeometry>(),curlMats=new Map<string,THREE.Material>()
   // `age`: 0 the childhood's years, 1 from 1990, 2 from 2006 (human.ts period): his curls go grey with him
   // `dressed`: his clothes bring their own band, watch and chain; the rings in her ears and the glasses on his nose are theirs in any clothes
@@ -85,9 +91,10 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
       }
     }
     // his sheet at eighty: thin wire glasses, made to his own nose and temples
-    if(name==='kobi'&&age>2){
-      const bone=model.getObjectByName('head'),made=bone&&(glasses.get(id)??spectacles(model))
-      if(bone&&made){if(!glasses.has(id)){keep(made.geo);glasses.set(id,made)};const g=add(bone,made.geo,wire,'Spectacles');g.position.copy(made.at);g.quaternion.copy(made.turn);g.scale.setScalar(made.unit)}
+    if(name==='kobi'&&age>2||SHADES.has(name)){
+      const bone=model.getObjectByName('head'),made=bone&&(glasses.get(id)??spectacles(model,SHADES.has(name)))
+      if(bone&&made){if(!glasses.has(id)){keep(made.geo);if(made.lens)keep(made.lens);glasses.set(id,made)}
+        for(const [shape,mat] of [[made.geo,wire],[made.lens,smoke]] as const)if(shape){const g=add(bone,shape,mat,'Spectacles');g.position.copy(made.at);g.quaternion.copy(made.turn);g.scale.setScalar(made.unit)}}
     }
     if(dressed)return
     const ring=model.getObjectByName('ring_01_l')

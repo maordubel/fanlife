@@ -1,5 +1,5 @@
 /**
- * LIFE · the hood — BROWN, WITH A RUBBER BAND (packet-open, `envelope`): twenty-one years under a loose board. The act of
+ * LIFE · the hood — BROWN, WITH A RUBBER BAND (packet-open, `envelope`): twenty years under a loose board. The act of
  * the sticker packet, only there is no sticker: a brown envelope, a band that has gone to crumbs, notes no till takes any
  * more, and a page in a child's hand: names, and a sum beside each. The last line is why it was all taken.
  *
@@ -105,7 +105,7 @@ function envelope(g: G, x: number, y: number, w: number, h: number, u: number, o
   const flap = (up: number, col: string | CanvasGradient) => { const t = h * 0.26 * up; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(-w * 0.34, -h / 2 + t); g.lineTo(w * 0.34, -h / 2 + t); g.lineTo(w / 2, -h / 2); g.closePath(); g.fillStyle = col; g.fill() }
   if (open >= 1) { shade(g, 12 * u, 4 * u, 0.4); flap(-0.9, mix(c, LOOK.shadow, 0.28)); noShadow(g) }
   shade(g, 34 * u, 20 * u, 0.6); rr(g, -w / 2, -h / 2, w, h, 6 * u); g.fillStyle = lin(g, -w / 2, -h / 2, w / 2, h / 2, [[0, mix(c, LOOK.white, 0.14)], [0.5, c], [1, mix(c, LOOK.shadow, 0.28)]]); g.fill(); noShadow(g); g.save(); g.clip(); texture(g, '/life/rush/tex/concrete-albedo.webp', -w / 2, -h / 2, w, h, 0.6, 'soft-light')
-  // twenty-one years: a ring of damp, the fold it was pushed under the board with
+  // twenty years: a ring of damp, the fold it was pushed under the board with
   g.strokeStyle = alpha(LOOK.woodDark, 0.25); g.lineWidth = 9 * u; g.beginPath(); g.arc(w * 0.26, h * 0.22, 62 * u, 0.4, 5.6); g.stroke(); g.lineWidth = 3 * u; g.strokeStyle = alpha(LOOK.shadow, 0.3); g.beginPath(); g.moveTo(-w * 0.5, h * 0.12); g.lineTo(w * 0.5, h * 0.08); g.moveTo(-w * 0.18, -h * 0.5); g.lineTo(-w * 0.2, h * 0.5); g.stroke(); g.fillStyle = alpha(LOOK.woodDark, 0.18); for (let i = 0; i < 16; i++) { g.beginPath(); g.arc((hash(i) - 0.5) * w, (hash(i * 3) - 0.5) * h, 9 * u * hash(i * 5), 0, TAU); g.fill() } g.restore()
   if (open >= 1) { g.fillStyle = LOOK.shadow; g.beginPath(); g.ellipse(0, -h / 2 + 3 * u, w * 0.47, 12 * u, 0, 0, TAU); g.fill() }
   else {

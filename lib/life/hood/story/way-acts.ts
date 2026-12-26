@@ -77,6 +77,17 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'wet-socks/by-hand': {act: TURN_ID as unknown as ActId, say: 'story.s.wet-socks.by-hand', v: 'leak'}, 'until-morning/all-three': {act: PANES_ID as unknown as ActId, say: 'story.s.until-morning.all-three', v: 'night'},
   'the-small-lamp/beside-the-bed': {act: FACE_ID as unknown as ActId, say: 'story.s.the-small-lamp.bed', v: 'awake'}, 'one-more-seat/all-of-them': {act: PANES_ID as unknown as ActId, say: 'story.s.one-more-seat.all-of-them', v: 'row'},
   'count-them-back/in-front': {act: LEVEL_ID as unknown as ActId, say: 'story.s.count-them-back.in-front', v: 'third'},
+  // the twelve lives (lives-nights.ts): the tin and the drum of one cup day, a phone box, a night bus, the envelope under the board,
+  // the man who finds the little one, a bag emptied, a microphone covered, a ring of keys
+  'a-third-short/who-stood-where': {act: 'who-was-there', say: 'story.s.a-third-short.where', v: 'room'}, 'two-minutes/take-the-drum': {act: 'drum-tempo', say: 'story.s.two-minutes.drum', v: 'hold-back'},
+  'one-phone-box/read-it-out': {act: 'fanzine-deadline', say: 'story.s.one-phone-box.read', v: 'dictate'}, 'the-back-seat/four-lines': {act: 'encore-beat', say: 'story.s.the-back-seat.lines', v: 'words'},
+  'under-the-board/open-it': {act: 'packet-open', say: 'story.s.under-the-board.open', v: 'envelope'}, 'under-the-board/hold-it-out': {act: 'keepsake-give', say: 'story.s.under-the-board.hold', v: 'envelope'},
+  'this-ones-on-me/your-scarf': {act: 'keepsake-give', say: 'story.s.this-ones-on-me.him', v: 'scarf'}, 'bag-under-the-bed/empty-it': {act: 'pocket-check', say: 'story.s.bag-under-the-bed.empty', v: 'unpack'},
+  'forty-seconds/say-nothing': {act: 'touchline-mic', say: 'story.s.forty-seconds.nothing', v: 'silence'}, 'seventeen-keys/all-of-them': {act: 'keepsake-give', say: 'story.s.seventeen-keys.all', v: 'keys'},
+  // and five on roads that were written before: four voices on one dial, a match called by ear, a shoe two sizes too big, a megaphone
+  // held out behind, a line left for a name
+  'radio-clean-channel/the-mic': {act: 'radio-dial', say: 'story.s.radio-clean-channel.channel', v: 'sources'}, 'player-live/the-runner': {act: 'chalk-goal', go: 'pitch', v: 'fog'},
+  'coach-rotate/the-shy-one': {act: 'lost-scarf', say: 'story.s.coach-rotate.shy', v: 'lace'}, 'r-ter-s4/the-sign': {act: 'keepsake-give', go: 'ground', v: 'megaphone'}, 'r-create-s4/the-pitch-side': {act: 'guarantee-sign', say: 'story.s.r-create-s4.sign', v: 'nameless'},
   // the short cut comes out in the middle of everybody: a small hand in his, and then only heads
   'their-first/the-short-cut': {act: LEVEL_ID as unknown as ActId, go: 'pitch', v: 'father'},
   // the owner in pencil: the bank, the dressing room, the press, seven days; and a kiosk with one buyer too few
@@ -290,7 +301,7 @@ export const SPREAD_POOL: Readonly<Partial<Record<SetId, readonly ActId[]>>> = {
  * the ways and lines below, the screenplay's chapters and the cards as written. A way anywhere else gives it up for the next
  * game of its pool (`way-acts-spread.ts`); a line elsewhere was rewritten to the game its moment is.
  */
-export const WHO_WAS_THERE: ReadonlySet<string> = new Set(['ul09-split/neutral', 
+export const WHO_WAS_THERE: ReadonlySet<string> = new Set(['ul09-split/neutral', 'a-third-short/who-stood-where',
   'md16-whistle/quiet', 'the-vote/count-hands', 'cel-folding-chair/stand-here', 'old-photo/look',
   'line:story.s.last-away.hand', 'line:story.s.crowd-the-work.sleeve', 'line:story.s.r-reg-s2.argue',
 ])

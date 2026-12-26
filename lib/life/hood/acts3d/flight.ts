@@ -755,7 +755,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     'story.act3d.do.run-for-it.yards': 'Get away through the yards', 'story.act3d.do.run-for-it.their-street': 'Get out of their street', 'story.act3d.do.run-for-it.catch': 'Get the paper back', 'story.act3d.do.run-for-it.market': 'Catch the man with the bag', 'story.act3d.do.run-for-it.bait': 'Lead them away', 'story.act3d.do.run-for-it.crowd': 'Follow the man who limps',
     'story.act3d.do.run-for-it.sound': 'Follow the drum', 'story.act3d.do.run-for-it.retell': 'Show them how it was',
     'story.act3d.how.flight': 'He runs by himself. Swipe aside, up, down.', 'story.act3d.tap.flight': 'Tap: he does the next thing right', 'story.act3d.score.flight': 'close ones',
-    'story.act3d.stat.flight.clean': 'Not one stumble', 'story.act3d.stat.flight.trips': 'Stumbles: {n}', 'story.act3d.stat.flight.class': 'Children who came to hear: {n}',
+    'story.act3d.stat.flight.clean': 'Not one stumble', 'story.act3d.stat.flight.trips': 'Stumbles: {n}', 'story.act3d.stat.flight.class': 'Children who stayed to hear: {n}',
     'story.act3d.flight.goal.yards': 'Don’t let them reach you',
     'story.act3d.flight.goal.yards.last': 'A wall. Now what?',
     'story.act3d.flight.goal.their-street': 'Out of their street',

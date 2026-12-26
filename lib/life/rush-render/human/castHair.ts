@@ -27,17 +27,17 @@ const SHAVED: Cut = {...BUZZ, locks: 0}
 const FULL: Beard = {long: .95, cheek: .1, lip: true, locks: 900}, SHORT: Beard = {long: .55, cheek: 0, lip: true, locks: 800}, LIP: Beard = {long: .55, cheek: -9, lip: true, locks: 170}
 
 const HAIR: Readonly<Record<string, Cut & {beard?: Beard; stubble?: number}>> = {
-  // from their plates
+  // from their plates; a beard and stubble that are in his own face's picture (faces.ts `cast-…`) are not grown a second time
   shachor: {...CURLY, locks: 380, long: [2.1, 2, 2.2], lift: 1.1, beard: {...LIP, locks: 240, long: .7}, stubble: .4},
   organiser: {...NEAT, high: 1.86, long: [1.8, .8, 3.6], sweep: .1, lift: .7, locks: 480, stubble: .3},
   'omer-hermesh': {...SHAVED, high: 2.15, temples: .55, bare: .34, stubble: .75},
   asaf: {...BUZZ, high: 1.85, temples: .06, long: [.8, .42, .42], beard: {...SHORT, long: .62}, stubble: 1},
-  freddy: {...JAW, high: 2.08, temples: .3, long: [3.2, 3.3, 3.2], wave: .4, lift: 1, grey: '#5a4636', stubble: .8},
-  melamed: {...JAW, high: 2.05, temples: .2, long: [3.6, 5.4, 5], wave: .4, lift: .9, locks: 420, grey: '#5f4430', beard: SHORT, stubble: 1},
+  freddy: {...JAW, high: 2.08, temples: .3, long: [3.2, 3.3, 3.2], wave: .4, lift: 1, grey: '#5a4636', stubble: 0},
+  melamed: {...JAW, high: 2.05, temples: .2, long: [3.8, 6.6, 6.2], wave: .34, lift: .6, locks: 420, grey: '#5f4430', stubble: 0},
   soko: {...CURLY, long: [2.4, 1.6, 1.7], fringe: .6},
   teacher: {...BOBBED, long: [2.2, 1.9, 1.7], wave: .22, sweep: -.5},
   usher: {...NEAT, high: 2.08, temples: .4, long: [1.8, .9, .9], sweep: .3, grey: '#55524f'},
-  vendor: {...NEAT, long: [1.7, .7, .7], fringe: .2, stubble: .45},
+  vendor: {...NEAT, long: [1.7, .7, .7], fringe: .2, stubble: 0},
   yaron: {...CURLY, high: 1.85, long: [2.5, 1.7, 1.6], fringe: 1.1},
   yosef: {...NEAT, high: 1.95, temples: .12, long: [1.35, .2, .2], sides: .1, sweep: .2, beard: {...SHORT, long: .4}, stubble: 1},
   'crowd-dudu': {...CURLY, long: [2, 1.8, 2], wave: .3, grey: '#3d3631', beard: {...LIP, locks: 240, long: .7}, stubble: .35},
@@ -85,5 +85,5 @@ const HAIR: Readonly<Record<string, Cut & {beard?: Beard; stubble?: number}>> = 
 export function castGroom(id: string): Groom | null {
   const h = HAIR[id], w = castWear(id); if (!h || !w) return null
   const {high, temples, at, ear, grey, bare, stubble, ...g} = h, colour = ink(grey ?? w.hair ?? '#2a2018', grey ? 0 : .06), skin = '#' + new THREE.Color(colour).multiplyScalar(!g.locks ? .3 : grey || new THREE.Color(colour).g > .15 ? .62 : .42).getHexString()
-  return {...g, colour, line: {colour: skin, high, temples, thick: 1, stubble: stubble ?? 0, locks: g.locks ? .3 : .06, side: at ?? (g.cut === 'short' ? .1 : -.05), ear: ear ?? 1, bare}}
+  return {...g, colour, line: {colour: skin, high, temples, thick: 1, stubble: stubble ?? 0, locks: g.locks ? .3 : .06, side: at ?? (g.cut === 'short' ? .1 : -.05), ear: ear ?? 1, bare, deep: true}}
 }

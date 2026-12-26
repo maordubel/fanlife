@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19211 story lines read, 3506 name a thing a hand could hold, in 1279 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2494.
+19296 story lines read, 3528 name a thing a hand could hold, in 1287 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2514.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2016 (81%) |
-| the mini-game that is about it | 338 | 35 (1%) |
-| a model in the room, or in the street | 244 | 117 (5%) |
-| **nothing, the word alone** | 1899 | **326 (13%)** |
+| an object drawn on the glass | 13 | 2032 (81%) |
+| the mini-game that is about it | 342 | 35 (1%) |
+| a model in the room, or in the street | 247 | 118 (5%) |
+| **nothing, the word alone** | 1912 | **329 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -76,7 +76,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 |---|---|---|
 | never printed | 45 | What a person wants, does with his hands and is like, and the note that ties two clubs' nights: written for whoever directs the scene. The player never reads it. |
 | the words of the mini-games | 141 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
-| missions | 41 | The line is a title, a hint, or a second and third thing in one sentence. One thing is drawn for each line, two at most on a card. |
+| missions | 44 | The line is a title, a hint, or a second and third thing in one sentence. One thing is drawn for each line, two at most on a card. |
 | dramas | 32 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes | 14 | A title, or a second thing in the sentence beside the one that is drawn. |
 | his own voice | 14 | A second thing in the sentence, or a line on the edge of a card. |
@@ -159,6 +159,9 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | mission the-photo | newspaper | `story.m.the-photo.title` |
 | mission happy-city | coat | `story.m.happy-city.aftermath` |
 | mission forty-people | drum | `story.s.forty-people.all-of-it` |
+| mission one-phone-box | coin | `story.s.one-phone-box.read` |
+| mission bag-under-the-bed | scarf | `story.m.bag-under-the-bed.aftermath` |
+| mission seventeen-keys | keys | `story.m.seventeen-keys.title` |
 | mission pay-back | tin | `story.m.pay-back.a.coin` |
 
 ## By thing
@@ -168,39 +171,39 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | radio | 127 | 105 | · | 9 | 13 |
 | photo | 104 | 81 | · | 7 | 16 |
 | ticket | 103 | 75 | 5 | 9 | 14 |
-| scarf | 100 | 79 | 3 | 4 | 14 |
+| scarf | 102 | 80 | 3 | 4 | 15 |
+| coat | 101 | 77 | · | 5 | 19 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
-| coat | 100 | 77 | · | 4 | 19 |
 | ball | 80 | 62 | 3 | 5 | 10 |
-| box | 68 | 56 | · | 1 | 11 |
+| box | 69 | 57 | · | 1 | 11 |
 | card | 68 | 53 | 3 | 1 | 11 |
 | list | 64 | 60 | · | · | 4 |
 | banner | 54 | 45 | · | 1 | 8 |
-| bag | 53 | 44 | 1 | 5 | 3 |
-| key | 52 | 47 | · | 2 | 3 |
+| bag | 54 | 45 | 1 | 5 | 3 |
+| key | 53 | 48 | · | 2 | 3 |
+| coin | 50 | 38 | 1 | 2 | 9 |
 | pen | 50 | 43 | · | · | 7 |
-| coin | 49 | 38 | 1 | 2 | 8 |
-| newspaper | 48 | 32 | · | 5 | 11 |
+| newspaper | 49 | 33 | · | 5 | 11 |
+| drum | 47 | 36 | 1 | 1 | 9 |
 | cup | 47 | 38 | · | 2 | 7 |
-| drum | 46 | 35 | 1 | 1 | 9 |
 | shoes | 44 | 41 | · | 1 | 2 |
-| note | 41 | 33 | · | 2 | 6 |
-| two-tickets | 40 | 31 | 1 | 2 | 6 |
+| note | 43 | 35 | · | 2 | 6 |
+| two-tickets | 42 | 33 | 1 | 2 | 6 |
 | album | 40 | 29 | 2 | 5 | 4 |
+| phone | 39 | 31 | 1 | 2 | 5 |
 | half-ticket | 38 | 33 | · | · | 5 |
-| phone | 38 | 30 | 1 | 2 | 5 |
 | notebook | 37 | 32 | · | 2 | 3 |
 | flag | 36 | 27 | · | 1 | 8 |
-| keys | 31 | 26 | 1 | · | 4 |
+| keys | 32 | 26 | 1 | · | 5 |
 | drawing | 27 | 25 | · | · | 2 |
-| tin | 25 | 23 | · | · | 2 |
+| tin | 26 | 24 | · | · | 2 |
 | paint | 25 | 16 | 2 | 1 | 6 |
 | boots | 25 | 19 | · | 1 | 5 |
 | crate | 23 | 17 | · | 1 | 5 |
 | programme | 22 | 19 | 1 | · | 2 |
+| cassette | 22 | 19 | · | · | 3 |
+| envelope | 22 | 16 | · | 1 | 5 |
 | sticker | 21 | 15 | · | 4 | 2 |
-| cassette | 21 | 18 | · | · | 3 |
-| envelope | 21 | 15 | · | 1 | 5 |
 | picture | 20 | 16 | 1 | · | 3 |
 | aerial | 20 | 14 | · | 1 | 5 |
 | chalk | 20 | 19 | · | · | 1 |
@@ -223,11 +226,11 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | receipt | 12 | 10 | · | 2 | · |
 | leaflet | 12 | 12 | · | · | · |
 | calendar | 12 | 8 | · | 3 | 1 |
+| megaphone | 12 | 11 | · | · | 1 |
+| sandwich | 12 | 11 | · | · | 1 |
 | clipping | 11 | 8 | · | · | 3 |
-| megaphone | 11 | 10 | · | · | 1 |
 | bib | 11 | 7 | · | 2 | 2 |
 | bottle | 11 | 8 | · | 2 | 1 |
-| sandwich | 11 | 10 | · | · | 1 |
 | tray | 11 | 9 | · | 1 | 1 |
 | bedsheet | 10 | 9 | · | · | 1 |
 | bucket | 10 | 6 | · | · | 4 |

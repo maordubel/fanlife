@@ -14,7 +14,7 @@ const BOX = [-3.4, 3.4, -4.8, 2.6] as const
 
 /** whose face, and which of his ages: `era` 0 young, 1 grey at the temples, 2 old (human.ts period). null: he keeps the body's own */
 export function faceOf(id: string, era: number): string | null {
-  const name = id.replace(/^look-hta-/, '')
+  const name = id.replace(/^look-hta-/, '').replace(/^cast:/, 'cast-') // a person of the cast book stands on a shared body, in a face of his own
   if (!rows[name]) return null
   for (let e = era; e > 0; e--) if (rows[`${name}-${e}`]) return `${name}-${e}`
   return name

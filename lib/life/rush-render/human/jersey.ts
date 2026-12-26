@@ -77,7 +77,7 @@ export function fitPiece(p: Piece, bones: readonly string[], rest: readonly THRE
  * What of his own skin the shirt hides: his arms from the shoulder to a little above the cuff are left out, so a bent
  * elbow or a stride never pushes them through the cloth. `sleeve` is the fitted shirt, `skin` the arms (or his body).
  */
-export function underSleeve(skin: THREE.BufferGeometry, names: readonly string[], rest: readonly THREE.Matrix4[], sleeve: THREE.BufferGeometry, scale: number, /** from the skin's own space to the body's */ space?: THREE.Matrix4): THREE.BufferGeometry {
+export function underSleeve(skin: THREE.BufferGeometry, names: readonly string[], rest: readonly THREE.Matrix4[], sleeve: THREE.BufferGeometry, scale: number, /** from the skin's own space to the body's */ space?: THREE.Matrix4, /** the piece is arms and nothing else: its cut end over the shoulder goes too, or it comes through the yoke by the collar */ armsOnly = false): THREE.BufferGeometry {
   const sides = (['l', 'r'] as const).map(d => { const a = names.indexOf('upperarm_' + d), b = names.indexOf('lowerarm_' + d); if (a < 0 || b < 0) return null
     const p = new THREE.Vector3().setFromMatrixPosition(rest[a]!), q = new THREE.Vector3().setFromMatrixPosition(rest[b]!), ax = q.clone().sub(p), L = ax.length(); return {p, ax: ax.divideScalar(L), L, end: 0} }).filter(<T,>(x: T | null): x is T => !!x)
   if (!sides.length || !skin.index) return skin
@@ -85,7 +85,7 @@ export function underSleeve(skin: THREE.BufferGeometry, names: readonly string[]
   // the cuff's shortest reach along the arm: the sleeve's lowest ring, read on the points that hang round the arm's far half
   for (const s of sides) { const far: number[] = []; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).sub(s.p); const t = v.dot(s.ax); if (t > s.L * 0.3 && v.addScaledVector(s.ax, -t).length() < 0.14 * scale) far.push(t) } far.sort((a, b) => a - b); s.end = far.length ? far[Math.floor(far.length * 0.9)]! - s.L * 0.1 : 0 }
   const hid = new Uint8Array(Q.count)
-  for (let i = 0; i < Q.count; i++) for (const s of sides) { v.fromBufferAttribute(Q, i); if (space) v.applyMatrix4(space); v.sub(s.p); const t = v.dot(s.ax); if (t > -0.06 * scale && t < s.end && v.addScaledVector(s.ax, -t).length() < 0.1 * scale) hid[i] = 1
+  for (let i = 0; i < Q.count; i++) for (const s of sides) { v.fromBufferAttribute(Q, i); if (space) v.applyMatrix4(space); v.sub(s.p); const t = v.dot(s.ax); if (t > (armsOnly ? -0.3 : -0.06) * scale && t < s.end && v.addScaledVector(s.ax, -t).length() < (armsOnly ? 0.25 : 0.1) * scale) hid[i] = 1
     // and his shoulder blades: with both arms up they came out through the back of the shirt
     v.fromBufferAttribute(Q, i); if (space) v.applyMatrix4(space); if (v.z < s.p.z && v.y < s.p.y + 0.03 * scale && v.y > s.p.y - 0.35 * scale && v.x * Math.sign(s.p.x) > 0 && Math.abs(v.x) < Math.abs(s.p.x) + 0.02 * scale) hid[i] = 1 }
   const I = skin.index, keep: number[] = []; for (let i = 0; i < I.count; i += 3) { const a = I.getX(i), b = I.getX(i + 1), c = I.getX(i + 2); if (!(hid[a] && hid[b] && hid[c])) keep.push(a, b, c) }
