@@ -25,36 +25,36 @@ const shade = (c: string) => '#' + new THREE.Color(c).multiplyScalar(.42).getHex
 const under = (colour: string, high: number, temples: number, side = -.1): Crop => ({colour: shade(colour), high, temples, thick: 1, stubble: 0, locks: .3, side, ear: 1})
 const BOY: Groom = {colour: '#412f25', line: under('#412f25', 1.95, .1, .12), cut: 'short', locks: 520, long: [3, 1.25, 1.1], lift: .62, wave: .24, sweep: .6, wide: .8, fringe: .85}
 /** the hero's: a tousled top off the forehead, a few strands let down on it, and the hair before his ears */
-const HIS: Groom = {...BOY, colour: '#443329', line: under('#443329', 2.2, .3, -.02), locks: 600, long: [3, 1.15, 1.15], lift: .8, wave: .15, sweep: .9, wide: .7, fringe: .75, sides: .12}
+const HIS: Groom = {...BOY, colour: '#443329', line: under('#443329', 2.2, .3, -.02), locks: 700, long: [3, 1.15, 1.15], lift: .8, wave: .3, sweep: .9, wide: .52, fringe: .75, sides: .12}
 const CLOSE: Groom = {...BOY, colour: '#33281f', line: under('#33281f', 1.86, .06, .12), locks: 760, long: [1.4, .8, .7], lift: .4, wave: .05, sweep: .15, wide: .5, fringe: .1}
 const CURLS: Groom = {colour: '#33271f', line: under('#2a201b', 1.95, .1), cut: 'bob', locks: 460, long: [1.9, 1.7, 1.6], lift: 1.05, wave: .36, sweep: .1, wide: .78, fringe: .9}
 const GROOMS: Readonly<Record<string, Groom>> = {
-  'hta-pogi-6': {...HIS, colour: '#4f3b2f', line: under('#4f3b2f', 2.1, .2, 0), long: [3.4, 1.5, 1.6], lift: .65, wave: .13, fringe: 1}, 'hta-pogi-8': {...HIS, colour: '#4c392e', line: under('#4c392e', 2.1, .2, 0), long: [3.3, 1.4, 1.5], lift: .65, wave: .14, fringe: .95},
-  'hta-pogi-12': HIS, 'hta-pogi-15': {...HIS, long: [3.2, 1.2, 1.3], wave: .18}, 'hta-pogi-18': {...HIS, long: [2.9, 1.1, 1.1], wave: .18},
-  'hta-pogi-adult': {...HIS, colour: '#3a2b22', line: under('#3a2b22', 2.2, .35, -.02), long: [3.1, 1.5, 1.6], lift: .95, wave: .3, fringe: .7, sides: .3},
+  'hta-pogi-6': {...HIS, colour: '#4f3b2f', line: under('#4f3b2f', 2.1, .2, 0), long: [3.4, 1.5, 1.6], lift: .8, wave: .3, fringe: 1}, 'hta-pogi-8': {...HIS, colour: '#4c392e', line: under('#4c392e', 2.1, .2, 0), long: [3.3, 1.4, 1.5], lift: .8, wave: .3, fringe: .95},
+  'hta-pogi-12': HIS, 'hta-pogi-15': {...HIS, long: [3.2, 1.2, 1.3], wave: .32}, 'hta-pogi-18': {...HIS, long: [2.9, 1.1, 1.1], wave: .32},
+  'hta-pogi-adult': {...HIS, colour: '#3a2b22', line: under('#3a2b22', 2.2, .35, -.02), long: [3.1, 1.5, 1.6], lift: 1, wave: .42, fringe: .7, sides: .3},
   'hta-rachel': {colour: '#43312a', line: {...under('#43312a', 2.02, .16), locks: .3}, cut: 'half', locks: 420, long: [3.4, 9.6, 9.2], lift: .34, wave: .34, sweep: -.3, wide: .66, fringe: 1},
   // dense black curls, close at the sides, a full head of them on top
   'hta-kobi': {...CURLS, colour: '#2c231e', line: under('#241c18', 2.05, .3), long: [1.7, 1.25, 1.3], fringe: .3},
   'hta-efi': {...CURLS, long: [2.5, 2.5, 2.4], lift: 1.15}, 'hta-efi-teen': {...CURLS, long: [2.4, 2.4, 2.2], lift: 1.1, fringe: .7}, 'hta-efi-adult': {...CURLS, line: under('#2a201b', 2.0, .2), long: [1.35, .9, .9], lift: .8, fringe: .2},
   // Rafi: grey, thick at the sides and thin on top; Ilan the same years, combed close; Barry's cropped head
   'hta-kiosk': {...CURLS, colour: '#8a847d', line: {...under('#8a847d', 2.5, .75), colour: '#4a4540'}, long: [1.3, 1.9, 1.9], lift: .7, fringe: .1},
-  'hta-ilan': {...BOY, colour: '#8f8a83', line: {...under('#8f8a83', 2.35, .6, .12), colour: '#5a5650'}, long: [2.2, 1.1, 1.0], lift: .3, wave: .1, sweep: -.7, fringe: .1},
+  'hta-ilan': {...BOY, colour: '#8f8a83', line: {...under('#8f8a83', 2.35, .6, .12), colour: '#5a5650'}, long: [2.2, 1.1, 1.0], lift: .3, wave: .1, sweep: -.25, fringe: .1},
   'hta-barry': {...CLOSE, colour: '#4b4540', line: {...under('#4b4540', 2.12, .5, .12), colour: '#2a2623'}, locks: 700, long: [1.25, .55, .55], lift: .38, sweep: -.2, wide: .46, fringe: .02},
   // Ofir: a short back and sides, a finger long on top and combed forward; it is grey and thin above the temples when he is fifty
-  'hta-ofir': {...CLOSE, long: [.9, .58, .58], wide: .6, lift: .3, fringe: .02}, 'hta-ofir-teen': {...CLOSE, line: under('#33281f', 1.92, .12, .12), long: [.95, .5, .5], lift: .3},
+  'hta-ofir': {...CLOSE, long: [.9, .58, .58], wide: .6, lift: .3, fringe: .02}, 'hta-ofir-teen': {...CLOSE, line: under('#33281f', 1.92, .12, .12), long: [.95, .55, .55], wide: .58, lift: .3},
   'hta-ofir-adult': {...CLOSE, line: under('#33281f', 2.12, .5, .12), long: [.95, .58, .58], wide: .6, lift: .3, fringe: .02},
   // straight and heavy, the fringe to one side
-  'hta-amit': {...BOY, colour: '#33261e', line: under('#33261e', 1.9, .05, .12), long: [3.3, 1.9, 1.5], lift: .4, wave: .1, sweep: .8}, 'hta-amit-teen': {...BOY, colour: '#33261e', line: under('#33261e', 1.95, .05, .12), long: [3.3, 1.8, 1.5], lift: .4, wave: .12, sweep: .8},
-  'hta-amit-adult': {...BOY, colour: '#33261e', line: under('#33261e', 2.05, .2, .12), long: [2.9, 1.7, 1.4], lift: .5, wave: .12, sweep: .9, fringe: .3},
+  'hta-amit': {...BOY, colour: '#33261e', line: under('#33261e', 1.9, .05, .12), long: [3.1, 1.6, 1.4], wide: .6, locks: 640, lift: .6, wave: .2, sweep: .8}, 'hta-amit-teen': {...BOY, colour: '#33261e', line: under('#33261e', 1.95, .05, .12), long: [3.0, 1.5, 1.4], wide: .6, locks: 640, lift: .65, wave: .22, sweep: .8},
+  'hta-amit-adult': {...BOY, colour: '#33261e', line: under('#33261e', 2.05, .2, .12), long: [2.7, 1.4, 1.3], wide: .6, locks: 640, lift: .7, wave: .22, sweep: .9, fringe: .3},
   'hta-yonatan': {...BOY, colour: '#2b211b', line: under('#2b211b', 1.95, .1, .12), long: [2.7, 1.3, 1.4], lift: 1.1, wave: .16, sweep: -.6, fringe: .7},
-  'hta-keren': {...CURLS, colour: '#33261f', line: under('#33261f', 1.9, .05), cut: 'pony', locks: 430, long: [3, 6.4, 5.6], lift: .3, wave: .2, sweep: 0, fringe: 1.05},
-  'hta-keren-teen': {...CURLS, colour: '#33261f', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0}, 'hta-keren-adult': {...CURLS, colour: '#33261f', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0},
-  'hta-neighbour': {colour: '#bf9a78', line: {...under('#bf9a78', 2.0, .1), colour: '#7a6048'}, cut: 'up', locks: 420, long: [3, 5, 5], lift: .6, wave: .22, sweep: .2, wide: .95, fringe: 0},
+  'hta-keren': {...CURLS, colour: '#3d2e25', line: under('#33261f', 1.9, .05), cut: 'pony', locks: 440, wide: .98, long: [3, 6.4, 5.6], lift: .3, wave: .2, sweep: 0, fringe: 1.05},
+  'hta-keren-teen': {...CURLS, colour: '#3d2e25', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0}, 'hta-keren-adult': {...CURLS, colour: '#3d2e25', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0},
+  'hta-neighbour': {colour: '#b48f6c', line: {...under('#bf9a78', 2.0, .1), colour: '#7a6048'}, cut: 'up', locks: 560, long: [3, 5, 5], lift: .6, wave: .3, sweep: .2, wide: .62, fringe: 0},
 }
 /** the years that show: 2 grey coming, 3 old (human.ts period) */
 const AGED: Readonly<Record<string, Readonly<Record<number, Partial<Groom>>>>> = {
   'hta-pogi-adult': {2: {colour: '#6b5f56', line: under('#6b5f56', 2.3, .45, -.02)}},
-  'hta-rachel': {2: {colour: '#5a493d', line: {...under('#5a493d', 2.12, .2), locks: .12}, cut: 'chin', long: [3.4, 4.6, 3.8], locks: 470, wave: .36, lift: .5, wide: .8, fringe: 0}, 3: {colour: '#b3aea6', line: {...under('#b3aea6', 2.1, .25), colour: '#8a847c'}, cut: 'chin', long: [3.2, 3.5, 3.0], locks: 460, wave: .36, lift: .62, wide: .8, fringe: 0}},
+  'hta-rachel': {2: {colour: '#5a493d', line: {...under('#5a493d', 2.12, .2), locks: .12}, cut: 'chin', long: [3.2, 4.2, 3.6], locks: 470, wave: .4, lift: .9, wide: .85, fringe: 0}, 3: {colour: '#b3aea6', line: {...under('#b3aea6', 2.1, .25), colour: '#8a847c'}, cut: 'chin', long: [3.0, 3.3, 2.9], locks: 460, wave: .4, lift: .95, wide: .85, fringe: 0}},
   'hta-kobi': {2: {colour: '#8b847b', line: {...under('#8b847b', 2.25, .5), colour: '#5b554e'}, long: [1.6, 1.3, 1.2]}, 3: {colour: '#bdb8b0', line: {...under('#bdb8b0', 2.75, .95), colour: '#9a948b'}, long: [1.7, 1.7, 1.6], lift: .8}},
   'hta-efi-adult': {2: {colour: '#5a534d', line: {...under('#5a534d', 2.15, .35), colour: '#2f2a26'}}},
   'hta-ofir-adult': {2: {colour: '#66605a', line: {...under('#66605a', 2.5, .95), colour: '#4a4540', thick: .8}, long: [1, 1.0, 1.05], wide: .6, lift: .35}},
@@ -100,13 +100,13 @@ export function comb(g: Groom, scalp: Scalp): Hair {
   const skull = (v: THREE.Vector3) => { if (v.y < 1.4) return 0; const gx = bin(v.x), gz = bin(v.z + CROWN.z), x0 = Math.floor(gx), z0 = Math.floor(gz), u = gx - x0, w1 = gz - z0, at = (x: number, z: number) => bump[Math.min(G - 1, z) * G + Math.min(G - 1, x)]!
     return (at(x0, z0) * (1 - u) + at(x0 + 1, z0) * u) * (1 - w1) + (at(x0, z0 + 1) * (1 - u) + at(x0 + 1, z0 + 1) * u) * w1 }
   /** one lock through `path` (its own points), `wide` across, from the picture's column `col` */
-  const lock = (path: THREE.Vector3[], wide: number, col: number, shade: number, twist: number) => {
+  const lock = (path: THREE.Vector3[], wide: number, col: number, shade: number, twist: number, fine = .3) => {
     const base = h.pos.length / 3, N = path.length - 1; let far = 0; for (let s = 1; s <= N; s++) far += path[s]!.distanceTo(path[s - 1]!)
     wide *= THREE.MathUtils.clamp(far / 1.9, .34, 1) // a short lock is a narrow one
     for (let s = 0; s <= N; s++) {
       const k = s / N; t.copy(path[Math.min(N, s + 1)]!).sub(path[Math.max(0, s - 1)]!).normalize()
       p.copy(path[s]!); out(p, n); w.crossVectors(t, n); if (w.lengthSq() < .01) w.set(1, 0, 0); w.normalize(); q.crossVectors(w, t)
-      const turn = twist * (.35 + k), half = wide * .5 * (s === 0 ? .75 : 1 - .15 * k)
+      const turn = twist * (.35 + k), half = wide * .5 * (s === 0 ? .9 - fine : 1 - fine * k * k)
       d.copy(w).multiplyScalar(Math.cos(turn)).addScaledVector(q, Math.sin(turn))
       for (const j of [-1, 1]) {
         h.pos.push(p.x + d.x * half * j, p.y + d.y * half * j, p.z + d.z * half * j)
@@ -136,34 +136,45 @@ export function comb(g: Groom, scalp: Scalp): Hair {
     }
   }
   const k0At = (v: THREE.Vector3) => { const k = egg(v); return Math.min(1.12, skull(v)) || Math.min(1.02, k) }
-  if (g.cut === 'bob') {
-    // three coats of them: close and dark, then the mass, then the few that stand out against the sky
-    const picked: {at: THREE.Vector3; coat: number}[] = [], area = (coat: number) => [.62, .5, .74][coat]! * g.wide
-    for (let coat = 0; coat < 3; coat++) for (let tries = 0, got = 0; got < g.locks * [.24, .36, .13][coat]! && tries < 6000; tries++) {
-      const x = roll() * total; let lo = 0, hi = sum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (sum[m]! < x) lo = m + 1; else hi = m }
-      const i = tri[lo]!; let u = roll(), v = roll(); if (u + v > 1) { u = 1 - u; v = 1 - v }
-      a.fromArray(scalp.points, scalp.index[i]! * 3); b.fromArray(scalp.points, scalp.index[i + 1]! * 3); c.fromArray(scalp.points, scalp.index[i + 2]! * 3)
-      const at = a.clone().addScaledVector(b.sub(a), u).addScaledVector(c.sub(a), v); if (picked.some(o => o.coat === coat && o.at.distanceToSquared(at) < area(coat) ** 2)) continue
-      const top = S(at.y, .6, 2.8), back = S(-at.z, 2.6, 4.4), nape = back * (1 - S(at.y, -.6, 1.4)), L = g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape
-      // how much room there is inside the hairline: a tuft at the edge is a small one, and lies close
-      const room = S(hairOver(at.x, at.y, at.z, high, temples, side, 1), 0, .9 + .3 * g.fringe), size = (1.15 + .62 * L) * (.8 + roll() * .45) * (.5 + .5 * room) * [1.1, 1, .8][coat]!, thick = g.lift * L * .17 * (.25 + .75 * room)
-      if (coat === 2 && room < .5) continue
-      tuft(at, size, thick * [.3, .85, 1.12][coat]! * (.8 + roll() * .4), [0, .035, .11][coat]! * room, [.5, .82, 1][coat]! * (.8 + roll() * .4)); picked.push({at, coat}); got++
-      // over the mass, the curls one can count: a thin strand wound round itself two or three times, lying down his head
-      if (coat === 1 || roll() < .4) for (let c0 = coat === 1 ? 0 : 1; c0 < 2; c0++) {
-        const turns = 1.3 + roll() * 1.2, R = (.17 + .1 * roll()) * Math.min(1, .55 + L * .3) * (.7 + .3 * room), ph = roll() * 6.283, hand = roll() < .5 ? -1 : 1, N = Math.round(turns * 6), path: THREE.Vector3[] = [], rise = thick * [.5, .95, 1.1][coat]! + .05, over = new V(at.x + (roll() - .5) * size * .7, at.y + (roll() - .5) * size * .7, at.z + (roll() - .5) * size * .7), slant = (roll() - .5) * 1.8
-        if (hairOver(over.x, over.y, over.z, high, temples, side, 1) < .08) continue
-        out(over, n); d.set(slant, -1, .3 * roll()).addScaledVector(n, -d.dot(n)).normalize(); w.crossVectors(d, n).normalize(); const e0 = d.clone(), e1 = w.clone(), e2 = n.clone(), m0 = (Math.max(1, k0At(over)) + rise) / egg(over)
-        over.set(over.x * m0, CROWN.y + (over.y - CROWN.y) * m0, -CROWN.z + (over.z + CROWN.z) * m0)
-        for (let s = 0; s <= N; s++) { const k = s / N, an = ph + hand * k * turns * 6.283, r0 = R * (1 - .35 * k); path.push(over.clone().addScaledVector(e0, (k - .4) * R * 1.7 * turns).addScaledVector(e1, r0 * Math.cos(an)).addScaledVector(e2, r0 * .75 * Math.sin(an))) }
-        lock(path, R * (1.1 + .5 * roll()), Math.floor(roll() * 4), .8 + roll() * .55, .2 * (roll() - .5))
+  /** a place on the scalp, by its area */
+  const plant = (to: THREE.Vector3) => { const x = roll() * total; let lo = 0, hi = sum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (sum[m]! < x) lo = m + 1; else hi = m }
+    const i = tri[lo]!; let u = roll(), v = roll(); if (u + v > 1) { u = 1 - u; v = 1 - v }
+    a.fromArray(scalp.points, scalp.index[i]! * 3); b.fromArray(scalp.points, scalp.index[i + 1]! * 3); c.fromArray(scalp.points, scalp.index[i + 2]! * 3); return to.copy(a).addScaledVector(b.sub(a), u).addScaledVector(c.sub(a), v) }
+  /** the down along the forehead and the temples: hairs finer than a lock, lying back into it, so a face never ends in a cut edge */
+  const down = (many: number) => { const at = new V(); for (let i = 0, got = 0; i < many * 60 && got < many; i++) { plant(at); const h0 = hairOver(at.x, at.y, at.z, high, temples, side, 1); if (h0 > .42 || at.y < 1.3) continue; got++
+    out(at, n); d.set(at.x * .5 + (roll() - .5) * .7, .55 + .5 * roll(), -.75); d.addScaledVector(n, -d.dot(n)).normalize(); const L = .5 + .45 * roll(), path: THREE.Vector3[] = []
+    for (let s = 0; s <= 2; s++) { q.copy(at).addScaledVector(d, (s / 2 - .35) * L); const m = (Math.max(k0At(q), 1) + .012 + .01 * s) / egg(q); path.push(new V(q.x * m, CROWN.y + (q.y - CROWN.y) * m, -CROWN.z + (q.z + CROWN.z) * m)) }
+    lock(path, 1 + .6 * roll(), 7, .7 + .3 * roll(), 0) } }
+  if (g.cut === 'bob' || g.cut === 'chin') {
+    const full = g.cut === 'chin'
+    // close to the skin a dark coat of tufts; over it every curl by itself, a flat ringlet that grows out of the head, hangs and turns
+    const near: THREE.Vector3[] = [], at = new V(), tufts = Math.round(g.locks * .26)
+    for (let tries = 0; near.length < tufts && tries < 6000; tries++) { plant(at); if (near.some(o => o.distanceToSquared(at) < .3)) continue
+      const room = S(hairOver(at.x, at.y, at.z, high, temples, side, 1), .1, 1); if (room < .25) continue
+      const top = S(at.y, .6, 2.8), L = g.long[1] + (g.long[0] - g.long[1]) * top
+      near.push(at.clone()); tuft(at, (1.05 + .4 * L) * (.55 + .5 * room), g.lift * L * .07 * room, 0, .5 + .2 * roll()) }
+    const roots: THREE.Vector3[] = []
+    for (let tries = 0; roots.length < g.locks && tries < g.locks * 40; tries++) {
+      const root = plant(new V()), gap = tries < g.locks * 20 ? .34 : .24; if (roots.some(k => k.distanceToSquared(root) < gap * gap)) continue; roots.push(root)
+      const top = S(root.y, .6, 2.8), back = S(-root.z, 2.6, 4.4), nape = back * (1 - S(root.y, -.6, 1.4)), front = S(root.z, -2.2, -.4) * top, room = S(hairOver(root.x, root.y, root.z, high, temples, side, 1), 0, .9)
+      const L = (g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape) * (.7 + .5 * roll()) * (.55 + .45 * room), R = (full ? .26 + .16 * roll() : .16 + .14 * roll()) * (.7 + .3 * Math.min(1, L / 1.6)) * (g.wave / .36), turns = L * (full ? .36 + .16 * roll() : .75 + .35 * roll()), N = Math.max(7, Math.min(13, Math.round(turns * 6.5))), ph = roll() * 6.283, hand = roll() < .5 ? -1 : 1, k0 = Math.max(1, k0At(root))
+      out(root, n); const parted = full ? (root.x < -.7 ? -1 : 1) * front : 0; d.set(root.x * .35 + parted * 3 + g.sweep * 1.2 * front + (roll() - .5) * 1.6, -.9 + .5 * top, (root.z + 3) * .4 + front * (full ? -1.4 : .5) + (roll() - .5) * 1.2); d.addScaledVector(n, -d.dot(n)).normalize().addScaledVector(n, g.lift * (.5 + .7 * roll()) * (.3 + .7 * room) * (.55 + .45 * top)).normalize()
+      const v0 = root.clone(), step = L / N, path = [root.clone()], lay = k0 - 1 + .02 + (.03 + .09 * roll()) * room, over = g.fringe * (front > .3 ? .3 + .6 * roll() : .1 * roll())
+      for (let s = 1; s <= N; s++) {
+        const k = s / N; out(v0, n); d.y -= .5 * step; d.addScaledVector(n, -(.25 + .5 * k) * step).normalize(); v0.addScaledVector(d, step)
+        // it falls beside her face, never over her eyes and cheeks
+        if (full && v0.y < 1.7 && v0.z > -2.4) { const side0 = root.x < -.7 ? -1 : 1, by = (2.5 + .25 * S(-v0.y, 0, 2)) * S(1.7 - v0.y, 0, .9); if (v0.x * side0 < by) v0.x += (by * side0 - v0.x) * .7; v0.z = Math.min(v0.z, -.95 - .5 * S(1.5 - v0.y, 0, 1.2)) }
+        clear(v0, lay, .1); if (full) { const wide0 = Math.hypot(v0.x, v0.z + 2.6), most = 3.75; if (v0.y < .5 && wide0 > most) { v0.x *= most / wide0; v0.z = -2.6 + (v0.z + 2.6) * most / wide0 } }
+        w.crossVectors(d, n).normalize(); const an = ph + hand * k * turns * 6.283, r0 = R * Math.min(1, k * 3) * (1.15 - .4 * k); q.copy(v0).addScaledVector(w, r0 * Math.cos(an)).addScaledVector(n, r0 * .7 * (1 + Math.sin(an))).addScaledVector(d, r0 * .5 * Math.sin(an)); clear(q, lay * .8, .1); path.push(q.clone())
+        if (s > 3 && hairOver(q.x, q.y, q.z, high, temples, side, 1) < -(full ? front > .5 && Math.abs(root.x) < 1.2 ? .35 : 9 : over)) break
       }
+      lock(path, g.wide * (.4 + .3 * roll()), Math.floor(roll() * 4), .62 + .62 * roll(), (roll() - .5) * .5, .7)
     }
-    return h
+    down(Math.round(g.locks * .22)); return h
   }
   const long = g.cut === 'half' || g.cut === 'pony' || g.cut === 'up', all = g.cut === 'pony' || g.cut === 'up'
   const whorl = new V(.35, 3.45, -3.7), knot = g.cut === 'pony' ? new V(0, 3.35, -5.3) : g.cut === 'up' ? new V(0, 4.9, -3.4) : new V(0, 2.75, -5.35), roots: THREE.Vector3[] = []
-  const many = g.cut === 'half' ? Math.round(g.locks * .42) : all ? Math.round(g.locks * .56) : g.locks, bangs = all && g.fringe > 0
+  const many = g.cut === 'half' ? Math.round(g.locks * .42) : all ? Math.round(g.locks * (g.cut === 'pony' ? .62 : .56)) : g.locks, bangs = all && g.fringe > 0
   for (let tries = 0; roots.length < many && tries < many * 40; tries++) {
     const x = roll() * total; let lo = 0, hi = sum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (sum[m]! < x) lo = m + 1; else hi = m }
     const i = tri[lo]!; let u = roll(), v = roll(); if (u + v > 1) { u = 1 - u; v = 1 - v }
@@ -179,33 +190,32 @@ export function comb(g: Groom, scalp: Scalp): Hair {
       const N = 11, air = g.cut === 'up' ? .22 + .3 * roll() + .12 * front : g.cut === 'pony' ? .03 + .05 * roll() : .06 + .2 * front + .07 * roll(), puff = (g.cut === 'pony' ? .12 : g.cut === 'half' ? .62 : 1) * S(root.z, -2.6, -.6) * (.55 + roll() * .9), sag = (1 - top) * (.55 + .5 * roll()), part = root.x - g.sweep * 2, away = Math.sign(part) * Math.min(1, Math.abs(part) / .9), ph = roll() * 6.28, slip = (roll() - .5) * .8
       for (let s = 1; s <= N; s++) { const k = s / N; q.lerpVectors(root, knot, k); q.x += slip * Math.sin(k * 3.1) + away * puff * 1.5 * Math.sin(Math.min(1, k * 1.5) * 3.1); q.y -= (sag + puff * .55) * Math.sin(Math.min(1, k * 1.3) * 3.1); const m = (Math.max(k0, skull(q)) + air * Math.sin(Math.min(1, k * 1.25) * 3.1) + .02) / egg(q); q.set(q.x * m, CROWN.y + (q.y - CROWN.y) * m, -CROWN.z + (q.z + CROWN.z) * m)
         if (k > .85) q.lerp(knot, (k - .85) * 3); const ring = g.wave * (g.cut === 'half' ? .8 * Math.min(1, k * 4) * (1 - k) * (.55 + .45 * front) : .3 * front); q.x += Math.sin(ph + k * 9) * ring; if (g.cut === 'half') { q.y += Math.abs(Math.cos(ph + k * 11)) * ring * .35; q.z += Math.cos(ph + k * 9) * ring * .5 } path.push(q.clone()) }
-      lock(path, g.wide * (.9 + roll() * .4), g.cut === 'half' ? 4 + col : col, shade, (roll() - .5) * .5); continue
+      lock(path, g.wide * (.9 + roll() * .4), g.cut === 'half' ? 4 + col % 3 : col, shade, (roll() - .5) * .5); continue
     }
-    const chin = g.cut === 'chin', curly = chin, L = (g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape) * (.75 + roll() * .45), N = chin ? 13 : curly ? 9 : 8, step = L / N
-    f.copy(root).sub(whorl); f.x += g.sweep * 2.6 * front * (root.x * g.sweep > -1.4 ? 1 : .3); if (chin) { const away = root.x < -.7 ? -1 : 1; f.x += away * 5 * front; f.y += 1.2 * front; f.z -= 3.4 * front } f.addScaledVector(n, -f.dot(n)).normalize(); f.y -= .8 * (1 - top); f.normalize()
-    const stand = g.lift * (.35 + roll() * .9) * ((g.sides ?? .45) + (1 - (g.sides ?? .45)) * top), ph = roll() * 6.28, fr = curly ? 2.1 : 1.15 + roll() * .5, own = (roll() - .5) * 1.0, over = chin ? front > .5 && Math.abs(root.x) < 1.2 ? .35 : 9 : g.fringe * (front > .3 ? .5 + .85 * roll() : .02 + .16 * roll())
+    const L = (g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape) * (.75 + roll() * .45), N = 9, step = L / N
+    f.copy(root).sub(whorl); f.x += g.sweep * 2.6 * front * (root.x * g.sweep > -1.4 ? 1 : .3); f.addScaledVector(n, -f.dot(n)).normalize(); f.y -= .8 * (1 - top); f.normalize()
+    const stand = g.lift * (.35 + roll() * .9) * ((g.sides ?? .45) + (1 - (g.sides ?? .45)) * top), ph = roll() * 6.28, fr = 1.15 + roll() * .5, own = (roll() - .5) * 1.0, over = g.fringe * (front > .3 ? .5 + .85 * roll() : .02 + .16 * roll())
     d.copy(f).addScaledVector(n, stand).normalize(); w.crossVectors(d, n).normalize(); d.addScaledVector(w, own * .6).normalize()
-    const v0 = root.clone(), lay = k0 - 1 + .015 + roll() * .045 + (.05 + .1 * roll()) * top + (chin ? .06 + .16 * roll() : 0)
+    const v0 = root.clone(), lay = k0 - 1 + .015 + roll() * .045 + (.05 + .1 * roll()) * top
     for (let s = 1; s <= N; s++) {
-      const k = s / N; d.y -= (.16 + .1 * front) * step * (curly ? .9 : 1); out(v0, n); d.addScaledVector(n, -(.34 + .3 * k) * step).normalize(); v0.addScaledVector(d, step)
-      // it falls beside her face, never over her eyes and cheeks
-      if (chin && v0.y < 1.5 && v0.z > -2.4) { const at = (2.5 + .25 * S(-v0.y, 0, 2)) * S(1.5 - v0.y, 0, .9), side0 = root.x < -.7 ? -1 : 1; if (v0.x * side0 < at) v0.x += (at * side0 - v0.x) * .7; v0.z = Math.min(v0.z, -.95 - .5 * S(1.5 - v0.y, 0, 1.2)) }
+      const k = s / N; d.y -= (.16 + .1 * front) * step; out(v0, n); d.addScaledVector(n, -(.34 + .3 * k) * step).normalize(); v0.addScaledVector(d, step)
       clear(v0, lay, .1)
       w.crossVectors(d, n).normalize(); const amp = g.wave * Math.min(1, k * 1.6) * (.3 + .7 * top); q.copy(v0).addScaledVector(w, amp * Math.sin(ph + fr * s * .78)).addScaledVector(n, amp * .6 * Math.cos(ph + fr * s * .78) + (front > .4 && k > .7 ? .12 * roll() : 0)); clear(q, lay * .8, .1); path.push(q.clone())
       if (s > 1 && hairOver(q.x, q.y, q.z, high, temples, side, 1) < -over) break // a fringe ends over the brows, a side over the ear
     }
     // a root on the very edge gives no lock but a dot on the bare temple: the painted hair ends there by itself
     if (path.length < 5 && hairOver(q.x, q.y, q.z, high, temples, side, 1) < 0 && hairOver(root.x, root.y, root.z, high, temples, side, 1) < .3) { roll(); roll(); continue }
-    lock(path, g.wide * (.8 + roll() * .5), curly ? 4 + col : col, shade, (roll() - .5) * 1.1)
+    lock(path, g.wide * (.8 + roll() * .5), roll() < g.wave * 1.6 ? 4 + col % 3 : col, shade * (.8 + .35 * roll()), (roll() - .5) * .8)
   }
+  down(Math.round(g.locks * (long ? .07 : .15)))
   if (g.cut === 'up') {
     // the rolls: big soft waves lying over the crown from one side to the other, and a curl let down before each ear
     for (let i = 0; i < g.locks - many; i++) {
       const tendril = i < 22, side0 = i % 2 ? 1 : -1, path: THREE.Vector3[] = []
-      if (tendril) { const x0 = side0 * (2.75 + roll() * .25), z0 = -1.6 - roll() * .7, L = 3.4 + roll() * 1.6, ph = roll() * 1.2; for (let s = 0; s <= 14; s++) { const k = s / 14; q.set(x0 + side0 * .25 * Math.sin(k * 3.1) + .2 * Math.sin(ph + k * 11), 1.4 - L * k, z0 + .35 * k + .2 * Math.cos(ph + k * 11)); clear(q, .05, .1); path.push(q.clone()) } lock(path, g.wide * .42, 4 + Math.floor(roll() * 4), .8 + roll() * .3, roll() - .5); continue }
+      if (tendril) { const x0 = side0 * (2.75 + roll() * .25), z0 = -1.6 - roll() * .7, L = 3.4 + roll() * 1.6, ph = roll() * 1.2; for (let s = 0; s <= 14; s++) { const k = s / 14; q.set(x0 + side0 * .25 * Math.sin(k * 3.1) + .2 * Math.sin(ph + k * 11), 1.4 - L * k, z0 + .35 * k + .2 * Math.cos(ph + k * 11)); clear(q, .05, .1); path.push(q.clone()) } lock(path, g.wide * .42, 4 + Math.floor(roll() * 3), .8 + roll() * .3, roll() - .5); continue }
       const at = roll() * 6.28, high0 = roll(), span = .7 + roll() * .8, R0 = (2.5 - 1.75 * high0) * (1 + .12 * roll()), y0 = 3.1 + 2.35 * high0, ph = roll() * 6.28
       for (let s = 0; s <= 10; s++) { const k = s / 10, w0 = at + (k - .5) * span; q.set(R0 * Math.sin(w0), y0 + .42 * Math.sin(k * 3.1) + .14 * Math.sin(ph + k * 6), -2.9 + R0 * 1.12 * Math.cos(w0) - .5 * high0); clear(q, .16, .1); path.push(q.clone()) }
-      lock(path, g.wide * (1.05 + roll() * .5), Math.floor(roll() * 8), .74 + roll() * .4, (roll() - .5) * .9)
+      lock(path, g.wide * (1.05 + roll() * .5), Math.floor(roll() * 7), .74 + roll() * .4, (roll() - .5) * .9)
     }
   }
   if (g.cut === 'half' || g.cut === 'pony') {
@@ -222,7 +232,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
         v0.set(s1 * rr * Math.sin(at), from.y - L * k ** 1.12 + hop * .8 * Math.sin(Math.min(1, k * 4) * 3.1), -2.6 + rr * Math.cos(at)); clear(v0, .06, .24)
         const amp = coil * Math.min(1, k * 3); q.copy(v0); q.x += amp * Math.sin(ph + hand * spin * s); q.z += amp * Math.cos(ph + hand * spin * s); q.y += amp * .35 * Math.sin(ph * 2 + spin * s); clear(q, .04, .1); path.push(q.clone())
       }
-      lock(path, g.wide * (lead ? .5 : .85 + roll() * .4), 4 + Math.floor(roll() * 4), .66 + roll() * .55, (roll() - .5) * 1.4)
+      lock(path, g.wide * (lead ? .5 : .85 + roll() * .4), 4 + Math.floor(roll() * 3), .66 + roll() * .55, (roll() - .5) * 1.4)
     }
   }
   return h
@@ -232,25 +242,25 @@ let picture: THREE.Texture | null = null
 const strands = (): THREE.Texture | null => { if (typeof document === 'undefined') return null; if (!picture) { picture = pictureOf('/life/assets/hair/strands.webp', p => { p.colorSpace = THREE.NoColorSpace; p.anisotropy = 4 }) } return picture }
 /** hair takes the light along itself: a soft band across the head, never a plastic spot */
 export function hairMaterial(colour: string, wisps = false): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({color: colour, map: strands(), vertexColors: true, roughness: .74, side: THREE.DoubleSide, alphaTest: .32}); m.name = 'groom'
+  const m = new THREE.MeshStandardMaterial({color: colour, map: strands(), vertexColors: true, roughness: 1, side: THREE.DoubleSide, alphaTest: .32}); m.name = 'groom'
   // the second coat: only what is thinner than a lock, laid over it softly, so a head of hair ends in hairs and not in a cut edge
   if (wisps) { m.transparent = true; m.depthWrite = false; m.forceSinglePass = true }
   m.onBeforeCompile = sh => {
     sh.vertexShader = 'attribute vec3 hairT;\nvarying vec3 vHairT;\n' + sh.vertexShader.replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\n\tvec3 hairAlong = hairT;\n\t#ifdef USE_SKINNING\n\t\thairAlong = (skinMatrix * vec4(hairAlong, 0.0)).xyz;\n\t#endif\n\tvHairT = normalMatrix * hairAlong;')
     sh.fragmentShader = 'varying vec3 vHairT;\n' + sh.fragmentShader
-      .replace('#include <map_fragment>', 'vec4 lockAt = texture2D(map, vMapUv); diffuseColor *= vec4(vec3(.22 + 1.75 * lockAt.r * lockAt.r), lockAt.a);')
+      .replace('#include <map_fragment>', 'vec4 lockAt = texture2D(map, vMapUv); diffuseColor *= vec4(vec3(.16 + 1.36 * lockAt.r), lockAt.a);')
       .replace('#include <alphatest_fragment>', wisps ? 'diffuseColor.a = smoothstep(.03, .42, diffuseColor.a) * .62; diffuseColor.rgb *= .8; if (diffuseColor.a < .02) discard;' : 'diffuseColor.a = clamp((diffuseColor.a - alphaTest) / max(fwidth(diffuseColor.a), .0001) + .5, 0.0, 1.0); if (diffuseColor.a < .5) discard; diffuseColor.a = 1.0;')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
   vec3 ownShine = vec3(0.0);
   #if NUM_DIR_LIGHTS > 0
   { vec3 along = normalize(vHairT), half0 = normalize(directionalLights[0].direction + normalize(vViewPosition)); float across = dot(along, half0) + .12 * (lockAt.r - .5);
-    float shine = pow(max(0.0, 1.0 - across * across), 28.0) * saturate(dot(normal, directionalLights[0].direction) + .25);
-    ownShine = directionalLights[0].color * shine * (.02 + diffuseColor.rgb * .55) * lockAt.r; reflectedLight.directSpecular += ownShine; }
+    float shine = pow(max(0.0, 1.0 - across * across), 9.0) * saturate(dot(normal, directionalLights[0].direction) + .25);
+    ownShine = directionalLights[0].color * shine * diffuseColor.rgb * .42 * (.4 + .6 * lockAt.r); reflectedLight.directSpecular += ownShine; }
   #endif`)
       // light goes on from hair to hair: in a dim kitchen dark hair is still hair, never one black shape
       // no sky on the edge of a dark lock: hair does not shine at a glance like a wet stone
-      .replace('#include <opaque_fragment>', 'vec3 lockLit = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse; float lockSeen = dot(lockLit, vec3(.33)) / max(.0001, dot(diffuseColor.rgb, vec3(.33))); lockLit *= clamp(pow(max(lockSeen, .004), -.42), 1.0, 3.2);\noutgoingLight = lockLit + ownShine + .12 * (reflectedLight.directSpecular - ownShine + reflectedLight.indirectSpecular) + totalEmissiveRadiance;\n#include <opaque_fragment>')
+      .replace('#include <opaque_fragment>', 'vec3 lockLit = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse; float lockSeen = dot(lockLit, vec3(.33)) / max(.0001, dot(diffuseColor.rgb, vec3(.33))); lockLit *= clamp(pow(max(lockSeen, .004), -.42), 1.0, 3.2);\noutgoingLight = lockLit + ownShine + totalEmissiveRadiance;\n#include <opaque_fragment>')
   }
   m.customProgramCacheKey = () => wisps ? 'life-wisps' : 'life-groom'
   return m

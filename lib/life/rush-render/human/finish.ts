@@ -67,7 +67,7 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
       m.depthWrite = true
       m.side = THREE.DoubleSide
     }
-    m.roughness = fine ? .86 : .76
+    m.roughness = 1 // hair is matt: a card that mirrors the sky reads as glass (rule life-hair-grows)
     if (/_(beard|moustache)$/.test(m.name)) m.color.lerp(new THREE.Color('#493229'), .25)
   }
   if (finish === 'cloth') m.roughness = .88
@@ -125,7 +125,8 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         #endif` : ''}`)
       shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
         float sheenBand = pow(max(0.0, 1.0 - abs(lifeUp - .52)), 5.0);
-        outgoingLight += sheenBand * (outgoingLight * .17 + vec3(.044, .036, .029) * lifeLight);
+        outgoingLight -= reflectedLight.indirectSpecular * .85 + reflectedLight.directSpecular * .6;
+        outgoingLight += sheenBand * outgoingLight * .16;
         #include <opaque_fragment>`)
     }
   }

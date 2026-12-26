@@ -81,6 +81,7 @@ export type DistrictCtx = {
   pieces?: (list: KitPut[]) => void
   /** trees that belong to a place's own lot (the court's) */
   groves?: readonly {x: number; z: number; palm?: boolean}[]
+  /** where the street's own people stand: no creeper hangs over a face he is meant to meet (rule life-first-minutes) */ folk?: readonly V[]
   /** puts pictures that arrive late on the card at this device's size (stage.ts) */
   sendPictures?: (ts: THREE.Texture[]) => Promise<void>
   /** the cafés' terraces and the beach's umbrellas whose sitters the level placed (hood/district/streetSeats.ts) */
@@ -345,7 +346,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
-  const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures}) : null
+  const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures, folk: x.folk}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
   {

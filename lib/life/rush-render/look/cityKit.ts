@@ -267,7 +267,9 @@ const rgb = (h: string) => { C.set(h); return [C.r, C.g, C.b] as const }
 const DEEP = /^(?:d_|tree_|k_|r_(?:solar|tank|aerial|wash|hut)|y_)/
 function matrixOf(p: Put): Float32Array { M.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(UP, p.ry), S.set(p.sx, p.sy, DEEP.test(p.m) ? p.sx : 1)); return new Float32Array(M.elements) }
 
-export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: FrontTown; year: number; night: boolean; shadow: boolean; keep: <T extends {dispose(): void}>(v: T) => T; /** puts pictures on the card at this device's size, before a wall reads them */ send?: (ts: THREE.Texture[]) => Promise<void>}): CityKit {
+/** what hangs off a wall down to the pavement never hides somebody he is sent to meet */
+export const clearOf = (list: Put[], folk?: readonly {x: number; z: number}[]): Put[] => !folk?.length ? list : list.filter(p => !(p.m === 'd_boug' || p.m === 'd_climb') || !folk.some(f => Math.hypot(f.x - p.x, f.z - p.z) < 3.2))
+export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: FrontTown; year: number; night: boolean; shadow: boolean; /** where people he meets stand (`clearOf`) */ folk?: readonly {x: number; z: number}[]; keep: <T extends {dispose(): void}>(v: T) => T; /** puts pictures on the card at this device's size, before a wall reads them */ send?: (ts: THREE.Texture[]) => Promise<void>}): CityKit {
   const G = new THREE.Group(); G.name = 'city-kit'; x.parent.add(G)
   const R = x.lite ? REACH.lite : REACH.desk, stood: Stood[] = [], loose: {p: Put; m: Float32Array}[] = [], white = (() => { const t = new THREE.DataTexture(new Uint8Array([200, 200, 200, 255]), 1, 1); t.needsUpdate = true; return x.keep(t) })()
   const u: Uniforms = {kLit: {value: x.night ? 1 : 0}, kReady: {value: 0}}; for (const k of ['kWallA', 'kWallAn', 'kWallB', 'kWallBn', 'kTrim', 'kTrimN', 'kAo', 'kFar', 'kMask', 'kPlan']) u[k] = {value: white}
@@ -299,7 +301,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
       if (c && coat.wall) coats.push({...c, wall: coat.wall})
       for (const w of walls) {
         if (!fitsKit(w)) continue
-        const puts = frontPieces(w, {town: x.town, year: x.year, ...coat, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}); if (!puts.length) continue
+        const puts = clearOf(frontPieces(w, {town: x.town, year: x.year, ...coat, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}), x.folk); if (!puts.length) continue
         first ??= puts[0]; took.push(w); stood.push({w, puts, vert: wallQuad(w, puts), state: -1, box: [], hollow})
       }
       if (roof) for (const p of roofPieces(roof, x.town, x.year)) loose.push({p, m: matrixOf(p)})
