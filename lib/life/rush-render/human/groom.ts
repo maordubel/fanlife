@@ -51,7 +51,7 @@ const GROOMS: Readonly<Record<string, Groom>> = {
   // straight and heavy, the fringe to one side
   'hta-amit': {...BOY, colour: '#33261e', line: under('#33261e', 1.9, .05, .12), long: [3.1, 1.6, 1.4], wide: .6, locks: 640, lift: .6, wave: .2, sweep: .8}, 'hta-amit-teen': {...BOY, colour: '#33261e', line: under('#33261e', 1.95, .05, .12), long: [3.0, 1.5, 1.4], wide: .6, locks: 640, lift: .65, wave: .22, sweep: .8},
   // his sheet at forty: off the forehead and swept to the side, over the tops of his ears
-  'hta-amit-adult': {...HIS, colour: '#3a2e27', line: under('#3a2e27', 2.3, .3, -.02), locks: 720, long: [3.3, 1.9, 1.9], lift: .95, wave: .2, sweep: 1.1, wide: .52, fringe: .3, sides: .15},
+  'hta-amit-adult': {...HIS, colour: '#3a2e27', line: under('#3a2e27', 2.26, .3, -.02), locks: 720, long: [3.3, 1.9, 1.9], lift: .95, wave: .2, sweep: 1.1, wide: .52, fringe: .3, sides: .15},
   'hta-yonatan': {...BOY, colour: '#2b211b', line: under('#2b211b', 1.95, .1, .12), long: [2.7, 1.3, 1.4], lift: 1.1, wave: .16, sweep: -.6, fringe: .7},
   'hta-keren': {...CURLS, colour: '#3d2e25', line: under('#33261f', 1.9, .05), cut: 'pony', locks: 440, wide: .98, long: [3, 6.4, 5.6], lift: .3, wave: .2, sweep: 0, fringe: 1.05},
   'hta-keren-teen': {...CURLS, colour: '#3d2e25', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0}, 'hta-keren-adult': {...CURLS, colour: '#3d2e25', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0},
