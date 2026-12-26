@@ -79,4 +79,8 @@ describe('the cuttings and the board of the roads', () => {
     const src = readFileSync('components/clubs/life/hood/ClubBreak.tsx', 'utf8')
     expect(src).toMatch(/nightShown\(r\.sheet\.name\)/); expect(src).toMatch(/<small>\{clubShown\(name\)\}<\/small>/)
   })
+  it('the men on a Hebrew table are written in Hebrew: the archive has their names', async () => {
+    const he = JSON.parse(readFileSync('lib/life/hood/i18n/archive.he.json', 'utf8')) as Record<string, string>, men = (await things('hapoel-tel-aviv')).shelf!.men
+    const latin = [...new Set(men.map(m => m.name))].filter(n => !he[`arc.${n}`]); expect(men.length).toBeGreaterThan(300); expect(latin.length, latin.join(', ')).toBeLessThanOrEqual(15)
+  }, 120_000)
 })

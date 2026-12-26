@@ -217,7 +217,7 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
     {slot===null?<><div className={css.field}>
       {[9,5,1,0].map((start,j)=><div key={j} className={css.unit}>{shape.slice(start,start+[2,4,4,1][j]!).map((role,k)=>{
         const i=start+k,m=xi[i]
-        return <button type="button" className="min-h-tap" key={i} data-slot={i} aria-label={roleName(role)+' '+(m?manShown(m.name):w('hood.break.xi.empty'))} onClick={()=>{open(i);search('');tell('')}}><i>{m?i+1:'+'}</i><span>{m&&m.name===vote?'★ ':''}{m?manShown(m.name).split(' ').pop():role}</span></button>
+        return <button type="button" className="min-h-tap" key={i} data-slot={i} aria-label={roleName(role)+' '+(m?manShown(m.name):w('hood.break.xi.empty'))} onClick={()=>{open(i);search('');tell('')}}><i>{m?i+1:'+'}</i><span>{m&&m.name===vote?'★ ':''}{m?manShown(m.name).split(' ').pop():screenLang()==='he'?roleName(role):role}</span></button>
       })}</div>)}
     </div>
     <p className={css.tip}>{w(full?'hood.break.xi.change':'hood.break.xi.choose')}</p>
