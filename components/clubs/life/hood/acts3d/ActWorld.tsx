@@ -49,7 +49,7 @@ import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {airOf, entryFilm as entryFilmOf, exitOf, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
 import {sfx} from '@/lib/life/hood/sfx'
 import {juiceCues, juiceStep, juiceTouch, newJuice} from '@/lib/life/hood/acts/juice'
-import {DEMO, introGoalKey} from '@/lib/life/hood/acts/shell'
+import {DEMO, introGoalKey, starsWon} from '@/lib/life/hood/acts/shell'
 import type {ActCue, ActResult} from '@/lib/life/hood/acts/acts'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import {useActFlow} from '../acts/ActShell'
@@ -218,7 +218,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const retry = () => { if (st.current.done) kept.current = d.result(st.current); st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
   const result = s.done ? d.result(s) : null
   const kind0 = s.kind
-  const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: !!plugOf(kind0)?.none?.(s) || (kind0 === 'frisk' && (s as FriskS).found) || (kind0 === 'run' && (s as RunS).way === 'leave') || (kind0 === 'wake' && (s as WakeS).phase === 'caught') || (kind0 === 'sneak' && (s as SneakS).lost)} : null
+  const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', /* the stars he really won: one goal in five came home with two (26.12.2026) */ stars: starsWon(d.stars(s)), stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: !!plugOf(kind0)?.none?.(s) || (kind0 === 'frisk' && (s as FriskS).found) || (kind0 === 'run' && (s as RunS).way === 'leave') || (kind0 === 'wake' && (s as WakeS).phase === 'caught') || (kind0 === 'sneak' && (s as SneakS).lost)} : null
   // the shell's words, with the street's own intro (its kicker, and the act's goal as it is played here)
   const how = s.kind === 'sneak' ? 'sneak.' + (s as SneakS).job : s.kind === 'convoy' ? 'convoy.' + ((s as ConvoyS).market ? 'market' : 'parade') : s.kind === 'march' ? 'march.' + (s as MarchS).way : s.kind
   // the one the end asked leads it; everybody else starts it from his row, under its own name (story/call.ts)

@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {actDone, actInput, actMeter, actResult, actStep, actTap, newAct, type ActState} from '@/lib/life/hood/acts/acts'
 import {HEAD_WORDS, headKey, headWorld, STAT_FEW, statKey} from '@/lib/life/hood/acts/heads'
-import {COUNT, countBeat, countOver, hudOf, introGoalKey, starsOf, statOf, storyLineOf, DEMO} from '@/lib/life/hood/acts/shell'
+import {COUNT, countBeat, countOver, hudOf, introGoalKey, starsOf, starsWon, statOf, storyLineOf, DEMO} from '@/lib/life/hood/acts/shell'
 import {demoCursor, demoInputs, demoOf} from '@/lib/life/hood/acts/demos'
 import {SCENE_ACTS, SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
 import {isInWorld} from '@/lib/life/hood/acts3d'
@@ -57,6 +57,9 @@ describe('the shell: countdown, stars, HUD', () => {
   })
   it('gives one to three stars, never none', () => {
     expect([starsOf('clean'), starsOf('scrappy'), starsOf('missed')]).toEqual([3, 2, 1])
+    // a game that counts its own stars shows as many: one goal in five came home with two (26.12.2026)
+    expect([3, 2, 1, 0, undefined].map(starsWon)).toEqual([3, 2, 1, 1, 1])
+    expect(readFileSync('components/clubs/life/hood/acts3d/ActWorld.tsx', 'utf8')).toContain('stars: starsWon(d.stars(s))')
   })
   it('reads a HUD for every act: the clock as a share, the progress in 0..1, a counter where it has one', () => {
     for (const a of ALL) {

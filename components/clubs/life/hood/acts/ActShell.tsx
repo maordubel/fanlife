@@ -40,7 +40,7 @@ export function useActFlow(o: {reduced?: boolean; calm?: boolean; onGo?: () => v
   return {phase, paused, setPaused, countT, start, finish, retry: start}
 }
 
-export type ShellOutcome = {tier: Tier; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number; /** nothing earned at all (found at the gate) */ none?: boolean}
+export type ShellOutcome = {tier: Tier; /** as many as he won, where the game counts them itself (`starsWon`) */ stars?: 1 | 2 | 3; stat: {key: string; vars: Record<string, string>} | null; story: string; progress: number; /** nothing earned at all (found at the gate) */ none?: boolean}
 
 export const PlayIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
 export const HandIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4-1.2-5.3-3.2L4.4 14a1.5 1.5 0 0 1 2.5-1.6L9 15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
