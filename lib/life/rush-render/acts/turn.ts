@@ -105,7 +105,10 @@ export function drawTurn(o: PictureKit): ActPicture {
     ...Array.from({length: 11}, (_, i) => rusty(part(new THREE.TorusGeometry(0.0125, 0.0022, 5, 16).rotateX(0.12).translate(0, 0, 0.001 + i * 0.006), i % 2 ? IRON : LOOK.steelHi, 'steel'), i < 4 ? 0.2 : 0.55)))
   const bolts = inst(head, o.paint, 9, 'bolts', G, true), washers = inst(built(rusty(part(new THREE.CylinderGeometry(0.04, 0.04, 0.005, 24).rotateX(Math.PI / 2), LOOK.washer, 'steel'), 0.6)), o.paint, 9, 'washers', G, true)
   // a ring that grips all six sides at one end, his fist round the other
-  const spanner = mk(built(part(new THREE.TorusGeometry(0.038, 0.011, 8, 24), LOOK.steelHi, 'steel'), box(0.15, 0.02, 0.009, 0.115, 0, -0.012, LOOK.chrome, 'steel'), box(0.12, 0.008, 0.011, 0.12, 0, -0.012, LOOK.chromeDark, 'steel'), part(new THREE.TorusGeometry(0.02, 0.009, 7, 16, Math.PI * 1.45).rotateZ(-Math.PI * 0.72 + Math.PI).translate(-0.21, 0, -0.012), LOOK.steelHi, 'steel')), o.paint, 'spanner', G)
+  /* (the open end is one forged piece with the shaft, its mouth away from the fist: it was a broken ring that touched him by one tip, 26.12.2026) */
+  const jaw = (() => { const R = 0.034, w = 0.0145, a = Math.asin(w / R), sh = new THREE.Shape(); sh.absarc(0, 0, R, Math.PI - a, -Math.PI + a, true); sh.lineTo(0.006, -w); sh.lineTo(0.006, w); sh.closePath()
+    return new THREE.ExtrudeGeometry(sh, {depth: 0.009, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 2, curveSegments: 20}).translate(0, 0, -0.0045).rotateZ(0.26).translate(-0.207, 0, -0.012) })()
+  const spanner = mk(built(part(new THREE.TorusGeometry(0.038, 0.011, 8, 24), LOOK.steelHi, 'steel'), box(0.15, 0.02, 0.009, 0.115, 0, -0.012, LOOK.chrome, 'steel'), box(0.12, 0.008, 0.011, 0.12, 0, -0.012, LOOK.chromeDark, 'steel'), part(jaw, LOOK.steelHi, 'steel')), o.paint, 'spanner', G)
   // which way round: an arrow bent about the bolt, thin as chalk
   const arc = (() => { const R = 0.2, w = 0.0045, N = 40, from = 0.5, to = from + Math.PI * 1.25, pos: number[] = [], ix: number[] = []
     for (let i = 0; i <= N; i++) { const a = from + ((to - from) * i) / N, k = w * (0.25 + 0.75 * (i / N)); pos.push(Math.cos(a) * (R - k), Math.sin(a) * (R - k), 0, Math.cos(a) * (R + k), Math.sin(a) * (R + k), 0); if (i < N) { const j = i * 2; ix.push(j, j + 1, j + 2, j + 1, j + 3, j + 2) } }

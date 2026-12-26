@@ -87,3 +87,14 @@ describe.each(IN_WORLD.map(id => [id as string]))('the faces in %s', id => {
     }
   }, 60_000)
 })
+
+it('the row that would not come down looks at us, and its scarves are up', () => {
+  // it stood with its backs to us and its hands by the hips, under words that said nobody lowered them (26.12.2026)
+  const d = def3d('two-minutes' as never)!, s = newAct3d('two-minutes' as never, {seed: 7, v: 'line'} as never)! as unknown as Act & {done: boolean; end: string}
+  for (let n = 0; n < 30 * 130 && !s.done; n++) d.step(s as never, 1 / 30)
+  expect(s.end).toBe('stood')
+  const hero = (d.hero(s as never) as ArenaActor).at, hs = heads(d, s, men, 1), cam = filmCam(exitOf(s, hero, false), 20, true)!.cam, f = framed(cam, PHONE, OVER_CARD)
+  const seen = hs.filter(h => /^(hero|teen)/.test(h.who)).map(h => see(f, h)).filter(g => g && g.faces && g.l > -0.03 && g.r < 1.03 && g.top > -0.02 && g.low < 0.52)
+  expect(seen.length).toBeGreaterThanOrEqual(3)
+  for (const a of [d.hero(s as never) as ArenaActor, ...(d.cast!(s as never) as (ArenaActor & {who: string})[]).filter(c => c.who.startsWith('teen'))]) expect(a.pose.reachR!.y).toBeGreaterThan(1.1)
+})

@@ -234,6 +234,8 @@ export const ROW = {u: (i: number): number => 1.6 - i * 1.08, v: (i: number): nu
 /** 0 tight … 1 down … 2 up: what each pair of hands does now */
 export function scarves(s: SquareS): number[] {
   if (s.phase === 'end' && s.end === 'open') return s.low.map(() => 1 + smooth(s.pt / 0.8))
+  // the whistle went and they stood there: tight again, but for a pair that did come down
+  if (s.phase === 'end' && s.end === 'stood') { const some = s.low.some((l, i) => i > 0 && l >= 1), k = smooth(s.pt / 0.8); return s.low.map((l, i) => (some && (i === 0 || l >= 1) ? l : l * (1 - k))) }
   // whoever sings has it over his head
   return s.low.map((l, i) => (s.phase === 'sing' && i <= s.line ? 1 + smooth(i === s.line ? (s.breath || s.sung > 0 ? s.sung * 3 : 0) : 1) : l))
 }
@@ -244,8 +246,9 @@ function rowActor(s: SquareS, i: number): ArenaActor {
   const u = ROW.u(i), v = ROW.v(i), k = scarves(s)[i]!, y = handY(k, i), out = ROW.out + (k > 1 ? 0.04 * (k - 1) : -0.06 * clamp(k)), sulk = i === s.boy + 1 && s.t - s.stiffT < SQUARE.sulkS && s.phase === 'arm', sings = s.phase === 'end' ? s.end === 'open' : s.phase === 'sing' && k > 1.3
   // the one whose turn it is looks away, or at the hand that comes down beside him; after it he looks up
   const look = i === 0 ? 0.12 : s.phase === 'arm' && i === s.boy + 1 ? (s.boy === 1 ? -0.3 : i === 3 && waitsNow(s) ? -0.75 * smooth(s.rest / 0.5) : 0) : 0
-  const mood = sings ? 'laugh' : sulk ? 'worried' : i === 0 ? 'warm' : k > 0.8 ? 'smile' : 'neutral'
-  return {at: V(u, 0, v), face: look, pose: {speed: 0, joy: sings ? 0.35 : 0, mood, lookDown: i > 0 && s.phase === 'arm' && i === s.boy + 1 && !sulk ? 0.22 : 0, reachR: V(u + out, y, v + ROW.fore), reachL: V(u - out, y, v + ROW.fore), grip: 0.9}}
+  const stood = s.phase === 'end' && s.end === 'stood'
+  const mood = stood ? (i ? 'neutral' : 'worried') : sings ? 'laugh' : sulk ? 'worried' : i === 0 ? 'warm' : k > 0.8 ? 'smile' : 'neutral'
+  return {at: V(u, 0, v), face: stood ? -0.3 : look, pose: {speed: 0, joy: sings ? 0.35 : 0, mood, lookDown: i > 0 && s.phase === 'arm' && i === s.boy + 1 && !sulk ? 0.22 : 0, reachR: V(u + out, y, v + ROW.fore), reachL: V(u - out, y, v + ROW.fore), grip: 0.9}}
 }
 function squareHero(s: SquareS): ArenaActor {
   /* (his hands lie on his own knees by themselves: reached for, they hung beside them half shut, 26.12.2026) */
@@ -314,7 +317,7 @@ function squareEntry(s: SquareS): FilmShot[] {
   return [shot(2.4, [V(-1.3, 2.05, -4.2), V(-0.5, 1.15, 1.5), 42], [V(-0.7, 1.9, -3.7), V(-0.5, 1.2, 1.5), 40], 'crowd-murmur'), shot(2.2, [V(3.2, 1.7, 5.4), V(0.7, 1.1, 0), 36], [V(2.2, 1.65, 5.2), V(0.9, 1.12, 0), 33], 'step', true)]
 }
 function squareExit(s: SquareS, hero: L3, good: boolean): FilmShot[] {
-  if (s.v === 'line') return good && s.end === 'open' ? [STEP_SHOT] : [shot(8, /* he is in it, with the ones who did not come down: he stood outside the picture (26.12.2026) */ [V(hero.u - 1.6, 2.05, -4.4), V(hero.u - 0.75, 1.15, 0), 46], [V(hero.u - 2.1, 2.4, -5.6), V(hero.u - 0.8, 1.0, 0), 47])]
+  if (s.v === 'line') return /* they sit on the step whatever it cost him */ s.end === 'open' ? [STEP_SHOT] : [shot(8, /* along the row, him first: four faces and four scarves that stayed up (it was two backs and hands by the hips, 26.12.2026) */ [V(hero.u + 2.3, 1.7, 2.1), V(hero.u - 0.75, 1.15, 0), 50], [V(hero.u + 2.6, 1.75, 2.4), V(hero.u - 0.75, 1.12, 0), 50])]
   // up and away until it is only a square with a light in it; or the same picture with him alone in it
   return good ? [shot(9, /* (the two of them over the card) */ [V(-1.4, 7.5, -10.5), V(0, 0, -2.6), 40], [V(-0.4, 15.5, -13), V(0, 0, -5.6), 48])] : [shot(9, [V(1.6, 3.6, hero.v - 4.4), V(0, 0.2, hero.v), 40], [V(0.6, 12.5, hero.v - 9), V(0, 0, hero.v - 4.4), 46])]
 }

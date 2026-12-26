@@ -516,7 +516,7 @@ function cast(s: FlightS): Cast[] {
 /** the four who walk with him down their last street */
 const walker = (i: number, pt: number): L3 => { const [u, v] = ([[-0.95, -0.7], [1, -0.35], [-1.35, -2], [1.25, -1.9]] as const)[i]!, k = 1 - clamp((pt - 5.2) / 1.2); return P(u, 0, v - 3 * k) }
 /** the friend on the next table, who was there; the rest of them are the class (drawn by the picture) */
-const room = (s: FlightS): Cast[] => [C('mate', P(-1.35, 0, 0.35), -0.9, {speed: 0, mood: s.big > 0.8 ? 'surprised' : 'laugh', gesture: s.t - (s.bark?.at ?? -9) < 1.4 && s.bark?.who === 'mate' ? 'point' : null}), C('boy:1', P(1.35, 0, 0.55), 0.9, {speed: 0, mood: 'laugh', joy: s.kids / 16, celebrate: s.big > 1.2})]
+const room = (s: FlightS): Cast[] => [/* (near enough to be a boy at the edge of the glass: at 1.35 he was an arm without one, 26.12.2026) */ C('mate', P(-1.1, 0, 0.35), -0.9, {speed: 0, mood: s.big > 0.8 ? 'surprised' : 'laugh'}), C('boy:1', P(1.1, 0, 0.55), 0.9, {speed: 0, mood: 'laugh', joy: s.kids / 16, celebrate: s.big > 1.2})]
 
 /* ─── before the end, and the ends: every one a picture of its own ─── */
 

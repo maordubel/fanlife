@@ -27,7 +27,7 @@ export const DEMO = {loopS: 2.6, seed: 424242} as const
 export const countBeat = (t: number): (typeof COUNT.beats)[number] | null => COUNT.beats[Math.floor(Math.max(0, t) / COUNT.beatS)] ?? null
 export const countOver = (t: number): boolean => t >= COUNT.beats.length * COUNT.beatS
 
-/** clean three stars, scrappy two, missed one (never zero: he played it) */
+/** a flat game's stars, from its grade: clean three, scrappy two, missed one (never zero: he played it); a 3D game counts its own (`starsWon`) */
 export const starsOf = (t: Tier): 1 | 2 | 3 => (t === 'clean' ? 3 : t === 'scrappy' ? 2 : 1)
 /** the stars of a game that counts them itself (acts3d): as many as he won, and one for having played it */
 export const starsWon = (n: number | null | undefined): 1 | 2 | 3 => Math.max(1, Math.min(3, Math.round(n ?? 0))) as 1 | 2 | 3

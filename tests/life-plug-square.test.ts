@@ -140,7 +140,9 @@ describe('two-minutes · the picture', () => {
   })
   it('its film is short, one line a shot, short enough to be read, and the two ends are not the same shot', () => {
     for (const v of BOTH) { const s = make(v), all = SQUARE_PLUG.entry(s), S = all.reduce((a, x) => a + x.s, 0); expect(all.length).toBe(2); expect(S).toBeGreaterThan(2.5); expect(S).toBeLessThan(6.5); all.forEach((_, i) => { const k = `story.act.two-minutes.cut.${i + 1}${v === 'quiet' ? '' : '.line'}`; expect(SQUARE_PLUG.words[k]!.length, k).toBeLessThanOrEqual(28) })
-      good(v, s); expect(SQUARE_PLUG.exit(s, {u: 0, y: 0, v: 0}, true)).not.toEqual(SQUARE_PLUG.exit(s, {u: 0, y: 0, v: 0}, false)) }
+      good(v, s); const lost = make(v); lost.end = v === 'line' ? 'stood' : 'broke'; expect(SQUARE_PLUG.exit(s, {u: 0, y: 0, v: 0}, true)).not.toEqual(SQUARE_PLUG.exit(lost, {u: 0, y: 0, v: 0}, false))
+      // (what is filmed is where they are: with one star they sit on the step all the same)
+      if (v === 'line') expect(SQUARE_PLUG.exit(s, {u: 0, y: 0, v: 0}, false)).toEqual(SQUARE_PLUG.exit(s, {u: 0, y: 0, v: 0}, true)) }
   })
 })
 

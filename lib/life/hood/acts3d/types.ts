@@ -194,8 +194,8 @@ export const lerp = (a: number, b: number, k: number): number => a + (b - a) * k
 export const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 
 /**
- * The stars → the three grades the story already reads, the act shell's way (`acts/shell.ts → starsOf`: clean shows three
- * stars, scrappy two, missed one): three stars are clean, one or two scrappy, none missed.
+ * The stars → the three grades the story already reads, (three stars are clean, one or two scrappy, none
+ * missed). The end card shows the stars themselves (`acts/shell.ts → starsWon`).
  */
 export const tierOf = (s: Stars): Tier => (s >= 3 ? 'clean' : s >= 1 ? 'scrappy' : 'missed')
 /**
