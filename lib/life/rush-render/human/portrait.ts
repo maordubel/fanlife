@@ -52,6 +52,7 @@ function profile(id: string) {
 // Apply the offsets in the neutral pose once. Morph deltas, bone weights, gaze and lip sync stay intact.
 /** off the side view of a sheet, half eye spacings: nose out, chin back, ear up, ear back; and how lean the jaw is (a share of its width) */
 const ASIDE: Readonly<Record<string, readonly [number, number, number, number, number]>> = {
+  'hta-amit-adult': [.05, 0, .15, .35, .13],
   'hta-pogi-6': [.06, .2, .2, .2, .05], 'hta-pogi-8': [.08, .22, .2, .25, .07], 'hta-pogi-12': [.12, .25, .3, .4, .13], 'hta-pogi-15': [.12, .22, .3, .42, .15], 'hta-pogi-18': [.12, .2, .3, .4, .14],
 }
 export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false, pilot=false, face: string | null=null, era=mature ? 2 : 0) {

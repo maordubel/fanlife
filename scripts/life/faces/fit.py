@@ -21,7 +21,7 @@ WHO = {
   'kobi': ('look-hta-kobi', 'dad-38', .38), 'kobi-2': ('look-hta-kobi', '@Kobi62', .36), 'kobi-3': ('look-hta-kobi', 'dad-82', .37, 'rims'),
   'ofir': ('look-hta-ofir', 'friend-8', .39), 'ofir-teen': ('look-hta-ofir-teen', '@Ofir90', .37, 'calm'), 'ofir-adult': ('look-hta-ofir-adult', '@Ofir40', .35), 'ofir-adult-2': ('look-hta-ofir-adult', 'friend-56', .36),
   'efi': ('look-hta-efi', '@Efi', .38, 'calm'), 'efi-teen': ('look-hta-efi-teen', '@Efi96', .38, 'calm'), 'efi-adult': ('look-hta-efi-adult', '@Efi44', .36),
-  'amit': ('look-hta-amit', '@Amit', .41, 'calm hard'), 'amit-teen': ('look-hta-amit-teen', '@Amit', .4, 'calm hard'), 'amit-adult': ('look-hta-amit-adult', '@Amit40', .39, 'half rims'),
+  'amit': ('look-hta-amit', '@Amit', .41, 'calm hard'), 'amit-teen': ('look-hta-amit-teen', '@Amit', .4, 'calm hard'), 'amit-adult': ('look-hta-amit-adult', '@Amit40', .37, 'half rims turn'),
   'keren': ('look-hta-keren', '@Keren', .4, 'calm half'), 'keren-teen': ('look-hta-keren-teen', '+keren-90', .39), 'keren-adult': ('look-hta-keren-adult', '@Keren40', .38),
   'kiosk': ('look-hta-kiosk', 'rafi-56', .335), 'ilan': ('look-hta-ilan', 'kiosk-56', .37), 'neighbour': ('look-hta-neighbour', 'batya-60', .43), 'yonatan': ('look-hta-yonatan', 'wild-11', .4), 'barry': ('look-hta-barry', 'barry-60', .38, 'half'),
   # the people of the cast book, each on the shared body he stands on. The three real people are not here: their pictures are not reworked

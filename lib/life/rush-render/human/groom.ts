@@ -50,7 +50,8 @@ const GROOMS: Readonly<Record<string, Groom>> = {
   'hta-ofir-adult': {...CLOSE, line: under('#33281f', 2.12, .5, .12), long: [.95, .58, .58], wide: .6, lift: .3, fringe: .02},
   // straight and heavy, the fringe to one side
   'hta-amit': {...BOY, colour: '#33261e', line: under('#33261e', 1.9, .05, .12), long: [3.1, 1.6, 1.4], wide: .6, locks: 640, lift: .6, wave: .2, sweep: .8}, 'hta-amit-teen': {...BOY, colour: '#33261e', line: under('#33261e', 1.95, .05, .12), long: [3.0, 1.5, 1.4], wide: .6, locks: 640, lift: .65, wave: .22, sweep: .8},
-  'hta-amit-adult': {...BOY, colour: '#33261e', line: under('#33261e', 2.05, .2, .12), long: [2.7, 1.4, 1.3], wide: .6, locks: 640, lift: .7, wave: .22, sweep: .9, fringe: .3},
+  // his sheet at forty: off the forehead and swept to the side, over the tops of his ears
+  'hta-amit-adult': {...HIS, colour: '#3a2e27', line: under('#3a2e27', 2.3, .3, -.02), locks: 720, long: [3.3, 1.9, 1.9], lift: .95, wave: .2, sweep: 1.1, wide: .52, fringe: .3, sides: .15},
   'hta-yonatan': {...BOY, colour: '#2b211b', line: under('#2b211b', 1.95, .1, .12), long: [2.7, 1.3, 1.4], lift: 1.1, wave: .16, sweep: -.6, fringe: .7},
   'hta-keren': {...CURLS, colour: '#3d2e25', line: under('#33261f', 1.9, .05), cut: 'pony', locks: 440, wide: .98, long: [3, 6.4, 5.6], lift: .3, wave: .2, sweep: 0, fringe: 1.05},
   'hta-keren-teen': {...CURLS, colour: '#3d2e25', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0}, 'hta-keren-adult': {...CURLS, colour: '#3d2e25', line: under('#33261f', 2.05, .15), cut: 'pony', locks: 418, long: [3, 8.6, 8.4], lift: .3, wave: .34, sweep: 0, fringe: 0},
@@ -63,7 +64,7 @@ const AGED: Readonly<Record<string, Readonly<Record<number, Partial<Groom>>>>> =
   'hta-kobi': {2: {colour: '#8b847b', line: {...under('#8b847b', 2.25, .5), colour: '#5b554e'}, long: [1.6, 1.3, 1.2]}, 3: {colour: '#bdb8b0', line: {...under('#bdb8b0', 2.75, .95), colour: '#9a948b'}, long: [1.7, 1.7, 1.6], lift: .8}},
   'hta-efi-adult': {2: {colour: '#5a534d', line: {...under('#5a534d', 2.15, .35), colour: '#2f2a26'}}},
   'hta-ofir-adult': {2: {colour: '#66605a', line: {...under('#66605a', 2.5, .95), colour: '#4a4540', thick: .8}, long: [1, 1.0, 1.05], wide: .6, lift: .35}},
-  'hta-amit-adult': {2: {colour: '#5b5148', line: under('#5b5148', 2.1, .3, .12)}},
+  'hta-amit-adult': {2: {colour: '#6d655e', line: {...under('#6d655e', 2.4, .45, -.02), colour: '#3d3733'}}},
 }
 /** who has a haircut of locks, and which: his grey years have their own */
 export function groomOf(id: string, era = 0): Groom | null { if (id.startsWith('cast:')) return castGroom(id.slice(5)); const k = id.replace(/^look-/, ''), g = GROOMS[k], a = AGED[k]; return g ? {...g, ...(a?.[era] ?? (era > 2 ? a?.[2] : undefined))} : null }
