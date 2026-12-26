@@ -1519,13 +1519,16 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const ps = playRef.current.state, st = hood.stand, hero = {x: run.sim.x, z: run.sim.z}, home = b.id.startsWith('walk-home')
     const yr = (a: number) => yearOf(club.born, a), ages = b.ages ?? null, y = plateTime(ps.age, club.born, null, unsure).year, tk = bridgeTitle(b.id)
     const pid = paperOfFilm(b.id), vars = {age: String(ps.age), year: y === null ? '' : String(y), town: club.town ? clubShown(club.town) : ''}
+    let dawnSay: (() => void) | null = null
     const title = !tk ? null : hoodWord(tk === 'hood.bridge.age' && !(y !== null && club.town) ? (y !== null ? 'hood.bridge.age.year' : 'hood.bridge.age.bare') : tk, vars)
     const y1 = ages ? yr(ages.to) : null
     setFilmTitle({title, paper: pid && {id: pid, ...(ages ? bridgeYears(ages.from, ages.to, a => plateTime(a, club.born, null, unsure).year) : {from: '', to: String(y ?? ps.age)}), year: y1 ?? y}}); setFilmNight(null); setFilmGoal(null); setFilmStill(false)
     // (an act opener speaks shot by shot: film.ts → fx.say)
     // (a paper film says its own few words, typed)
     if (isDayTurn(b.id) || (b.hours && (b.id === 'new-day' || b.id === 'matchday-morning'))) {
-      const l = b.id === 'later-turn' && playRef.current.plan ? null : leadIn(); if (l) { setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
+      // (what is in the air is the new day's: over a night it waits for the first light)
+      const say = () => { const l = b.id === 'later-turn' && playRef.current.plan ? null : leadIn(); if (l) { setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
+      if (b.id === 'day-turn') dawnSay = say; else say() }
     else if (b.id !== 'act-child' && !pid && speaksOver(b.id)) { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
       const n = narrate({moment: b.id, age: ps.age, day: ps.day, week: ps.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key
       const text = storyWord(n.key as never, n.vars); setNarr({key: n.key, text, thing: shownOnce(n.key)}); cinemaRef.current?.hush(); voiceSay.current('narrator', n.key, text) }
@@ -1550,7 +1553,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // the day turns: he lies down where he is and gets up at his own door (his flat, or his parents'), looking up his street
     const home0 = b.id === 'day-turn' ? doorstep() : null
     filmRef.current = {id: b.id, t: 0, world: {hours: b.hours, place: home0 ?? undefined, placeTo: home0?.to, at: act ? radioIn(hm) : undefined, atOut: act ? {x: 1, z: 0} : undefined, hero: heroAt, who, toward: actToward ?? (b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : upStreet ?? {x: level.goal.x, z: level.goal.z}), seenFrom: act ? inside : level.start, floor: b.id === 'street-to-stand' && st ? st.floor : undefined, tall: window.innerWidth < window.innerHeight * 0.8, small: (year?.from ?? ps.age) < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, face: run.sim.heading, scarf: hasThing(ps, 'scarf') && wearRef.current && !underCoat(playRef.current.plan), door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id).filter(c => c.cue !== 'hush'), frame: null}
-    if (b.hours) { const h = b.hours; turnRef.current = () => { landDay(h.to); const rn = runRef.current; if (home0 && rn) { rn.sim.x = home0.x; rn.sim.z = home0.z; rn.sim.heading = Math.atan2(home0.to.x - home0.x, home0.to.z - home0.z); rn.sim.vx = 0; rn.sim.vz = 0 } } }
+    if (b.hours) { const h = b.hours; turnRef.current = () => { if (filmRef.current) dawnSay?.(); landDay(h.to); const rn = runRef.current; if (home0 && rn) { rn.sim.x = home0.x; rn.sim.z = home0.z; rn.sim.heading = Math.atan2(home0.to.x - home0.x, home0.to.z - home0.z); rn.sim.vx = 0; rn.sim.vz = 0 } } }
     // (a film that walks him: along the pavement he is on, never onto the road or into a house)
     filmRef.current.world = filmWay(b.id, filmRef.current.world, (x, z) => { const q = handBack(level, x, z); return Math.hypot(q.x - x, q.z - z) < 0.5 })
     afterFilm.current = null

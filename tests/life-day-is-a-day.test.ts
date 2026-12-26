@@ -114,7 +114,9 @@ describe('LIFE · a day is a day', () => {
       let shot = -1, shotWas = -1, was = w.hours!.from, end = was, prev: {x: number; y: number; z: number} | null = null
       for (let t = 0; t <= filmLength(id); t += 1 / 30) { const f = filmFrame(id, t, w, shot); shot = f.shot
         expect(f.clock, `${id} ${t}`).toBeDefined(); const d = ahead(was, f.clock!); expect(d < 60 || d > DAY_MINUTES - 0.01, `${id} at ${t.toFixed(2)}: ${was} to ${f.clock}`).toBe(true); was = f.clock!; end = was
-        const at = f.lens && typeof f.lens === 'object' ? f.lens : null; if (at && prev && f.shot === shotWas) expect(Math.hypot(at.x - prev.x, at.y - prev.y, at.z - prev.z), `${id} jumps at ${t.toFixed(2)}`).toBeLessThan(2.5); shotWas = f.shot; if (at) prev = {...at} }
+        const at = f.cam; if (prev && f.shot === shotWas) expect(Math.hypot(at.x - prev.x, at.y - prev.y, at.z - prev.z), `${id} jumps at ${t.toFixed(2)}`).toBeLessThan(2.5); shotWas = f.shot; prev = {x: at.x, y: at.y, z: at.z}
+        // (the stage slides the lens out from under a balcony for its highest look, told once, as the move sets off)
+        if (f.glide && f.cut) expect(f.sky!.ly - f.sky!.y, `${id} looks up`).toBeGreaterThan(4); else expect(f.sky).toBeUndefined() }
       expect(ahead(end, w.hours!.to) < 2 || ahead(end, w.hours!.to) > DAY_MINUTES - 2, `${id} lands on ${end}`).toBe(true) }
   })
 })
