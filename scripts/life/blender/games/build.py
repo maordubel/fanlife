@@ -196,7 +196,7 @@ def court():
         P = [(cx + math.cos(a0 + (a1 - a0) * i / n) * r, cy + math.sin(a0 + (a1 - a0) * i / n) * r) for i in range(n + 1)]
         for p, q in zip(P, P[1:]): line(p, q)
     line((-4.4, y0 + .3), (-4.4, 7.6)); line((4.4, y0 + .3), (4.4, 7.6)); line((-4.4, 7.6), (4.4, 7.6))
-    line((-2.9, 7.6), (-2.9, 5.0)); line((2.9, 7.6), (2.9, 5.0)); line((-2.9, 5.0), (2.9, 5.0)); arc(0, 5.0, 1.1, math.pi, 2 * math.pi); arc(0, 0, .16, 0, 2 * math.pi, 9)
+    line((-2.9, 7.6), (-2.9, 5.0)); line((2.9, 7.6), (2.9, 5.0)); line((-2.9, 5.0), (2.9, 5.0)); arc(0, 5.0, 1.1, math.pi, 2 * math.pi)
     b.done(); export('court')
 
 
