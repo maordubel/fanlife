@@ -40,7 +40,8 @@ export async function addPortLines(fill: (line: string) => string, alive: () => 
   if (LANG !== 'he') return
   const [own, port] = await Promise.all([import('./i18n/worker.he.json'), import('./i18n/worker.port.he.json')])
   if (LANG !== 'he' || !alive()) return
-  TABLE = {...(own.default as Record<string, string>), ...Object.fromEntries(Object.entries(port.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...TABLE}
+  // (the lines that name nobody go through it too: they carry the club's colour)
+  TABLE = {...Object.fromEntries(Object.entries(own.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...Object.fromEntries(Object.entries(port.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...TABLE}
 }
 export const langDir = (lang: Lang): 'rtl' | 'ltr' => (lang === 'he' ? 'rtl' : 'ltr')
 /** the way a line itself runs: a line that came in another script than the screen's keeps its own order */

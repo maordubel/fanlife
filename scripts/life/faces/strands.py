@@ -1,24 +1,33 @@
 """LIFE · the locks a haircut is made of (lib/life/rush-render/human/groom.ts): eight locks side by side, root at the top, drawn here
-hair by hair. 0-3 smooth and wavy, 4-7 curly. Under them four tufts of close curls, for a head of short curls (a
+hair by hair. 0-3 smooth and wavy, 4-6 curly, 7 the down at a hairline. Under them four tufts of close curls, for a head of short curls (a
 lock that short is a splinter). Grey is how light a hair is, alpha is where there is one.   python strands.py"""
 import numpy as np, cv2, os
 R = np.random.default_rng(19); W, H, K = 192, 640, 4
 out = np.zeros((H, W * 8, 4), np.float32)
+def draw(col, a, pts, light, wide, sheen):
+    n = len(pts) - 1
+    for i in range(0, n - 3, 4):
+        k = i / n; th = max(1, int(round(wide * (1 - .7 * max(0, (k - .5) / .5) ** 1.4)))); g = float(np.clip(light * sheen(k), 0, 1)); seg = np.int32(pts[i:i + 6] * 8)
+        cv2.polylines(col, [seg], False, g, th, cv2.LINE_AA, 3); cv2.polylines(a, [seg], False, 1.0, th, cv2.LINE_AA, 3)
 for c in range(8):
-    col = np.zeros((H * K, W * K), np.float32); a = np.zeros_like(col); curly = c >= 4
-    for depth, n in ((0, 60), (1, 70), (2, 46)):  # dark hairs under, light ones over
-        for _ in range(n):
-            u0 = np.clip(R.normal(.5, .2), .06, .94); u1 = .5 + (u0 - .5) * R.uniform(.35, .85) + R.normal(0, .05); end = 1 - abs(R.normal(0, .15)) - .45 * abs(u0 - .5) * R.uniform(.4, 1)
-            ph, fr, am = R.uniform(0, 6.28), R.uniform(2.2, 3.4) if curly else R.uniform(.6, 1.5), R.uniform(.05, .12) if curly else R.uniform(.01, .05)
-            t = np.linspace(abs(R.normal(0, .045)), max(.2, end), 220); x = u0 + (u1 - u0) * t ** 1.3 + am * np.sin(ph + fr * 6.28 * t) * np.minimum(1, t * 4); x = np.clip(x, .05, .95)
-            pts = np.stack([x * W * K, t * H * K], 1); light = (.3, .58, .92)[depth] * R.uniform(.8, 1.15); wide = R.uniform(1.1, 2.3) * K * .62
-            for i in range(0, 216, 4):
-                k = i / 216; th = max(1, int(round(wide * (1 - .75 * max(0, (k - .55) / .45)))))
-                g = light * (.86 + .14 * np.sin(k * 9 + ph)); seg = np.int32(pts[i:i + 6] * 8)
-                cv2.polylines(col, [seg], False, float(min(1, g)), th, cv2.LINE_AA, 3); cv2.polylines(a, [seg], False, 1.0, th, cv2.LINE_AA, 3)
+    col = np.zeros((H * K, W * K), np.float32); a = np.zeros_like(col); curly = 4 <= c < 7; down = c == 7
+    # a lock is a few strands of hair that keep together and come to a point each on its own, never a comb of single wires
+    parts = 9 if down else (5, 4, 6, 5, 4, 5, 4)[c]
+    for depth in (0, 1, 2):
+        for p in range(parts):
+            mid = .5 if parts == 1 else .14 + .72 * (p + R.uniform(-.25, .25)) / (parts - 1); tip = .5 + (mid - .5) * R.uniform(.2, .75) + R.normal(0, .03); reach = R.uniform(.72, .99) - .22 * abs(mid - .5) - (.05 if depth == 2 else 0); tone = R.uniform(.78, 1.12)
+            ph, fr, am = R.uniform(0, 6.28), R.uniform(1.5, 2.2) if curly else R.uniform(.4, .9), R.uniform(.05, .1) if curly else R.uniform(.01, .035); half = (.13 if parts < 6 else .1) * R.uniform(.85, 1.2)
+            for _ in range((3, 2, 2)[depth] if down else (34, 26, 17)[depth]):
+                o = np.clip(R.normal(0, .5), -1.15, 1.15); own = reach * (1 - .16 * abs(o) - abs(R.normal(0, .05))); t = np.linspace(abs(R.normal(0, .02)), max(.2, own), 200)
+                keep = (1 - .9 * np.clip(t / reach, 0, 1) ** 2.2); x = mid + (tip - mid) * t ** 1.4 + o * half * keep + am * np.sin(ph + fr * 6.28 * t) * np.minimum(1, t * 3) + R.normal(0, .006) * np.sin(t * 19 + ph)
+                if down: x = mid + o * .05 + .1 * (R.uniform(-1, 1)) * t ** 2
+                pts = np.stack([np.clip(x, .045, .955) * W * K, t * H * K], 1); light = (.3, .52, .78)[depth] * tone * R.uniform(.82, 1.2) * (1 - .16 * o * o)
+                draw(col, a, pts, light, R.uniform(1.2, 2.2) * K * (.5 if down else .66), lambda k: .86 + .14 * np.sin(k * 7 + ph))
     col = cv2.resize(col, (W, H), interpolation=cv2.INTER_AREA); a = cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA); g = np.where(a > .02, col / np.maximum(a, .02), 0)
     fill = cv2.GaussianBlur(col, (0, 0), 5) / np.maximum(cv2.GaussianBlur(a, (0, 0), 5), .02); g = np.where(a > .2, g, fill)  # no black round a hair when it is far away
     u = (np.arange(W) + .5) / W; a = a * np.clip((.5 - abs(u - .5) - .035) / .07, 0, 1)[None]  # nothing touches the picture's side: a card must never be seen to end
+    # the last picture is the down at a hairline: thinner than the cut (hairMaterial's .32), so only the soft coat shows it
+    if down: v = (np.arange(H) + .5) / H; a = np.minimum(a * .6, .22) * (np.clip(v / .1, 0, 1) * np.clip((1 - v) / .5, 0, 1))[:, None]
     out[:, c * W:(c + 1) * W, :3] = np.clip(g, 0, 1)[:, :, None]; out[:, c * W:(c + 1) * W, 3] = np.clip(a, 0, 1)
 # a tuft of close curls: ringlets seen from the side, each a loose rope of single hairs, going out from the middle; the deep ones first
 T = 384; low = np.zeros((T, W * 8, 4), np.float32); Q = 3

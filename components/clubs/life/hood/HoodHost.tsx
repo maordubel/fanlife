@@ -29,7 +29,8 @@ import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, hotFor, inkFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
-import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
+import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, say as sayInStreet, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
+import {callsNow} from '@/lib/life/hood/meet'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
 import {forgetGpuHurt, gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
@@ -2557,6 +2558,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               const first3 = best === 3 && Number(cur.flags[THREE_FLAG]) !== 3
               if (best !== cur.flags[THREE_FLAG]) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [THREE_FLAG]: best}, ...(first3 ? {rep: cur.rep + 1, bonds: {...cur.bonds, mate: (cur.bonds.mate ?? 0) + 1}} : {})}}); window.setTimeout(persist, 0) } }
           }
+          // somebody of this chapter sees him coming and calls him over, once in a life (meet.ts)
+          if (shellRef.current.screen === 'playing' && ambRef.current && !busRef.current && !driving && !pg0) { const pl = playRef.current, am = ambRef.current
+            const cl = callsNow({mission: pl.plan?.split('/')[0] ?? focusOf(pl)?.id, me: run.sim, people: run.level.hood?.people ?? [], flags: pl.state.flags, busy: am.captions.length > 0 || askedOrPlaying()})
+            if (cl) { sayInStreet(am, cl.who, cl.key, []); setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [cl.flag]: true}}}) } }
           if (input.act) act.current = false
           if (shellRef.current.screen === 'playing') handle(ev)
           if (shellRef.current.screen === 'playing') {
@@ -3029,7 +3034,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           if(y<90||occupied.some(p=>x<p.x+p.w&&x+w>p.x&&y<p.y+p.h&&y+h>p.y)){el.style.opacity='0';continue}
           occupied.push({x,y,w,h});el.style.opacity='1';el.style.transform='translate('+x+'px,'+y+'px)'
         }
-      }
+        // what somebody says is never under the button beside him: it waits until he has said it (the pill keeps the same action)
+        const use=hud.use.current,ub=use?.firstElementChild?.getBoundingClientRect(),cb=canvasRef.current?.getBoundingClientRect()
+        if(use)use.dataset.hush=String(!!ub&&!!cb&&use.dataset.at==='thing'&&occupied.some(o=>o.x+cb.left<ub.right&&o.x+o.w+cb.left>ub.left&&o.y<ub.bottom-cb.top+6&&o.y+o.h>ub.top-cb.top-6))
+      }else if(hud.use.current?.dataset.hush==='true')hud.use.current.dataset.hush='false'
     }
     raf = requestAnimationFrame(frame)
     return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', redraw) }

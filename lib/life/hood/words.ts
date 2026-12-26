@@ -389,6 +389,16 @@ const EN = {
   // what people say
   'hood.say.dad.offer': '“There you are, {name}. Before kick-off: the radio wants two batteries, and {mate} still has my scarf. No hurry. Mind the corners.”',
   // the street notices you: short lines that float beside whoever said them
+  // (meet.ts) somebody of this chapter sees him coming: said over his head, once in a life
+  'hood.meet.open-wall.mate': 'Twelve… thirteen… oh, come on!',
+  'hood.meet.first-noise.mate': 'Seventeen… eighteen… don’t talk to me!',
+  'hood.meet.first-noise.kiosk': 'For the radio? Quick, they’re coming out!',
+  'hood.meet.first-noise.neighbour': 'Mind the step. I’ve only just swept it.',
+  'hood.meet.six-short.kiosk': 'Again? The shirt hasn’t moved, you know.',
+  'hood.meet.six-short.neighbour': 'Look at that face. Somebody needs money.',
+  'hood.meet.f02-colour.mate': 'Cold? I’ve been out here since lunch.',
+  'hood.meet.half-a-loaf.mate': 'Psst. Don’t look at the fence.',
+  'hood.meet.half-a-loaf.kiosk': 'Last loaf. I hid it for your mum.',
   'hood.amb.balcony.1': 'Evening, {name}! Off to the match?', 'hood.amb.balcony.2': 'Give them a shout from me, {name}!',
   'hood.amb.kiosk.1': 'Alright, {name}!', 'hood.amb.kiosk.2': 'Matchday, {name}. Best day there is.',
   'hood.amb.kids.play': 'Left foot only!', 'hood.amb.kids.pass': 'Here, {name} — on your foot!', 'hood.amb.kids.nice': 'Nice one, {name}!', 'hood.amb.kids.again': 'Next time, {name}!',

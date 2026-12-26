@@ -677,7 +677,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   if (level.place === 'street' && level.hood?.city) {
     // the real district (look/district.ts): its streets, blocks, green and lamps; the ground's bowl at its gate
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
-    districtDress = dressDistrict({scene, groves: level.hood.court ? [{...level.hood.court.palm, palm: true}, ...level.hood.court.trees] : undefined, district: level.hood.city.district, lots: level.hood.city.lots, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
+    districtDress = dressDistrict({scene, groves: level.hood.court ? [{...level.hood.court.palm, palm: true}, ...level.hood.court.trees] : undefined, district: level.hood.city.district, lots: level.hood.city.lots, folk: level.hood.people, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
       paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), way: level.hood.stand ? new THREE.Box3(new THREE.Vector3(-level.hood.stand.gate.w / 2, 0.03, level.hood.stand.walkway.z0), new THREE.Vector3(level.hood.stand.gate.w / 2, 3.4, level.hood.stand.wallZ)) : undefined, sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door, places: Object.values(level.hood.venues ?? {}).filter((v): v is NonNullable<typeof v> => !!v),
       home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
@@ -1265,10 +1265,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const pickups = level.pickups.map(p => {
     const g = new THREE.Group(); g.position.set(p.x, 0, p.z); scene.add(g)
     const item = objOf(p.kind); item.position.y = 0.55; g.add(item)
+    let shaft: THREE.Mesh | null = null
     const glow = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: (p.step === null ? C('#ffffff') : tint.clone()).multiplyScalar(p.step === null ? 0.6 : 1.1), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); glow.scale.set(1.3, 1.3, 1); glow.position.y = 0.55; g.add(glow)
     if (p.inside !== undefined) glow.visible = false
-    if (p.step !== null && p.inside === undefined) { const b2 = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.12, 0.12, 9, 8, 1, true)), keep(new THREE.MeshBasicMaterial({map: beamTex, color: tint.clone(), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}))); b2.position.y = 4.5; g.add(b2) }
-    return {g, item}
+    if (p.step !== null && p.inside === undefined) { const b2 = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.12, 0.12, 9, 8, 1, true)), keep(new THREE.MeshBasicMaterial({map: beamTex, color: tint.clone(), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}))); b2.position.y = 4.5; g.add(b2); shaft = b2 }
+    return {g, item, glow, shaft: shaft as THREE.Mesh | null}
   })
   // the street's stickers wear THE ALBUM's faces (look/stickerFace.ts): the nearest one he has not picked up is the man
   // he will find next, the next nearest the one after, re-dealt as he walks — so the one he steps on is the one he gets
@@ -1994,6 +1995,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       // (a mission's thing and its light shaft are game marks: not in a film's picture)
       p.g.visible = !sim.got[i] && !hidden && !(view.film && level.pickups[i]!.step !== null)
       if (!p.g.visible) return
+      // the shaft is for finding it from down the street: near him the thing itself is seen, and five shafts at the kiosk never blind him
+      if (p.shaft) { const far = beaconNear(Math.hypot(sim.x - p.g.position.x, sim.z - p.g.position.z)); p.shaft.visible = far > 0.02; (p.shaft.material as THREE.MeshBasicMaterial).opacity = 0.32 * far; p.glow.material.opacity = 0.3 + 0.5 * far }
       p.item.position.y = 0.55 + Math.sin(t * 2.2 + i) * 0.09; p.item.rotation.y = t * 1.6 + i
     })
     ringMeshes.forEach((r, i) => {
@@ -2315,7 +2318,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
           // he looks at whoever calls to him and at the people he knows as he passes them
           let gx = 0, gz = 0, gd = 99
           for (const q of level.hood.people) { if (q.gone) continue; const d = Math.hypot(q.x - sim.x, q.z - sim.z); if (d < 7 && d < gd) { gd = d; gx = q.x; gz = q.z } }
-          const cap = ambNow?.captions[ambNow.captions.length - 1], ca = cap ? lifeDress?.anchor(cap.spot) : null
+          const cap = ambNow?.captions[ambNow.captions.length - 1], ca = cap ? lifeDress?.anchor(cap.spot) ?? overHead(cap.spot) : null
           if (ca && Math.hypot(ca.x - sim.x, ca.z - sim.z) < 14) { gd = 1; gx = ca.x; gz = ca.z }
           let gy = 0
           if (gd < 99) { const r0 = Math.atan2(gx - sim.x, gz - sim.z) - hero.rotation.y, r1 = Math.atan2(Math.sin(r0), Math.cos(r0)); if (Math.abs(r1) < 2) gy = Math.max(-1, Math.min(1, r1)) }
@@ -3081,7 +3084,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     const d = vp.distanceTo(cam.position), y = vp.y + 0.05, at = project(vp.x, y, vp.z)
     return at.visible ? {x: at.x, y: at.y, r: 0.135 * renderer.domElement.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * Math.max(0.3, d))} : null
   }
-  function captionAt(spot: string) { const a = lifeDress?.anchor(spot); return a ? project(a.x, a.y, a.z) : null }
+  /** over the head of one of the street's own people (he walks about: his body, not his mark) */
+  function overHead(who: string) { const f = hoodDress?.figure(who); return f?.visible ? {x: f.position.x, y: f.position.y + ((f.userData as {tall?: number}).tall ?? (f.scale.y || 1)) * 1.95, z: f.position.z} : null }
+  function captionAt(spot: string) { const a = lifeDress?.anchor(spot) ?? overHead(spot); return a ? project(a.x, a.y, a.z) : null }
   function dispose() {
     propKeep.end()
     standDress?.dispose?.()

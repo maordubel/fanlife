@@ -8,6 +8,7 @@
  */
 import type {TalkScript} from '../talk'
 import type {Act, Beat, Prop} from './speech'
+import {FIRST, FIRST_ANSWERS} from './staged-first'
 import {LINES} from './staged-lines'
 
 export type Answer = {/** what he says, in his words */ key: string; /** something he does instead of saying it */ act?: Act; prop?: Prop; /** how he says it */ as?: Beat['as']; /** what comes back before it takes effect */ reply?: readonly Beat[]}
@@ -15,6 +16,7 @@ const b = (who: string, key: string, o: Partial<Beat> = {}): Beat => ({who, key:
 
 export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   ...LINES,
+  ...FIRST,
   /* ── the opening, at home: his bed, and a voice through the wall that gives him somewhere to be ── */
   'wk.bed|b1|l0': [b('hero', 'bed.1', {as: 'thought'}), b('hero', 'bed.2', {as: 'thought', cut: true}), b('dad', 'bed.3', {as: 'shout', over: true}), b('hero', 'bed.4', {as: 'thought'})],
   /* the radio (OPEN.02): the match is on, the voice drowns, and Dad runs out of hands */
@@ -61,6 +63,7 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
 }
 
 export const ANSWERS: Readonly<Record<string, Answer>> = {
+  ...FIRST_ANSWERS,
   'story.m.open-radio.a.aerial': {key: 'sp.radio.a.aerial', act: 'give', reply: [b('dad', 'radio.a.aerial.r', {mood: 'smile', gesture: 'give'})]},
   'story.m.open-radio.a.sill': {key: 'sp.radio.a.sill', reply: [b('dad', 'radio.a.sill.r', {mood: 'surprised', cut: true})]},
   'story.m.open-radio.c.higher': {key: 'sp.cable.higher', reply: [b('dad', 'cable.higher.r', {mood: 'proud'})]},

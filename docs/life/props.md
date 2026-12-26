@@ -6,10 +6,10 @@ Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 9 | 2016 (81%) |
-| the mini-game that is about it | 339 | 35 (1%) |
-| a model in the room, or in the street | 245 | 117 (5%) |
-| **nothing, the word alone** | 1899 | **324 (13%)** |
+| an object drawn on the glass | 13 | 2016 (81%) |
+| the mini-game that is about it | 337 | 35 (1%) |
+| a model in the room, or in the street | 244 | 117 (5%) |
+| **nothing, the word alone** | 1898 | **324 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -168,9 +168,9 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | radio | 127 | 105 | · | 9 | 13 |
 | photo | 104 | 81 | · | 7 | 16 |
 | ticket | 103 | 75 | 5 | 9 | 14 |
+| scarf | 100 | 79 | 3 | 4 | 14 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
 | coat | 100 | 77 | · | 4 | 19 |
-| scarf | 99 | 78 | 3 | 4 | 14 |
 | ball | 80 | 62 | 3 | 5 | 10 |
 | box | 68 | 56 | · | 1 | 11 |
 | card | 68 | 53 | 3 | 1 | 11 |
@@ -178,8 +178,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | banner | 54 | 45 | · | 1 | 8 |
 | bag | 53 | 44 | 1 | 5 | 3 |
 | key | 52 | 47 | · | 2 | 3 |
-| coin | 50 | 39 | 1 | 2 | 8 |
 | pen | 50 | 43 | · | · | 7 |
+| coin | 49 | 38 | 1 | 2 | 8 |
 | newspaper | 48 | 32 | · | 5 | 11 |
 | cup | 47 | 38 | · | 2 | 7 |
 | drum | 46 | 35 | 1 | 1 | 9 |
