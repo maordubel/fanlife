@@ -15,6 +15,7 @@ export type Crop = {
   /** the day's stubble on his jaw: 0 none, 1 a beard */ stubble: number
   /** a combed or a tousled fringe: how unevenly the line runs, lock by lock; how low the sideburn comes */ locks?: number; side?: number
   /** how close the hair comes round the ear: 0 cut clear of it, 1 touching it */ ear?: number
+  /** how much of it there is on the whole head: 1 hair, a third the shadow of a shaved head */ bare?: number
 }
 /** who wears his hair cropped: Ofir at every age (THE WORKER's plates and the owner's sheet: a buzz cut), and the friend of the plain cast */
 export function cropOf(id: string, mature = false): Crop | null {
@@ -78,9 +79,9 @@ export function paintCrop(m: THREE.MeshStandardMaterial, c: Crop): void {
   const was = m.onBeforeCompile, key = m.customProgramCacheKey(), colour = new THREE.Color(c.colour), cut = new THREE.Vector4(c.high, c.temples, c.thick, c.stubble)
   m.onBeforeCompile = (sh, r) => {
     was.call(m, sh, r)
-    sh.uniforms.uCrop = {value: colour}; sh.uniforms.uCut = {value: cut}; sh.uniforms.uFringe = {value: new THREE.Vector3(c.locks ?? 0, c.side ?? .2, c.ear ?? 0)}
+    sh.uniforms.uCrop = {value: colour}; sh.uniforms.uCut = {value: cut}; sh.uniforms.uFringe = {value: new THREE.Vector4(c.locks ?? 0, c.side ?? .2, c.ear ?? 0, c.bare ?? 1)}
     sh.vertexShader = 'attribute vec3 faceAt;\nvarying vec3 vFace;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvFace = faceAt;')
-    sh.fragmentShader = `uniform vec3 uCrop; uniform vec4 uCut; uniform vec3 uFringe; varying vec3 vFace;
+    sh.fragmentShader = `uniform vec3 uCrop; uniform vec4 uCut; uniform vec4 uFringe; varying vec3 vFace;
   float bump(float v, float at, float wide) { float d = (v - at) / wide; return exp(-d * d); }
   float hairHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   ${LINE}
@@ -94,7 +95,7 @@ export function paintCrop(m: THREE.MeshStandardMaterial, c: Crop): void {
   float cropNear = 1.0 - smoothstep(.35, 1.1, max(fwidth(cropAt.x), fwidth(cropAt.y)));
   float cropGrain = mix(.5, hairHash(floor(cropAt)), cropNear);
   float crop = smoothstep(-.17, .2, cropFar + (cropGrain - .5) * .26);
-  crop *= mix(uCut.z, 1.0, smoothstep(.3, 1.6, cropFar)) * (.93 + .07 * cropGrain);
+  crop *= mix(uCut.z, 1.0, smoothstep(.3, 1.6, cropFar)) * (.93 + .07 * cropGrain) * uFringe.w;
   diffuseColor.rgb = mix(diffuseColor.rgb, uCrop * (.6 + .5 * cropGrain), crop);
   // the jaw's stubble: from the sideburn along the jaw, round the mouth and over the lip; never on the lips
   float jawU = abs(vFace.x), jawLine = -1.72 + .95 * smoothstep(.5, 2.0, jawU) + 1.5 * smoothstep(1.9, 2.5, jawU);
