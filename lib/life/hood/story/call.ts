@@ -125,7 +125,9 @@ export const leadsIt = (o: {plan: string | null; drama: string | null; tonight: 
 
 /**
  * An answer that is itself the going: "Find them and lift them up" is not followed by another question, it is followed by the
- * looking (acts3d/level.ts). `<mission>/<answer>`: the game that opens as he says it.
+ * looking (acts3d/level.ts). `<mission>/<answer>`: the game that opens as he says it; its version is `way-acts.ts → TURN_V`.
  */
-export const TURN_ACTS: Readonly<Record<string, ActId>> = {'nobody-went-home/lift-them': 'eye-level' as unknown as ActId, 'nobody-went-home/the-old-crew': 'eye-level' as unknown as ActId}
+export const TURN_ACTS: Readonly<Record<string, ActId>> = {'nobody-went-home/lift-them': 'eye-level' as unknown as ActId, 'nobody-went-home/the-old-crew': 'eye-level' as unknown as ActId,
+  // not a word yet: the kitchen, and Dad's hand (acts3d/hush.ts)
+  'half-a-loaf/not-yet': 'hold-tongue' as unknown as ActId, 'wrong-shirt/beside-him': 'hold-tongue' as unknown as ActId}
 export const turnAct = (mission: string | null | undefined, effect: string | null | undefined): ActId | null => { const m = /^story:answer:(.+)$/.exec(effect ?? ''); return m && mission ? TURN_ACTS[`${mission}/${m[1]}`] ?? null : null }

@@ -2355,7 +2355,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => {
     if (!hourOf || clockAt !== undefined) return
     const m = missionById(hourOf)
-    if (m) clockRef.current = clockForMission(clockRef.current, {day: m.day, place: m.place, kind: m.kind})
+    if (m) clockRef.current = clockForMission(clockRef.current, m)
   }, [hourOf, clockAt])
   // The slate. A documentary says where and when before it shows anything: the town, the part of the day and the year the
   // life has reached, each time the street is given back to him at a new hour (a new life, a mission taken, a new chapter).
@@ -2773,7 +2773,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           if (scr !== 'playing' || !sp || pgStood.current || !(atBarrier(sp, sim.x, sim.z) || inStand(sp, sim.x, sim.z)) || (personNear(run) && !(chantRef.current && !chantRef.current.over) && !(shutRef.current && !shutRef.current.over) && !dispRef.current)) return null
           // (first, as the teams come out, the card that comes down the row: display.ts)
           if (!(chantRef.current && !chantRef.current.over) && !(shutRef.current && !shutRef.current.over) && (dispRef.current || canLift({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key, scene: isMatchScene(playRef.current.plan?.split('/')[0])}))) return 'display' as const
-          if ((chantRef.current && !chantRef.current.over) || canChant({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key})) return 'chant' as const
+          if ((chantRef.current && !chantRef.current.over) || !underCoat(playRef.current.plan) && canChant({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key})) return 'chant' as const
           // (the song is over, or not his to start: the camera — shutter.ts; where he stands is the angle the picture keeps)
           if ((shutRef.current && !shutRef.current.over) || canShoot({age: ps.age, kicked: ps.flags['stand:kick-off'] === key, flags: ps.flags, dayKey: key})) { angleRef.current = inStand(sp, sim.x, sim.z) ? 'stand' : 'barrier'; return 'camera' as const }
           return null })() ?? (scr === 'playing' && !personNear(run) && fixtureAt(sim.x, sim.z) ? 'venue' as const : null); if (u === 'dog') setPetAsks(!!stageRef.current?.pet?.()?.asks); if (u !== useRef_.current) { useRef_.current = u; setUseAt(u)

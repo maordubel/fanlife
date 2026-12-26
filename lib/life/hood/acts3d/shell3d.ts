@@ -131,5 +131,10 @@ export function story3d(act: string, r: ActResult): string {
   }
   return storyLineOf(act, r)
 }
+/** an act's words in one way of it. The same way at another hour (`against-day`) says its own word, else that way's, else the act's */
+export const wordOf = (key: string, v: string | null | undefined): string => {
+  for (const x of v ? [v, v.replace(/-day$/, '')] : []) if (`${key}.${x}` in ACTS3D_WORDS) return `${key}.${x}`
+  return key
+}
 /** what the world shows in each of the shell's phases: the act played for him under the intro, his act from the count */
 export const shows = (p: ShellPhase): 'demo' | 'act' => (p === 'intro' ? 'demo' : 'act')

@@ -360,7 +360,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
   function missionBlock(m: Mission): string[] {
     stats.missions++; stats.scenes++
     const age = m.age, year = yearAt(age), k = `story.m.${m.id}`, kind = kindOf(m)
-    const giver = speaker(m.giver, age), ch = chapterOf(m.id), ps = pathSceneOf(m.id), clock = missionStart({day: m.day, place: m.place, kind: m.kind})
+    const giver = speaker(m.giver, age), ch = chapterOf(m.id), ps = pathSceneOf(m.id), clock = missionStart(m)
     const roleWho = ch?.giver[0] ?? ps?.giver[0] ?? null
     const role = roleWho && roleWho !== m.giver ? (nm(roleWho as CastWho) ?? word(`hood.who.${roleWho}`, age) ?? cap(roleWho)) : null
     const out: string[] = ['', `### Age ${age}${year ? ` (${year})` : ''} · ${said(`${k}.title`, age)} \`${m.id}\``, '']
@@ -378,7 +378,7 @@ export function renderMaster(ctx: ClubCtx): {files: Record<string, string>; stat
     const film = filmAfter(m.id)
     const n = ctx.nights[m.id]
     const turn = m.complication ? word(`${k}.c`, age) : null
-    const dir = direct({kind, stage: m.stage, age, place: m.place, placeName: placeName(m.place, age), realPlace: realPlace(m.place), day: m.day, missionKind: m.kind, mood: ch?.mood ?? ps?.mood ?? localOf(m.id)?.mood ?? null, quiet: !!m.quiet,
+    const dir = direct({kind, stage: m.stage, age, place: m.place, placeName: placeName(m.place, age), realPlace: realPlace(m.place), day: m.day, missionKind: m.kind, hour: m.hour, mood: ch?.mood ?? ps?.mood ?? localOf(m.id)?.mood ?? null, quiet: !!m.quiet,
       giver, want: null, hook: word(`${k}.offer`, age), turn, act: ai ? {title: ai.title, goal: ai.goal} : null,
       steps: (m.approaches[0]?.steps ?? []).map(s => s.do === 'talk' ? `talk to ${speaker(s.who, age)}` : s.do === 'collect' ? `fetch ${human(s.item)} at ${placeName(s.at, age)}` : `reach ${placeName(s.at, age)}`),
       props: [...new Set([...keeps, ...items])], choices: (m.complication?.choices ?? []).map(c => ({label: word(`${k}.c.${c.id}`, age) ?? c.id, reply: null})),

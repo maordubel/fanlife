@@ -170,8 +170,9 @@ export function clockLabel(minutes: number): string {
 }
 
 /** the hour a mission begins at: the story sets the clock, the street only keeps it running */
-export type MissionHour = {day: 'any' | 'matchday'; place: string; kind: 'main' | 'side' | 'standing'}
+export type MissionHour = {day: 'any' | 'matchday'; place: string; kind: 'main' | 'side' | 'standing'; /** its scene's own hour, when it has one */ hour?: number}
 export function missionStart(m: MissionHour): number {
+  if (m.hour !== undefined) return m.hour
   // matchday: the gold hour before kick-off, so the walk to the ground goes through sunset into the floodlights
   if (m.day === 'matchday') return H(16, 50)
   if (m.place === 'school') return H(7, 35)

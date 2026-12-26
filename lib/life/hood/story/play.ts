@@ -280,8 +280,8 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   if (!play.plan || play.choice || play.asked || run.job !== 'active') return null
   const m = missionById(play.plan.split('/')[0]!)
   const j = run.level.hood!.jobs[0]
-  // (a turn of the last whistle is the end's: `owesTurn`)
-  if (!m?.complication || !j || m.turnAtWhistle) return null
+  // (a turn of the last whistle, or of the place he ends at, is the end's: `owesTurn`)
+  if (!m?.complication || !j || m.turnAtWhistle || m.turnAtEnd) return null
   // a turn about the game waits for the game (`act:<mission>`: how it went), and is not put to one who would not play it
   if (m.turnAfterGame) { if (!playedIt(m, play)) return null }
   // every other turn is asked where it is written for: at the end of his way, after his game (way-acts.ts → turnStep)
