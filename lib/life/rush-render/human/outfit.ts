@@ -341,6 +341,13 @@ export function trimBody(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, o:
   for (let i = 0; i < c; i += 3) { const x = I ? I.getX(i) : i, y = I ? I.getX(i + 1) : i + 1, z = I ? I.getX(i + 2) : i + 2; if (!(gone[x] && gone[y] && gone[z])) keep.push(x, y, z) }
   const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a); out.morphAttributes = g.morphAttributes; out.morphTargetsRelative = g.morphTargetsRelative; out.setIndex(keep); return out
 }
+/** the head's own skin runs down over his shoulders: what lies outside the ring of a collar is under his clothes, and came through them beside it */
+export function trimNeck(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4): THREE.BufferGeometry {
+  const g = m.geometry, I = g.index, n = g.getAttribute('position').count, off = new Uint8Array(n), p = V(0, 0, 0), keep: number[] = [], z = B.trunk.cz(B.y.neck)
+  for (let i = 0; i < n; i++) { m.getVertexPosition(i, p); p.applyMatrix4(space); if (p.y < B.y.neck + 0.03 * B.k && Math.hypot(p.x, (p.z - z) * 0.8) > 0.078 * B.k && (p.z < z + 0.02 * B.k || Math.abs(p.x) > 0.07 * B.k)) off[i] = 1 }
+  for (let i = 0; i < (I ? I.count : n); i += 3) { const [x, y, w] = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q) as [number, number, number]; if (!(off[x] || off[y] || off[w])) keep.push(x, y, w) }
+  const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a); out.morphAttributes = g.morphAttributes; out.morphTargetsRelative = g.morphTargetsRelative; out.setIndex(keep); return out
+}
 /** a pair without what it has over the ankle (`top`): the sock is there under shorts, and a trouser leg is not pierced */
 export function lowShoes(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, top: number): THREE.BufferGeometry {
   const g = m.geometry, I = g.index, n = g.getAttribute('position').count, high = new Uint8Array(n), p = V(0, 0, 0), keep: number[] = []

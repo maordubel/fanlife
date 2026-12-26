@@ -22,7 +22,7 @@ import {BIKE} from '../wheels'
 import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
 import {signatures, signatureName, dressTop, openFront, openSleeves, stewardBib, wornDenim} from './signatures'
-import {makeAccessories} from './accessories'
+import {makeAccessories, SHADES} from './accessories'
 import {portrait, tailor} from './portrait'
 import {detail, knit, surface} from './finish'
 import {CLOTH_LIFT, lift, shadeSkin as applySkin} from './skin'
@@ -181,7 +181,9 @@ const JERSEY_CLOTH = new THREE.MeshStandardMaterial({color: '#ffffff', roughness
 const WHITE = new THREE.Color('#ffffff')
 const REF_SKIN = new THREE.Color('#e6b48f')
 /** one shared body was painted far darker than the rest: the skin the cast book gives a person is laid over the skin his body has, so he is as light as his picture (linear, of the other bodies' own) */
-const BODY_SKIN: Readonly<Partial<Record<CastId, readonly [number, number, number]>>> = {father_heavy: [7, 11, 15]}
+const BODY_SKIN: Readonly<Partial<Record<CastId, readonly [number, number, number]>>> = {father_heavy: [7.4, 13, 18]}
+/** the same body's hands are painted three times lighter than its face, so a lift that is right for his face bleaches them: his hands and arms take one even skin instead of the picture */
+const BODY_HANDS = new THREE.Color(0.48, 0.2, 0.105)
 const DUMMY = new THREE.Object3D()
 /** a little white in the colour's own (sRGB) terms: a lerp in linear light lifts a dark colour far more than it looks */
 const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHITE, k).convertSRGBToLinear()
@@ -487,6 +489,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         else if (face && (n.name === 'Acc_moustache' || n.name === 'Acc_beard')) n.visible = false // his own is on his sheet
         else if (groom?.beard && (n.name === 'Acc_beard' || n.name === 'Acc_moustache')) n.visible = false // it grows on his own face now
         else if (groom && n.name === 'BatyaCurls') n.visible = false // the curls of the old cut: she has her own hair now
+        else if (who && SHADES.has(who) && n.name.startsWith('Acc_glasses')) n.visible = false // his sunglasses are made to his own nose (accessories.ts)
         else if (n.name.startsWith('Acc_')) n.visible = wear.has(n.name)
         else if (face && n.name === 'Brows') n.visible = false // his own are on his sheet
         else if (n.name === 'Hair2') n.visible = two && !groom
@@ -507,9 +510,9 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     if (o.build && Math.abs(o.build - 1) > 0.005) { const bw = clamp(o.build, 0.94, 1.08); model.scale.set(bw, 1, bw) }
     // what his idle holds: one small shared mesh, on him (not on the body: it is placed at the hand in the world each frame)
     h.give = i => propOf(h, i); propOf(h, o.idle); if (h.prop) h.prop.scale.setScalar(1 / h.scale)
-    const tone = o.skin ? new THREE.Color(o.skin) : null
+    const tone = o.skin ? new THREE.Color(o.skin) : null; let even: THREE.Color | null = null
     if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05)
-      const lift3 = own ? BODY_SKIN[h.cast] : undefined; if (lift3) { tone.r *= lift3[0]; tone.g *= lift3[1]; tone.b *= lift3[2] } }
+      const lift3 = own ? BODY_SKIN[h.cast] : undefined; if (lift3) { even = tone.clone().multiply(BODY_HANDS); tone.r *= lift3[0]; tone.g *= lift3[1]; tone.b *= lift3[2] } }
     const tongues: THREE.Object3D[] = []
     h.lap = []; h.morph = UNITS.map(() => [])
     model.traverse(n => {
@@ -523,7 +526,9 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { clothLift(c.color.set(o.top), 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { clothLift(c.color.set(tc), 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
-      else if (nm === 'skin' && tone && !face) m.material = mat(`${aid}|skin|${o.skin}${own ? '|own' : ''}`, src, c => { c.color.copy(tone); shadeSkin(c) })
+      else if (nm === 'skin' && face) { /* the skin of his own picture (faces.ts) */ }
+      else if (nm === 'skin' && even && m.name === 'Body') { const c0 = even; m.material = mat(`${aid}|skin|${o.skin}|even`, src, c => { c.map = null; c.color.copy(c0); shadeSkin(c) }) }
+      else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}${own ? '|own' : ''}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       // hair, brows and trousers take their colour over the body's neutral light-grey cloth with only a little white
       // (it was 35 % and 45 % in LINEAR light, which is most of the way to grey: navy trousers came out #828589 and every head
       // the same washed grey; now a little, in the colour's own sRGB, TINT_LIFT in bodyLanguage.ts)
@@ -609,7 +614,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     for (const m of tongues) m.removeFromParent()
     const dressed=!!o.outfit && !o.outfit.only
     if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed)
-    else if(!dressed && who && signature && o.rank!==0)accessories(model,who,x.lite)
+    else if((!dressed || who && SHADES.has(who)) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed)
     { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
@@ -702,7 +707,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       }
       const cloth = fitted.get(`${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|kit_shirt`)
       if (bare && skin) { for (const m of skins) m.visible = false
-        for (const piece of bare.pieces) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|bare`; let g = fitted.get(key); if (!g) { g = fitPiece(piece, names, rest, scale); g = keep(cloth ? underSleeve(g, names, rest, cloth, scale) : g); fitted.set(key, g) }
+        for (const piece of bare.pieces) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|bare`; let g = fitted.get(key); if (!g) { g = fitPiece(piece, names, rest, scale); g = keep(cloth ? underSleeve(g, names, rest, cloth, scale, undefined, true) : g); fitted.set(key, g) }
           const sm = new THREE.SkinnedMesh(h.o.outfit && /shorts|skirt/.test(h.o.outfit.bottom.cut) ? noAnkles(g, 0.5 * a.height / 1.75) : g, skin); sm.name = piece.name; sm.frustumCulled = false; sm.castShadow = !x.lite; sm.receiveShadow = !x.lite; sm.bind(skel, new THREE.Matrix4()); model.add(sm) } }
       // his own bare arms: what the sleeve covers is not drawn, so no elbow comes through the cloth when he moves
       else if (cloth && !sweat) for (const m of skins) { const i = m.skeleton.bones.findIndex(b => b.name === 'upperarm_l'), n = names.indexOf('upperarm_l'); if (i < 0 || n < 0) continue

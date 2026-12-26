@@ -4622,6 +4622,7 @@
     "lib/life/rush-render/human/castWear.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/human/kit.ts",
+    "lib/life/rush-render/human/portrait.ts",
     "lib/life/rush-render/human/storyLook.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/look/crowd.ts",

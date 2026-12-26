@@ -3,6 +3,7 @@ import {existsSync, readFileSync} from 'node:fs'
 import {castEntry} from '../lib/life/hood/castBook'
 import {portraitId} from '../lib/life/hood/portraits'
 import {castGroom} from '../lib/life/rush-render/human/castHair'
+import {SHADES} from '../lib/life/rush-render/human/accessories'
 import {faceOf} from '../lib/life/rush-render/human/faces'
 
 /** the people of the cast book who have a picture of their own stand in the street with that face (rule life-drive-sheets-bind, point 6) */
@@ -28,5 +29,6 @@ describe('LIFE · the side people in their own faces', () => {
   it('somebody with no picture keeps the drawn face, and never borrows one', () => {
     for (const id of ['nico', 'crowd-dudu', 'liron', 'tamar', 'amit', 'keren']) expect(faceOf('cast:' + id, 0), id).toBeNull()
   })
+  it('who is known by his sunglasses wears them, and has no face from a plate that hides his eyes', () => { for (const id of SHADES) { expect(castEntry(id), id).toBeTruthy(); expect(faceOf('cast:' + id, 0), id).toBeNull() } })
   it('under a drawn beard the skin is dark', () => { for (const id of ['nico', 'shlomi-tattoo', 'metuki']) expect(castGroom(id)?.line).toMatchObject({deep: true}) })
 })
