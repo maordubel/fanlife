@@ -356,6 +356,8 @@ export const THRONG_PLUG = plug<ThrongS>({
     'story.act.through-crowd.cut.1.against': 'All of them, coming this way',
     'story.act.through-crowd.cut.2.against': 'The scarf goes inside',
     'story.act.through-crowd.cut.3.against': 'Your stop is over there',
+    // the afternoon in the other street: the shirt is inside out, and it is a ground he is on his way to
+    'story.act.through-crowd.cut.2.against-day': 'Seams out, scarf inside', 'story.act.through-crowd.cut.3.against-day': 'The ground is behind them',
     'story.act.through-crowd.story.kept': 'You came out of it without your shoes, and you never lost sight of him.', 'story.act.through-crowd.story.lost': 'For one minute you were nobody’s. Then a hand came down through all of it.', 'story.act.through-crowd.story.before': 'You got to him before the goal. He did not look, he only made room.', 'story.act.through-crowd.story.goal': 'You were among strangers when it went in. Every one of them hugged you.', 'story.act.through-crowd.story.over': 'A man you did not know held you up, and over all the heads Dad saw you.', 'story.act.through-crowd.story.across': 'You went through all of them. On the other side it was quiet.', 'story.act.through-crowd.story.carried': 'The street took you back one corner. You waited in a doorway till the song was gone.',
     'story.act3d.do.through-crowd': 'Find him among the backs',
     'story.act3d.do.through-crowd.legs': 'Follow Dad’s bag', 'story.act3d.do.through-crowd.rows': 'Find Dad’s newspaper', 'story.act3d.do.through-crowd.against': 'Get across, scarf hidden',

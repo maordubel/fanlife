@@ -3,6 +3,7 @@ import {needOf, rightGap, songOf, THRONG, THRONG_ID, THRONG_PLUG, throngBodies, 
 import {entryFilm, filmCam, filmLength} from '@/lib/life/hood/acts3d/film'
 import {glassOf, touchOn} from '@/lib/life/hood/acts3d/project'
 import {goesUnknown} from '@/lib/life/hood/acts3d'
+import {wordOf} from '@/lib/life/hood/acts3d/shell3d'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import type {L3} from '@/lib/life/hood/acts3d/types'
 
@@ -130,5 +131,8 @@ describe('through the bodies · the picture', () => {
     const day = make('against-day'), night = make('against')
     expect(day.v).toBe('against'); expect(D.clock!(day)).toBeLessThan(18 * 60); expect(D.clock!(night)).toBeGreaterThan(20 * 60); expect(goesUnknown(day)).toBe(true)
     until(day, hand(day)); expect(endOf(day)).toBe('across'); expect(D.stars(day)).toBe(3)
+    // and its words are of that street: nobody there is looking for anybody's back
+    for (const k of ['cut.1', 'cut.2', 'cut.3', 'title']) expect(wordOf(`story.act.through-crowd.${k}`, 'against-day')).toMatch(/\.against(-day)?$/)
+    expect(wordOf('story.act3d.do.through-crowd', 'against-day')).toBe('story.act3d.do.through-crowd.against'); expect(wordOf('story.act.through-crowd.cut.1', 'rows')).toBe('story.act.through-crowd.cut.1')
   })
 })
