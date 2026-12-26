@@ -10,7 +10,7 @@ export const LEAD_WORDS: Record<string, string> = {
   'story.lead.wrong-shirt': 'Late afternoon. Somebody is running down the street with a ball under a shirt.',
   'story.lead.the-photo': 'Break time. A page is going from hand to hand, and people look at it, then at you.',
   'story.lead.rubber-band': 'The school yard empties. One bag is still by the wall.',
-  'story.lead.old-photo': 'The hall light is on. Dad has stopped in front of the shelf, coat still on.',
+  'story.lead.old-photo': 'Dad has been home for an hour, and his coat is still on.',
   'story.lead.lost-ball': 'A thud, a shout, then nothing. The kind of nothing that means the ball is gone.',
   'story.lead.radio-aerial': 'Through the wall, a crackle, a voice, a crackle. Somebody is slapping a radio.',
   'story.lead.other-half': 'Late. The kitchen door is nearly shut, and there are two voices behind it.',

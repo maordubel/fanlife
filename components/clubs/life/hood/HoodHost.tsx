@@ -749,7 +749,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const run = runRef.current!
     const p = playRef.current
     const Lp = liveM.current, lstate = Lp ? {...p.state, flags: {...p.state.flags, [liveFlag(Lp.key)]: liveKeep(Lp)}} : p.state
-    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: lstate, plan: p.plan, choice: p.choice}, clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
+    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: lstate, plan: p.plan, choice: p.choice}, /* (past the middle of a night going by: the hour it lands on) */ (!turnRef.current && filmRef.current?.world?.hours?.to) || clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
     pushCloud(now ? 0 : 8000)
     setUnsaved(!ok)
     if (ok) failSeen.current = false
@@ -1423,16 +1423,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a film that hands him back somewhere else (film.ts → ends): his body is where the film left it, facing the same way
     { const fm = filmRef.current, run = runRef.current, at = fm && !('reveal' in fm && fm.reveal) && run ? filmEnds(fm.id, fm.world) : null
       if (at && run) { const q = handBack(run.level, at.x, at.z); run.sim.x = q.x; run.sim.z = q.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
+    // (a day going by that is skipped lands on its hour, wherever in the night it was left)
+    const hours = filmRef.current?.world?.hours
     filmRef.current = null; setGlass(null); setFilmStill(false); setFilmTitle(null); setNarr(null); voiceStop.current(); filmEnd.current = runRef.current?.sim.t ?? 0
     // (a bridge skipped before its cut: the body and the bills still turn to the age he is)
-    turnRef.current?.(); turnRef.current = null
+    turnRef.current?.(); turnRef.current = null; if (hours && clockAt === undefined) clockRef.current = hours.to
     go({t: 'filmDone'})
     const then = afterFilm.current; afterFilm.current = null
     then?.()
     // the walk home and the film of his next year are ONE sequence: the year opens on the walk's last frame, with no street between them
     if (was?.startsWith('walk-home') && shellRef.current.screen === 'playing' && !filmRef.current) { const i = bridgeQ.current.findIndex(q => q.ages); if (i >= 0) { const [year] = bridgeQ.current.splice(i, 1); playBridgeRef.current?.(year!) } }
     if (was && filmRef.current) filmFrom.current = performance.now()
-  }, [go, setPlay, persist])
+  }, [go, setPlay, persist, clockAt])
   const endFilmRef = useRef(endFilm); endFilmRef.current = endFilm
   /** his skip: one tap ends one film. A film opened by the end of another does not take the tap (or the held key) that ended the first */
   const filmFrom = useRef(-1e9), skipFilm = useCallback(() => { if (performance.now() - filmFrom.current >= 500) endFilmRef.current() }, [])

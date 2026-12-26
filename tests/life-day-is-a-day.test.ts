@@ -119,4 +119,10 @@ describe('LIFE · a day is a day', () => {
         if (f.glide && f.cut) expect(f.sky!.ly - f.sky!.y, `${id} looks up`).toBeGreaterThan(4); else expect(f.sky).toBeUndefined() }
       expect(ahead(end, w.hours!.to) < 2 || ahead(end, w.hours!.to) > DAY_MINUTES - 2, `${id} lands on ${end}`).toBe(true) }
   })
+
+  it('a day going by that is skipped, or written down half way, is at the hour it lands on', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), end = src.slice(src.indexOf('const endFilm = '), src.indexOf("go({t: 'filmDone'})"))
+    expect(end).toContain('const hours = filmRef.current?.world?.hours'); expect(end.trimEnd().endsWith('clockRef.current = hours.to')).toBe(true)
+    expect(src).toMatch(/!turnRef\.current && filmRef\.current\?\.world\?\.hours\?\.to\) \|\| clockRef\.current, cardsRef/)
+  })
 })
