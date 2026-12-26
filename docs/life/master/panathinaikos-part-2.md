@@ -19227,7 +19227,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.gate-flare.verb`: “Hide”
 - `story.act.head.ball.1.0`: “Off the bar!”
 - `story.act.head.ball.1.1`: “Second leg?”
-- `story.act.head.ball.2.0`: “In off the post”
+- `story.act.head.ball.2.0`: “Post, and in!”
 - `story.act.head.ball.2.1`: “A brace!”
 - `story.act.head.ball.3.0`: “Hat-trick!”
 - `story.act.head.ball.3.1`: “Top corner!”
