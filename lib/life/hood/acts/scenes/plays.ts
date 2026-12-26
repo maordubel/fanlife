@@ -8,7 +8,7 @@ import {closing, chalkArrow, clubOf, farStand, foot, lettering, paperName, pitch
 import type {Scene} from './index'
 import {holds} from './kit'
 import {LOOK} from './look'
-import {alpha, beacon, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, vignette, type G} from './paint'
+import {alpha, beacon, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, texture, vignette, type G} from './paint'
 import {closeUp, sprite, type SpriteId} from './sprites'
 
 const FULL = 720 / 900
@@ -89,17 +89,28 @@ export const micScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
 /** THE ENCORE: hands of a hall in front, the lights on the count, notes that come down to the line */
 export const encoreScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Encore, club = clubOf(ink), line = 0.78, good = s.notes.filter(n => n.hit === 'good').length / s.notes.length, held = s.held !== null
+  // a band's own stage has the lamps and the neck of the guitar; anywhere else it is a song people sing, where they stand: the place behind, and every held note a scarf (a guitar on the terrace said another story, 26.12.2026)
+  const gig = fx.stage?.set === 'hall' || fx.stage?.set === 'workshop', top = 0.1, half = (y: number) => W * (0.1 + 0.08 * y)
+  if (!gig) { place(g, W, H, fx, 0.5); g.fillStyle = lin(g, 0, H * 0.45, 0, H, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.85)]]); g.fillRect(-20, 0, W + 40, H + 20) } else {
   g.fillStyle = lin(g, 0, 0, 0, H, [[0, LOOK.night], [0.6, mix(LOOK.night, club, 0.35)], [1, LOOK.night]]); g.fillRect(-20, -20, W + 40, H + 40)
   g.save(); g.globalCompositeOperation = 'screen'
   for (let k = 0; k < 6; k++) { const x = W * (0.05 + k * 0.18), a = (fx.reduced ? 0 : Math.sin(now * 0.8 + k * 1.3) * 0.3) + (k - 2.5) * -0.1, c = k % 2 ? LOOK.paper : club; g.save(); g.translate(x, -10); g.rotate(a); g.fillStyle = lin(g, 0, 0, 0, H * 0.8, [[0, alpha(c, held ? 0.75 : 0.4)], [1, alpha(c, 0)]]); g.beginPath(); g.moveTo(-9, 0); g.lineTo(9, 0); g.lineTo(W * 0.12, H * 0.8); g.lineTo(-W * 0.12, H * 0.8); g.fill(); g.restore() } g.restore()
   // the lane, a neck of a guitar: strings, frets that pass with the beat
-  const top = 0.1, half = (y: number) => W * (0.1 + 0.08 * y)
   g.fillStyle = lin(g, 0, H * top, 0, H, [[0, alpha(LOOK.woodDark, 0)], [0.2, alpha(LOOK.woodDark, 0.92)], [1, LOOK.woodDark]]); g.beginPath(); g.moveTo(W * 0.5 - half(top), H * top); g.lineTo(W * 0.5 + half(top), H * top); g.lineTo(W * 0.5 + half(1), H); g.lineTo(W * 0.5 - half(1), H); g.fill()
   for (let i = 0; i < 6; i++) { const y = top + ((i / 6 + s.t * ENCORE.speed) % 0.9); g.strokeStyle = alpha(LOOK.steelHi, 0.35 * y); g.lineWidth = 4; g.beginPath(); g.moveTo(W * 0.5 - half(y), H * y); g.lineTo(W * 0.5 + half(y), H * y); g.stroke() }
   for (const m of [-0.6, -0.2, 0.2, 0.6]) { g.strokeStyle = alpha(LOOK.steelHi, 0.5); g.lineWidth = 3; g.beginPath(); g.moveTo(W * 0.5 + half(top) * m, H * top); for (let k = 1; k <= 12; k++) { const y = top + (1 - top) * k / 12; g.lineTo(W * 0.5 + half(y) * m + (held && !fx.reduced ? Math.sin(now * 60 + k) * 3 : 0), H * y) } g.stroke() }
+  }
   for (const n of s.notes) {
     const y0 = line - (n.at - s.t) * ENCORE.speed, y1 = y0 - n.len * ENCORE.speed; if (y0 < top || y1 > 0.95) continue
     const a = Math.max(top, y1), b = Math.min(0.94, y0), c = n.hit === 'miss' ? LOOK.steelDark : n.hit === 'half' ? LOOK.steel : n.hit === 'good' ? LOOK.white : club
+    if (!gig) { // a knitted scarf in the club's two colours, as long as the note
+      const wide = (y: number) => half(y) * 0.72, cut = () => { g.beginPath(); g.moveTo(W * 0.5 - wide(a), H * a); g.lineTo(W * 0.5 + wide(a), H * a); g.lineTo(W * 0.5 + wide(b), H * b); g.lineTo(W * 0.5 - wide(b), H * b); g.closePath() }, two = LOOK.paper, gone = n.hit === 'miss' || n.hit === 'half'
+      g.save(); g.globalAlpha = n.hit === 'miss' ? 0.4 : gone ? 0.65 : 1; shade(g, 18, 8, 0.5); cut(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); cut(); g.clip()
+      for (let q = 0, y = y0; y > y1; q++, y -= 0.05) if (q % 2) { g.fillStyle = two; g.fillRect(0, H * (y - 0.05), W, H * 0.05) }
+      texture(g, '/life/town/tex/fabric/knit.webp', W * 0.3, H * a, W * 0.4, H * (b - a), 0.4, 'soft-light'); g.restore()
+      g.strokeStyle = two; g.lineWidth = 5; for (const [y, d] of [[y0, 1], [y1, -1]] as const) if (y > top && y < 0.94) for (let q = 0; q < 9; q++) { const x = W * 0.5 + wide(y) * (-0.92 + q * 0.23); g.beginPath(); g.moveTo(x, H * y); g.lineTo(x + Math.sin(now * 3 + q) * (fx.reduced ? 0 : 3), H * y + d * 20); g.stroke() }
+      if (n.hit === 'good') { cut(); g.strokeStyle = LOOK.white; g.lineWidth = 7; g.stroke() } g.restore(); continue
+    }
     g.fillStyle = c; g.beginPath(); g.moveTo(W * 0.5 - half(a) * 0.62, H * a); g.lineTo(W * 0.5 + half(a) * 0.62, H * a); g.lineTo(W * 0.5 + half(b) * 0.62, H * b); g.lineTo(W * 0.5 - half(b) * 0.62, H * b); g.fill(); g.strokeStyle = LOOK.paper; g.lineWidth = 5; g.stroke()
     if (n.hit === null) { rr(g, W * 0.5 - half(b) * 0.7, H * b - 14, half(b) * 1.4, 26, 13); g.fillStyle = LOOK.white; g.fill() }
   }

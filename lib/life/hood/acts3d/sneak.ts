@@ -336,8 +336,8 @@ export function sneakCast(s: SneakS): (ArenaActor & {who: string})[] {
 const kindOf = (s: SneakS, i: number): 'roll' | 'bag' | 'box' => (s.job === 'pyro' ? 'box' : (['roll', 'box', 'bag'] as const)[i % 3]!)
 const heldY = (s: SneakS, p: SneakS['pals'][number]): number => (p.state === 'cross' || s.phase === 'out' ? 1.16 : 0.72)
 /** the last picture: whoever came through stands beside him with what he carried, nobody inside anybody (they ended on one spot, 25.12.2026) */
-const FAN: readonly P[] = [{u: 0.36, v: -0.85}, {u: 0.74, v: 0.05}, {u: 1.5, v: -0.2}]
-const stands = (s: SneakS, i: number): P => { const p = s.pals[i]!, q = s.pals.length === 1 ? FAN[1]! : FAN[i % 3]!
+const FAN: readonly P[] = /* one behind the gap, one beside it: from the last lens nobody's head stands before another's (26.12.2026) */ [{u: 0.02, v: -1.15}, {u: 0.86, v: 0}, {u: 1.5, v: -0.2}]
+const stands = (s: SneakS, i: number): P => { const p = s.pals[i]!, q = s.pals.length === 1 ? {u: 0.74, v: 0.05} : FAN[i % 3]!
   if (s.phase !== 'out' || s.lost || p.state !== 'in' || dist(p.at, s.at) > 4) return p.at
   const k = ease(s.pt / 0.6), side = s.at.u > 0 ? -1 : 1; return {u: p.at.u + (s.at.u + q.u * side - p.at.u) * k, v: p.at.v + (s.at.v + q.v - p.at.v) * k} }
 /** which way he faces, and so everything he carries: down the alley at the end of it, down the road when he runs */

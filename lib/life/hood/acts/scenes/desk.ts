@@ -181,6 +181,8 @@ export const printScene = {
       g.fillStyle = clubOf(ink); for (let k = 0; k < 3; k++) g.fillRect(x0, y0 + (y1 - y0) * (0.1 + k * 0.3), x1 - x0, (y1 - y0) * 0.12)
       g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 40 * u : 100 * u; g[k ? 'lineTo' : 'moveTo'](W / 2 + Math.cos(a) * r, (y0 + y1) / 2 + Math.sin(a) * r) } g.closePath(); g.fillStyle = LOOK.inkDark; g.fill()
     }
+    // the stencil shows through the mesh before any ink: an empty frame did not say what is printed (26.12.2026)
+    g.save(); g.globalAlpha = 0.17; design(); g.restore()
     for (let r = 0; r < rows; r++) { g.save(); g.beginPath(); g.rect(x0, y0 + r * rh, x1 - x0, rh + 0.5); g.clip(); g.globalAlpha = Math.min(1, s.ink[r]!); design(); g.restore() }
     // the mesh over it, and the frame
     g.strokeStyle = alpha(LOOK.fabricShade, 0.18); g.lineWidth = 1

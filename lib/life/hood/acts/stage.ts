@@ -84,6 +84,9 @@ export const isLive = (act: string): boolean => (IN_WORLD as readonly string[]).
 /** may this act truly happen on this set */
 export const actFits = (act: string, set: SetId | null): boolean => !set || isLive(act) || !ONLY_AT[act as ActId] || ONLY_AT[act as ActId]!.includes(set)
 
+/** what is seen behind an act that is always out of doors, whoever sent him: a van is unloaded in the street before the shop, not between its shelves (26.12.2026) */
+export const OUT_OF_DOORS: Readonly<Partial<Record<ActId, SetId>>> = {'crate-shift': 'street'}
+
 /** the room of a set an act is played in (the radio in the kitchen, the phone in the living room, the chalk in the classroom) */
 const ROOM_OF: Readonly<Partial<Record<SetId, (act: string) => RoomId>>> = {
   home: a => (['phone-call', 'late-shift', 'pocket-check', 'keepsake-give', 'who-was-there', 'ticket-desk', 'one-exposure', 'lost-scarf', 'cuff-roll', 'four-sightlines', 'shirt-memory'].includes(a) ? 'living' : 'kitchen'),
@@ -172,7 +175,7 @@ export function actStage(o: {act: string; place?: PlaceId | string | null; year?
   const live = isLive(o.act), from = placeSet(o.place), placed = !!from && actFits(o.act, from)
   const set: SetId = placed ? from! : ACT_HOME[o.act as ActId] ?? plugAct(o.act)?.home ?? 'home'
   const room = ROOM_OF[set]?.(o.act) ?? null, era = eraOf(o.year ?? null)
-  const plate = live ? null : plateOf(set, room, era, o.club)
+  const out = OUT_OF_DOORS[o.act as ActId], plate = live ? null : out ? plateOf(out, null, era, o.club) : plateOf(set, room, era, o.club)
   return {act: o.act, set, room, era, plate: plate?.path ?? null, cls: plate?.cls ?? null, label: `story.act.set.${set}`, live, placed: placed || !from, hapoel: o.club === HAPOEL}
 }
 

@@ -49,7 +49,8 @@ export const findScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
 const SIZE: Readonly<Record<number, readonly SpriteId[]>> = {1: ['f-boy', 'f-girl', 'f-boy'], 2: ['f-teen', 'f-mum', 'f-gran'], 3: ['f-man', 'f-big', 'f-old']}
 export const stepsScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Steps, club = clubOf(ink), cols = STEPS.cols
-  place(g, W, H, fx, 0.5, LOOK.concreteDark)
+  // the stand he stands before, seen from the pitch: concrete going up into the dark, and the rows above. The place's own plate looks out from the terrace at the grass, and the grass was behind the people as well as before them (26.12.2026)
+  g.fillStyle = lin(g, 0, 0, 0, H, [[0, LOOK.night], [0.3, mix(LOOK.night, LOOK.concreteDark, 0.75)], [1, LOOK.concreteDark]]); g.fillRect(-20, -20, W + 40, H + 40); concrete(g, W, H, 0.6)
   farStand(g, W, 0, H * 0.13, now, fx.reduced, club)
   const nth: Record<number, number> = {1: 0, 2: 0, 3: 0}, who = s.h.map(v => SIZE[v]![nth[v]!++ % 3]!)
   const one = (i: number, x: number, y: number, up: boolean) => {
@@ -191,7 +192,11 @@ export const runScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
       for (let i = 0; i < 6; i++) { const y = H * (0.035 + i * 0.0225), h = H * 0.0228; g.fillStyle = mix(LOOK.concreteHi, LOOK.concreteDark, 0.75 - i * 0.1); g.fillRect(l, y, wd, h); g.fillStyle = mix(LOOK.concreteHi, LOOK.paper, 0.3); g.fillRect(l, y, wd, h * 0.3) }
       for (const m of [0, 1]) { g.fillStyle = lin(g, l + m * wd, 0, l + m * wd + (m ? -1 : 1) * W * 0.05, 0, [[0, alpha(LOOK.shadow, 0.6)], [1, alpha(LOOK.shadow, 0)]]); g.fillRect(m ? l + wd - W * 0.05 : l, -H * 0.11, W * 0.05, foot0 + H * 0.11) }
       g.fillStyle = rad(g, W * 0.5, H * 0.1, 0, W * 0.6, [[0, alpha(LOOK.paper, 0.5 * k + 0.12)], [1, alpha(LOOK.paper, 0)]]); g.fillRect(0, 0, W, H * 0.6)
-    } else { g.fillStyle = LOOK.concrete; g.fillRect(-20, H * 0.15, W + 40, H * 0.02); busBack(g, W, H, k, club) }
+    } else {
+      // the station's street behind the bus: over its roof there was only black (26.12.2026)
+      const top = -H * 0.24, h = H * 0.15 - top, plate = fx.stage?.plate
+      if (plate) texture(g, plate, -20, top, W + 40, h); g.fillStyle = lin(g, 0, top, 0, H * 0.15, [[0, alpha(LOOK.night, 0.8)], [0.5, alpha(LOOK.night, 0.45)], [1, alpha(LOOK.night, 0.6)]]); if (plate) g.fillRect(-20, top, W + 40, h)
+      g.fillStyle = LOOK.concrete; g.fillRect(-20, H * 0.15, W + 40, H * 0.02); busBack(g, W, H, k, club) }
     const M = (y: number) => W * (0.075 + 0.105 * Math.max(0, y))
     const draw: {y: number; go: () => void}[] = s.crowd.flatMap((c, i) => [-1, 1].map((m, j) => ({y: c.y + j * 0.004, go: () => { const x = W * (c.x + m * c.w * 0.55), y = H * (c.y + 0.035); foot(g, x, y, M(c.y) * 0.42, 0.55); sprite(g, walk(WALKERS[(i * 2 + j) % 6]!, s.t * Math.abs(c.v) * 4, i * 0.3 + j * 0.4), x, y, {m: M(c.y), tint: COATS[(i + j * 2) % 6]!, flip: c.v < 0}) }})))
     const step = s.aim ? Math.floor(s.t * 7) % 4 : 1

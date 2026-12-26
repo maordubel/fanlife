@@ -2497,7 +2497,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (af.last) { const heads: Head3[] = [], floorY = arena.up(af), at = (p: THREE.Vector3) => ({...toLocal(af.anchor, p), y: p.y - floorY})
         for (const a of [{who: 'hero', face: af.hero.face}, ...af.cast]) { const f = a.who === 'hero' ? hero : named.get(a.who); if (!f?.visible || !humanPoint(f, 'crown', headP)) continue
           const crown = at(headP); if (!humanPoint(f, 'head', headP)) continue; headP.y -= 0.02
-          const chin = at(headP); heads.push({crown, chin, own: OWN_FACE.test(a.who), faces: Math.sin(-a.face) * (af.cam.at.u - chin.u) + Math.cos(a.face) * (af.cam.at.v - chin.v) > 0}) }
+          const chin = at(headP); heads.push({crown, chin, he: a.who === 'hero', own: OWN_FACE.test(a.who), faces: Math.sin(-a.face) * (af.cam.at.u - chin.u) + Math.cos(a.face) * (af.cam.at.v - chin.v) > 0}) }
         const w = keepFace(af.cam, cam.aspect, heads); if (!faceBy) faceBy = w; else { const q = Math.min(1, dt * 2.5); faceBy = {dx: faceBy.dx + (w.dx - faceBy.dx) * q, dy: faceBy.dy + (w.dy - faceBy.dy) * q, k: faceBy.k + (w.k - faceBy.k) * q} }
         seen = {...af, cam: lensTurned(af.cam, cam.aspect, faceBy)} } else faceBy = null
       const c = arena.cam(seen), k = Math.min(1, dt * c.rate)

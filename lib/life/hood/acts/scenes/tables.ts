@@ -126,11 +126,18 @@ export const scarfScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
 export const cratesScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Crates, club = clubOf(ink); place(g, W, H, fx, 0.62)
   if (s.phase === 'stack') {
+    // the van itself (its open doors hung on nothing, before a shelf, 26.12.2026): it stands on the road, its box and its roof lamps over the doors
+    g.fillStyle = rad(g, W * 0.5, H * 0.63, 0, W * 0.6, [[0, alpha(LOOK.night, 0.85)], [1, alpha(LOOK.night, 0)]]); g.fillRect(-20, H * 0.5, W + 40, H * 0.2)
+    rr(g, W * 0.215, H * 0.028, W * 0.57, H * 0.56, 16); g.fillStyle = lin(g, 0, H * 0.028, 0, H * 0.58, [[0, LOOK.steelHi], [0.2, LOOK.steel], [1, LOOK.steelDark]]); g.fill()
+    for (const x of [0.3, 0.5, 0.7]) { rr(g, W * (x - 0.03), H * 0.048, W * 0.06, H * 0.014, 4); g.fillStyle = club; g.fill() }
     // the van's open doors and its light
     rr(g, W * 0.25, H * 0.09, W * 0.5, H * 0.47, 12); g.fillStyle = lin(g, 0, H * 0.09, 0, H * 0.56, [[0, LOOK.night], [1, LOOK.steelDark]]); g.fill(); g.strokeStyle = LOOK.steelHi; g.lineWidth = 9; g.stroke()
     for (const m of [0, 1]) { g.fillStyle = lin(g, W * (m ? 0.75 : 0.08), 0, W * (m ? 0.92 : 0.25), 0, m ? [[0, LOOK.steelHi], [1, LOOK.steel]] : [[0, LOOK.steel], [1, LOOK.steelHi]]); g.beginPath(); const x0 = m ? 0.755 : 0.245, x1 = m ? 0.93 : 0.07; g.moveTo(W * x0, H * 0.09); g.lineTo(W * x1, H * 0.13); g.lineTo(W * x1, H * 0.61); g.lineTo(W * x0, H * 0.56); g.fill() }
     g.fillStyle = LOOK.street; g.fillRect(-20, H * 0.61, W + 40, H * 0.4); texture(g, '/life/rush/tex/asphalt-albedo.webp', 0, H * 0.61, W, H * 0.39, 0.7, 'overlay')
-    const down = {glass: 0, cans: 0}; for (const m of ['glass', 'cans'] as const) { const x = m === 'glass' ? 0.2 : 0.8; plank(g, W * (x - 0.18), H * 0.89, W * 0.36, H * 0.06); s.kinds.slice(0, s.at).forEach(q => { if (q !== m || down[m] > 3) return; const n = down[m]++; sprite(g, m === 'glass' ? 'bottles' : 'cans', W * (x + (n % 2 ? 0.085 : -0.085) * (1)), H * (0.9 - Math.floor(n / 2) * 0.1), {h: W * 0.16, tint: m === 'cans' ? club : undefined}) }) }
+    for (const x of [0.29, 0.71]) { rr(g, W * (x - 0.05), H * 0.585, W * 0.1, H * 0.085, 10); g.fillStyle = LOOK.night; g.fill() }
+    rr(g, W * 0.2, H * 0.568, W * 0.6, H * 0.034, 8); g.fillStyle = lin(g, 0, H * 0.568, 0, H * 0.602, [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.fill()
+    for (const x of [0.235, 0.765]) { rr(g, W * (x - 0.02), H * 0.574, W * 0.04, H * 0.02, 4); g.fillStyle = club; g.fill() }
+    const down = {glass: 0, cans: 0}; for (const m of ['glass', 'cans'] as const) { const x = m === 'glass' ? 0.2 : 0.8; plank(g, W * (x - 0.18), H * 0.89, W * 0.36, H * 0.06); s.kinds.slice(0, s.at).forEach(q => { if (q !== m || down[m] > 2) return; const n = down[m]++; /* one on the other, each of them whole on its pallet (they stood in each other and over its edge, 26.12.2026) */ sprite(g, m === 'glass' ? 'bottles' : 'cans', W * x, H * 0.9 - n * W * 0.115, {h: W * 0.125, tint: m === 'cans' ? club : undefined}) }) }
     const k = s.kinds[s.at]; if (!k) return
     const beat = Math.min(1, Math.max(0, (s.pt - s.at * crateBeat(s)) / crateBeat(s))), wob = fx.reduced ? 0 : Math.sin(now * 9) * 0.02 * beat, lift = fx.reduced ? 0 : (1 - Math.min(1, beat * 5)) * H * 0.05
     squashed(g, W * 0.5, H * 0.42, fx.pop, fx.reduced, () => { foot(g, W * 0.5, H * 0.545, W * 0.2, 0.7); sprite(g, k === 'glass' ? 'bottles' : 'cans', W * 0.5, H * 0.55 - lift, {h: W * (k === 'glass' ? 0.34 : 0.26), rot: wob, tint: k === 'cans' ? club : undefined}) })
@@ -154,7 +161,7 @@ export const cuffsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   sprite(g, 'n-me', px, fy, {h: hh, tint: club})
   // the family shirt hangs off him like a tent: hung on his own neck and shoulders, however tall he is this year
   const at = bodyAt('n-me', px, fy, hh), nx = at?.neck?.x ?? W * 0.5, ny = (at?.neck?.y ?? H * 0.44) + H * 0.004, own = at?.shoulderL && at.shoulderR ? Math.abs(at.shoulderL.x - at.shoulderR.x) / 2 : W * 0.13
-  const nw = own * 0.62, sw = Math.max(own * 1.32, W * 0.15), sy = ny + H * 0.035, soft = (pts: readonly number[], w: number, a = 0.3) => { for (let i = 0; i < 5; i++) { g.strokeStyle = alpha(LOOK.shadow, a / 5); g.lineWidth = w * (1 - i / 5); g.beginPath(); g.moveTo(pts[0]!, pts[1]!); g.quadraticCurveTo(pts[2]!, pts[3]!, pts[4]!, pts[5]!); g.stroke() } }
+  const nw = own * 0.62, /* a father's shirt on a boy, not a balloon: his own shoulders and a hand more (26.12.2026) */ sw = Math.max(own * 1.16, W * 0.135), sy = ny + H * 0.035, soft = (pts: readonly number[], w: number, a = 0.3) => { for (let i = 0; i < 5; i++) { g.strokeStyle = alpha(LOOK.shadow, a / 5); g.lineWidth = w * (1 - i / 5); g.beginPath(); g.moveTo(pts[0]!, pts[1]!); g.quadraticCurveTo(pts[2]!, pts[3]!, pts[4]!, pts[5]!); g.stroke() } }
   const light = (x: number, w: number) => lin(g, x - w, 0, x + w, 0, [[0, alpha(LOOK.shadow, 0.34)], [0.3, alpha(LOOK.white, 0.1)], [0.6, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, 0.46)]])
   g.lineCap = 'round'
   // the body of it: the shoulders dropped, the chest wide, the hem lost behind the table
@@ -169,8 +176,8 @@ export const cuffsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   g.strokeStyle = LOOK.paper; g.lineWidth = 19; g.beginPath(); g.moveTo(nx - nw, ny - H * 0.012); g.quadraticCurveTo(nx, ny + H * 0.045, nx + nw, ny - H * 0.012); g.stroke()
   for (const k of [0, 1] as const) {
     // the sleeve hangs past the hand; every turn brings it up his arm
-    const c = cuffAt(s, k), m = k ? 1 : -1, x = W * (c.x + m * 0.008 * (3 - s.rolls[k])), y = H * (c.y + 0.1 * (1 - s.rolls[k] / CUFFS.per)), ax = nx + m * sw * 0.78, w = W * 0.15
-    const sleeve = () => { g.beginPath(); g.moveTo(ax - m * sw * 0.1, sy - H * 0.012); g.quadraticCurveTo(ax + m * sw * 0.42, sy + H * 0.012, ax + m * sw * 0.52, sy + H * 0.12); g.quadraticCurveTo(x + m * w * 0.66, (sy + H * 0.12 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.44, (sy + H * 0.2 + y) / 2, ax - m * sw * 0.16, sy + H * 0.17); g.closePath() }
+    const c = cuffAt(s, k), m = k ? 1 : -1, x = W * (c.x + m * 0.008 * (3 - s.rolls[k])), y = H * (c.y + 0.1 * (1 - s.rolls[k] / CUFFS.per)), ax = nx + m * sw * 0.8, w = W * 0.125
+    const sleeve = () => { g.beginPath(); g.moveTo(ax - m * sw * 0.1, sy - H * 0.012); g.quadraticCurveTo(ax + m * sw * 0.2, sy + H * 0.008, ax + m * sw * 0.32, sy + H * 0.07); g.quadraticCurveTo(x + m * w * 0.5, (sy + H * 0.05 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.5, (sy + H * 0.26 + y) / 2, ax - m * sw * 0.08, sy + H * 0.13); g.closePath() }
     shade(g, 20, 10, 0.5, -m * 4); sleeve(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); sleeve(); g.clip(); knitted(x - W * 0.2, ny, W * 0.4, H * 0.6)
     g.fillStyle = light(x + m * w * 0.1, w * 0.72); g.fillRect(x - W * 0.3, ny - H * 0.05, W * 0.6, H)
     // the cloth gathers above the cuff, the more he has to spare

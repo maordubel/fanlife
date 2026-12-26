@@ -46,9 +46,9 @@ export function glassOf(c: ArenaCam, aspect: number, p: L3): {x: number; y: numb
 }
 
 /** somebody's head as the lens needs it: the top of it, the chin, and whether he is one of the two or three the picture is about */
-export type Head3 = {crown: L3; chin: L3; own: boolean; /** his face is to the lens */ faces: boolean}
+export type Head3 = {/** the player's own man: the picture is about him first */ he?: boolean; crown: L3; chin: L3; own: boolean; /** his face is to the lens */ faces: boolean}
 /** the free part of the glass over the card, and the most a lens is turned to keep a face in it (parts of the glass) */
-export const FACE_ROOM = {top: 0.05, low: 0.47, side: 0.04, tilt: 0.42, pan: 0.5, big: 0.045, /** how close somebody stands to be with him, in metres, and how much wider a lens may open for the two of them */ beside: 1.35, wide: 1.6, fov: 66} as const
+export const FACE_ROOM = {top: 0.05, low: 0.47, side: 0.04, third: 0.3, tilt: 0.42, pan: 0.5, big: 0.045, /** how close somebody stands to be with him, in metres, and how much wider a lens may open for the two of them */ beside: 1.35, wide: 1.6, fov: 66} as const
 /**
  * The last picture has a face in it, whole (owner, 25.12.2026: the boy with the dog on a lead stood over the card without a
  * head). A film's shot is written for one height and one way of standing; he is six, or forty, and he jumps. So the lens is
@@ -66,7 +66,7 @@ function keepIn(c: ArenaCam, aspect: number, heads: readonly Head3[], big: numbe
   const on = heads.flatMap(h => { const a = glassOf(c, aspect, h.crown), b = glassOf(c, aspect, h.chin); if (!a.front || !b.front) return []
     const top = Math.min(a.y, b.y), low = Math.max(a.y, b.y), tall = low - top, x = (a.x + b.x) / 2, half = tall * 0.42 / aspect
     if (tall < big || x < -0.5 || x > 1.5 || low < -0.4 || top > 1.2) return []
-    return [{top, low, l: x - half, r: x + half, own: h.own, at: h.chin, score: Math.min(tall, 0.2) * (h.own ? 2 : 1) * (h.faces ? 2 : 1) / (1 + 2 * Math.abs(x - 0.5) + Math.abs(top - 0.2))}] }).sort((a, b) => b.score - a.score)
+    return [{top, low, l: x - half, r: x + half, own: h.own, at: h.chin, score: Math.min(tall, 0.2) * (h.own ? 2 : 1) * (h.he ? 1.7 : 1) * (h.faces ? 2 : 1) / (1 + 2 * Math.abs(x - 0.5) + Math.abs(top - 0.2))}] }).sort((a, b) => b.score - a.score)
   const him = on[0]; if (!him) return {dx: 0, dy: 0, k: 1}
   let box = {top: him.top, low: him.low, l: him.l, r: him.r}, k = 1; const most = Math.min(FACE_ROOM.wide, Math.tan((FACE_ROOM.fov * Math.PI) / 360) / Math.tan((c.fov * Math.PI) / 360))
   for (const o of on.slice(1)) { if (!o.own) continue
@@ -76,7 +76,9 @@ function keepIn(c: ArenaCam, aspect: number, heads: readonly Head3[], big: numbe
   // a face at the edge has its shoulder outside: as much air beside him as half a head, when there is that much to give
   const room = Math.max(FACE_ROOM.side, Math.min((him.r - him.l) * 0.6, (1 - (box.r - box.l)) / 2))
   const into = (a: number, b: number, lo: number, hi: number) => (a < lo || b - a > hi - lo ? lo - a : b > hi ? hi - b : 0), hold = (x: number, m: number) => Math.max(-m, Math.min(m, x))
-  return {k, dx: hold(into(box.l, box.r, room, 1 - room), FACE_ROOM.pan), dy: hold(into(box.top, box.low, FACE_ROOM.top, FACE_ROOM.low), FACE_ROOM.tilt)}
+  // and it is a picture of them, not of the wall beside them: the middle of the faces stays off the two outer quarters (he stood half cut at the edge of an empty road, 26.12.2026)
+  const slid = into(box.l, box.r, room, 1 - room), mid = (box.l + box.r) / 2 + slid, dx = mid < FACE_ROOM.third ? slid + FACE_ROOM.third - mid : mid > 1 - FACE_ROOM.third ? slid + 1 - FACE_ROOM.third - mid : slid
+  return {k, dx: hold(dx, FACE_ROOM.pan), dy: hold(into(box.top, box.low, FACE_ROOM.top, FACE_ROOM.low), FACE_ROOM.tilt)}
 }
 /** the same lens, `k` wider, turned so that the whole picture goes over the glass by `dx`, `dy` (parts of it, y down) */
 export function turned(c0: ArenaCam, aspect: number, by: {dx: number; dy: number; k?: number}): ArenaCam {

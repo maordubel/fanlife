@@ -172,7 +172,7 @@ export function createUltras(o: {
     for (const w of s.ways) { more(ways, {u: w.side * 2.95, y: 0, v: w.v}, 1, w.side < 0 ? -Math.PI : 0); if (w.on) { more(spots, {u: w.side * 2.0, y: 0.03, v: w.v}, [2.6, 1, 2.4], 0, 0, TOWN.glow, 0.55) } }
     for (const p of s.safe) { if (alley && Math.abs(p.u) > 1) { more(nooks, {u: Math.sign(p.u) * 2.95, y: 0, v: p.v}, 1, p.u < 0 ? -Math.PI : 0); more(dark, {u: p.u, y: 0.025, v: p.v}, [2.9, 1, 2.7]) }
       if (p.on) { more(marks, {u: p.u, y: 0.04, v: p.v}, 1.5, 0, 0, o.accent, 0.85) } }
-    for (const l of s.lamps) { more(spots, {u: l.u, y: 0.03, v: l.v}, l.r * 2.6, 0, 0, TOWN.lamp, 0.26); more(bulbs, {u: l.u, y: s.set === 'store' ? 2.5 : 3.7, v: l.v}, 0.3, 0, 0, TOWN.lamp, 0.7) }
+    for (const l of s.lamps) { more(spots, {u: l.u, y: 0.03, v: l.v}, l.r * 2.6, 0, 0, TOWN.lamp, 0.26); /* the storeroom has its bulb; over an alley nothing hangs, and seen from above the glow lay in the air by itself (26.12.2026) */ if (s.set === 'store') more(bulbs, {u: l.u, y: 2.5, v: l.v}, 0.3, 0, 0, TOWN.lamp, 0.7) }
     for (const c of s.cones) { col.set(TOWN.lamp).lerp(red, Math.min(1, c.hot * 1.15)); const tint = '#' + col.getHexString(); more(beams, {u: c.at.u, y: 0.05, v: c.at.v}, c.len, c.face, 0, tint, 0.55 + 0.5 * c.hot) }
     for (const r of s.rings) more(rings, {u: r.u, y: 0.045, v: r.v}, r.r * 2.4, 0, 0, o.chalk, 0.75 * Math.max(0, r.k))
     // what is theirs is drawn in nobody's colour; what is his own end's, in his
@@ -207,7 +207,7 @@ export function createUltras(o: {
       if (Math.hypot(r.at.u - f.cam.at.u, r.at.v - f.cam.at.v) < 5.2 && f.cam.at.y < 2.4) return
       bike(r.at, r.face, r.lean * 0.67, r.lost ? 0.6 : 0); more(riders.ride[r.who % 4]!, {...r.at, y: 0.2}, 1, r.face + Math.PI, -r.lean * 0.67, pick(r.who))
       if (r.wait) more(waiting, {...r.at, y: 0.04}, 2, 0, 0, o.accent, 1)
-      if (r.who % 3 === 1) more(flags, {u: r.at.u + Math.sin(r.face) * 0.5, y: 0.75, v: r.at.v - Math.cos(r.face) * 0.5}, 0.8, /* it streams out from the column: straight behind him it was a red stick in the air */ r.face + Math.PI / 2 + (r.at.u > f.hero.at.u ? 0.7 : -0.7) + (f.still ? 0 : 0.16 * Math.sin(f.t * 7 + i)), 0, r.who % 2 ? o.cA : o.cB, 1) })
+      if (r.who % 3 === 1 && /* the one right behind him holds none: his cloth lay over the one you steer (26.12.2026) */ !(Math.abs(r.at.u - f.hero.at.u) < 1.7 && Math.abs(r.at.v - f.hero.at.v) < 3.6)) more(flags, {u: r.at.u + Math.sin(r.face) * 0.5, y: 0.75, v: r.at.v - Math.cos(r.face) * 0.5}, 0.8, /* it streams out from the column: straight behind him it was a red stick in the air */ r.face + Math.PI / 2 + (r.at.u > f.hero.at.u ? 0.7 : -0.7) + (f.still ? 0 : 0.16 * Math.sin(f.t * 7 + i)), 0, r.who % 2 ? o.cA : o.cB, 1) })
     for (const l of s.lights) { more(signals, {...l.at, y: 0.14}, 1.15, l.face); const y = l.red ? 3.68 : 3.04; more(tails, {u: l.at.u, y, v: l.at.v - 0.35}, l.red ? 0.8 : 0.7, l.face, 0, l.red ? red : go, 1.2); more(dim, {...l.at, y: 0.155}, 0.5) }
     for (const t of s.things) { if (t.k === 'car') { more(cars, t.at, 1, t.face); more(dim, {...t.at, y: 0.03}, [2.8, 1, 5.4], t.face) } else if (t.k === 'cart') { more(dim, {...t.at, y: 0.03}, [2, 1, 1.7], t.face); more(marksOf.fruit, t.at, 1.5, t.face) } else { more(dim, {...t.at, y: 0.03}, 1.7, t.face); more(marksOf[t.k], {...t.at, y: 0}, 1.6, t.face); more(beamsC, {...t.at, y: 0.04}, 3, 0, 0, TOWN.lamp, 0.4) } }
     arch.visible = !!s.gate && !!arch.userData.in; if (s.gate) { const c = Math.cos(s.gate.face), n = Math.sin(s.gate.face); arch.position.set(-(s.gate.at.u + n * 6.6), 0.16, s.gate.at.v - c * 6.6); arch.rotation.y = s.gate.face }
@@ -298,7 +298,8 @@ export function createUltras(o: {
     if (!d.stick.visible || !grip(who, side, palmA, axisA)) { d.stick.visible = false; return }
     g.updateWorldMatrix(true, false); if (axisA.y < 0) axisA.negate(); axisB.copy(palmA).add(axisA); g.worldToLocal(palmA); g.worldToLocal(axisB).sub(palmA)
     // from the fist to the middle of the skin
-    axisB.copy(d.skin.position).setY(d.skin.position.y + 0.02).sub(palmA).normalize(); d.stick.quaternion.setFromUnitVectors(UP, axisB); d.stick.position.copy(palmA).addScaledVector(axisB, 0.1)
+    if (palmA.y > d.skin.position.y + 0.55) axisB.set(0, 1, 0.12).normalize() /* a fist in the air holds it up like a fist does (its two heads hung beside his cheeks, 26.12.2026) */
+    else axisB.copy(d.skin.position).setY(d.skin.position.y + 0.02).sub(palmA).normalize(); d.stick.quaternion.setFromUnitVectors(UP, axisB); d.stick.position.copy(palmA).addScaledVector(axisB, 0.1)
   }
   return {
     bench: {film, group, mk, inst, more, clear, sent, piece, part, built, cues, close, shades, glows, pools, drumOf, beat, gBox, gPlane, gFlat, TOWN, crowd, dress, pick},
