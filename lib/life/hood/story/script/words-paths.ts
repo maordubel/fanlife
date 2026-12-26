@@ -212,7 +212,7 @@ export const PATH_WORDS: Record<string, string> = {
     {right: 'Name him correctly', unsure: 'Check the shirt first', leave: 'Leave it'}, 'The reporter wrote your name in his notebook.',
     {rail: '“Number first. Name after.”', reporter: '“Who is it? Quick.”', end: '“Want to try the headset?”'}]),
   ...pw('player-live', ['Live in three', '“Earpiece in. Wait for the gap.”', '“The box. Earpiece.”', '“Let it breathe.”',
-    {'the-gap': 'Wait for a gap', 'the-runner': 'Watch the runner first'}, 'The gap comes. Two beats of silence.',
+    {'the-gap': 'Wait for a gap', 'the-runner': 'Call it from the old box, in fog'}, 'The gap comes. Two beats of silence.',
     {'call-it': 'Call the run', uncertain: 'Say you’re not sure', 'hand-back': 'Hand the mic back'}, 'Ninety seconds on air. Nobody forgets the first.',
     {gap: '“Three, two… you’re on.”', end: '“Not bad. Come back Saturday.”'}]),
   ...pw('player-recording', ['The recording', '“Somebody taped it. Want to hear?”', '“Home. The deck.”', '“It ends just before the result.”',

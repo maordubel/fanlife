@@ -1,5 +1,345 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+### Age 42–45 (2020) · Where each thing came from `noam-where-from`
+
+*Conversation · with Makis (the song collector) · The press desk · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-noam, GX-ARC:pressure, the-worker:lib/life/content/screenplay/scenes.json#R03*
+
+**Open when:** after meeting Makis.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Makis: The word that differs between two versions of a chant.
+- **What changes:** Every song with where it came from. · Your version had a word nobody had written down. · It matters to whoever wrote it.
+- **Playable action:** He chooses: Write the source under every song / Sing him the version you know / “It doesn’t matter which came first.”
+- **Establishing shot:** Wide on The press desk (on Αλεξάνδρας), midday, 14:00, 2020. Slate: on Αλεξάνδρας · midday · 14:00 · 2020.
+- **Blocking:** Makis at The press desk: Gets stuck on which version came first; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The press desk (on Αλεξάνδρας) at 14:00. Medium: Makis and him, a two-shot at the hook. Close: on the turning point (“Write where each thing came from too. So we don’t rewrite it again.”), and on every line the script marks close. Hold on Makis after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Write the source under every song → Makis: “Exactly.” · Sing him the version you know → “One word different. He gasps.” · “It doesn’t matter which came first.” → Makis: “It matters to whoever wrote it.”
+- **Handoff back to gameplay:** the mini-game “The loupe”. Then control returns in the street at The press desk.
+- **Contract (§4):** hook “Write where each thing came from too. So we don’t rewrite it again.” · need: Makis wants: The word that differs between two versions of a chant. · collision “Write where each thing came from too. So we don’t rewrite it again.” · approaches: 3 answers · play: the conversation · complication: Write the source under every song / Sing him the version you know / “It doesn’t matter which came first.” · payoff “Exactly.” · aftermath: Every song with where it came from. · Your version had a word nobody had written down. · It matters to whoever wrote it.
+
+**The scene, word for word**
+
+> **HOOK (stakes):** *Not every answer here is free.*
+
+> **Makis:** *(close)* “Write where each thing came from too. So we don’t rewrite it again.”
+
+**Cliffhanger after it:** Next time: “The bridge between versions”.
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Write the source under every song** `source`
+  > **Makis:** “Exactly.”
+  - **What stays:** “Every song with where it came from.” · later he is greeted: “He shows you a new source he found.”
+  - **Effects:** fondness +2 · trust +2
+  - **Mini-game:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot.
+
+- **Sing him the version you know** `sing`
+  > *One word different. He gasps.*
+  - **What stays:** “Your version had a word nobody had written down.” · later he is greeted: “He asks you to sing it again, every time.”
+  - **Effects:** fondness +2 · trust +1
+
+- **“It doesn’t matter which came first.”** `skip`
+  > **Makis:** “It matters to whoever wrote it.”
+  - **What stays:** “It matters to whoever wrote it.” · later he is greeted: “He looks at you over his glasses.”
+  - **Effects:** fondness -1
+
+### Age 42–45 (2020) · One thing `maya-one-thing`
+
+*Conversation · with Rena (the one who knows who needs help) · Travel hub · played once; a person offers at most one a week*
+
+*Source: GOLD-02:crowd-maya, GX-ARC:pressure, the-worker:lib/life/content/screenplay/scenes.json#Z04*
+
+**Open when:** after meeting Rena.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Rena: To learn not to offer help out loud before the person in front of her.
+- **What changes:** You stayed with someone who didn’t want to be alone. No picture. · One thing you could keep. · Not now. Nothing to explain.
+- **Playable action:** He chooses: Stay with the person who asked for company / Take one small, agreed task / “Not now.”
+- **Establishing shot:** Wide on Travel hub (Alexandras/Soutsou on Αλεξάνδρας), midday, 14:00, 2020. Slate: Alexandras/Soutsou on Αλεξάνδρας · midday · 14:00 · 2020.
+- **Blocking:** Rena at Travel hub: Keeps a note with a spare driver’s number; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Rena and him, a two-shot at the hook. Close: on the turning point (“Being with someone who doesn’t want to be alone.”), and on every line the script marks close. Hold on Rena after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 3 lines, on the last one; leaving is always open.
+- **Outcome reaction:** Stay with the person who asked for company → Rena: “Thank you. No need to take a picture.” · Take one small, agreed task → Rena: “I’ll send only what we agreed.” · “Not now.” → Rena: “That’s fine. There’s nothing to explain.”
+- **Handoff back to gameplay:** the mini-game “The lost child”. Then control returns in the street at Travel hub.
+- **Contract (§4):** hook “We’re coordinating help. I can tell you what’s missing, if that suits you.” · need: Rena wants: To learn not to offer help out loud before the person in front of her. · collision “Being with someone who doesn’t want to be alone.” · approaches: 3 answers · play: the conversation · complication: Stay with the person who asked for company / Take one small, agreed task / “Not now.” · payoff “Thank you. No need to take a picture.” · aftermath: You stayed with someone who didn’t want to be alone. No picture. · One thing you could keep. · Not now. Nothing to explain.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “You stayed with someone who didn’t want to be alone. No picture.” Or: “Not now. Nothing to explain.”*
+
+> **Rena:** “We’re coordinating help. I can tell you what’s missing, if that suits you.”
+> **Marios:** “Tell me one thing.”
+> **Rena:** *(close)* “Being with someone who doesn’t want to be alone.”
+
+**Cliffhanger after it:** Next time: “Who asked for you”.
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Stay with the person who asked for company** `stay`
+  > **Rena:** “Thank you. No need to take a picture.”
+  - **What stays:** “You stayed with someone who didn’t want to be alone. No picture.” · later he is greeted: “She hands you the last sandwich: thank you.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Take one small, agreed task** `task`
+  > **Rena:** “I’ll send only what we agreed.”
+  - **What stays:** “One thing you could keep.” · later he is greeted: “She sends you one task, no more.”
+  - **Effects:** fondness +1 · trust +2
+  - **Mini-game:** “The lost child” (`lost-child`) — Where do both sightings agree?. How: Find the place named in both sightings. Compare the two witness cards below. Only one location is on both. Tap that place once to go there.
+
+- **“Not now.”** `not-now`
+  > **Rena:** “That’s fine. There’s nothing to explain.”
+  - **What stays:** “Not now. Nothing to explain.” · later he is greeted: “She nods, easy.”
+  - **Effects:** trust +1
+
+### Age 42–45 (2020) · On the team, or on the slide `michal-team`
+
+*Conversation · with Katerina (the one who keeps what’s open) · The club office · played once; a person offers at most one a week*
+
+*Source: GOLD-02:michal, GX-ARC:pressure, the-worker:lib/life/content/screenplay/scenes.json#O02*
+
+**Open when:** after meeting Katerina.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Katerina: For a meeting to end with one person who knows what happens tomorrow morning.
+- **What changes:** Written: who decides what. · One small project first. · No team yet. Better to know.
+- **Playable action:** He chooses: Write down who decides what / Start with one small project together / Admit there’s no team yet and stop
+- **Establishing shot:** Wide on The club office (on Π. Κυριάκου), midday, 14:00, 2020. Slate: on Π. Κυριάκου · midday · 14:00 · 2020.
+- **Blocking:** Katerina at The club office: Keeps everything still open on a separate copy; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The club office (on Π. Κυριάκου) at 14:00. Medium: Katerina and him, a two-shot at the hook. Close: on the turning point (“Do you want me on the team, or just my name on the slide? And who dec…”), and on every line the script marks close. Hold on Katerina after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Write down who decides what → Katerina: “Now I know what I agreed to. And what not.” · Start with one small project together → Katerina: “We’ll see how you work. Without me trusting you in advance.” · Admit there’s no team yet and stop → Katerina: “Better you know it now.”
+- **Handoff back to gameplay:** the mini-game “The guarantee”. Then control returns in the street at The club office.
+- **Contract (§4):** hook “Do you want me on the team, or just my name on the slide? And who decides when you’re awa…” · need: Katerina wants: For a meeting to end with one person who knows what happens tomorrow morning. · collision “Do you want me on the team, or just my name on the slide? And who decides when you’re awa…” · approaches: 3 answers · play: the conversation · complication: Write down who decides what / Start with one small project together / Admit there’s no team yet and stop · payoff “Now I know what I agreed to. And what not.” · aftermath: Written: who decides what. · One small project first. · No team yet. Better to know.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *By tonight one of these will be true: “Written: who decides what.” Or: “No team yet. Better to know.”*
+
+> **Katerina:** *(close)* “Do you want me on the team, or just my name on the slide? And who decides when you’re away? Write it down. Before I say yes.”
+
+**Cliffhanger after it:** Next time: “On Monday you still have to open”.
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Write down who decides what** `write`
+  > **Katerina:** “Now I know what I agreed to. And what not.”
+  - **What stays:** “Written: who decides what.” · later he is greeted: “She hands you the agreed page.”
+  - **Effects:** fondness +2 · trust +3
+  - **Mini-game:** “The guarantee” (`guarantee-sign`) — Take the pen. How: Trace along the line or swipe down to decline. Move steadily across the signature line. Keep the pen close to the guide. A downward swipe puts it away.
+
+- **Start with one small project together** `trial`
+  > **Katerina:** “We’ll see how you work. Without me trusting you in advance.”
+  - **What stays:** “One small project first.” · later he is greeted: “She sends you the trial’s results.”
+  - **Effects:** fondness +1 · trust +2
+
+- **Admit there’s no team yet and stop** `stop`
+  > **Katerina:** “Better you know it now.”
+  - **What stays:** “No team yet. Better to know.” · later he is greeted: “She nods: honest.”
+  - **Effects:** fondness +1 · trust +2
+
+### Age 42–45 (2020) · Done today `adam-today`
+
+*Conversation · with Sokratis (the one who wants it done today) · The shop floor · played once; a person offers at most one a week*
+
+*Source: GOLD-02:adam, GX-ARC:pressure, the-worker:lib/life/content/screenplay/scenes.json#O04*
+
+**Open when:** after meeting Sokratis.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
+- **Who wants what:** Sokratis: Small decisions that can be carried out at once.
+- **What changes:** He handled it. You kept your evening. · The evening moved, by agreement. · You did his part. He asked what he’s for.
+- **Playable action:** He chooses: Let him handle the agreed part, keep your evening / Move the evening, by agreement / Do it all yourself, tonight
+- **Establishing shot:** Wide on The shop floor (Πιέτρης on Πανόρμου), midday, 14:00, 2020. Slate: Πιέτρης on Πανόρμου · midday · 14:00 · 2020.
+- **Blocking:** Sokratis at The shop floor: Hates seeing people give an hour to a meeting that comes to nothing; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The shop floor (Πιέτρης on Πανόρμου) at 14:00. Medium: Sokratis and him, a two-shot at the hook. Close: on the turning point (“I’ll handle my part today. Your signature stays at the time we set. U…”), and on every line the script marks close. Hold on Sokratis after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Let him handle the agreed part, keep your evening → Sokratis: “That’s exactly the deal.” · Move the evening, by agreement → “I’m agreeing, not guessing for you.” Tomorrow, written down.” · Do it all yourself, tonight → Sokratis: “Then what am I for?”
+- **Handoff back to gameplay:** the mini-game “The first shift”. Then control returns in the street at The shop floor.
+- **Contract (§4):** hook “I’ll handle my part today. Your signature stays at the time we set. Unless you’d rather I…” · need: Sokratis wants: Small decisions that can be carried out at once. · collision “I’ll handle my part today. Your signature stays at the time we set. Unless you’d rather I…” · approaches: 3 answers · play: the conversation · complication: Let him handle the agreed part, keep your evening / Move the evening, by agreement / Do it all yourself, tonight · payoff “That’s exactly the deal.” · aftermath: He handled it. You kept your evening. · The evening moved, by agreement. · You did his part. He asked what he’s for.
+
+**The scene, word for word**
+
+> **HOOK (two-ways):** *This ends one of two ways. “He handled it. You kept your evening.” Or “You did his part. He asked what he’s for.”*
+
+> **Sokratis:** *(close)* “I’ll handle my part today. Your signature stays at the time we set. Unless you’d rather I guess for you.”
+
+**Cliffhanger after it:** Next time: “You still check”.
+
+**What he can do (3 choices; walking away is always open and loses nothing)**
+
+- **Let him handle the agreed part, keep your evening** `delegate`
+  > **Sokratis:** “That’s exactly the deal.”
+  - **What stays:** “He handled it. You kept your evening.” · later he is greeted: “He reports “done” before you ask.”
+  - **Effects:** fondness +2 · trust +2
+
+- **Move the evening, by agreement** `move`
+  > *“I’m agreeing, not guessing for you.” Tomorrow, written down.*
+  - **What stays:** “The evening moved, by agreement.” · later he is greeted: “He asks if the evening is still on.”
+  - **Effects:** fondness +1 · trust +1
+
+- **Do it all yourself, tonight** `do`
+  > **Sokratis:** “Then what am I for?”
+  - **What stays:** “You did his part. He asked what he’s for.” · later he is greeted: “He waits to be asked now.”
+  - **Effects:** fondness -1 · trust -1
+  - **Mini-game:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand.
+
+### Age 42–48 · Makis — Two versions `cb-crowd-noam`
+
+*First meeting · The song collector · The press desk · there from age 42 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
+- **Who wants what:** Makis: The word that differs between two versions of a chant.
+- **What changes:** Keep room for both versions: fondness 2, trust 1 · Pick the older one: fondness 1, trust 0 · Say it doesn’t matter: fondness -1, trust -1
+- **Playable action:** He chooses: Keep room for both versions / Pick the older one / Say it doesn’t matter
+- **Establishing shot:** Wide on The press desk (on Αλεξάνδρας), midday, 14:00, 2020. Slate: on Αλεξάνδρας · midday · 14:00 · 2020.
+- **Blocking:** Makis at The press desk: Gets stuck on which version came first; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The press desk (on Αλεξάνδρας) at 14:00. Medium: Makis and him, a two-shot at the hook. Close: on the turning point (“Two sheets, one word different. “Which came first? Don’t say it doesn…”). Hold on Makis after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Keep room for both versions → “Two pages in the album. He asks to record the bridge between them on the next trip.” · Pick the older one → “He crosses the newer one out, and then un-crosses it.” · Say it doesn’t matter → “He folds both sheets away.”
+- **Handoff back to gameplay:** Control returns in the street at The press desk; the next person with something for him is marked.
+- **Contract (§4):** hook “Two sheets, one word different. “Which came first? Don’t say it doesn’t matter.”” · need: Makis wants: The word that differs between two versions of a chant. · collision “Two sheets, one word different. “Which came first? Don’t say it doesn’t matter.”” · approaches: 3 answers · play: the conversation · complication: Keep room for both versions / Pick the older one / Say it doesn’t matter · payoff “Two pages in the album. He asks to record the bridge between them on the next trip.” · aftermath: Keep room for both versions: fondness 2, trust 1 · Pick the older one: fondness 1, trust 0 · Say it doesn’t matter: fondness -1, trust -1
+
+- **What he wants today:** The word that differs between two versions of a chant.
+- **His hands:** Gets stuck on which version came first.
+- **Warms to:** Hearing who sang it differently. · **Cools at:** The drummer wants everyone in time; he wants to hear who is off.
+- **Seen before a word:** Makis, two lyric sheets side by side
+
+> Two sheets, one word different. “Which came first? Don’t say it doesn’t matter.”
+
+- **Keep room for both versions** `both` → “Two pages in the album. He asks to record the bridge between them on the next trip.” · fondness +2, trust +1 · later: “He plays you the bridge between the two versions.”
+- **Pick the older one** `first` → “He crosses the newer one out, and then un-crosses it.” · fondness +1, trust +0 · later: “He shows you a third version.”
+- **Say it doesn’t matter** `doesnt` → “He folds both sheets away.” · fondness -1, trust -1 · later: “He hides the sheets when you sit down.”
+
+### Age 42–48 · Rena — How does she get home? `cb-crowd-maya`
+
+*First meeting · The one who knows who needs help · Travel hub · there from age 42 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
+- **Who wants what:** Rena: To learn not to offer help out loud before the person in front of her.
+- **What changes:** Ask how she’s getting home: fondness 2, trust 2 · Help her sort the lifts: fondness 1, trust 1 · Tell her she’s amazing: fondness -1, trust 0
+- **Playable action:** He chooses: Ask how she’s getting home / Help her sort the lifts / Tell her she’s amazing
+- **Establishing shot:** Wide on Travel hub (Alexandras/Soutsou on Αλεξάνδρας), midday, 14:00, 2020. Slate: Alexandras/Soutsou on Αλεξάνδρας · midday · 14:00 · 2020.
+- **Blocking:** Rena at Travel hub: Keeps a note with a spare driver’s number; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Rena and him, a two-shot at the hook. Close: on the turning point (“Who still needs a lift?” The match is over. She sorts everyone’s. No…”). Hold on Rena after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Ask how she’s getting home → “She stops. “Nobody asks that.” She chooses to stay, and it’s her choice.” · Help her sort the lifts → “Faster with two. She still gets home last.” · Tell her she’s amazing → “She smiles the way you smile at a stranger.”
+- **Handoff back to gameplay:** Control returns in the street at Travel hub; the next person with something for him is marked.
+- **Contract (§4):** hook “Who still needs a lift?” The match is over. She sorts everyone’s. Nobody has asked about…” · need: Rena wants: To learn not to offer help out loud before the person in front of her. · collision “Who still needs a lift?” The match is over. She sorts everyone’s. Nobody has asked about…” · approaches: 3 answers · play: the conversation · complication: Ask how she’s getting home / Help her sort the lifts / Tell her she’s amazing · payoff “She stops. “Nobody asks that.” She chooses to stay, and it’s her choice.” · aftermath: Ask how she’s getting home: fondness 2, trust 2 · Help her sort the lifts: fondness 1, trust 1 · Tell her she’s amazing: fondness -1, trust 0
+
+- **What he wants today:** To learn not to offer help out loud before the person in front of her.
+- **His hands:** Keeps a note with a spare driver’s number.
+- **Warms to:** Someone who asks her for something for himself. · **Cools at:** Being praised as if she has no needs.
+- **Seen before a word:** Rena, the spare driver’s number in her hand
+
+> “Who still needs a lift?” The match is over. She sorts everyone’s. Nobody has asked about hers.
+
+- **Ask how she’s getting home** `ask-her` → “She stops. “Nobody asks that.” She chooses to stay, and it’s her choice.” · fondness +2, trust +2 · later: “She asks you for a lift, plainly.”
+- **Help her sort the lifts** `help` → “Faster with two. She still gets home last.” · fondness +1, trust +1 · later: “She hands you half the list.”
+- **Tell her she’s amazing** `praise` → “She smiles the way you smile at a stranger.” · fondness -1, trust +0 · later: “She waves, busy.”
+
+### Age 42–48 · Katerina — The reservation `cb-michal`
+
+*First meeting · The one who keeps what’s open · The club office · there from age 42 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
+- **Who wants what:** Katerina: For a meeting to end with one person who knows what happens tomorrow morning.
+- **What changes:** Record it, even if it’s messy: fondness 2, trust 2 · Keep the summary clean: fondness -1, trust -1 · Ask him to say it himself: fondness 1, trust 1
+- **Playable action:** He chooses: Record it, even if it’s messy / Keep the summary clean / Ask him to say it himself
+- **Establishing shot:** Wide on The club office (on Π. Κυριάκου), midday, 14:00, 2020. Slate: on Π. Κυριάκου · midday · 14:00 · 2020.
+- **Blocking:** Katerina at The club office: Keeps everything still open on a separate copy; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The club office (on Π. Κυριάκου) at 14:00. Medium: Katerina and him, a two-shot at the hook. Close: on the turning point (“A worker has a reservation. It ruins the neat summary. “Do we write i…”). Hold on Katerina after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Record it, even if it’s messy → “The next meeting, he is ready to speak without her.” · Keep the summary clean → “Clean. And wrong, she says, quietly.” · Ask him to say it himself → “He does. Shakily. It’s in the minutes in his words.”
+- **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
+- **Contract (§4):** hook “A worker has a reservation. It ruins the neat summary. “Do we write it down?”” · need: Katerina wants: For a meeting to end with one person who knows what happens tomorrow morning. · collision “A worker has a reservation. It ruins the neat summary. “Do we write it down?”” · approaches: 3 answers · play: the conversation · complication: Record it, even if it’s messy / Keep the summary clean / Ask him to say it himself · payoff “The next meeting, he is ready to speak without her.” · aftermath: Record it, even if it’s messy: fondness 2, trust 2 · Keep the summary clean: fondness -1, trust -1 · Ask him to say it himself: fondness 1, trust 1
+
+- **What he wants today:** For a meeting to end with one person who knows what happens tomorrow morning.
+- **His hands:** Keeps everything still open on a separate copy.
+- **Warms to:** Checking what was actually agreed. · **Cools at:** A source not recorded before something goes out.
+- **Seen before a word:** Katerina, the separate copy
+
+> A worker has a reservation. It ruins the neat summary. “Do we write it down?”
+
+- **Record it, even if it’s messy** `record` → “The next meeting, he is ready to speak without her.” · fondness +2, trust +2 · later: “She hands you her open list.”
+- **Keep the summary clean** `tidy` → “Clean. And wrong, she says, quietly.” · fondness -1, trust -1 · later: “She checks your notes against hers.”
+- **Ask him to say it himself** `ask` → “He does. Shakily. It’s in the minutes in his words.” · fondness +1, trust +1 · later: “She lets you lead the next one.”
+
+### Age 42–48 · Sokratis — A temporary fix `cb-adam`
+
+*First meeting · The one who wants it done today · The shop floor · there from age 42 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
+- **Who wants what:** Sokratis: Small decisions that can be carried out at once.
+- **What changes:** A temporary fix, and a date to review it: fondness 2, trust 2 · Decide now: fondness 0, trust 0 · “We’ll look into it”: fondness -1, trust -1
+- **Playable action:** He chooses: A temporary fix, and a date to review it / Decide now / “We’ll look into it”
+- **Establishing shot:** Wide on The shop floor (Πιέτρης on Πανόρμου), midday, 14:00, 2020. Slate: Πιέτρης on Πανόρμου · midday · 14:00 · 2020.
+- **Blocking:** Sokratis at The shop floor: Hates seeing people give an hour to a meeting that comes to nothing; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The shop floor (Πιέτρης on Πανόρμου) at 14:00. Medium: Sokratis and him, a two-shot at the hook. Close: on the turning point (“We check it, fine. When? Give me a date or give me the decision.”). Hold on Sokratis after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** A temporary fix, and a date to review it → “He comes back on the date, even though the first fix failed.” · Decide now → “Done today. Undone next week.” · “We’ll look into it” → “He sits down, slowly, and says nothing.”
+- **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
+- **Contract (§4):** hook “We check it, fine. When? Give me a date or give me the decision.” · need: Sokratis wants: Small decisions that can be carried out at once. · collision “We check it, fine. When? Give me a date or give me the decision.” · approaches: 3 answers · play: the conversation · complication: A temporary fix, and a date to review it / Decide now / “We’ll look into it” · payoff “He comes back on the date, even though the first fix failed.” · aftermath: A temporary fix, and a date to review it: fondness 2, trust 2 · Decide now: fondness 0, trust 0 · “We’ll look into it”: fondness -1, trust -1
+
+- **What he wants today:** Small decisions that can be carried out at once.
+- **His hands:** Hates seeing people give an hour to a meeting that comes to nothing.
+- **Warms to:** Somebody pointing out an inaccuracy. · **Cools at:** A check that turns into delay with no new date.
+- **Seen before a word:** Sokratis, already standing
+
+> “We check it, fine. When? Give me a date or give me the decision.”
+
+- **A temporary fix, and a date to review it** `date` → “He comes back on the date, even though the first fix failed.” · fondness +2, trust +2 · later: “He arrives on the date, notes in hand.”
+- **Decide now** `now` → “Done today. Undone next week.” · fondness +0, trust +0 · later: “He asks what you decided, not why.”
+- **“We’ll look into it”** `later` → “He sits down, slowly, and says nothing.” · fondness -1, trust -1 · later: “He stands when you come in, ready to go.”
+
+---
+
+## Age 43 · 2021
+
+*Time card: the film “paper-double-knot” (Age [age] · [year] · [town]): 2 shots (match); on screen: “Age [age] · [year] · [town]” · “The last coin out of the bucket.” · “I still check the knot.”; in a life with no child, the chapter’s card alone.*
+
 ### Age 43 (2021) · He invited you to eat `r-dist-s3`
 
 *Road scene · Adult · given by Kostas at Home · any day · 18:10 (sunset)*
@@ -63,6 +403,56 @@
 
 - `story.m.r-dist-s3.aftermath.decline`: “You didn’t go. There’s a plate in his fridge, covered, for tomorrow.”
 - `story.s.r-dist-s3.eat`: “Eat first. Talk later.”
+
+### Age 43 (2021) · Forty Seconds `forty-seconds`
+
+*Small job · Adult · given by Foteini at The ground · any day · 15:00 (afternoon)*
+
+**Open when:** after “The Bucket”; any of: after “Live in three” / the road “Radio commentator” is open / the road “Radio commentator” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A small job of the street.
+- **Who wants what:** Foteini gives it: “They’re all waiting for a voice. Yours.”
+- **What changes:** reputation +1
+- **Playable action:** He plays “Forty seconds of nothing”: Hold. Say nothing. Before it: talk to Foteini.
+- **Establishing shot:** Wide on The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου), afternoon, 15:00, 2021. Slate: Apostolos Nikolaidis Stadium on Π. Κυριάκου · afternoon · 15:00 · 2021.
+- **Blocking:** Foteini at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 15:00. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Forty seconds of nothing” the camera does not move: precision input.
+- **Important prop:** tape
+- **Lighting:** afternoon (15:00): the sun 38° up in the north; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
+- **Outcome reaction:** the aftermath card says what stayed
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
+- **Contract (§4):** hook “They’re all waiting for a voice. Yours.” · need: Foteini asks it · collision none written · approaches: 1 step in the first way · play: Forty seconds of nothing: Hold. Say nothing · complication: none · payoff the aftermath card · aftermath: reputation +1
+
+**The offer**
+
+> **Foteini:** “They’re all waiting for a voice. Yours.”
+
+- If he comes back while it is open — Foteini: “We’re on in a minute.”
+- When it is done — Foteini: “I kept the recording. The label is blank.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Cover the microphone, and say nothing** `say-nothing`
+   1. Talk to Foteini (Home): Foteini: “Red light. Whenever you’re ready.”
+      - **Mini-game opens here:** “Forty seconds of nothing” (`touchline-mic`, silence) — Hold. Say nothing. How: Keep the microphone inside the target. Close your thumb over the microphone and keep it there for forty seconds. If the finger slips, come back at once. If holding is hard, tap once to close and once to open. Scene: A microphone, a red light, and a stand that waits for your voice.
+   - **What this way changes:** reputation +2
+
+2. **Play them the tape from the first year** `the-old-tape`
+   1. Fetch tape at Home — objective: “Get the tape”
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
+   - **What this way changes:** reputation +1
+
+**The one last step every way ends on:** Talk to Foteini (Home): Foteini: “Nobody rang to complain. Nobody hung up.”
+
+**Aftermath**
+
+> At the next match the whole end stood quiet before the first song. Nobody had asked them to.
+
+- **What is true afterwards, whatever he chose:** reputation +1
 
 ---
 
@@ -579,7 +969,7 @@
    1. Go to School (2ο Πειραματικό Γυμνάσιο Αθηνών on Αναστάσιου Τσόχα) — objective: “To the school gate”
    2. Talk to Kostas (The corner): Kostas: “On the four-count. Not like a counter-attack.”
       - **Mini-game on this line:** “The encore” (`encore-beat`) — Press on the line. How: Press as the note hits the line. Hold to its end. Each note has a different length. Start as it meets the line, keep pressing and lift your finger at its tail.
-   - **What this way changes:** the life remembers `script:F26:evening` = gear · leans toward the music life — opens: “Soundcheck” (bio-music), “Two minutes to the encore” (home-encore), “The back row sings late” (crowd-sings-late), “Only a sketch” (r-create-s1)
+   - **What this way changes:** the life remembers `script:F26:evening` = gear · leans toward the music life — opens: “Soundcheck” (bio-music), “Two minutes to the encore” (home-encore), “The back row sings late” (crowd-sings-late), “Only a sketch” (r-create-s1), “The Back Seat” (the-back-seat)
 
 **The turn (told as it happens, after his first step)**
 
@@ -1167,7 +1557,7 @@
 > “At the gate, someone is already doing your old job. It is the boy whose scarf you once tied.”
 
 - **Be in the crowd** `crowd` → the life remembers `script:F26:place` = crowd · Kostas -1 (bond)
-- **Offer a small hand** `help` → the life remembers `script:F26:place` = helped · Kostas +1 (bond) · leans toward the maker life — opens: “The banner room” (bio-maker), “One letter out” (display-one-letter), “One wall” (home-red-wall), “The back row sings late” (crowd-sings-late), “Who holds the edge” (r-ter-s1) and 1 more
+- **Offer a small hand** `help` → the life remembers `script:F26:place` = helped · Kostas +1 (bond) · leans toward the maker life — opens: “The banner room” (bio-maker), “One letter out” (display-one-letter), “One wall” (home-red-wall), “The back row sings late” (crowd-sings-late), “Who holds the edge” (r-ter-s1) and 2 more
 - **Say you’d like to take it up again** `back` → the life remembers `script:F26:place` = reclaim · the life remembers `script:F26:process` = new · reputation +1 · Kostas -1 (bond)
 
 **The last word (on the last step, asked by Kostas)**
@@ -19379,22 +19769,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.tier.clean`: “Clean”
 - `story.act.tier.missed`: “Missed”
 - `story.act.tier.scrappy`: “Scrappy”
-- `story.act.two-minutes.cut.1`: “A hundred on each side”
-- `story.act.two-minutes.cut.1.line`: “Three boys and a tight scarf”
-- `story.act.two-minutes.cut.2`: “And you in the middle”
-- `story.act.two-minutes.cut.2.line`: “You know that row”
-- `story.act.two-minutes.detail`: “Say it with your hand and the man opposite says it back. Slide up for a step, hold for an open palm, slide down for your hat. Hurry, and both sides lean in.”
-- `story.act.two-minutes.detail.line`: “Slide down slowly: your hand goes down, and the hand beside it. Pull, and the scarf snaps tight. When all three are down, hold to sing a line, and see who comes in.”
-- `story.act.two-minutes.story.broke`: “The lamps went out and they all ran. You were asked questions until morning, and your name is on a list for two years.”
-- `story.act.two-minutes.story.home`: “Two hundred people went home. You never told anybody, and there was nobody to tell.”
-- `story.act.two-minutes.story.open`: “The gate opened. One of them stayed on the step, with a lip that had swollen. You sat down beside him.”
-- `story.act.two-minutes.story.stood`: “They stood there until the last whistle. You went in by the other gate.”
-- `story.act.two-minutes.title`: “Two minutes of quiet”
-- `story.act.two-minutes.title.line`: “Three lines”
-- `story.act.two-minutes.touch`: “Up: a step. Hold: stand. Down: hat off”
-- `story.act.two-minutes.touch.line`: “Slide down slowly. Then hold, and sing”
-- `story.act.two-minutes.verb`: “Walk out”
-- `story.act.two-minutes.verb.line`: “Take the end”
 
 ### `story.act3d`
 
@@ -19834,9 +20208,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.shelter-shift`: “Let the dog choose you”
 - `story.act3d.do.stall-shift`: “Sell the board before kick-off”
 - `story.act3d.do.swap-wall`: “Get the missing man off them”
-- `story.act3d.do.two-minutes`: “Get to the middle, and home”
-- `story.act3d.do.two-minutes.line`: “Lower the hands, open the gate”
-- `story.act3d.do.two-minutes.quiet`: “Get to the middle, and home”
 - `story.act3d.face.ctl.brow`: “Brow”
 - `story.act3d.face.ctl.let`: “Let it out”
 - `story.act3d.face.ctl.lids`: “Eyes”
@@ -21231,10 +21602,6 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.turn-and-take.left`: “Somebody else turns them. He doesn’t know what they were holding.”
 - `story.call.act.turn-and-take.no`: “I can’t do this one”
 - `story.call.act.turn-and-take.yes`: “Give me the spanner”
-- `story.call.act.two-minutes.ask`: “Two crowds and nobody in the middle. Will you walk out?”
-- `story.call.act.two-minutes.left`: “You go home the long way round. You hear it from there.”
-- `story.call.act.two-minutes.no`: “Not me”
-- `story.call.act.two-minutes.yes`: “I’ll walk”
 - `story.call.act.who-was-there.ask`: “Where did each one stand? Do you remember?”
 - `story.call.act.who-was-there.left`: “Nobody says. One place in the picture stays a question.”
 - `story.call.act.who-was-there.no`: “Not any more”

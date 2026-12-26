@@ -83,6 +83,9 @@ const PIN: Readonly<Record<string, string>> = {
   // the grown nights (grown-nights.ts): the drummer lent the drum, the gate organiser counts his people, the hall is Efi's, the
   // answer in print is Amit's; his mother sends them off and hears the key; the friend from the service holds the row
   'happy-city': 'keren', 'lent-drum': 'melamed', 'forty-people': 'asaf', 'our-own-wall': 'efi', 'wet-socks': 'efi', 'until-morning': 'amit', 'the-small-lamp': 'rachel', 'one-more-seat': 'yaron', 'count-them-back': 'rachel',
+  // the nights of the twelve lives (lives-nights.ts): his friend carried the tin, and knew; the drummer lends the drum; the page is
+  // Amit's, the bus is Keren's; Dad is the one who looked away; his mother hears the bag; whoever sat beside him at the microphone
+  'a-third-short': 'mate', 'two-minutes': 'melamed', 'one-phone-box': 'amit', 'the-back-seat': 'keren', 'under-the-board': 'mate', 'this-ones-on-me': 'dad', 'bag-under-the-bed': 'rachel', 'forty-seconds': 'crowd-lior', 'seventeen-keys': 'efi',
   'lost-ball': 'rachel', 'pao-wall': 'mate', 'ul08-loud-one': 'rachel', 'md19-morning': 'rachel', 'pao-circle': 'rachel',
   // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own
   // photo, stories, car and first folding chair; the kiosk man closing his own shop; the mother who grounds him

@@ -27,7 +27,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   ...career('JOB02', {open: [...openedBy('JOB02'), 'story:done:train-last-sub'], until: UNTIL.midlife}, [
     ['coach-cones', '1', 31, AMIT, 'pitch', [['eye-level', [get('home', 'bag'), t('mate', 'cones')]], ['kneel', [go('pitch'), t('mate', 'kneel')]]],
       [['low', [sf('JOB02', 'drill', 'eye-level')]], ['fast', [sf('JOB02', 'drill', 'quick')]]], [bond('child')], 'first-touch', 'four-sightlines'],
-    ['coach-rotate', '2', 32, AMIT, 'pitch', [['the-bibs', [get('home', 'cloth'), t('mate', 'bibs')]], ['the-shy-one', [go('pitch'), t('neighbour', 'shy')]]],
+    ['coach-rotate', '2', 32, AMIT, 'pitch', [['the-bibs', [get('home', 'cloth'), t('mate', 'bibs')]], ['the-shy-one', [t('neighbour', 'shy')]]],
       [['fair', [sf('JOB02', 'minutes', 'fair'), bond('child', 2)]], ['best', [sf('JOB02', 'minutes', 'best')]]], [], 'first-touch', 'three-yeses'],
     ['coach-step-back', '3', 33, AMIT, 'pitch', [['the-touchline', [go('pitch'), t('mate', 'step')]], ['say-nothing', [go('corner'), go('pitch')]]],
       [['let-them', [sf('JOB02', 'final', 'theirs'), {rep: 2}]], ['call-it', [sf('JOB02', 'final', 'called')]]], [keep('coach-whistle')], 'first-touch', null],
@@ -41,8 +41,8 @@ export const CAREER_SCENES: readonly PathScene[] = [
   ]),
   /* JOB04 · radio commentator (entry: PLAYER.02, live in three) */
   ...career('JOB04', {first: 'player-live', until: UNTIL.midlife}, [
-    ['radio-clean-channel', '2', 26, NEIGHBOUR, 'ground', [['the-mic', [go('ground'), t('neighbour', 'channel')]], ['the-cable', [get('kiosk', 'battery'), go('ground')]]],
-      [['wait-for-it', [sf('JOB04', 'goal', 'waited')]], ['jump', [sf('JOB04', 'goal', 'early')]]], [], 'radio-dial', 'radio-dial'],
+    ['radio-clean-channel', '2', 26, NEIGHBOUR, 'ground', [['the-mic', [t('neighbour', 'channel')]], ['the-cable', [get('kiosk', 'battery')]]],
+      [['wait-for-it', [sf('JOB04', 'goal', 'waited')]], ['jump', [sf('JOB04', 'goal', 'early')]]], [], 'radio-dial', null],
     ['radio-late-sub', '3', 27, NEIGHBOUR, 'ground', [['the-board', [go('ground'), t('neighbour', 'sub')]], ['the-clock', [go('ground')]]],
       [['correct-it', [sf('JOB04', 'call', 'corrected'), {rep: 1}]], ['let-it-go', [sf('JOB04', 'call', 'uncorrected')]]], [keep('headphones')], 'radio-dial', 'touchline-mic'],
   ]),

@@ -12,7 +12,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
     turn: [['right', [sf('PLAYER.01', 'number', 'right'), ...opens('JOB03', 'JOB04')]], ['unsure', [sf('PLAYER.01', 'number', 'checked'), ...opens('JOB03')]], ['leave', [sf('PLAYER.01', 'number', 'left')]]],
     aftermath: [], acts: {rail: 'spot-the-shirt'}},
   {id: 'player-live', scenes: ['PLAYER.02'], age: 24, giver: NEIGHBOUR, place: 'ground', after: 'player-no-bench', until: UNTIL.thirties, mood: 'fast', verbs: ['radio-dial'],
-    ways: [['the-gap', [go('ground'), t('neighbour', 'gap')]], ['the-runner', [go('pitch'), go('ground')]]],
+    ways: [['the-gap', [go('ground'), t('neighbour', 'gap')]], ['the-runner', [go('pitch')]]],
     turn: [['call-it', [sf('PLAYER.02', 'mic', 'called'), ...opens('JOB04')]], ['uncertain', [sf('PLAYER.02', 'mic', 'honest'), {rep: 1}]], ['hand-back', [sf('PLAYER.02', 'mic', 'cameo')]]],
     aftermath: [keep('press-pass')]},
   {id: 'player-recording', scenes: ['PLAYER.03'], age: 25, giver: DAD, place: 'home', after: 'player-live', until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
@@ -68,7 +68,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
     turn: [['key', [sf('CIVIC.01', 'campaign', 'key'), ...opens('JOB19')]], ['dissent', [sf('CIVIC.01', 'campaign', 'dissent'), ...opens('T19', 'JOB14')]], ['leave', [sf('CIVIC.01', 'campaign', 'left')]]],
     aftermath: [keep('leaflet')], acts: {duties: 'leaflet-ledger'}},
   {id: 'civic-their-money', scenes: ['CIVIC.02'], age: 42, giver: NEIGHBOUR, place: 'school', after: 'civic-leaflet', until: UNTIL.life, mood: 'slow', verbs: ['kit-detective'],
-    ways: [['three-cards', [go('school'), t('neighbour', 'cards')]], ['ask-the-lead', [t('mate', 'lead'), go('school')]]],
+    ways: [['three-cards', [go('school'), t('neighbour', 'cards')]], ['ask-the-lead', [t('mate', 'lead')]]],
     turn: [['travel-cover', [sf('CIVIC.02', 'budget', 'travel-cover')]], ['kit-travel', [sf('CIVIC.02', 'budget', 'kit-travel'), {money: -2}]], ['cover-kit', [sf('CIVIC.02', 'budget', 'cover-kit'), sf('CIVIC.02', 'breach')]], ['decline', [sf('CIVIC.02', 'budget', 'declined'), ...opens('JOB14')]]],
     aftermath: [...opens('JOB20')], acts: {cards: 'ticket-desk'}},
 
