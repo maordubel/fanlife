@@ -7,7 +7,7 @@
 
 .hint { position: absolute; z-index: 45; inset-inline: 158px 14px; inset-block-end: calc(46px + var(--lg-safe-b, 0px)); min-block-size: 56px; display: grid; align-content: center; justify-items: start; gap: 2px; margin: 0; color: var(--lg-cream); font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--fs-6); line-height: var(--lh-3); text-align: start; text-wrap: balance; text-shadow: 0 0 3px color-mix(in srgb, var(--life-scene-black) 90%, transparent), 0 2px 14px color-mix(in srgb, var(--life-scene-black) 95%, transparent); pointer-events: none; animation: pop .5s var(--e-out) both; }
 .hint[data-hand='left'] { inset-inline: 14px 158px; justify-items: end; }
-.hint[data-step='talk'] { inset-block-end: calc(150px + var(--lg-safe-b, 0px)); }
+.hint[data-step='talk'], .hint[data-step='coach'] { inset-block-end: calc(150px + var(--lg-safe-b, 0px)); }
 @keyframes pop { from { transform: translateX(-10px); opacity: 0 } to { transform: none; opacity: 1 } }
 @media (min-width: 900px) { .hint { inset-inline: 0; justify-items: center; text-align: center; font-size: var(--fs-8); inset-block-end: 96px; } }
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
