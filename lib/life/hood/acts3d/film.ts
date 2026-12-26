@@ -362,7 +362,7 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   // the caps: a fist closing over all of them, from the ground; or an empty bit of paving before a wall
   if (s.kind === 'caps') return good ? [shot(7, [v3(0.6, 0.9, -1.8), v3(0.1, 0.95, 0), 54], /* (this side of the yard's low wall: from behind it the wall was the picture) */ [v3(0.25, 1.2, -2.2), v3(0.08, 0.95, 0), 62])] : [shot(8, [v3(0.5, 0.9, 1.0), v3(0, 0.05, CAPS.wallV - 0.3), 46], [v3(0.9, 1.7, 0.1), v3(0, 0.05, CAPS.wallV - 0.4), 50])]
   // the yard: they run back together, the jackets behind them; or he walks away from it alone
-  if (s.kind === 'moves') return good ? [shot(8, [at(1.3, 1.1, -3.2), at(0.1, 1.0, 0), 48], [at(-0.2, 1.6, -4.9), at(0.32, 1.0, 0.3), 52])] : [shot(8, [at(-1.2, 1.7, -2.6), at(0, 1.1, 3), 46], [at(-1.8, 3.0, -5.4), at(0, 0.8, 4), 50])]
+  if (s.kind === 'moves') return good ? [shot(8, [at(0.9, 1.1, -3.2), at(-0.1, 1.0, 0), 48], [at(0.1, 1.6, -4.9), at(-0.2, 1.0, 0.3), 52])] : [shot(8, [at(-1.2, 1.7, -2.6), at(0, 1.1, 3), 46], [at(-1.8, 3.0, -5.4), at(0, 0.8, 4), 50])]
   // the street: round in front of him when he made it (his face is the picture), away from his back when he did not
   return good
     ? [shot(7, [at(1.9, 1.05, 3.1), at(0, 1.4, 0), 46], [at(-0.6, 1.3, 3.7), at(0, 1.4, 0), 44])]
