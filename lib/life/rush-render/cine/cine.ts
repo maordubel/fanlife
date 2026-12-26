@@ -5,6 +5,7 @@
  * friend. `frame(t)` reads the film at second t (`hood/cine/timeline.ts`) and draws it; seeking is free, so a test or
  * a contact sheet can ask any second.
  */
+import {clubCloth} from '../colour'
 import {createCloths} from '../../../kit/worn/cloth'
 import type {Print} from '../../../kit/worn/paint'
 import type {WornKit} from '../../../kit/worn/record'
@@ -22,6 +23,8 @@ import {wearerOf} from '../../wardrobe/pick'
 import {loadKitBook} from '../../../kit/worn/book'
 import {seedOf} from '@/lib/life/hood/streetWear'
 import {lookFor} from '@/lib/life/hood/looks'
+import {picturesHere} from '../human/pictures'
+import {storyLook} from '../human/storyLook'
 import {decadeOfYear} from '@/lib/life/prices'
 import {groundSpec} from '@/lib/life/hood/cine/place'
 import {frameAt, type Frame, type ActorNow} from '@/lib/life/hood/cine/timeline'
@@ -86,7 +89,7 @@ export function createCine(o: CineOpts): CineView {
   const ms = cineMatch(film)
 
   /* the film's own people: the troupe's skinned bodies, dressed in their looks */
-  const troupe: Troupe = createTroupe({max: 8, lite, year: () => o.year})
+  const troupe: Troupe = createTroupe({max: 8, lite, ownFaces: true, year: () => o.year, cloth: hx => clubCloth(hx, o.colours.p, o.banned ?? (() => false))})
   scene.add(troupe.shadows)
   const fallback = (top: string, child: boolean, scale: number) => () => makeFigure({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'}, keep(kitTexture({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'})), {child, scale, noBlob: true})
   const scarf = {p: o.colours.p, s: o.colours.s}
@@ -120,11 +123,10 @@ export function createCine(o: CineOpts): CineView {
   const looks = lookIndex().then((ix: LookRow[]) => {
     for (const row of film.cast) {
       const f = people.get(row.id); if (!f) continue
-      const role = row.role === 'hero' ? (row.age < 19 ? 'hero' : null) : row.role === 'father' ? 'father' : row.role === 'friend' ? 'friend' : null
+      const role = row.role === 'hero' ? 'hero' : row.role === 'father' ? 'father' : row.role === 'friend' ? 'friend' : null
       if (!role) continue
-      // Ofir from thirteen is dressed by his own sets, as in the street
-      if (outfits && row.role === 'friend' && row.age >= 13) continue
-      const look = lookFor(ix, {role, club: o.club, decade, age: row.age})
+      // Ofir grows up as Ofir, as in the street
+      const look = (role === 'friend' ? storyLook('mate', row.age, o.club, ix) : null) ?? lookFor(ix, {role, club: o.club, decade, age: row.age})
       if (look) troupe.wear(f, look)
     }
   }).catch(() => undefined)
@@ -184,6 +186,7 @@ export function createCine(o: CineOpts): CineView {
   const ready = Promise.all([crowd.ready, looks, shirts])
     // no film opens on the plain figure that stands in for a body still on its way; a body that never comes does not hold it
     .then(() => Promise.race([troupe.dressing(), new Promise<void>(r => setTimeout(r, 4000))]))
+    .then(() => picturesHere(4000))
   function frame(t: number, dt: number, draw = true): Frame {
     const f = frameAt(film, ms, t, prevShot); prevShot = f.shot
     setLight(f.light)

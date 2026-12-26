@@ -6,9 +6,9 @@ type Lead = {shape:Shape; iris:string; curl:number; part:number; mien:Mien; crea
 const face=(shape:Shape,iris:string,curl:number,part:number,mien:Mien,crease=0):Lead=>
   ({shape,iris,curl,part,mien,crease})
 export const leads:Record<string,Lead>={
-  pogi:face([.19,-.12,.18,.17,.12,-.18],'#57341f',.184,-.055,'eager'),
+  pogi:face([.19,-.12,.18,.17,.12,-.18],'#3b2415',.184,-.055,'eager'),
   kobi:face([-.24,.28,-.16,.27,-.11,-.19],'#51321f',.119,.09,'wry',.09),
-  rachel:face([.13,-.09,.12,-.13,.14,-.27],'#452e20',.135,-.12,'kind',.052),
+  rachel:face([.13,-.09,.12,-.13,.14,-.27],'#35221a',.02,0,'kind',.052),
   kiosk:face([.38,-.16,-.21,.34,.12,.08],'#573e2b',.046,.01,'warm',.16),
   ofir:face([.14,.21,-.13,.08,-.08,.31],'#39271c',.024,0,'dry'),
   amit:face([-.22,.13,.23,-.16,.09,-.32],'#4e2e16',.083,.12,'shy'),

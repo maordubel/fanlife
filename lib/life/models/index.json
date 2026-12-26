@@ -3852,7 +3852,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/human/hairline.ts"
    ]
   },
   {
@@ -4246,6 +4247,7 @@
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
     "lib/life/hood/looks.ts",
+    "lib/life/rush-render/human/hairline.ts",
     "lib/life/rush-render/human/motion.ts",
     "lib/life/rush-render/human/portrait.ts"
    ]

@@ -100,12 +100,12 @@ describe('LIFE · the hood is THE WORKER\'s cast, on every club (lib/life/hood/c
       expect(HOOD_CAST.neighbour.sex).toBe('f')
     }
   })
-  it('the asset pipeline\'s canon looks: the hood\'s friend on THE WORKER\'s club is Ofir, and nobody else gets a canon look', () => {
+  it('the asset pipeline\'s canon looks: the hood\'s friend is Ofir, at every club (owner, 25.12.2026)', () => {
     const index = (JSON.parse(readFileSync('public/life/assets/manifest.json', 'utf8')) as {looks: {index: LookPick[]}}).looks.index
     for (const who of CAST_WHO) { const c = HOOD_CAST[who].canonLook; if (c) expect(index.some(r => r.id === c), c).toBe(true) }
     expect(lookFor(index, {role: 'friend', club: WORKER_CLUB, decade: '80s'})?.id).toBe('hta-ofir')
     expect(lookFor(index, {role: 'father', club: WORKER_CLUB, decade: '80s'})?.id).toBe('hta-kobi')
-    expect(lookFor(index, {role: 'friend', club: 'olympiacos', decade: '80s'})?.family).toBe('universal')
+    expect(lookFor(index, {role: 'friend', club: 'olympiacos', decade: '80s'})?.id).toBe('hta-ofir')
   })
   it('the neighbour slot is Ilan until 1999 and Batya from 2000 (the owner\'s directors\' book), one person id', () => {
     expect(castWhoAt('neighbour', 1986)).toBe('ilan'); expect(castWhoAt('neighbour', 1999)).toBe('ilan'); expect(castWhoAt('neighbour', 2000)).toBe('neighbour')

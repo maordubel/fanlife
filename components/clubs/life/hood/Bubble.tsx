@@ -7,33 +7,35 @@ import {balloon, TAIL} from '@/lib/life/hood/speech/balloon'
 import type {Said} from '@/lib/life/hood/saidThing'
 import {groupsOf, landsAt, wordsOf, type Voice} from '@/lib/life/hood/speech/speech'
 import {KeepObject} from './KeepObject'
+import {Portrait} from './Portrait'
 import css from './talk.module.css'
 
 export type Ink = 'hero' | 'side' | 'other'
-type P = {id: string; text: string; voice: Voice; ink: Ink; name?: string | null; face?: string | null; /** the thing the line names, shown beside its words and never described by them */ thing?: Said | null; year?: number | null; loud?: number; cut?: boolean; root: (el: HTMLDivElement | null) => void; tail: (el: SVGSVGElement | null) => void}
+type P = {id: string; text: string; voice: Voice; ink: Ink; name?: string | null; face?: string | null; /** his picture on the edge of his words while he is in the picture himself (owner: every person's balloon has his portrait) */ mug?: string | null; /** the thing the line names, shown beside its words and never described by them */ thing?: Said | null; year?: number | null; loud?: number; cut?: boolean; root: (el: HTMLDivElement | null) => void; tail: (el: SVGSVGElement | null) => void}
 
-export const Bubble = memo(function Bubble({id, text, voice, ink, name, face, thing, year, loud, cut, root, tail}: P) {
+export const Bubble = memo(function Bubble({id, text, voice, ink, name, face, mug, thing, year, loud, cut, root, tail}: P) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({w: 0, h: 0})
   const groups = useMemo(() => groupsOf(text), [text]), seed = useMemo(() => [...id].reduce((a, c) => a + c.charCodeAt(0), 7) % 97, [id])
   useLayoutEffect(() => {
     const read = () => { const el = box.current; if (el) setSize(s => (s.w === el.offsetWidth && s.h === el.offsetHeight ? s : {w: el.offsetWidth, h: el.offsetHeight})) }
     read(); let live = true; void document.fonts?.ready.then(() => { if (live) read() })
     return () => { live = false }
-  }, [text, name, face, thing])
+  }, [text, name, face, mug, thing])
   const lands = useMemo(() => landsAt(groups), [groups])
   const words = groups.map((g, i) => <span key={i} className={css.group} style={{'--g': i, '--at': lands[i] + 'ms'} as CSSProperties}>{g.map((w, k) => <span key={k}><span className={css.word}>{w.map((p, j) => p.hard ? <b key={j}>{p.t}</b> : <span key={j}>{p.t}</span>)}</span>{' '}</span>)}</span>)
   if (voice === 'chant') return <div ref={root} className={css.chant} data-loud={loud ?? 2} data-beat={id} aria-hidden="true"><p style={{direction: lineDir(text)}}>{words}</p></div>
   const d = size.w ? balloon(voice, size.w, size.h, seed) : '', t = voice === 'aside' || voice === 'thought' ? null : TAIL[voice]
   return (
-    <div ref={root} className={css.bubble} data-voice={voice} data-ink={ink} data-cut={cut} data-beat={id} data-docked={!!face} data-short={wordsOf(text) <= 2} aria-hidden="true" style={{'--last': (lands.at(-1) ?? 0) + 95 + 'ms'} as CSSProperties}>
+    <div ref={root} className={css.bubble} data-voice={voice} data-ink={ink} data-cut={cut} data-beat={id} data-docked={!!face} data-mug={!!mug && !face} data-short={wordsOf(text) <= 2} aria-hidden="true" style={{'--last': (lands.at(-1) ?? 0) + 95 + 'ms'} as CSSProperties}>
       <div className={css.pop}>
-        {face && <span className={css.face}><img src={face} alt="" decoding="async" /></span>}
+        {face && <span className={css.face}><Portrait src={face} /></span>}
         <div ref={box} className={css.words} data-thing={!!thing}>
         {d && voice !== 'aside' && <svg className={css.shape} width={size.w} height={size.h} focusable="false"><path className={css.fill} d={d} /><path className={css.edge} d={d} /></svg>}
         {/* the tail over the body: its fill opens the body's edge, its own edge is an open line, so one outline runs round both */}
         {voice !== 'aside' && !face && <svg ref={tail} className={css.tail} width="1" height="1" focusable="false">
           {voice === 'thought' ? <g><circle className={css.fill} cx="0" cy="26" r="6.5" /><circle className={css.fill} cx="2" cy="58" r="4.2" /><circle className={css.fill} cx="0" cy="86" r="2.8" /></g> : <><path className={css.fill} d={t! + 'Z'} /><path className={css.edge} d={t!} /></>}
         </svg>}
+          {mug && !face && <span className={css.mug}><Portrait src={mug} /></span>}
           {name && <span className={css.name}>{name}</span>}
           <p style={{direction: lineDir(text)}}>{words}</p>
           {thing && <span className={css.prop}><KeepObject art={thing.art} id={thing.id} size="s" year={year} /></span>}

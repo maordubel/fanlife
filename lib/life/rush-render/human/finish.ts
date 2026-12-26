@@ -37,11 +37,15 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         float pupilAA = clamp(.5 * fwidth(radius), .014, .045);
         float pupil = 1.0 - smoothstep(.078 - pupilAA, .078 + pupilAA, radius);
         float limbus = smoothstep(.143,.19,radius);
-        vec3 pigment = clamp(diffuseColor.rgb * .63 + vec3(.103,.061,.038), vec3(.03), vec3(.29,.215,.16));
+        // the colour of his eyes is his, whatever colour the kit's own picture of an eye is
+        vec3 seen = diffuseColor.rgb; seen = mix(seen, diffuse * dot(seen, vec3(.33)) / max(.001, dot(diffuse, vec3(.33))), 1.0 - step(.98, min(diffuse.r, min(diffuse.g, diffuse.b))));
+        vec3 pigment = clamp(seen * .5 + vec3(.042,.022,.013), vec3(.03), vec3(.29,.215,.16));
         pigment *= (1.0 - .64 * limbus) * (1.01 - vIris.y * 1.55 + .073*spokes);
         vec3 sclera = mix(diffuseColor.rgb,vec3(.56,.525,.49),.72);
         diffuseColor.rgb = mix(sclera, mix(pigment,vec3(.009,.006,.005),pupil),iris);
         diffuseColor.rgb *= 1.0 - .44 * smoothstep(.018,.19,vIris.y);
+      `).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        totalEmissiveRadiance = mix(totalEmissiveRadiance, diffuseColor.rgb * dot(emissive, vec3(.33)), iris); // nor does the kit's picture glow through it
       `).replace('#include <opaque_fragment>', `
         float glintWidth = clamp(.5 * fwidth(vIris.x), .012, .05);
         float catchlight = (1.0 - smoothstep(max(0., .02 - glintWidth), .02 + glintWidth, length(vIris - vec2(.061,.076)))) * (.032 / (.02 + glintWidth));

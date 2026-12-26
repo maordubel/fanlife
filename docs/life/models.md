@@ -28,7 +28,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-father-10s` | father | 2010–2019 | every club | 34510 | 1834 |  | looks |
 | `assets/cast/look-father-20s` | father | 2020– | every club | 30908 | 1446 |  | looks |
 | `assets/cast/look-father-90s` | father | 1990–1999 | every club | 29586 | 1546 |  | looks |
-| `assets/cast/look-friend` | friend | any | every club | 25366 | 1458 |  | looks |
+| `assets/cast/look-friend` | friend | any | every club | 25366 | 1458 |  | looks, hairline |
 | `assets/cast/look-hero-12` | hero | any | every club | 34880 | 1654 |  | looks |
 | `assets/cast/look-hero-12-00s` | hero | 2000–2009 | every club | 37404 | 1756 |  | looks |
 | `assets/cast/look-hero-12-10s` | hero | 2010–2019 | every club | 34058 | 1696 |  | looks |
@@ -42,7 +42,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-hta-kiosk` | kiosk | any | hapoel-tel-aviv | 41160 | 2112 |  | looks, human, motion +1 |
 | `assets/cast/look-hta-kobi` | kobi | any | hapoel-tel-aviv | 31340 | 1452 |  | looks, human, motion +1 |
 | `assets/cast/look-hta-neighbour` | neighbour | any | hapoel-tel-aviv | 39414 | 1739 |  | looks, human, kit +2 |
-| `assets/cast/look-hta-ofir` | ofir | any | hapoel-tel-aviv | 26160 | 1489 |  | looks, motion, portrait |
+| `assets/cast/look-hta-ofir` | ofir | any | hapoel-tel-aviv | 26160 | 1489 |  | looks, hairline, motion +1 |
 | `assets/cast/look-hta-pogi-12` | pogi, hero | any | hapoel-tel-aviv | 36132 | 1737 |  | looks |
 | `assets/cast/look-hta-pogi-15` | pogi, hero | any | hapoel-tel-aviv | 36104 | 1727 |  | looks |
 | `assets/cast/look-hta-pogi-18` | pogi, hero | any | hapoel-tel-aviv | 36424 | 1735 |  | looks, portrait |

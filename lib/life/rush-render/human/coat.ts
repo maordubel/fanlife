@@ -143,16 +143,18 @@ vec3 coLeg(vec4 c, float cut) {
   o = mix(o, o * .55, clamp(seam, 0., 1.) * .7); return mix(o, min(o * 1.5 + .06, vec3(.9)), clamp(hi, 0., 1.) * .6);
 }
 `
-type Cut = {kind: 'top'; cut: TopCut; a: string; b: string; c: string; /** the vest's number */ no?: number; neck: number; /** the store's picture over it (life/store/prints.ts) */ print?: {body: THREE.Texture; arm: THREE.Texture}; /** under a skirt: the top gives way to it below this height (metres of a grown man, from its hem) */ under?: number; /** its own sleeve ends here (0 … 1 of the arm): a longer one is worn over it; under zero: only the sleeve is there, from this far down */ arm?: number} | {kind: 'leg'; cut: BottomCut; a: string; b: string; /** shorts end here (metres of a grown man, from the sole) */ knee: number; /** the shirt's hem falls from here (his hip) */ hip?: number; /** under a loose shirt: the trousers end here, so their waist never comes through it */ waist?: number}
+type Cut = {kind: 'top'; /** worn under the jacket */ inside?: boolean; cut: TopCut; a: string; b: string; c: string; /** the vest's number */ no?: number; neck: number; /** the store's picture over it (life/store/prints.ts) */ print?: {body: THREE.Texture; arm: THREE.Texture}; /** under a skirt: the top gives way to it below this height (metres of a grown man, from its hem) */ under?: number; /** its own sleeve ends here (0 … 1 of the arm): a longer one is worn over it; under zero: only the sleeve is there, from this far down */ arm?: number} | {kind: 'leg'; cut: BottomCut; a: string; b: string; /** shorts end here (metres of a grown man, from the sole) */ knee: number; /** the shirt's hem falls from here (his hip) */ hip?: number; /** under a loose shirt: the trousers end here, so their waist never comes through it */ waist?: number}
 /** what gives way where two garments meet: the trousers under a hem, a blouse under a skirt. It is drawn that far behind where it
  *  stands, so in no stride does the cloth beneath come through the cloth over it and tear its edge */
 const BEHIND = 0.04
+/** and the shirt under an open jacket: a hair behind where it lies, or its white shows through the shoulders in patches */
+const INSIDE = 0.009
 /** the cut goes on a material: the asset's own shading stays under it as folds, its own colour does not */
 export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
   const soft = (hex: string) => { const k = new THREE.Color(hex); k.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); return k }
   const u = {coA: {value: soft(c.a)}, coB: {value: soft(c.b)}, coC: {value: soft(c.kind === 'top' ? c.c : c.b)}, coP: {value: c.kind === 'top' ? new THREE.Vector4(TOP_CUTS.indexOf(c.cut), c.neck, (c.no ?? 0) / 100, c.arm ?? 0) : new THREE.Vector4(BOTTOM_CUTS.indexOf(c.cut), c.waist ?? 0, 1, c.knee)}}
   // the height the other garment ends at, and which side of it gives way (trousers above, a blouse below)
-  const over = c.kind === 'leg' ? c.hip : c.under, give = {value: new THREE.Vector3(over ?? 0, over === undefined ? 0 : c.kind === 'leg' ? 1 : -1, BEHIND)}
+  const over = c.kind === 'leg' ? c.hip : c.under, inside = c.kind === 'top' && !!c.inside && over === undefined, give = {value: inside ? new THREE.Vector3(99, -1, INSIDE) : new THREE.Vector3(over ?? 0, over === undefined ? 0 : c.kind === 'leg' ? 1 : -1, BEHIND)}
   const print = c.kind === 'top' ? c.print : undefined
   Object.assign(u, {coG: give}, print ? {coBody: {value: print.body}, coArm: {value: print.arm}} : {})
   const base = m.onBeforeCompile, key = m.customProgramCacheKey()

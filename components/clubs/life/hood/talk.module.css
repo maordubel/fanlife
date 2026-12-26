@@ -45,10 +45,16 @@
 .words[data-thing='true'] { max-inline-size: min(18rem, 78vw); } .bubble[data-docked='true'] .words[data-thing='true'] { max-inline-size: min(16rem, 62vw); }
 .words[data-thing='true'] .prop { inline-size: 58px; }
 .bubble[data-ink='hero'] .prop { padding: 3px; border-radius: var(--r-2); background: var(--lg-paper); } .bubble:is([data-voice='radio'], [data-voice='phone']) .prop { padding: 0; background: none; }
-/* a voice from outside the picture: his face at the edge he is on */
-.face { position: relative; flex: none; z-index: 1; order: -1; inline-size: 66px; block-size: 80px; margin-inline-end: 8px; overflow: hidden; border-radius: var(--r-4); background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 80%, var(--lg-ink))); outline: 2.5px solid var(--edge); }
+/* a voice from outside the picture: his photograph at the edge he is on, on a strip of the club's own cloth */
+.face { position: relative; flex: none; z-index: 1; order: -1; inline-size: 78px; block-size: 98px; margin-inline-end: 8px; overflow: hidden; border-radius: var(--r-4); border-block-end: 5px solid var(--lg-club, var(--edge)); box-shadow: var(--sh-lift); background: linear-gradient(to bottom, var(--lg-paper), color-mix(in srgb, var(--lg-paper) 80%, var(--lg-ink))); outline: 2.5px solid var(--edge); }
 .face img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 12%; }
 .bubble[data-docked='true'] .words { max-inline-size: min(14rem, 56vw); }
+/* he stands in the picture: a small round one of him rides on the edge of his own words */
+.mug { position: absolute; inset-block-start: 50%; inset-inline-start: -9px; z-index: 1; inline-size: 54px; block-size: 54px; margin-block-start: -27px; overflow: hidden; border-radius: var(--r-pill); background: var(--lg-paper); outline: 2.5px solid var(--edge); box-shadow: var(--sh-lift); }
+.mug > * { transform: scale(1.5); transform-origin: 50% 46%; }
+.bubble[data-mug='true'] .words { padding-inline-start: 55px; min-block-size: 58px; max-inline-size: min(18rem, 74vw); }
+.bubble[data-mug='true'] .name { inset-inline-start: 42px; }
+.bubble[data-mug='true'][data-voice='shout'] .words { padding-inline-start: 62px; }
 /* cut off by the next one: knocked aside, still half there */
 .bubble[data-cut='true'] .pop { animation: knock .2s var(--e-out) both; }
 

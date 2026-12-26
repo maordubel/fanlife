@@ -4,6 +4,7 @@
  * It dresses him through the same troupe and the same shirt module as the street, so what
  * is seen here is what is worn there.
  */
+import {clubCloth} from './colour'
 import * as THREE from 'three'
 import {makeFigure} from './figure'
 import {heroBody} from './human/age'
@@ -26,12 +27,12 @@ export function createFitting(o: FitOptions) {
   Object.assign(key.shadow.camera, {left: -1.5, right: 1.5, top: 2, bottom: -1, near: 0.5, far: 12}); scene.add(hemi, key, key.target)
   const cam = new THREE.PerspectiveCamera(24, o.width / o.height, 0.05, 60)
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({color: '#6f6c69', roughness: 0.95})); floor.receiveShadow = true; scene.add(floor)
-  const troupe = createTroupe({max: 4, lite: !!o.lite, year: () => 1995, streetLight: true})
+  const troupe = createTroupe({max: 4, lite: !!o.lite, year: () => 1995, streetLight: true, ...(o.scarf ? {cloth: (hx: string) => clubCloth(hx, o.scarf!.p, () => false)} : {})})
   scene.add(troupe.shadows, troupe.far)
   const cloths = createCloths({lite: !!o.lite})
   const cloth = {primary: '#888888', secondary: '#ffffff', trim: '#ffffff', pattern: 'plain' as const}
   let fig: THREE.Object3D | null = null, t = 0, wide = false
-  const lookFor = (age: number) => o.club === 'hapoel-tel-aviv' ? 'look-hta-pogi-' + (age < 9 ? '8' : age < 13 ? '12' : age < 18 ? '15' : age < 19 ? '18' : 'adult') : 'look-hero-' + (age < 9 ? '6' : age < 13 ? '12' : '15')
+  const lookFor = (age: number) => 'look-hta-pogi-' + (age < 9 ? '8' : age < 13 ? '12' : age < 18 ? '15' : age < 19 ? '18' : 'adult')
   /** put him on the stand at an age, in a shirt; resolves when his body and his look are on */
   async function dress(age: number, k: WornKit | null) {
     const b = heroBody(age); await loadChar(b.cast)

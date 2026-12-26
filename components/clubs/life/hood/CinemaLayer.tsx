@@ -12,6 +12,7 @@ import {useHoldLane} from './card/bus'
 import css from './cinema.module.css'
 import {voicePlay, voiceStop} from '../voicePipe'
 import {CUT_CUE, cutMs, GATE, GATE_BEATS, gateWords, VOICE_MANIFEST, voiceUrl, type CinemaCut} from '@/lib/life/hood/cinema'
+import {Portrait} from './Portrait'
 
 export type CinemaHandle = {
   /** queue a cut (null is ignored) */
@@ -195,5 +196,5 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
 function HeadFace({src, initial}: {src?: string | null; initial: string}) {
   const [bad, setBad] = useState(false)
   if (!src || bad) return <span className={css.cnFace} aria-hidden="true">{initial}</span>
-  return <img src={src} alt="" decoding="async" onError={() => setBad(true)} />
+  return <span className={css.cnFace} data-pic=""><Portrait src={src} onError={() => setBad(true)} /></span>
 }
