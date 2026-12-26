@@ -8,10 +8,12 @@
  */
 import {useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode} from 'react'
 import type {Cue} from '@/lib/life/hood/acts/touchGuide'
+import {headKey} from '@/lib/life/hood/acts/heads'
 import {countBeat, introGoalKey, starsOf, type ShellHud} from '@/lib/life/hood/acts/shell'
 import type {ActId} from '@/lib/life/hood/story/script/types'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
-import {ArrowIcon, CloseIcon, HandIcon, Moment, PinIcon, PlayIcon, RetryIcon, StarIcon, type ShellOutcome, type useActFlow} from './ActShell'
+import {sfx} from '@/lib/life/hood/sfx'
+import {ArrowIcon, buzz, CloseIcon, HandIcon, Moment, PinIcon, PlayIcon, RetryIcon, StarIcon, type ShellOutcome, type useActFlow} from './ActShell'
 import {thingOnCard} from '@/lib/life/hood/saidThing'
 import {KeepObject} from '../KeepObject'
 import {shownOnCard} from '../lately'
@@ -55,6 +57,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
     return () => window.removeEventListener('keydown', key, true)
   }, [flow.paused, flow.setPaused]) // eslint-disable-line react-hooks/exhaustive-deps
   const title = w(`story.act.${act}.title`), stars = outcome && !outcome.none ? starsOf(outcome.tier) : 0, stat = outcome ? (outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : /* how much of the way is said to who did not get there: "109% of the way" over three stars said nothing (26.12.2026) */ outcome.tier === 'missed' && outcome.progress < 0.99 ? w('story.act.shell.progress', {n: String(Math.round(Math.max(0, Math.min(1, outcome.progress)) * 100))}) : '') : ''
+  const head = outcome ? w(headKey(act, stars, {story: outcome.story, again: canRetry})) : ''
   // looked up when the card changes, never while it stands there; a game that is itself the thing (the drum, the coins) draws it once
   const named = useMemo(() => phase === 'intro' ? (IS_THE_THING.has(act) ? undefined : thingOnCard(null, keyOf(introGoalKey(act)), keyOf(`story.act.${act}.title`), ...[1, 2, 3].map(n => keyOf(`story.act.${act}.cut.${n}`)))) : phase === 'result' ? thingOnCard(null, outcome?.story && keyOf(outcome.story), outcome?.stat?.key) : flow.paused ? thingOnCard(null, keyOf(`story.act.${act}.detail`), hintKey) : undefined, [phase, act, outcome?.story, outcome?.stat?.key, flow.paused, hintKey]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (named) shownOnCard([named]) }, [named])
@@ -107,15 +110,15 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
       {phase === 'result' && outcome && !reduced && <GoesOn key={outcome.story} onDone={onContinue} />}
       {phase === 'result' && outcome && (
         <div className={css.result} data-read="" data-tier={outcome.tier} role="status">
-          <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>{[1, 2, 3].map(i => <span key={i} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /></span>)}</div>
-          <p className={css.verdict}>{w(`story.act.tier.${outcome.tier}`)}</p>
+          <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>{[1, 2, 3].map(i => <span key={i} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /><i aria-hidden="true"><StarIcon /></i></span>)}</div>
+          <Headline words={head} stars={stars} reduced={reduced} />
           {stat && <p className={css.stat} data-life="act-stat">{lined(stat, 26)}</p>}
           <div className={css.told}>{thing}<p className={css.story} data-life="act-story">{w(outcome.story)}</p></div>
           <div className={css.ends}>
             {canRetry && <button type="button" className={css.go + ' min-h-tap'} data-life="act-again" onClick={onRetry} autoFocus><RetryIcon /><span>{w('story.act.shell.retry')}</span></button>}
             <button type="button" className={css.go + ' min-h-tap'} data-second={canRetry} data-life="act-continue" onClick={onContinue}><span>{w('story.act.carry-on')}</span><ArrowIcon /></button>
           </div>
-          <Moment w={w} act={act} plate={stage?.plate ?? null} title={title} stars={stars} verdict={w(`story.act.tier.${outcome.tier}`)} stat={stat} className={css.quiet!} />
+          <Moment w={w} act={act} plate={stage?.plate ?? null} title={title} stars={stars} verdict={head} stat={stat} className={css.quiet!} />
         </div>
       )}
       {flow.paused && <div className={css.pause + ' z-[80]'} role="dialog" aria-modal="true" aria-label={w('story.act.shell.how')} data-life="act-paused">
@@ -141,6 +144,22 @@ function GoesOn({onDone}: {onDone: () => void}) {
     return () => { stay(); window.removeEventListener('pointerdown', stay); window.removeEventListener('keydown', stay) }
   }, [])
   return null
+}
+
+/** when the stars are full, in ms: one after the other, then the words */
+const STAR_MS = 340, FIRST_MS = 260
+/** the headline comes in letter by letter once the last star is full, and how it comes is the stars' own: three rise like a stand, two come off the post, one drops and straightens up */
+function Headline({words, stars, reduced}: {words: string; stars: number; reduced: boolean}) {
+  useEffect(() => {
+    if (reduced) return
+    const t = [1, 2, 3].filter(i => i <= stars).map(i => window.setTimeout(() => { sfx('tick'); buzz(12 + 6 * i) }, FIRST_MS + (i - 1) * STAR_MS + 300))
+    if (stars === 3) t.push(window.setTimeout(() => sfx('crowd-swell'), FIRST_MS + 3 * STAR_MS + 120))
+    return () => t.forEach(clearTimeout)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  let n = 0
+  return <p className={css.verdict} data-life="act-head" data-stars={stars} data-long={words.length > 9} aria-label={words} style={{'--from': `${FIRST_MS + stars * STAR_MS + 120}ms`} as CSSProperties}>
+    {words.split(' ').map((word, k) => <span key={k} aria-hidden="true">{[...word].map((c, j) => <b key={j} style={{'--n': n++} as CSSProperties}>{c}</b>)}</span>)}
+  </p>
 }
 
 /** the scoreboard: a row of balls as each one ended, the road to the bus, or the clock with a counter */

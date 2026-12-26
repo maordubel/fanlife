@@ -12,7 +12,7 @@ import {sfx} from '@/lib/life/hood/sfx'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 
 type W = (k: string, extra?: Record<string, string>) => string
-const buzz = (p: number | number[]) => { try { navigator.vibrate?.(p) } catch { /* no buzz here */ } }
+export const buzz = (p: number | number[]) => { try { navigator.vibrate?.(p) } catch { /* no buzz here */ } }
 
 /** the flow of one act: its film → count → play → result, and Retry straight back into the count. A quiet act (a kitchen, a
  *  vigil) has no count: three numbers and a whistle over a held breath are another game's */
@@ -107,7 +107,8 @@ export function Moment({w, act, plate, title, stars, verdict, stat, className}: 
           g.lineTo(779 + 99 * j + r * Math.sin(t), 1526 - r * Math.cos(t))
         }
         g.closePath(); g.strokeStyle = ink; g.lineWidth = 3
-        if (j < stars) { g.fillStyle = accent; g.fill() } else g.stroke()
+        if (j < stars) { g.fillStyle = token('--lg-cloth') || accent; g.fill() }
+        g.stroke()
       }
       g.font = headFont(42); g.fillStyle = ink; g.fillText(stat, 54, 1650, 955)
       g.setLineDash([12, 9]); g.lineWidth = 2; g.strokeStyle = ink
