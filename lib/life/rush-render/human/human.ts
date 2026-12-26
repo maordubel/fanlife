@@ -180,6 +180,8 @@ const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), q1 = new THREE.Quatern
 const JERSEY_CLOTH = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.74, metalness: 0})
 const WHITE = new THREE.Color('#ffffff')
 const REF_SKIN = new THREE.Color('#e6b48f')
+/** one shared body was painted far darker than the rest: the skin the cast book gives a person is laid over the skin his body has, so he is as light as his picture (linear, of the other bodies' own) */
+const BODY_SKIN: Readonly<Partial<Record<CastId, readonly [number, number, number]>>> = {father_heavy: [7, 11, 15]}
 const DUMMY = new THREE.Object3D()
 /** a little white in the colour's own (sRGB) terms: a lerp in linear light lifts a dark colour far more than it looks */
 const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHITE, k).convertSRGBToLinear()
@@ -456,7 +458,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     const era=period(a.id), mature=era>=2
     dressedAt.set(h,era)
     let geometryCache=mature ? olderPortraits : portraits
-    const groom=ownFace ? groomOf(!a.look && o.face ? 'cast:' + o.face : a.id, era) : null, face=ownFace && a.look ? faceOf(a.id, era) : null
+    const groom=ownFace ? groomOf(!a.look && o.face ? 'cast:' + o.face : a.id, era) : null, face=ownFace ? a.look ? faceOf(a.id, era) : o.face ? faceOf('cast:' + o.face, 0) : null : null
     const shaved=ownFace ? cropOf(a.id, mature) : null, crop=groom ? {...groom.line, stubble: shaved?.stubble ?? groom.line.stubble} : shaved ?? (ownFace ? underOf(a.id) : null)
     const fallback=x.streetLight && !a.look ? o.leadFallback : undefined
     const portraitId=fallback ?? a.id
@@ -482,7 +484,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       model.traverse(n => {
         if (x.streetLight && n.name === 'Acc_backpack') n.visible = false // the fitted chest bag below follows the walk
         else if (ownFace && n.name === 'Look_scarf' && o.scarf) n.visible = false
-        else if (face && n.name === 'Acc_moustache') n.visible = false // his own is on his sheet
+        else if (face && (n.name === 'Acc_moustache' || n.name === 'Acc_beard')) n.visible = false // his own is on his sheet
         else if (groom?.beard && (n.name === 'Acc_beard' || n.name === 'Acc_moustache')) n.visible = false // it grows on his own face now
         else if (groom && n.name === 'BatyaCurls') n.visible = false // the curls of the old cut: she has her own hair now
         else if (n.name.startsWith('Acc_')) n.visible = wear.has(n.name)
@@ -506,7 +508,8 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     // what his idle holds: one small shared mesh, on him (not on the body: it is placed at the hand in the world each frame)
     h.give = i => propOf(h, i); propOf(h, o.idle); if (h.prop) h.prop.scale.setScalar(1 / h.scale)
     const tone = o.skin ? new THREE.Color(o.skin) : null
-    if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05) }
+    if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05)
+      const lift3 = own ? BODY_SKIN[h.cast] : undefined; if (lift3) { tone.r *= lift3[0]; tone.g *= lift3[1]; tone.b *= lift3[2] } }
     const tongues: THREE.Object3D[] = []
     h.lap = []; h.morph = UNITS.map(() => [])
     model.traverse(n => {
@@ -520,7 +523,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       else if (nm === 'tint_top') m.material = mat(`${aid}|top|${o.top}`, src, c => { clothLift(c.color.set(o.top), 0.12); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) })
       // the collar and cuffs in the scarf's second colour (the club's), or a deeper shade of the top
       else if (nm === 'tint_trim') { const tc = o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString()); m.material = mat(`${aid}|trim|${tc}`, src, c => { clothLift(c.color.set(tc), 0.1); c.emissive.copy(c.color); lift(c, CLOTH_LIFT) }) }
-      else if (nm === 'skin' && tone) m.material = mat(`${aid}|skin|${o.skin}`, src, c => { c.color.copy(tone); shadeSkin(c) })
+      else if (nm === 'skin' && tone && !face) m.material = mat(`${aid}|skin|${o.skin}${own ? '|own' : ''}`, src, c => { c.color.copy(tone); shadeSkin(c) })
       // hair, brows and trousers take their colour over the body's neutral light-grey cloth with only a little white
       // (it was 35 % and 45 % in LINEAR light, which is most of the way to grey: navy trousers came out #828589 and every head
       // the same washed grey; now a little, in the colour's own sRGB, TINT_LIFT in bodyLanguage.ts)

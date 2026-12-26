@@ -7,3 +7,4 @@
 3. **His skin is one skin**: the face, the neck and the hands take the sheet's tone.
 4. **Small feelings.** A face from a picture moves less than a mask: `human/face.ts → calm` keeps the grin and the cheeks down, and gives them to the words while he speaks. A stretched grin is the disturbing look he refused.
 5. **Seen before it is shipped.** `scripts/life/pose/heads.mjs` draws every head from the front, three quarters and the side beside its age; it is looked at against the sheet. Mum and the hero go first.
+6. **The side people too** (26.12.2026). A person of the cast book with a plate of his own stands in the street in that face, the one in his balloon (`fit.py` `cast-…`, `tests/life-cast-faces.test.ts`). A head drawn turned from us is brought round by its depth (`turn`). A plate that shows only a profile or sunglasses is not enough for a face: he keeps the drawn one. A real person's picture is not reworked.

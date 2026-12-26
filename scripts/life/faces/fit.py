@@ -13,7 +13,7 @@ REST, SHEETS, TASK, ONLY = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')); ART = os.path.join(ROOT, 'public/life/art'); OUT = os.path.join(ROOT, 'public/life/assets/faces'); DATA = os.path.join(ROOT, 'lib/life/rush-render/human/faces.json')
 # who: the head it is laid on, and the picture it is (a sheet of the Drive's first; a plate of THE WORKER where the Drive has none)
 # then: how light his skin is (linear), and what the picture needs: `calm` a hard-edged plate softened, `half` lit or turned from one side: the good half stands for both,
-# `rims` thin glasses taken off (Amit wears none), `grin` handled by itself
+# `rims` thin glasses taken off (Amit wears none), `grin` handled by itself, `grey` a plate saved in few colours, its half-tones grey: one skin over all of it, `shut` what stands between his lips is no grin, `turn` a head turned from us brought round by its depth
 WHO = {
   'pogi-6': ('look-hta-pogi-6', 'hero-6', .4), 'pogi-8': ('look-hta-pogi-8', 'hero-6', .4), 'pogi-12': ('look-hta-pogi-12', 'hero-12', .37), 'pogi-15': ('look-hta-pogi-15', 'hero-15', .36), 'pogi-18': ('look-hta-pogi-18', 'hero-15', .4),
   'pogi-adult': ('look-hta-pogi-adult', '@Pogi32', .37), 'pogi-adult-2': ('look-hta-pogi-adult', '@Pogi47', .37),
@@ -24,6 +24,9 @@ WHO = {
   'amit': ('look-hta-amit', '@Amit', .41, 'calm hard'), 'amit-teen': ('look-hta-amit-teen', '@Amit', .4, 'calm hard'), 'amit-adult': ('look-hta-amit-adult', '@Amit40', .39, 'half rims'),
   'keren': ('look-hta-keren', '@Keren', .4, 'calm half'), 'keren-teen': ('look-hta-keren-teen', '+keren-90', .39), 'keren-adult': ('look-hta-keren-adult', '@Keren40', .38),
   'kiosk': ('look-hta-kiosk', 'rafi-56', .335), 'ilan': ('look-hta-ilan', 'kiosk-56', .37), 'neighbour': ('look-hta-neighbour', 'batya-60', .43), 'yonatan': ('look-hta-yonatan', 'wild-11', .4), 'barry': ('look-hta-barry', 'barry-60', .38, 'half'),
+  # the people of the cast book, each on the shared body he stands on. The three real people are not here: their pictures are not reworked
+  'cast-asaf': ('cast-asaf', '@Asaf', .33, 'calm half grey turn'), 'cast-freddy': ('cast-freddy', '@Freddy', .36, 'half turn'), 'cast-melamed': ('cast-melamed', '@Melamed', .34, 'half turn'), 'cast-soko': ('cast-soko', '@Soko', .38, 'calm half rims grey turn'), 'cast-teacher': ('cast-teacher', '@Teacher', .4, 'rims'),
+  'cast-usher': ('cast-usher', '@Usher', .34, 'calm'), 'cast-vendor': ('cast-vendor', '@Vendor', .36, 'calm'), 'cast-yaron': ('cast-yaron', '@Yaron', .37, 'calm hard grey'), 'cast-yosef': ('cast-yosef', '@Yosef', .35, 'calm half grey shut turn'),
 }
 # single approved pictures of the Drive: the file, where the head is in it, how much larger it is read
 WHOLE = {'rafi-56': ('rafi-56.png', (0, 240, 140, 380), 5), 'batya-60': ('batya-60.jpg', (100, 900, 240, 960), 1.4), 'barry-60': ('barry-60.png', (20, 205, 130, 300), 5)}
@@ -34,10 +37,10 @@ LIPS = [61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185];
 BROW = [70,63,105,66,107,46,53,52,65,55,300,293,334,296,336,276,283,282,295,285]; NOSE = [168,6,197,195,5,4,1,2,98,327,129,358,48,278,64,294]; CHEEK = [50,280,205,425,117,346,187,411,123,352,192,416,152,199,200]
 USE = sorted(set(OVAL + EYE[0] + EYE[1] + LIPS + BROW + NOSE + CHEEK))
 L = V.FaceLandmarker.create_from_options(V.FaceLandmarkerOptions(base_options=P.BaseOptions(model_asset_path=TASK), num_faces=1, min_face_detection_confidence=.2))
-def marks(img):
+def marks(img, deep=False):
     r = L.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(img, cv2.COLOR_BGR2RGB)))
     if not r.face_landmarks: raise SystemExit('no face')
-    h, w = img.shape[:2]; return np.array([[p.x * w, p.y * h] for p in r.face_landmarks[0]])
+    h, w = img.shape[:2]; return np.array([[p.x * w, p.y * h] + ([p.z * w] if deep else []) for p in r.face_landmarks[0]])
 def picture(name):
     if name[0] == '+': return cv2.copyMakeBorder(cv2.imread(f'{SHEETS}/{name[1:]}.png'), 90, 90, 90, 90, cv2.BORDER_REPLICATE) # a plate mended by mend.py
     if name[0] == '@': im = cv2.imread(f'{ART}/face{name[1:]}.webp'); return cv2.copyMakeBorder(cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4), 90, 90, 90, 90, cv2.BORDER_REPLICATE)
@@ -69,17 +72,20 @@ for id, (look, src, want, *how) in WHO.items():
     how = (how or [''])[0]; im = picture(src); m = marks(im); hm, base = head(look)
     e0, e1 = m[468], m[473]; mid = (e0 + e1) / 2; ax = (e1 - e0) / 2; n2 = ax @ ax
     face = np.stack([((m - mid) @ ax) / n2, -((m - mid) @ np.array([-ax[1], ax[0]])) / n2], 1)
+    seen = face
+    if 'turn' in how: # turned from us: his points are read in depth and brought round to face front; the picture is still taken from where they were seen
+        d = marks(im, True); X3 = d[263] - d[33]; X3 /= np.linalg.norm(X3); Y3 = d[10] - d[152]; Y3 -= (Y3 @ X3) * X3; Y3 /= np.linalg.norm(Y3); c3 = (d[468] + d[473]) / 2; face = np.stack([(d - c3) @ X3, (d - c3) @ Y3], 1) / (np.linalg.norm(d[473] - d[468]) / 2)
     # both sides of a face stand square: each point is met half way by its own mirror (all the way when the head is turned)
     flip = np.abs(hm[:, None] * [1, 1] - hm[None] * [-1, 1]).sum(2).argmin(1); k = 1 if 'half' in how else .75
     even = face * (1 - k / 2) + face[flip] * [-1, 1] * (k / 2)
     # at rest: a grin's mouth is brought back to the closed mouth of the head (its teeth stay behind the lips)
-    gap = face[13, 1] - face[14, 1]; grin = gap > .12; rest = even.copy()
+    gap = face[13, 1] - face[14, 1]; grin = gap > .12 and 'shut' not in how; rest = even.copy()
     if grin:
         c = (even[61] + even[291]) / 2; hc = (hm[61] + hm[291]) / 2; wide = .5 * (even[291, 0] - even[61, 0]) / (hm[291, 0] - hm[61, 0]) + .5
         for i in set(UP + LOW): rest[i] = [(hm[i, 0] - hc[0]) * wide, c[1] * .6 + hc[1] * .4 + (hm[i, 1] - hc[1])]
     W = tps(hm[USE], rest[USE])
     x0, x1, y0, y1 = BOX; w, h = int((x1 - x0) * PX), int((y1 - y0) * PX); yy, xx = np.mgrid[0:h, 0:w]; X, Y = x0 + (xx + .5) / PX, y1 - (yy + .5) / PX; q = np.stack([X.ravel(), Y.ravel()], 1)
-    def sheet(ids): return bend(tps(rest[ids], face[ids]), rest[ids], q)
+    def sheet(ids): return bend(tps(rest[ids], seen[ids]), rest[ids], q)
     if grin:
         most = [i for i in USE if i not in LIPS]; to = sheet(most + UP); low = sheet(most + LOW); xs = rest[[78, 13, 308], 0]; line = np.interp(q[:, 0], xs, rest[[78, 13, 308], 1]); under = q[:, 1] < line; to[under] = low[under]
     else: to = sheet(USE)
@@ -97,7 +103,7 @@ for id, (look, src, want, *how) in WHO.items():
         g = cv2.cvtColor(cut, cv2.COLOR_BGR2GRAY); el = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)); line = np.maximum(cv2.morphologyEx(g, cv2.MORPH_BLACKHAT, el), cv2.morphologyEx(g, cv2.MORPH_TOPHAT, el)); zone = (Y < .62) & (Y > -1.25) & (np.abs(X) < 2.6) & (poly(EYE[0], 6) + poly(EYE[1], 6) + poly(BROW[:10], 4) + poly(BROW[10:], 4) == 0)
         cut = cv2.inpaint(cut, cv2.dilate(((line > 11) & zone).astype(np.uint8) * 255, np.ones((3, 3), np.uint8)), 5, cv2.INPAINT_TELEA)
     if 'half' in how:
-        turned = face[1, 0]; l0 = cv2.cvtColor(cut, cv2.COLOR_BGR2GRAY)[(Y < .4) & (Y > -2)].mean(); g = cv2.cvtColor(cut, cv2.COLOR_BGR2GRAY); lit = g[(X > .6) & (X < 1.8) & (Y < -.5) & (Y > -1.6)].mean() - g[(X < -.6) & (X > -1.8) & (Y < -.5) & (Y > -1.6)].mean()
+        turned = seen[1, 0]; l0 = cv2.cvtColor(cut, cv2.COLOR_BGR2GRAY)[(Y < .4) & (Y > -2)].mean(); g = cv2.cvtColor(cut, cv2.COLOR_BGR2GRAY); lit = g[(X > .6) & (X < 1.8) & (Y < -.5) & (Y > -1.6)].mean() - g[(X < -.6) & (X > -1.8) & (Y < -.5) & (Y > -1.6)].mean()
         right = (lit > 0) if abs(turned) < .22 else turned < 0; a = 1 / (1 + np.exp(np.clip(X / .11, -40, 40))); a = (a if right else 1 - a)[:, :, None]; cut = (cut * (1 - a) + cut[:, ::-1] * a).astype(np.uint8)  # the half that faces us, for both
     rgb = lin(cut[:, :, ::-1].astype(np.float64) / 255); luma = np.array([.2126, .7152, .0722]); lum = rgb @ luma
     cheek = np.zeros((h, w), bool)
@@ -107,6 +113,8 @@ for id, (look, src, want, *how) in WHO.items():
     even3 = np.clip(tone / tl, [1.5, .86, .55], [1.76, .95, .74]); new = even3 / (even3 @ luma) * want
     skin = poly(OVAL) * (lum > .3 * tl); wide = cv2.GaussianBlur(lum * skin, (0, 0), 26) / np.maximum(cv2.GaussianBlur(skin.astype(np.float64), (0, 0), 26), .02)
     rgb = rgb * (np.clip(tl / np.maximum(wide, .15 * tl), .55, 2) ** (.5 if src[0] != '@' else .75))[:, :, None] / tone
+    if 'grey' in how:
+        g = (rgb * tone) @ luma / tl; k = (.92 - .35 * cv2.GaussianBlur(poly(LIPS), (0, 0), 3))[:, :, None]; rgb = rgb * (1 - k) + np.dstack([g, g ** 1.06, g ** 1.1]) * k
     if src[0] == '@': rgb = np.maximum(rgb, 1e-4) ** (.62 if 'hard' in how else .82)
     lum = (rgb * tone) @ luma; tone = new
     brows = np.maximum(poly(BROW[:10], 7), poly(BROW[10:], 7)); hair = ((lum < .4 * tl) & (Y > .75)).astype(np.float32) * (1 - brows); hair = cv2.dilate(hair, np.ones((9, 9)))
