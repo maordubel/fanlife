@@ -12,6 +12,9 @@ import {standFloor} from '../places/stand'
 import {solidThings} from '../places/venue'
 import {cumOf,shelterOf} from './bus'
 import {roomOf, streetObject} from './direction'
+import {onPath} from '@/lib/life/rush/level'
+import {courtFront} from './courtFront'
+import {clearRun} from './clearRun'
 import {pavementRun, addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
 import {inWall} from './clear'
 import {dadTable} from './dadTable'
@@ -20,7 +23,7 @@ import {streetTrees, trunkSolids} from './streetTrees'
 import {nearestOpen, openGround, standSpot} from '@/lib/life/rush/sim'
 import {streetSeats} from './streetSeats'
 import {cutStreets, settleRoom, streetBands, type Settled} from './settle'
-import {lane, type Capsule, type Car, type Level, type Rect, type Stander, type Walker} from '@/lib/life/rush/level'
+import {lane, type Capsule, type Car, type Lane, type Level, type Rect, type Stander, type Walker} from '@/lib/life/rush/level'
 import {look, rng} from '@/lib/life/rush/level'
 import {inPoly, type District, type DRoom, type RoomId} from './build'
 
@@ -284,6 +287,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   // each stand gate's apron, from its threshold six metres out: walkable whatever else is cut or set round the ground (a
   // street cut at the stands, a plan settled beside its street), so both gates stay open from a street (review of PR 876)
   if (pilot) { const gg = districtGates(d); if (gg) for (const s of [gg.family, gg.ultras]) paths.push({ax: s.x, az: s.z, bx: s.x - Math.sin(s.ry) * 6, bz: s.z - Math.cos(s.ry) * 6, r: 2}) }
+  // the court is open to its street along its whole front, and always joined to it (owner, 26.12.2026: "the entrance is almost all blocked")
+  if (pilot && H.court) { const now = [...paths] /* (onPath keeps a book by the list: the list goes on growing) */, way = courtFront(H.court.lot, H.court.mouth, (x, z) => onPath(now, x, z), (x, z) => behindFront(d, x, z)); areas.push(...way.open); paths.push(...way.join) }
   const r = rng(seed ^ 0x51c17), cars: Car[] = [], walkers: Walker[] = []
   for (const s of d.streets) {
     const L = lengthOf(s.p)
@@ -376,5 +381,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   // whoever was moved is a new body: the yard's children are read again from the people who really stand in this city
   // (they were kept as copies: drawn twice, and the ones on the pavement never went home)
   if (city.hood) city.hood = {...city.hood, yardKids: city.standers.filter(k => k.crew === 'yard'), crews: city.standers.filter(k => k.crew)}
+  // and whoever walks does it on the clear part of his line: not through a wall, a fence or a parked thing, not once
+  // (owner, 26.12.2026: "figures pass through walls and fences")
+  if (pilot) { const clear = new Map<Lane, Lane | null>()
+    city.walkers = city.walkers.flatMap(w => { if (!w.path) return [w]; if (!clear.has(w.path)) clear.set(w.path, clearRun(w.path, city.blocks, (x, z) => behindFront(d, x, z))); const path = clear.get(w.path); return path ? [path === w.path ? w : {...w, path}] : [] }) }
   return city
 }

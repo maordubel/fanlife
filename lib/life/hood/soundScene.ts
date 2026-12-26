@@ -142,7 +142,9 @@ export function soundScene(o: {clock: number; /** how far he is from the ground'
   const late = m > H(22, 30) || m < H(5) ? 0.55 : 1
   const rk = o.room ?? 'street', rt = ROOM_TONE[rk]
   // inside, the street comes in through the walls, softer; the room's own tone sits under the cues
-  const street = {name: dark || lit > 0.4 ? 'amb-street-dusk' : 'amb-street-day', level: 0.36 * duck * late * rt.street}
+  // (owner, 26.12.2026: "a whoosh-whoosh that never stops". The two street loops are made, not recorded: nine seconds that
+  //  swell and sink again for ever. The street's air is the owner's own recording, even from end to end, softer in the dark)
+  const night = dark || lit > 0.4, street = {name: 'amb-park', level: (night ? 0.14 : 0.2) * duck * late * (rt.name === 'amb-park' ? 0 : rt.street)}
   const room = rt.name ? {name: rt.name, level: rt.level * duck} : null
   // the crowd gathers from the gold hour and is gone an hour and a half into the night
   const on = groundFull({matchday: o.matchday, clock: m, live: o.live})
@@ -166,6 +168,6 @@ export function cityAir(o: {club: string | null | undefined; year: number | null
   if (!p) return {bed: null, level: 0, calls: [], every: 0}
   const m = wrapDay(o.clock), day = m >= H(7) && m <= H(20), awake = m >= H(6) || m < H(0, 30)
   const calls = callsAt(p, o.year).filter(k => (k === 'bells' || k === 'gulls' ? day : k === 'tram' ? awake : true))
-  const sea = p.sound.bed === 'sea' ? (o.toSea != null ? 0.04 + 0.3 * Math.max(0, Math.min(1, 1 - o.toSea / 420)) : 0.16) : 0.1
+  const sea = p.sound.bed === 'sea' ? (o.toSea != null ? 0.3 * Math.max(0, Math.min(1, 1 - o.toSea / 420)) : 0.16) : 0.1
   return {bed: p.sound.bed, level: sea * (o.covered ? 0.35 : 1), calls, every: o.covered ? 0 : 38}
 }

@@ -35,10 +35,11 @@ export function BusSheet({w, here, best, stops, onPick, onCancel}: {w: W; here: 
 }
 
 /** on the ride: the stops it passes as dots on one line, the bus at k between where he got on and where he gets off */
-export function BusStrip({w, to, k, dots}: {w: W; to: string; k: number; dots: {i: number; k: number}[]}) {
+export function BusStrip({w, to, k, dots, onPause, icon}: {w: W; icon: React.ReactNode; to: string; k: number; dots: {i: number; k: number}[]; /** the ride waits for him (district/bus.ts → rideClock) */ onPause: () => void}) {
   return (
     <div className={bs.strip} role="status" aria-label={w('hood.bus.to', {stop: to})} data-life="hood-bus-strip">
       <p className={bs.stripTo}><small>{w('hood.bus.next')}</small><b>{to}</b></p>
+      <button type="button" className={bs.hold + ' min-h-tap'} aria-label={w('hood.hud.pause')} onClick={onPause} data-life="hood-bus-pause">{icon}</button>
       <div className={bs.track} style={{'--k': String(Math.max(0, Math.min(1, k)))} as React.CSSProperties}>
         {dots.map(s => <i key={s.i} className={bs.dot} data-end={s.k === 1} data-passed={s.k <= k} style={{insetInlineStart: `${s.k * 100}%`}} />)}
         <span className={bs.bus} aria-hidden="true" />

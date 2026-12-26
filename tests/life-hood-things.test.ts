@@ -62,9 +62,10 @@ describe('LIFE · the club\'s own things (lib/life/hood/things.ts)', () => {
 
 describe('LIFE · what the street sounds like (lib/life/hood/soundScene.ts)', () => {
   const at = (o: Partial<Parameters<typeof soundScene>[0]>) => soundScene({clock: 17 * 60, toGround: 300, matchday: true, speed: 0, sprinting: false, covered: false, talking: false, ...o})
-  it('has a day street and a dusk street', () => {
-    expect(at({clock: 10 * 60}).street.name).toBe('amb-street-day')
-    expect(at({clock: 20 * 60}).street.name).toBe('amb-street-dusk')
+  it('has one even street air, recorded, softer in the dark; in a park the park\'s own is not doubled', () => {
+    for (const h of [2, 10, 20]) expect(at({clock: h * 60}).street.name).toBe('amb-park')
+    expect(at({clock: 20 * 60}).street.level).toBeLessThan(at({clock: 10 * 60}).street.level)
+    expect(at({clock: 10 * 60, room: 'park'}).street.level).toBe(0)
     expect(at({clock: 2 * 60}).street.level).toBeLessThan(at({clock: 20 * 60}).street.level)
   })
   it('lets the ground be heard before it is seen, louder with every step toward it, and only on a matchday evening', () => {
