@@ -52,7 +52,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'cel-two-names': 'freddy',
   'cel-wall': 'yaron',
   'cel-way-home': 'uli',
-  'civic-leaflet': 'efi',
+  'civic-leaflet': 'crowd-inbal',
   'civic-their-money': 'michal',
   'coach-cones': 'yosef',
   'coach-rotate': 'gur-katamin',

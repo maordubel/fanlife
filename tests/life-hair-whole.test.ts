@@ -4,7 +4,10 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {describe, expect, it} from 'vitest'
+import {groomFor, groomOf, phoneGroom} from '@/lib/life/rush-render/human/groom'
+import {hairOver} from '@/lib/life/rush-render/human/hairline'
 import {portrait} from '@/lib/life/rush-render/human/portrait'
+import {parts} from '@/lib/life/rush-render/human/storyLook'
 
 /** LIFE · no skin through the hair (seen in frames, 23.12.2026: bald patches on the player's crown and on Dad's). The body is
  *  loaded and his hair cut to him as the game does it, then every point of the scalp looks out along its own direction:
@@ -37,8 +40,29 @@ export async function bald(id: string) {
   return {under, out}
 }
 describe('LIFE · no skin through the hair', () => {
-  for (const id of ['look-hta-pogi-6-hi', 'look-hero-6-hi', 'look-hta-pogi-12-hi', 'look-hero-15-hi', 'look-hta-kobi', 'look-father', 'look-hta-rachel', 'look-mother']) it(id, async () => {
+  for (const id of ['look-hta-pogi-6-hi', 'look-hero-6-hi', 'look-hta-pogi-12-hi', 'look-hero-15-hi', 'look-father', 'look-hta-rachel', 'look-mother']) it(id, async () => {
     const {under, out} = await bald(id); expect(under).toBeGreaterThan(80); expect(out / under, `${out} of ${under}`).toBeLessThan(0.02)
+  }, 60_000)
+})
+
+/** The people whose hair is made lock by lock (groom.ts): under it the scalp itself is hair-coloured (hairline.ts), so no skin can show;
+ *  what is asked is that the locks stand over it, at every age he has, never inside the head, and that a phone can carry them. */
+describe('LIFE · a haircut of locks covers the head it was made for', () => {
+  const heads: [string, number][] = [['pogi-6', 0], ['pogi-8', 0], ['pogi-12', 0], ['pogi-15', 0], ['pogi-18', 0], ['pogi-adult', 0], ['pogi-adult', 2], ['kobi', 0], ['kobi', 2], ['kobi', 3], ['rachel', 0], ['rachel', 2], ['rachel', 3], ['amit', 0], ['efi', 0], ['keren', 0], ['kiosk', 0], ['neighbour', 0],
+    ['ofir', 0], ['ofir-teen', 0], ['ofir-adult', 0], ['ofir-adult', 2], ['amit-teen', 0], ['amit-adult', 0], ['amit-adult', 2], ['efi-teen', 0], ['efi-adult', 0], ['efi-adult', 2], ['keren-teen', 0], ['keren-adult', 0], ['ilan', 0], ['barry', 0], ['yonatan', 0]]
+  for (const [who, era] of heads) it(`${who} · ${era}`, async () => {
+    const id = 'look-hta-' + who, g = groomOf(id, era)!, scene = await load(parts[who]?.[0] ?? id); expect(g, id).toBeTruthy()
+    scene.updateMatrixWorld(true); portrait(scene, id, new Map(), era > 1, true, null, era); scene.updateMatrixWorld(true)
+    for (const cut of [g, phoneGroom(g)]) {
+      const made = groomFor(scene, cut)!, again = groomFor(scene, cut)!; expect(made).toBeTruthy()
+      expect(Array.from(made.geo.attributes.position!.array.slice(0, 300))).toEqual(Array.from(again.geo.attributes.position!.array.slice(0, 300)))
+      const tris = made.geo.index!.count / 3; expect(tris, `${tris} triangles`).toBeLessThanOrEqual(cut === g ? 15000 : 9100)
+      const hair = new THREE.SkinnedMesh(made.geo, new THREE.MeshBasicMaterial()); hair.bind(made.head.skeleton, made.head.bindMatrix); hair.matrixWorld.copy(made.head.matrixWorld)
+      const locks = still(hair), head = still(made.head), P = head.geometry.attributes.position!, N = head.geometry.attributes.normal!, F = made.head.geometry.getAttribute('faceAt'), ray = new THREE.Raycaster(), a = new THREE.Vector3(), n = new THREE.Vector3(); let scalp = 0, open = 0
+      for (let i = 0; i < P.count; i++) { if (F.getY(i) < 1.6 || hairOver(F.getX(i), F.getY(i), F.getZ(i), g.line.high, g.line.temples, g.line.side ?? .2, 1) < .9) continue
+        a.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i).normalize(); ray.set(a.addScaledVector(n, -0.004), n); ray.far = 0.14; scalp++; if (!ray.intersectObject(locks).length) open++ }
+      expect(scalp).toBeGreaterThan(era > 1 ? 70 : 80) /* a man going back at the temples has less of it to look at */; expect(open / scalp, `${open} of ${scalp} open, ${tris} triangles`).toBeLessThan(g.cut === 'half' || g.cut === 'pony' ? 0.12 : 0.08) // combed back, it has a parting, and the parting is painted hair too
+    }
   }, 60_000)
 })
 

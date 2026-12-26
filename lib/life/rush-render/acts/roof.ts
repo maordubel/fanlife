@@ -96,7 +96,7 @@ export function createRoof(o: {lite: boolean; bench: Bench; cA: string; accent: 
     // (one he has just passed is under the lens: it is not drawn there)
     for (const x of s.things) if (x.v > f.hero.at.v - 0.7 || x.v < f.cam.at.v - 1) more(x.k === 'tank' ? tank : vent, {u: x.u, y: 0, v: x.v})
     // whoever is home below has the light on: the stairwell beside the ladder, and it warms his back; on the roofs a warm line where each of them ends
-    if (s.phase === 'climb') for (const [u, y] of [[-0.95, -2.9], [0.98, -1.1]] as const) { more(panes, {u, y, v: -0.13}, [0.5, 0.74, 1], 0, 0, '#d99a78', 0.6); more(lamps, {u: u * 0.62, y: y - 0.1, v: -0.42}, 2.1, 0, 0, '#e8906a', 0.4) }
+    if (s.phase === 'climb') for (const [u, y] of [[-0.95, -2.9], [0.98, -1.1]] as const) { more(panes, {u, y, v: -0.13}, [0.5, 0.74, 1], 0, 0, '#d99a78', 0.6); more(lamps, {u: u * 0.62, y: y - 0.1, /* on the wall behind him: hung before him, it stopped at his back in patches */ v: -0.15}, 2.1, 0, 0, '#e8906a', 0.4) }
     else for (const r of ROOF.roofs) { if (r.v1 < f.cam.at.v) continue; for (const d of [-1, 1]) more(lamps, {u: d * (WIDE - 0.2), y: 0.72, v: r.v1 - 0.2}, 1.2, 0, 0, '#e8906a', 0.34) }
     // the wet of the roofs gives the sky back
     for (let i = 0; i < (lite ? 16 : 26); i++) { const v = 1 + i * 1.72; if (ROOF.roofs.some(r => v > r.v0 + 0.8 && v < r.v1 - 0.8)) more(wet, {u: (wob(i * 3) - 0.5) * 4, y: 0.02, v}, [1.2 + 1.3 * wob(i), 1, 0.7 + 0.8 * wob(i * 7)], 0, 0, '#93a6cc', 0.1 + 0.6 * k) }

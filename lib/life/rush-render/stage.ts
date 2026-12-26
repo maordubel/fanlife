@@ -30,7 +30,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
 import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
-import {bannedColour} from './colour'
+import {bannedColour, clubCloth} from './colour'
 import {dressCity} from './city'
 import {READY} from '../hood/ready'
 import {oldBloomfield} from '../hood/bloomfield/era'
@@ -906,7 +906,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   // the player's own body and his father's must be loaded (a teenager preloads teen and father, never the boy)
   /** he is on the stand, or in the way in to it */
   let amongThem = false
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), crowded: () => amongThem}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), cloth: hx => clubCloth(hx, skin.p, c => bannedColour(c, skin)), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), ownFaces: true, crowded: () => amongThem}) : null
   if (troupe) scene.add(troupe.shadows)
   // the far bodies are a phone's (a desk keeps every person as he was drawn)
   if (troupe && lite) scene.add(troupe.far)
@@ -1139,8 +1139,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
   const PLAIN_TOP = pilotCity ? '#ede5d7' : '#7b8088'
   const leadFallback = (age:number) => pilotCity
-    ? cityClub==='hapoel-tel-aviv' ? 'look-hta-pogi-'+(age<9?'8':age<13?'12':age<18?'15':age<19?'18':'adult')
-      : 'look-hero-'+(age<9?'6':age<13?'12':age<19?'15':'adult')
+    ? 'look-hta-pogi-'+(age<9?'8':age<13?'12':age<18?'15':age<19?'18':'adult')
     : undefined
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
   // the season's shirt on his body: its record in the kit book, painted on the jersey's own cloth (lib/kit/worn, human/jersey.ts)
@@ -1870,7 +1869,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
               idle: signatureIdle(p.cast!.id, p.work?.kind ?? CAST_BOOK.find(c => c.id === p.cast!.id)?.motion, streetYear())})
             : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
         if (xf) {
-          if(p.cast && d2 < 110 && lookRows.length && (isMother(p.cast.id) || spec.skin==='hapoel-tel-aviv')){
+          if(p.cast && d2 < 110 && lookRows.length){
             const actor=lookOf(p.cast.id)
             if(actor)troupe.wear(xf,actor)
           }
@@ -3190,11 +3189,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const lookOf = (id: string): LookRow | null | undefined => {
     if(isMother(id))return motherLook()
     if(id==='elder')return storyLook(id,heroAge,spec.skin,lookRows)
-    if(id==='her')return spec.skin==='hapoel-tel-aviv' ? lookRows.find(r=>r.id==='hta-neighbour')??null : null
+    if(id==='her')return lookRows.find(r=>r.id==='hta-neighbour')??null
     const role=ROLE_OF[id]
     if(!role)return storyLook(id,heroAge,spec.skin,lookRows) ?? undefined
-    if(id==='neighbour' && !neighbourBody(streetYear()).female)return null
-    if(id==='neighbour' && spec.skin==='hapoel-tel-aviv')return lookRows.find(r=>r.id==='hta-neighbour')??null
+    if(id==='neighbour')return neighbourBody(streetYear()).female ? lookRows.find(r=>r.id==='hta-neighbour')??null : storyLook('ilan',heroAge,spec.skin,lookRows)
     return storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()})))
   }
   const dressPeople = () => {

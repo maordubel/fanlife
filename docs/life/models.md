@@ -28,7 +28,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-father-10s` | father | 2010–2019 | every club | 34510 | 1834 |  | looks |
 | `assets/cast/look-father-20s` | father | 2020– | every club | 30908 | 1446 |  | looks |
 | `assets/cast/look-father-90s` | father | 1990–1999 | every club | 29586 | 1546 |  | looks |
-| `assets/cast/look-friend` | friend | any | every club | 25366 | 1458 |  | looks |
+| `assets/cast/look-friend` | friend | any | every club | 25366 | 1458 |  | looks, hairline |
 | `assets/cast/look-hero-12` | hero | any | every club | 34880 | 1654 |  | looks |
 | `assets/cast/look-hero-12-00s` | hero | 2000–2009 | every club | 37404 | 1756 |  | looks |
 | `assets/cast/look-hero-12-10s` | hero | 2010–2019 | every club | 34058 | 1696 |  | looks |
@@ -42,7 +42,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-hta-kiosk` | kiosk | any | hapoel-tel-aviv | 41160 | 2112 |  | looks, human, motion +1 |
 | `assets/cast/look-hta-kobi` | kobi | any | hapoel-tel-aviv | 31340 | 1452 |  | looks, human, motion +1 |
 | `assets/cast/look-hta-neighbour` | neighbour | any | hapoel-tel-aviv | 39414 | 1739 |  | looks, human, kit +2 |
-| `assets/cast/look-hta-ofir` | ofir | any | hapoel-tel-aviv | 26160 | 1489 |  | looks, motion, portrait |
+| `assets/cast/look-hta-ofir` | ofir | any | hapoel-tel-aviv | 26160 | 1489 |  | looks, hairline, motion +1 |
 | `assets/cast/look-hta-pogi-12` | pogi, hero | any | hapoel-tel-aviv | 36132 | 1737 |  | looks |
 | `assets/cast/look-hta-pogi-15` | pogi, hero | any | hapoel-tel-aviv | 36104 | 1727 |  | looks |
 | `assets/cast/look-hta-pogi-18` | pogi, hero | any | hapoel-tel-aviv | 36424 | 1735 |  | looks, portrait |
@@ -390,13 +390,13 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
 | `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 4298 | 126 | 18 · 6.62 · 12.3 | hands, last, set +4 |
 | `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | flight, hands, hush +8 |
-| `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1330 | 40 | 10.7 · 0.19 · 12.55 | arena, set |
+| `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1318 | 39 | 10.7 · 0.19 · 12.55 | arena, set |
 | `games/crank` | wheel, crank, printing press, hand | any | every club | 532 | 26 | 0.22 · 0.66 · 0.66 | matchday, set |
 | `games/doors` | door, storeroom, wall, yard, night | any | every club | 1596 | 58 | 14 · 5.56 · 12.4 | set, ultras, bloomfieldOld |
 | `games/doorway` | door, doorway, alley, hiding place | any | every club | 110 | 13 | 0.72 · 2.51 · 1.91 | flight, set, ultras |
 | `games/drum` | drum, music, terrace, supporters, matchday | any | every club | 1032 | 40 | 0.8 · 1.33 · 0.59 | flight, last, panes +5 |
 | `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, set |
-| `games/flag` | flag, terrace, supporters, matchday | any | every club | 132 | 8 | 1.92 · 3.1 · 0.22 | close, flight, hands +4 |
+| `games/flag` | flag, terrace, supporters, matchday | any | every club | 252 | 11 | 1.92 · 3.1 · 0.22 | close, flight, hands +4 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
 | `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, shopSet |
 | `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | square |
@@ -438,7 +438,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/signal` | traffic light, signal, street, road | any | every club | 90 | 9 | 0.42 · 3.3 · 0.38 | set, square, throng +2 |
 | `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | arena, flight, hands +5 |
 | `games/store` | storeroom, room, warehouse, inside, rival | any | every club | 2142 | 71 | 6.4 · 2.8 · 15.05 | set, turn, ultras |
-| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3132 | 106 | 21.2 · 10.71 · 8.5 | aerial, close, flight +9 |
+| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3632 | 122 | 21.2 · 10.71 · 8.5 | aerial, close, flight +9 |
 | `games/table` | cafe table, table, stickers, cards | any | every club | 3978 | 115 | 6 · 2.99 · 6.3 | aerial, flight, hands +12 |
 | `games/tabor` | drum, tabor, march, music, supporters | any | every club | 732 | 31 | 0.52 · 0.3 · 0.51 | flight, set, ultras |
 | `games/touch` | touchline, pitch, boards, ball boy, ground | any | every club | 1474 | 42 | 34 · 0.71 · 25.02 | face, hands, last +2 |

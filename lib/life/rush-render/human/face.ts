@@ -56,6 +56,15 @@ export const HELD_FACE = {
 export const VISEMES: readonly Unit[] = ['viseme_aa', 'viseme_E', 'viseme_PP', 'viseme_O', 'viseme_I', 'viseme_SS', 'viseme_aa', 'viseme_U', 'viseme_FF', 'viseme_E', 'viseme_O', 'viseme_PP']
 const hash = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x) }
 /**
+ * A face made from a person's own picture moves less than a mask does (owner, 25.12.2026, of the wide grins: "stressful, disturbing").
+ * The mouth and the cheeks keep `CALM` of a feeling, and give most of what is left to the words while he speaks.
+ */
+const CALM = 0.42, SOFT = UNITS.map(u => /^mouth(Smile|Dimple|UpperUp|Press|Frown)|^cheek|^noseSneer/.test(u))
+export function calm(out: Float32Array, speaking: number): void {
+  const k = CALM * (1 - 0.45 * Math.min(1, speaking))
+  for (let i = 0; i < out.length; i++) if (SOFT[i]) out[i] = out[i]! * k
+}
+/**
  * Lips for a line that is being said: about seven shapes a second, each easing into the next, with the small rests of
  * a breath between phrases. Writes into `out` (UNITS), never allocates. `amount` 0 … 1 is how much he is speaking.
  */

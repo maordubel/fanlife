@@ -55,6 +55,7 @@ import {afterPick, castBookName, castEntry, castHere, castMeet} from '@/lib/life
 import {localVars} from '@/lib/life/hood/story/drama/local'
 import {DRAMAS, FARES, dramaActDone, dramaById, lineKey, dramaChoose, dramaFor, dramaScript, dramaStay, parseDramaEffect, type DramaOutcome} from '@/lib/life/hood/story/drama'
 import {dramaFace} from '@/lib/life/hood/story/drama/faces'
+import {portraitOf} from '@/lib/life/hood/portraits'
 import {WORKER_CLUB, WORKER_PLACES, fillPorted, loadWorker, workerDrama, workerFor, workerNext, workerTalkNow} from '@/lib/life/hood/story/drama/worker'
 import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
@@ -3270,6 +3271,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const flowTown = CLUB_TOWN[club.id] ?? null, folk = flowTown ? TOWN_PEOPLE[flowTown] : null
   /** the face of whoever is speaking: his Flow portrait when it has been painted (the mate grows up with the boy), else THE WORKER's */
   const faceOf = (who: string): string | null => {
+    // one set of pictures at every club, by his age and the year of the talk (rule life-one-face-every-club)
+    const pic = portraitOf(who, play.state.age, streetYear); if (pic) return pic
     const a = play.state.age, as = who === 'dad' ? 'father' : who === 'mate' ? (a >= 19 ? 'man' : a >= 13 ? 'teen' : 'mate') : who === 'kiosk' ? 'kiosk' : who === 'neighbour' ? 'neighbour' : who === 'mum' ? 'mother' : who
     // THE WORKER's club: THE WORKER's own plate of this person at this age; every other club: its town's painted face, else a universal one
     const own = who in CAST_OF_PERSON || who === 'mum' ? castPlate(club.id, who === 'mum' ? 'mum' : castWhoAt(who as keyof typeof CAST_OF_PERSON, yearOf(club.born, a)), a, yearOf(club.born, a)) : null
@@ -3314,7 +3317,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** THE WORKER's own names for the family roles (Kobi is Dad, Ofir the little one, Pogi the hero) speak as the club's people */
   function speakerName(sp: string): string { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? '' : isMother(sp) ? castName(club.id, 'mum', packNamesOf(club), hoodWord) ?? hoodWord('hood.who.mum') : sp === 'hero' ? (shell.name || heroDefault) : sp in names ? names[sp]! : castEntry(sp) ? castNameOf(sp) : sp === 'child' || sp === 'partner' ? w(`hood.who.${sp}`) : w(`dr.who.${sp}`) }
   speakerRef.current = speakerName
-  function speakerFace(sp: string): string | null { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? null : isMother(sp) ? faceOf('mum') : sp in names ? faceOf(sp) : sp.startsWith('player:') ? playerFace(club.things?.cards ?? [], sp) : dramaFace(club.id, sp, play.state.age) }
+  function speakerFace(sp: string): string | null { sp = SPEAKER_ALIAS[sp] ?? sp; return sp === 'n' ? null : isMother(sp) ? faceOf('mum') : sp in names ? faceOf(sp) : sp.startsWith('player:') ? playerFace(club.things?.cards ?? [], sp) : portraitOf(sp, play.state.age, streetYear) ?? dramaFace(club.id, sp, play.state.age) }
   function wd(k: string, extra: Record<string, string> = {}): string { return w(k, {...FARES, ...extra}) }
   /** a voice of a beat (rule life-speech): the crowd, the radio and the teller have no name and no face of their own */
   function voiceName(who: string): string { return who === 'crowd' || who === 'radio' ? '' : speakerName(who) || (names[who] ?? '') }

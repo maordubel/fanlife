@@ -441,3 +441,6 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [one-parsed-state](one-parsed-state.md) · The control file is parsed once for the whole server; what `readState()` returns is shared and never changed; a memo key holds only what the answer reads (25.12.2026)
 - [wake-copy](wake-copy.md) · A server that wakes reads what the last one worked out (open gates, fixtures) from the store; the key names everything the answer depends on (25.12.2026)
 - [life-stand-stairs](life-stand-stairs.md) · LIFE: the way in to every stand is the gate, the turnstile, stairs UP and a mouth the ground opens in; one file of numbers, three Blender models, no panel over the climb (25.12.2026)
+- [life-one-face-every-club](life-one-face-every-club.md) · LIFE: a person looks the same at every club, face, hair and build; the club gives the clothes their colours and the language gives the names (25.12.2026)
+- [life-drive-sheets-bind](life-drive-sheets-bind.md) · LIFE: the owner's character sheets bind: the sheet's own face on the head, one skin, looked at against the sheet before it ships; Mum and the hero first (25.12.2026)
+- [life-hair-grows](life-hair-grows.md) · LIFE: hair grows from the head, lock by lock, short hair too; no shell, no painted cap, no bald patch, 9,100 triangles on a phone (25.12.2026)

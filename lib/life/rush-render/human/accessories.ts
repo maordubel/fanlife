@@ -1,5 +1,7 @@
 import * as THREE from 'three'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {CURL_CUT, curlsFor, phoneCut} from './curls'
+import {groomOf} from './groom'
 
 // Shared meshes. Each piece moves with its own joint, including the ring finger.
 const at=new THREE.Vector3()
@@ -13,11 +15,33 @@ function wristOf(model:THREE.Object3D,hand:THREE.Object3D):{cx:number;cz:number;
   const x=(b.max.x-b.min.x)/2+.002,z=(b.max.z-b.min.z)/2+.002
   return x<.012||z<.012||x>.06||z>.06?null:{cx:(b.max.x+b.min.x)/2,cz:(b.max.z+b.min.z)/2,x,z,r:z}
 }
-export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
+type Glasses={geo:THREE.BufferGeometry;at:THREE.Vector3;turn:THREE.Quaternion;unit:number}
+/** two rims, a bridge and two arms, in half eye spacings from between his eyes: every point just clear of his own skin */
+function spectacles(model:THREE.Object3D):Glasses|null{
+  let skull:THREE.SkinnedMesh|undefined;model.traverse(o=>{if(o.name==='Head'&&(o as THREE.SkinnedMesh).isSkinnedMesh)skull=o as THREE.SkinnedMesh})
+  const bone=model.getObjectByName('head'),l=model.getObjectByName('eye_l'),r=model.getObjectByName('eye_r');if(!skull||!bone||!l||!r)return null
+  model.updateMatrixWorld(true)
+  const el=l.getWorldPosition(new THREE.Vector3()),er=r.getWorldPosition(new THREE.Vector3()),unit=el.distanceTo(er)/2,eye=el.lerp(er,.5),v=new THREE.Vector3(),skin:THREE.Vector3[]=[]
+  for(let i=0,n=skull.geometry.getAttribute('position').count;i<n;i++){skull.getVertexPosition(i,v).applyMatrix4(skull.matrixWorld).sub(eye).divideScalar(unit);if(Math.abs(v.y)<1.6&&v.z>-4)skin.push(v.clone())}
+  const front=(x:number,y:number)=>skin.reduce((z,p)=>Math.hypot(p.x-x,p.y-y)<.28?Math.max(z,p.z):z,-9),side=(z:number,s:number)=>skin.reduce((x,p)=>Math.abs(p.z-z)<.45&&Math.abs(p.y-.1)<.35?Math.max(x,p.x*s):x,0)
+  const tube=(pts:THREE.Vector3[],closed:boolean)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,closed),closed?36:14,.032,5,closed),P=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z),parts:THREE.BufferGeometry[]=[]
+  // the lenses stand in one plane, a little bent round the face, as far out as the nose and the cheeks ask
+  const LX=.84,LY=.64,CY=-.12,rim=(a:number)=>{const c=Math.cos(a),s=Math.sin(a);return [Math.sign(c)*Math.abs(c)**.8*LX,CY+Math.sign(s)*Math.abs(s)**.8*LY] as const};let stand=-9
+  for(let i=0;i<16;i++){const [x,y]=rim(i/16*Math.PI*2);for(const s of [-1,1]){const at=front(s+x,y);if(at>-3)stand=Math.max(stand,at+.16*(Math.abs(s+x)-.2)**2)}}
+  const z=(x:number)=>stand+.07-.16*(Math.abs(x)-.2)**2
+  for(const s of [-1,1]){
+    parts.push(tube(Array.from({length:16},(_,i)=>{const [x,y]=rim(i/16*Math.PI*2);return P(s+x,y,z(s+x))}),true))
+    const x0=s*(1+LX),deep=(q:number)=>Math.max(side(q,s)+.07,Math.abs(x0)+.05)*s;parts.push(tube([P(x0,.02,z(x0)),P(deep(-.6),.06,Math.min(-.5,z(x0)-.25)),P(deep(-1.6),.08,-1.6),P(deep(-2.6),.1,-2.6)],false))
+  }
+  parts.push(tube([P(-.18,.05,z(.18)),P(0,.17,z(0)+.05),P(.18,.05,z(.18))],false))
+  const geo=mergeGeometries(parts);for(const g of parts)g.dispose()
+  return geo?{geo,at:bone.worldToLocal(eye.clone()),turn:bone.getWorldQuaternion(new THREE.Quaternion()).invert(),unit:unit/bone.getWorldScale(new THREE.Vector3()).x}:null
+}
+export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:(hex:string)=>string=hex=>hex){
   const silver=keep(new THREE.MeshStandardMaterial({color:'#dedbd0',metalness:.56,roughness:.27}))
   const brass=keep(new THREE.MeshStandardMaterial({color:'#c6a579',metalness:.42,roughness:.36}))
   const leather=keep(new THREE.MeshStandardMaterial({color:'#462f28',roughness:.74}))
-  const yarn=keep(new THREE.MeshStandardMaterial({color:'#982632',roughness:.93}))
+  const yarn=keep(new THREE.MeshStandardMaterial({color:cloth('#982632'),roughness:.93}))
   const circle=keep(new THREE.TorusGeometry(1,.125,7,24))
   const band=keep(new THREE.CylinderGeometry(1,1,1,18,1,true))
   const disk=keep(new THREE.CylinderGeometry(1,1,1,20))
@@ -25,23 +49,47 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T){
     new THREE.Vector3(-.072,0,-.015),new THREE.Vector3(-.065,-.028,.07),
     new THREE.Vector3(0,-.12,.148),new THREE.Vector3(.065,-.028,.07),new THREE.Vector3(.072,0,-.015)
   ]),28,.0029,5,false))
+  const wire=keep(new THREE.MeshStandardMaterial({color:'#5c5650',metalness:.5,roughness:.35})),glasses=new Map<string,Glasses>()
   const grown=new Map<string,THREE.BufferGeometry>(),curlMats=new Map<string,THREE.Material>()
   // `age`: 0 the childhood's years, 1 from 1990, 2 from 2006 (human.ts period): his curls go grey with him
-  // `hairOnly`: he is dressed from the wardrobe, which brings its own watch, ring and band
-  return (model:THREE.Object3D,id:string,lite:boolean,age=0,hairOnly=false)=>{
+  // `dressed`: his clothes bring their own band, watch and chain; the rings in her ears and the glasses on his nose are theirs in any clothes
+  return (model:THREE.Object3D,id:string,lite:boolean,age=0,dressed=false)=>{
     const name=id.replace(/^look-hta-/,'')
-    const own=CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
+    const /* his curls are his whatever he wears */ own=groomOf(id)?undefined:CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
     const geo=cut&&head?grown.get(id)??curlsFor(model,cut):null
     if(cut&&head&&geo){
       if(!grown.has(id))grown.set(id,keep(geo))
-      const colour=new THREE.Color(cut.colour).lerp(new THREE.Color('#aaa49c'),[0,.22,.72][age]??0),tone=colour.getHexString()
+      const colour=new THREE.Color(cut.colour).lerp(new THREE.Color('#aaa49c'),(cut.grey??[0,.22,.72])[age]??0),tone=colour.getHexString()
       const mat=curlMats.get(tone)??keep(new THREE.MeshStandardMaterial({color:colour,vertexColors:true,roughness:.8}));curlMats.set(tone,mat)
       const mesh=new THREE.Mesh(geo,mat);mesh.name='Curls';mesh.castShadow=!lite;head.add(mesh)
     }
-    if(hairOnly)return
     const add=(parent:THREE.Object3D,g:THREE.BufferGeometry,m:THREE.Material,label:string)=>{
       const piece=new THREE.Mesh(g,m);piece.name=label;parent.add(piece);return piece
     }
+    // the hoops of her sheet, hung where her own lobes are
+    const hoop={rachel:.0125,'keren-teen':.017,'keren-adult':.017,neighbour:.009}[name]
+    if(hoop){
+      let skull:THREE.SkinnedMesh|undefined;model.traverse(o=>{if(o.name==='Head'&&(o as THREE.SkinnedMesh).isSkinnedMesh)skull=o as THREE.SkinnedMesh})
+      const bone=model.getObjectByName('head'),l=model.getObjectByName('eye_l'),r=model.getObjectByName('eye_r')
+      if(skull&&bone&&l&&r){
+        model.updateMatrixWorld(true)
+        const el=l.getWorldPosition(new THREE.Vector3()),er=r.getWorldPosition(new THREE.Vector3()),unit=el.distanceTo(er)/2,eye=el.lerp(er,.5),v=new THREE.Vector3(),lobe:[THREE.Vector3|null,THREE.Vector3|null]=[null,null]
+        for(let i=0,n=skull.geometry.getAttribute('position').count;i<n;i++){
+          skull.getVertexPosition(i,v).applyMatrix4(skull.matrixWorld);const x=(v.x-eye.x)/unit,y=(v.y-eye.y)/unit,z=(v.z-eye.z)/unit
+          if(y<-1.75||y>-.9||z<-3.4||z>-1.2||Math.abs(x)<2.1)continue
+          const k=x<0?0:1,had=lobe[k];if(!had||Math.abs(v.x-eye.x)-.5*(v.y-eye.y)>Math.abs(had.x-eye.x)-.5*(had.y-eye.y))lobe[k]=v.clone()
+        }
+        for(const p of lobe)if(p){
+          const e=add(bone,circle,brass,'Hoop');p.y-=hoop*.8;e.position.copy(bone.worldToLocal(p));e.quaternion.copy(bone.getWorldQuaternion(new THREE.Quaternion())).invert();e.rotateY(Math.PI/2-.35*Math.sign(p.x-eye.x));e.scale.setScalar(hoop)
+        }
+      }
+    }
+    // his sheet at eighty: thin wire glasses, made to his own nose and temples
+    if(name==='kobi'&&age>2){
+      const bone=model.getObjectByName('head'),made=bone&&(glasses.get(id)??spectacles(model))
+      if(bone&&made){if(!glasses.has(id)){keep(made.geo);glasses.set(id,made)};const g=add(bone,made.geo,wire,'Spectacles');g.position.copy(made.at);g.quaternion.copy(made.turn);g.scale.setScalar(made.unit)}
+    }
+    if(dressed)return
     const ring=model.getObjectByName('ring_01_l')
     if(!lite && ring && ['kobi','rachel','kiosk','neighbour','pogi-adult'].includes(name)){
       const r=add(ring,circle,name==='kobi'?silver:brass,'WeddingBand')

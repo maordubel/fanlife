@@ -2489,7 +2489,7 @@
 - **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Wish her well, and mean it → “She hugs you, briefly. She sends one postcard. You keep it.” · Help her pack → “Three boxes, labelled. She labels yours “the one who helped”.” · Ask her to stay → Melanie: “You don’t get to ask that.”
-- **Handoff back to gameplay:** the mini-game “The first shift”. Then control returns in the street at The quiet square.
+- **Handoff back to gameplay:** the mini-game “Arms full”. Then control returns in the street at The quiet square.
 - **Contract (§4):** hook “I’m leaving for a year. Work. I’m not asking you anything. I’m telling you because you’re…” · need: Melanie wants: For the evening she planned to count as much as any match. · collision “I’m leaving for a year. Work. I’m not asking you anything. I’m telling you because you’re…” · approaches: 3 answers · play: the conversation · complication: Wish her well, and mean it / Help her pack / Ask her to stay · payoff “She hugs you, briefly. She sends one postcard. You keep it.” · aftermath: You wished her well. One postcard, kept. · You helped her pack. · You asked. She went anyway, rightly.
 
 **The scene, word for word**
@@ -2509,7 +2509,7 @@
   > *Three boxes, labelled. She labels yours “the one who helped”.*
   - **What stays:** “You helped her pack.” · later he is greeted: “She sends a photo of the boxes, arrived.”
   - **Effects:** fondness +2 · trust +1
-  - **Mini-game:** “The first shift” (`crate-shift`) — Glass left, cans right, on the beat. How: On the beat, tap left for glass or right for cans. Move glass left and cans right. Wait for the beat before placing a crate. When the van is empty, he counts the notes into your hand.
+  - **Mini-game:** “Arms full” (`shirt-rescue`) — Carry the crates without dropping one. How: Hold to walk. Slide to the side it leans. Keep your finger down to move. Make small corrections left or right to keep the crates upright. Let go to stop.
 
 - **Ask her to stay** `ask`
   > **Melanie:** “You don’t get to ask that.”
@@ -10687,13 +10687,17 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.act`
 
 - `story.act.ball-back.cut.1`: “You’re the smallest here”
+- `story.act.ball-back.cut.1.gate`: “Over the wall they’re training”
 - `story.act.ball-back.cut.2`: “And the ball is with you”
 - `story.act.ball-back.detail`: “Pull back and the way the ball will fly is drawn. One of ours shakes them off for two seconds and lifts an arm: put it in those hands. Quick, before the ring closes.”
+- `story.act.ball-back.detail.gate`: “The ball came over the wall and three players want it back. Pull back and its way is drawn in the air. The one with both arms up is behind the steward’s back: land it in those hands.”
 - `story.act.ball-back.story.none`: “It rolled away from everybody. They laughed, and so did you.”
 - `story.act.ball-back.story.some`: “Nobody wrote it down. They looked over and pointed.”
+- `story.act.ball-back.story.some.gate`: “They played on. One of them clapped at a wall, for you.”
 - `story.act.ball-back.title`: “The ball back”
 - `story.act.ball-back.touch`: “Pull back and let go, like a sling.”
 - `story.act.ball-back.verb`: “To the line”
+- `story.act.ball-back.verb.gate`: “To the wall”
 - `story.act.carry-on`: “Carry on”
 - `story.act.cloth-roll.cut.1`: “One night, one cloth”
 - `story.act.cloth-roll.cut.2`: “Tomorrow it goes up”
@@ -11487,6 +11491,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.steward`: “The steward has it”
 - `story.act3d.call.still`: “Still”
 - `story.act3d.call.tea`: “The tea!”
+- `story.act3d.call.thanks`: “Thank you!”
 - `story.act3d.call.theirs`: “To the wrong shirt”
 - `story.act3d.call.thelot`: “All yours”
 - `story.act3d.call.three`: “Now!”
@@ -12565,6 +12570,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.toss.goal.done`: “Full time”
 - `story.act3d.toss.goal.free`: “One is alone. Now!”
 - `story.act3d.toss.goal.gate`: “He’s past. Behind his back!”
+- `story.act3d.toss.goal.gate.end`: “They’re playing again”
 - `story.act3d.toss.goal.gate.wait`: “Wait till he walks past”
 - `story.act3d.toss.goal.goal`: “Where is the other ball?”
 - `story.act3d.toss.goal.wait`: “Wait for the raised arm”

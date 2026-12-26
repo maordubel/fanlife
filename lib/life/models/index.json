@@ -567,9 +567,9 @@
    "file": "/life/games/court.glb",
    "phone": null,
    "far": null,
-   "kb": 40,
+   "kb": 39,
    "phoneKb": null,
-   "tris": 1330,
+   "tris": 1318,
    "farTris": null,
    "draws": 2,
    "size": [
@@ -773,9 +773,9 @@
    "file": "/life/games/flag.glb",
    "phone": null,
    "far": null,
-   "kb": 8,
+   "kb": 11,
    "phoneKb": null,
-   "tris": 132,
+   "tris": 252,
    "farTris": null,
    "draws": 2,
    "size": [
@@ -2137,11 +2137,11 @@
    "file": "/life/games/street.glb",
    "phone": null,
    "far": null,
-   "kb": 106,
+   "kb": 122,
    "phoneKb": null,
-   "tris": 3132,
+   "tris": 3632,
    "farTris": null,
-   "draws": 14,
+   "draws": 15,
    "size": [
     21.2,
     10.71,
@@ -3890,7 +3890,8 @@
    "skinned": true,
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
-    "lib/life/hood/looks.ts"
+    "lib/life/hood/looks.ts",
+    "lib/life/rush-render/human/hairline.ts"
    ]
   },
   {
@@ -4284,6 +4285,7 @@
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
     "lib/life/hood/looks.ts",
+    "lib/life/rush-render/human/hairline.ts",
     "lib/life/rush-render/human/motion.ts",
     "lib/life/rush-render/human/portrait.ts"
    ]

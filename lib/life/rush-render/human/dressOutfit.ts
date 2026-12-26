@@ -34,7 +34,7 @@ export function createTailor(t: Tailor) {
   /** the cloth of an outfit's top on any mesh of it */
   const topMat = (o: Outfit, src: THREE.Material, neck: number, inner: boolean, both = false, under?: number, arm?: number) => t.mat(`coat|${src.uuid}|${o.print ?? ''}|${both}|${inner ? 'in|' + o.top.b : [o.top.cut, o.top.a, o.top.b, o.top.c, o.top.no ?? ''].join('|')}|${neck.toFixed(3)}|${under?.toFixed(3) ?? ''}|${arm ?? ''}`, src, m => {
     if (both) m.side = THREE.DoubleSide
-    detail(m, t.lite, 'cloth'); coat(m, {kind: 'top', cut: inner ? 'tee' : o.top.cut, a: inner ? o.top.b : o.top.a, b: o.top.b, c: o.top.c, no: inner ? undefined : o.top.no, neck, under, arm, ...(o.print ? {print: {body: pic(printFile(o.print, 'body'), o.top.a), arm: pic(printFile(o.print, 'arm'), o.top.a)}} : {})}) })
+    detail(m, t.lite, 'cloth'); coat(m, {kind: 'top', cut: inner ? 'tee' : o.top.cut, a: inner ? o.top.b : o.top.a, b: o.top.b, c: o.top.c, no: inner ? undefined : o.top.no, neck, under, arm, inside: inner, ...(o.print ? {print: {body: pic(printFile(o.print, 'body'), o.top.a), arm: pic(printFile(o.print, 'arm'), o.top.a)}} : {})}) })
   const legMat = (o: Outfit, src: THREE.Material, knee: number, waist = 0, hip?: number) => t.mat(`leg|${src.uuid}|${o.bottom.cut}|${o.bottom.a}|${o.bottom.b}|${knee.toFixed(3)}|${waist.toFixed(3)}|${hip?.toFixed(3) ?? ''}`, src, m => { if (knee) m.side = THREE.DoubleSide; detail(m, t.lite, 'cloth'); coat(m, {kind: 'leg', cut: o.bottom.cut, a: o.bottom.a, b: o.bottom.b, knee, waist, hip}) })
 
   const hatMat = (id: string) => t.mat(`hat|${id}`, plain, m => { m.map = pic(printFile(id, 'body'), '#7d6d58'); m.side = THREE.DoubleSide; detail(m, t.lite, 'cloth') })
