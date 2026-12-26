@@ -78,10 +78,10 @@ export type Scalp = {points: Float32Array; rest: Float32Array; index: ArrayLike<
 export const COAT = {ways: 24, rows: 20, top: -3, step: .6} as const
 const coatAt = (c: Float32Array, x: number, y: number, z: number): number => { const r = Math.floor((COAT.top - y) / COAT.step); if (r < 0 || r >= COAT.rows) return 0; const w = Math.floor((Math.atan2(x, z) / (2 * Math.PI) + 1) * COAT.ways + .5) % COAT.ways; return c[r * COAT.ways + w]! }
 
-export type Hair = {pos: number[]; nor: number[]; tan: number[]; rgb: number[]; uv: number[]; idx: number[]; low: number[]}
+export type Hair = {pos: number[]; nor: number[]; tan: number[]; rgb: number[]; uv: number[]; idx: number[]; low: number[]; /** how much of the head's swing each point takes (hairSwing.ts) */ free: number[]}
 /** everything in half eye spacings from between the eyes: x to his left, y up, z forward */
 export function comb(g: Groom, scalp: Scalp): Hair {
-  const roll = dice(4241), h: Hair = {pos: [], nor: [], tan: [], rgb: [], uv: [], idx: [], low: []}
+  const roll = dice(4241), h: Hair = {pos: [], nor: [], tan: [], rgb: [], uv: [], idx: [], low: [], free: []}
   const a = new V(), b = new V(), c = new V(), ra = new V(), rb = new V(), rc = new V(), p = new V(), n = new V(), t = new V(), w = new V(), q = new V(), d = new V(), f = new V()
   const {high, temples, side} = {side: .2, ...g.line}
   const sum: number[] = [], tri: number[] = []; let total = 0
@@ -100,8 +100,9 @@ export function comb(g: Groom, scalp: Scalp): Hair {
   const skull = (v: THREE.Vector3) => { if (v.y < 1.4) return 0; const gx = bin(v.x), gz = bin(v.z + CROWN.z), x0 = Math.floor(gx), z0 = Math.floor(gz), u = gx - x0, w1 = gz - z0, at = (x: number, z: number) => bump[Math.min(G - 1, z) * G + Math.min(G - 1, x)]!
     return (at(x0, z0) * (1 - u) + at(x0 + 1, z0) * u) * (1 - w1) + (at(x0, z0 + 1) * (1 - u) + at(x0 + 1, z0 + 1) * u) * w1 }
   /** one lock through `path` (its own points), `wide` across, from the picture's column `col` */
-  const lock = (path: THREE.Vector3[], wide: number, col: number, shade: number, twist: number, fine = .3) => {
+  const lock = (path: THREE.Vector3[], wide: number, col: number, shade: number, twist: number, fine = .3, loose = 1) => {
     const base = h.pos.length / 3, N = path.length - 1; let far = 0; for (let s = 1; s <= N; s++) far += path[s]!.distanceTo(path[s - 1]!)
+    const give = loose * (.08 + .92 * S(far, 1.1, 6.5)) // a crop hardly stirs, a long curl goes with it
     wide *= THREE.MathUtils.clamp(far / 1.9, .34, 1) // a short lock is a narrow one
     for (let s = 0; s <= N; s++) {
       const k = s / N; t.copy(path[Math.min(N, s + 1)]!).sub(path[Math.max(0, s - 1)]!).normalize()
@@ -112,7 +113,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
         h.pos.push(p.x + d.x * half * j, p.y + d.y * half * j, p.z + d.z * half * j)
         // lit as one head of hair, a little by its own roundness
         f.copy(n).addScaledVector(d, .3 * j).normalize(); h.nor.push(f.x, f.y, f.z); h.tan.push(t.x, t.y, t.z)
-        const deep = shade * (.68 + .32 * S(k, 0, .35)) * (1 + .25 * k); h.rgb.push(deep, deep * (1 - .02 * k), deep * (1 - .05 * k)); h.uv.push((col + (j < 0 ? .03 : .97)) / 8, 1 - LOCKS * k); h.low.push(S(-p.y, 3.2, 6.5))
+        const deep = shade * (.68 + .32 * S(k, 0, .35)) * (1 + .25 * k); h.rgb.push(deep, deep * (1 - .02 * k), deep * (1 - .05 * k)); h.uv.push((col + (j < 0 ? .03 : .97)) / 8, 1 - LOCKS * k); h.low.push(S(-p.y, 3.2, 6.5)); h.free.push(give * k * (.4 + .6 * k))
       }
       if (s < N) { const o = base + s * 2; h.idx.push(o, o + 2, o + 1, o + 1, o + 2, o + 3) }
     }
@@ -131,7 +132,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
       p.copy(at).addScaledVector(ax, x * size * .5).addScaledVector(ay, y * size * .5)
       const m = (Math.max(k0At(p), 1) + lay * (1 - .3 * rr * rr) + tilt * up) / egg(p); if (m > 0) p.set(p.x * m, CROWN.y + (p.y - CROWN.y) * m, -CROWN.z + (p.z + CROWN.z) * m)
       out(p, n); f.copy(n).addScaledVector(ax, x * .5).addScaledVector(ay, y * .5).normalize(); t.crossVectors(hub, d.copy(ax).multiplyScalar(x).addScaledVector(ay, y)); if (t.lengthSq() < .001) t.copy(ax); t.normalize()
-      const c1 = deep * (.86 + .2 * up * .5); h.pos.push(p.x, p.y, p.z); h.nor.push(f.x, f.y, f.z); h.tan.push(t.x, t.y, t.z); h.rgb.push(c1, c1 * .98, c1 * .95); h.uv.push((tile + .5 + x * .49 * flip) / 4, (1 - LOCKS) * (.5 + y * .49)); h.low.push(0)
+      const c1 = deep * (.86 + .2 * up * .5); h.pos.push(p.x, p.y, p.z); h.nor.push(f.x, f.y, f.z); h.tan.push(t.x, t.y, t.z); h.rgb.push(c1, c1 * .98, c1 * .95); h.uv.push((tile + .5 + x * .49 * flip) / 4, (1 - LOCKS) * (.5 + y * .49)); h.low.push(0); h.free.push(.05 * rr)
       if (i < M && j < M) { const o = base + j * (M + 1) + i; h.idx.push(o, o + 1, o + M + 1, o + 1, o + M + 2, o + M + 1) }
     }
   }
@@ -144,7 +145,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
   const down = (many: number) => { const at = new V(); for (let i = 0, got = 0; i < many * 60 && got < many; i++) { plant(at); const h0 = hairOver(at.x, at.y, at.z, high, temples, side, 1); if (h0 > .42 || at.y < 1.3) continue; got++
     out(at, n); d.set(at.x * .5 + (roll() - .5) * .7, .55 + .5 * roll(), -.75); d.addScaledVector(n, -d.dot(n)).normalize(); const L = .5 + .45 * roll(), path: THREE.Vector3[] = []
     for (let s = 0; s <= 2; s++) { q.copy(at).addScaledVector(d, (s / 2 - .35) * L); const m = (Math.max(k0At(q), 1) + .012 + .01 * s) / egg(q); path.push(new V(q.x * m, CROWN.y + (q.y - CROWN.y) * m, -CROWN.z + (q.z + CROWN.z) * m)) }
-    lock(path, 1 + .6 * roll(), 7, .7 + .3 * roll(), 0) } }
+    lock(path, 1 + .6 * roll(), 7, .7 + .3 * roll(), 0, .3, 0) } }
   if (g.cut === 'bob' || g.cut === 'chin') {
     const full = g.cut === 'chin'
     // close to the skin a dark coat of tufts; over it every curl by itself, a flat ringlet that grows out of the head, hangs and turns
@@ -190,7 +191,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
       const N = 11, air = g.cut === 'up' ? .22 + .3 * roll() + .12 * front : g.cut === 'pony' ? .03 + .05 * roll() : .06 + .2 * front + .07 * roll(), puff = (g.cut === 'pony' ? .12 : g.cut === 'half' ? .62 : 1) * S(root.z, -2.6, -.6) * (.55 + roll() * .9), sag = (1 - top) * (.55 + .5 * roll()), part = root.x - g.sweep * 2, away = Math.sign(part) * Math.min(1, Math.abs(part) / .9), ph = roll() * 6.28, slip = (roll() - .5) * .8
       for (let s = 1; s <= N; s++) { const k = s / N; q.lerpVectors(root, knot, k); q.x += slip * Math.sin(k * 3.1) + away * puff * 1.5 * Math.sin(Math.min(1, k * 1.5) * 3.1); q.y -= (sag + puff * .55) * Math.sin(Math.min(1, k * 1.3) * 3.1); const m = (Math.max(k0, skull(q)) + air * Math.sin(Math.min(1, k * 1.25) * 3.1) + .02) / egg(q); q.set(q.x * m, CROWN.y + (q.y - CROWN.y) * m, -CROWN.z + (q.z + CROWN.z) * m)
         if (k > .85) q.lerp(knot, (k - .85) * 3); const ring = g.wave * (g.cut === 'half' ? .8 * Math.min(1, k * 4) * (1 - k) * (.55 + .45 * front) : .3 * front); q.x += Math.sin(ph + k * 9) * ring; if (g.cut === 'half') { q.y += Math.abs(Math.cos(ph + k * 11)) * ring * .35; q.z += Math.cos(ph + k * 9) * ring * .5 } path.push(q.clone()) }
-      lock(path, g.wide * (.9 + roll() * .4), g.cut === 'half' ? 4 + col % 3 : col, shade, (roll() - .5) * .5); continue
+      lock(path, g.wide * (.9 + roll() * .4), g.cut === 'half' ? 4 + col % 3 : col, shade, (roll() - .5) * .5, .3, 0); continue
     }
     const L = (g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape) * (.75 + roll() * .45), N = 9, step = L / N
     f.copy(root).sub(whorl); f.x += g.sweep * 2.6 * front * (root.x * g.sweep > -1.4 ? 1 : .3); f.addScaledVector(n, -f.dot(n)).normalize(); f.y -= .8 * (1 - top); f.normalize()
@@ -215,7 +216,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
       if (tendril) { const x0 = side0 * (2.75 + roll() * .25), z0 = -1.6 - roll() * .7, L = 3.4 + roll() * 1.6, ph = roll() * 1.2; for (let s = 0; s <= 14; s++) { const k = s / 14; q.set(x0 + side0 * .25 * Math.sin(k * 3.1) + .2 * Math.sin(ph + k * 11), 1.4 - L * k, z0 + .35 * k + .2 * Math.cos(ph + k * 11)); clear(q, .05, .1); path.push(q.clone()) } lock(path, g.wide * .42, 4 + Math.floor(roll() * 3), .8 + roll() * .3, roll() - .5); continue }
       const at = roll() * 6.28, high0 = roll(), span = .7 + roll() * .8, R0 = (2.5 - 1.75 * high0) * (1 + .12 * roll()), y0 = 3.1 + 2.35 * high0, ph = roll() * 6.28
       for (let s = 0; s <= 10; s++) { const k = s / 10, w0 = at + (k - .5) * span; q.set(R0 * Math.sin(w0), y0 + .42 * Math.sin(k * 3.1) + .14 * Math.sin(ph + k * 6), -2.9 + R0 * 1.12 * Math.cos(w0) - .5 * high0); clear(q, .16, .1); path.push(q.clone()) }
-      lock(path, g.wide * (1.05 + roll() * .5), Math.floor(roll() * 7), .74 + roll() * .4, (roll() - .5) * .9)
+      lock(path, g.wide * (1.05 + roll() * .5), Math.floor(roll() * 7), .74 + roll() * .4, (roll() - .5) * .9, .3, .08)
     }
   }
   if (g.cut === 'half' || g.cut === 'pony') {
@@ -278,7 +279,7 @@ export function groomFor(model: THREE.Object3D, g: Groom, had?: THREE.BufferGeom
   if (g.cut === 'half' || g.cut === 'pony') model.traverse(o => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh || !/Clothes|^Body/.test(m.name) && !/tint_|clothes/.test((m.material as THREE.Material).name)) return; const P = m.geometry.getAttribute('position')
     for (let i = 0; i < P.count; i++) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld).sub(eye).divideScalar(unit); const row = Math.floor((COAT.top - v.y) / COAT.step), z = v.z + 2.6, R = Math.hypot(v.x, z); if (row < 0 || row >= COAT.rows || R > 6.5) continue
       const way = Math.floor((Math.atan2(v.x, z) / (2 * Math.PI) + 1) * COAT.ways + .5) % COAT.ways, at = row * COAT.ways + way; coat[at] = Math.max(coat[at]!, R) } })
-  const hair = comb(g, {points, rest: rest.array as Float32Array, index: H.geometry.index.array, coat}), names = H.skeleton.bones.map(b => b.name), on = names.indexOf('head'), body = Math.max(0, names.indexOf('spine_03')), count = hair.pos.length / 3
+  const hair = comb(g, {points, rest: rest.array as Float32Array, index: H.geometry.index.array, coat}), names = H.skeleton.bones.map(b => b.name), on = names.indexOf('head'), count = hair.pos.length / 3
   // under a hat only what falls out from below it: a triangle with a corner over the brim's line is inside the hat
   if (hat) hair.idx = hair.idx.filter((_, i, a) => { const t = i - i % 3; return [0, 1, 2].every(k => { const at = a[t + k]! * 3; return hair.pos[at + 1]! < 1.55 - .1 * hair.pos[at + 2]! - .25 * Math.max(0, -hair.pos[at + 2]! - 2) }) })
   // from the street back into the skin's own space, as the head's vertices stand there
@@ -286,9 +287,16 @@ export function groomFor(model: THREE.Object3D, g: Groom, had?: THREE.BufferGeom
   const pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), tan = new Float32Array(count * 3), si = new Uint16Array(count * 4), sw = new Float32Array(count * 4)
   for (let i = 0; i < count; i++) {
     v.fromArray(hair.pos, i * 3).multiplyScalar(unit).add(eye).applyMatrix4(back).toArray(pos, i * 3); v.fromArray(hair.nor, i * 3).applyMatrix3(turn).normalize().toArray(nor, i * 3); v.fromArray(hair.tan, i * 3).applyMatrix3(turn).normalize().toArray(tan, i * 3)
-    si[i * 4] = on; si[i * 4 + 1] = body; sw[i * 4] = 1 - hair.low[i]!; sw[i * 4 + 1] = hair.low[i]!
+    // his head, his back (what lies on it stays on it), and the weight that swings after him: HAIR_BONES
+    const low = hair.low[i]!, free = hair.free[i]! * (1 - .7 * low); si[i * 4 + 1] = 1; si[i * 4 + 2] = 2; sw[i * 4 + 1] = low * (1 - free); sw[i * 4 + 2] = free; sw[i * 4] = Math.max(0, 1 - low * (1 - free) - free)
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('hairT', new THREE.BufferAttribute(tan, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(hair.rgb, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(hair.uv, 2))
   geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); geo.setIndex(hair.idx)
   return {geo, head: H}
+}
+
+/** a haircut's own three bones: the head, the back and the swing, which hangs on the head and starts where the head is */
+export function hairBones(head: THREE.SkinnedMesh): {skeleton: THREE.Skeleton; swing: THREE.Bone} {
+  const S0 = head.skeleton, on = S0.bones.findIndex(b => b.name === 'head'), body = Math.max(0, S0.bones.findIndex(b => b.name === 'spine_03')), swing = new THREE.Bone(); swing.name = 'hair_swing'; S0.bones[on]!.add(swing)
+  return {skeleton: new THREE.Skeleton([S0.bones[on]!, S0.bones[body]!, swing], [on, body, on].map(i => S0.boneInverses[i]!.clone())), swing}
 }

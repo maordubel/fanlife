@@ -4,7 +4,8 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {describe, expect, it} from 'vitest'
-import {groomFor, groomOf, phoneGroom} from '@/lib/life/rush-render/human/groom'
+import {HANG} from '@/lib/life/rush-render/human/hairSwing'
+import {groomFor, groomOf, hairBones, phoneGroom} from '@/lib/life/rush-render/human/groom'
 import {hairOver} from '@/lib/life/rush-render/human/hairline'
 import {portrait} from '@/lib/life/rush-render/human/portrait'
 import {parts} from '@/lib/life/rush-render/human/storyLook'
@@ -62,6 +63,15 @@ describe('LIFE · a haircut of locks covers the head it was made for', () => {
       for (let i = 0; i < P.count; i++) { if (F.getY(i) < 1.6 || hairOver(F.getX(i), F.getY(i), F.getZ(i), g.line.high, g.line.temples, g.line.side ?? .2, 1) < .9) continue
         a.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i).normalize(); ray.set(a.addScaledVector(n, -0.004), n); ray.far = 0.14; scalp++; if (!ray.intersectObject(locks).length) open++ }
       expect(scalp).toBeGreaterThan(era > 1 ? 70 : 80) /* a man going back at the temples has less of it to look at */; expect(open / scalp, `${open} of ${scalp} open, ${tris} triangles`).toBeLessThan(g.cut === 'half' || g.cut === 'pony' ? 0.12 : 0.08) // combed back, it has a parting, and the parting is painted hair too
+      if (cut !== g) continue
+      // and the moment he stops from a run, or turns: the hair has gone as far as it ever goes and the head under it is still not bare
+      const own = hairBones(made.head), moved = new THREE.SkinnedMesh(made.geo, new THREE.MeshBasicMaterial()); moved.bind(own.skeleton, made.head.bindMatrix); moved.matrixWorld.copy(made.head.matrixWorld)
+      const turn = own.swing.parent!.getWorldQuaternion(new THREE.Quaternion()).invert(), size = own.swing.parent!.getWorldScale(new THREE.Vector3())
+      for (const way of [[0, 0, 1], [0, 0, -1], [1, 0, 0]] as const) { own.swing.position.set(way[0], way[1], way[2]).multiplyScalar(HANG.most).applyQuaternion(turn).divide(size); scene.updateMatrixWorld(true); const now = still(moved); let bare = 0, asked = 0
+        for (let i = 0; i < P.count; i += 3) { if (F.getY(i) < 1.6 || hairOver(F.getX(i), F.getY(i), F.getZ(i), g.line.high, g.line.temples, g.line.side ?? .2, 1) < .9) continue
+          a.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i).normalize(); ray.set(a.addScaledVector(n, -0.004), n); ray.far = 0.2; asked++; if (!ray.intersectObject(now).length) bare++ }
+        expect(bare / asked, `${bare} of ${asked} bare, ${way}`).toBeLessThan(0.16) }
+      own.swing.removeFromParent()
     }
   }, 60_000)
 })
