@@ -83,7 +83,7 @@ const NIGHTS_ADULT: Mission[] = [
   },
   /* a lamp, a small bed, and Dad on the last bus back: once it was the other way round */
   {
-    ...adult, id: 'the-small-lamp', age: 35, giver: 'neighbour', place: 'home', hour: at(4, 50), needs: {has: ['story:parent']},
+    ...adult, id: 'the-small-lamp', age: 35, giver: 'neighbour', place: 'home', hour: at(4, 50), needs: {has: ['story:parent'], little: true},
     approaches: [
       a('beside-the-bed', [talk('neighbour', s('the-small-lamp', 'bed'))], [{bond: 'child', n: 2}]),
       a('down-to-the-stop', [go('corner')], [{bond: 'child', n: 1}, {bond: 'dad', n: 1}]),

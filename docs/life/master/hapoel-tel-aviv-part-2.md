@@ -2867,7 +2867,7 @@
 > **Ofir:** “A sofa, a baby, a pot. Tonight.”
 
 - If he comes back while it is open — Ofir: “It’s nearly eight. The row’s half coats.”
-- When it is done — Ofir: “Same row next week. Bring the soup.”
+- When it is done — Ofir: “Same row next week. Soup with a lid.”
 
 **How he does it (2 ways; the ones with no condition are always open)**
 
@@ -2881,7 +2881,7 @@
       - **Mini-game opens here:** “The knot” (`lost-scarf`) — Round once, then pull down. How: Circle the knot, then pull down. Trace a full circle around the middle without lifting your finger. Pull down to tighten, then help the kid with the next knot. Scene: A scarf in a hallway mirror.
    - **What this way changes:** reputation +1
 
-**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “Move up. No. The other up.”
+**The one last step every way ends on:** Talk to Ofir (The corner): Ofir: “Somebody sat on the soup. Nobody’s owned up.”
 
 **Aftermath**
 
@@ -7933,8 +7933,8 @@
 
 - `story.entry.bridge.the-key`: “The kiosk shutter is halfway down, in the middle of the day.”
 - `story.keep.the-key`: “A key on a string”
-- `story.mem.the-key.offer.bought`: “You bought it, you never opened it. Tonight, open it.”
-- `story.mem.the-key.offer.sold`: “He bought it and never opened it. I kept a key.”
+- `story.mem.the-key.offer.bought`: “It’s yours, and it never opened. Tonight?”
+- `story.mem.the-key.offer.sold`: “He never opened it. I kept a key.”
 
 ---
 

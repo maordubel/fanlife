@@ -1637,8 +1637,8 @@
 
 - `story.entry.bridge.the-key`: “The kiosk shutter is halfway down, in the middle of the day.”
 - `story.keep.the-key`: “A key on a string”
-- `story.mem.the-key.offer.bought`: “You bought it, you never opened it. Tonight, open it.”
-- `story.mem.the-key.offer.sold`: “He bought it and never opened it. I kept a key.”
+- `story.mem.the-key.offer.bought`: “It’s yours, and it never opened. Tonight?”
+- `story.mem.the-key.offer.sold`: “He never opened it. I kept a key.”
 
 ---
 
