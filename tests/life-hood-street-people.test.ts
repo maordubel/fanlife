@@ -68,7 +68,7 @@ describe('body language of his own', () => {
     expect(streetRow(seeds(400), {year: Y10, club: 'hapoel-tel-aviv'}).filter(w => w.idle === 'phone').length).toBeGreaterThan(20)
   })
   it("the street's four and the cast book stand by their tic", () => {
-    expect(signatureIdle('dad', null, 1986)).toBe('paper')
+    expect(signatureIdle('dad', null, 1986)).toBe('pockets')
     expect(signatureIdle('mate', null, 1986)).toBe('bounce')
     expect(signatureIdle('kiosk', null, 1986)).toBe('count')
     expect(signatureIdle('anyone', 'drum', 1986)).toBe('drum')

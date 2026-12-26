@@ -9,7 +9,8 @@ import {createCloths} from '../../../kit/worn/cloth'
 import type {Print} from '../../../kit/worn/paint'
 import type {WornKit} from '../../../kit/worn/record'
 import * as THREE from 'three'
-import {onPhone, pictureCap, sendUnder} from '../look/diet'
+import {capFor, onPhone, pictureCap, sendAt, sendUnder} from '../look/diet'
+import {ceilingFor, pictureStream} from '../look/stream'
 import {gpuHurt} from '../look/sharp'
 import {createTroupe, humanOf, humanPoint, type HumanOptions, type Troupe} from '../human/human'
 import {pose, makeFigure, kitTexture, HAIR, PANTS, SKIN_TONES, TOPS, type Pose} from '../figure'
@@ -57,11 +58,12 @@ export function createCine(o: CineOpts): CineView {
   // the film opens over a city that is still on the card, with its own people uploaded a second time: on a phone it is always
   // the light film, its pictures cut to a phone's size (look/diet.ts), and it gives everything back the moment it ends
   // (measured 22.12.2026: the opening on High held 950 MB, and what the film took stayed after it)
-  const phone = onPhone(), {canvas, film} = o, lite = o.lite || phone, picCap = pictureCap(phone, gpuHurt()), cut = new WeakSet<object>(), whole = new WeakSet<object>()
+  const phone = onPhone(), {canvas, film} = o, lite = o.lite || phone, picCap = pictureCap(phone, gpuHurt()), cut = new WeakSet<object>()
   const own: {dispose(): void}[] = []
   const keep = <T extends {dispose(): void}>(x: T) => { own.push(x); return x }
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite, powerPreference: 'high-performance'})
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 1.75))
+  const stream = pictureStream({onCard: t => !!(renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture, init: t => renderer.initTexture(t), initAt: (t, side) => sendAt(t, side, () => renderer.initTexture(t)), cap: t => capFor(t, picCap), ceiling: ceilingFor(phone, phone)}); let planAt = 0
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.info.autoReset = false
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 600)
@@ -208,7 +210,8 @@ export function createCine(o: CineOpts): CineView {
     }
     troupe.update(cam.position)
     if (!draw) return f
-    if (picCap) sendUnder(scene, picCap, cut, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } })
+    sendUnder(scene, cut, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } })
+    { const now = performance.now() / 1000; if (now > planAt) { planAt = now + 0.5; stream.plan(now) } stream.step(now, 3) }
     renderer.info.reset(); renderer.render(scene, cam); calls = renderer.info.render.calls; tris = renderer.info.render.triangles
     return f
   }

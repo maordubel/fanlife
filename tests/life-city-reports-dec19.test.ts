@@ -98,7 +98,7 @@ describe('the city on the owner\'s reports (19.12.2026)', async () => {
       expect(openGround(l, q.x, q.z)).toBe(true)
     })
     it('open land is walked on: gardens, grass, an unbuilt lot; never a building, a room\'s wall or the sea (report 12)', () => {
-      if (id === 'panathinaikos') for (const [x, z] of [[90.5, -333.85], [71.6, -359.55]] as const) expect(openGround(l, x, z), `${x},${z}`).toBe(true)
+      if (id === 'panathinaikos') for (const [x, z] of [[71.6, -359.55]] as const) /* (its other point, 90.5 -333.85, lay in the school's yard; the school is by his home since 25.12.2026 and the real house stands there again) */ expect(openGround(l, x, z), `${x},${z}`).toBe(true)
       // inside a building's footprint: closed
       const b = d.buildings.find(b => b.p.length >= 4 && Math.abs(b.p[0]!.x) < 300)!, n = b.p.length, c = b.p.reduce((a, q) => ({x: a.x + q.x / n, z: a.z + q.z / n}), {x: 0, z: 0})
       if (!onRoad(d, c.x, c.z, 0)) expect(openGround(l, c.x, c.z)).toBe(false)

@@ -10,6 +10,7 @@
 import {openGround} from '../../rush/sim'
 import type {Level} from '../../rush/level'
 import {carry, carryTo, type Carrier} from '../companion'
+import {besideSeat, TABLE, tableOf} from './dadTable'
 import type {HoodRun} from '../run'
 
 type P = {x: number; z: number}
@@ -54,7 +55,11 @@ const bind = (c: Comes): void => { const h = c.actor.home; for (const s of c.run
 
 /** one step of the street. `here` is said once: they stand in front of him. `stay`: something is still open between them, so they stay with him, and walk along when he walks; after it they go home. */
 export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c: Comes | null; here: boolean} {
-  const {sim, level} = run, open = (x: number, z: number) => ground(level, x, z)
+  const {sim, level} = run, seat = level.hood?.people.find(q => q.id === c.who)?.seat
+  // whoever sits at a table gets up beside his chair first and walks round it, never through it or through his friend
+  const tb = seat ? tableOf(seat) : null, off = (x: number, z: number) => (tb ? Math.hypot(x - tb.x, z - tb.z) : Infinity), rising = off(c.x, c.z) < TABLE.round
+  const open = (x: number, z: number) => ground(level, x, z) && (rising || off(x, z) >= TABLE.round)
+  const via = (to: P): P => (seat && rising ? besideSeat(seat, to) : to)
   if (c.run !== run) { // a fresh street (the yes itself lays one): the same person, where he stands, on their way home
     const actor = carry(c.who, level.hood?.people ?? [], level.standers); if (!actor) return {c: null, here: false}
     const p = level.hood!.people.find(q => q.id === c.who)!; if (p.from) actor.home = {...p.from}; else p.from = {...actor.home}
@@ -66,13 +71,13 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
   if (c.leg === 'to') {
     if (gap <= COMES.near) return {c: put({...c, leg: 'with', t: 0}), here: true}
     if (t > COMES.give || c.stuck > 2.5) return {c: put({...c, leg: 'home', t: 0, stuck: 0}), here: false}
-    const s = stride(open, c, sim, Math.min(gap - COMES.near + 0.05, (gap > 9 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side)
+    const s = stride(open, c, via(sim), Math.min(gap - COMES.near + 0.05, (gap > 9 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side)
     return {c: put(s ? {...c, ...s, t, stuck: 0} : {...c, t, stuck: c.stuck + dt, side: c.side === 1 ? -1 : 1}), here: false}
   }
   if (c.leg === 'with') {
     if (stay) {
       if (gap <= COMES.near + 0.6) return {c: put({...c, t: 0}), here: false}
-      const s = stride(open, c, sim, Math.min(gap - COMES.near, (gap > 6 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side)
+      const s = stride(open, c, via(sim), Math.min(gap - COMES.near, (gap > 6 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side)
       return {c: put(s ? {...c, ...s, t: 0} : {...c, t: 0, side: c.side === 1 ? -1 : 1}), here: false}
     }
     return {c: put(t > 1.2 ? {...c, leg: 'home', t: 0, stuck: 0} : {...c, t}), here: false}
@@ -80,7 +85,9 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
   const h = c.actor.home, left = Math.hypot(h.x - c.x, h.z - c.z)
   // home, or nobody sees the last of the way
   if (left < 0.15 || (gap > COMES.seen && Math.hypot(h.x - sim.x, h.z - sim.z) > COMES.seen)) { carryTo(c.actor, h.x, h.z); const p = level.hood?.people.find(q => q.id === c.who); if (p) p.from = undefined; return {c: null, here: false} }
-  const s = stride(open, c, h, Math.min(left, COMES.pace * dt), c.side)
+  // back to his chair the way he left it: to its side, and down
+  const by = seat && !rising ? besideSeat(seat, c) : null
+  const s = stride(by && Math.hypot(by.x - c.x, by.z - c.z) < 0.3 ? (x, z) => ground(level, x, z) : open, c, by && Math.hypot(by.x - c.x, by.z - c.z) >= 0.3 ? by : h, Math.min(left, COMES.pace * dt), c.side)
   return {c: put(s ? {...c, ...s, t} : {...c, t, side: c.side === 1 ? -1 : 1}), here: false}
 }
 

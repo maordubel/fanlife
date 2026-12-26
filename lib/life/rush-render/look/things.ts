@@ -1,3 +1,4 @@
+import {seatsRound} from './seatsRound'
 import * as THREE from 'three'
 import {createField, loadModel, modelOf, studioMaterial, type Field, type Item} from './field'
 import {STUDIO, type FleetTown} from './fleetCars'
@@ -54,6 +55,7 @@ export function createThings(o: {parent: THREE.Object3D; lite: boolean; year: nu
   o.parent.add(field.group)
   const asked = new Map<string, Promise<boolean>>()
   const bring = (id: string) => { let p = asked.get(id); if (!p) { p = loadModel(STUDIO[id]?.path ?? 'street/' + id).then(raw => { if (!raw || o.gone?.()) return false
+    seatsRound(id, raw.lods)
     const mat = keep(studioMaterial(raw.source, {second: id === 'scarves' ? o.scarf?.b : undefined})); if (STUDIO[id]?.two) mat.side = THREE.DoubleSide
     // what is tall is seen from farther down the street than a cat
     field.add({...modelOf(id, raw, mat), far: id === 'pole' ? 3 : id === 'set-market' ? 1.8 : id === 'bus-stop-old' ? 2.5 : /^dumpster/.test(id) ? 1.5 : 1}); return true }); asked.set(id, p) } return p }

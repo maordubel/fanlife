@@ -191,10 +191,11 @@ export function streetNext(recent: string[], seed: number, o: WearOpts, keep = 6
 
 /**
  * A cast person's signature idle, from the tic the script gives him (story/givers.ts `story.giver.<id>.tic`, the cast
- * book's `hands`): Dad folds the paper open at the fixtures, the mate bounces a ball off the kerb, the kiosk man counts
+ * book's `hands`): Dad's hands are in his pockets and hold nothing (owner, 25.12.2026: what he held read as a board that
+ * came and went), the mate bounces a ball off the kerb, the kiosk man counts
  * the change twice, the neighbour waits on her landing; a cast book person stands the way his hands work (`motion`).
  */
-const STREET_TIC: Readonly<Record<string, IdleKind>> = {dad: 'paper', mate: 'bounce', kiosk: 'count', neighbour: 'behind',
+const STREET_TIC: Readonly<Record<string, IdleKind>> = {dad: 'pockets', mate: 'bounce', kiosk: 'count', neighbour: 'behind',
   // the grown people of the terraces and the road, as they are: a cigarette, a beer (owner, 25.12.2026)
   yosef: 'smoke', 'shlomi-tattoo': 'smoke', 'crowd-dudu': 'beer', roma: 'beer', 'fan-azoulay': 'smoke', 'pl-stopper': 'beer',
   // the players: the ball never still

@@ -22,8 +22,13 @@ export function putDown<T>(seen: ReadonlyMap<T, number>, now: number, rest: numb
   return out.sort((a, b) => a[1] - b[1]).slice(0, most).map(x => x[0])
 }
 
+/** a computer holds a wider circle, for longer */
+export const WIDE = {near: 170, door: 24, rest: 45} as const
+
 export type ColdDeps = {
-  tight?: boolean
+  tight?: boolean; wide?: boolean
+  /** a thing this wide (m), this far, shown on this much of its picture, reads this picture (look/stream.ts) */ ask?: (t: THREE.Texture, width: number, metres: number, span: number) => void
+  /** a round is over */ round?: (now: number) => void
   scene: THREE.Scene; cam: THREE.PerspectiveCamera; me: () => {x: number; z: number}
   pictures: (m: THREE.Material, out: THREE.Texture[]) => void
   /** the renderer holds this picture now */ onCard: (t: THREE.Texture) => boolean
@@ -33,7 +38,7 @@ export type ColdDeps = {
 export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
 
 export function coldKeeper(d: ColdDeps): Cold {
-  const reach = {...COLD, ...(d.tight ? TIGHT : {})}
+  const reach = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
   const seen = new Map<Held, number>(), cold = new Set<THREE.Texture>(), waiting = new Map<THREE.Mesh, THREE.Sphere>(), worn = new WeakMap<THREE.Texture, readonly THREE.Material[]>()
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), ball = new THREE.Sphere(), rim = new THREE.Sphere(), tex: THREE.Texture[] = []
   let next = 0, slow = 0
@@ -59,8 +64,47 @@ export function coldKeeper(d: ColdDeps): Cold {
     // (report 20261225123229: a street of 17 minutes held 595 of them when the card gave out)
     return far < reach.near || d.cam.layers.test(o.layers) && frustum.intersectsSphere(rim.set(c, s.radius + COLD.rim))
   }
-  const wake = (o: THREE.Mesh) => { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); for (const t of tex) if (cold.delete(t)) d.send(t); waiting.delete(o) }
-  const lent = (t: THREE.Texture) => !!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
+  /** how much of its picture a shape shows: a sheet of posters shows one on each wall */
+  const spans = new WeakMap<THREE.BufferGeometry, number>()
+  const spanOf = (g: THREE.BufferGeometry): number => {
+    let s = spans.get(g); if (s !== undefined) return s
+    const uv = g.getAttribute('uv') as THREE.BufferAttribute | undefined; s = 1
+    if (uv && uv.count && (uv.array as ArrayLike<number> | undefined)?.length) { let a = Infinity, b = -Infinity, c = Infinity, e = -Infinity; const by = Math.max(1, Math.floor(uv.count / 400)); for (let i = 0; i < uv.count; i += by) { const x = uv.getX(i), y = uv.getY(i); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); e = Math.max(e, y) } s = Math.min(1, Math.max(b - a, e - c)) || 1 }
+    // (many of one shape, each told by its own numbers which cell of a sheet it shows)
+    if (Object.values(g.attributes).some(a => (a as THREE.InstancedBufferAttribute).isInstancedBufferAttribute && a.itemSize === 2)) s *= 0.12
+    spans.set(g, s); return s
+  }
+  /** many of one thing are one shape to the card: each is as wide as itself, not as the street they stand along */
+  const wides = new WeakMap<THREE.Object3D, number>()
+  const eachWide = (o: THREE.Mesh): number | null => {
+    const im = o as unknown as THREE.InstancedMesh; if (!im.isInstancedMesh || !im.count) return null
+    let w = wides.get(o); if (w !== undefined) return w
+    const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere()
+    const a = im.instanceMatrix.array; let k = 0; for (let i = 0, by = Math.max(1, Math.floor(im.count / 24)); i < im.count; i += by) k = Math.max(k, Math.hypot(a[i * 16]!, a[i * 16 + 1]!, a[i * 16 + 2]!), Math.hypot(a[i * 16 + 4]!, a[i * 16 + 5]!, a[i * 16 + 6]!))
+    w = 2 * (g.boundingSphere?.radius ?? Infinity) * k * o.matrixWorld.getMaxScaleOnAxis(); if (!(w > 0)) return null
+    wides.set(o, w); return w
+  }
+  /** and as near as the nearest of them; null: too many to look at one by one, or not a row of things */
+  const eachNear = (o: THREE.Mesh, me: {x: number; z: number}): number | null => {
+    const im = o as unknown as THREE.InstancedMesh; if (!im.isInstancedMesh || !im.count || im.count > 1200) return null
+    const a = im.instanceMatrix.array, e = o.matrixWorld.elements, c = d.cam.position; let k = Infinity
+    for (let i = 0; i < im.count; i++) {
+      const j = i * 16; if (!a[j] && !a[j + 1] && !a[j + 2] && !a[j + 5]) continue // (put away: drawn as nothing)
+      const x = a[j + 12]!, y = a[j + 13]!, z = a[j + 14]!, X = e[0]! * x + e[4]! * y + e[8]! * z + e[12]!, Z = e[2]! * x + e[6]! * y + e[10]! * z + e[14]!
+      k = Math.min(k, Math.hypot(X - me.x, Z - me.z), Math.hypot(X - c.x, Z - c.z))
+    }
+    return k === Infinity ? 1e4 : k
+  }
+  const ask = (o: THREE.Mesh, s: THREE.Sphere | null, ts: readonly THREE.Texture[], me: {x: number; z: number}) => {
+    if (!d.ask || !ts.length) return
+    // (a person is never left out by the lens, so has no ball above; here his place is enough)
+    if (!s && (o as unknown as THREE.SkinnedMesh).isSkinnedMesh) { ball.center.setFromMatrixPosition(o.matrixWorld); ball.radius = 1.5; s = ball }
+    const far = s ? Math.min(Math.hypot(s.center.x - me.x, s.center.z - me.z), s.center.distanceTo(d.cam.position)) - s.radius : 0
+    const w = eachWide(o), n = w === null ? null : eachNear(o, me)
+    for (const t of ts) d.ask(t, w ?? (s ? s.radius * 2 : Infinity), w !== null && n !== null ? n - w / 2 : far, spanOf(o.geometry))
+  }
+  const wake = (o: THREE.Mesh) => { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()); for (const t of tex) if (cold.delete(t)) d.send(t); waiting.delete(o) }
+  function lent(t: THREE.Texture): boolean { return !!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture }
   /** the pictures of a material, read again now and then (a picture may be swapped under it) */
   const book = new WeakMap<THREE.Material, {at: number; ts: THREE.Texture[]}>()
   const of = (m: THREE.Material, turn: number): THREE.Texture[] => {
@@ -78,7 +122,8 @@ export function coldKeeper(d: ColdDeps): Cold {
       const mesh = it.o as THREE.Mesh, up = it.on && it.o.visible
       if (mesh.material && mesh.geometry) {
         for (const m of mats(mesh)) r.met.add(m)
-        if (wanted(mesh, where(mesh), up, me)) { seen.set(mesh.geometry, r.at); for (const m of mats(mesh)) for (const t of of(m, r.turn)) { seen.set(t, r.at); if (cold.delete(t)) d.send(t) } }
+        const s = where(mesh)
+        if (wanted(mesh, s, up, me)) { seen.set(mesh.geometry, r.at); for (const m of mats(mesh)) { const ts = of(m, r.turn); ask(mesh, s, ts, me) ; for (const t of ts) { seen.set(t, r.at); if (cold.delete(t)) d.send(t) } } }
         else r.away.push(mesh)
       }
       for (const c of it.o.children) r.todo.push({o: c, on: up})
@@ -97,6 +142,7 @@ export function coldKeeper(d: ColdDeps): Cold {
     }
     // (a thing taken off the street since: nobody will ask for it by name again)
     for (const t of cold) if (!wear.has(t)) cold.delete(t)
+    d.round?.(r.at)
     waiting.clear()
     if (cold.size) for (const o of r.away) if (mats(o).some(m => of(m, r.turn).some(t => cold.has(t)))) waiting.set(o, where(o)?.clone() ?? new THREE.Sphere(new THREE.Vector3(), 1e6))
   }

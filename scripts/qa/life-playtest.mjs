@@ -118,10 +118,11 @@ try {
     const near = act && act.anchor ? Math.hypot(act.anchor.x - act.sim.x, act.anchor.z - act.sim.z) : null
     // a carry needs twenty-two open metres: it goes to the nearest street that has them (acts3d/index.ts → anchorInCity), so what is held
     // is that it is his own block, and on ground he can walk; never the void hundreds of metres off (owner, 18.12.2026)
-    const ground = act && act.anchor ? await ev(a => window.__qa.nearestPath(a.x, a.z), act.anchor) : null
+    // (the sim's own rule of where a body may stand: a street, and since 19.12.2026 any open land too, so the children's pitch counts; 25.12.2026)
+    const ground = act && act.anchor ? await ev(a => window.__hoodShell.open(a.x, a.z), act.anchor) : null
     // and the whole lane in front of him is open, not only the spot he stands on: a point every two metres, none of them in a house
     const lane = act && act.anchor ? await ev(a => { const off = []; for (let v = 0; v <= 22; v += 2) { const x = a.x + Math.sin(a.yaw) * v, z = a.z + Math.cos(a.yaw) * v; if (window.__qa.inside(x, z)) off.push(v) } return off }, act.anchor) : null
-    check(club, 'a mini-game is framed on his own block, on open ground', act && act.act === 'shirt-rescue' && near !== null && near < 25 && ground !== null && ground < 0.5 && lane !== null && lane.length === 0, {act, near, ground, lane})
+    check(club, 'a mini-game is framed on his own block, on open ground', act && act.act === 'shirt-rescue' && near !== null && near < 25 && ground === true && lane !== null && lane.length === 0, {act, near, ground, lane})
     await shot('6-act')
     await ev(() => { const b = [...document.querySelectorAll('button')].find(b => /leave|close|×/i.test(b.textContent || b.getAttribute('aria-label') || '')); b?.click() }); await sleep(2000); await settle()
 

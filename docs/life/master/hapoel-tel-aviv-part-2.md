@@ -12975,7 +12975,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.giver.crowd-maya.voice`: “Somebody always needs a hand. Today it’s yours.”
 - `story.giver.crowd-noam.voice`: “Sing me the old verse. The one they stopped singing.”
 - `story.giver.crowd-shani.voice`: “Don’t look at me. Look at the pitch. Now.”
-- `story.giver.dad.tic`: “He folds the paper open at the fixtures before he says good morning.”
+- `story.giver.dad.tic`: “Shakes the dice one time too many before he throws, and looks up when you come.”
 - `story.giver.dad.voice`: “Same step. Don’t be late: it’s rude to the team.”
 - `story.giver.dad.want`: “One more season on the same step, with you beside him.”
 - `story.giver.dor.voice`: “I wrote a page. You read the headline.”

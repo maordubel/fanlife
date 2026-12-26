@@ -50,6 +50,7 @@ describe('one continuous route per city (20.12.2026)', async () => {
       const open = (i: number) => { if (kind[i] === -1) { const q = at(i); kind[i] = openGround(l, q.x, q.z) ? (onRoad(d, q.x, q.z, 0) ? 2 : 1) : 0 } return kind[i]! }
       const idx = (p: P) => Math.floor((p.z - z0) / C) * W + Math.floor((p.x - x0) / C)
       const s = idx(a), g = idx(b), gx = g % W, gz = Math.floor(g / W), heap: [number, number][] = [[0, s]]; cost[s] = 0
+      if (s === g) return [a, b] // (he is served where he comes back out)
       const push = (f: number, i: number) => { heap.push([f, i]); let k = heap.length - 1; while (k > 0) { const p = (k - 1) >> 1; if (heap[p]![0] <= heap[k]![0]) break; [heap[p], heap[k]] = [heap[k]!, heap[p]!]; k = p } }
       const pop = () => { const top = heap[0]!, last = heap.pop()!; if (heap.length) { heap[0] = last; let k = 0; for (;;) { const lc = 2 * k + 1, rc = lc + 1; let m = k; if (lc < heap.length && heap[lc]![0] < heap[m]![0]) m = lc; if (rc < heap.length && heap[rc]![0] < heap[m]![0]) m = rc; if (m === k) break; [heap[m], heap[k]] = [heap[k]!, heap[m]!]; k = m } } return top }
       while (heap.length) {

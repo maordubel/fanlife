@@ -1,0 +1,46 @@
+/**
+ * LIFE · the hood — DAD'S TABLE (owner, 25.12.2026: "Dad does not just stand there; let him sit and play backgammon with
+ * friends"). By his own door, on the pavement: a small table with the board on it, Dad on one chair, a friend on the other
+ * and a neighbour standing over the game. He gets up when he has something to say, walks over (comes.ts) and goes back to
+ * the game after. Pure: the level seats them here, the picture lays the table from the same list (look/district.ts).
+ */
+import type {Terrace} from './streetSeats'
+
+type V = {x: number; z: number}
+/** half the way between the two chairs; `door` keeps the way out of the house free; `reach` is how far from his spot it may stand */
+export const TABLE = {half: 0.62, door: 1.7, reach: 7, /** nobody who walks comes nearer its middle than this */ round: 1} as const
+export type DadTable = {terrace: Terrace; dad: V & {face: number}; friend: V & {face: number}; watcher: (V & {face: number}) | null}
+
+/** the nearest free place to where he stood: both chairs, the table and a step round it on open pavement, clear of the door */
+export function dadTable(o: {dad: V; door: V; ok: (x: number, z: number) => boolean}): DadTable | null {
+  for (let r = 0.6; r <= TABLE.reach; r += 0.4) for (let i = 0; i < 16; i++) {
+    const a = i * Math.PI / 8, c = {x: o.dad.x + Math.cos(a) * r, z: o.dad.z + Math.sin(a) * r}
+    if (Math.hypot(c.x - o.door.x, c.z - o.door.z) < TABLE.door + TABLE.half) continue
+    for (let k = 0; k < 4; k++) { const h = k * Math.PI / 4, ux = Math.sin(h), uz = Math.cos(h)
+      const free = (u: number, v: number) => o.ok(c.x + ux * u + uz * v, c.z + uz * u - ux * v)
+      if (![-1.05, -0.62, 0, 0.62, 1.05].every(u => free(u, 0)) || !free(0, 0.55) || !free(0, -0.55)) continue
+      const seat = (s: 1 | -1) => ({x: c.x + ux * TABLE.half * s, z: c.z + uz * TABLE.half * s, face: Math.atan2(-ux * s, -uz * s)})
+      const dad = seat(1), friend = seat(-1), side = ([1, -1] as const).find(s => free(0, 1.05 * s))
+      const watcher = side ? {x: c.x + uz * 1.05 * side, z: c.z - ux * 1.05 * side, face: Math.atan2(-uz * side, ux * side)} : null
+      return {terrace: {kind: 'cafe', board: true, x: c.x, z: c.z, ry: h, seats: [dad, friend]}, dad, friend, watcher}
+    }
+  }
+  return null
+}
+
+/** where he stands once he is up: beside his chair on the boy's side, then up to 1.5 m nearer him, never through the table */
+export function upFrom(seat: V & {face: number}, boy: V, reach: number): V {
+  const at = besideSeat(seat, boy), d = Math.hypot(boy.x - at.x, boy.z - at.z)
+  if (d > 3.6 || d < 0.01) return at
+  const go = Math.max(0, Math.min(1.5, d - reach)), to = {x: at.x + (boy.x - at.x) / d * go, z: at.z + (boy.z - at.z) / d * go}
+  const c = tableOf(seat)
+  for (let k = 1; k <= 6; k++) if (Math.hypot(at.x + (to.x - at.x) * k / 6 - c.x, at.z + (to.z - at.z) * k / 6 - c.z) < 0.7) return at
+  return to
+}
+/** the middle of the table he sits at */
+export const tableOf = (seat: V & {face: number}): V => ({x: seat.x + Math.sin(seat.face) * TABLE.half, z: seat.z + Math.cos(seat.face) * TABLE.half})
+/** on his feet beside his chair, on the side of whoever he gets up for */
+export function besideSeat(seat: V & {face: number}, to: V): V {
+  const fx = Math.sin(seat.face), fz = Math.cos(seat.face), side = (to.x - seat.x) * fz - (to.z - seat.z) * fx >= 0 ? 1 : -1
+  return {x: seat.x + fz * 0.85 * side, z: seat.z - fx * 0.85 * side}
+}

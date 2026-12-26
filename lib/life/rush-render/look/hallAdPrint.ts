@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {AD_CELLS, AD_SHEET, adSheet, FLOOR_AD, FLOOR_ADS, HUNG_ADS, type HungAd} from '../../hood/places/hallAds'
+import {ONCE} from './diet'
 
 /**
  * LIFE · Ussishkin — the posters on their boards: one sheet, one mesh, one draw. Until the sheet arrives, or if it never
@@ -18,14 +19,18 @@ export function adQuads(ads: readonly HungAd[] = HUNG_ADS) {
   return g
 }
 
+const INKED = new Map<string, WeakRef<HTMLCanvasElement>>()
 /** the sheet as this club hangs it: as printed, or in its one ink on the same paper */
 export function inked(img: HTMLImageElement, ink: string | null): HTMLImageElement | HTMLCanvasElement {
   if (!ink) return img
+  // (one sheet for every board of the town: six places inked the same one, 63 MB on the card; 26.12.2026)
+  const key = img.src + ' ' + ink, had = img.src ? INKED.get(key)?.deref() : undefined; if (had) return had
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height
   const x = c.getContext('2d'); if (!x) return img
   x.drawImage(img, 0, 0)
   x.globalCompositeOperation = 'saturation'; x.fillStyle = '#808080'; x.fillRect(0, 0, c.width, c.height)
   x.globalCompositeOperation = 'lighten'; x.fillStyle = ink; x.fillRect(0, 0, c.width, c.height)
+  ONCE.add(c); if (img.src) INKED.set(key, new WeakRef(c))
   return c
 }
 
