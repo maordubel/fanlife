@@ -31,7 +31,7 @@ const HAIR: Readonly<Record<string, Cut & {beard?: Beard; stubble?: number}>> = 
   shachor: {...CURLY, locks: 380, long: [2.1, 2, 2.2], lift: 1.1, beard: {...LIP, locks: 240, long: .7}, stubble: .4},
   organiser: {...NEAT, high: 1.86, long: [1.8, .8, 3.6], sweep: .1, lift: .7, locks: 480, stubble: .3},
   'omer-hermesh': {...SHAVED, high: 2.15, temples: .55, bare: .34, stubble: .75},
-  asaf: {...BUZZ, high: 1.85, temples: .06, long: [.55, .3, .3], lift: .25, stubble: 0},
+  asaf: {...BUZZ, high: 1.85, temples: .06, long: [.8, .42, .42], beard: {...SHORT, long: .62}, stubble: 1},
   freddy: {...JAW, high: 2.08, temples: .3, long: [3.2, 3.3, 3.2], wave: .4, lift: 1, grey: '#5a4636', stubble: 0},
   melamed: {...JAW, high: 2.05, temples: .2, long: [3.8, 6.6, 6.2], wave: .34, lift: .6, locks: 420, grey: '#5f4430', stubble: 0},
   soko: {...CURLY, long: [2.4, 1.6, 1.7], fringe: .6},

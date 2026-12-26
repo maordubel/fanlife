@@ -12,7 +12,7 @@ const own = Object.keys(rows).filter(k => k.startsWith('cast-')).map(k => k.slic
 
 describe('LIFE · the side people in their own faces', () => {
   it('the head in the street and the picture in the balloon are one person', () => {
-    expect(own.sort()).toEqual(['asaf', 'freddy', 'melamed', 'soko', 'teacher', 'usher', 'vendor', 'yaron', 'yosef'])
+    expect(own.sort()).toEqual(['freddy', 'melamed', 'teacher', 'usher', 'vendor', 'yaron', 'yosef'])
     for (const id of own) {
       expect(castEntry(id), id).toBeTruthy()
       expect(faceOf('cast:' + id, 0), id).toBe('cast-' + id)

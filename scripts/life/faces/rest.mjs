@@ -9,7 +9,8 @@ const ALL = [[1985, [M('hero', 7, 'boy', 1.2, true), M('mate', 7, 'boy', 1.2, tr
   [1993, [M('hero', 15, 'teen', 1.66), M('hero', 18, 'teen', 1.75), M('mate', 15, 'teen', 1.66), M('amit', 15, 'teen', 1.66), M('efi', 15, 'teen', 1.66), M('keren', 15, 'mother', 1.66)]],
   [2010, [M('hero', 32, 'father', 1.79), M('mate', 32, 'father', 1.79), M('amit', 32, 'father', 1.79), M('efi', 32, 'father', 1.79), M('keren', 32, 'mother', 1.66)]]]
 /** the people of the cast book who have a plate of their own (fit.py WHO `cast-…`) */
-const BOOK = ['asaf', 'freddy', 'melamed', 'soko', 'teacher', 'usher', 'vendor', 'yaron', 'yosef']
+// (Asaf and Soko wait for a better source: their sheets came out drawn, not photographed)
+const BOOK = ['freddy', 'melamed', 'teacher', 'usher', 'vendor', 'yaron', 'yosef']
 for (let i = 0; i < BOOK.length; i += 5) ALL.push([1995, BOOK.slice(i, i + 5).map(own => ({own, cast: 'father', height: 1.8, rank: 1}))])
 const B = await openBench(), list = {}
 try { for (const [year, who] of (process.argv[3] ? ALL.slice(-2) : ALL).flatMap(([y, w]) => Array.from({length: Math.ceil(w.length / 6)}, (_, k) => [y, w.slice(k * 6, k * 6 + 6)]))) { await B.page.setViewportSize({width: who.length * cell, height: cell})

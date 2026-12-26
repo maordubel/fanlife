@@ -432,7 +432,7 @@
 > **Foteini:** “They’re all waiting for a voice. Yours.”
 
 - If he comes back while it is open — Foteini: “We’re on in a minute.”
-- When it is done — Foteini: “I kept the recording. The label is blank.”
+- When it is done — Foteini: “I kept the recording. Nobody’s getting it.”
 
 **How he does it (2 ways; the ones with no condition are always open)**
 

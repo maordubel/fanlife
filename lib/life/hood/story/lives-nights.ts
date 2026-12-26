@@ -5,11 +5,12 @@
  * person. Words in `lives-nights-words.ts`; who asks is somebody of that world (`scripts/life/story/givers.ts`).
  *
  *   One thread runs under it: the tin that is a third short at fourteen, two old notes in it that no shop takes, and at
- *   twenty-nine a brown envelope under a loose board. His friend knew all along, and never said.
+ *   twenty-eight a brown envelope under a loose board. His friend knew all along, and never said.
  *   What the hands learned (a drum, a page, a song, a hall) is given away in the later ones: a bag that is emptied, a
  *   microphone that is not spoken into, a ring of keys.
  *
  * The other five scenes of the twelve lives stand on roads that were already written (`way-acts.ts → IN_FULL_AT`).
+ * GOLD EXTRA: every one of them is invented, for the owner's review; none is a fact of a club or a man.
  * What a scene may end in, the last word never denies. The envelope and the bad day of the club carry no joke.
  */
 import type {Approach, Effect, Mission, StoryStep} from './types'
@@ -61,9 +62,9 @@ const LIVES_YOUNG: readonly Mission[] = [
     ],
     converge: talk('mate', s('the-back-seat', 'end')), aftermath: [{rep: 1}],
   },
-  /* chapter 19 · under the loose board, twenty-one years */
+  /* chapter 19 · under the loose board, twenty years */
   {
-    ...young, id: 'under-the-board', age: 29, giver: 'mate', place: 'school', hour: at(5, 10), needs: {has: ['story:done:the-new-gate']},
+    ...young, id: 'under-the-board', age: 28, giver: 'mate', place: 'school', hour: at(5, 10), needs: {has: ['story:done:the-new-gate']},
     approaches: [
       a('open-it', [talk('mate', s('under-the-board', 'open'))], [{bond: 'mate', n: 3}]),
       a('hold-it-out', [talk('mate', s('under-the-board', 'hold'))], [{bond: 'mate', n: 2}]),

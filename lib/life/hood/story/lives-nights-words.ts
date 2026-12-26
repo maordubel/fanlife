@@ -1,4 +1,4 @@
-/** LIFE · the hood — the words of `lives-nights.ts` (English is the source; Hebrew and Greek in `i18n/{he,el}.json`). */
+/** LIFE · the hood — the words of `lives-nights.ts` (English is the source; Hebrew and Greek in `i18n/{he,el}.json`). GOLD EXTRA: invented, for the owner’s review. */
 export const LIVES_NIGHTS_WORDS: Record<string, string> = {
   'story.m.a-third-short.title': 'A Third Short',
   'story.m.a-third-short.offer': '“The away tin’s light. You had the key.”',
@@ -13,7 +13,7 @@ export const LIVES_NIGHTS_WORDS: Record<string, string> = {
   'story.m.two-minutes.title': 'Two Minutes',
   'story.m.two-minutes.offer': '“My hands need a rest. Two minutes.”',
   'story.m.two-minutes.again': '“The drum’s still here. So am I.”',
-  'story.m.two-minutes.done': '“Same time next week. Bring your own sticks.”',
+  'story.m.two-minutes.done': '“Same time next week. The drum stays here.”',
   'story.m.two-minutes.a.take-the-drum': 'Take the drum',
   'story.m.two-minutes.a.at-the-stop': 'Wait for {mate} at the stop instead',
   'story.m.two-minutes.aftermath': '{mate} said he’d had a stomach ache. He said it before anybody asked.',
@@ -33,7 +33,7 @@ export const LIVES_NIGHTS_WORDS: Record<string, string> = {
   'story.m.the-back-seat.title': 'The Back Seat',
   'story.m.the-back-seat.offer': '“Sit at the back. Nobody’s singing.”',
   'story.m.the-back-seat.again': '“Still quiet. I can hear my own socks.”',
-  'story.m.the-back-seat.done': '“It’s not finished. Good. Neither are we.”',
+  'story.m.the-back-seat.done': '“Same seats next time. Nobody moves.”',
   'story.m.the-back-seat.a.four-lines': 'Write down what goes by the window',
   'story.m.the-back-seat.a.up-front': 'Sit up front and keep the driver awake',
   'story.m.the-back-seat.aftermath': 'The driver was humming something when you got off. By the next away trip he said he’d always known it.',
@@ -48,9 +48,9 @@ export const LIVES_NIGHTS_WORDS: Record<string, string> = {
   'story.m.under-the-board.a.open-it': 'Open the envelope for him',
   'story.m.under-the-board.a.hold-it-out': 'Hand the envelope to the man waiting',
   'story.m.under-the-board.aftermath': 'Names, and a sum beside each. On the last line, in a child’s hand: two tickets. Me. Dad.',
-  'story.s.under-the-board.open': '“I hid it. I was eight. Open it.”',
-  'story.s.under-the-board.hold': '“He’s in the doorway. It was his money.”',
-  'story.s.under-the-board.end': '“His dad waited ten minutes. Then he went.”',
+  'story.s.under-the-board.open': '“I took it at eight. Hid it. Open it.”',
+  'story.s.under-the-board.hold': '“I took it off him at eight. He’s here.”',
+  'story.s.under-the-board.end': '“He was a kid too. I never told him.”',
 
   'story.m.this-ones-on-me.title': 'This One’s on Me',
   'story.m.this-ones-on-me.offer': '“I looked away. Somebody’s got him. Come!”',
@@ -58,9 +58,9 @@ export const LIVES_NIGHTS_WORDS: Record<string, string> = {
   'story.m.this-ones-on-me.done': '“Hold his hand. No, the other one too.”',
   'story.m.this-ones-on-me.a.your-scarf': 'Go to him, and offer your scarf',
   'story.m.this-ones-on-me.a.through-them': 'Get through the crowd to them',
-  'story.m.this-ones-on-me.aftermath': 'He stands two rows down now. He never turns round. At every goal he counts you.',
-  'story.s.this-ones-on-me.him': '“I know that man. He found you, once.”',
-  'story.s.this-ones-on-me.go': '“You go. My knees will bring me later.”',
+  'story.m.this-ones-on-me.aftermath': 'The big man stands two rows down now. He never turns round. At every goal he counts you.',
+  'story.s.this-ones-on-me.him': '“You got lost at five. He found you.”',
+  'story.s.this-ones-on-me.go': '“He found you too, at five. Go!”',
   'story.s.this-ones-on-me.end': '“I counted to forty. Both times.”',
 
   'story.m.bag-under-the-bed.title': 'The Bag Under the Bed',
@@ -76,7 +76,7 @@ export const LIVES_NIGHTS_WORDS: Record<string, string> = {
   'story.m.forty-seconds.title': 'Forty Seconds',
   'story.m.forty-seconds.offer': '“They’re all waiting for a voice. Yours.”',
   'story.m.forty-seconds.again': '“We’re on in a minute.”',
-  'story.m.forty-seconds.done': '“I kept the recording. The label is blank.”',
+  'story.m.forty-seconds.done': '“I kept the recording. Nobody’s getting it.”',
   'story.m.forty-seconds.a.say-nothing': 'Cover the microphone, and say nothing',
   'story.m.forty-seconds.a.the-old-tape': 'Play them the tape from the first year',
   'story.m.forty-seconds.aftermath': 'At the next match the whole end stood quiet before the first song. Nobody had asked them to.',
@@ -85,7 +85,7 @@ export const LIVES_NIGHTS_WORDS: Record<string, string> = {
 
   'story.m.seventeen-keys.title': 'Seventeen Keys',
   'story.m.seventeen-keys.offer': '“She opens up tomorrow. With what?”',
-  'story.m.seventeen-keys.again': '“You can hear you coming. You know that?”',
+  'story.m.seventeen-keys.again': '“We can hear you coming. You know that?”',
   'story.m.seventeen-keys.done': '“First match under her roof. Knock first.”',
   'story.m.seventeen-keys.a.all-of-them': 'Give her the whole bunch',
   'story.m.seventeen-keys.a.once-more': 'Open every door once more yourself',

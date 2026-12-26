@@ -51,9 +51,9 @@ describe('the scenes of the twelve lives have a place in the story', () => {
       expect(at('the-new-gate')).toBeLessThan(at('under-the-board')); expect(at('their-first')).toBeLessThan(at('this-ones-on-me')); expect(at('our-own-wall')).toBeLessThan(at('seventeen-keys'))
     }
   })
-  it('the old note he kept at fourteen is what his friend begins with at twenty-nine, and only if he kept it', () => {
+  it('the old note he kept at fourteen is what his friend begins with at twenty-eight, once he has it', () => {
     expect(missionById('a-third-short')!.aftermath).toContainEqual({flag: 'story:old-note'})
-    const key = 'story.m.under-the-board.offer', s = {...newLife(), age: 29}
+    const key = 'story.m.under-the-board.offer', s = {...newLife(), age: 28}
     expect(remembered(s, key)).toBe(key); expect(remembered({...s, flags: {...s.flags, 'story:old-note': true}}, key)).toBe('story.mem.under-the-board.offer.note')
   })
   it('the envelope and the club’s bad day end in one short line each', () => {

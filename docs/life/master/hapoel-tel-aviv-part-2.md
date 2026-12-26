@@ -2311,12 +2311,12 @@
 **How he does it (2 ways; the ones with no condition are always open)**
 
 1. **Go to him, and offer your scarf** `your-scarf`
-   1. Talk to Dad (Home): Dad: “I know that man. He found you, once.”
-      - **Mini-game opens here:** “This one is on me” (`keepsake-give`, scarf) — One hand stays on the child. How: Drag it to the open hand and hold. One finger on the child’s hand, another holds the scarf out. With one thumb: hold his hand, offer, come back before it slips. The empty step beside you is an answer too. Scene: An old man who found your child, a small hand in yours, a scarf over your arm.
+   1. Talk to Dad (Home): Dad: “You got lost at five. He found you.”
+      - **Mini-game opens here:** “This one is on me” (`keepsake-give`, scarf) — One hand stays on the child. How: Drag it to the open hand and hold. One finger on the child’s hand, another holds the scarf out. With one thumb: hold his hand, offer, come back before it slips. The empty step beside you is an answer too. Scene: A big man who found the little one, a small hand in yours, a scarf over your arm.
    - **What this way changes:** The little one +2 (bond)
 
 2. **Get through the crowd to them** `through-them`
-   1. Talk to Dad (Home): Dad: “You go. My knees will bring me later.”
+   1. Talk to Dad (Home): Dad: “He found you too, at five. Go!”
       - **Mini-game opens here:** “The lost child” (`lost-child`) — Where do both sightings agree?. How: Find the place named in both sightings. Compare the two witness cards below. Only one location is on both. Tap that place once to go there. Scene: A concourse plan with four places and two cards of sightings..
    - **What this way changes:** The little one +1 (bond) · Dad +1 (bond)
 
@@ -2324,7 +2324,7 @@
 
 **Aftermath**
 
-> He stands two rows down now. He never turns round. At every goal he counts you.
+> The big man stands two rows down now. He never turns round. At every goal he counts you.
 
 - **What is true afterwards, whatever he chose:** Dad +1 (bond)
 
@@ -5143,7 +5143,7 @@
 
 > **Ofir:** “She opens up tomorrow. With what?”
 
-- If he comes back while it is open — Ofir: “You can hear you coming. You know that?”
+- If he comes back while it is open — Ofir: “We can hear you coming. You know that?”
 - When it is done — Ofir: “First match under her roof. Knock first.”
 
 **How he does it (2 ways; the ones with no condition are always open)**
@@ -5655,7 +5655,7 @@
 > **Batya:** “They’re all waiting for a voice. Yours.”
 
 - If he comes back while it is open — Batya: “We’re on in a minute.”
-- When it is done — Batya: “I kept the recording. The label is blank.”
+- When it is done — Batya: “I kept the recording. Nobody’s getting it.”
 
 **How he does it (2 ways; the ones with no condition are always open)**
 
