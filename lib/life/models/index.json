@@ -173,9 +173,9 @@
    "file": "/life/games/alley.glb",
    "phone": null,
    "far": null,
-   "kb": 117,
+   "kb": 123,
    "phoneKb": null,
-   "tris": 3702,
+   "tris": 3918,
    "farTris": null,
    "draws": 12,
    "size": [
@@ -350,9 +350,9 @@
    "file": "/life/games/cab.glb",
    "phone": null,
    "far": null,
-   "kb": 91,
+   "kb": 159,
    "phoneKb": null,
-   "tris": 2898,
+   "tris": 5286,
    "farTris": null,
    "draws": 8,
    "size": [
@@ -846,14 +846,14 @@
    "file": "/life/games/front.glb",
    "phone": null,
    "far": null,
-   "kb": 67,
+   "kb": 92,
    "phoneKb": null,
-   "tris": 1812,
+   "tris": 2800,
    "farTris": null,
    "draws": 10,
    "size": [
     1.98,
-    0.96,
+    0.98,
     3.42
    ],
    "source": "own work, built in Blender in this repository",
@@ -1658,7 +1658,7 @@
    "file": "/life/games/near-00s.glb",
    "phone": null,
    "far": null,
-   "kb": 419,
+   "kb": 439,
    "phoneKb": null,
    "tris": 22779,
    "farTris": null,
@@ -1666,7 +1666,7 @@
    "size": [
     0.71,
     1.99,
-    0.51
+    0.95
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -1690,15 +1690,15 @@
    "file": "/life/games/near-20s.glb",
    "phone": null,
    "far": null,
-   "kb": 411,
+   "kb": 431,
    "phoneKb": null,
-   "tris": 22778,
+   "tris": 22777,
    "farTris": null,
    "draws": 12,
    "size": [
     0.71,
     1.99,
-    0.51
+    0.95
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -1722,19 +1722,54 @@
    "file": "/life/games/near-80s.glb",
    "phone": null,
    "far": null,
-   "kb": 422,
+   "kb": 443,
    "phoneKb": null,
-   "tris": 22779,
+   "tris": 22776,
    "farTris": null,
    "draws": 12,
    "size": [
     0.73,
     1.99,
-    0.51
+    0.95
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/set.ts"
+   ]
+  },
+  {
+   "id": "games/near-class",
+   "kind": "game",
+   "tags": [
+    "children",
+    "class",
+    "school",
+    "pupils",
+    "boys and girls",
+    "near the lens",
+    "instanced"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/games/near-class.glb",
+   "phone": null,
+   "far": null,
+   "kb": 212,
+   "phoneKb": null,
+   "tris": 11397,
+   "farTris": null,
+   "draws": 6,
+   "size": [
+    0.55,
+    1.47,
+    0.71
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/ultras.ts"
    ]
   },
   {
@@ -2261,15 +2296,15 @@
    "file": "/life/games/walk-00s.glb",
    "phone": null,
    "far": null,
-   "kb": 142,
+   "kb": 152,
    "phoneKb": null,
-   "tris": 4158,
+   "tris": 4160,
    "farTris": null,
    "draws": 8,
    "size": [
-    1.13,
-    1.84,
-    0.91
+    1.14,
+    1.81,
+    1.05
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -2294,15 +2329,15 @@
    "file": "/life/games/walk-20s.glb",
    "phone": null,
    "far": null,
-   "kb": 140,
+   "kb": 149,
    "phoneKb": null,
-   "tris": 4157,
+   "tris": 4156,
    "farTris": null,
    "draws": 8,
    "size": [
-    0.6,
-    1.84,
-    0.9
+    0.64,
+    1.81,
+    1.04
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
@@ -2327,15 +2362,15 @@
    "file": "/life/games/walk-80s.glb",
    "phone": null,
    "far": null,
-   "kb": 145,
+   "kb": 153,
    "phoneKb": null,
    "tris": 4157,
    "farTris": null,
    "draws": 8,
    "size": [
-    0.66,
-    1.84,
-    0.91
+    0.67,
+    1.81,
+    1.05
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [

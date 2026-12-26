@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-409 models. 89 of them are named by no file of the game's code: the first place to look for something new.
+410 models. 89 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -379,12 +379,12 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
-| `games/alley` | alley, street, night, walls, balcony, back street, hiding | any | every club | 3702 | 117 | 15.9 · 8.75 · 12 | flight, set, ultras |
+| `games/alley` | alley, street, night, walls, balcony, back street, hiding | any | every club | 3918 | 123 | 15.9 · 8.75 · 12 | flight, set, ultras |
 | `games/bag` | bag, holdall, gear, carry, supporters | any | every club | 476 | 23 | 0.72 · 0.56 · 0.4 | flight, last, panes +5 |
 | `games/box` | box, carton, carry, storeroom | any | every club | 34 | 7 | 0.45 · 0.27 · 0.32 | matchday, panes, set +3 |
 | `games/brush` | dog brush, brush, shelter, tool | any | every club | 392 | 16 | 0.07 · 0.05 · 0.15 | hands, set |
 | `games/bucket` | bucket, paint, pot, banner | any | every club | 220 | 13 | 0.54 · 0.36 · 0.53 | matchday, set, turn +1 |
-| `games/cab` | taxi, cab, car, seats, night, road, friends | any | every club | 2898 | 91 | 2.04 · 1.58 · 4.37 | arena, close, last +2 |
+| `games/cab` | taxi, cab, car, seats, night, road, friends | any | every club | 5286 | 159 | 2.04 · 1.58 · 4.37 | arena, close, last +2 |
 | `games/cab-door` | car door, taxi, door | any | every club | 94 | 9 | 0.09 · 0.95 · 0.81 | close, set |
 | `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories +1 |
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
@@ -398,7 +398,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, set |
 | `games/flag` | flag, terrace, supporters, matchday | any | every club | 132 | 8 | 1.92 · 3.1 · 0.22 | close, flight, hands +4 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
-| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 1812 | 67 | 1.98 · 0.96 · 3.42 | last, set, shopSet |
+| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, shopSet |
 | `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | square |
 | `games/goods-cone` | sunflower seeds, paper cone, goods, kiosk | any | every club | 368 | 19 | 0.12 · 0.18 · 0.11 | **not named in code** |
 | `games/goods-cup` | cup, drink, goods, stall | any | every club | 216 | 12 | 0.11 · 0.16 · 0.11 | **not named in code** |
@@ -424,9 +424,10 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/lorry` | lorry, truck, melons, road | any | every club | 4654 | 149 | 2.38 · 2.59 · 6.95 | flight, last, set |
 | `games/lot` | car park, yard, asphalt, trees, wall, bus | any | every club | 4248 | 124 | 26.74 · 7.78 · 21.84 | last, level, set |
 | `games/megaphone` | megaphone, capo, leading, hand, chants | any | every club | 428 | 21 | 0.42 · 0.46 · 0.5 | flight, matchday, set |
-| `games/near-00s` | crowd, supporters, near the lens, backs, instanced | 1995–2014 | every club | 22779 | 419 | 0.71 · 1.99 · 0.51 | set |
-| `games/near-20s` | crowd, supporters, near the lens, backs, instanced | 2015– | every club | 22778 | 411 | 0.71 · 1.99 · 0.51 | set |
-| `games/near-80s` | crowd, supporters, near the lens, backs, instanced | –1994 | every club | 22779 | 422 | 0.73 · 1.99 · 0.51 | set |
+| `games/near-00s` | crowd, supporters, near the lens, backs, instanced | 1995–2014 | every club | 22779 | 439 | 0.71 · 1.99 · 0.95 | set |
+| `games/near-20s` | crowd, supporters, near the lens, backs, instanced | 2015– | every club | 22777 | 431 | 0.71 · 1.99 · 0.95 | set |
+| `games/near-80s` | crowd, supporters, near the lens, backs, instanced | –1994 | every club | 22776 | 443 | 0.73 · 1.99 · 0.95 | set |
+| `games/near-class` | children, class, school, pupils, boys and girls, near the lens, instanced | any | every club | 11397 | 212 | 0.55 · 1.47 · 0.71 | set, ultras |
 | `games/nook` | dumpster, bin, hiding place, alley, street | any | every club | 158 | 15 | 1.17 · 2.75 · 2.28 | flight, set, ultras |
 | `games/pen` | shelter, yard, kennel, dog | any | every club | 4379 | 132 | 52 · 7.65 · 34 | hands, set |
 | `games/press` | printing press, printing, leaflets, workshop, night | any | every club | 932 | 37 | 2.29 · 1.73 · 2.27 | matchday, panes, set +1 |
@@ -441,9 +442,9 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/table` | cafe table, table, stickers, cards | any | every club | 3978 | 115 | 6 · 2.99 · 6.3 | aerial, flight, hands +12 |
 | `games/tabor` | drum, tabor, march, music, supporters | any | every club | 732 | 31 | 0.52 · 0.3 · 0.51 | flight, set, ultras |
 | `games/touch` | touchline, pitch, boards, ball boy, ground | any | every club | 1474 | 42 | 34 · 0.71 · 25.02 | face, hands, last +2 |
-| `games/walk-00s` | crowd, supporters, walking, riding, march, instanced | 1995–2014 | every club | 4158 | 142 | 1.13 · 1.84 · 0.91 | set |
-| `games/walk-20s` | crowd, supporters, walking, riding, march, instanced | 2015– | every club | 4157 | 140 | 0.6 · 1.84 · 0.9 | set |
-| `games/walk-80s` | crowd, supporters, walking, riding, march, instanced | –1994 | every club | 4157 | 145 | 0.66 · 1.84 · 0.91 | set |
+| `games/walk-00s` | crowd, supporters, walking, riding, march, instanced | 1995–2014 | every club | 4160 | 152 | 1.14 · 1.81 · 1.05 | set |
+| `games/walk-20s` | crowd, supporters, walking, riding, march, instanced | 2015– | every club | 4156 | 149 | 0.64 · 1.81 · 1.04 | set |
+| `games/walk-80s` | crowd, supporters, walking, riding, march, instanced | –1994 | every club | 4157 | 153 | 0.67 · 1.81 · 1.05 | set |
 | `games/wall-end` | wall, end, street, ball, ground | any | every club | 4246 | 123 | 18 · 9.62 · 17 | hands, set |
 | `games/washing` | washing line, laundry, balcony, alley, street | any | every club | 232 | 12 | 5.91 · 1.96 · 9.52 | flight, set, ultras |
 | `games/yard` | yard, bricks, wall, paving, sand, wet stone, school, street, football | any | every club | 12636 | 338 | 28 · 10.57 · 26.43 | hush, set, ultras +2 |

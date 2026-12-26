@@ -6,7 +6,7 @@
  */
 import crypto from 'node:crypto'; import fs from 'node:fs'; import {pathToFileURL} from 'node:url'
 export const CAST = 'public/life/assets/cast', STAMP = 'public/life/games/cast-stamp.json'
-const BODIES = [...['80s', '00s', '20s'].flatMap(e => ['man', 'teen', 'older'].map(b => `look-fan-${b}-${e}`)), 'look-mother']
+const BODIES = [...['80s', '00s', '20s'].flatMap(e => ['man', 'teen', 'older'].map(b => `look-fan-${b}-${e}`)), 'look-mother', 'boy', 'girl']
 /** every body a baked picture was made from, with the bytes it had */
 export function castNow() {
   const own = Object.values(JSON.parse(fs.readFileSync('scripts/life/blender/games/figures.json', 'utf8'))).flat().map(x => x[0])

@@ -24,7 +24,7 @@ import {GATE_V} from '@/lib/life/hood/acts3d/frisk'
 import {normalFromHeight} from '../surfaces'
 import {createFilm, GAIN, part, TOWN, type Finish} from './film'
 import {createEnd, END, loadSet, painted} from './set'
-import {createUltras, isUltra} from './ultras'
+import {createUltras, isUltra, type Grip} from './ultras'
 import {atTheEnd, createMatchday, isMatchday} from './matchday'
 import {createHands, FAR_END, isHands} from './hands'
 import {createClose, isClose} from './close'
@@ -47,7 +47,7 @@ export type Arena = {
   /** the act's own ground under his feet (the yard's slab), or null: the street's */
   floor(f: ArenaFrame): number | null
   /** after the bodies are posed: the flare, the ropes and the drum's stick go into the hands that hold them (`grip` reads a palm) */
-  hold(f: ArenaFrame, grip: (who: string, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3) => boolean): void
+  hold(f: ArenaFrame, grip: Grip): void
   /** the act is being asked of him (story/call.ts): its set and its crowd are fetched while he answers; resolves with what is then to be warmed */
   soon(k: ArenaFrame['scene']['k']): Promise<THREE.Object3D | null>
   dispose(): void
@@ -470,7 +470,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
   const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0)
   /** whose hands have changed places in this act (handed.ts): what is held goes along */
-  const other = new Set<string>()
+  const other = new Set<string>(), OTHER = {l: 'r', r: 'l', wl: 'wr', wr: 'wl', h: 'h'} as const
   const worldPose = (p: ArenaPose, f: ArenaFrame, turned: boolean): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
     return {palm: true, speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), ...(p.flat ? {flat: turned && p.flat !== true && p.flat !== 'under' ? (p.flat === 'r' ? 'l' as const : 'r' as const) : p.flat} : {}), ...(p.joins ? {joins: turned ? {...p.joins, hand: p.joins.hand === 'r' ? 'l' as const : 'r' as const} : p.joins} : {}), reach: reach(turned ? p.reachL : p.reachR), reachL: reach(turned ? p.reachR : p.reachL), gaze: true, ...(f.last ? {awake: true} : {})}
@@ -515,7 +515,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     // the step he stands on in the end is his own floor
     floor: f => (isRoof(f.scene.k) ? ROOF_DECK : f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'cab' || f.scene.k === 'ride' || f.scene.k === 'bus' ? DECK : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
     hold(f, take) {
-      const grip: typeof take = (who, side, at, axis) => take(who, side === 'h' || !other.has(who) ? side : side === 'r' ? 'l' : 'r', at, axis)
+      const grip: typeof take = (who, side, at, axis) => take(who, side === 'h' || !other.has(who) ? side : OTHER[side], at, axis)
       if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }
       if (isPlug(f.scene.k)) { plugs.of(f.scene.k).hold?.(f, grip); return }
       if (isMatchday(f.scene.k)) { matchday.hold(f, grip); return }

@@ -16,6 +16,16 @@ describe('the people of the games', () => {
     const old = Object.keys(now).filter(f => was[f] !== now[f])
     expect(old, `these bodies changed after the games' crowd was baked: bake it again (scripts/life/blender/games: pose.mjs, build.py crowd walk, near.mjs, pack.mjs, then stamp.mjs)`).toEqual([])
   })
+  it('wait with their feet down and their arms at their sides, and a class is a class of children', () => {
+    // the first key of the walk is not a step (the export left the arms crossed over the lap there): whoever stood still in a game stood so
+    const pose = fs.readFileSync('scripts/life/blender/games/pose.mjs', 'utf8'); expect(pose).toMatch(/w0: \['walk', 1\]/)
+    for (const f of ['walk-80s', 'walk-00s', 'walk-20s', 'near-80s', 'near-00s', 'near-20s', 'near-class']) {
+      const b = fs.readFileSync(`public/life/games/${f}.glb`), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString('utf8')) as {meshes: {name?: string; primitives: {targets?: unknown[]}[]}[]; nodes: {name?: string; mesh?: number}[]}
+      const steps = j.nodes.filter(n => /-w0$/.test(n.name ?? '') && n.mesh !== undefined); expect(steps.length, f).toBe(f === 'near-class' ? 2 : 4)
+      for (const n of steps) expect(j.meshes[n.mesh!]!.primitives[0]!.targets?.length, `${f} ${n.name}: three moments of a step, and how he waits`).toBe(4)
+    }
+    const still = files('lib/life/rush-render/acts').flatMap(f => (fs.readFileSync(f, 'utf8').match(/\.setX\(\w+, 0(?:\.\d+)?\)/g) ?? []).map(m => `${path.basename(f)}: ${m}`)); expect(still, 'somebody who waits is WAIT, never a held step').toEqual([])
+  })
   it('are never dressed by a game itself', () => {
     const own = [...files('lib/life/hood/acts3d'), ...files('lib/life/rush-render/acts')].flatMap(f => (fs.readFileSync(f, 'utf8').match(/look-(?:hta|fan|hero|father|mother|elder)[\w-]*|\bstoryLook\(|\btroupe\.wear\(/g) ?? []).map(m => `${path.basename(f)}: ${m}`))
     expect(own).toEqual([])

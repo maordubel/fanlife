@@ -9,7 +9,7 @@ import type {ArenaFrame, CabScene, HandScene, L3, MarkScene} from '@/lib/life/ho
 import {CAB} from '@/lib/life/hood/acts3d/cab'
 import {HAND} from '@/lib/life/hood/acts3d/hand'
 import {WATCH} from '@/lib/life/hood/acts3d/mark'
-import type {SetId} from './set'
+import {WAIT, type SetId} from './set'
 import type {Bench} from './ultras'
 import {wristwatch} from './watch'
 
@@ -72,6 +72,7 @@ export function createClose(o: {
     car.visible = !!car.userData.in; car.position.set(0, dip, v); car.rotation.set(0, 0, f.still ? 0 : 0.012 * s.squeeze * Math.sin(f.t * 21))
     for (const d of [-1, 1]) for (const z of [1.33, 2.21]) more(doors, {u: d * 0.85, y: dip, v: z + v}, 1, -d * 1.12 * s.doors)
     more(under, {u: 0, y: 0.02, v: 2.1 + v}, [2.5, 1, 5.1]); for (const p of s.feet) more(under, {u: p.u, y: 0.022, v: p.v}, 0.9)
+    if (s.flag.k === 'kerb') more(under, {u: s.flag.at.u, y: 0.024, v: s.flag.at.v}, [1.7, 1, 0.34]) // (it lies on the road: with no shadow under it, it hung in the air)
     more(beams, {u: 0, y: 0.03, v: -1.5 + v}, [2.6, 1, 3.6], 0, 0, TOWN.lamp, 0.34); for (const d of [-1, 1]) { more(eyes, {u: d * 0.56, y: 0.6, v: v - 0.03}, 0.5, 0, 0, TOWN.lamp, 0.32); more(eyes, {u: d * 0.56, y: 0.6, v: v - 0.04}, 0.2, 0, 0, TOWN.lamp, 0.8) }
     // a place that is free, while somebody is in the air; the one under him
     for (const q of s.free) { const p = CAB.seat[q], on = q === s.over; more(places, {u: p.u, y: 0.92, v: p.v}, on ? 0.62 : 0.46, 0, 0, on ? o.accent : o.chalk, on ? 1 : 0.75) }
@@ -98,8 +99,8 @@ export function createClose(o: {
     if (s.phase === 'come') more(rings, {u: s.ball.u, y: 0.036, v: s.ball.v}, s.now ? 0.72 + (f.still ? 0 : 0.06 * Math.sin(f.t * 14)) : 1.5 - 0.75 * s.open, 0, 0, s.now ? o.accent : o.chalk, s.now ? 1 : 0.25 + 0.5 * s.open)
     // and the corner that is closing on him
     if (s.pin > 0.02) { const p = {u: Math.sign(s.him.u) * 3.35, y: 0.034, v: s.him.v}; more(line, p, 2.1, 0, 0, o.chalk, 0.6); more(line, p, 2.1 - 1.3 * s.pin, 0, 0, o.accent, 1) }
-    for (let i = 0; i < (lite ? 9 : 16); i++) { const w = i % 4, up = s.roar > 0.6 && parents.up[w]?.userData.in, im = (up ? parents.up : parents.step)[w]; if (!im?.userData.in) continue; const u = (i % 2 ? 1 : -1) * (4.7 + 0.7 * wob(i * 5)), v = 1 + i * 0.95 + 0.6 * wob(i); if (u > 0 && Math.abs(v - WATCH.v) < 1.35) continue; const n = more(im, {u, y: up && !f.still ? 0.12 * Math.abs(Math.sin(f.t * 7 + i)) : 0, v}, 0.97, (u > 0 ? 1 : -1) * (Math.PI / 2 - 0.25), 0, pick(i * 3 + 1)); if (!up && n >= 0) parents.go[w]?.setX(n, 0.02); more(soles, {u, y: 0.028, v}, 0.85) }
-    ROUND.forEach(([du, dv, yaw], i) => { const w = (i + 1) % 4, im = parents.step[w]; if (!im?.userData.in) return; const at = {u: WATCH.u + du, y: 0, v: WATCH.v + dv}, n = more(im, at, 0.96, yaw, 0, pick(i * 5 + 2)); if (n >= 0) parents.go[w]?.setX(n, 0.02); more(soles, {...at, y: 0.028}, 0.85) })
+    for (let i = 0; i < (lite ? 9 : 16); i++) { const w = i % 4, up = s.roar > 0.6 && parents.up[w]?.userData.in, im = (up ? parents.up : parents.step)[w]; if (!im?.userData.in) continue; const u = (i % 2 ? 1 : -1) * (4.7 + 0.7 * wob(i * 5)), v = 1 + i * 0.95 + 0.6 * wob(i); if (u > 0 && Math.abs(v - WATCH.v) < 1.35) continue; const n = more(im, {u, y: up && !f.still ? 0.12 * Math.abs(Math.sin(f.t * 7 + i)) : 0, v}, 0.97, (u > 0 ? 1 : -1) * (Math.PI / 2 - 0.25), 0, pick(i * 3 + 1)); if (!up && n >= 0) parents.go[w]?.setX(n, WAIT); more(soles, {u, y: 0.028, v}, 0.85) }
+    ROUND.forEach(([du, dv, yaw], i) => { const w = (i + 1) % 4, im = parents.step[w]; if (!im?.userData.in) return; const at = {u: WATCH.u + du, y: 0, v: WATCH.v + dv}, n = more(im, at, 0.96, yaw, 0, pick(i * 5 + 2)); if (n >= 0) parents.go[w]?.setX(n, WAIT); more(soles, {...at, y: 0.028}, 0.85) })
     // it is on his wrist, and only looked at when there is something to count
     const arm = f.cast.find(c => c.who === 'row:0')?.pose.reachL; watch.visible = !!arm; if (arm) { watch.position.set(-arm.u - 0.014, arm.y - 0.01, arm.v - 0.015); watch.rotation.set(0, -0.85, 0.45, 'YXZ') }
     for (const g of parents.go) if (g) g.needsUpdate = true
@@ -110,7 +111,7 @@ export function createClose(o: {
   const asked = new Map<CloseKind, Promise<unknown>>(), id = (x: SetId) => x
   const LOAD: Record<CloseKind, () => Promise<unknown>[]> = {
     hand: () => [piece(id('street'), way, TOWN, EVENING), dress(folk)],
-    cab: () => [piece(id('street'), road, TOWN, NIGHT), piece(id('cab'), car, {...TOWN, paper: '#d9d6cd', wood: '#75604f', dark: '#30343b'}, INSIDE), piece(id('cab-door'), doors, {...TOWN, paper: '#d9d6cd', dark: '#30343b'}, INSIDE), piece(id('flag'), cloth, {cloth: o.cA, wood: '#6a5238'}, {cloth: 1.5})],
+    cab: () => [piece(id('street'), road, TOWN, NIGHT), piece(id('cab'), car, {...TOWN, paper: '#d9d6cd', awning: '#6e564b', dark: '#30343b'}, INSIDE), piece(id('cab-door'), doors, {...TOWN, paper: '#d9d6cd', dark: '#30343b'}, INSIDE), piece(id('flag'), cloth, {cloth: o.cA, wood: '#6a5238'}, {cloth: 1.5})],
     mark: () => [piece(id('field'), pitch, {...TOWN, turf: '#56794a', grass: '#4a6f40', leaf: '#3f5a3c', wood: '#8a7350', worn: '#4b6339', bark: '#4a5138', awning: '#8fb0ba'}, FIELD), dress(parents)],
   }
   const need = (k: CloseKind) => { if (typeof window !== 'undefined' && !asked.has(k)) asked.set(k, Promise.all(LOAD[k]()).then(all => { if (all.includes(false)) asked.delete(k) }, () => { asked.delete(k) })) }

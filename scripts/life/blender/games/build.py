@@ -100,7 +100,7 @@ class Build:
                 c = sum((v.co for v in f.verts), Vector()) / n
                 for l in f.loops: d = q.inverted() @ (l.vert.co - c); l[self.uv].uv = (.5 + d.x / (2 * r), .5 + d.y / (2 * r))
 
-    def done(self, smooth=False, ao=True, dist=1.2):
+    def done(self, smooth=False, ao=True, dist=1.2, even=False):
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-4)
         me = bpy.data.meshes.new(self.name); self.bm.to_mesh(me); self.bm.free()
         for m in self.mats:
@@ -118,7 +118,7 @@ class Build:
             for li in p.loop_indices:
                 v = col.data[li].color_srgb[0] if ao else 1.0
                 if self.mats[p.material_index] in ('lamp', 'glow'): v = 1.0
-                w = t * (.38 + .62 * v) * (1 + rnd.uniform(-.03, .03)); col.data[li].color_srgb = (w, w, w, 1)
+                w = t * (.38 + .62 * v) * (1 + rnd.uniform(-.03, .03) * (0 if even else 1)); col.data[li].color_srgb = (w, w, w, 1)
         return o
 
 
@@ -305,7 +305,10 @@ def alley():
     # worn slabs, a gutter down the middle, a rounded foot to each wall
     b.grid((-X, 0, .03), (-.22, 0, 0), (-.22, L, 0), (-X, L, .03), 5, 24, 'pave', 2, bump=.012); b.grid((.22, 0, 0), (X, 0, .03), (X, L, .03), (.22, L, 0), 5, 24, 'pave', 2, bump=.012)
     b.grid((-.22, 0, 0), (0, 0, -.045), (0, L, -.045), (-.22, L, 0), 1, 24, 'track', 2); b.grid((0, 0, -.045), (.22, 0, 0), (.22, L, 0), (0, L, -.045), 1, 24, 'track', 2)
-    for y in (2.2, 8.4): b.tube((0, y, -.03), (0, y, -.015), .2, 'steel', 14, caps=True)
+    # a drain in the gutter: a dark hole, its iron frame and five bars (a pale lid read as a thing he drops, 26.12.2026)
+    for y in (2.2, 8.4):
+        b.box((-.19, y - .19, -.05), (.19, y + .19, -.012), 'dark', 2)
+        for x0, y0, x1, y1 in ((-.22, -.22, -.18, .22), (.18, -.22, .22, .22), (-.18, -.22, .18, -.18), (-.18, .18, .18, .22), *((-.18, k * .06 - .012, .18, k * .06 + .012) for k in (-2, -1, 0, 1, 2))): b.box((x0, y + y0, -.03), (x1, y + y1, .002), 'track', 2)
     # each side is three houses of their own height: a plinth, plaster that has come off the brick, windows, pipes
     for s in (-1, 1):
         x = s * X; hs = [(0, 4.2, 6.6), (4.2, 8.4, 5.2), (8.4, 12, 7.2)] if s < 0 else [(0, 3.4, 5.4), (3.4, 7.8, 7.0), (7.8, 12, 6.0)]
@@ -901,11 +904,11 @@ def stride(o, body):
         bpy.ops.object.select_all(action='DESELECT'); bpy.ops.import_scene.gltf(filepath=os.path.join(CAST, f'{body}-{k}.glb')); new = list(bpy.context.selected_objects); ps = [m.matrix_world @ v.co for m in sorted((x for x in new if x.type == 'MESH'), key=lambda x: x.name.split('.')[0]) for v in m.data.vertices]
         for x in new: bpy.data.objects.remove(x)
         return ps
-    S = [src(k) for k in ('w0', 'w1', 'w2', 'w3')]; low = [min(p.z for p in q) for q in S]; tree = KDTree(len(S[0])); [tree.insert(p, i) for i, p in enumerate(S[0])]; tree.balance()
+    S = [src(k) for k in ('w0', 'w1', 'w2', 'w3', 'wait')]; low = [min(p.z for p in q) for q in S]; tree = KDTree(len(S[0])); [tree.insert(p, i) for i, p in enumerate(S[0])]; tree.balance()
     assert len({len(q) for q in S}) == 1; at = [tree.find(v.co)[1] for v in o.data.vertices]
     for v, i in zip(o.data.vertices, at): v.co = S[0][i]
     o.shape_key_add(name='Basis')
-    for k in (1, 2, 3):
+    for k in (1, 2, 3, 4):                                              # (the fourth is how he waits)
         key = o.shape_key_add(name=f'w{k}')
         for j, i in enumerate(at): key.data[j].co = S[k][i] + Vector((0, 0, low[0] - low[k]))
 
@@ -922,6 +925,18 @@ def shins(o, up=.34):
         for l in f.loops: l[uv].uv = at[l.vert]
     for v in new: v.co.z += up
     print('  shins', len(rim), flush=True); bm.to_mesh(o.data); bm.free()
+
+
+def upholster(b, x0, x1, line, mat='awning'):
+    """a padded seat along its side line (y, z), sewn in upright ribs, its edges rolled over: four flat slats across read as a park bench (26.12.2026)"""
+    m = max(5, round((x1 - x0) / .105)) * 4
+    row = [(x0 + (x1 - x0) * k / m, .016 * abs(math.sin(math.pi * k / 4)) - (.02 if k in (0, m) else 0)) for k in range(m + 1)]; out = []
+    for i, (py, pz) in enumerate(line):
+        (ay, az), (ey, ez) = line[max(0, i - 1)], line[min(len(line) - 1, i + 1)]; l = math.hypot(ey - ay, ez - az) or 1; ny, nz = -(ez - az) / l, (ey - ay) / l
+        out.append([(x, py + ny * d, pz + nz * d) for x, d in row])
+    for A, C in zip(out, out[1:]):
+        for k in range(m): b.quad([A[k], A[k + 1], C[k + 1], C[k]], mat)
+    for e in (0, m): P = [r[e] for r in out]; b.quad(P if e == 0 else P[::-1], mat)
 
 
 def people(poses, faces, prefix, step=False):
@@ -987,16 +1002,19 @@ def cab():
     for a in (math.pi, 0, -math.pi / 2): b.tube((cx, cy, cz), R(a), .012, 'steel', 5)
     b.tube((cx, cy, cz), (cx, S - .04, .86), .025, 'dark', 7)
     def bench(y, x0, x1, back):
-        for i in range(4):
-            a, c = y - .3 + i * .15, y - .3 + (i + 1) * .15; b.box((x0, a + .004, .34), (x1, c - .004, .5 + .012 * (i % 2)), 'wood', 4)
-        b.box((x0, y - .32, .22), (x1, y + .32, .34), 'dark', 4)
-        for i in range(4):
-            z0 = .5 + i * .13; y0 = y + .3 + i * .022; b.box((x0, y0, z0), (x1, y0 + .12, z0 + .125), 'wood', 4)
+        pad = lambda line: upholster(b, x0, x1, line)
+        pad([(y - .3, .3), (y - .325, .4), (y - .31, .47), (y - .26, .505), (y - .1, .5), (y + .1, .485), (y + .3, .47)])
+        b.box((x0, y - .3, .22), (x1, y + .32, .34), 'dark', 4)
+        pad([(y + .27, .47), (y + .275, .62), (y + .3, .8), (y + .325, .95), (y + .35, 1.01), (y + .4, 1.03), (y + .45, 1.01), (y + .47, .95), (y + .47, .5)])
     bench(1.86, -.74, -.06, 0); bench(1.86, .06, .74, 0); bench(2.74, -.76, .76, 0)
-    for x in (-.4, .4): b.box((x - .13, 2.26, 1.02), (x + .13, 2.35, 1.16), 'wood', 1)
+    for x in (-.4, .4):
+        P = [(x + sx * (.13 - c), z) for sx, z, c in ((-1, 1.05, .02), (1, 1.05, .02), (1, 1.07, 0), (1, 1.15, 0), (1, 1.175, .02), (-1, 1.175, .02), (-1, 1.15, 0), (-1, 1.07, 0))]
+        for t in (-.07, .07): b.tube((x + t, 2.28, .99), (x + t, 2.28, 1.06), .008, 'steel', 5)
+        F_ = [(px, 2.245, pz) for px, pz in P]; K = [(px, 2.32, pz) for px, pz in P]; b.quad(F_, 'awning'); b.quad(K[::-1], 'awning')
+        for q in range(8): r_ = (q + 1) % 8; b.quad([F_[r_], F_[q], K[q], K[r_]], 'awning')
     # what a driver hangs over his meter
     b.tube((-.05, S + .02, 1.03), (-.05, S - .02, 1.1), .006, 'steel', 4); b.box((-.09, S - .03, 1.05), (-.01, S - .022, 1.13), 'club')
-    b.done(); export('cab')
+    b.done(even=True); export('cab')
 
 
 def cab_door():
@@ -1004,7 +1022,7 @@ def cab_door():
     fresh(); b = Build('cab-door'); L = .82
     b.box((-.02, .02, .3), (.02, L, .9), 'paper', 3); b.box((-.026, .1, .4), (.026, L - .08, .72), 'dark', 2); b.box((-.03, .03, .55), (.03, L - .01, .575), 'steel', 2)
     b.box((-.045, L - .2, .77), (.045, L - .07, .8), 'steel'); b.tube((0, .02, .9), (0, .2, 1.2), .014, 'dark', 5); b.tube((0, .2, 1.2), (0, L - .02, 1.24), .014, 'dark', 5); b.tube((0, L - .02, 1.24), (0, L - .01, .9), .014, 'dark', 5)
-    b.done(); export('cab-door')
+    b.done(even=True); export('cab-door')
 
 
 # ── their own pitch ── (acts3d/mark.ts: MARK) the lane he keeps, the touchline on both sides of it, the box behind him
@@ -1177,8 +1195,8 @@ def front():
     fresh(); b = Build('front'); W = .78
     for s in (-1, 1):
         x = s * .4
-        for i in range(5): z = .52 + i * .115; y = -.27 - i * .028; b.box((x - .27 + .012 * i, y - .12, z), (x + .27 - .012 * i, y, z + .11), 'awning' if i != 3 else 'line', 3)
-        b.box((x - .27, -.3, .3), (x + .27, .3, .5), 'awning', 3); b.box((x - .24, -.4, .56), (x + .24, -.385, 1.0), 'dark', 2)
+        upholster(b, x - .27, x + .27, [(-.36, .48), (-.4, .7), (-.43, .95), (-.43, 1.05), (-.39, 1.09), (-.34, 1.09), (-.3, 1.05), (-.29, .95), (-.26, .7), (-.23, .5)])
+        upholster(b, x - .27, x + .27, [(-.26, .5), (-.1, .49), (.15, .5), (.26, .49), (.31, .46), (.325, .4), (.3, .3)]); b.box((x - .27, -.3, .28), (x + .27, .3, .33), 'dark', 2)
         b.box((s * W - .05, -1.1, .3), (s * W + .05, .66, .86), 'door', 6); b.box((s * W - .055, -1.1, .86), (s * W + .055, .66, .9), 'dark', 6); b.box((s * W - s * .07 - .02, -.1, .66), (s * W - s * .07 + .02, .3, .7), 'dark', 2)
         b.tube((s * (W - .02), .66, .9), (s * (W - .12), .4, 1.24), .026, 'door', 7); b.box((s * (W + .14) - .07, .5, .9), (s * (W + .14) + .07, .56, 1.02), 'dark', 1); b.box((s * (W + .14) - .06, .494, .91), (s * (W + .14) + .06, .5, 1.01), 'sky', 1)
     b.grid((-W, -1.1, .3), (W, -1.1, .3), (W, .62, .3), (-W, .62, .3), 5, 5, 'dark', 1); b.box((-.76, -1.3, .32), (.76, -.98, .52), 'awning', 6); b.box((-.08, -.32, .32), (.08, .5, .5), 'dark', 2); b.tube((0, .3, .5), (0, .34, .7), .014, 'steel', 6); b.tube((0, .34, .7), (0, .35, .75), .03, 'dark', 8, caps=True)
@@ -1195,7 +1213,7 @@ def front():
     pts = [(.9, .93), (1.0, .9), (1.6, .86), (2.05, .76), (2.12, .5)]
     for (y0, z0), (y1, z1) in zip(pts, pts[1:]): b.grid((-W, y0, z0), (W, y0, z0), (W, y1, z1), (-W, y1, z1), 6, 2, 'door', 3)
     for x in (-.3, .1): b.tube((x, .9, .945), (x + .42, .96, .955), .008, 'dark', 4)
-    b.done(); export('front')
+    b.done(even=True); export('front')
 
 
 def highway():

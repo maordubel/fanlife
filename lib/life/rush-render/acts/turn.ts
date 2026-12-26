@@ -14,6 +14,7 @@ import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {loadModel, studioMaterial} from '../look/field'
 import {GAIN, toned, type Finish} from './film'
 import type {ActPicture, PictureKit} from './plugs'
+import {WAIT} from './set'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 /** rust, and what is under it */
@@ -127,7 +128,7 @@ export function drawTurn(o: PictureKit): ActPicture {
     asked = Promise.all([piece('terrace', stand, {...TOWN, club: o.cA}, GAIN.evening), piece('hall', hall, {...TOWN, wood: '#8a6d4d', door: '#6b5842', dark: '#3a3f47', plaster: '#b3a899'}, GAIN.room), piece('store', store, TOWN, GAIN.room), piece('bucket', pail, {...TOWN, club: LOOK.washer, steel: LOOK.washer}, GAIN.room), dress(folk), wagon]).then(x => { if (x.includes(false)) asked = null }, () => { asked = null }) }
   hatch.position.set(1.44, 0, 1.3); hatch.rotation.y = Math.PI / 2
 
-  const person = (i: number, u: number, v: number, yaw: number, up: boolean) => { const w = i % 4, im = (up && folk.up[w]?.userData.in ? folk.up : folk.step)[w]; if (!im?.userData.in) return; const n = more(im, {u, y: 0, v}, 0.98 + 0.05 * wob(i), yaw, 0, pick(i * 5 + 1), 1.2); if (im === folk.step[w] && n >= 0) folk.go[w]?.setX(n, 0.02); more(feet, {u, y: 0.024, v}, 0.8) }
+  const person = (i: number, u: number, v: number, yaw: number, up: boolean) => { const w = i % 4, im = (up && folk.up[w]?.userData.in ? folk.up : folk.step)[w]; if (!im?.userData.in) return; const n = more(im, {u, y: 0, v}, 0.98 + 0.05 * wob(i), yaw, 0, pick(i * 5 + 1), 1.2); if (im === folk.step[w] && n >= 0) folk.go[w]?.setX(n, WAIT); more(feet, {u, y: 0.024, v}, 0.8) }
 
   function draw(f: ArenaFrame) {
     const s = f.scene; if (s.k !== 'turn') return

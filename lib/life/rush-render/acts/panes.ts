@@ -19,7 +19,7 @@ import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {loadProp, type PropId} from '../look/props'
 import {TOWN, type Finish} from './film'
 import type {ActPicture, PictureKit} from './plugs'
-import {loadSet, painted, type SetId} from './set'
+import {loadSet, painted, WAIT, type SetId} from './set'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const {front: F, h: H, deep: D, wall: T} = HOUSE
@@ -248,7 +248,7 @@ export function drawPanes(o: PictureKit): ActPicture {
   const thing = (name: string, ...parts: Shape[]) => { const m = mk(built(...parts), mAny, 'pane-' + name, group); m.visible = false; return m }
   const inHand = {
     ear: thing('receiver', rb(0.03, 0.2, 0.03, 0, 0, 0, '#2c2a2d', 'label', 0.012), ...[-0.085, 0.085].map(y => cy(0.028, 0.028, 0.035, 0.02, y, 0, '#2c2a2d', 'label', 'u'))),
-    pages: thing('pages', ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.21, 0.28, 0.002).rotateZ(0.05 * (i - 1)).translate(0.004 * i, -0.05, 0.004 * i), TOWN.paper, 'paper'))),
+    pages: thing('pages', ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.21, 0.28, 0.002).rotateZ(0.05 * (i - 1)).translate(0.03 + 0.004 * i, 0.115, 0.004 * i), TOWN.paper, 'paper'))),
     coat: thing('coat', part(new THREE.CapsuleGeometry(0.1, 0.32, 6, 12).scale(1, 1, 0.5).translate(0, -0.24, 0), '#7a2a22', 'cloth'), ...[-1, 1].map(s => part(new THREE.CapsuleGeometry(0.042, 0.3, 4, 8).rotateZ(0.16 * s).translate(0.1 * s, -0.27, 0.01), '#6b241d', 'cloth')), rb(0.09, 0.05, 0.06, 0, 0, 0, '#8b3a30', 'cloth', 0.02)),
     case: thing('case', rb(0.44, 0.31, 0.14, 0, -0.24, 0, '#6e452d', 'plain', 0.03), ...[-0.15, 0.15].map(u => rb(0.03, 0.315, 0.145, u, -0.24, 0, '#4a2c1c', 'plain', 0.01)), part(new THREE.TorusGeometry(0.055, 0.011, 8, 16, Math.PI).translate(0, -0.075, 0), '#4a2c1c', 'plain')),
     bag: thing('bag', part(new THREE.CapsuleGeometry(0.15, 0.36, 6, 14).rotateZ(Math.PI / 2).translate(0, -0.42, 0.05), cA, 'cloth'), rb(0.5, 0.03, 0.31, 0, -0.33, 0.05, cB, 'cloth', 0.01), part(new THREE.TorusGeometry(0.17, 0.014, 6, 18, Math.PI).translate(0, -0.3, 0.05), '#2a2f36', 'cloth')),
@@ -276,7 +276,7 @@ export function drawPanes(o: PictureKit): ActPicture {
   function person(r: PaneRoom, w: number, at: number, y: number, v: number, yaw: number, up = false, hop = 0, go?: number): void {
     // a squeezed room squeezes them too: the ones at its ends come in behind the ones in the middle, and then only those are seen
     const k = Math.max(0, Math.min(1, (r.w - 0.45) / 0.9)), u = at * k, im = up && folk.up[w]?.userData.in ? folk.up[w]! : folk.step[w]!; if (!im.userData.in || Math.abs(u) > r.w / 2 - 0.2 || (k < 0.35 && Math.abs(at) > 0.2)) return
-    const n = more(im, {u: r.u + u, y: y + hop, v}, 0.94 + 0.06 * wob(w * 7 + at), yaw + Math.PI, 0, pick(w * 5 + Math.round(at * 9))); if (n >= 0 && im === folk.step[w]) { const a = folk.go[w]; a?.setX(n, go ?? 0.02); if (a) a.needsUpdate = true }
+    const n = more(im, {u: r.u + u, y: y + hop, v}, 0.94 + 0.06 * wob(w * 7 + at), yaw + Math.PI, 0, pick(w * 5 + Math.round(at * 9))); if (n >= 0 && im === folk.step[w]) { const a = folk.go[w]; a?.setX(n, go ?? WAIT); if (a) a.needsUpdate = true }
     more(feet, {u: r.u + u, y: y + 0.012, v}, 0.6)
   }
   /** nothing of a room is put down where its walls have come over it */

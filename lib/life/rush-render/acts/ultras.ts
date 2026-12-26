@@ -14,14 +14,15 @@ import type {ArenaFrame, ConvoyScene, L3, MarchScene, SneakScene, WakeScene} fro
 import {SNEAK} from '@/lib/life/hood/acts3d/sneak'
 import {HOTEL} from '@/lib/life/hood/acts3d/wake'
 import type {Raw} from '../look/field'
+import type {GripAt} from '../human/human'
 import {GAIN, part, TOWN, type Film, type Finish} from './film'
-import {crowdMaterial, crowdOf, loadSet, painted, peopleOf, type SetId} from './set'
+import {crowdMaterial, crowdOf, loadSet, painted, peopleOf, WAIT, type SetId} from './set'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type UltraKind = 'sneak' | 'convoy' | 'march' | 'wake'
 export const isUltra = (k: string): k is UltraKind => k === 'sneak' || k === 'convoy' || k === 'march' || k === 'wake'
 /** where a hand has something (`h`: where a hat sits on a head) */
-export type Grip = (who: string, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3) => boolean
+export type Grip = (who: string, side: GripAt, at: THREE.Vector3, axis: THREE.Vector3) => boolean
 /** the bench these sets are built on: the matchday's four (matchday.ts) are built on the same one */
 export type Bench = {
   /** the one finish (film.ts): grounds, contact, a wall, a rope, a net, the paint an hour leaves */
@@ -43,9 +44,9 @@ export type Bench = {
   drumOf(parent: THREE.Object3D): {skin: THREE.Mesh; stick: THREE.Mesh}; beat(g: THREE.Object3D, d: {skin: THREE.Mesh; stick: THREE.Mesh}, who: string, side: 'l' | 'r', grip: Grip): void
   gBox: THREE.BufferGeometry; gPlane: THREE.BufferGeometry; gFlat: THREE.BufferGeometry; TOWN: typeof TOWN
   /** people on their way (the walkers of the period) */
-  crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd; dress(c: Crowd): Promise<void>; pick(seed: number): string
+  crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean; kids?: boolean}): Crowd; dress(c: Crowd): Promise<void>; pick(seed: number): string
 }
-export type Crowd = {step: THREE.InstancedMesh[]; go: THREE.InstancedBufferAttribute[]; up: THREE.InstancedMesh[]; ride: THREE.InstancedMesh[]}
+export type Crowd = {step: THREE.InstancedMesh[]; go: THREE.InstancedBufferAttribute[]; up: THREE.InstancedMesh[]; ride: THREE.InstancedMesh[]; /** a class: every one of them a child of his own age, never a grown man made small */ kids?: boolean}
 export type Ultras = {
   bench: Bench
   groups: Record<UltraKind, THREE.Group>
@@ -96,20 +97,22 @@ export function createUltras(o: {
 
   /* ─── what more than one of them shows ─── */
   const light = {value: new THREE.Vector3(0.94, 0.94, 0.94)}, scarf = {value: new THREE.Color(o.cB)}
-  const crowd = (parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd => {
+  const crowd = (parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean; kids?: boolean}): Crowd => {
     const four = (name: string, on?: boolean) => (on ? [0, 1, 2, 3].map(w => { const im = inst(gBox, paint, n, `${name}-${w}`, parent, true); im.castShadow = false; return im }) : [])
-    return {step: four('walk', what.step), go: [], up: four('up', what.up), ride: four('ride', what.ride)}
+    return {step: four('walk', what.step), go: [], up: four('up', what.up), ride: four('ride', what.ride), kids: what.kids}
   }
   const pick = (seed: number) => { const x = wob(seed * 31 + 7); return x < 0.5 ? o.cA : x < 0.62 ? o.cB : SHIRTS[Math.floor(wob(seed * 17 + 3) * SHIRTS.length)]! }
   async function dress(c: Crowd): Promise<void> {
     // these stand beside him: the near bodies (`near-*`), the far ones only where the near did not come; a rider is far away on his saddle
-    const era = crowdOf(o.year()), of = (k: string) => loadSet(era.replace('crowd', k) as SetId), near = c.step.length || c.up.length ? await of('near') : null
+    const era = crowdOf(o.year()), of = (k: string) => loadSet(era.replace('crowd', k) as SetId), near = c.step.length || c.up.length ? await (c.kids ? loadSet('near-class') : of('near')) : null
     const [walk, far] = await Promise.all([c.ride.length || (c.step.length && !near) ? of('walk') : null, c.up.length && !near ? loadSet(era) : null]), mats = new Map<string, THREE.Material>()
     const wear = (from: string, who: number, map: THREE.Texture | null, walks: boolean) => { const k = from + who + (walks ? 'w' : ''); let m = mats.get(k); if (!m) mats.set(k, m = crowdMaterial(keep, map, light, scarf, walks)); return m }
     const put = (g: THREE.Group | null, from: string, poses: readonly string[]) => { for (const x of g ? peopleOf(g) : []) {
-      const walks = x.pose === 'w0', im = poses.includes(x.pose) ? (walks ? c.step : x.pose === 'up' ? c.up : c.ride)[x.who] : undefined; if (!im) { x.geo.dispose(); continue }
-      if (walks) { const go = new THREE.InstancedBufferAttribute(new Float32Array(im.instanceMatrix.count), 1); go.setUsage(THREE.DynamicDrawUsage); x.geo.setAttribute('aGo', go); c.go[x.who] = go }
-      im.geometry = keep(x.geo); im.material = wear(from, x.who, x.map, walks); im.userData.in = true } }
+      const walks = x.pose === 'w0', all = poses.includes(x.pose) ? (walks ? c.step : x.pose === 'up' ? c.up : c.ride) : []; if (!all[x.who]) { x.geo.dispose(); continue }
+      // (a class is a boy and a girl: each of them stands for two of the four)
+      for (const who of c.kids ? [x.who, x.who + 2] : [x.who]) { const im = all[who]; if (!im) continue; const geo = who === x.who ? x.geo : x.geo.clone()
+        if (walks) { const go = new THREE.InstancedBufferAttribute(new Float32Array(im.instanceMatrix.count), 1); go.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aGo', go); c.go[who] = go }
+        im.geometry = keep(geo); im.material = wear(from, x.who, x.map, walks); im.userData.in = true } } }
     put(near, 'n', ['w0', 'up']); put(walk, 'f', near ? ['ride'] : ['ride', 'w0']); put(far, 'f', ['up'])
   }
   const LAID: ReadonlySet<SetId> = new Set<SetId>(['yard', 'corner'])
@@ -234,7 +237,7 @@ export function createUltras(o: {
     landM.slide(s.along); const last = s.signs.find(x => x.k === 'gate')?.v ?? 99, hush = s.signs.some(x => x.k === 'hush' && Math.abs(x.v) < 12)
     for (let k = Math.ceil((s.along - 8) / 6.5); k * 6.5 - s.along < Math.min(60, last - 9); k++) { if (wob(k * 3 + 1) > 0.7) continue
       const d = wob(k * 7) < 0.5 ? -1 : 1, w = Math.floor(wob(k * 11) * 4), at = {u: d * (4.35 + 0.5 * wob(k * 13)), y: 0.14, v: k * 6.5 + 2 * wob(k * 5) - s.along}, up = !hush && s.loud > 0.35 + 0.6 * wob(k * 17) && folk.up[w]!.userData.in, im = (up ? folk.up : folk.step)[w]!
-      const n = more(im, up && !f.still ? {...at, y: at.y + 0.08 * Math.abs(Math.sin(f.t * 6 + k))} : at, 0.94 + 0.12 * wob(k * 19), d * Math.PI / 2 + Math.PI, 0, pick(k + 60)); if (!up && n >= 0) folk.go[w]?.setX(n, 0.25); more(under, {...at, y: 0.155}, 0.8) }
+      const n = more(im, up && !f.still ? {...at, y: at.y + 0.08 * Math.abs(Math.sin(f.t * 6 + k))} : at, 0.94 + 0.12 * wob(k * 19), d * Math.PI / 2 + Math.PI, 0, pick(k + 60)); if (!up && n >= 0) folk.go[w]?.setX(n, WAIT); more(under, {...at, y: 0.155}, 0.8) }
     for (const g of folk.go) if (g) g.needsUpdate = true
     more(under, {...f.hero.at, y: 0.025}, 0.95); for (const c of f.cast) more(under, {...c.at, y: 0.025}, 0.95)
     quiet.visible = false; end.visible = false

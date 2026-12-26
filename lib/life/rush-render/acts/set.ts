@@ -14,7 +14,7 @@ import {farBodyGeometry, farBodyMaterial} from '../human/farBody'
 import {dressed, GAIN, part, toned, TOWN, type Film} from './film'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s' | 'walk-80s' | 'walk-00s' | 'walk-20s' | 'near-80s' | 'near-00s' | 'near-20s'
+export type SetId = 'terrace' | 'court' | 'gate' | 'flare' | 'drum' | 'flag' | 'crowd-80s' | 'crowd-00s' | 'crowd-20s' | 'walk-80s' | 'walk-00s' | 'walk-20s' | 'near-80s' | 'near-00s' | 'near-20s' | 'near-class'
   | 'alley' | 'washing' | 'doorway' | 'nook' | 'doors' | 'store' | 'shelf' | 'shutter' | 'street' | 'stall' | 'hotel' | 'tabor' | 'roll' | 'bag' | 'box' | 'signal'
   | 'hall' | 'roller' | 'bucket' | 'press' | 'crank' | 'guillotine' | 'megaphone'
   | 'lot' | 'coach' | 'coach-lid' | `load-${'cooler' | 'drum' | 'poles' | 'scarves' | 'cake' | 'bag' | 'horn'}` | 'front' | 'highway' | 'lights' | 'hump' | 'lorry' | 'halt'
@@ -58,6 +58,8 @@ export function shoemaker(part: (g: THREE.BufferGeometry, c: string) => THREE.Bu
   const shoe = (upper: string, below: string, lace: string) => built(sole(below), half(0.05, 0.94, 1.15, 1.5, -0.075, upper), half(0.05, 0.82, 1.7, 1.35, 0.068, upper), part(new THREE.CylinderGeometry(0.036, 0.046, 0.075, 9, 1).translate(0, 0.085, 0.062), upper), ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.05, 0.007, 0.012).rotateX(0.5).translate(0, 0.088 - 0.012 * i, -0.012 - 0.026 * i), lace)))
   return {half, shoe}
 }
+/** `aGo` of somebody who stands and waits: both feet down, the arms at his sides, never a step held in the air */
+export const WAIT = -1
 /** the crowd's own cloth: his top takes his shirt's colour and his scarf the club's second; a part of the end that sings is lit */
 export function crowdMaterial(keep: Keep, map: THREE.Texture | null, light: {value: THREE.Vector3}, scarf: {value: THREE.Color}, walks = false): THREE.MeshStandardMaterial {
   // (their hair is cut out of its picture: without the cut its empty places are drawn white)
@@ -79,8 +81,8 @@ export function crowdMaterial(keep: Keep, map: THREE.Texture | null, light: {val
     // the light of the street washed every face to the same chalk (25.12.2026): what is skin in the picture is warm again, and nobody's is his neighbour's
     sh.fragmentShader = 'varying vec2 vSkin;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
         { vec3 c = diffuseColor.rgb; float skin = vSkin.x * smoothstep(0.03, 0.14, c.r - c.b) * smoothstep(0.16, 0.34, c.r) * step(c.b, c.g + 0.02); diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.94, 0.76, 0.62), vec3(0.66, 0.46, 0.34), vSkin.y * vSkin.y), skin); }`)
-    // a person on his way: `aGo` (0 … 1, one step of each foot) between the four moments of it
-    if (walks) sh.vertexShader = 'attribute vec3 aStep1;\nattribute vec3 aStep2;\nattribute vec3 aStep3;\nattribute float aGo;\n' + sh.vertexShader.replace('#include <begin_vertex>', `float go = fract(aGo) * 4.0; vec3 transformed = go < 1.0 ? mix(position, aStep1, go) : go < 2.0 ? mix(aStep1, aStep2, go - 1.0) : go < 3.0 ? mix(aStep2, aStep3, go - 2.0) : mix(aStep3, position, go - 3.0);`) }
+    // a person on his way: `aGo` (0 … 1, one step of each foot) between the four moments of it; below nothing he waits (WAIT)
+    if (walks) sh.vertexShader = 'attribute vec3 aStep1;\nattribute vec3 aStep2;\nattribute vec3 aStep3;\nattribute vec3 aStep4;\nattribute float aGo;\n' + sh.vertexShader.replace('#include <begin_vertex>', `float go = fract(aGo) * 4.0; vec3 transformed = aGo < 0.0 ? aStep4 : go < 1.0 ? mix(position, aStep1, go) : go < 2.0 ? mix(aStep1, aStep2, go - 1.0) : go < 3.0 ? mix(aStep2, aStep3, go - 2.0) : mix(aStep3, position, go - 3.0);`) }
   m.customProgramCacheKey = () => (walks ? 'life-end-walk' : 'life-end-crowd'); return m
 }
 /** the people of a file: who (0 … 3) in which pose, and the picture each wears */
@@ -89,9 +91,9 @@ export function peopleOf(root: THREE.Object3D): {who: number; pose: string; geo:
   root.traverse(q => { const m = q as THREE.Mesh; if (!m.isMesh) return
     const hit = /(\d)-(stand|up|w\d|ride)/.exec(m.name) ?? /(\d)-(stand|up|w\d|ride)/.exec(m.parent?.name ?? ''); if (!hit) return
     const x = flat(m, true, ['position', 'normal', 'uv', 'color']); x.setAttribute('aMask', x.getAttribute('color')); x.deleteAttribute('color')
-    // a step: the other three moments, as places of their own (the shader goes from one to the next)
+    // a step: the other three moments and how he waits, as places of their own (the shader goes from one to the next)
     const steps = m.geometry.morphAttributes.position as THREE.BufferAttribute[] | undefined
-    if (steps?.length === 3) { const at = x.getAttribute('position'), lin = new THREE.Matrix3().setFromMatrix4(m.matrixWorld), d = new THREE.Vector3()
+    if (steps?.length === 4) { const at = x.getAttribute('position'), lin = new THREE.Matrix3().setFromMatrix4(m.matrixWorld), d = new THREE.Vector3()
       steps.forEach((a, k) => { const o = new Float32Array(at.count * 3); for (let i = 0; i < at.count; i++) { d.fromBufferAttribute(a, i); if (!m.geometry.morphTargetsRelative) d.sub(v3.fromBufferAttribute(m.geometry.getAttribute('position') as THREE.BufferAttribute, i)); d.applyMatrix3(lin); o[i * 3] = at.getX(i) - d.x; o[i * 3 + 1] = at.getY(i) + d.y; o[i * 3 + 2] = at.getZ(i) - d.z } x.setAttribute(`aStep${k + 1}`, new THREE.BufferAttribute(o, 3)) }) }
     out.push({who: Number(hit[1]), pose: hit[2]!, geo: x, map: (m.material as THREE.MeshStandardMaterial).map ?? null}) })
   return out

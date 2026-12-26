@@ -217,7 +217,9 @@ export function throngBodies(s: ThrongS): ThrongBody[] {
     if (s.room > 0.01 && !across) { const du = u, dv = v - 0.3, n = Math.hypot(du, dv) || 0.01, R = s.room * (THRONG.room + 0.35 * a); if (n < R) { u = du / n * R; v = 0.3 + dv / n * R } }
     const turned = s.turn && s.turn.r === r && s.turn.j === j ? clamp(Math.min((s.t - s.turn.at) * 6, (1.25 - (s.t - s.turn.at)) * 6)) : 0, base = s.v === 'against' ? Math.PI : 0, open = held === j && active ? openOf(s) : 0
     const inRing = s.room > 0.5 && s.v !== 'rows' && !across ? 0.5 * s.room : 0
-    out.push({id: r * 16 + mod(j, 16), u, y, v, face: base + (a - 0.5) * 0.3 * (1 - open) + (hand && open ? (base ? 1 : -1) * hand.side * 0.75 * open : 0) + (base ? 0 : Math.PI * 0.92 * turned) + inRing * (a - 0.5), who: Math.floor(a * 4) % 4, near: nameOf(s, r, j), up: (jump > 0.3 && b > 0.2) || (song > 0.4 && b > 0.6 && r > s.row), size: 0.95 + 0.09 * b, walk: s.v === 'legs' && s.room < 0.4 ? 1.05 : s.v === 'against' && s.phase === 'go' ? 0.35 : 0})
+    // a boy of eight reaches a man's belt: whoever comes up to him goes past shoulder first, a whole row to one side (two who turned to each other stood nose to nose, 26.12.2026)
+    const past = s.early && base ? clamp((1.75 - v) / 0.6) : 0
+    out.push({id: r * 16 + mod(j, 16), u, y, v, face: base + (a - 0.5) * 0.3 * (1 - open) * (1 - 0.7 * past) + (hand && open ? (base ? 1 : -1) * hand.side * 0.75 * open * (1 - past) : 0) + (r % 2 ? -1.4 : 1.4) * past + (base ? 0 : Math.PI * 0.92 * turned) + inRing * (a - 0.5), who: Math.floor(a * 4) % 4, near: nameOf(s, r, j), up: (jump > 0.3 && b > 0.2) || (song > 0.4 && b > 0.6 && r > s.row), size: 0.95 + 0.09 * b, walk: s.v === 'legs' && s.room < 0.4 ? 1.05 : s.v === 'against' && s.phase === 'go' ? 0.35 : 0})
   }
   return out
 }
@@ -246,7 +248,7 @@ function dadOf(s: ThrongS): ArenaActor | null {
 const speaker = (s: ThrongS): string | null => { if (!s.turn) return null; const n = nameOf(s, s.turn.r, s.turn.j); return n }
 
 function heroOf(s: ThrongS): ArenaActor {
-  const at = heroAt(s), hand = s.pull ?? s.thru, y = HAND_Y[s.v], moving = s.thru ? 1.3 : s.v === 'legs' && s.phase === 'go' ? 0.85 : 0, base: ArenaPose = {speed: moving, mood: 'neutral', lookDown: s.v === 'legs' ? -0.1 : -0.25, grip: 0.9}
+  const at = heroAt(s), hand = s.pull ?? s.thru, y = s.early ? 1 : HAND_Y[s.v], arm = s.early ? 0.84 : 1 /* a boy of eight has a boy's arm */, moving = s.thru ? 1.3 : s.v === 'legs' && s.phase === 'go' ? 0.85 : 0, base: ArenaPose = {speed: moving, mood: 'neutral', lookDown: s.v === 'legs' ? -0.1 : -0.25, grip: 0.9}
   if (s.phase === 'end') {
     if (s.v === 'legs') return {at, face: 0, pose: {speed: 0, mood: s.pt > 1.2 ? 'smile' : 'worried', lookDown: s.pt > 1.45 ? 0 : -0.35, ...(s.pt > 1.45 ? {} : {grip: 0.8}), ...(s.pt > 1.45 ? {/* laid on his father's shoulder */ reachR: {u: 0.17, y: 1.03, v: 0.41}, grip: 0.3} : {reachR: {u: 0.12, y: 1.2, v: 0.4}})}}
     if (s.v === 'rows') return {at, face: s.pt > 1.7 ? -0.5 : 0, pose: {speed: 0, mood: s.end === 'over' && s.pt < 1.2 ? 'worried' : 'smile', lookDown: s.pt > 1.7 ? -0.45 : -0.1}}
@@ -257,8 +259,8 @@ function heroOf(s: ThrongS): ArenaActor {
   // the near hand is on the coat; the other one is out in front of him, or over what he hides
   const pose = {...base}
   if (s.twist === 'snag') return {at: {...at, v: at.v - 0.08}, face: 0.7, pose: {...pose, speed: 0, lean: -0.14, mood: 'surprised', lookDown: 0.4, reachL: {u: at.u - 0.12, y: 0.8, v: -0.2}}}
-  const near = (p: L3): L3 => ({...p, u: clamp(p.u, at.u - 0.5, at.u + 0.5), v: Math.min(p.v, at.v + 0.6)}) // (as far as an arm goes with his back straight: he steps to a coat, he does not dive for it)
-  const other: L3 = s.v === 'against' ? {u: at.u - 0.04, y: s.twist === 'scarf' ? 1.13 : 1.17, v: at.v + 0.36} : {u: at.u + 0.02, y: y + 0.06, v: at.v + 0.42}
+  const near = (p: L3): L3 => ({...p, u: clamp(p.u, at.u - 0.5 * arm, at.u + 0.5 * arm), v: Math.min(p.v, at.v + 0.6 * arm)}) // (as far as an arm goes with his back straight: he steps to a coat, he does not dive for it)
+  const other: L3 = s.v === 'against' ? {u: at.u - 0.04, y: y + (s.twist === 'scarf' ? 0.01 : 0.05), v: at.v + 0.36 * arm} : {u: at.u + 0.02, y: y + 0.06, v: at.v + 0.42}
   if (hand && hand.side && s.slip < 0.62) { const j = hand.side < 0 ? hand.g - 1 : hand.g, him = throngBodies(s).find(b => b.id === s.row * 16 + mod(j, 16)), edge: L3 = {u: him ? him.u - hand.side * THRONG.half * 0.9 : gapU(s, hand.g), y, v: Math.max(at.v + 0.16, (him?.v ?? rowV(s, s.row)) - 0.12)}; Object.assign(pose, hand.side > 0 ? {reachR: near(edge), reachL: other} : {reachL: near(edge), reachR: other}, {grip: 1, lean: 0.1}) }
   else if (s.v === 'against') pose.reachL = other
   else if (s.pull) pose.reachR = near({u: gapU(s, s.pull.g), y, v: rowV(s, s.row) - 0.1})

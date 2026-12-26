@@ -228,7 +228,7 @@ function hero(s: HushS): Actor {
   return {at, face, pose}
 }
 const laidOf = (s: HushS): number => (s.v === 'scarf' && word(s) === 'half' ? clamp((s.pt - 0.3) / 1.4) : 0)
-/** the other one (kneeling or seated, `y` only says how much lower the bubble hangs: the body stands on the hero's floor): the face that reads him, away and back again, and what they do with his answer */
+/** the other one (kneeling or seated he is on the same floor: `y` is where a body stands, and one that was lowered by it sat under the table, 26.12.2026): the face that reads him, away and back again, and what they do with his answer */
 function cast(s: HushS): (Actor & {who: string})[] {
   const P = PLACES[s.v], H = P.hero, his = p3(H.at.u, H.eye, H.at.v), end = word(s), late = s.phase === 'said' ? clamp((s.pt - RULE.say) / 1.1) : s.phase === 'hold' ? 0 : clamp((s.pt - 0.6) / 1.1), k = smooth(late), warm = clamp(s.held / s.len) * (1 - s.show), soft = s.t - s.softT < 2.4
   const read: ArenaPose['mood'] = s.phase === 'seen' ? (late < 0.6 ? 'surprised' : 'warm') : soft ? 'warm' : s.show > 0.55 ? 'worried' : warm > 0.62 ? 'warm' : 'neutral', talk = s.t < 2.6 && s.phase === 'hold' ? 0.5 + 0.5 * Math.sin(s.t * 14) : s.phase === 'said' ? lips(s, RULE.say, RULE.say + 1.7) : lips(s, 0.9, 2.8)
@@ -244,12 +244,12 @@ function cast(s: HushS): (Actor & {who: string})[] {
     return [{who: P.who, ...a}]
   }
   if (s.v === 'board') {
-    const a = make(p3(-0.35, -0.35, 0), 0.86, -0.4, p3(-0.04, 0.2, 0.34), {knees: true, crouch: 1, reachL: p3(-0.38, 0.36, 0.26), reachR: p3(-0.2, 0.36, 0.28), grip: 0.4}, s.phase === 'hold' ? 1 - 0.85 * s.turn : 1)
+    const a = make(p3(-0.35, 0, 0), 0.86, -0.4, p3(-0.04, 0.2, 0.34), {knees: true, crouch: 1, reachL: p3(-0.38, 0.36, 0.26), reachR: p3(-0.2, 0.36, 0.28), grip: 0.4}, s.phase === 'hold' ? 1 - 0.85 * s.turn : 1)
     // steps: his eyes go up to them, his hand goes out to your arm
     if (s.phase === 'hold') { a.pose.lookDown = lerp(a.pose.lookDown ?? 0, -0.45, s.turn); if (s.turn > 0.25) { a.pose.reachR = mix(p3(-0.12, 0.36, 0.26), p3(0.12, 0.55, 0.17), s.turn); a.pose.mood = 'worried' } }
     if (end === 'pal') a.pose.mood = k > 0 ? 'smile' : 'neutral'
     if (end === 'gap' && k > 0) { a.pose.mood = 'laugh'; a.pose.reachR = p3(-0.1, 1.16 + 0.1 * Math.sin(s.t * 15), -0.4); a.pose.reachL = p3(-0.4, 1.16 - 0.1 * Math.sin(s.t * 15), -0.4) }
-    if (end === 'ball') { a.pose.mood = 'warm'; if (k < 0.6) { a.pose.reachL = p3(-0.12, 0.2 + 0.4 * k, 0.32); a.pose.reachR = p3(0.06, 0.2 + 0.4 * k, 0.32) } }
+    if (end === 'ball') { a.pose.mood = 'warm'; if (k < 0.6) { a.pose.grip = 0.12; a.pose.reachL = p3(-0.165, 0.2 + 0.4 * k, 0.3); a.pose.reachR = p3(0.085, 0.2 + 0.4 * k, 0.3) } }
     if (s.phase === 'quiet') { a.pose.mood = 'proud'; a.pose.lookY = 0; a.pose.lookDown = 0.55; a.pose.reachR = p3(-0.17, 0.24, 0.32); a.pose.grip = 0.3 }
     const both: (Actor & {who: string})[] = [{who: P.who, ...a}]
     if (s.phase === 'seen') { a.pose.lookDown = -0.5; a.pose.mood = late < 0.7 ? 'surprised' : 'worried'; both.push({who: 'steward', at: p3(0.3, 0, -1.75), face: 0.1, pose: {speed: 0, mood: late > 0.8 ? 'warm' : 'neutral', lookDown: 0.5, lookY: 0.1, lean: 0.14, speak: talk, reachR: p3(0.6, 1.42, -1.3), grip: 0.7}}) }
@@ -272,7 +272,7 @@ function cast(s: HushS): (Actor & {who: string})[] {
     if (s.phase === 'seen') a.pose.mood = late < 0.6 ? 'surprised' : 'neutral'
     return [{who: P.who, ...a}]
   }
-  const shove = plateAt(s), a = make(p3(-0.3, -0.45, -0.02), 1.18, -0.15, p3(-0.17, 0.77, 0.66), {sit: true, reachR: p3(-0.1, 0.775, 0.46), reachL: p3(-0.42, 0.775, 0.44), grip: 0.2}, s.phase === 'hold' ? s.turn : 1)
+  const shove = plateAt(s), a = make(p3(-0.3, 0, -0.02), 1.18, -0.15, p3(-0.17, 0.77, 0.66), {sit: true, reachR: p3(-0.1, 0.775, 0.46), reachL: p3(-0.42, 0.775, 0.44), grip: 0.2}, s.phase === 'hold' ? s.turn : 1)
   a.pose.lookDown = Math.min(a.pose.lookDown ?? 0, 0.36) // (over the wool, but her face stays in the picture, not only her hair)
   if (end === 'plate' && k > 0) { a.pose.reachR = p3(shove.u - 0.1, 0.8, shove.v); a.pose.lookDown = 0.3; a.pose.mood = 'neutral' }
   if (end === 'her' && k > 0) a.pose.mood = 'smile'

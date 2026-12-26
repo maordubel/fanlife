@@ -47,6 +47,18 @@ export function texture(g: G, path: string, x: number, y: number, w: number, h: 
   g.restore()
   return true
 }
+/** a photograph with its top and its foot faded out, and the same one as a blur to lay behind it: made once each */
+const photos = new Map<number, {sharp: HTMLCanvasElement; soft: HTMLCanvasElement}>()
+function photo(src: HTMLImageElement, slot: number, w: number, h: number): {sharp: HTMLCanvasElement; soft: HTMLCanvasElement} | null {
+  const had = photos.get(slot); if (had) return had
+  if (typeof document === 'undefined') return null
+  const make = (cw: number, ch: number): [HTMLCanvasElement, G | null] => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return [c, c.getContext('2d')] }
+  const [sharp, a] = make(Math.round(w) - 4, Math.round(h) - 4), [tiny, b] = make(14, 18), [soft, c] = make(56, 72); if (!a || !b || !c) return null
+  const from = [(slot % 2) * w + 2, (slot >> 1) * h + 2, w - 4, h - 4] as const
+  a.drawImage(src, ...from, 0, 0, sharp.width, sharp.height); a.globalCompositeOperation = 'destination-in'; a.fillStyle = lin(a, 0, 0, 0, sharp.height, [[0, alpha(LOOK.night, 0)], [0.13, LOOK.night], [0.9, LOOK.night], [1, alpha(LOOK.night, 0)]]); a.fillRect(0, 0, sharp.width, sharp.height)
+  b.drawImage(src, ...from, 0, 0, 14, 18); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(tiny, 0, 0, 56, 72)
+  const made = {sharp, soft}; photos.set(slot, made); return made
+}
 /** Use a single local sheet, with two pixels of bleed inside each frame. */
 export function surface(g: G, slot: number, W: number, H: number): boolean {
   const path = '/life/art/matchday.webp'
@@ -61,6 +73,14 @@ export function surface(g: G, slot: number, W: number, H: number): boolean {
   if (!src.complete || !src.naturalWidth) return false
   const w = src.naturalWidth / 2, h = src.naturalHeight / 2
   const [x0, y0, W1, H1] = carried(g, 0, 0, W, H), k = Math.min((w - 4) / W1, (h - 4) / H1)
+  // a phone has more screen above and below than the photograph: the thing stays where its painted dial, its needle and its aerial are drawn, and the room goes
+  // on around it out of focus (carried to the edges it grew half as big again, and the aerial stood on the speaker's cloth, 26.12.2026)
+  if (slot < 2 && W1 <= H1 * 1.15 && (H1 > H * 1.02 || W1 > W * 1.02)) {
+    const near = photo(src, slot, w, h); if (near) {
+      g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H); g.save(); g.imageSmoothingEnabled = true; g.globalAlpha *= 0.62; g.drawImage(near.soft, x0, y0, W1, H1); g.restore()
+      g.drawImage(near.sharp, 0, 0, W, H); return true
+    }
+  }
   // a photographed thing (the radio, the telephone) on a wide screen keeps the size its painted dial was made for: a lit close-up with the dark room either side
   if (slot < 2 && W1 > H1 * 1.15) {
     const pw = H1 * W / H, px = W / 2 - pw / 2, edge = pw * 0.16

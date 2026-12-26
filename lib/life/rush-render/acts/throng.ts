@@ -10,7 +10,7 @@ import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import type {ThrongScene} from '@/lib/life/hood/acts3d/throng'
 import {GAIN, TOWN, type Finish} from './film'
-import {shoemaker} from './set'
+import {shoemaker, WAIT} from './set'
 import type {ActPicture, PictureKit} from './plugs'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
@@ -85,11 +85,11 @@ export function drawThrong(o: PictureKit): ActPicture {
       if (b.near) continue
       const w = b.who, up = b.up && folk.up[w]?.userData.in, im = (up ? folk.up : folk.step)[w]; if (!im?.userData.in) continue
       const i = more(im, b, b.size, b.face + Math.PI, 0, night ? COATS[mod(b.id, COATS.length)]! : pick(b.id * 5 + 3), night ? 1.1 : 0.94)
-      if (!up && i >= 0) folk.go[w]?.setX(i, b.walk && !f.still ? mod((f.t * b.walk) / 1.45 + wob(b.id), 1) : 0.02) }
+      if (!up && i >= 0) folk.go[w]?.setX(i, b.walk && !f.still ? mod((f.t * b.walk) / 1.45 + wob(b.id), 1) : WAIT) }
     // and whoever is behind him already: only a shot that looks back at his face sees them, and it must not see an empty bank
     for (let i = 0; i < (lite ? 10 : 18); i++) { const w = i % 4, im = folk.step[w]; if (!im?.userData.in) continue
       const a = {u: ((i * 5) % 9 - 4) * 0.62 + (wob(i + 70) - 0.5) * 0.2, y: 0, v: -2.7 - mod(i * 0.55 + g, 5.2)}, n = more(im, a, 0.94 + 0.1 * wob(i + 80), (night ? 0 : Math.PI) + (wob(i + 90) - 0.5) * 0.5, 0, night ? COATS[i % COATS.length]! : pick(i * 7 + 1), night ? 1.1 : 0.94)
-      more(feet, {...a, y: 0.014}, 0.86); if (n >= 0) folk.go[w]?.setX(n, s.v !== 'rows' && s.room < 0.4 && !f.still ? mod(f.t / 1.4 + wob(i), 1) : 0.02) }
+      more(feet, {...a, y: 0.014}, 0.86); if (n >= 0) folk.go[w]?.setX(n, s.v !== 'rows' && s.room < 0.4 && !f.still ? mod(f.t / 1.4 + wob(i), 1) : WAIT) }
     for (const a of folk.go) if (a) a.needsUpdate = true
     for (const c of [f.hero, ...f.cast.filter(c => c.who === 'dad' || c.who === 'big' || c.who.startsWith('man:'))]) more(feet, {u: c.at.u, y: 0.016, v: c.at.v}, 0.8)
 
