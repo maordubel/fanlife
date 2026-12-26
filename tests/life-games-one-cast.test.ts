@@ -40,7 +40,7 @@ describe('the people of the games', () => {
     await import('../lib/life/hood/acts/arcs'); const {extraDef} = await import('../lib/life/hood/acts/registry'), d = extraDef('drum-tempo')!
     for (const every of [0.1, 0.22, 0.42, 0.6]) {
       const s = d.start({seed: 4, level: 0} as never) as unknown as {t: number; done: boolean; tr: {done: string | null}}; let next = 0
-      while (!s.done) { d.step(s as never, 1 / 30); if (s.t >= next) { d.tap!(s as never); next = s.t + every } }
+      while (!s.done) { d.step(s as never, 1 / 30); if (s.t >= next) { (d.tap as (s: never) => void)(s as never); next = s.t + every } }
       expect(s.tr.done, `a tap every ${every} s`).toBe('full')
     }
   })
