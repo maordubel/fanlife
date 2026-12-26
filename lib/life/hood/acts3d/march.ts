@@ -166,7 +166,7 @@ export function marchCam(s: MarchS, aspect: number): ArenaCam {
   const tall = aspect < 1, end = s.over ? clamp((s.t - s.over) / 2) : 0, small = s.way === 'dad'
   // (the lens stays on the street's side of the gate: past it, its beam is across his face)
   // in front of him, walking backwards: his face, and the street growing behind it
-  return small ? {at: {u: 0.9, y: lerp(1.55, 2.2, end), v: lerp(3.9, 4.2, end)}, look: {u: -0.15, y: 1.05, v: -2}, fov: tall ? 54 : 42, rate: 3} : {at: {u: 0.8, y: lerp(3.1, 2.9, end), v: lerp(tall ? 5.6 : 5.4, 4.2, end)}, look: {u: 0, y: lerp(0.5, 0.75, end), v: -2.6}, fov: tall ? 54 : 42, rate: 3}
+  return small ? {at: {u: 0.9, y: lerp(1.55, 2.2, end), v: lerp(3.9, 4.2, end)}, look: {u: -0.15, y: 1.05, v: -2}, fov: tall ? 54 : 42, rate: 3} : {at: {u: lerp(0.8, 0.45, end), y: lerp(3.1, 2.9, end), v: lerp(tall ? 5.6 : 5.4, 4.2, end)}, look: {u: 0, y: lerp(0.5, 0.75, end), v: -2.6}, fov: tall ? 54 : 42, rate: 3}
 }
 export const MARCH_DEF: Act3dDef<MarchS> = {
   kind: 'march', start: marchStart, step: marchStep, input: marchInput, tap: marchTap, stars: marchStars,

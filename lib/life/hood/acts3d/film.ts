@@ -322,9 +322,9 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'stall') return good ? [shot(7, [v3(0.9, 1.6, 2.2), v3(-0.1, 1.15, 0.2), 42], [v3(0.35, 1.45, 1.8), v3(0, 1.15, 0.15), 36])] : [shot(8, [v3(-1.4, 1.9, -1.8), v3(0.2, 1.0, 1.6), 46], [v3(-2.0, 2.6, -3.0), v3(0.1, 0.9, 1.6), 48])]
   // in the café the table is between them: him across it, over the cards
   if (s.kind === 'swap' && (s as SwapS).v === 'cafe') return [shot(8, [v3(0.62, 1.42, -0.3), v3(-0.5, 0.96, 1.6), 50], [v3(0.8, 1.5, -0.55), v3(-0.46, 0.96, 1.6), 50])]
-  if (s.kind === 'swap') return /* from the wall: the two of them on their feet, and the yard behind them */ [shot(8, [v3(0.75, 1.3, 2.95), v3(-0.16, 1.08, 0.1), 50], [v3(0.55, 1.36, 3.0), v3(-0.16, 1.06, 0.1), 53])]
+  if (s.kind === 'swap') return /* from the wall: the two of them on their feet, and the yard behind them */ [shot(8, [v3(0.75, 1.3, 2.95), v3(-0.16, 1.08, 0.1), 50], good ? [v3(0.55, 1.36, 3.0), v3(-0.16, 1.06, 0.1), 53] : [v3(0.9, 1.42, 3.3), v3(-0.16, 1.02, 0.1), 53])]
   // the boy on the line: he is looking for the other ball, and behind him the whole ground is up
-  if (s.kind === 'toss') return good ? [shot(7, [at(0.9, 1.0, -2.3), at(-0.2, 1.35, 2.5), 50], [at(0.15, 1.45, -3.5), at(0.05, 1.7, 4), 54])] : [shot(8, [at(1.2, 1.1, 2.2), at(0, 1.0, 0), 44], [at(1.8, 1.7, 3.4), at(0, 0.9, 0), 46])]
+  if (s.kind === 'toss') return good ? [shot(7, [at(0.9, 1.0, -2.3), at(-0.65, 1.35, 2.5), 50], [at(0.15, 1.45, -3.5), at(0.05, 1.7, 4), 54])] : [shot(8, [at(1.2, 1.1, 2.2), at(0, 1.0, 0), 44], [at(1.8, 1.7, 3.4), at(0, 0.9, 0), 46])]
   if (s.kind === 'paw') return good ? [shot(8, /* the two of them, him and the dog beside him, from its first moment */ [v3(0.7, 0.8, hero.v - 3.9), at(-0.38, 0.72, 0), 46], [v3(0.45, 0.88, hero.v - 4.7), at(-0.36, 0.78, 0), 46])] : [shot(8, [v3(1.6, 1.3, 0.6), v3(-0.4, 0.4, 3.4), 44], [v3(2.0, 1.9, -0.4), v3(-0.3, 0.4, 3.2), 48])]
   // his hand: from low, the two of them against the street lamps; or a boy who holds on with both
   // he let go himself once, and found it again: from the two hands, back to the two of them
@@ -335,11 +335,11 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   // the cab goes; whoever is on the pavement watches it go
   if (s.kind === 'cab')  return good ? [shot(7, /* over the heads in front, on whoever is squeezed in the back (the driver's cap was the picture) */ [v3(-0.9, 2.7, -1.2 - (s as CabS).drove), v3(0.12, 1.15, 2.1 - (s as CabS).drove), 46], [v3(-1.05, 2.85, -1.4 - (s as CabS).drove), v3(0.1, 1.12, 2.1 - (s as CabS).drove), 47])] : [shot(8, [v3(0.6, 1.4, 2.8), v3(-1.9, 1.1, 0.9), 44], [v3(1.4, 2.4, 5.2), v3(-1.9, 0.9, 0.6), 48])]
   // the pitch goes quiet round him, or it does not
-  if (s.kind === 'mark') return good && !(s as MarkS).goals ? [shot(7, [at(0.9, 0.8, 3.0), at(-0.2, 1.2, 0), 48], [at(0.3, 1.5, 4.0), at(-0.2, 1.2, 0), 50])] : [shot(8, [at(1.2, 1.5, -2.2), at(0, 0.9, 2), 46], [at(1.7, 2.6, -4), at(0, 0.7, 2), 50])]
+  if (s.kind === 'mark') return good && !(s as MarkS).goals ? [shot(7, [at(0.9, 0.95, 3.5), at(-0.2, 1.25, 0), 52], [at(0.3, 1.5, 4.3), at(-0.2, 1.25, 0), 52])] : [shot(8, [at(1.2, 1.5, -2.2), at(0, 0.9, 2), 46], [at(1.7, 2.6, -4), at(0, 0.7, 2), 50])]
   // the small one on the shoulders, from in front with the crowd behind; or his hands still over the eyes
   if (s.kind === 'up') { const u = (s as UpS).u; return good ? [shot(8, [v3(u + 0.85, 1.9, -2.5), v3(u + 0.1, 1.62, 0), 46], [v3(u + 0.6, 2.05, -3.5), v3(u + 0.1, 1.5, 0), 50])] : [shot(8, [v3(u - 1.0, 1.8, -2.4), v3(u, 1.6, 0), 46], [v3(u - 0.6, 1.7, -2.0), v3(u, 1.66, 0), 38])] }
   // the engine is off; the two of them, or the glass that is empty
-  if (s.kind === 'ride') return good && (s as RideS).heard.length ? [shot(8, [v3(-0.9, 1.45, 1.95), v3(0.05, 1.05, -0.1), 46], [v3(-0.3, 1.5, 2.45), v3(0.05, 1.05, -0.1), 50])] : [shot(8, [v3(0.5, 1.4, 1.6), v3(0, 0.98, 0.5), 44], good ? [v3(0.7, 1.5, 2.0), v3(0.05, 1.02, 0.2), 46] : [v3(0.25, 1.25, 1.1), v3(0, 0.97, 0.62), 32])]
+  if (s.kind === 'ride') return good && (s as RideS).heard.length ? /* over the wheel, not through it: its rim was across the boy's face (26.12.2026) */ [shot(8, [v3(-0.75, 1.86, 1.75), v3(0.03, 1.0, -0.1), 48], [v3(-0.25, 1.86, 2.2), v3(0.03, 1.0, -0.1), 50])] : [shot(8, [v3(0.5, 1.4, 1.6), v3(0, 0.98, 0.5), 44], good ? [v3(0.7, 1.5, 2.0), v3(0.05, 1.02, 0.2), 46] : [v3(0.25, 1.25, 1.1), v3(0, 0.97, 0.62), 32])]
   // it goes, with everybody in the windows; or the one it left stands in the bay
   if (s.kind === 'bus') return good && (s as BusS).late === 'on' ? [shot(7, [v3(DOOR.u + 1.45, 1.45, -3.0), v3(DOOR.u + 1.23, 1.3, 0.2), 48], [v3(DOOR.u + 0.9, 1.6, -4.0), v3(DOOR.u + 1.2, 1.45, 0.3), 50])] : [shot(8, [v3(DOOR.u - 2.4, 1.3, -2.6), v3(DOOR.u + 0.4, 1.1, 0.5), 46], good ? [v3(DOOR.u - 3.0, 2.2, -4.4), v3(DOOR.u + 0.5, 0.9, 0.6), 50] : [v3(DOOR.u - 1.6, 1.5, -2.2), v3(DOOR.u + 0.5, 1.0, 0.7), 40])]
   // up and away from him until every window is in it; or round to his face, with nobody behind him

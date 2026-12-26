@@ -71,8 +71,8 @@ export function tossStep(s: TossS, dt: number): ActCue[] {
     if (!m.ours) { const f = s.men[m.on]!, late = m.on === s.free ? alone(s, m.on) : 0, off = 0.86 + 2.3 * late, a = m.on === 0 ? -0.6 : 0.7; m.tu = f.u + Math.sin(a) * off; m.tv = f.v + Math.cos(a) * off * 0.8 }
     else if (i !== s.free && Math.hypot(m.tu - m.u, m.tv - m.v) < 0.25) { m.tu = clamp(m.u + (s.next() - 0.5) * 2.4, -TOSS.uMax, TOSS.uMax); m.tv = clamp(m.v + (s.next() - 0.5) * 2.4, TOSS.v0, TOSS.v1) }
     const du = m.tu - m.u, dv = m.tv - m.v, d = Math.hypot(du, dv), sp = m.ours ? (i === s.free ? 1.9 + 0.15 * s.lv : 0.9) : 2.7, w = Math.min(d, sp * dt); if (d > 0.02) { m.u += (du / d) * w; m.v += (dv / d) * w } m.run = d > 0.06 ? sp : 0
-    // two men are never in one place: whoever comes second stops an arm short
-    for (const o of s.men) if (o !== m) { const x = m.u - o.u, z = m.v - o.v, near = Math.hypot(x, z); if (near < 0.55) { const push = Math.min(0.55 - near, 6 * dt), n = near || 1; m.u += ((near ? x : 1) / n) * push; m.v += (z / n) * push } }
+    // two men are never in one place: whoever comes second stops an arm short, and three of ours do not stand in one heap (26.12.2026)
+    for (const o of s.men) if (o !== m) { const x = m.u - o.u, z = m.v - o.v, near = Math.hypot(x, z), room = m.ours && o.ours ? 1.9 : 0.8; if (near < room) { const push = Math.min(room - near, (near < 0.8 ? 6 : 1.1) * dt), n = near || 1; m.u += ((near ? x : 1) / n) * push; m.v += (z / n) * push } }
   }
   if (s.phase === 'in') { const k = clamp(s.phaseT / 0.75), a = s.inFrom; s.ball = {u: lerp(a.u, 0, k), y: k >= 1 ? 1.18 : 0.12 + Math.abs(Math.sin(k * 9)) * 0.45 * (1 - k) + (k > 0.8 ? (k - 0.8) * 5 : 0), v: lerp(a.v, TOSS.hands.v, k)}; if (k >= 1) { go(s, 'held'); s.heldAt = s.t; ev.push('bounce'); if (s.t - s.freeAt > life * 0.5) loose(s) } }
   if (s.phase === 'held') s.ball = {...TOSS.hands, y: TOSS.hands.y + (s.pull ? 0.34 : 0), v: TOSS.hands.v - (s.pull ? 0.22 : 0)}

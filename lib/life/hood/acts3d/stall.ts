@@ -139,7 +139,7 @@ function buyerActor(s: StallS, b: Buyer): ArenaActor & {who: string} {
   // each looks out of the queue, never through whoever stands beside him
   const p = patience(b, s.t), road = b.slot === 0 ? -1 : 1, step = p.away > 0.02 && p.away < STALL.back - 0.02
   return {who: `row:${b.who}`, at: {u: lerp(from.u, to.u, e) + 0.045 * p.leg, y: 0, v: lerp(from.v, to.v, e) + p.away}, face: b.k === 'go' ? f : b.k === 'come' ? f + Math.PI : off + road * (0.95 * p.look + (p.away / STALL.back) * 0.35),
-    pose: {speed: walk ? 2.4 : step ? 0.8 : 0, mood: b.k === 'go' ? (b.happy ? 'smile' : 'worried') : l < 0.35 ? 'worried' : 'warm', lean: b.hurry && !walk ? 0.1 + 0.05 * Math.sin(s.t * 7) : 0, lookDown: walk ? 0 : 0.35 * (1 - p.look), effort: l < 0.35 ? 0.4 : 0, ...(b.k === 'pay' ? {reachR: palmAt(b.slot)} : {})}}
+    pose: {speed: walk ? 2.4 : step ? 0.8 : 0, mood: b.k === 'go' ? (b.happy ? 'smile' : 'worried') : l < 0.35 ? 'worried' : 'warm', lean: b.hurry && !walk ? 0.1 + 0.05 * Math.sin(s.t * 7) : 0, lookDown: walk ? 0 : 0.35 * (1 - p.look), effort: l < 0.35 ? 0.4 : 0, /* the palm is out for the change; the other hand is at his own side (it hung across his lap, 26.12.2026) */ ...(b.k === 'pay' ? {reachR: palmAt(b.slot), reachL: {u: to.u + 0.3, y: 0.86, v: to.v - 0.02}} : {})}}
 }
 export const STALL_DEF: Act3dDef<StallS> = {
   kind: 'stall', start: o => stallStart(o), step: stallStep, input: stallInput, tap: stallTap, stars: stallStars,

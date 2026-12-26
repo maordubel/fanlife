@@ -221,7 +221,7 @@ export function createUltras(o: {
   const sig = inst(gBox, paint, 2, 'signal', M), sigL = glows(3, M, 'signal-light'), quiet = mk(gBox, paint, 'quiet', M), end = mk(gBox, stone, 'the-ground', M); end.visible = false
   // where people are asleep: a blue plate with a white bed on it, on its post
   quiet.geometry = built(...[part(new THREE.CylinderGeometry(0.045, 0.045, 2.5, 8).translate(0, 1.25, 0), TOWN.steel), part(new THREE.BoxGeometry(0.95, 0.95, 0.05).translate(0, 2.7, 0), '#2f5f9e'), part(new THREE.BoxGeometry(0.62, 0.09, 0.07).translate(0, 2.62, 0), o.chalk), part(new THREE.BoxGeometry(0.08, 0.42, 0.07).translate(0.3, 2.68, 0), o.chalk), part(new THREE.BoxGeometry(0.08, 0.24, 0.07).translate(-0.3, 2.56, 0), o.chalk), part(new THREE.BoxGeometry(0.2, 0.12, 0.07).translate(0.13, 2.76, 0), o.chalk)])
-  const drumM = drumOf(M), torchM = mk(gBox, paint, 'hand-flare', M), glowM = glows(8, M, 'flare-light'), smokeM = inst(gPlane, basic({map: o.soft, color: '#ffffff', opacity: 0.2, side: THREE.DoubleSide}), 28, 'smoke', M, true)
+  const drumM = drumOf(M), twoM = mk(gStick, paint, 'stick', M), torchM = mk(gBox, paint, 'hand-flare', M), glowM = glows(8, M, 'flare-light'), smokeM = inst(gPlane, basic({map: o.soft, color: '#ffffff', opacity: 0.2, side: THREE.DoubleSide}), 28, 'smoke', M, true)
   const burning = (into: THREE.InstancedMesh, smoke: THREE.InstancedMesh, at: L3, lit: number, f: ArenaFrame, i: number) => {
     const k = f.still ? 1 : 1 + 0.07 * Math.sin(f.t * 5.3 + i) + 0.04 * Math.sin(f.t * 8.9 + i * 2)
     more(into, at, 2 * lit * k, 0, 0, o.bright, 0.8 * lit); more(into, at, 0.6 * lit * k, 0, 0, '#ffffff', lit)
@@ -246,7 +246,7 @@ export function createUltras(o: {
       else if (x.k === 'hush') { quiet.visible = true; quiet.position.set(-3.6, 0.14, x.v); quiet.rotation.y = 0.25; more(under, {u: 3.6, y: 0.155, v: x.v}, 0.45) }
       else { end.visible = !!end.userData.in; end.position.set(0, 0.16, x.v - 6.6) } }
     s.flares.forEach((x, i) => burning(glowM, smokeM, {...x.at, y: x.at.y + 0.16}, x.lit, f, i))
-    drumM.skin.visible = drumM.stick.visible = s.drum && !!drumM.skin.userData.in; torchM.visible = s.flares.length > 0 && !!torchM.userData.in
+    drumM.skin.visible = drumM.stick.visible = s.drum && !!drumM.skin.userData.in; twoM.visible = false; torchM.visible = s.flares.length > 0 && !!torchM.userData.in
     sent(way, ...folk.step, ...folk.up, under, banners, sig, sigL, glowM, smokeM)
   }
 
@@ -313,7 +313,7 @@ export function createUltras(o: {
           more(bulbs, {u: -(palmA.x + axisB.x * 0.17), y: palmA.y + axisB.y * 0.17, v: palmA.z + axisB.z * 0.17}, 0.24, 0, 0, '#ffffff', 1.1) }
         sent(bulbs)
       } else if (s.k === 'march') {
-        const lit = torchM.visible; beat(M, drumM, 'hero', lit ? 'l' : 'r', grip)
+        const lit = torchM.visible; twoM.visible = drumM.stick.visible && !lit; beat(M, drumM, 'hero', lit ? 'l' : 'r', grip); /* two sticks, one in each fist (the left hung shut and empty over the rim, 26.12.2026) */ beat(M, {skin: drumM.skin, stick: twoM}, 'hero', 'l', grip)
         if (lit && grip('hero', 'r', palmA, axisA)) { M.updateWorldMatrix(true, false); if (axisA.y < 0) axisA.negate(); axisB.copy(palmA).add(axisA); M.worldToLocal(palmA); M.worldToLocal(axisB).sub(palmA).normalize(); torchM.quaternion.setFromUnitVectors(UP, axisB); torchM.position.copy(palmA).addScaledVector(axisB, 0.075); torchM.scale.setScalar(1.25) }
       } else if (s.k === 'wake') {
         beat(W, drumW, 'hero', 'l', grip)

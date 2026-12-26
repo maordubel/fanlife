@@ -248,7 +248,8 @@ function rowActor(s: SquareS, i: number): ArenaActor {
   return {at: V(u, 0, v), face: look, pose: {speed: 0, joy: sings ? 0.35 : 0, mood, lookDown: i > 0 && s.phase === 'arm' && i === s.boy + 1 && !sulk ? 0.22 : 0, reachR: V(u + out, y, v + ROW.fore), reachL: V(u - out, y, v + ROW.fore), grip: 0.9}}
 }
 function squareHero(s: SquareS): ArenaActor {
-  if (onStep(s)) return {at: V(0.42, 0, -1.7), face: -0.18, pose: {speed: 0, sit: true, mood: 'warm', lookDown: 0.12, reachR: V(0.62, 0.62, -1.3), reachL: V(0.26, 0.62, -1.3), grip: 0.3}}
+  /* (his hands lie on his own knees by themselves: reached for, they hung beside them half shut, 26.12.2026) */
+  if (onStep(s)) return {at: V(0.42, 0, -1.7), face: -0.18, pose: {speed: 0, sit: true, mood: 'warm', lookDown: 0.12}}
   if (s.v === 'line') return rowActor(s, 0)
   const v = -farOf(s, s.me), home = s.end === 'home' ? smooth(s.pt / 0.7) : 0, back = s.end === 'home' ? Math.max(0, s.pt - 0.5) * 1.15 : 0, at = V(0, 0, v - back)
   const lift = s.up !== null ? smooth((s.t - s.up) / 0.22) : 0, off = s.hat === null ? 0 : smooth((s.t - s.hat) / 0.75)
@@ -260,7 +261,7 @@ function squareHero(s: SquareS): ArenaActor {
 }
 const saysCoat = (s: SquareS): number => (s.phase === 'his' && s.his === 'coat' ? smooth(s.pt / 0.35) : 0)
 function squareCast(s: SquareS): Extra[] {
-  if (onStep(s)) return [{who: 'teen:2', at: V(-0.4, 0, -1.7), face: 0.2, pose: {speed: 0, sit: true, mood: 'neutral', lookDown: 0.3, reachR: V(-0.22, 0.6, -1.32), reachL: V(-0.56, 0.6, -1.32), grip: 0.4}}]
+  if (onStep(s)) return [{who: 'teen:2', at: V(-0.4, 0, -1.7), face: 0.2, pose: {speed: 0, sit: true, mood: 'neutral', lookDown: 0.3}}]
   if (s.v === 'line') return [...[1, 2, 3].map(i => ({who: `teen:${i - 1}`, ...rowActor(s, i)})), {who: 'kiosk', at: V(2.75, 0, -0.7), face: 0.55, pose: {speed: 0, joy: 0, mood: s.phase === 'sing' || s.end === 'open' ? 'smile' : 'neutral'}}]
   const v = farOf(s, s.him), home = s.end === 'home' ? smooth((s.pt - 0.15) / 0.7) : 0, back = s.end ? Math.max(0, s.pt - 0.6) * (s.end === 'broke' ? 3.4 : 1.15) : 0, at = V(0, 0, v + back), off = s.hisHat === null ? 0 : smooth((s.t - s.hisHat) / 0.75), coat = saysCoat(s)
   // his palm: his own word, or his answer to a palm

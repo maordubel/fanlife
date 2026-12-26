@@ -221,6 +221,9 @@ def flag():
         for i in range(nx):
             f = b.quad([P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), P(i, j)], 'cloth')
             for l, (u, v) in zip(f.loops, ((i, j + 1), (i + 1, j + 1), (i + 1, j), (i, j))): l[b.uv].uv = (u / nx, 1 - v / nz)
+            # its other side: whoever walks before the flag saw a bare pole (26.12.2026)
+            f = b.quad([p + Vector((0, .006, 0)) for p in (P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1))], 'cloth')
+            for l, (u, v) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): l[b.uv].uv = (u / nx, 1 - v / nz)
     b.done(smooth=True, ao=False); export('flag')
 
 
@@ -457,6 +460,13 @@ def street():
             # a shop below: its window lit, its awning out; homes above
             if (i + (s > 0)) % 2 == 0:
                 q(.62, 2.3, .03, 'glow', 2, 1, mid - 1.2, mid + 1.2)
+                # what is in the window: a frame, a shelf and its goods (a bare lit oblong was a wall somebody forgot to paint, 26.12.2026)
+                def pane(ya, yb, za, zb, m, d=.06): g0, g1 = sorted((F - s * .03, F - s * (.03 + d))); b.box((g0, ya, za), (g1, yb, zb), m)
+                for yy in (-1.2, -.4, .4, 1.2): pane(mid + yy - .025, mid + yy + .025, .62, 2.3, 'door', .09)
+                for zz in (.62, 1.36, 2.3): pane(mid - 1.2, mid + 1.2, zz - .025, zz + .025, 'door', .08)
+                for k in range(12):
+                    yy, hh, ww = mid - 1.06 + k * .193, (.34, .2, .27, .16)[(k * 3 + i) % 4], (.055, .075, .045)[k % 3]; pane(yy - ww, yy + ww, 1.385, 1.385 + hh, ('club', 'paper', 'wood', 'dark')[(k * 5 + i) % 4], .05)
+                    if k % 2: hh = (.4, .3, .46)[k % 3]; pane(yy - .11, yy + .07, .645, .645 + hh, ('wood', 'paper', 'club')[(k + i) % 3], .05)
                 for k in range(8):
                     a, c = mid - 1.4 + k * .35, mid - 1.4 + (k + 1) * .35; mm = 'club' if k % 2 else 'paper'; e0, e1 = F - s * .02, F - s * 1.0; pts = [(e0, a, 2.85), (e0, c, 2.85), (e1, c, 2.45), (e1, a, 2.45)]; b.quad(pts if s < 0 else pts[::-1], mm); pts = [(e1, a, 2.45), (e1, c, 2.45), (e1, c, 2.25), (e1, a, 2.25)]; b.quad(pts if s < 0 else pts[::-1], mm)
             else:
