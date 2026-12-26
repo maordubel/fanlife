@@ -150,6 +150,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'the-far-job/walk-the-streets': 'one-exposure',
   'the-key/sweep-it-out': 'shirt-rescue',
   'the-new-gate-monday/make-it-up': 'three-yeses',
+  'the-new-gate-monday/own-it': 'phone-call',
   'the-new-gate/the-old-way': 'ticket-desk',
   'the-photo/ask-for-it': 'one-exposure',
   'the-promise/the-promise': 'four-journeys',

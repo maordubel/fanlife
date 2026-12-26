@@ -48,9 +48,9 @@ export const LIVES_NIGHTS_WORDS: Record<string, string> = {
   'story.m.under-the-board.a.open-it': 'Open the envelope for him',
   'story.m.under-the-board.a.hold-it-out': 'Hand the envelope to the man waiting',
   'story.m.under-the-board.aftermath': 'Names, and a sum beside each. On the last line, in a child’s hand: two tickets. Me. Dad.',
-  'story.s.under-the-board.open': '“I took it at eight. Hid it. Open it.”',
-  'story.s.under-the-board.hold': '“I took it off him at eight. He’s here.”',
-  'story.s.under-the-board.end': '“He was a kid too. I never told him.”',
+  'story.s.under-the-board.open': '“I took it from a kid. Open it.”',
+  'story.s.under-the-board.hold': '“I took it off him. We were kids.”',
+  'story.s.under-the-board.end': '“All these years. I never told him.”',
 
   'story.m.this-ones-on-me.title': 'This One’s on Me',
   'story.m.this-ones-on-me.offer': '“I looked away. Somebody’s got him. Come!”',

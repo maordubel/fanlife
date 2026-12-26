@@ -39,7 +39,7 @@ const HAIR: Readonly<Record<string, Cut & {beard?: Beard; stubble?: number}>> = 
   usher: {...NEAT, high: 2.08, temples: .4, long: [1.8, .9, .9], sweep: .3, grey: '#55524f'},
   vendor: {...NEAT, long: [1.7, .7, .7], fringe: .2, stubble: 0},
   yaron: {...CURLY, high: 1.85, long: [2.5, 1.7, 1.6], fringe: 1.1},
-  yosef: {...NEAT, high: 1.95, temples: .12, long: [1.1, .2, .2], sides: .1, sweep: .2, stubble: 0},
+  yosef: {...NEAT, high: 1.95, temples: .12, long: [1.35, .2, .2], sides: .1, sweep: .2, beard: {...SHORT, long: .4}, stubble: 1},
   'crowd-dudu': {...CURLY, long: [2, 1.8, 2], wave: .3, grey: '#3d3631', beard: {...LIP, locks: 240, long: .7}, stubble: .35},
   liron: {...LOOSE, high: 2.05, temples: .35, long: [3, 1.7, 1.9], sweep: -.8, lift: .9, fringe: .1, grey: '#5a544e', beard: LIP, stubble: .4},
   'crowd-limor': {...JAW, long: [2.9, 3, 3], wave: .38, lift: 1, sweep: .3},

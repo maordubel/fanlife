@@ -25,8 +25,8 @@ WHO = {
   'keren': ('look-hta-keren', '@Keren', .4, 'calm half'), 'keren-teen': ('look-hta-keren-teen', '+keren-90', .39), 'keren-adult': ('look-hta-keren-adult', '@Keren40', .38),
   'kiosk': ('look-hta-kiosk', 'rafi-56', .335), 'ilan': ('look-hta-ilan', 'kiosk-56', .37), 'neighbour': ('look-hta-neighbour', 'batya-60', .43), 'yonatan': ('look-hta-yonatan', 'wild-11', .4), 'barry': ('look-hta-barry', 'barry-60', .38, 'half'),
   # the people of the cast book, each on the shared body he stands on. The three real people are not here: their pictures are not reworked
-  'cast-asaf': ('cast-asaf', '@Asaf', .33, 'calm half grey turn'), 'cast-freddy': ('cast-freddy', '@Freddy', .36, 'half turn'), 'cast-melamed': ('cast-melamed', '@Melamed', .34, 'half turn'), 'cast-soko': ('cast-soko', '@Soko', .38, 'calm half rims grey turn'), 'cast-teacher': ('cast-teacher', '@Teacher', .4, 'rims'),
-  'cast-usher': ('cast-usher', '@Usher', .34, 'calm'), 'cast-vendor': ('cast-vendor', '@Vendor', .36, 'calm'), 'cast-yaron': ('cast-yaron', '@Yaron', .37, 'calm hard grey'), 'cast-yosef': ('cast-yosef', '@Yosef', .35, 'calm half grey shut turn'),
+  'cast-freddy': ('cast-freddy', '@Freddy', .36, 'half turn'), 'cast-melamed': ('cast-melamed', '@Melamed', .34, 'half turn'), 'cast-teacher': ('cast-teacher', '@Teacher', .4, 'rims'),
+  'cast-usher': ('cast-usher', '@Usher', .34, 'calm'), 'cast-vendor': ('cast-vendor', '@Vendor', .36, 'calm'), 'cast-yaron': ('cast-yaron', '@Yaron', .37, 'calm hard grey'),
 }
 # single approved pictures of the Drive: the file, where the head is in it, how much larger it is read
 WHOLE = {'rafi-56': ('rafi-56.png', (0, 240, 140, 380), 5), 'batya-60': ('batya-60.jpg', (100, 900, 240, 960), 1.4), 'barry-60': ('barry-60.png', (20, 205, 130, 300), 5)}
