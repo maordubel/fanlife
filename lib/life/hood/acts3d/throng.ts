@@ -340,7 +340,7 @@ export const THRONG_PLUG = plug<ThrongS>({
   exit: (s, _hero, good) => (s.v === 'legs' ? good ? [shot(4.5, /* both of them over the card: his father's face is the prize (it was cut at the moustache, 25.12.2026) */ [at(0.8, 1.35, -1.2), at(0, 0.74, 0.32), 58], [at(0.55, 2.6, -1.35), at(0, 0.55, 0.4), 52], 'keep')]
     // his shoe, and past it the two of them
     : [shot(4.5, [at(0.62, 0.3, -0.92), at(0.05, 0.6, 0.35), 54], [at(0.75, 0.42, -0.98), at(0.02, 0.75, 0.4), 46], 'heart')]
-    : s.v === 'rows' ? good ? [shot(4.5, /* his father's head in it (25.12.2026) */ [at(-0.35, 1.75, -2.3), at(0.2, 0.75, 1.2), 56], [at(0.1, 2.35, -2.9), at(0.15, 0.7, 3), 56], 'crowd-swell')]
+    : s.v === 'rows' ? good ? [shot(4.5, /* the two of them from the front, looking at each other: it was two backs (26.12.2026) */ [at(-0.15, 1.42, 1.3), at(0.2, 1.3, -0.04), 50], [at(-0.2, 1.52, 1.62), at(0.2, 1.22, -0.04), 54], 'crowd-swell')]
       : [shot(4.5, [at(-0.1, 1.4, 1.35), at(0.1, 1.25, 0), 48], [at(0.3, 2.9, 2.2), at(0.05, 1.0, 0), 54], 'keep')]
       : good ? [shot(4.5, [at(0.5, 1.45, 1.9), at(0, 1.02, -0.1), 52], [at(0.6, 1.5, 2.7), at(0, 1.0, -0.6), 44], 'keep')]
         : [shot(4.5, [at(0.7, 1.35, 1.15), at(-0.25, 1.15, 0.05), 54], [at(0.6, 2.8, 2.4), at(-0.2, 0.9, 0), 50], 'door')]),

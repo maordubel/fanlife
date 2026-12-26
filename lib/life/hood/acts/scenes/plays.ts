@@ -104,10 +104,10 @@ export const encoreScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
     const y0 = line - (n.at - s.t) * ENCORE.speed, y1 = y0 - n.len * ENCORE.speed; if (y0 < top || y1 > 0.95) continue
     const a = Math.max(top, y1), b = Math.min(0.94, y0), c = n.hit === 'miss' ? LOOK.steelDark : n.hit === 'half' ? LOOK.steel : n.hit === 'good' ? LOOK.white : club
     if (!gig) { // a knitted scarf in the club's two colours, as long as the note
-      const wide = (y: number) => half(y) * 0.72, cut = () => { g.beginPath(); g.moveTo(W * 0.5 - wide(a), H * a); g.lineTo(W * 0.5 + wide(a), H * a); g.lineTo(W * 0.5 + wide(b), H * b); g.lineTo(W * 0.5 - wide(b), H * b); g.closePath() }, two = LOOK.paper, gone = n.hit === 'miss' || n.hit === 'half'
-      g.save(); g.globalAlpha = n.hit === 'miss' ? 0.4 : gone ? 0.65 : 1; shade(g, 18, 8, 0.5); cut(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); cut(); g.clip()
-      for (let q = 0, y = y0; y > y1; q++, y -= 0.05) if (q % 2) { g.fillStyle = two; g.fillRect(0, H * (y - 0.05), W, H * 0.05) }
-      texture(g, '/life/town/tex/fabric/knit.webp', W * 0.3, H * a, W * 0.4, H * (b - a), 0.4, 'soft-light'); g.restore()
+      const wide = (y: number) => half(y) * 0.72, cut = () => { g.beginPath(); g.moveTo(W * 0.5 - wide(a), H * a); g.lineTo(W * 0.5 + wide(a), H * a); g.lineTo(W * 0.5 + wide(b), H * b); g.lineTo(W * 0.5 - wide(b), H * b); g.closePath() }, two = LOOK.paper, gone = n.hit === 'miss' || n.hit === 'half', /* it comes out of the evening above, it is not cut off there */ seen = (c2: string) => { const f = g.createLinearGradient(0, H * top, 0, H * (top + 0.1)); f.addColorStop(0, alpha(c2, 0)); f.addColorStop(1, alpha(c2, 1)); return f }
+      g.save(); g.globalAlpha = n.hit === 'miss' ? 0.4 : gone ? 0.65 : 1; shade(g, 18, 8, 0.5); cut(); g.fillStyle = seen(club); g.fill(); noShadow(g); g.save(); cut(); g.clip()
+      for (let q = 0, y = y0; y > y1; q++, y -= 0.05) if (q % 2) { g.fillStyle = seen(two); g.fillRect(0, H * (y - 0.05), W, H * 0.05) }
+      texture(g, '/life/town/tex/fabric/knit.webp', W * 0.3, H * Math.max(a, top + 0.1), W * 0.4, H * Math.max(0.001, b - Math.max(a, top + 0.1)), 0.4, 'soft-light'); g.restore()
       g.strokeStyle = two; g.lineWidth = 5; for (const [y, d] of [[y0, 1], [y1, -1]] as const) if (y > top && y < 0.94) for (let q = 0; q < 9; q++) { const x = W * 0.5 + wide(y) * (-0.92 + q * 0.23); g.beginPath(); g.moveTo(x, H * y); g.lineTo(x + Math.sin(now * 3 + q) * (fx.reduced ? 0 : 3), H * y + d * 20); g.stroke() }
       if (n.hit === 'good') { cut(); g.strokeStyle = LOOK.white; g.lineWidth = 7; g.stroke() } g.restore(); continue
     }

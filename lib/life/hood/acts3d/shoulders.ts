@@ -96,10 +96,10 @@ export const UP_DEF: Act3dDef<UpS> = {
   cast: s => { const end = s.phase === 'end', goal = s.now?.k === 'roar' && s.now.got >= UP.need, out: (ArenaActor & {who: string})[] = []
     out.push({who: 'kid', at: {u: s.u - s.tip * 0.2, y: UP.sitY - 0.02 * Math.abs(s.tip), v: end ? 0.06 : -0.06}, face: kidFace(s), pose: {speed: 0, sit: true, lean: 0.06, mood: s.blind > 0 ? 'worried' : goal || end ? 'laugh' : s.now ? 'surprised' : 'smile', celebrate: goal, ...(goal ? {} : s.blind > 0 ? {reachL: {u: s.u - 0.06, y: 1.62, v: 0.16}, reachR: {u: s.u + 0.06, y: 1.62, v: 0.16}} : {flat: true, reachL: {u: s.u - 0.075 * (end ? -1 : 1), y: HEAD - 0.05, v: end ? -0.05 : 0.05}, reachR: {u: s.u + 0.075 * (end ? -1 : 1), y: HEAD - 0.05, v: end ? -0.05 : 0.05}})}})
     // the five in front of him are people: they sway, and throw their arms up at the wrong moment
-    s.backs.forEach((b, i) => { if (i < 5) out.push({who: `row:${i}`, at: {u: backAt(b, s.t), y: 0, v: UP.rowV}, face: 0.1 * Math.sin(s.t * 0.7 + i * 2), pose: {speed: 0, mood: 'neutral', celebrate: b.up > 0.5}}) })
-    // his own father, beside him: he does not look at the pitch much
-    out.push({who: 'dad', at: {u: s.u > 0.35 ? s.u - 0.7 : s.u + 0.7, y: 0, v: 0.12}, face: end ? Math.PI - (s.u > 0.35 ? -0.5 : 0.5) : (s.u > 0.35 ? -1 : 1) * (s.now ? 0.15 : 0.7), pose: {speed: Math.abs(s.vel) > 0.4 ? 0.7 : 0, mood: 'warm', lookDown: -0.25, celebrate: goal}}); return out },
+    s.backs.forEach((b, i) => { if (i < 5) out.push({who: `row:${i}`, at: {u: backAt(b, s.t), y: 0, v: UP.rowV}, face: 0.1 * Math.sin(s.t * 0.7 + i * 2), pose: {speed: 0, mood: 'neutral', /* nobody behind the small one throws his arms up in the last picture: they read as his (26.12.2026) */ celebrate: b.up > 0.5 && !(end && Math.abs(backAt(b, s.t) - s.u) < 1.1)}}) })
+    // his own father, beside him, on the one side the whole time (he used to change sides in one frame, and stood half out of the picture, 26.12.2026): he does not look at the pitch much
+    out.push({who: 'dad', at: {u: s.u + (end ? 0.7 : 0.56), y: 0, v: end ? 0.12 : 0.42}, face: end ? Math.PI - 0.5 : s.now ? 0.15 : 0.7, pose: {speed: Math.abs(s.vel) > 0.4 ? 0.7 : 0, mood: 'warm', lookDown: -0.25, celebrate: goal}}); return out },
   cam: (s, aspect) => { const tall = aspect < 1
-    if (s.phase === 'end') return {at: {u: s.u + (s.u > 0.35 ? -0.35 : 0.35), y: 1.72, v: tall ? -2.9 : -2.4}, look: {u: s.u + (s.u > 0.35 ? -0.3 : 0.3), y: 1.5, v: 0}, fov: tall ? 54 : 38, rate: 2.2}
-    return {at: {u: s.u * 0.82, y: 2.42, v: -2.7}, look: {u: s.u * 0.5 + 0.12 * s.lookAt.u, y: 1.42, v: 4.6}, fov: tall ? 56 : 42, rate: 4} },
+    if (s.phase === 'end') return {at: {u: s.u + 0.35, y: 1.72, v: tall ? -2.9 : -2.4}, look: {u: s.u + 0.3, y: 1.5, v: 0}, fov: tall ? 54 : 38, rate: 2.2}
+    return {at: {u: s.u * 0.95 + 0.14, y: 2.42, v: -2.7}, look: {u: s.u * 0.85 + 0.12 + 0.1 * s.lookAt.u, y: 1.42, v: 4.6}, fov: tall ? 56 : 42, rate: 4} },
 }

@@ -30,4 +30,17 @@ describe('the people of the games', () => {
     const own = [...files('lib/life/hood/acts3d'), ...files('lib/life/rush-render/acts')].flatMap(f => (fs.readFileSync(f, 'utf8').match(/look-(?:hta|fan|hero|father|mother|elder)[\w-]*|\bstoryLook\(|\btroupe\.wear\(/g) ?? []).map(m => `${path.basename(f)}: ${m}`))
     expect(own).toEqual([])
   })
+  it('are themselves from the first picture to the last, at every distance', () => {
+    const stage = fs.readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(stage, 'an act asks for the look of whoever has one').toMatch(/setOf = af\.act;[^\n]*troupe\.wear\(f, row\)/)
+    expect(stage, 'and its first picture waits for it').toMatch(/troupe\?\.coming\(f\)\) half = true/)
+    expect(stage, 'who has a name keeps his own clothes far off').toMatch(/f\.userData\.whole = true; ownClothes\.add\(f\)/)
+    expect(stage, 'and is given back to the street').toMatch(/for \(const f of ownClothes\) f\.userData\.whole = false/)
+  })
+  it('wear the red of the shirt, and never the orange of a sign', async () => {
+    const {redHeld} = await import('../lib/life/rush-render/human/coat'), {Color} = await import('three')
+    for (const hex of ['#c82a0c', '#b02d10', '#d03018']) { const c = redHeld(new Color(hex)); expect(c.g / c.r, hex).toBeLessThan(0.12) }
+    const blue = new Color('#2244aa'), was = blue.clone(); expect(redHeld(blue).equals(was)).toBe(true)
+    expect(fs.readFileSync('components/clubs/life/hood/keep.module.css', 'utf8')).toMatch(/--k-club: var\(--lg-cloth,/)
+  })
 })

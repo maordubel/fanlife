@@ -858,6 +858,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const rolled = new Set<THREE.Object3D>()
   /** the street's own people who stood where an act is played: out of its picture, and back when it ends */
+  const ownClothes = new Set<THREE.Object3D>()
   const aside = new Map<string, THREE.Object3D>(); let goneNow: readonly string[] = []
   let staged: ((x: number, z: number) => boolean) | null = null, stagedAct: string | undefined, stagedAt: object | undefined
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
@@ -2206,6 +2207,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     const gaitSp = Math.min(sp, gait * 1.02 + 0.05)
     const tired = sim.stamina < 0.25
     if (rowFans.size && !(af && arena)) rowFans.forEach(f => { f.visible = false })
+    if (ownClothes.size && !(af && arena)) { for (const f of ownClothes) f.userData.whole = false; ownClothes.clear() }
     if (aside.size && !(af && arena)) { for (const [id, f] of aside) f.visible = !goneNow.includes(id); aside.clear() }
     if (watchers.length && !(af && arena)) for (const f of watchers) f.visible = false
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
@@ -2305,7 +2307,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (!filmKid && troupe && wa.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); scene.add(filmKid); named.set('kid', filmKid) }
       for (const g of watchers) g.visible = false
       rowFans.forEach(g => { g.visible = false })
-      for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
+      for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; /* whoever has a name wears his own clothes at every distance: his mate rode ten metres off in another shirt (26.12.2026) */ if (!f.userData.whole && !c.who.includes(':')) { f.userData.whole = true; ownClothes.add(f) } put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
       for (const [id, f] of named) if (f !== hero && f.visible && staged?.(f.position.x, f.position.z) && !wa.cast.some(c => c.who === id || named.get(c.who) === f)) { f.visible = false; aside.set(id, f) }
       // the place first, then the people: while a table or a wall of it is still being compiled off the camera nobody stands
       // in half a set (his mother sat at no table in the first picture, 24.12.2026); four seconds at most, once an act;
