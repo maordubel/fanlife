@@ -91,7 +91,7 @@ registerVariant<GiveKeys>({
     else if (!s.out && !s.held) beacon(g, X(KEYS.next.x), Y(KEYS.next.y), X(0.12), now, LOOK.white, still)
     if (s.off && !still) { const z = (s.t - s.off.t) / 0.28; if (z < 1) key(g, X(s.off.from.x + (KEYS.pocket.x - s.off.from.x) * z), Y(s.off.from.y + (KEYS.pocket.y - s.off.from.y) * z - Math.sin(z * Math.PI) * 0.06), (260 - 170 * z) * u, -z * 3, s.kept ?? 0) }
     // his hand, with nothing in it
-    if (s.out === 'all' || s.out === 'one') { reach(g, 'palm', X(0.4), Y(0.62 - 0.05 * ease(k)), Y(0.62), -0.12, {sleeve: LOOK.coat3, flip: true, alpha: ease(k * 2)}); if (s.kept !== null) key(g, X(0.4), Y(0.6 - 0.05 * ease(k)), 170 * u, 1.2, s.kept, 0.3) }
+    if (s.out === 'all' || s.out === 'one') { reach(g, 'palm', X(0.4), Y(0.62 - 0.05 * ease(k)), Y(0.62), -0.12, {sleeve: LOOK.coat3, flip: true, alpha: ease(k * 2)}); if (s.kept !== null) key(g, X(0.43), Y(0.545 - 0.05 * ease(k)), 150 * u, 0.5, s.kept, 0.3) }
     vignette(g, W, H, 0.45); grain(g, W, H, 0.03)
   },
 })

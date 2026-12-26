@@ -26,6 +26,32 @@ describe('the people of the games', () => {
     }
     const still = files('lib/life/rush-render/acts').flatMap(f => (fs.readFileSync(f, 'utf8').match(/\.setX\(\w+, 0(?:\.\d+)?\)/g) ?? []).map(m => `${path.basename(f)}: ${m}`)); expect(still, 'somebody who waits is WAIT, never a held step').toEqual([])
   })
+  it('leave nothing in the air where their ground was cleared, and a runner is never off a phone', async () => {
+    expect(fs.readFileSync('lib/life/rush-render/stage.ts', 'utf8'), 'what stood on the tables is cleared with them').toMatch(/things\?\.tops/)
+    const {RUN, RUN_DEF} = await import('../lib/life/hood/acts3d/run')
+    const s = RUN_DEF.start({seed: 7, level: 1, act: 'last-bus'}), aspect = 390 / 844
+    for (const u of RUN.lanes) for (const speed of [RUN.jog, RUN.max]) {
+      Object.assign(s, {u, speed}); const c = RUN_DEF.cam(s, aspect), him = RUN_DEF.hero(s).at, far = him.v - c.at.v
+      const middle = c.at.u + (c.look.u - c.at.u) * far / (c.look.v - c.at.v), half = Math.tan(c.fov * Math.PI / 360) * far * aspect
+      expect(Math.abs(him.u - middle) + 0.45, `lane ${u} at ${speed} m/s: his shoulders are in the picture`).toBeLessThan(half)
+    }
+  })
+  it('sing on however fast the drum is tapped: a tap never turns the song back', async () => {
+    await import('../lib/life/hood/acts/arcs'); const {extraDef} = await import('../lib/life/hood/acts/registry'), d = extraDef('drum-tempo')!
+    for (const every of [0.1, 0.22, 0.42, 0.6]) {
+      const s = d.start({seed: 4, level: 0} as never) as unknown as {t: number; done: boolean; tr: {done: string | null}}; let next = 0
+      while (!s.done) { d.step(s as never, 1 / 30); if (s.t >= next) { d.tap!(s as never); next = s.t + every } }
+      expect(s.tr.done, `a tap every ${every} s`).toBe('full')
+    }
+  })
+  it('stand on a table of their own club, and none of them is a drawing with two dots for eyes', () => {
+    const scenes = files('lib/life/hood/acts/scenes').map(f => [path.basename(f), fs.readFileSync(f, 'utf8')] as const)
+    for (const [f, t] of scenes) for (const m of t.match(/tabletop\(g, W, H, \{cloth: true[^\n]*/g) ?? []) expect(m, `${f}: the red scarf of the photograph takes the club's colour`).toContain('scarf: fx.stage?.hapoel === false ? club')
+    const camera = scenes.find(([f]) => f === 'camera.ts')![1]
+    expect(camera).toMatch(/sprite\(g, id, px, base/); expect(camera).not.toContain('LOOK.skinHi, LOOK.skinShade][k')
+    // a cap that sits over the eyes is nobody's face
+    for (const [f, t] of scenes) expect(t, f).not.toMatch(/'cap-(?:man|teen)'/)
+  })
   it('are never dressed by a game itself', () => {
     const own = [...files('lib/life/hood/acts3d'), ...files('lib/life/rush-render/acts')].flatMap(f => (fs.readFileSync(f, 'utf8').match(/look-(?:hta|fan|hero|father|mother|elder)[\w-]*|\bstoryLook\(|\btroupe\.wear\(/g) ?? []).map(m => `${path.basename(f)}: ${m}`))
     expect(own).toEqual([])

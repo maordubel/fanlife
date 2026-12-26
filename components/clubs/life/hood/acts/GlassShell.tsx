@@ -54,9 +54,9 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
     window.addEventListener('keydown', key, true)
     return () => window.removeEventListener('keydown', key, true)
   }, [flow.paused, flow.setPaused]) // eslint-disable-line react-hooks/exhaustive-deps
-  const title = w(`story.act.${act}.title`), stars = outcome && !outcome.none ? starsOf(outcome.tier) : 0, stat = outcome ? (outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : w('story.act.shell.progress', {n: String(Math.round(outcome.progress * 100))})) : ''
+  const title = w(`story.act.${act}.title`), stars = outcome && !outcome.none ? starsOf(outcome.tier) : 0, stat = outcome ? (outcome.stat ? w(outcome.stat.key, outcome.stat.vars) : /* how much of the way is said to who did not get there: "109% of the way" over three stars said nothing (26.12.2026) */ outcome.tier === 'missed' && outcome.progress < 0.99 ? w('story.act.shell.progress', {n: String(Math.round(Math.max(0, Math.min(1, outcome.progress)) * 100))}) : '') : ''
   // looked up when the card changes, never while it stands there; a game that is itself the thing (the drum, the coins) draws it once
-  const named = useMemo(() => phase === 'intro' ? (IS_THE_THING.has(act) ? undefined : thingOnCard(null, keyOf(introGoalKey(act)), keyOf(`story.act.${act}.title`), ...[1, 2, 3].map(n => keyOf(`story.act.${act}.cut.${n}`)))) : phase === 'result' ? thingOnCard(null, outcome?.story, outcome?.stat?.key) : flow.paused ? thingOnCard(null, keyOf(`story.act.${act}.detail`), hintKey) : undefined, [phase, act, outcome?.story, outcome?.stat?.key, flow.paused, hintKey]) // eslint-disable-line react-hooks/exhaustive-deps
+  const named = useMemo(() => phase === 'intro' ? (IS_THE_THING.has(act) ? undefined : thingOnCard(null, keyOf(introGoalKey(act)), keyOf(`story.act.${act}.title`), ...[1, 2, 3].map(n => keyOf(`story.act.${act}.cut.${n}`)))) : phase === 'result' ? thingOnCard(null, outcome?.story && keyOf(outcome.story), outcome?.stat?.key) : flow.paused ? thingOnCard(null, keyOf(`story.act.${act}.detail`), hintKey) : undefined, [phase, act, outcome?.story, outcome?.stat?.key, flow.paused, hintKey]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (named) shownOnCard([named]) }, [named])
   const thing = named && <KeepObject key={named.id} art={named.art} id={named.id} size="m" className={css.thing} />
   const live = phase === 'play', shown = controls.filter(c => c.thumb || buttons)
@@ -109,7 +109,7 @@ export function GlassShell({w, act, stage, flow, hud, cue, teach, onCommand, ban
         <div className={css.result} data-read="" data-tier={outcome.tier} role="status">
           <div className={css.stars} aria-label={w('story.act.shell.stars', {n: String(stars)})}>{[1, 2, 3].map(i => <span key={i} data-on={i <= stars} style={{'--i': i} as CSSProperties}><StarIcon /></span>)}</div>
           <p className={css.verdict}>{w(`story.act.tier.${outcome.tier}`)}</p>
-          <p className={css.stat} data-life="act-stat">{lined(stat, 26)}</p>
+          {stat && <p className={css.stat} data-life="act-stat">{lined(stat, 26)}</p>}
           <div className={css.told}>{thing}<p className={css.story} data-life="act-story">{w(outcome.story)}</p></div>
           <div className={css.ends}>
             {canRetry && <button type="button" className={css.go + ' min-h-tap'} data-life="act-again" onClick={onRetry} autoFocus><RetryIcon /><span>{w('story.act.shell.retry')}</span></button>}

@@ -8,7 +8,7 @@ import {closing, chalkArrow, clubOf, farStand, foot, lettering, paperName, pitch
 import type {Scene} from './index'
 import {holds} from './kit'
 import {LOOK} from './look'
-import {alpha, beacon, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, texture, vignette, type G} from './paint'
+import {alpha, beacon, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, texture, vignette, wood, type G} from './paint'
 import {closeUp, sprite, type SpriteId} from './sprites'
 
 const FULL = 720 / 900
@@ -40,7 +40,13 @@ export const trialsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
     const y = fiftyY(s.pt), mid = (TRIALS.fiftyWin[0] + TRIALS.fiftyWin[1]) / 2, k = Math.max(0, (mid - y) / 0.4), hot = y >= TRIALS.fiftyWin[0] && y <= TRIALS.fiftyWin[1], in1 = 0.2 * Math.min(1, s.pt / TRIALS.fiftyRoll)
     closing(g, W * 0.5, H * mid, W * 0.075, k, hot, ink); ball(g, W * 0.5, H * y + W * 0.035, W * (0.045 + 0.05 * y))
     for (const m of [-1, 1]) { const x = W * (0.5 + m * (0.42 - in1)); foot(g, x, H * 0.62, W * 0.14, 0.6); sprite(g, `${m < 0 ? 'w-me' : 'w-teen'}${Math.floor(s.t * 8 + (m > 0 ? 2 : 0)) % 4}` as SpriteId, x, H * 0.625, {m: W * 0.25, flip: m > 0, tint: m < 0 ? club : LOOK.paper}) }
-  } else { paper(g, W * 0.5, H * 0.52, W * 0.84, H * 0.56, {rot: -0.01, lift: 0.4}); paperName(g, W, H, {y: 0.62, x0: 0.18, x1: 0.82, k: Math.min(1, s.ink / TRIALS.signLen), club, now, still: fx.reduced}) }
+  } else {
+    // the coach holds his board out to him: the paper stood in the air over the pitch until 26.12.2026
+    holds(g, 'pinch', W * 0.2, H * 0.235, H * 0.42, Math.PI - 0.42, () => {
+      shade(g, 34, 20, 0.55); rr(g, W * 0.045, H * 0.19, W * 0.91, H * 0.66, 18); g.fillStyle = LOOK.woodDark; g.fill(); noShadow(g); wood(g, W * 0.045, H * 0.19, W * 0.91, H * 0.66, {seed: 23, r: 18, vertical: true})
+      paper(g, W * 0.5, H * 0.53, W * 0.84, H * 0.56, {rot: -0.01}); shade(g, 8, 5, 0.5); rr(g, W * 0.4, H * 0.178, W * 0.2, H * 0.062, 10); g.fillStyle = lin(g, 0, H * 0.178, 0, H * 0.24, [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.fill(); noShadow(g)
+    }, {sleeve: LOOK.coat3, flip: true})
+    paperName(g, W, H, {y: 0.62, x0: 0.18, x1: 0.82, k: Math.min(1, s.ink / TRIALS.signLen), club, now, still: fx.reduced}) }
   if (s.phase !== 'sign') vignette(g, W, H, 0.3)
 }}
 
@@ -66,21 +72,23 @@ export const micScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   farStand(g, W, 0, H * 0.42, now, fx.reduced, club, 0.6); pitch(g, W, H, 0.42); g.fillStyle = alpha(LOOK.night, 0.35); g.fillRect(-20, -20, W + 40, H + 40)
   const hold = s.phase === 'hold'
   if (hold) {
-    // his mouth is where the ring is, whoever is the star this year
-    const face = closeUp('f-star', W * MIC.cue.x, H * (MIC.cue.y + 0.09), H * 0.4); sprite(g, 'f-star', face.x + Math.sin(now * 9) * jolt * 0.3, face.y, {h: face.h, tint: club})
+    // the ring is under his chin, where the head of the mic goes: it lay over his eyes and mouth (26.12.2026)
+    const face = closeUp('f-star', W * MIC.cue.x, H * (MIC.cue.y - 0.04), H * 0.36); sprite(g, 'f-star', face.x + Math.sin(now * 9) * jolt * 0.3, face.y, {h: face.h, tint: club})
     const ok = Math.hypot(s.mic.x - MIC.cue.x, s.mic.y - MIC.cue.y) <= MIC.cueR
     g.strokeStyle = ok ? LOOK.white : ink.accent; g.lineWidth = ok ? 6 : 10; g.setLineDash(ok ? [] : [18, 12]); g.beginPath(); g.arc(W * MIC.cue.x, H * MIC.cue.y, W * 0.125, 0, TAU); g.stroke(); g.setLineDash([])
   } else {
     // the fourth man lifts the board over his head
     const n = boardShows(s), mine = n === s.amit && s.phase === 'board'
-    sprite(g, 'u-old', W * 0.5, H * 0.96, {h: H * 0.56, tint: LOOK.night}); shade(g, 26, 14, 0.7); rr(g, W * 0.24, H * 0.13, W * 0.52, H * 0.3, 26); g.fillStyle = LOOK.night; g.fill(); noShadow(g); g.strokeStyle = mine ? LOOK.white : LOOK.steel; g.lineWidth = mine ? 12 : 8; g.stroke()
+    sprite(g, 'u-old', W * 0.5, H * 1.04, {h: H * 0.64, tint: LOOK.night}); shade(g, 26, 14, 0.7); rr(g, W * 0.24, H * 0.13, W * 0.52, H * 0.3, 26); g.fillStyle = LOOK.night; g.fill(); noShadow(g); g.strokeStyle = mine ? LOOK.white : LOOK.steel; g.lineWidth = mine ? 12 : 8; g.stroke()
     g.save(); rr(g, W * 0.27, H * 0.155, W * 0.46, H * 0.25, 14); g.clip(); g.shadowColor = LOOK.led; g.shadowBlur = 26; if (n !== null && s.phase === 'board') lettering(g, String(n), W * 0.5, H * 0.29, W * 0.3, LOOK.led, W * 0.44); else for (let i = 0; i < 3; i++) disc(g, W * (0.42 + i * 0.08), H * 0.28, 9, LOOK.led); noShadow(g); g.fillStyle = alpha(LOOK.night, 0.5); for (let y = 0; y < 30; y++) g.fillRect(W * 0.26, H * 0.15 + y * 8, W * 0.48, 2); g.restore()
     // his number, on the back of the producer's hand-written card
-    paper(g, W * 0.16, H * 0.55, W * 0.23, H * 0.15, {rot: -0.09, lift: 0.4}); lettering(g, String(s.amit), W * 0.16, H * 0.555, W * 0.13, LOOK.inkBlue, W * 0.2, {rot: -0.09})
+    holds(g, 'pinch', W * 0.13, H * 0.635, H * 0.3, 0.2, () => { paper(g, W * 0.16, H * 0.55, W * 0.23, H * 0.15, {rot: -0.09, lift: 0.4}); lettering(g, String(s.amit), W * 0.16, H * 0.545, W * 0.13, LOOK.inkBlue, W * 0.2, {rot: -0.09}) }, {sleeve: LOOK.coat1})
     if (s.phase === 'pull') chalkArrow(g, W * 0.2, H * 0.8 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 18), W * 0.075, Math.PI / 2, LOOK.white)
   }
+  // nobody ends in the air over the grass: the foot of the picture goes into the dark, where the air time is written
+  g.fillStyle = lin(g, 0, H * 0.8, 0, H * 0.95, [[0, alpha(LOOK.night, 0)], [1, LOOK.night]]); g.fillRect(-20, H * 0.8, W + 40, H * 0.4)
   // his own arm, from his own side: it comes up from under the picture, and the mic stands under the mouth it asks, never over the face
-  const x = hold ? s.mic.x : 0.72, y = hold ? s.mic.y + 0.062 : s.pulled ? 1.1 : 0.66, mr = hold ? (x - 0.5) * 0.4 : 0.2, md = W * 0.09, mc = H * y + W * 0.25
+  const x = hold ? s.mic.x : 0.72, y = hold ? s.mic.y - 0.064 : s.pulled ? 1.1 : 0.66, mr = hold ? (x - 0.5) * 0.4 : 0.2, md = W * 0.09, mc = H * y + W * 0.25
   holds(g, 'grip', W * x - Math.sin(mr) * md, mc + Math.cos(mr) * md, W * 0.54, mr - 1.2, () => { sprite(g, 'mic', W * x, H * y + W * 0.545, {h: W * 0.6, rot: mr, tint: LOOK.steelDark}) }, {sleeve: LOOK.coat3})
   // on air: the light goes down with the twenty seconds
   g.lineCap = 'round'; g.lineWidth = 12; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * 0.7, H * 0.965); g.stroke(); g.strokeStyle = MIC.live - s.t < 5 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * (0.3 + 0.4 * Math.max(0, 1 - s.t / MIC.live)), H * 0.965); g.stroke()
@@ -100,7 +108,7 @@ export const encoreScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
   for (let i = 0; i < 6; i++) { const y = top + ((i / 6 + s.t * ENCORE.speed) % 0.9); g.strokeStyle = alpha(LOOK.steelHi, 0.35 * y); g.lineWidth = 4; g.beginPath(); g.moveTo(W * 0.5 - half(y), H * y); g.lineTo(W * 0.5 + half(y), H * y); g.stroke() }
   for (const m of [-0.6, -0.2, 0.2, 0.6]) { g.strokeStyle = alpha(LOOK.steelHi, 0.5); g.lineWidth = 3; g.beginPath(); g.moveTo(W * 0.5 + half(top) * m, H * top); for (let k = 1; k <= 12; k++) { const y = top + (1 - top) * k / 12; g.lineTo(W * 0.5 + half(y) * m + (held && !fx.reduced ? Math.sin(now * 60 + k) * 3 : 0), H * y) } g.stroke() }
   }
-  for (const n of s.notes) {
+  const cloths = () => { for (const n of s.notes) {
     const y0 = line - (n.at - s.t) * ENCORE.speed, y1 = y0 - n.len * ENCORE.speed; if (y0 < top || y1 > 0.95) continue
     const a = Math.max(top, y1), b = Math.min(0.94, y0), c = n.hit === 'miss' ? LOOK.steelDark : n.hit === 'half' ? LOOK.steel : n.hit === 'good' ? LOOK.white : club
     if (!gig) { // a knitted scarf in the club's two colours, as long as the note
@@ -113,9 +121,14 @@ export const encoreScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
     }
     g.fillStyle = c; g.beginPath(); g.moveTo(W * 0.5 - half(a) * 0.62, H * a); g.lineTo(W * 0.5 + half(a) * 0.62, H * a); g.lineTo(W * 0.5 + half(b) * 0.62, H * b); g.lineTo(W * 0.5 - half(b) * 0.62, H * b); g.fill(); g.strokeStyle = LOOK.paper; g.lineWidth = 5; g.stroke()
     if (n.hit === null) { rr(g, W * 0.5 - half(b) * 0.7, H * b - 14, half(b) * 1.4, 26, 13); g.fillStyle = LOOK.white; g.fill() }
-  }
+  } }
   const next = s.notes.find(n => n.hit === null && n.down === null), hot = !!next && Math.abs(s.t - next.at) <= ENCORE.win
-  g.lineWidth = hot || held ? 16 : 8; g.strokeStyle = hot || held ? LOOK.white : LOOK.paper; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.27, H * line); g.lineTo(W * 0.73, H * line); g.stroke(); if (held) beacon(g, W * 0.5, H * line, W * 0.13, now, LOOK.white, fx.reduced)
+  // on a terrace the line is his own two hands on two ropes from the roof: the scarves are tied between them, he pulls each one down and holds it as long as it is sung (they hung in the sky with nobody at either end, 26.12.2026)
+  const wd = half(line) * 0.72, hy = H * line, hh = H * 0.3
+  const hung = () => { for (const [c, w] of [[alpha(LOOK.shadow, 0.6), 13], [LOOK.dust, 8]] as const) for (const m of [-1, 1]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.5 + m * half(-0.02) * 0.72, -H * 0.02); g.lineTo(W * 0.5 + m * half(1.05) * 0.72, H * 1.05); g.stroke() } cloths() }
+  if (gig) cloths(); else holds(g, 'grip', W * 0.5 - wd, hy, hh, 0.34, () => holds(g, 'grip', W * 0.5 + wd, hy, hh, -0.34, hung, {sleeve: club}), {sleeve: club, flip: true})
+  if (gig) { g.lineWidth = hot || held ? 16 : 8; g.strokeStyle = hot || held ? LOOK.white : LOOK.paper; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.27, H * line); g.lineTo(W * 0.73, H * line); g.stroke() }
+  if (held || (hot && !gig)) beacon(g, W * 0.5, H * line, W * 0.13, now, LOOK.white, fx.reduced)
   for (let k = 0; k < 7; k++) { const up = k / 7 < 0.25 + good, hop = fx.reduced ? 0 : Math.abs(Math.sin(now * 5 + k)) * 14; sprite(g, up ? (['u-teen', 'u-girl', 'u-man', 'u-mum'] as const)[k % 4]! : 'f-teen', W * (k * 0.165), H * 1.1 - hop, {h: H * 0.24, dark: LOOK.night}) }
   g.fillStyle = rad(g, W * 0.5, H * line, 0, W * 0.5, [[0, alpha(club, held ? 0.4 : 0.12)], [1, alpha(club, 0)]]); g.fillRect(0, 0, W, H)
 }}

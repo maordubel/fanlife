@@ -86,8 +86,10 @@ registerAct<Drum>({
     if (s.done) return []
     const worst = s.tr.sections.map((x, k) => ({k, c: x.coh})).sort((a, b) => a.c - b.c)[0]!.k
     while (s.tr.target !== worst) switchSection(s.tr, 1)
-    const ph = beatPhase(s.tr), P = 60 / s.tr.bpm; s.tr.t += (ph < 0.5 ? -ph : 1 - ph) * P
-    return keepBeat(s.tr) === 'hit' ? ['clap'] : []
+    // his arm lands on the beat, and the song's own time goes on: put back to the last beat at every tap, it never got to the end (26.12.2026)
+    const ph = beatPhase(s.tr), P = 60 / s.tr.bpm, now = s.tr.t; s.tr.t += (ph < 0.5 ? -ph : 1 - ph) * P
+    const r = keepBeat(s.tr); s.tr.t = now
+    return r === 'hit' ? ['clap'] : []
   },
   result: (s): ActResult => ({grade: s.tr.done === 'full' ? 'clean' : 'part', flags: {'script:F15:drum': s.tr.done === 'full' ? 'unified' : 'loose'}, keep: null}),
   limit: () => 50,

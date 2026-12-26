@@ -567,7 +567,7 @@ registerAct<Give>({
 })
 
 /* ─────────── ENCORE BEAT · press on the count, let go on the count ─────────── */
-export type Note = {at: number; len: number; hit: 'good' | 'half' | 'miss' | null; down: number | null}
+export type Note = {at: number; len: number; hit: 'good' | 'half' | 'miss' | null; down: number | null; /** the tap way: he said yes to it, it is taken and let go on its own count */ auto?: boolean}
 export type Encore = ExtraState & {act: 'encore-beat'; lv: number; notes: Note[]; held: number | null}
 export const ENCORE = {lead: 1.6, win: 0.2, n: 7, limitS: 20, speed: 0.4} as const
 const noteNow = (s: Encore) => s.notes.findIndex(n => n.hit === null && s.t >= n.at - ENCORE.win && s.t <= n.at + ENCORE.win)
@@ -583,6 +583,10 @@ registerAct<Encore>({
     if (s.done) return []
     s.t += dt
     const ev: ActCue[] = []
+    s.notes.forEach((n, k) => {
+      if (!n.auto || n.hit !== null) return
+      if (n.down === null && s.t >= n.at) { n.down = n.at; s.held = k; ev.push('clap') } else if (n.down !== null && s.t >= n.at + n.len) { n.hit = 'good'; s.held = null; bark(s, 'good'); ev.push('tick') }
+    })
     for (const n of s.notes) if (n.hit === null && n.down === null && s.t > n.at + ENCORE.win) { n.hit = 'miss'; bark(s, 'miss'); ev.push('gauge-down') }
     // a note held past its end by more than the window is let go for you, late
     if (s.held !== null) { const n = s.notes[s.held]!; if (s.t > n.at + n.len + ENCORE.win * 2) { n.hit = 'half'; s.held = null } }
@@ -592,15 +596,15 @@ registerAct<Encore>({
   input: (s, i) => {
     if (s.done) return []
     if (i.k === 'down') { const k = noteNow(s); if (k < 0) return ['bounce']; s.notes[k]!.down = s.t; s.held = k; return ['clap'] }
-    if (i.k === 'up' && s.held !== null) { const n = s.notes[s.held]!; n.hit = Math.abs(s.t - (n.at + n.len)) <= ENCORE.win + 0.05 ? 'good' : 'half'; s.held = null; bark(s, n.hit === 'good' ? 'good' : 'loose'); return [n.hit === 'good' ? 'tick' : 'bounce'] }
+    if (i.k === 'up' && s.held !== null) { const n = s.notes[s.held]!; if (n.auto) return []; n.hit = Math.abs(s.t - (n.at + n.len)) <= ENCORE.win + 0.05 ? 'good' : 'half'; s.held = null; bark(s, n.hit === 'good' ? 'good' : 'loose'); return [n.hit === 'good' ? 'tick' : 'bounce'] }
     return []
   },
-  // the tap way: a tap on the count; the band holds the note for you (half marks, it still sounds)
+  // the tap way: a tap takes the next note, and the band holds it for you to its end (it used to run through the song at the speed of the taps, and could not be passed, 26.12.2026)
   tap: s => {
     if (s.done) return []
-    const k = s.notes.findIndex(n => n.hit === null)
-    if (k < 0) return []
-    s.t = Math.max(s.t, s.notes[k]!.at); s.notes[k]!.hit = 'half'
+    const n = s.notes.find(q => q.hit === null && !q.auto && q.down === null)
+    if (!n) return []
+    n.auto = true
     return ['clap']
   },
   result: s => { const good = s.notes.filter(n => n.hit === 'good').length, half = s.notes.filter(n => n.hit === 'half').length; return {grade: good >= s.notes.length - 1 ? 'clean' : 'part', flags: {'script:F26:encore': good + half * 0.5 >= s.notes.length * 0.6 ? 'in-time' : 'loose'}, keep: null} },

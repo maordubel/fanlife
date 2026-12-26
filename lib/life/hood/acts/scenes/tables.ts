@@ -11,7 +11,7 @@ import {squashed} from '../juice'
 import {COUNTER, MOSAIC, nextGust, type Counter, type Mosaic} from '../paths'
 import {chalkArrow, closing, clubOf, COATS, concrete, foot, lettering, photo, place, plank, scribble, shirt} from './ground'
 import type {Scene} from './index'
-import {ease, pen, reach} from './kit'
+import {ease, holds, pen, reach} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, disc, hash, lin, mix, noShadow, paper, rad, rr, shade, tabletop, TAU, texture, vignette, wood, type G} from './paint'
 import {bodyAt, closeUp, prop, sprite, type SpriteId} from './sprites'
@@ -65,6 +65,8 @@ export const shiftScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) 
     goods(g, i, W * x, H * 0.77, W * 0.17)
   })
   if (s.done) return
+  // the order in front of him hangs on its string until he takes it down
+  if (!s.held) { const q = COUNTER.slipAt; g.strokeStyle = LOOK.dust; g.lineWidth = 4; g.beginPath(); g.moveTo(W * q.x, H * 0.07); g.lineTo(W * q.x, H * q.y - H * 0.06); g.stroke() }
   const p = s.held ?? COUNTER.slipAt, sway = s.held || fx.reduced ? 0 : Math.sin(now * 2.2) * 0.025
   squashed(g, W * p.x, H * p.y, s.held ? fx.pop : 0, fx.reduced, () => { paper(g, W * p.x, H * p.y + W * 0.05, W * 0.36, H * 0.25, {rot: sway, lift: s.held ? 1 : 0.4}); g.save(); g.translate(W * p.x, H * p.y + W * 0.05); g.rotate(sway); g.fillStyle = club; g.fillRect(-W * 0.18, -H * 0.125, W * 0.36, 12); scribble(g, -W * 0.13, H * 0.09, W * 0.26, 1, H * 0.03, LOOK.inkBlue, s.at); goods(g, s.slips[s.at]!, 0, -H * 0.012, W * 0.2); g.restore() })
 }}
@@ -73,10 +75,11 @@ export const shiftScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) 
 export const mosaicScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Mosaic, club = clubOf(ink); place(g, W, H, fx, 0.66, LOOK.concreteDark)
   g.fillStyle = lin(g, 0, H * 0.36, 0, H, [[0, LOOK.concreteDark], [1, LOOK.night]]); g.fillRect(-20, H * 0.345, W + 40, H * 0.67)
-  // the plan, pinned to its board
-  shade(g, 22, 10, 0.6); rr(g, W * 0.3, H * 0.085, W * 0.4, H * 0.255, 14); g.fillStyle = LOOK.wood; g.fill(); noShadow(g); paper(g, W * 0.5, H * 0.222, W * 0.35, H * 0.215); rr(g, W * 0.42, H * 0.072, W * 0.16, H * 0.03, 8); g.fillStyle = LOOK.steelHi; g.fill()
+  // the plan, pinned to its board, and the hand that holds it up beside him
+  const plan = () => { shade(g, 22, 10, 0.6); rr(g, W * 0.3, H * 0.085, W * 0.4, H * 0.255, 14); g.fillStyle = LOOK.wood; g.fill(); noShadow(g); paper(g, W * 0.5, H * 0.222, W * 0.35, H * 0.215); rr(g, W * 0.42, H * 0.072, W * 0.16, H * 0.03, 8); g.fillStyle = LOOK.steelHi; g.fill()
+    s.plan.forEach((v, j) => card(W * (0.401 + (j % 4) * 0.066), H * (0.153 + Math.floor(j / 4) * 0.046), W * 0.061, H * 0.042, v)) }
   const card = (x: number, y: number, w: number, h: number, on: boolean, turn = 1) => { g.save(); g.translate(x, y); g.scale(Math.max(0.08, Math.abs(turn)), 1); g.fillStyle = lin(g, -w / 2, -h / 2, w / 2, h / 2, on ? [[0, mix(club, LOOK.white, 0.16)], [1, mix(club, LOOK.shadow, 0.2)]] : [[0, LOOK.white], [1, LOOK.paperShade]]); rr(g, -w / 2, -h / 2, w, h, w * 0.05); g.fill(); g.restore() }
-  s.plan.forEach((v, j) => card(W * (0.401 + (j % 4) * 0.066), H * (0.153 + Math.floor(j / 4) * 0.046), W * 0.061, H * 0.042, v))
+  holds(g, 'pinch', W * 0.325, H * 0.225, H * 0.3, 1.2, plan, {sleeve: club})
   // what still differs from the plan is felt, not marked; a card the wind took flutters
   s.now.forEach((v, j) => {
     const c = j % 4, r = Math.floor(j / 4), x = W * (0.185 + c * 0.21), y = H * (0.435 + r * 0.155), gust = j === s.gusted ? Math.max(0, 1 - (s.t - s.gustAt) / 0.9) : 0
@@ -105,20 +108,25 @@ function board(g: G, W: number, H: number, y: number): void {
 export const scarfScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Scarf, club = clubOf(ink), kid = s.phase === 'kid', cx = W * SCARF.c.x, cy = H * SCARF.c.y, k = Math.min(1, Math.abs(s.ang) / SCARF.loop)
   place(g, W, H, fx, 0.45)
-  const ny = cy - H * 0.1, stand = closeUp(kid ? 'f-boy' : 'n-me', cx, ny, H * (kid ? 0.28 : 0.3)); sprite(g, kid ? 'f-boy' : 'n-me', stand.x, stand.y, {h: stand.h, tint: LOOK.coat3, melt: kid})
+  const ny = cy - H * 0.13, stand = closeUp(kid ? 'f-boy' : 'n-me', cx, ny, H * (kid ? 0.28 : 0.3)); sprite(g, kid ? 'f-boy' : 'n-me', stand.x, stand.y, {h: stand.h, tint: LOOK.coat3})
   // the light falls off below the knot, so the hands' work is what is lit
   g.fillStyle = lin(g, 0, cy + H * 0.12, 0, H * 0.98, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.55)]]); g.fillRect(0, cy + H * 0.12, W, H)
   const w = W * 0.115, r = W * 0.15, bodyM = bodyAt(kid ? 'f-boy' : 'n-me', stand.x, stand.y, stand.h), wide = bodyM?.shoulderL && bodyM.shoulderR ? Math.min(W * 0.27, Math.abs(bodyM.shoulderL.x - bodyM.shoulderR.x) * 0.36) : W * 0.2
   // round his neck and no wider than it, one end down, the other in his hand
   knit(g, () => { g.beginPath(); g.moveTo(cx - wide, ny + H * 0.012); g.quadraticCurveTo(cx, ny + H * 0.075, cx + wide, ny + H * 0.012) }, w, club)
   knit(g, () => { g.beginPath(); g.moveTo(cx - wide * 0.86, ny + H * 0.02); g.quadraticCurveTo(cx - W * 0.12, cy + H * 0.04, cx - W * 0.07, H * 0.9) }, w, club)
-  const dir = s.ang < 0 ? -1 : 1, a = -Math.PI / 2 + dir * k * TAU
-  if (k < 1) { g.strokeStyle = alpha(LOOK.white, 0.85); g.lineWidth = 9; g.setLineDash([16, 14]); g.beginPath(); g.arc(cx, cy, r * 1.35, a, -Math.PI / 2 + dir * TAU, dir < 0); g.stroke(); g.setLineDash([]) }
-  if (k > 0.02) knit(g, () => { g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, a, dir < 0) }, w * 0.9, club)
+  const edge = Math.min(H * 0.965, stand.y - H * 0.035)
+  const front = () => { if (!kid) board(g, W, H, edge); else { shade(g, 26, -12, 0.55); g.fillStyle = lin(g, 0, edge, 0, H, [[0, LOOK.concrete], [0.12, LOOK.concreteDark], [1, LOOK.night]]); g.fillRect(-20, edge, W + 40, H); noShadow(g); g.fillStyle = LOOK.steelHi; g.fillRect(-20, edge - 6, W + 40, 12) } }
+  // it is on him: the knot under his chin and both ends down, and no mark of the game left on his face (26.12.2026)
+  if (s.done) { if (!kid || s.kid === 'tied') { knit(g, () => { g.beginPath(); g.moveTo(cx - W * 0.03, ny + H * 0.06); g.quadraticCurveTo(cx + W * 0.08, cy + H * 0.02, cx + W * 0.07, H * 0.82) }, w, club); knit(g, () => { g.beginPath(); g.moveTo(cx - W * 0.075, ny + H * 0.062); g.lineTo(cx + W * 0.055, ny + H * 0.07) }, w * 0.95, club) } front(); return }
+  // from below, round, and down again: the hand never starts on his mouth
+  const dir = s.ang < 0 ? -1 : 1, a = Math.PI / 2 + dir * k * TAU, ring = r * 1.18
+  if (k < 1) { g.strokeStyle = alpha(LOOK.white, 0.85); g.lineWidth = 9; g.setLineDash([16, 14]); g.beginPath(); g.arc(cx, cy, ring, a, Math.PI / 2 + dir * TAU, dir < 0); g.stroke(); g.setLineDash([]) }
+  if (k > 0.02) knit(g, () => { g.beginPath(); g.arc(cx, cy, r, Math.PI / 2, a, dir < 0) }, w * 0.9, club)
   if (k >= 1) { knit(g, () => { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + W * 0.06, H * 0.86) }, w, club); chalkArrow(g, W * 0.8, cy + H * 0.17 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 16), W * 0.065, Math.PI / 2, LOOK.white) }
-  else { const x = cx + Math.cos(a) * r * 1.35, y = cy + Math.sin(a) * r * 1.35; beacon(g, x, y, W * 0.05, now, LOOK.white, fx.reduced); disc(g, x, y, W * 0.035, club); g.strokeStyle = LOOK.white; g.lineWidth = 5; g.stroke() }
+  else { const x = cx + Math.cos(a) * ring, y = cy + Math.sin(a) * ring; beacon(g, x, y, W * 0.05, now, LOOK.white, fx.reduced); disc(g, x, y, W * 0.035, club); g.strokeStyle = LOOK.white; g.lineWidth = 5; g.stroke() }
   // the kitchen table he stands behind: nobody is cut off in the air, and the long end lies on it
-  if (!kid) board(g, W, H, Math.min(H * 0.965, stand.y - H * 0.035))
+  front()
   if (kid) { const left = Math.max(0, 1 - s.kidT / SCARF.kidS); g.lineWidth = 14; g.lineCap = 'round'; g.strokeStyle = alpha(LOOK.shadow, 0.5); g.beginPath(); g.moveTo(W * 0.25, H * 0.955); g.lineTo(W * 0.75, H * 0.955); g.stroke(); g.strokeStyle = left < 0.33 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.25, H * 0.955); g.lineTo(W * (0.25 + 0.5 * left), H * 0.955); g.stroke() }
 }}
 
@@ -176,13 +184,13 @@ export const cuffsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   g.strokeStyle = LOOK.paper; g.lineWidth = 19; g.beginPath(); g.moveTo(nx - nw, ny - H * 0.012); g.quadraticCurveTo(nx, ny + H * 0.045, nx + nw, ny - H * 0.012); g.stroke()
   for (const k of [0, 1] as const) {
     // the sleeve hangs past the hand; every turn brings it up his arm
-    const c = cuffAt(s, k), m = k ? 1 : -1, /* his arm is inside it (it stood beside an empty sleeve until 26.12.2026) */ x = nx + m * Math.max(own * 1.36, W * Math.abs(c.x - 0.5)) , y = H * (c.y + 0.1 * (1 - s.rolls[k] / CUFFS.per)), ax = nx + m * sw * 0.8, w = Math.max(W * 0.14, own * 0.62)
-    const sleeve = () => { g.beginPath(); g.moveTo(ax - m * sw * 0.1, sy - H * 0.012); g.quadraticCurveTo(ax + m * sw * 0.3, sy + H * 0.006, ax + m * sw * 0.52, sy + H * 0.075); g.quadraticCurveTo(x + m * w * 0.5, (sy + H * 0.05 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.5, (sy + H * 0.26 + y) / 2, ax - m * sw * 0.08, sy + H * 0.13); g.closePath() }
+    const c = cuffAt(s, k), m = k ? 1 : -1, /* his arm is inside it (it stood beside an empty sleeve until 26.12.2026) */ x = nx + m * Math.max(own * 1.36, W * Math.abs(c.x - 0.5)) , /* rolled to the elbow and still on its sleeve (the last turn left the cuffs beside him in the air) */ y = Math.max(sy + H * 0.2, H * (c.y + 0.1 * (1 - s.rolls[k] / CUFFS.per))), ax = nx + m * sw * 0.8, w = Math.max(W * 0.14, own * 0.62)
+    const sleeve = () => { g.beginPath(); /* from the collar over his own shoulder: his tee stood out past the shirt he is meant to drown in */ g.moveTo(nx + m * nw * 0.96, ny - H * 0.006); g.quadraticCurveTo(nx + m * sw * 1.62, ny - H * 0.006, nx + m * sw * 2.02, ny + H * 0.135); g.quadraticCurveTo(x + m * w * 0.56, (ny + H * 0.13 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.5, (sy + H * 0.26 + y) / 2, ax - m * sw * 0.08, sy + H * 0.13); g.closePath() }
     shade(g, 20, 10, 0.5, -m * 4); sleeve(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); sleeve(); g.clip(); knitted(x - W * 0.2, ny, W * 0.4, H * 0.6)
     g.fillStyle = light(x + m * w * 0.1, w * 0.72); g.fillRect(x - W * 0.3, ny - H * 0.05, W * 0.6, H)
     // the cloth gathers above the cuff, the more he has to spare
     for (let q = 0; q < 3; q++) { const yy = y - H * (0.045 + q * 0.05); soft([x - m * w * 0.5, yy - H * 0.004, x, yy + H * 0.026, x + m * w * 0.44, yy - H * 0.01], 26, 0.32) } g.restore()
-    squashed(g, x, y, s.side === k ? fx.pop : 0, fx.reduced, () => { for (let r = 0; r <= s.rolls[k]; r++) { const yy = y - r * H * 0.017, col = r ? mix(club, LOOK.white, 0.08 + 0.06 * r) : LOOK.paper; shade(g, 8, 5, 0.45); rr(g, x - w * 0.55, yy - H * 0.018, w * 1.1, H * 0.036, H * 0.015); g.fillStyle = lin(g, x - w * 0.55, 0, x + w * 0.55, 0, [[0, mix(col, LOOK.shadow, 0.3)], [0.35, col], [1, mix(col, LOOK.shadow, 0.38)]]); g.fill() } noShadow(g) })
+    squashed(g, x, y, s.side === k ? fx.pop : 0, fx.reduced, () => { for (let r = 0; r <= s.rolls[k]; r++) { const yy = y - r * H * 0.017, col = r ? mix(club, LOOK.white, 0.05 + 0.025 * r) : LOOK.paper; shade(g, 8, 5, 0.45); rr(g, x - w * 0.55, yy - H * 0.018, w * 1.1, H * 0.036, H * 0.015); g.fillStyle = lin(g, x - w * 0.55, 0, x + w * 0.55, 0, [[0, mix(col, LOOK.shadow, 0.3)], [0.35, col], [1, mix(col, LOOK.shadow, 0.38)]]); g.fill() } noShadow(g) })
     if (s.rolls[k] < CUFFS.per) chalkArrow(g, x + m * W * 0.125, y - H * 0.05 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 3 + k)) * 14), W * 0.045, -Math.PI / 2, LOOK.white)
   }
   // the kitchen table he stands behind
@@ -244,6 +252,9 @@ export const crestScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) 
     if (lastShirt(s)) {
       // the last one, held up to the light: he turns the badge the right way up, or it goes in the box as it is
       const k = s.turned ? (fx.reduced ? 1 : ease(s.pt / 0.5)) : 0; g.fillStyle = rad(g, W * 0.5, H * 0.42, 0, W * 0.8, [[0, alpha(LOOK.glowSoft, 0.3)], [1, alpha(LOOK.night, 0.5)]]); g.fillRect(-20, -20, W + 40, H + 40)
+      // on the rail, on its hanger: a shirt with nobody and nothing holding it is not a shirt (26.12.2026)
+      g.fillStyle = lin(g, 0, H * 0.115, 0, H * 0.13, [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.fillRect(-20, H * 0.115, W + 40, 14)
+      g.strokeStyle = LOOK.steelHi; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(W * 0.5 - 16, H * 0.112); g.quadraticCurveTo(W * 0.5 + 4, H * 0.085, W * 0.5 + 14, H * 0.118); g.quadraticCurveTo(W * 0.5 + 12, H * 0.145, W * 0.5, H * 0.16); g.lineTo(W * 0.5, H * 0.24); g.moveTo(W * 0.5, H * 0.24); g.lineTo(W * 0.3, H * 0.32); g.moveTo(W * 0.5, H * 0.24); g.lineTo(W * 0.7, H * 0.32); g.stroke()
       worn(W * 0.5, H * 0.44, W * 0.78, Math.PI * (1 - k), club); if (s.turned === null) beacon(g, W * (0.5 + 0.78 * 0.17), H * 0.44 - W * 0.78 * 0.14, W * 0.1, now, LOOK.white, fx.reduced)
     } else {
       for (const y of [0.3, 0.6]) { g.fillStyle = lin(g, 0, H * (y - 0.1), 0, H * (y - 0.085), [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.fillRect(-20, H * (y - 0.098), W + 40, 11) }

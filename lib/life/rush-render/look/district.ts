@@ -1945,7 +1945,7 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   // the grown-ups' own things on Dad's table (rule life-tarantino-law): two SUNNYs and a pack of MAVRO,
   // on the free side of the board. A child's day has them in the picture and never in his hands
   for (const q of laid) if (q.board) { const ry = (q.ry ?? 0) + Math.PI / 2, c = Math.cos(ry), s = Math.sin(ry), on = (id: 'sunny-bottle' | 'mavro-pack', u: number, v: number, turn: number) =>
-    placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn}, keep)
+    THINGS.tops.push(placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn}, keep))
     on('sunny-bottle', -0.32, -0.12, 0.4); on('sunny-bottle', 0.24, 0.27, -0.7); on('mavro-pack', 0.3, -0.24, 0.5) }
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
   // canvas in the beach's own colours: faded red, blue and cream, never yellow

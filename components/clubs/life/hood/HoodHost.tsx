@@ -3202,7 +3202,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   objRef.current = active ? objective : null
   // GUIDANCE: what each guide event does (guide.ts). Never a card: a line in the world's voice, the call of the one who has something for him
   guideEv.current = (e: GuideEv) => {
-    if (shellRef.current.screen !== 'playing') return
+    // (nor over a game in his hands: the tip read as a ghost behind its end card, 26.12.2026)
+    if (shellRef.current.screen !== 'playing' || actOpen.current) return
     const pl = playRef.current, f = pl.plan ? null : focusOf(pl), who = f ? namesRef.current[f.giver] ?? hoodWord(`hood.who.${f.giver}`) : null
     // (the first morning has its own call from the step: never a second one over it)
     if (e.k === 'call') { if (who && pl.state.done.length > 0) showBanner('minor', w('guide.call', {who})); return }

@@ -98,7 +98,7 @@ registerAct<Fare>({
     place(g, W, H, fx, 0.4); g.fillStyle = lin(g, 0, 0, 0, Y(0.34), [[0, alpha(LOOK.night, 0.1)], [1, alpha(LOOK.night, 0.55)]]); g.fillRect(0, 0, W, Y(0.36))
     g.save(); g.translate(shake, 0)
     shade(g, 20 * u, 0, 0.6); g.fillStyle = LOOK.bakelite; g.fillRect(X(0.905), -H, X(0.045), Y(1.4)); g.fillRect(-W, -Y(0.075), W * 3, 30 * u); noShadow(g)
-    sprite(g, 'f-big', X(0.23), Y(0.5), {h: Y(0.62), tint: LOOK.coat1})
+    /* his whole face: the top of the picture ran through his eyes */ sprite(g, 'f-big', X(0.23), Y(0.44), {h: Y(0.41), tint: LOOK.coat1})
     g.lineCap = 'round'; g.strokeStyle = LOOK.bakelite; g.lineWidth = 26 * u; shade(g, 16 * u, 8 * u, 0.6); g.beginPath(); g.ellipse(X(0.23), Y(0.4), X(0.23), Y(0.075), 0, 0, Math.PI * 2); g.stroke(); noShadow(g); g.strokeStyle = alpha(LOOK.white, 0.16); g.lineWidth = 5 * u; g.beginPath(); g.ellipse(X(0.23), Y(0.392), X(0.23), Y(0.075), 0, Math.PI * 1.05, Math.PI * 1.9); g.stroke()
     // the desk: steel worn by a million coins
     shade(g, 24 * u, -8 * u, 0.55); g.fillStyle = lin(g, 0, Y(0.38), 0, H, [[0, LOOK.steel], [0.06, LOOK.steelDark], [1, LOOK.night]]); g.fillRect(0, Y(0.38), W, H - Y(0.38)); noShadow(g); texture(g, '/life/rush/tex/concrete-albedo.webp', 0, Y(0.38), W, H - Y(0.38), 0.45, 'soft-light')

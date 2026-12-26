@@ -10,7 +10,7 @@ import {COINS, onSill} from '../acts'
 import type {Fx, Ink} from '../registry'
 import {clubOf, place, shirt} from './ground'
 import {LOOK} from './look'
-import {texture, alpha, beacon, coin, disc, grain, hash, lin, noShadow, rad, rr, shade, TAU, vignette, wood, type G} from './paint'
+import {texture, alpha, beacon, coin, disc, grain, hash, lin, mix, noShadow, rad, rr, shade, TAU, vignette, wood, type G} from './paint'
 
 /** where he counts at a table and not at a shop's window */
 const INSIDE: ReadonlySet<string> = new Set(['home', 'flat', 'school', 'office', 'cafe', 'workshop', 'hall'])
@@ -39,7 +39,7 @@ export const coinsScene = {
     g.fillStyle = lin(g, 0, wy + 20 * u, 0, H * 0.62, [[0, alpha(LOOK.glowSoft, 0.4)], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, wy + 20 * u, W, H * 0.5) }
     // ── the tin: a round biscuit tin, open, its lid half under it ──
     const tx = W * 0.5, ty = H * 0.34, tr = W * 0.42
-    disc(g, tx + tr * 0.55, ty + tr * 0.3, tr * 0.8, LOOK.stampRed)
+    disc(g, tx + tr * 0.55, ty + tr * 0.3, tr * 0.8, mix(clubOf(ink), LOOK.shadow, 0.2))
     g.strokeStyle = alpha(LOOK.paper, 0.4); g.lineWidth = 6 * u; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(tx + tr * 0.55, ty + tr * 0.3, tr * (0.3 + k * 0.18), 0, TAU); g.stroke() }
     shade(g, 30 * u, 18 * u, 0.7); disc(g, tx, ty, tr, LOOK.chromeDark); noShadow(g)
     disc(g, tx, ty, tr * 0.96, rad(g, tx - tr * 0.3, ty - tr * 0.4, tr * 0.1, tr, [[0, LOOK.chrome], [1, LOOK.chromeDark]]))

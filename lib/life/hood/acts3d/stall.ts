@@ -156,5 +156,5 @@ export const STALL_DEF: Act3dDef<StallS> = {
   cast: s => { const u = manU(s); return [...s.buyers.map(b => buyerActor(s, b)), {who: 'mate', at: {u: -1.42, y: 0, v: 0.62}, face: -0.9, pose: {speed: 0, mood: s.man && !s.shut ? 'worried' : 'smile', gesture: s.man && !s.shut ? 'point' : null}},
     ...(u !== null ? [{who: 'guard:1', at: {u, y: 0, v: STALL.manV}, face: -Math.PI / 2 - (Math.abs(u) < 1.6 ? 0.7 * (1 - Math.abs(u) / 1.6) : 0), pose: {speed: Math.abs(u) < STALL.sees ? 1.1 : 1.5, mood: 'neutral' as const}}] : [])] },
   // his own eyes, a little higher: his hands on the board, their faces over it
-  cam: (s, aspect) => { const tall = aspect < 1, end = s.endT >= 0; return end ? {at: {u: 0.75, y: 1.75, v: 2.3}, look: {u: -0.05, y: 1.2, v: 0.2}, fov: tall ? 50 : 36, rate: 3} : {at: {u: 0, y: 2.22, v: 0}, look: {u: 0, y: tall ? 1.03 : 1.2, v: 1.72}, fov: tall ? 74 : 52, rate: 5} },
+  cam: (s, aspect) => { const tall = aspect < 1, end = s.endT >= 0; return end ? {at: {u: 0.75, y: 1.75, v: 2.3}, look: {u: -0.05, y: 1.2, v: 0.2}, fov: tall ? 50 : 36, rate: 3} : {at: {u: 0, y: 2.22, /* over his brow: his own hair lay in the money tray (26.12.2026) */ v: 0.1}, look: {u: 0, y: tall ? 0.94 : 1.14, v: 1.82}, fov: tall ? 74 : 52, rate: 5} },
 }

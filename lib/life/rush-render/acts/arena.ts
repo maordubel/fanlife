@@ -293,7 +293,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       void loadSet('court').then(g => { const x = g && painted(g, {...TOWN, track: '#908c87', line: INK.chalk}, GAIN.evening); if (!x) return; slab = mk(keep(x), film.stone, 'acts3d-slab', kick); slab.position.y = -0.18; court.visible = false })
     }
     if (k === 'run') {
-      put1('street/bin-old', (g, m) => { things.bin.geometry = g; things.bin.material = lift1(m) }); put1('street/bench-old', (g, m) => { things.bench.geometry = g; things.bench.material = lift1(m) }); put1('street/crates-fruit', (g, m) => { things.pram.geometry = g; things.pram.material = lift1(m) })
+      put1('street/bin-old', (g, m) => { things.bin.geometry = g; things.bin.material = lift1(m) }); /* a scooter left across the lane: four park benches stood in the middle of a road (26.12.2026) */ put1('street/scooter', (g, m) => { things.bench.geometry = keep(g.clone().rotateY(Math.PI / 2 - 0.25)); things.bench.material = lift1(m) }); put1('street/crates-fruit', (g, m) => { things.pram.geometry = g; things.pram.material = lift1(m) })
       put1('street/bus-stop-old', (g, m) => { stop.geometry = g; stop.material = m; realStop = true })
       const b = busOf(o.year()); if (b) put1('vehicles/' + b.id, (g, m) => { bus.geometry = g; bus.material = m; realBus = true; trim.visible = false }, INK.chalk)
     }
@@ -472,7 +472,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
   const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0)
   /** whose hands have changed places in this act (handed.ts): what is held goes along */
-  const other = new Set<string>(), OTHER = {l: 'r', r: 'l', wl: 'wr', wr: 'wl', h: 'h'} as const
+  const other = new Set<string>(), OTHER = {l: 'r', r: 'l', wl: 'wr', wr: 'wl', kl: 'kr', kr: 'kl', h: 'h'} as const
   const worldPose = (p: ArenaPose, f: ArenaFrame, turned: boolean): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
     return {palm: true, speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), ...(p.flat ? {flat: turned && p.flat !== true && p.flat !== 'under' ? (p.flat === 'r' ? 'l' as const : 'r' as const) : p.flat} : {}), ...(p.joins ? {joins: turned ? {...p.joins, hand: p.joins.hand === 'r' ? 'l' as const : 'r' as const} : p.joins} : {}), reach: reach(turned ? p.reachL : p.reachR), reachL: reach(turned ? p.reachR : p.reachL), gaze: true, ...(f.last ? {awake: true} : {})}

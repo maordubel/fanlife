@@ -82,8 +82,8 @@ export function drawHush(o: PictureKit): ActPicture {
       rod(0.075, 0.05, 0.46, TABLE + 0.026, 0.52, LOOK.copper, 'steel'), rod(0.017, 0.045, 0.45, TABLE + 0.072, 0.51, TOWN.paper, 'cloth'), rod(0.017, 0.045, 0.495, TABLE + 0.072, 0.53, TOWN.dark, 'cloth')), film.paint, 'bread', g)
     const ball = mk(o.ball.geometry, o.ball.material as THREE.Material, 'ball', g), steam = inst(gPlane, steamMap, 7, 'steam', g)
     // the knee: skin where the cloth is not, and the threads round it
-    const knee = mk(built(shape(new THREE.CircleGeometry(0.026, 7).scale(1.15, 0.9, 1).rotateZ(0.3), 0, 0, 0.002, '#7e4a3b', 'cloth'), shape(new THREE.CircleGeometry(0.011, 6).scale(1.5, 0.8, 1), 0.004, -0.002, 0.004, '#6a2620', 'cloth'), ...Array.from({length: 9}, (_, i) => shape(new THREE.PlaneGeometry(0.0022, 0.012 + 0.012 * wob(i)).rotateZ(i * 0.7 + wob(i + 3)), 0.029 * Math.sin(i * 0.7), 0.023 * Math.cos(i * 0.7), 0.005, '#c9c4b8', 'cloth'))), film.paint, 'torn-knee', g)
-    knee.position.set(-0.12, 0.36, 0.1); knee.castShadow = false
+    const knee = mk(built(shape(new THREE.CircleGeometry(0.026, 7).scale(1.15, 0.9, 1).rotateZ(0.3), 0, 0, 0.002, '#7e4a3b', 'cloth'), shape(new THREE.CircleGeometry(0.011, 6).scale(1.5, 0.8, 1), 0.004, -0.002, 0.004, '#8d5848', 'cloth'), ...Array.from({length: 9}, (_, i) => shape(new THREE.PlaneGeometry(0.0022, 0.012 + 0.012 * wob(i)).rotateZ(i * 0.7 + wob(i + 3)), 0.029 * Math.sin(i * 0.7), 0.023 * Math.cos(i * 0.7), 0.005, '#c9c4b8', 'cloth'))), film.paint, 'torn-knee', g)
+    knee.position.set(-0.12, 0.36, 0.1); knee.castShadow = false; g.userData.knee = knee
     const sky = lit(new THREE.PlaneGeometry(0.72, 0.8).translate(1.2, 1.65, -1.395), '#c98a68', 'window', g); sky.castShadow = false
     const thread = mk(built(shape(new THREE.CylinderGeometry(0.0025, 0.0025, 1, 5).translate(0, 0.5, 0), 0, 0, 0, TOWN.paper, 'cloth')), film.paint, 'thread', g)
     return {g, draw(s, f) {
@@ -227,6 +227,9 @@ export function drawHush(o: PictureKit): ActPicture {
       const s = f.scene; if (s.k !== 'hush') return
       if (held?.userData.held && grip('hero', 'r', a3, x3)) { held.parent!.worldToLocal(a3); held.position.set(a3.x, a3.y + 0.02, a3.z + 0.012) }
       if (fist && grip('hero', 'r', a3, x3)) { fist.parent!.worldToLocal(a3); fist.position.set(a3.x, a3.y + 0.025, a3.z) }
+      // the tear is on his own knee, the one nearer to her (it hung in the air beside the leg of a taller boy, 26.12.2026)
+      const torn = s.v === 'kitchen' ? sets.kitchen?.g.userData.knee as THREE.Object3D | undefined : undefined
+      if (torn && grip('hero', 'kl', a3, x3)) { torn.parent!.worldToLocal(a3); torn.position.copy(a3); torn.lookAt(torn.getWorldPosition(new THREE.Vector3()).add(x3)) }
       if (wrist) { wrist.visible = grip('mate', 'wr', a3, x3); if (wrist.visible) { x3.add(a3); wrist.position.copy(wrist.parent!.worldToLocal(a3)); wrist.lookAt(x3) } }
     },
   }

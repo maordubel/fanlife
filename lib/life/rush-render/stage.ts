@@ -293,7 +293,7 @@ const PAPER_FOLK: Readonly<Record<Exclude<import('../hood/acts/people').StillWho
   big: {is: {heavy: true}, cut: 'tee', long: false, pants: '#343a42', tone: 2, hair: 0, height: 1.83, seed: 302, beard: true},
   old: {is: {grey: true}, cut: 'cardigan', long: true, legs: 'jeans', pants: '#4a453e', tone: 0, hair: 2, height: 1.72, seed: 303, glasses: true},
   gran: {is: {female: true, grey: true}, cut: 'cardigan', long: true, pants: '#3a3d47', tone: 1, hair: 2, height: 1.6, seed: 304},
-  mum: {is: {female: true, pick: 0}, cut: 'tee', long: false, pants: '#2f3a52', tone: 1, hair: 3, height: 1.66, seed: 305, hair2: true},
+  mum: {is: {female: true, pick: 0}, cut: 'tee', long: false, pants: '#2f3a52', tone: 1, hair: 3, height: 1.66, seed: 305},
   girl: {is: {child: true, female: true}, cut: 'tee', long: false, pants: '#3a4a66', tone: 1, hair: 3, height: 1.32, seed: 306},
   boy: {is: {child: true, pick: 0}, cut: 'tee', long: false, pants: '#33415a', tone: 2, hair: 1, height: 1.36, seed: 307},
   teen: {is: {teen: true}, cut: 'hoodie', long: true, pants: '#2b2f38', tone: 1, hair: 0, height: 1.7, seed: 308},
@@ -2137,7 +2137,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       staged = an ? (x, z) => onStage(k, toLocal(an, {x, z})) : null
       for (const r of rolled) r.rotation.z = 0
       rolled.clear()
-      for (const f of [districtDress?.fleet, laneFleet || null, districtDress?.things]) f?.field.clear(staged) }
+      for (const f of [districtDress?.fleet, laneFleet || null, districtDress?.things]) f?.field.clear(staged)
+      for (const x of districtDress?.things?.tops ?? []) x.visible = !staged?.(x.position.x, x.position.z) }
     const room = view.hall
     // Pause on S2's rear landing for the supporter view. Movement gives control straight back.
     const hallPlan = level.hood?.hall

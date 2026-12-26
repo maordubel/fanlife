@@ -108,7 +108,7 @@ export const aerialStars = (s: AerialS): Stars => capped(s, (s.phase === 'goal' 
 function hero(s: AerialS): ArenaActor {
   const f = fist(s), up = s.phase === 'goal' && s.pt > 0.25, out = s.phase === 'street' && s.pt > 0.9
   const pose: ArenaPose & {lookY?: number} = {speed: 0, grip: 0.95, reachR: f, lean: 0.03, lookDown: -0.32 - 0.12 * s.y, lookY: -0.25 * s.x, effort: clamp(0.35 + 0.5 * s.arm), mood: s.phase === 'name' ? 'worried' : s.sig > 0.8 ? 'smile' : 'neutral'}
-  if (up || out) { pose.mood = 'laugh'; pose.celebrate = up; pose.lookDown = 0.18; pose.lookY = 0.5; if (up) /* the wire stays in his fist, over everybody (it stood in the air beside him, 25.12.2026) */ pose.reachR = {u: f.u + 0.06, y: f.y + 0.05 + 0.03 * Math.sin(s.pt * 9), v: f.v} }
+  if (up || out) { pose.mood = 'laugh'; pose.celebrate = up; pose.lookDown = 0.18; pose.lookY = 0.5; if (up) /* the wire stays in his fist, over everybody (it stood in the air beside him, 25.12.2026) */ pose.reachR = {/* out beside him and up, wherever he found the voice: the wire stood across his own face (26.12.2026) */ u: lerp(f.u, BOY.u - 0.34, smooth(s.pt / 0.6)), y: lerp(f.y, 1.86, smooth(s.pt / 0.6)) + 0.03 * Math.sin(s.pt * 9), v: f.v} }
   return {at: BOY, face: up || out ? 0.55 * -1 : 0.12 * s.x, pose}
 }
 /** Dad with his ear on the set, and the one hand that says where: the coach's line without a word on it */

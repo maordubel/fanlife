@@ -19,6 +19,7 @@ import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {loadProp, type PropId} from '../look/props'
 import {TOWN, type Finish} from './film'
 import type {ActPicture, PictureKit} from './plugs'
+import {redHeld} from '../human/coat'
 import {loadSet, painted, WAIT, type SetId} from './set'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
@@ -68,7 +69,7 @@ reflectedLight.indirectDiffuse *= 0.2; reflectedLight.indirectSpecular *= 0.25;`
 }
 
 export function drawPanes(o: PictureKit): ActPicture {
-  const {bench, keep, lite, cA, cB, chalk, dark} = o, {mk, inst, more, clear, sent, part, built, pick} = bench, group = bench.group('acts3d-panes')
+  const {bench, keep, lite, cB, chalk, dark} = o, /* under a warm lamp a bright red is an orange, and that is another club's (26.12.2026) */ cA = '#' + redHeld(new THREE.Color(o.cA)).getHexString(), {mk, inst, more, clear, sent, part, built, pick} = bench, group = bench.group('acts3d-panes')
 
   /* ─── the light ─── */
   const light = {uPaneO: {value: new THREE.Vector3()}, uPaneEdge: {value: new Array<number>(LAMPS + 1).fill(0)}, uPaneAt: {value: Array.from({length: LAMPS}, () => new THREE.Vector3())}, uPaneLamp: {value: Array.from({length: LAMPS}, () => new THREE.Vector4())}, uPaneNight: {value: new THREE.Color('#465377')}}
@@ -147,7 +148,7 @@ export function drawPanes(o: PictureKit): ActPicture {
       bits: [cy(0.004, 0.004, WIDE, 0, 2.3, B - 0.5, TOWN.paper, 'cloth', 'u'), rb(1.5, 0.05, 0.3, 0, 1.5, B - 0.16, TOWN.wood, 'wood'), ...Array.from({length: 7}, (_, i) => cy(0.055, 0.055, 0.17, -0.62 + i * 0.2, 1.61, B - 0.17, [cA, dark, cB, '#5d636c', cA, '#7a2a22', dark][i]!, 'plain'))],
       sets: [['press', {u: 0, y: 0.92 * 0.62, v: F + 0.62, s: [0.42, 0.62, 0.42]}, {paper: '#efe9dc', wood: '#8a6d4d'}]], props: [['caged-lamp', {u: 0.1, y: 2.3, v: 1.0, s: 0.75}], ['box', {u: 0.72, v: 2.1, yaw: 0.3}]]}),
     // a small light left on, because he asked
-    bed: () => ({wall: '#5f7196', dado: '#4a5a7c', floor: '#77604f', as: 'plaster', under: 'wood', lamp: {u: 0.7, y: 1.02, v: 1.45, c: '#ff9f66', k: 3, amb: 0.2},
+    bed: () => ({wall: '#5f7196', dado: '#4a5a7c', floor: '#77604f', as: 'plaster', under: 'wood', lamp: {u: 0.7, y: 1.02, v: 1.45, c: '#ffb89c', k: 3, amb: 0.2},
       bits: [...windowAt(-0.38, 1.95, 0.66, 0.74), ...Array.from({length: 11}, (_, i) => part(new THREE.CircleGeometry(0.014 + 0.01 * wob(i), 5).rotateY(Math.PI).translate(0.75 - 1.5 * wob(i * 3), 2.4 + 0.5 * wob(i * 7), B - 0.012), '#cfe0dc', 'glow')), rb(0.86, 0.12, 0.6, 0.05, 0.62, 1.98, TOWN.paper, 'cloth', 0.05), part(new THREE.CapsuleGeometry(0.11, 0.22, 6, 12).rotateZ(Math.PI / 2).scale(1, 0.75, 1.3).translate(-0.34, 0.7, 2.0), '#dfe3ea', 'cloth'), ball(0.11, -0.7, 0.11, 1.35, chalk, [1, 1, 1], 'plain'), rb(1.0, 0.012, 0.6, 0, 0.006, F + 0.55, '#7a3b36', 'cloth', 0.005), rb(0.12, 0.62, 0.04, -0.95, 1.4, B - 0.05, cA, 'cloth', 0.015)],
       props: [['day-bed', {u: 0, v: 2.0, yaw: Math.PI, s: [0.78, 0.86, 0.9]}], ['nightstand', {u: 0.82, v: 2.05, yaw: Math.PI, s: 0.8}], ['desk-lamp', {u: 0.78, y: 0.5, v: 2.0, yaw: 2.6, s: 0.6}]]}),
     // five shirts on five hooks, and whoever wears them
@@ -263,7 +264,7 @@ export function drawPanes(o: PictureKit): ActPicture {
   const palm = new THREE.Vector3(), axis = new THREE.Vector3(), other = new THREE.Vector3()
 
   let asked: Promise<unknown> | null = null, now: House | null = null
-  function need(): Promise<unknown> { return asked ??= bench.dress(folk).then(() => { for (const im of [...folk.step, ...folk.up]) if (im.userData.in && !im.userData.pane) { for (const m of [im.material].flat()) litBy(m, -1); im.userData.pane = true } }) }
+  function need(): Promise<unknown> { return asked ??= bench.dress(folk).then(() => { for (const im of [...folk.step, ...folk.up]) if (im.userData.in && !im.userData.pane) { for (const m of [im.material].flat()) { litBy(m, -1); /* they are painted bright for a far stand; under a lamp an arm away a face burnt out (26.12.2026) */ if (m instanceof THREE.MeshStandardMaterial) m.color.multiplyScalar(0.62) } im.userData.pane = true } }) }
   /** the sofa he and his friend have between them: a thing of its own, because it is what moves */
   function wantCouch(): void { if (couchAsked) return; couchAsked = true; waits.push(loadProp('sofa').then(x => { if (x) stand(x, {u: 0, v: 0, yaw: Math.PI, s: [0.66, 0.78, 0.78]}, -1, couch) })) }
 

@@ -24,7 +24,7 @@ export const findScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   place(g, W, H, fx, 0.55, LOOK.concreteDark)
   type One = {x: number; y: number; id: SpriteId; tint?: string; k: number; him?: boolean}
   const all: One[] = s.others.map((p, k) => ({...p, ...crowdFace(k), k})), waves = s.wave > 0 || s.found
-  s.decoys.forEach((p, k) => all.push({...p, id: k % 2 ? 'cap-man' : 'cap-teen', tint: club, k: k + 90}))
+  s.decoys.forEach((p, k) => all.push({...p, id: k % 2 ? 'f-man' : 'f-teen', /* the club's shirt and no scarf: the caps sat over their eyes like bowls (26.12.2026) */ tint: club, k: k + 90}))
   all.push({...s.who, id: waves ? 'friend-up' : 'friend', tint: club, k: 3, him: true})
   for (const y of CROWD.rows) {
     const near = (y - 0.2) / 0.55, m = W * (0.215 + 0.075 * near), base = H * y + m * 0.5
@@ -107,13 +107,14 @@ export const lostScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   place(g, W, H, fx, 0.6, LOOK.concreteDark)
   for (const k of SPOTS) {
     const p = LOST.at[k], x = W * p.x, y = H * p.y, w = W * 0.42, h = H * 0.235, hit = s.pick === k
+    // found: he comes up behind the sign that says where he was
+    if (hit && k === s.truth) sprite(g, 'u-boy', x, y - h * 0.34, {h: h * 0.8, tint: club})
     g.save(); g.translate(x, y); if (hit) g.scale(1.05, 1.05)
-    g.lineWidth = 6; g.strokeStyle = LOOK.steelDark; for (const m of [-1, 1]) { g.beginPath(); g.moveTo(m * w * 0.3, -h / 2); g.lineTo(m * w * 0.3, -h * 0.72); g.stroke() }
+    /* on their rods from the roof, all the way up */ g.lineWidth = 6; g.strokeStyle = LOOK.steelDark; for (const m of [-1, 1]) { g.beginPath(); g.moveTo(m * w * 0.3, -h / 2); g.lineTo(m * w * 0.3, p.y < 0.5 ? -y : -h * 0.86); g.stroke() }
     shade(g, 22, 10, 0.6); rr(g, -w / 2, -h / 2, w, h, 14); g.fillStyle = club; g.fill(); noShadow(g)
     g.fillStyle = lin(g, -w / 2, -h / 2, w / 2, h / 2, [[0, alpha(LOOK.white, 0.28)], [0.4, alpha(LOOK.white, 0)], [1, alpha(LOOK.shadow, 0.35)]]); g.fill()
     rr(g, -w / 2 + 9, -h / 2 + 9, w - 18, h - 18, 8); g.strokeStyle = LOOK.paper; g.lineWidth = 4; g.stroke()
     spotSign(g, k, 0, -h * 0.13, h * 0.2, LOOK.paper); lettering(g, bw('hood.board.spot.' + k), 0, h * 0.31, h * 0.17, LOOK.paper, w * 0.84); g.restore()
-    if (hit && k === s.truth) sprite(g, 'u-boy', x, y + h * 0.5, {h: h * 0.95, tint: club, melt: true})
   }
   g.fillStyle = lin(g, 0, H * 0.76, 0, H, [[0, alpha(LOOK.night, 0)], [0.2, LOOK.night]]); g.fillRect(-20, H * 0.76, W + 40, H * 0.26)
   ;([['f-old', s.a, LOOK.coat4], ['f-mum', s.b, LOOK.coat1]] as const).forEach(([who, list, tint], k) => {
@@ -240,9 +241,11 @@ export const paceScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     foot(g, x, my, W * 0.18, 0.6); sprite(g, `b-me${mine}` as SpriteId, x, my, {m: m * (1 - s.gap * 0.25), tint: club}); vignette(g, W, H, 0.45); return
   }
   place(g, W, H, fx, 0.6); g.fillStyle = rad(g, W * 0.5, H * 0.45, 0, W * 0.7, [[0, alpha(LOOK.foilHi, 0.3)], [1, alpha(LOOK.foilHi, 0)]]); g.fillRect(0, 0, W, H)
-  const y = H * (s.out ? 0.5 : 0.98); prop(g, 'propPhone2020', W * 0.5, y, H * 0.78)
+  const y = H * (s.out ? 0.5 : 0.98), hand = (what: () => void) => holds(g, 'pinch', W * 0.7, y + H * 0.3, H * 0.42, -0.35, what, {sleeve: club, flip: true})
+  if (!s.out) hand(() => { prop(g, 'propPhone2020', W * 0.5, y, H * 0.78) })
   if (!s.out) { chalkArrow(g, W * 0.5, H * 0.42 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 16), W * 0.07, -Math.PI / 2, LOOK.paper); return }
-  sprite(g, 'f-dad', W * 0.5, H * 0.52, {h: H * 0.27, tint: LOOK.coat4, melt: true})
+  // in his own hand: the phone hung over the road (26.12.2026)
+  hand(() => { prop(g, 'propPhone2020', W * 0.5, y, H * 0.78); sprite(g, 'f-dad', W * 0.5, H * 0.52, {h: H * 0.27, tint: LOOK.coat4, melt: true}) })
   beacon(g, W * PACE.call.x, H * PACE.call.y, W * 0.085, now, LOOK.white, fx.reduced); disc(g, W * PACE.call.x, H * PACE.call.y, W * 0.08, club)
   g.save(); g.translate(W * PACE.call.x, H * PACE.call.y); g.rotate(-0.8); g.strokeStyle = LOOK.white; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.arc(0, -W * 0.03, W * 0.04, 0.5, Math.PI - 0.5); g.stroke(); g.restore()
 }}
@@ -258,7 +261,10 @@ export const drumScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
       for (let c = 0; c < 3; c++) {
         const i = r * 9 + k * 3 + c, up = hash(i * 7) < 0.25 + 0.75 * with3, off = (hash(i * 3) - 0.5) * (1 - x.coh) * 2 + x.err
         const hop = fx.reduced || !up ? 0 : Math.max(0, Math.cos((ph + off) * TAU)) * W * 0.022
-        sprite(g, (up ? FACES[i % 5]!.replace('f-', 'u-') : FACES[i % 5]!) as SpriteId, cx + (c - 1) * W * 0.088, y - hop, {m, tint: hash(i) < 0.3 + 0.7 * with3 ? club : COATS[i % 6]!, alpha: on ? 1 : 0.62})
+        const who = (up ? FACES[i % 5]!.replace('f-', 'u-') : FACES[i % 5]!) as SpriteId, px = cx + (c - 1) * W * 0.088
+        sprite(g, who, px, y - hop, {m, tint: hash(i) < 0.3 + 0.7 * with3 ? club : COATS[i % 6]!})
+        // a block he does not face is in the shade, never a block of glass (the seats showed through them, 26.12.2026)
+        if (!on) sprite(g, who, px, y - hop, {m, dark: LOOK.night, alpha: 0.4})
       }
     })
     tread(g, W, y - 2, H * 0.03, 0.3 + r * 0.16)

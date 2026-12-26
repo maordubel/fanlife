@@ -76,7 +76,7 @@ registerVariant<GiveNote>({
     if (!s.out && s.held) { const near = apart(s.p, NOTE.hand) <= NOTE.r; g.strokeStyle = alpha(LOOK.paper, near ? 0 : 0.6); g.lineWidth = 5 * u; g.setLineDash([14, 12]); g.beginPath(); g.arc(X(NOTE.hand.x), Y(NOTE.hand.y), X(0.13), 0, TAU); g.stroke(); g.setLineDash([]); if (near || s.chest > 0) holding(g, X(s.p.x), Y(s.p.y), X(0.17), near ? s.hand : s.chest / NOTE.chestS, LOOK.white) }
     if (!s.held && !s.out) beacon(g, X(s.p.x), Y(s.p.y), X(0.13), now, LOOK.white, still)
     const ex = X(s.p.x), ey = Y(s.p.y + (given ? 0.3 * take : s.out ? 0.05 : 0)); holds(g, 'pinch', ex - 52 * u, ey + 62 * u, Y(0.4), 0.42, () => envelope(g, ex, ey, u, s.held ? 1.06 : 1, given ? 1 : 0.6), {sleeve: LOOK.coat1, flip: true})
-    if (given) { const nx = X(0.5 + 0.03 * take), ny = Y(0.47 - 0.06 * take); paper(g, nx, ny, 150 * u, 190 * u, {rot: 0.06, lift: 0.5}); g.save(); g.translate(nx, ny); g.rotate(0.06); scribble(g, -55 * u, -70 * u, 110 * u, 6, 25 * u, LOOK.inkBlue, 4); g.restore() }
+    if (given) { /* on his open palm, not over his wrist */ const nx = X(0.49 - 0.03 * take), ny = Y(0.5 - 0.005 * take); paper(g, nx, ny, 130 * u, 165 * u, {rot: 0.06, lift: 0.5}); g.save(); g.translate(nx, ny); g.rotate(0.06); scribble(g, -48 * u, -60 * u, 96 * u, 6, 21 * u, LOOK.inkBlue, 4); g.restore() }
     vignette(g, W, H, 0.42); grain(g, W, H, 0.03)
   },
 })

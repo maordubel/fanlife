@@ -17,7 +17,7 @@ import {YES, jobX} from '../last'
 import type {Column, Desk, Pull} from '../paths'
 import {COLUMN, PULL} from '../paths'
 import type {Fx, Ink} from '../registry'
-import {clubOf, COATS, FACES, place} from './ground'
+import {clubOf, COATS, FACES, place, photo} from './ground'
 import {LOOK} from './look'
 import {sprite} from './sprites'
 import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rr, shade, tabletop, TAU, verdictMark, vignette, wood, type G} from './paint'
@@ -43,7 +43,7 @@ export const yesScene = {
       const near = s.held !== null && s.at && Math.hypot(s.at.x - jobX(i), s.at.y - YES.personY) < 0.12
       if (near) { g.fillStyle = alpha(ink.accent, 0.2); disc(g, x, y, 100 * u, alpha(ink.accent, 0.18)) }
       const no = s.asked[i] && !job
-      sprite(g, (['f-man', 'f-mum', 'f-old'] as const)[i]!, x, y + 74 * u, {h: 224 * u, tint: job ? clubOf(ink) : COATS[i * 2]!, melt: true, alpha: no ? 0.55 : 1})
+      /* their pictures beside their diaries: half a body stood out of the table top (26.12.2026) */ g.save(); if (no) g.globalAlpha = 0.6; photo(g, (['f-man', 'f-mum', 'f-old'] as const)[i]!, x, y - 26 * u, 150 * u, {rot: (i - 1) * 0.03, tint: job ? clubOf(ink) : COATS[i * 2]!}); g.restore()
       if (no) verdictMark(g, x + 50 * u, y - 20 * u, 34 * u, false, LOOK.stampRed)
       paper(g, x, y + 92 * u, 176 * u, 70 * u, {color: mix(LOOK.paper, LOOK.glowSoft, 0.15)})
       week(g, x, y + 76 * u, 32 * u, s.free[i]!, job ? job.night : null, LOOK.inkBlue, u)

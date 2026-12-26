@@ -11,7 +11,7 @@ import {seeded, type ActCue, type Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {paintedWord} from '../variant-words'
 import {closing, lettering, place} from './ground'
-import {clamp, ease, end, flags, fresh, outro, over, type Played} from './kit'
+import {clamp, ease, end, flags, fresh, holds, outro, over, type Played} from './kit'
 import {LOOK} from './look'
 import {sprite} from './sprites'
 import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rad, rr, shade, TAU, texture, vignette, type G} from './paint'
@@ -100,12 +100,14 @@ registerVariant<BusWords>({
     // the back of a cigarette-paper of a page on his knee: the verse, in his own order. At the end it is the whole picture
     const grow = s.out && s.out !== 'scraps' ? ease(k) : 0, cy = Y(LINES.sheet + 0.05 - 0.3 * grow), ph = Y(0.3 + 0.24 * grow), pw = X(0.8 + 0.06 * grow), gap = ph * 0.2
     if (grow) { g.fillStyle = alpha(LOOK.night, 0.6 * grow); g.fillRect(0, 0, W, H) }
-    paper(g, X(0.5), cy, pw, ph, {rot: -0.015, lift: 0.3 + grow}); g.save(); g.translate(X(0.5), cy); g.rotate(-0.015)
+    // on his knee it lies; lifted to be read, it is in his hand (it rose over the picture by itself, 26.12.2026)
+    const sheet = () => { paper(g, X(0.5), cy, pw, ph, {rot: -0.015, lift: 0.3 + grow}); g.save(); g.translate(X(0.5), cy); g.rotate(-0.015)
     for (let i = 0; i < LINES.need; i++) {
       const y = -ph * 0.29 + i * gap, w = s.verse[i]; g.strokeStyle = alpha(LOOK.inkBlue, 0.28); g.lineWidth = 2; g.beginPath(); g.moveTo(-pw * 0.42, y + gap * 0.42); g.lineTo(pw * 0.42, y + gap * 0.42); g.stroke()
       if (w) lettering(g, paintedWord(`story.act.encore-beat.words.w.${w}`), 0, y, gap * 0.68, w === HIM ? LOOK.stampRed : LOOK.inkBlue, pw * 0.84)
     }
-    g.restore()
+    g.restore() }
+    if (grow) holds(g, 'pinch', X(0.5) + pw * 0.47 + X(0.6 * (1 - grow)), cy + ph * 0.4, Y(0.34), -0.95, sheet, {sleeve: LOOK.coat3}); else sheet()
     vignette(g, W, H, 0.42); grain(g, W, H, 0.03)
   },
 })

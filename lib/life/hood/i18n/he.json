@@ -464,7 +464,7 @@
 "guide.now.who.near": "ל{who} יש משהו בשבילך · {m} מ׳",
 "guide.tip.place": "מישהו אמר {place}.",
 "guide.tip.way": "איבדת את החוט? הדרך מסומנת עכשיו במפה ועל הקרקע.",
-"guide.tip.who": "{who} שאל עליך. תנסה ב{place}.",
+"guide.tip.who": "מישהו שאל עליך: {who}. תנסה שם: {place}.",
 "hood.aim.label": "כוון: לחץ כשהסימן בין הקורות",
 "hood.album.all": "הסגל",
 "hood.album.chip": "האלבום, {season}: {n} מתוך {all}",

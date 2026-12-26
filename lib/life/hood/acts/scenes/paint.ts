@@ -151,8 +151,14 @@ export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?
   g.restore()
 }
 /** a table top seen from above, the lamp's pool on it, darker at the edges */
-export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean} = {}): void {
-  if (surface(g, o.cloth ? 3 : 2, W, H)) return
+export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean; /** the scarf that lies on the photographed cloth takes this club's colour (it is red, and red is a rival's at half the clubs) */ scarf?: string} = {}): void {
+  if (surface(g, o.cloth ? 3 : 2, W, H)) {
+    if (o.cloth && o.scarf) for (const p of [[0, -0.6, 0.56, -0.6, 0.56, 0, 0, 0.27], [0, 0.5, 0.44, 0.96, 0.44, 1.6, 0, 1.6]] as const) {
+      g.save(); g.beginPath(); g.moveTo(-W * 0.3 + p[0], H * p[1]); g.lineTo(W * p[2], H * p[3]); g.lineTo(W * p[4], H * p[5]); g.lineTo(-W * 0.3, H * p[7]); g.closePath()
+      g.globalCompositeOperation = 'hue'; g.fillStyle = o.scarf; g.fill(); g.restore()
+    }
+    return
+  }
   if (o.cloth) {
     g.fillStyle = o.base ?? LOOK.cloth; g.fillRect(0, 0, W, H)
     g.strokeStyle = alpha(LOOK.white, 0.035); g.lineWidth = 1
