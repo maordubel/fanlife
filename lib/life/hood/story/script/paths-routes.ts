@@ -38,7 +38,7 @@ export const ROUTE_SCENES: readonly PathScene[] = [
   ]}),
   /* R-TER · the terrace: somebody noticed what your hands do */
   ...route({code: 'R-TER', age: 26, open: ['story:route:ultras', ...leans('crew', 'maker'), ...openedBy('R-TER', 'T11', 'T15')], until: UNTIL.life, scenes: [
-    ['S1', ELDER, 'pitch', [['the-cloth', [get('home', 'cloth'), t('neighbour', 'edge')]], ['the-meeting', [go('school'), go('pitch')]]],
+    ['S1', ELDER, 'pitch', [['the-cloth', [get('home', 'cloth'), t('neighbour', 'edge')]], ['the-meeting', [go('school')]]],
       [['hands', [sf('R-TER', 'role', 'hands'), bond('mate', 3)]], ['organise', [sf('R-TER', 'role', 'organise'), bond('neighbour', 2), rep()]], ['crowd', [sf('R-TER', 'role', 'crowd'), rep()]]], [], 'banner-crew', 'banner-crew'],
     ['S2', ELDER, 'pitch', [['the-cans', [get('kiosk', 'paint'), t('neighbour', 'stroke')]], ['ask-the-team', [t('mate', 'team'), go('pitch')]]],
       [['fix', [sf('R-TER', 'mistake', 'fixed'), sf('R-TER', 'stroke', 'fixed'), bond('neighbour', 3)]], ['stay', [sf('R-TER', 'mistake', 'kept'), sf('R-TER', 'stroke', 'kept'), bond('mate', 3), rep()]], ['hand', [sf('R-TER', 'mistake', 'handed'), sf('R-TER', 'stroke', 'handed'), bond('mate', 3)]]], [], 'print-room', 'print-room'],
@@ -64,11 +64,11 @@ export const ROUTE_SCENES: readonly PathScene[] = [
   ...route({code: 'R-CREATE', age: 26, open: [...leans('maker', 'music'), ...openedBy('R-CREATE', 'JOB10', 'JOB24', 'T17')], until: UNTIL.life, scenes: [
     ['S1', MATE, 'home', [['the-desk', [go('home'), t('mate', 'sketch')]], ['the-drawer', [get('home', 'paper'), go('home')]]],
       [['crew', [sf('R-CREATE', 'shown', 'group'), bond('mate', 2), rep()]], ['one', [sf('R-CREATE', 'shown', 'one'), bond('mate', 3)]], ['keep', [sf('R-CREATE', 'shown', 'kept'), rep()]]], [], 'terrace-echo', null],
-    ['S2', MATE, 'school', [['the-wall', [go('school'), t('mate', 'theirs')]], ['listen-first', [go('pitch'), go('school')]]],
+    ['S2', MATE, 'school', [['the-wall', [go('school'), t('mate', 'theirs')]], ['listen-first', [go('pitch')]]],
       [['theirs', [sf('R-CREATE', 'version', 'theirs'), bond('mate', 3), rep()]], ['both', [sf('R-CREATE', 'version', 'both'), rep(2)]], ['stop', [sf('R-CREATE', 'version', 'withdrawn'), bond('mate', -2), rep()]]], [], 'terrace-echo', null],
     ['S3', ELDER, 'school', [['the-board', [go('school'), t('neighbour', 'evening')]], ['the-partner', [t('mate', 'partner'), go('school')]]],
       [['finish', [sf('R-CREATE', 'eve', 'finished'), rep()]], ['raw', [sf('R-CREATE', 'eve', 'raw'), rep(2)]], ['partner', [sf('R-CREATE', 'eve', 'partner'), bond('mate', 3)]]], [], 'print-room', 'print-room'],
-    ['S4', NEIGHBOUR, 'ground', [['the-terrace', [go('ground'), t('neighbour', 'singing')]], ['the-pitch-side', [go('pitch'), go('ground')]]],
+    ['S4', NEIGHBOUR, 'ground', [['the-terrace', [go('ground'), t('neighbour', 'singing')]], ['the-pitch-side', [go('pitch')]]],
       [['listen', [sf('R-CREATE', 'heard', 'quiet'), rep(2)]], ['tell', [sf('R-CREATE', 'heard', 'told'), bond('child', 2), rep()]], ['give', [sf('R-CREATE', 'heard', 'gave'), bond('child', 3), rep()]]], [keep('the-tune')], 'terrace-echo', null],
   ]}),
   /* R-STORY · the storyteller: you were always the one who asked */
@@ -121,9 +121,9 @@ export const ROUTE_SCENES: readonly PathScene[] = [
       [['enter', [sf('R-OWNER', 'branch', 'entered'), sf('R-OWNER', 'what-if', 'yes'), rep()]], ['supporter', [sf('R-OWNER', 'branch', 'supporter-business'), sf('R-OWNER', 'what-if', 'no'), coins(1)]], ['decline', [sf('R-OWNER', 'branch', 'declined'), sf('R-OWNER', 'what-if', 'no'), rep(2)]]], [], 'four-journeys', 'kit-detective'],
     ['S2', MATE, 'kiosk', [['the-tools', [go('kiosk'), t('mate', 'team')]], ['the-partner', [t('kiosk', 'partner'), go('kiosk')]]],
       [['budget', [sf('R-OWNER', 'team', 'own-budget'), coins(-3), bond('mate', 2)]], ['partner', [sf('R-OWNER', 'team', 'partner'), bond('mate', 3), rep()]], ['stop', [sf('R-OWNER', 'team', 'stopped'), rep(2)]]], [], 'ticket-desk', null],
-    ['S3', MATE, 'corner', [['the-crates', [get('kiosk', 'bag', 2), t('mate', 'monday')]], ['the-shutter', [go('kiosk'), go('corner')]]],
+    ['S3', MATE, 'corner', [['the-crates', [get('kiosk', 'bag', 2), t('mate', 'monday')]], ['the-shutter', [t('mate', 'week')]]],
       [['service', [sf('R-OWNER', 'monday', 'service'), coins(-4), rep(2)]], ['reserve', [sf('R-OWNER', 'monday', 'reserve'), coins(2)]], ['delegate', [sf('R-OWNER', 'monday', 'delegated'), bond('mate', 1)]]], [], 'four-journeys', 'crate-shift'],
-    ['S4', MATE, 'home', [['the-wardrobe', [go('home'), t('mate', 'evening')]], ['the-office', [go('kiosk'), go('home')]]],
+    ['S4', MATE, 'home', [['the-wardrobe', [go('home'), t('mate', 'evening')]], ['the-office', [go('kiosk')]]],
       [['go', [sf('R-OWNER', 'evening', 'went'), bond('mate', 3), rep(2)]], ['later', [sf('R-OWNER', 'evening', 'postponed'), sf('R-OWNER', 'cost', 'personal'), bond('mate', -1), coins(2)]], ['exit', [sf('R-OWNER', 'evening', 'left-the-branch'), sf('R-OWNER', 'what-if', 'closed'), rep(2), bond('mate', 2)]]], [keep('what-if-ledger')], 'four-journeys', null],
   ]}),
 ]

@@ -146,7 +146,7 @@ export const ADULT_SCENES: readonly PathScene[] = [
     turn: [['explain', [sf('AGENT.02', 'offers', 'both'), bond('mate', 2)]], ['hide', [sf('AGENT.02', 'offers', 'hidden')]]],
     aftermath: [], acts: {tabs: 'ticket-desk'}},
   {id: 'agent-last-chair', scenes: ['AGENT.03'], age: 32, giver: AMIT, place: 'school', after: 'agent-big-number', until: UNTIL.midlife, mood: 'slow', verbs: ['who-was-there'],
-    ways: [['declare', [go('school'), t('mate', 'declare')]], ['away-from-the-pen', [go('kiosk'), go('school')]]],
+    ways: [['declare', [go('school'), t('mate', 'declare')]], ['away-from-the-pen', [go('kiosk')]]],
     turn: [['signs', [sf('AGENT.03', 'deal', 'signed'), keep('mandate-letter')]], ['walks', [sf('AGENT.03', 'deal', 'walked'), {rep: 1}]], ['hide', [sf('AGENT.03', 'deal', 'hidden')]]],
     aftermath: [bond('mate')]},
 

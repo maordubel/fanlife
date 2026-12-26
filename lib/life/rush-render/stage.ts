@@ -3113,14 +3113,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
   // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
   const inDecade = <T extends {decade: string}>(row: T | null): T | null => { const d = decadeNow(); return row && d && ERA_DECADES.indexOf(row.decade as never) > ERA_DECADES.indexOf(d) ? null : row }
+  const GROWN_FACE = 25
   const heroLook = (lookRows: LookRow[], age: number) =>
     inDecade(lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age}))
   const dressHero = () => {
     if(!troupe || !level.hood || !lookRows.length)return
     const age = heroAge
     // Keep the head, hair and silhouette while swapping the shirt material.
+    // From twenty-five he is the man of his own sheet in every year: the year chooses what he wears, never his face (rule life-drive-sheets-bind).
+    const grown=age>=GROWN_FACE ? lookRows.find(r=>r.id==='hta-pogi-adult') : undefined
     const options=lookRows.filter(r=>inDecade(r) && (age<19 || r.age>=18))
-    troupe.wear(hero,heroLook(options, age))
+    troupe.wear(hero,grown ?? heroLook(options, age))
   }
   // Dad first (the first voice), then the others, who wait until the player's and Dad's looks are in or the cap is past
   let othersDue = false
