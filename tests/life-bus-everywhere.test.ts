@@ -4,7 +4,7 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import type {District} from '@/lib/life/hood/district/build'
 import {busLanes, laneAt, onRoad} from '@/lib/life/hood/district/footprints'
-import {BUS, busAt, cumOf, lineOf, passed, rideFrom, rideTo, shelterOf} from '@/lib/life/hood/district/bus'
+import {BUS, busAt, cumOf, lineOf, passed, rideFrom, rideClock, rideTo, shelterOf} from '@/lib/life/hood/district/bus'
 import {WALK} from '@/lib/life/hood/district/busNet'
 import {stopNames} from '@/lib/life/hood/i18n/archive'
 import {overBus, roofsNear} from '@/lib/life/hood/cinema/drone'
@@ -40,4 +40,11 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) describe(`${club}: the 
 it('the chooser puts his errand first, then the stops beside places he knows, near ones first', () => {
   const s = (i: number, m: number, by: string[] = []) => ({i, m, by, name: String(i)})
   expect(sorted([s(0, 0), s(1, 50), s(2, 900, ['x']), s(3, 400), s(4, 300, ['y']), s(5, 1200)], 0, 5).map(q => q.i)).toEqual([5, 4, 2, 1, 3])
+})
+
+describe('the ride waits for him', () => {
+  it('a pause is not a part of the way, and an ordinary frame is', () => {
+    const on = rideClock({t0: 10, at: 13}, 13.02); expect(on).toEqual({t0: 10, at: 13.02})
+    const back = rideClock({t0: 10, at: 13}, 73); expect(back.at - back.t0).toBeCloseTo(3.5)
+  })
 })

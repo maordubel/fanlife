@@ -15,9 +15,13 @@
 .star { display: inline-block; margin-inline: 8px; padding: 1px 6px; border-radius: var(--r-1); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; background: var(--lg-accent); color: var(--lg-on-accent); vertical-align: middle; }
 .cancel { justify-self: stretch; min-block-size: 48px; border: 2px dashed color-mix(in srgb, var(--lg-navy) 35%, transparent); border-radius: var(--r-3); background: transparent; color: var(--lg-navy); font: inherit; font-size: var(--fs-3); letter-spacing: var(--ls-label); text-transform: uppercase; }
 
-.strip { position: absolute; inset-inline: 12px; inset-block-start: calc(14px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 8px; padding: 10px 16px 14px;
+/* the middle of a long way passes behind one breath of dark (district/bus.ts → drive) */
+.dark { position: absolute; inset: 0; z-index: 29; pointer-events: none; opacity: 0; background: var(--lg-navy); }
+.strip { position: absolute; inset-inline: 12px; inset-block-start: calc(14px + var(--lg-safe-t, 0px)); z-index: 30; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: 12px; padding: 14px 16px 16px;
   pointer-events: none; border-radius: var(--r-4); color: var(--lg-cream); background: color-mix(in srgb, var(--lg-navy) 82%, transparent); animation: stripIn var(--m-move) var(--e-out) both; }
-.stripTo { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--lg-head); font-size: var(--fs-6); text-transform: uppercase; }
+.hold { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; inline-size: 48px; block-size: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; pointer-events: auto; }
+.hold svg { inline-size: 16px; block-size: 16px; }
+.stripTo { margin: 0; padding-inline-end: 44px; display: flex; align-items: baseline; gap: 8px; font-family: var(--lg-head); font-size: var(--fs-6); text-transform: uppercase; }
 .stripTo small { font-family: inherit; font-size: var(--fs-2); letter-spacing: var(--ls-label); opacity: .85; }
 .track { position: relative; block-size: 12px; margin-inline: 6px; }
 .track::before, .track::after { content: ''; position: absolute; inset-block-start: 4px; block-size: 4px; border-radius: var(--r-1); inset-inline-start: 0; }

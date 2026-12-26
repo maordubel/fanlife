@@ -2487,8 +2487,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       cam.fov += (50 - cam.fov) * Math.min(1, dt * 3)
     } else if (busRide && realCity && level.hood?.city?.district.bus) {
       // the drone over the bus: along the road, behind it and above it; it drops to the stop with the bus
-      const v = overBus(busRide.line, busRide.cum, busRide.u, false, busRide.k ?? 0), first = !busSeen, e = first ? 1 : 1 - Math.exp(-4 * dt); busSeen = true
-      camPos.lerp(tmp.set(v.at.x, v.at.y, v.at.z), e); camLook.lerp(tmp.set(v.look.x, v.look.y, v.look.z), e); cam.position.copy(camPos); cam.lookAt(camLook)
+      const v = overBus(busRide.line, busRide.cum, busRide.u, false, busRide.k ?? 0), first = !busSeen || Math.hypot(v.at.x - camPos.x, v.at.z - camPos.z) > 40 /* (the middle of a long way is cut: district/bus.ts → drive) */, e = first ? 1 : 1 - Math.exp(-4 * dt), eye = first ? 1 : 1 - Math.exp(-2.4 * dt); busSeen = true
+      camPos.lerp(tmp.set(v.at.x, v.at.y, v.at.z), e); camLook.lerp(tmp.set(v.look.x, v.look.y, v.look.z), eye); cam.position.copy(camPos); cam.lookAt(camLook)
       cam.fov += (v.fov - cam.fov) * (first ? 1 : Math.min(1, dt * 3))
     } else if (view.brief) {
       // the briefing: a slow crane round the place, high, so you see where you are before you are in it

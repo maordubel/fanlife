@@ -1,68 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
-### Age 33 (2011) · The empty hanger `curator-hanger`
-
-*Road scene · Adult · given by Batya (as Barry) at School · any day · 07:35 (morning)*
-
-**Open when:** after “Would you put it in the window?”; not after “The Way Home”; any of: the road “Exhibition curator” is open / the road “Exhibition curator” is open.
-
-**Direction**
-
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); patience. A step on a road of his own.
-- **Who wants what:** Batya gives it: “The owner won’t lend it. Show the hanger and the story.”
-- **What changes:** nothing material: what he chose is remembered
-- **Playable action:** He plays “The exhibition”: Choose a thing. Before it: talk to Batya.
-- **Establishing shot:** Wide on School (Tel Nordau School on Shalom Aleichem), morning, 07:35, 2011. Slate: Tel Nordau School on Shalom Aleichem · morning · 07:35 · 2011.
-- **Blocking:** Batya at School; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The best shirt stays at home.”). During “The exhibition” the camera does not move: precision input.
-- **Important prop:** paper
-- **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
-- **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
-- **Outcome reaction:** Show the hanger and the story → no line: the aftermath card says it · Ask again → no line: the aftermath card says it
-- **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
-- **Contract (§4):** hook “The owner won’t lend it. Show the hanger and the story.” · need: Batya asks it · collision “The best shirt stays at home.” · approaches: 1 step in the first way · play: The exhibition: Choose a thing · complication: Show the hanger and the story / Ask again · payoff the aftermath card · aftermath: remembered by the life
-
-**The offer**
-
-> **Batya:** “The owner won’t lend it. Show the hanger and the story.”
-
-- If he comes back while it is open — Batya: “The hall.”
-- When it is done — Batya: “A refusal can be shown.”
-
-**How he does it (2 ways; the ones with no condition are always open)**
-
-1. **Hang the empty hanger** `the-empty-hanger`
-   1. Talk to Batya (Home): Batya: “Empty, with a card. People will stop.”
-      - **Mini-game on this line:** “The exhibition” (`exhibition`) — Choose a thing. How: Tap an item, then an empty display case. Place each object in an empty case. Drag or use two taps. Once an item is on display, its position is final.
-   - **What this way changes:** nothing material
-
-2. **Print the card for the hanger** `the-donor-note`
-   1. Fetch paper at Kiosk corner — objective: “Take the papers”
-   2. Go to School (Tel Nordau School on Shalom Aleichem) — objective: “To the school gate”
-      - **Mini-game opens here:** “The pull” (`print-room`) — Pull the print clean. How: Pull the bar straight down at a steady speed. Start near the top and drag down without rushing or drifting sideways. Make another pass over pale patches. Scene: A screen with the design, a squeegee with two handles.
-   - **What this way changes:** nothing material
-
-**The turn (told as it happens, after his first step)**
-
-> “The best shirt stays at home.”
-
-- **Show the hanger and the story** `story-panel` → the life remembers `script:JOB16:refusal` = panel
-- **Ask again** `ask-again` → the life remembers `script:JOB16:refusal` = pressed
-
-**The one last step every way ends on:** Talk to Batya (Home): Batya: “They respected the no. Good.”
-
-**Aftermath**
-
-> An empty hanger that says more than a shirt.
-
-- **What is true afterwards, whatever he chose:** nothing material
-
-**Every other line of this scene (variants the life chooses by what it remembers)**
-
-- `story.m.curator-hanger.aftermath.ask-again`: “The owner said no again. The hanger is empty, and people ask what is missing.”
-- `story.s.curator-hanger.end.ask-again`: “Same answer. Shorter this time.”
-
 ### Age 33 (2011) · The ledger `arc-e-ledger`
 
 *Small job · Adult · given by Ofir at The corner · any day · 14:00 (midday)*
@@ -80,7 +17,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“One man says the board will never listen. He wants it written down.”). During “Leaflets” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Write every objection, word for word → no line: the aftermath card says it · Write the big ones → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -137,7 +74,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 00:50. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The third night” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** night (00:50): the moon, stars out; lamps, windows and the floodlight banks lit; exposure 1.20, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 12%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 5%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -187,7 +124,7 @@
 - **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Melanie and him, a two-shot at the hook. Close: on the turning point (“You can get to know someone without uploading proof.”). Hold on Melanie after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Put the phone down and ask what she wants to do → Melanie: “Coffee somewhere you can hear yourself.” · Offer friendship, with no expectation of romance → Melanie: “That’s allowed, you know.” · Press for a photo after she said no → Melanie: “I said no. That’s enough.”
 - **Handoff back to gameplay:** the mini-game “One exposure”. Then control returns in the street at The quiet square.
@@ -241,7 +178,7 @@
 - **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Dor and him, a two-shot at the hook. Close: on the turning point (“Good idea.”). Hold on Dor after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Ask what his plan is and join if it fits → Dor: “I organise, you help. All right?” · Suggest another evening, no football → Dor: “You know how to do that?” · Stay friends and agree we didn’t plan together → Dor: “Great. Now there’s nothing to guess.”
 - **Handoff back to gameplay:** Control returns in the street at The quiet square; the next person with something for him is marked.
@@ -295,7 +232,7 @@
 - **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Tamar and him, a two-shot at the hook. Close: on the turning point (“Then I’m interested in what you do with the rest.”). Hold on Tamar after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Tell her something personal that isn’t about sport → Tamar: “Now I’ve got another question.” · Admit I’m still looking for it → Tamar: “That’s an answer too.” · Suggest staying in touch as friends → Tamar: “Gladly. No homework.”
 - **Handoff back to gameplay:** Control returns in the street at The quiet square; the next person with something for him is marked.
@@ -356,7 +293,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Somebody has to hold the camera.”). During “One exposure” the camera does not move: precision input.
 - **Important prop:** The picture
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Take it yourself, at arm’s length → no line: the aftermath card says it · Ask the woman at the shutter → no line: the aftermath card says it · Take two, or just remember it → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -431,7 +368,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At half-time they tug your sleeve. “Can we go home now?” You promised…”). During “On your shoulders” the camera does not move: precision input.
 - **Important prop:** Their half a ticket
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Go home, as promised → no line: the aftermath card says it · Ask for one more minute → no line: the aftermath card says it
 - **Handoff back to gameplay:** the film “their-first”: 4 shots (plain); on screen: “A small hand pulls at his sleeve.” · “Stay close. At the gate you hold my hand.”. Then control returns in the street at The ground.
@@ -498,7 +435,7 @@
 - **Camera plan:** Wide: The pitch (on HaRav Kook) at 15:40. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Trials at the dust pitch” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** afternoon (15:40): the sun 29° up in the north; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The pitch; the next person with something for him is marked.
@@ -555,7 +492,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He insists he’s eaten. The container is nearly full.”). During “Cups on the café table” the camera does not move: precision input.
 - **Important prop:** Her recipe card · tin
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Stay and eat with him → no line: the aftermath card says it · Tell the truth, take a smaller box → no line: the aftermath card says it · Bring the box back next visit → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -619,7 +556,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The ask is quiet. The answer won’t be.”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Disclose the past, public terms → no line: the aftermath card says it · Grant the favour → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -682,7 +619,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“One credit is missing. Doors in ten.”). During “Sort it” the camera does not move: precision input.
 - **Important prop:** bag
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Open on time → no line: the aftermath card says it · Open late, fix it first → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -745,7 +682,7 @@
 - **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Yaron and him, a two-shot at the hook. Close: on the turning point (“Remember the fridge? I’ve got a kid moving out now. Third floor again…”). Hold on Yaron after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Turn up again, at eight → “His kid, your back, the same kind of fridge. You both laugh on the second landing.” · Book him a van and two lads → Yaron: “You’ve gone posh.” · Give advice, not hands → Yaron: “I asked for hands.”
 - **Handoff back to gameplay:** Control returns in the street at The quiet square; the next person with something for him is marked.
@@ -798,7 +735,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Asaf and him, a two-shot at the hook. Close: on the turning point (“They’re waiting for you to tell them what we do. Today I’m helping yo…”), and on every line the script marks close. Hold on Asaf after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 3 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Hand out the jobs, ask who can, and do it → Asaf: “Now let them work.” · Ask to learn one role first → Asaf: “That’s a good start. And no, I didn’t demote you. This isn’t the army.” · Find someone younger and hand it on → Asaf: “The role moves on. Your years stay.”
 - **Handoff back to gameplay:** the mini-game “The mosaic”. Then control returns in the street at The workshop.
@@ -858,7 +795,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Erez and him, a two-shot at the hook. Close: on the turning point (“Last one I build. Hands. Help me take the old one down first — it’s b…”). Hold on Erez after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** A board from the old set
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Take the old one down with him, carefully → “Under the paint, the first coat. Your colours as a boy.” · Just build the new one → “Quick and good. The old one goes in a skip.” · Bring two young ones to learn it → Erez: “Now you’re talking.”
 - **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
@@ -906,7 +843,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Shani and him, a two-shot at the hook. Close: on the turning point (“Twenty years I’ve photographed the ones who were there. I want one of…”), and on every line the script marks close. Hold on Shani after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Stand in it, with the ones who didn’t make it that day → “A row of people who weren’t there, holding the stubs they never used.” · Find her the people → “You ring round. Six come. They bring the stubs.” · “I was always there. It wouldn’t be true.” → Shani: “Good. That’s why I asked you to help, not to pose.”
 - **Handoff back to gameplay:** the mini-game “One exposure”. Then control returns in the street at Travel hub.
@@ -958,7 +895,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Metuki and him, a two-shot at the hook. Close: on the turning point (“A guest wants to play. There’s one place.”), and on every line the script marks close. Hold on Metuki after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 2 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Keep him in, and add another game for the guest → Metuki: “Thanks for remembering.” · Ask him if he’d swap — and accept a no → Metuki: “I want to play today. I got ready for it.” · Swap him without asking → Metuki: “I’m going home. You sort out the arrangements.”
 - **Handoff back to gameplay:** the mini-game “Pass, one-two, shot”. Then control returns in the street at Travel hub.
@@ -1010,7 +947,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Yevgeny and him, a two-shot at the hook. Close: on the turning point (“I’m stepping into the role we agreed. Not into somebody’s boots.”), and on every line the script marks close. Hold on Yevgeny after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** “Exactly.” → “He runs the end his way. It is a little different. It works.” · Offer to stand beside him the first month → Yevgeny: “Beside. Not in front.” · Tell him how you used to do it → Yevgeny: “I know how you used to do it.”
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1060,7 +997,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“And there’s also Friday dinner. That still needs notice.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Cups memory
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 4 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Pick a game and sort the house out in advance → Rachel: “You’re saying it now, so we can manage.” · Watch with Kobi and keep another evening for my own life → Dad: “We’ve already got a regular spot.” · Skip the watching and keep another commitment → Rachel: “I don’t need you to prove anything.”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -1116,7 +1053,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Exactly.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Basket photo · Basket received photo
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Celebrate with whoever worked with me along the way → Yosef: “Now we can say it held.” · Meet a new volunteer and show him how to join → Inbal: “Don’t tell him about the old days for an hour.” · Be happy from far away and listen to Efi → Efi: “You should see the faces here.”
 - **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
@@ -1171,7 +1108,7 @@
 - **Camera plan:** Wide: The supporters’ café (Gazoz Beach on Herbert Samuel) at 14:00. Medium: Freddy and him, a two-shot at the hook. Close: on the turning point (“First read what they’re offering you.”). Hold on Freddy after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Check the document and prepare questions before deciding → Freddy: “Now there’s a question someone can answer.” · Join a defined piece of community work → Yosef: “What are you taking on?” · Stay a fan with no official role → Freddy: “That’s a clear answer too.”
 - **Handoff back to gameplay:** Control returns in the street at The supporters’ café; the next person with something for him is marked.
@@ -1227,7 +1164,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“He doesn’t believe you. I understand him.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Child first match memory
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Agree we can leave, and listen to him as it happens → The little one: “Then I want to try.” · Watch at home first and decide together later → The little one: “Can you talk here?” · Say we have to stay, then hear that he doesn’t want to → The little one: “Then I don’t want to come.”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -1280,7 +1217,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Yevgeny and him, a two-shot at the hook. Close: on the turning point (“Then that’s what we’re here for.”). Hold on Yevgeny after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Give him authority and agree limits beforehand → Yevgeny: “Now I know when to decide and when to ring.” · Run a smaller role together → Asaf: “Small and done beats big and waiting for you.” · Give up the responsibility and hand it over before the event → Yevgeny: “I’ll take it. Pass on the information.”
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1339,7 +1276,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The caption is pencil. The memories disagree.”). During “Who was there” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Attach the checked names → no line: the aftermath card says it · Leave the gap honest → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -1397,7 +1334,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The clock on the wall says it closes soon.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** paper
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Sign → no line: the aftermath card says it · Walk away → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -1459,7 +1396,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A late shift, a missed meal, a missed lift.”). During “Three windows” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Accept company → no line: the aftermath card says it · Say what it cost them → no line: the aftermath card says it · Carry on as before → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -1518,7 +1455,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 04:50. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Eyes open” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** night (04:50): the moon, stars out; lamps, windows and the floodlight banks lit; exposure 1.20, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 12%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 5%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -1568,7 +1505,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Gur and him, a two-shot at the hook. Close: on the turning point (“First listen to each other. Then make noise.”). Hold on Gur after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Rehearsal note
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Help produce an evening and credit whoever made it → Neta: “Write down who did what.” · Stay and talk with Yonatan after rehearsal → Yonatan: “Ten minutes without football?” · Come and listen without taking on more work → Melamed: “Listening is a skill too.”
 - **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
@@ -1630,7 +1567,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Along the old stretch, not a single mark is left. Then, in the counci…”). During “Cups on the café table” the camera does not move: precision input.
 - **Important prop:** A map with one new mark
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Search it together → no line: the aftermath card says it · Show what you carry from then → no line: the aftermath card says it · Start something new here → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -1707,7 +1644,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the stop halfway, Dad is tired. More tired than he will say.”). During “The seat beside you” the camera does not move: precision input.
 - **Important prop:** A receipt from a roadside stop · sandwich
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Turn back, and listen on the radio together → no line: the aftermath card says it · Carry on, slowly → no line: the aftermath card says it
 - **Handoff back to gameplay:** the watch card (a recorded link or nothing). Then control returns in the street at The corner.
@@ -1784,7 +1721,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “His pace” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -1835,7 +1772,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Fifty came to the party, three to the bin bags. Who gets the keys?”). During “Who was there” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** The one who stayed and swept → no line: the aftermath card says it · Keep them yourself → no line: the aftermath card says it · The one who talked the most → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -1907,7 +1844,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“In your pocket, something you have kept for years.”). During “Sightlines” the camera does not move: precision input.
 - **Important prop:** shoes
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Put it in their hands → no line: the aftermath card says it · Keep it → no line: the aftermath card says it · Promise the next one together → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1988,7 +1925,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An official puts a pen on the line. You can’t cover it alone.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Sign → no line: the aftermath card says it · Witness the signature → no line: the aftermath card says it · Leave before the pen moves → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -2053,7 +1990,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The voice says “chairman”. You stop dead.”). During “The call” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Say only what you know → no line: the aftermath card says it · Laugh, and say it warm → no line: the aftermath card says it · Pause, and let them hear it → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -2116,7 +2053,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The volunteer checks the badge from the door.”). During “The pull” the camera does not move: precision input.
 - **Important prop:** cloth
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** A readable patch, money set aside → no line: the aftermath card says it · A quiet donation → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -2175,7 +2112,7 @@
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An ordinary day. That’s the hard part.”). During “The counter” the camera does not move: precision input.
 - **Important prop:** The key, returned
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Keep two promises → no line: the aftermath card says it · Miss one, come back → no line: the aftermath card says it · Ask for company → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -2238,7 +2175,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The clerk turns the paper round to face you.”). During “The guarantee” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Tell them at home tonight → no line: the aftermath card says it · Keep it to yourself → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -2295,7 +2232,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:20. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “This one is on me” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** afternoon (16:20): the sun 24° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -2347,7 +2284,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Yosef and him, a two-shot at the hook. Close: on the turning point (“Do you want us to grow, or to stay the same?”), and on every line the script marks close. Hold on Yosef after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 2 lines, on the last one; leaving is always open.
 - **Outcome reaction:** “Both.” → Yosef: “Well, at least we’ve found the problem.” · Ask for one concrete thing with a name and a date → Yosef: “A name and a date. Good. That’s how it holds.” · Say you’ll stay a fan, not a committee → Yosef: “Then stay. Committees come and go.”
 - **Handoff back to gameplay:** the mini-game “The guarantee”. Then control returns in the street at The workshop.
@@ -2398,7 +2335,7 @@
 - **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Nico and him, a two-shot at the hook. Close: on the turning point (“(he hums your song, the slow one, in his accent)”). Hold on Nico after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 2 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Hum it back → “Two men humming a terrace song, not in tune. Behind you somebody laughs till she cries.” · Give him your scarf → “He puts it on wrong. You fix it. He doesn’t take it off.” · Just sit → “Quiet. It is enough.”
 - **Handoff back to gameplay:** the mini-game “From your hand to theirs”. Then control returns in the street at The club office.
@@ -2452,7 +2389,7 @@
 - **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Tamar and him, a two-shot at the hook. Close: on the turning point (“You remember the story I never finished? I finished it. It’s forty pa…”), and on every line the script marks close. Hold on Tamar after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Read all forty pages, that night → “You read it in one go. You ring her at one in the morning. She was waiting.” · Read it after the match → “After the match, then after the next. She asks once.” · Ask her to read it aloud to you → “She reads it on the bench by the court. A kid with a ball stops to listen.”
 - **Handoff back to gameplay:** Control returns in the street at The quiet square; the next person with something for him is marked.
@@ -2504,7 +2441,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: him alone in the place, the picture telling it. Close: on the turning point (“I know what there is on Saturday.”). Hold on the listener after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Choose his event and rearrange the other commitments → The little one: “You’re really coming?” · Find a split that works without promising the impossible → The little one: “Will you be there for my part?” · Admit I won’t make it this time and hear the disappointment → The little one: “I wanted you to be there.”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2562,7 +2499,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The loupe” the camera does not move: precision input.
 - **Important prop:** Dad’s stories, kept · paper · battery
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2617,7 +2554,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Small enough to sew, or fine enough to love?”). During “The pull” the camera does not move: precision input.
 - **Important prop:** paper
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** The bold one → no line: the aftermath card says it · The fine one → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -2679,7 +2616,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He’s not at the vendor’s corner. He picks up.”). During “The call” the camera does not move: precision input.
 - **Important prop:** phonecard
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Visit on a weekday → no line: the aftermath card says it · Ask about next Saturday → no line: the aftermath card says it · End it quietly → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2741,7 +2678,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The coach picks the team. You’re still in the room.”). During “The guarantee” the camera does not move: precision input.
 - **Important prop:** money
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Pay and step out → no line: the aftermath card says it · Try to pick the team → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -2804,7 +2741,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 20:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The bag under the bed” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** evening (20:30): the moon, stars out; lamps, windows and the floodlight banks lit; exposure 1.20, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2854,7 +2791,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Yes. You deserve to.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** New hall first memory
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Tell a short memory, then let him choose where to stand → Metuki: “So where do we stand today?” · Insist only on how it used to be → Efi: “Are you showing him a hall or checking if he deserves it?” · Keep the comparison to myself and start a new ritual → Efi: “Before a game we meet here?”
 - **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
@@ -2913,7 +2850,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The kiosk asks a small thing: sign the sheet. Your name, in the windo…”). During “The crowd” the camera does not move: precision input.
 - **Important prop:** The list
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Do the thing he asked → no line: the aftermath card says it · Stay, take nothing on → no line: the aftermath card says it · Say no, clearly → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2989,7 +2926,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Before every kick they look along the touchline for you.”). During “Sightlines” the camera does not move: precision input.
 - **Important prop:** A photo from a touchline · battery
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Wave so they can see you → no line: the aftermath card says it · Shout their name, far too loudly → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -3058,7 +2995,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Two photos. One of the first week, one of later.”). During “The real one” the camera does not move: precision input.
 - **Important prop:** cloth
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Name the first week → no line: the aftermath card says it · Keep the receipt → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -3117,7 +3054,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Two rows argue about the weather. The boy next to you watches your sa…”). During “The door” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Swap halves with him → no line: the aftermath card says it · Share with the next seat → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -3179,7 +3116,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The local radio is reading out the registration. It wasn’t meant to b…”). During “Seven shirts and a badge” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Put it on the website tonight → no line: the aftermath card says it · Pin it on the wall first → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -3234,7 +3171,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 19:15. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The whole row” the camera does not move: precision input.
 - **Important prop:** scarf
 - **Lighting:** dusk (19:15): the sun 34° up in the south; lamps, windows and the floodlight banks lit; exposure 1.14, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -3286,7 +3223,7 @@
 - **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Melanie and him, a two-shot at the hook. Close: on the turning point (“I’m leaving for a year. Work. I’m not asking you anything. I’m tellin…”), and on every line the script marks close. Hold on Melanie after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** A postcard home
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Wish her well, and mean it → “She hugs you, briefly. She sends one postcard. You keep it.” · Help her pack → “Three boxes, labelled. She labels yours “the one who helped”.” · Ask her to stay → Melanie: “You don’t get to ask that.”
 - **Handoff back to gameplay:** the mini-game “The first shift”. Then control returns in the street at The quiet square.
@@ -3339,7 +3276,7 @@
 - **Camera plan:** Wide: The quiet square (HaKovshim on HaKovshim) at 14:00. Medium: Dor and him, a two-shot at the hook. Close: on the turning point (“(a yellowed leaflet, worn at the corners) The first one. I kept it. Y…”). Hold on Dor after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** The first leaflet, wrong date and all
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Frame it, wrong date and all → “Behind glass, the wrong date, both your names.” · Correct the date in pen → Dor: “Don’t you dare.” · Write a new one together → “A new leaflet, the right date this time. Somebody will keep it.”
 - **Handoff back to gameplay:** the mini-game “Make it fit”. Then control returns in the street at The quiet square.
@@ -3390,7 +3327,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“I am. I’m only asking again.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Plan a route and a fallback and lead Dad → Dad: “Not bad.” · Watch at home with Dad this time → Dad: “No traffic jams in the living room.” · Go on my own and tell Kobi beforehand → Dad: “Fine. Tell me what it was like getting there.”
 - **Handoff back to gameplay:** the mini-game “Run for the bus”. Then control returns in the street at Home.
@@ -3446,7 +3383,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“And I want to know who you ring when there’s no air.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Check the information before passing it on → Freddy: “This is known. That isn’t yet.” · Talk to Kobi before getting into the details → Dad: “I’m here.” · Shut off the news for tonight and come back tomorrow → Amit: “I’ll only send you what’s been confirmed.”
 - **Handoff back to gameplay:** the mini-game “Written or spoken”. Then control returns in the street at The corner.
@@ -3507,7 +3444,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Seven, and the one who was meant to open has not come.”). During “The first shift” the camera does not move: precision input.
 - **Important prop:** bag
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Find a real yes from somebody → no line: the aftermath card says it · Open it yourself → no line: the aftermath card says it · Wait for Efi → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -3593,7 +3530,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The money. Who keeps it, and where?”). During “The table” the camera does not move: precision input.
 - **Important prop:** Three yeses, in ink
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** A separate cashbook, open to all → no line: the aftermath card says it · One tin, one trusted hand → no line: the aftermath card says it · Ask the room to decide → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -3659,7 +3596,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The first lot are in. The floor is wet, and someone is standing on th…”). During “The real one” the camera does not move: precision input.
 - **Important prop:** The first whistle · bag · paper
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Find the mop → no line: the aftermath card says it · Give the key to someone who will open every week → no line: the aftermath card says it · Move him off the spot, laughing → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -3732,7 +3669,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 20:25. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“After the match he stops. He asks only you. “Which side did we park?””). During “Brown shoes” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** evening (20:25): the moon, stars out; lamps, windows and the floodlight banks lit; exposure 1.19, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Tell him, just as quietly → no line: the aftermath card says it · Say you’ve forgotten as well → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -3789,7 +3726,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“And it isn’t the same thing.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Ask for agreement to change what it’s for, and wait for the answer → Amit: “I agree only once we know what’s left for registration.” · Leave the tin alone and pick help that isn’t money → Metuki: “I need someone with me tomorrow, not more money.” · Move a sum from the tin without asking → Amit: “You can’t call it a donation if it’s my money too.”
 - **Handoff back to gameplay:** the mini-game “The window”. Then control returns in the street at The corner.
@@ -3844,7 +3781,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Metuki and him, a two-shot at the hook. Close: on the turning point (“Three people, yes.”). Hold on Metuki after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Do three deliveries and make sure they arrived → Metuki: “I got the confirmations.” · Offer only one delivery I can keep → Metuki: “One real one beats three “roughly”.” · Say I can’t, and leave it to whoever’s free → Metuki: “Fine. Just mark it so I don’t count you.”
 - **Handoff back to gameplay:** the mini-game “Run for the bus”. Then control returns in the street at Travel hub.
@@ -3899,7 +3836,7 @@
 - **Camera plan:** Wide: The supporters’ café (Gazoz Beach on Herbert Samuel) at 14:00. Medium: Freddy and him, a two-shot at the hook. Close: on the turning point (“Keep the page. We need to remember where we carry on from, too.”). Hold on Freddy after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Table personal copy
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Check what the deduction changes in the table → Amit: “That we can calculate.” · Keep the table next to the 2010 photo → Pogi: “Both are ours.” · Take a friend out of the noise → Ofir: “I don’t want to hear one more rumour.”
 - **Handoff back to gameplay:** the mini-game “One exposure”. Then control returns in the street at The supporters’ café.
@@ -3954,7 +3891,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Amit and him, a two-shot at the hook. Close: on the turning point (“And a bit less “trust me”.”). Hold on Amit after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 4 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Admit the hurt and pay back the money I can → Amit: “The money’s back. Now we build the rest.” · Agree to pay it back through two defined jobs → Amit: “I agree to that plan. Not to an open cheque.” · Go through the tin and what it’s for, together → Amit: “It all adds up.” · I’m not ready for this talk yet → Amit: “Then for now we don’t manage money together.”
 - **Handoff back to gameplay:** the mini-game “The window”. Then control returns in the street at The corner.
@@ -4014,7 +3951,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Yes. But today I’m asking you.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Keep coming, but choose a responsibility I can carry → Dad: “Then let’s check when the next game is.” · Stay an occasional fan and watch with you sometimes → Dad: “Then sometimes.” · Take a break and decide later whether to come back → Dad: “What should I pass on to you meanwhile?”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -4075,7 +4012,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A child asks to stand in the empty place.”). During “The call” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Tell one memory of it → no line: the aftermath card says it · Invite them to stand there → no line: the aftermath card says it · Choose another place today → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -4152,7 +4089,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The seat beside you. His scarf in your hand. At home, he has the radi…”). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** The number off the seat beside you · scarf
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Lay the scarf on it → no line: the aftermath card says it · Give the seat to somebody → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -4226,7 +4163,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Later, outside her kitchen door. What do you bring?”). During “Sightlines” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** The old food tub → no line: the aftermath card says it · The shirt photo → no line: the aftermath card says it · Hum the old song → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -4306,7 +4243,7 @@
 - **Camera plan:** Wide: The supporters’ café (Gazoz Beach on Herbert Samuel) at 14:00. Medium: Yonatan and him, a two-shot at the hook. Close: on the turning point (“Are you ready to hear something I made — and say what you really thin…”), and on every line the script marks close. Hold on Yonatan after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Listen first, critique after → Yonatan: “Listen first. Good.” · Tell him it’s perfect → “He smiles. He doesn’t send you the next one.” · Ask if you can play on it — badly → “A tambourine, badly, in the corner of the mix. He keeps it in.”
 - **Handoff back to gameplay:** Control returns in the street at The supporters’ café; the next person with something for him is marked.
@@ -4359,7 +4296,7 @@
 - **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Lior and him, a two-shot at the hook. Close: on the turning point (“She and I still argue about one caption. Fifteen years. You decide.”), and on every line the script marks close. Hold on Lior after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** The exact one: “This night.” → Lior: “This night.” …good. Even she’ll take that.” · Run both captions → “Two captions, one picture. Nobody wins. Everybody laughs.” · “Not my argument.” → Lior: “Coward.”
 - **Handoff back to gameplay:** Control returns in the street at The press desk; the next person with something for him is marked.
@@ -4408,7 +4345,7 @@
 - **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“I read what you wrote and I didn’t understand what you meant. So I’m…”), and on every line the script marks close. Hold on Lina after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Explain, and ask what she heard → Lina: “I still don’t agree with all of it.” · Stop for now; talk when you can listen → Lina: “Fine. We won’t solve this by force.” · Talk about the visit you planned instead → Lina: “Without pretending it’s all solved.”
 - **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
@@ -4457,7 +4394,7 @@
 - **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Alex and him, a two-shot at the hook. Close: on the turning point (“You’re going for the big one with your father. Fine. Give me a date y…”), and on every line the script marks close. Hold on Alex after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Give him a date, in writing → “He writes it in his diary first. You are back that day.” · Find cover for the days you’re away → Alex: “You sort things. Go.” · “Sometime that week.” → Alex: “Sometime.”
 - **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
@@ -4506,7 +4443,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Gur and him, a two-shot at the hook. Close: on the turning point (“Our first proper gig. A room of a hundred. Half of them are from the…”). Hold on Gur after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Do the door properly: a list, names, no guessing → “A hundred names, no gatecrashers, the stand sings the chorus.” · Leave the door to someone and dance → “You dance badly for ninety minutes. They play the slow one for you.” · Record it for the ones who couldn’t come → “A shaky recording, sent to six people who were left behind.”
 - **Handoff back to gameplay:** the mini-game “Who was there” or the mini-game “One exposure”. Then control returns in the street at The workshop.
@@ -4558,7 +4495,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“I didn’t ask for a press release.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Come to one training session, no promise of more → Efi: “Bring boots.” · Come just to sit with you after → Ofir: “Then we’ll keep you a chair.” · Not this time. Ring even without a tournament → Efi: “Tomorrow?”
 - **Handoff back to gameplay:** the mini-game “The call”. Then control returns in the street at The workshop.
@@ -4613,7 +4550,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“He’s here. He’s just enjoying it.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Pick one game with the gang → Amit: “Marking one.” · Stay at a distance and be happy for them → Ofir: “You sound happy.” · Go back to a role only after agreeing with the person doing it now → Asaf: “There’s someone doing it now.”
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -4671,7 +4608,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The rail” the camera does not move: precision input.
 - **Important prop:** His rail, under his name · cloth · ticket · scarf
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Keep all of it → no line: the aftermath card says it · That one goes next door → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -4738,7 +4675,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He waits for the reason.”). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Slow down → no line: the aftermath card says it · Take a stretch without matches → no line: the aftermath card says it · Don’t decide forever → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -4796,7 +4733,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“I wanted to check you know.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** The ground memory
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Find the way together and let Dad lead part of it → Dad: “Now do you see?” · Come with a friend and listen to a different memory → Keren: “You only remember the games.” · Stay home and ask Kobi to tell me when he’s back → Dad: “You’ll let me tell it without interrupting?”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -4857,7 +4794,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“A message from the stand: it has already started over there.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** Something from the other years · paper
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Call right now → no line: the aftermath card says it · Ask for another time → no line: the aftermath card says it · Carry on with your day → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -4934,7 +4871,7 @@
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Someone in the queue asks, fairly, where the money actually goes.”). During “The window” the camera does not move: precision input.
 - **Important prop:** A sticker off the bucket · tin · paint · cloth
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Count it in front of everyone → no line: the aftermath card says it · Say you trust the people running it → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -5011,7 +4948,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 07:35. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Travel, kit, cover. Only two.”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (07:35): the sun 27° up in the south; nothing lit yet: daylight only; exposure 1.10.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (4 answers); then the one last step.
 - **Outcome reaction:** Fund travel and cover → no line: the aftermath card says it · Fund kit and travel → no line: the aftermath card says it · Fund cover and kit → no line: the aftermath card says it · Decline the role → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -5075,7 +5012,7 @@
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“There’s a whole answer, and it isn’t football.”). During “The first shift” the camera does not move: precision input.
 - **Important prop:** tin
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Finish something you started → no line: the aftermath card says it · Be with people, no goal → no line: the aftermath card says it · Open an old collection → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -5133,7 +5070,7 @@
 - **Camera plan:** Wide: School (Tel Nordau School on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Seventeen keys” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at School; the next person with something for him is marked.
@@ -5185,7 +5122,7 @@
 - **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Noam and him, a two-shot at the hook. Close: on the turning point (“Write where each thing came from too. So we don’t rewrite it again.”), and on every line the script marks close. Hold on Noam after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Write the source under every song → Noam: “Exactly.” · Sing him the version you know → “One word different. He gasps.” · “It doesn’t matter which came first.” → Noam: “It matters to whoever wrote it.”
 - **Handoff back to gameplay:** the mini-game “The loupe”. Then control returns in the street at The press desk.
@@ -5236,7 +5173,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Maya and him, a two-shot at the hook. Close: on the turning point (“Being with someone who doesn’t want to be alone.”), and on every line the script marks close. Hold on Maya after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 3 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Stay with the person who asked for company → Maya: “Thank you. No need to take a picture.” · Take one small, agreed task → Maya: “I’ll send only what we agreed.” · “Not now.” → Maya: “That’s fine. There’s nothing to explain.”
 - **Handoff back to gameplay:** the mini-game “The lost child”. Then control returns in the street at Travel hub.
@@ -5289,7 +5226,7 @@
 - **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“Do you want me on the team, or just my name on the slide? And who dec…”), and on every line the script marks close. Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Write down who decides what → Michal: “Now I know what I agreed to. And what not.” · Start with one small project together → Michal: “We’ll see how you work. Without me trusting you in advance.” · Admit there’s no team yet and stop → Michal: “Better you know it now.”
 - **Handoff back to gameplay:** the mini-game “The guarantee”. Then control returns in the street at The club office.
@@ -5340,7 +5277,7 @@
 - **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Adam and him, a two-shot at the hook. Close: on the turning point (“I’ll handle my part today. Your signature stays at the time we set. U…”), and on every line the script marks close. Hold on Adam after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Let him handle the agreed part, keep your evening → Adam: “That’s exactly the deal.” · Move the evening, by agreement → “I’m agreeing, not guessing for you.” Tomorrow, written down.” · Do it all yourself, tonight → Adam: “Then what am I for?”
 - **Handoff back to gameplay:** the mini-game “The first shift”. Then control returns in the street at The shop floor.
@@ -5389,7 +5326,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“You say that, but all I can see is the ceiling.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Set up the call and let Dad choose what we talk about → Dad: “Look at the booklet.” · Sort a collection and send a photo to a friend, with consent → Noam: “Write where each thing came from too.” · Finish a personal goal outside football → Keren: “What were you working on?”
 - **Handoff back to gameplay:** the mini-game “The call”. Then control returns in the street at Home.
@@ -5444,7 +5381,7 @@
 - **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Noam and him, a two-shot at the hook. Close: on the turning point (“Two sheets, one word different. “Which came first? Don’t say it doesn…”). Hold on Noam after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Keep room for both versions → “Two pages in the album. He asks to record the bridge between them on the next trip.” · Pick the older one → “He crosses the newer one out, and then un-crosses it.” · Say it doesn’t matter → “He folds both sheets away.”
 - **Handoff back to gameplay:** Control returns in the street at The press desk; the next person with something for him is marked.
@@ -5476,7 +5413,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Maya and him, a two-shot at the hook. Close: on the turning point (“Who still needs a lift?” The match is over. She sorts everyone’s. No…”). Hold on Maya after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Ask how she’s getting home → “She stops. “Nobody asks that.” She chooses to stay, and it’s her choice.” · Help her sort the lifts → “Faster with two. She still gets home last.” · Tell her she’s amazing → “She smiles the way you smile at a stranger.”
 - **Handoff back to gameplay:** Control returns in the street at Travel hub; the next person with something for him is marked.
@@ -5508,7 +5445,7 @@
 - **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“A worker has a reservation. It ruins the neat summary. “Do we write i…”). Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Record it, even if it’s messy → “The next meeting, he is ready to speak without her.” · Keep the summary clean → “Clean. And wrong, she says, quietly.” · Ask him to say it himself → “He does. Shakily. It’s in the minutes in his words.”
 - **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
@@ -5540,7 +5477,7 @@
 - **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Adam and him, a two-shot at the hook. Close: on the turning point (“We check it, fine. When? Give me a date or give me the decision.”). Hold on Adam after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** A temporary fix, and a date to review it → “He comes back on the date, even though the first fix failed.” · Decide now → “Done today. Undone next week.” · “We’ll look into it” → “He sits down, slowly, and says nothing.”
 - **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
@@ -5580,7 +5517,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The match is on after dessert.”). During “Cups on the café table” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Dinner only → no line: the aftermath card says it · Stay for the match too → no line: the aftermath card says it · Decline, keep in touch → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -5644,7 +5581,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 15:00. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Forty seconds of nothing” the camera does not move: precision input.
 - **Important prop:** tape
 - **Lighting:** afternoon (15:00): the sun 38° up in the north; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -5694,7 +5631,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“Finally a question with a simple answer.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Sit together without explaining that “it’s only a game” → Ofir: “Thanks for not saying that sentence.” · Ask for time for myself and say when we’ll meet → Dad: “I’ll wait by the exit, not chase you.” · Try to make the other’s disappointment smaller → Ofir: “If it’s nothing to you, don’t decide it’s nothing to me.”
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -5753,7 +5690,7 @@
 - **Camera plan:** Wide: The pitch (on HaRav Kook) at 15:40. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An argument about nothing: who scored that one, years ago.”). During “Nearest the wall” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** afternoon (15:40): the sun 29° up in the north; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Insist you were right → no line: the aftermath card says it · Agree, to keep sitting here → no line: the aftermath card says it · Check something you both have → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The pitch; the next person with something for him is marked.
@@ -5831,7 +5768,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the whistle nobody leaves. You turn round and the little one isn’t…”). During “The encore” the camera does not move: precision input.
 - **Important prop:** A blade of grass in a programme · phonecard
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Find them and lift them up → no line: the aftermath card says it · Find them, then find the old crew → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -5906,7 +5843,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Sort it” the camera does not move: precision input.
 - **Important prop:** paper · bag
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -5968,7 +5905,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -6019,7 +5956,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The banner” the camera does not move: precision input.
 - **Important prop:** paint · cloth · paper · scissors · battery
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -6077,7 +6014,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -6127,7 +6064,7 @@
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Later, at the gig: the encore, or the cases to pack.”). During “The counter” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Make the encore → no line: the aftermath card says it · Pack the gear → no line: the aftermath card says it · Stay at the till → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -6197,7 +6134,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Nobody stands there now.”). During “The concourse” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a moment → no line: the aftermath card says it · Walk on quietly → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -6259,7 +6196,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The old gate is a wall now. A steward is watching. He knows your face.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** What stayed
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be a plain supporter → no line: the aftermath card says it · Take a new role, if asked → no line: the aftermath card says it · Stay at a distance → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -6322,7 +6259,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An old man points at a scarf in the case. “That was mine.””). During “The exhibition” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Put the givers’ names on the cards → no line: the aftermath card says it · Let the things speak for themselves → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -6383,7 +6320,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Good. Progress.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Basket memory
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Ask what they saw and listen → Pogi: “What stayed with you most from tonight?” · Tell a short memory, only if they ask → Efi: “Short.” · Go out to eat and talk tomorrow → Efi: “Same place?”
 - **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
@@ -6441,7 +6378,7 @@
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 18:50. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The first shift” the camera does not move: precision input.
 - **Important prop:** The kiosk’s sign · The album · bag · paper
 - **Lighting:** dusk (18:50): the sun 32° up in the south; lamps, windows and the floodlight banks lit; exposure 1.12, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -6496,7 +6433,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “Sort it” the camera does not move: precision input.
 - **Important prop:** Two captions · paper
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Compare the sources → no line: the aftermath card says it · Keep both views → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -6559,7 +6496,7 @@
 - **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Noam and him, a two-shot at the hook. Close: on the turning point (“I want to record the bridge between the two versions. On the next tri…”), and on every line the script marks close. Hold on Noam after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Sing the old version on the bus → “The bus joins on the second line. He records it all.” · Bring your father to sing it → “Dad sings it, slower, the old way. The collector cries.” · “I don’t sing.” → Noam: “Everyone sings on a bus.”
 - **Handoff back to gameplay:** the mini-game “Start the song”. Then control returns in the street at The press desk.
@@ -6608,7 +6545,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Maya and him, a two-shot at the hook. Close: on the turning point (“The man you sat with. He asked for you by name. He wants to come to a…”), and on every line the script marks close. Hold on Maya after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Take him to the next game → “He stands the whole ninety minutes. He says he’d forgotten the noise.” · Listen with him at his flat → “His radio, your ears, his commentary on the commentary.” · Get him a ticket and a lift → “He goes. He sends a photo of the stand.”
 - **Handoff back to gameplay:** the mini-game “The concourse”. Then control returns in the street at Travel hub.
@@ -6661,7 +6598,7 @@
 - **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“And on Monday, what do you pay with? Money you have and money that lo…”), and on every line the script marks close. Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Keep the reserve, promise less today → Michal: “Fewer promises today, more room later.” · Bring in a partner and write the real title → Michal: “Partner. No inflating.” · Pull out → Michal: “A business decision. Not a disgrace.”
 - **Handoff back to gameplay:** the mini-game “The window”. Then control returns in the street at The club office.
@@ -6710,7 +6647,7 @@
 - **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Adam and him, a two-shot at the hook. Close: on the turning point (“We deliver. You’re still responsible for checking. Three goals. Which…”), and on every line the script marks close. Hold on Adam after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Fans’ service first: time to an answer → Adam: “Not just how many got an answer. How many got it solved.” · Three goals, and you check each monthly → Adam: “You don’t hide behind the appointment. Good.” · “I trust you. Don’t bother me.” → Adam: “That’s not trust. That’s leaving.”
 - **Handoff back to gameplay:** the mini-game “Sort it”. Then control returns in the street at The shop floor.
@@ -6757,7 +6694,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“Neither are you, but that never stopped you.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Play a fixed time and let others lead → Efi: “You’re really coming off as a sub?” · Coach or film, and leave a place in the line-up → Metuki: “So this time you hold my bag?” · Come only to the get-together after → Ofir: “Does that need a warm-up too?”
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -6810,7 +6747,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook. Close: on the turning point (“This night is real without inventing an ending for it.”). Hold on Ofir after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Derby score memory
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 4 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Keep the photo with an exact caption → Amit: “This night.” Good.” · Share the joy with someone who didn’t come → Efi: “Shall I put you on speaker?” · Go back to my commitment after the game → Ofir: “Leaving already?”
 - **Handoff back to gameplay:** the mini-game “One exposure”. Then control returns in the street at The corner.
@@ -6863,7 +6800,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Yosef and him, a two-shot at the hook. Close: on the turning point (“Well, at least we’ve found the problem.”). Hold on Yosef after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Ask what voice the members still have → Freddy: “That’s a question you can check in the document.” · Back the growth and demand one concrete commitment → Yosef: “What do you actually want to happen?” · Say I want to stay a fan without being in management → Efi: “You still coming with me?”
 - **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
@@ -6917,7 +6854,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Maya and him, a two-shot at the hook. Close: on the turning point (“It doesn’t need sorting now.”). Hold on Maya after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Stay with a person who asked for company → Maya: “Thank you. No need to take a picture.” · Choose a small, agreed piece of help → Maya: “I’ll send only what we agreed.” · Not now. Carry on without a memorial scene → Maya: “That’s fine. There’s nothing to explain.”
 - **Handoff back to gameplay:** Control returns in the street at Travel hub; the next person with something for him is marked.
@@ -6976,7 +6913,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the gate, someone is already doing your old job. It is the boy who…”). During “The banner” the camera does not move: precision input.
 - **Important prop:** The card for one evening
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be in the crowd → no line: the aftermath card says it · Offer a small hand → no line: the aftermath card says it · Say you’d like to take it up again → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -7050,7 +6987,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“So where do we stand now?” Everybody still argues about that.”). During “The crowd” the camera does not move: precision input.
 - **Important prop:** The first scarf
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** The old step → no line: the aftermath card says it · Somewhere new, together → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -7123,7 +7060,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Now I understand how hard it is not to find a sentence straight away.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Carry on with football at a pace that suits me → Dad: “Then we go when it suits.” · Focus on the basketball for now → Efi: “You don’t have to explain why.” · Make room for both of them a little less → Dad: “I’ll ring even when there’s no result.”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -7176,7 +7113,7 @@
 - **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Lina and him, a two-shot at the hook. Close: on the turning point (“Let’s talk slowly.”). Hold on Lina after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Explain my position and ask what she heard → Lina: “I still don’t agree with all of it.” · Set a boundary and stop the conversation for now → Lina: “Fine. We won’t solve this by force.” · Keep the friendship around another, agreed subject → Lina: “We can talk about the visit we planned, without pretending it’s all solved.”
 - **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
@@ -7229,7 +7166,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 14:00. Medium: Asaf and him, a two-shot at the hook. Close: on the turning point (“Today I’m helping you.”). Hold on Asaf after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Hand out roles, ask who can, and do it → Asaf: “Now let them work.” · Ask to be mentored in one role instead of pretending I’m ready → Asaf: “That’s a good start.” · Choose to end a term and leave a successor who agreed → Asaf: “The role moves on. Your years stay.”
 - **Handoff back to gameplay:** Control returns in the street at The workshop; the next person with something for him is marked.
@@ -7290,7 +7227,7 @@
 - **Camera plan:** Wide: The workshop (on Yaavets) at 16:50, the street walking toward the ground. Medium: Efi and him, a two-shot at the hook. Close: on the turning point (“Of course you have.”). Hold on Efi after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Eurocup photo · Eurocup trip
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Watch with the people from the road and keep a photo together → Yosef: “Not all of us were there for every moment.” · Go on the trip when there’s a budget and agreement → Roma: “Who’s responsible for getting back?” · Be happy through a short call and carry on with my life → Efi: “I wanted you to know.”
 - **Handoff back to gameplay:** the mini-game “One exposure”. Then control returns in the street at The workshop.
@@ -7348,7 +7285,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Why, did that go up too?”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Suggest we see the team together abroad → Dad: “Are you serious?” · If I live abroad, invite Dad to meet in Europe → Dad: “So I come to you?” · Open the plan in a calm talk, without a money promise → Dad: “We don’t have to settle everything now.”
 - **Handoff back to gameplay:** the mini-game “The window”. Then control returns in the street at Home.
@@ -7404,7 +7341,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Amit and him, a two-shot at the hook. Close: on the turning point (“Then take responsibility. That’s more than a ticket.”). Hold on Amit after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 4 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Pay my share of a modest trip we agreed → Dad: “My part’s settled. Yours?” · Pay for the trip for both of us from money I can spare → Dad: “Thank you. Now no waving the receipt.” · Pay for three when the kid chose to come → The little one: “Did you keep time for a walk too?” · Make a savings and work plan before confirming a trip → Amit: “Six work jobs. We pick days for them, we don’t gamble money.”
 - **Handoff back to gameplay:** the mini-game “The window”. Then control returns in the street at The corner.
@@ -7464,7 +7401,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Fine. I liked that answer.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 2 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** I want this evening with you → Dad: “Then we go at our own pace.” · I need to plan the trip first, not just promise → Dad: “Check. I’m here.”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -7511,7 +7448,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“And for one new day.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 2 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Invite him and plan it together → Dad: “You’re waiting for me?” · If things are tense, open with a talk to make it right first → Dad: “A ticket doesn’t fix the talk we didn’t have.”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -7558,7 +7495,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Amit and him, a two-shot at the hook. Close: on the turning point (“Good. Now we can start.”). Hold on Amit after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Approve a fictional branch and check the terms → Amit: “We check before we commit.” · Stay in the documented history and choose influence without control → Freddy: “Then we’ll look for a role that fits that.” · Walk away from the deal and carry on with the life I built → Amit: “Are you sure?”
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -7611,7 +7548,7 @@
 - **Camera plan:** Wide: The club office (on Sheerit Israel) at 14:00. Medium: Michal and him, a two-shot at the hook. Close: on the turning point (“Before I say yes.”). Hold on Michal after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Define authority and agree the work with whoever’s willing → Adam: “Now I know what I agreed to.” · Start with one more trial project before a deal → Michal: “We’ll do something small together and see how you work.” · Realise there’s no team available and stop this deal → Adam: “Better you know it now.”
 - **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
@@ -7664,7 +7601,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Amit and him, a two-shot at the hook. Close: on the turning point (“Now it’s the same conversation.”). Hold on Amit after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Go ahead with committed funding and full cover → Michal: “This money is available, and the reserve stays for running it.” · Bring in a partner and accept I may not have control → Amit: “Then we write the real title.” · Pull out because the reserve isn’t enough → Michal: “It’s a business decision. Not a disgrace.”
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -7717,7 +7654,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 14:00. Medium: Amit and him, a two-shot at the hook. Close: on the turning point (“That’s why we built a team.”). Hold on Amit after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Delegate the agreed part and keep the evening → Adam: “I’ll handle my part. Your signature stays at the time we set.” · Agree a change of evening and do the deal → Your other half: “We can move it to tomorrow. I’m agreeing, not guessing for you.” · Give up this deal window → Amit: “We can’t promise the same offer will come back.”
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -7770,7 +7707,7 @@
 - **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Adam and him, a two-shot at the hook. Close: on the turning point (“Don’t tell him. Nobody could live with him.”). Hold on Adam after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Put twelve into service and eight into development → Adam: “We cut the waiting and measure complaints solved.” · Put eight into service, six into development and keep six in reserve → Michal: “Fewer promises today, more room later.” · Appoint management to run it and oversee three goals → Adam: “We deliver. You’re still responsible for checking.”
 - **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
@@ -7829,7 +7766,7 @@
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The van is at the corner an hour early. Half of it isn’t packed.”). During “The first shift” the camera does not move: precision input.
 - **Important prop:** The note on a favour · bag
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Pay him to wait → no line: the aftermath card says it · Ask for a partner → no line: the aftermath card says it · Promise less, keep it → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -7908,7 +7845,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** An empty space on the shelf · scarf
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Tell them, and give it → no line: the aftermath card says it · Say it can wait until they ask again → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -7981,7 +7918,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the crossing he stops for breath.”). During “His hand” the camera does not move: precision input.
 - **Important prop:** The walk home at his pace
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Sit on the bench a while → no line: the aftermath card says it · Ask him about the old days → no line: the aftermath card says it · Call for a ride → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -8052,7 +7989,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Then show me the plan.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Plan a trip for Dad and me → Dad: “It doesn’t need to be the most expensive.” · Ask the kid and accept his choice → The little one: “I want to come. Can there be something that isn’t a game too?” · Arrange to meet in Europe from two homes → Dad: “Where will you wait for me?”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8108,7 +8045,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Fine. Annoying answer, but a good one.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Walk together and let him choose where we stop → Dad: “We’ll sit here a moment.” · Let the kid lead a short stretch, with agreement → The little one: “Are you coming?” · Meeting from abroad, wait for Kobi at the spot we agreed → Dad: “I thought you’d stand there with a sign.”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8164,7 +8101,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Don’t start being Amit.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** Finale memory · Finale actual party photo · Finale memory
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Give Dad the keepsake I chose from the box → Dad: “You remember this?” · Photograph whoever came with me → Dad: “Wait, I wasn’t looking yet.” · Put the phone down and be with him → Dad: “Are you all right?”
 - **Handoff back to gameplay:** the mini-game “From your hand to theirs”. Then control returns in the street at Home.
@@ -8224,7 +8161,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook. Close: on the turning point (“Then let’s eat meanwhile.”). Hold on Dad after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 5 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Dad and me — carry on into the evening together → Pogi: “Once, you led me.” · Three generations — let the kid choose the way back → The little one: “Come on, I found a place.” · For old times’ sake — I don’t have to go back to being who I was → Dad: “Did you enjoy it?”
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8286,7 +8223,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 16:50, the street walking toward the ground. Medium: Batya and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the top of the steps he lets go of your hand. He has seen a way th…”). During “The crowd” the camera does not move: precision input.
 - **Important prop:** scarf · sticker
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Batya (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Go where he wants → no line: the aftermath card says it · Ask for a bit more time → no line: the aftermath card says it · Part a while, with a plan he can use → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8360,7 +8297,7 @@
 - **Camera plan:** Wide: Kiosk corner (SoGood on Luria) at 10:20. Medium: Rafi and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Midnight. Somebody has to lock up.”). During “Arms full” the camera does not move: precision input.
 - **Important prop:** A key on a string · bag · battery
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Rafi (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Give the key to the youngest → no line: the aftermath card says it · Stay last, like he did → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -8436,7 +8373,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Who held this before you?”). During “Rolled cuffs” the camera does not move: precision input.
 - **Important prop:** The page left open
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Tell who gave it → no line: the aftermath card says it · Tell what it cost → no line: the aftermath card says it · Admit you don’t remember it all → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8516,7 +8453,7 @@
 - **Camera plan:** Wide: The corner (on Geula) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the turnstiles they stop. They have never been in.”). During “The table” the camera does not move: precision input.
 - **Important prop:** A spare ticket, never used · ticket
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Take them through your gate → no line: the aftermath card says it · Go in their way → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -8590,7 +8527,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Dad can’t do steps. The young ones can’t do slow. You can’t find your…”). During “The real one” the camera does not move: precision input.
 - **Important prop:** The plan
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** The direct way, if it suits all → no line: the aftermath card says it · Pay for the easier way → no line: the aftermath card says it · Let someone else lead a part → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8666,7 +8603,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The tunnel. Floodlights ahead. He breathes in.”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** Two tickets, side by side
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Step out at his pace → no line: the aftermath card says it · Go first and wave him on → no line: the aftermath card says it · Let your host lead the way → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8750,7 +8687,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The song starts, and all of them are looking at the pitch. You are lo…”). During “Start the song” the camera does not move: precision input.
 - **Important prop:** The evening we chose · ticket
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Stay inside it, with them → no line: the aftermath card says it · Capture one thing → no line: the aftermath card says it · Step away if you need to → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -8830,7 +8767,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At home, the things on the shelf. What stays with whom?”). During “The encore” the camera does not move: precision input.
 - **Important prop:** The road home
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Keep it, no need to pass it all on → no line: the aftermath card says it · Offer it to someone who wants it → no line: the aftermath card says it · Tell it, or not, without an object → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -8908,7 +8845,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Saturday is somebody’s job too. Who covers yours?”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** Two away tickets
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Ask someone to cover for you → no line: the aftermath card says it · Take the day, and pay for it → no line: the aftermath card says it · Nothing to cover. Pack a sandwich → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -8980,7 +8917,7 @@
 - **Camera plan:** Wide: Travel hub (Elifelet on Simtat Shlush) at 14:00. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“His hand on your arm. Listen. The crowd, under the talking. One breat…”).
 - **Important prop:** The last away day, with Dad
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Lead it → no line: the aftermath card says it · Join late → no line: the aftermath card says it · Listen, shoulder to shoulder → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Travel hub; the next person with something for him is marked.
@@ -9060,7 +8997,7 @@
 - **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 17:30. Medium: Ofir and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. A kid stands there now, checking e…”). During “Run for the bus” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Ofir (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a minute → no line: the aftermath card says it · Nod, and walk on → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -9128,7 +9065,7 @@
 - **Camera plan:** Wide: Home (on Shalom Aleichem) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the door, somebody is waiting to see you off.”). During “The door” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); the city’s sea under it; now and then: gulls, tram. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Take what they hand you → no line: the aftermath card says it · Leave it with them → no line: the aftermath card says it · Just a word, and go → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.

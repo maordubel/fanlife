@@ -54,5 +54,5 @@ export function overBus(line: readonly P2[], cum: readonly number[], u: number, 
   const s = back ? -1 : 1, p = smooth(line, cum, u - s * (12 + 5 * k), 5), l = smooth(line, cum, u + s * (10 + 32 * k), 14)
   // round a corner the end of the road is off to the side: the lens turns to it only as far as the bus stays in the frame
   const b = alongRoad(line, cum, u), wb = Math.atan2(b.x - p.x, b.z - p.z), wl = Math.atan2(l.x - p.x, l.z - p.z), off = Math.atan2(Math.sin(wl - wb), Math.cos(wl - wb)), w = wb + Math.max(-BUS_IN, Math.min(BUS_IN, off)), far = Math.hypot(l.x - p.x, l.z - p.z)
-  return {at: {...p, y: 4.6 + 3.8 * k}, look: {x: p.x + Math.sin(w) * far, y: 2.6 + 0.6 * k, z: p.z + Math.cos(w) * far}, fov: 54 + 6 * k}
+  return {at: {...p, y: 4.6 + 3.8 * k}, look: {x: p.x + Math.sin(w) * far, y: 3.2 + 2.2 * k, z: p.z + Math.cos(w) * far}, fov: 54 + 6 * k}
 }

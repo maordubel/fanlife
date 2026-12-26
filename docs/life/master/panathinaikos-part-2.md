@@ -1,56 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
-### Age 42–45 (2020) · Where each thing came from `noam-where-from`
-
-*Conversation · with Makis (the song collector) · The press desk · played once; a person offers at most one a week*
-
-*Source: GOLD-02:crowd-noam, GX-ARC:pressure, the-worker:lib/life/content/screenplay/scenes.json#R03*
-
-**Open when:** after meeting Makis.
-
-**Direction**
-
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A conversation that leaves something behind.
-- **Who wants what:** Makis: The word that differs between two versions of a chant.
-- **What changes:** Every song with where it came from. · Your version had a word nobody had written down. · It matters to whoever wrote it.
-- **Playable action:** He chooses: Write the source under every song / Sing him the version you know / “It doesn’t matter which came first.”
-- **Establishing shot:** Wide on The press desk (on Αλεξάνδρας), midday, 14:00, 2020. Slate: on Αλεξάνδρας · midday · 14:00 · 2020.
-- **Blocking:** Makis at The press desk: Gets stuck on which version came first; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The press desk (on Αλεξάνδρας) at 14:00. Medium: Makis and him, a two-shot at the hook. Close: on the turning point (“Write where each thing came from too. So we don’t rewrite it again.”), and on every line the script marks close. Hold on Makis after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** none in his hands: the faces carry it
-- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
-- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
-- **Outcome reaction:** Write the source under every song → Makis: “Exactly.” · Sing him the version you know → “One word different. He gasps.” · “It doesn’t matter which came first.” → Makis: “It matters to whoever wrote it.”
-- **Handoff back to gameplay:** the mini-game “The loupe”. Then control returns in the street at The press desk.
-- **Contract (§4):** hook “Write where each thing came from too. So we don’t rewrite it again.” · need: Makis wants: The word that differs between two versions of a chant. · collision “Write where each thing came from too. So we don’t rewrite it again.” · approaches: 3 answers · play: the conversation · complication: Write the source under every song / Sing him the version you know / “It doesn’t matter which came first.” · payoff “Exactly.” · aftermath: Every song with where it came from. · Your version had a word nobody had written down. · It matters to whoever wrote it.
-
-**The scene, word for word**
-
-> **HOOK (stakes):** *Not every answer here is free.*
-
-> **Makis:** *(close)* “Write where each thing came from too. So we don’t rewrite it again.”
-
-**Cliffhanger after it:** Next time: “The bridge between versions”.
-
-**What he can do (3 choices; walking away is always open and loses nothing)**
-
-- **Write the source under every song** `source`
-  > **Makis:** “Exactly.”
-  - **What stays:** “Every song with where it came from.” · later he is greeted: “He shows you a new source he found.”
-  - **Effects:** fondness +2 · trust +2
-  - **Mini-game:** “The loupe” (`programme-hunt`) — Find the odd seam. How: Move the lens slowly. Hold it over the seam. Look for the flaw. Rest the lens over it, choose the matching kit, then inspect the knot.
-
-- **Sing him the version you know** `sing`
-  > *One word different. He gasps.*
-  - **What stays:** “Your version had a word nobody had written down.” · later he is greeted: “He asks you to sing it again, every time.”
-  - **Effects:** fondness +2 · trust +1
-
-- **“It doesn’t matter which came first.”** `skip`
-  > **Makis:** “It matters to whoever wrote it.”
-  - **What stays:** “It matters to whoever wrote it.” · later he is greeted: “He looks at you over his glasses.”
-  - **Effects:** fondness -1
-
 ### Age 42–45 (2020) · One thing `maya-one-thing`
 
 *Conversation · with Rena (the one who knows who needs help) · Travel hub · played once; a person offers at most one a week*
@@ -70,7 +19,7 @@
 - **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Rena and him, a two-shot at the hook. Close: on the turning point (“Being with someone who doesn’t want to be alone.”), and on every line the script marks close. Hold on Rena after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 3 lines, on the last one; leaving is always open.
 - **Outcome reaction:** Stay with the person who asked for company → Rena: “Thank you. No need to take a picture.” · Take one small, agreed task → Rena: “I’ll send only what we agreed.” · “Not now.” → Rena: “That’s fine. There’s nothing to explain.”
 - **Handoff back to gameplay:** the mini-game “The lost child”. Then control returns in the street at Travel hub.
@@ -123,7 +72,7 @@
 - **Camera plan:** Wide: The club office (on Π. Κυριάκου) at 14:00. Medium: Katerina and him, a two-shot at the hook. Close: on the turning point (“Do you want me on the team, or just my name on the slide? And who dec…”), and on every line the script marks close. Hold on Katerina after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Write down who decides what → Katerina: “Now I know what I agreed to. And what not.” · Start with one small project together → Katerina: “We’ll see how you work. Without me trusting you in advance.” · Admit there’s no team yet and stop → Katerina: “Better you know it now.”
 - **Handoff back to gameplay:** the mini-game “The guarantee”. Then control returns in the street at The club office.
@@ -174,7 +123,7 @@
 - **Camera plan:** Wide: The shop floor (Πιέτρης on Πανόρμου) at 14:00. Medium: Sokratis and him, a two-shot at the hook. Close: on the turning point (“I’ll handle my part today. Your signature stays at the time we set. U…”), and on every line the script marks close. Hold on Sokratis after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Let him handle the agreed part, keep your evening → Sokratis: “That’s exactly the deal.” · Move the evening, by agreement → “I’m agreeing, not guessing for you.” Tomorrow, written down.” · Do it all yourself, tonight → Sokratis: “Then what am I for?”
 - **Handoff back to gameplay:** the mini-game “The first shift”. Then control returns in the street at The shop floor.
@@ -221,7 +170,7 @@
 - **Camera plan:** Wide: The press desk (on Αλεξάνδρας) at 14:00. Medium: Makis and him, a two-shot at the hook. Close: on the turning point (“Two sheets, one word different. “Which came first? Don’t say it doesn…”). Hold on Makis after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Keep room for both versions → “Two pages in the album. He asks to record the bridge between them on the next trip.” · Pick the older one → “He crosses the newer one out, and then un-crosses it.” · Say it doesn’t matter → “He folds both sheets away.”
 - **Handoff back to gameplay:** Control returns in the street at The press desk; the next person with something for him is marked.
@@ -253,7 +202,7 @@
 - **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Rena and him, a two-shot at the hook. Close: on the turning point (“Who still needs a lift?” The match is over. She sorts everyone’s. No…”). Hold on Rena after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Ask how she’s getting home → “She stops. “Nobody asks that.” She chooses to stay, and it’s her choice.” · Help her sort the lifts → “Faster with two. She still gets home last.” · Tell her she’s amazing → “She smiles the way you smile at a stranger.”
 - **Handoff back to gameplay:** Control returns in the street at Travel hub; the next person with something for him is marked.
@@ -285,7 +234,7 @@
 - **Camera plan:** Wide: The club office (on Π. Κυριάκου) at 14:00. Medium: Katerina and him, a two-shot at the hook. Close: on the turning point (“A worker has a reservation. It ruins the neat summary. “Do we write i…”). Hold on Katerina after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Record it, even if it’s messy → “The next meeting, he is ready to speak without her.” · Keep the summary clean → “Clean. And wrong, she says, quietly.” · Ask him to say it himself → “He does. Shakily. It’s in the minutes in his words.”
 - **Handoff back to gameplay:** Control returns in the street at The club office; the next person with something for him is marked.
@@ -317,7 +266,7 @@
 - **Camera plan:** Wide: The shop floor (Πιέτρης on Πανόρμου) at 14:00. Medium: Sokratis and him, a two-shot at the hook. Close: on the turning point (“We check it, fine. When? Give me a date or give me the decision.”). Hold on Sokratis after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** A temporary fix, and a date to review it → “He comes back on the date, even though the first fix failed.” · Decide now → “Done today. Undone next week.” · “We’ll look into it” → “He sits down, slowly, and says nothing.”
 - **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
@@ -357,7 +306,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The match is on after dessert.”). During “Cups on the café table” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Dinner only → no line: the aftermath card says it · Stay for the match too → no line: the aftermath card says it · Decline, keep in touch → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -421,7 +370,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 15:00. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Forty seconds of nothing” the camera does not move: precision input.
 - **Important prop:** tape
 - **Lighting:** afternoon (15:00): the sun 38° up in the north; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -477,7 +426,7 @@
 - **Camera plan:** Wide: The pitch (Αθλητικό Κέντρο ΟΝΑ Δήμος Αθηναίων on Μοσχοβίτη) at 15:40. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An argument about nothing: who scored that one, years ago.”). During “Nearest the wall” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** afternoon (15:40): the sun 29° up in the north; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Insist you were right → no line: the aftermath card says it · Agree, to keep sitting here → no line: the aftermath card says it · Check something you both have → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The pitch; the next person with something for him is marked.
@@ -555,7 +504,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 16:50, the street walking toward the ground. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the whistle nobody leaves. You turn round and the little one isn’t…”). During “The encore” the camera does not move: precision input.
 - **Important prop:** A blade of grass in a programme · phonecard
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Find them and lift them up → no line: the aftermath card says it · Find them, then find the old crew → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -630,7 +579,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “Sort it” the camera does not move: precision input.
 - **Important prop:** paper · bag
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -692,7 +641,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -743,7 +692,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The banner” the camera does not move: precision input.
 - **Important prop:** paint · cloth · paper · scissors · battery
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -801,7 +750,7 @@
 - **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 14:00. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** sandwich
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -851,7 +800,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The coat is small. One button is going.”). During “Run for the bus” the camera does not move: precision input.
 - **Important prop:** An old coat with one button
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Hold your breath → no line: the aftermath card says it · Let the button go → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -939,7 +888,7 @@
 - **Camera plan:** Wide: Kiosk corner (on Κηφισίας) at 10:20. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Later, at the gig: the encore, or the cases to pack.”). During “The counter” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Make the encore → no line: the aftermath card says it · Pack the gear → no line: the aftermath card says it · Stay at the till → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -1009,7 +958,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Nobody stands there now.”). During “The concourse” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a moment → no line: the aftermath card says it · Walk on quietly → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1071,7 +1020,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The old gate is a wall now. A steward is watching. He knows your face.”). During “The loupe” the camera does not move: precision input.
 - **Important prop:** What stayed
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be a plain supporter → no line: the aftermath card says it · Take a new role, if asked → no line: the aftermath card says it · Stay at a distance → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1134,7 +1083,7 @@
 - **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 14:00. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“An old man points at a scarf in the case. “That was mine.””). During “The exhibition” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Put the givers’ names on the cards → no line: the aftermath card says it · Let the things speak for themselves → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -1199,7 +1148,7 @@
 - **Camera plan:** Wide: Kiosk corner (on Κηφισίας) at 18:50. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point. During “The first shift” the camera does not move: precision input.
 - **Important prop:** The kiosk’s sign · The album · bag · paper
 - **Lighting:** dusk (18:50): the sun 32° up in the south; lamps, windows and the floodlight banks lit; exposure 1.12, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (none written); then the one last step.
 - **Outcome reaction:** the aftermath card says what stayed
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -1254,7 +1203,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Your drawing and the record don’t agree.”). During “Sort it” the camera does not move: precision input.
 - **Important prop:** Two captions · paper
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Compare the sources → no line: the aftermath card says it · Keep both views → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1317,7 +1266,7 @@
 - **Camera plan:** Wide: The press desk (on Αλεξάνδρας) at 14:00. Medium: Makis and him, a two-shot at the hook. Close: on the turning point (“I want to record the bridge between the two versions. On the next tri…”), and on every line the script marks close. Hold on Makis after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Sing the old version on the bus → “The bus joins on the second line. He records it all.” · Bring your father to sing it → “Dad sings it, slower, the old way. The collector cries.” · “I don’t sing.” → Makis: “Everyone sings on a bus.”
 - **Handoff back to gameplay:** the mini-game “Start the song”. Then control returns in the street at The press desk.
@@ -1366,7 +1315,7 @@
 - **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Rena and him, a two-shot at the hook. Close: on the turning point (“The man you sat with. He asked for you by name. He wants to come to a…”), and on every line the script marks close. Hold on Rena after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Take him to the next game → “He stands the whole ninety minutes. He says he’d forgotten the noise.” · Listen with him at his flat → “His radio, your ears, his commentary on the commentary.” · Get him a ticket and a lift → “He goes. He sends a photo of the stand.”
 - **Handoff back to gameplay:** the mini-game “The concourse”. Then control returns in the street at Travel hub.
@@ -1419,7 +1368,7 @@
 - **Camera plan:** Wide: The club office (on Π. Κυριάκου) at 14:00. Medium: Katerina and him, a two-shot at the hook. Close: on the turning point (“And on Monday, what do you pay with? Money you have and money that lo…”), and on every line the script marks close. Hold on Katerina after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Keep the reserve, promise less today → Katerina: “Fewer promises today, more room later.” · Bring in a partner and write the real title → Katerina: “Partner. No inflating.” · Pull out → Katerina: “A business decision. Not a disgrace.”
 - **Handoff back to gameplay:** the mini-game “The window”. Then control returns in the street at The club office.
@@ -1468,7 +1417,7 @@
 - **Camera plan:** Wide: The shop floor (Πιέτρης on Πανόρμου) at 14:00. Medium: Sokratis and him, a two-shot at the hook. Close: on the turning point (“We deliver. You’re still responsible for checking. Three goals. Which…”), and on every line the script marks close. Hold on Sokratis after each choice: the reply is the payoff, the face before the words.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
 - **Outcome reaction:** Fans’ service first: time to an answer → Sokratis: “Not just how many got an answer. How many got it solved.” · Three goals, and you check each monthly → Sokratis: “You don’t hide behind the appointment. Good.” · “I trust you. Don’t bother me.” → Sokratis: “That’s not trust. That’s leaving.”
 - **Handoff back to gameplay:** the mini-game “Sort it”. Then control returns in the street at The shop floor.
@@ -1521,7 +1470,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the gate, someone is already doing your old job. It is the boy who…”). During “The banner” the camera does not move: precision input.
 - **Important prop:** The card for one evening
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Be in the crowd → no line: the aftermath card says it · Offer a small hand → no line: the aftermath card says it · Say you’d like to take it up again → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1595,7 +1544,7 @@
 - **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 14:00. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“So where do we stand now?” Everybody still argues about that.”). During “The crowd” the camera does not move: precision input.
 - **Important prop:** The first scarf
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** The old step → no line: the aftermath card says it · Somewhere new, together → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -1674,7 +1623,7 @@
 - **Camera plan:** Wide: Kiosk corner (on Κηφισίας) at 10:20. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The van is at the corner an hour early. Half of it isn’t packed.”). During “The first shift” the camera does not move: precision input.
 - **Important prop:** The note on a favour · bag
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Pay him to wait → no line: the aftermath card says it · Ask for a partner → no line: the aftermath card says it · Promise less, keep it → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -1753,7 +1702,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“They hold up the scarf. “Was this yours first?” Dad: “Mine, actually.””). During “From your hand to theirs” the camera does not move: precision input.
 - **Important prop:** An empty space on the shelf · scarf
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Tell them, and give it → no line: the aftermath card says it · Say it can wait until they ask again → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -1826,7 +1775,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the crossing he stops for breath.”). During “His hand” the camera does not move: precision input.
 - **Important prop:** The walk home at his pace
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Sit on the bench a while → no line: the aftermath card says it · Ask him about the old days → no line: the aftermath card says it · Call for a ride → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -1903,7 +1852,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 16:50, the street walking toward the ground. Medium: Foteini and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the top of the steps he lets go of your hand. He has seen a way th…”). During “The crowd” the camera does not move: precision input.
 - **Important prop:** scarf · sticker
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Foteini (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Go where he wants → no line: the aftermath card says it · Ask for a bit more time → no line: the aftermath card says it · Part a while, with a plan he can use → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -1977,7 +1926,7 @@
 - **Camera plan:** Wide: Kiosk corner (on Κηφισίας) at 10:20. Medium: Vangelis and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Midnight. Somebody has to lock up.”). During “Arms full” the camera does not move: precision input.
 - **Important prop:** A key on a string · bag · battery
 - **Lighting:** morning (10:20): the sun 50° up in the south-east; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Vangelis (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Give the key to the youngest → no line: the aftermath card says it · Stay last, like he did → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Kiosk corner; the next person with something for him is marked.
@@ -2053,7 +2002,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Who held this before you?”). During “Rolled cuffs” the camera does not move: precision input.
 - **Important prop:** The page left open
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Tell who gave it → no line: the aftermath card says it · Tell what it cost → no line: the aftermath card says it · Admit you don’t remember it all → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2133,7 +2082,7 @@
 - **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the turnstiles they stop. They have never been in.”). During “The table” the camera does not move: precision input.
 - **Important prop:** A spare ticket, never used · ticket
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd far off, growing with every step toward the ground (1% here); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd far off, growing with every step toward the ground (1% here); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Take them through your gate → no line: the aftermath card says it · Go in their way → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
@@ -2207,7 +2156,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Dad can’t do steps. The young ones can’t do slow. You can’t find your…”). During “The real one” the camera does not move: precision input.
 - **Important prop:** The plan
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** The direct way, if it suits all → no line: the aftermath card says it · Pay for the easier way → no line: the aftermath card says it · Let someone else lead a part → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2283,7 +2232,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The tunnel. Floodlights ahead. He breathes in.”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** Two tickets, side by side
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Step out at his pace → no line: the aftermath card says it · Go first and wave him on → no line: the aftermath card says it · Let your host lead the way → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2367,7 +2316,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 16:50, the street walking toward the ground. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The song starts, and all of them are looking at the pitch. You are lo…”). During “Start the song” the camera does not move: precision input.
 - **Important prop:** The evening we chose · ticket
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
-- **Sound:** the street’s air (amb-street-day, 22%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Stay inside it, with them → no line: the aftermath card says it · Capture one thing → no line: the aftermath card says it · Step away if you need to → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -2447,7 +2396,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At home, the things on the shelf. What stays with whom?”). During “The encore” the camera does not move: precision input.
 - **Important prop:** The road home
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Keep it, no need to pass it all on → no line: the aftermath card says it · Offer it to someone who wants it → no line: the aftermath card says it · Tell it, or not, without an object → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -2525,7 +2474,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“Saturday is somebody’s job too. Who covers yours?”). During “Written or spoken” the camera does not move: precision input.
 - **Important prop:** Two away tickets
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Ask someone to cover for you → no line: the aftermath card says it · Take the day, and pay for it → no line: the aftermath card says it · Nothing to cover. Pack a sandwich → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
@@ -2597,7 +2546,7 @@
 - **Camera plan:** Wide: Travel hub (Alexandras/Soutsou on Αλεξάνδρας) at 14:00. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“His hand on your arm. Listen. The crowd, under the talking. One breat…”).
 - **Important prop:** The last away day, with Dad
 - **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-street-day, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Lead it → no line: the aftermath card says it · Join late → no line: the aftermath card says it · Listen, shoulder to shoulder → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Travel hub; the next person with something for him is marked.
@@ -2677,7 +2626,7 @@
 - **Camera plan:** Wide: The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) at 17:30. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The corner where you first waited. A kid stands there now, checking e…”). During “Run for the bus” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Stop a minute → no line: the aftermath card says it · Nod, and walk on → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
@@ -2745,7 +2694,7 @@
 - **Camera plan:** Wide: Home (on Θεοφάνους) at 18:10. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At the door, somebody is waiting to see you off.”). During “The door” the camera does not move: precision input.
 - **Important prop:** none in his hands: the faces carry it
 - **Lighting:** the gold hour (18:10): the sun 5° up in the north; lamps, windows and the floodlight banks lit; exposure 1.11, the road holding the light.
-- **Sound:** the street’s air (amb-street-dusk, 22%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Sound:** the street’s air (amb-park, 8%); now and then: bells. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
 - **Outcome reaction:** Take what they hand you → no line: the aftermath card says it · Leave it with them → no line: the aftermath card says it · Just a word, and go → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
