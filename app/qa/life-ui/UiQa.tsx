@@ -102,7 +102,7 @@ function One({ club, district, mark, screen, touch, reduced, accent }: { club: H
     if (d) d.textContent = '180 m'
     if (c) c.textContent = '18:25'
   })
-  const hud = (o: Partial<HudProps>) => <Hud title={next ? w(`story.m.${next.id}.title`) : undefined} steps={{ n: 2, of: 4 }} w={w} refs={refs} hidden={false} touch={touch} cam="chase" sprintOn={false} ghost={false} onCoachOk={noop} kicker={w('story.active.kicker', { title: next ? w(`story.m.${next.id}.title`) : '', n: '2', m: '4' })} objective={next ? w('story.next.life', { who: names[next.giver] ?? next.giver }) : ''} free={false} hasTarget
+  const hud = (o: Partial<HudProps>) => <Hud title={next ? w(`story.m.${next.id}.title`) : undefined} steps={{ n: 2, of: 4 }} w={w} refs={refs} hidden={false} touch={touch} cam="chase" sprintOn={false} kicker={w('story.active.kicker', { title: next ? w(`story.m.${next.id}.title`) : '', n: '2', m: '4' })} objective={next ? w('story.next.life', { who: names[next.giver] ?? next.giver }) : ''} free={false} hasTarget
     place={null} banner={null} near={null} cash={42} stickAt={null} onMap={noop} onPause={noop} onBag={noop} onCam={noop} onTalk={noop} onSprint={noop} onNotebook={noop} onAlbum={noop}
     album={{ season: '1986–87', n: 7, all: 24, whole: false }} heart={62} hello={w('hud.hello.evening', { name: 'Dani' })} people={3} stick={{ down: noop, move: noop, up: noop }} reduced={reduced} {...o} />
   const title = (hasSave: boolean) => <Walk on era={hasSave ? 'father' : 'child'} step="title"><Title w={w} mark={mark} crest={things?.crest ?? null} club={club.skin.name} clubHref="#" hasSave={hasSave} saveName="Dani" onContinue={noop} onNew={noop} onSettings={noop} cloud="out" onCloud={noop} /></Walk>

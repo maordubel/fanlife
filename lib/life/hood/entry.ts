@@ -51,6 +51,10 @@ export function firstHint(s: FirstSteps): {hint: FirstHint; key: string} | null 
   return {hint: 'go', key: 'story.entry.hint.go'}
 }
 
+/** the one line for somebody who comes back: how long it may stay, seconds (it never waits for a press and never lies over what is said) */
+export const COACH = {stay: 7} as const
+export const coachDone = (s: {moved: number; t: number}): boolean => s.moved >= FIRST.walk || s.t >= COACH.stay
+
 /** the first goal of a new life: the first offer's giver, in the first scene (the director's own order puts the morning first) */
 export const firstGoal = (offers: readonly {mission: Pick<Mission, 'id' | 'giver' | 'place'>}[]): {mission: string; giver: string; place: string} | null => {
   const o = offers[0]; return o ? {mission: o.mission.id, giver: o.mission.giver, place: o.mission.place} : null
