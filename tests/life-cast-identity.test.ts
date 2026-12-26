@@ -22,9 +22,9 @@ describe('LIFE named actors',()=>{
     expect(pick(40)?.asset).toBe('look-hta-ofir-adult')
     expect(pick(8)).toBe(ofir)
   })
-  it('does not share canonical actors with other clubs',()=>{
-    for(const id of ['mate','amit','efi','keren','ilan','elder','yonatan'])
-      expect(storyLook(id,32,'celtic',[ofir])).toBeNull()
+  it('is the same person at every club: the look never changes, only the clothes\' colours (owner, 25.12.2026)',()=>{
+    for(const c of ['celtic','panathinaikos','raja-casablanca'])for(const age of [8,15,32])for(const id of ['mate','amit','efi','keren','ilan','elder','yonatan'])
+      expect(storyLook(id,age,c,[ofir])?.asset,`${c} ${id} ${age}`).toBe(storyLook(id,age,club,[ofir])?.asset)
   })
   it('keeps adult roles distinct even on a shared skeleton',()=>{
     const actors=['mate','amit','efi','keren','ilan','elder','yonatan'].map(id=>storyLook(id,32,club,[]))
@@ -40,7 +40,7 @@ describe('LIFE his mother is one woman',()=>{
     expect(['mum','rachel'].every(isMother)).toBe(true)
     for(const c of [club,'panathinaikos','celtic','raja-casablanca']){
       const seen=new Set(['70s','80s','90s','00s','10s','20s',null].map(decade=>lookFor(index as never,{role:ROLE_OF.mum!,club:c,decade})?.id))
-      expect([c,...seen]).toEqual([c,c===club?'hta-rachel':'mother'])
+      expect([c,...seen]).toEqual([c,'hta-rachel'])
     }
   })
   it('has one name and one voice',()=>{

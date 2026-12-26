@@ -41,7 +41,8 @@
 
 /* HEAD — the documentary inset: the person today, a warm lamp, one line */
 .cnHead { pointer-events: auto; position: absolute; inset-inline-end: 12px; inset-block-start: calc(118px + var(--lg-safe-t)); inline-size: min(78vw, 22rem); display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 10px; border-radius: var(--r-4); background: radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--lg-club) 22%, transparent), transparent 60%), var(--lg-panel); box-shadow: var(--sh-panel); animation: cnSlide .5s var(--e-out) both, cnOut .4s ease-in calc(var(--cn-ms) - .4s) forwards; }
-.cnHead img, .cnHead .cnFace { inline-size: 76px; block-size: 96px; object-fit: cover; border-radius: var(--r-2); filter: sepia(.25) saturate(.9) contrast(1.05); }
+.cnHead img, .cnHead .cnFace { inline-size: 76px; block-size: 96px; object-fit: cover; border-radius: var(--r-2); filter: sepia(.25) saturate(.9) contrast(1.05); overflow: hidden; }
+.cnHead .cnFace img { filter: none; }
 .cnHead .cnFace { background: color-mix(in srgb, var(--lg-cream) 14%, transparent); display: grid; place-items: center; font: var(--fw-head) var(--fs-10)/1 var(--lg-head); color: var(--lg-cream); }
 .cnHead small { display: block; font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream-dim); }
 .cnHead em { display: block; margin-block: 2px 6px; font-family: var(--lg-body); font-size: var(--fs-2); color: var(--lg-cream-dim); }

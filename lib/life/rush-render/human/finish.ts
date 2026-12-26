@@ -37,7 +37,7 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
         float pupilAA = clamp(.5 * fwidth(radius), .014, .045);
         float pupil = 1.0 - smoothstep(.078 - pupilAA, .078 + pupilAA, radius);
         float limbus = smoothstep(.143,.19,radius);
-        vec3 pigment = clamp(diffuseColor.rgb * .63 + vec3(.103,.061,.038), vec3(.03), vec3(.29,.215,.16));
+        vec3 pigment = clamp(diffuseColor.rgb * .5 + vec3(.042,.022,.013), vec3(.03), vec3(.29,.215,.16));
         pigment *= (1.0 - .64 * limbus) * (1.01 - vIris.y * 1.55 + .073*spokes);
         vec3 sclera = mix(diffuseColor.rgb,vec3(.56,.525,.49),.72);
         diffuseColor.rgb = mix(sclera, mix(pigment,vec3(.009,.006,.005),pupil),iris);

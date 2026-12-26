@@ -14,6 +14,7 @@ import {DREAMS, type DreamId, type DreamView} from '@/lib/life/hood/dream'
 import {useHoldLane} from './card/bus'
 import {ScreenHead, type KitTab} from './ScreenHead'
 import sc from './screens.module.css'
+import {Portrait} from './Portrait'
 
 type W = (k: string, v?: Record<string, string>) => string
 
@@ -50,7 +51,7 @@ export function NotebookScreen({w, book, promises = [], who, place, looking, way
           {book.heard.length === 0 && <p className={css.lgNoteNone}>{w(book.promised ? 'hood.note.heard.busy' : 'hood.note.heard.none')}</p>}
           {book.heard.map(h => (
             <div key={h.id} className={css.lgNoteRow + ' ' + sc.person} data-on={looking === h.who}>
-              <span className={sc.face} aria-hidden="true">{face?.(h.who) ? <img src={face(h.who)!} alt="" loading="lazy" decoding="async" /> : <b>{who(h.who).charAt(0)}</b>}</span>
+              <span className={sc.face} aria-hidden="true">{face?.(h.who) ? <Portrait src={face(h.who)!} lazy /> : <b>{who(h.who).charAt(0)}</b>}</span>
               <span><b>{who(h.who)}</b><small>{w(h.matchday ? 'hood.note.heard.matchday' : 'hood.note.heard.at', {place: place(h.place)})}</small></span>
               <button type="button" className={css.lgBtn + ' min-h-tap'} data-size="s" data-primary={looking === h.who} aria-pressed={looking === h.who} onClick={() => onLook(looking === h.who ? null : h.who)}>{w(looking === h.who ? 'hood.note.looking' : 'hood.note.look')}</button>
             </div>

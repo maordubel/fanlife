@@ -3,16 +3,19 @@ import {leads, leadKey} from './leads'
 import {parts} from './storyLook'
 import {fitCast} from './fitCast'
 import {castWear, MIEN} from './castWear'
+import {cropOf, crownOf} from './hairline'
+import {onFace, onSheet} from './faces'
+import {groomOf} from './groom'
 
 // Related looks share a profile across decades. Dimensions are fractions of half the eye spacing.
 type Profile = [jaw: number, cheek: number, nose: number, brow: number, smile: number, cut: number, warmth: number, beard: number]
 const profiles: Record<string, Profile> = {
   father: [.09, -.03, .14, .04, .13, .94, .08, .13],
   'hta-kobi': [-.09, -.12, .02, .21, .29, .55, .28, .34],
-  'hta-pogi': [.07, .13, -.09, .12, .24, .81, .25, 0],
+  'hta-pogi': [.07, .13, -.09, .12, .24, .86, 0, 0],
   hero: [-.03, .025, .02, .045, .12, .95, .08, 0],
   mother: [-.07, .04, -.04, .09, .22, .97, .04, 0],
-  'hta-rachel': [.09, -.08, .12, .2, .08, .57, .64, 0],
+  'hta-rachel': [.09, -.08, .12, .2, .08, 1, 0, 0],
   'hta-amit': [-.09, .07, -.06, .13, .28, .66, .32, 0],
   'hta-efi': [.06, -.06, .14, -.04, .045, .77, .05, 0],
   'hta-keren': [-.1, .055, -.12, .16, .15, .84, .28, 0],
@@ -47,7 +50,7 @@ function profile(id: string) {
 }
 
 // Apply the offsets in the neutral pose once. Morph deltas, bone weights, gaze and lip sync stay intact.
-export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false, pilot=false) {
+export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.BufferGeometry, THREE.BufferGeometry>, mature=false, pilot=false, face: string | null=null, era=mature ? 2 : 0) {
   const spec = profile(id)
   const left = model.getObjectByName('eye_l'), right = model.getObjectByName('eye_r')
   if (!spec || !left || !right) return
@@ -58,11 +61,11 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
   const key = pilot ? leadKey(id) : ''
   const lead = leads[key]
   const [wide, chinL, eyeO, mouthW, lipsF, slant] = cw?.shape ?? lead?.shape ?? [0, 0, 0, 0, 0, 0]
-  const buzz=id.startsWith('look-hta-ofir-')
+  const crop=pilot ? cropOf(id) ?? groomOf(id, era)?.line ?? null : null, sheet=new THREE.Vector2(), moved=new THREE.Vector3(), turned=new THREE.Vector3()
   const adult=id==='look-hta-pogi-adult' || id==='look-hero-adult', young=id==='look-hta-pogi-18'
   const batya=id==='look-hta-neighbour', kobi=id==='look-hta-kobi', rafi=id==='look-hta-kiosk'
   const jaw=baseJaw+(adult?.075:young?.035:0)
-  const beard=id==='look-hero-adult'?.22:adult?.49:young?.125:kobi?.21:rafi?.16:baseBeard
+  const beard=face?0:id==='look-hero-adult'?.22:adult?.49:young?.125:kobi?.21:rafi?.16:crop?0:baseBeard
   const smile=batya?.55:id==='look-hta-ofir'?.025:adult?.085:baseSmile
   model.updateMatrixWorld(true)
   const eye = left.getWorldPosition(new THREE.Vector3()), other = right.getWorldPosition(new THREE.Vector3())
@@ -101,7 +104,8 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
       return
     }
     const scale = (hi - lo) / (top - bottom)
-    const normals = new Float32Array(count * 3)
+    const normals = new Float32Array(count * 3), skull = crop && m.name === 'Head' && src.attributes.normal ? new Float32Array(count * 3) : null
+    const to = face && m.name === 'Head' ? new Float32Array(count * 3) : null
     const pos = new Float32Array(count * 3), rgb = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
       const x = rest[3*i]!, y = rest[3*i+1]!, z = rest[3*i+2]!, u = Math.abs(x)
@@ -149,11 +153,18 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         r = (shade - ageShade + blush * .36) * (1 - stubble)
         g = (shade - ageShade - blush - .34 * lip) * (1 - .78 * stubble)
         b = (shade - ageShade - .71 * blush - .16 * lip) * (1 - .57 * stubble)
-        if(buzz){
-          const line=1.96-.19*ramp(u,1,1.9)-1.48*ramp(u,1.89,2.52)-2.38*ramp(-z,.57,3.8)
-          // the boy's near-black crop (hta-ofir), not a lighter brown: the grown man must read as the boy
-          const hair=ramp(y,line-.06,line+.07)*(.9+.06*Math.sin(91*x+114*y+z*48))
-          r*=1-hair;g*=1-hair*.97;b*=1-hair*.95
+        if(face && to){
+          // the sheet's proportions stand in for the drawn ones, and its own face for the drawn shadows
+          const k=onFace(x,y,z)
+          onSheet(face,x,y,sheet)
+          dx=(sheet.x-x)*k;dy=(sheet.y-y)*k
+          to[i*3]=sheet.x;to[i*3+1]=sheet.y;to[i*3+2]=z
+          r=g=b=1
+        }
+        if(crop){
+          const on=crownOf(p.set(x,y,z),crop.high,moved,turned)
+          dx+=moved.x;dy+=moved.y;dz+=moved.z
+          if(skull){p.fromBufferAttribute(src.attributes.normal as THREE.BufferAttribute,i).lerp(turned,on).normalize().toArray(skull,i*3)}
         }
       } else if(m.name==='Acc_cap_flat'){
         dy=rafi?.42*ramp(y,.45,2.1):0
@@ -185,7 +196,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         dz += -.19 * ends + (cut - 1) * ramp(z, 1.2, 2.7) * .64
         // Taper the ends at the shoulders and round off the outer hair cards.
         dx -= ends * x * .12
-        const curls=lead ? lead.curl*(adult ? .8 : 1) : batya?.19:adult||id==='look-hta-efi'?.145:kobi||id==='look-hta-rachel'?.105:.035
+        const curls=lead ? lead.curl*(adult ? .8 : 1) : batya?.19:adult||id==='look-hta-efi'?.145:kobi?.105:.035
         const wave=Math.sin(x*4.8+1.8*Math.sin(y*3)+z*1.35)
         if(rafi && m.name==='Hair_hat')dy-=.62*ramp(y,1.05,3.8)
         const cap=m.name==='Hair_hat'?0:ramp(y,-.8,1.8)
@@ -231,7 +242,11 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
     geo.morphTargetsRelative = src.morphTargetsRelative
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
     geo.setAttribute('color', new THREE.BufferAttribute(rgb, 3))
+    if (pilot && m.name === 'Head') geo.setAttribute('faceAt', new THREE.BufferAttribute(rest, 3)) // hairline.ts reads it by the pixel
+    if (to) geo.setAttribute('faceTo', new THREE.BufferAttribute(to, 3))
+    if (skull) geo.setAttribute('normal', new THREE.BufferAttribute(skull, 3))
     if (m.name.startsWith('Hair')) geo.setAttribute('normal', new THREE.BufferAttribute(normals, 3))
+    if (pilot && m.name === 'Head') neckDown(geo)
     cache.set(src, geo); m.geometry = geo
   })
   return {smile: cw ? Math.max(0, baseSmile * .4) : smile, brow, rest: cw ? MIEN[cw.mien] : undefined}
@@ -255,4 +270,32 @@ export function tailor(id:string,m:THREE.MeshStandardMaterial,year?:number|null)
   const clothes=id==='look-hta-kobi' && year!=null && year>=1990 ? track : wardrobe[id]
   const colour=clothes?.[m.name]
   if(colour)m.color.set(colour)
+}
+
+/**
+ * The head's skin ends at the throat and the body's begins a hair lower, with nothing between them: an open collar showed the hollow of
+ * his clothes as black teeth round the neck (seen in frames, 25.12.2026). The last ring of the neck runs on down inside, in its own skin.
+ */
+function neckDown(geo: THREE.BufferGeometry): void {
+  const P = geo.getAttribute('position'), at = geo.getAttribute('faceAt'), ix = geo.index; if (!ix || !at) return
+  // the open edges of the neck: a side only one face has, by where its ends stand (a seam of the picture is not an edge)
+  const key = (i: number) => `${P.getX(i).toFixed(4)},${P.getY(i).toFixed(4)},${P.getZ(i).toFixed(4)}`, edges = new Map<string, [number, number] | null>()
+  for (let i = 0; i + 2 < ix.count; i += 3) for (let k = 0; k < 3; k++) { const a = ix.getX(i + k), b = ix.getX(i + (k + 1) % 3), ka = key(a), kb = key(b); if (at.getY(a) > -4.2 || at.getY(b) > -4.2 || ka === kb) continue
+    const id = ka < kb ? ka + '|' + kb : kb + '|' + ka; edges.set(id, edges.has(id) ? null : [a, b]) }
+  const ring = [...edges.values()].filter((e): e is [number, number] => !!e); if (ring.length < 8) return
+  // half eye spacings to the mesh's own units, along each of its axes
+  let lo = 0, hi = 0; for (let i = 0; i < P.count; i++) { if (at.getY(i) < at.getY(lo)) lo = i; if (at.getY(i) > at.getY(hi)) hi = i }
+  const unit = (P.getY(hi) - P.getY(lo)) / Math.max(.1, at.getY(hi) - at.getY(lo)), first = new Map<number, number>(), from: number[] = [], tris: number[] = []
+  const low = (i: number) => { let n = first.get(i); if (n === undefined) { n = P.count + from.length; first.set(i, n); from.push(i) } return n }
+  for (const [a, b] of ring) { const c = low(a), d = low(b); tris.push(b, a, c, b, c, d) }
+  for (const [name, A] of Object.entries(geo.attributes)) {
+    const T = A as THREE.BufferAttribute, size = T.itemSize, out = new (T.array.constructor as Float32ArrayConstructor)((T.count + from.length) * size)
+    const one = new THREE.BufferAttribute(out, size, T.normalized)
+    for (let i = 0; i < T.count; i++) for (let k = 0; k < size; k++) one.setComponent(i, k, T.getComponent(i, k))
+    from.forEach((i, n) => { for (let k = 0; k < size; k++) one.setComponent(T.count + n, k, T.getComponent(i, k)) })
+    if (name === 'position') from.forEach((i, n) => { one.setXYZ(T.count + n, T.getX(i) * .97, T.getY(i) - 1.5 * unit, T.getZ(i) + (at.getZ(i) > -2.6 ? .28 : 0) * unit) })
+    geo.setAttribute(name, one)
+  }
+  if (geo.morphAttributes.position) geo.morphAttributes = Object.fromEntries(Object.entries(geo.morphAttributes).map(([k, list]) => [k, list!.map(A => { const T = A as THREE.BufferAttribute, one = new THREE.BufferAttribute(new Float32Array((T.count + from.length) * 3), 3); for (let i = 0; i < T.count; i++) one.setXYZ(i, T.getX(i), T.getY(i), T.getZ(i)); if (!geo.morphTargetsRelative) from.forEach((i, n) => one.setXYZ(T.count + n, T.getX(i), T.getY(i), T.getZ(i))); return one })]))
+  geo.setIndex([...Array.from({length: ix.count}, (_, i) => ix.getX(i)), ...tris])
 }

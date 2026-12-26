@@ -68,7 +68,7 @@ export const signatures: Record<string, Signature> = {
   'ath-kiosk':['cheekSquintLeft',.13,'stripe',.13,.91],
   'ath-neighbour':['browOuterUpRight',.1,'rib',.11,.86],
   kobi:['mouthDimpleLeft',.12,'plain',.12,.82],
-  rachel:['browInnerUp',.12,'rib',.14,.93],
+  rachel:['cheekSquintLeft',.12,'rib',.14,.93],
   kiosk:['cheekSquintRight',.16,'check',.16,.86],
   neighbour:['browOuterUpLeft',.13,'plain',.12,.91],
   pogi:['mouthSmileRight',.16,'panel',.18,.83],
@@ -108,6 +108,33 @@ export function dressTop(m:THREE.MeshStandardMaterial,g:THREE.BufferGeometry,s:S
       diffuseColor.rgb *= 1.-lifeCut.w*shade;`)
   }
   m.customProgramCacheKey=()=>key+'-life-cut-v1'
+}
+
+/** a cardigan worn open over a blouse (Mum's sheet): the front between its edges, and the collar, are the blouse's cloth */
+export function openFront(m: THREE.MeshStandardMaterial, blouse: string) {
+  // her top as it was packed: the middle of her at 0, from the hem to the collar -.567 to .567
+  const base = m.onBeforeCompile, key = m.customProgramCacheKey(), at = new THREE.Vector4(-.567, 1 / 1.134, 0, 0), cloth = new THREE.Color(blouse)
+  m.onBeforeCompile = (shader, renderer) => {
+    base.call(m, shader, renderer); shader.uniforms.frontAt = {value: at}; shader.uniforms.blouse = {value: cloth}
+    shader.vertexShader = 'uniform vec4 frontAt; varying vec3 vFront;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vFront=vec3(position.x-frontAt.z,position.y-frontAt.x,position.z-frontAt.w)*frontAt.y;`)
+    shader.fragmentShader = 'uniform vec3 blouse; varying vec3 vFront;\n' + shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      float gap=mix(.075,.13,smoothstep(.15,.8,vFront.y)), side=abs(vFront.x), soft=fwidth(side)+.003;
+      float shown=(1.-smoothstep(gap-soft,gap+soft,side))*step(0.,vFront.z);
+      shown=max(shown,smoothstep(.9,.92,vFront.y)*(1.-smoothstep(.125,.14,side)));
+      float fold=.93+.07*sin(vFront.x*95.+3.*sin(vFront.y*9.)), button=1.-smoothstep(.004,.009,length(vec2(vFront.x,mod(vFront.y,.13)-.065)));
+      float edge=1.-.45*(1.-smoothstep(0.,.018,abs(side-gap)))*step(0.,vFront.z)*(1.-smoothstep(.86,.9,vFront.y));
+      float grain=dot(sampledDiffuseColorLuma(),vec3(.3333));
+      diffuseColor.rgb=mix(diffuseColor.rgb*edge,blouse*fold*(1.-.35*button)*grain,shown);`)
+      .replace('void main() {', `vec3 sampledDiffuseColorLuma(){
+#ifdef USE_MAP
+      return vec3(clamp(dot(texture2D(map,vMapUv).rgb,vec3(.3333))*1.15,.55,1.));
+#else
+      return vec3(1.);
+#endif
+      }\nvoid main() {`)
+  }
+  m.customProgramCacheKey = () => key + '-front-v1'
 }
 
 /**

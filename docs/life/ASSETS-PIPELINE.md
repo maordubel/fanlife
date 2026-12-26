@@ -149,3 +149,12 @@ Pack index: https://static.makehumancommunity.org/assets/assetpacks.html
 Skin that a garment covers is deleted from `Body` (one ring is kept under every opening), so cloth cannot show skin through it when it bends.
 
 No real person's likeness: every face is MakeHuman macro values. No logo or text: tinted tops are flattened to grey.
+
+## The people's own faces (25.12.2026, rule life-drive-sheets-bind)
+
+The leads no longer wear a MakeHuman face. `public/life/assets/faces/<id>.webp` is the face off the owner's character sheet
+(Drive, `LIFE_REALISM_ASSET_DRAFTS/R6_character_reference`) or, where the Drive has none, off THE WORKER's plate
+(`public/life/art/face*.webp`); `scripts/life/faces/fit.py` says which is whose and solves how the head is moved to meet it.
+`public/life/assets/hair/strands.webp` is drawn in code (`strands.py`). `public/life/assets/portraits/<id>.webp` is the picture beside
+his words (`portraits.py`), from the same sources; `between.py` makes the one sheet between Mum's two, and the friends' twenties are the man's picture before the grey (`YOUNG`); `<id>-c.webp` is where the club's colour goes on his clothes. The landmarks and the
+cut-outs are read with MediaPipe (Apache-2.0) at the desk; nothing of it ships. The sheets and the plates are the owner's own.

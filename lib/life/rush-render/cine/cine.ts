@@ -5,6 +5,7 @@
  * friend. `frame(t)` reads the film at second t (`hood/cine/timeline.ts`) and draws it; seeking is free, so a test or
  * a contact sheet can ask any second.
  */
+import {clubCloth} from '../colour'
 import {createCloths} from '../../../kit/worn/cloth'
 import type {Print} from '../../../kit/worn/paint'
 import type {WornKit} from '../../../kit/worn/record'
@@ -86,7 +87,7 @@ export function createCine(o: CineOpts): CineView {
   const ms = cineMatch(film)
 
   /* the film's own people: the troupe's skinned bodies, dressed in their looks */
-  const troupe: Troupe = createTroupe({max: 8, lite, year: () => o.year})
+  const troupe: Troupe = createTroupe({max: 8, lite, year: () => o.year, cloth: hx => clubCloth(hx, o.colours.p, o.banned ?? (() => false))})
   scene.add(troupe.shadows)
   const fallback = (top: string, child: boolean, scale: number) => () => makeFigure({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'}, keep(kitTexture({primary: top, secondary: o.colours.s, trim: o.colours.s, pattern: 'plain'})), {child, scale, noBlob: true})
   const scarf = {p: o.colours.p, s: o.colours.s}

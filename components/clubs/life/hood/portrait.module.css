@@ -1,0 +1,4 @@
+/* a person's picture and the club's colour on what he wears, laid on each other point for point */
+.pic { position: relative; display: block; inline-size: 100%; block-size: 100%; overflow: hidden; isolation: isolate; border-radius: inherit; }
+.pic img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 14%; }
+.pic i { position: absolute; inset: 0; background: var(--lg-club, var(--lg-accent)); mix-blend-mode: multiply; pointer-events: none; mask: no-repeat 50% 14% / cover; -webkit-mask: no-repeat 50% 14% / cover; }

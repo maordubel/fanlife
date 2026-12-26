@@ -167,9 +167,9 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
         onClick={() => { if (long.current) { long.current = false; return } next() }} />
       <div className={css.air} dir={langDir(screenLang())}>
         {shown.map(k => { const b = beats[k]!, id = run + k, voice = b.as ?? 'talk', docked = (voice === 'phone' || (docks[id] ?? !at?.(b.who))) && b.who !== 'crowd' && b.who !== 'n' && b.who !== 'radio' && voice !== 'aside' && voice !== 'thought'
-          const f = docked ? faceOf ? faceOf(b.who) : b.who === speaker ? face ?? null : null : null
+          const own = b.who === 'crowd' || b.who === 'n' || b.who === 'radio' || voice === 'aside' || voice === 'thought' || voice === 'chant' ? null : faceOf ? faceOf(b.who) : b.who === speaker ? face ?? null : null, f = docked ? own : null
           const nm = b.who === 'hero' || b.who === 'n' || b.who === 'crowd' || b.who === 'radio' || voice === 'aside' ? null : docked || (k === 0 && !answer) ? (nameOf ? nameOf(b.who) : name) : null
-          return <Bubble key={id} id={id} text={say(b)} voice={voice} ink={inkOf(b.who)} name={nm || null} face={f} thing={things[k]} year={year} loud={b.loud} cut={b.cut && k < ix}
+          return <Bubble key={id} id={id} text={say(b)} voice={voice} ink={inkOf(b.who)} name={nm || null} face={f} mug={docked ? null : own} thing={things[k]} year={year} loud={b.loud} cut={b.cut && k < ix}
             root={el => { (boxes.current[id] ??= {el: null, tail: null, slot: null}).el = el }} tail={el => { (boxes.current[id] ??= {el: null, tail: null, slot: null}).tail = el }} /> })}
       </div>
       <button type="button" className={css.leave + ' min-h-tap'} data-leave="" aria-label={w('hood.talk.leave')} onClick={() => { if (answer && !done.current) { done.current = true; onChoose(answer.i) } else onLeave() }}><Icon n="leave" /></button>
