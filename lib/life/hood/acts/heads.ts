@@ -10,8 +10,8 @@ const ACTS: Readonly<Record<Exclude<HeadWorld, 'table'>, readonly string[]>> = {
   ball: ['street-football', 'first-touch', 'penalty-wall', 'combo-two', 'chalk-goal', 'tile-flick', 'ball-back', 'dust-trials', 'hold-result', 'cup-table'],
   stand: ['terrace-echo', 'drum-tempo', 'capo-lead', 'march-walk', 'encore-beat', 'banner-crew', 'tifo-mosaic', 'mosaic-raise', 'cloth-roll', 'on-shoulders', 'four-sightlines', 'find-my-people'],
   road: ['last-bus', 'four-journeys', 'platform-run', 'concourse-walk', 'convoy-ride', 'one-taxi', 'bus-list', 'bus-fare', 'through-crowd'],
-  lane: ['alley-run', 'gate-flare', 'raid-slip', 'storeroom-raid', 'derby-eve', 'turn-and-take', 'run-for-it', 'roof-run'],
-  heart: ['two-minutes', 'hold-tongue', 'phone-call', 'dads-hand', 'dads-pace', 'lost-scarf', 'keepsake-give', 'first-voice', 'eye-level', 'three-windows', 'who-was-there', 'shelter-shift', 'lost-child', 'straight-face', 'guarantee-sign', 'cuff-roll', 'drive-dad', 'radio-dial'],
+  lane: ['alley-run', 'gate-flare', 'raid-slip', 'storeroom-raid', 'derby-eve', 'run-for-it', 'roof-run'],
+  heart: ['two-minutes', 'hold-tongue', 'phone-call', 'dads-hand', 'dads-pace', 'lost-scarf', 'keepsake-give', 'first-voice', 'eye-level', 'three-windows', 'turn-and-take', 'who-was-there', 'shelter-shift', 'lost-child', 'straight-face', 'guarantee-sign', 'cuff-roll', 'drive-dad', 'radio-dial'],
 }
 /** the world an act is played in: whatever is not named lies on a table (cards, coins, prints, trays) */
 export const headWorld = (act: string): HeadWorld => (Object.keys(ACTS) as (keyof typeof ACTS)[]).find(k => ACTS[k].includes(act)) ?? 'table'
@@ -35,7 +35,7 @@ export const HEAD_WORDS: Readonly<Record<string, string>> = {
   'story.act.head.table.2.0': 'One sticker short', 'story.act.head.table.2.1': 'Your own way',
   'story.act.head.table.1.0': 'Back to the pile', 'story.act.head.table.1.1': 'One more packet',
   'story.act.head.heart.3.0': 'With a full heart', 'story.act.head.heart.3.1': 'This one stays',
-  'story.act.head.heart.2.0': 'You were there', 'story.act.head.heart.2.1': 'Heart in mouth',
+  'story.act.head.heart.2.0': 'Nearly a full heart', 'story.act.head.heart.2.1': 'Heart in mouth',
   'story.act.head.heart.1.0': 'Not this time', 'story.act.head.heart.1.1': 'There’s tomorrow',
 }
 

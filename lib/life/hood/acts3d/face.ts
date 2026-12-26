@@ -226,8 +226,8 @@ function faceCast(s: FaceS): Extra[] {
     out.push({who: friend, at: V(lerp(0.52, 0.25, beside), 0, lerp(-0.3, -0.42, beside)), face: lerp(0.9, 0.05, beside), pose: {speed: 0, joy: 0, lean: 0.08 * beside, mood: beside > 0.5 ? 'smile' : sing ? 'warm' : 'neutral'}})
     out.push({who: 'guard:0', at: V(0.78, 0, -1.35), face: -0.5, pose: {speed: 0, mood: sing || (end && last === 'told') ? 'laugh' : 'neutral', gesture: end && last === 'told' ? 'cheer' : null}}, {who: 'man:4', at: V(-0.8, 0, -1.5), face: 0.5 + 0.7 * (1 - look), pose: {speed: 0, mood: sing || (end && last === 'told') ? 'laugh' : 'neutral', gesture: sing && Math.floor(s.t / 3) % 2 ? 'wave' : null}})
   }
-  // there is a key in the door on the last question, and then he stands in the light of it
-  if (v === 'awake' && (end || isLast(s))) { const k = end ? smooth((s.pt - 0.3) / 2) : 0; out.push({who: 'dad', at: V(lerp(0.78, 0.34, k), 0, lerp(-4.0, -1.55, k)), face: 0.15, pose: {speed: k > 0.02 && k < 0.97 ? 1.6 : 0, mood: 'warm', lookDown: 0.18 * k}}) }
+  // there is a key in the door on the last question, and then he stands in the light of it; he walks in only as the lens steps back (nearer, his head is out of the picture)
+  if (v === 'awake' && (end || isLast(s))) { const k = end ? smooth((s.pt - 2.6) / 2.8) : 0; out.push({who: 'dad', at: V(lerp(end ? 0.5 : 0.78, 0.34, k), 0, lerp(-4.0, -1.55, k)), face: 0.15, pose: {speed: k > 0.02 && k < 0.97 ? 1.6 : 0, mood: 'warm', lookDown: 0.18 * k}}) }
   if (v === 'bluff') out.push({who: friend, at: V(0.74, 0, -0.12), face: lerp(0.5, -0.2, near), pose: {speed: 0, sit: true, joy: 0, mood: near > 0.5 ? 'worried' : open && (last === 'told' || last === 'laugh') ? 'laugh' : 'neutral', lookDown: 0.1}}, {who: 'guard:0', at: V(-0.95, 0, -1.55), face: 0.35 + 0.5 * Math.sin(s.t * 0.35), pose: {speed: 0, mood: 'neutral', lookDown: 0.15}})
   return out
 }
