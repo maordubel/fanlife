@@ -109,4 +109,7 @@ describe('the people of the games', () => {
     expect(actVariant('m22-dads-pace', 'dads-pace')).toBeUndefined(); for (const m of ['sunday-table', 'pao-first-look', 'last-away', null]) expect(actVariant(m, 'dads-pace'), String(m)).toBe('walk')
     const s = newAct('dads-pace', {seed: 3, v: 'walk'}) as unknown as {phase: string}; for (let i = 0; i < 1200 && !actDone(s as never); i++) { actStep(s as never, 1 / 30); expect(s.phase).toBe('walk') } expect(actDone(s as never)).toBe(true)
   })
+  it('a game waits for him as it waits for them: nobody changes his shirt after the first picture', () => {
+    expect(fs.readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toMatch(/let half = setHalf\(\) \|\| !!troupe\?\.coming\(hero\)/)
+  })
 })

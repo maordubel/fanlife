@@ -459,7 +459,7 @@ export const HUSH_PLUG = plug<HushS>({
   entry: s => [...ENTRY[s.v]], exit,
   // the place itself, and no more of it than there would be: a street under a kitchen window has nothing to say tonight
   air: (s, phase) => (s.v === 'dad' ? {name: 'crowd-real-murmur', level: phase === 'play' ? 0.12 * (1 - 0.7 * clamp(s.held / s.len)) : 0.05} : s.v === 'board' ? {name: 'crowd-real-murmur', level: s.on ? 0.3 : 0.16} : s.v === 'ofir' ? {name: 'amb-park', level: 0.14} : null),
-  mouth: (who, s) => (who === 'mum' && s?.v === 'kitchen' ? (s.phase !== 'hold' && s.pt > RULE.say + 0.55 && word(s) === 'knee' || s.phase === 'quiet' && s.pt > 1.15 ? 1.24 : 1.5) /* bent over her board: over her head, never down on his knee */ : who === 'hero' ? 1.52 : who === 'mum' ? 1.62 : who === 'boy:0' ? 1.55 : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
+  mouth: (who, s) => (who === 'mum' && s?.v === 'kitchen' ? (s.phase !== 'hold' && s.pt > RULE.say + 0.55 && word(s) === 'knee' || s.phase === 'quiet' && s.pt > 1.15 ? 1.24 : 1.5) /* bent over her board: over her head, never down on his knee */ : who === 'hero' ? 1.52 : who === 'mum' ? 1.62 : who === 'boy:0' ? 1.2 /* on his knees */ : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
   def: {
     kind: 'hush', start, step, input, tap, stars,
     result: s => resultOf(stars(s), {'script:hold-tongue:end': hushEnd(s) ?? `${s.v}-seen`, 'script:hold-tongue:way': s.phase === 'said' ? 'spoke' : s.phase === 'quiet' ? 'silent' : 'seen', 'script:hold-tongue:faced': s.faced, 'script:hold-tongue:held': Math.round(s.held)}),

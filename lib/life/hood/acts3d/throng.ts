@@ -201,6 +201,7 @@ function nameOf(s: ThrongS, r: number, j: number): string | null {
   const slot = inner && (d === 0 || (d === 1 && late)) ? mod(r, 2) * 2 + mod(j, 2) : outer && d === (late ? 1 : 0) ? 4 + mod(j, 2) : -1
   return slot < 0 ? null : s.v === 'against' ? `guard:${slot}` : slot === 5 ? 'man:3' : `row:${slot}`
 }
+const LENS = {legs: [[0.8, -1.2]], rows: [[-0.2, 1.5], [-0.24, 1.68], [-0.28, 1.85], [0.35, 1.38]]} as const
 export function throngBodies(s: ThrongS): ThrongBody[] {
   const out: ThrongBody[] = [], to = Math.round(s.x / THRONG.w), song = songOf(s), jump = jumpOf(s), hand = s.pull ?? s.thru, held = hand ? (s.pull ? (s.pull.side < 0 ? s.pull.g - 1 : s.pull.g) : s.thru!.j) : null, right = rightGap(s), last = s.v === 'against' ? s.row + s.left : Infinity, across = s.end === 'across', him = heroAt(s).u, crush = s.phase === 'part' ? clamp(s.pt / 0.7) * (1 - s.room) : 0
   for (let r = s.row - (across ? 5 : 2); r <= s.row + (s.v === 'against' ? 8 : 4) && r < last; r++) for (let j = to - 4; j <= to + 3; j++) {
@@ -215,6 +216,8 @@ export function throngBodies(s: ThrongS): ThrongBody[] {
     // those he has gone past make room behind him (nobody stands before the lens), and at the end they all do
     if (v < 0.5 && !across) { const k = clamp((0.4 - v) / 0.6), mid = him * (1 - k), side = u >= mid ? 1 : -1, least = lerp(0.4, 1.05, k) * clamp((0.5 - v) / 0.12); if (Math.abs(u - mid) < least) u = mid + side * least }
     if (s.room > 0.01 && !across) { const du = u, dv = v - 0.3, n = Math.hypot(du, dv) || 0.01, R = s.room * (THRONG.room + 0.35 * a); if (n < R) { u = du / n * R; v = 0.3 + dv / n * R } }
+    // the two of them are looked at from here at the end: nobody stands where the lens stands, nor where it draws back to
+    if (s.phase === 'end' && s.v !== 'against') for (const [lu, lv] of LENS[s.v]) { const du = u - lu, dv = v - lv, n = Math.hypot(du, dv) || 0.01, R = 0.46 * clamp(s.pt / 0.5); if (n < R) { u = lu + du / n * R; v = lv + dv / n * R } }
     const turned = s.turn && s.turn.r === r && s.turn.j === j ? clamp(Math.min((s.t - s.turn.at) * 6, (1.25 - (s.t - s.turn.at)) * 6)) : 0, base = s.v === 'against' ? Math.PI : 0, open = held === j && active ? openOf(s) : 0
     const inRing = s.room > 0.5 && s.v !== 'rows' && !across ? 0.5 * s.room : 0
     // a boy of eight reaches a man's belt: whoever comes up to him goes past shoulder first, a whole row to one side (two who turned to each other stood nose to nose, 26.12.2026)

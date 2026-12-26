@@ -8,6 +8,7 @@ import ATLAS from './hands-atlas.json'
 import GRIPS from './grips-atlas.json'
 import {askOf, nextShot, ownClothes, PAPER, type StillAsk} from '../people'
 import type {Still, StillMark} from '../../../rush-render/stills'
+import {LOOK} from './look'
 import type {G} from './paint'
 
 type Frame = readonly [x: number, y: number, w: number, h: number, metres: number, mid: number]
@@ -85,7 +86,7 @@ function portrait(s: Live, tint: string | undefined): HTMLCanvasElement | null {
   if (!g) return null
   const d = g.createImageData(s.w, s.h); d.data.set(s.rgba)
   if (s.cloth) { // the cloth in the scene's colour, folds and all
-    const n = parseInt((tint ?? '#5c6675').slice(1, 7), 16), t = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { const q = v / 255; return q <= 0.04045 ? q / 12.92 : ((q + 0.055) / 1.055) ** 2.4 })
+    const n = parseInt((tint ?? LOOK.coat1).slice(1, 7), 16), t = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { const q = v / 255; return q <= 0.04045 ? q / 12.92 : ((q + 0.055) / 1.055) ** 2.4 })
     for (let i = 0, j = 0; i < d.data.length; i += 4, j += 3) for (let q = 0; q < 3; q++) { const k = s.cloth[j + q]!; if (k > 0.002) { const b = d.data[i + q]! / 255, l = (b <= 0.04045 ? b / 12.92 : ((b + 0.055) / 1.055) ** 2.4) + k * t[q]!; d.data[i + q] = 255 * (l <= 0.0031308 ? l * 12.92 : 1.055 * Math.min(1, l) ** (1 / 2.4) - 0.055) } }
   }
   g.putImageData(d, 0, 0); return c

@@ -2321,7 +2321,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       // in half a set (his mother sat at no table in the first picture, 24.12.2026); four seconds at most, once an act;
       // and whoever has a face of their own is not shown in another's while theirs is on its way (his mate was one boy in the film and another in the goal, 26.12.2026)
       if (af.act !== setOf) { setOf = af.act; setWait = 4; setCalm = 0; if (troupe && lookRows.length) for (const c of wa.cast) { const f = named.get(c.who), row = f && lookOf(c.who); if (f && row) troupe.wear(f, row) } } // (asked for here: the street may not have asked for him yet)
-      if (setWait > 0) { let half = setHalf()
+      if (setWait > 0) { let half = setHalf() || !!troupe?.coming(hero) // (he too: he stood at the gate in one shirt with his arms out, and played in another, 26.12.2026)
         for (const c of wa.cast) { const f = c.who.startsWith('row:') ? null : named.get(c.who); if (f && troupe?.coming(f)) half = true }
         setWait -= dt; setCalm = half ? 0 : setCalm + 1; if (setCalm > 5) setWait = 0
         if (af.hold) af.hold.on = half && setWait > 0

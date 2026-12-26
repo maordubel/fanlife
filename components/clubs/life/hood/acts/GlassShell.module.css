@@ -116,7 +116,7 @@
 .count { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .count span { font: var(--fw-head) clamp(9rem, 52vw, 18rem)/1 var(--lg-head); text-transform: uppercase; text-shadow: 0 8px 0 var(--lg-navy); animation: count .72s var(--e-spring) both; }
 /* the word is a word, not a digit: it fits the narrowest phone whole, in every language (25.12.2026: it was cut on both sides) */
-.count[data-beat='go'] span { font-size: clamp(5rem, 30vw, 11rem); max-inline-size: 92vw; white-space: nowrap; }
+.count[data-beat='go'] span { font-size: var(--fs-poster); max-inline-size: 92vw; white-space: nowrap; }
 .count[data-beat='go'] span { color: var(--lg-accent); }
 @keyframes count { 0% { transform: scale(2.2); opacity: 0; } 25% { transform: none; opacity: 1; } 78% { opacity: 1; } 100% { transform: scale(.8); opacity: 0; } }
 
