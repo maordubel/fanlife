@@ -74,6 +74,17 @@ export function fitPiece(p: Piece, bones: readonly string[], rest: readonly THRE
 }
 
 /**
+ * The head's own skin runs down over his shoulders. What of it lies outside the ring of the collar is under the shirt, and came
+ * out beside his neck as soon as he put both arms up. `space` is from the head's own space to the body's as it was built, `neck` where his neck starts.
+ */
+export function underCollar(head: THREE.BufferGeometry, neck: THREE.Vector3, scale: number, space: THREE.Matrix4): THREE.BufferGeometry {
+  const P = head.getAttribute('position'), I = head.index, off = new Uint8Array(P.count), v = new THREE.Vector3(), keep: number[] = []
+  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(space).sub(neck); if (v.y < 0.03 * scale && Math.hypot(v.x, v.z * 0.8) > 0.078 * scale && (v.z < 0.02 * scale || Math.abs(v.x) > 0.07 * scale)) off[i] = 1 }
+  for (let i = 0; i < (I ? I.count : P.count); i += 3) { const [a, b, c] = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q) as [number, number, number]; if (!(off[a] && off[b] && off[c])) keep.push(a, b, c) }
+  const g = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(head.attributes)) g.setAttribute(n, a); g.morphAttributes = head.morphAttributes; g.morphTargetsRelative = head.morphTargetsRelative; g.setIndex(keep); return g
+}
+
+/**
  * What of his own skin the shirt hides: his arms from the shoulder to a little above the cuff are left out, so a bent
  * elbow or a stride never pushes them through the cloth. `sleeve` is the fitted shirt, `skin` the arms (or his body).
  */

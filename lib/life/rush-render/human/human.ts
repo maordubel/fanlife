@@ -29,7 +29,7 @@ import {CLOTH_LIFT, lift, shadeSkin as applySkin} from './skin'
 import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import type {Neck} from '../../../kit/worn/record'
-import {COVERED, fitFor, fitPiece, loadArms, loadJersey, longSleeved, underSleeve} from './jersey'
+import {COVERED, fitFor, fitPiece, loadArms, loadJersey, longSleeved, underCollar, underSleeve} from './jersey'
 import {HOLDS, type IdleKind} from '../../hood/streetWear'
 import {skinnedNext} from './skinTier'
 import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
@@ -623,8 +623,8 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     })
     for (const m of tongues) m.removeFromParent()
     const dressed=!!o.outfit && !o.outfit.only
-    if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed)
-    else if((!dressed || who && SHADES.has(who)) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed)
+    if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed,!!o.scarf)
+    else if((!dressed || who && SHADES.has(who)) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed,!!o.scarf)
     { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
@@ -736,6 +736,10 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       // his own bare arms: what the sleeve covers is not drawn, so no elbow comes through the cloth when he moves
       else if (cloth && !sweat) for (const m of skins) { const i = m.skeleton.bones.findIndex(b => b.name === 'upperarm_l'), n = names.indexOf('upperarm_l'); if (i < 0 || n < 0) continue
         const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|own|${m.id}`; let g = fitted.get(key); if (!g) { g = keep(underSleeve(m.geometry, names, rest, cloth, scale, rest[n]!.clone().multiply(m.skeleton.boneInverses[i]!).multiply(m.bindMatrix))); fitted.set(key, g) } m.geometry = g }
+      // nor what his head's skin has under the collar
+      if (want) model.traverse(n => { const m = n as THREE.SkinnedMesh, at = names.indexOf('neck_01'); if (!m.isSkinnedMesh || m.name !== 'Head' || at < 0 || m.userData.collared) return
+        const i = m.skeleton.bones.findIndex(b => b.name === 'neck_01'); if (i < 0) return
+        const key = `${who}|collar|${m.geometry.uuid}`; let g = fitted.get(key); if (!g) { g = keep(underCollar(m.geometry, new THREE.Vector3().setFromMatrixPosition(rest[at]!), scale, rest[at]!.clone().multiply(m.skeleton.boneInverses[i]!).multiply(m.bindMatrix))); fitted.set(key, g) } m.geometry = g; m.userData.collared = true })
       // under a sweatshirt his own chest and shoulders are not drawn: the open neck of the shirt he came in would show through
       if (sweat) for (const m of skins) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|limbs|${m.id}`; let g = fitted.get(key); if (!g) { g = limbsOnly(m); fitted.set(key, g) } m.geometry = g }
       for (const m of tops) { if (sweat) m.castShadow = false; const f = sweat ? tailorOf.frame(own2!.who) : null; if (f && m.geometry.getAttribute('aCoat')) m.material = tailorOf.topMat(own2!.outfit, tailorOf.plain, (f.neck - f.hem) / f.k, false, false, undefined, -0.012); else m.visible = false }
