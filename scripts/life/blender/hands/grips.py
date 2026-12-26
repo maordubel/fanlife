@@ -10,7 +10,7 @@ import json, os, sys
 SRC, OUT, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 36
 KEEP = 'keep' in sys.argv; sys.argv = ['hands.py', SRC, OUT, 'none']
 HERE = os.path.dirname(os.path.abspath(__file__)); exec(compile(open(os.path.join(HERE, 'hands.py'), encoding='utf8').read(), 'hands.py', 'exec'))
-from PIL import Image
+from PIL import Image, ImageChops
 
 
 def thumb():
@@ -76,6 +76,8 @@ for n, a, b, (box, full) in rows:
     # the middle of the picture is the middle of the palm (of the thumb: its tip): where it falls in the cut-out, across and down
     tx, ty = TIP.get(n, (.5, .5)); mid = [round((full * tx - box[0]) / a.width, 3), round((full * ty - box[1]) / a.height, 3)]
     if not b: sheet.paste(a, (under, low)); at[n] = [under, low, a.width, a.height, *mid]; under += step(a.width); continue
+    # the fingers over the thing are the same fingers: lit alone they came out paler than their own hand (26.12.2026)
+    deep = a.getchannel('A').point(lambda v: 255 if v > 150 else 0); lit = b.getchannel('A'); b.paste(a.convert('RGB'), (0, 0), deep); b.putalpha(ImageChops.darker(lit, ImageChops.lighter(deep, a.getchannel('A'))))
     for t, im in (('', a), ('-on', b)): sheet.paste(im, (x, 0)); at[n + t] = [x, 0, im.width, im.height, *mid]; x += step(im.width)
 if SPP >= 32:
     sheet.save('public/life/games/grips.webp', quality=84, method=6, alpha_quality=92); json.dump(at, open('lib/life/hood/acts/scenes/grips-atlas.json', 'w'), separators=(',', ':')); open('lib/life/hood/acts/scenes/grips-atlas.json', 'a').write('\n')

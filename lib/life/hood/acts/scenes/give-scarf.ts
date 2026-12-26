@@ -14,7 +14,7 @@ import {clubOf, farStand, place, tread} from './ground'
 import {apart, clamp, ease, end, flags, fresh, holding, holds, outro, over, reach, toward, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, grain, lin, mix, noShadow, rad, rr, shade, TAU, vignette} from './paint'
-import {sprite} from './sprites'
+import {bodyAt, sprite} from './sprites'
 import {keepThing} from './tables'
 
 type Out = 'half' | 'sit' | 'nod'
@@ -89,9 +89,12 @@ registerVariant<GiveScarf>({
     // the scarf, over his own arm, held out, given back
     const back = s.out === 'half' ? ease((k - 0.35) / 0.35) : 0, sx = s.out === 'half' ? KIN.hands.x + (KIN.rest.x - KIN.hands.x) * back : s.scarf.x, sy = s.out === 'half' ? KIN.hands.y + (KIN.rest.y - KIN.hands.y) * back : s.scarf.y; if (!has(s, 'scarf') && !s.out && s.t > 1.5) beacon(g, X(sx), Y(sy), X(0.12), now, LOOK.white, still); const it = () => keepThing(g, 'scarf', X(sx), Y(sy), X(has(s, 'scarf') ? 0.27 : 0.24), club); if (s.out === 'half') it(); else holds(g, 'grip', X(sx), Y(sy) + 6 * u, Y(0.36), -0.42, it, {sleeve: LOOK.coat1, flip: true})
     // the child, in front of him on the left, and two hands that are one thing in the middle of the picture
-    const tug = s.grip < 0.4 && !still && !s.out ? Math.sin(now * 14) * 5 * u : 0, gap = (1 - s.grip) * X(0.075), hx = X(KIN.child.x), hy = Y(KIN.child.y); sprite(g, 'f-boy', X(0.1) - gap * 0.6 + tug, Y(0.86), {h: Y(0.3), tint: club}); /* the foot of it goes into the dark, and nobody is cut off at the belt */ g.fillStyle = lin(g, 0, Y(0.7), 0, H, [[0, alpha(LOOK.night, 0)], [0.5, alpha(LOOK.night, 0.98)], [1, LOOK.night]]); g.fillRect(0, Y(0.7), W, Y(0.3))
-    const small = () => /* his own arm hangs from his own shoulder, and the hand at the end of it is the one that is held: a third arm came up from under the picture (26.12.2026) */ reach(g, 'palm-boy', hx - 6 * u - gap + tug, hy + 4 * u, Y(0.19), Math.PI - 0.12 + (still ? 0 : (1 - s.grip) * 0.25), {}); if (s.grip > 0.45) holds(g, 'grip', hx + 14 * u + gap, hy + 26 * u, Y(0.34), -0.5, small, {sleeve: LOOK.coat1}); else { reach(g, 'palm', hx + 26 * u + gap, hy + 26 * u, Y(0.38), -0.3, {sleeve: LOOK.coat1, flip: true}); small() }
-    if (!s.out) holding(g, hx, hy, X(0.115), s.grip, s.grip < 0.4 ? LOOK.glow : LOOK.paper)
+    const tug = s.grip < 0.4 && !still && !s.out ? Math.sin(now * 14) * 5 * u : 0, gap = (1 - s.grip) * X(0.075), hx = X(KIN.child.x), hy = Y(KIN.child.y), kx = X(0.1) - gap * 0.6 + tug, kid = sprite(g, 'f-boy', kx, Y(0.8), {h: Y(0.3), tint: club}), B = bodyAt('f-boy', kx, Y(0.8), Y(0.3)); /* the foot of it goes into the dark, and nobody is cut off at the belt */ g.fillStyle = lin(g, 0, Y(0.7), 0, H, [[0, alpha(LOOK.night, 0)], [0.5, alpha(LOOK.night, 0.98)], [1, LOOK.night]]); g.fillRect(0, Y(0.7), W, Y(0.3))
+    // his own arm, from his own shoulder to the hand that is held: the forearm hung in the air beside his shirt, and on a slow phone it was there before he was (26.12.2026)
+    const inner = [B?.shoulderL, B?.shoulderR].filter(Boolean).sort((a, b) => b!.x - a!.x)[0] ?? {x: kx + X(0.07), y: Y(0.7)}, px = hx - 6 * u - gap + tug, py = hy + 4 * u, ax = inner.x - 4 * u, ay = inner.y + 12 * u, dx = px - ax, dy = py - ay, len = Math.hypot(dx, dy), arm = Math.PI - Math.atan2(dx, dy)
+    const small = () => { reach(g, 'palm-boy', px, py, len / 0.63, arm, {of: 'f-boy'}); g.save(); g.translate(ax, ay); g.rotate(-Math.atan2(dx, dy)); const w = Math.min(X(0.115), len * 0.42), l = len * 0.42; shade(g, 8 * u, 5 * u, 0.4); g.beginPath(); g.moveTo(-w * 0.46, -w * 0.1); g.quadraticCurveTo(0, -w * 0.62, w * 0.46, -w * 0.1); g.lineTo(w * 0.5, l); g.quadraticCurveTo(0, l + w * 0.14, -w * 0.5, l); g.closePath(); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(club, LOOK.shadow, 0.3)], [0.4, mix(club, LOOK.white, 0.06)], [1, mix(club, LOOK.shadow, 0.45)]]); g.fill(); noShadow(g); g.restore() }
+    if (!kid) { /* nobody's hand before there is somebody */ } else if (s.grip > 0.45) /* his hand lies in the big one, and only the thumb goes over it: a fist round it was a knot of fingers (26.12.2026) */ holds(g, 'pinch', hx + 2 * u + gap, hy + 6 * u, len * 2.85, -1, small, {sleeve: LOOK.coat1}); else { reach(g, 'palm', hx + 26 * u + gap, hy + 26 * u, Y(0.38), -0.3, {sleeve: LOOK.coat1, flip: true}); small() }
+    if (kid && !s.out) holding(g, hx, hy, X(0.115), s.grip, s.grip < 0.4 ? LOOK.glow : LOOK.paper)
     // four in a row, and one of them does not know how to sit
     if (sat) { g.fillStyle = rad(g, X(0.7), Y(0.4), 0, X(0.9), [[0, alpha(LOOK.skinHi, 0.28 * sat)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H) }
     vignette(g, W, H, 0.4); grain(g, W, H, 0.03)

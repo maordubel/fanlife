@@ -214,8 +214,8 @@ export const giveScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   shade(g, 26, -10, 0.55); g.fillStyle = LOOK.woodDark; g.fillRect(-20, edge, W + 40, 14); noShadow(g); wood(g, 0, edge, W, H - edge, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
   // a child asks with both hands, palms up; an old man puts out one and does not hurry. The arms come from his shoulders, never from over his head
   g.save(); g.beginPath(); g.rect(-W, edge, W * 3, H); g.clip()
-  if (child) for (const m of [-1, 1] as const) reach(g, 'palm-boy', hx + m * W * 0.088, hy + dy, H * 0.21, Math.PI + m * 0.5, {flip: m > 0})
-  else reach(g, 'palm', hx, hy + dy + (fx.reduced ? 0 : Math.sin(now * 5.2) * 1.6), H * 0.24, Math.PI + 0.95, {sleeve: coat, flip: true})
+  if (child) for (const m of [-1, 1] as const) reach(g, 'palm-boy', hx + m * W * 0.088, hy + dy, H * 0.21, Math.PI + m * 0.5, {flip: m > 0, of: 'f-boy'})
+  else reach(g, 'palm', hx, hy + dy + (fx.reduced ? 0 : Math.sin(now * 5.2) * 1.6), H * 0.24, Math.PI + 0.95, {sleeve: coat, flip: true, of: 'f-old'})
   g.restore()
   if (s.held !== null) { beacon(g, hx, hy, W * GIVE.r * 0.9, now, LOOK.white, fx.reduced); if (s.hold > 0) { g.lineCap = 'round'; g.lineWidth = 14; g.strokeStyle = LOOK.white; g.beginPath(); g.arc(hx, hy, W * 0.17, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, s.hold / GIVE.holdS)); g.stroke() } }
   squashed(g, W * s.p.x, H * s.p.y + dy, s.held !== null ? fx.pop : 0, fx.reduced, () => keepThing(g, s.k, W * s.p.x, H * s.p.y + dy, W * (s.held !== null || s.gave ? 0.24 : 0.3), club))

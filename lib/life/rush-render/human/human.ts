@@ -1364,7 +1364,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       W.shape = SHAPES[run * moving > 0.4 ? 'loose' : gest ? GEST_HAND[gest] ?? 'rest' : cheer ? 'fist' : st.wave && s === 'r' ? 'open' : st.carry ? 'hold' : 'rest']
       if (gest === 'wave' && s === 'l') W.shape = SHAPES.rest
       if (cheer) W.straight = 0.85; else if (run * moving > 0.4) W.straight = 0.5
-      W.palm = false; W.grasp = 0; const under = st.flat === 'under' || st.flat === (s === 'r' ? 'under-r' : 'under-l'); if (to) { W.key = 'reach'; W.palm = !!st.palm; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)); if (st.flat === true || st.flat === s || under) { W.turn = TURN; flatHand(rig, s, AT, TURN, under); W.shape = SHAPES.laid } else if (st.joins?.hand === s) { W.turn = TURN; handInHand(rig, s, AT, st.joins.over, TURN); W.shape = SHAPES.grip } }
+      W.palm = false; W.grasp = 0; const under = st.flat === 'under' || st.flat === (s === 'r' ? 'under-r' : 'under-l'); if (to) { W.key = 'reach'; W.palm = !!st.palm; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)); if (st.flat === true || st.flat === s || under) { W.turn = TURN; flatHand(rig, s, AT, TURN, under); W.shape = SHAPES.laid } else if (st.joins?.hand === s) { W.turn = TURN; handInHand(rig, s, AT, st.joins.over, TURN); /* palm on palm: the two wrists were put on one point, and his fingers hung open under the small hand (26.12.2026) */ W.palm = true; W.grasp = st.joins.over ? 0.7 : 0.3; W.shape = SHAPES.grip } }
       // (what hangs from his hand hangs: a cushion stood upright over a raised fist, 26.12.2026)
       else if (cheer && !(s === 'l' && h.carries && !sit && !kneel) && cheerAim(rig, s, AT)) { W.key = 'cheer'; W.at = AT }
       // hand in hand: the same height over the ground for the man and the child
@@ -1373,7 +1373,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       else if (lap) { W.key = 'lap'; W.at = AT; W.pole = POLE; W.turn = TURN; lapAim(rig, s, AT, POLE, TURN); W.shape = SHAPES.laid }
       // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
       else if (s === 'l' && h.carries && !sit && !kneel) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
-      if (st.joins?.hand === s && to) W.shape = mixShape(SHAPES.rest, SHAPES.grip, st.joins.over ? 0.62 : 0.42); else if (st.grip && st.flat !== true && st.flat !== s && !under && to) /* a hand that has nothing in it does not hold: it hangs open beside him (fists on nothing, 25.12.2026) */ { W.shape = mixShape(W.shape, SHAPES.grip, st.grip); W.grasp = Math.min(1, st.grip) }
+      if (st.joins?.hand === s && to) W.shape = mixShape(SHAPES.rest, SHAPES.grip, st.joins.over ? 0.86 : 0.34); else if (st.grip && st.flat !== true && st.flat !== s && !under && to) /* a hand that has nothing in it does not hold: it hangs open beside him (fists on nothing, 25.12.2026) */ { W.shape = mixShape(W.shape, SHAPES.grip, st.grip); W.grasp = Math.min(1, st.grip) }
       const a = h.arms![s]
       layOne(rig, h.arms!, s, W, dt, live)
       // (a child on his shoulders, somebody in his arms: that is not his own body)

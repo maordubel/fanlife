@@ -328,8 +328,8 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'paw') return good ? [shot(8, /* the two of them, him and the dog beside him, from its first moment */ [v3(0.7, 0.8, hero.v - 3.9), at(-0.38, 0.72, 0), 46], [v3(0.45, 0.88, hero.v - 4.7), at(-0.36, 0.78, 0), 46])] : [shot(8, [v3(1.6, 1.3, 0.6), v3(-0.4, 0.4, 3.4), 44], [v3(2.0, 1.9, -0.4), v3(-0.3, 0.4, 3.2), 48])]
   // his hand: from low, the two of them against the street lamps; or a boy who holds on with both
   // he let go himself once, and found it again: from the two hands, back to the two of them
-  if (s.kind === 'hand' && (s as HandS).chose) { const h = (s as HandS).hand; return [shot(8, /* the two of them, and the two hands in the middle of it */ [v3(h.u + 0.25, 1.15, 3.1), v3(h.u, 1.05, 0.42), 48], [v3(h.u + 0.1, 1.22, 3.8), v3(h.u, 1.0, 0.4), 50])] }
-  if (s.kind === 'hand') return good ? [shot(8, [at(0.9, 0.95, -3.5), at(-0.3, 1.25, 1), 50], [at(0.4, 1.4, -4.8), at(-0.25, 1.25, 2), 50])] : [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.05, 2.1), at(-0.2, 1.0, 0), 44])]
+  if (s.kind === 'hand' && (good || (s as HandS).chose)) { const h = (s as HandS).hand; return [shot(8, /* the two of them, and the two hands in the middle of it */ [v3(h.u + 0.2, 1.2, 3.4), v3(h.u - 0.02, 1.08, 0.42), 50], [v3(h.u + 0.05, 1.28, 4.2), v3(h.u - 0.04, 1.04, 0.4), 51])] }
+  if (s.kind === 'hand') return [shot(8, [at(1.0, 1.1, 2.0), at(-0.3, 0.95, 0), 42], [at(0.6, 1.05, 2.1), at(-0.2, 1.0, 0), 44])]
   // one of them is still on the pavement: from his shoes, up him, to his hands on his collar (he looks after the cab, and the lens stands where it went)
   if (s.kind === 'cab' && !good && outside(s as CabS).length) { const p = outside(s as CabS)[0]!.at, to = (d: number, y: number) => v3(p.u + 0.81 * d, y, p.v - 0.59 * d); return [shot(7, [to(1.5, 0.24), to(0, 0.1), 40], [to(1.6, 1.42), to(0, 1.4), 38])] }
   // the cab goes; whoever is on the pavement watches it go

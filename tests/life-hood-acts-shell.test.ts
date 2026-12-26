@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {actDone, actInput, actMeter, actResult, actStep, actTap, newAct, type ActState} from '@/lib/life/hood/acts/acts'
-import {HEAD_WORDS, headKey, headWorld} from '@/lib/life/hood/acts/heads'
+import {HEAD_WORDS, headKey, headWorld, STAT_FEW, statKey} from '@/lib/life/hood/acts/heads'
 import {COUNT, countBeat, countOver, hudOf, introGoalKey, starsOf, statOf, storyLineOf, DEMO} from '@/lib/life/hood/acts/shell'
 import {demoCursor, demoInputs, demoOf} from '@/lib/life/hood/acts/demos'
 import {SCENE_ACTS, SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
@@ -170,8 +170,15 @@ describe('the close-up scenes', () => {
       const k = headKey(a, stars, {story, again}); seen.add(k); expect(k, a).toMatch(new RegExp(`\\.${stars}\\.[01]$`))
       for (const [l, d] of [['en', STORY_WORDS], ['he', he], ['el', el]] as const) { expect(d[k], `${l} ${k}`).toBeTruthy(); expect(d[k]!.length, `${l} ${d[k]}`).toBeLessThanOrEqual(19); expect(Math.max(...d[k]!.split(' ').map(x => x.length)), d[k]).toBeLessThanOrEqual(12) }
     }
-    expect(headKey('gate-flare', 0, {story: 'a', again: true})).toBe('story.act.head.none')
-    expect([...seen].sort()).toEqual(Object.keys(HEAD_WORDS).filter(k => k !== 'story.act.head.none').sort())
+    // a scene of the story that ends on one star is never told that it was missed
+    for (const again of [true, false]) { const k = headKey('packet-open', 1, {story: 'story.act.packet-open.envelope.story.his', again}); seen.add(k); expect(k).toMatch(/quiet\.1\.[01]$/); for (const d of [STORY_WORDS, he, el] as Record<string, string>[]) { expect(d[k]).toBeTruthy(); expect(d[k]!.length).toBeLessThanOrEqual(19) } }
+    expect(headKey('packet-open', 3, {story: 'story.act.packet-open.envelope.story.whole', again: false})).toMatch(/heart\.3/)
+    // one second, one time: the count under the stars is said the way people say one
+    for (const k of Object.keys(STAT_FEW)) for (const d of [STORY_WORDS, he, el] as Record<string, string>[]) { expect(d[k] ?? STAT_FEW[k], k).toBeTruthy(); expect(d[k.replace(/\.(one|none)$/, '')], k).toContain('{n}') }
+    expect(statKey({key: 'story.act.drum-tempo.hold-back.stat', vars: {n: '1'}})).toBe('story.act.drum-tempo.hold-back.stat.one')
+    expect(statKey({key: 'story.act.drum-tempo.hold-back.stat', vars: {n: '2'}})).toBe('story.act.drum-tempo.hold-back.stat')
+    expect(headKey('street-football', 0, {story: 'a', again: true})).toBe('story.act.head.none'); expect(headKey('two-minutes', 0, {story: 'a', again: true})).toBe('story.act.head.none.soft')
+    expect([...seen].sort()).toEqual(Object.keys(HEAD_WORDS).filter(k => !k.startsWith('story.act.head.none')).sort())
     for (const d of [STORY_WORDS, he, el] as Record<string, string>[]) for (const world of ['ball', 'stand', 'road', 'lane', 'table', 'heart']) expect(new Set([1, 2, 3].flatMap(n => [0, 1].map(i => d[`story.act.head.${world}.${n}.${i}`]))).size, world).toBe(6)
     expect(headWorld('two-minutes')).toBe('heart') // where people are quiet nobody is told of a hat-trick
   })

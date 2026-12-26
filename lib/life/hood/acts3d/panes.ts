@@ -319,6 +319,8 @@ function castOf(s: PanesS): (ArenaActor & {who: string})[] {
     if (!r.who || i >= s.w.length) return
     // asleep: there is only the shape of him under the blanket (the picture's)
     if (r.set === 'bed' && s.phase === 'play' && s.need[i]! >= 0.5 && !s.asks.some(a => a.room === i)) return
+    // the founder's third night ends with the child asleep: he is not on the pavement with a hand up (26.12.2026)
+    if (r.set === 'bed' && s.phase === 'end' && s.out === 'all' && s.v === 'night') return
     const p = placeOf(s, i)
     if (s.phase === 'end' && s.out === 'all') { const o = outside(s, out.length), a = clamp(o.k / 0.4), b = clamp((o.k - 0.4) / 0.6), v = lerp(p.v, o.v, a), u = lerp(p.u, o.u, b); out.push({who: r.who, at: {u, y: 0, v}, face: b >= 1 ? Math.PI + (u < 0 ? -0.35 : 0.35) : a < 1 ? Math.PI : o.u > p.u ? -Math.PI / 2 : Math.PI / 2, pose: {speed: b >= 1 || o.k <= 0 ? 0 : 1.6, mood: 'laugh', joy: 0.8, /* a hand up to whoever is watching, the other down at his own side (left to itself it swung across his lap, 26.12.2026) */ ...(b >= 1 ? (u < 0 ? {reachR: at3({u, v}, -0.26, 2.02, -0.14), reachL: at3({u, v}, 0.3, 0.86, -0.04)} : {reachL: at3({u, v}, 0.26, 2.02, -0.14), reachR: at3({u, v}, -0.3, 0.86, -0.04)}) : {}), grip: 0.2}}); return }
     if (i === ofHis(s)) { const o = outside(s, middle(s, i) < 0 ? 0 : 1), a = clamp(o.k / 0.4), b = clamp((o.k - 0.4) / 0.6), u = lerp(p.u, o.u, b); out.push({who: r.who, at: {u, y: 0, v: lerp(p.v, o.v, a)}, face: b >= 1 ? Math.PI + (o.u < 0 ? -0.35 : 0.35) : a < 1 ? Math.PI : o.u > p.u ? -Math.PI / 2 : Math.PI / 2, pose: {speed: b >= 1 || o.k <= 0 ? 0 : 1.6, mood: 'smile'}}); return }

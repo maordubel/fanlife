@@ -83,7 +83,7 @@ export const micScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     g.save(); rr(g, W * 0.27, H * 0.155, W * 0.46, H * 0.25, 14); g.clip(); g.shadowColor = LOOK.led; g.shadowBlur = 26; if (n !== null && s.phase === 'board') lettering(g, String(n), W * 0.5, H * 0.29, W * 0.3, LOOK.led, W * 0.44); else for (let i = 0; i < 3; i++) disc(g, W * (0.42 + i * 0.08), H * 0.28, 9, LOOK.led); noShadow(g); g.fillStyle = alpha(LOOK.night, 0.5); for (let y = 0; y < 30; y++) g.fillRect(W * 0.26, H * 0.15 + y * 8, W * 0.48, 2); g.restore()
     // his number, on the back of the producer's hand-written card
     holds(g, 'pinch', W * 0.13, H * 0.635, H * 0.3, 0.2, () => { paper(g, W * 0.16, H * 0.55, W * 0.23, H * 0.15, {rot: -0.09, lift: 0.4}); lettering(g, String(s.amit), W * 0.16, H * 0.545, W * 0.13, LOOK.inkBlue, W * 0.2, {rot: -0.09}) }, {sleeve: LOOK.coat1})
-    if (s.phase === 'pull') chalkArrow(g, W * 0.2, H * 0.8 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 18), W * 0.075, Math.PI / 2, LOOK.white)
+    if (s.phase === 'pull' && !s.done) chalkArrow(g, W * 0.2, H * 0.8 + (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 18), W * 0.075, Math.PI / 2, LOOK.white)
   }
   // nobody ends in the air over the grass: the foot of the picture goes into the dark, where the air time is written
   g.fillStyle = lin(g, 0, H * 0.8, 0, H * 0.95, [[0, alpha(LOOK.night, 0)], [1, LOOK.night]]); g.fillRect(-20, H * 0.8, W + 40, H * 0.4)
@@ -91,7 +91,7 @@ export const micScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const x = hold ? s.mic.x : 0.72, y = hold ? s.mic.y - 0.064 : s.pulled ? 1.1 : 0.66, mr = hold ? (x - 0.5) * 0.4 : 0.2, md = W * 0.09, mc = H * y + W * 0.25
   /* once the arm is pulled out the mic went on lying in the dark with no hand on it (26.12.2026) */ if (hold || !s.pulled) holds(g, 'grip', W * x - Math.sin(mr) * md, mc + Math.cos(mr) * md, W * 0.54, mr - 1.2, () => { sprite(g, 'mic', W * x, H * y + W * 0.545, {h: W * 0.6, rot: mr, tint: LOOK.steelDark}) }, {sleeve: LOOK.coat3})
   // on air: the light goes down with the twenty seconds
-  g.lineCap = 'round'; g.lineWidth = 12; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * 0.7, H * 0.965); g.stroke(); g.strokeStyle = MIC.live - s.t < 5 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * (0.3 + 0.4 * Math.max(0, 1 - s.t / MIC.live)), H * 0.965); g.stroke()
+  if (!s.done) { g.lineCap = 'round'; g.lineWidth = 12; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * 0.7, H * 0.965); g.stroke(); g.strokeStyle = MIC.live - s.t < 5 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.3, H * 0.965); g.lineTo(W * (0.3 + 0.4 * Math.max(0, 1 - s.t / MIC.live)), H * 0.965); g.stroke() }
 }}
 
 /** THE ENCORE: hands of a hall in front, the lights on the count, notes that come down to the line */

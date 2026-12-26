@@ -451,7 +451,8 @@ export const TURN_PLUG = plug<TurnS>({
     : [{s: 8, a: {at: p3(1.9, 0.6, -1.4), look: p3(0.2, 1.1, 2.3), fov: 48}, b: {at: p3(2.4, 0.9, -2.6), look: p3(0.3, 1.2, 2.3), fov: 52}}])
   : s.v === 'leak' ? (good
     ? [{s: 8, a: {at: p3(hero.u - 0.36, 1.34, hero.v - 3.35), look: p3(hero.u - 0.66, 1.05, hero.v + 0.5), fov: 56}, b: {at: p3(hero.u - 0.4, 1.3, hero.v - 3.5), look: p3(hero.u - 0.64, 1.05, hero.v + 0.5), fov: 56}}]
-    : [{s: 8, a: {at: p3(0.9, 1.7, 0.2), look: p3(0.7, 0.35, 2.3), fov: 48}, b: {at: p3(0.6, 1.9, -3), look: p3(0.7, 0.4, 2), fov: 54}}])
+    // the water won, and he is the one who stands in it: the picture was a wet wall and a sleeve (review, 26.12.2026)
+    : [{s: 8, a: {at: p3(hero.u - 0.3, 1.5, hero.v - 3.1), look: p3(hero.u - 0.45, 0.9, hero.v + 0.5), fov: 56}, b: {at: p3(hero.u - 0.36, 1.75, hero.v - 3.9), look: p3(hero.u - 0.45, 0.8, hero.v + 0.5), fov: 56}}])
   : good
     // the two of them over what they took, and then away until the wall they took it from is in it (a chair without anybody was the picture, 25.12.2026)
     ? [{s: 8, a: {at: p3(-2.0, 1.5, -2.4), look: p3(-0.45, 1.05, 0.95), fov: 48}, b: {at: p3(-1.9, 1.75, -3.8), look: p3(-0.42, 1.1, 1.3), fov: 50}}]

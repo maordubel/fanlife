@@ -314,7 +314,7 @@ function squareEntry(s: SquareS): FilmShot[] {
   return [shot(2.4, [V(-1.3, 2.05, -4.2), V(-0.5, 1.15, 1.5), 42], [V(-0.7, 1.9, -3.7), V(-0.5, 1.2, 1.5), 40], 'crowd-murmur'), shot(2.2, [V(3.2, 1.7, 5.4), V(0.7, 1.1, 0), 36], [V(2.2, 1.65, 5.2), V(0.9, 1.12, 0), 33], 'step', true)]
 }
 function squareExit(s: SquareS, hero: L3, good: boolean): FilmShot[] {
-  if (s.v === 'line') return good && s.end === 'open' ? [STEP_SHOT] : [shot(8, [V(-1.3, 2.05, -4.2), V(-0.5, 1.15, 1.5), 42], [V(-1.8, 2.5, -5.4), V(-0.5, 1.0, 1.5), 44])]
+  if (s.v === 'line') return good && s.end === 'open' ? [STEP_SHOT] : [shot(8, /* he is in it, with the ones who did not come down: he stood outside the picture (26.12.2026) */ [V(hero.u - 1.6, 2.05, -4.4), V(hero.u - 0.75, 1.15, 0), 46], [V(hero.u - 2.1, 2.4, -5.6), V(hero.u - 0.8, 1.0, 0), 47])]
   // up and away until it is only a square with a light in it; or the same picture with him alone in it
   return good ? [shot(9, /* (the two of them over the card) */ [V(-1.4, 7.5, -10.5), V(0, 0, -2.6), 40], [V(-0.4, 15.5, -13), V(0, 0, -5.6), 48])] : [shot(9, [V(1.6, 3.6, hero.v - 4.4), V(0, 0.2, hero.v), 40], [V(0.6, 12.5, hero.v - 9), V(0, 0, hero.v - 4.4), 46])]
 }

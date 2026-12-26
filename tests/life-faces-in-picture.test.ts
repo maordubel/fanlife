@@ -22,9 +22,9 @@ const PHONE = 390 / 844, MANY = 9, OVER_CARD = {x: 0.5, y: 0.3}, OWN = /^(hero|d
 /** the ends whose picture is what they did together, or the place, and not a face: what it is instead */
 const NO_FACE: Readonly<Record<string, string>> = {
   'ball-back#gate': 'the street behind the gate, and who is waiting there for the ball', 'banner-crew': 'the cloth, all of it, over their heads', 'capo-lead': 'the end he turned to him', 'cloth-roll': 'the cloth from above', 'convoy-ride': 'the whole column', 'convoy-ride#market': 'the whole column',
-  'dads-hand': 'the two of them walking away, hand in hand', 'derby-eve': 'the windows that are lit', 'eye-level': 'down to the child’s eyes from over his shoulder', 'eye-level#third': 'the three of them, from the step above', 'last-bus#leave': 'the bus stop he leaves', 'mosaic-raise': 'the picture the end makes',
-  'run-for-it#crowd': 'what they all run to', 'run-for-it#retell': 'the ones who hear it', 'run-for-it#sound': 'where it was heard', 'terrace-echo': 'the end that sings', 'terrace-echo#lead': 'the end that sings', 'through-crowd': 'the two of them, on their way in',
-  'three-windows': 'the whole house', 'three-windows#four': 'the whole house', 'three-windows#night': 'the whole house', 'three-windows#row': 'the whole house', 'three-windows#week': 'the whole house', 'turn-and-take': 'the square they put up', 'two-minutes': 'the silence, from the roof of the end', 'two-minutes#quiet': 'the silence, from the roof of the end'
+  'derby-eve': 'the windows that are lit', 'eye-level': 'down to the child’s eyes from over his shoulder', 'eye-level#third': 'the three of them, from the step above', 'last-bus#leave': 'the bus stop he leaves', 'mosaic-raise': 'the picture the end makes',
+  'terrace-echo': 'the end that sings', 'terrace-echo#lead': 'the end that sings',
+  'three-windows': 'the whole house', 'three-windows#four': 'the whole house', 'three-windows#night': 'the whole house', 'three-windows#row': 'the whole house', 'three-windows#week': 'the whole house', 'two-minutes': 'the silence, from the roof of the end', 'two-minutes#quiet': 'the silence, from the roof of the end'
 }
 /** where he sees with his own eyes: what is at the edge there is himself */
 const OWN_EYES = /^(stall-shift|swap-wall)/

@@ -19233,7 +19233,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.head.ball.3.1`: “Top corner!”
 - `story.act.head.heart.1.0`: “Not this time”
 - `story.act.head.heart.1.1`: “There’s tomorrow”
-- `story.act.head.heart.2.0`: “You were there”
+- `story.act.head.heart.2.0`: “Nearly a full heart”
 - `story.act.head.heart.2.1`: “Heart in mouth”
 - `story.act.head.heart.3.0`: “With a full heart”
 - `story.act.head.heart.3.1`: “This one stays”
@@ -19244,6 +19244,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.head.lane.3.0`: “Like a ghost”
 - `story.act.head.lane.3.1`: “Nobody saw you”
 - `story.act.head.none`: “Red card”
+- `story.act.head.none.soft`: “Not your day”
+- `story.act.head.quiet.1.0`: “A small moment”
+- `story.act.head.quiet.1.1`: “Yours too”
 - `story.act.head.road.1.0`: “Gate’s shut”
 - `story.act.head.road.1.1`: “After the whistle”
 - `story.act.head.road.2.0`: “In the 90th”
@@ -20578,14 +20581,18 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.hand.old`: “Stops: [n]. You waited every time”
 - `story.act3d.stat.hush.seen`: “You kept quiet. It showed anyway”
 - `story.act3d.stat.hush.silent`: “[n] seconds, and not a word”
+- `story.act3d.stat.hush.silent.one`: “One second, and not a word”
 - `story.act3d.stat.hush.spoke`: “Seconds before you said it: [n]”
 - `story.act3d.stat.kick.goal`: “[n] past him · best run [best]”
 - `story.act3d.stat.level`: “[n] seconds, and then his eyes”
 - `story.act3d.stat.level.bench`: “A bench, a lamp, two men”
 - `story.act3d.stat.level.brought`: “[n] seconds that felt like a season”
+- `story.act3d.stat.level.brought.one`: “One second that felt like a season”
+- `story.act3d.stat.level.one`: “One second, and then his eyes”
 - `story.act3d.stat.level.stood`: “You did not move. He did”
 - `story.act3d.stat.level.sung`: “One name, a whole end”
 - `story.act3d.stat.level.whistle`: “[n] seconds, two fingers, one answer”
+- `story.act3d.stat.level.whistle.one`: “One second, two fingers, one answer”
 - `story.act3d.stat.march`: “People at the gate: [n]”
 - `story.act3d.stat.march.dad`: “Claps with the drum: [n]”
 - `story.act3d.stat.mark`: “[n] of [of] stopped, and the result held”
@@ -20594,6 +20601,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.mosaic`: “[n]% of the cards were right”
 - `story.act3d.stat.moves`: “Goals: [n] of [of]”
 - `story.act3d.stat.panes`: “You came [n] times out of [of]”
+- `story.act3d.stat.panes.one`: “You came once out of [of]”
 - `story.act3d.stat.paw`: “Scares: [of]. He came anyway”
 - `story.act3d.stat.paw.gentle`: “Not one scare. He came by himself”
 - `story.act3d.stat.paw.max`: “He knew the step”
@@ -20608,11 +20616,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.run.leave.gone`: “You didn’t look back”
 - `story.act3d.stat.run.made`: “On with [n] s to spare”
 - `story.act3d.stat.run.short`: “[n] m short”
+- `story.act3d.stat.run.short.one`: “One metre short”
 - `story.act3d.stat.run.street.first`: “First, by [n] m”
 - `story.act3d.stat.run.street.gone`: “Not to the line this time”
 - `story.act3d.stat.run.street.second`: “Second, by [n] m”
 - `story.act3d.stat.run.street.together`: “Side by side over the line”
 - `story.act3d.stat.run.walk`: “[n] m short, together”
+- `story.act3d.stat.run.walk.one`: “One metre short, together”
 - `story.act3d.stat.sneak.empty`: “Empty hands”
 - `story.act3d.stat.sneak.friend`: “He’s in”
 - `story.act3d.stat.sneak.gear`: “[n] of [of] pieces arrived”
@@ -20623,6 +20633,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.square`: “[n] steps, and nobody ran”
 - `story.act3d.stat.square.broke`: “They all ran. You were still standing”
 - `story.act3d.stat.square.line`: “[n] pairs of hands came down”
+- `story.act3d.stat.square.line.none`: “Not one pair of hands came down”
+- `story.act3d.stat.square.line.one`: “One pair of hands came down”
 - `story.act3d.stat.stall`: “Served: [of] · in the tin: [n]”
 - `story.act3d.stat.stall.fined`: “Served: [of] · [n] left after the man in the coat”
 - `story.act3d.stat.swap`: “You took: [n] · gave: [of]”

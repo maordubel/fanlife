@@ -16,6 +16,9 @@
 .field { position: absolute; inset: 0; }
 .shell[data-phase='intro'] .field { inset-block-end: 34%; }
 .shell[data-phase='result'] .field { inset-block-end: 48%; }
+/* a close-up's own picture ends in the dark: a strip of the street lay between it and the stars (26.12.2026) */
+.shell[data-phase='result']:has(.near) { background: var(--lg-navy); }
+.shell[data-phase='result']:has(.near) .field { -webkit-mask-image: linear-gradient(to bottom, currentColor 78%, transparent); mask-image: linear-gradient(to bottom, currentColor 78%, transparent); }
 /* a close-up of the hands: the canvas is the whole phone; the picture he plays on is as wide as it, a little under the
    middle (nearer the thumb, and the line above has its own air), and what it stands on runs past its edges */
 .board { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; background: var(--lg-navy); overflow: hidden; }
@@ -232,4 +235,4 @@
   .shell[data-phase='play']:has(.near) .hands > * { inline-size: 100%; flex-direction: column; flex-wrap: wrap; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) { .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; } }
-.shell[data-reduced='true'] *, .shell[data-reduced='true'] *::before { animation: none !important; transition: none !important; }
+.shell[data-reduced='true'] *, .shell[data-reduced='true'] *::before, .shell[data-reduced='true'] *::after { animation: none !important; transition: none !important; }

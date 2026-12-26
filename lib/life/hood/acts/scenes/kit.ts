@@ -8,7 +8,7 @@ import type {VariantState} from '../registry'
 import {lettering, scribble} from './ground'
 import {LOOK} from './look'
 import {alpha, disc, lin, mix, noShadow, paper, rad, rr, shade, TAU, type G} from './paint'
-import {gripped, sprite, type GripId} from './sprites'
+import {gripped, sprite, type GripId, type SpriteOpt} from './sprites'
 
 /** a variant's state: how it ended (null: still his), and when; the act closes a breath later, so the end is seen */
 export type Played<A extends string, V extends string, O extends string> = VariantState & {act: A; v: V; lv: number; out: O | null; endT: number}
@@ -34,9 +34,9 @@ export const toward = (p: Pt, to: Pt, k: number): void => { p.x += (to.x - p.x) 
 export const fromRight = (txt: string): boolean => /[\u0590-\u05ff]/.test(txt)
 
 /** an open hand that reaches in: its palm on (x, y), its fingers along `a` (0: up), a sleeve from the wrist */
-export function reach(g: G, id: 'palm' | 'palm-boy', x: number, y: number, h: number, a: number, o: {sleeve?: string; flip?: boolean; alpha?: number} = {}): void {
+export function reach(g: G, id: 'palm' | 'palm-boy', x: number, y: number, h: number, a: number, o: {sleeve?: string; flip?: boolean; alpha?: number; of?: SpriteOpt['of']} = {}): void {
   g.save(); g.translate(x, y); g.rotate(a); if (o.flip) g.scale(-1, 1); g.globalAlpha *= o.alpha ?? 1
-  shade(g, h * 0.05, h * 0.025, 0.5); sprite(g, id, 0, h * 0.6, {h}); noShadow(g)
+  shade(g, h * 0.05, h * 0.025, 0.5); sprite(g, id, 0, h * 0.6, {h, of: o.of}); noShadow(g)
   if (o.sleeve) cuff(g, h, o.sleeve)
   g.restore()
 }

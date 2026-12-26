@@ -334,7 +334,7 @@ export function drawPanes(o: PictureKit): ActPicture {
         break }
       case 'bed': {
         // breathing, or an empty blanket and somebody standing in front of us
-        const asleep = r.need >= 0.5 && !r.asks && s.endT < 0, on = fits(r, 0.05); mound.visible = on; hair.visible = asleep && fits(r, 0.36, 0.03)
+        const asleep = s.endT < 0 ? r.need >= 0.5 && !r.asks : s.v === 'night' && s.out === 'all', on = fits(r, 0.05); mound.visible = on; hair.visible = asleep && fits(r, 0.36, 0.03)
         mound.position.set(-(r.u + off + 0.08), asleep ? 0.76 : 0.7, 1.96); mound.scale.set(1, asleep ? 1 + 0.045 * Math.sin(t * 1.5) : 0.42, 1); hair.position.set(-(r.u + off + 0.36), 0.83, 1.95)
         break }
       case 'lockers': TEAM.forEach(([u, v, a], j) => { if (bad < 0.75 || j === 0) person(r, j * 2 + 1, u, 0, F + v, Math.PI + (bad > 0.4 && r.here < 0 ? (j ? -2.4 : 2.2) : a)) }); break

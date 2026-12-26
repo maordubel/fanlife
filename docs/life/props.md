@@ -2,7 +2,7 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19185 story lines read, 3503 name a thing a hand could hold, in 1279 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2494.
+19211 story lines read, 3506 name a thing a hand could hold, in 1279 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2494.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
@@ -223,11 +223,11 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | receipt | 12 | 10 | · | 2 | · |
 | leaflet | 12 | 12 | · | · | · |
 | calendar | 12 | 8 | · | 3 | 1 |
-| sandwich | 12 | 11 | · | · | 1 |
 | clipping | 11 | 8 | · | · | 3 |
 | megaphone | 11 | 10 | · | · | 1 |
 | bib | 11 | 7 | · | 2 | 2 |
 | bottle | 11 | 8 | · | 2 | 1 |
+| sandwich | 11 | 10 | · | · | 1 |
 | tray | 11 | 9 | · | 1 | 1 |
 | bedsheet | 10 | 9 | · | · | 1 |
 | bucket | 10 | 6 | · | · | 4 |
@@ -272,6 +272,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | glasses | 2 | 2 | · | · | · |
 | blanket | 2 | 2 | · | · | · |
 | member-card | 1 | 1 | · | · | · |
+| pita | 1 | 1 | · | · | · |
 | clock | 1 | · | · | 1 | · |
 | scissors | 1 | 1 | · | · | · |
 | laptop | 1 | 1 | · | · | · |

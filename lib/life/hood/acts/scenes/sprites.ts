@@ -18,6 +18,7 @@ type Sheet = keyof typeof ATLAS
 export type SpriteId = Sheet | 'h-man' | 'f-me' | 'u-me' | 'k-me' | 'n-me' | 'f-dad' | 'u-dad' | `${'w' | 'b'}-${'me' | 'dad'}${0 | 1 | 2 | 3}` | `r-me${0 | 1 | 2}`
   /** all of him, standing */ | `s-${'me' | 'dad' | 'man' | 'big' | 'old' | 'boy' | 'girl' | 'mum' | 'teen'}`
 export type SpriteOpt = {
+  /** whose hand it is, when it is not the player's: the child's was pale on a brown boy (26.12.2026) */ of?: SpriteId
   /** height in canvas pixels, or (people) canvas pixels a metre */
   h?: number; m?: number
   /** what belongs to a club takes this colour */
@@ -93,21 +94,21 @@ function portrait(s: Live, tint: string | undefined): HTMLCanvasElement | null {
 }
 /* HIS HAND IS HIS: the hands were photographed once, on one pale model. They take the colour of the face he has today. */
 const PALE = [224, 199, 186] as const
-let skin: string | null = null, skinOf: Live | null = null
+const skins = new Map<string, {of: Live; skin: string | null}>()
 /** what the sheet's skin is multiplied by to be his; null while his face is not in (or there is no street) */
-function tone(): string | null {
+function tone(who: SpriteId = 'f-me' as SpriteId): string | null {
   if (!camera) return null
-  const s = live.get('f-me'); if (!s) { const a = askOf('f-me'); if (a && !wanted.has('f-me')) wanted.set('f-me', a); return null }
-  if (skinOf === s) return skin
-  skinOf = s; skin = null
+  const s = live.get(who); if (!s) { const a = askOf(who); if (a && !wanted.has(who)) wanted.set(who, a); return null }
+  const had = skins.get(who); if (had?.of === s) return had.skin
+  const keep: {of: Live; skin: string | null} = {of: s, skin: null}; skins.set(who, keep)
   const e = s.at.eyes, n = s.at.neck; if (!e || !n) return null
   // the cheeks and the nose, a little under the eyes: the middle of what is there, so a shadow or a lip does not count
   const got: [number, number, number][] = [], d = (n[1] - e[1]) * s.h
   for (let i = -6; i <= 6; i++) for (let j = 0; j <= 6; j++) { const px = Math.round(e[0] * s.w + i * d * 0.06), py = Math.round(e[1] * s.h + d * (0.14 + j * 0.03)), k = (py * s.w + px) * 4; if (px >= 0 && px < s.w && s.rgba[k + 3]! > 250) got.push([s.rgba[k]!, s.rgba[k + 1]!, s.rgba[k + 2]!]) }
   if (got.length < 20) return null
   got.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]); const m = got[Math.floor(got.length * 0.62)]!
-  skin = '#' + m.map((v, i) => Math.round(Math.min(255, 255 * v * 1.08 / PALE[i]!)).toString(16).padStart(2, '0')).join('')
-  return skin
+  const skin = '#' + m.map((v, i) => Math.round(Math.min(255, 255 * v * 1.08 / PALE[i]!)).toString(16).padStart(2, '0')).join('')
+  keep.skin = skin; return skin
 }
 const washed = new Map<string, {of: string; pic: HTMLCanvasElement}>()
 /** a whole sheet in his skin (the grips are nothing but hands) */
@@ -133,7 +134,7 @@ function frameOf(id: string): {w: number; h: number; metres: number; mid: number
 }
 
 function cutOut(id: string, o: SpriteOpt, s: Live | null): HTMLCanvasElement | null {
-  const his = HANDS.has(id) ? tone() : null, key = `${s ? s.id : id}|${s ? 'live' : ''}${his ?? ''}|${o.dark ?? ''}|${o.tint ?? ''}|${o.melt ? 1 : 0}`, had = cut.get(key)
+  const his = HANDS.has(id) ? tone(o.of) : null, key = `${s ? s.id : id}|${s ? 'live' : ''}${his ?? ''}|${o.dark ?? ''}|${o.tint ?? ''}|${o.melt ? 1 : 0}`, had = cut.get(key)
   if (had) return had
   if (typeof document === 'undefined') return null
   let c: HTMLCanvasElement | null = null
