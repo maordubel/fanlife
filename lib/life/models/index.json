@@ -10542,11 +10542,13 @@
    ]
   },
   {
-   "id": "blender/rooms/tunnel",
+   "id": "blender/rooms/way-leo",
    "kind": "room",
    "tags": [
     "stadium",
     "tunnel",
+    "stairs",
+    "turnstile",
     "matchday",
     "stand"
    ],
@@ -10554,40 +10556,88 @@
    "to": null,
    "town": null,
    "club": null,
-   "file": "/life/blender/rooms/tunnel-lod0.glb",
+   "file": "/life/blender/rooms/way-leo-lod0.glb",
    "phone": null,
-   "far": "/life/blender/rooms/tunnel-lod1.glb",
-   "kb": 88,
+   "far": "/life/blender/rooms/way-leo-lod1.glb",
+   "kb": 137,
    "phoneKb": null,
-   "tris": 4268,
-   "farTris": 992,
-   "draws": 10,
+   "tris": 5856,
+   "farTris": 2116,
+   "draws": 12,
    "size": [
-    6.4,
-    3.78,
-    11.6
+    8.1,
+    6.33,
+    11.72
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
-    "components/clubs/life/hood/HoodHost.tsx",
-    "lib/life/hood/soundScene.ts",
-    "lib/life/hood/story/script/cards.ts",
-    "lib/life/hood/story/script/chapters-late.ts",
-    "lib/life/outdoorAds.ts",
-    "lib/life/runtime/audio.ts",
-    "lib/life/rush-render/cine/ground.ts",
-    "lib/life/rush-render/look/roomKit.ts",
-    "lib/life/rush-render/look/stand.ts",
-    "lib/life/universal/content/side.ts",
-    "lib/life/universal/rooms.ts",
-    "lib/life/universal/screenplay/childhood.ts",
-    "lib/life/universal/screenplay/later.ts",
-    "lib/life/universal/screenplay/master/routesA.ts",
-    "lib/life/universal/screenplay/town.ts",
-    "lib/life/universal/season/e3.ts",
-    "lib/life/universal/season/e5.ts",
-    "lib/life/world/city2027/stadiumSide.ts",
-    "lib/life/world/scenes.ts"
+    "lib/life/rush-render/look/roomKit.ts"
+   ]
+  },
+  {
+   "id": "blender/rooms/way-new",
+   "kind": "room",
+   "tags": [
+    "stadium",
+    "tunnel",
+    "stairs",
+    "turnstile",
+    "matchday",
+    "stand"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/blender/rooms/way-new-lod0.glb",
+   "phone": null,
+   "far": "/life/blender/rooms/way-new-lod1.glb",
+   "kb": 129,
+   "phoneKb": null,
+   "tris": 5492,
+   "farTris": 1828,
+   "draws": 10,
+   "size": [
+    8.1,
+    6.33,
+    11.72
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/roomKit.ts"
+   ]
+  },
+  {
+   "id": "blender/rooms/way-old",
+   "kind": "room",
+   "tags": [
+    "stadium",
+    "tunnel",
+    "stairs",
+    "turnstile",
+    "matchday",
+    "stand"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/blender/rooms/way-old-lod0.glb",
+   "phone": null,
+   "far": "/life/blender/rooms/way-old-lod1.glb",
+   "kb": 172,
+   "phoneKb": null,
+   "tris": 7740,
+   "farTris": 2724,
+   "draws": 8,
+   "size": [
+    8.1,
+    6.48,
+    11.72
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/roomKit.ts"
    ]
   },
   {

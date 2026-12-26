@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-407 models. 88 of them are named by no file of the game's code: the first place to look for something new.
+409 models. 88 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -348,7 +348,9 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/home-flat` | room, home, walls | any | every club | 96940 | 959 | 10.98 · 2.98 · 13.48 | shopSet |
 | `blender/rooms/shop` | room, club shop | any | every club | 25668 | 479 | 12.68 · 3.47 · 14.84 | UiQa, HoodHost, things +20 |
 | `blender/rooms/shop-fanlife` | room, club shop, shirts | any | every club | 100844 | 827 | 7.1 · 3.4 · 11.45 | shopSet |
-| `blender/rooms/tunnel` | stadium, tunnel, matchday, stand | any | every club | 4268 | 88 | 6.4 · 3.78 · 11.6 | HoodHost, soundScene, cards +16 |
+| `blender/rooms/way-leo` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5856 | 137 | 8.1 · 6.33 · 11.72 | roomKit |
+| `blender/rooms/way-new` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5492 | 129 | 8.1 · 6.33 · 11.72 | roomKit |
+| `blender/rooms/way-old` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 7740 | 172 | 8.1 · 6.48 · 11.72 | roomKit |
 | `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +188 |
 
 ## Grounds

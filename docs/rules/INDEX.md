@@ -439,3 +439,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-tarantino-law](life-tarantino-law.md) · LIFE: every scene and set where one of our own products belongs has it, the same ones across the decades; no blank or real label (25.12.2026)
 - [one-parsed-state](one-parsed-state.md) · The control file is parsed once for the whole server; what `readState()` returns is shared and never changed; a memo key holds only what the answer reads (25.12.2026)
 - [wake-copy](wake-copy.md) · A server that wakes reads what the last one worked out (open gates, fixtures) from the store; the key names everything the answer depends on (25.12.2026)
+- [life-stand-stairs](life-stand-stairs.md) · LIFE: the way in to every stand is the gate, the turnstile, stairs UP and a mouth the ground opens in; one file of numbers, three Blender models, no panel over the climb (25.12.2026)

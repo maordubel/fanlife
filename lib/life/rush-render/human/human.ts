@@ -265,6 +265,8 @@ export const bodyOrder = (dist: number, named: boolean) => !named || dist < 0 ||
 /** past this many metres a phone draws a skinned person's light body (his asset's LOD1 on his own bones, ~4k triangles
  *  where the full body is ~25-30k); the near ones, whoever he talks to and the player keep the full body */
 export const LOD_BODY = 12
+/** on the terrace the full body is for whoever stands beside him: everybody past this wears the shape the steps wear (terracePeople.ts), and one full man weighs seven of them */
+export const LOD_CROWD = 6
 const mergedMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82})
 /**
  * The merged stand-in from the same figure built at the far figure's segments (figure.ts `farFigure`), posed and coloured
@@ -327,7 +329,7 @@ function scarfRing(keep: <T extends {dispose(): void}>(g: T) => T): {ring: THREE
     const g = whole.clone(), out: number[] = []; for (let f = 0; f < ix.count; f += 6) if (((f / 6) % N % 5 > 2) === second) for (let k = 0; k < 6; k++) out.push(ix.getX(f + k)); g.setIndex(out); return keep(g) }
   const r = {ring: cut(false), ringB: cut(true)}; whole.dispose(); return r
 }
-export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
+export function createTroupe(x: {/** he is among the people of a stand */ crowded?: () => boolean; expressive?: boolean; streetLight?: boolean; max: number; lite: boolean; year?: () => number | null}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   const portraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
@@ -845,6 +847,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
       }
       const order = all.slice().sort((p, q) => p.order! - q.order!), clockNow = performance.now() / 1000
       farPool.begin()
+      const near = x.lite && x.crowded?.() ? LOD_CROWD : LOD_BODY
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
         if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
@@ -856,7 +859,7 @@ export function createTroupe(x: {expressive?: boolean; streetLight?: boolean; ma
         const on = skinnedNext({was: h.skinned, slot: i < x.max || !!x.lite && !!h.lod && i < x.max + LIGHT_MORE, dist: h.tier!, lite: !!x.lite, now: clockNow, since: h.tierAt ?? -1e9})
         if (on !== h.skinned) { h.skinned = on; h.s.fresh = true; h.tierAt = clockNow }
         // (`whole`: a game's one far man keeps his own clothes) past LOD_BODY metres a phone draws his light body on the same bones (one draw, ~4k triangles) instead of the full one
-        if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && !h.root.userData.whole && (i >= x.max - (h.lodOn ? 1 : 0) || d > LOD_BODY + (h.lodOn ? -0.6 : 0.6)) }
+        if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && !h.root.userData.whole && (i >= x.max - (h.lodOn ? 1 : 0) || d > near + (h.lodOn ? -0.6 : 0.6)) }
         { const shown = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = bodyReach(h.o.height), !lensF.intersectsSphere(sb)))
           if (h.model) h.model.visible = shown && !(h.lod && h.lodOn)
           if (h.lod) h.lod.visible = shown && !!h.lodOn }
