@@ -23,7 +23,7 @@ import {LIFE_MISSIONS} from '@/lib/life/hood/story/stages'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {remembered} from '@/lib/life/hood/story/remember'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
-import {BRIDGES, bridgeKey, chapterCard, firstGoal, firstHint, lifeSoFar, newlyOpen, previously, whoCard} from '@/lib/life/hood/entry'
+import {BRIDGES, bridgeKey, chapterCard, COACH, coachDone, firstGoal, firstHint, lifeSoFar, newlyOpen, previously, whoCard} from '@/lib/life/hood/entry'
 import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {openingFilm} from '@/lib/life/hood/arrival'
 import {FILMS} from '@/lib/life/hood/film'
@@ -76,6 +76,10 @@ describe('the entry · the first scene', () => {
       expect(n.line).toBe('story.m.open-radio.offer')
       expect(n.choices!.filter(x => x.effect?.startsWith('story:accept:open-radio:')).length).toBeGreaterThanOrEqual(2)
     }
+  })
+
+  it('the line for somebody who comes back goes by itself: he walked, or he had time to read it', () => {
+    expect(coachDone({moved: 0, t: 1})).toBe(false); expect(coachDone({moved: 1.3, t: 1})).toBe(true); expect(coachDone({moved: 0, t: COACH.stay})).toBe(true); expect(COACH.stay).toBeLessThanOrEqual(8)
   })
 
   it('the first minutes teach by doing: walk, out of the flat, to Dad, talk — one hint at a time, gone once done', () => {

@@ -238,9 +238,6 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
 .voice b::after { content: ': '; white-space: pre; }
 
 /* the coach (first run, phone) and the stick */
-.coach { position: absolute; inset-inline: 64px; inset-block-start: calc(var(--stack-b, 150px) + 12px); max-inline-size: 22rem; margin-inline: auto; padding: var(--s-2) var(--s-3); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-3); pointer-events: auto; animation: hudIn var(--m-move) var(--e-out) .5s both; }
-.coach p { font-size: var(--t-sm); line-height: var(--lh-4); margin: 0; }
-.coach button { justify-self: end; min-block-size: var(--tap); padding-inline: 14px; font-size: var(--fs-4); border-radius: var(--r-3); border: 0; background: var(--club); color: var(--lg-on-hot, var(--lg-on-accent)); font-family: var(--lg-head); font-weight: var(--fw-head); text-transform: uppercase; cursor: pointer; }
 /* the view's own drag (the other hand, or the mouse): under everything else, so a button or the stick always wins */
 .lookZone { position: absolute; inset: 0; pointer-events: auto; touch-action: none; cursor: grab; }
 .lookZone:active { cursor: grabbing; }

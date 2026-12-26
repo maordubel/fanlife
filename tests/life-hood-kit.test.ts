@@ -1,6 +1,6 @@
 import {readdirSync, readFileSync} from 'node:fs'
 import {describe, expect, it, vi} from 'vitest'
-import {promptAt} from '@/lib/life/hood/hud'
+import {overFace, promptAt} from '@/lib/life/hood/hud'
 import {inkFor} from '@/lib/life/hood/shell'
 import {clubLife} from '@/lib/clubs/life/pack'
 import {loadClub} from '@/lib/clubs/resolver'
@@ -24,6 +24,11 @@ describe('the prompt beside the thing', () => {
     expect(promptAt({x: 100, y: 100, visible: false}, 390, 844)).toBeNull()
     expect(promptAt({x: -5, y: 100, visible: true}, 390, 844)).toBeNull()
     expect(promptAt({x: 10, y: 10, visible: true}, 0, 0)).toBeNull()
+  })
+  it('never lies over a face, and does not flicker at its edge', () => {
+    const head = {x: 180, y: 360, r: 55}, over = (x: number, y: number, was = false) => overFace({x, y}, 214, 48, [null, head], was)
+    expect(over(244, 388)).toBe(true); expect(over(244, 300)).toBe(false); expect(over(244, 470)).toBe(false)
+    expect(over(180, 298)).toBe(false); expect(over(180, 298, true)).toBe(true); expect(overFace({x: 180, y: 360}, 214, 48, [null])).toBe(false)
   })
 })
 
