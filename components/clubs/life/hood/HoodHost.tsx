@@ -958,7 +958,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (!key.startsWith('story.s.') && !playRef.current.plan && (who === 'dad' || who === 'mate' || who === 'kiosk' || who === 'neighbour')) {
       const st = playRef.current.state, turn = (talksRef.current[who] = (talksRef.current[who] ?? 0) + 1) - 1
       const lived = st.done.flatMap(id => { const n = nights[id], v8 = n ? view(n, 'result') : null; return v8?.result ? [{date: v8.date, result: v8.result}] : [] })
-      const line = streetLine({who: who as StreetWho, things: club.things, year: yearOf(club.born, st.age), have: cardsRef.current, lived, turn, dad: dadName})
+      const line = streetLine({who: who as StreetWho, age: st.age, things: club.things, year: yearOf(club.born, st.age), have: cardsRef.current, lived, turn, dad: dadName})
       // the kiosk is also a counter: the slip (three sourced questions for pocket money) and the rail (the cupboard)
       const counter = who === 'kiosk' && hasThing(st, 'shirt')
       // the morning after: Dad does not talk about Saturday's player, he talks about last night, as the archive records it
@@ -1007,7 +1007,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    * out first, and a question he walked away from comes back). `night`: the end asks its leader whether he is on tonight.
    */
   /** who is walking over to him, whose errand has already been brought to him, and how long he has been left to himself (comes.ts) */
-  const comesRef = useRef<Comes | null>(null), cameRef = useRef(new Set<string>()), idleRef = useRef(0), /** what the one who is walking over is about to say */ errandRef = useRef<TalkScript | null>(null)
+  const comesRef = useRef<Comes | null>(null), cameRef = useRef(new Set<string>()), idleRef = useRef(0), /** what the one who is walking over is about to say, and what he had open when they set off: a yes said to somebody else on the way, and they keep it for another time */ errandRef = useRef<{t: TalkScript; plan: string | null} | null>(null)
   const callRef = useRef<{act: ActId; mission: string | null; asked: boolean; at: number; /** he left it once: it is put to him again */ again?: true; night?: string} | null>(null), tonightRef = useRef(false)
   /** the QA stand only: the scene an act is opened in */
   const qaV = useRef<string | undefined>(undefined)
@@ -1904,7 +1904,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           // whoever has the next word for him comes to him with it; somebody already at his side says it now
           const r = runRef.current, who = t.who, p = r?.level.hood?.people.find(q => q.id === who), far = !!r && !!p && Math.hypot(p.x - r.sim.x, p.z - r.sim.z) > 2.6
           const c = r && far && !comesRef.current ? setOff(r, who) : null
-          if (c) { comesRef.current = c; errandRef.current = t; const m = focusOf(playRef.current); if (m) cameRef.current.add(m.id) } else openScript(t) }
+          if (c) { comesRef.current = c; errandRef.current = {t, plan: playRef.current.plan}; const m = focusOf(playRef.current); if (m) cameRef.current.add(m.id) } else openScript(t) }
       }, 0)
       return rest
     })
@@ -2490,7 +2490,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               const who = first ? fm?.giver ?? 'dad' : wokeRef.current ? null : whoComes({free, plan: pl.plan, giver: fm?.giver, mission: fm?.id, came: cameRef.current, idle: idleRef.current})
               if (who && (first ? idleRef.current > 0.9 : true)) { cameRef.current.add(first ? 'first' : fm!.id); if (first && fm) cameRef.current.add(fm.id); comesRef.current = setOff(run, who) } }
             if (comesRef.current && playing_) { const cs = comesStep(comesRef.current, run, STEP, askedOrPlaying() || staysWith(pl, comesRef.current.who, run.job === 'active' ? level.steps[run.sim.step] : null, focusOf(pl)?.giver)); comesRef.current = cs.c
-              const er = errandRef.current; if (er && (cs.here || !cs.c || cs.c.leg === 'home')) { errandRef.current = null; if (free) { openScript(er); acc = 0; break } }
+              const er = errandRef.current; if (er && (cs.here || !cs.c || cs.c.leg === 'home')) { errandRef.current = null; if (free && er.plan === pl.plan) { openScript(er.t); acc = 0; break } }
               else if (cs.here && free && fm && !wokeRef.current) { openScript(storyTalk(pl, fm.giver)); acc = 0; break } } }
           const mode = rideMode.current
           // where one may ride is one rule (riding.ts): said on the button, once in words as he gets off, and never left to guess
@@ -2872,7 +2872,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           const st=playRef.current.state, turn=talksRef.current[np] ?? 0
           const lived=st.done.flatMap(id=>{const n=nights[id], result=n ? view(n,'result') : null
             return result?.result ? [{date:result.date,result:result.result}] : []})
-          const line=streetLine({who:np,things:club.things,year:yearOf(club.born,st.age),have:cardsRef.current,lived,turn,dad:dadName})
+          const line=streetLine({who:np,age:st.age,things:club.things,year:yearOf(club.born,st.age),have:cardsRef.current,lived,turn,dad:dadName})
           // (life-visual-target: a line of the street is speech low in the middle, the speaker's name first)
           if(line) { talksRef.current[np]=turn+1; window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, who: namesRef.current[np] ?? hoodWord('hood.who.'+np), text: hoodWord(line.key,line.vars), thing: shownOnce(line.key)}); timers.current.voice = window.setTimeout(() => setVoice(null), 3600) }
         }

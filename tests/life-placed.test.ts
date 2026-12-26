@@ -14,7 +14,6 @@ import {FLARE_OUT} from '@/lib/life/hood/story/flare'
 import {dueNow, missionWaits, newPlay, owesTurn, turnNow, wantsComplication} from '@/lib/life/hood/story/play'
 import {actAfterSay} from '@/lib/life/hood/story/script'
 import {missionClub, storyOrder} from '@/lib/life/hood/story/story-order'
-import {readFileSync} from 'node:fs'
 import {ULTRAS} from '@/lib/life/hood/story/ultras'
 import {actVariant} from '@/lib/life/hood/story/script'
 import {TURN_ACTS, turnAct} from '@/lib/life/hood/story/call'
@@ -69,18 +68,22 @@ describe('the six have a place in the story', () => {
       'f05-after/bigger': 'win outside judge',
       // one question in each, and it is the game's
       'other-half/sit-down': '', 'the-photo/after-it': '', 'rubber-band/sit': '', 'good-tickets/after-him': '',
+      // everything is ready the night before; the one with no ticket stands at the gate on the day
+      'forty-people/all-of-it': 'yours all-wait',
+      // the bank, the team and the press have had their week; what the money of the first Monday is for is the turn
+      'r-owner-s3/the-shutter': 'service reserve delegate',
+      'happy-city/the-walk': '', 'lent-drum/by-ear': '', 'our-own-wall/hang-it': '', 'wet-socks/by-hand': '', 'until-morning/all-three': '', 'the-small-lamp/beside-the-bed': '', 'one-more-seat/all-of-them': '', 'the-shutters/the-third-buyer': '',
     })
   })
-  /** the six and the two minutes, version by version: what no way, no answer and no big night opens is said in the open debts, and nothing else is */
-  it('a version nobody opens yet is written down as waiting for its chapter', () => {
+  /** the six and the two minutes, version by version: every one is opened by a way, an answer or a big night */
+  it('every version that is drawn has its chapter', () => {
     const ALL: Record<string, readonly string[]> = {'eye-level': ['father', 'third', 'late'], 'hold-tongue': ['kitchen', 'board', 'dad', 'ofir', 'scarf'], 'straight-face': ['bus', 'awake', 'bluff'], 'three-windows': ['three', 'four', 'night', 'week', 'row'], 'turn-and-take': ['down', 'up', 'leak'], 'run-for-it': ['yards', 'their-street', 'catch', 'market', 'bait', 'crowd', 'sound', 'retell'], 'through-crowd': ['legs', 'rows', 'against'], 'two-minutes': ['quiet', 'line']}
     const open = new Set<string>(), add = (act: string, v?: string) => { if (ALL[act]) open.add(`${act}/${v ?? ALL[act]![0]}`) }
     for (const m of MISSIONS) for (const a of m.approaches) { const w = wayAct(m, a.id); if (w) add(w.act, actVariant(m.id, w.act) ?? wayActVariant(m, a.id, w.act)) }
     for (const [k, a] of Object.entries(TURN_ACTS)) { const [m, c] = k.split('/') as [string, string]; add(a, wayActVariant(missionById(m)!, c, a)) } for (const u of Object.values(ULTRAS)) add(u.act, u.v)
     const waits = Object.entries(ALL).flatMap(([a, vs]) => vs.map(v => `${a}/${v}`)).filter(k => !open.has(k))
-    const row = readFileSync('docs/life/open-debts.md', 'utf8').split('\n').find(l => l.includes('no chapter opens them yet'))!, cell = row.split('|')[2]!.split('. Each was')[0]!
-    const said = cell.split(';').flatMap(part => { const [, act = '', one, rest = ''] = /`([a-z-]+)(?:\/([a-z-]+))?`\s*(.*)/.exec(part) ?? []; return one ? [`${act}/${one}`] : rest.split(',').map(v => `${act}/${v.trim()}`) })
-    expect(said.sort()).toEqual(waits.sort()); expect(row).toContain('Twelve'); expect(waits).toHaveLength(12)
+    // (twelve waited until the grown nights, grown-nights.ts: a new version is placed in the change that draws it)
+    expect(waits).toEqual([]); expect(open.size).toBeGreaterThanOrEqual(Object.values(ALL).flat().length)
   })
   it('an answer that is itself the going opens its own game, in its own version: the little one, the kitchen, Dad’s hand, the rubber band', () => {
     const OPENS = {'nobody-went-home/lift-them': 'eye-level/late', 'nobody-went-home/the-old-crew': 'eye-level/late', 'half-a-loaf/not-yet': 'hold-tongue/kitchen', 'wrong-shirt/beside-him': 'hold-tongue/dad'}

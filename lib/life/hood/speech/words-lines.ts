@@ -237,6 +237,12 @@ export const LINE_WORDS: Record<string, string> = {
   'sp.r-owner-s1.turn.2': 'One line left blank: owner.',
   'sp.r-owner-s2.turn.1': 'He puts half the money on the table.',
   'sp.r-owner-s2.turn.2': 'And one hand on your pencil.',
+  'sp.forty-people.turn.1': 'Matchday, at the gate.',
+  'sp.forty-people.turn.2': 'The youngest turns out his pockets.',
+  'sp.forty-people.turn.3': 'No ticket. He looks at nobody.',
+  'sp.count-them-back.turn.1': 'After the match he stops.',
+  'sp.count-them-back.turn.2': 'He asks only you.',
+  'sp.count-them-back.turn.3': '“Which side did we park?”',
   'sp.r-owner-s3.turn.1': 'A queue outside. A hole in the roof.',
   'sp.r-owner-s3.turn.2': 'Money for one of them.',
 }

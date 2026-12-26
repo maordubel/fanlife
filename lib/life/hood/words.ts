@@ -88,6 +88,7 @@ const EN = {
   'hood.ev.job': 'Job: Before kick-off', 'hood.ev.done': 'Job done: Before kick-off', 'hood.ev.battery': 'Battery', 'hood.ev.hit': 'Sorry — sorry!',
   // the game shell
   'hood.street.kiosk.sticker': '“{player}. Ours this year. Have you got his sticker yet? They go fast.”', 'hood.street.kiosk.have': '“You found {player}? Keep him flat, between the pages. That one you don’t swap.”', 'hood.street.kiosk.shirt': '“That’s the {season} shirt in the window. Every boy on this street has had his nose on that glass.”',
+  'hood.street.mate.knee': '“My head plays like {player}. My knee plays like my knee.”', 'hood.street.mate.boots': '“If {player} needs a rest, my boots are in the car.”',
   'hood.street.mate.be': '“I’m {player} today. You’re in goal. No arguing.”', 'hood.street.mate.swap': '“I’ve got {player} twice. I need {other}. You haven’t got {other}, have you?”',
   'hood.street.dad.night': '“{date}. {result}. You were there. Don’t ever let anybody tell you that you weren’t.”', 'hood.street.dad.watch': '“On Saturday, watch {player}. Not when he has the ball. Watch what he does when he hasn’t.”',
   'hood.street.neighbour.old': '“{player}. Now there was a player. {from}, I first saw him. Before your father had a moustache.”', 'hood.street.neighbour.night': '“I heard the street on {date}. I didn’t need a radio that night.”', 'hood.street.neighbour.new': '“They say this {player} is good. They said that about all of them. We’ll see.”',

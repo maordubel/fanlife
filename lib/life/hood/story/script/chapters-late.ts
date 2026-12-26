@@ -75,7 +75,7 @@ export const CHAPTERS_LATE: readonly Chapter[] = [
     ways: [
       {id: 'swept', steps: [talk('mate', s('f17-almost', 'swept')), go('ground')], fx: [sf('F17', 'wait', 'swept'), promise('the-party', 'made'), {bond: 'mate', n: 2}]},
       {id: 'small', steps: [go('home'), talk('kiosk', s('f17-almost', 'small')), go('ground')], fx: [sf('F17', 'wait', 'small'), {bond: 'kiosk', n: 1}], challenge: {kind: 'promise', who: ['kiosk', 'mate'], seconds: [60, 120]}},
-      {id: 'life', steps: [go('home'), go('ground')], fx: [sf('F17', 'wait', 'life')]},
+      {id: 'life', steps: [go('home')], fx: [sf('F17', 'wait', 'life')]},
     ],
     turn: [{id: 'see', fx: [sf('F17', 'know', 'seen')]}, {id: 'check', fx: [sf('F17', 'know', 'checked')]}, {id: 'beside', fx: [sf('F17', 'know', 'beside'), {bond: 'mate', n: 2}]}],
     close: {who: 'mate', choices: [

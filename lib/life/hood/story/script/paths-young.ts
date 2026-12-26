@@ -136,7 +136,7 @@ export const YOUNG_SCENES: readonly PathScene[] = [
     turn: [['together', [sf('HOME.07', 'home', 'shared'), keep('second-key')]], ['separate', [sf('HOME.07', 'home', 'separate')]], ['again', [sf('HOME.07', 'home', 'renegotiated')]]],
     aftermath: [...opens('T20')], acts: {calendar: 'three-yeses'}},
   {id: 'home-small-boots', scenes: ['HOME.08'], age: 30, giver: NEIGHBOUR, place: 'home', until: UNTIL.thirties, mood: 'slow', verbs: ['who-was-there'],
-    ways: [['the-table', [go('home'), t('neighbour', 'table')]], ['the-laces', [get('home', 'shoes'), go('home')]]],
+    ways: [['the-table', [go('home'), t('neighbour', 'table')]], ['the-laces', [get('home', 'shoes')]]],
     turn: [['parent', [sf('HOME.08', 'house', 'parent'), ...opens('T23')]], ['mentor', [sf('HOME.08', 'house', 'mentor'), ...opens('T18')]], ['as-it-is', [sf('HOME.08', 'house', 'quiet')]]],
     aftermath: [...opens('T18')]},
   {id: 'home-return-shift', scenes: ['HOME.09'], age: 28, giver: KIOSK, place: 'kiosk', until: UNTIL.thirties, mood: 'slow', verbs: ['late-shift'],
