@@ -14,7 +14,7 @@ import {lookFor, isMother, ROLE_OF, type LookRole} from '@/lib/life/hood/looks'
 import {CAST, loadChar, loadLod, lookIndex, type CastId} from '@/lib/life/rush-render/human/kit'
 
 export type Who = {/** what he is dressed in, by its name in the wardrobe (`dad-jacket`), in the club's colours */ set?: string; /** the look a person of the story wears in this club when the player is `age` (the street's own choice: stage.ts → dressPeople) */ story?: string; age?: number; club?: string; phase?: number; /** a person of the cast book, in his own face and clothes */ own?: string; cast: CastId; look?: string; height: number; idle?: HumanOptions['idle']; child?: boolean; seed?: number; rank?: number; hero?: boolean; face?: string}
-export type Shot = {/** the light of a room in the evening: little of it, and from behind them */ room?: boolean; who: Who[]; pose: Pose; seconds: number; from?: number; yaw: number; /** `head`: every head on its own, from the front, three quarters and the side, as the character sheets are drawn */ view: 'full' | 'hands' | 'upper' | 'head' | 'face'; year?: number; decade?: string; w: number; h: number; lite?: boolean; /** a baked supporter at this clip */ still?: string; light?: boolean}
+export type Shot = {/** he turns this fast (radians a second) or goes forward this fast (metres a second) until `after` seconds before the picture */ whirl?: number; rush?: number; after?: number; /** the light of a room in the evening: little of it, and from behind them */ room?: boolean; who: Who[]; pose: Pose; seconds: number; from?: number; yaw: number; /** `head`: every head on its own, from the front, three quarters and the side, as the character sheets are drawn */ view: 'full' | 'hands' | 'upper' | 'head' | 'face'; year?: number; decade?: string; w: number; h: number; lite?: boolean; /** a baked supporter at this clip */ still?: string; light?: boolean}
 let gl: T.WebGLRenderer | null = null
 let looks: Awaited<ReturnType<typeof lookIndex>> = []
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
@@ -55,7 +55,7 @@ async function shoot(o: Shot) {
     for (const x of bakePose(a, o.still, 0.12 + i * 0.09) ?? []) { const m = new T.Mesh(x.geo, new T.MeshBasicMaterial({map: x.map, vertexColors: true, alphaTest: x.cut, side: x.double ? T.DoubleSide : T.FrontSide, color: x.tint === 'top' ? '#b3262c' : '#ffffff'})); m.position.x = f.position.x; m.rotation.y = o.yaw; m.scale.setScalar(p.height / a.height); R.scene.add(m) } }
   for (const f of R.figs) f.rotation.y = o.yaw
   const dt = 1 / 30
-  for (let t = o.from ?? 0; t < (o.from ?? 0) + o.seconds; t += dt) for (const f of R.figs) pose(f, o.pose, t, dt)
+  for (let t = o.from ?? 0; t < (o.from ?? 0) + o.seconds; t += dt) for (const f of R.figs) { const left = Math.max(0, (o.from ?? 0) + o.seconds - dt - t - (o.after ?? 0)); if (o.whirl) f.rotation.y = o.yaw - o.whirl * left; if (o.rush) f.position.z = -o.rush * left; pose(f, o.pose, t, dt) } // on the move, then `after` seconds of standing: hair that swings
   if (o.view === 'face') { // flat on, bare of hair, at rest: what scripts/life/faces/fit.py reads a face's points from (10 half eye spacings across)
     const out: unknown[] = [], cell = o.h, eyeL = new T.Vector3(), eyeR = new T.Vector3(), v = new T.Vector3(); gl.setScissorTest(true)
     for (const [i, f] of R.figs.entries()) { const h = humanOf(f), M = h?.model; if (!M) { out.push(null); continue }
