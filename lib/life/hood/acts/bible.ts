@@ -404,7 +404,7 @@ registerAct<Mic>({
       s.mic = {x: clamp(s.mic.x + s.v.x * (s.finger ? 0.35 : 1)), y: clamp(s.mic.y + s.v.y * (s.finger ? 0.35 : 1))}
       if (s.finger) s.mic = {x: s.mic.x + (s.finger.x - s.mic.x) * Math.min(1, dt * 6), y: s.mic.y + (s.finger.y - s.mic.y) * Math.min(1, dt * 6)}
       // it stays within his arm: from under the face he is asking, never over it
-      s.mic = {x: Math.min(0.82, Math.max(0.26, s.mic.x)), y: Math.min(0.72, Math.max(0.37, s.mic.y))}
+      s.mic = {x: Math.min(0.82, Math.max(0.26, s.mic.x)), y: Math.min(0.72, Math.max(0.42, s.mic.y))}
       if (dist(s.mic, MIC.cue) <= MIC.cueR) s.steady += dt
       if (spike > 1 && s.t - (s.bk?.t ?? -9) > 3) bark(s, 'crowd')
       if (s.t >= MIC.holdS) { s.phase = 'board'; s.finger = null; bark(s, 'board'); ev.push('whistle') }

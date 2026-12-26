@@ -3526,7 +3526,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       () => figOf({kit: false, top: neutral, longSleeves: F.long, pants: F.pants, hair: HAIR[F.hair % HAIR.length], hairStyle: 'short', skinTone: SKIN_TONES[F.tone % SKIN_TONES.length]}))
     f.visible = false; scene.add(f); paperFolk.set(who, f); return f
   }
-  const photographer = troupe && level.hood ? createStills({renderer, scene, hemi, key, body: paperBody, coming: f => troupe!.coming(f), choose: c => troupe!.update(c.position, null, undefined, c), send: f => { if (picCap) sendUnder(f, picCap, uploaded, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } }) }}) : null
+  // nobody is photographed on the small copy of his picture that a far man stands with (look/stream.ts): his own is asked for first, for a moment at the most
+  const askedAt = new WeakMap<THREE.Object3D, number>()
+  const soft = (f: THREE.Object3D): boolean => {
+    const t0 = askedAt.get(f) ?? performance.now(); askedAt.set(f, t0); if (performance.now() - t0 > 4000) return false
+    let wait = false; const ts: THREE.Texture[] = []; f.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const x of Array.isArray(m) ? m : m ? [m] : []) texOf(x, ts) })
+    for (const t of new Set(ts)) { upload(t); if (!stream.sharp(t, 1024)) wait = true }
+    return wait
+  }
+  const photographer = troupe && level.hood ? createStills({renderer, scene, hemi, key, body: paperBody, coming: f => troupe!.coming(f) || soft(f), choose: c => troupe!.update(c.position, null, undefined, c), send: f => { if (picCap) sendUnder(f, uploaded, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } }) }}) : null
   if (photographer) keep(photographer)
   const stills = (asks: readonly import('../hood/acts/people').StillAsk[], fine = false) => photographer && !resting ? photographer.shoot(asks, fine) : []
   return {heroPhoto, stills, dress, actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, steerYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const p = pets?.now(); return p ? {x: p.dog.x, z: p.dog.z, mode: p.dog.mode, asks: p.dog.act === 'wait', cat: {x: p.cat.x, z: p.cat.z, up: p.cat.up}} : null },

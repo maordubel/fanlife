@@ -75,6 +75,12 @@ describe('LIFE · every picture on the card is as large as it is seen (rule life
     readsWith(async () => { throw new Error('no net') }); const f = pic(); c.s.ask(f, 100, 40); c.s.put(f)
     await run(c, () => c.s.ask(f, 2000, 3), 10, 3); expect(c.up.get(f)).toBe(128)
   })
+  it('whoever is about to be photographed is asked for near, and is said to be ready only when it is up', async () => {
+    const t = pic(), c = card(); c.s.ask(t, 200, 40); c.s.put(t); expect(c.s.sharp(t, 1024)).toBe(false)
+    await run(c, () => { c.s.sharp(t, 1024) }, 0, 3); expect(c.up.get(t)).toBe(1024); expect(c.s.sharp(t, 1024)).toBe(true)
+    // under a full ceiling he is photographed as he is, he is not waited for
+    const b = pic(), full = card(200 * 200); full.s.ask(b, 100, 40); full.s.put(b); expect(full.s.sharp(b, 1024)).toBe(true)
+  })
   it('each device has its ceiling, a phone that fell a lower one', () => {
     expect(ceilingFor(true, false)).toBe(CARD.phone); expect(ceilingFor(true, false, 8)).toBe(CARD.phone); expect(ceilingFor(true, false, 2)).toBe(CARD.tight); expect(ceilingFor(true, true, 8)).toBe(CARD.tight)
     expect(ceilingFor(false, false)).toBe(CARD.desk); expect(ceilingFor(false, false, 4)).toBe(CARD.deskSmall); expect(ceilingFor(false, false, 8)).toBe(CARD.desk)
