@@ -7,7 +7,7 @@
  * Up, level, on the call: three stars.
  */
 import type {ActCue} from '../acts/acts'
-import {burst, capped, clamp, closing, resultOf, type Act3dDef, type Act3dState, type ArenaActor, type Stars} from './types'
+import {burst, capped, clamp, closing, resultOf, type Act3dDef, type Act3dState, type ArenaActor, type L3, type Stars} from './types'
 
 export type RopeS = Act3dState & {kind: 'rope'
   h: number; tilt: number; combo: number; good: number; off: number; pullAt: number; grab: {x: number; y: number} | null; phase: number; last: 'in' | 'out' | null; up: boolean
@@ -84,11 +84,17 @@ export function ropeTap(s: RopeS): ActCue[] { s.assist = true; return pull(s, 0.
 
 export const ropeStars = (s: RopeS): Stars => capped(s, (s.up ? (Math.abs(s.tilt) < 0.15 && s.off <= 2 ? 3 : 2) : s.h >= 0.5 ? 1 : 0) as Stars)
 
+/** two fists on one rope: it runs straight from the cloth's edge through both (it was bent between them like a pipe, 25.12.2026).
+ *  Where the edge is: the end's own steps (`rush-render/acts/set.ts` END, `arena.ts` drawRope) */
+const onRope = (s: Pick<RopeS, 'h'>, u: number, y: number, v: number): {reachR: L3; reachL: L3} => {
+  const up = (0.1 + 0.9 * s.h) * 10.4, d = {u: u * 2.1, y: 2.75 + up * 0.447 - y, v: 4.4 + up * 0.894 - v}, n = 0.27 / Math.hypot(d.u, d.y, d.v)
+  return {reachR: {u, y, v}, reachL: {u: u + d.u * n, y: y + d.y * n, v: v + d.v * n}}
+}
 /** the boy next to him, without his rope: he jumps for it, or gets his breath while it is held for him, and then takes it back */
 function lostHis(s: RopeS): ArenaActor & {who: string} {
   const near = s.slip!.got > 0.75, two = holdsTwo(s)
   return {who: 'mate', at: {u: -1.1, y: 0, v: 0.25}, face: -0.45, pose: {speed: 0, panting: true, mood: near ? 'smile' : 'worried', crouch: two && !near ? 0.3 : 0,
-    ...(near ? {grip: 1, effort: 0.6, reachR: {u: -0.72, y: 1.5, v: 0.5}, reachL: {u: -0.8, y: 1.68, v: 0.52}} : two ? {} : {grip: 0, effort: 0.8, reachR: {u: -1.02, y: 2.08 + 0.07 * Math.sin(s.t * 11), v: 0.58}})}}
+    ...(near ? {grip: 1, effort: 0.6, ...onRope(s, -0.8, 1.42, 0.48)} : two ? {} : {grip: 0, effort: 0.8, reachR: {u: -1.02, y: 2.08 + 0.07 * Math.sin(s.t * 11), v: 0.58}})}}
 }
 
 export const ROPE_DEF: Act3dDef<RopeS> = {
@@ -105,12 +111,12 @@ export const ROPE_DEF: Act3dDef<RopeS> = {
   meter: s => s.h,
   plane: () => null,
   score: s => s.combo,
-  scene: s => ({k: 'rope', wall: {v: ROPE.wallV, w: 8, h: 5.6}, banner: {h: s.h, tilt: s.tilt, ripple: s.t}, pull: Math.max(0, 1 - (s.t - s.pullAt) / 0.35), beat: s.phase, window: windowOf(s) / beatOf(s)}),
-  hero: s => { const k = Math.max(0, 1 - (s.t - s.pullAt) / 0.35), y = 1.75 - 0.45 * k
+  scene: s => ({k: 'rope', wall: {v: ROPE.wallV, w: 8, h: 5.6}, banner: {h: s.h, tilt: s.tilt, ripple: s.t}, pull: Math.max(0, 1 - (s.t - s.pullAt) / 0.35), beat: s.phase, window: windowOf(s) / beatOf(s), two: holdsTwo(s)}),
+  hero: s => { const k = Math.max(0, 1 - (s.t - s.pullAt) / 0.35), y = 1.46 - 0.42 * k
     if (holdsTwo(s)) return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, effort: 1, crouch: 0.25, grip: 1, mood: 'worried', reachR: {u: 0.12, y: 1.5 - 0.08 * k, v: 0.36}, reachL: {u: -0.56, y: 1.46 - 0.08 * k, v: 0.42}}}
-    return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, effort: 0.5 + 0.5 * k, crouch: 0.2 * k, grip: 1, reachR: {u: 0.05, y, v: 0.35}, reachL: {u: -0.03, y: y + 0.22, v: 0.36}, mood: s.up ? 'proud' : s.last === 'out' ? 'worried' : 'neutral', celebrate: s.done && s.up}} },
+    return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: 0, effort: 0.5 + 0.5 * k, crouch: 0.2 * k, grip: 1, ...onRope(s, 0, y, 0.3), mood: s.up ? 'proud' : s.last === 'out' ? 'worried' : 'neutral', celebrate: s.done && s.up}} },
   // the crew pull on every call, on time (they are the beat he joins): the hands and the shoulders come up before it, and drop on it
-  cast: s => { const k = Math.max(0, 1 - callOff(s) / 0.12), up = clamp((s.phase - 0.5) / 0.32) * (1 - k), y = 1.75 + 0.16 * up - 0.45 * k, lost = loose(s)
-    return (['mate', 'neighbour'] as const).map((who, i) => lost && !i ? lostHis(s) : ({who, at: {u: i ? 1.1 : -1.1, y: 0, v: 0.25}, face: 0, pose: {speed: 0, effort: 0.6 * k, crouch: 0.2 * k, lean: 0.24 * k - 0.12 * up, grip: 1, reachR: {u: (i ? 1.1 : -1.1) + 0.05, y, v: 0.6}, reachL: {u: (i ? 1.1 : -1.1) - 0.03, y: y + 0.22, v: 0.61}, celebrate: s.done && s.up}})) },
+  cast: s => { const k = Math.max(0, 1 - callOff(s) / 0.12), up = clamp((s.phase - 0.5) / 0.32) * (1 - k), y = 1.46 + 0.16 * up - 0.42 * k, lost = loose(s)
+    return (['mate', 'neighbour'] as const).map((who, i) => lost && !i ? lostHis(s) : ({who, at: {u: i ? 1.1 : -1.1, y: 0, v: 0.25}, face: 0, pose: {speed: 0, effort: 0.6 * k, crouch: 0.2 * k, lean: 0.24 * k - 0.12 * up, grip: 1, /* a boy's arms are shorter than the man's beside him: with the hold too high both fists stood level and the rope bent between them */ ...onRope(s, i ? 1.1 : -1.1, y - (i ? 0 : 0.16), 0.5), celebrate: s.done && s.up}})) },
   cam: (s, aspect) => ({at: {u: aspect < 1 ? -0.7 : -1.8, y: (aspect < 1 ? 2.5 : 2.3) + 1.6 * s.h, v: (aspect < 1 ? -5 : -4.4) - 1.1 * s.h}, look: {u: 0, y: (aspect < 1 ? 1 : 2.1) + 0.7 * s.h, v: 9}, fov: aspect < 1 ? 62 : 50, rate: 4}),
 }

@@ -104,7 +104,7 @@ registerVariant<Room>({
     door(g, X(ROOM.door.x), Y(0.42), W, H); cupboard(g, X(0.37), Y(0.43), W, H); window_(g, X(ROOM.window.x), Y(ROOM.window.y), W, H, won ? ease(k * 2) : 0, s.phase === 'look' && !fx.reduced ? Math.sin(now * 2.2) * (s.seen ? 1 : 0.5) : 0)
     lamp(g, W, H)
     // the five who say where they stood, the far ones first; the table with its drawer between them
-    const body = (f: Friend, i: number) => { const far = clamp((f.p.y - 0.42) / 0.5), h = Y(0.27 + 0.1 * far) * (f.in || i === s.held ? 1 : 0.72), acc = s.phase === 'look' && s.looked && !s.out; foot(g, X(f.p.x), Y(f.p.y), X(0.07 + 0.03 * far), 0.55); sprite(g, f.who, X(f.p.x), Y(f.p.y), {h, tint: COATS[f.coat]!, flip: f.p.x > 0.56, alpha: acc ? 0.85 : 1}) }
+    const body = (f: Friend, i: number) => { const far = clamp((f.p.y - 0.42) / 0.5), h = Y(0.27 + 0.1 * far) * (f.in || i === s.held ? 1 : 0.72), acc = s.phase === 'look' && s.looked && !s.out; foot(g, X(f.p.x), Y(f.p.y), X(0.07 + 0.03 * far), 0.55); /* he stands and looks at you; he walks only while you carry him */ sprite(g, (i === s.held ? f.who : f.who.replace(/^[wb]-([a-z]+)\d$/, 's-$1')) as SpriteId, X(f.p.x), Y(f.p.y), {h, tint: COATS[f.coat]!, flip: f.p.x > 0.56, alpha: acc ? 0.85 : 1}) }
     const order = s.friends.map((f, i) => ({f, i})).filter(q => q.f.in || q.i === s.held).sort((a, b) => a.f.p.y - b.f.p.y)
     for (const q of order) if (q.i !== s.held && q.f.p.y < 0.6) body(q.f, q.i)
     if (s.phase === 'look') { foot(g, X(ROOM.gap.x), Y(ROOM.gap.y), X(0.1), 0.6); g.save(); g.globalAlpha = 0.5 + (fx.reduced ? 0 : 0.2 * Math.sin(now * 3)); sprite(g, 'w-teen1', X(ROOM.gap.x), Y(ROOM.gap.y), {h: Y(0.29), dark: LOOK.night, flip: true}); g.restore() }

@@ -144,7 +144,7 @@ const beatK = (s: MarchS) => clamp(1 - (s.t - s.beatAt) / 0.26)
 const glad = (s: MarchS): boolean => !!s.over && marchStars(s) >= 2
 export function marchHero(s: MarchS): ArenaActor {
   const b = beatK(s), end = !!s.over, up = hushing(s), solo = alone(s), dad = s.way === 'dad', held = s.lit !== null && s.t - s.lit < WALK.burn
-  if (dad) return {at: {u: 0.2, y: 0, v: 0}, face: 0, pose: {speed: s.v, mood: solo ? 'neutral' : glad(s) || s.loud > 0.55 ? 'laugh' : 'smile', joy: solo ? 0 : s.loud, celebrate: glad(s), ...(end ? {} : {grip: 0.8, reachL: {u: -0.24, y: 0.92, v: 0.04}, reachR: {u: 0.5 - 0.2 * b, y: 1.05 + 0.12 * b, v: 0.34}})}}
+  if (dad) return {at: {u: 0.2, y: 0, v: 0}, face: 0, pose: {speed: s.v, mood: solo ? 'neutral' : glad(s) || s.loud > 0.55 ? 'laugh' : 'smile', joy: solo ? 0 : s.loud, celebrate: glad(s), ...(end ? {} : {grip: 0.8, joins: {hand: 'l' as const, over: false}, reachL: {u: -0.24, y: 0.88, v: 0.06}, reachR: {u: 0.5 - 0.2 * b, y: 1.05 + 0.12 * b, v: 0.34}})}}
   const hit = {u: 0.16, y: 1.16 - 0.17 * b, v: 0.46}
   return {at: {u: 0, y: 0, v: 0}, face: 0, pose: {speed: s.v, mood: end ? (glad(s) ? 'laugh' : 'worried') : up ? 'neutral' : s.loud > 0.5 ? 'laugh' : 'smile', joy: s.loud, grip: 1, celebrate: glad(s) && s.way !== 'fire',
     ...(end && s.way !== 'fire' ? {} : {reachR: up ? {u: 0.34, y: 2.02, v: 0.12} : held ? {u: 0.42, y: 2.08, v: 0.1} : hit, reachL: held && !up ? {u: 0.1, y: 1.14 - 0.15 * b, v: 0.44} : {u: -0.2, y: 1.12, v: 0.42}})}}
@@ -153,7 +153,7 @@ export function marchCast(s: MarchS): (ArenaActor & {who: string})[] {
   const end = !!s.over, solo = alone(s), sing = hushing(s) || inWard(s) || solo ? 0 : s.loud
   // his free hand claps on the drum; when it stops he looks down, and listens
   const k = clamp(1 - (WALK.dadBeat - (s.drumT - s.t)) / 0.26)
-  if (s.way === 'dad') return [{who: 'dad', at: {u: -0.5, y: 0, v: 0.02}, face: 0, pose: {speed: s.v, mood: !solo && s.loud > 0.4 ? 'laugh' : 'smile', joy: sing, lookDown: solo ? 0.45 : 0, ...(end ? {celebrate: glad(s)} : {grip: 0.8, reachR: {u: -0.24, y: 0.92, v: 0.04}, ...(solo ? {} : {reachL: {u: -0.8 + 0.2 * k, y: 1.18 + 0.1 * k, v: 0.36}})})}}]
+  if (s.way === 'dad') return [{who: 'dad', at: {u: -0.5, y: 0, v: 0.02}, face: 0, pose: {speed: s.v, mood: !solo && s.loud > 0.4 ? 'laugh' : 'smile', joy: sing, lookDown: solo ? 0.45 : 0, ...(end ? {celebrate: glad(s)} : {grip: 0.8, joins: {hand: 'r' as const, over: true}, reachR: {u: -0.24, y: 0.88, v: 0.06}, ...(solo ? {} : {reachL: {u: -0.8 + 0.2 * k, y: 1.18 + 0.1 * k, v: 0.36}})})}}]
   return [{who: 'mate', at: {u: -1.05, y: 0, v: -0.35}, face: 0, pose: {speed: s.v, mood: sing > 0.4 ? 'laugh' : 'smile', joy: sing, celebrate: glad(s)}}, {who: 'row:1', at: {u: 1.1, y: 0, v: -0.55}, face: 0, pose: {speed: s.v, mood: 'smile', joy: sing, celebrate: glad(s), scarfUp: !end && sing > 0.6}}]
 }
 export function marchScene(s: MarchS): MarchScene {
@@ -166,7 +166,7 @@ export function marchCam(s: MarchS, aspect: number): ArenaCam {
   const tall = aspect < 1, end = s.over ? clamp((s.t - s.over) / 2) : 0, small = s.way === 'dad'
   // (the lens stays on the street's side of the gate: past it, its beam is across his face)
   // in front of him, walking backwards: his face, and the street growing behind it
-  return small ? {at: {u: 0.9, y: lerp(1.55, 2.2, end), v: lerp(3.9, 4.2, end)}, look: {u: -0.15, y: 1.05, v: -2}, fov: tall ? 54 : 42, rate: 3} : {at: {u: 0.8, y: lerp(3.1, 2.9, end), v: lerp(tall ? 5.6 : 5.4, 4.2, end)}, look: {u: 0, y: lerp(0.5, 0.75, end), v: -2.6}, fov: tall ? 54 : 42, rate: 3}
+  return small ? {at: {u: 0.9, y: lerp(1.55, 2.2, end), v: lerp(3.9, 4.2, end)}, look: {u: -0.15, y: 1.05, v: -2}, fov: tall ? 54 : 42, rate: 3} : {at: {u: lerp(0.8, 0.45, end), y: lerp(3.1, 2.9, end), v: lerp(tall ? 5.6 : 5.4, 4.2, end)}, look: {u: 0, y: lerp(0.5, 0.75, end), v: -2.6}, fov: tall ? 54 : 42, rate: 3}
 }
 export const MARCH_DEF: Act3dDef<MarchS> = {
   kind: 'march', start: marchStart, step: marchStep, input: marchInput, tap: marchTap, stars: marchStars,

@@ -403,6 +403,8 @@ registerAct<Mic>({
       s.v = {x: s.v.x * 0.9 + Math.sin(s.t * 3.1 + s.r) * MIC.push * spike * dt, y: s.v.y * 0.9 + Math.cos(s.t * 2.3 + s.r * 0.5) * MIC.push * spike * dt}
       s.mic = {x: clamp(s.mic.x + s.v.x * (s.finger ? 0.35 : 1)), y: clamp(s.mic.y + s.v.y * (s.finger ? 0.35 : 1))}
       if (s.finger) s.mic = {x: s.mic.x + (s.finger.x - s.mic.x) * Math.min(1, dt * 6), y: s.mic.y + (s.finger.y - s.mic.y) * Math.min(1, dt * 6)}
+      // it stays within his arm: from under the face he is asking, never over it
+      s.mic = {x: Math.min(0.82, Math.max(0.26, s.mic.x)), y: Math.min(0.72, Math.max(0.42, s.mic.y))}
       if (dist(s.mic, MIC.cue) <= MIC.cueR) s.steady += dt
       if (spike > 1 && s.t - (s.bk?.t ?? -9) > 3) bark(s, 'crowd')
       if (s.t >= MIC.holdS) { s.phase = 'board'; s.finger = null; bark(s, 'board'); ev.push('whistle') }
@@ -439,8 +441,9 @@ registerAct<Mic>({
 })
 
 /* ─────────── DAD'S PACE · step when his foot lands, then the phone ─────────── */
-export type Pace = ExtraState & {act: 'dads-pace'; lv: number; phase: 'walk' | 'call'; pt: number; period: number; good: number; early: number; late: number; gap: number; leaned: number; out: boolean; called: boolean; press: Press}
-export const PACE = {walkS: 12, callS: 8, win: 0.2, period: 1.3, gapStep: 0.06, call: {x: 0.5, y: 0.72}, limitS: 24} as const
+/** `v: 'walk'`: the walk alone. Only the night the last bus went does anybody take out a phone (a boy of eight rang from a phone of 2020, and it was Dad on the screen, who was walking beside him; 26.12.2026) */
+export type Pace = ExtraState & {act: 'dads-pace'; v?: string; lv: number; phase: 'walk' | 'call'; pt: number; period: number; good: number; early: number; late: number; gap: number; leaned: number; out: boolean; called: boolean; press: Press}
+export const PACE = {walkS: 12, /** the walk is the whole game: a little longer */ moreS: 6, callS: 8, win: 0.2, period: 1.3, gapStep: 0.06, call: {x: 0.5, y: 0.72}, limitS: 24} as const
 /** the time of his next footfall after t, and of the nearest one */
 const footfall = (s: Pick<Pace, 'period' | 'pt'>) => { const k = Math.round(s.pt / s.period); return k * s.period }
 function paceStep(s: Pace, assisted: boolean): ActCue[] {
@@ -453,11 +456,12 @@ function paceStep(s: Pace, assisted: boolean): ActCue[] {
 }
 registerAct<Pace>({
   id: 'dads-pace', px: PORTRAIT,
-  start: o => ({extra: true, act: 'dads-pace', t: 0, done: false, lv: o.level ?? 0, phase: 'walk', pt: 0, period: PACE.period + (seeded(o.seed)() - 0.5) * 0.2, good: 0, early: 0, late: 0, gap: 0, leaned: 0, out: false, called: false, press: null}),
+  start: o => ({extra: true, act: 'dads-pace', v: o.v, t: 0, done: false, lv: o.level ?? 0, phase: 'walk', pt: 0, period: PACE.period + (seeded(o.seed)() - 0.5) * 0.2, good: 0, early: 0, late: 0, gap: 0, leaned: 0, out: false, called: false, press: null}),
   step: (s, dt) => {
     if (s.done) return []
     s.t += dt; s.pt += dt
-    if (s.phase === 'walk' && s.pt >= PACE.walkS) { s.phase = 'call'; s.pt = 0; return ['page'] }
+    if (s.phase === 'walk' && s.v === 'walk' && s.pt >= PACE.walkS + PACE.moreS) { s.done = true; return ['door', 'keep'] }
+    if (s.phase === 'walk' && s.v !== 'walk' && s.pt >= PACE.walkS) { s.phase = 'call'; s.pt = 0; return ['page'] }
     if (s.phase === 'call' && s.pt >= PACE.callS) { s.done = true; return ['door'] }
     if (s.t >= PACE.limitS && !s.done) s.done = true
     return []
@@ -527,7 +531,7 @@ export type KeepKind = 'shirt' | 'scarf' | 'badge'
 /** whose hand takes it: a child's two, or an old man's one */
 export type Taker = 'child' | 'old'
 export type Give = ExtraState & {act: 'keepsake-give'; lv: number; k: KeepKind; to: Taker; p: Pt; held: number | null; hold: number; gave: boolean; pt: number}
-export const GIVE = {home: {x: 0.5, y: 0.3}, hands: {x: 0.5, y: 0.8}, r: 0.13, holdS: 0.9, breath: 1.4, limitS: 30} as const
+export const GIVE = {home: {x: 0.5, y: 0.88}, hands: {x: 0.5, y: 0.6}, r: 0.13, holdS: 0.9, breath: 1.4, limitS: 30} as const
 const KEEPS: readonly KeepKind[] = ['shirt', 'scarf', 'badge'], TAKERS: readonly Taker[] = ['child', 'old']
 const giveIt = (s: Give): ActCue[] => { s.gave = true; s.pt = 0; s.held = null; s.p = {...GIVE.hands}; bark(s, `to.${s.to}`); return ['keep'] }
 registerAct<Give>({
@@ -565,7 +569,7 @@ registerAct<Give>({
 })
 
 /* ─────────── ENCORE BEAT · press on the count, let go on the count ─────────── */
-export type Note = {at: number; len: number; hit: 'good' | 'half' | 'miss' | null; down: number | null}
+export type Note = {at: number; len: number; hit: 'good' | 'half' | 'miss' | null; down: number | null; /** the tap way: he said yes to it, it is taken and let go on its own count */ auto?: boolean}
 export type Encore = ExtraState & {act: 'encore-beat'; lv: number; notes: Note[]; held: number | null}
 export const ENCORE = {lead: 1.6, win: 0.2, n: 7, limitS: 20, speed: 0.4} as const
 const noteNow = (s: Encore) => s.notes.findIndex(n => n.hit === null && s.t >= n.at - ENCORE.win && s.t <= n.at + ENCORE.win)
@@ -581,6 +585,10 @@ registerAct<Encore>({
     if (s.done) return []
     s.t += dt
     const ev: ActCue[] = []
+    s.notes.forEach((n, k) => {
+      if (!n.auto || n.hit !== null) return
+      if (n.down === null && s.t >= n.at) { n.down = n.at; s.held = k; ev.push('clap') } else if (n.down !== null && s.t >= n.at + n.len) { n.hit = 'good'; s.held = null; bark(s, 'good'); ev.push('tick') }
+    })
     for (const n of s.notes) if (n.hit === null && n.down === null && s.t > n.at + ENCORE.win) { n.hit = 'miss'; bark(s, 'miss'); ev.push('gauge-down') }
     // a note held past its end by more than the window is let go for you, late
     if (s.held !== null) { const n = s.notes[s.held]!; if (s.t > n.at + n.len + ENCORE.win * 2) { n.hit = 'half'; s.held = null } }
@@ -590,15 +598,15 @@ registerAct<Encore>({
   input: (s, i) => {
     if (s.done) return []
     if (i.k === 'down') { const k = noteNow(s); if (k < 0) return ['bounce']; s.notes[k]!.down = s.t; s.held = k; return ['clap'] }
-    if (i.k === 'up' && s.held !== null) { const n = s.notes[s.held]!; n.hit = Math.abs(s.t - (n.at + n.len)) <= ENCORE.win + 0.05 ? 'good' : 'half'; s.held = null; bark(s, n.hit === 'good' ? 'good' : 'loose'); return [n.hit === 'good' ? 'tick' : 'bounce'] }
+    if (i.k === 'up' && s.held !== null) { const n = s.notes[s.held]!; if (n.auto) return []; n.hit = Math.abs(s.t - (n.at + n.len)) <= ENCORE.win + 0.05 ? 'good' : 'half'; s.held = null; bark(s, n.hit === 'good' ? 'good' : 'loose'); return [n.hit === 'good' ? 'tick' : 'bounce'] }
     return []
   },
-  // the tap way: a tap on the count; the band holds the note for you (half marks, it still sounds)
+  // the tap way: a tap takes the next note, and the band holds it for you to its end (it used to run through the song at the speed of the taps, and could not be passed, 26.12.2026)
   tap: s => {
     if (s.done) return []
-    const k = s.notes.findIndex(n => n.hit === null)
-    if (k < 0) return []
-    s.t = Math.max(s.t, s.notes[k]!.at); s.notes[k]!.hit = 'half'
+    const n = s.notes.find(q => q.hit === null && !q.auto && q.down === null)
+    if (!n) return []
+    n.auto = true
     return ['clap']
   },
   result: s => { const good = s.notes.filter(n => n.hit === 'good').length, half = s.notes.filter(n => n.hit === 'half').length; return {grade: good >= s.notes.length - 1 ? 'clean' : 'part', flags: {'script:F26:encore': good + half * 0.5 >= s.notes.length * 0.6 ? 'in-time' : 'loose'}, keep: null} },

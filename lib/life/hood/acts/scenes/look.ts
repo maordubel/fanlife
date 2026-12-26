@@ -7,7 +7,7 @@
  */
 export const LOOK = {
   night: '#0c1119', room: '#17110d', roomLit: '#2a1d14',
-  wood: '#6b3f24', woodDark: '#3b2213', woodLight: '#93603b', woodGrain: '#4d2c18',
+  wood: '#54402f', woodDark: '#2c2018', woodLight: '#78604a', woodGrain: '#3a2a1e',
   table: '#4a3424', tableLit: '#7a5638', cloth: '#26384a', clothLit: '#3a5470',
   bakelite: '#2a1913', bakeliteHi: '#5e3a2a', enamel: '#7d2318', enamelHi: '#b8402c', enamelDark: '#4a120b',
   brass: '#a8703f', brassHi: '#e0aa7c', brassDark: '#5c3a1e',
@@ -25,3 +25,6 @@ export const LOOK = {
   coat1: '#5c6675', coat2: '#8c8378', coat3: '#46525a', coat4: '#7d6a5d', coat5: '#a3a9ad', coat6: '#5b5f4d',
 } as const
 export type LookKey = keyof typeof LOOK
+
+/** the colour of cloth: Hapoel's shirts and scarves are its crimson, the red of the kit the street dresses him in. Print red (the skin's) on wool and cotton came out burnt orange */
+export const clothOf = (hot: string, hapoel: boolean): string => (hapoel ? '#c01a27' : hot)

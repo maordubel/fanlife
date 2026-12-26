@@ -21,7 +21,8 @@ export const radioScene = {
       const away = fx.stage && fx.stage.set !== 'home' && fx.stage.set !== 'flat' ? fx.stage.plate : null
       if (away && texture(g, away, 0, 0, W, H * 0.3, 1)) { g.fillStyle = lin(g, 0, H * 0.18, 0, H * 0.31, [[0, alpha(LOOK.room, 0)], [1, alpha(LOOK.room, 0.92)]]); g.fillRect(0, H * 0.18, W, H * 0.13) }
       const lift = s.mumHolds ? 1 : s.aerial
-      const x = W * 0.79, top = 0.319 * H, tx = W * (0.79 - 0.23 * lift), ty = top - H * (0.04 + 0.24 * lift)
+      const x = W * 0.79, top = 0.333 * H /* out of the cabinet's top: not off its cloth, and not over it in the air */, tx = W * (0.79 - 0.23 * lift), ty = top - H * (0.045 + 0.178 * lift)
+      g.fillStyle = LOOK.shadow; g.beginPath(); g.ellipse(x, top + 2 * u, 19 * u, 7 * u, 0, 0, TAU); g.fill(); g.fillStyle = LOOK.chrome; g.beginPath(); g.ellipse(x, top, 13 * u, 5 * u, 0, 0, TAU); g.fill()
       g.lineCap = 'round'
       for (let j = 0; j < 4; j++) {
         const a = j / 4, b = a + 0.25

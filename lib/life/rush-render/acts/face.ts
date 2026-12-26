@@ -14,6 +14,7 @@ import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import {HELD_FACE, U, type UNITS} from '../human/face'
 import {loadProp, type PropId} from '../look/props'
 import type {ActPicture, PictureKit} from './plugs'
+import {WAIT} from './set'
 
 type Unit = (typeof UNITS)[number]
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
@@ -134,7 +135,7 @@ export function drawFace(o: PictureKit): ActPicture {
       // they sing until somebody calls for quiet: a sway together, arms up in the chorus
       const sing = 1 - s.dark, n = lite ? 5 : 9, chorus = sing > 0.6 && !f.still && Math.sin(t * 0.55) > 0.1
       for (let i = 0; i < n; i++) { const w = i % 4, arms = chorus && wob(i * 3) > 0.45, im = (arms && folk.up[w]?.userData.in ? folk.up : folk.step)[w]; if (!im?.userData.in) continue
-        const u = -1.55 + 3.1 * (i / (n - 1)) + 0.12 * wob(i), k = more(im, {u: u + 0.045 * sing * Math.sin(run * 2.2 + i * 0.3), y: arms ? 0.035 * Math.abs(Math.sin(run * 4.4 + i)) : 0, v: -1.98 - 0.12 * (i % 2)}, 0.98, 0.3 * (wob(i) - 0.5), 0.03 * sing * Math.sin(run * 2.2 + i * 0.3), COATS[i % COATS.length], 1.1); if (im === folk.step[w]) folk.go[w]?.setX(k, 0.02) }
+        const u = -1.55 + 3.1 * (i / (n - 1)) + 0.12 * wob(i), k = more(im, {u: u + 0.045 * sing * Math.sin(run * 2.2 + i * 0.3), y: arms ? 0.035 * Math.abs(Math.sin(run * 4.4 + i)) : 0, v: -1.98 - 0.12 * (i % 2)}, 0.98, 0.3 * (wob(i) - 0.5), 0.03 * sing * Math.sin(run * 2.2 + i * 0.3), COATS[i % COATS.length], 1.1); if (im === folk.step[w]) folk.go[w]?.setX(k, WAIT) }
       for (const g of folk.go) if (g) g.needsUpdate = true
       sent(city, past, ...folk.step, ...folk.up)
       for (const u of [-1.6, 0, 1.6]) more(bulbs, {u, y: 2.16, v: -0.98}, [1.5, 0.5, 1], 0, 0, LOOK.glowSoft, 0.42 * (1 - 0.6 * s.dark))

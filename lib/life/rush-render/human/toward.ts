@@ -12,7 +12,7 @@ import {layLeg, readJoint, readRig, setJoint, type JointName, type Rig} from './
 import type {Stance} from './stance'
 
 /** of a 1.75 m body: how far his hips go down and to a side, how far his back leans (radians: standing, sitting), and how much of the arm he uses */
-export const TOWARD = {drop: 0.42, side: 0.1, lean: 1.05, seated: 0.6, back: 0.22, arm: 0.95, rate: 4.5} as const
+export const TOWARD = {drop: 0.42, side: 0.1, lean: 0.8, seated: 0.6, back: 0.22, arm: 0.95, rate: 4.5} as const
 export type Toward = {w: number; hip: V3; rot: THREE.Quaternion}
 export const newToward = (): Toward => ({w: 0, hip: new THREE.Vector3(), rot: new THREE.Quaternion()})
 
@@ -24,7 +24,7 @@ const feet: Record<Side, {p: V3; q: THREE.Quaternion; pole: V3}> = {l: {p: new T
 const angleOf = (q: THREE.Quaternion) => 2 * Math.acos(Math.min(1, Math.abs(q.w)))
 
 /** `to`: where each wrist has to be, the body's own space. `standing`: his legs may bend (his feet are on the ground and laid). */
-export function goToward(r: Rig, T: Toward, to: Record<Side, V3 | null>, standing: Stance | null, seated: boolean, dt: number, live: boolean): void {
+export function goToward(r: Rig, T: Toward, to: Record<Side, V3 | null>, standing: Stance | null, seated: boolean, dt: number, live: boolean, /** the length of the hand, when it is the palm that has to get there */ hand = 0): void {
   const k = r.A.k; hip.set(0, 0, 0); rot.identity()
   if (to.l || to.r) {
     P.copy(r.j.spine_01.p); for (const s of SIDES) S[s].copy(r.j[('upperarm_' + s) as 'upperarm_l'].p)
@@ -32,7 +32,7 @@ export function goToward(r: Rig, T: Toward, to: Record<Side, V3 | null>, standin
       let far = 0; sum.set(0, 0, 0); ax.set(0, 0, 0)
       for (const s of SIDES) { const g = to[s]; if (!g) continue
         const U = r.A.p[('upperarm_' + s) as 'upperarm_l']!, E = r.A.p[('lowerarm_' + s) as 'lowerarm_l']!, H = r.A.p[('hand_' + s) as 'hand_l']!, arm = (U.distanceTo(E) + E.distanceTo(H)) * TOWARD.arm
-        v.subVectors(g, S[s]); const n = v.length(), over = n - arm; if (over <= 0.004) continue
+        v.subVectors(g, S[s]); const n = v.length(), over = n - arm - hand; if (over <= 0.004) continue
         far = Math.max(far, over); v.multiplyScalar(over / n); sum.add(v)
         const b = dirs.subVectors(S[s], P), l = b.lengthSq(); ax.add(cr.crossVectors(b, v).multiplyScalar(0.55 / l)) }
       if (far === 0) break

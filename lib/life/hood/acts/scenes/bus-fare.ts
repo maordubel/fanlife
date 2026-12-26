@@ -14,6 +14,7 @@ import {headFont} from '../../../type'
 import type {ActCue, ActResult, Pt} from '../acts'
 import {bark, registerAct, type ExtraState} from '../registry'
 import {place} from './ground'
+import {reach} from './kit'
 import {sprite} from './sprites'
 import {LOOK} from './look'
 import {alpha, coin, disc, grain, lin, noShadow, rr, shade, texture, vignette} from './paint'
@@ -23,7 +24,10 @@ const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r =
 export type FareCoin = {id: number; v: number; washer: boolean; p: Pt; home: Pt; paid: boolean; at?: number}
 export type Fare = ExtraState & {act: 'bus-fare'; lv: number; fare: number; doors: number; coins: FareCoin[]; held: number | null; back: number; out: 'on-time' | 'last-second' | 'missed' | null; leftS: number}
 /** the box and its tray, the palm; how long the doors stay open; what counts as "in good time" */
-export const FARE = {tray: {x: 0.66, y: 0.5, r: 0.13}, palmY: 0.84, grab: 0.075, doorsS: 24, goodS: 8, lastS: 3} as const
+export const FARE = {tray: {x: 0.66, y: 0.5, r: 0.13}, /** the middle of his open palm, and how far apart the coins lie in it */ palm: {x: 0.33, y: 0.875, dx: 0.128, dy: 0.1}, grab: 0.075, doorsS: 24, goodS: 8, lastS: 3} as const
+
+/** where the coins lie: three across the palm, never on the fingers (they lay along them and past them, 25.12.2026) */
+const IN_PALM: readonly (readonly [number, number])[] = [[-0.95, -0.55], [0.05, -0.95], [0.98, -0.5], [0, 0.05], [-0.92, 0.5], [0.95, 0.52], [0.06, 1], [-1.9, 0]]
 
 export const paidOf = (s: Pick<Fare, 'coins'>): number => s.coins.filter(c => c.paid && !c.washer).reduce((a, c) => a + c.v, 0)
 export const doorsLeft = (s: Pick<Fare, 't' | 'doors'>): number => Math.max(0, s.doors - s.t)
@@ -51,7 +55,7 @@ registerAct<Fare>({
     const vals = [5, 2, 2, 1, 1, 1, ...(lv >= 1 ? [5] : [])]
     const all = [...vals.map(v => ({v, washer: false})), {v: 0, washer: true}]
     for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [all[i], all[j]] = [all[j]!, all[i]!] }
-    const coins = all.map((c, id) => { const home = {x: 0.14 + (id % 4) * 0.12 + (id >= 4 ? 0.06 : 0), y: FARE.palmY - (id >= 4 ? 0.07 : 0)}; return {id, v: c.v, washer: c.washer, p: {...home}, home, paid: false} })
+    const coins = all.map((c, id) => { const [u, v] = IN_PALM[id]!, home = {x: FARE.palm.x + u * FARE.palm.dx, y: FARE.palm.y + v * FARE.palm.dy}; return {id, v: c.v, washer: c.washer, p: {...home}, home, paid: false} })
     return {extra: true, act: 'bus-fare', t: 0, done: false, lv, fare, doors: FARE.doorsS - 3 * Math.min(2, lv), coins, held: null, back: 0, out: null, leftS: 0}
   },
   step: (s, dt) => {
@@ -94,7 +98,7 @@ registerAct<Fare>({
     place(g, W, H, fx, 0.4); g.fillStyle = lin(g, 0, 0, 0, Y(0.34), [[0, alpha(LOOK.night, 0.1)], [1, alpha(LOOK.night, 0.55)]]); g.fillRect(0, 0, W, Y(0.36))
     g.save(); g.translate(shake, 0)
     shade(g, 20 * u, 0, 0.6); g.fillStyle = LOOK.bakelite; g.fillRect(X(0.905), -H, X(0.045), Y(1.4)); g.fillRect(-W, -Y(0.075), W * 3, 30 * u); noShadow(g)
-    sprite(g, 'f-big', X(0.23), Y(0.5), {h: Y(0.62), tint: LOOK.coat1})
+    /* his whole face: the top of the picture ran through his eyes */ sprite(g, 'f-big', X(0.23), Y(0.44), {h: Y(0.41), tint: LOOK.coat1})
     g.lineCap = 'round'; g.strokeStyle = LOOK.bakelite; g.lineWidth = 26 * u; shade(g, 16 * u, 8 * u, 0.6); g.beginPath(); g.ellipse(X(0.23), Y(0.4), X(0.23), Y(0.075), 0, 0, Math.PI * 2); g.stroke(); noShadow(g); g.strokeStyle = alpha(LOOK.white, 0.16); g.lineWidth = 5 * u; g.beginPath(); g.ellipse(X(0.23), Y(0.392), X(0.23), Y(0.075), 0, Math.PI * 1.05, Math.PI * 1.9); g.stroke()
     // the desk: steel worn by a million coins
     shade(g, 24 * u, -8 * u, 0.55); g.fillStyle = lin(g, 0, Y(0.38), 0, H, [[0, LOOK.steel], [0.06, LOOK.steelDark], [1, LOOK.night]]); g.fillRect(0, Y(0.38), W, H - Y(0.38)); noShadow(g); texture(g, '/life/rush/tex/concrete-albedo.webp', 0, Y(0.38), W, H - Y(0.38), 0.45, 'soft-light')
@@ -106,17 +110,15 @@ registerAct<Fare>({
     // the tray: a dish of steel; it glows while a coin is held
     const ty = Y(FARE.tray.y), tr = X(FARE.tray.r)
     g.save(); g.translate(X(FARE.tray.x), ty); g.scale(1, 0.8)
-    disc(g, 0, 0, tr, LOOK.chromeDark); disc(g, 0, -tr * 0.04, tr * 0.88, lin(g, 0, -tr, 0, tr, [[0, LOOK.chromeHi], [1, LOOK.chrome]]))
+    disc(g, 0, 0, tr, LOOK.chrome); disc(g, 0, tr * 0.02, tr * 0.93, LOOK.steelDark); disc(g, 0, tr * 0.05, tr * 0.88, lin(g, 0, -tr, 0, tr, [[0, LOOK.steelDark], [0.45, LOOK.steel], [1, LOOK.chromeDark]]))
     if (s.held !== null) { g.globalAlpha = 0.25 + 0.15 * Math.sin(now * 7); disc(g, 0, 0, tr * 0.88, ink.accent); g.globalAlpha = 1 }
     g.restore()
     // the doors: the clock is how far they have come in from the sides
     const k = 1 - doorsLeft(s) / s.doors
     for (const m of [0, 1]) { const w1 = X(0.02 + 0.13 * k), x0 = m ? W - w1 : 0; shade(g, 20 * u, 0, 0.6); g.fillStyle = lin(g, x0, 0, x0 + w1, 0, m ? [[0, LOOK.steelHi], [1, LOOK.steelDark]] : [[0, LOOK.steelDark], [1, LOOK.steelHi]]); g.fillRect(m ? x0 : -W, -H, m ? W * 2 : W + w1, H * 3); noShadow(g); g.fillStyle = LOOK.bakelite; g.fillRect(m ? x0 - 8 * u : w1, -H, 8 * u, H * 3) }
     g.restore()
-    const hurry = doorsLeft(s) <= FARE.goodS && !s.done
-    g.fillStyle = hurry ? ink.accent : ink.line; g.globalAlpha = hurry ? 0.6 + 0.4 * Math.sin(now * 10) : 1; g.fillRect(X(0.06), Y(0.965), X(0.88) * (doorsLeft(s) / s.doors), 10 * u); g.globalAlpha = 1
-    // his palm, open, the coins in it (and those already in the tray)
-    sprite(g, 'palm-boy', X(0.12), Y(0.86) + X(0.56), {h: X(1.12), rot: Math.PI / 2})
+    // his own left hand held out flat, the thumb away from him, the coins lying in the palm: the other hand counts them out
+    reach(g, 'palm-boy', X(FARE.palm.x) - 12 * u, Y(FARE.palm.y), 1170 * u, Math.PI / 2, {flip: true})
     const order = [...s.coins].sort((a, b) => (a.id === s.held ? 1 : 0) - (b.id === s.held ? 1 : 0))
     for (const c of order) {
       const r = (c.v >= 5 ? 38 : c.v === 2 ? 33 : c.washer ? 30 : 28) * u, held = c.id === s.held

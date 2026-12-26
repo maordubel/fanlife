@@ -12,12 +12,13 @@ import {command,handleTouch,type Grip} from '@/lib/life/hood/acts/touchInput'
 import {useEffect, useRef, useState, type CSSProperties} from 'react'
 import {actBark, HINT_AFTER_S, RADIO, actDone, actInput, actLeft, actMeter, actResult, actStep, actTap, actTier, actWords, newAct, type ActCue, type ActResult, type ActState, type Pt} from '@/lib/life/hood/acts/acts'
 import {DEMO, hudOf, statOf, storyLineOf} from '@/lib/life/hood/acts/shell'
-import {actControl, controlValue, controlsOf} from '@/lib/life/hood/acts/controls'
+import {actControl, controlValue, controlsFor} from '@/lib/life/hood/acts/controls'
 import {demoCursor, demoInputs, demoOf, type Stroke} from '@/lib/life/hood/acts/demos'
 import {SCENE_PX, sceneOf} from '@/lib/life/hood/acts/scenes'
 import {alpha, spread, unspread} from '@/lib/life/hood/acts/scenes/paint'
-import {warmSprites} from '@/lib/life/hood/acts/scenes/sprites'
-import {LOOK} from '@/lib/life/hood/acts/scenes/look'
+import {rehearse} from '@/lib/life/hood/acts/rehearse'
+import {closeStudio, openStudio, peopleIn, studioFrame, warmSprites, type Photographer} from '@/lib/life/hood/acts/scenes/sprites'
+import {clothOf, LOOK} from '@/lib/life/hood/acts/scenes/look'
 import type {Dial} from '@/lib/life/hood/acts/cards'
 import {sfx} from '@/lib/life/hood/sfx'
 import {useActFlow, type ShellOutcome} from './acts/ActShell'
@@ -25,9 +26,10 @@ import {GlassShell} from './acts/GlassShell'
 import glass from './acts/GlassShell.module.css'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
 import {drawJuice, juiceCues, juiceEnd, juiceStep, juiceTouch, newJuice, shakeAt} from '@/lib/life/hood/acts/juice'
-import {extraDef, isExtra, type Fx, type Ink} from '@/lib/life/hood/acts/registry'
+import {extraDef, isExtra, variantOf, type Fx, type Ink} from '@/lib/life/hood/acts/registry'
 import type {ActStage} from '@/lib/life/hood/acts/stage'
 import type {ActId} from '@/lib/life/hood/story/script/types'
+import {VARIANT_WORDS} from '@/lib/life/hood/acts/variant-words'
 import {HANDS_WORDS} from '@/lib/life/hood/story/script/words-hands'
 import css from './hood.module.css'
 
@@ -40,9 +42,9 @@ type W = (k: string, extra?: Record<string, string>) => string
 /** how many more goes an act offers after a scrappy or missed end */
 export const ACT_AGAIN = 2
 
-export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false, stage, onDone}: {w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; /** where it is played (`acts/stage.ts → actStage`): the room behind it, in this club's own pictures */ stage?: ActStage; onDone: (r: ActResult) => void}) {
+export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false, stage, photos = null, onDone}: {/** the street behind the act photographs its people (rush-render/stills.ts) */ photos?: Photographer | null; w: W; act: ActId; seed: number; mode?: 'pass' | 'shoot'; /** a card act's variant (`acts/card-ids.ts`) */ v?: string; /** 0..2: the light curve across this life's repeats (`actLevel`) */ level?: number; /** the game's Reduced motion setting (the system's is read as well) */ reduced?: boolean; /** where it is played (`acts/stage.ts → actStage`): the room behind it, in this club's own pictures */ stage?: ActStage; onDone: (r: ActResult) => void}) {
   // a plain table (`match`, `page`) says its own title, goal and guide
-  const keyOf = (k: string): string => { const pre = `story.act.${act}.`, own = v && k.startsWith(pre) ? `${pre}${v}.${k.slice(pre.length)}` : ''; return own in HANDS_WORDS ? own : k }
+  const keyOf = (k: string): string => { const pre = `story.act.${act}.`, own = v && k.startsWith(pre) ? `${pre}${v}.${k.slice(pre.length)}` : ''; return own in HANDS_WORDS || own in VARIANT_WORDS ? own : k }
   const w: W = (k, extra) => say(keyOf(k), extra)
   const grip=useRef<Grip>({})
   const cv = useRef<HTMLCanvasElement>(null), pic = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null)
@@ -68,7 +70,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   const endAt = useRef<number | null>(null), said = useRef({line: '', at: 0})
   const feel = (evs: ActCue[], src: 'touch' | 'step', at: Pt | null = null) => { if (evs.length) { idle.current = 0; setHint(false); actSound(evs); juiceCues(juice.current, evs, src, at) } }
   /** the people are still on their way (a weak signal): his clock has not started. Never longer than SHEETS_S */
-  const empty = useRef(1e-3)
+  const empty = useRef(1e-3), photosRef = useRef(photos)
   const finish = useRef<() => void>(() => {})
   finish.current = () => {
     const s = st.current, r = actResult(s), st2 = statOf(s)
@@ -79,9 +81,9 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   useEffect(() => {
     let raf = 0, prev = performance.now()
     still.current = reduced || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
-    warmSprites()
+    warmSprites(); openStudio(photosRef.current)
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
-    const ink: Ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line'), club: tok('--club-primary') || tok('--lg-accent')}
+    const ink: Ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line'), club: /* the club's own colour, not the one chosen to be read on navy: a red club's shirts, scarves and flags were all white (25.12.2026) */ clothOf(tok('--lg-hot') || tok('--club-primary') || tok('--lg-accent'), !!stage?.hapoel)}
     const where: Fx['stage'] = stage ? {set: stage.set, plate: stage.plate, hapoel: stage.hapoel} : undefined
     const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx0: Fx) => {
       const fx: Fx = {...fx0, stage: where}
@@ -100,10 +102,14 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
       g.restore()
     }
     let notch = -1, lastSound = -500, reception = 0
+    // whoever comes in halfway is asked for before the clock starts (acts/rehearse.ts)
+    const wings = photosRef.current ? rehearse({act, seed, mode, v, level}) : null, dark = wings ? Object.assign(document.createElement('canvas'), {width: 8, height: 8}).getContext('2d') : null; let coming = !!wings && !!dark
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now
       const c = cv.current, g = c?.getContext('2d') ?? null, ph = phase.current
       if (paused.current || document.hidden) {raf=requestAnimationFrame(loop);return}
+      if (coming) { const q = wings!.next(); if (q.done) coming = false; else { dark!.setTransform(1, 0, 0, 1, 0, 0); paint(dark!, px.w, px.h, q.value, 0, {pop: 0, at: null, reduced: true}) } }
+      studioFrame(dt)
       // the canvas is the whole phone; the picture he plays on sits in it, and what it stands on runs past its edges
       const n = pic.current, W = px.w, H = px.h
       if (c && n && g) {
@@ -144,7 +150,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
         }
       } else {
         const s = st.current, j = juice.current, wasDone = actDone(s)
-        if (ph === 'play' && empty.current && empty.current < SHEETS_S && !warmSprites()) empty.current += dt
+        if (ph === 'play' && empty.current && empty.current < SHEETS_S && !(warmSprites() && !coming && peopleIn())) empty.current += dt
         else if (ph === 'play') {
           empty.current = 0
           const {frozen, tick} = juiceStep(j, dt, actLeft(s), wasDone)
@@ -193,7 +199,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
       raf = requestAnimationFrame(loop)
     }
     raf = requestAnimationFrame(loop)
-    return () => cancelAnimationFrame(raf)
+    return () => { cancelAnimationFrame(raf); closeStudio() }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -204,7 +210,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   const again = () => { grip.current={}; said.current = {line: '', at: 0}; st.current = fresh(seed + goes + 1); juice.current = newJuice(); idle.current = 0; endAt.current = null; setHint(false); setOutcome(null); setGoes(goes + 1); flow.retry() }
   // the act's own controls on a keyboard (arrows turn the dial, Space holds the aerial or the power)
   useEffect(() => {
-    const ctl = controlsOf(act); if (!ctl.length) return
+    const ctl = controlsFor(st.current); if (!ctl.length) return
     const find = (k: string) => ctl.find(c => c.keys.includes(k) || c.keys.includes(k.toLowerCase()))
     const down = (e: KeyboardEvent) => { const c = find(e.key); if (!c || flow.paused || flow.phase !== 'play' || empty.current || actDone(st.current)) return; e.preventDefault(); if (c.hold && e.repeat) return; feel(actControl(st.current, c.id, true), 'touch', null) }
     const up = (e: KeyboardEvent) => { const c = find(e.key); if (!c?.hold) return; e.preventDefault(); feel(actControl(st.current, c.id, false), 'touch', null) }
@@ -214,7 +220,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
   const s = st.current, words = actWords(s), tier = outcome?.tier ?? null, barkKey = flow.phase === 'play' ? actBark(s) : null
   const canAgain = tier !== null && tier !== 'clean' && goes < ACT_AGAIN
   const pointer=(k:'down'|'move'|'up'|'cancel',e:React.PointerEvent<HTMLDivElement>)=>{
-    if(!live()||!e.isPrimary||(k==='move'&&!e.buttons))return
+    if(!live()||(!e.isPrimary&&!variantOf(st.current)?.two)||(k==='move'&&!e.buttons))return
     const p=at(e)
     if(k==='down'){e.currentTarget.setPointerCapture(e.pointerId);juiceTouch(juice.current,p);idle.current=0;setHint(false)}
     feel(handleTouch(st.current,grip.current,k,p,e.timeStamp,e.pointerId),'touch',p)
@@ -236,7 +242,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
     <div ref={box} className={css.lgAct} data-tier={tier ?? undefined} style={{'--aspect': px.w / px.h} as CSSProperties}>
       <GlassShell w={w} keyOf={keyOf} act={act} stage={stage} flow={flow} cue={hintText ? {...cue, line: hintText} : cue} teach={!!hintText || !!cue.hot || s.t - said.current.at < 3.2} gesture onCommand={n=>{if(live())feel(command(s,n),'touch')}} hud={hudOf(s)} streak={juice.current.streak} outcome={outcome} canRetry={canAgain} reduced={reduced} into
         playfield={playfield} tapLabel={w(`story.act.${act}.tap`)} hint={hint ? w(words.hint) : null} hintKey={keyOf(words.hint)}
-        controls={controlsOf(act).map(c => ({id: c.id, label: w(c.label), hold: c.hold, thumb: c.hold, value: controlValue(st.current, c.id)}))}
+        controls={controlsFor(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, thumb: c.hold && !variantOf(s), value: controlValue(st.current, c.id)}))}
         onControl={(id, on) => { if (!live()) return; feel(actControl(st.current, id, on), 'touch', null) }}
         onTap={() => { if (!live()) return; if(grip.current.selected){const held=s as unknown as {held?:unknown};if('held' in held)held.held=null;grip.current={}} juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(actTap(st.current), 'touch', null) }}
         onRetry={again} onContinue={() => onDone(actResult(st.current))} onLeave={() => onDone(actResult(st.current))} />

@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {actDone, actInput, actResult, actStep, actTap, newAct, type ActState} from '@/lib/life/hood/acts/acts'
 import {BIBLE_ACTS} from '@/lib/life/hood/acts/bible-ids'
-import {CRATES, MIC, PACE, REBUILD, RUN, TRIALS, boardShows, coneAt, fiftyY, type Crates, type Give, type Mic, type Pace, type Rebuild, type Run, type Trials} from '@/lib/life/hood/acts/bible'
+import {CRATES, GIVE, MIC, PACE, REBUILD, RUN, TRIALS, boardShows, coneAt, fiftyY, type Crates, type Give, type Mic, type Pace, type Rebuild, type Run, type Trials} from '@/lib/life/hood/acts/bible'
 import {extraDef} from '@/lib/life/hood/acts/registry'
 import {CARDS} from '@/lib/life/hood/story/script/cards'
 import {HANDS_WORDS} from '@/lib/life/hood/story/script/words-hands'
@@ -163,12 +163,12 @@ describe('the stages play as written', () => {
   })
   it('keepsake: let go too soon and it comes back; held in that hand, it is theirs for good', () => {
     const s = newAct('keepsake-give' as never, {seed: 1})
-    actInput(s, {k: 'down', p: at(0.5, 0.3), t: 0}); actInput(s, {k: 'move', p: at(0.5, 0.8), t: 50}); actStep(s, 0.3); actInput(s, {k: 'up', p: at(0.5, 0.8), t: 100})
+    actInput(s, {k: 'down', p: GIVE.home, t: 0}); actInput(s, {k: 'move', p: GIVE.hands, t: 50}); actStep(s, 0.3); actInput(s, {k: 'up', p: GIVE.hands, t: 100})
     expect(actDone(s)).toBe(false)
-    actInput(s, {k: 'down', p: at(0.5, 0.3), t: 0}); actInput(s, {k: 'move', p: at(0.5, 0.8), t: 50}); actStep(s, 1)
+    actInput(s, {k: 'down', p: GIVE.home, t: 0}); actInput(s, {k: 'move', p: GIVE.hands, t: 50}); actStep(s, 1)
     expect(actResult(s).flags['script:F14:gave']).toBe('scarf')
     // the hand closes before the card turns, and there is no taking it back
-    expect(actDone(s)).toBe(false); actInput(s, {k: 'up', p: at(0.5, 0.3), t: 200}); expect(actResult(s).flags['script:F14:gave']).toBe('scarf'); play(s); expect(actDone(s)).toBe(true)
+    expect(actDone(s)).toBe(false); actInput(s, {k: 'up', p: GIVE.home, t: 200}); expect(actResult(s).flags['script:F14:gave']).toBe('scarf'); play(s); expect(actDone(s)).toBe(true)
   })
   it('keepsake: one object, the scene’s, and the hand is that person’s (court 36)', () => {
     const met = new Set<string>()

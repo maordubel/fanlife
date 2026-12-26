@@ -2,11 +2,14 @@ import {actInput, type ActCue, type ActState, type Pt} from './acts'
 import {rackAt} from './arcs'
 import {dialDigit, holeAt, type Dial} from './cards'
 type Pick = {p:Pt; finger:number; t:number; moved:boolean; second:boolean}
-export type Grip = {start?:Pick; selected?:Pt; phase?:string}
+import {variantOf} from './registry'
+import {variantTouch,type Fingers} from './scenes/variants'
+export type Grip = {start?:Pick; selected?:Pt; phase?:string} & Fingers
 type S = {held:unknown; phase?:string; items:{p:Pt;in:boolean}[]; coins:{p:Pt;onSill:boolean}[]}
 const dist=(a:Pt,b:Pt)=>Math.hypot(a.x-b.x,a.y-b.y)
 const pair=new Set(['three-yeses','kit-detective','four-sightlines','who-was-there','exhibition'])
 export function command(s:ActState,n:number):ActCue[]{
+  if(variantOf(s))return []
   const act=s.act,t=performance.now()
   let from={x:.5,y:.48},to={...from}
   if(act==='phone-call')return s.done?[]:dialDigit(s as Dial,(n+1)%10)
@@ -23,6 +26,7 @@ export function command(s:ActState,n:number):ActCue[]{
 }
 /** One finger owns the gesture. A stationary selection can be completed with a second tap. */
 export function handleTouch(s:ActState,g:Grip,k:'down'|'move'|'up'|'cancel',p:Pt,t:number,finger:number):ActCue[]{
+  const own=variantOf(s);if(own)return variantTouch(own,s as never,g,k,p,t,finger)
   const a=s.act,o=s as unknown as S
   // The portrait stand has its pattern above the tiles. Map each press to the original board cell.
   if(a==='tifo-mosaic'){

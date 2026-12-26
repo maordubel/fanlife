@@ -69,9 +69,10 @@ export const spotScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Spot, u = W / 640, club = clubOf(ink), sec = second(ink)
-    tabletop(g, W, H, {cloth: true, base: LOOK.cloth, lamp: {x: 0.5, y: 0.5}})
+    tabletop(g, W, H, {cloth: true, scarf: fx.stage?.hapoel === false ? club : undefined, base: LOOK.cloth, lamp: {x: 0.5, y: 0.5}})
     // the stall's awning edge along the top
-    for (let k = 0; k < 10; k++) { g.fillStyle = k % 2 ? LOOK.paper : LOOK.stampRed; g.beginPath(); g.moveTo(k * W / 10, 0); g.lineTo((k + 1) * W / 10, 0); g.lineTo((k + 1) * W / 10, 30 * u); g.quadraticCurveTo((k + 0.5) * W / 10, 50 * u, k * W / 10, 30 * u); g.fill() }
+    for (let k = 0; k < 10; k++) { g.fillStyle = k % 2 ? LOOK.paper : club; g.beginPath(); /* its cloth goes on up out of the picture: a strip of it lay across the middle of the table (26.12.2026) */ g.moveTo(k * W / 10, -H); g.lineTo((k + 1) * W / 10, -H); g.lineTo((k + 1) * W / 10, 30 * u); g.quadraticCurveTo((k + 0.5) * W / 10, 50 * u, k * W / 10, 30 * u); g.fill() }
+    g.fillStyle = lin(g, 0, -H * 0.4, 0, 40 * u, [[0, alpha(LOOK.night, 0.92)], [0.75, alpha(LOOK.night, 0.45)], [1, alpha(LOOK.night, 0)]]); g.fillRect(0, -H, W, H + 40 * u)
     // the card he carries: the real shirt, drawn sharp (its three details)
     paper(g, W * 0.17, H * 0.19, W * 0.26, H * 0.2, {rot: -0.06})
     shirt(g, W * 0.17, H * 0.2, W * 0.18, {club, second: sec, sh: s.shirts[s.real], stitched: true})
@@ -81,7 +82,7 @@ export const spotScene = {
       shirt(g, x, H * SPOT.y - lift, W * 0.26, {club, second: sec, sh, sharp: sharpAll || s.done ? 1 : 0.12, stitched: i === s.real, lift: lift ? 0.6 : 0})
     })
     layer(false)
-    if (s.loupe && !s.done) { const lx = W * s.loupe.x, ly = H * s.loupe.y; loupe(g, lx, ly, W * SPOT.loupeR, 1.9, () => { tabletop(g, W, H, {cloth: true}); layer(true) }) }
+    if (s.loupe && !s.done) { const lx = W * s.loupe.x, ly = H * s.loupe.y; loupe(g, lx, ly, W * SPOT.loupeR, 1.9, () => { tabletop(g, W, H, {cloth: true, scarf: fx.stage?.hapoel === false ? club : undefined}); layer(true) }) }
     else if (!s.done && s.t < 4) beacon(g, W * SPOT.x[1], H * SPOT.y, 70 * u, now, alpha(LOOK.paper, 0.6), fx.reduced)
     if (s.done) { const x = W * shirtX(s, s.real); verdictMark(g, x, H * (SPOT.y + 0.2), 40 * u, s.found, s.found ? ink.accent : LOOK.stampRed) }
     vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
@@ -196,6 +197,8 @@ export const huntScene = {
         const x = px + pw * (0.12 + k * 0.152), y = py + ph * (r ? 0.68 : 0.42)
         sprite(g, (['f-teen', 'f-man', 'f-big', 'f-teen', 'f-old', 'f-man'] as const)[(k + r * 2) % 6]!, x, y + 52 * u, {h: 152 * u, tint: club, flip: (k + r) % 2 === 1})
       }
+      // the board with their names stands before the front row: nobody ends in a hem over the grass
+      g.fillStyle = LOOK.woodDark; g.fillRect(px + 10 * u, H * 0.488, pw - 20 * u, H * 0.05); g.fillStyle = LOOK.paper; for (let k = 0; k < 6; k++) g.fillRect(px + pw * (0.075 + k * 0.152), H * 0.51, pw * 0.09, 4 * u)
       // printed long ago: the whole picture in one brown ink
       g.save(); g.globalCompositeOperation = 'color'; g.fillStyle = alpha(LOOK.woodLight, 0.72); g.fillRect(px + 10 * u, py + 10 * u, pw - 20 * u, ph - 20 * u); g.restore()
       // the odd seam (a tiny stitched line of another cloth) and the knot in the corner: tiny, only the loupe shows them

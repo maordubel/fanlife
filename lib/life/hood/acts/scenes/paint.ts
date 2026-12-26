@@ -47,6 +47,18 @@ export function texture(g: G, path: string, x: number, y: number, w: number, h: 
   g.restore()
   return true
 }
+/** a photograph with its top and its foot faded out, and the same one as a blur to lay behind it: made once each */
+const photos = new Map<number, {sharp: HTMLCanvasElement; soft: HTMLCanvasElement}>()
+function photo(src: HTMLImageElement, slot: number, w: number, h: number): {sharp: HTMLCanvasElement; soft: HTMLCanvasElement} | null {
+  const had = photos.get(slot); if (had) return had
+  if (typeof document === 'undefined') return null
+  const make = (cw: number, ch: number): [HTMLCanvasElement, G | null] => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return [c, c.getContext('2d')] }
+  const [sharp, a] = make(Math.round(w) - 4, Math.round(h) - 4), [tiny, b] = make(14, 18), [soft, c] = make(56, 72); if (!a || !b || !c) return null
+  const from = [(slot % 2) * w + 2, (slot >> 1) * h + 2, w - 4, h - 4] as const
+  a.drawImage(src, ...from, 0, 0, sharp.width, sharp.height); a.globalCompositeOperation = 'destination-in'; a.fillStyle = lin(a, 0, 0, 0, sharp.height, [[0, alpha(LOOK.night, 0)], [0.13, LOOK.night], [0.9, LOOK.night], [1, alpha(LOOK.night, 0)]]); a.fillRect(0, 0, sharp.width, sharp.height)
+  b.drawImage(src, ...from, 0, 0, 14, 18); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(tiny, 0, 0, 56, 72)
+  const made = {sharp, soft}; photos.set(slot, made); return made
+}
 /** Use a single local sheet, with two pixels of bleed inside each frame. */
 export function surface(g: G, slot: number, W: number, H: number): boolean {
   const path = '/life/art/matchday.webp'
@@ -61,6 +73,14 @@ export function surface(g: G, slot: number, W: number, H: number): boolean {
   if (!src.complete || !src.naturalWidth) return false
   const w = src.naturalWidth / 2, h = src.naturalHeight / 2
   const [x0, y0, W1, H1] = carried(g, 0, 0, W, H), k = Math.min((w - 4) / W1, (h - 4) / H1)
+  // a phone has more screen above and below than the photograph: the thing stays where its painted dial, its needle and its aerial are drawn, and the room goes
+  // on around it out of focus (carried to the edges it grew half as big again, and the aerial stood on the speaker's cloth, 26.12.2026)
+  if (slot < 2 && W1 <= H1 * 1.15 && (H1 > H * 1.02 || W1 > W * 1.02)) {
+    const near = photo(src, slot, w, h); if (near) {
+      g.fillStyle = LOOK.night; g.fillRect(0, 0, W, H); g.save(); g.imageSmoothingEnabled = true; g.globalAlpha *= 0.62; g.drawImage(near.soft, x0, y0, W1, H1); g.restore()
+      g.drawImage(near.sharp, 0, 0, W, H); return true
+    }
+  }
   // a photographed thing (the radio, the telephone) on a wide screen keeps the size its painted dial was made for: a lit close-up with the dark room either side
   if (slot < 2 && W1 > H1 * 1.15) {
     const pw = H1 * W / H, px = W / 2 - pw / 2, edge = pw * 0.16
@@ -122,14 +142,23 @@ export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?
     }
     g.stroke()
   }
-  texture(g, '/life/rush/tex/boards-albedo.webp', x, y, w, h, 0.63, 'overlay')
+  // long boards from side to side, a dark joint and its lit edge: the plate that lay here was a wall of bricks and burnt orange (25.12.2026)
+  { const len = o.vertical ? w : h, many = Math.max(1, Math.min(6, Math.round(len / 150)))
+    for (let i = 1; i < many; i++) { const at = (o.vertical ? x : y) + len * i / many; for (const [d, c, a] of [[0, LOOK.shadow, 0.5], [3, light, 0.2]] as const) { g.fillStyle = alpha(c, a); if (o.vertical) g.fillRect(at + d, y, 3, h); else g.fillRect(x, at + d, w, 3) } }
+    for (let i = 0; i < many; i++) { const k = hash(seed * 11 + i), at = (o.vertical ? x : y) + len * i / many; g.fillStyle = alpha(k > 0.5 ? light : dark, 0.12 * Math.abs(k - 0.5) * 2); if (o.vertical) g.fillRect(at, y, len / many, h); else g.fillRect(x, at, w, len / many) } }
   // a knot or two
   for (let i = 0; i < 2; i++) { const kx = x + w * hash(seed + i * 7), ky = y + h * hash(seed * 3 + i); g.strokeStyle = alpha(dark, 0.35); for (let r = 3; r < 16; r += 4) { g.beginPath(); g.ellipse(kx, ky, r * 2.2, r, 0, 0, TAU); g.stroke() } }
   g.restore()
 }
 /** a table top seen from above, the lamp's pool on it, darker at the edges */
-export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean} = {}): void {
-  if (surface(g, o.cloth ? 3 : 2, W, H)) return
+export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean; /** the scarf that lies on the photographed cloth takes this club's colour (it is red, and red is a rival's at half the clubs) */ scarf?: string} = {}): void {
+  if (surface(g, o.cloth ? 3 : 2, W, H)) {
+    if (o.cloth && o.scarf) for (const p of [[0, -0.6, 0.56, -0.6, 0.56, 0, 0, 0.27], [0, 0.5, 0.44, 0.96, 0.44, 1.6, 0, 1.6]] as const) {
+      g.save(); g.beginPath(); g.moveTo(-W * 0.3 + p[0], H * p[1]); g.lineTo(W * p[2], H * p[3]); g.lineTo(W * p[4], H * p[5]); g.lineTo(-W * 0.3, H * p[7]); g.closePath()
+      g.globalCompositeOperation = 'hue'; g.fillStyle = o.scarf; g.fill(); g.restore()
+    }
+    return
+  }
   if (o.cloth) {
     g.fillStyle = o.base ?? LOOK.cloth; g.fillRect(0, 0, W, H)
     g.strokeStyle = alpha(LOOK.white, 0.035); g.lineWidth = 1

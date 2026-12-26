@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19226 story lines read, 3522 name a thing a hand could hold, in 1286 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2512.
+19296 story lines read, 3528 name a thing a hand could hold, in 1287 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2514.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
 | an object drawn on the glass | 13 | 2032 (81%) |
-| the mini-game that is about it | 341 | 35 (1%) |
+| the mini-game that is about it | 342 | 35 (1%) |
 | a model in the room, or in the street | 247 | 118 (5%) |
-| **nothing, the word alone** | 1911 | **327 (13%)** |
+| **nothing, the word alone** | 1912 | **329 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -75,7 +75,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | where | count | why |
 |---|---|---|
 | never printed | 45 | What a person wants, does with his hands and is like, and the note that ties two clubs' nights: written for whoever directs the scene. The player never reads it. |
-| the words of the mini-games | 139 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
+| the words of the mini-games | 141 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
 | missions | 44 | The line is a title, a hint, or a second and third thing in one sentence. One thing is drawn for each line, two at most on a card. |
 | dramas | 32 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes | 14 | A title, or a second thing in the sentence beside the one that is drawn. |
@@ -203,9 +203,9 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | programme | 22 | 19 | 1 | · | 2 |
 | cassette | 22 | 19 | · | · | 3 |
 | envelope | 22 | 16 | · | 1 | 5 |
+| sticker | 21 | 15 | · | 4 | 2 |
 | picture | 20 | 16 | 1 | · | 3 |
 | aerial | 20 | 14 | · | 1 | 5 |
-| sticker | 20 | 15 | · | 4 | 1 |
 | chalk | 20 | 19 | · | · | 1 |
 | book | 20 | 18 | · | 1 | 1 |
 | badge | 19 | 15 | 1 | · | 3 |
@@ -219,15 +219,15 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | letter | 14 | 11 | · | · | 3 |
 | sign | 14 | 13 | · | · | 1 |
 | postcard | 13 | 12 | · | · | 1 |
+| packet | 13 | 11 | · | 1 | 1 |
 | ledger | 13 | 9 | 1 | 3 | · |
 | map | 13 | 11 | · | 1 | 1 |
-| sandwich | 13 | 12 | · | · | 1 |
-| packet | 12 | 11 | · | 1 | · |
 | battery | 12 | 10 | · | · | 2 |
 | receipt | 12 | 10 | · | 2 | · |
 | leaflet | 12 | 12 | · | · | · |
 | calendar | 12 | 8 | · | 3 | 1 |
 | megaphone | 12 | 11 | · | · | 1 |
+| sandwich | 12 | 11 | · | · | 1 |
 | clipping | 11 | 8 | · | · | 3 |
 | bib | 11 | 7 | · | 2 | 2 |
 | bottle | 11 | 8 | · | 2 | 1 |
@@ -275,6 +275,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | glasses | 2 | 2 | · | · | · |
 | blanket | 2 | 2 | · | · | · |
 | member-card | 1 | 1 | · | · | · |
+| pita | 1 | 1 | · | · | · |
 | clock | 1 | · | · | 1 | · |
 | scissors | 1 | 1 | · | · | · |
 | laptop | 1 | 1 | · | · | · |

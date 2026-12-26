@@ -116,7 +116,7 @@ registerVariant<Fog>({
     vignette(g, W, H, 0.4); grain(g, W, H, 0.03)
   },
 })
-const MEN: Partial<Record<Noise, SpriteId>> = {whistle: 'w-man1', boot: 'k-teen', shout: 'u-man', run: 'w-teen2'}
+const MEN: Partial<Record<Noise, SpriteId>> = {whistle: 'w-man1', boot: 'k-teen', /* whole on the grass: half a body stood in the pitch */ shout: 'w-man0', run: 'w-teen2'}
 /** a man drawn with a finger on wet glass */
 function man(g: G, x: number, y: number, u: number, a: number, thin: number): void {
   if (a <= 0) return

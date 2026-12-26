@@ -35,6 +35,7 @@ import {skinnedNext} from './skinTier'
 import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
 import {swapNow} from './swap'
 import {FAR_BODY, farBodies} from './farBody'
+import {redHeld} from './coat'
 import {createTailor} from './dressOutfit'
 import {eraOf} from '../../hood/portraits'
 import {IN_HAND, type Outfit} from '../../wardrobe/types'
@@ -44,7 +45,7 @@ import {cheerAim, fingers, guardArm, layOne, newArms, palmOf, partHands, remembe
 import {handsOf, SHAPES, type Shape, type ShapeName} from './fingers'
 import {layHold, newHold, type HoldIn, type HoldName} from './holds'
 import {readJoint, readRig, rigOf, type Rig} from './rig'
-import {CLIP_HOLD, lapAim, onSkirt} from './settle'
+import {CLIP_HOLD, flatHand, handInHand, lapAim, onSkirt} from './settle'
 import {cropOf, cropped, paintCrop, underOf} from './hairline'
 import {faceOf, paintFace, toneSkin} from './faces'
 import {beardFor, groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from './groom'
@@ -189,7 +190,8 @@ const DUMMY = new THREE.Object3D()
 const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHITE, k).convertSRGBToLinear()
 const hsl = {h: 0, s: 0, l: 0}
 /** a club's cloth: the more colour in it, the less white and light it takes (a bright red leaves the film tone map orange); a white shirt stays white */
-const clothLift = (c: THREE.Color, k: number) => { const s = c.getHSL(hsl, THREE.SRGBColorSpace).s * (1 - Math.abs(2 * hsl.l - 1)); tintLift(c, k * (1 - s)).multiplyScalar(1 - 0.38 * s); const low = Math.min(c.r, c.g, c.b) * 0.5 * s; c.r -= low; c.g -= low; c.b -= low * 0.4; return c }
+const clothLift = (c: THREE.Color, k: number) => { const s = c.getHSL(hsl, THREE.SRGBColorSpace).s * (1 - Math.abs(2 * hsl.l - 1)); tintLift(c, k * (1 - s)).multiplyScalar(1 - 0.38 * s); const low = Math.min(c.r, c.g, c.b) * 0.5 * s; c.r -= low; c.g -= low; c.b -= low * 0.4
+  return s > 0.5 ? redHeld(c) : c }
 /** a stable number for a person who has no street seed (a named one): what he is made of, never Math.random, so he stands
  *  the same way on every visit */
 function stableSeed(h: Human): number {
@@ -235,10 +237,16 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
  * thumb's side up). Read from the bones after the pose, so what he holds never floats beside him.
  */
 const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), g3 = new THREE.Vector3(), g4 = new THREE.Vector3()
-export function humanGrip(fig: THREE.Object3D | null | undefined, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3): boolean {
+/** a palm, the crown of his head, or a wrist: what a hand holds, what a head wears, what is wound round an arm */
+export type GripAt = 'l' | 'r' | 'h' | 'wl' | 'wr' | 'kl' | 'kr'
+export function humanGrip(fig: THREE.Object3D | null | undefined, side: GripAt, at: THREE.Vector3, axis: THREE.Vector3): boolean {
   const h = humanOf(fig); if (!h?.model || !h.skinned) return false
   // the crown of his head, and which way it is up: a hat goes where the head goes
   if (side === 'h') { const hd = h.b.head; if (!hd) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); hd.getWorldPosition(at); axis.set(0, 1, 0); at.y += 0.115 * h.scale; return true }
+  // a wrist: two fingers' width up the forearm, along the arm itself (a band aimed at where an elbow was once hung on his shoulder, 26.12.2026)
+  if (side === 'wl' || side === 'wr') { const s = side === 'wl' ? 'l' : 'r', w = h.b[`hand_${s}`], e = h.model.getObjectByName(`lowerarm_${s}`); if (!w || !e) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); w.getWorldPosition(at); e.getWorldPosition(axis).sub(at); if (axis.lengthSq() < 1e-8) return false; axis.normalize(); at.addScaledVector(axis, 0.022 * h.scale); return true }
+  // the front of a knee, and the way it looks: what is torn there is on the leg, however tall he is and however he stands
+  if (side === 'kl' || side === 'kr') { const c = h.b[side === 'kl' ? 'calf_l' : 'calf_r']; if (!c) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); c.getWorldPosition(at); axis.set(0, 0, 1).transformDirection(h.root.matrixWorld); at.addScaledVector(axis, 0.07 * h.scale); return true }
   const bone = (n: string) => h.model!.getObjectByName(`${n}_${side}`), wrist = h.b[`hand_${side}`], mid = bone('middle_01'), tip = bone('middle_03'), index = bone('index_01'), pinky = bone('pinky_01')
   if (!wrist || !mid || !tip || !index || !pinky) return false
   h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
@@ -764,7 +772,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       const sm = src as THREE.SkinnedMesh, bones: THREE.Bone[] = []
       for (const b of sm.skeleton.bones) { const mine = model.getObjectByName(b.name) as THREE.Bone | undefined; if (!mine) return; bones.push(mine) }
       const map = (sm.material as THREE.MeshStandardMaterial).map ?? null, o = h.o
-      const top = look ? '#ffffff' : '#' + new THREE.Color(o.top).lerp(WHITE, 0.12).getHexString()
+      const top = look ? '#ffffff' : /* his jacket stays his jacket past the line: a friend ran across an alley and changed from red to blue (25.12.2026) */ '#' + new THREE.Color(o.outfit?.top?.a ?? o.top).lerp(WHITE, 0.12).getHexString()
       const trim = look ? '#ffffff' : o.trim ?? (o.scarf ? o.scarf.s : '#' + new THREE.Color(o.top).multiplyScalar(0.62).getHexString())
       const fit = o.outfit?.only ? null : o.outfit, legs = fit ? [fit.bottom.a, /shorts|skirt/.test(fit.bottom.cut) ? '#dcae90' : fit.bottom.a] as const : null, ours = look && x.cloth ? x.cloth(CAST_RED) : CAST_RED, dye = ours !== CAST_RED, key = `lod|${map?.uuid ?? 'none'}|${top}|${trim}|${legs ?? ''}|${dye ? ours : ''}`
       let mat = mats.get(key)
@@ -1243,7 +1251,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his own style of standing (bodyLanguage.ts): a weight shift of his own period and phase, a stoop by his age
   const style = styleOf(h)
   const idleWant = idleK === 'hip' ? 'idle_2' : idleK === 'loose' ? 'idle_3' : M && M.idle !== 'idle' ? M.idle : 'idle'
-  const idleName = a.clip(idleWant, 'lo') ? idleWant : 'idle'
+  // the clip of loosely held hands was drawn low: where no hold lifts them to his belly, both his hands lay in his lap the whole song (26.12.2026)
+  const low = idleWant === 'idle_3' && idleK !== 'loose' && (!!st.busy || talking || still <= 0.4 || !!upName), idleName = !low && a.clip(idleWant, 'lo') ? idleWant : 'idle'
   want(h, idleName, 'lo', lo * (1 - moving * (pw > 0.5 ? 1 : strides))); want(h, walkName, 'lo', lo * moving * strides * (1 - run) * (1 - pw)); want(h, runName, 'lo', lo * moving * strides * run * (1 - pw))
   want(h, idleName, 'up', bodyUp * (1 - moving)); want(h, walkName, 'up', bodyUp * moving * (1 - run) * (1 - pw)); want(h, runName, 'up', bodyUp * moving * run * (1 - pw))
   if (hasPair) want(h, pairWalk!, 'full', pw)
@@ -1338,7 +1347,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     stand(rig, h.stance!, h.root, onFeet > 0.35 ? 1 : 0, dt, live)
     // what he reaches for is further than his arm: he bends to it (toward.ts), before the arms are laid
     if (!st.ride && !(wired && HELD_FACE.eyes)) { REACHES.r = R ? h.model.worldToLocal(REACH_R.set(R.x, R.y, R.z)) : null; REACHES.l = L ? h.model.worldToLocal(REACH_L.set(L.x, L.y, L.z)) : null
-      if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live) }
+      if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live, st.palm ? 0.6 * rig.A.hand : 0) }
     if (sit && !st.ride) { const down = h.acts.get('sit.full')?.w ?? 0; if (down > 0.6) seatFeet(rig, (down - 0.6) / 0.4) }
     // what the arms are doing: a gesture's own pose, then his idle's, then what his standing clip was drawn as
     const calm = still > 0.4 && !sit && !kneel
@@ -1363,15 +1372,16 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       W.shape = SHAPES[run * moving > 0.4 ? 'loose' : gest ? GEST_HAND[gest] ?? 'rest' : cheer ? 'fist' : st.wave && s === 'r' ? 'open' : st.carry ? 'hold' : 'rest']
       if (gest === 'wave' && s === 'l') W.shape = SHAPES.rest
       if (cheer) W.straight = 0.85; else if (run * moving > 0.4) W.straight = 0.5
-      if (to) { W.key = 'reach'; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)) }
-      else if (cheer && cheerAim(rig, s, AT)) { W.key = 'cheer'; W.at = AT }
+      W.palm = false; W.grasp = 0; const under = st.flat === 'under' || st.flat === (s === 'r' ? 'under-r' : 'under-l'); if (to) { W.key = 'reach'; W.palm = !!st.palm; W.at = h.model.worldToLocal(AT.set(to.x, to.y, to.z)); if (st.flat === true || st.flat === s || under) { W.turn = TURN; flatHand(rig, s, AT, TURN, under); W.shape = SHAPES.laid } else if (st.joins?.hand === s) { W.turn = TURN; handInHand(rig, s, AT, st.joins.over, TURN); /* palm on palm: the two wrists were put on one point, and his fingers hung open under the small hand (26.12.2026) */ W.palm = true; W.grasp = st.joins.over ? 0.7 : 0.3; W.shape = SHAPES.grip } }
+      // (what hangs from his hand hangs: a cushion stood upright over a raised fist, 26.12.2026)
+      else if (cheer && !(s === 'l' && h.carries && !sit && !kneel) && cheerAim(rig, s, AT)) { W.key = 'cheer'; W.at = AT }
       // hand in hand: the same height over the ground for the man and the child
       else if ((gest === 'hold' && s === 'r') || (gest === 'held' && s === 'l')) { W.key = 'hand'; W.at = AT.set(side * 0.27 / sc, 0.74 / sc, 0.03 / sc) }
       else if (aim) { W.key = hold!; W.aim = aim; W.w = holdW * aim.w; W.shape = aim.shape }
       else if (lap) { W.key = 'lap'; W.at = AT; W.pole = POLE; W.turn = TURN; lapAim(rig, s, AT, POLE, TURN); W.shape = SHAPES.laid }
       // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
-      else if (s === 'l' && h.carries && !sit && !kneel && !cheer) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
-      if (st.grip && (to || !aim)) W.shape = mixShape(W.shape, SHAPES.grip, st.grip)
+      else if (s === 'l' && h.carries && !sit && !kneel) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
+      if (st.joins?.hand === s && to) W.shape = mixShape(SHAPES.rest, SHAPES.grip, st.joins.over ? 0.86 : 0.34); else if (st.grip && st.flat !== true && st.flat !== s && !under && to) /* a hand that has nothing in it does not hold: it hangs open beside him (fists on nothing, 25.12.2026) */ { W.shape = mixShape(W.shape, SHAPES.grip, st.grip); W.grasp = Math.min(1, st.grip) }
       const a = h.arms![s]
       layOne(rig, h.arms!, s, W, dt, live)
       // (a child on his shoulders, somebody in his arms: that is not his own body)
@@ -1424,7 +1434,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   S.blink -= dt
   if (S.blink < 0) S.blink = Math.random() < 0.18 ? 0.36 : 2.2 + Math.random() * 3.8
   const blinkSpan = rhythm?.[0] ?? .17
-  const shut = S.blink < blinkSpan ? Math.sin((S.blink / blinkSpan) * Math.PI) : 0
+  const shut = S.blink < blinkSpan && !st.awake ? Math.sin((S.blink / blinkSpan) * Math.PI) : 0
   for (let i = 0; i < F.length; i++) F[i] = F[i]! + (row[i]! - F[i]!) * fr
   const sk = st.speak ?? (st.talk ? 1 : 0)
   // A hint of asymmetry at rest, fading completely when a directed expression takes over.

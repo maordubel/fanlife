@@ -234,11 +234,13 @@ export type Film = {
   stone: THREE.MeshStandardMaterial; paint: THREE.MeshStandardMaterial; cloth: THREE.MeshStandardMaterial
   part: typeof part; built(...parts: THREE.BufferGeometry[]): THREE.BufferGeometry
   ground(kind: GroundKind, parent: THREE.Object3D, o?: {paint?: string; hour?: Hour}): Ground
-  wall(w: number, h: number): THREE.BufferGeometry
+  wall(w: number, h: number, paint?: string): THREE.BufferGeometry
   contact(things: readonly Rect[], y: number, parent: THREE.Object3D, o?: {k?: number; reach?: number}): THREE.Mesh | null
   guide(p?: THREE.MeshBasicMaterialParameters): THREE.MeshBasicMaterial
   cues(n: number, parent: THREE.Object3D, o?: {flat?: boolean; map?: THREE.Texture; real?: boolean}): THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material>
   tick(t: number, still: boolean): void
+  /** the game is over: no ring and no arrow is left standing in the last picture (call it after everything was laid) */
+  over(): void
   rope(n: number, colour: string, parent: THREE.Object3D, r?: number): Rope
   net(nx?: number, ny?: number): THREE.Mesh
   wake(): void
@@ -266,6 +268,7 @@ export function createFilm(o: {keep: Keep; lite: boolean; chalk: string}): Film 
     const g = keep(mergeGeometries(parts)!); parts.forEach(x => x.dispose()); return g
   }
   const guide = (p: THREE.MeshBasicMaterialParameters = {}) => { const m = keep(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, ...p, blending: THREE.NormalBlending})); m.userData.dayFixed = true; return m }
+  const guides: THREE.InstancedMesh[] = []
   const standing = keep(new THREE.PlaneGeometry(1, 1)), lying = keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), unit = {value: 1}, tall = {value: 844}, breath = {value: 0}, size2 = new THREE.Vector2()
   let netMap: THREE.CanvasTexture | null = null, awake = false, gone = false; keep({dispose: () => { gone = true }})
   return {
@@ -275,7 +278,7 @@ export function createFilm(o: {keep: Keep; lite: boolean; chalk: string}): Film 
       const mesh = new THREE.Mesh(built(part(new THREE.CircleGeometry(96, 48).rotateX(-Math.PI / 2), c, name)), floor); mesh.name = 'acts3d-ground'; mesh.position.y = -0.03; mesh.receiveShadow = true; parent.add(mesh)
       const period = TILE[kind] * STAIN; return {mesh, slide(along) { mesh.position.z = -(((along % period) + period) % period) }}
     },
-    wall: (w, h) => built(part(new THREE.BoxGeometry(w, h, 0.32).translate(0, h / 2, 0.16), toned(new THREE.Color(), 'brick', '#a8614b', 1.35), 'brick'),
+    wall: (w, h, paint = '#a8614b') => built(part(new THREE.BoxGeometry(w, h, 0.32).translate(0, h / 2, 0.16), toned(new THREE.Color(), 'brick', paint, 1.35), 'brick'),
       part(new RoundedBoxGeometry(w + 0.06, 0.13, 0.4, 2, 0.02).translate(0, 0.055, 0.16), TOWN.concrete, 'concrete'), part(new RoundedBoxGeometry(w + 0.15, 0.11, 0.45, 2, 0.03).translate(0, h, 0.16), TOWN.concrete, 'concrete')),
     contact(things, y, parent, w = {}) { const m = contactShade([], things, y, keep, {reach: 0.22, k: 0.55, ...w}); if (m) { m.name = 'acts3d-contact'; parent.add(m) } return m },
     cues(n, parent, w = {}) {
@@ -285,8 +288,10 @@ export function createFilm(o: {keep: Keep; lite: boolean; chalk: string}): Film 
       const mesh: THREE.InstancedMesh<THREE.BufferGeometry, THREE.Material> = new THREE.InstancedMesh(g, m, n); mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); mesh.userData.mark = mark; mesh.frustumCulled = false; mesh.count = 0; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.renderOrder = 4; parent.add(mesh)
       // a phone's pixel, on whatever is being drawn into: a bigger glass gets a somewhat bigger ring, not one in proportion
       mesh.onBeforeRender = r => { const css = r.getSize(size2), rt = r.getRenderTarget(), px = rt ? rt.height : css.y * r.getPixelRatio(); tall.value = px; unit.value = px / Math.max(1, css.y) * Math.max(1, Math.sqrt(Math.min(css.x, css.y) / 390)) }
+      if (ring || !w.real) guides.push(mesh)
       return mesh
     },
+    over() { for (const m of guides) m.count = 0 },
     tick(t, still) { breath.value = still ? 0 : Math.sin(t * 3.2) },
     rope(n, colour, parent, r = 0.018) {
       const mesh = new THREE.InstancedMesh(built(part(new THREE.CylinderGeometry(r, r, 1, 6, 1, true), colour, 'cloth')), paint, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), d = new THREE.Vector3(), mid = new THREE.Vector3(), s = new THREE.Vector3()

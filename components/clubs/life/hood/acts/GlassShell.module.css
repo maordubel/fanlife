@@ -16,6 +16,9 @@
 .field { position: absolute; inset: 0; }
 .shell[data-phase='intro'] .field { inset-block-end: 34%; }
 .shell[data-phase='result'] .field { inset-block-end: 48%; }
+/* a close-up's own picture ends in the dark: a strip of the street lay between it and the stars (26.12.2026) */
+.shell[data-phase='result']:has(.near) { background: var(--lg-navy); }
+.shell[data-phase='result']:has(.near) .field { -webkit-mask-image: linear-gradient(to bottom, currentColor 78%, transparent); mask-image: linear-gradient(to bottom, currentColor 78%, transparent); }
 /* a close-up of the hands: the canvas is the whole phone; the picture he plays on is as wide as it, a little under the
    middle (nearer the thumb, and the line above has its own air), and what it stands on runs past its edges */
 .board { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; background: var(--lg-navy); overflow: hidden; }
@@ -88,7 +91,7 @@
 
 .hands { display: grid; gap: 12px; direction: ltr; }
 .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.ctl { min-block-size: 56px; padding: 6px 20px; border: 0; border-radius: var(--r-5); background: var(--lg-cream); color: var(--lg-navy); font: var(--fw-head) var(--fs-7)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; touch-action: none; margin-inline-start: auto; animation: pop .3s var(--e-spring) both; }
+.ctl { min-block-size: 56px; padding: 6px 20px; border: 0; border-radius: var(--r-5); background: var(--lg-cream); color: var(--lg-navy); font: var(--fw-head) var(--fs-7)/var(--lh-2) var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; touch-action: none; margin-inline-start: auto; animation: rise .3s var(--e-spring) both; }
 .ctl:active { transform: scale(.95); }
 .ctl + .ctl { margin-inline-start: 0; }
 /* three answers side by side: each a little narrower, so the last one stays on the smallest glass */
@@ -115,6 +118,8 @@
 /* 3 · 2 · 1: on the picture, no veil; he is already looking at the goal */
 .count { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .count span { font: var(--fw-head) clamp(9rem, 52vw, 18rem)/1 var(--lg-head); text-transform: uppercase; text-shadow: 0 8px 0 var(--lg-navy); animation: count .72s var(--e-spring) both; }
+/* the word is a word, not a digit: it fits the narrowest phone whole, in every language (25.12.2026: it was cut on both sides) */
+.count[data-beat='go'] span { font-size: var(--fs-poster); max-inline-size: 92vw; white-space: nowrap; }
 .count[data-beat='go'] span { color: var(--lg-accent); }
 @keyframes count { 0% { transform: scale(2.2); opacity: 0; } 25% { transform: none; opacity: 1; } 78% { opacity: 1; } 100% { transform: scale(.8); opacity: 0; } }
 
@@ -137,20 +142,38 @@
 .told { display: flex; align-items: center; gap: 14px; }
 .told .thing { flex: none; inline-size: 5rem; animation: rise .45s var(--e-spring) both; }
 .goal { margin: 0; font: var(--fw-strong) var(--fs-6)/var(--lh-4) var(--lg-body); text-wrap: pretty; }
-.go { display: flex; align-items: center; justify-content: center; gap: 12px; inline-size: 100%; min-block-size: 64px; margin-block-start: 4px; padding: 8px 18px; border: 0; border-radius: var(--r-3); background: var(--lg-club); color: var(--lg-on-hot, var(--lg-on-accent)); font: var(--fw-head) var(--fs-8)/1 var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; }
+.go { display: flex; align-items: center; justify-content: center; gap: 12px; inline-size: 100%; min-block-size: 64px; margin-block-start: 4px; padding: 8px 18px; border: 0; border-radius: var(--r-3); background: var(--lg-cloth, var(--lg-club)); color: var(--lg-on-hot, var(--lg-on-accent)); font: var(--fw-head) var(--fs-8)/1 var(--lg-head); letter-spacing: var(--ls-tight); text-transform: uppercase; }
 .go svg { flex: none; inline-size: 24px; block-size: 24px; }
 .go:active { transform: scale(.97); }
 .go[data-second='true'] { background: var(--lg-panel); color: var(--lg-cream); box-shadow: var(--sh-panel); }
 .aside { display: grid; gap: 4px; justify-items: center; }
 .quiet { min-block-size: 48px; padding-inline: 14px; border: 0; background: none; color: var(--lg-cream); font: var(--fw-strong) var(--fs-5) var(--lg-body); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--edge); }
 .result { text-align: center; justify-items: center; }
-.stars { display: flex; align-items: flex-end; gap: 4px; }
-.stars span { inline-size: 62px; block-size: 62px; color: var(--edge); }
+.stars { display: flex; align-items: flex-end; gap: 6px; }
+.stars span { position: relative; inline-size: 62px; block-size: 62px; color: transparent; }
 .stars span:nth-child(2) { inline-size: 88px; block-size: 88px; }
-.stars svg { inline-size: 100%; block-size: 100%; }
-.stars span[data-on='true'] { color: var(--lg-accent); animation: stamp .5s calc(var(--i) * 180ms) var(--e-spring) both; }
-@keyframes stamp { from { transform: scale(3) rotate(-25deg); opacity: 0; } }
-.verdict { margin: 0; font: var(--fw-head) var(--fs-poster)/var(--lh-1) var(--lg-head); text-transform: uppercase; animation: stamp .45s .5s var(--e-spring) both; }
+.stars svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.stars path { stroke: var(--edge); stroke-width: 1.4; stroke-linejoin: round; }
+/* an earned star fills with the club's own cloth from the bottom up, one after the other, and jumps when it is full */
+.stars i { position: absolute; inset: 0; opacity: 0; color: var(--lg-cloth, var(--lg-club)); }
+.stars [data-on='true'] i { opacity: 1; animation: fill .34s calc(260ms + (var(--i) - 1) * 340ms) var(--e-out) both; }
+.stars i path { stroke: var(--lg-cream); stroke-width: 1.6; }
+.stars [data-on='true'] { animation: full .42s calc(540ms + (var(--i) - 1) * 340ms) var(--e-spring) both; }
+.stars [data-on='true']::after { content: ''; position: absolute; inset: 8%; border: 3px solid var(--lg-cream); border-radius: 50%; opacity: 0; animation: ring .5s calc(560ms + (var(--i) - 1) * 340ms) var(--e-out) both; }
+@keyframes fill { from { clip-path: inset(100% -10% -10% -10%); } to { clip-path: inset(-10%); } }
+@keyframes full { 0% { transform: none; } 35% { transform: scale(1.28) rotate(-9deg); } 100% { transform: none; } }
+@keyframes ring { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+/* the headline: its letters come once the last star is full, each number of stars in its own way */
+.verdict { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .26em; margin: 0; font: var(--fw-head) var(--fs-poster)/var(--lh-1) var(--lg-head); text-transform: uppercase; }
+.verdict[data-long='true'] { font-size: var(--fs-h1); }
+.verdict span { display: inline-flex; }
+.verdict b { font-weight: inherit; animation: drop .5s calc(var(--from) + var(--n) * 34ms) var(--e-out) both; }
+.verdict[data-stars='2'] b { animation-name: post; }
+.verdict[data-stars='3'] b { animation: stand .5s calc(var(--from) + var(--n) * 34ms) var(--e-spring) both, wave .5s calc(var(--from) + 760ms + var(--n) * 46ms) var(--e-out) 2; }
+@keyframes drop { 0% { transform: translateY(-.9em) rotate(14deg); opacity: 0; } 55% { transform: translateY(.05em) rotate(-7deg); opacity: 1; } 100% { transform: none; } }
+@keyframes post { 0% { transform: translateX(1.6em) skewX(-24deg); opacity: 0; } 50% { transform: translateX(-.16em) skewX(10deg); opacity: 1; } 100% { transform: none; } }
+@keyframes stand { from { transform: translateY(1em) scaleY(.2); opacity: 0; } }
+@keyframes wave { 40% { transform: translateY(-.2em); } }
 .stat { margin: 0; font: var(--fw-head) var(--fs-8)/var(--lh-2) var(--lg-head); text-transform: uppercase; }
 .story { margin: 0; max-inline-size: 34ch; font: var(--fw-body) var(--fs-5)/var(--lh-4) var(--lg-body); text-wrap: balance; }
 .ends { display: flex; gap: 10px; inline-size: 100%; }
@@ -212,4 +235,4 @@
   .shell[data-phase='play']:has(.near) .hands > * { inline-size: 100%; flex-direction: column; flex-wrap: wrap; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) { .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; } }
-.shell[data-reduced='true'] *, .shell[data-reduced='true'] *::before { animation: none !important; transition: none !important; }
+.shell[data-reduced='true'] *, .shell[data-reduced='true'] *::before, .shell[data-reduced='true'] *::after { animation: none !important; transition: none !important; }

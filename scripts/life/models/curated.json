@@ -65,6 +65,7 @@
   "games/near-80s": {"tags": "crowd, supporters, near the lens, backs, instanced", "to": 1994},
   "games/near-00s": {"tags": "crowd, supporters, near the lens, backs, instanced", "from": 1995, "to": 2014},
   "games/near-20s": {"tags": "crowd, supporters, near the lens, backs, instanced", "from": 2015},
+  "games/near-class": {"tags": "children, class, school, pupils, boys and girls, near the lens, instanced"},
   "games/crowd-80s": {"tags": "crowd, supporters, terrace, matchday, instanced", "to": 1994},
   "games/crowd-00s": {"tags": "crowd, supporters, terrace, matchday, instanced", "from": 1995, "to": 2014},
   "games/crowd-20s": {"tags": "crowd, supporters, terrace, matchday, instanced", "from": 2015},

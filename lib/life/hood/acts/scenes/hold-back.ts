@@ -12,7 +12,7 @@
 import {seeded, type ActCue, type Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {closing, clubOf, COATS, FACES, place, tread} from './ground'
-import {apart, clamp, ease, end, flags, fresh, holds, outro, over, reach, wields, type Played} from './kit'
+import {apart, beats, clamp, ease, end, flags, fresh, holds, outro, over, reach, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, coin, disc, grain, hash, lin, TAU, vignette, type G} from './paint'
 import {sprite, type SpriteId} from './sprites'
@@ -88,9 +88,9 @@ registerVariant<Hold>({
         const i = r * 11 + c, x = -W * 0.17 + (c + 0.5 + (r % 2) * 0.4) * gap + turn * (0.4 + r * 0.25), late = (hash(i * 5) - 0.5) * run * 1.2
         const up = hash(i * 7) < 0.7, h1 = fx.reduced ? 0 : s.out === 'ran' ? Math.max(0, Math.sin(now * (5 + hash(i) * 5) + i)) * 0.6 : Math.max(0, Math.cos((s.ph + late) * TAU))
         // one place in the third row is nobody's: the one who was the surest of all that he would come
-        if (r === 2 && c === s.gone) { if (s.out === 'handed') { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(g, 0, 0, 0, y, [[0, alpha(LOOK.glowSoft, 0.1 + 0.4 * k)], [1, alpha(LOOK.glowSoft, 0.03)]]); g.beginPath(); g.moveTo(x - W * 0.03, -10); g.lineTo(x + W * 0.03, -10); g.lineTo(x + W * 0.1, y); g.lineTo(x - W * 0.1, y); g.fill(); g.restore() } continue }
+        if (r === 2 && c === s.gone) { if (s.out === 'handed') { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(g, 0, -H * 0.3, 0, y, [[0, alpha(LOOK.glowSoft, 0)], [0.35, alpha(LOOK.glowSoft, 0.1 + 0.4 * k)], [1, alpha(LOOK.glowSoft, 0.03)]]); g.beginPath(); g.moveTo(x - W * 0.01, -H * 0.35); g.lineTo(x + W * 0.01, -H * 0.35); g.lineTo(x + W * 0.1, y); g.lineTo(x - W * 0.1, y); g.fill(); g.restore() } continue }
         const who = FACES[Math.floor(hash(i * 3) * 8)]!, dim = s.out === 'handed' ? 1 - 0.45 * k : 1
-        sprite(g, (up && s.out !== 'handed' ? who.replace('f-', 'u-') : who) as SpriteId, x, y - h1 * W * (0.018 + 0.02 * run), {m, tint: hash(i) < 0.62 ? club : COATS[i % 6]!, alpha: (0.6 + 0.09 * r) * dim})
+        sprite(g, (up && s.out !== 'handed' ? who.replace('f-', 'u-') : who) as SpriteId, x, y - h1 * W * (0.018 + 0.02 * run), {m, tint: hash(i) < 0.62 ? club : COATS[i % 6]!, alpha: dim}); /* whole people in the dark of the back rows: they were ghosts one saw the ground through */ sprite(g, (up && s.out !== 'handed' ? who.replace('f-', 'u-') : who) as SpriteId, x, y - h1 * W * (0.018 + 0.02 * run), {m, dark: LOOK.night, alpha: (0.42 - 0.09 * r) * dim})
       }
       tread(g, W, y - 2, H * 0.026, 0.2 + r * 0.14)
     }
@@ -106,9 +106,10 @@ registerVariant<Hold>({
     if (!s.out) closing(g, dx, dy, W * 0.115, clamp(w / GAP), hot, ink)
     // their clap runs round the rim: his ring and their beat, side by side
     for (let q = 0; q < 14; q++) { const a = Math.PI + (q / 13) * Math.PI; disc(g, dx + Math.cos(a) * W * 0.27, dy - H * 0.004 + Math.sin(a) * W * 0.165, W * (0.006 + 0.008 * hop), alpha(run > 0.05 ? LOOK.glow : LOOK.paper, 0.35 + 0.6 * hop)) }
-    if (s.out !== 'handed') { const p = s.stick ?? {x: 0.62, y: 0.74 - 0.05 * clamp(struckT * 5)}; const sx = W * (p.x + 0.12), sy = H * (p.y + 0.145), r = -0.72 - 0.25 * clamp(struckT * 6), d = H * 0.05; wields(g, sx - Math.sin(r) * d, sy - H * 0.145 + Math.cos(r) * d, W * 0.075, r - 0.5, () => { sprite(g, 'stick', sx, sy, {h: H * 0.29, rot: r}) }) }
+    // two palms on the skin: he laid the stick down, he has no third hand
+    if (s.out !== 'handed' && !(s.out === 'held' && k > 0.15)) { const p = s.stick ?? {x: 0.62, y: 0.74 - 0.05 * clamp(struckT * 5)}; beats(g, W * p.x, H * p.y, W * 0.062, -0.3 + 0.2 * clamp(struckT * 6)) }
     // the owner of the drum holds out his hand
-    if (s.t > HOLD.handS && s.out !== 'held') { const inn = ease(clamp((s.t - HOLD.handS) / 0.7)), hx = W * (HOLD.hand.x + 0.3 * (1 - inn)), hy = H * HOLD.hand.y; if (s.out === 'handed') holds(g, 'grip', hx, hy, H * 0.42, -1.08, () => { sprite(g, 'stick', hx - W * 0.03, hy + H * 0.16, {h: H * 0.3, rot: -0.25}) }, {sleeve: LOOK.coat3}); else reach(g, 'palm', hx, hy, H * 0.42, -Math.PI / 2 + 0.18, {sleeve: LOOK.coat3}); if (s.stick && !s.out) beacon(g, hx, hy, W * 0.09, now, LOOK.white, fx.reduced); }
+    if (s.t > HOLD.handS && s.out !== 'held') { const inn = ease(clamp((s.t - HOLD.handS) / 0.7)), hx = W * (HOLD.hand.x + 0.3 * (1 - inn)), hy = H * HOLD.hand.y; if (s.out === 'handed') holds(g, 'grip', hx, hy, H * 0.42, -1.4, () => { sprite(g, 'stick', hx - W * 0.03, hy + H * 0.16, {h: H * 0.3, rot: -0.25}) }, {sleeve: LOOK.coat3}); else reach(g, 'palm', hx, hy, H * 0.42, -Math.PI / 2 + 0.18, {sleeve: LOOK.coat3}); if (s.stick && !s.out) beacon(g, hx, hy, W * 0.09, now, LOOK.white, fx.reduced); }
     // held to the last clap: they take him under the arms from both sides
     if (s.out === 'held') for (const m of [-1, 1] as const) reach(g, 'palm', W * (0.5 + m * (0.62 - 0.33 * ease(k * 1.6))), H * 0.93, H * 0.5, m * -1.25, {sleeve: m < 0 ? club : LOOK.coat4, flip: m > 0})
     vignette(g, W, H, 0.4); grain(g, W, H, 0.03)

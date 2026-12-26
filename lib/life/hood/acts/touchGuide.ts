@@ -1,6 +1,7 @@
 import type {ActId} from '../story/script/types'
 import type {ActState} from './acts'
 import type {Act3dState} from '../acts3d/types'
+import {variantCue} from './scenes/variants'
 import {ripe, type ChantS} from '../acts3d/chant'
 import {radioSignal, type Radio} from './acts'
 import {KICK3, kickCharge, type KickS} from '../acts3d/kick'
@@ -47,6 +48,8 @@ const offset=(t:number,period:number)=>Math.abs(t/period-Math.round(t/period))
 type Tr = (k: string, vars?: Record<string, string>) => string
 const fill = (k: string, vars?: Record<string, string>): string => (CUE_WORDS[`story.act.cue.${k}`] ?? k).replace(/\{(\w+)\}/g, (_, v: string) => vars?.[v] ?? '')
 export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr):Cue{
+  // a scene of the script plays the game by its own rules and has its own coach line. Never wired until 26.12.2026: six of them took the page down
+  const mine=variantCue(state,tr);if(mine)return mine
   const s=state as unknown as PhaseData
   const p=s.phase,t=s.t
   const L=(k:string,vars?:Record<string,string>)=>tr?tr(`story.act.cue.${k}`,vars):fill(k,vars)
@@ -118,7 +121,7 @@ export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr
     case 'sticker-triangle':return cue(p==='paste'?L('swap-paste'):L('swap-check'))
     case 'lost-scarf':return cue(Math.abs(s.ang)>5.34?L('scarf-pull'):p==='kid'?L('scarf-kid'):L('scarf-circle'),Math.abs(s.ang)>5.34,Math.abs(s.ang)/5.34)
     case 'programme-hunt':return cue(p==='pick'?L('hunt-pick'):p==='slip'?L('hunt-slip'):p==='knot'?L('hunt-knot'):base)
-    case 'phone-call':return cue(L('dial',{n:s.number.map((v,i)=>i<s.dialed.length?'✓':String(v)).join('  ·  ')}),false,undefined,['1','2','3','4','5','6','7','8','9','0'])
+    case 'phone-call':return cue(L('dial',{n:String(s.number[s.dialed.length]??'')}),false,undefined,['1','2','3','4','5','6','7','8','9','0'])
     case 'late-shift':return cue(L('tray'),false,undefined,[L('tray-left'),L('tray-centre'),L('tray-right')])
     case 'one-exposure':{const n=s.people.filter(x=>Math.abs(x-s.cx)<=s.w/2).length;return cue(n===s.people.length?L('photo-eyes'):L('photo-in',{n:String(n)}),n===s.people.length,n/s.people.length,[L('photo-wider'),L('photo-shoot')])}
     case 'who-was-there':return cue(selected?L('recall-place'):t<5-((s as unknown as {lv:number}).lv??0)?L('recall-look'):L('recall-match'))

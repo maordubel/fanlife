@@ -312,11 +312,11 @@ const g3 = (p: P, y = 0): L3 => ({u: p.u, y, v: p.v})
 const side = (p: P, face: number, r: number, f: number, y: number): L3 => ({u: p.u + Math.cos(face) * r - Math.sin(face) * f, y, v: p.v + Math.sin(face) * r + Math.cos(face) * f})
 export function sneakHero(s: SneakS): ArenaActor {
   if (s.phase === 'doors') { const u = s.look === null ? 0 : SNEAK.doorU[s.look]!; return {at: {u: s.look === null ? -0.95 : u * 0.8 - 0.62, y: 0, v: s.look === null ? 1.6 : 3.35}, face: s.look === null ? 0 : -0.3, pose: {speed: 0, crouch: s.look === null ? 0 : 0.35, lookDown: s.look === null ? 0 : 0.3, mood: 'neutral'}} }
-  if (s.phase === 'chase' || (s.phase === 'out' && s.run > 0)) { const duckK = s.slide > 0 ? 1 : 0, done = s.phase === 'out'; return {at: {u: s.at.u, y: 0, v: 0}, face: 0, pose: {speed: done ? 0 : s.speed, effort: 0.8, panting: done, lean: duckK * 0.5, crouch: duckK, mood: done ? (s.lost ? 'worried' : 'laugh') : 'worried', celebrate: done && !s.lost && s.pt > 0.3}} }
+  if (s.phase === 'chase' || (s.phase === 'out' && s.run > 0)) { const duckK = s.slide > 0 ? 1 : 0, done = s.phase === 'out'; return {at: {u: s.at.u, y: 0, v: 0}, face: 0, pose: {speed: done ? 0 : s.speed, effort: 0.8, panting: done, lean: duckK * 0.5, crouch: duckK, mood: done ? (s.lost ? 'worried' : 'laugh') : 'worried', celebrate: done && !s.lost && s.pt > 0.3, ...heroHolds(s)}} }
   if (s.job === 'slip' && (s.phase === 'seen' || (s.phase === 'out' && s.lost && s.seen > 0))) return {at: g3(s.at), face: s.face, pose: {speed: 0, crouch: 0.4 * (1 - ease(s.phase === 'seen' ? s.pt / 0.6 : 1)), lookDown: 0.45, mood: s.phase === 'seen' && s.pt < 0.7 ? 'surprised' : 'worried'}}
-  const still = s.speed < 0.2, soft = clamp(1 - (s.speed - 0.6) / 1.6), out = s.phase === 'out', carry = s.job === 'raid' && s.took.length > 0
-  return {at: g3(s.at), face: s.face, pose: {speed: s.speed, crouch: out ? 0 : still ? 1 : 0.55 * soft, lean: still || out ? 0 : 0.16 * soft, lookDown: s.taking > 0 ? 0.5 : 0, mood: s.phase === 'seen' ? 'surprised' : out ? (s.lost ? 'worried' : 'smile') : s.doubt > 0.2 ? 'worried' : 'neutral', gesture: s.t - s.tapped < 0.8 && s.tapped > 0 ? 'wave' : null, celebrate: out && !s.lost && s.pt > 0.4,
-    ...(s.taking > 0 ? {grip: 1, reachR: side(s.at, s.face, 0.12, 0.5, 0.7), reachL: side(s.at, s.face, -0.12, 0.5, 0.7)} : carry && !out ? {grip: 1, reachR: side(s.at, s.face, 0.2, 0.3, 1.05 - 0.35 * (still ? 1 : 0.4 * soft)), reachL: side(s.at, s.face, -0.2, 0.32, 1.05 - 0.35 * (still ? 1 : 0.4 * soft))} : {})}}
+  const soft = clamp(1 - (s.speed - 0.6) / 1.6), out = s.phase === 'out', still = s.speed < 0.2
+  return {at: g3(s.at), face: faceOf(s), pose: {speed: s.speed, crouch: out ? 0 : still ? 1 : 0.55 * soft, lean: still || out ? 0 : 0.16 * soft, lookDown: s.taking > 0 ? 0.5 : 0, mood: s.phase === 'seen' ? 'surprised' : out ? (s.lost ? 'worried' : 'smile') : s.doubt > 0.2 ? 'worried' : 'neutral', gesture: s.t - s.tapped < 0.8 && s.tapped > 0 ? 'wave' : null, celebrate: out && !s.lost && s.pt > 0.4,
+    ...(s.taking > 0 ? {grip: 1, reachR: side(s.at, s.face, 0.12, 0.5, 0.7), reachL: side(s.at, s.face, -0.12, 0.5, 0.7)} : heroHolds(s))}}
 }
 export function sneakCast(s: SneakS): (ArenaActor & {who: string})[] {
   const out: (ArenaActor & {who: string})[] = []
@@ -329,18 +329,39 @@ export function sneakCast(s: SneakS): (ArenaActor & {who: string})[] {
   s.watch.forEach((w, i) => { const post = w.route[w.i]!, hid = !!post.away && !w.to && dist(w.at, post) < 0.5; if (hid) return
     const seat = !!w.asleep, walk = !seat && dist(w.at, w.to ?? post) > (w.to ? 1.12 : 0.06), hold = side(w.at, w.face, 0.22, 0.42, 1.16)
     out.push({who: (s.job === 'slip' || s.job === 'friend') && i === 0 ? 'steward' : `guard:${i}`, at: g3(w.at), face: w.face, pose: seat ? {speed: 0, sit: true, lookDown: 0.8, mood: 'neutral'} : {speed: walk ? (w.to ? 2 : 1.75) : 0, grip: 1, reachR: hold, mood: w.doubt > 0.4 ? 'surprised' : 'neutral', ...(s.phase === 'seen' ? {gesture: 'point' as const, reachR: null} : {})}}) })
-  s.pals.forEach((p, i) => { const run = p.state === 'cross', a = side(p.at, 0, 0.2, 0.34, 1.02 + (s.phase === 'out' ? 0.16 : 0)), b = side(p.at, 0, -0.2, 0.34, 1.02 + (s.phase === 'out' ? 0.16 : 0)), end = s.phase === 'out'; out.push({who: p.who, at: g3(p.at), face: 0, pose: {speed: run ? SNEAK.palV : 0, crouch: run ? 0.35 : end ? 0 : 0.8, mood: end ? 'laugh' : p.k > 0.2 ? 'worried' : 'neutral', celebrate: end && !s.lost && s.pt > 0.5 && !p.has, ...(p.has && s.job !== 'friend' ? {grip: 1, reachR: a, reachL: b} : {}), ...(i === 0 && end ? {joy: 1} : {})}}) })
+  s.pals.forEach((p, i) => { const run = p.state === 'cross', end = s.phase === 'out', at = stands(s, i); out.push({who: p.who, at: g3(at), face: 0, pose: {speed: run ? SNEAK.palV : 0, crouch: run ? 0.35 : end ? 0 : 0.8, mood: end ? 'laugh' : p.k > 0.2 ? 'worried' : 'neutral', celebrate: end && !s.lost && s.pt > 0.5 && !p.has, ...(p.has && s.job !== 'friend' ? underIt(at, 0, kindOf(s, i), heldY(s, p)) : {}), ...(i === 0 && end ? {joy: 1} : {})}}) })
   return out
 }
+/** what the i-th friend carries, all the way (whoever drops his changes nobody else's), how high it is held, and two hands under it */
+const kindOf = (s: SneakS, i: number): 'roll' | 'bag' | 'box' => (s.job === 'pyro' ? 'box' : (['roll', 'box', 'bag'] as const)[i % 3]!)
+const heldY = (s: SneakS, p: SneakS['pals'][number]): number => (p.state === 'cross' || s.phase === 'out' ? 1.16 : 0.72)
+/** the last picture: whoever came through stands beside him with what he carried, nobody inside anybody (they ended on one spot, 25.12.2026) */
+const FAN: readonly P[] = /* one behind the gap, one beside it: from the last lens nobody's head stands before another's (26.12.2026) */ [{u: 0.02, v: -1.15}, {u: 0.86, v: 0}, {u: 1.5, v: -0.2}]
+const stands = (s: SneakS, i: number): P => { const p = s.pals[i]!, q = s.pals.length === 1 ? {u: 0.74, v: 0.05} : FAN[i % 3]!
+  if (s.phase !== 'out' || s.lost || p.state !== 'in' || dist(p.at, s.at) > 4) return p.at
+  const k = ease(s.pt / 0.6), side = s.at.u > 0 ? -1 : 1; return {u: p.at.u + (s.at.u + q.u * side - p.at.u) * k, v: p.at.v + (s.at.v + q.v - p.at.v) * k} }
+/** which way he faces, and so everything he carries: down the alley at the end of it, down the road when he runs */
+const running = (s: SneakS): boolean => s.phase === 'chase' || (s.phase === 'out' && s.run > 0)
+const faceOf = (s: SneakS): number => (running(s) ? 0 : s.phase === 'out' ? s.face - Math.atan2(Math.sin(s.face), Math.cos(s.face)) * ease(s.pt / 0.6) : s.face)
+/** his own load, the way a man takes two things out of a room: the bag by its handles in his left hand, the roll under his right
+ *  arm with the hand beneath it. (They hung in the air before his chest with both his arms up, 25.12.2026.) */
+const down = (s: SneakS): number => (running(s) ? (s.slide > 0 ? 1 : 0) : s.phase === 'out' ? 0 : s.speed < 0.2 ? 1 : 0.55 * clamp(1 - (s.speed - 0.6) / 1.6))
+const feet = (s: SneakS): P => (running(s) ? {u: s.at.u, v: 0} : s.at)
+const bagHand = (s: SneakS): L3 => side(feet(s), faceOf(s), -0.34, 0.06, 0.8 - 0.24 * down(s) + (s.t - s.clink < 0.25 ? 0.04 : 0))
+const armRoll = (s: SneakS): L3 => side(feet(s), faceOf(s), 0.3, 0.14, 1.14 - 0.36 * down(s))
+const heroHolds = (s: SneakS): Partial<ArenaActor['pose']> => { const bag = s.job === 'pyro' || (s.job === 'raid' && s.took.includes('bag')), roll = s.job === 'raid' && s.took.includes('roll'); if (!bag && !roll) return {}
+  const r = armRoll(s), f = faceOf(s); return {...(bag ? {reachL: bagHand(s), grip: 1} : {}), ...(roll ? {flat: 'under-r' as const, reachR: {u: r.u - Math.sin(f) * 0.1, y: r.y - BELOW.roll, v: r.v + Math.cos(f) * 0.1}, celebrate: false} : {})} }
+const hungAt = (s: SneakS): L3 => { const h = bagHand(s); return {...h, y: h.y - 0.33} }
+const BELOW = {roll: 0.135, box: 0.14, bag: 0.15} as const
+const underIt = (at: P, face: number, k: keyof typeof BELOW, y: number) => ({flat: 'under' as const, grip: 0, reachR: side(at, face, k === 'roll' ? 0.21 : 0.15, 0.36, y - BELOW[k]), reachL: side(at, face, k === 'roll' ? -0.21 : -0.15, 0.36, y - BELOW[k])})
 export function lootOf(s: SneakS): SneakScene['loot'] {
   if (s.phase === 'doors') return []
   if (s.job === 'raid') {
-    const run = s.phase === 'chase' || s.run > 0, at = run ? {u: s.at.u, v: 0} : s.at, h = s.speed < 0.2 && !run ? 0.72 : 0.98
-    return (['roll', 'bag'] as const).filter(k => s.took.includes(k) || !run).map(k => s.took.includes(k) ? {k, at: k === 'roll' ? side(at, s.face, 0, 0.36, h) : side(at, s.face, 0.02, -0.24, h + 0.12), yaw: s.face} : {k, at: g3(lootAt(s, k), k === 'roll' ? 0.5 : 0.28), yaw: 0.5})
+    return (['roll', 'bag'] as const).filter(k => s.took.includes(k) || !running(s)).map(k => s.took.includes(k) ? {k, at: k === 'roll' ? armRoll(s) : hungAt(s), yaw: faceOf(s) + Math.PI / 2} : {k, at: g3(lootAt(s, k), k === 'roll' ? 0.14 : 0.2), yaw: 0.5})
   }
   // (the pyro one carries too: the bag that knocks)
-  const own = s.job === 'pyro' ? [{k: 'bag' as const, at: side(s.at, s.face, 0.02, -0.24, (s.speed < 0.2 && s.phase !== 'out' ? 0.84 : 1.1) + (s.t - s.clink < 0.25 ? 0.05 : 0)), yaw: s.face}] : []
-  return s.job === 'friend' ? [] : [...own, ...s.pals.filter(p => p.has).map((p, i) => ({k: s.job === 'pyro' ? 'box' as const : (['roll', 'box', 'bag'] as const)[i % 3]!, at: side(p.at, 0, 0, 0.36, p.state === 'cross' || s.phase === 'out' ? 0.95 : 0.7), yaw: 0}))]
+  const own = s.job === 'pyro' ? [{k: 'bag' as const, at: hungAt(s), yaw: faceOf(s) + Math.PI / 2}] : []
+  return s.job === 'friend' ? [] : [...own, ...s.pals.flatMap((p, i) => (p.has ? [{k: kindOf(s, i), at: side(stands(s, i), 0, 0, 0.36, heldY(s, p)), yaw: 0}] : []))]
 }
 export function sneakScene(s: SneakS): SneakScene {
   const chase = s.phase === 'chase' || (s.phase === 'out' && s.run > 0), set = s.phase === 'doors' ? 'doors' : chase ? 'chase' : s.job === 'raid' ? 'store' : 'alley'

@@ -48,6 +48,7 @@ import {createHomeLens} from './look/homeLens'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type BusRide, type DistrictDress} from './look/district'
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
+import {createStills} from './stills'
 import {beaconNear, capFor, lightStreet, onPhone, pictureCap, sendAt, sendUnder} from './look/diet'
 import {asked, ceilingFor, pictureStream, storeFor} from './look/stream'
 import {coldKeeper, type Cold} from './look/cold'
@@ -84,8 +85,9 @@ import {EYES, eyesNow, wayCeiling, wayDark, waySlope} from '@/lib/life/hood/plac
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
+import {keepFace, onShoulder, turned as lensTurned, type Head3} from '../hood/acts3d/project'
 import {faceSide, landing, mixP, push, swing, toFace, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
-import {onStage, toLocal} from '@/lib/life/hood/acts3d'
+import {onStage, toLocal, toWorld} from '@/lib/life/hood/acts3d'
 import {dressLife, type LifeDress} from './life'
 import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
@@ -163,6 +165,8 @@ export type Stage = {
   captionAt(spot: string): {x: number; y: number; visible: boolean} | null
   /** somebody's mouth on the glass and the size of his head there (`hero`, or a person of the street), for a speech bubble's tail; null when he cannot be seen from here (another room, too far, behind the lens) */
   voiceAt(who: string): {x: number; y: number; r: number} | null
+  /** where every hand in the picture is on the glass (QA: each one is photographed close, rule life-mini-games-hand 46) */
+  handsAt(): {who: string; side: 'l' | 'r'; x: number; y: number; r: number}[]
   /** the way the lens looks along the ground, as a yaw (the stick is read against it: `lib/life/hood/steer.ts`) */
   viewYaw(): number
   /** the yaw the stick is read against: the street lens's own, also while the lens is still coming round out of a film */ steerYaw(/** his own heading, the answer in the one step before the lens has come back */ facing: number): number
@@ -205,6 +209,8 @@ export type Stage = {
   /** his clothes changed while the street stands still behind a screen: he is dressed and stands at ease now (the changing room) */
   dress(hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null} | null): void
   /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean): string | null
+  /** the people of a game drawn on the glass, photographed now as they are today (stills.ts); whoever is not dressed yet is not in it: ask again */
+  stills(asks: readonly import('../hood/acts/people').StillAsk[], /** him alone and near: a bigger picture */ fine?: boolean): import('./stills').Still[]
   /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
   setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
   /** QA probe: the key of the last shirt whose whole drawing has been laid on the body ('' none yet) */
@@ -280,6 +286,22 @@ const AWAY_GROUNDS: readonly string[] = ['away-pen', 'europe-night']
 let addGen = 0
 { const P = THREE.Object3D.prototype as THREE.Object3D & {__lifeAdd?: boolean}
   if (!P.__lifeAdd) { const orig = P.add; P.add = function (this: THREE.Object3D, ...a: THREE.Object3D[]) { addGen++; return orig.apply(this, a) }; P.__lifeAdd = true } }
+
+/** who the people of a flat game are (hood/acts/people.ts): the street's own bodies, each a person of his own */
+const PAPER_FOLK: Readonly<Record<Exclude<import('../hood/acts/people').StillWho, 'me' | 'dad'>, {is: {child?: boolean; female?: boolean; grey?: boolean; heavy?: boolean; teen?: boolean; pick?: number}; cut: Outfit['top']['cut']; long: boolean; legs?: Outfit['bottom']['cut']; pants: string; tone: number; hair: number; height: number; seed: number; cap?: boolean; beard?: boolean; glasses?: boolean; scarf?: boolean; /** the body's second haircut */ hair2?: boolean}>> = {
+  man: {is: {pick: 2}, cut: 'polo', long: false, pants: '#2f3947', tone: 1, hair: 1, height: 1.79, seed: 301},
+  big: {is: {heavy: true}, cut: 'tee', long: false, pants: '#343a42', tone: 2, hair: 0, height: 1.83, seed: 302, beard: true},
+  old: {is: {grey: true}, cut: 'cardigan', long: true, legs: 'jeans', pants: '#4a453e', tone: 0, hair: 2, height: 1.72, seed: 303, glasses: true},
+  gran: {is: {female: true, grey: true}, cut: 'cardigan', long: true, pants: '#3a3d47', tone: 1, hair: 2, height: 1.6, seed: 304},
+  mum: {is: {female: true, pick: 0}, cut: 'tee', long: false, pants: '#2f3a52', tone: 1, hair: 3, height: 1.66, seed: 305},
+  girl: {is: {child: true, female: true}, cut: 'tee', long: false, pants: '#3a4a66', tone: 1, hair: 3, height: 1.32, seed: 306},
+  boy: {is: {child: true, pick: 0}, cut: 'tee', long: false, pants: '#33415a', tone: 2, hair: 1, height: 1.36, seed: 307},
+  teen: {is: {teen: true}, cut: 'hoodie', long: true, pants: '#2b2f38', tone: 1, hair: 0, height: 1.7, seed: 308},
+  friend: {is: {teen: true}, cut: 'bomber', long: true, pants: '#2b2f38', tone: 1, hair: 1, height: 1.72, seed: 309, scarf: true},
+  capman: {is: {pick: 6}, cut: 'windbreaker', long: true, pants: '#343a42', tone: 2, hair: 1, height: 1.78, seed: 310, cap: true},
+  capteen: {is: {teen: true}, cut: 'tee', long: false, pants: '#2b2f38', tone: 3, hair: 1, height: 1.7, seed: 311, cap: true},
+  star: {is: {pick: 4}, cut: 'training', long: false, pants: '#2b2f38', tone: 1, hair: 1, height: 1.82, seed: 312},
+}
 
 /** what the yard's other boys wear: nobody's colours */
 const BOYS = ['#5c7480', '#8a8478', '#4f5b52', '#6d5a66'] as const
@@ -836,6 +858,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const rolled = new Set<THREE.Object3D>()
   /** the street's own people who stood where an act is played: out of its picture, and back when it ends */
+  const ownClothes = new Set<THREE.Object3D>()
   const aside = new Map<string, THREE.Object3D>(); let goneNow: readonly string[] = []
   let staged: ((x: number, z: number) => boolean) | null = null, stagedAct: string | undefined, stagedAt: object | undefined
   const carSeen = (x: number, z: number) => { if (!lite) return true; const dx = x - carEx, dz = z - carEz, d2 = dx * dx + dz * dz; return d2 < 64 || (d2 < carFar2 && inPicture(x, 1, z, 5)) }
@@ -913,11 +936,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let greetT = 0
   let clerkIs: {p: Person; at: 'till' | 'door'; was: Pick<Person, 'x' | 'z' | 'face' | 'work'>} | null = null
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
+  const firstWalker = people.length
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
   // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
   let streetLife: StreetLife | null = null
   const handsFull = new WeakSet<Look>()
-  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite, full: w => handsFull.has(w.look)}) } catch { streetLife = null } }
+  if (level.hood) { try { streetLife = dressStreetLife({scene, level, keep, seed: spec.seed, night: spec.time === 'night', lite, full: w => handsFull.has(w.look), body: i => extras[firstWalker + i]}) } catch { streetLife = null } }
   // who comes and goes with the hour comes from the hood's own list (crews.ts): the host takes them off the level's standers
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
@@ -984,6 +1008,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   let roomY: ReturnType<typeof roomFloors> | null = null
   /** the act's own ground while one is played (acts/arena.ts): the yard's slab over the kerb */
   let actFloor: number | null = null
+  const topAt = new THREE.Matrix4()
   const groundAt = (x: number, z: number): number => {
     if (actFloor !== null) return actFloor
     if (!level.hood) return 0
@@ -1002,8 +1027,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   }
   /** what everybody but the player wears (lib/life/wardrobe): our own people their own sets, the street its years, the supporters their club */
   let matchToday = false, wearAt = 0
+  /** what somebody of ours had on before the wardrobe dressed him: his own, given back when it has nothing for him */
+  const ownWear = new WeakMap<THREE.Object3D, Partial<HumanOptions>>()
   const outfits = troupe ? createStreetOutfits({club: spec.skin, p: skin.p, s: scarfOf.s, lite: lite || phone, banned: hx => bannedColour(hx, skin), year: () => streetYear(), match: () => matchToday,
-    put: (fig, w) => { const h = humanOf(fig); if (h) troupe.recast(fig, h.cast, {...w, scarf: scarfWith(w, !!h.o.scarf)}) }}) : null
+    put: (fig, w) => { const h = humanOf(fig); if (!h) return
+      if (!w) { troupe.recast(fig, h.cast, {outfit: null, jersey: null, kitKey: '', ...ownWear.get(fig)}); return }
+      if (!h.o.outfit && !ownWear.has(fig)) ownWear.set(fig, {top: h.o.top, pants: h.o.pants, trim: h.o.trim, scarf: h.o.scarf})
+      troupe.recast(fig, h.cast, {...w, scarf: scarfWith(w, !!h.o.scarf)}) }}) : null
   /** the knitted scarf goes on when the set has nothing at the neck already */
   const scarfWith = (w: Worn | null, on: boolean) => w ? w.outfit!.scarf || on && !w.outfit!.pieces.some(p => /^(scarf|neckerchief|mask|lanyard|camera|whistle|headphones|sling|chest|drum)/.test(p.id)) ? scarfOf : null : on ? scarfOf : null
   /** the people a scene brings (the gate, the torches, the pitch, a film's child): each has his own line in the wardrobe too, and changes with the years */
@@ -1180,6 +1210,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, the club hall
   let placesDress: Places | null = null, seatWait = 0
   if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch (e) { builtFail('places', e); placesDress = null } }
+  /** the last picture of an act: how far its lens is turned to keep a face in it, and whose face that may be */
+  let faceBy: {dx: number; dy: number; k: number} | null = null; const headP = new THREE.Vector3(), OWN_FACE = /^(hero|dad|mum|mate|kid|neighbour|her|elder|big|boy:0)$/
   // An arena query can precede indoor construction. Collect the completed floors on next use.
   groundMeshes = null
   // QA probes (no effect on play): every era tag in the built scene with its count, and how the places were built
@@ -1193,7 +1225,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     __hoodPlaces: () => placesDress?.probe() ?? null })
   const seeThrough: THREE.Object3D[] = []
   /** an act's place is up before its people are shown: which act, how long is left to wait, frames it has been whole */
-  let setOf = '', setWait = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
+  let setOf = '', setWait = 0, setHim = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
   /** something of the act's set is still being compiled off the camera (or none of it is there yet) */
   const setHalf = (): boolean => { let half = false, any = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh) { any = true; if (!o.layers.isEnabled(0)) half = true } }); return half || !any }
   let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, eyesK = 0, eyesBare = renderer.toneMappingExposure, eyesSet = -1, standK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
@@ -1667,7 +1699,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   }
   let occluders: THREE.Object3D[] | null = null, occGen = 0, under = false
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
-  const talkLight = new THREE.PointLight('#ffbf9a', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
+  const talkLight = new THREE.PointLight('#ffcdb4', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
   const eyeH = () => child ? 1.2 : 1.62
 
   // QA stand only: the lens held on one person (`portrait`)
@@ -1841,7 +1873,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
             : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
         if (xf) {
           if(p.cast && d2 < 110 && lookRows.length){
-            const actor=isMother(p.cast.id) ? motherLook() : storyLook(p.cast.id,heroAgeNow(),spec.skin,lookRows)
+            const actor=lookOf(p.cast.id)
             if(actor)troupe.wear(xf,actor)
           }
           xf.visible = d2 < 120
@@ -1993,7 +2025,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
         return
       }
       // (a mission's thing and its light shaft are game marks: not in a film's picture)
-      p.g.visible = !sim.got[i] && !hidden && !(view.film && level.pickups[i]!.step !== null)
+      p.g.visible = !sim.got[i] && !hidden && !view.arena && !(view.film && level.pickups[i]!.step !== null) // (an act has its own things: the street's sticker turned in the air in the middle of a run, 25.12.2026)
       if (!p.g.visible) return
       // the shaft is for finding it from down the street: near him the thing itself is seen, and five shafts at the kiosk never blind him
       if (p.shaft) { const far = beaconNear(Math.hypot(sim.x - p.g.position.x, sim.z - p.g.position.z)); p.shaft.visible = far > 0.02; (p.shaft.material as THREE.MeshBasicMaterial).opacity = 0.32 * far; p.glow.material.opacity = 0.3 + 0.5 * far }
@@ -2110,7 +2142,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       staged = an ? (x, z) => onStage(k, toLocal(an, {x, z})) : null
       for (const r of rolled) r.rotation.z = 0
       rolled.clear()
-      for (const f of [districtDress?.fleet, laneFleet || null, districtDress?.things]) f?.field.clear(staged) }
+      for (const f of [districtDress?.fleet, laneFleet || null, districtDress?.things]) f?.field.clear(staged)
+      for (const x of districtDress?.things?.tops ?? []) { const im = x as THREE.InstancedMesh; let on = !staged?.(x.position.x, x.position.z)
+        if (im.isInstancedMesh && staged) { on = true; for (let i = 0; i < im.count && on; i++) { im.getMatrixAt(i, topAt); on = !staged(topAt.elements[12]!, topAt.elements[14]!) } } x.visible = on } }
     const room = view.hall
     // Pause on S2's rear landing for the supporter view. Movement gives control straight back.
     const hallPlan = level.hood?.hall
@@ -2179,6 +2213,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     const gaitSp = Math.min(sp, gait * 1.02 + 0.05)
     const tired = sim.stamina < 0.25
     if (rowFans.size && !(af && arena)) rowFans.forEach(f => { f.visible = false })
+    if (ownClothes.size && !(af && arena)) { for (const f of ownClothes) f.userData.whole = false; ownClothes.clear() }
     if (aside.size && !(af && arena)) { for (const [id, f] of aside) f.visible = !goneNow.includes(id); aside.clear() }
     if (watchers.length && !(af && arena)) for (const f of watchers) f.visible = false
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
@@ -2245,7 +2280,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
-      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); fig.userData.seatY = seats || (lifted && a.y > 0.25) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
+      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', onSet = arena.floor(af) !== null, put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); /* whoever the act puts on a step of his own stands on it, never on the hero's floor (25.12.2026: they waited for the ball down behind the wall) */ fig.userData.seatY = seats || (lifted && a.y > 0.25) || (onSet && Math.abs(a.y - wa.hero.y) > 0.1) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
       // he is nobody's: the scarf is off his neck too (it is seen once, in the film, with his hand over it, and then it is inside)
       if (af.plain && !((af.act as string) === 'through-crowd' && af.filmT !== undefined && af.filmT < 2.9)) (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
@@ -2254,15 +2289,20 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       // the men with the torches: plain dark coats of nobody's colour, made the first time an act has one
       for (const c of wa.cast) if (troupe && c.who.startsWith('guard:') && !named.has(c.who)) { const i = Number(c.who.slice(6)), g = sceneFig(c.who, castFor({female: false, grey: i === 1, heavy: i !== 1, pick: 5 + i}), {top: ['#2b2f38', '#3a332d', '#2c3633'][i % 3]!, pants: '#1d222b', height: 1.8 + 0.03 * i, scarf: null, rank: 2, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#2b2f38', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // his mother at the stove and at the table (acts3d/hush.ts), the old man behind his door (acts3d/flight.ts): at home, not in the street, so made here
-      if (troupe && !named.has('mum') && wa.cast.some(c => c.who === 'mum')) { const g = sceneFig('rachel', MOTHER.body, {top: MOTHER.top ?? '#8a5a4a', pants: MOTHER.pants, hair: MOTHER.hair, height: MOTHER.height, face: 'rachel', scarf: null, pack: false, rank: 1, seed: 62, drop: ['Acc_glasses_round']}, () => figOf({kit: false, female: true, hairStyle: 'bun', top: '#8a5a4a', longSleeves: true, pants: '#2e3240', hair: HAIR[1], skinTone: SKIN_TONES[2]}), 'woman'); scene.add(g); named.set('mum', g); watchers.push(g); troupe.wear(g, motherLook()) }
-      if (troupe && !named.has('elder') && wa.cast.some(c => c.who === 'elder')) { const g = sceneFig('barry', BARRY.body, {top: bannedColour(BARRY.top!, skin) ? '#5d5a52' : BARRY.top!, pants: '#33363d', hair: BARRY.hair, height: BARRY.height, face: 'barry', scarf: null, pack: false, rank: 1, seed: 91}, () => figOf({kit: false, top: '#5d5a52', longSleeves: true, pants: '#33363d', hair: '#aea7a0', hairStyle: 'short', skinTone: SKIN_TONES[2]}), 'elder'); scene.add(g); named.set('elder', g); watchers.push(g); troupe.wear(g, storyLook('elder', 32, spec.skin, lookRows)) }
+      if (troupe && !named.has('mum') && wa.cast.some(c => c.who === 'mum')) { const g = sceneFig('rachel', MOTHER.body, {top: MOTHER.top ?? '#8a5a4a', pants: MOTHER.pants, hair: MOTHER.hair, height: MOTHER.height, face: 'rachel', scarf: null, pack: false, rank: 1, seed: 62, drop: ['Acc_glasses_round']}, () => figOf({kit: false, female: true, hairStyle: 'bun', top: '#8a5a4a', longSleeves: true, pants: '#2e3240', hair: HAIR[1], skinTone: SKIN_TONES[2]}), 'woman'); scene.add(g); named.set('mum', g); watchers.push(g); troupe.wear(g, lookOf('mum') ?? null) }
+      if (troupe && !named.has('elder') && wa.cast.some(c => c.who === 'elder')) { const g = sceneFig('barry', BARRY.body, {top: bannedColour(BARRY.top!, skin) ? '#5d5a52' : BARRY.top!, pants: '#33363d', hair: BARRY.hair, height: BARRY.height, face: 'barry', scarf: null, pack: false, rank: 1, seed: 91}, () => figOf({kit: false, top: '#5d5a52', longSleeves: true, pants: '#33363d', hair: '#aea7a0', hairStyle: 'short', skinTone: SKIN_TONES[2]}), 'elder'); scene.add(g); named.set('elder', g); watchers.push(g); troupe.wear(g, lookOf('elder') ?? null) }
       // the big one on the second roof (acts3d/roof.ts): fourteen, a coat that was somebody else's first
-      if (troupe && !named.has('big') && wa.cast.some(c => c.who === 'big')) { const g = sceneFig('big', castFor({teen: true}), {top: '#46525c', pants: '#2b2f38', height: 1.66, scarf: null, pack: false, rank: 1, seed: 77, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#46525c', longSleeves: true, pants: '#2b2f38', hair: HAIR[1], hairStyle: 'short', skinTone: SKIN_TONES[2]})); scene.add(g); named.set('big', g); watchers.push(g) }
+      if (troupe && !named.has('big') && wa.cast.some(c => c.who === 'big')) { const g = sceneFig('big', castFor({teen: true}), {top: '#46525c', pants: '#2b2f38', /* a head over him and no more: beside a boy of eleven he was a grown man, and the line says two boys */ height: heroAgeNow() < 14 ? 1.58 : 1.66, scarf: null, pack: false, rank: 1, seed: 77, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#46525c', longSleeves: true, pants: '#2b2f38', hair: HAIR[1], hairStyle: 'short', skinTone: SKIN_TONES[2]})); scene.add(g); named.set('big', g); watchers.push(g) }
       // the man on the other side of the square, in a jacket of nobody's colour, and twenty years later three across a gate: sixteen, in hoodies (acts3d/square.ts)
       if (troupe && !named.has('opposite') && wa.cast.some(c => c.who === 'opposite')) { const g = sceneFig('opposite', castFor({female: false, pick: 5}), {top: '#3b4149', pants: '#23272f', height: 1.8, scarf: null, pack: false, rank: 1, seed: 63, drop: ['Acc_glasses_round', 'Acc_beanie', 'Acc_cap_flat'], outfit: plainWear('opposite', 'bomber', '#3b4149', '#262a31')}, () => figOf({kit: false, top: '#3b4149', longSleeves: true, pants: '#23272f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[2]})); g.userData.whole = true; scene.add(g); named.set('opposite', g); watchers.push(g) }
       for (const c of wa.cast) if (troupe && c.who.startsWith('teen:') && !named.has(c.who)) { const i = Number(c.who.slice(5)), top = ['#4b5a66', '#5a5148', '#3d4a50'][i % 3]!, g = sceneFig(c.who, castFor({teen: true}), {top, pants: '#2b2f38', hair: HAIR[i % 3], skin: SKIN_TONES[(i * 2) % 3], height: 1.69 + 0.03 * ((i * 2) % 3), scarf: null, pack: false, rank: 1, seed: 71 + i, drop: ['Acc_glasses_round', 'Acc_beanie', 'Acc_cap_flat'], outfit: plainWear(c.who, 'hoodie', top, '#2b2f38')}, () => figOf({kit: false, top, longSleeves: true, pants: '#2b2f38', hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[(i * 2) % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
-      // the men on the pitch (acts3d/ballback.ts): three in the club's colour, two in nobody's
+      // she of the balcony (acts3d/flight.ts): the words say she in every year, and the street's neighbour is a man until 2000 (human.ts → neighbourBody)
+      if (troupe && !named.has('her') && wa.cast.some(c => c.who === 'her')) { const nb = neighbourBody(null), g = sceneFig('her', nb.cast, {top: '#4a4652', pants: '#2e3240', hair: HAIR[1], height: nb.height, scarf: null, pack: false, rank: 1, seed: 64, drop: ['Acc_glasses_round', 'Acc_beanie', 'Acc_cap_flat', 'Hair_hat']}, () => figOf({kit: false, female: true, hairStyle: 'bun', top: '#4a4652', longSleeves: true, pants: '#2e3240', hair: HAIR[1], skinTone: SKIN_TONES[2]}), 'woman'); scene.add(g); named.set('her', g); watchers.push(g); troupe.wear(g, lookOf('her') ?? null) }
+      // men of the street a window or a queue asks for (acts3d/panes.ts): three in the club's colour, two in nobody's
       for (const c of wa.cast) if (troupe && c.who.startsWith('man:') && !named.has(c.who)) { const i = Number(c.who.slice(4)), ours = i < 3, g = sceneFig(c.who, castFor({female: false, grey: false, heavy: false, pick: 2 + i}), {top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', height: 1.77 + 0.03 * (i % 3), scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round']}, () => figOf({kit: ours, top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
+      // the match and the practice ground (acts3d/ballback.ts): two teams, each in its own shirt and shorts and nothing else (25.12.2026: they played in jeans)
+      for (const c of wa.cast) if (troupe && c.who.startsWith('play:') && !named.has(c.who)) { const i = Number(c.who.slice(5)), ours = i < 3, a = ours ? skin.p : '#e3e1da', b = ours ? '#f2efe8' : '#39414c', o2: Outfit = {id: c.who, key: `team-${ours}`, top: {cut: 'tee', a, b, c: b, long: false}, kit: null, bottom: {cut: 'shorts', a: b, b: a}, shoes: '#23272f', pieces: [], hat: false, scarf: false}
+        const g = sceneFig(c.who, castFor({female: false, grey: false, heavy: false, pick: 2 + i}), {top: a, pants: b, height: 1.77 + 0.03 * (i % 3), hair: HAIR[i % 3], skin: SKIN_TONES[(i * 2) % 4], scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round', 'Acc_beanie', 'Acc_cap_flat'], outfit: o2}, () => figOf({kit: ours, top: a, pants: b, hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // the yard's other boys (acts3d/moves.ts): his own age whatever it is, in nobody's colours
       for (const c of wa.cast) if (c.who.startsWith('boy:')) { const i = Number(c.who.slice(4)), b = heroBody(heroAgeNow()), was = named.get(c.who); if (was && was.userData.boyOf === b.height) continue; if (was) was.visible = false
         // one small body and one grown one each, for the whole life: he grows in it (a stage outlives many years)
@@ -2273,15 +2313,17 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (!filmKid && troupe && wa.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); scene.add(filmKid); named.set('kid', filmKid) }
       for (const g of watchers) g.visible = false
       rowFans.forEach(g => { g.visible = false })
-      for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
+      // a hand on him is on his shoulder, on a boy and on a man (project.ts → onShoulder); not when somebody rides on him, and not while he sits or kneels
+      { const h = wa.hero, q = h.pose, tall = heroBody(heroAgeNow()).height; if (!lifted && !q.sit && !q.knees && !((q.crouch ?? 0) > 0.2)) for (const c of wa.cast) { const r = c.pose; if (r.reach) r.reach = onShoulder(r.reach, h, tall, c); if (r.reachL) r.reachL = onShoulder(r.reachL, h, tall, c) } }
+      for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; /* whoever has a name wears his own clothes at every distance: his mate rode ten metres off in another shirt (26.12.2026) */ if (!f.userData.whole && !c.who.includes(':')) { f.userData.whole = true; ownClothes.add(f) } put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
       for (const [id, f] of named) if (f !== hero && f.visible && staged?.(f.position.x, f.position.z) && !wa.cast.some(c => c.who === id || named.get(c.who) === f)) { f.visible = false; aside.set(id, f) }
       // the place first, then the people: while a table or a wall of it is still being compiled off the camera nobody stands
       // in half a set (his mother sat at no table in the first picture, 24.12.2026); four seconds at most, once an act;
-      // and whoever has a face of her own is not shown in another's while hers is on its way
-      if (af.act !== setOf) { setOf = af.act; setWait = 4; setCalm = 0 }
-      if (setWait > 0) { let half = setHalf()
-        for (const c of wa.cast) { const f = c.who === 'mum' || c.who === 'elder' ? named.get(c.who) : null; if (f && troupe?.coming(f)) half = true }
-        setWait -= dt; setCalm = half ? 0 : setCalm + 1; if (setCalm > 5) setWait = 0
+      // and whoever has a face of their own is not shown in another's while theirs is on its way (his mate was one boy in the film and another in the goal, 26.12.2026)
+      if (af.act !== setOf) { setOf = af.act; setWait = 4; setHim = 6; setCalm = 0; if (troupe && lookRows.length) for (const c of wa.cast) { const f = named.get(c.who), row = f && lookOf(c.who); if (f && row) troupe.wear(f, row) } } // (asked for here: the street may not have asked for him yet)
+      if (setWait > 0) { let half = setHalf() || !!troupe?.coming(hero) // (he too: he stood at the gate in one shirt with his arms out, and played in another, 26.12.2026)
+        for (const c of wa.cast) { const f = c.who.startsWith('row:') ? null : named.get(c.who); if (f && troupe?.coming(f)) half = true }
+        setWait -= dt; if (setWait <= 0 && setHim > 0 && troupe?.coming(hero)) { setHim -= dt; setWait = 0.01 } /* he is on every frame of it: up to ten seconds for him */ setCalm = half ? 0 : setCalm + 1; if (setCalm > 5) setWait = 0
         if (af.hold) af.hold.on = half && setWait > 0
         if (half) { hero.visible = false; for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) f.visible = false } } }
       // what they hold goes into the hands as they are now (after the pose)
@@ -2384,7 +2426,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       SF.subVectors(key.target.position, key.position).normalize(); SR.crossVectors(SF, UPV).normalize(); SU.crossVectors(SR, SF)
       const c = key.target.position, r = c.dot(SR), u = c.dot(SU), dr = Math.round(r / texel) * texel - r, du = Math.round(u / texel) * texel - u
       SD.copy(SR).multiplyScalar(dr).addScaledVector(SU, du); key.position.add(SD); key.target.position.add(SD) }
-    if (day) { const k = Math.min(1, day.light.lit); rim.intensity = 2 + 4 * k; fill.intensity = 1 + 2 * k }
+    // (said anew every frame, whatever the street has: an act raises them below, and once they went on rising until a red burned orange, 25.12.2026)
+    { const k = day ? Math.min(1, day.light.lit) : night ? 1 : 0; rim.intensity = 2 + 4 * k; fill.intensity = 1 + 2 * k }
     if (realCity) {
       // Soft bounce and rim follow the actor's floor, including steps and raised rooms.
       const evening = day ? Math.min(1, day.light.lit) : night ? 1 : 0
@@ -2397,6 +2440,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     } else {
       rim.position.set(lx + 1.4, ly + 2.2, lz - 1.2); fill.position.set(lx - 1.2, ly + 1.8, lz + 1.6)
     }
+    // in an act the light that follows him is a glow round him, not a lamp a hand away from whoever stands on the next step (a woman of the end burned white, 25.12.2026)
+    if (af) { const up = rim.position.y; rim.position.y = up + 1.5; fill.position.y += 1.3; rim.intensity *= 1.7; fill.intensity *= 1.7 }
     if (lampLights.length) { const near = lampZ.filter(z => z < sim.z + 30).slice(0, lampLights.length / 2 + 1); lampLights.forEach((l, k) => { const z = near[Math.floor(k / 2)] ?? -9999; l.position.set((k % 2 ? 1 : -1) * (level.half - 0.2), 6, z) }) }
     towers.forEach((h, i) => h.scale.setScalar(70 + Math.sin(t * 0.7 + i) * 3))
     if (rain) { const a = rain.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * (spec.weather === 'cold' ? 2 : 14); if (y < 0) y += 20; a.setY(i, y) } a.needsUpdate = true; rain.position.set(sim.x, 0, sim.z) }
@@ -2457,7 +2502,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
             rayCaster.far = Infinity } } }
     } else if (af && arena) {
       // the act's framing: the lens glides there from wherever it was (nothing loads), then holds on the act
-      const c = arena.cam(af), k = Math.min(1, dt * c.rate)
+      // the last picture: whoever it is about has his whole face in it, over the card, whatever his height (project.ts → keepFace)
+      let seen = af
+      if (af.last) { const heads: Head3[] = [], floorY = arena.up(af), at = (p: THREE.Vector3) => ({...toLocal(af.anchor, p), y: p.y - floorY})
+        for (const a of [{who: 'hero', face: af.hero.face}, ...af.cast]) { const f = a.who === 'hero' ? hero : named.get(a.who); if (!f?.visible || !humanPoint(f, 'crown', headP)) continue
+          const crown = at(headP); if (!humanPoint(f, 'head', headP)) continue; headP.y -= 0.02
+          const chin = at(headP); heads.push({crown, chin, he: a.who === 'hero', own: OWN_FACE.test(a.who), faces: Math.sin(-a.face) * (af.cam.at.u - chin.u) + Math.cos(a.face) * (af.cam.at.v - chin.v) > 0}) }
+        const w = keepFace(af.cam, cam.aspect, heads); if (!faceBy) faceBy = w; else { const q = Math.min(1, dt * 2.5); faceBy = {dx: faceBy.dx + (w.dx - faceBy.dx) * q, dy: faceBy.dy + (w.dy - faceBy.dy) * q, k: faceBy.k + (w.k - faceBy.k) * q} }
+        seen = {...af, cam: lensTurned(af.cam, cam.aspect, faceBy)} } else faceBy = null
+      const c = arena.cam(seen), k = Math.min(1, dt * c.rate)
       // the end stands out past the city: cut to it, not flown to
       // (and a film's cut is a cut: the first picture after one is there at once)
       const shotNow = c.rate >= 500, turned = shotNow !== filmed, here = {pos: plainP(c.pos), look: plainP(c.look), fov: c.fov}
@@ -2884,7 +2937,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if ((vt?.punch ?? '') !== punchKey) { punchKey = vt?.punch ?? ''; if (punchKey && !reduced) punch = 1 }
       if (punch > 0.004) { cam.fov *= 1 - 0.045 * punch * talkK; cam.rotateZ(0.012 * punch * talkK * Math.sin(punch * 9)); punch *= Math.exp(-dtReal * 9) }
       const darkNow = day ? day.dark : night
-      talkLight.intensity = talkK * (darkNow ? (troupe ? 11 : 7) : 2)
+      talkLight.intensity = talkK * (darkNow ? (troupe ? /* at 11 a club's red burned to orange on a night street (25.12.2026) */ 6.5 : 7) : 2)
+      // the yard after dark: the lamp over the goal lights whoever keeps it (he stood there as a shape, 25.12.2026)
+      talkLight.distance = 6
+      if (af?.scene.k === 'kick' && darkNow) { const g = af.scene.posts?.[0]?.v ?? af.scene.wall?.v ?? 6, p = toWorld(af.anchor, {u: 0.7, v: g - 2.2}); talkLight.position.set(p.x, 3, p.z); talkLight.distance = 8; talkLight.intensity = 16 }
       // faces in a conversation: a soft warm key from the lens's side and a cool rim from behind, so skin is never flat or grey
       if (troupe && talkFace) { const bx = talkFace.x - cam.position.x, bz = talkFace.z - cam.position.z, bl = Math.hypot(bx, bz) || 1; rimLight.position.set(talkFace.x + bx / bl * 1.1, talkFace.y + 0.55, talkFace.z + bz / bl * 1.1) }
       rimLight.intensity = troupe ? talkK * (darkNow ? 9 : 3) : 0
@@ -3074,7 +3130,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     })
   })
 
-  const vp = new THREE.Vector3()
+  const vp = new THREE.Vector3(), hp1 = new THREE.Vector3(), hp2 = new THREE.Vector3()
+  function handsAt() {
+    const out: {who: string; side: 'l' | 'r'; x: number; y: number; r: number}[] = []
+    for (const [who, f] of [['hero', hero] as const, ...named]) if (f.visible) for (const side of ['l', 'r'] as const) {
+      if (!humanGrip(f, side, hp1, hp2)) continue
+      const at = project(hp1.x, hp1.y, hp1.z), d = hp1.distanceTo(cam.position)
+      if (at.visible) out.push({who, side, x: at.x, y: at.y, r: 0.2 * renderer.domElement.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * Math.max(0.3, d))})
+    }
+    return out
+  }
   function voiceAt(who: string) {
     const f = who === 'hero' ? hero : hoodDress?.figure(who); if (!f || !f.visible) return null
     if (!humanPoint(f, 'head', vp)) { const tall = (f.userData as {tall?: number}).tall ?? (f.scale.y || 1); f.getWorldPosition(vp); vp.y += who === 'hero' ? (child ? 1.1 : 1.5) : 1.5 * tall }
@@ -3131,16 +3196,20 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const MOTHER = CAST_WEAR.rachel!, BARRY = CAST_WEAR.barry!
   /** his mother's one look, at home, in the street and in every scene (hood/looks.ts isMother) */
   const motherLook = () => lookFor(lookRows, {role: 'mother', club: spec.skin, decade: decadeNow()})
+  /** THE look of a person now, by who he is: the one place the street, a film and every mini-game take it from, so whatever is
+   *  mended on a person is mended in all of them at once (rule life-games-one-cast). Undefined: he is nobody of ours */
+  const lookOf = (id: string): LookRow | null | undefined => {
+    if(isMother(id))return motherLook()
+    if(id==='elder')return storyLook(id,heroAge,spec.skin,lookRows)
+    if(id==='her')return lookRows.find(r=>r.id==='hta-neighbour')??null
+    const role=ROLE_OF[id]
+    if(!role)return storyLook(id,heroAge,spec.skin,lookRows) ?? undefined
+    if(id==='neighbour')return neighbourBody(streetYear()).female ? lookRows.find(r=>r.id==='hta-neighbour')??null : storyLook('ilan',heroAge,spec.skin,lookRows)
+    return storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()})))
+  }
   const dressPeople = () => {
     if(!troupe || !level.hood || !lookRows.length)return
-    for(const [id,f] of order()){
-      const role=ROLE_OF[id]
-      if(!role)continue
-      if(id==='neighbour'){troupe.wear(f,neighbourBody(streetYear()).female ? lookRows.find(r=>r.id==='hta-neighbour')??null : storyLook('ilan',heroAge,spec.skin,lookRows));continue}
-      if(isMother(id)){troupe.wear(f,motherLook());continue}
-      const row=inDecade(lookFor(lookRows, {role, club: spec.skin, decade: decadeNow()}))
-      troupe.wear(f,storyLook(id,heroAge,spec.skin,lookRows) ?? (id==='mate' && heroAge>=13 ? null : row))
-    }
+    for(const [id,f] of order()){const row=lookOf(id);if(row!==undefined)troupe.wear(f,row)}
   }
   // the player's own look and the first to speak to him (Dad) hold the boot card up to HERO_CAP_MS; nobody opens on the
   // code-built figure unless the files truly failed (owner, 22.12.2026); the rest come in behind the card's usual cap
@@ -3459,9 +3528,32 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     } catch { return null } finally { for (const g of gone) g.visible = true; if (alone) { scene.background = sky; renderer.toneMappingExposure = bright }
       hero.visible = was.shown; cam.position.copy(was.p); cam.quaternion.copy(was.q); cam.fov = was.fov; cam.near = was.near; cam.updateProjectionMatrix(); cam.updateMatrixWorld() }
   }
-  return {heroPhoto, dress, actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, steerYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const p = pets?.now(); return p ? {x: p.dog.x, z: p.dog.z, mode: p.dog.mode, asks: p.dog.act === 'wait', cat: {x: p.cat.x, z: p.cat.z, up: p.cat.up}} : null },
+  /** the supporters of a flat game (hood/acts/people.ts), made the first time an act asks: plain clothes of nobody's colour, the top takes the scene's */
+  const paperFolk = new Map<string, THREE.Group>()
+  const paperBody = (who: import('../hood/acts/people').StillWho): THREE.Object3D | null => {
+    if (who === 'me') return hero
+    if (who === 'dad') return named.get('dad') ?? null
+    const had = paperFolk.get(who); if (had || !troupe) return had ?? null
+    const F = PAPER_FOLK[who], cast = castFor(F.is), neutral = '#59626d'
+    const outfit: Outfit = {id: `paper-${who}`, key: `paper-${who}`, top: {cut: F.cut, a: neutral, b: '#efe8da', c: '#efe8da', long: F.long}, kit: null, bottom: {cut: F.legs ?? 'jeans', a: F.pants, b: F.pants}, shoes: null, pieces: F.cap ? [{id: 'cap', a: skin.p, b: '#efe8da'}] : [], hat: !!F.cap, scarf: !!F.scarf}
+    const f = sceneFig(`paper:${who}`, cast, {top: neutral, pants: F.pants, skin: SKIN_TONES[F.tone % SKIN_TONES.length], hair: F.is.grey ? BARRY.hair : HAIR[F.hair % HAIR.length], height: F.height, child: F.is.child, scarf: F.scarf ? scarfOf : null, pack: false, noBlob: true, rank: 1, seed: F.seed, wear: {beard: F.beard, glasses: F.glasses, hair2: F.hair2}, drop: ['Acc_beanie', 'Acc_cap_flat', ...(F.glasses ? [] : ['Acc_glasses_round'])], outfit},
+      () => figOf({kit: false, top: neutral, longSleeves: F.long, pants: F.pants, hair: HAIR[F.hair % HAIR.length], hairStyle: 'short', skinTone: SKIN_TONES[F.tone % SKIN_TONES.length]}))
+    f.visible = false; scene.add(f); paperFolk.set(who, f); return f
+  }
+  // nobody is photographed on the small copy of his picture that a far man stands with (look/stream.ts): his own is asked for first, for a moment at the most
+  const askedAt = new WeakMap<THREE.Object3D, number>()
+  const soft = (f: THREE.Object3D): boolean => {
+    const t0 = askedAt.get(f) ?? performance.now(); askedAt.set(f, t0); if (performance.now() - t0 > 4000) return false
+    let wait = false; const ts: THREE.Texture[] = []; f.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; for (const x of Array.isArray(m) ? m : m ? [m] : []) texOf(x, ts) })
+    for (const t of new Set(ts)) { upload(t); if (!stream.sharp(t, 1024)) wait = true }
+    return wait
+  }
+  const photographer = troupe && level.hood ? createStills({renderer, scene, hemi, key, body: paperBody, coming: f => troupe!.coming(f) || soft(f), choose: c => troupe!.update(c.position, null, undefined, c), send: f => { if (picCap) sendUnder(f, uploaded, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } }) }}) : null
+  if (photographer) keep(photographer)
+  const stills = (asks: readonly import('../hood/acts/people').StillAsk[], fine = false) => photographer && !resting ? photographer.shoot(asks, fine) : []
+  return {heroPhoto, stills, dress, actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, steerYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const p = pets?.now(); return p ? {x: p.dog.x, z: p.dog.z, mode: p.dog.mode, asks: p.dog.act === 'wait', cat: {x: p.cat.x, z: p.cat.z, up: p.cat.up}} : null },
     petPlay: what => { pets?.play(what, {x: hero.position.x, z: hero.position.z, face: what === 'kick' ? viewYaw() : hero.rotation.y}); petAct = {what, t: 0} },
-    ray: (nx, ny) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize(); return {o: [cam.position.x, cam.position.y, cam.position.z], d: [v.x, v.y, v.z]} }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, leaveBike: () => { parked = false; mountK = 0; fastK = 0; riding = false; bikeOff.x = 0; bikeOff.z = 0 }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+    ray: (nx, ny) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize(); return {o: [cam.position.x, cam.position.y, cam.position.z], d: [v.x, v.y, v.z]} }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, handsAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, leaveBike: () => { parked = false; mountK = 0; fastK = 0; riding = false; bikeOff.x = 0; bikeOff.z = 0 }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }

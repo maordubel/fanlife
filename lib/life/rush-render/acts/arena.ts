@@ -16,15 +16,15 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {ArenaActor, ArenaFrame, ArenaPose, CarryScene, ChantScene, KickScene, L3, RopeScene, FriskScene, RunScene, SprayScene} from '@/lib/life/hood/acts3d/types'
 import {toWorld} from '@/lib/life/hood/acts3d'
+import {changes} from '@/lib/life/hood/acts3d/handed'
 import type {Pose} from '../figure'
 import {busOf} from '../look/fleetCars'
 import {loadModel, studioMaterial, type Raw} from '../look/field'
-import {loadProp, type PropId} from '../look/props'
 import {GATE_V} from '@/lib/life/hood/acts3d/frisk'
 import {normalFromHeight} from '../surfaces'
 import {createFilm, GAIN, part, TOWN, type Finish} from './film'
 import {createEnd, END, loadSet, painted} from './set'
-import {createUltras, isUltra} from './ultras'
+import {createUltras, isUltra, type Grip} from './ultras'
 import {atTheEnd, createMatchday, isMatchday} from './matchday'
 import {createHands, FAR_END, isHands} from './hands'
 import {createClose, isClose} from './close'
@@ -39,13 +39,15 @@ export type Arena = {
   /** one frame of the act (null: no act; the props go) */
   update(f: ArenaFrame | null, dt: number, warmed: boolean): void
   /** the camera's place and aim in the world, for this frame */
+  /** how high the act's own floor stands in the world */
+  up(f: ArenaFrame): number
   cam(f: ArenaFrame): {pos: THREE.Vector3; look: THREE.Vector3; fov: number; rate: number}
   /** the bodies in the world: where, which way, and the pose for `figure.pose` */
   actors(f: ArenaFrame): {hero: WorldActor; cast: (WorldActor & {who: string})[]}
   /** the act's own ground under his feet (the yard's slab), or null: the street's */
   floor(f: ArenaFrame): number | null
   /** after the bodies are posed: the flare, the ropes and the drum's stick go into the hands that hold them (`grip` reads a palm) */
-  hold(f: ArenaFrame, grip: (who: string, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3) => boolean): void
+  hold(f: ArenaFrame, grip: Grip): void
   /** the act is being asked of him (story/call.ts): its set and its crowd are fetched while he answers; resolves with what is then to be warmed */
   soon(k: ArenaFrame['scene']['k']): Promise<THREE.Object3D | null>
   dispose(): void
@@ -77,7 +79,9 @@ function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => voi
 /** a seeded wobble for hand-drawn chalk (the same stroke every time) */
 const UP = new THREE.Vector3(0, 1, 0), palmA = new THREE.Vector3(), palmB = new THREE.Vector3(), axisA = new THREE.Vector3(), axisB = new THREE.Vector3()
 /** a rope from the cloth to his hands: four lengths that sag, one between his fists, two that hang */
-const ROPE_SEG = 7
+const ROPE_SEG = 9
+/** the bricks he paints on */
+const WALL_GREY = '#878a90'
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) - 0.5 }
 /** a local point in the props' group (the group carries the anchor's turn: x is −u) */
 const at = (o: THREE.Object3D, p: L3, dy = 0) => o.position.set(-p.u, p.y + dy, p.v)
@@ -245,15 +249,6 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /** what has to be read at dusk (a post, a thing in his way) gives back a little of its own colour */
   const lift1 = (m: THREE.Material): THREE.Material => { const x = m as THREE.MeshStandardMaterial; if (x.isMeshStandardMaterial) { x.emissive.set(INK.glow); x.emissiveMap = x.map; x.emissiveIntensity = x.map ? 0.07 : 0; x.needsUpdate = true } return m }
   const put1 = (path: string, then: (g: THREE.BufferGeometry, m: THREE.Material, raw: Raw) => void, second?: string) => loadModel(path).then(raw => { if (raw?.source) then(near(raw), wear(raw, second), raw) })
-  /** a room's piece as one shape (its parts share a picture) */
-  const put2 = (id: PropId, pick: RegExp | null, then: (g: THREE.BufferGeometry, m: THREE.Material) => void) => void loadProp(id).then(p => { if (!p) return
-    p.updateMatrixWorld(true); const all: THREE.BufferGeometry[] = []; let m: THREE.Material | null = null
-    p.traverse(x => { const k = x as THREE.Mesh; if (!k.isMesh || (pick && !pick.test(k.name + ' ' + (k.parent?.name ?? '')))) return; const g = new THREE.BufferGeometry(), v = new THREE.Vector4()
-      for (const a of ['position', 'normal', 'uv'] as const) { const src = k.geometry.getAttribute(a) as THREE.BufferAttribute, w = a === 'uv' ? 2 : 3, out = new Float32Array(src.count * w); for (let i = 0; i < src.count; i++) { v.fromBufferAttribute(src, i); out[i * w] = v.x; out[i * w + 1] = v.y; if (w > 2) out[i * w + 2] = v.z } g.setAttribute(a, new THREE.BufferAttribute(out, w)) }
-      g.setIndex(k.geometry.index ? Array.from(k.geometry.index.array) : null); g.applyMatrix4(k.matrixWorld); all.push(g); m ??= k.material as THREE.Material })
-    const g = all.length ? mergeGeometries(all) : null; if (g && m) then(keep(g), m) }, () => {})
-  /** a shape brought to one metre each way about its middle (the crates are placed by their size) */
-  const unit = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); const b = g.boundingBox!, c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); g.translate(-c.x, -c.y, -c.z); g.scale(1 / z.x, 1 / z.y, 1 / z.z); return g }
   // the ultras' four (ultras.ts): the alleys, the convoy, the walk, the hotel
   const ultras = createUltras({keep, root, lite: o.lite, year: o.year, cA, cB, accent, strong, bright, chalk: INK.chalk, film, basic, soft, pool, blob, ring: ringTex, model: (path, then, second) => put1(path, (g, m, raw) => then(g, lift1(m), raw), second)})
   const {bench} = ultras
@@ -300,7 +295,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       void loadSet('court').then(g => { const x = g && painted(g, {...TOWN, track: '#908c87', line: INK.chalk}, GAIN.evening); if (!x) return; slab = mk(keep(x), film.stone, 'acts3d-slab', kick); slab.position.y = -0.18; court.visible = false })
     }
     if (k === 'run') {
-      put1('street/bin-old', (g, m) => { things.bin.geometry = g; things.bin.material = lift1(m) }); put1('street/bench-old', (g, m) => { things.bench.geometry = g; things.bench.material = lift1(m) }); put1('street/crates-fruit', (g, m) => { things.pram.geometry = g; things.pram.material = lift1(m) })
+      put1('street/bin-old', (g, m) => { things.bin.geometry = g; things.bin.material = lift1(m) }); /* a scooter left across the lane: four park benches stood in the middle of a road (26.12.2026) */ put1('street/scooter', (g, m) => { things.bench.geometry = keep(g.clone().rotateY(Math.PI / 2 - 0.25)); things.bench.material = lift1(m) }); put1('street/crates-fruit', (g, m) => { things.pram.geometry = g; things.pram.material = lift1(m) })
       put1('street/bus-stop-old', (g, m) => { stop.geometry = g; stop.material = m; realStop = true })
       const b = busOf(o.year()); if (b) put1('vehicles/' + b.id, (g, m) => { bus.geometry = g; bus.material = m; realBus = true; trim.visible = false }, INK.chalk)
     }
@@ -310,12 +305,15 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       put1('vehicles/vw-bus', (g, m) => { van.geometry = g; van.material = m; van.visible = true }, INK.chalk)
     }
     if (k === 'carry') {
-      put2('crate-wood', null, (g, m) => { unit(g); lift1(m); for (const x of [crates, fallen]) { x.geometry = g; x.material = m } })
-      put1('street/set-market', (g, m) => { stall.geometry = g; stall.material = m; realStall = true })
+      // (our own stall, the one of the market games: the bought one's melons were crumpled paper, and its trunk with buckles took the place of the shirts' crate in the middle of the walk, 25.12.2026)
+      void loadSet('stall').then(g => { const x = g && painted(g, TOWN, GAIN.evening); if (x) { stall.geometry = keep(x); stall.material = mPaint; realStall = true } })
     }
   }
 
   let lastAct = '', lastFallen = 0, fallenAt: {u: number; v: number; r: number}[] = [], groundY = 0, parked = true
+  /** how far under (or over) the act's own floor the street is at a spot of the run: asked once for each thing that stands there */
+  let under: (u: number, v: number) => number = () => 0; const lowAt = new Map<string, number>()
+  const footOf = (u: number, v: number) => { const k = `${u.toFixed(1)}:${v.toFixed(1)}`; let y = lowAt.get(k); if (y === undefined) lowAt.set(k, y = under(u, v) - groundY); return y }
 
   /* ─── the kinds ─── */
   const net = film.net(14, 8), gNet = net.geometry, netRest = Float32Array.from(gNet.attributes.position!.array as ArrayLike<number>); let netStill = true; kick.add(net)
@@ -330,10 +328,10 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const court = mk(gFlat, basic({map: lines, opacity: 0.62}), 'acts3d-court', kick)
   court.position.set(0, 0.006, 3.8); court.rotation.y = Math.PI; court.scale.set(10, 1, 10)
 
-  const drawWall = (w: {v: number; w: number; h: number} | null) => {
+  const drawWall = (w: {v: number; w: number; h: number} | null, paint?: string) => {
     wall.visible = !!w; if (foot) foot.visible = !!w; if (!w) return
-    const of = `${w.w}x${w.h}`
-    if (walled !== of) { walled = of; let g = WALLS.get(of); if (!g) WALLS.set(of, g = film.wall(w.w, w.h)); wall.geometry = g; if (foot) { root.remove(foot); foot.geometry.dispose() } foot = film.contact([{x0: -w.w / 2, x1: w.w / 2, z0: -0.04, z1: 0.36}], 0.012, root, {reach: 0.34, k: 0.6}) }
+    const of = `${w.w}x${w.h}${paint ?? ''}`
+    if (walled !== of) { walled = of; let g = WALLS.get(of); if (!g) WALLS.set(of, g = film.wall(w.w, w.h, paint)); wall.geometry = g; if (foot) { root.remove(foot); foot.geometry.dispose() } foot = film.contact([{x0: -w.w / 2, x1: w.w / 2, z0: -0.04, z1: 0.36}], 0.012, root, {reach: 0.34, k: 0.6}) }
     wall.position.set(0, 0, w.v); foot?.position.set(0, 0, w.v)
   }
   function drawKick(s: KickScene, f: ArenaFrame) {
@@ -353,29 +351,31 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     // after dark the wall he plays at has its lamp: on the bricks and on the ground the ball runs over
     const deep = s.wall?.v ?? s.posts?.[0]!.v ?? 6; bench.more(lampK, {u: 0, y: 0.014, v: deep * 0.55}, [8, 1, deep * 1.5], 0, 0, TOWN.lamp, 0.06); if (s.wall) bench.more(washK, {u: 0, y: s.wall.h * 0.55, v: s.wall.v - 0.03}, [s.wall.w * 1.1, s.wall.h * 1.5, 1], 0, 0, TOWN.lamp, 0.035); bench.sent(aim, lampK, washK)
   }
+  /** the stack stands on his own two hands, wherever they are at his age (it hung in the air over a boy of nine, 25.12.2026),
+   *  and leans, each crate a little more than the one under it */
+  const BOX3: [number, number, number] = [0.42, 0.225, 0.32]; let armful: L3 | null = null
+  function stacked(s: CarryScene, base: L3) {
+    let a = 0, r = 0
+    for (let i = 0; i < s.crates; i++) { a = s.tilt * (1 + 0.12 * i); r = 0.12 + i * 0.227; place(crates, i, {u: base.u + Math.sin(a) * r, y: base.y + Math.cos(a) * r, v: base.v}, BOX3, [0, 0, a]) }
+    // a sleeve in the club's colour got out from under the top lid: it hangs straight whatever the stack does, and says which way is down
+    sleeve.visible = s.crates > 0; sleeve.position.set(-(base.u + Math.sin(a) * r + 0.16), base.y + Math.cos(a) * r + 0.09, base.v - 0.17); sleeve.rotation.set(0.1, 0, s.tilt * 0.35 + s.wind * 0.25)
+  }
   function drawCarry(s: CarryScene) {
     drawWall(null)
-    // the stack in his hands, leaning (each crate a little more than the one under it)
-    for (let i = 0; i < s.crates; i++) {
-      const a = s.tilt * (1 + 0.12 * i), r = 0.17 + i * 0.302
-      place(crates, i, {u: s.hands.u + Math.sin(a) * r, y: s.hands.y + Math.cos(a) * r, v: s.hands.v}, [0.52, 0.3, 0.4], [0, 0, a])
-    }
-    done(crates, s.crates)
-    // a sleeve in the club's colour got out from under the top lid: it hangs straight whatever the stack does, and says which way is down
-    { const i = s.crates - 1, a = s.tilt * (1 + 0.12 * i), r = 0.17 + i * 0.302; sleeve.visible = i >= 0; sleeve.position.set(-(s.hands.u + Math.sin(a) * r + 0.2), s.hands.y + Math.cos(a) * r + 0.13, s.hands.v - 0.21); sleeve.rotation.set(0.1, 0, s.tilt * 0.35 + s.wind * 0.25) }
+    stacked(s, armful ?? {u: s.hands.u, y: s.hands.y - 0.2, v: s.hands.v}); done(crates, s.crates)
     if (s.dropped > lastFallen) { for (let k = lastFallen; k < s.dropped; k++) fallenAt.push({u: Math.sign(s.tilt || 1) * (0.8 + 0.2 * k), v: s.hands.v + 0.3, r: 0.6 + k}); lastFallen = s.dropped }
-    fallenAt.forEach((c, i) => place(fallen, i, {u: c.u, y: 0.2, v: c.v}, [0.52, 0.3, 0.4], [0.3, c.r, 1.2]))
+    fallenAt.forEach((c, i) => place(fallen, i, {u: c.u, y: 0.17, v: c.v}, BOX3, [0.3, c.r, 1.2]))
     done(fallen, fallenAt.length)
     bench.clear(underC); for (const c of fallenAt) bench.more(underC, {u: c.u, y: 0.014, v: c.v}, [0.72, 1, 0.66], c.r); for (const k of s.kerbs) bench.more(underC, {u: 0, y: 0.013, v: k}, [7.6, 1, 0.62]); bench.more(underC, {u: 0.9, y: 0.014, v: s.finish + 1.6}, [3, 1, 2.2]); bench.sent(underC)
     s.kerbs.forEach((k, i) => place(bumps, i, {u: 0, y: 0.015, v: k}, [1, 1, 1])); done(bumps, s.kerbs.length)
     const w = s.puddles[0]; puddle.visible = !!w; if (w) { puddle.position.set(0.1, 0.01, w.v + w.len / 2); puddle.scale.set(2.3, 1, w.len * 1.2) }
-    if (realStall) { stall.scale.setScalar(1); stall.position.set(-0.9, 0, s.finish + 1.6); stall.rotation.y = Math.PI } else { stall.scale.set(1.5, 0.85, 0.8); stall.position.set(-1.1, 0.42, s.finish + 0.9) }
+    if (realStall) { stall.scale.setScalar(1); stall.position.set(0.9, 0, s.finish + 3.1); stall.rotation.y = Math.PI / 2 } else { stall.scale.set(1.5, 0.85, 0.8); stall.position.set(-1.1, 0.42, s.finish + 0.9) }
     line.position.set(0, 0.015, s.finish); line.scale.set(2.6, 1, 0.22)
   }
   function drawRun(s: RunScene, f: ArenaFrame) {
     drawWall(null)
     const n = {bin: 0, bench: 0, pram: 0}; bench.clear(underR); if (s.bus) bench.more(underR, {u: s.bus.u, y: 0.012, v: s.bus.v - 5}, [3.3, 1, 11.4])
-    for (const o of s.obstacles) { if (n[o.kind] >= 16) continue; bench.more(underR, {u: o.at.u, y: 0.015, v: o.at.v}, o.kind === 'bin' ? 0.85 : o.kind === 'bench' ? [1.6, 1, 0.8] : [0.9, 1, 1.2]); place(things[o.kind], n[o.kind]++, {u: o.at.u, y: o.hit ? 0.28 : 0, v: o.at.v}, [1, 1, 1], o.hit ? [0, 0.6, 1.4] : [0, wob(o.at.v) * 0.5, 0]) }
+    for (const o of s.obstacles) { if (n[o.kind] >= 16) continue; const foot = footOf(o.at.u, o.at.v); bench.more(underR, {u: o.at.u, y: foot + 0.015, v: o.at.v}, o.kind === 'bin' ? 0.85 : o.kind === 'bench' ? [1.6, 1, 0.8] : [0.9, 1, 1.2]); place(things[o.kind], n[o.kind]++, {u: o.at.u, y: foot + (o.hit ? 0.28 : 0), v: o.at.v}, [1, 1, 1], o.hit ? [0, 0.6, 1.4] : [0, wob(o.at.v) * 0.5, 0]) }
     bench.sent(underR); done(things.bin, n.bin); done(things.bench, n.bench); done(things.pram, n.pram)
     // the alleys: chalk arrows up the quick line, glowing while it is open
     let a = 0
@@ -400,7 +400,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   function strand(i: number, up: THREE.Vector3, low: THREE.Vector3, sag: number) {
     const n = i * ROPE_SEG, top = tops[i]!; from.copy(top)
     for (let j = 1; j <= 4; j++) { const k = j / 4; to.lerpVectors(top, up, k); to.y -= sag * 4 * k * (1 - k); ropes.lay(n + j - 1, from, to); from.copy(to) }
-    ropes.lay(n + 4, up, low); ropes.lay(n + 5, low, to.set(low.x + 0.02, Math.max(0.16, low.y - 0.4), low.z - 0.02)); from.copy(to); ropes.lay(n + 6, from, to.set(low.x + 0.05, Math.max(0.1, low.y - 0.8), low.z - 0.08))
+    ropes.lay(n + 4, up, low); from.copy(low)
+    // the loose end is a rope: it falls, swings a little, and what is too long lies on the ground (two straight sticks hung from a fist, 26.12.2026)
+    for (const [j, x, y, z] of [[5, 0.02, 0.36, -0.03], [6, -0.015, 0.74, 0.0], [7, 0.03, low.y - 0.02, -0.05], [8, 0.2, low.y - 0.018, -0.2]] as const) { to.set(low.x + x, Math.max(0.02, low.y - y), low.z + z); ropes.lay(n + j, from, to); from.copy(to) }
   }
   function drawRope(s: RopeScene, f: ArenaFrame) {
     drawWall(null)
@@ -438,7 +440,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     end.update({lift: s.lift, roar: s.roar, wait: s.wait, dim: s.call, drum: s.drum, showDrum: !s.row, t: f.t, still: f.still, ...(s.row ? {clear: [{x: -f.hero.at.u, z: f.hero.at.v}, ...f.cast.map(c => ({x: -c.at.u, z: c.at.v}))]} : {})})
   }
   function drawSpray(s: SprayScene) {
-    drawWall(s.wall)
+    // grey bricks: a club's red and its white are both read on them (on red ones the red was lost, and the street's lamps made them orange, 26.12.2026)
+    drawWall(s.wall, WALL_GREY)
     if (s.canvas !== pieceOf) { pieceTex?.dispose(); pieceOf = s.canvas; pieceTex = s.canvas ? new THREE.CanvasTexture(s.canvas) : null; if (pieceTex) pieceTex.colorSpace = THREE.SRGBColorSpace; mPiece.map = pieceTex; mPiece.needsUpdate = true }
     // the paint is uploaded every other picture (a phone's budget), every picture while the can hisses
     if (pieceTex && (s.hiss || ++pieceTick % 2 === 0)) pieceTex.needsUpdate = true
@@ -474,11 +477,13 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const inRoom = (k: string) => isUltra(k) || isMatchday(k) || isHands(k) || isClose(k) || isLast(k) || isYard(k) || isRoof(k) || isPlug(k)
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
   const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0)
-  const worldPose = (p: ArenaPose, f: ArenaFrame): Pose => {
+  /** whose hands have changed places in this act (handed.ts): what is held goes along */
+  const other = new Set<string>(), OTHER = {l: 'r', r: 'l', wl: 'wr', wr: 'wl', kl: 'kr', kr: 'kl', h: 'h'} as const
+  const worldPose = (p: ArenaPose, f: ArenaFrame, turned: boolean): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
-    return {speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), reach: reach(p.reachR), reachL: reach(p.reachL), gaze: true}
+    return {palm: true, speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), ...(p.flat ? {flat: turned && p.flat !== true && p.flat !== 'under' ? (p.flat === 'r' ? 'l' as const : 'r' as const) : p.flat} : {}), ...(p.joins ? {joins: turned ? {...p.joins, hand: p.joins.hand === 'r' ? 'l' as const : 'r' as const} : p.joins} : {}), reach: reach(turned ? p.reachL : p.reachR), reachL: reach(turned ? p.reachR : p.reachL), gaze: true, ...(f.last ? {awake: true} : {})}
   }
-  const worldActor = (a: ArenaActor, f: ArenaFrame): WorldActor => { const w = toWorld(f.anchor, a.at); return {x: w.x, z: w.z, y: a.at.y + (inRoom(f.scene.k) ? deckOf(f.scene.k) : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
+  const worldActor = (a: ArenaActor, f: ArenaFrame, who = 'hero'): WorldActor => { const w = toWorld(f.anchor, a.at), turned = changes(a, other.has(who)); if (turned) other.add(who); else other.delete(who); return {x: w.x, z: w.z, y: a.at.y + (inRoom(f.scene.k) ? deckOf(f.scene.k) : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f, turned), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
     soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : isMatchday(k) ? matchday.come(k).then(() => matchday.groups[k]) : isHands(k) ? handsOf.come(k).then(() => handsOf.groups[k]) : isClose(k) ? closeTo.come(k).then(() => closeTo.groups[k]) : isLast(k) ? lastOf.come(k).then(() => lastOf.groups[k]) : isPlug(k) ? plugs.come(k).then(() => plugs.groups[k]) : isYard(k) ? yardOf.come(k).then(() => yardOf.groups[k]) : isRoof(k) ? Promise.resolve(storm.groups.roof) : Promise.resolve(null) },
@@ -490,7 +495,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       }
       if (parked || f.act + f.anchor.x + f.anchor.z !== lastAct) {
         parked = false; lastAct = f.act + f.anchor.x + f.anchor.z; lastFallen = 0; fallenAt = []
-        groundY = o.ground(f.anchor.x, f.anchor.z)
+        // a road's height is the road's, not that of the kerb he set out from: a scooter and the bins hung a hand's width over the asphalt (26.12.2026)
+        const c = Math.cos(f.anchor.yaw), n = Math.sin(f.anchor.yaw); under = (u, v) => o.ground(f.anchor.x - u * c + v * n, f.anchor.z + u * n + v * c); lowAt.clear()
+        groundY = f.scene.k === 'run' ? [6, 14, 24, 36, 50].map(v => under(0, v)).sort((a, b) => a - b)[2]! : o.ground(f.anchor.x, f.anchor.z)
         root.position.set(f.anchor.x, 0, f.anchor.z); root.rotation.set(0, f.anchor.yaw, 0)
       }
       root.visible = true; need(f.scene.k); root.position.y = lift(f)
@@ -507,8 +514,9 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'frisk': drawFrisk(f.scene, f); break
         default: drawWall(isYard(f.scene.k) ? yardOf.plain(f.scene.k) : null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else if (isYard(f.scene.k)) yardOf.draw(f); else if (isRoof(f.scene.k)) storm.draw(f); else if (isPlug(f.scene.k)) plugs.draw(f); else ultras.draw(f)
       }
-      film.tick(f.t, f.still); drawFx(f)
+      film.tick(f.t, f.still); drawFx(f); if (f.last) film.over()
     },
+    up: f => lift(f),
     cam(f) {
       const p = toWorld(f.anchor, f.cam.at), l = toWorld(f.anchor, f.cam.look), y0 = lift(f)
       const push = !f.still && f.scene.k === "kick" && !f.scene.aim ? Math.min(1, f.scene.trail.length / 10) * Math.max(0, Math.min(1, f.scene.ball.v / 6)) : 0
@@ -516,7 +524,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
     },
     // the step he stands on in the end is his own floor
     floor: f => (isRoof(f.scene.k) ? ROOF_DECK : f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'cab' || f.scene.k === 'ride' || f.scene.k === 'bus' ? DECK : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
-    hold(f, grip) {
+    hold(f, take) {
+      const grip: typeof take = (who, side, at, axis) => take(who, side === 'h' || !other.has(who) ? side : OTHER[side], at, axis)
       if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }
       if (isPlug(f.scene.k)) { plugs.of(f.scene.k).hold?.(f, grip); return }
       if (isMatchday(f.scene.k)) { matchday.hold(f, grip); return }
@@ -528,17 +537,22 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         friskG.updateWorldMatrix(true, false)
         if (axisA.y < 0) axisA.negate()
         // held low, the lit end up and clear of the fist
-        axisB.copy(palmA).add(axisA); L(friskG, palmA); L(friskG, axisB).sub(palmA).normalize()
+        axisB.copy(palmA).add(axisA); L(friskG, palmA); L(friskG, axisB).sub(palmA).normalize(); if (s.flare.lit > 0.02) axisB.lerp(UP, 0.55).normalize()
         stick.quaternion.setFromUnitVectors(UP, axisB); stick.position.copy(palmA).addScaledVector(axisB, 0.075)
-        if (s.flare.lit > 0.02) { palmA.addScaledVector(axisB, 0.29); burn.position.copy(palmA); burn.position.z -= 0.05; core.position.copy(palmA); core.position.z -= 0.07 }
+        if (s.flare.lit > 0.02) { /* the fire is on the end of it, not beside it (25.12.2026) */ stick.geometry.boundingBox ?? stick.geometry.computeBoundingBox(); palmA.addScaledVector(axisB, 0.085 + stick.geometry.boundingBox!.max.y * stick.scale.y); burn.position.copy(palmA); burn.position.z -= 0.05; core.position.copy(palmA); core.position.z -= 0.07 }
       } else if (s.k === 'rope') {
         // each rope comes down from the cloth through both of his fists, and its end hangs from the lower one
         ropeG.updateWorldMatrix(true, false)
         ;['hero', ...f.cast.map(c => c.who)].slice(0, 3).forEach((who, i) => {
+          // two ropes in two hands: his own through his right, the boy's through his left (one rope ran across him from fist to fist, a pipe with two corners, 26.12.2026)
+          if (s.two && i < 2) { if (!grip('hero', i ? 'l' : 'r', palmA, axisA)) return; L(ropeG, palmA); strand(i, palmA, palmB.copy(palmA).setY(palmA.y - 0.09), 0.1); return }
           if (!grip(who, 'l', palmA, axisA) || !grip(who, 'r', palmB, axisB)) return
           L(ropeG, palmA); L(ropeG, palmB); const up = palmA.y >= palmB.y ? palmA : palmB; strand(i, up, up === palmA ? palmB : palmA, 0.16 * (1 - s.pull))
         })
         ropes.done(roped * ROPE_SEG)
+      } else if (s.k === 'carry') {
+        if (!grip('hero', 'l', palmA, axisA) || !grip('hero', 'r', palmB, axisB)) return
+        carry.updateWorldMatrix(true, false); L(carry, palmA); L(carry, palmB); armful = {u: -(palmA.x + palmB.x) / 2, y: (palmA.y + palmB.y) / 2 + 0.005, v: (palmA.z + palmB.z) / 2 + 0.13}; stacked(s, armful); crates.instanceMatrix.needsUpdate = true
       } else if (s.k === 'spray') {
         canG.visible = grip('hero', 'r', palmA, axisA); for (const m of mist) m.visible = canG.visible && s.hiss && !!s.aim; if (!canG.visible) return
         sprayG.updateWorldMatrix(true, false); L(sprayG, palmA); mInk.color.set(s.ink); mMist.color.set(s.ink)
@@ -553,6 +567,6 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       }
     },
     dispose: () => { pieceTex?.dispose(); hisTex?.dispose() },
-    actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f), who: c.who}))} },
+    actors(f) { return {hero: worldActor(f.hero, f), cast: f.cast.map(c => ({...worldActor(c, f, c.who), who: c.who}))} },
   }
 }

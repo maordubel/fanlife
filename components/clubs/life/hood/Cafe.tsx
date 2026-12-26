@@ -14,7 +14,7 @@ import type {MapView} from './cafeMap'
 import {Icon} from './Icons'
 import css from './Cafe.module.css'
 
-type Room = Journal & {things?: HoodThings; club: string; age: number; seed: string; at: CafeThing; reduced?: boolean; face: string | null; cue: (n: string) => void; onAlbum: (() => void) | null; tallies: {quiz: string; paper: string; road: string}; back: () => void}
+type Room = Journal & {/** the club's cloth as its crest has it: flags, cards and the counter (the page's own red is orange on a lit wall) */ dye?: string; things?: HoodThings; club: string; age: number; seed: string; at: CafeThing; reduced?: boolean; face: string | null; cue: (n: string) => void; onAlbum: (() => void) | null; tallies: {quiz: string; paper: string; road: string}; back: () => void}
 const pct = (s: Spot): CSSProperties => ({insetInlineStart: `${s[0]}%`, top: `${s[1]}%`, width: `${s[2]}%`, height: `${s[3]}%`})
 const way = (): 'rtl' | 'ltr' => (screenLang() === 'he' ? 'rtl' : 'ltr')
 const vsOf = (vs: string, h?: string): string => (screenLang() === 'he' && h ? h : clubShown(vs))
@@ -23,11 +23,11 @@ const vsOf = (vs: string, h?: string): string => (screenLang() === 'he' && h ? h
  * THE CAFÉ, from his chair (lib/life/hood/cafe.ts): one picture made in Blender, moved with the finger, everything in it a
  * game he knows. The page writes only what is alive in it: the screen, the slate, the machine, and one name a thing.
  */
-export function CafeRoom({things, club, year = null, age, seed, at, reduced, face, cue, onAlbum, tallies, back, ...journal}: Room) {
+export function CafeRoom({things, club, dye, year = null, age, seed, at, reduced, face, cue, onAlbum, tallies, back, ...journal}: Room) {
   const ref = useRef<HTMLDialogElement>(null), pan = useRef<HTMLDivElement>(null)
   const [deal, again] = useState(0), [on, open] = useState<CafeThing | null>(null), [stop, rest] = useState(stopOf(at)), [taken, sayTaken] = useState(false)
   const table = useMemo(() => tableOf(things, club, year, `cafe-${seed}-${deal}`, age), [things, club, year, seed, deal, age])
-  const era = eraOf(year), src = `/life/cafe/${era}`, colour = things?.wing?.primary ?? 'var(--life-scene-brand-default)', rival = journal.rival ?? w('hood.who.mate')
+  const era = eraOf(year), src = `/life/cafe/${era}`, colour = dye ?? things?.wing?.primary ?? 'var(--life-scene-brand-default)', rival = journal.rival ?? w('hood.who.mate')
   const swipe = useCallback((i: number, smooth: boolean) => { const el = pan.current; if (el) el.scrollTo({left: (STOPS[i]!.at / 100) * el.scrollWidth - el.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto'}) }, [])
   useEffect(() => {
     const d = ref.current!; d.showModal()
@@ -66,7 +66,7 @@ export function CafeRoom({things, club, year = null, age, seed, at, reduced, fac
     <header className={css.top}><button type="button" className={`${css.round} min-h-tap`} aria-label={w('hood.break.close')} onClick={back}><Icon n="close" /></button></header>
     {stop === 2 && line && <p className={css.said} role="status" key={line}>{face && <img src={face} alt=""/>}<span>{line}</span></p>}
     <nav dir="ltr" className={css.dots} aria-label={w('hood.cafe.room')}>{STOPS.map((q, i) => <button type="button" className="min-h-tap" key={i} aria-current={i === stop} aria-label={q.things.map(k => w(`hood.cafe.thing.${k}`)).join(', ')} onClick={() => swipe(i, !reduced)}><i/></button>)}</nav>
-    {round && <RoundDialog {...journal} year={year} colour={things?.wing?.primary} round={round} shelf={things?.shelf ?? {club}} name={things?.wing?.name ?? club} crest={things?.crest ?? null} reduced={reduced} back={done}/>}
+    {round && <RoundDialog {...journal} year={year} colour={dye ?? things?.wing?.primary} round={round} shelf={things?.shelf ?? {club}} name={things?.wing?.name ?? club} crest={things?.crest ?? null} reduced={reduced} back={done}/>}
     {on === 'quiz' && <Buzzer qs={table.asks} seed={hash(`${seed}/${deal}`)} rival={rival} face={face} cue={cue} paid={journal.paid} onWon={ok => won('quiz', ok)} back={done}/>}
     {on === 'paper' && <Cuttings list={table.cuttings} cue={cue} onWon={ok => won('paper', ok)} back={done}/>}
     {on === 'road' && table.home && <RoadBoard roads={table.roads} home={table.home} cue={cue} onWon={ok => won('road', ok)} back={done}/>}

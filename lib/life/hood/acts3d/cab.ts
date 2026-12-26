@@ -10,13 +10,15 @@
  */
 import type {ActCue} from '../acts/acts'
 import type {ActId} from '../story/script/types'
-import {burst, capped, clamp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type ArenaActor, type L3, type Stars} from './types'
+import {burst, capped, clamp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type ArenaActor, type ArenaPose, type L3, type Stars} from './types'
 
 export const ONE_TAXI = 'one-taxi' as unknown as ActId
 export type Seat = 'front' | 'left' | 'mid' | 'right'
 /** who they are to the cab: him, his mate, the long one, the green one, the small one */
 export type Rider = 'hero' | 'mate' | 'long' | 'green' | 'small'
 export type Moan = 'legs' | 'window' | 'him' | 'knee' | null
+/** both hands on the rim of the wheel, a little over its middle, where the car has it (build.py: cab); one of them taps when he has waited enough */
+const atWheel = (s: CabS): Pick<ArenaPose, 'reachR' | 'reachL'> => { const v = 1.42 - s.drove, tap = s.phase === 'load' && s.patience < 0.6 ? 0.03 * Math.max(0, Math.sin(s.t * 9)) : 0; return {reachR: {u: CAB.driver.u - 0.175, y: 1.03 + tap, v}, reachL: {u: CAB.driver.u + 0.175, y: 1.03, v}} }
 /** the cab stands nose to us. Its seats, the kerb where they wait, how near a drop has to be, and the driver's patience */
 export const CAB = {seat: {front: {u: -0.4, v: 1.72}, left: {u: -0.52, v: 2.62}, mid: {u: 0, v: 2.62}, right: {u: 0.52, v: 2.62}} as Readonly<Record<Seat, {u: number; v: number}>>, driver: {u: 0.4, v: 1.72}, sitY: 0.16, kneeY: 0.36, near: 0.52, kerbV: -0.95, limitS: 58, flagAt: {across: {u: 0, v: 2.2}, out: {u: -0.86, v: 1.35}}, lift: 0.95, fare: 14} as const
 const SEATS: readonly Seat[] = ['front', 'left', 'mid', 'right'], BACK: readonly Seat[] = ['left', 'mid', 'right']
@@ -144,7 +146,7 @@ export const CAB_DEF: Act3dDef<CabS> = {
   meter: s => s.patience, plane: () => ({n: {u: 0, y: 1, v: 0}, d: CAB.lift}), score: s => fare(s), clock: () => 23 * 60 + 35,
   scene: s => ({k: 'cab', v: s.v, drove: s.drove, squeeze: s.squeeze, doors: s.phase === 'load' ? 1 : s.phase === 'shut' ? clamp(1 - s.phaseT / 0.42) : 0, flag: s.held?.who === 'flag' ? {k: 'held', at: {...s.held.at}} : {k: s.flag, at: s.flag === 'kerb' ? {u: 0, y: 0.05, v: CAB.kerbV + 0.72} : s.flag === 'across' ? {u: 0, y: 1.02, v: CAB.flagAt.across.v} : {u: -1.02, y: 1.05, v: 1.2}}, over: s.held && s.held.who !== 'flag' ? seatAt(s.held.at) : null, held: s.held ? {...s.held.at} : null, free: s.held && s.held.who !== 'flag' ? SEATS.filter(q => !inSeat(s, q)) : [], sore: s.all.filter(x => x.moan && x.seat).map(x => ({u: CAB.seat[x.seat!].u, y: x.knee ? 1.62 : 1.42, v: CAB.seat[x.seat!].v - 0.32})), patience: s.patience, fare: fare(s), ready: ready(s), feet: s.all.filter(x => !x.seat).map(x => ({...x.at}))}),
   hero: s => placed(s, s.all.find(x => x.who === 'hero')!),
-  cast: s => [...s.all.filter(x => x.who !== 'hero').map(x => ({who: BODY[x.who], ...placed(s, x)})), {who: 'guard:1', at: {u: CAB.driver.u, y: CAB.sitY, v: CAB.driver.v - s.drove}, face: Math.PI + (s.phase === 'load' && s.patience < 0.5 ? -0.35 : 0), pose: {speed: 0, sit: true, grip: 0.9, mood: s.patience < 0.35 ? 'worried' : 'neutral', reachR: {u: CAB.driver.u - 0.13, y: 0.98 + (s.phase === 'load' && s.patience < 0.6 ? 0.03 * Math.max(0, Math.sin(s.t * 9)) : 0), v: CAB.driver.v - 0.48 - s.drove}, reachL: {u: CAB.driver.u + 0.13, y: 0.98, v: CAB.driver.v - 0.48 - s.drove}}}],
+  cast: s => [...s.all.filter(x => x.who !== 'hero').map(x => ({who: BODY[x.who], ...placed(s, x)})), {who: 'guard:1', at: {u: CAB.driver.u, y: CAB.sitY, v: CAB.driver.v - s.drove}, face: Math.PI + (s.phase === 'load' && s.patience < 0.5 ? -0.35 : 0), pose: {speed: 0, sit: true, grip: 0.9, mood: s.phase === 'end' ? 'smile' : s.patience < 0.35 ? 'worried' : 'neutral', ...atWheel(s)}}],
   cam: (s, aspect) => { const tall = aspect < 1
     if (s.phase === 'go' || s.phase === 'end') return {at: {u: 2.9, y: 1.6, v: -3.1 - s.drove * 0.86}, look: {u: 0, y: 0.95, v: 1.3 - s.drove}, fov: tall ? 60 : 44, rate: 6}
     return {at: {u: 0, y: tall ? 4.5 : 4.1, v: tall ? -3.15 : -3.4}, look: {u: 0, y: 0.5, v: tall ? 1.32 : 1.2}, fov: tall ? 56 : 44, rate: 4} },

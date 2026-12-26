@@ -220,15 +220,15 @@ function hero(s: HushS): Actor {
   const pose: FacePose = {speed: 0, mood: happy, lookY: f.lookY + 0.035 * shake, lookDown: clamp(f.lookDown + 0.14 * gulp, -0.5, 0.7), eyeX: clamp(s.trem * 1.1 * Math.sin(s.t * 21), -1, 1), eyeY: -0.3 * gulp, speak: talk, effort: s.trem > 0.25 || (s.on && s.show > 0.5) ? 0.65 : 0.1, lean: 0.03 + 0.03 * s.turn, grip: 0.35 + 0.5 * s.trem}
   const at = {...H.at}; let face = f.face
   // his hands lie flat and apart on the table, where she can see them: nothing in his body may be read a second way (rule life-mini-games-hand 42)
-  if (s.v === 'kitchen') { pose.reachL = p3(-0.03, 0.765, 0.38); pose.reachR = p3(0.43, 0.765, 0.38); pose.grip = 0.15 + 0.3 * s.trem }
-  if (s.v === 'board') { const run = end === 'gap' ? smooth((s.pt - 1.3) / 1.1) : 0; pose.knees = run < 0.05; pose.crouch = run < 0.05 ? 1 : 0.35; if (run > 0) { at.v = -1.0 * run; at.u = lerp(0.25, 0.34, run); face = lerp(face, Math.PI, run); pose.speed = 1.7 * Math.sin(Math.PI * clamp(run)) } else if (end === 'ball' && s.pt > RULE.say) { pose.reachL = p3(0.01, 0.47, 0.3); pose.reachR = p3(0.27, 0.47, 0.3); pose.grip = 0.25 } else { /* both hands on the knee that is up, his own */ pose.reachR = p3(0.33, 0.47, 0.32); pose.reachL = p3(0.27, 0.46, 0.28); pose.grip = 0.35 } }
+  if (s.v === 'kitchen') { pose.reachL = p3(-0.03, 0.765, 0.38); pose.reachR = p3(0.43, 0.765, 0.38); pose.grip = 0.15 + 0.3 * s.trem; /* his eyes go up to her, his chin does not */ pose.lookDown = Math.max(-0.22, pose.lookDown ?? 0) }
+  if (s.v === 'board') { const run = end === 'gap' ? smooth((s.pt - 1.3) / 1.1) : 0; pose.knees = run < 0.05; pose.crouch = run < 0.05 ? 1 : 0.35; if (run > 0) { at.v = -1.0 * run; at.u = lerp(0.25, 0.34, run); face = lerp(face, Math.PI, run); pose.speed = 1.7 * Math.sin(Math.PI * clamp(run)) } else if (end === 'ball' && s.pt > RULE.say) { pose.reachL = p3(0.035, 0.49, 0.3); pose.reachR = p3(0.245, 0.49, 0.3); pose.grip = 0.12 } else { /* both hands on the knee that is up, one over the other (measured on the body, 25.12.2026: they hung before his lap) */ pose.reachR = p3(0.17, 0.53, 0.19); pose.reachL = p3(0.09, 0.5, 0.25); pose.grip = 0; pose.flat = true } }
   if (s.v === 'dad') { pose.reachR = p3(0.43, 0.66 - 0.05 * s.show + 0.006 * shake, 0.2); pose.grip = s.phase === 'seen' ? 0 : 0.9 * (1 - 0.5 * s.show) }
   if (s.v === 'ofir') { if (end === 'ball' && s.pt < 0.9) pose.gesture = 'kick'; if (s.phase === 'seen') pose.lean = 0.12 }
   if (s.v === 'scarf') { const laid = laidOf(s), hem = p3(0.39, 0.9, 0.16); pose.reachR = laid > 0 && laid < 1 ? mix(hem, p3(0.03, 0.8, 0.6), smooth(laid * 1.4)) : laid >= 1 ? p3(0.12, 0.78, 0.4) : hem; pose.reachL = p3(0.12, 0.775, 0.34); pose.grip = 0.8 }
   return {at, face, pose}
 }
 const laidOf = (s: HushS): number => (s.v === 'scarf' && word(s) === 'half' ? clamp((s.pt - 0.3) / 1.4) : 0)
-/** the other one (kneeling or seated, `y` only says how much lower the bubble hangs: the body stands on the hero's floor): the face that reads him, away and back again, and what they do with his answer */
+/** the other one (kneeling or seated he is on the same floor: `y` is where a body stands, and one that was lowered by it sat under the table, 26.12.2026): the face that reads him, away and back again, and what they do with his answer */
 function cast(s: HushS): (Actor & {who: string})[] {
   const P = PLACES[s.v], H = P.hero, his = p3(H.at.u, H.eye, H.at.v), end = word(s), late = s.phase === 'said' ? clamp((s.pt - RULE.say) / 1.1) : s.phase === 'hold' ? 0 : clamp((s.pt - 0.6) / 1.1), k = smooth(late), warm = clamp(s.held / s.len) * (1 - s.show), soft = s.t - s.softT < 2.4
   const read: ArenaPose['mood'] = s.phase === 'seen' ? (late < 0.6 ? 'surprised' : 'warm') : soft ? 'warm' : s.show > 0.55 ? 'worried' : warm > 0.62 ? 'warm' : 'neutral', talk = s.t < 2.6 && s.phase === 'hold' ? 0.5 + 0.5 * Math.sin(s.t * 14) : s.phase === 'said' ? lips(s, RULE.say, RULE.say + 1.7) : lips(s, 0.9, 2.8)
@@ -244,15 +244,15 @@ function cast(s: HushS): (Actor & {who: string})[] {
     return [{who: P.who, ...a}]
   }
   if (s.v === 'board') {
-    const a = make(p3(-0.35, -0.35, 0), 0.86, -0.4, p3(-0.04, 0.2, 0.34), {knees: true, crouch: 1, reachL: p3(-0.38, 0.36, 0.26), reachR: p3(-0.2, 0.36, 0.28), grip: 0.4}, s.phase === 'hold' ? 1 - 0.85 * s.turn : 1)
+    const a = make(p3(-0.35, 0, 0), 0.86, -0.4, p3(-0.04, 0.2, 0.34), {knees: true, crouch: 1, reachL: p3(-0.38, 0.36, 0.26), reachR: p3(-0.2, 0.36, 0.28), grip: 0.4}, s.phase === 'hold' ? 1 - 0.85 * s.turn : 1)
     // steps: his eyes go up to them, his hand goes out to your arm
     if (s.phase === 'hold') { a.pose.lookDown = lerp(a.pose.lookDown ?? 0, -0.45, s.turn); if (s.turn > 0.25) { a.pose.reachR = mix(p3(-0.12, 0.36, 0.26), p3(0.12, 0.55, 0.17), s.turn); a.pose.mood = 'worried' } }
     if (end === 'pal') a.pose.mood = k > 0 ? 'smile' : 'neutral'
     if (end === 'gap' && k > 0) { a.pose.mood = 'laugh'; a.pose.reachR = p3(-0.1, 1.16 + 0.1 * Math.sin(s.t * 15), -0.4); a.pose.reachL = p3(-0.4, 1.16 - 0.1 * Math.sin(s.t * 15), -0.4) }
-    if (end === 'ball') { a.pose.mood = 'warm'; if (k < 0.6) { a.pose.reachL = p3(-0.12, 0.2 + 0.4 * k, 0.32); a.pose.reachR = p3(0.06, 0.2 + 0.4 * k, 0.32) } }
+    if (end === 'ball') { a.pose.mood = 'warm'; if (k < 0.6) { a.pose.grip = 0.12; a.pose.reachL = p3(-0.165, 0.2 + 0.4 * k, 0.3); a.pose.reachR = p3(0.085, 0.2 + 0.4 * k, 0.3) } }
     if (s.phase === 'quiet') { a.pose.mood = 'proud'; a.pose.lookY = 0; a.pose.lookDown = 0.55; a.pose.reachR = p3(-0.17, 0.24, 0.32); a.pose.grip = 0.3 }
     const both: (Actor & {who: string})[] = [{who: P.who, ...a}]
-    if (s.phase === 'seen') { a.pose.lookDown = -0.5; a.pose.mood = late < 0.7 ? 'surprised' : 'worried'; both.push({who: 'steward', at: p3(0.3, 0, -1.75), face: 0.1, pose: {speed: 0, mood: late > 0.8 ? 'warm' : 'neutral', lookDown: 0.5, lookY: 0.1, lean: 0.14, speak: talk, reachR: p3(0.62, 1.5, -1.2), grip: 0.7}}) }
+    if (s.phase === 'seen') { a.pose.lookDown = -0.5; a.pose.mood = late < 0.7 ? 'surprised' : 'worried'; both.push({who: 'steward', at: p3(0.3, 0, -1.75), face: 0.1, pose: {speed: 0, mood: late > 0.8 ? 'warm' : 'neutral', lookDown: 0.5, lookY: 0.1, lean: 0.14, speak: talk, reachR: p3(0.6, 1.42, -1.3), grip: 0.7}}) }
     return both
   }
   if (s.v === 'dad') {
@@ -272,7 +272,7 @@ function cast(s: HushS): (Actor & {who: string})[] {
     if (s.phase === 'seen') a.pose.mood = late < 0.6 ? 'surprised' : 'neutral'
     return [{who: P.who, ...a}]
   }
-  const shove = plateAt(s), a = make(p3(-0.3, -0.45, -0.02), 1.18, -0.15, p3(-0.17, 0.77, 0.66), {sit: true, reachR: p3(-0.1, 0.775, 0.46), reachL: p3(-0.42, 0.775, 0.44), grip: 0.2}, s.phase === 'hold' ? s.turn : 1)
+  const shove = plateAt(s), a = make(p3(-0.3, 0, -0.02), 1.18, -0.15, p3(-0.17, 0.77, 0.66), {sit: true, reachR: p3(-0.1, 0.775, 0.46), reachL: p3(-0.42, 0.775, 0.44), grip: 0.2}, s.phase === 'hold' ? s.turn : 1)
   a.pose.lookDown = Math.min(a.pose.lookDown ?? 0, 0.36) // (over the wool, but her face stays in the picture, not only her hair)
   if (end === 'plate' && k > 0) { a.pose.reachR = p3(shove.u - 0.1, 0.8, shove.v); a.pose.lookDown = 0.3; a.pose.mood = 'neutral' }
   if (end === 'her' && k > 0) a.pose.mood = 'smile'
@@ -459,7 +459,7 @@ export const HUSH_PLUG = plug<HushS>({
   entry: s => [...ENTRY[s.v]], exit,
   // the place itself, and no more of it than there would be: a street under a kitchen window has nothing to say tonight
   air: (s, phase) => (s.v === 'dad' ? {name: 'crowd-real-murmur', level: phase === 'play' ? 0.12 * (1 - 0.7 * clamp(s.held / s.len)) : 0.05} : s.v === 'board' ? {name: 'crowd-real-murmur', level: s.on ? 0.3 : 0.16} : s.v === 'ofir' ? {name: 'amb-park', level: 0.14} : null),
-  mouth: (who, s) => (who === 'mum' && s?.v === 'kitchen' ? (s.phase !== 'hold' && s.pt > RULE.say + 0.55 && word(s) === 'knee' || s.phase === 'quiet' && s.pt > 1.15 ? 1.24 : 1.5) /* bent over her board: over her head, never down on his knee */ : who === 'hero' ? 1.52 : who === 'mum' ? 1.62 : who === 'boy:0' ? 1.55 : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
+  mouth: (who, s) => (who === 'mum' && s?.v === 'kitchen' ? (s.phase !== 'hold' && s.pt > RULE.say + 0.55 && word(s) === 'knee' || s.phase === 'quiet' && s.pt > 1.15 ? 1.24 : 1.5) /* bent over her board: over her head, never down on his knee */ : who === 'hero' ? 1.52 : who === 'mum' ? 1.62 : who === 'boy:0' ? 1.2 /* on his knees */ : who === 'mate' ? 1.48 : who === 'steward' ? 1.95 : 1.88),
   def: {
     kind: 'hush', start, step, input, tap, stars,
     result: s => resultOf(stars(s), {'script:hold-tongue:end': hushEnd(s) ?? `${s.v}-seen`, 'script:hold-tongue:way': s.phase === 'said' ? 'spoke' : s.phase === 'quiet' ? 'silent' : 'seen', 'script:hold-tongue:faced': s.faced, 'script:hold-tongue:held': Math.round(s.held)}),

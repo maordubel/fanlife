@@ -1718,7 +1718,10 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
     // nearer than the camera's reach: pulled in along its bearing, scaled so it keeps its size in the eye
     const dx = m.at.x - ctr.x, dz = m.at.z - ctr.z, D = Math.hypot(dx, dz) || 1, R = Math.min(D, SKY_REACH), k = R / D
     const T = new THREE.Group(); T.position.set(ctr.x + dx * k, 0, ctr.z + dz * k); T.scale.setScalar(k); T.name = 'district-skyline-' + m.id
-    const add = (g: THREE.BufferGeometry, mt: THREE.Material, y = 0) => { const o = new THREE.Mesh(x.keep(g), mt); o.position.y = y; o.renderOrder = -1; T.add(o); return o }
+    const add = (g: THREE.BufferGeometry, mt: THREE.Material, y = 0) => { const o = new THREE.Mesh(x.keep(g), mt); o.position.y = y; o.renderOrder = -1; T.add(o)
+      // it takes no fog, so it takes the hour from the air itself: at night it is a dark shape on the sky (a noon-white tower hung over a car park at midnight, 26.12.2026)
+      if (mt instanceof THREE.MeshStandardMaterial) { const day = mt.color.clone(), glow = mt.emissiveIntensity; o.onBeforeRender = (_r, sc) => { const air = (sc as THREE.Scene).fog?.color; if (!air) return; const dark = 1 - THREE.MathUtils.smoothstep(air.r * 0.3 + air.g * 0.6 + air.b * 0.1, 0.03, 0.25); mt.color.copy(day).lerp(air, dark * 0.8); mt.emissiveIntensity = glow * (1 - dark * 0.92) } }
+      return o }
     // a hill as a turned profile: wide skirts, a steep crown, green below and bare rock above (vertex colours, hazed)
     const hill = (radius: number, h: number, c: string, top: string | null, steep = 0.5) => {
       const prof = [[1, 0], [0.78, 0.16], [0.55, 0.42 - steep * 0.1], [0.32, 0.7], [0.14, 0.92], [0.04, 1], [0, 1]].map(([u, v]) => new THREE.Vector2(u! * radius, v! * h))
@@ -1934,7 +1937,7 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   const board = (q: Spot & {pair: boolean; board?: true}) => !!q.board || q.pair && byPlace(q, 5) < (x.town === 'ath' ? 0.5 : 0.35)
   for (const b of [false, true]) { const l = laid.filter(q => board(q) === b), by = (p: Put) => l.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 0.9), mine = chairs.filter(by), tops = tables.filter(by); if (!l.length) continue
     const boxes = chair(mine), drawn = [...batch(G, keep, top, topMat, tops, !x.lite, 'district-cafe-table'), ...batch(G, keep, stem, iron, tops, false, 'district-cafe-stem'), ...batch(G, keep, foot, iron, tops, false, 'district-cafe-foot')]
-    const use = b ? 'tavli' : 'cafe', field = THINGS.field
+    const use = b ? 'tavli' : 'cafe', field = THINGS.field; THINGS.tops.push(...boxes, ...drawn) // (the drawn ones leave a game's ground too: a chair stood before the wall he painted, 26.12.2026)
     // the drawn ones stay under the sitters until the real ones are on the picture, never only until their file is in: for
     // some seconds in between people sat on nothing (25.12.2026)
     void THINGS.stand(use, l.map(q => ({x: q.x, z: q.z, ry: (q.ry ?? 0) + (b ? Math.PI / 2 : 0)}))).then(ok => {
@@ -1943,7 +1946,7 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   // the grown-ups' own things on Dad's table (rule life-tarantino-law): two SUNNYs and a pack of MAVRO,
   // on the free side of the board. A child's day has them in the picture and never in his hands
   for (const q of laid) if (q.board) { const ry = (q.ry ?? 0) + Math.PI / 2, c = Math.cos(ry), s = Math.sin(ry), on = (id: 'sunny-bottle' | 'mavro-pack', u: number, v: number, turn: number) =>
-    placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn}, keep)
+    THINGS.tops.push(placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn}, keep))
     on('sunny-bottle', -0.32, -0.12, 0.4); on('sunny-bottle', 0.24, 0.27, -0.7); on('mavro-pack', 0.3, -0.24, 0.5) }
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
   // canvas in the beach's own colours: faded red, blue and cream, never yellow

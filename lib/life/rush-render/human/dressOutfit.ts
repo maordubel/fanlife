@@ -5,7 +5,7 @@
 import * as THREE from 'three'
 import type {Outfit} from '../../wardrobe/types'
 import {printFile} from '../../store/prints'
-import {coat, coatOf} from './coat'
+import {coat, coatOf, redHeld} from './coat'
 import {detail} from './finish'
 import {AFTER, shoe, shoeOf} from './shoes'
 import {ankle, bareLeg, bucketHat, longSleeve, lowShoes, cropped, tuckedHem, measure, sewPieces, skirt, sock, trimBody, trimNeck, type Body} from './outfit'
@@ -23,7 +23,7 @@ export function createTailor(t: Tailor) {
   const bodies = new Map<string, Body | null>(), cuts = new Map<string, THREE.BufferGeometry | null>(), space = new THREE.Matrix4()
   const pieceMat = t.keep(new THREE.MeshStandardMaterial({color: '#ffffff', vertexColors: true, roughness: 0.86, side: THREE.DoubleSide})); pieceMat.name = 'outfit_pieces'; detail(pieceMat, t.lite, 'cloth')
   const plain = t.keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.88, side: THREE.DoubleSide})); plain.name = 'outfit_cloth'
-  const tones = new Map<string, THREE.Color>(), tone = (hex: string) => { let c = tones.get(hex); if (!c) { c = new THREE.Color(hex); c.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); tones.set(hex, c) } return c }
+  const tones = new Map<string, THREE.Color>(), tone = (hex: string) => { let c = tones.get(hex); if (!c) { c = new THREE.Color(hex); c.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); /* a bright red leaves the film tone map orange (coat.ts) */ redHeld(c); tones.set(hex, c) } return c }
   const once = (key: string, make: () => THREE.BufferGeometry | null) => { let g = cuts.get(key); if (g === undefined) { g = make(); if (g) t.keep(g); cuts.set(key, g) } return g }
   // the store's pictures: the cloth's own colour until each arrives, one texture for everybody who wears it
   const pics = new Map<string, THREE.Texture>()
@@ -87,7 +87,7 @@ export function createTailor(t: Tailor) {
       if (o.shoe && short && (o.shoe.cut === 'high' || o.shoe.cut === 'boot')) for (const s of [0, 1] as const) add(once(`${who}|ankle|${s}`, () => ankle(body, s, t.lite)), topMat({...o, top: {...o.top, b: o.shoe.cut === 'boot' ? o.shoe.b : o.shoe.a}}, plain, 1, true), 'outfit_ankle')
       if (legs && !skirted && (bare || !short)) for (const m of meshes) if (m.name === 'Shoes') m.geometry = once(`${who}|low|${short}|${m.geometry.uuid}`, () => lowShoes(m, body, space.copy(inv).multiply(m.matrixWorld), short ? 0.1 : 0.14))!
       if (legs && skirted) add(once(`${who}|skirt`, () => skirt(body, t.lite)), legMat(o, plain, 0), 'outfit_skirt')
-      const p = add(once(`${who}|pieces|${o.top.cut}|${jersey || shirt}|${o.pieces.map(q => q.id + q.a + q.b).join('|')}`, () => sewPieces(body, o, tone, t.lite, jersey || shirt)), pieceMat, 'outfit_pieces')
+      const p = add(once(`${who}|pieces|${o.top.cut}|${jersey || shirt}|${o.pieces.map(q => q.id + q.a + q.b + (q.id === 'newspaper' ? o.bottom.a : '')).join('|')}`, () => sewPieces(body, o, tone, t.lite, jersey || shirt)), pieceMat, 'outfit_pieces')
       if (o.hatPrint) add(once(`${who}|bucket`, () => bucketHat(body)), hatMat(o.hatPrint), 'outfit_hat')
       if (head && hs !== 1) { head.scale.setScalar(hs); model.updateMatrixWorld(true) }
       return {worn: p, shirt}

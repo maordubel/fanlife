@@ -304,7 +304,7 @@ export function kickHero(s: KickS): ArenaActor {
   }
   const since = s.t - s.kickT, joy = s.t - s.lastHit < 1.2
   const off = 1 - s.stepIn, going = off > 0.02 && off < 0.98
-  return {at: {u: -0.36 * off, y: 0, v: -0.34 * off}, face: -0.3 * off, pose: {speed: going ? 1.6 : 0, celebrate: s.done && s.hits >= KICK3.starsAt[1], gesture: since < 0.55 ? 'kick' : joy && s.streak >= 3 ? 'cheer' : null, lookDown: s.ball.rest ? 0.35 : 0, joy: joy ? 1 : 0.5, mood: joy ? 'smile' : 'neutral', crouch: s.swipe ? 0.15 : 0}}
+  return {at: {u: -0.18 * off, y: 0, v: -0.5 * off}, face: -0.3 * off, pose: {speed: going ? 1.6 : 0, celebrate: s.done && s.hits >= KICK3.starsAt[1], gesture: since < 0.55 ? 'kick' : joy && s.streak >= 3 ? 'cheer' : null, lookDown: s.ball.rest ? 0.35 : 0, joy: joy ? 1 : 0.5, mood: joy ? 'smile' : 'neutral', crouch: s.swipe ? 0.15 : 0}}
 }
 
 /** the ball he hits at you: still while he runs up, then to the side he chose */
@@ -346,7 +346,7 @@ export const KICK_DEF: Act3dDef<KickS> = {
     const tall = aspect < 1, lens = lensAt(tall)
     // the last ball is played: round in front of him, his face is the picture
     if (s.done) return {at: {u: 0.75, y: 1.35, v: KICK3.rest.v + 3.2}, look: {u: KICK3.rest.u - 0.62, y: 1.0, v: KICK3.rest.v - 0.8}, fov: tall ? 50 : 38, rate: 2.4}
-    return {at: {u: tall ? 0.7 : 1.15, y: tall ? 2.3 : 1.85, v: lens.v}, look: {u: 0, y: tall ? 0.62 : 1.1, v: 6.2}, fov: lens.fov, rate: 7}
+    return {at: {u: tall ? 0.7 : 1.15, y: tall ? 2.3 : 1.85, v: lens.v}, look: {u: tall ? -0.07 : 0, y: tall ? 0.62 : 1.1, v: 6.2}, fov: lens.fov, rate: 7}
   },
 }
 export const kickFx = fxAlive

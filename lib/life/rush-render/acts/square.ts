@@ -14,6 +14,7 @@ import {ROW, SQUARE, type SquareScene} from '@/lib/life/hood/acts3d/square'
 import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {GAIN, TOWN, toned, type Finish} from './film'
 import type {ActPicture, PictureKit} from './plugs'
+import {WAIT} from './set'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const mod = (a: number, n: number) => ((a % n) + n) % n
@@ -84,7 +85,7 @@ export function drawSquare(o: PictureKit): ActPicture {
       if (run > 0) { const k = Math.max(0, run - 0.3 * late), out = (u < 0 ? -1 : 1) * (0.35 + 0.8 * a), back = d * (0.9 - 0.5 * a); u += out * 4.4 * k; v += back * 4.4 * k; face = Math.atan2(-out, back); go = 2.6 }
       if (Math.abs(u) > 10.1 && Math.abs(v) < 17 || d < 0 && Math.hypot(u - 1.45, v + 11.6) < 0.55) continue
       const m = more(im, {u, y: 0, v}, 0.95 + 0.09 * wob(i * 11), face + Math.PI + (a - 0.5) * 0.35, 0, d > 0 ? COATS[i % COATS.length]! : pick(i * 5 + 3), (d > 0 ? 0.85 : 0.95) * (1 - 0.55 * s.dark))
-      if (m >= 0) folk.go[w]?.setX(m, go && !f.still ? mod(T * go + a, 1) : 0.02); if (run < 1.2) more(feet, {u, y: 0.012, v}, 0.8)
+      if (m >= 0) folk.go[w]?.setX(m, go && !f.still ? mod(T * go + a, 1) : WAIT); if (run < 1.2) more(feet, {u, y: 0.012, v}, 0.8)
     }
   }
   function night(s: SquareScene, f: ArenaFrame) {
@@ -109,7 +110,7 @@ export function drawSquare(o: PictureKit): ActPicture {
     const n = through ? 0 : lite ? 26 : 38
     for (let i = 0; i < n; i++) { const w = i % 4, up = s.answer > 0.15 + 0.7 * wob(i) && wait.up[w]?.userData.in, im = (up ? wait.up : wait.step)[w]; if (!im?.userData.in) continue
       const at = {u: (i % 8 - 3.5) * 0.92 + (wob(i + 5) - 0.5) * 0.4, y: up ? 0.06 * Math.abs(Math.sin(T * 6 + i)) : 0, v: 7.4 + Math.floor(i / 8) * 0.95 + 0.4 * wob(i + 9)}, m = more(im, at, 0.93 + 0.1 * wob(i * 3), (wob(i + 2) - 0.5) * 0.4, 0, pick(i * 9 + 1), 0.96)
-      if (!up && m >= 0) wait.go[w]?.setX(m, 0.02); more(under, {...at, y: 0.012}, 0.8) }
+      if (!up && m >= 0) wait.go[w]?.setX(m, WAIT); more(under, {...at, y: 0.012}, 0.8) }
     for (const g of wait.go) if (g) g.needsUpdate = true
     for (const c of [f.hero, ...f.cast]) more(under, {u: c.at.u, y: 0.014, v: c.at.v}, 0.9)
   }
@@ -131,7 +132,7 @@ export function drawSquare(o: PictureKit): ActPicture {
       const hand = (who: string, side: 'l' | 'r' | 'h'): Hand => { if (!grip(who, side, palm, axis)) return {u: 0, y: 0, v: 0, on: false}; root.updateWorldMatrix(true, false); root.worldToLocal(palm); return {u: -palm.x, y: palm.y, v: palm.z, on: true} }
       if (s.v === 'quiet') {
         // (far off he is a body without hands: then the hat stands where his head is)
-        const wear = (m: THREE.Mesh, who: string, head: boolean, turn: number) => { const at = who === 'hero' ? f.hero.at : f.cast.find(c => c.who === who)?.at, got = hand(who, head ? 'h' : 'l'), p = got.on || !head || !at ? got : {u: at.u, y: 1.79, v: at.v, on: true}; m.visible = p.on && !!m.userData.in; if (!p.on) return; m.position.set(-p.u, p.y + (head ? 0 : -0.03), p.v); m.rotation.set(head ? 0.06 : 1.1, turn, 0, 'YXZ'); m.scale.setScalar(1.12) }
+        const wear = (m: THREE.Mesh, who: string, head: boolean, turn: number) => { const at = who === 'hero' ? f.hero.at : f.cast.find(c => c.who === who)?.at, got = hand(who, head ? 'h' : 'l'), p = got.on || !head || !at ? got : {u: at.u, y: 1.79, v: at.v, on: true}; m.visible = p.on && !!m.userData.in; if (!p.on) return; m.position.set(-p.u, p.y + (head ? 0 : 0.02), p.v); /* off his head it is empty wool: it hangs flat from the hand by its brim (round, it was a ball he carried, 26.12.2026) */ m.rotation.set(head ? 0.06 : 2.95, turn, 0, 'YXZ'); if (head) m.scale.setScalar(1.12); else m.scale.set(0.92, 0.95, 0.42) }
         wear(mine, 'hero', s.hat, f.hero.face); wear(theirs, 'opposite', s.hisHat, f.cast.find(c => c.who === 'opposite')?.face ?? Math.PI)
         // the ring is on the hand that speaks: his, until it has been answered
         if (f.filmT === undefined && (s.ask === 'palm' || s.ask === 'coat') && s.palm === null) { const p = hand('opposite', s.ask === 'palm' ? 'r' : 'l'); if (p.on) more(open, p, 0.5, 0, 0, o.chalk, 1) }

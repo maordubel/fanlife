@@ -6,6 +6,7 @@
  * Coordinates are 0..1 across the playfield.
  */
 import type {ActInput, ActState, Pt} from './acts'
+import {variantOf} from './registry'
 import {COINS, DRAWER, RADIO, stickerX} from './acts'
 import {DIAL, holeAt, holeIndex, needTurn, pileX, stkX, STK, KIT} from './cards'
 import {POCKET, NEEDED, jobX, YES} from './last'
@@ -56,10 +57,11 @@ const tap = (at: number, p: Pt): Stroke => ({at, dur: 0.12, pts: [p]})
 
 /** the demo of an act: its gesture on this very state (null: the act has none of its own, and the shell plays its TAP way) */
 export function demoOf(s: ActState): Stroke[] | null {
+  const own = variantOf(s); if (own) return own.demo(s as never)
   const x = s as unknown as Record<string, unknown>
   switch (s.act) {
     // lift the aerial first (up from its tip), then run the needle to the station
-    case 'radio-dial': { const d = x.dial as number, st = x.station as number, y = RADIO.dialBand + 0.2; return [{at: 0.15, dur: 0.6, pts: [P(0.7, 0.42), P(0.68, 0.08)]}, {at: 0.95, dur: 1.2, pts: [P(d, y), P(st + 0.06, y), P(st, y)]}] }
+    case 'radio-dial': { const d = x.dial as number, st = x.station as number, y = RADIO.dialBand + 0.2; return [{at: 0.15, dur: 0.6, pts: [P(0.78, 0.29), P(0.57, 0.1)]}, {at: 0.95, dur: 1.2, pts: [P(d, y), P(st + 0.06, y), P(st, y)]}] }
     case 'phone-call': {
       const k = holeIndex((x.number as number[])[0]!), h = holeAt(k), a0 = Math.atan2(h.y - DIAL.c.y, (h.x - DIAL.c.x) * DIAL.aspect)
       return [{at: 0.3, dur: 1.4, pts: arc(DIAL.c, DIAL.r, a0, a0 + needTurn(k), DIAL.aspect, 14)}]

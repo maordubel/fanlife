@@ -12,19 +12,24 @@ import {DRAWER, beatOff, drawerWindow} from '../acts'
 import type {Pocket, PocketKind} from '../last'
 import {NEEDED, POCKET} from '../last'
 import type {Fx, Ink} from '../registry'
-import {clubOf} from './ground'
+import {clubOf, photo, place} from './ground'
 import {LOOK} from './look'
+import {sprite} from './sprites'
 import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rad, room, rr, shade, tabletop, texture, TAU, verdictMark, vignette, wood, type G} from './paint'
 
 export const drawerScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Drawer, u = W / 640
-    room(g, W, H, {lamp: {x: 0.5, y: 0.2}})
-    // the dresser's body, front-on, filling the frame; the top with a jug on it
-    wood(g, W * 0.04, H * 0.14, W * 0.92, H * 0.86, {seed: 31, vertical: true})
-    g.fillStyle = LOOK.woodDark; g.fillRect(W * 0.02, H * 0.12, W * 0.96, 16 * u)
-    shade(g, 16, 8, 0.5); g.fillStyle = LOOK.paper; rr(g, W * 0.72, H * 0.02, 70 * u, 74 * u, 16 * u); g.fill(); noShadow(g); g.fillStyle = LOOK.inkBlue; g.fillRect(W * 0.72, H * 0.05, 70 * u, 8 * u)
+    // the room he stands in, and in it the dresser, front-on: its top with an edge, the two of them in a frame, a lamp's light down its face
+    place(g, W, H, fx, 0.42)
+    shade(g, 40, 20, 0.7); wood(g, W * 0.05, H * 0.15, W * 0.9, H * 0.86, {seed: 31, vertical: true, r: 4 * u}); noShadow(g)
+    shade(g, 14, 10, 0.6); wood(g, W * 0.015, H * 0.12, W * 0.97, H * 0.036, {seed: 37, base: LOOK.woodLight, r: 7 * u}); noShadow(g)
+    g.fillStyle = lin(g, 0, H * 0.15, 0, H * 0.34, [[0, alpha(LOOK.shadow, 0.45)], [0.16, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, 0)]]); g.fillRect(W * 0.05, H * 0.15, W * 0.9, H * 0.2)
+    shade(g, 14, 8, 0.6); wood(g, W * 0.72, H * 0.004, W * 0.2, H * 0.118, {seed: 39, base: LOOK.woodDark, r: 5 * u}); noShadow(g)
+    g.save(); g.beginPath(); g.rect(W * 0.736, H * 0.017, W * 0.168, H * 0.092); g.clip(); g.fillStyle = lin(g, 0, -H * 0.09, 0, H * 0.11, [[0, LOOK.sky], [1, LOOK.concreteDark]]); g.fillRect(W * 0.7, -H * 0.1, W * 0.22, H * 0.22)
+    /* whole faces: the frame used to cut both heads off */ sprite(g, 'f-dad', W * 0.79, H * 0.109, {h: H * 0.082}); sprite(g, 'f-me', W * 0.86, H * 0.109, {h: H * 0.064}); g.restore()
+    g.fillStyle = alpha(LOOK.white, 0.1); g.beginPath(); g.moveTo(W * 0.75, H * 0.017); g.lineTo(W * 0.78, H * 0.017); g.lineTo(W * 0.755, H * 0.109); g.lineTo(W * 0.736, H * 0.109); g.lineTo(W * 0.736, H * 0.05); g.fill()
     // the drawer below, shut fast; and the stuck one, coming out toward him as it gives
     wood(g, W * 0.1, H * 0.7, W * 0.8, H * 0.2, {seed: 33, base: LOOK.woodLight})
     const out = (1 - s.stuck), grow = 1 + out * 0.14, dx = W * 0.5, dy = H * (0.445 + out * 0.07)
@@ -38,8 +43,8 @@ export const drawerScene = {
         g.save(); g.translate(dx, dy - fh / 2 - 30 * u)
         const t = s.thing
         if (t === 'stub') { paper(g, 0, 0, 150 * u, 64 * u, {rot: -0.1, color: mix(LOOK.paper, LOOK.glowSoft, 0.25)}); g.strokeStyle = alpha(LOOK.inkDark, 0.6); g.setLineDash([4 * u, 4 * u]); g.beginPath(); g.moveTo(40 * u, -30 * u); g.lineTo(46 * u, 30 * u); g.stroke(); g.setLineDash([]) }
-        else if (t === 'badge') { disc(g, 0, 0, 40 * u, LOOK.brass); disc(g, 0, 0, 32 * u, clubOf(ink)); disc(g, 0, 0, 12 * u, LOOK.paper) }
-        else if (t === 'photo') { paper(g, 0, 0, 140 * u, 100 * u, {rot: 0.08}); g.fillStyle = mix(LOOK.paperDark, LOOK.inkDark, 0.3); g.fillRect(-60 * u, -40 * u, 120 * u, 70 * u) }
+        else if (t === 'badge') sprite(g, 'badge', 0, 62 * u, {h: 124 * u, tint: clubOf(ink)})
+        else if (t === 'photo') photo(g, 'f-dad', 0, -12 * u, 128 * u, {rot: 0.08})
         else { g.fillStyle = clubOf(ink); g.beginPath(); g.moveTo(-70 * u, -30 * u); g.lineTo(80 * u, 0); g.lineTo(-70 * u, 30 * u); g.closePath(); g.fill() }
         g.restore()
       }
@@ -63,10 +68,8 @@ export const drawerScene = {
       if (on) { g.fillStyle = alpha(ink.accent, 0.18); g.beginPath(); g.ellipse(dx, hy, 90 * u, 42 * u, 0, 0, TAU); g.fill() }
       // the pull's way: an arrow down, under the handle
       g.fillStyle = alpha(on ? ink.accent : LOOK.paper, on ? 0.95 : 0.4); const ay = hy + 70 * u + (on ? 10 * u : 0); g.beginPath(); g.moveTo(dx, ay + 26 * u); g.lineTo(dx - 22 * u, ay); g.lineTo(dx + 22 * u, ay); g.closePath(); g.fill()
-      // Dad's count: the beats as two lamps over the dresser (one dim, TWO bright)
-      for (const k of [0, 1]) { const lit = k === 1 ? on : !on && off > 0.3; disc(g, W * (0.42 + k * 0.16), H * 0.08, (k ? 22 : 15) * u, lit ? (k ? ink.accent : LOOK.paper) : alpha(LOOK.paper, 0.15)) }
-      // the run of pulls on the count
-      for (let k = 0; k < Math.min(3, s.combo); k++) disc(g, W * (0.12 + k * 0.05), H * 0.08, 9 * u, ink.accent)
+      // his pulls on the count, one after another: a light along the top edge of the dresser (two lamps hung in the air over it until 26.12.2026)
+      for (let k = 0; k < 3; k++) { rr(g, W * (0.38 + k * 0.085), H * 0.134, W * 0.07, 9 * u, 4 * u); g.fillStyle = k < s.combo ? ink.accent : alpha(LOOK.shadow, 0.35); g.fill() }
     }
     // the gap round the drawer: how far it has given, as light coming out from inside
     g.fillStyle = rad(g, dx, dy, 10, W * 0.5, [[0, alpha(LOOK.glowSoft, 0.1 * out)], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, 0, W, H)
@@ -91,9 +94,12 @@ function thing(g: G, kind: PocketKind, x: number, y: number, r: number, ink: Ink
     for (let k = 0; k < 3; k++) { g.fillStyle = alpha(LOOK.paper, 0.8); g.fillRect(-r * 0.05, -r * 0.22 + k * r * 0.16, r * 0.5, r * 0.06) }
     disc(g, r * 0.4, r * 0.25, r * 0.1, LOOK.brassHi)
   } else if (kind === 'token') {
-    g.fillStyle = clubOf(ink); g.beginPath(); for (let k = 0; k < 12; k++) { const a = k * TAU / 12, rr2 = k % 2 ? r * 0.3 : r * 0.5; g[k ? 'lineTo' : 'moveTo'](Math.cos(a) * rr2, Math.sin(a) * rr2) } g.closePath(); g.fill(); noShadow(g)
-    disc(g, 0, 0, r * 0.2, LOOK.paper); g.strokeStyle = LOOK.brassHi; g.lineWidth = r * 0.05; g.beginPath(); g.arc(0, 0, r * 0.55, 0, TAU); g.stroke()
-  } else if (kind === 'umbrella') {
+    // an asimon: grey metal, a hole in the middle and a groove down each side of it (a star on a badge until 26.12.2026)
+    disc(g, 0, 0, r * 0.48, rad(g, -r * 0.16, -r * 0.18, r * 0.05, r * 0.62, [[0, LOOK.chromeHi], [0.55, LOOK.chrome], [1, LOOK.chromeDark]])); noShadow(g)
+    g.strokeStyle = alpha(LOOK.inkDark, 0.4); g.lineWidth = r * 0.04; g.beginPath(); g.arc(0, 0, r * 0.4, 0, TAU); g.stroke()
+    g.strokeStyle = alpha(LOOK.inkDark, 0.6); g.lineWidth = r * 0.08; for (const x of [-0.24, 0.24]) { g.beginPath(); g.moveTo(x * r, -r * 0.26); g.lineTo(x * r, r * 0.26); g.stroke() }
+    disc(g, 0, 0, r * 0.12, LOOK.shadow)
+  } else if (kind === 'umbrella') { g.rotate(0.7); g.scale(0.82, 0.95)
     g.fillStyle = LOOK.inkDark; g.beginPath(); g.moveTo(-r * 0.9, -r * 0.1); g.lineTo(r * 0.6, -r * 0.18); g.lineTo(r * 0.6, r * 0.18); g.lineTo(-r * 0.9, r * 0.1); g.closePath(); g.fill(); noShadow(g)
     g.strokeStyle = LOOK.leather; g.lineWidth = r * 0.1; g.beginPath(); g.arc(r * 0.75, r * 0.1, r * 0.15, -Math.PI / 2, Math.PI); g.stroke()
   } else if (kind === 'pass') {
@@ -137,9 +143,9 @@ export const pocketScene = {
     // five places: pips on the flap
     for (let k = 0; k < POCKET.room; k++) disc(g, c.x - 60 * u + k * 30 * u, c.y + 60 * u, 9 * u, k < inn.length ? ink.accent : alpha(LOOK.paper, 0.3))
     // the list pinned on the coat: what must go in, ticked as it does
-    paper(g, c.x + 10 * u, c.y - 180 * u, 170 * u, 130 * u, {rot: 0.05})
-    const need = NEEDED.map((kind, i) => ({kind, ok: inn.filter(x => x.kind === kind).length >= NEEDED.slice(0, i + 1).filter(x => x === kind).length}))
-    need.forEach((n, i) => { const x = c.x - 45 * u + (i % 2) * 80 * u, y = c.y - 212 * u + Math.floor(i / 2) * 60 * u; thing(g, n.kind, x, y, 34 * u, ink, i + 50, 0); if (n.ok) verdictMark(g, x + 20 * u, y + 6 * u, 20 * u, true, ink.accent) })
+    paper(g, c.x + 10 * u, c.y - 152 * u, 170 * u, 186 * u, {rot: 0.05})
+    const need = [...NEEDED, 'token' as PocketKind].map((kind, i) => ({kind, ok: inn.filter(x => x.kind === kind).length >= [...NEEDED, 'token' as PocketKind].slice(0, i + 1).filter(x => x === kind).length}))
+    need.forEach((n, i) => { const x = i === 4 ? c.x + 8 * u : c.x - 45 * u + (i % 2) * 80 * u, y = c.y - 212 * u + Math.floor(i / 2) * 60 * u; thing(g, n.kind, x, y, 34 * u, ink, i + 50, 0); if (n.ok) verdictMark(g, x + 20 * u, y + 6 * u, 20 * u, true, ink.accent) })
     disc(g, c.x + 10 * u, c.y - 240 * u, 7 * u, LOOK.stampRed)
     // the things on the table (the one in his fingers lifted)
     const order = [...s.items].filter(k => !k.in).sort((a, b) => (a.id === s.held ? 1 : 0) - (b.id === s.held ? 1 : 0))

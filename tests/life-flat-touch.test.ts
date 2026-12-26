@@ -15,7 +15,7 @@ describe('the flat games', () => {
     expect(card.match(/<div ref=\{pic\}/g)).toHaveLength(1)
   })
   it('his clock waits for the people to come down, and not for ever', () => {
-    expect(card).toMatch(/empty\.current < SHEETS_S && !warmSprites\(\)/); expect(Number(card.match(/SHEETS_S = (\d+)/)![1])).toBeLessThanOrEqual(10)
+    expect(card).toMatch(/empty\.current < SHEETS_S && !\(warmSprites\(\) && !coming && peopleIn\(\)\)/); expect(Number(card.match(/SHEETS_S = (\d+)/)![1])).toBeLessThanOrEqual(10)
   })
   it('on a wide screen the line and the controls stand beside the picture, never on it', () => {
     const css = readFileSync('components/clubs/life/hood/acts/GlassShell.module.css', 'utf8'), wide = css.slice(css.indexOf('/* a close-up on a wide screen'))

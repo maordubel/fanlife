@@ -279,7 +279,7 @@ describe('acts3d · the door the host uses', () => {
     expect(f0.hero.at.u).toBe(2); expect(f0.cam.rate).toBeLessThan(5)
     const f1 = frameOf(s, a, {aspect: 0.5, still: false, entry: null, shake: {u: 0, y: 0}})
     // his mark is off the ball, so the ball and the goal are open to the eye; the finger down brings him in to it
-    expect(f1.hero.at.u).toBeLessThan(-0.3)
+    expect(f1.hero.at.u).toBeLessThan(-0.1); expect(f1.hero.at.v).toBeLessThan(-0.4)
     const k = s as unknown as {swipe: unknown}; k.swipe = {from: {x: 0.6, y: 0.8}, t: 0, path: []}; for (let i = 0; i < 12; i++) kickStep(s as unknown as KickS, 1 / 60)
     expect(frameOf(s, a, {aspect: 0.5, still: false, entry: null, shake: {u: 0, y: 0}}).hero.at.u).toBeCloseTo(0, 1)
   })

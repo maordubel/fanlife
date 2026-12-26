@@ -114,6 +114,7 @@ export type Stream = {
   /** a round of the street is over: what is owed is reckoned */ plan(now: number): void
   /** a few of the changes, between two frames */ step(now: number, many?: number): void
   /** on the card at once, with the best that is in hand; false when it is there already */ put(t: THREE.Texture): boolean
+  /** somebody is about to be photographed near: asks this many texels of his picture, and says whether they are up (stills.ts) */ sharp(t: THREE.Texture, px: number): boolean
   off(t: THREE.Texture): void; reset(): void
   /** the nearest things that are still softer than they should be */ soft(metres: number): number
   bytes(): number; stats(): {mb: number; want: number; less: number; owed: number; store: number}
@@ -218,6 +219,10 @@ export function pictureStream(d: StreamDeps): Stream {
       if (!mate) { r.now = to; used += weigh(t, to) }
       if (to >= at) letGo(p); else { bring(p, now()); if (!queue.includes(r)) queue.unshift(r) }
       return true
+    },
+    sharp(t, px) {
+      this.ask(t, px, 1); const r = rowOf(t), sides = sidesOf(t); if (!sides || !r.now) return !sides || !t.source.data
+      const at = enough(sides, Math.min(px, sides[0]!)); return r.now >= at || fits(r, at) !== at
     },
     off(t) { const r = rows.get(t.source); if (!r) return; r.t.delete(t); if (!r.t.size) rows.delete(t.source); else if (!up(r)) { used -= r.now ? weigh(first(r), r.now) : 0; r.now = 0 } },
     reset() { for (const r of rows.values()) { r.now = 0; r.over = 0 } queue = []; used = 0 },

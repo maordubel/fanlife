@@ -198,7 +198,7 @@ function fit(s: PanesS): void { const m = least(s), low = s.to.map(w => Math.max
 /** he goes where it is widest: out over the threshold, along the front, in over the next one */
 function walk(s: PanesS, dt: number): void {
   const inV = s.goal >= 0 ? deepOf(s, s.goal) : 0, step = PANES.pace * dt
-  if (s.phase === 'play') { const max = Math.max(...s.w); if (s.goal < 0 ? s.drags > 0 && max > 1 / s.w.length + 0.045 : s.w[s.goal]! < max - 0.05) s.goal = s.w.indexOf(max) } else if (s.out === 'all' || s.out === 'late') s.goal = -1
+  if (s.phase === 'play') { const max = Math.max(...s.w); if (s.goal < 0 ? s.drags > 0 && max > 1 / s.w.length + 0.045 : s.w[s.goal]! < max - 0.05) s.goal = s.w.indexOf(max) } else s.goal = -1 /* the night is over: he comes out and stands before the house, whoever it was that had him beside him (the last picture was his back over another back in a dark room, 26.12.2026) */
   s.hereT += dt; const from = s.at.u, v0 = s.at.v
   if (s.room >= 0 && s.room !== s.goal) { s.here = -1; s.at.v = Math.max(HOUSE.lip, s.at.v - step); if (s.at.v <= HOUSE.lip) s.room = -1; else s.at.u = keepIn(s, s.room, s.at.u) }
   else if (s.goal < 0) { const d = -s.at.u; s.at.u += Math.sign(d) * Math.min(Math.abs(d), step * 0.6) }
@@ -235,7 +235,7 @@ function panesStars(s: PanesS): Stars {
 }
 /** the light of a room: whoever has him has the light, and the one he left puts it out behind him */
 function lampOf(s: PanesS, i: number): number {
-  if (s.phase === 'end') { const k = s.lines.indexOf(i); return s.out === 'all' ? 0.92 : k >= 0 ? lerp(0.55, 0.05, clamp((s.phaseT - 0.7 - PANES.lineS * (k + 0.75)) * 2.4)) : s.here === i ? 1 : 0.5 }
+  if (s.phase === 'end') { const k = s.lines.indexOf(i); return s.out === 'all' ? 0.92 : k >= 0 ? lerp(0.55, 0.05, clamp((s.phaseT - 0.7 - PANES.lineS * (k + 0.75)) * 2.4)) : ofHis(s) === i ? 1 : 0.5 }
   const lit = 0.52 + 0.3 * clamp(s.w[i]! * s.w.length - 0.55, 0, 1) + 0.18 * s.need[i]!, off = s.dark > 0 ? clamp(s.dark * 9) * clamp((1 - s.dark) * 40) : 0
   return lit * (1 - off * (s.here === i ? 0.45 : 0.86))
 }
@@ -258,18 +258,18 @@ function doing(s: PanesS, i: number, p: {u: number; v: number}, f: number): Body
     case 'office': return here ? {face: to, pose: {mood, reachR: at3(p, -0.26, 1.06, -0.1), grip: 0.7, lookDown: 0.2}} : {face: out + 0.2, pose: {mood, lookDown: f > 0.5 ? 0.45 : 0.05, reachR: at3(p, 0.16, f > 0.5 ? 1.2 : 1.16, -0.26), reachL: f > 0.5 ? at3(p, 0.02, 1.2, -0.27) : null, grip: 0.8}}
     case 'kitchen': return here ? {face: to, pose: {mood: 'laugh', joy: 0.6, reachL: null}} : {face: out + 0.12 * Math.sin(t * 0.8), pose: {mood, lookDown: f > 0.8 ? 0.35 : -0.1, reachR: f > 0.3 ? at3(p, 0.05, 1.0, -0.17) : null, grip: 0.8}}
     case 'stand': return s.roar > 0.25 ? {face: out, pose: {celebrate: true, mood: 'laugh', joy: 1}} : here ? {face: out + 0.2, pose: {mood: 'laugh', joy: 0.7, reachR: at3(p, -0.24, 1.36, -0.2)}} : {face: f > 0.35 ? out - 0.95 : out, pose: {mood, lookDown: f > 0.35 ? 0.4 : 0, gesture: f > 0.7 ? 'wave' : null}}
-    case 'cards': return {face: here ? out + 0.3 : f > 0.35 ? out - 0.7 : out, pose: {mood: here ? 'smile' : f > 0.35 ? 'warm' : 'neutral', lean: f > 0.35 && !here ? 0.12 : 0.05, lookDown: here ? 0.35 : f > 0.35 ? -0.12 : 0.45, reachR: at3(p, 0.14, 0.97 + (here ? 0.05 * beat : 0), -0.3), reachL: at3(p, -0.16, 0.97, -0.28), grip: 0.5}}
+    case 'cards': return {face: here ? out + 0.3 : f > 0.35 ? out - 0.7 : out, pose: {mood: here ? 'smile' : f > 0.35 ? 'warm' : 'neutral', lean: f > 0.35 && !here ? 0.12 : 0.05, lookDown: here ? 0.35 : f > 0.35 ? -0.12 : 0.45, reachR: at3(p, 0.21, 0.99 + (here ? 0.05 * beat : 0), -0.3), reachL: at3(p, -0.21, 0.99, -0.28), grip: 0.5}}
     case 'road': return here ? {face: to, pose: {mood: 'laugh', joy: 0.4}} : {face: Math.cos(t * (1.1 + 0.7 * f) + i) > 0 ? -Math.PI / 2 - 0.3 : Math.PI / 2 + 0.3, pose: {speed: 0.8 + 0.6 * f, mood: f > 0.4 ? 'worried' : 'neutral'}}
     case 'drum': return {face: out + (f > 0.6 && !here ? 0.5 : 0.1), pose: {mood, joy: here ? 0.7 : 0, effort: here ? 0.7 : 0.25, grip: 1, lookDown: f > 0.6 ? 0.3 : 0.1, reachR: at3(p, 0.12, f > 0.75 && !here ? 0.95 : 1.02 + 0.3 * beat, -0.36), reachL: at3(p, -0.2, 0.96, -0.22)}}
     case 'hall': return here ? {face: to, pose: {mood: 'warm'}} : {face: f > 0.3 ? out - 0.25 : out + 0.5, pose: {mood: f > 0.3 ? 'worried' : 'neutral', reachL: f > 0.3 ? at3(p, -0.25, 0.8, 0.02) : null, grip: 1, lookDown: 0.1}}
     case 'press': return here ? {face: out + 0.45, pose: {mood, effort: 0.8, grip: 1, lookDown: 0.3, reachR: at3(p, 0.2, 1.02 + 0.16 * Math.sin(t * 5), -0.3 + 0.14 * Math.cos(t * 5))}} : {face: out + 0.2, pose: {mood, effort: 0.4, grip: 1, lookDown: f > 0.4 ? 0.5 : 0.25, reachR: at3(p, 0.2, f > 0.4 ? 1.0 : 1.02 + 0.13 * Math.sin(t * 3), f > 0.4 ? -0.3 : -0.3 + 0.12 * Math.cos(t * 3))}}
-    case 'bed': return {face: here ? to : out, pose: {mood: here ? 'warm' : 'worried', lookDown: here ? 0 : -0.1, reachR: at3(p, 0.06, 1.0, -0.18), grip: 0.9}}
-    case 'lockers': return here ? {face: to, pose: {mood: 'proud', reachR: at3(p, -0.26, 1.0, -0.12), grip: 0.6}} : f < 0.3 ? {face: out + 0.3, pose: {knees: true, lookDown: 0.45, reachR: at3(p, 0.16, 0.32, -0.44), reachL: at3(p, -0.14, 0.3, -0.44), grip: 0.6}} : {face: out - 0.3 * f, pose: {mood: 'worried', reachR: at3(p, 0.2, 1.3, 0.02), reachL: at3(p, -0.36, 1.0, -0.04), grip: 1, lookDown: 0.1}}
+    case 'bed': return {face: here ? to : out, pose: {mood: here ? 'warm' : 'worried', lookDown: here ? 0 : -0.1}}
+    case 'lockers': return here ? {face: to, pose: {mood: 'proud', reachR: at3(p, -0.26, 1.0, -0.12), grip: 0.6}} : f < 0.3 ? {face: out + 0.3, pose: {knees: true, lookDown: 0.45, reachR: at3(p, 0.16, 0.32, -0.44), reachL: at3(p, -0.14, 0.3, -0.44), grip: 0.6}} : {face: out - 0.3 * f, pose: {mood: 'worried', reachR: at3(p, 0.2, 1.2, -0.24), grip: 1, lookDown: 0.1}}
     case 'mics': return {face: here ? out + 0.35 : f > 0.4 ? out + 1 : out, pose: {mood, lookDown: f > 0.4 && !here ? 0.35 : 0.05, reachR: at3(p, 0.16, 0.95 + (here ? 0 : 0.12 * beat), -0.32), reachL: f > 0.4 && !here ? null : at3(p, -0.18, 0.95, -0.3), grip: 0.4}}
     // side by side at its two ends, both turned to it: two men lifting a sofa, never two men head to head
     case 'sofa': { const y = here ? 0.82 : 0.76 - 0.06 * f; return {face: 0.82, pose: {mood: here ? 'laugh' : mood, effort: here ? 0.7 : 1, crouch: here ? 0 : 0.25 + 0.3 * f, lean: 0.06, lookDown: 0.2, grip: 1, reachR: at3(p, -0.14, y, 0.41), reachL: at3(p, -0.42, y, 0.11)}} }
     case 'ward': return here ? {face: to, pose: {mood: 'proud', joy: 0.8}} : {face: Math.cos(t * (1.1 + 0.7 * f) + i) > 0 ? -Math.PI / 2 - 0.3 : Math.PI / 2 + 0.3, pose: {speed: 0.7 + 0.7 * f, mood: 'worried', lookDown: 0.2}}
-    case 'soup': return here ? {face: to, pose: {mood: 'warm', lookDown: 0.15, reachR: at3(p, -0.18, 1.0, -0.2), grip: 0.7}} : {face: out + 0.15, pose: {mood, lookDown: 0.45, reachR: at3(p, 0.16, 1.0 - 0.1 * f, -0.3), reachL: at3(p, -0.16, 1.0 - 0.1 * f, -0.3), grip: 0.7}}
+    case 'soup': return here ? {face: to, pose: {mood: 'warm', lookDown: 0.15, reachR: at3(p, -0.18, 1.0, -0.2), grip: 0.7}} : {face: out + 0.15, pose: {mood, lookDown: 0.45, reachR: at3(p, 0.16, 1.06 - 0.04 * f, -0.3), reachL: at3(p, -0.16, 1.06 - 0.04 * f, -0.3), grip: 0.7}}
     default: return {face: out, pose: {mood}}
   }
 }
@@ -283,7 +283,7 @@ function helping(s: PanesS, i: number): Body {
     case 'kitchen': return first ? {face: -0.5, pose: {reachR: at3(p, 0.18, 1.02, 0.42), effort: 0.6, grip: 0.8, mood: 'surprised'}} : {face: to, pose: {knees: true, reachR: at3(p, d - 0.12, 0.86, -0.12), reachL: at3(p, d - 0.12, 0.88, 0.08), grip: 0.6, mood: 'warm'}}
     case 'stand': return s.roar > 0.25 ? {face: Math.PI, pose: {celebrate: true, mood: 'laugh', joy: 1}} : {face: Math.PI - 0.25, pose: {mood: 'smile', joy: 0.6, reachL: at3(p, Math.min(0.42, d - 0.08), 1.36, 0.06)}}
     case 'cloth': return {face: Math.PI - 0.3, pose: {knees: true, lookDown: 0.5, effort: 0.6, grip: 1, mood: 'laugh', reachR: at3(p, 0.1 + 0.16 * Math.sin(t * 3), 0.16, -0.42)}}
-    case 'cards': return {face: Math.PI - 0.35, pose: {lookDown: 0.35, mood: 'smile', reachR: at3(p, 0.2, 0.98 + 0.06 * Math.abs(Math.sin(t * 5)), -0.3), reachL: at3(p, -0.08, 0.98, -0.3), grip: 0.6}}
+    case 'cards': return {face: Math.PI - 0.35, pose: {lookDown: 0.35, mood: 'smile', reachR: at3(p, 0.2, 1.05 + 0.06 * Math.abs(Math.sin(t * 5)), -0.32), reachL: at3(p, -0.16, 1.05, -0.32), grip: 0.6}}
     case 'road': return {face: to, pose: {mood: 'laugh', reachL: at3(p, Math.min(0.44, d - 0.1), 1.3, -0.04), grip: 0.3, gesture: 'point'}}
     case 'drum': return {face: Math.PI - 0.4, pose: {mood: 'laugh', joy: 0.7, effort: 0.6, reachR: at3(p, 0.06, 1.14 + 0.16 * Math.abs(Math.sin(t * Math.PI * 1.05)), -0.3), reachL: at3(p, -0.06, 1.2 - 0.1 * Math.abs(Math.sin(t * Math.PI * 1.05)), -0.3)}}
     case 'hall': return first ? {face: to, pose: {reachL: at3(p, 0.16, 1.46, -0.05), grip: 1}} : {face: to, pose: {mood: 'warm', reachR: at3(p, Math.min(0.42, d - 0.1), 1.24, -0.06), grip: 0.4}}
@@ -299,11 +299,15 @@ function helping(s: PanesS, i: number): Body {
   }
 }
 /** everybody comes out to the front of the house and stands together, one beside the other */
+/** the one the night ends with, when it was not all of them: the room he is said to have held (-1: all, or nobody) */
+const ofHis = (s: PanesS): number => (s.phase === 'end' && s.out !== 'all' ? night(s).rooms.findIndex(r => r.id === s.out) : -1)
 const outside = (s: PanesS, slot: number): {u: number; v: number; k: number} => ({u: [-0.62, 0.6, 1.02, -1.02][slot]!, v: HOUSE.lip + 0.02 * slot, k: clamp((s.phaseT - 0.35 - 0.18 * slot) / 1.5)})
 function heroOf(s: PanesS): ArenaActor {
   const y0 = {u: s.at.u, y: 0, v: s.at.v}
-  if (s.here >= 0 && s.going < 0.9) { const b = helping(s, s.here); return {at: y0, face: b.face, pose: {speed: 0, ...b.pose}} }
-  if (s.phase === 'end' && s.goal < 0 && s.going < 0.5) return {at: y0, face: Math.PI + 0.12, pose: {speed: 0, mood: s.out === 'all' ? 'laugh' : 'worried', joy: s.out === 'all' ? 0.8 : 0, lookDown: s.out === 'all' ? 0 : 0.35, reachR: s.out === 'all' && s.v === 'three' ? at3(y0, 0.1, 1.24, -0.26) : null, grip: 0.9}}
+  // (the night is over: he lets go of what was in his hands and stands there with them, 25.12.2026)
+  if (s.here >= 0 && s.going < 0.9 && !(s.phase === 'end' && s.out === 'all')) { const b = helping(s, s.here); return {at: y0, face: b.face, pose: {speed: 0, ...b.pose}} }
+  if (s.phase === 'end' && ofHis(s) >= 0 && s.going < 0.9) return {at: y0, face: Math.PI + (middle(s, ofHis(s)) < 0 ? 0.3 : -0.3), pose: {speed: 0, mood: 'smile'}}
+  if (s.phase === 'end' && (s.goal < 0 || s.here >= 0) && s.going < 0.9) return {at: y0, face: Math.PI + 0.12, pose: {speed: 0, mood: s.out === 'all' ? 'laugh' : 'worried', joy: s.out === 'all' ? 0.8 : 0, lookDown: s.out === 'all' ? 0 : 0.35, reachR: s.out === 'all' && s.v === 'three' ? at3(y0, 0.1, 1.24, -0.26) : null, grip: 0.9}}
   const inside = s.room >= 0, leaving = inside && s.room !== s.goal, side = s.goal >= 0 ? Math.sign(middle(s, s.goal) - s.at.u) : Math.sign(-s.at.u)
   // at the start he stands before the house and looks at all of it
   if (s.going < 0.15) return {at: y0, face: 0.85 + 0.2 * Math.sin(s.t * 0.9), pose: {speed: 0, mood: 'neutral', lookDown: 0}}
@@ -315,8 +319,11 @@ function castOf(s: PanesS): (ArenaActor & {who: string})[] {
     if (!r.who || i >= s.w.length) return
     // asleep: there is only the shape of him under the blanket (the picture's)
     if (r.set === 'bed' && s.phase === 'play' && s.need[i]! >= 0.5 && !s.asks.some(a => a.room === i)) return
+    // the founder's third night ends with the child asleep: he is not on the pavement with a hand up (26.12.2026)
+    if (r.set === 'bed' && s.phase === 'end' && s.out === 'all' && s.v === 'night') return
     const p = placeOf(s, i)
-    if (s.phase === 'end' && s.out === 'all') { const o = outside(s, out.length), a = clamp(o.k / 0.4), b = clamp((o.k - 0.4) / 0.6), v = lerp(p.v, o.v, a), u = lerp(p.u, o.u, b); out.push({who: r.who, at: {u, y: 0, v}, face: b >= 1 ? Math.PI + (u < 0 ? -0.35 : 0.35) : a < 1 ? Math.PI : o.u > p.u ? -Math.PI / 2 : Math.PI / 2, pose: {speed: b >= 1 || o.k <= 0 ? 0 : 1.6, mood: 'laugh', joy: 0.8}}); return }
+    if (s.phase === 'end' && s.out === 'all') { const o = outside(s, out.length), a = clamp(o.k / 0.4), b = clamp((o.k - 0.4) / 0.6), v = lerp(p.v, o.v, a), u = lerp(p.u, o.u, b); out.push({who: r.who, at: {u, y: 0, v}, face: b >= 1 ? Math.PI + (u < 0 ? -0.35 : 0.35) : a < 1 ? Math.PI : o.u > p.u ? -Math.PI / 2 : Math.PI / 2, pose: {speed: b >= 1 || o.k <= 0 ? 0 : 1.6, mood: 'laugh', joy: 0.8, /* a hand up to whoever is watching, the other down at his own side (left to itself it swung across his lap, 26.12.2026) */ ...(b >= 1 ? (u < 0 ? {reachR: at3({u, v}, -0.26, 2.02, -0.14), reachL: at3({u, v}, 0.3, 0.86, -0.04)} : {reachL: at3({u, v}, 0.26, 2.02, -0.14), reachR: at3({u, v}, -0.3, 0.86, -0.04)}) : {}), grip: 0.2}}); return }
+    if (i === ofHis(s)) { const o = outside(s, middle(s, i) < 0 ? 0 : 1), a = clamp(o.k / 0.4), b = clamp((o.k - 0.4) / 0.6), u = lerp(p.u, o.u, b); out.push({who: r.who, at: {u, y: 0, v: lerp(p.v, o.v, a)}, face: b >= 1 ? Math.PI + (o.u < 0 ? -0.35 : 0.35) : a < 1 ? Math.PI : o.u > p.u ? -Math.PI / 2 : Math.PI / 2, pose: {speed: b >= 1 || o.k <= 0 ? 0 : 1.6, mood: 'smile'}}); return }
     if (i === hi && s.sent && k > 0) {
       const j = s.sent.room, q = {u: keepIn(s, j, middle(s, j) - beside(s, j)), v: HOUSE.front + 0.5}, back = s.t > (s.sent.at + s.sent.until) / 2, a = clamp(k / 0.3), b = clamp((k - 0.3) / 0.45), c = clamp((k - 0.75) / 0.25), lane = HOUSE.lip - 0.45
       const at = c > 0 ? {u: q.u, y: 0, v: lerp(lane, q.v, c)} : b > 0 ? {u: lerp(p.u, q.u, b), y: 0, v: lane} : {u: p.u, y: 0, v: lerp(p.v, lane, a)}, side = q.u > p.u !== back ? -Math.PI / 2 : Math.PI / 2
@@ -346,8 +353,8 @@ function entry(s: PanesS): FilmShot[] {
 }
 /** good: away from the house, all of it, with whoever is standing before it. Not: in, to the room he did not go to, and its light goes */
 function exit(s: PanesS, hero: L3, good: boolean): FilmShot[] {
-  if (good && s.out === 'all') return [shot(2.2, [v3(1.1, 1.3, -4.2), v3(0.1, 1.15, 0), 36], [v3(0.5, 1.4, -4.8), v3(0, 1.2, 0), 38]), shot(3.4, [v3(0, 1.6, -6.4), v3(0, 1.5, 0.5), 40], [v3(-0.4, 3.3, -11.5), v3(0, 2.1, 0.5), 40], undefined, true)]
-  if (good) return [shot(2.4, [v3(hero.u + 0.9, 1.4, HOUSE.front - 2.9), v3(hero.u + 0.15, 1.15, hero.v), 36], [v3(hero.u + 0.4, 1.4, HOUSE.front - 2.4), v3(hero.u + 0.2, 1.15, hero.v), 34]), shot(3.2, [v3(0, 1.7, -6), v3(0, 1.5, 0.5), 40], [v3(0.3, 2.4, -11), v3(0, 1.8, 0.5), 38], undefined, true)]
+  if (good && s.out === 'all') return [/* all of them, nobody cut by the edge (26.12.2026) */ shot(2.2, [v3(0.9, 1.3, -5.9), v3(0.12, 1.1, 0), 46], [v3(0.4, 1.4, -6.2), v3(0.12, 1.12, 0), 46]), shot(3.4, [v3(0, 1.6, -6.4), v3(0, 1.5, 0.5), 40], [v3(-0.4, 3.3, -11.5), v3(0, 2.1, 0.5), 40], undefined, true)]
+  if (good) { const c = middle(s, Math.max(0, ofHis(s))) < 0 ? -0.31 : 0.3; return [/* the two of them */ shot(2.4, [v3(c + 0.6, 1.4, -4.9), v3(c, 1.12, 0), 40], [v3(c + 0.2, 1.4, -4.5), v3(c, 1.14, 0), 40]), shot(3.2, [v3(0, 1.7, -6), v3(0, 1.5, 0.5), 40], [v3(0.3, 2.4, -11), v3(0, 1.8, 0.5), 38], undefined, true)] }
   const left = middle(s, s.lines[0] ?? 0)
   return [shot(2.6, [v3(left - 0.3, 1.5, -4.6), v3(left, 1.2, 1.4), 36], [v3(left - 0.1, 1.35, -2.7), v3(left, 1.05, 1.6), 34]), shot(3, [v3(-1.4, 0.7, -5), v3(0, 1.3, 0.5), 40], [v3(-2.6, 0.55, -7.6), v3(0, 1.6, 0.5), 42], undefined, true)]
 }

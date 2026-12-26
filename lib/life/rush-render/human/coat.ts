@@ -147,16 +147,20 @@ type Cut = {kind: 'top'; /** worn under the jacket */ inside?: boolean; cut: Top
 /** what gives way where two garments meet: the trousers under a hem, a blouse under a skirt. It is drawn that far behind where it
  *  stands, so in no stride does the cloth beneath come through the cloth over it and tear its edge */
 const BEHIND = 0.04
+/** a pure red in a noon sun: the film tone map pushes it over to orange, and a rival wears orange. A breath of blue in it holds it red (26.12.2026) */
+export const redHeld = (c: THREE.Color): THREE.Color => { if (c.r > 0.2 && c.r > 4 * c.g && c.r > 4 * c.b) { c.g *= 0.4; c.b = Math.max(c.b, c.r * 0.065); c.multiplyScalar(0.88) } return c }
 /** and the shirt under an open jacket: a hair behind where it lies, or its white shows through the shoulders in patches */
 const INSIDE = 0.009
 /** the cut goes on a material: the asset's own shading stays under it as folds, its own colour does not */
 export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
-  const soft = (hex: string) => { const k = new THREE.Color(hex); k.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); return k }
+  const soft = (hex: string) => { const k = new THREE.Color(hex); k.convertLinearToSRGB().lerp(new THREE.Color(1, 1, 1), 0.05).convertSRGBToLinear(); return redHeld(k) }
   const u = {coA: {value: soft(c.a)}, coB: {value: soft(c.b)}, coC: {value: soft(c.kind === 'top' ? c.c : c.b)}, coP: {value: c.kind === 'top' ? new THREE.Vector4(TOP_CUTS.indexOf(c.cut), c.neck, (c.no ?? 0) / 100, c.arm ?? 0) : new THREE.Vector4(BOTTOM_CUTS.indexOf(c.cut), c.waist ?? 0, 1, c.knee)}}
   // the height the other garment ends at, and which side of it gives way (trousers above, a blouse below)
   const over = c.kind === 'leg' ? c.hip : c.under, inside = c.kind === 'top' && !!c.inside && over === undefined, give = {value: inside ? new THREE.Vector3(99, -1, INSIDE) : new THREE.Vector3(over ?? 0, over === undefined ? 0 : c.kind === 'leg' ? 1 : -1, BEHIND)}
   const print = c.kind === 'top' ? c.print : undefined
   Object.assign(u, {coG: give}, print ? {coBody: {value: print.body}, coArm: {value: print.arm}} : {})
+  // the colour itself, for whoever photographs him in another (stills.ts); a copy of the material shares it
+  if (c.kind === 'top') Object.defineProperty(m.userData, 'coat', {value: u, enumerable: false, configurable: true})
   const base = m.onBeforeCompile, key = m.customProgramCacheKey()
   m.color.set('#ffffff'); m.emissive.set('#000000')
   m.onBeforeCompile = (sh, r) => {

@@ -112,7 +112,7 @@ registerVariant<Sources>({
     const X = (x: number) => x * W, Y = (y: number) => y * H, u = W / 720, batt = clamp(1 - s.t / SOURCES.battS), dead = s.out === 'dead', lit = dead ? 0 : 0.35 + 0.65 * Math.min(1, batt * 3), k = outro(s, SOURCES.breath, fx.reduced)
     place(g, W, H, fx, 0.62)
     // the people round him, waiting for a face to read
-    for (let i = 0; i < 6; i++) sprite(g, (['f-man', 'f-teen', 'f-old', 'f-mum', 'f-big', 'f-girl'] as const)[i]!, X(-0.02 + i * 0.21), Y(0.3 + (i % 2) * 0.03), {h: Y(0.29), tint: [LOOK.coat1, LOOK.coat4, LOOK.coat2, LOOK.coat3, LOOK.coat6, LOOK.coat5][i]!, alpha: 0.75})
+    for (let i = 0; i < 6; i++) sprite(g, (['f-man', 'f-teen', 'f-old', 'f-mum', 'f-big', 'f-girl'] as const)[i]!, X(-0.02 + i * 0.21), Y(0.3 + (i % 2) * 0.03), {h: Y(0.29), tint: [LOOK.coat1, LOOK.coat4, LOOK.coat2, LOOK.coat3, LOOK.coat6, LOOK.coat5][i]!})
     g.fillStyle = lin(g, 0, 0, 0, Y(0.3), [[0, alpha(LOOK.night, 0.35)], [1, alpha(LOOK.night, 0.75)]]); g.fillRect(0, 0, W, H)
     // the radio: a big one, on two knees, its aerial up
     const bx = X(0.05), by = Y(0.175), bw = X(0.9), bh = Y(0.475)
