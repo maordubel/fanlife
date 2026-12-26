@@ -11,7 +11,7 @@ export type BusLine = NonNullable<District['bus']>
 /** how far the shelter stands from the line (the kerb on the right of the way) and how fast the ride runs. The ride is a
  *  short match cut, not a journey (owner, 20.12.2026: "cut walks and rides significantly"): four to nine seconds of the
  *  bus over the real line, whatever the distance */
-export const BUS = {shelter: 6.5, lane: 2.2, speed: 11, minRide: 4, maxRide: 9, reach: 3.4} as const
+export const BUS = {shelter: 6.5, lane: 2.2, /** metres a second on the open road: a bus in a street, so the fronts can be looked at (owner, 26.12.2026) */ speed: 15, /** seconds to pull out, and to pull in */ ramp: 3, /** a long way shows this much of its start and as much of its end; the middle passes behind one soft dark breath */ leg: 130, dark: 0.6, minRide: 5, maxRide: 21, reach: 3.4} as const
 
 export function cumOf(line: V[]): number[] { const c = [0]; for (let i = 1; i < line.length; i++) c.push(c[i - 1]! + Math.hypot(line[i]!.x - line[i - 1]!.x, line[i]!.z - line[i - 1]!.z)); return c }
 
@@ -90,7 +90,21 @@ export function stopNear(bus: BusLine, cum: number[], x: number, z: number): num
 }
 
 /** how long a ride over that much road lasts */
-const lasts = (metres: number) => Math.max(BUS.minRide, Math.min(BUS.maxRide, metres / BUS.speed))
+const seen = (metres: number) => Math.min(metres, BUS.leg * 2)
+const lasts = (metres: number) => Math.max(BUS.minRide, Math.min(BUS.maxRide, seen(metres) / BUS.speed + BUS.ramp))
+
+/**
+ * Where the bus is `t` seconds into a ride over `total` metres of road (owner, 26.12.2026: "soften it, drive nicely, let me
+ * enjoy the city"). A kilometre used to pass in nine seconds, at the speed of an aeroplane. It pulls out, keeps a street's
+ * speed and pulls in; the middle of a long way is not shown at all. `u` the metres of road, `dark` 0..1 the breath over the
+ * cut, `k` 0..1 the share of the ride for the line's strip.
+ */
+export function drive(t: number, dur: number, total: number): {u: number; dark: number; k: number} {
+  const D = seen(total), r = Math.min(BUS.ramp, dur / 2.5), v = D / (dur - r), c = Math.max(0, Math.min(dur, t)), up = (x: number) => v * r * (x ** 3 - x ** 4 / 2)
+  const s = c < r ? up(c / r) : c > dur - r ? D - up((dur - c) / r) : v * (c - r / 2)
+  const cut = total > D + 1
+  return {u: cut && s > D / 2 ? total - (D - s) : s, dark: cut ? Math.max(0, 1 - Math.abs(c - dur / 2) / BUS.dark) : 0, k: D ? s / D : 1}
+}
 
 /** where a ride from stop i goes: the stop nearest the place he is after; with none, the next one of its line toward the
  *  ground (at the last, back toward home), and from a stop off the line the ground's own */
@@ -113,4 +127,9 @@ export function rideTo(bus: BusLine, i: number, j: number): {to: number; dur: nu
 export function droneK(k: number): number {
   const e = (t: number) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c) }
   return k < 0.25 ? e(k / 0.25) : k > 0.8 ? e((1 - k) / 0.2) : 1
+}
+
+/** the ride's own clock: it stands still while the picture does (pause, another app), so he gets off where he was going and has seen the way. A frame is never longer than `most` seconds of it */
+export function rideClock(r: {t0: number; at: number}, now: number, most = 0.5): {t0: number; at: number} {
+  return {t0: r.t0 + Math.max(0, now - r.at - most), at: now}
 }

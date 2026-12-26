@@ -54,10 +54,12 @@ export function dressLife(x: LifeCtx): LifeDress {
     if (!b) return base
     return {...base, ...(b.still ? {lookY: 0} : {}), ...(b.gesture ? {gesture: b.gesture} : {}), ...(b.mood ? {mood: b.mood} : {}), ...(b.lookDown !== undefined ? {lookDown: b.lookDown} : {}), ...(b.gaze !== undefined ? {gaze: b.gaze} : {})}
   }
-  type Part = {s: AmbSpot; tick(me: {x: number; z: number}, a: AmbState, t: number, dt: number, p: {x: number; z: number}, d: number): void; show(v: boolean): void; head?: () => {x: number; y: number; z: number}}
+  type Part = {s: AmbSpot; tick(me: {x: number; z: number}, a: AmbState, t: number, dt: number, p: {x: number; z: number; face: number}, d: number): void; show(v: boolean): void; head?: () => {x: number; y: number; z: number}}
   const parts: Part[] = []
   const pool = (px: number, pz: number, sx: number, sz: number, c: string, o: number) => { const m = mesh(keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: x.glowTex, color: c, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})), px, 0.035, pz, sx, 1, sz); m.renderOrder = 2; return m }
 
+  /** one of a group that walks: `ox`, `oz` are said for a street that runs to −z, and turn with the pavement they are on */
+  const step = (f: THREE.Object3D, p: {x: number; z: number; face: number}, ox = 0, oz = 0, turn = 0) => { const a = p.face - Math.PI, c = Math.cos(a), n = Math.sin(a); f.position.set(p.x + ox * c + oz * n, 0, p.z - ox * n + oz * c); f.rotation.y = p.face + turn }
   for (const s of own.spots) {
     const side = Math.sign(s.x) || 1
     if (s.kind === 'balcony') {
@@ -122,8 +124,8 @@ export function dressLife(x: LifeCtx): LifeDress {
       const fs = Array.from({length: n}, (_, i) => fig({kit: i !== 1 || n === 3, scarf: true, cap: i === 2}))
       parts.push({s, show: v => { fs.forEach(f => { f.visible = v }) }, head: () => ({x: fs[0]!.position.x, y: 1.85, z: fs[0]!.position.z}),
         tick(me, a, t, dt, p) { const who = Math.floor(t / 3.4) % n, said = a.captions.some(c => c.spot === s.id)
-          fs.forEach((f, i) => { const ox = i * 0.78 * -side, oz = [0, 0.35, -0.3][i]!; f.position.set(p.x + ox, 0, p.z + oz); f.rotation.y = Math.PI
-            const mate = fs[who]!, to = i === who ? (i === 0 ? 1 : 0) : who, other = fs[to] ?? mate, ly = clamp(ang(Math.atan2(other.position.x - f.position.x, other.position.z - f.position.z - 1.2) - Math.PI), -0.75, 0.75)
+          fs.forEach((f, i) => { const ox = i * 0.78 * -side, oz = [0, 0.35, -0.3][i]!; step(f, p, ox, oz)
+            const mate = fs[who]!, to = i === who ? (i === 0 ? 1 : 0) : who, other = fs[to] ?? mate, ly = clamp(ang(Math.atan2(other.position.x - f.position.x + Math.sin(p.face) * 1.2, other.position.z - f.position.z + Math.cos(p.face) * 1.2) - p.face), -0.75, 0.75)
             const nt = notice(f, me, 4.5)
             pose(f, {speed: s.v, mood: said ? 'laugh' : 'smile', gesture: i === who ? (s.kind === 'trio' && Math.sin(t * 0.4) > 0.7 ? 'cheer' : 'open') : null, speak: i === who ? 1 : 0, lookY: ly, ...(i !== who ? nt : {})}, t, dt) }) }})
     } else if (s.kind === 'shoulders') {
@@ -131,7 +133,7 @@ export function dressLife(x: LifeCtx): LifeDress {
       const kid = x.lookFig(x.rlook({kit: true, scarf: true, cap: false, size: 1}), {child: true, noBlob: true, scale: 0.5}); (dad.userData as {J: Record<string, THREE.Object3D>}).J.chest!.add(kid); kid.position.set(0, 0.2, -0.04)
       const place = () => { if (isSkinned(kid) && isSkinned(dad)) kid.position.set(0, 0.04, 0.05); else kid.position.set(0, 0.2, -0.04) }
       parts.push({s, show: v => { dad.visible = mum.visible = v }, head: () => ({x: dad.position.x, y: 2.5, z: dad.position.z}),
-        tick(me, a, t, dt, p) { place(); dad.position.set(p.x, 0, p.z); dad.rotation.y = Math.PI; mum.position.set(p.x - side * 0.85, 0, p.z + 0.2); mum.rotation.y = Math.PI
+        tick(me, a, t, dt, p) { place(); step(dad, p); step(mum, p, -side * 0.85, 0.2)
           const said = a.captions.some(c => c.spot === s.id)
           pose(dad, {speed: s.v, gesture: 'carryKid', mood: 'smile', speak: said ? 1 : 0, ...notice(dad, me, 4.5)}, t, dt)
           pose(kid, {speed: 0, ride: true, mood: 'laugh', gesture: Math.sin(t * 0.5) > 0.5 ? 'cheer' : null, lookY: Math.sin(t * 0.6) * 0.5, joy: 1}, t, dt)
@@ -139,9 +141,9 @@ export function dressLife(x: LifeCtx): LifeDress {
     } else if (s.kind === 'mother') {
       const mum = fig({kit: false, scarf: true}, {female: true, hairStyle: 'long', top: '#6a5560'}), kid = fig({kit: true, scarf: true, size: 0.62}, {child: true})
       parts.push({s, show: v => { mum.visible = kid.visible = v }, head: () => ({x: mum.position.x, y: 1.85, z: mum.position.z}),
-        tick(me, a, t, dt, p) { mum.position.set(p.x, 0, p.z); mum.rotation.y = Math.PI; // hand in hand: the captured pair walk puts the child 52 cm to her right and 4 cm ahead, so their hands meet
+        tick(me, a, t, dt, p) { step(mum, p); // hand in hand: the captured pair walk puts the child 52 cm to her right and 4 cm ahead, so their hands meet
           const paired = isSkinned(kid) && isSkinned(mum)
-          kid.position.set(p.x + (paired ? 0.52 : 0.5), 0, p.z + (paired ? -0.04 : 0.05 + Math.sin(t * 0.9) * 0.06)); kid.rotation.y = Math.PI + (paired ? 0 : Math.sin(t * 0.7) * 0.12)
+          step(kid, p, paired ? 0.52 : 0.5, paired ? -0.04 : 0.05 + Math.sin(t * 0.9) * 0.06, paired ? 0 : Math.sin(t * 0.7) * 0.12)
           const said = a.captions.some(c => c.spot === s.id), up = Math.sin(t * 0.45) > 0.3
           pose(mum, {speed: s.v, gesture: 'hold', mood: 'warm', lookY: said || up ? -0.7 : 0, lookDown: said || up ? 0.4 : 0, speak: said ? 1 : 0}, t, dt)
           pose(kid, {speed: s.v, gesture: 'held', mood: 'smile', joy: 0.8, ...(up ? {lookY: 0.8, lookDown: -0.45} : notice(kid, me, 5))}, t, dt) }})
