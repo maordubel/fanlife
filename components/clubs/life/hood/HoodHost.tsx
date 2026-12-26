@@ -3036,7 +3036,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         }
         // what somebody says is never under the button beside him: it waits until he has said it (the pill keeps the same action)
         const use=hud.use.current,ub=use?.firstElementChild?.getBoundingClientRect(),cb=canvasRef.current?.getBoundingClientRect()
-        if(use)use.dataset.hush=String(!!ub&&!!cb&&use.dataset.at==='thing'&&occupied.some(o=>o.x<ub.right-cb.left&&o.x+o.w>ub.left-cb.left&&o.y<ub.bottom-cb.top+6&&o.y+o.h>ub.top-cb.top-6))
+        if(use)use.dataset.hush=String(!!ub&&!!cb&&use.dataset.at==='thing'&&occupied.some(o=>o.x+cb.left<ub.right&&o.x+o.w+cb.left>ub.left&&o.y<ub.bottom-cb.top+6&&o.y+o.h>ub.top-cb.top-6))
       }else if(hud.use.current?.dataset.hush==='true')hud.use.current.dataset.hush='false'
     }
     raf = requestAnimationFrame(frame)
