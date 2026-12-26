@@ -128,6 +128,10 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.m.hta-how-many.aftermath', when: s => s.flags['track:hta-how-many'] === 'pass-it-now' && s.flags['track:hta-how-many:way'] === 'board', to: 'story.m.hta-how-many.aftermath.rumour'},
   // the yards cost him half of the old scarf (half-scarf.ts); the road only cost the bread
   {key: 'story.m.half-a-loaf.aftermath', when: on('story:half-scarf'), to: 'story.mem.half-a-loaf.aftermath.scarf'},
+  // the grown nights (grown-nights.ts): his own ticket given away; and the kiosk, as the third buyer left it
+  {key: 'story.m.forty-people.aftermath', when: is('story:met:forty-people', 'yours'), to: 'story.mem.forty-people.aftermath.yours'},
+  {key: 'story.m.the-key.offer', when: s => s.flags['script:straight-face:where'] === 'bluff' && ['bought', 'partners'].includes(String(s.flags['script:straight-face:after'])), to: 'story.mem.the-key.offer.bought'},
+  {key: 'story.m.the-key.offer', when: s => s.flags['script:straight-face:where'] === 'bluff' && s.flags['script:straight-face:after'] === 'sold', to: 'story.mem.the-key.offer.sold'},
   // the promise to his mate, as the night was lived (heist.ts → wasOf): at the gate, or behind the counter, there are no two
   // stubs and no "here we are at the whistle"; inside, the long way round is remembered
   {key: 'story.m.the-promise.aftermath', when: is('heist:the-promise:was', 'gate'), to: 'story.m.the-promise.aftermath.gate'},

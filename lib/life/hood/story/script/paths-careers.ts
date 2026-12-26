@@ -50,7 +50,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   ...career('JOB08', {first: 'press-cropped', until: UNTIL.life}, [
     ['photo-refusal', '2', 30, MATE, 'ground', [['raise-it', [go('ground'), t('mate', 'refuse')]], ['the-wide-one', [get('kiosk', 'tape'), go('ground')]]],
       [['lower', [sf('JOB08', 'refusal', 'respected'), bond('mate', 2)]], ['shoot', [sf('JOB08', 'refusal', 'ignored'), bond('mate', -2)]]], [], 'one-exposure', 'one-exposure'],
-    ['photo-reunion', '3', 31, NEIGHBOUR, 'ground', [['the-family', [go('ground'), t('neighbour', 'reunion')]], ['step-back', [go('corner'), go('ground')]]],
+    ['photo-reunion', '3', 31, NEIGHBOUR, 'ground', [['the-family', [go('ground'), t('neighbour', 'reunion')]], ['step-back', [go('corner')]]],
       [['whole', [sf('JOB08', 'frame', 'whole'), keep('reunion-print')]], ['tight', [sf('JOB08', 'frame', 'cropped')]]], [], 'one-exposure', 'one-exposure'],
   ]),
   /* JOB17 · fanzine editor (entry: PRESS.01, seven seconds shorter) */
@@ -95,7 +95,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   ...career('JOB15', {first: 'away-other-table', until: UNTIL.life}, [
     ['liaison-explain', '2', 30, NEIGHBOUR, 'ground', [['both-gates', [go('ground'), t('neighbour', 'gates')]], ['the-notice', [get('kiosk', 'paper'), go('ground')]]],
       [['private', [sf('JOB15', 'complaint', 'protected'), {rep: 1}]], ['name-him', [sf('JOB15', 'complaint', 'exposed')]]], [], 'ticket-desk', 'concourse-walk'],
-    ['liaison-verify', '3', 31, NEIGHBOUR, 'ground', [['in-person', [go('ground'), t('neighbour', 'verify')]], ['by-phone', [get('kiosk', 'phonecard'), go('ground')]]],
+    ['liaison-verify', '3', 31, NEIGHBOUR, 'ground', [['in-person', [go('ground'), t('neighbour', 'verify')]], ['by-phone', [get('kiosk', 'phonecard')]]],
       [['checked', [sf('JOB15', 'remedy', 'verified'), {rep: 1}]], ['assumed', [sf('JOB15', 'remedy', 'assumed')]]], [keep('liaison-card')], 'find-my-people', null],
   ]),
   /* JOB10 · printmaker and shirt designer (entry: HOME.01, the red wall) */

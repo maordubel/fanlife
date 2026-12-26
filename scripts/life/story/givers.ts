@@ -80,6 +80,9 @@ const PIN: Readonly<Record<string, string>> = {
   // the approved script's own evenings (half-scarf.ts): the kitchen is his mother's, the running is his friend's,
   // and the paper is brought by the friend who reads
   'half-a-loaf': 'rachel', 'other-half': 'rachel', 'wrong-shirt': 'mate', 'the-photo': 'amit', 'rubber-band': 'mate', 'good-tickets': 'mate',
+  // the grown nights (grown-nights.ts): the drummer lent the drum, the gate organiser counts his people, the hall is Efi's, the
+  // answer in print is Amit's; his mother sends them off and hears the key; the friend from the service holds the row
+  'happy-city': 'keren', 'lent-drum': 'melamed', 'forty-people': 'asaf', 'our-own-wall': 'efi', 'wet-socks': 'efi', 'until-morning': 'amit', 'the-small-lamp': 'rachel', 'one-more-seat': 'yaron', 'count-them-back': 'rachel',
   'lost-ball': 'rachel', 'pao-wall': 'mate', 'ul08-loud-one': 'rachel', 'md19-morning': 'rachel', 'pao-circle': 'rachel',
   // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own
   // photo, stories, car and first folding chair; the kiosk man closing his own shop; the mother who grounds him

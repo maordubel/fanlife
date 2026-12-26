@@ -506,7 +506,7 @@ function cast(s: FlightS): Cast[] {
     for (const w of [0, 1] as const) { const f = friendAt(s, w), on = s.t - s.sent[w] < 3.4; out.push(C(w ? 'boy:1' : 'mate', {...f, y: s.base, v: gone ? 3 + w : f.v}, 0, {...run, mood: 'smile', gesture: on ? 'wave' : null})) }
     return out
   }
-  if (s.v === 'crowd') { const limp = Math.abs(Math.sin(s.t * 3.1)), out = [C('man:4', P(1.1 * Math.sin(s.d * 0.07), 0, s.gap), 0, {speed: 1.7, dive: 0.16 * limp, lean: 0.1, mood: 'neutral'})]
+  if (s.v === 'crowd') { const limp = Math.abs(Math.sin(s.t * 3.1)), out = [C('mate', P(1.1 * Math.sin(s.d * 0.07), 0, s.gap), 0, {speed: 1.7, dive: 0.16 * limp, lean: 0.1, mood: 'neutral'})]
     const near = s.hug ? null : s.things.find(x => x.k === 'hug' && !x.done && x.v - s.d < 13), who = s.hug ? s.hug.who : near ? near.id % 2 : 0
     if (s.hug) out.push(C(`man:${who}`, P(s.u + 0.12, 0, 0.52), HOME, {speed: 0, mood: 'laugh', joy: 1, lean: 0.12, reachR: P(s.u - 0.22, 1.3, -0.12), reachL: P(s.u + 0.26, 1.35, -0.12)})); else if (near) out.push(C(`man:${who}`, P(laneU(s, near.lanes[0]!), 0, near.v - s.d), HOME, {speed: 0, mood: 'laugh', joy: 1, celebrate: true}))
     return out }
@@ -530,7 +530,7 @@ function lastCast(s: FlightS): Cast[] {
   const k = clamp(s.pt / 3.2)
   if (s.v === 'yards') return [C('mate', P(0.85, 0, 0.35), s.pt > 1.9 ? HOME : 0, {speed: 0, panting: true, mood: 'worried'}), C('her', P(-1.52, 2.86, 1.82), -2.45, {speed: 0, mood: 'smile', lookDown: 0.5, lean: 0.24, reachR: P(-1.2, 3.84, 1.4), reachL: P(-1.2, 4.04, 1.4), grip: 1}), ...PACK.yards!.map((w, i) => C(w, P([-0.55, 0.75, 1.75][i]!, 0, -5.4 + 2 * k - i * 0.5), 0, {speed: k < 1 ? 1.4 : 0, panting: i > 0, mood: 'neutral'}))]
   if (s.v === 'bait') return PACK.bait!.slice(0, s.men).map((w, i) => C(w, P([-0.7, 0.8, 1.7][i]!, 0, -6.6 + 2.4 * k - i * 0.6), 0, {speed: k < 1 ? 1.5 : 0, panting: true, mood: 'neutral'}))
-  if (s.v === 'crowd') return [C('man:4', P(1.3, 0, 5.2 + s.pt * 0.6), 0, {speed: 1.2, dive: 0.15 * Math.abs(Math.sin(s.t * 3.1)), mood: 'neutral'}), C('man:0', P(-1.5, 0, 1.6), HOME - 0.6, {speed: 0, mood: 'laugh', celebrate: true})]
+  if (s.v === 'crowd') return [C('mate', P(1.3, 0, 5.2 + s.pt * 0.6), 0, {speed: 1.2, dive: 0.15 * Math.abs(Math.sin(s.t * 3.1)), mood: 'neutral'}), C('man:0', P(-1.5, 0, 1.6), HOME - 0.6, {speed: 0, mood: 'laugh', celebrate: true})]
   if (s.v === 'sound') return [C('guard:0', P(0, 0, 2.5), HOME, {speed: 0, mood: 'neutral', reachR: P(0.18, 1.02, 1.9)})]
   return room(s)
 }
@@ -583,7 +583,7 @@ function endOf(s: FlightS): End {
     // nobody is following him. They went back to where they were
     case 'turned-back': return {hero: A(P(-0.2, 0, 0), HOME, {speed: 0, panting: true, mood: 'worried'}), cast: PACK.bait!.map((w, i) => C(w, P([-0.5, 0.6, 1.4][i]!, 0, -6 - i * 0.6 - 3.4 * k), HOME, {speed: 1.4, mood: 'neutral'})), cam: [0.75, 1.75, 2.7, 0.1, 1.2, -4, 50]}
 
-    case 'limp': return {hero: A(P(-0.45, 0, -0.2 + 1.2 * k), 0, {speed: 1.1, mood: 'surprised'}), cast: [C('man:4', P(0.25, 0, 2.2 + 1.4 * k), 0, {speed: 1.1, dive: 0.14 * Math.abs(Math.sin(s.t * 3.1)), mood: 'neutral'})], cam: [-1.3, 1.6, -3.1 + 0.6 * k, 0.1, 1.2, 2.4, 50], props: [{k: 'arches', at: P(0, 0, 3.6), lit: true}]}
+    case 'limp': return {hero: A(P(-0.45, 0, -0.2 + 1.2 * k), 0, {speed: 1.1, mood: 'surprised'}), cast: [C('mate', P(0.25, 0, 2.2 + 1.4 * k), 0, {speed: 1.1, dive: 0.14 * Math.abs(Math.sin(s.t * 3.1)), mood: 'neutral'})], cam: [-1.3, 1.6, -3.1 + 0.6 * k, 0.1, 1.2, 2.4, 50], props: [{k: 'arches', at: P(0, 0, 3.6), lit: true}]}
     // the loudest night there is, and he is on a bench by himself with his supper
     case 'pita': return {hero: A(P(-0.45, 0, 0.6 + 0.6 * (1 - e)), HOME, {speed: 0, sit: e > 0.75, mood: 'warm', panting: t < 1}), cast: [C('big', P(0.42, 0, 0.6), HOME + 0.25, {speed: 0, sit: true, mood: 'neutral', reachR: P(0.3, k > 0.6 ? 1 : 1.18, 0.22), lookDown: 0.2})], cam: [-0.3, 1.15, -2.8, 0, 0.85, 0.6, 46], props: [{k: 'bench', at: P(0, 0, 0.62)}, {k: 'paper', at: P(0.3, k > 0.6 ? 1 : 1.18, 0.2), size: 0.35}]}
     case 'megaphone': return {hero: A(P(0, 1.42, 0.6), HOME, {speed: 0, mood: 'proud', joy: 1, reachR: P(0.05, 2.98, 0.28), grip: 1, celebrate: false, reachL: P(-0.5, 3.1, 0.35)}), cast: [C('man:0', P(-1.35, 0, -0.5), 0.2, {speed: 0, mood: 'laugh', celebrate: true}), C('man:1', P(1.4, 0, -0.3), -0.2, {speed: 0, mood: 'laugh', celebrate: true})], cam: [0.6, 1.35, -4.4, 0, 2, 0.6, 56], props: [{k: 'car', at: P(0, 0, 0.6), yaw: Math.PI / 2}, {k: 'megaphone', at: P(0.04, 3, 0.2)}]}

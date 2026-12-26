@@ -15,6 +15,7 @@ import {TEEN, TEEN_SIDES, TEEN_SPINE, TEEN_STANDING} from './teen'
 import {YOUNG, YOUNG_SIDES, YOUNG_SPINE, YOUNG_STANDING} from './young'
 import {ADULT, ADULT_SIDES, ADULT_SPINE, ADULT_STANDING} from './adult'
 import {GROWN_MISSIONS} from './grownup'
+import {GROWN_NIGHTS} from './grown-nights'
 import type {Mission, RouteId, StageId, StoryState} from './types'
 import {heistSides} from './heist'
 import {TRACK_MISSIONS} from './tracks'
@@ -57,7 +58,7 @@ export const LIFE_STAGES: readonly LifeStage[] = STAGES_AS_WRITTEN.map(s => ({..
 /** the written life, slot after slot, from six to forty-eight */
 export const LIFE_SPINE: readonly (readonly string[])[] = LIFE_STAGES.flatMap(s => s.spine)
 /** every mission of the life: chapters, small jobs and standing work, and every club track's stations (each open only on its own club) */
-export const LIFE_MISSIONS: readonly Mission[] = [...LIFE_STAGES.flatMap(s => [...s.missions, ...s.sides, ...s.standing]), ...TRACK_MISSIONS, ...SCRIPT_MISSIONS, ...GROWN_MISSIONS]
+export const LIFE_MISSIONS: readonly Mission[] = [...LIFE_STAGES.flatMap(s => [...s.missions, ...s.sides, ...s.standing]), ...TRACK_MISSIONS, ...SCRIPT_MISSIONS, ...GROWN_MISSIONS, ...GROWN_NIGHTS]
 // the pace pass (pace.ts; owner, 20.12.2026): the road between two things he does is cut, one conversation is one line
 /** the steps the pace pass keeps: a line that opens a game, and the step the way's game opens after (read on the way as it stands) */
 export const paceKeep = (m: Mission, a: Mission['approaches'][number]): KeepStep => { const at = wayAct(m, a.id)?.at

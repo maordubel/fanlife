@@ -36,7 +36,7 @@ export type Effect =
   | {drop: string}
 
 /** when an approach or a mission is open. Every listed flag must be set / unset; `money` is the least he must hold. */
-export type Cond = {has?: string[]; not?: string[]; money?: number; /** at least one of these is set (a path opened by any of several earlier choices) */ any?: string[]}
+export type Cond = {has?: string[]; not?: string[]; money?: number; /** at least one of these is set (a path opened by any of several earlier choices) */ any?: string[]; /** a little one sleeps at his home: his own, or his godchild (he may have said "No. Us is enough": love.ts → love:kids) */ little?: true}
 
 /** one thing to do in the street; the adapter turns it into a RUSH step at the person's or the place's own spot */
 export type StoryStep =

@@ -206,7 +206,7 @@ export const CARDS: readonly Card[] = [
     ways: [
       {id: 'cups', steps: [go('corner'), talk('neighbour', s('m15-espresso', 'cups'))], fx: [sf('F16', 'cafe', 'argued')]},
       {id: 'napkin', steps: [get('kiosk', 'paper'), talk('neighbour', s('m15-espresso', 'cups'))], fx: [sf('F16', 'cafe', 'napkin')]},
-      {id: 'pass-by', steps: [go('corner'), go('kiosk')], fx: [sf('F16', 'cafe', 'passed')]},
+      {id: 'pass-by', steps: [go('corner')], fx: [sf('F16', 'cafe', 'passed')]},
     ],
     turn: [{id: 'toast', fx: [sf('F16', 'host'), {bond: 'neighbour', n: 2}, lean('away')]}, {id: 'sign', fx: [sf('F16', 'napkin-signed'), {bond: 'neighbour', n: 1}]}, {id: 'go', fx: [sf('F16', 'left-early')]}],
     close: null, converge: talk('neighbour', s('m15-espresso', 'end')),

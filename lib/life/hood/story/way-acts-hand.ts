@@ -81,6 +81,9 @@ const HAND: Readonly<Record<string, string>> = {
   'f14-evening/go': 'find-my-people spot-the-shirt', 'f22-left/group': 'find-my-people one-exposure', 'f23-not-kept/here': 'find-my-people', 'the-end/lookout': 'find-my-people four-sightlines', 
   // the picture
   'the-photo/ask-for-it': 'who-was-there one-exposure', 'rubber-band/kick': 'first-touch street-football', 'other-half/beside-it': 'keepsake-give', 'good-tickets/warn-them': 'ticket-desk three-yeses',
+  // the smaller evening of each grown night (grown-nights.ts)
+  'happy-city/the-kiosk': 'find-my-people', 'lent-drum/ring-round': 'phone-call', 'forty-people/the-tickets': 'ticket-desk', 'our-own-wall/the-lines': 'chalk-goal', 'wet-socks/the-yard': 'crate-shift',
+  'until-morning/the-press': 'print-room', 'the-small-lamp/down-to-the-stop': 'last-bus find-my-people dads-pace', 'one-more-seat/hold-the-row': 'lost-scarf', 'count-them-back/his-arm': 'dads-pace',
   'photo-refusal/the-wide-one': 'one-exposure', 'photo-reunion/step-back': 'one-exposure find-my-people', 'f20-picture/wait': 'one-exposure find-my-people', 'f20-picture/pose': 'one-exposure spot-the-shirt', 'ata-third-drawing/three-views': 'one-exposure four-sightlines',
   // the counter, the crates, the coins
   'pay-back/work': 'crate-shift late-shift', 'kiosk-shift/stock': 'crate-shift late-shift', 'f13-wage/full': 'crate-shift late-shift', 'f13-wage/refuse': 'three-yeses coin-count', 'the-week/the-shift': 'late-shift crate-shift', 'papers/counter': 'late-shift coin-count',
@@ -99,7 +102,7 @@ const HAND: Readonly<Record<string, string>> = {
   'scout-report/ask-consent': 'three-yeses ticket-desk', 'the-calendar/ask-first': 'three-yeses drawer-pull', 'oly-may-slot/swap-evening': 'three-yeses phone-call', 'local-cel/invite': 'three-yeses coin-count', 'the-news/kiosk-first': 'late-shift programme-hunt', 
   'street-two-witnesses/a-quiet-meal': 'keepsake-give',
   // read again line by line beside its game (24.12.2026): what he is asked to do is what his hand does
-  'agent-big-number/the-coaches': 'chalk-goal find-my-people', 'away-abroad/the-cheap-way': 'bus-fare platform-run four-journeys', 'away-exits/walk-by': 'dads-pace four-journeys',
+  'agent-big-number/the-coaches': 'chalk-goal find-my-people three-yeses', 'away-abroad/the-cheap-way': 'bus-fare platform-run four-journeys', 'away-exits/walk-by': 'dads-pace four-journeys',
   'away-somewhere/the-key': 'pocket-check drawer-pull', 'badge-after-shift/the-cup': 'cup-table keepsake-give',
   'badge-yellow-lid/the-vendor': 'programme-hunt spot-the-shirt', 'bio-away/manifest': 'ticket-desk three-yeses kit-detective', 'bio-crew/hold-back': 'dads-pace concourse-walk', 'bio-family/the-step': 'terrace-echo four-sightlines',
   'bio-kiosk/ledger': 'ticket-desk sticker-triangle', 'bio-kiosk/the-tin': 'packet-open sticker-triangle', 'bio-maker/drum': 'encore-beat terrace-echo',

@@ -41,6 +41,9 @@ describe('LIFE · the street knows (lib/life/hood/streetTalk.ts)', () => {
     expect(say('kiosk', 0)!.key).not.toBe(say('kiosk', 1)!.key)
     expect(say('dad', 0, {lived: [{date: '24 May 1986', result: '1–0'}]})!.key).not.toBe(say('dad', 1, {lived: [{date: '24 May 1986', result: '1–0'}]})!.key)
   })
+  it('two grown men do not play at being a player', () => {
+    for (let turn = 0; turn < 6; turn++) { expect(say('mate', turn, {age: 31})?.key).toMatch(/mate\.(knee|boots)$/); expect(say('mate', turn, {age: 11})?.key).toMatch(/mate\.(be|swap)$/) }
+  })
   it('knows what he has found, and speaks of a night only when he lived it', () => {
     expect(say('kiosk', 0)!.key).toBe('hood.street.kiosk.sticker')
     expect(say('kiosk', 0, {have: ['xx:2']})!.key).toBe('hood.street.kiosk.have')

@@ -25,7 +25,7 @@ const before = (cards: readonly CardThing[], year: number) => cards.filter(c => 
 const at = <T,>(list: readonly T[], turn: number): T | null => (list.length ? list[((turn % list.length) + list.length) % list.length]! : null)
 
 /** what this person opens with now, or null when the record has nothing for him to say */
-export function streetLine(o: {who: StreetWho; things: HoodThings | null | undefined; year: number | null; /** stickers found */ have: readonly string[]; /** the dated nights he has lived, oldest first */ lived: readonly LivedNight[]; /** how many times he has talked to this person */ turn: number; /** the father's name as the street says it (cast.ts → castName): the kiosk and next door know whose boy he is */ dad?: string | null}): StreetLine | null {
+export function streetLine(o: {who: StreetWho; /** his age: past twenty nobody plays at being a player any more */ age?: number; things: HoodThings | null | undefined; year: number | null; /** stickers found */ have: readonly string[]; /** the dated nights he has lived, oldest first */ lived: readonly LivedNight[]; /** how many times he has talked to this person */ turn: number; /** the father's name as the street says it (cast.ts → castName): the kiosk and next door know whose boy he is */ dad?: string | null}): StreetLine | null {
   const {who, things, year, turn} = o
   if (!things || year === null) return null
   const now = active(things.cards, year), old = before(things.cards, year), kit = kitOfYear(things, year)
@@ -38,6 +38,8 @@ export function streetLine(o: {who: StreetWho; things: HoodThings | null | undef
   if (who === 'kiosk') {
     if (man) topics.push(o.have.includes(man.id) ? {key: 'hood.street.kiosk.have', vars: {player: manShown(man.name)}} : {key: 'hood.street.kiosk.sticker', vars: {player: manShown(man.name)}})
     if (kitNow) topics.push({key: 'hood.street.kiosk.shirt', vars: {season: kitNow.season}})
+  } else if (who === 'mate' && (o.age ?? 0) >= 20) {
+    if (man) topics.push({key: 'hood.street.mate.knee', vars: {player: manShown(man.name)}}, {key: 'hood.street.mate.boots', vars: {player: manShown(man.name)}})
   } else if (who === 'mate') {
     if (man) topics.push({key: 'hood.street.mate.be', vars: {player: manShown(man.name)}})
     const two = at(now, turn + 2)
@@ -55,6 +57,6 @@ export function streetLine(o: {who: StreetWho; things: HoodThings | null | undef
   return at(topics.filter((t): t is StreetLine => !!t), turn)
 }
 
-export const STREET_KEYS = ['hood.street.kiosk.have', 'hood.street.kiosk.sticker', 'hood.street.kiosk.shirt', 'hood.street.mate.be', 'hood.street.mate.swap', 'hood.street.dad.night', 'hood.street.dad.watch', 'hood.street.neighbour.old', 'hood.street.neighbour.night', 'hood.street.neighbour.new'] as const
+export const STREET_KEYS = ['hood.street.kiosk.have', 'hood.street.kiosk.sticker', 'hood.street.kiosk.shirt', 'hood.street.mate.be', 'hood.street.mate.swap', 'hood.street.mate.knee', 'hood.street.mate.boots', 'hood.street.dad.night', 'hood.street.dad.watch', 'hood.street.neighbour.old', 'hood.street.neighbour.night', 'hood.street.neighbour.new'] as const
 /** the family lines (they need `{dad}`) */
 export const STREET_FAMILY_KEYS = ['hood.street.kiosk.family', 'hood.street.neighbour.family'] as const

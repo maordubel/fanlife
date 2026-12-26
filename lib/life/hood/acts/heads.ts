@@ -20,7 +20,7 @@ export const headWorld = (act: string): HeadWorld => (Object.keys(ACTS) as (keyo
 export const HEAD_WORDS: Readonly<Record<string, string>> = {
   'story.act.head.none': 'Red card',
   'story.act.head.ball.3.0': 'Hat-trick!', 'story.act.head.ball.3.1': 'Top corner!',
-  'story.act.head.ball.2.0': 'In off the post', 'story.act.head.ball.2.1': 'A brace!',
+  'story.act.head.ball.2.0': 'Post, and in!', 'story.act.head.ball.2.1': 'A brace!',
   'story.act.head.ball.1.0': 'Off the bar!', 'story.act.head.ball.1.1': 'Second leg?',
   'story.act.head.stand.3.0': 'The whole end sings', 'story.act.head.stand.3.1': 'The stand is up!',
   'story.act.head.stand.2.0': 'Half the end sings', 'story.act.head.stand.2.1': 'Voice gone',
