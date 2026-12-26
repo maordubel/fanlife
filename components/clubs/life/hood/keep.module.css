@@ -1,7 +1,7 @@
 /* LIFE · the hood — the drawn things (KeepObject.tsx). The materials are here, once: paper, ink, metal, wood, and the club's two
    colours as the page already wears them. Paper is lit by a lamp, never by a screen: every light tone leans warm, none is yellow. */
 .obj {
-  --k-club: var(--lg-club, var(--life-scene-awning-red)); --k-club-d: color-mix(in srgb, var(--k-club) 74%, var(--life-scene-black));
+  --k-club: var(--lg-cloth, var(--lg-club, var(--life-scene-awning-red))); /* what is sewn is the red of the shirt, not of the sign over the shop (26.12.2026) */ --k-club-d: color-mix(in srgb, var(--k-club) 74%, var(--life-scene-black));
   --k-two: var(--lg-accent-2, var(--life-scene-white)); --k-two-d: color-mix(in srgb, var(--k-two) 82%, var(--life-scene-black));
   --k-white: color-mix(in srgb, var(--life-scene-white) 88%, var(--life-scene-awning-cream)); --k-paper: color-mix(in srgb, var(--life-scene-white) 62%, var(--life-scene-awning-cream)); --k-paper2: color-mix(in srgb, var(--life-scene-awning-cream) 90%, var(--life-scene-roof-brown));
   --k-old: color-mix(in srgb, var(--life-scene-awning-cream) 78%, var(--life-scene-roof-brown)); --k-fibre: var(--life-scene-white); --k-ink: var(--life-scene-navy); --k-soft: color-mix(in srgb, var(--life-scene-navy) 52%, var(--life-scene-awning-cream)); --k-faint: color-mix(in srgb, var(--life-scene-navy) 26%, transparent);

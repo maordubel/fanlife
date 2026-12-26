@@ -35,6 +35,7 @@ import {skinnedNext} from './skinTier'
 import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
 import {swapNow} from './swap'
 import {FAR_BODY, farBodies} from './farBody'
+import {redHeld} from './coat'
 import {createTailor} from './dressOutfit'
 import {IN_HAND, type Outfit} from '../../wardrobe/types'
 import {anatomyOf, SIDES, type Side} from './anatomy'
@@ -178,8 +179,7 @@ const tintLift = (c: THREE.Color, k: number) => c.convertLinearToSRGB().lerp(WHI
 const hsl = {h: 0, s: 0, l: 0}
 /** a club's cloth: the more colour in it, the less white and light it takes (a bright red leaves the film tone map orange); a white shirt stays white */
 const clothLift = (c: THREE.Color, k: number) => { const s = c.getHSL(hsl, THREE.SRGBColorSpace).s * (1 - Math.abs(2 * hsl.l - 1)); tintLift(c, k * (1 - s)).multiplyScalar(1 - 0.38 * s); const low = Math.min(c.r, c.g, c.b) * 0.5 * s; c.r -= low; c.g -= low; c.b -= low * 0.4
-  // a pure red in a noon sun: the film tone map pushes it over to orange, and a rival wears orange. A breath of blue in it holds it red (the lads behind the ball gate, 26.12.2026)
-  if (s > 0.5 && c.r > 4 * c.g && c.r > 4 * c.b) { c.g *= 0.4; c.b = Math.max(c.b, c.r * 0.065); c.multiplyScalar(0.88) } return c }
+  return s > 0.5 ? redHeld(c) : c }
 /** a stable number for a person who has no street seed (a named one): what he is made of, never Math.random, so he stands
  *  the same way on every visit */
 function stableSeed(h: Human): number {

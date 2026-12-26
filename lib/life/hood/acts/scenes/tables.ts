@@ -141,7 +141,7 @@ export const cratesScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
     const k = s.kinds[s.at]; if (!k) return
     const beat = Math.min(1, Math.max(0, (s.pt - s.at * crateBeat(s)) / crateBeat(s))), wob = fx.reduced ? 0 : Math.sin(now * 9) * 0.02 * beat, lift = fx.reduced ? 0 : (1 - Math.min(1, beat * 5)) * H * 0.05
     squashed(g, W * 0.5, H * 0.42, fx.pop, fx.reduced, () => { foot(g, W * 0.5, H * 0.545, W * 0.2, 0.7); sprite(g, k === 'glass' ? 'bottles' : 'cans', W * 0.5, H * 0.55 - lift, {h: W * (k === 'glass' ? 0.34 : 0.26), rot: wob, tint: k === 'cans' ? club : undefined}) })
-    const go = fx.reduced ? 0 : Math.sin(now * 5) * 8; chalkArrow(g, W * (k === 'glass' ? 0.12 : 0.88) + (k === 'glass' ? -go : go), H * 0.72, W * 0.06, k === 'glass' ? Math.PI : 0, LOOK.paper)
+    const go = fx.reduced ? 0 : Math.sin(now * 5) * 8; chalkArrow(g, W * (k === 'glass' ? 0.12 : 0.88) + (k === 'glass' ? -go : go), H * 0.635, W * 0.06, k === 'glass' ? Math.PI : 0, LOOK.paper)
     g.lineWidth = 12; g.lineCap = 'round'; g.strokeStyle = alpha(LOOK.night, 0.6); g.beginPath(); g.moveTo(W * 0.35, H * 0.63); g.lineTo(W * 0.65, H * 0.63); g.stroke(); g.strokeStyle = beat > 0.75 ? ink.accent : LOOK.paper; g.beginPath(); g.moveTo(W * 0.35, H * 0.63); g.lineTo(W * (0.35 + 0.3 * (1 - beat)), H * 0.63); g.stroke(); return
   }
   // the van is empty: his open hand, the foreman's with the notes, and one note at a time between them (what the glass cost stays up there)
@@ -176,8 +176,8 @@ export const cuffsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) 
   g.strokeStyle = LOOK.paper; g.lineWidth = 19; g.beginPath(); g.moveTo(nx - nw, ny - H * 0.012); g.quadraticCurveTo(nx, ny + H * 0.045, nx + nw, ny - H * 0.012); g.stroke()
   for (const k of [0, 1] as const) {
     // the sleeve hangs past the hand; every turn brings it up his arm
-    const c = cuffAt(s, k), m = k ? 1 : -1, x = W * (c.x + m * 0.008 * (3 - s.rolls[k])), y = H * (c.y + 0.1 * (1 - s.rolls[k] / CUFFS.per)), ax = nx + m * sw * 0.8, w = W * 0.125
-    const sleeve = () => { g.beginPath(); g.moveTo(ax - m * sw * 0.1, sy - H * 0.012); g.quadraticCurveTo(ax + m * sw * 0.2, sy + H * 0.008, ax + m * sw * 0.32, sy + H * 0.07); g.quadraticCurveTo(x + m * w * 0.5, (sy + H * 0.05 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.5, (sy + H * 0.26 + y) / 2, ax - m * sw * 0.08, sy + H * 0.13); g.closePath() }
+    const c = cuffAt(s, k), m = k ? 1 : -1, /* his arm is inside it (it stood beside an empty sleeve until 26.12.2026) */ x = nx + m * Math.max(own * 1.36, W * Math.abs(c.x - 0.5)) , y = H * (c.y + 0.1 * (1 - s.rolls[k] / CUFFS.per)), ax = nx + m * sw * 0.8, w = Math.max(W * 0.14, own * 0.62)
+    const sleeve = () => { g.beginPath(); g.moveTo(ax - m * sw * 0.1, sy - H * 0.012); g.quadraticCurveTo(ax + m * sw * 0.3, sy + H * 0.006, ax + m * sw * 0.52, sy + H * 0.075); g.quadraticCurveTo(x + m * w * 0.5, (sy + H * 0.05 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.5, (sy + H * 0.26 + y) / 2, ax - m * sw * 0.08, sy + H * 0.13); g.closePath() }
     shade(g, 20, 10, 0.5, -m * 4); sleeve(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); sleeve(); g.clip(); knitted(x - W * 0.2, ny, W * 0.4, H * 0.6)
     g.fillStyle = light(x + m * w * 0.1, w * 0.72); g.fillRect(x - W * 0.3, ny - H * 0.05, W * 0.6, H)
     // the cloth gathers above the cuff, the more he has to spare
