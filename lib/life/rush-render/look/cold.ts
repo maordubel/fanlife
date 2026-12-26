@@ -41,6 +41,10 @@ export function coldKeeper(d: ColdDeps): Cold {
   const reach = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
   const seen = new Map<Held, number>(), cold = new Set<THREE.Texture>(), waiting = new Map<THREE.Mesh, THREE.Sphere>(), worn = new WeakMap<THREE.Texture, readonly THREE.Material[]>()
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), ball = new THREE.Sphere(), rim = new THREE.Sphere(), tex: THREE.Texture[] = []
+  /** each body carries a small sheet of where its bones are, and nothing ever took one off the card: 68 of them when the street
+   *  opened, 222 after a walk round the town, and 870 pictures of every kind on the owner's phone when it closed the page after
+   *  24 minutes (report 20261226095519). A body nobody sees puts its own down; the renderer makes it anew when he is drawn */
+  const bones = new Map<THREE.Skeleton, number>()
   let next = 0, slow = 0
   const mats = (o: THREE.Mesh): THREE.Material[] => Array.isArray(o.material) ? o.material : o.material ? [o.material] : []
   const shown = (o: THREE.Object3D): boolean => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true }
@@ -122,6 +126,7 @@ export function coldKeeper(d: ColdDeps): Cold {
       const mesh = it.o as THREE.Mesh, up = it.on && it.o.visible
       if (mesh.material && mesh.geometry) {
         for (const m of mats(mesh)) r.met.add(m)
+        { const k = (mesh as unknown as THREE.SkinnedMesh).skeleton; if (k && (up || !bones.has(k))) bones.set(k, r.at) }
         const s = where(mesh)
         if (wanted(mesh, s, up, me)) { seen.set(mesh.geometry, r.at); for (const m of mats(mesh)) { const ts = of(m, r.turn); ask(mesh, s, ts, me) ; for (const t of ts) { seen.set(t, r.at); if (cold.delete(t)) d.send(t) } } }
         else r.away.push(mesh)
@@ -140,6 +145,7 @@ export function coldKeeper(d: ColdDeps): Cold {
       seen.delete(x); x.dispose()
       if ((x as THREE.Texture).isTexture) { const t = x as THREE.Texture; d.forget(t, worn.get(t) ?? []); if (wear.has(t)) cold.add(t) }
     }
+    for (const k of putDown(bones, r.at, reach.rest, COLD.most)) { bones.delete(k); k.dispose() }
     // (a thing taken off the street since: nobody will ask for it by name again)
     for (const t of cold) if (!wear.has(t)) cold.delete(t)
     d.round?.(r.at)
@@ -159,7 +165,7 @@ export function coldKeeper(d: ColdDeps): Cold {
     },
     look(now) { lens(); round = null; const r = begin(now); visit(r, Infinity); finish(r); next = now + COLD.every },
     isCold: t => cold.has(t),
-    reset() { round = null; seen.clear(); cold.clear(); waiting.clear() },
+    reset() { round = null; seen.clear(); cold.clear(); waiting.clear(); bones.clear() },
     count: () => ({held: seen.size, cold: cold.size, ms: Math.round(slow * 10) / 10})
   }
 }

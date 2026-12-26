@@ -60,4 +60,11 @@ describe('what the card puts down (rule life-phone-card)', () => {
     const b = got.get((benches.material as THREE.MeshStandardMaterial).map!)!, p = got.get((man.material as THREE.MeshStandardMaterial).map!)!
     expect(b.w).toBeCloseTo(2, 1); expect(b.far).toBeCloseTo(29, 1); expect(p.far).toBeCloseTo(40, 1); expect(p.w).toBe(3)
   })
+  it('a body nobody sees any more puts down the sheet of its bones, and one that is seen keeps it', () => {
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 5000), body = () => { const m = new THREE.SkinnedMesh(new THREE.BoxGeometry(1, 2, 1), new THREE.MeshStandardMaterial()), b = new THREE.Bone(); m.add(b); m.bind(new THREE.Skeleton([b])); m.frustumCulled = false; m.skeleton.computeBoneTexture(); scene.add(m); return m }
+    const near = body(), gone = body(), hidden = body(); scene.updateMatrixWorld(true); hidden.visible = false
+    const k = coldKeeper({scene, cam, me: () => ({x: 0, z: 0}), pictures: () => undefined, onCard: () => false, send: () => undefined, forget: () => undefined}); k.look(0); scene.remove(gone)
+    for (let t = 1; t < COLD.rest + 4; t++) k.look(t)
+    expect(near.skeleton.boneTexture).not.toBeNull(); expect(gone.skeleton.boneTexture).toBeNull(); expect(hidden.skeleton.boneTexture).toBeNull()
+  })
 })
