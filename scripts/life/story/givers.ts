@@ -77,8 +77,9 @@ const PIN: Readonly<Record<string, string>> = {
   'm10-rival-bus': 'organiser',
   // one coat, two men, twenty-three years: both nights are his mate's
   'pao-other-side': 'mate', 'pao-same-coat': 'mate',
-  // the approved script's own evenings (half-scarf.ts): the kitchen is his mother's, the running is his friend's
-  'half-a-loaf': 'rachel', 'other-half': 'rachel', 'wrong-shirt': 'mate', 'the-photo': 'mate', 'rubber-band': 'mate', 'good-tickets': 'mate',
+  // the approved script's own evenings (half-scarf.ts): the kitchen is his mother's, the running is his friend's,
+  // and the paper is brought by the friend who reads
+  'half-a-loaf': 'rachel', 'other-half': 'rachel', 'wrong-shirt': 'mate', 'the-photo': 'amit', 'rubber-band': 'mate', 'good-tickets': 'mate',
   'lost-ball': 'rachel', 'pao-wall': 'mate', 'ul08-loud-one': 'rachel', 'md19-morning': 'rachel', 'pao-circle': 'rachel',
   // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own
   // photo, stories, car and first folding chair; the kiosk man closing his own shop; the mother who grounds him
@@ -110,11 +111,11 @@ const PIN: Readonly<Record<string, string>> = {
   'm12-paycheck': 'kiosk', 'home-a-sentence': 'keren', 'home-two-keys': 'keren', 'street-two-witnesses': 'keren', 'm13-one-chair': 'keren', 'm17-two-circles': 'rachel',
   // and who asks beside them stays who asked: a pin never moves another mission's person (one exception, 25.12.2026:
   // `gang-after-loss` is Keren's, the one who starts the tune, and no longer the neighbour's)
-  'away-other-table': 'fan-azoulay', 'bio-crew': 'crowd-dudu', 'bio-maker': 'crowd-dudu', 'bus-envelope': 'asaf', 'gang-after-loss': 'keren', 'home-red-wall': 'crowd-dudu', 'home-return-shift': 'metuki', 'home-two-bars': 'asaf', 'intl-names': 'uli', 'kit-close-the-bag': 'amit', 'local-par': 'crowd-shani', 'm02-left-foot': 'mate', 'm18-loupe': 'dor', 'm23-eye-level': 'mate', 'md05-kickoff': 'rachel', 'md15-last-stretch': 'barry', 'par-wall': 'kiosk', 'r-abroad-s1': 'metuki', 'r-dist-s2': 'lina', 'r-owner-s1': 'freddy', 'r-owner-s2': 'crowd-inbal', 'r-ter-s5': 'uli', 'return-empty-corner': 'alex', 'ul04-shove': 'crowd-limor', 'ul05-banner': 'melamed', 'agent-last-chair': 'alex', 'kit-bag': 'kiosk', 'pay-back': 'kiosk', 'curator-hanger': 'crowd-erez', 'move-up-across': 'yaron', 'raj-wall': 'crowd-dudu', 'sponsor-patch': 'nico', 'kiosk-reserved': 'fan-azoulay', 'hpt-wall': 'kiosk', 'md02-green': 'rachel', 'street-the-name': 'kiosk', 'r-abroad-s4': 'dad',
+  'away-other-table': 'fan-azoulay', 'bio-crew': 'crowd-dudu', 'bio-maker': 'crowd-dudu', 'bus-envelope': 'asaf', 'gang-after-loss': 'keren', 'home-red-wall': 'crowd-dudu', 'home-return-shift': 'metuki', 'home-two-bars': 'asaf', 'intl-names': 'uli', 'kit-close-the-bag': 'amit', 'local-par': 'crowd-shani', 'm02-left-foot': 'mate', 'm18-loupe': 'dor', 'm23-eye-level': 'mate', 'md05-kickoff': 'rachel', 'md15-last-stretch': 'barry', 'par-wall': 'kiosk', 'r-abroad-s1': 'metuki', 'r-dist-s2': 'lina', 'r-owner-s1': 'freddy', 'r-owner-s2': 'crowd-inbal', 'r-ter-s5': 'uli', 'return-empty-corner': 'alex', 'ul04-shove': 'crowd-limor', 'ul05-banner': 'melamed', 'agent-last-chair': 'alex', 'kit-bag': 'kiosk', 'pay-back': 'kiosk', 'curator-hanger': 'crowd-erez', 'move-up-across': 'yaron', 'raj-wall': 'mate', 'sponsor-patch': 'nico', 'kiosk-reserved': 'fan-azoulay', 'hpt-wall': 'kiosk', 'md02-green': 'rachel', 'street-the-name': 'kiosk', 'r-abroad-s4': 'dad',
   // the roof (24.12.2026): the neighbour with the ladder; the three whose load it moved keep who they had
   'hta-the-roof': 'neighbour', 'pao-the-roof': 'neighbour', 'ul06-gate': 'rachel',
   'r-create-s1': 'rachel', 'pao-the-chair': 'neighbour',
-  'aek-leaves-early': 'crowd-aliza', 'aek-return-it': 'veteran', 'ata-first-page': 'amit', 'fanzine-proof': 'amit', 'fen-side-a':
+  'aek-six-results': 'amit', 'aek-leaves-early': 'crowd-aliza', 'aek-return-it': 'veteran', 'ata-first-page': 'amit', 'fanzine-proof': 'amit', 'fen-side-a':
   'crowd-shani', 'hpt-but-we-won': 'usher', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'crowd-aliza', 'oly-unfold':
   'crowd-maya', 'pao-call-me': 'roma', 'pao-first-look': 'crowd-inbal', 'par-after-the-lead': 'rachel', 'r-comm-s1': 'crowd-inbal',
   'raj-empty-bench': 'rachel', 'raj-stamp': 'rachel', 'stp-backwards': 'amit', 'zri-two-witnesses': 'crowd-shani',
