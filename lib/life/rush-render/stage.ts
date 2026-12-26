@@ -48,6 +48,7 @@ import {createHomeLens} from './look/homeLens'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type BusRide, type DistrictDress} from './look/district'
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
+import {createStills} from './stills'
 import {beaconNear, lightStreet, onPhone, pictureCap, sendCut, sendUnder} from './look/diet'
 import {coldKeeper, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
@@ -207,6 +208,8 @@ export type Stage = {
   /** his clothes changed while the street stands still behind a screen: he is dressed and stands at ease now (the changing room) */
   dress(hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null} | null): void
   /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean): string | null
+  /** the people of a game drawn on the glass, photographed now as they are today (stills.ts); whoever is not dressed yet is not in it: ask again */
+  stills(asks: readonly import('../hood/acts/people').StillAsk[], /** him alone and near: a bigger picture */ fine?: boolean): import('./stills').Still[]
   /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
   setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
   /** QA probe: the key of the last shirt whose whole drawing has been laid on the body ('' none yet) */
@@ -282,6 +285,22 @@ const AWAY_GROUNDS: readonly string[] = ['away-pen', 'europe-night']
 let addGen = 0
 { const P = THREE.Object3D.prototype as THREE.Object3D & {__lifeAdd?: boolean}
   if (!P.__lifeAdd) { const orig = P.add; P.add = function (this: THREE.Object3D, ...a: THREE.Object3D[]) { addGen++; return orig.apply(this, a) }; P.__lifeAdd = true } }
+
+/** who the people of a flat game are (hood/acts/people.ts): the street's own bodies, each a person of his own */
+const PAPER_FOLK: Readonly<Record<Exclude<import('../hood/acts/people').StillWho, 'me' | 'dad'>, {is: {child?: boolean; female?: boolean; grey?: boolean; heavy?: boolean; teen?: boolean; pick?: number}; cut: Outfit['top']['cut']; long: boolean; legs?: Outfit['bottom']['cut']; pants: string; tone: number; hair: number; height: number; seed: number; cap?: boolean; beard?: boolean; glasses?: boolean; scarf?: boolean; /** the body's second haircut */ hair2?: boolean}>> = {
+  man: {is: {pick: 2}, cut: 'polo', long: false, pants: '#2f3947', tone: 1, hair: 1, height: 1.79, seed: 301},
+  big: {is: {heavy: true}, cut: 'tee', long: false, pants: '#343a42', tone: 2, hair: 0, height: 1.83, seed: 302, beard: true},
+  old: {is: {grey: true}, cut: 'cardigan', long: true, legs: 'jeans', pants: '#4a453e', tone: 0, hair: 2, height: 1.72, seed: 303, glasses: true},
+  gran: {is: {female: true, grey: true}, cut: 'cardigan', long: true, pants: '#3a3d47', tone: 1, hair: 2, height: 1.6, seed: 304},
+  mum: {is: {female: true, pick: 0}, cut: 'tee', long: false, pants: '#2f3a52', tone: 1, hair: 3, height: 1.66, seed: 305, hair2: true},
+  girl: {is: {child: true, female: true}, cut: 'tee', long: false, pants: '#3a4a66', tone: 1, hair: 3, height: 1.32, seed: 306},
+  boy: {is: {child: true, pick: 0}, cut: 'tee', long: false, pants: '#33415a', tone: 2, hair: 1, height: 1.36, seed: 307},
+  teen: {is: {teen: true}, cut: 'hoodie', long: true, pants: '#2b2f38', tone: 1, hair: 0, height: 1.7, seed: 308},
+  friend: {is: {teen: true}, cut: 'bomber', long: true, pants: '#2b2f38', tone: 1, hair: 1, height: 1.72, seed: 309, scarf: true},
+  capman: {is: {pick: 6}, cut: 'windbreaker', long: true, pants: '#343a42', tone: 2, hair: 1, height: 1.78, seed: 310, cap: true},
+  capteen: {is: {teen: true}, cut: 'tee', long: false, pants: '#2b2f38', tone: 3, hair: 1, height: 1.7, seed: 311, cap: true},
+  star: {is: {pick: 4}, cut: 'training', long: false, pants: '#2b2f38', tone: 1, hair: 1, height: 1.82, seed: 312},
+}
 
 /** what the yard's other boys wear: nobody's colours */
 const BOYS = ['#5c7480', '#8a8478', '#4f5b52', '#6d5a66'] as const
@@ -3477,7 +3496,22 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     } catch { return null } finally { for (const g of gone) g.visible = true; if (alone) { scene.background = sky; renderer.toneMappingExposure = bright }
       hero.visible = was.shown; cam.position.copy(was.p); cam.quaternion.copy(was.q); cam.fov = was.fov; cam.near = was.near; cam.updateProjectionMatrix(); cam.updateMatrixWorld() }
   }
-  return {heroPhoto, dress, actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, steerYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const p = pets?.now(); return p ? {x: p.dog.x, z: p.dog.z, mode: p.dog.mode, asks: p.dog.act === 'wait', cat: {x: p.cat.x, z: p.cat.z, up: p.cat.up}} : null },
+  /** the supporters of a flat game (hood/acts/people.ts), made the first time an act asks: plain clothes of nobody's colour, the top takes the scene's */
+  const paperFolk = new Map<string, THREE.Group>()
+  const paperBody = (who: import('../hood/acts/people').StillWho): THREE.Object3D | null => {
+    if (who === 'me') return hero
+    if (who === 'dad') return named.get('dad') ?? null
+    const had = paperFolk.get(who); if (had || !troupe) return had ?? null
+    const F = PAPER_FOLK[who], cast = castFor(F.is), neutral = '#59626d'
+    const outfit: Outfit = {id: `paper-${who}`, key: `paper-${who}`, top: {cut: F.cut, a: neutral, b: '#efe8da', c: '#efe8da', long: F.long}, kit: null, bottom: {cut: F.legs ?? 'jeans', a: F.pants, b: F.pants}, shoes: null, pieces: F.cap ? [{id: 'cap', a: skin.p, b: '#efe8da'}] : [], hat: !!F.cap, scarf: !!F.scarf}
+    const f = sceneFig(`paper:${who}`, cast, {top: neutral, pants: F.pants, skin: SKIN_TONES[F.tone % SKIN_TONES.length], hair: F.is.grey ? BARRY.hair : HAIR[F.hair % HAIR.length], height: F.height, child: F.is.child, scarf: F.scarf ? scarfOf : null, pack: false, noBlob: true, rank: 1, seed: F.seed, wear: {beard: F.beard, glasses: F.glasses, hair2: F.hair2}, drop: ['Acc_beanie', 'Acc_cap_flat', ...(F.glasses ? [] : ['Acc_glasses_round'])], outfit},
+      () => figOf({kit: false, top: neutral, longSleeves: F.long, pants: F.pants, hair: HAIR[F.hair % HAIR.length], hairStyle: 'short', skinTone: SKIN_TONES[F.tone % SKIN_TONES.length]}))
+    f.visible = false; scene.add(f); paperFolk.set(who, f); return f
+  }
+  const photographer = troupe && level.hood ? createStills({renderer, scene, hemi, key, body: paperBody, coming: f => troupe!.coming(f), choose: c => troupe!.update(c.position, null, undefined, c), send: f => { if (picCap) sendUnder(f, picCap, uploaded, whole, t => { try { renderer.initTexture(t) } catch { /* drawn on first use instead */ } }) }}) : null
+  if (photographer) keep(photographer)
+  const stills = (asks: readonly import('../hood/acts/people').StillAsk[], fine = false) => photographer && !resting ? photographer.shoot(asks, fine) : []
+  return {heroPhoto, stills, dress, actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, steerYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const p = pets?.now(); return p ? {x: p.dog.x, z: p.dog.z, mode: p.dog.mode, asks: p.dog.act === 'wait', cat: {x: p.cat.x, z: p.cat.z, up: p.cat.up}} : null },
     petPlay: what => { pets?.play(what, {x: hero.position.x, z: hero.position.z, face: what === 'kick' ? viewYaw() : hero.rotation.y}); petAct = {what, t: 0} },
     ray: (nx, ny) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize(); return {o: [cam.position.x, cam.position.y, cam.position.z], d: [v.x, v.y, v.z]} }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, handsAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, leaveBike: () => { parked = false; mountK = 0; fastK = 0; riding = false; bikeOff.x = 0; bikeOff.z = 0 }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one

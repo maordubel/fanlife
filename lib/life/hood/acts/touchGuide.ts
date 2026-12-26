@@ -1,6 +1,7 @@
 import type {ActId} from '../story/script/types'
 import type {ActState} from './acts'
 import type {Act3dState} from '../acts3d/types'
+import {variantCue} from './scenes/variants'
 import {ripe, type ChantS} from '../acts3d/chant'
 import {radioSignal, type Radio} from './acts'
 import {KICK3, kickCharge, type KickS} from '../acts3d/kick'
@@ -47,6 +48,8 @@ const offset=(t:number,period:number)=>Math.abs(t/period-Math.round(t/period))
 type Tr = (k: string, vars?: Record<string, string>) => string
 const fill = (k: string, vars?: Record<string, string>): string => (CUE_WORDS[`story.act.cue.${k}`] ?? k).replace(/\{(\w+)\}/g, (_, v: string) => vars?.[v] ?? '')
 export function liveCue(id:ActId,state:ActState|Act3dState,selected=false,tr?:Tr):Cue{
+  // a scene of the script plays the game by its own rules and has its own coach line. Never wired until 26.12.2026: six of them took the page down
+  const mine=variantCue(state,tr);if(mine)return mine
   const s=state as unknown as PhaseData
   const p=s.phase,t=s.t
   const L=(k:string,vars?:Record<string,string>)=>tr?tr(`story.act.cue.${k}`,vars):fill(k,vars)

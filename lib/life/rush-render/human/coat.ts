@@ -155,6 +155,8 @@ export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
   const over = c.kind === 'leg' ? c.hip : c.under, give = {value: new THREE.Vector3(over ?? 0, over === undefined ? 0 : c.kind === 'leg' ? 1 : -1, BEHIND)}
   const print = c.kind === 'top' ? c.print : undefined
   Object.assign(u, {coG: give}, print ? {coBody: {value: print.body}, coArm: {value: print.arm}} : {})
+  // the colour itself, for whoever photographs him in another (stills.ts); a copy of the material shares it
+  if (c.kind === 'top') Object.defineProperty(m.userData, 'coat', {value: u, enumerable: false, configurable: true})
   const base = m.onBeforeCompile, key = m.customProgramCacheKey()
   m.color.set('#ffffff'); m.emissive.set('#000000')
   m.onBeforeCompile = (sh, r) => {

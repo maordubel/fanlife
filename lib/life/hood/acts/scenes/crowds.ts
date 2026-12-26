@@ -11,9 +11,9 @@ import {CROWD, crowdFace, type Crowd} from '../chapters2'
 import {isBlocked, STEPS, WITNESS, type Steps, type Witness} from '../paths'
 import {chalkArrow, closing, clubOf, COATS, concrete, FACES, farStand, foot, lettering, photo, pitch, place, pavement, road, tread} from './ground'
 import type {Scene} from './index'
-import {ease, reach, wields} from './kit'
+import {ease, holds, reach, wields} from './kit'
 import {LOOK} from './look'
-import {alpha, beacon, disc, hash, lin, noShadow, paper, rad, rr, shade, TAU, verdictMark, vignette} from './paint'
+import {alpha, mix, beacon, disc, hash, lin, noShadow, paper, rad, rr, shade, TAU, texture, verdictMark, vignette, wood} from './paint'
 import {prop, sprite, type SpriteId} from './sprites'
 
 const FULL = 720 / 900, TALL = 720 / 972
@@ -71,6 +71,8 @@ export const stepsScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) 
 
 /** WHO WAS THERE: four people on the wall, then only their shapes; four photographs to put back */
 const CLUE: readonly SpriteId[] = ['f-old', 'f-mum', 'f-big', 'f-girl']
+/** the same four on their feet in the picture: nobody floats over the ground from the hip up */
+const STOOD: readonly SpriteId[] = ['s-old', 's-mum', 's-big', 's-girl']
 export const witnessScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Witness, club = clubOf(ink), peek = WITNESS.peekS - s.lv
   place(g, W, H, fx, 0.42, LOOK.concreteDark)
@@ -79,12 +81,12 @@ export const witnessScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx
     const back = s.cards.some(c => c.placed && c.clue === pl.clue), slip = s.t - pl.shown < WITNESS.slipShowS
     const seen = back || slip ? 1 : Math.max(0, Math.min(1, peek + 0.6 - s.t)), x = W * pl.p.x, y = H * (pl.p.y + 0.11), h = H * 0.235
     foot(g, x, y - 6, W * 0.13, 0.7)
-    if (seen < 1) { sprite(g, CLUE[pl.clue]!, x, y, {h, dark: LOOK.night, melt: true}); sprite(g, CLUE[pl.clue]!, x, y, {h, dark: LOOK.concreteHi, melt: true, alpha: 0.18}) }
-    if (seen > 0) sprite(g, CLUE[pl.clue]!, x, y, {h, tint: back ? club : COATS[pl.clue]!, melt: true, alpha: seen})
+    if (seen < 1) { sprite(g, STOOD[pl.clue]!, x, y, {h, dark: LOOK.night}); sprite(g, STOOD[pl.clue]!, x, y, {h, dark: LOOK.concreteHi, alpha: 0.18}) }
+    if (seen > 0) sprite(g, STOOD[pl.clue]!, x, y, {h, tint: back ? club : COATS[pl.clue]!, alpha: seen})
     if (seen < 0.5) lettering(g, '?', x, H * pl.p.y - H * 0.02, W * 0.09, alpha(LOOK.paper, 0.85), W * 0.1)
     if (s.held !== null && !back) beacon(g, x, H * pl.p.y, W * 0.09, now, alpha(LOOK.paper, 1), fx.reduced)
   }
-  g.fillStyle = lin(g, 0, H * 0.73, 0, H, [[0, LOOK.woodLight], [0.12, LOOK.wood], [1, LOOK.woodDark]]); g.fillRect(-20, H * 0.735, W + 40, H * 0.3)
+  shade(g, 26, -12, 0.55); wood(g, 0, H * 0.735, W, H * 0.265, {seed: 41}); noShadow(g)
   s.cards.forEach((c, i) => { if (c.placed) return; const held = s.held === i && s.at, p = held ? s.at! : {x: 0.14 + i * 0.24, y: WITNESS.cardY}; photo(g, CLUE[c.clue]!, W * p.x, H * p.y, W * (held ? 0.23 : 0.2), {rot: held ? 0 : (hash(i + 4) - 0.5) * 0.16, tint: COATS[c.clue]!, lift: held ? 1 : 0}) })
 }}
 
@@ -130,36 +132,69 @@ export const ledgerScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
     if (x <= -0.1 || x >= 1.12) return
     const near = s.phase === 'hand' && x > 0 && x < 1, m = W * 0.27, y = H * 0.79
     foot(g, W * x, y, W * 0.12, 0.6); sprite(g, walk(WALKERS[k % 6]!, s.t, k * 0.17), W * x, y, {m, tint: COATS[k % 6]!})
-    if (near) { const lift = fx.reduced ? 0 : Math.sin(now * 4 + k) * 5; paper(g, W * x, H * 0.27 + lift, W * 0.075, W * 0.1, {rot: 0.1}); g.fillStyle = club; g.fillRect(W * (x - 0.026), H * 0.25 + lift, W * 0.052, W * 0.025) }
+    if (near) chalkArrow(g, W * x, y - m * 1.98 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 4 + k)) * 10), W * 0.05, Math.PI / 2, LOOK.paper)
   })
   // the pile in his hand; when the last one has gone the hand is still out, open, and there is nothing in it
   if (s.phase === 'empty') { reach(g, 'palm', W * 0.5, H * (0.82 - 0.04 * (fx.reduced ? 1 : ease(s.pt / 0.6))), H * 0.5, -0.08, {sleeve: LOOK.coat3}); return }
-  for (let k = 0; k < LEDGER.leaflets - s.given; k++) { paper(g, W * 0.5 + k * 5, H * 0.95 - k * 7, W * 0.36, H * 0.14, {rot: -0.08 + k * 0.01}); g.save(); g.translate(W * 0.5 + k * 5, H * 0.95 - k * 7); g.rotate(-0.08 + k * 0.01); g.fillStyle = club; g.fillRect(-W * 0.16, -H * 0.055, W * 0.32, H * 0.03); g.restore() }
+  // the pile stands in his fingers, its front leaf to us; it gets thinner with every one that goes
+  const cx = W * 0.5, cy = H * 0.86, fw = W * 0.24, fh = W * 0.33, left = LEDGER.leaflets - s.given
+  if (left > 0) holds(g, 'pinch', cx - fw * 0.36, cy + fh * 0.4, H * 0.42, 0.42, () => { for (let k = left - 1; k >= 0; k--) flyer(g, cx + k * 5, cy - k * 4, fw, fh, -0.06 + k * 0.012, club, k === 0) }, {sleeve: LOOK.coat3, flip: true})
 }}
 
+/** a leaflet of the hall: the club's band with the megaphone on it, the lines, the box to sign */
+function flyer(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, rot: number, club: string, face: boolean): void {
+  paper(g, x, y, w, h, {rot}); if (!face) return
+  g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = club; g.fillRect(-w * 0.44, -h * 0.45, w * 0.88, h * 0.3)
+  g.fillStyle = LOOK.paper; g.beginPath(); g.moveTo(-w * 0.2, -h * 0.34); g.lineTo(-w * 0.04, -h * 0.34); g.lineTo(w * 0.2, -h * 0.42); g.lineTo(w * 0.2, -h * 0.19); g.lineTo(-w * 0.04, -h * 0.27); g.lineTo(-w * 0.2, -h * 0.27); g.closePath(); g.fill(); g.fillRect(-w * 0.14, -h * 0.27, w * 0.07, h * 0.07)
+  g.fillStyle = alpha(LOOK.inkDark, 0.75); g.fillRect(-w * 0.36, -h * 0.08, w * 0.72, h * 0.035); g.fillStyle = alpha(LOOK.inkDark, 0.4); for (let i = 0; i < 4; i++) g.fillRect(-w * 0.36, h * (0.02 + i * 0.065), w * (i === 3 ? 0.4 : 0.72), h * 0.018)
+  g.fillStyle = club; g.fillRect(-w * 0.36, h * 0.33, w * 0.34, h * 0.07); g.restore()
+}
+
 /** PLATFORM RUN and CONCOURSE WALK: a way through people crossing; the bus that will not wait; five fans and three seats */
+/** the bus at the kerb, side on: a roof that takes the light, one band of glass with the seats behind it, its wheels and the step under the open door */
 function busBack(g: CanvasRenderingContext2D, W: number, H: number, k: number, color: string): void {
-  shade(g, 26, 12, 0.6); rr(g, W * 0.1, -H * 0.06, W * 0.8, H * 0.21, 22); g.fillStyle = lin(g, 0, 0, 0, H * 0.15, [[0, color], [1, alpha(color, 1)]]); g.fill(); noShadow(g)
-  g.fillStyle = alpha(LOOK.shadow, 0.28); g.fillRect(W * 0.1, H * 0.108, W * 0.8, H * 0.042)
-  for (const x of [0.14, 0.27, 0.63, 0.76]) { rr(g, W * x, H * 0.012, W * 0.11, H * 0.066, 8); g.fillStyle = lin(g, 0, 0, 0, H * 0.08, [[0, LOOK.glowSoft], [1, LOOK.paperShade]]); g.fill() }
-  g.fillStyle = LOOK.paper; g.fillRect(W * 0.4, 0, W * 0.2, H * 0.15); const open = W * 0.095 * k
-  for (const m of [-1, 1]) { g.fillStyle = LOOK.steelDark; g.fillRect(W * 0.5 + (m < 0 ? -W * 0.1 : open), 0, W * 0.1 - open, H * 0.15); g.strokeStyle = LOOK.steelHi; g.lineWidth = 3; g.strokeRect(W * 0.5 + (m < 0 ? -W * 0.1 : open), 4, Math.max(1, W * 0.1 - open), H * 0.14) }
+  const x0 = W * 0.03, w = W * 0.94, top = -H * 0.09, low = H * 0.142, body = () => rr(g, x0, top, w, low - top, 26)
+  shade(g, 30, 16, 0.7); body(); g.fillStyle = lin(g, 0, top, 0, low, [[0, mix(color, LOOK.white, 0.25)], [0.12, color], [0.62, color], [1, mix(color, LOOK.shadow, 0.5)]]); g.fill(); noShadow(g)
+  g.save(); body(); g.clip()
+  // the lights are on inside: glass, the seat backs against it, a grab rail
+  const y0 = -H * 0.035, h = H * 0.088
+  for (const [a, n] of [[0.055, 3], [0.625, 3]] as const) for (let i = 0; i < n; i++) {
+    const x = W * (a + i * 0.107), q = W * 0.1; rr(g, x, y0, q, h, 9); g.fillStyle = lin(g, 0, y0, 0, y0 + h, [[0, mix(LOOK.night, LOOK.glowSoft, 0.55)], [1, mix(LOOK.night, LOOK.glowSoft, 0.28)]]); g.fill()
+    g.fillStyle = alpha(LOOK.night, 0.7); rr(g, x + q * 0.12, y0 + h * 0.52, q * 0.34, h * 0.5, 7); g.fill(); rr(g, x + q * 0.56, y0 + h * 0.52, q * 0.34, h * 0.5, 7); g.fill()
+    g.fillStyle = alpha(LOOK.white, 0.14); g.beginPath(); g.moveTo(x + q * 0.55, y0); g.lineTo(x + q * 0.8, y0); g.lineTo(x + q * 0.35, y0 + h); g.lineTo(x + q * 0.1, y0 + h); g.fill()
+    g.strokeStyle = LOOK.bakelite; g.lineWidth = 5; rr(g, x, y0, q, h, 9); g.stroke()
+  }
+  g.fillStyle = alpha(LOOK.paper, 0.85); g.fillRect(x0, H * 0.066, w, H * 0.006); g.fillStyle = alpha(LOOK.shadow, 0.3); g.fillRect(x0, H * 0.115, w, 3)
+  g.restore()
+  for (const x of [0.2, 0.8]) { disc(g, W * x, H * 0.142, W * 0.058, LOOK.night); disc(g, W * x, H * 0.142, W * 0.032, lin(g, 0, H * 0.12, 0, H * 0.165, [[0, LOOK.chrome], [1, LOOK.chromeDark]])); disc(g, W * x, H * 0.142, W * 0.011, LOOK.bakelite) }
+  // the door: the lit step inside, and its two leaves closing on it
+  const dy = -H * 0.045, dh = H * 0.185; g.fillStyle = lin(g, 0, dy, 0, dy + dh, [[0, LOOK.glowSoft], [0.7, mix(LOOK.glowSoft, LOOK.night, 0.35)], [1, mix(LOOK.glowSoft, LOOK.night, 0.6)]]); g.fillRect(W * 0.395, dy, W * 0.21, dh)
+  g.fillStyle = LOOK.steelDark; g.fillRect(W * 0.395, dy + dh * 0.82, W * 0.21, dh * 0.18); g.fillStyle = LOOK.steelHi; g.fillRect(W * 0.395, dy + dh * 0.82, W * 0.21, 4)
+  g.strokeStyle = LOOK.brassHi; g.lineWidth = 6; g.beginPath(); g.moveTo(W * 0.5, dy); g.lineTo(W * 0.5, dy + dh * 0.82); g.stroke()
+  const open = W * 0.095 * k
+  for (const m of [-1, 1]) { const x = W * 0.5 + (m < 0 ? -W * 0.105 : open), q = Math.max(1, W * 0.105 - open); g.fillStyle = LOOK.bakelite; g.fillRect(x, dy, q, dh); g.fillStyle = alpha(LOOK.glass, 0.5); g.fillRect(x + 4, dy + 5, Math.max(0, q - 8), dh * 0.86) }
 }
 export const runScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Run, abroad = s.act === 'concourse-walk', club = clubOf(ink)
   if (s.phase === 'flow') {
-    road(g, W, H); const k = Math.max(0, 1 - s.pt / (abroad ? RUN.walkS : RUN.busS))
+    pavement(g, W, H, 0.15, 0); const k = Math.max(0, 1 - s.pt / (abroad ? RUN.walkS : RUN.busS))
     if (abroad) {
       // up the steps, into the light of the ground
-      g.fillStyle = LOOK.night; g.fillRect(-20, -20, W + 40, H * 0.17); g.fillStyle = lin(g, 0, 0, 0, H * 0.16, [[0, LOOK.paper], [1, LOOK.glowSoft]]); g.fillRect(W * 0.3, -20, W * 0.4, H * 0.17)
-      for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? LOOK.concreteHi : LOOK.concrete; g.fillRect(W * (0.3 - i * 0.012), H * (0.06 + i * 0.022), W * (0.4 + i * 0.024), H * 0.023) }
+      const top = -H * 0.24, foot0 = H * 0.17, l = W * 0.29, wd = W * 0.42
+      g.fillStyle = lin(g, 0, top, 0, foot0, [[0, LOOK.night], [0.5, LOOK.concreteDark], [1, LOOK.concrete]]); g.fillRect(-20, top, W + 40, foot0 - top); texture(g, '/life/rush/tex/concrete-albedo.webp', -20, top, W + 40, foot0 - top, 0.5, 'overlay')
+      g.fillStyle = lin(g, 0, H * 0.02, 0, H * 0.1, [[0, club], [1, mix(club, LOOK.shadow, 0.25)]]); g.fillRect(-20, H * 0.03, W + 40, H * 0.03)
+      // the mouth: its own thickness in the dark, the sky of the ground beyond, and the flight of steps that fills it
+      shade(g, 20, 10, 0.6); g.fillStyle = LOOK.bakelite; g.fillRect(l - W * 0.025, -H * 0.13, wd + W * 0.05, foot0 + H * 0.13); noShadow(g)
+      g.fillStyle = lin(g, 0, -H * 0.11, 0, H * 0.06, [[0, LOOK.sky], [1, LOOK.paper]]); g.fillRect(l, -H * 0.11, wd, H * 0.2)
+      for (let i = 0; i < 6; i++) { const y = H * (0.035 + i * 0.0225), h = H * 0.0228; g.fillStyle = mix(LOOK.concreteHi, LOOK.concreteDark, 0.75 - i * 0.1); g.fillRect(l, y, wd, h); g.fillStyle = mix(LOOK.concreteHi, LOOK.paper, 0.3); g.fillRect(l, y, wd, h * 0.3) }
+      for (const m of [0, 1]) { g.fillStyle = lin(g, l + m * wd, 0, l + m * wd + (m ? -1 : 1) * W * 0.05, 0, [[0, alpha(LOOK.shadow, 0.6)], [1, alpha(LOOK.shadow, 0)]]); g.fillRect(m ? l + wd - W * 0.05 : l, -H * 0.11, W * 0.05, foot0 + H * 0.11) }
       g.fillStyle = rad(g, W * 0.5, H * 0.1, 0, W * 0.6, [[0, alpha(LOOK.paper, 0.5 * k + 0.12)], [1, alpha(LOOK.paper, 0)]]); g.fillRect(0, 0, W, H * 0.6)
     } else { g.fillStyle = LOOK.concrete; g.fillRect(-20, H * 0.15, W + 40, H * 0.02); busBack(g, W, H, k, club) }
     const M = (y: number) => W * (0.075 + 0.105 * Math.max(0, y))
     const draw: {y: number; go: () => void}[] = s.crowd.flatMap((c, i) => [-1, 1].map((m, j) => ({y: c.y + j * 0.004, go: () => { const x = W * (c.x + m * c.w * 0.55), y = H * (c.y + 0.035); foot(g, x, y, M(c.y) * 0.42, 0.55); sprite(g, walk(WALKERS[(i * 2 + j) % 6]!, s.t * Math.abs(c.v) * 4, i * 0.3 + j * 0.4), x, y, {m: M(c.y), tint: COATS[(i + j * 2) % 6]!, flip: c.v < 0}) }})))
     const step = s.aim ? Math.floor(s.t * 7) % 4 : 1
-    if (abroad) draw.push({y: s.dad.y, go: () => { foot(g, W * s.dad.x, H * (s.dad.y + 0.035), M(s.dad.y) * 0.42); sprite(g, `b-man${s.aim ? Math.floor(s.t * 6) % 4 : 1}` as SpriteId, W * s.dad.x, H * (s.dad.y + 0.035), {m: M(s.dad.y), tint: LOOK.coat4}) }})
-    draw.push({y: s.hero.y, go: () => { foot(g, W * s.hero.x, H * (s.hero.y + 0.035), M(s.hero.y) * 0.45, 0.65); sprite(g, (s.aim && !abroad ? `r-teen${Math.floor(s.t * 8) % 3}` : `b-teen${step}`) as SpriteId, W * s.hero.x, H * (s.hero.y + 0.035), {m: M(s.hero.y), tint: club}) }})
+    if (abroad) draw.push({y: s.dad.y, go: () => { /* beside him and a step behind, never walking through him */ const x = W * (s.dad.x + 0.075); foot(g, x, H * (s.dad.y + 0.035), M(s.dad.y) * 0.42); sprite(g, `b-dad${s.aim ? Math.floor(s.t * 6) % 4 : 1}` as SpriteId, x, H * (s.dad.y + 0.035), {m: M(s.dad.y), tint: LOOK.coat4}) }})
+    draw.push({y: s.hero.y, go: () => { foot(g, W * s.hero.x, H * (s.hero.y + 0.035), M(s.hero.y) * 0.45, 0.65); sprite(g, (s.aim && !abroad ? `r-me${Math.floor(s.t * 8) % 3}` : `b-me${step}`) as SpriteId, W * s.hero.x, H * (s.hero.y + 0.035), {m: M(s.hero.y), tint: club}) }})
     if (s.aim) { g.strokeStyle = alpha(LOOK.paper, 0.7); g.lineWidth = 5; g.beginPath(); g.ellipse(W * s.aim.x, H * s.aim.y, W * 0.045, W * 0.016, 0, 0, TAU); g.stroke() }
     draw.sort((a, b) => a.y - b.y).forEach(d => d.go()); vignette(g, W, H, 0.35); return
   }
@@ -170,7 +205,7 @@ export const runScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     for (const [x, f] of [[0.17, 'f-big'], [0.83, 'f-man']] as const) { g.save(); rr(g, W * (x - 0.1), H * 0.12, W * 0.2, H * 0.24, 14); g.fillStyle = LOOK.night; g.fill(); g.clip(); sprite(g, f, W * x, H * 0.37, {h: H * 0.2, tint: LOOK.coat3}); g.restore() }
     g.fillStyle = LOOK.glowSoft; g.fillRect(W * 0.32, H * 0.12, W * 0.36, H * 0.52); for (let i = 0; i < 3; i++) { g.fillStyle = i % 2 ? LOOK.steelDark : LOOK.steel; g.fillRect(W * 0.32, H * (0.55 + i * 0.03), W * 0.36, H * 0.03) }
     const o = W * 0.17 * k; for (const m of [-1, 1]) { const x = W * 0.5 + (m < 0 ? -W * 0.18 : o); g.fillStyle = alpha(LOOK.steelDark, 0.96); g.fillRect(x, H * 0.12, W * 0.18 - o, H * 0.52); g.strokeStyle = LOOK.steelHi; g.lineWidth = 5; g.strokeRect(x, H * 0.12, W * 0.18 - o, H * 0.52) }
-    foot(g, W * 0.5, H * 0.95, W * 0.16); sprite(g, 'b-teen1', W * 0.5, H * 0.96, {h: H * 0.38, tint: club}); chalkArrow(g, W * 0.76, H * 0.76 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 14), W * 0.06, -Math.PI / 2, LOOK.paper); return
+    foot(g, W * 0.5, H * 0.95, W * 0.16); sprite(g, 'b-me1', W * 0.5, H * 0.96, {h: H * 0.38, tint: club}); chalkArrow(g, W * 0.76, H * 0.76 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 14), W * 0.06, -Math.PI / 2, LOOK.paper); return
   }
   // the cab: three seats behind, the tray for the fare, and five on the kerb
   road(g, W, H); shade(g, 26, 12, 0.6); rr(g, W * 0.08, H * 0.04, W * 0.84, H * 0.46, 40); g.fillStyle = LOOK.night; g.fill(); noShadow(g)
@@ -193,14 +228,14 @@ export const paceScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     const near = Math.round(s.pt / s.period) * s.period, e = s.pt - near, hot = Math.abs(e) <= PACE.win, ahead = near - s.pt > 0 ? near - s.pt : near + s.period - s.pt
     const beat = Math.floor((s.pt / s.period) * 2 + 0.5) % 4, dx = W * 0.41, y = H * 0.85, m = W * 0.36
     closing(g, dx + (beat < 2 ? -1 : 1) * W * 0.035, y - 8, W * 0.055, hot ? 0 : Math.min(1, ahead / s.period), hot, ink)
-    foot(g, dx, y, W * 0.2, 0.7); sprite(g, `b-man${beat}` as SpriteId, dx, y, {m, tint: LOOK.coat4})
+    foot(g, dx, y, W * 0.2, 0.7); sprite(g, `b-dad${beat}` as SpriteId, dx, y, {m, tint: LOOK.coat4})
     const x = W * (0.63 + s.gap * 0.35), my = y - H * s.gap * 0.28, mine = Math.floor((s.pt / s.period) * 2 + 0.5 + s.gap * 3 + 8) % 4
-    foot(g, x, my, W * 0.18, 0.6); sprite(g, `b-teen${mine}` as SpriteId, x, my, {m: m * (1 - s.gap * 0.25), tint: club}); vignette(g, W, H, 0.45); return
+    foot(g, x, my, W * 0.18, 0.6); sprite(g, `b-me${mine}` as SpriteId, x, my, {m: m * (1 - s.gap * 0.25), tint: club}); vignette(g, W, H, 0.45); return
   }
   place(g, W, H, fx, 0.6); g.fillStyle = rad(g, W * 0.5, H * 0.45, 0, W * 0.7, [[0, alpha(LOOK.foilHi, 0.3)], [1, alpha(LOOK.foilHi, 0)]]); g.fillRect(0, 0, W, H)
   const y = H * (s.out ? 0.5 : 0.98); prop(g, 'propPhone2020', W * 0.5, y, H * 0.78)
   if (!s.out) { chalkArrow(g, W * 0.5, H * 0.42 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 4)) * 16), W * 0.07, -Math.PI / 2, LOOK.paper); return }
-  sprite(g, 'f-old', W * 0.5, H * 0.52, {h: H * 0.27, tint: LOOK.coat4, melt: true})
+  sprite(g, 'f-dad', W * 0.5, H * 0.52, {h: H * 0.27, tint: LOOK.coat4, melt: true})
   beacon(g, W * PACE.call.x, H * PACE.call.y, W * 0.085, now, LOOK.white, fx.reduced); disc(g, W * PACE.call.x, H * PACE.call.y, W * 0.08, club)
   g.save(); g.translate(W * PACE.call.x, H * PACE.call.y); g.rotate(-0.8); g.strokeStyle = LOOK.white; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.arc(0, -W * 0.03, W * 0.04, 0.5, Math.PI - 0.5); g.stroke(); g.restore()
 }}
@@ -221,7 +256,9 @@ export const drumScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
     })
     tread(g, W, y - 2, H * 0.03, 0.3 + r * 0.16)
   }
-  const tx = W * (0.18 + s.tr.target * 0.32); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(g, 0, 0, 0, H * 0.62, [[0, alpha(LOOK.glowSoft, 0.5)], [1, alpha(LOOK.glowSoft, 0.06)]]); g.beginPath(); g.moveTo(tx - W * 0.05, -10); g.lineTo(tx + W * 0.05, -10); g.lineTo(tx + W * 0.17, H * 0.62); g.lineTo(tx - W * 0.17, H * 0.62); g.fill(); g.restore()
+  // the light on the block he faces: soft at its edges, and it ends on the people, not on a line
+  const tx = W * (0.18 + s.tr.target * 0.32); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = lin(g, 0, 0, 0, H * 0.62, [[0, alpha(LOOK.glowSoft, 0.1)], [0.6, alpha(LOOK.glowSoft, 0.05)], [1, alpha(LOOK.glowSoft, 0)]])
+  for (let q = 0; q < 7; q++) { const e = 0.35 + q * 0.14; g.beginPath(); g.moveTo(tx - W * 0.05 * e, -10); g.lineTo(tx + W * 0.05 * e, -10); g.lineTo(tx + W * 0.19 * e, H * 0.62); g.lineTo(tx - W * 0.19 * e, H * 0.62); g.fill() } g.restore()
   g.fillStyle = lin(g, 0, H * 0.6, 0, H, [[0, alpha(LOOK.night, 0)], [0.35, LOOK.night]]); g.fillRect(-20, H * 0.6, W + 40, H * 0.42)
   const hit = near < 0.1 ? 1 - near / 0.1 : 0, y = H * 1.03; sprite(g, 'drum', W * 0.5, y, {h: H * 0.37, tint: club})
   closing(g, W * 0.5, H * 0.79, W * 0.11, near * 2, near < 0.13, ink)

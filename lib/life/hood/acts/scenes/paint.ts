@@ -122,7 +122,10 @@ export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?
     }
     g.stroke()
   }
-  texture(g, '/life/rush/tex/boards-albedo.webp', x, y, w, h, 0.63, 'overlay')
+  // long boards from side to side, a dark joint and its lit edge: the plate that lay here was a wall of bricks and burnt orange (25.12.2026)
+  { const len = o.vertical ? w : h, many = Math.max(1, Math.min(6, Math.round(len / 150)))
+    for (let i = 1; i < many; i++) { const at = (o.vertical ? x : y) + len * i / many; for (const [d, c, a] of [[0, LOOK.shadow, 0.5], [3, light, 0.2]] as const) { g.fillStyle = alpha(c, a); if (o.vertical) g.fillRect(at + d, y, 3, h); else g.fillRect(x, at + d, w, 3) } }
+    for (let i = 0; i < many; i++) { const k = hash(seed * 11 + i), at = (o.vertical ? x : y) + len * i / many; g.fillStyle = alpha(k > 0.5 ? light : dark, 0.12 * Math.abs(k - 0.5) * 2); if (o.vertical) g.fillRect(at, y, len / many, h); else g.fillRect(x, at, w, len / many) } }
   // a knot or two
   for (let i = 0; i < 2; i++) { const kx = x + w * hash(seed + i * 7), ky = y + h * hash(seed * 3 + i); g.strokeStyle = alpha(dark, 0.35); for (let r = 3; r < 16; r += 4) { g.beginPath(); g.ellipse(kx, ky, r * 2.2, r, 0, 0, TAU); g.stroke() } }
   g.restore()

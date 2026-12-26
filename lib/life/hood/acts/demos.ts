@@ -6,6 +6,7 @@
  * Coordinates are 0..1 across the playfield.
  */
 import type {ActInput, ActState, Pt} from './acts'
+import {variantOf} from './registry'
 import {COINS, DRAWER, RADIO, stickerX} from './acts'
 import {DIAL, holeAt, holeIndex, needTurn, pileX, stkX, STK, KIT} from './cards'
 import {POCKET, NEEDED, jobX, YES} from './last'
@@ -56,6 +57,7 @@ const tap = (at: number, p: Pt): Stroke => ({at, dur: 0.12, pts: [p]})
 
 /** the demo of an act: its gesture on this very state (null: the act has none of its own, and the shell plays its TAP way) */
 export function demoOf(s: ActState): Stroke[] | null {
+  const own = variantOf(s); if (own) return own.demo(s as never)
   const x = s as unknown as Record<string, unknown>
   switch (s.act) {
     // lift the aerial first (up from its tip), then run the needle to the station

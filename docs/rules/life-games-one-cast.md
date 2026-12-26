@@ -13,5 +13,17 @@ Owner, 25.12.2026, in meaning: the characters are being tightened in another cha
 9. **Light is said anew every frame.** An act raises the street's lamps for its own picture; what it raised is gone on the next frame. (They went on rising until a red burned orange.) Whoever stands in the dark and matters to the game has a lamp.
 10. **She is a woman in every year.** Whoever the words call "she" is one (`lookOf('her')`), whatever the street's neighbour is that year; the mother has legs under her skirt in every baked crowd.
 11. **Nobody approves from the code.** A game is judged from pictures taken on a phone's screen in its real place, age and hour: the whole picture first (does it say where he is and what to do), then every hand close up, then everything that is held. One twisted hand or one thing in the air, and it is not approved and not sent.
+12. **His own clothes, every year.** When the wardrobe has no set for his age, a person goes back to the clothes and the hair he came with (`streetOutfits.ts`); an outfit never takes his curls off him. (His father wore another year's shirt and straight hair, and was another man.)
+13. **Teeth take the light's strength, not its colour** (`skin.ts`, `shadeTeeth`). Under a night sky every laugh was a blue mouth.
+14. **Whoever stands beside him is in the last picture, whole.** The lens opens until they fit (`project.ts`, `keepFace`). A picture of a chair, a wall or half a friend is not an end.
+15. **When it is over, the hands are his own.** At the end he lets go of what the game had him hold, or holds it so that anybody can say what it is; two hands never rest under the belt.
+16. **A flat game photographs the living cast.** Nobody in a picture on the glass is a drawing kept in the repository. `acts/people.ts` says who a sprite is and how he stands; `rush-render/stills.ts` photographs him in the running street, as he is dressed and as he looks today, and marks his eyes, neck, shoulders and hands. The sheet's old bodies are only for a stand with no street, or a photograph that did not come. So:
+    - never a correction for one character in one game: a look is fixed where the character is made, and every game gets it;
+    - his hands take the skin of his cheek; a sleeve runs off the picture, it never ends in the air;
+    - a scarf, a shirt, a cuff is laid on his measured neck and shoulders (`bodyAt`, `closeUp`), whatever his age;
+    - whoever is cut at the hip stands behind something (a table, a wall, a counter) or melts; whoever walks has his whole body and a shadow, and never a shadow alone;
+    - a thing somebody has is in his hand. A mark that says "him" is an arrow or a ring, not an object over his head.
+17. **A scene of the script goes through the same doors as the game.** The card's line, finger, keys and ghost hand come from the variant when there is one (`liveCue`, `handleTouch`, `controlsFor`, `demoOf`). Fifteen scenes had rules, pictures and tests, and until 26.12.2026 the card called none of them: six took the page down. A test of a scene comes in by the card's doors (`tests/life-flat-doors.test.ts`).
+18. **The ground of a flat game is the real place, in the right colours.** The plate is of his decade, a rival's seats never stand behind Hapoel, and cloth is the crimson of the kit (`clothOf`), not print red.
 
-Proof: `tests/life-faces-in-picture.test.ts` looks at every last picture, and `tests/life-hands-reach.test.ts` plays every act on a man and on a boy and measures palms, crossings and laps.
+Proof: `tests/life-flat-doors.test.ts` opens every scene the way the card does; `tests/life-faces-in-picture.test.ts` looks at every last picture, and `tests/life-hands-reach.test.ts` plays every act on a man and on a boy and measures palms, crossings and laps.

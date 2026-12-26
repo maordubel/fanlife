@@ -14,7 +14,7 @@ import type {Scene} from './index'
 import {ease, pen, reach} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, disc, hash, lin, mix, noShadow, paper, rad, rr, shade, tabletop, TAU, texture, vignette, wood, type G} from './paint'
-import {prop, sprite, type SpriteId} from './sprites'
+import {bodyAt, closeUp, prop, sprite, type SpriteId} from './sprites'
 
 const FULL = 720 / 900, TALL = 720 / 972
 
@@ -80,10 +80,11 @@ export const mosaicScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx)
   // what still differs from the plan is felt, not marked; a card the wind took flutters
   s.now.forEach((v, j) => {
     const c = j % 4, r = Math.floor(j / 4), x = W * (0.185 + c * 0.21), y = H * (0.435 + r * 0.155), gust = j === s.gusted ? Math.max(0, 1 - (s.t - s.gustAt) / 0.9) : 0
-    sprite(g, (['f-teen', 'f-man', 'f-mum', 'f-boy'] as const)[(j * 7 + r) % 4]!, x, y + H * 0.105, {h: H * 0.085, tint: COATS[j % 6]!})
-    shade(g, 12, 8, 0.5); card(x, y - H * 0.004, W * 0.196, H * 0.126, v, fx.reduced ? 1 : Math.cos(gust * TAU * 1.5)); noShadow(g)
-    for (const m of [-1, 1]) { g.fillStyle = j % 3 ? LOOK.skin : LOOK.skinShade; rr(g, x + m * W * 0.07 - W * 0.014, y + H * 0.045, W * 0.028, H * 0.028, 7); g.fill() }
-    if (gust > 0) { g.globalAlpha = gust; g.strokeStyle = ink.accent; g.lineWidth = 8; rr(g, x - W * 0.098, y - H * 0.067, W * 0.196, H * 0.126, 8); g.stroke(); g.globalAlpha = 1 }
+    // he looks over his card, his fingers round its two sides
+    const who = (['f-teen', 'f-man', 'f-mum', 'f-old'] as const)[(j * 7 + r) % 4]!, up = closeUp(who, x, y - H * 0.028, H * 0.052); sprite(g, who, up.x, up.y, {h: up.h, tint: COATS[j % 6]!})
+    shade(g, 12, 8, 0.5); card(x, y + H * 0.014, W * 0.196, H * 0.1, v, fx.reduced ? 1 : Math.cos(gust * TAU * 1.5)); noShadow(g)
+    for (const m of [-1, 1]) for (let q = 0; q < 3; q++) { g.fillStyle = q % 2 ? LOOK.skinShade : LOOK.skin; rr(g, x + m * W * 0.092 - W * 0.016, y + H * (0.018 + q * 0.0095), W * 0.032, H * 0.0088, 6); g.fill() }
+    if (gust > 0) { g.globalAlpha = gust; g.strokeStyle = ink.accent; g.lineWidth = 8; rr(g, x - W * 0.098, y - H * 0.036, W * 0.196, H * 0.1, 8); g.stroke(); g.globalAlpha = 1 }
   })
   const soon = Math.max(0, 1 - (nextGust(s) - s.t) / 1.5)
   if (soon > 0 && !s.done) { g.strokeStyle = alpha(LOOK.paper, soon * 0.7); g.lineWidth = 5; g.lineCap = 'round'; for (let k = 0; k < 7; k++) { const x = W * (((fx.reduced ? 0 : s.t * 0.9) + k * 0.19) % 1.2 - 0.1), y = H * (0.06 + k * 0.045); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + W * 0.08, y - 10, x + W * 0.17, y + 4); g.stroke() } }
@@ -96,15 +97,23 @@ export function knit(g: G, path: () => void, w: number, club: string): void {
   path(); g.lineWidth = w * 0.42; g.strokeStyle = LOOK.paper; g.setLineDash([w * 0.5, w * 0.95]); g.stroke(); g.setLineDash([])
   path(); g.lineWidth = w; g.strokeStyle = alpha(LOOK.shadow, 0.2); g.setLineDash([3, 5]); g.stroke(); g.setLineDash([])
 }
+/** the near edge of a table across the foot of the picture: its top catches the light, its front goes dark */
+function board(g: G, W: number, H: number, y: number): void {
+  shade(g, 26, -12, 0.55); wood(g, -20, y, W + 40, H * 1.02 - y, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight}); noShadow(g)
+  g.fillStyle = lin(g, 0, y, 0, y + H * 0.012, [[0, alpha(LOOK.white, 0.28)], [1, alpha(LOOK.white, 0)]]); g.fillRect(-20, y, W + 40, H * 0.012)
+}
 export const scarfScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Scarf, club = clubOf(ink), kid = s.phase === 'kid', cx = W * SCARF.c.x, cy = H * SCARF.c.y, k = Math.min(1, Math.abs(s.ang) / SCARF.loop)
-  place(g, W, H, fx, 0.45); g.save(); g.translate(0, kid ? H * 0.04 : 0)
-  sprite(g, kid ? 'f-lad' : 'f-near', W * 0.5, H * (kid ? 1.37 : 1.33), {h: H * (kid ? 1.3 : 1.36), tint: LOOK.coat3}); g.restore()
-  g.fillStyle = alpha(LOOK.night, 0.28); g.fillRect(0, H * 0.32, W, H * 0.7)
-  const w = W * 0.115, r = W * 0.15
-  // round the neck, one end down, the other in his hand
-  knit(g, () => { g.beginPath(); g.moveTo(W * 0.22, cy - H * 0.06); g.quadraticCurveTo(cx, cy - H * 0.155, W * 0.78, cy - H * 0.06) }, w, club)
-  knit(g, () => { g.beginPath(); g.moveTo(W * 0.24, cy - H * 0.05); g.quadraticCurveTo(cx - W * 0.1, cy + H * 0.02, cx - W * 0.055, H * 0.9) }, w, club)
+  place(g, W, H, fx, 0.45)
+  const ny = cy - H * 0.1, stand = closeUp(kid ? 'f-boy' : 'n-me', cx, ny, H * (kid ? 0.28 : 0.3)); sprite(g, kid ? 'f-boy' : 'n-me', stand.x, stand.y, {h: stand.h, tint: LOOK.coat3, melt: kid})
+  // the kitchen table he stands behind: nobody is cut off in the air
+  if (!kid) board(g, W, H, Math.min(H * 0.965, stand.y - H * 0.035))
+  // the light falls off below the knot, so the hands' work is what is lit
+  g.fillStyle = lin(g, 0, cy + H * 0.12, 0, H * 0.98, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.55)]]); g.fillRect(0, cy + H * 0.12, W, H)
+  const w = W * 0.115, r = W * 0.15, bodyM = bodyAt(kid ? 'f-boy' : 'n-me', stand.x, stand.y, stand.h), wide = bodyM?.shoulderL && bodyM.shoulderR ? Math.min(W * 0.27, Math.abs(bodyM.shoulderL.x - bodyM.shoulderR.x) * 0.36) : W * 0.2
+  // round his neck and no wider than it, one end down, the other in his hand
+  knit(g, () => { g.beginPath(); g.moveTo(cx - wide, ny + H * 0.012); g.quadraticCurveTo(cx, ny + H * 0.075, cx + wide, ny + H * 0.012) }, w, club)
+  knit(g, () => { g.beginPath(); g.moveTo(cx - wide * 0.86, ny + H * 0.02); g.quadraticCurveTo(cx - W * 0.12, cy + H * 0.04, cx - W * 0.07, H * 0.9) }, w, club)
   const dir = s.ang < 0 ? -1 : 1, a = -Math.PI / 2 + dir * k * TAU
   if (k < 1) { g.strokeStyle = alpha(LOOK.white, 0.85); g.lineWidth = 9; g.setLineDash([16, 14]); g.beginPath(); g.arc(cx, cy, r * 1.35, a, -Math.PI / 2 + dir * TAU, dir < 0); g.stroke(); g.setLineDash([]) }
   if (k > 0.02) knit(g, () => { g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, a, dir < 0) }, w * 0.9, club)
@@ -141,25 +150,36 @@ export const cratesScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
 
 /** CUFFS: a shirt too big for him, held out by the arms; every swipe up rolls a turn */
 export const cuffsScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
-  const s = st as unknown as Cuffs, club = clubOf(ink); place(g, W, H, fx, 0.35)
-  sprite(g, 'f-lad', W * 0.5, H * 0.99, {h: H * 0.8, tint: club})
-  // the family shirt hangs off him like a tent
-  shade(g, 26, 14, 0.5); g.beginPath(); g.moveTo(W * 0.4, H * 0.425); g.quadraticCurveTo(W * 0.5, H * 0.475, W * 0.6, H * 0.425); g.quadraticCurveTo(W * 0.71, H * 0.44, W * 0.735, H * 0.52); g.quadraticCurveTo(W * 0.69, H * 0.72, W * 0.725, H * 1.02); g.lineTo(W * 0.275, H * 1.02); g.quadraticCurveTo(W * 0.31, H * 0.72, W * 0.265, H * 0.52); g.quadraticCurveTo(W * 0.29, H * 0.44, W * 0.4, H * 0.425); g.closePath(); g.fillStyle = club; g.fill(); noShadow(g)
-  g.save(); g.clip(); texture(g, '/life/town/tex/fabric/knit.webp', W * 0.2, H * 0.4, W * 0.6, H * 0.65, 0.4, 'soft-light'); g.fillStyle = lin(g, W * 0.26, 0, W * 0.74, 0, [[0, alpha(LOOK.shadow, 0.25)], [0.35, alpha(LOOK.white, 0.12)], [1, alpha(LOOK.shadow, 0.45)]]); g.fillRect(W * 0.2, H * 0.4, W * 0.6, H * 0.65)
-  g.lineCap = 'round'; for (const [a, b, d] of [[0.36, 0.56, 0.74], [0.6, 0.52, 0.8], [0.45, 0.78, 1], [0.66, 0.8, 0.98]] as const) { g.strokeStyle = alpha(LOOK.shadow, 0.28); g.lineWidth = 16; g.beginPath(); g.moveTo(W * a, H * b); g.quadraticCurveTo(W * (a + 0.035), H * (b + d) / 2, W * (a - 0.02), H * d); g.stroke() } g.restore()
-  g.strokeStyle = LOOK.paper; g.lineWidth = 15; g.beginPath(); g.moveTo(W * 0.4, H * 0.427); g.quadraticCurveTo(W * 0.5, H * 0.478, W * 0.6, H * 0.427); g.stroke()
+  const s = st as unknown as Cuffs, club = clubOf(ink), {x: px, y: fy, h: hh} = closeUp('n-me', W * 0.5, H * 0.46, H * 0.27); place(g, W, H, fx, 0.35)
+  sprite(g, 'n-me', px, fy, {h: hh, tint: club})
+  // the family shirt hangs off him like a tent: hung on his own neck and shoulders, however tall he is this year
+  const at = bodyAt('n-me', px, fy, hh), nx = at?.neck?.x ?? W * 0.5, ny = (at?.neck?.y ?? H * 0.44) + H * 0.004, own = at?.shoulderL && at.shoulderR ? Math.abs(at.shoulderL.x - at.shoulderR.x) / 2 : W * 0.13
+  const nw = own * 0.62, sw = Math.max(own * 1.32, W * 0.15), sy = ny + H * 0.035, soft = (pts: readonly number[], w: number, a = 0.3) => { for (let i = 0; i < 5; i++) { g.strokeStyle = alpha(LOOK.shadow, a / 5); g.lineWidth = w * (1 - i / 5); g.beginPath(); g.moveTo(pts[0]!, pts[1]!); g.quadraticCurveTo(pts[2]!, pts[3]!, pts[4]!, pts[5]!); g.stroke() } }
+  const light = (x: number, w: number) => lin(g, x - w, 0, x + w, 0, [[0, alpha(LOOK.shadow, 0.34)], [0.3, alpha(LOOK.white, 0.1)], [0.6, alpha(LOOK.shadow, 0)], [1, alpha(LOOK.shadow, 0.46)]])
+  g.lineCap = 'round'
+  // the body of it: the shoulders dropped, the chest wide, the hem lost behind the table
+  const tent = () => { g.beginPath(); g.moveTo(nx - nw, ny - H * 0.012); g.quadraticCurveTo(nx, ny + H * 0.045, nx + nw, ny - H * 0.012); g.quadraticCurveTo(nx + sw * 0.85, ny + H * 0.008, nx + sw, sy + H * 0.05); g.quadraticCurveTo(nx + sw * 0.94, H * 0.8, nx + sw * 1.06, H * 1.04); g.lineTo(nx - sw * 1.06, H * 1.04); g.quadraticCurveTo(nx - sw * 0.94, H * 0.8, nx - sw, sy + H * 0.05); g.quadraticCurveTo(nx - sw * 0.85, ny + H * 0.008, nx - nw, ny - H * 0.012); g.closePath() }
+  const knitted = (x: number, y: number, w: number, h: number) => texture(g, '/life/town/tex/fabric/jersey.webp', x, y, w, h, 0.3, 'soft-light') || texture(g, '/life/town/tex/fabric/knit.webp', x, y, w, h, 0.22, 'soft-light')
+  shade(g, 26, 14, 0.5); tent(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); tent(); g.clip(); knitted(nx - sw * 1.2, ny, sw * 2.4, H)
+  g.fillStyle = light(nx, sw * 1.05); g.fillRect(nx - sw * 1.2, ny - H * 0.05, sw * 2.4, H)
+  soft([nx - nw * 0.9, ny + H * 0.05, nx - sw * 0.3, H * 0.68, nx - sw * 0.42, H * 0.86], 34); soft([nx + nw * 0.8, ny + H * 0.06, nx + sw * 0.42, H * 0.7, nx + sw * 0.3, H * 0.92], 40); soft([nx - sw * 0.1, H * 0.76, nx + sw * 0.05, H * 0.88, nx - sw * 0.12, H * 1.02], 36); soft([nx + sw * 0.72, H * 0.62, nx + sw * 0.6, H * 0.8, nx + sw * 0.74, H * 1], 44)
+  g.restore()
+  // the collar, too wide for his neck, with its own thickness
+  g.strokeStyle = alpha(LOOK.shadow, 0.35); g.lineWidth = 24; g.beginPath(); g.moveTo(nx - nw, ny - H * 0.004); g.quadraticCurveTo(nx, ny + H * 0.054, nx + nw, ny - H * 0.004); g.stroke()
+  g.strokeStyle = LOOK.paper; g.lineWidth = 19; g.beginPath(); g.moveTo(nx - nw, ny - H * 0.012); g.quadraticCurveTo(nx, ny + H * 0.045, nx + nw, ny - H * 0.012); g.stroke()
   for (const k of [0, 1] as const) {
     // the sleeve hangs past the hand; every turn brings it up his arm
-    const c = cuffAt(s, k), m = k ? 1 : -1, x = W * (c.x + m * 0.012 * (3 - s.rolls[k])), y = H * (c.y + 0.115 * (1 - s.rolls[k] / CUFFS.per)), sx = W * (0.5 + m * 0.205), w = W * 0.165
-    const sleeve = () => { g.beginPath(); g.moveTo(sx - m * W * 0.045, H * 0.435); g.quadraticCurveTo(sx + m * W * 0.045, H * 0.445, sx + m * W * 0.065, H * 0.54); g.quadraticCurveTo(x + m * w * 0.62, (H * 0.54 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.42, (H * 0.58 + y) / 2, sx - m * W * 0.05, H * 0.6); g.closePath() }
-    shade(g, 20, 10, 0.55); sleeve(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); sleeve(); g.clip()
-    texture(g, '/life/town/tex/fabric/knit.webp', x - W * 0.2, H * 0.4, W * 0.4, H * 0.55, 0.4, 'soft-light'); g.fillStyle = lin(g, x - w * 0.6, 0, x + w * 0.6, 0, [[0, alpha(LOOK.white, 0.22)], [0.5, alpha(LOOK.white, 0)], [1, alpha(LOOK.shadow, 0.4)]]); g.fillRect(x - W * 0.3, H * 0.4, W * 0.6, H * 0.6)
-    g.strokeStyle = alpha(LOOK.shadow, 0.26); g.lineWidth = 12; for (let q = 0; q < 3; q++) { const yy = y - H * (0.05 + q * 0.055); g.beginPath(); g.moveTo(x - w * 0.5, yy); g.quadraticCurveTo(x, yy + H * 0.022, x + w * 0.42, yy - H * 0.012); g.stroke() } g.restore()
-    squashed(g, x, y, s.side === k ? fx.pop : 0, fx.reduced, () => { for (let r = 0; r <= s.rolls[k]; r++) { const yy = y - r * H * 0.017; shade(g, 8, 5, 0.45); rr(g, x - w * 0.56, yy - H * 0.018, w * 1.12, H * 0.036, H * 0.016); g.fillStyle = r ? mix(club, LOOK.white, 0.08 + 0.06 * r) : LOOK.paper; g.fill() } noShadow(g) })
+    const c = cuffAt(s, k), m = k ? 1 : -1, x = W * (c.x + m * 0.008 * (3 - s.rolls[k])), y = H * (c.y + 0.1 * (1 - s.rolls[k] / CUFFS.per)), ax = nx + m * sw * 0.78, w = W * 0.15
+    const sleeve = () => { g.beginPath(); g.moveTo(ax - m * sw * 0.1, sy - H * 0.012); g.quadraticCurveTo(ax + m * sw * 0.42, sy + H * 0.012, ax + m * sw * 0.52, sy + H * 0.12); g.quadraticCurveTo(x + m * w * 0.66, (sy + H * 0.12 + y) / 2, x + m * w * 0.5, y); g.lineTo(x - m * w * 0.5, y); g.quadraticCurveTo(x - m * w * 0.44, (sy + H * 0.2 + y) / 2, ax - m * sw * 0.16, sy + H * 0.17); g.closePath() }
+    shade(g, 20, 10, 0.5, -m * 4); sleeve(); g.fillStyle = club; g.fill(); noShadow(g); g.save(); sleeve(); g.clip(); knitted(x - W * 0.2, ny, W * 0.4, H * 0.6)
+    g.fillStyle = light(x + m * w * 0.1, w * 0.72); g.fillRect(x - W * 0.3, ny - H * 0.05, W * 0.6, H)
+    // the cloth gathers above the cuff, the more he has to spare
+    for (let q = 0; q < 3; q++) { const yy = y - H * (0.045 + q * 0.05); soft([x - m * w * 0.5, yy - H * 0.004, x, yy + H * 0.026, x + m * w * 0.44, yy - H * 0.01], 26, 0.32) } g.restore()
+    squashed(g, x, y, s.side === k ? fx.pop : 0, fx.reduced, () => { for (let r = 0; r <= s.rolls[k]; r++) { const yy = y - r * H * 0.017, col = r ? mix(club, LOOK.white, 0.08 + 0.06 * r) : LOOK.paper; shade(g, 8, 5, 0.45); rr(g, x - w * 0.55, yy - H * 0.018, w * 1.1, H * 0.036, H * 0.015); g.fillStyle = lin(g, x - w * 0.55, 0, x + w * 0.55, 0, [[0, mix(col, LOOK.shadow, 0.3)], [0.35, col], [1, mix(col, LOOK.shadow, 0.38)]]); g.fill() } noShadow(g) })
     if (s.rolls[k] < CUFFS.per) chalkArrow(g, x + m * W * 0.125, y - H * 0.05 - (fx.reduced ? 0 : Math.abs(Math.sin(now * 3 + k)) * 14), W * 0.045, -Math.PI / 2, LOOK.white)
   }
   // the kitchen table he stands behind
-  wood(g, 0, H * 0.985, W, H * 0.015, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
+  board(g, W, H, Math.min(H * 0.965, fy - H * 0.035))
 }}
 
 /** KEEPSAKE GIVE: one thing on a shelf, and whoever is there with an open hand */
@@ -175,7 +195,7 @@ export const giveScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Give, club = clubOf(ink), hx = W * GIVE.hands.x, hy = H * GIVE.hands.y; place(g, W, H, fx, 0.45)
   wood(g, W * 0.05, H * 0.385, W * 0.9, H * 0.035, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight}); g.fillStyle = lin(g, 0, H * 0.42, 0, H * 0.47, [[0, alpha(LOOK.shadow, 0.55)], [1, alpha(LOOK.shadow, 0)]]); g.fillRect(W * 0.05, H * 0.42, W * 0.9, H * 0.05)
   const child = s.to === 'child', back = s.gave && !fx.reduced ? ease(s.pt / 0.9) : 0, dy = H * 0.07 * back
-  if (child) sprite(g, 'f-lad', hx, H * 1.12, {h: H * 0.66, tint: s.gave ? club : LOOK.coat3}); else sprite(g, 'f-old', hx, H * 0.83, {h: H * 0.42, tint: LOOK.coat3})
+  if (child) sprite(g, 'f-boy', hx, H * 1.12, {h: H * 0.66, tint: s.gave ? club : LOOK.coat3}); else sprite(g, 'f-old', hx, H * 0.83, {h: H * 0.42, tint: LOOK.coat3})
   // the table between them
   shade(g, 26, -10, 0.55); g.fillStyle = LOOK.woodDark; g.fillRect(-20, H * 0.735, W + 40, 14); noShadow(g); wood(g, 0, H * 0.735, W, H * 0.265, {base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
   // a child asks with both hands, palms up; an old man puts out one, in its sleeve, and does not hurry

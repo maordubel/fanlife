@@ -7,7 +7,7 @@
  */
 import type {ActCue} from '../acts/acts'
 import type {ActId} from '../story/script/types'
-import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type L3, type Stars} from './types'
+import {burst, capped, clamp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type L3, type Stars} from './types'
 
 export const PRESS_NIGHT = 'press-night' as unknown as ActId
 /** the table's top, and the press on it: its middle, the wheel at its right cheek (build.py: press, crank) */

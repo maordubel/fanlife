@@ -65,7 +65,7 @@ registerVariant<GiveNote>({
     // he comes closer when he gives his hand; when nobody speaks he turns round and walks to the fence
     const h = Y(0.86 - 0.3 * gone), x = X(0.5 + 0.02 * gone), y = Y(0.93 - 0.18 * gone)
     if (gone > 0.12) sprite(g, 'b-man2', x, Y(0.74 - 0.02 * gone), {h: Y(0.5 - 0.16 * gone), dark: mix(LOOK.night, LOOK.wool, 0.3)})
-    else { g.save(); shade(g, 40 * u, 0, 0.5); sprite(g, 'f-near', x, y, {h, tint: mix(LOOK.night, LOOK.coat3, 0.5)}); noShadow(g); sprite(g, 'f-near', x, y, {h, dark: LOOK.night, alpha: 0.44 - 0.2 * s.hand}); g.restore() }
+    else { g.save(); shade(g, 40 * u, 0, 0.5); sprite(g, 'f-big', x, y, {h, tint: mix(LOOK.night, LOOK.coat3, 0.5)}); noShadow(g); sprite(g, 'f-big', x, y, {h, dark: LOOK.night, alpha: 0.44 - 0.2 * s.hand}); g.restore() }
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, X(0.5), Y(0.2), 0, X(0.8), [[0, alpha(LOOK.skinHi, 0.12)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H); g.restore()
     for (const m of [0, 1]) { g.fillStyle = lin(g, m ? W : 0, 0, m ? X(0.84) : X(0.16), 0, [[0, LOOK.night], [1, mix(LOOK.night, LOOK.concreteDark, 0.6)]]); g.fillRect(m ? X(0.84) : 0, 0, X(0.16), H) } g.fillStyle = lin(g, 0, Y(0.68), 0, H, [[0, alpha(LOOK.night, 0)], [0.5, alpha(LOOK.night, 0.85)]]); g.fillRect(0, Y(0.68), W, Y(0.32))
     // the friend, at the edge of it, who looks at neither of them

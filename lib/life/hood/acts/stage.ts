@@ -144,7 +144,8 @@ export function plateOf(set: SetId, room: RoomId, era: Era, club: string): Plate
     case 'school': return room === 'yard' ? {path: U('schoolyard'), cls: 'universal'} : era === '80s' ? {path: U('classroom'), cls: 'universal'} : {path: A('classroom98'), cls: 'universal'}
     case 'pitch': return {path: A(old ? 'pitch' : 'pitchSmall'), cls: 'universal'}
     case 'ground': {
-      if (hapoel) return ok(A(era === '80s' ? 'bloomOldTerrace' : era === '90s' ? 'bloomOldStand' : era === '00s' ? 'bloomOldGates' : 'bloomNewTerrace'), 'tlv', 'bloom', club)
+      // the terrace he stands on, white and red, until the new ground opens: the old main stand and its gates are blue from end to end
+      if (hapoel) return ok(A(era === '80s' || era === '90s' || era === '00s' ? 'bloomOldTerrace' : 'bloomNewTerrace'), 'tlv', 'bloom', club)
       const own = FLOW_STADIUM[club]
       if (own) return {path: own, cls: 'flow'}
       // a modern arena's seats are nobody's in particular, and only true from the 2000s

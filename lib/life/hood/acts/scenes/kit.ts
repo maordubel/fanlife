@@ -51,7 +51,7 @@ export function holds(g: G, id: GripId, x: number, y: number, h: number, a: numb
 }
 function cuff(g: G, h: number, sleeve: string): void {
   const w = h * 0.27, y0 = h * 0.29
-  shade(g, h * 0.05, -h * 0.01, 0.4); rr(g, -w / 2, y0, w, h * 0.8, w * 0.16); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(sleeve, LOOK.shadow, 0.35)], [0.35, mix(sleeve, LOOK.white, 0.1)], [1, mix(sleeve, LOOK.shadow, 0.5)]]); g.fill(); noShadow(g)
+  shade(g, h * 0.05, -h * 0.01, 0.4); /* an arm comes from off the picture: a sleeve that ended in the air was a stump (26.12.2026) */ rr(g, -w / 2, y0, w, h * 4, w * 0.16); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(sleeve, LOOK.shadow, 0.35)], [0.35, mix(sleeve, LOOK.white, 0.1)], [1, mix(sleeve, LOOK.shadow, 0.5)]]); g.fill(); noShadow(g)
   g.fillStyle = alpha(LOOK.shadow, 0.28); g.fillRect(-w / 2, y0 + h * 0.05, w, h * 0.008)
 }
 /** his own thumb from above, its nail to us and the hand it belongs to: the tip on (x, y), as wide as `w`, turned by `a`; `flip`: the left hand's */

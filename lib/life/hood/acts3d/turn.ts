@@ -449,7 +449,7 @@ export const TURN_PLUG = plug<TurnS>({
     : [{s: 8, a: {at: p3(0.9, 1.7, 0.2), look: p3(0.7, 0.35, 2.3), fov: 48}, b: {at: p3(0.6, 1.9, -3), look: p3(0.7, 0.4, 2), fov: 54}}])
   : good
     // the two of them over what they took, and then away until the wall they took it from is in it (a chair without anybody was the picture, 25.12.2026)
-    ? [{s: 8, a: {at: p3(-1.9, 1.4, -1.5), look: p3(-0.5, 1.15, 1.2), fov: 46}, b: {at: p3(-1.7, 1.75, -3.6), look: p3(-0.4, 1.15, 1.6), fov: 52}}]
+    ? [{s: 8, a: {at: p3(-2.0, 1.5, -2.4), look: p3(-0.45, 1.05, 0.95), fov: 48}, b: {at: p3(-1.9, 1.75, -3.8), look: p3(-0.42, 1.1, 1.3), fov: 50}}]
     : [{s: 8, a: {at: p3(-1.3, 1.6, -1.8), look: p3(0.9, 1.2, 2.5), fov: 46}, b: {at: p3(-2.2, 2.2, -4.4), look: p3(0.9, 1.4, 3), fov: 50}}]),
   air: (s, phase) => (s.v === 'down' ? (phase === 'result' ? {name: 'crowd-real-after', level: 0.12} : {name: 'amb-park', level: 0.16}) : s.v === 'up' ? (phase === 'result' && s.out !== 'floor' ? {name: 'crowd-real-murmur', level: 0.22} : null) : phase === 'result' && s.out !== 'yard' ? {name: 'crowd-real-murmur', level: 0.18} : null),
   mouth: who => (who === 'kid' ? 1.4 : who === 'dad' ? 1.6 : 1.95),

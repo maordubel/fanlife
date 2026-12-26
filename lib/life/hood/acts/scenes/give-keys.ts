@@ -72,7 +72,7 @@ registerVariant<GiveKeys>({
     const X = (x: number) => x * W, Y = (y: number) => y * H, u = W / 720, still = fx.reduced, k = outro(s, KEYS.breath, still), cx = X(KEYS.ring.x), cy = Y(KEYS.ring.y), r = X(KEYS.ring.r)
     place(g, W, H, fx, 0.6, LOOK.room)
     // the one who gets them, standing close; the evening light of a hall that is empty
-    g.fillStyle = rad(g, X(0.6), Y(0.2), 0, X(0.9), [[0, alpha(LOOK.glowSoft, 0.26)], [1, alpha(LOOK.night, 0.35)]]); g.fillRect(0, 0, W, H); sprite(g, 'f-star', X(0.76), Y(1.34), {h: Y(1.02), tint: clubOf(ink), alpha: 0.9}); g.fillStyle = lin(g, 0, 0, 0, H, [[0, alpha(LOOK.night, 0.3)], [0.5, alpha(LOOK.night, 0.6)], [1, alpha(LOOK.night, 0.72)]]); g.fillRect(0, 0, W, H)
+    g.fillStyle = rad(g, X(0.6), Y(0.2), 0, X(0.9), [[0, alpha(LOOK.glowSoft, 0.26)], [1, alpha(LOOK.night, 0.35)]]); g.fillRect(0, 0, W, H); sprite(g, 'f-mum', X(0.76), Y(1.34), {h: Y(1.02), tint: clubOf(ink), alpha: 0.9}); g.fillStyle = lin(g, 0, 0, 0, H, [[0, alpha(LOOK.night, 0.3)], [0.5, alpha(LOOK.night, 0.6)], [1, alpha(LOOK.night, 0.72)]]); g.fillRect(0, 0, W, H)
     // the pocket of his own jacket, and the open hand
     pocket(g, X(KEYS.pocket.x), Y(KEYS.pocket.y), u, s.kept !== null, !s.out && s.held && s.p.x < 0.5 - KEYS.flick)
     const over1 = s.held && s.p.x > 0.5 + KEYS.flick, gone = s.out ? ease(k * 2.4) : 0
