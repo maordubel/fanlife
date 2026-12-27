@@ -34,7 +34,7 @@ const PLACE_SET: Readonly<Record<PlaceId, SetId>> = {
   home: 'home', kiosk: 'kiosk', corner: 'corner', school: 'school', pitch: 'pitch', ground: 'ground', hall: 'hall',
   'club-store': 'shop', 'fanlife-store': 'shop',
   cafe: 'cafe', workshop: 'workshop', ticket: 'ground', office: 'office', media: 'office', station: 'bus', adult_home: 'flat',
-  business: 'office', training: 'pitch', park: 'pitch', flat_cheap: 'flat', flat_average: 'flat', flat_luxury: 'flat',
+  business: 'office', training: 'pitch', park: 'pitch', flat_cheap: 'flat', flat_average: 'flat', flat_luxury: 'flat', tattoo: 'office',
 }
 export const placeSet = (place: PlaceId | string | null | undefined): SetId | null => (place && place in PLACE_SET ? PLACE_SET[place as PlaceId] : null)
 

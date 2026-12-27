@@ -25,6 +25,12 @@
 .thing[data-thing=quiz]{align-items:center;padding-top:46%}
 .thing[data-thing=xi] span,.thing[data-thing=vote] span{font-size:var(--fs-3);padding:8px 13px 7px}
 .thing[data-thing=xi]{padding-bottom:0}
+/* the board on the front of the counter: Legends Manager, and where his side stands */
+.room .thing[data-thing=manager]{align-items:center;gap:clamp(8px,1.6dvh,18px);padding:0 10px;color:var(--life-scene-cream);background:linear-gradient(color-mix(in srgb,var(--life-scene-white) 9%,transparent),transparent 40%),var(--life-scene-map-wall);border-radius:var(--r-1);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--life-scene-cream) 26%,transparent)}
+.thing[data-thing=manager] img{height:88%;width:auto;pointer-events:none}
+.thing[data-thing=manager] strong{pointer-events:none;text-align:start;font:var(--fw-head) clamp(19px,3.3dvh,32px)/var(--lh-1) var(--lg-head)}
+.thing[data-thing=manager] small{display:block;margin-top:.35em;font:var(--fw-strong) clamp(13px,1.8dvh,17px)/var(--lh-2) var(--lg-body);opacity:.9}
+.thing[data-thing=manager]:active strong{transform:scale(.97)}
 .tv,.slate,.light,.crt{position:absolute;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-family:var(--lg-head);line-height:var(--lh-2)}
 .tv{border-radius:var(--r-1);color:var(--life-scene-cream);background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--life-scene-white) 25%,transparent),transparent 60%),repeating-linear-gradient(90deg,var(--life-scene-grass) 0 14%,var(--life-scene-tree-base) 14% 28%);box-shadow:inset 0 0 26px color-mix(in srgb,var(--life-scene-black) 55%,transparent)}
 .scene[data-era=then] .tv{border-radius:var(--r-4);filter:saturate(.55) contrast(.95)}

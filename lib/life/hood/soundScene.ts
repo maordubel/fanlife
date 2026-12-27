@@ -77,7 +77,7 @@ export const ROOM_TONE: Readonly<Record<RoomKind, {name: string | null; level: n
 /** the venues behind a door (HoodHost's INDOOR place ids, places/*) as the ear hears them */
 const PLACE_ROOM: Readonly<Record<string, RoomKind>> = {
   'club-store': 'shop', 'fanlife-store': 'shop', business: 'shop', cafe: 'cafe', workshop: 'workshop', ticket: 'office', office: 'office',
-  media: 'office', station: 'station', hall: 'club-hall', kiosk: 'kiosk', adult_home: 'living', flat_cheap: 'living', flat_average: 'living', flat_luxury: 'living',
+  media: 'office', station: 'station', hall: 'club-hall', kiosk: 'kiosk', adult_home: 'living', flat_cheap: 'living', flat_average: 'living', flat_luxury: 'living', tattoo: 'office',
 }
 const HOME_ROOM: Readonly<Record<string, RoomKind>> = {hall: 'home-hall', living: 'living', kitchen: 'kitchen', room: 'bedroom'}
 

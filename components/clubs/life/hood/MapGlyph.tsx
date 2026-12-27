@@ -8,6 +8,7 @@ import type {ReactElement} from 'react'
 const G: Record<string, ReactElement> = {
   home: <><path d="M4 11 12 4l8 7" /><path d="M6 10v9h12v-9" /><path d="M10 19v-5h4v5" /></>,
   adult_home: <><path d="M4 11 12 4l8 7" /><path d="M6 10v9h12v-9" /><path d="M10 19v-5h4v5" /><path d="M15 6V4h2v4" /></>,
+  tattoo: <><path d="M20 4 9 15l-3 5 5-3L22 6z" /><path d="M14 6l4 4M4 22l2-2" /></>,
   flat_cheap: <><rect x="6" y="4" width="12" height="16" rx="1" /><path d="M9 8h2M13 8h2M9 12h2M13 12h2M11 20v-3h2v3" /></>,
   flat_average: <><rect x="5" y="3" width="14" height="17" rx="1" /><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" /></>,
   flat_luxury: <><rect x="7" y="2" width="10" height="18" rx="1" /><path d="M4 20h16M10 6h4M10 10h4M10 14h4" /></>,

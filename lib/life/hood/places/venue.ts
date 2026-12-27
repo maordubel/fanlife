@@ -15,8 +15,8 @@ import FLATS from './flats.json'
 import {dressRoom, type Stood} from './venueDress'
 import {followLens, type FollowLens, type Offset, type Rect} from './lens'
 
-export type VenueId = 'cafe' | 'workshop' | 'ticket' | 'office' | 'media' | 'station' | 'adult_home' | 'business' | 'training' | 'park' | /** the three flats he can leave home for (story/grownup.ts; rule life-grown-up) */ 'flat_cheap' | 'flat_average' | 'flat_luxury'
-export const VENUES: readonly VenueId[] = ['cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'adult_home', 'business', 'training', 'park', 'flat_cheap', 'flat_average', 'flat_luxury']
+export type VenueId = 'cafe' | 'workshop' | 'ticket' | 'office' | 'media' | 'station' | 'adult_home' | 'business' | 'training' | 'park' | /** the three flats he can leave home for (story/grownup.ts; rule life-grown-up) */ 'flat_cheap' | 'flat_average' | 'flat_luxury' | /** the tattoo artist's, open to him from sixteen (hood/ink.ts) */ 'tattoo'
+export const VENUES: readonly VenueId[] = ['cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'adult_home', 'business', 'training', 'park', 'flat_cheap', 'flat_average', 'flat_luxury', 'tattoo']
 /** the three flats (rule life-grown-up), and the flat kind each stands for */
 export const FLAT_VENUES = {cheap: 'flat_cheap', average: 'flat_average', luxury: 'flat_luxury'} as const satisfies Record<string, VenueId>
 /** the squares out of doors: no roof, no front wall, a low fence and a gap for a gate */
@@ -110,6 +110,9 @@ const settings: Partial<Record<VenueId, Record<string, Setting>>> = {
   business: {
     'stock rack':[1.45,5.48,1.45,4.45],counter:[6,3.8,6,2.84],ledger:[6.4,3.8,6.65,2.84],
     box:[2.64,5.36,2.64,4.44],notice:[6,5.95,6,4.83]
+  },
+  tattoo: {
+    'tattoo bench':[2.9,3.3,2.9,2.35],'flash board':[1.1,4.96,1.1,4.05],table:[4.7,3.5,4.62,2.6]
   }
 }
 
@@ -231,6 +234,8 @@ export function venueSites(crossings: readonly number[], sideW: number, walk: nu
     ['cafe', c3, 1], ['ticket', c3, -1], ['office', c3, 1], ['training', c2, 1],
     // the flats: the room by the ground on the match corridor, the flat by the square on the first street, the one across town far out
     ['flat_cheap', c3, -1], ['flat_average', c1, -1], ['flat_luxury', c2, 1],
+    // last of all, so nobody who stood before it moves
+    ['tattoo', c3, 1],
   ]
   const out: Partial<Record<VenueId, Site>> = {}, used: Rect[] = [...taken]
   const hit = (a: Rect, b: Rect) => a.x0 < b.x1 - 0.05 && a.x1 > b.x0 + 0.05 && a.z0 < b.z1 - 0.05 && a.z1 > b.z0 + 0.05

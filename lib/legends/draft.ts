@@ -61,8 +61,10 @@ function pickTrio(pool:readonly Card[],ok:(c:Card)=>boolean,recent:readonly numb
  for(const order of tiers){
   const taken=new Set<string>(),out:Partial<Record<Offer['tier'],Card>>={}
   for(const t of order){
-   const cands=pool.filter(c=>!taken.has(c.id)&&TIER_PRICES[t].includes(c.price)).sort((a,b)=>t==='budget'&&tight?(Number(!ok(a))-Number(!ok(b)))||a.price-b.price||rank(a)-rank(b):rank(a)-rank(b))
-   const c=cands[0];if(!c)break;taken.add(c.id);out[t]=c
+   // only the first is wanted: one pass over the line, not a sort of it (27.12.2026: a club's readiness took seconds)
+   const before=(a:Card,b:Card)=>(t==='budget'&&tight?(Number(!ok(a))-Number(!ok(b)))||a.price-b.price||rank(a)-rank(b):rank(a)-rank(b))<0
+   let c:Card|undefined;for(const x of pool)if(!taken.has(x.id)&&TIER_PRICES[t].includes(x.price)&&(!c||before(x,c)))c=x
+   if(!c)break;taken.add(c.id);out[t]=c
   }
   if(out.premium&&out.mid&&out.budget)return (['premium','mid','budget'] as const).map(t=>({id:out[t]!.id,tier:t,locked:null}))
  }
@@ -86,7 +88,14 @@ function okToPick(cards:readonly Card[],d:DraftState,c:Card):boolean{
 }
 /** how many men of this line were already shown (and spun past) in this slot — a spin in another line changes nothing here */
 const seenIn=(cards:readonly Card[],d:DraftState,group:QuotaPos)=>{const by=new Map(cards.map(c=>[c.id,c.pos]));return d.shown.filter(id=>by.get(id)===group).length}
+/** the same draft state asked for the same line answers from the first time: the screen, the check and the move all ask */
+const offerMemo=new WeakMap<DraftState,{cards:readonly Card[];by:Map<string,Offer[]|null>}>()
 export function offersFor(cards:readonly Card[],d:DraftState,group:QuotaPos,seed:number):Offer[]|null{
+ let m=offerMemo.get(d);if(!m||m.cards!==cards){m={cards,by:new Map()};offerMemo.set(d,m)}
+ const k=`${group}:${seed}`;let o=m.by.get(k);if(o===undefined){o=dealLine(cards,d,group,seed);m.by.set(k,o)}
+ return o&&o.map(x=>({...x}))
+}
+function dealLine(cards:readonly Card[],d:DraftState,group:QuotaPos,seed:number):Offer[]|null{
  const picked=new Set(d.picks.map(p=>p.id)),shown=new Set(d.shown)
  const fresh=cards.filter(c=>c.pos===group&&!picked.has(c.id)&&!shown.has(c.id))
  const ok=(c:Card)=>okToPick(cards,d,c),tight=cashLeft(d)-minCostToFinish(cards,d)<3

@@ -1,0 +1,10 @@
+/* LIFE · the tattoo room (TattooRoom.tsx): the changing room's own layout, with a lamp over the skin and paper under the drawings. */
+.lamp::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 50% 42%, transparent 40%, color-mix(in srgb, var(--lg-navy) 46%, transparent) 100%); }
+.lamp figcaption { position: absolute; inset-inline: 0; inset-block-end: 14px; z-index: 1; margin-inline: auto; inline-size: fit-content; padding: 8px 16px; border-radius: var(--r-3); background: var(--lg-ink); color: var(--lg-cream); font: var(--fw-head) var(--fs-4)/var(--lh-2) var(--lg-head); }
+.lamp img { object-fit: cover; object-position: 50% 50%; }
+.lamp[data-busy='true'] img { animation: hum .09s linear infinite alternate; }
+.lamp[data-still='true'] img { animation: none; }
+@keyframes hum { from { transform: translate(-.6px, .4px); } to { transform: translate(.6px, -.4px); } }
+.sheet canvas { display: block; block-size: 100%; inline-size: auto; max-inline-size: 100%; min-block-size: 0; object-fit: contain; }
+.sheet[data-has='false'] canvas { opacity: .4; }
+@media (prefers-reduced-motion: reduce) { .lamp[data-busy='true'] img { animation: none; } }

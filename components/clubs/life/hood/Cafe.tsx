@@ -48,7 +48,7 @@ export function CafeRoom({things, club, dye, year = null, age, seed, at, reduced
   }
   const done = () => { open(null); again(n => n + 1) }
   const won = (key: 'quiz' | 'paper' | 'road', ok: boolean) => { journal.save?.(key, tallyAfter(tallies[key], ok)); if (ok && !journal.paid) journal.save?.('win', key) }
-  const rec = journal.record, bz = tallyOf(tallies.quiz), round = on && on !== 'road' && on !== 'paper' && on !== 'quiz' && on !== 'album' ? (table[on] as Round | undefined) : undefined
+  const side = journal.manager, rec = journal.record, bz = tallyOf(tallies.quiz), round = on && on !== 'road' && on !== 'paper' && on !== 'quiz' && on !== 'album' ? (table[on] as Round | undefined) : undefined
   const line = taken ? w('hood.break.cafe.taken') : rec ? w(sayOf(rec, 'sit')) : ''
   return createPortal(<dialog ref={ref} dir={way()} data-life="cafe-room" className={css.room} aria-label={w('hood.cafe.room')} onCancel={e => { e.preventDefault(); if (on) done(); else back() }} onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()} style={{'--club': colour} as CSSProperties}>
     <div className={css.pan} dir="ltr" ref={pan} onScroll={moved}>
@@ -59,7 +59,7 @@ export function CafeRoom({things, club, dye, year = null, age, seed, at, reduced
         <div className={css.slate} style={pct(FACES.slate)} aria-hidden><small>{w('hood.cafe.slate')}</small><p><span>{w('hood.break.title.rumble')}</span><b dir="ltr">{rec?.w ?? 0}:{rec?.l ?? 0}</b></p><p><span>{w('hood.cafe.thing.quiz')}</span><b dir="ltr">{bz.w}:{bz.l}</b></p></div>
         <div className={css.light} style={pct(FACES.light)} aria-hidden>{w('hood.cafe.thing.quiz')}</div>
         <div className={css.crt} style={pct(FACES.quiz)} aria-hidden><b>?</b><small>{w('hood.cafe.quiz.first')}</small></div>
-        {CAFE_THINGS.map(k => isOpen(table, k, !!onAlbum) && <button type="button" key={k} data-thing={k} data-near={STOPS[stop]!.things.includes(k)} className={`${css.thing} min-h-tap`} style={pct(SPOTS[k])} onFocus={() => { if (stopOf(k) !== stop) swipe(stopOf(k), !reduced) }} onClick={() => touch(k)}><span>{w(`hood.cafe.thing.${k}`)}</span></button>)}
+        {CAFE_THINGS.map(k => isOpen(table, k, !!onAlbum) && <button type="button" key={k} data-thing={k} data-near={STOPS[stop]!.things.includes(k)} className={`${css.thing} min-h-tap`} style={pct(SPOTS[k])} onFocus={() => { if (stopOf(k) !== stop) swipe(stopOf(k), !reduced) }} onClick={() => touch(k)}>{k === 'manager' ? <><img src="/legends/brand/logo-256.webp" alt="" draggable={false}/><strong dir={way()}>{w('hood.break.title.manager')}<small>{side?.place ? w('hood.break.manager.line', {season: String(side.season), place: String(side.place), of: String(side.of)}) : w(side ? 'hood.break.manager.squad' : 'hood.break.manager.open', {season: String(side?.season ?? 1)})}</small></strong></> : <span>{w(`hood.cafe.thing.${k}`)}</span>}</button>)}
         {STOPS.map((q, i) => <i key={i} className={css.snap} style={{insetInlineStart: `${q.at}%`}} aria-hidden/>)}
       </div>
     </div>

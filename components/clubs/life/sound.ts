@@ -196,6 +196,15 @@ export class LifeSound implements VoiceOut {
     s.start(c.currentTime + delay)
     return true
   }
+  /** the tattoo machine: a coil's buzz that lifts and leans as the hand moves (made here, two seconds, no file) */
+  private needle(): boolean {
+    const c = this.ctx; if (!c || !this.on) return false
+    const o = c.createOscillator(), h = c.createOscillator(), low = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime
+    o.type = 'sawtooth'; h.type = 'square'; o.frequency.value = 118; h.frequency.value = 59; low.type = 'lowpass'; low.frequency.value = 1500; low.Q.value = 2
+    g.gain.setValueAtTime(0, t); for (const [at, v, f] of [[0.05, 0.05, 118], [0.5, 0.035, 110], [0.62, 0.055, 124], [1.15, 0.04, 112], [1.28, 0.06, 126], [1.85, 0.045, 116]] as const) { g.gain.linearRampToValueAtTime(v, t + at); o.frequency.linearRampToValueAtTime(f, t + at) }
+    g.gain.linearRampToValueAtTime(0, t + 2.05); o.connect(low); h.connect(low); low.connect(g).connect(this.bus(c)); for (const q of [o, h]) { q.start(t); q.stop(t + 2.1) }
+    return true
+  }
   /** Warm the cues a room is about to need, so the first door or step is already a real one. */
   preload(names: string[]) { names.forEach(n => this.load(n)) }
   /** the floor under his feet (soundScene.ts → floor: asphalt · tile · wood · concrete · sand); a new floor's steps are warmed */
@@ -232,6 +241,7 @@ export class LifeSound implements VoiceOut {
       case 'bell': return this.sample('bell-shop', 0.5)
       case 'heart': return this.sample('heart', 0.5)
       case 'click': return this.sample('ui-click', 0.35)
+      case 'needle': return this.needle()
       case 'car': return this.sample('car-pass', 0.3, jit)
       case 'year': return this.sample('year-turn', 0.5)
       case 'swell': return this.sample('crowd-swell', 0.45)
