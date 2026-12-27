@@ -85,6 +85,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'life-tuesday/the-meal': 'keepsake-give',
   'local-hpt/shoulders': 'find-my-people',
   'local-hta/near': 'find-my-people',
+  'local-oly/tray': 'crate-shift',
   'local-zri/slips': 'programme-hunt',
   'loyal-taxi/the-cafe': 'coin-count',
   'm02-left-foot/wall': 'tile-flick',
