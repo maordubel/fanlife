@@ -1,21 +1,21 @@
 {
  "before": {
   "object": 13,
-  "act": 339,
+  "act": 340,
   "model": 250,
-  "nothing": 1912
+  "nothing": 1913
  },
  "now": {
-  "object": 2031,
+  "object": 2032,
   "act": 35,
   "model": 119,
-  "nothing": 329
+  "nothing": 330
  },
  "open": {
   "radio": 13,
+  "scarf": 16,
   "photo": 16,
   "ticket": 14,
-  "scarf": 15,
   "coat": 19,
   "shirt": 8,
   "ball": 10,

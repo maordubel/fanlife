@@ -480,7 +480,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
   const lift = (f: ArenaFrame) => (onCourt(f) ? Math.max(groundY, COURT_FACE) : f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0)
   /** whose hands have changed places in this act (handed.ts): what is held goes along */
-  const other = new Set<string>(), OTHER = {l: 'r', r: 'l', wl: 'wr', wr: 'wl', kl: 'kr', kr: 'kl', h: 'h'} as const
+  const other = new Set<string>(), OTHER = {l: 'r', r: 'l', wl: 'wr', wr: 'wl', kl: 'kr', kr: 'kl', h: 'h', n: 'n'} as const
   const worldPose = (p: ArenaPose, f: ArenaFrame, turned: boolean): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
     return {palm: true, speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), ...(p.flat ? {flat: turned && p.flat !== true && p.flat !== 'under' ? (p.flat === 'r' ? 'l' as const : 'r' as const) : p.flat} : {}), ...(p.joins ? {joins: turned ? {...p.joins, hand: p.joins.hand === 'r' ? 'l' as const : 'r' as const} : p.joins} : {}), reach: reach(turned ? p.reachL : p.reachR), reachL: reach(turned ? p.reachR : p.reachL), gaze: true, ...(f.last ? {awake: true} : {})}

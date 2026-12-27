@@ -56,6 +56,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   // the climb begins on the word of whoever stays below, never on the roll of tape
   'hta-the-roof/ladder': {act: ROOF_RUN, say: 'story.s.hta-the-roof.ladder'}, 'hta-the-roof/tape': {act: ROOF_RUN, say: 'story.s.hta-the-roof.tape'},
   // through the gap behind the pitch and under the stand: not a word while they pass (he is through it first, and only then under them)
+  // he has his dad's scarf, and the batteries are on the corner: race you
+  'first-noise/scarf-first': {act: 'last-bus', say: 'story.s.first-noise.mate', v: 'street'},
   'no-ticket/fence': {act: HUSH_ID as unknown as ActId, go: 'pitch', v: 'board'},
   // the approved script's own evenings (half-scarf.ts): the running is in the game, and it starts on the word that sends him
   'half-a-loaf/the-yards': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.half-a-loaf.yards', v: 'yards'}, 'wrong-shirt/inside-out': {act: THRONG_ID as unknown as ActId, say: 'story.s.wrong-shirt.inside-out', v: 'against-day'},
@@ -101,7 +103,7 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
 /** the chapters of the written life: the game that is that chapter's moment (a way's own entry beats the chapter's) */
 export const CHAPTER_ACTS: Readonly<Record<string, ActId | Readonly<Record<string, ActId>>>> = {
   // the batteries paid for at the window, the scarf tied, the noise through the neighbour's wall is echoed (audit 21.12.2026)
-  'first-noise': {'kiosk-first': 'coin-count', 'scarf-first': 'lost-scarf', 'next-door': 'terrace-echo'}, 'the-way-in': 'pocket-check', 'six-short': 'crate-shift', 'monday-colours': 'lost-scarf', 'the-window': 'shirt-rescue',
+  'first-noise': {'kiosk-first': 'coin-count', 'scarf-first': 'last-bus', 'next-door': 'terrace-echo'}, 'the-way-in': 'pocket-check', 'six-short': 'crate-shift', 'monday-colours': 'lost-scarf', 'the-window': 'shirt-rescue',
   'her-seat': 'four-sightlines', 'lead-the-way': 'platform-run', 'the-banner': 'banner-crew',
   'no-ticket': {fence: 'four-sightlines', 'ask-dad': 'phone-call', radio: 'radio-dial'},
   'the-box': {'his-first': 'drawer-pull', gather: 'keepsake-give', 'walk-it': 'four-journeys'}, 'know-in-time': {'kiosk-radio': 'radio-dial', 'phone-box': 'phone-call', 'next-door': 'radio-dial', 'the-dial': 'radio-dial'},
