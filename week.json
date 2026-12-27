@@ -1,0 +1,317 @@
+{
+  "week": "2026-W53",
+  "monday": "2026-12-28",
+  "built": "2026-12-27T19:47:37.546Z",
+  "shorts": [
+    {
+      "kind": "quiz",
+      "club": "hapoel-tel-aviv",
+      "prompt": "Derby day, 23 Sept 1998 in the Toto Cup: a 1-2 defeat. Who was across the pitch?",
+      "options": [
+        "Maccabi Acre",
+        "Maccabi Tel Aviv",
+        "Ironi Rishon LeZion",
+        "Maccabi Petah Tikva"
+      ],
+      "answer": "Maccabi Tel Aviv",
+      "explanation": "Hapoel Tel Aviv 1-2 Maccabi Tel Aviv, Toto Cup, 23 Sept 1998.",
+      "source": {
+        "title": "תיעוד כובשים · העותק השמור ב־FANLIFE",
+        "url": "https://raw.githubusercontent.com/maordubel/fanlife/8422603f43ed4617b35afbd8f93c1879e3f648d1/content/manual/match-scorers.json",
+        "confidence": 2
+      },
+      "qid": "q_7715d8e3ebba481b",
+      "day": "Mon",
+      "hook": "Only real Hapoel Tel Aviv fans get this one",
+      "clubName": "Hapoel Tel Aviv",
+      "primary": "#B02D10",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/hapoel-tel-aviv/trivia",
+      "gate": "trivia",
+      "title": "Only real Hapoel Tel Aviv fans get this one #Shorts",
+      "caption": "Only real Hapoel Tel Aviv fans get this one 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #HapoelTelAviv #Hapoel #IsraeliFootball #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: Maccabi Tel Aviv\nHapoel Tel Aviv 1-2 Maccabi Tel Aviv, Toto Cup, 23 Sept 1998.\nPlay the full Hapoel Tel Aviv round: https://fanlife.dubelteam.com/clubs/hapoel-tel-aviv/trivia",
+      "tags": "#FANLIFE #HapoelTelAviv #Hapoel #IsraeliFootball #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "whoami",
+      "club": "celtic",
+      "prompt": "Who am I?",
+      "clues": [
+        {
+          "label": "Nationality",
+          "value": "Republic of Ireland."
+        },
+        {
+          "label": "Position",
+          "value": "A defender."
+        },
+        {
+          "label": "In Europe",
+          "value": "In the matchday squad for a UEFA Europa League tie in the 2026/27 season."
+        },
+        {
+          "label": "Born",
+          "value": "Born in August 1998."
+        },
+        {
+          "label": "Shirt number",
+          "value": "Wore number 5 in the 2026/27 season."
+        }
+      ],
+      "answer": "Liam Scales",
+      "explanation": "Liam Scales — Celtic, 2021–2027.",
+      "source": null,
+      "qid": "celtic:uefa2-m-p-dh-f6ced8c70c07",
+      "day": "Tue",
+      "hook": "Five clues. One Celtic player. Who is it?",
+      "clubName": "Celtic",
+      "primary": "#0B7A3B",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/celtic/blind-cow",
+      "gate": "blind-cow",
+      "title": "Five clues. One Celtic player. Who is it? #Shorts",
+      "caption": "Five clues. One Celtic player. Who is it? 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Celtic #CelticFC #COYBIG #SPFL #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: Liam Scales\nLiam Scales — Celtic, 2021–2027.\nPlay the full Celtic round: https://fanlife.dubelteam.com/clubs/celtic/blind-cow",
+      "tags": "#FANLIFE #Celtic #CelticFC #COYBIG #SPFL #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "score",
+      "club": "st-pauli",
+      "prompt": "Full time, 14 Mar 1997: FC St. Pauli v Hamburger SV in the Bundesliga. What did the scoreboard say? (FC St. Pauli first)",
+      "options": [
+        "3-3",
+        "1-2",
+        "4-2",
+        "2-2"
+      ],
+      "answer": "2-2",
+      "explanation": "FC St. Pauli 2-2 Hamburger SV, Bundesliga, 14 Mar 1997.",
+      "source": {
+        "title": "Deutscher Fußball-Bund · 1996/97",
+        "url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/1996-1997/teams/fc-st-pauli",
+        "confidence": 2
+      },
+      "qid": "q_db8064d48c20568d",
+      "day": "Wed",
+      "hook": "Guess the score. FC St. Pauli edition",
+      "clubName": "FC St. Pauli",
+      "primary": "#5A3A22",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/st-pauli/trivia",
+      "gate": "trivia",
+      "title": "Guess the score. FC St. Pauli edition #Shorts",
+      "caption": "Guess the score. FC St. Pauli edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #FCStPauli #StPauli #Bundesliga #GuessTheScore #FootballQuiz #RetroFootball #Shorts",
+      "comment": "Answer: 2-2\nFC St. Pauli 2-2 Hamburger SV, Bundesliga, 14 Mar 1997.\nPlay the full FC St. Pauli round: https://fanlife.dubelteam.com/clubs/st-pauli/trivia",
+      "tags": "#FANLIFE #FCStPauli #StPauli #Bundesliga #GuessTheScore #FootballQuiz #RetroFootball"
+    },
+    {
+      "kind": "order",
+      "club": "aek-athens",
+      "prompt": "Oldest first. Put them in order.",
+      "items": [
+        "The new stadium in Nea Filadelfeia opens",
+        "Olympiakos Piraeus 3-0 AEK Athen",
+        "A friendly in Belgrade while the city is under bombing",
+        "Olympiacos 0-1 AEK Athens"
+      ],
+      "answer": "Olympiacos 0-1 AEK Athens (1989) → A friendly in Belgrade while the city is under bombing (1999) → Olympiakos Piraeus 3-0 AEK Athen (2019) → The new stadium in Nea Filadelfeia opens (2022)",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "years": [
+        "1989",
+        "1999",
+        "2019",
+        "2022"
+      ],
+      "explanation": "",
+      "source": null,
+      "day": "Thu",
+      "hook": "Put these AEK Athens nights in order",
+      "clubName": "AEK Athens",
+      "primary": "#F3C613",
+      "on": "#151515",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/aek-athens/timeline",
+      "gate": "timeline",
+      "title": "Put these AEK Athens nights in order #Shorts",
+      "caption": "Put these AEK Athens nights in order 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: Olympiacos 0-1 AEK Athens (1989) → A friendly in Belgrade while the city is under bombing (1999) → Olympiakos Piraeus 3-0 AEK Athen (2019) → The new stadium in Nea Filadelfeia opens (2022)\nPlay the full AEK Athens round: https://fanlife.dubelteam.com/clubs/aek-athens/timeline",
+      "tags": "#FANLIFE #AEK #AEKAthens #SuperLeagueGreece #GuessTheYear #FootballTrivia #FootballHistory"
+    },
+    {
+      "kind": "scorer",
+      "club": "panathinaikos",
+      "prompt": "Who opened Panathinaikos's scoring against Kairat Almaty in the UEFA Conference League on 22 Oct 2026?",
+      "options": [
+        "Vicente Taborda",
+        "Triantafyllos Tsapras",
+        "Stefan de Vrij",
+        "Iñaki Peña"
+      ],
+      "answer": "Vicente Taborda",
+      "explanation": "Kairat Almaty 1-5 Panathinaikos, UEFA Conference League, 22 Oct 2026. Vicente Taborda opened the scoring for Panathinaikos.",
+      "source": {
+        "title": "UEFA: Kairat Almaty 1-5 Panathinaikos, 2026-10-22",
+        "url": "https://www.uefa.com/uefachampionsleague/match/2050336--",
+        "confidence": 2
+      },
+      "qid": "q_eb82178d76340c85",
+      "day": "Fri",
+      "hook": "One goal. One name. Panathinaikos fans, go",
+      "clubName": "Panathinaikos",
+      "primary": "#0B7A3B",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "gate": "trivia",
+      "title": "One goal. One name. Panathinaikos fans, go #Shorts",
+      "caption": "One goal. One name. Panathinaikos fans, go 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #Goals #FootballMemories #FootballQuiz #Shorts",
+      "comment": "Answer: Vicente Taborda\nKairat Almaty 1-5 Panathinaikos, UEFA Conference League, 22 Oct 2026. Vicente Taborda opened the scoring for Panathinaikos.\nPlay the full Panathinaikos round: https://fanlife.dubelteam.com/clubs/panathinaikos/trivia",
+      "tags": "#FANLIFE #Panathinaikos #PAO #SuperLeagueGreece #Goals #FootballMemories #FootballQuiz"
+    },
+    {
+      "kind": "tf",
+      "club": "olympiacos",
+      "prompt": "Scoreboard check: Olympiacos v Beşiktaş, 9 Mar 2017 in the UEFA Europa League. It finished 1-1 (Olympiacos first). True or false?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Olympiacos 1-1 Beşiktaş, UEFA Europa League, 9 Mar 2017.",
+      "source": {
+        "title": "UEFA: Olympiacos 1-1 Beşiktaş, 2017-03-09",
+        "url": "https://www.uefa.com/uefachampionsleague/match/2019679--",
+        "confidence": 2
+      },
+      "qid": "q_a801c573dffd145c",
+      "day": "Sat",
+      "hook": "Fact or fake? Olympiacos edition",
+      "clubName": "Olympiacos",
+      "primary": "#D71920",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/olympiacos/trivia",
+      "gate": "trivia",
+      "title": "Fact or fake? Olympiacos edition #Shorts",
+      "caption": "Fact or fake? Olympiacos edition 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #FootballQuiz #FootballTrivia #Shorts",
+      "comment": "Answer: True\nOlympiacos 1-1 Beşiktaş, UEFA Europa League, 9 Mar 2017.\nPlay the full Olympiacos round: https://fanlife.dubelteam.com/clubs/olympiacos/trivia",
+      "tags": "#FANLIFE #Olympiacos #Thrylos #SuperLeagueGreece #FootballQuiz #FootballTrivia"
+    },
+    {
+      "kind": "decade",
+      "club": "hapoel-petah-tikva",
+      "prompt": "Turn back to Moti Kakun's Hapoel Petah Tikva years. In which decade does the archive first place him at the club?",
+      "options": [
+        "2010s",
+        "2000s",
+        "1990s",
+        "2020s"
+      ],
+      "answer": "1990s",
+      "explanation": "Moti Kakun's recorded years at Hapoel Petah Tikva: 1991–2007.",
+      "source": {
+        "title": "HPT Museum: player profile (MotiKakun)",
+        "url": "https://www.hpt.co.il/?ShowPlayer=MotiKakun",
+        "confidence": 3
+      },
+      "qid": "q_1c304945baee102e",
+      "day": "Sun",
+      "hook": "Hapoel Petah Tikva fans: when did he play for you?",
+      "clubName": "Hapoel Petah Tikva",
+      "primary": "#1F4E9C",
+      "on": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "url": "https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/trivia",
+      "gate": "trivia",
+      "title": "Hapoel Petah Tikva fans: when did he play for you? #Shorts",
+      "caption": "Hapoel Petah Tikva fans: when did he play for you? 👀\nAnswer in the comments before the reveal — then play the full round on FAN LIFE (link in bio).\n\n#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #GuessTheYear #FootballTrivia #FootballHistory #Shorts",
+      "comment": "Answer: 1990s\nMoti Kakun's recorded years at Hapoel Petah Tikva: 1991–2007.\nPlay the full Hapoel Petah Tikva round: https://fanlife.dubelteam.com/clubs/hapoel-petah-tikva/trivia",
+      "tags": "#FANLIFE #HapoelPetahTikva #HPT #IsraeliFootball #GuessTheYear #FootballTrivia #FootballHistory"
+    }
+  ],
+  "film": {
+    "feature": "xi",
+    "name": "All-time XI",
+    "title": "Pick your club's all-time eleven | FAN LIFE",
+    "path": "/clubs/{club}/xi",
+    "shots": [
+      {
+        "name": "door"
+      },
+      {
+        "name": "run",
+        "click": "^GK$"
+      },
+      {
+        "name": "deeper",
+        "scroll": 500
+      }
+    ],
+    "beats": [
+      {
+        "shot": "door",
+        "say": "The argument every supporter has had: who makes your club's all-time eleven?"
+      },
+      {
+        "shot": "run",
+        "say": "Pick from every player in the archive, each in his real position and his real years."
+      },
+      {
+        "shot": "deeper",
+        "say": "Build it, share it, and let the terrace argue about it."
+      }
+    ],
+    "hook": "Your club's all-time eleven. Eleven names. Go.",
+    "clubs": [
+      {
+        "id": "zrinjski-mostar",
+        "name": "Zrinjski Mostar",
+        "primary": "#C92D39"
+      },
+      {
+        "id": "hapoel-tel-aviv",
+        "name": "Hapoel Tel Aviv",
+        "primary": "#B02D10"
+      },
+      {
+        "id": "olympiacos",
+        "name": "Olympiacos",
+        "primary": "#D71920"
+      },
+      {
+        "id": "hapoel-petah-tikva",
+        "name": "Hapoel Petah Tikva",
+        "primary": "#1F4E9C"
+      },
+      {
+        "id": "aek-athens",
+        "name": "AEK Athens",
+        "primary": "#F3C613"
+      },
+      {
+        "id": "panathinaikos",
+        "name": "Panathinaikos",
+        "primary": "#0B7A3B"
+      },
+      {
+        "id": "celtic",
+        "name": "Celtic",
+        "primary": "#0B7A3B"
+      },
+      {
+        "id": "st-pauli",
+        "name": "FC St. Pauli",
+        "primary": "#5A3A22"
+      }
+    ]
+  }
+}
