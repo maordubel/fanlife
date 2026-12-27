@@ -97,8 +97,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host).toMatch(/if \(!filmRef\.current && shellRef\.current\.screen !== 'film'\) return/)
     expect(host).toMatch(/if \(!e\.repeat\) \{? ?act\.current = true/)
     expect(host).toMatch(/act\.current = false; pgHold\.current = false;/)
-    expect(host, 'the lamp is lit in the evening').toMatch(/groundFull\(\{matchday: true, clock: clockRef\.current\}\) && playRef\.current\.state\.flags\['bridge:dial'\]/)
-    expect(host).toMatch(/'bridge:dial'/); expect(host).toMatch(/'bridge:gate'/)
+    expect(host, 'the old way to the lamp left with the old films (27.12.2026)').not.toMatch(/'bridge:dial'/)
   })
   // owner, 25.12.2026: "no film twice, none at the wrong moment, always what he wears now, always his own save"
   it('one film never lies over another, or over the game in his hands, and what waits is in the save', () => {
@@ -113,8 +112,6 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     expect(host).toMatch(/fno % 10 === 0 && scr === 'playing' && !actOpen\.current [^\n]*Lv\.sent </)
     expect(host).toMatch(/!actOpen\.current && \(groundFull\(\{matchday: true, clock: clockRef\.current\}\) \|\| clockRef\.current % 1440 >= GATES_FILL && !!tonight\(\)\) && atBarrier/)
     expect(host).toMatch(/filmEnd\.current >= BRIDGE_GAP\) playFilm\('kick-off', null\)/)
-    // the film of a night wears what he wears in the street
-    expect(host).toMatch(/mine = wearRefK\.current, on = wearRef\.current \|\| mine\?\.outfit\?\.parts\?\.top \? mine : null/)
     // the new age and the film that turns it are written in one save
     expect(host).toMatch(/\[AGE_FILM\]: askYear\(bridgeQ\.current[^\n]*\n\s*persist\(\)/)
   })

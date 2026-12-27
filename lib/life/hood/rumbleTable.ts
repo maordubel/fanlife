@@ -2,6 +2,7 @@
  * LIFE · the hood — THE TABLE AT THE SUPPORTERS' CAFÉ: Gate 9's Royal Rumble, always open, always against the same friend.
  * What is kept is small and human: how many each of you won, how it went last time, and the score chalked on the board
  * behind the counter. The table pays once a story day (HoodHost `saveRound`); the record grows with every game. Pure.
+ * Its players may come from his future: the owner approved the break (27.12.2026, rule life-breaks-approved).
  */
 export type RumbleRecord = {w: number; d: number; l: number; us: number | null; them: number | null}
 export const RUMBLE_FLAG = 'club:rumble'

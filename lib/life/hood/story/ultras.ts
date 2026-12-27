@@ -83,7 +83,7 @@ export const askedFlag = (mission: string) => `ultra:${mission}`
 
 /** he was asked for this once in his life: after that it is asked only when he stops to talk */
 export const jobFlag = (j: UltraJob) => `ultra:job:${j}`
-export type UltraOf = {id: string; way: string; giver: string; state: S; /** this club, this year (`cine/films.ts`) */ flares: boolean}
+export type UltraOf = {id: string; way: string; giver: string; state: S; /** this club, this year (`flares.ts`) */ flares: boolean}
 /** what he is asked for on this mission, once: null when there is nothing true here, or nobody asks him any more */
 export function ultraAsk(o: UltraOf): UltraJob | null {
   const {age, flags} = o.state

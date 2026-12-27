@@ -1,6 +1,6 @@
 /**
  * LIFE · the people's palette (pure): skin, hair, tops and trousers for the named people, the far crowd and the films.
- * Every colour still passes the club's colour policy where it is used (`stage.ts allowed`, `hood/cine/dress.ts`).
+ * Every colour still passes the club's colour policy where it is used (`stage.ts allowed`).
  */
 export const SKIN_TONES = ['#e6b48f', '#c99470', '#b07a56', '#8d5a3e', '#d9a982', '#f0c7a4'] as const
 // (owner, 21.12.2026: "everybody dresses the same"): the named and the far crowd's palette was six grey-navy tops and five

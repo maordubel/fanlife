@@ -371,7 +371,7 @@
 - **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Go home, as promised → no line: the aftermath card says it · Ask for one more minute → no line: the aftermath card says it
-- **Handoff back to gameplay:** the film “their-first”: 4 shots (plain); on screen: “A small hand pulls at his sleeve.” · “Stay close. At the gate you hold my hand.”. Then control returns in the street at The ground.
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
 - **Contract (§4):** hook “Take the little one. Their first. And I’m coming, I’m not missing this.” · need: Dad asks it · collision “At half-time they tug your sleeve. “Can we go home now?” You promised they could.” · approaches: 1 step in the first way · play: On your shoulders: Show them their first match · complication: Go home, as promised / Ask for one more minute · payoff the aftermath card · aftermath: keeps “Their half a ticket” in the Box · the life remembers `story:passed-it-on-again`
 
 **The offer**
@@ -412,7 +412,6 @@
 > Half a ticket in a small pocket. You know exactly where that goes.
 
 - **What is true afterwards, whatever he chose:** keeps “Their half a ticket” in the Box · the life remembers `story:passed-it-on-again`
-- **After it:** the film “their-first”: 4 shots (plain); on screen: “A small hand pulls at his sleeve.” · “Stay close. At the gate you hold my hand.”.
 
 **Every other line of this scene (variants the life chooses by what it remembers)**
 

@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {MOMENT_FILMS as FILM_IDS, FILM_IDS as ALL_FILMS, FILM_OF_KEEP, FILM_RUN, FILM_WALK, filmAfter, filmCues, filmFrame, filmLength, filmWith, type FilmWorld} from '@/lib/life/hood/film'
+import {MOMENT_FILMS as FILM_IDS, FILM_IDS as ALL_FILMS, FILM_RUN, FILM_WALK, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmWith, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodWord} from '@/lib/life/hood/words'
 import {missionById} from '@/lib/life/hood/story'
 import {initialShell, isFull, reduce, simRuns, type Shell} from '@/lib/life/hood/shell'
@@ -61,13 +61,11 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
     const end = frames('same-step').pop()!, dad = end.cast.find(c => c.who === 'dad')!
     expect(Math.hypot(dad.x - end.hero.x, dad.z - end.hero.z)).toBeGreaterThan(3)
   })
-  it('follows a real chapter, with its giver in it, and is the memory of the thing that chapter leaves', () => {
+  it('belongs to a real chapter, with its giver in it, and none of the old ones is played (owner, 27.12.2026)', () => {
     for (const id of FILM_IDS) {
       const m = missionById(Object.entries({'the-scarf': 'first-noise', 'first-shirt': 'six-short', 'with-dad': 'the-way-in', 'same-step': 'the-same-step', 'their-first': 'their-first'}).find(([k]) => k === id)![1])!
-      expect(filmAfter(m.id)).toBe(id)
+      expect(filmLive(id)).toBe(false); expect(filmAfter(m.id)).toBeNull()
       expect(m.giver).toBe(filmWith(id))
-      const keep = Object.entries(FILM_OF_KEEP).find(([, f]) => f === id)![0]
-      expect(m.aftermath.some(e => 'keep' in e && e.keep === keep), id).toBe(true)
       expect(filmCues(id).every(c => c.at >= 0 && c.at < filmLength(id))).toBe(true)
     }
     expect(filmAfter('the-window')).toBeNull()

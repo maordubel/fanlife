@@ -27,6 +27,6 @@ describe('LIFE · what the phone draws', () => {
     expect(lightStreet('high', true)).toBe(true); expect(lightStreet('lite', true)).toBe(true)
     expect(lightStreet('high', false)).toBe(false); expect(lightStreet('lite', false)).toBe(true)
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
-    expect(stage).toMatch(/lite = lightStreet\(quality, phone\)/); expect(host).toMatch(/preloadHumans\(lightStreet\(qualityEff\)/)
+    expect(stage).toMatch(/lite = lightStreet\(quality, phone \|\| onSmallDesk\(\)\)/); expect(host).toMatch(/preloadHumans\(lightStreet\(qualityEff\)/)
   })
 })
