@@ -632,6 +632,11 @@ export const FILM_IDS = Object.keys(FILMS) as FilmId[]
  */
 const LIVE_FILMS: ReadonlySet<string> = new Set<FilmId>(['first-time', 'kick-off', 'the-goal', 'last-shot'])
 export const filmLive = (id: FilmId): boolean => LIVE_FILMS.has(id) || paperOfFilm(id) !== null
+/** the picture of the day going by to the next scene (rule life-a-day-is-a-day): over the street, or in his room when the night finds him there */
+export const turnFilm = (o: {later: boolean; inRoom: boolean; matchday: boolean}): BridgeId => o.later ? 'later-turn' : o.inRoom ? (o.matchday ? 'matchday-morning' : 'new-day') : 'day-turn'
+/** may this bridge be shown? One that carries hours always is: it is the clock itself, and without it the life stands still.
+ *  The same picture of a morning with no hours in it is an old film, and is not */
+export const bridgeLive = (b: {id: BridgeId; hours?: unknown}): boolean => filmLive(b.id) || !!b.hours
 /** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
 export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null) as Exclude<FilmId, BridgeId>[]
 

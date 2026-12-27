@@ -17,7 +17,7 @@ import {LIVES_NIGHTS} from '@/lib/life/hood/story/lives-nights'
 import {GROWN_NIGHTS} from '@/lib/life/hood/story/grown-nights'
 import {storyWord} from '@/lib/life/hood/story'
 import {GATES_EMPTY} from '@/lib/life/hood/groundDay'
-import {BRIDGE_MAX, filmFrame, filmLength, filmShots, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {BRIDGE_MAX, bridgeLive, filmLive, turnFilm, filmFrame, filmLength, filmShots, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 
 /** scenes that say their own hour in the story itself (`hour`), not in the table */
 const OWN_HOUR = new Set([...LIVES_NIGHTS, ...GROWN_NIGHTS].map(m => m.id))
@@ -162,5 +162,18 @@ describe('LIFE · a day is a day', () => {
     expect(src).toContain('focusOf({...pl, state: toMatchday(pl.state)}) ?? f0'); expect(src.match(/sceneAhead\(\)/g)!.length).toBeGreaterThanOrEqual(3); expect(src).toContain('sceneAhead().onMatchday ? toMatchday(was)')
     expect(src).toContain('if (!hourOf || clockAt !== undefined) { loadedAt.current = false; return }'); expect(src).toContain('turnYes({clock: clockRef.current')
     expect(src).toContain("if (t && (!loadedAt.current || t.k === 'night'))"); expect(src).toContain('heldClock(clockRef.current, clockAfter(clockRef.current, real), midDay.current)'); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
+  })
+})
+
+describe('LIFE · the day going by is let through every door to a film', () => {
+  it('every picture a turn can ask for is shown with its hours, and an old morning without hours is not', () => {
+    for (const later of [true, false]) for (const inRoom of [true, false]) for (const matchday of [true, false]) {
+      const id = turnFilm({later, inRoom, matchday}); expect(bridgeLive({id, hours: {from: 600, to: 1100}}), id).toBe(true); expect(filmLength(id), id).toBeGreaterThan(1)
+      if (id === 'new-day' || id === 'matchday-morning') { expect(filmLive(id)).toBe(false); expect(bridgeLive({id})).toBe(false) } }
+  })
+  it('the host asks that question, and no other, where a turn is played', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), at = src.indexOf('const playBridge = useCallback'), head = src.slice(at, at + 400)
+    expect(head).toContain('!bridgeLive(b)'); expect(head).not.toContain('filmLive(b.id)')
+    expect(src).toContain('const id = turnFilm({')
   })
 })
