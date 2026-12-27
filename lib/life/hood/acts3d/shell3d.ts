@@ -45,7 +45,7 @@ const UNHURRIED: ReadonlySet<string> = new Set(['rally', 'caps', 'moves', 'roof'
 export function hud3d(s: Act3dState): ShellHud {
   const d = def3d(s.act), left = s.limit > 0 && !UNHURRIED.has(s.kind) && !plugOf(s.kind)?.calm ? Math.max(0, s.limit - s.t) : null
   return {clock: left === null ? null : left / s.limit, secs: left === null ? null : Math.ceil(left), progress: d.meter(s), count: count3d(s), left: s.kind === 'kick' ? Math.max(0, (s as KickS).balls - (s as KickS).shots) : null,
-    ...(s.kind === 'kick' ? {marks: marksOf(s as KickS)} : s.kind === 'moves' ? {marks: Array.from({length: MOVES.moves}, (_, i) => ((s as MovesS).log[i] === undefined ? 'left' as const : (s as MovesS).log[i] ? 'in' as const : 'out' as const))} : {}), ...(s.kind === 'rally' ? {versus: [(s as RallyS).mine, (s as RallyS).his] as [number, number]} : s.kind === 'caps' ? {versus: [...(s as CapsS).score] as [number, number]} : {}), ...(s.kind === 'run' ? {road: roadOf(s as RunS)} : {})}
+    ...(s.kind === 'kick' ? {marks: marksOf(s as KickS)} : s.kind === 'moves' && (s as MovesS).two ? {versus: [(s as MovesS).goals, (s as MovesS).two!.them] as [number, number]} : s.kind === 'moves' ? {marks: Array.from({length: MOVES.moves}, (_, i) => ((s as MovesS).log[i] === undefined ? 'left' as const : (s as MovesS).log[i] ? 'in' as const : 'out' as const))} : {}), ...(s.kind === 'rally' ? {versus: [(s as RallyS).mine, (s as RallyS).his] as [number, number]} : s.kind === 'caps' ? {versus: [...(s as CapsS).score] as [number, number]} : {}), ...(s.kind === 'run' ? {road: roadOf(s as RunS)} : {})}
 }
 /** each ball as it ended, then the ones he still has */
 export const marksOf = (s: Pick<KickS, 'log' | 'balls'>): ('in' | 'out' | 'left')[] => Array.from({length: s.balls}, (_, i) => (i >= s.log.length ? 'left' : s.log[i] ? 'in' : 'out'))
@@ -66,7 +66,7 @@ export function count3d(s: Act3dState): {n: number; of: number} | null {
     case 'swap': { const x = s as SwapS; return x.phase === 'wall' || x.phase === 'end' ? {n: x.thrown.filter(c => c.mine).length, of: SWAP.throws} : {n: Math.min(SWAP.deals, x.deal + 1), of: SWAP.deals} }
     case 'rally': return {n: (s as RallyS).mine, of: RALLY.to}
     case 'caps': return null
-    case 'moves': return {n: (s as MovesS).goals, of: MOVES.moves}
+    case 'moves': return (s as MovesS).two ? null : {n: (s as MovesS).goals, of: MOVES.moves}
     case 'toss': return {n: (s as TossS).good, of: TOSS.balls}
     case 'hand': return {n: (s as HandS).tales, of: 3}
     case 'cab': { const x = s as CabS; return {n: x.all.length - outside(x).length, of: x.all.length} }
@@ -102,7 +102,7 @@ export function stat3d(s: Act3dState): {key: string; vars: Record<string, string
     case 'swap': { const x = s as SwapS; return {key: x.took ? `${k}.wall` : k, vars: {n: String(x.won), of: String(x.gave)}} }
     case 'rally': { const x = s as RallyS; return {key: k, vars: {n: String(x.mine), of: String(x.his), long: String(x.longest)}} }
     case 'caps': { const x = s as CapsS; return {key: k, vars: {n: String(x.score[0]), of: String(x.score[1]), cm: String(Math.round(Math.min(x.best, 3) * 100))}} }
-    case 'moves': { const x = s as MovesS; return {key: k, vars: {n: String(x.goals), of: String(x.log.length)}} }
+    case 'moves': { const x = s as MovesS; return x.two ? {key: `${k}.two`, vars: {n: String(x.goals), of: String(x.two.them)}} : {key: k, vars: {n: String(x.goals), of: String(x.log.length)}} }
     case 'toss': { const x = s as TossS; return {key: x.goal ? `${k}.goal` : k, vars: {n: String(x.good), of: String(x.given)}} }
     case 'paw': { const x = s as PawS; return {key: x.v === 'max' ? `${k}.max` : x.spooked ? k : `${k}.gentle`, vars: {n: String(Math.round(x.clean * 100)), of: String(x.spooked)}} }
     case 'hand': { const x = s as HandS; return {key: x.v === 'old' ? `${k}.old` : x.slips ? `${k}.lost` : k, vars: {n: String(x.tales), of: '3'}} }

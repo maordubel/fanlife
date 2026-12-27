@@ -32,7 +32,7 @@ import {ROOF, type RoofS} from './roof'
 import {RUN, type RunS} from './run'
 import {RALLY} from './rally'
 import {CAPS} from './caps'
-import {besideOf, MOVES, type MovesS} from './moves'
+import {besideOf, mouthV, type MovesS} from './moves'
 import {HOTEL} from './wake'
 import {plugAct, plugOf} from './plugs'
 import {def3d} from './index'
@@ -79,7 +79,7 @@ export function entryOf(s: Act3dState): FilmShot[] {
     ]
     // the give and go: the goal, and everybody who stands before it; then from behind the two jackets, him with the ball
     case 'moves': return [
-      shot(1.8, [v3(-1.6, 0.7, MOVES.goalV - 4.6), v3(0.1, 0.55, MOVES.goalV), 46], [v3(-0.8, 0.85, MOVES.goalV - 3.6), v3(0, 0.6, MOVES.goalV), 42], 'bounce'),
+      shot(1.8, [v3(-1.6, 0.7, mouthV(s as MovesS) - 4.6), v3(0.1, 0.55, mouthV(s as MovesS)), 46], [v3(-0.8, 0.85, mouthV(s as MovesS) - 3.6), v3(0, 0.6, mouthV(s as MovesS)), 42], 'bounce'),
       shot(1.9, [v3(1.5, 1.0, -3.2), v3(0, 0.95, 2.5), 48], [v3(1.0, 1.7, -4.2), v3(0, 0.7, 3.4), 50]),
     ]
     case 'run': return (s as RunS).way === 'street' ? [
@@ -363,7 +363,8 @@ export function exitOf(s: Act3dState, hero: L3, good: boolean): FilmShot[] {
   if (s.kind === 'caps') return good ? [shot(7, [v3(0.6, 0.9, -1.8), v3(0.1, 0.95, 0), 54], /* (this side of the yard's low wall: from behind it the wall was the picture) */ [v3(0.25, 1.2, -2.2), v3(0.08, 0.95, 0), 62])] : [shot(8, [v3(0.5, 0.9, 1.0), v3(0, 0.05, CAPS.wallV - 0.3), 46], [v3(0.9, 1.7, 0.1), v3(0, 0.05, CAPS.wallV - 0.4), 50])]
   // the yard: they run back together, the jackets behind them; or he walks away from it alone
   if (s.kind === 'moves') { const q = besideOf(s as MovesS) / 2; if (good || (s as MovesS).goals > 0) return [shot(8, /* the two of them, from its first moment to its last */ [at(q + 0.4, 1.15, -3.7), at(q, 1.06, 0), 50], [at(q + 0.12, 1.4, -4.3), at(q, 1.02, 0), 50])] }
-  if (s.kind === 'moves') return [shot(8, [at(-1.2, 1.7, -2.6), at(0, 1.1, 3), 46], [at(-1.8, 3.0, -5.4), at(0, 0.8, 4), 50])]
+  // (on the court the lens stays inside the fence: courtGame.ts)
+  if (s.kind === 'moves') return [(s as MovesS).two ? shot(8, [at(-1.2, 1.7, -2.4), at(0, 1.1, 3), 46], [at(-1.8, 2.3, -3.4), at(0, 0.8, 4), 52]) : shot(8, [at(-1.2, 1.7, -2.6), at(0, 1.1, 3), 46], [at(-1.8, 3.0, -5.4), at(0, 0.8, 4), 50])]
   // the street: round in front of him when he made it (his face is the picture), away from his back when he did not
   return good
     ? [shot(7, [at(1.9, 1.05, 3.1), at(0, 1.4, 0), 46], [at(-0.6, 1.3, 3.7), at(0, 1.4, 0), 44])]

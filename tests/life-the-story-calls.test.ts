@@ -43,8 +43,8 @@ describe('the story calls', () => {
   })
   it('an act is opened only by an answer of his, never by a place', () => {
     const opens = Array.from(HOST.matchAll(/setAct\(([^)]*)\)/g), m => m[1]!).filter(a => a !== 'null').sort()
-    // the way he chose in the talk, which was his yes (`cl.act`, rule life-one-yes), yes to the call, the flare and the end's big night he said yes to (`u.job`; `j` is the playtest door), the cloth he has just drawn for the answer he gave and the act it was drawn for (`dp.then`), a drama's own answer, an answer that is itself the going (`ta`, call.ts → turnAct), and the playtest door (`id`)
-    expect(opens).toEqual(['CLOTH_ROLL', 'GATE_FLARE', 'ULTRAS[j].act', 'ULTRAS[u.job].act', 'c.act', 'cl.act', 'dp.then', 'id', 'o.act', 'ta'])
+    // the way he chose in the talk, which was his yes (`cl.act`, rule life-one-yes), yes to the call, the flare and the end's big night he said yes to (`u.job`; `j` is the playtest door), the cloth he has just drawn for the answer he gave and the act it was drawn for (`dp.then`), a drama's own answer, an answer that is itself the going (`ta`, call.ts → turnAct), the game to two he presses for in the court's circle (`COURT_ACT`: a game he asks for, no mission's; life-the-court 6), and the playtest door (`id`)
+    expect(opens).toEqual(['CLOTH_ROLL', 'COURT_ACT', 'GATE_FLARE', 'ULTRAS[j].act', 'ULTRAS[u.job].act', 'c.act', 'cl.act', 'dp.then', 'id', 'o.act', 'ta'])
     expect(HOST).toMatch(/saidYes\(\{mission: cl\.mission, plan: playRef\.current\.plan\}\)[\s\S]{0,400}yes: true[\s\S]{0,60}setAct\(cl\.act\)/)
     expect(HOST).toMatch(/if \(u\.yes\)[^\n]*setAct\(ULTRAS\[u\.job\]\.act\)/)
     expect(HOST).toMatch(/if \(yes && c\)[^\n]*setAct\(c\.act\)/)

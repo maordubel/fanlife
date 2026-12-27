@@ -1,44 +1,62 @@
 import {describe, expect, it} from 'vitest'
-import {TO_TWO, gameAim, gameBall, gamePress, gameStart, gameStep, inCircle, type CourtEvent, type CourtGame} from '@/lib/life/hood/courtGame'
+import {MOVES_DEF, TWO, movesInput, movesStart, movesStep, movesTap, movesStars, type MovesS} from '@/lib/life/hood/acts3d/moves'
+import {ACTS3D_WORDS} from '@/lib/life/hood/acts3d/words'
+import {COURT_ACT, WINS_FLAG, WON_FLAG, courtEnd, inCircle} from '@/lib/life/hood/courtGame'
+import {newLife} from '@/lib/life/hood/story/director'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {onLines} from '@/lib/life/hood/places/court'
 import {hoodWord} from '@/lib/life/hood/words'
 
 const c = hoodLevel({id: 'x', skin: {strings: {}}, cast: {}, born: 1978} as never, 7).hood!.court!
-
-/** play a game: `good[i]` is whether he waits for the posts on chance i */
-function play(good: boolean[]): {g: CourtGame; ev: CourtEvent[]} {
-  let g = gameStart(0), t = 0; const ev: CourtEvent[] = []
-  for (const ok of good) { if (g.phase === 'done') break
-    let n = 0; while (n++ < 4000) { const a = gameAim(g, t)!; if (ok ? Math.abs(a) < TO_TWO.zone * 0.5 : Math.abs(a) > 0.9) break; t += 1 / 60 }
-    g = gamePress(g, t); expect(g.phase).toBe('fly')
-    n = 0; while (g.phase === 'fly' && n++ < 4000) { t += 1 / 60; const r = gameStep(g, t); g = r.g; ev.push(...r.ev) } }
-  return {g, ev}
+/** play it out: `press` is what he does whenever the ball is his */
+function play(seed: number, press: (s: MovesS) => void): MovesS {
+  const s = movesStart({act: COURT_ACT as never, seed, level: 1, v: 'two'}); let n = 0
+  while (!s.done && n++ < 60 * 400) { if (s.phase === 'give' || s.phase === 'go') press(s); movesStep(s, 1 / 60) }
+  expect(s.done, `seed ${seed}`).toBe(true); return s
 }
 
-describe('LIFE · to two, on the court (lib/life/hood/courtGame.ts)', () => {
-  it('begins in the centre circle, which is on the lines', () => {
+describe('LIFE · to two, on the court (lib/life/hood/courtGame.ts, acts3d/moves.ts v two)', () => {
+  it('is offered in the centre circle, which is on the lines', () => {
     expect(inCircle(c, c.centre.x + 1, c.centre.z)).toBe(true); expect(inCircle(c, c.lines.x0, c.lines.z0)).toBe(false); expect(onLines(c, c.centre.x, c.centre.z)).toBe(true)
   })
-  it('two in the posts wins it two–nil; wide and they break; first to two ends it either way', () => {
-    const w = play([true, true, true]); expect(w.ev.at(-1)).toEqual({k: 'full', won: true, us: 2, them: 0}); expect(w.g.phase).toBe('done'); expect(w.g.n).toBe(2)
-    const l = play([false, false]); expect(l.ev.at(-1)).toEqual({k: 'full', won: false, us: 0, them: 2})
-    const m = play([false, true, true]); expect(m.ev.filter(e => e.k === 'goal').map(e => e.k === 'goal' ? e.side : '')).toEqual(['them', 'us', 'us']); expect(m.ev.at(-1)).toMatchObject({k: 'full', won: true, us: 2, them: 1})
+  it('ends at two for one of them, never both, and the ways through win it', () => {
+    let won = 0
+    for (let seed = 1; seed <= 24; seed++) { const s = play(seed, x => { if (x.pt > 0.3) movesTap(x) }), {us, them} = {us: s.goals, them: s.two!.them}
+      expect(Math.max(us, them), `seed ${seed}`).toBe(TWO.to); expect(us === TWO.to && them === TWO.to).toBe(false); if (us === TWO.to) won++
+      expect(s.log.filter(Boolean)).toHaveLength(us) }
+    expect(won).toBeGreaterThan(12)
   })
-  it('a press without looking is wide, each chance swings quicker, and a press with no ball at his feet changes nothing', () => {
-    const g = gameStart(5); expect(Math.abs(gameAim(g, 5)!)).toBeGreaterThan(0.99)
-    const fly = gamePress(g, 5); expect(fly.last).toBe('them'); expect(gamePress(fly, 5.1)).toBe(fly); expect(gameAim(fly, 5.1)).toBeNull()
-    const q0 = Math.PI / 2 / TO_TWO.speed, g2: CourtGame = {...g, n: 2}
-    expect(Math.abs(gameAim(g, 5 + q0)!)).toBeLessThan(0.01); expect(Math.abs(gameAim(g2, 5 + q0)!)).toBeGreaterThan(0.2)
+  it('a ball he never plays is a break: the boy who has it runs past him, and it is theirs', () => {
+    const s = movesStart({act: COURT_ACT as never, seed: 3, level: 0, v: 'two'})
+    let n = 0; while (s.two!.run === null && n++ < 6000) movesStep(s, 1 / 60)
+    const who = s.two!.run!, v0 = s.boys[who]!.v; for (let i = 0; i < 90; i++) movesStep(s, 1 / 60)
+    expect(s.boys[who]!.v).toBeLessThan(v0 - 1.5); expect(Math.hypot(s.ball.u - s.boys[who]!.u, s.ball.v - s.boys[who]!.v)).toBeLessThan(1.3)
+    expect(s.two!.them).toBe(1); expect(s.call?.key).toBe('story.act3d.call.moves.two.0-1')
+    while (!s.done) movesStep(s, 1 / 60)
+    expect([s.goals, s.two!.them]).toEqual([0, 2]); expect(movesStars(s)).toBe(0)
   })
-  it('the ball is where the picture needs it: at his feet, then into the far goal or away into ours, and gone when it is over', () => {
-    const me = {x: c.centre.x, z: c.centre.z}, g = gameStart(0)
-    expect(gameBall(g, 0, c, me)!.x).toBeCloseTo(me.x + 0.35, 5)
-    const ours: CourtGame = {...g, phase: 'fly', t0: 1, last: 'us'}, theirs: CourtGame = {...ours, last: 'them'}
-    expect(gameBall(ours, 1 + TO_TWO.fly, c, me)!.x).toBeCloseTo(c.lines.x1, 5); expect(gameBall(theirs, 1 + TO_TWO.fly, c, me)!.x).toBeCloseTo(c.lines.x0, 5)
-    expect(gameBall(ours, 1 + TO_TWO.fly / 2, c, me)!.y).toBeGreaterThan(0.5); expect(gameBall({...g, phase: 'done'}, 9, c, me)).toBeNull()
+  it('a drawn ball straight at the boy in the way is his', () => {
+    const s = movesStart({act: COURT_ACT as never, seed: 5, level: 1, v: 'two'}); while (s.phase !== 'give') movesStep(s, 1 / 60)
+    const b = s.boys[0]!; s.draw = {path: [{u: b.u, y: 0.11, v: b.v}, {u: b.u, y: 0.11, v: b.v + 1.5}], t: 0, moved: true}; movesInput(s, {k: 'up', p: {x: -9, y: -9}, t: 1})
+    let n = 0; while (s.phase !== 'after' && n++ < 600) movesStep(s, 1 / 60)
+    expect(s.how).toBe('cut'); expect(s.two!.run).toBe(0)
+  })
+  it('the yard of the story is as it was: five moves, no score against him, its own flags', () => {
+    const s = movesStart({act: COURT_ACT as never, seed: 1, level: 1, mode: 'shoot'}); let n = 0
+    while (!s.done && n++ < 60 * 400) { if (s.phase === 'give' || s.phase === 'go') movesTap(s); movesStep(s, 1 / 60) }
+    expect(s.two).toBeUndefined(); expect(s.log).toHaveLength(5); expect(Object.keys(MOVES_DEF.result(s).flags)).toContain('script:OPEN:first-touch')
+  })
+  it('its end lands on his life: a win is counted, the first is remembered, a loss and a walk-off change nothing', () => {
+    const st = newLife(), s = play(2, x => { if (x.pt > 0.3) movesTap(x) }), r = MOVES_DEF.result(s)
+    expect(r.flags['court:us']).toBe(s.goals); expect(Object.keys(r.flags).some(k => k.startsWith('script:'))).toBe(false)
+    const a = courtEnd({'court:us': 2, 'court:them': 1}, st), b = courtEnd({'court:us': 2, 'court:them': 0}, a.state)
+    expect(a).toMatchObject({won: true, key: 'won', sub: 'won.first'}); expect(a.state.flags).toMatchObject({[WON_FLAG]: true, [WINS_FLAG]: 1}); expect(a.state.rep).toBe(st.rep + 1)
+    expect(b.sub).toBe('won.sub'); expect(b.state.flags[WINS_FLAG]).toBe(2); expect(b.state.rep).toBe(a.state.rep)
+    expect(courtEnd({'court:us': 1, 'court:them': 2}, st)).toMatchObject({key: 'lost', state: st}); expect(courtEnd({}, st)).toMatchObject({key: 'left', state: st})
   })
   it('has words for every line', () => {
-    for (const k of ['hood.court.use', 'hood.court.shoot', 'hood.court.start', 'hood.court.start.sub', 'hood.court.goal.us', 'hood.court.goal.them', 'hood.court.score', 'hood.court.won', 'hood.court.won.sub', 'hood.court.won.first', 'hood.court.lost', 'hood.court.lost.sub', 'hood.court.left']) expect(hoodWord(k), k).not.toBe(k)
+    for (const k of ['use', 'won', 'won.sub', 'won.first', 'lost', 'lost.sub', 'left']) expect(hoodWord(`hood.court.${k}`), k).not.toBe(`hood.court.${k}`)
+    for (const k of ['say.to-two', 'say.dark']) expect(ACTS3D_WORDS).toHaveProperty([`story.act3d.moves.${k}`])
+    for (const x of ['1-0', '2-0', '2-1', '1-1', '0-1', '0-2', '1-2']) expect(ACTS3D_WORDS).toHaveProperty([`story.act3d.call.moves.two.${x}`])
   })
 })

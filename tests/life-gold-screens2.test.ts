@@ -1,5 +1,4 @@
 import {describe, expect, it} from 'vitest'
-import {TO_TWO, gameAim, gamePass, gamePress, gameStart, gameStep} from '@/lib/life/hood/courtGame'
 import {actControl, controlValue, controlsOf} from '@/lib/life/hood/acts/controls'
 import {actDone, actResult, actStep, newAct, type Radio} from '@/lib/life/hood/acts/acts'
 import {tile, tileAim, tileHold, tilePower, type Tile} from '@/lib/life/hood/acts/cards'
@@ -9,25 +8,7 @@ import {HANDS_WORDS} from '@/lib/life/hood/story/script/words-hands'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {hoodWord} from '@/lib/life/hood/words'
 
-/** GOLD 20_SCREENS · the last screens: U16 local pitch, U35 Last Square and U36 radio controls, U32 city map */
-describe('U16 · the local pitch: Pass is a give-and-go', () => {
-  it('once a chance, the ball is away a moment, then the swing comes back slower', () => {
-    const g0 = gameStart(0), g1 = gamePass(g0, 0.4)
-    expect(g1.passed).toBe(true); expect(gameAim(g1, 0.5)).toBeNull()
-    expect(gamePass(g1, 2)).toBe(g1)
-    const t = 0.4 + TO_TWO.back
-    // slower: the aim takes longer to swing from wide to the middle
-    const fresh = gameStart(t), quarter = (g: typeof g1) => { for (let k = 0; k < 400; k++) { const a = gameAim(g, t + k * 0.01)!; if (Math.abs(a) < 0.1) return k } return -1 }
-    expect(quarter(g1)).toBeGreaterThan(quarter(fresh))
-  })
-  it('a shot during the pass is not taken; the next chance can pass again', () => {
-    const g1 = gamePass(gameStart(0), 0)
-    expect(gamePress(g1, 0.2)).toBe(g1)
-    const shot = gamePress(g1, TO_TWO.back + 0.01), next = gameStep(shot, TO_TWO.back + 0.01 + TO_TWO.fly + TO_TWO.rest + 0.1)
-    expect(next.g.passed).toBe(false)
-  })
-})
-
+/** GOLD 20_SCREENS · the last screens: U35 Last Square and U36 radio controls, U32 city map */
 describe('U35 · Last Square: Aim and Hold and release', () => {
   it('aim steps across the lane and round; a card aimed off the lane slides off and counts nothing', () => {
     const s = tile(3)

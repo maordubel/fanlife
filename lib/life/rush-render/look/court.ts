@@ -11,7 +11,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
 import type {CourtPlan} from '@/lib/life/hood/places/court'
 import type {OutdoorAd} from '@/lib/life/outdoorAds'
-import {hangOutdoor, upright} from './outdoorPrint'
+import {hangOutdoor, upright, type Hung} from './outdoorPrint'
 
 export type CourtCtx = {
   scene: THREE.Scene; plan: CourtPlan; skin: VoxelSkin; lite: boolean; night: boolean
@@ -79,6 +79,11 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]; parked: {x
 
   /* the low wall along the street, in the club's colour with a pale cap; the way in is the gap */
   for (const w of p.walls) { bx(club, w, 0.06, p.wallH); bx('#ded8cb', {x0: w.x0 - 0.03, x1: w.x1 + 0.03, z0: w.z0 - 0.03, z1: w.z1 + 0.03}, p.wallH, p.wallH + 0.07) }
+  /* our own names painted along it, on the street's side and the court's (rule life-own-products; it was a plain red board, 26.12.2026) */
+  { const names = courtBoards(c.year), w = 2.7, h = w * 100 / 503, y = 0.06 + (p.wallH - 0.06 - h) / 2, hung: Hung[] = []; let k = 1
+    for (const [zOf, face] of [[(r: Rect) => r.z0 - 0.015, Math.PI], [(r: Rect) => r.z1 + 0.015, 0]] as const) for (const r of p.walls) { const n = Math.max(1, Math.floor((r.x1 - r.x0) / (w + 0.3)))
+      for (let i = 0; i < n; i++) hung.push(upright(names[k++ % names.length]!, r.x0 + (r.x1 - r.x0) * (i + 0.5) / n, y, zOf(r), face, w, h)) }
+    scene.add(hangOutdoor(hung, {name: 'court-wall-boards', lite: c.lite, ink: c.ink, keep, alive: c.alive})) }
 
   /* the blocks round it: three and four storeys, a balcony to a flat with a solid front */
   const block = (r: Rect, floors: number, face: 'z-' | 'x+' | 'x-') => { const hex = PLASTER[Math.floor(rnd() * PLASTER.length)]!, H = floors * 3.05 + 0.6

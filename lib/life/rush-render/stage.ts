@@ -155,7 +155,7 @@ export type View = {/** a close-up is opening over the street: the lens goes int
     /** he smokes, and he is outdoors: left standing a while, he lights one (story/habits.ts) */ smokes?: boolean
     /** the end goes up in song with him as he holds his thing up (story/matchday-scenes.ts → surgeNow) */ surge?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
-  /** the ball of a game on the court (courtGame.ts → gameBall) */ courtBall?: {x: number; y: number; z: number} | null
+  /** the ball at his threshold (threshold.ts → thresholdBall) */ courtBall?: {x: number; y: number; z: number} | null
   /** how together the end is singing with him (terrace.ts → unity, 0..1): the crowd in the picture moves with it */ chant?: number
   /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean; /** there are people in the ground now (hood/groundDay.ts); false = bare steps and an empty pitch */ groundFull?: boolean
   /** the night's match at the ground (liveMatch.ts): its timeline and the second of it now; the pitch plays it (pitchPlay.ts) */ match?: {tl: import('../hood/liveMatch').Timeline; sec: number} | null
@@ -935,7 +935,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const tParts = (tmpl.userData as FigureData).meshes.filter(m => !['glint', 'blob'].includes(m.userData.role as string) && !(troupe && tooSmall(m.geometry)))
   const nearOnly = tParts.map(m => !!troupe && lite && liteSkip.has(m.userData.role as string))
   const recolour = new Set(['skin', 'hair', 'pants', 'top', 'beard', 'brow'])
-  type Person = {/** a shopper's own pace (browse.ts) */ v?: number; /** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
+  type Person = {/** a shopper's own pace (browse.ts) */ v?: number; /** seated at a café table or under a beach umbrella (hood/district/streetSeats.ts) */ sit?: boolean; /** what he is doing where he stands (hood/courtFolk.ts) */ idle?: IdleKind; x: number; z: number; face: number; look: Look; mode: 'walk' | 'stand' | 'steward' | 'rival' | 'target'; idx: number; react: number; turn: number; bubbleAt: number; hy?: number; /** what the street's brain had him do (streetBrain.ts), while `react` runs */ body?: StreetBody; /** he is inside the noticing ring: asked once as he comes in */ near?: boolean; /** hands busy at a point (rush/level Stander.work) */ work?: {x: number; z: number; y: number; kind?: string}; /** one of the cast book's people: shown only in his years; `meet` grows while the hero is near (he finishes what his hands are on, then looks up) */ cast?: {id: string; from: number; to: number; /** his age minus the hero's (castBook) */ off?: number}; meet?: number}
   const people: Person[] = []
   // the two shops' other customers walk about while he is in there (browse.ts); the body they bump with goes with them
   const shoppers: {id: ShopId; p: Person; b: Browser; solid: {x: number; z: number; face: number} | null}[] = []
@@ -954,7 +954,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const crewOf: (Crew | undefined)[] = [], crewSet = new Set(level.hood?.crews ?? [])
   // the cast book's people of every age are here from the first day: each is drawn in his own years (the loop below), or whoever comes into his life later talks and is not seen
   const bodies = level.hood?.bodies
-  ;[...level.standers.filter(s => !crewSet.has(s) && !(bodies && s.cast)), ...(bodies ?? []), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
+  ;[...level.standers.filter(s => !crewSet.has(s) && !(bodies && s.cast)), ...(bodies ?? []), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.idle ? {idle: s.idle} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)
@@ -1897,7 +1897,7 @@ export function createStage(o: {/** the whole street is too much for this comput
             {rank: 1, cast: cw.body, own: {square: cw.specs === 'square', moustache: cw.moustache, hair2: cw.hair2}, female: /^(mother|grandmother|girl)/.test(cw.body), scale: cw.height / 1.87, face: p.cast!.id, glasses: !!cw.glasses, pack: false, who: p.cast!.id, years: () => heroAgeNow() + (p.cast!.off ?? 30),
               // his tic is how he stands while he waits (story/givers.ts: a want, a tic and a voice; the cast book's `hands`)
               idle: signatureIdle(p.cast!.id, p.work?.kind ?? CAST_BOOK.find(c => c.id === p.cast!.id)?.motion, streetYear())})
-            : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
+            : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false, ...(p.idle ? {idle: p.idle} : {})}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
         if (xf) {
           if(p.cast && d2 < 110 && lookRows.length){
             const actor=lookOf(p.cast.id)
@@ -1907,7 +1907,7 @@ export function createStage(o: {/** the whole street is too much for this comput
           if (xf.visible) {
             xf.position.set(p.x, xf.position.y, p.z); xf.rotation.y = p.turn
             // a chat to the man beside him now and then, each at his own pace (nobody in the street talks in step)
-            const chat2 = p.mode === 'stand' && !p.cast && Math.sin(t * (0.38 + (i % 7) * 0.045) + i * 1.3) > 0.55
+            const chat2 = p.mode === 'stand' && !p.cast && !p.idle && Math.sin(t * (0.38 + (i % 7) * 0.045) + i * 1.3) > 0.55
             // at a goal everybody inside the ground has his arms up and is off the floor
             const cue = o.terraceCue?.()
             const inSong = !!o.terraceCalendar && !reduced && cue && performance.now()/1000 - cue.time < .8 && (p.x < -2 ? 0 : p.x > 2 ? 2 : 1) === cue.section
@@ -2715,10 +2715,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       // on the walkway, standing, the picture settles on the match: the lens comes round to face the pitch, slowly
       { const sw = level.hood?.stand
         if (sw && lens && !userLook && sp < 0.7 && sim.x >= sw.terrace.x0 && sim.x <= sw.terrace.x1 && sim.z >= sw.terrace.z0 - sw.terrace.rows * sw.terrace.depth && sim.z <= sw.walkway.z1) { const off = Math.atan2(Math.sin(Math.PI - lens.yaw), Math.cos(Math.PI - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 1.2), at: 0} } }
-      // a game on the court (courtGame.ts): while the ball is in it the picture looks down the court at the goal he shoots at
-      { const ct = level.hood?.court
-        if (ct && lens && !userLook && view.hood?.courtBall) { const to = Math.atan2(ct.lines.x1 - sim.x, ct.centre.z - sim.z), off = Math.atan2(Math.sin(to - lens.yaw), Math.cos(to - lens.yaw)); lens = {yaw: lens.yaw + off * Math.min(1, dt * 2.2), at: 0} } }
-      const led = lens !== unled // a call, the match or the court turns the picture already: nothing else pulls at it
+      const led = lens !== unled // a call or the match turns the picture already: nothing else pulls at it
       // in a narrow room the lens slides round him to the nearest angle with room behind it (a hall, a corner), slowly,
       // the way a lens finds its place in a corridor; it never turns toward a thing, only away from a wall
       if (hmIn && lens && lookAge > 0.8) { if (!flatWallList) flatWallList = flatWalls(hmIn)
