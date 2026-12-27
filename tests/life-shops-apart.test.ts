@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {bagAdd, bagTakes, MERCHANT_IDS, MERCHANTS, merchantOf, merchantsIn, NO_BAGS, openTo} from '@/lib/life/hood/merchants'
 import {goodsFor, realPrice, shelfPicture, type ShopRow} from '@/lib/life/hood/realGoods'
-import {emptied, fillSlots, floorBack, floorLives, floorMoves, floorOwns, FLOOR0, step, type Floor} from '@/lib/life/hood/shopFloor'
+import {catalogue, emptied, fillSlots, floorBack, floorLives, floorMoves, floorOwns, FLOOR0, step, type Floor} from '@/lib/life/hood/shopFloor'
 import {slotFacing, slotsOf, SLOTS_MAX} from '@/lib/life/hood/shopSlots'
 import {inShop, shopPlan} from '@/lib/life/hood/places/shop'
 import {commit, storeOf, type StoreCtx} from '@/lib/life/hood/stores'
@@ -61,6 +61,13 @@ describe('LIFE · the real products', () => {
 
 describe('LIFE · shopping on foot', () => {
   const run = (es: Parameters<typeof step>[1][], f: Floor = FLOOR0) => es.reduce(step, f)
+  it('a thing picked from the page goes back to the page, and the page puts what he can pay for first', () => {
+    const l = run([{t: 'list'}]); expect(l.view).toBe('list'); const h = step(l, {t: 'take', key: 'club:shirt:1990', slot: ''}); expect(h.view).toBe('hand'); expect(emptied(h)).toEqual([])
+    expect(step(h, {t: 'back'}).view).toBe('list'); const a = step(h, {t: 'arm', age: 12}); expect(a.view).toBe('list'); expect(a.bags.club).toEqual(['club:shirt:1990']); expect(emptied(a)).toEqual([])
+    const it = (key: string, price: number, owned = false) => ({type: 'acc', id: 'scarf', store: 'club', key, price, owned}) as never
+    const c = catalogue({money: 5, window: null, wall: [], prints: [], accessories: [it('a', 3, true), it('b', 9), it('c', 4)]} as never)
+    expect(c.map(x => [x.good.key, x.need])).toEqual([['c', 0], ['b', 4], ['a', 0]])
+  })
   it('takes a thing, lays it over his arm, and its slot stands empty until it goes back', () => {
     const a = run([{t: 'take', key: 'club:shirt:1990', slot: 'wall-1'}]); expect(a.view).toBe('hand'); expect(emptied(a)).toEqual(['wall-1'])
     const b = step(a, {t: 'arm', age: 12}); expect(b.bags.club).toEqual(['club:shirt:1990']); expect(b.hand).toBeNull(); expect(emptied(b)).toEqual(['wall-1'])
