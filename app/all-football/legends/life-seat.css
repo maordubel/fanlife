@@ -1,0 +1,16 @@
+/* LEGENDS MANAGER from the café in LIFE (html[data-seat='life'], components/legends/LifeSeat.tsx): no site bars above or below it */
+html[data-seat='life'] .lgm { padding-block: 10px calc(110px + env(safe-area-inset-bottom, 0px)); }
+html[data-seat='life'] .lgm-continue { inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px)); }
+html[data-seat='life'] .lgm-savebar { inset-block-end: 0; }
+html[data-seat='life'] .lgm-head :has(> [data-pin-toggle]), html[data-seat='life'] .promo, html[data-seat='life'] .fl-alert { display: none; }
+.lgm-seat { display: grid; justify-items: center; align-content: center; gap: 12px; min-block-size: calc(100dvh - 130px); max-inline-size: 460px; margin-inline: auto; text-align: center; }
+.lgm-seat-marks { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.lgm-seat-marks > img:first-child:not(.lgm-emblem) { inline-size: 92px; block-size: 92px; object-fit: contain; }
+.lgm-seat h1 { margin: 0; font: 700 clamp(38px, 11vw, 60px)/1 var(--mag-condensed); }
+.lgm-seat:lang(en) h1 { text-transform: uppercase; }
+.lgm-seat p { margin: 0; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.lgm-seat .lgm-kicker { font-size: 14px; letter-spacing: 0; }
+.lgm-seat .lgm-go { inline-size: 100%; margin-block-start: 8px; font-size: 18px; letter-spacing: 0; }
+.lgm-seat small { font-size: 14px; opacity: .75; }
+.lgm-seat ul { list-style: none; margin: 0; padding: 0; inline-size: 100%; display: grid; gap: 10px; }
+.lgm-seat li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--mag-card); border: 2px solid var(--mag-ink); text-align: start; }

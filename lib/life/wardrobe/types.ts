@@ -15,14 +15,14 @@ export type Hue = `#${string}` | 'club' | 'club2' | 'deep'
 export type Hues = Hue | readonly Hue[]
 
 /** the cuts of a top; the index is the shader's number (`coat.ts`), so a new cut goes at the end */
-export const TOP_CUTS = ['tee', 'stripes', 'hoops', 'check', 'floral', 'shirt', 'polo', 'track', 'bomber', 'windbreaker', 'denim', 'hoodie', 'vest', 'cardigan', 'blazer', 'training', 'bib', 'faded', 'singlet'] as const
+export const TOP_CUTS = ['tee', 'stripes', 'hoops', 'check', 'floral', 'shirt', 'polo', 'track', 'bomber', 'windbreaker', 'denim', 'hoodie', 'vest', 'cardigan', 'blazer', 'training', 'bib', 'faded', 'singlet', 'open', 'gilet', 'biker', 'yoke'] as const
 export type TopCut = typeof TOP_CUTS[number]
 /** a cut whose arms are covered to the wrist */
-export const LONG: ReadonlySet<TopCut> = new Set(['track', 'bomber', 'windbreaker', 'denim', 'hoodie', 'cardigan', 'blazer'])
+export const LONG: ReadonlySet<TopCut> = new Set(['track', 'bomber', 'windbreaker', 'denim', 'hoodie', 'cardigan', 'blazer', 'open', 'biker', 'yoke'])
 export const BOTTOM_CUTS = ['trousers', 'jeans', 'cargo', 'joggers', 'shorts', 'cargo-shorts', 'jean-shorts', 'skirt', 'jean-skirt', 'ripped'] as const
 export type BottomCut = typeof BOTTOM_CUTS[number]
 /** the makes of a pair of shoes (`human/shoes.ts`); the index is the shader's number */
-export const SHOE_CUTS = ['skate', 'chunky', 'high', 'runner', 'boot', 'court'] as const
+export const SHOE_CUTS = ['skate', 'chunky', 'high', 'runner', 'boot', 'court', 'ankle'] as const
 export type ShoeCut = typeof SHOE_CUTS[number]
 
 /** what is worn or carried besides the clothes, each with the year it may first be seen (and the last) */
@@ -30,7 +30,7 @@ export const PIECES = {
   'cap': [1980, null], 'cap-back': [1990, null], 'beanie': [1950, null], 'flat-cap': [1900, null], 'headband': [1970, null], 'ribbon': [1900, null], 'mask': [1970, null],
   'scarf': [1950, null], 'scarf-loose': [1950, null], 'neckerchief': [1900, null],
   'sling-bag': [1950, null], 'chest-pouch': [1990, null], 'belt-pouch': [1985, null], 'tool-belt': [1950, null], 'waist-jacket': [1970, null], 'apron': [1900, null], 'half-apron': [1900, null],
-  'drum': [1950, null], 'megaphone': [1965, null], 'lanyard': [1985, null], 'headphones': [1980, null], 'hood': [1950, null], 'camera': [1950, null], 'whistle': [1920, null], 'keys': [1900, null], 'chain': [1970, null],
+  'drum': [1950, null], 'megaphone': [1965, null], 'lanyard': [1985, null], 'headphones': [1980, null], 'hood': [1950, null], 'camera': [1950, null], 'whistle': [1920, null], 'keys': [1900, null], 'chain': [1970, null], 'collar': [1960, null],
   'wristband': [1970, null], 'wraps': [1950, null], 'newspaper': [1900, null], 'radio': [1958, null], 'tote': [1960, null], 'cushion': [1950, null], 'programmes': [1920, null], 'folders': [1950, null], 'books': [1900, null], 'tray': [1900, null], 'roller': [1950, null], 'travel-bag': [1950, null],
 } as const satisfies Record<string, readonly [number, number | null]>
 export type PieceId = keyof typeof PIECES
@@ -64,6 +64,10 @@ export type WearSet = {
   weight?: number
   top: Top; bottom: Bottom; pieces?: readonly Piece[]
   shoes?: Hues
+  /** a pair of a make of its own, in the shoes' colour */
+  make?: ShoeCut
+  /** the pieces that are his clothes and not a thing for a scene: he is never without them (his sheet: a cap, a pouch, a pass) */
+  keeps?: readonly PieceId[]
   idle?: readonly IdleKind[]
   /** in a word, for the index and the fitting room */
   mark: string

@@ -27,6 +27,7 @@ import {CREW_WORDS} from './crew-words'
 import {BOARD_WORDS} from './acts/board-words'
 import {SPEECH_WORDS} from './speech/words'
 import {FLOOR_WORDS} from './floor-words'
+import {INK_WORDS} from './ink-words'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -547,7 +548,7 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...CREW_WORDS, ...FLOOR_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...CREW_WORDS, ...FLOOR_WORDS, ...INK_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }

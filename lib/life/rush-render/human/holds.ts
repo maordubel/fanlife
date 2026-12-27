@@ -50,16 +50,16 @@ export function layHold(out: Hold, name: HoldName, body: Anatomy, i: HoldIn): Ho
   const hip = A.hipY / A.k, wide = (y: number) => halfAt(A, y * A.k) / A.k, sh = A.shoulderX / A.k
   switch (name) {
     // the left hand over the right, at the belt and never under it (rule life-mini-games-hand 42)
-    case 'clasp': { const y = hip + 0.165, z = front(0, y - 0.06)
+    case 'clasp': { const y = hip + 0.225, z = front(0, y - 0.06)
       put('r', [-0.062, y, z + 0.03 + breath], [0.9, -0.28, 0.06], [0.05, 0.02, -1], [-1, -0.35, -0.55], 'cup', true, 0.3)
       put('l', [0.075, y + 0.012, z + 0.066 + breath], [-0.9, -0.28, -0.02], [-0.05, 0.02, -1], [1, -0.35, -0.55], 'cup', true, 0.3); break }
     // the right forearm under, its hand tucked in at the left arm; the left over it, its hand on the right arm
-    case 'crossed': { const y = 1.17, z = front(0, y)
-      put('r', [0.085, y, z + 0.034 + breath], [0.93, 0.18, -0.3], [-0.25, 0.1, -1], [-0.8, -1, 0.35], 'laid', true, 0.9)
-      put('l', [-0.085, y + 0.03, z + 0.098 + breath], [-0.95, 0.22, -0.32], [0.25, 0.05, -1], [0.8, -1, 0.35], 'laid', true, 0.9); break }
+    case 'crossed': { const y = 1.17, z = front(0, y), big = Math.max(0, wide(y) - 0.165), tuck = Math.max(0.005, Math.max(0.02, Math.min(0.085, sh - 0.125)) - big), side = Math.min(1.3, 0.8 + big * 14) // (the hand ends on his arm, not past it; a wide man reaches less far across, his elbows out beside him)
+      put('r', [tuck, y, z + 0.034 + breath], [0.93, 0.18, -0.3], [-0.25, 0.1, -1], [-side, -1, 0.35], 'laid', true, 0.9)
+      put('l', [-tuck, y + 0.03, z + 0.098 + breath], [-0.95, 0.22, -0.32], [0.25, 0.05, -1], [side, -1, 0.35], 'laid', true, 0.9); break }
     // in the pockets: the hand is inside, the wrist at the pocket's mouth, the elbow back and out
     case 'pockets': { const y = hip + 0.028
-      pair([-(wide(y) - 0.012), y, 0.012], [0.1, -1, 0.2], [1, 0.1, -0.1], [-0.55, 0, -1], 'laid', true, 0); break }
+      pair([-(wide(y) - 0.012), y, 0.004], [0.1, -1, 0.06], [1, 0.1, -0.1], [-0.55, 0, -1], 'laid', true, 0); break }
     case 'behind': { const y = hip + 0.05, z = back(0, y)
       put('r', [-0.05, y, z - 0.045], [0.9, -0.42, 0], [0, 0, -1], [-1, 0.1, -0.5], 'cup', true, 0.2)
       put('l', [0.055, y + 0.02, z - 0.085], [-0.9, -0.42, 0], [0, 0, 1], [1, 0.1, -0.5], 'hold', true, 0.2); break }

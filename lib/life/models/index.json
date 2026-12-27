@@ -434,7 +434,8 @@
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/human/accessories.ts",
-    "lib/life/rush-render/look/court.ts"
+    "lib/life/rush-render/look/court.ts",
+    "lib/life/rush-render/look/wallArt.ts"
    ]
   },
   {
@@ -1334,7 +1335,8 @@
    "usedIn": [
     "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/last.ts",
-    "lib/life/rush-render/acts/set.ts"
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/wallArt.ts"
    ]
   },
   {
@@ -2886,7 +2888,8 @@
     "lib/life/rush-render/look/bloomfieldOld.ts",
     "lib/life/rush-render/look/leoforosBowl.ts",
     "lib/life/rush-render/look/leoforosOutside.ts",
-    "lib/life/rush-render/look/rivalBowl.ts"
+    "lib/life/rush-render/look/rivalBowl.ts",
+    "lib/life/rush-render/look/wallArt.ts"
    ]
   },
   {
@@ -6170,6 +6173,7 @@
     "lib/life/hood/acts/scenes/plays.ts",
     "lib/life/hood/acts/scenes/tables.ts",
     "lib/life/hood/acts3d/hush.ts",
+    "lib/life/hood/ink.ts",
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/places/venue.ts",
     "lib/life/hood/places/venueDress.ts",
@@ -6194,6 +6198,7 @@
     "lib/life/rush-render/look/school.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/rush-render/look/venue.ts",
+    "lib/life/rush-render/look/wallArt.ts",
     "lib/life/rush/flat.ts",
     "lib/life/rush/level.ts",
     "lib/life/universal/screenplay/childhood.ts",

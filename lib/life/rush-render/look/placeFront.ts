@@ -32,6 +32,7 @@ export const FRONT: Readonly<Record<Exclude<VenueId, 'park'>, Front>> = {
   flat_cheap: {sill: 1.05, head: 2.05, pier: 0.55, edge: 0.5, cap: '#6d5f52', tone: '#c3a893'},
   flat_average: {sill: 0.92, head: 2.15, pier: 0.45, edge: 0.45, cap: '#8fa3ab', tone: '#b9c9cc'},
   flat_luxury: {sill: 0.14, head: 2.4, pier: 0.16, edge: 0.9, cap: '#1d2023', tone: '#4e555b'},
+  tattoo: {sill: 0.6, head: 2.32, pier: 0.2, edge: 0.3, cap: '#15171a', tone: '#23272c'},
 }
 /** where its glass is, in the front's own metres */
 export function frontPlan(id: string, w: number, h: number, door: [number, number]): FrontPlan {
@@ -149,6 +150,10 @@ const PAINT: Readonly<Record<keyof typeof FRONT, Paint>> = {
   flat_average: (g, p, i, r) => { plaster(g, all(p), i.gr ? '#e3cfc0' : '#c3d2d3', r, 0.8); fill(g, '#e9ecea', 0, 0, p.w, 0.5); for (const v of [0.5, 2.36, 2.5, 3.66]) fill(g, '#f1f2ee', 0, v, p.w, 0.05)
     for (const q of p.wins) { fill(g, '#e9ecea', q.u0 - 0.06, q.v1, q.u1 - q.u0 + 0.12, 0.17); glaze(g, q, '#f4f3ee', 0.05, {n: 2}); for (let k = 0; k < 5; k++) { fill(g, '#dfe2de', q.u0, q.v1 - 0.06 - k * 0.058, q.u1 - q.u0, 0.05); fill(g, '#a9b0ae', q.u0, q.v1 - 0.06 - k * 0.058, q.u1 - q.u0, 0.009) } }
     const u = p.door[1] + 0.08; for (let k = 0; k < 6; k++) { fill(g, '#54616a', u + (k % 2) * 0.17, 1.02 + Math.floor(k / 2) * 0.2, 0.155, 0.18); fill(g, '#20272c', u + 0.025 + (k % 2) * 0.17, 1.14 + Math.floor(k / 2) * 0.2, 0.105, 0.018) } leafy(g, r, [[0.05, 0.1], [0.4, 0.25], [0.12, 0.55]], 150, 0.16, ['#4c7245', '#668b58']); weather(g, p, r, 0.7) },
+  // THE TATTOO ARTIST'S: black timber gone soft, a wide pane with a painted border, sheets of drawings pasted by the door
+  tattoo: (g, p, i, r) => { boards(g, all(p), '#23272c', 0.19, r); fill(g, '#15171a', 0, 0, p.w, 0.42); for (const v of [0.42, 2.44, 3.6]) { fill(g, i.p, 0, v, p.w, 0.05); fill(g, '#e9e2d4', 0, v + 0.05, p.w, 0.018) }
+    for (const q of p.wins) { glaze(g, q, '#e9e2d4', 0.03); for (const u of [q.u0 + 0.12, q.u1 - 0.12]) for (const v of [q.v0 + 0.12, q.v1 - 0.12]) { g.strokeStyle = i.p; g.lineWidth = 0.022; g.beginPath(); g.arc(u, v, 0.06, 0, 7); g.stroke() } }
+    for (const u of [p.door[1] + 0.03, p.door[0] - 0.17]) for (let k = 0; k < 4; k++) { fill(g, '#ded6c6', u, 0.62 + k * 0.42, 0.14, 0.34); disc(g, k % 2 ? i.p : '#1c232b', u + 0.07, 0.8 + k * 0.42, 0.045); line(g, '#1c232b', 0.012, [[u + 0.03, 0.69 + k * 0.42], [u + 0.11, 0.69 + k * 0.42]]) } weather(g, p, r, 0.7) },
   // THE NEW TOWER: dark stone and oak slats, glass from the floor, one thin line of light
   flat_luxury: (g, p, i, r) => { courses(g, all(p), '#565d63', '#34393d', 1.2, 0.6, 0.012, r, {vary: 0.07, bond: 0}); for (const [u0, u1] of [[0.06, 0.78], [p.w - 0.78, p.w - 0.06]] as const) for (let u = u0; u < u1; u += 0.075) { fill(g, '#8a6446', u, 0.1, 0.048, 2.36); fill(g, '#a97f5d', u, 0.1, 0.014, 2.36) }
     fill(g, '#f7ece2', 0, 2.47, p.w, 0.025); fill(g, 'rgba(255,228,210,.16)', 0, 2.36, p.w, 0.11); for (const q of p.wins) glaze(g, q, '#17191b', 0.035); void i },

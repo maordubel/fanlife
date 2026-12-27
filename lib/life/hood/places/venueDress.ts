@@ -75,6 +75,11 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
     on('low-table', 2.5, 1.9, 'm', {w: 0.7, h: 0.36, solid: [0.7, 0.45]}), on('bowl-wood', 2.5, 1.9, 'm', {y: 0.37, w: 0.26}), on('crate-wood', 4.4, 0.55, 'r', {h: 0.42, solid: [0.55, 0.5]}), on('boombox', 4.4, 0.55, 'r', {y: 0.42, w: 0.46}), on('suitcase', 0.4, 0.6, 'l', {h: 0.5, solid: [0.35, 0.5]}),
     pic('postcards', 0.05, 1.3, 'l', 1.4, 0.45), pic('wall-shelf', 4.73, 2.0, 'r', 1.55, 0.3), on('hanging-lamp', 2.4, 2.2, 'm', {y: 2.4, h: 0.7, hung: true}),
   ],
+  'tattoo/Tattoo room': [
+    on('metal-stool', 3.95, 3.55, 'm', {h: 0.5, solid: [0.34, 0.34]}), on('desk-lamp', 5.05, 3.55, 'b', {y: 0.78, h: 0.42}), on('steel-shelves', 5.5, 2.1, 'r', {w: 1.1, d: 0.42, h: 1.9, solid: [1.15, 0.46]}), on('cabinet-painted', 0.32, 3.3, 'l', {w: 0.95, d: 0.45, h: 0.95, solid: [0.95, 0.5], tint: '#26292e', tintK: 0.6}),
+    on('boombox', 0.32, 3.45, 'l', {y: 0.96, w: 0.44}), on('bench', 0.28, 1.5, 'l', {w: 1.3, d: 0.38, h: 0.6, solid: [1.3, 0.38]}), on('mirror', 5.6, 4.5, 'r', {h: 1.5, solid: [0.5, 0.3]}), on('trash-can', 1.95, 4.68, 'b', {h: 0.44, solid: [0.3, 0.3]}), on('plant', 0.4, 0.5, 'l', {h: 1.0, solid: [0.4, 0.4]}),
+    pic('frame-fancy', 0.05, 1.5, 'l', 1.5, 0.5), pic('frame-hanging', 0.05, 2.4, 'l', 1.45, 0.45), pic('frame-hanging', 5.75, 2.9, 'r', 1.5, 0.45), on('hanging-lamp', 2.9, 3.1, 'm', {y: 2.35, h: 0.75, hung: true}),
+  ],
   'flat_average/Living room': [
     pic('wall-shelf', 4.25, 4.52, 'b', 1.6, 0.32), pic('postcards', 0.05, 0.95, 'l', 1.95, 0.4),
     on('tv-wood', 5.02, 1.0, 'r', {w: 0.9, h: 0.8, solid: [0.95, 0.5]}), on('coffee-table', 2.5, 1.9, 'm', {w: 0.75, d: 0.45, h: 0.42, solid: [0.75, 0.45], tint: '#86604c', tintK: 1}), on('bookshelf', 0.26, 0.95, 'l', {w: 0.95, d: 0.36, h: 1.8, solid: [1.0, 0.4]}), on('armchair', 3.9, 0.7, 'f', {w: 0.8, solid: [0.8, 0.8], tint: '#4a6272', tintK: 0.4}),

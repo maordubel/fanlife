@@ -15,17 +15,19 @@ import {slipOf, type SlipQuestion} from './slip'
 import type {HoodThings} from './things'
 
 /* ——— the room ——— */
-export const CAFE_THINGS = ['road', 'paper', 'quiz', 'album', 'goal', 'xi', 'rumble', 'cow', 'vote', 'legends'] as const
+export const CAFE_THINGS = ['road', 'paper', 'quiz', 'album', 'goal', 'xi', 'rumble', 'cow', 'vote', 'legends', 'manager'] as const
 export type CafeThing = (typeof CAFE_THINGS)[number]
 /** where each thing is in the picture (scripts/life/blender/cafe/room.py), in per cent of it: x, y, width, height */
 export type Spot = readonly [number, number, number, number]
 export const SPOTS: Readonly<Record<CafeThing, Spot>> = {
   road: [2, 12, 21, 34], paper: [1.5, 83, 21.5, 15.5], quiz: [26.4, 21.5, 16.4, 56], album: [23.6, 84, 23.6, 15.5],
   goal: [55.8, 6, 17, 23], xi: [57.2, 30.4, 13.4, 17], rumble: [54.4, 82.5, 21.4, 16], cow: [78.6, 12, 10.2, 25], vote: [81, 38, 7.4, 13], legends: [76.2, 84, 23, 15],
+  // the board on the front of the counter
+  manager: [54.4, 65.6, 22, 12],
 }
 /** the four places the room rests at, and what is in front of him there */
 export const STOPS: readonly {at: number; things: readonly CafeThing[]}[] = [
-  {at: 12.4, things: ['road', 'paper']}, {at: 35, things: ['quiz', 'album']}, {at: 64.4, things: ['goal', 'xi', 'rumble']}, {at: 86.6, things: ['cow', 'vote', 'legends']},
+  {at: 12.4, things: ['road', 'paper']}, {at: 35, things: ['quiz', 'album']}, {at: 64.4, things: ['goal', 'xi', 'rumble', 'manager']}, {at: 86.6, things: ['cow', 'vote', 'legends']},
 ]
 export const stopOf = (t: CafeThing): number => STOPS.findIndex(s => s.things.includes(t))
 /** the faces the page writes on: the screen over the counter in each picture, the slate, the machine's screen and its light */
@@ -40,7 +42,7 @@ export const SEAT_AT: Readonly<Record<string, CafeThing>> = {'cafe.common-room.0
 /* ——— what is on it tonight ——— */
 export type {Road, RoadBook}
 export type Cutting = {id: string; year: number; shirt?: string; vs?: string; h?: string}
-export type Table = Partial<Record<'goal' | 'xi' | 'rumble' | 'cow' | 'vote' | 'legends', Round>> & {roads: Road[]; home: RoadBook['from'] | null; cuttings: Cutting[]; asks: SlipQuestion[]}
+export type Table = Partial<Record<'goal' | 'xi' | 'rumble' | 'cow' | 'vote' | 'legends' | 'manager', Round>> & {roads: Road[]; home: RoadBook['from'] | null; cuttings: Cutting[]; asks: SlipQuestion[]}
 
 const by = (seed: string) => <T extends {id: string}>(a: T, b: T) => hash(seed + a.id) - hash(seed + b.id) || (a.id < b.id ? -1 : 1)
 export const PINS = 5, LINE = 5, QUESTIONS = 7
@@ -71,7 +73,7 @@ export function questionsOf(things: HoodThings | null | undefined, year: number 
 export const XI_FROM = 12
 export function tableOf(things: HoodThings | null | undefined, club: string, year: number | null, seed: string, age: number): Table {
   const out: Table = {roads: roadsOf(things?.shelf?.roads, year, seed), home: things?.shelf?.roads?.from ?? null, cuttings: cuttingsOf(things, year, seed), asks: questionsOf(things, year, seed)}
-  for (const r of rounds(things ?? undefined, club, year, 'cupboard', null, seed, age >= XI_FROM ? 54 : 0)) if (r.kind === 'goal' || r.kind === 'xi' || r.kind === 'rumble' || r.kind === 'cow' || r.kind === 'vote' || r.kind === 'legends') out[r.kind] = r
+  for (const r of rounds(things ?? undefined, club, year, 'cupboard', null, seed, age >= XI_FROM ? 54 : 0)) if (r.kind === 'goal' || r.kind === 'xi' || r.kind === 'rumble' || r.kind === 'cow' || r.kind === 'vote' || r.kind === 'legends' || r.kind === 'manager') out[r.kind] = r
   return out
 }
 export const isOpen = (t: Table, k: CafeThing, album: boolean): boolean => (k === 'road' ? t.roads.length > 0 && !!t.home : k === 'paper' ? t.cuttings.length > 0 : k === 'quiz' ? t.asks.length > 0 : k === 'album' ? album : k === 'rumble' ? true : !!t[k])

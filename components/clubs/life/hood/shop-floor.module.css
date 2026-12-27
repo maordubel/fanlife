@@ -52,6 +52,20 @@
 .say[data-busy='true'] { inset-block: calc(var(--lg-safe-t) + 12px) auto; }
 .say b { font-weight: var(--fw-strong); }
 .say b::after { content: ': '; white-space: pre; }
+.shut { position: sticky; z-index: 1; inset-block-start: -6px; justify-self: end; margin-block: -6px -54px; margin-inline-end: -6px; background: var(--lg-panel); }
+.shelves { display: flex; gap: 6px; overflow-x: auto; touch-action: pan-x pan-y; }
+.shelves button { flex: 1 0 auto; min-block-size: 48px; padding-inline: 14px; border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, currentColor 12%, transparent); font: var(--fw-head) var(--fs-4)/var(--lh-2) var(--lg-head); }
+.shelves button[aria-pressed='true'] { background: var(--lg-cream); color: var(--lg-navy); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tiles button { inline-size: 100%; block-size: 100%; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px; border: 0; border-radius: var(--r-3); background: var(--lg-paper); color: var(--lg-ink); text-align: center; transition: transform var(--m-press) var(--e-out); }
+.tiles button:active { transform: scale(.97); }
+.tiles img, .tiles i { inline-size: 100%; block-size: 116px; object-fit: contain; }
+.tiles i { border-radius: var(--r-2); background: repeating-linear-gradient(90deg, var(--lg-club) 0 12px, var(--lg-cream) 12px 24px); }
+.tiles strong { font-family: var(--lg-head); font-size: var(--fs-4); line-height: var(--lh-2); font-weight: var(--fw-head); overflow-wrap: anywhere; }
+.tiles b { font-size: var(--fs-5); font-weight: var(--fw-strong); }
+.tiles small { font-size: var(--fs-2); }
+.tiles button[data-state='short'] img, .tiles button[data-state='short'] i { opacity: .45; }
+.tiles button[data-state='owned'] { background: color-mix(in srgb, var(--lg-paper) 82%, var(--lg-ink)); }
 .corner { position: absolute; z-index: 1; inset-block-start: 10px; inset-inline-end: 10px; background: var(--lg-paper); }
 .sum { display: grid; gap: 4px; margin: 0; }
 .sum div { display: flex; justify-content: space-between; gap: 12px; }

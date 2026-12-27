@@ -11,8 +11,8 @@ const OF: Readonly<Record<string, VenueSigns>> = {
 export const venueSigns = (club: string | null | undefined): VenueSigns => OF[club ?? ''] ?? {...EN, club: null}
 /** the boards over the places' doors, in the town's own language (rule: city wall signage is the town's, whatever the screen's is) */
 const DOOR: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  'hapoel-tel-aviv': {school: 'בית ספר יסודי', cafe: 'הקפה של האוהדים', workshop: 'הסדנה', ticket: 'קופות', office: 'משרדי המועדון', media: 'דסק העיתונות', station: 'תחנת הנסיעות', business: 'רצפת המפעל', training: 'מגרש האימונים', park: 'הכיכר השקטה'},
-  panathinaikos: {school: 'ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ', cafe: 'ΤΟ ΚΑΦΕΝΕΙΟ ΤΩΝ ΟΠΑΔΩΝ', workshop: 'ΤΟ ΕΡΓΑΣΤΗΡΙ', ticket: 'ΤΑΜΕΙΑ', office: 'ΤΑ ΓΡΑΦΕΙΑ ΤΗΣ ΠΑΕ', media: 'Ο ΤΥΠΟΣ', station: 'ΣΤΑΘΜΟΣ', business: 'ΤΟ ΕΡΓΟΣΤΑΣΙΟ', training: 'ΠΡΟΠΟΝΗΤΙΚΟ', park: 'Η ΗΣΥΧΗ ΠΛΑΤΕΙΑ'},
+  'hapoel-tel-aviv': {school: 'בית ספר יסודי', cafe: 'הקפה של האוהדים', workshop: 'הסדנה', ticket: 'קופות', office: 'משרדי המועדון', media: 'דסק העיתונות', station: 'תחנת הנסיעות', business: 'רצפת המפעל', training: 'מגרש האימונים', park: 'הכיכר השקטה', tattoo: 'סטודיו לקעקועים'},
+  panathinaikos: {school: 'ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ', cafe: 'ΤΟ ΚΑΦΕΝΕΙΟ ΤΩΝ ΟΠΑΔΩΝ', workshop: 'ΤΟ ΕΡΓΑΣΤΗΡΙ', ticket: 'ΤΑΜΕΙΑ', office: 'ΤΑ ΓΡΑΦΕΙΑ ΤΗΣ ΠΑΕ', media: 'Ο ΤΥΠΟΣ', station: 'ΣΤΑΘΜΟΣ', business: 'ΤΟ ΕΡΓΟΣΤΑΣΙΟ', training: 'ΠΡΟΠΟΝΗΤΙΚΟ', park: 'Η ΗΣΥΧΗ ΠΛΑΤΕΙΑ', tattoo: 'ΤΑΤΟΥΑΖ'},
 }
 /** the board over the school's gate */
 export const SCHOOL_EN = 'SCHOOL'

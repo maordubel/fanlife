@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {openGround} from '@/lib/life/rush/sim'
-import {atDoor, DOOR_HOLD, FAMILY_FROM, heldAt, HOMES, homeShown, homesShut} from '@/lib/life/hood/homesShown'
+import {atDoor, DOOR_HOLD, FAMILY_FROM, heldAt, HOMES, homeShown, homesShut, SHUTTABLE} from '@/lib/life/hood/homesShown'
 import {inVenue, VENUES} from '@/lib/life/hood/places/venue'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {districtModel} from '@/lib/life/hood/district'
@@ -13,8 +13,8 @@ import {LIFE_MISSIONS} from '@/lib/life/hood/story/stages'
 const life = (age: number, flags = {}, mission: string | null = null) => ({age, flags, mission})
 describe('LIFE · a home is shown when the story comes to it (rule life-place-signs)', () => {
   it('a boy, a teenager and a man still at his parents’ know none of the four; everybody else’s places are never shut', () => {
-    for (const age of [6, 8, 12, 18, 21, 24]) expect([...homesShut(life(age))].sort()).toEqual([...HOMES].sort())
-    for (const id of VENUES.filter(v => !(HOMES as readonly string[]).includes(v))) expect(homesShut(life(6)).has(id), id).toBe(false)
+    for (const age of [6, 8, 12, 18, 21, 24]) expect([...homesShut(life(age))].filter(id => id !== 'tattoo').sort()).toEqual([...HOMES].sort())
+    for (const id of VENUES.filter(v => !(SHUTTABLE as readonly string[]).includes(v))) expect(homesShut(life(6)).has(id), id).toBe(false)
   })
   it('the three flats come in together the moment he goes out to look for one, and stay known', () => {
     expect([...homesShut(life(21, {}, 'move-out'))]).toEqual(['adult_home'])

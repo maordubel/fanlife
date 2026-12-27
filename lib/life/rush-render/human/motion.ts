@@ -43,6 +43,7 @@ const MIEN: Record<Mien, Partial<Motion>> = {
   wry: {walk: 'ual_walk', idle: 'idle_2', chin: 0.03, swagger: 0.04},
   busy: {walk: 'ual_walk_formal', idle: 'idle', lean: 0.06, stride: 1.05},
   dreamy: {walk: 'walk', idle: 'idle_2', chin: 0.05, swagger: 0.02, stride: 0.95},
+  cool: {walk: 'ual_walk', idle: 'idle_2', chest: 0.05, chin: 0.05, swagger: 0.07},
 }
 
 /** the body changes the gait, not only the size: the old shorten and stoop, the young run like the young */

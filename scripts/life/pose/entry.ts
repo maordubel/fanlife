@@ -1,9 +1,11 @@
+import {picturesHere} from '@/lib/life/rush-render/human/pictures'
+import {archive,attachStill,dressStill} from './history'
 /** LIFE · the pose bench's page: the game's own troupe on a bare floor, one row of people in one pose (scripts/life/pose/bench.mjs). */
 import {clubCloth} from '@/lib/life/rush-render/colour'
 import {castWear} from '@/lib/life/rush-render/human/castWear'
 import {outfitOf, ownOutfit} from '@/lib/life/wardrobe/pick'
 import {SETS} from '@/lib/life/wardrobe/sets'
-import {castEntry} from '@/lib/life/hood/castBook'
+import {REGISTER, IN_STREET, castEntry} from '@/lib/life/hood/castBook'
 import {signatureIdle} from '@/lib/life/hood/streetWear'
 import * as T from 'three'
 import {pose, type Pose} from '@/lib/life/rush-render/figure'
@@ -13,7 +15,7 @@ import {storyLook} from '@/lib/life/rush-render/human/storyLook'
 import {lookFor, isMother, ROLE_OF, type LookRole} from '@/lib/life/hood/looks'
 import {CAST, loadChar, loadLod, lookIndex, type CastId} from '@/lib/life/rush-render/human/kit'
 
-export type Who = {/** what he is dressed in, by its name in the wardrobe (`dad-jacket`), in the club's colours */ set?: string; /** the look a person of the story wears in this club when the player is `age` (the street's own choice: stage.ts → dressPeople) */ story?: string; age?: number; club?: string; phase?: number; /** a person of the cast book, in his own face and clothes */ own?: string; cast: CastId; look?: string; height: number; idle?: HumanOptions['idle']; child?: boolean; seed?: number; rank?: number; hero?: boolean; face?: string}
+export type Who = {archive?:string; /** what he is dressed in, by its name in the wardrobe (`dad-jacket`), in the club's colours */ set?: string; /** the look a person of the story wears in this club when the player is `age` (the street's own choice: stage.ts → dressPeople) */ story?: string; age?: number; club?: string; phase?: number; /** a person of the cast book, in his own face and clothes */ own?: string; cast: CastId; look?: string; height: number; idle?: HumanOptions['idle']; child?: boolean; seed?: number; rank?: number; hero?: boolean; face?: string}
 export type Shot = {/** he turns this fast (radians a second) or goes forward this fast (metres a second) until `after` seconds before the picture */ whirl?: number; rush?: number; after?: number; /** the light of a room in the evening: little of it, and from behind them */ room?: boolean; who: Who[]; pose: Pose; seconds: number; from?: number; yaw: number; /** `head`: every head on its own, from the front, three quarters and the side, as the character sheets are drawn */ view: 'full' | 'hands' | 'upper' | 'head' | 'face'; year?: number; decade?: string; w: number; h: number; lite?: boolean; /** a baked supporter at this clip */ still?: string; light?: boolean}
 let gl: T.WebGLRenderer | null = null
 let looks: Awaited<ReturnType<typeof lookIndex>> = []
@@ -33,12 +35,21 @@ export async function row(o: Pick<Shot, 'who' | 'lite' | 'year' | 'decade' | 'ro
     if (p.set) { const w = SETS.find(q => q.id === p.set); if (w) opt.outfit = outfitOf(w, 1, {club: p.club ?? 'hapoel-tel-aviv', p: p.club === 'panathinaikos' ? '#00693c' : '#c8102e', s: '#ffffff'} as never, {year: o.year ?? 1995}) }
     if (cw && p.own) { const fit = ownOutfit(p.own, {club: 'hapoel-tel-aviv', p: '#c8102e', s: '#ffffff'} as never, {age: 24, year: 1995, match: false} as never)
       Object.assign(opt, {face: p.own, height: cw.height, hair: cw.hair, beard: cw.beard, moustache: cw.moustache, wear: {moustache: cw.moustache, beard: cw.beard, hair2: cw.hair2, glasses: cw.glasses, square: cw.specs === 'square'}, skin: castEntry(p.own)?.look.skin, idle: signatureIdle(p.own, castEntry(p.own)?.motion, 1995), ...(fit ? {outfit: fit} : {})}); p.cast = cw.body }
+    if(p.archive)p.cast=dressStill(opt,p.archive,p.club)
     const f = troupe.make(p.cast, o.pose?.idle ? {...opt, idle: o.pose.idle} : opt, () => new T.Group())
     f.position.x = (i - (o.who.length - 1) / 2) * 1.15; scene.add(f)
     const look = p.story ? storyRow(p.story, p.age ?? 10, p.club ?? 'hapoel-tel-aviv', o.decade ?? '80s') : p.look ? looks.find(l => l.asset === p.look) : null; if (look) troupe.wear(f, look)
     return f
   })
-  await troupe.dressing(); await wait(30)
+  await troupe.dressing()
+  if(o.who.some(p=>p.archive)){
+    const held:{dispose():void}[]=[]
+    const dispose=troupe.dispose.bind(troupe)
+    troupe.dispose=()=>{dispose();for(const d of held)d.dispose()}
+    o.who.forEach((p,i)=>{if(p.archive)attachStill(figs[i]!,p.archive,d=>{held.push(d);return d})})
+    await picturesHere(20000)
+  }
+  await wait(30)
   return {troupe, figs, scene}
 }
 
@@ -77,11 +88,11 @@ async function shoot(o: Shot) {
     gl.setScissorTest(false); gl.setViewport(0, 0, o.w, o.h); R.troupe.dispose(); return out
   }
   if (o.view === 'head') {
-    const turns = [0, 0.75, 1.57], cw = o.w / n, ch = o.h / turns.length, cam = new T.PerspectiveCamera(18, cw / ch, 0.05, 30), at = new T.Vector3(); gl.setScissorTest(true)
+    const turns = o.who.some(p=>p.archive)?[o.yaw]:[0, 0.75, 1.57], cw = o.w / n, ch = o.h / turns.length, cam = new T.PerspectiveCamera(18, cw / ch, 0.05, 30), at = new T.Vector3(); gl.setScissorTest(true)
     for (const [k, turn] of turns.entries()) { for (const f of R.figs) { f.rotation.y = turn; pose(f, o.pose, 9 + k, 0) }
       R.scene.updateMatrixWorld(true)
       for (const [i, f] of R.figs.entries()) { const h = humanOf(f), eye = h?.model?.getObjectByName('eye_l'), other = h?.model?.getObjectByName('eye_r'); if (!eye || !other) continue
-        eye.getWorldPosition(at).lerp(other.getWorldPosition(new T.Vector3()), 0.5); at.x = f.position.x; at.z = f.position.z; at.y += 0.0
+        eye.getWorldPosition(at).lerp(other.getWorldPosition(new T.Vector3()), 0.5); if(!o.who[i]?.archive){at.x = f.position.x; at.z = f.position.z;} at.y += 0.0
         cam.position.set(at.x, at.y + 0.03, at.z + 1.55); cam.lookAt(at.x, at.y - 0.005, at.z); cam.updateMatrixWorld()
         for (const g of R.figs) g.visible = g === f
         R.troupe.update(cam.position, null, undefined, cam); if (h?.model) h.model.visible = true; if (h?.classic) h.classic.visible = false
@@ -96,4 +107,8 @@ async function shoot(o: Shot) {
   for (const f of R.figs) { const h = humanOf(f); if (h?.model) h.model.visible = true; if (h?.classic) h.classic.visible = false }
   gl.render(R.scene, cam); R.troupe.dispose()
 }
-Object.assign(window, {__pose: {ready, shoot}})
+function missingPortraits(){
+  return [...REGISTER,'moshe-sinai'].filter(id=>!IN_STREET.includes(id)
+    && !castWear(id==='michel'?'organiser':id) && !archive.some(a=>a.id===id))
+}
+Object.assign(window, {__pose: {ready, shoot, missingPortraits, archive:archive.map(a=>a.id)}})

@@ -147,6 +147,8 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   const venues: Partial<Record<VenueId, VenuePlan>> = {}
   for (const id of VENUES) { const s = vsite[id]; if (s) venues[id] = venuePlan(id, s.x0, s.frontZ, s.dir) }
   for (const vp of Object.values(venues)) for (const pp of vp!.people) standers.push({x: pp.x, z: pp.z, face: pp.face, look: look(r, {kit: r() < 0.4, scarf: r() < 0.3}), role: 'fan'})
+  // the tattoo artist, by the bench (his own look, so nobody else on the street changes by a throw of the dice)
+  { const t = venues.tattoo, r0 = t?.rooms[0]; if (t && r0) standers.push({x: r0.x0 + 3.95, z: t.frontZ + t.dir * 2.75, face: Math.atan2(-1, t.dir * 0.4), look: {tone: 0, hair: 0, top: 0, pants: 0, kit: false, cap: false, scarf: false, beard: true, size: 1.02, hex: {skin: '#c99a78', hair: '#231d1b', top: '#24272c', pants: '#2c3340'}}, role: 'fan'}) }
 
   /* the cast book's people (castBook.ts): each in his own place, his hands on his own thing, there in his own years */
   const vz = (id: VenueId) => venues[id]?.rooms.map(q => ({x0: q.x0, x1: q.x1, z0: q.z0, z1: q.z1})) ?? []
@@ -169,7 +171,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
   }
 
   const meta: HoodMeta = {
-    cast: castAt,
+    cast: castAt, bodies: standers.filter(s => s.cast),
     stand: plan, home: flat, yard, court, ...(hall ? {hall} : {}), shops, venues, fixtures: fixtures({home: flat, kiosk: {x: kiosk.x, z: kz}, corner: at('mate'), yard, court, bus: {x: walk - 2, z: c2 + 18}, ...(hall ? {hall} : {}), gateZ, stand: plan}), crews: standers.filter(s => s.crew), yardKids,
     people, door, kiosk, school, pitch, year: typeof club.born === 'number' ? club.born + HOOD.age - 2 : null,
     places: [

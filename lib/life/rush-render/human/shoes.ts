@@ -11,7 +11,7 @@ import {SHOE_CUTS, type ShoeCut} from '../../wardrobe/types'
 export const AFTER = 2
 const v = new THREE.Vector3()
 /** how much body a make has over the plain last, and how far its sole stands out of it, in metres */
-const FULL: Record<ShoeCut, readonly [number, number]> = {skate: [0.005, 0.004], chunky: [0.013, 0.008], high: [0.009, 0.004], runner: [0.004, 0.006], boot: [0.011, 0.007], court: [0.005, 0.003]}
+const FULL: Record<ShoeCut, readonly [number, number]> = {skate: [0.005, 0.004], chunky: [0.013, 0.008], high: [0.009, 0.004], runner: [0.004, 0.006], boot: [0.011, 0.007], court: [0.005, 0.003], ankle: [-0.0035, 0.001]}
 /** the pair with its own measurements on it, filled out to its make. x along the foot (0 heel … 1 toe), y over the ground, z across (−1 … 1, + outside), w metres along */
 export function shoeOf(m: THREE.SkinnedMesh, k: number, space: THREE.Matrix4, cut: ShoeCut): THREE.BufferGeometry {
   const src = m.geometry, n = src.getAttribute('position').count, at = new Float32Array(n * 4), P: THREE.Vector3[] = [], box = [new THREE.Box3(), new THREE.Box3()] as const
@@ -44,6 +44,7 @@ vec3 shoe(vec4 c, float cut) {
   else if (cut < 2.5) { h = .028; o = mix(shC, shA, max(shStep(.76, u), 0.)); o = mix(o, shC, shStep(.8, u)); float panel = max(1. - shStep(.24, u), shStep(.79, u) * (1. - shStep(.045, y + (1. - u) * .05))); o = mix(o, shA, panel); o = mix(o, shA, shStep(.082, y)); o = mix(o, shB, bars); seam = shLine(u - .24, .01) + shLine(y - .082, .002); } // a high basketball pair
   else if (cut < 3.5) { h = mix(.038, .022, smoothstep(.1, .8, u)); float foot = max(1. - shStep(.2 + y * .8, u), shStep(.83 - y * .9, u)); o = mix(shA, shB, foot); o = mix(o, shC, bars); sole = mix(shC, vec3(.55, .36, .22), 1. - shStep(h * .45, y)); seam = shLine(u - .2 - y * .8, .012) + shLine(u - .83 + y * .9, .012); }                       // a runner of the seventies
   else if (cut < 4.5) { h = .034; sole = vec3(.27, .17, .11) * (.8 + .4 * step(.5, fract(u * 16.)) * (1. - shStep(.014, y))); o = mix(shA, shB, shStep(.1, y)); seam = (shLine(u - .72 + y * .5, .008) + shLine(u - .7 + y * .5, .006) + shLine(y - .098, .002)) * .7; }                                                                     // a yellowless work boot
+  else if (cut > 5.5) { h = mix(.036, .012, smoothstep(.26, .34, u)); sole = vec3(.075, .05, .035) * (.9 + .25 * step(.5, fract(y * 210.)) * (1. - shStep(.32, u))); o = shA * (.86 + .3 * smoothstep(.02, .09, y)); o *= 1. - .22 * smoothstep(.8, 1., u); seam = shLine(u - .4 - (y - .05) * .8, .006) * .5 + shLine(u - .52 - (y - .05) * .8, .006) * .5; lace = 0.; }  // an ankle boot: smooth leather, a stacked heel, the gusset at the side
   else { h = .023; o = mix(shA, shB, max((1. - shStep(.13, u)) * shStep(.045, y), bars)); sole = mix(sole, vec3(.6, .4, .25), shC.r < .7 ? 1. : 0.); seam = shLine(u - .76, .008) * .6; }                      // a tennis pair, the one every terrace had
   o = mix(o, cut > 3.5 && cut < 4.5 ? vec3(.34, .22, .14) : mix(vec3(.93), shC, .3), lace * step(.45, fract(u * 19.)) * .9);
   float s = 1. - shStep(h, y); o = mix(o, sole, s); seam = max(seam * (1. - s), shLine(y - h, .0022) + shLine(y - h * .55, .0012) * .5);

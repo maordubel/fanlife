@@ -45,6 +45,18 @@ export function toneSkin(m: THREE.MeshStandardMaterial, face: string): void {
   const {tone, base} = rows[face]!, k = new THREE.Color().setRGB(tone[0]! / base[0]! * .9, tone[1]! / base[1]! * .9, tone[2]! / base[2]! * .9)
   m.color.multiply(k); m.emissive.multiply(k)
 }
+/** the same for someone who stands without a sheet's face: his skin's own colour (castWear.ts `skin`) over the body's */
+export function tintSkin(m: THREE.MeshStandardMaterial, hex: string): void {
+  const tone = new THREE.Color(hex), [r, g, b] = rows['cast-freddy']!.base, k = new THREE.Color().setRGB(tone.r / r!, tone.g / g!, tone.b / b!)
+  m.color.multiply(k); m.emissive.multiply(k)
+}
+/** his hands and his neckline are cut from another picture of skin than his head: they keep its light and take his face's own colour */
+export function evenSkin(m: THREE.MeshStandardMaterial, face: string): void {
+  const t = rows[face]!.tone, tone = new THREE.Vector3(t[0], t[1], t[2]).divideScalar(t[0]! * .2126 + t[1]! * .7152 + t[2]! * .0722), was = m.onBeforeCompile, key = m.customProgramCacheKey()
+  m.onBeforeCompile = (sh, r) => { was.call(m, sh, r); sh.uniforms.uTone = {value: tone}
+    sh.fragmentShader = 'uniform vec3 uTone;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb = mix(diffuseColor.rgb, uTone * dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)), .75);') }
+  m.customProgramCacheKey = () => key + '-even'
+}
 /** lays his face on the head's skin; call it after paintCrop, so the hair lies over the face. The geometry must carry `faceTo` */
 export function paintFace(m: THREE.MeshStandardMaterial, face: string): void {
   const map = picture(face); if (!map) return
@@ -54,12 +66,13 @@ export function paintFace(m: THREE.MeshStandardMaterial, face: string): void {
     was.call(m, sh, r)
     sh.uniforms.uSheet = {value: map}; sh.uniforms.uTone = {value: tone}
     sh.vertexShader = 'attribute vec3 faceTo;\nvarying vec3 vSheet;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvSheet = faceTo;')
-    sh.fragmentShader = 'uniform sampler2D uSheet; uniform vec3 uTone; varying vec3 vSheet;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    sh.fragmentShader = 'uniform sampler2D uSheet; uniform vec3 uTone; varying vec3 vSheet; float gSheet = 0.0;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   { vec2 at = (vSheet.xy - vec2(${BOX[0].toFixed(1)}, ${BOX[2].toFixed(1)})) / vec2(${(BOX[1] - BOX[0]).toFixed(1)}, ${(BOX[3] - BOX[2]).toFixed(1)});
     vec4 own = texture2D(uSheet, clamp(at, 0.0, 1.0));
     // round his picture the drawn skin keeps its light and takes his colour: no line where the one ends and the other begins
     diffuseColor.rgb = mix(diffuseColor.rgb, uTone * dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)), .75);
-    diffuseColor.rgb = mix(diffuseColor.rgb, own.rgb * .9, own.a * smoothstep(-2.6, -1.7, vSheet.z)); }`)
+    gSheet = own.a * smoothstep(-2.6, -1.7, vSheet.z);
+    diffuseColor.rgb = mix(diffuseColor.rgb, own.rgb * .9, gSheet); }`)
   }
   m.customProgramCacheKey = () => key + '-sheet'
   const had = m.userData.pictures as (() => THREE.Texture[]) | undefined; m.userData.pictures = () => [...(typeof had === 'function' ? had() : []), map] // the street sends it to the card before he is seen

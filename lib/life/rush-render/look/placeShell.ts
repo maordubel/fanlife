@@ -14,7 +14,7 @@ export const PLACE_WALL = 0.16, PLACE_RISE = 1.4
 /** how deep the kit's windows sit in their wall: the place's own wall stands behind them, never in them */
 const REVEAL = 0.34
 /** the floors of homes and offices over it; a ticket booth, a station and a changing room keep one floor */
-const OVER: Partial<Record<VenuePlan['id'], number>> = {office: 1, media: 1, cafe: 1, business: 2, adult_home: 1, flat_cheap: 2, flat_average: 2, flat_luxury: 3}
+const OVER: Partial<Record<VenuePlan['id'], number>> = {office: 1, media: 1, cafe: 1, business: 2, adult_home: 1, flat_cheap: 2, flat_average: 2, flat_luxury: 3, tattoo: 1}
 
 export function placeShell(p: Pick<VenuePlan, 'id' | 'rooms' | 'dir' | 'y' | 'ceiling'>, ath: boolean): Shell | null {
   const rooms = p.rooms.filter(r => !r.open); if (!rooms.length || p.rooms[0]!.open) return null
