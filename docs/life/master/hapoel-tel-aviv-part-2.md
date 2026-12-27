@@ -11938,6 +11938,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.walk-slower`: “Slower. They can’t keep up”
 - `story.act.cue.walk-stop`: “Red. No drum”
 - `story.act.cue.walk-tap`: “Tap: they walk”
+- `story.act.cue.wind-slide`: “Slide toward Dad”
+- `story.act.cue.wind-stop`: “Rest your finger to stop”
 - `story.act.cue.zine-again`: “Tap the same line again to cut”
 - `story.act.cue.zine-cut`: “Cut [n] · keep the source”
 - `story.act.derby-eve.cut.1`: “They are all asleep”
@@ -11999,6 +12001,15 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.head.table.3.0`: “Frame it!”
 - `story.act.head.table.3.1`: “Eagle eye”
 - `story.act.leave`: “Leave”
+- `story.act.longer-than-you.cut.1`: “The whole street, one way”
+- `story.act.longer-than-you.cut.2`: “Longer than you are”
+- `story.act.longer-than-you.detail`: “Dad holds one end. Slide toward him and you turn, and the scarf goes round you. Come in slowly at the end of it: too fast, and it slips out of his hand.”
+- `story.act.longer-than-you.story.clean`: “Twice round, and it stayed on you.”
+- `story.act.longer-than-you.story.dad`: “He held one end and turned you by the shoulder, twice round.”
+- `story.act.longer-than-you.story.giddy`: “You spun yourself out of it, and he wound you back in, laughing.”
+- `story.act.longer-than-you.title`: “Longer than you”
+- `story.act.longer-than-you.touch`: “Slide toward Dad and spin into the scarf. Rest your finger to stop.”
+- `story.act.longer-than-you.verb`: “Spin”
 - `story.act.march-walk.cut.1`: “One drum”
 - `story.act.march-walk.cut.2`: “One street”
 - `story.act.march-walk.cut.2.dad`: “Everybody is so tall”
@@ -12438,6 +12449,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.wall`: “Into the wall”
 - `story.act3d.call.whole`: “All of it”
 - `story.act3d.call.wind`: “Wind”
+- `story.act3d.call.wind.1`: “Once!”
+- `story.act3d.call.wind.2`: “Twice!”
+- `story.act3d.call.wind.loose`: “Whoa!”
 - `story.act3d.call.with`: “Together!”
 - `story.act3d.call.woke`: “Shhh!”
 - `story.act3d.call.wrongdoor`: “Wrong door”
@@ -12522,6 +12536,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.convoy-ride.market`: “Remember the way he told you”
 - `story.act3d.do.derby-eve`: “Wake the hotel, and be gone”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
+- `story.act3d.do.longer-than-you`: “Spin into Dad’s scarf”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
 - `story.act3d.do.march-walk.dad`: “Clap with the drum”
 - `story.act3d.do.shelter-shift`: “Let the dog choose you”
@@ -12790,6 +12805,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.turn`: “Circle the bolt. Then carry, finger still down”
 - `story.act3d.how.up`: “Slide low to step, touch the pitch to point”
 - `story.act3d.how.wake`: “Let go at three. Then both thumbs”
+- `story.act3d.how.wind`: “Slide toward Dad: you turn. Rest your finger: you stop.”
 - `story.act3d.hush.ans.board.ball`: “Two hands. It’s older than both of us.”
 - `story.act3d.hush.ans.board.gap`: “Go! The noise is on me.”
 - `story.act3d.hush.ans.board.pal`: “Fifth. Fifth on the bench. Come when I’m first.”
@@ -13199,6 +13215,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.score.panes`: “you came”
 - `story.act3d.score.square`: “steps”
 - `story.act3d.score.throng`: “People passed”
+- `story.act3d.score.wind`: “of the scarf round you”
 - `story.act3d.sneak.ctl.go`: “Now”
 - `story.act3d.sneak.ctl.throw`: “Throw”
 - `story.act3d.sneak.ctl.walk`: “Walk”
@@ -13370,6 +13387,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.up.missed`: “Saw [n] of [of]. The big one was behind a head”
 - `story.act3d.stat.wake`: “[n] of [of] windows awake”
 - `story.act3d.stat.wake.caught`: “One minute too long”
+- `story.act3d.stat.wind.clean`: “Twice round in [n] seconds”
+- `story.act3d.stat.wind.slips`: “Times you spun out of it: [n]”
 - `story.act3d.swap.ctl.next`: “Next card”
 - `story.act3d.swap.ctl.offer`: “Offer this one”
 - `story.act3d.swap.goal.answer`: “Put it down”
@@ -13427,6 +13446,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.turn`: “A quarter turn”
 - `story.act3d.tap.up`: “Show it”
 - `story.act3d.tap.wake`: “Let the others do it”
+- `story.act3d.tap.wind`: “Dad turns you by the shoulder”
 - `story.act3d.throng.ctl.go`: “Through”
 - `story.act3d.throng.ctl.left`: “Left”
 - `story.act3d.throng.ctl.right`: “Right”
@@ -13600,6 +13620,21 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.wake.say.count`: “Three exactly. Not before.”
 - `story.act3d.wake.say.granny`: “Louder! My husband is deaf!”
 - `story.act3d.wake.say.head`: “Now count in your head.”
+- `story.act3d.wind.ctl.left`: “Turn left”
+- `story.act3d.wind.ctl.right`: “Turn right”
+- `story.act3d.wind.ctl.stop`: “Stop”
+- `story.act3d.wind.goal.done`: “It’s on!”
+- `story.act3d.wind.goal.wind`: “Twice round”
+- `story.act3d.wind.hint`: “Come in slowly at the end.”
+- `story.act3d.wind.say.long`: “It’s longer than me!”
+- `story.act3d.wind.say.loose`: “Whoa! You’re a spinning top!”
+- `story.act3d.wind.say.more`: “Go on, there’s more of it.”
+- `story.act3d.wind.say.on`: “Twice. Now it’s yours.”
+- `story.act3d.wind.say.once`: “That’s once. And again!”
+- `story.act3d.wind.say.other`: “This way. Toward me!”
+- `story.act3d.wind.say.slow`: “Slowly now, slowly…”
+- `story.act3d.wind.say.street`: “They’re coming out!”
+- `story.act3d.wind.say.turn`: “I’ve got this end. Now spin!”
 
 ### `story.active`
 
@@ -13790,6 +13825,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.leaflet-ledger.left`: “They go to whoever shouts first.”
 - `story.call.act.leaflet-ledger.no`: “Somebody else”
 - `story.call.act.leaflet-ledger.yes`: “Give me the pile”
+- `story.call.act.longer-than-you.ask`: “It’s yours now. Come here, I’ll hold this end.”
+- `story.call.act.longer-than-you.left`: “Dad hangs it back on the peg by the door, low enough for you to reach.”
+- `story.call.act.longer-than-you.no`: “I’m not cold”
+- `story.call.act.longer-than-you.yes`: “Spin me in”
 - `story.call.act.lost-child.ask`: “A small one’s lost his people. Will you help him?”
 - `story.call.act.lost-child.left`: “A steward takes him. You look back twice.”
 - `story.call.act.lost-child.no`: “Ask a steward”

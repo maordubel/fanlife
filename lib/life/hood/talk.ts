@@ -81,7 +81,7 @@ const FEEL: Record<string, Feel> = {
   'hood.say.neighbour.idle': {mood: 'worried', gesture: 'shrug', you: 'warm'},
   'hood.say.neighbour.done': {mood: 'laugh', gesture: 'laugh', you: 'smile'},
   // the story's lines that matter: the scarf goes on at the first noise, the box is handed over
-  'story.s.first-noise.dad': {mood: 'proud', gesture: 'scarfOn', shot: 'close', beat: 'scarf', you: 'surprised'},
+  'story.s.first-noise.dad': {mood: 'proud', gesture: 'shoulder', shot: 'close', you: 'laugh'},
   'story.s.first-noise.mate': {mood: 'smile', gesture: 'give', you: 'smile'},
   'story.s.six-short.shirt': {mood: 'proud', gesture: 'ruffle', shot: 'close', you: 'proud'},
   'story.s.the-way-in.dad': {mood: 'warm', gesture: 'shoulder', you: 'warm'},

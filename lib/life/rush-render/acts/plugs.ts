@@ -15,6 +15,7 @@ import {drawFace} from './face'
 import {drawFlight} from './flight'
 import {drawSquare} from './square'
 import {drawAerial} from './aerial'
+import {drawWind} from './wind'
 
 export type PictureKit = {
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -40,7 +41,7 @@ export type ActPicture = {
   /** the end is far off or he stands on its steps: he is as high as the act says */
   steps?: boolean
 }
-const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, square: drawSquare, aerial: drawAerial}
+const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, square: drawSquare, aerial: drawAerial, wind: drawWind}
 export const isPlug = (k: string): k is PlugKind => k in MAKE
 /**
  * A picture is built the first time its act is asked for, never at the street's opening: together they hold more
