@@ -25,7 +25,7 @@ import {GATE, type GateCall, type GatePhase} from './gate'
 
 export type HeadWho = 'dad' | 'mum' | 'mate' | 'kiosk' | 'neighbour' | 'elder'
 export type CinemaCut =
-  | {id: string; k: 'meet'; who: HeadWho}
+  | {id: string; k: 'meet'; who: string; /** one of the cast book's people: his name and who he is, said once */ name?: string; role?: string}
   | {id: string; k: 'chapter'; n: number; mission: string}
   | {id: string; k: 'act'; family: Family; dir: 'in' | 'out'}
   | {id: string; k: 'vo'; text: string; role: VoiceRole; voice: string | null; quiet?: boolean}
@@ -50,7 +50,8 @@ const hash = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.char
 
 /** the first time a person of the street speaks to him in this life */
 /** (his father and his mother are nobody he meets: they were there first. The rest are met once) */
-export const meetCut = (who: string, met: ReadonlySet<string>): CinemaCut | null =>
+export const meetCut = (who: string, met: ReadonlySet<string>, cast: {name: string; role: string} | null = null): CinemaCut | null =>
+  cast ? (met.has(who) || who === 'rachel' ? null : {id: cid('meet'), k: 'meet', who, ...cast}) :
   (['mate', 'kiosk', 'neighbour', 'elder'] as readonly string[]).includes(who) && !met.has(who) ? {id: cid('meet'), k: 'meet', who: who as HeadWho} : null
 
 /** a spine chapter is taken */

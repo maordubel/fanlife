@@ -355,15 +355,13 @@ function tube(l: Limb, t0: number, t1: number, r: (t: number, a: number) => numb
 }
 /** how wide a short sleeve may be under a long one: from his own shoulder down to his forearm and a little cloth; its flared hem made a balloon over the elbow */
 const slim = (B: Body, l: Limb, t: number) => { const end = B.sleeve, top = l.r(0.2), low = Math.min(top, l.r(Math.min(0.9, end + 0.12)) + 0.014 * B.k); return t < 0.2 ? Infinity : top + (low - top) * clamp((t - 0.2) / (end - 0.2), 0, 1) }
-/** the wide short sleeve of a body, drawn in for the long one that goes over it (`longSleeve` measures the same) */
-export function snug(g: THREE.BufferGeometry, B: Body, space: THREE.Matrix4): THREE.BufferGeometry {
-  const P = g.getAttribute('position').clone() as THREE.BufferAttribute, back = space.clone().invert(), p = V(0, 0, 0), o = V(0, 0, 0), d = V(0, 0, 0)
-  for (let i = 0; i < P.count; i++) {
-    p.fromBufferAttribute(P, i).applyMatrix4(space); const l = B.arms[p.x >= 0 ? 0 : 1]!, L1 = l.b.distanceTo(l.a), L = L1 + l.c.distanceTo(l.b)
-    d.copy(l.c).sub(l.b).normalize(); const low = o.copy(p).sub(l.b).dot(d) > 0; if (!low) d.copy(l.b).sub(l.a).normalize()
-    const from = low ? l.b : l.a, s = o.copy(p).sub(from).dot(d), t = ((low ? L1 : 0) + s) / L; const wide = o.addScaledVector(d, -s).length(), may = slim(B, l, t); if (wide <= may || wide > l.r(t) * 1.4 + 0.02 * B.k) continue
-    p.sub(o).addScaledVector(o, may / wide).applyMatrix4(back); P.setXYZ(i, p.x, p.y, p.z)
-  }
+/** the wide short sleeve of a body, drawn in under the long one that goes over it (`longSleeve`): its edge came through as a torn
+ *  ring at the biceps. `g` is a measured garment (coat.ts aCoat.w, how far down the arm); its points are in the bind pose, so
+ *  they go in along their own normals, never by the arm of the pose he was measured in */
+export function snug(g: THREE.BufferGeometry, B: Body): THREE.BufferGeometry {
+  const P = g.getAttribute('position').clone() as THREE.BufferAttribute, N = g.getAttribute('normal'), at = g.getAttribute('aCoat')
+  if (!N || !at) return g
+  for (let i = 0; i < P.count; i++) { const by = ss(0.1, 0.22, at.getW(i)) * 0.022 * B.k; if (by) P.setXYZ(i, P.getX(i) - N.getX(i) * by, P.getY(i) - N.getY(i) * by, P.getZ(i) - N.getZ(i) * by) }
   g.setAttribute('position', P); return g
 }
 /** the rest of a long sleeve on an arm whose own top stops at the elbow: over his own sleeve, to the wrist, with a cuff */

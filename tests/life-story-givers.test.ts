@@ -33,10 +33,11 @@ describe('who asks', () => {
   }, 120_000)
 
   it('spreads across the cast: top four under 40%, every giver asks at least one', () => {
-    const n = new Map<string, number>()
-    for (const m of MISSIONS) n.set(byOf(m), (n.get(byOf(m)) ?? 0) + 1)
-    const top = [...n.values()].sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0)
-    expect(top / MISSIONS.length).toBeLessThan(0.4)
+    const n = new Map<string, number>(), told = new Map<string, number>()
+    // (the week's standing work is the street's four by trade, a shift is the kiosk man's to give: it is counted apart, 27.12.2026)
+    for (const m of MISSIONS) { n.set(byOf(m), (n.get(byOf(m)) ?? 0) + 1); if (m.kind !== 'standing') told.set(byOf(m), (told.get(byOf(m)) ?? 0) + 1) }
+    const top = [...told.values()].sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0)
+    expect(top / MISSIONS.filter(m => m.kind !== 'standing').length).toBeLessThan(0.4)
     expect(n.size).toBeGreaterThanOrEqual(40)
     for (const g of GIVERS) expect(n.get(g.id) ?? 0, g.id).toBeGreaterThan(0)
     for (const id of n.keys()) expect(giverById(id), id).not.toBeNull()

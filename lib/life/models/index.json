@@ -2623,6 +2623,7 @@
     "lib/life/hood/story/adult.ts",
     "lib/life/hood/story/childhood.ts",
     "lib/life/hood/story/direction.ts",
+    "lib/life/hood/story/director.ts",
     "lib/life/hood/story/feel/session.ts",
     "lib/life/hood/story/feel/voice.ts",
     "lib/life/hood/story/football-first.ts",
