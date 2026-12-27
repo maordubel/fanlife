@@ -13,14 +13,15 @@ import {slateDate} from '@/lib/life/watch/slate'
 import {clubShown, manShown, titleShown} from '@/lib/life/hood/i18n/archive'
 import {screenLang} from '@/lib/life/hood/lang'
 import {played,sayOf,type RumbleRecord} from '@/lib/life/hood/rumbleTable'
+import {managerLine,managerSay,type ManagerRecord} from '@/lib/life/hood/managerTable'
 import {Icon} from './Icons'
 import css from './ClubBreak.module.css'
 
 const title=(k:Round['kind'])=>w('hood.break.title.'+k)
 const verb=(k:string)=>w('hood.break.verb.'+k)
 const date=slateDate
-export type SaveRound=(key:'vote'|'team'|'win'|'rumble'|'quiz'|'paper'|'road',value:string)=>void
-export type Journal={save?:SaveRound;team?:string;vote?:string;paid?:boolean;/** the café's table: the friend across it, the record between you, the year it is */rival?:string;record?:RumbleRecord;year?:number|null}
+export type SaveRound=(key:'vote'|'team'|'win'|'rumble'|'quiz'|'paper'|'road'|'manager',value:string)=>void
+export type Journal={save?:SaveRound;team?:string;vote?:string;paid?:boolean;/** the café's table: the friend across it, the record between you, the year it is */rival?:string;record?:RumbleRecord;/** how his Legends Manager side is doing */manager?:ManagerRecord|null;year?:number|null}
 type Options=Journal & {age?:number;kiosk?:boolean;things?:HoodThings;club:string;year:number|null;mission:string;night:string|null;seed:string;reduced?:boolean}
 export function ClubBreak({things,club,year,mission,night,seed,reduced,age,kiosk,...journal}:Options){
   const [active,set]=useState<Round|null>(null)
@@ -57,10 +58,11 @@ export function RoundDialog({round:r,shelf,name,crest,reduced,back,colour,...jou
     return ()=>{document.removeEventListener('keydown',block,true);d.close()}
   },[])
   return <dialog ref={ref} dir="ltr" data-life="club-break" className={css.game} aria-label={title(r.kind)} onCancel={e=>{e.preventDefault();back()}} onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
-    <section className={css.inner} data-motion={!reduced} data-club={shelf.club} data-mode={r.kind} style={{'--club':colour??'var(--life-scene-brand-default)'} as React.CSSProperties}>
-      {r.kind!=='rumble'&&<header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{clubShown(name)}</small><h2>{title(r.kind)}</h2></div>
+    <section className={css.inner} data-motion={!reduced} data-club={shelf.club} data-mode={r.kind==='manager'?'rumble':r.kind} data-game={r.kind} style={{'--club':colour??'var(--life-scene-brand-default)'} as React.CSSProperties}>
+      {r.kind!=='rumble'&&r.kind!=='manager'&&<header className={css.top}>{crest&&<img src={crest} alt=""/>}<div><small>{clubShown(name)}</small><h2>{title(r.kind)}</h2></div>
         <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}><Icon n="close"/></button></header>}
       {r.kind==='rumble'?<Cafe club={shelf.club} back={back} {...journal}/>:
+      r.kind==='manager'?<Manager club={shelf.club} back={back} {...journal}/>:
       r.kind==='legends'?<Legends men={r.men} {...journal} back={back}/>:
       r.kind==='cow'?<Mystery round={r} back={back}/>:
       r.kind==='vote'?<Vote round={r} {...journal} back={back}/>:
@@ -230,6 +232,34 @@ function Legends({men,team,vote,save,back}:Journal&{men:Man[];back:()=>void}){
       <div className={css.roster}>{candidates.map(m=><button type="button" className="min-h-tap" key={m.id} onClick={()=>put(slot,m)}>{m.name===vote?'★ ':''}{manShown(m.name)}<small>{m.from}</small></button>)}{!candidates.length&&<p>{w('hood.break.xi.none')}</p>}</div>
     </>}
   </>
+}
+/** the site's own Legends Manager on the counter (managerTable.ts): its save is its own, the café keeps one line of it */
+function Manager({club,save,manager=null,back}:Journal&{club:string;back:()=>void}){
+  const frame=useRef<HTMLIFrameElement>(null)
+  const [ticket]=useState(()=>crypto.getRandomValues(new Uint32Array(3)).join('-'))
+  const [dealt,deal]=useState(false)
+  const keep=useRef(save);keep.current=save
+  const last=useRef('')
+  useEffect(()=>{
+    const hear=(e:MessageEvent)=>{
+      if(e.origin!==location.origin||!frame.current||e.source!==frame.current.contentWindow)return
+      if(e.data?.type!=='life:manager'||e.data.ticket!==ticket||e.data.club!==club)return
+      const line=managerLine(e.data)
+      if(line&&line!==last.current){last.current=line;keep.current?.('manager',line)}
+    }
+    window.addEventListener('message',hear)
+    return ()=>window.removeEventListener('message',hear)
+  },[ticket,club])
+  // what he says is said as they sit down: a result is never told over the match that is being watched
+  const [said]=useState(()=>managerSay(manager))
+  const path='/all-football/legends/life?club='+encodeURIComponent(club)+'&lang='+screenLang()
+  return <><header className={css.slate} data-life="cafe-manager">
+      <h2>{title('manager')}</h2>
+      <button type="button" className="min-h-tap" aria-label={w('hood.break.close')} onClick={back}><Icon n="close"/></button>
+      <p className={css.word}>{w(said)}</p>
+    </header>
+    {!dealt&&<p className={css.dealing} role="status">{w('hood.break.manager.opening')}</p>}
+    <iframe onLoad={()=>deal(true)} data-dealt={dealt} title={title('manager')} className={css.rumble} ref={frame} name={'life-cafe-'+ticket} src={path}/></>
 }
 function Cafe({club,paid,save,rival,record,year,back}:Journal&{club:string;back:()=>void}){
   const frame=useRef<HTMLIFrameElement>(null)

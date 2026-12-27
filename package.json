@@ -83,6 +83,7 @@
     "rumble:names": "node --require ./scripts/master/server-only.cjs --import tsx scripts/rumble/build-names-en.ts",
     "rumble:positions": "NODE_USE_ENV_PROXY=1 node scripts/rumble/fill-positions.mjs",
     "legends:lab": "node --require ./scripts/master/server-only.cjs --import tsx scripts/legends/lab.ts",
+    "legends:ready": "node --require ./scripts/master/server-only.cjs --import tsx scripts/legends/ready.ts",
     "qa:full": "node scripts/qa/full-audit.mjs",
     "life:playtest": "node scripts/qa/life-playtest.mjs",
     "people:build": "node --require ./scripts/master/server-only.cjs --import tsx scripts/people/build.ts",

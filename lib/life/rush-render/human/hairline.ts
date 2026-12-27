@@ -107,7 +107,9 @@ export function paintCrop(m: THREE.MeshStandardMaterial, c: Crop): void {
   diffuseColor.rgb = mix(diffuseColor.rgb, uCrop * 1.4, .6 * uDeep * jaw * (1.0 - crop));`)
       .replace('float lifeClose = ', 'float lifeClose = (1.0 - crop) * ') // the folds of the skin are not read off the hair (it came out in stripes)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= (1.0 - crop) * (1.0 - .8 * uDeep * jaw);')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = mix(roughnessFactor, .86, crop);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = mix(roughnessFactor, .95, crop);')
+      // short hair swallows the sky: a polished scalp stood grey between the curls
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n\tmaterial.specularColor *= 1.0 - .85 * crop; material.specularF90 *= 1.0 - .85 * crop;')
   }
   m.customProgramCacheKey = () => key + '-crop'
   m.needsUpdate = true

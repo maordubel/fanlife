@@ -1,3 +1,4 @@
+import {MANAGER_FROM} from './managerTable'
 import {slipOf, type SlipQuestion} from './slip'
 import type {HoodThings, KitThing} from './things'
 import type {ReplayAction} from '@/lib/game/replay/vocab'
@@ -14,8 +15,8 @@ export type Ballot={id:string;prompt:string}
 /** the nights the club played abroad, for the café's board of the roads (lib/clubs/life/roads.ts) */
 export type Road = {id: string; y: number; vs: string; city: string; lat: number; lng: number; /** both names as a Hebrew reader knows them, when the record has them */ h?: readonly [vs: string, city: string]}
 export type RoadBook = {from: {lat: number; lng: number}; list: Road[]}
-export type Shelf = {roads?:RoadBook|null;men:Man[];polls:Ballot[];legends:boolean;rumble:boolean;/** the first year the café's table can be dealt from men who had arrived */rumbleFrom?:number|null;shirts:boolean;lineups:Sheet[]; club:string; version:string; clips:Clip[]; kits:boolean; quiz:boolean}
-export type Round = {kind:'legends';men:Man[]}|{kind:'cow';men:Man[];target:Man}|{kind:'vote';men:Man[];poll:Ballot}|{kind:'shirt';shirt:KitThing;q:SlipQuestion}|{kind:'rumble'}|{kind:'xi'; sheet:Sheet}|{kind:'goal'; clip:Clip}|{kind:'pairs'; shirts:KitThing[]}|{kind:'quiz'; q:SlipQuestion}
+export type Shelf = {roads?:RoadBook|null;men:Man[];polls:Ballot[];legends:boolean;/** Legends Manager is open (managerTable.ts) */manager?:boolean;rumble:boolean;/** the first year the café's table can be dealt from men who had arrived */rumbleFrom?:number|null;shirts:boolean;lineups:Sheet[]; club:string; version:string; clips:Clip[]; kits:boolean; quiz:boolean}
+export type Round = {kind:'legends';men:Man[]}|{kind:'manager'}|{kind:'cow';men:Man[];target:Man}|{kind:'vote';men:Man[];poll:Ballot}|{kind:'shirt';shirt:KitThing;q:SlipQuestion}|{kind:'rumble'}|{kind:'xi'; sheet:Sheet}|{kind:'goal'; clip:Clip}|{kind:'pairs'; shirts:KitThing[]}|{kind:'quiz'; q:SlipQuestion}
 /** the café's table is his from the year a whole one can be dealt without a man from the future */
 export const tableOpen=(shelf:Pick<Shelf,'rumble'|'rumbleFrom'>|null|undefined,year:number|null):boolean=>!!shelf?.rumble&&(year==null||shelf.rumbleFrom===undefined||(shelf.rumbleFrom!==null&&year>=shelf.rumbleFrom))
 export const validPick=(zone:unknown,finish:unknown)=>typeof zone==='string'&&isZone(zone)&&(finish==='shot'||finish==='header')
@@ -53,7 +54,7 @@ export function fillTeam(men:Man[],picks:(Man|undefined)[]=[]):Man[]|null{
 }
 type Kind=Round['kind']
 /** Only on the way out. Leave bereavement, family choices, films and the last walk uninterrupted. */
-const chapters:Record<Kind,string>={
+const chapters:Record<Exclude<Kind,'manager'>,string>={
   goal:'local-oly local-pao open-wall f05-after f25-ordinary f28-their-first monday-colours the-wall m02-left-foot m07-chalk m08-dust-pitch bio-yard cup-the-final player-live pitch-with-them train-debut',
   pairs:'local-stp f06-envelope f08-table missing-square the-box m04-last-square kit-albums kit-bag hall-small-to-sew',
   shirt:'f02-colour f03-window f19-shelf the-window m18-loupe kit-practice-shirt kit-wear-it sponsor-patch intl-scarf home-red-wall',
@@ -64,7 +65,7 @@ const chapters:Record<Kind,string>={
   rumble:'f13-wage bio-kiosk m15-espresso street-shutters the-shop',
   legends:'f29-open-page f31-chosen handed-on who-holds-the-tickets'
 }
-export const chapterKind=(id:string)=>(Object.keys(chapters) as Kind[]).find(k=>chapters[k].split(' ').includes(id))
+export const chapterKind=(id:string)=>(Object.keys(chapters) as (keyof typeof chapters)[]).find(k=>chapters[k].split(' ').includes(id))
 export function rounds(things:HoodThings|undefined,club:string,year:number|null,mission:string,night:string|null,seed:string,age=0):Round[]{
   const shelf=things?.shelf
   if(!things||!shelf||club!==shelf.club)return []
@@ -113,6 +114,7 @@ export function rounds(things:HoodThings|undefined,club:string,year:number|null,
   }
   if(shelf.legends&&age>=54&&fillTeam(men))out.push({kind:'legends',men})
   if(tableOpen(shelf,year)&&(cupboard||preferred==='rumble'))out.push({kind:'rumble'})
+  if(shelf.manager&&cupboard&&age>=MANAGER_FROM)out.push({kind:'manager'})
   if(cupboard)return out
   // Prefer an actual moment from that night over a loose association, except for the closing XI.
   const order:Kind[]=preferred==='legends'?['legends','vote']:exact.length?['goal']:preferred?[preferred]:[]

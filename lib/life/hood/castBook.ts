@@ -242,7 +242,7 @@ export const CAST_BOOK: readonly CastEntry[] = [
     picks: [k('ask-her', 'hold', 'Ask how she’s getting home', 'She stops. “Nobody asks that.” She chooses to stay, and it’s her choice.', 'She asks you for a lift, plainly.', 2, 2),
       k('help', 'give', 'Help her sort the lifts', 'Faster with two. She still gets home last.', 'She hands you half the list.', 1, 1),
       k('praise', 'dial', 'Tell her she’s amazing', 'She smiles the way you smile at a stranger.', 'She waves, busy.', -1, 0)]},
-  {id: 'metuki', name: 'Metuki', role: 'the one with the list', sex: 'm', kind: 'fiction', off: 6, from: 22, to: 48, at: 'station', motion: 'read', look: L(S3, GR, WH, SL, {beard: true}),
+  {id: 'metuki', name: 'Metuki', role: 'the one with the list', sex: 'm', kind: 'fiction', off: 6, from: 22, to: 48, at: 'station', motion: 'read', look: L(S3, BR, WH, SL),
     want: 'For the list to serve the people in it.', hands: 'Folds the page in seating order.', warms: 'Being reassured.', cools: 'Feeling guilty when someone comes home alone.',
     see: 'Metuki, the list in seating order', title: 'So who’s missing?', say: '“Everyone’s here. So who’s missing?” He has read the whole list aloud. One seat is empty: he forgot to write himself.',
     picks: [k('check', 'paper', 'Write him in', 'You write his name at the bottom, in pen. He reads it twice, and hands you the list.', 'He hands you the list to hold.', 2, 2),
@@ -458,3 +458,4 @@ export function castBookWords(): Record<string, string> {
   return out
 }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+

@@ -107,6 +107,18 @@ vec3 coTop(vec4 c, float cut, float neck) {
   else if (cut < 15.5) { float sh = max(sleeve, coStep(0., .035 + ax * .42 - t)); o = mix(A, B, sh * step(.001, distance(A, B))); o = mix(o, A, max(cuff, coLine(t - .0, .012))); seam = coLine(sh - .5, .2) * .25; }
   else if (cut < 16.5) { float bibx = coStep(0., .148 - ax + smoothstep(.12, .0, t) * -.03), w = (1. - sleeve) * bibx * coStep(.05, y); w *= 1. - mid * coStep(0., .12 - t - ax * 1.6); o = mix(A, B, w); float ed = w * (coLine(.148 - ax, .009) + coLine(y - .055, .007)); o = mix(o, C, clamp(ed, 0., 1.)); vec2 b = vec2(x, t - (front > .5 ? .24 : .26)); float r = length(b); o = mix(o, C, w * coLine(r - .062, .006)); o = mix(o, C, w * coLine(b.y - .02, .006) * step(abs(b.x), .042)); o = mix(o, C, w * coLine(b.y + .012, .012) * step(abs(b.x), .042)); }
   else if (cut < 17.5) { float g = .5 + .5 * sin(y * 37. + x * 19.) * sin(x * 31. - y * 11.); o = A * (.94 + .12 * g); vec2 b = vec2(x, t - .225); float r = length(b); float pr = mid * (coLine(r - .066, .008) + (1. - coStep(.044, r)) * step(.35, coHash(floor(b * 90.)).x)); o = mix(o, B, clamp(pr, 0., 1.) * .72); }
+  else if (cut > 21.5) {                                 // a zipped tracksuit of the old kind: the shoulders of the second colour, a band of the third on the arm, the body of the first
+    float ed = sleeve > .5 ? s - .4 : t - .135 - ax * .1, yk = 1. - coStep(0., ed); o = mix(A, B, yk); o = mix(o, C, sleeve > .5 ? coBars(0., 1., 0.) * step(0., ed) * step(ed, .1) : coLine(ed - .008, .016) * step(ax, .168));
+    seam = mid * coLine(x, .0055) + max(rib, cuff) * coBars(sleeve > .5 ? c.z : x, .011, .005) * .6 + (1. - sleeve) * coLine(ax - .163, .002) * step(t, .2); hi = mid * coLine(x, .0016) * 1.4; seam += (1. - sleeve) * front * coLine(ax - .09 - (y - .12) * .4, .0024) * step(abs(y - .12), .06); }
+  else if (cut > 18.5) {                                 // worn open over a tee: a shirt or a track jacket (its sleeves are its own), a gilet (the tee's arms); a third colour is a band round the hem
+    float gil = step(19.5, cut) * step(cut, 20.5), gap = ax - (.034 + .024 * step(20.5, cut) + .022 * smoothstep(.0, .5, t) + .05 * smoothstep(.17, 0., t)), shut = gil * step(.001, distance(C, B)) * (1. - vee), on1 = max(shut, 1. - front * (1. - coStep(0., gap))), arm = gil * max(sleeve, coStep(.0, ax - .163 - smoothstep(.17, .25, t) * .2));
+    float w = mix(on1, 1., sleeve) * (1. - arm); o = mix(B, A, w); o = mix(o, C, w * (1. - sleeve) * step(.001, distance(C, B)) * (coLine(y - .09, .017) + coLine(y - .2, .017)));
+    seam = w * (1. - sleeve) * front * coLine(gap - .012, .0016) + cuff * .25 * (1. - gil) + gil * (1. - sleeve) * coLine(ax - .163, .002) * step(t, .2); float px = ax - .105; seam += w * front * (1. - sleeve) * step(abs(px), .04) * (coLine(y - .19, .002) + gil * coLine(t - .15, .002)) * .8;
+    if (cut > 20.5) {                                    // a leather jacket: a belted hem, the creases of a worn hide (its fronts, lapels and collar are cloth of their own: outfit.ts openJacket)
+      float worn = coHash(floor(vec2(x * 160., y * 150.))).x, crease = .5 + .5 * sin(y * 71. + sin(x * 23.) * 3.4 + sin(y * 19.) * 2.);
+      o = mix(o, o * (.86 + .2 * crease + .08 * worn), w);
+      seam += w * (1. - sleeve) * (coLine(y - .045, .0024) + coLine(ax - .163, .002) * step(t, .2)) + w * sleeve * coLine(s - .2, .003); }
+    o *= 1. - .3 * front * (1. - sleeve) * (1. - w) * (1. - coStep(.0, -gap - .014)) * (1. - arm); }
   else {                                                 // a basketball vest over a tee: cut-away arms, a scooped neck, two pipings, the number
     float hole = ax - .148 - smoothstep(.2, .3, t) * .045 + smoothstep(.1, .0, t) * .02, scoop = t - (front > .5 ? .105 : .045) + ax * ax * 6.;
     float vst = (1. - sleeve) * (1. - coStep(0., hole)) * coStep(0., scoop); o = mix(C, A, vst);
@@ -168,6 +180,7 @@ export function coat(m: THREE.MeshStandardMaterial, c: Cut): void {
     sh.vertexShader = 'attribute vec4 aCoat; varying vec4 vCoat; uniform vec3 coG;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vCoat = aCoat;')
       .replace('#include <project_vertex>', `#include <project_vertex>
       { float give = coG.y > .5 ? smoothstep(coG.x - .2, coG.x - .1, aCoat.y) : coG.y < -.5 ? 1. - smoothstep(coG.x, coG.x + .03, aCoat.y) : 0.;
+        if (coG.x > 50.) give *= 1. - step(0., aCoat.z) * (1. - smoothstep(.09, .13, abs(aCoat.x))); // (at his open collar it lies on the skin)
         if (give > 0.) { vec4 far = projectionMatrix * vec4(mvPosition.xyz * (1. + coG.z * give / max(.3, length(mvPosition.xyz))), 1.); gl_Position.z = far.z / far.w * gl_Position.w; } }`)
     sh.fragmentShader = (print ? '#define CO_PRINT\n' : '') + HEAD + sh.fragmentShader
       .replace('#include <map_fragment>', `#ifdef USE_MAP

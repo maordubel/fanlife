@@ -45,7 +45,7 @@ const NO_ROOM = new Set([3182285710])
 /** Smolenskin, 84 m of side street in the north: the plot of Tel Aviv's hall */
 const HALL_STREET = 35193674
 
-export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury' | 'hall'
+export type RoomId = 'home' | 'kiosk' | 'corner' | 'school' | 'pitch' | 'ground' | 'cafe' | 'club-store' | 'fanlife-store' | 'ticket' | 'station' | 'workshop' | 'park' | 'training' | 'office' | 'media' | 'business' | 'bus' | 'adult-home' | 'flat-cheap' | 'flat-average' | 'flat-luxury' | 'hall' | 'tattoo'
 export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: number | null; name: string | null
   /** the place itself (a shop's point, a school's middle) */ at: V
   /** where its door meets the street: on the pavement edge of the nearest street */ door: V
@@ -492,6 +492,8 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
   put('flat-average', null, along(0.25, -110))
   const tall = buildings.filter(b => b.kind === 'flat' && !usedB.has(b.id)).sort((a, b) => b.levels - a.levels)[0]
   put('flat-luxury', null, tall ? centroid(tall.p) : along(0.6, 120))
+  // the tattoo artist (hood/ink.ts): a small front on a side street, halfway to the ground
+  put('tattoo', null, along(0.5, 45), st => st.cls === 'residential')
   // the corner where the mate waits: the real crossing nearest a third of the way (a traffic light if there is one)
   const corner = rooms.find(r => r.id === 'corner')!
   const sig = signals.reduce<V | null>((b, q) => !b || dist(q, along(0.3)) < dist(b, along(0.3)) ? q : b, null)

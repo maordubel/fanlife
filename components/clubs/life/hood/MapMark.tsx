@@ -20,6 +20,7 @@ const field = <><path d="M3 27 11 12h18l8 15z" fill={v('pitch')} /><path d="M8.3
 const ART: Record<string, (club: string) => ReactElement> = {
   home: () => house, 'adult-home': () => <>{house}<circle cx="31" cy="28" r="4.5" fill={v('tree')} /></>,
   'flat-cheap': () => block(16, 20, 'wall-warm', 2, 3), 'flat-average': () => block(20, 22, 'wall', 3, 3), 'flat-luxury': () => <>{block(13, 27, 'glass', 2, 4)}<path d="M8 33h26" /></>,
+  tattoo: c => <><rect x="8" y="9" width="24" height="24" rx="2" fill={v('dark')} /><path d="M20 14c-3-3.5-8-1.5-7.5 3 .4 3.5 5 6 7.5 9 2.5-3 7.100-5.5 7.5-9 .5-4.5-4.5-6.5-7.5-3z" fill={c} /></>,
   kiosk: c => <><rect x="9" y="15" width="22" height="18" fill={v('wall-warm')} /><rect x="12" y="19" width="16" height="7" fill={v('window')} /><rect x="10" y="26" width="20" height="2.6" fill={v('trunk')} />{awning(c, v('lane'))}</>,
   cafe: c => <><rect x="8" y="14" width="24" height="19" fill={v('wall')} /><rect x="11" y="19" width="9" height="9" fill={v('window')} /><rect x="23" y="19" width="6" height="14" fill={v('trunk')} />{awning(v('tree'), v('lane'))}<path d="M9 29h9M13.5 29v4" /><circle cx="13.5" cy="27" r="1.8" fill={c} /></>,
   corner: () => <><path d="M12 33V9M12 9c8-3 14 0 15 4" fill="none" strokeWidth={2.4} /><path d="M23 13h8l-1.5 3h-5z" fill={v('lit')} /><path d="M24 17h6l3 12H21z" fill={v('lit')} opacity=".5" stroke="none" /><path d="M7 33h26" /></>,

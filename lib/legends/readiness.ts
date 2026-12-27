@@ -11,7 +11,7 @@ import type {Card} from './types'
  * and says where.
  */
 export type ClubReadiness={club:string;name:string;verdict:'READY'|'NOT_READY';men:number;byPos:Record<QuotaPos,number>;tiers:Record<QuotaPos,{premium:number;mid:number;budget:number}>;excluded:Eligibility['excluded'];drafts:number;deadEnds:number;reasons:string[]}
-export function readiness(club:string,name:string,e:Eligibility,runs=24):ClubReadiness{
+export function readiness(club:string,name:string,e:Eligibility,runs=24,/** these very cards passed the whole check when it was baked (`ready.json`): only the drafts are skipped */proven=false):ClubReadiness{
  const cards=e.cards,byPos={GK:0,DF:0,MF:0,FW:0} as Record<QuotaPos,number>,tiers={} as ClubReadiness['tiers']
  for(const p of QUOTA_POS){const g=cards.filter(c=>c.pos===p);byPos[p]=g.length;tiers[p]={premium:g.filter(c=>c.price>=4).length,mid:g.filter(c=>c.price>=2&&c.price<=4).length,budget:g.filter(c=>c.price<=2).length}}
  const reasons:string[]=[]
@@ -21,7 +21,8 @@ export function readiness(club:string,name:string,e:Eligibility,runs=24):ClubRea
   if(!tiers[p].budget)reasons.push(`No budget (€1–2M) ${p} on the price list.`)
  }
  let deadEnds=0,drafts=0
- if(!reasons.length){
+ if(!reasons.length&&proven)drafts=runs
+ else if(!reasons.length){
   const styles=['value','random','premium','budget'] as const
   for(let i=0;i<runs;i++){const r=botDraft(cards,hash(`${club}:ready:${i}`),styles[i%4],true);drafts++;if(r.error){deadEnds++;if(reasons.length<3)reasons.push(`A ${styles[i%4]} draft ends: ${r.error}`)}}
  }

@@ -124,7 +124,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   add('fanlife-store', hood.shops?.fanlife.door, doorOf('fanlife-store'), 'fanlife-store')
   if (hood.hall) add('hall', hood.hall.door, doorOf('hall'), 'hall')
   for (const [id, vp] of Object.entries(hood.venues ?? {})) {
-    const real: RoomId | null = id === 'park' ? 'park' : id === 'cafe' ? 'cafe' : id === 'workshop' ? 'workshop' : id === 'ticket' ? 'ticket' : id === 'office' ? 'office' : id === 'media' ? 'media' : id === 'station' ? 'station' : id === 'business' ? 'business' : id === 'training' ? 'training' : id === 'adult_home' ? 'adult-home' : id === 'flat_cheap' ? 'flat-cheap' : id === 'flat_average' ? 'flat-average' : id === 'flat_luxury' ? 'flat-luxury' : null
+    const real: RoomId | null = id === 'park' ? 'park' : id === 'cafe' ? 'cafe' : id === 'workshop' ? 'workshop' : id === 'ticket' ? 'ticket' : id === 'office' ? 'office' : id === 'media' ? 'media' : id === 'station' ? 'station' : id === 'business' ? 'business' : id === 'training' ? 'training' : id === 'adult_home' ? 'adult-home' : id === 'flat_cheap' ? 'flat-cheap' : id === 'flat_average' ? 'flat-average' : id === 'flat_luxury' ? 'flat-luxury' : id === 'tattoo' ? 'tattoo' : null
     if (vp && real) add(id, vp.door, doorOf(real), real)
   }
   const gateZ0 = hood.stand ? hood.stand.wallZ + 4 : base.goal.z
@@ -380,7 +380,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   }
   // whoever was moved is a new body: the yard's children are read again from the people who really stand in this city
   // (they were kept as copies: drawn twice, and the ones on the pavement never went home)
-  if (city.hood) city.hood = {...city.hood, yardKids: city.standers.filter(k => k.crew === 'yard'), crews: city.standers.filter(k => k.crew)}
+  if (city.hood) city.hood = {...city.hood, yardKids: city.standers.filter(k => k.crew === 'yard'), crews: city.standers.filter(k => k.crew), /* where they stand in this city, not on the street it was laid from */ bodies: city.standers.filter(k => k.cast)}
   // and whoever walks does it on the clear part of his line: not through a wall, a fence or a parked thing, not once
   // (owner, 26.12.2026: "figures pass through walls and fences")
   if (pilot) { const clear = new Map<Lane, Lane | null>()

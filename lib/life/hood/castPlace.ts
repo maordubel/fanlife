@@ -9,7 +9,7 @@ import type {CastEntry, CastMotion, CastPlace} from './castBook'
 import type {Rect} from './places/lens'
 
 export type CastSpot = {id: string; x: number; z: number; face: number; work: {x: number; z: number; y: number; kind: CastMotion} | null}
-type Obstacle = {x0: number; x1: number; z0: number; z1: number}
+type Obstacle = {x0: number; x1: number; z0: number; z1: number; /** how high it is over the floor */ h?: number}
 export type CastAreas = {
   /** a floor height per place (the pavement slab, a venue's floor) */
   y: Partial<Record<CastPlace, number>>
@@ -21,11 +21,20 @@ export type CastAreas = {
   keepOut: readonly {x: number; z: number; r: number}[]
 }
 
-/** how high his hands work, by what they are doing (above the floor) */
-const HAND: Record<CastMotion, number> = {fold: 0.9, count: 0.95, write: 0.9, tune: 1.0, peel: 1.0, read: 1.15, phone: 1.5, camera: 1.45, drum: 0.7, wait: 1.0}
+/** what is done on a table. The rest needs a thing in the hand, and his hands are empty (rule life-drive-sheets-bind, point 7) */
+const ON_TABLE: ReadonlySet<CastMotion> = new Set(['fold', 'count', 'write', 'peel'])
 const REACH = 0.45, GAP = 1.05, EDGE = 0.5
 
 const inside = (q: Obstacle, x: number, z: number, m = 0) => x > q.x0 - m && x < q.x1 + m && z > q.z0 - m && z < q.z1 + m
+/** the table he stands at and faces, square to its side: his hands come down on its top */
+function tableAt(solid: readonly Obstacle[], x: number, z: number): {face: number; x: number; z: number; h: number} | null {
+  for (const o of solid) {
+    if (!o.h || o.h < 0.68 || o.h > 1.02 || Math.min(o.x1 - o.x0, o.z1 - o.z0) < 0.45) continue
+    for (const face of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) { const p = {x: x + Math.sin(face) * REACH, z: z + Math.cos(face) * REACH}, side = {x: Math.cos(face) * 0.2, z: -Math.sin(face) * 0.2}
+      if (inside(o, p.x + side.x, p.z + side.z, 0.04) && inside(o, p.x - side.x, p.z - side.z, 0.04)) return {face, ...p, h: o.h} }
+  }
+  return null
+}
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h }
 
 /** the candidate points of a zone: a lattice inside its rectangles, off its edges, deterministic */
@@ -45,11 +54,12 @@ export function castSpots(cast: readonly CastEntry[], a: CastAreas): CastSpot[] 
     // of the way in, and of everybody. A full room (its furniture stands since 23.12.2026) shares a corner between people of
     // different decades first, then lets them stand a little closer; nobody of the book is left out of his place
     let spot: {x: number; z: number} | null = null
-    for (const pass of [{step: 0.4, near: 1, shared: false}, {step: 0.2, near: 0.8, shared: false}, {step: 0.4, near: 1, shared: true}, {step: 0.2, near: 0.7, shared: true}]) {
+    for (const pass of [...(ON_TABLE.has(c.motion) ? [{step: 0.1, near: 1, shared: false, table: true}] : []), {step: 0.4, near: 1, shared: false}, {step: 0.2, near: 0.8, shared: false}, {step: 0.4, near: 1, shared: true}, {step: 0.2, near: 0.7, shared: true}]) {
       const pts = lattice(zone, pass.step); if (!pts.length) continue
       const start = hash(c.id) % pts.length
       for (let i = 0; i < pts.length && !spot; i++) {
         const p = pts[(start + i * 7) % pts.length]!
+        if ('table' in pass && !tableAt(a.solid, p.x, p.z)) continue
         if (a.solid.some(o => inside(o, p.x, p.z, 0.38 * pass.near))) continue
         if (a.keepOut.some(k => Math.hypot(k.x - p.x, k.z - p.z) < k.r * pass.near)) continue
         if (taken.some(t => (!pass.shared || (t.from <= c.to && c.from <= t.to)) && Math.hypot(t.x - p.x, t.z - p.z) < GAP * pass.near)) continue
@@ -63,9 +73,10 @@ export function castSpots(cast: readonly CastEntry[], a: CastAreas): CastSpot[] 
     const near = a.solid.filter(o => Math.hypot((o.x0 + o.x1) / 2 - spot!.x, (o.z0 + o.z1) / 2 - spot!.z) < 2.2)
       .sort((p, q) => Math.hypot((p.x0 + p.x1) / 2 - spot!.x, (p.z0 + p.z1) / 2 - spot!.z) - Math.hypot((q.x0 + q.x1) / 2 - spot!.x, (q.z0 + q.z1) / 2 - spot!.z))[0]
     const z0 = zone[0]!, tx = near ? (near.x0 + near.x1) / 2 : (z0.x0 + z0.x1) / 2, tz = near ? (near.z0 + near.z1) / 2 : (z0.z0 + z0.z1) / 2
-    const face = Math.atan2(tx - spot.x, tz - spot.z)
-    const y = a.y[c.at] ?? 0
-    const work = c.motion === 'wait' ? null : {x: spot.x + Math.sin(face) * REACH, z: spot.z + Math.cos(face) * REACH, y: y + HAND[c.motion], kind: c.motion}
+    // his hands work only on a table that stands there: a hand that writes in the air is a fault. Without one they are empty, as on his sheet (streetWear.ts → emptyHands)
+    const table = ON_TABLE.has(c.motion) ? tableAt(a.solid, spot.x, spot.z) : null
+    const face = table?.face ?? Math.atan2(tx - spot.x, tz - spot.z)
+    const work = table && {x: table.x, z: table.z, y: (a.y[c.at] ?? 0) + table.h + 0.04, kind: c.motion}
     out.push({id: c.id, x: spot.x, z: spot.z, face, work})
   }
   return out
