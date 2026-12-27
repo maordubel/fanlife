@@ -112,7 +112,9 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     // a goal and the kick-off wait for a game he is in; no kick-off in a morning; no second film at the barrier
     expect(host).toMatch(/fno % 10 === 0 && scr === 'playing' && !actOpen\.current [^\n]*Lv\.sent </)
     expect(host).toMatch(/!actOpen\.current && \(groundFull\(\{matchday: true, clock: clockRef\.current\}\) \|\| clockRef\.current % 1440 >= GATES_FILL && !!tonight\(\)\) && atBarrier/)
-    expect(host).toMatch(/filmEnd\.current >= BRIDGE_GAP\) playFilm\('kick-off', null\)/)
+    // (on a chapter's own night the gate and the kick-off are one evening: between them he stands there nine seconds of play, rule life-football-is-the-spine)
+    expect(host).toMatch(/filmEnd\.current >= BRIDGE_GAP \|\| gateAt\.current !== null\) playFilm\('kick-off', null, holdRef\.current\)/)
+    expect(host).toMatch(/const gateFresh = \(\) => gateAt\.current !== null && \(runRef\.current\?\.sim\.t \?\? 0\) - gateAt\.current < 9/)
     // the film of a night wears what he wears in the street
     expect(host).toMatch(/mine = wearRefK\.current, on = wearRef\.current \|\| mine\?\.outfit\?\.parts\?\.top \? mine : null/)
     // the new age and the film that turns it are written in one save
