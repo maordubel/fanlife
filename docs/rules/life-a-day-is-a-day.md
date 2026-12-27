@@ -11,3 +11,7 @@
 7. **He can always go on.** The turn is skippable and lands on the same hour. With reduced motion it is held pictures. A save keeps the hour and the last morning he has seen (`day:seen`), so a reload never plays a night twice.
 
 Amends `life-day-and-weight` (the hour after a yes) and `life-bridges` (the morning films run the night when a night has gone by). Held by `tests/life-day-is-a-day.test.ts`.
+
+## One matchday is one day (owner, 27.12.2026)
+
+"The football moments are hardly felt in our story, and they are what matters most." Measured on the walked life: the turnstile, the green, the kick-off, the goal, the whistle and the way out were seven errands on seven days, each with a walk from home and back. The moments of one matchday are lived on one day (`director.ts → sameMatchday`): the day does not move on while the next moment of it is still ahead of this hour.
