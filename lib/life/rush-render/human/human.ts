@@ -49,6 +49,14 @@ import {drape, frontOf, lieOn} from './scarfLie'
 import {CLIP_HOLD, flatHand, handInHand, lapAim, onSkirt} from './settle'
 import {cropOf, cropped, paintCrop, underOf} from './hairline'
 import {faceOf, paintFace, toneSkin} from './faces'
+const CAST_FRAME:Record<string,[number,number]>={
+ 'fan-azoulay':[1.105,1.165],shachor:[1.22,1.3],nico:[1.16,1.16],asaf:[1.13,1.09],
+ 'crowd-aliza':[1.12,1.17],'crowd-dudu':[1.16,1.21],'crowd-noam':[1.11,1.19],
+ metuki:[1.07,1.1],'gur-katamin':[1.065,1.09],liron:[.91,.935],melamed:[.89,.9],
+ soko:[.87,.91],dor:[.92,.91],veteran:[.91,.95], 'fan-erez-haifa':[.9,.94],
+ 'crowd-lior':[.89,.92],'neta-katamin':[.9,.93], 'crowd-inbal':[1.04,1.03],
+}
+import {shadeBeard} from './shadeBeard'
 import {beardFor, groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from './groom'
 import {makeSwing, swing, type Swing} from './hairSwing'
 import {newStance, stand, type Stance, seatFeet} from './stance'
@@ -63,6 +71,7 @@ export type HumanOptions = {
   /** 0 the player, 1 somebody with a name, 2 the street, 3 a face in the crowd */
   rank?: number
   /** what a named person is known to wear; the street's people are varied by the troupe instead (no twins) */
+  sceneAccessories?: boolean
   wear?: {cap?: boolean; beanie?: boolean; beard?: boolean; glasses?: boolean; /** square frames instead of round */ square?: boolean; moustache?: boolean; /** the body's second haircut */ hair2?: boolean}
   /** at work at a gate: the steward's bib over his top, his cap on his head */
   steward?: boolean
@@ -429,6 +438,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
   const seen = new Map<string, number>()
   function wearOf(h: Human, a: CharAsset): Set<string> {
     const out = wearAll(h, a), y = x.year?.() ?? null
+    if(h.o.face && !h.o.sceneAccessories)for(const item of [...out])if(/^Acc_(glasses|cap|beanie|apron|backpack)/.test(item))out.delete(item)
     if(a.id==='look-hta-neighbour')out.delete('Acc_glasses_round')
     // an outfit says what is on his head; his own face (moustache, beard, glasses) stays his
     if (h.o.outfit) { for (const w of [...out]) if ((h.o.outfit.only ? h.o.outfit.hat && /^Acc_(cap|beanie)/.test(w) : /^Acc_(cap|beanie|backpack|apron)/.test(w))) out.delete(w) }
@@ -511,15 +521,18 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         let soft = mats.get('wisps|' + groom.colour); if (!soft) { soft = hairMaterial(groom.colour, true); mats.set('wisps|' + groom.colour, soft) }
         const own3 = hairBones(w.head); h.hair = {bone: own3.swing, s: makeSwing()}
         for (const [name, mat] of [['Groom', hm], ['Wisps', soft]] as const) { const g = new THREE.SkinnedMesh(w.geo, mat); g.name = name; g.bind(own3.skeleton, w.head.bindMatrix); g.castShadow = !x.lite && mat === hm; g.frustumCulled = w.head.frustumCulled; w.head.parent!.add(g); g.position.copy(w.head.position); g.quaternion.copy(w.head.quaternion); g.scale.copy(w.head.scale) }
-        const bg = grooms.get(k + '|beard') ?? beardFor(model, x.lite ? phoneGroom(groom) : groom); if (bg) { if (!grooms.has(k + '|beard')) grooms.set(k + '|beard', keep(bg)); const g = new THREE.SkinnedMesh(bg, hm); g.name = 'Whiskers'; g.bind(own3.skeleton, w.head.bindMatrix); g.frustumCulled = w.head.frustumCulled; w.head.parent!.add(g); g.position.copy(w.head.position); g.quaternion.copy(w.head.quaternion); g.scale.copy(w.head.scale) } } }
+        const bg = own ? null : grooms.get(k + '|beard') ?? beardFor(model, x.lite ? phoneGroom(groom) : groom); if (bg) { if (!grooms.has(k + '|beard')) grooms.set(k + '|beard', keep(bg)); const g = new THREE.SkinnedMesh(bg, hm); g.name = 'Whiskers'; g.bind(own3.skeleton, w.head.bindMatrix); g.frustumCulled = w.head.frustumCulled; w.head.parent!.add(g); g.position.copy(w.head.position); g.quaternion.copy(w.head.quaternion); g.scale.copy(w.head.scale) } } }
     h.asset = a; h.model = model
     if (x.lite && (o.rank ?? 2) > 0) lightBody(h, a, model)
     h.scale = clamp(o.height / a.height, o.child ? 0.62 : 0.9, o.child ? 1.12 : o.height > 1.9 ? 1.22 : 1.1)
     h.root.scale.setScalar(h.scale)
     // his build: the same body a little broader or slighter (a street of one body, told apart by more than its shirt)
     if (o.build && Math.abs(o.build - 1) > 0.005) { const bw = clamp(o.build, 0.94, 1.08); model.scale.set(bw, 1, bw) }
+    // Independent width and depth, after the kit is fitted. The head keeps its proportions.
+    const build = own && o.face ? CAST_FRAME[o.face] : null
+    if(build)model.scale.set(build[0],1,build[1])
     // what his idle holds: one small shared mesh, on him (not on the body: it is placed at the hand in the world each frame)
-    h.give = i => propOf(h, i); propOf(h, o.idle); if (h.prop) h.prop.scale.setScalar(1 / h.scale)
+    h.give = i => propOf(h, i); if(!own || o.sceneAccessories)propOf(h, o.idle); if (h.prop) h.prop.scale.setScalar(1 / h.scale)
     const tone = o.skin ? new THREE.Color(o.skin) : null; let even: THREE.Color | null = null
     if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05)
       const lift3 = own ? BODY_SKIN[h.cast] : undefined; if (lift3) { even = tone.clone().multiply(BODY_HANDS); tone.r *= lift3[0]; tone.g *= lift3[1]; tone.b *= lift3[2] } }
@@ -573,6 +586,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
             if (face && finish === 'skin') toneSkin(c, face)
             if (crop && finish === 'skin' && m.geometry.hasAttribute('faceAt')) paintCrop(c, crop)
             if (face && finish === 'skin' && m.geometry.hasAttribute('faceTo')) paintFace(c, face)
+            if(own && groom?.beard && finish==='skin' && m.geometry.hasAttribute('faceAt')) shadeBeard(c,groom.beard.cheek < -1,groom.beard.long,who==='gur-katamin')
           })
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
           // A fallback mesh without eye markers keeps its original map.
@@ -624,7 +638,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     for (const m of tongues) m.removeFromParent()
     const dressed=!!o.outfit && !o.outfit.only
     if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed,!!o.scarf)
-    else if((!dressed || who && SHADES.has(who)) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed,!!o.scarf)
+    else if(o.sceneAccessories && (!dressed || who && (SHADES.has(who)||['melanie','gur-katamin','crowd-aliza','crowd-limor'].includes(who))) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed,!!o.scarf)
     { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
@@ -666,7 +680,9 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     // a child's head is a child's (contracts: a six-year-old stands 5.9 heads, the bodies' boy stood 7.5 — a small man): the
     // head bone carries the face, eyes, hair and everything hung on it, so one scale fixes the proportion (set last: the
     // catch-lights above were placed in the unscaled head and grow with it)
-    { const s = headScale(o, measureHead(a, model)); if (h.b.head && Math.abs(s - 1) > 0.005) h.b.head.scale.setScalar(s); h.headK = s }
+    { const s = headScale(o, measureHead(a, model)); if (h.b.head && Math.abs(s - 1) > 0.005) h.b.head.scale.setScalar(s); h.headK = s
+      if(build && h.b.head){ h.b.head.scale.x/=1+(build[0]-1)*.52;h.b.head.scale.z/=1+(build[1]-1)*.55 }
+    }
     // the kit's eyeballs read 0.13–0.15 of a head (a living eye is about 0.10–0.11): a doll's stare. A tenth off stays inside
     // the lids (a larger cut opens a gap round the ball)
     for (const e of ['eye_l', 'eye_r']) h.b[e]?.scale.setScalar(EYE_SCALE)

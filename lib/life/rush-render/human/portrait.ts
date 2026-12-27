@@ -70,7 +70,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
   const adult=id==='look-hta-pogi-adult' || id==='look-hero-adult', young=id==='look-hta-pogi-18'
   const batya=id==='look-hta-neighbour', kobi=id==='look-hta-kobi', rafi=id==='look-hta-kiosk'
   const jaw=baseJaw+(adult?.075:young?.035:0)
-  const beard=face?0:id==='look-hero-adult'?.22:adult?.49:young?.125:kobi?.21:rafi?.16:crop?0:baseBeard
+  const beard=id==='cast:gur-katamin'?.54:face?0:id==='look-hero-adult'?.22:adult?.49:young?.125:kobi?.21:rafi?.16:crop?0:baseBeard
   const smile=batya?.55:id==='look-hta-ofir'?.025:adult?.085:baseSmile
   const aside=face?ASIDE[id.replace(/^look-/,'')]:undefined
   model.updateMatrixWorld(true)
@@ -137,6 +137,21 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
           dx += x * mouthW * (cw ? .19 : .16) * mouthZone
           dz += lipsF * (cw ? .24 : .2) * bell(x / .85) * bell((y + 2.02) / .3) * front
         }
+        if(id==='cast:metuki'||id==='cast:fan-azoulay'||id==='cast:crowd-inbal'){
+          const pit=bell((u-.92)/.17)*bell((y+1.83)/.18)*front
+          dz-=pit*(id==='cast:metuki'?.093:.063)
+        }
+        if(cw){
+          const soft=id==='cast:fan-azoulay'?.64:id==='cast:metuki'?.45:id==='cast:liron'?-.36:0
+          const cheekPad=bell((y+1.6)/1.14)*ramp(z,-3,-1)
+          dx+=soft*x*.087*cheekPad
+          dz+=soft*(.18*cheeks+.16*chin)
+          if(id==='cast:liron'){dz+=.115*ridge;dy-=.14*chin}
+          if(id==='cast:gur-katamin'||id==='cast:nico'||id==='cast:asaf'||id==='cast:shlomi-tattoo'||id==='cast:adam'){
+            const bulk=(id==='cast:gur-katamin'||id==='cast:nico'?.22:.105)*ramp(z,-2.5,-.4)*ramp(-y,1.93,2.7)*(1-ramp(-y,3.55,4.35))
+            dy-=bulk;dz+=bulk*.76;dx+=bulk*x*.095
+          }
+        }
         const temple = ramp(u, 1.62, 2.94) * .18
         const hairline = ramp(y, 1.52, 3.8) * .29
         const lower = ramp(-y, 2.9, 4.65) * .34
@@ -155,7 +170,9 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         const nostril=lead ? bell((u-.34)/.155)*bell((y+1.39)/.095)*.21 : 0
         const philtrum=lead ? bell(x/.14)*bell((y+1.68)/.21)*.065 : 0
         const fold=lead ? lead.crease*bell((u-.67+.33*(y+1.34))/.115)*bell((y+1.94)/.61) : 0
-        const ageShade=tired+Math.max(crease,fold*front)+lines+(lid+nostril+philtrum)*front
+        const spots = (id==='cast:melanie'||id==='cast:tamar'||id==='cast:dor'||id==='cast:yaron')
+          ? Math.pow(Math.max(0, Math.sin(x*109+z*28)*Math.sin(y*132-x*13)),5)*.24*bell((y+.62)/.43)*front : 0
+        const ageShade=spots+tired+Math.max(crease,fold*front)+lines+(lid+nostril+philtrum)*front
         r = (shade - ageShade + blush * .36) * (1 - stubble)
         g = (shade - ageShade - blush - .34 * lip) * (1 - .78 * stubble)
         b = (shade - ageShade - .71 * blush - .16 * lip) * (1 - .57 * stubble)

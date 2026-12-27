@@ -39,7 +39,7 @@ export function kitYear(k: 'season' | 'recent' | 'old', year: number, n: number,
   return null
 }
 
-export function outfitOf(s: WearSet, seed: number, c: Cloth, o: {year: number; hasKit?: (y: number) => boolean}): Outfit {
+export function outfitOf(s: WearSet, seed: number, c: Cloth, o: {scenePieces?: readonly PieceId[]; year: number; hasKit?: (y: number) => boolean}): Outfit {
   const n = (k: number) => seedOf(seed, k) % 997, hue = (h: Hues | undefined, k: number, or: string) => h === undefined ? or : hueOf(h, n(k), c)
   const kit = s.top.cut === 'jersey' ? kitYear(s.top.kit, o.year, n(9), o.hasKit ?? (() => false)) : null
   // a season the archive has no shirt for: a plain shirt in the club's colours, never an invented kit
@@ -48,7 +48,7 @@ export function outfitOf(s: WearSet, seed: number, c: Cloth, o: {year: number; h
   let ba = hue(s.bottom.a, 4, '#2f323a')
   // never the trousers of the top's own colour, unless the set says a suit or a tracksuit
   if (ba === top.a && !(s.top.cut !== 'jersey' && s.bottom.a === s.top.a)) ba = '#2f323a'
-  const pieces = piecesIn(s, o.year).map((p, i) => { const a = hue(typeof p === 'string' ? undefined : p[1], 10 + i, '#6b655c'); return {id: pieceId(p), a, b: hue(typeof p === 'string' ? undefined : p[2], 20 + i, a)} })
+  const pieces = piecesIn(s, o.year).filter(p => !o.scenePieces || o.scenePieces.includes(pieceId(p))).map((p, i) => { const a = hue(typeof p === 'string' ? undefined : p[1], 10 + i, '#6b655c'); return {id: pieceId(p), a, b: hue(typeof p === 'string' ? undefined : p[2], 20 + i, a)} })
   const busy = pieces.some(p => IN_HAND.has(p.id)), idles = s.idle ?? (busy ? [...HAND_IDLES].filter(k => k !== 'phone') : null)
   const bottom = {cut: s.bottom.cut, a: ba, b: hue(s.bottom.b, 5, ba)}, shoes = s.shoes ? hue(s.shoes, 6, '#3a3c44') : null
   const key = [s.id, kit ?? '', top.a, top.b, top.c, bottom.a, bottom.b, shoes ?? '', ...pieces.map(p => p.id + p.a + p.b)].join('|')
@@ -61,10 +61,10 @@ export function ownSet(who: string, o: {age: number; fits?: Wearer; club?: strin
   const mine = setsOf(who).filter(s => inYears(s, o.year) && (!s.not || s.not !== o.club) && (!s.ages || (o.age >= s.ages[0] && o.age <= s.ages[1])) && (!o.fits || s.fits.includes(o.fits)))
   return mine.find(s => s.when === (o.match ? 'match' : 'day')) ?? mine.find(s => !s.when) ?? null
 }
-export function ownOutfit(who: string, c: Cloth, o: {age: number; fits?: Wearer; hasKit?: (y: number) => boolean} & Day): Outfit | null {
+export function ownOutfit(who: string, c: Cloth, o: {scenePieces?: readonly PieceId[]; age: number; fits?: Wearer; hasKit?: (y: number) => boolean} & Day): Outfit | null {
   const s = ownSet(who, {...o, club: c.club}); if (!s) return null
   let h = 0; for (let i = 0; i < who.length; i++) h = h * 31 + who.charCodeAt(i) | 0
-  return outfitOf(s, seedOf(h), c, o)
+  return outfitOf(s, seedOf(h), c, {...o,scenePieces:o.scenePieces ?? []})
 }
 
 /** what a passer-by of this body may wear. `fan`: he has the club on him (the level says who does) */

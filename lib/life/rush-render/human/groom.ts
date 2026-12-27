@@ -10,6 +10,7 @@ import {castGroom} from './castHair'
 import {CROWN, hairOver, type Crop} from './hairline'
 
 export type Groom = {
+  crest?: boolean
   /** the hair's colour */ colour: string
   /** the hairline, and the same hair painted on the skin under the locks */ line: Crop
   /** `short`: a boy's tousled cut; `half`: half of it tied high behind, the rest falling in curls (Rachel); `bob`: short and curly;
@@ -187,6 +188,7 @@ export function comb(g: Groom, scalp: Scalp): Hair {
     const i = tri[lo]!; let u = roll(), v = roll(); if (u + v > 1) { u = 1 - u; v = 1 - v }
     a.fromArray(scalp.points, scalp.index[i]! * 3); b.fromArray(scalp.points, scalp.index[i + 1]! * 3); c.fromArray(scalp.points, scalp.index[i + 2]! * 3)
     const root = a.clone().addScaledVector(b.sub(a), u).addScaledVector(c.sub(a), v), gap = (tries < many * 20 ? .3 : .2) * (g.cut === 'half' ? .85 : 1)
+    if (g.crest && Math.abs(root.x) > .71) continue
     if (roots.some(k => k.distanceToSquared(root) < gap * gap)) continue
     if (g.cut === 'half' && tries < many * 14 && root.z < -1.9 && roll() < .45) continue // most of her combed hair is over the forehead, where one looks
     roots.push(root)

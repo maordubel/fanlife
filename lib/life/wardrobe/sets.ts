@@ -66,10 +66,10 @@ export const SETS: readonly WearSet[] = [
   named('barry-steps', 'elder', ['elder', 'man'], T('vest', 'deep', CREAM), B('trousers', '#6a6154'), ['flat-cap', ['radio', '#6b3f30', '#c9c2b2']], 'the knitted vest, the flat cap, the little radio', {shoes: LEATHER}),
   named('ilan-landing', 'neighbour', ['elder'], T('cardigan', '#6d665b', '#d8d2c4'), B('trousers', '#4d4a45'), [], 'the grey cardigan, buttoned one wrong', {shoes: BROWN}),
   named('yonatan-other', 'yonatan', ['teen', 'boy'], T('hoodie', '#3c5d57', '#2f4a45'), B('jeans', '#3a4a63'), [['headphones', '#2a2b30', '#8b8d92']], 'headphones round his neck, the other side’s ease', {shoes: WHITE}),
-  named('teacher', 'teacher', ['woman'], T('cardigan', '#6e2f34', CREAM), B('skirt', '#2b2c35'), [['books', '#7d5b46', '#4f6472']], 'the maroon cardigan, the marking under her arm', {shoes: BLACK}),
+  named('teacher', 'teacher', ['woman'], T('cardigan', '#a57635', CREAM), B('skirt', '#505156'), [['books', '#7d5b46', '#4f6472']], 'the mustard cardigan, the marking under her arm', {shoes: BLACK}),
   named('usher', 'usher', ['elder', 'man'], T('blazer', NAVY, '#d7dbe0'), B('trousers', '#4a4d55'), ['flat-cap', ['wristband', 'club', 'club2']], 'the navy work jacket, the club’s armband', {shoes: BLACK}),
   named('vendor', 'vendor', ['man'], T('shirt', WHITE, '#d9d4c8'), B('trousers', '#e4dfd3'), [['apron', '#f1ede5', '#d8d2c6'], ['tray', '#8a6a48', 'club']], 'the long white apron, the tray at his side', {shoes: WHITE}),
-  named('yosef-capo', 'yosef', ['man'], T('tee', '#1f2024', 'club'), B('cargo', '#4a4a3c'), [['chain', '#c8ccd2'], ['megaphone', '#e6e2da', 'club'], ['wraps', WHITE]], 'black, the chain, the megaphone', {shoes: BLACK}),
+  named('yosef-capo', 'yosef', ['man'], T('tee', '#1f2024', 'club'), B('jeans', '#24272c'), [ ], 'black, the chain, the megaphone', {shoes: BLACK}),
   named('liron-radio', 'liron', ['man'], T('shirt', WHITE, '#dcd8ce', undefined, 'long'), B('jeans', '#41527a'), [['radio', '#3b3d44', '#c9c2b2']], 'the open white shirt, a set he is listening to', {shoes: LEATHER}),
   named('aliza-tickets', 'crowd-aliza', ['woman'], T('cardigan', '#7c7d80', '#7a3a46'), B('skirt', '#2d2e33'), [['belt-pouch', '#4a3a30', '#6b5444']], 'the grey cardigan, the pouch of stubs', {shoes: BLACK}),
   named('melamed-drum', 'melamed', ['man'], T('faded', '#d8cfb8', '#8a4a32'), B('trousers', '#5a4a38'), [['drum', 'club', 'club2'], ['wraps', CREAM]], 'the loose linen, the drum on its harness', {idle: ['drum'], shoes: LEATHER}),
@@ -82,8 +82,8 @@ export const SETS: readonly WearSet[] = [
   named('limor-sells', 'crowd-limor', ['woman'], T('tee', '#222227', 'club'), B('jeans', '#3c4a66'), [['belt-pouch', '#2f3036', 'club']], 'black, the money pouch', {shoes: WHITE}),
   named('yaron-service', 'yaron', ['teen', 'man'], T('shirt', '#59603f', '#464c32', undefined, 'long'), B('trousers', '#4a4c38'), [['sling-bag', '#4f5539', '#3d422c']], 'the service shirt, the bag for the weekend', {shoes: LEATHER}),
   named('asaf-black', 'asaf', ['man'], T('track', '#1f2024', '#3a3b41'), B('joggers', '#25262b', '#3a3b41'), [['chest-pouch', '#2f3036', '#8b8d92']], 'the black track jacket, the pouch across it', {shoes: BLACK}),
-  named('uli-driver', 'uli', ['man'], T('polo', '#d9d6cc', NAVY), B('trousers', '#4a4e58'), [['keys', '#c8ccd2'], ['lanyard', NAVY, WHITE]], 'the driver’s polo, the van keys', {shoes: BLACK}),
-  named('melanie', 'melanie', ['woman'], T('blazer', '#2e4d63', CREAM), B('trousers', '#1f2228'), [['tote', '#4a3a30', '#c8ccd2']], 'the blue jacket, her own plans', {shoes: BLACK}),
+  named('uli-driver', 'uli', ['man'], T('denim', '#3b536d', CREAM), B('trousers', '#4a4e58'), [['keys', '#c8ccd2']], 'the denim jacket, the van keys', {shoes: BLACK}),
+  named('melanie', 'melanie', ['woman'], T('bomber', '#29272b', '#151519'), B('jeans', '#394557'), [['camera', '#292931', '#b9b6ab']], 'the black jacket, her own plans', {shoes: BLACK}),
   named('dor-leaflet', 'dor', ['teen', 'man'], T('windbreaker', '#5d4a34', '#4a3b2b', '#8a755e'), B('jeans', '#3b4658'), [['programmes', CREAM, 'club']], 'the old canvas jacket, the first leaflets', {shoes: '#77706a'}),
   named('erez-roller', 'crowd-erez', ['man'], T('tee', '#8f9296', '#b9bcbf'), B('cargo', '#5b6670'), [['tool-belt', '#5c4635', '#b9bcc2'], ['roller', '#c8ccd2', 'club'], ['cap', '#d8d4ca', '#8f9296']], 'the painter’s belt, the roller', {shoes: '#cfccc5'}),
   named('inbal-volunteer', 'crowd-inbal', ['woman'], T('bib', '#3f6b4a', 'club', WHITE), B('jeans', '#3a3a40'), [['lanyard', 'club', WHITE], ['belt-pouch', '#2f3036', '#8b8d92']], 'the volunteer’s vest, the cash pouch', {shoes: WHITE}),
@@ -99,12 +99,12 @@ export const SETS: readonly WearSet[] = [
   named('alex-coat', 'alex', ['man'], T('blazer', '#26324a', '#c9ced6'), B('trousers', '#2b2d33'), [['keys', '#c8ccd2'], ['folders', '#26272b', '#8b8d92']], 'the navy coat, the keys', {shoes: BLACK}),
   named('michal-office', 'michal', ['woman'], T('blazer', '#5a5f6a', WHITE), B('trousers', '#24262c'), [['folders', '#b9ad96', WHITE]], 'the office jacket, the folders', {shoes: BLACK}),
   named('adam', 'adam', ['man'], T('shirt', '#f0f1f3', '#d8dade', undefined, 'long'), B('trousers', '#2c2e36'), [['lanyard', '#26272b', WHITE]], 'the pressed white shirt, wants it today', {shoes: BLACK}),
-  named('azoulay-food', 'fan-azoulay', ['man'], KIT, B('trousers', '#4b4d55'), [['tote', '#d8cbb0', 'club'], ['scarf-loose', 'club', 'club2']], 'the season’s shirt, the bag of food', {shoes: '#77706a'}),
+  named('azoulay-food', 'fan-azoulay', ['man'], T('track', '#28473d', '#436050', undefined, 'long'), B('trousers', '#4b4d55'), [['tote', '#d8cbb0', 'club'], ['scarf-loose', 'club', 'club2']], 'the green shirt, the bag of food', {shoes: '#77706a'}),
   named('erez-haifa', 'fan-erez-haifa', ['man'], T('windbreaker', '#4a5560', '#39424c', '#8b949e'), B('trousers', '#3a3d45'), [['cap', '#39424c', '#8b949e']], 'the grey windbreaker, the plain cap', {shoes: '#77706a'}),
   named('shlomi', 'shlomi-tattoo', ['man'], T('tee', '#26272b', '#26272b'), B('jean-shorts', '#38465c'), [['chain', '#c8ccd2'], ['wraps', '#26272b']], 'the black tee, the chain', {shoes: BLACK}),
   named('yevgeny-loud', 'yevgeny', ['man'], T('bomber', '#1f2024', '#303138', 'club'), B('jeans', '#24262c'), [['megaphone', '#e6e2da', 'club']], 'the black bomber, the megaphone', {shoes: BLACK}),
   named('neta-bass', 'neta-katamin', ['teen', 'man'], T('faded', '#2a2b30', '#8b8d92'), B('jeans', '#2e3240'), [['headphones', '#1f2024', 'club'], ['sling-bag', '#26272b', '#3b3d44']], 'the band shirt, the studio headphones', {shoes: BLACK}),
-  named('gur-sticks', 'gur-katamin', ['man'], T('check', '#3a3a3e', '#7a3a38'), B('jeans', '#2c3444'), [['wraps', '#26272b']], 'the flannel shirt, taped wrists', {shoes: '#cfccc5'}),
+  named('gur-sticks', 'gur-katamin', ['man'], T('check', '#28262b', '#733737', undefined, 'long'), B('jeans', '#2c3444'), [['wraps', '#26272b']], 'the dark vest, taped wrists', {shoes: BLACK}),
   named('veteran', 'veteran', ['elder', 'man'], T('shirt', '#cfc9b8', '#b9b29f'), B('trousers', '#5a5146'), [['neckerchief', 'club', 'club2']], 'short sleeves, the old club kerchief', {shoes: BROWN}),
   named('coach', 'coach', ['man'], T('training', '#2c3a54', '#d8dbe0', undefined, 'long'), B('joggers', '#2c3a54', '#d8dbe0'), [['whistle', '#c8ccd2', 'club']], 'the training top, the whistle', {shoes: WHITE}),
   // the players: the season's own shirt on a match day, the training ground's things on every other
@@ -185,3 +185,4 @@ export const SETS: readonly WearSet[] = [
 
 /** the sets made for one person, by his id in the hood or the cast book */
 export const setsOf = (who: string): readonly WearSet[] => SETS.filter(s => s.who?.includes(who))
+

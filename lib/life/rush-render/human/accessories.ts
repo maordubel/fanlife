@@ -73,7 +73,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
       const piece=new THREE.Mesh(g,m);piece.name=label;parent.add(piece);return piece
     }
     // the hoops of her sheet, hung where her own lobes are
-    const hoop={rachel:.0125,'keren-teen':.017,'keren-adult':.017,neighbour:.009}[name]
+    const hoop={rachel:.0125,'keren-teen':.017,'keren-adult':.017,neighbour:.009,melanie:.018,'gur-katamin':.008,'crowd-aliza':.014,'crowd-limor':.011}[name]
     if(hoop){
       let skull:THREE.SkinnedMesh|undefined;model.traverse(o=>{if(o.name==='Head'&&(o as THREE.SkinnedMesh).isSkinnedMesh)skull=o as THREE.SkinnedMesh})
       const bone=model.getObjectByName('head'),l=model.getObjectByName('eye_l'),r=model.getObjectByName('eye_r')
