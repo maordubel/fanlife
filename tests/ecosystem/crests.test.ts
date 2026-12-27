@@ -13,7 +13,7 @@ describe('shared crest library', () => {
   })
   it('prefers no crest to the wrong one', () => {
     expect(crestSlug('Milan')).toBeNull() // ambiguous single token
-    expect(crestSlug('Levski Sofia')).toBeNull() // known-bad art in the library
+    expect(crestSlug('Levski Sofia')).toBe('levski-sofia') // the art was replaced with the club's own badge (OFFSIDES, 27.12.2026)
     expect(crestSlug('Tre Penne')).toBeNull()
     expect(crestSlug('')).toBeNull()
   })
