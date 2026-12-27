@@ -187,6 +187,13 @@ const tomorrow = (s: StoryState, events: StoryEvent[]): StoryState => {
   return weekLedger({...s, day: 0, week: s.week + 1})
 }
 
+/** a small moment of a matchday is over and the same matchday goes on: the next moment of it, or the chapter that waited for today, is still ahead of this hour */
+const GOLD = 16 * 60 + 50 // (a matchday scene with no hour of its own: the gold hour before kick-off, daylight.ts)
+export function sameMatchday(s: StoryState, m: Mission): boolean {
+  if (m.kind === 'main' || m.day !== 'matchday' || s.day !== MATCHDAY) return false
+  return nextMissions(s).some(({mission: n, why}) => n.day === 'matchday' && !isMonday(n) && (n.hour ?? GOLD) >= (m.hour ?? GOLD) && (why === 'main' || (n.needs?.has ?? []).includes(doneFlag(m.id))))
+}
+
 /** the day ends with no job done (the front door): the week still walks to matchday */
 export function endDay(state: StoryState): {state: StoryState; events: StoryEvent[]} {
   if (state.open) throw new Error(`STORY_OPEN: ${state.open.id} is not finished`)
@@ -225,7 +232,8 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
     if (m.kind === 'main' && (!next || stageOf(next.age) !== m.stage)) events.push({k: 'stage-end', stage: m.stage})
   }
   // the week of a big night is lived at the kitchen table's pace: a prep does not move the day on
-  return {state: m.prep ? s : tomorrow(s, events), events}
+  // (nor does one moment of a matchday: the turnstile, the green, the whistle are one day at the ground)
+  return {state: m.prep || sameMatchday(s, m) ? s : tomorrow(s, events), events}
 }
 
 /** the steps of the open mission as he must do them: the approach's own, then the one every approach ends on */

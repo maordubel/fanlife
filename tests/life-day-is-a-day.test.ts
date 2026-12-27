@@ -125,4 +125,10 @@ describe('LIFE · a day is a day', () => {
     expect(end).toContain('const hours = filmRef.current?.world?.hours'); expect(end.trimEnd().endsWith('clockRef.current = hours.to')).toBe(true)
     expect(src).toMatch(/!turnRef\.current && filmRef\.current\?\.world\?\.hours\?\.to\) \|\| clockRef\.current, cardsRef/)
   })
+  it('the moments of one matchday are one day at the ground, never a week each', () => {
+    let s: StoryState = {...newLife(), age: 8, day: 2, done: ['open-radio', 'open-wall'], flags: {'story:done:open-radio': true, 'story:done:open-wall': true}}
+    const chain = ['md01-turnstile', 'md02-green', 'md05-kickoff', 'md08-goal', 'md16-whistle', 'md18-way-out'], week = s.week
+    for (const id of chain) { const o = nextMissions(s).find(x => x.mission.id === id); expect(o, id).toBeTruthy(); s = accept(s, id, o!.approaches[0]!.id); expect(s.day).toBe(6); s = resolve(s).state; expect(s.week, id).toBe(id === 'md18-way-out' ? week + 1 : week) }
+    expect(nextMissions(s).some(o => o.mission.id === 'md19-morning')).toBe(true)
+  })
 })
