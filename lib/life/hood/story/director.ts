@@ -232,8 +232,8 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
     if (m.kind === 'main' && (!next || stageOf(next.age) !== m.stage)) events.push({k: 'stage-end', stage: m.stage})
   }
   // the week of a big night is lived at the kitchen table's pace: a prep does not move the day on
-  // (nor does one moment of a matchday: the turnstile, the green, the whistle are one day at the ground)
-  return {state: m.prep || sameMatchday(s, m) ? s : tomorrow(s, events), events}
+  // (nor does one moment of a matchday: the turnstile, the green, the whistle are one day at the ground; a year never turns inside one)
+  return {state: m.prep || (s.age === state.age && sameMatchday(s, m)) ? s : tomorrow(s, events), events}
 }
 
 /** the steps of the open mission as he must do them: the approach's own, then the one every approach ends on */

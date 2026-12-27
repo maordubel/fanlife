@@ -20,18 +20,24 @@ export const ahead = (from: number, to: number): number => wrapDay(to - from)
 /** is this hour close enough to now, either way round, that nothing has to pass */
 export const nearHour = (now: number, hour: number): boolean => { const d = ahead(now, hour); return d <= TURN.near || d >= DAY_MINUTES - TURN.near }
 
+/** on a matchday whose hour has come the clock simply runs on: the turnstile, the grass, the whistle are one afternoon, however long
+ *  he took to walk there. Only an early road (a coach before sunrise) that is already behind him is another day's */
+const NOON = 12 * 60, EVENING = 8 * 60
+export const runsOn = (clock: number, hour: number): boolean => hour >= NOON && ahead(hour, clock) <= EVENING
+
 /**
  * What has to go by before the scene in front of him. `seen` is the last day whose morning he has seen, `today` the story's day.
- * An hour already behind the clock is tomorrow's, whatever the story's calendar says: a clock never runs back.
+ * An hour already behind the clock is tomorrow's, whatever the story's calendar says: a clock never runs back. (`onDay`: a moment of
+ * the matchday he is living.)
  */
-export function turnTo(o: {clock: number; hour: number | null; seen: number; today: number}): Turn | null {
+export function turnTo(o: {clock: number; hour: number | null; seen: number; today: number; onDay?: boolean}): Turn | null {
   const hour = o.hour ?? TURN.none, to = wrapDay(hour - TURN.early)
   if (o.today > o.seen) return {k: 'night', to}
-  if (o.hour === null || nearHour(o.clock, hour)) return null
+  if (o.hour === null || nearHour(o.clock, hour) || (o.onDay && runsOn(o.clock, hour))) return null
   return wrapDay(hour) > wrapDay(o.clock) ? {k: 'later', to} : {k: 'night', to}
 }
 /** the same for a scene he has already said yes to: it goes by where he stands, and lands on the hour itself */
-export const turnFor = (clock: number, hour: number): Turn | null => (nearHour(clock, hour) ? null : {k: 'later', to: wrapDay(hour)})
+export const turnFor = (clock: number, hour: number, onDay = false): Turn | null => (nearHour(clock, hour) || (onDay && runsOn(clock, hour)) ? null : {k: 'later', to: wrapDay(hour)})
 
 /** the deepest of the night, where the picture is only sky (01:00) */
 const DEEP = 60

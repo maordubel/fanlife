@@ -8,7 +8,7 @@ import {rng} from '@/lib/life/rush/level'
 import {accept, chapter, endDay, isFinished, MISSIONS, missionById, newLife, nextMissions, resolve, waits, type StoryState} from '@/lib/life/hood/story'
 import {toMatchday} from '@/lib/life/hood/story/director'
 import {dayPart, DAY_MINUTES, missionStart, wrapDay} from '@/lib/life/hood/daylight'
-import {ahead, DAY_SEEN, daySeen, dawnAt, duskAt, laterAt, nearHour, roomAt, TURN, turnFor, turnTo, type Hours} from '@/lib/life/hood/dayTurn'
+import {ahead, DAY_SEEN, daySeen, dawnAt, duskAt, laterAt, nearHour, roomAt, runsOn, TURN, turnFor, turnTo, type Hours} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, BREAKFAST, HALL_EVENING, ROAD, SCENE_HOURS} from '@/lib/life/hood/story/hours'
 import {LEAD_WORDS} from '@/lib/life/hood/story/lead-words'
 import {bridgeKey, leadKey} from '@/lib/life/hood/entry'
@@ -30,18 +30,21 @@ function live(seed: number, cap = 900) {
     if (r() < 0.05 || (waits(s) > 0 && r() < 0.4)) { s = endDay(s).state; continue }
     const o = offers[Math.floor(r() * offers.length)]!, m = o.mission
     if (m.day === 'matchday') s = toMatchday(s)
-    const today = dayIx(s), hour = missionStart(m), t = turnTo({clock, hour, seen, today})
+    const today = dayIx(s), hour = missionStart(m), onDay = m.day === 'matchday' && today === seen, t = turnTo({clock, hour, seen, today, onDay})
     // (a day that is behind him has always had its night)
     if (today > seen) expect(t?.k, `${m.id}: a new day with no night`).toBe('night')
     if (t) { if (t.k === 'later') expect(t.to, `${m.id}: later, on the same day`).toBeGreaterThan(clock); clock = t.to }
     seen = today
-    expect(nearHour(clock, hour), `${m.id} at ${clock} not ${hour}`).toBe(true)
-    if (last === today && !t) expect(ahead(clock, hour) <= TURN.near || ahead(hour, clock) <= TURN.near).toBe(true)
+    expect(nearHour(clock, hour) || (onDay && runsOn(clock, hour)), `${m.id} at ${clock} not ${hour}`).toBe(true)
+    if (last === today && !t && !onDay) expect(ahead(clock, hour) <= TURN.near || ahead(hour, clock) <= TURN.near).toBe(true)
     log.push({id: m.id, day: today, at: hour, turn: t?.k ?? null}); last = today
     const cs = m.complication?.choices ?? []
     s = accept(s, m.id, o.approaches[Math.floor(r() * o.approaches.length)]!.id)
+    const was = {age: s.age, day: today}
     s = resolve(s, cs.length ? cs[Math.floor(r() * cs.length)]!.id : undefined).state
-    clock = wrapDay(clock + 8)
+    if (s.age !== was.age && !m.prep) expect(dayIx(s), `${m.id}: a year went by inside one day`).toBeGreaterThan(was.day)
+    // (a scene and the walk to it take from a few minutes to most of an hour and a half of the street's clock)
+    clock = wrapDay(clock + 8 + Math.floor(r() * 80))
   }
   return {s, log}
 }
@@ -130,5 +133,17 @@ describe('LIFE · a day is a day', () => {
     const chain = ['md01-turnstile', 'md02-green', 'md05-kickoff', 'md08-goal', 'md16-whistle', 'md18-way-out'], week = s.week
     for (const id of chain) { const o = nextMissions(s).find(x => x.mission.id === id); expect(o, id).toBeTruthy(); s = accept(s, id, o!.approaches[0]!.id); expect(s.day).toBe(6); s = resolve(s).state; expect(s.week, id).toBe(id === 'md18-way-out' ? week + 1 : week) }
     expect(nextMissions(s).some(o => o.mission.id === 'md19-morning')).toBe(true)
+  })
+  it('however long he walks to the ground, no night falls between the moments of one matchday; an early road behind the clock is another day', () => {
+    // Hapoel on foot: his door to the ground is 334 seconds, 223 minutes of the street's clock
+    for (const walk of [8, 90, 223]) { let clock = missionStart(missionById('md01-turnstile')!)
+      for (const id of ['md01-turnstile', 'md02-green', 'md05-kickoff', 'md08-goal', 'md16-whistle', 'md18-way-out']) { const hour = missionStart(missionById(id)!), t = turnTo({clock, hour, seen: 6, today: 6, onDay: true})
+        expect(t?.k, `${id} after ${walk}`).not.toBe('night'); if (t) clock = t.to; expect(turnFor(clock, hour, true), id).toBeNull(); clock = wrapDay(clock + (id === 'md01-turnstile' ? walk : 25)) } }
+    expect(turnTo({clock: 16 * 60 + 38, hour: 5 * 60 + 35, seen: 6, today: 6, onDay: true})?.k).toBe('night')
+  })
+  it('the hour and the line belong to the scene that comes, and a life opened again is at the hour it was left at', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(src).toContain('focusOf({...pl, state: toMatchday(pl.state)}) ?? f0'); expect(src.match(/sceneAhead\(\)/g)!.length).toBeGreaterThanOrEqual(3); expect(src).toContain('sceneAhead().onMatchday ? toMatchday(was)')
+    expect(src).toContain('if (t && !loadedAt.current)'); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
   })
 })
