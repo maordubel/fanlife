@@ -18,7 +18,7 @@ import {roomAt} from '@/lib/life/hood/places/home'
 import {startHood} from '@/lib/life/hood/run'
 import {CAST_BOOK, castEntry} from '@/lib/life/hood/castBook'
 import {GIVERS, STREET_GIVERS, byOf, giverKeys} from '@/lib/life/hood/story/givers'
-import {accept, missionById, newLife, nextMissions, resolve, visitHeard, visitNow, VISIT, VISIT_OF} from '@/lib/life/hood/story/director'
+import {accept, missionById, newLife, nightWent, nextMissions, resolve, visitHeard, visitNow, VISIT, VISIT_OF} from '@/lib/life/hood/story/director'
 import {bringTalk, bringerOf, focusOf, giversOf, newPlay, storyTalk, type StoryPlay} from '@/lib/life/hood/story/play'
 import {withTrack} from '@/lib/life/hood/story/tracks'
 import type {StoryState} from '@/lib/life/hood/story/types'
@@ -60,9 +60,10 @@ describe('whoever the thing belongs to brings it', () => {
       const v = visits ? visitNow(s) : null, o = nextMissions(s), q = v ? o.find(x => x.mission.id === v.id)! : o[0]; if (!q) break
       if (v) { met.add(byOf(v)); heard.push(s.done.length); s = visitHeard(s); expect(visitNow(s), 'heard once').toBeNull(); if (r() > yes) continue }
       met.add(byOf(q.mission)); lived.push(q.mission.id)
-      const day = s.day; s = accept(s, q.mission.id, q.approaches[Math.floor(r() * q.approaches.length)]!.id)
+      const {day, week} = s; s = accept(s, q.mission.id, q.approaches[Math.floor(r() * q.approaches.length)]!.id)
       const cs = q.mission.complication?.choices ?? []; s = resolve(s, cs.length ? cs[Math.floor(r() * cs.length)]!.id : undefined).state
-      if (v) expect(s.day, 'a visit costs the week no day').toBe(day)
+      if (v && v.day !== 'matchday') expect([s.day, s.week], 'a visit costs the week no day').toEqual([day, week])
+      else if (v) expect(s.day === day || s.day === 6, 'nor does a Saturday one: it is lived on its Saturday').toBe(true)
       if (q.why === 'standing' && s.age >= 60) break
     }
     return {met, lived, heard}
@@ -81,8 +82,8 @@ describe('whoever the thing belongs to brings it', () => {
     for (const id of ['liron', 'asaf', 'tamar', 'crowd-maya', 'metuki', 'fan-azoulay', 'fan-erez-haifa', 'crowd-erez', 'yonatan', 'usher', 'uli', 'melanie', 'dor']) expect(count.get(id) ?? 0, id).toBeGreaterThanOrEqual(LIVES / 2)
   }, 60_000)
 
-  it('a matchday thing brought as a week begins is lived on that Saturday, and the chapter opens the week after it with all its days', () => {
-    let n = 0
+  it('a matchday thing brought as a week begins is lived on that Saturday: its next moment follows on the same day, or the chapter opens the week after it with all its days', () => {
+    let n = 0, on = 0
     for (const club of PILOTS) for (let i = 0; i < 6; i++) { const r = rng(31 * (i + 1)); let s: StoryState = withTrack(newLife(), club)
       for (let t = 0; t < 300 && s.age < 60; t++) {
         const v = visitNow(s), o = nextMissions(s), q = v ? o.find(x => x.mission.id === v.id)! : o[0]; if (!q) break
@@ -90,10 +91,22 @@ describe('whoever the thing belongs to brings it', () => {
         const {day, week} = s, how = q.approaches[Math.floor(r() * q.approaches.length)]!.id, sat = !!v && v.day === 'matchday' && day < 6
         if (sat) expect(day, 'only as a week begins').toBe(0)
         s = accept(s, q.mission.id, how); if (sat) { n++; expect(s.day).toBe(6); expect(s.week).toBe(week) }
-        s = resolve(s, q.mission.complication?.choices[0]?.id).state; if (sat) expect([s.day, s.week]).toEqual([0, week + 1])
+        s = resolve(s, q.mission.complication?.choices[0]?.id).state; if (!sat) continue
+        // the turnstile somebody brought him to leads to the green and the kick-off, as when he went by himself
+        if (s.day === 6) { on++; expect(s.week).toBe(week); expect(nextMissions(s)[0]!.mission.day, v!.id).toBe('matchday') } else expect([s.day, s.week]).toEqual([0, week + 1])
       } }
-    expect(n).toBeGreaterThan(5)
+    expect(n).toBeGreaterThan(5); expect(on, 'the chain of a matchday goes on after a visit').toBeGreaterThan(0)
   }, 60_000)
+
+  it('whoever is told "later" costs him no day, and a night that falls is a night of his week', () => {
+    let s: StoryState = withTrack(newLife(), 'hapoel-tel-aviv'), n = 0
+    for (let t = 0; t < 200 && s.age < 40; t++) { const v = visitNow(s), o = nextMissions(s)
+      if (v) { const h = visitHeard(s); expect([h.day, h.week]).toEqual([s.day, s.week]); s = h; n++; continue }
+      const w = nightWent(s); expect(w.week * 7 + w.day).toBeGreaterThan(s.week * 7 + s.day)
+      if (!o[0]) break
+      s = accept(s, o[0].mission.id, o[0].approaches[0]!.id); expect(nightWent(s), 'never under something open').toBe(s); s = resolve(s, o[0].mission.complication?.choices[0]?.id).state }
+    expect(n).toBeGreaterThan(5)
+  })
 
   it('the road his own choices opened comes before any other small job', () => {
     let n = 0
