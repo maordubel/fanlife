@@ -3,6 +3,7 @@ import * as THREE from 'three'
 // Fractional changes in girth, never bone length. The same field dresses skin and sleeves.
 type Build = [arm: number, forearm: number, chest: number, waist: number, thigh: number]
 const fits: Record<string, Build> = {
+  'cast:yosef':[.04,.02,.025,-.105,-.05],
   'cast:metuki':[0.04,0.04,0.05,0.11,0.14],
   'cast:uli':[-0.03,0.01,0.01,-0.06,-0.02],
   'cast:gur-katamin':[0.04,0.03,0.09,-0.01,0.09],

@@ -56,6 +56,7 @@ const CAST_FRAME:Record<string,[number,number]>={
  soko:[.87,.91],dor:[.92,.91],veteran:[.91,.95], 'fan-erez-haifa':[.9,.94],
  'crowd-lior':[.89,.92],'neta-katamin':[.9,.93], 'crowd-inbal':[1.04,1.03],
 }
+import {mountYosef} from './yosefR5'
 import {shadeBeard} from './shadeBeard'
 import {beardFor, groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from './groom'
 import {makeSwing, swing, type Swing} from './hairSwing'
@@ -116,6 +117,7 @@ const delivery: Record<Mien,Cadence> = {
   dreamy:[.22,.81,.085,.044],
 }
 export type Human = {
+  updateYosef?: () => void
   tell?: readonly [number,number]
   cadence?: Cadence
   identity?: ReturnType<typeof portrait>
@@ -695,6 +697,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     h.carries = !!o.outfit?.pieces.some(p => IN_HAND.has(p.id)); h.drum = !!o.outfit?.pieces.some(p => p.id === 'drum')
     let own2: OwnShirt | null = null
     if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
+    h.updateYosef = own === 'cast:yosef' ? mountYosef(model, h.fine, keep, !!x.lite) : undefined
     layScarf(h, model)
     if (o.jersey || own2) dressJersey(h, a, model, portraitId, own2)
   }
@@ -947,6 +950,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         if (h.lod) { const d = h.dist >= 0 ? (h.root.getWorldPosition(v2), v2.distanceTo(eye)) : 0; h.lodOn = h.dist >= 0 && !h.root.userData.whole && (i >= x.max - (h.lodOn ? 1 : 0) || d > near + (h.lodOn ? -0.6 : 0.6)) }
         { const shown = on && !(lensCut && h.dist >= 0 && (h.root.getWorldPosition(v2), sb.center.set(v2.x, v2.y + 0.9 * h.o.height / 1.75, v2.z), sb.radius = bodyReach(h.o.height), !lensF.intersectsSphere(sb)))
           if (h.model) h.model.visible = shown && !(h.lod && h.lodOn)
+          if (h.model?.visible) h.updateYosef?.()
           if (h.lod) h.lod.visible = shown && !!h.lodOn }
         // a held prop hangs off the root, so a stand-in or far-tier body must not keep the skinned body's phone floating beside it
         if (h.prop && !on) h.prop.visible = false
@@ -1510,7 +1514,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (wired) { for (let i = 0; i < FACE.length; i++) if (HELD_FACE.row[i]! >= 0) FACE[i] = HELD_FACE.row[i]!; mouthOpen = FACE[U.jawOpen]! }
   for (let i = 0; i < FACE.length; i++) { const ch = h.morph[i]!; if (!ch.length) continue; const v = clamp(FACE[i]!, 0, wired ? 1.4 : 1); for (let k = 0; k < ch.length; k++) ch[k]!.inf[ch[k]!.i] = v }
   const teeth = mouthOpen > 0.06
-  for (let i = 0; i < h.mouth.length; i++) h.mouth[i]!.visible = teeth
+  for (let i = 0; i < h.mouth.length; i++) h.mouth[i]!.visible = !h.updateYosef && teeth
   if (!!wired !== !!h.model?.userData.near) nearFace(h, !!wired)
 
   /* what hangs on him comes after him */
