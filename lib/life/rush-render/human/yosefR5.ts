@@ -2,10 +2,20 @@ import * as T from 'three'
 import {pictureOf} from './pictures'
 
 let faceMap:T.Texture|undefined
+export type Plate = {
+ id:string; width:number; jaw:number; length:number; nose:number; neck:number
+ hairline:number; hair:string; collar:string; curls?:boolean
+}
+const maps=new Map<string,T.Texture>()
 type Keep=<D extends {dispose():void}>(d:D)=>D
 
 /** R5 uses one cropped portrait, in source pixels relative to the midpoint of the eyes. */
 export function mountYosef(root:T.Object3D,fine:readonly T.Object3D[],keep:Keep,lite:boolean) {
+ return mountPortrait(root,fine,keep,lite)
+}
+
+/** The studio reuses the fitted head and shoulder seam. Ink belongs only to Yosef. */
+export function mountPortrait(root:T.Object3D,fine:readonly T.Object3D[],keep:Keep,lite:boolean,plate?:Plate) {
  const V=T.Vector3,bone=root.getObjectByName('head'),group=new T.Group()
  const left=root.getObjectByName('eye_l'),right=root.getObjectByName('eye_r')
  const torso=root.getObjectByName('spine_03')||root.getObjectByName('neck_01')
@@ -14,12 +24,13 @@ export function mountYosef(root:T.Object3D,fine:readonly T.Object3D[],keep:Keep,
  const L=root.worldToLocal(left.getWorldPosition(new V)),R=root.worldToLocal(right.getWorldPosition(new V))
  const unit=L.distanceTo(R)/176
  if(!Number.isFinite(unit)||unit<=0)return
- group.name='YosefR5'
+ group.name=plate?.id ?? 'YosefR5'
  group.position.copy(L).lerp(R,.5);group.scale.setScalar(unit*.954);group.position.y+=unit*7
  const fallback=new Set<T.Object3D>(fine)
  root.traverse(m=>{if((m as T.Mesh).isMesh&&/^(Head|Eyes|Brows|Lashes|Teeth|Tongue|Hair|Groom|Wisps|Whiskers|Acc_beard|Acc_moustache)/i.test(m.name))fallback.add(m)})
- const map=faceMap??=pictureOf('/life/assets/faces/yosef-r5.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8})
- root.traverse(node=>{
+ const map=plate ? maps.get(plate.id) ?? pictureOf('/life/assets/faces/'+plate.id+'.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8}) : faceMap??=pictureOf('/life/assets/faces/yosef-r5.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8})
+ if(plate)maps.set(plate.id,map)
+ else root.traverse(node=>{
  const m=node as T.SkinnedMesh
  if(m.name!=='Body'||!m.isSkinnedMesh)return
  if(Array.isArray(m.material))return
@@ -61,11 +72,16 @@ for(let j=0;j<=M;j++){
  if(t>0){
  z+=ss(t,0,.38)*(44*bell(x/34,(y-424)/76)+24*bell(x/33,(y-451)/32)+24*bell((a-34)/20,(y-462)/18)+12*bell(x/22,(y-349)/54)-14*bell((a-87)/47,(y-349)/23)+14*bell((a-95)/62,(y-408)/37)+10*bell((a-80)/55,(y-312)/17)+9*bell(x/61,(y-533)/13)+11*bell(x/58,(y-563)/14)-5*bell(x/53,(y-550)/6)+10*bell(x/69,(y-633)/41))
  }
- Y+=ss(y,640,700)*9;pts.push(x,Y,z);uv.push((256+x)/512,1-y/768);mix.push(t)
+ Y+=ss(y,640,700)*9;if(plate){
+   const jaw=ss(y,415,630)
+   z+=(plate.nose-1)*ss(t,0,.7)*66*bell(x/38,(y-429)/64)
+   pts.push(x*plate.width*(1+jaw*(plate.jaw-1)),Y*plate.length,z)
+ }else pts.push(x,Y,z);uv.push((256+x)/512,1-y/768);mix.push(t)
  if(i&&j){let k=j*(N+1)+i;idx.push(k-N-2,k-1,k,k-N-2,k,k-N-1)}
  }}
 const geo=new T.BufferGeometry();geo.setIndex(idx);geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('angleY',new T.Float32BufferAttribute(mix,1));geo.computeVertexNormals()
 const mat=new T.MeshStandardMaterial({map,roughness:.76})
+if(plate)mat.customProgramCacheKey=()=>plate.id
 mat.onBeforeCompile=sh=>{
  sh.vertexShader='varying vec3 localPos; varying float fc; attribute float angleY;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n localPos=position;fc=angleY;')
  sh.fragmentShader='varying vec3 localPos; varying float fc;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -94,10 +110,29 @@ vec3 base=textureLod(map,vMapUv,2.65).rgb;
  diffuseColor.rgb=diffuseColor.rgb*.94+vec3(.008,.0065,.006);
  `).replace('#include <opaque_fragment>', 'outgoingLight=mix(outgoingLight,diffuseColor.rgb,.48*smoothstep(-.4,.62,fc));\n#include <opaque_fragment>')
 }
+if(plate){
+ const base=mat.onBeforeCompile
+ mat.onBeforeCompile=(sh,r)=>{
+  base.call(mat,sh,r)
+  sh.fragmentShader=sh.fragmentShader.replace('2.65).rgb','2.05).rgb').replace('.57*skinW','.43*skinW')
+  sh.uniforms.hairTint={value:new T.Color(plate.hair)}
+  sh.uniforms.hairline={value:plate.hairline}
+  const start=sh.fragmentShader.indexOf('float fade=smoothstep(.04')
+  const end=sh.fragmentShader.indexOf('diffuseColor.rgb=mix(side',start)
+  sh.fragmentShader='uniform vec3 hairTint; uniform float hairline;\n'+sh.fragmentShader.slice(0,start)+`
+  float fade=smoothstep(.14,.65,fc);
+  float edge=hairline+smoothstep(80.,200.,ax)*44.+noise*9.;
+  float cap=1.-smoothstep(edge-17.,edge+16.,y+min(0.,q.z)*.77);
+  vec3 hairBase=hairTint*(.6+.75*noise);
+  vec3 side=mix(pigment*(.97+.05*noise),hairBase,cap);
+  fade*=smoothstep(edge-47.,edge+12.,y);
+  fade*=1.-smoothstep(590.,699.,y)*.8;
+  `+sh.fragmentShader.slice(end)
+ }
+}
 group.add(new T.Mesh(keep(geo),keep(mat)))
-
 const skin=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72})
-function grid(nx:number,ny:number,get:(u:number,v:number)=>[number,number,number,number,number,number],mat=skin){
+function grid(nx:number,ny:number,get:(u:number,v:number)=>[number,number,number,number,number,number],mat:T.MeshStandardMaterial=skin){
  const p=[],col=[],ii=[]
  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
  const [x,y,z,r,g,b]=get(i/nx,j/ny);p.push(x,y,z);col.push(r,g,b)
@@ -105,6 +140,29 @@ function grid(nx:number,ny:number,get:(u:number,v:number)=>[number,number,number
  }
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ii);g.computeVertexNormals()
  let m=new T.Mesh(keep(g),mat);group.add(m);return m
+}
+if(plate){
+ // Sweep tapered locks over the fitted cranium. Keep the centre of the brow open.
+ const curly=plate.curls, swept=plate.id==='shaul-eisenberg', wet=plate.id==='shavit-elimelech'
+ const tint=new T.Color(plate.hair)
+ const strands=keep(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.65}))
+ const count=curly?148:swept||wet?96:46
+ for(let k=0;k<count;k++){
+  const a=2*Math.PI*k/count,seed=37*Math.sin(k*57.17),front=Math.cos(a), wave=Math.sin(seed)
+  const bottom=curly?120+(384+70*wave)*(1-ss(front,.05,.74))+26*wave:
+    plate.hairline+90*(1-ss(front,.08,.91))+(wet?26:11)*wave
+  grid(7,curly?32:17,(u,v)=>{
+   const y=19+(bottom-19)*v, bend=seed+v*(curly?16+6*wave:4)
+   const thick=(curly?11:wet?5:4)*Math.pow(Math.sin(Math.PI*v),.55)
+   const r=u*Math.PI*2,theta=a+(swept?.38*(1-v):curly?.14:.062)*Math.sin(bend)+.1*(1-v)
+   const row=Math.min(y,320), width=interp(row,1), f=interp(row,2),b=interp(row,3)
+   const offset=(curly?24+21*Math.cos(bend)+12*wave:swept?6:wet?6+7*wave:1)*ss(v,.01,.3)*(1-ss(v,.77,1))-9*ss(v,.84,1)+thick*Math.cos(r)
+   const x=(width*plate.width+offset)*Math.sin(theta)+thick*Math.sin(r)*Math.cos(theta)
+   const z=(f+b)/2+((f-b)/2+offset)*Math.cos(theta)-thick*Math.sin(r)*Math.sin(theta)-(curly?ss(y,280,500)*66:0)
+   const shade=(1.03+.41*wave+.19*Math.cos(r*3)+.21*Math.sin(bend))*(curly?1.48:1)
+   return [x,(345-y)*plate.length+offset*(1-ss(y,30,166)),z,shade*tint.r,shade*tint.g,shade*tint.b]
+  },strands)
+ }
 }
 for(const sign of [-1,1]){
  grid(lite?32:60,lite?16:30,(u,r)=>{
@@ -115,7 +173,7 @@ for(const sign of [-1,1]){
  let tragus=bell((c-.59)/.17,(b+.16)/.27)
  let x=189+12*b-13*c+15*rim+10*ridge-14*bowl+14*tragus+7*lobe-17*ss(r,.9,1)
  let light=.79+.23*rim+.15*ridge-.47*bowl+.14*lobe
- return [sign*x,-54+b*69,-194+c*(43+6*b)-b*12,light*.43,light*.202,light*.135]
+ return [sign*x*(plate?.width??1),-54+b*69,-194+c*(43+6*b)-b*12,light*.43,light*.202,light*.135]
  })
 }
 const bridge=grid(56,14,(i,v)=>{
@@ -123,11 +181,12 @@ const bridge=grid(56,14,(i,v)=>{
  const radius=128+56*lower+11*ss(v,.46,.88)+6*bell((Math.abs(s)-.41-.56*v)/.14,0)
  let color=.78+.044*Math.sin(a*7+v*5)+.021*Math.sin(a*14-v*5)-.11*ss(t,.2,.96)*ss(v,.09,.38)-.39*ss(v,.27,.68)-.15*lower+.03*Math.cos(4*a)
  const y=-489+423*v+lower*(26-35*t),neck=ss(y,-402-51*t,-393-51*t)
- return [s*radius,y,-210+t*(radius-6)-v*12,.013+neck*.475*color,.014+neck*.24*color,.015+neck*.158*color]
+ return [s*radius*(plate?.neck??1),y,-210+t*(radius*(plate?.neck??1)-6)-v*12,.013+neck*.475*color,.014+neck*.24*color,.015+neck*.158*color]
 })
+const fabric=plate?new T.Color(plate.collar):null
 const collar=grid(56,8,(i,v)=>{
- const a=i*Math.PI*2,t=Math.cos(a),s=Math.sin(a),k=149+v*(79+72*ss(-t,.05,.97)),light=.019+.009*Math.sin(v*3)+.003*Math.sin(a*92)
- return [s*k,-393-51*t-55*v+ss(-t,.04,.96)*v*46-8*Math.pow(Math.sin(v*6.28),2),-208+t*(k+6),light*.83,light*.88,light]
+ const a=i*Math.PI*2,t=Math.cos(a),s=Math.sin(a),k=149*(plate?.neck??1)+v*(79+72*ss(-t,.05,.97)),light=.019+.009*Math.sin(v*3)+.003*Math.sin(a*92)
+ return [s*k,-393-51*t-55*v+ss(-t,.04,.96)*v*46-8*Math.pow(Math.sin(v*6.28),2),-208+t*(k+6),fabric?fabric.r*light*35:light*.83,fabric?fabric.g*light*35:light*.88,fabric?fabric.b*light*35:light]
 },new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.95}))
 bone.attach(group);root.updateWorldMatrix(true,true)
 const rel=torso.matrixWorld.clone().invert().multiply(group.matrixWorld)
