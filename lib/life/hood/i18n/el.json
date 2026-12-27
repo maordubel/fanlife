@@ -22906,5 +22906,18 @@
 "hood.ink.d.stub": "Το απόκομμα που κράτησες",
 "hood.ink.d.coach": "Το πρώτο πούλμαν εκτός έδρας",
 "hood.ink.d.key": "Το δικό σου κλειδί",
-"hood.venue.room.tattoo.Tattoo room": "Το δωμάτιο"
+"hood.venue.room.tattoo.Tattoo room": "Το δωμάτιο",
+"hood.break.title.manager": "Legends Manager",
+"hood.break.card.manager": "Ο πάγκος · η καρέκλα του προπονητή",
+"hood.break.manager.open": "Η θέση είναι ελεύθερη",
+"hood.break.manager.line": "Σεζόν {season} · θέση {place} από {of}",
+"hood.break.manager.opening": "Ανοίγει το γραφείο",
+"hood.break.manager.say.first": "«Πάντα λες πως εσύ θα τα κατάφερνες καλύτερα. Η καρέκλα είναι ελεύθερη.»",
+"hood.break.manager.say.squad": "«Λοιπόν, ποιοι είναι στο ρόστερ σου; Πες ονόματα.»",
+"hood.break.manager.say.again": "«Το σήκωσες μια φορά. Τώρα ξανά.»",
+"hood.break.manager.say.top": "«Πρώτος στη βαθμολογία! Μην πειράξεις τίποτα.»",
+"hood.break.manager.say.near": "«Είσαι μέσα στο παιχνίδι. Ένας καλός μήνας και είναι δικό μας.»",
+"hood.break.manager.say.low": "«Στον πάγκο ήδη σφυρίζουν. Κάνε κάτι.»",
+"hood.cafe.thing.manager": "Legends Manager",
+"hood.break.manager.squad": "Σεζόν {season} · στήνεται το ρόστερ"
 }

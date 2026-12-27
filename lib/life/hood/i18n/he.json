@@ -22906,5 +22906,18 @@
 "hood.ink.d.stub": "הספח ששמרת",
 "hood.ink.d.coach": "האוטובוס הראשון לחוץ",
 "hood.ink.d.key": "המפתח שלך",
-"hood.venue.room.tattoo.Tattoo room": "חדר הקעקועים"
+"hood.venue.room.tattoo.Tattoo room": "חדר הקעקועים",
+"hood.break.title.manager": "Legends Manager",
+"hood.break.card.manager": "הדלפק · כיסא המאמן",
+"hood.break.manager.open": "המשרה פנויה",
+"hood.break.manager.line": "עונה {season} · מקום {place} מתוך {of}",
+"hood.break.manager.opening": "פותחים את המשרד",
+"hood.break.manager.say.first": "“תמיד אמרת שאתה היית עושה את זה טוב יותר. הכיסא פנוי.”",
+"hood.break.manager.say.squad": "“נו, מי אצלך בסגל? תגיד שמות.”",
+"hood.break.manager.say.again": "“פעם אחת כבר הנפת. עכשיו שוב.”",
+"hood.break.manager.say.top": "“מקום ראשון! אל תיגע בכלום.”",
+"hood.break.manager.say.near": "“אתה בעניינים. חודש אחד טוב וזה שלנו.”",
+"hood.break.manager.say.low": "“בדלפק כבר שורקים. תעשה משהו.”",
+"hood.cafe.thing.manager": "Legends Manager",
+"hood.break.manager.squad": "עונה {season} · בונים סגל"
 }

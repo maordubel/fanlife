@@ -17,7 +17,7 @@ export function eligible(g:ClubGoal) {
   return dayOK(g.on)&&!!g.opponent&&g.steps.length>=MIN_TOUCHES&&end?.side==='club'&&(end.action==='shot'||end.action==='header')
 }
 /** Only the match label reaches the initial page, never the move, scorer or source headline. */
-export function shelfFor(data:ClubData,allowed:(n:number)=>boolean):Shelf{
+export function shelfFor(data:ClubData,allowed:(n:number)=>boolean,manager=true):Shelf{
   const clips:Clip[]=[]
   if(allowed(8)&&data.gates.goal?.playable){
     for(const g of clubGoals(data)){
@@ -52,7 +52,7 @@ export function shelfFor(data:ClubData,allowed:(n:number)=>boolean):Shelf{
     return fromYear&&positions.length&&name?[{id,name,from:fromYear,roles:positions,mystery:subjects.has(id)}]:[]
   })
   const rumble=allowed(9)&&!!data.gates['royal-rumble']?.playable
-  return {roads:roadBook(data.identity.id),men,polls,legends,shirts:allowed(5)&&!!data.gates.kits?.playable,rumble,...(rumble?{rumbleFrom:rumbleFrom(ratedPool(data))}:{}),lineups,club:data.identity.id,version:data.version,clips:clips.sort((a,b)=>b.day.localeCompare(a.day)),kits:allowed(6)&&allowed(5)&&data.gates.memory.playable,quiz:allowed(2)&&data.gates.trivia.playable}
+  return {roads:roadBook(data.identity.id),men,polls,legends,manager,shirts:allowed(5)&&!!data.gates.kits?.playable,rumble,...(rumble?{rumbleFrom:rumbleFrom(ratedPool(data))}:{}),lineups,club:data.identity.id,version:data.version,clips:clips.sort((a,b)=>b.day.localeCompare(a.day)),kits:allowed(6)&&allowed(5)&&data.gates.memory.playable,quiz:allowed(2)&&data.gates.trivia.playable}
 }
 export function archiveMove(data:ClubData,id:string):Move|null{
   const goal=clubGoals(data).find(g=>key(data,g.id)===id)
