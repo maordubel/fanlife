@@ -20,6 +20,8 @@ export const PHONE_OPEN_DPR = 1.7
 export const LOW_MEMORY_DPR = 1.25
 /** drawn pixels per CSS pixel, sharpest first */
 export const PHONE_CITY_STEPS = [1.7, 1.4, 1.2, 1] as const
+/** a computer draws four times a phone's picture, and mostly at one drawn pixel per CSS pixel: it may go a little under it */
+export const DESK_CITY_STEPS = [1.25, 1, 0.85, 0.7] as const, SOFT_CITY_STEPS = [0.7, 0.5] as const
 
 export type SharpLadder = {max: number; scales: readonly number[]; start: number}
 
@@ -35,6 +37,12 @@ export function phoneCityLadder(devicePixelRatio: number, deviceMemory?: number,
   const abs = [max, ...PHONE_CITY_STEPS.filter(s => s < max - 0.01)]
   const at = abs.findIndex(s => s <= PHONE_OPEN_DPR)
   return {max, scales: abs.map(s => s / max), start: at < 0 ? 0 : at}
+}
+
+/** a computer's ladder on the light street: from 1.25 at most, and a processor that draws with no card opens low */
+export function deskCityLadder(devicePixelRatio: number, soft = false): SharpLadder {
+  const steps: readonly number[] = soft ? SOFT_CITY_STEPS : DESK_CITY_STEPS, max = Math.min(devicePixelRatio || 1, steps[0]!)
+  return {max, scales: [max, ...steps.filter(s => s < max - 0.01)].map(s => s / max), start: 0}
 }
 
 /** frames judged together */

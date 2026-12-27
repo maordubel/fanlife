@@ -6,9 +6,9 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {rng} from '@/lib/life/rush/level'
 import {accept, chapter, endDay, isFinished, MISSIONS, missionById, newLife, nextMissions, resolve, waits, type StoryState} from '@/lib/life/hood/story'
-import {toMatchday} from '@/lib/life/hood/story/director'
+import {midMatchday, toMatchday} from '@/lib/life/hood/story/director'
 import {dayPart, DAY_MINUTES, missionStart, wrapDay} from '@/lib/life/hood/daylight'
-import {ahead, DAY_SEEN, daySeen, dawnAt, duskAt, laterAt, nearHour, roomAt, runsOn, TURN, turnFor, turnTo, turnYes, type Hours} from '@/lib/life/hood/dayTurn'
+import {ahead, DAY_SEEN, DAY_HOLD, daySeen, dawnAt, duskAt, heldClock, laterAt, nearHour, roomAt, runsOn, TURN, turnFor, turnTo, turnYes, type Hours} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, BREAKFAST, HALL_EVENING, ROAD, SCENE_HOURS} from '@/lib/life/hood/story/hours'
 import {LEAD_WORDS} from '@/lib/life/hood/story/lead-words'
 import {bridgeKey, leadKey} from '@/lib/life/hood/entry'
@@ -17,7 +17,7 @@ import {LIVES_NIGHTS} from '@/lib/life/hood/story/lives-nights'
 import {GROWN_NIGHTS} from '@/lib/life/hood/story/grown-nights'
 import {storyWord} from '@/lib/life/hood/story'
 import {GATES_EMPTY} from '@/lib/life/hood/groundDay'
-import {BRIDGE_MAX, filmFrame, filmLength, filmShots, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {BRIDGE_MAX, bridgeLive, filmLive, turnFilm, filmFrame, filmLength, filmShots, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 
 /** scenes that say their own hour in the story itself (`hour`), not in the table */
 const OWN_HOUR = new Set([...LIVES_NIGHTS, ...GROWN_NIGHTS].map(m => m.id))
@@ -139,14 +139,15 @@ describe('LIFE · a day is a day', () => {
   it('the moments of one matchday are one day at the ground, never a week each', () => {
     let s: StoryState = {...newLife(), age: 8, day: 2, done: ['open-radio', 'open-wall', 'first-noise', 'six-short', 'the-way-in'], flags: Object.fromEntries(['open-radio', 'open-wall', 'first-noise', 'six-short', 'the-way-in'].map(x => [`story:done:${x}`, true]))}
     const chain = ['md01-turnstile', 'md02-green', 'md05-kickoff', 'md08-goal', 'md16-whistle', 'md18-way-out'], week = s.week
-    for (const id of chain) { const o = nextMissions(s).find(x => x.mission.id === id); expect(o, id).toBeTruthy(); if (id !== chain[0]) expect(nextMissions(s)[0]!.mission.day, `${id}: something of another day came in between`).toBe('matchday'); s = accept(s, id, o!.approaches[0]!.id); expect(s.day).toBe(6); s = resolve(s).state; expect(s.week, id).toBe(id === 'md18-way-out' ? week + 1 : week) }
+    for (const id of chain) { const o = nextMissions(s).find(x => x.mission.id === id); expect(o, id).toBeTruthy(); if (id !== chain[0]) expect(nextMissions(s)[0]!.mission.day, `${id}: something of another day came in between`).toBe('matchday'); s = accept(s, id, o!.approaches[0]!.id); expect(s.day).toBe(6); expect(midMatchday(s), id).toBe(true); s = resolve(s).state; expect(midMatchday(s), id).toBe(id !== 'md18-way-out'); expect(s.week, id).toBe(id === 'md18-way-out' ? week + 1 : week) }
     expect(nextMissions(s).some(o => o.mission.id === 'md19-morning')).toBe(true)
   })
   it('however long he walks to the ground, no night falls between the moments of one matchday; an early road behind the clock is another day', () => {
     // Hapoel on foot: his door to the ground is 334 seconds, 223 minutes of the street's clock
-    for (const walk of [8, 90, 223]) { let clock = missionStart(missionById('md01-turnstile')!)
+    for (const walk of [8, 90, 223]) for (const each of [15, 40, 80, 120]) { let clock = missionStart(missionById('md01-turnstile')!)
       for (const id of ['md01-turnstile', 'md02-green', 'md05-kickoff', 'md08-goal', 'md16-whistle', 'md18-way-out']) { const hour = missionStart(missionById(id)!), t = turnTo({clock, hour, seen: 6, today: 6, onDay: true})
-        expect(t?.k, `${id} after ${walk}`).not.toBe('night'); if (t) clock = t.to; expect(turnFor(clock, hour, true), id).toBeNull(); clock = wrapDay(clock + (id === 'md01-turnstile' ? walk : 25)) } }
+        expect(t?.k, `${id} after ${walk}`).not.toBe('night'); if (t) clock = t.to; expect(turnFor(clock, hour, true), id).toBeNull(); clock = heldClock(clock, clock + (id === 'md01-turnstile' ? walk : 0) + each, id !== 'md18-way-out') } }
+    expect(heldClock(DAY_HOLD + 5, DAY_HOLD + 6, true)).toBe(DAY_HOLD + 6); expect(heldClock(DAY_HOLD, DAY_HOLD + 1, false)).toBe(DAY_HOLD + 1)
     expect(turnTo({clock: 16 * 60 + 38, hour: 5 * 60 + 35, seen: 6, today: 6, onDay: true})?.k).toBe('night')
   })
   it('a matchday scene taken in the middle of the week has its night, and a chapter of another day takes him home from the ground', () => {
@@ -160,6 +161,19 @@ describe('LIFE · a day is a day', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(src).toContain('focusOf({...pl, state: toMatchday(pl.state)}) ?? f0'); expect(src.match(/sceneAhead\(\)/g)!.length).toBeGreaterThanOrEqual(3); expect(src).toContain('sceneAhead().onMatchday ? toMatchday(was)')
     expect(src).toContain('if (!hourOf || clockAt !== undefined) { loadedAt.current = false; return }'); expect(src).toContain('turnYes({clock: clockRef.current')
-    expect(src).toContain('if (t && !loadedAt.current)'); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
+    expect(src).toContain("if (t && (!loadedAt.current || t.k === 'night'))"); expect(src).toContain('heldClock(clockRef.current, clockAfter(clockRef.current, real), midDay.current)'); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
+  })
+})
+
+describe('LIFE · the day going by is let through every door to a film', () => {
+  it('every picture a turn can ask for is shown with its hours, and an old morning without hours is not', () => {
+    for (const later of [true, false]) for (const inRoom of [true, false]) for (const matchday of [true, false]) {
+      const id = turnFilm({later, inRoom, matchday}); expect(bridgeLive({id, hours: {from: 600, to: 1100}}), id).toBe(true); expect(filmLength(id), id).toBeGreaterThan(1)
+      if (id === 'new-day' || id === 'matchday-morning') { expect(filmLive(id)).toBe(false); expect(bridgeLive({id})).toBe(false) } }
+  })
+  it('the host asks that question, and no other, where a turn is played', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), at = src.indexOf('const playBridge = useCallback'), head = src.slice(at, at + 400)
+    expect(head).toContain('!bridgeLive(b)'); expect(head).not.toContain('filmLive(b.id)')
+    expect(src).toContain('const id = turnFilm({')
   })
 })

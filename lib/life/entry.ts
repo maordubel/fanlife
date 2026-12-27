@@ -44,6 +44,8 @@ function peekRaw(raw: string | null): SavePeek | null {
 export function peekSave(store: Pick<Storage, 'getItem'> | null, club: string): SavePeek | null {
   try { return store ? peekRaw(store.getItem(SAVE_PREFIX + club)) ?? peekRaw(store.getItem(SAVE_PREFIX + club + '.prev')) : null } catch { return null }
 }
+/** the life is open: he was in it when the page went away, and did not leave it by its menu (save.ts → openKey) */
+export function isOpenLife(store: Pick<Storage, 'getItem'> | null, club: string): boolean { try { return store?.getItem(SAVE_PREFIX + club + '.open') === '1' && !!peekSave(store, club) } catch { return false } }
 export type EntrySettings = {sound: boolean; music: number; quality: 'lite' | 'high' | null; reduced: boolean; captions: boolean; lang?: 'en' | 'he' | 'el'}
 export function readEntrySettings(store: Pick<Storage, 'getItem'> | null): EntrySettings {
   let o: Record<string, unknown> = {}; try { o = JSON.parse(store?.getItem(SETTINGS_KEY) ?? '{}') ?? {} } catch { /* defaults */ }

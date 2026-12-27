@@ -18,13 +18,12 @@ describe('LIFE · the cupboard (lib/life/hood/cupboard.ts)', () => {
     const c = cup()
     expect(c.rail).toEqual([]); expect(c.shop).toEqual([]); expect(c.shelf).toEqual([]); expect(c.total).toBe(0)
   })
-  it('hangs the first shirt as the season he was seven, and knows the chapter, the age, the year and the film of every kept thing', () => {
+  it('hangs the first shirt as the season he was seven, and knows the chapter, the age and the year of every kept thing', () => {
     const c = cup({keeps: ['scarf', 'shirt', 'ticket'], moments: {'six-short': 'wear'}})
     expect(c.rail.map(h => [h.year, h.how])).toEqual([[BORN + FIRST_SHIRT_AGE, 'first']])
     const shirt = c.shelf.find(k => k.id === 'shirt')!
-    expect(shirt).toMatchObject({mission: 'six-short', age: 7, year: BORN + 7, film: 'first-shirt', momentKey: 'story.moment.six-short.wear.after', art: `/k/${BORN + 7}.svg`})
-    expect(c.shelf.find(k => k.id === 'ticket')!.film).toBe('with-dad')
-    expect(c.shelf.find(k => k.id === 'scarf')!.film).toBe('the-scarf')
+    expect(shirt).toMatchObject({mission: 'six-short', age: 7, year: BORN + 7, momentKey: 'story.moment.six-short.wear.after', art: `/k/${BORN + 7}.svg`})
+    for (const k of c.shelf) expect(k).not.toHaveProperty('film') // (no old film is offered again)
     for (const k of c.shelf) { expect(storyWord(k.nameKey), k.nameKey).not.toBe(k.nameKey); expect(storyWord(k.lineKey!), k.lineKey!).not.toBe(k.lineKey); if (k.momentKey) expect(storyWord(k.momentKey)).not.toBe(k.momentKey) }
   })
   it('sells only seasons he has lived: none from before he was seven, none from the future', () => {
@@ -52,7 +51,7 @@ describe('LIFE · the cupboard (lib/life/hood/cupboard.ts)', () => {
     expect(c.total).toBe(2 + 1 + 1 + 1)
   })
   it('has the words', () => {
-    for (const k of ['hood.cup.title', 'hood.cup.rail', 'hood.cup.shelf', 'hood.cup.stubs', 'hood.cup.again', 'hood.cup.buy', 'hood.cup.short', 'hood.slip.title', 'hood.kiosk.slip', 'hood.kiosk.rail', 'hood.film.skip']) expect(hoodWord(k), k).not.toBe(k)
+    for (const k of ['hood.cup.title', 'hood.cup.rail', 'hood.cup.shelf', 'hood.cup.stubs', 'hood.cup.buy', 'hood.cup.short', 'hood.slip.title', 'hood.kiosk.slip', 'hood.kiosk.rail', 'hood.film.skip']) expect(hoodWord(k), k).not.toBe(k)
   })
 })
 

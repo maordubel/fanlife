@@ -42,10 +42,11 @@ const ordinal=(n:number)=>`${n}${n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%1
 type Send=(a:Record<string,unknown>,ok?:string)=>void
 const ACTION_TIMEOUT_MS=30_000
 
-export function CareerApp({initial,friendlies=false,decades,wardrobe,shirts=[]}:{initial:CareerView;friendlies?:boolean;decades:number[];wardrobe:RumbleWardrobe;/** the club's documented home kits, drawn on the cards and the team sheet */shirts?:CareerShirt[]}){
+export function CareerApp({initial,friendlies=false,decades,wardrobe,shirts=[],onView}:{/** whoever holds this career open (LIFE's café) hears every state of it */onView?:(v:CareerView)=>void;initial:CareerView;friendlies?:boolean;decades:number[];wardrobe:RumbleWardrobe;/** the club's documented home kits, drawn on the cards and the team sheet */shirts?:CareerShirt[]}){
  const [v,setV]=useState(initial),[tab,setTab]=useState<Tab>('match'),[sheetSeen,setSheetSeen]=useState<string|null>(null),[msg,setMsg]=useState<{kind:'ok'|'error';text:string}|null>(null),[busy,start]=useTransition()
  // the match being watched: opened by kick-off, kept open through the stops and the final part, closed at "Continue"
  const [watch,setWatch]=useState<Watch|null>(initial.live?{id:initial.live.fixture,from:initial.live.prevStop}:null)
+ useEffect(()=>{onView?.(v)},[v,onView])
  const [winOpen,setWinOpen]=useState(initial.phase==='window'),[club,setClub]=useState<string|null>(null)
  // 17.11.2026 (the window "froze" at Thinking): a move that never answers, or a dropped connection, ends in words on the screen —
  // never an endless loader. The server's own lane gives up after 15 s per store call; the screen waits 30 s at most.

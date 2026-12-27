@@ -87,14 +87,15 @@ export const HTA_SCENE_ACTS: Readonly<Record<string, ActId | Readonly<Record<str
 
 export const DAY_PHASES = ['arrival', 'gate', 'place', 'stand', 'full-time', 'back-in-time'] as const
 export type DayPhase = typeof DAY_PHASES[number]
-/** what plays a phase: a step of the way, the gate beat, the concourse and the barrier, the live match or the night's film,
+/** what plays a phase: a step of the way, the gate beat, the concourse and the barrier, the live match or the night as it is told,
  *  the whistle and the way out, the morning paper with the archive's row (or the stub kept for a night it does not hold);
  *  on a way that stays away from the ground (no ticket, the kiosk's crate), the match on the radio, to the whistle */
-export type DayBy = 'road' | 'gate-beat' | 'concourse' | 'live' | 'film' | 'whistle' | 'paper' | 'radio'
+export type DayBy = 'road' | 'gate-beat' | 'concourse' | 'live' | 'told' | 'whistle' | 'paper' | 'radio'
 export type DayBeat = {phase: DayPhase; by: DayBy}
 
-/** the big nights whose stand is a film of its own (an away pen, a cup final far from home: the home stand cannot stand in) */
-export const NIGHT_FILMS: Readonly<Record<string, string>> = {'first-away': 'first-away', 'too-dear': 'cup-final'}
+/** the big nights far from home (an away pen, a cup final): the home stand cannot stand in, so the archive's night is told to
+ *  him goal by goal over the cards (the staged films that showed them went out with the old films, owner 27.12.2026) */
+export const NIGHT_TOLD: ReadonlySet<string> = new Set(['first-away', 'too-dear'])
 /**
  * The big nights whose canon keeps him from the ground on some ways (only the owner changes a canonical choice). None
  * since 22.12.2026: "the club, or the promise" became the promise kept at the match (young.ts, rule life-football-first);
@@ -109,7 +110,7 @@ const walked = (m: NightLike, approach: string): Mission['converge'][] | null =>
   const a = m.approaches.find(x => x.id === approach)
   return a ? [...a.steps, ...(a.stays ? [] : [m.converge])] : null
 }
-/** the way ends at the ground, so the night is held at the barrier and lived (job.ts → endsInside) or filmed */
+/** the way ends at the ground, so the night is held at the barrier and lived (job.ts → endsInside) or told */
 const endsAtGround = (m: NightLike, approach: string): boolean => { const w = walked(m, approach); return !!w?.length && atGround(w[w.length - 1]!) }
 
 /**
@@ -130,10 +131,9 @@ export function nightDay(m: NightLike, approach: string): DayBeat[] {
   // he reaches the ground: the gate beat (cinema/gate.ts: the chapter's own, else the stand's gate on the night's route)
   out.push({phase: 'gate', by: 'gate-beat'})
   if (!endsAtGround(m, approach)) return out
-  const film = NIGHT_FILMS[m.id]
-  if (film) {
-    // an away pen, a cup final far away: the stand is the night's film, from the gate to the whistle
-    out.push({phase: 'place', by: 'film'}, {phase: 'stand', by: 'film'}, {phase: 'full-time', by: 'film'})
+  if (NIGHT_TOLD.has(m.id)) {
+    // an away pen, a cup final far away: the night is told to him, from the gate to the whistle
+    out.push({phase: 'place', by: 'told'}, {phase: 'stand', by: 'told'}, {phase: 'full-time', by: 'told'})
   } else {
     // under the stand and up through the tunnel to his place at the barrier (concourse.ts, job.ts → barrierSpot)
     out.push({phase: 'place', by: 'concourse'})

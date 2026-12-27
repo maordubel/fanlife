@@ -4,19 +4,18 @@
  *
  * What this holds: walking seeded lives for every core club, nothing the story gives is shown anywhere (on him, in his
  * room, in the bag, in the cupboard, the album chip) before the chapter that gives it has resolved, and it is gone from
- * every surface once he gave it away; every reveal has a beat and its words; and the first match follows the screenplay
+ * every surface once he gave it away; every reveal has its words; and the first match follows the screenplay
  * (the boy on his father's shoulders has no scarf; the scarf goes on in Dad's hands, after, and not before).
  */
 import {describe, expect, it} from 'vitest'
 import {rng} from '@/lib/life/rush/level'
 import {accept, chapter, endDay, missionById, newLife, nextMissions, resolve, SPINE, walkAway, type StoryState} from '@/lib/life/hood/story'
-import {REVEALS, has, revealById, revealFrame, revealLength, revealShots, revealsIn, revealWords, revealFlag, worldShows, type RevealId} from '@/lib/life/hood/reveal'
+import {REVEALS, has, revealById, revealsIn, revealWords, revealFlag, worldShows, type RevealId} from '@/lib/life/hood/reveal'
 import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {bagOf} from '@/lib/life/hood/bag'
 import {cupboardOf} from '@/lib/life/hood/cupboard'
-import {filmAfter, filmFrame, filmLength, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {filmAfter, filmFrame, filmLength, filmLive, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
-import {cineFilm, cineFor, cineWords} from '@/lib/life/hood/cine/films'
 
 const W: FilmWorld = {hero: {x: 0, z: 0}, who: {x: 0.8, z: 0.4}, toward: {x: 0, z: -20}, seenFrom: {x: 0, z: 6}}
 /** the frames of a film every tenth of a second */
@@ -115,30 +114,11 @@ describe('nothing appears before its moment', () => {
 })
 
 describe('every reveal is a moment', () => {
-  it('every thing has a giver, a beat and its words', () => {
+  it('every thing has a giver and its words, and no staged film (owner, 27.12.2026: the old films are out)', () => {
     for (const r of REVEALS) {
-      const shots = revealShots(r.id)
-      expect(shots.length, r.id).toBeGreaterThan(0)
       for (const k of revealWords(r.id)) expect(HOOD_WORDS[k], k).toBeTruthy()
-      for (const s of shots) if (s.caption) expect(HOOD_WORDS[s.caption], s.caption).toBeTruthy()
-      // a chapter's own film is the beat of its hands: it really follows that chapter
-      if (r.film) expect(filmAfter(r.mission!), r.id).toBe(r.film)
       if (r.mission) expect(missionById(r.mission), r.id).toBeTruthy()
-      // he sees himself the first time he wears it: two seconds at least, once round him
-      if (r.wear) { const self = shots.find(s => s.part === 'self'); expect(self && self.dur >= 2, r.id).toBe(true); expect(revealShots(r.id, true).map(s => s.part)).toEqual(['self']) }
     }
-    // the big ones are longer than the small ones
-    expect(revealLength(revealShots('stub'))).toBeGreaterThan(revealLength(revealShots('drawer')))
-    expect(revealLength(revealShots('album'))).toBeGreaterThan(revealLength(revealShots('key')))
-  })
-
-  it('the hands shot: the scarf is not there, and then it is; the camera pushes in; every frame is a real frame', () => {
-    const shots = revealShots('scarf'), total = revealLength(shots)
-    const f0 = revealFrame('scarf', shots, 0, W), f1 = revealFrame('scarf', shots, shots[0]!.dur * 0.9, W), fe = revealFrame('scarf', shots, total, W)
-    expect(f0.scarf).toBe(false); expect(f1.scarf).toBe(true); expect(fe.done).toBe(true)
-    const d = (f: typeof f0) => Math.hypot(f.cam.x - f.hero.x, f.cam.z - f.hero.z)
-    expect(d(f1)).toBeLessThan(d(f0))
-    for (let t = 0; t <= total; t += 0.1) { const f = revealFrame('scarf', shots, t, W); for (const v of [f.cam.x, f.cam.y, f.cam.z, f.cam.lx, f.cam.ly, f.cam.lz]) expect(Number.isFinite(v)).toBe(true) }
   })
 
   it('a resolution reveals each thing once in a life', () => {
@@ -159,27 +139,7 @@ describe('the first match follows the screenplay', () => {
     expect(worldShows(newLife(), {wearing: true, cards: 0}).hero.scarf).toBe(false)
   })
 
-  it('the first match (cine): he comes to the ground without it, and Dad puts it on him there, inside the gate', () => {
-    const ctx = {night: null, club: 'hapoel-tel-aviv', year: 1990, scarf: false}
-    const f = cineFilm('first-match', ctx), hero = f.cast.find(r => r.id === 'hero')!
-    expect(cineFor('first-noise')).toBe('first-match'); expect(revealById('scarf').cine).toBe('first-match')
-    const i = f.shots.findIndex(x => x.beat === 'scarf'), start = f.shots.slice(0, i).reduce((a, x) => a + x.dur, 0)
-    // after the street and the turnstile, before the climb and the view of the pitch
-    expect(f.shots.slice(0, i).map(x => x.beat)).toEqual(['shoulders', 'turnstile'])
-    expect(f.shots[i + 1]!.beat).toBe('climb')
-    expect(hero.scarfAt).toBeGreaterThan(start); expect(hero.scarfAt).toBeLessThan(start + f.shots[i]!.dur)
-    // Dad is in the shot with his hands at the boy, and the shot has its words
-    expect(f.shots[i]!.acts.dad?.g.some(x => x[1] === 'shoulder')).toBe(true)
-    for (const k of cineWords(f)) expect(HOOD_WORDS[k], k).toBeTruthy()
-  })
-
-  it('the scarf arrives in Dad\'s hands: he is filmed without it, and then with it', () => {
-    const fs = frames('the-scarf')
-    expect(fs[0]!.scarf).toBe(false)
-    expect(fs[fs.length - 1]!.scarf).toBe(true)
-    const firstOn = fs.findIndex(f => f.scarf === true)
-    expect(firstOn).toBeGreaterThan(0)
-    expect(fs.slice(firstOn).every(f => f.scarf !== false)).toBe(true)
-    expect(revealById('scarf').mission).toBe('first-noise'); expect(filmAfter('first-noise')).toBe('the-scarf')
+  it('the scarf comes with its chapter, and no film of it plays', () => {
+    expect(revealById('scarf').mission).toBe('first-noise'); expect(filmAfter('first-noise')).toBeNull(); expect(filmLive('the-scarf')).toBe(false)
   })
 })

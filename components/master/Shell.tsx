@@ -25,11 +25,13 @@ import {InstallBanner,InstallButton,type InstallLabels} from '@/components/pwa/I
  * footer — in grey on a club's page, where its colours could be that club's rival's. Every page of the site is wrapped in this (CLAUDE.md rule 91), so a
  * screen can be new but it cannot be off-brand.
  */
-export function Shell({children,club,theme,locale='en',stop}:{children:ReactNode;club?:Club;theme?:ClubTheme;locale?:UiLocale;stop?:ReactNode}) {
+export function Shell({children,club,theme,locale='en',stop,seat=false}:{children:ReactNode;club?:Club;theme?:ClubTheme;locale?:UiLocale;stop?:ReactNode;seat?:boolean}) {
  const copy=locale==='he'?he:en
  const identity=theme||(club?clubTheme(club):undefined)
  // install this app: FAN LIFE on the hub, the club's own app on a club page (each page links its own manifest)
  const install:InstallLabels={install:copy.installApp,iosTitle:copy.installIosTitle,iosShare:copy.installIosShare,iosAdd:copy.installIosAdd,close:copy.installClose,bannerTitle:club?copy.installApp:copy.installBannerTitle,bannerBody:copy.installBannerBody,later:copy.installLater}
+ // `seat`: the page is shown inside another FAN LIFE screen (Legends Manager in LIFE's café): the paper, without a second masthead, footer and tab bar
+ if(seat)return <div className="fl mag" dir={localeDirection(locale)} lang={locale}>{children}</div>
  return <div className={`fl mag${identity?' club-theme':''}`} data-club={club?.id} data-pattern={identity?.pattern} data-rival-no={identity?rivalBans(identity).join(' ')||undefined:undefined} dir={localeDirection(locale)} lang={locale} style={identity?themeStyle(identity,locale):{'--club':MASTER_PRIMARY} as CSSProperties}>
   <div className="mag-top"><div className="mag-top-in">
    <Link href="/" className="mag-logo" aria-label="FAN LIFE"><img className="mag-seal-logo" src={identity?'/brand/fanlife/logo-mono.webp':'/brand/fanlife/logo-96.webp'} alt="" width={40} height={40}/>Fan <b>Life</b></Link>

@@ -1,6 +1,6 @@
 /**
  * LIFE · one body settled into a pose with nobody watching it move: the supporters of the stands, the street's far people and
- * the players are baked once from a clip (look/crowd.ts, look/standPeople.ts, cine/crowd.ts), so they never pass through the
+ * the players are baked once from a clip (look/crowd.ts, look/standPeople.ts), so they never pass through the
  * troupe. They get the same hands, elbows, fingers and feet as the people beside them (owner, 24.12.2026: "all the background
  * people" too).
  */

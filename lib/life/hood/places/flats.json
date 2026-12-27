@@ -204,6 +204,36 @@
      "purpose": "count the hours to kick-off"
     }
    ]
+  },
+  {
+   "place": "tattoo",
+   "room": "Tattoo room",
+   "w": 5.8,
+   "d": 5.0,
+   "atmosphere": "A needle humming, drawings to the ceiling",
+   "occupants": "",
+   "props": [
+    {
+     "id": "tattoo.tattoo-room.01",
+     "object": "tattoo bench",
+     "purpose": "lie down and choose"
+    },
+    {
+     "id": "tattoo.tattoo-room.02",
+     "object": "flash board",
+     "purpose": "look at the drawings on the wall"
+    },
+    {
+     "id": "tattoo.tattoo-room.03",
+     "object": "table",
+     "purpose": "see the stencils laid out"
+    },
+    {
+     "id": "tattoo.tattoo-room.04",
+     "object": "door",
+     "purpose": "leave"
+    }
+   ]
   }
  ]
 }

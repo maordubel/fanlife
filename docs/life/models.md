@@ -9,10 +9,10 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `assets/cast/boy` | boy | any | every club | 38632 | 1472 |  | chapter1986, flowArtSpec, people +13 |
-| `assets/cast/father` | father | any | every club | 45488 | 2194 |  | UiQa, HoodHost, characters +22 |
-| `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | cine, castWear, human +6 |
+| `assets/cast/father` | father | any | every club | 45488 | 2194 |  | UiQa, HoodHost, characters +18 |
+| `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | castWear, human, kit +5 |
 | `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | people, sprites, human +7 |
-| `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, cine, castWear +6 |
+| `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, castWear, human +5 |
 | `assets/cast/grandmother` | grandmother | any | every club | 41026 | 2106 |  | human, kit, life |
 | `assets/cast/look-fan-man-00s` | fan, man, supporter, crowd, terrace | 2000–2009 | every club | 31904 | 1413 |  | looks, terracePeople |
 | `assets/cast/look-fan-man-20s` | fan, man, supporter, crowd, terrace | 2020– | every club | 29422 | 1245 |  | looks, terracePeople |
@@ -55,9 +55,9 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/look-neighbour` | neighbour | any | every club | 39508 | 1740 |  | looks |
 | `assets/cast/look-rival` | rival | any | every club | 35402 | 1649 |  | looks |
 | `assets/cast/look-wild` | wild | any | every club | 30703 | 1553 |  | looks |
-| `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +14 |
+| `assets/cast/mother` | mother | any | every club | 51823 | 2018 |  | HoodHost, characters, flowArtSpec +13 |
 | `assets/cast/mother_heavy` | mother, heavy | any | every club | 43018 | 2024 |  | castWear, human, kit +2 |
-| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +35 |
+| `assets/cast/teen` | teen | any | every club | 37775 | 1503 |  | HoodHost, era, flowArtSpec +33 |
 | `assets/jersey/12-arms` | shirt, jersey, kit, arms | any | every club | 8260 | 100 |  | **not named in code** |
 | `assets/jersey/12-crew` | shirt, jersey, kit, crew | any | every club | 48383 | 435 |  | **not named in code** |
 | `assets/jersey/12-crew-lite` | shirt, jersey, kit, crew, lite | any | every club | 13826 | 155 |  | **not named in code** |
@@ -207,7 +207,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +39 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +37 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +7 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, worker-talks.gen +2 |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
@@ -351,7 +351,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/way-leo` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5856 | 137 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-new` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5492 | 129 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-old` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 7740 | 172 | 8.1 · 6.48 · 11.72 | roomKit |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +193 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +187 |
 
 ## Grounds
 
@@ -366,7 +366,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/crowd-20s` | crowd, supporters, terrace, matchday, instanced | 2015– | every club | 5119 | 113 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-80s` | crowd, supporters, terrace, matchday, instanced | –1994 | every club | 5119 | 117 | 0.72 · 2 · 0.43 | set |
 | `games/gate` | gate, turnstile, entrance, matchday, security, barrier, stadium wall | any | every club | 3970 | 114 | 36 · 19.22 · 30.87 | arena, hands, level +3 |
-| `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | hush, set, turn +4 |
+| `games/terrace` | terrace, stand, steps, concrete, crush barrier, floodlight, matchday, away end, pitch side | any | every club | 7808 | 196 | 60 · 21.62 · 34.97 | hush, set, turn +5 |
 | `goumas/inside-seats` | stadium, stand, seats, pitch, floodlight, matchday, away | 1998–2003 | aek-athens | 75234 | 1501 | 1793.56 · 216.22 · 2889.44 | bloomfieldAsset, bloomfieldOld |
 | `goumas/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, away | 1979–1997 | aek-athens | 48594 | 945 | 1793.56 · 216.22 · 2889.44 | bloomfieldAsset, bloomfieldOld |
 | `karaiskakis/inside-seats` | stadium, stand, seats, roof, pitch, matchday, away | 2004– | olympiacos | 98096 | 1906 | 211.48 · 36.9 · 172.56 | bloomfieldAsset, bloomfieldOld |
@@ -386,7 +386,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/bucket` | bucket, paint, pot, banner | any | every club | 220 | 13 | 0.54 · 0.36 · 0.53 | matchday, set, turn +1 |
 | `games/cab` | taxi, cab, car, seats, night, road, friends | any | every club | 5286 | 159 | 2.04 · 1.58 · 4.37 | arena, close, last +2 |
 | `games/cab-door` | car door, taxi, door | any | every club | 94 | 9 | 0.09 · 0.95 · 0.81 | close, set |
-| `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories +1 |
+| `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories +2 |
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
 | `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 4298 | 126 | 18 · 6.62 · 12.3 | hands, last, set +4 |
 | `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | flight, hands, hush +8 |
@@ -413,7 +413,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/hotel` | hotel, building, windows, night, derby | any | every club | 6540 | 183 | 44 · 22.2 · 29.7 | set, ultras |
 | `games/hump` | speed hump, road | any | every club | 62 | 10 | 4.35 · 2.15 · 0.8 | last, set |
 | `games/jackets` | jackets, goal, jumpers, football, yard | any | every club | 608 | 29 | 0.36 · 0.49 · 0.34 | set, yard |
-| `games/lights` | traffic light, road, junction | any | every club | 568 | 23 | 4.29 · 4.78 · 1.04 | hush, last, set |
+| `games/lights` | traffic light, road, junction | any | every club | 568 | 23 | 4.29 · 4.78 · 1.04 | hush, last, set +1 |
 | `games/load-bag` | bag, kit bag, luggage | any | every club | 350 | 16 | 0.58 · 0.61 · 0.35 | **not named in code** |
 | `games/load-cake` | cake, box, ribbon, luggage | any | every club | 100 | 7 | 0.57 · 0.3 · 0.51 | **not named in code** |
 | `games/load-cooler` | cool box, food, bus, luggage | any | every club | 144 | 15 | 0.62 · 0.53 · 0.52 | **not named in code** |
@@ -436,9 +436,9 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/shelf` | shelf, storeroom, boxes, furniture | any | every club | 402 | 21 | 1.9 · 1.92 · 0.6 | set, ultras, district +2 |
 | `games/shutter` | shutter, garage door, storeroom, exit | any | every club | 404 | 15 | 5.9 · 3.22 · 0.1 | set, ultras, district +2 |
 | `games/signal` | traffic light, signal, street, road | any | every club | 90 | 9 | 0.42 · 3.3 · 0.38 | set, square, throng +2 |
-| `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | arena, flight, hands +5 |
+| `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | arena, flight, hands +4 |
 | `games/store` | storeroom, room, warehouse, inside, rival | any | every club | 2142 | 71 | 6.4 · 2.8 · 15.05 | set, turn, ultras |
-| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3632 | 122 | 21.2 · 10.71 · 8.5 | aerial, close, flight +9 |
+| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3632 | 122 | 21.2 · 10.71 · 8.5 | aerial, close, flight +8 |
 | `games/table` | cafe table, table, stickers, cards | any | every club | 3978 | 115 | 6 · 2.99 · 6.3 | aerial, flight, hands +12 |
 | `games/tabor` | drum, tabor, march, music, supporters | any | every club | 732 | 31 | 0.52 · 0.3 · 0.51 | flight, set, ultras |
 | `games/touch` | touchline, pitch, boards, ball boy, ground | any | every club | 1474 | 42 | 34 · 0.71 · 25.02 | face, hands, last +2 |

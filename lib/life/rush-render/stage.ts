@@ -51,12 +51,13 @@ import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type BusR
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {createStills} from './stills'
-import {beaconNear, capFor, lightStreet, onPhone, pictureCap, sendAt, sendUnder} from './look/diet'
+import {beaconNear, capFor, lightStreet, onPhone, onSmallDesk, pictureCap, sendAt, sendUnder} from './look/diet'
 import {asked, ceilingFor, pictureStream, storeFor} from './look/stream'
 import {coldKeeper, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
-import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
+import {deskCard, noteSlowCard} from './look/card'
+import {deskCityLadder, gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
@@ -107,6 +108,8 @@ import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
+import {inkKey, type InkFacts, type InkMark, type InkPart} from '../hood/ink'
+import {createInk} from './look/ink'
 import {BESIDE, besideAt, castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type HumanOptions, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {createStreetOutfits, type Worn} from './streetOutfits'
@@ -138,6 +141,7 @@ import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, po
 import {chalkMaterial, chalkRing} from './look/guide'
 
 export type Quality = 'high' | 'lite'
+export type HoodInk = {marks: readonly InkMark[]; facts: InkFacts}
 export type View = {/** a close-up is opening over the street: the lens goes into the thing in front of him first (acts3d/entry.ts) */ into?: boolean; hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
   relations?: Readonly<Record<string,unknown>>
@@ -145,6 +149,7 @@ export type View = {/** a close-up is opening over the street: the lens goes int
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; /** whose face the line asks for, which beat it is, and the line that hits (hood/speech/view.ts) */ want?: Face | null; at?: string; hit?: string | null; /** his own lips, when the line is his */ mine?: number; /** what his hands do with his line */ hands?: Gesture | null; /** a cry: the lens is knocked once each time this changes */ punch?: string | null; /** a thing passing from hand to hand on this beat (hood/speech/handover.ts) */ pass?: (Handover & {at: string}) | null} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null; /** the person who has the next thing for him, when nothing is open (guide.ts): a softer light over them */ giver?: {x: number; z: number} | null
+  /** what is tattooed on him (hood/ink.ts) */ ink?: HoodInk | null
   /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
@@ -209,8 +214,8 @@ export type Stage = {
   /** U27 photo mode: the frame as it stands now, drawn and read in one go (the canvas keeps no buffer between frames) */
   photo(): string | null
   /** his clothes changed while the street stands still behind a screen: he is dressed and stands at ease now (the changing room) */
-  dress(hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null} | null): void
-  /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean): string | null
+  dress(hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null; ink?: HoodInk | null} | null): void
+  /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean, /** close on one part of him (the tattoo room) */ at?: InkPart): string | null
   /** the people of a game drawn on the glass, photographed now as they are today (stills.ts); whoever is not dressed yet is not in it: ask again */
   stills(asks: readonly import('../hood/acts/people').StillAsk[], /** him alone and near: a bigger picture */ fine?: boolean): import('./stills').Still[]
   /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
@@ -307,7 +312,7 @@ const PAPER_FOLK: Readonly<Record<Exclude<import('../hood/acts/people').StillWho
 
 /** what the yard's other boys wear: nobody's colours */
 const BOYS = ['#5c7480', '#8a8478', '#4f5b52', '#6d5a66'] as const
-export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the rival's ground tonight is played at */ awayAt?: () => RivalId | null; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {/** the whole street is too much for this computer's card, and the next one built is the light one (look/card.ts) */ onSlow?: () => void; standView?: () => 'family' | 'ultras'; /** the rival's ground tonight is played at */ awayAt?: () => RivalId | null; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -318,11 +323,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const homeLens = createHomeLens(pilotCity && level.hood?.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : null)
   const offHome = (p: THREE.Vector3, sim: {x: number; z: number}, dt: number | null = null) => homeLens.keep(p, sim, dt, (thresholds?.probe().home ?? 0) > 0)
   const arrivals = createArrivals()
-  const phone = onPhone(), lite = lightStreet(quality, phone)
+  const phone = onPhone(), lite = lightStreet(quality, phone || onSmallDesk())
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
   // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
-  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
+  const sharp = lite && realCity ? !phone && !gpuHurt() ? deskCityLadder(window.devicePixelRatio, deskCard() === 'soft') : phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
   const dprMax = sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
   renderer.info.autoReset = false
@@ -948,7 +953,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   /** the street's short memory of who has just reacted to him (streetBrain.ts) */
   const brain = newBrain(), noticeSeed = spec.seed
   const crewOf: (Crew | undefined)[] = [], crewSet = new Set(level.hood?.crews ?? [])
-  ;[...level.standers.filter(s => !crewSet.has(s)), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
+  // the cast book's people of every age are here from the first day: each is drawn in his own years (the loop below), or whoever comes into his life later talks and is not seen
+  const bodies = level.hood?.bodies
+  ;[...level.standers.filter(s => !crewSet.has(s) && !(bodies && s.cast)), ...(bodies ?? []), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.cast ? {cast: s.cast, meet: 0} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)
@@ -1147,6 +1154,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     : undefined
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
   // the season's shirt on his body: its record in the kit book, painted on the jersey's own cloth (lib/kit/worn, human/jersey.ts)
+  const inked = createInk(lite || phone); let inkSaid = '', inkBeat = 0
   const cloths = createCloths({lite: lite || phone}); let wornKit: import('../../kit/worn/record').WornKit | null = null
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
@@ -1260,6 +1268,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const mark = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: arrowTex, transparent: true, depthWrite: false, toneMapped: false, fog: false})))
   const ARROW_W = 0.5, ARROW_H = ARROW_W * 393 / 256
   mark.scale.set(ARROW_W, ARROW_H, 1); mark.renderOrder = 5; scene.add(mark)
+  let markLow = 2.3, markBig = 1
   const badgeTex = keep(canvasTex(128, 128, (g, w) => { const r = w / 2
     g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(r, r + 4, r - 8, 0, Math.PI * 2); g.fill()
     g.fillStyle = bannedColour(skin.p, skin) ? '#1d2230' : skin.p; g.beginPath(); g.arc(r, r, r - 10, 0, Math.PI * 2); g.fill()
@@ -1618,7 +1627,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const SCALES: readonly number[] = sharp ? sharp.scales : lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
   const sharpGov = sharp ? sharpGovernor(sharp) : null
-  let slowCityFrames = 0, gov = sharp ? sharp.start : 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
+  let slowT = 0, slowCityFrames = 0, gov = sharp ? sharp.start : 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
   duskDress?.mirrorEvery(mirrorN)
   const applyScale = () => { renderer.setPixelRatio(dprMax * SCALES[gov]!); renderer.setSize(viewW, viewH, false); composer.setPixelRatio(dprMax * SCALES[gov]!); composer.setSize(viewW, viewH) }
   const govern = (ms: number) => {
@@ -1640,6 +1649,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       applyScale(); govHold = 25; govMs = 24
       return
     }
+    // the desk's street, already at its softest, still far from smooth: this card is given the light one (look/card.ts)
+    if (!lite && realCity) { slowT = gov === SCALES.length - 1 && govMs > 36 ? slowT + ms : 0; if (slowT > 5000) { slowT = -1e9; if (noteSlowCard()) o.onSlow?.() } }
     if (frames < (realCity ? 12 : 45) || --govHold > 0) return
     if (!sharpGov && govMs > 24 && gov < SCALES.length - 1) { gov++; applyScale(); govHold = 50; if (gov >= 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
     else if (govMs > 21 && mirrorN < 2) { duskDress?.mirrorEvery(++mirrorN); govHold = 50 }
@@ -1685,11 +1696,13 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   // and tips it up or down; the game's own turns (a ball held out, the pitch, the court) wait while he is looking
   let lookPend = 0, lookPitch = 0, lookT = -99
   const chest = new THREE.Vector3(), viewDir = new THREE.Vector3()
-  // the marks on the ground at his feet that point the way (three chevrons; a game mark, so the day never tints them)
-  const wayMarks: THREE.Mesh[] = []
-  { const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.42, 0.34, 0, -0.08, 0.2, 0, -0.2, 0, 0, 0.12, -0.2, 0, -0.2, -0.34, 0, -0.08], 3)); g.setIndex([0, 1, 3, 1, 2, 3, 0, 3, 5, 3, 4, 5]); g.computeVertexNormals()
-    const col = new THREE.Color(bannedColour(skin.p, skin) ? '#ffffff' : skin.p).lerp(new THREE.Color('#ffffff'), 0.55)
-    for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(g, keep(new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}))); m.userData.dayFixed = true; m.renderOrder = 3; m.visible = false; scene.add(m); wayMarks.push(m) } }
+  // ONE arrow on the ground ahead of him points the way (owner, 27.12.2026: "the guiding arrow under and over him is not clear"):
+  // three thin chevrons blinked at his own feet. A game mark: cream with a dark edge, so it reads on asphalt, sand and at night
+  const wayTex = keep(canvasTex(128, 160, g => { g.lineJoin = 'round'; g.beginPath(); g.moveTo(64, 12); g.lineTo(116, 74); g.lineTo(84, 74); g.lineTo(84, 146); g.lineTo(44, 146); g.lineTo(44, 74); g.lineTo(12, 74); g.closePath()
+    g.lineWidth = 16; g.strokeStyle = '#1d2230'; g.stroke(); g.fillStyle = '#f4ead8'; g.fill() }))
+  wayTex.colorSpace = THREE.SRGBColorSpace
+  const wayArrow = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.8, 1).rotateX(-Math.PI / 2).rotateY(Math.PI)), keep(new THREE.MeshBasicMaterial({map: wayTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false})))
+  wayArrow.renderOrder = 3; wayArrow.visible = false; dayFix(wayArrow); scene.add(wayArrow); let wayTurn = 0, /** how far the thing he is after was at the last frame */ aimOff = Infinity
   let pairK = 0, talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
   // a thing that passes from hand to hand while they talk (handThing.ts)
   const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, handPass = createHandPass({scene, keep, club: clubThing}), shown = createShown({scene, keep, club: clubThing}), hpN = new THREE.Vector3()
@@ -1757,12 +1770,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     renderer.info.reset()
     if (dtReal > 0 && (realCity || !view.brief)) govern(dtReal * (sharpGov && view.halved ? 500 : 1000))
     schoolDress?.update(clock)
-    // the way: three marks on the ground in front of him, pointing where to walk now
-    { const wy = view.hood?.way, show = !!wy && !view.film && !view.arena && !view.hood?.talk && !view.ending && Math.hypot(wy.x - sim.x, wy.z - sim.z) > 3.2
-      const a = show ? Math.atan2(wy!.x - sim.x, wy!.z - sim.z) : 0
-      wayMarks.forEach((m, i) => { const mat = m.material as THREE.MeshBasicMaterial, want = show ? 0.2 + 0.6 * Math.max(0, Math.sin(t * 3.2 - i * 0.9)) : 0
-        mat.opacity += (want - mat.opacity) * Math.min(1, dt * 6); m.visible = mat.opacity > 0.02
-        if (show) { const d = 2.1 + i * 1.15; m.scale.setScalar(1.7); m.position.set(sim.x + Math.sin(a) * d, hero.position.y + 0.05, sim.z + Math.cos(a) * d); m.rotation.y = a } }) }
+    // the way: one arrow on the ground ahead of him, turning with the way; it is gone once the mark over the thing itself is near
+    { const wy = view.hood?.way, near = aimOff < 6, show = !!wy && !near && !view.film && !view.arena && !view.hood?.talk && !view.ending && Math.hypot(wy.x - sim.x, wy.z - sim.z) > 0.8
+      const mat = wayArrow.material as THREE.MeshBasicMaterial; mat.opacity += ((show ? 0.92 : 0) - mat.opacity) * Math.min(1, dt * 7); wayArrow.visible = mat.opacity > 0.02
+      if (show) { const a = Math.atan2(wy!.x - sim.x, wy!.z - sim.z), d = 2.7 + Math.max(0, Math.sin(t * 3)) * 0.22
+        wayTurn += Math.atan2(Math.sin(a - wayTurn), Math.cos(a - wayTurn)) * Math.min(1, dt * 9)
+        wayArrow.position.set(sim.x + Math.sin(wayTurn) * d, hero.position.y + 0.06, sim.z + Math.cos(wayTurn) * d); wayArrow.rotation.y = wayTurn } }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
     { // the crowd lives the match it watches: in the air at our goal (and at the goal's film), a breath held near a goal
       groundQuiet = view.hood?.groundFull === false
@@ -1998,6 +2011,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     // ONE quiet mark at a time (owner, 22.12.2026): far off a thin thread of light says where; nearer, the arrow over the place or
     // the badge over the person; at a place's own foot a fine ring. Nothing is ever drawn across a person.
     const person = soft || curStep?.kind === 'talk'
+    aimOff = target ? Math.hypot(target.x - sim.x, target.z - sim.z) : Infinity
     beacon.visible = halo.visible = false
     if (target) {
       const bx = curStep?.kind === 'stop' ? curStep.x + 0.4 : target.x
@@ -2006,16 +2020,22 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const away = beaconNear(Math.hypot(sim.x - bx, sim.z - target.z))
       ;(beacon.material as THREE.MeshBasicMaterial).opacity = (0.2 + Math.sin(t * 1.4) * 0.03) * beaconNear(Math.hypot(sim.x - bx, sim.z - target.z))
       beacon.scale.x = beacon.scale.z = 0.26
-      beacon.visible = marked && away > 0; halo.visible = marked && !person && away < 0.5
+      beacon.visible = marked && away > 0; halo.visible = false // (a ring at the place's foot read as a ring under him: the arrow alone says it)
       // (its point a hand over the head, bouncing like a game's waypoint: a drop and a little squash at the foot of it)
       const bob = Math.abs(Math.sin(t * 2.8)), squash = 1 + (1 - bob) * 0.06
-      mark.position.set(bx, (level.place === 'flat' ? 1.95 : 2.3) + ARROW_H / 2 + bob * 0.16, target.z); mark.scale.set(ARROW_W * squash, ARROW_H / squash, 1)
+      // the arrow stays over the thing itself from far to his hand (owner, 27.12.2026): larger with distance so it reads down a
+      // street, small and low once he is close, so it never hangs over his own head nor out of the frame
+      const off = Math.hypot(sim.x - bx, sim.z - target.z), grow = off < 3.2 ? 0.62 : Math.min(3.4, 0.9 + off * 0.045), low = off < 3.2 ? 1.25 : level.place === 'flat' ? 1.95 : 2.3
+      markLow += (low - markLow) * Math.min(1, dt * 8); markBig += (grow - markBig) * Math.min(1, dt * 8)
+      mark.position.set(bx, markLow + ARROW_H * markBig / 2 + bob * 0.16, target.z); mark.scale.set(ARROW_W * squash * markBig, ARROW_H / squash * markBig, 1)
     }
-    // (within a few steps the arrow would hang out of the frame over his head: there the ring is the mark)
-    mark.visible = !!target && marked && !person && !view.ending && Math.hypot(sim.x - mark.position.x, sim.z - mark.position.z) > 3
+    // (standing on the spot itself, the button beside him says what is done there)
+    mark.visible = !!target && marked && !person && !view.ending && Math.hypot(sim.x - mark.position.x, sim.z - mark.position.z) > 1.1
     const talkNpc = curStep?.kind === 'talk' ? npcs.find(n => n.step === sim.step) : null
-    tag.visible = !!talkNpc && !view.ending && Math.hypot(sim.x - talkNpc.x, sim.z - talkNpc.z) > 2.6   // in reach, the words beside him say it
-    if (talkNpc) { tag.position.set(talkNpc.x, (talkNpc.fig.scale.y || 1) * 2.3 + Math.sin(t * 3) * 0.08, talkNpc.z) }
+    // the badge over whoever he is after: the one of the step, or the one who has the next thing for him (it had no mark but the thread)
+    const whom = talkNpc ?? (person ? target : null), awayW = whom ? Math.hypot(sim.x - whom.x, sim.z - whom.z) : 0, tagBig = Math.min(1.5, 0.3 + awayW * 0.014)
+    tag.visible = !!whom && marked && !view.ending && awayW > 2.6   // in reach, the words beside him say it
+    if (whom) { tag.scale.set(tagBig, tagBig, 1); tag.position.set(whom.x, (talkNpc?.fig.scale.y || 1) * 2.15 + tagBig / 2 + Math.sin(t * 3) * 0.08, whom.z) }
     // something picked up bursts: a ring and a flash in the club's colour where it was
     pickups.forEach((p, i) => { if (sim.got[i] && !gotSeen[i]) { gotSeen[i] = true; const b = bursts.find(x => x.t > 0.7); if (b) { b.t = 0; b.ring.position.set(p.g.position.x, 0.05, p.g.position.z); b.flash.position.set(p.g.position.x, 0.6, p.g.position.z) } } else if (!sim.got[i]) gotSeen[i] = false })
     bursts.forEach(b => {
@@ -3200,7 +3220,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   function dispose() {
     propKeep.end()
     standDress?.dispose?.()
-    cloths.dispose()
+    cloths.dispose(); inked.dispose()
     bills?.dispose(); edge?.dispose(); horizon?.dispose(); wideCity?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
@@ -3545,14 +3565,16 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const actSoon = (kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']) => { /* who is in the scene has his look here before it opens: nobody changes in front of him */ if ((kind === 'hush' || kind === 'flight') && troupe && lookRows.length) for (const m of [kind === 'hush' ? motherLook() : null, storyLook('elder', 32, spec.skin, lookRows)]) if (m) void loadLook(m, !lite).catch(() => undefined)
     void arena?.soon(kind).then(g => { if (g) return compileSafe(g, cam, scene) }).catch(() => undefined) }
   /** what he has on, put on him: every frame, and by hand while the street behind a screen stands still (`dress`) */
-  const wearHim = (hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null} | null | undefined, unknown: boolean, held: boolean): void => {
+  const wearHim = (hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null; ink?: HoodInk | null} | null | undefined, unknown: boolean, held: boolean): void => {
     const want = !unknown && (hood?.shirt !== false || !!shopping?.shot()?.wear) && !held
     // his own clothes (closet.ts) are on him whether or not he has a shirt yet
     const own = hood?.wear ?? null, kw = want ? shopping?.shot()?.wear ?? own : null, mine = unknown ? null : kw ? kw.outfit ?? null : own?.outfit?.parts ? own.outfit : null, kk = kw?.key ?? mine?.key ?? (unknown ? 'unknown' : '')
     if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const over = mine, tex = kw && !kw.bare && !over?.print ? cloths.of(kw.worn, kw.print) : null, last = wornKit; wornKit = kw?.worn ?? null; troupe.recast(hero, heroCast, {top: want ? (kw ? (kw.bare && !over?.parts?.top ? PLAIN_TOP : kw.main) : skin.p) : unknown ? '#59636f' : PLAIN_TOP, outfit: over, jersey: tex && kw ? {neck: kw.worn.neck, tex} : null, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want && !unknown ? skin.p : undefined}); dressHero(); if (last && last.id !== wornKit?.id) cloths.forget(last) }
+    // his tattoos: looked at when they change and a few times a second besides, because a shirt that has just arrived is a new arm
+    { const ink = unknown || !level.hood ? null : hood?.ink ?? null, k = ink ? inkKey(ink.marks) : ''; if (k !== inkSaid || k && inkBeat++ % 12 === 0) { inkSaid = k; inked.wear(humanOf(hero)?.model, ink?.marks ?? [], ink?.facts ?? null) } }
   }
   const dress = (hood: Parameters<typeof wearHim>[0]): void => { wearHim(hood, false, false); const t = performance.now() / 1000; for (let i = 0; i < 6; i++) pose(hero, {speed: 0}, t + i * 0.05, 0.05); troupe?.update(cam.position, hero, undefined, cam) }
-  const heroPhoto = (alone = false): string | null => {
+  const heroPhoto = (alone = false, at?: InkPart): string | null => {
     // alone: everything but him and the lights leaves the picture for one frame, and comes back
     const gone: THREE.Object3D[] = [], sky = scene.background, bright = renderer.toneMappingExposure
     const clear = () => { let at: THREE.Object3D = hero; while (at.parent) { for (const c of at.parent.children) if (c !== at && c.visible && !(c as THREE.Light).isLight && !(c as THREE.Camera).isCamera && !c.getObjectByProperty('isLight', true)) { c.visible = false; gone.push(c) } at = at.parent } }
@@ -3560,7 +3582,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     try {
       hero.visible = true; if (alone) { clear(); renderer.toneMappingExposure = Math.max(bright, 1.12) }
       const all = o.canvas.height, seen = Math.min(all, o.canvas.width / .74) // (the lens is as wide as the part of the canvas that is kept)
-      aimPortrait({who: 'hero', at: 'body', yaw: 14, dist: child ? 2.3 : 3.05, fov: THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(17)) * all / seen))}); cam.near = portraitNear; cam.updateProjectionMatrix(); cam.updateMatrixWorld()
+      aimPortrait({who: 'hero', at: 'body', yaw: 14, dist: child ? 2.3 : 3.05, fov: THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(17)) * all / seen))}); cam.near = portraitNear
+      if (at === 'neck') for (const s of (hero.userData as FigureData).scarf ?? []) if (s.visible) { s.visible = false; gone.push(s) }
+      { const m = at ? humanOf(hero)?.model : null, q = m && at ? inked.view(m, at) : null; if (q) { const k = at === 'neck' ? 4.2 : at === 'calfL' || at === 'calfR' ? 1.75 : 2.7; cam.position.copy(q.p).addScaledVector(q.out, q.long * k); cam.position.y += q.long * 0.35; cam.lookAt(q.p); cam.near = 0.05 } }
+      cam.updateProjectionMatrix(); cam.updateMatrixWorld()
       cold?.look(performance.now() / 1000)
       const {width: W, height: H} = o.canvas, h = Math.min(H, W / .74), k = h * .74, c = document.createElement('canvas'); c.width = 444; c.height = 600
       const g = c.getContext('2d', {willReadFrequently: alone})!, shot = () => { composer.render(); g.clearRect(0, 0, 444, 600); g.drawImage(o.canvas, (W - k) / 2, (H - h) / 2, k, h, 0, 0, 444, 600) }

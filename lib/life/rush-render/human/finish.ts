@@ -24,7 +24,7 @@ export function detail(m: THREE.MeshStandardMaterial, lite = false, finish = sur
   finished.add(m)
   if (finish === 'skin') { shadeSkin(m, true); return }
   if (finish === 'eye') {
-    m.roughness = .22; m.envMapIntensity = 1.12
+    m.roughness = .3; m.envMapIntensity = .5 // (the sky in them turned the whites of brown eyes blue in the street, 27.12.2026)
     m.onBeforeCompile = shader => {
       shader.vertexShader = 'attribute vec2 irisPlane; varying vec2 vIris;\n' +
         shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvIris = irisPlane;')

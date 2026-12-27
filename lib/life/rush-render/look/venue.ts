@@ -17,7 +17,7 @@ import {contactShade} from './contact'
 import {BIG_ART, FRAME_ART, wallArt, windowView, type WallArt} from './wallArt'
 import {rugTexture, type RugKind} from './rug'
 import {hangSign, SIGN_WIDE} from './placeSign'
-import {HOMES} from '@/lib/life/hood/homesShown'
+import {SHUTTABLE} from '@/lib/life/hood/homesShown'
 import {FRONT, frontGear, type Ink} from './placeFront'
 import {ROOM} from './placeWalls'
 import {doorFrame} from './placeDoor'
@@ -55,6 +55,7 @@ const LOOK: Record<string, {wall: string; floor: string; trim: string; kind: 'bo
   // the three flats (rule life-grown-up): worn and close, plain and kept, new and quiet
   flat_cheap: {wall: '#d8cfbd', floor: '#6f5a46', trim: '#3a2f27', kind: 'boards', warm: true},
   flat_average: {wall: '#e6e0d2', floor: '#8a6c4e', trim: '#4a4038', kind: 'boards', warm: true},
+  tattoo: {wall: '#2f3a3d', floor: '#7d7a74', trim: '#1b1e22', kind: 'tiles', warm: true},
   flat_luxury: {wall: '#f1eee8', floor: '#b9b2a6', trim: '#2b2f3a', kind: 'tiles', warm: false},
 }
 
@@ -164,7 +165,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   /* the sign over the door, in the town's own language: each place its own (signArt.ts, placeSign.ts; owner, 24.12.2026). It comes down with the front when he is inside */
   const signWide = Math.min(SIGN_WIDE, 2 * Math.min(p.door.x - L.x0, L.x1 - p.door.x) - 0.1), bladeAt = [1, -1].map(sd => p.door.x + sd * (signWide / 2 + 0.3)).find(x => x > L.x0 + 0.1 && x < L.x1 - 0.1) ?? null
   // (a home the story has not come to yet has none: its board, its lamps and its blade go together, so they are a batch of their own)
-  const home = (HOMES as readonly string[]).includes(p.id), gear: Bx[] = []
+  const home = (SHUTTABLE as readonly string[]).includes(p.id), gear: Bx[] = []
   into = home ? gear : r0.open ? boxes : front
   const signFrom = into.length, sign = hangSign({id: p.id, name: doorSign(c.club, p.id, c.sign) ?? homeSign(c.club, p.id, c.sign), ink: {p: club, s: second}, night: c.night, x: p.door.x, y: r0.open ? y + 3 : y + 2.98, z: r0.open ? fz : fz - d * T, dir: d, wide: signWide, blade: bladeAt, keep, box: at})
   for (const b of into.slice(signFrom)) b.axis = 'z'
@@ -265,7 +266,12 @@ export function dressVenue(c: VenueCtx): VenueDress {
           // what the shelves hold: files and books in their muddle, a box, a trophy on the top shelf
           for (const hh of [0.53, 1.03]) { let x = t.x0 + 0.05; let k = 0; while (x < t.x1 - 0.1) { const bw = 0.05 + ((k * 7) % 5) * 0.015; bx(['#7c3b34', '#2f3a5a', '#e8e2d6', '#4f6b3c', '#8a6a48'][k % 5]!, {x0: x, x1: x + bw, z0: t.z0 + 0.03, z1: t.z1 - 0.03}, y + hh, y + hh + 0.26 + (k % 3) * 0.04); x += bw + 0.008; k++ } }
           at('#b4b8bc', cx, cz, 0.12, 0.12, y + 1.53, y + 1.78) } break }
-      case 'bench': { const m0 = mark(), f: Face = w >= dd ? 'z+' : 'x+'
+      case 'bench': if (p.id === 'tattoo') { // the artist's couch: a steel foot, black leather, the back half raised, and an arm rest swung out
+          const hide = '#1e2125', steel = '#9aa0a6', x0 = cx - 0.85; at(steel, cx, cz, 0.6, 0.46, y, y + 0.05); at(steel, cx, cz, 0.12, 0.12, y + 0.05, y + 0.5); at('#33383e', cx, cz, 1.5, 0.4, y + 0.46, y + 0.52)
+          for (const [u, wide, lift, tip] of [[1.22, 0.96, 0.6, 0], [0.4, 0.8, 0.78, -0.5]] as const) { const m = new THREE.Mesh(keep(new RoundedBoxGeometry(wide, 0.13, 0.58, 3, 0.05)), keep(std(hide, {roughness: 0.46}))); m.position.set(x0 + u, y + lift, cz); m.rotation.z = tip; m.castShadow = !c.lite; scene.add(m) }
+          { const m = new THREE.Mesh(keep(new RoundedBoxGeometry(0.5, 0.09, 0.2, 3, 0.04)), keep(std(hide, {roughness: 0.46}))); m.position.set(cx + 0.1, y + 0.8, cz - d * 0.42); scene.add(m); at(steel, cx + 0.1, cz - d * 0.42, 0.04, 0.04, y, y + 0.76) }
+          at('#f2f0ea', x0 + 1.3, cz, 0.5, 0.5, y + 0.665, y + 0.675); break }
+        { const m0 = mark(), f: Face = w >= dd ? 'z+' : 'x+'
         bx(wood, t, y + 0.4, y + 0.46); bx(dark, {x0: t.x0 + 0.05, x1: t.x0 + 0.1, z0: t.z0, z1: t.z1}, y, y + 0.4); bx(dark, {x0: t.x1 - 0.1, x1: t.x1 - 0.05, z0: t.z0, z1: t.z1}, y, y + 0.4)
         swap(m0, 'bench', {x: cx, y, z: cz, face: f, w: Math.max(w, dd), d: Math.min(w, dd) + 0.05, h: 0.62, tint: wood, tintK: 0.4}); break }
       case 'wall': { const yaw = t.face, ox = -Math.sin(yaw) * 0.22, oz = -Math.cos(yaw) * 0.22, X = cx + ox, Z = cz + oz, nx = -Math.sin(yaw) * 0.01, nz = -Math.cos(yaw) * 0.01
@@ -273,6 +279,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
         if (/photo|frame/.test(o)) { const m0 = mark(); at('#3a2a20', X, Z, 0.5, 0.04, y + 1.35, y + 1.75, yaw); at('#c9b89a', X + nx, Z + nz, 0.42, 0.03, y + 1.39, y + 1.71, yaw); if (typeof document !== 'undefined') picture(FRAME_ART[(pics++) % 4]!, 0.38, 0.28, X + nx * 3.4, y + 1.55, Z + nz * 3.4, yaw + Math.PI)
           // (the drawn frame's photo stays, in front: the real frame is the moulding round it)
           swap(m0, 'frame-hanging', {x: X - Math.sin(yaw) * 0.01, y: y + 1.3, z: Z - Math.cos(yaw) * 0.01, turn: yaw + Math.PI, w: 0.56, h: 0.5}, m0 + 1); break }
+        if (/flash/.test(o)) break // (the board itself is the big piece on this wall: wallArt.ts)
         if (/calendar/.test(o)) { at('#f4f2ee', X, Z, 0.36, 0.02, y + 1.2, y + 1.7, yaw); at(club, X + nx, Z + nz, 0.36, 0.02, y + 1.55, y + 1.7, yaw); for (let k = 0; k < 4; k++) at('#9a948a', X + nx, Z + nz, 0.3, 0.015, y + 1.26 + k * 0.065, y + 1.27 + k * 0.065, yaw); break }
         at(/board|notice|whiteboard|manifest|timetable|price/.test(o) ? '#f4f2ee' : lk.trim, X, Z, 0.9, 0.04, y + 1.2, y + 1.95, yaw); at(club, X, Z, 0.9, 0.05, y + 1.9, y + 1.95, yaw)
         for (let k = 0; k < 4; k++) at('#8a857c', X + nx, Z + nz, 0.6 - (k % 2) * 0.2, 0.02, y + 1.35 + k * 0.12, y + 1.37 + k * 0.12, yaw)  // lines of writing, never words

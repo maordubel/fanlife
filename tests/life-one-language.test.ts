@@ -20,6 +20,7 @@ const PICTURE: readonly [string, RegExp, string][] = [
   ['hood/citymap.module.css', /\.(districtLabel|node text|quarter text|mark text)/, 'words drawn in the map’s own units'],
   ['hood/map.module.css', /^\.\w*(Label|Text)\b|\btext\b|^\.(streetName|gGateNo)$/, 'words drawn in the map’s own units'],
   ['hood/Cafe.module.css', /^\.(tv|slate|light|crt)\b/, 'what the café’s own screens and slate show, sized by the picture'],
+  ['hood/Cafe.module.css', /^\.thing\[data-thing=manager\] (strong|small)$/, 'the painted board on the counter’s front, sized by the picture'],
   ['hood/Cafe.module.css', /\.(buzz|string|stubs li|map)\b/, 'the buzzer, the cuttings’ string, the pins and the map on the cork'],
   ['hood/ClubBreak.module.css', /^\.(tiles span|rack|caseFile|face|field|sheet|radio)\b/, 'the shirt rail, the case file, the pitch, the team sheet and the radio'],
   ['hood/shop-floor.module.css', /^\.glass$/, 'the mirror’s frame and the dark around it'],

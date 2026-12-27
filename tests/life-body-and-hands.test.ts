@@ -118,7 +118,7 @@ describe('the people in the background', () => {
   it('the bakers and the terraces call it', async () => {
     const {readFileSync} = await import('node:fs'), src = (f: string) => readFileSync('lib/life/rush-render/' + f, 'utf8')
     for (const f of ['look/crowd.ts', 'look/standPeople.ts']) expect(src(f), f).toMatch(/mixer\.update\(0\); settle\(model, a\.scene, clip\)/)
-    for (const f of ['look/crowd.ts', 'look/standPeople.ts', 'look/terracePeople.ts', 'cine/crowd.ts']) expect(src(f), f).toContain('clothFloor(sh)')
+    for (const f of ['look/crowd.ts', 'look/standPeople.ts', 'look/terracePeople.ts']) expect(src(f), f).toContain('clothFloor(sh)')
   })
 })
 

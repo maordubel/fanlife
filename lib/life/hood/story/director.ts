@@ -110,9 +110,18 @@ export function nextMissions(state: StoryState): Offer[] {
   const monday = sides.filter(o => isMonday(o.mission)), lead = sides.filter(o => isLead(o.mission)), rest = sides.filter(o => !isMonday(o.mission) && !isLead(o.mission)).map((o, i) => ({o, i})).sort((a, b) => track(a.o) - track(b.o) || a.i - b.i).map(x => x.o)
   const all = [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
   // he is in the middle of a matchday: the next moment of it comes before anything that can wait for tomorrow
-  const last = state.day === MATCHDAY ? BY_ID.get(state.done.at(-1) ?? '') : undefined
+  const last = state.day === MATCHDAY && state.flags[MATCHDAY_ON] === state.week ? BY_ID.get(state.done.at(-1) ?? '') : undefined
   const goes = last && last.kind !== 'main' && last.day === 'matchday' && all[0] && !laterToday(all[0].mission, last) ? all.find(o => laterToday(o.mission, last) && (o.mission.needs?.has ?? []).includes(doneFlag(last.id))) : undefined
   return goes ? [goes, ...all.filter(o => o !== goes)] : all
+}
+/** the week whose matchday he is in the middle of: a small moment of it is over and the next is ahead */
+const MATCHDAY_ON = 'day:matchday'
+/** the matchday he is living is not over: one of its small moments is open, or the next of them is what comes now (the clock waits for it, dayTurn.ts → heldClock) */
+export function midMatchday(s: StoryState): boolean {
+  if (s.day !== MATCHDAY) return false
+  if (s.open) { const m = BY_ID.get(s.open.id); return !!m && m.kind !== 'main' && m.day === 'matchday' && !isMonday(m) }
+  if (s.flags[MATCHDAY_ON] !== s.week) return false
+  const n = nextMissions(s)[0]?.mission; return !!n && n.kind !== 'main' && n.day === 'matchday' && !isMonday(n)
 }
 /** a scene of the matchday at the same hour as `m` or after it */
 const GOLD = 16 * 60 + 50 // (a matchday scene with no hour of its own: the gold hour before kick-off, daylight.ts)
@@ -241,7 +250,9 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
   }
   // the week of a big night is lived at the kitchen table's pace: a prep does not move the day on
   // (nor does one moment of a matchday: the turnstile, the green, the whistle are one day at the ground; a year never turns inside one)
-  return {state: m.prep || (s.age === state.age && sameMatchday(s, m)) ? s : tomorrow(s, events), events}
+  if (m.prep) return {state: s, events}
+  const on = {...s, flags: {...s.flags, [MATCHDAY_ON]: s.week}}
+  return {state: s.age === state.age && sameMatchday(on, m) ? on : tomorrow(s, events), events}
 }
 
 /** the steps of the open mission as he must do them: the approach's own, then the one every approach ends on */

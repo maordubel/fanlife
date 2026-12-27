@@ -19,8 +19,7 @@ import {STORY_WORDS as WORDS} from '@/lib/life/hood/story/words'
 import {canLift} from '@/lib/life/hood/display'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {filmAfter} from '@/lib/life/hood/film'
-import {CINE_AFTER} from '@/lib/life/hood/cine/films'
-import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, MATCH_VISUALS, MD_CHAIN, MD_SCENE_ACTS, NIGHT_FILMS, canHappen, dayLines, heldProp, nightDay} from '@/lib/life/hood/story/matchday-day'
+import {ALWAYS_DRAWN, BACK_IN_TIME, BARRIER_BEATS, CANON_AWAY, DAY_AFTER, DAY_PHASES, HOLD_BEATS, HOLD_PROPS, MATCH_VISUALS, MD_CHAIN, MD_SCENE_ACTS, NIGHT_TOLD, canHappen, dayLines, heldProp, nightDay} from '@/lib/life/hood/story/matchday-day'
 import {MATCH_SCENES, arrivesAt, holdWord, isMatchScene, livedAtGround, nightAtEnd, raiseNow, sceneVisual, surgeNow, visualCanHappen, visualOn, wayPlays} from '@/lib/life/hood/story/matchday-scenes'
 import {afterLeaving, onTheRadio, timeline} from '@/lib/life/hood/liveMatch'
 import {endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
@@ -311,7 +310,7 @@ describe('C · a match night is the whole day: getting there, the gate, his plac
       for (const a of m.approaches) {
         const by = nightDay(m, a.id).map(b => b.by)
         if (by.includes('radio')) { expect(endsInside(level, m, a.id), `${n}/${a.id} stays at the kiosk`).toBe(false); expect(toHoodJob(level, m, a.id).steps.some(s => s.key === 'story.o.reach.barrier' || s.key === 'story.o.reach.ground'), `${n}/${a.id}`).toBe(false) }
-        else if (NIGHT_FILMS[n]) expect(!!filmAfter(n) || Object.values(CINE_AFTER).includes(n), `${n}: its film`).toBe(true)
+        else if (NIGHT_TOLD.has(n)) expect(filmAfter(n), `${n}: told, no old film`).toBeNull()
         else expect(endsInside(level, m, a.id), `${n}/${a.id} is lived inside`).toBe(true)
       }
       // the morning paper with the archive's row follows a dated main matchday (feel/session.ts)

@@ -12,7 +12,7 @@
  */
 import {dawnAt, duskAt, laterAt, roomAt as nightInRoom, type Hours} from './dayTurn'
 import {FIRST_TIME, firstTimeScore} from './firstTime'
-import {WON_FILMS, type Won, type WonFilmId, type WonThing} from './triumph'
+import {WON_FILMS, WON_FILM_IDS, type Won, type WonFilmId, type WonThing} from './triumph'
 import type {MusicTrack} from './music'
 import {paperCues, paperLength, paperTurn, DIVE} from './paper/engine'
 import {PAPER_IDS, paperFor, paperOf, paperWords, type PaperId} from './paper/films'
@@ -688,13 +688,23 @@ const LAST_SHOT_FILM: Film = {
 
 export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, ...WON_FILMS, 'last-shot': LAST_SHOT_FILM, 'the-scarf': THE_SCARF, 'first-shirt': FIRST_SHIRT, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'closing-minutes': CLOSING, 'goal-again': GOAL_AGAIN, 'whistle-won': WHISTLE_WON, 'whistle-lost': WHISTLE_LOST, 'whistle-drew': WHISTLE_DREW, 'cold-open': COLD_OPEN_FILM, 'first-arrival': FIRST_ARRIVAL, 'first-time': FIRST_TIME}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
+/**
+ * THE FILMS THAT ARE SHOWN (owner, 27.12.2026: every old transition film goes): the opening, the whistle and the goal of a
+ * night he is living, the last shot of the life, and the 27 on paper. The street films of a thing received, of a first
+ * arrival and of a new day are never played: the game goes on without a stop. One question, asked by every door to a film.
+ */
+const LIVE_FILMS: ReadonlySet<string> = new Set<FilmId>(['first-time', 'last-shot', 'street-to-stand', ...MATCH_FILMS, ...WON_FILM_IDS])
+export const filmLive = (id: FilmId): boolean => LIVE_FILMS.has(id) || paperOfFilm(id) !== null
+/** the picture of the day going by to the next scene (rule life-a-day-is-a-day): over the street, or in his room when the night finds him there */
+export const turnFilm = (o: {later: boolean; inRoom: boolean; matchday: boolean}): BridgeId => o.later ? 'later-turn' : o.inRoom ? (o.matchday ? 'matchday-morning' : 'new-day') : 'day-turn'
+/** may this bridge be shown? One that carries hours always is: it is the clock itself, and without it the life stands still.
+ *  The same picture of a morning with no hours in it is an old film, and is not */
+export const bridgeLive = (b: {id: BridgeId; hours?: unknown}): boolean => filmLive(b.id) || !!b.hours
 /** the films that are moments of their own (a chapter's last step); the cold open's picture is not one */
 export const MOMENT_FILMS = FILM_IDS.filter(id => FILMS[id].after !== null) as Exclude<FilmId, BridgeId>[]
 
 /** the film that follows this mission's last step, if it has one */
-export const filmAfter = (mission: string): FilmId | null => FILM_IDS.find(id => FILMS[id].after === mission) ?? null
-/** the thing kept in the cupboard that this film is the memory of */
-export const FILM_OF_KEEP: Readonly<Record<string, FilmId>> = {scarf: 'the-scarf', shirt: 'first-shirt', ticket: 'with-dad', 'flask-cup': 'same-step', 'their-half-ticket': 'their-first'}
+export const filmAfter = (mission: string): FilmId | null => FILM_IDS.find(id => FILMS[id].after === mission && filmLive(id)) ?? null
 /** the chapter whose recorded night a film's `night` insert shows; null: tonight's (the matchday he is living) */
 export const filmNightOf = (id: FilmId): string | null => FILMS[id].after ?? (id === 'cold-open' ? 'the-way-in' : null)
 /** every word a film can put on the glass (its lines and its title) */

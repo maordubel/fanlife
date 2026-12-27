@@ -42,7 +42,7 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     const bones = () => Object.fromEntries(['spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'clavicle_l', 'clavicle_r', 'upperarm_l', 'upperarm_r'].map(n => [n, new THREE.Object3D()]))
     const inp: CarriageIn = {walk: 1, still: 0, t: 3, seed: 0.2, dt: 1 / 30, live: true, busy: false, on: true}
     const turned = (o: Carrier['o']) => { const h: Carrier = {o, b: bones()}; let n = 0; for (let i = 0; i < 30; i++) heroCarriage(h, inp, (_b, x, y, z) => { if (x || y || z) n++ }); return n }
-    // the films (cine.ts) make the hero AND Dad rank 0: rank is not the gate, the stage's `hero` flag is
+    // a film may make the hero AND Dad rank 0: rank is not the gate, the stage's `hero` flag is
     expect(turned({rank: 0} as Carrier['o'])).toBe(0)
     expect(turned({rank: 1} as Carrier['o'])).toBe(0)
     expect(turned({rank: 2} as Carrier['o'])).toBe(0)
@@ -52,7 +52,6 @@ describe('LIFE · the player\'s walk (owner, 21.12.2026: more human, slower, sur
     const h: Carrier = {o: {hero: true}, b: bones()}; let n = 0
     heroCarriage(h, {...inp, on: false}, () => { n++ }); expect(n).toBe(0)
     // the films' people and the street never carry the flag; the stage's player and his stand-in do
-    expect(src('lib/life/rush-render/cine/cine.ts')).not.toMatch(/hero: true/)
     expect(src('lib/life/rush-render/stage.ts').match(/hero: true/g)?.length).toBe(2)
   })
 

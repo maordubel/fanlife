@@ -33,7 +33,7 @@ describe.each(['hapoel-tel-aviv', 'panathinaikos'])('LIFE map, light: %s', club 
 })
 it('the street rests under the map, and the map lands without a blur on a phone', () => {
   const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), css = readFileSync('components/clubs/life/hood/map.module.css', 'utf8'), stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-  expect(host).toMatch(/rest\(inFilm \|\| onMap, onMap\)/); expect(css).not.toMatch(/blur\(/); expect(css).toMatch(/pointer: coarse\) \{ \.view \{ animation: none/)
+  expect(host).toMatch(/rest\(onMap, onMap\)/); expect(css).not.toMatch(/blur\(/); expect(css).toMatch(/pointer: coarse\) \{ \.view \{ animation: none/)
   expect(stage).toMatch(/spreadCompile\(null/)
 })
 describe('the hall on the map (owner, 25.12.2026)', () => {
