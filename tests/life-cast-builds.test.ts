@@ -11,7 +11,7 @@ describe('the builds of the cast', () => {
     expect(new Set(seen).size).toBe(ids.length)
   })
   it('keeps every build a person: no balloon, no stick, and hands that stay where the bones are', () => {
-    for (const id of ids) for (const v of build(id)!) expect(Math.abs(v), id).toBeLessThanOrEqual(0.27)
+    for (const id of ids) for (const v of build(id)!) expect(Math.abs(v!), id).toBeLessThanOrEqual(0.27)
     for (const id of ids) expect(Math.abs(build(id)![5]!), id).toBeLessThanOrEqual(0.1)
   })
   it('reads as they are described: the big ones are big and the slight ones slight', () => {
