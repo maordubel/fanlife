@@ -815,6 +815,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let edge: {dispose(): void} | null = null
   // the real city round the street, on the horizon (look/horizon.ts): rebuilt when the street's decade turns
   let horizon: Horizon | null = null, horizonDecade = -1, horizonFocus: string | null = null
+  const SOLIDS_S = 2.5 // how often, at most, the lens learns of a new solid thing
   let frontsGen = 0 // bumped when the Flow fronts (and the town's balcony slabs with them) are laid again: the camera's cached occluders go stale
   let bills: Boards | null = null, billFronts: {s: number; zc: number; W: number; lift?: number}[] | null = null
   const feedBills = (l: readonly {s: number; zc: number; W: number; lift?: number}[]) => { billFronts = l.map(f => ({s: f.s, zc: f.zc, W: f.W, lift: f.lift})); bills?.fronts(billFronts) }
@@ -1710,7 +1711,20 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     return false
   }
-  let occluders: THREE.Object3D[] | null = null, occGen = 0, under = false
+  let occluders: THREE.Object3D[] | null = null, occGen = 0, occGeo = -1, occAt = -Infinity, under = false
+  /** the solid things a lens may not pass. Gathered again when something new has been drawn since (a building's own model lands
+   *  seconds after the street opens: gathered once, the lens went through the walls of Ussishkin; owner, 25.12.2026), at most every SOLIDS_S */
+  function gatherSolids() {
+    const geo = renderer.info.memory.geometries, now = performance.now() / 1000
+    if (occluders && occGen === frontsGen && (geo === occGeo || now - occAt < SOLIDS_S)) return
+    occGen = frontsGen; occGeo = geo; occAt = now
+    const list: THREE.Object3D[] = []; occluders = list
+    scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
+      const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
+      for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
+      list.push(m) })
+    fastRays(list)
+  }
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
   const talkLight = new THREE.PointLight('#ffcdb4', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
   const eyeH = () => child ? 1.2 : 1.62
@@ -2115,11 +2129,8 @@ export function createStage(o: {/** the whole street is too much for this comput
     const blocked = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, gap = 0.5) => {
       rayFrom.set(ax, ay, az); rayDir.set(bx - ax, by - ay, bz - az); const len = rayDir.length(); if (len < 0.3) return false
       rayCaster.set(rayFrom, rayDir.divideScalar(len)); rayCaster.near = 0; rayCaster.far = len - gap
-      if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
-        const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
-        for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
-        list.push(m) }); fastRays(list) }
-      const hit = rayCaster.intersectObjects(occluders, false).length > 0; rayCaster.far = Infinity; return hit
+      gatherSolids()
+      const hit = rayCaster.intersectObjects(occluders!, false).some(h => visibleBlocker(h.object)); rayCaster.far = Infinity; return hit
     }
     // A FILM'S SHOT IS NEVER TAKEN THROUGH A THING: his street decides where he stands, and a planter, a car or a balcony may
     // stand where the shot wants its lens. At the cut the whole picture (the lens and the way he faces) turns round him to the
@@ -2762,26 +2773,23 @@ export function createStage(o: {/** the whole street is too much for this comput
         if (occT > 0.07) { occT = 0
           rayDir.subVectors(cam.position, chest); const len = rayDir.length()
           if (len > 1.2) { rayCaster.set(chest, rayDir.divideScalar(len)); rayCaster.near = pilotCity ? 0.08 : 0.35; rayCaster.far = len // (he may stand against the wall itself)
-            if (!occluders || occGen !== frontsGen) { occGen = frontsGen; const list: THREE.Object3D[] = []; occluders = list; scene.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m as THREE.SkinnedMesh).isSkinnedMesh || !m.visible) return
-              const mt = m.material as THREE.Material; if (Array.isArray(mt) || mt.transparent || !mt.depthWrite || m.userData.role || m.geometry.attributes.aMask || m.geometry.attributes.aTint) return
-              for (let p: THREE.Object3D | null = m; p; p = p.parent) if ((p.userData as {human?: unknown}).human || p === hero) return
-              list.push(m) }); fastRays(list) }
+            gatherSolids()
             // (what the flat's cutaway took away blocks nothing; nor does the furniture of the room he is in: a room is seen
             // over its cut walls, and a fridge between the lens and him is a fridge in the picture, not a reason to move the lens)
             const H0 = level.hood, inRoom = (x: number, z: number) => !!homeRoom && !!H0 && ((H0.home && !!roomAt(H0.home, x, z)) || (H0.yard && !!schoolRoomAt(H0.yard, x, z)) || (H0.shops && (['club', 'fanlife'] as const).some(id => inShop(H0.shops![id], x, z))) || (H0.venues && Object.values(H0.venues).some(v => v && inVenue(v, x, z))))
             const kept = (h: THREE.Intersection) => (!pilotCity || (visibleBlocker(h.object))) && h.point.y <= clipTop.constant && !inRoom(h.point.x, h.point.z)
-            const hit = rayCaster.intersectObjects(occluders, false).find(kept)
+            const hit = rayCaster.intersectObjects(occluders!, false).find(kept)
             // a post or a bicycle is not a wall: the lens comes in only for a thing wide enough to hide him (the same line
             // half a metre to the side is blocked too). Thin things near the lens are cut by its near plane instead.
             let wide = false
-            if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.name.startsWith('front:') || hit.object.userData.dayWall)) wide=true
+            if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.name.startsWith('front:') || hit.object.name === 'envelope' /* the hall's own walls: met at a slant they are walls too */ || hit.object.userData.dayWall)) wide=true
             else if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2 && kept(h)) }) }
             rayCaster.near = 0
             pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - (pilotCity ? .62 : .4)) / len : 1 /* (a window's bars and its shutters stand out of the wall) */
             if (pilotCity && hit && wide) pull = Math.min(pull,pullWant)
             // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
-            under = rayCaster.intersectObjects(occluders, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
+            under = rayCaster.intersectObjects(occluders!, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
             // he stands with his back to a wall and the lens is pressed to his head: it looks for the nearest side with street
             // behind it, and comes round there slowly. Never while he walks or while the player turns the picture himself
             if (pilotCity && !homeRoom && !upWay && !led && sp < 0.3 && !userLook && lookAge > 0.8 && lens) {
