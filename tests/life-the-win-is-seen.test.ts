@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {MISSIONS} from '@/lib/life/hood/story'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
-import {QUIET, WON, WON_FILM_IDS, isCloth, palAt, nearOne, wonAfter, wonFilm, wonRoom, type Won} from '@/lib/life/hood/triumph'
+import {QUIET, WON, WON_FILM_IDS, isCloth, palAt, nearOne, saidOnly, wonAfter, wonFilm, wonRoom, type Won} from '@/lib/life/hood/triumph'
 import {FILM_IDS, filmFrame, filmLength, type FilmWorld} from '@/lib/life/hood/film'
 import {HAND_FORMS} from '@/lib/life/rush-render/handThing'
 
@@ -43,17 +43,19 @@ describe('LIFE · after it worked, he is seen having it (rule life-the-win-is-se
   it('the films are short, start from the game’s own picture, and say the line once', () => {
     for (const id of WON_FILM_IDS) { expect(FILM_IDS).toContain(id); expect(filmLength(id)).toBeLessThanOrEqual(8)
       const w: Won = {thing: id === 'won-warm' ? null : 'loot', up: id === 'won-up', mood: 'cheer', pals: 4, first: 'film.triumph.raid.1', line: 'film.triumph.raid.2', v: 1, tall: 1.7}
-      expect(filmFrame(id, 0, world(w)).glide).toBe(true)
+      // (and never cut: one lens from the game to the last word)
+      for (let t = 0; t < filmLength(id); t += 0.2) expect(filmFrame(id, t, world(w)).glide, `${id} ${t}`).toBe(true)
       const said: string[] = []; let shot = -1
       for (let t = 0; t < filmLength(id); t += 0.05) { const f = filmFrame(id, t, world(w), shot); if (f.shot !== shot) { shot = f.shot; if (f.caption) said.push(f.caption) } }
       expect(new Set(said).size).toBe(said.length); expect(said).toContain('film.triumph.raid.2') }
   })
-  it('a cloth goes up in both his hands and over his head, a small thing is held where they can see it', () => {
-    for (const tall of [1.16, 1.4, 1.78]) { const w: Won = {thing: 'loot', up: true, mood: 'cheer', pals: 4, first: null, line: 'x', v: 0, tall}
-      const f = filmFrame('won-up', 3, world(w)); expect(f.thing).toMatchObject({id: 'loot'}); expect(f.hero.pose.handR!.y).toBeGreaterThan(tall); expect(f.hero.pose.handL!.y).toBeGreaterThan(tall)
+  it('a scarf goes over his head, a wide sheet is held up under his chin so his face is seen, a small thing is held where they can see it', () => {
+    for (const tall of [1.16, 1.4, 1.78]) { const w: Won = {thing: 'scarf', up: true, mood: 'cheer', pals: 4, first: null, line: 'x', v: 0, tall}
+      const l = filmFrame('won-up', 3, world({...w, thing: 'loot'})); expect(l.thing).toMatchObject({id: 'loot'}); for (const q of [l.hero.pose.handR!, l.hero.pose.handL!]) { expect(q.y).toBeGreaterThan(tall * 0.7); expect(q.y).toBeLessThan(tall * 0.84) }
+      const f = filmFrame('won-up', 3, world(w)); expect(f.hero.pose.handR!.y).toBeGreaterThan(tall); expect(f.hero.pose.handL!.y).toBeGreaterThan(tall)
       expect(f.hero.pose.handR!.y).toBeLessThan(tall * 1.22)
       const s = filmFrame('won-thing', 3, world({...w, thing: 'photo', up: false, mood: 'warm'})); expect(s.hero.pose.handR!.y).toBeGreaterThan(tall * 0.55); expect(s.hero.pose.handR!.y).toBeLessThan(tall) }
-    expect(isCloth('photo')).toBe(false)
+    expect(isCloth('photo')).toBe(false); expect(saidOnly('“Here.” He folds it. “Yours.”')).toBe('“Here.” “Yours.”')
   })
   it('nobody stands in anybody, nobody stands between him and the lens, and everybody ends up looking at him', () => {
     const w: Won = {thing: 'loot', up: true, mood: 'cheer', pals: 4, first: null, line: 'x', v: 0, tall: 1.7}

@@ -13,7 +13,7 @@ import type {HandThing} from './speech/handover'
 /** what is held up besides the things that pass between hands: a sheet two arms wide, theirs (no club's colours) and ours */
 export type WonThing = HandThing | 'loot' | 'banner'
 export type WonMood = /** arms, noise, everybody round him */ 'cheer' | /** a hand on the shoulder, a smile */ 'warm' | /** somebody stands next to him */ 'quiet'
-export type Won = {thing: WonThing | null; /** held high over his head in both hands (a cloth) */ up: boolean; mood: WonMood; /** friends of his own who come round (0 … 4) */ pals: number; /** what is said first (null: nothing) */ first: string | null; line: string; /** which of the ways it is filmed */ v: number; /** his height, metres */ tall: number}
+export type Won = {thing: WonThing | null; /** held high over his head in both hands (a cloth) */ up: boolean; mood: WonMood; /** friends of his own who come round (0 … 4) */ pals: number; /** which of them have ground to stand on here (wonRoom); absent: all */ room?: readonly number[]; /** what is said first (null: nothing) */ first: string | null; line: string; /** which of the ways it is filmed */ v: number; /** his height, metres */ tall: number}
 export type WonFilmId = 'won-up' | 'won-thing' | 'won-warm'
 
 type Row = {thing?: WonThing; pals?: number; mood?: WonMood; first?: string; line?: string; /** only this way he went has it */ way?: string; /** it is shown before that evening's match, not after it */ before?: true; /** only this answer to the turn has it */ choice?: string}
@@ -55,6 +55,10 @@ export function wonAfter(a: WonAsk): Won | null {
   return {thing, up: mood !== 'quiet' && isCloth(thing), mood, pals: mood === 'quiet' ? 0 : row?.pals ?? 0, first: row?.first ?? null, line, v: a.nth % 4, tall: a.tall}
 }
 export const isCloth = (t: WonThing | null): boolean => t === 'loot' || t === 'banner' || t === 'flag' || t === 'scarf'
+/** as wide as he is: it is held out before him, not over his head */
+export const isSheet = (t: WonThing | null): boolean => t === 'loot' || t === 'banner'
+/** a printed line's own spoken words: what stands round the quote marks is told, and here it is seen */
+export const saidOnly = (s: string): string => (s.match(/[“«„][^”»]*[”»]/g) ?? [s]).join(' ')
 /** how many successes have been shown in this life */
 export const WON_COUNT = 'won:shown'
 export const wonFilm = (w: Won): WonFilmId => (w.up || w.mood === 'cheer' ? 'won-up' : w.thing ? 'won-thing' : 'won-warm')
@@ -72,13 +76,13 @@ const at3 = (p: V, y: number) => ({x: p.x, y, z: p.z})
 const NONE: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', v: 0, tall: 1.76}
 const won = (g: Geo): Won => g.won ?? NONE
 /** where the friends stand: behind his shoulders and round the two of them, never between him and the lens (`a` is the lens's side) */
-const PALS: readonly {d: number; a: number}[] = [{d: -0.72, a: -0.18}, {d: 0.34, a: -0.86}, {d: -0.38, a: -0.98}, {d: 1.42, a: -0.5}]
+const PALS: readonly {d: number; a: number}[] = [{d: -0.44, a: -0.56}, {d: 0.42, a: -0.72}, {d: 1.02, a: -0.8}, {d: -0.12, a: -1.22}]
 export const palAt = (g: Pick<Geo, 'H' | 'd' | 'a'>, i: number): V => add(add(g.H, g.d, PALS[i]!.d), g.a, PALS[i]!.a)
 /** the one who asked stands an arm away from him: where he is, when he has just been talked to, else he comes over */
 export const nearOne = (g: Pick<Geo, 'H' | 'K' | 'd'>): V => { const far = Math.hypot(g.K.x - g.H.x, g.K.z - g.H.z); return add(g.H, g.d, Math.max(0.82, Math.min(1.02, far))) }
 /** the picture of them all: from the open side, as wide as an upright phone needs */
 const LENS = 3.7
-const wide = (g: Geo, out: number, turn: number, y: number, ly: number, tallM: number): FilmCam => { const m = add(g.H, g.d, 0.34), p = add(add(m, g.a, out * Math.cos(turn)), g.d, out * Math.sin(turn))
+const wide = (g: Geo, out: number, turn: number, y: number, ly: number, tallM: number): FilmCam => { const m = add(g.H, g.d, 0.2), p = add(add(m, g.a, out * Math.cos(turn)), g.d, out * Math.sin(turn))
   return {x: p.x, y, z: p.z, lx: m.x, ly, lz: m.z, fov: Math.min(64, 2 * Math.atan((g.tall ? tallM : tallM * 0.8) / 2 / out) * 180 / Math.PI)} }
 const side = (g: Geo) => (won(g).v % 2 ? 1 : -1)
 /** somebody comes over: `k` 0 … 1 of the way, walking until he is there */
@@ -86,15 +90,15 @@ const comes = (from: V, to: V, k: number, sec: number): {p: V; speed: number; fa
 
 const GATHER = 1.7
 /** the friends, on their way (`k` < 1) or round him */
-const pals = (g: Geo, k: number, pose: (i: number) => FilmPose): (FilmActor & {who: string})[] => Array.from({length: Math.min(PALS.length, won(g).pals)}, (_, i) => {
+const pals = (g: Geo, k: number, pose: (i: number) => FilmPose): (FilmActor & {who: string})[] => (won(g).room ?? Array.from({length: Math.min(PALS.length, won(g).pals)}, (_, i) => i)).map(i => {
   const to = palAt(g, i), late = Math.max(0, Math.min(1, (k * GATHER - 0.12 * i) / (GATHER - 0.4))), c = comes(add(add(to, g.a, -2.6), g.d, (i % 2 ? 1 : -1) * 0.9), to, late, GATHER - 0.4)
   return {who: PAL + i, ...c.p, face: c.speed ? c.face : faceTo(to, g.H), pose: c.speed ? {speed: c.speed, mood: 'warm', joy: 0.7} : pose(i)} })
 const theOther = (g: Geo, k: number, pose: FilmPose): FilmActor => { const to = nearOne(g), far = Math.hypot(g.K.x - g.H.x, g.K.z - g.H.z), c = far > 1.3 ? comes(add(g.H, g.d, Math.min(3.4, far)), to, k * 1.15 > 1 ? 1 : k * 1.15, GATHER) : {p: to, speed: 0, face: 0}
   return {...c.p, face: c.speed ? c.face : faceTo(to, g.H), pose: c.speed ? {speed: c.speed, mood: 'warm'} : pose} }
 
 const hand = (g: Geo) => won(g).tall / 1.78
-/** both hands over his head, a cloth between them: facing the lens */
-const raised = (g: Geo, k: number, sway: number): Pick<FilmPose, 'handR' | 'handL' | 'grip'> => { const s = hand(g), e = ease(k), f = g.a, half = 0.34 * s, y = mix(0.95 * s, 1.98 * s, e), n = mix(0.3 * s, 0.1 * s, e), c = add(g.H, f, n)
+/** both hands up with a cloth between them, facing the lens: a scarf or a flag over his head, a wide sheet under his chin (over his head it would hide the face it is about) */
+const raised = (g: Geo, k: number, sway: number): Pick<FilmPose, 'handR' | 'handL' | 'grip'> => { const s = hand(g), e = ease(k), f = g.a, sheet = isSheet(won(g).thing), half = (sheet ? 0.42 : 0.34) * s, y = mix(0.95 * s, (sheet ? 1.38 : 1.98) * s, e), n = mix(0.3 * s, (sheet ? 0.32 : 0.1) * s, e), c = add(g.H, f, n)
   // (his right hand is on the lens's left: he looks into it)
   const r = {x: -f.z, z: f.x}
   return {handR: at3(add(c, r, half), y + sway), handL: at3(add(c, r, -half), y - sway), grip: 1} }
@@ -104,35 +108,35 @@ const eyesOf = (g: Geo) => at3(g.H, 0.93 * won(g).tall)
 
 /** the first picture is the game's own: the lens leaves it softly while they come over */
 const gather: Shot = {dur: GATHER, glide: true, at: (k, g) => { const w = won(g), s = hand(g), q = side(g)
-  return {thing: w.thing ? {id: w.thing, up: 0} : null, cam: wide(g, LENS, 0.32 * q, 1.45, 1.02, 2.5),
+  return {thing: w.thing ? {id: w.thing, up: 0} : null, cam: wide(g, LENS, 0.3 * q, 1.5, 0.98, 3.6),
     hero: {...g.H, face: k < 0.55 && !w.up ? faceTo(g.H, g.K) : w.up ? Math.atan2(g.a.x, g.a.z) : faceTo(g.H, g.K), pose: {mood: w.mood === 'quiet' ? 'neutral' : 'warm', joy: 0.7, ...(w.thing ? w.up ? raised(g, 0, 0) : shown(g, 0) : {})}},
     other: theOther(g, k, {mood: w.mood === 'quiet' ? 'warm' : 'proud', look: eyesOf(g)}), more: pals(g, k, () => ({mood: 'warm', joy: 0.7, look: at3(g.H, 1.1 * s)}))} }}
 
 const UP: Film = {with: 'mate', after: null, shots: [gather,
   // up it goes, and so do they
-  {dur: 2.3, cue: 'clap', captionBy: g => won(g).first, at: (k, g) => { const w = won(g), q = side(g), e = ease(k * 2.6), jump = Math.sin(k * 21) * 0.03 * e
-    return {thing: w.thing ? {id: w.thing, up: e} : null, cam: wide(g, mix(LENS, 3.3, ease(k)), mix(0.32, 0.12, ease(k)) * q, mix(1.45, 1.15, ease(k)), mix(1.02, 1.32, ease(k)), 2.7),
+  {dur: 2.3, glide: true, cue: 'clap', captionBy: g => won(g).first, at: (k, g) => { const w = won(g), q = side(g), e = ease(k * 2.6), jump = Math.sin(k * 21) * 0.03 * e
+    return {thing: w.thing ? {id: w.thing, up: e} : null, cam: wide(g, mix(LENS, 3.3, ease(k)), mix(0.3, 0.12, ease(k)) * q, mix(1.5, 1.36, ease(k)), 1.0, 3.5),
       hero: {...g.H, face: Math.atan2(g.a.x, g.a.z), pose: {mood: 'laugh', joy: 1, lookDown: -0.08, ...(w.up ? raised(g, k * 2.6, jump) : w.thing ? shown(g, k * 2.6) : {celebrate: true})}},
       other: theOther(g, 1, {mood: 'laugh', joy: 1, gesture: 'cheer', look: at3(g.H, 1.9 * hand(g))}), more: pals(g, 1, i => ({mood: 'laugh', joy: 1, celebrate: k * 2.3 > 0.25 + 0.16 * i, look: at3(g.H, 1.9 * hand(g))}))} }},
   // near: the hand on his shoulder, and the face of the one it is for
-  {dur: 2.9, captionBy: g => won(g).line, at: (k, g) => { const w = won(g), q = -side(g), s = hand(g), down = 1 - ease((k - 0.15) * 2.4)
+  {dur: 2.9, glide: true, captionBy: g => won(g).line, at: (k, g) => { const w = won(g), q = side(g), s = hand(g), down = 1 - ease((k - 0.15) * 2.4)
     return {thing: w.thing ? {id: w.thing, up: w.up ? Math.max(0.12, down) : 1} : null, cam: near(g, k, q),
       hero: {...g.H, face: k < 0.4 ? Math.atan2(g.a.x, g.a.z) : faceTo(g.H, add(add(g.H, g.a, 0.9), g.d, 0.7)), pose: {mood: 'laugh', joy: 1, ...(w.up ? raised(g, Math.max(0.12, down), 0) : w.thing ? shown(g, 1) : {})}},
       other: theOther(g, 1, {mood: 'proud', joy: 1, reach: 'shoulder', bend: s < 0.85 ? 0.12 : 0, look: eyesOf(g)}), more: pals(g, 1, i => ({mood: 'laugh', joy: 1, gesture: i % 2 ? 'thumb' : null, celebrate: i % 2 === 0 && k < 0.5, look: eyesOf(g)}))} }},
 ]}
 /** his face and the one beside him, a little from below when he is small and never from above */
-const near = (g: Geo, k: number, q: number): FilmCam => { const w = won(g), y = 0.86 * w.tall, m = add(g.H, g.d, 0.3), out = mix(2.35, 2.05, ease(k)), t = 0.3 * q, p = add(add(m, g.a, out * Math.cos(t)), g.d, out * Math.sin(t)), top = Math.max(w.tall, 1.7)
-  return {x: p.x, y: y + 0.12, z: p.z, lx: m.x, ly: (y + top) / 2 - 0.12, lz: m.z, fov: g.tall ? 50 : 40} }
+const near = (g: Geo, k: number, q: number): FilmCam => { const w = won(g), y = 0.86 * w.tall, m = add(g.H, g.d, 0.3), out = mix(2.75, 2.45, ease(k)), t = 0.14 * q, p = add(add(m, g.a, out * Math.cos(t)), g.d, out * Math.sin(t)), top = Math.max(w.tall, 1.7)
+  return {x: p.x, y: y + 0.16, z: p.z, lx: m.x, ly: (y + top) / 2 - 0.34, lz: m.z, fov: g.tall ? 55 : 42} }
 
 const THING: Film = {with: 'mate', after: null, shots: [gather,
-  {dur: 2.8, cue: 'keep', captionBy: g => won(g).line, at: (k, g) => { const w = won(g), q = side(g), s = hand(g), it = shown(g, 1).handR!, back = ease((k - 0.62) * 3)
+  {dur: 2.8, glide: true, cue: 'keep', captionBy: g => won(g).line, at: (k, g) => { const w = won(g), q = side(g), s = hand(g), it = shown(g, 1).handR!, back = ease((k - 0.62) * 3)
     return {thing: w.thing ? {id: w.thing, up: 1} : null, cam: near(g, k, q),
       hero: {...g.H, face: faceTo(g.H, g.K), pose: {mood: k > 0.45 ? 'laugh' : 'warm', joy: 0.9, ...shown(g, k * 3), look: k < 0.45 ? it : at3(nearOne(g), 1.6)}},
       other: theOther(g, 1, {mood: k > 0.35 ? 'proud' : 'surprised', joy: 0.8, bend: s < 0.85 ? 0.16 * (1 - back) : 0, look: k < 0.5 ? it : eyesOf(g), reach: k > 0.6 ? 'shoulder' : null}), more: pals(g, 1, i => ({mood: k > 0.3 ? 'laugh' : 'surprised', joy: 0.9, look: it, bend: 0.1, gesture: k > 0.55 && i === 0 ? 'thumb' : null}))} }},
 ]}
 /** four ways of saying well done with no words: they take turns, so two evenings running are not one picture */
 const KINDLY: readonly FilmPose[] = [{reach: 'shoulder'}, {gesture: 'thumb'}, {gesture: 'ruffle'}, {reach: 'shoulder', bend: 0.1}]
-const WARM: Film = {with: 'mate', after: null, shots: [{...gather, dur: 1.3}, {dur: 2.5, cue: 'keep', captionBy: g => won(g).line, at: (k, g) => { const w = won(g), quiet = w.mood === 'quiet', kind = KINDLY[quiet ? 0 : w.v === 2 && w.tall > 1.45 ? 1 : w.v]!
+const WARM: Film = {with: 'mate', after: null, shots: [{...gather, dur: 1.3}, {dur: 2.5, glide: true, cue: 'keep', captionBy: g => won(g).line, at: (k, g) => { const w = won(g), quiet = w.mood === 'quiet', kind = KINDLY[quiet ? 0 : w.v === 2 && w.tall > 1.45 ? 1 : w.v]!
   return {thing: null, cam: near(g, k, side(g)), hero: {...g.H, face: faceTo(g.H, g.K), pose: {mood: quiet ? (k > 0.7 ? 'warm' : 'neutral') : k > 0.4 ? 'laugh' : 'warm', joy: quiet ? 0.3 : 0.9, look: at3(nearOne(g), 1.6)}},
     other: theOther(g, 1, {mood: quiet ? 'warm' : 'proud', joy: quiet ? 0.3 : 0.8, look: eyesOf(g), ...(k > 0.2 ? kind : {})}), more: pals(g, 1, () => ({mood: 'laugh', joy: 0.8, look: eyesOf(g)}))} }}]}
 export const WON_FILMS: Readonly<Record<WonFilmId, Film>> = {'won-up': UP, 'won-thing': THING, 'won-warm': WARM}

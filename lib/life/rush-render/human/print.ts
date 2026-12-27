@@ -22,3 +22,36 @@ export function paintedParts(list: readonly (readonly [THREE.BufferGeometry, str
   /* (a merge takes all of them with an index or none) */ const all = gs.every(g => g.index) || gs.every(g => !g.index) ? gs : gs.map(g => g.index ? g.toNonIndexed() : g)
   const out = mergeGeometries(all) ?? gs[0]!; for (const g of gs) if (g !== out) g.dispose(); return out
 }
+
+/** a supporter's cloth, painted by hand on the kitchen floor: a hemmed sheet, one broad stroke of the brush across it with a ball
+ *  in the middle and two thin lines, the paint thicker and thinner and run at its lower edge. Theirs is grey, its big letters
+ *  crossed out: nobody's colours and nobody's name. No words on either */
+export function clothPrint(k: 'loot' | 'banner', club: {a: string; b: string}): THREE.DataTexture {
+  const w = 384, h = 192, px = new Uint8Array(w * h * 4), hex = (c: string) => { const q = new THREE.Color(c); return [q.r, q.g, q.b].map(v => Math.round((v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055) * 255)) as [number, number, number] }
+  const noise = (x: number, y: number) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v) }, soft = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, s = (q: number) => q * q * (3 - 2 * q); return (noise(i, j) * (1 - s(u)) + noise(i + 1, j) * s(u)) * (1 - s(v)) + (noise(i, j + 1) * (1 - s(u)) + noise(i + 1, j + 1) * s(u)) * s(v) }
+  const sheet = hex(k === 'loot' ? '#8a8d8c' : '#efe7d6'), paint = hex(k === 'loot' ? '#dedbd2' : club.a), dark = hex(k === 'loot' ? '#33363a' : club.b)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const r = h - 1 - y, i = (y * w + x) * 4, u = x / w, v = r / h
+    let c: readonly number[] = sheet, m = 1 - 0.1 * soft(x / 46, r / 30) - 0.05 * noise(x, r)
+    const rag = (soft(x / 9, r / 40) - 0.5) * 0.035, drip = Math.max(0, soft(x / 5, 3) - 0.72) * 0.5, streak = 0.82 + 0.3 * soft(x / 60, r / 2.2)
+    const ink = (on: boolean, col: readonly number[]) => { if (on) { c = col; m = Math.min(1.08, streak) } }
+    if (k === 'banner') {
+      // three strokes of the big brush, each a different length, and a ball beside them, both patched in the paint that was left
+      const bar = (v0: number, u1: number) => v > v0 + rag && v < v0 + 0.17 + rag + drip * 0.4 && u > 0.36 + rag * 2 && u < u1 + rag * 3
+      ink(bar(0.14, 0.95) || bar(0.68, 0.88), paint); ink(bar(0.41, 0.8), k === 'banner' && Math.min(...dark) > 200 ? [Math.round(paint[0] * 0.5), Math.round(paint[1] * 0.5), Math.round(paint[2] * 0.5)] : dark)
+      const dx = (u - 0.185) * w, dy = (v - 0.5) * h, R = Math.hypot(dx, dy) + (soft(x / 7, r / 7) - 0.5) * 3
+      if (R < 58) { c = sheet; m = 0.97 + 0.05 * noise(x, r)
+        // (patches of a ball: one in the middle, five cut by its edge)
+        const patch = (px0: number, py0: number, q: number, turn: number) => { const X = dx - px0, Y = dy - py0, L = Math.hypot(X, Y), T = Math.atan2(Y, X) + turn, z = Math.PI * 0.4; return L * Math.cos((((T % z) + z) % z) - z / 2) < q }
+        const at5 = [0, 1, 2, 3, 4].some(j => { const T = -Math.PI / 2 + Math.PI / 5 + j * Math.PI * 0.4; return patch(Math.cos(T) * 52, Math.sin(T) * 52, 15, -T) })
+        if (patch(0, 0, 15, Math.PI / 2) || at5 || R > 53) { c = paint; m = streak } } }
+    else {
+      const band = v > 0.24 + rag && v < 0.76 + rag, cell = ((u - 0.08) / 0.14) % 1, n = Math.floor((u - 0.08) / 0.14), q = (v - 0.3) / 0.4
+      if (band && u > 0.08 && u < 0.92 && cell > 0.14 && cell < 0.86 && q > 0 && q < 1) { const e = (cell - 0.14) / 0.72, st = 0.24
+        ink([e < st || e > 1 - st || (q > 0.4 && q < 0.6), e < st || q < 0.2 || q > 0.8, Math.abs(e - 0.5) < st / 2 || q < 0.2, e < st || (q > 0.4 && q < 0.6) || q < 0.2, e < st || e > 1 - st || q > 0.8, e < st || e > 1 - st || q < 0.2][((n % 6) + 6) % 6]!, paint) }
+      // (two strokes of the brush over what it said)
+      ink(Math.abs((v - 0.5) * h - (u - 0.5) * w * 0.32 + rag * 60) < 7 && u > 0.1 && u < 0.9, dark); ink(Math.abs((v - 0.5) * h + (u - 0.5) * w * 0.32 + rag * 60) < 7 && u > 0.1 && u < 0.9, dark) }
+    // the hem, sewn round it
+    const edge = Math.min(x, w - 1 - x, r, h - 1 - r); if (edge < 7) m *= edge === 6 && (x + r) % 6 < 4 ? 0.7 : 0.93
+    for (let j = 0; j < 3; j++) px[i + j] = Math.max(0, Math.min(255, Math.round(c[j]! * m))); px[i + 3] = 255 }
+  const t = new THREE.DataTexture(px, w, h); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t
+}

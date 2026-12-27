@@ -2514,6 +2514,10 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       else if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
+      // a live scene (triumph.ts) is lit like a conversation: a soft key from the lens's side, so faces in a street's shade are never grey
+      { const live = film.id.startsWith('won-'), dk = day ? day.dark : night; talkLight.intensity = live ? (dk ? 6.5 : 5) : 0; rimLight.intensity = live ? (dk ? 6 : 2) : 0
+        if (live) { const hy = hero.position.y + (child ? 1.5 : 1.95); talkLight.position.set(film.hero.x, hy, film.hero.z).lerp(tmp.set(camPos.x, hy, camPos.z), 0.42); talkLight.distance = 7
+          rimLight.position.set(film.hero.x - (camPos.x - film.hero.x) * 0.42, hy + 0.2, film.hero.z - (camPos.z - film.hero.z) * 0.42) } }
       // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)
       for (const o of seeThrough) o.visible = true
       seeThrough.length = 0

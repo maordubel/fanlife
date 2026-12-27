@@ -7,7 +7,7 @@
  */
 import * as THREE from 'three'
 import {HAND, handNow, type Handover, type HandNow, type HandThing} from '@/lib/life/hood/speech/handover'
-import {newsprint, paintedParts} from './human/print'
+import {clothPrint, newsprint, paintedParts} from './human/print'
 
 type G = THREE.BufferGeometry
 type Form = {geo: () => G; map?: 'news'; /** half of its length along the arm, metres: each hand has an end of it */ half: number; /** held in both hands once it is his, and read */ both?: boolean; rough?: number}
@@ -131,23 +131,24 @@ export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose
   }
 }
 
-/** a sheet two arms wide, hung from two hands: theirs (nobody's colours: a grey cloth, its writing unpicked), ours, a flag, a scarf held open */
+/** a sheet two arms wide, hung from two hands: theirs (nobody's colours, what it said crossed out), ours, a flag, a scarf held open */
 const cloth = (k: 'loot' | 'banner' | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G; w: number; h: number} => {
-  const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, nx = 26, ny = 12, base = k === 'loot' ? '#8d8f8c' : k === 'banner' ? '#efe8d8' : c.a
-  const g = new THREE.PlaneGeometry(w, h, nx, ny).translate(0, -h / 2, 0), P = g.getAttribute('position') as THREE.BufferAttribute, col = new Float32Array(P.count * 3), q = new THREE.Color(), A = new THREE.Color(base), B = new THREE.Color(k === 'loot' ? '#e4e0d6' : k === 'banner' ? c.a : c.b), D = new THREE.Color(k === 'loot' ? '#5f625f' : base)
+  const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, print = k === 'loot' || k === 'banner', nx = k === 'scarf' ? 36 : 26, ny = 15
+  const flat = new THREE.PlaneGeometry(w, h, nx, ny).translate(0, -h / 2, 0), g = print ? flat : flat.toNonIndexed(), P = g.getAttribute('position') as THREE.BufferAttribute, col = new Float32Array(P.count * 3).fill(1), q = new THREE.Color(), A = new THREE.Color(c.a), B = new THREE.Color(c.b)
+  // (a stripe ends where it ends: a face of it is one colour, so no edge is a blur)
+  if (!print) for (let i = 0; i < P.count; i += 3) { const x = (P.getX(i) + P.getX(i + 1) + P.getX(i + 2)) / 3 / w + 0.5, y = -(P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3 / h
+    q.copy(k === 'scarf' ? Math.floor(x * 9) % 2 === 1 ? B : A : y > 1 / 3 && y < 2 / 3 ? B : A); for (let j = 0; j < 3; j++) q.toArray(col, (i + j) * 3) }
   for (let i = 0; i < P.count; i++) { const x = P.getX(i) / w + 0.5, y = -P.getY(i) / h
     // it hangs between two hands: a belly in the middle, folds from each hand
-    P.setY(i, P.getY(i) - Math.sin(Math.PI * x) * 0.05 * (1 - y * 0.4)); P.setZ(i, Math.sin(x * 17 + y * 2) * 0.014 * (0.3 + y) + Math.sin(x * 7 - y * 3) * 0.016 * y)
-    const stripe = k === 'scarf' ? Math.floor(x * 9) % 2 === 1 : k === 'flag' ? y > 0.36 && y < 0.66 : k === 'loot' ? (y > 0.3 && y < 0.7 && x > 0.08 && x < 0.92 && Math.floor(x * 24) % 3 !== 0 && Math.sin(Math.floor(x * 24) * 7.3 + Math.floor(y * 9) * 2.1) > -0.35) : y > 0.24 && y < 0.76 && x > 0.07 && x < 0.93
-    q.copy(stripe ? B : A); if (k === 'loot' && (y < 0.08 || y > 0.92)) q.copy(D); col[i * 3] = q.r; col[i * 3 + 1] = q.g; col[i * 3 + 2] = q.b }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals(); return {geo: g, w, h} }
+    P.setY(i, P.getY(i) - Math.sin(Math.PI * x) * 0.05 * (1 - y * 0.4)); P.setZ(i, Math.sin(x * 17 + y * 2) * 0.014 * (0.3 + y) + Math.sin(x * 7 - y * 3) * 0.016 * y) }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); if (g !== flat) flat.dispose(); g.computeVertexNormals(); return {geo: g, w, h} }
 export type ShownThing = {/** what he has in his hands in this picture; after he is posed, the thing goes into the palms as they are */ place(thing: {id: HandThing | 'loot' | 'banner'; up: number} | null, palm: (side: 'l' | 'r', at: THREE.Vector3) => boolean, eye: THREE.Vector3): void}
 /** what he shows them after it worked (hood/triumph.ts) */
 export function createShown(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): ShownThing {
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
   const get = (id: HandThing | 'loot' | 'banner') => { let q = made.get(id)
     if (!q) { const big = id === 'loot' || id === 'banner' || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : F[id as HandThing]
-      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(f?.map ? {color: '#f2ece0', map: o.keep(newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
+      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(id === 'loot' || id === 'banner' ? {map: o.keep(clothPrint(id, o.club)), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
   return {place(thing, palm, eye) {
