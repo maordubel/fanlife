@@ -1,7 +1,7 @@
 /** LIFE · the words of the envelope, the swap and the hunt (packets.ts, PacketCounter.tsx). English here; `i18n/he.json` and `i18n/el.json` carry them. */
 export const PACKET_WORDS: Record<string, string> = {
   'hood.pack.title': 'Stickers', 'hood.pack.at': 'The kiosk counter', 'hood.pack.wall': 'The swap wall',
-  'hood.kiosk.packet': 'An envelope of stickers', 'hood.pack.use': 'Stickers on the counter',
+  'hood.kiosk.packet': 'An envelope of stickers',
   'hood.pack.tab.packs': 'Envelopes', 'hood.pack.tab.swaps': 'Swaps',
   'hood.pack.season': 'This season', 'hood.pack.old': 'Sealed since {season}', 'hood.pack.inside': '{n} stickers inside',
   'hood.pack.page': 'Your page: {n} of {all}', 'hood.pack.buy': 'Buy for {price}', 'hood.pack.money': 'In your pocket: {n}',
@@ -15,5 +15,5 @@ export const PACKET_WORDS: Record<string, string> = {
   'hood.pack.trade': 'A swap', 'hood.pack.way': 'Take me to the kiosk',
   'hood.album.where.loose': 'One sticker is lying near {place}', 'hood.album.where.loose.first': 'One sticker is lying on the way to the kiosk', 'hood.album.where.loose.none': 'You found this week’s loose one',
   'hood.album.where.packs': 'The kiosk has {n} envelopes for you', 'hood.album.where.packs.one': 'The kiosk has one envelope for you', 'hood.album.where.packs.none': 'No envelopes until next week',
-  'hood.album.where.wall': 'Doubles: {n}. The school wall takes them for a man you choose', 'hood.album.where.collector': 'Doubles: {n}. The kiosk takes them for a man you choose', 'hood.album.decade': 'The {decade}s',
+  'hood.album.where.wall': 'Doubles: {n}. The school wall takes them for a man you choose', 'hood.album.where.collector': 'Doubles: {n}. The kiosk takes them for a man you choose',
 }

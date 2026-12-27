@@ -453,9 +453,6 @@
 "hood.album.where": "איפה לחפש השבוע",
 "hood.album.where.doubles": "כפולים בכיס: {n}. בקיר של בית הספר מחליפים כל אחד בשחקן שחסר לך",
 "hood.album.where.feed": "הרחוב נותן קודם את השחקנים של העונה הזאת",
-"hood.album.where.street": "{n} זרוקים על המדרכות",
-"hood.album.where.street.none": "המדרכות נקיות עד שנגמר פרק",
-"hood.album.where.street.one": "אחד זרוק על המדרכות",
 "hood.album.where.swap": "החלפה אחת בקיר של בית הספר, באור יום",
 "hood.album.where.swap.done": "בקיר ההחלפות אין חדש עד השבוע הבא",
 "hood.album.whole": "כל שחקן מאותה עונה. הדף מלא.",
@@ -22964,7 +22961,6 @@
 "hood.pack.at": "הדלפק של הקיוסק",
 "hood.pack.wall": "קיר ההחלפות",
 "hood.kiosk.packet": "מעטפה של מדבקות",
-"hood.pack.use": "מדבקות על הדלפק",
 "hood.pack.tab.packs": "מעטפות",
 "hood.pack.tab.swaps": "החלפות",
 "hood.pack.season": "העונה הזאת",
@@ -23009,6 +23005,5 @@
 "hood.album.where.packs.one": "בקיוסק מחכה לך מעטפה אחת",
 "hood.album.where.packs.none": "אין מעטפות עד השבוע הבא",
 "hood.album.where.wall": "כפולות: {n}. בקיר של בית הספר מחליפים אותן בשחקן שאתה בוחר",
-"hood.album.where.collector": "כפולות: {n}. בקיוסק מחליפים אותן בשחקן שאתה בוחר",
-"hood.album.decade": "שנות ה-{decade}"
+"hood.album.where.collector": "כפולות: {n}. בקיוסק מחליפים אותן בשחקן שאתה בוחר"
 }

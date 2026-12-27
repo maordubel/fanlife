@@ -53,7 +53,7 @@ export function PrideShare({w, me, rows, year, club, ink, him, link, cue, reduce
   const street = rows.filter(r => r.kind !== 'friend'), place = street.findIndex(r => r.kind === 'me') + 1
   useEffect(() => { let gone = false; const urls: string[] = [], el = root.current; if (!el) return; el.focus({preventScroll: true})
     const v = (n: string) => getComputedStyle(el).getPropertyValue(n).trim(), rtl = langDir(screenLang()) === 'rtl', k: PrideInk = {...ink, paper: v('--lg-cream'), ink: v('--lg-navy'), rtl}, photo = him()
-    const t = {rank, who: [me.name, w('hood.table.age', {age: String(me.age)}), year ? String(year) : ''].filter(Boolean).join(' · '), points: w('hood.table.points', {n: String(points)}), place: w('hood.table.pic.of', {place: String(place), all: String(street.length)}), ask: w('hood.table.pic.ask'), club, link: 'fanlife.dubelteam.com'}
+    const t = {rank, who: [`\u2068${me.name}\u2069`, w('hood.table.age', {age: String(me.age)}), year ? String(year) : ''].filter(Boolean).join(' · '), points: w('hood.table.points', {n: String(points)}), place: w('hood.table.pic.of', {place: String(place), all: String(street.length)}), ask: w('hood.table.pic.ask'), club, link: 'fanlife.dubelteam.com'}
     void (async () => { await loadHead(Object.values(t).join(' '))
       for (const s of SHAPES) { const c = await paintPride(s, photo, me.age, t, k, FANLIFE_LOGO[512]), blob = c && await new Promise<Blob | null>(r => c.toBlob(r, 'image/png')); if (gone) return; if (blob) { const url = URL.createObjectURL(blob); urls.push(url); setMade(m => ({...m, [s]: {url, blob}})) } } })()
     return () => { gone = true; urls.forEach(u => URL.revokeObjectURL(u)) } }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -65,7 +65,7 @@ export function PrideShare({w, me, rows, year, club, ink, him, link, cue, reduce
   return <section ref={root} className={`${room.room} z-[82]`} data-life="table-share" data-reduced={reduced} dir={langDir(screenLang())} role="dialog" aria-modal="true" aria-label={w('hood.table.pic.title')} tabIndex={-1} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); onClose() } }}>
     <header className={room.top}><h2 className={room.title}>{w('hood.table.pic.title')}</h2></header>
     <div className={room.floor}><span className={room.shot} style={{aspectRatio: `${SIZE[shape].w} / ${SIZE[shape].h}`, '--ar': SIZE[shape].w / SIZE[shape].h} as React.CSSProperties}>{now && <img key={shape} src={now.url} alt={w('hood.table.pic.alt')} />}</span></div>
-    <div className={room.answer}>
+    <div className={room.answer + ' ' + css.send}>
       <div className={room.shapes} role="radiogroup" aria-label={w('hood.table.pic.title')}>{SHAPES.map(s => <button key={s} type="button" className="min-h-tap" role="radio" aria-checked={shape === s} data-life={`table-${s}`} onClick={() => { setShape(s); cue('click') }}><i style={{aspectRatio: `${SIZE[s].w} / ${SIZE[s].h}`}} aria-hidden="true" /><span>{w(`hood.studio.share.${s}`)}</span></button>)}</div>
       <button type="button" className={room.big + ' min-h-tap'} data-life="table-send" disabled={!now} onClick={() => { void send() }}>{w('hood.studio.share.send')}</button>
       <div className={room.pair}><button type="button" className={room.small + ' min-h-tap'} data-life="table-save" disabled={!now} onClick={save}>{w('hood.studio.share.save')}</button><button type="button" className={room.small + ' min-h-tap'} data-life="table-back" onClick={onClose}>{w('hood.table.pic.back')}</button></div>

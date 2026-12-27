@@ -216,7 +216,7 @@ export type Stage = {
   /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean, /** close on one part of him (the tattoo room) */ at?: InkPart, /** twice the size: the picture he sends (prideShare.ts) */ big?: boolean): string | null
   /** the people of a game drawn on the glass, photographed now as they are today (stills.ts); whoever is not dressed yet is not in it: ask again */
   stills(asks: readonly import('../hood/acts/people').StillAsk[], /** him alone and near: a bigger picture */ fine?: boolean): import('./stills').Still[]
-  /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
+  /** the faces the street's stickers wear, in the order he will find them (`packets.ts → looseCard`), printed in THE ALBUM's wing */
   setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
   /** QA probe: the key of the last shirt whose whole drawing has been laid on the body ('' none yet) */
   shirt(): string

@@ -13,17 +13,17 @@ import {inArea} from '@/lib/life/rush/level'
 
 const levelOf = async (id: string) => { const club = await loadClub(id), pack = clubLife(club!.data); return hoodLevel({id, skin: pack.skin, cast: pack.cast}, 1) }
 
-describe('the street\'s stickers lie on the walks he is sent on', () => {
-  it('six, one half way to each place he is sent to and two on the way to the ground, each on ground he can stand on', async () => {
+describe('the street\'s stickers have to be looked for', () => {
+  it('six places, each on ground he can stand on: the first on the way to the kiosk, the others past the place', async () => {
     for (const id of ['hapoel-tel-aviv', 'olympiacos']) {
       const base = await levelOf(id), spots = stickerSpots(base), sl = storyLevel(base)
       expect(spots.length).toBe(6); expect(sl.free.length).toBe(6)
       for (const i of sl.free) { const p = sl.level.pickups[i]!; expect(inArea(sl.level, p.x, p.z), `${id} ${p.x},${p.z}`).toBe(true) }
-      const home = base.hood!.places.find(p => p.id === 'home')!, pitch = base.hood!.places.find(p => p.id === 'pitch')!
-      // the one for the pitch: on the home side's pavement or in the pitch's own street, between the two
+      const home = base.hood!.places.find(p => p.id === 'home')!, pitch = base.hood!.places.find(p => p.id === 'pitch')!, kiosk = base.hood!.places.find(p => p.id === 'kiosk')!
       const sp = spots[3]!
-      expect(sp.z).toBeLessThanOrEqual(home.z); expect(sp.z).toBeGreaterThanOrEqual(pitch.z - 1)
-      expect(Math.sign(sp.x)).toBe(Math.sign(pitch.x))
+      const far = (p: {x: number; z: number}) => Math.hypot(p.x - home.x, p.z - home.z)
+      expect(far(spots[0]!)).toBeLessThan(far(kiosk) + 2)
+      expect(far(sp)).toBeGreaterThan(far(pitch))
     }
   }, 120_000)
 })

@@ -91,7 +91,11 @@
   .rail { padding: 14px 20px 20px; margin-inline: -20px; } .root[dir='rtl'] .rail { flex-direction: row; justify-content: flex-end; }
   .who { justify-items: start; text-align: start; } .foot { justify-content: space-between; } .truth { text-align: start; } .pick { text-align: start; font-size: 1.5rem; }
   .top { inset-inline: 7vw; inset-block-start: 20px; }
-  .scrim { align-items: center; } .sheet { border-radius: 22px; }
+  .scrim { align-items: center; } .sheet { border-radius: 22px; } .friend { justify-self: start; }
+}
+/* a laptop's height: the words never climb onto the mark, a friend's line among them */
+@media (min-aspect-ratio: 1/1) and (min-height: 461px) and (max-height: 860px) {
+  .low { inset-block-end: 4vh; gap: 4px; } .crest { inline-size: 76px; block-size: 76px; } .crest img { inline-size: 52px; block-size: 52px; } .card { flex-basis: 76px; } .rail { padding-block: 8px 12px; }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 460px) {
   .low { inset-block-end: 8px; inline-size: 46vw; gap: 4px; } .crest { inline-size: 76px; block-size: 76px; } .crest img { inline-size: 52px; block-size: 52px; } .card { flex-basis: 76px; } .rail { padding-block: 6px; } .pick, .truth { display: none; } .who b { font-size: 1.25rem; }
