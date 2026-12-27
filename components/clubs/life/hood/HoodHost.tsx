@@ -180,9 +180,9 @@ import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {coveredAt, viewOf} from '@/lib/life/hood/paper/engine'
 import {paperOf, type PaperId} from '@/lib/life/hood/paper/films'
 import {Paper} from './paper/Paper'
-import {DAY_SEEN, daySeen, turnFor, turnTo, TURN, type Turn} from '@/lib/life/hood/dayTurn'
+import {DAY_SEEN, daySeen, turnFor, turnTo, turnYes, TURN, type Turn} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
-import {AGE_FILM, askYear, isDayTurn, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {BRIDGE_MAX, AGE_FILM, askYear, isDayTurn, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -751,7 +751,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const run = runRef.current!
     const p = playRef.current
     const Lp = liveM.current, lstate = Lp ? {...p.state, flags: {...p.state.flags, [liveFlag(Lp.key)]: liveKeep(Lp)}} : p.state
-    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: lstate, plan: p.plan, choice: p.choice}, /* (past the middle of a night going by: the hour it lands on) */ (!turnRef.current && filmRef.current?.world?.hours?.to) || clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
+    const ok = writeSave(storeRef.current, club.id, {...snapshot(run, shellRef.current.name, waypointRef.current, wearRef.current, {state: lstate, plan: p.plan, choice: p.choice}, /* (past the middle of a night going by: the hour it lands on) */ ((!turnRef.current || filmRef.current?.id === 'later-turn') && filmRef.current?.world?.hours?.to) || clockRef.current, cardsRef.current, {shirts: shirtsRef.current, kits: idsOfYears(club.things, shirtsRef.current), slip: slipRef.current, miss: missRef.current}), rev: cloudRev.current})
     pushCloud(now ? 0 : 8000)
     setUnsaved(!ok)
     if (ok) failSeen.current = false
@@ -1539,7 +1539,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (isDayTurn(b.id) || (b.hours && (b.id === 'new-day' || b.id === 'matchday-morning'))) {
       // (what is in the air is the new day's: over a night it waits for the first light)
       leadRead.current = 0
-      const say = () => { const l = b.id === 'later-turn' && playRef.current.plan ? null : leadIn(); if (l) { leadRead.current = (b.id === 'day-turn' ? filmRef.current?.t ?? 0 : 0) + l.text.length / 17 + 0.4; setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
+      const say = () => { const l = b.id === 'later-turn' && playRef.current.plan ? null : leadIn(); if (l) { leadRead.current = (b.id === 'day-turn' ? filmRef.current?.t ?? 0 : 0) + l.text.length / 17 + 0.4; leadRead.current = Math.min(BRIDGE_MAX, leadRead.current); setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
       if (b.id === 'day-turn') dawnSay = say; else say() }
     else if (b.id !== 'act-child' && !pid && speaksOver(b.id)) { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
       const n = narrate({moment: b.id, age: ps.age, day: ps.day, week: ps.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key
@@ -2422,9 +2422,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // the walk to the ground in the gold hour before kick-off); after that the street only keeps it running
   const hourOf = play.plan ? play.state.open?.id ?? null : null
   useEffect(() => {
-    if (!hourOf || clockAt !== undefined) return
+    if (!hourOf || clockAt !== undefined) { loadedAt.current = false; return }
     // (it is SEEN to go by: dayTurn.ts. Only the very first yes of a life, and a stand opened on a chapter, begin at the hour itself)
-    const m = missionById(hourOf), at = m ? AFTER_YES[m.id] ?? missionStart(m) : null, t = at === null ? null : turnFor(clockRef.current, at, m!.day === 'matchday')
+    const m = missionById(hourOf), at = m ? AFTER_YES[m.id] ?? missionStart(m) : null, t = at === null ? null : turnYes({clock: clockRef.current, hour: at, onDay: m!.day === 'matchday', today: dayIndex(playRef.current.state.week, playRef.current.state.day), seen: daySeenRef.current ?? daySeen(playRef.current.state.flags, dayIndex(playRef.current.state.week, playRef.current.state.day))})
     // (a life opened in the middle of a mission is at the hour he left it at, however long ago that mission began)
     if (t && !loadedAt.current) { if (chapterAt) clockRef.current = t.to; else yesTurn.current = t }
     loadedAt.current = false

@@ -231,7 +231,7 @@ export const LEAD_WORDS: Record<string, string> = {
   'story.lead.md01-turnstile': 'You can hear the gate before you see it. It clicks like teeth.',
   'story.lead.md02-green': 'A dark stairway, everybody’s back, and light at the top.',
   'story.lead.md05-kickoff': 'The songs come up the street to meet you. You walk faster.',
-  'story.lead.md08-goal': 'A whole row stands up at once, and you go up on your toes.',
+  'story.lead.md08-goal': 'Your scarf is already in both your hands.',
   'story.lead.md16-whistle': 'It has been over for a minute, and your ears are still full.',
   'story.lead.md18-way-out': 'The lights are still on, and everybody has started to go down at once.',
   'story.lead.md19-morning': 'You wake up, and for a second you do not know who won. Then you do.',

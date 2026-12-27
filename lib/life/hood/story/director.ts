@@ -108,8 +108,15 @@ export function nextMissions(state: StoryState): Offer[] {
   const track = (o: Offer) => o.mission.shared ? 0 : (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2
   // the one prep a big night waits for stands where the night will stand, until it is done (heist.ts → LEAD)
   const monday = sides.filter(o => isMonday(o.mission)), lead = sides.filter(o => isLead(o.mission)), rest = sides.filter(o => !isMonday(o.mission) && !isLead(o.mission)).map((o, i) => ({o, i})).sort((a, b) => track(a.o) - track(b.o) || a.i - b.i).map(x => x.o)
-  return [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
+  const all = [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
+  // he is in the middle of a matchday: the next moment of it comes before anything that can wait for tomorrow
+  const last = state.day === MATCHDAY ? BY_ID.get(state.done.at(-1) ?? '') : undefined
+  const goes = last && last.kind !== 'main' && last.day === 'matchday' && all[0] && !laterToday(all[0].mission, last) ? all.find(o => laterToday(o.mission, last) && (o.mission.needs?.has ?? []).includes(doneFlag(last.id))) : undefined
+  return goes ? [goes, ...all.filter(o => o !== goes)] : all
 }
+/** a scene of the matchday at the same hour as `m` or after it */
+const GOLD = 16 * 60 + 50 // (a matchday scene with no hour of its own: the gold hour before kick-off, daylight.ts)
+const laterToday = (n: Mission, m: Mission): boolean => n.day === 'matchday' && !isMonday(n) && (n.hour ?? GOLD) >= (m.hour ?? GOLD)
 
 /** what happens on a matchday happens on the matchday (rule life-a-day-is-a-day): the days left of this week go by */
 export const toMatchday = (s: StoryState): StoryState => (s.day < MATCHDAY ? {...s, day: MATCHDAY} : s)
@@ -187,11 +194,12 @@ const tomorrow = (s: StoryState, events: StoryEvent[]): StoryState => {
   return weekLedger({...s, day: 0, week: s.week + 1})
 }
 
-/** a small moment of a matchday is over and the same matchday goes on: the next moment of it, or the chapter that waited for today, is still ahead of this hour */
-const GOLD = 16 * 60 + 50 // (a matchday scene with no hour of its own: the gold hour before kick-off, daylight.ts)
+/** a small moment of a matchday is over and the same matchday goes on: the next moment of it, or the chapter that waited for today, is still ahead of this hour,
+ *  and it is what comes next (a chapter of another day that is waiting for him comes on its own day) */
 export function sameMatchday(s: StoryState, m: Mission): boolean {
   if (m.kind === 'main' || m.day !== 'matchday' || s.day !== MATCHDAY) return false
-  return nextMissions(s).some(({mission: n, why}) => n.day === 'matchday' && !isMonday(n) && (n.hour ?? GOLD) >= (m.hour ?? GOLD) && (why === 'main' || (n.needs?.has ?? []).includes(doneFlag(m.id))))
+  const next = nextMissions(s)
+  return !!next[0] && laterToday(next[0].mission, m) && next.some(({mission: n, why}) => laterToday(n, m) && (why === 'main' || (n.needs?.has ?? []).includes(doneFlag(m.id))))
 }
 
 /** the day ends with no job done (the front door): the week still walks to matchday */

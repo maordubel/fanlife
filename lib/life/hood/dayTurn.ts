@@ -9,6 +9,7 @@
  *  · `later`: the same day, a later hour. He stays where he is and the light runs over him.
  */
 import {DAY_MINUTES, wrapDay} from './daylight'
+import {GATES_EMPTY} from './groundDay'
 
 /** `near`: a scene this close to the clock begins as it is (minutes); `early`: the light stops this long before it, for the walk over;
  *  `still`/`roam`: seconds of a free street before the day goes on, standing or walking about; `soon`: and then somebody comes; `none`: the hour of a morning nobody has a scene in */
@@ -21,9 +22,9 @@ export const ahead = (from: number, to: number): number => wrapDay(to - from)
 export const nearHour = (now: number, hour: number): boolean => { const d = ahead(now, hour); return d <= TURN.near || d >= DAY_MINUTES - TURN.near }
 
 /** on a matchday whose hour has come the clock simply runs on: the turnstile, the grass, the whistle are one afternoon, however long
- *  he took to walk there. Only an early road (a coach before sunrise) that is already behind him is another day's */
-const NOON = 12 * 60, EVENING = 8 * 60
-export const runsOn = (clock: number, hour: number): boolean => hour >= NOON && ahead(hour, clock) <= EVENING
+ *  he took to walk there, until the ground has emptied. An early road (a coach before sunrise) that is already behind him is another day's */
+const NOON = 12 * 60
+export const runsOn = (clock: number, hour: number): boolean => hour >= NOON && ahead(hour, clock) <= Math.max(TURN.near, GATES_EMPTY - hour)
 
 /**
  * What has to go by before the scene in front of him. `seen` is the last day whose morning he has seen, `today` the story's day.
@@ -38,6 +39,11 @@ export function turnTo(o: {clock: number; hour: number | null; seen: number; tod
 }
 /** the same for a scene he has already said yes to: it goes by where he stands, and lands on the hour itself */
 export const turnFor = (clock: number, hour: number, onDay = false): Turn | null => (nearHour(clock, hour) || (onDay && runsOn(clock, hour)) ? null : {k: 'later', to: wrapDay(hour)})
+
+/** what goes by at a yes. When what he said yes to belongs to a day whose morning he has not seen (he took a matchday scene in the middle of the week), the
+ *  days between go by as a night, and he sets off from his own door; else the hour of it goes by where he stands */
+export const turnYes = (o: {clock: number; hour: number; seen: number; today: number; onDay: boolean}): Turn | null =>
+  o.today > o.seen ? {k: 'night', to: wrapDay(o.hour)} : turnFor(o.clock, o.hour, o.onDay)
 
 /** the deepest of the night, where the picture is only sky (01:00) */
 const DEEP = 60

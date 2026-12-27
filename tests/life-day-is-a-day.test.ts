@@ -8,7 +8,7 @@ import {rng} from '@/lib/life/rush/level'
 import {accept, chapter, endDay, isFinished, MISSIONS, missionById, newLife, nextMissions, resolve, waits, type StoryState} from '@/lib/life/hood/story'
 import {toMatchday} from '@/lib/life/hood/story/director'
 import {dayPart, DAY_MINUTES, missionStart, wrapDay} from '@/lib/life/hood/daylight'
-import {ahead, DAY_SEEN, daySeen, dawnAt, duskAt, laterAt, nearHour, roomAt, runsOn, TURN, turnFor, turnTo, type Hours} from '@/lib/life/hood/dayTurn'
+import {ahead, DAY_SEEN, daySeen, dawnAt, duskAt, laterAt, nearHour, roomAt, runsOn, TURN, turnFor, turnTo, turnYes, type Hours} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, BREAKFAST, HALL_EVENING, ROAD, SCENE_HOURS} from '@/lib/life/hood/story/hours'
 import {LEAD_WORDS} from '@/lib/life/hood/story/lead-words'
 import {bridgeKey, leadKey} from '@/lib/life/hood/entry'
@@ -16,6 +16,7 @@ import {storyOrder} from '@/lib/life/hood/story/story-order'
 import {LIVES_NIGHTS} from '@/lib/life/hood/story/lives-nights'
 import {GROWN_NIGHTS} from '@/lib/life/hood/story/grown-nights'
 import {storyWord} from '@/lib/life/hood/story'
+import {GATES_EMPTY} from '@/lib/life/hood/groundDay'
 import {BRIDGE_MAX, filmFrame, filmLength, filmShots, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 
 /** scenes that say their own hour in the story itself (`hour`), not in the table */
@@ -28,18 +29,25 @@ function live(seed: number, cap = 900) {
   for (let n = 0; n < cap && !isFinished(s); n++) {
     const offers = nextMissions(s); expect(offers.length, `seed ${seed} at ${n}`).toBeGreaterThan(0)
     if (r() < 0.05 || (waits(s) > 0 && r() < 0.4)) { s = endDay(s).state; continue }
-    const o = offers[Math.floor(r() * offers.length)]!, m = o.mission
-    if (m.day === 'matchday') s = toMatchday(s)
-    const today = dayIx(s), hour = missionStart(m), onDay = m.day === 'matchday' && today === seen, t = turnTo({clock, hour, seen, today, onDay})
+    // the street's own order (HoodHost): the day goes by for the scene in front of him …
+    if (offers[0]!.mission.day === 'matchday') s = toMatchday(s)
+    const front = nextMissions(s)[0]!.mission, seenWas = seen, t1 = turnTo({clock, hour: missionStart(front), seen, today: dayIx(s), onDay: s.day === 6 && front.day === 'matchday'})
     // (a day that is behind him has always had its night)
-    if (today > seen) expect(t?.k, `${m.id}: a new day with no night`).toBe('night')
-    if (t) { if (t.k === 'later') expect(t.to, `${m.id}: later, on the same day`).toBeGreaterThan(clock); clock = t.to }
-    seen = today
+    if (dayIx(s) > seen) expect(t1?.k, `${front.id}: a new day with no night`).toBe('night')
+    if (t1?.k === 'later') expect(t1.to, `${front.id}: later, on the same day`).toBeGreaterThan(clock)
+    if (t1) { clock = t1.to; seen = dayIx(s) }
+    // … and then he says yes to it, or goes and asks somebody else for something of theirs
+    const now = nextMissions(s), o = r() < 0.5 ? now[0]! : now[Math.floor(r() * now.length)]!, m = o.mission
+    s = accept(s, m.id, o.approaches[Math.floor(r() * o.approaches.length)]!.id)
+    const today = dayIx(s), hour = missionStart(m), onDay = m.day === 'matchday', t2 = turnYes({clock, hour, onDay, seen, today})
+    if (today > seen) expect(t2?.k, `${m.id}: the week went by with no night`).toBe('night')
+    if (m === front && m.day === 'matchday' && seenWas === today && ahead(hour, clock) < GATES_EMPTY - hour) expect((t1 ?? t2)?.k, `${m.id}: a night inside the matchday`).not.toBe('night')
+    if (t2) { clock = t2.to; seen = today }
+    const t = t2 ?? t1
     expect(nearHour(clock, hour) || (onDay && runsOn(clock, hour)), `${m.id} at ${clock} not ${hour}`).toBe(true)
-    if (last === today && !t && !onDay) expect(ahead(clock, hour) <= TURN.near || ahead(hour, clock) <= TURN.near).toBe(true)
+    if (last === today && !t2 && !onDay) expect(ahead(clock, hour) <= TURN.near || ahead(hour, clock) <= TURN.near).toBe(true)
     log.push({id: m.id, day: today, at: hour, turn: t?.k ?? null}); last = today
     const cs = m.complication?.choices ?? []
-    s = accept(s, m.id, o.approaches[Math.floor(r() * o.approaches.length)]!.id)
     const was = {age: s.age, day: today}
     s = resolve(s, cs.length ? cs[Math.floor(r() * cs.length)]!.id : undefined).state
     if (s.age !== was.age && !m.prep) expect(dayIx(s), `${m.id}: a year went by inside one day`).toBeGreaterThan(was.day)
@@ -126,12 +134,12 @@ describe('LIFE · a day is a day', () => {
   it('a day going by that is skipped, or written down half way, is at the hour it lands on', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), end = src.slice(src.indexOf('const endFilm = '), src.indexOf("go({t: 'filmDone'})"))
     expect(end).toContain('const hours = filmRef.current?.world?.hours'); expect(end.trimEnd().endsWith('clockRef.current = hours.to')).toBe(true)
-    expect(src).toMatch(/!turnRef\.current && filmRef\.current\?\.world\?\.hours\?\.to\) \|\| clockRef\.current, cardsRef/)
+    expect(src).toMatch(/\(!turnRef\.current \|\| filmRef\.current\?\.id === 'later-turn'\) && filmRef\.current\?\.world\?\.hours\?\.to\) \|\| clockRef\.current, cardsRef/)
   })
   it('the moments of one matchday are one day at the ground, never a week each', () => {
     let s: StoryState = {...newLife(), age: 8, day: 2, done: ['open-radio', 'open-wall', 'first-noise', 'six-short', 'the-way-in'], flags: Object.fromEntries(['open-radio', 'open-wall', 'first-noise', 'six-short', 'the-way-in'].map(x => [`story:done:${x}`, true]))}
     const chain = ['md01-turnstile', 'md02-green', 'md05-kickoff', 'md08-goal', 'md16-whistle', 'md18-way-out'], week = s.week
-    for (const id of chain) { const o = nextMissions(s).find(x => x.mission.id === id); expect(o, id).toBeTruthy(); s = accept(s, id, o!.approaches[0]!.id); expect(s.day).toBe(6); s = resolve(s).state; expect(s.week, id).toBe(id === 'md18-way-out' ? week + 1 : week) }
+    for (const id of chain) { const o = nextMissions(s).find(x => x.mission.id === id); expect(o, id).toBeTruthy(); if (id !== chain[0]) expect(nextMissions(s)[0]!.mission.day, `${id}: something of another day came in between`).toBe('matchday'); s = accept(s, id, o!.approaches[0]!.id); expect(s.day).toBe(6); s = resolve(s).state; expect(s.week, id).toBe(id === 'md18-way-out' ? week + 1 : week) }
     expect(nextMissions(s).some(o => o.mission.id === 'md19-morning')).toBe(true)
   })
   it('however long he walks to the ground, no night falls between the moments of one matchday; an early road behind the clock is another day', () => {
@@ -141,9 +149,17 @@ describe('LIFE · a day is a day', () => {
         expect(t?.k, `${id} after ${walk}`).not.toBe('night'); if (t) clock = t.to; expect(turnFor(clock, hour, true), id).toBeNull(); clock = wrapDay(clock + (id === 'md01-turnstile' ? walk : 25)) } }
     expect(turnTo({clock: 16 * 60 + 38, hour: 5 * 60 + 35, seen: 6, today: 6, onDay: true})?.k).toBe('night')
   })
+  it('a matchday scene taken in the middle of the week has its night, and a chapter of another day takes him home from the ground', () => {
+    expect(turnYes({clock: 18 * 60, hour: 16 * 60 + 50, onDay: true, seen: 1, today: 6})).toEqual({k: 'night', to: 16 * 60 + 50})
+    expect(turnYes({clock: 18 * 60, hour: 16 * 60 + 50, onDay: true, seen: 6, today: 6})).toBeNull()
+    expect(turnYes({clock: 9 * 60, hour: 19 * 60, onDay: false, seen: 6, today: 6})).toEqual({k: 'later', to: 19 * 60})
+    // the ground has emptied: what is left of it is not this afternoon's any more
+    expect(runsOn(21 * 60 + 40, 16 * 60 + 50)).toBe(true); expect(runsOn(22 * 60, 16 * 60 + 50)).toBe(false); expect(runsOn(22 * 60, 21 * 60 + 38)).toBe(true)
+  })
   it('the hour and the line belong to the scene that comes, and a life opened again is at the hour it was left at', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(src).toContain('focusOf({...pl, state: toMatchday(pl.state)}) ?? f0'); expect(src.match(/sceneAhead\(\)/g)!.length).toBeGreaterThanOrEqual(3); expect(src).toContain('sceneAhead().onMatchday ? toMatchday(was)')
+    expect(src).toContain('if (!hourOf || clockAt !== undefined) { loadedAt.current = false; return }'); expect(src).toContain('turnYes({clock: clockRef.current')
     expect(src).toContain('if (t && !loadedAt.current)'); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
   })
 })
