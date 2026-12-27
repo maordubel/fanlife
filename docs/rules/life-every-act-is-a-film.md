@@ -1,5 +1,7 @@
 # LIFE: every mission, challenge and mini-game is a film of its own (owner, 23.12.2026)
 
+> Since 27.12.2026 the films that are shown are listed in `life-films-shown.md`; the old staged and street transition films no longer play.
+
 The owner: "In your direction and editing pay attention to the small details too: a uniform for the steward, the right surroundings and experience, the right sounds. Treat every mission, every challenge and every mini-game as a film of its own, with its entry film, its action and its exit film. Treat each one as if it were the most important mission in the game."
 
 1. **Three parts, each directed.** An entry (two or three cuts: the thing at stake, who stands in the way, him), the play, and an exit that is different when it went well and when it did not. For the acts in the street they are data in `lib/life/hood/acts3d/film.ts` (`entryOf`, `exitOf`); an act without both fails `tests/life-act-film.test.ts`.

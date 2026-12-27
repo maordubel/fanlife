@@ -4,7 +4,7 @@
  * the one with something for him is near, one what-now line, and the edge glow on the frame toward what is off the glass.
  */
 import {describe, expect, it} from 'vitest'
-import {GUIDE, edgeAt, guideStep, isLost, newGuide, tipKey, whatNow, type Guide, type GuideEv} from '@/lib/life/hood/guide'
+import {GUIDE, edgeAt, sideOf, guideStep, isLost, newGuide, tipKey, whatNow, type Guide, type GuideEv} from '@/lib/life/hood/guide'
 import {GUIDE_WORDS} from '@/lib/life/hood/guide-words'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
 
@@ -62,6 +62,7 @@ describe('guidance: the words', () => {
 describe('guidance: the edge glow', () => {
   it('nothing when the point is on the glass; on the frame, toward it, when it is off; at the bottom when behind', () => {
     expect(edgeAt({x: 200, y: 400, behind: false}, 390, 844)).toBeNull()
+    expect(sideOf(10, 0, 0, 390, 765)).toMatchObject({x: 48}); expect(sideOf(-10, 0, 0, 390, 765)).toMatchObject({x: 342}); expect(sideOf(0, 10, 0, 390, 765).angle).toBeCloseTo(0); expect(sideOf(0.1, -10, 0, 390, 765).y).toBeLessThan(765 * 0.5)
     const right = edgeAt({x: 900, y: 422, behind: false}, 390, 844)!
     expect(right.x).toBeCloseTo(390 - 28, 0); expect(right.angle).toBeCloseTo(Math.PI / 2, 1)
     const up = edgeAt({x: 195, y: -500, behind: false}, 390, 844)!

@@ -1,5 +1,7 @@
 # LIFE: the game plays as the screenplay book's film (owner, 15.12.2026)
 
+> Since 27.12.2026 the films that are shown are listed in `life-films-shown.md`; the old staged and street transition films no longer play.
+
 The owner: "take the game's full script and, through the film script we made, give the game the film's atmosphere … think as a gamer who lives a film while he plays." Then: "you make the game the experience; a parallel chat makes the transition videos."
 
 - **The screenplay book** "LIFE — The Films" (skill `life-to-film`) is the game's edit list. The game is braided from the same five films: Forrest Gump (the object, the narrator), City of God (chapters, freeze frames, flashes), Trainspotting (the rush), The Last Dance (the record, the inset), I Swear (warmth, a laugh before sentiment).

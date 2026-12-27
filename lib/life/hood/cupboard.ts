@@ -12,7 +12,6 @@
  *   - the STICKERS: THE ALBUM's men he found in the street.
  * Nothing is invented here: a club with no kit on file has an empty rail, an undated chapter leaves no stub.
  */
-import {FILM_OF_KEEP, type FilmId} from './film'
 import {toTheGround} from './arrival'
 import type {Art} from './keepArt'
 import {cameOf, keepKey, keepLook, keepYear} from './keepName'
@@ -33,7 +32,7 @@ const noTurnstile = (m: Pick<Mission, 'id'> & Partial<Pick<Mission, 'approaches'
 export const FIRST_SHIRT_AGE = 7
 export type Hung = KitThing & {how: 'first' | 'bought'}
 export type OnRail = KitThing & {price: number; can: boolean}
-export type Kept = {/** the seamstress mended it: the mend shows */ mended?: boolean; id: string; nameKey: string; /** its drawing */ look: Art | null; mission: string; /** null: it came in the street, and no record says when */ age: number | null; year: number | null; lineKey: string | null; momentKey: string | null; film: FilmId | null; art: string | null}
+export type Kept = {/** the seamstress mended it: the mend shows */ mended?: boolean; id: string; nameKey: string; /** its drawing */ look: Art | null; mission: string; /** null: it came in the street, and no record says when */ age: number | null; year: number | null; lineKey: string | null; momentKey: string | null; art: string | null}
 export type Stub = {mission: string; date: string; result: string; title: string; watch: boolean; /** he cut this night's report from the paper the morning after (home.ts) */ clipped?: boolean; /** a big night: how he lived it (the stub of that version, `story/heist.ts`) */ how?: 'inside' | 'gate' | 'radio' | 'witness'}
 /** DAD'S RAIL (4.6 the cupboard): his shirts, the club's seasons before the boy could wear one, hung beside his under his name */
 export type DadsRail = {shirts: KitThing[]; gaveOne: boolean}
@@ -62,7 +61,7 @@ export function cupboardOf(o: {things: HoodThings | null | undefined; born: numb
     const s = (came?.mission ? could.find(x => x.mission === came.mission) : undefined) ?? (came && !came.mission ? could.find(x => x.lineKey) : [...could].sort((a, b) => o.done.indexOf(a.mission) - o.done.indexOf(b.mission))[0])
     const m = s ? o.moments[s.mission] : undefined, line = s ? s.lineKey ?? `story.m.${s.mission}.aftermath` : o.noted?.(k) ?? null, age = came?.age ?? s?.age ?? null
     return {...(o.mended?.includes(k) ? {mended: true} : {}), id: k, nameKey: keepKey(k, flags, o.known ?? (() => true)), look: keepLook(k, flags), mission: s?.mission ?? '', age, year: keepYear(k, {flags, born: o.born, nights: o.nights, age}),
-      lineKey: line && o.said ? o.said(line) : line, momentKey: m ? `story.moment.${s!.mission}.${m}.after` : null, film: FILM_OF_KEEP[k] ?? null, art: k === 'shirt' ? first?.src ?? null : null}
+      lineKey: line && o.said ? o.said(line) : line, momentKey: m ? `story.moment.${s!.mission}.${m}.after` : null, art: k === 'shirt' ? first?.src ?? null : null}
   })
   const all = o.things?.cards.length ?? 0, n = o.cards.filter(id => o.things?.cards.some(c => c.id === id)).length
   const dads = dadsRailOf(o.things, o.born, o.dadsRail ?? null)

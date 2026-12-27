@@ -3,7 +3,7 @@ import type {Fail} from './miss'
 
 /**
  * THE FLARE (owner, 23.12.2026; `acts3d/frisk.ts`): his mate asks a grown man, on a matchday that ends in the end, at a
- * club and in a year whose terraces burned them (`cine/films.ts → flaresAllowed`). Never his father, never a boy. Caught,
+ * club and in a year whose terraces burned them (`flares.ts → flaresAllowed`). Never his father, never a boy. Caught,
  * he misses the match: the MISSED IT card, and the choice after it.
  */
 export const FLARE_WAYS: readonly string[] = ['away-abroad', 'pao-first-look/front-place', 'hta-sixteen-years/stand-with-him', 'crowd-sings-late', 'f17-almost']
