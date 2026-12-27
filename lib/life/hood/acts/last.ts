@@ -27,7 +27,7 @@ export const NEEDED: readonly PocketKind[] = ['keys', 'ticket', 'ticket', 'card'
 export function pocket(seed: number): Pocket {
   const r = seeded(seed)
   const kinds: PocketKind[] = ['keys', 'ticket', 'ticket', 'card', 'token', 'umbrella', 'pass', 'remote'].sort(() => r() - 0.5) as PocketKind[]
-  const items = kinds.map((kind, i) => { const home = {x: 0.1 + (i % 4) * 0.15, y: 0.25 + Math.floor(i / 4) * 0.28}; return {id: i, kind, p: {...home}, home, in: false} })
+  const items = kinds.map((kind, i) => { /* three to a row on the free half of the table: four of them ran under the coat (26.12.2026) */ const home = {x: 0.095 + (i % 3) * 0.17, y: 0.2 + Math.floor(i / 3) * 0.22}; return {id: i, kind, p: {...home}, home, in: false} })
   return {extra: true, act: 'pocket-check', t: 0, done: false, items, held: null, wrong: 0, full: 0, knocks: 0, knockAt: -9}
 }
 const inPocket = (s: Pocket) => s.items.filter(k => k.in)

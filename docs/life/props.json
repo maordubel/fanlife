@@ -1,15 +1,15 @@
 {
  "before": {
   "object": 13,
-  "act": 341,
+  "act": 342,
   "model": 247,
-  "nothing": 1911
+  "nothing": 1912
  },
  "now": {
   "object": 2032,
   "act": 35,
   "model": 118,
-  "nothing": 327
+  "nothing": 329
  },
  "open": {
   "radio": 13,
@@ -47,9 +47,9 @@
   "programme": 2,
   "cassette": 3,
   "envelope": 5,
+  "sticker": 2,
   "picture": 3,
   "aerial": 5,
-  "sticker": 1,
   "chalk": 1,
   "book": 1,
   "badge": 3,
@@ -60,11 +60,12 @@
   "letter": 3,
   "sign": 1,
   "postcard": 1,
+  "packet": 1,
   "map": 1,
-  "sandwich": 1,
   "battery": 2,
   "calendar": 1,
   "megaphone": 1,
+  "sandwich": 1,
   "clipping": 3,
   "bib": 2,
   "bottle": 1,

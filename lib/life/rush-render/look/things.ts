@@ -42,6 +42,7 @@ export function thingFor(use: ThingUse, year: number | null | undefined, town: F
 export type Spot = {x: number; y?: number; z: number; ry?: number; s?: number; /** stands only while this is on */ when?: {on: boolean}}
 export type StreetThings = {
   field: Field
+  /** what lies on a table of these: it leaves the street with the table (two bottles stood in the air where an act had cleared one, 26.12.2026) */ tops: THREE.Object3D[]
   /** the places of a use, and the drawn stand-ins that leave when its models are in */
   stand(use: ThingUse, spots: readonly Spot[], replaces?: readonly THREE.Object3D[]): Promise<boolean>
   /** everything asked for so far has arrived or failed */
@@ -63,7 +64,7 @@ export function createThings(o: {parent: THREE.Object3D; lite: boolean; year: nu
     const l = STUDIO[id]?.paints; if (!l?.length) return undefined
     const hex = l[Math.floor(hash(sp.x, sp.z, 5) * l.length)]!; return new THREE.Color(o.banned(hex) ? '#8a8f99' : hex) }
   return {
-    field,
+    tops: [], field,
     async stand(use, spots, replaces = []) {
       const kinds = thingFor(use, o.year, o.town, o.lite).filter(k => STUDIO[k]); if (!spots.length || !kinds.length) return false
       // no plain box stands in for a thing while its model is on the way: the place is kept (it is solid), the picture waits.

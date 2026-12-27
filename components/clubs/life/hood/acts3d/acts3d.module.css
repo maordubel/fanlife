@@ -34,6 +34,8 @@
 .say[data-feet=true]{left:41%;top:89%;max-inline-size:56vw}
 .say[data-under=true]{left:50%;top:78%;max-inline-size:88vw}
 .say[data-behind=true]::after{display:none}
+/* they shout from behind the wall, and the ball over his head is what the thumb pulls: the words go in the sky */
+.say[data-high=true]{top:29%}
 @keyframes say{from{opacity:0;transform:translate(-50%,-80%) scale(.9)}}
 
 /* the ghost finger: how the first ball is drawn */

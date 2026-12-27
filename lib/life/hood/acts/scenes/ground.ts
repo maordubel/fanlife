@@ -6,7 +6,7 @@
 import {headFont} from '../../../type'
 import type {Fx, Ink} from '../registry'
 import {LOOK} from './look'
-import {pen} from './kit'
+import {fromRight, pen} from './kit'
 import {alpha, beacon, hash, lin, mix, noShadow, paper, rad, rr, shade, texture, TAU, type G} from './paint'
 import {sprite, type SpriteId} from './sprites'
 
@@ -106,7 +106,7 @@ export function scribble(g: G, x: number, y: number, w: number, lines: number, g
 }
 /** letters on the picture, in the game's one type */
 export function lettering(g: G, txt: string, x: number, y: number, size: number, color: string, max: number, o: {align?: CanvasTextAlign; rot?: number} = {}): void {
-  g.save(); g.translate(x, y); g.rotate(o.rot ?? 0); g.font = headFont(Math.round(size)); g.textAlign = o.align ?? 'center'; g.textBaseline = 'middle'; g.fillStyle = color; g.fillText(txt, 0, 0, max); g.restore()
+  g.save(); g.translate(x, y); g.rotate(o.rot ?? 0); g.font = headFont(Math.round(size)); g.textAlign = o.align ?? 'center'; g.textBaseline = 'middle'; g.direction = fromRight(txt) ? 'rtl' : 'ltr'; g.fillStyle = color; g.fillText(txt, 0, 0, max); g.restore()
 }
 /** a wooden pallet or a box he may put a thing in, glowing a little when it is the way */
 export function plank(g: G, x: number, y: number, w: number, h: number): void {

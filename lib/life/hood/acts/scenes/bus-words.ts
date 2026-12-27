@@ -11,8 +11,9 @@ import {seeded, type ActCue, type Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
 import {paintedWord} from '../variant-words'
 import {closing, lettering, place} from './ground'
-import {clamp, ease, end, flags, fresh, outro, over, type Played} from './kit'
+import {clamp, ease, end, flags, fresh, holds, outro, over, type Played} from './kit'
 import {LOOK} from './look'
+import {sprite} from './sprites'
 import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rad, rr, shade, TAU, texture, vignette, type G} from './paint'
 
 type Out = 'verse' | 'about' | 'scraps'
@@ -99,12 +100,14 @@ registerVariant<BusWords>({
     // the back of a cigarette-paper of a page on his knee: the verse, in his own order. At the end it is the whole picture
     const grow = s.out && s.out !== 'scraps' ? ease(k) : 0, cy = Y(LINES.sheet + 0.05 - 0.3 * grow), ph = Y(0.3 + 0.24 * grow), pw = X(0.8 + 0.06 * grow), gap = ph * 0.2
     if (grow) { g.fillStyle = alpha(LOOK.night, 0.6 * grow); g.fillRect(0, 0, W, H) }
-    paper(g, X(0.5), cy, pw, ph, {rot: -0.015, lift: 0.3 + grow}); g.save(); g.translate(X(0.5), cy); g.rotate(-0.015)
+    // on his knee it lies; lifted to be read, it is in his hand (it rose over the picture by itself, 26.12.2026)
+    const sheet = () => { paper(g, X(0.5), cy, pw, ph, {rot: -0.015, lift: 0.3 + grow}); g.save(); g.translate(X(0.5), cy); g.rotate(-0.015)
     for (let i = 0; i < LINES.need; i++) {
       const y = -ph * 0.29 + i * gap, w = s.verse[i]; g.strokeStyle = alpha(LOOK.inkBlue, 0.28); g.lineWidth = 2; g.beginPath(); g.moveTo(-pw * 0.42, y + gap * 0.42); g.lineTo(pw * 0.42, y + gap * 0.42); g.stroke()
       if (w) lettering(g, paintedWord(`story.act.encore-beat.words.w.${w}`), 0, y, gap * 0.68, w === HIM ? LOOK.stampRed : LOOK.inkBlue, pw * 0.84)
     }
-    g.restore()
+    g.restore() }
+    if (grow) holds(g, 'pinch', X(0.5) + pw * 0.47 + X(0.6 * (1 - grow)), cy + ph * 0.4, Y(0.34), -0.95, sheet, {sleeve: LOOK.coat3}); else sheet()
     vignette(g, W, H, 0.42); grain(g, W, H, 0.03)
   },
 })
@@ -119,8 +122,8 @@ function street(g: G, W: number, H: number, s: BusWords, u: number, still: boole
 /** the inside of the bus: the window's frame, two rows of seats, and his head two rows ahead. `known`: he heard it */
 function inside(g: G, W: number, H: number, u: number, known: boolean, turn: number): void {
   const y = H * 0.6; shade(g, 14 * u, 0, 0.7); g.fillStyle = lin(g, 0, y, 0, H, [[0, LOOK.steelDark], [0.06, LOOK.night], [1, LOOK.night]]); g.fillRect(0, y, W, H - y); g.fillStyle = LOOK.bakelite; g.fillRect(0, 0, W, H * 0.05); g.fillRect(0, y - 9 * u, W, 16 * u); g.fillRect(W * 0.955, 0, W * 0.045, y); noShadow(g); g.fillStyle = alpha(LOOK.chrome, 0.35); g.fillRect(0, H * 0.05, W, 3 * u)
-  // the man two rows ahead: only the back of his head, until the line about him is sung
-  const x = W * 0.2, hy = H * 0.565; g.save(); if (turn) g.translate(W * 0.03 * ease(turn), 0); shade(g, 18 * u, 6 * u, 0.6); rr(g, x - W * 0.115, hy + 46 * u, W * 0.23, H * 0.16, 44 * u); g.fillStyle = mix(LOOK.coat3, LOOK.night, 0.35); g.fill(); g.fillStyle = mix(LOOK.skinShade, LOOK.night, 0.35); g.fillRect(x - 25 * u, hy + 20 * u, 50 * u, 46 * u); noShadow(g); g.beginPath(); g.ellipse(x, hy - 10 * u, 47 * u, 58 * u, 0, 0, TAU); g.fillStyle = rad(g, x + 20 * u, hy - 30 * u, 4, 80 * u, [[0, LOOK.leather], [1, LOOK.night]]); g.fill(); for (const m of [-1, 1]) { g.beginPath(); g.ellipse(x + m * 47 * u, hy + 2 * u, 8 * u, 14 * u, 0, 0, TAU); g.fillStyle = mix(LOOK.skinShade, LOOK.night, 0.25); g.fill() } if (known) { g.strokeStyle = alpha(LOOK.glowSoft, 0.75); g.lineWidth = 5 * u; g.beginPath(); g.ellipse(x, hy - 10 * u, 47 * u, 58 * u, 0, -Math.PI * 0.45, Math.PI * 0.3); g.stroke() } g.restore()
+  // the man two rows ahead: the back of his head over the seat, until the line about him is sung and he half turns
+  const x = W * 0.2; g.save(); if (turn) g.translate(W * 0.03 * ease(turn), 0); shade(g, 18 * u, 6 * u, 0.6); sprite(g, 'h-man', x, H * 0.86, {h: H * 0.38, tint: mix(LOOK.coat3, LOOK.night, 0.35)}); noShadow(g); sprite(g, 'h-man', x, H * 0.86, {h: H * 0.38, dark: LOOK.night, alpha: known ? 0.12 : 0.38}); g.restore()
   for (const [sx, sy, sw] of [[0.2, 0.635, 0.36], [0.74, 0.66, 0.44]] as const) { shade(g, 18 * u, -4 * u, 0.6); rr(g, W * (sx - sw / 2), H * sy, W * sw, H * 0.4, 30 * u); g.fillStyle = lin(g, 0, H * sy, 0, H * (sy + 0.12), [[0, LOOK.wool], [1, mix(LOOK.wool, LOOK.night, 0.7)]]); g.fill(); noShadow(g); g.save(); g.clip(); texture(g, '/life/town/tex/fabric/knit.webp', W * (sx - sw / 2), H * sy, W * sw, H * 0.2, 0.3, 'soft-light'); g.restore(); g.strokeStyle = LOOK.chrome; g.lineWidth = 9 * u; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * (sx - sw * 0.3), H * sy - 4 * u); g.lineTo(W * (sx + sw * 0.3), H * sy - 4 * u); g.stroke() }
   disc(g, W * 0.93, H * 0.64, 10 * u, LOOK.stampRed)
 }

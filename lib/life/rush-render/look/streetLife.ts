@@ -7,6 +7,8 @@
  *   · bags: one instanced batch (white, blue and striped carrier bags), swinging a little from the hand.
  * Day only for most of it (a few late dog walkers after dark). Cost: a fixed pool, nothing per walker beyond a number.
  */
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import {humanGrip} from '../human/human'
 import * as THREE from 'three'
 import {walkerAt, type Level} from '@/lib/life/rush/level'
 import {buildDog} from './pets'
@@ -25,7 +27,7 @@ const COATS: readonly Pet['coat'][] = [
 const BAG_COLOURS = ['#f4f2ee', '#3d6fb4', '#e8e4dc', '#c8102e', '#f4f2ee', '#2f6b4a'] as const
 const rng = (s: number) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 }
 
-export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep; seed: number; night: boolean; lite: boolean; /** his hands are full already (a drum, a tray, a tote): no carrier bags in them too */ full?: (w: Level['walkers'][number]) => boolean}): StreetLife | null {
+export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep; seed: number; night: boolean; lite: boolean; /** his hands are full already (a drum, a tray, a tote): no carrier bags in them too */ full?: (w: Level['walkers'][number]) => boolean; /** the person the street has standing there for walker `i`, once he is in */ body?: (i: number) => THREE.Object3D | null | undefined}): StreetLife | null {
   const ws = c.level.walkers
   if (!ws.length) return null
   const r = rng(c.seed ^ 0x5ee7)
@@ -44,15 +46,17 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
   })
 
   /* the bags: one instanced batch, two per walker */
-  const bagGeo = c.keep(new THREE.BoxGeometry(0.26, 0.32, 0.1, 1, 2, 1))
-  { const p = bagGeo.attributes.position!; for (let i = 0; i < p.count; i++) { const y = p.getY(i), x = p.getX(i); if (y > 0.1) p.setX(i, x * 0.8); if (y < -0.1) p.setZ(i, p.getZ(i) * 1.25) } bagGeo.computeVertexNormals() }
+  // it hangs by its two handles from the hand (0, 0, 0): it had none, and hung in the air a hand's width under his fingers (26.12.2026)
+  const box = new THREE.BoxGeometry(0.26, 0.32, 0.1, 1, 2, 1), loops = [0.045, -0.045].map(z => { const h = new THREE.TorusGeometry(0.058, 0.0065, 4, 10, Math.PI); h.scale(1, 1.75, 1); h.rotateX(z * 9); h.translate(0, -0.095, z); return h })
+  { const p = box.attributes.position!; for (let i = 0; i < p.count; i++) { const y = p.getY(i), x = p.getX(i); if (y > 0.1) p.setX(i, x * 0.8); if (y < -0.1) p.setZ(i, p.getZ(i) * 1.25) } box.computeVertexNormals(); box.translate(0, -0.25, 0) }
+  const bagGeo = c.keep(mergeGeometries([box, ...loops], false)!); box.dispose(); loops.forEach(h => h.dispose())
   const bags = new THREE.InstancedMesh(bagGeo, c.keep(new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.55})), Math.max(1, bagOf.length * 2))
   bags.name = 'street-bags'; bags.castShadow = !c.lite; bags.frustumCulled = false
   bagOf.forEach((_, k) => { for (const s of [0, 1]) bags.setColorAt(k * 2 + s, new THREE.Color(BAG_COLOURS[(k + s * 3) % BAG_COLOURS.length]!)) })
   if (bags.instanceColor) bags.instanceColor.needsUpdate = true
   group.add(bags)
 
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), pos = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1)
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), pos = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1), axis = new THREE.Vector3()
   let handed = -1, shown = 0
   const along = (i: number, t: number) => { const a = walkerAt(ws[i]!, t), b = walkerAt(ws[i]!, t + 0.25), dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1; return {x: a.x, z: a.z, fx: dx / L, fz: dz / L, moving: L > 0.05} }
   return {
@@ -85,7 +89,8 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
         const sw = Math.sin(p.ph * Math.PI * 2) * 0.5 * (w.moving ? 1 : 0)
         p.d.legs.forEach((leg, k) => { leg.rotation.x = k === 0 || k === 3 ? sw : -sw })
         p.d.tail.rotation.y = Math.sin(t * 9 + p.ph) * 0.5
-        const hand = new THREE.Vector3(w.x + rx * 0.28, 0.82, w.z + rz * 0.28), collar = new THREE.Vector3(dx - w.fx * -0.2, 0.42, dz - w.fz * -0.2)
+        const hand = new THREE.Vector3(w.x + rx * 0.28, 0.82, w.z + rz * 0.28), fig = c.body?.(p.owner); if (fig?.visible) humanGrip(fig, 'l', hand, axis)
+        const collar = new THREE.Vector3(dx - w.fx * -0.2, 0.42, dz - w.fz * -0.2)
         const g = p.lead.geometry as THREE.BufferGeometry, a = g.attributes.position as THREE.BufferAttribute
         a.setXYZ(0, hand.x, hand.y, hand.z); a.setXYZ(1, collar.x, collar.y, collar.z); a.needsUpdate = true
       }
@@ -94,9 +99,9 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
       bagOf.forEach(i => {
         const a = walkerAt(ws[i]!, t)
         if (Math.hypot(a.x - cam.x, a.z - cam.z) > 55 || c.full?.(ws[i]!)) return
-        const w = along(i, t), rx = w.fz, rz = -w.fx, swing = Math.sin(t * 4.2 + i) * 0.12
+        const w = along(i, t), rx = w.fz, rz = -w.fx, swing = Math.sin(t * 4.2 + i) * 0.12, fig = c.body?.(i), near = fig?.visible && Math.hypot(a.x - cam.x, a.z - cam.z) < 24 ? fig : null
         for (const s of [1, -1]) {
-          pos.set(w.x + rx * 0.3 * s, 0.56, w.z + rz * 0.3 * s); e.set(swing * s, Math.atan2(w.fx, w.fz), 0); q.setFromEuler(e)
+          if (!(near && humanGrip(near, s > 0 ? 'l' : 'r', pos, axis))) pos.set(w.x + rx * 0.27 * s, 0.8, w.z + rz * 0.27 * s); e.set(swing * s, Math.atan2(w.fx, w.fz), 0); q.setFromEuler(e)
           m.compose(pos, q, sc); bags.setMatrixAt(n++, m)
         }
       })

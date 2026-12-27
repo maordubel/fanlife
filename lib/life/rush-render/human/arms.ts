@@ -12,20 +12,23 @@ import {dirToPose, handTurn, layArm, limit, readJoint, readRig, toBind, toPose, 
 
 /** seconds a pose takes to become another (the owner's motion skill: 0.12 to 0.25) */
 export const CROSS = 0.24
-type Arm = {key: string; w: number; /** the pose he is in or leaving, on his body */ at: V3; pole: V3; q: THREE.Quaternion; hand: boolean; touch: boolean; shape: Shape
+type Arm = {key: string; w: number; /** the pose he is in or leaving, on his body */ at: V3; pole: V3; q: THREE.Quaternion; hand: boolean; touch: boolean; palm: boolean; grasp: number; shape: Shape
   /** the bones as they were left, and what still separates them from where the new pose has them */ last: THREE.Quaternion[]; off: THREE.Quaternion[]; left: number; seen: boolean}
 export type Arms = Record<Side, Arm>
 const quats = () => [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()]
-const arm = (): Arm => ({key: '', w: 0, at: new THREE.Vector3(), pole: new THREE.Vector3(), q: new THREE.Quaternion(), hand: false, touch: false, shape: SHAPES.rest, last: quats(), off: quats(), left: 0, seen: false})
+const arm = (): Arm => ({key: '', w: 0, at: new THREE.Vector3(), pole: new THREE.Vector3(), q: new THREE.Quaternion(), hand: false, touch: false, palm: false, grasp: 0, shape: SHAPES.rest, last: quats(), off: quats(), left: 0, seen: false})
 export const newArms = (): Arms => ({l: arm(), r: arm()})
 const BONES: Record<Side, readonly [JointName, JointName, JointName]> = {l: ['upperarm_l', 'lowerarm_l', 'hand_l'], r: ['upperarm_r', 'lowerarm_r', 'hand_r']}
 
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), v4 = new THREE.Vector3(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), clip = quats()
-const POLE = new THREE.Vector3()
+const POLE = new THREE.Vector3(), UPRIGHT = new THREE.Vector3(), WRIST_AT = new THREE.Vector3(), MISS = new THREE.Vector3()
 /** where an elbow falls when nobody says: under the arm, a little out and behind him; a hand high over his head opens it outward */
 export function easyPole(r: Rig, s: Side, to: V3, out: V3): V3 {
   const d = signOf(s); v1.subVectors(to, r.j[('upperarm_' + s) as 'upperarm_l'].p).normalize(); const high = Math.max(0, v1.y)
-  return dirToPose(r, out.set(d * (0.35 + 0.65 * high), -1 + 0.5 * high, -0.42 + 0.5 * high), 0.8)
+  out.set(d * (0.35 + 0.65 * high), -1 + 0.5 * high, -0.42 + 0.5 * high)
+  // an elbow falls to the ground, not along his back: bent over his work, half of it is the world's own down (on a man leaning
+  // over a pipe it stood over his shoulder, 25.12.2026)
+  return dirToPose(r, UPRIGHT.copy(out), 0.3) && out.lerp(UPRIGHT, 0.45).normalize()
 }
 /** an arm of a pose: from the body it was written on to the body as it stands */
 export function takeAim(r: Rig, a: Arm, key: string, from: Aim): void {
@@ -35,6 +38,8 @@ export function takeAim(r: Rig, a: Arm, key: string, from: Aim): void {
 const sm = (x: number) => x * x * (3 - 2 * x)
 
 export type ArmWant = {key: string; /** 0 … 1 how much of it he is in */ w: number; aim: Aim | null; /** a point of the body's space he reaches for */ at: V3 | null; /** the elbow and the hand of such a point, when they are known */ pole: V3 | null; turn: THREE.Quaternion | null; hang: number; shape: Shape
+  /** `at` is where the thing is, so the middle of his palm goes there, not his wrist (an act's; 25.12.2026: with the wrist on it every held thing hung a hand's length off his fingers) */ palm?: boolean
+  /** and how closed the hand is round it (0 … 1): a thing in a fist lies in the hollow under the fingers, not through the bones of the hand */ grasp?: number
   /** the hand straight on its forearm, whatever the clip bent it to (0 … 1) */ straight: number
   /** an arm that hangs turns its palm to the thigh (0 … 1) */ easy: number}
 /**
@@ -46,8 +51,8 @@ export function layOne(r: Rig, A: Arms, s: Side, want: ArmWant, dt: number, live
   for (let i = 0; i < 3; i++) clip[i]!.copy(bones[i]!.quaternion)
   const jump = live && want.key !== '' && a.key !== '' && want.key !== a.key && a.w > 0.05
   if (want.key) {
-    if (want.aim) { takeAim(r, a, want.key, want.aim); handTurn(a.q, r.A, s, v2, v3) }
-    else if (want.at) { a.key = want.key; a.at.copy(want.at); a.hand = !!want.turn; if (want.turn) a.q.copy(want.turn); a.touch = false; if (want.pole) a.pole.copy(want.pole); else easyPole(r, s, a.at, a.pole); if (want.hang > 0) a.pole.lerp(POLE.set(signOf(s) * 0.12, -1, 0), want.hang) }
+    if (want.aim) { a.palm = false; takeAim(r, a, want.key, want.aim); handTurn(a.q, r.A, s, v2, v3) }
+    else if (want.at) { a.key = want.key; a.at.copy(want.at); a.palm = !!want.palm; a.grasp = want.grasp ?? 0; a.hand = !!want.turn; if (want.turn) a.q.copy(want.turn); a.touch = false; if (want.pole) a.pole.copy(want.pole); else easyPole(r, s, a.at, a.pole); if (want.hang > 0) a.pole.lerp(POLE.set(signOf(s) * 0.12, -1, 0), want.hang) }
   }
   a.shape = want.shape
   a.w += ((want.key ? want.w : 0) - a.w) * (live ? Math.min(1, dt * 7) : 1); if (!want.key && a.w < 0.01) { a.w = 0; a.key = '' }
@@ -59,6 +64,8 @@ export function layOne(r: Rig, A: Arms, s: Side, want: ArmWant, dt: number, live
   if (a.w > 0.01) {
     for (let i = 0; i < 3; i++) clip[i]!.copy(bones[i]!.quaternion)
     layArm(r, s, a.at, a.pole, a.hand ? a.q : null, 0.35)
+    // where the hand's own length has put his palm, taken off the way his wrist goes
+    if (a.palm) { WRIST_AT.copy(a.at); for (let i = 0; i < 3; i++) { WRIST_AT.add(MISS.subVectors(a.at, palmOf(r, s, MISS, 0.85 + 0.07 * a.grasp, 0.34 * a.grasp))); layArm(r, s, WRIST_AT, a.pole, a.hand ? a.q : null, 0.35) } }
     if (a.w < 0.995) { const k = sm(a.w); for (let i = 0; i < 3; i++) bones[i]!.quaternion.copy(q1.copy(clip[i]!).slerp(bones[i]!.quaternion, k)); for (const n of B) readJoint(r, n) }
   }
   // one pose straight into the next: what separates them fades
@@ -106,8 +113,8 @@ function clear(r: Rig, p: V3, rad: number, out: V3): number {
   return far
 }
 /** the middle of the palm, posed */
-export function palmOf(r: Rig, s: Side, out: V3, along = 0.85): V3 {
-  const J = r.j[BONES[s][2]]; v3.copy(r.A.point[s]).multiplyScalar(r.A.hand * along).applyQuaternion(q2.copy(J.q).multiply(q1.copy(r.A.q['hand_' + s]!).invert())); return out.copy(J.p).add(v3)
+export function palmOf(r: Rig, s: Side, out: V3, along = 0.85, /** how far under the palm, in hands: the hollow of a fist (human.ts, humanGrip) */ under = 0): V3 {
+  const J = r.j[BONES[s][2]]; v3.copy(r.A.point[s]).multiplyScalar(r.A.hand * along).addScaledVector(r.A.palm[s], r.A.hand * under).applyQuaternion(q2.copy(J.q).multiply(q1.copy(r.A.q['hand_' + s]!).invert())); return out.copy(J.p).add(v3)
 }
 /** an arm brought out of his body: the least move that does it, the elbow kept where the pose had it */
 export function guardArm(r: Rig, s: Side, pad = 0): number {

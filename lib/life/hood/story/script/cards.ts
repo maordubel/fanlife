@@ -340,8 +340,8 @@ export const cardOf = (id: string): Card | null => CARDS.find(c => c.id === id) 
 /** the act a card's step line opens (ours, the chapters' or the paths', by id) */
 const CARD_ACT_BY_SAY: ReadonlyMap<string, CardAct> = new Map(CARDS.flatMap(c => Object.entries(c.acts)))
 export const cardActAfterSay = (say: string | null | undefined): ActId | null => (say ? (CARD_ACT_BY_SAY.get(say) as ActId | undefined) ?? null : null)
-/** the two table games whose first table belongs to one scene (his coins and hers; the seam in the old photo): any other mission plays them on a plain table, so the screen never talks about things the story did not say */
-const PLAIN: Partial<Record<string, {v: string; own: string}>> = {'kit-detective': {v: 'match', own: 'm03-rafis-bank'}, 'programme-hunt': {v: 'page', own: 'm18-loupe'}}
+/** the games whose first table belongs to one scene (his coins and hers; the seam in the old photo): any other mission plays them on a plain table, so the screen never talks about things the story did not say */
+const PLAIN: Partial<Record<string, {v: string; own: string}>> = {'kit-detective': {v: 'match', own: 'm03-rafis-bank'}, 'programme-hunt': {v: 'page', own: 'm18-loupe'}, /* the phone at the end belongs to the night the last bus went */ 'dads-pace': {v: 'walk', own: 'm22-dads-pace'}}
 /** the run (acts3d/run.ts): there is a bus only where the words name one; where he walks away he is alone, and somebody calls after him; everywhere else it is a race with a friend */
 const RUN_FOR_A_BUS: ReadonlySet<string> = new Set(['cel-way-home', 'r-way-s2', 'r-way-s3', 'ata-other-city', 'f10-way', 'm10-rival-bus', 'bus-saturday', 'away-abroad'])
 const RUN_AWAY: ReadonlySet<string> = new Set(['ul05-banner', 'grounded'])

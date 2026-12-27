@@ -89,7 +89,7 @@ export const packetScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Packet, u = W / 640, club = clubOf(ink)
-    tabletop(g, W, H, {cloth: true, lamp: {x: 0.5, y: 0.35}})
+    tabletop(g, W, H, {cloth: true, scarf: fx.stage?.hapoel === false ? club : undefined, lamp: {x: 0.5, y: 0.35}})
     if (!s.open) {
       // the packet: foil with the club's band, the seam dotted across its top; the flap curls back as the seam gives
       const x0 = W * 0.2, x1 = W * 0.8, top = H * 0.25, bot = H * 0.7, seamY = H * 0.32
@@ -200,12 +200,13 @@ export const swapScene = {
       if (s.cards.some(c => c.flipped && c.took === null)) { verdictMark(g, W * 0.82, H * 0.66, 30 * u, true, alpha(ink.accent, 0.9)); verdictMark(g, W * 0.18, H * 0.66, 30 * u, false, alpha(LOOK.paper, 0.7)) }
     } else {
       // the page with its one empty square; the last sticker hovers over it at his angle; straight is a clean edge
-      page(g, W * 0.1, H * 0.08, W * 0.8, H * 0.84, club, 5, 6, u)
-      const sx = W * 0.5, sy = H * 0.75, sw = W * 0.3
-      g.strokeStyle = alpha(ink.accent, 0.8); g.lineWidth = 4 * u; g.setLineDash([10 * u, 8 * u]); g.strokeRect(sx - sw / 2, sy - sw * 0.7, sw, sw * 1.4); g.setLineDash([])
+      // three are in, and the one that is missing has its own printed square: it lay over the faces of the others (26.12.2026)
+      page(g, W * 0.1, H * 0.08, W * 0.8, H * 0.84, club, 3, 4, u)
+      const own = (W * 0.8 - 30 * u) / 2, sw = own * 0.95, sx = W * 0.1 + 20 * u + own * 1.5, sy = H * 0.08 + 36 * u + own * 1.95
+      g.strokeStyle = alpha(ink.accent, 0.8); g.lineWidth = 4 * u; g.setLineDash([10 * u, 8 * u]); g.strokeRect(sx - own / 2, sy - own * 0.65, own, own * 1.3); g.setLineDash([])
       const straight = Math.abs(s.angle) <= STK.straight
-      sticker(g, sx, sy + s.off * H, sw * 0.98, {club, seed: 9, rot: s.angle, lift: s.done ? 0 : 0.6})
-      g.strokeStyle = alpha(straight ? ink.accent : LOOK.stampRed, 0.9); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(sx - sw * 0.8, sy - sw * 0.85); g.lineTo(sx + sw * 0.8, sy - sw * 0.85); g.stroke()
+      sticker(g, sx, sy + s.off * H, sw, {club, seed: 9, rot: s.angle, lift: s.done ? 0 : 0.6})
+      g.strokeStyle = alpha(straight ? ink.accent : LOOK.stampRed, 0.9); g.lineWidth = 3 * u; g.beginPath(); g.moveTo(sx - own * 0.46, sy - own * 0.68); g.lineTo(sx + own * 0.46, sy - own * 0.68); g.stroke()
     }
     vignette(g, W, H, 0.45); grain(g, W, H, 0.04)
   },

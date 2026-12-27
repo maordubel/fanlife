@@ -227,7 +227,7 @@ export const RUN_DEF: Act3dDef<RunS> = {
   say: s => (s.bark && s.t - s.bark.at < 2.6 ? {key: s.bark.key, who: s.way === 'leave' ? 'off' : 'mate'} : null),
   plane: () => null,
   score: s => Math.max(0, Math.round(RUN.stop - s.v)),
-  scene: s => ({k: 'run', lanes: RUN.lanes, obstacles: s.obstacles.map(o => ({at: {u: RUN.lanes[o.lane]!, y: 0, v: o.v}, kind: o.kind, hit: o.hit})),
+  scene: s => ({k: 'run', lanes: RUN.lanes, obstacles: (/* the last picture is his and the friend's: nothing left in the road stands behind their legs */ s.done ? [] : s.obstacles).map(o => ({at: {u: RUN.lanes[o.lane]!, y: 0, v: o.v}, kind: o.kind, hit: o.hit})),
     alleys: s.alleys.map(a => ({v0: a.v0, v1: a.v1, u: RUN.lanes[a.lane]!, open: true})), stop: RUN.stop,
     bus: s.way !== 'bus' ? null : {v: s.busV, u: RUN.busU, leaving: s.t >= s.depart, doors: s.t < s.depart || s.made === 'door'}, finish: s.way === 'bus' ? RUN.stop - RUN.busLen * 0.35 : s.way === 'street' ? RUN.stop : null} satisfies RunScene),
   hero: s => ({at: {u: s.u, y: s.hop > 0 ? Math.sin((1 - s.hop / RUN.hopS) * Math.PI) * 0.45 : 0, v: s.v}, face: s.pal.fetch || s.end === 'back' ? Math.PI : 0, pose: s.way === 'street' && !s.t ? {speed: 0, lean: 0.05, mood: 'smile'} : s.way === 'leave' && s.done ? {speed: 0, crouch: s.end === 'back' ? 0.5 : 0, lookDown: s.end === 'back' ? 0.6 : 0.3, panting: true, mood: 'worried'} : s.done && s.end === 'second' ? {speed: 0, crouch: 0.3, panting: true, mood: 'laugh'} : s.done
@@ -238,5 +238,6 @@ export const RUN_DEF: Act3dDef<RunS> = {
     // (on the line, before anybody has said go: he is leaning over it already)
     return [{who: 'mate', at: {u: p.u, y: 0, v: p.v}, face: 0, pose: s.way === 'street' && !s.t ? {speed: 0, lean: 0.42, effort: 0.5, mood: 'laugh'} : s.done && p.state === 'with' ? {speed: 0, celebrate: !!s.made, panting: true, mood: s.made ? 'laugh' : 'smile'}
       : s.palIn ? {speed: 0, celebrate: !!s.done, panting: true, mood: 'laugh'} : p.state === 'stitch' ? {speed: 0, crouch: 0.35, lookDown: 0.6, panting: true, mood: 'worried'} : {speed: p.state === 'with' ? s.speed : p.state === 'left' ? 1.4 : Math.min(RUN.pal.pace, s.speed), effort: 0.8, panting: true, mood: 'neutral'}}] },
-  cam: (s, aspect) => { const k = clamp((s.speed - RUN.jog) / (RUN.max - RUN.jog)); const tall = aspect < 1; return {at: {u: s.u * 0.55 + 0.35, y: (tall ? 2.5 : 2.1) - 0.35 * k, v: s.v - (tall ? 4.9 : 4.2) + 0.5 * k - (s.pal.fetch || s.end === 'back' ? 3 : 0)}, look: {u: s.u * 0.5 + 0.2, y: tall ? 1.15 : 1.35, v: s.v + 7}, fov: (tall ? 62 : 50) + 15 * k, rate: 9} },
+  // (a phone is narrow: on an outside lane at half his step he was half off the glass, 26.12.2026)
+  cam: (s, aspect) => { const k = clamp((s.speed - RUN.jog) / (RUN.max - RUN.jog)); const tall = aspect < 1, on = tall ? 0.8 : 0.55; return {at: {u: s.u * on + 0.35, y: (tall ? 2.5 : 2.1) - 0.35 * k, v: s.v - (tall ? 4.9 : 4.2) + 0.5 * k - (s.pal.fetch || s.end === 'back' ? 3 : 0)}, look: {u: s.u * (on - 0.05) + 0.2, y: tall ? 1.15 : 1.35, v: s.v + 7}, fov: (tall ? 62 : 50) + 15 * k, rate: 9} },
 }

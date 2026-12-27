@@ -8,6 +8,7 @@
  */
 import * as THREE from 'three'
 import type {Anatomy} from './anatomy'
+import {shadeTeeth} from './skin'
 
 type Mouth = {g: THREE.BufferGeometry; at: THREE.Vector3; welded: boolean}
 const mouths = new WeakMap<THREE.Object3D, Mouth | null>()
@@ -47,6 +48,6 @@ function measure(scene: THREE.Object3D, A: Anatomy): Mouth | null {
 /** the mouth of one body, to hang on its head bone, and whether it takes the place of the body's own teeth; null when it has none */
 export function mouthOf(scene: THREE.Object3D, A: Anatomy): {mesh: THREE.Mesh; welded: boolean} | null {
   let M = mouths.get(scene); if (M === undefined) mouths.set(scene, M = measure(scene, A)); if (!M) return null
-  inside ??= Object.assign(new THREE.MeshLambertMaterial({vertexColors: true}), {name: 'mouth_inside'})
+  inside ??= Object.assign(shadeTeeth(new THREE.MeshLambertMaterial({vertexColors: true})), {name: 'mouth_inside'})
   const mesh = new THREE.Mesh(M.g, inside); mesh.name = 'Mouth_inside'; mesh.position.copy(M.at); mesh.castShadow = false; mesh.frustumCulled = false; return {mesh, welded: M.welded}
 }

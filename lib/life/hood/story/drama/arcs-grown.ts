@@ -50,7 +50,7 @@ export const ARCS_GROWN: readonly Drama[] = [
   d('yaron-hands', 'yaron', 21, 30, 'A pair of hands', [...bible('yaron', 'pressure'), W('H03')], [
     ['yaron', 'I didn’t ask for contacts. I asked for a pair of hands. Saturday, eight, moving a flat.', 'close'],
   ], [
-    c('come', 'Turn up at eight with your hands', [['n', 'Third floor, no lift, a fridge. He doesn’t say thank you. He buys the food.']], 'Third floor, no lift. You came at eight.', 'He flexes his back at you: the fridge.', {aff: 2, trust: 2, act: 'crate-shift'}),
+    c('come', 'Turn up at eight with your hands', [['n', 'Third floor, no lift, a fridge. He doesn’t say thank you. He buys the food.']], 'Third floor, no lift. You came at eight.', 'He flexes his back at you: the fridge.', {aff: 2, trust: 2, act: 'shirt-rescue'}),
     c('mate', 'Send your mate instead', [['yaron', 'Your mate’s fine. I asked you.']], 'You sent someone else. He noticed.', 'He says your mate’s name, pointedly.', {aff: 0, trust: -1}),
     c('no', '“Not Saturday. Sunday, sure.”', [['yaron', 'Better “no” today than “on my way” till tomorrow. Sunday.']], 'An honest no and a real Sunday.', 'He points at the calendar: Sunday man.', {aff: 1, trust: 1}),
   ], {needs: {has: ['scene:cb-yaron']}}),
@@ -261,7 +261,7 @@ export const ARCS_GROWN: readonly Drama[] = [
     ['melanie', 'I’m leaving for a year. Work. I’m not asking you anything. I’m telling you because you’re the one who puts the phone down.', 'close'],
   ], [
     c('wish', 'Wish her well, and mean it', [['n', 'She hugs you, briefly. She sends one postcard. You keep it.']], 'You wished her well. One postcard, kept.', 'Her postcard is on your fridge.', {aff: 2, trust: 2, fx: [{keep: 'postcard'}]}),
-    c('help', 'Help her pack', [['n', 'Three boxes, labelled. She labels yours “the one who helped”.']], 'You helped her pack.', 'She sends a photo of the boxes, arrived.', {aff: 2, trust: 1, act: 'crate-shift'}),
+    c('help', 'Help her pack', [['n', 'Three boxes, labelled. She labels yours “the one who helped”.']], 'You helped her pack.', 'She sends a photo of the boxes, arrived.', {aff: 2, trust: 1, act: 'shirt-rescue'}),
     c('ask', 'Ask her to stay', [['melanie', 'You don’t get to ask that.']], 'You asked. She went anyway, rightly.', 'She waves, from a distance.', {aff: -1, trust: 0}),
   ], {needs: {has: ['dr:melanie-camera']}}),
 

@@ -76,7 +76,7 @@ describe('LIFE · the act is played where he is (acts/stage.ts, owner 19.12.2026
     expect(actStage({act: 'radio-dial', place: 'kiosk', year: 1986, club: 'panathinaikos'})).toMatchObject({set: 'kiosk', room: 'counter', plate: '/life/worker/universal/kiosk.webp'})
     expect(actStage({act: 'radio-dial', place: 'home', year: 1986, club: 'panathinaikos'})).toMatchObject({set: 'home', room: 'kitchen'})
     expect(actStage({act: 'four-sightlines', place: 'ground', year: 1991, club: 'panathinaikos'}).plate).toBe('/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp')
-    expect(actStage({act: 'four-sightlines', place: 'ground', year: 1991, club: 'hapoel-tel-aviv'}).plate).toBe('/life/art/bloomOldStand.webp')
+    expect(actStage({act: 'four-sightlines', place: 'ground', year: 1991, club: 'hapoel-tel-aviv'}).plate).toBe('/life/art/bloomOldTerrace.webp')
     // a club with no stadium plate of its own gets no stranger's ground in the eighties: the shell draws it in its colours
     expect(actStage({act: 'four-sightlines', place: 'ground', year: 1983, club: 'celtic'}).plate).toBeNull()
     // the print room is not at the kiosk: it is played in its own room

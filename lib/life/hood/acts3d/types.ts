@@ -35,6 +35,8 @@ export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | '
   /** where his hands go (the skinned people reach with IK) */
   reachR?: L3 | null; reachL?: L3 | null
   /** his fingers closed round what is there (0 … 1) */
+  /** his hands are laid flat on what they reach (a table, a counter), palms down; `under`: they are under what he carries, palms up */ flat?: boolean | 'r' | 'l' | 'under' | 'under-r' | 'under-l'
+  /** this hand of his is in somebody's; the grown one's is `over` */ joins?: {hand: 'r' | 'l'; over: boolean}
   grip?: number
   /** on a saddle (the riders of the convoy) */
   sit?: boolean}
@@ -56,7 +58,7 @@ export type KickScene = {k: 'kick'; wall: {v: number; w: number; h: number} | nu
   keeper: L3 | null}
 export type CarryScene = {k: 'carry'; crates: number; dropped: number; tilt: number; hands: L3; finish: number; kerbs: number[]; puddles: {v: number; len: number}[]; walker: L3 | null; wind: number}
 export type RunScene = {k: 'run'; lanes: readonly number[]; obstacles: {at: L3; kind: 'bin' | 'bench' | 'pram'; hit: boolean}[]; alleys: {v0: number; v1: number; u: number; open: boolean}[]; stop: number; /** the bus and its stop, when this run is for one */ bus: {v: number; u: number; leaving: boolean; doors: boolean} | null; /** the chalk line of a race */ finish: number | null}
-export type RopeScene = {k: 'rope'; wall: {v: number; w: number; h: number}; banner: {h: number; tilt: number; ripple: number}; pull: number; beat: number; window: number}
+export type RopeScene = {k: 'rope'; wall: {v: number; w: number; h: number}; banner: {h: number; tilt: number; ripple: number}; pull: number; beat: number; window: number; /** the boy's rope is in his other hand */ two: boolean}
 export type ChantScene = {k: 'chant'; /** he stands in the row, not on the track: no drum down there */ row?: boolean; /** how far each part of the end is off its feet (left, middle, right) */ lift: readonly number[]; roar: number; /** the drum is showing it, he only watches */ call: boolean; /** the part they wait for, while the end helps him */ wait: number | null; drum: number}
 /** the wall (spray.ts): the piece is painted on the canvas the spray game draws, laid on the bricks where he stands */
 export type SprayScene = {k: 'spray'; wall: {v: number; w: number; h: number}; piece: {u: number; y: number; w: number; h: number}; canvas: HTMLCanvasElement | null; aim: L3 | null; hiss: boolean; /** the colour in the can he holds */ ink: string}
@@ -130,6 +132,8 @@ export type ArenaFrame = {
   cam: ArenaCam
   /** seconds into the entry film, while it is on (the act's own clock has not started) */
   filmT?: number
+  /** the last picture, over the card: the renderer turns the lens so the face in it is whole (project.ts → keepFace) */
+  last?: true
   /** the stage turns it on while the act's place is still going up and nobody is shown: the act and its film wait for it */
   hold?: {on: boolean}
   /** what the place sounds like now (film.ts → airOf); null: the street goes on sounding as it does */
@@ -190,8 +194,8 @@ export const lerp = (a: number, b: number, k: number): number => a + (b - a) * k
 export const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 
 /**
- * The stars → the three grades the story already reads, the act shell's way (`acts/shell.ts → starsOf`: clean shows three
- * stars, scrappy two, missed one): three stars are clean, one or two scrappy, none missed.
+ * The stars → the three grades the story already reads, (three stars are clean, one or two scrappy, none
+ * missed). The end card shows the stars themselves (`acts/shell.ts → starsWon`).
  */
 export const tierOf = (s: Stars): Tier => (s >= 3 ? 'clean' : s >= 1 ? 'scrappy' : 'missed')
 /**

@@ -370,12 +370,15 @@ export type Pose = {
   /** what the face feels; a gesture of the arms and the body, eased in and out; where a pointing arm goes (yaw, relative to the body) */
   mood?: Mood; gesture?: Gesture | null; gestureYaw?: number
   /** the lips while a line is spoken (0 … 1); a bend toward somebody smaller (0 … 1); sitting; riding on somebody's shoulders; eyes held on somebody */
-  speak?: number; /** he is in an act: nothing idle in his hands */ busy?: boolean; bend?: number; sit?: boolean; /** he was sitting before the picture opened: no sitting down is shown */ seated?: boolean; ride?: boolean; gaze?: boolean
+  speak?: number; /** the last picture of an act: nobody is caught with his eyes shut */ awake?: boolean; /** he is in an act: nothing idle in his hands */ busy?: boolean; bend?: number; sit?: boolean; /** he was sitting before the picture opened: no sitting down is shown */ seated?: boolean; ride?: boolean; gaze?: boolean
   /** on a bicycle (the skinned people only; his root stands on the road under it): the pedals' turn (radians, the left one
    *  ahead at 0 and up at a quarter), the bike's size (wheels.ts bikeScale) and how hard he pushes (0 … 1) */
   cycle?: {crank: number; size: number; push: number; /** getting on (0 beside it … 1 on it) */ on?: number; /** up on the pedals, riding fast (0 … 1) */ stand?: number} | null
   /** the skinned people only (`human/`): where the right and the left hand should arrive, in the world; down on one knee to a child (0 … 1) */
   reach?: {x: number; y: number; z: number} | null; reachL?: {x: number; y: number; z: number} | null; kneel?: number
+  /** what he reaches for goes into his palm, not to his wrist (every act played in the street, acts/arena.ts) */ palm?: boolean
+  /** what he reaches for is a surface: the hand is laid on it, palm down (a table, a counter); `under`: beneath what he carries, palm up */ flat?: boolean | 'r' | 'l' | 'under' | 'under-r' | 'under-l'
+  /** that hand is in somebody's: `over` closes on the other's from behind */ joins?: {hand: 'r' | 'l'; over: boolean}
   /** how far his fingers are closed (0 … 1; the skinned people only): round somebody's hand, a flare, a rope, a wrist, a stick */ grip?: number
   /** the elbow hangs under a raised hand (0 … 1; the skinned people only): a set held at the ear */ hang?: number
   /** how he stands when nothing else has his body (hood/streetWear.ts); a stand-in also reads its own `userData.idle` */

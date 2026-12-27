@@ -189,7 +189,7 @@ const tileResult = (s: Tile): ActResult => ({grade: won(s) ? 'clean' : 'part', f
 
 /* ─────────── LOST SCARF · M06: a loop round the knot and a pull down; then the boy on the stairs, before the call goes ─────────── */
 export type Scarf = Core<'lost-scarf'> & {ang: number; lastA: number | null; from: Pt | null; tangles: number; mine: 'tight' | 'loose' | null; kid: 'tied' | 'left' | null; kidT: number}
-export const SCARF = {c: {x: 0.5, y: 0.53}, loop: 2 * Math.PI * 0.85, inner: 0.06, pull: 0.15, kidS: 12, limitS: 45} as const
+export const SCARF = {c: {x: 0.5, y: 0.56}, loop: 2 * Math.PI * 0.85, inner: 0.06, pull: 0.15, kidS: 12, limitS: 45} as const
 export const scarf = (): Scarf => ({extra: true, act: 'lost-scarf', v: 'knot', phase: 'mine', t: 0, done: false, ang: 0, lastA: null, from: null, tangles: 0, mine: null, kid: null, kidT: 0})
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 function knotDone(s: Scarf): Cue[] {
@@ -234,7 +234,7 @@ const huntR = (s: Hunt) => HUNT.r * (1 - 0.15 * (s.lv ?? 0))
 /** `loupe`: the old photo (M18: the seam, the kit, the knot). `page`: anything printed or written, the pencil mark on it and the slip that carries the same one */
 export function hunt(seed: number, lv = 0, v?: string): Hunt {
   const r = seeded(seed), vv = variantOf('programme-hunt', v)
-  return {extra: true, act: 'programme-hunt', v: vv, phase: vv === 'page' ? 'line' : 'seam', t: 0, done: false, lv, beat: 0, loupe: {x: 0.5, y: 0.5}, spot: {x: 0.15 + r() * 0.7, y: 0.12 + r() * 0.45}, knot: {x: 0.55 + r() * 0.35, y: 0.08 + r() * 0.25}, dwell: 0, correct: r() < 0.5 ? 0 : 1, tries: 0}
+  return {extra: true, act: 'programme-hunt', v: vv, phase: vv === 'page' ? 'line' : 'seam', t: 0, done: false, lv, beat: 0, /* the glass starts on a face, and the seam is on somebody's shirt, never on the grass */ loupe: {x: 0.433, y: 0.21}, spot: vv === 'page' ? {x: 0.15 + r() * 0.7, y: 0.12 + r() * 0.45} : {x: 0.166 + Math.floor(r() * 6) * 0.1338, y: r() < 0.5 ? 0.29 : 0.445}, knot: {x: 0.55 + r() * 0.35, y: 0.08 + r() * 0.25}, dwell: 0, correct: r() < 0.5 ? 0 : 1, tries: 0}
 }
 const pick = (s: Hunt, side: 0 | 1): Cue[] => { if (side !== s.correct) { s.tries++; return ['bounce'] } if (s.v === 'page') { s.done = true; return ['objective', 'keep'] } s.phase = 'knot'; s.dwell = 0; s.loupe = {x: 0.5, y: 0.5}; return ['objective'] }
 function huntInput(s: Hunt, i: ActInput): Cue[] {

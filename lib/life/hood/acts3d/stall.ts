@@ -139,7 +139,7 @@ function buyerActor(s: StallS, b: Buyer): ArenaActor & {who: string} {
   // each looks out of the queue, never through whoever stands beside him
   const p = patience(b, s.t), road = b.slot === 0 ? -1 : 1, step = p.away > 0.02 && p.away < STALL.back - 0.02
   return {who: `row:${b.who}`, at: {u: lerp(from.u, to.u, e) + 0.045 * p.leg, y: 0, v: lerp(from.v, to.v, e) + p.away}, face: b.k === 'go' ? f : b.k === 'come' ? f + Math.PI : off + road * (0.95 * p.look + (p.away / STALL.back) * 0.35),
-    pose: {speed: walk ? 2.4 : step ? 0.8 : 0, mood: b.k === 'go' ? (b.happy ? 'smile' : 'worried') : l < 0.35 ? 'worried' : 'warm', lean: b.hurry && !walk ? 0.1 + 0.05 * Math.sin(s.t * 7) : 0, lookDown: walk ? 0 : 0.35 * (1 - p.look), effort: l < 0.35 ? 0.4 : 0, ...(b.k === 'pay' ? {reachR: palmAt(b.slot)} : {})}}
+    pose: {speed: walk ? 2.4 : step ? 0.8 : 0, mood: b.k === 'go' ? (b.happy ? 'smile' : 'worried') : l < 0.35 ? 'worried' : 'warm', lean: b.hurry && !walk ? 0.1 + 0.05 * Math.sin(s.t * 7) : 0, lookDown: walk ? 0 : 0.35 * (1 - p.look), effort: l < 0.35 ? 0.4 : 0, /* the palm is out for the change; the other hand is at his own side (it hung across his lap, 26.12.2026) */ ...(b.k === 'pay' ? {reachR: palmAt(b.slot), reachL: {u: to.u + 0.3, y: 0.86, v: to.v - 0.02}} : {})}}
 }
 export const STALL_DEF: Act3dDef<StallS> = {
   kind: 'stall', start: o => stallStart(o), step: stallStep, input: stallInput, tap: stallTap, stars: stallStars,
@@ -156,5 +156,5 @@ export const STALL_DEF: Act3dDef<StallS> = {
   cast: s => { const u = manU(s); return [...s.buyers.map(b => buyerActor(s, b)), {who: 'mate', at: {u: -1.42, y: 0, v: 0.62}, face: -0.9, pose: {speed: 0, mood: s.man && !s.shut ? 'worried' : 'smile', gesture: s.man && !s.shut ? 'point' : null}},
     ...(u !== null ? [{who: 'guard:1', at: {u, y: 0, v: STALL.manV}, face: -Math.PI / 2 - (Math.abs(u) < 1.6 ? 0.7 * (1 - Math.abs(u) / 1.6) : 0), pose: {speed: Math.abs(u) < STALL.sees ? 1.1 : 1.5, mood: 'neutral' as const}}] : [])] },
   // his own eyes, a little higher: his hands on the board, their faces over it
-  cam: (s, aspect) => { const tall = aspect < 1, end = s.endT >= 0; return end ? {at: {u: 0.75, y: 1.75, v: 2.3}, look: {u: -0.05, y: 1.2, v: 0.2}, fov: tall ? 50 : 36, rate: 3} : {at: {u: 0, y: 2.22, v: 0}, look: {u: 0, y: tall ? 1.03 : 1.2, v: 1.72}, fov: tall ? 74 : 52, rate: 5} },
+  cam: (s, aspect) => { const tall = aspect < 1, end = s.endT >= 0; return end ? {at: {u: 0.75, y: 1.75, v: 2.3}, look: {u: -0.05, y: 1.2, v: 0.2}, fov: tall ? 50 : 36, rate: 3} : {at: {u: 0, y: 2.22, /* over his brow: his own hair lay in the money tray (26.12.2026) */ v: 0.1}, look: {u: 0, y: tall ? 0.94 : 1.14, v: 1.82}, fov: tall ? 74 : 52, rate: 5} },
 }

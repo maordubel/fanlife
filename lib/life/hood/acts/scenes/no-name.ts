@@ -75,7 +75,7 @@ registerVariant<NoName>({
     paper(g, X(0.5), Y(0.45), X(0.8), Y(0.64), {lift: 0.2 + pass}); g.strokeStyle = alpha(LOOK.paperDark, 0.45); g.lineWidth = 2; g.beginPath(); g.moveTo(X(0.1), Y(0.452)); g.lineTo(X(0.9), Y(0.45)); g.stroke()
     // four lines he wrote, twice over, and what he struck out
     scribble(g, X(0.19), Y(0.19), X(0.58), 4, Y(0.047), LOOK.inkBlue, 5); scribble(g, X(0.19), Y(0.4), X(0.52), 2, Y(0.047), LOOK.inkBlue, 11); g.strokeStyle = alpha(LOOK.inkBlue, 0.7); g.lineWidth = 6 * u; g.beginPath(); g.moveTo(X(0.18), Y(0.447)); g.lineTo(X(0.48), Y(0.44)); g.stroke()
-    lettering(g, paintedWord('story.act.guarantee-sign.nameless.w.by'), X(0.5), Y(0.525), 38 * u, alpha(LOOK.inkDark, 0.8), X(0.5))
+    lettering(g, paintedWord('story.act.guarantee-sign.nameless.w.by'), X(0.7), Y(0.505), 38 * u, alpha(LOOK.inkDark, 0.8), X(0.36))
     const glow = s.out === 'nameless' ? ease(k / 0.2) * (1 - pass * 0.4) : 0; if (glow > 0) { g.fillStyle = rad(g, 0, 0, 0, 1, [[0, alpha(LOOK.glowSoft, 0.75 * glow)], [1, alpha(LOOK.glowSoft, 0)]]); g.save(); g.translate(X(0.52), Y(NAMELESS.y)); g.scale(X(0.4), Y(0.06)); g.beginPath(); g.arc(0, 0, 1, 0, Math.PI * 2); g.fill(); g.restore() }
     g.strokeStyle = LOOK.inkDark; g.lineWidth = 4 * u; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(NAMELESS.x0 - 0.03), Y(NAMELESS.y + 0.02)); g.lineTo(X(NAMELESS.x1 + 0.03), Y(NAMELESS.y + 0.02)); g.stroke()
     // what he wrote before he thought again

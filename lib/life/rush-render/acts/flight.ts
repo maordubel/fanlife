@@ -17,7 +17,7 @@ import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {loadModel, studioMaterial} from '../look/field'
 import {GAIN, TOWN, type Finish} from './film'
 import type {ActPicture, PictureKit} from './plugs'
-import type {SetId} from './set'
+import {WAIT, type SetId} from './set'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
@@ -83,6 +83,10 @@ export function drawFlight(o: PictureKit): ActPicture {
   const props: Record<Exclude<Prop['k'], 'bus' | 'car' | 'lorry' | 'drum' | 'arches' | 'paper' | 'bag' | 'megaphone'>, THREE.InstancedMesh> = {
     // the wall at the end of the yards, her balcony, the rail she leans on and the light behind her
     'dead-end': wear(1, 'dead-end', box(5.9, 5.8, 0.4, 0, 2.9, 0.3, TOWN.brick), ...Array.from({length: 9}, (_, i) => box(0.5 + 0.3 * wob(i), 0.05, 0.02, -2.4 + 5 * wob(i + 20), 0.4 + i * 0.27, 0.09, LOOK.leather)), box(5.9, 0.4, 0.06, 0, 0.2, 0.08, TOWN.concrete), box(1.5, 0.12, 1.2, 2.2, 2.78, -0.5, TOWN.concrete), box(0.8, 1.9, 0.05, 2.25, 3.82, 0.08, TOWN.glow), ...Array.from({length: 9}, (_, i) => box(0.02, 0.85, 0.02, 1.5 + i * 0.17, 3.25, -1.06, TOWN.steel)), box(1.5, 0.04, 0.05, 2.2, 3.68, -1.06, TOWN.steel), ...hung(1, 1.3, -1.9, 2.1, TOWN.paper, 2), ...hung(0.9, 1.25, -2.45, 2.05, LOOK.sky, 5), box(1.9, 0.018, 0.018, -2, 2.1, 0, TOWN.dark)),
+    // what came back: a brown envelope, its flap up and the notes showing over it (it was a newspaper, 26.12.2026)
+    envelope: wear(1, 'their-money', box(0.23, 0.15, 0.022, 0, 0, 0, '#a07c52'), flat(0.215, 0.002, 0.024, 0, 0.0755, 0, '#6e5335'), ...([[-0.05, 0.035, '#7d9a86'], [0.02, 0.05, '#8aa7b4'], [0.065, 0.028, '#7d9a86']] as const).map(([x, y, c], i) => flat(0.1, 0.07, 0.003, x, 0.055 + y, -0.004 + i * 0.004, c)), flat(0.19, 0.003, 0.0005, 0, 0.01, -0.0115, '#6e5335'), flat(0.12, 0.003, 0.0005, -0.03, -0.012, -0.0115, '#6e5335')),
+    // half a pita, its cut side up, and what is in it
+    pita: wear(2, 'half-a-pita', ...[-1, 1].map(d => part(new THREE.CylinderGeometry(0.078, 0.07, 0.012, 22, 1, false, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(-Math.PI / 2).rotateX(d * 0.18).translate(0, 0, d * 0.019), d > 0 ? '#c9a283' : '#d6b294')), ...Array.from({length: 9}, (_, i) => part(new THREE.SphereGeometry(0.0125, 7, 5).translate(-0.056 + i * 0.014, 0.004 + 0.006 * wob(i * 3), 0.004 * (i % 3 - 1)), ['#5f8a4e', '#b8463c', '#7d5238'][i % 3]!)), flat(0.125, 0.06, 0.036, 0, -0.056, 0, TOWN.paper)),
     basket: wear(1, 'basket', part(new THREE.CylinderGeometry(0.42, 0.33, 0.5, 16, 2, true).translate(0, 0.25, 0), LOOK.brass), part(new THREE.CylinderGeometry(0.4, 0.31, 0.49, 16, 2, true).scale(-1, 1, 1).translate(0, 0.25, 0), LOOK.brassDark), part(new THREE.CylinderGeometry(0.33, 0.33, 0.03, 16).translate(0, 0.02, 0), LOOK.brassDark), ...[0.08, 0.2, 0.32, 0.44].map(y => part(new THREE.TorusGeometry(0.34 + y * 0.18, 0.018, 5, 18).rotateX(Math.PI / 2).translate(0, y, 0), LOOK.brassDark)), ...[-1, 1].map(d => part(new THREE.CylinderGeometry(0.012, 0.012, 1.12, 5).rotateZ(d * 0.37).translate(d * 0.2, 1.02, 0), LOOK.dustHi)), rod(0.014, 4, 0, 3.5, 0, LOOK.dustHi, 5)),
     bench: wear(1, 'bench', ...[-0.17, 0, 0.17].map(z => box(1.9, 0.04, 0.13, 0, 0.46, z, TOWN.wood)), ...[0.66, 0.84].map(y => box(1.9, 0.12, 0.03, 0, y, 0.3, TOWN.wood)), ...[-0.8, 0.8].flatMap(x => [box(0.06, 0.45, 0.42, x, 0.22, 0, TOWN.dark), box(0.05, 0.5, 0.04, x, 0.68, 0.33, TOWN.dark)])),
     table: wear(1, 'counter', box(1.7, 0.05, 0.75, 0, 0.77, 0, TOWN.wood), box(1.6, 0.12, 0.65, 0, 0.69, 0, LOOK.woodDark), ...[-0.75, 0.75].flatMap(x => [-0.28, 0.28].map(z => box(0.06, 0.75, 0.06, x, 0.37, z, LOOK.woodDark)))),
@@ -91,8 +95,8 @@ export function drawFlight(o: PictureKit): ActPicture {
     cape: wear(3, 'their-sheet', ...hung(1.1, 1.05, 0, 1.15, TOWN.paper, 3)),
     pole: wear(1, 'broom', rod(0.016, 1.5, 0, 0.85, 0, TOWN.wood), box(0.34, 0.13, 0.07, 0, 0.08, 0, LOOK.dustHi)),
     // the classroom from his table: the board, the door the others come through, the windows, the desks
-    room: wear(1, 'classroom', box(8.4, 0.05, 10, 0, FLOOR - 0.03, 1.4, LOOK.dust), ...Array.from({length: 9}, (_, i) => box(0.012, 0.006, 10, -3.8 + i * 0.95, FLOOR, 1.4, LOOK.dustDark)), box(8.4, 3.6, 0.1, 0, 1.06, 6.2, TOWN.plaster), box(8.4, 0.9, 0.12, 0, FLOOR + 0.45, 6.17, LOOK.chromeDark), box(3.4, 1.25, 0.06, 0.4, 1.05, 6.12, LOOK.feltLit), box(3.6, 0.07, 0.12, 0.4, 0.4, 6.08, TOWN.wood), box(3.6, 0.07, 0.08, 0.4, 1.72, 6.1, TOWN.wood), ...[[-0.6, 1.3], [0.2, 1.05], [1.1, 1.35]].map(([x, y]) => box(0.42, 0.025, 0.02, x!, y!, 6.08, o.chalk)),
-      ...[-4.2, 4.2].map(x => box(0.1, 3.6, 10, x, 1.06, 1.4, TOWN.plaster)), box(0.04, 2.1, 1.05, 4.13, FLOOR + 1.05, 4.6, TOWN.glow), box(0.06, 2.2, 0.08, 4.12, FLOOR + 1.1, 4.02, TOWN.door), box(0.06, 2.2, 0.08, 4.12, FLOOR + 1.1, 5.18, TOWN.door), ...[0.4, 2.6, 4.8].flatMap(z => [box(0.04, 1.35, 1.35, -4.13, 1.15, z, LOOK.glass), box(0.06, 1.45, 0.07, -4.11, 1.15, z, TOWN.line), box(0.06, 0.07, 1.45, -4.11, 1.15, z, TOWN.line)]),
+    room: wear(1, 'classroom', box(8.4, 0.05, 10, 0, FLOOR - 0.03, 1.4, LOOK.dust), ...Array.from({length: 9}, (_, i) => box(0.012, 0.006, 10, -3.8 + i * 0.95, FLOOR, 1.4, LOOK.dustDark)), /* its walls go up to a ceiling: over the board there was the sky and a tower (26.12.2026) */ box(8.4, 4.9, 0.1, 0, 1.71, 6.2, TOWN.plaster), box(8.4, 0.06, 10, 0, 4.16, 1.4, TOWN.plaster), ...[-1.6, 1.6].map(x => box(0.16, 0.06, 6, x, 4.1, 2.6, TOWN.glow)), box(8.4, 0.9, 0.12, 0, FLOOR + 0.45, 6.17, LOOK.chromeDark), box(3.4, 1.25, 0.06, 0.4, 1.05, 6.12, LOOK.feltLit), box(3.6, 0.07, 0.12, 0.4, 0.4, 6.08, TOWN.wood), box(3.6, 0.07, 0.08, 0.4, 1.72, 6.1, TOWN.wood), ...[[-0.6, 1.3], [0.2, 1.05], [1.1, 1.35]].map(([x, y]) => box(0.42, 0.025, 0.02, x!, y!, 6.08, o.chalk)),
+      ...[-4.2, 4.2].map(x => box(0.1, 4.9, 10, x, 1.71, 1.4, TOWN.plaster)), box(0.04, 2.1, 1.05, 4.13, FLOOR + 1.05, 4.6, TOWN.glow), box(0.06, 2.2, 0.08, 4.12, FLOOR + 1.1, 4.02, TOWN.door), box(0.06, 2.2, 0.08, 4.12, FLOOR + 1.1, 5.18, TOWN.door), ...[0.4, 2.6, 4.8].flatMap(z => [box(0.04, 1.35, 1.35, -4.13, 1.15, z, LOOK.glass), box(0.06, 1.45, 0.07, -4.11, 1.15, z, TOWN.line), box(0.06, 0.07, 1.45, -4.11, 1.15, z, TOWN.line)]),
       ...[[0, 0], [1.35, 0.35], [-1.35, 0.55], [2.6, 2.4], [-2.6, 2.6]].flatMap(([x, z]) => [box(1.06, 0.05, 0.66, x!, -0.026, z!, LOOK.woodLight), box(0.98, 0.1, 0.58, x!, -0.1, z!, LOOK.steelDark), ...[-0.46, 0.46].flatMap(a => [-0.26, 0.26].map(b => box(0.035, 0.66, 0.035, x! + a, -0.41, z! + b, LOOK.steelDark)))])),
   }
   // the back step of the bus, with its pole: where he jumps to
@@ -101,10 +105,10 @@ export function drawFlight(o: PictureKit): ActPicture {
   sea.visible = bus.visible = lorry.visible = horn.visible = bag.visible = taken.visible = false
   // what the lad on the table says he met on the way home: a mop for a mane
   const lion = wear(1, 'lion', part(new THREE.SphereGeometry(0.42, 14, 10).scale(0.8, 0.85, 1.5).translate(0, 0.62, 0.35), LOOK.brass), part(new THREE.SphereGeometry(0.27, 14, 10).translate(0, 0.98, -0.42), LOOK.brassHi), ...Array.from({length: 22}, (_, i) => { const a = (i / 22) * Math.PI * 2; return part(new THREE.CylinderGeometry(0.035, 0.05, 0.42, 5).rotateZ(-a).translate(Math.sin(a) * 0.36, 0.98 + Math.cos(a) * 0.36, -0.3 + 0.05 * (i % 2)), i % 2 ? LOOK.dustHi : LOOK.copper) }), part(new THREE.SphereGeometry(0.11, 10, 8).scale(1.3, 0.8, 1).translate(0, 0.9, -0.66), LOOK.paper), part(new THREE.SphereGeometry(0.035, 8, 6).translate(0, 0.97, -0.75), LOOK.inkDark), ...[-1, 1].flatMap(d => [part(new THREE.SphereGeometry(0.035, 8, 6).translate(d * 0.1, 1.07, -0.66), LOOK.inkDark), part(new THREE.SphereGeometry(0.07, 8, 6).translate(d * 0.2, 1.22, -0.4), LOOK.brass), part(new THREE.CylinderGeometry(0.08, 0.09, 0.55, 8).rotateX(0.5).translate(d * 0.2, 0.32, -0.2), LOOK.brass), part(new THREE.CylinderGeometry(0.08, 0.09, 0.55, 8).rotateX(-0.6).translate(d * 0.2, 0.32, 0.9), LOOK.brass)]), part(new THREE.CylinderGeometry(0.025, 0.03, 0.7, 6).rotateX(-0.9).translate(0, 0.95, 1.15), LOOK.brass), part(new THREE.SphereGeometry(0.08, 8, 6).translate(0, 1.18, 1.42), LOOK.copper))
-  const people = crowd(F, o.lite ? 20 : 30, {step: true, up: true}), flags = inst(none, o.paint, 5, 'flight-flags', F, true), laces = inst(gBox, o.paint, 2, 'laces', F, true); laces.geometry = built(box(0.012, 0.012, 0.14, 0, 0, 0, LOOK.white))
+  const people = crowd(F, o.lite ? 20 : 30, {step: true, up: true}), pupils = crowd(F, 12, {step: true, up: true, kids: true}), flags = inst(none, o.paint, 5, 'flight-flags', F, true), laces = inst(gBox, o.paint, 2, 'laces', F, true); laces.geometry = built(box(0.012, 0.012, 0.14, 0, 0, 0, LOOK.white))
   const dog = new THREE.Group(); dog.name = 'acts3d-flight-dog'; dog.visible = false; F.add(dog); let trot: THREE.AnimationMixer | null = null, trotAt = 0
 
-  const all = [...Object.values(tiles.alley), ...Object.values(tiles.street), over, nooks, ways, stalls, bulbs, spots, dark, fence, sheet, awning, plank, cart, table, crates, tyres, bins, cars, bikes, strips, ramp, front, beyond, marks.rings, marks.ground, coming, ...Object.values(props), backStep, drums, papers, lion, ...people.step, ...people.up, flags, laces]
+  const all = [...Object.values(tiles.alley), ...Object.values(tiles.street), over, nooks, ways, stalls, bulbs, spots, dark, fence, sheet, awning, plank, cart, table, crates, tyres, bins, cars, bikes, strips, ramp, front, beyond, marks.rings, marks.ground, coming, ...Object.values(props), backStep, drums, papers, lion, ...people.step, ...people.up, ...pupils.step, ...pupils.up, flags, laces]
   const lamp = TOWN.lamp
 
   /** everything of one kind in its place: the lanes are closer together on a table */
@@ -140,7 +144,7 @@ export function drawFlight(o: PictureKit): ActPicture {
       if (arm === 'bad') {
         // a man in the way, or the one light of a motorbike
         if (s.v === 'bait') { more(bikes, {u, y: 0, v: a.v + 0.3}, 0.95, Math.PI); more(bulbs, {u, y: 0.92, v: a.v - 0.6}, 1.1 + (f.still ? 0 : 0.08 * Math.sin(f.t * 14)), 0, 0, lamp, 1.2); more(spots, {u, y: 0.05, v: a.v - 2.6}, [2, 1, 5], 0, 0, lamp, 0.6) }
-        else for (const d of [-0.2, 0.22]) { const w = d < 0 ? 0 : 2; if (!people.step[w]!.userData.in) continue; const n = more(people.step[w]!, {u: u + d, y: 0, v: a.v + 0.1 + d}, 0.86, 0, 0, d < 0 ? LOOK.coat3 : LOOK.coat4); if (n >= 0) people.go[w]?.setX(n, 0.02) }
+        else for (const d of [-0.2, 0.22]) { const w = d < 0 ? 0 : 2; if (!people.step[w]!.userData.in) continue; const n = more(people.step[w]!, {u: u + d, y: 0, v: a.v + 0.1 + d}, 0.86, 0, 0, d < 0 ? LOOK.coat3 : LOOK.coat4); if (n >= 0) people.go[w]?.setX(n, WAIT) }
       }
       if (arm === 'up') more(ramp, {u, y: 0, v: a.v + 0.1}, 1, 0, 0, '#ffffff', k)
       if (arm === 'stalls') more(cart, {u: u + 0.18, y: 0, v: a.v + 0.55}, 0.62, 0.4, 0, '#ffffff', k)
@@ -170,22 +174,24 @@ export function drawFlight(o: PictureKit): ActPicture {
 
   /** who fills the place: a class at his feet, a city in the road, a street that looks at a shirt */
   function folk(s: FlightScene, f: ArenaFrame) {
-    const put = (i: number, at: L3, size: number, yaw: number, tint: string, up: boolean, go: number) => { const w = i % 4, arms = up && people.up[w]!.userData.in; if (!arms && !people.step[w]!.userData.in) return; const n = more((arms ? people.up : people.step)[w]!, {...at, y: at.y + (arms && !f.still ? 0.09 * Math.abs(Math.sin(f.t * 6.4 + i * 1.7)) : 0)}, size, yaw, 0, tint); if (!arms && n >= 0) people.go[w]?.setX(n, go) }
+    const who = s.v === 'retell' ? pupils : people
+    const put = (i: number, at: L3, size: number, yaw: number, tint: string, up: boolean, go: number) => { const w = i % 4, arms = up && who.up[w]!.userData.in; if (!arms && !who.step[w]!.userData.in) return; const n = more((arms ? who.up : who.step)[w]!, {...at, y: at.y + (arms && !f.still ? 0.09 * Math.abs(Math.sin(f.t * 6.4 + i * 1.7)) : 0)}, size, yaw, 0, tint); if (!arms && n >= 0) who.go[w]?.setX(n, go) }
     if (s.v === 'retell') {
       // they come in through the door one at a time; the last to come is still on his way to a place
       for (let i = 0; i < Math.ceil(s.kids); i++) { const k = clamp(s.kids - i), u = ((i % 5) - 2) * 0.92 + 0.3 * (wob(i * 7) - 0.5), v = 1.75 + Math.floor(i / 5) * 0.85 + 0.25 * wob(i * 3); if (s.front && Math.hypot(u - 0.35, v - 3.4) < 0.75) continue
-        put(i, {u: u + (-3.7 - u) * (1 - k), y: FLOOR, v: v + (4.6 - v) * (1 - k)}, 0.68 + 0.07 * wob(i * 5), 0.35 * u / 2.6, i % 5 === 1 ? pick(i) : COATS[i % COATS.length]!, s.joy > 0.55 && i % 3 !== 1, k < 1 ? k * 3 : 0.02) }
+        const at = {u: u + (-3.7 - u) * (1 - k), y: FLOOR, v: v + (4.6 - v) * (1 - k)}; more(dark, {...at, y: FLOOR + 0.024}, 0.9) /* (without it a child hung over the floor, 26.12.2026) */
+        put(i, at, 0.94 + 0.08 * wob(i * 5), 0.35 * u / 2.6, i % 5 === 1 ? pick(i) : COATS[i % COATS.length]!, s.joy > 0.55 && i % 3 !== 1, k < 1 ? k * 3 : WAIT) }
     } else if (s.v === 'crowd') {
       const n = o.lite ? 20 : 30, step = 2.05, span = (n / 2) * step, eye = f.cam.at
       for (let i = 0; i < n; i++) { const d = i % 2 ? 1 : -1, v = (((Math.floor(i / 2) * step + wob(i) - s.d) % span) + span) % span - 5, u = d * (2.35 + 1.35 * wob(i * 11)); if (Math.hypot(u - eye.u, v - eye.v) < 1.1 || (s.phase === 'end' && Math.abs(u) < 2.6 && v < 1.2 && v > -4)) continue
-        put(i, {u, y: Math.abs(u) > 3.3 ? 0.14 : 0, v}, 0.95 + 0.1 * wob(i * 3), -d * (0.9 + 0.5 * wob(i)), pick(i * 5 + 1), i % 5 !== 2, 0.02); more(dark, {u, y: 0.024, v}, 0.95); if (i % 6 === 1) more(flags, {u: u + d * 0.3, y: 0.95, v}, 0.95, 0.2 + (f.still ? 0 : 0.35 * Math.sin(f.t * 1.6 + i)), f.still ? 0 : 0.2 * Math.sin(f.t * 1.9 + i), i % 4 === 1 ? o.cA : o.cB, 1) }
+        put(i, {u, y: Math.abs(u) > 3.3 ? 0.14 : 0, v}, 0.95 + 0.1 * wob(i * 3), -d * (0.9 + 0.5 * wob(i)), pick(i * 5 + 1), i % 5 !== 2, WAIT); more(dark, {u, y: 0.024, v}, 0.95); if (i % 6 === 1) more(flags, {u: u + d * 0.3, y: 0.95, v}, 0.95, 0.2 + (f.still ? 0 : 0.35 * Math.sin(f.t * 1.6 + i)), f.still ? 0 : 0.2 * Math.sin(f.t * 1.9 + i), i % 4 === 1 ? o.cA : o.cB, 1) }
     } else if (s.v === 'their-street' || s.v === 'market') {
       const n = 10, step = 4.6, span = (n / 2) * step * 2
       for (let i = 0; i < n; i++) { const d = i % 2 ? 1 : -1, v = (((i * step + 2 * wob(i) - s.d) % span) + span) % span - 8, u = d * (s.v === 'market' ? 3.5 : 4.1 + 0.8 * wob(i * 7)); if (Math.hypot(u - f.cam.at.u, v - f.cam.at.v) < 1.2) continue
         // in the wrong shirt every head on the pavement comes round; inside out nobody has seen anything
-        const along = i % 3 ? 0 : Math.PI, look = -d * Math.PI / 2, k = s.v === 'market' ? 0.6 : s.watch; put(i, {u, y: Math.abs(u) > 3.3 ? 0.14 : 0, v}, 0.92 + 0.12 * wob(i * 3), along + (look - along) * k, COATS[(i * 3) % COATS.length]!, false, 0.02) }
+        const along = i % 3 ? 0 : Math.PI, look = -d * Math.PI / 2, k = s.v === 'market' ? 0.6 : s.watch; put(i, {u, y: Math.abs(u) > 3.3 ? 0.14 : 0, v}, 0.92 + 0.12 * wob(i * 3), along + (look - along) * k, COATS[(i * 3) % COATS.length]!, false, WAIT) }
     }
-    for (const g of people.go) if (g) g.needsUpdate = true
+    for (const g of who.go) if (g) g.needsUpdate = true
   }
 
   function draw(f: ArenaFrame) {
@@ -197,7 +203,7 @@ export function drawFlight(o: PictureKit): ActPicture {
       const first = Math.floor((s.d - (behind ? 52 : 9)) / 12), end = shut ?? 60
       for (let i = 0; i < 6; i++) { const n = first + i, v = n * 12 - s.d; if (v > end) break
         // every other house front is the same one seen from its other end, so a street is never one tile repeated
-        const flip = (n + s.seg) % 2 !== 0; more(tiles.alley[place.hour], {u: 0, y: 0, v: flip ? v + 12 : v}, 1, flip ? Math.PI : 0); if (s.v === 'yards' || s.v === 'catch') more(over, {u: 0, y: 0, v})
+        const flip = (n + s.seg) % 2 !== 0; more(tiles.alley[place.hour], {u: 0, y: 0, v: flip ? v + 12 : v}, 1, flip ? Math.PI : 0); if ((s.v === 'yards' || s.v === 'catch') && !(s.phase === 'end' && s.props.some(q => q.k === 'basket'))) more(over, {u: 0, y: 0, v}) /* (her washing hung over her own hand on the rope) */
         if (night) { more(bulbs, {u: flip ? -2.15 : 2.15, y: 3.5, v: flip ? v + 5.9 : v + 6.1}, 0.85, 0, 0, lamp, 0.55); more(spots, {u: flip ? -1.2 : 1.2, y: 0.03, v: v + 6}, [4.6, 1, 5], 0, 0, lamp, s.v === 'yards' ? 0.2 : 0.36) }
         const d = wob(n * 5) > 0.5 ? 1 : -1, w = v + 2 + 7 * wob(n * 9), into = s.v === 'bait' || wob(n * 3) > 0.45 ? ways : nooks; more(into, {u: d * 2.95, y: 0, v: w}, 1, d < 0 ? -Math.PI : 0); if (into === ways && night) more(spots, {u: d * 2, y: 0.035, v: w}, [2.6, 1, 2.4], 0, 0, TOWN.glow, 0.45) }
     } else if (place.set === 'street' && !sea1) {
@@ -252,7 +258,7 @@ export function drawFlight(o: PictureKit): ActPicture {
     if (v === 'crowd' || v === 'bait') once('bike', () => model('street/scooter', bikes))
     if (v === 'market') { once('stall', () => p('stall', stalls, 'day')); once('bag', () => p('bag', bag, 'day', nobody)); once('lorry', () => p('lorry', lorry, 'day')) }
     if (v === 'sound') once('drum', () => p('tabor', drums, 'evening', {...TOWN, steel: LOOK.chrome, line: o.chalk}))
-    if (v !== 'catch' && v !== 'bait') once('people', () => dress(people))
+    if (v === 'retell') once('pupils', () => dress(pupils)); else if (v !== 'catch' && v !== 'bait') once('people', () => dress(people))
   }
   const LOAD = () => Promise.all([p('alley', tiles.alley.evening, 'evening', nobody), p('street', tiles.street.day, 'day', nobody), p('washing', over, 'evening'), p('nook', nooks, 'evening', nobody), p('doorway', ways, 'evening', nobody), piece('goods-paper', papers), piece('goods-paper', taken), model('street/crates-empty', crates), model('street/set-tyres', tyres), model('street/bin-old', bins)])
   const need = () => { if (typeof window !== 'undefined' && !asked) asked = LOAD().then(got => { if (got.includes(false)) asked = null }, () => { asked = null }) }

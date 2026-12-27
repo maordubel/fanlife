@@ -35,11 +35,16 @@ for (const j of JSON.parse(fs.readFileSync(jobsAt, 'utf8'))) {
   for (const n of R.listNodes()) { const me = n.getMesh(), sk = n.getSkin(); if (!me) continue
     if ((j.hide ?? []).some(h => n.getName().startsWith(h))) { n.setMesh(null); continue }
     if (sk) { const J = sk.listJoints().map((x, i) => new THREE.Matrix4().multiplyMatrices(O.get(x).matrixWorld, new THREE.Matrix4().fromArray(sk.getInverseBindMatrices().getElement(i, []))))
+      // a close-up of a hand shows every seam: two points that lie together at rest are moved by the same bones (they tore open, black, at the thumb)
+      const knit = new Map(), key = b => b.map(x => Math.round(x * 2500)).join()
+      if (j.hand) for (const pr of me.listPrimitives()) { const P = pr.getAttribute('POSITION'), a = [], w = [], b = []; if (P.posed) continue
+        for (let i = 0; i < P.getCount(); i++) { const k = key(P.getElement(i, b)), t = knit.get(k) ?? new Map(); pr.getAttribute('JOINTS_0').getElement(i, a); pr.getAttribute('WEIGHTS_0').getElement(i, w); for (let c = 0; c < 4; c++) if (w[c]) t.set(a[c], (t.get(a[c]) ?? 0) + w[c]); knit.set(k, t) } }
       for (const pr of me.listPrimitives()) { const P = pr.getAttribute('POSITION'), N = pr.getAttribute('NORMAL'), JI = pr.getAttribute('JOINTS_0'), W = pr.getAttribute('WEIGHTS_0'); if (P.posed) continue
         const A = [], B = [], a = [], w = [], Pa = new Float32Array(P.getCount() * 3), Na = N && new Float32Array(P.getCount() * 3)
         for (let i = 0; i < P.getCount(); i++) { JI.getElement(i, a); W.getElement(i, w); v.fromArray(P.getElement(i, A)); if (N) nn.fromArray(N.getElement(i, B)); p.set(0, 0, 0); q.set(0, 0, 0); let s = 0
-          for (let c = 0; c < 4; c++) { if (!w[c]) continue; s += w[c]; m.copy(J[a[c]]); p.addScaledVector(v.clone().applyMatrix4(m), w[c]); if (N) q.addScaledVector(nn.clone().transformDirection(m), w[c]) }
-          if (j.on) { let best = 0; for (let c = 1; c < 4; c++) if (w[c] > w[best]) best = c; (pr.on ??= [])[i] = new RegExp(j.on).test(sk.listJoints()[a[best]].getName()) }
+          const t = j.hand && [...knit.get(key(A))]; if (t) { a.length = w.length = 0; for (const [x, y] of t) { a.push(x); w.push(y) } }
+          for (let c = 0; c < a.length; c++) { if (!w[c]) continue; s += w[c]; m.copy(J[a[c]]); p.addScaledVector(v.clone().applyMatrix4(m), w[c]); if (N) q.addScaledVector(nn.clone().transformDirection(m), w[c]) }
+          if (j.on) { let best = 0; for (let c = 1; c < a.length; c++) if (w[c] > w[best]) best = c; (pr.on ??= [])[i] = new RegExp(j.on).test(sk.listJoints()[a[best]].getName()) }
           p.multiplyScalar(1 / (s || 1)).toArray(Pa, i * 3); if (N) q.normalize().toArray(Na, i * 3) }
         pr.setAttribute('POSITION', d.createAccessor().setType('VEC3').setArray(Pa).setBuffer(R.listBuffers()[0])); if (N) pr.setAttribute('NORMAL', d.createAccessor().setType('VEC3').setArray(Na).setBuffer(R.listBuffers()[0]))
         for (const s of ['JOINTS_0', 'WEIGHTS_0', 'TANGENT']) pr.setAttribute(s, null); for (const t of pr.listTargets()) pr.removeTarget(t) }
@@ -51,5 +56,5 @@ for (const j of JSON.parse(fs.readFileSync(jobsAt, 'utf8'))) {
   await d.transform(prune()); await io.write(path.join(out, j.out + '.glb'), d)
   // and once more, only what is moved by the bones of `on` (the fingers that lie over what the hand holds)
   if (j.on) { for (const n of R.listNodes()) { const me = n.getMesh(); let any = false; for (const pr of me?.listPrimitives() ?? []) { const I = pr.getIndices(), A = I ? [...I.getArray()] : [], K = []; if (pr.on) for (let i = 0; i < A.length; i += 3) if (pr.on[A[i]] && pr.on[A[i + 1]] && pr.on[A[i + 2]]) K.push(A[i], A[i + 1], A[i + 2]); if (K.length) { any = true; pr.setIndices(d.createAccessor().setType('SCALAR').setArray(new Uint32Array(K)).setBuffer(R.listBuffers()[0])) } else pr.dispose() } if (!any) n.dispose() } await io.write(path.join(out, j.out + '-on.glb'), d) }
-  const J = {}; for (const b of ['pelvis', 'head', 'neck_01', 'hand_l', 'hand_r', 'foot_l', 'foot_r', 'spine_03', 'lowerarm_r', 'index_01_r', 'middle_01_r', 'pinky_01_r', 'thumb_01_r', 'thumb_02_r', 'thumb_03_r']) if (by[b]) J[b] = by[b].getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))
+  const J = {}; for (const b of ['pelvis', 'head', 'neck_01', 'hand_l', 'hand_r', 'foot_l', 'foot_r', 'spine_03', 'lowerarm_r', 'index_01_r', 'middle_01_r', 'pinky_01_r', 'thumb_01_r', 'thumb_02_r', 'thumb_03_r', 'index_02_r', 'index_03_r', 'middle_02_r', 'middle_03_r', 'ring_01_r', 'ring_02_r', 'ring_03_r', 'pinky_02_r', 'pinky_03_r']) if (by[b]) J[b] = by[b].getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))
   fs.writeFileSync(path.join(out, j.out + '.json'), JSON.stringify(J)); console.log(j.out, 'hip0', hip0.toArray().map(x => +x.toFixed(2)).join(), JSON.stringify(J)) }

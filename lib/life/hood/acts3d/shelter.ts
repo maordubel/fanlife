@@ -15,7 +15,7 @@ import type {ActId} from '../story/script/types'
 import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type L3, type Stars} from './types'
 
 export const SHELTER_SHIFT = 'shelter-shift' as unknown as ActId
-export const PEN = {dogU: -0.62, dogV: 3.55, near: 0.98, calm: 0.62, creep: 2.7, holdS: 2.4, still: 0.035, limitS: 85, brush: {u: 0.46, y0: 0.24, y1: 0.68, slow: 0.22, fast: 2.1, need: 1}, outV: -1.1, zones: [0.18, -0.02, -0.26]} as const
+export const PEN = {/** how high his back is: the brush runs along it, it does not hang over him */ back: 0.53, dogU: -0.62, dogV: 3.55, near: 0.98, calm: 0.62, creep: 2.7, holdS: 2.4, still: 0.035, limitS: 85, brush: {u: 0.46, y0: 0.24, y1: 0.68, slow: 0.22, fast: 2.1, need: 1}, outV: -1.1, zones: [0.18, -0.02, -0.26]} as const
 export type DogDoes = 'lying' | 'sit' | 'look' | 'idle' | 'walk' | 'trot' | 'yawn'
 export type PawS = Act3dState & {kind: 'paw'; v: 'first' | 'max'; phase: 'near' | 'hand' | 'brush' | 'out' | 'end'; phaseT: number; at: {u: number; v: number}; dog: {u: number; v: number; face: number; does: DogDoes; speed: number}; fear: number; trust: number
   finger: {x: number; y: number; at: number; x0: number; y0: number} | null; pace: number; stiff: number; stiffIn: number; spooked: number; held: number; clean: number; zone: number; zoneK: number; rough: number; stroke: {p: L3; at: number; len: number} | null; /** where the brush is, along him from his middle (plus: his head) */ brush: L3; /** the tap way: a stroke on its way, 1 to 0 */ glide: number; hair: number; lead: number; call: ActCall | null; next: () => number}
@@ -107,9 +107,9 @@ export const PAW_DEF: Act3dDef<PawS> = {
   say: s => (s.t < 3 ? {key: `story.act3d.paw.say.${s.v}`, who: 'neighbour'} : s.phase === 'end' ? {key: `story.act3d.paw.say.end.${s.v}`, who: 'hero'} : null),
   meter: s => clamp(s.phase === 'near' ? (0.35 * (s.at.v / (PEN.dogV - PEN.near))) : s.phase === 'hand' ? 0.35 + 0.15 * (s.held / PEN.holdS) : s.phase === 'brush' ? 0.5 + 0.35 * s.clean : s.phase === 'out' ? 0.85 + 0.15 * clamp(1 - (s.at.v - PEN.outV) / 3.6) : 1),
   plane: s => (s.phase === 'brush' ? {n: {u: 0, y: 0, v: 1}, d: s.dog.v} : null), score: () => 0, clock: s => (s.v === 'max' ? 17 * 60 + 20 : 9 * 60 + 10),
-  scene: s => ({k: 'paw', v: s.v, phase: s.phase, dog: {...s.dog}, body: body(s), fear: s.fear, trust: s.trust, held: clamp(s.held / PEN.holdS), clean: s.clean, zone: s.phase === 'brush' ? {u: s.dog.u + PEN.zones[s.zone]!, y: 0.62} : null, brush: s.phase === 'brush' ? {...s.brush, u: s.dog.u + s.brush.u} : null, hair: s.hair, lead: s.phase === 'out' || s.phase === 'end' ? s.lead : 0}),
+  scene: s => ({k: 'paw', v: s.v, phase: s.phase, dog: {...s.dog}, body: body(s), fear: s.fear, trust: s.trust, held: clamp(s.held / PEN.holdS), clean: s.clean, zone: s.phase === 'brush' ? {u: s.dog.u + PEN.zones[s.zone]!, y: 0.5} : null, brush: s.phase === 'brush' ? {...s.brush, u: s.dog.u + s.brush.u} : null, hair: s.hair, lead: s.phase === 'out' || s.phase === 'end' ? s.lead : 0}),
   hero: s => { const b = s.phase === 'brush', out = s.phase === 'out' || s.phase === 'end', d = s.dog, hand = s.phase === 'hand', f = Math.atan2(-(d.u - s.at.u), d.v - s.at.v), k = clamp(s.held / PEN.holdS)
-    return b ? {at: {u: d.u + 0.06, y: 0, v: d.v + 0.52}, face: Math.PI, pose: {speed: 0, crouch: 1, knees: true, lookDown: 0.45, mood: s.clean > 0.4 ? 'laugh' : 'smile', grip: 0.9, reachR: {u: d.u + Math.min(0.34, s.brush.u), y: Math.max(0.58, s.brush.y) + 0.05, v: d.v + 0.06}, reachL: {u: d.u + 0.34, y: 0.72, v: d.v + 0.1}}}
+    return b ? {at: {u: d.u + 0.06, y: 0, v: d.v + 0.52}, face: Math.PI, pose: {speed: 0, crouch: 1, knees: true, lookDown: 0.45, mood: s.clean > 0.4 ? 'laugh' : 'smile', grip: 0.9, reachR: {u: d.u + Math.min(0.34, s.brush.u), y: PEN.back + 0.06, v: d.v + 0.04}, /* the other hand lies open on his shoulders */ reachL: {u: d.u + (s.brush.u > 0.08 ? -0.2 : 0.2), y: PEN.back + 0.02, v: d.v + 0.1}, flat: 'l'}}
       : out ? {at: {u: s.at.u, y: 0, v: s.at.v}, face: Math.PI, pose: {speed: Math.min(1.7, s.pace) > 0.1 ? Math.max(0.9, Math.min(1.7, s.pace)) : 0, mood: 'smile', grip: 0.9, reachR: {u: s.at.u - 0.3, y: 0.82, v: s.at.v - 0.12}}}
       // side on, low, his eyes somewhere else while the dog makes up his mind
       : {at: {u: s.at.u, y: 0, v: s.at.v}, face: s.phase === 'near' && s.pace < 0.08 && s.t > 0.6 ? f + 0.75 : f + 0.22, pose: {speed: s.pace > 0.1 ? Math.min(1, s.pace) : 0, crouch: hand ? 1 : s.pace > 0.1 ? 0.35 : 0.8, knees: hand, lookDown: 0.4, mood: 'warm', ...(hand ? {reachR: {u: lerp(s.at.u, d.u, 0.52), y: 0.42 + 0.04 * k, v: lerp(s.at.v, d.v, 0.52)}} : {})}} },
@@ -117,8 +117,9 @@ export const PAW_DEF: Act3dDef<PawS> = {
   cam: (s, aspect) => { const tall = aspect < 1, d = s.dog
     if (s.phase === 'brush') return {at: {u: d.u + 0.12, y: 1.2, v: d.v - (tall ? 2.55 : 1.8)}, look: {u: d.u + 0.02, y: 0.64, v: d.v + 0.2}, fov: tall ? 50 : 40, rate: 3}
     if (s.phase === 'hand') return {at: {u: Math.min(2.15, (s.at.u + d.u) / 2 + 2.25), y: 1.05, v: (s.at.v + d.v) / 2 - 0.25}, look: {u: (s.at.u + d.u) / 2, y: 0.55, v: (s.at.v + d.v) / 2}, fov: tall ? 58 : 42, rate: 3}
-    if (s.phase === 'out' || s.phase === 'end') return {at: {u: 0.1, y: 0.95, v: Math.min(s.at.v, 2.4) - 2.9}, look: {u: 0.02, y: 0.78, v: s.at.v}, fov: tall ? 52 : 40, rate: 3}
+    if (s.phase === 'end') return {at: {u: 0.1, y: 1.15, v: Math.min(s.at.v, 2.4) - (tall ? 4.1 : 3.3)}, look: {u: 0.02, y: tall ? 0.55 : 0.8, v: s.at.v}, fov: tall ? 52 : 40, rate: 3} // (whole, over the card)
+    if (s.phase === 'out') return {at: {u: 0.1, y: 0.95, v: Math.min(s.at.v, 2.4) - 2.9}, look: {u: 0.02, y: 0.78, v: s.at.v}, fov: tall ? 52 : 40, rate: 3}
     // (from the side: the two of them are always in one picture, whatever his height)
     const near = clamp(s.at.v / (PEN.dogV - PEN.near))
-    return {at: {u: Math.min(2.1, s.at.u + 1.35 + 1.1 * near), y: 1.62 - 0.3 * near, v: s.at.v - 2.1 + 1.35 * near}, look: {u: lerp(s.at.u, d.u, 0.5), y: 0.6, v: lerp(s.at.v, d.v, 0.62)}, fov: tall ? 56 : 42, rate: 3} },
+    return {at: {u: Math.min(2.1, s.at.u + 1.1 + 0.9 * near), y: 1.62 - 0.3 * near, v: s.at.v - 2.35 + 1.3 * near}, look: {u: lerp(s.at.u, d.u, 0.5) - (tall ? 0.42 - 0.18 * near : 0.1), y: 0.6, v: lerp(s.at.v, d.v, 0.62)}, fov: tall ? 60 : 44, rate: 3} },
 }

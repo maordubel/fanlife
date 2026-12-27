@@ -8,7 +8,7 @@ import * as THREE from 'three'
 import type {ArenaFrame, BusScene, L3, RideScene, UpScene} from '@/lib/life/hood/acts3d/types'
 import {BUS, BUS_NEAR, DOOR, queueAt, type Goods} from '@/lib/life/hood/acts3d/bus'
 import {UP} from '@/lib/life/hood/acts3d/shoulders'
-import type {End, SetId} from './set'
+import {WAIT, type End, type SetId} from './set'
 import type {Bench} from './ultras'
 import {wristwatch} from './watch'
 
@@ -48,9 +48,9 @@ export function createLast(o: {
     o.end.update({lift: [s.roar, Math.max(s.roar, wild), s.roar], roar: s.roar, wait: null, dim: false, drum: 0, showDrum: false, t: f.t, still: f.still})
     const person = (c: typeof men, i: number, u: number, y: number, v: number, yaw: number, go: number, up: boolean, tint: string, size = 1, k = 1) => { const w = i % 4, im = (up && c.up[w]?.userData.in ? c.up : c.step)[w]; if (!im?.userData.in) return; const n = more(im, {u, y, v}, size, yaw, 0, tint, k); if (im === c.step[w] && n >= 0) c.go[w]?.setX(n, go); more(soles, {u, y: y + 0.024, v}, 0.8) }
     // the backs in front of them, who sway, and throw their arms up at the wrong moment
-    s.backs.forEach((b, i) => { more(soles, {u: b.u, y: 0.024, v: UP.rowV}, 0.8); if (i < 5) return; const up = b.up > 0.5; person(heads, b.who, b.u, up && !f.still ? 0.1 * Math.abs(Math.sin(f.t * 7 + i)) : 0, UP.rowV, Math.PI, 0.02, up, pick(i * 5 + 2), 1.0, 0.92) })
+    s.backs.forEach((b, i) => { more(soles, {u: b.u, y: 0.024, v: UP.rowV}, 0.8); if (i < 5) return; const up = b.up > 0.5; person(heads, b.who, b.u, up && !f.still ? 0.1 * Math.abs(Math.sin(f.t * 7 + i)) : 0, UP.rowV, Math.PI, WAIT, up, pick(i * 5 + 2), 1.0, 0.92) })
     // the rest of the step: beside them, behind the row, never between them and the pitch
-    for (let i = 0; i < (lite ? 12 : 22); i++) { const side = i % 2 ? 1 : -1, u = side * (2.55 + 0.62 * Math.floor(i / 4) + 0.2 * wob(i)), v = [0.1, 1.35][Math.floor(i / 2) % 2]! + 0.25 * wob(i * 3), up = wild > 0.5 && wob(i) > 0.25; person(heads, i + 1, u, up && !f.still ? 0.11 * Math.abs(Math.sin(f.t * 6.4 + i)) : 0, v, Math.PI, 0.02, up, pick(i * 3 + 9), 0.98, 0.92) }
+    for (let i = 0; i < (lite ? 12 : 22); i++) { const side = i % 2 ? 1 : -1, u = side * (2.55 + 0.62 * Math.floor(i / 4) + 0.2 * wob(i)), v = [0.1, 1.35][Math.floor(i / 2) % 2]! + 0.25 * wob(i * 3), up = wild > 0.5 && wob(i) > 0.25; person(heads, i + 1, u, up && !f.still ? 0.11 * Math.abs(Math.sin(f.t * 6.4 + i)) : 0, v, Math.PI, WAIT, up, pick(i * 3 + 9), 0.98, 0.92) }
     // eleven a side, or as many as a small one can count: the pitch goes on whether he looks or not
     const T = f.still ? 3 : f.t, g = -DOWN, run = (i: number, u: number, v: number, yaw: number, speed: number, ours: boolean, up = false) => person(men, i % 3, u, g, v, yaw, mod(T * speed / 1.45 + wob(i), 1), up, ours ? o.cA : i % 2 ? '#e9e5da' : '#e2ddd0')
     if (k === 'walkout' && X) for (let i = 0; i < 10; i++) { const row = i % 2, at = Math.min(1, t / 6), lead = Math.floor(i / 2); run(i, X.u + 4.6 * at - lead * 0.95 - 0.5 + 1.2, X.v + (row ? 0.55 : -0.55), -Math.PI / 2, t < 6 ? 1.1 : 0.02, !!row) }
@@ -58,11 +58,11 @@ export function createLast(o: {
     // what there is to see
     let b: L3 = {u: 2.4 * Math.sin(T * 0.5), y: g + 0.12, v: 9 + 2.6 * Math.cos(T * 0.37)}
     if (X) { const q = Math.min(1, t / 1.2)
-      if (k === 'keeper') { const hop = Math.abs(Math.sin(t * 2.6)); person(men, 3, X.u + 0.7 * Math.sin(t * 1.3), g + 0.5 * hop, X.v, Math.PI, 0.02, hop > 0.3, '#5f8f6d' === o.cA ? '#e9e5da' : '#4b6f86'); b = {u: X.u + 0.7 * Math.sin(t * 1.3), y: g + 1.9 + 0.8 * hop, v: X.v - 0.3} }
+      if (k === 'keeper') { const hop = Math.abs(Math.sin(t * 2.6)); person(men, 3, X.u + 0.7 * Math.sin(t * 1.3), g + 0.5 * hop, X.v, Math.PI, WAIT, hop > 0.3, '#5f8f6d' === o.cA ? '#e9e5da' : '#4b6f86'); b = {u: X.u + 0.7 * Math.sin(t * 1.3), y: g + 1.9 + 0.8 * hop, v: X.v - 0.3} }
       if (k === 'corner') { const c = mod(t, 3) / 1.5; person(men, 2, X.u + 0.3, g, X.v - 0.5, Math.PI * 0.7, mod(t, 1), false, o.cA); b = c < 1 ? {u: X.u + (1.2 - X.u) * c, y: g + 0.12 + 7.6 * c * (1 - c), v: X.v + 4 * c} : {u: X.u, y: g + 0.12, v: X.v} }
       if (k === 'miss') b = {u: X.u + 2.4 * q, y: g + 0.2 + 5.2 * q, v: X.v - 2.5 + 7.6 * Math.min(1.5, t / 1.2)}
       if (k === 'roar') b = q < 1 ? {u: X.u - 1.6 + 1.9 * q, y: g + 0.2 + 1.5 * q, v: X.v - 2 + 4.9 * q} : {u: X.u + 0.3, y: g + 0.13 + 0.4 * Math.max(0, 1.9 - t), v: X.v + 3.3}
-      if (k === 'tray') { person(men, 1, X.u, g + 0.42, X.v + 0.75, 0.3 * Math.sin(t * 3), 0.1, false, '#e4ddcf'); const fall = Math.max(0, t - 0.9); for (let i = 0; i < 7; i++) { const w = Math.max(0, fall - i * 0.05), y = Math.max(g + 0.08, 0.75 + 0.9 * w - 4.6 * w * w); more(cups, {u: X.u + (i - 3) * 0.09 + (i - 3) * 0.5 * Math.min(0.9, w), y, v: X.v + 0.35 - 0.3 * Math.min(0.9, w)}, 1.1, i, y > g + 0.1 ? w * 9 : 1.5) } tray.position.set(-X.u, Math.max(g + 0.04, 0.66 - 4.4 * fall * fall), X.v + 0.32); tray.rotation.set(0, 0, Math.min(1.2, fall * 3)) } }
+      if (k === 'tray') { person(men, 1, X.u, g + 0.42, X.v + 0.75, 0.3 * Math.sin(t * 3), WAIT, false, '#e4ddcf'); const fall = Math.max(0, t - 0.9); for (let i = 0; i < 7; i++) { const w = Math.max(0, fall - i * 0.05), y = Math.max(g + 0.08, 0.75 + 0.9 * w - 4.6 * w * w); more(cups, {u: X.u + (i - 3) * 0.09 + (i - 3) * 0.5 * Math.min(0.9, w), y, v: X.v + 0.35 - 0.3 * Math.min(0.9, w)}, 1.1, i, y > g + 0.1 ? w * 9 : 1.5) } tray.position.set(-X.u, Math.max(g + 0.04, 0.66 - 4.4 * fall * fall), X.v + 0.32); tray.rotation.set(0, 0, Math.min(1.2, fall * 3)) } }
     tray.visible = k === 'tray'; kick.geometry = o.ball.geometry; kick.material = o.ball.material; kick.position.set(-b.u, b.y, b.v); kick.rotation.set(f.t * 4, f.t, 0); kick.scale.setScalar(1.35); more(soles, {u: b.u, y: g + 0.03, v: b.v}, 0.5)
     if (s.phase !== 'watch' || f.t < 0.05) { sent(soles, sight, eyes, here, cups, ...heads.step, ...heads.up, ...men.step, ...men.up); for (const c of [heads, men]) for (const a of c.go) if (a) a.needsUpdate = true; return }
     // what is worth seeing has a ring about it; it closes while he sees it. A line runs from his eyes to it, and breaks on a head
@@ -89,7 +89,7 @@ export function createLast(o: {
       more(post, {u: 0, y: 0, v: b.d}); for (const [u, y] of [[0.2, 4.2], [2.35, 2.6]] as const) { const c = b.red ? '#e2593f' : '#7fc9a4', yy = y + (b.red ? 0.28 : -0.28); more(lamps, {u, y: yy, v: b.d - 0.16}, 0.3, 0, 0, c, 1); more(lamps, {u, y: yy, v: b.d - 0.18}, 0.95 + 0.01 * b.d, 0, 0, c, 0.4) } }
     truck.visible = !!s.lorry && !!truck.userData.in; if (s.lorry) { truck.position.set(0, rock * 2, s.lorry.d); more(under, {u: 0, y: 0.02, v: s.lorry.d + 2.6}, [3.4, 1, 7.4]); if (s.lorry.brake > 0.2) for (const d of [-1, 1]) more(lamps, {u: d * 0.9, y: 0.79, v: s.lorry.d - 0.05}, 0.75 * s.lorry.brake, 0, 0, '#e2593f', 0.9) }
     stop.visible = s.station > -30 && s.station < 125 && !!stop.userData.in; stop.position.set(0, 0, s.station)
-    if (stop.visible) for (let i = 0; i < 3; i++) { const w = i % 4, im = beside.step[w]; if (im?.userData.in) { const n = more(im, {u: 5.2 + 0.4 * i, y: 0.02, v: s.station - 5.4 + i * 4.6}, 1, Math.PI * 0.5 * (i % 2 ? 1 : -0.6), 0, i ? '#d8d3c7' : o.cA); beside.go[w]?.setX(n, 0.02) } }
+    if (stop.visible) for (let i = 0; i < 3; i++) { const w = i % 4, im = beside.step[w]; if (im?.userData.in) { const n = more(im, {u: 5.2 + 0.4 * i, y: 0.02, v: s.station - 5.4 + i * 4.6}, 1, Math.PI * 0.5 * (i % 2 ? 1 : -0.6), 0, i ? '#d8d3c7' : o.cA); beside.go[w]?.setX(n, WAIT) } }
     // others who go the other way
     for (let i = 0; i < 3; i++) { const d = mod(140 * i + 37 - s.x - f.t * 15, 420) - 30; if (d < 110) { more(other, {u: -3.55, y: 0, v: d}); more(under, {u: -3.55, y: 0.02, v: d + 2.1}, [2.5, 1, 5]); for (const q of [-1, 1]) more(lamps, {u: -3.55 + q * 0.56, y: 0.6, v: d - 0.04}, 0.4, 0, 0, '#ffeedd', 0.6) } }
     more(under, {u: 0, y: 0.02, v: 0.4}, [2.6, 1, 5])
@@ -120,7 +120,7 @@ export function createLast(o: {
       s.queue.forEach((k, i) => { more(load[k], {u: 0.45 - i * 1.05, y: k === 'cooler' || k === 'drum' ? 0.29 : 0.17, v: -0.55 - 0.1 * i}, 0.92, 0.24 - 0.4 * i); more(feet, {u: 0.45 - i * 1.05, y: 0.025, v: -0.55 - 0.1 * i}, 0.9) })
     }
     // the people: heads behind the windows, one more for each who went up; the rest of them on the pavement
-    const body = (i: number, u: number, y: number, v: number, yaw: number, tint: string) => { const w = i % 4, im = line.step[w]; if (!im?.userData.in) return; const n = more(im, {u, y, v}, 0.98, yaw, 0, tint); if (n >= 0) line.go[w]?.setX(n, 0.02) }
+    const body = (i: number, u: number, y: number, v: number, yaw: number, tint: string) => { const w = i % 4, im = line.step[w]; if (!im?.userData.in) return; const n = more(im, {u, y, v}, 0.98, yaw, 0, tint); if (n >= 0) line.go[w]?.setX(n, WAIT) }
     if (s.lid >= 1) { for (let i = 0; i < s.on; i++) body(i * 3 + 1, 3.15 + drove - i * 0.84, 0.94, 1.5, i % 2 ? 2.7 : -2.6, pick(i * 9 + 4)) }
     // his watch, when the lid is down and he taps it
     const wrist = f.cast.find(c => c.who === 'guard:1')?.pose.reachL; watch.visible = !!wrist; if (wrist) { watch.position.set(-wrist.u - 0.012, wrist.y - 0.008, wrist.v + 0.012); watch.rotation.set(0, 0.85, 0.35, 'YXZ') }

@@ -17,7 +17,7 @@ import {YES, jobX} from '../last'
 import type {Column, Desk, Pull} from '../paths'
 import {COLUMN, PULL} from '../paths'
 import type {Fx, Ink} from '../registry'
-import {clubOf, COATS, FACES} from './ground'
+import {clubOf, COATS, FACES, place, photo} from './ground'
 import {LOOK} from './look'
 import {sprite} from './sprites'
 import {alpha, disc, grain, hash, lin, mix, noShadow, paper, rr, shade, tabletop, TAU, verdictMark, vignette, wood, type G} from './paint'
@@ -37,17 +37,13 @@ export const yesScene = {
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number) {
     const s = st as Yes, u = W / 640
     tabletop(g, W, H, {seed: 51, lamp: {x: 0.5, y: 0.45}})
-    // the hall's clock: closing time as a candle burning down along the top
-    const left = Math.max(0, 1 - s.t / s.limit)
-    g.fillStyle = alpha(LOOK.paper, 0.12); g.fillRect(W * 0.06, H * 0.025, W * 0.88, 10 * u); g.fillStyle = lin(g, 0, 0, W, 0, [[0, LOOK.glowDeep], [1, LOOK.glowSoft]]); g.fillRect(W * 0.06, H * 0.025, W * 0.88 * left, 10 * u)
-    disc(g, W * 0.06 + W * 0.88 * left, H * 0.025 + 5 * u, (9 + 2 * Math.sin(now * 13)) * u, alpha(LOOK.glowSoft, 0.9))
     // the volunteers: head and shoulders, their diaries open under them; a yes stamped once given
     for (let i = 0; i < 3; i++) {
       const x = W * jobX(i), y = H * YES.personY, job = s.jobs.find(j => j.to === i)
       const near = s.held !== null && s.at && Math.hypot(s.at.x - jobX(i), s.at.y - YES.personY) < 0.12
       if (near) { g.fillStyle = alpha(ink.accent, 0.2); disc(g, x, y, 100 * u, alpha(ink.accent, 0.18)) }
       const no = s.asked[i] && !job
-      sprite(g, (['f-man', 'f-mum', 'f-old'] as const)[i]!, x, y + 74 * u, {h: 224 * u, tint: job ? clubOf(ink) : COATS[i * 2]!, melt: true, alpha: no ? 0.55 : 1})
+      /* their pictures beside their diaries: half a body stood out of the table top (26.12.2026) */ g.save(); if (no) g.globalAlpha = 0.6; photo(g, (['f-man', 'f-mum', 'f-old'] as const)[i]!, x, y - 26 * u, 150 * u, {rot: (i - 1) * 0.03, tint: job ? clubOf(ink) : COATS[i * 2]!}); g.restore()
       if (no) verdictMark(g, x + 50 * u, y - 20 * u, 34 * u, false, LOOK.stampRed)
       paper(g, x, y + 92 * u, 176 * u, 70 * u, {color: mix(LOOK.paper, LOOK.glowSoft, 0.15)})
       week(g, x, y + 76 * u, 32 * u, s.free[i]!, job ? job.night : null, LOOK.inkBlue, u)
@@ -60,9 +56,17 @@ export const yesScene = {
       paper(g, p.x * W, p.y * H, 170 * u, 120 * u, {rot: held ? 0.06 : (j.id - 1) * 0.04, lift: held ? 1 : 0})
       g.save(); g.translate(p.x * W, p.y * H)
       // what the job is, as a picture: the hall's key, a tape measure, the cashbook
-      if (j.id === 0) { g.strokeStyle = LOOK.brass; g.lineWidth = 6 * u; g.beginPath(); g.arc(-30 * u, -24 * u, 14 * u, 0, TAU); g.moveTo(-16 * u, -24 * u); g.lineTo(34 * u, -24 * u); g.moveTo(24 * u, -24 * u); g.lineTo(24 * u, -12 * u); g.stroke() }
-      else if (j.id === 1) { g.fillStyle = LOOK.glowDeep; disc(g, -20 * u, -24 * u, 20 * u, LOOK.glowDeep); g.fillStyle = LOOK.paper; g.fillRect(-4 * u, -30 * u, 50 * u, 12 * u); for (let k = 0; k < 6; k++) { g.fillStyle = LOOK.inkDark; g.fillRect(k * 8 * u, -30 * u, 2 * u, 6 * u) } }
-      else { g.fillStyle = LOOK.felt; rr(g, -34 * u, -44 * u, 68 * u, 40 * u, 4 * u); g.fill(); g.fillStyle = LOOK.paper; g.fillRect(-4 * u, -44 * u, 8 * u, 40 * u) }
+      g.translate(0, -28 * u); shade(g, 5, 3, 0.4)
+      if (j.id === 0) {
+        g.rotate(-0.12); const brass = lin(g, 0, -20 * u, 0, 20 * u, [[0, LOOK.brassHi], [0.5, LOOK.brass], [1, LOOK.brassDark]])
+        g.strokeStyle = brass; g.lineWidth = 8 * u; g.beginPath(); g.arc(-36 * u, 0, 15 * u, 0, TAU); g.stroke(); g.fillStyle = brass; rr(g, -20 * u, -4 * u, 74 * u, 8 * u, 3 * u); g.fill(); for (const [q, l] of [[32, 17], [44, 13]] as const) { rr(g, q * u, 0, 8 * u, l * u, 2 * u); g.fill() }
+      } else if (j.id === 1) {
+        g.fillStyle = LOOK.paper; rr(g, -4 * u, 8 * u, 66 * u, 12 * u, 1.5 * u); g.fill(); noShadow(g); g.fillStyle = LOOK.inkDark; for (let k = 0; k < 8; k++) g.fillRect((20 + k * 5) * u, 8 * u, 1.6 * u, (k % 2 ? 5 : 8) * u); g.fillStyle = LOOK.steel; g.fillRect(60 * u, 5 * u, 4 * u, 18 * u)
+        shade(g, 5, 3, 0.4); g.fillStyle = lin(g, 0, -24 * u, 0, 22 * u, [[0, LOOK.steelHi], [1, LOOK.steel]]); rr(g, -50 * u, -24 * u, 56 * u, 46 * u, 15 * u); g.fill(); noShadow(g); disc(g, -22 * u, -1 * u, 14 * u, clubOf(ink)); disc(g, -22 * u, -1 * u, 5 * u, LOOK.steelHi)
+      } else {
+        g.fillStyle = LOOK.paper; rr(g, -36 * u, -21 * u, 76 * u, 46 * u, 3 * u); g.fill(); g.fillStyle = lin(g, -40 * u, 0, 36 * u, 0, [[0, mix(clubOf(ink), LOOK.shadow, 0.5)], [0.14, clubOf(ink)], [1, mix(clubOf(ink), LOOK.shadow, 0.25)]]); rr(g, -40 * u, -25 * u, 76 * u, 46 * u, 4 * u); g.fill(); noShadow(g); g.fillStyle = LOOK.paper; rr(g, -14 * u, -14 * u, 36 * u, 18 * u, 2 * u); g.fill(); g.fillStyle = alpha(LOOK.inkDark, 0.6); g.fillRect(-9 * u, -9 * u, 26 * u, 2 * u); g.fillRect(-9 * u, -3 * u, 18 * u, 2 * u)
+      }
+      noShadow(g)
       g.restore()
       week(g, p.x * W, p.y * H + 10 * u, 28 * u, [], j.night, LOOK.inkBlue, u)
     }
@@ -73,17 +77,23 @@ export const yesScene = {
 
 export const deskScene = {
   aspect: 0.8,
-  draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number) {
+  draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx?: Fx) {
     const s = st as Desk, u = W / 640
-    // the window: the queue outside under the street lamp, through the glass and its brass grille
+    // at a gate, a kiosk or a bus the pile is a queue's: they wait in the light behind the brass rail. At home, in a class or an office it is only his table, and the room behind it (a queue of strangers stood in his kitchen until 26.12.2026)
+    if (['home', 'flat', 'school', 'office', 'hall', 'workshop', 'cafe'].includes(fx?.stage?.set ?? '')) place(g, W, H, fx, 0.4)
+    else {
+    // the window: the queue outside under the street lamp, through the glass and over its brass rail
     g.fillStyle = lin(g, 0, 0, 0, H * 0.22, [[0, LOOK.night], [1, mix(LOOK.night, LOOK.glowDeep, 0.25)]]); g.fillRect(0, 0, W, H * 0.22)
     const waiting = Math.max(0, Math.min(6, s.cards.length - s.at))
     for (let k = waiting - 1; k >= 0; k--) {
       const x = W * (0.5 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.17), sc = 1 - k * 0.07
       sprite(g, FACES[(s.at + k * 3) % 8]!, x, H * 0.225, {h: 236 * sc * u, tint: (s.at + k) % 2 ? clubOf(ink) : COATS[(s.at + k) % 6]!, alpha: 1 - k * 0.12})
     }
-    for (let k = 0; k <= 8; k++) { g.fillStyle = lin(g, 0, 0, 8 * u, 0, [[0, LOOK.brassDark], [1, LOOK.brassHi]]); g.fillRect(W * k / 8 - 3 * u, 0, 6 * u, H * 0.22) }
+// a brass rail on short posts along the sill: the bars that ran the whole height cut every face in two
+    const ry = H * 0.168; for (let k = 0; k <= 8; k++) { g.fillStyle = lin(g, W * k / 8 - 4 * u, 0, W * k / 8 + 4 * u, 0, [[0, LOOK.brassDark], [0.4, LOOK.brassHi], [1, LOOK.brassDark]]); g.fillRect(W * k / 8 - 4 * u, ry, 8 * u, H * 0.22 - ry) }
+    shade(g, 8, 4, 0.5); g.fillStyle = lin(g, 0, ry - 6 * u, 0, ry + 6 * u, [[0, LOOK.brassHi], [1, LOOK.brassDark]]); g.fillRect(-20, ry - 6 * u, W + 40, 12 * u); noShadow(g)
     g.fillStyle = alpha(LOOK.glass, 0.12); g.fillRect(0, 0, W, H * 0.22)
+    }
     // the counter
     wood(g, 0, H * 0.22, W, H * 0.78, {seed: 61, base: LOOK.wood})
     g.fillStyle = alpha(LOOK.glowSoft, 0.08); g.fillRect(0, H * 0.22, W, H * 0.78)
@@ -171,6 +181,8 @@ export const printScene = {
       g.fillStyle = clubOf(ink); for (let k = 0; k < 3; k++) g.fillRect(x0, y0 + (y1 - y0) * (0.1 + k * 0.3), x1 - x0, (y1 - y0) * 0.12)
       g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 40 * u : 100 * u; g[k ? 'lineTo' : 'moveTo'](W / 2 + Math.cos(a) * r, (y0 + y1) / 2 + Math.sin(a) * r) } g.closePath(); g.fillStyle = LOOK.inkDark; g.fill()
     }
+    // the stencil shows through the mesh before any ink: an empty frame did not say what is printed (26.12.2026)
+    g.save(); g.globalAlpha = 0.17; design(); g.restore()
     for (let r = 0; r < rows; r++) { g.save(); g.beginPath(); g.rect(x0, y0 + r * rh, x1 - x0, rh + 0.5); g.clip(); g.globalAlpha = Math.min(1, s.ink[r]!); design(); g.restore() }
     // the mesh over it, and the frame
     g.strokeStyle = alpha(LOOK.fabricShade, 0.18); g.lineWidth = 1

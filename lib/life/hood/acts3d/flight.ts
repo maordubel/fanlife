@@ -57,7 +57,7 @@ export type FlightS = Act3dState & {kind: 'flight'; v: FlightV; /** no sea withi
   kids: number; big: number; lions: number; papers: {v: number; lane: number; good: boolean; got: boolean}[]; picked: number
   /** the friend who knows these yards */ pal: number
   trips: number; near: number; wrong: number; auto: number; learnt: Record<Move | 'own', number>; barked: number; cutAt: number; front: boolean; call: ActCall | null; bark: Say | null}
-export type Prop = {k: 'dead-end' | 'basket' | 'bus' | 'bench' | 'car' | 'lorry' | 'table' | 'drum' | 'pier' | 'arches' | 'scarf' | 'paper' | 'bag' | 'megaphone' | 'room' | 'cape' | 'pole'; at: L3; yaw?: number; size?: number; lit?: boolean}
+export type Prop = {k: 'dead-end' | 'basket' | 'bus' | 'bench' | 'car' | 'lorry' | 'table' | 'drum' | 'pier' | 'arches' | 'scarf' | 'paper' | 'bag' | 'megaphone' | 'room' | 'cape' | 'pole' | 'envelope' | 'pita'; at: L3; yaw?: number; size?: number; lit?: boolean}
 export type FlightScene = {k: 'flight'; v: FlightV; d: number; seg: number; base: number; phase: 'run' | 'last' | 'end'; front: boolean
   things: readonly {id: number; k: ThingK; v: number; lanes: readonly number[]; hit: boolean; /** seconds since he passed it, or -1 */ gone: number; now: boolean}[]
   arch: {v: number; arms: readonly Arm[]; heard: number} | null; rings: readonly {u: number; v: number; r: number; k: number; rattle: boolean}[]
@@ -131,7 +131,7 @@ function start(o: {act: FlightS['act']; seed: number; level: number; v?: string;
 const call = (s: FlightS, key: string, good: boolean): void => { s.call = {key: `story.act3d.call.flight-${key}`, at: s.t, good} }
 /** who speaks at a moment of each story */
 const VOICE: Record<FlightV, Record<'go' | 'trip' | 'look' | 'last', string>> = {
-  yards: {go: 'mate', trip: 'big', look: 'big', last: 'neighbour'}, 'their-street': {go: 'boy:7', trip: 'big', look: 'big', last: 'boy:7'}, catch: {go: 'mate', trip: 'boy:8', look: 'mate', last: 'mate'}, market: {go: 'mate', trip: 'man:3', look: 'mate', last: 'mate'},
+  yards: {go: 'mate', trip: 'big', look: 'big', last: 'her'}, 'their-street': {go: 'boy:7', trip: 'big', look: 'big', last: 'boy:7'}, catch: {go: 'mate', trip: 'boy:8', look: 'mate', last: 'mate'}, market: {go: 'mate', trip: 'man:3', look: 'mate', last: 'mate'},
   bait: {go: 'guard:0', trip: 'guard:1', look: 'guard:2', last: 'guard:0'}, crowd: {go: 'man:0', trip: 'man:0', look: 'man:1', last: 'hero'}, sound: {go: 'hero', trip: 'hero', look: 'hero', last: 'guard:0'}, retell: {go: 'mate', trip: 'mate', look: 'boy:1', last: 'boy:1'},
 }
 const say = (s: FlightS, what: 'go' | 'trip' | 'look' | 'last'): void => { s.bark = {key: `${K}say.${s.v}.${what}`, who: VOICE[s.v][what], at: s.t} }
@@ -469,7 +469,7 @@ function hero(s: FlightS): ArenaActor {
   if (s.grab > 0) { pose.lean = -0.25; pose.mood = 'surprised'; pose.dive = 0.18 * Math.sin(s.t * 22) }
   if (s.hug) { pose.speed = 0; pose.lean = 0.06; pose.mood = s.hug.warm > 0.2 ? 'laugh' : 'surprised'; pose.dive = 0.16 * Math.sin(s.hug.shake * 2.4 + s.t * 9) * (s.hug.shake ? 1 : 0.3); if (s.hug.warm > 0.2) pose.celebrate = true }
   if (s.v === 'their-street' && on && s.turn < 1) { pose.gesture = 'lift'; pose.lookDown = 0.4 }
-  if (s.v === 'bait' && on && !air && !s.duck) { pose.speed = 0; pose.knees = true; pose.lookDown = 0.6; pose.lean = 0.3; pose.reachR = P(s.u + 0.18, s.base + 0.12, 0.42); pose.reachL = P(s.u - 0.14, s.base + 0.1, 0.44) }
+  if (s.v === 'bait' && on && !air && !s.duck) { pose.speed = 0; pose.knees = true; pose.lookDown = 0.6; pose.lean = 0.42; pose.reachR = P(s.u + 0.1, s.base + 0.34, 0.4); pose.reachL = P(s.u - 0.06, s.base + 0.32, 0.42) }
   if (s.v === 'sound' && s.listen > 0.3) { pose.speed = 0; pose.lean = 0.05; pose.panting = true; pose.gesture = null; pose.reachR = P(s.u + 0.16, 1.62, 0.02); pose.mood = 'neutral' }
   if (s.phase === 'last' && s.v === 'their-street' && s.pt > 5.4) { pose.effort = 0.1; pose.lean = 0; pose.mood = 'neutral'; if (s.big > 0) pose.gesture = 'lift' }
   return A(P(s.u, y, 0), s.v === 'bait' && on ? -0.35 : 0, pose)
@@ -501,7 +501,7 @@ function cast(s: FlightS): Cast[] {
   if (hunted(s.v)) { const all = pack(s); if (s.v !== 'yards') return all; const j = theirHop(s, 3.2), up = s.things.find(x => Math.abs(x.v - s.d - 3.2) < 0.9); return [C('mate', P(s.pal, up?.need === 'up' ? 0.7 : j.y, 3.2), 0.25 * Math.sin(s.t * 0.8), {speed: s.speed, effort: 0.7, lean: 0.12, mood: 'laugh', crouch: up?.need === 'down' ? 1 : up?.need === 'up' ? 0.4 : 0}), ...all] }
   if (after(s.v)) {
     const who = s.v === 'catch' ? (s.prey.hand ? 'boy:5' : 'boy:8') : 'man:3', other = s.v === 'catch' ? (s.prey.hand ? 'boy:8' : 'boy:5') : null, v = s.gap + 0.8, run: ArenaPose = {speed: s.speed + 0.3, effort: 0.8, lean: 0.16}, gone = s.phase === 'last', out: Cast[] = []
-    if (!gone) out.push(C(who, P(s.prey.u, s.base, v), 0.35 * Math.sin(s.t * 1.1), {...run, mood: s.gap < 3 ? 'worried' : 'laugh', ...(s.v === 'catch' ? {reachR: P(s.prey.u + 0.24, s.base + 1.75, v + 0.1), grip: 1} : {reachL: P(s.prey.u - 0.3, s.base + 0.72, v), grip: 1})}))
+    if (!gone) out.push(C(who, P(s.prey.u, s.base, v), 0.35 * Math.sin(s.t * 1.1), {...run, mood: s.gap < 3 ? 'worried' : 'laugh', ...(s.v === 'catch' ? {reachR: P(s.prey.u + 0.24, s.base + 1.56, v + 0.1), grip: 1} : {reachL: P(s.prey.u - 0.3, s.base + 0.72, v), grip: 1})}))
     if (!gone && other) out.push(C(other, P(clamp(-s.prey.u * 0.9 + 0.5, -2, 2), s.base, v + 1.3), 0.3, {...run, mood: 'laugh', gesture: 'wave'}))
     for (const w of [0, 1] as const) { const f = friendAt(s, w), on = s.t - s.sent[w] < 3.4; out.push(C(w ? 'boy:1' : 'mate', {...f, y: s.base, v: gone ? 3 + w : f.v}, 0, {...run, mood: 'smile', gesture: on ? 'wave' : null})) }
     return out
@@ -515,8 +515,10 @@ function cast(s: FlightS): Cast[] {
 }
 /** the four who walk with him down their last street */
 const walker = (i: number, pt: number): L3 => { const [u, v] = ([[-0.95, -0.7], [1, -0.35], [-1.35, -2], [1.25, -1.9]] as const)[i]!, k = 1 - clamp((pt - 5.2) / 1.2); return P(u, 0, v - 3 * k) }
+/** how many of the class are at his feet when it ends: the number on the card is the number in the picture (the bell leaves him one) */
+export const classOf = (s: Pick<FlightS, 'out' | 'kids'>): number => (s.out === 'bell' ? 1 : Math.round(s.kids))
 /** the friend on the next table, who was there; the rest of them are the class (drawn by the picture) */
-const room = (s: FlightS): Cast[] => [C('mate', P(-1.35, 0, 0.35), -0.9, {speed: 0, mood: s.big > 0.8 ? 'surprised' : 'laugh', gesture: s.t - (s.bark?.at ?? -9) < 1.4 && s.bark?.who === 'mate' ? 'point' : null}), C('boy:1', P(1.35, 0, 0.55), 0.9, {speed: 0, mood: 'laugh', joy: s.kids / 16, celebrate: s.big > 1.2})]
+const room = (s: FlightS): Cast[] => [/* (near enough to be a boy at the edge of the glass: at 1.35 he was an arm without one, 26.12.2026) */ C('mate', P(-1.0, 0, 0.35), -0.9, {speed: 0, mood: s.big > 0.8 ? 'surprised' : 'laugh'}), C('boy:1', P(1.0, 0, 0.55), 0.9, {speed: 0, mood: 'laugh', joy: s.kids / 16, celebrate: s.big > 1.2})]
 
 /* ─── before the end, and the ends: every one a picture of its own ─── */
 
@@ -528,7 +530,7 @@ function lastHero(s: FlightS): ArenaActor {
 }
 function lastCast(s: FlightS): Cast[] {
   const k = clamp(s.pt / 3.2)
-  if (s.v === 'yards') return [C('mate', P(0.85, 0, 0.35), s.pt > 1.9 ? HOME : 0, {speed: 0, panting: true, mood: 'worried'}), C('neighbour', P(-2.25, 2.86, 2.05), 2.3, {speed: 0, mood: 'smile', lookDown: 0.5, lean: 0.25, reachR: P(-1.75, 3.5, 1.7), grip: 1}), ...PACK.yards!.map((w, i) => C(w, P([-0.55, 0.75, 1.75][i]!, 0, -5.4 + 2 * k - i * 0.5), 0, {speed: k < 1 ? 1.4 : 0, panting: i > 0, mood: 'neutral'}))]
+  if (s.v === 'yards') return [C('mate', P(0.85, 0, 0.35), s.pt > 1.9 ? HOME : 0, {speed: 0, panting: true, mood: 'worried'}), C('her', P(-1.52, 2.86, 1.82), -2.45, {speed: 0, mood: 'smile', lookDown: 0.5, lean: 0.24, reachR: P(-1.2, 3.84, 1.4), reachL: P(-1.2, 4.04, 1.4), grip: 1}), ...PACK.yards!.map((w, i) => C(w, P([-0.55, 0.75, 1.75][i]!, 0, -5.4 + 2 * k - i * 0.5), 0, {speed: k < 1 ? 1.4 : 0, panting: i > 0, mood: 'neutral'}))]
   if (s.v === 'bait') return PACK.bait!.slice(0, s.men).map((w, i) => C(w, P([-0.7, 0.8, 1.7][i]!, 0, -6.6 + 2.4 * k - i * 0.6), 0, {speed: k < 1 ? 1.5 : 0, panting: true, mood: 'neutral'}))
   if (s.v === 'crowd') return [C('mate', P(1.3, 0, 5.2 + s.pt * 0.6), 0, {speed: 1.2, dive: 0.15 * Math.abs(Math.sin(s.t * 3.1)), mood: 'neutral'}), C('man:0', P(-1.5, 0, 1.6), HOME - 0.6, {speed: 0, mood: 'laugh', celebrate: true})]
   if (s.v === 'sound') return [C('guard:0', P(0, 0, 2.5), HOME, {speed: 0, mood: 'neutral', reachR: P(0.18, 1.02, 1.9)})]
@@ -543,7 +545,7 @@ function endOf(s: FlightS): End {
     // out of the washing on the other side, in somebody's sheet
     case 'sheet': return {hero: A(P(0, 0, 2.4 * (1 - e)), HOME, {speed: 3.6 * (1 - e) + 0.4, mood: 'laugh', joy: 1, celebrate: k > 0.45}), cast: [boy(0.95, 0.5 + 2.8 * (1 - e), HOME, {speed: 3.6 * (1 - e), mood: 'laugh', gesture: k > 0.5 ? 'point' : null})], cam: [0.5, 1.25, -4.4 + 0.4 * k, 0.25, 0.85, 0.4, 44], props: [{k: 'cape', at: P(0, 0, 2.4 * (1 - e))}]}
     // up in her basket, over their heads
-    case 'basket': { const y = 0.35 + 2 * e; return {hero: A(P(-1.35, y, 1.5), 2.5, {speed: 0, crouch: 0.85, mood: k > 0.5 ? 'laugh' : 'surprised', reachR: P(-1.2, y + 1.25, 1.42), reachL: P(-1.5, y + 1.25, 1.42), grip: 1}), cast: [C('neighbour', P(-2.25, 2.86, 2.05), 2.3, {speed: 0, mood: 'laugh', lookDown: 0.4, lean: 0.3 - 0.2 * e, reachR: P(-1.75, 3.6, 1.75), reachL: P(-1.7, 3.4, 1.7), grip: 1}), ...big3(i => P([-0.2, 0.75, 1.45][i]!, 0, -0.1 - i * 0.35), 0.6, {speed: 0, mood: 'surprised', lookDown: -0.45})], cam: late ? [-0.2, 1.7, -1.9, -1.55, 2.6, 1.7, 46] : [1.7, 1.15, -2.8, -0.9, 1.7, 1.4, 58], props: [{k: 'dead-end', at: P(0, 0, 2.7)}, {k: 'basket', at: P(-1.35, y, 1.5)}]} }
+    case 'basket': { const y = 0.35 + 2 * e; return {hero: A(P(-1.35, y + 0.04, 1.5), 2.5, {speed: 0, knees: true, mood: k > 0.5 ? 'laugh' : 'surprised', reachR: P(-1.35 - 0.27, y + 0.84, 1.5), reachL: P(-1.35 + 0.27, y + 0.84, 1.5), grip: 1}), cast: [C('her', P(-1.66, 2.86, 1.9), -2.45, {speed: 0, mood: 'laugh', lookDown: 0.4, lean: 0.24 - 0.14 * e, reachR: P(-1.35, 3.84, 1.5), reachL: P(-1.35, 4.04, 1.5), grip: 1}), ...big3(i => P([-0.2, 0.75, 1.45][i]!, 0, -0.1 - i * 0.35), 0.6, {speed: 0, mood: 'surprised', lookDown: -0.45})], cam: late ? [-0.2, 1.7, -1.9, -1.55, 2.6, 1.7, 46] : [1.7, 1.15, -2.8, -0.9, 1.7, 1.4, 58], props: [{k: 'dead-end', at: P(0, 0, 2.7)}, {k: 'basket', at: P(-1.35, y, 1.5)}]} }
     // he turned round, and somebody stood beside him with a shaking knee
     case 'stood': return {hero: A(P(0, 0, 0.9), HOME, {speed: 0, mood: 'neutral', panting: t < 1.4, lean: -0.02}), cast: [boy(0.72, 1, HOME, {speed: 0, mood: 'worried', crouch: 0.06 + 0.05 * Math.sin(s.t * 26)}), ...big3(i => P([-0.35, 0.9, -1.35][i]!, 0, -1.6 - i * 0.35 - 0.5 * e), 0, {speed: 0, mood: k > 0.6 ? 'surprised' : 'neutral', lookDown: 0.1})], cam: [-1.25, 1.35, 2.35, 0.35, 0.95, -0.9, 60], props: [{k: 'dead-end', at: P(0, 0, 2.7)}]}
     // the scarf between two hands, and the sound it makes
@@ -557,14 +559,14 @@ function endOf(s: FlightS): End {
     // a seam gives, and he is on the pavement; a hand puts him back on his feet
     case 'seam': return {hero: A(P(-0.35, 0, 0), -1.2, {speed: 0, crouch: 1 - 0.95 * e, knees: e < 0.4, mood: 'worried', lookDown: 0.4 * (1 - e), reachR: P(0.1, 0.95, 0.05)}), cast: [C('big', P(0.5, 0, 0.12), 1.3, {speed: 0, lean: 0.4 * (1 - e), mood: 'neutral', reachR: P(0.08, 0.95, 0.05), grip: 1}), ...['boy:7', 'boy:9'].map((w, i) => C(w, P(1.3 + i * 0.5, 0, 0.9 + i * 0.4), 1.9, {speed: 0, mood: 'neutral'}))], cam: [-1.2, 1.05, -2.9, 0.1, 0.8, 0.1, 50]}
 
-    case 'whole': return {hero: A(P(-0.3, 0, 0), HOME, {speed: 0, mood: 'laugh', joy: 1, reachR: P(-0.32, 1.12, -0.3), reachL: P(0.05, 1.12, -0.3), grip: 1, lookDown: k < 0.6 ? 0.35 : 0}), cast: [boy(0.4, 0.05, HOME + 0.3, {speed: 0, mood: 'laugh', gesture: 'point'}), C('boy:1', P(-1.05, 0, 0.35), HOME - 0.4, {speed: 0, mood: 'smile', lean: 0.15})], cam: [0.35, 1.2, -2.7 + 0.3 * k, 0, 1.02, 0, 46], props: [{k: 'paper', at: P(-0.13, 1.12, -0.32), size: 1.2}]}
+    case 'whole': return {hero: A(P(-0.3, 0, 0), HOME, {speed: 0, mood: 'laugh', joy: 1, reachR: P(-0.5, 0.92, -0.3), reachL: P(-0.1, 0.92, -0.3), grip: 1, lookDown: k < 0.6 ? 0.35 : 0}), cast: [boy(0.4, 0.05, HOME + 0.3, {speed: 0, mood: 'laugh', gesture: 'point'}), C('boy:1', P(-1.05, 0, 0.35), HOME - 0.4, {speed: 0, mood: 'smile', lean: 0.15})], cam: [0.35, 1.2, -2.7 + 0.3 * k, 0, 1.02, 0, 46], props: [{k: 'paper', at: P(-0.3, 0.93, -0.33), size: 0.62}]}
     // the page is his, and he has no head in it
-    case 'headless': return {hero: A(P(-0.25, 0, 0), HOME - 0.2, {speed: 0, mood: k > 0.5 ? 'laugh' : 'surprised', reachR: P(-0.35, 1.1, -0.28), reachL: P(-0.05, 1.1, -0.28), grip: 1, lookDown: 0.4 * (1 - k)}), cast: [boy(0.55, 0.1, HOME + 0.5, {speed: 0, mood: 'laugh', lean: 0.35, lookDown: 0.3})], cam: [-0.5, 1.2, -2.5, 0.05, 1, 0, 46], props: [{k: 'paper', at: P(-0.2, 1.1, -0.3), size: 0.8}]}
+    case 'headless': return {hero: A(P(-0.25, 0, 0), HOME - 0.2, {speed: 0, mood: k > 0.5 ? 'laugh' : 'surprised', reachR: P(-0.41, 0.92, -0.28), reachL: P(-0.09, 0.92, -0.28), grip: 1, lookDown: 0.4 * (1 - k)}), cast: [boy(0.55, 0.1, HOME + 0.5, {speed: 0, mood: 'laugh', lean: 0.35, lookDown: 0.3})], cam: [-0.5, 1.2, -2.5, 0.05, 1, 0, 46], props: [{k: 'paper', at: P(-0.25, 0.93, -0.31), size: 0.5}]}
     // the big one is at the gate with the picture in his hand, and he let him look
-    case 'seen': return {hero: A(P(-0.55, 0, -0.2), -0.25, {speed: 0, mood: 'neutral', panting: t < 1.2}), cast: [C('big', P(0.35, 0, 1.15), HOME + 0.45, {speed: 0, mood: k > 0.55 ? 'surprised' : 'neutral', lookDown: k > 0.55 ? 0 : 0.55, reachR: P(0.2, 1.15, 0.85), reachL: P(0.42, 1.15, 0.82), grip: 1})], cam: [-1.35, 1.35, -2.5, 0.05, 1.05, 0.5, 50], props: [{k: 'arches', at: P(0, 0, 3.4)}, {k: 'paper', at: P(0.32, 1.16, 0.82), size: 0.9}]}
+    case 'seen': return {hero: A(P(-0.55, 0, -0.2), -0.25, {speed: 0, mood: 'neutral', panting: t < 1.2}), cast: [C('big', P(0.35, 0, 1.15), HOME + 0.45, {speed: 0, mood: k > 0.55 ? 'surprised' : 'neutral', lookDown: k > 0.55 ? 0 : 0.55, reachR: P(0.14, 1.12, 0.82), reachL: P(0.5, 1.12, 0.82), grip: 1})], cam: [-1.35, 1.35, -2.5, 0.05, 1.05, 0.5, 50], props: [{k: 'arches', at: P(0, 0, 3.4)}, {k: 'paper', at: P(0.32, 1.13, 0.79), size: 0.58}]}
     case 'bench': return {hero: A(P(-0.42, 0, 0.6), HOME, {speed: 0, sit: true, mood: 'worried', lookDown: 0.45 - 0.45 * e}), cast: [C('big', P(0.42, 0, 0.6), HOME + (k > 0.55 ? 0.6 : 0), {speed: 0, sit: true, mood: 'neutral', lookDown: 0.4 - 0.4 * e})], cam: [0, 1.05, -2.6 + 0.3 * k, 0, 0.8, 0.6, 46], props: [{k: 'arches', at: P(0, 0, 1.6), lit: true}, {k: 'bench', at: P(0, 0, 0.62)}]}
 
-    case 'money': case 'part': { const all = s.out === 'money'; return {hero: A(P(-0.25, 0, 0), HOME, {speed: 0, mood: all ? 'laugh' : 'smile', panting: true, reachR: P(-0.3, 1.2, -0.32), reachL: P(-0.02, 1.2, -0.32), grip: 1, lookDown: all && k > 0.5 ? 0 : 0.35}), cast: [boy(0.55, 0.1, HOME + 0.45, {speed: 0, mood: all ? 'laugh' : 'warm', celebrate: all && k > 0.45, lean: 0.1}), C('boy:1', P(-1.1, 0, 0.55), HOME - 0.5, {speed: 0, crouch: 0.9, lookDown: 0.6, mood: 'neutral', reachR: P(-1, 0.1, 0.2)})], cam: [0.4, 1.35, -2.9, 0, 1.05, 0, 48], props: [{k: 'paper', at: P(-0.16, 1.2, -0.34), size: all ? 0.6 : 0.42}, {k: 'bag', at: P(0.95, 0.2, 0.9), yaw: 0.6}]} }
+    case 'money': case 'part': { const all = s.out === 'money'; return {hero: A(P(-0.25, 0, 0), HOME, {speed: 0, mood: all ? 'laugh' : 'smile', panting: true, reachR: P(-0.39, 0.98, -0.3), reachL: P(-0.1, 0.98, -0.3), grip: 1, lookDown: all && k > 0.5 ? 0 : 0.35}), cast: [boy(0.55, 0.1, HOME + 0.45, {speed: 0, mood: all ? 'laugh' : 'warm', celebrate: all && k > 0.45, lean: 0.1}), C('boy:1', P(-1.1, 0, 0.55), HOME - 0.5, {speed: 0, crouch: 0.9, lookDown: 0.6, mood: 'neutral', reachR: P(-1, 0.1, 0.2)})], cam: [0.4, 1.35, -2.9, 0, 1.05, 0, 48], props: [{k: 'envelope', at: P(-0.25, 0.98, -0.33)}, {k: 'bag', at: P(0.95, 0.2, 0.9), yaw: 0.6}]} }
     // both ends of the alley closed, and nobody lays a hand on anybody
     case 'closed': return {hero: A(P(-0.35, 0, 0.1), -0.1, {speed: 0, mood: 'neutral', panting: t < 1.2, reachR: k > 0.45 ? P(-0.1, 0.95, 0.75) : null, grip: k > 0.6 ? 1 : 0}), cast: [C('man:3', P(0.1, 0, 1.6), HOME, {speed: 0, mood: 'worried', panting: true, reachR: P(0, 0.95 - 0.2 * (1 - e), 1.0), grip: 1, lookDown: 0.3}), boy(0.95, 0.2, 0.35, {speed: 0, mood: 'neutral'}), C('boy:1', P(-1.45, 0, 0.55), -0.6, {speed: 0, mood: 'neutral'}), C('boy:5', P(1.75, 0, 0.85), 0.9, {speed: 0, mood: 'neutral'})], cam: [-1.2, 1.75, -2.9, 0.1, 1, 0.9, 54], props: [{k: 'dead-end', at: P(0, 0, 2.7)}, {k: 'bag', at: P(0, 0.86 - 0.2 * (1 - e), 0.98)}]}
     // the coach left at the time it said; a lorry of melons was going the same way
@@ -583,25 +585,28 @@ function endOf(s: FlightS): End {
     // nobody is following him. They went back to where they were
     case 'turned-back': return {hero: A(P(-0.2, 0, 0), HOME, {speed: 0, panting: true, mood: 'worried'}), cast: PACK.bait!.map((w, i) => C(w, P([-0.5, 0.6, 1.4][i]!, 0, -6 - i * 0.6 - 3.4 * k), HOME, {speed: 1.4, mood: 'neutral'})), cam: [0.75, 1.75, 2.7, 0.1, 1.2, -4, 50]}
 
-    case 'limp': return {hero: A(P(-0.45, 0, -0.2 + 1.2 * k), 0, {speed: 1.1, mood: 'surprised'}), cast: [C('mate', P(0.25, 0, 2.2 + 1.4 * k), 0, {speed: 1.1, dive: 0.14 * Math.abs(Math.sin(s.t * 3.1)), mood: 'neutral'})], cam: [-1.3, 1.6, -3.1 + 0.6 * k, 0.1, 1.2, 2.4, 50], props: [{k: 'arches', at: P(0, 0, 3.6), lit: true}]}
+    case 'limp': { /* he stops, he turns round, and the two of them are in it with their faces: it ended on two backs (review, 26.12.2026) */ const come = clamp(k / 0.32), him = clamp(k / 0.2), met = 1 - (1 - clamp((k - 0.3) / 0.16)) ** 2, round = 1 - (1 - clamp((k - 0.2) / 0.18)) ** 2
+      return {hero: A(P(-0.44 + 0.02 * come, 0, -0.7 + 1.6 * come), lerp(0, -2.35, met), {speed: come < 1 ? 1.4 : 0, mood: k < 0.4 ? 'surprised' : 'warm', panting: k < 0.55}), cast: [C('mate', P(0.42, 0, 0.75 + 0.4 * him), lerp(0, 2.75, round), {speed: him < 1 ? 1.1 : 0, dive: him < 1 ? 0.14 * Math.abs(Math.sin(s.t * 3.1)) : 0, mood: k > 0.55 ? 'laugh' : 'neutral'})], cam: [-0.12, 1.45, -2.5 + 0.15 * k, 0, 1.12, 1, 50], props: [{k: 'arches', at: P(0, 0, 3.6), lit: true}]} }
     // the loudest night there is, and he is on a bench by himself with his supper
-    case 'pita': return {hero: A(P(-0.45, 0, 0.6 + 0.6 * (1 - e)), HOME, {speed: 0, sit: e > 0.75, mood: 'warm', panting: t < 1}), cast: [C('big', P(0.42, 0, 0.6), HOME + 0.25, {speed: 0, sit: true, mood: 'neutral', reachR: P(0.3, k > 0.6 ? 1 : 1.18, 0.22), lookDown: 0.2})], cam: [-0.3, 1.15, -2.8, 0, 0.85, 0.6, 46], props: [{k: 'bench', at: P(0, 0, 0.62)}, {k: 'paper', at: P(0.3, k > 0.6 ? 1 : 1.18, 0.2), size: 0.35}]}
+    case 'pita': return {hero: A(P(-0.45, 0, 0.6 + 0.6 * (1 - e)), HOME, {speed: 0, sit: e > 0.75, mood: 'warm', panting: t < 1, ...(e > 0.97 ? {reachL: P(-0.3, 0.98, 0.24), grip: 0.55} : {})}), cast: [C('big', P(0.42, 0, 0.6), HOME + 0.25, {speed: 0, sit: true, mood: k > 0.6 ? 'smile' : 'neutral', reachR: P(0.3, k > 0.6 ? 0.98 : 1.1, 0.24), grip: 0.55, lookDown: k > 0.6 ? 0.05 : 0.2})], cam: [-0.3, 1.15, -2.8, 0, 0.85, 0.6, 46], props: [{k: 'bench', at: P(0, 0, 0.62)}, /* half a pita each: it was a newspaper held over his mouth (26.12.2026) */ {k: 'pita', at: P(0.3, k > 0.6 ? 1.02 : 1.14, 0.2)}, ...(e > 0.97 ? [{k: 'pita' as const, at: P(-0.3, 1.02, 0.2)}] : [])]}
     case 'megaphone': return {hero: A(P(0, 1.42, 0.6), HOME, {speed: 0, mood: 'proud', joy: 1, reachR: P(0.05, 2.98, 0.28), grip: 1, celebrate: false, reachL: P(-0.5, 3.1, 0.35)}), cast: [C('man:0', P(-1.35, 0, -0.5), 0.2, {speed: 0, mood: 'laugh', celebrate: true}), C('man:1', P(1.4, 0, -0.3), -0.2, {speed: 0, mood: 'laugh', celebrate: true})], cam: [0.6, 1.35, -4.4, 0, 2, 0.6, 56], props: [{k: 'car', at: P(0, 0, 0.6), yaw: Math.PI / 2}, {k: 'megaphone', at: P(0.04, 3, 0.2)}]}
 
-    case 'told': case 'bought': case 'swapped': { const told = s.out === 'told', give = told ? k : s.out === 'swapped' ? 1 - k : 0; return {hero: A(P(0, 0, 0.55), 0, {speed: 0, sit: s.out === 'bought', mood: told ? 'neutral' : 'warm', reachR: P(0.16, 0.98, 1), reachL: P(-0.16, 0.98, 1)}), cast: [C('guard:0', P(0.1, 0, 2.35), HOME, {speed: 0, sit: s.out === 'bought', mood: k > 0.5 ? 'warm' : 'neutral', lookDown: 0.35, reachR: P(-0.12, 1, 1.85 - 0.25 * give), reachL: P(0.3, 1, 1.85 - 0.25 * give)})], cam: [1.35, 1.6, -1.15, 0.05, 1.05, 1.5, 54], props: [{k: 'table', at: P(0, 0, 1.45)}, {k: 'drum', at: P(0.05, 1.08, 1.6 - 0.3 * give)}, ...(s.out === 'swapped' ? [{k: 'drum' as const, at: P(0.55, 1.08, 1.25 + 0.4 * k)}] : [])]} }
+    case 'told': case 'bought': case 'swapped': { const told = s.out === 'told', give = told ? k : s.out === 'swapped' ? 1 - k : 0; return {hero: A(P(0, 0, 0.55), 0, {speed: 0, sit: s.out === 'bought', mood: told ? 'neutral' : 'warm', reachR: P(0.16, 0.98, 1), reachL: P(-0.16, 0.98, 1)}), cast: [C('guard:0', P(0.1, 0, 2.35), HOME, {speed: 0, sit: s.out === 'bought', mood: k > 0.5 ? 'warm' : 'neutral', lookDown: 0.35, reachR: P(-0.12, 1, 1.85 - 0.25 * give), reachL: P(0.3, 1, 1.85 - 0.25 * give)})], cam: /* over his shoulder, and the man across the table looks at us: he was out of the picture (26.12.2026) */ [0.75, 1.6, -1.3, -0.13, 1.05, 1.5, 56], props: [{k: 'table', at: P(0, 0, 1.45)}, {k: 'drum', at: P(0.05, 1.08, 1.6 - 0.3 * give)}, ...(s.out === 'swapped' ? [{k: 'drum' as const, at: P(0.55, 1.08, 1.25 + 0.4 * k)}] : [])]} }
     // the right size, the right skin, and nothing rattles in it
     case 'decoy': return {hero: A(P(-0.45, 0, 0.6), -0.3, {speed: 0, mood: 'worried', lookDown: 0.4, reachR: P(-0.12, 1.12, 1.25)}), cast: [boy(0.7, 0.75, 0.5, {speed: 0, mood: 'warm', lookDown: 0.35, lean: 0.15})], cam: [1.2, 1.55, 3.6, 0, 1, 0.9, 48], props: [{k: 'table', at: P(0, 0, 1.45)}, {k: 'drum', at: P(0, 1.08, 1.45)}]}
 
-    case 'mate': return {hero: A(P(0, 0, 0), 0.9, {speed: 0, mood: 'warm', lean: 0.03}), cast: [boy(-1.35, 0.35, 0, {speed: 0, mood: 'laugh', joy: 1, reachR: P(-0.95, 1.5, 0.7), reachL: P(-1.75, 1.5, 0.7)}), C('boy:1', P(1.35, 0, 0.55), 0.8, {speed: 0, mood: 'laugh'})], cam: [0.9, 1.45, -3.1, -0.7, 1, 0.8, 54]}
-    case 'bell': return {hero: A(P(0, 0, 0), 0, {speed: 0, mood: 'worried', lookDown: 0.35 * k}), cast: [boy(-1.35, 0.35, -1.1, {speed: 0, mood: 'warm'})], cam: [0.9, 1.7, -3.6 - 0.5 * k, -0.2, 0.9, 0.8, 52]}
-    case 'lion': return {hero: A(P(0, 0, 0), 0, {speed: 0, mood: 'laugh', joy: 1, celebrate: true, lean: -0.05}), cast: room(s).map(c => ({...c, pose: {speed: 0, mood: c.who === 'mate' ? 'surprised' as const : 'laugh' as const, celebrate: c.who !== 'mate'}})), cam: [-0.5, 1.55, -3.5, 0, 1, 1, 56]}
-    default: return {hero: A(P(0, 0, 0), 0, {speed: 0, mood: 'proud'}), cast: s.v === 'retell' ? room(s).map(c => ({...c, pose: {speed: 0, mood: 'warm' as const}})) : [], cam: [0.7, 1.4, -3.1 + 0.3 * k, -0.1, 0.95, 0.8, 52]}
+    case 'mate': return {hero: A(P(-0.0, 0, 0), 1.9, {speed: 0, mood: 'warm', lean: 0.03}), cast: [boy(-1.2, 0.35, -2.7, {speed: 0, mood: 'laugh', joy: 1, reachR: P(-1.6, 1.45, 0), reachL: P(-0.85, 1.45, 0)}), C('boy:1', P(1.35, 0, 0.55), 0.8, {speed: 0, mood: 'laugh'})], cam: [0.3, 1.45, -3.4, -0.6, 1, 0.3, 54]}
+    case 'bell': return {hero: A(P(0, 0, 0), 1.95 * clamp((k - 0.3) / 0.25), {speed: 0, mood: k > 0.55 ? 'smile' : 'worried', lookDown: 0.3 * (1 - k)}), cast: [boy(-1.15, 0.35, -1.75, {speed: 0, mood: 'warm'})], cam: [0.3, 1.6, -3.7 - 0.4 * k, -0.55, 0.95, 0.4, 52]}
+    /* he turns round to us, and they are all behind him: it was his back (26.12.2026) */ case 'lion': return {hero: A(P(0, 0, 0), about(k), {speed: 0, mood: 'laugh', joy: 1, celebrate: true, lean: -0.05}), cast: room(s).map(c => ({...c, pose: {speed: 0, mood: c.who === 'mate' ? 'surprised' as const : 'laugh' as const, celebrate: c.who !== 'mate'}})), cam: [-0.5, 1.55, -3.5, 0, 1, 1, 56]}
+    default: return {hero: A(P(0, 0, 0), about(k), {speed: 0, mood: k > 0.4 ? 'smile' : 'proud'}), cast: s.v === 'retell' ? room(s).map(c => ({...c, pose: {speed: 0, mood: 'warm' as const}})) : [], cam: s.v === 'retell' ? /* him, and the boy on the table who heard it */ [0.9, 1.5, -4.2, -0.5, 1, 0.6, 52] : [0.7, 1.4, -3.1 + 0.3 * k, -0.1, 0.95, 0.8, 52]}
   }
 }
+/** from the ones he told it to, round to whoever looks */
+const about = (k: number): number => { const q = clamp((k - 0.25) / 0.2); return (HOME - 0.3) * q * q * (3 - 2 * q) }
 /** an end he did not choose; and who has the last word in each */
 const LOST = new Set<Out>(['half-scarf', 'seam', 'bench', 'melons', 'pledge', 'turned-back', 'decoy', 'bell'])
 const HALF = new Set<Out>(['headless', 'seen', 'part', 'pita'])
-const SAYS: Record<Out, string> = {sheet: 'mate', basket: 'neighbour', stood: 'big', 'half-scarf': 'big', step: 'boy:7', silent: 'boy:7', 'right-way': 'big', seam: 'big', whole: 'mate', headless: 'mate', seen: 'big', bench: 'big', money: 'mate', part: 'mate', closed: 'man:3', melons: 'mate',
+const SAYS: Record<Out, string> = {sheet: 'mate', basket: 'her', stood: 'big', 'half-scarf': 'big', step: 'boy:7', silent: 'boy:7', 'right-way': 'big', seam: 'big', whole: 'mate', headless: 'mate', seen: 'big', bench: 'big', money: 'mate', part: 'mate', closed: 'man:3', melons: 'mate',
   sea: 'guard:1', home: 'elder', doors: 'elder', 'ten-steps': 'guard:0', pledge: 'guard:0', 'turned-back': 'hero', limp: 'hero', pita: 'big', megaphone: 'man:0', told: 'guard:0', bought: 'guard:0', swapped: 'guard:0', decoy: 'mate', exact: 'boy:1', lion: 'boy:1', mate: 'mate', bell: 'mate'}
 
 /* ─── the lens ─── */
@@ -645,7 +650,7 @@ function entry(s: FlightS): FilmShot[] {
 }
 /** after the last touch: a little nearer to whoever is in it when it went well; when it did not, slowly away from them */
 function exit(s: FlightS, _hero: L3, good: boolean): FilmShot[] {
-  const c = endOf(s).cam, a = [...c] as number[], far = Math.hypot(c[0] - c[3], c[1] - c[4], c[2] - c[5]), k = good ? Math.min(0.2, Math.max(0, 1 - 1.4 / far)) : -0.22
+  const c = endOf(s).cam, a = [...c] as number[], far = Math.hypot(c[0] - c[3], c[1] - c[4], c[2] - c[5]), k = good ? (s.v === 'sound' ? /* the man across the table is the one who answers: nearer, he was out of it */ -0.04 : s.v === 'retell' ? /* the boy on the table is in it with him: nearer, he went to the edge */ 0.03 : Math.min(0.2, Math.max(0, 1 - 1.4 / far))) : -0.22
   const b = [lerp(c[0], c[3], k), Math.max(0.5, lerp(c[1], c[4], k) + (good ? 0.12 : 0.3)), lerp(c[2], c[5], k), c[3], c[4] + (good ? 0.06 : 0), c[5], c[6] * (good ? 0.94 : 1.04)]
   return [shot(good ? 4.5 : 6, a, b)]
 }
@@ -667,7 +672,7 @@ function scene(s: FlightS): FlightScene {
     rings: s.fork ? s.rings.map(r => ({u: laneU(s, r.lane), v: s.fork!.v - s.d - 0.6, r: 0.5 + 2.6 * (s.t - r.t), k: (1 - (s.t - r.t) / 1.3) * (0.4 + 0.6 * s.listen), rattle: r.rattle && s.listen > 0.35})) : [],
     sheet: s.sheet, thrown: s.t - s.thrown, turn: s.turn, lace: s.lace > 0, prey: after(s.v) && s.phase === 'run' ? P(s.prey.u, s.base, s.gap + 0.8) : null,
     papers: s.phase === 'last' && after(s.v) ? s.papers.filter(p => !p.got && p.v > s.d - 3).map((p, i) => ({at: P(laneU(s, p.lane), 0.12 + Math.max(0, 1.7 - s.pt * (0.7 + 0.1 * (i % 4))) + 0.05 * Math.sin(s.t * 3 + i), p.v - s.d), good: p.good, roll: s.t * 1.3 + i})) : [],
-    props, kids: s.out === 'bell' ? 1 : s.kids, joy: s.v === 'retell' ? clamp(s.big / 1.2 + (s.stumble > 0 ? 0.4 : 0.15)) : s.v === 'crowd' ? 1 : 0, lion: s.out === 'lion' ? 1 : clamp((s.big - 0.95) / 0.25) * (s.v === 'retell' && s.phase === 'run' ? 1 : 0), watch: s.v === 'their-street' ? 1 - s.turn : 0,
+    props, kids: s.out ? classOf(s) : s.kids, joy: s.v === 'retell' ? clamp(s.big / 1.2 + (s.stumble > 0 ? 0.4 : 0.15)) : s.v === 'crowd' ? 1 : 0, lion: s.out === 'lion' ? 1 : clamp((s.big - 0.95) / 0.25) * (s.v === 'retell' && s.phase === 'run' ? 1 : 0), watch: s.v === 'their-street' ? 1 - s.turn : 0,
     ask: s.phase === 'last' && s.v === 'their-street' && Math.abs(stepV(s) - 0.4) < 2.4 ? P(1.55, 0.5, stepV(s)) : null}
 }
 
@@ -688,7 +693,7 @@ const flagsOf = (s: FlightS): Record<string, string | number | boolean> => {
     case 'bait': return {...out, [f('men')]: s.men}
     case 'crowd': return {...out, [f('hugs')]: s.warm, [f('signs')]: s.found}
     case 'sound': return {...out, [f('arches')]: s.found}
-    default: return {...out, [f('lions')]: s.lions, [f('class')]: Math.round(s.kids)}
+    default: return {...out, [f('lions')]: s.lions, [f('class')]: classOf(s)}
   }
 }
 const goalOf = (s: FlightS): string => `${K}goal.${s.v}${s.phase === 'run' ? '' : '.last'}`
@@ -732,11 +737,11 @@ export const FLIGHT_PLUG = plug<FlightS>({
     ...['take', 'shirt', 'lace', 'hug', 'listen', 'bigger'].map(x => verbButton(x)), {id: 'friend-l', label: `${K}ctl.friend-l`, keys: ['q']}, {id: 'friend-r', label: `${K}ctl.friend-r`, keys: ['e']}],
   shows, press, cancel, value: (s, id) => (id === 'shirt' ? s.turn : id === 'bigger' ? clamp(s.big / 1.2) : id === 'listen' ? s.listen : null),
   cue: (s, L) => { const c = cueOf(s); return {line: c.key ? L(c.key) : '', ...(c.hot ? {hot: true} : {})} }, calm: true,
-  stat: s => ({key: `story.act3d.stat.flight.${s.v === 'retell' ? 'class' : s.trips ? 'trips' : 'clean'}`, vars: {n: String(s.v === 'retell' ? Math.round(s.kids) : s.trips), near: String(s.near)}}),
+  stat: s => ({key: `story.act3d.stat.flight.${s.v === 'retell' ? 'class' : s.trips ? 'trips' : 'clean'}`, vars: {n: String(s.v === 'retell' ? classOf(s) : s.trips), near: String(s.near)}}),
   none: s => !!s.out && LOST.has(s.out),
   entry, exit, track: 'cobblestone-pursuit',
   air: (s, phase) => (s.v === 'crowd' ? {name: phase === 'result' ? 'crowd-real-after' : 'crowd-real-final', level: 0.5} : s.v === 'retell' ? {name: 'crowd-real-murmur', level: 0.16} : s.v === 'market' || s.v === 'catch' ? {name: 'amb-park', level: 0.35} : null),
-  demo: 0.8, mouth: who => (who === 'neighbour' ? 1.8 : who.startsWith('guard') || who.startsWith('man') || who === 'elder' ? 2.05 : who === 'big' ? 1.85 : 1.6),
+  demo: 0.8, mouth: who => (who === 'her' ? 1.8 : who.startsWith('guard') || who.startsWith('man') || who === 'elder' ? 2.05 : who === 'big' ? 1.85 : 1.6),
   guide: ['Run', 'Swipe aside, up, down', 'He runs by himself. Swipe aside to change lane, up to jump, down to slide. Each run has one thing more, and it tells you when.'],
   words: {
     'story.act.run-for-it.title': 'Run for it',
@@ -750,7 +755,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     'story.act3d.do.run-for-it.yards': 'Get away through the yards', 'story.act3d.do.run-for-it.their-street': 'Get out of their street', 'story.act3d.do.run-for-it.catch': 'Get the paper back', 'story.act3d.do.run-for-it.market': 'Catch the man with the bag', 'story.act3d.do.run-for-it.bait': 'Lead them away', 'story.act3d.do.run-for-it.crowd': 'Follow the man who limps',
     'story.act3d.do.run-for-it.sound': 'Follow the drum', 'story.act3d.do.run-for-it.retell': 'Show them how it was',
     'story.act3d.how.flight': 'He runs by himself. Swipe aside, up, down.', 'story.act3d.tap.flight': 'Tap: he does the next thing right', 'story.act3d.score.flight': 'close ones',
-    'story.act3d.stat.flight.clean': 'Not one stumble', 'story.act3d.stat.flight.trips': 'Stumbles: {n}', 'story.act3d.stat.flight.class': 'Children in the room: {n}',
+    'story.act3d.stat.flight.clean': 'Not one stumble', 'story.act3d.stat.flight.trips': 'Stumbles: {n}', 'story.act3d.stat.flight.class': 'Children who stayed to hear: {n}',
     'story.act3d.flight.goal.yards': 'Don’t let them reach you',
     'story.act3d.flight.goal.yards.last': 'A wall. Now what?',
     'story.act3d.flight.goal.their-street': 'Out of their street',
@@ -798,7 +803,7 @@ export const FLIGHT_PLUG = plug<FlightS>({
     'story.act.run-for-it.story.seen': 'He has the picture. He looked at it, and then at you, for quite a while.', 'story.act.run-for-it.story.bench': 'Two on one bench outside the office. By the end you’d told him all of it.', 'story.act.run-for-it.story.money': 'It’s all back, to the last coin. The bag stays in the market.', 'story.act.run-for-it.story.part': 'Some of it came back. Somebody will have to listen on the radio.',
     'story.act.run-for-it.story.closed': 'You closed both sides and touched nobody. He held the bag out himself.', 'story.act.run-for-it.story.melons': 'No money, no tickets, no coach. You got there on top of the melons.', 'story.act.run-for-it.story.sea': 'You went in up to your neck. They stood on the pier looking much too far out.',
     'story.act.run-for-it.story.home': 'He opened the door and stood in it. He never asked what you’d done.', 'story.act.run-for-it.story.doors': 'You shouted, and the whole street came out in its vests.', 'story.act.run-for-it.story.ten-steps': 'Ten steps, and then none. He let go of your shirt before you asked.', 'story.act.run-for-it.story.pledge': 'They kept your scarf, as a pledge. While they went through your pockets, nobody looked the other way.',
-    'story.act.run-for-it.story.turned-back': 'You were too fast. When you looked round they were already on their way back.', 'story.act.run-for-it.story.limp': 'Behind the last arch it was him. He waited for you to say it first.', 'story.act.run-for-it.story.pita': 'You lost him. You found a bench, half a sandwich, and somebody who also wasn’t dancing.',
+    'story.act.run-for-it.story.turned-back': 'You were too fast. When you looked round they were already on their way back.', 'story.act.run-for-it.story.limp': 'Behind the last arch it was him. He waited for you to say it first.', 'story.act.run-for-it.story.pita': 'You lost him. You found a bench, half a pita, and somebody who also wasn’t dancing.',
     'story.act.run-for-it.story.megaphone': 'You said a name from the roof of a car. In the back row somebody took his hat off.', 'story.act.run-for-it.story.told': 'You told him where the coin came from. He gave it back and asked for nothing.', 'story.act.run-for-it.story.bought': 'You paid for your own drum. He counted the money twice and you let him.',
     'story.act.run-for-it.story.swapped': 'One drum for another. Only yours has something to say on the way home.', 'story.act.run-for-it.story.decoy': 'The same size, the same skin. You shook it, and nothing rattled.', 'story.act.run-for-it.story.exact': 'You told it as it was. Nobody laughed at the end, and that was better.', 'story.act.run-for-it.story.lion': 'From today there was a lion in the yards. Two of them swear they saw it.',
     'story.act.run-for-it.story.mate': 'You stopped, and let him tell his half. It was the better half.', 'story.act.run-for-it.story.bell': 'They went out one by one. One stayed, because he was there.',

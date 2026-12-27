@@ -136,11 +136,13 @@ export const BUS_DEF: Act3dDef<BusS> = {
   meter: s => (s.phase === 'load' ? clamp(1 - s.phaseT / BUS.loadS) : s.phase === 'door' ? clamp(1 - s.phaseT / BUS.doorS) : 1), plane: () => null, score: s => (s.phase === 'load' || s.phase === 'shut' ? s.packed.length : s.on.length), clock: () => 9 * 60 + 10,
   scene: s => { const h = s.inHand, y = h ? rest(s, h.k, h.turn, Math.round(h.x)) : null; return {k: 'bus', phase: s.phase, pt: s.phaseT, packed: s.packed.map(p => ({k: p.k, cells: cellsOf(p.k, p.turn), turn: p.turn, x: p.x, y: p.y + p.fall})), hand: h ? {k: h.k, cells: cellsOf(h.k, h.turn), turn: h.turn, x: h.x} : null, ghost: h && y !== null ? {cells: cellsOf(h.k, h.turn).map(([cx, cy]): [number, number] => [Math.round(h.x) + cx, y + cy]), bad: below(s, h.k, h.turn, Math.round(h.x), y).some(p => GOODS[p.k].soft) && GOODS[h.k].heavy > 0} : null, queue: s.queue.slice(0, 2), crunch: s.crunch, seats: BUS.seats, on: s.on.length, promised: s.late === 'no' || s.late === 'here', line: s.line.length, swipe: s.swipe, police: s.phase === 'door' ? clamp((s.phaseT - (BUS.doorS - 14)) / 2) : 0, lid: s.phase === 'load' ? 0 : s.phase === 'shut' ? clamp(s.phaseT / 0.9) : 1} },
   hero: s => { const load = (s.phase === 'load' || s.phase === 'shut') && !onWatch(s), h = s.inHand
-    if (load) return {at: {u: 1.5, y: 0, v: 0.35}, face: -0.55, pose: {speed: 0, mood: s.crunch > 0.2 ? 'surprised' : 'neutral', gesture: h && s.t - h.at < 0.7 ? 'point' : null, lookDown: 0.1}}
+    if (load) return {at: {u: 1.42, y: 0, v: 0.35}, face: -0.55, pose: {speed: 0, mood: s.crunch > 0.2 ? 'surprised' : 'neutral', gesture: h && s.t - h.at < 0.7 ? 'point' : null, lookDown: 0.1}}
+    // it is over: the two of them on the step of it, turned round to whoever is taking the picture (it was a bus with nobody, 25.12.2026)
+    if (s.phase === 'end') return {at: {u: DOOR.u + 0.9, y: 0, v: 0.1}, face: Math.PI - 0.12, pose: {speed: 0, mood: 'laugh', gesture: 'wave', lookDown: -0.05}}
     return {at: {u: DOOR.u + 0.9, y: 0, v: 0.45}, face: s.phase === 'door' || s.phase === 'shut' ? -1.2 : -0.6, pose: {speed: 0, mood: s.step ? 'neutral' : 'smile', lookDown: s.step && s.t - s.step.at < 0.8 ? 0.45 : 0, grip: 0.8, gesture: s.step?.go === 1 ? 'point' : null, reachL: {u: DOOR.u + 0.72, y: 1.08, v: 0.12}}} },
   cast: s => { const out: (ArenaActor & {who: string})[] = [], load = (s.phase === 'load' || s.phase === 'shut') && !onWatch(s)
-    if (load) { out.push({who: 'mate', at: {u: -1.5, y: 0, v: 0.35}, face: 0.55, pose: {speed: 0, mood: s.crunch > 0.2 ? 'surprised' : 'smile', carry: s.queue.length > 0}}); return out }
-    out.push({who: 'mate', at: {u: DOOR.u + 1.62, y: 0, v: 0.05}, face: -1.1, pose: {speed: 0, mood: 'smile'}})
+    if (load) { out.push({who: 'mate', at: {u: -1.42, y: 0, v: 0.35}, face: 0.55, pose: {speed: 0, mood: s.crunch > 0.2 ? 'surprised' : 'smile', carry: s.queue.length > 0}}); return out }
+    out.push(s.phase === 'end' ? {who: 'mate', at: {u: DOOR.u + 1.56, y: 0, v: 0.16}, face: Math.PI + 0.25, pose: {speed: 0, mood: 'laugh', celebrate: s.late === 'on'}} : {who: 'mate', at: {u: DOOR.u + 1.62, y: 0, v: 0.05}, face: -1.1, pose: {speed: 0, mood: 'smile'}})
     // the driver: his wrist up where they can all see it, a finger on the glass of it, and then up to his wheel
     if (onWatch(s)) { const k = clamp((s.phaseT - BUS.shutS + 0.75) / 0.7), W = {u: DOOR.u + 0.02, y: 1.24, v: DOOR.v - 0.3}, tap = 0.025 * Math.max(0, Math.sin(s.t * 9)); out.push({who: 'guard:1', at: {u: DOOR.u, y: DOOR.top * clamp(k * 1.25), v: lerp(DOOR.v, 1.7, k)}, face: k > 0 ? 0 : Math.PI, pose: {speed: k > 0 ? 1.3 : 0, mood: 'neutral', ...(k > 0 ? {} : {lookDown: 0.45, reachL: W, reachR: {u: W.u - 0.03, y: W.y + 0.055 + tap, v: W.v - 0.02}})}}) }
     if (s.phase === 'door') for (let i = 0; i < Math.min(BUS_NEAR, s.line.length); i++) { const q = queueAt(i); out.push({who: `row:${i}`, at: {...q, y: 0}, face: 1.15 - 0.3 * (i % 2) + 0.08 * Math.sin(s.t * 0.6 + i * 2), pose: {speed: 0, mood: i === 1 ? 'smile' : 'neutral'}}) }
@@ -148,7 +150,7 @@ export const BUS_DEF: Act3dDef<BusS> = {
     return out },
   cam: (s, aspect) => { const tall = aspect < 1
     if (onWatch(s)) return {at: {u: DOOR.u - 0.42, y: 1.62, v: DOOR.v - (tall ? 1.75 : 1.5)}, look: {u: DOOR.u, y: 1.32, v: DOOR.v}, fov: tall ? 44 : 34, rate: 12}
-    if (s.phase === 'load' || s.phase === 'shut') return {at: {u: 0, y: 1.95, v: tall ? -5.5 : -3.9}, look: {u: 0, y: tall ? 1.02 : 1.2, v: 1.2}, fov: tall ? 57 : 43, rate: 3.4}
+    if (s.phase === 'load' || s.phase === 'shut') return {at: {u: 0, y: 1.95, v: tall ? -6.9 : -3.9}, look: {u: 0, y: tall ? 1.3 : 1.2, v: 1.2}, fov: tall ? 57 : 43, rate: 3.4}
     if (s.phase === 'go' || s.phase === 'end') return {at: {u: DOOR.u + 1.9, y: 1.5, v: -3.4}, look: {u: DOOR.u - 1.1, y: 1.5, v: 1}, fov: tall ? 62 : 46, rate: 2}
     return {at: {u: DOOR.u + 0.2, y: 1.7, v: tall ? -4.2 : -3.2}, look: {u: DOOR.u - 0.16, y: 1.24, v: 0.9}, fov: tall ? 56 : 44, rate: 2.8} },
 }

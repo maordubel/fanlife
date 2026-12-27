@@ -1,7 +1,13 @@
 import {describe, expect, it} from 'vitest'
+import {IN_WORLD} from '@/lib/life/hood/acts3d'
 import {actDone, actInput, actResult, actStep, actTap, actTier, newAct, type ActState} from '@/lib/life/hood/acts/acts'
 import {MINI_ACTS} from '@/lib/life/hood/acts/mini-ids'
-import {extraDef} from '@/lib/life/hood/acts/registry'
+import {extraDef, variants} from '@/lib/life/hood/acts/registry'
+import {ARC_ACTS} from '@/lib/life/hood/acts/arc-ids'
+import {BIBLE_ACTS} from '@/lib/life/hood/acts/bible-ids'
+import {CARD_ACTS} from '@/lib/life/hood/acts/card-ids'
+import {PATH_ACTS} from '@/lib/life/hood/acts/path-ids'
+import '@/lib/life/hood/acts/scenes/variants'
 import {demoOf} from '@/lib/life/hood/acts/demos'
 import {storyLineOf} from '@/lib/life/hood/acts/shell'
 import {STREET, judge, keeperAt, strike, type Street} from '@/lib/life/hood/acts/scenes/street-football'
@@ -21,6 +27,20 @@ const at = (x: number, y: number) => ({x, y})
 const swipe = (s: ActState, a: {x: number; y: number}, b: {x: number; y: number}) => { actInput(s, {k: 'down', p: a, t: 0}); actInput(s, {k: 'move', p: b, t: 60}); return actInput(s, {k: 'up', p: b, t: 120}) }
 const touch = (s: ActState, p: {x: number; y: number}) => { actInput(s, {k: 'down', p, t: 0}); return actInput(s, {k: 'up', p, t: 40}) }
 const tapThrough = (s: ActState) => { for (let i = 0; i < 2400 && !actDone(s); i++) { if (i % 8 === 0) actTap(s); actStep(s, 0.05) } return s }
+
+/** the first eight, that are in acts.ts itself */
+const HAND = ['radio-dial', 'drawer-pull', 'coin-count', 'packet-open', 'spot-the-shirt', 'find-my-people', 'pocket-check', 'three-yeses'] as const
+describe('the tap way of every close-up', () => {
+  it('gets there however quickly or slowly it is tapped (26.12.2026: a fast hand turned the drum back, and the encore could not be passed)', () => {
+    const ids = [...[...HAND, ...ARC_ACTS, ...BIBLE_ACTS, ...CARD_ACTS, ...PATH_ACTS, ...MINI_ACTS].filter(id => !IN_WORLD.includes(id as never)).map(id => [id, undefined] as const), ...variants().map(d => [d.id, d.v] as const)], bad: string[] = []
+    for (const [id, v] of ids) for (const every of [0.1, 0.25, 0.42, 0.8]) for (const seed of [3, 9]) {
+      const s = newAct(id as never, {seed, v, level: 1}); let next = 0.3, t = 0
+      for (; t < 120 && !actDone(s); t += 1 / 30) { if (t >= next) { actTap(s); next = t + every } actStep(s, 1 / 30) }
+      if (!actDone(s) || actTier(s) === 'missed') bad.push(`${id}${v ? '#' + v : ''} every ${every}`)
+    }
+    expect(bad).toEqual([])
+  })
+})
 
 describe('the mini-games are registered, worded in three languages and opened by the story', () => {
   it('every one registers, its tap way ends it with a story line, its words exist in en, he and el', () => {

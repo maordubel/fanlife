@@ -16,6 +16,7 @@ import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import {folkAt, type LevelFolk, type LevelScene} from '@/lib/life/hood/acts3d/level'
 import type {ArenaFrame} from '@/lib/life/hood/acts3d/types'
 import {GAIN} from './film'
+import {shoemaker, WAIT} from './set'
 import type {ActPicture, PictureKit} from './plugs'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
@@ -32,23 +33,22 @@ const STAND = {out: 0.08, ahead: 0.055, rise: 0.043}
 type Shod = {im: THREE.InstancedMesh; i: number; side: 1 | -1; at: {u: number; v: number}; size: number; walks: boolean}
 type Bones = Record<string, THREE.Object3D>
 
-/** where the two feet of a walker are at his four moments: aside, up, ahead, and how the foot is tipped */
-type Feet = {at: Float32Array; /** the moment both of them are nearest the ground: how a man who waits stands */ rest: number}
+/** where the two feet of a walker are at his four moments, and where they are when he waits (the fifth): aside, up, ahead, and how the foot is tipped */
+type Feet = {at: Float32Array}
 function feetOf(g: THREE.BufferGeometry): Feet | null {
-  const steps = ['position', 'aStep1', 'aStep2', 'aStep3'].map(k => g.getAttribute(k) as THREE.BufferAttribute | undefined); if (steps.some(a => !a)) return null
-  const p = steps[0]!, at = new Float32Array(32)
+  const steps = ['position', 'aStep1', 'aStep2', 'aStep3', 'aStep4'].map(k => g.getAttribute(k) as THREE.BufferAttribute | undefined); if (steps.some(a => !a)) return null
+  const p = steps[0]!, at = new Float32Array(40)
   for (let f = 0; f < 2; f++) {
     const mine: number[] = []; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0.13 && (p.getX(i) > 0) === (f === 0)) mine.push(i)
     if (mine.length < 6) return null
     // (the walkers face −z: the toe is the least of it)
     mine.sort((a, b) => p.getZ(a) - p.getZ(b)); const n = Math.max(2, Math.floor(mine.length / 4)), toe = mine.slice(0, n), heel = mine.slice(-n)
-    steps.forEach((a, k) => { const mean = (ids: number[], c: 'getX' | 'getY' | 'getZ') => ids.reduce((s, i) => s + a![c](i), 0) / ids.length, low = Math.min(...mine.map(i => a!.getY(i))), dy = mean(toe, 'getY') - mean(heel, 'getY'), dz = mean(heel, 'getZ') - mean(toe, 'getZ'); at.set([mean(mine, 'getX'), Math.max(0, low), (mean(toe, 'getZ') + mean(heel, 'getZ')) / 2, Math.atan2(dy, Math.max(0.05, dz))], (f * 4 + k) * 4) })
+    steps.forEach((a, k) => { const mean = (ids: number[], c: 'getX' | 'getY' | 'getZ') => ids.reduce((s, i) => s + a![c](i), 0) / ids.length, low = Math.min(...mine.map(i => a!.getY(i))), dy = mean(toe, 'getY') - mean(heel, 'getY'), dz = mean(heel, 'getZ') - mean(toe, 'getZ'); at.set([mean(mine, 'getX'), Math.max(0, low), (mean(toe, 'getZ') + mean(heel, 'getZ')) / 2, Math.atan2(dy, Math.max(0.05, dz))], (f * 5 + k) * 4) })
   }
-  let rest = 0, best = 9; for (let i = 0; i < 40; i++) { const t = i / 40, v = Math.abs(foot(at, 0, t, 1)) + Math.abs(foot(at, 1, t, 1)) + 0.5 * Math.abs(foot(at, 0, t, 2) - foot(at, 1, t, 2)); if (v < best) { best = v; rest = t } }
-  return {at, rest}
+  return {at}
 }
 /** one number of one foot, between two of the four moments (the walkers' own shader does the same) */
-function foot(a: Float32Array, f: number, go: number, c: number): number { const x = (go - Math.floor(go)) * 4, k = Math.floor(x) % 4, i = f * 16 + c; return a[i + k * 4]! + (a[i + ((k + 1) % 4) * 4]! - a[i + k * 4]!) * (x - Math.floor(x)) }
+function foot(a: Float32Array, f: number, go: number, c: number): number { const x = (go - Math.floor(go)) * 4, k = Math.floor(x) % 4, i = f * 20 + c; return go < 0 ? a[i + 16]! : a[i + k * 4]! + (a[i + ((k + 1) % 4) * 4]! - a[i + k * 4]!) * (x - Math.floor(x)) }
 
 export function drawLevel(o: PictureKit): ActPicture {
   const {lite, accent, chalk} = o, {group, mk, inst, more, clear, sent, piece, part, built, shades, cues, close, film, gBox, gPlane, gFlat, TOWN, crowd, dress, pick} = o.bench
@@ -65,10 +65,8 @@ export function drawLevel(o: PictureKit): ActPicture {
 
   /* ─── the people, their feet and their shoes ─── */
   const folk = crowd(G, lite ? 56 : 92, {step: true, up: true}), under = shades(lite ? 150 : 230, G, 'feet'), long = shades(lite ? 34 : 60, day, 'long-shade'), feet: (Feet | null)[] = [null, null, null, null]
-  const half = (r: number, sx: number, sy: number, sz: number, z: number, c: string) => part(new THREE.SphereGeometry(r, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2).scale(sx, sy, sz).translate(0, 0.022, z), c)
-  const sole = (c: string) => { const s = new THREE.Shape(); s.moveTo(-0.034, -0.14); s.quadraticCurveTo(0, -0.16, 0.034, -0.14); s.quadraticCurveTo(0.03, -0.03, 0.049, 0.06); s.quadraticCurveTo(0.048, 0.155, 0, 0.158); s.quadraticCurveTo(-0.048, 0.155, -0.049, 0.06); s.quadraticCurveTo(-0.03, -0.03, -0.034, -0.14); return part(new THREE.ExtrudeGeometry(s, {depth: 0.024, bevelEnabled: false, curveSegments: 3}).rotateX(-Math.PI / 2), c) }
-  /** a shoe, its toe to −z as the walkers' are: heel, toe, the tongue and the neck a trouser goes into */
-  const shoe = (upper: string, below: string, lace: string) => built(sole(below), half(0.05, 0.94, 1.15, 1.5, -0.075, upper), half(0.05, 0.82, 1.7, 1.35, 0.068, upper), part(new THREE.CylinderGeometry(0.036, 0.046, 0.075, 9, 1).translate(0, 0.085, 0.062), upper), ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.05, 0.007, 0.012).rotateX(0.5).translate(0, 0.088 - 0.012 * i, -0.012 - 0.026 * i), lace)))
+  /** a shoe, its toe to −z as the walkers' are (`set.ts`, one shoe for every act) */
+  const {half, shoe} = shoemaker(part, built)
   // (the crowd's take their colour from the place: a light upper, a dark sole of the same)
   const shoes = inst(shoe('#ffffff', '#5a5a5a', '#c9c9c9'), o.paint, lite ? 76 : 136, 'shoes', G, true), gHis = shoe(HIS.upper, HIS.sole, HIS.lace), his = inst(gHis, o.paint, 6, 'his-shoes', G), held = mk(gHis, o.paint, 'his-shoe', G)
   const sock = inst(built(half(0.05, 1.02, 1.25, 1.75, -0.05, LOOK.paper), half(0.05, 0.95, 1.9, 1.45, 0.062, LOOK.paper)), o.paint, 1, 'sock', G)
@@ -135,7 +133,7 @@ export function drawLevel(o: PictureKit): ActPicture {
       // the ones beside a man on his knees look round; when he is found, they all do
       const hu = s.at.u - u, hv = s.at.v - v, r = Math.hypot(hu, hv), see = p.sp ? 0 : over ? smooth((5 - r) / 2) * 0.9 : Math.max(smooth(s.h * 2 - 1) * smooth((2.6 - r) / 0.9) * 0.45, s.voice < 2 ? Math.sin(Math.PI * s.voice / 2) * smooth((3.4 - r) / 1.2) * 0.8 : 0)
       const face = p.turn + wrap(Math.atan2(-hu, hv) - p.turn) * see, up = sung && folk.up[w]!.userData.in && wob(i * 3) < 0.25 + s.k0 * 0.7, hop = up && !still ? Math.abs(Math.sin(f.t * 7.5 + i)) * 0.09 : 0
-      const im = (up ? folk.up : folk.step)[w]!, yaw = face + Math.PI, rest = feet[w]?.rest ?? 0, go = p.sp ? f.t * Math.abs(p.sp) / 1.45 + wob(i) : rest + (still ? 0 : 0.012 * Math.sin(f.t * 0.7 + i)), tint = father ? pick(p.tint) : COATS[p.tint % COATS.length]!
+      const im = (up ? folk.up : folk.step)[w]!, yaw = face + Math.PI, go = p.sp ? f.t * Math.abs(p.sp) / 1.45 + wob(i) : WAIT, tint = father ? pick(p.tint) : COATS[p.tint % COATS.length]!
       const n = more(im, {u, y: hop, v}, p.size, yaw, p.sp || still ? 0 : 0.016 * Math.sin(f.t * 0.9 + i * 2), tint, 1 - 0.42 * low)
       if (n < 0) continue
       if (!up) folk.go[w]?.setX(n, go)
@@ -147,14 +145,14 @@ export function drawLevel(o: PictureKit): ActPicture {
     /* the three places that matter */
     const m0 = s.marks[0]!, m1 = s.marks[1]!, passed = s.leg > 0 || s.phase === 'walk'
     if (father) {
-      const one = folk.step[1]!, him = Math.atan2(-(s.at.u - m0.at.u), s.at.v - m0.at.v), face = passed || s.leg > 0 ? him : m0.yaw + 0.5, yaw = face + Math.PI, go = feet[1]?.rest ?? 0
+      const one = folk.step[1]!, him = Math.atan2(-(s.at.u - m0.at.u), s.at.v - m0.at.v), face = passed || s.leg > 0 ? him : m0.yaw + 0.5, yaw = face + Math.PI, go = WAIT
       if (stands(one) && !over) { const n = more(one, {u: m0.at.u, y: 0, v: m0.at.v}, TWIN, yaw, 0, LOOK.fabric); if (n >= 0) folk.go[1]?.setX(n, go); more(under, {...m0.at, y: 0.024, v: m0.at.v}, 0.7); shod(his, 1, m0.at.u, m0.at.v, yaw, TWIN, go, 1.12) }
       if (s.shoe === 'lost' && s.leg < 2 && !over) { const p = {u: m1.at.u, y: 0.012, v: m1.at.v}; more(under, {...p, y: 0.026}, 0.42); more(his, {...p, y: 0.045}, 0.86, m1.yaw + 1.9, 1.25) }
       // his own two feet: one shoe, one sock; both before he ran, and both again at the end
       const kid = f.cast.find(c => c.who === 'kid'); if (kid) { const both = s.phase === 'let' || (s.shoe === 'on' && s.k0 > 1.1), k = 0.86; dressed(his, kid, 1, k); dressed(both ? his : sock, kid, -1, k) }
     } else {
       // three old men and one paper: they stand, and everybody goes round them
-      for (let i = 0; i < 3; i++) { const w = (i * 2) % 4, im = folk.step[w]!; if (!stands(im)) break; const a = i * 2.1 + m0.yaw + 0.4, u = m0.at.u - Math.sin(a) * 0.56, v = m0.at.v + Math.cos(a) * 0.56, yaw = a + Math.PI + Math.PI, go = feet[w]?.rest ?? 0, n = more(im, {u, y: 0, v}, 0.95 + 0.02 * i, yaw, 0, [LOOK.coat4, LOOK.coat2, LOOK.coat6][i]); if (n >= 0) folk.go[w]?.setX(n, go); more(under, {u, y: 0.022, v}, 0.95); shod(shoes, w, u, v, yaw, 0.96, go, 1.1, LOOK.leather) }
+      for (let i = 0; i < 3; i++) { const w = (i * 2) % 4, im = folk.step[w]!; if (!stands(im)) break; const a = i * 2.1 + m0.yaw + 0.4, u = m0.at.u - Math.sin(a) * 0.56, v = m0.at.v + Math.cos(a) * 0.56, yaw = a + Math.PI + Math.PI, go = WAIT, n = more(im, {u, y: 0, v}, 0.95 + 0.02 * i, yaw, 0, [LOOK.coat4, LOOK.coat2, LOOK.coat6][i]); if (n >= 0) folk.go[w]?.setX(n, go); more(under, {u, y: 0.022, v}, 0.95); shod(shoes, w, u, v, yaw, 0.96, go, 1.1, LOOK.leather) }
       if (papers.userData.in) more(papers, {u: m0.at.u, y: 1.12, v: m0.at.v}, 2.3, m0.yaw + 0.8, 0.1, undefined, 1, 1.1)
       bench.visible = s.out === 'bench'; if (bench.visible) { const a = f.cast.find(c => c.who === 'dad'), b = f.cast.find(c => c.who === 'neighbour'); if (a && b) { bench.position.set(-(a.at.u + b.at.u) / 2, 0, (a.at.v + b.at.v) / 2); bench.rotation.y = a.face; more(under, {u: (a.at.u + b.at.u) / 2, y: 0.021, v: (a.at.v + b.at.v) / 2}, [2.3, 1, 1.3], a.face) } }
     }

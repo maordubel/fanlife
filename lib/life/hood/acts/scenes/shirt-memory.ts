@@ -16,7 +16,7 @@ import type {PatternId} from '@/lib/kit/spec'
 import {bark, registerAct, type ExtraState, type Ink} from '../registry'
 import {clubOf} from './ground'
 import {LOOK} from './look'
-import {alpha, grain, lin, noShadow, rr, shade, texture, vignette, type G} from './paint'
+import {alpha, grain, lin, mix, noShadow, rr, shade, texture, vignette, type G} from './paint'
 
 const seeded = (seed: number) => { let r = (seed >>> 0) || 1; return () => { r = (Math.imul(r, 1103515245) + 12345) >>> 0; return (r >>> 8) / 16777216 } }
 
@@ -106,9 +106,9 @@ registerAct<Rail>({
       const c = s.cards[k]!, p = cardAt(k), cw = X(RAIL.w), chh = Y(RAIL.h), x = X(p.x) - cw / 2, y = Y(p.y) - chh / 2
       const flip = fx?.reduced ? 1 : Math.min(1, (s.t - c.at) / 0.16), sx = Math.max(0.06, Math.abs(Math.cos((1 - flip) * Math.PI / 2)))
       g.save(); g.translate(X(p.x), Y(p.y)); g.scale(sx, 1); g.translate(-X(p.x), -Y(p.y))
-      shade(g, 14 * u, 8 * u, 0.55); rr(g, x, y, cw, chh, 10 * u); g.fillStyle = c.up || c.won ? LOOK.paper : ink.b3; g.fill(); noShadow(g)
+      shade(g, 14 * u, 8 * u, 0.55); rr(g, x, y, cw, chh, 10 * u); g.fillStyle = c.up || c.won ? LOOK.paper : mix(clubOf(ink), LOOK.shadow, 0.28); g.fill(); noShadow(g)
       if (c.up || c.won) shirt(g, X(p.x), Y(p.y) + 4 * u, chh * 0.4, c, ink)
-      else { g.strokeStyle = ink.line; g.lineWidth = 3 * u; rr(g, x + 10 * u, y + 10 * u, cw - 20 * u, chh - 20 * u, 6 * u); g.stroke(); g.globalAlpha = 0.5; g.fillStyle = ink.accent; g.beginPath(); g.arc(X(p.x), Y(p.y), chh * 0.16, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1 }
+      else { g.strokeStyle = alpha(LOOK.paper, 0.75); g.lineWidth = 3 * u; rr(g, x + 10 * u, y + 10 * u, cw - 20 * u, chh - 20 * u, 6 * u); g.stroke(); g.globalAlpha = 0.85; g.fillStyle = LOOK.paper; g.beginPath(); g.arc(X(p.x), Y(p.y), chh * 0.16, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1 }
       if (c.won) { g.strokeStyle = ink.accent; g.lineWidth = 5 * u; rr(g, x + 3 * u, y + 3 * u, cw - 6 * u, chh - 6 * u, 8 * u); g.stroke() }
       g.restore()
     }

@@ -20,7 +20,7 @@ export type Worn = Pick<HumanOptions, 'outfit' | 'top' | 'pants' | 'jersey' | 'k
 export type StreetOutfits = ReturnType<typeof createStreetOutfits>
 
 export function createStreetOutfits(o: {club: string; p: string; s: string; lite: boolean; banned: (hex: string) => boolean; year: () => number | null; match: () => boolean
-  /** the clothes of somebody changed: put them on him now (the stage recasts him) */ put: (fig: THREE.Object3D, w: Worn) => void}) {
+  /** the clothes of somebody changed: put them on him now (the stage recasts him); null: his own again, the ones his look came in */ put: (fig: THREE.Object3D, w: Worn | null) => void}) {
   const cloth: Cloth = {club: o.club, p: o.p, s: o.s, banned: o.banned}, recent: string[] = [], painted = new Set<number>(), tees = new Set<string>(), kits = new Map<number, WornKit | null>()
   const cloths: Cloths = createCloths({lite: true, size: o.lite ? 512 : 1024})
   let book: readonly WornKit[] | null = null, gone = false
@@ -47,6 +47,9 @@ export function createStreetOutfits(o: {club: string; p: string; s: string; lite
   }
   const wornOf = (f: Outfit): Worn => { const shop = f.teePrint ? printOf(`${f.teePrint}.tee`) : null, k = shop ? printTee(shop.d) : f.kit === null ? null : kitAt(f.kit), tex = k ? cloths.of(k) : null
     return {outfit: f, top: k?.base ?? f.top.a, pants: f.bottom.a, jersey: k && tex ? {neck: k.neck, tex} : null, kitKey: k?.id ?? '', trim: k?.collar ?? f.top.b} }
+  /** the wardrobe has nothing for him at this age: whoever it dressed before gets his own clothes back (a father kept the shirt of
+   *  another year, and three games in a row showed three men, 25.12.2026) */
+  const off = (fig: THREE.Object3D, p: {ask: Ask; key: string}) => { if (!p.ask.who || p.key === '') return false; p.key = ''; o.put(fig, null); return true }
   return {
     /** what this person puts on; null: the wardrobe has nothing of his own for him */
     of(a: Ask): Worn | null { const f = outfit(a); return f ? wornOf(f) : null },
@@ -54,10 +57,10 @@ export function createStreetOutfits(o: {club: string; p: string; s: string; lite
     on(fig: THREE.Object3D, ask: Ask, w: Worn | null) { people.set(fig, {ask, key: w?.outfit?.key ?? ''}) },
     /** the day, the year or the book changed: whoever is out of the picture (`unseen`) is dressed again, one a call */
     tick(unseen: (fig: THREE.Object3D) => boolean) {
-      for (const [fig, p] of people) { const f = outfit(p.ask); if (!f || f.key === p.key || !unseen(fig)) continue; p.key = f.key; o.put(fig, wornOf(f)); return }
+      for (const [fig, p] of people) { const f = outfit(p.ask); if ((f?.key ?? '') === p.key || !unseen(fig)) continue; if (!f) { if (off(fig, p)) return; continue } p.key = f.key; o.put(fig, wornOf(f)); return }
     },
     /** his age moved on (a chapter, a year): our own people are dressed for it at once */
-    aged() { for (const [fig, p] of people) { if (!p.ask.who) continue; const f = outfit(p.ask); if (!f || f.key === p.key) continue; p.key = f.key; o.put(fig, wornOf(f)) } },
+    aged() { for (const [fig, p] of people) { if (!p.ask.who) continue; const f = outfit(p.ask); if (!f) { off(fig, p); continue } if (f.key === p.key) continue; p.key = f.key; o.put(fig, wornOf(f)) } },
     outfitFor: outfit, count: () => ({people: people.size, shirts: painted.size, tees: tees.size}),
     dispose() { gone = true; people.clear(); cloths.dispose() },
   }

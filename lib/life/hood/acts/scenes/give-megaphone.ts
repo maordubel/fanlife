@@ -75,10 +75,10 @@ registerVariant<GiveMegaphone>({
     const back = clamp((s.p.y - 0.62) / 0.2) * (s.held ? 1 : 0); if (!s.out) { g.strokeStyle = alpha(LOOK.paper, 0.35 + 0.4 * back); g.lineWidth = 4 * u; g.setLineDash([18, 16]); g.beginPath(); g.moveTo(X(0.06), Y(MEGA.line - 0.075)); g.quadraticCurveTo(X(0.5), Y(MEGA.line - 0.115), X(0.94), Y(MEGA.line - 0.075)); g.stroke(); g.setLineDash([]) }
     // the small hand, coming up from behind
     const small = s.behind > 0 || passed ? ease(clamp(s.behind / 0.9) + (passed ? 1 : 0)) : 0, tug = s.jerk > 0 && !still ? Math.sin(s.jerk * 11) * 26 * u * s.jerk : 0, drop = s.out === 'dropped' ? ease(k * 2.5) : 0, go = passed ? ease(k / 0.42) : 0
-    const mx = X(s.p.x), my = Y(s.p.y) + tug + (drop + go) * Y(0.4); if (small > 0) reach(g, 'palm-boy', mx + X(0.19), Y(1.04 - 0.13 * small) + tug + go * Y(0.4), Y(0.34), -0.42, {sleeve: club})
+    const mx = X(s.p.x), my = Y(s.p.y) + tug + (drop + go) * Y(0.4); if (small > 0) reach(g, 'palm-boy', mx + X(0.19), Y(1.04 - 0.13 * small) + tug + go * Y(0.4), Y(0.34), -0.42, {sleeve: club, of: 'f-boy'})
     // his own hand round the grip, opening when he lets go
     const open = passed || s.out === 'dropped' ? ease(k * 3) : 0, horn = () => megaphone(g, mx, my, u * (1 - 0.1 * back), LOOK.paper, club, 0.05 + back * 0.12 + drop * 1.2)
-    if (open < 0.12) holds(g, 'grip', mx - 14 * u, my + 100 * u, Y(0.5), 1.02, horn, {sleeve: LOOK.coat3, flip: true})
+    if (open < 0.12) holds(g, 'grip', mx - 14 * u, my + 112 * u, Y(0.42), 1.24, horn, {sleeve: LOOK.coat3, flip: true})
     else { horn(); reach(g, 'palm', mx - X(0.035) - open * X(0.08), my + Y(0.12) - (go + drop) * Y(0.4) - open * Y(0.03), Y(0.44), 0.3 + open * 0.2, {sleeve: LOOK.coat3, flip: true}) }
     if (!s.held && !s.out) { beacon(g, mx, my, X(0.16), now, LOOK.white, still); for (let i = 0; i < 3; i++) { const q = still ? i / 3 : (now * 0.5 + i / 3) % 1; g.strokeStyle = alpha(LOOK.skinHi, 0.3 * Math.sin(q * Math.PI)); g.lineWidth = 5 * u; g.beginPath(); const x = mx + (i - 1) * 40 * u, y = my - (90 + q * 70) * u; g.moveTo(x, y); g.quadraticCurveTo(x + 14 * u, y - 16 * u, x, y - 32 * u); g.quadraticCurveTo(x - 14 * u, y - 48 * u, x, y - 62 * u); g.stroke() } }
     if (s.tugs >= 2 && !s.out) { const q = still ? 0.4 : (now * 1.4) % 1; g.strokeStyle = alpha(LOOK.white, 0.9 * (1 - q)); g.lineWidth = 8 * u; g.beginPath(); g.arc(mx, my, X(0.16 + 0.12 * q), 0, TAU); g.stroke() }

@@ -3,11 +3,11 @@
  * ends on, the new phases of the acts (the shuffle, the rush, the look before the marks go), and the
  * lines of the ten sharpened chapters (`chapters.ts`, `chapters-late.ts`). English only; film, not a book.
  */
+import {HEAD_WORDS, STAT_FEW} from '../../acts/heads'
+
 export const FUN_WORDS: Record<string, string> = {
-  // the end of every act: clean, scrappy, missed — never a punishment
-  'story.act.tier.clean': 'Clean',
-  'story.act.tier.scrappy': 'Scrappy',
-  'story.act.tier.missed': 'Missed',
+  // the end of every act: its headline (acts/heads.ts), never a punishment
+  ...HEAD_WORDS, ...STAT_FEW,
   // the new phases
   'story.act.spot-the-shirt.goal.shuffle': 'Follow it', 'story.act.spot-the-shirt.hint.shuffle': '“He moves them fast. Watch the one you trust.”',
   'story.act.late-shift.goal.rush': 'Rush on', 'story.act.late-shift.hint.rush': '“Two more at the door. Keep the trays straight.”',

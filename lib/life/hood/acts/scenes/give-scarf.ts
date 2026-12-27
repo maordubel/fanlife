@@ -10,11 +10,11 @@
  */
 import type {ActCue, Pt} from '../acts'
 import {bark, registerVariant} from '../registry'
-import {clubOf, place, tread} from './ground'
+import {clubOf, farStand, place, tread} from './ground'
 import {apart, clamp, ease, end, flags, fresh, holding, holds, outro, over, reach, toward, type Played} from './kit'
 import {LOOK} from './look'
 import {alpha, beacon, grain, lin, mix, noShadow, rad, rr, shade, TAU, vignette} from './paint'
-import {sprite} from './sprites'
+import {bodyAt, sprite} from './sprites'
 import {keepThing} from './tables'
 
 type Out = 'half' | 'sit' | 'nod'
@@ -72,7 +72,8 @@ registerVariant<GiveScarf>({
   stat: s => ({n: String(s.slipped)}),
   draw: (g, W, H, s, ink, now, fx) => {
     const X = (x: number) => x * W, Y = (y: number) => y * H, u = W / 720, still = fx.reduced, k = outro(s, KIN.breath, still), club = clubOf(ink), sat = s.out === 'sit' ? ease(k * 1.8) : 0, off = s.out === 'nod' ? ease((k - 0.25) / 0.7) : 0
-    place(g, W, H, fx, 0.32, LOOK.concreteDark)
+    // the steps are outside the ground, whatever room the story is in
+    if (['ground', 'corner', 'street', 'pitch'].includes(fx.stage?.set ?? '')) place(g, W, H, fx, 0.32, LOOK.concreteDark); else { g.fillStyle = lin(g, 0, 0, 0, Y(0.4), [[0, LOOK.night], [1, mix(LOOK.night, LOOK.copper, 0.45)]]); g.fillRect(0, 0, W, H); farStand(g, W, Y(0.14), Y(0.36), still ? 0 : now, still, club, 0.45) }
     // the steps outside the ground, and a low sun from the side it was not on the first time
     for (let i = 0; i < 4; i++) tread(g, W, Y(0.36 + i * 0.13), Y(0.13), 0.45 + 0.12 * i)
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, X(1.04), Y(0.12), 0, X(1.3), [[0, alpha(LOOK.skinHi, 0.85)], [0.35, alpha(LOOK.copperHi, 0.4)], [1, alpha(LOOK.copper, 0)]]); g.fillRect(0, 0, W, H); g.restore()
@@ -81,16 +82,21 @@ registerVariant<GiveScarf>({
     // him: a man of nearly sixty now, at the same height for once
     const mx = X(0.53 + 0.17 * sat + 0.55 * off), my = Y(1.02 + 0.09 * sat); sprite(g, 'f-old', mx, my, {h: Y(0.88), tint: LOOK.coat3}); g.fillStyle = lin(g, 0, Y(0.45), 0, H, [[0, alpha(LOOK.night, 0)], [0.6, alpha(LOOK.night, 0.55)], [1, alpha(LOOK.night, 0.85)]]); g.fillRect(0, Y(0.45), W, Y(0.55))
     // half of an old one hangs out of his coat, where nobody would look for it
-    if (s.out === 'half') { const q = ease((k - 0.3) / 0.3); g.save(); g.globalAlpha = q; g.translate(mx + X(0.09), Y(0.6)); g.rotate(0.12); shade(g, 12 * u, 8 * u, 0.5); g.beginPath(); g.moveTo(-34 * u, -20 * u); g.lineTo(34 * u, -20 * u); g.lineTo(36 * u, 120 * u); g.lineTo(18 * u, 138 * u); g.lineTo(4 * u, 118 * u); g.lineTo(-14 * u, 142 * u); g.lineTo(-33 * u, 122 * u); g.closePath(); g.fillStyle = mix(club, LOOK.dust, 0.35); g.fill(); noShadow(g); g.save(); g.clip(); g.fillStyle = alpha(LOOK.paperShade, 0.85); for (let i = 0; i < 3; i++) g.fillRect(-40 * u, (6 + i * 46) * u, 80 * u, 17 * u); g.restore(); g.restore() }
+    if (s.out === 'half') { const q = ease((k - 0.3) / 0.3); g.save(); g.globalAlpha = q; g.translate(mx + X(0.155), Y(0.615)); g.rotate(0.06)
+      /* it comes out of a pocket: it lay on his chest like a ribbon (26.12.2026) */ g.beginPath(); g.moveTo(-60 * u, -16 * u); g.lineTo(60 * u, -16 * u); g.lineTo(57 * u, 92 * u); g.quadraticCurveTo(54 * u, 108 * u, 38 * u, 109 * u); g.lineTo(-38 * u, 109 * u); g.quadraticCurveTo(-54 * u, 108 * u, -57 * u, 92 * u); g.closePath(); g.fillStyle = alpha(LOOK.night, 0.16); g.fill(); g.strokeStyle = alpha(LOOK.night, 0.5); g.lineWidth = 3 * u; g.stroke(); g.beginPath(); g.ellipse(0, -18 * u, 58 * u, 8 * u, 0, 0, TAU); g.fillStyle = alpha(LOOK.night, 0.85); g.fill()
+      shade(g, 6 * u, 4 * u, 0.4); g.beginPath(); g.moveTo(-34 * u, -20 * u); g.lineTo(34 * u, -20 * u); g.lineTo(36 * u, 120 * u); g.lineTo(18 * u, 138 * u); g.lineTo(4 * u, 118 * u); g.lineTo(-14 * u, 142 * u); g.lineTo(-33 * u, 122 * u); g.closePath(); g.fillStyle = mix(club, LOOK.dust, 0.35); g.fill(); noShadow(g); g.save(); g.clip(); g.fillStyle = alpha(LOOK.paperShade, 0.85); for (let i = 0; i < 3; i++) g.fillRect(-40 * u, (6 + i * 46) * u, 80 * u, 17 * u); g.fillStyle = lin(g, 0, -22 * u, 0, 10 * u, [[0, alpha(LOOK.night, 0.75)], [1, alpha(LOOK.night, 0)]]); g.fillRect(-40 * u, -22 * u, 80 * u, 32 * u); g.restore(); g.restore() }
     // his hands, waiting for nothing; they come up a little for the scarf
     const near = has(s, 'scarf') && !s.out ? clamp(1 - (apart(s.scarf, KIN.hands) - KIN.r) / 0.3) : s.out === 'half' ? 1 - ease((k - 0.5) * 3) : 0; if (near > 0.02) for (const m of [-1, 1] as const) reach(g, 'palm', X(KIN.hands.x + m * 0.115), Y(KIN.hands.y + 0.06 - 0.02 * near), Y(0.36), Math.PI + m * 0.5, {sleeve: LOOK.coat3, alpha: near, flip: m > 0})
     if (has(s, 'scarf') && !s.out) { const in1 = apart(s.scarf, KIN.hands) <= KIN.r; if (in1) holding(g, X(KIN.hands.x), Y(KIN.hands.y), X(0.18), s.offer / KIN.offerS, LOOK.white); else { g.strokeStyle = alpha(LOOK.white, 0.6); g.setLineDash([14, 12]); g.lineWidth = 5 * u; g.beginPath(); g.arc(X(KIN.hands.x), Y(KIN.hands.y), X(0.14), 0, TAU); g.stroke(); g.setLineDash([]) } }
     // the scarf, over his own arm, held out, given back
-    const back = s.out === 'half' ? ease((k - 0.35) / 0.35) : 0, sx = s.out === 'half' ? KIN.hands.x + (KIN.rest.x - KIN.hands.x) * back : s.scarf.x, sy = s.out === 'half' ? KIN.hands.y + (KIN.rest.y - KIN.hands.y) * back : s.scarf.y; if (!has(s, 'scarf') && !s.out && s.t > 1.5) beacon(g, X(sx), Y(sy), X(0.12), now, LOOK.white, still); keepThing(g, 'scarf', X(sx), Y(sy), X(has(s, 'scarf') ? 0.27 : 0.24), club)
+    const back = s.out === 'half' ? ease((k - 0.35) / 0.35) : 0, sx = s.out === 'half' ? KIN.hands.x + (KIN.rest.x - KIN.hands.x) * back : s.scarf.x, sy = s.out === 'half' ? KIN.hands.y + (KIN.rest.y - KIN.hands.y) * back : s.scarf.y; if (!has(s, 'scarf') && !s.out && s.t > 1.5) beacon(g, X(sx), Y(sy), X(0.12), now, LOOK.white, still); const it = () => keepThing(g, 'scarf', X(sx), Y(sy), X(has(s, 'scarf') ? 0.27 : 0.24), club); if (s.out === 'half') it(); else holds(g, 'grip', X(sx), Y(sy) + 6 * u, Y(0.36), -0.42, it, {sleeve: LOOK.coat1, flip: true})
     // the child, in front of him on the left, and two hands that are one thing in the middle of the picture
-    const tug = s.grip < 0.4 && !still && !s.out ? Math.sin(now * 14) * 5 * u : 0, gap = (1 - s.grip) * X(0.075), hx = X(KIN.child.x), hy = Y(KIN.child.y); sprite(g, 'f-boy', X(0.1) - gap * 0.6 + tug, Y(0.86), {h: Y(0.3), tint: club}); g.fillStyle = lin(g, 0, Y(0.68), 0, H, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.7)]]); g.fillRect(0, Y(0.68), W, Y(0.32))
-    const small = () => reach(g, 'palm-boy', hx - 14 * u - gap + tug, hy - 4 * u, Y(0.22), 0.55, {sleeve: club}); if (s.grip > 0.45) holds(g, 'grip', hx + 10 * u + gap, hy + 22 * u, Y(0.38), -0.62, small, {sleeve: LOOK.coat1}); else { reach(g, 'palm', hx + 26 * u + gap, hy + 26 * u, Y(0.38), -0.5, {sleeve: LOOK.coat1, flip: true}); small() }
-    if (!s.out) holding(g, hx, hy, X(0.115), s.grip, s.grip < 0.4 ? LOOK.glow : LOOK.paper)
+    const tug = s.grip < 0.4 && !still && !s.out ? Math.sin(now * 14) * 5 * u : 0, gap = (1 - s.grip) * X(0.075), hx = X(KIN.child.x), hy = Y(KIN.child.y), kx = X(0.1) - gap * 0.6 + tug, kid = sprite(g, 'f-boy', kx, Y(0.8), {h: Y(0.3), tint: club}), B = bodyAt('f-boy', kx, Y(0.8), Y(0.3)); /* the foot of it goes into the dark, and nobody is cut off at the belt */ g.fillStyle = lin(g, 0, Y(0.7), 0, H, [[0, alpha(LOOK.night, 0)], [0.5, alpha(LOOK.night, 0.98)], [1, LOOK.night]]); g.fillRect(0, Y(0.7), W, Y(0.3))
+    // his own arm, from his own shoulder to the hand that is held: the forearm hung in the air beside his shirt, and on a slow phone it was there before he was (26.12.2026)
+    const inner = [B?.shoulderL, B?.shoulderR].filter(Boolean).sort((a, b) => b!.x - a!.x)[0] ?? {x: kx + X(0.07), y: Y(0.7)}, px = hx - 6 * u - gap + tug, py = hy + 4 * u, ax = inner.x - 4 * u, ay = inner.y + 12 * u, dx = px - ax, dy = py - ay, len = Math.hypot(dx, dy), arm = Math.PI - Math.atan2(dx, dy)
+    const small = () => { reach(g, 'palm-boy', px, py, len / 0.63, arm, {of: 'f-boy'}); g.save(); g.translate(ax, ay); g.rotate(-Math.atan2(dx, dy)); const w = Math.min(X(0.115), len * 0.42), l = len * 0.42; shade(g, 8 * u, 5 * u, 0.4); g.beginPath(); g.moveTo(-w * 0.46, -w * 0.1); g.quadraticCurveTo(0, -w * 0.62, w * 0.46, -w * 0.1); g.lineTo(w * 0.5, l); g.quadraticCurveTo(0, l + w * 0.14, -w * 0.5, l); g.closePath(); g.fillStyle = lin(g, -w / 2, 0, w / 2, 0, [[0, mix(club, LOOK.shadow, 0.3)], [0.4, mix(club, LOOK.white, 0.06)], [1, mix(club, LOOK.shadow, 0.45)]]); g.fill(); noShadow(g); g.restore() }
+    if (!kid) { /* nobody's hand before there is somebody */ } else if (s.grip > 0.45) /* his hand lies in the big one, and only the thumb goes over it: a fist round it was a knot of fingers (26.12.2026) */ holds(g, 'pinch', hx + 2 * u + gap, hy + 6 * u, len * 2.85, -1, small, {sleeve: LOOK.coat1}); else { reach(g, 'palm', hx + 26 * u + gap, hy + 26 * u, Y(0.38), -0.3, {sleeve: LOOK.coat1, flip: true}); small() }
+    if (kid && !s.out) holding(g, hx, hy, X(0.115), s.grip, s.grip < 0.4 ? LOOK.glow : LOOK.paper)
     // four in a row, and one of them does not know how to sit
     if (sat) { g.fillStyle = rad(g, X(0.7), Y(0.4), 0, X(0.9), [[0, alpha(LOOK.skinHi, 0.28 * sat)], [1, alpha(LOOK.skinHi, 0)]]); g.fillRect(0, 0, W, H) }
     vignette(g, W, H, 0.4); grain(g, W, H, 0.03)

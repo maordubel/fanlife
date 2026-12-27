@@ -5,6 +5,7 @@
  * held (Space), the aim a step across the lane, the power held and let go (Space). Pure.
  */
 import type {ActCue, ActState, Radio} from './acts'
+import {variantOf} from './registry'
 import {tileAim, tileHold, tilePower, type Tile} from './cards'
 import {kickAim, kickCharge, kickHold, type KickS} from '../acts3d/kick'
 import {pull, type RopeS} from '../acts3d/rope'
@@ -82,8 +83,12 @@ export const CONTROLS: Readonly<Record<string, readonly Control[]>> = {
 }
 export const controlsOf = (act: string): readonly Control[] => CONTROLS[act] ?? plugAct(act)?.controls ?? []
 
+/** the controls of the game as it is played now: a scene of the script has its own */
+export const controlsFor = (s: {act: string}): readonly Control[] => { const v = variantOf(s); return v ? v.keys.map(k => ({id: k.id, keys: k.keys, hold: !!k.hold, label: `story.act.${v.id}.${v.v}.ctl.${k.id}`})) : controlsOf(s.act) }
+
 /** a control pressed (`on`) or let go */
 export function actControl(s: ActState | {act: string; kind?: string}, id: string, on: boolean): ActCue[] {
+  const v = variantOf(s); if (v) return v.press(s as never, id, on)
   const own = plugOf((s as {kind?: string}).kind)
   if (own) return own.press(s as unknown as Act3dState, id, on)
   // the same controls on the act played in the street (acts3d: the kerb's kick)
@@ -138,6 +143,7 @@ export function actControl(s: ActState | {act: string; kind?: string}, id: strin
 }
 /** what a control shows as it is held: the power so far (0 … 1), or the aim (−0.3 … 0.3), or nothing */
 export function controlValue(s: ActState | {act: string; kind?: string}, id: string): number | null {
+  if (variantOf(s)) return null
   const own = plugOf((s as {kind?: string}).kind)
   if (own) return own.value?.(s as unknown as Act3dState, id) ?? null
   if ((s as {kind?: string}).kind === 'kick') { const k = s as unknown as KickS; return id === 'power' ? kickCharge(k) : id === 'aim' ? (k.uAim ?? 0) / 1.2 : null }

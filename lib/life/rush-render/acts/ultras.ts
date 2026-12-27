@@ -10,18 +10,20 @@
  */
 import * as THREE from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {ArenaFrame, ConvoyScene, L3, MarchScene, SneakScene, WakeScene} from '@/lib/life/hood/acts3d/types'
 import {SNEAK} from '@/lib/life/hood/acts3d/sneak'
 import {HOTEL} from '@/lib/life/hood/acts3d/wake'
 import type {Raw} from '../look/field'
+import type {GripAt} from '../human/human'
 import {GAIN, part, TOWN, type Film, type Finish} from './film'
-import {crowdMaterial, crowdOf, loadSet, painted, peopleOf, type SetId} from './set'
+import {crowdMaterial, crowdOf, loadSet, painted, peopleOf, WAIT, type SetId} from './set'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
 export type UltraKind = 'sneak' | 'convoy' | 'march' | 'wake'
 export const isUltra = (k: string): k is UltraKind => k === 'sneak' || k === 'convoy' || k === 'march' || k === 'wake'
 /** where a hand has something (`h`: where a hat sits on a head) */
-export type Grip = (who: string, side: 'l' | 'r' | 'h', at: THREE.Vector3, axis: THREE.Vector3) => boolean
+export type Grip = (who: string, side: GripAt, at: THREE.Vector3, axis: THREE.Vector3) => boolean
 /** the bench these sets are built on: the matchday's four (matchday.ts) are built on the same one */
 export type Bench = {
   /** the one finish (film.ts): grounds, contact, a wall, a rope, a net, the paint an hour leaves */
@@ -43,9 +45,9 @@ export type Bench = {
   drumOf(parent: THREE.Object3D): {skin: THREE.Mesh; stick: THREE.Mesh}; beat(g: THREE.Object3D, d: {skin: THREE.Mesh; stick: THREE.Mesh}, who: string, side: 'l' | 'r', grip: Grip): void
   gBox: THREE.BufferGeometry; gPlane: THREE.BufferGeometry; gFlat: THREE.BufferGeometry; TOWN: typeof TOWN
   /** people on their way (the walkers of the period) */
-  crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd; dress(c: Crowd): Promise<void>; pick(seed: number): string
+  crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean; kids?: boolean}): Crowd; dress(c: Crowd): Promise<void>; pick(seed: number): string
 }
-export type Crowd = {step: THREE.InstancedMesh[]; go: THREE.InstancedBufferAttribute[]; up: THREE.InstancedMesh[]; ride: THREE.InstancedMesh[]}
+export type Crowd = {step: THREE.InstancedMesh[]; go: THREE.InstancedBufferAttribute[]; up: THREE.InstancedMesh[]; ride: THREE.InstancedMesh[]; /** a class: every one of them a child of his own age, never a grown man made small */ kids?: boolean}
 export type Ultras = {
   bench: Bench
   groups: Record<UltraKind, THREE.Group>
@@ -96,20 +98,22 @@ export function createUltras(o: {
 
   /* ─── what more than one of them shows ─── */
   const light = {value: new THREE.Vector3(0.94, 0.94, 0.94)}, scarf = {value: new THREE.Color(o.cB)}
-  const crowd = (parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean}): Crowd => {
+  const crowd = (parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean; kids?: boolean}): Crowd => {
     const four = (name: string, on?: boolean) => (on ? [0, 1, 2, 3].map(w => { const im = inst(gBox, paint, n, `${name}-${w}`, parent, true); im.castShadow = false; return im }) : [])
-    return {step: four('walk', what.step), go: [], up: four('up', what.up), ride: four('ride', what.ride)}
+    return {step: four('walk', what.step), go: [], up: four('up', what.up), ride: four('ride', what.ride), kids: what.kids}
   }
   const pick = (seed: number) => { const x = wob(seed * 31 + 7); return x < 0.5 ? o.cA : x < 0.62 ? o.cB : SHIRTS[Math.floor(wob(seed * 17 + 3) * SHIRTS.length)]! }
   async function dress(c: Crowd): Promise<void> {
     // these stand beside him: the near bodies (`near-*`), the far ones only where the near did not come; a rider is far away on his saddle
-    const era = crowdOf(o.year()), of = (k: string) => loadSet(era.replace('crowd', k) as SetId), near = c.step.length || c.up.length ? await of('near') : null
+    const era = crowdOf(o.year()), of = (k: string) => loadSet(era.replace('crowd', k) as SetId), near = c.step.length || c.up.length ? await (c.kids ? loadSet('near-class') : of('near')) : null
     const [walk, far] = await Promise.all([c.ride.length || (c.step.length && !near) ? of('walk') : null, c.up.length && !near ? loadSet(era) : null]), mats = new Map<string, THREE.Material>()
     const wear = (from: string, who: number, map: THREE.Texture | null, walks: boolean) => { const k = from + who + (walks ? 'w' : ''); let m = mats.get(k); if (!m) mats.set(k, m = crowdMaterial(keep, map, light, scarf, walks)); return m }
     const put = (g: THREE.Group | null, from: string, poses: readonly string[]) => { for (const x of g ? peopleOf(g) : []) {
-      const walks = x.pose === 'w0', im = poses.includes(x.pose) ? (walks ? c.step : x.pose === 'up' ? c.up : c.ride)[x.who] : undefined; if (!im) { x.geo.dispose(); continue }
-      if (walks) { const go = new THREE.InstancedBufferAttribute(new Float32Array(im.instanceMatrix.count), 1); go.setUsage(THREE.DynamicDrawUsage); x.geo.setAttribute('aGo', go); c.go[x.who] = go }
-      im.geometry = keep(x.geo); im.material = wear(from, x.who, x.map, walks); im.userData.in = true } }
+      const walks = x.pose === 'w0', all = poses.includes(x.pose) ? (walks ? c.step : x.pose === 'up' ? c.up : c.ride) : []; if (!all[x.who]) { x.geo.dispose(); continue }
+      // (a class is a boy and a girl: each of them stands for two of the four)
+      for (const who of c.kids ? [x.who, x.who + 2] : [x.who]) { const im = all[who]; if (!im) continue; const geo = who === x.who ? x.geo : x.geo.clone()
+        if (walks) { const go = new THREE.InstancedBufferAttribute(new Float32Array(im.instanceMatrix.count), 1); go.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aGo', go); c.go[who] = go }
+        im.geometry = keep(geo); im.material = wear(from, x.who, x.map, walks); im.userData.in = true } } }
     put(near, 'n', ['w0', 'up']); put(walk, 'f', near ? ['ride'] : ['ride', 'w0']); put(far, 'f', ['up'])
   }
   const LAID: ReadonlySet<SetId> = new Set<SetId>(['yard', 'corner'])
@@ -151,7 +155,7 @@ export function createUltras(o: {
   const sign = (name: string, ...parts: THREE.BufferGeometry[]) => { const g = built(...parts); return inst(g, paint, 3, 'clue-' + name, clues) }
   const signs = {
     paint: sign('paint', disc(0.13, 0.12, -0.05, '#f4f1e8', 1.3), disc(0.05, -0.08, -0.12, '#f4f1e8'), disc(0.035, -0.16, 0.02, '#f4f1e8'), disc(0.028, 0.31, -0.14, '#f4f1e8'), part(new THREE.CylinderGeometry(0.1, 0.09, 0.2, 16, 1).translate(-0.34, 0.1, -0.02), '#8d949b'), disc(0.092, -0.34, -0.02, '#f4f1e8', 1, 0.202), part(new THREE.BoxGeometry(0.035, 0.07, 0.008).translate(-0.31, 0.16, -0.125), '#f4f1e8')),
-    cloth: sign('cloth', part(new THREE.BoxGeometry(0.07, 0.34, 0.012).rotateZ(0.16).translate(0.5, 1.45, 0.16), '#efe6cf'), part(new THREE.BoxGeometry(0.02, 0.2, 0.01).rotateZ(-0.22).translate(0.45, 1.2, 0.15), '#efe6cf'), part(new THREE.BoxGeometry(0.014, 0.16, 0.01).rotateZ(0.3).translate(0.52, 1.18, 0.15), '#5a5650')),
+    cloth: sign('cloth', /* a corner of the banner, in the club's own cloth, shut in the hinge, and what frays out of it (two white boards stood in the air there, 26.12.2026) */ part((() => { const g = new THREE.PlaneGeometry(0.16, 0.3, 4, 6), p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const k = (p.getY(i) + 0.15) / 0.3; p.setX(i, p.getX(i) * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, 0.25 + k * 0.6))) - 0.02 * Math.sin(k * 7)); p.setZ(i, 0.02 * Math.sin(p.getX(i) * 40 + k * 3)) } const b = g.clone(); b.scale(1, 1, -1); const ix = b.index!; for (let i = 0; i < ix.count; i += 3) { const t = ix.getX(i); ix.setX(i, ix.getX(i + 1)); ix.setX(i + 1, t) } const m = mergeGeometries([g, b])!; m.computeVertexNormals(); return m.translate(0.52, 1.36, 0.15) })(), o.cA), ...[-0.03, 0, 0.035].map((x, k) => part(new THREE.BoxGeometry(0.007, 0.13 - k * 0.02, 0.004).rotateZ(0.2 * (k - 1)).translate(0.52 + x, 1.16, 0.15), o.cA))),
     bowl: sign('bowl', part(new THREE.CylinderGeometry(0.13, 0.09, 0.07, 18).translate(0.2, 0.035, -0.03), '#7d9aa3'), disc(0.108, 0.2, -0.03, '#efe9dc', 1, 0.071)),
     flour: sign('flour', disc(0.2, 0.05, -0.04, '#d9d3c6', 1.6), disc(0.09, -0.3, -0.1, '#d9d3c6'), part(new THREE.CylinderGeometry(0.15, 0.17, 0.42, 12).translate(-0.36, 0.21, 0.0), '#cdbf9f'), part(new THREE.CylinderGeometry(0.05, 0.13, 0.09, 12).translate(-0.36, 0.46, 0.0), '#bfae8a')),
   }
@@ -169,7 +173,7 @@ export function createUltras(o: {
     for (const w of s.ways) { more(ways, {u: w.side * 2.95, y: 0, v: w.v}, 1, w.side < 0 ? -Math.PI : 0); if (w.on) { more(spots, {u: w.side * 2.0, y: 0.03, v: w.v}, [2.6, 1, 2.4], 0, 0, TOWN.glow, 0.55) } }
     for (const p of s.safe) { if (alley && Math.abs(p.u) > 1) { more(nooks, {u: Math.sign(p.u) * 2.95, y: 0, v: p.v}, 1, p.u < 0 ? -Math.PI : 0); more(dark, {u: p.u, y: 0.025, v: p.v}, [2.9, 1, 2.7]) }
       if (p.on) { more(marks, {u: p.u, y: 0.04, v: p.v}, 1.5, 0, 0, o.accent, 0.85) } }
-    for (const l of s.lamps) { more(spots, {u: l.u, y: 0.03, v: l.v}, l.r * 2.6, 0, 0, TOWN.lamp, 0.26); more(bulbs, {u: l.u, y: s.set === 'store' ? 2.5 : 3.7, v: l.v}, 0.3, 0, 0, TOWN.lamp, 0.7) }
+    for (const l of s.lamps) { more(spots, {u: l.u, y: 0.03, v: l.v}, l.r * 2.6, 0, 0, TOWN.lamp, 0.26); /* the storeroom has its bulb; over an alley nothing hangs, and seen from above the glow lay in the air by itself (26.12.2026) */ if (s.set === 'store') more(bulbs, {u: l.u, y: 2.5, v: l.v}, 0.3, 0, 0, TOWN.lamp, 0.7) }
     for (const c of s.cones) { col.set(TOWN.lamp).lerp(red, Math.min(1, c.hot * 1.15)); const tint = '#' + col.getHexString(); more(beams, {u: c.at.u, y: 0.05, v: c.at.v}, c.len, c.face, 0, tint, 0.55 + 0.5 * c.hot) }
     for (const r of s.rings) more(rings, {u: r.u, y: 0.045, v: r.v}, r.r * 2.4, 0, 0, o.chalk, 0.75 * Math.max(0, r.k))
     // what is theirs is drawn in nobody's colour; what is his own end's, in his
@@ -200,9 +204,11 @@ export function createUltras(o: {
       if (s.market) for (const d of [-1, 1]) { const c = Math.cos(t.yaw), n = Math.sin(t.yaw), a = d * 4.75, b = 1.6 + 3.4 * wob(t.side * 3 + d); more(stalls, {u: t.u + c * a - n * b, y: 0.1, v: t.v + n * a + c * b}, 1, t.yaw + (d > 0 ? 0 : -Math.PI)) } }
     bike(f.hero.at, 0, (f.hero.pose.dive ?? 0) * 1.12, 0); f.cast.forEach(c => bike(c.at, c.face, 0, 0))
     s.riders.forEach((r, i) => { if (i === 0 && f.cast.length) return
+      // the column's own are drawn for the distance: none of them rides through the lens, or stands a step from it at the gate (25.12.2026)
+      if (Math.hypot(r.at.u - f.cam.at.u, r.at.v - f.cam.at.v) < 5.2 && f.cam.at.y < 2.4) return
       bike(r.at, r.face, r.lean * 0.67, r.lost ? 0.6 : 0); more(riders.ride[r.who % 4]!, {...r.at, y: 0.2}, 1, r.face + Math.PI, -r.lean * 0.67, pick(r.who))
       if (r.wait) more(waiting, {...r.at, y: 0.04}, 2, 0, 0, o.accent, 1)
-      if (r.who % 3 === 1) more(flags, {u: r.at.u + Math.sin(r.face) * 0.5, y: 0.75, v: r.at.v - Math.cos(r.face) * 0.5}, 0.8, r.face + Math.PI / 2 + (f.still ? 0 : 0.16 * Math.sin(f.t * 7 + i)), 0, r.who % 2 ? o.cA : o.cB, 1) })
+      if (r.who % 3 === 1 && /* the one right behind him holds none: his cloth lay over the one you steer (26.12.2026) */ !(Math.abs(r.at.u - f.hero.at.u) < 1.7 && Math.abs(r.at.v - f.hero.at.v) < 9)) more(flags, {u: r.at.u + Math.sin(r.face) * 0.5, y: 0.75, v: r.at.v - Math.cos(r.face) * 0.5}, 0.8, /* it streams out from the column: straight behind him it was a red stick in the air */ r.face + Math.PI / 2 + (r.at.u > f.hero.at.u ? 0.7 : -0.7) + (f.still ? 0 : 0.16 * Math.sin(f.t * 7 + i)), 0, r.who % 2 ? o.cA : o.cB, 1) })
     for (const l of s.lights) { more(signals, {...l.at, y: 0.14}, 1.15, l.face); const y = l.red ? 3.68 : 3.04; more(tails, {u: l.at.u, y, v: l.at.v - 0.35}, l.red ? 0.8 : 0.7, l.face, 0, l.red ? red : go, 1.2); more(dim, {...l.at, y: 0.155}, 0.5) }
     for (const t of s.things) { if (t.k === 'car') { more(cars, t.at, 1, t.face); more(dim, {...t.at, y: 0.03}, [2.8, 1, 5.4], t.face) } else if (t.k === 'cart') { more(dim, {...t.at, y: 0.03}, [2, 1, 1.7], t.face); more(marksOf.fruit, t.at, 1.5, t.face) } else { more(dim, {...t.at, y: 0.03}, 1.7, t.face); more(marksOf[t.k], {...t.at, y: 0}, 1.6, t.face); more(beamsC, {...t.at, y: 0.04}, 3, 0, 0, TOWN.lamp, 0.4) } }
     arch.visible = !!s.gate && !!arch.userData.in; if (s.gate) { const c = Math.cos(s.gate.face), n = Math.sin(s.gate.face); arch.position.set(-(s.gate.at.u + n * 6.6), 0.16, s.gate.at.v - c * 6.6); arch.rotation.y = s.gate.face }
@@ -216,7 +222,7 @@ export function createUltras(o: {
   const sig = inst(gBox, paint, 2, 'signal', M), sigL = glows(3, M, 'signal-light'), quiet = mk(gBox, paint, 'quiet', M), end = mk(gBox, stone, 'the-ground', M); end.visible = false
   // where people are asleep: a blue plate with a white bed on it, on its post
   quiet.geometry = built(...[part(new THREE.CylinderGeometry(0.045, 0.045, 2.5, 8).translate(0, 1.25, 0), TOWN.steel), part(new THREE.BoxGeometry(0.95, 0.95, 0.05).translate(0, 2.7, 0), '#2f5f9e'), part(new THREE.BoxGeometry(0.62, 0.09, 0.07).translate(0, 2.62, 0), o.chalk), part(new THREE.BoxGeometry(0.08, 0.42, 0.07).translate(0.3, 2.68, 0), o.chalk), part(new THREE.BoxGeometry(0.08, 0.24, 0.07).translate(-0.3, 2.56, 0), o.chalk), part(new THREE.BoxGeometry(0.2, 0.12, 0.07).translate(0.13, 2.76, 0), o.chalk)])
-  const drumM = drumOf(M), torchM = mk(gBox, paint, 'hand-flare', M), glowM = glows(8, M, 'flare-light'), smokeM = inst(gPlane, basic({map: o.soft, color: '#ffffff', opacity: 0.2, side: THREE.DoubleSide}), 28, 'smoke', M, true)
+  const drumM = drumOf(M), twoM = mk(gStick, paint, 'stick', M), torchM = mk(gBox, paint, 'hand-flare', M), glowM = glows(8, M, 'flare-light'), smokeM = inst(gPlane, basic({map: o.soft, color: '#ffffff', opacity: 0.2, side: THREE.DoubleSide}), 28, 'smoke', M, true)
   const burning = (into: THREE.InstancedMesh, smoke: THREE.InstancedMesh, at: L3, lit: number, f: ArenaFrame, i: number) => {
     const k = f.still ? 1 : 1 + 0.07 * Math.sin(f.t * 5.3 + i) + 0.04 * Math.sin(f.t * 8.9 + i * 2)
     more(into, at, 2 * lit * k, 0, 0, o.bright, 0.8 * lit); more(into, at, 0.6 * lit * k, 0, 0, '#ffffff', lit)
@@ -232,7 +238,7 @@ export function createUltras(o: {
     landM.slide(s.along); const last = s.signs.find(x => x.k === 'gate')?.v ?? 99, hush = s.signs.some(x => x.k === 'hush' && Math.abs(x.v) < 12)
     for (let k = Math.ceil((s.along - 8) / 6.5); k * 6.5 - s.along < Math.min(60, last - 9); k++) { if (wob(k * 3 + 1) > 0.7) continue
       const d = wob(k * 7) < 0.5 ? -1 : 1, w = Math.floor(wob(k * 11) * 4), at = {u: d * (4.35 + 0.5 * wob(k * 13)), y: 0.14, v: k * 6.5 + 2 * wob(k * 5) - s.along}, up = !hush && s.loud > 0.35 + 0.6 * wob(k * 17) && folk.up[w]!.userData.in, im = (up ? folk.up : folk.step)[w]!
-      const n = more(im, up && !f.still ? {...at, y: at.y + 0.08 * Math.abs(Math.sin(f.t * 6 + k))} : at, 0.94 + 0.12 * wob(k * 19), d * Math.PI / 2 + Math.PI, 0, pick(k + 60)); if (!up && n >= 0) folk.go[w]?.setX(n, 0.25); more(under, {...at, y: 0.155}, 0.8) }
+      const n = more(im, up && !f.still ? {...at, y: at.y + 0.08 * Math.abs(Math.sin(f.t * 6 + k))} : at, 0.94 + 0.12 * wob(k * 19), d * Math.PI / 2 + Math.PI, 0, pick(k + 60)); if (!up && n >= 0) folk.go[w]?.setX(n, WAIT); more(under, {...at, y: 0.155}, 0.8) }
     for (const g of folk.go) if (g) g.needsUpdate = true
     more(under, {...f.hero.at, y: 0.025}, 0.95); for (const c of f.cast) more(under, {...c.at, y: 0.025}, 0.95)
     quiet.visible = false; end.visible = false
@@ -241,7 +247,7 @@ export function createUltras(o: {
       else if (x.k === 'hush') { quiet.visible = true; quiet.position.set(-3.6, 0.14, x.v); quiet.rotation.y = 0.25; more(under, {u: 3.6, y: 0.155, v: x.v}, 0.45) }
       else { end.visible = !!end.userData.in; end.position.set(0, 0.16, x.v - 6.6) } }
     s.flares.forEach((x, i) => burning(glowM, smokeM, {...x.at, y: x.at.y + 0.16}, x.lit, f, i))
-    drumM.skin.visible = drumM.stick.visible = s.drum && !!drumM.skin.userData.in; torchM.visible = s.flares.length > 0 && !!torchM.userData.in
+    drumM.skin.visible = drumM.stick.visible = s.drum && !!drumM.skin.userData.in; twoM.visible = false; torchM.visible = s.flares.length > 0 && !!torchM.userData.in
     sent(way, ...folk.step, ...folk.up, under, banners, sig, sigL, glowM, smokeM)
   }
 
@@ -280,7 +286,7 @@ export function createUltras(o: {
   const model = (path: string, into: THREE.InstancedMesh | THREE.Mesh, second?: string) => o.model(path, (g, m) => { into.geometry = g; into.material = m; into.userData.in = true }, second)
   const tabor = (d: ReturnType<typeof drumOf>) => piece('tabor', d.skin, {...TOWN, steel: '#9aa0a6', line: o.chalk}).then(ok => { if (ok && !d.skin.userData.worn) { d.skin.userData.worn = true; d.skin.geometry = built(d.skin.geometry.toNonIndexed(), strap()) } return ok })
   const LOAD: Record<UltraKind, () => Promise<unknown>[]> = {
-    sneak: () => [piece('alley', lane, TOWN, GAIN.night), piece('washing', over, TOWN, GAIN.night), piece('nook', nooks, TOWN, GAIN.night), piece('doorway', ways, TOWN, GAIN.night), piece('doors', doors, {...TOWN, plaster: '#cfc3b3', wood: '#b08a66', steel: '#a9b1b8', door: '#7fa3a0', line: '#ece9e2'}, GAIN.night), piece('store', store, TOWN, GAIN.night), piece('shelf', blocks.shelf, TOWN, GAIN.night), piece('shutter', shut, TOWN, GAIN.night), piece('roll', loot.roll, {...TOWN, cloth: '#ffffff', club: '#5a5650'}, GAIN.night), piece('bag', loot.bag, {...TOWN, cloth: '#ffffff', club: '#ffffff'}, GAIN.night), piece('box', loot.box),
+    sneak: () => [piece('alley', lane, TOWN, GAIN.night), piece('washing', over, TOWN, GAIN.night), piece('nook', nooks, TOWN, GAIN.night), piece('doorway', ways, TOWN, GAIN.night), piece('doors', doors, {...TOWN, plaster: '#cfc3b3', wood: '#b08a66', steel: '#a9b1b8', door: '#7fa3a0', line: '#ece9e2'}, GAIN.night), piece('store', store, TOWN, GAIN.night), piece('shelf', blocks.shelf, TOWN, GAIN.night), piece('shutter', shut, TOWN, GAIN.night), piece('roll', loot.roll, {...TOWN, cloth: '#ffffff', club: '#5a5650'}, GAIN.night), piece('bag', loot.bag, {...TOWN, cloth: '#ffffff', club: '#ffffff'}, GAIN.night), piece('box', loot.box, {...TOWN, wood: '#c2a27a'}, GAIN.night),
       model('street/dumpster-open', blocks.dumpster), model('street/crates-fruit', blocks.crates), model('street/crates-bottles', blocks.bottles), model('street/set-tyres', blocks.tyres), model('street/bin-old', blocks.bin)],
     convoy: () => [piece('street', road), piece('stall', stalls), piece('signal', signals), piece('flag', flags, {...TOWN, cloth: '#ffffff'}), piece('gate', arch), dress(riders), dress(kerbside).then(() => { for (const g of kerbside.go) if (g) { g.array.fill(0.25); g.needsUpdate = true } }), model('street/scooter', bikes, o.cA), model('vehicles/' + ((o.year() ?? 1995) >= 1996 ? 'saloon-98' : 'sedan-84'), cars), model('street/crates-fruit', marksOf.fruit), model('street/crates-bottles', marksOf.bottles), model('street/set-tyres', marksOf.tyres)],
     march: () => [piece('street', way), piece('signal', sig), piece('flag', banners, {...TOWN, cloth: '#ffffff'}), piece('gate', end), piece('flare', torchM, {...TOWN, cloth: o.strong, club: o.strong}), tabor(drumM), dress(folk)],
@@ -293,7 +299,8 @@ export function createUltras(o: {
     if (!d.stick.visible || !grip(who, side, palmA, axisA)) { d.stick.visible = false; return }
     g.updateWorldMatrix(true, false); if (axisA.y < 0) axisA.negate(); axisB.copy(palmA).add(axisA); g.worldToLocal(palmA); g.worldToLocal(axisB).sub(palmA)
     // from the fist to the middle of the skin
-    axisB.copy(d.skin.position).setY(d.skin.position.y + 0.02).sub(palmA).normalize(); d.stick.quaternion.setFromUnitVectors(UP, axisB); d.stick.position.copy(palmA).addScaledVector(axisB, 0.1)
+    if (palmA.y > d.skin.position.y + 0.55) axisB.set(0, 1, 0.12).normalize() /* a fist in the air holds it up like a fist does (its two heads hung beside his cheeks, 26.12.2026) */
+    else axisB.copy(d.skin.position).setY(d.skin.position.y + 0.02).sub(palmA).normalize(); d.stick.quaternion.setFromUnitVectors(UP, axisB); d.stick.position.copy(palmA).addScaledVector(axisB, 0.1)
   }
   return {
     bench: {film, group, mk, inst, more, clear, sent, piece, part, built, cues, close, shades, glows, pools, drumOf, beat, gBox, gPlane, gFlat, TOWN, crowd, dress, pick},
@@ -308,7 +315,7 @@ export function createUltras(o: {
           more(bulbs, {u: -(palmA.x + axisB.x * 0.17), y: palmA.y + axisB.y * 0.17, v: palmA.z + axisB.z * 0.17}, 0.24, 0, 0, '#ffffff', 1.1) }
         sent(bulbs)
       } else if (s.k === 'march') {
-        const lit = torchM.visible; beat(M, drumM, 'hero', lit ? 'l' : 'r', grip)
+        const lit = torchM.visible; twoM.visible = drumM.stick.visible && !lit; beat(M, drumM, 'hero', lit ? 'l' : 'r', grip); /* two sticks, one in each fist (the left hung shut and empty over the rim, 26.12.2026) */ beat(M, {skin: drumM.skin, stick: twoM}, 'hero', 'l', grip)
         if (lit && grip('hero', 'r', palmA, axisA)) { M.updateWorldMatrix(true, false); if (axisA.y < 0) axisA.negate(); axisB.copy(palmA).add(axisA); M.worldToLocal(palmA); M.worldToLocal(axisB).sub(palmA).normalize(); torchM.quaternion.setFromUnitVectors(UP, axisB); torchM.position.copy(palmA).addScaledVector(axisB, 0.075); torchM.scale.setScalar(1.25) }
       } else if (s.k === 'wake') {
         beat(W, drumW, 'hero', 'l', grip)

@@ -12,6 +12,10 @@ import {STAGE_WORDS} from '../../acts/stage-words'
 import {MINI_ACT_WORDS} from './words-minis'
 
 export const HANDS_WORDS: Record<string, string> = {
+  // his father's pace on any day but the one with the telephone (cards.ts PLAIN)
+  'story.act.dads-pace.walk.do': 'Walk at his pace', 'story.act.dads-pace.walk.scene': 'A street, two of them side by side, one slower.',
+  'story.act.dads-pace.walk.hint.walk': '“No hurry. We’ve got the whole street.”',
+  'story.act.dads-pace.walk.detail': 'Tap once each time his foot lands. Too early and you’re ahead of him. Too late and you’re behind.',
   ...BIBLE_ACT_WORDS,
   ...ARC_ACT_WORDS,
   ...MINI_ACT_WORDS,

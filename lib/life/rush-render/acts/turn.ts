@@ -14,6 +14,7 @@ import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {loadModel, studioMaterial} from '../look/field'
 import {GAIN, toned, type Finish} from './film'
 import type {ActPicture, PictureKit} from './plugs'
+import {WAIT} from './set'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 /** rust, and what is under it */
@@ -22,7 +23,7 @@ const RUST = '#8a5236', RUST_DARK = '#5d3826', IRON = '#8b9298'
 const OUT = 0.05
 /** where each thing lies once it is on the friend's blanket (or before it leaves it) */
 const PILE: Partial<Record<JobId, {at: L3; yaw: number; pitch: number}>> = {
-  seat: {at: {u: -0.62, y: 0.2, v: 1.98}, yaw: 0.35, pitch: 0}, clock: {at: {u: -1.12, y: 0.27, v: 2.26}, yaw: -0.2, pitch: 0.22}, bell: {at: {u: -0.42, y: 0.12, v: 1.62}, yaw: 0.5, pitch: 0},
+  seat: {at: {u: -0.62, y: 0.2, v: 1.98}, yaw: 0.35, pitch: 0}, clock: {at: {u: -1.12, y: 0.27, v: 2.26}, yaw: -0.2, pitch: 0.22}, /* on its side, the bracket under it: standing on its lip it looked hung on the air */ bell: {at: {u: -0.42, y: 0.145, v: 1.56}, yaw: 0.5, pitch: 1.5},
   rail: {at: {u: -0.92, y: 0.06, v: 2.36}, yaw: 0.05, pitch: 1.5}, board: {at: {u: -1.0, y: 0.04, v: 1.86}, yaw: 0.25, pitch: 0},
 }
 const palm = new THREE.Vector3(), way = new THREE.Vector3(), white = '#ffffff'
@@ -63,10 +64,10 @@ export function drawTurn(o: PictureKit): ActPicture {
   /* ─── the founder's door: a passage, one pipe that goes round it, a hatch in the ceiling ─── */
   const store = mk(gBox, o.stone, 'store', place.leak); store.position.z = TURN.wall - 14.2 + 0.2
   const wet = inside('#a79c8c', 'plaster'), band = inside(TOWN.door, 'door'), lead = LOOK.steel
-  mk(built(box(5.9, 1.66, 0.16, 0, 1.88, 2.56, wet, 'plaster'), box(5.9, 1.06, 0.18, 0, 0.53, 2.55, band, 'door'), box(5.9, 0.12, 9.6, 0, 2.76, -2.2, inside('#8f8a82', 'concrete'), 'concrete'), box(0.92, 0.68, 0.6, 1.02, 2.38, 2.14, wet, 'plaster'), box(0.84, 0.02, 0.5, 1.02, 2.035, 2.12, TOWN.dark, 'dark')), o.stone, 'passage', place.leak)
+  mk(built(box(5.9, 1.66, 0.16, 0, 1.88, 2.56, wet, 'plaster'), box(5.9, 1.06, 0.18, 0, 0.53, 2.55, band, 'door'), box(5.9, 0.12, 9.6, 0, 2.76, -2.2, inside('#8f8a82', 'concrete'), 'concrete'), /* the boxed-in shaft over the pipe, painted boards with an edge round it: in the wall's own plaster it was a pale square on the wall (26.12.2026) */ box(0.92, 0.68, 0.6, 1.02, 2.38, 2.14, inside('#5d6a60', 'door'), 'door'), box(0.98, 0.05, 0.66, 1.02, 2.065, 2.12, inside('#48534b', 'door'), 'door'), ...[0.58, 1.46].map(u => box(0.05, 0.62, 0.02, u, 2.4, 1.835, inside('#48534b', 'door'), 'door')), box(0.84, 0.02, 0.5, 1.02, 2.035, 2.12, TOWN.dark, 'dark')), o.stone, 'passage', place.leak)
   const pipe = (L: number, u: number, y: number, along: 'u' | 'y') => rusty(rod(0.05, L, u, y, 2.36, along, lead, 'steel', 16), 0.35), bend = (u: number, y: number) => rusty(part(new THREE.SphereGeometry(0.062, 14, 10).translate(-u, y, 2.36), lead, 'steel'), 0.45)
   mk(built(pipe(1.02, 0.05, 2.2, 'y'), bend(0.05, 1.62), pipe(1.65, 0.875, 1.62, 'u'), bend(1.7, 1.62), pipe(1.0, 1.7, 1.12, 'y'), bend(1.7, 0.62), pipe(0.98, 1.21, 0.62, 'u'), bend(0.72, 0.62), pipe(0.62, 0.72, 0.31, 'y'),
-    ...[[0.45, 1.62], [1.25, 1.62], [1.21, 0.62]].map(([u, y]) => box(0.05, 0.16, 0.14, u!, y!, 2.42, LOOK.steelDark, 'steel')), box(0.1, 0.16, 0.14, 0.86, 1.8, 2.4, LOOK.steelDark, 'steel'), rod(0.012, 0.5, 0.9, 2.46, 0.6, 'y', TOWN.dark, 'dark', 6)), o.paint, 'pipe', place.leak)
+    ...[[0.45, 1.62], [1.25, 1.62], [1.21, 0.62]].map(([u, y]) => box(0.05, 0.16, 0.14, u!, y!, 2.42, LOOK.steelDark, 'steel')), box(0.1, 0.16, 0.14, 0.86, 1.8, 2.4, LOOK.steelDark, 'steel'), rod(0.012, 0.5, 0.9, 2.46, 0.6, 'y', TOWN.dark, 'dark', 6), rod(0.03, 0.06, 0.9, 2.19, 0.6, 'y', TOWN.dark, 'dark', 8), part(new THREE.SphereGeometry(0.052, 12, 9).translate(-0.9, 2.12, 0.6), '#fff1cf')), o.paint, 'pipe', place.leak)
   const pool = new THREE.MeshStandardMaterial({color: '#46626a', roughness: 0.07, metalness: 0.1, transparent: true, opacity: 0.74, depthWrite: false}); o.keep(pool)
   const water = mk(gFlat, pool, 'water', place.leak), drops = inst(o.keep(new THREE.OctahedronGeometry(0.006, 1).scale(0.6, 3.2, 0.6)), o.basic({color: white, opacity: 0.6}), lite ? 60 : 110, 'drops', place.leak, true), rounds = cues(8, place.leak, 'ripples', {flat: true, real: true}), stains = inst(gPlane, o.basic({map: o.blob, side: THREE.DoubleSide}), 5, 'wet', place.leak, true), sheets = inst(built(box(0.2, 0.004, 0.28, 0, 0, 0, TOWN.paper, 'paper')), o.paint, 3, 'papers', place.leak)
   water.scale.set(5.86, 1, 9.4); water.position.set(0, 0, -2.2)
@@ -104,7 +105,10 @@ export function drawTurn(o: PictureKit): ActPicture {
     ...Array.from({length: 11}, (_, i) => rusty(part(new THREE.TorusGeometry(0.0125, 0.0022, 5, 16).rotateX(0.12).translate(0, 0, 0.001 + i * 0.006), i % 2 ? IRON : LOOK.steelHi, 'steel'), i < 4 ? 0.2 : 0.55)))
   const bolts = inst(head, o.paint, 9, 'bolts', G, true), washers = inst(built(rusty(part(new THREE.CylinderGeometry(0.04, 0.04, 0.005, 24).rotateX(Math.PI / 2), LOOK.washer, 'steel'), 0.6)), o.paint, 9, 'washers', G, true)
   // a ring that grips all six sides at one end, his fist round the other
-  const spanner = mk(built(part(new THREE.TorusGeometry(0.038, 0.011, 8, 24), LOOK.steelHi, 'steel'), box(0.15, 0.02, 0.009, 0.115, 0, -0.012, LOOK.chrome, 'steel'), box(0.12, 0.008, 0.011, 0.12, 0, -0.012, LOOK.chromeDark, 'steel'), part(new THREE.TorusGeometry(0.02, 0.009, 7, 16, Math.PI * 1.45).rotateZ(-Math.PI * 0.72 + Math.PI).translate(-0.21, 0, -0.012), LOOK.steelHi, 'steel')), o.paint, 'spanner', G)
+  /* (the open end is one forged piece with the shaft, its mouth away from the fist: it was a broken ring that touched him by one tip, 26.12.2026) */
+  const jaw = (() => { const R = 0.034, w = 0.0145, a = Math.asin(w / R), sh = new THREE.Shape(); sh.absarc(0, 0, R, Math.PI - a, -Math.PI + a, true); sh.lineTo(0.006, -w); sh.lineTo(0.006, w); sh.closePath()
+    return new THREE.ExtrudeGeometry(sh, {depth: 0.009, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 2, curveSegments: 20}).translate(0, 0, -0.0045).rotateZ(0.26).translate(-0.207, 0, -0.012) })()
+  const spanner = mk(built(part(new THREE.TorusGeometry(0.038, 0.011, 8, 24), LOOK.steelHi, 'steel'), box(0.15, 0.02, 0.009, 0.115, 0, -0.012, LOOK.chrome, 'steel'), box(0.12, 0.008, 0.011, 0.12, 0, -0.012, LOOK.chromeDark, 'steel'), part(jaw, LOOK.steelHi, 'steel')), o.paint, 'spanner', G)
   // which way round: an arrow bent about the bolt, thin as chalk
   const arc = (() => { const R = 0.2, w = 0.0045, N = 40, from = 0.5, to = from + Math.PI * 1.25, pos: number[] = [], ix: number[] = []
     for (let i = 0; i <= N; i++) { const a = from + ((to - from) * i) / N, k = w * (0.25 + 0.75 * (i / N)); pos.push(Math.cos(a) * (R - k), Math.sin(a) * (R - k), 0, Math.cos(a) * (R + k), Math.sin(a) * (R + k), 0); if (i < N) { const j = i * 2; ix.push(j, j + 1, j + 2, j + 1, j + 3, j + 2) } }
@@ -127,7 +131,7 @@ export function drawTurn(o: PictureKit): ActPicture {
     asked = Promise.all([piece('terrace', stand, {...TOWN, club: o.cA}, GAIN.evening), piece('hall', hall, {...TOWN, wood: '#8a6d4d', door: '#6b5842', dark: '#3a3f47', plaster: '#b3a899'}, GAIN.room), piece('store', store, TOWN, GAIN.room), piece('bucket', pail, {...TOWN, club: LOOK.washer, steel: LOOK.washer}, GAIN.room), dress(folk), wagon]).then(x => { if (x.includes(false)) asked = null }, () => { asked = null }) }
   hatch.position.set(1.44, 0, 1.3); hatch.rotation.y = Math.PI / 2
 
-  const person = (i: number, u: number, v: number, yaw: number, up: boolean) => { const w = i % 4, im = (up && folk.up[w]?.userData.in ? folk.up : folk.step)[w]; if (!im?.userData.in) return; const n = more(im, {u, y: 0, v}, 0.98 + 0.05 * wob(i), yaw, 0, pick(i * 5 + 1), 1.2); if (im === folk.step[w] && n >= 0) folk.go[w]?.setX(n, 0.02); more(feet, {u, y: 0.024, v}, 0.8) }
+  const person = (i: number, u: number, v: number, yaw: number, up: boolean) => { const w = i % 4, im = (up && folk.up[w]?.userData.in ? folk.up : folk.step)[w]; if (!im?.userData.in) return; const n = more(im, {u, y: 0, v}, 0.98 + 0.05 * wob(i), yaw, 0, pick(i * 5 + 1), 1.2); if (im === folk.step[w] && n >= 0) folk.go[w]?.setX(n, WAIT); more(feet, {u, y: 0.024, v}, 0.8) }
 
   function draw(f: ArenaFrame) {
     const s = f.scene; if (s.k !== 'turn') return

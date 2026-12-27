@@ -15,7 +15,10 @@ import type {ActId} from '../story/script/types'
 import {burst, capped, clamp, lerp, resultOf, seeded, type ActCall, type Act3dDef, type Act3dState, type ArenaActor, type L3, type Stars} from './types'
 
 export const SWAP_WALL = 'swap-wall' as unknown as ActId
-export const SWAP = {deals: 3, deck: 7, dealS: 15, flickS: 0.17, tellAt: 0.1, tellS: 0.62, answerS: 1.35, wallV: 3.3, edgeV: 1.6, from: {u: 0, y: 0.42, v: 0.5}, throws: 1, leaner: 0.02, limitS: 78, hisV: 1.42, pack: {u: 0.02, y: 0.78, v: 0.66}} as const
+/** it is over: the two of them get up off the paving, and the picture has both (a kneeling boy with his arms in the air was the last of it, 25.12.2026) */
+const ease = (k: number) => k * k * (3 - 2 * k)
+const upOf = (s: SwapS): number => s.v !== 'cafe' && s.phase === 'end' ? ease(clamp(s.phaseT / 0.8)) : 0
+export const SWAP = {deals: 3, deck: 7, dealS: 15, flickS: 0.17, tellAt: 0.1, tellS: 0.62, answerS: 1.35, wallV: 3.3, edgeV: 1.6, from: {u: 0, y: 0.42, v: 0.5}, throws: 1, leaner: 0.02, limitS: 78, hisV: 1.42, pack: {u: 0.02, y: 0.95, v: 0.44}} as const
 /** what he does when a card goes by: he has it, he needs it and says so, he needs it and hides it */
 export type Mind = 'got' | 'need' | 'hides'
 export type Thrown = {mine: boolean; u: number; v: number; y: number; t0: number; to: {u: number; v: number; /** it hits the wall first, and where it comes back from there */ hit: boolean; lean: boolean; out: boolean}; spin: number; done: boolean}
@@ -124,16 +127,16 @@ export const SWAP_DEF: Act3dDef<SwapS> = {
   meter: s => clamp(s.phase === 'wall' || s.phase === 'end' ? 0.6 + 0.4 * (s.turn / (SWAP.throws * 2)) : (s.deal + (s.phase === 'answer' ? 1 : 0)) / SWAP.deals * 0.6), plane: () => null, score: s => s.won, clock: s => (s.v === 'cafe' ? 17 * 60 + 5 : 10 * 60 + 15),
   scene: s => ({k: 'swap', v: s.v, phase: s.phase, deal: s.deal, top: s.top, flip: clamp((s.t - s.topT) / SWAP.flickS), pull: s.pull, offer: s.offer ? {k: clamp(s.phaseT / 0.35), good: s.offer.good, top: s.offer.top} : null, tell: tell(s), ground: s.phase === 'answer' && s.offer?.good ? clamp((s.phaseT - 0.4) / 0.5) : 0, won: s.won,
     cards: s.thrown.map(c => ({...cardAt(s, c), mine: c.mine, best: c.done && gap(s, c) < 9 && gap(s, c) === Math.min(nearest(s, true), nearest(s, false))})), aim: s.phase === 'wall' && s.turn % 2 === 1, left: Math.ceil((SWAP.throws * 2 - s.turn) / 2)}),
-  hero: s => { const table = s.v === 'cafe', y0 = table ? 0 : 0, wall = s.phase === 'wall' || s.phase === 'end', p = SWAP.pack
-    return {at: {u: wall ? 0.32 : 0, y: y0, v: wall ? -0.02 : -0.12}, face: wall ? 0.05 : 0, pose: {speed: 0, crouch: table ? 0 : 1, knees: !table, sit: table, lookDown: 0.5, mood: s.phase === 'end' ? (s.took ? 'laugh' : 'worried') : 'neutral', grip: 0.8, celebrate: s.phase === 'end' && !!s.took,
-      reachL: wall ? null : {u: p.u - 0.09, y: (table ? 0.25 : 0) + p.y - 0.13, v: p.v - 0.02}, reachR: wall ? {u: 0.1, y: (table ? 0.86 : 0.6) + (s.swipe.length ? 0.06 : 0), v: 0.42} : {u: p.u + 0.1, y: (table ? 0.25 : 0) + p.y - 0.06 + 0.05 * clamp(1 - (s.t - s.topT) / SWAP.flickS), v: p.v + 0.02}}} },
-  cast: s => { const k = tell(s), table = s.v === 'cafe', wall = s.phase === 'wall' || s.phase === 'end', c = s.phase === 'answer' && s.offer
-    const him: ArenaActor & {who: string} = {who: 'mate', at: wall ? {u: -0.95, y: 0, v: table ? 1.9 : 0.35} : {u: 0, y: 0, v: SWAP.hisV + (table ? 0.3 : 0)}, face: wall && !table ? -0.12 : Math.PI, pose: {speed: 0, crouch: table ? 0 : 1, knees: !table, sit: table, lean: 0.16 * k, lookDown: wall ? 0.4 : table ? -0.2 : -0.22, mood: c ? (c.good ? 'surprised' : 'laugh') : k > 0.3 ? 'surprised' : aloud(s) === 'need' ? 'smile' : 'neutral',
-      reachR: wall ? null : {u: -0.2 + 0.08 * k, y: (table ? 0.25 : 0) + 0.82 - 0.1 * k, v: SWAP.hisV - 0.42 - 0.12 * k}, reachL: wall ? null : {u: 0.2, y: (table ? 0.25 : 0) + 0.6, v: SWAP.hisV - 0.3}, grip: 0.7}}
+  hero: s => { const table = s.v === 'cafe', y0 = 0, up = upOf(s), wall = s.phase === 'wall' || s.phase === 'end', p = SWAP.pack
+    return {at: {u: wall ? (table ? 0 : 0.32) : 0, y: y0, v: wall ? (table ? -0.32 : -0.02) : -0.12}, face: wall ? 0.05 - 0.15 * up : 0, pose: {speed: 0, crouch: table ? 0 : 1 - up, knees: !table && up < 0.05, sit: table, lookDown: 0.5 - 0.4 * up, mood: s.phase === 'end' ? (s.took ? 'laugh' : 'worried') : 'neutral', grip: 0.8, celebrate: s.phase === 'end' && !!s.took,
+      /* a hand at each side of the pack, where he sees them: the cards stood in the air by themselves (25.12.2026) */ reachL: wall ? null : {u: p.u - 0.075, y: (table ? 0.25 : 0) + p.y - 0.055, v: p.v - 0.05}, reachR: s.phase === 'end' ? null /* nothing in it any more */ : wall ? {u: 0.1, y: (table ? 0.86 : 0.6) + (s.swipe.length ? 0.06 : 0), v: 0.42} : {u: p.u + 0.08, y: (table ? 0.25 : 0) + p.y - 0.03 + 0.05 * clamp(1 - (s.t - s.topT) / SWAP.flickS), v: p.v + 0.02}}} },
+  cast: s => { const k = tell(s), table = s.v === 'cafe', wall = s.phase === 'wall' || s.phase === 'end', up = upOf(s), c = s.phase === 'answer' && s.offer
+    const him: ArenaActor & {who: string} = {who: 'mate', at: wall ? {u: -0.95 + 0.33 * up, y: 0, v: table ? 1.9 : 0.35} : {u: 0, y: 0, v: SWAP.hisV + (table ? 0.3 : 0)}, face: wall && !table ? -0.12 - 0.5 * up : Math.PI, pose: {speed: 0, crouch: table ? 0 : 1 - up, knees: !table && up < 0.05, sit: table, lean: 0.16 * k, lookDown: wall ? 0.4 * (1 - up) : table ? -0.2 : -0.22, mood: c ? (c.good ? 'surprised' : 'laugh') : k > 0.3 ? 'surprised' : aloud(s) === 'need' ? 'smile' : 'neutral',
+      reachR: wall ? null : {u: -0.235 + 0.08 * k, y: (table ? 0.25 : 0) + 0.79 - 0.1 * k, v: SWAP.hisV - 0.42 - 0.12 * k + (table ? 0.3 : 0)}, reachL: wall ? null : {u: 0.2, y: (table ? 0.25 : 0) + 0.6, v: SWAP.hisV - 0.3}, grip: 0.7}}
     return [him] },
   cam: (s, aspect) => { const tall = aspect < 1, lift = s.v === 'cafe' ? 0.27 : 0
     if (s.phase === 'wall' || s.phase === 'walk') return s.v === 'cafe' ? {at: {u: 0.02, y: 1.5, v: -0.14}, look: {u: 0.04, y: 0.74, v: 1.05}, fov: tall ? 60 : 44, rate: 3} : {at: {u: 0.02, y: 1.08, v: -0.34}, look: {u: 0.04, y: 0.3, v: 2.5}, fov: tall ? 60 : 44, rate: 3}
-    if (s.phase === 'end') return s.v === 'cafe' ? {at: {u: 0.5, y: 1.5, v: 2.3}, look: {u: 0, y: 1.05, v: 0.1}, fov: tall ? 50 : 38, rate: 3} : {at: {u: 0.9, y: 1.25, v: 3.1}, look: {u: 0.1, y: 0.86, v: -0.2}, fov: tall ? 56 : 40, rate: 3}
+    if (s.phase === 'end') return s.v === 'cafe' ? {at: {u: 0.62, y: 1.42, v: 2.2}, look: {u: 0.16, y: tall ? 0.86 : 1.05, v: 0.0}, fov: tall ? 52 : 38, rate: 3} : {at: {u: 0.9, y: 1.25, v: 3.1}, look: {u: 0.24, y: tall ? 0.52 : 0.86, v: -0.2}, fov: tall ? 56 : 40, rate: 3}
     // (with his own eyes: his hands and the pack are in the picture, his back is not, whatever his age)
-    return {at: {u: 0, y: 1.3 + lift, v: 0.06}, look: {u: 0, y: 0.94 + lift, v: 1.3}, fov: tall ? 60 : 46, rate: 4} },
+    return {at: {u: 0, y: 1.3 + lift, v: 0.06}, look: {u: 0, y: (tall ? 0.85 : 0.94) + lift, v: 1.3}, fov: tall ? 60 : 46, rate: 4} },
 }

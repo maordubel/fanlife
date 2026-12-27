@@ -19,7 +19,8 @@ import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {loadProp, type PropId} from '../look/props'
 import {TOWN, type Finish} from './film'
 import type {ActPicture, PictureKit} from './plugs'
-import {loadSet, painted, type SetId} from './set'
+import {redHeld} from '../human/coat'
+import {loadSet, painted, WAIT, type SetId} from './set'
 
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const {front: F, h: H, deep: D, wall: T} = HOUSE
@@ -68,7 +69,7 @@ reflectedLight.indirectDiffuse *= 0.2; reflectedLight.indirectSpecular *= 0.25;`
 }
 
 export function drawPanes(o: PictureKit): ActPicture {
-  const {bench, keep, lite, cA, cB, chalk, dark} = o, {mk, inst, more, clear, sent, part, built, pick} = bench, group = bench.group('acts3d-panes')
+  const {bench, keep, lite, cB, chalk, dark} = o, /* under a warm lamp a bright red is an orange, and that is another club's (26.12.2026) */ cA = '#' + redHeld(new THREE.Color(o.cA)).getHexString(), {mk, inst, more, clear, sent, part, built, pick} = bench, group = bench.group('acts3d-panes')
 
   /* ─── the light ─── */
   const light = {uPaneO: {value: new THREE.Vector3()}, uPaneEdge: {value: new Array<number>(LAMPS + 1).fill(0)}, uPaneAt: {value: Array.from({length: LAMPS}, () => new THREE.Vector3())}, uPaneLamp: {value: Array.from({length: LAMPS}, () => new THREE.Vector4())}, uPaneNight: {value: new THREE.Color('#465377')}}
@@ -116,7 +117,7 @@ export function drawPanes(o: PictureKit): ActPicture {
       bits: [...windowAt(-0.5, 1.86, 0.62, 0.7), rb(1.6, 0.04, 0.24, -0.42, 1.36, B - 0.13, TOWN.wood, 'wood'), ...[-0.92, -0.72, -0.1, 0.12].map((u, i) => cy(0.045, 0.04, 0.13 + 0.02 * (i % 2), u, 1.45, B - 0.14, ['#b4623a', '#c9cfd8', '#7a2a22', '#8f98a6'][i]!, 'plain')), ...doorAt(0.68, '#a9b7ab', 0.66), rb(0.2, 0.26, 0.012, 0.6, 1.5, B - 0.07, TOWN.paper, 'paper'), cy(0.045, 0.045, 0.014, 0.6, 1.53, B - 0.078, cA, 'plain', 'v')],
       props: [['stove', {u: -0.26, v: 1.74, yaw: Math.PI, s: [1.1, 1, 0.95]}], ['pot', {u: -0.26, y: 0.87, v: 1.62, s: 1.35}], ['hanging-lamp', {u: 0.12, y: 1.98, v: 1.35, s: [0.8, 0.8, 0.8]}], ['wooden-stool', {u: 0.86, v: 1.7, yaw: 0.4}]]}),
     // four steps of an end, a light that is all from the front, and a chair somebody is keeping
-    stand: () => ({wall: '#1a2234', dado: '#8b8f92', floor: '#8b8f92', as: 'plain', under: 'concrete', lamp: {u: 0, y: 2.9, v: 0.1, c: '#dfe9ff', k: 7.5, amb: 0.16},
+    stand: () => ({wall: '#1a2234', dado: '#8b8f92', floor: '#8b8f92', as: 'plain', under: 'concrete', lamp: {u: 0, y: 2.9, v: 0.1, c: '#dfe9ff', k: 4.4, amb: 0.14},
       bits: [...[0, 1, 2].flatMap(i => [rb(WIDE, 0.38, 0.5, 0, 0.19 + i * 0.38, F + 1.42 + i * 0.36, '#9a9ea1', 'concrete', 0.02), rb(WIDE, 0.03, 0.05, 0, 0.385 + i * 0.38, F + 1.19 + i * 0.36, chalk, 'line')]), ...[-0.62, 0.62].flatMap(u => [cy(0.022, 0.022, 0.95, u, 0.47, F + 1.12, TOWN.steel, 'steel'), cy(0.02, 0.02, 0.95, u, 1.6, B - 0.1, TOWN.steel, 'steel')]), cy(0.022, 0.022, WIDE, 0, 0.95, F + 1.12, TOWN.steel, 'steel', 'u'), rb(1.5, 0.2, 0.1, 0, 2.78, B - 0.06, '#3c434b', 'steel')],
       props: [['monobloc', {u: -0.33, v: F + 0.98, yaw: Math.PI + 0.15, s: 0.92}]]}),
     // the one wall long enough for it, and paint on everything
@@ -147,7 +148,7 @@ export function drawPanes(o: PictureKit): ActPicture {
       bits: [cy(0.004, 0.004, WIDE, 0, 2.3, B - 0.5, TOWN.paper, 'cloth', 'u'), rb(1.5, 0.05, 0.3, 0, 1.5, B - 0.16, TOWN.wood, 'wood'), ...Array.from({length: 7}, (_, i) => cy(0.055, 0.055, 0.17, -0.62 + i * 0.2, 1.61, B - 0.17, [cA, dark, cB, '#5d636c', cA, '#7a2a22', dark][i]!, 'plain'))],
       sets: [['press', {u: 0, y: 0.92 * 0.62, v: F + 0.62, s: [0.42, 0.62, 0.42]}, {paper: '#efe9dc', wood: '#8a6d4d'}]], props: [['caged-lamp', {u: 0.1, y: 2.3, v: 1.0, s: 0.75}], ['box', {u: 0.72, v: 2.1, yaw: 0.3}]]}),
     // a small light left on, because he asked
-    bed: () => ({wall: '#5f7196', dado: '#4a5a7c', floor: '#77604f', as: 'plaster', under: 'wood', lamp: {u: 0.7, y: 1.02, v: 1.45, c: '#ff9f66', k: 3, amb: 0.2},
+    bed: () => ({wall: '#5f7196', dado: '#4a5a7c', floor: '#77604f', as: 'plaster', under: 'wood', lamp: {u: 0.7, y: 1.02, v: 1.45, c: '#ffb89c', k: 3, amb: 0.2},
       bits: [...windowAt(-0.38, 1.95, 0.66, 0.74), ...Array.from({length: 11}, (_, i) => part(new THREE.CircleGeometry(0.014 + 0.01 * wob(i), 5).rotateY(Math.PI).translate(0.75 - 1.5 * wob(i * 3), 2.4 + 0.5 * wob(i * 7), B - 0.012), '#cfe0dc', 'glow')), rb(0.86, 0.12, 0.6, 0.05, 0.62, 1.98, TOWN.paper, 'cloth', 0.05), part(new THREE.CapsuleGeometry(0.11, 0.22, 6, 12).rotateZ(Math.PI / 2).scale(1, 0.75, 1.3).translate(-0.34, 0.7, 2.0), '#dfe3ea', 'cloth'), ball(0.11, -0.7, 0.11, 1.35, chalk, [1, 1, 1], 'plain'), rb(1.0, 0.012, 0.6, 0, 0.006, F + 0.55, '#7a3b36', 'cloth', 0.005), rb(0.12, 0.62, 0.04, -0.95, 1.4, B - 0.05, cA, 'cloth', 0.015)],
       props: [['day-bed', {u: 0, v: 2.0, yaw: Math.PI, s: [0.78, 0.86, 0.9]}], ['nightstand', {u: 0.82, v: 2.05, yaw: Math.PI, s: 0.8}], ['desk-lamp', {u: 0.78, y: 0.5, v: 2.0, yaw: 2.6, s: 0.6}]]}),
     // five shirts on five hooks, and whoever wears them
@@ -248,25 +249,27 @@ export function drawPanes(o: PictureKit): ActPicture {
   const thing = (name: string, ...parts: Shape[]) => { const m = mk(built(...parts), mAny, 'pane-' + name, group); m.visible = false; return m }
   const inHand = {
     ear: thing('receiver', rb(0.03, 0.2, 0.03, 0, 0, 0, '#2c2a2d', 'label', 0.012), ...[-0.085, 0.085].map(y => cy(0.028, 0.028, 0.035, 0.02, y, 0, '#2c2a2d', 'label', 'u'))),
-    pages: thing('pages', ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.21, 0.28, 0.002).rotateZ(0.05 * (i - 1)).translate(0.004 * i, -0.05, 0.004 * i), TOWN.paper, 'paper'))),
+    pages: thing('pages', ...[0, 1, 2].map(i => part(new THREE.BoxGeometry(0.21, 0.28, 0.002).rotateZ(0.05 * (i - 1)).translate(0.03 + 0.004 * i, 0.115, 0.004 * i), TOWN.paper, 'paper'))),
     coat: thing('coat', part(new THREE.CapsuleGeometry(0.1, 0.32, 6, 12).scale(1, 1, 0.5).translate(0, -0.24, 0), '#7a2a22', 'cloth'), ...[-1, 1].map(s => part(new THREE.CapsuleGeometry(0.042, 0.3, 4, 8).rotateZ(0.16 * s).translate(0.1 * s, -0.27, 0.01), '#6b241d', 'cloth')), rb(0.09, 0.05, 0.06, 0, 0, 0, '#8b3a30', 'cloth', 0.02)),
     case: thing('case', rb(0.44, 0.31, 0.14, 0, -0.24, 0, '#6e452d', 'plain', 0.03), ...[-0.15, 0.15].map(u => rb(0.03, 0.315, 0.145, u, -0.24, 0, '#4a2c1c', 'plain', 0.01)), part(new THREE.TorusGeometry(0.055, 0.011, 8, 16, Math.PI).translate(0, -0.075, 0), '#4a2c1c', 'plain')),
     bag: thing('bag', part(new THREE.CapsuleGeometry(0.15, 0.36, 6, 14).rotateZ(Math.PI / 2).translate(0, -0.42, 0.05), cA, 'cloth'), rb(0.5, 0.03, 0.31, 0, -0.33, 0.05, cB, 'cloth', 0.01), part(new THREE.TorusGeometry(0.17, 0.014, 6, 18, Math.PI).translate(0, -0.3, 0.05), '#2a2f36', 'cloth')),
     stick: thing('stick', cy(0.011, 0.013, 0.34, 0, 0.1, 0, TOWN.wood, 'wood'), ball(0.036, 0, 0.28, 0, TOWN.paper, [1, 1, 1], 'cloth')),
     baby: thing('baby', part(new THREE.CapsuleGeometry(0.085, 0.24, 8, 16).rotateZ(Math.PI / 2 - 0.25).translate(0, 0.02, 0), '#dfe6ec', 'cloth'), ball(0.058, -0.17, 0.09, -0.02, '#d8a184', [1, 1.05, 1], 'skin'), part(new THREE.SphereGeometry(0.063, 14, 8, 0, Math.PI * 2, 0, 1.5).translate(0.17, 0.1, -0.012), cA, 'cloth')),
-    slice: thing('slice', part(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 18, 1, false, -0.7, 1.4).rotateX(Math.PI / 2).translate(0, -0.05, 0), '#c23b30', 'water'), part(new THREE.CylinderGeometry(0.158, 0.158, 0.031, 18, 1, true, -0.7, 1.4).rotateX(Math.PI / 2).translate(0, -0.05, 0), '#2f6a3c', 'plain'), ...[-0.04, 0.0, 0.045].map((u, i) => ball(0.007, u, 0.03 + 0.015 * (i % 2), -0.017, '#1a1412', [1, 1.5, 0.6], 'plain'))),
+    slice: /* its point up and the rind in his palm, the seeds in the red (the point was in his hand and the seeds hung in the air, 25.12.2026) */
+      thing('slice', ...([[0.128, 0.034, '#c8352c', 'water'], [0.142, 0.032, '#f1ead8', 'plain'], [0.157, 0.03, '#2f6a3c', 'plain']] as const).map(([r, d, c, m]) => part(new THREE.ExtrudeGeometry(new THREE.Shape().moveTo(0, 0).absarc(0, 0, r, -Math.PI / 2 - 0.62, -Math.PI / 2 + 0.62, false).lineTo(0, 0) as THREE.Shape, {depth: d, bevelEnabled: false, curveSegments: 14}).translate(0, 0.135, -d / 2), c, m)),
+      ...[[-0.034, 0.045], [0, 0.036], [0.036, 0.047], [-0.016, 0.068], [0.018, 0.07], [0, 0.095]].flatMap(([u, y]) => [-1, 1].map(z => ball(0.0055, u!, y!, z * 0.0172, '#1a1412', [0.8, 1.5, 0.4], 'plain')))),
     spoon: thing('spoon', cy(0.006, 0.006, 0.24, 0, -0.06, 0, '#c8ccd2', 'steel'), ball(0.028, 0, -0.19, 0, '#c8ccd2', [1, 0.5, 1.2], 'steel')),
   } as const
   type Held = keyof typeof inHand
   const palm = new THREE.Vector3(), axis = new THREE.Vector3(), other = new THREE.Vector3()
 
   let asked: Promise<unknown> | null = null, now: House | null = null
-  function need(): Promise<unknown> { return asked ??= bench.dress(folk).then(() => { for (const im of [...folk.step, ...folk.up]) if (im.userData.in && !im.userData.pane) { for (const m of [im.material].flat()) litBy(m, -1); im.userData.pane = true } }) }
+  function need(): Promise<unknown> { return asked ??= bench.dress(folk).then(() => { for (const im of [...folk.step, ...folk.up]) if (im.userData.in && !im.userData.pane) { for (const m of [im.material].flat()) { litBy(m, -1); /* they are painted bright for a far stand; under a lamp an arm away a face burnt out (26.12.2026) */ if (m instanceof THREE.MeshStandardMaterial) m.color.multiplyScalar(0.62) } im.userData.pane = true } }) }
   /** the sofa he and his friend have between them: a thing of its own, because it is what moves */
   function wantCouch(): void { if (couchAsked) return; couchAsked = true; waits.push(loadProp('sofa').then(x => { if (x) stand(x, {u: 0, v: 0, yaw: Math.PI, s: [0.66, 0.78, 0.78]}, -1, couch) })) }
 
   /** where the people of the rooms stand: [across, back, turn] */
-  const PAINTERS = [[0.12, 1.35, 0.3], [0.58, 1.05, 0.9], [-0.5, 1.5, -0.8]] as const, DRUMMED = [[-0.08, 1.45, -0.2], [0.5, 1.6, 0.35]] as const, TEAM = [[0.02, 1.5, -0.4], [0.5, 1.58, 0.5]] as const, SEATS = [-0.02, 0.5, -0.5, 0.96] as const, FLOOD = [-0.6, -0.2, 0.2, 0.6] as const, EYES = [-0.36, 0.36] as const
+  const PAINTERS = [[0.12, 1.35, 0.3], [0.58, 1.05, 0.9], [-0.5, 1.5, -0.8]] as const, /* one, in the gap between him and the drum: the second stood behind the drummer and gave him three legs */ DRUMMED = [[-0.08, 1.45, -0.2]] as const, TEAM = [[0.02, 1.5, -0.4], [0.5, 1.58, 0.5]] as const, SEATS = [-0.02, 0.5, -0.5, 0.96] as const, FLOOD = [-0.6, -0.2, 0.2, 0.6] as const, EYES = [-0.36, 0.36] as const
   /** a narrow room keeps the thing it is about in sight: how far its things are moved over for it */
   const KEEPS: Partial<Record<RoomSet, number>> = {kitchen: 0.15, bed: -0.2, mics: 0.05, lockers: 0}
   let off = 0
@@ -274,7 +277,7 @@ export function drawPanes(o: PictureKit): ActPicture {
   function person(r: PaneRoom, w: number, at: number, y: number, v: number, yaw: number, up = false, hop = 0, go?: number): void {
     // a squeezed room squeezes them too: the ones at its ends come in behind the ones in the middle, and then only those are seen
     const k = Math.max(0, Math.min(1, (r.w - 0.45) / 0.9)), u = at * k, im = up && folk.up[w]?.userData.in ? folk.up[w]! : folk.step[w]!; if (!im.userData.in || Math.abs(u) > r.w / 2 - 0.2 || (k < 0.35 && Math.abs(at) > 0.2)) return
-    const n = more(im, {u: r.u + u, y: y + hop, v}, 0.94 + 0.06 * wob(w * 7 + at), yaw + Math.PI, 0, pick(w * 5 + Math.round(at * 9))); if (n >= 0 && im === folk.step[w]) { const a = folk.go[w]; a?.setX(n, go ?? 0.02); if (a) a.needsUpdate = true }
+    const n = more(im, {u: r.u + u, y: y + hop, v}, 0.94 + 0.06 * wob(w * 7 + at), yaw + Math.PI, 0, pick(w * 5 + Math.round(at * 9))); if (n >= 0 && im === folk.step[w]) { const a = folk.go[w]; a?.setX(n, go ?? WAIT); if (a) a.needsUpdate = true }
     more(feet, {u: r.u + u, y: y + 0.012, v}, 0.6)
   }
   /** nothing of a room is put down where its walls have come over it */
@@ -331,7 +334,7 @@ export function drawPanes(o: PictureKit): ActPicture {
         break }
       case 'bed': {
         // breathing, or an empty blanket and somebody standing in front of us
-        const asleep = r.need >= 0.5 && !r.asks && s.endT < 0, on = fits(r, 0.05); mound.visible = on; hair.visible = asleep && fits(r, 0.36, 0.03)
+        const asleep = s.endT < 0 ? r.need >= 0.5 && !r.asks : s.v === 'night' && s.out === 'all', on = fits(r, 0.05); mound.visible = on; hair.visible = asleep && fits(r, 0.36, 0.03)
         mound.position.set(-(r.u + off + 0.08), asleep ? 0.76 : 0.7, 1.96); mound.scale.set(1, asleep ? 1 + 0.045 * Math.sin(t * 1.5) : 0.42, 1); hair.position.set(-(r.u + off + 0.36), 0.83, 1.95)
         break }
       case 'lockers': TEAM.forEach(([u, v, a], j) => { if (bad < 0.75 || j === 0) person(r, j * 2 + 1, u, 0, F + v, Math.PI + (bad > 0.4 && r.here < 0 ? (j ? -2.4 : 2.2) : a)) }); break

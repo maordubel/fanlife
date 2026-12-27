@@ -61,7 +61,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
   // `dressed`: his clothes bring their own band, watch and chain; the rings in her ears and the glasses on his nose are theirs in any clothes
   return (model:THREE.Object3D,id:string,lite:boolean,age=0,dressed=false)=>{
     const name=id.replace(/^look-hta-/,'')
-    const own=groomOf(id)||dressed?undefined:CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
+    const /* his curls are his whatever he wears */ own=groomOf(id)?undefined:CURL_CUT[name],cut=own&&lite?phoneCut(own):own,head=cut?model.getObjectByName('head'):undefined
     const geo=cut&&head?grown.get(id)??curlsFor(model,cut):null
     if(cut&&head&&geo){
       if(!grown.has(id))grown.set(id,keep(geo))

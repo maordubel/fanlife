@@ -69,8 +69,8 @@ registerVariant<Silence>({
     place(g, W, H, fx, 0.5 + 0.2 * hush, LOOK.room)
     // the people round the desk: each comes in to ask, and at the end each of them stops too
     const come = (from: number, to: number) => ease(clamp((q - from) / 0.9)) * (1 - ease(clamp((q - to) / 1.2))), calm = q > 37 ? 1 : 0
-    sprite(g, 'f-near', X(-0.02 + 0.17 * come(9, 19.5) + (calm ? 0.12 * ease((q - 37) / 1.2) : 0)), Y(0.8), {h: Y(0.62), tint: LOOK.coat1, alpha: 0.96}); if (come(9, 19.5) > 0.05) reach(g, 'palm', X(0.29), Y(0.61 - (still ? 0 : 0.012 * Math.sin(now * 7))), Y(0.3) * come(9, 19.5), 0.35, {sleeve: LOOK.coat1})
-    sprite(g, 'f-star', X(1.04 - 0.17 * come(30, 37) - (calm ? 0.12 * ease((q - 37) / 1.2) : 0)), Y(0.8), {h: Y(0.62), tint: LOOK.coat4, alpha: 0.96})
+    sprite(g, 'f-man', X(-0.02 + 0.17 * come(9, 19.5) + (calm ? 0.12 * ease((q - 37) / 1.2) : 0)), Y(0.8), {h: Y(0.62), tint: LOOK.coat1}); if (come(9, 19.5) > 0.05) reach(g, 'palm', X(0.29), Y(0.61 - (still ? 0 : 0.012 * Math.sin(now * 7))), Y(0.3) * come(9, 19.5), 0.35, {sleeve: LOOK.coat1})
+    sprite(g, 'f-mum', X(1.04 - 0.17 * come(30, 37) - (calm ? 0.12 * ease((q - 37) / 1.2) : 0)), Y(0.8), {h: Y(0.62), tint: LOOK.coat4})
     g.fillStyle = lin(g, 0, 0, 0, H, [[0, alpha(LOOK.night, 0.15 + 0.35 * hush)], [1, alpha(LOOK.night, 0.55 + 0.25 * hush)]]); g.fillRect(0, 0, W, H)
     // the light that says everybody hears this, and the needle that shows how little there is to hear
     const on = !s.out || s.out !== 'spoke'; shade(g, 14 * u, 6 * u, 0.6); rr(g, X(0.37), Y(0.03), X(0.26), Y(0.065), 12 * u); g.fillStyle = LOOK.night; g.fill(); noShadow(g); rr(g, X(0.38), Y(0.038), X(0.24), Y(0.049), 9 * u); g.fillStyle = on ? LOOK.enamelHi : LOOK.enamelDark; g.fill(); for (let i = 0; i < 3; i++) for (const m of [-1, 1]) { g.strokeStyle = alpha(LOOK.white, 0.9); g.lineWidth = 5 * u; g.beginPath(); const a = m < 0 ? Math.PI : 0; g.arc(X(0.5), Y(0.0625), (14 + i * 15) * u, a - 0.6, a + 0.6); g.stroke() } disc(g, X(0.5), Y(0.0625), 7 * u, LOOK.white)
@@ -80,7 +80,7 @@ registerVariant<Silence>({
     if (q > 25.5 && q < 30 && !s.out) { const z = still ? 0 : Math.sin(now * 40) * 4 * u; prop(g, 'propPhone2010', X(0.42) + z, Y(0.93), Y(0.17), 1.2); disc(g, X(0.42) + z, Y(0.93), X(0.09), alpha(LOOK.sky, 0.18)) }
     // the microphone, and the thumb over its mouth. Over the last ten seconds the thumb is the heaviest thing he ever held
     const tired = clamp((q - 28) / 12) * (still || s.full ? 0 : 1), sh = Math.sin(now * 23) * 3.4 * u * tired, mx = X(SILENCE.mic.x) + sh * 0.4, my = Y(SILENCE.mic.y)
-    holds(g, 'grip', mx - 6 * u, my + 330 * u, Y(1), 1.08, () => mic(g, mx, my, u), {sleeve: LOOK.coat3, flip: true})
+    holds(g, 'grip', mx - 6 * u, my + 330 * u, Y(1), 1.26, () => mic(g, mx, my, u), {sleeve: LOOK.coat3, flip: true})
     if (!s.out && !shut(s)) { const z = still ? 0.5 : (now * 1.3) % 1; g.strokeStyle = alpha(LOOK.paper, 0.9 * (1 - z)); g.lineWidth = 7 * u; g.beginPath(); g.arc(mx, my, X(0.2 + 0.09 * z), 0, TAU); g.stroke() }
     if (q > 0) holding(g, mx, my, X(0.262), q / SILENCE.holdS, s.full ? ink.accent : LOOK.paper)
     const c = ease(s.cover); thumb(g, mx - X(0.03) + sh + X(0.22) * (1 - c), my - Y(0.03) + Y(0.17) * (1 - c), X(0.15), -0.95 + 0.3 * (1 - c))
