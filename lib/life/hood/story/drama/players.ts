@@ -9,6 +9,7 @@
  * he signs, he waves, he kicks the ball back, he listens. Each meeting leaves something (a signed scarf, a signed
  * sticker, a photo, a handshake his father remembers) and a man is met at most twice in a life.
  */
+import {manOf} from '@/lib/life/hood/printings'
 import {made as mk, nameOf} from '../../i18n/made'
 import {bestBy, type CardThing} from '../../things'
 import type {Effect} from '../types'
@@ -97,7 +98,8 @@ export function playerMeet(o: {club: string; cards: readonly CardThing[]; born: 
   if (hash(`${o.club}:${today}:${o.place}`) % 3 !== 0) return null
   const year = o.born + s.age
   const band: Band = s.age <= 12 ? 'kid' : s.age <= 19 ? 'teen' : 'grown'
-  const now = o.cards.filter(c => c.from <= year && year <= c.to + 1 && (Number(s.flags[metFlag(c.id)] ?? 0) || 0) < 2)
+  // (one man once: at the turn of a decade he has two stickers, printings.ts)
+  const now = o.cards.filter((c, i, l) => c.from <= year && year <= c.to + 1 && l.findIndex(x => manOf(x.id) === manOf(c.id) && x.from <= year && year <= x.to + 1) === i && (Number(s.flags[metFlag(c.id)] ?? 0) || 0) < 2)
   const old = s.age >= 28 ? o.cards.filter(c => c.to <= year - 12 && (Number(s.flags[metFlag(c.id)] ?? 0) || 0) < 1) : []
   const bands: [Band, readonly CardThing[]][] = [[band, now], ...(old.length ? [['old', old] as [Band, readonly CardThing[]]] : [])]
   const fit = bands.filter(([b, cs]) => cs.length && T[b].at.includes(o.place))

@@ -12,6 +12,7 @@
  *     the time card when the life moves on a year or more.
  * Nothing is done for him: every step is still his own walk or his own talk.
  */
+import {lifeSeed, looseFound, looseOut, looseSpot} from '../packets'
 import {commitMatchday} from './matchday-card'
 import {hoodWay} from '../way'
 import {wayTo, type Way} from '../steer'
@@ -93,9 +94,10 @@ export function storyLevel(base: Level): StoryLevel {
 
 /**
  * Where the street's own stickers lie (feel pass, 01.12.2026: the first half hour walked 110-120 s with nothing
- * happening, most of it the same walk from home to the pitch three times). One half way along the walk from home to each
- * place a boy is sent to (down the main street's pavement on that place's side, then along its side street), and two on
- * the long way to the ground; six in all, whatever the club. The game puts them back after every mission.
+ * happening, most of it the same walk from home to the pitch three times). Six places, and since 27.12.2026 only ONE of
+ * them has a sticker in any week (packets.ts, owner: "not so easy to find"): the first of a life lies on the way to the
+ * kiosk; after that it is past the corner, the school or the pitch, where nobody sends him, or on the far pavement of the
+ * long way to the ground. The album says near what.
  */
 export function stickerSpots(base: Level): {x: number; z: number}[] {
   const h = base.hood!, home = h.places.find(p => p.id === 'home') ?? {x: 0, z: base.start.z}, kerb = base.half + 2.2
@@ -119,7 +121,8 @@ export function stickerSpots(base: Level): {x: number; z: number}[] {
     const sideStreet = Math.abs(p.x) > kerb + 3, main = Math.abs(p.z - home.z), cross = sideStreet ? Math.abs(p.x) - kerb : 0, d = (main + cross) * f, dir = Math.sign(p.z - home.z) || -1
     return d <= main ? {x: side * kerb, z: home.z + dir * d} : {x: side * (kerb + d - main), z: p.z}
   }
-  for (const id of ['kiosk', 'corner', 'school', 'pitch'] as const) { const p = h.places.find(q => q.id === id); if (p) out.push(along(p, 0.5, Math.sign(p.x) || -1)) }
+  const past = (p: {x: number; z: number}) => { const d = Math.hypot(p.x - home.x, p.z - home.z) || 1; return {x: p.x + (p.x - home.x) / d * 11, z: p.z + (p.z - home.z) / d * 11} }
+  for (const id of ['kiosk', 'corner', 'school', 'pitch'] as const) { const p = h.places.find(q => q.id === id); if (p) out.push(id === 'kiosk' ? along(p, 0.5, Math.sign(p.x) || -1) : past(p)) }
   const ground = h.places.find(p => p.id === 'ground') ?? {x: 0, z: base.goal.z}
   out.push(along(ground, 1 / 3, 1), along(ground, 2 / 3, -1))
   // a club whose hood lacks a place still has six (the old spread along the street)
@@ -127,10 +130,14 @@ export function stickerSpots(base: Level): {x: number; z: number}[] {
   return out.slice(0, 6)
 }
 
+/** the one sticker that lies in the neighbourhood this week (packets.ts), as the level's own pickup; null once he has it */
+export const looseIx = (sl: StoryLevel, s: StoryState): number | null => !sl.free.length || !looseOut(s.flags, s.week) ? null
+  : sl.free[looseSpot({seed: lifeSeed(s.flags), week: s.week, found: looseFound(s.flags), spots: sl.free.length})] ?? null
+
 /** keep off the street everything that is not the open plan's (a thing is his only when a job asks for it) */
 export function keepOff(run: HoodRun, sl: StoryLevel, play: StoryPlay): void {
-  const mine = new Set([...(play.plan ? sl.picks[play.plan] ?? [] : []), ...sl.free])
-  run.sim.got.forEach((_, i) => { if (!mine.has(i)) run.sim.got[i] = true })
+  const loose = looseIx(sl, play.state), mine = new Set([...(play.plan ? sl.picks[play.plan] ?? [] : []), ...(loose === null ? [] : [loose])])
+  run.sim.got.forEach((_, i) => { if (!mine.has(i)) run.sim.got[i] = true; else if (i === loose) run.sim.got[i] = false })
 }
 
 /** the director's offers become the level's jobs (main first, then the small jobs, then the week's work) */
@@ -408,9 +415,8 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   const choice = mission.complication && !unasked && !((mission.turnAfterGame || mission.turnAtWhistle) && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
   const next = newPlay(commitMatchday(out.state, mission, approach))
+  // (a new week's loose sticker is laid here too: keepOff)
   syncOffers(run, sl, next)
-  // a new week's stickers are out on the pavements when a mission is done (the game and the playthrough harness alike)
-  for (const i of sl.free) run.sim.got[i] = false
   return {play: next, mission, approach, choice, events: out.events, delta: deltaOf(play.state, out.state)}
 }
 

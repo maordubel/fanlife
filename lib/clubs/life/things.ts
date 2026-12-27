@@ -3,6 +3,8 @@ import edition from '@/content/generated/album-edition-1.json'
 import ledger from '@/content/generated/album-stickers.json'
 import albumClubs from '@/content/generated/album-clubs.json'
 import roster from '@/content/generated/album-roster.json'
+import decadePrints from '@/content/generated/album-decades.json'
+import {manOf, printings} from '@/lib/life/hood/printings'
 import lifeFaces from '@/content/generated/album-life-faces.json'
 import {pressMark, stickerCode, type Pressed as Press} from '@/lib/album/view'
 import type {ClubData} from '@/lib/clubs/contract'
@@ -46,7 +48,8 @@ export function wingCards(id: string): CardThing[] {
   })
 }
 /** every man LIFE's own album can hold for a club, without the shirts: what THE ALBUM needs to read a fan's life (lib/album/life.ts) */
-export function lifeMen(id: string): CardThing[] { const cards = wingCards(id); return [...cards, ...squadCards(id, cards)] }
+export function lifeMen(id: string, printed = true): CardThing[] { const cards = wingCards(id), men = [...cards, ...squadCards(id, cards)]; return printed ? printings(men, lifeBorn(id), DECADES) : men }
+const DECADES = (decadePrints as unknown as {stickers: Record<string, {file: string; rev: string}>}).stickers
 
 /** `born`: the hero's birth year (the great nights are sent for the years that life can live); the LIFE page's own by default.
  *  `lived`: the nights the life's scenes stand on (`lifeNights(...).all`): no great night is one of them (rule life-one-night-one-scene) */
@@ -67,7 +70,7 @@ export function lifeThings(club: ClubData, born: number | null = lifeBorn(club.i
   const wing = lifeWing(id)
   const cards = wingCards(id)
   const kits = [...byYear.values()].sort((a, b) => a.year - b.year)
-  return {crest: crestFor(id), kits, cards: withBest(id, [...cards, ...squadCards(id, cards)]), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born, now, lived))}
+  return {crest: crestFor(id), kits, cards: withBest(id, printings([...cards, ...squadCards(id, cards)], lifeBorn(id), DECADES)), quiz: lifeQuiz(club), wing, great: greatToWire(greatRows(club, born, now, lived))}
 }
 
 /**
@@ -79,7 +82,7 @@ export function withBest(id: string, cards: CardThing[]): CardThing[] {
   const idx = archiveIndex(id)
   if (!idx) return cards
   return cards.map(c => {
-    const eid = c.id.includes(':p:') ? `${id}:${c.id.split(':p:')[1]}` : c.id.includes(':n:') ? null : (() => { const f = findRecord(id, c.name); return f.length === 1 ? f[0]! : null })()
+    const eid = c.id.includes(':p:') ? `${id}:${manOf(c.id).split(':p:')[1]}` : c.id.includes(':n:') ? null : (() => { const f = findRecord(id, c.name); return f.length === 1 ? f[0]! : null })()
     const k = foldName(c.name)
     const runs: [number, string, number, number][] = []
     for (const s of idx.seasons) {
