@@ -1,8 +1,7 @@
 /**
  * LIFE · THE MASTER SCRIPT — the build (rule docs/rules/life-master-script.md).
  *
- *   node --require ./scripts/master/server-only.cjs --import {manOf} from '@/lib/life/hood/printings'
-import tsx scripts/life/master/build.ts            every LIFE club
+ *   node --require ./scripts/master/server-only.cjs --import tsx scripts/life/master/build.ts            every LIFE club
  *   node --require ./scripts/master/server-only.cjs --import tsx scripts/life/master/build.ts --club celtic   one club
  *
  * Writes docs/life/master/<club>.md (and <club>-part-N.md past 3 MB), docs/life/master/hapoel-tel-aviv-worker.md and
@@ -12,6 +11,7 @@ import tsx scripts/life/master/build.ts            every LIFE club
  * scenes' nights and the track's nights. The district map (the real city) is read when the club has one committed on this
  * branch; never from another ref, so the same commit always builds the same master.
  */
+import {manOf} from '@/lib/life/hood/printings'
 import {execFileSync} from 'node:child_process'
 import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
