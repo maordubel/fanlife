@@ -1,0 +1,16 @@
+# LIFE: football is the spine
+
+Owner, 27.12.2026: "Most important of all: the football moments must be given more weight in the script. The whole experience of the match, the arrival, the stand, the result, what the result does, the talk with friends about the match, the effect of football is hardly felt in our story. And it is the most important thing."
+
+A night he lives is one line from the gate to the week after, and every part of it answers the part before.
+
+1. **He is never alone in the stand.** While a night is held in the stand somebody of his life is at his shoulder (`story/match-stays.ts → companyFor`): Dad while he is a child, later the one his way went with, else the friend. After `the-empty-seat` Dad listens at home; his place stays empty and the friend stands on the other side. The game and the match's films have them on the same shoulder.
+2. **The gate, then a breath, then the whistle.** On a chapter's own night he comes up into the ground through the film of the gate, stands there about nine seconds of play, and only then it kicks off. A promise he made after the last match is read back here.
+3. **Half-time is a question.** The one beside him says something and he answers from the stomach (believe or fear). That answer comes back at the whistle, by how it ended.
+4. **Goals, the last minutes, the whistle are lived, not announced.** The first goal of ours is the big film; another one is a short one, straight into it. While it is open, the last minutes are filmed once a night. The whistle has three films (won, lost, drew). They come from the engine, of the bodies and clothes he has on; none prints a number, and a goal with no recorded minute is still never lived on the clock (GOLD 12).
+5. **The match stays with him.** For eight days whoever he meets speaks of it before anything else: friend, Dad, kiosk, neighbour, Mum at home. Once a person a night, never the same line twice in a life, only after he has lived or been told the result, and by how he had it (in the stand, or not there). Each opening has two answers, and an answer brings them closer or is a promise.
+6. **The words know only how it ended.** No club, player, score, minute or date (`match-words.ts`; Hebrew and Greek in `i18n`). Real nights stay as the archive has them. New lines are GOLD EXTRA.
+
+A new matchday scene is written into this line. A mission that happens after a match may lean on it, never restate it.
+
+Guard: `tests/life-football-spine.test.ts`.
