@@ -188,26 +188,6 @@ describe('review fixes', () => {
     const h = read('lib/life/rush-render/human/human.ts')
     expect(h).toContain('c.color.set(o.pants!).lerp(WHITE, JEANS_LIFT)')
   })
-  it("a film's people wear only colours the club allows, for every club (a stranger in a rival's red was a bug)", async () => {
-    const {bannedColour} = await import('@/lib/life/rush-render/colour')
-    const {loadClub} = await import('@/lib/clubs/resolver')
-    const {clubLife} = await import('@/lib/clubs/life/pack')
-    const {cineDress} = await import('@/lib/life/hood/cine/dress')
-    const {readdirSync} = await import('node:fs')
-    let checked = 0
-    for (const id of readdirSync('club-packs')) {
-      const club = await loadClub(id); if (!club) continue
-      const skin = clubLife(club.data).skin, banned = (hx: string) => bannedColour(hx, skin)
-      const d = cineDress(skin, banned, null)
-      expect(d.people.tops.length, id).toBeGreaterThan(0); expect(d.people.pants.length, id).toBeGreaterThan(0)
-      for (const hx of [...d.people.tops, ...d.people.pants]) expect(banned(hx), `${id} ${hx}`).toBe(false)
-      checked++
-    }
-    expect(checked).toBeGreaterThanOrEqual(10)
-    const c = read('lib/life/rush-render/cine/cine.ts')
-    expect(c).not.toMatch(/TOPS\[\(i \* 3\) % TOPS\.length\]/); expect(c).not.toMatch(/PANTS\[i % PANTS\.length\]/)
-    expect(read('components/clubs/life/hood/Cine.tsx')).toContain('people: dress.people')
-  }, 120_000)
   it('a named person stands the same way every visit: his style is seeded from what he is, never Math.random, and made once', () => {
     const h = read('lib/life/rush-render/human/human.ts')
     expect(h).toContain('function stableSeed(h: Human)'); expect(h).toContain('const style = styleOf(h)')

@@ -1,5 +1,7 @@
 # LIFE · guidance: clear how to go on, never walked there (08.12.2026)
 
+> 27.12.2026, the owner: "the guiding arrow under and over the main character is not clear, it confuses." One mark at a time now: an arrow on the ground AHEAD of him (never at his feet) until the thing is six metres away; LIFE's arrow over the thing, or the "!" over the person, larger the farther they are and never over his own head; off the glass, one arrow head on a disc at the edge with the name and the metres. No ring on the ground and nothing that blinks.
+
 The owner (8.12.2026): "It must be very clear how you can continue. Not over-explained: keep the feeling of an open world, but give direction and tips for continuing the right way." This refines `life-a-quest-starts-by-his-own-act.md`: nothing is still accepted for him, but he is never left without a way to find the next thing.
 
 1. **In the world** (`lib/life/hood/guide.ts`, host `HoodHost.tsx`, stage beacon): the person who has the next thing for him wears a soft light (a slimmer, fainter column than a step's); when they are off the glass a glow sits at its edge toward them with their name and the metres. The one with something calls him over once when he is within 14 m.

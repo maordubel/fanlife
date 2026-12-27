@@ -15,12 +15,6 @@ describe('how large a picture may be on a phone', () => {
     const t = new THREE.DataTexture(new Uint8Array(4 * 1024 * 2), 1024, 2), was = t.image
     expect(slim(t, 512)).toBe(false); expect(t.image).toBe(was)
   })
-  it('the film over the city is the light one on a phone, cut before it is drawn, and gives its card back when it ends', () => {
-    const c = readFileSync('lib/life/rush-render/cine/cine.ts', 'utf8')
-    expect(c).toMatch(/lite = o\.lite \|\| phone/); expect(c).toMatch(/sendUnder\(scene, cut, t => \{ try \{ stream\.put\(t\)[^\n]+\n[^\n]+stream\.step\(now, 3\) \}\s+renderer\.info\.reset\(\); renderer\.render/)
-    expect(c).toMatch(/renderer\.dispose\(\); try \{ renderer\.forceContextLoss\(\)/)
-    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toMatch(/<Cine key=\{cine\.film\.id\}/)
-  })
   it('every picture passes it before it is sent to the card', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(s).toMatch(/try \{ return stream\.put\(t\) \}/); expect(s).toMatch(/cap: t => capFor\(t, picCap\)/)
@@ -37,7 +31,7 @@ describe('how large a picture may be on a phone', () => {
   it('the street gives the card back while a film plays over it, and draws nothing until its pictures are up again', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(s).toMatch(/if \(on\) \{ resting = true; for \(const t of streetPictures\(\)\)[^\n]+t\.dispose\(\); forgetCard\(\)/); expect(s).toMatch(/if \(resting\) return/)
-    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toMatch(/rest\(inFilm \|\| onMap, onMap\)/); expect(s).toMatch(/applyScale\(\); resting = false/)
+    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toMatch(/rest\(onMap, onMap\)/); expect(s).toMatch(/applyScale\(\); resting = false/)
   })
   it('a file’s picture is sent small and stays the source: no second copy is held for each one', () => {
     class Img { width = 2048; height = 1024 }

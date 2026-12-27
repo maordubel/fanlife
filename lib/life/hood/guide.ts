@@ -72,8 +72,11 @@ export function edgeAt(p: {x: number; y: number; behind: boolean}, w: number, h:
   const sx = (cx - pad) / Math.max(1e-6, Math.abs(dx)), sy = (cy - pad) / Math.max(1e-6, Math.abs(dy)), s = Math.min(sx, sy)
   return {x: cx + dx * s, y: cy + dy * s, angle: Math.atan2(dx, -dy)}
 }
-/** a target behind him used to put its pill low in the middle of the glass, on the boy's own legs (seen 23.12.2026): there
- *  it moves to the nearer side, above the thumbs */
-export function offHero<A extends {x: number; y: number}>(at: A, w: number, h: number): A {
-  return at.y > h * 0.45 && Math.abs(at.x - w / 2) < w * 0.34 ? {...at, x: at.x < w / 2 ? 48 : w - 48, y: h * 0.5} : at
+/**
+ * The pointer for a thing off the glass: at the side he has to turn to, above the thumbs and never on the boy himself,
+ * turned the very way the compass in the mission's card is (one bearing: `yaw` is the lens's own). (dx, dz): from him to it.
+ */
+export function sideOf(dx: number, dz: number, yaw: number, w: number, h: number): {x: number; y: number; angle: number} {
+  const angle = -Math.atan2(Math.sin(Math.atan2(dx, dz) - yaw), Math.cos(Math.atan2(dx, dz) - yaw)), back = (1 - Math.cos(angle)) / 2
+  return {x: Math.sin(angle) < 0 ? 48 : w - 48, y: h * (0.32 + 0.16 * back), angle}
 }

@@ -1,5 +1,7 @@
 # LIFE · every film comes straight from the live engine (owner, 22.12.2026)
 
+> Since 27.12.2026 the films that are shown are listed in `life-films-shown.md`; the old staged and street transition films no longer play.
+
 The owner: "make sure the older film versions are gone, they can be deleted; we settled that the system takes its films straight from our engine in the new version, and in perfect sync with the graphic changes."
 
 1. **One source.** A film in LIFE is the engine's own scene (`lib/life/hood/cine`, `lib/life/rush-render/cine`) or a cut over the live street (`lib/life/hood/cinema`). A change to a face, a shirt, a room or a building is in the film the same day, with nothing to render again.
