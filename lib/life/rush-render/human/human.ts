@@ -253,11 +253,13 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
  */
 const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), g3 = new THREE.Vector3(), g4 = new THREE.Vector3()
 /** a palm, the crown of his head, or a wrist: what a hand holds, what a head wears, what is wound round an arm */
-export type GripAt = 'l' | 'r' | 'h' | 'wl' | 'wr' | 'kl' | 'kr'
+export type GripAt = 'l' | 'r' | 'h' | 'n' | 'wl' | 'wr' | 'kl' | 'kr'
 export function humanGrip(fig: THREE.Object3D | null | undefined, side: GripAt, at: THREE.Vector3, axis: THREE.Vector3): boolean {
   const h = humanOf(fig); if (!h?.model || !h.skinned) return false
   // the crown of his head, and which way it is up: a hat goes where the head goes
   if (side === 'h') { const hd = h.b.head; if (!hd) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); hd.getWorldPosition(at); axis.set(0, 1, 0); at.y += 0.115 * h.scale; return true }
+  // the foot of his neck, over the shoulders, and the way his chest looks: what is laid round him goes with him (acts/wind.ts)
+  if (side === 'n') { const nk = h.b.neck_01, sp = h.b.spine_03; if (!nk || !sp) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); nk.getWorldPosition(at); axis.set(0, 0, 1).transformDirection(h.root.matrixWorld); return true }
   // a wrist: two fingers' width up the forearm, along the arm itself (a band aimed at where an elbow was once hung on his shoulder, 26.12.2026)
   if (side === 'wl' || side === 'wr') { const s = side === 'wl' ? 'l' : 'r', w = h.b[`hand_${s}`], e = h.model.getObjectByName(`lowerarm_${s}`); if (!w || !e) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); w.getWorldPosition(at); e.getWorldPosition(axis).sub(at); if (axis.lengthSq() < 1e-8) return false; axis.normalize(); at.addScaledVector(axis, 0.022 * h.scale); return true }
   // the front of a knee, and the way it looks: what is torn there is on the leg, however tall he is and however he stands
