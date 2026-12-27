@@ -35,7 +35,7 @@ export class Hull {
   at(y: number, th: number, off = 0, out = V(0, 0, 0)): THREE.Vector3 { const r = this.r(y, th) + off; return out.set(this.cx + Math.sin(th) * r, y, this.cz(y) + Math.cos(th) * r) }
 }
 export type Limb = {side: 1 | -1; a: THREE.Vector3; b: THREE.Vector3; c: THREE.Vector3; r: (t: number) => number; /** the same by the direction round the limb (0 the front, as `tube` turns) */ rd: (t: number, a: number) => number}
-export type Body = {k: number; frame: Frame; trunk: Hull; head: Hull; /** the head without its hair */ face: Hull; crown: number; y: Record<'waist' | 'hip' | 'chest' | 'neck' | 'knee' | 'brow' | 'chin', number>; arms: Limb[]; legs: Limb[]; bones: string[]; rest: THREE.Matrix4[]; /** how long his own sleeve is, 0 … 1 of the arm */ sleeve: number; skinUv: THREE.Vector2 | null; /** the body has whole legs of its own (a girl's, a grandmother's) */ bareLegs: boolean; /** his own trousers end at the knee: every cut on him is short */ short: boolean}
+export type Body = {k: number; frame: Frame; trunk: Hull; head: Hull; /** the head without its hair */ face: Hull; crown: number; y: Record<'waist' | 'hip' | 'chest' | 'neck' | 'knee' | 'brow' | 'chin', number>; arms: Limb[]; legs: Limb[]; bones: string[]; rest: THREE.Matrix4[]; /** the points of what is on his trunk, and (for a shirt of its own) what each hangs on: a strap is pulled taut round them */ cloth: {pts: THREE.Vector3[]; bind: Bind[] | null}; /** how long his own sleeve is, 0 … 1 of the arm */ sleeve: number; skinUv: THREE.Vector2 | null; /** the body has whole legs of its own (a girl's, a grandmother's) */ bareLegs: boolean; /** his own trousers end at the knee: every cut on him is short */ short: boolean}
 
 /** read a body in its bind pose. `bones`/`rest`: his skeleton in the body's own space */
 export function measure(model: THREE.Object3D, k: number, bones: string[], rest: THREE.Matrix4[]): Body | null {
@@ -80,7 +80,7 @@ export function measure(model: THREE.Object3D, k: number, bones: string[], rest:
   }
   const arms = [limb(1, uL!, lL!, hL!, arm[0]!, 0.03 * k), limb(-1, uR!, lR!, hR!, arm[1]!, 0.03 * k)], legs = [limb(1, tL!, cL!, fL!, leg[0]!, 0.05 * k), limb(-1, tR!, cR!, fR!, leg[1]!, 0.05 * k)]
   sleeve.sort((x, y) => x - y)
-  return {k, bones, rest, bareLegs: thigh > 40 && shin > 20, short: legLow > 0.3 * k, trunk: T, head: H, face: Fc, crown, arms, legs, skinUv, sleeve: sleeve.length ? sleeve[Math.floor(sleeve.length * 0.98)]! : 0,
+  return {k, bones, rest, bareLegs: thigh > 40 && shin > 20, short: legLow > 0.3 * k, trunk: T, cloth: {pts: trunk, bind: null}, head: H, face: Fc, crown, arms, legs, skinUv, sleeve: sleeve.length ? sleeve[Math.floor(sleeve.length * 0.98)]! : 0,
     frame: {k, hem: topLow, neck: Math.min(topHigh, neck!.y + 0.02 * k), cz: cz(chest!.y), lean: {y: chest!.y, by: Math.max(0, (neck!.z - chest!.z) / Math.max(0.05, neck!.y - chest!.y))}, arms: armAx.map((a, i) => ({p: i ? uR! : uL!, ax: a.ax, len: a.len, elbow: i ? lR! : lL!, hand: i ? hR! : hL!}))},
     y: {hip: pel!.y - 0.02 * k, waist: pel!.y + 0.1 * k, chest: chest!.y, neck: neck!.y, knee: cL!.y, brow: head!.y + (crown - head!.y) * 0.52, chin: head!.y - 0.045 * k}}
 }
@@ -98,6 +98,8 @@ class Cutter {
     for (let i = 0; i < 3; i++) if (y < ys[i + 1]!) { const f = (y - ys[i]!) / (ys[i + 1]! - ys[i]!); return [[hs[i]!, 1 - f], [hs[i + 1]!, f]] }
     return [['spine_03', 1]] }
   only = (b: string) => (): Bind => [[b, 1]]
+  /** on the shirt itself: what the nearest cloth hangs on, so it goes where the cloth goes when he bends */
+  hung = (p: THREE.Vector3): Bind => { const {pts, bind} = this.B.cloth; if (!bind) return this.trunk(p); let at = 0, best = Infinity; for (let i = 0; i < pts.length; i++) { const e = pts[i]!.distanceToSquared(p); if (e < best) { best = e; at = i } } return bind[at]! }
   /** one panel over both thighs (an apron): it lifts with the knee that goes forward and never closes between the legs */
   panel = (p: THREE.Vector3): Bind => { const B = this.B, y0 = B.y.hip; if (p.y > y0) return this.trunk(p); const d = ss(0, 0.22 * B.k, y0 - p.y) * (0.45 + 0.5 * ss(0.02 * B.k, 0.13 * B.k, Math.abs(p.x))), l = ss(-0.1 * B.k, 0.1 * B.k, p.x); return [['pelvis', 1 - d], ['thigh_l', d * l], ['thigh_r', d * (1 - l)]] }
   /** a sheet laid by a function of (u, v), both sides of it, `thick` metres deep when it is a thing */
@@ -159,16 +161,30 @@ export function bucketHat(B: Body): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g
 }
 
+/** a strap pulled taut: the loop round him in the slanting plane from the shoulder `top` to the hip `end`, touching what stands out furthest across its width `w`, `off` metres proud of it */
+export function taut(B: Body, top: THREE.Vector3, end: THREE.Vector3, w: number, off: number): THREE.Vector3[] {
+  const d = V(top.x - end.x, top.y - end.y, 0).normalize(), n = V(-d.y, d.x, 0), q: [number, number][] = [], low = -Math.hypot(top.x - end.x, top.y - end.y)
+  for (const p of B.cloth.pts) { const x = p.x - top.x, y = p.y - top.y; if (Math.abs(x * n.x + y * n.y) > w * 0.6 + 0.004 * B.k) continue; const u = x * d.x + y * d.y; if (u > low - 0.01 * B.k) q.push([u, p.z]) }
+  q.push([low, end.z]); q.sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const turn = (o: number[], a: number[], b: number[]) => (a[0]! - o[0]!) * (b[1]! - o[1]!) - (a[1]! - o[1]!) * (b[0]! - o[0]!), half = (l: [number, number][]) => { const h: [number, number][] = []; for (const p of l) { while (h.length > 1 && turn(h[h.length - 2]!, h[h.length - 1]!, p) <= 0) h.pop(); h.push(p) } h.pop(); return h }
+  const hull = [...half(q), ...half([...q].reverse())], N = hull.length, len = hull.map((a, i) => Math.hypot(hull[(i + 1) % N]![0] - a[0], hull[(i + 1) % N]![1] - a[1])), all = len.reduce((a, b) => a + b, 0), out: [number, number][] = [], M = 40
+  // walked in even steps, then stood off him along its own outside (the hull runs against the clock)
+  for (let i = 0, k = 0, at = 0; i < M; i++) { const s = all * i / M; while (k < N - 1 && at + len[k]! < s) at += len[k++]!; const a = hull[k]!, b = hull[(k + 1) % N]!, f = (s - at) / (len[k]! || 1); out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]) }
+  return out.map((p, i) => { const a = out[(i + M - 1) % M]!, b = out[(i + 1) % M]!, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = p[0] + (b[1] - a[1]) / l * off, z = p[1] - (b[0] - a[0]) / l * off; return V(top.x + d.x * u, top.y + d.y * u, z) })
+}
+
 /** the same man measured in the shirt he really has on: its own cloth from hem to collar, himself everywhere else. A strap sewn
  *  over the clothes he was built in stood a hand's breadth off the shirt that took their place (27.12.2026). `worn` is as he was built. */
 export function inShirt(B: Body, worn: THREE.BufferGeometry, bones: readonly string[]): Body {
-  const P = worn.getAttribute('position'), I = worn.getAttribute('skinIndex'), W = worn.getAttribute('skinWeight'), pts: THREE.Vector3[] = []; let lo = Infinity, hi = -Infinity
+  const P = worn.getAttribute('position'), I = worn.getAttribute('skinIndex'), W = worn.getAttribute('skinWeight'), pts: THREE.Vector3[] = [], bind: Bind[] = []; let lo = Infinity, hi = -Infinity
   for (let i = 0; i < P.count; i++) { let arm = 0; for (let q = 0; q < 4; q++) if (/^(upperarm|lowerarm|hand)/.test(bones[I.getComponent(i, q)] ?? '')) arm += W.getComponent(i, q)
-    if (arm > 0.35) continue; const p = V(0, 0, 0).fromBufferAttribute(P, i); pts.push(p); lo = Math.min(lo, p.y); hi = Math.max(hi, p.y) }
+    if (arm > 0.35) continue; const p = V(0, 0, 0).fromBufferAttribute(P, i); pts.push(p); bind.push([0, 1, 2, 3].map(q => [bones[I.getComponent(i, q)] ?? 'spine_03', W.getComponent(i, q)] as [string, number])); lo = Math.min(lo, p.y); hi = Math.max(hi, p.y) }
   if (pts.length < 50) return B
   const was = B.trunk, n = was.rows.length - 1, T = new Hull(pts, was.cx, was.cz, was.y0, was.y0 + was.dy * n, n)
   T.rows.forEach((R, i) => { const y = was.y0 + was.dy * i; if (y < lo || y > hi) R.set(was.rows[i]!) })
-  return {...B, trunk: T}
+  // under his hem he is himself
+  for (let y = lo - 0.01 * B.k; y > B.y.hip - 0.1 * B.k; y -= 0.012 * B.k) for (let j = 0; j < 48; j++) { const p = was.at(y, j / 48 * PI * 2); pts.push(p); bind.push([['pelvis', 1]]) }
+  return {...B, trunk: T, cloth: {pts, bind}}
 }
 
 export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color, lite: boolean, /** the top is the jersey's own garment: it stands further off him than his clothes do */ loose = false, /** the broad man's own long top is a coat with lapels and pockets: what is worn over it was cut in half by them */ coat = false): THREE.BufferGeometry | null {
@@ -179,11 +195,9 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
   const over = (o.top.cut === 'bomber' || o.top.cut === 'denim' || o.top.cut === 'blazer' || o.top.cut === 'windbreaker' ? 0.012 : loose ? 0.02 : 0.006) * k + (coat ? 0.026 * k : 0)
   /** a strap from one shoulder to the other hip, round him: `side` the shoulder it hangs from */
   const across = (side: 1 | -1, w: number, hex: string, low = y.hip + 0.02 * k, off = 0.008 * k) => {
-    const top = y.neck - 0.035 * k, pts: THREE.Vector3[] = [], n = 7
-    for (let i = 0; i <= n; i++) { const f = i / n, th = side * (0.62 - f * 2.15); pts.push(T.at(top + (low - top) * Math.pow(f, 0.92) - 0.02 * k * (f < .1 ? 1 : 0), th, off + over)) }
-    for (let i = 1; i <= n; i++) { const f = 1 - i / n, th = side * (PI - 0.62 + f * 2.05); pts.push(T.at(top + (low - top) * f, th, off + over)) }
-    const sh = B.arms[side === 1 ? 0 : 1]!.a, crest = V(side * 0.075 * k, Math.max(sh.y, y.neck - 0.02 * k) + 0.018 * k + over, T.cz(y.neck) - 0.012 * k)
-    C.strap([crest, ...pts, crest], w, hex); return T.at(low, side * (0.62 - 2.15), off + over)
+    const end = T.at(low, side * (0.62 - 2.15), off + over), top = V(side * 0.092 * k, y.neck + 0.02 * k, 0), loop = taut(B, top, end, w, over + 0.003 * k)
+    const d = V(top.x - end.x, top.y - end.y, 0).normalize(), n = V(-d.y, d.x, 0), c = new THREE.CatmullRomCurve3(loop, true, 'centripetal')
+    C.sheet(48, 1, (u, v) => c.getPointAt(u % 1).addScaledVector(n, (v - 0.5) * w), hex, C.hung); return end
   }
   const ring = (y0: number, y1: number, off: number, hex: string | ((u: number, v: number) => string), nu = 28, nv = 1) => C.sheet(nu, nv, (u, v) => T.at(y0 + (y1 - y0) * v, u * PI * 2, off + 0.004 * k * Math.sin(v * PI)), hex)
   const wrist = (t0: number, t1: number, off: number, hex: string | ((u: number, v: number) => string), both: boolean) => { for (const l of B.arms) { if (!both && l.side === 1) continue; const d = l.c.clone().sub(l.b), len = d.length(); d.normalize(); const a = V(0, 0, 1).addScaledVector(d, -d.z).normalize(), b = d.clone().cross(a); C.sheet(12, 2, (u, v) => { const t = t0 + (t1 - t0) * v, r = Math.min(/* the wrist itself, never the sleeve it was measured in: a band as wide as a jacket's cuff hung round a boy's bare wrist (25.12.2026) */ 0.026 * k, l.r(0.5 + t / 2)) + off + (v > 0 && v < 1 ? 0.002 * k : 0); return l.b.clone().addScaledVector(d, len * t).addScaledVector(a, Math.cos(u * PI * 2) * r).addScaledVector(b, Math.sin(u * PI * 2) * r) }, hex, C.only(l.side === 1 ? 'lowerarm_l' : 'lowerarm_r')) } }
@@ -311,7 +325,9 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
   function neckCord(p: THREE.Vector3, r: number, hex: string, flat = false) {
     const n = B.bones.indexOf('neck_01'), nape = n < 0 ? T.cz(y.neck) : new THREE.Vector3().setFromMatrixPosition(B.rest[n]!).z
     const cz = T.cz(y.neck), mid = (s: number) => T.at((p.y + y.neck) / 2 - 0.01 * k, s * 0.24, 0.01 * k + over), top = (s: number) => V(s * 0.07 * k, y.neck + 0.008 * k, cz + 0.012 * k), pts = [p, mid(1), top(1), V(0, y.neck + 0.012 * k, /* on the nape, not behind it */ Math.max(cz - 0.07 * k, nape - 0.062 * k)), top(-1), mid(-1), p]
-    if (flat) C.strap(pts, r * 2.2, hex); else C.cord(pts, r, hex)
+    // over the shoulder it lies on the cloth: between its points it went through the seam and was gone
+    const line = new THREE.CatmullRomCurve3(pts).getPoints(26); for (const q of line) if (q.y > y.neck - 0.07 * k) { let h = q.y; for (const e of B.cloth.pts) if (Math.hypot(e.x - q.x, e.z - q.z) < 0.012 * k && e.y - q.y < 0.035 * k) h = Math.max(h, e.y + r + 0.003 * k); q.y = h }
+    if (flat) C.strap(line, r * 2.2, hex, C.hung); else C.cord(line, r, hex, C.hung)
   }
   function apron(a: string, b: string, full: boolean) {
     const y0 = full ? y.chest + 0.06 * k : y.waist + 0.0 * k, y1 = y.knee - 0.02 * k, yw = y.waist
