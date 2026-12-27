@@ -8,7 +8,7 @@ import {printFile} from '../../store/prints'
 import {coat, coatOf, redHeld} from './coat'
 import {detail} from './finish'
 import {AFTER, shoe, shoeOf} from './shoes'
-import {ankle, bareLeg, bucketHat, longSleeve, lowShoes, cropped, tuckedHem, measure, sewPieces, skirt, snug, sock, trimBody, trimNeck, type Body} from './outfit'
+import {ankle, bareLeg, bucketHat, longSleeve, lowShoes, cropped, tuckedHem, measure, sewPieces, inShirt, skirt, snug, sock, trimBody, trimNeck, type Body} from './outfit'
 
 export type Tailor = {
   lite: boolean; keep: <T extends {dispose(): void}>(d: T) => T
@@ -93,6 +93,9 @@ export function createTailor(t: Tailor) {
       if (head && hs !== 1) { head.scale.setScalar(hs); model.updateMatrixWorld(true) }
       return {worn: p, shirt}
     },
+    /** what he wears over his shirt, sewn again on the shirt that is really on him (jersey.ts) */
+    resew(who: string, worn: THREE.SkinnedMesh, o: Outfit, shirt: THREE.BufferGeometry): void { const B = bodies.get(who); if (!B) return
+      const g = once(`${who}|pieces|on ${shirt.uuid}|${o.pieces.map(q => q.id + q.a + q.b + (q.id === 'newspaper' ? o.bottom.a : '')).join('|')}`, () => sewPieces(inShirt(B, shirt, B.bones), o, tone, t.lite)); if (g) worn.geometry = g },
     /** a garment that is not the body's own (the short-sleeved jersey under a plain cut): measured for its cloth */
     coated(key: string, m: THREE.SkinnedMesh, who: string, model: THREE.Object3D): THREE.BufferGeometry { const B = bodies.get(who); return B ? once(`${who}|worn|${key}`, () => coatOf(m, B.frame, space.copy(model.matrixWorld).invert().multiply(m.matrixWorld)))! : m.geometry },
   }

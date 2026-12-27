@@ -14,7 +14,7 @@ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 const PI = Math.PI, BINS = 24, clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), ss = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
 
 /** a radial measure: at each height, how far the cloth stands from the middle in every direction */
-class Hull {
+export class Hull {
   readonly rows: Float32Array[]; readonly y0: number; readonly dy: number
   constructor(pts: readonly THREE.Vector3[], readonly cx: number, readonly cz: (y: number) => number, y0: number, y1: number, n: number) {
     this.y0 = y0; this.dy = (y1 - y0) / n; this.rows = Array.from({length: n + 1}, () => new Float32Array(BINS))
@@ -159,6 +159,18 @@ export function bucketHat(B: Body): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g
 }
 
+/** the same man measured in the shirt he really has on: its own cloth from hem to collar, himself everywhere else. A strap sewn
+ *  over the clothes he was built in stood a hand's breadth off the shirt that took their place (27.12.2026). `worn` is as he was built. */
+export function inShirt(B: Body, worn: THREE.BufferGeometry, bones: readonly string[]): Body {
+  const P = worn.getAttribute('position'), I = worn.getAttribute('skinIndex'), W = worn.getAttribute('skinWeight'), pts: THREE.Vector3[] = []; let lo = Infinity, hi = -Infinity
+  for (let i = 0; i < P.count; i++) { let arm = 0; for (let q = 0; q < 4; q++) if (/^(upperarm|lowerarm|hand)/.test(bones[I.getComponent(i, q)] ?? '')) arm += W.getComponent(i, q)
+    if (arm > 0.35) continue; const p = V(0, 0, 0).fromBufferAttribute(P, i); pts.push(p); lo = Math.min(lo, p.y); hi = Math.max(hi, p.y) }
+  if (pts.length < 50) return B
+  const was = B.trunk, n = was.rows.length - 1, T = new Hull(pts, was.cx, was.cz, was.y0, was.y0 + was.dy * n, n)
+  T.rows.forEach((R, i) => { const y = was.y0 + was.dy * i; if (y < lo || y > hi) R.set(was.rows[i]!) })
+  return {...B, trunk: T}
+}
+
 export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color, lite: boolean, /** the top is the jersey's own garment: it stands further off him than his clothes do */ loose = false, /** the broad man's own long top is a coat with lapels and pockets: what is worn over it was cut in half by them */ coat = false): THREE.BufferGeometry | null {
   const C = new Cutter(B, tone, lite), {k, y, trunk: T} = B
   const palm = (side: 1 | -1) => { const l = B.arms[side === 1 ? 0 : 1]!, d = l.c.clone().sub(l.b).normalize(); return {side, bone: side === 1 ? 'hand_l' : 'hand_r', at: l.c.clone().addScaledVector(d, 0.085 * k), d, /** a frame whose −y runs down the hand: a thing hanging from it hangs when the arm does */ q: new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), d)} }
@@ -237,7 +249,9 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
     collar: (a, b) => { const cz = T.cz(y.neck); C.sheet(36, 9, (u, v) => { const th = (.006 + u * .988) * PI * 2, w = 0.09 - 0.013 * v, fr = Math.cos(th); return V(Math.sin(th) * w * k, y.neck + (-0.034 + 0.066 * v - 0.012 * Math.max(0, fr) + 0.012 * Math.max(0, -fr)) * k, cz + 0.02 * k + fr * (w + 0.002) * k) }, (u, v) => v > .88 ? b : a, C.only('spine_03')) },
     chain: a => { neckCord(T.at(y.neck - 0.105 * k, 0, 0.007 * k + over), 0.0032 * k, a) },
     camera: (a, b) => { const p = T.at(y.waist + 0.09 * k, 0, 0.04 * k + over), w: Bind = [['spine_02', 0.7], ['spine_01', 0.3]]; neckCord(p.clone().add(V(0, 0.03 * k, -0.02 * k)), 0.007 * k, '#2f2a27', true); C.solid(soft(0.135 * k, 0.085 * k, 0.055 * k), M(p), a, w); C.solid(new THREE.CylinderGeometry(0.034 * k, 0.036 * k, 0.06 * k, 18), M(p.clone().add(V(0, -0.004 * k, 0.05 * k)), new THREE.Euler(PI / 2, 0, 0)), '#1b1c1f', w); C.solid(new THREE.CylinderGeometry(0.028 * k, 0.028 * k, 0.004 * k, 18), M(p.clone().add(V(0, -0.004 * k, 0.081 * k)), new THREE.Euler(PI / 2, 0, 0)), '#54637a', w); C.solid(box(0.1 * k, 0.012 * k, 0.05 * k), M(p.clone().add(V(0, 0.042 * k, 0))), b, w) },
-    headphones: (a, b) => { const yy = y.neck + 0.018 * k, cz = T.cz(y.neck), w: Bind = [['neck_01', 0.4], ['spine_03', 0.6]]; const pts = Array.from({length: 9}, (_, i) => { const t = PI * (0.12 + 0.76 * i / 8) + PI / 2; return V(Math.cos(t + PI / 2) * 0.09 * k * -1, yy + 0.004 * k, cz - 0.004 * k + Math.sin(t) * 0.085 * k * -1 - 0.0 * k) }); const arc = Array.from({length: 11}, (_, i) => { const t = -PI * 0.62 + PI * 1.24 * i / 10; return V(Math.sin(t) * 0.092 * k, yy + 0.006 * k * Math.cos(t), cz - Math.cos(t) * 0.085 * k) }); void pts; C.cord(arc, 0.009 * k, a, () => w); for (const e of [arc[0]!, arc[10]!]) { C.solid(new THREE.CylinderGeometry(0.036 * k, 0.036 * k, 0.026 * k, 18), M(e.clone().add(V(0, -0.012 * k, 0.018 * k)), new THREE.Euler(PI / 2 - 0.5, 0, Math.sign(e.x) * 0.3)), a, w); C.solid(new THREE.CylinderGeometry(0.024 * k, 0.024 * k, 0.029 * k, 16), M(e.clone().add(V(0, -0.012 * k, 0.018 * k)), new THREE.Euler(PI / 2 - 0.5, 0, Math.sign(e.x) * 0.3)), b, w) } },
+    headphones: (a, b) => { const w: Bind = [['neck_01', 0.4], ['spine_03', 0.6]], yy = y.neck + 0.012 * k
+      // the band lies on his collar behind and comes round the neck; it was a hoop of one size, held out behind him by nothing
+      const c = B.bones.indexOf('neck_01'), cz = c < 0 ? T.cz(yy) : new THREE.Vector3().setFromMatrixPosition(B.rest[c]!).z + 0.012 * k; const arc = Array.from({length: 13}, (_, i) => { const t = -PI * 0.62 + PI * 1.24 * i / 12; return V(Math.sin(t) * 0.086 * k, yy - 0.004 * k * Math.cos(t), cz - Math.cos(t) * 0.078 * k) }); C.cord(arc, 0.009 * k, a, () => w); for (const e of [arc[0]!, arc[12]!]) { C.solid(new THREE.CylinderGeometry(0.036 * k, 0.036 * k, 0.026 * k, 18), M(e.clone().add(V(0, -0.012 * k, 0.018 * k)), new THREE.Euler(PI / 2 - 0.5, 0, Math.sign(e.x) * 0.3)), a, w); C.solid(new THREE.CylinderGeometry(0.024 * k, 0.024 * k, 0.029 * k, 16), M(e.clone().add(V(0, -0.012 * k, 0.018 * k)), new THREE.Euler(PI / 2 - 0.5, 0, Math.sign(e.x) * 0.3)), b, w) } },
     // a sweatshirt's hood, lying down: a roll round the back of the neck and the sack of it between the shoulders, and its two strings
     hood: (a, b) => { const cz = T.cz(y.neck), w: Bind = [['spine_03', 0.75], ['neck_01', 0.25]], roll = Array.from({length: 15}, (_, i) => { const t = -PI * 0.86 + PI * 1.72 * i / 14, f = 1 - Math.cos(t); return V(Math.sin(t) * 0.086 * k, y.neck + (0.012 - 0.03 * f) * k, cz - Math.cos(t) * 0.076 * k + 0.006 * k) })
       C.cord(roll, 0.021 * k, a, () => w); C.solid(soft(0.21 * k, 0.17 * k, 0.075 * k, 0.6), M(T.at(y.neck - 0.062 * k, PI, 0.016 * k + over), new THREE.Euler(0.22, 0, 0)), a, w); C.solid(soft(0.13 * k, 0.05 * k, 0.05 * k, 0.7), M(T.at(y.neck - 0.005 * k, PI, 0.022 * k + over), new THREE.Euler(0.5, 0, 0)), shade(a, 0.62), w)
@@ -295,7 +309,8 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
     C.sheet(20, 7, (u, v) => { const th = open * 0.6 + u * (PI * 2 - open * 1.2), an = v * PI * 2, r = (0.078 + 0.016 * Math.cos(an)) * k + over * 0.6, f = Math.cos(th); return V(Math.sin(th) * r * 1.04, y.neck + (0.012 - 0.03 * Math.max(0, f)) * k + Math.sin(an) * 0.027 * k, cz + f * r * 1.02) }, u => Math.floor(u * 11) % 2 ? b : a, w)
   }
   function neckCord(p: THREE.Vector3, r: number, hex: string, flat = false) {
-    const cz = T.cz(y.neck), mid = (s: number) => T.at((p.y + y.neck) / 2 - 0.01 * k, s * 0.24, 0.01 * k + over), top = (s: number) => V(s * 0.07 * k, y.neck + 0.008 * k, cz + 0.012 * k), pts = [p, mid(1), top(1), V(0, y.neck + 0.02 * k, cz - 0.07 * k), top(-1), mid(-1), p]
+    const n = B.bones.indexOf('neck_01'), nape = n < 0 ? T.cz(y.neck) : new THREE.Vector3().setFromMatrixPosition(B.rest[n]!).z
+    const cz = T.cz(y.neck), mid = (s: number) => T.at((p.y + y.neck) / 2 - 0.01 * k, s * 0.24, 0.01 * k + over), top = (s: number) => V(s * 0.07 * k, y.neck + 0.008 * k, cz + 0.012 * k), pts = [p, mid(1), top(1), V(0, y.neck + 0.012 * k, /* on the nape, not behind it */ Math.max(cz - 0.07 * k, nape - 0.062 * k)), top(-1), mid(-1), p]
     if (flat) C.strap(pts, r * 2.2, hex); else C.cord(pts, r, hex)
   }
   function apron(a: string, b: string, full: boolean) {

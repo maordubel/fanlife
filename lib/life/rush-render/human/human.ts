@@ -135,7 +135,7 @@ export type Human = {
   prop?: THREE.Mesh | null; /** a smoker's breath */ puff?: THREE.Sprite | null; /** a thing for an idle he was not dressed with (the player's own cigarette) */ give?: (idle: IdleKind) => void
   /** the weight his hair hangs on (hairSwing.ts) */ hair?: {bone: THREE.Bone; s: Swing} | null
   /** what he wears and carries over his clothes, one mesh (outfit.ts) */
-  worn?: THREE.SkinnedMesh | null; /** his left hand is full; he has a drum on him */ carries?: boolean; drum?: boolean
+  worn?: THREE.SkinnedMesh | null; /** the key his measures are kept under (dressOutfit.ts) */ sewn?: string; /** his left hand is full; he has a drum on him */ carries?: boolean; drum?: boolean
   /** his light body (`<asset>-lod1.glb`, ~4k triangles) on his own bones, drawn instead of the full one past LOD_BODY metres on a phone */
   lod?: THREE.SkinnedMesh | null; lodOn?: boolean
   /** his skeleton as the hands and feet see it, his two arms and his feet on the ground (rig.ts, arms.ts, stance.ts) */
@@ -702,7 +702,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     model.visible = h.skinned
     h.carries = !!o.outfit?.pieces.some(p => IN_HAND.has(p.id)); h.drum = !!o.outfit?.pieces.some(p => p.id === 'drum')
     let own2: OwnShirt | null = null
-    if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
+    if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; h.sewn = wk; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
     if (own === 'cast:yosef') inkYosef(model, keep)
     layScarf(h, model)
     if (o.jersey || own2) dressJersey(h, a, model, portraitId, own2)
@@ -755,6 +755,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
           c.side = piece.name === 'kit_collar' ? THREE.DoubleSide : THREE.FrontSide; c.shadowSide = THREE.FrontSide }))
       }
       const cloth = fitted.get(`${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|kit_shirt`)
+      if (h.worn && h.sewn && h.o.outfit && cloth && !sweat) tailorOf.resew(h.sewn!, h.worn, h.o.outfit, cloth)
       if (bare && skin) { for (const m of skins) m.visible = false
         for (const piece of bare.pieces) { const key = `${who}|${a.id}|${a.hi ? 'hi' : ''}|${fit}|${j.neck}|bare`; let g = fitted.get(key); if (!g) { g = fitPiece(piece, names, rest, scale); g = keep(cloth ? underSleeve(g, names, rest, cloth, scale, undefined, true) : g); fitted.set(key, g) }
           const sm = new THREE.SkinnedMesh(h.o.outfit && /shorts|skirt/.test(h.o.outfit.bottom.cut) ? noAnkles(g, 0.5 * a.height / 1.75) : g, skin); sm.name = piece.name; sm.frustumCulled = false; sm.castShadow = !x.lite; sm.receiveShadow = !x.lite; sm.bind(skel, new THREE.Matrix4()); model.add(sm) } }
