@@ -106,6 +106,8 @@ import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
 import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
+import {inkKey, type InkFacts, type InkMark, type InkPart} from '../hood/ink'
+import {createInk} from './look/ink'
 import {BESIDE, besideAt, castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type HumanOptions, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {createStreetOutfits, type Worn} from './streetOutfits'
@@ -137,6 +139,7 @@ import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, po
 import {chalkMaterial, chalkRing} from './look/guide'
 
 export type Quality = 'high' | 'lite'
+export type HoodInk = {marks: readonly InkMark[]; facts: InkFacts}
 export type View = {/** a close-up is opening over the street: the lens goes into the thing in front of him first (acts3d/entry.ts) */ into?: boolean; hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
   relations?: Readonly<Record<string,unknown>>
@@ -144,6 +147,7 @@ export type View = {/** a close-up is opening over the street: the lens goes int
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; /** whose face the line asks for, which beat it is, and the line that hits (hood/speech/view.ts) */ want?: Face | null; at?: string; hit?: string | null; /** his own lips, when the line is his */ mine?: number; /** what his hands do with his line */ hands?: Gesture | null; /** a cry: the lens is knocked once each time this changes */ punch?: string | null} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null; /** the person who has the next thing for him, when nothing is open (guide.ts): a softer light over them */ giver?: {x: number; z: number} | null
+  /** what is tattooed on him (hood/ink.ts) */ ink?: HoodInk | null
   /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
@@ -208,8 +212,8 @@ export type Stage = {
   /** U27 photo mode: the frame as it stands now, drawn and read in one go (the canvas keeps no buffer between frames) */
   photo(): string | null
   /** his clothes changed while the street stands still behind a screen: he is dressed and stands at ease now (the changing room) */
-  dress(hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null} | null): void
-  /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean): string | null
+  dress(hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null; ink?: HoodInk | null} | null): void
+  /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean, /** close on one part of him (the tattoo room) */ at?: InkPart): string | null
   /** the people of a game drawn on the glass, photographed now as they are today (stills.ts); whoever is not dressed yet is not in it: ask again */
   stills(asks: readonly import('../hood/acts/people').StillAsk[], /** him alone and near: a bigger picture */ fine?: boolean): import('./stills').Still[]
   /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
@@ -1146,6 +1150,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     : undefined
   let shirtOn: boolean | null = null, kitSrc: string | null = null, wornKey = ''
   // the season's shirt on his body: its record in the kit book, painted on the jersey's own cloth (lib/kit/worn, human/jersey.ts)
+  const inked = createInk(lite || phone); let inkSaid = '', inkBeat = 0
   const cloths = createCloths({lite: lite || phone}); let wornKit: import('../../kit/worn/record').WornKit | null = null
   const shirtProp = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1.12)), keep(new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, alphaTest: 0.2, toneMapped: false})))
   shirtProp.visible = false; shirtProp.userData.dayFixed = true; shirtProp.renderOrder = 4; scene.add(shirtProp)
@@ -3168,7 +3173,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   function dispose() {
     propKeep.end()
     standDress?.dispose?.()
-    cloths.dispose()
+    cloths.dispose(); inked.dispose()
     bills?.dispose(); edge?.dispose(); horizon?.dispose(); wideCity?.dispose()
     gone = true
     scene.traverse(o2 => { const m = o2 as THREE.Mesh; if (m.isMesh) { m.geometry?.dispose?.() } })
@@ -3513,14 +3518,16 @@ export function createStage(o: {/** the whole street is too much for this comput
   const actSoon = (kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']) => { /* who is in the scene has his look here before it opens: nobody changes in front of him */ if ((kind === 'hush' || kind === 'flight') && troupe && lookRows.length) for (const m of [kind === 'hush' ? motherLook() : null, storyLook('elder', 32, spec.skin, lookRows)]) if (m) void loadLook(m, !lite).catch(() => undefined)
     void arena?.soon(kind).then(g => { if (g) return compileSafe(g, cam, scene) }).catch(() => undefined) }
   /** what he has on, put on him: every frame, and by hand while the street behind a screen stands still (`dress`) */
-  const wearHim = (hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null} | null | undefined, unknown: boolean, held: boolean): void => {
+  const wearHim = (hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null; ink?: HoodInk | null} | null | undefined, unknown: boolean, held: boolean): void => {
     const want = !unknown && (hood?.shirt !== false || !!shopping?.shot()?.wear) && !held
     // his own clothes (closet.ts) are on him whether or not he has a shirt yet
     const own = hood?.wear ?? null, kw = want ? shopping?.shot()?.wear ?? own : null, mine = unknown ? null : kw ? kw.outfit ?? null : own?.outfit?.parts ? own.outfit : null, kk = kw?.key ?? mine?.key ?? (unknown ? 'unknown' : '')
     if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const over = mine, tex = kw && !kw.bare && !over?.print ? cloths.of(kw.worn, kw.print) : null, last = wornKit; wornKit = kw?.worn ?? null; troupe.recast(hero, heroCast, {top: want ? (kw ? (kw.bare && !over?.parts?.top ? PLAIN_TOP : kw.main) : skin.p) : unknown ? '#59636f' : PLAIN_TOP, outfit: over, jersey: tex && kw ? {neck: kw.worn.neck, tex} : null, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want && !unknown ? skin.p : undefined}); dressHero(); if (last && last.id !== wornKit?.id) cloths.forget(last) }
+    // his tattoos: looked at when they change and a few times a second besides, because a shirt that has just arrived is a new arm
+    { const ink = unknown || !level.hood ? null : hood?.ink ?? null, k = ink ? inkKey(ink.marks) : ''; if (k !== inkSaid || k && inkBeat++ % 12 === 0) { inkSaid = k; inked.wear(humanOf(hero)?.model, ink?.marks ?? [], ink?.facts ?? null) } }
   }
   const dress = (hood: Parameters<typeof wearHim>[0]): void => { wearHim(hood, false, false); const t = performance.now() / 1000; for (let i = 0; i < 6; i++) pose(hero, {speed: 0}, t + i * 0.05, 0.05); troupe?.update(cam.position, hero, undefined, cam) }
-  const heroPhoto = (alone = false): string | null => {
+  const heroPhoto = (alone = false, at?: InkPart): string | null => {
     // alone: everything but him and the lights leaves the picture for one frame, and comes back
     const gone: THREE.Object3D[] = [], sky = scene.background, bright = renderer.toneMappingExposure
     const clear = () => { let at: THREE.Object3D = hero; while (at.parent) { for (const c of at.parent.children) if (c !== at && c.visible && !(c as THREE.Light).isLight && !(c as THREE.Camera).isCamera && !c.getObjectByProperty('isLight', true)) { c.visible = false; gone.push(c) } at = at.parent } }
@@ -3528,7 +3535,10 @@ export function createStage(o: {/** the whole street is too much for this comput
     try {
       hero.visible = true; if (alone) { clear(); renderer.toneMappingExposure = Math.max(bright, 1.12) }
       const all = o.canvas.height, seen = Math.min(all, o.canvas.width / .74) // (the lens is as wide as the part of the canvas that is kept)
-      aimPortrait({who: 'hero', at: 'body', yaw: 14, dist: child ? 2.3 : 3.05, fov: THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(17)) * all / seen))}); cam.near = portraitNear; cam.updateProjectionMatrix(); cam.updateMatrixWorld()
+      aimPortrait({who: 'hero', at: 'body', yaw: 14, dist: child ? 2.3 : 3.05, fov: THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(17)) * all / seen))}); cam.near = portraitNear
+      if (at === 'neck') for (const s of (hero.userData as FigureData).scarf ?? []) if (s.visible) { s.visible = false; gone.push(s) }
+      { const m = at ? humanOf(hero)?.model : null, q = m && at ? inked.view(m, at) : null; if (q) { const k = at === 'neck' ? 4.2 : at === 'calfL' || at === 'calfR' ? 1.75 : 2.7; cam.position.copy(q.p).addScaledVector(q.out, q.long * k); cam.position.y += q.long * 0.35; cam.lookAt(q.p); cam.near = 0.05 } }
+      cam.updateProjectionMatrix(); cam.updateMatrixWorld()
       cold?.look(performance.now() / 1000)
       const {width: W, height: H} = o.canvas, h = Math.min(H, W / .74), k = h * .74, c = document.createElement('canvas'); c.width = 444; c.height = 600
       const g = c.getContext('2d', {willReadFrequently: alone})!, shot = () => { composer.render(); g.clearRect(0, 0, 444, 600); g.drawImage(o.canvas, (W - k) / 2, (H - h) / 2, k, h, 0, 0, 444, 600) }

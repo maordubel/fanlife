@@ -14,6 +14,7 @@ export const MAP_WORDS: Record<string, string> = {
   'hood.clue.business': 'The other side of a sponsorship deal.',
   'hood.clue.media': 'Look for the microphones.',
   'hood.clue.adult_home': 'A front door of your own.',
+  'hood.clue.tattoo': 'A needle humming behind a dark front.',
   'hood.clue.flat_cheap': 'A spare key on a tight budget.',
   'hood.clue.flat_average': 'Room for more than a bed.',
   'hood.clue.flat_luxury': 'The expensive end of town.',

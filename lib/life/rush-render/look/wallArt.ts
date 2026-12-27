@@ -5,8 +5,10 @@
  */
 import * as THREE from 'three'
 import {painted} from './painted'
+import {paintInk} from './inkArt'
+import type {InkArt} from '@/lib/life/hood/ink'
 
-export type WallArt = 'ground' | 'pitch' | 'sea' | 'line-up' | 'cork' | 'tools' | 'route' | 'pennants'
+export type WallArt = 'ground' | 'pitch' | 'sea' | 'line-up' | 'cork' | 'tools' | 'route' | 'pennants' | 'flash'
 export const FRAME_ART: readonly WallArt[] = ['ground', 'line-up', 'sea', 'pitch']
 
 /** the one large piece on the wall he faces: metres across from the room's left wall, the middle's height, its size */
@@ -16,6 +18,7 @@ export const BIG_ART: Readonly<Record<string, {art: WallArt; u: number; y: numbe
   'station/Waiting hall': {art: 'route', u: 5, y: 1.6, w: 2.4, h: 1.05, frame: '#2b2f3a'},
   'adult_home/Family room': {art: 'ground', u: 3.0, y: 1.75, w: 1.3, h: 0.78, frame: '#4a3426'},
   'business/Shop floor': {art: 'pennants', u: 2.55, y: 1.95, w: 1.7, h: 0.85, frame: '#e4e0d8'},
+  'tattoo/Tattoo room': {art: 'flash', u: 2.6, y: 1.72, w: 2.6, h: 1.3, frame: '#1b1e22'},
   'flat_cheap/The room': {art: 'pennants', u: 1.5, y: 1.65, w: 1.1, h: 0.6, frame: '#8a6a48'},
   // over the bed: a room that was slept in had one wall with nothing on it
   'flat_average/Bedroom': {art: 'ground', u: 2.1, y: 1.78, w: 1.15, h: 0.7, frame: '#f1ece2'},
@@ -26,7 +29,7 @@ export const BIG_ART: Readonly<Record<string, {art: WallArt; u: number; y: numbe
 }
 
 export function wallArt(art: WallArt, club: string, second: string, seed = 1): THREE.CanvasTexture {
-  const H = art === 'route' ? 224 : art === 'tools' ? 256 : 312
+  const H = art === 'route' ? 224 : art === 'tools' || art === 'flash' ? 256 : 312
   return painted(512, H, g => paintArt(g, H, art, club, second, seed))
 }
 function paintArt(g: CanvasRenderingContext2D, H: number, art: WallArt, club: string, second: string, seed: number): void {
@@ -34,7 +37,10 @@ function paintArt(g: CanvasRenderingContext2D, H: number, art: WallArt, club: st
   let sd = seed * 7919 + 13; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647
   const fill = (c: string, x: number, y: number, w: number, h: number) => { g.fillStyle = c; g.fillRect(x, y, w, h) }
   const sky = (a: string, b: string, to: number) => { const l = g.createLinearGradient(0, 0, 0, to); l.addColorStop(0, a); l.addColorStop(1, b); g.fillStyle = l; g.fillRect(0, 0, W, to) }
-  if (art === 'ground') { // a full terrace over a pitch, late afternoon, four masts
+  if (art === 'flash') { // the tattoo artist's wall: the drawings he makes, on sheets of old paper (inkArt.ts)
+    fill('#2a2d31', 0, 0, W, H); const f = {crest: null, founded: null, born: null, gate: null, p: club, s: second}
+    ;(['walk', 'ball', 'radio', 'terrace', 'lights', 'key', 'coach', 'stub', 'paw', 'ball', 'walk', 'lights'] as InkArt[]).forEach((k, i) => { const x = 14 + (i % 6) * 82, y = 12 + Math.floor(i / 6) * 120, c = document.createElement('canvas'); c.width = 60; c.height = 84; const q = c.getContext('2d'); fill(i % 5 === 2 ? '#e6dcc6' : '#f3eee2', x, y, 74, 112); if (q) { paintInk(q, k, f, null, 60, 84); g.drawImage(c, x + 7, y + 14) } fill('#8b9096', x + 34, y + 3, 6, 6) })
+  } else if (art === 'ground') { // a full terrace over a pitch, late afternoon, four masts
     sky('#7fa3bf', '#ecd2ae', 150)
     for (const x of [70, 200, 330, 450]) { fill('#4a4a4c', x, 40, 4, 110); fill('#f7f0dc', x - 15, 34, 34, 12) }
     fill('#8d8478', 0, 118, W, 88)

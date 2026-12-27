@@ -23,6 +23,7 @@ export const ROOM: Readonly<Record<Exclude<VenueId, 'park'>, Room>> = {
   training: {wall: '#eceeea', low: '#3f7150', trim: '#2c4a38', light: '#f3f8f6'},
   flat_cheap: {wall: '#b9ae96', low: '#6d7f76', trim: '#453a30', light: '#ffd2a6'},
   flat_average: {wall: '#cfdcdf', low: '#f1efe8', trim: '#7d8f96', light: '#ffe8d2'},
+  tattoo: {wall: '#dcd5c8', low: '#23373b', trim: '#15171a', light: '#ffe9d6'},
   flat_luxury: {wall: '#cfccc7', low: '#b9b5af', trim: '#2a2d30', light: '#fff3ea'},
 }
 const {w: W, h: H} = STRIP, full = {u: 0, v: 0, w: W, h: H}
@@ -59,6 +60,9 @@ const PAINT: Readonly<Record<keyof typeof ROOM, Paint>> = {
     for (const [u, v, s] of [[0.4, 0.85, 0.17], [2.5, 0.5, 0.22]] as const) { poly(g, '#d3c9b6', Array.from({length: 12}, (_, k) => [u + Math.cos(k / 12 * 6.28) * s * (0.6 + r() * 0.5), v + Math.sin(k / 12 * 6.28) * s * (0.6 + r() * 0.5)] as const)) } rail(g, '#5c4c3e', 0, 0.11); void i },
   // the flat on the square: a quiet stripe, white to the hip, nothing to apologise for
   flat_average: (g, i, r) => { fill(g, i.gr ? '#e8d6c9' : '#d3dfe1', 0, 0, W, H); for (let k = 0; k < 20; k++) { fill(g, i.gr ? '#dcc3b3' : '#bccdd1', k * 0.15, 0, 0.055, H); fill(g, '#f3f1ea', k * 0.15 + 0.095, 0, 0.012, H) } fill(g, '#f1efe8', 0, 0, W, 0.85); for (let k = 0; k < 20; k++) fill(g, '#d6d3ca', k * 0.15, 0.12, 0.01, 0.73); rail(g, '#ffffff', 0.85, 0.055); rail(g, '#ffffff', 0, 0.12); rail(g, '#f3f1ea', 3.02, 0.06); void r },
+  // the tattoo room: deep green tiles to the shoulder that wipe clean, pale plaster over them, sheets of drawings hung off a rail
+  tattoo: (g, i, r) => { plaster(g, full, '#dcd5c8', r, 0.9, true); courses(g, {u: 0, v: 0, w: W, h: 1.35}, '#23373b', '#101c1f', 0.15, 0.075, 0.006, r, {vary: 0.14, shine: 0.45}); rail(g, '#15171a', 1.35, 0.06); fill(g, i.p, 0, 1.41, W, 0.02); rail(g, '#15171a', 0, 0.1); fill(g, '#15171a', 0, 2.92, W, 0.03)
+    for (let k = 0; k < 7; k++) { const u = 0.08 + k * 0.42, v = 2.42 - (k % 3) * 0.05; fill(g, '#1c232b', u + 0.14, v + 0.42, 0.012, 2.93 - v - 0.42); fill(g, '#f3eee2', u, v, 0.29, 0.42); const c = k % 2 ? i.p : '#1c232b'; if (k % 3 === 0) { disc(g, c, u + 0.145, v + 0.24, 0.085); disc(g, '#f3eee2', u + 0.145, v + 0.24, 0.05) } else if (k % 3 === 1) poly(g, c, [[u + 0.145, v + 0.08], [u + 0.25, v + 0.27], [u + 0.2, v + 0.34], [u + 0.145, v + 0.29], [u + 0.09, v + 0.34], [u + 0.04, v + 0.27]]); else for (let j = 0; j < 4; j++) fill(g, j % 2 ? i.p : '#1c232b', u + 0.05, v + 0.1 + j * 0.06, 0.19, 0.06) } },
   // the new flat: cast concrete in big plates, a run of oak, a line of light where the ceiling floats
   flat_luxury: (g, i, r) => { plaster(g, full, '#cfccc7', r, 0.9, true); for (const u of [0, 1.05]) line(g, '#9c9893', 0.012, [[u, 0], [u, H]]); line(g, '#9c9893', 0.012, [[0, 1.6], [2.1, 1.6]]); for (const [u, v] of [[0.14, 0.25], [0.91, 0.25], [0.14, 1.45], [0.91, 1.45], [1.19, 0.25], [1.96, 0.25], [1.19, 1.45], [1.96, 1.45], [0.14, 2.95], [0.91, 2.95], [1.19, 2.95], [1.96, 2.95]] as const) disc(g, '#8f8b86', u, v, 0.017)
     fill(g, '#2f221a', 2.1, 0, 0.9, H); for (let k = 0; k < 12; k++) { fill(g, '#946c4d', 2.115 + k * 0.074, 0, 0.05, H); fill(g, '#b38761', 2.115 + k * 0.074, 0, 0.012, H) } const l = g.createLinearGradient(0, H, 0, H - 0.6); l.addColorStop(0, 'rgba(255,240,228,.75)'); l.addColorStop(1, 'rgba(255,240,228,0)'); fill(g, l, 0, H - 0.6, W, 0.6); fill(g, '#2a2d30', 0, 0, W, 0.05); void i },

@@ -124,7 +124,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   add('fanlife-store', hood.shops?.fanlife.door, doorOf('fanlife-store'), 'fanlife-store')
   if (hood.hall) add('hall', hood.hall.door, doorOf('hall'), 'hall')
   for (const [id, vp] of Object.entries(hood.venues ?? {})) {
-    const real: RoomId | null = id === 'park' ? 'park' : id === 'cafe' ? 'cafe' : id === 'workshop' ? 'workshop' : id === 'ticket' ? 'ticket' : id === 'office' ? 'office' : id === 'media' ? 'media' : id === 'station' ? 'station' : id === 'business' ? 'business' : id === 'training' ? 'training' : id === 'adult_home' ? 'adult-home' : id === 'flat_cheap' ? 'flat-cheap' : id === 'flat_average' ? 'flat-average' : id === 'flat_luxury' ? 'flat-luxury' : null
+    const real: RoomId | null = id === 'park' ? 'park' : id === 'cafe' ? 'cafe' : id === 'workshop' ? 'workshop' : id === 'ticket' ? 'ticket' : id === 'office' ? 'office' : id === 'media' ? 'media' : id === 'station' ? 'station' : id === 'business' ? 'business' : id === 'training' ? 'training' : id === 'adult_home' ? 'adult-home' : id === 'flat_cheap' ? 'flat-cheap' : id === 'flat_average' ? 'flat-average' : id === 'flat_luxury' ? 'flat-luxury' : id === 'tattoo' ? 'tattoo' : null
     if (vp && real) add(id, vp.door, doorOf(real), real)
   }
   const gateZ0 = hood.stand ? hood.stand.wallZ + 4 : base.goal.z
