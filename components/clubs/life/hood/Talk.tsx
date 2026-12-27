@@ -12,6 +12,7 @@ import {onPhone} from '@/lib/life/hood/speech/where'
 import {headRect, place, type Mouth, type Rect, type Slot} from '@/lib/life/hood/speech/balloon'
 import {ANSWERS, PASSES, spokenBy, stagedBeats} from '@/lib/life/hood/speech/staged'
 import {beatsOf, nextIn, onGlass, paceMs, plain, SPEECH, type Act, type Beat} from '@/lib/life/hood/speech/speech'
+import {HAND_BEAT, handedOn, HANDOVERS} from '@/lib/life/hood/speech/handover'
 import {Icon} from './Icons'
 import {Bubble, type Ink} from './Bubble'
 import {heldOut, thingOfAnswer, thingsOfBeats} from '@/lib/life/hood/saidThing'
@@ -24,7 +25,7 @@ import {useHoldLane} from './card/bus'
 
 type W = (k: string, extra?: Record<string, string>) => string
 /** the beat being said, for the picture: whose lips, what his hands do, what the lens holds */
-export type Said = {who: string; beat: Beat; ix: number; staged: boolean; /** it carries the word that hits */ hit?: boolean; /** what he does with his own body as he answers */ act?: Act}
+export type Said = {who: string; beat: Beat; ix: number; staged: boolean; /** it carries the word that hits */ hit?: boolean; /** what he does with his own body as he answers */ act?: Act; /** the answer he gave (its key), while it is being given */ answer?: string}
 
 const G = {fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round'} as const
 /** an answer he gives with his body: a hand held out, two hands together, a nod, a closed mouth, his back */
@@ -48,9 +49,9 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   const own = useMemo<readonly Beat[]>(() => staged ? spokenBy(staged, speaker) : beatsOf(speaker, line).map(q => q.who !== 'hero' && q.who !== 'n' && onPhone(node.line) ? {...q, as: 'phone' as const} : q), [staged, speaker, line, node.line])
   const choices = node.choices ?? []
   // his answer is said, and answered, before it takes effect: the run of beats that follows a pick
-  const [answer, setAnswer] = useState<{i: number; beats: readonly Beat[]; act?: Act} | null>(null), beats = answer?.beats ?? own
+  const [answer, setAnswer] = useState<{i: number; beats: readonly Beat[]; act?: Act; key?: string} | null>(null), beats = answer?.beats ?? own
   // the thing each beat names, beside its words (saidThing.ts)
-  const things = useMemo(() => thingsOfBeats(node.line, beats).map(t => (t && fresh(t.id, node.line) ? t : null)), [node.line, beats])
+  const things = useMemo(() => thingsOfBeats(node.line, beats).map((t, i) => (t && !(at && handedOn({line: node.line, beat: beats[i], answer: answer?.key})) /* it is in their hands: it needs no drawing */ && fresh(t.id, node.line) ? t : null)), [node.line, beats, answer?.key]) // eslint-disable-line react-hooks/exhaustive-deps
   const [ix, setIx] = useState(0), last = ix >= beats.length - 1, open = !answer && choices.length > 0 && last
   const action = auto && !staged ? actionFor(choices) : null
   const done = useRef(false), root = useRef<HTMLDivElement>(null)
@@ -67,24 +68,26 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   const pick = useCallback((i: number) => {
     if (done.current || st.current.answer) return
     const c = choices[i]; if (!c) return
-    const a = ANSWERS[c.key]
-    if (!a) { done.current = true; onChoose(i); return }
+    // (an answer that is a thing given or taken is seen before it takes effect: the talk stands still for it)
+    const a = ANSWERS[c.key], hand = HANDOVERS[c.key] && !!fn.current.at?.(node.who)
+    if (!a && !hand) { done.current = true; onChoose(i); return }
+    const act: Beat[] = hand ? [{who: 'hero', text: '', as: 'thought', still: HAND_BEAT}] : []
     st.current.answer = {i, beats: []}
-    setAnswer({i, act: a.act, beats: [...(a.act && a.act !== 'give' ? [] : [{who: 'hero', key: a.key, as: a.as ?? 'talk'} as Beat]), ...(a.reply ?? [])]}); setIx(0)
-  }, [choices, onChoose])
+    setAnswer({i, act: a?.act, key: c.key, beats: [...(!a || (a.act && a.act !== 'give') ? [] : [{who: 'hero', key: a.key, as: a.as ?? 'talk'} as Beat]), ...act, ...(a?.reply ?? [])]}); setIx(0)
+  }, [choices, onChoose, node.who])
   useEffect(() => { if (answer && !answer.beats.length && !done.current) { done.current = true; onChoose(answer.i) } }, [answer, onChoose])
   // a line whose words went into the one before it, with nothing to answer: straight on
   useEffect(() => { if (!own.length && !choices.length && !done.current) { done.current = true; fn.current.onGo() } }, [own, choices.length])
 
   const boxes = useRef<Record<string, {el: HTMLDivElement | null; tail: SVGSVGElement | null; slot: Slot | null; flip?: number}>>({}), [docks, setDocks] = useState<Readonly<Record<string, boolean>>>({}), docksNow = useRef(docks); docksNow.current = docks
-  const shown = onGlass(beats, ix), run = answer ? 'a' : 'q'
+  const shown = onGlass(beats, ix).filter(k => !beats[k]!.still), run = answer ? 'a' : 'q'
   const passes = !reduced ? PASSES[node.line] : undefined, passTo = passes ? choices.findIndex(c => c.key === passes.to) : -1
   const passEl = useRef<HTMLDivElement>(null), pickRef = useRef(pick); pickRef.current = pick
   useEffect(() => {
     const b = beats[ix]; if (!b) { fn.current.onSaid?.(null); return }
-    fn.current.onSaid?.({who: b.who, beat: b, ix: answer ? 100 + ix : ix, staged: !!staged, act: answer?.act, hit: b.as !== 'chant' && b.as !== 'aside' && fn.current.say(b).includes('*')})
+    fn.current.onSaid?.({who: b.who, beat: b, ix: answer ? 100 + ix : ix, staged: !!staged, act: answer?.act, answer: answer?.key, hit: b.as !== 'chant' && b.as !== 'aside' && fn.current.say(b).includes('*')})
     let raf = 0, was = performance.now(), t = 0, waited = 0, lips = false
-    const text = fn.current.say(b), full = paceMs(text, b), len = nextIn(text, b, beats[ix + 1]), mouth = b.as !== 'aside' && b.as !== 'thought' && b.as !== 'chant' && b.as !== 'radio'
+    const text = fn.current.say(b), full = paceMs(text, b), len = nextIn(text, b, beats[ix + 1]), mouth = !b.still && b.as !== 'aside' && b.as !== 'thought' && b.as !== 'chant' && b.as !== 'radio'
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       let dt = document.hidden ? 0 : Math.min(120, now - was); was = now
@@ -157,8 +160,8 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
     </button>) }
   const inkOf = (who: string): Ink => who === 'hero' ? 'hero' : (sideOf ? sideOf(who) : who === 'dad' || who === 'mum' || who === 'mate') ? 'side' : 'other'
   // read once, whole: every beat of the line, with who says it
-  const spoken = useMemo(() => own.filter(b => b.as !== 'chant').map(b => { const n = b.who === 'n' || b.who === 'crowd' || b.who === 'radio' ? '' : nameOf ? nameOf(b.who) : b.who === speaker ? name : ''; return (n ? n + ': ' : '') + plain(say(b)) }).join(' '), [own, say, nameOf, name, speaker])
-  const told = answer?.beats.filter(b => b.as !== 'chant').map(b => plain(say(b))).join(' ') ?? ''
+  const spoken = useMemo(() => own.filter(b => b.as !== 'chant' && !b.still).map(b => { const n = b.who === 'n' || b.who === 'crowd' || b.who === 'radio' ? '' : nameOf ? nameOf(b.who) : b.who === speaker ? name : ''; return (n ? n + ': ' : '') + plain(say(b)) }).join(' '), [own, say, nameOf, name, speaker])
+  const told = answer?.beats.filter(b => b.as !== 'chant' && !b.still).map(b => plain(say(b))).join(' ') ?? ''
   return (
     <div ref={root} className={css.talk + ' z-[60]'} data-city={auto} data-reduced={reduced} role="dialog" aria-label={name || w('hood.amb.label')} data-life="hood-talk" data-staged={!!staged} data-ix={ix}>
       <p className="sr-only" aria-live="polite" dir={langDir(screenLang())}>{answer ? told : spoken}</p>

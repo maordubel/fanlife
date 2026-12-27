@@ -295,6 +295,8 @@ export const MATCH_WORDS: Record<string, string> = {
 }
 /** what stands on the glass of the match films (film.ts → CLOSING, GOAL_AGAIN, WHISTLE_*) */
 export const MATCH_FILM_WORDS: Record<string, string> = {
+  // he brings theirs home and shows it (triumph.ts)
+  'film.triumph.raid.1': '“No way. That’s theirs.”', 'film.triumph.raid.2': '“From tonight you stand with us.”', 'film.triumph.banner.1': '“Hold it up. Let them all see.”',
   'film.whistle.believe.won': '“You said it. You’re coming every time.”',
   'film.whistle.believe.lost': '“You still believed. Keep that. It’s the expensive part.”',
   'film.whistle.believe.drew': '“You believed. Half of it came.”',

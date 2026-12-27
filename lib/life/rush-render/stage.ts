@@ -10,6 +10,8 @@
  */
 import {headFont} from '../type'
 import {roomFloors} from '@/lib/life/hood/places/roomFloor'
+import {createHandPass, createShown} from './handThing'
+import type {Handover} from '../hood/speech/handover'
 import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
 import * as THREE from 'three'
 import {STAND_CAMERA} from '@/lib/life/hood/standRoute'
@@ -141,7 +143,7 @@ export type View = {/** a close-up is opening over the street: the lens goes int
   relations?: Readonly<Record<string,unknown>>
   lens?: 'corner' | null
   /** a conversation the player started: who speaks, the line's feeling (`talk.ts` → `feelOf`), and whether the words are still being typed */
-  talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; /** whose face the line asks for, which beat it is, and the line that hits (hood/speech/view.ts) */ want?: Face | null; at?: string; hit?: string | null; /** his own lips, when the line is his */ mine?: number; /** what his hands do with his line */ hands?: Gesture | null; /** a cry: the lens is knocked once each time this changes */ punch?: string | null} | null
+  talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; /** whose face the line asks for, which beat it is, and the line that hits (hood/speech/view.ts) */ want?: Face | null; at?: string; hit?: string | null; /** his own lips, when the line is his */ mine?: number; /** what his hands do with his line */ hands?: Gesture | null; /** a cry: the lens is knocked once each time this changes */ punch?: string | null; /** a thing passing from hand to hand on this beat (hood/speech/handover.ts) */ pass?: (Handover & {at: string}) | null} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null; /** the person who has the next thing for him, when nothing is open (guide.ts): a softer light over them */ giver?: {x: number; z: number} | null
   /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
@@ -1688,7 +1690,9 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   { const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.42, 0.34, 0, -0.08, 0.2, 0, -0.2, 0, 0, 0.12, -0.2, 0, -0.2, -0.34, 0, -0.08], 3)); g.setIndex([0, 1, 3, 1, 2, 3, 0, 3, 5, 3, 4, 5]); g.computeVertexNormals()
     const col = new THREE.Color(bannedColour(skin.p, skin) ? '#ffffff' : skin.p).lerp(new THREE.Color('#ffffff'), 0.55)
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(g, keep(new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}))); m.userData.dayFixed = true; m.renderOrder = 3; m.visible = false; scene.add(m); wayMarks.push(m) } }
-  let talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
+  let pairK = 0, talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
+  // a thing that passes from hand to hand while they talk (handThing.ts)
+  const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, handPass = createHandPass({scene, keep, club: clubThing}), shown = createShown({scene, keep, club: clubThing}), hpN = new THREE.Vector3()
   let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null, ambNow: AmbState | null = null
   const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3(), up3 = new THREE.Vector3(0, 1, 0)
   function visibleBlocker(node: THREE.Object3D) {
@@ -1699,6 +1703,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     return false
   }
   let occluders: THREE.Object3D[] | null = null, occGen = 0, under = false
+  /** the picture of two people while something passes between them: how far off, and how much of the height it holds (upright phone · wide) */
+  const PAIR = {off: 3.1, tall: 2.45, wide: 1.9} as const, pairAt = new THREE.Vector3(); let pairOn = false
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
   const talkLight = new THREE.PointLight('#ffcdb4', 0, 6, 1.8); if (level.hood) scene.add(talkLight)
   const eyeH = () => child ? 1.2 : 1.62
@@ -1781,7 +1787,12 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (renderer.toneMappingExposure !== eyesSet) eyesBare = renderer.toneMappingExposure
       const k = eyesK > 0.004 ? 1 + EYES.open * eyesK : 1; eyesSet = eyesBare * k; renderer.toneMappingExposure = eyesSet; eyesSet = renderer.toneMappingExposure }
     if (vt) talkT += dt
-    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0} : null
+    { const them = vt ? hoodDress?.figure(vt.who) ?? null : null
+      const chest = (f: THREE.Object3D, or: number) => (humanPoint(f, 'neck', hpN) ? (hpN.y - f.position.y) * 0.77 : or)
+      // (it starts when they stand at arm's length, and not from down the street)
+      handPass.step(vt?.pass ?? null, !!vt, dt, them?.visible ? {x: them.position.x, z: them.position.z, chest: them.position.y + chest(them, 1.1)} : null, {x: hero.position.x, z: hero.position.z, chest: hero.position.y + chest(hero, child ? 0.82 : 1.1)}, !!reduced, !vt || !hoodDress || hoodDress.stands(vt.who)) }
+    pairK += ((handPass.two ? 1 : 0) - pairK) * Math.min(1, dt * 5) // (both faces are sharp while something passes between them)
+    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0, hand: handPass.hands('them'), giving: handPass.busy} : null
     t += dt
     const heading = sim.heading
     // people
@@ -2026,7 +2037,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
         return
       }
       // (a mission's thing and its light shaft are game marks: not in a film's picture)
-      p.g.visible = !sim.got[i] && !hidden && !view.arena && !(view.film && level.pickups[i]!.step !== null) // (an act has its own things: the street's sticker turned in the air in the middle of a run, 25.12.2026)
+      p.g.visible = !sim.got[i] && !hidden && !view.arena && pairK < 0.1 && !(view.film && level.pickups[i]!.step !== null) // (an act has its own things: the street's sticker turned in the air in the middle of a run, 25.12.2026)
       if (!p.g.visible) return
       // the shaft is for finding it from down the street: near him the thing itself is seen, and five shafts at the kiosk never blind him
       if (p.shaft) { const far = beaconNear(Math.hypot(sim.x - p.g.position.x, sim.z - p.g.position.z)); p.shaft.visible = far > 0.02; (p.shaft.material as THREE.MeshBasicMaterial).opacity = 0.32 * far; p.glow.material.opacity = 0.3 + 0.5 * far }
@@ -2225,7 +2236,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
     if (aside.size && !(af && arena)) { for (const [id, f] of aside) f.visible = !goneNow.includes(id); aside.clear() }
     if (watchers.length && !(af && arena)) for (const f of watchers) f.visible = false
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
-    for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who)
+    for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who || who.startsWith(c.who + '@'))
     if (filmSet) { const old = film?.cast.find(c => c.who === 'x-old'), p = old?.pose.handR; filmSet.visible = !!p; if (p) { filmSet.position.set(p.x, (named.get('x-old')?.position.y ?? 0) + p.y + 0.06, p.z); filmSet.rotation.set(0.12, old!.face, 0) } }
     if (!film && terraceHide) terraceHide = null
     if (film?.air) tickAir(film.air, film.cam, film.sec ?? 0); else if (filmAir) filmAir.root.visible = false
@@ -2284,6 +2295,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       { const on = film.scarf !== undefined ? !!film.scarf : !!view.hood?.scarf; (hero.userData as FigureData).scarf?.forEach(o => { o.visible = on }) }
       // the child a film brings: one small body, made the first time a film asks for it
       if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
+      // his own friends come round him (triumph.ts): bodies of his age in the club's colours, one small and one grown each for the whole life
+      if (troupe) for (const c of film.cast) if (c.who.startsWith('pal:')) { const i = Number(c.who.slice(4)), b = heroBody(heroAgeNow()), key = `${c.who}@${b.child ? 'small' : 'grown'}`, tall = b.height * [1.02, 0.95, 1.05, 0.98][i % 4]!, top = [skin.p, BOYS[i % 4]!, BOYS[(i + 1) % 4]!, skin.p][i % 4]!; let g = named.get(key)
+        if (!g) { g = sceneFig(c.who, b.cast, {top, pants: '#39414c', hair: HAIR[i % 3], height: tall, child: b.child, scarf: i % 2 ? scarfOf : null, pack: false, rank: 1, seed: 80 + i}, () => figOf({...heroOpts, kit: false, top, pants: '#39414c'}), b.child ? 'boy' : 'man'); g.visible = false; scene.add(g); named.set(key, g); filmExtras.set(key, g) }
+        else if (film.cut && film.shot === 0) troupe.recast(g, b.cast, {height: tall, child: b.child})
+        named.set(c.who, g) }
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
@@ -2357,13 +2373,14 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       else if (view.intro > 0 || view.brief) pose(hero, {speed: 0, joy: 0.4, ticket: level.verb === 'run' && level.place !== 'flat'}, t, dt)
       else if (level.hood) {
         const hs = (hero.userData as FigureData).scarf
-        const scarfOn = !!view.hood?.scarf && !(beat && talkT < 1.7)
+        const scarfOn = !!view.hood?.scarf && !(beat && talkT < 1.7) && handPass.gave !== 'scarf'
         hs?.forEach(o => { o.visible = scarfOn })
         if (shopAt) pose(hero, {speed: 0, mood: 'smile', lookDown: shopAt.lookDown, gaze: true, reach: shopAt.reach, reachL: shopAt.reachL}, t, dt)
         else if (talkDir) {
           const tt = talkT, you: Mood = beat ? (tt < 1.7 ? 'surprised' : tt < 4.3 ? 'smile' : tt < 7 ? 'laugh' : 'proud') : talkDir.you ?? 'warm'
           const up = talkFace ? Math.atan2(talkFace.y - (child ? 1.12 : 1.55), Math.max(0.4, Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z))) : 0
-          pose(hero, {speed: 0, mood: you, gaze: true, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * start1, lookDown: -0.08 * (vt?.mine ? 0 : start1) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : vt?.hands ?? null}, t, dt)
+          const hp = handPass.hands('hero')
+          pose(hero, {speed: 0, mood: you, gaze: !hp || hp.look < 0.5, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * start1, lookDown: -0.08 * (vt?.mine ? 0 : start1) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0) + (hp ? 0.6 * hp.look : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : hp ? null : vt?.hands ?? null, ...(hp ? {reach: hp.reach, reachL: hp.reachL, palm: true, grip: hp.grip} : {})}, t, dt)
         } else {
           // he looks at whoever calls to him and at the people he knows as he passes them
           let gx = 0, gz = 0, gd = 99
@@ -2853,7 +2870,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       talkK = reduced || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
       if (on && talkFace) {
         // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
-        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, key = talkKey + shot + (farT ? ':far' : '')
+        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '')
         // somebody calling to him from down the street (the first line of the game is Dad, eight metres off) is still a
         // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
         const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
@@ -2890,10 +2907,20 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
             talkPos.copy(talkWant); talkLook.copy(talkAim)
           } else {
           let hit = false
+          // something passes from hand to hand: the lens stands beside the two of them, both faces and both hands in the picture
+          if (both) {
+            const d0 = PAIR.off
+            pickP: for (const k of [1, 0.82, 0.66]) for (const an of [1.2, 1.45, 0.95]) for (const sg of [pref, -pref]) {
+              const c0 = Math.cos(an), s0 = Math.sin(an), vx = mx - (ax * c0 - px * sg * s0) * d0 * k, vz = mz - (az * c0 - pz * sg * s0) * d0 * k, vy = hero.position.y + 1.05
+              if (level.blocks.some(b => vx > b.x0 - 0.2 && vx < b.x1 + 0.2 && vz > b.z0 - 0.2 && vz < b.z1 + 0.2) || (hmT && (!roomAt(hmT, vx, vz) || vx > hmT.wallX - 0.3))) continue
+              if (blocked(vx, vy, vz, talkFace.x, talkFace.y, talkFace.z) || blocked(vx, vy, vz, hx, hh, hz) || blocked(vx, vy, vz, mx, hh - 0.3, mz)) continue
+              talkFov = Math.max(24, Math.min(72, THREE.MathUtils.radToDeg(2 * Math.atan((cam.aspect < 0.8 ? PAIR.tall : PAIR.wide) / 2 / (d0 * k))))); talkPos.set(vx - mx, vy, vz - mz); pairAt.copy(talkPos).y = 0; talkPos.x = vx; talkPos.z = vz; talkLook.set(mx, vy - 0.06, mz); hit = true; pairOn = true; break pickP }
+            talkMed = false
+          } else pairOn = false
           // a medium shot over the shoulder of the one who listens onto the face that speaks (or hears it). Head to
           // waist fills the height, the face stands in the upper third with the bubble over it; the boy's side of it is low, looking up.
           // The angle follows the distance the street leaves, so one face is always the same size
-          if (medium) {
+          if (medium && !hit) {
             // (he may still be on his way over: the lens is set for where he will stand, an arm's length off, and `talkLook` rides on his face)
             const near1 = Math.min(dR, child ? 1 : 0.92), fx = hx + ax * near1, fz = hz + az * near1
             const his = shot === 'close', sx = his ? hx : fx, sy = his ? hh : talkFace.y, sz = his ? hz : fz, ex = his ? fx : hx, ez = his ? fz : hz, sgn = his ? 1 : -1
@@ -2917,7 +2944,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
             }
             talkMed = hit
           }
-          if (!medium || !hit) {
+          if (!hit) {
           // (an upright phone films the two side by side, in profile: over a shoulder, the boy's back fills a narrow frame and hides the face that speaks)
           if (!(cam.aspect < 0.8 && shot !== 'close')) pick: for (const k of [1, 0.8, 0.62]) for (const sg of [pref, -pref]) { at(sg, k); if (free(talkWant.x, talkWant.z)) { hit = true; break pick } }
           let sideOn = false
@@ -2936,6 +2963,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
           }
           }
         }
+        // (two people never stand quite still: the picture of the pair rides on where they stand, softly)
+        if (both && pairOn) { const q = Math.min(1, dtReal * 5); talkLook.x += (mx - talkLook.x) * q; talkLook.z += (mz - talkLook.z) * q; talkPos.x = talkLook.x + pairAt.x; talkPos.z = talkLook.z + pairAt.z }
         if (medium && talkMed) { const h0 = shot === 'close', q = Math.min(1, dtReal * 4); talkLook.lerp(tmp.set(h0 ? hx : talkFace.x, (h0 ? hh : talkFace.y) + (cam.aspect >= 0.8 ? -0.2 : 0.06), h0 ? hz : talkFace.z), q) }
         talkLight.position.set(mx + (talkPos.x - mx) * 0.45, troupe ? talkFace.y + 0.35 : 2.3, mz + (talkPos.z - mz) * 0.45)
       }
@@ -2960,7 +2989,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       const hd = level.hood.door, homeK = Math.max(0, 1 - Math.hypot(sim.x - hd.x, sim.z - hd.z) / 26)
       beatK += ((beat && talkT > 0.8 && talkT < 5 ? 1 : 0) - beatK) * Math.min(1, dtReal * 1.6)
       warm += (Math.max(homeK * 0.32, talkK * 0.4, beatK) - warm) * Math.min(1, dtReal * 3)
-      grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = realCity && !view.film && !view.hood?.talk ? 0 : Math.max(talkK * 0.75, beatK)
+      grade.uniforms.uWarm!.value = warm; grade.uniforms.uFocus!.value = realCity && !view.film && !view.hood?.talk ? 0 : Math.max(talkK * 0.75 * (1 - 0.85 * pairK), beatK)
       if (bloom) bloom.strength = (day?.bloomBase ?? bloomBase) + beatK * 0.4 + talkK * 0.08
     }
     if (shopping && !view.film) { shopping.tick(sim.x, sim.z); shopping.follow(hero, (hero.userData as FigureData).J?.wristR, child); if (shopping.lens(cam, hero, child, dtReal, reduced)) { shopLens = true } else shopLens = false } else shopLens = false
@@ -2996,13 +3025,15 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       if (cam.near !== near) cam.near = near }
     // a conversation on an upright phone: the picture rides up so the two faces sit in the top third, clear of the talk
     // panel that fills the foot of the screen (owner, 18.12.2026: Dad was hidden behind the boy's head and the panel)
-    { const lift = !view.film && cam.aspect < 0.8 ? talkK * 0.22 : 0
+    { const lift = !view.film && cam.aspect < 0.8 ? talkK * (0.22 - 0.17 * pairK /* two people from head to foot, and no panel under them: the tall one's head stays in */) : 0
       if (lift > 0.002) cam.setViewOffset(1000 * cam.aspect, 1000, 0, 1000 * lift, 1000 * cam.aspect, 1000)
       else if (cam.view?.enabled) cam.clearViewOffset() }
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
     else cam.updateProjectionMatrix()
     matchToday = !!view.hood?.matchday
     if (outfits && !film && (wearAt += dtReal) > 0.4) { wearAt = 0; cam.getWorldDirection(viewDir); outfits.tick(f => { const x = f.position.x - cam.position.x, z = f.position.z - cam.position.z, d = Math.hypot(x, z); return !f.visible || d > 60 || d > 3 && (x * viewDir.x + z * viewDir.z) / d < 0.2 }) }
+    shown.place(film?.thing ?? null, (d, at) => humanGrip(hero, d, at, hpN), cam.position)
+    { const who = vt ? hoodDress?.figure(vt.who) : null; handPass.place((w, s, at) => humanGrip(w === 'hero' ? hero : who, s, at, hpN), (w, at) => !!humanPoint(w === 'hero' ? hero : who, 'eyes', at), cam.position) }
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
     if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }

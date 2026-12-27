@@ -1,0 +1,165 @@
+/**
+ * LIFE · rush-render — A THING THAT PASSES FROM HAND TO HAND in a conversation (rule life-what-is-written-happens): built once,
+ * held in the giver's palm, taken by the other, kept by the one who took it for as long as they talk. The clock and what passes on
+ * which line are the hood's (`hood/speech/handover.ts`); here it is drawn, and here both hands are told where to go.
+ *
+ * Real size and real colours: a newspaper is paper, a scarf is his club's. Every thing is one mesh of painted parts (one draw).
+ */
+import * as THREE from 'three'
+import {HAND, handNow, type Handover, type HandNow, type HandThing} from '@/lib/life/hood/speech/handover'
+import {newsprint, paintedParts} from './human/print'
+
+type G = THREE.BufferGeometry
+type Form = {geo: () => G; map?: 'news'; /** half of its length along the arm, metres: each hand has an end of it */ half: number; /** held in both hands once it is his, and read */ both?: boolean; rough?: number}
+const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z)
+const rod = (r0: number, r1: number, l: number, x = 0, y = 0, z = 0, n = 12) => new THREE.CylinderGeometry(r0, r1, l, n).rotateZ(Math.PI / 2).translate(x, y, z)
+/** a sheet with its printed lines, on both its faces */
+const sheet = (w: number, h: number, paper: string, ink: string, rows: number, d = 0.004): G => paintedParts([[box(w, h, d), paper],
+  ...Array.from({length: rows}, (_, i) => [box(w * (i % 3 === 2 ? 0.45 : 0.74), h * 0.05, d + 0.002, i % 3 === 2 ? -w * 0.14 : 0, h * (0.32 - 0.64 * i / Math.max(1, rows - 1))), ink] as const)])
+/** a cloth folded once over the hand: its stripes run across */
+const folded = (w: number, h: number, a: string, b: string, n: number): G => paintedParts([...Array.from({length: n}, (_, i) => [box(w / n + 0.0005, h, 0.034, w * ((i + 0.5) / n - 0.5)), i % 2 ? b : a] as const), [box(w * 0.98, h * 0.4, 0.05, 0, -h * 0.2), a]])
+
+/** things along x (giver → taker), their height y, their face z */
+const forms = (club: {a: string; b: string}): Readonly<Record<HandThing, Form>> => ({
+  newspaper: {geo: () => new THREE.BoxGeometry(0.31, 0.225, 0.014), map: 'news', half: 0.155, both: true, rough: 0.95},
+  ticket: {geo: () => paintedParts([[box(0.15, 0.07, 0.004), '#f1ead9'], [box(0.03, 0.07, 0.006, -0.06), club.a], [box(0.07, 0.01, 0.006, 0.02, 0.018), '#3b3b40'], [box(0.05, 0.007, 0.006, 0.01, -0.004), '#7b7870'], [box(0.06, 0.007, 0.006, 0.015, -0.02), '#7b7870']]), half: 0.07},
+  stub: {geo: () => paintedParts([[box(0.085, 0.07, 0.004), '#f1ead9'], [box(0.03, 0.07, 0.006, -0.028), club.a], [box(0.035, 0.009, 0.006, 0.016, 0.01), '#3b3b40']]), half: 0.04},
+  scarf: {geo: () => folded(0.3, 0.13, club.a, club.b, 6), half: 0.14, both: true, rough: 1},
+  radio: {geo: () => paintedParts([[box(0.2, 0.125, 0.052), '#2b2d33'], [box(0.095, 0.095, 0.056, -0.04), '#4b4f58'], [box(0.066, 0.02, 0.057, 0.055, 0.03), '#efe6cf'], [rod(0.014, 0.014, 0.012, 0.055, -0.022).rotateY(Math.PI / 2).translate(0.055, 0, 0.055), '#c9c4b8'], [box(0.004, 0.2, 0.004, 0.085, 0.16), '#c8ccd2']]), half: 0.1, both: true},
+  coin: {geo: () => paintedParts([[new THREE.CylinderGeometry(0.017, 0.017, 0.004, 20).rotateX(Math.PI / 2), '#c9ccd2'], [new THREE.CylinderGeometry(0.012, 0.012, 0.005, 20).rotateX(Math.PI / 2), '#a8adb6']]), half: 0.012, rough: 0.35},
+  ball: {geo: () => paintedParts([[new THREE.IcosahedronGeometry(0.108, 3), '#efeae0'], ...[[0, 0, 1], [0, 0, -1], [0.9, 0.4, 0], [-0.9, 0.4, 0], [0, 1, 0.1], [0, -1, 0.1], [0.55, -0.5, 0.65], [-0.55, -0.5, 0.65]].map(([x, y, z]) => { const v = new THREE.Vector3(x, y, z).normalize(), g = new THREE.CylinderGeometry(0.03, 0.03, 0.006, 5); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v)); g.translate(v.x * 0.106, v.y * 0.106, v.z * 0.106); return [g, '#26262a'] as const })]), half: 0.1, both: true},
+  note: {geo: () => sheet(0.14, 0.1, '#f4efe2', '#5a5f70', 5), half: 0.065},
+  card: {geo: () => sheet(0.11, 0.15, '#f4efe2', '#5a5f70', 4), half: 0.05},
+  photo: {geo: () => paintedParts([[box(0.14, 0.1, 0.004), '#f6f3ea'], [box(0.124, 0.076, 0.006, 0, 0.006), '#8f9aa0'], [box(0.03, 0.045, 0.007, -0.02, -0.008), '#4d4a48'], [box(0.024, 0.034, 0.007, 0.018, -0.014), '#6b5a4c']]), half: 0.065},
+  envelope: {geo: () => paintedParts([[box(0.18, 0.11, 0.01), '#d8c8a4'], [box(0.128, 0.003, 0.012, -0.04, 0.02).rotateZ(-0.5).translate(0, 0, 0), '#a8966f'], [box(0.08, 0.008, 0.012, 0.02, -0.02), '#6b6355']]), half: 0.085},
+  key: {geo: () => paintedParts([[new THREE.TorusGeometry(0.017, 0.005, 8, 18).translate(-0.03, 0, 0), '#c5a35a'], [box(0.06, 0.008, 0.005, 0.016), '#c5a35a'], [box(0.007, 0.014, 0.005, 0.036, -0.009), '#c5a35a'], [box(0.007, 0.01, 0.005, 0.024, -0.008), '#c5a35a']]), half: 0.04, rough: 0.4},
+  pen: {geo: () => paintedParts([[rod(0.005, 0.005, 0.12), '#24407c'], [rod(0.0052, 0.0052, 0.03, 0.06), '#e9e4d8'], [rod(0.001, 0.005, 0.014, 0.08), '#33353a']]), half: 0.06, rough: 0.4},
+  chalk: {geo: () => paintedParts([[rod(0.009, 0.009, 0.075), '#f7f5ee']]), half: 0.03},
+  brush: {geo: () => paintedParts([[rod(0.011, 0.014, 0.16, -0.05), '#a8763f'], [box(0.035, 0.05, 0.02, 0.05), '#b9bcc2'], [box(0.055, 0.052, 0.018, 0.09), club.a]]), half: 0.1},
+  megaphone: {geo: () => paintedParts([[rod(0.095, 0.03, 0.24, 0.04, 0, 0, 20), '#ece7da'], [rod(0.1, 0.095, 0.022, 0.168, 0, 0, 20), club.a], [rod(0.032, 0.032, 0.05, -0.1), club.a], [box(0.03, 0.09, 0.026, 0, -0.075), '#33353a']]), half: 0.13, both: true},
+  tool: {geo: () => paintedParts([[box(0.17, 0.017, 0.009), '#9aa0a8'], [box(0.034, 0.042, 0.011, 0.09), '#9aa0a8'], [box(0.02, 0.018, 0.013, 0.1), '#4a4e55'], [new THREE.TorusGeometry(0.015, 0.006, 8, 14).translate(-0.095, 0, 0), '#9aa0a8']]), half: 0.09, rough: 0.35},
+  coat: {geo: () => folded(0.34, 0.2, '#4d5157', '#474b51', 2), half: 0.16, both: true, rough: 1},
+  shirt: {geo: () => paintedParts([[box(0.28, 0.2, 0.035), club.a], [box(0.09, 0.02, 0.04, 0, 0.092), club.b], [box(0.05, 0.05, 0.038, 0.06, 0.03), club.b]]), half: 0.13, both: true, rough: 1},
+  flag: {geo: () => folded(0.32, 0.18, club.a, club.b, 2), half: 0.15, both: true, rough: 1},
+  book: {geo: () => paintedParts([[box(0.22, 0.27, 0.022), club.a], [box(0.206, 0.262, 0.016, 0.01), '#f1ead9'], [box(0.22, 0.27, 0.003, 0, 0, 0.011), club.a], [box(0.22, 0.27, 0.003, 0, 0, -0.011), club.a], [box(0.12, 0.03, 0.028, 0.01, 0.06), '#f1ead9']]), half: 0.1, both: true},
+  cassette: {geo: () => paintedParts([[box(0.1, 0.064, 0.012), '#33353a'], [box(0.084, 0.034, 0.014, 0, 0.008), '#efe6cf'], [box(0.04, 0.012, 0.016, 0, 0.004), '#5a5f70']]), half: 0.045},
+  poster: {geo: () => paintedParts([[rod(0.024, 0.024, 0.42), '#efe8d8'], [rod(0.0246, 0.0246, 0.012, 0.03), club.a]]), half: 0.17, both: true},
+  cup: {geo: () => paintedParts([[new THREE.CylinderGeometry(0.036, 0.027, 0.09, 14), '#d9d4c8'], [new THREE.CylinderGeometry(0.0365, 0.034, 0.02, 14).translate(0, 0.015, 0), club.a]]), half: 0.02},
+  boots: {geo: () => paintedParts([[box(0.2, 0.055, 0.075, 0, -0.02), '#26262a'], [box(0.08, 0.06, 0.072, -0.06, 0.03), '#26262a'], [box(0.2, 0.012, 0.077, 0, -0.052), '#efeae0'], [box(0.05, 0.006, 0.05, 0.02, 0.01), '#efeae0']]), half: 0.09, both: true},
+  rope: {geo: () => paintedParts([0, 1, 2].map(i => [new THREE.TorusGeometry(0.085 - i * 0.006, 0.011, 8, 26).translate(0, 0, (i - 1) * 0.02), i % 2 ? '#b89a68' : '#c9ab78'] as const)), half: 0.09, both: true},
+  microphone: {geo: () => paintedParts([[rod(0.013, 0.017, 0.15, -0.02), '#2b2d33'], [new THREE.SphereGeometry(0.027, 14, 10).translate(0.07, 0, 0), '#8d929b']]), half: 0.08, rough: 0.45},
+  tin: {geo: () => paintedParts([[new THREE.CylinderGeometry(0.052, 0.052, 0.1, 18), club.a], [new THREE.CylinderGeometry(0.054, 0.054, 0.014, 18).translate(0, 0.052, 0), '#c9ccd2']]), half: 0.045, rough: 0.4},
+  aerial: {geo: () => paintedParts([[rod(0.0035, 0.0035, 0.32, 0.03), '#c8ccd2'], [rod(0.006, 0.006, 0.1, -0.12), '#a8adb6'], [new THREE.SphereGeometry(0.008, 8, 6).translate(0.19, 0, 0), '#c8ccd2']]), half: 0.12, rough: 0.3},
+  box: {geo: () => paintedParts([[box(0.24, 0.16, 0.16), '#b98f5c'], [box(0.24, 0.004, 0.03, 0, 0.081), '#dcc48f'], [box(0.03, 0.162, 0.162), '#dcc48f']]), half: 0.11, both: true},
+})
+/** which things there is a form for (the test holds it to the hood's list) */
+export const HAND_FORMS = Object.keys(forms({a: '#888888', b: '#ffffff'})) as HandThing[]
+
+export type HandSide = {reach: THREE.Vector3 | null; reachL: THREE.Vector3 | null; /** 0 … 1: his eyes are on the thing */ look: number; grip: number}
+export type HandAt = {/** the feet */ x: number; z: number; /** how high his chest is */ chest: number}
+export type HandPass = {
+  /** this frame's act (null: nothing passes; what one of them holds he keeps until the talk is over) */
+  step(pass: (Handover & {at: string}) | null, talking: boolean, dt: number, them: HandAt | null, hero: HandAt, still: boolean, /** he is where he will stand (not on his way over) */ there?: boolean): void
+  /** where the hands of one of the two go this frame, or null when they are free */
+  hands(who: 'them' | 'hero'): HandSide | null
+  /** the lens stands on the two of them: where it looks, and across which way they stand */
+  readonly two: {x: number; y: number; z: number; ax: number; az: number} | null
+  /** something passes, or is about to */ readonly busy: boolean; /** which act it is (one act is one shot) */ readonly at: string
+  /** the hero is holding this out, or has given it: it is not on him any more */ readonly gave: HandThing | null
+  /** what is in a hand now, and whose (probe) */ readonly now: {thing: HandThing; own: number; t: number; seen: boolean} | null
+  /** after both of them are posed: the thing goes into the palms as they are */
+  place(palm: (who: 'them' | 'hero', side: 'l' | 'r', at: THREE.Vector3) => boolean, eyes: (who: 'them' | 'hero', at: THREE.Vector3) => boolean, eye: THREE.Vector3): void
+}
+export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): HandPass {
+  const F = forms(o.club), made = new Map<HandThing, THREE.Mesh>()
+  let cur: (Handover & {at: string}) | null = null, due: (Handover & {at: string}) | null = null, was = 9, calm = 0, t = 0, N: HandNow = handNow(0), them: HandAt | null = null, hero: HandAt = {x: 0, z: 0, chest: 1}, seen = false, apart = 1
+  const ax = new THREE.Vector3(1, 0, 0), S = {them: {reach: null, reachL: null, look: 0, grip: 0} as HandSide, hero: {reach: null, reachL: null, look: 0, grip: 0} as HandSide}
+  const vg = new THREE.Vector3(), vt = new THREE.Vector3(), vl = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), e = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
+  const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), M = new THREE.Matrix4(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion()
+  const mesh = (k: HandThing): THREE.Mesh => { let m = made.get(k)
+    if (!m) { const f = F[k]; m = new THREE.Mesh(o.keep(f.geo()), o.keep(new THREE.MeshStandardMaterial(f.map ? {color: '#f2ece0', map: o.keep(newsprint()), roughness: f.rough} : {vertexColors: true, roughness: f.rough ?? 0.8}))); m.castShadow = true; m.visible = false; m.name = `hand:${k}`; o.scene.add(m); made.set(k, m) }
+    return m }
+  const drop = () => { cur = null; seen = false; for (const m of made.values()) m.visible = false }
+  const giver = () => cur!.from === 'them' ? 'them' as const : 'hero' as const, taker = () => cur!.from === 'them' ? 'hero' as const : 'them' as const
+  return {
+    step(pass, talking, dt, themAt, heroAt, still, there = true) {
+      if (!talking) { if (cur) drop(); due = null; was = 9; calm = 0; return }
+      // it starts when the two of them stand still within reach, however long he took to come over; the words may be a beat ahead by then
+      if (pass && pass.at !== cur?.at) due = pass
+      const d = themAt ? Math.hypot(themAt.x - heroAt.x, themAt.z - heroAt.z) : 9; calm = there && d < 1.5 && Math.abs(d - was) < 0.25 * Math.max(dt, 1e-3) ? calm + dt : 0; was = d
+      if (due && themAt && (calm > 0.12 || (still && d < 1.5))) { drop(); cur = due; due = null; t = 0 } else if (cur) t += dt
+      if (cur && !themAt) { drop(); return }
+      if (!cur || !themAt) return
+      them = themAt; hero = heroAt
+      // (reduced motion: no hands travelling. The picture is the moment both of them hold it, then it is his)
+      N = handNow(still ? (t < 1.6 ? HAND.takes : HAND.looks + 1) : t)
+      const g = giver(), G0 = g === 'them' ? them : hero, T0 = g === 'them' ? hero : them, half = F[cur.thing].half
+      ax.set(T0.x - G0.x, 0, T0.z - G0.z); apart = ax.length() || 1; ax.divideScalar(apart)
+      // where they meet: between them, a little nearer the one who is given it, at the lower chest of the two
+      const mh = Math.min(G0.chest, T0.chest) + Math.min(0.12, Math.abs(G0.chest - T0.chest) * 0.3), mx = G0.x + ax.x * apart * 0.54, mz = G0.z + ax.z * apart * 0.54
+      const right = (s: number, out: THREE.Vector3, f: THREE.Vector3) => out.set(f.z * -s, 0, f.x * s)   // his right hand's side, facing f
+      vg.set(mx - ax.x * half * 0.86, mh, mz - ax.z * half * 0.86)
+      // the taker: out to its other end, then in to his own chest, in front of his eyes
+      vt.set(mx + ax.x * half * 0.86, mh, mz + ax.z * half * 0.86)
+      const f = a.copy(ax).negate(), hold = F[cur.thing].both ? half * 0.9 : 0.06
+      right(1, c, f); b.set(T0.x + f.x * 0.27, T0.chest + 0.02, T0.z + f.z * 0.27); vl.copy(b).addScaledVector(c, -hold); b.addScaledVector(c, hold); vt.lerp(b, N.home)
+      const Sg = S[g], St = S[taker()]
+      Sg.reach = N.giver > 0.02 ? vg : null; Sg.reachL = null; Sg.look = N.giverLooks * 0.6; Sg.grip = N.own < 0.5 ? 0.6 : 0
+      St.reach = N.taker > 0.02 ? vt : null; St.reachL = F[cur.thing].both && N.home > 0.35 ? vl : null; St.look = N.looks; St.grip = N.taker > 0.9 ? 0.6 : 0.15
+    },
+    hands: who => (cur ? S[who] : null),
+    get two() { return cur && N.two && them ? {x: (them.x + hero.x) / 2, y: (them.chest + hero.chest) / 2, z: (them.z + hero.z) / 2, ax: ax.x, az: ax.z} : null },
+    get at() { return cur?.at ?? '' },
+    get busy() { return !!cur || !!due },
+    get gave() { return cur && cur.from === 'hero' ? cur.thing : null },
+    get now() { return cur ? {thing: cur.thing, own: N.own, t, seen} : null },
+    place(palm, eyes, eye) {
+      if (!cur) return
+      const m = mesh(cur.thing), F0 = F[cur.thing], half = F0.half, okG = N.own < 1 && palm(giver(), 'r', a), okT = N.taker > 0.5 && palm(taker(), 'r', b), ok = (okG && N.giver > 0.12) || (okT && N.own > 0)
+      seen = m.visible = !!ok; if (!ok) return
+      // in the giver's hand by its near end; in the taker's by its far end, then between his hands (or over his palm)
+      a.addScaledVector(ax, half * 0.86); a.y += 0.012
+      if (okT) { const two = F0.both && N.home > 0.35 && palm(taker(), 'l', c)
+        e.copy(b).addScaledVector(ax, -half * 0.86); if (two) c.add(b).multiplyScalar(0.5); else c.copy(b).addScaledVector(ax, -0.02); c.y += two ? 0.04 : 0.03; b.copy(e).lerp(c, N.home) }
+      m.position.copy(!okT ? a : !okG ? b : a.lerp(b, N.own))
+      // held out: upright by its end, its face to the lens. His: turned up to his eyes
+      z.crossVectors(ax, up); if (z.dot(e.subVectors(eye, m.position)) < 0) z.negate()
+      y.copy(up).addScaledVector(z, 0.28).normalize(); x.crossVectors(y, z).normalize(); z.crossVectors(x, y); q0.setFromRotationMatrix(M.makeBasis(x, y, z))
+      if (N.home > 0 && eyes(taker(), e)) { z.subVectors(e, m.position).normalize(); z.lerp(vl.subVectors(eye, m.position).setY(0).normalize(), 0.35).normalize(); x.crossVectors(up, z).normalize(); y.crossVectors(z, x); q1.setFromRotationMatrix(M.makeBasis(x, y, z)); q0.slerp(q1, N.home) }
+      m.quaternion.copy(q0)
+    },
+  }
+}
+
+/** a sheet two arms wide, hung from two hands: theirs (nobody's colours: a grey cloth, its writing unpicked), ours, a flag, a scarf held open */
+const cloth = (k: 'loot' | 'banner' | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G; w: number; h: number} => {
+  const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, nx = 26, ny = 12, base = k === 'loot' ? '#8d8f8c' : k === 'banner' ? '#efe8d8' : c.a
+  const g = new THREE.PlaneGeometry(w, h, nx, ny).translate(0, -h / 2, 0), P = g.getAttribute('position') as THREE.BufferAttribute, col = new Float32Array(P.count * 3), q = new THREE.Color(), A = new THREE.Color(base), B = new THREE.Color(k === 'loot' ? '#e4e0d6' : k === 'banner' ? c.a : c.b), D = new THREE.Color(k === 'loot' ? '#5f625f' : base)
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i) / w + 0.5, y = -P.getY(i) / h
+    // it hangs between two hands: a belly in the middle, folds from each hand
+    P.setY(i, P.getY(i) - Math.sin(Math.PI * x) * 0.05 * (1 - y * 0.4)); P.setZ(i, Math.sin(x * 17 + y * 2) * 0.014 * (0.3 + y) + Math.sin(x * 7 - y * 3) * 0.016 * y)
+    const stripe = k === 'scarf' ? Math.floor(x * 9) % 2 === 1 : k === 'flag' ? y > 0.36 && y < 0.66 : k === 'loot' ? (y > 0.3 && y < 0.7 && x > 0.08 && x < 0.92 && Math.floor(x * 24) % 3 !== 0 && Math.sin(Math.floor(x * 24) * 7.3 + Math.floor(y * 9) * 2.1) > -0.35) : y > 0.24 && y < 0.76 && x > 0.07 && x < 0.93
+    q.copy(stripe ? B : A); if (k === 'loot' && (y < 0.08 || y > 0.92)) q.copy(D); col[i * 3] = q.r; col[i * 3 + 1] = q.g; col[i * 3 + 2] = q.b }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals(); return {geo: g, w, h} }
+export type ShownThing = {/** what he has in his hands in this picture; after he is posed, the thing goes into the palms as they are */ place(thing: {id: HandThing | 'loot' | 'banner'; up: number} | null, palm: (side: 'l' | 'r', at: THREE.Vector3) => boolean, eye: THREE.Vector3): void}
+/** what he shows them after it worked (hood/triumph.ts) */
+export function createShown(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): ShownThing {
+  const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
+  const get = (id: HandThing | 'loot' | 'banner') => { let q = made.get(id)
+    if (!q) { const big = id === 'loot' || id === 'banner' || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : F[id as HandThing]
+      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(f?.map ? {color: '#f2ece0', map: o.keep(newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
+      m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
+    return q }
+  return {place(thing, palm, eye) {
+    for (const [k, q] of made) if (k !== thing?.id) q.m.visible = false
+    if (!thing) return
+    const q = get(thing.id), okR = palm('r', a)
+    if (q.w) { const okL = palm('l', b); q.m.visible = okR && okL; if (!q.m.visible) return
+      // its two top corners are in his two fists: as wide as his arms are apart, and it hangs from them
+      x.subVectors(b, a); const span = Math.max(0.12, x.length()); x.divideScalar(span); z.crossVectors(x, y.set(0, 1, 0)).normalize(); if (z.x * (eye.x - a.x) + z.z * (eye.z - a.z) < 0) { z.negate(); x.negate() } y.crossVectors(z, x)
+      q.m.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); q.m.position.addVectors(a, b).multiplyScalar(0.5).addScaledVector(z, 0.03); q.m.position.y += 0.03; q.m.scale.set((span + 0.1) / q.w, Math.min(1, (span + 0.25) / q.w), 1); return }
+    q.m.visible = okR; if (!okR) return
+    z.subVectors(eye, a).normalize(); x.crossVectors(y.set(0, 1, 0), z).normalize(); y.crossVectors(z, x)
+    q.m.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); q.m.position.copy(a).addScaledVector(y, 0.05).addScaledVector(z, 0.03)
+  }}
+}

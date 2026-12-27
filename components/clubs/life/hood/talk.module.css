@@ -66,6 +66,8 @@
 .bubble[data-voice='whisper'][data-ink='hero'] { --fill: color-mix(in srgb, var(--lg-club) 88%, var(--lg-ink)); }
 .bubble[data-voice='whisper'] .edge { stroke-dasharray: 1.5 6; }
 .bubble[data-voice='whisper'] .words { padding: 9px 15px 10px; }
+/* (the face stands on the edge of a whisper too: its words begin after it) */
+.bubble[data-voice='whisper'][data-mug='true'] .words { padding-inline-start: 55px; }
 .bubble[data-voice='whisper'] p { font-weight: var(--fw-body); font-size: calc(var(--say) * .84); }
 .bubble[data-voice='shout'] .words { padding: 16px 24px 17px; max-inline-size: min(17rem, 72vw); }
 .bubble[data-voice='shout'] p { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: calc(var(--say) * 1.45); line-height: var(--lh-2); }

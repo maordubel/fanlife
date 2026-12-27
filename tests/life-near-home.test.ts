@@ -50,6 +50,11 @@ it('he gets up beside his chair and never walks through the table', () => {
   for (let a = 0; a < 24; a++) for (const r of [1.4, 2, 3, 5]) { const boy = {x: Math.cos(a) * r, z: Math.sin(a) * r}, q = upFrom(seat, boy, 0.9)
     expect(Math.hypot(q.x, q.z), `${a}/${r}`).toBeGreaterThan(0.69); expect(Math.hypot(q.x - seat.x, q.z - seat.z)).toBeGreaterThan(0.3) }
 })
+it('and he is never stood upon the boy: right by the chair he comes to his feet an arm’s length off, on open ground', () => {
+  const seat = {x: 0, z: 0.62, face: Math.PI}
+  for (let a = 0; a < 24; a++) for (const r of [1.3, 1.6]) { const boy = {x: seat.x + Math.cos(a) * r, z: seat.z + Math.sin(a) * r}; if (Math.hypot(boy.x, boy.z) < 0.95) continue
+    const q = upFrom(seat, boy, 0.84, () => true); expect(Math.hypot(q.x - boy.x, q.z - boy.z), `${a}/${r}`).toBeGreaterThan(0.7); expect(Math.hypot(q.x, q.z)).toBeGreaterThan(0.69) }
+})
 it.each(['hapoel-tel-aviv', 'panathinaikos'])('%s: he walks over to the boy round the table, and back to his chair', club => {
   const raw = JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as District
   const run = startHood(cityLevel(hoodLevel({id: club, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1976} as never, 1), raw, 1)), L = run.level

@@ -44,7 +44,7 @@ const NIGHT: Record<string, string> = {
 const SHARED: Record<string, string> = {
   'story.heist.word.ok': 'Tell Dad.',
   // 2 · the kitchen table
-  'story.heist.table': 'The kitchen table. Dad pushes the paper over. Three questions.',
+  'story.heist.table': '“Look. We’re in the paper.” It goes from hand to hand. “Three things first.”',
   'story.heist.table.again': '“Saturday. One thing first.”', 'story.heist.table.open': 'Sit at the table', 'story.heist.table.title': 'The kitchen table', 'story.heist.table.hud': 'The table',
   'story.heist.table.done': 'Done', 'story.heist.table.doing': 'On it', 'story.heist.table.as-it-stands': 'As it stands:', 'story.heist.table.close': 'Up from the table',
   // fast pace (21.12.2026): the one the night waits for, and the two errands

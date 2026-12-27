@@ -30,7 +30,8 @@ describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
     for (const a of Object.values(ANSWERS)) for (const t of Object.values(LANGS)) expect(wordsOf(t[a.key]!), a.key).toBeLessThanOrEqual(SPEECH.answer)
   })
   it('every beat has its words in English, Hebrew and Greek with the same names in them, and no words are left over', () => {
-    const used = new Set([...beats.map(b => b.key!), ...Object.values(ANSWERS).map(a => a.key)])
+    // (an act with nothing said over it, `still`, has no words: handover.ts)
+    const used = new Set([...beats.filter(b => !b.still).map(b => b.key!), ...Object.values(ANSWERS).map(a => a.key)])
     expect([...used].filter(k => !(k in SPEECH_WORDS))).toEqual([]); expect(Object.keys(SPEECH_WORDS).filter(k => !used.has(k))).toEqual([])
     for (const k of Object.keys(SPEECH_WORDS)) for (const [l, t] of Object.entries(LANGS)) { expect(t[k], `${l} ${k}`).toBeTruthy(); expect(marks(t[k]!), `${l} ${k}`).toBe(marks(SPEECH_WORDS[k]!)); expect((t[k]!.match(/\*/g) ?? []).length % 2, `${l} ${k}`).toBe(0) }
   })

@@ -26,6 +26,7 @@ import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {comesStep, homeward, letGo, setOff, staysWith, whoComes, type Comes} from '@/lib/life/hood/district/comes'
 import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, walkPace, type Input} from '@/lib/life/rush/sim'
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
+import {WON_COUNT, wonAfter, wonFilm, wonRoom, type Won} from '@/lib/life/hood/triumph'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, hotFor, inkFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkScript} from '@/lib/life/hood/talk'
@@ -712,7 +713,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // the match on the kitchen radio (`lib/clubs/life/radio-match.ts`): the sides, the day and who scored as the archive has them, or no name and no day
   const radioNight = nights['open-radio'] ?? null, radio = useMemo(() => radioOf(radioNight), [radioNight])
   const radioVars = useMemo(() => radio ? {rSides: radio.sides.map(clubShown).join(' – '), rDay: slateDate(radio.on), rName: clubShown(radio.names[0] ?? ''), rName2: clubShown(radio.names[1] ?? '')} : {rSides: storyWord('story.radio.sides' as never, {}), rDay: storyWord('story.radio.day' as never, {}), rName: '', rName2: ''}, [radio, langGen]) // eslint-disable-line react-hooks/exhaustive-deps
-  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(gatedKey(k, storyVars.ultras), {...storyVars, ...radioVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('sp.radio.') ? radioVars : {}), ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, radioVars, heroDefault, local, langGen])
+  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(gatedKey(k, storyVars.ultras), {...storyVars, ...radioVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('sp.') ? {neighbour: storyVars.neighbour, efi: storyVars.efi} : {}), ...(k.startsWith('sp.radio.') ? radioVars : {}), ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, radioVars, heroDefault, local, langGen])
   /** a place's first-visit line (words: hood.reveal.<id>), or nothing for a place without one */
   const revealLine = (id: string): string | undefined => { const k = 'hood.reveal.' + id, v = hoodWord(k); return v && v !== k ? v : undefined }
 
@@ -1417,6 +1418,21 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     startFilm()
   }, [startFilm, level, nights, tonight])
   playFilmRef.current = playFilm
+  /** it worked, and he is seen having it: what he brought, who comes round, the one line of whoever asked (triumph.ts); then what comes next */
+  const playWon = useCallback((won: Won, giver: string, then: () => void) => {
+    const run = runRef.current!, p = level.hood!.people.find(q => q.id === giver), here = {x: run.sim.x, z: run.sim.z}
+    const room = p && filmCan() ? wonRoom(here, p, won.pals, (x, z) => openGround(level, x, z)) : null
+    if (!p || !room) { then(); return }
+    const id = wonFilm(won), ps = playRef.current.state
+    setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [WON_COUNT]: Number(ps.flags[WON_COUNT] ?? 0) + 1}}})
+    setFilmTitle(null)
+    filmRef.current = {id, t: 0, world: {won: {...won, pals: room.pals.length}, by: giver, hero: here, who: {x: p.x, z: p.z}, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
+    afterFilm.current = then; startFilm()
+  }, [level, startFilm, setPlay])
+  /** a success shown on asking (QA only: `__hoodWon('arc-a-raid', 'slip')`) */
+  useEffect(() => { if (probe) (window as unknown as {__hoodWon?: unknown}).__hoodWon = (id: string, way = '', choice: string | null = null) => { const m = missionById(id); if (!m) return null
+    const won = wonAfter({id, kind: m.kind, way: way || m.approaches[0]!.id, choice, said: w(`story.m.${id}.done`), tall: heroBody(playRef.current.state.age).height, night: false, nth: Number(playRef.current.state.flags[WON_COUNT] ?? 0)})
+    if (won) playWon(won, m.giver, () => {}); return {won, film: filmRef.current?.id ?? null} } }, [probe, playWon, w])
   /** the player's touch inside a film (firstTime.ts → TOUCHES): kept by its shot, in seconds into it */
   const touchFilm = useCallback(() => { const fm = filmRef.current; if (!fm || fm.reveal || fm.id !== 'first-time' || !TOUCHES[fm.shot]) return
     const kept = (fm.world.touched ??= {}), l = (kept[fm.shot] ??= []); if (l.length >= TOUCHES[fm.shot]!.self.length) return
@@ -1690,6 +1706,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (seenAs && gates.length) { const L = night ? liveFor({of: fid0, night}) : null, ev = L ? L.tl.events.slice(L.sent) : []
         if (L) { L.sent = L.tl.events.length; L.filmed = true }
         cards(); if (L && ev.length) sayLive(L, ev, seenAs === 'late' ? 'late' : 'heard', 1200); return }
+      const rest = () => {
       // the chapter's film moment comes first (the shirt handed over, the walk to the ground with Dad), then its cards
       // (a chapter whose walk in played at the gate has had its film: its night is lived in the stand now, arrival.ts → WALK_IN_AT_GATE)
       const fid = fin.mission.kind === 'main' && !(WALK_IN_AT_GATE.has(fin.mission.id) && fin.play.state.flags[walkInFlag(fin.mission.id)]) ? filmAfter(fin.mission.id) : null
@@ -1732,6 +1749,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // what the chapter brought into his life is staged as it comes in (reveal.ts): after its own film, before its cards
       const thenCards = revealThen(r => !!fid && r.film === fid)
       if (fid) playFilm(fid, thenCards); else thenCards()
+      }
+      // it worked: he is seen having it, here, before anything is told about it (triumph.ts). Not over a night the whistle has just told,
+      // nor before a chapter's own film of the same moment
+      const won = witness || fail || matchEnd.current || filmAfter(fid0) ? null : wonAfter({id: fid0, kind: fin.mission.kind, way: fin.approach, choice: fin.choice, said: w(`story.m.${fid0}.done`), tall: heroBody(fin.play.state.age).height, night: !!night, nth: Number(fin.play.state.flags[WON_COUNT] ?? 0)})
+      if (won) playWon(won, fin.mission.giver, rest); else rest()
       }
       if (fail) { missLand.current = land; setMissFail(fail); cue('click'); go({t: 'missed'}); return }
       land(false)

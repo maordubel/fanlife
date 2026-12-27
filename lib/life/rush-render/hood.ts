@@ -4,6 +4,7 @@
  * It only DRESSES (the level says where everything is). Every colour goes through the club's colour policy.
  */
 import {upFrom} from '@/lib/life/hood/district/dadTable'
+import {openGround} from '../rush/sim'
 import * as THREE from 'three'
 import {hangSign, SIGN_WIDE} from './look/placeSign'
 import {doorSign, SCHOOL_EN} from '@/lib/life/hood/places/venueSigns'
@@ -17,15 +18,17 @@ import {atWork} from './business'
 import {dressEra} from './era'
 import {shutterTexture, signMarks} from './look/town'
 import {dressKiosk} from './look/places'
+import type {HandSide} from './handThing'
 import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 
 /** a conversation as the picture plays it: who speaks, with what face and hands, and how long this line has been on */
-export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number; /** how hard the line just heard moved him (0 … 1) */ jolt?: number}
+export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number; /** how hard the line just heard moved him (0 … 1) */ jolt?: number; /** a thing passing between the two of them: where his hands go (handThing.ts) */ hand?: HandSide | null; /** something passes between them in this talk: he stands off by the length of two arms */ giving?: boolean}
 export type HoodDress = {
   at(id: string): {x: number; z: number} | null
   /** returns where the face of whoever is being talked to is (for the camera), or null */
   /** the kiosk's roller shutter half down (the morning after a loss he lived: streetBrain.ts `shutterHalf`, read from `street:mood`) */
   shutter(on: boolean): void
+  /** whoever is being talked to has come as near as he will come */ stands(id: string): boolean
   /** QA probe: is the shutter drawn down now */
   readonly shut: boolean
   /** where a person of the street stands, for a bubble by his head (lib/life/hood/speech): his body, or null when he is not here */
@@ -103,7 +106,7 @@ export function dressHood(x: HoodCtx): HoodDress {
 
   /* the people: named, solid in the sim. Each sees the boy coming, turns to him, and — in a conversation he started — comes
      a step nearer, bends to him if he is small, and says the line with his face and his hands (`talk.ts` → `feelOf`). */
-  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, at: atWork(p.id, scene, keep), ox: 0, oz: 0, lx: p.x, lz: p.z, near: false} })
+  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, at: atWork(p.id, scene, keep), ox: 0, oz: 0, lx: p.x, lz: p.z, near: false, calm: 0} })
   // over whoever waits to talk: LIFE's round "!" badge in the club's colour ringed in cream (the same mark as the street's,
   // stage.ts), facing the lens at every turn, never dimmed by the hour
   const badge = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = 64
@@ -126,6 +129,7 @@ export function dressHood(x: HoodCtx): HoodDress {
   return {
     /** where a person of the street is drawn now (he strolls off his mark) */
     at(id) { const q = figs.find(q => q.p.id === id); return q ? {x: q.f.position.x, z: q.f.position.z} : null },
+    stands(id) { const q = figs.find(q => q.p.id === id); return !!q && q.calm > 0.1 },
     shutter(on) { shutterMesh.visible = on },
     get shut() { return shutterMesh.visible },
     figure(who) { return (figs.find(q => q.p.id === who)?.f as THREE.Group | undefined) ?? null },
@@ -145,12 +149,13 @@ export function dressHood(x: HoodCtx): HoodDress {
         // he comes a step nearer to whoever he is talking to (never the other way round: nobody moves the player)
         let wx = 0, wz = 0
         if (!talking) q.near = false
-        if (talking && d > 0.01) { const g0 = talk?.gesture; if (g0 === 'shoulder' || g0 === 'ruffle' || g0 === 'scarfOn' || g0 === 'give' || talk?.beat) q.near = true
+        if (talking && d > 0.01) { const g0 = talk?.gesture; if (talk?.giving) q.near = false; else if (g0 === 'shoulder' || g0 === 'ruffle' || g0 === 'scarfOn' || g0 === 'give' || talk?.beat) q.near = true
           // an arm's length, unless his hands have work on the boy: any nearer and his eyes on a child read as eyes on his own hands
-          const reach = small ? (q.near ? 0.72 : 1.0) : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go
+          const reach = talk?.giving ? 0.84 : small ? (q.near ? 0.72 : 1.0) : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go
           // from his table he gets up and steps out beside his chair, on the boy's side of it, and only then towards him
-          if (p.seat && Math.hypot(p.x - p.seat.x, p.z - p.seat.z) < 0.25) { const up = upFrom(p.seat, sim, reach); wx = up.x - p.x; wz = up.z - p.z } }
+          if (p.seat && Math.hypot(p.x - p.seat.x, p.z - p.seat.z) < 0.25) { const up = upFrom(p.seat, sim, reach, (x, z) => openGround(level, x, z)); wx = up.x - p.x; wz = up.z - p.z } }
         const mx = wx - q.ox, mz = wz - q.oz, md = Math.hypot(mx, mz), stepLen = Math.min(md, 1.25 * dt)
+        q.calm = talking && md < 0.04 ? q.calm + dt : 0
         if (md > 0.001) { q.ox += mx / md * stepLen; q.oz += mz / md * stepLen }
         // somebody walked along the street (hood/companion.ts moves the person himself): his own movement is his stride
         // and the way he faces; a jump home at the end of the walk is not a stride
@@ -169,7 +174,9 @@ export function dressHood(x: HoodCtx): HoodDress {
           // a skinned father with a skinned son: he goes down on one knee for the scarf, and his hands arrive where they are going
           const real = isSkinned(f) && isSkinned(hero) && mv < 0.3
           let reach: THREE.Vector3 | null = null, reachL: THREE.Vector3 | null = null, kneel = 0
-          if (real && hands && humanPoint(hero, 'neck', nk) && humanPoint(hero, 'shoulderL', sL) && humanPoint(hero, 'shoulderR', sR) && humanPoint(hero, 'crown', cr)) {
+          const pass = mv < 0.3 ? talk.hand ?? null : null
+          if (pass) { reach = pass.reach; reachL = pass.reachL; g = null }
+          else if (real && hands && humanPoint(hero, 'neck', nk) && humanPoint(hero, 'shoulderL', sL) && humanPoint(hero, 'shoulderR', sR) && humanPoint(hero, 'crown', cr)) {
             // the boy faces him: the hand on dad's right lands on the shoulder at dad's right
             const fx = Math.sin(f.rotation.y), fz = Math.cos(f.rotation.y), rx = -fz, rz = fx
             const mineR = (sR.x - sL.x) * rx + (sR.z - sL.z) * rz > 0 ? sR : sL, mineL = mineR === sR ? sL : sR
@@ -190,7 +197,7 @@ export function dressHood(x: HoodCtx): HoodDress {
           // his eyes are on the boy's, wherever the boy's are
           let down = kneel ? 0 : small ? (hands ? 0.14 : 0.02) : 0
           if (real && humanPoint(hero, 'eyes', cr) && humanPoint(f, 'eyes', hd)) down = Math.max(-0.5, Math.min(0.62, Math.atan2(hd.y - cr.y, Math.max(0.3, Math.hypot(hd.x - cr.x, hd.z - cr.z))) - (kneel ? 0 : small ? (hands ? 0.25 : 0.12) : 0)))
-          pose(f, {speed: mv, mood, lean: -0.06 * (talk.jolt ?? 0), gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down * (kneel ? 1 : 0.78) - 0.1 * (talk.jolt ?? 0), gaze: true, reach, reachL, kneel}, t, dt)
+          pose(f, {speed: mv, mood, lean: -0.06 * (talk.jolt ?? 0), gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down * (kneel ? 1 : 0.78) - 0.1 * (talk.jolt ?? 0) + (pass ? 0.3 * pass.look : 0), gaze: !pass || pass.look < 0.5, reach, reachL, kneel, ...(pass ? {palm: true, grip: pass.grip} : {})}, t, dt)
           faceAt = humanPoint(f, 'head', hd) ? {x: hd.x, y: hd.y + 0.085, z: hd.z, fig: f} : {x: f.position.x, y: tall * (small ? 1.5 : 1.62), z: f.position.z, fig: f}
           if (talk.beat === 'scarf' && talk.tt > 0.2 && talk.tt < 1.75 && mv < 0.3) {
             const J = (f.userData as FigureData).J
