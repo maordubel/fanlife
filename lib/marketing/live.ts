@@ -104,10 +104,14 @@ export function composeDubid(d: LiveData, now: Date): Composed {
     leagues: rounds.map(r => ({name: r.league, round: r.round, line: `LINEUPS LOCK ${weekday(r.lock_at)} ${dayMonth(r.lock_at)} · ${hhmm(r.lock_at)}`})), label: 'DUBID · FANTASY FOOTBALL'}}}
 }
 
+/** the provider still sends the club's old name; a public post says the name on the shirt */
+const CLUB_NAME: Record<string, string> = {'Hapoel Katamon': 'Hapoel Jerusalem', 'Hapoel Katamon Jerusalem': 'Hapoel Jerusalem'}
+const clubName = (s: string) => CLUB_NAME[s] ?? s
+
 /** 15:00 — OFFSIDES: today's matches and their arenas */
 export function composeOffsides(d: LiveData, now: Date): Composed {
   const today = dayKey(now)
-  const all = d.offsides.filter(m => dayKey(m.kickoff) === today && Date.parse(m.kickoff) > now.getTime() && !d.posted.includes(`os:${m.id}`))
+  const all = d.offsides.map(m => ({...m, home: clubName(m.home), away: clubName(m.away)})).filter(m => dayKey(m.kickoff) === today && Date.parse(m.kickoff) > now.getTime() && !d.posted.includes(`os:${m.id}`))
   if (!all.length) return {skip: 'no OFFSIDES match today'}
   const top = [...all].sort((a, b) => b.arenas - a.arenas || a.kickoff.localeCompare(b.kickoff)).slice(0, 5).sort((a, b) => a.kickoff.localeCompare(b.kickoff))
   const arenas = all.reduce((n, m) => n + m.arenas, 0)
