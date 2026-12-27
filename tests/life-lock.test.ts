@@ -35,6 +35,10 @@ describe('fans are redirected to an absolute Coming soon address on the public h
     const go = async (host: string) => (await middleware(new NextRequest('https://localhost:3000/clubs/olympiacos/life', {headers: {host}}))).headers.get('location')
     expect(await go('fanlife.dubelteam.com')).toBe('https://fanlife.dubelteam.com/coming-soon/life')
     expect(await go('evil.example')).toBe('https://fanlife.dubelteam.com/coming-soon/life')
+    // a friend's link keeps its row, and nothing else of an address passes
+    const q = async (s: string) => (await middleware(new NextRequest(`https://localhost:3000/life?${s}`, {headers: {host: 'fanlife.dubelteam.com'}}))).headers.get('location')
+    expect(await q('f=' + 'a'.repeat(60) + '.ab12&x=1')).toBe('https://fanlife.dubelteam.com/coming-soon/life?f=' + 'a'.repeat(60) + '.ab12')
+    expect(await q('f=//evil.example')).toBe('https://fanlife.dubelteam.com/coming-soon/life')
     process.env.FAN_LIFE_ADMIN_KEY = prev.k
   })
 })

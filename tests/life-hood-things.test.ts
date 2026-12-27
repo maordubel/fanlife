@@ -52,7 +52,8 @@ describe('LIFE · the club\'s own things (lib/life/hood/things.ts)', () => {
     for (const i of sl.free) expect(sl.level.pickups[i]).toMatchObject({kind: 'sticker', step: null})
     const run = startHood(sl.level)
     keepOff(run, sl, newPlay())
-    for (const i of sl.free) expect(run.sim.got[i]).toBe(false)
+    // one of the six in any week (rule life-sticker-challenge), the first of a life on the way to the kiosk
+    expect(sl.free.filter(i => !run.sim.got[i])).toEqual([sl.free[0]])
     // every other mission's things stay hidden until it is taken
     expect(run.sim.got.filter((g, i) => !g && !sl.free.includes(i)).length).toBe(0)
     const s = snapshot(run, 'A', null, true, undefined, 600, ['olympiacos:4'])

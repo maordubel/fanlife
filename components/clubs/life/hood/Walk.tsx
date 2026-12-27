@@ -5,10 +5,11 @@
  * the mark and one button over it, the name is his father's question as we step in behind them. No words in code.
  */
 import Link from 'next/link'
-import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
+import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {useLore} from '@/components/life/entry/lore'
+import {Way} from '@/components/life/entry/Way'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
-import {WALK_LIGHTS, litOf, walkSrc, type WalkEra, type WalkStep} from '@/lib/life/hood/walk'
+import {litOf, type WalkEra, type WalkStep} from '@/lib/life/hood/walk'
 import {Icon} from './Icons'
 import {Brand, Wordmark} from './Screens'
 import css from './Walk.module.css'
@@ -26,25 +27,12 @@ export function Walk({on, era, step, k = 1, still = false, dir, children}: {on: 
   const {era: e, step: s} = last.current, lit = s === 'boot' && on ? litOf(k) : 4
   return (
     <div className={css.walk} dir={dir} data-step={s} data-out={!on} data-still={still} data-life="hood-walk" inert={!on ? true : undefined}>
-      {(['p', 'l'] as const).map(sh => { const src = walkSrc(e, sh); return (
-        <div key={sh} className={css.box} data-shape={sh} aria-hidden="true">
-          <div className={css.push}>
-            <Pic src={src} className={css.dark} />
-            {WALK_LIGHTS[`${e}-${sh}`].map(([x, y], i) => <Pic key={i} src={src} className={css.lamp} on={lit > i} style={{'--x': `${x}%`, '--y': `${y}%`} as CSSProperties} />)}
-            <Pic src={src} className={css.all} on={lit > 3} />
-          </div>
-        </div>) })}
-      <i className={css.foot} aria-hidden="true" />
+      <Way era={e} lit={lit} />
       <Wordmark className={css.mark} />
       {on && children}
     </div>
   )
 }
-/** the picture with the club's own things in the club's colour */
-function Pic({src, className, on = true, style}: {src: {pic: string; club: string}; className?: string; on?: boolean; style?: CSSProperties}) {
-  return <div className={css.pic + ' ' + className} data-on={on} style={{...style, '--pic': `url(${src.pic})`, '--mine': `url(${src.club})`} as CSSProperties}><i /></div>
-}
-
 /** the loading: the lights are how far it is, one line of somebody's life under them */
 export function Boot({w, k = 0, words = true}: {w: W; k?: number; /** his language is here: no line is shown in another one first */ words?: boolean}) {
   const pc = Math.round(Math.max(0, Math.min(1, k)) * 100), lore = useLore()

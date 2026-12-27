@@ -11,6 +11,7 @@
  * scenes' nights and the track's nights. The district map (the real city) is read when the club has one committed on this
  * branch; never from another ref, so the same commit always builds the same master.
  */
+import {manOf} from '@/lib/life/hood/printings'
 import {execFileSync} from 'node:child_process'
 import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
@@ -58,7 +59,8 @@ export async function contextOf(club: string): Promise<import('./render').ClubCt
     id: club, name: data.identity.name, town: data.identity.city ?? null, country: data.identity.country ?? null, born,
     pack: {cast: pack.cast, given: pack.given}, nights, legs: storyLegs(view, nights),
     great: lifeThings(data, born, MASTER_YEAR, lived).great ?? [],
-    cards: lifeThings(data, undefined, MASTER_YEAR).cards.map(c => ({id: c.id, name: c.name, from: c.from, to: c.to})).sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)),
+    // (a man, not a sticker: his decades are joined again)
+    cards: [...lifeThings(data, undefined, MASTER_YEAR).cards.reduce((m, c) => { const id = manOf(c.id), o = m.get(id); return m.set(id, {id, name: c.name, from: Math.min(c.from, o?.from ?? c.from), to: Math.max(c.to, o?.to ?? c.to)}) }, new Map<string, {id: string; name: string; from: number; to: number}>()).values()].sort((a, b) => a.from - b.from || a.name.localeCompare(b.name)),
     district: (d?.json ?? null) as never, districtFrom: d?.from ?? null, sightWords: d?.sights ?? {},
   }
 }

@@ -6,6 +6,7 @@ import life from '@/content/generated/album-life-faces.json'
 import casting from '@/content/manual/album-face-casting.json'
 import {PRESSED, CATALOG} from '@/lib/album/server'
 import {lifeMen} from '@/lib/clubs/life/things'
+import {manOf} from '@/lib/life/hood/printings'
 import {PILOTS} from '@/lib/life/lock/pilots'
 
 /** Owner, 24.12.2026: no sticker without a face, and every face his own (docs/rules/album-in-the-hand.md, 8 and 9). */
@@ -27,7 +28,11 @@ describe('every sticker has a face', () => {
     const cards = lifeMen(club)
     expect(cards.length).toBeGreaterThan(36)
     for (const c of cards) { expect(c.src, c.name).toBeTruthy(); expect(real(c.src!.split('?')[0]!), c.name).toBe(true) }
-    expect(new Set(cards.map(c => c.code)).size).toBe(cards.length)
+    // a man's code is his own; his sticker of another decade carries it too (rule life-sticker-challenge)
+    const whose = new Map<string, string>()
+    for (const c of cards) { expect(whose.get(c.code) ?? manOf(c.id), c.id).toBe(manOf(c.id)); whose.set(c.code, manOf(c.id)) }
+    expect(new Set(cards.map(c => `${c.code} ${c.decade ?? ''}`)).size).toBe(cards.length)
+    expect(new Set(cards.map(c => c.src!.split('?')[0])).size).toBe(cards.length)
   })
 })
 

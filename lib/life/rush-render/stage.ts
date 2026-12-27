@@ -213,10 +213,10 @@ export type Stage = {
   photo(): string | null
   /** his clothes changed while the street stands still behind a screen: he is dressed and stands at ease now (the changing room) */
   dress(hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null; ink?: HoodInk | null} | null): void
-  /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean, /** close on one part of him (the tattoo room) */ at?: InkPart): string | null
+  /** him alone, from the front, head to shoes, as he stands and as he is dressed now (the bag's picture) */ heroPhoto(/** nothing round him: the changing room's glass */ alone?: boolean, /** close on one part of him (the tattoo room) */ at?: InkPart, /** twice the size: the picture he sends (prideShare.ts) */ big?: boolean): string | null
   /** the people of a game drawn on the glass, photographed now as they are today (stills.ts); whoever is not dressed yet is not in it: ask again */
   stills(asks: readonly import('../hood/acts/people').StillAsk[], /** him alone and near: a bigger picture */ fine?: boolean): import('./stills').Still[]
-  /** the faces the street's stickers wear, in the order he will find them (`album.ts → streetFaces`), printed in THE ALBUM's wing */
+  /** the faces the street's stickers wear, in the order he will find them (`packets.ts → looseCard`), printed in THE ALBUM's wing */
   setStickers(faces: readonly import('../hood/things').CardThing[], wing: import('../hood/things').StickerWing | null | undefined): void
   /** QA probe: the key of the last shirt whose whole drawing has been laid on the body ('' none yet) */
   shirt(): string
@@ -3557,7 +3557,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     { const ink = unknown || !level.hood ? null : hood?.ink ?? null, k = ink ? inkKey(ink.marks) : ''; if (k !== inkSaid || k && inkBeat++ % 12 === 0) { inkSaid = k; inked.wear(humanOf(hero)?.model, ink?.marks ?? [], ink?.facts ?? null) } }
   }
   const dress = (hood: Parameters<typeof wearHim>[0]): void => { wearHim(hood, false, false); const t = performance.now() / 1000; for (let i = 0; i < 6; i++) pose(hero, {speed: 0}, t + i * 0.05, 0.05); troupe?.update(cam.position, hero, undefined, cam) }
-  const heroPhoto = (alone = false, at?: InkPart): string | null => {
+  const heroPhoto = (alone = false, at?: InkPart, big = false): string | null => {
     // alone: everything but him and the lights leaves the picture for one frame, and comes back
     const gone: THREE.Object3D[] = [], sky = scene.background, bright = renderer.toneMappingExposure
     const clear = () => { let at: THREE.Object3D = hero; while (at.parent) { for (const c of at.parent.children) if (c !== at && c.visible && !(c as THREE.Light).isLight && !(c as THREE.Camera).isCamera && !c.getObjectByProperty('isLight', true)) { c.visible = false; gone.push(c) } at = at.parent } }
@@ -3570,10 +3570,10 @@ export function createStage(o: {/** the whole street is too much for this comput
       { const m = at ? humanOf(hero)?.model : null, q = m && at ? inked.view(m, at) : null; if (q) { const k = at === 'neck' ? 4.2 : at === 'calfL' || at === 'calfR' ? 1.75 : 2.7; cam.position.copy(q.p).addScaledVector(q.out, q.long * k); cam.position.y += q.long * 0.35; cam.lookAt(q.p); cam.near = 0.05 } }
       cam.updateProjectionMatrix(); cam.updateMatrixWorld()
       cold?.look(performance.now() / 1000)
-      const {width: W, height: H} = o.canvas, h = Math.min(H, W / .74), k = h * .74, c = document.createElement('canvas'); c.width = 444; c.height = 600
-      const g = c.getContext('2d', {willReadFrequently: alone})!, shot = () => { composer.render(); g.clearRect(0, 0, 444, 600); g.drawImage(o.canvas, (W - k) / 2, (H - h) / 2, k, h, 0, 0, 444, 600) }
+      const {width: W, height: H} = o.canvas, h = Math.min(H, W / .74), k = h * .74, c = document.createElement('canvas'), PW = big ? 888 : 444, PH = big ? 1200 : 600; c.width = PW; c.height = PH
+      const g = c.getContext('2d', {willReadFrequently: alone})!, shot = () => { composer.render(); g.clearRect(0, 0, PW, PH); g.drawImage(o.canvas, (W - k) / 2, (H - h) / 2, k, h, 0, 0, PW, PH) }
       if (alone) { // before a light wall and a dark one: what changes between them is wall, what stays is him
-        scene.background = new THREE.Color('#ffffff'); shot(); const A = g.getImageData(0, 0, 444, 600).data; scene.background = new THREE.Color('#000000'); shot(); const pic = g.getImageData(0, 0, 444, 600), B = pic.data, wall = Math.max(24, A[1]! - B[1]!)
+        scene.background = new THREE.Color('#ffffff'); shot(); const A = g.getImageData(0, 0, PW, PH).data; scene.background = new THREE.Color('#000000'); shot(); const pic = g.getImageData(0, 0, PW, PH), B = pic.data, wall = Math.max(24, A[1]! - B[1]!)
         for (let i = 0; i < B.length; i += 4) { const a = 1 - Math.min(1, Math.max(0, (A[i + 1]! - B[i + 1]!) / wall)); if (a > 0.02) { for (let q = 0; q < 3; q++) B[i + q] = Math.min(255, B[i + q]! / a) } B[i + 3] = a > 0.02 ? a * 255 : 0 }
         g.putImageData(pic, 0, 0); return c.toDataURL('image/webp', .9) }
       shot()
