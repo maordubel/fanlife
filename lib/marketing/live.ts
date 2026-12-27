@@ -21,7 +21,8 @@ export type Kit = {t: string; data: Record<string, unknown>}
 export type Composed = {msg: string; kit: Kit; refs: string[]} | {skip: string}
 
 const TZ = 'Europe/Athens'
-const URL: Record<string, string> = {fanlife: 'https://fanlife.dubelteam.com', dubid: 'https://dubid.dubelteam.com', offsides: 'https://offsides.dubelteam.com'}
+// a companion's link goes through the hub's own counted door (app/go), so a post's visits appear in shared.v_handoff_outcome
+const URL: Record<string, string> = {fanlife: 'https://fanlife.dubelteam.com', dubid: 'https://fanlife.dubelteam.com/go/dubid?c=social', offsides: 'https://fanlife.dubelteam.com/go/offsides?c=social'}
 const NAME: Record<string, string> = {fanlife: 'FAN LIFE', dubid: 'DUBID', offsides: 'OFFSIDES'}
 // Smart tags (plan v4, owner 29.10.2026): one brand tag, then the topic — never a wall of generic ones.
 const TAGS: Record<string, string> = {

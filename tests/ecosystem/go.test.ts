@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
 
 import { GET } from '@/app/go/[app]/route'
-import { goDestination, goInput, safeTo } from '@/lib/ecosystem/go'
+import { goDestination, goInput, momentCampaign, safeTo } from '@/lib/ecosystem/go'
 import { goHref } from '@/lib/ecosystem/links'
 import { outbound, pageOf } from '@/lib/promo/rules'
 import { SEED_DOC } from '@/lib/promo/seed'
@@ -39,7 +39,7 @@ describe('/go destination', () => {
     const h = init.headers as Record<string, string>
     expect(h['Content-Profile']).toBe('shared')
     expect(h.Authorization).toBe('Bearer service-key')
-    expect(JSON.parse(String(init.body))).toEqual({ p_source: 'fanlife', p_target: 'offsides', p_club: 'olympiacos', p_campaign: 'promo-offsides' })
+    expect(JSON.parse(String(init.body))).toEqual({ p_source: 'fanlife', p_target: 'offsides', p_club: 'olympiacos', p_campaign: 'kickoff_live-promo-offsides' })
   })
   it('falls back on a refusal, a bad token or a network error', async () => {
     const input = { club: null, campaign: null, to: '/' }
