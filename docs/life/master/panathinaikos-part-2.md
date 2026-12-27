@@ -22710,6 +22710,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.talk.later.line`: “Whenever you’re ready. I’m not going anywhere.”
 - `story.talk.menu`: “Got a minute? There’s something.”
 - `story.talk.other`: “Something else?”
+- `story.talk.sent`: “Somebody was asking for you. Wait here.”
 
 ### `story.theme`
 

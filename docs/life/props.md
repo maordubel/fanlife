@@ -7,9 +7,9 @@ Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand.
 | carried by | before 24.12.2026 | now |
 |---|---|---|
 | an object drawn on the glass | 13 | 2031 (81%) |
-| the mini-game that is about it | 342 | 35 (1%) |
-| a model in the room, or in the street | 248 | 119 (5%) |
-| **nothing, the word alone** | 1911 | **329 (13%)** |
+| the mini-game that is about it | 339 | 35 (1%) |
+| a model in the room, or in the street | 250 | 119 (5%) |
+| **nothing, the word alone** | 1912 | **329 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -133,9 +133,9 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | mission f10-way | money | `story.pay.square.kid` |
 | mission hpt-final | keys | `story.miss.hpt-final.hint` |
 | mission hpt-final | half-ticket | `story.m.hpt-final.aftermath.way.tickets` |
+| mission aek-return-it | programme | `story.m.aek-return-it.title` |
 | mission ata-third-drawing | drawing | `story.m.ata-third-drawing.title` |
 | mission cel-way-home | flag | `story.miss.cel-way-home.hint` |
-| mission cel-way-home | card | `story.m.cel-way-home.aftermath.missed` |
 | mission raj-two-sides | card | `story.m.raj-two-sides.title` |
 | mission zri-six-marks | cassette | `story.miss.zri-six-marks.hint` |
 | mission hta-cup-stall | drum | `story.m.hta-cup-stall.c` |
@@ -176,7 +176,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | shirt | 100 | 80 | 4 | 8 | 8 |
 | ball | 80 | 62 | 3 | 5 | 10 |
 | box | 69 | 57 | · | 1 | 11 |
-| card | 68 | 53 | 3 | 1 | 11 |
+| card | 68 | 53 | 4 | 1 | 10 |
 | list | 64 | 60 | · | · | 4 |
 | banner | 54 | 45 | · | 1 | 8 |
 | bag | 54 | 45 | 1 | 5 | 3 |
@@ -200,7 +200,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | paint | 25 | 16 | 2 | 1 | 6 |
 | boots | 25 | 19 | · | 1 | 5 |
 | crate | 23 | 17 | · | 1 | 5 |
-| programme | 22 | 19 | 1 | · | 2 |
+| programme | 22 | 19 | · | · | 3 |
 | cassette | 22 | 19 | · | · | 3 |
 | envelope | 22 | 16 | · | 1 | 5 |
 | sticker | 21 | 15 | · | 4 | 2 |

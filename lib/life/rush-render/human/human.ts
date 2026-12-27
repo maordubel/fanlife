@@ -12,7 +12,7 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {inkYosef} from './yosefR5'
 import {farFigure, type Gesture, type Pose} from '../figure'
-import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, lookNow, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
+import {CAST_LITE, charNow, drawnBody, loadChar, loadLodBody, loadLook, lookNow, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {LAP, STEP_L, STEP_R} from './cloth'
 import {mouthOf} from './mouth'
@@ -541,7 +541,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     h.give = i => propOf(h, i); if(!own || o.sceneAccessories)propOf(h, o.idle); if (h.prop) h.prop.scale.setScalar(1 / h.scale)
     const tone = o.skin ? new THREE.Color(o.skin) : null; let even: THREE.Color | null = null
     if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05)
-      const lift3 = own ? BODY_SKIN[h.cast] : undefined; if (lift3) { even = tone.clone().multiply(BODY_HANDS); tone.r *= lift3[0]; tone.g *= lift3[1]; tone.b *= lift3[2] } }
+      const lift3 = own ? BODY_SKIN[drawnBody(h.cast, x.lite)] : undefined /* (a phone draws him on another body, whose skin was never dark: lifted there too, four men's faces went white) */; if (lift3) { even = tone.clone().multiply(BODY_HANDS); tone.r *= lift3[0]; tone.g *= lift3[1]; tone.b *= lift3[2] } }
     const tongues: THREE.Object3D[] = []
     h.lap = []; h.morph = UNITS.map(() => [])
     model.traverse(n => {

@@ -155,7 +155,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     <div className={css.cnLayer} data-life="hood-cinema" aria-live="polite">
       {m?.k === 'meet' && main && (<>
         <div className={css.cnFreeze} style={style(main.ms)} />
-        <p className={css.cnMeet} style={style(main.ms)} data-life="cinema-meet"><b>{names[m.who] ?? w(`hood.who.${m.who}`)}</b><span>{w(`cinema.meet.${m.who}`)}</span><small>{w('cinema.meet.later')}</small></p>
+        <p className={css.cnMeet} style={style(main.ms)} data-life="cinema-meet"><b>{m.name ?? names[m.who] ?? w(`hood.who.${m.who}`)}</b><span>{m.role ?? w(`cinema.meet.${m.who}`)}</span><small>{w('cinema.meet.later')}</small></p>
       </>)}
       {m?.k === 'chapter' && main && (
         <div className={css.cnBars} style={{...style(main.ms), position: 'absolute', inset: 0}}>
