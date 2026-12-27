@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19286 story lines read, 3524 name a thing a hand could hold, in 1287 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2512.
+19297 story lines read, 3526 name a thing a hand could hold, in 1289 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2514.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2030 (81%) |
+| an object drawn on the glass | 13 | 2031 (81%) |
 | the mini-game that is about it | 342 | 35 (1%) |
-| a model in the room, or in the street | 247 | 118 (5%) |
-| **nothing, the word alone** | 1910 | **329 (13%)** |
+| a model in the room, or in the street | 248 | 119 (5%) |
+| **nothing, the word alone** | 1911 | **329 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -195,7 +195,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | notebook | 37 | 32 | · | 2 | 3 |
 | flag | 36 | 27 | · | 1 | 8 |
 | keys | 32 | 26 | 1 | · | 5 |
-| drawing | 27 | 25 | · | · | 2 |
+| drawing | 28 | 25 | · | 1 | 2 |
 | tin | 26 | 24 | · | · | 2 |
 | paint | 25 | 16 | 2 | 1 | 6 |
 | boots | 25 | 19 | · | 1 | 5 |
@@ -258,10 +258,10 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | sweets | 4 | 3 | · | · | 1 |
 | team-sheet | 4 | 4 | · | · | · |
 | ladder | 4 | 4 | · | · | · |
+| needle | 4 | 3 | · | · | 1 |
 | disc | 3 | 3 | · | · | · |
 | suitcase | 3 | 1 | · | · | 2 |
 | string | 3 | 2 | · | · | 1 |
-| needle | 3 | 2 | · | · | 1 |
 | tool | 3 | 3 | · | · | · |
 | press-pass | 2 | 2 | · | · | · |
 | whistle-worn | 2 | 1 | · | · | 1 |
