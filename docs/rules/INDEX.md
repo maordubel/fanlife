@@ -343,6 +343,8 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-smooth-walk](life-smooth-walk.md) · LIFE's walk is smooth: the light count never changes (a hidden light is a dark light), no shader logs in play, the HUD's readback once in 40 frames, the picture drawn between two street steps (16.12.2026)
 - [life-cine](life-cine.md) · withdrawn 27.12.2026: the staged big-night films left the code (see life-films-shown).
 - [life-films-shown](life-films-shown.md) · the only films LIFE plays: the paper films, the opening and the match's three moments; a thing that comes to him is never a film.
+- [life-choice-sets-off](life-choice-sets-off.md) · the moment a way is chosen he sets off along it himself; a touch takes him back.
+- [life-desk-card](life-desk-card.md) · a computer draws the street its own card can hold; a weak one gets the light street, sharp.
 - [life-exact-return](life-exact-return.md) · he goes on from exactly where he stopped, written at every step; a new picture quality opens the page anew.
 - [life-breaks-approved](life-breaks-approved.md) · Royal Rumble and Legends Manager are approved breaks inside LIFE, future players included.
 - [life-gold-bible](life-gold-bible.md) · The GOLD production bible is LIFE's spec: all 448 ids played (test-held), the 34 modules MD01–MD24 / UL01–UL10 as elective unfailable chapters, honest witness, exact custody, an ultras route that rewards nobody for harm (13.12.2026)

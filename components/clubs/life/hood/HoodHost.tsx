@@ -120,6 +120,7 @@ import {clothOf as kitRed} from '@/lib/life/hood/acts/scenes/look'
 import {NIGHT_TOLD} from '@/lib/life/hood/story/matchday-day'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
+import {setOff as setsOff, setOffInput, setOffStep, type SetOff} from '@/lib/life/hood/setOff'
 import {holdAfter, withoutDrop, walkTo, walkToTalk, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, dueNow, missionWaits, owesTurn, turnNow, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
@@ -1045,6 +1046,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const [standZone, setStandZone] = useState<'walkway' | 'tunnel' | null>(null), [concLooked, setConcLooked] = useState(false), [cityOpen, setCityOpen] = useState(false)
   /** where a tap sends him (touch.ts): he walks, and it begins as if the button were pressed */
   const goRef = useRef<{t: Touchable; /** what the press does there: the very thing he touched, though something else may be nearer */ on: (() => void) | null; /** the corners on the way, for a thing (a person is walked to as they move) */ way: {x: number; z: number}[]; since: number} | null>(null), [petAsks, setPetAsks] = useState(false)
+  /** the way he has just chosen: he sets off along it himself (setOff.ts) */
+  const offRef = useRef<SetOff | null>(null)
   const walkInRef = useRef<{x: number; z: number; /** to the glass or the till (ShopFloor.tsx) */ floor?: boolean} | null>(null)
   /** a physical act is played in the street (acts3d): where, and the frame the stage draws it from (null: the street's own camera) */
   const arenaRef = useRef<ArenaFrame | null>(null)
@@ -1824,6 +1827,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // (the word said as he says yes is the way's first step: its game opens when this talk ends, as if he had walked up and said it)
         sayRef.current = said }
       setJobState(run.job); setObjIx(openStep(run)); dirty = true
+      offRef.current = setsOff(run.sim.t, run.sim)
       // the loading mark runs until the chapter's first step is live (the sim loop), or the cap
       openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
     } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); dirty = true }
@@ -2431,6 +2435,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               if (there) { goRef.current = null; act.current = true }
               else gone = g.t.k === 'person' ? walkToTalk(rn, g.t.id as PersonId) : walkTo(rn, g.way[0] ?? g.t, 0.15)
               if (g.way[0] && Math.hypot(g.way[0].x - rn.sim.x, g.way[0].z - rn.sim.z) < 0.3) g.way.shift() } }
+          // the way he has just chosen: he goes, along the arrow under his feet, until a touch of the player's takes him back
+          { const o = offRef.current, rn = runRef.current!
+            if (o && (moving || raw.act || gone || wk || pg0 || pgStood.current || actOpen.current || rn.job !== 'active' || carRef.current?.driving || busRef.current || waypointRef.current)) offRef.current = null
+            else if (o && shellRef.current.screen === 'playing') { const st = stepTarget(level, rn.sim), q = setOffStep(o, rn.sim.t, rn.sim, st ? {x: st.x, z: st.z, r: level.steps[rn.sim.step]?.r} : null)
+              if (q === 'done') offRef.current = null
+              else if (q === 'go' && st) gone = setOffInput(o, rn, wayRef.current ?? st) } }
           if (wk && moving) { walkInRef.current = null; if (wk.floor) floorApi.current?.walkCancelled() }
           let input = gone ?? (wk && !moving && !pg0 ? walkTo(runRef.current!, wk) : pg0 && pg0.skill !== 'pace' ? IDLE : feelRef.current.ch?.c.kind === 'carry' ? {...base, sprint: false} : base)
           // the things of the flat he can use (places/home.ts): the cupboard, the paper on the table, the radio
@@ -3705,7 +3715,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // a way picked at the table opens that prep in the street, as any accepted mission does
         const run = runRef.current!, out = applyEffect(run, sl, playRef.current, effect)
         if (out.play !== playRef.current) setPlay(out.play)
-        if (out.act?.k === 'accepted') { cue('stamp-new'); if (!cinemaAccept(out.act.mission.id)) showBanner('major', w('story.banner.accepted'), w(`story.m.${out.act.mission.id}.title`), OPEN.bannerMs); setJobState(run.job); setObjIx(openStep(run)); openAt.current = performance.now(); setOpening(true) }
+        if (out.act?.k === 'accepted') { cue('stamp-new'); if (!cinemaAccept(out.act.mission.id)) showBanner('major', w('story.banner.accepted'), w(`story.m.${out.act.mission.id}.title`), OPEN.bannerMs); setJobState(run.job); setObjIx(openStep(run)); offRef.current = setsOff(run.sim.t, run.sim); openAt.current = performance.now(); setOpening(true) }
         setTableOn(false); window.setTimeout(persist, 0) }} /> : null)(tableView(play.state, aheadOf(play.state), offersOf(play.state)))}
       {endOpen && (c => c ? <EndCard w={w} card={c} rival={rivalAtTheEnd(play.state.flags)} club={clubShown(club.skin.name)} page={club.id === 'hapoel-tel-aviv' ? '/life/share/share-square.png' : null} onClose={() => setEndOpen(false)} onAlbum={() => { setEndOpen(false); go({t: 'open', to: 'cupboard'}) }} onNew={() => { setEndOpen(false); persist(true); setSavedName(shell.name); go({t: 'open', to: 'pause'}); if (launchChoice) window.location.replace('/life'); else go({t: 'quit'}) }} /> : null)(endCard(play.state, {club: clubShown(club.skin.name), nights, ending: play.state.flags[ENDING]}))}
       {/* the note (note.ts): before the card of a chapter whose night was a second leg, he holds the note and turns it over */}
