@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      NODE_OPTIONS: --max-old-space-size=6144
+      NODE_OPTIONS: --max-old-space-size=9216
       FAN_LIFE_UPDATE_REPORT_DIR: /tmp/fan-life-update
     outputs:
       updated: ${{ steps.update.outputs.updated }}
