@@ -78,7 +78,7 @@ describe('whoever the thing belongs to brings it', () => {
     }
     for (const g of cast) if (!ROAD.has(g.id)) expect(count.get(g.id) ?? 0, `${g.id} is met in ${count.get(g.id) ?? 0} of ${LIVES * 2} lives`).toBeGreaterThan(0)
     // the ones the owner missed by name, and those nobody had ever met
-    for (const id of ['liron', 'asaf', 'tamar', 'crowd-maya', 'metuki', 'fan-azoulay', 'fan-erez-haifa', 'crowd-erez', 'yonatan', 'usher', 'uli']) expect(count.get(id) ?? 0, id).toBeGreaterThanOrEqual(LIVES / 2)
+    for (const id of ['liron', 'asaf', 'tamar', 'crowd-maya', 'metuki', 'fan-azoulay', 'fan-erez-haifa', 'crowd-erez', 'yonatan', 'usher', 'uli', 'melanie', 'dor']) expect(count.get(id) ?? 0, id).toBeGreaterThanOrEqual(LIVES / 2)
   }, 60_000)
 
   it('a visit takes no chapter away from the life', () => {

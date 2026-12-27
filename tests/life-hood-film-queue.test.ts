@@ -49,7 +49,8 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     // spoken to by himself before that, the giver makes the same offer once
     expect(host).toMatch(/if \(wokeRef\.current && feelRef\.current\.pending && who === [^\n]+\) firstMade\(\)/)
     // and a "later" in a talk he opened himself is respected: nobody walks over with the same thing
-    expect(host).toMatch(/if \(fm && fm\.giver === who\) \{ cameRef\.current\.add\('first'\)\.add\(fm\.id\)/)
+    // (the one it belongs to brings it now, rule life-they-come-themselves: his word is the one that is spent)
+    expect(host).toMatch(/if \(fm && bringer\(\) === who\) \{ cameRef\.current\.add\('first'\)\.add\(fm\.id\)/)
     expect(host.match(/cinemaRef\.current\?\.untitle\(\)/g)).toHaveLength(2)
     // a life left between the two and taken up again wears its own age
     expect(host.match(/setPlay\(p\); muteInd\.current = false; stageRef\.current\?\.setAge\(p\.state\.age\)/g)).toHaveLength(2)

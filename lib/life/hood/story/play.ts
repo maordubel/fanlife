@@ -157,10 +157,12 @@ export type HereNow = (who: string) => boolean
  * years and has a body in this street; else the street body that carries it. Asaf's wall is asked by Asaf, not by his
  * mate for him. What belongs to the street's four stays theirs: a big night's word, its table and its errands, the week's work.
  */
+/** what is said down a telephone, from somewhere else: nobody walks up and says "stay on the line" */
+export const ON_THE_LINE: ReadonlySet<string> = new Set(['ata-other-city', 'ata-the-window', 'fen-breaths'])
 export function bringerOf(play: StoryPlay, here: HereNow, m: Mission | null = focusOf(play)): string | null {
   if (!m) return null
   const who = byOf(m), s = play.state
-  if (play.plan || who === m.giver || m.prep || m.kind === 'standing' || !giverHere(who, s.age) || !here(who)) return m.giver
+  if (play.plan || who === m.giver || m.prep || m.kind === 'standing' || ON_THE_LINE.has(m.id) || !giverHere(who, s.age) || !here(who)) return m.giver
   return heistBeat(s, ahead(s), m.giver) ? m.giver : who
 }
 
