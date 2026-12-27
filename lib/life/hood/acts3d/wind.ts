@@ -68,20 +68,23 @@ function step(s: WindS, dt: number): ActCue[] {
   if (s.phase === 'loose') {
     // the end is out of his father's hand: he goes on round by himself, and one time of it comes off him
     const k0 = smooth((s.pt - dt) / WIND.loose), k1 = smooth(s.pt / WIND.loose); s.yaw -= TAU * (k1 - k0); s.om = -TAU * (k1 - k0) / Math.max(dt, 1e-3)
-    if (s.pt >= WIND.loose) { s.om = 0; s.n = 0; go(s, 'wind') }
+    if (s.pt >= WIND.loose) { s.om = 0; s.idle = 0; go(s, 'wind') }
     return ev
   }
   if (s.phase === 'face') {
     // the first time round is his: he stands before his father, who lays the cloth straight and looks at him
-    s.om = 0; s.yaw += (FACE - s.yaw) * Math.min(1, dt * 7); if (s.pt >= WIND.face) { s.n = 1; s.idle = 0; go(s, 'wind') }
+    s.om = 0; s.yaw += (FACE - s.yaw) * Math.min(1, dt * 7); if (s.pt >= WIND.face) { s.n = 1; s.idle = s.assist ? WIND.helped - 1 : 0; go(s, 'wind') }
     return ev
   }
   // nobody touches it: his father has him by the shoulder and turns him, and late enough he winds the rest himself
-  s.idle = s.hand || s.key || Math.abs(s.om) > 0.6 ? 0 : s.idle + dt
-  if (s.idle > WIND.helped || s.t > WIND.limit - 6) { s.assist = true; s.om += (Math.min(2.6, Math.max(0.8, nextStop(s) - s.yaw)) - s.om) * Math.min(1, dt * 4) }
+  // (a finger that lies there, or goes the wrong way, is nobody turning; once his father has him he brings him all the way to the stop)
+  const led = s.idle > WIND.helped || s.t > WIND.limit - 6
+  s.idle = s.key > 0 || (!led && s.om > 0.6 && s.yaw > 0.4) ? 0 : s.idle + dt
+  if (led) { s.assist = true; s.om += (Math.min(2.6, Math.max(0.8, nextStop(s) - s.yaw)) - s.om) * Math.min(1, dt * 4) }
   if (s.key) s.om += (s.key * 3.4 - s.om) * Math.min(1, dt * 3.2)
   // a finger that lies still is a foot on the floor
-  if (s.hand) { s.still += dt; if (s.still > 0.07) s.om *= Math.exp(-WIND.foot * dt) } else if (!s.key) s.om *= Math.exp(-WIND.rub * dt)
+  if (led) s.still += dt
+  else if (s.hand) { s.still += dt; if (s.still > 0.07) s.om *= Math.exp(-WIND.foot * dt) } else if (!s.key) s.om *= Math.exp(-WIND.rub * dt)
   s.om = clamp(s.om, -WIND.top, WIND.top)
   const was = s.yaw; s.yaw += s.om * dt
   // the other way it only comes off him: it holds him softly, and gives him back
@@ -99,14 +102,18 @@ function step(s: WindS, dt: number): ActCue[] {
 }
 function input(s: WindS, i: Touch3): ActCue[] {
   if (i.aspect) s.aspect = i.aspect
-  if (s.done || s.phase !== 'wind') { s.hand = false; return [] }
-  if (i.k === 'up') { s.hand = false; return [] }
-  if (i.k === 'down') { s.hand = true; s.last = {x: i.p.x, t: s.t}; s.still = 0; return ['click'] }
+  if (s.done || i.k === 'up') { s.hand = false; return [] }
+  // (a finger that is on the glass stays his through a word of his father's: what it does counts again the moment he may turn)
+  if (i.k === 'down') { s.hand = true; s.last = {x: i.p.x, t: s.t}; s.still = 0; return s.phase === 'wind' ? ['click'] : [] }
   if (!s.hand) return []
-  const dx = i.p.x - s.last.x; if (Math.abs(dx) < 0.002) return []
+  if (s.phase !== 'wind') { s.last = {x: i.p.x, t: s.t}; return [] }
+  let dx = i.p.x - s.last.x; if (Math.abs(dx) < 0.002) return []
+  // a finger on its way back for the next slide takes little of it off him, so a circle or a rub turns him as a slide does
+  if (dx > 0) s.idle = 0; else { if (s.idle > WIND.helped) { s.last = {x: i.p.x, t: s.t}; return [] } dx *= 0.2 }
+  const grip = dx < 0 && s.yaw > 0.4 ? 0.05 : 0.55
   // he turns by as much as the finger goes, and what it had when it left him is what he spins on
   const T = Math.max(0.012, s.t - s.last.t), want = (dx * WIND.gain * (s.aspect < 1 ? 1 : 1.7)) / T
-  s.om += (clamp(want, -WIND.top, WIND.top) - s.om) * 0.55; s.last = {x: i.p.x, t: s.t}; s.still = 0
+  s.om += (clamp(want, -WIND.top, WIND.top) - s.om) * grip; s.last = {x: i.p.x, t: s.t}; s.still = 0
   return []
 }
 /** the tap way: Dad takes him by the shoulder, half a turn at a press */
@@ -183,7 +190,7 @@ const WORDS: PlugWords = {
   'story.act.longer-than-you.title': 'Longer than you',
   'story.act.longer-than-you.cut.1': 'The whole street, one way',
   'story.act.longer-than-you.cut.2': 'Longer than you are',
-  'story.act.longer-than-you.story.clean': 'Twice round, and you were standing when they came out.',
+  'story.act.longer-than-you.story.clean': 'Twice round, and it stayed on you.',
   'story.act.longer-than-you.story.giddy': 'You spun yourself out of it, and he wound you back in, laughing.',
   'story.act.longer-than-you.story.dad': 'He held one end and turned you by the shoulder, twice round.',
   'story.act3d.do.longer-than-you': 'Spin into Dad’s scarf',

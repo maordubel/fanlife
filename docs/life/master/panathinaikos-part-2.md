@@ -19676,7 +19676,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.longer-than-you.cut.1`: “The whole street, one way”
 - `story.act.longer-than-you.cut.2`: “Longer than you are”
 - `story.act.longer-than-you.detail`: “Dad holds one end. Slide toward him and you turn, and the scarf goes round you. Come in slowly at the end of it: too fast, and it slips out of his hand.”
-- `story.act.longer-than-you.story.clean`: “Twice round, and you were standing when they came out.”
+- `story.act.longer-than-you.story.clean`: “Twice round, and it stayed on you.”
 - `story.act.longer-than-you.story.dad`: “He held one end and turned you by the shoulder, twice round.”
 - `story.act.longer-than-you.story.giddy`: “You spun yourself out of it, and he wound you back in, laughing.”
 - `story.act.longer-than-you.title`: “Longer than you”

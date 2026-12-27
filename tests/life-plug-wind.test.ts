@@ -48,6 +48,17 @@ describe('longer than you · it plays to its end', () => {
     const s = make(); thumb(s, {stop: q => q.phase === 'face'}); expect(s.phase).toBe('face'); expect(FACE).toBeLessThan(FULL); expect(D.say!(s)?.key).toMatch(/say\.once$/)
     for (let i = 0; i < 70; i++) D.step(s, DT); expect(s.yaw).toBeCloseTo(FACE, 1); thumb(s, {stop: q => q.phase !== 'face'}); expect(s.phase).toBe('wind'); expect(s.n).toBe(1)
   })
+  it('a finger that never leaves the glass goes on turning him after his father has looked at him, and a circle turns him as a slide does', () => {
+    const go = (x: (t: number) => number, y: (t: number) => number) => { const s = make(); D.input(s, {k: 'down', p: {x: x(0), y: y(0)}, t: 0, aim: null, aspect: ASPECT}); while (!s.done && s.t < 60) { D.input(s, {k: 'move', p: {x: x(s.t), y: y(s.t)}, t: s.t * 1000, aim: null, aspect: ASPECT}); D.step(s, DT) } return s }
+    const rub = go(t => 0.5 + 0.3 * Math.sin(t * 4), () => 0.6), ring = go(t => 0.5 + 0.25 * Math.cos(t * 5), t => 0.6 + 0.1 * Math.sin(t * 5))
+    for (const s of [rub, ring]) { expect(s.done).toBe(true); expect(s.t, `${s.t} ${s.slips}`).toBeLessThan(32) }
+  })
+  it('a finger that lies there, or goes the wrong way for good, is turned by his father, and it is over in time', () => {
+    const rest = make(); D.input(rest, {k: 'down', p: {x: 0.5, y: 0.6}, t: 0, aim: null, aspect: ASPECT}); while (!rest.done && rest.t < 60) D.step(rest, DT)
+    const idle = make(); while (!idle.done && idle.t < 60) D.step(idle, DT)
+    const other = thumb(make(), {way: -1, careful: false})
+    for (const [k, s] of Object.entries({rest, idle, other})) { expect(s.done, k).toBe(true); expect(s.t, k).toBeLessThan(30) }
+  })
   it('a finger that rests is a foot on the floor', () => { const s = make(); thumb(s, {stop: q => q.yaw > 2}); const y = s.yaw; D.input(s, {k: 'down', p: {x: 0.5, y: 0.5}, t: 0, aim: null, aspect: ASPECT}); for (let i = 0; i < 60; i++) D.step(s, DT); expect(Math.abs(s.om)).toBeLessThan(0.05); expect(s.yaw - y).toBeLessThan(1.7) })
 })
 
