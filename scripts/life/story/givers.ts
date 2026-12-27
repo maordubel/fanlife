@@ -72,34 +72,40 @@ function authored(m: Mission): string | null {
 }
 /** the hand pass: who obviously asks it (only a person who is there at that age) */
 const PIN: Readonly<Record<string, string>> = {
-  'm11-wall': 'asaf',
+  // (and who stood beside them asks what he asked: they were read, line by line, with these people)
+  'organiser-shift': 'freddy', 'away-somewhere': 'metuki', 'move-up-square': 'freddy', 'turn-to-duty': 'freddy', 'steward-spots': 'freddy', 'ul01-wrong-song': 'crowd-dudu', 'md14-three-rows': 'crowd-dudu', 'cel-two-names': 'freddy', 'ul02-marker': 'crowd-dudu', 'life-adaptor': 'freddy', 'display-second-half': 'crowd-dudu', 'curator-opening': 'crowd-erez', 'md03-warmup': 'coach', 'away-exits': 'lina', 'return-quiet': 'yevgeny', 'ul06-gate': 'rachel', 'r-reg-s4': 'yosef', 'steward-escort': 'crowd-inbal', 'draw-jackets-cup': 'vendor', 'm09-wind': 'crowd-dudu', 'cup-school-bag': 'amit', 'r-comm-s4': 'roma', 'scout-bad-day': 'soko', 'md16-whistle': 'keren', 'r-way-s2': 'metuki', 'r-ter-s4': 'crowd-erez', 'local-uni': 'yaron', 'r-way-s4': 'uli', 'street-five-marks': 'amit', 'r-abroad-s3': 'freddy', 'display-wrong-end': 'crowd-dudu',
+  // the right voice (27.12.2026, rule life-they-come-themselves): whoever asks now says it with his own mouth, so all 315 were read
+  // against the person who says them; each of these went to somebody who can say every line of it, a man where the ways say "him"
+  'no-ticket-money': 'usher', 'night-four-ways': 'usher', 'md12-back': 'usher', 'm20-barrys-step': 'yosef', 'local-oly': 'uli', 'f25-ordinary': 'crowd-noam', 'ata-first-page': 'dad', 'zri-through-the-window': 'dad', 'cup-the-final': 'usher', 'local-zri': 'veteran', 'ata-dont-throw': 'yaron', 'fen-side-a': 'liron', 'm15-espresso': 'fan-azoulay', 'found-morning': 'yaron', 'life-three-chairs': 'dad', 'm11-wall': 'asaf', 'move-down': 'kiosk', 'aek-return-it': 'mate', 'par-empty-side': 'mate', 'm04-last-square': 'amit', 'aek-leaves-early': 'mate', 'bio-kiosk': 'kiosk', 'fen-breaths': 'yaron', 'return-empty-corner': 'dad', 'hpt-wall': 'efi', 'aek-wall': 'mate', 'par-wall': 'mate', 'kiosk-reserved': 'kiosk', 'par-you-explain': 'dor', 'r-dist-s1': 'crowd-lior', 'life-tuesday': 'kiosk', 'lost-ball': 'mate', 'radio-aerial': 'neighbour', 'other-half': 'dad', 'pao-circle': 'dad', 'cel-postcard': 'dad', 'par-chalk': 'dad', 'par-when-to-cheer': 'mate', 'par-after-the-lead': 'dad', 'raj-stamp': 'dad', 'raj-empty-bench': 'dad', 'raj-two-sides': 'mate', 'r-create-s1': 'freddy', 'md02-green': 'dad', 'md05-kickoff': 'dad', 'pao-first-to-see': 'dad', 'hta-two-gates': 'dad', 'draw-the-window': 'kiosk', 'pao-first-look': 'freddy', 'zri-six-marks': 'freddy', 'radio-late-sub': 'liron', 'bio-yard': 'mate', 'm07-chalk': 'dad', 'm08-dust-pitch': 'mate', 'train-two-names': 'mate', 'street-shutters': 'crowd-dudu', 'home-return-shift': 'kiosk', 'fen-busy-line': 'liron', 'player-recording': 'dad', 'local-hta': 'dad', 'cel-way-home': 'metuki', 'intl-two-languages': 'crowd-inbal', 'r-abroad-s1': 'yaron', 'ata-other-city': 'crowd-lior', 'hpt-but-we-won': 'dad', 'm05-gold': 'dad', 'good-tickets': 'crowd-dudu', 'pao-the-chair': 'liron', 'pao-the-roof': 'liron', 'hta-the-roof': 'liron', 'fen-unsent': 'yaron', 'pao-wall': 'efi', 'f07-holder': 'amit', 'f05-after': 'amit', 'f12-face': 'soko', 'f08-table': 'keren', 'f10-way': 'organiser', 'f11-last': 'crowd-dudu', 'f14-evening': 'keren', 'f15-trusted': 'yosef', 'f16-bigger': 'uli', 'f17-almost': 'yevgeny', 'f18-diary': 'efi', 'f20-picture': 'crowd-shani', 'f21-place': 'tamar', 'f22-left': 'crowd-inbal', 'f23-not-kept': 'gur-katamin', 'street-the-name': 'veteran', 'street-two-homes': 'melanie', 'arc-d-lost-child': 'lina',
+  // the people who were on paper and never met (27.12.2026, rule life-they-come-themselves): in sixty lives of the two pilots none of
+  // these had ever been offered, or one life in ten; each is given a thing of his own world that every life passes
+  'the-older-lot': 'crowd-erez', 'arc-e-ledger': 'metuki', 'arc-b-commentary': 'freddy', 'agent-big-number': 'roma', 'm18-loupe': 'fan-azoulay', 'arc-f-tournament': 'fan-erez-haifa', 'one-more-seat': 'tamar', 'arc-f-exhibition': 'michal', 'nobody-went-home-thing': 'crowd-maya', 'crowd-the-ticket': 'crowd-noam', 'forty-seconds': 'gur-katamin', 'm19-ghost-hall': 'yonatan', 'found-yeses': 'crowd-inbal', 'md08-goal': 'veteran',
   // the last bus of an away night is the organiser's: his bus, his list (the games on the way changed, the asker did not)
   'm10-rival-bus': 'organiser',
   // one coat, two men, twenty-three years: both nights are his mate's
   'pao-other-side': 'mate', 'pao-same-coat': 'mate',
   // the approved script's own evenings (half-scarf.ts): the kitchen is his mother's, the running is his friend's,
   // and the paper is brought by the friend who reads
-  'half-a-loaf': 'rachel', 'other-half': 'rachel', 'wrong-shirt': 'mate', 'the-photo': 'amit', 'rubber-band': 'mate', 'good-tickets': 'mate',
+  'half-a-loaf': 'rachel', 'wrong-shirt': 'mate', 'the-photo': 'amit', 'rubber-band': 'mate',
   // the grown nights (grown-nights.ts): the drummer lent the drum, the gate organiser counts his people, the hall is Efi's, the
   // answer in print is Amit's; his mother sends them off and hears the key; the friend from the service holds the row
-  'happy-city': 'keren', 'lent-drum': 'melamed', 'forty-people': 'asaf', 'our-own-wall': 'efi', 'wet-socks': 'efi', 'until-morning': 'amit', 'the-small-lamp': 'rachel', 'one-more-seat': 'yaron', 'count-them-back': 'rachel',
+  'happy-city': 'keren', 'lent-drum': 'melamed', 'forty-people': 'asaf', 'our-own-wall': 'efi', 'wet-socks': 'crowd-inbal', 'f24-elsewhere': 'crowd-maya', 'f27-favour': 'kiosk', 'until-morning': 'amit', 'the-small-lamp': 'rachel', 'count-them-back': 'rachel',
   // the nights of the twelve lives (lives-nights.ts): his friend carried the tin, and knew; the drummer lends the drum; the page is
   // Amit's, the bus is Keren's; Dad is the one who looked away; his mother hears the bag; whoever sat beside him at the microphone
-  'a-third-short': 'mate', 'two-minutes': 'melamed', 'one-phone-box': 'amit', 'the-back-seat': 'keren', 'under-the-board': 'mate', 'this-ones-on-me': 'dad', 'bag-under-the-bed': 'rachel', 'forty-seconds': 'crowd-lior', 'seventeen-keys': 'efi',
-  'lost-ball': 'rachel', 'pao-wall': 'mate', 'ul08-loud-one': 'rachel', 'md19-morning': 'rachel', 'pao-circle': 'rachel',
+  'a-third-short': 'mate', 'two-minutes': 'melamed', 'one-phone-box': 'amit', 'the-back-seat': 'keren', 'under-the-board': 'mate', 'this-ones-on-me': 'dad', 'bag-under-the-bed': 'rachel', 'seventeen-keys': 'efi', 'ul08-loud-one': 'rachel', 'md19-morning': 'rachel',
   // read line by line (24.12.2026): what only he can say stays in his mouth, whoever's world its words belong to. Dad's own
   // photo, stories, car and first folding chair; the kiosk man closing his own shop; the mother who grounds him
   'old-photo': 'dad', 'dads-stories': 'dad', 'hpt-final': 'dad', 'hpt-scarf': 'dad', 'cel-folding-chair': 'dad', 'raj-after-a-loss': 'dad',
   'ul07-dads-car': 'dad', 'display-lift-home': 'dad', 'famend-door': 'dad', 'local-din': 'dad', 'home-second-lid': 'dad', 'm01-frequency': 'dad',
   'bio-family': 'dad', 'cup-static': 'dad', 'move-out': 'dad', 'oly-fold': 'dad',
   'the-shutters': 'kiosk', 'm03-rafis-bank': 'kiosk', 'local-cel': 'kiosk',
-  'grounded': 'rachel', 'cel-postcard': 'rachel', 'home-small-boots': 'rachel',
+  'grounded': 'rachel', 'home-small-boots': 'rachel',
   'the-banner': 'asaf', 'their-banner': 'yevgeny', 'the-end': 'yevgeny', 'stand-through-it': 'yosef',
   'the-room': 'neighbour', 'the-vote': 'neighbour', 'the-bucket': 'crowd-inbal', 'drive-own-car': 'uli',
   // every named person asks something of his own world (owner: "none left without missions")
   'life-the-song': 'yonatan', 'f26-one-evening': 'neta-katamin', 'civic-their-money': 'michal', 'stp-next-hands': 'michal',
-  'm21-alexs-shift': 'adam', 'life-tuesday': 'tamar', 'badge-duty': 'crowd-inbal', 'the-arts-page': 'amit',
-  'm22-dads-pace': 'dad', 'train-last-sub': 'coach', 'kit-dry-top': 'coach', 'kit-practice-shirt': 'coach', 'arc-d-lost-child': 'neighbour',
+  'm21-alexs-shift': 'adam', 'badge-duty': 'crowd-inbal', 'the-arts-page': 'amit',
+  'm22-dads-pace': 'dad', 'train-last-sub': 'coach', 'kit-dry-top': 'coach', 'kit-practice-shirt': 'coach',
   // the band's drummer counts the kids in; the old-verse singer asks who is left of the people
   'coach-rotate': 'gur-katamin', 'r-dist-s4': 'crowd-noam',
   // the screenplay's own: the mate's three passes on the dust pitch (the coach then asks the last defensive job)
@@ -110,25 +116,19 @@ const PIN: Readonly<Record<string, string>> = {
   // stall in 1993, Ofir (the mate) asks for the 1999 minibus, Kobi (Dad) for the crowd of 13 May and the Double's gate
   'hta-cup-stall': 'efi', 'hta-sixteen-years': 'mate', 'hta-four-days': 'dad', 'hta-the-double': 'dad',
   // the story overhaul (22.12.2026) rewrote words, not people: whoever asked before still asks
-  'fen-agreed-ring': 'veteran', 'par-chalk': 'rachel', 'par-when-to-cheer': 'rachel', 'zri-six-marks': 'crowd-inbal',
-  'street-two-homes': 'neighbour',
+  'fen-agreed-ring': 'veteran',
   // the trial of the script (24.12.2026): the shift's own man, the one bench he taps, the results nobody else keeps, the kitchen calendar
   'train-debut': 'mate', 'md20-bench': 'coach', 'gang-results': 'amit', 'loyal-waited': 'kiosk', 'home-the-seat': 'barry',
   'm12-paycheck': 'kiosk', 'home-a-sentence': 'keren', 'home-two-keys': 'keren', 'street-two-witnesses': 'keren', 'm13-one-chair': 'keren', 'm17-two-circles': 'rachel',
   // and who asks beside them stays who asked: a pin never moves another mission's person (one exception, 25.12.2026:
   // `gang-after-loss` is Keren's, the one who starts the tune, and no longer the neighbour's)
-  'away-other-table': 'fan-azoulay', 'bio-crew': 'crowd-dudu', 'bio-maker': 'crowd-dudu', 'bus-envelope': 'asaf', 'gang-after-loss': 'keren', 'home-red-wall': 'crowd-dudu', 'home-return-shift': 'metuki', 'home-two-bars': 'asaf', 'intl-names': 'uli', 'kit-close-the-bag': 'amit', 'local-par': 'crowd-shani', 'm02-left-foot': 'mate', 'm18-loupe': 'dor', 'm23-eye-level': 'mate', 'md05-kickoff': 'rachel', 'md15-last-stretch': 'barry', 'par-wall': 'kiosk', 'r-abroad-s1': 'metuki', 'r-dist-s2': 'lina', 'r-owner-s1': 'freddy', 'r-owner-s2': 'crowd-inbal', 'r-ter-s5': 'uli', 'return-empty-corner': 'alex', 'ul04-shove': 'crowd-limor', 'ul05-banner': 'melamed', 'agent-last-chair': 'alex', 'kit-bag': 'kiosk', 'pay-back': 'kiosk', 'curator-hanger': 'crowd-erez', 'move-up-across': 'yaron', 'raj-wall': 'mate', 'sponsor-patch': 'nico', 'kiosk-reserved': 'fan-azoulay', 'hpt-wall': 'kiosk', 'md02-green': 'rachel', 'street-the-name': 'kiosk', 'r-abroad-s4': 'dad',
+  'away-other-table': 'fan-azoulay', 'bio-crew': 'crowd-dudu', 'bio-maker': 'crowd-dudu', 'bus-envelope': 'asaf', 'gang-after-loss': 'keren', 'home-red-wall': 'crowd-dudu', 'home-two-bars': 'asaf', 'intl-names': 'uli', 'kit-close-the-bag': 'amit', 'local-par': 'crowd-shani', 'm02-left-foot': 'mate', 'm23-eye-level': 'mate', 'md15-last-stretch': 'barry', 'r-dist-s2': 'lina', 'r-owner-s1': 'freddy', 'r-owner-s2': 'crowd-inbal', 'r-ter-s5': 'uli', 'ul04-shove': 'crowd-limor', 'ul05-banner': 'melamed', 'agent-last-chair': 'alex', 'kit-bag': 'kiosk', 'pay-back': 'kiosk', 'curator-hanger': 'crowd-erez', 'move-up-across': 'yaron', 'raj-wall': 'mate', 'sponsor-patch': 'nico', 'r-abroad-s4': 'dad',
   // the roof (24.12.2026): the neighbour with the ladder; the three whose load it moved keep who they had
-  'hta-the-roof': 'neighbour', 'pao-the-roof': 'neighbour', 'ul06-gate': 'rachel',
-  'r-create-s1': 'rachel', 'pao-the-chair': 'neighbour',
-  'aek-six-results': 'amit', 'aek-leaves-early': 'crowd-aliza', 'aek-return-it': 'veteran', 'ata-first-page': 'amit', 'fanzine-proof': 'amit', 'fen-side-a':
-  'crowd-shani', 'hpt-but-we-won': 'usher', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'crowd-aliza', 'oly-unfold':
-  'crowd-maya', 'pao-call-me': 'roma', 'pao-first-look': 'crowd-inbal', 'par-after-the-lead': 'rachel', 'r-comm-s1': 'crowd-inbal',
-  'raj-empty-bench': 'rachel', 'raj-stamp': 'rachel', 'stp-backwards': 'amit', 'zri-two-witnesses': 'crowd-shani',
+  'aek-six-results': 'amit', 'fanzine-proof': 'amit', 'hpt-rotterdam': 'barry', 'liaison-explain': 'metuki', 'md18-way-out': 'crowd-aliza', 'oly-unfold':
+  'crowd-maya', 'pao-call-me': 'roma', 'r-comm-s1': 'crowd-inbal', 'stp-backwards': 'amit', 'zri-two-witnesses': 'crowd-shani',
   // the court's story ruling (25.12.2026): nobody asks for what is not his, and a man who has gone away hands out no work
-  'coach-cones': 'yosef', 'coach-step-back': 'yosef', 'r-story-s4': 'yevgeny', 'kit-wear-it': 'rachel', 'par-empty-side': 'veteran', 'ata-third-drawing': 'amit', 'doc-screening': 'crowd-shani', 'md17-photo': 'amit',
-  // who asks stays who asked when the games were matched to the lines (24.12.2026): a way's game never moves its person
-  'm04-last-square': 'veteran', 'curator-opening': 'crowd-erez', 'aek-wall': 'kiosk', 'r-ter-s4': 'crowd-erez', 'away-exits': 'lina', 'display-wrong-end': 'crowd-dudu', 'm20-barrys-step': 'dad', 'r-owner-s3': 'crowd-inbal', 'r-reg-s4': 'yosef', 'r-way-s4': 'uli', 'return-quiet': 'yevgeny', 'scout-bad-day': 'soko', 'street-five-marks': 'amit', 'm09-wind': 'crowd-dudu', 'r-abroad-s2': 'roma', 'r-way-s2': 'metuki', 'radio-late-sub': 'crowd-inbal', 'cup-school-bag': 'amit', 'md03-warmup': 'coach', 'md16-whistle': 'keren', 'r-abroad-s3': 'freddy', 'street-shutters': 'coach',
+  'coach-cones': 'yosef', 'coach-step-back': 'yosef', 'r-story-s4': 'yevgeny', 'kit-wear-it': 'rachel', 'ata-third-drawing': 'amit', 'doc-screening': 'crowd-shani', 'md17-photo': 'amit',
+  // who asks stays who asked when the games were matched to the lines (24.12.2026): a way's game never moves its person 'curator-opening': 'crowd-erez', 'r-owner-s3': 'crowd-inbal', 'r-abroad-s2': 'roma',
 }
 
 const words = (m: Mission): string => [m.id.replace(/-/g, ' '), STORY_WORDS[`story.m.${m.id}.title`], STORY_WORDS[`story.m.${m.id}.offer`], STORY_WORDS[`story.m.${m.id}.c`],

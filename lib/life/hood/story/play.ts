@@ -21,7 +21,7 @@ import type {ArchiveRef} from '@/lib/life/universal/types'
 import {acceptJob, offerJobs, type HoodRun} from '../run'
 import type {TalkChoice, TalkNode, TalkScript} from '../talk'
 import type {HoodJob, PersonId} from '../types'
-import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, walkAway, waits} from './director'
+import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, visitNow, walkAway, waits} from './director'
 import {cityStory} from '../district/direction'
 import {routeTo} from '../district'
 import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
@@ -37,6 +37,7 @@ import type {Mission, Offer, StoryEvent, StoryState} from './types'
 import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
 import {registerAskSource} from './drama/ask'
+import {byOf, giverHere, giverKeys, STREET_GIVERS} from './givers'
 
 /** the way-finder of a level, built once (`way.ts`) */
 const WAYS = new WeakMap<object, Way>()
@@ -141,11 +142,44 @@ export function syncOffers(run: HoodRun, sl: StoryLevel, play: StoryPlay): Offer
   return offers
 }
 
-/** the mission in focus: the open one, else the first offered */
+/** the mission in focus: the open one, else whoever comes over with theirs before the next chapter (director.ts → visitNow), else the first offered */
 export function focusOf(play: StoryPlay): Mission | null {
   if (play.plan) return missionById(play.plan.split('/')[0]!)
-  return nextMissions(play.state)[0]?.mission ?? null
+  return visitNow(play.state) ?? nextMissions(play.state)[0]?.mission ?? null
 }
+
+/* ───────────── they come themselves (rule life-they-come-themselves) ───────────── */
+/** is there a body of that name in this street today (district/comes.ts → canCome) */
+export type HereNow = (who: string) => boolean
+
+/**
+ * Who brings him what is in front of him: the person the mission belongs to (givers.ts → byOf), when he is there in his own
+ * years and has a body in this street; else the street body that carries it. Asaf's wall is asked by Asaf, not by his
+ * mate for him. What belongs to the street's four stays theirs: a big night's word, its table and its errands, the week's work.
+ */
+export function bringerOf(play: StoryPlay, here: HereNow, m: Mission | null = focusOf(play)): string | null {
+  if (!m) return null
+  const who = byOf(m), s = play.state
+  if (play.plan || who === m.giver || m.prep || m.kind === 'standing' || !giverHere(who, s.age) || !here(who)) return m.giver
+  return heistBeat(s, ahead(s), m.giver) ? m.giver : who
+}
+
+/** what he says when he stands in front of him: his own offer and its ways, and his own line if he is put off */
+export function bringTalk(play: StoryPlay, m: Mission, by: string): TalkScript {
+  const cast = !(STREET_GIVERS as readonly string[]).includes(by), said = cast ? {speaker: by} : {}
+  // (a cast book person has no street id: `cast` says whose body the lens and the lips follow)
+  const who = (cast ? m.giver : by) as PersonId, k = `story.m.${m.id}`, start = `m:${m.id}`
+  const ways: TalkChoice[] = m.approaches.filter(a => nextMissions(play.state).find(o => o.mission.id === m.id)?.approaches.some(x => x.id === a.id))
+    .map(a => ({key: remembered(play.state, `${k}.a.${a.id}`), to: null, effect: `story:accept:${m.id}:${a.id}` as const}))
+  const quiet: TalkChoice[] = m.quiet ? [{key: `${k}.skip`, to: null, effect: `story:skip:${m.id}`}] : []
+  return {who, start, ...(cast ? {cast: by} : {}), nodes: {
+    [start]: {id: start, who, ...said, line: remembered(play.state, `${k}.offer`), choices: [...ways, ...quiet, LATER]},
+    later: {id: 'later', who, ...said, line: giverKeys(by).voice, next: null},
+  }}
+}
+
+/** the street body is walked up to while somebody else has the thing for him: he says who is on the way, and does not say it for them */
+export const sentTalk = (who: PersonId): TalkScript => single(who, 'story.talk.sent')
 
 /* ───────────── the talks ───────────── */
 
@@ -168,8 +202,8 @@ export const holdAfter = (act: {k: string} | null | undefined, hold: string | nu
  * the approaches (two always open) and "Not now"; more than one offer: a short menu first. Dad also lets him call it a day
  * while the chapter waits for matchday. During a mission its giver can be told to leave it for now. Every talk can be left.
  */
-export function storyTalk(play: StoryPlay, who: PersonId): TalkScript {
-  const base = storyTalkPlain(play, who)
+export function storyTalk(play: StoryPlay, who: PersonId, here: HereNow = () => false): TalkScript {
+  const base = storyTalkPlain(play, who, here)
   // the table is sat at and the night is ahead: at home, the table person says it in one line, and the table opens (TableCard)
   const night = play.plan ? null : tableOpenFor(play.state, ahead(play.state))
   if (!night || who !== tableWho(missionById(night)?.age ?? play.state.age) || base.nodes[base.start]?.line === 'story.heist.table') return base
@@ -196,7 +230,7 @@ export function reminderKey(s: Pick<StoryState, 'flags' | 'keeps'>, id: string):
   return words <= 2 && ask.startsWith('“') ? remembered(s, offer) : again
 }
 
-function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
+function storyTalkPlain(play: StoryPlay, who: PersonId, here: HereNow): TalkScript {
   const later: TalkNode = {id: 'later', who, line: 'story.talk.later.line', next: null}
   // a big night ahead (heist.ts): the word in the street first, then the kitchen table's three questions
   const hb = play.plan ? null : heistBeat(play.state, ahead(play.state), who)
@@ -211,7 +245,10 @@ function storyTalkPlain(play: StoryPlay, who: PersonId): TalkScript {
   }
   // a big night's errands are offered from the kitchen table only (TableCard), never mixed into a person's other offers;
   // its lead (the step the night waits for) is the table person's own offer too, so the night is never only behind a card
-  const mine = nextMissions(play.state).filter(o => o.mission.giver === who && (!o.mission.prep || isMonday(o.mission) || isLead(o.mission)))
+  // (what belongs to somebody who is here today is theirs to ask: they come with it themselves, `bringerOf`)
+  const offers = nextMissions(play.state).filter(o => !o.mission.prep || isMonday(o.mission) || isLead(o.mission))
+  const mine = offers.filter(o => bringerOf(play, here, o.mission) === who)
+  if (!mine.length && !(who === 'dad' && waits(play.state) > 0) && offers[0]?.mission.giver === who) return sentTalk(who)
   const nodes: Record<string, TalkNode> = {later}
   for (const o of mine) {
     const k = `story.m.${o.mission.id}`
@@ -459,10 +496,10 @@ export function carried(run: HoodRun, sl: StoryLevel, play: StoryPlay): {kind: P
 }
 
 /** the givers to mark: the focus (the main mission when there is one) and the optional ones */
-export function giversOf(play: StoryPlay): {main: PersonId | null; side: PersonId[]} {
+export function giversOf(play: StoryPlay, here: HereNow = () => false): {main: string | null; side: string[]} {
   if (play.plan) return {main: null, side: []}
-  const offers = nextMissions(play.state), main = offers[0]?.mission.giver ?? null
-  return {main, side: [...new Set(offers.slice(1).map(o => o.mission.giver))].filter(g => g !== main)}
+  const f = focusOf(play), by = (m: Mission) => bringerOf(play, here, m) ?? m.giver, main = f ? by(f) : null
+  return {main, side: [...new Set(nextMissions(play.state).filter(o => o.mission.id !== f?.id).map(o => by(o.mission)))].filter(g => g !== main)}
 }
 
 /* ───────────── the test's player ───────────── */
