@@ -38,7 +38,8 @@ describe('LIFE · to two, on the court (lib/life/hood/courtGame.ts, acts3d/moves
   it('a drawn ball straight at the boy in the way is his', () => {
     const s = movesStart({act: COURT_ACT as never, seed: 5, level: 1, v: 'two'}); while (s.phase !== 'give') movesStep(s, 1 / 60)
     const b = s.boys[0]!; s.draw = {path: [{u: b.u, y: 0.11, v: b.v}, {u: b.u, y: 0.11, v: b.v + 1.5}], t: 0, moved: true}; movesInput(s, {k: 'up', p: {x: -9, y: -9}, t: 1})
-    let n = 0; while (s.phase !== 'after' && n++ < 600) movesStep(s, 1 / 60)
+    const phase = (): string => s.phase
+    let n = 0; while (phase() !== 'after' && n++ < 600) movesStep(s, 1 / 60)
     expect(s.how).toBe('cut'); expect(s.two!.run).toBe(0)
   })
   it('the yard of the story is as it was: five moves, no score against him, its own flags', () => {
