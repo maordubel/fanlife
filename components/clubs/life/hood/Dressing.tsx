@@ -35,7 +35,7 @@ export function Dressing({w, photo, rails, money, sale = false, trying = null, s
   const how = !seen ? '' : seen.has ? w(seen.on ? 'hood.wear.on' : 'hood.wear.yours') : seen.won ? w('hood.wear.won', {title: w(`story.m.${seen.won}.title`)}) : sale ? w('hood.wear.try') : w('hood.wear.store', {n: String(seen.price ?? 0)})
   return (
     <section className={d.room} aria-label={w('hood.wear.title')} data-life="hood-dressing" data-sale={sale || undefined}>
-      <figure className={d.glass}>
+      <figure className={d.glass} data-guide="glass">
         {photo ? <img key={photo.length} src={photo} alt={w('hood.bag.portrait')} /> : <span aria-hidden="true" />}
         {onMix && <button type="button" className={d.mix + ' min-h-tap'} aria-label={w('hood.wear.mix')} title={w('hood.wear.mix')} data-life="hood-wear-mix" onClick={() => { setLook(null); onMix() }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21m0 0-3-3m3 3-3 3M3 17h3.500c1.700 0 2.900-1.100 3.900-2.700M13.600 9.700C14.600 8.100 15.800 7 17.500 7H21m0 0-3-3m3 3-3 3" /></svg><span>{w('hood.wear.mix')}</span></button>}
       </figure>

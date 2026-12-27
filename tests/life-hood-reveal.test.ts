@@ -139,7 +139,7 @@ describe('the first match follows the screenplay', () => {
     expect(worldShows(newLife(), {wearing: true, cards: 0}).hero.scarf).toBe(false)
   })
 
-  it('the scarf comes with its chapter, and no film of it plays', () => {
-    expect(revealById('scarf').mission).toBe('first-noise'); expect(filmAfter('first-noise')).toBeNull(); expect(filmLive('the-scarf')).toBe(false)
+  it('the scarf comes with its chapter, and the one scene of it is the live one (life-first-times)', () => {
+    expect(revealById('scarf').mission).toBe('first-noise'); expect(filmAfter('first-noise')).toBeNull(); expect(filmLive('got-scarf')).toBe(true)
   })
 })

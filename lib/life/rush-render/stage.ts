@@ -150,7 +150,7 @@ export type View = {/** a close-up is opening over the street: the lens goes int
   talk?: {who: string; key: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; /** whose face the line asks for, which beat it is, and the line that hits (hood/speech/view.ts) */ want?: Face | null; at?: string; hit?: string | null; /** his own lips, when the line is his */ mine?: number; /** what his hands do with his line */ hands?: Gesture | null; /** a cry: the lens is knocked once each time this changes */ punch?: string | null; /** a thing passing from hand to hand on this beat (hood/speech/handover.ts) */ pass?: (Handover & {at: string}) | null} | null
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null; /** the person who has the next thing for him, when nothing is open (guide.ts): a softer light over them */ giver?: {x: number; z: number} | null
   /** what is tattooed on him (hood/ink.ts) */ ink?: HoodInk | null
-  /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `film.ts → first-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
+  /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `hood/firsts.ts → got-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** what is printed on a packet of stickers, and the face of the one he takes out of his first (hood/firsts.ts) */ got?: {name: string; card: string | null} | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
     /** the thing a match scene has him hold up (the scarf, a flag, the card), raised now or at our goal (rush-render/held.ts) */ hold?: Held | null
@@ -274,6 +274,8 @@ const allowed = (list: readonly string[], skin: VoxelSkin, fallback = '#7a7f89')
 
 /* ───────────── canvas textures ───────────── */
 
+/** the films that are played live in the street, lit like a conversation (hood/triumph.ts, hood/firsts.ts) */
+const LIVE_LIT = /^(won|got)-/
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, repeat?: [number, number]): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!, w, h)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
@@ -1706,6 +1708,22 @@ export function createStage(o: {/** the whole street is too much for this comput
   let pairK = 0, talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
   // a thing that passes from hand to hand while they talk (handThing.ts)
   const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, handPass = createHandPass({scene, keep, club: clubThing}), shown = createShown({scene, keep, club: clubThing}), hpN = new THREE.Vector3()
+  // the light of a first time (hood/firsts.ts → glow): soft behind him, never yellow, and specks that rise through it
+  const AURA_MOTES = 26; let aura: {halo: THREE.Sprite; motes: THREE.Points; at: Float32Array; t: number; now: number} | null = null
+  const auraAt = (g: number, x: number, y: number, z: number, tall: number, dt: number, live: boolean): void => { if (!aura && g <= 0) return
+    if (!aura) { const tint = new THREE.Color(clubThing.a).lerp(new THREE.Color('#ffffff'), 0.62), at = new Float32Array(AURA_MOTES * 3), geo = keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(at, 3))
+      const halo = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: tint, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false}))), motes = new THREE.Points(geo, keep(new THREE.PointsMaterial({map: glowTex, color: '#ffffff', size: 0.05, transparent: true, depthWrite: false, opacity: 0, fog: false})))
+      motes.frustumCulled = false; dayFix(halo); dayFix(motes); scene.add(halo, motes); aura = {halo, motes, at, t: 0, now: 0} }
+    const A = aura; A.now += (g - A.now) * Math.min(1, dt * 5); if (!live) A.now = 0; A.t += dt; const on = A.now > 0.01; A.halo.visible = A.motes.visible = on; if (!on) return
+    // behind him, from the lens: his outline stands in it
+    tmp.set(x - cam.position.x, 0, z - cam.position.z).normalize(); A.halo.position.set(x + tmp.x * 0.55, y + tall * 0.74, z + tmp.z * 0.55); A.halo.scale.setScalar(tall * (1.38 + 0.08 * Math.sin(A.t * 1.7))); A.halo.material.opacity = 0.5 * A.now
+    for (let i = 0; i < AURA_MOTES; i++) { const a = (i * 0.618 + A.t * (0.1 + (i % 5) * 0.022)) % 1, w = i * 2.399, r = 0.26 + ((i * 0.414) % 1) * 0.42; A.at[i * 3] = x + Math.cos(w + A.t * 0.25) * r + tmp.x * 0.1; A.at[i * 3 + 1] = y + tall * (0.2 + a * 1.05); A.at[i * 3 + 2] = z + Math.sin(w + A.t * 0.25) * r + tmp.z * 0.1 }
+    (A.motes.geometry.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true; (A.motes.material as THREE.PointsMaterial).opacity = 0.85 * A.now }
+  /** the face of the sticker he takes out, once it has come */
+  let gotSrc = '', gotTex: THREE.Texture | null = null
+  const gotFace = (src: string | null | undefined): THREE.Texture | null => { if (!src) return null; if (src !== gotSrc) { gotSrc = src; gotTex = null; const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'
+    im.onload = () => { if (gone || gotSrc !== src) return; const cv = document.createElement('canvas'); cv.width = 300; cv.height = 400; const g = cv.getContext('2d'); if (!g) return; const k = Math.max(300 / (im.naturalWidth || 300), 400 / (im.naturalHeight || 400)), w = (im.naturalWidth || 300) * k, h = (im.naturalHeight || 400) * k; g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 300, 400); g.drawImage(im, (300 - w) / 2, (400 - h) / 2, w, h); gotTex = keep(new THREE.CanvasTexture(cv)); gotTex.colorSpace = THREE.SRGBColorSpace }
+    im.src = src } return gotTex }
   let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null, ambNow: AmbState | null = null
   const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3(), up3 = new THREE.Vector3(0, 1, 0)
   function visibleBlocker(node: THREE.Object3D) {
@@ -2272,7 +2290,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     { const cb = view.hood?.courtBall ?? null
       if (cb && !courtBall) { courtBall = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#f1eee6', {roughness: 0.55}))); courtBall.castShadow = true; scene.add(courtBall) }
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
-    { wearHim(view.hood, !!af?.plain, film?.id === 'first-shirt' && film.shot < 2)
+    { wearHim(view.hood, !!af?.plain, film?.shirtOn === false)
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
       // (the kit is an SVG with no size of its own: it is drawn onto a canvas first, a picture a texture can always take)
       if (src && src !== kitSrc) { kitSrc = src; const im = new Image(); im.decoding = 'async'
@@ -2535,7 +2553,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
       // a live scene (triumph.ts) is lit like a conversation: a soft key from the lens's side, so faces in a street's shade are never grey
-      { const live = film.id.startsWith('won-'), dk = day ? day.dark : night; talkLight.intensity = live ? (dk ? 6.5 : 5) : 0; rimLight.intensity = live ? (dk ? 6 : 2) : 0
+      { const live = LIVE_LIT.test(film.id), dk = day ? day.dark : night; talkLight.intensity = live ? (dk ? 6.5 : 5) * (1 + 0.3 * (film.glow ?? 0)) : 0; rimLight.intensity = live ? (dk ? 6 : 2) + 5 * (film.glow ?? 0) : 0
         if (live) { const hy = hero.position.y + (child ? 1.5 : 1.95); talkLight.position.set(film.hero.x, hy, film.hero.z).lerp(tmp.set(camPos.x, hy, camPos.z), 0.42); talkLight.distance = 7
           rimLight.position.set(film.hero.x - (camPos.x - film.hero.x) * 0.42, hy + 0.2, film.hero.z - (camPos.z - film.hero.z) * 0.42) } }
       // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)
@@ -3056,7 +3074,8 @@ export function createStage(o: {/** the whole street is too much for this comput
     else cam.updateProjectionMatrix()
     matchToday = !!view.hood?.matchday
     if (outfits && !film && (wearAt += dtReal) > 0.4) { wearAt = 0; cam.getWorldDirection(viewDir); outfits.tick(f => { const x = f.position.x - cam.position.x, z = f.position.z - cam.position.z, d = Math.hypot(x, z); return !f.visible || d > 60 || d > 3 && (x * viewDir.x + z * viewDir.z) / d < 0.2 }) }
-    shown.place(film?.thing ?? null, (d, at) => humanGrip(hero, d, at, hpN), cam.position)
+    { const th = film?.thing ?? null, by = th?.of === 'other' ? named.get(film!.cast[0]?.who ?? '') ?? hero : hero
+      shown.place(th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
     { const who = vt ? hoodDress?.figure(vt.who) : null; handPass.place((w, s, at) => humanGrip(w === 'hero' ? hero : who, s, at, hpN), (w, at) => !!humanPoint(w === 'hero' ? hero : who, 'eyes', at), cam.position) }
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn

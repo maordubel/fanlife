@@ -79,7 +79,7 @@ export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false
             ))}
           </nav>
         )}
-        <article ref={sheet} className={sc.album} data-whole={full} key={`${page.year ?? 'all'}-${at}`}
+        <article ref={sheet} data-guide="page" className={sc.album} data-whole={full} key={`${page.year ?? 'all'}-${at}`}
           onPointerDown={e => { swipe.current = e.clientX }} onPointerUp={e => { const x = swipe.current; swipe.current = null; if (x !== null && Math.abs(e.clientX - x) > 50) turn(e.clientX < x ? 1 : -1) }} onPointerCancel={() => { swipe.current = null }}>
           <i className={sc.grain} aria-hidden="true" />
           <header className={sc.albHead}>

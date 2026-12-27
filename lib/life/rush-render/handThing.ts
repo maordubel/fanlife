@@ -7,7 +7,8 @@
  */
 import * as THREE from 'three'
 import {HAND, handNow, type Handover, type HandNow, type HandThing} from '@/lib/life/hood/speech/handover'
-import {clothPrint, newsprint, paintedParts} from './human/print'
+import type {FilmThing} from '@/lib/life/hood/triumph'
+import {clothPrint, newsprint, packetPrint, paintedParts} from './human/print'
 
 type G = THREE.BufferGeometry
 type Form = {geo: () => G; map?: 'news'; /** half of its length along the arm, metres: each hand has an end of it */ half: number; /** held in both hands once it is his, and read */ both?: boolean; rough?: number}
@@ -142,7 +143,19 @@ const cloth = (k: 'loot' | 'banner' | 'flag' | 'scarf', c: {a: string; b: string
     // it hangs between two hands: a belly in the middle, folds from each hand
     P.setY(i, P.getY(i) - Math.sin(Math.PI * x) * 0.05 * (1 - y * 0.4)); P.setZ(i, Math.sin(x * 17 + y * 2) * 0.014 * (0.3 + y) + Math.sin(x * 7 - y * 3) * 0.016 * y) }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); if (g !== flat) flat.dispose(); g.computeVertexNormals(); return {geo: g, w, h} }
-export type ShownThing = {/** what he has in his hands in this picture; after he is posed, the thing goes into the palms as they are */ place(thing: {id: HandThing | 'loot' | 'banner'; up: number} | null, palm: (side: 'l' | 'r', at: THREE.Vector3) => boolean, eye: THREE.Vector3): void}
+/** the season's real shirt, hung by its shoulders: the sleeves fall, the front has a body behind it */
+const kitCloth = (): G => { const g = new THREE.PlaneGeometry(1, 1.12, 18, 16).translate(0, -0.4, 0), P = g.getAttribute('position') as THREE.BufferAttribute
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, 0.1 * Math.cos(Math.PI * Math.min(1, Math.abs(x) * 1.7) / 2) - 0.05 + Math.sin(x * 15 + y * 4) * 0.012 * (0.4 - y)); P.setY(i, y - Math.max(0, Math.abs(x) - 0.3) * 0.35) }
+  g.computeVertexNormals(); return g }
+/** a paper packet, small: its torn top is a second piece */
+const PK = {w: 0.105, h: 0.14, top: 0.022}
+const packetPiece = (top: boolean): G => { const h = top ? PK.top : PK.h - PK.top, g = new THREE.BoxGeometry(PK.w, h, top ? 0.004 : 0.009, 14, 1, 1), P = g.getAttribute('position') as THREE.BufferAttribute, U = g.getAttribute('uv') as THREE.BufferAttribute
+  for (let i = 0; i < P.count; i++) { const y0 = top ? PK.h / 2 - PK.top + (P.getY(i) + h / 2) : -PK.h / 2 + (P.getY(i) + h / 2); U.setXY(i, P.getZ(i) < 0 ? 0.5 - P.getX(i) / PK.w : 0.5 + P.getX(i) / PK.w, 0.5 + y0 / PK.h)
+    // (torn paper: the edge between the two is ragged)
+    if (top ? P.getY(i) < 0 : P.getY(i) > 0) P.setY(i, P.getY(i) + (((i * 7919) % 13) / 13 - 0.5) * 0.007) }
+  g.computeVertexNormals(); return g }
+export type ShownPic = {/** the shirt of the season, drawn */ kit?: THREE.Texture | null; /** what is printed on a packet */ name?: string; /** the face of the first sticker */ card?: THREE.Texture | null}
+export type ShownThing = {/** what he has in his hands in this picture; after he is posed, the thing goes into the palms as they are */ place(thing: FilmThing | null, palm: (side: 'l' | 'r', at: THREE.Vector3) => boolean, eye: THREE.Vector3, pic?: ShownPic, /** his height, metres */ tall?: number): void}
 /** what he shows them after it worked (hood/triumph.ts) */
 export function createShown(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): ShownThing {
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
@@ -151,9 +164,34 @@ export function createShown(o: {scene: THREE.Scene; keep: <T extends {dispose():
       const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(id === 'loot' || id === 'banner' ? {map: o.keep(clothPrint(id, o.club)), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
-  return {place(thing, palm, eye) {
+  // the shirt, and the packet with the card in it: made when a film asks for them
+  let kit: THREE.Mesh | null = null, pk: {body: THREE.Mesh; top: THREE.Mesh; card: THREE.Mesh} | null = null
+  const c = new THREE.Vector3(), basis = (m: THREE.Mesh, face: THREE.Vector3, lean = 0) => { z.copy(face).normalize(); x.crossVectors(y.set(0, 1, 0), z).normalize(); y.crossVectors(z, x); m.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); if (lean) m.rotateX(lean) }
+  const mesh = (g: G, m: THREE.Material) => { const o1 = new THREE.Mesh(o.keep(g), o.keep(m)); o1.castShadow = true; o1.visible = false; o.scene.add(o1); return o1 }
+  const packet = (pic: ShownPic) => { if (!pk) { const print = o.keep(packetPrint(o.club, pic.name ?? '')), mat = new THREE.MeshStandardMaterial({map: print, roughness: 0.55}); pk = {body: mesh(packetPiece(false), mat), top: mesh(packetPiece(true), mat), card: mesh(new THREE.BoxGeometry(0.086, 0.115, 0.0016), new THREE.MeshStandardMaterial({color: '#f6f1e4', roughness: 0.4}))} }
+    const cm = pk.card.material as THREE.MeshStandardMaterial; if (pic.card && cm.map !== pic.card) { cm.map = pic.card; cm.color.set('#ffffff'); cm.needsUpdate = true }
+    return pk }
+  return {place(thing, palm, eye, pic = {}, tall = 1.76) {
     for (const [k, q] of made) if (k !== thing?.id) q.m.visible = false
+    if (kit && thing?.id !== 'kit') kit.visible = false
+    if (pk && thing?.id !== 'packet') pk.body.visible = pk.top.visible = pk.card.visible = false
     if (!thing) return
+    if (thing.id === 'kit') { if (!pic.kit) { if (kit) kit.visible = false; return }
+      kit ??= mesh(kitCloth(), new THREE.MeshStandardMaterial({roughness: 0.95, side: THREE.DoubleSide, alphaTest: 0.35})); const km = kit.material as THREE.MeshStandardMaterial; if (km.map !== pic.kit) { km.map = pic.kit; km.needsUpdate = true }
+      kit.visible = palm('r', a) && palm('l', b); if (!kit.visible) return
+      x.subVectors(b, a).normalize(); z.crossVectors(x, y.set(0, 1, 0)).normalize(); if (z.x * (eye.x - a.x) + z.z * (eye.z - a.z) < 0) { z.negate(); x.negate() } y.crossVectors(z, x)
+      kit.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); kit.position.addVectors(a, b).multiplyScalar(0.5).addScaledVector(z, 0.02); kit.scale.setScalar(0.4 * tall); return }
+    if (thing.id === 'packet') { const p = packet(pic), torn = Math.min(1, thing.up), out = thing.card ?? 0; p.body.visible = true; p.top.visible = torn < 1 || out < 0.35; /* (it is in there from the first picture, too small to see: what a card is painted with is ready when his hand comes out) */ p.card.visible = true; p.card.scale.setScalar(out > 0.02 ? 1 : 0.01)
+      if (thing.at) { p.body.position.set(thing.at.x, thing.at.y, thing.at.z); z.set(eye.x - thing.at.x, 0, eye.z - thing.at.z).normalize(); x.set(0, 1, 0).addScaledVector(z, 0.24); basis(p.body, c.copy(x)); p.body.rotateZ(0.35); p.top.quaternion.copy(p.body.quaternion); p.top.position.copy(p.body.position).add(c.set(0, PK.h / 2, 0).applyQuaternion(p.body.quaternion)); p.top.visible = true; p.card.position.copy(p.body.position); return }
+      const okR = palm('r', a), whole = torn <= 0 && out <= 0, okL = !whole && palm('l', b)
+      const hold = whole ? a : b; if (whole ? !okR : !okL) { p.body.visible = p.top.visible = p.card.visible = false; return }
+      c.subVectors(eye, hold); basis(p.body, c); p.body.position.copy(hold).addScaledVector(z, 0.022).addScaledVector(y, whole ? 0.02 : 0.035)
+      p.top.quaternion.copy(p.body.quaternion); p.top.position.copy(p.body.position).addScaledVector(y, PK.h / 2)
+      if (torn > 0 && okR) { // it comes away from one end to the other, in the hand that pulls it
+        x.setFromMatrixColumn(M.makeRotationFromQuaternion(p.body.quaternion), 0); c.copy(a).addScaledVector(z, 0.02); p.top.position.lerp(c, torn * torn); p.top.rotateZ(-0.9 * torn); if (out > 0) p.top.position.y -= out * 0.5 }
+      if (out <= 0.02) p.card.position.copy(p.body.position)
+      else { c.subVectors(eye, a); basis(p.card, c); c.copy(p.body.position); p.card.position.copy(a).addScaledVector(z, 0.03).addScaledVector(y, 0.045); p.card.position.lerp(c, 1 - Math.min(1, out * 1.6)) }
+      return }
     const q = get(thing.id), okR = palm('r', a)
     if (q.w) { const okL = palm('l', b); q.m.visible = okR && okL; if (!q.m.visible) return
       // its two top corners are in his two fists: as wide as his arms are apart, and it hangs from them

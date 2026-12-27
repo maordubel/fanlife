@@ -342,7 +342,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-grown-up](life-grown-up.md) · LIFE grows up: Dad teaches the licence then the test (careful passes, bold retakes), Dad's car then his own, three flats from 21 (rent weekly, up and down, out by 25), driving foundation read from the level (lanes by traffic side, lit junctions, the examiner), and the district surveyed like a map build (16.12.2026)
 - [life-smooth-walk](life-smooth-walk.md) · LIFE's walk is smooth: the light count never changes (a hidden light is a dark light), no shader logs in play, the HUD's readback once in 40 frames, the picture drawn between two street steps (16.12.2026)
 - [life-cine](life-cine.md) · withdrawn 27.12.2026: the staged big-night films left the code (see life-films-shown).
-- [life-films-shown](life-films-shown.md) · the only films LIFE plays: the paper films, the opening and the match's three moments; a thing that comes to him is never a film.
+- [life-films-shown](life-films-shown.md) · the only films LIFE plays: the paper films, the opening and the match's three moments; a thing that comes to him for the first time is a live scene (life-first-times).
 - [life-choice-sets-off](life-choice-sets-off.md) · the moment a way is chosen he sets off along it himself; a touch takes him back.
 - [life-desk-card](life-desk-card.md) · a computer draws the street its own card can hold; a weak one gets the light street, sharp.
 - [life-exact-return](life-exact-return.md) · he goes on from exactly where he stopped, written at every step; a new picture quality opens the page anew.
@@ -456,3 +456,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-football-is-the-spine](life-football-is-the-spine.md) — a night he lives runs from the gate to the week after: never alone in the stand, half-time asked, the whistle by how it ended, and everybody talks about it
 - [life-what-is-written-happens](life-what-is-written-happens.md): what a line says happens on the screen: a thing that is given is in a hand, the other hand takes it, and the words only go along with it (`speech/handover.ts`, `rush-render/handThing.ts`)
 - [life-the-win-is-seen](life-the-win-is-seen.md): after a mission that ends well he is seen having it, live, before any card: what he brought in his hands, his friends round him, the last line said there (`triumph.ts`)
+- [life-first-times](life-first-times.md): the first shirt, scarf, packet of stickers and keepsakes are lived as live scenes with a soft aura, then the album or the cupboard is shown once on the real buttons (`firsts.ts`, `guide-first.ts`)

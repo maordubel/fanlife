@@ -132,31 +132,6 @@ describe('LIFE · a matchday chapter ends inside the ground (story/job.ts → en
   })
 })
 
-describe('LIFE · the first shirt is a thing in the picture (film.ts → first-shirt)', () => {
-  it('is held out by the man, then held up against the boy, and is gone from the hands once it is on him', () => {
-    const w: FilmWorld = {hero: {x: 4, z: -10}, who: {x: 5.2, z: -10.6}, toward: {x: 0, z: -60}}
-    let shot = -1; const seen: Record<number, boolean[]> = {}
-    for (let t = 0; t < filmLength('first-shirt'); t += 1 / 20) { const f = filmFrame('first-shirt', t, w, shot); shot = f.shot; (seen[f.shot] ??= []).push(!!f.prop)
-      if (f.prop) { expect(f.prop.kind).toBe('shirt'); expect(f.prop.y).toBeGreaterThan(0.7); expect(f.prop.y).toBeLessThan(1.3)
-        // between the two of them, never behind either
-        const d = Math.hypot(w.who.x - w.hero.x, w.who.z - w.hero.z); expect(Math.hypot(f.prop.x - f.hero.x, f.prop.z - f.hero.z)).toBeLessThan(d + 0.05); expect(Math.hypot(f.prop.x - w.who.x, f.prop.z - w.who.z)).toBeLessThan(d + 0.05) } }
-    expect(seen[0]!.every(Boolean)).toBe(true); expect(seen[1]!.every(Boolean)).toBe(true); expect(seen[2]!.some(Boolean)).toBe(false); expect(seen[3]!.some(Boolean)).toBe(false)
-    expect(filmLength('first-shirt')).toBeLessThan(20)
-  })
-})
-
-describe('LIFE · the scarf is filmed, not said (film.ts → the-scarf)', () => {
-  it('plays after the chapter that gives it, is not round his neck when it starts and is when it ends, and can be lived again from the cupboard', async () => {
-    const {filmAfter} = await import('@/lib/life/hood/film')
-    expect(filmAfter('first-noise')).toBeNull()
-    const w: FilmWorld = {hero: {x: 4, z: -10}, who: {x: 5.2, z: -10.6}, toward: {x: 0, z: -60}}
-    const first = filmFrame('the-scarf', 0.1, w, -1), last = filmFrame('the-scarf', filmLength('the-scarf') - 0.1, w, 2)
-    expect(first.scarf).toBe(false); expect(last.scarf).toBe(true); expect(first.cam.near).toBeLessThan(0.5)
-    expect(filmLength('the-scarf')).toBeGreaterThan(8); expect(filmLength('the-scarf')).toBeLessThan(14)
-    for (const k of ['film.the-scarf.1', 'film.the-scarf.2']) expect(hoodWord(k)).not.toBe(k)
-  })
-})
-
 describe('LIFE · a save loaded mid-match never comes back held (matchday.ts → loadStep)', () => {
   it('puts a done or last-step chapter back AT its last step, the barrier, and keeps the clamp for every other step', () => {
     expect(loadStep(99, 4, 3)).toBe(6)      // the job was done: the step is past the end
