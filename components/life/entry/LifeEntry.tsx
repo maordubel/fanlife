@@ -1,8 +1,10 @@
 'use client'
 /**
- * LIFE · THE ENTRY SCREEN (owner, 19.12.2026). `/life` opens here: a slide of the crests of the clubs whose 3D city is
- * built, the language on the screen, the player's name, Settings, and Continue for a life already saved. Starting hands
- * the choice to the club's game (lib/life/entry.ts) under a loading card that puts him in the story while it opens.
+ * LIFE · THE ENTRY SCREEN (owner, 19.12.2026; remade 27.12.2026: "improve the main screen, before the game opens"). `/life`
+ * opens on the game's own picture, the way to the light (Way.tsx): choosing a crest turns the street's floodlights and
+ * cloth to that club. One question at a time: whose street, then what his father calls him, on the ticket he will wake up
+ * holding. A saved life says who he is and how old, and the picture has grown with him. The same picture then goes dark
+ * and is the game's loading: nothing changes hands. Starting gives the choice to the club's game (lib/life/entry.ts).
  * Words: lib/life/hood/words.ts (`hood.entry.*`, `hood.lore.*`), translated in i18n/<lang>.json. Logical properties only.
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
@@ -10,11 +12,14 @@ import {useRouter} from 'next/navigation'
 import {keepFresh} from '@/lib/life/hood/fresh'
 import {LANGS, clubLang, langDir, type Lang} from '@/lib/life/hood/lang'
 import {chose, highHolds, renew, sessionOf, tabName} from '@/lib/life/hood/spare'
-import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
+import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, NAME_MAX_ENTRY, cleanEntryName as cleanName, peekSave, putEntry, readEntrySettings, writeEntrySettings, type EntryClub, type EntrySettings as HoodSettings, type SavePeek as Saved} from '@/lib/life/entry'
 import {gamePath} from '@/lib/life/lock/pilots'
 import {entryWord} from '@/lib/life/entry-words'
 import {primeSound} from '@/components/clubs/life/soundPrime'
 import {LORE_N, useLore} from './lore'
+import {walkEra} from '@/lib/life/hood/walk'
+import {Way} from './Way'
+import way from '@/components/clubs/life/hood/Walk.module.css'
 import css from './entry.module.css'
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
@@ -35,6 +40,7 @@ export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: st
   const router = useRouter()
   const [sheet, setSheet] = useState<'settings' | 'over' | null>(null)
   const [going, setGoing] = useState<EntryClub | null>(null)
+  const [asking, setAsking] = useState(false), [struck, setStruck] = useState(true)
   const rail = useRef<HTMLDivElement | null>(null)
   const club = clubs[ix] ?? null
   const lang: Lang = settings.lang ?? (club ? clubLang(club.id) : 'en')
@@ -67,8 +73,9 @@ export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: st
   const change = useCallback((next: HoodSettings) => { const s = chose(store.current, settings, next); setSettings(s); writeEntrySettings(store.current, s) }, [settings])
 
   function scrollTo(i: number, behavior: ScrollBehavior = 'smooth') {
-    const el = rail.current?.children[i] as HTMLElement | undefined
-    el?.scrollIntoView({behavior, inline: 'center', block: 'nearest'})
+    // only the rail moves: scrollIntoView also pushed the picture itself off its place
+    const r = rail.current, el = r?.children[i] as HTMLElement | undefined
+    if (r && el) r.scrollTo({left: el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2, behavior})
   }
   const pick = (i: number) => { const n = (i + clubs.length) % clubs.length; setIx(n); scrollTo(n); try { store.current?.setItem(LAST_KEY, clubs[n]!.id) } catch { /* nothing */ } }
   // the slide follows the swipe: the card nearest the middle is the club
@@ -80,97 +87,112 @@ export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: st
     if (best !== ix) { setIx(best); try { store.current?.setItem(LAST_KEY, clubs[best]!.id) } catch { /* nothing */ } }
   }
 
+  // another club: its street goes dark for a breath and its floodlights strike in its own colour
+  const lastClub = useRef<string | null>(null)
+  useEffect(() => {
+    if (!club || lastClub.current === club.id) return
+    const first = lastClub.current === null; lastClub.current = club.id
+    if (first || settings.reduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setStruck(false); const t = window.setTimeout(() => setStruck(true), 180); return () => window.clearTimeout(t)
+  }, [club, settings.reduced])
+  // Escape steps back from the name to the clubs
+  useEffect(() => { if (!asking) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setAsking(false) }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [asking])
+
   const start = (go: 'new' | 'continue') => {
     if (!club || going) return
     putEntry({club: club.id, go, name: go === 'new' ? cleanName(name) || undefined : undefined})
     if (settings.sound) primeSound() // inside the tap: the opening has its music with no further touch
-    setSheet(null); setGoing(club)
+    setSheet(null); setAsking(false); setGoing(club)
     window.setTimeout(() => router.push(gamePath(club.id)), 180)
   }
-  const onNew = () => { if (saved) setSheet('over'); else start('new') }
+  const onNew = () => { if (saved) setSheet('over'); else setAsking(true) }
 
   if (!club) return <main className={css.root}><p className={css.none}>{w('hood.entry.none')}</p></main>
 
+  const step = going ? 'boot' : asking ? 'name' : 'title', many = clubs.length > 1
   return (
-    <main className={css.root} dir={langDir(lang)} lang={lang} style={{'--club': club.primary, '--club-on': club.on} as React.CSSProperties} data-life="entry">
-      <picture className={css.art}>
-        <source media="(min-width: 900px)" srcSet="/life-soon/terrace-1080.webp" />
-        <img src="/life-soon/terrace-540.webp" alt="" width={540} height={960} decoding="async" fetchPriority="high" />
-      </picture>
-      <div className={css.veil} aria-hidden="true" />
+    <main className={css.root} dir={langDir(lang)} data-dir={langDir(lang)} lang={lang} style={{'--club': club.primary, '--club-on': club.on} as React.CSSProperties} data-life="entry">
+      <div className={way.walk} dir={langDir(lang)} data-step={step} data-still={settings.reduced}>
+        <Way era={walkEra(saved?.age)} lit={going || !struck ? 0 : 4} />
+        <span className={way.mark}><img src="/brand/life/life-logo-light-600.webp" alt="LIFE" width={600} height={393} decoding="async" fetchPriority="high" /></span>
 
-      <header className={css.top}>
-        <img className={css.logo} src="/brand/life/life-logo-light-600.webp" alt="LIFE" width={600} height={240} decoding="async" />
-        <button type="button" className={cx(css.gear)} onClick={() => setSheet('settings')} aria-label={w('hood.entry.settings')} data-life="entry-settings">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.3 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)" /></svg>
-        </button>
-      </header>
+        {!going && <header className={css.top}>
+          <button type="button" className={cx(css.gear)} onClick={() => setSheet('settings')} aria-label={w('hood.entry.settings')} data-life="entry-settings">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+          </button>
+        </header>}
 
-      <section className={css.stage} aria-labelledby="entry-pick">
-        <p className={css.kicker}>{w('hood.entry.kicker')}</p>
-        <h1 id="entry-pick" className={css.pick}>{w('hood.entry.pick')}</h1>
-        <div className={css.slider} dir="ltr">
-          {clubs.length > 1 && <button type="button" className={cx(css.arrow)} data-side="prev" onClick={() => pick(ix - 1)} aria-label={w('hood.entry.prev')}><Chevron left /></button>}
-          <div ref={rail} className={css.rail} onScroll={onScroll} role="radiogroup" aria-label={w('hood.entry.pick')}
-            onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(ix + (e.key === 'ArrowRight' ? 1 : -1)) } }}>
-            {clubs.map((c, i) => (
-              <button key={c.id} type="button" role="radio" aria-checked={i === ix} tabIndex={i === ix ? 0 : -1} className={cx(css.card)} data-on={i === ix} style={{'--c': c.primary} as React.CSSProperties} onClick={() => pick(i)} data-life={`entry-club-${c.id}`}>
-                <span className={css.crest}>{c.crest ? <img src={c.crest} alt="" width={160} height={160} decoding="async" /> : <b>{c.name.slice(0, 2)}</b>}</span>
-                <span className={css.cname}>{c.name}</span>
-              </button>
-            ))}
+        {step === 'title' && <section className={css.low} aria-labelledby="entry-pick">
+          <h1 id="entry-pick" className={css.pick}>{w(saved ? 'hood.entry.back' : 'hood.entry.pick')}</h1>
+          <div className={css.slider} dir="ltr">
+            {clubs.length > 3 && <button type="button" className={cx(css.arrow)} onClick={() => pick(ix - 1)} aria-label={w('hood.entry.prev')}><Chevron left /></button>}
+            <div ref={rail} className={css.rail} onScroll={onScroll} role="radiogroup" aria-label={w('hood.entry.pick')}
+              onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(ix + (e.key === 'ArrowRight' ? 1 : -1)) } }}>
+              {clubs.map((c, i) => { const s = saves[c.id]; return (
+                <button key={c.id} type="button" role="radio" aria-checked={i === ix} aria-label={s?.age ? `${c.name} · ${w('hood.entry.saved', {name: s.name, age: String(s.age)})}` : c.name} tabIndex={i === ix ? 0 : -1} className={cx(css.card)} data-on={i === ix} style={{'--c': c.primary, '--c-on': c.on} as React.CSSProperties} onClick={() => pick(i)} data-life={`entry-club-${c.id}`}>
+                  <span className={css.crest}>{c.crest ? <img src={c.crest} alt="" width={160} height={160} decoding="async" /> : <b>{c.name.slice(0, 2)}</b>}</span>
+                  {s?.age ? <i className={css.age} aria-hidden="true">{s.age}</i> : null}
+                </button>) })}
+            </div>
+            {clubs.length > 3 && <button type="button" className={cx(css.arrow)} onClick={() => pick(ix + 1)} aria-label={w('hood.entry.next')}><Chevron /></button>}
           </div>
-          {clubs.length > 1 && <button type="button" className={cx(css.arrow)} data-side="next" onClick={() => pick(ix + 1)} aria-label={w('hood.entry.next')}><Chevron /></button>}
-        </div>
-        <p className={css.place}><small>{w('hood.entry.city')}</small><span dir="auto">{club.place}</span></p>
-        {clubs.length > 1 && <div className={css.dots} aria-hidden="true">{clubs.map((c, i) => <i key={c.id} data-on={i === ix} />)}</div>}
-      </section>
-
-      <section className={css.panel}>
-        <div className={css.field}>
-          <span className={css.label} id="entry-lang">{w('hood.entry.lang')}</span>
-          <div className={css.seg} role="radiogroup" aria-labelledby="entry-lang">
-            {LANGS.map(l => <button key={l} type="button" role="radio" aria-checked={l === lang} className={cx(css.segBtn)} onClick={() => change({...settings, lang: l})} lang={l} data-life={`entry-lang-${l}`}>{w(`hood.entry.l.${l}`)}</button>)}
+          <p className={css.who} aria-live="polite" data-many={many}><b>{club.name}</b><span>{w(`hood.entry.at.${club.id}`)}</span></p>
+          <button type="button" className={cx(way.go)} data-primary="true" onClick={() => { if (saved) start('continue'); else onNew() }} data-life={saved ? 'entry-continue' : 'entry-new'}>
+            <b>{w(saved ? 'hood.entry.continue' : 'hood.entry.new')}</b>
+            {saved && <small>{[saved.age !== null ? w('hood.entry.saved', {name: saved.name, age: String(saved.age)}) : saved.name, saved.age !== null && club.born ? String(club.born + saved.age) : ''].filter(Boolean).join(' · ')}</small>}
+            <Chevron arrow />
+          </button>
+          <div className={css.foot}>
+            <div className={css.langs} role="radiogroup" aria-label={w('hood.entry.lang')}>
+              {LANGS.map(l => <button key={l} type="button" role="radio" aria-checked={l === lang} className={cx(css.lang)} onClick={() => change({...settings, lang: l})} lang={l} aria-label={w(`hood.entry.l.${l}`)} data-life={`entry-lang-${l}`}><span>{w(`hood.entry.s.${l}`)}</span></button>)}
+            </div>
+            {saved && <button type="button" className={cx(way.link)} onClick={onNew} data-life="entry-new">{w('hood.entry.new.over')}</button>}
           </div>
-          <span className={css.note}>{w('hood.entry.lang.note')}</span>
-        </div>
-        <label className={css.field}>
-          <span className={css.label}>{w('hood.entry.name')}</span>
-          <input className={css.input} value={name} maxLength={24} autoComplete="nickname" enterKeyHint="go" placeholder={w('hood.entry.name.ph')} dir="auto"
-            onChange={e => { setNamed(true); setName(e.target.value) }} onKeyDown={e => { if (e.key === 'Enter') saved ? start('continue') : onNew() }} data-life="entry-name" />
-        </label>
-        <div className={css.actions}>
-          {saved && <button type="button" className={cx(css.primary)} onClick={() => start('continue')} data-life="entry-continue">
-            <span>{w('hood.entry.continue')}</span>{saved.name && <small>{saved.age !== null ? w('hood.entry.saved', {name: saved.name, age: String(saved.age)}) : saved.name}</small>}
-          </button>}
-          <button type="button" className={cx(saved ? css.ghost : css.primary)} onClick={onNew} data-life="entry-new"><span>{w(saved ? 'hood.entry.new.over' : 'hood.entry.new')}</span></button>
-        </div>
-        <p className={css.truth}>{w('hood.entry.true')}</p>
-      </section>
+        </section>}
 
-      {sheet === 'settings' && <Settings w={w} s={settings} onChange={change} onClose={() => setSheet(null)} />}
+        {step === 'name' && <form className={way.name} onSubmit={e => { e.preventDefault(); start('new') }} aria-label={w('hood.entry.name')} data-life="entry-ask">
+          <h1>{w('hood.entry.name.ph')}</h1>
+          <div className={way.ticket}>
+            {club.crest && <img src={club.crest} alt="" decoding="async" />}
+            <NameBox label={w('hood.entry.name')} value={name} onChange={v => { setNamed(true); setName(v) }} />
+            <button type="submit" className="min-h-tap" data-life="entry-go">{w('hood.entry.go')}<Chevron arrow /></button>
+          </div>
+          <button type="button" className={cx(way.link)} onClick={() => setAsking(false)}>{w('hood.entry.other')}</button>
+          <p className={css.truth}>{w('hood.entry.true')}</p>
+        </form>}
+
+        {going && <Going w={w} club={going} />}
+      </div>
+
+      {sheet === 'settings' && <Settings w={w} lang={lang} s={settings} onChange={change} onClose={() => setSheet(null)} />}
       {sheet === 'over' && (
         <div className={css.scrim} onClick={() => setSheet(null)}>
           <section className={css.sheet + ' z-[70]'} role="alertdialog" aria-modal="true" aria-labelledby="entry-over" onClick={e => e.stopPropagation()}>
             <p id="entry-over" className={css.sheetTitle}>{w('hood.entry.over.warn', {club: club.name})}</p>
             <div className={css.actions}>
-              <button type="button" className={cx(css.primary)} onClick={() => start('new')} data-life="entry-over-yes"><span>{w('hood.entry.over.yes')}</span></button>
+              <button type="button" className={cx(css.primary)} onClick={() => { setSheet(null); setAsking(true) }} data-life="entry-over-yes"><span>{w('hood.entry.over.yes')}</span></button>
               <button type="button" className={cx(css.ghost)} onClick={() => setSheet(null)} autoFocus><span>{w('hood.entry.over.no')}</span></button>
             </div>
           </section>
         </div>
       )}
-      {going && <Going w={w} club={going} />}
     </main>
   )
 }
 
-/** a drawn chevron: a text arrow (‹ ›) is mirrored by the browser in a Hebrew line; this one points where it is drawn */
-function Chevron({left = false}: {left?: boolean}) {
-  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={left ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+/** a drawn chevron: a text arrow (‹ ›) is mirrored by the browser in a Hebrew line; this one points where it is drawn, and `arrow` the way he reads */
+function Chevron({left = false, arrow = false}: {left?: boolean; arrow?: boolean}) {
+  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" data-arrow={arrow || undefined}><path d={left ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
-function Settings({w, s, onChange, onClose}: {w: W; s: HoodSettings; onChange: (s: HoodSettings) => void; onClose: () => void}) {
+/** the line on the ticket: the keyboard is up as soon as the question is asked */
+function NameBox({label, value, onChange}: {label: string; value: string; onChange: (v: string) => void}) {
+  const ref = useRef<HTMLInputElement | null>(null)
+  useEffect(() => { ref.current?.focus({preventScroll: true}) }, [])
+  return <input ref={ref} value={value} maxLength={NAME_MAX_ENTRY} autoComplete="nickname" autoCapitalize="words" enterKeyHint="go" spellCheck={false} dir="auto" placeholder={label} aria-label={label} onChange={e => onChange(e.target.value.slice(0, NAME_MAX_ENTRY))} data-life="entry-name" />
+}
+
+function Settings({w, lang, s, onChange, onClose}: {w: W; lang: Lang; s: HoodSettings; onChange: (s: HoodSettings) => void; onClose: () => void}) {
   const ref = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { ref.current?.focus(); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
   const row = (label: string, opts: {k: string; on: boolean; set: () => void}[]) => (
@@ -181,6 +203,8 @@ function Settings({w, s, onChange, onClose}: {w: W; s: HoodSettings; onChange: (
     <div className={css.scrim} onClick={onClose}>
       <section className={css.sheet + ' z-[70]'} role="dialog" aria-modal="true" aria-labelledby="entry-set" onClick={e => e.stopPropagation()} data-life="entry-settings-sheet">
         <h2 id="entry-set" className={css.sheetTitle}>{w('hood.entry.settings')}</h2>
+        {row('hood.entry.lang', LANGS.map(l => ({k: `hood.entry.l.${l}`, on: l === lang, set: () => onChange({...s, lang: l})})))}
+        <p className={css.note}>{w('hood.entry.lang.note')}</p>
         {row('hood.entry.sound', [{k: 'hood.entry.on', on: s.sound, set: () => onChange({...s, sound: true})}, {k: 'hood.entry.off', on: !s.sound, set: () => onChange({...s, sound: false})}])}
         {row('hood.entry.music', [{k: 'hood.entry.off', on: music === 'off', set: () => onChange({...s, music: MUSIC_STEPS.off})}, {k: 'hood.entry.low', on: music === 'low', set: () => onChange({...s, music: MUSIC_STEPS.low})}, {k: 'hood.entry.on', on: music === 'full', set: () => onChange({...s, music: MUSIC_STEPS.full})}])}
         {row('hood.entry.quality', [{k: 'hood.entry.auto', on: s.quality === null, set: () => onChange({...s, quality: null})}, {k: 'hood.entry.lite', on: s.quality === 'lite', set: () => onChange({...s, quality: 'lite'})}, {k: 'hood.entry.high', on: s.quality === 'high', set: () => onChange({...s, quality: 'high'})}])}
@@ -192,15 +216,13 @@ function Settings({w, s, onChange, onClose}: {w: W; s: HoodSettings; onChange: (
   )
 }
 
-/** the loading card: the crest, the club, and the story's lines turning while the street opens */
+/** the lights are out and the story's lines turn under them, where the game's own loading has them (Walk.tsx → Boot) */
 function Going({w, club}: {w: W; club: EntryClub}) {
   const lore = useLore(false, 2600)
   return (
-    <div className={css.going} role="status" aria-live="polite" data-life="entry-going">
-      {club.crest && <img className={css.goCrest} src={club.crest} alt="" width={120} height={120} />}
-      <p className={css.goTitle}>{w('hood.entry.going', {club: club.name})}</p>
-      <div className={css.goBar}><i /></div>
-      <p key={lore} className={css.goLore}>{w(`hood.lore.${Math.min(LORE_N, lore)}`)}</p>
+    <div className={way.boot} role="status" aria-label={w('hood.entry.going', {club: club.name})} data-life="entry-going">
+      <p key={lore} aria-live="off">{w(`hood.lore.${Math.min(LORE_N, lore)}`)}</p>
+      <div className={way.bar + ' ' + css.wait}><i /></div>
     </div>
   )
 }

@@ -9139,9 +9139,7 @@
 "hood.bus.to": "Στο λεωφορείο, στάση αποβίβασης: {stop}",
 "hood.bus.next": "Στάση αποβίβασης",
 "hood.bus.stopN": "Στάση {n}",
-"hood.entry.kicker": "Μια ζωή στο ποδόσφαιρο, σε ανοιχτό κόσμο",
 "hood.entry.pick": "Διάλεξε την ομάδα σου",
-"hood.entry.city": "Οι δρόμοι σου",
 "hood.entry.prev": "Προηγούμενη ομάδα",
 "hood.entry.next": "Επόμενη ομάδα",
 "hood.entry.lang": "Γλώσσα οθόνης",
@@ -22919,5 +22917,13 @@
 "hood.break.manager.say.near": "«Είσαι μέσα στο παιχνίδι. Ένας καλός μήνας και είναι δικό μας.»",
 "hood.break.manager.say.low": "«Στον πάγκο ήδη σφυρίζουν. Κάνε κάτι.»",
 "hood.cafe.thing.manager": "Legends Manager",
-"hood.break.manager.squad": "Σεζόν {season} · στήνεται το ρόστερ"
+"hood.break.manager.squad": "Σεζόν {season} · στήνεται το ρόστερ",
+"hood.entry.s.en": "EN",
+"hood.entry.s.he": "עב",
+"hood.entry.s.el": "ΕΛ",
+"hood.entry.back": "Σου κράτησαν θέση",
+"hood.entry.go": "Πάμε",
+"hood.entry.other": "Άλλη ομάδα",
+"hood.entry.at.hapoel-tel-aviv": "Τελ Αβίβ, από την Μπογκράσοφ ως το Μπλούμφιλντ",
+"hood.entry.at.panathinaikos": "Αθήνα, από τους Αμπελόκηπους ως τη Λεωφόρο"
 }

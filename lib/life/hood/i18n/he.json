@@ -16999,9 +16999,7 @@
 "story.keep.banner-corner": "פינה של הדגל",
 "story.keep.fence-thread": "חוט מהגדר",
 "story.keep.box": "הקופסה עצמה",
-"hood.entry.kicker": "חיים שלמים של כדורגל, בעולם פתוח",
 "hood.entry.pick": "בחר את הקבוצה שלך",
-"hood.entry.city": "הרחובות שלך",
 "hood.entry.prev": "הקבוצה הקודמת",
 "hood.entry.next": "הקבוצה הבאה",
 "hood.entry.lang": "שפת המסך",
@@ -22919,5 +22917,13 @@
 "hood.break.manager.say.near": "“אתה בעניינים. חודש אחד טוב וזה שלנו.”",
 "hood.break.manager.say.low": "“בדלפק כבר שורקים. תעשה משהו.”",
 "hood.cafe.thing.manager": "Legends Manager",
-"hood.break.manager.squad": "עונה {season} · בונים סגל"
+"hood.break.manager.squad": "עונה {season} · בונים סגל",
+"hood.entry.s.en": "EN",
+"hood.entry.s.he": "עב",
+"hood.entry.s.el": "ΕΛ",
+"hood.entry.back": "שמרו לך מקום",
+"hood.entry.go": "קדימה",
+"hood.entry.other": "קבוצה אחרת",
+"hood.entry.at.hapoel-tel-aviv": "תל אביב, מבוגרשוב עד בלומפילד",
+"hood.entry.at.panathinaikos": "אתונה, מאמבלוקיפי עד לאופורוס"
 }
