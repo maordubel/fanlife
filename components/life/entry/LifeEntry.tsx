@@ -16,6 +16,7 @@ import {ENTRY_MUSIC as MUSIC_STEPS, LAST_KEY, NAME_MAX_ENTRY, cleanEntryName as 
 import {gamePath} from '@/lib/life/lock/pilots'
 import {entryWord} from '@/lib/life/entry-words'
 import {primeSound} from '@/components/clubs/life/soundPrime'
+import {LINK_PARAM, meet, pointsOf, type Friend} from '@/lib/life/hood/prideTable'
 import {LORE_N, useLore} from './lore'
 import {walkEra} from '@/lib/life/hood/walk'
 import {Way} from './Way'
@@ -40,6 +41,7 @@ export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: st
   const router = useRouter()
   const [sheet, setSheet] = useState<'settings' | 'over' | null>(null)
   const [going, setGoing] = useState<EntryClub | null>(null)
+  const [friend, setFriend] = useState<Friend | null>(null)
   const [asking, setAsking] = useState(false), [struck, setStruck] = useState(true)
   const rail = useRef<HTMLDivElement | null>(null)
   const club = clubs[ix] ?? null
@@ -55,6 +57,9 @@ export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: st
     const all: Record<string, Saved> = {}
     for (const c of clubs) { const v = peekSave(s, c.id); if (v) all[c.id] = v }
     setSaves(all)
+    // a friend's link: his life stands in this phone's table from now on, and the address is clean again
+    const q = new URLSearchParams(window.location.search), code = q.get(LINK_PARAM)
+    if (code) { setFriend(meet(s, code)); q.delete(LINK_PARAM); window.history.replaceState(window.history.state, '', window.location.pathname + (q.size ? `?${q}` : '')) }
     let last = 0; try { const id = s?.getItem(LAST_KEY); const i = clubs.findIndex(c => c.id === id); if (i >= 0) last = i } catch { /* nothing */ }
     setIx(last); window.requestAnimationFrame(() => scrollTo(last, 'auto'))
   }, [clubs]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -137,6 +142,7 @@ export function LifeEntry({clubs, build = null}: {clubs: EntryClub[]; build?: st
             {clubs.length > 3 && <button type="button" className={cx(css.arrow)} onClick={() => pick(ix + 1)} aria-label={w('hood.entry.next')}><Chevron /></button>}
           </div>
           <p className={css.who} aria-live="polite" data-many={many}><b>{club.name}</b><span>{w(`hood.entry.at.${club.id}`)}</span></p>
+          {friend && <p className={css.friend} role="status" data-life="entry-friend"><b>{w('hood.entry.friend', {name: friend.life.name})}</b><bdi>{pointsOf(friend.life)}</bdi></p>}
           <button type="button" className={cx(way.go)} data-primary="true" onClick={() => { if (saved) start('continue'); else onNew() }} data-life={saved ? 'entry-continue' : 'entry-new'}>
             <b>{w(saved ? 'hood.entry.continue' : 'hood.entry.new')}</b>
             {saved && <small>{[saved.age !== null ? w('hood.entry.saved', {name: saved.name, age: String(saved.age)}) : saved.name, saved.age !== null && club.born ? String(club.born + saved.age) : ''].filter(Boolean).join(' · ')}</small>}

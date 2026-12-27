@@ -1,0 +1,26 @@
+/* LIFE · the table, written on the notebook's page: his own line is the one with the club's cloth behind it. Tokens only, logical properties. */
+.table .at { display: grid; gap: 6px; padding-block-end: 6px; }
+.at > b { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--fs-9); line-height: var(--lh-2); }
+.bar { display: block; block-size: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.bar i { display: block; block-size: 100%; inline-size: calc(var(--k) * 100%); background: var(--lg-club); }
+.at small, .sub { font-size: var(--fs-3); line-height: var(--lh-4); }
+.rows { display: grid; margin: 0; padding: 0; list-style: none; }
+.rows li { display: grid; grid-template-columns: 26px 40px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-block-size: 54px; padding: 4px 8px; border-block-end: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent); }
+.rows em { font-family: var(--lg-head); font-style: normal; font-size: var(--fs-8); text-align: center; color: var(--ink); }
+.rows strong { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--fs-7); font-variant-numeric: tabular-nums; }
+.face { inline-size: 40px; block-size: 44px; display: grid; place-items: center; overflow: hidden; background: var(--lg-white); border-radius: var(--r-1); }
+.face img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 22%; }
+.face b { font-family: var(--lg-head); font-size: var(--fs-7); }
+.name { display: grid; min-inline-size: 0; }
+.name b { font-size: var(--fs-5); line-height: var(--lh-3); overflow-wrap: anywhere; }
+.name small { font-size: var(--fs-2); line-height: var(--lh-4); }
+.rows li[data-me] { background: var(--lg-club); border: 0; border-radius: var(--r-1); transform: rotate(-.6deg); box-shadow: var(--sh-lift); }
+.table .rows li[data-me] :is(em, strong, .name b) { color: var(--lg-on-hot, var(--lg-on-accent)); }
+.table .rows li[data-me] .face b { color: var(--ink); }
+.table .part { display: grid; place-items: center; inline-size: 48px; min-block-size: 48px; margin-inline-end: -10px; border: 0; background: none; color: var(--ink); }
+.part svg { inline-size: 16px; block-size: 16px; }
+.up { margin: 4px 0; font-weight: var(--fw-strong); font-size: var(--fs-4); line-height: var(--lh-4); }
+.how summary { display: flex; align-items: center; min-block-size: 48px; cursor: pointer; font-weight: var(--fw-strong); font-size: var(--fs-4); text-decoration: underline; text-underline-offset: 4px; }
+.how dl { margin: 0; display: grid; }
+.how dl div { display: flex; justify-content: space-between; gap: 12px; padding-block: 6px; font-size: var(--fs-3); line-height: var(--lh-4); border-block-end: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent); }
+.how dd { margin: 0; font-variant-numeric: tabular-nums; }

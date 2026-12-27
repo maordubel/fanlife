@@ -48,6 +48,8 @@
 .who { margin: 0 0 4px; display: grid; justify-items: center; gap: 2px; text-align: center; text-shadow: var(--shade); }
 .who b { font-family: var(--head); font-weight: 600; font-size: 1.625rem; line-height: 1.1; }
 .who span { font-size: .9375rem; line-height: 1.4; color: var(--dim); }
+.friend { margin: 2px 0 6px; justify-self: center; display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--club); color: var(--club-on); border-radius: 4px; transform: rotate(-.6deg); font-size: 1rem; line-height: 1.3; }
+.friend bdi { font-family: var(--head); font-size: 1.25rem; }
 .truth { margin: 0; text-align: center; font-size: .875rem; color: var(--dim); text-shadow: var(--shade); }
 .none { margin: auto; padding: 40vh 24px; text-align: center; font-family: var(--head); font-size: 1.4rem; }
 .wait i { inline-size: 40%; animation: slide 1.1s ease-in-out infinite; }

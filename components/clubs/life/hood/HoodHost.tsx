@@ -123,7 +123,7 @@ import {NIGHT_TOLD} from '@/lib/life/hood/story/matchday-day'
 import {afterLeaving, onTheRadio, chapterEnd, liveFlag, liveKeep, liveKept, due as liveDue, liveCue, liveLine, minuteAt, timeline, MATCH_SECONDS, BIG_MATCH_SECONDS, type LiveEv, type Timeline, type Way as LiveWay} from '@/lib/life/hood/liveMatch'
 import {chapter as chapterOf, MATCHDAY, missionById, stageOf as stageOfAge, storyWord} from '@/lib/life/hood/story'
 import {setOff as setsOff, setOffInput, setOffStep, type SetOff} from '@/lib/life/hood/setOff'
-import {holdAfter, withoutDrop, walkTo, walkToTalk, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, dueNow, missionWaits, owesTurn, turnNow, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
+import {looseIx, holdAfter, withoutDrop, walkTo, walkToTalk, startAt as lifeAt, applyEffect, beatsAfter, carried, closeTalk, complicationTalk, turnKey, finishStory, dueNow, missionWaits, owesTurn, turnNow, focusOf, giversOf, keepOff, newPlay, openingBeat, planKey, planWay, stepDone, storyLevel, storyTalk, syncOffers, wantsClose, wantsComplication, type Beat, type StoryPlay} from '@/lib/life/hood/story/play'
 import {castFace, loadFlow, pick, PLATE_HINT, urlOf, type FlowManifest} from '@/lib/life/hood/flowRef'
 import {CLUB_TOWN, TOWN_PEOPLE} from '@/lib/life/flowArtSpec'
 import type {ArchiveRef} from '@/lib/life/universal/types'
@@ -200,11 +200,13 @@ import {mixOf, railOf, saleOf, wonBy, type Tile} from '@/lib/life/hood/dressing'
 import {wearKey} from '@/lib/life/hood/stores'
 import {Dressing} from './Dressing'
 import {TattooRoom} from './TattooRoom'
+import {PacketCounter} from './PacketCounter'
+import {COLLECTOR_FROM_AGE, SEED_FLAG, afterLoose, looseCard, looseFound, openPack, packsAt, packsLeft, swapsAt, type Life as StickerLife} from '@/lib/life/hood/packets'
 import {intoShirt, ownedPrints, shopWear, togglePrint, wornHat, wornPrint as wornDesign} from '@/lib/life/hood/shopWear'
 import {kitCard, loadKitWear, type KitWear} from '@/lib/life/hood/kitWear'
 import {buyAtKiosk, kioskWindow, reserveShirt, chooseShirt, luckyLine, outcomeOf, recordNight, retireShirt, setLucky, wardrobe, wearAgain, type WardState, type WardrobeView} from '@/lib/life/hood/wardrobe'
 import {cardFound, cardsHeld, kitOfYear, yearOf, type CardThing} from '@/lib/life/hood/things'
-import {DOUBLES_FLAG, handOf, intoHand, outOfHand, stuckOn, afterFind, afterSwapDouble, albumPages, doubleOf, doublesOf, findsOf, isDouble, madeWhole, pageNow, pageOfCard, streetFaces} from '@/lib/life/hood/album'
+import {DOUBLES_FLAG, handOf, intoHand, outOfHand, stuckOn, afterFind, afterSwapDouble, albumPages, doublesOf, madeWhole, pageNow, pageOfCard} from '@/lib/life/hood/album'
 import {decidedOf} from '@/lib/life/hood/decided'
 import {HALL_NIGHTS, hallShot, hallVisit} from '@/lib/life/hood/places/hallStory'
 import {ClubBreak, type SaveRound} from './ClubBreak'
@@ -258,6 +260,9 @@ import {SprayWall} from './SprayWall'
 import {setSwapDeck, swapDeck, swapSettle} from '@/lib/life/hood/swapDeck'
 import {SWAP_WALL} from '@/lib/life/hood/acts3d/swap'
 import {SHELTER_SHIFT} from '@/lib/life/hood/acts3d/shelter'
+import {PrideShare, PrideTable} from './PrideTable'
+import {codeOf, friendsOf, tableLife, linkOf, myId, part, prideOf, STOOD_FLAG, tableOf} from '@/lib/life/hood/prideTable'
+import {cardBus} from './card/bus'
 import {DisplayDesk, DisplayShare, clubDye, hangDisplay, type Bench as DisplayBench} from './DisplayDesk'
 import {drawsFirst, SHOWS_IT} from '@/lib/life/hood/story/display'
 import {lightOf, potsOf} from '@/lib/life/hood/studio'
@@ -447,10 +452,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** a sheet over the game (U11, U13, U38): Escape and back close the sheet only, never the screen under it */
   // the café's table (rumbleTable.ts): Gate 9, against the same friend, whenever he sits down
   const [cafeTable, setCafeTable] = useState<CafeThing | null>(null)
+  // stickers on the counter (packets.ts): the kiosk's envelopes, or the swap at the school wall
+  const [packAt, setPackAt] = useState<'packs' | 'swaps' | null>(null)
+  const stickerLife = (): StickerLife => { const s = playRef.current.state; return {things: club.things, born: club.born, age: s.age, week: s.week, have: cardsRef.current, flags: s.flags} }
   // the tattoo room (hood/ink.ts): the part under the lamp, and the drawing laid on it before the needle
   const [inkAt, setInkAt] = useState<InkPart | null>(null), [inkTry, setInkTry] = useState<InkMark | null>(null), closeInk = useCallback(() => { setInkAt(null); setInkTry(null) }, [])
-  const inkOpen = useRef(false); inkOpen.current = inkAt !== null
-  const sheetRef = useRef(false); sheetRef.current = peopleOpen || hub || desk !== null || cafeTable !== null || inkAt !== null
+  const inkOpen = useRef(false); inkOpen.current = inkAt !== null || packAt !== null
+  const sheetRef = useRef(false); sheetRef.current = peopleOpen || hub || desk !== null || cafeTable !== null || inkAt !== null || packAt !== null
   /** U27 photo mode: the HUD away, Capture or Exit; the last frame he took, to keep */
   const [photoMode, setPhotoMode] = useState(false), [shot, setShot] = useState<string | null>(null)
   /** the shop he is standing in and what is open over it (places/shop.ts, stores.ts, ShopModal) */
@@ -977,13 +985,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const lived = st.done.flatMap(id => { const n = nights[id], v8 = n ? view(n, 'result') : null; return v8?.result ? [{date: v8.date, result: v8.result}] : [] })
       const line = streetLine({who: who as StreetWho, age: st.age, things: club.things, year: yearOf(club.born, st.age), have: cardsRef.current, lived, turn, dad: dadName})
       // the kiosk is also a counter: the slip (three sourced questions for pocket money) and the rail (the cupboard)
-      const counter = who === 'kiosk' && hasThing(st, 'shirt')
+      const packs = who === 'kiosk' && packsAt({...stickerLife(), money: st.money}).length > 0, counter = who === 'kiosk' && (hasThing(st, 'shirt') || packs)
       // the morning after: Dad does not talk about Saturday's player, he talks about last night, as the archive records it
       const ma = who === 'dad' ? morningAfter({age: st.age, done: st.done, nights, flags: st.flags}) : null
       const after = ma ? hoodWord('hood.home.after', {night: view(ma.night, 'result').kicker}) : null
       if ((!discoverCity && line) || counter || after) {
         saidRef.current = {'say:street': after ?? (line ? hoodWord(line.key, line.vars) : hoodWord('hood.kiosk.hello'))}
-        const choices: TalkChoice[] | undefined = counter ? [...(slipToday().length ? [{key: 'hood.kiosk.slip', to: null, effect: 'hood:slip' as const}] : []), {key: 'hood.kiosk.rail', to: null, effect: 'hood:rail' as const}, {key: 'hood.kiosk.on', to: script.start}] : undefined
+        const choices: TalkChoice[] | undefined = counter ? [...(packs ? [{key: 'hood.kiosk.packet', to: null, effect: 'hood:packet' as const}] : []), ...(hasThing(st, 'shirt') ? [...(slipToday().length ? [{key: 'hood.kiosk.slip', to: null, effect: 'hood:slip' as const}] : []), {key: 'hood.kiosk.rail', to: null, effect: 'hood:rail' as const}] : []), {key: 'hood.kiosk.on', to: script.start}] : undefined
         script = {...script, start: 'street', nodes: {...script.nodes, street: {id: 'street', who, line: 'say:street', ...(choices ? {choices} : {next: script.start})}}}
       }
     }
@@ -1110,7 +1118,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const inFloor = floorMoves(shellRef.current.screen, floorBusy.current)
       if (inFloor) holdHistory()
       if (inFloor && !leaveRef.current && !sheetRef.current) { floorApi.current?.back(); return }
-      if (step === 'close') { if (leaveRef.current) setLeave(null); else if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null); closeInk() } else if (shellRef.current.screen === 'store') closeShopRef.current(); else go({t: 'back'}) }
+      if (step === 'close') { if (leaveRef.current) setLeave(null); else if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null); setPackAt(null); closeInk() } else if (shellRef.current.screen === 'store') closeShopRef.current(); else go({t: 'back'}) }
       else if (step === 'pause') { persist(true); go({t: 'open', to: 'pause'}) }
     }
     window.addEventListener('popstate', pop)
@@ -1158,14 +1166,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    */
   /** a film moment opens in the street where he stands (film.ts); `then` runs when it is over or skipped. Never with reduced motion: the cards say it. */
   /** a sticker goes into the album: the card on the glass says which page, a page made whole is said out loud, and the album opens on it next time */
-  const paste = (card: CardThing) => {
+  const paste = (card: CardThing, /** the screen he is on shows him already (an envelope, a swap) */ shown = false) => {
     const st = playRef.current.state, whole = madeWhole(club.things, club.born, st.age, cardsRef.current, card.id), first = cardsRef.current.length === 0 && !st.flags[revealFlag('album')]
     // the first sticker off the pavement is the album coming into his hands (reveal.ts): its stamp, after the sticker's own card
     if (first) window.setTimeout(() => comesInRef.current('album'), 5400)
     cardsRef.current = [...cardsRef.current, card.id]; setCards(cardsRef.current); handDue.current = [...handDue.current, card.id]
     // the flag is written after whoever called has written the life's own (a swap, a find): a sticker is never lost to an older copy
     window.setTimeout(() => { const due = handDue.current; handDue.current = []; if (!due.length) return; const p = playRef.current; setPlay({...p, state: {...p.state, flags: due.reduce((f, id) => intoHand(f, id), p.state.flags)}}); persist() }, 0)
-    setFound({card, double: null}); cue('envelope-tear'); window.setTimeout(() => cue('sticker'), 420)
+    if (!shown) { setFound({card, double: null}); cue('envelope-tear'); window.setTimeout(() => cue('sticker'), 420) }
     window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 5200)
     if (whole.length) window.setTimeout(() => { cue('objective'); showBanner('major', hoodWord('hood.album.last', {season: whole[0]!.season || hoodWord('hood.album.all')}), hoodWord('hood.album.last.sub')) }, OPEN.stagger)
   }
@@ -1237,9 +1245,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // (the one whose page he let finish first has found his man: a swap he is owed)
       if (st.flags[OWED_FLAG]) { const owed = cardFound(club.things, yearOf(club.born, st.age), cardsRef.current), fl = {...st.flags}; delete fl[OWED_FLAG]
         setPlay({...playRef.current, state: {...st, flags: fl}}); if (owed) { paste(owed); showBanner('minor', hoodWord('hood.album.owed'), hoodWord('hood.album.owed.sub')) } window.setTimeout(persist, 0); return }
-      // a double buys a man he is missing, any day (album.ts); with none in his pocket there is the week's one kindness
-      const mine = sw !== 'grown' && doublesOf(st.flags) > 0 ? cardFound(club.things, yearOf(club.born, st.age), cardsRef.current) : null
-      if (mine) { paste(mine); setPlay({...playRef.current, state: {...st, flags: afterSwapDouble(st.flags)}}); window.setTimeout(persist, 0); return }
+      // his doubles buy a man he names (packets.ts); with none in his pocket there is the week's one game for a sticker
+      if (sw !== 'grown' && doublesOf(st.flags) > 0) { cue('click'); setPackAt('swaps'); return }
       const card = sw === 'open' ? cardFound(club.things, yearOf(club.born, st.age), cardsRef.current) : null
       // somebody stands there with a pack: it is played for, eye to eye and then at the wall (acts3d/swap.ts)
       if (card) { openScript(ultraTalk('swap')); return }
@@ -1697,17 +1704,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               if (by) openTalkRef.current(by, line) } } }
         persist()
       } else if (e.k === 'pickup') {
-        // a sticker in the street is a man who wore the shirt in the year this life has reached (THE ALBUM's own stickers)
-        const card = e.kind === 'sticker' ? cardFound(club.things, yearOf(club.born, playRef.current.state.age), cardsRef.current) : null
-        const st0 = playRef.current.state, held = e.kind === 'sticker' ? cardsHeld(club.things, cardsRef.current) : []
-        if (e.kind === 'sticker' && (card || held.length) && isDouble({have: held.length, finds: findsOf(st0.flags), left: card ? 1 : 0})) {
-          // a man he already has: a double, and the swap wall takes doubles (album.ts)
-          const d = doubleOf(held, findsOf(st0.flags))!
-          setPlay({...playRef.current, state: {...st0, flags: afterFind(st0.flags, true)}}); cue('pickup')
-          setFound({card: d, double: doublesOf(st0.flags) + 1}); window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 5200); window.setTimeout(persist, 0)
-        } else if (card) {
-          setPlay({...playRef.current, state: {...st0, flags: afterFind(st0.flags, false)}})
-          paste(card); window.setTimeout(persist, 0)
+        // the week's loose sticker (packets.ts): a man of the season he is living, one he may already have
+        const st0 = playRef.current.state, hit = e.kind === 'sticker' ? looseCard(stickerLife()) : null
+        if (hit?.double) {
+          setPlay({...playRef.current, state: {...st0, flags: afterLoose(afterFind(st0.flags, true), st0.week)}}); cue('pickup')
+          setFound({card: hit.card, double: doublesOf(st0.flags) + 1}); window.clearTimeout(foundT.current); foundT.current = window.setTimeout(() => setFound(null), 5200); window.setTimeout(persist, 0)
+        } else if (hit) {
+          setPlay({...playRef.current, state: {...st0, flags: afterLoose(afterFind(st0.flags, false), st0.week)}})
+          paste(hit.card); window.setTimeout(persist, 0)
         } else { showBanner('minor', w(`story.item.${e.kind}`), undefined, undefined, ITEM_ART[e.kind] && {id: e.kind, art: ITEM_ART[e.kind]!, year: yearRef.current}); cue(e.kind === 'coin' ? 'coin' : 'pickup') }
       }
       else if (e.k === 'hit') showBanner('minor', w('hood.ev.hit'))
@@ -1813,6 +1817,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         setPlay({...playRef.current, state: applyEffects(st, ultraEffects({job: u.job, mission, yes: u.yes, state: st})).state})
         if (u.yes) { ultraRef.current = {job: u.job, v: ultraV(u.job, st.age, flaresAllowed(club.id, yearOf(club.born, st.age)))}; setTalk(null); go({t: 'talkEnd'}); setPlay({...playRef.current, state: {...playRef.current.state, flags: {...playRef.current.state.flags, [RECENT]: withRecent(playRef.current.state.flags, ULTRAS[u.job].act), [OWED_ULTRA]: `${mission}|${u.job}`}}}); setAct(ULTRAS[u.job].act) } else if (s.node) setTalk({...talk, id: s.node.id}); else endTalk()
         window.setTimeout(persist, 0); return } }
+    if (s.effect === 'hood:packet') { setTalk(null); go({t: 'talkEnd'}); setPackAt('packs'); return }
     if (s.effect === 'hood:slip') { setTalk(null); go({t: 'open', to: 'slip'}); return }
     if (s.effect === 'hood:table') { setTalk(null); go({t: 'talkEnd'}); setTableOn(true); return }
     if (s.effect === 'hood:rail') { setTalk(null); go({t: 'talkEnd'}); setAtKiosk(true); go({t: 'open', to: 'cupboard'}); return }
@@ -2323,9 +2328,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { if (!ready) return; const now = yearOf(club.born, age), kits = (club.things?.kits ?? []).filter(k => now !== null && k.year <= now)
     stageRef.current?.setShops({club: [...kits].sort((a, b) => b.year - a.year).map(k => k.src), fanlife: [...kits].sort((a, b) => a.year - b.year).map(k => k.src)}) }, [ready, age, club.things, club.born])
   useEffect(() => { if (ready) stageRef.current?.setBoards(boardsFor(club.things, yearOf(club.born, age), cards), club.things?.crest ?? null) }, [ready, age, cards, club.things, club.born])
-  // the street's stickers wear THE ALBUM's faces, in the order he will find them (album.ts → streetFaces)
+  // the week's loose sticker wears THE ALBUM's face, the one he will find (packets.ts → looseCard)
   const pickFlags = play.state.flags
-  useEffect(() => { if (ready) stageRef.current?.setStickers(streetFaces(club.things, yearOf(club.born, age), cards, pickFlags, 8), club.things?.wing) }, [ready, age, cards, club.things, club.born, pickFlags])
+  useEffect(() => { if (!ready) return; const hit = looseCard(stickerLife()); stageRef.current?.setStickers(hit ? [hit.card] : [], club.things?.wing) }, [ready, age, cards, club.things, club.born, pickFlags]) // eslint-disable-line react-hooks/exhaustive-deps
+  // whose life it is: drawn once, so its envelopes are its own and a reload never deals them again
+  useEffect(() => { const p = playRef.current; if (!ready || p.state.flags[SEED_FLAG]) return; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [SEED_FLAG]: Math.random().toString(36).slice(2, 10)}}}); if (runRef.current) syncOffers(runRef.current, sl, playRef.current) }, [ready, pickFlags, setPlay, sl])
   // the story sets the hour: taking a mission moves the clock to the time of day it happens at (school in the morning,
   // the walk to the ground in the gold hour before kick-off); after that the street only keeps it running
   const hourOf = play.plan ? play.state.open?.id ?? null : null
@@ -2354,6 +2361,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { if (!opening) return; const t = window.setTimeout(() => { openAt.current = null; setOpening(false) }, OPEN.capMs); return () => window.clearTimeout(t) }, [opening])
   // the QA stand reads what a frame costs
   // the QA stand only (round 4 UI): the hero's box on the glass, his feet and his head projected (the HUD must never sit on him)
+  // (QA stand only: the sticker counter, with money and doubles in his pocket)
+  useEffect(() => { if (probe && ready) (window as unknown as {__hoodPack?: unknown}).__hoodPack = (at: 'packs' | 'swaps') => { const p = playRef.current; setPlay({...p, state: {...p.state, money: Math.max(p.state.money, 9), flags: {...p.state.flags, [DOUBLES_FLAG]: Math.max(doublesOf(p.state.flags), 4)}}}); setPackAt(at) } }, [probe, ready, setPlay])
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodHero?: unknown}).__hoodHero = () => { const s = runRef.current?.sim, st = stageRef.current; return st && s ? [[-0.35, 0, -0.35], [0.35, 0, 0.35], [-0.35, 1.8, 0.35], [0.35, 1.8, -0.35]].map(([dx, dy, dz]) => st.project(s.x + dx!, dy!, s.z + dz!)) : null } }, [probe, ready])
   // the test stand: arrive on a match scene where he stands (the scene's thing up, the end's song owed until the stand is in view)
   useEffect(() => { if (probe && ready) (window as unknown as {__hoodSurge?: unknown}).__hoodSurge = (id: string, at?: {x: number; z: number; heading: number}) => { if (at && runRef.current) Object.assign(runRef.current.sim, at); qaScene.current = id; raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false}; return isMatchScene(id) } }, [probe, ready])
@@ -3084,7 +3093,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (e.code === 'Escape') {
         e.preventDefault()
         if (leaveRef.current) return // the leave card answers its own Escape; the screen under it stays
-        if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null); closeInk(); return }
+        if (sheetRef.current) { setPeopleOpen(false); setHub(false); setDesk(null); setPackAt(null); closeInk(); return }
         if (scr === 'intro') finishIntro(); else if (scr === 'cutscene') go({t: 'cutDone'}); else if (scr === 'dialogue') endTalk(); else if (scr === 'story') { if (entryGoRef.current.on) entryGoRef.current.go(); else if (!escHold.current) nextBeat() } else if (scr === 'film') { if (!e.repeat) skipFilm() } else { if (scr === 'playing') persist(); go({t: 'esc'}) }
         return
       }
@@ -3182,6 +3191,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const book = notebookOf({today: play.state.day === MATCHDAY, offers: play.plan ? [] : nextMissions(play.state), open: play.plan && job ? {title: w(job.titleKey), step: objIx >= 0 ? w(run.level.steps[objIx]?.key ?? job.titleKey) : w(job.titleKey)} : null, flags: play.state.flags, places: level.hood!.places.filter(q => !shutHomes.has(q.id)).map(q => q.id)})
   // the album: a page to a season of his life, the page of the season he is living on the glass (album.ts)
   const album = useMemo(() => albumPages(club.things, club.born, play.state.age, cards), [club.things, club.born, play.state.age, cards])
+  // the table: his street and the friends who came in by a link (prideTable.ts); what he has to be proud of is said once, on the street
+  const [mates, setMates] = useState<ReturnType<typeof friendsOf>>([]), [tableShare, setTableShare] = useState(false)
+  useEffect(() => { setMates(friendsOf(storeRef.current)) }, [ready])
+  const myLife = useMemo(() => tableLife(club.id, shell.name, play.state, cards.length), [club.id, shell.name, play.state, cards.length])
+  const table = useMemo(() => tableOf(myLife, play.state.week, mates), [myLife, play.state.week, mates])
+  const rowName = (r: (typeof table)[number]) => r.who ? names[r.who] ?? w(`hood.who.${r.who}`) : r.name || w('hood.name.default')
+  useEffect(() => {
+    if (!ready || shell.screen !== 'playing') return
+    const {say, stood} = prideOf(playRef.current.state.flags[STOOD_FLAG], table); if (stood === playRef.current.state.flags[STOOD_FLAG]) return
+    const p = playRef.current; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [STOOD_FLAG]: stood}}}); window.setTimeout(persist, 0)
+    if (say && !rehearsal) { cue('keep'); cardBus.say({id: `table:${stood}`, kind: 'toast', view: {t: 'toast', tone: 'up', icon: 'rep', text: say.k === 'rank' ? w('hood.table.rose', {rank: w(`hood.table.rank.${say.rank}`)}) : w('hood.table.passed', {who: rowName(say.row)})}}) }
+  }, [table, ready, shell.screen]) // eslint-disable-line react-hooks/exhaustive-deps
   // the album is in his hands from the first sticker he picks up, and gone from the day he sells it (reveal.ts → albumHeld)
   const albumOn = albumHeld(play.state, cards.length)
   /** his five screens (ScreenHead.tsx): from any to any; the album only once there is something to stick in it */
@@ -3190,8 +3211,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // what he has found and not stuck in yet: it waits in his hand, on the chip and at the foot of the album
   const albumHand = useMemo(() => handOf(play.state.flags, cards), [play.state.flags, cards])
   const albumWhere = (() => { if (!albumNow || albumNow.whole && album.every(p => p.whole)) return []
-    const out = sl.free.filter(i => !run.sim.got[i]).length, sw = swapState({age: play.state.age, week: play.state.week, flags: play.state.flags})
-    return [out > 1 ? w('hood.album.where.street', {n: String(out)}) : out === 1 ? w('hood.album.where.street.one') : w('hood.album.where.street.none'), ...(doublesOf(play.state.flags) > 0 && sw !== 'grown' ? [w('hood.album.where.doubles', {n: String(doublesOf(play.state.flags))})] : []), ...(sw === 'open' ? [w('hood.album.where.swap')] : sw === 'done' ? [w('hood.album.where.swap.done')] : []), w('hood.album.where.feed')] })()
+    const loose = looseIx(sl, play.state), lp = loose === null ? null : run.level.pickups[loose], near = lp ? [...level.hood!.places].filter(q => !shutHomes.has(q.id)).sort((a, b) => Math.hypot(a.x - lp.x, a.z - lp.z) - Math.hypot(b.x - lp.x, b.z - lp.z))[0] : null, packs = packsLeft(play.state.flags, play.state.week), dbl = doublesOf(play.state.flags), sw = swapState({age: play.state.age, week: play.state.week, flags: play.state.flags})
+    return [near ? looseFound(play.state.flags) ? w('hood.album.where.loose', {place: w(`hood.place.${near.id}`)}) : w('hood.album.where.loose.first') : w('hood.album.where.loose.none'), packs > 1 ? w('hood.album.where.packs', {n: String(packs)}) : packs ? w('hood.album.where.packs.one') : w('hood.album.where.packs.none'), ...(dbl > 0 && sw !== 'grown' ? [w('hood.album.where.wall', {n: String(dbl)})] : dbl > 0 && play.state.age >= COLLECTOR_FROM_AGE ? [w('hood.album.where.collector', {n: String(dbl)})] : []), ...(sw === 'open' ? [w('hood.album.where.swap')] : [])] })()
   const openId = play.plan?.split('/')[0] ?? null, openNight = nightOf(openId)
   const stageWord = w(`story.stage.${stageOfAge(play.state.age)}`)
   const kicker = active ? (openNight ? nightLine(openNight) : w('story.active.kicker', {title: w(job!.titleKey), n: String(objIx - job!.from + 1), m: String(job!.steps)}))
@@ -3615,7 +3636,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing' || !!world || !!busView} touch={touch} cam={cam} sprintOn={sprintOn} ride={discoverCity && !insideRef.current ? {mode: rideMode.current, no: rideNow.current.no, onNext: () => { const all = rides(streetYear), i = all.indexOf(rideMode.current); rideMode.current = all[(i + 1) % all.length]!; refreshRide(n => n + 1)
           const why = rideMode.current !== 'walk' && level.hood && noRide(level.hood, {x: runRef.current?.sim.x ?? 0, z: runRef.current?.sim.z ?? 0, holding: !!runRef.current?.sim.holding, company: !!level.escort}); if (why) showBanner('minor', w('hood.ride.off'), w(`hood.ride.no.${why}`)) }} : undefined} learn={!!hint && hint.step === 'walk' && !hintLater.current}
         title={active ? w(job!.titleKey) : undefined} steps={active ? {n: objIx - job!.from + 1, of: job!.steps} : null} kicker={active && !openNight ? '' : kicker} objective={objective} free={!active} hasTarget={!inEnd && !!hudTarget(run, waypoint, tracked ? focus!.giver : null)} onNotebook={whatNowTap}
-        place={hint || firstEvening ? null : placeName} first={!!hint} banner={banner} near={slate?.alone || inkAt ? null : hudNear} nearThing={hudNear === nearUse ? thingOnCard(streetYear, nearSee) : undefined} cash={play.state.money} stickAt={stickAt}
+        place={hint || firstEvening ? null : placeName} first={!!hint} banner={banner} near={slate?.alone || inkAt || packAt ? null : hudNear} nearThing={hudNear === nearUse ? thingOnCard(streetYear, nearSee) : undefined} cash={play.state.money} stickAt={stickAt}
         onMap={() => go({t: 'open', to: 'map'})} onPause={() => { persist(); go({t: 'open', to: 'pause'}) }} onBag={() => go({t: 'open', to: 'bag'})} onCam={() => setCam(c => c === 'chase' ? 'eyes' : 'chase')}
         onTalk={() => { act.current = true }} onSprint={setSprintOn} onTable={!play.plan && tableOpenFor(play.state, aheadOf(play.state)) ? () => setTableOn(true) : undefined}
         onCut={cutOk ? doCut : undefined} feel={play.plan ? feelHudV : null} voice={voice} heart={heartOf(play.state)}
@@ -3626,7 +3647,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       />
       </div>
       {/* GUIDANCE: the glow at the edge of the glass toward what he is after, and the what-now line under the objective */}
-      {screen === 'playing' && !world && !busView && !inkAt && <div ref={edgeRef} className={css.lgEdge} data-on="false" aria-hidden="true" data-life="hood-edge"><i /><b dir={langDir(langEff)} /></div>}
+      {screen === 'playing' && !world && !busView && !inkAt && !packAt && <div ref={edgeRef} className={css.lgEdge} data-on="false" aria-hidden="true" data-life="hood-edge"><i /><b dir={langDir(langEff)} /></div>}
       {screen === 'playing' && whatOn && (
         <div className={css.lgWhat} role="status" key={whatOn.id} data-life="hood-what-now">
           <p>{whatOn.text}</p>
@@ -3674,7 +3695,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {pgView && screen === 'playing' && (pgView.skill === 'eye' && pgView.eye
         ? <ShirtEyeCard w={w} eye={{...pgView.eye, kit: {...pgView.eye.kit, src: kitCard(club.things, pgView.eye.kit.year) ?? pgView.eye.kit.src}, options: pgView.eye.options.map(o => ({...o, src: kitCard(club.things, o.year) ?? o.src}))}} label={seasonLabel} onPick={right => { const g = pgRef.current; if (g?.skill === 'eye' && g.eye) pgApply.current(glassPick(g, right ? g.eye.right : (g.eye.right + 1) % g.eye.options.length)) }} />
         : <PlayGlass ref={pgEl} w={w} view={pgView} onPress={() => { act.current = true }} onHold={d => { pgHold.current = d }} onPick={i => { const g = pgRef.current; if (g) pgApply.current(glassPick(g, i)) }} onLeave={() => { const g = pgRef.current; if (g) pgApply.current({g, ev: [{k: 'end', result: glassLeave(g)}]}) }} />)}
-      {screen === 'notebook' && <NotebookScreen onTab={toKit} without={noKit} face={faceOf} w={w} book={book} promises={peopleWorkOf(play.state).promises} who={id => names[id as PersonId] ?? w(`hood.who.${id}`)} place={id => w(`hood.place.${id}`)} looking={looking} waypoint={waypoint}
+      {screen === 'notebook' && tableShare && <PrideShare w={w} me={myLife} rows={table} year={streetYear} club={club.skin.name} ink={displayBench.ink} him={() => stageRef.current?.heroPhoto(true, undefined, true) ?? null} link={linkOf(codeOf(myId(storeRef.current), myLife))} cue={cue} reduced={reducedEff} onClose={() => setTableShare(false)} />}
+      {screen === 'notebook' && <NotebookScreen table={<PrideTable w={w} rows={table} me={myLife} who={rowName} face={r => r.who ? faceOf(r.who) : null} clubName={id => CLUB_SPELLINGS[id]?.[0] ?? id} onSend={() => { cue('page'); setTableShare(true) }} onPart={r => { part(storeRef.current, r.id.slice(2)); setMates(friendsOf(storeRef.current)); cue('click') }} />} onTab={toKit} without={noKit} face={faceOf} w={w} book={book} promises={peopleWorkOf(play.state).promises} who={id => names[id as PersonId] ?? w(`hood.who.${id}`)} place={id => w(`hood.place.${id}`)} looking={looking} waypoint={waypoint}
         dream={{can: canDream(play.state.age), view: dreamOf(play.state.flags) ? dreamView(dreamOf(play.state.flags)!, play.state as DreamLife) : null}}
         onDream={id => { const st = playRef.current.state, fl = {...st.flags}; if (id) fl[DREAM_FLAG] = id; else delete fl[DREAM_FLAG]; setPlay({...playRef.current, state: {...st, flags: fl}}); cue('click'); window.setTimeout(persist, 0) }}
         onLook={id => { lookingRef.current = id; setLooking(id) }} onWay={id => { setWaypoint(id as PlaceId | null); waypointRef.current = id as PlaceId | null; persist() }} onClose={() => go({t: 'back'})}>
@@ -3776,6 +3798,16 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         <CardBtn primary onClick={() => setShot(stageRef.current?.photo() ?? null)} life="hood-photo-capture">{w('hood.photo.capture')}</CardBtn>
         <CardBtn quiet onClick={() => { setPhotoMode(false); setShot(null) }} life="hood-photo-exit">{w('hood.photo.exit')}</CardBtn>
       </div>}
+      {packAt && screen === 'playing' && <section className={css.lgScreen} dir={langDir(langEff)} data-solid="true" aria-label={w('hood.pack.title')} data-life="hood-packets">
+        <ScreenHead w={w} title={w('hood.pack.title')} kicker={w(packAt === 'packs' ? 'hood.pack.at' : 'hood.pack.wall')} onClose={() => { cue('click'); setPackAt(null) }}><p className={css.lgCupPride}><em>{w('hood.pack.money', {n: String(play.state.money)})}</em></p></ScreenHead>
+        <PacketCounter w={w} at={packAt} crest={club.things?.crest ?? null} wing={club.things?.wing} pages={album} packs={packAt === 'packs' ? packsAt({...stickerLife(), money: play.state.money}) : []} left={packsLeft(play.state.flags, play.state.week)} money={play.state.money} doubles={doublesOf(play.state.flags)}
+          swaps={packAt === 'swaps' || play.state.age >= COLLECTOR_FROM_AGE ? swapsAt({...stickerLife(), doubles: doublesOf(play.state.flags)}) : null} canPlay={packAt === 'swaps' && swapState({age: play.state.age, week: play.state.week, flags: play.state.flags}) === 'open'} reduced={reducedEff} cue={cue}
+          onOpen={kind => { const st = playRef.current.state, r = openPack({...stickerLife(), money: st.money, flags: st.flags}, kind); if (!r) return null
+            const twice = r.pulled.filter(q => q.double).length; setPlay({...playRef.current, state: {...st, money: r.money, flags: {...r.flags, [DOUBLES_FLAG]: doublesOf(st.flags) + twice}}})
+            for (const q of r.pulled) if (!q.double) paste(q.card, true); window.setTimeout(persist, 0); return r.pulled }}
+          onSwap={id => { const st = playRef.current.state, s = swapsAt({...stickerLife(), doubles: doublesOf(st.flags)}).find(q => q.card.id === id); if (!s?.can) return null
+            setPlay({...playRef.current, state: {...st, flags: {...st.flags, [DOUBLES_FLAG]: doublesOf(st.flags) - s.price}}}); paste(s.card, true); window.setTimeout(persist, 0); return {card: s.card, double: false, scarce: s.scarce} }}
+          onPlay={() => { setPackAt(null); openScript(ultraTalk('swap')) }} onStick={() => { setPackAt(null); go({t: 'open', to: 'album'}) }} /></section>}
       {inkAt && screen === 'playing' && <section className={css.lgScreen + ' ' + css.lgCup} dir={langDir(langEff)} data-solid="true" aria-label={w('hood.ink.title')} data-life="hood-tattoo">
         <ScreenHead w={w} title={w('hood.ink.title')} kicker={w('hood.place.tattoo')} onClose={closeInk}><p className={css.lgCupPride}><em>{w('hood.cup.money', {n: String(play.state.money)})}</em></p></ScreenHead>
         <TattooRoom w={w} photo={inkPhoto} at={inkAt} wall={inkWall(inkAt, play.state, inkFacts)} facts={inkFacts} trying={inkTry?.art ?? null} still={reducedEff} onPart={p => { cue('click'); setInkTry(null); setInkAt(p) }} onTry={a => { cue('pickup'); setInkTry(a ? {at: inkAt, art: a} : null) }} onNeedle={() => cue('needle')} onInk={a => buyInk(inkAt, a)} /></section>}

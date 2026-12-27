@@ -1,0 +1,1284 @@
+{
+ "stickers": {
+  "hapoel-tel-aviv:14@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/14-1980.webp",
+   "rev": "7fa851ffb4"
+  },
+  "hapoel-tel-aviv:14@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/14-1990.webp",
+   "rev": "b41c012607"
+  },
+  "hapoel-tel-aviv:15@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/15-1980.webp",
+   "rev": "6f813911a0"
+  },
+  "hapoel-tel-aviv:15@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/15-1990.webp",
+   "rev": "81b5a7872f"
+  },
+  "hapoel-tel-aviv:17@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/17-1980.webp",
+   "rev": "ea0a0c334a"
+  },
+  "hapoel-tel-aviv:17@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/17-1990.webp",
+   "rev": "f8932f13b1"
+  },
+  "hapoel-tel-aviv:18@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/18-1980.webp",
+   "rev": "6b5d37d973"
+  },
+  "hapoel-tel-aviv:18@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/18-1990.webp",
+   "rev": "0ce41b7d91"
+  },
+  "hapoel-tel-aviv:19@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/19-1980.webp",
+   "rev": "333b2a25d5"
+  },
+  "hapoel-tel-aviv:19@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/19-1990.webp",
+   "rev": "078143f558"
+  },
+  "hapoel-tel-aviv:20@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/20-1980.webp",
+   "rev": "7ad88667e6"
+  },
+  "hapoel-tel-aviv:20@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/20-1990.webp",
+   "rev": "4525076bfa"
+  },
+  "hapoel-tel-aviv:20@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/20-2000.webp",
+   "rev": "407c0289c9"
+  },
+  "hapoel-tel-aviv:21@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/21-1990.webp",
+   "rev": "76fda29e7a"
+  },
+  "hapoel-tel-aviv:21@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/21-2000.webp",
+   "rev": "d57585fb47"
+  },
+  "hapoel-tel-aviv:22@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/22-1990.webp",
+   "rev": "751d9f193d"
+  },
+  "hapoel-tel-aviv:22@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/22-2000.webp",
+   "rev": "c7797ecaa9"
+  },
+  "hapoel-tel-aviv:23@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/23-1990.webp",
+   "rev": "a7039fd08a"
+  },
+  "hapoel-tel-aviv:23@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/23-2000.webp",
+   "rev": "a29cdfd198"
+  },
+  "hapoel-tel-aviv:24@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/24-1990.webp",
+   "rev": "2bd9268bf1"
+  },
+  "hapoel-tel-aviv:24@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/24-2000.webp",
+   "rev": "4340a62531"
+  },
+  "hapoel-tel-aviv:24@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/24-2010.webp",
+   "rev": "83a513e88e"
+  },
+  "hapoel-tel-aviv:25@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/25-2000.webp",
+   "rev": "f452a07313"
+  },
+  "hapoel-tel-aviv:25@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/25-2010.webp",
+   "rev": "eeceeb27de"
+  },
+  "hapoel-tel-aviv:26@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/26-2000.webp",
+   "rev": "d0f2f02411"
+  },
+  "hapoel-tel-aviv:26@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/26-2010.webp",
+   "rev": "889a6c7260"
+  },
+  "hapoel-tel-aviv:27@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/27-2000.webp",
+   "rev": "8039d99963"
+  },
+  "hapoel-tel-aviv:27@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/27-2010.webp",
+   "rev": "d74935728b"
+  },
+  "hapoel-tel-aviv:28@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/28-2000.webp",
+   "rev": "6b579b6af1"
+  },
+  "hapoel-tel-aviv:28@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/28-2010.webp",
+   "rev": "29c488573d"
+  },
+  "hapoel-tel-aviv:29@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/29-2000.webp",
+   "rev": "1aec2ecd1f"
+  },
+  "hapoel-tel-aviv:29@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/29-2010.webp",
+   "rev": "3a445ef8ea"
+  },
+  "hapoel-tel-aviv:29@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/29-2020.webp",
+   "rev": "0128e3da16"
+  },
+  "hapoel-tel-aviv:30@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/30-2000.webp",
+   "rev": "a46193fbe8"
+  },
+  "hapoel-tel-aviv:30@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/30-2010.webp",
+   "rev": "fc183814ca"
+  },
+  "hapoel-tel-aviv:30@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/30-2020.webp",
+   "rev": "347f704800"
+  },
+  "hapoel-tel-aviv:32@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/32-2010.webp",
+   "rev": "b095bd518f"
+  },
+  "hapoel-tel-aviv:32@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/32-2020.webp",
+   "rev": "bd20a402e8"
+  },
+  "hapoel-tel-aviv:33@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/33-2010.webp",
+   "rev": "044e9c69c0"
+  },
+  "hapoel-tel-aviv:33@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/33-2020.webp",
+   "rev": "e32d3abf9a"
+  },
+  "hapoel-tel-aviv:34@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/34-2010.webp",
+   "rev": "c3b00ef497"
+  },
+  "hapoel-tel-aviv:34@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/34-2020.webp",
+   "rev": "7efe24f649"
+  },
+  "hapoel-tel-aviv:35@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/35-2010.webp",
+   "rev": "20a5fd2fa0"
+  },
+  "hapoel-tel-aviv:35@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/35-2020.webp",
+   "rev": "d204417a4a"
+  },
+  "hapoel-tel-aviv:36@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/36-2010.webp",
+   "rev": "e646a87921"
+  },
+  "hapoel-tel-aviv:36@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/36-2020.webp",
+   "rev": "b9b81f42c1"
+  },
+  "hapoel-tel-aviv:p:p_e095627750@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/p_e095627750-1980.webp",
+   "rev": "75fc2f9324"
+  },
+  "hapoel-tel-aviv:p:p_e095627750@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/p_e095627750-1990.webp",
+   "rev": "784a028a0c"
+  },
+  "hapoel-tel-aviv:p:p_e095627750@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/p_e095627750-2000.webp",
+   "rev": "7ad7d46464"
+  },
+  "hapoel-tel-aviv:p:p_c324982118@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_005edac39a-1980.webp",
+   "rev": "4737b1b063"
+  },
+  "hapoel-tel-aviv:p:p_c324982118@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_005edac39a-1990.webp",
+   "rev": "aed42fc2eb"
+  },
+  "hapoel-tel-aviv:p:p_29ba0c2a95@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_b43985bad2-1980.webp",
+   "rev": "c7a80b1b26"
+  },
+  "hapoel-tel-aviv:p:p_29ba0c2a95@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_b43985bad2-1990.webp",
+   "rev": "655be928d7"
+  },
+  "hapoel-tel-aviv:p:p_1033757525@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_5b2a358f38-1980.webp",
+   "rev": "373254433b"
+  },
+  "hapoel-tel-aviv:p:p_1033757525@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_5b2a358f38-1990.webp",
+   "rev": "23ff34a745"
+  },
+  "hapoel-tel-aviv:p:p_75ef40e9c5@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_35b4912c11-1980.webp",
+   "rev": "5c18a3bf26"
+  },
+  "hapoel-tel-aviv:p:p_75ef40e9c5@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_35b4912c11-1990.webp",
+   "rev": "7542ce97be"
+  },
+  "hapoel-tel-aviv:p:p_d33d2b7eec@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a586937ee8-1980.webp",
+   "rev": "596a58d873"
+  },
+  "hapoel-tel-aviv:p:p_d33d2b7eec@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a586937ee8-1990.webp",
+   "rev": "a5dc81d3cd"
+  },
+  "hapoel-tel-aviv:p:p_8cca01eddc@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_7e085ebe24-1980.webp",
+   "rev": "d97cb4b617"
+  },
+  "hapoel-tel-aviv:p:p_8cca01eddc@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_7e085ebe24-1990.webp",
+   "rev": "e3de658413"
+  },
+  "hapoel-tel-aviv:p:p_a8459249bd@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_80935c0312-1980.webp",
+   "rev": "2277fd5be1"
+  },
+  "hapoel-tel-aviv:p:p_a8459249bd@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_80935c0312-1990.webp",
+   "rev": "10ff57a0be"
+  },
+  "hapoel-tel-aviv:p:p_d41b1a477b@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_14ff822058-1980.webp",
+   "rev": "b51593d006"
+  },
+  "hapoel-tel-aviv:p:p_d41b1a477b@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_14ff822058-1990.webp",
+   "rev": "24c1d576e8"
+  },
+  "hapoel-tel-aviv:p:p_d5858e71c4@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_3eadfe0fc2-1980.webp",
+   "rev": "bb9c6e10fb"
+  },
+  "hapoel-tel-aviv:p:p_d5858e71c4@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_3eadfe0fc2-1990.webp",
+   "rev": "a817477c41"
+  },
+  "hapoel-tel-aviv:p:p_967d4b240c@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2e63a1710d-1980.webp",
+   "rev": "f94e33340d"
+  },
+  "hapoel-tel-aviv:p:p_967d4b240c@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2e63a1710d-1990.webp",
+   "rev": "e660abb660"
+  },
+  "hapoel-tel-aviv:p:p_af404e42dc@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_d4413c4ee5-1980.webp",
+   "rev": "2ef978bfd0"
+  },
+  "hapoel-tel-aviv:p:p_af404e42dc@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_d4413c4ee5-1990.webp",
+   "rev": "c18720c5d9"
+  },
+  "hapoel-tel-aviv:p:p_cd5e023a2e@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2ade8b62d5-1980.webp",
+   "rev": "401850a0a9"
+  },
+  "hapoel-tel-aviv:p:p_cd5e023a2e@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2ade8b62d5-1990.webp",
+   "rev": "f12fec2194"
+  },
+  "hapoel-tel-aviv:p:p_3acb6dedd8@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_9492bca5d4-1980.webp",
+   "rev": "2d2bdf4e97"
+  },
+  "hapoel-tel-aviv:p:p_3acb6dedd8@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_9492bca5d4-1990.webp",
+   "rev": "511af88a02"
+  },
+  "hapoel-tel-aviv:p:p_cd9d148325@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a8c7365551-1980.webp",
+   "rev": "d5e8867276"
+  },
+  "hapoel-tel-aviv:p:p_cd9d148325@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a8c7365551-1990.webp",
+   "rev": "80f00831c1"
+  },
+  "hapoel-tel-aviv:p:p_96d00d5348@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_0942ce78c9-1980.webp",
+   "rev": "7b97d0790c"
+  },
+  "hapoel-tel-aviv:p:p_96d00d5348@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_0942ce78c9-1990.webp",
+   "rev": "4dd5523f86"
+  },
+  "hapoel-tel-aviv:p:p_9499858769@1980": {
+   "file": "/album/decades/hapoel-tel-aviv/p_9499858769-1980.webp",
+   "rev": "3273fa06a7"
+  },
+  "hapoel-tel-aviv:p:p_9499858769@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/p_9499858769-1990.webp",
+   "rev": "c918f9df61"
+  },
+  "hapoel-tel-aviv:p:p_7c9ce04140@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_9d066b27d0-1990.webp",
+   "rev": "9b24f63fc2"
+  },
+  "hapoel-tel-aviv:p:p_7c9ce04140@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_9d066b27d0-2000.webp",
+   "rev": "1623b6ffbe"
+  },
+  "hapoel-tel-aviv:p:p_4d1f536de0@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_32a9e099cc-1990.webp",
+   "rev": "123e49efe0"
+  },
+  "hapoel-tel-aviv:p:p_4d1f536de0@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_32a9e099cc-2000.webp",
+   "rev": "9b259d10d8"
+  },
+  "hapoel-tel-aviv:p:p_b5d64bece3@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_11fab2be23-1990.webp",
+   "rev": "924486fdfd"
+  },
+  "hapoel-tel-aviv:p:p_b5d64bece3@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_11fab2be23-2000.webp",
+   "rev": "27a0d1ea84"
+  },
+  "hapoel-tel-aviv:p:p_7664d34669@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_0248ffd258-1990.webp",
+   "rev": "b4d19f5722"
+  },
+  "hapoel-tel-aviv:p:p_7664d34669@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_0248ffd258-2000.webp",
+   "rev": "c6f3418817"
+  },
+  "hapoel-tel-aviv:p:p_aafc47b09f@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_101b01ac2b-1990.webp",
+   "rev": "a3a7e33072"
+  },
+  "hapoel-tel-aviv:p:p_aafc47b09f@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_101b01ac2b-2000.webp",
+   "rev": "0c6b16eff1"
+  },
+  "hapoel-tel-aviv:p:p_f519e72f4b@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_3b92af940e-1990.webp",
+   "rev": "6110715836"
+  },
+  "hapoel-tel-aviv:p:p_f519e72f4b@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_3b92af940e-2000.webp",
+   "rev": "6d5f7cc39f"
+  },
+  "hapoel-tel-aviv:p:p_375eedf27f@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_62fcf4c2d2-1990.webp",
+   "rev": "3986087781"
+  },
+  "hapoel-tel-aviv:p:p_375eedf27f@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_62fcf4c2d2-2000.webp",
+   "rev": "ccf522bdd7"
+  },
+  "hapoel-tel-aviv:p:p_ed1610b21e@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_657b29a2e9-1990.webp",
+   "rev": "c868125ff5"
+  },
+  "hapoel-tel-aviv:p:p_ed1610b21e@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_657b29a2e9-2000.webp",
+   "rev": "5951bf5bdf"
+  },
+  "hapoel-tel-aviv:p:p_3508fedb99@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_72352fe376-1990.webp",
+   "rev": "43e079514e"
+  },
+  "hapoel-tel-aviv:p:p_3508fedb99@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_72352fe376-2000.webp",
+   "rev": "f197dc36fd"
+  },
+  "hapoel-tel-aviv:p:p_f76834937e@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_63919f4d1e-1990.webp",
+   "rev": "7840b87808"
+  },
+  "hapoel-tel-aviv:p:p_f76834937e@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_63919f4d1e-2000.webp",
+   "rev": "61d1e23bef"
+  },
+  "hapoel-tel-aviv:p:p_6c61f19a2c@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_cdfd364f4d-1990.webp",
+   "rev": "e2923894da"
+  },
+  "hapoel-tel-aviv:p:p_6c61f19a2c@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_cdfd364f4d-2000.webp",
+   "rev": "1d0f676fb9"
+  },
+  "hapoel-tel-aviv:p:p_34eb87490c@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2c1f942cea-1990.webp",
+   "rev": "2119b0baf7"
+  },
+  "hapoel-tel-aviv:p:p_34eb87490c@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2c1f942cea-2000.webp",
+   "rev": "4bad9f1e9c"
+  },
+  "hapoel-tel-aviv:p:p_3f6380cdd9@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a649128499-1990.webp",
+   "rev": "87e4db033a"
+  },
+  "hapoel-tel-aviv:p:p_3f6380cdd9@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a649128499-2000.webp",
+   "rev": "c9c6db92f4"
+  },
+  "hapoel-tel-aviv:p:p_46676d770e@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_1163419b2c-1990.webp",
+   "rev": "718ae3871b"
+  },
+  "hapoel-tel-aviv:p:p_46676d770e@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_1163419b2c-2000.webp",
+   "rev": "f5c9ea3278"
+  },
+  "hapoel-tel-aviv:p:p_3c34db1727@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_481a21ae7b-1990.webp",
+   "rev": "150fa02e9f"
+  },
+  "hapoel-tel-aviv:p:p_3c34db1727@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_481a21ae7b-2000.webp",
+   "rev": "07f0226d90"
+  },
+  "hapoel-tel-aviv:p:p_3c34db1727@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_481a21ae7b-2010.webp",
+   "rev": "ceb88a1a45"
+  },
+  "hapoel-tel-aviv:p:p_b09152b9d6@1990": {
+   "file": "/album/decades/hapoel-tel-aviv/p_b09152b9d6-1990.webp",
+   "rev": "3cc43fe81c"
+  },
+  "hapoel-tel-aviv:p:p_b09152b9d6@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/p_b09152b9d6-2000.webp",
+   "rev": "e1c065f198"
+  },
+  "hapoel-tel-aviv:p:p_3efab145df@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_ceb01c8750-2000.webp",
+   "rev": "85d758d097"
+  },
+  "hapoel-tel-aviv:p:p_3efab145df@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_ceb01c8750-2010.webp",
+   "rev": "87efeac321"
+  },
+  "hapoel-tel-aviv:p:p_56a0e6382c@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/p_56a0e6382c-2000.webp",
+   "rev": "bbc14e97d6"
+  },
+  "hapoel-tel-aviv:p:p_56a0e6382c@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_56a0e6382c-2010.webp",
+   "rev": "345c4de230"
+  },
+  "hapoel-tel-aviv:p:p_4ede2d4c2f@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_de02f2a93e-2000.webp",
+   "rev": "89c27ef371"
+  },
+  "hapoel-tel-aviv:p:p_4ede2d4c2f@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_de02f2a93e-2010.webp",
+   "rev": "cf77f153a0"
+  },
+  "hapoel-tel-aviv:p:p_f4d9404511@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2b46fc9a5d-2000.webp",
+   "rev": "af1285a9da"
+  },
+  "hapoel-tel-aviv:p:p_f4d9404511@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_2b46fc9a5d-2010.webp",
+   "rev": "8bf26b438a"
+  },
+  "hapoel-tel-aviv:p:p_6d9974711f@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_0af42cfc53-2000.webp",
+   "rev": "6eb47278f3"
+  },
+  "hapoel-tel-aviv:p:p_6d9974711f@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_0af42cfc53-2010.webp",
+   "rev": "9ad9fcaa74"
+  },
+  "hapoel-tel-aviv:p:p_b10f839818@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a1ff645f07-2000.webp",
+   "rev": "ea4ba76336"
+  },
+  "hapoel-tel-aviv:p:p_b10f839818@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_a1ff645f07-2010.webp",
+   "rev": "a575e5d62a"
+  },
+  "hapoel-tel-aviv:p:p_dff7d98add@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_1b1cd54ba4-2000.webp",
+   "rev": "d9661d4d96"
+  },
+  "hapoel-tel-aviv:p:p_dff7d98add@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_1b1cd54ba4-2010.webp",
+   "rev": "fbdaa1d180"
+  },
+  "hapoel-tel-aviv:p:p_393f104107@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/p_393f104107-2000.webp",
+   "rev": "69aa59f4a5"
+  },
+  "hapoel-tel-aviv:p:p_393f104107@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_393f104107-2010.webp",
+   "rev": "f6f14f7781"
+  },
+  "hapoel-tel-aviv:p:p_3362416fff@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/p_3362416fff-2000.webp",
+   "rev": "d833cee318"
+  },
+  "hapoel-tel-aviv:p:p_3362416fff@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_3362416fff-2010.webp",
+   "rev": "55b7532f40"
+  },
+  "hapoel-tel-aviv:p:p_0b04f3bfc5@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_8960058708-2000.webp",
+   "rev": "9feaaca475"
+  },
+  "hapoel-tel-aviv:p:p_0b04f3bfc5@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_8960058708-2010.webp",
+   "rev": "efde1bd6ca"
+  },
+  "hapoel-tel-aviv:p:p_b150788697@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_49d51a1530-2000.webp",
+   "rev": "5f0e71a7a1"
+  },
+  "hapoel-tel-aviv:p:p_b150788697@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_49d51a1530-2010.webp",
+   "rev": "4d4e732fb6"
+  },
+  "hapoel-tel-aviv:p:p_71c1c818bd@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_10165454e5-2000.webp",
+   "rev": "0e0b452d2a"
+  },
+  "hapoel-tel-aviv:p:p_71c1c818bd@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_10165454e5-2010.webp",
+   "rev": "afd77e2b50"
+  },
+  "hapoel-tel-aviv:p:p_3bc697d2f3@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_508e08ff0a-2010.webp",
+   "rev": "b598a27edf"
+  },
+  "hapoel-tel-aviv:p:p_3bc697d2f3@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_508e08ff0a-2020.webp",
+   "rev": "b450f83486"
+  },
+  "hapoel-tel-aviv:p:p_22f2ce2f73@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_22f2ce2f73-2010.webp",
+   "rev": "0d0377f1ce"
+  },
+  "hapoel-tel-aviv:p:p_22f2ce2f73@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_22f2ce2f73-2020.webp",
+   "rev": "148a937783"
+  },
+  "hapoel-tel-aviv:p:p_9c70058156@2000": {
+   "file": "/album/decades/hapoel-tel-aviv/p_9c70058156-2000.webp",
+   "rev": "f1b01d7454"
+  },
+  "hapoel-tel-aviv:p:p_9c70058156@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_9c70058156-2010.webp",
+   "rev": "e9b4077f41"
+  },
+  "hapoel-tel-aviv:p:p_dd86df8ba8@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_dd86df8ba8-2010.webp",
+   "rev": "33a2a88323"
+  },
+  "hapoel-tel-aviv:p:p_dd86df8ba8@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_dd86df8ba8-2020.webp",
+   "rev": "c58e32a60b"
+  },
+  "hapoel-tel-aviv:p:p_d73bf6d73e@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_aa45240e68-2010.webp",
+   "rev": "a1a8b3a529"
+  },
+  "hapoel-tel-aviv:p:p_d73bf6d73e@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_aa45240e68-2020.webp",
+   "rev": "4588348faa"
+  },
+  "hapoel-tel-aviv:p:p_f3d90770ef@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_99f6a1c34a-2010.webp",
+   "rev": "fe475e56a8"
+  },
+  "hapoel-tel-aviv:p:p_f3d90770ef@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_99f6a1c34a-2020.webp",
+   "rev": "10beeca850"
+  },
+  "hapoel-tel-aviv:p:p_582a5ea57b@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_582a5ea57b-2010.webp",
+   "rev": "8a63c6c9f1"
+  },
+  "hapoel-tel-aviv:p:p_582a5ea57b@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_582a5ea57b-2020.webp",
+   "rev": "0533249603"
+  },
+  "hapoel-tel-aviv:p:p_af212b67c4@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_af212b67c4-2010.webp",
+   "rev": "af5f949ee5"
+  },
+  "hapoel-tel-aviv:p:p_af212b67c4@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_af212b67c4-2020.webp",
+   "rev": "e18ca583d0"
+  },
+  "hapoel-tel-aviv:p:p_27b971c66a@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_27b971c66a-2010.webp",
+   "rev": "d8b9acbbf0"
+  },
+  "hapoel-tel-aviv:p:p_27b971c66a@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_27b971c66a-2020.webp",
+   "rev": "84bab03278"
+  },
+  "hapoel-tel-aviv:p:p_5be41085a6@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_5be41085a6-2010.webp",
+   "rev": "f8d7b414e4"
+  },
+  "hapoel-tel-aviv:p:p_5be41085a6@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_5be41085a6-2020.webp",
+   "rev": "c32182be42"
+  },
+  "hapoel-tel-aviv:p:p_ea3357e961@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_ea3357e961-2010.webp",
+   "rev": "167bc41255"
+  },
+  "hapoel-tel-aviv:p:p_ea3357e961@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_ea3357e961-2020.webp",
+   "rev": "70a246acd1"
+  },
+  "hapoel-tel-aviv:p:p_2b7f0497cc@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_22b25fbfa7-2010.webp",
+   "rev": "97500e0a30"
+  },
+  "hapoel-tel-aviv:p:p_2b7f0497cc@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_22b25fbfa7-2020.webp",
+   "rev": "2563723be1"
+  },
+  "hapoel-tel-aviv:p:p_07ab67e62d@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_42a31a3d5a-2010.webp",
+   "rev": "9e5ba5f3ef"
+  },
+  "hapoel-tel-aviv:p:p_07ab67e62d@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/pl_42a31a3d5a-2020.webp",
+   "rev": "45c5cb1c9a"
+  },
+  "hapoel-tel-aviv:p:p_d7da5a15cf@2010": {
+   "file": "/album/decades/hapoel-tel-aviv/p_d7da5a15cf-2010.webp",
+   "rev": "e453bdde55"
+  },
+  "hapoel-tel-aviv:p:p_d7da5a15cf@2020": {
+   "file": "/album/decades/hapoel-tel-aviv/p_d7da5a15cf-2020.webp",
+   "rev": "91678b0141"
+  },
+  "panathinaikos:11@1980": {
+   "file": "/album/decades/panathinaikos/11-1980.webp",
+   "rev": "0debf06105"
+  },
+  "panathinaikos:11@1990": {
+   "file": "/album/decades/panathinaikos/11-1990.webp",
+   "rev": "a7c5849f28"
+  },
+  "panathinaikos:12@1980": {
+   "file": "/album/decades/panathinaikos/12-1980.webp",
+   "rev": "43212fbbea"
+  },
+  "panathinaikos:12@1990": {
+   "file": "/album/decades/panathinaikos/12-1990.webp",
+   "rev": "10195c31b0"
+  },
+  "panathinaikos:13@1980": {
+   "file": "/album/decades/panathinaikos/13-1980.webp",
+   "rev": "e659758416"
+  },
+  "panathinaikos:13@1990": {
+   "file": "/album/decades/panathinaikos/13-1990.webp",
+   "rev": "3f2adb3369"
+  },
+  "panathinaikos:14@1980": {
+   "file": "/album/decades/panathinaikos/14-1980.webp",
+   "rev": "896aaa796a"
+  },
+  "panathinaikos:14@1990": {
+   "file": "/album/decades/panathinaikos/14-1990.webp",
+   "rev": "a750b8d513"
+  },
+  "panathinaikos:15@1980": {
+   "file": "/album/decades/panathinaikos/15-1980.webp",
+   "rev": "676c5cb8df"
+  },
+  "panathinaikos:15@1990": {
+   "file": "/album/decades/panathinaikos/15-1990.webp",
+   "rev": "4b0b36f853"
+  },
+  "panathinaikos:16@1980": {
+   "file": "/album/decades/panathinaikos/16-1980.webp",
+   "rev": "fdeac0f2b3"
+  },
+  "panathinaikos:16@1990": {
+   "file": "/album/decades/panathinaikos/16-1990.webp",
+   "rev": "6097c3d714"
+  },
+  "panathinaikos:17@1990": {
+   "file": "/album/decades/panathinaikos/17-1990.webp",
+   "rev": "decb95cb39"
+  },
+  "panathinaikos:17@2000": {
+   "file": "/album/decades/panathinaikos/17-2000.webp",
+   "rev": "d32d6be4e1"
+  },
+  "panathinaikos:18@1990": {
+   "file": "/album/decades/panathinaikos/18-1990.webp",
+   "rev": "9d21ca9b71"
+  },
+  "panathinaikos:18@2000": {
+   "file": "/album/decades/panathinaikos/18-2000.webp",
+   "rev": "02bf45a2c3"
+  },
+  "panathinaikos:19@1990": {
+   "file": "/album/decades/panathinaikos/19-1990.webp",
+   "rev": "dd5e2192b2"
+  },
+  "panathinaikos:19@2000": {
+   "file": "/album/decades/panathinaikos/19-2000.webp",
+   "rev": "eb4c5c53c2"
+  },
+  "panathinaikos:20@1990": {
+   "file": "/album/decades/panathinaikos/20-1990.webp",
+   "rev": "c92292d7cd"
+  },
+  "panathinaikos:20@2000": {
+   "file": "/album/decades/panathinaikos/20-2000.webp",
+   "rev": "dad2683e73"
+  },
+  "panathinaikos:22@1990": {
+   "file": "/album/decades/panathinaikos/22-1990.webp",
+   "rev": "1e211eb310"
+  },
+  "panathinaikos:22@2000": {
+   "file": "/album/decades/panathinaikos/22-2000.webp",
+   "rev": "6b60766d67"
+  },
+  "panathinaikos:22@2010": {
+   "file": "/album/decades/panathinaikos/22-2010.webp",
+   "rev": "5a9aaac32a"
+  },
+  "panathinaikos:23@2000": {
+   "file": "/album/decades/panathinaikos/23-2000.webp",
+   "rev": "6038790e2f"
+  },
+  "panathinaikos:23@2010": {
+   "file": "/album/decades/panathinaikos/23-2010.webp",
+   "rev": "762977233c"
+  },
+  "panathinaikos:24@2000": {
+   "file": "/album/decades/panathinaikos/24-2000.webp",
+   "rev": "3897aa5dbc"
+  },
+  "panathinaikos:24@2010": {
+   "file": "/album/decades/panathinaikos/24-2010.webp",
+   "rev": "cee6f4f5a6"
+  },
+  "panathinaikos:27@2010": {
+   "file": "/album/decades/panathinaikos/27-2010.webp",
+   "rev": "132ba3647e"
+  },
+  "panathinaikos:27@2020": {
+   "file": "/album/decades/panathinaikos/27-2020.webp",
+   "rev": "437cd8f482"
+  },
+  "panathinaikos:28@2010": {
+   "file": "/album/decades/panathinaikos/28-2010.webp",
+   "rev": "700dae6d34"
+  },
+  "panathinaikos:28@2020": {
+   "file": "/album/decades/panathinaikos/28-2020.webp",
+   "rev": "a5c01e03c5"
+  },
+  "panathinaikos:29@2010": {
+   "file": "/album/decades/panathinaikos/29-2010.webp",
+   "rev": "f4f15a51bb"
+  },
+  "panathinaikos:29@2020": {
+   "file": "/album/decades/panathinaikos/29-2020.webp",
+   "rev": "499cf9fc0a"
+  },
+  "panathinaikos:30@2010": {
+   "file": "/album/decades/panathinaikos/30-2010.webp",
+   "rev": "725ad9dda9"
+  },
+  "panathinaikos:30@2020": {
+   "file": "/album/decades/panathinaikos/30-2020.webp",
+   "rev": "fd937ac9ac"
+  },
+  "panathinaikos:31@2010": {
+   "file": "/album/decades/panathinaikos/31-2010.webp",
+   "rev": "5d4573aef4"
+  },
+  "panathinaikos:31@2020": {
+   "file": "/album/decades/panathinaikos/31-2020.webp",
+   "rev": "3198f8ec45"
+  },
+  "panathinaikos:p:nikos-karelis@1980": {
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-1980.webp",
+   "rev": "c050e73586"
+  },
+  "panathinaikos:p:nikos-karelis@1990": {
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-1990.webp",
+   "rev": "ebcfc8fbc1"
+  },
+  "panathinaikos:p:nikos-karelis@2000": {
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-2000.webp",
+   "rev": "18e47a53b5"
+  },
+  "panathinaikos:p:nikos-karelis@2010": {
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-2010.webp",
+   "rev": "8263d2d627"
+  },
+  "panathinaikos:p:dimitris-saravakos@1980": {
+   "file": "/album/decades/panathinaikos/pl_19b679ad8e-1980.webp",
+   "rev": "04800cb993"
+  },
+  "panathinaikos:p:dimitris-saravakos@1990": {
+   "file": "/album/decades/panathinaikos/pl_19b679ad8e-1990.webp",
+   "rev": "2dd96b47a2"
+  },
+  "panathinaikos:p:wv-93f2171879@1980": {
+   "file": "/album/decades/panathinaikos/wv-93f2171879-1980.webp",
+   "rev": "ffbba187ff"
+  },
+  "panathinaikos:p:wv-93f2171879@1990": {
+   "file": "/album/decades/panathinaikos/wv-93f2171879-1990.webp",
+   "rev": "1a3899ef5f"
+  },
+  "panathinaikos:p:wv-1394773f62@1980": {
+   "file": "/album/decades/panathinaikos/wv-1394773f62-1980.webp",
+   "rev": "7cfe356d01"
+  },
+  "panathinaikos:p:wv-1394773f62@1990": {
+   "file": "/album/decades/panathinaikos/wv-1394773f62-1990.webp",
+   "rev": "a8bb19417e"
+  },
+  "panathinaikos:p:wv-c9fc6a8eeb@1980": {
+   "file": "/album/decades/panathinaikos/wv-c9fc6a8eeb-1980.webp",
+   "rev": "95c2eaae76"
+  },
+  "panathinaikos:p:wv-c9fc6a8eeb@1990": {
+   "file": "/album/decades/panathinaikos/wv-c9fc6a8eeb-1990.webp",
+   "rev": "e232748841"
+  },
+  "panathinaikos:p:wv-e1268735aa@1980": {
+   "file": "/album/decades/panathinaikos/pl_3e58cbdac9-1980.webp",
+   "rev": "99869b6cc5"
+  },
+  "panathinaikos:p:wv-e1268735aa@1990": {
+   "file": "/album/decades/panathinaikos/pl_3e58cbdac9-1990.webp",
+   "rev": "3d85922b3d"
+  },
+  "panathinaikos:p:wv-148ec948e6@1980": {
+   "file": "/album/decades/panathinaikos/wv-148ec948e6-1980.webp",
+   "rev": "bf8a0b318e"
+  },
+  "panathinaikos:p:wv-148ec948e6@1990": {
+   "file": "/album/decades/panathinaikos/wv-148ec948e6-1990.webp",
+   "rev": "81851313af"
+  },
+  "panathinaikos:p:wv-c05c4e62d2@1980": {
+   "file": "/album/decades/panathinaikos/wv-c05c4e62d2-1980.webp",
+   "rev": "052c251ca9"
+  },
+  "panathinaikos:p:wv-c05c4e62d2@1990": {
+   "file": "/album/decades/panathinaikos/wv-c05c4e62d2-1990.webp",
+   "rev": "6943a7d087"
+  },
+  "panathinaikos:p:wv-98eea958e7@1980": {
+   "file": "/album/decades/panathinaikos/wv-98eea958e7-1980.webp",
+   "rev": "6aa678b105"
+  },
+  "panathinaikos:p:wv-98eea958e7@1990": {
+   "file": "/album/decades/panathinaikos/wv-98eea958e7-1990.webp",
+   "rev": "1f7af9d9c1"
+  },
+  "panathinaikos:p:wv-5bdf18881e@1980": {
+   "file": "/album/decades/panathinaikos/wv-5bdf18881e-1980.webp",
+   "rev": "2e86f2622c"
+  },
+  "panathinaikos:p:wv-5bdf18881e@1990": {
+   "file": "/album/decades/panathinaikos/wv-5bdf18881e-1990.webp",
+   "rev": "255f2bf5d3"
+  },
+  "panathinaikos:p:wv-0bfad15c9a@1980": {
+   "file": "/album/decades/panathinaikos/wv-0bfad15c9a-1980.webp",
+   "rev": "26539b04e0"
+  },
+  "panathinaikos:p:wv-0bfad15c9a@1990": {
+   "file": "/album/decades/panathinaikos/wv-0bfad15c9a-1990.webp",
+   "rev": "ec5f02badb"
+  },
+  "panathinaikos:p:wv-d5cbd558d7@1990": {
+   "file": "/album/decades/panathinaikos/wv-d5cbd558d7-1990.webp",
+   "rev": "e9462c6aa7"
+  },
+  "panathinaikos:p:wv-d5cbd558d7@2000": {
+   "file": "/album/decades/panathinaikos/wv-d5cbd558d7-2000.webp",
+   "rev": "38996fe5a1"
+  },
+  "panathinaikos:p:nikos-liberopoulos@1990": {
+   "file": "/album/decades/panathinaikos/pl_b1f2dbfb67-1990.webp",
+   "rev": "9facfddc6f"
+  },
+  "panathinaikos:p:nikos-liberopoulos@2000": {
+   "file": "/album/decades/panathinaikos/pl_b1f2dbfb67-2000.webp",
+   "rev": "b771ebcaad"
+  },
+  "panathinaikos:p:wv-9dfb56c2f6@1990": {
+   "file": "/album/decades/panathinaikos/pl_5db301c4af-1990.webp",
+   "rev": "a83a4ae86f"
+  },
+  "panathinaikos:p:wv-9dfb56c2f6@2000": {
+   "file": "/album/decades/panathinaikos/pl_5db301c4af-2000.webp",
+   "rev": "04b8c74b44"
+  },
+  "panathinaikos:p:georgios-alexopoulos@1990": {
+   "file": "/album/decades/panathinaikos/pl_d5fe4b8fea-1990.webp",
+   "rev": "f584335c91"
+  },
+  "panathinaikos:p:georgios-alexopoulos@2000": {
+   "file": "/album/decades/panathinaikos/pl_d5fe4b8fea-2000.webp",
+   "rev": "b4b32d4733"
+  },
+  "panathinaikos:p:leonidas-vokolos@1990": {
+   "file": "/album/decades/panathinaikos/leonidas-vokolos-1990.webp",
+   "rev": "95746c828d"
+  },
+  "panathinaikos:p:leonidas-vokolos@2000": {
+   "file": "/album/decades/panathinaikos/leonidas-vokolos-2000.webp",
+   "rev": "d3cbf51290"
+  },
+  "panathinaikos:p:karl-heinz-pflipsen@1990": {
+   "file": "/album/decades/panathinaikos/pl_26dbd6a538-1990.webp",
+   "rev": "d6e4d90709"
+  },
+  "panathinaikos:p:karl-heinz-pflipsen@2000": {
+   "file": "/album/decades/panathinaikos/pl_26dbd6a538-2000.webp",
+   "rev": "bf48df8020"
+  },
+  "panathinaikos:p:wv-5ccd7e7781@1990": {
+   "file": "/album/decades/panathinaikos/pl_2485e3303f-1990.webp",
+   "rev": "f91ccf51fb"
+  },
+  "panathinaikos:p:wv-5ccd7e7781@2000": {
+   "file": "/album/decades/panathinaikos/pl_2485e3303f-2000.webp",
+   "rev": "2cea31ce01"
+  },
+  "panathinaikos:p:rene-henriksen@1990": {
+   "file": "/album/decades/panathinaikos/pl_36220f4ff9-1990.webp",
+   "rev": "6e0bc68287"
+  },
+  "panathinaikos:p:rene-henriksen@2000": {
+   "file": "/album/decades/panathinaikos/pl_36220f4ff9-2000.webp",
+   "rev": "d341df65e0"
+  },
+  "panathinaikos:p:takis-fyssas@1990": {
+   "file": "/album/decades/panathinaikos/pl_018054bbb8-1990.webp",
+   "rev": "948f7c9be1"
+  },
+  "panathinaikos:p:takis-fyssas@2000": {
+   "file": "/album/decades/panathinaikos/pl_018054bbb8-2000.webp",
+   "rev": "1c8a9a8fae"
+  },
+  "panathinaikos:p:wv-a2025f06a5@1990": {
+   "file": "/album/decades/panathinaikos/pl_6c12dd6a9a-1990.webp",
+   "rev": "d65687a73f"
+  },
+  "panathinaikos:p:wv-a2025f06a5@2000": {
+   "file": "/album/decades/panathinaikos/pl_6c12dd6a9a-2000.webp",
+   "rev": "b9fcd68dc4"
+  },
+  "panathinaikos:p:fernando-galetto@1990": {
+   "file": "/album/decades/panathinaikos/fernando-galetto-1990.webp",
+   "rev": "9fdc1aff22"
+  },
+  "panathinaikos:p:fernando-galetto@2000": {
+   "file": "/album/decades/panathinaikos/fernando-galetto-2000.webp",
+   "rev": "9fee568064"
+  },
+  "panathinaikos:p:giourkas-seitaridis@2000": {
+   "file": "/album/decades/panathinaikos/pl_f4f10d6e38-2000.webp",
+   "rev": "ba08a1f8ab"
+  },
+  "panathinaikos:p:giourkas-seitaridis@2010": {
+   "file": "/album/decades/panathinaikos/pl_f4f10d6e38-2010.webp",
+   "rev": "c71ed1b7ce"
+  },
+  "panathinaikos:p:stefanos-kotsolis@1990": {
+   "file": "/album/decades/panathinaikos/stefanos-kotsolis-1990.webp",
+   "rev": "ec95248b1b"
+  },
+  "panathinaikos:p:stefanos-kotsolis@2000": {
+   "file": "/album/decades/panathinaikos/stefanos-kotsolis-2000.webp",
+   "rev": "fda5b9a05c"
+  },
+  "panathinaikos:p:stefanos-kotsolis@2010": {
+   "file": "/album/decades/panathinaikos/stefanos-kotsolis-2010.webp",
+   "rev": "322f7472a3"
+  },
+  "panathinaikos:p:giannis-goumas@1990": {
+   "file": "/album/decades/panathinaikos/giannis-goumas-1990.webp",
+   "rev": "d49a8ca0c4"
+  },
+  "panathinaikos:p:giannis-goumas@2000": {
+   "file": "/album/decades/panathinaikos/giannis-goumas-2000.webp",
+   "rev": "77cf0be6c8"
+  },
+  "panathinaikos:p:nasief-morris@2000": {
+   "file": "/album/decades/panathinaikos/pl_f0dff1cdb8-2000.webp",
+   "rev": "bced7493fa"
+  },
+  "panathinaikos:p:nasief-morris@2010": {
+   "file": "/album/decades/panathinaikos/pl_f0dff1cdb8-2010.webp",
+   "rev": "b8c919b4f1"
+  },
+  "panathinaikos:p:loukas-vyntra@2000": {
+   "file": "/album/decades/panathinaikos/pl_1089deadb2-2000.webp",
+   "rev": "c7332f9950"
+  },
+  "panathinaikos:p:loukas-vyntra@2010": {
+   "file": "/album/decades/panathinaikos/pl_1089deadb2-2010.webp",
+   "rev": "b3d39f8e60"
+  },
+  "panathinaikos:p:filippos-darlas@2000": {
+   "file": "/album/decades/panathinaikos/pl_781a65b651-2000.webp",
+   "rev": "1be48bc5da"
+  },
+  "panathinaikos:p:filippos-darlas@2010": {
+   "file": "/album/decades/panathinaikos/pl_781a65b651-2010.webp",
+   "rev": "3cbb5c2516"
+  },
+  "panathinaikos:p:vangelis-mantzios@2000": {
+   "file": "/album/decades/panathinaikos/pl_16ce76d611-2000.webp",
+   "rev": "c105e2147b"
+  },
+  "panathinaikos:p:vangelis-mantzios@2010": {
+   "file": "/album/decades/panathinaikos/pl_16ce76d611-2010.webp",
+   "rev": "09ef15bb52"
+  },
+  "panathinaikos:p:elini-dimoutsos@2000": {
+   "file": "/album/decades/panathinaikos/pl_8749b4fcb2-2000.webp",
+   "rev": "8e22eb80a6"
+  },
+  "panathinaikos:p:elini-dimoutsos@2010": {
+   "file": "/album/decades/panathinaikos/pl_8749b4fcb2-2010.webp",
+   "rev": "84a7270c4e"
+  },
+  "panathinaikos:p:josu-sarriegi@2000": {
+   "file": "/album/decades/panathinaikos/pl_052681c82f-2000.webp",
+   "rev": "e03692837e"
+  },
+  "panathinaikos:p:josu-sarriegi@2010": {
+   "file": "/album/decades/panathinaikos/pl_052681c82f-2010.webp",
+   "rev": "0acfe05df4"
+  },
+  "panathinaikos:p:djibril-cisse@2000": {
+   "file": "/album/decades/panathinaikos/pl_c116e6ecf8-2000.webp",
+   "rev": "d75007fe38"
+  },
+  "panathinaikos:p:djibril-cisse@2010": {
+   "file": "/album/decades/panathinaikos/pl_c116e6ecf8-2010.webp",
+   "rev": "56d2522306"
+  },
+  "panathinaikos:p:kostas-katsouranis@2000": {
+   "file": "/album/decades/panathinaikos/pl_280ecb1dce-2000.webp",
+   "rev": "b339adaf3a"
+  },
+  "panathinaikos:p:kostas-katsouranis@2010": {
+   "file": "/album/decades/panathinaikos/pl_280ecb1dce-2010.webp",
+   "rev": "70e5b91ad6"
+  },
+  "panathinaikos:p:sotiris-ninis@2000": {
+   "file": "/album/decades/panathinaikos/pl_b6e0208ca7-2000.webp",
+   "rev": "d331cd5866"
+  },
+  "panathinaikos:p:sotiris-ninis@2010": {
+   "file": "/album/decades/panathinaikos/pl_b6e0208ca7-2010.webp",
+   "rev": "269b0fbdf2"
+  },
+  "panathinaikos:p:mattias-bjarsmyr@2000": {
+   "file": "/album/decades/panathinaikos/pl_6bbe2e4774-2000.webp",
+   "rev": "bf032cd3a4"
+  },
+  "panathinaikos:p:mattias-bjarsmyr@2010": {
+   "file": "/album/decades/panathinaikos/pl_6bbe2e4774-2010.webp",
+   "rev": "717dfa5a9b"
+  },
+  "panathinaikos:p:alexandros-tzorvas@2000": {
+   "file": "/album/decades/panathinaikos/pl_6acbf491b3-2000.webp",
+   "rev": "ed5a496189"
+  },
+  "panathinaikos:p:alexandros-tzorvas@2010": {
+   "file": "/album/decades/panathinaikos/pl_6acbf491b3-2010.webp",
+   "rev": "8280c02b76"
+  },
+  "panathinaikos:p:wv-99b714e4cc@2000": {
+   "file": "/album/decades/panathinaikos/pl_877a349f59-2000.webp",
+   "rev": "49861e99d4"
+  },
+  "panathinaikos:p:wv-99b714e4cc@2010": {
+   "file": "/album/decades/panathinaikos/pl_877a349f59-2010.webp",
+   "rev": "9a43f6dcf4"
+  },
+  "panathinaikos:p:cedric-kante@2000": {
+   "file": "/album/decades/panathinaikos/pl_3b416ec325-2000.webp",
+   "rev": "7c69e30272"
+  },
+  "panathinaikos:p:cedric-kante@2010": {
+   "file": "/album/decades/panathinaikos/pl_3b416ec325-2010.webp",
+   "rev": "84e97f1724"
+  },
+  "panathinaikos:p:gilberto-silva@2000": {
+   "file": "/album/decades/panathinaikos/pl_dcdedac222-2000.webp",
+   "rev": "d5cbffe11c"
+  },
+  "panathinaikos:p:gilberto-silva@2010": {
+   "file": "/album/decades/panathinaikos/pl_dcdedac222-2010.webp",
+   "rev": "20dc37bc21"
+  },
+  "panathinaikos:p:sebastian-leto@2000": {
+   "file": "/album/decades/panathinaikos/pl_ce2b6d71bc-2000.webp",
+   "rev": "a3da9d0d28"
+  },
+  "panathinaikos:p:sebastian-leto@2010": {
+   "file": "/album/decades/panathinaikos/pl_ce2b6d71bc-2010.webp",
+   "rev": "c985b5ae5a"
+  },
+  "panathinaikos:p:antonis-petropoulos@2000": {
+   "file": "/album/decades/panathinaikos/pl_d005ae30a4-2000.webp",
+   "rev": "6f17c959db"
+  },
+  "panathinaikos:p:antonis-petropoulos@2010": {
+   "file": "/album/decades/panathinaikos/pl_d005ae30a4-2010.webp",
+   "rev": "cf374a9e48"
+  },
+  "panathinaikos:p:nikos-spyropoulos@2000": {
+   "file": "/album/decades/panathinaikos/pl_16048ab20b-2000.webp",
+   "rev": "31c5dffbd7"
+  },
+  "panathinaikos:p:nikos-spyropoulos@2010": {
+   "file": "/album/decades/panathinaikos/pl_16048ab20b-2010.webp",
+   "rev": "8812c3372c"
+  },
+  "panathinaikos:p:orestis-karnezis@2000": {
+   "file": "/album/decades/panathinaikos/pl_458d068be0-2000.webp",
+   "rev": "c3fbf3fe5b"
+  },
+  "panathinaikos:p:orestis-karnezis@2010": {
+   "file": "/album/decades/panathinaikos/pl_458d068be0-2010.webp",
+   "rev": "7e3dbee482"
+  },
+  "panathinaikos:p:lazaros-christodoulopoulos@2000": {
+   "file": "/album/decades/panathinaikos/pl_bf5c0d7d79-2000.webp",
+   "rev": "ca8b1040b3"
+  },
+  "panathinaikos:p:lazaros-christodoulopoulos@2010": {
+   "file": "/album/decades/panathinaikos/pl_bf5c0d7d79-2010.webp",
+   "rev": "fe7eea7528"
+  },
+  "panathinaikos:p:wv-35869b0a47@2010": {
+   "file": "/album/decades/panathinaikos/pl_18aa2b0e29-2010.webp",
+   "rev": "2509a8884b"
+  },
+  "panathinaikos:p:wv-35869b0a47@2020": {
+   "file": "/album/decades/panathinaikos/pl_18aa2b0e29-2020.webp",
+   "rev": "6711c1c1e0"
+  },
+  "panathinaikos:p:wv-7783c9e225@2010": {
+   "file": "/album/decades/panathinaikos/pl_7fdb1384f7-2010.webp",
+   "rev": "5a530cf74e"
+  },
+  "panathinaikos:p:wv-7783c9e225@2020": {
+   "file": "/album/decades/panathinaikos/pl_7fdb1384f7-2020.webp",
+   "rev": "a54441f4ac"
+  },
+  "panathinaikos:p:zeca@2010": {
+   "file": "/album/decades/panathinaikos/pl_4d7ec79fdc-2010.webp",
+   "rev": "7ac3cebb1c"
+  },
+  "panathinaikos:p:zeca@2020": {
+   "file": "/album/decades/panathinaikos/pl_4d7ec79fdc-2020.webp",
+   "rev": "12f5ec2308"
+  },
+  "panathinaikos:p:wv-39337bea4c@2010": {
+   "file": "/album/decades/panathinaikos/wv-39337bea4c-2010.webp",
+   "rev": "7f74d01ec7"
+  },
+  "panathinaikos:p:wv-39337bea4c@2020": {
+   "file": "/album/decades/panathinaikos/wv-39337bea4c-2020.webp",
+   "rev": "727fb8ab03"
+  },
+  "panathinaikos:p:wv-43e546f92b@2010": {
+   "file": "/album/decades/panathinaikos/wv-43e546f92b-2010.webp",
+   "rev": "c7a4cdab84"
+  },
+  "panathinaikos:p:wv-43e546f92b@2020": {
+   "file": "/album/decades/panathinaikos/wv-43e546f92b-2020.webp",
+   "rev": "95d2bcf91f"
+  },
+  "panathinaikos:p:wv-2789f68891@2010": {
+   "file": "/album/decades/panathinaikos/wv-2789f68891-2010.webp",
+   "rev": "6b883a2579"
+  },
+  "panathinaikos:p:wv-2789f68891@2020": {
+   "file": "/album/decades/panathinaikos/wv-2789f68891-2020.webp",
+   "rev": "ce7781e31d"
+  },
+  "panathinaikos:p:wv-c344579b89@2010": {
+   "file": "/album/decades/panathinaikos/wv-c344579b89-2010.webp",
+   "rev": "237191f51b"
+  },
+  "panathinaikos:p:wv-c344579b89@2020": {
+   "file": "/album/decades/panathinaikos/wv-c344579b89-2020.webp",
+   "rev": "6fe2cf0cd9"
+  },
+  "panathinaikos:p:wv-9dc1a95461@2010": {
+   "file": "/album/decades/panathinaikos/wv-9dc1a95461-2010.webp",
+   "rev": "a42eefa315"
+  },
+  "panathinaikos:p:wv-9dc1a95461@2020": {
+   "file": "/album/decades/panathinaikos/wv-9dc1a95461-2020.webp",
+   "rev": "fb82faa1e7"
+  },
+  "panathinaikos:p:wv-f9d1729857@2010": {
+   "file": "/album/decades/panathinaikos/pl_cb248de605-2010.webp",
+   "rev": "6a166fdd36"
+  },
+  "panathinaikos:p:wv-f9d1729857@2020": {
+   "file": "/album/decades/panathinaikos/pl_cb248de605-2020.webp",
+   "rev": "4acd9533e0"
+  },
+  "panathinaikos:p:wv-82df7160d3@2010": {
+   "file": "/album/decades/panathinaikos/pl_471dc62b16-2010.webp",
+   "rev": "26cb471d57"
+  },
+  "panathinaikos:p:wv-82df7160d3@2020": {
+   "file": "/album/decades/panathinaikos/pl_471dc62b16-2020.webp",
+   "rev": "050804b171"
+  },
+  "panathinaikos:p:giorgos-vagiannidis@2010": {
+   "file": "/album/decades/panathinaikos/pl_58c3aaf9cc-2010.webp",
+   "rev": "fa72870a88"
+  },
+  "panathinaikos:p:giorgos-vagiannidis@2020": {
+   "file": "/album/decades/panathinaikos/pl_58c3aaf9cc-2020.webp",
+   "rev": "a20bd93226"
+  },
+  "panathinaikos:p:wv-a6441f4cc6@2010": {
+   "file": "/album/decades/panathinaikos/pl_7350ff4f17-2010.webp",
+   "rev": "13c955f0e6"
+  },
+  "panathinaikos:p:wv-a6441f4cc6@2020": {
+   "file": "/album/decades/panathinaikos/pl_7350ff4f17-2020.webp",
+   "rev": "7a4877082e"
+  },
+  "panathinaikos:p:wv-ae811f9b5f@2010": {
+   "file": "/album/decades/panathinaikos/pl_857c5c331b-2010.webp",
+   "rev": "27b08da404"
+  },
+  "panathinaikos:p:wv-ae811f9b5f@2020": {
+   "file": "/album/decades/panathinaikos/pl_857c5c331b-2020.webp",
+   "rev": "1bf53aeb4b"
+  }
+ }
+}

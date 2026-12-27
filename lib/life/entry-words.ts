@@ -7,6 +7,7 @@
 export type EntryLang = 'en' | 'he' | 'el'
 export const ENTRY_WORDS: Readonly<Record<EntryLang, Readonly<Record<string, string>>>> = {
   en: {
+    "hood.entry.friend": "{name} is waiting for you in the table",
     "hood.entry.s.en": "EN",
     "hood.entry.s.he": "עב",
     "hood.entry.s.el": "ΕΛ",
@@ -62,6 +63,7 @@ export const ENTRY_WORDS: Readonly<Record<EntryLang, Readonly<Record<string, str
     "hood.lore.12": "One club. One street. One whole life.",
   },
   he: {
+    "hood.entry.friend": "{name} מחכה לך בטבלה",
     "hood.entry.s.en": "EN",
     "hood.entry.s.he": "עב",
     "hood.entry.s.el": "ΕΛ",
@@ -117,6 +119,7 @@ export const ENTRY_WORDS: Readonly<Record<EntryLang, Readonly<Record<string, str
     "hood.lore.12": "קבוצה אחת. רחוב אחד. חיים שלמים.",
   },
   el: {
+    "hood.entry.friend": "Σε περιμένει στον πίνακα: {name}",
     "hood.entry.s.en": "EN",
     "hood.entry.s.he": "עב",
     "hood.entry.s.el": "ΕΛ",

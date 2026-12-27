@@ -13,6 +13,7 @@ import {sfx} from '@/lib/life/hood/sfx'
 import {siteAlbum} from '@/lib/life/hood/cloud'
 import css from './hood.module.css'
 import {Icon} from './Icons'
+import {isScarce} from '@/lib/life/hood/packets'
 import {finishes, pageOfCard, stuckOn, type AlbumPage} from '@/lib/life/hood/album'
 import type {StickerWing} from '@/lib/life/hood/things'
 import {LifeSticker} from './LifeSticker'
@@ -106,6 +107,7 @@ export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false
                     {waits ? <span className={sc.albShade} aria-hidden="true"><LifeSticker card={s.card} wing={wing} /></span> : <svg className={sc.albGhost} viewBox="0 0 40 48" aria-hidden="true"><circle cx="20" cy="15" r="8" /><path d="M5 46c1-12 7-18 15-18s14 6 15 18z" /></svg>}
                     {/* as in a printed album: the frame already carries the man's name */}
                     {!waits && <small dir="auto">{manShown(s.card.name)}</small>}
+                    {!waits && isScarce(s.card.id) && <i className={sc.albRare} role="img" aria-label={w('hood.pack.scarce')} />}
                   </>
                 )}
               </li>

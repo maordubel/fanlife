@@ -18,13 +18,14 @@ import {Portrait} from './Portrait'
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function NotebookScreen({w, book, promises = [], who, place, looking, waypoint, onLook, onWay, onClose, onTab, without, dream, onDream, face, children}: {/** a page under the lists (the entry round: the life so far) */ children?: React.ReactNode; /** U04 · the promises he has made, open first (people.ts) */ promises?: readonly PromiseRow[]; w: W; /** a painted face for a person he heard about (THE WORKER's faces, castFace), where there is one */ face?: (who: string) => string | null; book: Notebook; /** his dream (dream.ts): `can` from thirteen, `view` once he has written one */ dream?: {can: boolean; view: DreamView | null}; onDream?: (id: DreamId | null) => void; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void; onTab: (to: KitTab) => void; /** what this life has nothing behind yet */ without?: readonly KitTab[]}) {
+export function NotebookScreen({w, book, promises = [], who, place, looking, waypoint, onLook, onWay, onClose, onTab, without, dream, onDream, face, table, children}: {/** the table of his street and his friends (PrideTable.tsx): the first page */ table?: React.ReactNode; /** a page under the lists (the entry round: the life so far) */ children?: React.ReactNode; /** U04 · the promises he has made, open first (people.ts) */ promises?: readonly PromiseRow[]; w: W; /** a painted face for a person he heard about (THE WORKER's faces, castFace), where there is one */ face?: (who: string) => string | null; book: Notebook; /** his dream (dream.ts): `can` from thirteen, `view` once he has written one */ dream?: {can: boolean; view: DreamView | null}; onDream?: (id: DreamId | null) => void; who: (id: string) => string; place: (id: string) => string; /** the person he chose to look for */ looking: string | null; waypoint: string | null; onLook: (who: string | null) => void; onWay: (place: string | null) => void; onClose: () => void; onTab: (to: KitTab) => void; /** what this life has nothing behind yet */ without?: readonly KitTab[]}) {
   useHoldLane()
   return (
     <section className={css.lgScreen + ' ' + css.lgNotebook} dir={langDir(screenLang())} data-solid="true" aria-label={w('hood.note.title')} data-life="hood-notebook">
       <ScreenHead w={w} title={w('hood.note.title')} at="notebook" onTab={onTab} without={without} onClose={onClose} />
       <div className={css.lgNoteBody + ' ' + sc.notebook}>
         <i className={sc.margin} aria-hidden="true" />
+        {table}
         {dream && onDream && <section className={css.lgNoteList + ' ' + css.lgDream + ' ' + sc.nbList} data-life="hood-dream">
           <p className={sc.hand}>{w('hood.dream.title')}</p>
           {!dream.can ? <p className={css.lgNoteNone}>{w('hood.dream.young')}</p>

@@ -10,6 +10,7 @@
  */
 export type KitThing = {id?: string; year: number; season: string; src: string; /** its record in the kit book (`<club>/<id>`, lib/kit/worn): what the body wears */ book?: string}
 export type CardThing = {id: string; code: string; name: string; from: number; to: number; /** the pressed sticker, when one exists (THE ALBUM's own address for it) */ src: string | null; /** the shirt of his years */ kit: string | null
+  /** the decade this sticker was printed for, when the man has one for each (printings.ts) */ decade?: number
   /** THE ALBUM's era line for his page (empty for a man the album has no sticker of) */ era?: string
   /** his documented seasons at the club (the connected archive index: [year, label, goals, starts] in recorded matches), for a fan
    *  to remember to his face; only a season already played by the year of the meeting is ever said (no future, no spoiler) */
