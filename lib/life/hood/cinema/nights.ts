@@ -9,7 +9,7 @@
  *  · screen — he watches it with others: one screen, too many people, a chair turned;
  *  · line   — he lives it on a telephone: two places, one night, a voice a second ahead.
  *
- * Pure data. What the film may say of the night is the spoiler gate's and the Fitter's (cine/night.ts, spoiler.ts): a
+ * Pure data. What the film may say of the night is the spoiler gate's and the Fitter's (spoiler.ts): a
  * score or a date only from the archive row, after the night is lived.
  */
 export type NightKind = 'stand' | 'radio' | 'screen' | 'line'

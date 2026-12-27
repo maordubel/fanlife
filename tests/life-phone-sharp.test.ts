@@ -78,7 +78,7 @@ describe('LIFE · the phone picks its sharpness by its real speed', () => {
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8'), host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(stage).toContain('sharpGov && view.halved ? 500 : 1000')
     expect(host).toContain("halved: isCrane(scr) && scr !== 'cutscene' && scr !== 'intro'")
-    expect(stage).toContain('const sharp = lite && realCity ? phoneCityLadder(')
+    expect(stage).toContain('phoneCityLadder(window.devicePixelRatio')
   })
 })
 

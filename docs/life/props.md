@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19296 story lines read, 3528 name a thing a hand could hold, in 1287 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2514.
+19286 story lines read, 3524 name a thing a hand could hold, in 1287 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2512.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2032 (81%) |
+| an object drawn on the glass | 13 | 2030 (81%) |
 | the mini-game that is about it | 342 | 35 (1%) |
 | a model in the room, or in the street | 247 | 118 (5%) |
-| **nothing, the word alone** | 1912 | **329 (13%)** |
+| **nothing, the word alone** | 1910 | **329 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -181,8 +181,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | banner | 54 | 45 | · | 1 | 8 |
 | bag | 54 | 45 | 1 | 5 | 3 |
 | key | 53 | 48 | · | 2 | 3 |
-| coin | 50 | 38 | 1 | 2 | 9 |
 | pen | 50 | 43 | · | · | 7 |
+| coin | 49 | 37 | 1 | 2 | 9 |
 | newspaper | 49 | 33 | · | 5 | 11 |
 | drum | 47 | 36 | 1 | 1 | 9 |
 | cup | 47 | 38 | · | 2 | 7 |
@@ -207,8 +207,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | picture | 20 | 16 | 1 | · | 3 |
 | aerial | 20 | 14 | · | 1 | 5 |
 | chalk | 20 | 19 | · | · | 1 |
-| book | 20 | 18 | · | 1 | 1 |
 | badge | 19 | 15 | 1 | · | 3 |
+| book | 19 | 17 | · | 1 | 1 |
 | money | 18 | 12 | 1 | 1 | 4 |
 | poster | 18 | 17 | · | 1 | · |
 | ballot | 16 | 16 | · | · | · |

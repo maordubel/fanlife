@@ -51,12 +51,11 @@ describe('LIFE · who wears what (lib/life/hood/looks.ts, the manifest the asset
 
 /** Law life-one-face-every-club: no place that makes the story's people may leave them without their own face and hair. */
 describe('LIFE · his own face in every place he is seen', () => {
-  for (const [file, what] of [['stage.ts', 'every street, at every club'], ['cine/cine.ts', 'every film']] as const) it(what, () => {
+  for (const [file, what] of [['stage.ts', 'every street, at every club']] as const) it(what, () => {
     const made = readFileSync(`lib/life/rush-render/${file}`, 'utf8').match(/createTroupe\(\{[^\n]*/g) ?? []
     expect(made.length).toBeGreaterThan(0); for (const m of made) expect(m).toContain('ownFaces: true')
   })
-  it('the hero and Ofir keep it in the films when they are grown', () => {
-    const film = readFileSync('lib/life/rush-render/cine/cine.ts', 'utf8'); expect(film).toContain("row.role === 'hero' ? 'hero' :"); expect(film).toContain("storyLook('mate', row.age")
+  it('Ofir keeps it when he is grown', () => {
     for (const age of [14, 23, 60]) expect(storyLook('mate', age, 'olympiacos', [])?.asset).toBe(age < 19 ? 'look-hta-ofir-teen' : 'look-hta-ofir-adult')
   })
 })

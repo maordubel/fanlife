@@ -1,37 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
-### Age 32–48 · Neta — What they kept singing `cb-neta-katamin`
-
-*First meeting · The bass player · The press desk · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
-
-**Direction**
-
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
-- **Who wants what:** Neta: To hear what is left when everything stops.
-- **What changes:** Listen to what’s left: fondness 2, trust 2 · Ask for more volume: fondness -1, trust 0 · Ask to record it: fondness 1, trust 1
-- **Playable action:** He chooses: Listen to what’s left / Ask for more volume / Ask to record it
-- **Establishing shot:** Wide on The press desk (on Etzion Gever), midday, 14:00, 2010. Slate: on Etzion Gever · midday · 14:00 · 2010.
-- **Blocking:** Neta at The press desk: Lets the bass line disappear on purpose; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The press desk (on Etzion Gever) at 14:00. Medium: Neta and him, a two-shot at the hook. Close: on the turning point (“He mutes the drums. “Listen. What did they keep singing without it?””). Hold on Neta after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** none in his hands: the faces carry it
-- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
-- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
-- **Outcome reaction:** Listen to what’s left → “A line nobody planned. He writes it down for the rehearsal.” · Ask for more volume → “He brings it up. The line is gone.” · Ask to record it → “He presses record. It’s on the next rehearsal.”
-- **Handoff back to gameplay:** Control returns in the street at The press desk; the next person with something for him is marked.
-- **Contract (§4):** hook “He mutes the drums. “Listen. What did they keep singing without it?”” · need: Neta wants: To hear what is left when everything stops. · collision “He mutes the drums. “Listen. What did they keep singing without it?”” · approaches: 3 answers · play: the conversation · complication: Listen to what’s left / Ask for more volume / Ask to record it · payoff “A line nobody planned. He writes it down for the rehearsal.” · aftermath: Listen to what’s left: fondness 2, trust 2 · Ask for more volume: fondness -1, trust 0 · Ask to record it: fondness 1, trust 1
-
-- **What he wants today:** To hear what is left when everything stops.
-- **His hands:** Lets the bass line disappear on purpose.
-- **Warms to:** The drummer trying the same part all evening. · **Cools at:** Amplification nobody needed.
-- **Seen before a word:** Neta, one fader down
-
-> He mutes the drums. “Listen. What did they keep singing without it?”
-
-- **Listen to what’s left** `listen` → “A line nobody planned. He writes it down for the rehearsal.” · fondness +2, trust +2 · later: “He mutes a channel as you come in: listen.”
-- **Ask for more volume** `louder` → “He brings it up. The line is gone.” · fondness -1, trust +0 · later: “He keeps the faders where they are.”
-- **Ask to record it** `record` → “He presses record. It’s on the next rehearsal.” · fondness +1, trust +1 · later: “He plays you last week’s take.”
-
 ### Age 32–48 · Gur — The gap `cb-gur-katamin`
 
 *First meeting · The drummer of the band · The workshop · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
@@ -779,7 +747,7 @@
 - **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
 - **Outcome reaction:** Go home, as promised → no line: the aftermath card says it · Ask for one more minute → no line: the aftermath card says it
-- **Handoff back to gameplay:** the film “their-first”: 4 shots (plain); on screen: “A small hand pulls at his sleeve.” · “Stay close. At the gate you hold my hand.”. Then control returns in the street at The ground.
+- **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
 - **Contract (§4):** hook “Take the little one. Their first. And I’m coming, I’m not missing this.” · need: Dad asks it · collision “At half-time they tug your sleeve. “Can we go home now?” You promised they could.” · approaches: 1 step in the first way · play: On your shoulders: Show them their first match · complication: Go home, as promised / Ask for one more minute · payoff the aftermath card · aftermath: keeps “Their half a ticket” in the Box · the life remembers `story:passed-it-on-again`
 
 **The offer**
@@ -820,7 +788,6 @@
 > Half a ticket in a small pocket. You know exactly where that goes.
 
 - **What is true afterwards, whatever he chose:** keeps “Their half a ticket” in the Box · the life remembers `story:passed-it-on-again`
-- **After it:** the film “their-first”: 4 shots (plain); on screen: “A small hand pulls at his sleeve.” · “Stay close. At the gate you hold my hand.”.
 
 **Every other line of this scene (variants the life chooses by what it remembers)**
 

@@ -1,5 +1,7 @@
 # LIFE · how a life opens and ends (owner, 14.12.2026)
 
+> Since 27.12.2026 the films that are shown are listed in `life-films-shown.md`; the old staged and street transition films no longer play.
+
 The owner's decision, answering the audit of 14.12 (three "first arrivals"):
 
 - **The prologue is the first time** (owner, 23.12.2026; it replaces the run to the noise). Every life opens on `first-time` (`lib/life/hood/firstTime.ts`, script `docs/life/direction/first-time-film.md`), live in the club's own ground among its real crowd: his father takes him to a match for the first time; backs, smoke, shouting, a song his father knows; his hands come off his ears; the shoulders; a goal he does not see; and at the end he does not want to go home. Two touches in it are the player's own, and it goes on by itself when he does not touch. Skippable. No date, no score, no side's name.
