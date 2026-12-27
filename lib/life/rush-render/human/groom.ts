@@ -11,10 +11,11 @@ import {CROWN, hairOver, type Crop} from './hairline'
 
 export type Groom = {
   crest?: boolean
+  /** cropped close: only the coat of small curls, two deep on the top, no lock standing out of it (cut `bob`) */ tight?: boolean
   /** the hair's colour */ colour: string
   /** the hairline, and the same hair painted on the skin under the locks */ line: Crop
   /** `short`: a boy's tousled cut; `half`: half of it tied high behind, the rest falling in curls (Rachel); `bob`: short and curly;
-   *  `pony`: all of it tied high, the tail falling in curls (Keren); `chin`: parted, full and wavy to the jaw (Mum at sixty); `up`: all of it rolled up on the crown (Batya) */ cut: 'short' | 'half' | 'bob' | 'pony' | 'up' | 'chin'
+   *  `pony`: all of it tied high, the tail falling in curls (Keren); `chin`: parted, full and wavy to the jaw (Mum at sixty); `up`: all of it rolled up on the crown (Batya) */ cut: 'short' | 'half' | 'bob' | 'pony' | 'up' | 'chin' | /** parted at the side and let down, in big soft waves over both shoulders (Melanie) */ 'long' | /** combed straight back from the forehead and left long in curls on the neck: a mullet (Michel) */ 'back'
   /** locks */ locks: number
   /** a lock on the top, at the side, at the nape: half eye spacings long */ long: readonly [top: number, side: number, nape: number]
   /** how high it stands, how much it waves, which way the fringe goes (−1 to his right, 1 to his left) */ lift: number; wave: number; sweep: number
@@ -25,7 +26,7 @@ export type Groom = {
   /** what grows on his jaw and over his lip */ beard?: Beard
 }
 /** `long` half eye spacings; `cheek` how far up the cheek it grows (−9: the lip alone); `lip` a moustache with it */
-export type Beard = {long: number; cheek: number; lip: boolean; locks: number}
+export type Beard = {long: number; cheek: number; lip: boolean; locks: number; /** his own picture has it in front: only the jaw round the picture is shaded */ round?: boolean}
 /** the skin under the locks is their own shadow */
 const shade = (c: string) => '#' + new THREE.Color(c).multiplyScalar(.42).getHexString()
 const under = (colour: string, high: number, temples: number, side = -.1): Crop => ({colour: shade(colour), high, temples, thick: 1, stubble: 0, locks: .3, side, ear: 1})
@@ -133,11 +134,11 @@ export function comb(g: Groom, scalp: Scalp): Hair {
   /** a tuft of close curls lying on the head like a leaf on a ball: its picture is the curls, so no edge of it is ever a splinter */
   const tuft = (at: THREE.Vector3, size: number, lay: number, tilt: number, deep: number) => {
     const base = h.pos.length / 3, M = 3, spin = roll() * 6.283, tile = Math.floor(roll() * 4), flip = roll() < .5 ? -1 : 1, lean = roll() * 6.283; out(at, n); w.set(0, 1, 0).cross(n); if (w.lengthSq() < .01) w.set(1, 0, 0); w.normalize(); q.crossVectors(n, w)
-    const ax = new V().copy(w).multiplyScalar(Math.cos(spin)).addScaledVector(q, Math.sin(spin)), ay = new V().crossVectors(n, ax), hub = n.clone()
+    const ax = new V().copy(w).multiplyScalar(Math.cos(spin)).addScaledVector(q, Math.sin(spin)), ay = new V().crossVectors(n, ax), hub = n.clone(), hug = egg(at)
     for (let j = 0; j <= M; j++) for (let i = 0; i <= M; i++) {
       const x = (i / M - .5) * 2, y = (j / M - .5) * 2, rr = Math.hypot(x, y), up = Math.cos(lean) * x + Math.sin(lean) * y
       p.copy(at).addScaledVector(ax, x * size * .5).addScaledVector(ay, y * size * .5)
-      const m = (Math.max(k0At(p), 1) + lay * (1 - .3 * rr * rr) + tilt * up) / egg(p); if (m > 0) p.set(p.x * m, CROWN.y + (p.y - CROWN.y) * m, -CROWN.z + (p.z + CROWN.z) * m)
+      const m = ((g.tight ? hug : Math.max(k0At(p), 1)) + lay * (1 - .3 * rr * rr) + tilt * up) / egg(p); if (m > 0) p.set(p.x * m, CROWN.y + (p.y - CROWN.y) * m, -CROWN.z + (p.z + CROWN.z) * m)
       out(p, n); f.copy(n).addScaledVector(ax, x * .5).addScaledVector(ay, y * .5).normalize(); t.crossVectors(hub, d.copy(ax).multiplyScalar(x).addScaledVector(ay, y)); if (t.lengthSq() < .001) t.copy(ax); t.normalize()
       const c1 = deep * (.86 + .2 * up * .5); h.pos.push(p.x, p.y, p.z); h.nor.push(f.x, f.y, f.z); h.tan.push(t.x, t.y, t.z); h.rgb.push(c1, c1 * .98, c1 * .95); h.uv.push((tile + .5 + x * .49 * flip) / 4, (1 - LOCKS) * (.5 + y * .49)); h.low.push(0); h.free.push(.05 * rr)
       if (i < M && j < M) { const o = base + j * (M + 1) + i; h.idx.push(o, o + 1, o + M + 1, o + 1, o + M + 2, o + M + 1) }
@@ -151,16 +152,21 @@ export function comb(g: Groom, scalp: Scalp): Hair {
   /** the down along the forehead and the temples: hairs finer than a lock, lying back into it, so a face never ends in a cut edge */
   const down = (many: number) => { const at = new V(); for (let i = 0, got = 0; i < many * 60 && got < many; i++) { plant(at); const h0 = hairOver(at.x, at.y, at.z, high, temples, side, 1); if (h0 > .42 || at.y < 1.3) continue; got++
     out(at, n); d.set(at.x * .5 + (roll() - .5) * .7, .55 + .5 * roll(), -.75); d.addScaledVector(n, -d.dot(n)).normalize(); const L = .5 + .45 * roll(), path: THREE.Vector3[] = []
-    for (let s = 0; s <= 2; s++) { q.copy(at).addScaledVector(d, (s / 2 - .35) * L); const m = (Math.max(k0At(q), 1) + .012 + .01 * s) / egg(q); path.push(new V(q.x * m, CROWN.y + (q.y - CROWN.y) * m, -CROWN.z + (q.z + CROWN.z) * m)) }
+    for (let s = 0; s <= 2; s++) { q.copy(at).addScaledVector(d, (s / 2 - .35) * L); const m = ((g.tight ? egg(at) : Math.max(k0At(q), 1)) + .012 + .01 * s) / egg(q); path.push(new V(q.x * m, CROWN.y + (q.y - CROWN.y) * m, -CROWN.z + (q.z + CROWN.z) * m)) }
     lock(path, 1 + .6 * roll(), 7, .7 + .3 * roll(), 0, .3, 0) } }
   if (g.cut === 'bob' || g.cut === 'chin') {
     const full = g.cut === 'chin'
     // close to the skin a dark coat of tufts; over it every curl by itself, a flat ringlet that grows out of the head, hangs and turns
-    const near: THREE.Vector3[] = [], at = new V(), tufts = Math.round(g.locks * .26)
+    const near: THREE.Vector3[] = [], at = new V(), tufts = g.tight ? 0 : Math.round(g.locks * .26)
     for (let tries = 0; near.length < tufts && tries < 6000; tries++) { plant(at); if (near.some(o => o.distanceToSquared(at) < .3)) continue
       const room = S(hairOver(at.x, at.y, at.z, high, temples, side, 1), .1, 1); if (room < .25) continue
       const top = S(at.y, .6, 2.8), L = g.long[1] + (g.long[0] - g.long[1]) * top
       near.push(at.clone()); tuft(at, (1.05 + .4 * L) * (.55 + .5 * room), g.lift * L * .07 * room, 0, .5 + .2 * roll()) }
+    if (g.tight) {
+      for (let i = 0, tries = 0; i < g.locks && tries < g.locks * 20; tries++) { plant(at); const room = S(hairOver(at.x, at.y, at.z, high, temples, side, 1), .06, .9); if (room < .12) continue
+        const top = S(at.y, .4, 3); i++; tuft(at, g.wide * (.5 + .5 * room) * (.75 + .5 * roll()), (.02 + g.lift * (.03 + .1 * top) * (.35 + .65 * roll())) * room, (roll() - .5) * .035 * room, .5 + .55 * roll()) }
+      down(Math.round(g.locks * .5)); return h
+    }
     const roots: THREE.Vector3[] = []
     for (let tries = 0; roots.length < g.locks && tries < g.locks * 40; tries++) {
       const root = plant(new V()), gap = tries < g.locks * 20 ? .34 : .24; if (roots.some(k => k.distanceToSquared(root) < gap * gap)) continue; roots.push(root)
@@ -179,6 +185,56 @@ export function comb(g: Groom, scalp: Scalp): Hair {
       lock(path, g.wide * (.4 + .3 * roll()), Math.floor(roll() * 4), .62 + .62 * roll(), (roll() - .5) * .5, .7)
     }
     down(Math.round(g.locks * .22)); return h
+  }
+  if (g.cut === 'back') {
+    const roots: THREE.Vector3[] = []
+    for (let tries = 0; roots.length < g.locks && tries < g.locks * 40; tries++) {
+      const root = plant(new V()), gap = tries < g.locks * 20 ? .26 : .16; if (roots.some(k => k.distanceToSquared(root) < gap * gap)) continue; roots.push(root)
+      const top = S(root.y, .9, 2.4), nape = S(-root.z, 2.5, 3.6) * (1 - S(root.y, .9, 2.6)), over = roll(), room = S(hairOver(root.x, root.y, root.z, high, temples, side, 1), 0, .6)
+      const L = (g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape) * (.8 + .35 * roll()), N = nape > .3 ? 16 : 8, step = L / N, lay = Math.max(1, egg(root)) - 1 + .02 + (.03 + .09 * over) * room * g.lift, ph = roll() * 6.283, hand = roll() < .5 ? -1 : 1
+      d.set(root.x * .12, 0, -1); const v0 = root.clone(), path = [root.clone()]
+      for (let s = 1; s <= N; s++) {
+        const k = s / N, hang = nape * S(k, .05, .3); out(v0, n); d.y -= (.12 + .7 * hang) * step; if (v0.y < -.6) d.x += Math.sign(v0.x) * .16 * hang * step; if (hang < .5) d.addScaledVector(n, -d.dot(n)); d.normalize(); v0.addScaledVector(d, step); clear(v0, lay, .1 + .3 * over)
+        if (nape > .3 && v0.y < -1 && v0.z > -3.6) v0.z = -3.6
+        out(v0, n); w.crossVectors(d, n); if (w.lengthSq() < .01) w.set(1, 0, 0); w.normalize(); const an = ph + hand * s * step * 2.6, R = g.wave * hang * (.7 + .6 * over)
+        q.copy(v0).addScaledVector(w, R * Math.cos(an)).addScaledVector(n, R * .8 * (1 + Math.sin(an))); clear(q, lay * .8, .06); path.push(q.clone())
+      }
+      const cutAt = path.findIndex((o, i) => i > 0 && o.distanceTo(path[i - 1]!) > step * 3.4 + .1); if (cutAt > 0) path.length = cutAt; if (path.length < 6 || path.some(o => o.y > -1.5 && egg(o) > 1.3)) continue
+      lock(path, g.wide * (nape > .3 ? .9 : .85) * (.8 + .4 * roll()), Math.floor(roll() * 4), .6 + .5 * roll(), (roll() - .5) * .4, .5)
+    }
+    down(Math.round(g.locks * .2)); return h
+  }
+  if (g.cut === 'long') {
+    // every lock goes up and away from the parting, over the head, and falls; those of one side wave together, so it is a head of waves and not a bush
+    const part = g.sweep * 2, roots: THREE.Vector3[] = []
+    for (let tries = 0; roots.length < g.locks && tries < g.locks * 40; tries++) {
+      const root = plant(new V()), by0 = Math.abs(root.x - part), edge = by0 < .95 && root.z > -2.7 || Math.abs(root.x) > 1.7 && root.z > -2.3
+      if (roots.length < g.locks * .3 && tries < g.locks * 14 && !edge) continue // first the parting and the temples, where one looks: no scalp shows through
+      const gap = edge ? .16 : tries < g.locks * 20 ? .3 : .2; if (roots.some(k => k.distanceToSquared(root) < gap * gap)) continue; roots.push(root)
+      const s1 = root.x < part + (roll() - .5) * .9 ? -1 : 1, top = S(root.y, .6, 2.8), front = S(root.z, -2.4, -.5) * top, nape = S(-root.z, 2.6, 4.4) * (1 - S(root.y, -.6, 1.4)), room = S(hairOver(root.x, root.y, root.z, high, temples, side, 1), 0, .8)
+      const L = (g.long[1] + (g.long[0] - g.long[1]) * top + (g.long[2] - g.long[1]) * nape) * (.8 + .3 * roll()), N = 22, step = L / N, k0 = Math.max(1, egg(root)), over = roll(), lay = k0 - 1 + (edge ? .075 : .03) + (.05 + .2 * over) * room * g.lift * (.5 + .5 * top) * (.35 + .65 * S(by0, 0, 2.4)), way = Math.atan2(root.x, root.z + CROWN.z), ph = way * 2.1 + over * 1.6 + (roll() - .5) * 2.4, ahead = way * s1 < 1.25 + .5 * roll(), to = ahead ? .4 + .8 * over : 2.1 + 1 * over
+      out(root, n); d.set(s1 * (.9 + .5 * front) + root.x * .15, .25 * top, -.75 * front - .25 + (roll() - .5) * .4); d.addScaledVector(n, -d.dot(n)).normalize().addScaledVector(n, g.lift * (.16 + .42 * front) * (.5 + .7 * over)).normalize()
+      const v0 = root.clone(), path = [root.clone()]
+      for (let s = 1; s <= N; s++) {
+        const k = s / N, fell = S(1.4 - v0.y, 0, 3); out(v0, n); d.y -= .62 * step; d.addScaledVector(n, -(.2 + .5 * k) * step * (1 - fell)); if (fell > 0) { d.x *= 1 - .4 * fell * step; d.z *= 1 - .4 * fell * step } d.normalize(); v0.addScaledVector(d, step)
+        // beside her face, never over her eyes; what grows in front comes down in front of the shoulder
+        if (v0.y < 1.5 && v0.z > -2.5) { const by = (2.62 + .3 * over) * S(1.5 - v0.y, 0, 1); if (v0.x * s1 < by) v0.x += (by * s1 - v0.x) * .6; v0.z = Math.min(v0.z, -1.0 + .9 * S(-v0.y, 2.6, 5) - .5 * over) }
+        // before the shoulders it goes one way or the other, over the breast or down the back: nothing lies flat on a shoulder
+        if (v0.y < -1) { const z1 = v0.z + 2.6, r2 = Math.hypot(v0.x, z1), a1 = Math.atan2(v0.x * s1, z1), a2 = a1 + (to - a1) * .3 * S(-v0.y, 1, 4); v0.x = s1 * r2 * Math.sin(a2); v0.z = -2.6 + r2 * Math.cos(a2) }
+        // one side is put behind her ear, so the hoop shows; and nothing crosses her throat
+        if (s1 > 0 && v0.y < 1.3 && v0.y > -2.8) v0.z += (Math.min(v0.z, -3.1 - .3 * over) - v0.z) * .4 * S(.7 - v0.y, 0, .8)
+        if (v0.y < -1.6 && v0.z > -3.4) { const by = 2.05 + .35 * over; if (v0.x * s1 < by) v0.x = by * s1 }
+        clear(v0, lay, .12 + .35 * over); const r1 = Math.hypot(v0.x, v0.z + 2.6), most = 3.95 + .75 * over; if (r1 > most && v0.y > -4.2) { v0.x *= most / r1; v0.z = -2.6 + (v0.z + 2.6) * most / r1 }
+        out(v0, n); w.crossVectors(d, n); if (w.lengthSq() < .01) w.set(0, 0, 1); w.normalize(); const amp = g.wave * (.16 + .84 * S(1.6 - v0.y, 0, 3.4)) * S(k, 0, .25) * (.75 + .5 * over), an = ph + s * step * 1.12
+        q.copy(v0).addScaledVector(w, amp * Math.sin(an)).addScaledVector(n, amp * .55 * (1 + Math.cos(an * 1.03))); clear(q, lay * .85, .1); path.push(q.clone())
+      }
+      // a lock that was thrown aside by a collar ends there, and what is left of it is drawn soft
+      const cutAt = path.findIndex((o, i) => i > 0 && (o.distanceTo(path[i - 1]!) > step * 2.4 || o.y < 0 && Math.hypot(o.x - path[i - 1]!.x, o.z - path[i - 1]!.z) > step * 2.05)); if (cutAt > 0) path.length = cutAt; if (path.length < 9 || path.some(o => o.y > -1 && egg(o) > 1.42)) continue
+      for (let t = 0; t < 2; t++) for (let i = 1; i < path.length - 1; i++) path[i]!.multiplyScalar(2).add(path[i - 1]!).add(path[i + 1]!).multiplyScalar(.25)
+      const sun = roll() < .24 ? 1.45 : 1
+      lock(path, g.wide * (.75 + .5 * roll()), roll() < .7 ? 4 + Math.floor(roll() * 3) : Math.floor(roll() * 4), (.76 + .16 * over + .2 * roll()) * sun, (roll() - .5) * .7, .45, .8)
+    }
+    down(Math.round(g.locks * .2)); return h
   }
   const long = g.cut === 'half' || g.cut === 'pony' || g.cut === 'up', all = g.cut === 'pony' || g.cut === 'up'
   const whorl = new V(.35, 3.45, -3.7), knot = g.cut === 'pony' ? new V(0, 3.35, -5.3) : g.cut === 'up' ? new V(0, 4.9, -3.4) : new V(0, 2.75, -5.35), roots: THREE.Vector3[] = []
@@ -284,7 +340,7 @@ export function groomFor(model: THREE.Object3D, g: Groom, had?: THREE.BufferGeom
   const el = l.getWorldPosition(new V()), er = r.getWorldPosition(new V()), unit = el.distanceTo(er) / 2, eye = el.lerp(er, .5), v = new V(), n = rest.count, points = new Float32Array(n * 3)
   for (let i = 0; i < n; i++) H.getVertexPosition(i, v).applyMatrix4(H.matrixWorld).sub(eye).divideScalar(unit).toArray(points, i * 3)
   const coat = new Float32Array(COAT.ways * COAT.rows)
-  if (g.cut === 'half' || g.cut === 'pony') model.traverse(o => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh || !/Clothes|^Body/.test(m.name) && !/tint_|clothes/.test((m.material as THREE.Material).name)) return; const P = m.geometry.getAttribute('position')
+  if (g.cut === 'half' || g.cut === 'pony' || g.cut === 'long' || g.cut === 'back') model.traverse(o => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh || !/Clothes|^Body/.test(m.name) && !/tint_|clothes/.test((m.material as THREE.Material).name)) return; const P = m.geometry.getAttribute('position')
     for (let i = 0; i < P.count; i++) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld).sub(eye).divideScalar(unit); const row = Math.floor((COAT.top - v.y) / COAT.step), z = v.z + 2.6, R = Math.hypot(v.x, z); if (row < 0 || row >= COAT.rows || R > 6.5) continue
       const way = Math.floor((Math.atan2(v.x, z) / (2 * Math.PI) + 1) * COAT.ways + .5) % COAT.ways, at = row * COAT.ways + way; coat[at] = Math.max(coat[at]!, R) } })
   const hair = comb(g, {points, rest: rest.array as Float32Array, index: H.geometry.index.array, coat}), names = H.skeleton.bones.map(o => o.name), on = names.indexOf('head'), count = hair.pos.length / 3

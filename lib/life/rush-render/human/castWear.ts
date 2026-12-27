@@ -20,7 +20,7 @@ export type Face = [jaw: number, cheek: number, nose: number, brow: number, smil
  *  face width, chin length, eye opening, mouth width, lip fullness, brow slant (+ knitted, − worried); each about −1..1 */
 export type Shape = [wide: number, chin: number, eye: number, mouth: number, lips: number, slant: number]
 /** the face he wears when nobody is talking to him: a set of the rig's own expression units, at rest */
-export type Mien = 'warm' | 'stern' | 'wry' | 'tired' | 'eager' | 'dry' | 'menace' | 'shy' | 'sly' | 'proud' | 'kind' | 'busy' | 'dreamy'
+export type Mien = 'warm' | 'stern' | 'wry' | 'tired' | 'eager' | 'dry' | 'menace' | 'shy' | 'sly' | 'proud' | 'kind' | 'busy' | 'dreamy' | 'cool'
 export const MIEN: Record<Mien, Partial<Record<Unit, number>>> = {
   warm: {mouthSmileLeft: .32, mouthSmileRight: .3, cheekSquintLeft: .25, cheekSquintRight: .25, eyeSquintLeft: .12, eyeSquintRight: .12},
   kind: {mouthSmileLeft: .2, mouthSmileRight: .2, browInnerUp: .22, eyeSquintLeft: .08, eyeSquintRight: .08},
@@ -34,6 +34,7 @@ export const MIEN: Record<Mien, Partial<Record<Unit, number>>> = {
   sly: {mouthSmileRight: .3, eyeSquintLeft: .3, eyeSquintRight: .22, browDownLeft: .2},
   proud: {browOuterUpLeft: .15, browOuterUpRight: .15, mouthPressLeft: .2, mouthPressRight: .2, mouthSmileLeft: .12, mouthSmileRight: .12},
   busy: {browDownLeft: .2, browDownRight: .2, mouthPressLeft: .15, mouthPressRight: .15, eyeSquintLeft: .1, eyeSquintRight: .1},
+  /** sure of herself: a half smile and easy lids */ cool: {eyeBlinkLeft: .08, eyeBlinkRight: .08, eyeSquintLeft: .1, eyeSquintRight: .1, mouthSmileLeft: .36, mouthSmileRight: .28, browInnerUp: .3, browOuterUpLeft: .16, browOuterUpRight: .1},
   dreamy: {eyeBlinkLeft: .2, eyeBlinkRight: .2, mouthSmileLeft: .14, mouthSmileRight: .1, browInnerUp: .12, eyeLookUpLeft: .12, eyeLookUpRight: .12},
 }
 export type CastWear = {
@@ -47,6 +48,8 @@ export type CastWear = {
   hair?: string; top?: string; pants?: string
   /** his eyes: near-black, dark, warm or light brown, green-brown, grey-green (the shader keeps every one an eye's colour) */
   eyes?: string
+  /** the colour of his skin, for someone who stands without a sheet's face; and how much fuller his brows are than the drawn ones */
+  skin?: string; brows?: number
   cap?: boolean; beard?: boolean; glasses?: boolean; scarf?: boolean
   /** a moustache alone; square frames; the body's second haircut (longer, or swept) */
   moustache?: boolean; specs?: 'round' | 'square'; hair2?: boolean
@@ -73,16 +76,16 @@ export const CAST_WEAR: Record<string, CastWear> = {
   melamed: W('father', 1.78, [-.04, -.05, .1, .1, .18, .6, .3, .45], {eyes: '#4f6a42', hair: '#2b1b12', top: '#d8cfb8', pants: '#5a4a38', beard: true, mark: 'long wavy hair, beard, the darbuka'}, [-0.2, 0.3, -0.2, 0.3, 0.5, -0.5], 'dreamy'),
   shachor: W('father_heavy', 1.86, [.14, .12, .02, .2, .08, .62, .12, .3], {eyes: '#24160e', hair: '#0f0c0b', top: '#a6232a', pants: '#24252b', moustache: true, mark: 'big, black curls, moustache, keys on one finger'}, [0.9, -0.3, -0.4, 0.6, 0.6, 0.6], 'proud'),
   'omer-hermesh': W('father', 1.82, [.12, -.13, .04, .09, .14, .5, .1, .34], {eyes: '#4e2e16', hair: '#1a1512', top: '#b3262c', pants: '#3f5174', mark: 'shaved head, the record under his arm'}, [0.3, 0.6, -0.2, -0.1, -0.3, 0.4], 'dry'),
-  organiser: W('father_heavy', 1.8, [.1, .14, -.03, .05, .3, .58, .25, .08], {eyes: '#4e2e16', hair: '#2a1c14', moustache: true, top: '#b72a30', pants: '#efeeea', mark: 'the mullet, the tracksuit, the clipboard'}, [0.8, -0.6, 0.3, 0.8, 0.5, 0.1], 'warm'),
+  organiser: W('father', 1.8, [.17, .12, .07, .1, -.22, .8, .16, .05], {eyes: '#4e2e16', hair: '#120f0e', skin: '#dcab93', brows: 1.1, top: '#b72a30', pants: '#efeeea', mark: 'the mullet, the tracksuit, the clipboard'}, [0.9, -0.1, 0.3, -0.1, 0.1, 0.35], 'stern'),
   soko: W('teen', 1.79, [-.12, -.09, .12, .14, .07, .7, .05, .05], {eyes: '#9a6a40', hair: '#2b2018', top: '#7b5a48', pants: '#3e4c6a', glasses: true, specs: 'round', mark: 'round glasses, the camera'}, [-0.8, 0.5, 0.6, -0.6, -0.5, -0.2], 'busy'),
   freddy: W('father', 1.84, [.04, -.04, .08, .03, .26, .62, .2, .28], {eyes: '#4f6a42', hair: '#3a2a1c', top: '#2a2b31', pants: '#2a2b31', mark: 'long wavy hair, the dark suit and loose tie'}, [0.0, 0.2, -0.3, 0.6, 0.4, -0.3], 'wry'),
   'crowd-dudu': W('father_heavy', 1.75, [.05, .11, .06, .1, .32, .9, .3, .2], {eyes: '#24160e', hair: '#2a2018', top: '#2a3a5e', pants: '#3b3d44', glasses: true, moustache: true, scarf: true, mark: 'sunglasses and moustache, singing'}, [0.6, -0.3, -0.6, 0.9, 0.6, -0.4], 'warm'),
   'crowd-limor': W('mother', 1.67, [-.08, .06, -.02, .18, .27, .78, .3, 0], {eyes: '#9a6a40', hair: '#3a2416', top: '#18181b', pants: '#3c4a66', mark: 'curly bob, sunglasses on her head, the money pouch'}, [-0.1, -0.2, 0.5, 0.4, 0.7, 0.2], 'sly'),
   yaron: W('teen', 1.78, [.0, .04, -.05, .12, .22, .7, .18, .04], {eyes: '#4e2e16', hair: '#70422c', top: '#59603f', pants: '#4a4636', mark: 'short copper hair, the service shirt'}, [-0.3, -0.1, 0.3, 0.2, 0.1, -0.6], 'eager'),
   asaf: W('father_heavy', 1.85, [.15, .09, .0, .14, .05, .5, .04, .42], {eyes: '#24160e', hair: '#141110', top: '#1c1c20', pants: '#2a2a30', beard: true, mark: 'shaved, beard, the black track jacket'}, [0.9, 0.2, -0.6, -0.2, -0.1, 0.8], 'stern'),
-  uli: W('father', 1.79, [.04,-.04,.085,.11,.08,.91,.08,.025], {eyes:'#605135',hair:'#281f1b',top:'#395672',pants:'#343941',mark:'dark swept hair, one raised brow, van keys'}, [-.22,.31,-.17,.23,-.09,.41], 'dry'),
+  uli: W('father', 1.79, [.04,-.04,.085,.11,.08,.91,.08,.025], {eyes:'#5c4a38',hair:'#281f1b',top:'#395672',pants:'#343941',mark:'dark swept hair, one raised brow, van keys'}, [-.22,.31,-.17,.23,-.09,.41], 'dry'),
   yonatan: W('teen', 1.81, [.04, .078, -.055, .16, .27, .87, .29, 0], {eyes: '#4f6a42', hair: '#4a3220', top: '#3c5d57', pants: '#3a3d48', mark: 'headphones round his neck, the other side’s ease'}, [-0.2, -0.4, 0.4, 0.5, 0.3, -0.5], 'dreamy'),
-  melanie: W('mother', 1.70, [-.1,.09,-.05,.10,.15,.98,.18,0], {eyes:'#986225',hair:'#35211d',top:'#201e21',pants:'#283548',mark:'honey eyes, dark waves, gold hoops'}, [-.32,.08,.25,.16,.32,.21], 'proud'),
+  melanie: W('mother', 1.70, [-.1,.09,-.05,.10,.15,.98,.18,0], {eyes:'#7f9a5c',hair:'#33221a',top:'#201e21',pants:'#283548',mark:'green eyes, long dark waves, gold hoops'}, [-.32,.08,.25,.16,.32,.21], 'cool'),
   dor: W('teen', 1.74, [-.02, -.03, .09, .19, .12, .74, .12, .14], {eyes: '#7a4a26', hair: '#2c241c', top: '#5d4a34', pants: '#3b3f46', mark: 'the old canvas jacket, the first leaflet'}, [-0.6, 0.6, 0.2, -0.4, -0.3, -0.7], 'shy'),
   'crowd-erez': W('father', 1.79, [.08, .03, .05, .02, .19, .9, .14, .2], {eyes: '#4e2e16', hair: '#3b2c20', top: '#6a6d70', pants: '#4f5a64', cap: true, mark: 'paint on his trousers, the roller'}, [0.5, -0.2, -0.1, 0.4, 0, 0.1], 'busy'),
   'crowd-inbal': W('mother', 1.64, [-.05, .1, -.06, .08, .3, .9, .2, 0], {eyes: '#7a4a26', hair: '#2c1d14', top: '#3f6b4a', pants: '#3a3a40', mark: 'the volunteer vest, the cash box'}, [0.3, -0.6, 0.5, 0.6, 0.3, -0.5], 'warm'),

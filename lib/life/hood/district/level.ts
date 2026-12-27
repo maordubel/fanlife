@@ -380,7 +380,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   }
   // whoever was moved is a new body: the yard's children are read again from the people who really stand in this city
   // (they were kept as copies: drawn twice, and the ones on the pavement never went home)
-  if (city.hood) city.hood = {...city.hood, yardKids: city.standers.filter(k => k.crew === 'yard'), crews: city.standers.filter(k => k.crew)}
+  if (city.hood) city.hood = {...city.hood, yardKids: city.standers.filter(k => k.crew === 'yard'), crews: city.standers.filter(k => k.crew), /* where they stand in this city, not on the street it was laid from */ bodies: city.standers.filter(k => k.cast)}
   // and whoever walks does it on the clear part of his line: not through a wall, a fence or a parked thing, not once
   // (owner, 26.12.2026: "figures pass through walls and fences")
   if (pilot) { const clear = new Map<Lane, Lane | null>()

@@ -52,7 +52,7 @@ export function outfitOf(s: WearSet, seed: number, c: Cloth, o: {scenePieces?: r
   const busy = pieces.some(p => IN_HAND.has(p.id)), idles = s.idle ?? (busy ? [...HAND_IDLES].filter(k => k !== 'phone') : null)
   const bottom = {cut: s.bottom.cut, a: ba, b: hue(s.bottom.b, 5, ba)}, shoes = s.shoes ? hue(s.shoes, 6, '#3a3c44') : null
   const key = [s.id, kit ?? '', top.a, top.b, top.c, bottom.a, bottom.b, shoes ?? '', ...pieces.map(p => p.id + p.a + p.b)].join('|')
-  return {id: s.id, key, top, kit, bottom, shoes, pieces, hat: pieces.some(p => HATS.has(p.id)), scarf: pieces.some(p => p.id === 'scarf'), idle: idles ? idles[n(7) % idles.length]! as IdleKind : undefined}
+  return {id: s.id, key, top, kit, bottom, shoes, ...(s.make && shoes ? {shoe: {cut: s.make, a: shoes, b: shoes, c: '#2a201a'}} : {}), pieces, hat: pieces.some(p => HATS.has(p.id)), scarf: pieces.some(p => p.id === 'scarf'), idle: idles ? idles[n(7) % idles.length]! as IdleKind : undefined}
 }
 
 const inYears = (s: WearSet, y: number) => y >= s.years[0] && (s.years[1] === null || y <= s.years[1])
@@ -64,7 +64,7 @@ export function ownSet(who: string, o: {age: number; fits?: Wearer; club?: strin
 export function ownOutfit(who: string, c: Cloth, o: {scenePieces?: readonly PieceId[]; age: number; fits?: Wearer; hasKit?: (y: number) => boolean} & Day): Outfit | null {
   const s = ownSet(who, {...o, club: c.club}); if (!s) return null
   let h = 0; for (let i = 0; i < who.length; i++) h = h * 31 + who.charCodeAt(i) | 0
-  return outfitOf(s, seedOf(h), c, {...o,scenePieces:o.scenePieces ?? []})
+  return outfitOf(s, seedOf(h), c, {...o,scenePieces: o.scenePieces ?? s.keeps ?? []})
 }
 
 /** what a passer-by of this body may wear. `fan`: he has the club on him (the level says who does) */

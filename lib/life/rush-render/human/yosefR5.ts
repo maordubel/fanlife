@@ -1,36 +1,18 @@
 import * as T from 'three'
 import {pictureOf} from './pictures'
 
-let faceMap:T.Texture|undefined
 export type Plate = {
  id:string; width:number; jaw:number; length:number; nose:number; neck:number
  hairline:number; hair:string; collar:string; curls?:boolean
+ /** short dense curls of his own, down to this line of the picture at the forehead (px); thin wire glasses */ close?:number; glasses?:boolean
 }
 const maps=new Map<string,T.Texture>()
 type Keep=<D extends {dispose():void}>(d:D)=>D
 
-/** R5 uses one cropped portrait, in source pixels relative to the midpoint of the eyes. */
-export function mountYosef(root:T.Object3D,fine:readonly T.Object3D[],keep:Keep,lite:boolean) {
- return mountPortrait(root,fine,keep,lite)
-}
-
-/** The studio reuses the fitted head and shoulder seam. Ink belongs only to Yosef. */
-export function mountPortrait(root:T.Object3D,fine:readonly T.Object3D[],keep:Keep,lite:boolean,plate?:Plate) {
- const V=T.Vector3,bone=root.getObjectByName('head'),group=new T.Group()
- const left=root.getObjectByName('eye_l'),right=root.getObjectByName('eye_r')
- const torso=root.getObjectByName('spine_03')||root.getObjectByName('neck_01')
- if(!bone||!left||!right||!torso)return
- root.updateWorldMatrix(true,true)
- const L=root.worldToLocal(left.getWorldPosition(new V)),R=root.worldToLocal(right.getWorldPosition(new V))
- const unit=L.distanceTo(R)/176
- if(!Number.isFinite(unit)||unit<=0)return
- group.name=plate?.id ?? 'YosefR5'
- group.position.copy(L).lerp(R,.5);group.scale.setScalar(unit*.954);group.position.y+=unit*7
- const fallback=new Set<T.Object3D>(fine)
- root.traverse(m=>{if((m as T.Mesh).isMesh&&/^(Head|Eyes|Brows|Lashes|Teeth|Tongue|Hair|Groom|Wisps|Whiskers|Acc_beard|Acc_moustache)/i.test(m.name))fallback.add(m)})
- const map=plate ? maps.get(plate.id) ?? pictureOf('/life/assets/faces/'+plate.id+'.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8}) : faceMap??=pictureOf('/life/assets/faces/yosef-r5.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8})
- if(plate)maps.set(plate.id,map)
- else root.traverse(node=>{
+/** Yosef's own ink on both upper arms: drawn into the skin he wears, nothing of his head. (His head is built as everybody's
+ *  is: a cut-out photograph beside built heads read as another game: owner, 27.12.2026.) */
+export function inkYosef(root:T.Object3D,keep:Keep) {
+ root.traverse(node=>{
  const m=node as T.SkinnedMesh
  if(m.name!=='Body'||!m.isSkinnedMesh)return
  if(Array.isArray(m.material))return
@@ -52,6 +34,24 @@ export function mountPortrait(root:T.Object3D,fine:readonly T.Object3D[],keep:Ke
  mat.onBeforeCompile=(sh,r)=>{prev.call(mat,sh,r);sh.vertexShader='attribute vec3 ink;varying vec3 vInk;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vInk=ink;')
  sh.fragmentShader='varying vec3 vInk;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if(abs(vInk.z)>.99){vec2 a=vec2(vInk.x,vInk.y-.215)*40.;float ring=abs(length(a)-.86);float diamond=abs(abs(a.x)+abs(a.y)-.94);float line=abs(a.y-.24*sin(6.*a.x))+.9*max(0.,abs(a.x)-.68);float d=min(vInk.z>0.?ring:diamond,line);diffuseColor.rgb*=mix(vec3(.18,.22,.24),vec3(1.),smoothstep(.055,.105,d));}')};mat.needsUpdate=true
  })
+}
+
+/** The archive's stills only (scripts/life/pose/history.ts): one cropped plate, in source pixels relative to the midpoint of the eyes. */
+export function mountPortrait(root:T.Object3D,fine:readonly T.Object3D[],keep:Keep,lite:boolean,plate:Plate) {
+ const V=T.Vector3,bone=root.getObjectByName('head'),group=new T.Group()
+ const left=root.getObjectByName('eye_l'),right=root.getObjectByName('eye_r')
+ const torso=root.getObjectByName('spine_03')||root.getObjectByName('neck_01')
+ if(!bone||!left||!right||!torso)return
+ root.updateWorldMatrix(true,true)
+ const L=root.worldToLocal(left.getWorldPosition(new V)),R=root.worldToLocal(right.getWorldPosition(new V))
+ const unit=L.distanceTo(R)/176
+ if(!Number.isFinite(unit)||unit<=0)return
+ group.name=plate.id
+ group.position.copy(L).lerp(R,.5);group.scale.setScalar(unit*.954);group.position.y+=unit*7
+ const fallback=new Set<T.Object3D>(fine)
+ root.traverse(m=>{if((m as T.Mesh).isMesh&&/^(Head|Eyes|Brows|Lashes|Teeth|Tongue|Hair|Groom|Wisps|Whiskers|Acc_beard|Acc_moustache)/i.test(m.name))fallback.add(m)})
+ const map=maps.get(plate.id) ?? pictureOf('/life/assets/faces/'+plate.id+'.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8})
+ maps.set(plate.id,map)
 
  root.add(group)
  const rows=[[16,1,-178,-180],[26,68,-111,-261],[52,122,-52,-340],[95,165,-7,-400],[146,190,20,-442],[210,199,34,-466],[260,199,40,-472],[308,195,43,-468],[348,190,34,-456],[390,188,37,-435],[435,183,40,-408],[485,175,42,-368],[525,170,47,-323],[558,164,45,-286],[593,151,36,-237],[630,130,38,-180],[663,98,36,-116],[687,65,21,-72],[698,30,1,-35],[700,1,-16,-18]]
@@ -146,7 +146,35 @@ if(plate){
  const curly=plate.curls, swept=plate.id==='shaul-eisenberg', wet=plate.id==='shavit-elimelech'
  const tint=new T.Color(plate.hair)
  const strands=keep(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.65}))
- const count=curly?148:swept||wet?96:46
+ const count=plate.close?0:curly?148:swept||wet?96:46
+ if(plate.close){
+  // cropped curls: many small crooked tufts standing off the skull, thick on top, close over the ears, nothing on the brow
+  const p:number[]=[],col:number[]=[],ii:number[]=[],rnd=(n:number)=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},n=lite?1500:3000
+  for(let k=0;k<n;k++){
+   const a=(rnd(k)-.5)*Math.PI*2,front=Math.cos(a),side=Math.abs(Math.sin(a))
+   const low=front>0?plate.close+34*ss(side,.45,.8)+150*ss(side,.8,.97)-10*rnd(k+.3):plate.close+184+150*ss(-front,.05,.5)
+   const v=Math.pow(rnd(k+.5),.62),y=17+(low-17)*v,row=Math.min(y,470),w=interp(row,1)*plate.width,f=interp(row,2),b=interp(row,3)
+   const edge=1-ss(v,.86,1)*.6,tall=(8+13*(1-ss(y,120,300)))*edge,turn=rnd(k+.7)*6.283,size=9+7*rnd(k+.9),shade=.62+.75*rnd(k+.11),at=p.length/3
+   const N=5,C=new V(w*Math.sin(a),(345-y)*plate.length,(f+b)/2+(f-b)/2*front),out=new V(Math.sin(a)*(f-b)/2,(130-Math.min(y,300))*1.1+40,front*w).normalize()
+   const one=new V(-out.z,0,out.x).normalize().applyAxisAngle(out,turn),two=new V().crossVectors(out,one)
+   for(let j=0;j<=N;j++){
+    const t=j/N,an=t*4.4,c=C.clone().addScaledVector(out,tall*Math.sin(t*2.5)-3).addScaledVector(one,size*Math.cos(an)*.8).addScaledVector(two,size*Math.sin(an)*.8),thick=4.4*Math.pow(Math.sin(Math.PI*(.12+.8*t)),.6)
+    for(let q=0;q<4;q++){const e=q*Math.PI/2,o=c.clone().addScaledVector(out,Math.cos(e)*thick).addScaledVector(one,Math.sin(e)*thick*.8).addScaledVector(two,Math.sin(e)*thick*.5);p.push(o.x,o.y,o.z);const l=shade*(.55+.6*t)*(1+.35*Math.cos(e));col.push(tint.r*l,tint.g*l,tint.b*l)
+     if(j){const g=at+(j-1)*4,h=at+j*4,z=(q+1)%4;ii.push(g+q,g+z,h+q,h+q,g+z,h+z)}}
+   }
+  }
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ii);g.computeVertexNormals();group.add(new T.Mesh(keep(g),strands))
+ }
+ if(plate.glasses){
+  const wire=keep(new T.MeshStandardMaterial({color:'#77716b',roughness:.35,metalness:.55})),lens=keep(new T.MeshStandardMaterial({color:'#dfe8ec',roughness:.08,transparent:true,opacity:.1,depthWrite:false}))
+  const wireOf=(pts:T.Vector3[],closed=false)=>group.add(new T.Mesh(keep(new T.TubeGeometry(new T.CatmullRomCurve3(pts,closed),closed?56:24,2.1,6,closed)),wire))
+  for(const s of [-1,1]){
+   const rim=Array.from({length:28},(_,i)=>{const t=i/28*Math.PI*2,c=Math.cos(t),q=Math.sin(t),x=Math.sign(c)*Math.pow(Math.abs(c),.55)*56,y=Math.sign(q)*Math.pow(Math.abs(q),.6)*35;return new V(s*(88*plate.width+x),-12+y,82-Math.max(0,x)*.34)})
+   wireOf(rim,true); const shape=new T.BufferGeometry().setFromPoints([rim.reduce((m,o)=>m.add(o),new V).multiplyScalar(1/28),...rim]);shape.setIndex(rim.flatMap((_,i)=>[0,i+1,(i+1)%28+1]));shape.computeVertexNormals();lens.side=T.DoubleSide;group.add(new T.Mesh(keep(shape),lens))
+   wireOf([new V(s*(144*plate.width),4,64),new V(s*(184*plate.width),4,20),new V(s*(203*plate.width),-2,-90),new V(s*(204*plate.width),-18,-190)])
+  }
+  wireOf([new V(-32,-2,82),new V(-13,8,92),new V(13,8,92),new V(32,-2,82)])
+ }
  for(let k=0;k<count;k++){
   const a=2*Math.PI*k/count,seed=37*Math.sin(k*57.17),front=Math.cos(a), wave=Math.sin(seed)
   const bottom=curly?120+(384+70*wave)*(1-ss(front,.05,.74))+26*wave:

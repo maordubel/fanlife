@@ -17,18 +17,29 @@ function wristOf(model:THREE.Object3D,hand:THREE.Object3D):{cx:number;cz:number;
 }
 /** who is known by his sunglasses: his plate never shows him without them (public/life/art/faceDudu, faceLiron) */
 export const SHADES:ReadonlySet<string>=new Set(['crowd-dudu','liron'])
+/** whose sheet shows them in glasses: half glasses low on the nose, a square black frame, round wire, thin gold */
+type Frame={LX:number;LY:number;CY:number;round:number;thick:number;wire:string}
+export const SPECTACLED:Readonly<Record<string,Frame>>={
+  teacher:{LX:.84,LY:.4,CY:-.72,round:.7,thick:.05,wire:'#5a3224'},
+  'crowd-lior':{LX:.9,LY:.6,CY:-.12,round:.5,thick:.07,wire:'#17181b'},
+  'crowd-noam':{LX:.84,LY:.74,CY:-.12,round:1,thick:.032,wire:'#8d8578'},
+  michal:{LX:.86,LY:.52,CY:-.14,round:.75,thick:.03,wire:'#a08463'},
+}
+const HOOPS:Readonly<Record<string,number>>={rachel:.0125,'keren-teen':.017,'keren-adult':.017,neighbour:.009,melanie:.018,'gur-katamin':.008,'crowd-aliza':.014,'crowd-limor':.011,'crowd-inbal':.014,michal:.011,'crowd-shani':.01}
+/** what is on somebody's own face and ears in his sheet: worn in any clothes and in every scene */
+export const FACE_GEAR:ReadonlySet<string>=new Set([...Object.keys(SPECTACLED),'melanie','gur-katamin','crowd-inbal','crowd-shani'])
 type Glasses={geo:THREE.BufferGeometry;/** the dark glass, for those who wear it */lens?:THREE.BufferGeometry;at:THREE.Vector3;turn:THREE.Quaternion;unit:number}
 /** two rims, a bridge and two arms, in half eye spacings from between his eyes: every point just clear of his own skin */
-function spectacles(model:THREE.Object3D,dark=false):Glasses|null{
+function spectacles(model:THREE.Object3D,dark=false,own?:Frame):Glasses|null{
   let skull:THREE.SkinnedMesh|undefined;model.traverse(o=>{if(o.name==='Head'&&(o as THREE.SkinnedMesh).isSkinnedMesh)skull=o as THREE.SkinnedMesh})
   const bone=model.getObjectByName('head'),l=model.getObjectByName('eye_l'),r=model.getObjectByName('eye_r');if(!skull||!bone||!l||!r)return null
   model.updateMatrixWorld(true)
   const el=l.getWorldPosition(new THREE.Vector3()),er=r.getWorldPosition(new THREE.Vector3()),unit=el.distanceTo(er)/2,eye=el.lerp(er,.5),v=new THREE.Vector3(),skin:THREE.Vector3[]=[]
   for(let i=0,n=skull.geometry.getAttribute('position').count;i<n;i++){skull.getVertexPosition(i,v).applyMatrix4(skull.matrixWorld).sub(eye).divideScalar(unit);if(Math.abs(v.y)<1.6&&v.z>-4)skin.push(v.clone())}
   const front=(x:number,y:number)=>skin.reduce((z,p)=>Math.hypot(p.x-x,p.y-y)<.28?Math.max(z,p.z):z,-9),side=(z:number,s:number)=>skin.reduce((x,p)=>Math.abs(p.z-z)<.45&&Math.abs(p.y-.1)<.35?Math.max(x,p.x*s):x,0)
-  const tube=(pts:THREE.Vector3[],closed:boolean)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,closed),closed?36:14,.032,5,closed),P=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z),parts:THREE.BufferGeometry[]=[]
+  const tube=(pts:THREE.Vector3[],closed:boolean)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,closed),closed?36:14,own?.thick??.032,5,closed),P=(x:number,y:number,z:number)=>new THREE.Vector3(x,y,z),parts:THREE.BufferGeometry[]=[]
   // the lenses stand in one plane, a little bent round the face, as far out as the nose and the cheeks ask
-  const LX=dark?.9:.84,LY=dark?.7:.64,CY=dark?-.16:-.12,panes:THREE.BufferGeometry[]=[],rim=(a:number)=>{const c=Math.cos(a),s=Math.sin(a);return [Math.sign(c)*Math.abs(c)**.8*LX,CY+Math.sign(s)*Math.abs(s)**.8*LY] as const};let stand=-9
+  const LX=own?.LX??(dark?.9:.84),LY=own?.LY??(dark?.7:.64),CY=own?.CY??(dark?-.16:-.12),bend=own?.round??.8,panes:THREE.BufferGeometry[]=[],rim=(a:number)=>{const c=Math.cos(a),s=Math.sin(a);return [Math.sign(c)*Math.abs(c)**bend*LX,CY+Math.sign(s)*Math.abs(s)**bend*LY] as const};let stand=-9
   for(let i=0;i<16;i++){const [x,y]=rim(i/16*Math.PI*2);for(const s of [-1,1]){const at=front(s+x,y);if(at>-3)stand=Math.max(stand,at+.16*(Math.abs(s+x)-.2)**2)}}
   const z=(x:number)=>stand+.07-.16*(Math.abs(x)-.2)**2
   for(const s of [-1,1]){
@@ -37,9 +48,9 @@ function spectacles(model:THREE.Object3D,dark=false):Glasses|null{
       const n=20,pos=[s,CY,z(s)+.03],idx:number[]=[];for(let i=0;i<n;i++){const [x,y]=rim(i/n*Math.PI*2);pos.push(s+x,y,z(s+x));idx.push(0,i+1,(i+1)%n+1)}
       const pane=new THREE.BufferGeometry();pane.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));pane.setIndex(idx);pane.computeVertexNormals();panes.push(pane)
     }
-    const x0=s*(1+LX),deep=(q:number)=>Math.max(side(q,s)+.07,Math.abs(x0)+.05)*s;parts.push(tube([P(x0,.02,z(x0)),P(deep(-.6),.06,Math.min(-.5,z(x0)-.25)),P(deep(-1.6),.08,-1.6),P(deep(-2.6),.1,-2.6)],false))
+    const x0=s*(1+LX),deep=(q:number)=>Math.max(side(q,s)+.07,Math.abs(x0)+.05)*s;parts.push(tube([P(x0,CY+.14,z(x0)),P(deep(-.6),.06,Math.min(-.5,z(x0)-.25)),P(deep(-1.6),.08,-1.6),P(deep(-2.6),.1,-2.6)],false))
   }
-  parts.push(tube([P(-.18,.05,z(.18)),P(0,.17,z(0)+.05),P(.18,.05,z(.18))],false))
+  parts.push(tube([P(-.18,CY+.17,z(.18)),P(0,CY+.29,z(0)+.05),P(.18,CY+.17,z(.18))],false))
   const geo=mergeGeometries(parts),lens=panes.length?mergeGeometries(panes):undefined;for(const g of [...parts,...panes])g.dispose()
   return geo?{geo,lens,at:bone.worldToLocal(eye.clone()),turn:bone.getWorldQuaternion(new THREE.Quaternion()).invert(),unit:unit/bone.getWorldScale(new THREE.Vector3()).x}:null
 }
@@ -55,7 +66,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
     new THREE.Vector3(-.072,0,-.015),new THREE.Vector3(-.065,-.028,.07),
     new THREE.Vector3(0,-.12,.148),new THREE.Vector3(.065,-.028,.07),new THREE.Vector3(.072,0,-.015)
   ]),28,.0029,5,false))
-  const wire=keep(new THREE.MeshStandardMaterial({color:'#5c5650',metalness:.5,roughness:.35})),smoke=keep(new THREE.MeshStandardMaterial({color:'#17191c',metalness:.3,roughness:.16,side:THREE.DoubleSide})),glasses=new Map<string,Glasses>()
+  const wire=keep(new THREE.MeshStandardMaterial({color:'#5c5650',metalness:.5,roughness:.35})),smoke=keep(new THREE.MeshStandardMaterial({color:'#17191c',metalness:.3,roughness:.16,side:THREE.DoubleSide})),glasses=new Map<string,Glasses>(),frames=new Map<string,THREE.Material>()
   const grown=new Map<string,THREE.BufferGeometry>(),curlMats=new Map<string,THREE.Material>()
   // `age`: 0 the childhood's years, 1 from 1990, 2 from 2006 (human.ts period): his curls go grey with him
   // `dressed`: his clothes bring their own band, watch and chain; the rings in her ears and the glasses on his nose are theirs in any clothes
@@ -73,7 +84,7 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
       const piece=new THREE.Mesh(g,m);piece.name=label;parent.add(piece);return piece
     }
     // the hoops of her sheet, hung where her own lobes are
-    const hoop={rachel:.0125,'keren-teen':.017,'keren-adult':.017,neighbour:.009,melanie:.018,'gur-katamin':.008,'crowd-aliza':.014,'crowd-limor':.011}[name]
+    const hoop=HOOPS[name]
     if(hoop){
       let skull:THREE.SkinnedMesh|undefined;model.traverse(o=>{if(o.name==='Head'&&(o as THREE.SkinnedMesh).isSkinnedMesh)skull=o as THREE.SkinnedMesh})
       const bone=model.getObjectByName('head'),l=model.getObjectByName('eye_l'),r=model.getObjectByName('eye_r')
@@ -91,10 +102,12 @@ export function makeAccessories(keep:<T extends {dispose():void}>(v:T)=>T,cloth:
       }
     }
     // his sheet at eighty: thin wire glasses, made to his own nose and temples
-    if(name==='kobi'&&age>2||SHADES.has(name)){
-      const bone=model.getObjectByName('head'),made=bone&&(glasses.get(id)??spectacles(model,SHADES.has(name)))
+    const frame=SPECTACLED[name]
+    if(name==='kobi'&&age>2||SHADES.has(name)||frame){
+      const bone=model.getObjectByName('head'),made=bone&&(glasses.get(id)??spectacles(model,SHADES.has(name),frame))
+      let rim:THREE.Material=wire;if(frame){rim=frames.get(frame.wire)??keep(new THREE.MeshStandardMaterial({color:frame.wire,metalness:.3,roughness:.4}));frames.set(frame.wire,rim)}
       if(bone&&made){if(!glasses.has(id)){keep(made.geo);if(made.lens)keep(made.lens);glasses.set(id,made)}
-        for(const [shape,mat] of [[made.geo,wire],[made.lens,smoke]] as const)if(shape){const g=add(bone,shape,mat,'Spectacles');g.position.copy(made.at);g.quaternion.copy(made.turn);g.scale.setScalar(made.unit)}}
+        for(const [shape,mat] of [[made.geo,rim],[made.lens,smoke]] as const)if(shape){const g=add(bone,shape,mat,'Spectacles');g.position.copy(made.at);g.quaternion.copy(made.turn);g.scale.setScalar(made.unit)}}
     }
     if(dressed)return
     const ring=model.getObjectByName('ring_01_l')

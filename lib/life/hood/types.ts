@@ -24,6 +24,8 @@ export type HoodMeta = {
   city?: {district: import('./district/build').District; lots: import('@/lib/life/rush/level').Rect[]; /** plans this layout set beside their street: the lot each stood on before (where an older save may still put him), by how far it moved, and its door now */ /** which cut of the city this is: a save made on another cut is carried by `moved` */ layout?: number; moved?: {lot: import('@/lib/life/rush/level').Rect; dx: number; dz: number; door: {x: number; z: number}; face: {x: number; z: number}}[]; /** the cafés' terraces and the beach's umbrellas, with their sitters among the standers (district/streetSeats.ts) */ seats?: import('./district/streetSeats').StreetSeats}
   /** the cast book's people, where they stand (castPlace.ts) */
   cast?: import('./castPlace').CastSpot[]
+  /** their bodies, of every age: `standers` holds only those of his years (they are solid), and a stage built from it never drew who came later */
+  bodies?: readonly import('../rush/level').Stander[]
   places: HoodPlace[]
   people: HoodPerson[]
   jobs: HoodJob[]

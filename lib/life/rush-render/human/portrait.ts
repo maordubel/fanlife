@@ -206,6 +206,7 @@ export function portrait(model: THREE.Object3D, id: string, cache: Map<THREE.Buf
         dy = -.065 + brow * (.52 + .72 * bell((u - 1.32) / .46)) + x * .027 - slant * (cw ? .2 : .16) * (1.45 - Math.min(u, 2.4))
         if (cw) dy += (cw.body.startsWith('mother') ? .4 : 1) * (.17 * bell((u - .55) / .42) - .12 * bell((u - 1.6) / .42)) // the drawn brows dive to the nose: thirty people scowled alike
         dz = .018
+        if (cw?.brows) { let a0 = 0, n0 = 0; for (let j = 0; j < count; j++) if (Math.abs(rest[3*j]! - x) < .12) { a0 += rest[3*j+1]!; n0++ } dy += (y - a0 / Math.max(1, n0)) * cw.brows } // fuller, about their own line
       } else if (m.name === 'Acc_moustache') {
         dy = (y + 1.88) * -.23 + .046 * bell(x / .55)
         dx = x * (kobi ? .02 : rafi ? .11 : (cut - 1) * .35)

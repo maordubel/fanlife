@@ -16,7 +16,7 @@ export function eraOf(who: 'parent' | 'friend' | 'hero', year: number): number {
   return year >= (who === 'hero' ? 2020 : 2018) ? 2 : 0
 }
 /** the hood's ids and the cast book's, to the picture's own name */
-const NAME: Readonly<Record<string, string>> = {hero: 'pogi', pogi: 'pogi', dad: 'kobi', kobi: 'kobi', mum: 'rachel', rachel: 'rachel', mate: 'ofir', ofir: 'ofir', elder: 'barry', uli: 'driver', shopkeeper: 'kiosk', 'batya-pot': 'neighbour', 'ilan-broadcast': 'ilan'}
+const NAME: Readonly<Record<string, string>> = {hero: 'pogi', pogi: 'pogi', dad: 'kobi', kobi: 'kobi', mum: 'rachel', rachel: 'rachel', mate: 'ofir', ofir: 'ofir', elder: 'barry', uli: 'driver', shopkeeper: 'kiosk', 'batya-pot': 'neighbour'}
 const FRIENDS = new Set(['ofir', 'amit', 'efi', 'keren'])
 
 /** whose picture, at the hero's age and the street's year; null: nobody has drawn him, the balloon shows his initial */

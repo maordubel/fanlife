@@ -159,12 +159,12 @@ export function bucketHat(B: Body): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g
 }
 
-export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color, lite: boolean, /** the top is the jersey's own garment: it stands further off him than his clothes do */ loose = false): THREE.BufferGeometry | null {
+export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color, lite: boolean, /** the top is the jersey's own garment: it stands further off him than his clothes do */ loose = false, /** the broad man's own long top is a coat with lapels and pockets: what is worn over it was cut in half by them */ coat = false): THREE.BufferGeometry | null {
   const C = new Cutter(B, tone, lite), {k, y, trunk: T} = B
   const palm = (side: 1 | -1) => { const l = B.arms[side === 1 ? 0 : 1]!, d = l.c.clone().sub(l.b).normalize(); return {side, bone: side === 1 ? 'hand_l' : 'hand_r', at: l.c.clone().addScaledVector(d, 0.085 * k), d, /** a frame whose −y runs down the hand: a thing hanging from it hangs when the arm does */ q: new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), d)} }
   /** a thing hanging from the left hand, `low` metres under the palm */
   const hang = (g: THREE.BufferGeometry, hex: string, low: number, e = new THREE.Euler(), dx = 0, dz = 0) => { const h = palm(1); C.solid(g, M(h.at.clone(), h.q).multiply(M(V(dx, -low, dz), e)), hex, [[h.bone, 1]]) }
-  const over = (o.top.cut === 'bomber' || o.top.cut === 'denim' || o.top.cut === 'blazer' || o.top.cut === 'windbreaker' ? 0.012 : loose ? 0.02 : 0.006) * k
+  const over = (o.top.cut === 'bomber' || o.top.cut === 'denim' || o.top.cut === 'blazer' || o.top.cut === 'windbreaker' ? 0.012 : loose ? 0.02 : 0.006) * k + (coat ? 0.026 * k : 0)
   /** a strap from one shoulder to the other hip, round him: `side` the shoulder it hangs from */
   const across = (side: 1 | -1, w: number, hex: string, low = y.hip + 0.02 * k, off = 0.008 * k) => {
     const top = y.neck - 0.035 * k, pts: THREE.Vector3[] = [], n = 7
@@ -202,7 +202,7 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
       const neckward: (p: THREE.Vector3) => Bind = p => { const f = 0.4 * ss(y.neck - 0.05 * k, y.neck + 0.01 * k, p.y); return f > 0 ? [['spine_03', 1 - f], ['neck_01', f]] : C.trunk(p) }
       for (const s of [-1, 1] as const) {
         const y1 = y.waist - (s > 0 ? 0 : 0.05) * k, fold = (u: number) => Math.sin(u * PI)
-        const round = (u: number, t: number) => { const th = s * (PI + 0.05 - (PI - 0.45) * t), f = Math.max(0, Math.cos(th)), r = (1 - 0.1 * Math.max(0, -Math.cos(th))) * (0.083 + 0.02 * (u - 0.35) + 0.013 * fold(u)) * k + over * 0.6; return V(Math.sin(th) * r * 1.06, y.neck + (0.036 - 0.066 * u - 0.03 * f) * k, T.cz(y.neck) + Math.cos(th) * r * 1.04) }
+        const round = (u: number, t: number) => { const th = s * (PI + 0.05 - (PI - 0.45) * t), f = Math.max(0, Math.cos(th)), r = (1 - 0.1 * Math.max(0, -Math.cos(th))) * (0.083 + 0.02 * (u - 0.35) + 0.013 * fold(u)) * k + over * (coat ? 1.4 : 0.6); return V(Math.sin(th) * r * 1.06, y.neck + (0.036 + (coat ? 0.018 : 0) - (coat ? 0.05 : 0.066) * u - 0.03 * f) * k, T.cz(y.neck) + Math.cos(th) * r * 1.04) }
         const down = (u: number, t: number) => { const yy = top + 0.02 * k + (y1 - top - 0.02 * k) * t, x = s * (0.05 + 0.03 * t) * k + s * (u - 0.5) * 0.078 * k, p = fall(yy, x, (0.006 + 0.011 * fold(u)) * k + proud); p.y = yy; if (yy > top) p.z -= (yy - top) * 0.5; return p }
         C.sheet(6, lite ? 43 : rows, (u, v) => { const j = Math.round(v * rows), t = (Math.floor(j / L) + cut[j % L]!) / n, m = ss(0.24, 0.42, t); return m <= 0 ? round(u, t / 0.36) : m >= 1 ? down(u, (t - 0.32) / 0.68) : round(u, Math.min(1, t / 0.36)).lerp(down(u, Math.max(0, (t - 0.32) / 0.68)), m) }, (_u, v) => Math.floor(Math.round(v * rows - 0.01) / L) % 2 ? b : a, neckward)
         for (let i = 0; i < 8; i++) C.sheet(1, 1, (u, v) => { const x = s * 0.08 * k + (i - 3.5) * 0.0096 * k + (u - .5) * 0.006 * k, p = fall(y1, x, 0.012 * k + proud); p.y -= (0.03 + 0.006 * (i % 3)) * k * v; return p }, a)
@@ -233,6 +233,8 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
     megaphone: (a, b) => { const q = new THREE.Euler(PI / 2 - 0.25, 0, 0); hang(new THREE.CylinderGeometry(0.03 * k, 0.095 * k, 0.24 * k, 20, 1, true), a, 0.075 * k, q, 0, 0.05 * k); hang(new THREE.CylinderGeometry(0.0951 * k, 0.1 * k, 0.018 * k, 20, 1, true), b, 0.105 * k, q, 0, 0.165 * k); hang(new THREE.CylinderGeometry(0.032 * k, 0.036 * k, 0.075 * k, 14), b, 0.04 * k, q, 0, -0.09 * k); hang(soft(0.026 * k, 0.09 * k, 0.034 * k), '#2a2b30', 0.02 * k, new THREE.Euler(), 0, 0) },
     lanyard: (a, b) => { const p = T.at(y.chest - 0.045 * k, 0, 0.014 * k + over); neckCord(p, 0.006 * k, a, true); C.solid(box(0.062 * k, 0.085 * k, 0.004 * k), M(p.clone().add(V(0, -0.045 * k, 0.004 * k)), new THREE.Euler(-0.04, 0, 0)), b, [['spine_03', 0.5], ['spine_02', 0.5]]); C.solid(box(0.05 * k, 0.018 * k, 0.005 * k), M(p.clone().add(V(0, -0.02 * k, 0.005 * k)), new THREE.Euler(-0.04, 0, 0)), a, [['spine_03', 0.5], ['spine_02', 0.5]]) },
     whistle: (a, b) => { const p = T.at(y.chest + 0.02 * k, 0, 0.014 * k + over); neckCord(p, 0.003 * k, b); C.solid(soft(0.022 * k, 0.024 * k, 0.04 * k), M(p.clone().add(V(0, -0.012 * k, 0.004 * k)), new THREE.Euler(0, 0.7, 0)), a, [['spine_03', 1]]) },
+    // the stand collar of a zipped top, open a finger at the throat
+    collar: (a, b) => { const cz = T.cz(y.neck); C.sheet(36, 9, (u, v) => { const th = (.006 + u * .988) * PI * 2, w = 0.09 - 0.013 * v, fr = Math.cos(th); return V(Math.sin(th) * w * k, y.neck + (-0.034 + 0.066 * v - 0.012 * Math.max(0, fr) + 0.012 * Math.max(0, -fr)) * k, cz + 0.02 * k + fr * (w + 0.002) * k) }, (u, v) => v > .88 ? b : a, C.only('spine_03')) },
     chain: a => { neckCord(T.at(y.neck - 0.105 * k, 0, 0.007 * k + over), 0.0032 * k, a) },
     camera: (a, b) => { const p = T.at(y.waist + 0.09 * k, 0, 0.04 * k + over), w: Bind = [['spine_02', 0.7], ['spine_01', 0.3]]; neckCord(p.clone().add(V(0, 0.03 * k, -0.02 * k)), 0.007 * k, '#2f2a27', true); C.solid(soft(0.135 * k, 0.085 * k, 0.055 * k), M(p), a, w); C.solid(new THREE.CylinderGeometry(0.034 * k, 0.036 * k, 0.06 * k, 18), M(p.clone().add(V(0, -0.004 * k, 0.05 * k)), new THREE.Euler(PI / 2, 0, 0)), '#1b1c1f', w); C.solid(new THREE.CylinderGeometry(0.028 * k, 0.028 * k, 0.004 * k, 18), M(p.clone().add(V(0, -0.004 * k, 0.081 * k)), new THREE.Euler(PI / 2, 0, 0)), '#54637a', w); C.solid(box(0.1 * k, 0.012 * k, 0.05 * k), M(p.clone().add(V(0, 0.042 * k, 0))), b, w) },
     headphones: (a, b) => { const yy = y.neck + 0.018 * k, cz = T.cz(y.neck), w: Bind = [['neck_01', 0.4], ['spine_03', 0.6]]; const pts = Array.from({length: 9}, (_, i) => { const t = PI * (0.12 + 0.76 * i / 8) + PI / 2; return V(Math.cos(t + PI / 2) * 0.09 * k * -1, yy + 0.004 * k, cz - 0.004 * k + Math.sin(t) * 0.085 * k * -1 - 0.0 * k) }); const arc = Array.from({length: 11}, (_, i) => { const t = -PI * 0.62 + PI * 1.24 * i / 10; return V(Math.sin(t) * 0.092 * k, yy + 0.006 * k * Math.cos(t), cz - Math.cos(t) * 0.085 * k) }); void pts; C.cord(arc, 0.009 * k, a, () => w); for (const e of [arc[0]!, arc[10]!]) { C.solid(new THREE.CylinderGeometry(0.036 * k, 0.036 * k, 0.026 * k, 18), M(e.clone().add(V(0, -0.012 * k, 0.018 * k)), new THREE.Euler(PI / 2 - 0.5, 0, Math.sign(e.x) * 0.3)), a, w); C.solid(new THREE.CylinderGeometry(0.024 * k, 0.024 * k, 0.029 * k, 16), M(e.clone().add(V(0, -0.012 * k, 0.018 * k)), new THREE.Euler(PI / 2 - 0.5, 0, Math.sign(e.x) * 0.3)), b, w) } },
@@ -270,6 +272,23 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
     C.solid(new THREE.SphereGeometry(0.007 * k, 8, 6), M(V(0, top, headC.z)), shade(a, 0.8), [['head', 1]])
     const f = B.head.at(y0 + 0.042 * k, 0, 0.012 * k); if (dir > 0) C.solid(new THREE.CylinderGeometry(0.017 * k, 0.017 * k, 0.005 * k, 16), M(f, new THREE.Euler(PI / 2 - 0.35, 0, 0)), b, [['head', 1]]); else C.sheet(8, 1, (u, v) => { const q = B.head.at(y0 + (0.012 + 0.03 * Math.sin(u * PI)) * k - v * 0.007 * k, (u - .5) * 0.8, 0.013 * k); return q }, b, hd)
   }
+  /** a leather jacket hangs open: two fronts standing off the shirt, the lapels folded back on them, and the collar round the neck. Painted on
+   *  the shirt it was a tight jumper with stripes (owner on Melanie, 27.12.2026) */
+  function openJacket(a: string) {
+    const hem = y.waist - 0.02 * k, top = y.neck - 0.03 * k, cz = T.cz(y.neck), lit = '#' + new THREE.Color(a).multiplyScalar(1.9).getHexString(), zip = '#8d8a84'
+    /** the opening's edge: narrow at the waist, wide over the chest, up beside the neck */
+    const edge = (v: number) => 0.52 - 0.1 * Math.sin(v * PI) + 0.12 * (1 - v)
+    const front = (s: 1 | -1, v: number, th: number, off: number) => { const yy = hem + (top - hem) * v, up = ss(0.72, 1, v), p = T.at(yy, s * th, off * k); return up > 0 ? p.lerp(V(s * (0.07 + 0.075 * (th - edge(v))) * k, y.neck + (0.014 - 0.03 * (th - edge(v))) * k, cz + (0.045 - 0.05 * (th - edge(v))) * k), up * up) : p }
+    for (const s of [1, -1] as const) {
+      C.sheet(7, 16, (u, v) => front(s, v, edge(v) + 0.95 * u, 0.026 - 0.018 * u * u), (_u, v) => v < .07 ? lit : a)
+      C.sheet(1, 16, (u, v) => front(s, v * .52, edge(v * .52) - 0.012 + 0.03 * u, 0.0275), zip)
+      // the lapel: its fold is the edge itself, its point over the breast
+      C.sheet(5, 12, (u, v) => { const h = 0.5 + 0.47 * v, w = 0.62 * ss(0, .72, v) * (1 - 0.45 * ss(.74, 1, v)); return front(s, h, edge(h) - 0.012 + w * u, 0.033 + 0.012 * Math.sin(u * PI) - 0.004 * u) }, (u) => u > .82 ? a : lit)
+    }
+    // the shirt under it has a rim of its own round the neck
+    C.sheet(20, 3, (u, v) => { const th = (u - .5) * 3.4, yy = y.neck - (0.06 - 0.034 * v + 0.012 * Math.max(0, Math.cos(th))) * k; return T.at(yy, th, (0.007 - 0.002 * v) * k) }, o.top.b, C.only('spine_03'))
+    C.sheet(22, 5, (u, v) => { const th = PI + (u - .5) * 2 * (PI - 0.62), fr = Math.cos(th), r = (0.082 + 0.026 * v * Math.max(0.35, 1 + fr)) * k; return V(Math.sin(th) * r, y.neck + (0.022 + 0.034 * Math.max(0, -fr) - 0.052 * v * v + 0.014 * Math.sin(v * PI)) * k, cz + 0.012 * k + fr * r * .86) }, (u, v) => v > .84 ? a : lit, C.only('spine_03'))
+  }
   /** the turn of a scarf round the neck: a rolled collar, open at the front by `open` */
   function collar(a: string, b: string, open: number) {
     const cz = T.cz(y.neck) - 0.002 * k, w = (): Bind => [['spine_03', 0.6], ['neck_01', 0.4]]
@@ -288,6 +307,7 @@ export function sewPieces(B: Body, o: Outfit, tone: (hex: string) => THREE.Color
     if (full) for (const s of [-1, 1]) C.strap([T.at(y0, s * 0.4, 0.014 * k), T.at(y.neck - 0.05 * k, s * 0.42, 0.012 * k), V(s * 0.078 * k, y.neck + 0.012 * k, T.cz(y.neck)), V(s * 0.03 * k, y.neck + 0.01 * k, T.cz(y.neck) - 0.075 * k)], 0.02 * k, b)
     const kn = T.at(yw, PI, 0.022 * k); C.solid(soft(0.03 * k, 0.026 * k, 0.02 * k), M(kn), b, [['spine_01', 1]]); for (const s of [-1, 1]) C.sheet(1, 5, (u, v) => { const q = T.at(yw - 0.15 * k * v, PI + s * (0.06 + 0.1 * v), 0.02 * k); q.x += (u - .5) * 0.018 * k; return q }, b)
   }
+  if (o.top.cut === 'biker' && !loose) openJacket(o.top.a)
   for (const p of o.pieces) cut[p.id](p.a, p.b)
   return C.mesh()
 }
@@ -302,12 +322,25 @@ function tube(l: Limb, t0: number, t1: number, r: (t: number, a: number) => numb
   const N = g.getAttribute('normal'); for (let j = 0; j <= nv; j++) { const x = j * (nu + 1), y = x + nu; const n = V(N.getX(x) + N.getX(y), N.getY(x) + N.getY(y), N.getZ(x) + N.getZ(y)).normalize(); N.setXYZ(x, n.x, n.y, n.z); N.setXYZ(y, n.x, n.y, n.z) }
   return g
 }
+/** how wide a short sleeve may be under a long one: from his own shoulder down to his forearm and a little cloth; its flared hem made a balloon over the elbow */
+const slim = (B: Body, l: Limb, t: number) => { const end = B.sleeve, top = l.r(0.2), low = Math.min(top, l.r(Math.min(0.9, end + 0.12)) + 0.014 * B.k); return t < 0.2 ? Infinity : top + (low - top) * clamp((t - 0.2) / (end - 0.2), 0, 1) }
+/** the wide short sleeve of a body, drawn in for the long one that goes over it (`longSleeve` measures the same) */
+export function snug(g: THREE.BufferGeometry, B: Body, space: THREE.Matrix4): THREE.BufferGeometry {
+  const P = g.getAttribute('position').clone() as THREE.BufferAttribute, back = space.clone().invert(), p = V(0, 0, 0), o = V(0, 0, 0), d = V(0, 0, 0)
+  for (let i = 0; i < P.count; i++) {
+    p.fromBufferAttribute(P, i).applyMatrix4(space); const l = B.arms[p.x >= 0 ? 0 : 1]!, L1 = l.b.distanceTo(l.a), L = L1 + l.c.distanceTo(l.b)
+    d.copy(l.c).sub(l.b).normalize(); const low = o.copy(p).sub(l.b).dot(d) > 0; if (!low) d.copy(l.b).sub(l.a).normalize()
+    const from = low ? l.b : l.a, s = o.copy(p).sub(from).dot(d), t = ((low ? L1 : 0) + s) / L; const wide = o.addScaledVector(d, -s).length(), may = slim(B, l, t); if (wide <= may || wide > l.r(t) * 1.4 + 0.02 * B.k) continue
+    p.sub(o).addScaledVector(o, may / wide).applyMatrix4(back); P.setXYZ(i, p.x, p.y, p.z)
+  }
+  g.setAttribute('position', P); return g
+}
 /** the rest of a long sleeve on an arm whose own top stops at the elbow: over his own sleeve, to the wrist, with a cuff */
 export function longSleeve(B: Body, side: 0 | 1, lite: boolean): THREE.BufferGeometry {
   const l = B.arms[side]!, k = B.k, f = B.frame
   // over his own sleeve as far as it goes, then easing down to a cuff: the arm under it is thinner than the sleeve was
-  const end = B.sleeve, own = (t: number, a: number) => l.rd(t, a), hemR = (a: number) => Math.max(l.rd(end - 0.06, a), l.rd(end, a), l.rd(end + 0.03, a))
-  return tube(l, 0.1, 0.985, (t, a) => { const arm = l.r(t) + 0.009 * k, up = own(t, a) + (hemR(a) - own(t, a)) * ss(end - 0.22, end - 0.04, t) + 0.006 * k, r = t < end + 0.02 ? up : Math.max(arm, hemR(a) + 0.006 * k + (arm - hemR(a) - 0.006 * k) * ss(end + 0.02, Math.min(0.94, end + 0.42), t)); return r + (0.0016 * Math.sin(t * 58 + a * 2) * ss(end, end + 0.1, t) - 0.004 * ss(0.92, 0.96, t) - 0.007 * ss(0.17, 0.1, t)) * k }, B.bones, side ? ['upperarm_r', 'lowerarm_r'] : ['upperarm_l', 'lowerarm_l'], lite ? 10 : 18, lite ? 14 : 34, (p, t) => { const q = armAt(f.arms[side]!, p); return [q.out / k, (p.y - f.hem) / k, q.z / k, Math.max(t, 0.17)] }, 0.09)
+  const end = B.sleeve, own = (t: number, a: number) => Math.min(l.rd(t, a), slim(B, l, t)), hemR = (a: number) => Math.min(Math.max(l.rd(end - 0.06, a), l.rd(end, a), l.rd(end + 0.03, a)), slim(B, l, end))
+  return tube(l, 0.1, 0.985, (t, a) => { const arm = l.r(Math.max(t, Math.min(0.9, end + 0.12))) + 0.009 * k, up = own(t, a) + (hemR(a) - own(t, a)) * ss(end - 0.22, end - 0.04, t) + 0.006 * k, r = t < end + 0.02 ? up : Math.max(arm, hemR(a) + 0.006 * k + (arm - hemR(a) - 0.006 * k) * ss(end + 0.02, Math.min(0.94, end + 0.42), t)); return r + (0.0016 * Math.sin(t * 58 + a * 2) * ss(end, end + 0.1, t) - 0.004 * ss(0.92, 0.96, t) - 0.007 * ss(0.17, 0.1, t)) * k }, B.bones, side ? ['upperarm_r', 'lowerarm_r'] : ['upperarm_l', 'lowerarm_l'], lite ? 10 : 18, lite ? 14 : 34, (p, t) => { const q = armAt(f.arms[side]!, p); return [q.out / k, (p.y - f.hem) / k, q.z / k, Math.max(t, 0.17)] }, 0.09)
 }
 /** his own leg from over the knee to the shoe: a calf where a calf is */
 export function bareLeg(B: Body, side: 0 | 1, lite: boolean, from: number, /** a sock takes over from here */ to = 1.02): THREE.BufferGeometry {
@@ -323,24 +356,25 @@ export function sock(B: Body, side: 0 | 1, lite: boolean): THREE.BufferGeometry 
   const l = B.legs[side]!, k = B.k, w = clamp(B.arms[side]!.r(0.2) / k / 0.052, 0.8, 1.2); return tube(l, 0.84, 1.03, t => (0.0425 - (t - 0.84) * 0.03 + 0.001 * Math.sin(t * 160) + (t < 0.87 ? 0.0025 : 0)) * w * k, B.bones, side ? ['thigh_r', 'calf_r'] : ['thigh_l', 'calf_l'], lite ? 8 : 14, 5, p => [p.x / k, p.y / k, p.z / k, 0], 0.08)
 }
 /** the collar of a high pair, over the sock */
-export function ankle(B: Body, side: 0 | 1, lite: boolean): THREE.BufferGeometry {
-  const l = B.legs[side]!, k = B.k, w = clamp(B.arms[side]!.r(0.2) / k / 0.052, 0.8, 1.2); return tube(l, 0.87, 1.09, t => (t < 0.89 ? 0.047 : t < 1 ? 0.045 : 0.045 - (t - 1) * 0.1) * w * k, B.bones, side ? ['thigh_r', 'calf_r'] : ['thigh_l', 'calf_l'], lite ? 8 : 14, 5, p => [p.x / k, p.y / k, p.z / k, 0], 0.08)
+export function ankle(B: Body, side: 0 | 1, lite: boolean, /** an ankle boot fills its own opening under the trouser leg (without it the pair read as clogs) */ boot = false): THREE.BufferGeometry {
+  const l = B.legs[side]!, k = B.k, w = clamp(B.arms[side]!.r(0.2) / k / 0.052, 0.8, 1.2); return tube(l, boot ? 0.945 : 0.87, boot ? 1.06 : 1.09, boot ? (t, a) => (0.03 + (0.013 + 0.014 * Math.max(0, Math.cos(a))) * ss(0.955, 1.03, t)) * w * k : t => (t < 0.89 ? 0.047 : t < 1 ? 0.045 : 0.045 - (t - 1) * 0.1) * w * k, B.bones, side ? ['thigh_r', 'calf_r'] : ['thigh_l', 'calf_l'], lite ? 8 : 14, 5, p => [p.x / k, p.y / k, p.z / k, 0], 0.08)
 }
 /** a skirt from the waist to under the knee, bound to the hips and carried by both thighs */
-export function skirt(B: Body, lite: boolean, long = 0.0): THREE.BufferGeometry {
-  const C = new Cutter(B, h => new THREE.Color(h), lite), {k, y, trunk: T} = B, y0 = y.waist - 0.01 * k, y1 = y.knee - (0.05 + long) * k
-  C.sheet(36, 18, (u, v) => { const th = u * PI * 2, yy = y0 + (y1 - y0) * v, hy = Math.max(yy, y.hip - 0.05 * k), off = (0.005 + 0.007 * ss(0, 0.2, v)) * k, hip = T.at(T.r(yy, th) > T.r(hy, th) && yy > y.knee ? yy : hy, th, off), f = ss(0.2, 1, v); hip.x *= 1 + 0.06 * f; hip.z = T.cz(yy) + (hip.z - T.cz(yy)) * (1 + 0.16 * f) + 0.005 * k * Math.sin(th * 9) * f; hip.y = yy; return hip }, '#ffffff')
+export function skirt(B: Body, lite: boolean, long = 0.0, stout = false): THREE.BufferGeometry {
+  const C = new Cutter(B, h => new THREE.Color(h), lite), {k, y, trunk: T} = B, y0 = y.waist + (stout ? 0.045 : -0.01) * k, y1 = y.knee - (0.05 + long) * k
+  C.sheet(36, 18, (u, v) => { const th = u * PI * 2, yy = y0 + (y1 - y0) * v, hy = Math.max(yy, y.hip - 0.05 * k), off = (0.005 + 0.007 * ss(0, 0.2, v)) * k, hip = T.at(hy, th, off + (yy < hy && yy > y.knee ? clamp(T.r(yy, th) - T.r(hy, th), 0, 0.012 * k) : 0) /* (what stands far out of the thigh is a hand that hung there, not the thigh) */).lerp(T.at(yy, th, off), 1 - ss(0, 0.26, v)) /* (at her waist it is her waist, not her hips) */, f = ss(0.2, 1, v); hip.x *= 1 + 0.06 * f; if (stout) { const w = 0.8 + 0.2 * ss(0, 0.3, v); hip.x *= w; hip.z = T.cz(yy) + (hip.z - T.cz(yy)) * w } hip.z = T.cz(yy) + (hip.z - T.cz(yy)) * (1 + 0.16 * f) + 0.005 * k * Math.sin(th * 9) * f; hip.y = yy; return hip }, '#ffffff')
   const g = C.mesh()!, P = g.getAttribute('position'), at = new Float32Array(P.count * 4); for (let i = 0; i < P.count; i++) at.set([P.getX(i) / k, P.getY(i) / k, (P.getZ(i) - T.cz(0)) / k, 0], i * 4)
   g.setAttribute('aCoat', new THREE.BufferAttribute(at, 4)); g.deleteAttribute('color'); return g
 }
 
 /** the body without what its clothes hide: its own shins under shorts (`bareLeg` made the leg whole), and the arm as far as the
  *  sleeve covers it (`arm`, 0 … 1), so no elbow comes through the cloth when he moves */
-export function trimBody(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, o: {shins: boolean; arm: number; /** under a skirt: the leg over this height is not drawn */ over: number}): THREE.BufferGeometry {
+export function trimBody(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, o: {shins: boolean; arm: number; /** under a skirt: the leg over this height is not drawn */ over: number; /** nor her belly under a high waistband */ belly?: boolean}): THREE.BufferGeometry {
   const g = m.geometry, bones = m.skeleton.bones, leg = bones.map(b => /^(thigh|calf|foot|ball)_/.test(b.name)), arm = bones.map(b => /^(clavicle|upperarm|lowerarm|hand)_/.test(b.name)), J = g.getAttribute('skinIndex'), W = g.getAttribute('skinWeight'), n = g.getAttribute('position').count, gone = new Uint8Array(n), p = V(0, 0, 0)
   for (let i = 0; i < n; i++) { let wl = 0, wa = 0; for (let q = 0; q < 4; q++) { const w = W.getComponent(i, q), j = J.getComponent(i, q); if (leg[j]) wl += w; if (arm[j]) wa += w }
     if (o.shins && (wl > 0.5 || wa < 0.1 && (m.getVertexPosition(i, p), p.applyMatrix4(space).y < B.y.knee))) gone[i] = 1
     else if (wl > 0.5 && o.over < Infinity && (m.getVertexPosition(i, p), p.applyMatrix4(space).y > o.over)) gone[i] = 1
+    else if ((o.over < B.y.knee * 0.8 || o.belly) && wa < 0.1 && (m.getVertexPosition(i, p), p.applyMatrix4(space).y > o.over && p.y < (o.belly ? B.frame.hem + 0.05 * B.k : B.y.hip + 0.06 * B.k))) gone[i] = 1 // the hips, under long trousers
     else if (o.arm > 0 && wa > 0.35) { m.getVertexPosition(i, p); p.applyMatrix4(space); const a = B.frame.arms[p.x >= 0 ? 0 : 1]!; if (p.sub(a.p).dot(a.ax) / a.len < o.arm) gone[i] = 1 } }
   const I = g.index, c = I ? I.count : n, keep: number[] = []
   for (let i = 0; i < c; i += 3) { const x = I ? I.getX(i) : i, y = I ? I.getX(i + 1) : i + 1, z = I ? I.getX(i + 2) : i + 2; if (!(gone[x] && gone[y] && gone[z])) keep.push(x, y, z) }
@@ -349,7 +383,8 @@ export function trimBody(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4, o:
 /** the head's own skin runs down over his shoulders: what lies outside the ring of a collar is under his clothes, and came through them beside it */
 export function trimNeck(m: THREE.SkinnedMesh, B: Body, space: THREE.Matrix4): THREE.BufferGeometry {
   const g = m.geometry, I = g.index, n = g.getAttribute('position').count, off = new Uint8Array(n), p = V(0, 0, 0), keep: number[] = [], z = B.trunk.cz(B.y.neck)
-  for (let i = 0; i < n; i++) { m.getVertexPosition(i, p); p.applyMatrix4(space); if (p.y < B.y.neck + 0.03 * B.k && Math.hypot(p.x, (p.z - z) * 0.8) > 0.078 * B.k && (p.z < z + 0.02 * B.k || Math.abs(p.x) > 0.07 * B.k)) off[i] = 1 }
+  // (over the collar bones the ring is wider than under the cloth: a broad man's collar stands off his neck, and one saw into the shirt through the gap. 27.12.2026)
+  for (let i = 0; i < n; i++) { m.getVertexPosition(i, p); p.applyMatrix4(space); const wide = p.y > B.y.neck - 0.07 * B.k ? 1.3 : 1; if (p.y < B.y.neck + 0.03 * B.k && Math.hypot(p.x, (p.z - z) * 0.8) > 0.078 * wide * B.k && (p.z < z + 0.02 * B.k || Math.abs(p.x) > 0.07 * wide * B.k)) off[i] = 1 }
   for (let i = 0; i < (I ? I.count : n); i += 3) { const [x, y, w] = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q) as [number, number, number]; if (!(off[x] || off[y] || off[w])) keep.push(x, y, w) }
   const out = new THREE.BufferGeometry(); for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, a); out.morphAttributes = g.morphAttributes; out.morphTargetsRelative = g.morphTargetsRelative; out.setIndex(keep); return out
 }

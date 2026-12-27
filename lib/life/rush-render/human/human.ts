@@ -10,6 +10,7 @@
 import * as THREE from 'three'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import {inkYosef} from './yosefR5'
 import {farFigure, type Gesture, type Pose} from '../figure'
 import {CAST_LITE, charNow, loadChar, loadLodBody, loadLook, lookNow, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
@@ -22,15 +23,16 @@ import {BIKE} from '../wheels'
 import {carriesHeroGait, forgetCarriage, gaitBand, heroCarriage, newBand, type CarriageIn} from './heroGait'
 import {leadKey, leads} from './leads'
 import {signatures, signatureName, dressTop, openFront, openSleeves, stewardBib, wornDenim} from './signatures'
-import {makeAccessories, SHADES} from './accessories'
+import {FACE_GEAR, makeAccessories, SHADES} from './accessories'
 import {portrait, tailor} from './portrait'
+import {builtAnatomy} from './fitCast'
 import {detail, knit, surface} from './finish'
 import {CLOTH_LIFT, lift, shadeSkin as applySkin} from './skin'
 import {wornIn} from './wornEra'
 import {inLens, lensHidden, lensHide} from '../lens'
 import type {Neck} from '../../../kit/worn/record'
 import {COVERED, fitFor, fitPiece, loadArms, loadJersey, longSleeved, underCollar, underSleeve} from './jersey'
-import {HOLDS, type IdleKind} from '../../hood/streetWear'
+import {HOLDS, emptyHands, type IdleKind} from '../../hood/streetWear'
 import {skinnedNext} from './skinTier'
 import {GESTURE_READ, gestureClip, idleStyle, idleSway, JEANS_LIFT, newOverlay, overlayPose, TINT_LIFT, type HandAt, type IdleStyle} from './bodyLanguage'
 import {swapNow} from './swap'
@@ -48,7 +50,7 @@ import {readJoint, readRig, rigOf, type Rig} from './rig'
 import {drape, frontOf, lieOn} from './scarfLie'
 import {CLIP_HOLD, flatHand, handInHand, lapAim, onSkirt} from './settle'
 import {cropOf, cropped, paintCrop, underOf} from './hairline'
-import {faceOf, paintFace, toneSkin} from './faces'
+import {evenSkin, faceOf, paintFace, tintSkin, toneSkin} from './faces'
 const CAST_FRAME:Record<string,[number,number]>={
  'fan-azoulay':[1.105,1.165],shachor:[1.22,1.3],nico:[1.16,1.16],asaf:[1.13,1.09],
  'crowd-aliza':[1.12,1.17],'crowd-dudu':[1.16,1.21],'crowd-noam':[1.11,1.19],
@@ -56,7 +58,6 @@ const CAST_FRAME:Record<string,[number,number]>={
  soko:[.87,.91],dor:[.92,.91],veteran:[.91,.95], 'fan-erez-haifa':[.9,.94],
  'crowd-lior':[.89,.92],'neta-katamin':[.9,.93], 'crowd-inbal':[1.04,1.03],
 }
-import {mountYosef} from './yosefR5'
 import {shadeBeard} from './shadeBeard'
 import {beardFor, groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from './groom'
 import {makeSwing, swing, type Swing} from './hairSwing'
@@ -114,10 +115,12 @@ const delivery: Record<Mien,Cadence> = {
   tired:[.23,.71,.05,.024], eager:[.13,1.53,.145,.042], dry:[.17,.92,.04,-.015],
   menace:[.19,.76,.024,-.028], shy:[.2,1.29,.078,.025], sly:[.15,1.1,.11,-.04],
   proud:[.16,.94,.068,.018], kind:[.19,1.01,.115,.034], busy:[.14,1.42,.09,-.02],
-  dreamy:[.22,.81,.085,.044],
+  dreamy:[.22,.81,.085,.044], cool:[.17,.9,.085,-.03],
 }
 export type Human = {
   updateYosef?: () => void
+  /** the scene has given him nothing: he stands as somebody with empty hands stands (streetWear.ts emptyHands) */
+  bare?: string
   tell?: readonly [number,number]
   cadence?: Cadence
   identity?: ReturnType<typeof portrait>
@@ -534,6 +537,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     const build = own && o.face ? CAST_FRAME[o.face] : null
     if(build)model.scale.set(build[0],1,build[1])
     // what his idle holds: one small shared mesh, on him (not on the body: it is placed at the hand in the world each frame)
+    h.bare = own && !o.sceneAccessories ? o.face ?? undefined : undefined
     h.give = i => propOf(h, i); if(!own || o.sceneAccessories)propOf(h, o.idle); if (h.prop) h.prop.scale.setScalar(1 / h.scale)
     const tone = o.skin ? new THREE.Color(o.skin) : null; let even: THREE.Color | null = null
     if (tone) { tone.r = clamp(tone.r / REF_SKIN.r, 0.3, 1.05); tone.g = clamp(tone.g / REF_SKIN.g, 0.3, 1.05); tone.b = clamp(tone.b / REF_SKIN.b, 0.3, 1.05)
@@ -566,7 +570,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
           if (dye) { tintLift(c.color.set(o.pants!), TINT_LIFT.pants); c.userData.dye = true; detail(c, x.lite, 'cloth') } else c.color.set(o.pants!).lerp(WHITE, JEANS_LIFT) }) }
       // Never edit shared asset materials. The troupe owns and reuses the clones.
       if (ownFace || a.look) {
-        const finish = surface(nm)
+        const finish = surface(nm), bareSkin = !face && who ? castWear(who)?.skin : undefined
         const sculpted = h.identity && m.geometry.hasAttribute('color') && (finish === 'skin' || finish === 'hair')
         if (sculpted) {
           const base = m.material as THREE.MeshStandardMaterial
@@ -585,21 +589,22 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
             // his moustache is as dark as his curls while he is young (curls.ts)
             if(a.id==='look-hta-kobi' && nm==='acc_moustache' && !mature)c.color.multiplyScalar(.5)
             detail(c, x.lite, finish)
-            if (face && finish === 'skin') toneSkin(c, face)
+            if (face && finish === 'skin') toneSkin(c, face); else if (finish === 'skin' && bareSkin) tintSkin(c, bareSkin)
             if (crop && finish === 'skin' && m.geometry.hasAttribute('faceAt')) paintCrop(c, crop)
             if (face && finish === 'skin' && m.geometry.hasAttribute('faceTo')) paintFace(c, face)
-            if(own && groom?.beard && finish==='skin' && m.geometry.hasAttribute('faceAt')) shadeBeard(c,groom.beard.cheek < -1,groom.beard.long,who==='gur-katamin')
+            if(own && groom?.beard && finish==='skin' && m.geometry.hasAttribute('faceAt')) shadeBeard(c,groom.beard.cheek < -1,groom.beard.long,who==='gur-katamin',!!face&&!!groom.beard.round)
           })
         } else if (finish === 'eye' && !m.geometry.hasAttribute('irisPlane')) {
           // A fallback mesh without eye markers keeps its original map.
         } else if (finish && m.material === src) {
           const iris = finish === 'eye' ? (who ? castWear(who)?.eyes : undefined) ?? lead?.iris : undefined
-          m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : '') + (face && finish === 'skin' ? '|' + face : ''), src, c => {
+          m.material = mat('edge|' + a.id + '|' + src.uuid + (a.id === 'look-hta-kobi' ? '|' + (x.year?.() ?? 0) : '') + (iris ? '|' + iris : '') + (finish === 'skin' ? '|' + (face || bareSkin || '') : ''), src, c => {
             if (face && finish === 'skin') toneSkin(c, face) // his hands and his neckline are his face's skin
             if (iris) c.color.set(iris)  // a cast-book person's own eyes (castWear.ts)
             // the washed denim of the two of them: the sun burnt its pale thighs to white on a phone, so the cloth is a shade deeper there
             if (lead && x.lite && (who === 'kobi' || who === 'pogi') && /_clothes(_0)?$/.test(nm)) c.color.multiply(DENIM_PHONE)
             detail(c, x.lite, finish)
+            if (face && finish === 'skin') evenSkin(c, face); else if (finish === 'skin' && bareSkin) tintSkin(c, bareSkin)
             if (a.look) { tailor(a.id, c, x.year?.()); if (x.cloth && /^tint_/.test(nm)) c.color.set(x.cloth('#' + c.color.getHexString())) }
           })
         } else if (finish) detail(m.material as THREE.MeshStandardMaterial, x.lite, finish)
@@ -641,7 +646,8 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     const dressed=!!o.outfit && !o.outfit.only
     if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed,!!o.scarf)
     else if(o.sceneAccessories && (!dressed || who && (SHADES.has(who)||['melanie','gur-katamin','crowd-aliza','crowd-limor'].includes(who))) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed,!!o.scarf)
-    { const A = anatomyOf(a.scene); h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
+    else if(who && FACE_GEAR.has(who))accessories(model,who,x.lite,0,true,!!o.scarf) // his glasses and her earrings are theirs in every scene
+    { const A0 = anatomyOf(a.scene), A = A0 && h.identity ? builtAnatomy(A0, own ?? portraitId) : A0; h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
     h.root.add(model)
@@ -697,7 +703,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     h.carries = !!o.outfit?.pieces.some(p => IN_HAND.has(p.id)); h.drum = !!o.outfit?.pieces.some(p => p.id === 'drum')
     let own2: OwnShirt | null = null
     if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
-    h.updateYosef = own === 'cast:yosef' ? mountYosef(model, h.fine, keep, !!x.lite) : undefined
+    if (own === 'cast:yosef') inkYosef(model, keep)
     layScarf(h, model)
     if (o.jersey || own2) dressJersey(h, a, model, portraitId, own2)
   }
@@ -1266,7 +1272,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his own way of standing (hood/streetWear.ts): only while nothing else has his body — no gesture, no line, no hand
   // somewhere, not seated, not riding, not kneeling — and only as much as he is standing still
   const talking = !!st.talk || (st.speak ?? 0) > 0.2
-  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? (st.idle ?? h.o.idle)! : undefined
+  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? st.idle ?? (h.bare && !(h.drum && h.o.idle === 'drum') ? emptyHands(h.bare, h.o.idle!) : h.o.idle!) : undefined
   const pace = h.o.pace ?? 1, phase0 = h.o.phase ?? (S.seed % 1)
   const tb = t * pace
   // what the arms say (the chest, arms, neck and head), over whatever the legs are doing
