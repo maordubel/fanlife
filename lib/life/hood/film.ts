@@ -75,7 +75,7 @@ const THE_SCARF: Film = {
     {dur: 1.8, at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, dad = add(g.H, g.d, mix(1.1, 0.62, ease(k)))
       return {scarf: false, cam: {...cam(add(add(g.H, g.d, -1.15), side, 0.4), 1.0, dad, mix(1.5, 1.35, ease(k)), g.tall ? 46 : 40), near: 0.3},
         hero: {...g.H, face: face(g.H, g.K), pose: {mood: 'neutral', lookDown: -0.45}}, other: {...dad, face: face(dad, g.H), pose: {speed: k < 0.8 ? 0.6 : 0, mood: 'warm', lookDown: 0.35, bend: 0.2 * ease(k)}}} }},
-    // the hands: close on his chest and neck, Dad bending to him, once round and the knot
+    // the hands: close on his chest and neck, Dad bending to him, twice round
     {dur: 4.4, cue: 'click', at: (k, g) => { const side = {x: -g.d.z, z: g.d.x}, dad = add(g.H, g.d, 0.62)
       return {scarf: k > 0.5, cam: {...cam(add(add(g.H, g.d, 0.55), side, mix(1.0, 0.86, ease(k))), 1.0, add(g.H, g.d, 0.14), 0.94, mix(34, 29, ease(k))), near: 0.3},
         hero: {...g.H, face: face(g.H, g.K), pose: {mood: k < 0.5 ? 'surprised' : 'smile', lookDown: mix(-0.25, 0.4, ease(k))}}, other: {...dad, face: face(dad, g.H), pose: {mood: 'proud', gesture: 'scarfOn', reach: 'shoulder', bend: 0.34}}} }},

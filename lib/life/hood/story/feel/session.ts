@@ -18,6 +18,7 @@ import type {HoodRun} from '../../run'
 import type {TalkScript} from '../../talk'
 import type {PersonId, PlaceId} from '../../types'
 import type {HoodClub} from '../../level'
+import {closingOwed} from '../closing'
 import {applyEffects, missionById, nextMissions} from '../director'
 import {storyTalk, type Beat, type StoryDelta, type StoryLevel, type StoryPlay} from '../play'
 import {MATCHDAY, type Effect, type Mission, type StoryEvent} from '../types'
@@ -113,6 +114,8 @@ export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; a
     return {play, notes, talk}
   }
   if (fs.ch) {
+    // (the errand is done and its last game is on: nobody is made late by it)
+    if (closingOwed(play.plan, play.state)) { fs.prevStep = run.sim.step; return {play, notes, talk} }
     const t = tickChallenge(fs.ch, run, (o.ev ?? []) as {k: string}[], fs.prevStep)
     for (const n of t.notes) notes.push(note('challenge', `feel.n.${n.k}`, {...NOTE_OF[n.k], vars: n.who ? {who: n.who} : undefined}))
     talk = t.talk; ask = t.play

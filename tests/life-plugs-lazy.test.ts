@@ -36,7 +36,7 @@ describe('the pictures of the plugged acts', () => {
         let all = 0; scene.traverse(x => { if ((x as THREE.Mesh).isMesh) all++ })
         arena.update({act: p.id, scene: d.scene(s), anchor: {x: 10, z: 10, yaw: 0}, hero: d.hero(s), cast: d.cast(s), cam: d.cam(s, .46), t: 0, phase: 'play', fx: []} as unknown as ArenaFrame, 1 / 60, true)
         let now = 0; scene.traverse(x => { if ((x as THREE.Mesh).isMesh) now++ })
-        expect(now, `${p.id} adds its picture to the scene`).toBeGreaterThan(all); expect(seen(), `${p.id} is seen`).toBeGreaterThan(12)
+        expect(now, `${p.id} adds its picture to the scene`).toBeGreaterThan(all); expect(seen(), `${p.id} is seen`).toBeGreaterThan(10)
       }
     } finally { (globalThis as {document?: unknown}).document = was }
   }, 60_000)

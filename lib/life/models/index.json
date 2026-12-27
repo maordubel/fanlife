@@ -2158,6 +2158,7 @@
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/throng.ts",
     "lib/life/rush-render/acts/ultras.ts",
+    "lib/life/rush-render/acts/wind.ts",
     "lib/life/rush-render/city.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/stage.ts"
@@ -2196,6 +2197,7 @@
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/acts/wind.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/look/hallBowl.ts",
@@ -10781,6 +10783,7 @@
     "lib/life/hood/acts3d/panes.ts",
     "lib/life/hood/acts3d/square.ts",
     "lib/life/hood/acts3d/turn.ts",
+    "lib/life/hood/acts3d/wind.ts",
     "lib/life/hood/away/ground.ts",
     "lib/life/hood/bread.ts",
     "lib/life/hood/caption.ts",
