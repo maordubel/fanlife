@@ -42,7 +42,7 @@ export const noteMatch = (flags: Flags, m: LastMatch): Out => ({...flags, [MATCH
 const pick = <T,>(rows: readonly T[], seed: string): T | null => { if (!rows.length) return null; let h = 7; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; return rows[h % rows.length]! }
 
 /** what this person says about the last match, if it is still theirs to say (null: nothing, or already said) */
-export function echoFor(flags: Flags, o: {who: EchoWho; age: number; day: number}): EchoRow | null {
+export function matchEcho(flags: Flags, o: {who: EchoWho; age: number; day: number}): EchoRow | null {
   const m = lastMatch(flags); if (!m) return null
   const ago = o.day - m.day
   if (ago < 1 || ago > ECHO_DAYS || flags[told(o.who)] === `${m.mission}@${m.day}`) return null

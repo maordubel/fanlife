@@ -170,7 +170,7 @@ import {KEPT_SEE_LINE, TITLE_NIGHT, arrivalLine, besideNow, companyOn, keptBack,
 import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, sceneOfId, surgeNow} from '@/lib/life/hood/story/matchday-scenes'
 import {COUNTS_IT_IN, IN_THE_END} from '@/lib/life/hood/story/challenge/table'
 import {barrierSpot, holdsAtBarrier} from '@/lib/life/hood/story/job'
-import {MATCH_CLOSINGS, MATCH_MIND, MATCH_VOW, closingDue, companyFor, echoAnswer, echoFor, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho} from '@/lib/life/hood/story/match-stays'
+import {MATCH_CLOSINGS, MATCH_MIND, MATCH_VOW, closingDue, companyFor, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho} from '@/lib/life/hood/story/match-stays'
 import {ahead as aheadOf, applyEffects, nextMissions as offersOf, toMatchday} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
@@ -973,7 +973,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
     let script = key.startsWith('story.s.') ? endSaid(talkScript(who, key, {job: 'active', giver: who, offerKey: ''}), key, playRef.current.choice) : storyTalk(playRef.current, who)
     // THE MATCH STAYS WITH HIM (story/match-stays.ts, rule life-football-is-the-spine): the days after a night he lived, whoever he meets speaks of it first
-    const echo = !key.startsWith('story.s.') && !playRef.current.plan && !holdRef.current ? echoFor(playRef.current.state.flags, {who, age: playRef.current.state.age, day: dayIndex(playRef.current.state.week, playRef.current.state.day)}) : null
+    const echo = !key.startsWith('story.s.') && !playRef.current.plan && !holdRef.current ? matchEcho(playRef.current.state.flags, {who, age: playRef.current.state.age, day: dayIndex(playRef.current.state.week, playRef.current.state.day)}) : null
     // The street knows (streetTalk.ts): before anybody offers him anything he talks about the club, from its own record
     // for the year this life is in. A mission is reached through a conversation, not picked off a list.
     if (!key.startsWith('story.s.') && !playRef.current.plan && (who === 'dad' || who === 'mate' || who === 'kiosk' || who === 'neighbour')) {
@@ -2720,7 +2720,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         }
         // his mother, the first time he is back in their flat after a night he lived (story/match-stays.ts): she saw how he came home
         if (fno % 20 === 7 && scr === 'playing' && !filmRef.current && !playRef.current.plan && !actOpen.current && !cineRef.current && !callRef.current && !wokeRef.current && !pendingDone.current && !bridgeQ.current.length && sim.t - filmEnd.current > 2 && !(comesRef.current && comesRef.current.leg !== 'to') && !!level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) !== null) {
-          const r = echoFor(ps.flags, {who: 'mum', age: ps.age, day: dayIndex(ps.week, ps.day)})
+          const r = matchEcho(ps.flags, {who: 'mum', age: ps.age, day: dayIndex(ps.week, ps.day)})
           if (r) { setPlay({...playRef.current, state: {...ps, flags: echoSaid(ps.flags, r)}}); openScript(withEcho(null, r)); window.setTimeout(persist, 0) } }
         // the first offer of a life that woke in his room: made when he is out beside his father (opening.ts)
         if (wokeRef.current && fno % 6 === 0 && scr === 'playing') { const pt = feelRef.current.pending

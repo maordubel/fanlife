@@ -5,7 +5,7 @@ import el from '@/lib/life/hood/i18n/el.json'
 import {MATCH_FILMS, filmFrame, filmLength, filmShots, filmWords, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {ECHO, HALF} from '@/lib/life/hood/story/match-data'
 import {MATCH_FILM_WORDS, MATCH_WORDS} from '@/lib/life/hood/story/match-words'
-import {ECHO_DAYS, closingDue, companyFor, echoAnswer, echoFor, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho, type EchoWho, type MatchHow, type MatchOutcome} from '@/lib/life/hood/story/match-stays'
+import {ECHO_DAYS, closingDue, companyFor, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho, type EchoWho, type MatchHow, type MatchOutcome} from '@/lib/life/hood/story/match-stays'
 import {advance, choose, scriptKeys, type TalkScript} from '@/lib/life/hood/talk'
 import {storyWord} from '@/lib/life/hood/story/words'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -18,24 +18,24 @@ const WHO: EchoWho[] = ['dad', 'mate', 'kiosk', 'neighbour', 'mum']
 describe('LIFE · football is the spine (rule life-football-is-the-spine)', () => {
   it('whoever he meets in the days after has something to say about it, at every age and every ending', () => {
     for (const oc of ['won', 'lost', 'drew'] as const) for (let age = 6; age <= 80; age++) {
-      const speak = WHO.filter(who => echoFor(last(oc), {who, age, day: 11}))
+      const speak = WHO.filter(who => matchEcho(last(oc), {who, age, day: 11}))
       expect(speak.length, `${oc} at ${age}`).toBeGreaterThanOrEqual(3)
     }
   })
   it('it is said once to each, never the same line twice, not on the night itself and not when it is old', () => {
     const f = last('lost')
-    expect(echoFor(f, {who: 'dad', age: 8, day: 10})).toBeNull(); expect(echoFor(f, {who: 'dad', age: 8, day: 10 + ECHO_DAYS + 1})).toBeNull(); expect(echoFor({}, {who: 'dad', age: 8, day: 11})).toBeNull()
-    const a = echoFor(f, {who: 'dad', age: 8, day: 11})!, f1 = echoSaid(f, a)
-    expect(echoFor(f1, {who: 'dad', age: 8, day: 12})).toBeNull(); expect(echoFor(f1, {who: 'mate', age: 8, day: 12})).not.toBeNull()
-    const b = echoFor(noteMatch(f1, {mission: 'next', oc: 'lost', how: 'there', by: 'dad', day: 17}), {who: 'dad', age: 8, day: 18})
+    expect(matchEcho(f, {who: 'dad', age: 8, day: 10})).toBeNull(); expect(matchEcho(f, {who: 'dad', age: 8, day: 10 + ECHO_DAYS + 1})).toBeNull(); expect(matchEcho({}, {who: 'dad', age: 8, day: 11})).toBeNull()
+    const a = matchEcho(f, {who: 'dad', age: 8, day: 11})!, f1 = echoSaid(f, a)
+    expect(matchEcho(f1, {who: 'dad', age: 8, day: 12})).toBeNull(); expect(matchEcho(f1, {who: 'mate', age: 8, day: 12})).not.toBeNull()
+    const b = matchEcho(noteMatch(f1, {mission: 'next', oc: 'lost', how: 'there', by: 'dad', day: 17}), {who: 'dad', age: 8, day: 18})
     expect(b).not.toBeNull(); expect(b!.id).not.toBe(a.id)
   })
   it('nobody speaks of being beside him who was not', () => {
     for (const r of ECHO.filter(x => x.how === 'with')) for (const by of ['mate', 'dad'] as const) {
       const f = noteMatch({}, {mission: r.id, oc: r.oc as MatchOutcome, how: 'there', by, day: 1})
-      if (echoFor(f, {who: r.who, age: r.from, day: 2})?.id === r.id) expect(by).toBe(r.who)
+      if (matchEcho(f, {who: r.who, age: r.from, day: 2})?.id === r.id) expect(by).toBe(r.who)
     }
-    for (const how of ['away', 'left'] as const) for (const who of WHO) { const r = echoFor(last('won', how), {who, age: 9, day: 11}); if (r) expect(['any', how]).toContain(r.how) }
+    for (const how of ['away', 'left'] as const) for (const who of WHO) { const r = matchEcho(last('won', how), {who, age: 9, day: 11}); if (r) expect(['any', how]).toContain(r.how) }
   })
   it('the talk opens with the match and goes on to what the person had to say; an answer brings them closer', () => {
     const on: TalkScript = {who: 'mate', start: 'offer', nodes: {offer: {id: 'offer', who: 'mate', line: 'x', next: null}}}
