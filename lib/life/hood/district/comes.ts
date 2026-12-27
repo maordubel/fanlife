@@ -8,6 +8,7 @@
  * on it or he is too far away to see it. One time per thing they have to say: a "later" is respected, and nobody nags.
  */
 import {openGround} from '../../rush/sim'
+import {roomAt} from '@/lib/life/hood/places/home'
 import type {Level} from '../../rush/level'
 import {carry, carryTo, type Carrier} from '../companion'
 import {besideSeat, TABLE, tableOf} from './dadTable'
@@ -31,23 +32,47 @@ export function stride(open: (x: number, z: number) => boolean, at: P, to: P, le
   return null
 }
 
+/** does the walk from there really end in front of him: the same strides, walked ahead of time (at the pitch, behind the café and by the station a way that looked open ran into a rail, and nobody ever came; 27.12.2026) */
+export function arrives(open: (x: number, z: number) => boolean, from: P, me: P): boolean {
+  let at = from, side: 1 | -1 = 1, still = 0; const far = Math.hypot(me.x - from.x, me.z - from.z)
+  for (let i = 0; i < Math.ceil(far * 2.2 / 0.4) + 8; i++) { if (Math.hypot(me.x - at.x, me.z - at.z) <= COMES.near) return true
+    const s = stride(open, at, me, 0.4, side); if (s) { at = s; still = 0 } else { side = side === 1 ? -1 : 1; if (++still > 2) return false } }
+  return Math.hypot(me.x - at.x, me.z - at.z) <= COMES.near
+}
+
 /** somebody across town sets off from round the corner: open ground a short walk behind him, where the lens is not looking */
 export function roundTheCorner(open: (x: number, z: number) => boolean, me: P & {heading: number}): P | null {
-  for (const r of [COMES.round, COMES.round - 3, COMES.round + 3]) for (const off of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]) {
+  for (const r of [COMES.round, COMES.round - 3, COMES.round + 3, COMES.round - 6]) for (const off of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.5, -1.5]) {
     const a = me.heading + Math.PI + off, x = me.x + Math.sin(a) * r, z = me.z + Math.cos(a) * r
-    if (open(x, z) && [0.33, 0.66].every(k => open(me.x + Math.sin(a) * r * k, me.z + Math.cos(a) * r * k))) return {x, z}
+    if (open(x, z) && arrives(open, {x, z}, me)) return {x, z}
   }
   return null
 }
 
+/** where one of the cast book's people stands in this street, and the body that is him there (rule life-they-come-themselves) */
+const castSpotOf = (level: Level, who: string) => level.hood?.cast?.find(c => c.id === who) ?? null
+/** the body that comes: one of the street's four (companion.ts), or a cast book person's own */
+function bodyOf(level: Level, who: string): Carrier | null {
+  const four = carry(who, level.hood?.people ?? [], level.standers); if (four) return four
+  const c = castSpotOf(level, who), own = level.standers.filter(s => s.cast?.id === who); if (!c || !own.length) return null
+  return {home: {x: c.x, z: c.z}, bodies: [c, ...own]}
+}
+/** is there somebody of that name in this street who can walk over */
+export const canCome = (level: Level, who: string): boolean => { const p = level.hood?.people.find(q => q.id === who); return p ? !p.gone && !p.beside : !!castSpotOf(level, who) && level.standers.some(s => s.cast?.id === who) }
+
 /** they set off for him; null when this street has no such person or no way to him */
 export function setOff(run: HoodRun, who: string): Comes | null {
-  const {level, sim} = run, p = level.hood?.people.find(q => q.id === who); if (!p || p.gone || p.beside) return null
+  const {level, sim} = run; if (!canCome(level, who)) return null
+  const p: {x: number; z: number; from?: P} = level.hood!.people.find(q => q.id === who) ?? castSpotOf(level, who)!
   const open = (x: number, z: number) => ground(level, x, z), gap = Math.hypot(p.x - sim.x, p.z - sim.z)
-  const from = gap > COMES.far ? roundTheCorner(open, sim) : {x: p.x, z: p.z}; if (!from) return null
-  const actor = carry(who, level.hood!.people, level.standers); if (!actor) return null
+  // (whoever is in the flat while he is out in the street is behind a wall: she comes out round the corner, as if from the stairs)
+  const flat = level.hood!.home, indoors = !!flat && !!roomAt(flat, p.x, p.z) && !roomAt(flat, sim.x, sim.z)
+  // (whoever sits at a table gets up beside his chair first: his own way is read by the step itself)
+  const seated = !!level.hood!.people.find(q => q.id === who)?.seat, near = gap <= COMES.far && !indoors && (seated || arrives(open, p, sim))
+  const from = near ? {x: p.x, z: p.z} : gap > COMES.round || indoors ? roundTheCorner(open, sim) : null; if (!from) return null
+  const actor = bodyOf(level, who); if (!actor) return null
   p.from = {x: p.x, z: p.z}; carryTo(actor, from.x, from.z)
-  return {run, who, actor, x: from.x, z: from.z, leg: 'to', t: 0, stuck: 0, side: 1, ...(gap > COMES.far ? {corner: from} : {})}
+  return {run, who, actor, x: from.x, z: from.z, leg: 'to', t: 0, stuck: 0, side: 1, ...(near ? {} : {corner: from})}
 }
 
 /** the words he still owes them, and they him, are where they stand now, not on the spot they left */
@@ -61,8 +86,8 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
   const open = (x: number, z: number) => ground(level, x, z) && (rising || off(x, z) >= TABLE.round)
   const via = (to: P): P => (seat && rising ? besideSeat(seat, to) : to)
   if (c.run !== run) { // a fresh street (the yes itself lays one): the same person, where he stands, on their way home
-    const actor = carry(c.who, level.hood?.people ?? [], level.standers); if (!actor) return {c: null, here: false}
-    const p = level.hood!.people.find(q => q.id === c.who)!; if (p.from) actor.home = {...p.from}; else p.from = {...actor.home}
+    const actor = bodyOf(level, c.who); if (!actor) return {c: null, here: false}
+    const p: {from?: P} = level.hood!.people.find(q => q.id === c.who) ?? castSpotOf(level, c.who)!; if (p.from) actor.home = {...p.from}; else p.from = {...actor.home}
     c = {...c, run, actor, leg: c.leg === 'to' ? 'home' : c.leg, t: 0}
   }
   const t = c.t + dt, gap = Math.hypot(c.x - sim.x, c.z - sim.z)
@@ -97,8 +122,15 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
 export const homeward = (c: Comes | null): boolean => !c || (c.leg === 'home' && (Math.hypot(c.x - c.run.sim.x, c.z - c.run.sim.z) > COMES.clear || c.t > COMES.clear))
 /** and by the time it has gone by they are home */
 export function letGo(c: Comes | null): null {
-  if (c) { carryTo(c.actor, c.actor.home.x, c.actor.home.z); const p = c.run.level.hood?.people.find(q => q.id === c.who); if (p) p.from = undefined }
+  putBack(c)
   return null
+}
+
+/** the street is laid again while they are out of their place: they are put back on it, or their own spot would be wherever they stood */
+export function putBack(c: Comes | null): void {
+  if (!c) return
+  const h = c.actor.home, p: {from?: P} | null = c.run.level.hood?.people.find(q => q.id === c.who) ?? castSpotOf(c.run.level, c.who)
+  carryTo(c.actor, h.x, h.z); if (p) p.from = undefined
 }
 
 /** the giver of what he is doing stays at his side while the next thing to do is a word with them */

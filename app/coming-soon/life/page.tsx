@@ -3,6 +3,7 @@ import Link from 'next/link'
 import copy from '@/messages/life-soon/en.json'
 import styles from './soon.module.css'
 import {CHANNEL} from '@/lib/stories/channel'
+import {FriendLine} from './FriendLine'
 import {Shell} from '@/components/master/Shell'
 
 export const metadata: Metadata = {title: copy.metaTitle, description: copy.metaDescription, robots: {index: false, follow: true}}
@@ -25,6 +26,7 @@ export default function LifeComingSoon() {
         <p className={styles.kicker}>{copy.kicker}</p>
         <h1 id="soon-h" className={styles.title}>{copy.title}</h1>
         <p className={styles.stamp}>{copy.stamp}</p>
+        <FriendLine text={copy.friend} className={styles.friend} />
         <p className={styles.line}>{copy.line}</p>
         <p className={styles.truth}>{copy.truth}</p>
         <p className={styles.lede}>{copy.lede}</p>

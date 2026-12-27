@@ -8,7 +8,7 @@
 import type {CastEntry, CastMotion, CastPlace} from './castBook'
 import type {Rect} from './places/lens'
 
-export type CastSpot = {id: string; x: number; z: number; face: number; work: {x: number; z: number; y: number; kind: CastMotion} | null}
+export type CastSpot = {/** walking over to him or home again (district/comes.ts): where his own spot is */ from?: {x: number; z: number}; id: string; x: number; z: number; face: number; work: {x: number; z: number; y: number; kind: CastMotion} | null}
 type Obstacle = {x0: number; x1: number; z0: number; z1: number; /** how high it is over the floor */ h?: number}
 export type CastAreas = {
   /** a floor height per place (the pavement slab, a venue's floor) */

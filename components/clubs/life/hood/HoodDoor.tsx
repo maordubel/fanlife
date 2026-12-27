@@ -4,18 +4,28 @@
  * large piece of code that only this page needs: it is fetched after the page has painted, behind the game's own first
  * screen, so the address answers at once on a phone (owner, 23.11.2026: a first-time visitor must never think it is stuck).
  */
-import {useEffect, useRef, useState} from 'react'
+import {createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties} from 'react'
 import {keepFresh} from '@/lib/life/hood/fresh'
-import {isOpenLife, peekSave, takeEntry, type EntryHandoff} from '@/lib/life/entry'
+import {isOpenLife, peekSave, readEntrySettings, takeEntry, type EntryHandoff} from '@/lib/life/entry'
+import {hotFor} from '@/lib/life/hood/shell'
+import {clubLang, langDir} from '@/lib/life/hood/lang'
+import {walkEra, type WalkEra} from '@/lib/life/hood/walk'
+import {Way} from '@/components/life/entry/Way'
 import {noteBack, seesBack} from '@/lib/life/hood/comeBack'
 import {killedHere, sessionOf, upKey} from '@/lib/life/hood/spare'
 import dynamic from 'next/dynamic'
 import type {HoodHostProps} from './HoodHost'
 import {hoodWord} from '@/lib/life/hood/words'
-import {Spin} from './Spin'
+import way from './Walk.module.css'
 import css from './hood.module.css'
 
-const Host = dynamic(() => import('./HoodHost').then(m => m.HoodHost), {ssr: false, loading: () => <div className={css.lgDoor} role="status" aria-live="polite"><img src="/brand/life/life-logo-light-600.webp" alt="LIFE" width={240} height={157} decoding="async" /><Spin w={hoodWord} /></div>})
+/** the way to the light with its lights still out: the entry screen left it so, and the game's loading takes it up from here */
+const Left = createContext<{era: WalkEra; dir: 'rtl' | 'ltr'; cloth?: string}>({era: 'child', dir: 'ltr'})
+function Dark() {
+  const {era, dir, cloth} = useContext(Left)
+  return <div className={css.lgDoor} style={cloth ? {'--lg-club': cloth} as CSSProperties : undefined} data-dir={dir} role="status" aria-live="polite" aria-label={hoodWord('hood.boot')}><div className={way.walk} data-step="boot"><Way era={era} lit={0} /><span className={way.mark}><img src="/brand/life/life-logo-light-600.webp" alt="LIFE" width={600} height={393} decoding="async" /></span><div className={way.boot}><p /><div className={way.bar} /></div></div></div>
+}
+const Host = dynamic(() => import('./HoodHost').then(m => m.HoodHost), {ssr: false, loading: () => <Dark />})
 
 export function HoodDoor(props: Pick<HoodHostProps, 'club' | 'quality' | 'mark' | 'district' | 'rehearsal' | 'owner' | 'build'>) {
   const checked = useRef(false), openedAt = useRef(0), fresh = useRef(false)
@@ -46,6 +56,9 @@ export function HoodDoor(props: Pick<HoodHostProps, 'club' | 'quality' | 'mark' 
     return () => window.removeEventListener('pageshow', restored)
   }, [])
   useEffect(() => keepFresh(props.build, () => { if (props.rehearsal) window.location.reload(); else again.current() }), [props.build, props.rehearsal])
-  if (!props.rehearsal && !entry) return null
-  return <Host {...props} entry={entry ?? undefined} reduced={false} />
+  // the picture he was left with: as old as the life he goes back to, turned the way his language reads
+  const left = useMemo(() => { let store: Storage | null = null; try { store = window.localStorage } catch { /* the child, in the club's language */ }
+    return {era: walkEra(entry?.go === 'continue' ? peekSave(store, props.club.id)?.age : null), dir: langDir(readEntrySettings(store).lang ?? clubLang(props.club.id)), cloth: hotFor(props.club.skin, props.club.id).hot} }, [entry, props.club.id, props.club.skin])
+  if (!props.rehearsal && !entry) return <div className={css.lgDoor} aria-hidden="true" />
+  return <Left.Provider value={left}><Host {...props} entry={entry ?? undefined} reduced={false} /></Left.Provider>
 }

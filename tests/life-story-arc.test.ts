@@ -10,6 +10,7 @@
 import {isLead, isMonday, isPrep} from '@/lib/life/hood/story/heist'
 import {expired, heldBy, isCore, isLocal} from '@/lib/life/hood/story/order'
 import {MOVE_OUT, mustMove} from '@/lib/life/hood/story/grownup'
+import {byOf, giverHere} from '@/lib/life/hood/story/givers'
 import {describe, expect, it} from 'vitest'
 import {CORE_CLUB_IDS} from '@/lib/clubs/resolver'
 import {rng} from '@/lib/life/rush/level'
@@ -162,10 +163,14 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   // growing up (grownup.ts): at 25 a life still at home moves out before the next chapter; the move is the chapter
   const main = waits === 0 && !held && !mustMove(s) ? ahead.filter(m => holds(s, m.needs)).map(m => ({m, ways: openOf(s, m), why: 'main'})) : []
   if (mustMove(s)) main.push({m: BY_ID.get(MOVE_OUT)!, ways: openOf(s, BY_ID.get(MOVE_OUT)!), why: 'main'})
+  // somebody he has never met goes first among jobs of a kind, unless the last thing he did was a first meeting (rule life-they-come-themselves)
+  const four = ['dad', 'mate', 'kiosk', 'neighbour'], askers = s.done.map(id => byOf(BY_ID.get(id)!)).filter(Boolean), last = askers[askers.length - 1]
+  const justMet = !!last && !four.includes(last) && askers.indexOf(last) === askers.length - 1
+  const fresh = (m: Mission) => !justMet && !four.includes(byOf(m)) && !askers.includes(byOf(m)) && giverHere(byOf(m), s.age)
   const open = LIFE_MISSIONS.filter(can), core = open.some(m => isCore(m.id))
   const sides = open.filter(m => !(core && isLocal(m.id))).map(m => ({m, ways: openOf(s, m), why: 'side'}))
     // the screenplay's shared chapters first among the small jobs, then a club's track (director.nextMissions)
-    .map((x, i) => ({x, i, k: x.m.shared ? 0 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2})).sort((p, q) => p.k - q.k || p.i - q.i).map(y => y.x)
+    .map((x, i) => ({x, i, n: x.m.shared || fresh(x.m) ? 0 : 1, k: x.m.shared ? 0 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2})).sort((p, q) => p.k - q.k || p.n - q.n || p.i - q.i).map(y => y.x)
   // the week's work, the one done least often first (feel pass, 24.11.2026)
   const standing = main.length ? [] : rotate(standingFor(s.age), s).map(m => ({m, ways: openOf(s, m), why: 'standing'}))
   // the one prep a big night waits for stands where the night will stand (heist.ts → LEAD)

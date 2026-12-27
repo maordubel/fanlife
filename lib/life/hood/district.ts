@@ -91,11 +91,11 @@ export function placeNear(m: DistrictModel, x: number, y: number, tol: number): 
 
 export type Target = {x: number; z: number; kind: 'waypoint' | 'step' | 'giver'}
 /** what the HUD arrow points to: the player's waypoint first, else the open step of the job, else nothing */
-export function hudTarget(run: HoodRun, waypoint: PlaceId | null, giver: PersonId | null = null): Target | null {
+export function hudTarget(run: HoodRun, waypoint: PlaceId | null, giver: string | null = null): Target | null {
   if (waypoint) { const p = run.level.hood!.places.find(q => q.id === waypoint); if (p) return {x: p.x, z: p.z, kind: 'waypoint'} }
   if (openStep(run) >= 0) { const t = stepTarget(run.level, run.sim); if (t) return {x: t.x, z: t.z, kind: 'step'} }
   // nothing open: the person who gives the next mission (the story always has one; nothing walks him there)
-  if (giver) { const p = run.level.hood!.people.find(q => q.id === giver); if (p) return {x: p.x, z: p.z, kind: 'giver'} }
+  if (giver) { const p = run.level.hood!.people.find(q => q.id === giver) ?? run.level.hood!.cast?.find(q => q.id === giver) /* one of the cast book's people, at his own spot (rule life-they-come-themselves) */; if (p) return {x: p.x, z: p.z, kind: 'giver'} }
   return null
 }
 export const metresTo = (run: Pick<HoodRun, 'sim'>, t: {x: number; z: number}): number => Math.round(Math.hypot(t.x - run.sim.x, t.z - run.sim.z))

@@ -23,6 +23,8 @@ import {REVEAL_WORDS} from './reveal-words'
 import {CITY_WORDS} from './city/city-words'
 import {VENUE_WORDS} from './venue-words'
 import {BREAK_WORDS} from './break-words'
+import {PACKET_WORDS} from './packet-words'
+import {TABLE_WORDS} from './table-words'
 import {CREW_WORDS} from './crew-words'
 import {BOARD_WORDS} from './acts/board-words'
 import {SPEECH_WORDS} from './speech/words'
@@ -243,7 +245,7 @@ const EN = {
   'hood.album.title': 'The Album', 'hood.album.seasons': 'Seasons', 'hood.album.all': 'The squad', 'hood.album.now': 'This season', 'hood.album.then': 'A season you lived',
   'hood.album.count': '{n} / {all}', 'hood.album.left': '{n} of {all} still out there', 'hood.album.left.one': 'One still out there', 'hood.album.whole': 'Every man of that season. The page is whole.', 'hood.album.stamp': 'Page whole', 'hood.album.also': 'You hold him in THE ALBUM too', 'hood.album.site': 'A season made whole here is worth an envelope in THE ALBUM, one a week.',
   'hood.album.no': 'No. {n}', 'hood.album.missing': 'Not found yet', 'hood.album.out': 'Out there', 'hood.album.prev': 'The season before', 'hood.album.next': 'The season after', 'hood.album.page': 'Page {n} of {all}',
-  'hood.album.where': 'Where to look this week', 'hood.album.where.street': '{n} lying about the pavements', 'hood.album.where.street.one': 'One lying about the pavements', 'hood.album.where.street.none': 'The pavements are picked clean until a chapter is done',
+  'hood.album.where': 'Where to look this week',
   'hood.album.double': 'Got him: {who}', 'hood.album.double.sub': 'A double. {n} for the swap wall.', 'hood.album.where.doubles': 'Doubles in your pocket: {n}. The school wall swaps each for a man you miss',
   'hood.album.where.swap': 'One swap at the school wall, in the light', 'hood.album.where.swap.done': 'The swap wall has nothing new until next week', 'hood.album.where.feed': 'The street gives this season’s men first',
   'hood.album.chip': 'The album, {season}: {n} of {all}', 'hood.album.pasted': '{season} · {n} of {all}', 'hood.album.pagewhole': 'A page is whole', 'hood.album.pagewhole.sub': '{season}: every man of that season.', 'hood.album.open': 'Open the album',
@@ -548,7 +550,7 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...CREW_WORDS, ...FLOOR_WORDS, ...INK_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...CREW_WORDS, ...FLOOR_WORDS, ...INK_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...TABLE_WORDS, ...PACKET_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }

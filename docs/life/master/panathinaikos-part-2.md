@@ -50,7 +50,7 @@
 
 3. **Rest, and do one small thing** `rest`
    1. Go to Home (on Θεοφάνους) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
    - **What this way changes:** the life remembers `script:F24:day` = rest
 
 **The turn (told as it happens, after his first step)**
@@ -23108,6 +23108,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.talk.later.line`: “Whenever you’re ready. I’m not going anywhere.”
 - `story.talk.menu`: “Got a minute? There’s something.”
 - `story.talk.other`: “Something else?”
+- `story.talk.sent`: “Somebody was asking for you. Wait here.”
 
 ### `story.theme`
 

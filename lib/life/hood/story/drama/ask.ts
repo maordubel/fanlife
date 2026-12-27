@@ -47,5 +47,5 @@ export function askScript(d: Drama, s: Pick<StoryState, 'flags' | 'keeps'>): Tal
     o: {id: 'o', who: body, speaker: d.who, line: remembered(s, `${k}.offer`), choices: [...ways, {key: 'story.talk.later', to: 'v'}]},
     v: {id: 'v', who: body, speaker: d.who, line: g.voice, next: null},
   }
-  return {who: body, start: 't', nodes, narration: true}
+  return {who: body, start: 't', nodes, narration: true, cast: d.who}
 }

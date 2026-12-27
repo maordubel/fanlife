@@ -51,8 +51,8 @@ export function productAllowed(product: string, clubId: string | undefined, poli
  * names, rule 7) — a club missing here gets no DUBID invitation, however close its match is (the Dinamo Zagreb case).
  */
 export const DUBID_LEAGUE: Readonly<Record<string, string>> = {
-  'hapoel-tel-aviv': 'IL_PREMIER', 'hapoel-petah-tikva': 'IL_PREMIER',
-  olympiacos: 'GR_SUPER', panathinaikos: 'GR_SUPER', 'aek-athens': 'GR_SUPER',
+  'hapoel-tel-aviv': 'IL_PREMIER', 'hapoel-petah-tikva': 'IL_PREMIER', 'maccabi-haifa': 'IL_PREMIER',
+  olympiacos: 'GR_SUPER', panathinaikos: 'GR_SUPER', 'aek-athens': 'GR_SUPER', paok: 'GR_SUPER',
 }
 const DUBID = 'https://dubid.dubelteam.com', OFFSIDES = 'https://offsides.dubelteam.com'
 const MIN = 60_000, HOUR = 60 * MIN

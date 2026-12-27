@@ -7,6 +7,7 @@ import {beforeEach, describe, expect, it} from 'vitest'
 import {peekSave, putEntry, readEntrySettings, sum36, takeEntry, writeEntrySettings} from '@/lib/life/entry'
 import {ENTRY_WORDS} from '@/lib/life/entry-words'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
+import {PILOTS} from '@/lib/life/lock/pilots'
 import {checksum} from '@/lib/life/hood/save'
 
 const mem = new Map<string, string>()
@@ -41,4 +42,9 @@ describe('LIFE entry handoff', () => {
     const o = JSON.parse(ls.get('fanlife.life.hood.settings.v1')!)
     expect(o).toMatchObject({keys: {up: 'w'}, voices: false, sound: false, lang: 'el'})
   })
+  it('every released club says whose streets they are, and its picture is the game’s own', () => {
+    for (const id of PILOTS) for (const l of ['en', 'he', 'el'] as const) expect(ENTRY_WORDS[l][`hood.entry.at.${id}`], `${id} ${l}`).toBeTruthy()
+    for (const f of ['components/life/entry/LifeEntry.tsx', 'components/clubs/life/hood/HoodDoor.tsx', 'components/clubs/life/hood/Walk.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('<Way era=')
+  })
+  it('the rail moves alone: nothing scrolls the picture', () => { expect(readFileSync('components/life/entry/LifeEntry.tsx', 'utf8')).not.toContain('scrollIntoView(') })
 })
