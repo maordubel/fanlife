@@ -40,6 +40,11 @@ export function turnTo(o: {clock: number; hour: number | null; seen: number; tod
 /** the same for a scene he has already said yes to: it goes by where he stands, and lands on the hour itself */
 export const turnFor = (clock: number, hour: number, onDay = false): Turn | null => (nearHour(clock, hour) || (onDay && runsOn(clock, hour)) ? null : {k: 'later', to: wrapDay(hour)})
 
+/** the hour the street's clock waits at while the small moments of the matchday he is living are not over: the crowd is still in its place (groundDay.ts), and no
+ *  night falls between the kick-off and the goal however long he took over them */
+export const DAY_HOLD = 21 * 60 + 30
+export const heldClock = (was: number, now: number, held: boolean): number => (held && was <= DAY_HOLD && now > DAY_HOLD ? DAY_HOLD : now)
+
 /** what goes by at a yes. When what he said yes to belongs to a day whose morning he has not seen (he took a matchday scene in the middle of the week), the
  *  days between go by as a night, and he sets off from his own door; else the hour of it goes by where he stands */
 export const turnYes = (o: {clock: number; hour: number; seen: number; today: number; onDay: boolean}): Turn | null =>
