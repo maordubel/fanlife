@@ -49,12 +49,13 @@ import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type BusR
 import {loadKit, SHADOW_LAYER} from './look/kit'
 import {placesLook} from '@/lib/life/hood/places/worker'
 import {createStills} from './stills'
-import {beaconNear, capFor, lightStreet, onPhone, pictureCap, sendAt, sendUnder} from './look/diet'
+import {beaconNear, capFor, lightStreet, onPhone, onSmallDesk, pictureCap, sendAt, sendUnder} from './look/diet'
 import {asked, ceilingFor, pictureStream, storeFor} from './look/stream'
 import {coldKeeper, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
-import {gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
+import {deskCard, noteSlowCard} from './look/card'
+import {deskCityLadder, gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
 import {inShop, type ShopId} from '@/lib/life/hood/places/shop'
 import {dressShop, type ShopDress} from './look/shop'
@@ -305,7 +306,7 @@ const PAPER_FOLK: Readonly<Record<Exclude<import('../hood/acts/people').StillWho
 
 /** what the yard's other boys wear: nobody's colours */
 const BOYS = ['#5c7480', '#8a8478', '#4f5b52', '#6d5a66'] as const
-export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the rival's ground tonight is played at */ awayAt?: () => RivalId | null; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
+export function createStage(o: {/** the whole street is too much for this computer's card, and the next one built is the light one (look/card.ts) */ onSlow?: () => void; standView?: () => 'family' | 'ultras'; /** the rival's ground tonight is played at */ awayAt?: () => RivalId | null; /** what his own hands put on the end (story/ultras.ts) */ broughtTo?: () => number; terraceCalendar?: () => number | null; terraceCue?: () => {time:number;section:number;level:number}; canvas: HTMLCanvasElement; level: Level; spec: MissionSpec; skin: VoxelSkin; quality: Quality; reduced: boolean; gateLabel: string; /** the player's age when the stage is built (the story's, before `setAge`: a new life is 6, a saved one his own) */ heroAge?: number; /** the hood's people: skinned humans when the kit is loaded (the default), or the code-built figures */ people?: 'human' | 'classic'}): Stage {
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
@@ -316,11 +317,11 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const homeLens = createHomeLens(pilotCity && level.hood?.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : null)
   const offHome = (p: THREE.Vector3, sim: {x: number; z: number}, dt: number | null = null) => homeLens.keep(p, sim, dt, (thresholds?.probe().home ?? 0) > 0)
   const arrivals = createArrivals()
-  const phone = onPhone(), lite = lightStreet(quality, phone)
+  const phone = onPhone(), lite = lightStreet(quality, phone || onSmallDesk())
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
   // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
-  const sharp = lite && realCity ? phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
+  const sharp = lite && realCity ? !phone && !gpuHurt() ? deskCityLadder(window.devicePixelRatio, deskCard() === 'soft') : phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
   const dprMax = sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
   renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
   renderer.info.autoReset = false
@@ -1617,7 +1618,7 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
   const outerStand = pilotCity ? districtDress?.group.getObjectByName('district-stadium-exterior') : undefined
   const SCALES: readonly number[] = sharp ? sharp.scales : lite ? [1, 0.85, 0.72, 0.6, 0.5] : [1, 0.88, 0.76, 0.66, 0.56]
   const sharpGov = sharp ? sharpGovernor(sharp) : null
-  let slowCityFrames = 0, gov = sharp ? sharp.start : 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
+  let slowT = 0, slowCityFrames = 0, gov = sharp ? sharp.start : 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
   duskDress?.mirrorEvery(mirrorN)
   const applyScale = () => { renderer.setPixelRatio(dprMax * SCALES[gov]!); renderer.setSize(viewW, viewH, false); composer.setPixelRatio(dprMax * SCALES[gov]!); composer.setSize(viewW, viewH) }
   const govern = (ms: number) => {
@@ -1639,6 +1640,8 @@ export function createStage(o: {standView?: () => 'family' | 'ultras'; /** the r
       applyScale(); govHold = 25; govMs = 24
       return
     }
+    // the desk's street, already at its softest, still far from smooth: this card is given the light one (look/card.ts)
+    if (!lite && realCity) { slowT = gov === SCALES.length - 1 && govMs > 36 ? slowT + ms : 0; if (slowT > 5000) { slowT = -1e9; if (noteSlowCard()) o.onSlow?.() } }
     if (frames < (realCity ? 12 : 45) || --govHold > 0) return
     if (!sharpGov && govMs > 24 && gov < SCALES.length - 1) { gov++; applyScale(); govHold = 50; if (gov >= 2 && mirrorN < 3) duskDress?.mirrorEvery(++mirrorN) }
     else if (govMs > 21 && mirrorN < 2) { duskDress?.mirrorEvery(++mirrorN); govHold = 50 }

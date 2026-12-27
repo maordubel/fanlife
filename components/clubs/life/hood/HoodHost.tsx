@@ -34,7 +34,8 @@ import {callsNow} from '@/lib/life/hood/meet'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
 import {forgetGpuHurt, gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
-import {lightStreet} from '@/lib/life/rush-render/look/diet'
+import {cardName, deskCard} from '@/lib/life/rush-render/look/card'
+import {lightStreet, onPhone as handheld} from '@/lib/life/rush-render/look/diet'
 import {keepSpot, sign, takeSpot} from '@/lib/life/hood/spot'
 import {AWAY_MS, LOST_MS, backWhy, noteBack, takeBack} from '@/lib/life/hood/comeBack'
 import {Sorry, type SorryWhy} from './Sorry'
@@ -2208,6 +2209,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { if (sceneNow) firstTell('scene') }, [sceneNow, firstTell])
   useEffect(() => { if (shopNow) firstTell('shop') }, [shopNow?.shop, firstTell]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const sc = shell.screen; if (sc === 'missed' || sc === 'map' || sc === 'cupboard' || sc === 'notebook') firstTell(sc === 'missed' ? 'miss' : sc) }, [shell.screen, firstTell])
+  // a computer whose browser draws without its card is told where the switch is, once a life open: nothing here can make up for it
+  const softSaid = useRef(false)
+  useEffect(() => { if (shell.screen !== 'playing' || softSaid.current || handheld() || deskCard() !== 'soft') return; softSaid.current = true; showBanner('minor', w('hood.gl.soft'), undefined, 9000) }, [shell.screen, showBanner, w])
   // the opening is lighter than he asked for (spare.ts): said once, when there is a screen to say it on
   useEffect(() => { if (loweredRef.current && (shell.screen === 'playing' || shell.screen === 'title')) { loweredRef.current = false; showBanner('minor', w('hood.gl.lighter')) } }, [shell.screen, showBanner, w])
   useEffect(() => { if (shell.screen !== 'boot') { const t = window.setTimeout(() => setBootGone(true), 900); return () => window.clearTimeout(t) } }, [shell.screen])
@@ -2235,13 +2239,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const tab = tabRef.current, seen = () => markUp(storeRef.current, document.hidden ? null : rung, tab), left = () => markUp(storeRef.current, null, tab)
     const shown = () => { if (!document.hidden) shownAt.current = performance.now(); seen() }
     const box = (s: string, n?: Record<string, unknown>) => boxRef.current?.step(s, n)
-    box('picture', {rung, city: !!level.hood?.city, build: build || undefined})
+    box('picture', {rung, ...(handheld() ? {} : {gpu: cardName()}), city: !!level.hood?.city, build: build || undefined})
     const held = () => { const s = stageRef.current?.stats(); return {screen: shellRef.current.screen, film: filmRef.current?.id ?? null, textures: s?.textures, mb: s?.card?.mb, less: s?.card?.less, geometries: s?.geometries, calls: s?.calls, tris: s?.triangles, canvas: [...document.querySelectorAll('canvas')].map(c => `${c.width}x${c.height}`).slice(0, 6), video: document.querySelectorAll('video').length, img: document.images.length} }
     let ran = 0
     const howItRan = () => {
       if (!owner || rehearsal || !build || shellRef.current.screen !== 'playing' || ++ran !== RAN_BEATS) return
       try { if (storeRef.current?.getItem(ranKey) === build) return; storeRef.current?.setItem(ranKey, build) } catch { return }
-      if (owner && !rehearsal) sendBox(ranReport(club.id, build, stageRef.current?.stats() ?? null, {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]}))
+      if (owner && !rehearsal) sendBox(ranReport(club.id, build, {...stageRef.current?.stats(), ...(handheld() ? {} : {gpu: cardName()})}, {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]}))
     }
     seen(); const beat = window.setInterval(() => { if (!document.hidden) { seen(); howItRan(); try { boxRef.current?.beat('beat', held()) } catch { /* the next one */ } } }, BEAT_MS)
     document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
@@ -2257,7 +2261,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({heroAge: openAge, standView:()=>awayAt.current?'ultras':standMode.current, awayAt:()=>awayAt.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({onSlow: () => { box('slow card'); freshPage.current() }, heroAge: openAge, standView:()=>awayAt.current?'ultras':standMode.current, awayAt:()=>awayAt.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now(); box('built')
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)
