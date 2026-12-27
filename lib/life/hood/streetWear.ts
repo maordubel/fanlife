@@ -19,6 +19,15 @@ import {WORN_ITEMS} from '@/lib/life/rush-render/human/wornEra'
 export const IDLE_KINDS = ['weight', 'hip', 'loose', 'talk', 'crossed', 'pockets', 'behind', 'phone', 'paper', 'count', 'bounce', 'drum', 'camera', 'watch', 'point', 'smoke', 'beer'] as const
 export type IdleKind = typeof IDLE_KINDS[number]
 /** the idles that put something in his hand */
+/** the idles that say nothing without the thing itself: hands round a paper that is not there read as a fault (owner, 27.12.2026) */
+const NEEDS: ReadonlySet<IdleKind> = new Set(['phone', 'paper', 'camera', 'smoke', 'beer', 'bounce', 'count', 'drum'])
+/** how somebody stands with empty hands: as on his sheet, or one of these by who he is */
+const STAND: Readonly<Record<string, IdleKind>> = {teacher: 'weight', yaron: 'pockets', michal: 'pockets', alex: 'pockets', adam: 'loose', coach: 'hip', 'ilan-broadcast': 'pockets', 'pl-winger': 'hip', 'pl-keeper': 'weight', 'pl-stopper': 'pockets', 'crowd-erez': 'weight',
+  'crowd-inbal': 'crossed', 'crowd-lior': 'pockets', 'crowd-shani': 'pockets', 'crowd-noam': 'pockets', melanie: 'pockets', 'gur-katamin': 'pockets', barry: 'pockets', shachor: 'pockets', organiser: 'pockets', 'omer-hermesh': 'pockets', yosef: 'pockets', uli: 'pockets', usher: 'behind', vendor: 'crossed'}
+const EMPTY: readonly IdleKind[] = ['weight', 'pockets', 'crossed', 'behind']
+export function emptyHands(id: string, idle: IdleKind): IdleKind {
+  return STAND[id] ?? (!NEEDS.has(idle) ? idle : EMPTY[[...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % EMPTY.length]!)
+}
 export const HOLDS: Readonly<Partial<Record<IdleKind, 'phone' | 'paper' | 'camera' | 'cig' | 'bottle'>>> = {phone: 'phone', paper: 'paper', camera: 'camera', smoke: 'cig', beer: 'bottle'}
 
 export type Decade = '60s' | '70s' | '80s' | '90s' | '00s' | '10s' | '20s'

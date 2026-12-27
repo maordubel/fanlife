@@ -27,7 +27,7 @@ describe('the picture beside his words', () => {
   })
   it('knows no club: the same picture everywhere, and a person nobody drew has none', () => {
     expect(/hapoel|panathinaikos|club\.id/.test(readFileSync('lib/life/hood/portraits.ts', 'utf8'))).toBe(false)
-    for (const who of ['n', 'crowd', 'radio', 'crowd-noam', 'child']) expect(at(who, 20), who).toBeNull()
-    expect(Object.keys(DATA).length).toBe(46)
+    for (const who of ['n', 'crowd', 'radio', 'crowd-maya', 'shachor', 'omer-hermesh', 'child']) expect(at(who, 20), who).toBeNull()
+    expect(Object.keys(DATA).length).toBe(61)
   })
 })

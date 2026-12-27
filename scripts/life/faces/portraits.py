@@ -13,8 +13,11 @@ from mediapipe.tasks.python import vision as V
 SHEETS, TASK, SEG, ONLY = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')); ART = os.path.join(ROOT, 'public/life/art'); OUT = os.path.join(ROOT, 'public/life/assets/portraits')
 fit = open(os.path.join(HERE, 'fit.py')).read(); WHO = eval(re.search(r'^WHO = (\{.*?^\})', fit, re.S | re.M).group(1)); EYE = eval(re.search(r'^EYE = (\[.*\])', fit, re.M).group(1)); BROW = eval(re.search(r'^BROW = (\[.*?\])', fit, re.M).group(1)); WHOLE = eval(re.search(r'^WHOLE = (\{.*\})', fit, re.M).group(1))
+PANELS = eval(re.search(r'^PANELS = (\{.*?\})', fit, re.M).group(1)); FIVE = eval(re.search(r'^FIVE = (\(.*?\))', fit, re.M).group(1))
 # the plates of the people no head was fitted for: the same picture their lines have always had
 MORE = {'aliza': '@Aliza', 'dudu': '@Dudu', 'limor': '@Limor', 'liron': '@Liron', 'melamed': '@Melamed', 'freddy': '@Freddy', 'asaf': '@Asaf', 'yaron': '@Yaron', 'yosef': '@Yosef', 'teacher': '@Teacher', 'usher': '@Usher', 'vendor': '@Vendor', 'soko': '@Soko', 'veteran': '@SupporterB', 'driver': '@Driver'}
+# and the side people from the owner's own sheets of them (27.12.2026), as their heads in the street are (fit.py: '#sheet.panel')
+MORE.update({re.sub('^cast-(crowd-)?', '', k): v[1] for k, v in WHO.items() if v[1][0] == '#'})
 # one picture for two ages of one sheet (portraits.ts knows which years each stands for)
 SAME = {'pogi-8', 'pogi-18', 'amit-teen'}
 # beads and a checked shirt are his own, not the club's
@@ -30,6 +33,8 @@ seg = V.ImageSegmenter.create_from_options(V.ImageSegmenterOptions(base_options=
 def shot(name):
     if name[0] == '+': return cv2.imread(f'{SHEETS}/{name[1:]}.png')
     if name[0] == '@': im = cv2.imread(f'{ART}/face{name[1:]}.webp'); return cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_LANCZOS4)
+    if name[0] == '#':  # a panel of the sheet, without its frame and the name under it
+        sheet, k = name[1:].rsplit('.', 1); im = cv2.imread(f'{SHEETS}/{sheet}.png'); h, w = PANELS[5 if sheet in FIVE else 3]; k = int(k); return cv2.resize(im[6:h - 8, k * w + 6:(k + 1) * w - (12 if w < 400 else 34)], None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
     if name in WHOLE: f, _, k = WHOLE[name]; im = cv2.imread(f'{SHEETS}/{f}'); y1, x0, x1 = {'rafi-56': (420, 60, 460), 'batya-60': (1150, 60, 1130), 'barry-60': (330, 30, 410)}[name]; return cv2.resize(im[0:y1, x0:x1], None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4)
     return cv2.resize(cv2.imread(f'{SHEETS}/{name}.png')[0:420, 230:640], None, fx=4, fy=4, interpolation=cv2.INTER_LANCZOS4)
 def marks(im):
@@ -61,7 +66,7 @@ def younger(im, m, hair, fill):
     b = cv2.GaussianBlur(np.clip((105 - hsv[:, :, 1].astype(np.float32)) / 35, 0, 1) * (z > 0) * (mouth == 0), (0, 0), eye * .02)[:, :, None]; f = f * (1 - b * .8) + (np.float32(hair) * .8 + f * np.float32([.36, .42, .5])) * b * .8
     lum = im @ np.float32([.114, .587, .299]); g = np.clip(lum / max(1, np.median(lum[p[:, :, 1] > .8])), .3, 1.9) ** .8; dark = np.float32(hair)[None, None] * 1.15 * g[:, :, None]; return np.uint8(np.clip(f * (1 - H_[:, :, None] * .9) + dark * H_[:, :, None] * .9, 0, 255))
 os.makedirs(OUT, exist_ok=True)
-for id, src in {**{k: v[1] for k, v in WHO.items()}, **MORE, **{k: v[0] for k, v in YOUNG.items()}}.items():
+for id, src in {**{k: v[1] for k, v in WHO.items() if k[:5] != 'cast-'}, **MORE, **{k: v[0] for k, v in YOUNG.items()}}.items():
     if id in SAME: continue
     if ONLY and id not in ONLY: continue
     im = shot(src); m = marks(im)
@@ -75,6 +80,9 @@ for id, src in {**{k: v[1] for k, v in WHO.items()}, **MORE, **{k: v[0] for k, v
     # a plate that ends at the collar is taken closer, never drawn on below its own edge
     room = im.shape[0] - 6 - mid[1]; k = min(max(k, H * .545 / room), k * 1.22); low = max(0, H * .545 - room * k)
     M = np.float32([[k, 0, W / 2 - mid[0] * k], [0, k, H * .455 + low - mid[1] * k]])
+    # a sheet's panel cuts his hair at its own top: the picture starts there too, as a close photograph does, and never past its sides
+    if src[0] == '#':
+        h, w = im.shape[:2]; k = max(k, H / h * (1 if w < 800 else .95), W / w); M = np.float32([[k, 0, min(0, max(W - w * k, W / 2 - mid[0] * k))], [0, k, 0]])
     if k < .5: im = cv2.GaussianBlur(im, (0, 0), .35 / k)
     p = parts(im); a, bg = cut(im, 1 - p[:, :, 0]); put = lambda x, b=cv2.BORDER_REPLICATE: cv2.warpAffine(x, M, (W, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC, borderMode=b)
     F, A, C = put(im).astype(np.float32), np.clip(put(np.float32(a)), 0, 1), np.clip(put(np.float32(p[:, :, 4] + p[:, :, 5])), 0, 1)
@@ -103,10 +111,12 @@ for id, src in {**{k: v[1] for k, v in WHO.items()}, **MORE, **{k: v[0] for k, v
     if (red > .5).sum() < 200 or id in PLAIN: red[:] = 0
     grey = np.clip(F.max(2) * 255 / 200, 0, 255)  # as light as it was: burgundy stays the darker cloth
     F = F * (1 - red[:, :, None]) + grey[:, :, None] * red[:, :, None]
+    if src[0] == '#' and M[1, 1] * im.shape[0] < H:  # under the panel's edge his clothes go on, into the shade
+        e = int(M[1, 1] * im.shape[0]) - 3; F[e:] = cv2.GaussianBlur(np.repeat(F[e - 1:e], H - e, 0), (31, 1), 9); F *= np.clip(1 - .7 * (yy - e + 62) / (H - e + 62), .3, 1)[:, :, None]
     # his place behind him, out of focus, cooler and darker than he is
     B = photo(PLACE.get(id) or PLACE[id.split('-')[0]]).astype(np.float32); B = cv2.GaussianBlur(B, (0, 0), 9); lights = np.clip(B.mean(2) - 150, 0, 105) / 105; B = B * (1 + .25 * lights[:, :, None]); l = B.mean(2, keepdims=True); B = l + (B - l) * .62; B = B * (78 / max(40, B.mean())) * (1.12 - .5 * (u * u + v * v) * 2)[:, :, None]
     # the light of it on his far edge
-    rim = np.clip(cv2.GaussianBlur(A, (0, 0), 5) - np.roll(cv2.GaussianBlur(A, (0, 0), 5), -7, 1), 0, 1) * A; F += rim[:, :, None] * np.float32([205, 196, 184]) * .22
+    soft = cv2.GaussianBlur(A, (0, 0), 5); next_ = np.hstack([soft[:, 7:], np.repeat(soft[:, -1:], 7, 1)]); rim = np.clip(soft - next_, 0, 1) * A; F += rim[:, :, None] * np.float32([205, 196, 184]) * .22
     im = B * (1 - A[:, :, None]) + F * A[:, :, None]; soft = cv2.GaussianBlur(im, (0, 0), 1.1); im = im + (im - soft) * (.55 if src[0] != '@' else .2); im += np.random.default_rng(7).normal(0, 2.0, (H, W, 1))
     cv2.imwrite(f'{OUT}/{id}.webp', np.uint8(np.clip(im, 0, 255)), [cv2.IMWRITE_WEBP_QUALITY, 86]); has = bool(red.any())
     f = f'{OUT}/{id}-c.webp'
