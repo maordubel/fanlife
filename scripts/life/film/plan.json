@@ -1,10 +1,5 @@
-{"people": 52265610129, "town": 52256071927,
- "shots": [
-  {"shot": "h1994", "wide": 1, "from": 11, "to": 111, "parts": 10, "samples": 12},
-  {"shot": "hall", "wide": 1, "from": 60, "to": 128, "parts": 7, "samples": 12},
-  {"shot": "h2026", "wide": 1, "from": 0, "to": 100, "parts": 10, "samples": 12},
-  {"shot": "hall", "wide": 1, "from": 0, "to": 60, "parts": 6, "samples": 12},
-  {"shot": "h2010", "wide": 1, "from": 12, "to": 78, "parts": 7, "samples": 12},
-  {"shot": "airold", "wide": 1, "from": 0, "to": 90, "step": 2, "parts": 5, "samples": 12},
-  {"shot": "airnew", "wide": 1, "from": 0, "to": 90, "step": 2, "parts": 5, "samples": 12}
+{"people": 52265610129, "town": 52256071927, "shots": [
+  {"shot": "hall", "wide": 1, "road": "floor", "from": 0, "to": 60, "parts": 6, "samples": 12},
+  {"shot": "hall", "wide": 1, "road": "over", "from": 0, "to": 60, "parts": 6, "samples": 12},
+  {"shot": "hall", "wide": 1, "road": "faces", "from": 0, "to": 60, "parts": 6, "samples": 12}
 ]}

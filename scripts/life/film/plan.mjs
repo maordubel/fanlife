@@ -4,7 +4,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 export const NEEDS = {h1994: ['h1994', 'crowd90'], h2010: ['h2010', 'crowd00'], h2026: ['h2026', 'crowd20'], s2026: ['s2026', 'crowd20'], hall: ['hall', 'crowd00'], run: ['run'], airold: ['crowd90'], airnew: ['crowd20'], airtlv: ['crowd20'], airend: ['crowd20']}
 const plan = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'plan.json'), 'utf8')), jobs = []
-for (const p of plan.shots) { const n = p.parts ?? 1, a = p.from ?? 0, len = Math.ceil((p.to - a) / n); for (let i = 0; i < n; i++) jobs.push({town: p.shot.startsWith('air'), shot: p.shot, scenes: NEEDS[p.shot].join(' '), from: a + i * len, to: Math.min(p.to, a + (i + 1) * len), step: p.step ?? 1, wide: p.wide ?? 0, scale: p.scale ?? 100, samples: p.samples ?? 48}) }
+for (const p of plan.shots) { const n = p.parts ?? 1, a = p.from ?? 0, len = Math.ceil((p.to - a) / n); for (let i = 0; i < n; i++) jobs.push({town: p.shot.startsWith('air'), shot: p.shot, scenes: NEEDS[p.shot].join(' '), from: a + i * len, to: Math.min(p.to, a + (i + 1) * len), step: p.step ?? 1, wide: p.wide ?? 0, road: p.road ?? '', scale: p.scale ?? 100, samples: p.samples ?? 48}) }
 const which = process.argv[2]
 if (which === 'town' || which === 'people') console.log(plan[which] ?? '')
 else if (which === 'scenes') console.log([...new Set(plan.shots.flatMap(p => NEEDS[p.shot]))].join(' '))

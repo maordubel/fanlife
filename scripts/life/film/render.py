@@ -3,7 +3,7 @@ import sys, os, argparse, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import random
-A = argparse.ArgumentParser(); A.add_argument('shot'); A.add_argument('dump'); A.add_argument('out'); A.add_argument('--from', dest='a', type=int, default=0); A.add_argument('--to', dest='b', type=int, default=0); A.add_argument('--step', type=int, default=1); A.add_argument('--wide', type=int, default=0); A.add_argument('--scale', type=int, default=100); A.add_argument('--samples', type=int, default=48); o = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument('shot'); A.add_argument('dump'); A.add_argument('out'); A.add_argument('--from', dest='a', type=int, default=0); A.add_argument('--to', dest='b', type=int, default=0); A.add_argument('--step', type=int, default=1); A.add_argument('--wide', type=int, default=0); A.add_argument('--road', default=''); A.add_argument('--scale', type=int, default=100); A.add_argument('--samples', type=int, default=48); o = A.parse_args()
 S = reset(*((1920, 1080) if o.wide else (1080, 1920)), samples=o.samples, scale=o.scale); CLOSE.append(1.18 if o.wide and o.shot[0] == 'h' and o.shot != 'hall' else 1); D = lambda n: os.path.join(o.dump, n)
 os.makedirs(o.out, exist_ok=True); R = random.Random(7); ease = lambda x: (lambda u: u * u * (3 - 2 * u))(max(0, min(1, x)))
 
@@ -184,6 +184,12 @@ def hall():
     def cam_(i, n):
         if i < FULL: u = i / FULL; camera((4.6 - .5 * u, 4.55 + .3 * u, 15.3 - .8 * u), (-1.2, 4.3, -3), 27, 5.6, 14)
         else: u = (i - FULL) / (BACK - FULL); camera((ball[0] + .9 - .25 * u, .62 + .06 * u, ball[1] + 3.3 - .5 * u), (ball[0] - .15, 1.75, ball[1] - 3), 27, 2.8, 3.35 - .5 * u)
+    # the tour of the hall: along the boards, under the basket, up over the stand
+    ROADS = {'floor': (((-9.5, .38, 5.5), (0, 1.3, -2), 24), ((5.5, .55, 6.4), (-1.5, 2.6, -7), 24)), 'hoop': (((10.2, 1.1, 1.6), (14.6, 3.0, 0), 26), ((7.2, 2.7, -1.8), (14.6, 3.2, 0), 26)), 'over': (((-13.5, 6.6, 11.5), (0, .6, -2), 22), ((4.5, 7.4, 13.2), (0, 1.2, -4), 24)), 'faces': (((-7.5, 2.0, -5.2), (-4.5, 2.7, -11), 32), ((4.5, 2.3, -5.0), (5.5, 2.9, -11), 32))}
+    if o.road:
+        (p0, l0, f0), (p1, l1, f1) = ROADS[o.road]
+        def road_(i, n): u = i / 59; u = u * .8 + .2 * ease(u); m = lambda a, c: tuple(q + (w - q) * u for q, w in zip(a, c)); camera(m(p0, p1), m(l0, l1), f0 + (f1 - f0) * u, 5.6, 9)
+        cam_ = road_
     cam = cam_
 S.cycles.use_light_tree = o.shot.startswith('air')  # the stands: the same picture a fifth faster without it
 if o.shot.startswith('air'):
@@ -196,6 +202,6 @@ elif o.shot == 's2026': derby('s2026', 'crowd20', grown, (.012, .016, .04), 'sol
 elif o.shot == 'h2026': derby('h2026', 'crowd20', grown, (.012, .016, .04), 'kid')
 n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195, 'airold': 90, 'airnew': 90, 'airtlv': 60, 'airend': 135}[o.shot]
 for i in range(o.a, (o.b or n), o.step):
-    f = os.path.join(o.out, f"{o.shot}{'w' if o.wide else ''}-{i:04d}.png")
+    f = os.path.join(o.out, f"{o.shot}{'w' if o.wide else ''}{o.road}-{i:04d}.png")
     if os.path.exists(f): continue
     t = time.time(); [x.frame(i) for x in live]; cam(i, n - 1); S.render.filepath = f; bpy.ops.render.render(write_still=True); print('frame', i, round(time.time() - t, 1), flush=True)
