@@ -1,0 +1,75 @@
+/**
+ * LIFE · the phone gate (owner, 28.12.2026: "make clear rules that stop the crashes: every time there is an update there is also a crash").
+ *
+ * Opens LIFE as a phone on High, on the production build, for both clubs, and writes down what EVERY frame hands to the graphics
+ * card. Then takes the card away in the middle of the loading, the way the owner's iPhone did, and gives it back. The update is
+ * refused (exit 1) when a frame hands over more than its portion, when the card holds more than its ceiling, when the page
+ * throws, or when the street does not come back. Rule: docs/rules/life-card-in-portions.md.
+ *
+ * Software graphics: the seconds mean nothing here, the amounts are the phone's own.
+ * `npm run life:phone-gate` (after a build) · `GATE_BASE=http://127.0.0.1:3111 GATE_COOKIES=<file>` uses a server already running.
+ */
+import {spawn} from 'node:child_process'
+import {mkdirSync, mkdtempSync, readFileSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import path from 'node:path'
+import {chromium, devices} from 'playwright'
+import {judge, LIMITS} from './life-phone-limits.mjs'
+
+const port = process.env.GATE_PORT || '3229', base = process.env.GATE_BASE || `http://127.0.0.1:${port}`, KEY = 'gate-owner-key-0123456789'
+const out = process.env.GATE_OUT || '/tmp/fanlife-phone-gate'; mkdirSync(out, {recursive: true})
+const server = process.env.GATE_BASE ? null : spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', port], {env: {...process.env, FAN_LIFE_ADMIN_KEY: KEY, FAN_LIFE_DATA_DIR: mkdtempSync(path.join(tmpdir(), 'fanlife-gate-'))}, stdio: 'ignore'})
+
+/** in the page, before anything else: every call that hands the card something is counted into its frame */
+function watch(lose) {
+  try { localStorage.setItem('fanlife.life.hood.settings.v1', JSON.stringify({sound: false, quality: 'high', voices: false, captions: true, lang: 'en'})) } catch { /* private mode */ }
+  const P = WebGL2RenderingContext.prototype, log = window.__frames = [], nu = () => ({t: Math.round(performance.now()), programs: 0, shapes: 0, pictures: 0, draws: 0})
+  let f = nu(), gl = null, made = 0
+  const tell = (k, g) => { const o = P[k]; P[k] = function (...a) { g.call(this, a); return o.apply(this, a) } }, size = x => typeof x === 'number' ? x : x?.byteLength ?? 0
+  tell('linkProgram', function () { f.programs++; made++; gl ??= this })
+  tell('bufferData', a => { f.shapes += size(a[1]) })
+  for (const k of ['texImage2D', 'texSubImage2D']) tell(k, a => { const s = a[a.length - 1], n = a.length > 7; f.pictures += s ? (n ? a[k === 'texImage2D' ? 3 : 4] * a[k === 'texImage2D' ? 4 : 5] : (s.width ?? 0) * (s.height ?? 0)) * 4 : 0 })
+  for (const k of ['compressedTexImage2D', 'compressedTexSubImage2D']) tell(k, a => { f.pictures += a[a.length - 1]?.byteLength ?? 0 })
+  for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) tell(k, () => { f.draws++ })
+  const turn = () => { if (f.programs || f.shapes || f.pictures || f.draws) log.push(f); f = nu(); requestAnimationFrame(turn) }; requestAnimationFrame(turn)
+  if (lose) { const id = setInterval(() => { if (!gl || made < lose) return; clearInterval(id); const e = gl.getExtension('WEBGL_lose_context'); window.__lost = performance.now(); e.loseContext(); setTimeout(() => e.restoreContext(), 260) }, 20) }
+}
+
+async function login(browser) {
+  if (process.env.GATE_COOKIES) return JSON.parse(readFileSync(process.env.GATE_COOKIES, 'utf8'))
+  for (let n = 0; n < 240; n++) { try { if ((await fetch(base)).status < 500) break } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)) }
+  const c = await browser.newContext(), p = await c.newPage()
+  await p.goto(base + '/master/login', {waitUntil: 'load'}); await p.fill('#owner-key', KEY)
+  await Promise.all([p.waitForURL(u => !String(u).includes('/login'), {timeout: 120000}), p.click('button[type=submit]')])
+  const k = await c.cookies(); await c.close(); return k
+}
+
+async function run(browser, cookies, {name, club, lose}) {
+  // (one drawn pixel per point: what is handed over is the same, and software draws it in a third of the time)
+  const c = await browser.newContext({...devices['iPhone 14'], deviceScaleFactor: 1}), errors = []
+  await c.addCookies(cookies); await c.addInitScript(watch, lose)
+  const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message.slice(0, 200)))
+  let reached = true
+  try {
+    await p.goto(`${base}/qa/life-world?club=${club}&quality=high&start=play&clock=17:00`, {waitUntil: 'domcontentloaded', timeout: 240000})
+    await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: 420000, polling: 500})
+    // the street itself is drawn (a whole frame, not a portion of one), after the card was given back as well
+    await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), LIMITS.street, {timeout: 240000, polling: 500})
+    await p.waitForTimeout(12000)
+  } catch (e) { reached = false; errors.push(String(e.message).slice(0, 160)) }
+  const seen = await p.evaluate(() => ({frames: window.__frames, lost: window.__lost ?? null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
+  await p.screenshot({path: path.join(out, `${name}.png`), timeout: 90000}).catch(() => undefined); await c.close()
+  const r = {...seen, reached, errors, wasLost: !!lose}, bad = judge(r), top = k => Math.max(0, ...seen.frames.map(f => f[k]))
+  writeFileSync(path.join(out, `${name}.json`), JSON.stringify(r))
+  console.log(`${bad.length ? 'REFUSED' : 'ok     '} ${name}: most in one frame ${top('programs')} programs, ${(top('shapes') / 1e6).toFixed(1)} MB shapes, ${(top('pictures') / 1e6).toFixed(1)} MB pictures; card holds ${seen.held ?? '?'} MB`)
+  for (const b of bad) console.log(`        ${b}`)
+  return bad.length
+}
+
+let browser, bad = 0
+try {
+  browser = await chromium.launch({executablePath: process.env.GATE_CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
+  const cookies = await login(browser), only = process.env.GATE_ONLY
+  for (const x of [{name: 'hapoel-opens', club: 'hapoel-tel-aviv'}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'panathinaikos-opens', club: 'panathinaikos'}]) if (!only || x.name.includes(only)) bad += await run(browser, cookies, x)
+} finally { await browser?.close(); server?.kill() }
+if (bad) { console.log('\nThis update would strain a phone. It does not go up until the numbers are back under the limit (docs/rules/life-card-in-portions.md).'); process.exit(1) }

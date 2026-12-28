@@ -21,11 +21,11 @@ describe('how large a picture may be on a phone', () => {
   })
   it('a person dressed in the middle of the street is cut before the frame that draws him, and an emptied card forgets what it held', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(s).toMatch(/cutPeople\(\)\s+\{ const a = performance\.now\(\); composer\.render\(\)/); expect(s).toMatch(/uploaded = new WeakSet\(\); cold\?\.reset\(\); stream\.reset\(\)/)
+    expect(s).toMatch(/cutPeople\(\)\s+(?:\/\/[^\n]+\s+|if \(picCap[^\n]+\s+else \{ laidAt[^\n]+\s+)*\{ const a = performance\.now\(\); composer\.render\(\)/); expect(s).toMatch(/uploaded = new WeakSet\(\); cold\?\.reset\(\); stream\.reset\(\); lay\.reset\(\)/)
   })
   it('a card given back after it was taken gets what is in reach, a few a frame, before the street is drawn', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(s).toMatch(/const again = \(\) => \{[^\n]+forgetCard\(\);[^\n]+resting = true; void comeBack\(\+\+restRun\) \}/); expect(s).toMatch(/cold\?\.look\(performance\.now\(\) \/ 1000\)\n[^\n]+\n\s+for \(let more = true/)
+    expect(s).toMatch(/const again = \(\) => \{[^\n]+forgetCard\(\);[^\n]+resting = true; void comeBack\(\+\+restRun\)\.finally\(done\) \}/); expect(s).toMatch(/cold\?\.look\(performance\.now\(\) \/ 1000\)\n[^\n]+\n\s+for \(let more = true/)
     expect(s).not.toMatch(/for \(const t of streetPictures\(\)\) upload\(t\)/)
   })
   it('the street gives the card back while a film plays over it, and draws nothing until its pictures are up again', () => {
