@@ -1,22 +1,22 @@
 {
  "before": {
   "object": 13,
-  "act": 340,
+  "act": 341,
   "model": 250,
-  "nothing": 1913
+  "nothing": 1919
  },
  "now": {
-  "object": 2032,
+  "object": 2036,
   "act": 35,
   "model": 119,
-  "nothing": 330
+  "nothing": 333
  },
  "open": {
   "radio": 13,
   "scarf": 16,
   "photo": 16,
   "ticket": 14,
-  "coat": 19,
+  "coat": 20,
   "shirt": 8,
   "ball": 10,
   "box": 11,
@@ -54,9 +54,9 @@
   "badge": 3,
   "book": 1,
   "money": 4,
+  "cap": 7,
   "sheet": 2,
   "plate": 2,
-  "cap": 5,
   "letter": 3,
   "sign": 1,
   "postcard": 1,

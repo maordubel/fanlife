@@ -1,6 +1,6 @@
 # What the games remember and nobody asks about
 
-Written by `node --import tsx scripts/life/story/flags-unread.ts`. 118 of 163 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
+Written by `node --import tsx scripts/life/story/flags-unread.ts`. 119 of 165 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
 
 | Game file | Keys |
 |---|---|
@@ -24,6 +24,7 @@ Written by `node --import tsx scripts/life/story/flags-unread.ts`. 118 of 163 ke
 | `kick.ts` | `script:KID:street-goals` |
 | `last.ts` | `script:FOUND:asked-wrong` |
 | `level.ts` | `script:eye-level:found` · `script:eye-level:hug` · `script:eye-level:calls` · `script:eye-level:shoe` · `script:eye-level:whistled` |
+| `lift.ts` | `act:lift:how` |
 | `march.ts` | `act:march-walk:street` |
 | `mark.ts` | `act:mark:won` · `act:mark:corner` |
 | `mosaic.ts` | `act:tifo-mosaic:pattern` |

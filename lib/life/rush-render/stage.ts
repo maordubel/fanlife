@@ -138,6 +138,7 @@ import {homePortal, rootFar} from './look/phoneCull'
 import {createLightKeeper} from './lightKeeper'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 import {chalkMaterial, chalkRing} from './look/guide'
+import {ballOf, ballsFor} from './look/balls'
 
 export type Quality = 'high' | 'lite'
 export type HoodInk = {marks: readonly InkMark[]; facts: InkFacts}
@@ -602,7 +603,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         const bodyG = keep(new THREE.CapsuleGeometry(0.32, 1.0, 3, 8)), headG = keep(new THREE.SphereGeometry(0.2, 8, 6))
         const bodies = new THREE.InstancedMesh(bodyG, keep(std('#ffffff', {roughness: 0.8})), 22), heads = new THREE.InstancedMesh(headG, keep(std('#d9a47a', {roughness: 0.8})), 22)
         for (let i = 0; i < 22; i++) bodies.setColorAt(i, C(i < 11 ? (i === 0 ? '#3a8f5a' : ours) : (i === 11 ? '#5b6472' : theirs)))
-        const ballM = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.22, 1)), keep(std('#f4f2ec', {roughness: 0.5})))
+        const ballM = ballsFor(keep, lite).mesh(ballOf(level.hood?.year ?? null, 'pitch', 'match')); ballM.scale.setScalar(2); ballM.castShadow = false
         // the men themselves (look/pitchBodies.ts): these shapes stand until they arrive
         const squad = pitchBodies(matchField, {ours, theirs, keeper: ['#3a8f5a', '#5b6472'], arrived: () => {}}); keep(squad)
         const mid = {x: (inside.pitch.x0 + inside.pitch.x1) / 2, z: (inside.pitch.z0 + inside.pitch.z1) / 2}
@@ -1206,7 +1207,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     shopping = createShopScene({scene, plans: level.hood.shops, lite, keep, colours: () => ({p: ok(skin.p, '#8a8f99'), s: ok(skin.s, '#f3efe6'), wood: '#8a5a3a', tag: '#f3efe6', ink: '#1d1c1f', real: '#14161a'})}) } catch (e) { builtFail('shopping', e) } }
   // the rest of the neighbourhood (look/venue.ts): every place of the bible's atlas, walked into
   const venueDress: Partial<Record<VenueId, VenueDress>> = {}
-  for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`), club: level.hood?.city?.district.club}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
+  for (const [id, vp] of Object.entries(level.hood?.venues ?? {}) as [VenueId, NonNullable<NonNullable<typeof level.hood>['venues']>[VenueId]][]) { if (!vp) continue; try { venueDress[id] = dressVenue({year: level.hood?.year ?? null, scene, plan: vp, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), sign: hoodWord(`hood.place.${id}`), club: level.hood?.city?.district.club}) } catch (e) { builtFail('venue:' + id, e) /* a place that cannot be built leaves its lot to the street */ } }
   // the court beside the second side street (look/court.ts); a court that cannot be built leaves the old painted rectangle
   const kerbs = [...((scene.userData.kerbCars ?? []) as {x: number; z: number; ry: number}[])]
   if (level.hood?.court) { try { kerbs.push(...dressCourt({scene, plan: level.hood.court, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 5190337), town: !!level.hood.city, planted: districtDress?.courtTrees === true, year: level.hood.year ?? 2000, ink: spec.skin === 'hapoel-tel-aviv' ? null : skin.p, alive: () => !gone}).parked) } catch (e) { builtFail('pitch', e) } }
@@ -2299,7 +2300,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // the shirt is on him once it is his — in its own film, from the cut after he has held it up
     if (doorScarf) doorScarf.visible = view.hood?.doorScarf !== false
     { const cb = view.hood?.courtBall ?? null
-      if (cb && !courtBall) { courtBall = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std('#f1eee6', {roughness: 0.55}))); courtBall.castShadow = true; scene.add(courtBall) }
+      if (cb && !courtBall) { courtBall = ballsFor(keep, lite).mesh(ballOf(streetYear(), 'street', 'threshold')); scene.add(courtBall) }
       if (courtBall) { courtBall.visible = !!cb; if (cb) { courtBall.position.set(cb.x, cb.y - 0.06, cb.z); courtBall.rotation.x += 0.2 } } }
     { wearHim(view.hood, !!af?.plain, film?.id === 'first-shirt' && film.shot < 2)
       const pr = film?.prop ?? null, src = view.hood?.kit ?? null
@@ -2348,7 +2349,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
-      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', onSet = arena.floor(af) !== null, put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); /* whoever the act puts on a step of his own stands on it, never on the hero's floor (25.12.2026: they waited for the ball down behind the wall) */ fig.userData.seatY = seats || (lifted && a.y > 0.25) || (onSet && Math.abs(a.y - wa.hero.y) > 0.1) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
+      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', /* thrown in the air, and people on the steps below him (acts/lift.ts) */ flies = af.scene.k === 'lift', onSet = arena.floor(af) !== null, put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); /* whoever the act puts on a step of his own stands on it, never on the hero's floor (25.12.2026: they waited for the ball down behind the wall) */ fig.userData.seatY = seats || (lifted && a.y > 0.25) || flies || (onSet && Math.abs(a.y - wa.hero.y) > 0.1) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
       // he is nobody's: the scarf is off his neck too (it is seen once, in the film, with his hand over it, and then it is inside)
       if (af.plain && !((af.act as string) === 'through-crowd' && af.filmT !== undefined && af.filmT < 2.9)) (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
@@ -2384,7 +2385,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       for (const g of watchers) g.visible = false
       rowFans.forEach(g => { g.visible = false })
       // a hand on him is on his shoulder, on a boy and on a man (project.ts → onShoulder); not when somebody rides on him, and not while he sits or kneels
-      { const h = wa.hero, q = h.pose, tall = heroBody(heroAgeNow()).height; if (!lifted && !q.sit && !q.knees && !((q.crouch ?? 0) > 0.2)) for (const c of wa.cast) { const r = c.pose; if (r.reach) r.reach = onShoulder(r.reach, h, tall, c); if (r.reachL) r.reachL = onShoulder(r.reachL, h, tall, c) } }
+      { const h = wa.hero, q = h.pose, tall = heroBody(heroAgeNow()).height; if (!lifted && !flies && !q.sit && !q.knees && !((q.crouch ?? 0) > 0.2)) for (const c of wa.cast) { const r = c.pose; if (r.reach) r.reach = onShoulder(r.reach, h, tall, c); if (r.reachL) r.reachL = onShoulder(r.reachL, h, tall, c) } }
       for (const c of wa.cast) { const f = c.who.startsWith('row:') ? rowFan(c.who) : named.get(c.who); if (f) { f.visible = true; /* whoever has a name wears his own clothes at every distance: his mate rode ten metres off in another shirt (26.12.2026) */ if (!f.userData.whole && !c.who.includes(':')) { f.userData.whole = true; ownClothes.add(f) } put(f, c); if (rowFans.has(c.who)) { standers.delete(f); f.position.y = c.y } } }
       for (const [id, f] of named) if (f !== hero && f.visible && staged?.(f.position.x, f.position.z) && !wa.cast.some(c => c.who === id || named.get(c.who) === f)) { f.visible = false; aside.set(id, f) }
       // the place first, then the people: while a table or a wall of it is still being compiled off the camera nobody stands

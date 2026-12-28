@@ -39,7 +39,7 @@ export const MODULE_WORDS: Record<string, string> = {
     a: {arms: 'Arms up, with Dad', steady: 'Hold steady and watch', crowd: 'Turn and look at the crowd'},
     c: '“Did you see it? Did you really see it?”', cc: {'did-you': 'Tell him exactly what you saw', quiet: 'Keep it to yourself for now'},
     after: 'A moment that is only yours: where you stood when it went in.',
-    s: {arms: '“Did you see it? Tell me you saw it!”', crowd: '“Look at them. Look at all of them.”'}}),
+    s: {arms: '“When it goes in, hold on to me!”', crowd: '“Look at them. Look at all of them.”'}}),
   ...ch('md16-whistle', {title: 'Final whistle', offer: '“That’s it. Finished. I never leave straight away. You?”', again: 'The end of it.', done: 'It ended, and you heard it end.',
     a: {clap: 'Stay and clap them off', together: 'Leave together with Dad', quiet: 'Sit quietly with {mate}'},
     c: '“Same place next time?”', cc: {'same-place': 'Same place', see: 'We will see'},
