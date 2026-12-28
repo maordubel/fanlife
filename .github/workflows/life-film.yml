@@ -14,7 +14,7 @@ concurrency: {group: 'life-film-${{ github.sha }}'}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {jobs: '${{ steps.p.outputs.jobs }}', air: '${{ steps.p.outputs.air }}', town: '${{ steps.p.outputs.town }}'}
+    outputs: {jobs: '${{ steps.p.outputs.jobs }}', air: '${{ steps.p.outputs.air }}', town: '${{ steps.p.outputs.town }}', people: '${{ steps.p.outputs.people }}'}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -23,7 +23,10 @@ jobs:
           echo "jobs=$(node scripts/life/film/plan.mjs ground)" >> "$GITHUB_OUTPUT"
           echo "air=$(node scripts/life/film/plan.mjs air)" >> "$GITHUB_OUTPUT"
           echo "town=$(node scripts/life/film/plan.mjs town)" >> "$GITHUB_OUTPUT"
-  people:
+          echo "people=$(node scripts/life/film/plan.mjs people)" >> "$GITHUB_OUTPUT"
+  people: # "people": <run id> in the plan takes the people of an earlier run
+    needs: plan
+    if: needs.plan.outputs.people == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -57,10 +60,10 @@ jobs:
         with: {name: town, path: /tmp/town, retention-days: 3}
   render:
     needs: [plan, people]
-    if: needs.plan.outputs.jobs != '[]'
+    if: always() && needs.plan.result == 'success' && needs.people.result != 'failure' && needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: {fail-fast: false, max-parallel: 11, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
+    strategy: {fail-fast: false, max-parallel: 16, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
     steps: &shoot
       - uses: actions/checkout@v4
         with: {persist-credentials: false, sparse-checkout: scripts/life/film}
@@ -68,7 +71,7 @@ jobs:
         with: {python-version: '3.13'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libxrender1 && pip install -q bpy==5.3.1 numpy
       - uses: actions/download-artifact@v4
-        with: {name: people, path: /tmp/film}
+        with: {name: people, path: /tmp/film, run-id: '${{ needs.plan.outputs.people || github.run_id }}', github-token: '${{ github.token }}'}
       - uses: actions/download-artifact@v4
         if: matrix.job.town
         with: {name: town, path: /tmp/film, run-id: '${{ needs.plan.outputs.town || github.run_id }}', github-token: '${{ github.token }}'}
@@ -78,7 +81,7 @@ jobs:
         with: {name: 'film-${{ matrix.job.shot }}-${{ matrix.job.from }}', path: /tmp/out, retention-days: 3, compression-level: 0}
   air:
     needs: [plan, people, town]
-    if: always() && needs.people.result == 'success' && needs.town.result != 'failure' && needs.plan.outputs.air != '[]'
+    if: always() && needs.people.result != 'failure' && needs.town.result != 'failure' && needs.plan.outputs.air != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy: {fail-fast: false, max-parallel: 6, matrix: {job: '${{ fromJSON(needs.plan.outputs.air) }}'}}

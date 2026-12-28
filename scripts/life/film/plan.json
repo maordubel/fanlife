@@ -1,28 +1,6 @@
-{"town": 52256071927, "shots": [
-  {"shot": "s2026", "from": 18, "to": 51, "parts": 2, "samples": 12},
-  {"shot": "h2010", "from": 22, "to": 55, "parts": 2, "samples": 12},
-  {"shot": "h1994", "from": 26, "to": 59, "parts": 2, "samples": 12},
-  {"shot": "h2026", "from": 40, "to": 88, "parts": 3, "samples": 12},
-  {"shot": "hall", "from": 20, "to": 50, "parts": 3, "samples": 12},
-  {"shot": "hall", "from": 88, "to": 130, "parts": 4, "samples": 12},
-  {"shot": "airold", "from": 45, "to": 60, "parts": 2, "samples": 20},
-  {"shot": "airnew", "from": 44, "to": 80, "parts": 4, "samples": 20},
-  {"shot": "h1994", "from": 0, "to": 26, "parts": 2, "samples": 12},
-  {"shot": "h1994", "from": 59, "to": 111, "parts": 3, "samples": 12},
-  {"shot": "h2010", "from": 0, "to": 22, "parts": 1, "samples": 12},
-  {"shot": "h2010", "from": 55, "to": 141, "parts": 5, "samples": 12},
-  {"shot": "s2026", "from": 0, "to": 18, "parts": 1, "samples": 12},
-  {"shot": "s2026", "from": 51, "to": 81, "parts": 2, "samples": 12},
-  {"shot": "h2026", "from": 0, "to": 40, "parts": 2, "samples": 12},
-  {"shot": "h2026", "from": 88, "to": 126, "parts": 2, "samples": 12},
-  {"shot": "hall", "from": 0, "to": 20, "parts": 2, "samples": 12},
-  {"shot": "hall", "from": 50, "to": 88, "parts": 3, "samples": 12},
-  {"shot": "hall", "from": 130, "to": 195, "parts": 5, "samples": 12},
-  {"shot": "airold", "from": 25, "to": 30, "parts": 1, "samples": 20},
-  {"shot": "airold", "from": 74, "to": 90, "parts": 2, "samples": 20},
-  {"shot": "airtlv", "from": 21, "to": 30, "parts": 1, "samples": 20},
-  {"shot": "airtlv", "from": 46, "to": 60, "parts": 2, "samples": 20},
-  {"shot": "airnew", "from": 0, "to": 44, "parts": 4, "samples": 16},
-  {"shot": "airnew", "from": 80, "to": 90, "parts": 1, "samples": 16},
-  {"shot": "airend", "from": 0, "to": 135, "parts": 14, "samples": 16}
+{"people": 52265610129, "shots": [
+  {"shot": "hall", "from": 50, "to": 88, "parts": 7, "samples": 12},
+  {"shot": "h2026", "from": 0, "to": 40, "parts": 5, "samples": 12},
+  {"shot": "h2026", "from": 88, "to": 126, "parts": 5, "samples": 12},
+  {"shot": "hall", "from": 0, "to": 20, "parts": 3, "samples": 12}
 ]}
