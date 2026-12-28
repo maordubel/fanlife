@@ -7,17 +7,18 @@
 import type {Film, FilmActor, FilmCam, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, flow, mix, tallOf} from './triumph'
 
-export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace'
+export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace' | 'turn-note' | 'turn-stare' | 'turn-small' | 'turn-two' | 'turn-window' | 'turn-stub'
 /** the turn of a mission, and the picture it happens in */
 export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 'turn-ball', 'first-noise': 'turn-jam', 'six-short': 'turn-count', 'm02-left-foot': 'turn-left',
-  'half-a-loaf': 'turn-loaf', 'm01-frequency': 'turn-news', 'f01-drawer': 'turn-drawer', 'm06-double-knot': 'turn-lace'}
-export const TURN_FILM_IDS: readonly TurnFilmId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace']
+  'half-a-loaf': 'turn-loaf', 'm01-frequency': 'turn-news', 'f01-drawer': 'turn-drawer', 'm06-double-knot': 'turn-lace',
+  'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub'}
+export const TURN_FILM_IDS: readonly TurnFilmId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub']
 /** how far ahead of him each one needs ground, metres */
-export const TURN_ROOM: Readonly<Record<TurnFilmId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6}
+export const TURN_ROOM: Readonly<Record<TurnFilmId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 1.6, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2}
 /** what happens between him and Mum or Dad happens in the flat; the rest is the street's, and nobody of the street stands in his room */
 export const TURN_HOME: readonly TurnFilmId[] = ['turn-loaf', 'turn-news', 'turn-drawer']
 /** those that need no more than a room: the lens is near, and he is alone or with one of his own */
-const NEAR: readonly TurnFilmId[] = ['turn-count', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace']
+const NEAR: readonly TurnFilmId[] = ['turn-stub', 'turn-count', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace']
 
 const NOBODY = (g: Geo): FilmActor => ({...g.K, face: 0, pose: {}})
 /** his own left, when he faces `f` */
@@ -25,6 +26,8 @@ const leftOf = (f: V): V => ({x: f.z, z: -f.x})
 const back = (d: V): V => ({x: -d.x, z: -d.z})
 /** over his shoulder: `b` behind him, `s` to the lens's side, `y` up as a part of his height, on a point `at` */
 const over = (g: Geo, b: number, s: number, y: number, at: V, ly: number, fov: number): FilmCam => { const p = add(add(g.H, g.d, -b), g.a, s); return {x: p.x, y: y * tallOf(g), z: p.z, lx: at.x, ly, lz: at.z, fov} }
+/** the short way round from one bearing to another */
+const turnTo = (from: number, to: number): number => Math.atan2(Math.sin(to - from), Math.cos(to - from))
 /** a ball kicked along: it runs a little ahead and waits for the next touch */
 const BALL_R = 0.11
 
@@ -122,9 +125,73 @@ const LACE: readonly Shot[] = [
   {dur: 2.7, glide: true, caption: 'sp.knot.turn.2', at: (k, g) => ({cam: over(g, mix(1.3, 0.85, ease(k)), mix(0.72, 0.6, ease(k)), 0.98, add(g.H, g.d, 1.4), g.tall ? 0.14 : 0.36, g.tall ? 52 : 38), hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'neutral', bend: 0.1, look: at3(add(g.H, g.d, 1.4), 0.6)}}, other: NOBODY(g), more: [lace(g, k, ease((k - 0.25) / 0.2))]})},
 ]
 
+/* ── one of the big lot, a folded note, and no questions ── */
+const handing = (g: Geo, d: number, out: number): FilmActor => { const p = add(g.H, g.d, d), f = back(g.d), r = {x: -f.z, z: f.x}, h = add(add(p, f, mix(0.16, 0.42, out)), r, 0.1)
+  return {...p, face: Math.atan2(f.x, f.z), pose: {mood: 'neutral', look: at3(g.H, 0.92 * tallOf(g)), handR: at3(h, mix(0.86, 1.02, out)), grip: 0.7}} }
+const NOTE: readonly Shot[] = [
+  {dur: 2.5, glide: true, caption: 'sp.note.turn.1', at: (k, g) => { const d = mix(2.5, 1.05, ease(k / 0.6)), going = k < 0.58, o = handing(g, d, ease((k - 0.55) / 0.3))
+    return {thing: {id: 'note', up: 0, of: 'other'}, cam: over(g, mix(1.4, 1.15, ease(k)), 0.45, 1.08, add(g.H, g.d, 1.1), 1.08, g.tall ? 56 : 42), hero: {...g.H, face: faceTo(g.H, o), pose: {mood: 'surprised', look: at3(o, k > 0.7 ? 1.0 : 1.45)}}, other: {...o, pose: {...o.pose, speed: going ? 1.5 : 0}}} }},
+  {dur: 2.7, glide: true, caption: 'sp.note.turn.2', at: (k, g) => { const o = handing(g, 1.05, 1)
+    return {thing: {id: 'note', up: 0, of: 'other'}, cam: over(g, mix(1.15, 0.75, ease(k)), mix(0.45, 0.4, ease(k)), 1.06, add(g.H, g.d, 1.05), mix(1.08, 1.16, ease(k)), g.tall ? 52 : 38), hero: {...g.H, face: faceTo(g.H, o), pose: {mood: 'worried', look: at3(o, k < 0.4 ? 1.0 : 1.45)}}, other: {...o, pose: {...o.pose, bend: 0.12 * ease(k * 2), speak: k < 0.7 ? 0.5 : 0}}} }},
+]
+
+/* ── a boy from the other lot looks him over ── */
+const STARE: readonly Shot[] = [
+  {dur: 2.5, glide: true, caption: 'sp.stare.turn.1', at: (k, g) => { const p = add(g.H, g.d, mix(1.6, 1.15, ease(k))), T = tallOf(g)
+    return {cam: over(g, 1.2, 0.5, 1.04, add(g.H, g.d, 1.2), 0.86 * T, g.tall ? 56 : 42), hero: {...g.H, face: faceTo(g.H, p), pose: {mood: 'neutral', look: at3(p, 0.92 * T)}}, other: NOBODY(g),
+      more: [{who: 'boy:1', ...p, face: faceTo(p, g.H), pose: {speed: k < 0.9 ? 0.4 : 0, mood: 'neutral', look: at3(g.H, mix(0.1, 0.35, ease(k)) * T)}}]} }},
+  {dur: 2.7, glide: true, caption: 'sp.stare.turn.2', at: (k, g) => { const p = add(g.H, g.d, 1.15), T = tallOf(g), e = ease(k / 0.55)
+    return {cam: over(g, mix(1.2, 0.8, ease(k)), mix(0.5, 0.42, ease(k)), 1.02, p, mix(0.86, 0.92, ease(k)) * T, g.tall ? 50 : 36), hero: {...g.H, face: faceTo(g.H, p), pose: {mood: 'worried', look: at3(p, 0.92 * T)}}, other: NOBODY(g),
+      more: [{who: 'boy:1', ...p, face: faceTo(p, g.H), pose: {mood: e > 0.8 ? 'smile' : 'neutral', bend: 0.1 * e, look: at3(g.H, mix(0.35, 0.92, e) * T), speak: k > 0.75 ? 0.4 : 0}}]} }},
+]
+
+/* ── the noise gets big, and the little one stops ── */
+/** the small one beside him: hands over his ears as it comes (0 … 1) */
+const smallOne = (g: Geo, d: number, s: number, ears: number): FilmActor & {who: string} => { const p = add(add(g.H, g.a, s), g.d, d), f = g.d, r = {x: -f.z, z: f.x}, y = 1.0
+  return {who: 'kid', ...p, face: Math.atan2(f.x, f.z), pose: {mood: ears > 0.3 ? 'worried' : 'surprised', ...(ears > 0.05 ? {handR: at3(add(p, r, 0.13), mix(0.6, y, ears)), handL: at3(add(p, r, -0.13), mix(0.6, y, ears)), grip: 0.2} : {}), look: ears > 0.6 ? at3(g.H, 0.9 * tallOf(g)) : at3(add(p, f, 6), 2.4)}} }
+const SMALL: readonly Shot[] = [
+  {dur: 2.5, glide: true, cue: 'swell', roar: 0.9, flood: k => ease(k / 0.5), caption: 'sp.small.turn.1', at: (k, g) => { const far = add(g.H, g.d, 9)
+    return {cam: over(g, 1.7, -0.3, 1.05, far, mix(1.5, 2.7, ease(k)), g.tall ? 60 : 44), hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', joy: 0.6, lookDown: -0.3 * ease(k * 2)}}, other: NOBODY(g), more: [smallOne(g, 0, -0.62, ease((k - 0.6) / 0.3))]} }},
+  {dur: 2.8, glide: true, roar: 0.9, caption: 'sp.small.turn.2', at: (k, g) => { const kid = smallOne(g, 0, -0.62, 1), e = ease(k / 0.6), c = add(g.H, g.a, -0.34), p = add(add(c, g.d, mix(1.9, 1.7, e)), g.a, 0.35)
+    return {cam: {x: p.x, y: 0.98, z: p.z, lx: c.x, ly: 0.92, lz: c.z, fov: g.tall ? 46 : 34}, hero: {...g.H, face: mix(Math.atan2(g.d.x, g.d.z), Math.atan2(g.d.x, g.d.z) + turnTo(Math.atan2(g.d.x, g.d.z), faceTo(g.H, kid)), 0.7 * e), pose: {mood: 'warm', look: at3(kid, 0.95)}}, other: NOBODY(g), more: [kid]} }},
+]
+
+/* ── two boys run up: one says yes, one says not yet; behind them the street has decided ── */
+const COURIER = 3.4
+const runner = (g: Geo, i: 1 | 2, k: number, talk: boolean): FilmActor & {who: string} => { const side = i === 1 ? -0.62 : 0.62, p = add(add(g.H, g.d, mix(COURIER, 1.35, ease(k))), g.a, side * mix(2.0, 1, ease(k)))
+  return {who: `boy:${i}`, ...p, face: faceTo(p, g.H), pose: {speed: k > 0.02 && k < 0.96 ? 3.2 : 0, panting: k >= 0.96, mood: i === 1 ? 'laugh' : 'worried', speak: talk ? 0.6 : 0, look: k > 0.6 ? at3(g.H, 0.9 * tallOf(g)) : null}} }
+/** the people behind: arms up, and it is not even sure yet */
+const early = (g: Geo): (FilmActor & {who: string})[] => [0, 1, 2].map(i => { const p = add(add(g.H, g.d, 2.7 + 0.35 * (i % 2)), g.a, (i - 1) * 0.85); return {who: `pal:${i}`, ...p, face: faceTo(p, g.H) + (i - 1) * 0.4, pose: {mood: 'laugh' as const, joy: 1, celebrate: true}} })
+const TWO: readonly Shot[] = [
+  {dur: 2.2, glide: true, caption: 'sp.two.turn.1', at: (k, g) => ({cam: over(g, 1.35, 0.2, 1.12, add(add(g.H, g.d, 1.6), g.a, -0.25), 0.95, g.tall ? 60 : 44), hero: {...g.H, face: faceTo(g.H, runner(g, 1, k / 0.6, false)), pose: {mood: 'surprised', joy: 0.6}}, other: NOBODY(g), more: [runner(g, 1, k / 0.6, k > 0.6), runner(g, 2, 0, false), ...early(g)]})},
+  {dur: 2.2, glide: true, caption: 'sp.two.turn.2', at: (k, g) => ({cam: over(g, 1.35, 0.2, 1.12, add(add(g.H, g.d, 1.6), g.a, mix(-0.25, 0.25, ease(k * 1.6))), 0.95, g.tall ? 60 : 44), hero: {...g.H, face: mix(faceTo(g.H, runner(g, 1, 1, false)), faceTo(g.H, runner(g, 1, 1, false)) + turnTo(faceTo(g.H, runner(g, 1, 1, false)), faceTo(g.H, runner(g, 2, 1, false))), ease(k * 1.6)), pose: {mood: 'worried'}}, other: NOBODY(g), more: [runner(g, 1, 1, false), runner(g, 2, k / 0.55, k > 0.55), ...early(g)]})},
+  {dur: 2.4, glide: true, cue: 'swell', caption: 'sp.two.turn.3', at: (k, g) => ({cam: over(g, mix(1.35, 1.5, ease(k)), 0.2, mix(1.12, 1.3, ease(k)), add(g.H, g.d, 2.6), 1.1, g.tall ? 60 : 44), hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'worried', look: at3(add(g.H, g.d, 2.7), 1.3)}}, other: NOBODY(g), more: [runner(g, 1, 1, false), runner(g, 2, 1, false), ...early(g)]})},
+]
+
+/* ── the friend's kick, a pane somewhere past the lens, and an empty street ── */
+const WINDOW: readonly Shot[] = [
+  {dur: 2.4, glide: true, marks: [{at: 0.55, cue: 'clang'}], caption: 'sp.window.turn.1', at: (k, g) => { const p = add(add(g.H, g.d, 1.2), g.a, 0.1), f = back(g.a), t = k * 2.4, off = Math.max(0, t - 0.25), lay = add(p, f, 0.36), fly = add(lay, f, 6 * off), c = add(g.H, g.d, 0.6), q = add(add(c, g.a, 2.7), g.d, -0.5)
+    // (it goes away from the lens, over the wall: what it hits is heard, not seen)
+    return {thing: {id: 'ball', up: 0, at: at3(fly, 0.11 + 5.2 * off)}, cam: {x: q.x, y: 1.05, z: q.z, lx: c.x, ly: mix(0.8, 0.95, ease(k)), lz: c.z, fov: g.tall ? 56 : 40}, hero: {...g.H, face: Math.atan2(f.x, f.z), pose: {mood: t < 0.5 ? 'neutral' : 'surprised', look: at3(add(g.H, f, 6), 3)}}, other: NOBODY(g),
+      more: [{who: 'pal:0', ...p, face: Math.atan2(f.x, f.z), pose: {mood: t < 0.5 ? 'smile' : 'surprised', bend: 0.18 * Math.max(0, 1 - t), look: at3(add(p, f, 6), 3)}}]} }},
+  {dur: 2.8, glide: true, caption: 'sp.window.turn.2', at: (k, g) => { const p = add(add(g.H, g.d, 1.2), g.a, 0.1), f = back(g.a), c = add(g.H, g.d, 0.6), q = add(add(c, g.a, mix(2.7, 2.3, ease(k))), g.d, mix(-0.5, 0, ease(k))), sweep = Math.sin(k * 5.2) * 1.1, a0 = Math.atan2(f.x, f.z), toMe = ease((k - 0.62) / 0.25)
+    return {cam: {x: q.x, y: 1.05, z: q.z, lx: c.x, ly: 0.95, lz: c.z, fov: g.tall ? 56 : 40}, hero: {...g.H, face: a0 - 0.8 * sweep * (1 - toMe) + turnTo(a0, faceTo(g.H, p)) * toMe, pose: {mood: 'worried'}}, other: NOBODY(g), more: [{who: 'pal:0', ...p, face: a0 + sweep * (1 - toMe) + turnTo(a0, faceTo(p, g.H)) * toMe, pose: {mood: 'worried'}}]} }},
+]
+
+/* ── Dad, and between his fingers half a ticket of tonight ── */
+const stubOut = (g: Geo, up: number): FilmActor => { const p = add(g.H, g.d, 1.05), f = back(g.d), r = {x: -f.z, z: f.x}, h = add(add(p, f, mix(0.12, 0.36, up)), r, mix(0.2, 0.06, up))
+  return {...p, face: Math.atan2(f.x, f.z), pose: {mood: 'neutral', look: up > 0.5 ? at3(h, mix(0.9, 1.1, up)) : at3(g.H, 0.95 * tallOf(g)), handR: at3(h, mix(0.85, 1.12, up)), grip: 0.8}} }
+const STUB: readonly Shot[] = [
+  {dur: 2.5, glide: true, caption: 'sp.stub.turn.1', at: (k, g) => { const c = add(g.H, g.d, 0.55), p = add(add(c, g.a, 1.4), g.d, -1.5)
+    return {thing: {id: 'stub', up: 0, of: 'other'}, cam: {x: p.x, y: 1.25, z: p.z, lx: c.x, ly: 1.05, lz: c.z, fov: g.tall ? 60 : 44}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'worried', look: at3(add(g.H, g.d, 1.05), 1.6)}}, other: stubOut(g, 0)} }},
+  {dur: 2.7, glide: true, cue: 'click', caption: 'sp.stub.turn.2', at: (k, g) => { const c = add(g.H, g.d, 0.55), p = add(add(c, g.a, mix(1.4, 1.15, ease(k))), g.d, mix(-1.5, -1.3, ease(k))), e = ease(k / 0.4)
+    return {thing: {id: 'stub', up: 0, of: 'other'}, cam: {x: p.x, y: 1.25, z: p.z, lx: c.x, ly: 1.08, lz: c.z, fov: g.tall ? 56 : 40}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', look: at3(add(g.H, g.d, 0.7), 1.1)}}, other: {...stubOut(g, e), pose: {...stubOut(g, e).pose, ...(k > 0.6 ? {look: at3(g.H, 0.95 * tallOf(g))} : {})}}} }},
+]
+
 export const TURN_SHOTS: Readonly<Record<TurnFilmId, Film>> = {
   'turn-ball': {with: 'big', after: null, shots: flow(TAKEN)}, 'turn-jam': {with: null, after: null, shots: flow(CROSSING)}, 'turn-count': {with: null, after: null, shots: flow(COUNT)}, 'turn-left': {with: 'big', after: null, shots: flow(LEFT)},
   'turn-loaf': {with: null, after: null, shots: flow(LOAF)}, 'turn-news': {with: null, after: null, shots: flow(NEWS)}, 'turn-drawer': {with: 'dad', after: null, shots: flow(DRAWER)}, 'turn-lace': {with: null, after: null, shots: flow(LACE)},
+  'turn-note': {with: 'big', after: null, shots: flow(NOTE)}, 'turn-stare': {with: null, after: null, shots: flow(STARE)}, 'turn-small': {with: null, after: null, shots: flow(SMALL)}, 'turn-two': {with: null, after: null, shots: flow(TWO)}, 'turn-window': {with: null, after: null, shots: flow(WINDOW)}, 'turn-stub': {with: 'dad', after: null, shots: flow(STUB)},
 }
 
 /**
@@ -137,7 +204,7 @@ export function turnRoom(id: TurnFilmId, hero: V, heading: number, stands: (x: n
     const d = {x: Math.sin(heading + turn), z: Math.cos(heading + turn)}
     if (!all(hero, d, [0.6, need * 0.5, need])) continue
     for (const s of [1, -1]) { const a = {x: -d.z * s, z: d.x * s}, behind = add(hero, d, NEAR.includes(id) ? -1 : -1.75)
-      if (id === 'turn-count' ? all(hero, a, [0.8, 1.6, 2.2]) : id === 'turn-drawer' ? all(add(hero, d, -0.95), a, [0, 0.7, 1.4]) : id === 'turn-ball' ? all(add(hero, d, 0.5), a, [1, 2, 3.1]) && stands(add(behind, a, 0.42).x, add(behind, a, 0.42).z) : all(behind, a, [0, 0.4]) && (id !== 'turn-loaf' && id !== 'turn-news' || all(hero, a, [0.8, 1.5]))) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
+      if (id === 'turn-count' ? all(hero, a, [0.8, 1.6, 2.2]) : id === 'turn-window' ? all(add(hero, d, 0.6), a, [1, 2, 2.7]) : id === 'turn-drawer' || id === 'turn-stub' ? all(add(hero, d, -0.95), a, [0, 0.7, 1.4]) : id === 'turn-ball' ? all(add(hero, d, 0.5), a, [1, 2, 3.1]) && stands(add(behind, a, 0.42).x, add(behind, a, 0.42).z) : all(behind, a, [0, 0.4]) && (id !== 'turn-loaf' && id !== 'turn-news' || all(hero, a, [0.8, 1.5]))) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
   }
   return null
 }
