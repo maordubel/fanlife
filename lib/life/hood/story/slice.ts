@@ -67,7 +67,7 @@ export const comingSec = (s: Slice, t: number): number | null => {
 /** the second of the match clock he is at: `t0`/`base` his place and the second he reached it at, `came` when he was through the gate */
 export function sliceSec(p: {s: Slice; came: number | null; t0: number | null; base: number}, t: number): number | null {
   if (p.s.from === null) return null
-  const sec = p.t0 === null ? comingSec(p.s, p.came === null ? 0 : t - p.came)! : p.base + (t - p.t0)
+  const sec = p.t0 === null ? p.base > 0 ? p.base /* (he has been standing in it: next-up.ts) */ : comingSec(p.s, p.came === null ? 0 : t - p.came)! : p.base + (t - p.t0)
   return p.s.rest ? Math.min(sec, HALF + 1.5) : sec
 }
 /** how long this moment of his has lasted: from the second it is written for, so nothing is asked before it has happened */

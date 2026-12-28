@@ -1,0 +1,17 @@
+# LIFE: the match goes on
+
+Owner, 27.12.2026: "The whole experience of the match, the arrival, the stand, the result, what the result does, the talk with friends about the match, the effect of football is hardly felt in our story. And it is the most important thing."
+
+**What was wrong.** The small chapters of a matchday (kick-off, the goal, half-time, the last whistle, the way out) are minutes of one match. After each of them he was put back at his front door, and the next minute of the same match was offered to him in the street, a mile away.
+
+**The rule.**
+
+1. **One match is one stay.** When a small moment ends in the stand and the next one the story offers belongs to the same matchday and comes later in it, he stays where he stands. `story/next-up.ts → nextUp` decides; `HoodHost` keeps it in `upRef`.
+2. **The clock goes forward, never back.** The glass says how far the match has gone (the minute, half-time, after the whistle), never how it stands.
+3. **He sees before he hears.** The picture first, then the one who stands beside him speaks. What is said about a whistle is said after that whistle (`hearsFrom`).
+4. **No step is asked twice.** A step he has behind him (the gate) is behind him (`stepsBehind`). A step that is under the stand, such as the counter, is still walked.
+5. **Nothing lies over it.** While a moment of the match is on, the glass offers no other thing to do, no other person's errand and no name of a town.
+6. **The match ends once.** After the last whistle the way out is the way home. What belongs to another day is never said in the stand.
+7. **The same in every club.** The chain is data of the story (`SLICES`, the director), never of a club.
+
+Guard: `tests/life-match-goes-on.test.ts`.

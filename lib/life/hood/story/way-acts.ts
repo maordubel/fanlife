@@ -169,7 +169,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'the-promise': {'the-final': ['coin-count']},
   'the-promise-people': {ring: ['phone-call']},
   'md01-turnstile': {wait: ['dads-pace', 'concourse-walk', 'find-my-people'], help: ['pocket-check', 'find-my-people']},
-  'md02-green': {stop: ['four-sightlines'], friend: l(FIND, 'spot-the-shirt')},
+  'md02-green': {stop: ['concourse-walk', 'four-sightlines'] /* (he has stopped on the steps, and everybody behind him wants past) */, friend: l(FIND, 'spot-the-shirt')},
   // (watch the pitch: the end counts the kick-off in; hold steady: his scarf level while everybody jumps; the gap: he calls it on three; challenge/table.ts)
   'md05-kickoff': {dad: ['four-sightlines'] /* (a face between the heads; it was a photograph of four children) */, terrace: ['terrace-echo', 'encore-beat']},
   'md08-goal': {crowd: ['find-my-people', 'four-sightlines']},

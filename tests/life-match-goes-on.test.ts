@@ -1,9 +1,9 @@
 import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only', () => ({}))
 import {accept, endDay, missionById, resolve, stepsOf} from '@/lib/life/hood/story/director'
-import {nextUp, stepsBehind, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
+import {hearsFrom, nextUp, stepsBehind, upBreath, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
 import {sliceLine, sliceOf} from '@/lib/life/hood/story/job'
-import {SLICES} from '@/lib/life/hood/story/slice'
+import {SLICES, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
 import {focusOf, newPlay, startAt} from '@/lib/life/hood/story/play'
 import type {StoryState} from '@/lib/life/hood/story/types'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -43,6 +43,12 @@ describe('the next moment of a match', () => {
       if (n) { expect(n).toBe(1); expect(stepsOf(q, a.id).filter(x => !(x.do === 'talk' && x.say === said)).every(x => x.do === 'reach' && x.at === 'ground'), `${id}/${a.id}`).toBe(true) } }
     // the counter and the crush are under the stand: he walks down to them
     expect(stepsBehind(missionById('md11-halftime')!, 'buy')).toBe(0); expect(stepsBehind(missionById('md11-halftime')!, 'concourse')).toBe(0)
+  })
+  it('what is said about a whistle is said after it, and the clock never goes back when he says yes', () => {
+    for (const [id, kind] of [['md16-whistle', 'end'], ['md11-halftime', 'half']] as const) { const up: NextUp = {id, who: 'dad', at: 'rail'}, k = SLICES[id]!, from = hearsFrom(up)!, whistle = sliceMatch(k).events.find(e => e.kind === kind)!.t
+      expect(from).toBeLessThan(whistle); const said = sliceSec({s: k, came: 0, t0: 0, base: from}, upBreath(up))!
+      expect(said).toBeGreaterThan(whistle + 1); expect(sliceSec({s: k, came: 0, t0: null, base: said}, upBreath(up) + 4)).toBe(said) }
+    expect(hearsFrom({id: 'md08-goal', who: 'dad', at: 'rail'})).toBeNull()
   })
   it('the glass says how far the match has gone, never how it stands, in every language', () => {
     for (const id of [...Object.keys(SLICES).filter(x => !SLICES[x]!.kick), 'md18-way-out']) for (const at of ['rail', 'under', 'out'] as NextUp['at'][]) { const u = upSlate({id, who: 'dad', at})

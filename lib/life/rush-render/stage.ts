@@ -3005,7 +3005,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       // matters, round to the side so both of them are in the picture. The lens takes the side that has room (never a facade,
       // never the kiosk), eases in and out, and with reduced motion it cuts.
       const on = talkDir && talkFace && view.cam === 'chase' ? 1 : 0
-      talkK = reduced || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
+      // (up in the stand it is a cut: on the way round the whole end comes into the picture at once, and the street is laid in the middle of the move)
+      talkK = reduced || (on === 1 && (stood.get(hero)?.y ?? hero.position.y) > 0.5) || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
       if (on && talkFace) {
         // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
         const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '')

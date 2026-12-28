@@ -48,5 +48,14 @@ export function stepsBehind(m: Mission, way: string): number {
   return Math.max(1, left.length - 1)
 }
 
+/** what is said about the whistle is said after it: "that's it, it is over" waits for the end, "a quarter of an hour" for the break (the second of the match clock he hears first) */
+const HEARS: Readonly<Record<string, number>> = {'md16-whistle': MATCH_SECONDS, 'md11-halftime': MATCH_SECONDS / 2}
+/** he stands in it this long before that whistle goes, and as long as a breath after it (seconds) */
+const RUN_IN = 2.4
+/** where the match is as his card goes, when the next word waits for its whistle; null: it is on its way to his moment, as for one who comes up the stairs */
+export const hearsFrom = (up: NextUp): number | null => { const s = up.at === 'rail' ? HEARS[up.id] : undefined; return s === undefined ? null : s - RUN_IN }
+/** how long he sees where he is before anybody speaks */
+export const upBreath = (up: NextUp): number => UP_BREATH + (hearsFrom(up) === null ? 0 : RUN_IN)
+
 /** he sees where he is before anybody speaks (seconds) */
-export const UP_BREATH = 2.6
+const UP_BREATH = 2.6

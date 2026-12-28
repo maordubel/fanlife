@@ -95,7 +95,7 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'm20-barrys-step/tub': 'three-yeses',
   'm23-eye-level/rail': 'find-my-people',
   'm24-two-tickets/knock': 'pocket-check',
-  'md02-green/friend': 'concourse-walk',
+  'md02-green/friend': 'spot-the-shirt',
   'md06-run/share': 'terrace-echo',
   'md06-run/track': 'programme-hunt',
   'md10-other-end/listen': 'encore-beat',
