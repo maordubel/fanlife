@@ -2152,6 +2152,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/aerial.ts",
+    "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
@@ -2161,7 +2162,11 @@
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/acts/wind.ts",
     "lib/life/rush-render/city.ts",
+    "lib/life/rush-render/hood.ts",
+    "lib/life/rush-render/life.ts",
+    "lib/life/rush-render/look/balls.ts",
     "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/look/venue.ts",
     "lib/life/rush-render/stage.ts"
    ]
   },
@@ -6194,10 +6199,12 @@
     "lib/life/hood/studio.ts",
     "lib/life/hood/thingWords.ts",
     "lib/life/hood/triumph.ts",
+    "lib/life/hood/turns.ts",
     "lib/life/rush-render/acts/close.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/lift.ts",
     "lib/life/rush-render/acts/yard.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/human/human.ts",

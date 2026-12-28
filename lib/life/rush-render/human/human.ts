@@ -64,6 +64,7 @@ import {beardFor, groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from '
 import {makeSwing, swing, type Swing} from './hairSwing'
 import {newStance, stand, type Stance, seatFeet} from './stance'
 import {goToward, newToward, type Toward} from './toward'
+import {ballsFor} from '../look/balls'
 
 export type HumanOptions = {
   /** the top's colour (already through the colour policy), what multiplies the skin, the hair and the trousers */
@@ -400,8 +401,8 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     glint: keep(new THREE.SphereGeometry(1, 6, 5)), blob: keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2))}
   // what an idle holds (hood/streetWear.ts HOLDS): a mobile, a folded paper, a camera, the mate's ball — shared by everybody
   const props = {
-    geo: {phone: keep(new THREE.BoxGeometry(0.058, 0.118, 0.016)), paper: keep(new THREE.BoxGeometry(0.29, 0.21, 0.008)), camera: keep(new THREE.BoxGeometry(0.13, 0.085, 0.075)), ball: keep(new THREE.IcosahedronGeometry(0.11, 1)), cig: keep(cigarette()), bottle: keep(beerBottle())},
-    mat: {phone: keep(new THREE.MeshStandardMaterial({color: '#2a2d33', roughness: 0.45})), paper: keep(new THREE.MeshStandardMaterial({color: '#efe8d8', map: keep(newsprint()), roughness: 0.95})), camera: keep(new THREE.MeshStandardMaterial({color: '#26262a', roughness: 0.55})), ball: keep(new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: 0.7})), cig: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.9})), bottle: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.22}))},
+    geo: {phone: keep(new THREE.BoxGeometry(0.058, 0.118, 0.016)), paper: keep(new THREE.BoxGeometry(0.29, 0.21, 0.008)), camera: keep(new THREE.BoxGeometry(0.13, 0.085, 0.075)), ball: ballsFor(keep, !!x.lite).geometry, cig: keep(cigarette()), bottle: keep(beerBottle())},
+    mat: {phone: keep(new THREE.MeshStandardMaterial({color: '#2a2d33', roughness: 0.45})), paper: keep(new THREE.MeshStandardMaterial({color: '#efe8d8', map: keep(newsprint()), roughness: 0.95})), camera: keep(new THREE.MeshStandardMaterial({color: '#26262a', roughness: 0.55})), ball: ballsFor(keep, !!x.lite).material('school'), cig: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.9})), bottle: keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.22}))},
     basket: keep(new THREE.MeshStandardMaterial({color: '#b5602c', roughness: 0.82})),
     smoke: keep(new THREE.SpriteMaterial({map: typeof document === 'undefined' ? null : keep(puff()), color: '#dfe2e6', transparent: true, opacity: 0.55, depthWrite: false})),
   }

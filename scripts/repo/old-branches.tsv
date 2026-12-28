@@ -1,920 +1,142 @@
-all-live	db24bbdb9c763acb6a676fd5aa9f57ddf91fbb56	merged in #96
-archive/all-club-match-results	45e9f60ecb226538d1fd4643b5407bdf0b0706b5	merged in #776
-atb-paul-octopus	228f96c10c3dc91846ba49661e22b5ce67d85a9b	merged in #624
-atb-paul-octopus-fix	bdaefbe4b56bf48b874615afbd72567b0db8ffb5	merged in #625
-atb-stories	2399bd999bb77f9e44a509057bc91aa49a92fbe6	merged in #452
-atb16-ronaldo-1998	a2573301338089b85cb2c73ba5327c0a24a24ee2	merged in #577
-auth-fix	024059eaac466931cd386ea63527747f841cd7a6	merged in #609
-book/order-journey	6f9d8e960865939c2b470724084e1dd919aeebf8	merged in #652
-campaigns-apply-url	7434fb8b93f83408326d2df770df3658e0e1ded8	merged in #662
-campaigns-polish	1b6fcffafd64d62e0fd768f359fef2363635b362	merged in #670
-chore/contract-offsides-live	f6478c4c156f320e2293fc836caac6424e731c99	merged in #244
-chore/ecosystem-0003	ec0f7fd02d99c9cfe496aec236b21bf05b7a9f84	merged in #242
-chore/ecosystem-contract	4dfe4454e85d7a92fa8d6082a353fd690265bd0e	merged in #241
-chore/exposed-schemas-dashboard	06fc206a78c24978fcb380cf4df51776685b650f	merged in #245
-classified-maksimir-atb2	684f3cb4b821ba44e9c6dacffbc7a1708e497f19	merged in #453
-claude/admin-access	afec243cd1e5e2ea94d35a933d61be1083e323b3	merged in #44
-claude/admin-click-by-click	c0ad09bd0613d276ec5d27ed9faeb85d18b16bca	merged in #184
-claude/admin-evolution-1	3734d3a55ad79a333226c4e633c5c9eb53ee2e5e	merged in #152
-claude/admin-evolution-2	86a2669e9c3a80b3e941fb86f667bfa84e3c7d57	merged in #155
-claude/admin-research	eabdd5b64931d16aade6963c97da88da717cf737	merged in #36
-claude/admin-timeouts	e4555dd6add146170a9eb7ddda474a23bff73521	merged in #52
-claude/admiring-wozniak-rw4pdy	2236c8860710178db5ac12928d4a72e4fe62cf8c	merged in #954
-claude/adoring-goldberg-p0pten	72c220d02e9b21186667732a5142b6b780d4bd2f	merged in #961
-claude/aek-kit-archive	0336b3aed3642633bec68f10d99664e2cc0146f8	merged in #120
-claude/album-coupons	5a074f2adaa65e41e5287c90bb523a829118ad08	merged in #613
-claude/album-doors	45d9bb1dfae9dfb7cd72e21b95794a50f2d57be2	merged in #607
-claude/album-drawn-pressed	d4ae8cc00d73e5b306ea55901ac6839b0e3cef65	merged in #623
-claude/album-era	efbdf7d27c964c84c7ed142465b4a6bcd0efa1d2	merged in #611
-claude/album-faces-memory	bac2711ab1b8da2f3d14f306f288a5f92ebfed95	merged in #636
-claude/album-more-photos	c5241d80184deafdebbf0a020aec1de5ecf68c56	merged in #617
-claude/album-painted	6d0a349a62a2b11c496a15cff627b8802260045a	merged in #635
-claude/album-press-fix	6fd3efc1cd43adcb9ef66425a3500ee3a74083f4	merged in #604
-claude/album-press-yaml	99e3b703bcacce4ade7a81fc4cfc1ae2e9736164	merged in #605
-claude/album-realvis	908f563db4e023a32c7bae6a2c0d50b36276d987	merged in #649
-claude/album-right-man	31677e2c1758587b8a125f1ba7e329ad6897b2a3	merged in #619
-claude/album-whole-name	d0f5a5e539b50a417b5ea3f12f739d0425f5c823	merged in #621
-claude/all-football	172fbe91871d1a4be7d2153d7650fe7429c3d076	merged in #175
-claude/always-open-2026-10-12	0d5487fcc66a22e857dae9777fe35fe8801e8fc1	merged in #168
-claude/anthology-week1	9457bf47df63504abcdb29cc150ba8d61428a2b9	merged in #525
-claude/approved-into-packs	7b0908329e6e6d152afbee62d55a6103f7a6bc38	merged in #724
-claude/approved-research-2026-11-13	28582644ac1a8e6dda21b8e0dc461533000a9581	merged in #501
-claude/archive-full-insight-2026-11-17	abb5ec4f9e7c6046568e9b6cf4b14985374a85da	merged in #591
-claude/archive-refresh-2026-11-12	aef432f98810aae0f3679e466954b13681c6fedd	merged in #482
-claude/archive-why-here	9959d81d496bdab4497f6b8e6e871c01e672e848	merged in #718
-claude/art-round2	f77df5c6028447ecbb80013856cd84d125890c12	merged in #324
-claude/atb22-six-minute-match	dad421209fbcfcda1cbc11e5a6338e44f1959b93	merged in #599
-claude/audit-integrity	7fb4da9bc13a787b9fb5f81ef04b62d6483d9a85	merged in #43
-claude/audit-p1	97e1d1b4ee22feb85fb4623335b1ccdb9d781aa2	merged in #261
-claude/away-days-clubs	c39b7745f2f6a34045523fd4e89a341995cbcd36	merged in #136
-claude/away-door	4c649d076a059cc0b253c22848749e336ef96e50	merged in #137
-claude/back-pages-week	882e3eec45041671025fe8fa8f94f25ec3c68c3a	merged in #521
-claude/backup-2026-10-12	df2c64789fc31538351646a190c6522700c78fb5	merged in #172
-claude/blob-auth-2026-10-11	2fc57b5d79c0aac0878ba32e1aea5664199ce103	merged in #162
-claude/blob-oidc	f2bfb573bf8c9e61b98ce959077fdb395bcce39d	merged in #50
-claude/blob-quota-2026-10-11	29f303ca5743a54d85833c7e8db9ed1687ca2d4c	merged in #166
-claude/book-both-editions	3ce25302bc38a306609fc15ccc9f7af635bedc7b	merged in #596
-claude/book-channel-ads	3ae06f1be2fad51d0b87e3f5aee062a437bf2909	merged in #518
-claude/book-orders-reliable	f5b4392cfa7738bfd2358f7d1bc5ce131d5e06c3	merged in #628
-claude/book-post-prices	d00262175578e837f98a64f46f52e8a19d9105b9	merged in #581
-claude/book-quote	470fbbe88fe0f17e8ff45f287626a9406b7348ae	merged in #579
-claude/book-quote-live	dadf331d1412546954a431c8a349a330e90f2182	merged in #580
-claude/book-shop	12fb39837b4d508d1f1658e096df68e37fbc10bb	merged in #573
-claude/book-slip-pages	451f5a1d0ead6445fb7640535c45bfa46ae3dac3	merged in #629
-claude/channel-covers	3ebe4d775411d3e496afad6080926dc4654ff179	merged in #371
-claude/ci-green	3ce0391a440cc9fbe0639460210808f824d0e7a9	merged in #38
-claude/ci-green-2026-10-11	23825139b355b256efa8165456adef8dd033f85b	merged in #164
-claude/ci-smoke-annotate	62b44e8b0fbe90b2b986d4042152d0ea1e7bf228	merged in #273
-claude/ci-typecheck-split	6a4ad05d7612f41673780df3962b4f71e9076a53	merged in #738
-claude/cinema-library	bea2084fa512431da3204eb02f6b3b756d158992	merged in #401
-claude/classified-composer	3e71051ce9bfac7e39e9ef59cb4e0bc138076a44	merged in #388
-claude/classified-docs	60feb066c7bf57b0ea39eaeb60495855d0df36f0	merged in #391
-claude/classified-draft3	14bbd4b6f67c62449b511b3a480d0f82bdf279b2	merged in #396
-claude/classified-script-2	3118f7505f31cd243edb15f153583b4b2971defc	merged in #392
-claude/classified-vox	0d29866a1e72030befdefc5154c11165ba1d5ad6	merged in #408
-claude/cleanup-unused-2026-10-12	aa739f8380054cc2d0653f9241a8e16a332cfd08	merged in #171
-claude/cloud-run	10c82ffd6910262f3986cbe8b41ce04ea0b19864	merged in #458
-claude/cloudrun-secrets	85c1b6fc5f9eb7bc81c4fef5dd152abbedddc8c3	merged in #460
-claude/club-culture	a2e2a72b9d9f359c5041f6595f6e3fb9bb13e4f0	merged in #291
-claude/club-culture-owner	672250b1fd6c954d19197924af488930d21f9173	merged in #292
-claude/club-flavour	722d67ddce24787a60f2591e5e955d1966564692	merged in #132
-claude/club-home-cover	b225914810fbe1f6331f8ed3e775d1f1b402b383	merged in #675
-claude/club-kit-archives	f067e91b8c3dc7941eff8e17963e75ea7f33a864	merged in #121
-claude/club-kit-svgs	b6dd04c10e502e7fd03451f1292faf44947ab369	merged in #197
-claude/club-pages-graphic	75e2f9313fc5183cd7223b1177b3f02c8592e025	merged in #641
-claude/connected-archive-index	5cdfd207238ab870ae8b201a0e01e0ca15244719	merged in #717
-claude/connected-audit-fixes	68f0c8c3a90819626d0e9fccc83823f877e2a154	merged in #322
-claude/connected-football	9cc5c2e31a473eb8e3bc2eb5717475c5b2a7469b	merged in #316
-claude/content-round-2026-10-28	94c1881c68768d32ac895a59b95e6b1fce80890a	merged in #326
-claude/continuous-edit	4ca6a1bd954535dfc4559bc9ec7e38a8a22d8079	merged in #428
-claude/covers-fetch-fix	ef67bb38a33012097277f6b377451336bb114cc1	merged in #373
-claude/crests-caf	4ce7f7256f281fb02d602f26abe2a7fc3b86aa62	merged in #528
-claude/crests-me-account	3254d2d1067108e85cf0ce64cf4eebecdf7089f8	merged in #140
-claude/crm-desk	b89d05e26608c4dc90f81a7c5354fc5074a1be0b	merged in #174
-claude/daily-research-engine	6a8d870d2553a4dbe330119109fd57de28460c91	merged in #262
-claude/daily-terrace	e37e1bf738703e114bf39a3fcd64ab2c0c80aee9	merged in #248
-claude/deliverables	c8e6b170d9dcaba72c0bb41b33cc3a05dee76604	merged in #447
-claude/deploy-apps-static-fix	147caa81dc1187aabfc5c9b74e5cee52c4007172	merged in #478
-claude/deploy-build-memory	aa95368a87f26ae5ef92ac59546447b22ba67358	merged in #962
-claude/deploy-public-assets	35bff4f66d7957146a630b2cf577d5d1139b900e	merged in #468
-claude/desk-studio	9ef126bf21e60de25f8b31dd8da286679ced7006	merged in #379
-claude/director-brain	4a201e1cd2a7b17dc0f78a417a384d76826652fb	merged in #398
-claude/docu-captions	2847512518bff0808c29417ce73c92fe72a6f750	merged in #443
-claude/docu-default-fix	bd874b5e70e9b3ab9e17c564e8af5d03cd17dbc8	merged in #439
-claude/docu-direction	9e72220301d6d2ea2c0c390ad941bd1c6b1f13e3	merged in #438
-claude/docu-hta-bs	597df067a27411423b129a4a0f5859875014f725	merged in #444
-claude/docu-shorts-full	b1d84c8fcb8798f4dd27338f08f5e981f99240a8	merged in #440
-claude/draft-core-gate9	9eccf8b5a819a96ece850e0053adbfa0a2d43080	merged in #201
-claude/drive-library	1a2a6c138ffa018daf59aada4164786b142dc047	merged in #363
-claude/dubid-countdown	8d49cb52a6d48341f74585df7e48682716c5548e	merged in #229
-claude/dubid-en-gr-banners	1fd24aba91648f25115dca22b90229c98b412aba	merged in #235
-claude/ebay-deletion	f1a0292f78e8c225d3f91329bd3d614c4cc33558	merged in #786
-claude/ebay-ean	bb1829363e9ae6fbefa6fd286fe7450bba47fae4	merged in #791
-claude/ebay-gpsr-enum	6d6e821f1d180966c690a5205ca54946ca389b57	merged in #790
-claude/ebay-listing-errors	d43bca17c25f3c697dbf08287064ccd67bff7327	merged in #789
-claude/ebay-net-detail	baed9d5b602a9d1de2d9fcaaa3b26b2f39dc6d66	merged in #792
-claude/ebay-services	d632d64f2ac574a4de871ed0b0bd299fdb8f1f80	merged in #788
-claude/edge-cache-404	cd88e1fd5949126e2afa9268f4670266b82bd0b1	merged in #470
-claude/editorial-approval-stable	fbeb3c0f15e72b50415c82f350059a8212f66fd0	merged in #442
-claude/editors-desk	5ca433df9caa92ec6ad78cea3c00ad3b8e5791a5	merged in #51
-claude/fan-league	2a6d1a236dceba3f8300cbdc311608c57a062179	merged in #176
-claude/farm-selftest	b6f1fceb2af12b42211935ee240f1ccf1dca69f7	merged in #697
-claude/fast-welcome	c85234be441930ba2324996d6a3c0184333bfb42	merged in #643
-claude/fenerbahce-suggest-club	8eafa443bda70e64aa913afb9682dcb293e99acc	merged in #191
-claude/festive-ride-o9iph1	a6e786b65d16ca2fcb7ea3ed01e8567e76401da5	merged in #906
-claude/final-whistle-reliability	1df4cb0306ada7577d1dd9db3c46783b289dcdd6	merged in #226
-claude/final-whistle-slice1	8fb1f1bd08b8cd869ae79bea51fa605b6c0566d9	merged in #220
-claude/final-whistle-slice2	4acccbb9ff24921fbb72020e2287661bc2405901	merged in #222
-claude/final-whistle-slice3	978f32e6502fa09c833edad0aa46fc1355568470	merged in #223
-claude/final-whistle-sources	5cbbd0f7218e29b80e7efcab5e19f30f21476a49	merged in #228
-claude/fix-ci-archive-tap	7ab6b5f232435f45ea1f93385dab0073bb7f980b	merged in #341
-claude/fix-club-ingest-summary	ff6d0bb85eacb495c7f87d2b93bf52d9a05dfdb1	merged in #311
-claude/fix-main-journeys	c4bb5ce87fd21ef73ce56c4dd593de431c4201a8	merged in #285
-claude/fix-main-merge	4941b309f0d78b99a9ff3690f780471279a2d23f	merged in #62
-claude/fix-node-modules-link	375b545c36cd6f344462e26c1f905364de7b3c33	merged in #194
-claude/fix-rate-exceeded	a82f15a5a578553b6c8bef87d215612f28e082d1	merged in #806
-claude/fixture-ideas	6577b71758b98e2394f019309745a27b2262b5bc	merged in #446
-claude/flavour-israel	6a8dd05ed5f43986e6bab155d219397965b85895	merged in #133
-claude/flow-library	40352b856237443399bb62b2bf466984640a3e82	merged in #429
-claude/flow-operator	9dddc9622384b270675b03aa2fdc07363f90f31e	merged in #427
-claude/fonts-latin-ext	99b34f3287dc69fa358b908be2d4da5d9deceb51	merged in #183
-claude/fonts-oswald-anton	53484448d5632833b6a5e02941cbf24950a02931	merged in #196
-claude/free-forever-2026-10-12	962eef27c4f142edca74ba144b3af8951f09ebb4	merged in #169
-claude/free-tier	45580747f69dd26bd8fb125ecaa042405241b7b2	merged in #779
-claude/free-tier-2	ab0a6c0dbd3a92051e83ad2708f0ba4a3cbc92dc	merged in #780
-claude/friendlies	64cd897a3aaa0ba01c0f7a917b82d4fcbe9b4e1b	merged in #177
-claude/front-door-join	f421994ea6a7b8b261b9f3dce99f1e3235c262a6	merged in #494
-claude/front-door-one	9a2c7473565ea4c6421a832ece385ac89062b4e0	merged in #491
-claude/front-door-shelf	b0416b31bf6f69623cb96bfffa9c2d743fc2a6d9	merged in #489
-claude/front-door-warm	30ea9444a5dacf70b308ef5dfddf227a02797e97	merged in #490
-claude/front-doors	1ec87796a77335b910b18ed82e5b20bcee0e7ba8	merged in #630
-claude/games-clubs-short	169bcff6100f8fab494c0a07cadc1ffec8a3feb7	merged in #634
-claude/games-funnel-insight	c778cafd86c6bd3df9757905ee61a50e629caf59	merged in #592
-claude/gate7-peoples-choice-gate9-autoslot	5401f20215a4e76d584a61ce03b1cad9379490f4	merged in #203
-claude/gates-uefa	da853962bf726f3fc92140fa5cf935bb3ae1584a	merged in #138
-claude/google-tag	4b4a44ddfa1f219fe7193935474a70347a57fb2c	merged in #200
-claude/google-tag-head	26a2cc14d1433fde76c76f5d1dbdae3881d2cd79	merged in #202
-claude/hf-host	2921d429f725d58ff387ca89e0fb508ae083febd	merged in #457
-claude/highlights-boards-radar-mobile	e59befcb994b3a0177c24a275670117ec713259f	merged in #320
-claude/highlights-players-polish	0241aab98d01615577086236c9a2ddbb819f8bf7	merged in #321
-claude/host-apps-cloudrun	1d43c673721900ec27998b31adc0651da189a2ba	merged in #475
-claude/house-crew	219e641f77414f865a7fd0ce2c96631221c00748	merged in #569
-claude/hta-and-crest	e97d5a76546b0ecafe076166f699e9c99915d8ad	merged in #130
-claude/hub-club-mobile-pass	8b497325bd7729db4feb3fc3eb036ffa84c8c048	merged in #204
-claude/hub-h1-hero-2026-10-19	6be33794f5c4603eba8d7263b5c7e06e330d1d81	merged in #238
-claude/hub-h2-tiles-2026-10-19	e8e57418111a4365069c05a9473aa303a81bcc13	merged in #239
-claude/hub-h3-real-vote	ec46027a9b75be6bc628abef085692915b237f98	merged in #246
-claude/hub-never-empty-2026-10-12	1ef33c88558e5db0ed8d1e4e4174cdb6fc2ac3ea	merged in #167
-claude/hub-order-no-redesign	aaf8e3d5f1da5a2f50912f8626693812596a5405	merged in #469
-claude/hub-polish	3f84723269744992e72307703c0012f3bdc72f99	merged in #46
-claude/hub-vote-sql-2026-10-19	407b11a855773636db5d29651bed3e0ac65de4ec	merged in #240
-claude/hub-watch-grid	fd9178f54ff69282a1ec9936ecb8354054ccb6fe	merged in #472
-claude/hyperframes-skills	8020c3001030feb10c9c3a6c771ec33260313b4d	merged in #403
-claude/image-test	8bf7f472cd1b78faa7092cede5f0b3071dc5d8eb	trial or output
-claude/image-test-out	9af8bf8db5a4e1287d91ec0fb7c98dc8bb6502a3	trial or output
-claude/install-skills	31835001aa3048c1aa428e5ab450c8a495ce7199	merged in #335
-claude/instant-feedback	583508b7a0ee8cd38dbe5e3f85a5214df0edb1dc	merged in #212
-claude/instructions-2026-11-12	525d6137add753dd6398dc97de10c5e6897becd6	merged in #464
-claude/iwt-aek	440bb73162834c0b79c694694c6cc5216c424ae8	merged in #374
-claude/iwt-upload-guard	746cafe0e4628037cb7084df0745fff723a1164a	merged in #372
-claude/kit-archive-completion	400abd06cf1189fc85ff1e738117315b95c60be7	merged in #692
-claude/kit-archive-round-2	d9d0a406bd867937180eab0a4f50d9afe1387ff2	merged in #694
-claude/kit-archive-ux	b1c01c503ec69d39423e3334c94002141473710c	merged in #710
-claude/kit-dedupe	f34dcb07b811dbe0ac227792ec8b0dd54d898502	merged in #128
-claude/kit-gaps	6c5bbfbdef7511ac566b69c40ba93365db649495	merged in #131
-claude/kit-hfk-celtic	3e418d917fd98b6c78be23daf932cdb22a34352d	merged in #124
-claude/kit-logos	afc1722efedc7039e66ddf72f99eb58bcb5330c3	merged in #129
-claude/kit-market-have	58fa8c83a01694014be2806038442415b8763080	merged in #126
-claude/kit-own-fix	656d980426e60de88ccd7b789a2e90bf66774064	merged in #127
-claude/kit-polish	63bcdfc5dc6ffce51b17700164afb20c3aa5fce1	merged in #125
-claude/kit-project-complete	177d137f31c47c9f5370d769a88e9a21e8e423de	merged in #122
-claude/kit-realism	1b040373e10f75002b53c158bba570684625eb03	merged in #123
-claude/kit-svg-round	e4899b6d4a8926ae50f7e474f6a0d285fb9c18b5	merged in #533
-claude/kits-studio-level	ebdfa1d48e6cab9ee4d3ee1daae6b0b9c8da9eba	merged in #651
-claude/launch-desk	2be430d42169e7005522d16201115f103f368728	merged in #57
-claude/launch-hardening-2	6cb3e5d64aaec9eda17da40fa336b9d7a3c5c760	merged in #233
-claude/launch-hygiene	fd083d370e2f37cf1d98a3842339393989ea6d30	merged in #232
-claude/launch-p0-delivery	d519b237ec42cd1308ed44d1ea5a4979b8cf0340	merged in #230
-claude/launch-security	b1cea2bc6452b023ca4de71fe65d9f3d4433809c	merged in #231
-claude/legend-card-links	9169d18b2e3b66a9dd8854a04fa8d771a0a00aa5	merged in #632
-claude/legends-board-modern-era	fd93f70f853f302969b63d6b58125374b9b5d0b0	merged in #214
-claude/legends-cm-polish	3cdec507f382c4f5a8e5ac0a59074641857a7cec	merged in #612
-claude/legends-diamond	fa485d30e2a0f0bbb8fb890983149533ca6dc243	merged in #627
-claude/legends-draft	aad0adf7069ca83f7f22752daec6031fbdfcf065	merged in #192
-claude/legends-error-ink	e0b711c51a7f9ca252440ac386ec03d06db65250	merged in #616
-claude/legends-flow	42ee959f71a73ee543296f7021da866f2acb2064	merged in #208
-claude/legends-fm-attributes	df9f524d3af0edcdc65bb2df5b61ffb53804e315	merged in #603
-claude/legends-fm-profile	f1c9288a1e26ba505c3773c1f6a07dd8ac1f272d	merged in #606
-claude/legends-fm-round-1	af6dd91a4dbfaf68590c7f939c94099539377e36	merged in #593
-claude/legends-fm-round-2	b55249cfc8c597c1f1bf3060ea1a24ee19bfb20c	merged in #595
-claude/legends-fm-sheet-phone	efa38176c6e42609a98610b97c5dca544c13bce3	merged in #610
-claude/legends-highlights	8fb8fd328aa407fccabde56bbd75aadbe4ef3537	merged in #181
-claude/legends-highlights-accuracy	0f4fd1d42da4a2f20c9bfc6a83810fe5f3f9d8c4	merged in #319
-claude/legends-live	fbee18907465f7a93298018d814c498bb9fa4082	merged in #182
-claude/legends-logo	0704ec651e8e9804cb80a09b8208d9d097127282	merged in #198
-claude/legends-manager	f1a934379fef65d91a30afc444e5df7244b0a1a9	merged in #179
-claude/legends-market	cd2626f482620d822d5d4d872d0dd8e239f8a6c8	merged in #210
-claude/legends-match-flow	797af02501b11d5cee4b96d00dde64de6f3e3d7a	merged in #190
-claude/legends-pitch	3947e50d22cdc3bdfa9c0041fecee68ce391f9cd	merged in #189
-claude/legends-polish	f60bbc549480f4e656af59f906aeb5290dd3b139	merged in #600
-claude/legends-realism	572b2d0e66f686765cb4b0d9309401616fe2342c	merged in #598
-claude/legends-saves	d3c97ee9d94a2ad95b349bb1c7c9dca6306fb76b	merged in #209
-claude/legends-tape-head	0840ac5733aea5723c84a1e36a454374ca28bcce	merged in #614
-claude/legends-team-league	71349e2cd1cb74f2f5f434f92ecf120d0d7114ff	merged in #188
-claude/life-a-round	4e505cc14d3428640e6c48ded26780c629e91f3c	merged in #836
-claude/life-a-way	ab3c09f601b3bbb92bf4893056c6a58fd81917f8	merged in #837
-claude/life-act-crane	2d42cca72bcba00e80fe9236720ab469d8ee3409	merged in #802
-claude/life-act-sample	5d370a15d16930e967ee400dbeb2a3d466f397e6	trial or output
-claude/life-act-story	9b1bc2f9be6476e0acebf74033710fab216a4f8f	merged in #803
-claude/life-act-street	c805bb445d60f9b402047ffd65e65d1187e03445	merged in #800
-claude/life-act-wire	08bc0cdc5a5f9dc2d840c1b5f22badd7ec2c61c2	merged in #809
-claude/life-acts-qa	24db7b274df8e80f2a720974526d3d604860824a	trial or output
-claude/life-acts-qa3	ec5f2e99a63769103f90dabdcb10b103761dd59f	trial or output
-claude/life-acts-stage	eb0da4a3aa80d74519c88f307be4c91f18224ed5	merged in #855
-claude/life-arcade-album	76fa2ae4632a194be1962dd413f33eebcc20c608	merged in #217
-claude/life-archive-films	c86217631eb14284a15bbe886bb364b4352c3c3b	merged in #347
-claude/life-artefacts	cb2d66caf50171db88b23006b935f96b07d98b83	merged in #287
-claude/life-athens-map	5fa0a583afbdf6a4717e9d0b16b3f66aff281ac4	merged in #920
-claude/life-audit-a01-a04	e9683da52bc830473d78c3d59dd5f782592f90f0	merged in #218
-claude/life-banner-reads	80cd3059afc2e34c11156802aaaaee1c05c4c107	merged in #290
-claude/life-banner-shift	9376488780ca55d6b4a50c7c7321ac08c748d9cb	merged in #272
-claude/life-bignight-week	6ad825ae506370e59af6f534743840c855d3aac9	merged in #891
-claude/life-blender-places	8a25ee46d319bb0be53ebc263d8ba6fe86d9deaa	merged in #889
-claude/life-blender-skills-pack	fe37742d480c73aab0a1c3d51cd602dc869227bc	merged in #899
-claude/life-blender-vehicles	314e32fbe59134232bb3fdcbf3c79f839cd9576d	merged in #887
-claude/life-bloomfield-finish	ccb4516ae331db5ba4182d53fe85331eccbaebb3	merged in #945
-claude/life-bloomfield-true	7c1c9b75719b577995f008cf0d4eab6b5f330295	merged in #876
-claude/life-camera-qa	bfc9935c45ca61a4073c7a46736209b39da0e1c3	trial or output
-claude/life-canon-ledger	5deab3456a0bbc34397bf1b247c3c1590c7ef1db	merged in #851
-claude/life-cast-wear	a74fd9ab80d2e2177bafc76a13b5ed0dda4ce201	merged in #819
-claude/life-chapter-conversion	df3cff2dffd03a1765c469fb1b67588c706ab449	merged in #868
-claude/life-characters-before	8565ee873405e7b55f0d013409670ab886536979	trial or output
-claude/life-cinema	58975d581dc1ca083753e3348377ba324ea1027d	merged in #797
-claude/life-cinema-demo	ea363092358a635f75c657e6782c96f87c2de0b7	merged in #28
-claude/life-city	3f6b4b9434123f2a51c2fa449e08e93d21bad811	merged in #733
-claude/life-city-bench	9fbb8c8c45afabed3821c7eff76af56eeee276d8	merged in #829
-claude/life-city-graffiti	76cafd76bed55dae582ae006f8598016be7a926b	merged in #296
-claude/life-city-smiles	c60e0935ec010016223cdb1853bb12972cb7ccd2	merged in #818
-claude/life-clear-lens	fa3942570a746e3d75ee8bac9020fea7caa35c17	merged in #698
-claude/life-closeup-missions	d734dc40c09554df4e44b2839a5221e72a56b830	merged in #342
-claude/life-club-entry	af8fc2d694cb2d241c295536c8252b872550831b	merged in #12
-claude/life-clubs-conversion	9b3d3f46348e8fac45bc08993ce24ee873fe71dd	merged in #871
-claude/life-court	78a40de3518bc4a8c84a3e65340e60e7032f3695	merged in #720
-claude/life-crash-box	1f7f5e9f9398eb14d1ec2cedce10fc10449b22d1	merged in #916
-claude/life-crash-probe-before	931cf70bc55552614a0ec93d6a0186f7566944bd	trial or output
-claude/life-crash-probe-fix	af8a2fd997df511045cfd3dd77a0a96b025e85ca	trial or output
-claude/life-crash-probe-main	bea2bd913ef0b6ace446db4eff6b7ed5890ca526	trial or output
-claude/life-crash-probe-now	5fb3fa38a82147d63be1542241ee24b9e4a85223	trial or output
-claude/life-crash-probe-wk-fix	980065f8358b1aa9d6e5cf622383787bde6beb5c	trial or output
-claude/life-crash-probe-wk-main	94494bd31ecd232855a7e9a374f3f28df38b3bc9	trial or output
-claude/life-crash-probe-wk2-fix	a9a7775072e99513bbd0013a066448abeb2e159c	trial or output
-claude/life-crash-probe-wk2-main	dd77455b2e38fe91ffe7e201102cd9983c8366e4	trial or output
-claude/life-culture-lived	210569491396e0537f504ba875ed5f4f3007cb6a	merged in #295
-claude/life-detail-2	603c4264c4d532be49f6227e4deb6ff95e6e7dbd	merged in #260
-claude/life-detail-3	2e6e608a76fdeaf478d203ea0d1276324362756c	merged in #257
-claude/life-detail-4	bc731a8a164d7b4889ead80693bbf67a87d50112	merged in #258
-claude/life-dev-tools	339ea1af738793fb47632b5c0e56a00a4b026d07	merged in #869
-claude/life-direction-pass	3a8c330942183b460829a53dea17cd644bf7f2dc	merged in #832
-claude/life-docu-reel	069e3ff95c08d1760c20d4e3f6e36c345b137299	merged in #219
-claude/life-door-walk-fix	c840037387822e7c7257635a15cdb4eba5853117	merged in #160
-claude/life-economy-2	802f17faadce23ecfb002c6b133ff5751583c2f5	merged in #288
-claude/life-economy-core	10ab9e5f99fd4d28c985a25d08592d35f9fd7811	merged in #271
-claude/life-engine-flow	4f036d1842c9e1e4f17d6ade7cd709c94958d869	merged in #793
-claude/life-entry-smooth	1d4227863135d62fbcba322c5f5c671492cd5229	merged in #885
-claude/life-faces	1c2945b6fdfcb1ddc6a7c55224a5849249cfbf68	merged in #286
-claude/life-far-street	295de8cab238c72e658dd12c0974e506d691ea29	merged in #928
-claude/life-feet	cf54ee783625502b71c9bd1cc9882bb8dcd2fe1b	merged in #696
-claude/life-film-moments	214cf86a698c27d63d2045f2c549cd2addc9d7d0	merged in #688
-claude/life-films	9decb993f9d96c7deb6f113d2cd0727d3a09247c	merged in #736
-claude/life-finish	fecebfaba1adfec229e93fb281b81f2b0b5dc3ae	merged in #740
-claude/life-first-in-flow	b50c04bd663f3b40488c9e384184e92455ff4d3a	merged in #743
-claude/life-first-shirt	31afd4af7784907bd247c270742579f4b5bac050	merged in #275
-claude/life-first-ten	f4ba358e32578f705589ec5af1d735e935639bc7	merged in #725
-claude/life-first-time	e6f595406d303086a9728859b7b789a7bfefc14b	merged in #935
-claude/life-flow-cards	92b754538dba39a197b99fdedf204c2fc2f00367	merged in #841
-claude/life-flow-orders	0ba6b74b066e7badb6167f83ff79ab7226748c47	merged in #642
-claude/life-frames	22094617ad84e3cadf2ebc7b896005cfe6007e0a	trial or output
-claude/life-frames-sharp	b0720abd9f46a2a11f9517e4f9ef44a0831f8fc3	trial or output
-claude/life-full-city	d4fb82a2293223173a2fc6b40e887deff7b7e2c8	merged in #854
-claude/life-gamedev-skills	87662ade709068012d7c3320e1320efab24e59d0	merged in #900
-claude/life-gfx-backpacks-school	b5153caa660a363be5824e20396be475bb1c24a0	merged in #834
-claude/life-gfx-local-streets	608ed071b143d1dc7dbbb43ff420c82d7d6f0245	merged in #835
-claude/life-gfx-room-review	506a756f5a1b1ce4ddb231804bd22a7a97205924	merged in #833
-claude/life-gfx-stands-cast	618356c6db5746348973416bea331549798f58b4	merged in #838
-claude/life-gold-qa4	b28d98220440358a42099b2240801ca59d1baf53	trial or output
-claude/life-graphics-round	1124e38e631be2b059fd8223ffc7da9d5d243c6e	merged in #922
-claude/life-graphics-stable	cd40190623825dcfa60026cba16daea622473e76	merged in #345
-claude/life-grounds-clear	e8ff41e63c75b7f1e88604e8057969ec9c9b7498	merged in #957
-claude/life-grown-up-polish	a1bd590e36e20f6a773107596649e771a02b38f3	merged in #807
-claude/life-hands	4660b03ec27f0f718f687754380387bcb8532283	merged in #274
-claude/life-hands-3	ecdb375f297e5d1b34494a8c3f4a2ea1e79f138e	merged in #289
-claude/life-hands-finish	79538f98130a955f195ecb08b4b8b95ec5fe8494	merged in #284
-claude/life-hands-look	8bd28e359601de8fec98cd7294ddeb8d1b03347f	merged in #279
-claude/life-hands-repair	8f43e2503ad0bb11c937575b465971f8966f84df	merged in #293
-claude/life-hero-walk	daf93663f62d83f6b745d99978aecba48528b608	merged in #892
-claude/life-high-again	395d9f7c4f9fcd4de6d50fa872a75878111b1631	merged in #918
-claude/life-home-run-mocap	637ba8c41ef1d9b8525c382b4cfb5ff0d94003ad	merged in #334
-claude/life-home-street	b5725dde3110fbd3a9f84f33d1190c7710cbc032	merged in #919
-claude/life-hta-anchors	95f1d2ea6f3accafcff7615d7365e2d2edfb2c74	merged in #888
-claude/life-human-figures	7070abd885ceb4fa14b75ecc3a9c298e94ff3c3a	merged in #29
-claude/life-human-walk	9cfa2019239a8e822d854298750544dfc2c68a61	merged in #930
-claude/life-humanity	e2dda142bac5c721376a530f2f6aac39b72e3760	merged in #255
-claude/life-i18n-sweep	ea4b4e9aff9528d60093afb5b255b0e66dd16ce2	merged in #866
-claude/life-interstitials	7cb7296b547e2b9c0b8d2d3c7273673e84d45037	merged in #283
-claude/life-live-films-only	dfd4d2e21113bf00a973296a4dceed6cb19dc1cb	merged in #915
-claude/life-lock-500	1197ec9c096b0742916e7fcda37c418f7d8222a1	merged in #665
-claude/life-look	c364a65653203999a9ea724b2551c911c7ca3b53	merged in #744
-claude/life-map-drawings	cad2c8e52d1a618b20fa81f8917e98c318253d7a	merged in #953
-claude/life-master-all	2f181651d61244ab862295a81aaf7eb5c44cb1a1	merged in #216
-claude/life-master-bible-rules	5cef3822ae7a4e7d9cb777e2ea6690332e56a96e	merged in #828
-claude/life-matchday-flow	505b9cbede98b8122c7fabe2e0b5109bcfb8707f	merged in #840
-claude/life-matchday-lived	76b681288f666ca76857e8948d2b7b440e646367	merged in #845
-claude/life-matchday-rules	7e426c1d98622b904cf00e2765b89c218e8e6355	merged in #896
-claude/life-minigame-fit	f2b28433966f925bcf5085569f6eced3b3a0edf6	merged in #895
-claude/life-minigames	a06f90bf5e98e7d511f06ad9ce7ad1ade63a0037	merged in #853
-claude/life-mission-cards	aa933f3a440e58476c31c2fca119565a4d3593d5	merged in #848
-claude/life-mission-scenes	6315fde34e749163a6b18c9e7290eb44d24dbf60	merged in #276
-claude/life-missions-paper	1a08cd0b6537899b12d2d32bb4bd912b46b96886	merged in #348
-claude/life-more-chapters	810bc959c7f3d33c848154552eab82a29cf1ab56	merged in #13
-claude/life-narrator-act	4615c91288c25df82de30cc125f629aa337cc2ca	merged in #799
-claude/life-narrator-voice	ca5d8abe3c2e498a064633eb85e4227b310795bb	merged in #798
-claude/life-native-text	290f0320279bf97f76e3039dcb7a897ef5210bc6	merged in #847
-claude/life-new-world	a316354ca264e7d67867d7c97b302d1bcc6e4ab3	merged in #683
-claude/life-next	9f5cdb9f98d6993cb2aa69faf12cf282e8315314	merged in #719
-claude/life-no-flicker	ec694d7a2dc16e868c3b31ce3d2e67f0fb214e44	merged in #294
-claude/life-old-out	01fd82381d368348b67634defb707cdd3951f0ac	merged in #739
-claude/life-opening	06db3e81dd793751b50e8a694214ee212b22221d	merged in #685
-claude/life-opening-film	4bb76ea44efb996058d504a40ddd46f81d6c5137	merged in #932
-claude/life-opens-again	688f782651cf795f52f38b40195016f185176482	merged in #914
-claude/life-owner-archive-answers	49b8e3c63c34cfef772145ab0ef9fff6d8df5a69	merged in #894
-claude/life-p0-batch-01	405080b11ac07a87f20322a8e7f9adb5ccad6938	merged in #263
-claude/life-p0-batch-02	baa3cfc2d8e0817cd129509ec6fe94dd94cc7e40	merged in #265
-claude/life-pace-followups	5c151e6cff2bd4b0626a86cc8e7ef8d0bd1c6b5e	merged in #877
-claude/life-package	e0eb3d8ccd4c731c0fcd55800ad91cb2bb92e290	merged in #684
-claude/life-pao-born-1978	034a7919b63e4c25e69525936feff392ec36de49	merged in #893
-claude/life-people	56b7c6e6a5d51e54b61f4cdb1da2cb1e0c7b21f8	merged in #746
-claude/life-people-body-language	6e972e261bce374560e96436eb722e646acfc20d	merged in #872
-claude/life-people-variety	41fb7be103176adc011f83723787ccd3f0c147a9	merged in #886
-claude/life-per-club	69510a6de28f5c9b1352c2a22dce6d6c6bc6101b	merged in #277
-claude/life-phone-frame-budget	88b2e7772fdf6db2115c06746ccf77cb17d4066c	merged in #898
-claude/life-phone-picture	3962f407f19f20e711079f2907e8486d65e26aa4	merged in #926
-claude/life-phone-polish	0e5b54e4b12c4d13678c6f43c383aa067bff176e	merged in #844
-claude/life-phone-sharp	99ed3bf321a6430dad17fb23fb2e1c2b44ae5e87	merged in #903
-claude/life-places	cbf1d34be3e4ca5ce27a4b794d5bdf75ac3a7d5b	merged in #754
-claude/life-play-act-frame	ce6fb5f4983eb18c69cc8b76f4bc6f5b7ebf5d4f	merged in #873
-claude/life-polish	0d0d30792d3da7d8f66144b5d2bcb20e32d9b9b0	merged in #690
-claude/life-polish-2	cba9d0d0416077f77ee865c922865c3602b9b129	merged in #32
-claude/life-polish-next	680a0a1028afe1fb2ff70cc7dc9127c5499efd94	merged in #963
-claude/life-polish-sound-ui	eb5016915b71a01064a4421dd0f36b4d836a1784	merged in #929
-claude/life-props-and-flow	3f2498fb6a5ae50f083de56dabcd307b44447c46	merged in #30
-claude/life-props-before	1b45d639d228e2efc70778aa0750b71e413cf241	trial or output
-claude/life-props-import	9b7ef4bc4100e948657f878e358a8bd52b59aad6	merged in #839
-claude/life-puzzle	01b6545a65e8e439d7c1fc21a8a5d772ab1f844e	merged in #805
-claude/life-qa	62d0ec4efd175d596800ffcddd8e3bc3ced82b23	merged in #737
-claude/life-quick-imports	9fc31683f3ba362dfa70e8d28601c467ab06d70e	merged in #830
-claude/life-r5	7b855c12fbcb3223ec239805ffbd16942e9c8c92	merged in #772
-claude/life-restoration-cast	0d817d8b1287bff84b7dce93927f458fffd9410a	merged in #815
-claude/life-roles-upgrade	17f18851ba17367106a8948cc3ddea4ba4110dee	merged in #865
-claude/life-room-props	8a879e23e47c9520444ba3ba3445dacf64b1de7d	merged in #817
-claude/life-rooms-finish	66bcd48d6c81ea5d2de4bc9b514b65392b8039fb	merged in #942
-claude/life-rooms-lived-in	f59df696b96fde7a982596b0d31692e2a04d959d	merged in #947
-claude/life-rush-3	f3d328d8f12fa25237060b093f33ee0a831cf64b	merged in #266
-claude/life-rush-4	bf78d1d6d5dab96911aa6dd60f9cc7d4c7befafc	merged in #267
-claude/life-rush-m0	453c872dad3dcbdc08ae64a720022f3f67e6c954	merged in #251
-claude/life-rush-m1	091a6ae20d7960c47c95a299ad006d7bfa62ae85	merged in #254
-claude/life-rush-placements	eac5983436e796f6befa5818c0b7e76b03f47e05	merged in #259
-claude/life-rush-quests	b48df868571636ac3684aae5d1d04444984099fe	merged in #264
-claude/life-same-gate	85d647be45b2e0526321a86c973d095f9741dd3e	merged in #702
-claude/life-school	9c842949bc3ce22443d6221ea65b4dac16fb6b82	merged in #711
-claude/life-screenplay-clubs	65173cf2dc7873dec40ec85b941cee9a5a3e8e94	merged in #755
-claude/life-screenplay-round3	5a5e08c9a6bb8af477633dd89e3ea87096a1c046	merged in #767
-claude/life-screens-round	0af187f7981135c8665feda8fa07c65e3c75dec7	merged in #934
-claude/life-smooth	62ba090ce6a71475b4e56c629e395e858cf7eb12	merged in #808
-claude/life-smooth-motion	b5518550fe39c4a236dd39d5b4c42e240213a4ee	merged in #927
-claude/life-soak	5529dd484339d3c3463e3777b3a72573c88574cb	trial or output
-claude/life-soon-youtube	3518cc0b0d06e4fd5fa3c67f486b4f71670a3b3d	merged in #430
-claude/life-sound-mix	bd25f74300ef8f607629f423f582656406b6c9d4	merged in #852
-claude/life-speech-before	3e01ccb641cf17eb6329732d17188578c40a954f	trial or output
-claude/life-stabilize	c10b2093e20b83010d593b7e752aaa82266b5455	merged in #831
-claude/life-stadium-temple	63b5ad57a0f747b4e98453d3939518e4c3baf10c	merged in #939
-claude/life-stand-gates	0f814ea6dcb2d8165982e766894e3a22fb333922	merged in #849
-claude/life-stand-qa	c28dbe73d26b70f061025012e8160d5c866645ad	trial or output
-claude/life-story	684888f5ebf213a2b5fb8b3a23a3af41dd454004	merged in #735
-claude/life-story-decisions	fb5ee7cb01b8edf4cdf62894aa36e228540ee005	merged in #857
-claude/life-story-open	5023579f7a182b4da4b920ddd9683e201d0c4a7d	merged in #758
-claude/life-story-pilots	f47668f1510bb552d378cff59249cb18fb524100	merged in #850
-claude/life-story-round	8f9f5f371bda65ceb6e25b6abbe65725efb0eea9	merged in #917
-claude/life-story-two	6c476a09db6543e2804d2ec88fbdf70047ece4d5	merged in #742
-claude/life-story2	9c7df5576a8dc347bda1f3778eff5989ee22657c	merged in #49
-claude/life-street-fixes	5139e90a9d988f6a4ca2174c46decdefbab7ace3	merged in #879
-claude/life-street-opens	64b30a1dbeb5d11280ec2147dffec75c773921c6	merged in #924
-claude/life-street-scans	a71d6eed12f0af6606359f1d9ff7c28a53565dbd	merged in #856
-claude/life-street-two	b15796ce365bc801125b0f517e1ba61df28a6f53	merged in #732
-claude/life-street-weight	a6d5fd7d9e09630ae66101cb75b696c72370ece2	merged in #884
-claude/life-stuck-fixes	fbe98d8f1ed082b3a115b0e821f436b909efb2b9	merged in #880
-claude/life-studio	3ca35ae102963b3d99b481e1fc7061adba630add	merged in #912
-claude/life-three-away-before	331d2cf7b7d692b5204e259c140d10dfc6414bb1	trial or output
-claude/life-title-night-2000	83f90bad41f891d5d3523f0cc3624638fc4eae3b	merged in #901
-claude/life-title-night-frames	92ca71ebeea9106a5b83caf1e9ac923adaf8b295	trial or output
-claude/life-told-by-a-friend	07bef60f6511fce85d09b1a3cb521656be5005b7	merged in #721
-claude/life-torso-diag	8f5db6b03cf4ebba314fa5bcb15c149ec6207e6c	trial or output
-claude/life-two-stands	293c499ae5b07d3aab437fdd948fe7ad08ea2a54	merged in #867
-claude/life-ui	f3e0a9c46e4df453700d8797ededfc6b6ee77fb3	merged in #759
-claude/life-urban-life	4756dc9acdfa4eb77dc133802f1b06a3035fc682	merged in #843
-claude/life-ussishkin-true	53b654e86282a693fd5f450234f866e9336202d7	merged in #897
-claude/life-voice-sample	997191549c2b015d5dfb3f44bbe4b4103e788b4c	trial or output
-claude/life-ways-and-note	e99529516a6479d1dd297f4225bb815127e21b47	merged in #729
-claude/life-weekly-ui	26b755f7abc7954cc3d87c5e15c7e311d18b4795	merged in #297
-claude/life-world-to-main	580f39fe0b4b15c2d8e909325797a25da0836f6e	merged in #716
-claude/life-zoom-missions	9115fc74c802f61d6b584d4877aae044fd8f66ff	merged in #349
-claude/login-fix	10fccc151afe4b9a372746b46e7c2f88e2180753	merged in #47
-claude/magazine-pass	3e002338bb9e78c933e5ed28c35cacb8dc87d36f	merged in #41
-claude/main-green	f34a01ddbd534b9624d337d0b15e10e56a0e2736	merged in #638
-claude/main-green-v2	3ad1673d82ad56ccbffaed256ae051230c434834	merged in #664
-claude/market-direct-listing	b704482fcb5e1bcfbc50633864cd42d792c9d10f	merged in #339
-claude/market-managed-listings	66ba797833544e4535c172e34816f9717cda2434	merged in #206
-claude/market-search-state	e966d975a3d124add376ddef47cf30b61e879d81	merged in #328
-claude/market-seed-shirts	20773a20737b951dc280e360cb828889f44cbff8	merged in #213
-claude/marketing-plan-v4	dd8ae385da9f1fc51e80f63f8d0d6c4caa21552f	merged in #327
-claude/marketing-qrcode	d754d0f108be253c18a76d525999f1b85afcab92	merged in #461
-claude/marketing-spread	a4ea8ad96372fc1096b55bffea02268f1acb138c	merged in #556
-claude/marketing-v3	c7e32902fb4df304765abfbb38544f315571f23f	merged in #315
-claude/marketing-v5	a447d707d528ca9f90da8cbbcffd62b2453b43f6	merged in #390
-claude/marketing-v6	3f2ac0b1b877a07d0720f22ca529900d497fbd4d	merged in #436
-claude/marketing-v8-back-pages	b4202417180cc90480b37300e0bd9c1b87a01dcb	merged in #516
-claude/matchday-automation	c0fc6411bd509c89f9b4aebbc13333282c3cf809	merged in #301
-claude/matchday-blog-rebased	0af710caf10451606f09a1f33dcbcb58b34c4797	merged in #360
-claude/meta-handoff	2f2f5fce6034c84ca66d7edc54269ae00f9e111f	merged in #448
-claude/meta-page-token	7eba824058257348975704d1a27c18daba75e495	merged in #450
-claude/meta-publish	eb164353172afe3e70e69c6c9386789f7a2260b3	merged in #381
-claude/migration-guard-2026-10-12	375c537346418d9cf1d8139c142242f342201a3a	merged in #170
-claude/migration-retire-fix	85d01088802718c4a07717c47685f9ca64822aa7	merged in #173
-claude/mobile-app-legends-banner	6d6c217f2f58ee83ffd04df1403cc5d8885e4c21	merged in #186
-claude/model-film-pace-crest	c5986b25665f1d78bc4ec962fdc2ecc240cca5d6	merged in #515
-claude/model-film-pao-aek-2	983a67e8db92fac3e22b6e9b150a7fccc0a77169	merged in #505
-claude/narrator	03f16405f2f1e55f7e1cc72c2ba28080d9128e0c	merged in #377
-claude/narrator-choice	909e5acbe708308cf26595e3f2cca45a65cf9a62	merged in #378
-claude/no-shop-tick-cron	7337a5315625db623a67202d3d33e7c4ae851df5	merged in #794
-claude/olympiacos-all-players	a00085c516e2b089653d3cd10977128a8c274111	merged in #508
-claude/olympiacos-life-nights	5d0aa0df14db8dbf9f1d4148fed1fbdfb7cbcf4b	merged in #699
-claude/open-atalanta-maccabi-haifa	8e930b912cd79d758b56afd39653aaec62df3006	merged in #513
-claude/operator-ticket	fa1b06f7cd4c81ffa10f4df00ea7cb0e371ad8e0	merged in #433
-claude/origin-behind-proxy	5244e798d33562dba178bf743986a2b7f9c9a60f	merged in #488
-claude/our-games-banners	988417c8e0994f26f45270b27f3868a24b092f7a	merged in #205
-claude/our-games-tab	79ad732db57c99384fe8d15381f27a0b9db80f44	merged in #207
-claude/owner-hold-clubs	39cc7b8fe49247ec2d02c419ae993328a3c7f7c1	merged in #527
-claude/owner-music	6f7ec8adac1a9c66bea301323b61d9802dc2da59	merged in #406
-claude/owner-reel	5020e57ab630b3ccdbba34be1ed30ba9cc9117d8	merged in #445
-claude/owner-rule-2026-11-12	75de18b5e23e7b5efa39ab5110bb22a3ad83c2bf	merged in #465
-claude/page-audit	4481870f88641d3fe5fefdb5c94a54bdd12776e8	merged in #40
-claude/people-registry	e99b854b717efef90a2fdfd7a10289037f977bc1	merged in #601
-claude/perf-ci-2026-10-11	62d8a66560243ed4e984d7230a0f4daebe10a9a6	merged in #159
-claude/personal-area	147a389546e8a5f382e13ab51010090936d0fbbc	merged in #42
-claude/pinned-shortcuts	4d835259f66da70c74791f79e3d1f59b40808b4b	merged in #323
-claude/pitch-deps	0abaf5a87dc8a94293f70ae92a041b6513f9bff6	merged in #463
-claude/player-control-center	488305d18866c29c07a4f40c091560a356083898	merged in #147
-claude/player-control-center-2	45ac92baea1686ea566b39e84f97662c280ee370	merged in #149
-claude/player-desk-link	fc56c3148d022e329d54b89e5bc12977475728fb	merged in #151
-claude/players-desk-bulk	0a238f17d322012fdfe6f4b026b262ca75b2cb26	merged in #195
-claude/press-dark-club-ground	cef01612ae1508f84e55d4245232e2345ec28577	merged in #715
-claude/pwa-two-apps	adfedf25c0798827f3a57920a6a336ca631469db	merged in #810
-claude/quota-and-admin	84e13ae683300c99ca86c4e46db0f80b0f05907a	merged in #435
-claude/real-madrid-athens	2eafe1bc6e53f59148966b3d2f3448887ca7adc9	merged in #376
-claude/repo-cleanup	5404b7580397c9a742e2adecf471f655b74c9a1b	merged in #874
-claude/research-2026-10-20	89edc2ff84f2362980b6743a16a742604f7da9fc	merged in #250
-claude/research-attach	201d4d6289a4ddfd1a5bcf13f6765a6c1dea0620	merged in #185
-claude/research-desk	03db2bf76ea6e1fd8f79848c984abc92c6a4061b	merged in #449
-claude/research-desk-life	bc398a1e780e34eaafd2a3ebcffa733c658a4277	merged in #199
-claude/research-publish-on-latest	c33b0466389022bb8c9869c49cfc5bf46850d08c	merged in #727
-claude/review-fixes	cf0a0ca419e49fc766cf7426523a6f1f76bcd727	merged in #454
-claude/rule-125	d8aa3b089c078415cc7bb4c107da8f8a311c9fa6	merged in #252
-claude/rule-126-walls	2b90dc76119dda3ac0e78709a893bb85bbe48544	merged in #298
-claude/rule-no-parallax-slice	00b6de5309eb24824bc2c1d3e86dc5a2244ae612	merged in #510
-claude/rule-owner-eyewitness	90e3509de466dd051a5026c898cc4394eacd0ec6	merged in #890
-claude/rumble-add-players	42652d1bbe9785ec08a14c0b707b09049bf95a9e	merged in #146
-claude/rumble-economy	3269d9a957af4d4d142401a48087b7dc2e1d9446	merged in #143
-claude/rumble-from-legends	20f7da877d8d2aa020ff2617f1a2b79c6093b4b4	merged in #597
-claude/rumble-h2h	9e1ac2fe1ad1794fd0c0101866ce9d1c62ddc668	merged in #139
-claude/rumble-port	d6bcbb6d89c1999d92466809482d4a6e5349fc27	merged in #45
-claude/rumble-prices-review	e9aec2a89a9dddeeb4b3851856d980e2abf3aa40	merged in #144
-claude/rumble-pricing	265045e8ed26f4bd89e2cd16cf318bb288d26668	merged in #142
-claude/rumble-squad-people-aek-sources	dfc9b28ef6544d29ae0722052ca9d8bb24f53376	merged in #187
-claude/rumble-xi	42568471caadea3a75fe26b954aa4a3764d73402	merged in #141
-claude/rush-city	265b908aece4a3f3654ca5b68175938e2f3872d6	merged in #268
-claude/rush-city-2	327e9edecfe52f2a1e414b7646d052f5cf4f4c93	merged in #270
-claude/sale-desk-smart	22f554c9f0ca6a5f07c838708c6dfe913b47d7d0	merged in #640
-claude/sale-teaser	26bdba738cb7684babe1beb5e366c67b2e2a5d54	merged in #639
-claude/say-st-pauli	03e013d1c1c6230227fc068e88ca3e2b261e54fd	merged in #498
-claude/seo-clubs-canonical	1b214f8a3fd9a79b757bbac651c6ff7293ad5377	merged in #247
-claude/seo-publisher-pages-club-meta	3693b175c6ab7976a7ae7cc42495565e30a6c4ff	merged in #340
-claude/share-perfect	7174b28eacd096efd8b3da10939bb0a7964ad2c8	merged in #63
-claude/share-studio-v3	180bb0cf6dd5a46e12aaae556cbe109196ea37f6	merged in #61
-claude/shop-clubs-crests	b0d42698a82fa92a3c2580681daedefe2aa34399	merged in #644
-claude/shop-europe-first	efb939a8ce4708392d2263cf58d7974503e824e5	merged in #631
-claude/shop-frame-xi	3a47cc0f49a2176d7fdded792d97039bcb927d06	merged in #543
-claude/shop-fresh-read	60d7753793c3d547d8a3974ee62f9751d80a3672	merged in #467
-claude/shop-lookbook	3c9a79ad995e0ce92e078320557d7b99d209f652	merged in #547
-claude/shop-lookbook-pale	20a59de6c99991dec07eab6e825a6e8984f6f0e8	merged in #548
-claude/shop-photos-heal	ecac64e3f995f5e23701c4d98febe8fff89e89d2	merged in #787
-claude/shop-printify-mobile-hook	ecc4bb813b19802f87f9bb66941b3eb7247161f2	merged in #466
-claude/shop-sleeves-club-colour	57d910482712fd6981d5a005090fe9ed517c2ea8	merged in #784
-claude/shop-sleeves-ebay-1214	406f3cfa22ad17454ee1a2314b50f8a0c4ea5b37	merged in #783
-claude/short-venue	1ee4bf2bdbe87c3424ccb16b1219e72ae71164a0	merged in #495
-claude/social-art-carousel	79817528dd6f13f78af641404d97347b1624c6b5	merged in #317
-claude/social-v4	f08685bbca5c43614048e5d9a74ffb9bddcef6e7	merged in #526
-claude/social-v4-url	930106b9e7e516e41488d6f6a08579161ba374f3	merged in #534
-claude/sound-levels	442f1b1aafbad34f1874ade18ff2120859a789c4	merged in #405
-claude/speed-cold-start	76d0885762f1aec71c6da4e2c7706a4bc924aba2	merged in #236
-claude/sportsdb-check	d0a28470641dd51b54ae8ec0ec6657700b82f540	merged in #180
-claude/stable-research	d12312b32e8fc7839f7b0bb48f78e6f6ce94ee21	merged in #39
-claude/storage	eec20409cc0ccd34e314beeafdfe70096ec67da4	merged in #48
-claude/stories-film-2	69c88876b2691f57f426bd1187bcbcf6a21a2b81	merged in #358
-claude/stories-film-3	37c8917cb9b7899d287f1e1c5ab60d4d1721e0a4	merged in #359
-claude/stories-film-3b	58b281fad654db9d4c14a156dbc5674c0ce35634	merged in #361
-claude/stories-free-and-pilot	7cb5024461873a4f1a74ffed1ca4ba2787ca414f	merged in #357
-claude/stories-published-1103	0a550fa28494a07ada4919587346f9470d16d07a	merged in #369
-claude/stories-social	0a1e70ee5d19fd0393ace1a5130977c63aa978c6	merged in #386
-claude/stories-studio-v2	4153c7281e1cf4630a9e0cacb799659f6b238150	merged in #362
-claude/stories-two-lanes	544875e07dc1e5ad29e8ca561a64e04c1bc792ab	merged in #673
-claude/stories-zrinjski	4c1665a41884a785f7a58fb8c26a1bf5ebb01aaf	merged in #365
-claude/studio-atlas	7c95b5b27ea39d8ad5f9cbca3c4b41d4f7a20a19	merged in #582
-claude/studio-atlas-journeys	7d209f6d46785f0ec3cfa3abaa42e32e739d1bd1	merged in #586
-claude/studio-batch-1	c7813e5a4d94861ae15acb47069e62b316ebe348	merged in #474
-claude/studio-batch-2	4d516a4de16310b94645c0723f881e2ea7a043ae	merged in #476
-claude/studio-batch-3	d6676609b56a9a783190df55c7f00032483faac4	merged in #481
-claude/studio-batch-4b	76ca5ea3de81031c2369a49cfcddb32f18be46d7	merged in #486
-claude/studio-batch-5	8b9568cd23259395de00975b13eb4f4c699bb97a	merged in #487
-claude/studio-cast-fixes	b089b0e00a8c364360d5ed5f7be741ca845cb819	merged in #589
-claude/studio-crew	e58f8490f6ee964ea19e13148fba9c2d3b222680	merged in #695
-claude/studio-desk	a20a175329294a98813e703a59e8639dca8ab6e6	merged in #400
-claude/studio-drama-desk	34dfaba6aa3fa9f5cf734cba8a3510fb779a1fa2	merged in #584
-claude/studio-drive	fa47e4c4edd739483457a5438776ffeff5e96974	merged in #389
-claude/studio-film-mode	cc6c4fbff46f59ee939a6edc1e57cefef70d9977	merged in #574
-claude/studio-look	a316f13891717f24a38a5facd58dbeb86e468be1	merged in #703
-claude/studio-objects	b0bd574b3f9b94484d9d78b514c1c0435e1978b9	merged in #531
-claude/studio-open-bookend	a3ced49a492f0b0224635bf7b4cc761b135bc92f	merged in #524
-claude/studio-operator-ops	b2591bf2b6e887a43f8620143a7e5d2a3334cef9	merged in #431
-claude/studio-owner-media	ea47b6595d901ad64bf377a18e849917aa9c6964	merged in #667
-claude/studio-press-owner-art	08cd9fe1a95acd1ac71c902c8f271941a22f08da	merged in #712
-claude/studio-reference-cta	fa68a9fa42a9e7430848468432b7b1e2dfadd171	merged in #693
-claude/studio-resilience	a2e128047f6e477106e2ce07bb08ba10aef12df8	merged in #437
-claude/studio-round-1108	fdfbb04e141dd45c4050507675ea1f8c912eb976	merged in #426
-claude/studio-script-telling	a57403a442660579b9e6927a6554f87d5b5abf98	merged in #529
-claude/studio-seasons-partizan	2ba516b98cf9b0a3aef6671738a6f66d3fff5952	merged in #691
-claude/studio-sound	6b563d98a5de9aa91ae0b3d9e571cac0792eaf6a	merged in #384
-claude/studio-sound-stereo	693fdc979b27ff63f6c334c0865bbaebbcb84fe3	merged in #701
-claude/studio-story-engine	236f3a4e7d81d62ff55a1c4510fb8128d722b421	merged in #686
-claude/studio-story-first	3a026f0ca1390d0f1f9e15acde354f92f283d2d8	merged in #647
-claude/studio-story-material	219e288207c1a5b6bf8a59d26bac30b1763b8629	merged in #588
-claude/studio-story-room	68495c397544873cede15167893237a448c2faa7	merged in #687
-claude/studio-trim-ua	1a73b29aec3b46373e01c6b7d3a219344798d42e	merged in #462
-claude/studio-v3	008f8d31a797c15e301cf786b71a4b017ed8485b	merged in #382
-claude/studio-vox-pass	4a924f8e758ab4e80f4437023bcec7a71e262da0	merged in #572
-claude/sw-public-2026-10-11	44dc788cb5967f490db2c92c2cd1553fe81d15a2	merged in #163
-claude/tap-targets-2026-10-11	b99decc262962861479046918c4f710b576ad038	merged in #165
-claude/the-album	edf3179bcd4f56651f38fb20d988d6fce4017f54	merged in #602
-claude/thumb-hooks	1ea23c763c6d7833aacf8f3de6b5a6bc80c08bb9	merged in #407
-claude/tick-sharp-deps	2c2cbe224327b1f48c3fe7162fd7008e1f4d4669	merged in #314
-claude/town-graffiti	c56b8f5af0846ce8c395dfb722331370444c8461	merged in #269
-claude/town-light-eras	efadfd899f5a065cc7ef90611500b2f327bdbcb6	merged in #282
-claude/town-people	dd49b57f5364b8a5cc4caa5abb74dd166c81d210	merged in #280
-claude/trivia-forge	b402e2113dda2d1205e3011c574c018ab0619805	merged in #178
-claude/universe-bridge	38359eadd12a0d541ca216e1a1d46107242069b0	merged in #249
-claude/vercel-usage	c69f34b8fe808ec10e4ed8aef707fd9c00b1c89c	merged in #455
-claude/vlog-ashdod	5d1b5d6616f9a8ef85d747e9742844309c5d8492	merged in #370
-claude/vlog-auto	9d281c78c68afbb72bc26e7831a5712a66891147	merged in #395
-claude/vox	62bacafa0f92e1bcd6e69533c7069709e70a178b	merged in #402
-claude/vox-hyperframes	f1ff7dea3bb04bb7131b97e34aba68a816babbde	merged in #409
-claude/vox-yellow	f6ddcda179a02683747a90a95954dfbd413df2c3	merged in #404
-claude/wayfinding	bba41137ad391edb24d80fe56297301c8f3306de	merged in #633
-claude/welcome-and-club-picker	cd75250cf848ac5bcd3ed01c4f251447c6a8403b	merged in #637
-claude/welcome-instant	4b79cd6c6a1511f7cca095919dccf42d88473242	merged in #648
-claude/welcome-preload-media	8d7662fb51f07cb3f9c7c1fd4febb56bc1acb82b	merged in #650
-claude/wiki-years-keep	7c64f9e9c6cbd8233f711d1c454b342866f687f9	merged in #731
-claude/worker-env-dup	c807be4b0845dfc117cc26895c07830285f60394	merged in #714
-claude/worker-lane-race	0b42eb4875873e9365915a4dae599ad56b5b7528	merged in #707
-claude/worker-parity	b66ff2d002758374584f7074be23372bf27c4471	merged in #31
-claude/worker-primary	b14bbb1299ffb215c6c15ffbc97ad17b319d648f	merged in #459
-claude/worker-server-key	250ff4ad0df804956dc4931f1343a44e79c9c829	merged in #480
-claude/writer-context-numbers	31a0b1013fb3e74e00050faa5a30a0cca6189ae2	merged in #441
-claude/writer-salvage	7c8f14a39a2fb15481ed0350393f5c0f914d71d1	merged in #492
-claude/writer-waits	f6974a24841624859e3e523dc7e98777aae99d4e	merged in #394
-claude/writer-waits-2	c1e814cae849a2af4f8e8b2d1bf440c3a08d542e	merged in #397
-claude/x-publish	6f5dd62811c9951848cc7982d5e047c1ad68ae92	merged in #385
-claude/yellow-hapoel-only	3531784f0d3ec91fbe37b1d6b1378e44c6025ac8	merged in #741
-claude/zrinjski-away-days	25200bbce3cb1d9cf32cab8535af9e23dcada9b0	merged in #134
-claude/zrinjski-away-story	748dd4e9a2e5799e906e08eabe33f8e4fecbfbe5	merged in #135
-claude/zrinjski-full	5046e4af88555c464652358efaad52d15c04f583	merged in #73
-cleanup-approvals	fcef2685ba6d8acd566dfc9115a28b26ebe48aa1	merged in #594
-club-app-shell	a157748ca91aa28f2bce64df4f277c41e55d605a	merged in #79
-codex/admin-first-load	64ea3b44a714fa751c1546d0a64052b5e9f0ab97	merged in #425
-codex/archive-recovery-2026-10-18	1c03c6b0df78ee01a5e872de973fdb78c3a4bc51	merged in #234
-codex/automatic-match-archive	a1b6b2216aa3ab9807cf1a5c728cb65554fa9f83	merged in #775
-codex/celtic-2024-home-artwork	fa1b1b97f016af30fec2192cec0f3306bc11b9bc	merged in #346
-codex/classified-production-choices	bb54e9121e0fd826ee76fef9a574b20680927b1a	merged in #421
-codex/fix-build-graph-performance	cc590cfefff65d892255213610bd16b94d443535	merged in #419
-codex/football-stories-animatic	dbbeab69e17231a72d4b7d868320432a333221ee	merged in #353
-codex/historical-goals-2026-10-19	8a4cf11cde2464ad7bd7b3e37cdb8eeba02247f7	merged in #237
-codex/kit-archive-integrity	53253477bfea6a6086dc3de6e66206d7a18a1dc5	merged in #773
-codex/kit-artwork-identity	16259a2b031e3e5da0d948ccf06066424c930639	merged in #338
-codex/kit-game-experience	b24c6614d1822ccd2bc237f8edac6bddc6d2b0cb	merged in #679
-codex/kit-original-colours	c6e3019e4358c29dc80ad37483ce0c76e5c958a5	merged in #681
-codex/kit-rendering-corrections	09c86e80338fede89fefd7fe157f0a808333ceca	merged in #336
-codex/kit-sponsor-fidelity	ac737bf5a3479e9e3a25a25ea626f1a2ac4edba8	merged in #561
-codex/life-direction-review	ffd758ecd0f6594897c029bd26544afb469879c3	merged in #862
-codex/life-existing-materials	7cd89d9483e558204782c0cf0870578a15e1ee72	merged in #782
-codex/life-mission-graphics-20261215	37172167dbb402d6229dfe76ed850da12bab11e1	merged in #795
-codex/life-optics	03c22976e0cc1aca21ba777cf7fd6bbe81115951	merged in #864
-codex/life-pilot-guides-dec20	0c89f8f63f4826525881220391179f2c832da4f6	merged in #860
-codex/life-private-pilot-entry-dec20	9cb611a89051710b8368916e0211959f814220bd	merged in #859
-codex/life-rehearsal-city	ddd0a5c5c07021772aeaf7b6eddba151add6c860	merged in #827
-codex/life-room-identities-dec19	164f650b66838611efe887fdd83882dd791ecfeb	merged in #846
-codex/life-shared-march-dec23	07a084efeb1d96c0317c13a8f34aa0e73b479a02	merged in #921
-codex/life-street-closeup	66e8b70b7a6d46086187d7ba924a3e2db2ecd936	merged in #785
-codex/life-street-discovery	ae746d206633d91a8595fd09325cfe05674adea9	merged in #826
-codex/life-street-light	7c0d63e9cb9f515b6e1ceffeb348d65e6097e95b	merged in #781
-codex/life-street-pass	324cf8a6650162f08920b4e2d6a66c7565298f30	merged in #861
-codex/life-street-reactions	cac7027550e08111828cac758765723826edf38e	merged in #842
-codex/life-supporters-matchday-22	6eed0861d6620d7c7b5786b9cc47a6a92d648b21	merged in #910
-codex/life-terrace-crew-898	1846bd734ae82d471fc677cec693ecde92b0001a	merged in #902
-codex/life-visual-pass	9281b43a6e1945d93af21062dde60e2fa871603c	merged in #863
-codex/panathinaikos-2024-kit-artwork	4eddb06f8482568ad55f892a3354194b57f7adf9	merged in #337
-codex/studio-approval-recovery	f014e310471b2e2f54ccf420447cb587039d332b	merged in #682
-codex/studio-archive-goals	84f4693fd456a64fcded14cd7a51c4eebd2cbc68	merged in #417
-codex/studio-classified-productions	4639707a02e1ba1893ea8a0d2f2c732c40e68b11	merged in #416
-codex/studio-cleanup-commons	b61b6e3c1bb8b9befc335241ddd50f553771dccb	merged in #412
-codex/studio-editorial-room	9a219eec89f060e342d64bc63e1630bb7281639c	merged in #423
-codex/studio-football-accuracy	9a70aca3a10444d137f0c8d15609f622252f92a3	merged in #414
-codex/studio-owner-story-documents	a95be2f5037bc9fdce12ae301a63c11f990fd60c	merged in #418
-codex/studio-reduce-cpu-polling	3809690759357f05ba6d2115907c9c4257290a26	merged in #420
-codex/studio-required-pictures	8c6e4ebe753e31945d429c18dceeb4c637fdf510	merged in #411
-codex/studio-synced-match-score	adf915cabfe03e881f0a52e036e51a507d6e2661	merged in #422
-codex/supporter-trivia-recall	049970dbf483cf54135853eba573915460615b2c	merged in #747
-codex/synchronize-kit-archive	4a30618364999fa38ad4c82ef72cac4f13509433	merged in #774
-codex/telegram-experience-2026-10-16	a4abf61d3b4dc13fddf1ac056efd52545fbb120c	merged in #224
-codex/telegram-full-app-2026-10-17	e8096e17897d1e9df6e8eacc09589ccac38c7f27	merged in #227
-codex/telegram-mini-app-test-2026-10-16	929417ebedb710dcae7ec820855881071e687f5f	merged in #221
-codex/trivia-editorial-2026-10-21	9e8a2aaa106f8d12f7a585cd62b2aee38f22b209	merged in #253
-control-room-fix	df8c88544d06557b16c27c6667a04d938d5fe7ec	merged in #93
-docs/flow-operator-video-capture	182e41fa4fe14ab7b984535b35ba462c71753796	merged in #509
-drive-pull-out/anthology-pao	1fc37e5034e79645f90958f8dc197a6799ccefde	trial or output
-drive-pull-out/barbados-1994	ed3069cc3e7fa1ccd1196e90b22117d9813e8394	trial or output
-drive-pull-out/barbados-94	c3ca36f03993b384b98c85c547e4c137a9364647	trial or output
-drive-pull-out/pao-aek	528d02ecf261d9704dd04583746476930ef00226	trial or output
-drive-pull/anthology-pao	59b8b7d9bc2730a6f363d4a1a157750601dfefa3	trial or output
-drive-pull/barbados-1994	f34c773423cbfa4c5315b27e95c8e6beb6bbadd9	trial or output
-drive-pull/barbados-94	6d16f7f8b4bf5126739769eb11ada73a8f7755c7	trial or output
-drive-pull/pao-aek	a758d251339ed86abfe1ae7dc5640690e28433a4	trial or output
-feat/approve-all	24ff77279f33d90b7eda846e1d7df261dd3a9407	merged in #112
-feat/contributions	9bf72e8620bfda738a32086f9ffd3963c880bcd2	merged in #111
-feat/deal-refresh	66b7141973bf5bcfc9fa68fa479e1200aed4c3e1	merged in #106
-feat/gates-wave-1	27271a876fbfb2764bc82e82ad5eeeed8330b0d4	merged in #92
-feat/gates-worker-parity	223d2d39a8ab68df9610b6b48d698bd1a54f0987	merged in #67
-feat/hapoel-petah-tikva-core	c42a69a3a3e16f78e4c7ab7790618da06ac723f5	merged in #10
-feat/hub-market-brand	b3f39588cbeb670bd602f2d102bfce477aad09ba	merged in #98
-feat/life-town-engine	d50f967b5d24cbf73efa755ce87d045bffec3adf	merged in #53
-feat/m1-multiclub-timeline	a22033b96e1d6a0a1f5264b602b5cc619553d94c	merged in #3
-feat/m2-club-identity	6eea761d616f4baa560e29c5ffc97bd26273abe4	merged in #5
-feat/market-alerts	b6a3f019fc1ec1e985fae5717cd7724c95b67437	merged in #105
-feat/market-redesign	81eb540797b1115f96606e5db86b4dc5ca0b94cc	merged in #95
-feat/marketing-english	4e22841c8296390c9abcdbdc9c293e6900eca2a8	merged in #304
-feat/marketing-telegram	4055329e66fb7b6d98a1aa76ed005038012c7d50	merged in #302
-feat/marketing-telegram-actions	7bddb883c2761938d2dec770f0eb3ff612577ea4	merged in #303
-feat/olympiacos-conflicts	57945152b071ca7004a435c8d27676a67f4c9279	merged in #114
-feat/privacy-personal	f8bc71213df2c198de099ec95767e77a69e6891f	merged in #113
-feat/rest-of-world	f9dbfdf2d158a331e8bdc336b7196c90b6597578	merged in #108
-feat/server-search	9600d68897c8e809b5a20d23667be8dd1e62c555	merged in #104
-feat/shared-gates-wave-a	13f617a04621fd35e7c7b14da558003eaa28fdbd	merged in #6
-feat/shirt-popup	5d6edafb181f9bd38627bf5f1238cdca124d3979	merged in #103
-feat/sso	0dbe6165bf07ce9f5e008395634dbab9dbfa61aa	merged in #243
-feat/zrinjski-archive-next-gates	669321ef5907be24c1b27d05cb0b3f17c5061ef1	merged in #8
-feature/kit-locker-console	8b13e2ece52eb6e30703a85784f2956b66650902	merged in #750
-feature/kit-room-archive-print	fc64d8cbf099820c62613e40e15a28e11bc4d626	merged in #748
-feature/rumble-expanded-pricing-v2	2cc93d4104179e29dcbccebc018dacc551863376	merged in #145
-feature/shirt-room-first-screen	c12f5c02ccd88adeb6b231d2654a4d5415c2029f	merged in #749
-fix-film-pool	3d179202403cdd4af5df613d56c4b6d7a6e8837b	merged in #669
-fix/archive-source-first	eba66144ce00dee2e79270b94c29f5bf594fb0e8	merged in #752
-fix/club-links	7bbae0dfb17fa7f7ca3daef4473748f59dc20f2c	merged in #100
-fix/evaluation-db-files	e716fb2dc6c303556c10817e8f7180b1cd4a8dd9	merged in #94
-fix/flow-queue-body-limit	7ee39b589b733c4c6d6396ad64cf95bdc56723ba	merged in #496
-fix/hapoel-player-identity-audit-20261011	0df54702bc7397556165af07018e06c3956f2414	merged in #154
-fix/kit-catalogue-references	7a3abb0e7507865be575e10f36679a6b9c1d7873	merged in #753
-fix/kit-vector-archive-validation	8ca440f3f73500e1f7487d8f68dd18c78a7b9bcb	merged in #777
-fix/left-right-positions	c2e1e4bfab680c0cdfa2b28106709caf8f1c6fae	merged in #566
-fix/life-city-spatial-batches	13150270685daa2bb8d0f819b7f2f47b127953dd	merged in #820
-fix/memory-deck	12d650c3e5d743930ffd4b99afcef08c548aa3f5	merged in #539
-fix/meta-carousel-page-token	7e4c2571c73d160c2beba2a6436d60474e9a7a2a	merged in #770
-fix/rescan-2	e7adddaaae9579cacd494197ff19df91aafce8b5	merged in #99
-fix/shared-gates-verification	dca1ab71831d171309d4dfc2d7005147dffaf68d	merged in #9
-fix/zrinjski-player-dupes	a9970ba1e125ab3fd557a111bb24bf843e54ee6b	merged in #115
-google-home-return	acd15d1e9f4df693f120e54bc1749defac3c8c73	merged in #97
-hapoel-life-parity	3b84915dbdd9a034190168b70aca40c45d3ad991	merged in #107
-hub-compact	3cbe8481440670f499d2ba0967de030fef7424c5	merged in #85
-hub-polish	a1fa132b00a66da46a367e240b54039d93092233	merged in #83
-kit-cache-bust	9be40afad1b33023a7e5e4943edb8391094b27a5	merged in #578
-kits/colour-wave	6e6adcf163500846c54d2b714f95506c2146dca7	merged in #540
-kits/print-crop	3d739b59d9a64e76b784c609d4697d14adcdccbd	merged in #554
-life-city-bench/claude/adoring-goldberg-p0pten	1c37f33b0f51560d3a9f09ce4e00c3a55a049648	trial or output
-life-city-bench/claude/life-bloomfield-finish	600faae13f3a9f6d007143ad00a8b3b7d4b2c880	trial or output
-life-city-bench/claude/life-city-edge	d45b3ba3d875f487b8115a70ef68ef20167780f6	trial or output
-life-city-bench/claude/life-far-street	3f33a9fb508cca26a929cb38b0bd9c8c6e1fd54b	trial or output
-life-city-bench/claude/life-first-time	d6b9258b086ef2f2fa3eb2b217a25f8d3f8defa7	trial or output
-life-city-bench/claude/life-grounds-clear	77953e5c8c70d17eda97bef70ac8883bdbe0215a	trial or output
-life-city-bench/claude/life-human-walk	e4a01362828085cd8ee9560af666e8072194002c	trial or output
-life-city-bench/claude/life-lit-windows	c58bd2b95cae80159f2b6f85679b4df716d4ab4a	trial or output
-life-city-bench/claude/life-map-drawings	59bba1b58bf1226a7e6d3505500b13a12533a9af	trial or output
-life-city-bench/claude/life-opening-film	53c41d1a339ee1357155a7b60e79877a0aae40ec	trial or output
-life-city-bench/claude/life-polish-next	1420f37e52bb1dbfd943d4d0fdcad2a019103486	trial or output
-life-city-bench/claude/life-polish-sound-ui	ae3c84768605ab9d8a61a33130add128cac7d683	trial or output
-life-city-bench/claude/life-rooms-finish	148722ad0bbd01cb8bc4ccfae2b37efbb46bb67b	trial or output
-life-city-bench/claude/life-rooms-lived-in	25782cf3bad8f4afda54f22d7b09f2cf6e120a64	trial or output
-life-city-bench/claude/life-screens-round	152e816ef05c3324040c94b8129269df4cd5e2d2	trial or output
-life-city-bench/claude/life-stadium-temple	b104da4b4d7a4eaf3ad445e06307dab27dc8f183	trial or output
-life-city-bench/claude/pensive-albattani-1ybmr0	fb8fb7ff5f6cf08e8fbeabbf5c214d41e68ceb1d	trial or output
-life-closed-v2	e8f48c87b189ad261cd702b0746a05cd45435fbb	merged in #659
-life-feel-pass	d501e87ed24ce669251ec08cc41902981bfd0a17	merged in #33
-life-frames/claude/adoring-goldberg-p0pten	f361c44e2e39653fae5c1d4eba86c1eed2fa3f40	trial or output
-life-frames/claude/life-opening-film	f4ba67cd170f2bb49c2697297c2af49f42d994e2	trial or output
-life-frames/claude/life-title-night-frames	57f562ffbad7e4c76e06438d10a19acdff5605ba	trial or output
-life-frames/claude/pensive-albattani-1ybmr0	eacf8a05cbfd927cd19079b8de66ef5fba187497	trial or output
-life-keep-art	d6ae32d7c63224f49710a9f7afd90f7978614c14	merged in #37
-life-play-feel-2	0dacca53b0bf2e3eb18b21f20be087721faacf2c	merged in #34
-life-play-v6	36115fe8a3922ee9a2f264a5f515065728b43401	merged in #82
-life-playtest/claude/adoring-goldberg-p0pten	d3f53cd3e0e23e572d88e772e2fe6704d6c0335c	trial or output
-life-playtest/claude/life-bloomfield-finish	aa9d91bacc8c28d1cd3f8bbb3e005979ce11f161	trial or output
-life-playtest/claude/life-city-edge	338d0d8b2f56c5cdf8938754bd23fce0fce08dcc	trial or output
-life-playtest/claude/life-far-street	6ecc7cf021ca7a0f873da451bf1db11eeed3a204	trial or output
-life-playtest/claude/life-first-time	d634445fe8de3d1707386a3bbedca205e4e894ce	trial or output
-life-playtest/claude/life-grounds-clear	81fa3f989b680452caca208824569a235984731e	trial or output
-life-playtest/claude/life-human-walk	2cff366f04d55fe0853e2461483dd38113faca0a	trial or output
-life-playtest/claude/life-lit-windows	5cd62773faadbaf54a410f7e13dd720b10293bd5	trial or output
-life-playtest/claude/life-map-drawings	05e9cc7250427c5b56649d4a1470f35cd00fb927	trial or output
-life-playtest/claude/life-opening-film	3d882842a1dcfd6d05665cf66aa5710adc995227	trial or output
-life-playtest/claude/life-polish-next	f257ddba4c8d3aa636ba71e74c66fca12350d1f0	trial or output
-life-playtest/claude/life-polish-sound-ui	47d946045ea624d0deaaecb0c9a7ed559b828686	trial or output
-life-playtest/claude/life-rooms-finish	052fb3a59de0b30fa35d1f5601a46a8cde2f7b8f	trial or output
-life-playtest/claude/life-rooms-lived-in	7b58e27240cec00be1a4689603a00f46dac69db7	trial or output
-life-playtest/claude/life-screens-round	aa6826bdfa2263eae2bb598aa1c6acc3c7658e13	trial or output
-life-playtest/claude/life-stadium-temple	346ffa6667c6efcbac3b97b6936f5e28d2ab00c1	trial or output
-life-playtest/claude/pensive-albattani-1ybmr0	83452f9c3252ec34822199322ace5790c91a6b13	trial or output
-life-real-sound	6341153cd51a8cf8b2b55aae1713698888a80cb4	merged in #35
-life-soon-abs	cf6a50d5724e39138ea3ca562482f932a213ed61	merged in #666
-life-soon-redirect	d3ffb2001bd3b440d2ba438eac132b5e946a3f54	merged in #660
-life-studio/claude/life-bloomfield-old	40d1b6a8c033125b560d20975811e5cf47c847d3	trial or output
-life-studio/claude/life-city-depth	cef505026670dc11afb75346586f3e4209e8e48a	trial or output
-life-studio/claude/life-rooms-real	2e9c4642e4db01afeba4d45dc498f45297b698db	trial or output
-life-studio/claude/life-speech	11f6af8284fad93849ed48ff2bf82754eb256c53	trial or output
-life-studio/claude/life-street-objects	5561608ece712f204d6144942e37ddb9fd0f9f67	trial or output
-life-studio/claude/life-street-objects-goods	40ab48d8720db3be7f4105fee2c754bb740e0056	trial or output
-life-studio/claude/life-studio	e8968cc56f573fdf1a3134c77d9eb30714fc3c72	trial or output
-life-studio/claude/life-three-away-grounds	a5bce91ea96c49e8aaccf4115974c632d9c76495	trial or output
-life-studio/codex/life-supporters-matchday-22	31624c890624b3a2631b6f4a914610c06512fce1	trial or output
-life-town-people-v3	87f4a973abbb782acf1fc65459ed201e0482c50b	merged in #59
-life-town-people-v5	e9a4410a0e840cfbc873e69b408246e579f1cecd	merged in #74
-life/archive-readability	d94222aa2966405d6711889c3c947190274e9330	merged in #366
-life/arena-home-street-detail	d6aa557a5d95d5a0a24ffc1401a45d933cd675a3	merged in #811
-life/assets-round	8bca6c72316644c3729f2045b25b1cfd06339c2f	merged in #331
-life/body-round	d911eefe31dcd325e43af1b23c7a55a12c1d0089	merged in #332
-life/cast-portraits-and-age	ef636af20998769573461c30221aa5be5c7158ba	merged in #812
-life/club-basketball-hall-ussishkin	66c4cd7050ccd3fd90754f99adcca1967ed8967b	merged in #804
-life/club-memories-arcade	750e60d864f5286740082d3452e7aab50c19e5ea	merged in #801
-life/club-parity	7811d34ff63224d2d7461df55a2cbd0f7811e814	merged in #364
-life/graphics-gta-round-wip	5595380e160f54bb68132f6b23bc1bd84d2fa248	merged in #351
-life/gta-round	4fac41dd72a663fdd2dd15162c9d17f771844f8e	merged in #333
-life/mobile-missions-touch-48	cd1965d634a2d3a1f3734d6704980b9908eb0aa7	merged in #796
-life/season-one	2d4b462c1341a21870fad93e055a8fe5ac26a7c2	merged in #330
-life/zrinjski-1994-check	009db7a19d6d2f9cc87a70f814309f72d111d468	merged in #368
-marketing-30-days-campaigns	246d176accfb1ef3ac839f34f4da5ac54d587d2e	merged in #657
-marketing-campaigns-apply	f5dd70f9588a6cd4dad0fa97018f79922842085f	merged in #661
-marketing-kit-v2	5be6ee70a938fa6499ab2e6e601fa1838847b8a4	merged in #312
-marketing-v2	3ba44827126eb72d8560c7413807e1cd6e115a3a	merged in #310
-marketing-v6	ea407cdad1b1e7909ae8717ed38a9fbe28f25c78	merged in #762
-marketing-visual-diag	fb1579c9374aaf9114bb35a6caa2e22c03ef2061	merged in #313
-marketing-visuals	3e33c93e7f5f2d429fb4e65ec5df856b159c890b	merged in #305
-marketing-wave-2	7268053ac339aeb5c8871c96e5c4614b29fb12a6	merged in #668
-media-pull-out/before-italy	3ac8db65ab767012cc14e52bac54af0911c30064	trial or output
-media-pull/before-italy	6c691ffd9bda766ce54a2c48efefe7bdc0942757	trial or output
-nav/menus	0a1c079801b7937e0fae16c8a60148859b9ba5de	merged in #512
-nav/tabbar	1398cf7e7224dfb09fb8da7b723cd6c918300055	merged in #514
-partizan-red	ccf6ef6d903325641faa0f6a87e1a76670195e26	merged in #674
-pay/email-delivery	bc12a7daa5824b15e32ed2bb5bab4bb6fcb77a1c	merged in #570
-pay/email-required	a065509d56dec037647344eccea1a35070602982	merged in #576
-pay/file-ready	dd04578aad86810fd50002e5fbdac195683f2fdc	merged in #583
-pay/stripe-foundation	e7a4c2ed901e3292c733f5b60307b524c7a6065c	merged in #567
-perf/ci-shards-dec17	90ed9be95e0e8a8906473a32bc9f0f9e0cc2511a	merged in #821
-perf/city-framing-dec17	2266e0564c51437cd257c5e4d40875281556d936	merged in #824
-perf/life-city-boot-dec17	254ae16d6c23318136111b19e36c1a059d7cf316	merged in #823
-perf/life-district-navigation-dec17	7822c80b16958f0732dee3464d1914109422a424	merged in #825
-perf/life-input-dec17	80d000387e4035202de034d8057726e71bb42b5b	merged in #822
-polish/english-drive-speed	fb18867c845a8e06cf8fabe83cc2ee2bba8c5c55	merged in #558
-polish/town-bodies	238c5bf16fae6ec305615c443cbfaa849d4d5f0c	merged in #56
-polish/town-english	542e0109042aefa501cd3772a9c3f0b85d12aab0	merged in #55
-polish/town-mobile-clean	9df671a7018fe53d1620aa458fba95b2859a249b	merged in #54
-portal/registry-host	f91b34156960eb01f123b5260ebf29d884b0a70c	merged in #2
-precheck-hold/claude/life-screens-round	134e99741b4abacf3915e1693a47da52ddf97e0e	trial or output
-precheck/claude/life-bloomfield-old	3768a0b99ff22594ac55cb6cbcd31878dd01d37b	trial or output
-precheck/claude/life-characters-real	7b29df163a14cca87e126fd3c37c3ab46622f01a	trial or output
-precheck/claude/life-city-depth	bf1791841fb8e34fb6b999e1635d4ec54d9d5d72	trial or output
-precheck/claude/life-graphics-round	71994efcef648963d7c85a870dac94ff85c475f1	trial or output
-precheck/claude/life-hero-waited-for	c4291029da556f8910a5f12e8f212397bcce7c76	trial or output
-precheck/claude/life-live-films-only	2b1503747db889f6a95b5bbc0c6eb5981c0e01cb	trial or output
-precheck/claude/life-opens-again	5df11f00e1766edef7909ac7e591a480d14a85ce	trial or output
-precheck/claude/life-owner-905-fix	4c6de12b07a39f2f9312d6e37c554bda395704c0	trial or output
-precheck/claude/life-owner-905-fix2	1ea2be78c1249b7ec92ec7c3c83f3c3330240141	trial or output
-precheck/claude/life-owner-905-fix3	9a272c1a5a5408b59e4a9929ed735e18e8d68dfa	trial or output
-precheck/claude/life-pets-real	210880bf3bb279323d04ce749955d1ce40ae29fe	trial or output
-precheck/claude/life-phone-picture	4550a5f22670eee576e9fc9f4aeee4df3c8ed740	trial or output
-precheck/claude/life-phone-sharp	82fdfadb7c3aab50cee00847e58e7b6b7c13894e	trial or output
-precheck/claude/life-rooms-real	ee9f8e81f10e689c72a30c9170f04b9615314c03	trial or output
-precheck/claude/life-screens-round	654ccfc7ea9c6d475e733fa730e803fe812ffa60	trial or output
-precheck/claude/life-shop-experience	0a74f307efed2fe1ac5208d46c77cf51491bb6c2	trial or output
-precheck/claude/life-speech	a8e3ce85a0a29f66c2519c4486a0a8674b001190	trial or output
-precheck/claude/life-stadium-temple	d220664c5b1452664926bb03f8947b756b8fd4ef	trial or output
-precheck/claude/life-story-overhaul	33db9db38cdf0b40a53af1c7cd7afae6ac28808e	trial or output
-precheck/claude/life-story-round	b27d78801226ddb7625a201784caab7a01fdd8bd	trial or output
-precheck/claude/life-street-objects	d556cbcb65035ac8e5d516005ca7e69532ed565e	trial or output
-precheck/claude/life-street-opens	55862eb380d387a87a7ec19c51dd9aa0fce4f4de	trial or output
-precheck/claude/life-studio	3ca35ae102963b3d99b481e1fc7061adba630add	trial or output
-precheck/claude/life-title-night-2000-fix	8ba7b3183522e3845759fd351523358023c98553	trial or output
-precheck/claude/life-ui-overhaul	010205e42bb220877712092457d4bfdf4f5fc58c	trial or output
-precheck/claude/precheck-house-rules	08fca394e48ba7787dd5e0e269f0bdc3afb9d261	trial or output
-precheck/life-athens-map	026ce483378a5caa6fcf70dabca0b5ec21c875ca	trial or output
-precheck/life-graphics-round	1124e38e631be2b059fd8223ffc7da9d5d243c6e	trial or output
-precheck/life-people-on-pavement	dd654489c5c868789c5df5ce866a4cae6ad8d8a0	trial or output
-promo-public-dubid	651b6e8a5ce5b961a0943c80d895051e2879a9cd	merged in #225
-qa/full-audit-2026-11-03	d1342c2d8befa7c33ac80ca3a549b932500fd267	merged in #375
-research/existing-archives-zrinjski-stpauli-2026-10-09	c59c01ad3a214cc84485fe564193d3f34fa3375b	merged in #90
-research/player-register-2026-10-11	a8cee2f94ba3e5cff77be94688c69cc00f7b530f	merged in #148
-restore-magazine	94b3a4853e824066d388b2fd0b90b90cb4584593	merged in #102
-rule-no-flow-films	8e31a5029d3963421e3e89f182b123c00713deca	merged in #590
-screens-timeout	e4ea741260892b668e912e4c9b59ec5433b040b6	merged in #671
-shop-ebay-channel	a7ebe7627526f10a97da650feabb6eb48be112fa	merged in #763
-shop-hq	bda6c6caa0f27f8135983d1d81f109bdd25fc7c2	merged in #768
-shop-mockups	899eee00c8fa5bf254591cb81c16c92aa5983b1b	merged in #769
-shop-printfiles	7a1aaead4420a5c5be5b0ca21db7e0eef137e8ce	merged in #771
-shop-printful	01cb6075a9c4f016101622b31befe2ae3f5fbb26	merged in #764
-shop-printful-import	69605a06edbf073e66c55cb59abf3097f17eab74	merged in #765
-shop/admin-builder	09088d5722920831421277af5e6665dba0250115	merged in #473
-shop/aggressive	643c2f03f7b823a1ed167a12d7067a8e7457627c	merged in #506
-shop/areas	9288003834d89fc87912f206564afe4d282b48bf	merged in #500
-shop/autopilot	c8b2af06fa631f422631a1d95df289b5da2307c2	merged in #479
-shop/catalogue	887a97646b73b44c9aca91bfe38c2254682b61f2	merged in #484
-shop/clean-store	7c416ef3603161a7ea6eb54c42900996bea3d483	merged in #530
-shop/colours	aea9f1687b4683b2cbdfa457fa38d70c0980ac20	merged in #499
-shop/cutout-fix	fb36fbeec4184b8f71b79d1c9fe8955eea136886	merged in #497
-shop/desk-v2	c9e3a56d8a6a72b26faf53f7fa713fa9682adcb9	merged in #542
-shop/domain	d395e4433401392900d9df1b8c58ba168703e932	merged in #535
-shop/editor	e196308f4d96d95ed8ae9cf5322e5e79858f5c70	merged in #493
-shop/euro	d553249deb3ed04585b62720f9a6dbf75880d8d0	merged in #483
-shop/fast-render	ef0f541f45684469938462609240d301aa4f2291	merged in #585
-shop/import-keep-design	8d42cbdea30c882581b8731c0d5940d4d598cf02	merged in #552
-shop/live-gallery	d2a71192f62fa224964e98acd11fc3ddeb4ea248	merged in #538
-shop/making-copy	a40e805da32888a7149e2100d78e4c65c6332e79	merged in #587
-shop/mockup-families	a49fc3ca7f7d3bdf1b6d5669904823c2dcd10d93	merged in #550
-shop/mockups	d3a6b642a5d382bd34de0e10503784fc743f143c	merged in #532
-shop/personal-copy	739f9f1be3d3109af7b96aadb978613bce31c193	merged in #564
-shop/personal-fast	d1deef9ecd94c074213eafdd90d78414d8f86b6f	merged in #553
-shop/personal-poll	911f227434a52b6d1b3d0f98535c0394767bb668	merged in #563
-shop/personal-stream	60c36a6057d455b3ad66b0b239d9d339e54771d5	merged in #560
-shop/personal-visible	aa3510a9214df510de8b9a8c3909fec1149f28a7	merged in #555
-shop/personal-xi	0a80ea890ef497d01ff625078f5ffbc3d28167df	merged in #536
-shop/polish-2	42db0218ca80df61f2fc569d12d26f34fe27a74b	merged in #507
-shop/print-polish	a862cd5f9d15cbd3b783edbbf42621b981e2c6e3	merged in #545
-shop/printify-autosync	dcf15bbc4d9e309142a5de024d5aa8c220b678f8	merged in #471
-shop/product-clubs	84bafcc3b6506eae14c9b93fecac466fea828518	merged in #557
-shop/product-page	059ee97f6a2178bd2145b1c72ac7a012b5006e4d	merged in #520
-shop/promo-live-price	39dfdffb20cb7c9c99ce99dcc4075aaa0c5439b1	merged in #549
-shop/promo-popup	9aee31ee99eb9f2f35a0b7968bddd2f4adb617ea	merged in #546
-shop/promote	1e885dcd1b780033eec5f7d6e724fba62974805f	merged in #477
-shop/quality	bf156d065266617ef7125afc7a3bd7ff3b9cf233	merged in #519
-shop/repress	f74faa4cf35586557e62f4f9cda214102d9cf46e	merged in #522
-shop/store-v3	4c621d115795572236a05580dec635b8a0e3e2a7	merged in #511
-shop/storefront	887f2fba78847275a003aae656686db6fc66d170	merged in #504
-studio/atb21-barbados-grenada	14f6d3b926083e308fbe5147a760dca203b6ff85	merged in #559
-studio/directors-room	47328591cab1462c3f60ec8c496d518c68a7bb49	merged in #878
-studio/dubelteam-music	1b61b35894c9ddd6fcf8b7732dd5dbef8422ad45	merged in #541
-studio/pack-first-blender	58cf117e3663e847325e6aba02dcc3936cafd7cb	merged in #904
-studio/pack-producer	1e49d55a0699943139b829e40c239cb62a2ffe45	merged in #881
-studio/polish-1	f093e7ebcc9bd9939c0c34ff6e7f5de881550991	merged in #544
-studio/pregame-directors	84906c98fa8f28cd65dec21af8025a1409813850	merged in #907
-studio/queue-skip	06d187a87b6ae7429cc093579f1dc1bea76afc3e	merged in #551
-studio/research-wait	f6107b7a268b36338dec36b29060ebdeb5512850	merged in #562
-studio/story-films	e648d173b5abbf8686f8b622ef41717bdb9a4e5a	merged in #875
-studio/ultras-countdown	4bee1dc3153436655ba410d02a57b90fa7626ba4	merged in #814
-studio/wallchart	db8ac87a603f5ed9b9918a13dc12936facbf9edc	merged in #882
-trailer-frames/celtic-tall	491aa512be0f75221904d65133f6c3d254cf95aa	trial or output
-trailer-frames/celtic-wide	d7b1b9af2eb5d725fa9c5f9287c97b93f2e22ed4	trial or output
-trailer-frames/hapoel-tel-aviv-tall	43b23e207c91c04e122c5155a6bcddf5c31df9e1	trial or output
-trailer-frames/hapoel-tel-aviv-wide	b2660a452d077ed3d64df77b4cfdab9a3cca0244	trial or output
-trailer-frames/olympiacos-tall	e6dc20ec87bc36776d4155b3f9c39ca13f11df1e	trial or output
-trailer-frames/olympiacos-wide	4066fd23c3a4a429256029abebbb83f75afe4b1a	trial or output
-trailer-frames/panathinaikos-tall	6eb98fe8458095ca4d5e7e85ba33619066ec5bb6	trial or output
-trailer-frames/panathinaikos-wide	85f93c1358ea2915a2ba170d3730fe8c6ddfc137	trial or output
-trailer-frames/st-pauli-tall	59a55c243148d6a95185641d50ccc3478cdf4f32	trial or output
-trailer-frames/st-pauli-wide	d03a3e33722349e308ada7275bf959ee888ab355	trial or output
-wave/mystery-polls	040b0edb0023c108582cd1b424ed3cdb2eab5990	merged in #75
-wave/trivia-memory	62e3a39472e2775f4da5fec900d870789af63ded	merged in #71
-xi-keter-crest	3a3c779b5ade2d6eca04cb7ebdf860f0f658da9b	merged in #575
-xi-phone-shirts	23d73cacc69a6f1bb1b7f9d96c14716b576fce31	merged in #571
-yt/atb29-panathinaikos-1971	ba7d1304ef5c75e5c0f1d7ab2fe1c26c9acd2abd	merged in #646
-yt/atb29-turn-card-fit	4e9e5f35f59d7dbf972ff2ff5ef36bf0b60d1f9b	merged in #658
+album/collect-2	4f0c353d5436ef51a96c5450c586474d96879ef6	in main
+album/round-3	554d11d8f95f062972c64716b5a4fec2ad2b98f0	shipped in a later version; archived
+claude/album-card-credit	66277c541c3895b8a8232936c2605d8be121b81a	in main
+claude/album-fm-names	fda8e0969b30b8596f393408ec322cfb5e214be9	let go by the owner 28.12; archived
+claude/blissful-keller-no0d7q	98ef44e29898b6594503dc96183cacbd8451bda2	trial or output
+claude/bold-brown-62z8f6	67347e16c0b174345b3eb610a5e2fcd1703e4b4b	shipped in a later version; archived
+claude/ci-trivia-flake	cd167f0450a4eba4a47cb7a1febea2507a3c6aa5	shipped in a later version; archived
+claude/cinema	16655abd84e938781e1f633fcba6b1f4f9469614	in main
+claude/classified-produce	060654672b47a10f017a4e1d51102bbbec9733fc	shipped in a later version; archived
+claude/club-home-short	c53b376e0e69dec04214614686117e60e62bab0c	shipped in a later version; archived
+claude/comic-art	74af495d7d3b4bcb86c0fd8c86856eb668564afe	trial or output
+claude/directors-cut	c2c056d6f9d736fbe974e8d4a18fbfd87caab7a8	in main
+claude/fix-f03-checks	385eaeed774431543448e184dfd7788cb6bc5778	shipped in a later version; archived
+claude/hub-remove-all-football-box	ad218801a98c61c70857a94f909982bacf3a97dd	shipped in a later version; archived
+claude/iwt-aek-cover	d180b5c57d87ee9f76f0b77f0019e45b62c6628f	shipped in a later version; archived
+claude/kit-marks-lab	7dc93f032eb79b94236d679e52fb7a609531bcdd	let go by the owner 28.12; archived
+claude/legends-team	62e46828a16b0209440cc21dc09b76aa07522f60	shipped in a later version; archived
+claude/life-album	5451142e66de02c758c30a0cfef931d39112da38	in main
+claude/life-bloomfield-old	3768a0b99ff22594ac55cb6cbcd31878dd01d37b	shipped in a later version; archived
+claude/life-cards	35c05beb97d2f589ab72002195fc6d553e264d4e	shipped in a later version; archived
+claude/life-cast-worker	5f29cafed5a067121d0643faf6decc321e57122e	in main
+claude/life-chapters2	b27a6d033a254820254896ba68cb2ca2904f396a	shipped in a later version; archived
+claude/life-characters-real	a2179836ff5430b5d73fee6c4a36a37eda292a8e	shipped in a later version; archived
+claude/life-city-depth	bf1791841fb8e34fb6b999e1635d4ec54d9d5d72	shipped in a later version; archived
+claude/life-city-district	e15e9589f46f451d286f9ca4a5aaa247e414aabc	shipped in a later version; archived
+claude/life-city-edge	1df773ee100eb1b55d0e399b10c109570e9e001f	shipped in a later version; archived
+claude/life-clubs	b70b99ef9aad7b62eb7cccb96b5b9a46668b20a5	shipped in a later version; archived
+claude/life-feel	742ca6258660fbd5e6100c2f17b6709c9892c04c	in main
+claude/life-fun	a4f32961c8ba6fef5188402087ad94c6a6e2b9e9	shipped in a later version; archived
+claude/life-graphics-high	b2be2111365c649f577550b61047143e50e15bb8	let go by the owner 28.12; archived
+claude/life-hero-waited-for	fd4bb8b5084ff65d7840f33754525f9c417eacc0	shipped in a later version; archived
+claude/life-highlights	2c0250506322734b6b65b5ae15a39516f86717eb	shipped in a later version; archived
+claude/life-home-inside	33304ecf75703f470af5dbaa4f6bdbfe16627372	in main
+claude/life-home-open	9b277e37c6ef3b5cf7b4b34d448d0bd5471d21e0	let go by the owner 28.12; archived
+claude/life-home-use	5eaf5726ffe6d2c61212375fbea6185a552a4541	in main
+claude/life-hybrid	d905cff259eca79c7f6d3c6b95f3bc54dbd057ff	let go by the owner 28.12; archived
+claude/life-lit-windows	e8ff41e63c75b7f1e88604e8057969ec9c9b7498	shipped in a later version; archived
+claude/life-master-screenplay	dbf25dc7695087fa5d2dcc51738cac3d52fe90af	shipped in a later version; archived
+claude/life-moments	0b666712bea69fb2bbb196899d05774641551021	in main
+claude/life-owner-answers-dec22	1ea2be78c1249b7ec92ec7c3c83f3c3330240141	shipped in a later version; archived
+claude/life-owner-reports-dec19	983bb047ffbcf1a105c23358ac0721394eabef4c	shipped in a later version; archived
+claude/life-paths	f7ce4335a28203e55b0b43ee61efa07781eecacc	shipped in a later version; archived
+claude/life-people-on-pavement	dd654489c5c868789c5df5ce866a4cae6ad8d8a0	shipped in a later version; archived
+claude/life-pets-film	2470d7ed06c29840184f0f98c0e90f414dde598d	shipped in a later version; archived
+claude/life-pets-real	210880bf3bb279323d04ce749955d1ce40ae29fe	shipped in a later version; archived
+claude/life-pilots-abc	ea1e7c4bfa2ca28d5c1adce67a0dd4502bc86954	in main
+claude/life-play-next	5b3e90a92fbd4ec7c1ba878019f2b53efc455db1	in main
+claude/life-r3-last	be2034f5a628c49e594e3cdc2b0a7a1069f0ee0d	shipped in a later version; archived
+claude/life-r4-acts3d	56ea1728bc3ff8a707ae3d6685cc57d999eda6cb	shipped in a later version; archived
+claude/life-r4-hands	ed00eff7219d69b0d8762294956aaab6646b534e	shipped in a later version; archived
+claude/life-r4-lens	e8cc1b130f21c27899fc9453843fed3419978d90	shipped in a later version; archived
+claude/life-r4-story	26e68a4a5830ee991c2feb38104e72655678c8d1	shipped in a later version; archived
+claude/life-r4-ui	21500a92f5286f5522dcf327ec3094a4a160a7ec	shipped in a later version; archived
+claude/life-r5-city	f8671687636458c08101dc3aa575a08ee672fb92	shipped in a later version; archived
+claude/life-r5-film	3a420ee863edc12b02483536a2d2fc894188c64d	the old films, taken out 25.12; archived
+claude/life-r5-play	043ee806302ad296e0f1a87949d5e2872c21f57d	the old films, taken out 25.12; archived
+claude/life-r5-sync	8d74212a49fa3ecc29bc78a6b3b8f65032fd4b58	the old films, taken out 25.12; archived
+claude/life-shop-experience	fb62a91c7ef7df9d3bba7cbbbb78fc93e18687a4	shipped in a later version; archived
+claude/life-speech	a8e3ce85a0a29f66c2519c4486a0a8674b001190	shipped in a later version; archived
+claude/life-speech-kept	04f2e52ad676f8a20d623f2bdb6c17243a8f6c65	shipped in a later version; archived
+claude/life-stand-match	f173c76522391559d7799b994db49c559596f09e	in main
+claude/life-story-overhaul	0b660f7c216a675dd55b040354d09ea700c636de	shipped in a later version; archived
+claude/life-story-wire	a311cf7cc37a0156e42dec20f42931bde92bbb6a	in main
+claude/life-street-objects	d556cbcb65035ac8e5d516005ca7e69532ed565e	shipped in a later version; archived
+claude/life-street-objects-goods	2dc6df23e8a43e60a901ddae908046758c1bfcea	shipped in a later version; archived
+claude/life-the-stand	c1edfaacd7c5e62262d9be5d16f5deefb170c9be	in main
+claude/life-two-stands-prep876	9294a542f1137be1ea89207811440abe3e88ed84	let go by the owner 28.12; archived
+claude/life-ui-overhaul	99c82d7e9be6d3fb3504d9c7418bdcdbcf76ac5f	shipped in a later version; archived
+claude/life-ui-overhaul-film	010205e42bb220877712092457d4bfdf4f5fc58c	shipped in a later version; archived
+claude/life-universal-upgrade	e25b60d37b7335e86fe2911796aadfe940b6bc7a	shipped in a later version; archived
+claude/life-worker-art	045b20714d59f01cff302eef5d12367a84fceb78	let go by the owner 28.12; archived
+claude/life-world-m1	fd63655483c2cc44861bb8da1f92ee876ecd1669	in main
+claude/main-green-fener-partizan	6c2e35c6bce2d68612cc11b8a7de16cee331fe26	shipped in a later version; archived
+claude/main-green-two-clubs	71b93ee6531f28e9f30916f834eb47f2eb934b71	shipped in a later version; archived
+claude/marketing-master	8e39b17c6a7c1108b9130850d007cf480dbaa4a8	shipped in a later version; archived
+claude/matchday-blog	21852e864546fc2c09a96ccffcc3bd3cbdcbee9e	shipped in a later version; archived
+claude/model-film-pao-aek	60f6af6e08afe5e328977147fc0b09290b4b8b0d	shipped in a later version; archived
+claude/precheck-house-rules	08fca394e48ba7787dd5e0e269f0bdc3afb9d261	shipped in a later version; archived
+claude/self-host	c5be76815b7a74c0bd982de7dd58533f307f577b	let go by the owner 28.12; archived
+claude/sponsor-marks-fetch	e566c74ed00b0a49f10b2ea9a028e7c874ab32d7	let go by the owner 28.12; archived
+claude/studio-batch-4	05be83d8fb68a227368fc5e4362075fd7fbf028e	shipped in a later version; archived
+claude/studio-gemini	cc1e9e2cdd17bd8d7eb02fd56789dc9870947b16	shipped in a later version; archived
+claude/studio-press	0ebb21f181715337fdc7f73a867885323b5280fe	shipped in a later version; archived
+claude/trailer-capture	652ce82766055cb5a59ab22be63e2288c721233e	the old films, taken out 25.12; archived
+codex/build-the-kit	c855a020201d6a28662acfcb1ccc7e5743d101de	in main
+codex/first-game-polish	b165d21430bf1ceebc14e8d1c209fa02d19573fe	in main
+codex/home-ballot-shop	b6bdcd2f0fde28234a24e2967aa89ce1fce96a23	in main
+codex/second-game-polish	5312c19ec17b88ce44e5b82ab061850bfe153c1f	in main
+codex/shared-kit-artwork	2e20a2cfad82668c79077c446253216334af7a1e	in main
+codex/static-kit-variant-identity	28b5ded7eea1f9067aef18942f227ef9c1075ed3	let go by the owner 28.12; archived
+codex/trivia-editorial-diagnostic	7dd3a30078f83bc1156f1b846b97251f6ac3d05d	trial or output
+comic-art-tmp	67b4433ca6af113c37624a400c1cf73f746d0fb3	trial or output
+covers-tmp	e0051bbb25c9233016a72f9af81a6a75b6c4bd04	trial or output
+delivery/fanlife-2026-09-30	8422603f43ed4617b35afbd8f93c1879e3f648d1	in main
+feat/activate-existing-archives-2026-10-09	33c4b58c5f3887067ab24e0a172228ab91f25d66	in main
+ft-align-tmp	384b873a305c67a99ed91919a82ac12b7ae0755f	trial or output
+kits/club-archives-2026-10-08	4809a8bffc45f28a1f53e978e94aeceee7eedabd	let go by the owner 28.12; archived
+life-act-shots/desktop	1a18639ff996f18d3d137f6b60bf3b7705a7baa8	trial or output
+life-act-shots/phone	b37cfd70e2edc5f1982d86f296019c099da5dc04	trial or output
+life-cam-shots/desktop-hapoel-tel-aviv	d48dadc42cceba4032ee09df032f8e759947d4ef	trial or output
+life-cam-shots/phone-hapoel-tel-aviv	2b92c076041fb9ee0757bbf45637e9633251e2e4	trial or output
+life-closed-coming-soon	8f08dbdc7d9e2d9beae975ff66b9b454de2c2322	shipped in a later version; archived
+life-qa-shots/desktop-a	abac688be085d29840d0dfdb89fe9a52303baa12	trial or output
+life-qa-shots/desktop-b	8c5ecd75d6119ccce1068dc928bee2f794246a25	trial or output
+life-qa-shots/phone-a	f98ed044e6279f8525a1a34ce3b64d362d7f3d1f	trial or output
+life-qa-shots/phone-b	df7f49db5dec36ad5f5a4770a51f86eaaea93e67	trial or output
+life-qa3-shots/desktop-a	71ea0c6b54ddc5a6e9b48aea1872ec5241816932	trial or output
+life-qa3-shots/phone-a	91f7fc333d88340973acbef7535a1a57c80e18d6	trial or output
+life-qa4-shots/desktop-a	de00d81f93f873e94a544f5553d2f9d27d18629a	trial or output
+life-qa4-shots/land-a	13788cff4e0b07696d8435917e0015a4c59fae1f	trial or output
+life-qa4-shots/phone-a	35d17ff2782d579ed8383471ae60c422c277c97e	trial or output
+life-stand-shots/desktop-a	51817ae4481bcb14bee6669f0690edcbc569ed4d	trial or output
+life-stand-shots/land-a	af92a0e4ece9b1fcaece72c0e997e9e7915b2f91	trial or output
+life-stand-shots/phone-a	12db84bb25dd72e04e5f847b4862d29d100649b5	trial or output
+life-voice-shots/desktop	65a1e565f5476bacaa2e76e6bd7473c21d71a3f8	trial or output
+life-voice-shots/kokoro	06db0fe3bf6218e374fe2dada38dd8b0b12ba525	trial or output
+life-voice-shots/phone	3d74af6c18111ea4f06501b8500808e3522cc660	trial or output
+one-closet	71858bd40b0155c9828914d7dc23588b69205951	in main
+promo-capture	600c7dbcb1a7a19e96f955d25f7056d1569be3f4	let go by the owner 28.12; archived
+promo-publish	3edee199b341158560613e4c09b4adff18d23b24	let go by the owner 28.12; archived
+shop/spreadshop	9a0dc1abca3e6d7d0b8747c86ff1c5563cc9e0dd	let go by the owner 28.12; archived
+studio-street-voice	2d2b3453273a29d3e1e43290f83bcb4e65b46df2	shipped in a later version; archived
+studio/sight	844547ec25d09e6f898c2081560f3c269ff1cd6b	shipped in a later version; archived
+tools/commons-pull	58ed1a1114da0bfa8504878043762c97d1d18ab8	trial or output
+tools/paper-theatre	3e9fbe547542b3e050fe0d5b4a6ab890da9003f2	trial or output
+tools/reel-up	a853f815edc1147db5d57d8ff23fdac2c117d40e	trial or output
+yt-ft-tmp	992368f47668b55b41d6a69f32469e9ad473faf1	trial or output
+yt-pao-tmp	1dee5dfa476203479679ac1fe127f392f11c870e	trial or output
+yt-up-anth1	a20f8c2cd24f029f0b6eb36a67892e778fb6ea2c	trial or output
+yt-up-atb	b6ac3ecf000283eaf1e74e4a5af2b586ac4544c5	let go by the owner 28.12; archived
+yt-up-bg94	e421703b0977ee4a1e1b56f5f84ab20b0f4a59f9	trial or output
+yt-up-branco	adade2bea759c8c2a1b611f0ac6b850be0c09140	let go by the owner 28.12; archived
+yt-up-hta	31879aac7e1c2269982995b9fbebd57fbfdf6026	let go by the owner 28.12; archived
+yt-up-maks	ac2375b2b8def07f0b107bcc354139bf7de998bd	let go by the owner 28.12; archived
+yt-up-pao71	2e8f33948d0c666bb35ca3c8afc029a9a7671aca	trial or output
+yt-up-paul	3e6d3f360a5c8f652e57eb13c19a1bd82a649518	trial or output
+yt-up-r98	518b64054abb85c0e290ef0cecc5b3ccd876f496	trial or output
+yt-up-six	3770a318b8f55c856f919ceceeb9cce5e75cbb1a	trial or output
+yt-up/story	f9f0b3310981aa8be02b3168e73c96ef941f5871	let go by the owner 28.12; archived
+yt-up/story-films	bd33d8631c51c05ddd3d011dec744df8f25a9702	let go by the owner 28.12; archived
+yt-up/ultras-ep1	5c459d4dd2ca0e60a385074a7242bd8f38d07308	trial or output
+yt-upload-tmp	ecccf036787060cb0d7f90073a0340af7462e6b2	let go by the owner 28.12; archived

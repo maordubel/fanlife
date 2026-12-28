@@ -18,13 +18,12 @@ export type AtWork = {
   hide(): void
 }
 
-export function atWork(id: string, scene: THREE.Scene, keep: Keep, ball?: string): AtWork | null {
+export function atWork(id: string, scene: THREE.Scene, keep: Keep, ball: () => THREE.Mesh): AtWork | null {
   const kind: Business | undefined = BUSINESS[id]; if (!kind) return null
   const g = new THREE.Group(); g.visible = false; g.name = `business-${id}`
   const std = (c: string) => keep(new THREE.MeshStandardMaterial({color: c, roughness: 0.8}))
   if (kind === 'chip') {
-    const m = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 2)), std(ball ?? '#efece4')); m.castShadow = true
-    m.add(new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.1115, 0)), keep(new THREE.MeshStandardMaterial({color: '#23262e', wireframe: true})))); g.add(m)
+    g.add(ball())
   } else if (kind === 'sweep') { // its foot is the group's own place, its shaft goes up
     const shaft = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.013, 0.015, 1.25, 8).translate(0, 0.72, 0)), std('#a07a50')), head = new THREE.Mesh(keep(new THREE.BoxGeometry(0.34, 0.05, 0.07).translate(0, 0.115, 0)), std('#5b3a26')), hair = new THREE.Mesh(keep(new THREE.BoxGeometry(0.33, 0.1, 0.06).translate(0, 0.05, 0)), std('#b89a62'))
     shaft.castShadow = head.castShadow = true; g.add(shaft, head, hair)

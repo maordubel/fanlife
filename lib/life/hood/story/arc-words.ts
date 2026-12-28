@@ -505,6 +505,10 @@ const EN = {
   'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
   // what the crew's games left with him (ultras.ts), said by the people years later
   'story.mem.close.let-go': 'He takes the little hand before you can. “This one I do not let go of either.”',
+  'story.mem.md08.told.net': '“The ball was still spinning.”', 'story.mem.md08.told.scorer': '“He ran the wrong way.”', 'story.mem.md08.told.keeper': '“The keeper just sat down.”', 'story.mem.md08.told.man': '“A big man was crying.”',
+  'story.mem.md08.told.dad': '“Only sky, and you down there.”', 'story.mem.md08.later.dad': 'Dad: “You told me: only sky, and me. I only saw you.”',
+  'story.mem.md08.later.net': 'Dad: “You told me the ball was still spinning. I only saw you.”', 'story.mem.md08.later.scorer': 'Dad: “You told me he ran the wrong way. I only saw you.”',
+  'story.mem.md08.later.keeper': 'Dad: “You told me the keeper sat down. I only saw you.”', 'story.mem.md08.later.man': 'Dad: “You told me a big man was crying. Maybe it was me.”',
   'story.mem.close.kept': 'Same stairs, same coats. This time the small hand is in yours.',
   'story.mem.close.held-his': 'You slow down where he used to stop for breath. Nobody asks why.',
   'story.mem.close.taxi-left': '“Everybody home,” somebody says. “Except the night of the taxi.” They all look at you.',

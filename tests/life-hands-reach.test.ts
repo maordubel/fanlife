@@ -18,6 +18,7 @@ import {loadChar} from '@/lib/life/rush-render/human/kit'
 import {palmOf} from '@/lib/life/rush-render/human/arms'
 import {readRig} from '@/lib/life/rush-render/human/rig'
 import {IN_WORLD, def3d, newAct3d} from '@/lib/life/hood/acts3d'
+import {GRASS, STEP} from '@/lib/life/hood/acts3d/lift'
 import {changes} from '@/lib/life/hood/acts3d/handed'
 import {exitOf, filmCam} from '@/lib/life/hood/acts3d/film'
 import {glassOf} from '@/lib/life/hood/acts3d/project'
@@ -30,6 +31,8 @@ const VARIANTS: Partial<Record<string, readonly string[]>> = {
   'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against', 'against-day'], 'turn-and-take': ['up', 'leak'], 'two-minutes': ['quiet', 'line'],
 }
 /** played by a boy: the reach is held to on his body too */
+/** a place with more than one floor: he is on his own one. The goal is seen from the top of the steps: the man below stands two steps down, the players on the grass */
+const floorsOf = (id: string, who: string): readonly number[] => id === 'over-the-hats' ? [who.startsWith('play:') ? GRASS : who === 'guard:0' ? -2 * STEP : 0] : [0]
 const BOYS_OWN: ReadonlySet<string> = new Set(['roof-run', 'swap-wall', 'through-crowd', 'hold-tongue', 'first-touch', 'street-football', 'dads-hand'])
 /** the takes of those acts that nobody plays before he is a man */
 const GROWN: ReadonlySet<string> = new Set(['cafe', 'against'])
@@ -58,7 +61,7 @@ function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: b
     const phase = (s as {phase?: string}).phase ?? '', all: (ArenaActor & {who?: string})[] = [d.hero(s) as ArenaActor, ...((d.cast?.(s) ?? []) as (ArenaActor & {who: string})[])].slice(0, MANY)
     const near: {w: string; h: THREE.Vector3; p: THREE.Vector3; up: boolean}[] = []
     all.forEach((a, i) => {
-      if (a.at.y < -0.05 && id !== 'roof-run' /* zero is the roof there, and he comes up to it from the street */) out.off.add(`${i ? a.who : 'hero'} has sunk ${a.at.y.toFixed(2)} into the floor.${phase}`) // (what he sits, kneels or leans on is his pose; his place is the floor)
+      if (!floorsOf(id, i ? a.who! : 'hero').some(y => a.at.y >= y - 0.05) && id !== 'roof-run' /* zero is the roof there, and he comes up to it from the street */) out.off.add(`${i ? a.who : 'hero'} has sunk ${a.at.y.toFixed(2)} into the floor.${phase}`) // (what he sits, kneels or leans on is his pose; his place is the floor)
       const who = i ? a.who! : 'hero', turned = changes(a, swapped.has(who)), q = turned ? {...a.pose, reachR: a.pose.reachL, reachL: a.pose.reachR} : a.pose, f = (who === 'kid' || who.startsWith('boy:') ? boys : who === 'mum' ? women : who === 'dad' ? men : figs)[i]!
       if (turned) swapped.add(who); else swapped.delete(who)
       f.position.set(-a.at.u, a.at.y, a.at.v); f.rotation.y = a.face; f.updateMatrixWorld(true)

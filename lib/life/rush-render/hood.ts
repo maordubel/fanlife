@@ -15,6 +15,7 @@ import type {AmbState} from '@/lib/life/hood/ambient'
 import {lookAt, pose, turnTo, type FigureData, type Gesture, type Mood} from './figure'
 import {humanPoint, isSkinned} from './human/human'
 import {atWork} from './business'
+import {ballOf, ballsFor} from './look/balls'
 import {dressEra} from './era'
 import {shutterTexture, signMarks} from './look/town'
 import {dressKiosk} from './look/places'
@@ -106,7 +107,7 @@ export function dressHood(x: HoodCtx): HoodDress {
 
   /* the people: named, solid in the sim. Each sees the boy coming, turns to him, and — in a conversation he started — comes
      a step nearer, bends to him if he is small, and says the line with his face and his hands (`talk.ts` → `feelOf`). */
-  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, at: atWork(p.id, scene, keep), ox: 0, oz: 0, lx: p.x, lz: p.z, near: false, calm: 0} })
+  const figs = hood.people.map(p => { const f = x.person(p.look, p.id); f.position.set(p.x, 0, p.z); f.rotation.y = Math.atan2(level.start.x - p.x, level.start.z - p.z); scene.add(f); return {p, f, at: atWork(p.id, scene, keep, () => ballsFor(keep, !!x.lite).mesh(ballOf(hood.year ?? null, 'street', p.id))), ox: 0, oz: 0, lx: p.x, lz: p.z, near: false, calm: 0} })
   // over whoever waits to talk: LIFE's round "!" badge in the club's colour ringed in cream (the same mark as the street's,
   // stage.ts), facing the lens at every turn, never dimmed by the hour
   const badge = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = 64

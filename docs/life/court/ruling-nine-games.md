@@ -12,4 +12,6 @@ The case put to the jury: build a round of nine new games, in one order, and cut
 
 ## Where it stands
 
-The scarf is built, and has been played by a script and looked at in pictures. **No person has played it yet**, so rule 2 is open and nothing after it is started.
+- **The scarf** is built, merged and on the owner's door. It has been played by a script and looked at in pictures. **No person has played it unexplained yet**, so what rule 2 asks of it is still open, and what they say comes back to it.
+- On 28.12.2026 **the owner opened the next game himself** ("go on to the next game") without waiting for that. Rule 2 was his protection, so it is his to lift: the games after it are still built one at a time, each with the whole attention, and rules 1, 3, 4 and 5 stand.
+- **Over the hats** (`over-the-hats`, `lib/life/hood/acts3d/lift.ts`) is the second: the goal, and Dad throws the boy up over everybody. No real goal and no real name is in it. What the boy saw from up there is what he tells his father, and his father tells it back the day the boy carries his own.

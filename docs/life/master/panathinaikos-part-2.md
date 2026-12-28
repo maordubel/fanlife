@@ -19848,6 +19848,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.level-look`: “Slide sideways: look round”
 - `story.act.cue.level-still`: “Keep the thumb still”
 - `story.act.cue.level-up`: “Drag up: stand”
+- `story.act.cue.lift-back`: “Finger back!”
+- `story.act.cue.lift-go`: “Lift your finger: up!”
+- `story.act.cue.lift-look`: “Finger off: look!”
+- `story.act.cue.lift-press`: “Put a finger down”
 - `story.act.cue.mark-now`: “Now! Flick up”
 - `story.act.cue.mark-pin`: “Stay inside him”
 - `story.act.cue.mark-slide`: “Slide: stay in front”
@@ -20387,6 +20391,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.level.stood`: “A hand”
 - `story.act3d.call.level.sung`: “Everybody!”
 - `story.act3d.call.level.twin`: “Not him”
+- `story.act3d.call.lift.caught`: “Got you!”
+- `story.act3d.call.lift.late`: “Phew!”
 - `story.act3d.call.lost`: “One’s gone!”
 - `story.act3d.call.loud`: “Louder!”
 - `story.act3d.call.made`: “On the bus!”
@@ -20865,6 +20871,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.hush`: “Hold it in. Look slowly. Let go, and he says it.”
 - `story.act3d.how.kick`: “Draw the ball’s way round him”
 - `story.act3d.how.level`: “Your thumb is your height. Down to kneel, sideways to look, still to call.”
+- `story.act3d.how.lift`: “Lift your finger: you fly. Put it back: Dad has you.”
 - `story.act3d.how.march.crew`: “Tap a slow, steady beat”
 - `story.act3d.how.march.dad`: “Clap when the drum does”
 - `story.act3d.how.march.fire`: “Slow beat. One light, near the gate”
@@ -21026,6 +21033,23 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.level.say.twin`: “This one’s mine. Same shoes, eh?”
 - `story.act3d.level.say.under`: “[A whistle does not get past the coats]”
 - `story.act3d.level.say.where`: “It’s me. Where are you?”
+- `story.act3d.lift.ctl.hold`: “Hold, and let go”
+- `story.act3d.lift.goal.air`: “Look!”
+- `story.act3d.lift.goal.done`: “You saw it!”
+- `story.act3d.lift.goal.flew`: “You flew!”
+- `story.act3d.lift.goal.hold`: “Up!”
+- `story.act3d.lift.hint`: “Where you let go is where you look.”
+- `story.act3d.lift.say.again`: “Again? Higher!”
+- `story.act3d.lift.say.end`: “Wait… wait… I can’t breathe!”
+- `story.act3d.lift.say.hold`: “It’s in! Let go, I’ve got you!”
+- `story.act3d.lift.say.keeper`: “The keeper just sat down.”
+- `story.act3d.lift.say.late`: “Got you. I’ve always got you.”
+- `story.act3d.lift.say.man`: “That big man is crying.”
+- `story.act3d.lift.say.net`: “The ball is still spinning.”
+- `story.act3d.lift.say.scorer`: “He’s running the wrong way!”
+- `story.act3d.lift.say.tell`: “So what did you see?!”
+- `story.act3d.lift.say.what.1`: “What? What was it?”
+- `story.act3d.lift.say.what.2`: “What is it? Tell me!”
 - `story.act3d.march.ctl.beat`: “Beat”
 - `story.act3d.march.ctl.hush`: “Hand up”
 - `story.act3d.march.ctl.light`: “Light it”
@@ -21302,6 +21326,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.score.flight`: “close ones”
 - `story.act3d.score.hush`: “seconds of silence”
 - `story.act3d.score.level`: “Found”
+- `story.act3d.score.lift`: “times over the hats”
 - `story.act3d.score.panes`: “you came”
 - `story.act3d.score.square`: “steps”
 - `story.act3d.score.throng`: “People passed”
@@ -21414,6 +21439,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.level.sung`: “One name, a whole end”
 - `story.act3d.stat.level.whistle`: “[n] seconds, two fingers, one answer”
 - `story.act3d.stat.level.whistle.one`: “One second, two fingers, one answer”
+- `story.act3d.stat.lift.none`: “All you saw was sky”
+- `story.act3d.stat.lift.saw`: “Things you saw from up there: [n]”
 - `story.act3d.stat.march`: “People at the gate: [n]”
 - `story.act3d.stat.march.dad`: “Claps with the drum: [n]”
 - `story.act3d.stat.mark`: “[n] of [of] stopped, and the result held”
@@ -21516,6 +21543,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.hush`: “Look, then say”
 - `story.act3d.tap.kick`: “Kick it for me”
 - `story.act3d.tap.level`: “Look for him”
+- `story.act3d.tap.lift`: “One tap: up. One more: Dad has you.”
 - `story.act3d.tap.march`: “Let your mate drum”
 - `story.act3d.tap.mark`: “Tackle”
 - `story.act3d.tap.mosaic`: “One more row”
@@ -21940,6 +21968,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.one-taxi.left`: “It pulls away. A hand waves at you from the back window.”
 - `story.call.act.one-taxi.no`: “I’ll walk”
 - `story.call.act.one-taxi.yes`: “Squeeze in”
+- `story.call.act.over-the-hats.ask`: “Arms, then. Hold on to me. Ready?”
+- `story.call.act.over-the-hats.left`: “You stay among the coats. Everybody jumps, and you hear the goal.”
+- `story.call.act.over-the-hats.no`: “I’ll stay down here”
+- `story.call.act.over-the-hats.yes`: “Lift me up”
 - `story.call.act.packet-open.ask`: “You open it. Slowly. Ready?”
 - `story.call.act.packet-open.left`: “He opens it. He doesn’t show you.”
 - `story.call.act.packet-open.no`: “You open it”
@@ -23197,6 +23229,16 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.last.station`: “You know which hut on the road it was. You know what he said there. It is written now.”
 - `story.mem.last.tray`: “Nobody at the table remembers the score. Everybody remembers the man with the tray.”
 - `story.mem.last.young`: “A grown man shakes your hand. “I asked you at the door of a bus once. You said come up.””
+- `story.mem.md08.later.dad`: “Dad: “You told me: only sky, and me. I only saw you.””
+- `story.mem.md08.later.keeper`: “Dad: “You told me the keeper sat down. I only saw you.””
+- `story.mem.md08.later.man`: “Dad: “You told me a big man was crying. Maybe it was me.””
+- `story.mem.md08.later.net`: “Dad: “You told me the ball was still spinning. I only saw you.””
+- `story.mem.md08.later.scorer`: “Dad: “You told me he ran the wrong way. I only saw you.””
+- `story.mem.md08.told.dad`: “Only sky, and you down there.”
+- `story.mem.md08.told.keeper`: “The keeper just sat down.”
+- `story.mem.md08.told.man`: “A big man was crying.”
+- `story.mem.md08.told.net`: “The ball was still spinning.”
+- `story.mem.md08.told.scorer`: “He ran the wrong way.”
 - `story.mem.roof.owe`: “The one from the roof is by the stairs. He still has the notebook, and you are still in it.”
 - `story.mem.roof.past`: “The one from the roof is by the stairs. He holds out a hand, just in case.”
 - `story.mem.roof.word`: “The one from the roof is by the stairs, on his own. He nods to you, once.”
