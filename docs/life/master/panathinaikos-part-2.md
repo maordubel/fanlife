@@ -23485,6 +23485,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.o.reach.pitch`: “To the pitch”
 - `story.o.reach.school`: “To the school gate”
 - `story.o.reach.station`: “To the travel hub”
+- `story.o.talk.barry`: “Over to the man with the kit bag”
+- `story.o.talk.coach`: “Over to the coach”
 - `story.o.talk.dad`: “Talk to Dad”
 - `story.o.talk.kiosk`: “Ask at Vangelis’s kiosk”
 - `story.o.talk.mate`: “Find Kostas”
