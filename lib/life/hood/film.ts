@@ -15,6 +15,7 @@ import {FIRST_TIME, firstTimeScore} from './firstTime'
 import type {OpenSky, TwoFaces} from './kept-shots'
 import {FIRST_FILMS, FIRST_FILM_IDS, type FirstFilmId} from './firsts'
 import {TURN_SHOTS, TURN_FILM_IDS, type TurnFilmId} from './turns'
+import {ANSWER_FILMS, ANSWER_IDS, type AnswerFilmId} from './answers'
 import {WON_FILMS, WON_FILM_IDS, type FilmThing, type Won, type WonFilmId} from './triumph'
 import type {MusicTrack} from './music'
 import {paperCues, paperLength, paperTurn, DIVE} from './paper/engine'
@@ -24,7 +25,7 @@ import {PAPER_IDS, paperFor, paperOf, paperWords, type PaperId} from './paper/fi
 export type BridgeId = 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street' | 'new-day' | 'day-turn' | 'later-turn' | 'act-child' | `paper-${PaperId}`
 /** the films of a night he lives in the stand (story/match-stays.ts): the last minutes, another goal of ours, the whistle by how it ended */
 export type MatchFilmId = 'closing-minutes' | 'goal-again' | 'whistle-won' | 'whistle-lost' | 'whistle-drew'
-export type FilmId = 'last-shot' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | MatchFilmId | 'cold-open' | 'first-arrival' | 'first-time' | WonFilmId | FirstFilmId | TurnFilmId | BridgeId
+export type FilmId = 'last-shot' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | MatchFilmId | 'cold-open' | 'first-arrival' | 'first-time' | WonFilmId | FirstFilmId | TurnFilmId | AnswerFilmId | BridgeId
 /** how a shot is taken: from the crane, on a dolly, close, long, a picture on the glass, or the SAME frame as an earlier shot (a match cut) */
 export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised' | 'worried'
@@ -661,14 +662,14 @@ const LAST_SHOT_FILM: Film = {
   ],
 }
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, ...WON_FILMS, ...TURN_SHOTS, 'last-shot': LAST_SHOT_FILM, ...FIRST_FILMS, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'closing-minutes': CLOSING, 'goal-again': GOAL_AGAIN, 'whistle-won': WHISTLE_WON, 'whistle-lost': WHISTLE_LOST, 'whistle-drew': WHISTLE_DREW, 'cold-open': COLD_OPEN_FILM, 'first-arrival': FIRST_ARRIVAL, 'first-time': FIRST_TIME}
+export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, ...WON_FILMS, ...TURN_SHOTS, ...ANSWER_FILMS, 'last-shot': LAST_SHOT_FILM, ...FIRST_FILMS, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'closing-minutes': CLOSING, 'goal-again': GOAL_AGAIN, 'whistle-won': WHISTLE_WON, 'whistle-lost': WHISTLE_LOST, 'whistle-drew': WHISTLE_DREW, 'cold-open': COLD_OPEN_FILM, 'first-arrival': FIRST_ARRIVAL, 'first-time': FIRST_TIME}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
 /**
  * THE FILMS THAT ARE SHOWN (owner, 27.12.2026: every old transition film goes): the opening, the whistle and the goal of a
  * night he is living, the last shot of the life, and the 27 on paper. A thing that comes into his life for the first time is filmed
- * live, as he is that day (firsts.ts), and so is a success (triumph.ts) and a turn (turns.ts); the old films of them are gone. One question, asked by every door to a film.
+ * live, as he is that day (firsts.ts), and so is a success (triumph.ts) and a turn (turns.ts) with its answer (answers.ts); the old films of them are gone. One question, asked by every door to a film.
  */
-const LIVE_FILMS: ReadonlySet<string> = new Set<FilmId>(['first-time', 'last-shot', 'street-to-stand', ...MATCH_FILMS, ...WON_FILM_IDS, ...FIRST_FILM_IDS, ...TURN_FILM_IDS])
+const LIVE_FILMS: ReadonlySet<string> = new Set<FilmId>(['first-time', 'last-shot', 'street-to-stand', ...MATCH_FILMS, ...WON_FILM_IDS, ...FIRST_FILM_IDS, ...TURN_FILM_IDS, ...ANSWER_IDS])
 export const filmLive = (id: FilmId): boolean => LIVE_FILMS.has(id) || paperOfFilm(id) !== null
 /** the picture of the day going by to the next scene (rule life-a-day-is-a-day): over the street, or in his room when the night finds him there */
 export const turnFilm = (o: {later: boolean; inRoom: boolean; matchday: boolean}): BridgeId => o.later ? 'later-turn' : o.inRoom ? (o.matchday ? 'matchday-morning' : 'new-day') : 'day-turn'
@@ -740,4 +741,10 @@ export function filmWay(id: FilmId, w: FilmWorld, stands: (x: number, z: number)
     alone ??= out }
   if (alone) return alone
   return {...w, stay: true}
+}
+
+/** The last picture of a turn, held while he is asked: everybody where the scene left him, standing, and nothing else goes by. */
+export function turnHeld(id: TurnFilmId, world: FilmWorld): FilmFrame {
+  const f = filmFrame(id, filmLength(id) - 1e-3, world, TURN_SHOTS[id].shots.length - 1), still = <A extends FilmActor>(a: A): A => ({...a, pose: {...a.pose, speed: 0, speak: 0}})
+  return {...f, hero: still(f.hero), cast: f.cast.map(still), fx: null, caption: null}
 }
