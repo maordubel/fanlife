@@ -6,10 +6,10 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, flow, mix, tallOf} from './triumph'
 
-export type TeamTurnId = 'turn-bench' | 'turn-first' | 'turn-again' | 'turn-stop' | 'turn-loan'
-export const TEAM_TURN_IDS: readonly TeamTurnId[] = ['turn-bench', 'turn-first', 'turn-again', 'turn-stop', 'turn-loan']
+export type TeamTurnId = 'turn-bench' | 'turn-first' | 'turn-again' | 'turn-stop' | 'turn-loan' | 'turn-folder'
+export const TEAM_TURN_IDS: readonly TeamTurnId[] = ['turn-bench', 'turn-first', 'turn-again', 'turn-stop', 'turn-loan', 'turn-folder']
 /** how far ahead of him each needs ground (metres) */
-export const TEAM_ROOM: Readonly<Record<TeamTurnId, number>> = {'turn-bench': 3.9, 'turn-first': 3.5, 'turn-again': 4.2, 'turn-stop': 3.3, 'turn-loan': 1.6}
+export const TEAM_ROOM: Readonly<Record<TeamTurnId, number>> = {'turn-bench': 3.9, 'turn-first': 3.5, 'turn-again': 4.2, 'turn-stop': 3.3, 'turn-loan': 1.6, 'turn-folder': 1.6}
 
 type More = FilmActor & {who: string}
 const BALL_R = 0.11
@@ -18,7 +18,6 @@ export const COACH = 1.8
 export const spot = (g: Geo, d: number, a: number): V => add(add(g.H, g.d, d), g.a, a)
 /** over his shoulder: `b` behind him, `s` to the lens's side, at `y` of his height, on `at` */
 export const eye = (g: Geo, b: number, s: number, y: number, at: V, ly: number, fov: number): FilmCam => { const p = spot(g, -b, s); return {x: p.x, y: y * tallOf(g), z: p.z, lx: at.x, ly, lz: at.z, fov: g.tall ? fov : fov - 15} }
-const NOBODY = (g: Geo): FilmActor => ({...g.K, face: 0, pose: {}})
 /** what a hand is on: `out` before him, `r` to his right, `y` up */
 export const hand = (p: V, face: number, out: number, r: number, y: number) => { const f = {x: Math.sin(face), z: Math.cos(face)}; return at3(add(add(p, f, out), {x: -f.z, z: f.x}, r), y) }
 export const ballAt = (p: V, up = 0) => ({id: 'ball' as const, up: 0, at: at3(p, BALL_R + up)})
@@ -83,13 +82,25 @@ const STOP: readonly Shot[] = [
 /* ── the shirt is in his hands, and the bag is open ── */
 export const KITMAN = (g: Geo): V => spot(g, 1.2, 0.12)
 export const shirtHeld = (g: Geo, y = 0.66, out = 0.24): FilmPose => { const f = faceTo(g.H, KITMAN(g)), T = tallOf(g); return {handR: hand(g.H, f, out, 0.1, y * T), handL: hand(g.H, f, out, -0.1, y * T), grip: 0.6} }
-export const kitman = (g: Geo, pose: FilmPose): More => { const p = KITMAN(g); return {who: 'barry', ...p, face: faceTo(p, g.H), pose: {mood: 'neutral', look: at3(g.H, 0.92 * tallOf(g)), ...pose}} }
+export const kitman = (g: Geo, pose: FilmPose): FilmActor => { const p = KITMAN(g); return {...p, face: faceTo(p, g.H), pose: {mood: 'neutral', look: at3(g.H, 0.92 * tallOf(g)), ...pose}} }
 const open = (g: Geo, k: number): FilmPose => { const p = KITMAN(g), f = faceTo(p, g.H); return {handR: hand(p, f, mix(0.2, 0.36, k), 0.16, mix(0.82, 1.0, k)), palm: true} }
 const LOAN: readonly Shot[] = [
-  {dur: 2.4, glide: true, caption: 'sp.md24-shirt-after.turn.1', at: (k, g) => ({thing: {id: 'shirt', up: 0}, cam: eye(g, mix(1.25, 1.1, ease(k)), 0.62, 1.02, spot(g, 0.75, 0.06), 1.2, 58), hero: {...g.H, face: faceTo(g.H, KITMAN(g)), pose: {mood: 'neutral', look: at3(spot(g, 0.3, 0), 1.0), ...shirtHeld(g)}}, other: NOBODY(g), more: [kitman(g, {...open(g, ease(k / 0.5)), speak: k > 0.1 && k < 0.6 ? 0.6 : 0, look: at3(spot(g, 0.24, 0), 1.1)})]})},
-  {dur: 2.5, glide: true, caption: 'sp.md24-shirt-after.turn.2', at: (k, g) => ({thing: {id: 'shirt', up: 0}, cam: eye(g, mix(1.1, 0.95, ease(k)), mix(0.62, 0.55, ease(k)), 1.02, spot(g, mix(0.75, 1, ease(k)), 0.08), mix(1.2, 1.34, ease(k)), mix(58, 54, ease(k))), hero: {...g.H, face: faceTo(g.H, KITMAN(g)), pose: {mood: 'worried', look: at3(KITMAN(g), 1.62), ...shirtHeld(g)}}, other: NOBODY(g), more: [kitman(g, {...open(g, 1), mood: 'warm', speak: k > 0.08 && k < 0.5 ? 0.6 : 0})]})},
+  {dur: 2.4, glide: true, caption: 'sp.md24-shirt-after.turn.1', at: (k, g) => ({thing: {id: 'shirt', up: 0}, cam: eye(g, mix(1.25, 1.1, ease(k)), 0.62, 1.02, spot(g, 0.75, 0.06), 1.2, 58), hero: {...g.H, face: faceTo(g.H, KITMAN(g)), pose: {mood: 'neutral', look: at3(spot(g, 0.3, 0), 1.0), ...shirtHeld(g)}}, other: kitman(g, {...open(g, ease(k / 0.5)), speak: k > 0.1 && k < 0.6 ? 0.6 : 0, look: at3(spot(g, 0.24, 0), 1.1)})})},
+  {dur: 2.5, glide: true, caption: 'sp.md24-shirt-after.turn.2', at: (k, g) => ({thing: {id: 'shirt', up: 0}, cam: eye(g, mix(1.1, 0.95, ease(k)), mix(0.62, 0.55, ease(k)), 1.02, spot(g, mix(0.75, 1, ease(k)), 0.08), mix(1.2, 1.34, ease(k)), mix(58, 54, ease(k))), hero: {...g.H, face: faceTo(g.H, KITMAN(g)), pose: {mood: 'worried', look: at3(KITMAN(g), 1.62), ...shirtHeld(g)}}, other: kitman(g, {...open(g, 1), mood: 'warm', speak: k > 0.08 && k < 0.5 ? 0.6 : 0})})},
+]
+
+/* ── and a grown man's old evening, in somebody else's folder ── */
+export const ASKER = (g: Geo): V => spot(g, 1.24, 0.1)
+/** how he holds it: open under his chin (`down` 0), or shut against his chest (1) */
+export const folder = (g: Geo, down: number): FilmPose => { const p = ASKER(g), f = faceTo(p, g.H); return {handL: hand(p, f, mix(0.3, 0.19, down), -0.1, mix(1.13, 1.2, down)), handR: hand(p, f, mix(0.31, 0.2, down), 0.1, mix(1.13, 1.1, down)), grip: 0.6} }
+const FOLDER: readonly Shot[] = [
+  // he reads out of it first, and only then looks up
+  {dur: 2.6, glide: true, cue: 'page', caption: 'sp.ul10-interview.turn.1', at: (k, g) => { const P = ASKER(g), T = tallOf(g), up = ease((k - 0.24) / 0.22)
+    return {thing: {id: 'book', up: 0, of: 'other'}, cam: eye(g, mix(1.3, 1.16, ease(k)), 0.6, 0.99, spot(g, 0.95, 0.1), 1.26, 58), hero: {...g.H, face: faceTo(g.H, P), pose: {mood: 'neutral', look: at3(spot(g, 0.95, 0.1), mix(1.12, 1.4, up))}}, other: {...P, face: faceTo(P, g.H), pose: {mood: 'neutral', speak: k > 0.34 && k < 0.8 ? 0.6 : 0, look: at3({x: mix(spot(g, 0.95, 0.1).x, g.H.x, up), z: mix(spot(g, 0.95, 0.1).z, g.H.z, up)}, mix(1.05, 0.92 * T, up)), ...folder(g, 0)}}} }},
+  {dur: 2.5, glide: true, caption: 'sp.ul10-interview.turn.2', at: (k, g) => { const P = ASKER(g), T = tallOf(g), e = ease(k)
+    return {thing: {id: 'book', up: 0, of: 'other'}, cam: eye(g, mix(1.16, 0.98, e), mix(0.6, 0.54, e), 0.99, spot(g, mix(0.95, 1.1, e), 0.1), mix(1.26, 1.38, e), mix(58, 53, e)), hero: {...g.H, face: faceTo(g.H, P), pose: {mood: 'worried', look: at3(P, 1.6)}}, other: {...P, face: faceTo(P, g.H), pose: {mood: 'warm', speak: k > 0.08 && k < 0.5 ? 0.6 : 0, look: at3(g.H, 0.92 * T), ...folder(g, 0.15 * e)}}} }},
 ]
 export const TEAM_SHOTS: Readonly<Record<TeamTurnId, Film>> = {
   'turn-bench': {with: 'coach', after: null, shots: flow(BENCH)}, 'turn-first': {with: 'coach', after: null, shots: flow(FIRST)}, 'turn-again': {with: 'mate', after: null, shots: flow(AGAIN)},
-  'turn-stop': {with: 'big', after: null, shots: flow(STOP)}, 'turn-loan': {with: null, after: null, shots: flow(LOAN)},
+  'turn-stop': {with: 'big', after: null, shots: flow(STOP)}, 'turn-loan': {with: 'barry', after: null, shots: flow(LOAN)}, 'turn-folder': {with: 'crowd-lior', after: null, shots: flow(FOLDER)},
 }

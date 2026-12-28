@@ -20,7 +20,9 @@ export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 't
   'md05-kickoff': 'turn-hat', 'md03-warmup': 'turn-stray', 'md08-goal': 'turn-saw', 'md11-halftime': 'turn-loo', 'md07-flag': 'turn-cough', 'md16-whistle': 'turn-next', 'md14-three-rows': 'turn-early', 'ul01-wrong-song': 'turn-wave',
   'md13-board': 'turn-board', 'md15-last-stretch': 'turn-stay', 'md04-response': 'turn-clap', 'md06-run': 'turn-run', 'md09-argument': 'turn-version', 'md10-other-end': 'turn-song', 'md12-back': 'turn-kept', 'md17-photo': 'turn-photo',
   // the morning he plays himself (team-turns.ts)
-  'md20-bench': 'turn-bench', 'md21-first-touch': 'turn-first', 'md22-three-passes': 'turn-again', 'md23-defend': 'turn-stop', 'md24-shirt-after': 'turn-loan'}
+  'md20-bench': 'turn-bench', 'md21-first-touch': 'turn-first', 'md22-three-passes': 'turn-again', 'md23-defend': 'turn-stop', 'md24-shirt-after': 'turn-loan',
+  // the old evening, in somebody else's folder
+  'ul10-interview': 'turn-folder'}
 /** those of the street and the flat, which look for ground of their own (turnRoom) */
 export type StreetTurnId = Exclude<TurnFilmId, StandTurnId>
 export const STREET_TURN_IDS: readonly StreetTurnId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub', 'turn-hook', 'turn-queue', 'turn-wire', 'turn-gold', 'turn-swap', 'turn-sheet', 'turn-last', ...TEAM_TURN_IDS]

@@ -151,6 +151,8 @@ export const LINE_WORDS: Record<string, string> = {
   'sp.md22-three-passes.turn.2': 'Same run.',
   'sp.md24-shirt-after.turn.1': 'That’s a loan.',
   'sp.md24-shirt-after.turn.2': 'Not a souvenir.',
+  'sp.ul10-interview.turn.1': 'Tell me what happened after.',
+  'sp.ul10-interview.turn.2': 'Not only before.',
   'sp.md23-defend.turn.1': 'The forward drops his shoulder.',
   'sp.md23-defend.turn.2': 'The ball is one step away.',
   'sp.ul01-wrong-song.done.1': 'The song runs out in the second verse.',
