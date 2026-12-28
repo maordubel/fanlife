@@ -77,6 +77,8 @@ export const LINES: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.md14-three-rows.c': [b('n', 'md14-three-rows.turn.1', {as: 'aside'}), b('n', 'md14-three-rows.turn.2', {as: 'aside'}), b('n', 'md14-three-rows.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.md20-bench.c': [b('n', 'md20-bench.turn.1', {as: 'aside'}), b('n', 'md20-bench.turn.2', {as: 'aside'}), b('n', 'md20-bench.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.md21-first-touch.c': [b('n', 'md21-first-touch.turn.1', {as: 'aside'}), b('n', 'md21-first-touch.turn.2', {as: 'aside'})],
+  'story.m.md22-three-passes.c': [b('them', 'md22-three-passes.turn.1', {mood: 'laugh', as: 'shout'}), b('them', 'md22-three-passes.turn.2', {mood: 'warm', shot: 'close'})],
+  'story.m.md24-shirt-after.c': [b('them', 'md24-shirt-after.turn.1', {mood: 'neutral'}), b('them', 'md24-shirt-after.turn.2', {mood: 'warm', shot: 'close'})],
   'story.m.md23-defend.c': [b('n', 'md23-defend.turn.1', {as: 'aside'}), b('n', 'md23-defend.turn.2', {as: 'aside'})],
   'story.m.ul01-wrong-song.done': [b('n', 'ul01-wrong-song.done.1', {as: 'aside'}), b('n', 'ul01-wrong-song.done.2', {as: 'aside'})],
   'story.m.ul01-wrong-song.c': [b('n', 'ul01-wrong-song.turn.1', {as: 'aside'}), b('n', 'ul01-wrong-song.turn.2', {as: 'aside', shot: 'close'})],

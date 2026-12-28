@@ -187,7 +187,7 @@ import {hearsFrom, nextUp, restOf, stepsBehind, upBreath, upSlate, type NextUp} 
 import {livedAs, livedFlag, livedMark, metAt, turnInMatch} from '@/lib/life/hood/story/lived'
 import {busySec, matchHour, onGrass, SEES_IT, sliceAge, sliceHour, sliceMatch, sliceSec, SLICES, type Slice} from '@/lib/life/hood/story/slice'
 import {MATCH_CLOSINGS, MATCH_RESTS, MATCH_MIND, MATCH_VOW, besideOnNight, closingDue, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho} from '@/lib/life/hood/story/match-stays'
-import {ahead as aheadOf, applyEffects, midMatchday, landsOn, nextMissions as offersOf, toMatchday, visitHeard, visitNow} from '@/lib/life/hood/story/director'
+import {ahead as aheadOf, applyEffects, midMatchday, landsOn, nextMissions as offersOf, nextOfMorning, inMorning, toMatchday, visitHeard, visitNow} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
 import {homeUse, radioIn, roomToStand, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
@@ -197,7 +197,7 @@ import {CLIP_PAY, clipFlag, morningAfter} from '@/lib/life/hood/home'
 import {coveredAt, viewOf} from '@/lib/life/hood/paper/engine'
 import {paperOf, type PaperId} from '@/lib/life/hood/paper/films'
 import {Paper} from './paper/Paper'
-import {DAY_SEEN, daySeen, heldClock, turnFor, turnTo, turnYes, TURN, type Turn} from '@/lib/life/hood/dayTurn'
+import {DAY_HOLD, DAY_SEEN, daySeen, heldClock, NOON_HOLD, turnFor, turnTo, turnYes, TURN, type Turn} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
 import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
 import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
@@ -413,7 +413,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const clockRef = useRef<number>(clock0)
   /** THE DAY TURNS (dayTurn.ts): the last day whose morning he has seen, how long the street has been free since something ended,
    *  the turn a yes is waiting for, and the scenes whose lead he has already been told */
-  const daySeenRef = useRef<number | null>(null), turnIdle = useRef(0), yesTurn = useRef<Turn | null>(null), leadSaid = useRef<Set<string>>(new Set()), roadDone = useRef(''), loadedAt = useRef(false), /** the second of the film of a day going by at which its line has been read (17 letters a second) */ leadRead = useRef(0), /** the line of a mood cut, said when its last look opens */ lineLate = useRef<(() => void) | null>(null), /** the small moments of the matchday he is living are not over: the clock waits for them */ midDay = useRef(false)
+  const daySeenRef = useRef<number | null>(null), turnIdle = useRef(0), yesTurn = useRef<Turn | null>(null), leadSaid = useRef<Set<string>>(new Set()), roadDone = useRef(''), loadedAt = useRef(false), /** the second of the film of a day going by at which its line has been read (17 letters a second) */ leadRead = useRef(0), /** the line of a mood cut, said when its last look opens */ lineLate = useRef<(() => void) | null>(null), /** the small moments of the matchday he is living are not over: the clock waits for them */ midDay = useRef<number | null>(null)
   const playTurnRef = useRef<(t: Turn, inRoom?: boolean) => void>(() => {}), turnWantRef = useRef<() => Turn | null>(() => null)
   const runRef = useRef<HoodRun | null>(null)
   if (!runRef.current || runRef.current.level !== level) runRef.current = startHood(level)
@@ -1634,7 +1634,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const turnWant = (): Turn | null => { const pl = playRef.current, st = pl.state, today = dayIndex(st.week, st.day); if (clockAt !== undefined || pl.plan) return null
     daySeenRef.current ??= daySeen(st.flags, today); const {fm, onMatchday} = sceneAhead()
     // (what happens on a matchday happens on the matchday: the days before it go by)
-    const t = turnTo({clock: clockRef.current, hour: fm ? missionStart(fm) : null, seen: daySeenRef.current, today: today + (onMatchday ? 6 - st.day : 0), onDay: st.day === 6 && fm?.day === 'matchday'})
+    const t = turnTo({clock: clockRef.current, hour: fm ? nextOfMorning(st) === fm.id ? clockRef.current /* (the match he plays in goes on: its next minute is now) */ : missionStart(fm) : null, seen: daySeenRef.current, today: today + (onMatchday ? 6 - st.day : 0), onDay: st.day === 6 && fm?.day === 'matchday'})
     // (a night can put something else in front of him: it lands on the hour of that)
     if (t?.k !== 'night') return t
     // (asked at every step of the street: one answer for one life and one last morning)
@@ -2655,12 +2655,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // the story sets the hour: taking a mission moves the clock to the time of day it happens at (school in the morning,
   // the walk to the ground in the gold hour before kick-off); after that the street only keeps it running
   const hourOf = play.plan ? play.state.open?.id ?? null : null
-  useEffect(() => { midDay.current = midMatchday(play.state) }, [play.state])
+  useEffect(() => { midDay.current = midMatchday(play.state) ? DAY_HOLD : inMorning(play.state) ? NOON_HOLD : null }, [play.state])
   useEffect(() => {
     // (yes to the next moment of the match he stands in: its hour is the hour it is, never an earlier one and never tomorrow's)
     if (!hourOf || clockAt !== undefined || upYes.current === hourOf) { loadedAt.current = false; return }
     // (it is SEEN to go by: dayTurn.ts. Only the very first yes of a life, and a stand opened on a chapter, begin at the hour itself)
-    const m = missionById(hourOf), at = m ? AFTER_YES[m.id] ?? missionStart(m) : null, t = at === null ? null : turnYes({clock: clockRef.current, hour: at, onDay: m!.day === 'matchday', today: dayIndex(playRef.current.state.week, playRef.current.state.day), seen: daySeenRef.current ?? daySeen(playRef.current.state.flags, dayIndex(playRef.current.state.week, playRef.current.state.day))})
+    const m = missionById(hourOf), at = m ? nextOfMorning(playRef.current.state) === m.id ? null : AFTER_YES[m.id] ?? missionStart(m) : null, t = at === null ? null : turnYes({clock: clockRef.current, hour: at, onDay: m!.day === 'matchday', today: dayIndex(playRef.current.state.week, playRef.current.state.day), seen: daySeenRef.current ?? daySeen(playRef.current.state.flags, dayIndex(playRef.current.state.week, playRef.current.state.day))})
     // (a life opened in the middle of a mission is at the hour he left it at, however long ago that mission began)
     if (t && (!loadedAt.current || t.k === 'night')) { if (chapterAt) clockRef.current = t.to; else yesTurn.current = t }
     loadedAt.current = false
@@ -2763,7 +2763,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       }
       // the day turns only while he is in the street: a menu, a card or a conversation never costs him the light
       const ticks = (): number => { const was = clockRef.current, to = clockAfter(was, real), Ls = sliceRef.current, rn = runRef.current; return Ls && rn && !upRef.current ? matchHour(Ls.s, sliceSec(Ls, rn.sim.t), was, to) : to }
-      if (playing && clockAt === undefined) clockRef.current = heldClock(clockRef.current, (Lk => (Lk && Lk.t0 !== null && !matchEnd.current && runRef.current && runRef.current.sim.t - Lk.t0 < Lk.tl.seconds ? wrapDay(matchClock(clockRef.current, real, Lk.tl.seconds, Lk.tl.long)) : ticks()))(liveM.current), midDay.current)
+      if (playing && clockAt === undefined) clockRef.current = heldClock(clockRef.current, (Lk => (Lk && Lk.t0 !== null && !matchEnd.current && runRef.current && runRef.current.sim.t - Lk.t0 < Lk.tl.seconds ? wrapDay(matchClock(clockRef.current, real, Lk.tl.seconds, Lk.tl.long)) : ticks()))(liveM.current), midDay.current !== null, midDay.current ?? DAY_HOLD)
       // (a bridge's shot of another hour: last night, in `morning-after`)
       { const f = filmRef.current?.frame; if (f?.clock !== undefined && filmRef.current?.world.hours && clockAt === undefined) clockRef.current = f.clock }
       stage.setClock(filmRef.current?.frame?.clock ?? clockRef.current)

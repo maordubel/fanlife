@@ -6,9 +6,10 @@
  */
 import type {Film, FilmActor, FilmCam, Geo, Shot, V} from './film'
 import {STAND_SHOTS, STAND_TURN_IDS, type StandTurnId} from './stand-turns'
+import {TEAM_ROOM, TEAM_SHOTS, TEAM_TURN_IDS, type TeamTurnId} from './team-turns'
 import {add, at3, ease, faceTo, flow, mix, tallOf} from './triumph'
 
-export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace' | 'turn-note' | 'turn-stare' | 'turn-small' | 'turn-two' | 'turn-window' | 'turn-stub' | 'turn-hook' | 'turn-queue' | 'turn-wire' | 'turn-gold' | 'turn-swap' | 'turn-sheet' | 'turn-last' | StandTurnId
+export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace' | 'turn-note' | 'turn-stare' | 'turn-small' | 'turn-two' | 'turn-window' | 'turn-stub' | 'turn-hook' | 'turn-queue' | 'turn-wire' | 'turn-gold' | 'turn-swap' | 'turn-sheet' | 'turn-last' | TeamTurnId | StandTurnId
 /** the turn of a mission, and the picture it happens in */
 export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 'turn-ball', 'first-noise': 'turn-jam', 'six-short': 'turn-count', 'm02-left-foot': 'turn-left',
   'half-a-loaf': 'turn-loaf', 'm01-frequency': 'turn-news', 'f01-drawer': 'turn-drawer', 'm06-double-knot': 'turn-lace',
@@ -17,14 +18,16 @@ export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 't
   'hta-sixteen-years': 'turn-kick', 'hta-how-many': 'turn-word', 'hta-two-gates': 'turn-ends', 'pao-first-to-see': 'turn-tall', 'pao-dads-seat': 'turn-rows', 'pao-other-side': 'turn-coat', 'pao-first-look': 'turn-rise', 'pao-same-coat': 'turn-button',
   // the small moments of a matchday, inside their piece of a match (story/slice.ts)
   'md05-kickoff': 'turn-hat', 'md03-warmup': 'turn-stray', 'md08-goal': 'turn-saw', 'md11-halftime': 'turn-loo', 'md07-flag': 'turn-cough', 'md16-whistle': 'turn-next', 'md14-three-rows': 'turn-early', 'ul01-wrong-song': 'turn-wave',
-  'md13-board': 'turn-board', 'md15-last-stretch': 'turn-stay', 'md04-response': 'turn-clap', 'md06-run': 'turn-run', 'md09-argument': 'turn-version', 'md10-other-end': 'turn-song', 'md12-back': 'turn-kept', 'md17-photo': 'turn-photo'}
+  'md13-board': 'turn-board', 'md15-last-stretch': 'turn-stay', 'md04-response': 'turn-clap', 'md06-run': 'turn-run', 'md09-argument': 'turn-version', 'md10-other-end': 'turn-song', 'md12-back': 'turn-kept', 'md17-photo': 'turn-photo',
+  // the morning he plays himself (team-turns.ts)
+  'md20-bench': 'turn-bench', 'md21-first-touch': 'turn-first', 'md22-three-passes': 'turn-again', 'md23-defend': 'turn-stop', 'md24-shirt-after': 'turn-loan'}
 /** those of the street and the flat, which look for ground of their own (turnRoom) */
 export type StreetTurnId = Exclude<TurnFilmId, StandTurnId>
-export const STREET_TURN_IDS: readonly StreetTurnId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub', 'turn-hook', 'turn-queue', 'turn-wire', 'turn-gold', 'turn-swap', 'turn-sheet', 'turn-last']
+export const STREET_TURN_IDS: readonly StreetTurnId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub', 'turn-hook', 'turn-queue', 'turn-wire', 'turn-gold', 'turn-swap', 'turn-sheet', 'turn-last', ...TEAM_TURN_IDS]
 export const TURN_FILM_IDS: readonly TurnFilmId[] = [...STREET_TURN_IDS, ...STAND_TURN_IDS]
 export const inTheStand = (id: TurnFilmId): id is StandTurnId => (STAND_TURN_IDS as readonly string[]).includes(id)
 /** how far ahead of him each one needs ground, metres */
-export const TURN_ROOM: Readonly<Record<StreetTurnId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 2.2, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2, 'turn-hook': 1.7, 'turn-queue': 2.0, 'turn-wire': 1.7, 'turn-gold': 1.1, 'turn-swap': 1.4, 'turn-sheet': 1.7, 'turn-last': 3.6}
+export const TURN_ROOM: Readonly<Record<StreetTurnId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 2.2, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2, 'turn-hook': 1.7, 'turn-queue': 2.0, 'turn-wire': 1.7, 'turn-gold': 1.1, 'turn-swap': 1.4, 'turn-sheet': 1.7, 'turn-last': 3.6, ...TEAM_ROOM}
 /** what happens between him and Mum or Dad happens in the flat; the rest is the street's, and nobody of the street stands in his room */
 export const TURN_HOME: readonly TurnFilmId[] = ['turn-loaf', 'turn-news', 'turn-drawer', 'turn-hook', 'turn-wire', 'turn-gold']
 /** those that need no more than a room: the lens is near, and he is alone or with one of his own */
@@ -319,7 +322,7 @@ export const TURN_SHOTS: Readonly<Record<TurnFilmId, Film>> = {
   'turn-loaf': {with: null, after: null, shots: flow(LOAF)}, 'turn-news': {with: null, after: null, shots: flow(NEWS)}, 'turn-drawer': {with: 'dad', after: null, shots: flow(DRAWER)}, 'turn-lace': {with: null, after: null, shots: flow(LACE)},
   'turn-note': {with: 'big', after: null, shots: flow(NOTE)}, 'turn-stare': {with: null, after: null, shots: flow(STARE)}, 'turn-small': {with: null, after: null, shots: flow(SMALL)}, 'turn-two': {with: null, after: null, shots: flow(TWO)}, 'turn-window': {with: 'mate', after: null, shots: flow(WINDOW)}, 'turn-stub': {with: 'dad', after: null, shots: flow(STUB)}, 'turn-hook': {with: null, after: null, shots: flow(HOOK)},
   'turn-swap': {with: null, after: null, shots: flow(SWAP)}, 'turn-sheet': {with: 'mate', after: null, shots: flow(SHEET)}, 'turn-last': {with: 'mate', after: null, shots: flow(LAST)}, 'turn-gold': {with: 'dad', after: null, shots: flow(GOLD)}, 'turn-wire': {with: 'dad', after: null, shots: flow(WIRE)}, 'turn-queue': {with: null, after: null, shots: flow(QUEUE)},
-  ...STAND_SHOTS,
+  ...TEAM_SHOTS, ...STAND_SHOTS,
 }
 
 /**

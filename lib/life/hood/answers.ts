@@ -7,6 +7,7 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 import {along, BIG, clapping, points, runAt, viewer, OLD_A, SONG_ROW, scarfUp, placed, behind, beside, besideTall, chestOf, facing, handBy, hatAt, hatOn, headOf, holds, hop, hush, MAN, sip, strayAt, tugging} from './stand-turns'
+import {AT_FOOT, COACH_BENCH, COACH_LINE, FAR_BOY, HIS_BALL, KITMAN, PASSER, ballAt, eye, hand, shirtHeld, spot, turned, writes} from './team-turns'
 import {goldIn, heldOut, holder, sheetBy, sheetIn, friendBy, lastCard, nearHand, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
@@ -458,6 +459,51 @@ const SHOTS = {
   // his own room, and hers stays where it was: her arms come undone
   'turn-hook/his-room': done('turn-hook', 2.4, (p, k, g) => { const T = tallOf(g), M0 = who(p, 'mum'), M = add(g.H, g.d, mix(1.65, 0.78, ease((k - 0.25) / 0.4))), e = ease((k - 0.6) / 0.25), r = {x: -g.d.z, z: g.d.x}
     return {cam: swing(p.cam, over(g, 1.2, 0.8, 1.0, add(g.H, g.d, 0.36), 1.28, g.tall ? 60 : 44), k / 0.65), thing: {id: 'stub', up: 0}, hero: does(p.hero, {mood: 'warm', look: headOf(M, MUM), handR: at3(add(g.H, g.d, 0.17), mix(0.6, 0.72, ease(k / 0.3)) * T), grip: 0.8, speak: k > 0.1 && k < 0.35 ? 0.6 : 0}), more: put(p, does(M0, {speed: k > 0.25 && k < 0.62 ? 1.1 : 0, mood: 'warm', look: headOf(g.H, T), handL: null, handR: e > 0 ? at3(add(add(g.H, g.d, 0.1), r, -0.16), mix(0.7, 0.84, e) * T) : null, grip: 0.2}, M))} }),
+
+  /* the bench: a boy is down, and he stopped at him */
+  // the top is off before anybody says a word, and he is up by the line
+  'turn-bench/ready': done('turn-bench', 2.4, (p, k, g) => { const C = COACH_BENCH(g), T = tallOf(g), off = ease(k / 0.28) * (1 - ease((k - 0.36) / 0.2)), u = dir(g.H, C), go = ease((k - 0.42) / 0.45), at = add(g.H, u, 0.95 * go), f = faceTo(at, C), nod = ease((k - 0.5) / 0.2)
+    return {cam: swing(p.cam, eye(g, 0.95, 0.12, 1.06, C, 1.28, 58), k / 0.6), hero: does(p.hero, {mood: k > 0.55 ? 'smile' : 'neutral', speed: go > 0.02 && go < 0.98 ? 1.3 : 0, look: at3(C, 1.62), ...(off > 0.05 ? {handR: hand(at, f, 0.16, 0.12, mix(0.62, 0.86, off) * T), handL: hand(at, f, 0.16, -0.12, mix(0.62, 0.86, off) * T), grip: 0.7} : {handR: null, handL: null})}, {...at, face: f}),
+      other: does(p.other, {mood: nod > 0.5 ? 'warm' : 'neutral', lookDown: 0.1 * Math.sin(nod * Math.PI), handR: nod > 0.02 ? hand(C, p.other.face, mix(0.2, 0.42, nod), 0.16, mix(0.9, 1.22, nod)) : null, palm: true}, {face: turned(p.other.face, faceTo(C, at), 1)})} }),
+  // he does not move, and it is long; then the hand calls him
+  'turn-bench/patient': done('turn-bench', 2.4, (p, k, g) => { const C = COACH_BENCH(g), T = tallOf(g), call = ease((k - 0.48) / 0.16), u = dir(g.H, C), go = ease((k - 0.7) / 0.3)
+    return {cam: swing(p.cam, eye(g, 0.95, 0.2, 1.06, C, 1.28, 56), k / 0.7), hero: does(p.hero, {mood: call > 0.5 ? 'smile' : 'worried', look: call > 0.3 || k < 0.12 ? at3(C, 1.62) : at3(add(g.H, u, 0.7), 0.2), speed: go > 0.02 && go < 0.98 ? 1 : 0}, {...add(g.H, u, 0.4 * go)}),
+      other: does(p.other, {mood: call > 0.5 ? 'warm' : 'neutral', speak: k > 0.5 && k < 0.7 ? 0.7 : 0, handR: call > 0.02 ? hand(C, p.other.face, mix(0.2, 0.3, call), 0.22, (mix(0.8, 1.3, call) + 0.05 * Math.sin(k * 26) * call)) : null, palm: true})} }),
+  /* it came faster */
+  // the simple ball, first time: gone before anybody is near him
+  'turn-first/clean': done('turn-first', 2.3, (p, k, g) => { const q = ease((k - 0.24) / 0.36), a = AT_FOOT(g), P = PASSER(g), b = add(P, g.d, -0.34), at = {x: mix(a.x, b.x, q), z: mix(a.z, b.z, q)}, C = COACH_LINE(g), f = p.other.face
+    return {cam: swing(p.cam, eye(g, 1.5, 0.3, 1.05, spot(g, 2.2, 0.42), 0.82, 60), k / 0.45), thing: ballAt(at), hero: does(p.hero, {mood: k > 0.62 ? 'smile' : 'neutral', bend: 0.24 * ease(k / 0.2) * (1 - ease((k - 0.45) / 0.3)), look: at3(at, 0.2)}, {face: turned(p.hero.face, faceTo(g.H, P), ease(k / 0.2))}),
+      other: does(p.other, {...writes(g, f, k * 2.3, k < 0.6 ? 1 : 0), mood: k > 0.7 ? 'warm' : 'neutral'}), more: put(p, does(who(p, 'boy:2'), {mood: q > 0.8 ? 'smile' : 'neutral', bend: 0.18 * q, look: at3(at, 0.2)}))} }, {marks: [{at: 0.6, cue: 'bounce'}]}),
+  // round his standing foot, up over his heel: it looked so good at home
+  'turn-first/loose': done('turn-first', 2.6, (p, k, g) => { const a = AT_FOOT(g), q = Math.max(0, Math.min(1, (k - 0.26) / 0.5)), to = spot(g, 2.2, -0.75), at = {x: mix(a.x, to.x, q), z: mix(a.z, to.z, q)}, up = 1.15 * 4 * q * (1 - q) * (q < 1 ? 1 : 0), C = COACH_LINE(g), shut = ease((k - 0.7) / 0.2), f = p.other.face
+    return {cam: swing(p.cam, eye(g, 1.75, 0.2, 1.08, spot(g, 1.7, 0.2), 0.86, 62), k / 0.45), thing: ballAt(at, up), hero: does(p.hero, {mood: k > 0.55 ? 'worried' : 'smile', bend: 0.18, look: at3(at, 0.1 + up)}, {face: turned(p.hero.face, faceTo(g.H, to), ease((k - 0.3) / 0.35) * 0.8)}),
+      other: does(p.other, {...writes(g, f, shut > 0.1 ? 0 : k * 2.6, k < 0.75 ? 1 : 0), mood: 'neutral'}, {}), more: put(p, does(who(p, 'boy:2'), {mood: 'surprised', look: at3(at, 0.1 + up)}))} }, {marks: [{at: 0.65, cue: 'bounce'}, {at: 2, cue: 'bounce'}]}),
+  /* again, same run */
+  // he is off before the ball, and the ball is there before him
+  'turn-again/again': done('turn-again', 2.3, (p, k, g) => { const a = AT_FOOT(g), end = spot(g, 4.0, 0.72), q = ease((k - 0.22) / 0.58), at = {x: mix(a.x, end.x, q), z: mix(a.z, end.z, q)}, go = ease((k - 0.05) / 0.85), M = {x: mix(p.other.x, spot(g, 3.6, 0.9).x, go), z: mix(p.other.z, spot(g, 3.6, 0.9).z, go)}, run = faceTo(p.other, spot(g, 3.6, 0.9))
+    return {cam: swing(p.cam, eye(g, 1.5, 0.34, 1.06, spot(g, 2.8, 0.5), 0.85, 58), k / 0.5), thing: ballAt(at), hero: does(p.hero, {mood: 'smile', bend: 0.2 * ease(k / 0.18) * (1 - ease((k - 0.4) / 0.3)), look: at3(at, 0.2), gesture: null}), other: does(p.other, {speed: go < 0.97 ? 2.2 : 0, mood: 'laugh', look: at3(at, 0.2), handR: null}, {...M, face: turned(p.other.face, run, ease(k / 0.25))})} }, {marks: [{at: 0.55, cue: 'bounce'}]}),
+  // everybody looks where the friend is running, and it goes the other way
+  'turn-again/switch': done('turn-again', 2.3, (p, k, g) => { const a = AT_FOOT(g), B = FAR_BOY(g), end = add(B, dir(B, g.H), 0.34), q = ease((k - 0.24) / 0.5), at = {x: mix(a.x, end.x, q), z: mix(a.z, end.z, q)}, T = tallOf(g)
+    return {cam: swing(p.cam, eye(g, 1.55, 0.62, 1.06, spot(g, 2.6, -0.02), 0.85, 58), k / 0.5), thing: ballAt(at), hero: does(p.hero, {mood: 'smile', bend: 0.2 * ease(k / 0.2) * (1 - ease((k - 0.42) / 0.3)), look: at3(at, 0.2)}, {face: turned(p.hero.face, faceTo(g.H, B), ease(k / 0.25))}),
+      other: does(p.other, {mood: q > 0.4 ? 'surprised' : 'laugh', look: q > 0.2 ? at3(B, 0.6) : at3(g.H, 0.9 * T), handR: null, gesture: k > 0.6 ? 'shrug' : null}), more: put(p, does(who(p, 'boy:3'), {mood: q > 0.8 ? 'smile' : 'surprised', bend: 0.2 * q, look: at3(at, 0.2)}))} }, {marks: [{at: 0.6, cue: 'bounce'}]}),
+  /* one step away */
+  // he gives him nothing to go round: a step back, and another, and the other one has to turn
+  'turn-stop/held': done('turn-stop', 2.5, (p, k, g) => { const back1 = ease(k / 0.5), at = add(g.H, g.d, -0.42 * back1), fake = 0.4 * Math.sin(Math.min(1, k / 0.5) * Math.PI), away = ease((k - 0.52) / 0.45), M = spot(g, mix(1.62, 2.5, away), 0.18 + fake * 0.6), b0 = HIS_BALL(g), b = {x: mix(b0.x + g.a.x * fake * 0.7, spot(g, 3.0, 0.3).x, away), z: mix(b0.z + g.a.z * fake * 0.7, spot(g, 3.0, 0.3).z, away)}, turn = Math.PI * ease((k - 0.5) / 0.3)
+    return {cam: swing(p.cam, eye(g, 1.95, 0.5, 1.05, spot(g, 1.6, 0.2), 0.72, 58), k / 0.5), thing: ballAt(b), hero: does(p.hero, {mood: away > 0.5 ? 'smile' : 'neutral', bend: 0.24 * (1 - 0.6 * away), speed: back1 < 0.95 ? 0.7 : 0, look: at3(b, 0.2)}, {...at}),
+      other: does(p.other, {speed: away > 0.02 && away < 0.97 ? 1.6 : 0, mood: k > 0.45 ? 'worried' : 'smile', bend: 0.24 * (1 - away), look: null, lookDown: 0.3}, {...M, face: p.other.face + turn})} }, {marks: [{at: 0.6, cue: 'bounce'}, {at: 1.4, cue: 'bounce'}]}),
+  // down on the grass, one leg out: it comes away, to nobody
+  'turn-stop/chance': done('turn-stop', 2.4, (p, k, g) => { const down = ease(k / 0.24), slide = ease(k / 0.42), at = add(g.H, dir(g.H, HIS_BALL(g)), 0.42 * slide), q = ease((k - 0.24) / 0.6), b0 = HIS_BALL(g), end = spot(g, 2.3, -0.8), b = {x: mix(b0.x, end.x, q), z: mix(b0.z, end.z, q)}, over1 = ease((k - 0.3) / 0.5), M = spot(g, 1.62, 0.18 + 0.75 * over1)
+    return {cam: swing(p.cam, eye(g, 1.9, 0.2, 0.98, spot(g, 1.4, 0.1), 0.6, 62), k / 0.5), thing: ballAt(b, 0.12 * Math.sin(q * Math.PI)), hero: does(p.hero, {mood: 'worried', kneel: down, bend: 0.4 * down, look: at3(b, 0.1), handL: at3(spot(g, 0.32, -0.3), 0.06), grip: 0}, {...at, face: turned(p.hero.face, faceTo(at, end), 0.6 * q)}),
+      other: does(p.other, {mood: 'surprised', speed: over1 > 0.02 && over1 < 0.97 ? 1.2 : 0, joy: 0.2, bend: 0.1, look: at3(b, 0.2)}, {...M, face: turned(p.other.face, faceTo(M, end), 0.8 * q)})} }, {marks: [{at: 0.3, cue: 'thud'}, {at: 1.1, cue: 'bounce'}]}),
+  /* a loan */
+  // over it goes; the hand that takes it is slower than it has to be
+  'turn-loan/loan': done('turn-loan', 2.5, (p, k, g) => { const E = KITMAN(g), T = tallOf(g), m0 = who(p, 'elder'), f = m0.face, out = ease(k / 0.34), his = k > 0.46, kept = ease((k - 0.5) / 0.35), hers = (r: number) => hand(E, f, mix(0.44, 0.24, kept), r, mix(0.72 * T, 1.12, kept))
+    return {cam: swing(p.cam, eye(g, 1.2, 0.72, 1.03, spot(g, 0.72, 0.06), 1.22, 58), k / 0.5), thing: {id: 'shirt', up: 0, of: his ? 'other' : 'hero'}, hero: does(p.hero, {mood: kept > 0.5 ? 'warm' : 'neutral', look: at3(his ? E : spot(g, 0.5, 0.05), his ? 1.6 : 1.1), ...(his ? {handR: null, handL: null} : shirtHeld(g, mix(0.66, 0.72, out), mix(0.24, 0.44, out)))}),
+      more: put(p, does(m0, {mood: 'warm', look: kept > 0.6 ? at3(g.H, 0.92 * T) : at3(spot(g, 0.6, 0.06), 1.1), lookDown: 0, handR: hers(0.1), handL: k > 0.3 ? hers(-0.1) : null, grip: his ? 0.6 : 0.1, palm: false}))} }),
+  // he does not let go of it, and he asks with his face; the other one looks at the shirt a long time
+  'turn-loan/keep': done('turn-loan', 2.5, (p, k, g) => { const E = KITMAN(g), T = tallOf(g), m0 = who(p, 'elder'), near = ease(k / 0.35), low = ease((k - 0.25) / 0.3), up = ease((k - 0.74) / 0.2)
+    return {cam: swing(p.cam, eye(g, 1.05, 0.68, 1.03, spot(g, 0.85, 0.08), 1.28, 56), k / 0.5), thing: {id: 'shirt', up: 0}, hero: does(p.hero, {mood: up > 0.5 ? 'smile' : 'worried', look: at3(E, 1.62), ...shirtHeld(g, mix(0.66, 0.74, near), mix(0.24, 0.17, near))}),
+      more: put(p, does(m0, {mood: up > 0.4 ? 'warm' : 'neutral', look: up > 0.3 ? at3(g.H, 0.92 * T) : at3(spot(g, 0.2, 0), 1.2), handR: low > 0.6 ? null : m0.pose.handR ?? null, palm: low <= 0.6, gesture: up > 0.2 ? 'shrug' : null}))} }),
 } satisfies Readonly<Record<string, Shot>>
 export type AnswerFilmId = keyof typeof SHOTS
 function mix2(a: V, b: V, k: number): V { return {x: mix(a.x, b.x, k), z: mix(a.z, b.z, k)} }
