@@ -38,8 +38,8 @@ export const FEEL_WORDS: Record<string, string> = {
   /* SPEND: the coins in his pocket (prices in the era's money) */
   'feel.spend.monday-colours.badges.line': '“Badges are {p0} the pair. Or one for {p1}, if you’re skint.”',
   'feel.spend.monday-colours.badges.two': 'Both badges ({p0})', 'feel.spend.monday-colours.badges.one': 'Just the one, keep a coin ({p1})',
-  'feel.spend.her-seat.sandwiches.line': '“Two rolls for {p0}. Or a roll and a fizzy drink for her, {p1}.”',
-  'feel.spend.her-seat.sandwiches.two': 'Two rolls ({p0})', 'feel.spend.her-seat.sandwiches.one-and-drink': 'A roll and a drink for her ({p1})',
+  'feel.spend.her-seat.sandwiches.line': '“Two rolls for {p0}. Or a roll and a fizzy drink, {p1}.”',
+  'feel.spend.her-seat.sandwiches.two': 'Two rolls ({p0})', 'feel.spend.her-seat.sandwiches.one-and-drink': 'A roll and a drink ({p1})',
   'feel.spend.lead-the-way.sweets.line': '“Sweets for the little one, {p0}? There’s a programme too, {p1}.”',
   'feel.spend.lead-the-way.sweets.sweets': 'Just the sweets ({p0})', 'feel.spend.lead-the-way.sweets.programme': 'The programme as well ({p1})',
 
@@ -66,7 +66,7 @@ export const FEEL_WORDS: Record<string, string> = {
   'feel.v.the-window.accept': 'It was one ball. One window. One very long afternoon.',
   'feel.v.missing-square.accept': 'One empty square. It’s been staring at me for a month.',
   'feel.v.missing-square.clean': 'Full. I don’t know what to do with my hands now.',
-  'feel.v.her-seat.accept': 'Her seat, her bag, her stories. I’m in charge today.',
+  'feel.v.her-seat.accept': 'The old seat, the heavy bag, the stories. I’m in charge today.',
   'feel.v.lead-the-way.accept': 'Somebody smaller is holding my hand. So that’s how Dad felt.',
   'feel.v.the-banner.accept': 'A banner. Our banner. How hard can paint be?',
   'feel.v.the-banner.clean': 'Crooked letters, straight from the heart.',

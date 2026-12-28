@@ -22,7 +22,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.miss.flare': 'They found it at the gate. The roar came through the wall of the van.',
   'story.miss.flare.hint': '“He checks where hands go. Think lower. Or ruder.”',
   'story.miss.the-way-in': 'The roar arrived before you reached the gate.', 'story.miss.the-way-in.hint': '“Stay on my side of the road. The short way is the one with the bins.”',
-  'story.miss.her-seat': 'The stand was already on its feet when you found her row.', 'story.miss.her-seat.hint': '“Carry it low and slow. Nobody runs with soup.”',
+  'story.miss.her-seat': 'The stand was already on its feet when you found the old row.', 'story.miss.her-seat.hint': '“Carry it low and slow. Nobody runs with soup.”',
   'story.miss.lead-the-way': 'You heard it go in from the turnstiles.', 'story.miss.lead-the-way.hint': '“Count the crossings. Three, then left, then the noise.”',
   'story.miss.no-ticket': 'The net moved. You were still outside the wall.', 'story.miss.no-ticket.hint': '“The steward turns his head when the bus comes past. That is your second.”',
   'story.miss.first-noise': 'The radio came on just after the street went up.', 'story.miss.first-noise.hint': '“Batteries are on the top shelf at the kiosk, left of the gum.”',
