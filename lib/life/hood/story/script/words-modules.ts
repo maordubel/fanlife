@@ -78,7 +78,7 @@ export const MODULE_WORDS: Record<string, string> = {
     s: {seat: '“Here. I kept it. Just about.”', wait: '“Go on without me. No? All right.”'}}),
   ...ch('md07-flag', {title: 'The flag in your face', offer: '“Lovely scarf. The man behind you has been watching it since the start.”', again: 'The row behind.', done: 'You saw it, or you were told.',
     a: {lower: 'Lower your scarf', shift: 'Move a little to the side', ask: 'Ask {mate} what happened'},
-    c: '“I came for the football, not your scarf.”', cc: {sorry: 'Say sorry', shrug: 'Shrug it off'},
+    c: 'A cough behind you. “I came for the football, not your scarf.”', cc: {sorry: 'Say sorry', shrug: 'Shrug it off'},
     after: 'A row is a row of people. You learned that.',
     s: {lower: '“Thank you. Now we can both see.”', ask: '“You missed it. Here’s how it went.”'}}),
   ...ch('md15-last-stretch', {title: 'The last stretch', offer: '“Look at them, leaving. Every time, right near the end. You staying?”', again: 'The last minutes.', done: 'You chose what those minutes were for.',

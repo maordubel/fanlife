@@ -23,6 +23,8 @@ export const LINES: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.md03-warmup.c': [b('n', 'md-stray.turn.1', {as: 'aside'}), b('n', 'md-stray.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.md08-goal.c': [b('them', 'md-saw.turn.1', {mood: 'laugh', gesture: 'open'}), b('them', 'md-saw.turn.2', {mood: 'warm', shot: 'close'})],
   'story.m.md11-halftime.c': [b('n', 'md-loo.turn.1', {as: 'aside'}), b('n', 'md-loo.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.md07-flag.c': [b('n', 'md-cough.turn.1', {as: 'aside'}), b('n', 'md-cough.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.md16-whistle.c': [b('them', 'md-next.turn.1', {mood: 'neutral', as: 'whisper'}), b('them', 'md-next.turn.2', {mood: 'warm', shot: 'two'})],
   'story.m.the-banner.c': [b('n', 'sheet.turn.1', {as: 'aside'}), b('n', 'sheet.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.m04-last-square.c': [b('n', 'last.turn.1', {as: 'aside'}), b('n', 'last.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.missing-square.c': [b('n', 'swap.turn.1', {as: 'aside'}), b('n', 'swap.turn.2', {as: 'aside', shot: 'close'})],
