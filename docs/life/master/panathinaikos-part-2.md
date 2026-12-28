@@ -19861,6 +19861,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.flight-throw`: “Let go, and it flies”
 - `story.act.cue.flight-up`: “Swipe up”
 - `story.act.cue.flight-ways`: “Over, between, or the road”
+- `story.act.cue.fog-draw`: “Draw on the window”
+- `story.act.cue.fog-half`: “Your half”
+- `story.act.cue.fog-keep`: “It’s fading. Go over it”
 - `story.act.cue.football-ball`: “Ball [n] of [of] · aim where he is going”
 - `story.act.cue.football-last`: “Next goal wins · [n] in”
 - `story.act.cue.football-watch`: “Watch the ball”
@@ -20867,6 +20870,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.flight.say.yards.last`: “I’ve got a basket up here.”
 - `story.act3d.flight.say.yards.look`: “Not that way, you two!”
 - `story.act3d.flight.say.yards.trip`: “He’s down! Come on!”
+- `story.act3d.fogged.ctl.draw`: “Draw for me”
+- `story.act3d.fogged.goal.his`: “Finish what he started”
+- `story.act3d.fogged.goal.home`: “Home”
+- `story.act3d.fogged.goal.keep`: “Keep it alive till the light”
+- `story.act3d.fogged.goal.look`: “Look what he’s doing”
+- `story.act3d.fogged.goal.mine`: “Draw anything”
+- `story.act3d.fogged.hint`: “Draw with your finger. There are no wrong drawings.”
 - `story.act3d.frisk.ctl.breath`: “Hold”
 - `story.act3d.frisk.ctl.hide`: “Hide it”
 - `story.act3d.frisk.ctl.next`: “Next place”
@@ -20932,6 +20942,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.face`: “Thumb on it. Hold until it passes.”
 - `story.act3d.how.face.awake`: “Thumb on it. Push up, keep pushing.”
 - `story.act3d.how.flight`: “He runs by himself. Swipe aside, up, down.”
+- `story.act3d.how.fogged`: “Draw anything on the fogged window.”
 - `story.act3d.how.frisk`: “Pick where to hide it”
 - `story.act3d.how.hand`: “Keep your finger on the hands”
 - `story.act3d.how.hush`: “Hold it in. Look slowly. Let go, and he says it.”
@@ -21390,6 +21401,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.score.aerial`: “of the match heard”
 - `story.act3d.score.face`: “held”
 - `story.act3d.score.flight`: “close ones”
+- `story.act3d.score.fogged`: “drawn by two”
 - `story.act3d.score.hush`: “seconds of silence”
 - `story.act3d.score.level`: “Found”
 - `story.act3d.score.lift`: “times over the hats”
@@ -21485,6 +21497,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.flight.class`: “Children who stayed to hear: [n]”
 - `story.act3d.stat.flight.clean`: “Not one stumble”
 - `story.act3d.stat.flight.trips`: “Stumbles: [n]”
+- `story.act3d.stat.fogged.both`: “Drawings by the two of you: [n]”
+- `story.act3d.stat.fogged.none`: “He drew alone tonight”
 - `story.act3d.stat.frisk.calm`: “Not a drop of sweat”
 - `story.act3d.stat.frisk.caught`: “Stopped at the gate”
 - `story.act3d.stat.frisk.nervy`: “In, with your heart in your mouth”
@@ -21604,6 +21618,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.convoy`: “Let your mate set the pace”
 - `story.act3d.tap.face`: “Hold what shows”
 - `story.act3d.tap.flight`: “Tap: he does the next thing right”
+- `story.act3d.tap.fogged`: “Draw something for me”
 - `story.act3d.tap.frisk`: “Let your mate choose”
 - `story.act3d.tap.hand`: “Out of the way”
 - `story.act3d.tap.hush`: “Look, then say”
@@ -22026,6 +22041,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.lost-scarf.left`: “It stays open, and drags a little.”
 - `story.call.act.lost-scarf.no`: “It’s fine like that”
 - `story.call.act.lost-scarf.yes`: “Hold still”
+- `story.call.act.no-radio-today.ask`: “Straight home, the two of us?”
+- `story.call.act.no-radio-today.left`: “You say you’ll walk. He drives beside you all the way, at walking pace.”
+- `story.call.act.no-radio-today.no`: “I’ll walk”
+- `story.call.act.no-radio-today.yes`: “Straight home”
 - `story.call.act.on-shoulders.ask`: “I can’t see from down here. Will you lift me?”
 - `story.call.act.on-shoulders.left`: “You tell him what’s happening. He nods, and sees backs.”
 - `story.call.act.on-shoulders.no`: “You’re too heavy”
@@ -23272,6 +23291,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.display.snow`: “There is still paper snow from that night in your pocket.”
 - `story.mem.famend.light`: “You travelled light: keys, tickets, him.”
 - `story.mem.famend.token`: “The thing from the door is still in your coat. You will bring it back with a story.”
+- `story.mem.fogged.quiet`: “At the stop his window mists over. He draws one small ring, and leaves you room.”
+- `story.mem.fogged.two`: “At the stop his window mists over. He draws half of something, and waits.”
 - `story.mem.found.chair`: “You kept the key and the mop. The chair is a job, every week.”
 - `story.mem.found.short`: “One evening stayed empty. Somebody said: I’ll come to training, don’t put me down for Tuesday.”
 - `story.mem.found.signature`: “The key went to somebody who opens every week. Your name stays on the page.”

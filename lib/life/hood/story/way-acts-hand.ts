@@ -168,7 +168,7 @@ const HAND: Readonly<Record<string, string>> = {
   'train-two-names/dads-fence': 'four-sightlines find-my-people', 'turn-boardroom/the-old-crew': 'find-my-people', 'turn-to-duty/face-him': 'cuff-roll keepsake-give',
   'turn-to-duty/two-shifts': 'late-shift crate-shift', 'ul02-marker/home': 'radio-dial drawer-pull phone-call', 'ul03-torn-scarf/return': 'lost-scarf keepsake-give', 'ul04-shove/beside': 'dads-pace concourse-walk',
   'ul04-shove/distance': 'phone-call cuff-roll', 'ul04-shove/steward': 'find-my-people touchline-mic', 'ul05-banner/refuse': 'four-journeys', 'ul05-banner/took-part': 'ticket-desk three-yeses',
-  'ul06-gate/accept': 'drawer-pull dads-pace', 'ul07-dads-car/own-it': 'keepsake-give ticket-desk', 'ul07-dads-car/quiet': 'dads-pace concourse-walk', 'ul07-dads-car/sit': 'lost-scarf',
+  'ul06-gate/accept': 'drawer-pull dads-pace', 'ul07-dads-car/own-it': 'keepsake-give',
   'ul08-loud-one/not-mine': 'ticket-desk three-yeses', 'ul09-split/match': 'terrace-echo four-sightlines', /* alone between the two halves, he sees who stands where */ 'ul09-split/neutral': 'who-was-there', 'ul10-interview/read': 'ticket-desk drawer-pull',
   'monday-colours/under': 'cuff-roll pocket-check',
   'handed-on/let-them-choose': 'drawer-pull shirt-memory pocket-check',

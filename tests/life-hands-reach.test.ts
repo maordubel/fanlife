@@ -29,7 +29,7 @@ const VARIANTS: Partial<Record<string, readonly string[]>> = {
   'ball-back': ['pitch', 'gate'], 'one-taxi': ['pool'], 'terrace-echo': ['lead'], 'convoy-ride': ['market'], 'straight-face': ['awake', 'bus', 'bluff'],
   'run-for-it': ['yards', 'their-street', 'catch', 'market', 'bait', 'crowd', 'sound', 'retell'], 'dads-hand': ['old'], 'hold-tongue': ['board', 'dad', 'ofir', 'scarf'],
   'eye-level': ['third'], 'march-walk': ['dad', 'fire'], 'three-windows': ['four', 'night', 'week', 'row'], 'last-bus': ['leave', 'street'], 'shelter-shift': ['first', 'max'],
-  'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against', 'against-day'], 'turn-and-take': ['up', 'leak'], 'two-minutes': ['quiet', 'line'],
+  'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against', 'against-day'], 'turn-and-take': ['up', 'leak'], 'two-minutes': ['quiet', 'line'], 'no-radio-today': ['his'],
 }
 /** played by a boy: the reach is held to on his body too */
 /** a place with more than one floor: he is on his own one. The goal is seen from the top of the steps: the man below stands two steps down, the players on the grass; on the papers round he stands in the box of the cycle, and the street is on its steps and its balconies */
@@ -56,7 +56,7 @@ beforeAll(async () => {
 /** plays one act and says which hands rested in the lap, and which stayed off what they hold */
 function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: boolean): {lap: string[]; off: string[]; wrung: string[]; bent: string[]} {
   const d = def3d(id as never)!, s = newAct3d(id as never, {seed: 7, v} as never)!, lap = new Map<string, number>(), off = new Map<string, number>(), was = new Map<string, {u: number; y: number; v: number; n: number}>(), out = {lap: new Set<string>(), off: new Set<string>(), wrung: new Set<string>(), bent: new Set<string>()}, swapped = new Set<string>(), p = new THREE.Vector3()
-  for (let n = 1; n < 30 * SECONDS && !(s.done && n > 30 * 12); n++) {
+  for (let n = 1; n < 30 * (id === 'no-radio-today' ? 46 : SECONDS) /* (the ride home is seen to its door) */ && !(s.done && n > 30 * 12); n++) {
     d.step(s, 1 / 30); if (tap && n % 27 === 0 && !s.done) d.tap(s)
     if (n % (30 / HZ)) continue
     const phase = (s as {phase?: string}).phase ?? '', all: (ArenaActor & {who?: string})[] = [d.hero(s) as ArenaActor, ...((d.cast?.(s) ?? []) as (ArenaActor & {who: string})[])].slice(0, MANY)
@@ -91,7 +91,7 @@ function watch(id: string, v: string | undefined, figs: THREE.Object3D[], tap: b
         if (!g || (q.grip ?? 1) < 0.25) { was.delete(key); off.delete(key); continue }
         const w = was.get(key), still = !!w && Math.hypot(w.u - g.u, w.y - g.y, w.v - g.v) < 0.03; was.set(key, {...g, n: still ? w!.n + 1 : 0}); if (!still || was.get(key)!.n < HELD) continue
         // a hand laid flat is measured in its palm; one that closes on something in the hollow of the fist, where the thing is seen (25.12.2026: a press's handle ran along the top of his fingers)
-        const laid = q.flat === true || q.flat === side; if (laid || !humanGrip(f as never, side, p, axis)) { palmOf(r, side, p); H.model!.localToWorld(p) }
+        const laid = q.flat === true || q.flat === side; if (laid || !humanGrip(f as never, q.tip === side ? `i${side}` : side /* one finger out: its tip */, p, axis)) { palmOf(r, side, p); H.model!.localToWorld(p) }
         const miss = p.distanceTo(new THREE.Vector3(-g.u, g.y, g.v))
         if (miss > REACH) out.off.add(`${key} ${miss.toFixed(2)} m from (${g.u.toFixed(2)}, ${g.y.toFixed(2)}, ${g.v.toFixed(2)})`)
       } })

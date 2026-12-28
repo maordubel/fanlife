@@ -28,6 +28,7 @@ import {HUSH_ID} from '../acts3d/hush'
 import {PANES_ID} from '../acts3d/panes'
 import {LIFT_ID} from '../acts3d/lift'
 import {PAPERS_ID} from '../acts3d/papers'
+import {FOGGED_ID} from '../acts3d/fogged'
 import {THRONG_ID} from '../acts3d/throng'
 import {TURN_ID} from '../acts3d/turn'
 import {actAfterSay} from './script'
@@ -78,6 +79,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'm10-rival-bus/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.m10-rival-bus.crowd', v: 'against'},
   // he shouts, he walks slowly, and they come after him and not after the banner
   'their-banner/the-decoy': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.their-banner.mate', v: 'bait'},
+  // nobody is asked anything in his father's car, and the ride is the talk: he gets in and sits, or says nothing at all and it is Dad who begins
+  'ul07-dads-car/sit': {act: FOGGED_ID as unknown as ActId, say: 'story.s.ul07-dads-car.sit'}, 'ul07-dads-car/quiet': {act: FOGGED_ID as unknown as ActId, go: 'corner', v: 'his'},
   // the approved script's grown nights (grown-nights.ts): his friend's walk in a happy city, the coin in the drum, the week before
   // the gate, a small hall from its first wall to its third night, a lamp by a small bed, the full row, and Dad in another city
   'happy-city/the-walk': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.happy-city.walk', v: 'crowd'}, 'lent-drum/by-ear': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.lent-drum.by-ear', v: 'sound'},
