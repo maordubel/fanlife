@@ -98,7 +98,7 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
         if (now.puff > 0) cloud(p.puffs, now.puff, m, n, 1, 0.32)
         return }
       // the bottle: his fist is round its body
-      faceLens(main.body, a, eye, 0.04, -0.4); main.body.visible = true
+      faceLens(main.body, a, eye, 0.04, -0.2); main.body.visible = true
       const drinks = now.away && now.off >= 1 && grip('m', m, n) ? 1 - Math.min(1, Math.max(0, (a.distanceTo(m) - 0.2) / 0.16)) : 0
       if (drinks > 0) { y.subVectors(m, a).normalize(); const t = q.setFromUnitVectors(up, y); y.set(0, 1, 0); main.body.quaternion.slerp(t.multiply(main.body.quaternion.clone()), drinks) }
       y.set(0, 1, 0).applyQuaternion(main.body.quaternion); main.body.position.copy(a).addScaledVector(y, -0.085)
