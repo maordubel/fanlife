@@ -136,8 +136,9 @@ export function handOf(s: WindS): L3 {
 }
 function hero(s: WindS): ArenaActor {
   const w = Math.abs(s.om), on = s.phase === 'on', loose = s.phase === 'loose', giddy = loose ? 1 : clamp((w - 2.4) / 1.5)
-  // his arms come up off his sides as he turns, a child on ice
-  const y = yawNow(s), wing = clamp((w - 0.7) / 2), arm = (side: 1 | -1): L3 | null => (wing <= 0 ? null : p3(BOY.u - side * Math.cos(y) * lerp(0.19, 0.36, wing) - Math.sin(y) * 0.05, lerp(0.52, 0.72, wing), BOY.v - side * Math.sin(y) * lerp(0.19, 0.36, wing) + Math.cos(y) * 0.05))
+  // his arms come up off his sides as he turns, a child on ice (never lower than a hand reaches with a straight back: at half a
+  // metre a taller body folded forty degrees to get there, 28.12.2026)
+  const y = yawNow(s), wing = clamp((w - 0.7) / 2), arm = (side: 1 | -1): L3 | null => (wing <= 0 ? null : p3(BOY.u - side * Math.cos(y) * lerp(0.22, 0.34, wing) - Math.sin(y) * 0.05, lerp(0.72, 0.8, wing), BOY.v - side * Math.sin(y) * lerp(0.22, 0.34, wing) + Math.cos(y) * 0.05))
   const pose: ArenaPose & {lookY?: number} = {reachL: arm(1), reachR: arm(-1), grip: 0.05, speed: on ? 0 : clamp(w * 0.3, 0, 1.1), lean: 0.07 * giddy * Math.sin(s.t * 7), mood: loose || giddy > 0.3 || (on && s.pt > 1.5) ? 'laugh' : on ? 'proud' : 'smile', lookDown: on ? (s.pt < 1.1 ? 0.32 : -0.06) : doneOf(s) < 0.1 && w < 0.4 ? 0.24 : 0, celebrate: on && s.pt > 1.7 && s.pt < 3.5}
   return {at: loose ? p3(BOY.u + 0.06 * Math.sin(s.pt * 5), 0, BOY.v + 0.05 * Math.sin(s.pt * 7)) : BOY, face: yawNow(s) + (on ? 0.25 * smooth((s.pt - 0.9) / 0.6) : 0), pose}
 }
