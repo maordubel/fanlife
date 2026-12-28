@@ -80,7 +80,7 @@ export type DistrictCtx = {
   /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
   pieces?: (list: KitPut[]) => void
   /** trees that belong to a place's own lot (the court's) */
-  groves?: readonly {x: number; z: number; palm?: boolean}[]
+  groves?: readonly {x: number; z: number; palm?: boolean; /** its size, the court's young tree by default */ k?: number}[]
   /** where the street's own people stand: no creeper hangs over a face he is meant to meet (rule life-first-minutes) */ folk?: readonly V[]
   /** puts pictures that arrive late on the card at this device's size (stage.ts) */
   sendPictures?: (ts: THREE.Texture[]) => Promise<void>
@@ -192,7 +192,7 @@ export function cityGlowTexture(){
 
 /** where the bus is while he rides it: its own road over the map (district/bus.ts → lineOf), the metres done, the lens's height */
 export type BusRide = {line: V[]; cum: number[]; u: number; k?: number; /** how far from the road's middle it keeps here (footprints.ts busLanes) */ lane?: number}
-export type DistrictDress = {/** the court's trees stand (`groves`) */ courtTrees?: boolean; /** the houses' own fronts are up (or will not come) */ fronts?: Promise<void>; setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the real cars, parked, driving and on the bus's line (fleet.ts) */ fleet: Fleet; /** what stands on the pavement (things.ts) */ things: StreetThings; /** the cars and the things at the detail this lens earns: once a frame, after the lens is placed */ view(cam: THREE.Camera): void; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: BusRide | null, player?: V, delta?: number): void; /** small static batches leave the lens past the distance they read at (`update` does it from the player) */ cull(eye: V): void; dispose(): void}
+export type DistrictDress = {/** the court's and the hall's trees stand (`groves`) */ courtTrees?: boolean; /** the houses' own fronts are up (or will not come) */ fronts?: Promise<void>; setEvening?:(lit:number)=>void; /** shows the ground's matchday dressing (groundDay.ts) */ matchday?: (on: boolean) => void; group: THREE.Group; lamps: V[]; /** the real cars, parked, driving and on the bus's line (fleet.ts) */ fleet: Fleet; /** what stands on the pavement (things.ts) */ things: StreetThings; /** the cars and the things at the detail this lens earns: once a frame, after the lens is placed */ view(cam: THREE.Camera): void; /** the bus on its line (sim seconds); `ride` holds it where he rides it */ update(t: number, ride?: BusRide | null, player?: V, delta?: number): void; /** small static batches leave the lens past the distance they read at (`update` does it from the player) */ cull(eye: V): void; dispose(): void}
 
 export function dressDistrict(x: DistrictCtx): DistrictDress {
   // what is drawn at body height is also solid (footprints.addSolids): collected while the batches are laid, handed to
@@ -902,7 +902,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   // tree, Athens' bitter orange (its crown above a head: the underside about 2.1 m), a palm; never in a room's lot or a house
   for (let k = kerbDraws(d, x.town); k > 0; k--) rnd()
   // the neighbourhood court's own (places/court.ts): the same Blender trees, on its lot; without the kit look/court.ts draws them
-  if (x.pieces && x.groves) x.pieces(x.groves.map(t => ({m: t.palm ? 'tree_palm' : 'tree_young', x: t.x, y: 0, z: t.z, ry: t.x * 6.28, sx: t.palm ? 0.72 : 0.8, sy: t.palm ? 0.72 : 0.8, wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0})))
+  if (x.pieces && x.groves) x.pieces(x.groves.map(t => ({m: t.palm ? 'tree_palm' : 'tree_young', x: t.x, y: 0, z: t.z, ry: t.x * 6.28, sx: t.k ?? (t.palm ? 0.72 : 0.8), sy: t.k ?? (t.palm ? 0.72 : 0.8), wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0})))
   for (const t of streetTrees(d, x.lots, x.town)) {
     // Blender's trees where the kit stands: a forked trunk and a crown of leaves, not a ball (scripts/life/blender/city/geo.py)
     if (x.pieces) {
