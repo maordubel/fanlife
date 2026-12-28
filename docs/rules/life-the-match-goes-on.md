@@ -13,6 +13,7 @@ Owner, 27.12.2026: "The whole experience of the match, the arrival, the stand, t
 5. **Nothing lies over it.** While a moment of the match is on, the glass offers no other thing to do, no other person's errand and no name of a town.
 6. **The match ends once.** After the last whistle the way out is the way home. What belongs to another day is never said in the stand.
 7. **He sees it out.** When the last thing the afternoon asks of him is behind him and the match is not over, the rest of it is seen: the evening over the grass, the whistle, out through the passage with whoever he came with (`restOf`, film `match-rest`). Only then his street, at that hour. It never says how the match ended. One who walks out early has walked out, and sees none of it.
-8. **The same in every club.** The chain is data of the story (`SLICES`, the director), never of a club.
+8. **One match, one clock.** The hour on the wall follows the minute on the glass while he is in it (`matchHour`), and a whistle that is not part of his moment waits while his hands are busy (`busySec`). The evening he comes home from a match is that match's: no other great night begins in it.
+9. **The same in every club.** The chain is data of the story (`SLICES`, the director), never of a club.
 
 Guard: `tests/life-match-goes-on.test.ts`.

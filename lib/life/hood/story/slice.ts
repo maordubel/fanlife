@@ -82,3 +82,17 @@ export const sliceHour = (s: Slice): number => {
   const m = s.from >= END ? 97 : s.from <= HALF ? (s.from / HALF) * 45 : 45 + ((s.from - HALF) / (END * 0.96 - HALF)) * 45
   return Math.round(KICK_OFF + Math.min(m, 97) + (s.from > HALF ? 15 : 0))
 }
+/** the hour of the street at a second of the match: the clock on the wall and the minute on the glass are one match, not two (28.12.2026: the last minutes were played at eight past seven) */
+const hourAt = (sec: number): number => sliceHour({from: sec, ask: 0, last: 0})
+/** what the street's clock shows in here: `was` before this picture, `ticks` where it would have run to by itself. It never runs back, and waits for the match */
+export function matchHour(s: Slice, sec: number | null, was: number, ticks: number): number {
+  if (s.from === null) return Math.max(was, Math.min(ticks, KICK_OFF - 3))
+  if (sec === null || sec >= END) return ticks
+  return Math.max(was, Math.min(ticks, hourAt(sec) + 1))
+}
+/** while his hands are busy (a game of this moment) the match goes on, but the whistle that is not part of this moment waits for him: nobody comes out of the last minutes after the end */
+export function busySec(s: Slice, sec: number): number {
+  if (s.from === null) return sec
+  for (const w of [HALF, END]) if (s.from < w && s.from + s.last < w) return Math.min(sec, Math.max(s.from, w - 12))
+  return sec
+}

@@ -185,7 +185,7 @@ import {COUNTS_IT_IN, IN_THE_END} from '@/lib/life/hood/story/challenge/table'
 import {barrierSpot, holdsAtBarrier, sliceLine, sliceOf} from '@/lib/life/hood/story/job'
 import {hearsFrom, nextUp, restOf, stepsBehind, upBreath, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
 import {livedAs, livedFlag, livedMark, metAt, turnInMatch} from '@/lib/life/hood/story/lived'
-import {onGrass, SEES_IT, sliceAge, sliceHour, sliceMatch, sliceSec, SLICES, type Slice} from '@/lib/life/hood/story/slice'
+import {busySec, matchHour, onGrass, SEES_IT, sliceAge, sliceHour, sliceMatch, sliceSec, SLICES, type Slice} from '@/lib/life/hood/story/slice'
 import {MATCH_CLOSINGS, MATCH_RESTS, MATCH_MIND, MATCH_VOW, besideOnNight, closingDue, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho} from '@/lib/life/hood/story/match-stays'
 import {ahead as aheadOf, applyEffects, midMatchday, landsOn, nextMissions as offersOf, toMatchday, visitHeard, visitNow} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
@@ -972,7 +972,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [club, openBuilt])
   /** THE GREAT NIGHTS (story/drama/great.ts): the build-up and the night of one of the club's great archive nights, the
    *  morning after, and years later "where were you that night?"; one a day, only the archive's own rows (things.great) */
+  /** the hour he came home from a match: that evening is that match's, and no other great night is begun in it (seen 28.12.2026: the
+   *  card of the last minutes closed, and in the same breath it was another year's night and the street was emptying for it) */
+  const homeFrom = useRef<number | null>(null)
   const greatHere = useCallback((place: string): boolean => {
+    if (homeFrom.current !== null) { if (clockRef.current % 1440 >= homeFrom.current) return false; homeFrom.current = null }
     const st = playRef.current.state, g = greatAt({rows: greatRowsOf(club.things?.great), born: club.born ?? null, place, state: st, ...nightDays(club.nights ?? {}, st, waitingNow(st, offersOf(st).map(x => x.mission)))})
     if (!g) return false
     addHoodWords(g.words); addStoryWords(g.storyWords); openBuilt(g.drama); return true
@@ -2758,7 +2762,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (id !== -1) { const o = stick.current, R = STICK.radius; setStickAt({x: o.ox, y: o.oy, dx: Math.max(-R, Math.min(R, x * R)), dy: Math.max(-R, Math.min(R, y * R))}) }
       }
       // the day turns only while he is in the street: a menu, a card or a conversation never costs him the light
-      if (playing && clockAt === undefined) clockRef.current = heldClock(clockRef.current, (Lk => (Lk && Lk.t0 !== null && !matchEnd.current && runRef.current && runRef.current.sim.t - Lk.t0 < Lk.tl.seconds ? wrapDay(matchClock(clockRef.current, real, Lk.tl.seconds, Lk.tl.long)) : clockAfter(clockRef.current, real)))(liveM.current), midDay.current)
+      const ticks = (): number => { const was = clockRef.current, to = clockAfter(was, real), Ls = sliceRef.current, rn = runRef.current; return Ls && rn && !upRef.current ? matchHour(Ls.s, sliceSec(Ls, rn.sim.t), was, to) : to }
+      if (playing && clockAt === undefined) clockRef.current = heldClock(clockRef.current, (Lk => (Lk && Lk.t0 !== null && !matchEnd.current && runRef.current && runRef.current.sim.t - Lk.t0 < Lk.tl.seconds ? wrapDay(matchClock(clockRef.current, real, Lk.tl.seconds, Lk.tl.long)) : ticks()))(liveM.current), midDay.current)
       // (a bridge's shot of another hour: last night, in `morning-after`)
       { const f = filmRef.current?.frame; if (f?.clock !== undefined && filmRef.current?.world.hours && clockAt === undefined) clockRef.current = f.clock }
       stage.setClock(filmRef.current?.frame?.clock ?? clockRef.current)
@@ -3130,6 +3135,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           const game = !!pgRef.current || !!pgStood.current || (!!L && (L.word !== 'over' || askedOrPlaying())) || playOwed(feelRef.current.ch, run.level, sim, !!pgRef.current) !== null
           // (the end counts the first ball in: it does not roll before they have)
           if (L && L.t0 !== null && L.s.kick && game) { L.t0 = sim.t; L.base = 0 }
+          // (his hands are busy: the whistle that is not this moment's waits for him, slice.ts → busySec)
+          if (L && L.t0 !== null && game) { const s0 = sliceSec(L, sim.t); if (s0 !== null && L.heard < s0) L.t0 += Math.min(sim.t - L.t0, s0 - Math.max(busySec(L.s, s0), L.heard)) }
           if (L && L.t0 !== null) { const sec = sliceSec(L, sim.t), at = sliceAge({...L, t0: L.t0}, sim.t), goal = L.tl.events.find(e => e.kind === 'goal'), half = L.tl.events.find(e => e.kind === 'half')!, end = L.tl.seconds
             const passed = (t: number) => sec !== null && L.heard < t && sec >= t
             if (passed(half.t) || passed(end)) { cue('whistle'); if (passed(end)) window.setTimeout(() => cue('swell'), 500) }
@@ -3141,7 +3148,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               const left = outSince.current !== null && sim.t - outSince.current >= LEAVE_AFTER
               if (!left && !pl.choice && mm.complication) { if (!pl.asked && at >= L.s.ask && sim.t >= turnAgain.current) { setPlay({...pl, asked: true}); putTurnRef.current(mm) } }
               else if (left || at >= L.s.last) { holdRef.current = null; pendingDone.current = true; outSince.current = null; setMatchMin(null)
-                const home = () => afterwardRef.current() /* (the glass keeps where the match is: it never says "any minute now" after the whistle) */
+                const home = () => { afterwardRef.current(); if (!upRef.current) homeFrom.current = clockRef.current % 1440 } /* (the glass keeps where the match is: it never says "any minute now" after the whistle) */
                 // the last thing this afternoon asked of him, and the match is still on: he sees it out, and the evening with it (next-up.ts → restOf)
                 const rest = !left && restOf(pl.state, mm, way, pl.choice ?? null, sec, st => focusOf(newPlay(st)))
                 const on = !rest ? home : () => { const to = Math.max(sliceHour(SLICES['md16-whistle']!), clockRef.current % 1440 + 12); restHours.current = {from: clockRef.current % 1440, to}; leadRead.current = 0

@@ -8,7 +8,7 @@ import {newLife} from '@/lib/life/hood/story'
 import {climbs, sliceLine, sliceOf, toHoodJob} from '@/lib/life/hood/story/job'
 import {stepsOf} from '@/lib/life/hood/story/director'
 import {finishStory, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
-import {LEAD, SLICES, comingSec, onGrass, secondOf, sliceAge, sliceHour, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
+import {KICK_OFF, LEAD, busySec, matchHour, SLICES, comingSec, onGrass, secondOf, sliceAge, sliceHour, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
 import {IN_THE_END} from '@/lib/life/hood/story/challenge/table'
 import {playOwed, startChallenge, tickChallenge} from '@/lib/life/hood/story/challenge/run'
 import type {HoodRun} from '@/lib/life/hood/run'
@@ -84,5 +84,18 @@ describe('LIFE · a small moment of a matchday happens in a match', () => {
   })
   it('one who left the stand before it was asked is not answered for', () => {
     expect(finishStory.toString()).toContain('sliceOf')
+  })
+  it('the hour on the wall and the minute on the glass are one match', () => {
+    for (const [id, s] of Object.entries(SLICES)) { let c = sliceHour(s); const t0 = c
+      for (let t = 0; t < 40; t += 0.1) { const sec = s.from === null ? null : Math.min(s.from + t, 269), n = matchHour(s, sec, c, c + 0.2); expect(n, id).toBeGreaterThanOrEqual(c); c = n }
+      if (s.from === null) expect(c, id).toBeLessThan(KICK_OFF); else expect(c - t0, `${id} ${t0} ${c}`).toBeLessThan(35) }
+    // the last minutes are played before the whistle's hour, however long the picture takes
+    let c = sliceHour(SLICES['md15-last-stretch']!); for (let t = 0; t < 100; t += 0.1) c = matchHour(SLICES['md15-last-stretch']!, 245, c, c + 0.2)
+    expect(c).toBeLessThanOrEqual(18 * 60 + 43)
+  })
+  it('a game of his never swallows a whistle that is not part of the moment', () => {
+    expect(busySec(SLICES['md15-last-stretch']!, 400)).toBe(258); expect(busySec(SLICES['md06-run']!, 200)).toBe(123)
+    expect(busySec(SLICES['md16-whistle']!, 280)).toBe(280); expect(busySec(SLICES['md11-halftime']!, 140)).toBe(140); expect(busySec(SLICES['md09-argument']!, 300)).toBe(300)
+    for (const s of Object.values(SLICES)) if (s.from !== null) expect(busySec(s, s.from)).toBe(s.from)
   })
 })
