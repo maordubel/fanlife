@@ -2405,7 +2405,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (28.12.2026). Whoever is not here yet is not shown, and the film waits for them: three seconds of it, and then it goes on
       if (film.wait && troupe) { if (film.wait !== filmWaits) { filmWaits = film.wait; filmWait = 3; filmCalm = false }
         let late = false
-        for (const c of film.cast) { const f = named.get(c.who); if (f && filmWait > 0 && (!troupe.here(f) || (!filmCalm && troupe.coming(f)))) { late = true; f.visible = false } }
+        for (const c of film.cast) { const f = named.get(c.who); if (f && c.crowd) { f.visible = troupe.here(f); continue } if (f && filmWait > 0 && (!troupe.here(f) || (!filmCalm && troupe.coming(f)))) { late = true; f.visible = false } }
         if (late) filmWait -= dt; else filmCalm = true
         film.wait.on = late && filmWait > 0 }
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })

@@ -21,8 +21,10 @@ describe('LIFE · the shots kept for one moment (rule life-kept-shots)', () => {
       for (let t = 0; t < 8.2; t += 1 / 30) { const f = filmFrame('the-goal', t, w, shot); shot = f.shot; const c = f.cam
         if (last) expect(Math.hypot(c.x - last.x, c.y - last.y, c.z - last.z), `${pair} ${t.toFixed(2)}`).toBeLessThan(0.02)
         const d = Math.hypot(c.x - c.lx, c.z - c.lz); expect(d).toBeLessThanOrEqual(far + 1e-6); far = d; last = {x: c.x, y: c.y, z: c.z}
-        for (const a of [f.hero, ...f.cast]) { const dx = a.x - c.x, dz = a.z - c.z, lx = c.lx - c.x, lz = c.lz - c.z, off = Math.abs(Math.atan2(dx * lz - dz * lx, dx * lx + dz * lz)), half = Math.atan(Math.tan(c.fov * Math.PI / 360) * 390 / 844)
+        for (const a of [f.hero, ...f.cast.filter(c => !c.crowd)]) { const dx = a.x - c.x, dz = a.z - c.z, lx = c.lx - c.x, lz = c.lz - c.z, off = Math.abs(Math.atan2(dx * lz - dz * lx, dx * lx + dz * lz)), half = Math.atan(Math.tan(c.fov * Math.PI / 360) * 390 / 844)
           if (!(pair === 'lifted' && a.x > 0.3)) expect(off, `${pair} ${t.toFixed(2)}`).toBeLessThan(half) } }
+      // the end is behind them, never in front, and nobody of it stands in anybody
+      for (const t of [1, 3, 5, 8]) { const f = filmFrame('the-goal', t, w), end = f.cast.filter(c => c.crowd); expect(end).toHaveLength(4); for (const c of end) for (const o of [f.hero, ...f.cast]) if (o !== c) { expect(c.z, pair).toBeGreaterThan(1.3); expect(Math.hypot(c.x - o.x, c.z - o.z)).toBeGreaterThan(0.6) } }
       const mid = filmFrame('the-goal', 5, w); expect(mid.caption).toBe(`film.two.${pair}`)
       expect(mid.cast.some(c => c.who === 'dad')).toBe(pair !== 'alone'); expect(mid.cast.some(c => c.who === FILM_KID && c.up)).toBe(pair === 'lifted') }
     expect(filmLength('the-goal')).toBeLessThan(14)
