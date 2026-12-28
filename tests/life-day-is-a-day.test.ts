@@ -161,7 +161,7 @@ describe('LIFE · a day is a day', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(src).toContain('focusOf({...pl, state: toMatchday(pl.state)}) ?? f0'); for (const one of ['cur = landed(night)', 'st = landed(night), fm = ', 'focusOf({...pl, state: landed(true)})']) expect(src, 'the save, the line and the hour read one landed day').toContain(one)
     expect(src).toContain('if (!hourOf || clockAt !== undefined) { loadedAt.current = false; return }'); expect(src).toContain('turnYes({clock: clockRef.current')
-    expect(src).toContain("if (t && (!loadedAt.current || t.k === 'night'))"); expect(src).toContain('heldClock(clockRef.current, clockAfter(clockRef.current, real), midDay.current)'); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
+    expect(src).toContain("if (t && (!loadedAt.current || t.k === 'night'))"); expect(src).toMatch(/heldClock\(clockRef\.current, .*clockAfter\(clockRef\.current, real\).*, midDay\.current\)/); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
   })
 })
 

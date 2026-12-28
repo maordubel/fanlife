@@ -209,7 +209,7 @@ export const HTA_OPENING_FILM: TrackFilm = ctx('OWzhIseBIwk')
 export const HTA_REGISTRY: readonly {id: string; unit: string; plays: string | null}[] = [
   {id: '1983', unit: 'opening', plays: 'opening'},
   {id: 'a2-alley', unit: 'A2', plays: null}, {id: 'a4-shirt', unit: 'A4', plays: 'life:six-short'}, {id: 'a5-first', unit: 'A5', plays: 'life:the-way-in'},
-  {id: 'a6-radio', unit: 'A6', plays: 'track:hta-the-roof'}, {id: 'a7-week', unit: 'A7', plays: null}, {id: '1986', unit: 'A8', plays: 'life:no-ticket'},
+  {id: 'a6-radio', unit: 'A6', plays: 'track:hta-the-roof'}, {id: 'a7-week', unit: 'A7', plays: null}, {id: '1986', unit: 'A8', plays: 'life:the-way-in'},
   {id: '1990', unit: 'B1', plays: 'track:hta-how-many'}, {id: '1991', unit: 'B2', plays: 'track:hta-another-home'}, {id: 'a3-hall', unit: 'B2b', plays: null},
   {id: '1993-cup', unit: 'B3', plays: 'track:hta-cup-stall'}, {id: '1993-galil', unit: 'B4', plays: null}, {id: '1995-sinai', unit: 'B5', plays: null}, {id: '1996-army', unit: 'B6', plays: null},
   {id: '1997-basket', unit: 'B7', plays: null}, {id: '1998-laces', unit: 'B8', plays: null}, {id: '1999-basket', unit: 'B9', plays: null}, {id: '1999-cup', unit: 'B10', plays: 'track:hta-sixteen-years'},

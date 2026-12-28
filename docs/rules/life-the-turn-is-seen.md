@@ -1,0 +1,16 @@
+# A turn is seen before it is asked about
+
+**The owner (27.12.2026, his words, translated):** "There is no direct link between pressing a choice and an act that happens in the game. No sync, no continuous and correct chronological order, no direct link between the story, the game and the picture." And: "All along the game visual links are needed that make the story stronger, straight from the engine, in the same screen, without leaving the flow."
+
+What it means in the code:
+
+- The turn of a mission (`complication`) is something that happens in front of him. `lib/life/hood/turns.ts` holds it as a live scene on the very pavement he stands on: a bigger boy takes the ball and goes left, the crossing is jammed and the roar comes over the roofs, the coins are counted twice.
+- Each line is said over the thing it names. A line with nothing on the screen behind it is cut or rewritten.
+- The answers come only after it, and the lines are not said again (`TalkNode.told`).
+- Five to eight seconds, one lens that never cuts, a tap goes on. With reduced motion: held pictures.
+- Where there is no ground for it (a doorway, a room with no scene of its own yet) the turn is told and asked as before. A turn is never lost for want of a picture.
+- The scene never answers for him: nothing in it shows how it will end.
+
+A new turn is a row in `TURN_FILMS` and its shots. People who are not kept by the street are called by name (`stage.ts → summon`).
+
+Guard: `tests/life-turn-seen.test.ts`.

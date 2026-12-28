@@ -9,46 +9,56 @@
  */
 import type {PersonId} from '../types'
 import type {Mission, StoryState} from './types'
+import {NIGHT_PLACE, wasOf} from './heist'
+import {livedAs} from './lived'
 import {witnessOf} from './miss'
 import {heardFromKey, KNOWING, knowledgeOf, otherHeard, WHISTLE} from './knowing'
 
-export type MatchdayWhere = 'inside' | 'late' | 'outside' | 'dad-side' | 'friends-side'
-export type MatchdayCard = {where: MatchdayWhere; with: PersonId | null; knew: string | null}
+/** `left`: he walked out before the end; `away`: he was never at the ground, and the night came to him where he was */
+export type MatchdayWhere = 'inside' | 'late' | 'outside' | 'left' | 'away' | 'dad-side' | 'friends-side'
+export type MatchdayCard = {where: MatchdayWhere; with: PersonId | null; knew: string | null; /** the minute he walked out on */ minute?: number}
 export const mdFlag = (mission: string): string => `md:${mission}`
 
 /** a mission whose night he goes to (a matchday at the ground): only these get a card */
-const toGround = (m: Pick<Mission, 'day' | 'place' | 'converge'>): boolean => m.day === 'matchday' && (m.place === 'ground' || (m.converge.do === 'reach' && m.converge.at === 'ground'))
+const toGround = (m: Pick<Mission, 'day' | 'place' | 'converge' | 'lived'>): boolean => !!m.lived || m.day === 'matchday' && (m.place === 'ground' || (m.converge.do === 'reach' && m.converge.at === 'ground'))
 
-/** who was beside him: the first person his way talked to (the way's company), else the one who gave it */
-function companyOf(m: Pick<Mission, 'giver' | 'approaches'>, approach: string): PersonId | null {
-  const a = m.approaches.find(x => x.id === approach)
-  const t = a?.steps.find(s => s.do === 'talk')
-  return (t && t.do === 'talk' ? t.who : m.giver) as PersonId | null
+type Night = Pick<Mission, 'id' | 'day' | 'place' | 'converge' | 'giver' | 'approaches' | 'lived'>
+/** who was beside him, when nobody saw it happen: the first person his way talked to, else (at the ground) the one who gave it */
+function companyOf(m: Night, approach: string, there: boolean): PersonId | null {
+  const t = m.approaches.find(x => x.id === approach)?.steps.find(s => s.do === 'talk')
+  return (t && t.do === 'talk' ? t.who : there ? m.giver : null) as PersonId | null
+}
+/** his way went to the ground at all: a way that stays by a radio, or ends at the kiosk (heist.ts → NIGHT_PLACE), never did */
+function went(m: Night, approach: string, flags: Readonly<Record<string, unknown>>): 'in' | 'gate' | 'no' {
+  const a = m.approaches.find(x => x.id === approach), v = wasOf(flags, m.id), at = v ? NIGHT_PLACE[v] : 'barrier'
+  if (a?.stays || at === 'kiosk') return 'no'
+  return at === 'ground' ? 'gate' : 'in'
 }
 
 /** the card, read off the life as it stands after the mission (null: not a matchday at the ground) */
-export function matchdayCardOf(m: Pick<Mission, 'id' | 'day' | 'place' | 'converge' | 'giver' | 'approaches'>, approach: string, flags: Readonly<Record<string, unknown>>): MatchdayCard | null {
+export function matchdayCardOf(m: Night, approach: string, flags: Readonly<Record<string, unknown>>): MatchdayCard | null {
   if (!toGround(m)) return null
-  const w = witnessOf(flags, m.id), way = flags[`track:${m.id}:way`]
-  const where: MatchdayWhere = w === 'late' ? 'late' : w === 'heard-outside' ? 'outside' : way === 'dads-gate' ? 'dad-side' : way === 'friends-gate' ? 'friends-side' : 'inside'
+  // (what he lived is what is written: the match itself says how it ended for him and who stood there, story/lived.ts)
+  const w = witnessOf(flags, m.id), way = flags[`track:${m.id}:way`], was = livedAs(flags, m.id), go = went(m, approach, flags)
+  const where: MatchdayWhere = w === 'heard-outside' || (go === 'gate' && !was) ? 'outside' : go === 'no' && !was ? 'away' : was?.end === 'left' ? 'left' : w === 'late' ? 'late' : way === 'dads-gate' ? 'dad-side' : way === 'friends-gate' ? 'friends-side' : 'inside'
   const k = knowledgeOf(flags, m.id), how = flags[`stand:goal:${m.id}`]
   const knew = k ? heardFromKey(k) : typeof how === 'string' ? `hood.knew.${how}` : null
-  return {where, with: companyOf(m, approach), knew}
+  return {where, with: was ? was.by as PersonId | null : companyOf(m, approach, go !== 'no'), knew, ...(where === 'left' && was ? {minute: was.minute} : {})}
 }
 
 /** the commit: once per outcome, never overwritten (a flag holding `where|with|knew`) */
-export function commitMatchday(state: StoryState, m: Pick<Mission, 'id' | 'day' | 'place' | 'converge' | 'giver' | 'approaches'>, approach: string): StoryState {
+export function commitMatchday(state: StoryState, m: Night, approach: string): StoryState {
   if (state.flags[mdFlag(m.id)] !== undefined) return state
   const c = matchdayCardOf(m, approach, state.flags)
-  return c ? {...state, flags: {...state.flags, [mdFlag(m.id)]: `${c.where}|${c.with ?? ''}|${c.knew ?? ''}`}} : state
+  return c ? {...state, flags: {...state.flags, [mdFlag(m.id)]: `${c.where}|${c.with ?? ''}|${c.knew ?? ''}${c.minute === undefined ? '' : '|' + c.minute}`}} : state
 }
 
 /** the committed card, read back (null when there is none) */
 export function matchdayCard(flags: Readonly<Record<string, unknown>>, mission: string): MatchdayCard | null {
   const v = flags[mdFlag(mission)]
   if (typeof v !== 'string') return null
-  const [where, who, knew] = v.split('|') as [MatchdayWhere, string, string]
-  return {where, with: (who || null) as PersonId | null, knew: knew || null}
+  const [where, who, knew, minute] = v.split('|') as [MatchdayWhere, string, string, string | undefined]
+  return {where, with: (who || null) as PersonId | null, knew: knew || null, ...(minute ? {minute: Number(minute)} : {})}
 }
 
 export type MatchdayLine = {key: string; who: PersonId | null; vars?: Readonly<Record<string, string>>; /** lines of one group are one sentence on the card (one line where three were written) */ group?: string}
@@ -60,7 +70,8 @@ export type MatchdayLine = {key: string; who: PersonId | null; vars?: Readonly<R
 export function matchdayLines(flags: Readonly<Record<string, unknown>>, mission: string, gate: string | null = null): MatchdayLine[] {
   const c = matchdayCard(flags, mission)
   if (!c) return []
-  const out: MatchdayLine[] = [{key: `story.md.${c.where}${gate ? '.g' : ''}${c.with ? '' : '.alone'}`, who: c.with, ...(gate ? {vars: {gate}} : {})}]
+  const g = gate && c.where !== 'away' && c.where !== 'left' ? gate : null
+  const out: MatchdayLine[] = [{key: `story.md.${c.where}${g ? '.g' : ''}${c.with ? '' : '.alone'}`, who: c.with, ...(g ? {vars: {gate: g}} : c.where === 'left' ? {vars: {min: String(c.minute ?? '')}} : {})}]
   const kn = KNOWING[mission], k = knowledgeOf(flags, mission)
   if (kn?.stakes) out.push({key: kn.stakes.key, who: null, vars: kn.stakes.vars, group: 'know'})
   if (c.knew) out.push({key: c.knew, who: null, group: 'know'})
@@ -79,6 +90,8 @@ export function mdText(lines: readonly MatchdayLine[], say: (l: MatchdayLine) =>
 
 export const MATCHDAY_WORDS: Readonly<Record<string, string>> = {
   'story.md.inside': 'Inside · with {who}', 'story.md.inside.alone': 'Inside',
+  'story.md.left': 'Inside until {min}′, then out · with {who}', 'story.md.left.alone': 'Inside until {min}′, then out',
+  'story.md.away': 'Not at the ground · with {who}', 'story.md.away.alone': 'Not at the ground',
   'story.md.late': 'Up the stairs, late · with {who}', 'story.md.late.alone': 'Up the stairs, late',
   'story.md.outside': 'Outside the wall · with {who}', 'story.md.outside.alone': 'Outside the wall',
   'story.md.dad-side': 'His stand · beside {who}', 'story.md.dad-side.alone': 'His stand',

@@ -33,7 +33,7 @@ export async function loadLang(lang: Lang, worker = false): Promise<Record<strin
 /**
  * The same conversations at another club, in Hebrew: the original lines, and over them the ones that carry the club's own
  * people (`worker.port.he.json`, made by scripts/life/lang/port-he.ts), their names filled in by `fill`. Greek has no lines
- * of them yet and reads the English. Added to the table the screen reads now; nothing when the screen reads another language.
+ * of them yet, so they are not told on a Greek screen (`workerSpeaks`). Added to the table the screen reads now; nothing when the screen reads another language.
  */
 /** `alive`: a caller that has been asked again since keeps its old hero's name to itself */
 export async function addPortLines(fill: (line: string) => string, alive: () => boolean = () => true): Promise<void> {
@@ -43,6 +43,8 @@ export async function addPortLines(fill: (line: string) => string, alive: () => 
   // (the lines that name nobody go through it too: they carry the club's colour)
   TABLE = {...Object.fromEntries(Object.entries(own.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...Object.fromEntries(Object.entries(port.default as Record<string, string>).map(([k, v]) => [k, fill(v)])), ...TABLE}
 }
+/** the languages THE WORKER's conversations are written in: nobody is spoken to in a language that is not the screen's */
+export const workerSpeaks = (lang: Lang): boolean => lang !== 'el'
 export const langDir = (lang: Lang): 'rtl' | 'ltr' => (lang === 'he' ? 'rtl' : 'ltr')
 /** the way a line itself runs: a line that came in another script than the screen's keeps its own order */
 export const lineDir = (text: string): 'rtl' | 'ltr' => (/[\u0590-\u05ff]/.test(text) ? 'rtl' : /[A-Za-z\u0370-\u03ff]/.test(text) ? 'ltr' : langDir(LANG))

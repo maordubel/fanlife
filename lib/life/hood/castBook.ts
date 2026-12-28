@@ -296,7 +296,7 @@ export const CAST_BOOK: readonly CastEntry[] = [
     picks: [k('eat', 'sit', 'Accept, even if it hurts', 'You sit next to a rival fan and eat. Next time he asks if you liked the place before he asks about the match.', 'He asks about the food first, the match second.', 2, 1),
       k('no', 'rail', 'Thank him, and go', '“Next time.” He means it.', 'He holds out the bag again.', 0, 0),
       k('tease', 'dial', 'Tease him back', 'He laughs till he coughs. The rivalry is very alive.', 'He has a joke ready about your keeper.', 1, 0)]},
-  {id: 'fan-erez-haifa', name: 'Erez from Haifa', role: 'the dry rival', sex: 'm', kind: 'fiction', off: 2, from: 22, to: 41, at: 'barrier', motion: 'wait', look: L(S2, BR, NV, BK),
+  {id: 'fan-erez-haifa', name: 'Erez from Haifa', role: 'the dry rival', sex: 'm', kind: 'fiction', off: 2, from: 22, to: 41, at: 'station', motion: 'wait', look: L(S2, BR, NV, BK),
     want: 'A long pause before the punchline.', hands: 'Makes a gesture a second earlier that is easy to miss.', warms: 'A dig about one match.', cools: 'All his fans lumped into the same joke.',
     see: 'Erez from Haifa, at the stop', title: 'The stop after', say: '“Good stand.” Silence. “Team, less.” Same stop, both waiting. He doesn’t leave.',
     picks: [k('wait', 'sit', 'Wait with him anyway', 'Twenty minutes of nearly nothing. Next time he is early, and waits with you, and doesn’t say why.', 'He is already at the stop, waiting.', 2, 1),

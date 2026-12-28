@@ -33,7 +33,7 @@ export type HudProps = {
   /** the mission's name (or where he is): the card's title */ title?: string
   /** how far through the open mission: the marks beside the line */ steps?: {n: number; of: number} | null
   kicker: string; objective: string; free: boolean; hasTarget: boolean
-  place: string | null; banner: Banner | null; near: string | null; /** what the way on is about, drawn in the button's own place for an icon */ nearThing?: {id: string; art: Art; year?: number | null}; cash: number
+  place: string | null; banner: Banner | null; near: string | null; /** what is in reach is a thing, not a person: the press does, it does not talk */ nearIsThing?: boolean; /** what the way on is about, drawn in the button's own place for an icon */ nearThing?: {id: string; art: Art; year?: number | null}; cash: number
   /** the objective is the notebook's door */ onNotebook?: () => void
   /** the album's page of the season he is living: how many of its men he has (the hunt, said on the glass) */ album?: {season: string; n: number; all: number; whole: boolean; /** found and not stuck in yet */ hand?: number} | null; onAlbum?: () => void
   stickAt: {x: number; y: number; dx: number; dy: number} | null
@@ -115,7 +115,7 @@ export function Hud(p: HudProps) {
     if (pressAct(root(), id, can)) return
     if (id === 'talk') p.onTalk(); else if (id === 'sprint') p.onSprint(true); else if (id === 'cam') p.onCam(); else if (id === 'map') p.onMap(); else p.onBag()
   }
-  const quietAct = (id: ActionId) => id === 'sprint' && p.ride && p.ride.mode !== 'walk' && !p.ride.no ? w('hood.ride.fast') : w(`hud.act.${id}`)
+  const quietAct = (id: ActionId) => id === 'sprint' && p.ride && p.ride.mode !== 'walk' && !p.ride.no ? w('hood.ride.fast') : w(id === 'talk' && p.near && p.nearIsThing ? 'hud.act.use' : `hud.act.${id}`)
   // the banner and the place go through the one card queue (never piled on the toasts)
   useEffect(() => { if (p.banner) cardBus.say({id: `banner:${p.banner.id}`, same: `${p.banner.title}|${p.banner.sub ?? ''}`, kind: p.banner.kind === 'major' ? 'popup' : 'toast', view: {t: 'banner', title: p.banner.title, sub: p.banner.sub, thing: p.banner.thing, major: p.banner.kind === 'major'}}) }, [p.banner?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const placeN = useRef(0)
@@ -199,7 +199,7 @@ export function Hud(p: HudProps) {
               {...(id === 'sprint' ? {onPointerUp: () => p.onSprint(false), onPointerLeave: () => p.onSprint(false), onPointerCancel: () => p.onSprint(false), onContextMenu: (e: RME) => e.preventDefault(), onKeyUp: (e: RKE) => { if (e.key === ' ' || e.key === 'Enter') p.onSprint(false) }} : {})}>
               <i className={ui.gauge} aria-hidden="true" />
               <i className={ui.veil} aria-hidden="true" />
-              <Icon n={ICON[id]} />
+              <Icon n={id === 'talk' && p.near && p.nearIsThing ? 'touch' : ICON[id]} />
               <span aria-hidden="true">{quietAct(id)}</span>
               <kbd aria-hidden="true">{HOTKEYS[id]}</kbd>
               {id === 'bag' && !!p.album?.hand && <em key={p.album.hand} className={ui.inHand + ' ' + ui.onBag} aria-hidden="true">+{p.album.hand}</em>}
@@ -209,7 +209,7 @@ export function Hud(p: HudProps) {
       </div>
 
       {/* the thing in reach says so beside itself (the host moves it there); a tap does it */}
-      {p.near && <div ref={refs.use} className={ui.use} data-at="rest" data-life="hood-use"><button type="button" className="min-h-tap" dir={langDir(screenLang())} onClick={p.onTalk}>{p.nearThing ? <KeepObject art={p.nearThing.art} id={p.nearThing.id} year={p.nearThing.year} size="s" /> : <i aria-hidden="true"><Icon n="talk" /></i>}<kbd aria-hidden="true">{HOTKEYS.talk}</kbd><span role="status">{p.near}</span></button></div>}
+      {p.near && <div ref={refs.use} className={ui.use} data-at="rest" data-life="hood-use"><button type="button" className="min-h-tap" dir={langDir(screenLang())} onClick={p.onTalk}>{p.nearThing ? <KeepObject art={p.nearThing.art} id={p.nearThing.id} year={p.nearThing.year} size="s" /> : <i aria-hidden="true"><Icon n={p.nearIsThing ? 'touch' : 'talk'} /></i>}<kbd aria-hidden="true">{HOTKEYS.talk}</kbd><span role="status">{p.near}</span></button></div>}
 
       {/* speech, and his inner voice: one strip low in the middle, the speaker first */}
       {p.voice && <p className={ui.voice} data-thing={p.voice.thing ? 'true' : undefined} dir={langDir(screenLang())} key={p.voice.id} role="status">{p.voice.thing && <KeepObject art={p.voice.thing.art} id={p.voice.thing.id} year={p.voice.thing.year} size="s" />}<span>{p.voice.who && <b>{p.voice.who}</b>}{p.voice.text}</span></p>}

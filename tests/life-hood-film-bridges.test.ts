@@ -35,6 +35,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     for (const id of FILM_IDS) {
       if (id === 'cold-open') continue // (the picture under the cold open's own two lines)
       if (id === 'first-time') continue // (no caption: the narrator says its lines, held by tests/life-first-time.test.ts)
+      if (/^(won|got)-/.test(id)) continue // (its line is the mission's own last word: tests/life-the-win-is-seen.test.ts and life-first-times.test.ts hold those)
       if (isDayTurn(id)) { expect(filmWords(id), id).toEqual([]); continue } // (the scene it leads into says its own line: tests/life-day-is-a-day.test.ts)
       const keys = filmWords(id); expect(keys.length, id).toBeGreaterThan(0)
       for (const k of keys) { const raw = hoodWord(k), said = hoodWord(k, VARS)

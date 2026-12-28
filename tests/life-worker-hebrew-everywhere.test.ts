@@ -3,7 +3,7 @@ import worker from '@/lib/life/hood/i18n/worker.he.json'
 import port from '@/lib/life/hood/i18n/worker.port.he.json'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
 import {fillPorted, ownColour} from '@/lib/life/hood/story/drama/worker'
-import {addPortLines, lineDir, setScreenLang, tr} from '@/lib/life/hood/lang'
+import {addPortLines, lineDir, setScreenLang, tr, workerSpeaks, type Lang} from '@/lib/life/hood/lang'
 
 // the owner, 23.12.2026: "the translation must work in full, there is a lot of English in the Hebrew". The conversations that
 // came from THE WORKER were read in English at every other club, their words in the wrong order inside a Hebrew bubble
@@ -24,6 +24,8 @@ describe('LIFE · THE WORKER\'s conversations in Hebrew at every club', () => {
     await addPortLines(t => fillPorted(t, who => (who === 'dad' ? 'ניקוס' : ''), 'panathinaikos'))
     expect(tr(k)).toContain('ניקוס'); expect(tr(k)).not.toContain('{dad}'); expect(tr('hood.hud.done')).toBe('סיימנו')
     setScreenLang('el', {}); await addPortLines(t => t); expect(tr(k)).toBeUndefined()
+    // (and so they are not told there: a passer-by spoke English on a Greek street, 28.12.2026)
+    expect(['en', 'he', 'el'].map(l => workerSpeaks(l as Lang))).toEqual([true, true, false])
   }, 60_000)
   it('no other club shouts THE WORKER\'s red: the shirt, the sign and the shout are its own colour, in both languages', () => {
     const ported = new Set(Object.entries(D.talks).filter(([, t]) => t.port).map(([k]) => k))

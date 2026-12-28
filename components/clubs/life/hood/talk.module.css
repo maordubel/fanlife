@@ -14,6 +14,10 @@
 .remark .bubble { position: relative; }
 .remark .words { padding: 7px 13px 8px; max-inline-size: min(13.5rem, 58vw); }
 
+/* what is said inside a live scene: the bubble of a conversation, standing low in the picture under the people it is about */
+.filmSay { position: absolute; inset-inline: 0; inset-block-end: calc(var(--lg-safe-b, 0px) + 34px); display: grid; justify-items: center; pointer-events: none; --say: calc(var(--fs-6) * var(--hud-scale, 1)); }
+.filmSay .bubble { position: relative; }
+
 /* ───── one bubble ───── */
 /* (the frame loop writes physical pixels from the picture's own corner, so the anchor is physical in either reading direction) */
 .bubble, .chant { position: absolute; inset: 0 auto auto 0; will-change: transform; }
@@ -30,7 +34,7 @@
 .words { position: relative; display: flex; align-items: center; gap: 10px; inline-size: max-content; max-inline-size: min(15.5rem, 64vw); min-inline-size: 3.25rem; padding: 11px 17px 12px; }
 .words p { position: relative; }
 /* a word here is a box of its own, so a line has no letters to read its direction from: it takes the language's, never a guess */
-.talk .words p, .talk .words p *, .talk .chant p, .talk .chant p *, .remark .words p, .remark .words p * { unicode-bidi: isolate; direction: inherit; }
+.talk .words p, .talk .words p *, .filmSay .words p, .filmSay .words p *, .talk .chant p, .talk .chant p *, .remark .words p, .remark .words p * { unicode-bidi: isolate; direction: inherit; }
 .words p, .chant p { margin: 0; color: var(--word); font-family: var(--lg-body); font-weight: var(--fw-strong); font-size: var(--say); line-height: var(--lh-3); text-align: center; text-wrap: balance; flex: 1; }
 .word { display: inline-block; white-space: nowrap; }
 .group { animation: land .15s var(--e-out) both; animation-delay: var(--at, 40ms); }
@@ -39,6 +43,8 @@
 /* who it is, on a tag over the edge, the first time he is heard and whenever he is not in the picture */
 .name { position: absolute; inset-block-start: -13px; inset-inline-start: 14px; z-index: 1; padding: 3px 9px 2px; border-radius: var(--r-2); background: var(--edge); color: var(--lg-paper); font-family: var(--lg-head); font-weight: var(--fw-head); font-size: calc(var(--fs-2) * var(--hud-scale, 1)); line-height: var(--lh-3); white-space: nowrap; }
 .bubble[data-ink='side'] .name { color: var(--lg-on-hot, var(--lg-on-accent)); }
+/* a finger held: he is running through it, so every line is there whole */
+.talk[data-fast='true'] :is(.word, .group, .word b, .prop) { animation: none; }
 .prop { position: relative; flex: none; inline-size: 44px; color: var(--hard); animation: hand .34s var(--e-spring) both; animation-delay: var(--last, 200ms); }
 .prop svg { display: block; inline-size: 100%; }
 /* the drawn thing (KeepObject): room for it beside the words, and paper under it where the bubble is the club's own colour */

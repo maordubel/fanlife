@@ -17,7 +17,7 @@ const CLUBS = ['aek-athens', 'olympiacos', 'panathinaikos'] as const
 const LINES: Record<string, string> = {...el, ...speechEl, ...madeEl}
 const cast = Object.entries(el as Record<string, string>).filter(([k]) => CLUBS.some(c => k.startsWith(`hood.cast.club.${c}.`))).map(([, v]) => v)
 /** every man the archive writes in Greek letters: the albums, the talk and the great nights print no other (manShown, nameOf) */
-const people = Object.values(archiveEl as Record<string, string>).filter(v => /^\p{Lu}\p{Ll}+( \p{L}[\p{L}-]+){1,3}$/u.test(v) && !/Κύπελλο|Κυπέλλου|Αστέρας|Τελικός|(Μαδρίτ|Βρέμ|Λιέγ|Βιένν)ης$|(Λισαβόν|Μπρατισλάβ|Πράγ|Βαρσοβί|Σόφι|Μόσχ)ας$/.test(v))
+const people = Object.values(archiveEl as Record<string, string>).filter(v => /^\p{Lu}\p{Ll}+( \p{L}[\p{L}-]+){1,3}$/u.test(v) && !/Κύπελλο|Κυπέλλου|Πρωτάθλημα|Αστέρας|[Ττ]ελικός|(Μαδρίτ|Βρέμ|Λιέγ|Βιένν)ης$|(Λισαβόν|Μπρατισλάβ|Πράγ|Βαρσοβί|Σόφι|Μόσχ)ας$/.test(v))
 
 beforeAll(async () => setScreenLang('el', await loadLang('el')))
 afterAll(() => setScreenLang('en', {}))
@@ -64,6 +64,31 @@ describe('LIFE · Greek names in their case', () => {
     expect(hoodWord('hood.street.mate.be', {player: 'Κώστας Αντωνίου'})).toContain('είμαι ο Κώστας Αντωνίου.')
     expect(storyWord('story.o.talk.mate', {mate: 'Κώστας'})).toBe('Βρες: Κώστας')
     expect(fill('Γκολ, {scorer}![ {tally}.]', {scorer: 'Μίμης Δομάζος', tally: null})).toBe('Γκολ, Μίμης Δομάζος!')
+  })
+  it.each([
+    ['Πέτρος', 'Πέτρο'], ['Γιώργος', 'Γιώργο'], ['Νίκος', 'Νίκο'], ['Παύλος', 'Παύλο'], ['Σταύρος', 'Σταύρο'], ['Χρήστος', 'Χρήστο'], ['Μίλτος', 'Μίλτο'], ['Στέλιος', 'Στέλιο'], ['Μένιος', 'Μένιο'],
+    ['Άγγελος', 'Άγγελε'], ['Αλέξανδρος', 'Αλέξανδρε'], ['Φίλιππος', 'Φίλιππε'], ['Στέφανος', 'Στέφανε'], ['Απόστολος', 'Απόστολε'], ['Πρόδρομος', 'Πρόδρομε'], ['Μάριος', 'Μάριε'], ['Κωνσταντίνος', 'Κωνσταντίνε'],
+    ['Κώστας', 'Κώστα'], ['Ηλίας', 'Ηλία'], ['Ιάσονας', 'Ιάσονα'], ['Λουκάς', 'Λουκά'], ['Δημήτρης', 'Δημήτρη'], ['Νεοκλής', 'Νεοκλή'], ['Μικρός', 'Μικρέ'], ['Δημήτρης Παπαδόπουλος', 'Δημήτρη Παπαδόπουλε'],
+    ['Μαρία', 'Μαρία'], ['Άρτεμις', 'Άρτεμις'], ['Πάολο', 'Πάολο'], ['Μίλος', 'Μίλος'], ['Ούρος', 'Ούρος'], ['Petros', 'Petros'],
+  ])('calls %s: %s', (name, voc) => expect(greekName(name, 'voc')).toBe(voc))
+  it('calls him by name where the line speaks to him, and not where it only names him', () => {
+    expect(hoodWord('hud.hello.evening', {name: 'Πέτρος'})).toBe('Καλησπέρα, Πέτρο')
+    expect(hoodWord('hud.hello.night', {name: 'Μάριος'})).toBe('Ακόμα έξω, Μάριε;')
+    expect(hoodWord('hood.amb.kids.pass', {name: 'Ηλίας'})).toBe('Εδώ, Ηλία — στο πόδι!')
+    expect(storyWord('story.entry.call', {name: 'Πέτρος'})).toBe('«Πέτρο! Έλα λίγο εδώ.»')
+    expect(storyWord('story.mem.idle.dad.radio', {name: 'Πέτρος'})).toMatch(/^«Πέτρο, ο κεραίας μου/)
+    expect(storyWord('story.mem.idle.kiosk.shirt', {name: 'Πέτρος'})).toMatch(/^«Πέτρο\. /)
+    expect(storyWord('feel.mate.nick.1', {mate: 'Κώστας', nick: 'Μικρός'})).toBe('Κώστας: «Ε, Μικρέ! Εδώ!»')
+    expect(storyWord('feel.mate.nick.3', {mate: 'Κώστας', nick: 'Κόμπος'})).toBe('Κώστας: «Άργησες, Κόμπο.»')
+    expect(storyWord('feel.recap.title', {name: 'Πέτρος', age: '9'})).toMatch(/^Πέτρος, /)
+    expect(storyWord('hook.line.callback.0', {name: 'Πέτρος'})).toContain('τώρα, Πέτρος θα το θυμάται')
+    expect(hoodWord('hood.scene.cb-yaron.see', {name: 'Σταύρος'})).toMatch(/^Σταύρος, /)
+  })
+  it('every line with a name inside speech marks or after a comma was read: these name him, all the others call him', () => {
+    const near = Object.entries(LINES).filter(([, v]) => /(«|, |^)\{(name|nick)\}/.test(v) && !/^\{name\}( ·|, |:)/.test(v))
+    const named = near.filter(([, v]) => /(«|, |^)Πέτρος/.test(fillLine(v, h => h === 'name' || h === 'nick' ? 'Πέτρος' : 'x'))).map(([k]) => k)
+    expect(near.length).toBeGreaterThan(25)
+    expect(named.sort()).toEqual(['hood.break.cafe.tally', 'hook.line.callback.0', 'hook.line.callback.1'])
   })
   it('turns a club of one word, and never the town inside a club\'s name', () => {
     expect(fill(LINES['hood.md.radio.them']!, {opponent: 'Παναθηναϊκός', tally: null})).toContain('Γκολ για Παναθηναϊκό.')

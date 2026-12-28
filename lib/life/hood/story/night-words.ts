@@ -5,13 +5,13 @@
  * never "you weren’t there": the one he owes may have stood beside him all night.
  */
 export const NIGHT_WORDS: Record<string, string> = {
-  'story.m.the-way-in-money.offer': '“A place in the stand costs money, even a small one. Find it, and you hand it over at the window yourself.”',
+  'story.m.the-way-in-money.offer': '“Your ticket’s on me. Bring your half, and you can say you paid your way in.”',
   'story.m.the-way-in-people.offer': '“When it gets loud in there, nobody stands alone. Who’s next to you?”',
   'story.m.the-way-in-thing.offer': '“Everyone in there holds something up. What’s yours?”',
   'story.m.no-ticket-money.offer': '“They’re all gone. But one always comes back to the window at the last minute. Have the money in your hand.”',
   'story.m.no-ticket-people.offer': '“No ticket, and you’ll still go. Then not alone. Who’s going with you?”',
   'story.m.no-ticket-thing.offer': '“If you get in, take something in. If you don’t, let them see it over the wall.”',
-  'story.m.first-away-money.offer': '“The coach and the ticket, both before the weekend. Where’s it coming from?”',
+  'story.m.first-away-money.offer': '“Your seat’s down already, and you still owe for it. Where’s it coming from?”',
   'story.m.first-away-people.offer': '“Your first away. It’s a long road home if you lose. Who’s in the seat beside you?”',
   'story.m.first-away-thing.offer': '“The away end is a corner of somebody else’s ground. Make something they can see from the other side.”',
   'story.m.too-dear-money.offer': '“A night like this costs what it costs, and the queue won’t wait. How do we find it?”',

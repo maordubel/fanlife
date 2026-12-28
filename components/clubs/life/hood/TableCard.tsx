@@ -24,7 +24,7 @@ export function TableCard({w, view, onPick, onClose}: {w: W; view: TableView; on
             {(t => t && <KeepObject art={t.art} id={t.id} size="s" className={c.listThing} />)(thingOnCard(null, it.way ? `story.heist.a.${it.way}` : null, `story.heist.q.${it.need}`, ...it.ways.map(x => `story.heist.a.${x.id}`)))}
             <span className={c.q}>{w(`story.heist.q.${it.need}`)}</span>
             {it.state !== 'done' && <small>{w(it.lead ? 'story.heist.table.must' : 'story.heist.table.extra')}</small>}
-            {it.lead && it.state !== 'done' && <small data-life="hood-table-why">{w(view.why)}</small>}
+            {it.lead && it.state !== 'done' && <small data-life="hood-table-why">{(t => t && <KeepObject art={t.art} id={t.id} size="s" className={c.listThing} />)(thingOnCard(null, view.why))}{w(view.why)}</small>}
             {it.state === 'done' && <em>{it.way ? w(`story.heist.a.${it.way}`) : w('story.heist.table.done')}</em>}
             {it.state === 'doing' && <em>{w('story.heist.table.doing')}</em>}
             {it.state === 'open' && it.ways.length > 0 && (
