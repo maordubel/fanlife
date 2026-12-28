@@ -41,7 +41,7 @@ export const YARD = {/** alone, with it up */ stand: 2.6, /** when the bell ring
 type Kid = {/** when his came out, or −1 */ lit: number; /** 0 his back, 1 his eyes */ look: number; /** he looks until then (0: he does not) */ until: number; from: number; cool: number; /** how much of the scarf he has seen */ got: number; pressed: number; missed: number}
 type Phase = 'gate' | 'stand' | 'yard' | 'bell' | 'end'
 export type ColoursS = Act3dState & {kind: 'colours'; v: 'open' | 'under'; aspect: number; phase: Phase; pt: number; w: number; still: boolean; kids: Kid[]; folk: number[]
-  down: boolean; aim: L3; lean: {u: number; v: number}; up: number; on: number; held: number; touched: boolean; next: number; last: number; order: number[]; /** together on three, before it, or after */ three: 'none' | 'early' | 'with' | 'late'; auto: number; bell: number; hinted: number; /** where the finger was, and how fast it goes */ was: L3; fast: number; /** by the button: whom he leans it to, and until when he is not heard */ call: number; lock: number}
+  down: boolean; aim: L3; lean: {u: number; v: number}; up: number; on: number; held: number; touched: boolean; next: number; last: number; order: number[]; /** together on three, before it, or after */ three: 'none' | 'early' | 'with' | 'late'; auto: number; bell: number; hinted: number; /** where the finger was, and how fast it goes */ was: L3; fast: number; /** by the button: whom he leans it to, and until when he is not heard */ pick: number; lock: number}
 export type ColoursScene = {k: 'colours'; phase: Phase; pt: number; w: number; up: number; kids: readonly {who: string; at: L3; face: number; look: number; lit: number; got: number; fist: number}[]; folk: readonly {at: L3; face: number; lit: number}[]; on: number; bell: number; still: boolean; done: boolean}
 
 const p3 = (u: number, y: number, v: number): L3 => ({u, y, v}), smooth = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }, near = (a: number, b: number, d: number) => a + clamp(b - a, -d, d)
@@ -62,7 +62,7 @@ export function start(o: StartO): ColoursS {
   // (the first to look is one of the two who stand nearest)
   { const n = order.findIndex(i => i < 3); [order[0], order[n]] = [order[n]!, order[0]!] }
   return {act: o.act, kind: 'colours', t: 0, done: false, lv: o.level, limit: 1e9, assist: false, fx: [], seed: Math.floor(r() * 1e6), v, aspect: 0.46, phase: v === 'under' ? 'gate' : 'stand', pt: 0, w: 0, still: !!o.still,
-    kids: KIDS.map(() => ({lit: -1, look: 0, until: 0, from: 0, cool: 0, got: 0, pressed: 0, missed: 0})), folk: FOLK.map(() => -1), down: false, aim: p3(0, 1, YARD.plane), lean: {u: 0, v: 1}, up: 0, on: -1, held: 0, touched: false, next: 0, last: 0, order, three: 'none', auto: 0, bell: 0, hinted: 0, was: p3(0, 1, YARD.plane), fast: 0, call: -1, lock: 0}
+    kids: KIDS.map(() => ({lit: -1, look: 0, until: 0, from: 0, cool: 0, got: 0, pressed: 0, missed: 0})), folk: FOLK.map(() => -1), down: false, aim: p3(0, 1, YARD.plane), lean: {u: 0, v: 1}, up: 0, on: -1, held: 0, touched: false, next: 0, last: 0, order, three: 'none', auto: 0, bell: 0, hinted: 0, was: p3(0, 1, YARD.plane), fast: 0, pick: -1, lock: 0}
 }
 
 /* ─── the lens, and what is under a finger ─── */
@@ -82,7 +82,7 @@ function under(s: ColoursS): number {
 function input(s: ColoursS, i: Touch3): ActCue[] {
   if (i.aspect) s.aspect = i.aspect
   const ev: ActCue[] = []; if (i.aim) s.aim = i.aim
-  if (i.k === 'down') { s.auto = 0; s.call = -1; if (!s.down) ev.push('flap'); s.down = true; s.touched = true; three(s) } else if (i.k === 'up') s.down = false
+  if (i.k === 'down') { s.auto = 0; s.pick = -1; if (!s.down) ev.push('flap'); s.down = true; s.touched = true; three(s) } else if (i.k === 'up') s.down = false
   return ev
 }
 /** the third beat: the moment the two of them agreed on */
@@ -92,18 +92,18 @@ function three(s: ColoursS): void { if (s.phase !== 'gate' || s.three !== 'none'
 /** the way without drawing: he holds it up and leans it himself, a moment after somebody has looked */
 function tap(s: ColoursS): ActCue[] { if (s.done || s.auto || s.down || s.phase === 'bell' || s.phase === 'end') return []; s.assist = true; s.auto = 1e-6; s.touched = true; s.down = true; three(s); return ['flap'] }
 /** by the buttons he plays the same game: one lifts it, the other leans it to whoever looks now. Called to nobody it is not heard for a while, and a head that was coming round goes back */
-function lift(s: ColoursS): ActCue[] { if (s.done || s.down || s.phase === 'bell' || s.phase === 'end') return []; s.auto = 1e-6; s.call = -1; s.touched = true; s.down = true; three(s); return ['flap'] }
+function lift(s: ColoursS): ActCue[] { if (s.done || s.down || s.phase === 'bell' || s.phase === 'end') return []; s.auto = 1e-6; s.pick = -1; s.touched = true; s.down = true; three(s); return ['flap'] }
 function leanTo(s: ColoursS): ActCue[] {
   if (!s.auto || s.phase !== 'yard') return []
   let i = -1; s.kids.forEach((k, j) => { if (k.lit < 0 && k.until > 0 && s.w >= k.from && (i < 0 || k.from < s.kids[i]!.from)) i = j })
-  if (i < 0 || s.w < s.lock) { s.lock = s.w + YARD.lock; s.hinted = s.w; s.call = -1; s.kids.forEach(k => { if (k.lit < 0 && k.until > 0 && s.w < k.from) turnsBack(s, k) }); return ['tick'] }
-  s.call = i; return ['flap']
+  if (i < 0 || s.w < s.lock) { s.lock = s.w + YARD.lock; s.hinted = s.w; s.pick = -1; s.kids.forEach(k => { if (k.lit < 0 && k.until > 0 && s.w < k.from) turnsBack(s, k) }); return ['tick'] }
+  s.pick = i; return ['flap']
 }
 const turnsBack = (s: ColoursS, k: Kid) => { k.until = 0; k.pressed = 0; k.cool = s.w + 1.3; s.next = Math.max(s.next, s.w + 0.35); s.hinted = s.w }
 function byItself(s: ColoursS, dt: number): void {
   if (!s.auto) return; s.auto += dt; s.down = true
-  if (s.call >= 0 && (s.kids[s.call]!.lit >= 0 || !s.kids[s.call]!.until)) s.call = -1
-  const i = s.assist ? s.kids.findIndex(k => k.lit < 0 && k.until > 0 && s.w - k.from > 0.5) : s.call, g = i >= 0 ? onGlass(s, chestOf(i)) : {u: 0, y: 1.9}, k = Math.min(1, dt * 7); s.aim = p3(lerp(s.aim.u, g.u, k), lerp(s.aim.y, g.y, k), YARD.plane)
+  if (s.pick >= 0 && (s.kids[s.pick]!.lit >= 0 || !s.kids[s.pick]!.until)) s.pick = -1
+  const i = s.assist ? s.kids.findIndex(k => k.lit < 0 && k.until > 0 && s.w - k.from > 0.5) : s.pick, g = i >= 0 ? onGlass(s, chestOf(i)) : {u: 0, y: 1.9}, k = Math.min(1, dt * 7); s.aim = p3(lerp(s.aim.u, g.u, k), lerp(s.aim.y, g.y, k), YARD.plane)
 }
 
 /* ─── the yard ─── */
@@ -238,7 +238,7 @@ const WORDS: PlugWords = {
 const goal = (s: ColoursS): string => (s.phase === 'gate' ? 'three' : s.phase === 'stand' ? 'stand' : s.phase === 'yard' ? 'look' : 'bell')
 
 export const COLOURS_PLUG = plug<ColoursS>({
-  id: COLOURS_ID, kind: 'colours', home: 'street', family: 'hands', calm: true, track: 'maps-of-copper-and-clay', demo: 1e9, words: WORDS, cancel: s => { s.down = false; s.auto = 0; s.call = -1 }, again: true,
+  id: COLOURS_ID, kind: 'colours', home: 'street', family: 'hands', calm: true, track: 'maps-of-copper-and-clay', demo: 1e9, words: WORDS, cancel: s => { s.down = false; s.auto = 0; s.pick = -1 }, again: true,
   guide: ['Hold it up', 'Hold to lift your scarf. Slide it to whoever looks at you.', 'Everybody has one in a fist and nobody wants to be first. Hold your scarf up, wait for a pair of eyes, and lean it to them. Too soon, and they turn their back again.'],
   controls: [{id: 'up', label: `${K}.ctl.up`, keys: [' ', 'Enter']}, {id: 'to', label: `${K}.ctl.to`, keys: [' ', 'Enter']}],
   shows: (s, id) => id === 'to' ? s.auto > 0 && !s.assist && s.phase === 'yard' : !s.down && (s.phase === 'stand' || s.phase === 'yard' || (s.phase === 'gate' && s.pt > 0.4)),

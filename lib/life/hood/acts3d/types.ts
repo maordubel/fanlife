@@ -166,7 +166,9 @@ export type Anchor = {x: number; z: number; /** world yaw of local +v (atan2(dx,
 export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null; /** the glass, width over height */ aspect?: number; /** which finger (two thumbs: wake.ts) */ id?: number}
 
 /** one physical act played in the street */
-export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number}
+export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number
+  /** the word the shell calls out over the glass, and once more at the end (ActWorld.tsx reads it on every act): no act keeps anything else under this name */
+  call?: ActCall | null}
 export type Act3dDef<S extends Act3dState = Act3dState> = {
   kind: Kind
   start(o: {act: ActId; seed: number; level: number; mode?: string; v?: string; /** false: the sea is not a run away in this town */ coast?: boolean; /** another go, how often he has done this job, the best he ever did at it (plug.ts → record), and less motion */ again?: boolean; times?: number; best?: number; still?: boolean}): S
