@@ -114,7 +114,7 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
 
   it('the stand talks while he watches: it answers what is in front of him, never says what nobody knows, and never repeats itself', () => {
     const now = (o: Partial<StandNow>): StandNow => ({sec: 60, seconds: 270, ball: null, goalAt: null, next: 135, lastAt: 0, lastBy: null, by: 'dad', age: 8, lost: false, ...o})
-    expect(standWhen(now({ball: 'up'}))).toBe('up'); expect(standWhen(now({ball: 'miss'}))).toBe('miss'); expect(standWhen(now({goalAt: 40}))).toBe('after')
+    expect(standWhen(now({ball: 'up'}))).toBe('up'); expect(standWhen(now({ball: 'miss'}))).toBe('miss'); expect(standWhen(now({ball: 'up', was: 'up'}))).toBe('early'); expect(standWhen(now({goalAt: 40}))).toBe('after')
     expect(standWhen(now({}))).toBe('early'); expect(standWhen(now({sec: 230, next: 270}))).toBe('late')
     // quiet: just after somebody spoke, before a recorded moment, around half-time, and at the end
     for (const o of [{lastAt: 50}, {next: 63}, {sec: 131}, {sec: 265, next: 270}]) expect(standWhen(now({ball: 'up', ...o}))).toBeNull()

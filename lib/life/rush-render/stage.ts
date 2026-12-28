@@ -1241,7 +1241,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let setOf = '', setWait = 0, setHim = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
   /** something of the act's set is still being compiled off the camera (or none of it is there yet) */
   const setHalf = (): boolean => { let half = false, any = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh) { any = true; if (!o.layers.isEnabled(0)) half = true } }); return half || !any }
-  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, eyesK = 0, eyesBare = renderer.toneMappingExposure, eyesSet = -1, standK = 0, watchK = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
+  let homeRoom: RoomId | SchoolRoom | 'in' | null = null, homeCorner = -1, inK = 0, wayK = 0, eyesK = 0, eyesBare = renderer.toneMappingExposure, eyesSet = -1, standK = 0, watchK = 0, watchX = 0, armK = 1, nearIn = 0, homeGroup: THREE.Object3D | null = null, flatWallList: ReturnType<typeof flatWalls> | null = null, filmTurn = 0
   /** the flat (places/frame.ts): the room he was last in (a new room turns the lens softly), the arm's share, its walls */
   type Npc = {fig: THREE.Group; step: number; extra: THREE.Group[]; x: number; z: number}
   const npcs: Npc[] = []
@@ -2896,7 +2896,12 @@ export function createStage(o: {/** the whole street is too much for this comput
           const e = standK * toPitch, py = sp0.pitch.y + 1.5, far = sim.z - (sp0.walkway.z0 - sp0.pitch.z1) - 12
           const wk = watchK * e * lensOut, lift = STAND_CAMERA[o.standView?.() ?? 'family']
           rigLook.lerp(tmp2.set(sim.x + fx * 14, py - 1.7 * wk, far), e * 0.85); cam.position.y += e * lensOut * (lift + (lift * 0.26 - lift) * wk)
-          cam.position.z = Math.min(sp0.walkway.z1 - 0.4, cam.position.z + 1.3 * wk) } }
+          cam.position.z = Math.min(sp0.walkway.z1 - 0.4, cam.position.z + 1.3 * wk)
+          // (and a little to the side of whoever stands with him, so the picture is of the two of them)
+          let mate: number | null = null, md = 3.4
+          for (const q of level.hood!.people) { const d = q.gone ? 9 : Math.hypot(q.x - sim.x, q.z - sim.z); if (d < md) { md = d; mate = q.x } }
+          watchX += ((mate === null ? 0 : THREE.MathUtils.clamp((mate - sim.x) * 0.62, -1.3, 1.3)) - watchX) * Math.min(1, dt * 1.5)
+          cam.position.x += watchX * wk; rigLook.x += watchX * wk } }
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
       camLook.lerp(rigLook, handed ? 1 : followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)

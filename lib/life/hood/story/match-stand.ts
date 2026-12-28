@@ -145,7 +145,7 @@ export const rowSpot = (id: string): string => `row:${(id.charCodeAt(id.length -
 
 export type StandNow = {
   /** seconds since kick-off, and the match's length */ sec: number; seconds: number
-  /** what the pitch did since the last look, if anything */ ball: 'up' | 'miss' | null
+  /** what the pitch did since the last look, if anything */ ball: 'up' | 'miss' | null; /** what the last line answered */ was?: StandWhen | null
   /** when our last goal he saw came (sec) */ goalAt: number | null
   /** when the next recorded event comes (sec) */ next: number | null
   /** when somebody last spoke (sec), and whose voice it was */ lastAt: number; lastBy: string | null
@@ -156,9 +156,10 @@ export function standWhen(o: StandNow): StandWhen | null {
   const half = o.seconds / 2
   if (Math.abs(o.sec - half) < 9) return null // half-time has its own talk
   if (o.goalAt !== null && o.sec - o.goalAt < 32) return 'after'
-  if (o.ball) return o.ball
+  // (a third attack in a row is not news: in between, the stand talks about itself)
+  if (o.ball && o.ball !== o.was) return o.ball
   // nothing to answer: after a longer quiet the stand talks by itself
-  if (o.sec - o.lastAt < STAND_GAP * 1.7) return null
+  if (!o.ball && o.sec - o.lastAt < STAND_GAP * 1.7) return null
   return o.sec < half ? 'early' : o.sec > o.seconds * 0.72 ? 'late' : null
 }
 export function standLine(flags: Flags, o: StandNow): StandRow | null {

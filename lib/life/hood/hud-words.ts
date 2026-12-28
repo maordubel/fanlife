@@ -7,7 +7,7 @@ export const HUD_WORDS: Record<string, string> = {
   'hud.hello.anon': 'On the street',
   'hud.you': 'You', 'hud.breath': 'Breath', 'hud.breath.low': 'Out of breath', 'hud.people': 'Remember you', 'hud.people.label': '{n} people on this street remember you',
   'hud.album': 'Album', 'hud.bag': 'Bag', 'hud.cash': 'Cash', 'hud.heart': 'Heart',
-  'hud.act.talk': 'Talk', 'hud.act.sprint': 'Sprint', 'hud.act.cam': 'Eyes', 'hud.act.map': 'Map', 'hud.act.bag': 'Bag',
+  'hud.act.talk': 'Talk', 'hud.act.use': 'Use', 'hud.act.sprint': 'Sprint', 'hud.act.cam': 'Eyes', 'hud.act.map': 'Map', 'hud.act.bag': 'Bag',
   'hud.state.ready': 'ready', 'hud.state.on': 'on', 'hud.state.cooling': 'coming back', 'hud.state.locked': 'nobody in reach', 'hud.state.lacking': 'out of breath',
   'hud.act.label': '{act} · {state} · key {key}', 'hud.act.label.touch': '{act} · {state}',
   'hud.deny.talk': 'Nobody close enough to talk to', 'hud.deny.sprint': 'Get your breath back first', 'hud.deny.knock': 'Find your feet first',

@@ -1,6 +1,6 @@
 'use client'
 /** LIFE · the game — a film moment on the glass: the frame closed, one short line, the insert (the club's real shirt, or the night as recorded), and a way out. The picture itself is the street (`View.film`). */
-import {langDir, screenLang} from '@/lib/life/hood/lang'
+import {langDir, lineDir, screenLang} from '@/lib/life/hood/lang'
 import type {Art} from '@/lib/life/hood/keepArt'
 import {useHoldLane} from './card/bus'
 import {FilmSay} from './FilmSay'
@@ -38,7 +38,8 @@ export function Film({w, live = null, paper = false, oneLine = false, glass, shi
         <p key={`n${glass.shot}`} className={css.lgFilmNight} data-life="hood-film-stub">{crest && <img src={crest} alt="" decoding="async" />}<small>{w('hood.film.recorded')}</small><b>{night.date}</b>{night.line && <span>{night.line}</span>}<i aria-hidden="true" /></p>
       )}
       {glass.insert === 'dial' && <div key={`d${glass.shot}`} className={css.lgDial} data-life="hood-film-dial" aria-hidden="true"><span><i /></span></div>}
-      {goal && <p className={css.lgFilmGoal} role="status" data-life="hood-film-goal">{goal}</p>}
+      {/* (who it was and what it makes it: only once the ball is in, and gone when the night's stub says it) */}
+      {goal && glass.shot > 0 && glass.insert !== 'night' && <p dir={lineDir(goal)} className={css.lgFilmGoal} role="status" data-life="hood-film-goal">{goal}</p>}
       {/* what is read under the picture stands in one column: the narrator, the film's line, the title. Two lines of one never lie on the next */}
       <div className={css.lgFilmText}>
         {narr && !glass.fx?.freeze && <p className={css.lgNarr} data-life="hood-narr" data-key={narrKey ?? undefined} data-thing={narrThing ? 'true' : undefined} dir={langDir(screenLang())} aria-live="polite">{narrThing && <KeepObject art={narrThing.art} id={narrThing.id} year={narrThing.year} size="s" />}<span>{narr}</span></p>}
