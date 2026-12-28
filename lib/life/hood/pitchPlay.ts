@@ -18,7 +18,9 @@ export type PitchFrame = {men: Man[]; ball: {x: number; y: number; z: number}; /
 type Seg = {t0: number; t1: number; from: {x: number; z: number}; to: {x: number; z: number}; side: 0 | 1; kind: 'pass' | 'shot' | 'goal' | 'dead'}
 export type PitchPlay = {r: PitchRect; segs: Seg[]; goals: {t: number; side: 0 | 1}[]; half: number | null; end: number}
 
-export const PITCH = {pass: [1.6, 3.4], celebrate: 7, kickoff: 2.5, keep: 0.06, net: 1.2} as const
+export const PITCH = {pass: [1.6, 3.4], celebrate: 7, kickoff: 2.5, keep: 0.06, net: 1.2, /** metres a second, going off */ off: 2.6} as const
+/** one who has gone in is laid far behind the ground, where no lens of the stand sees him */
+const GONE = 400
 /** 4-4-2 for each side, in fractions of the pitch: x from own goal (0) to theirs (1), z across (0..1) */
 const SHAPE: [number, number][] = [[0.04, 0.5], [0.2, 0.15], [0.18, 0.38], [0.18, 0.62], [0.2, 0.85], [0.42, 0.12], [0.4, 0.38], [0.4, 0.62], [0.42, 0.88], [0.62, 0.4], [0.62, 0.6]]
 
@@ -104,6 +106,10 @@ export function pitchAt(p: PitchPlay, sec: number): PitchFrame {
     men.forEach((m, i) => { if (m.side === last.side && i % 11 !== 0) { const kk = Math.min(1, since! / 3); m.x = lerp(m.x, corner.x + Math.sin(i) * 2, kk); m.z = lerp(m.z, corner.z + Math.cos(i) * 2, kk); m.run = 1 } }) }
   if (phase === 'kickoff' || phase === 'half') men.forEach((m, i) => { const fx = SHAPE[i % 11]![0]; const own = dirOf(p, m.side, t) > 0 ? r.x0 : r.x1; m.x = lerp(m.x, own + Math.sign(cx - own) * Math.min(L * 0.48, fx * L), 0.7) })
   for (const m of men) m.face = Math.atan2(bx - m.x, bz - m.z)
+  // the last whistle: they stand a moment, then go off one after another by the far side, and the grass is left to the ball
+  if (sec > p.end) men.forEach((m, i) => { const w = sec - p.end - 2.5 - (i % 11) * 0.45, d = Math.hypot(cx - m.x, r.z0 - 2 - m.z), kk = Math.max(0, w * PITCH.off / Math.max(1, d))
+    if (kk <= 0) { m.run = 0; return } if (kk >= 1) { m.x = cx; m.z = r.z0 - GONE; m.run = 0; return }
+    m.face = Math.atan2(cx - m.x, r.z0 - 2 - m.z); m.x = lerp(m.x, cx + (i - 11) * 0.12, kk); m.z = lerp(m.z, r.z0 - 2, kk); m.run = 0.45 })
   const toGoal = Math.min(Math.abs(bx - r.x0), Math.abs(bx - r.x1)), danger = phase === 'play' ? Math.max(0, 1 - toGoal / 22) : 0
   return {men, ball: {x: bx, y: 0.22 + lift, z: bz}, since, danger, phase}
 }

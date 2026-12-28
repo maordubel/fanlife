@@ -25,7 +25,7 @@ import type {HoodJob, PersonId} from '../types'
 import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, visitNow, walkAway, waits} from './director'
 import {cityStory} from '../district/direction'
 import {routeTo} from '../district'
-import {climbs, toHoodJob, walkableNear, type StoryJobPlan} from './job'
+import {climbs, sliceOf, toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
@@ -335,6 +335,8 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   const j = run.level.hood!.jobs[0]
   // (a turn of the last whistle, or of the place he ends at, is the end's: `owesTurn`)
   if (!m?.complication || !j || m.turnAtWhistle || m.turnAtEnd || turnInMatch(m) !== null) return null
+  // (a small moment of a match asks him inside it, at his place, once it has happened in front of him: story/slice.ts)
+  if (run.level.hood?.stand && sliceOf(m, play.plan.split('/')[1])) return null
   // (a turn of the home he comes back to waits until he is at its door: story/lived.ts)
   if (m.lived?.turn === 'home') { const L = run.level.steps?.[j.from + j.steps - 1]; return run.sim.step === j.from + j.steps - 1 && (!L || Math.hypot(L.x - run.sim.x, L.z - run.sim.z) < 9) ? m : null }
   // a turn about the game waits for the game (`act:<mission>`: how it went), and is not put to one who would not play it
@@ -458,7 +460,7 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   const [id, approach] = play.plan.split('/') as [string, string]
   const mission = missionById(id)!
   // (he was taken out with the flare before the question came: nobody answers it for him)
-  const unasked = !play.choice && play.state.flags[FLARE_OUT] === id
+  const unasked = !play.choice && (play.state.flags[FLARE_OUT] === id || !!sliceOf(mission, approach)) // (or he left the stand before it came)
   const out = resolve(play.state, play.choice ?? (unasked ? null : undefined))
   const choice = mission.complication && !unasked && !(mayPass(mission) && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer

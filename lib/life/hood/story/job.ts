@@ -15,6 +15,7 @@ import {WALK_IN_AT_GATE} from '../arrival'
 import type {Mission, StoryStep} from './types'
 import {HELD_STATIONS} from './title-night'
 import {heistOf, NIGHT_PLACE, type HeistVersion} from './heist'
+import {SLICES, type Slice} from './slice'
 
 /** `HoodJob` with its approach: the job id is the mission id, the approach says which steps it plays */
 export type StoryJob = HoodJob & {approach: string}
@@ -74,6 +75,8 @@ export function climbs(m: Pick<Mission, 'id' | 'kind' | 'day' | 'place' | 'conve
   const c = m.converge
   return m.kind === 'side' && m.day === 'matchday' && m.place === 'ground' && /^(md\d\d|ul01|ul09)-/.test(m.id) && c?.do === 'reach' && c.at === 'ground' && !m.approaches.find(a => a.id === approach)?.stays
 }
+/** the piece of a match this way comes up into (story/slice.ts), or null: a way that leaves the ground, a moment of the gate, a night of the archive */
+export const sliceOf = (m: Parameters<typeof climbs>[0] | null | undefined, approach?: string): Slice | null => (m && SLICES[m.id] && climbs(m, approach) ? SLICES[m.id]! : null)
 /** where he stands at the barrier: in the way down from the tunnel, a body's width short of the rail */
 export const barrierSpot = (level: Level): {x: number; z: number; r: number} | null => { const st = level.hood?.stand; return st ? {x: 0, z: st.walkway.z0 + 1.0, r: 1.5} : null }
 
