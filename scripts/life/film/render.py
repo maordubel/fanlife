@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import random
 A = argparse.ArgumentParser(); A.add_argument('shot'); A.add_argument('dump'); A.add_argument('out'); A.add_argument('--from', dest='a', type=int, default=0); A.add_argument('--to', dest='b', type=int, default=0); A.add_argument('--step', type=int, default=1); A.add_argument('--wide', type=int, default=0); A.add_argument('--road', default=''); A.add_argument('--scale', type=int, default=100); A.add_argument('--samples', type=int, default=48); o = A.parse_args()
-S = reset(*((1920, 1080) if o.wide else (1080, 1920)), samples=o.samples, scale=o.scale); CLOSE.append(1.18 if o.wide and o.shot[0] == 'h' and o.shot != 'hall' else 1); D = lambda n: os.path.join(o.dump, n)
+S = reset(*((1920, 1080) if o.wide else (1080, 1920)), samples=o.samples, scale=o.scale); CLOSE.append(1.18 if o.wide and (o.shot[0] == 'h' or o.shot[:2] in ('p1', 'p2')) and o.shot != 'hall' else 1); D = lambda n: os.path.join(o.dump, n)
 os.makedirs(o.out, exist_ok=True); R = random.Random(7); ease = lambda x: (lambda u: u * u * (3 - 2 * u))(max(0, min(1, x)))
 
 def calm(m, p, sat, val):
@@ -109,7 +109,7 @@ def fill(C, rows, w, gap=.52, z0=-1.05, rise=.38, run=.78, y0=0.0, hole=None, ev
             x += gap * R.uniform(.9, 1.15)
 
 live = []; cam = None
-BARE = os.environ.get('BARE')
+BARE = os.environ.get('BARE'); INK = dict(card=(.5, .022, .022), card2=(.62, .03, .03), bands=((.55, .01, .03), (.86, .84, .79)), paper=(.62, .02, .04), back=(1, .25, .15))
 def derby(folder, crowd, tweak, sky, mode):
     global cam
     Q = Scene(D(folder), tweak=tweak); C = None if BARE else Crowd(crowd); con = flat('con', (.30, .28, .26), noise=.35); world(sky, 1)
@@ -119,10 +119,10 @@ def derby(folder, crowd, tweak, sky, mode):
         C.put(s * 1.02, 0, -.12, -s * .1, 1 if s > 0 else 4); C.put(s * 1.62, 0, -.3, 0, 8 if s > 0 else 10)
     F = Flares(); K = Smoke(); live.extend([x for x in (Q, C, F, K) if x])
     mast(-3.7, -19, 9.4, 46, lamp=34, s=.42); mast(4.1, -19, 9.9, 46, lamp=34, s=.42)
-    K.card(0, 5.2, -9, 22, 9, (.5, .022, .022), .95, .1, .5); K.card(-1.2, 6.4, -8, 15, 6, (.62, .03, .03), .8, .12, .55); K.card(-3, 4, -5.5, 11, 6, (.6, .035, .03), .5, .14, .35); K.card(3.4, 3.4, -4, 9, 5, (.5, .03, .03), .34, .17, .3)
+    K.card(0, 5.2, -9, 22, 9, INK['card'], .95, .1, .5); K.card(-1.2, 6.4, -8, 15, 6, INK['card2'], .8, .12, .55); K.card(-3, 4, -5.5, 11, 6, INK['card2'], .5, .14, .35); K.card(3.4, 3.4, -4, 9, 5, INK['card'], .34, .17, .3)
     F.put(-1.55, 3.02, -3.2, 60); F.put(1.75, 3.62, -4.7, 80); F.put(-2.7, 4.5, -6.9, 90); F.put(.55, 4.85, -7.7, 80); F.put(3.1, 5.3, -8.6, 80)
-    area((2.1, 3.3, 3.2), (0, 1.4, 0), 1.1, 62, (1, .87, .72)); area((-3.4, 2.4, 1.6), (0, 1.3, 0), 1.6, 26, (1, .25, .15)); area((0, 4.6, -2.3), (0, 1.5, 0), 1.6, 120, (.74, .86, 1))
-    live.append(Flag(-3.6, 4.1, -4.2, 2.9, 1.9, seed=1)); live.append(Flag(2.1, 5.0, -6.2, 3.1, 2.0, seed=3.1, kind='h')); live.append(Confetti(240, ((-2.6, 2.6), (-.2, 4.4), (-2.6, .7)), ((.8, .78, .74), (.62, .02, .04))))
+    area((2.1, 3.3, 3.2), (0, 1.4, 0), 1.1, 62, (1, .87, .72)); area((-3.4, 2.4, 1.6), (0, 1.3, 0), 1.6, 26, INK['back']); area((0, 4.6, -2.3), (0, 1.5, 0), 1.6, 120, (.74, .86, 1))
+    live.append(Flag(-3.6, 4.1, -4.2, 2.9, 1.9, bands=INK['bands'], seed=1)); live.append(Flag(2.1, 5.0, -6.2, 3.1, 2.0, bands=INK['bands'], seed=3.1, kind='h')); live.append(Confetti(240, ((-2.6, 2.6), (-.2, 4.4), (-2.6, .7)), ((.8, .78, .74), INK['paper'])))
     if mode == 'pair':
         def cam_(i, n): u = ease(i / n); camera((.16 - .14 * u, 1.3 + .04 * u, 2.95 - .6 * u), (-.05, 1.62 + .02 * u, 0), 41, 2.0, 2.9 - .6 * u)
     elif mode == 'solo':
@@ -191,16 +191,20 @@ def hall():
         def road_(i, n): u = i / 59; u = u * .8 + .2 * ease(u); m = lambda a, c: tuple(q + (w - q) * u for q, w in zip(a, c)); camera(m(p0, p1), m(l0, l1), f0 + (f1 - f0) * u, 5.6, 9)
         cam_ = road_
     cam = cam_
-S.cycles.use_light_tree = o.shot.startswith('air')  # the stands: the same picture a fifth faster without it
+S.cycles.use_light_tree = o.shot.startswith('air') or o.shot in ('pdive', 'pring', 'pring80', 'pend')  # the stands: the same picture a fifth faster without it
 if o.shot.startswith('air'):
     from air import FLY, town, fly
     N_, W_, C_, NT, SE, P_ = FLY[o.shot]; town(D(W_), (lambda: Crowd(C_)) if C_ != '0' else None, 'old' if W_ == 'strold' else 'new', NT); cam = lambda i, n: fly(i, n + 1, P_, SE)
+elif o.shot in ('p1986', 'p2014', 'p2022', 'p2027'):
+    INK.update(card=(.02, .30, .10), card2=(.03, .38, .13), bands=((.012, .19, .07), (.86, .84, .79)), paper=(.02, .3, .1), back=(.2, 1, .45)); derby(o.shot, 'pcrowd80' if o.shot == 'p1986' else 'pcrowd', {'p1986': people, 'p2014': older}.get(o.shot, grown), (.012, .017, .038), {'p2022': 'solo', 'p2027': 'kid'}.get(o.shot, 'pair'))
+elif o.shot[0] == 'p':
+    import pao; cam = pao.shoot(o, D, Crowd, Flares, Smoke, Flag, live)
 elif o.shot == 'hall': hall()
 elif o.shot == 'h1994': derby('h1994', 'crowd90', people, (.012, .018, .045), 'pair')
 elif o.shot == 'h2010': derby('h2010', 'crowd00', older, (.010, .014, .035), 'pair')
 elif o.shot == 's2026': derby('s2026', 'crowd20', grown, (.012, .016, .04), 'solo')
 elif o.shot == 'h2026': derby('h2026', 'crowd20', grown, (.012, .016, .04), 'kid')
-n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195, 'airold': 90, 'airnew': 90, 'airtlv': 60, 'airend': 135}[o.shot]
+n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195, 'airold': 90, 'airnew': 90, 'airtlv': 60, 'airend': 135, 'p1986': 111, 'p2014': 111, 'p2022': 111, 'p2027': 126, 'pin': 150, 'pold': 90, 'pover': 120, 'pdive': 180, 'pring': 150, 'pring80': 120, 'pend': 150, 'pmavro': 48, 'psunny': 48}[o.shot]
 for i in range(o.a, (o.b or n), o.step):
     f = os.path.join(o.out, f"{o.shot}{'w' if o.wide else ''}{o.road}-{i:04d}.png")
     if os.path.exists(f): continue

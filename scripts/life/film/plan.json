@@ -1,3 +1,13 @@
-{"people": 52265610129, "town": 52256071927, "shots": [
-  {"shot": "hall", "wide": 1, "road": "faces", "from": 0, "to": 60, "parts": 12, "samples": 12}
+{"club": "panathinaikos", "shots": [
+  {"shot": "pin", "wide": 1, "from": 0, "to": 150, "parts": 3, "scale": 75, "samples": 24},
+  {"shot": "pover", "wide": 1, "from": 0, "to": 120, "parts": 2, "scale": 75, "samples": 24},
+  {"shot": "pold", "wide": 1, "from": 0, "to": 90, "parts": 2, "scale": 75, "samples": 24},
+  {"shot": "pdive", "wide": 1, "from": 0, "to": 180, "parts": 4, "scale": 75, "samples": 24},
+  {"shot": "pring", "wide": 1, "from": 0, "to": 150, "parts": 2, "scale": 75, "samples": 24},
+  {"shot": "pring80", "wide": 1, "from": 0, "to": 120, "parts": 2, "scale": 75, "samples": 24},
+  {"shot": "pend", "wide": 1, "from": 0, "to": 150, "parts": 2, "scale": 75, "samples": 24},
+  {"shot": "p1986", "wide": 1, "from": 0, "to": 111, "parts": 2, "scale": 75, "samples": 32},
+  {"shot": "p2014", "wide": 1, "from": 0, "to": 111, "parts": 2, "scale": 75, "samples": 32},
+  {"shot": "p2022", "wide": 1, "from": 0, "to": 111, "parts": 2, "scale": 75, "samples": 32},
+  {"shot": "p2027", "wide": 1, "from": 0, "to": 126, "parts": 3, "scale": 75, "samples": 32}
 ]}

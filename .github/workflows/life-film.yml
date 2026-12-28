@@ -55,7 +55,8 @@ jobs:
       - run: git apply scripts/life/film/stage.patch && npm run build
       - run: |
           mkdir -p /tmp/data /tmp/town && (npx next start -p 3218 > /tmp/srv.log 2>&1 &) && sleep 6
-          node scripts/life/film/town.mjs /tmp/town/strold born=1984 && node scripts/life/film/town.mjs /tmp/town/strnew born=2012
+          if [ "$(node scripts/life/film/plan.mjs club)" = panathinaikos ]; then A=paoold; B=paonew; C=panathinaikos; else A=strold; B=strnew; C=hapoel-tel-aviv; fi
+          node scripts/life/film/town.mjs "/tmp/town/$A" born=1984 "$C" && node scripts/life/film/town.mjs "/tmp/town/$B" born=2012 "$C"
       - uses: actions/upload-artifact@v4
         with: {name: town, path: /tmp/town, retention-days: 3}
   render:
@@ -71,6 +72,7 @@ jobs:
         with: {python-version: '3.13'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libxrender1 && pip install -q bpy==5.3.1 numpy
       - uses: actions/download-artifact@v4
+        if: matrix.job.scenes
         with: {name: people, path: /tmp/film, run-id: '${{ needs.plan.outputs.people || github.run_id }}', github-token: '${{ github.token }}'}
       - uses: actions/download-artifact@v4
         if: matrix.job.town
@@ -84,5 +86,5 @@ jobs:
     if: always() && needs.people.result != 'failure' && needs.town.result != 'failure' && needs.plan.outputs.air != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: {fail-fast: false, max-parallel: 6, matrix: {job: '${{ fromJSON(needs.plan.outputs.air) }}'}}
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {job: '${{ fromJSON(needs.plan.outputs.air) }}'}}
     steps: *shoot
