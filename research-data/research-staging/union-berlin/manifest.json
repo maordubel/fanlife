@@ -1,22 +1,22 @@
 {
  "club": "union-berlin",
- "snapshotAsOf": "2026-11-22",
- "researchVersion": 4,
- "contentHash": "8b65f3c28801fce89a9ae19f4777c34a81e652e53b45f7b41af16ac84235c332",
+ "snapshotAsOf": "2026-12-28",
+ "researchVersion": 5,
+ "contentHash": "306d5860b130d204159200555c621d3e7e8d40e585a12d9ed2dfb4c18a061b99",
  "approvedForProduction": 0,
  "counts": {
-  "sources": 22,
+  "sources": 27,
   "matches": 3,
-  "archive-players": 16,
+  "archive-players": 21,
   "conflicts": 0
  },
  "collection": {
   "schemaVersion": 1,
-  "runId": "2026-11-22T11-48-10-443Z-54f3c9",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
   "state": "partial_budget",
   "historicalOnly": true,
   "completeArchiveClaim": false,
   "documents": 144,
-  "needsParser": 122
+  "needsParser": 117
  }
 }

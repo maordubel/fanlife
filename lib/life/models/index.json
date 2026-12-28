@@ -27,6 +27,7 @@
    "usedIn": [
     "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/matchday.ts",
+    "lib/life/rush-render/acts/papers.ts",
     "lib/life/rush-render/look/kioskDog.ts"
    ]
   },
@@ -186,6 +187,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/flight.ts",
+    "lib/life/rush-render/acts/papers.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
@@ -679,6 +681,7 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/flight.ts",
+    "lib/life/rush-render/acts/papers.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts"
    ]
@@ -6292,8 +6295,10 @@
    "usedIn": [
     "lib/life/content/chapter2023late.ts",
     "lib/life/hood/acts3d/flight.ts",
+    "lib/life/hood/acts3d/papers.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/acts/flight.ts",
+    "lib/life/rush-render/acts/papers.ts",
     "lib/life/world/scenes.ts"
    ]
   },
@@ -10799,6 +10804,7 @@
     "lib/life/hood/acts3d/flight.ts",
     "lib/life/hood/acts3d/hush.ts",
     "lib/life/hood/acts3d/panes.ts",
+    "lib/life/hood/acts3d/papers.ts",
     "lib/life/hood/acts3d/square.ts",
     "lib/life/hood/acts3d/turn.ts",
     "lib/life/hood/acts3d/wind.ts",
@@ -10884,6 +10890,7 @@
     "lib/life/hood/wardrobe.ts",
     "lib/life/income.ts",
     "lib/life/map.ts",
+    "lib/life/rush-render/acts/papers.ts",
     "lib/life/rush-render/acts/square.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/look/district.ts",

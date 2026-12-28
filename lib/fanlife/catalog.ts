@@ -62,7 +62,7 @@ export function fanShirts(): Promise<FanShirt[]> {
     }
     for (const shirt of collectorShirts()) {
       const k = kitOf(shirt)
-      out.push({ ...shirt, archiveId: shirt.kitId && k ? k.id : `${hapoel.id}:worker:${shirt.slug}`, media: shirt.src && shirt.src !== '/kits/fka-2026-27-away.webp' ? {kind:'garment-photo',url:shirt.src,source:null,basis:'record'} : null, variantHe: `${hapoel.name} ${label(shirt.variant).toLowerCase()}`, spoiler: null, club: hapoel.id, clubName: hapoel.name,
+      out.push({ ...shirt, archiveId: shirt.kitId && k ? k.id : `${hapoel.id}:worker:${shirt.slug}`, media: shirt.src ? {kind:'garment-photo',url:shirt.src,source:null,basis:'record'} : null, variantHe: `${hapoel.name} ${label(shirt.variant).toLowerCase()}`, spoiler: null, club: hapoel.id, clubName: hapoel.name,
         kit: k ? { id: k.id, design: k.design, colours: k.colours, season: k.season, shorts: k.shorts ?? null, socks: k.socks ?? null } : null })
     }
     for (const id of CORE_CLUB_IDS) {

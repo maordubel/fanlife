@@ -33,8 +33,8 @@ export const JUICE = {stopKey: 0.09, stopHit: 0.06, sparksKey: 26, sparksHit: 9,
 export const CUE_KIND: Readonly<Partial<Record<ActCue, 'key' | 'hit' | 'miss'>>> = {
   objective: 'key', keep: 'key', 'crowd-roar': 'key', tune: 'key',
   clap: 'hit', coins: 'hit', sticker: 'hit', bus: 'hit', reveal: 'hit', phone: 'hit', kick: 'hit', door: 'hit', stamp: 'hit', 'gauge-up': 'hit',
-  drum: 'hit', horn: 'hit', beep: 'hit', rocket: 'key', dip: 'hit', knife: 'hit', flick: 'key', bark: 'hit',
-  bounce: 'miss', 'gauge-down': 'miss',
+  drum: 'hit', horn: 'hit', beep: 'hit', rocket: 'key', dip: 'hit', knife: 'hit', flick: 'key', bark: 'hit', mat: 'hit',
+  bounce: 'miss', 'gauge-down': 'miss', lid: 'miss',
 }
 
 export const newJuice = (): Juice => ({stop: 0, shake: 0, pop: 0, at: null, sparks: [], streak: 0, best: 0, streakPop: 0, flash: 0, slip: 0, n: 0, lastSec: null, stamp: null, stampT: 0})

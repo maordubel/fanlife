@@ -12302,6 +12302,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.panes-last`: “All of them, now. Choose”
 - `story.act.cue.panes-seam`: “Drag a wall: that room gets you”
 - `story.act.cue.panes-send`: “Two at once. Hold a room: a friend goes”
+- `story.act.cue.papers-flick`: “The light touches it: flick”
+- `story.act.cue.papers-last`: “Any flick. He’s waiting”
 - `story.act.cue.paw-brush`: “Long strokes, head to tail”
 - `story.act.cue.paw-creep`: “Drag up, very slowly”
 - `story.act.cue.paw-hold`: “Hold still. He comes”
@@ -14226,6 +14228,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.alley-run.left`: “He goes alone. You hear his shoes long after you can’t see him.”
 - `story.call.act.alley-run.no`: “Not me”
 - `story.call.act.alley-run.yes`: “Go!”
+- `story.call.act.before-the-street.ask`: “Get in the box, sir. I ride, you throw. Coming?”
+- `story.call.act.before-the-street.left`: “He rides off by himself. Two bins later, the whole street knows.”
+- `story.call.act.before-the-street.no`: “It’s six in the morning”
+- `story.call.act.before-the-street.yes`: “Give me the papers”
 - `story.call.act.bus-fare.ask`: “He takes exact money only. Have you got it?”
 - `story.call.act.bus-fare.left`: “The doors close. It’s a long way on foot.”
 - `story.call.act.bus-fare.no`: “I’ll walk”

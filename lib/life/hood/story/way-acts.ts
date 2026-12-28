@@ -27,6 +27,7 @@ import {FLIGHT_ID} from '../acts3d/flight'
 import {HUSH_ID} from '../acts3d/hush'
 import {PANES_ID} from '../acts3d/panes'
 import {LIFT_ID} from '../acts3d/lift'
+import {PAPERS_ID} from '../acts3d/papers'
 import {THRONG_ID} from '../acts3d/throng'
 import {TURN_ID} from '../acts3d/turn'
 import {actAfterSay} from './script'
@@ -47,7 +48,9 @@ export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC
   // the old place comes apart one bolt at a time, and the van takes three
   'the-new-gate/a-piece-of-the-old': TURN_ID as unknown as ActId,
   // the first morning at work, and the only bus on time is theirs: he rides it, at the back, with nothing said
-  'the-only-bus/board': FACE_ID as unknown as ActId}
+  'the-only-bus/board': FACE_ID as unknown as ActId,
+  // the bundle is in his arms and the street is asleep: every papers round is the round itself, and never the same morning
+  'papers/round': PAPERS_ID as unknown as ActId}
 const LEVEL_ID = 'eye-level' // (acts3d/level.ts)
 /** the wave of the hands (acts3d/{hand,cab,mark}.ts): each opens on the line of whoever asks for it (`say`), or where he gets to (`go`), in the variant of that year */
 export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({say: string; go?: never} | {go: string; say?: never})>> = {

@@ -254,6 +254,10 @@ export class LifeSound implements VoiceOut {
       case 'sing': return this.sample('chant-derby', 0.34)
       // elsewhere, the ground after a goal: the owner's recording of the end still buzzing
       case 'after': return this.sample('crowd-real-after', 0.4)
+      // a tin lid on the stones: the gate's clang up high, and again as it settles
+      case 'tin-lid': this.sample('clang', 0.5, 1.5 * jit); this.sample('clang', 0.24, 1.9 * jit, 0.42); this.sample('clang', 0.12, 2.15 * jit, 0.68); return this.recorded.has('clang')
+      case 'paper-mat': return this.sample('stamp', 0.34, 1.5 * jit)
+      case 'paper-flap': return this.sample('page', 0.6, 0.72 * jit)
       case 'turnstile': return this.sample('clang', 0.32, 0.62 * jit)
       case 'schoolbell': return this.sample('bell-school', 0.4)
       // the cues the story's indicators call (lib/life/hood/sfx.ts)
@@ -348,6 +352,14 @@ export class LifeSound implements VoiceOut {
       case 'gear-fast': this.tone(148, 0.09, 0.08, 'sawtooth', 26); this.hiss(0.08, 0.07, 1500, 2600, 2.4); break
       // hands and people: a card off the thumb, the brush through a coat, a dog's nose, and one short bark
       case 'card-flick': this.hiss(0.05, 0.12, 2600, 5200, 1.6); this.tone(520, 0.03, 0.03, 'square', -200); break
+      case 'paper-toss': this.hiss(0.16, 0.07, 1400, 3600, 1.1); break
+      case 'paper-mat': this.hiss(0.05, 0.14, 900, 380, 0.9); this.tone(150, 0.07, 0.1, 'triangle', -60); break
+      case 'paper-flap': this.hiss(0.14, 0.12, 700, 2600, 0.8); break
+      case 'tin-lid': for (const [d, k] of [[0, 1], [0.42, 0.5], [0.68, 0.25]] as const) { this.tone(1180, 0.34, 0.05 * k, 'triangle', -30, d); this.tone(1730, 0.28, 0.035 * k, 'triangle', 20, d); this.hiss(0.05, 0.12 * k, 2600, 1400, 1.2, d) } break
+      // brakes with no oil on them: two reeds a hair apart, falling as the wheels stop
+      case 'brakes': this.tone(1480, 1.25, 0.05, 'sawtooth', -360); this.tone(1507, 1.25, 0.04, 'sawtooth', -372); this.hiss(1.2, 0.05, 2600, 1300, 2.4); break
+      // what a man whistles at six in the morning, a note a paper
+      case 'note-1': case 'note-2': case 'note-3': case 'note-4': case 'note-5': case 'note-6': case 'note-7': case 'note-8': { const f = [784, 880, 988, 1175, 1319, 1568, 1760, 1976][Number(cue.slice(5)) - 1]!; this.tone(f * 0.97, 0.05, 0.03, 'sine', f * 0.03); this.tone(f, 0.26, 0.075, 'sine', 6, 0.04); this.hiss(0.2, 0.012, f, f, 6, 0.03); break }
       case 'dog-brush': this.hiss(0.24, 0.05, 1200 + Math.random() * 300, 2400, 0.8); break
       case 'dog-sniff': this.hiss(0.07, 0.05, 900, 1700, 2.2); this.hiss(0.06, 0.04, 1100, 2000, 2.2, 0.13); break
       case 'dog-bark': this.tone(330, 0.1, 0.16, 'sawtooth', -150); this.hiss(0.09, 0.1, 900, 500, 1.4); break

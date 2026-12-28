@@ -1,12 +1,12 @@
 [
  {
   "schemaVersion": 1,
-  "id": "obs:dfb-union:html:/en/clubs/1-fc-union-berlin:dfb:2419392",
+  "id": "obs:dfb-union:html:/en/clubs/1-fc-union-berlin:dfb:2419463",
   "recordType": "match",
   "providerRecordKey": "dfb-union:html:/en/clubs/1-fc-union-berlin",
   "sourceUrl": "https://datencenter.dfb.de/en/clubs/1-fc-union-berlin",
   "parserVersion": "dfb-club-results-v1",
-  "locator": "#match_2419392 · home/away and score link",
+  "locator": "#match_2419463 · home/away and score link",
   "nameAsReported": null,
   "seasonsAsReported": null,
   "seasonAsReported": null,
@@ -14,17 +14,17 @@
   "identityState": "unresolved",
   "status": "candidate",
   "match": {
-   "on": "2026-11-08",
-   "home": "SC Freiburg",
-   "away": "1. FC Union Berlin",
-   "homeGoals": 2,
-   "awayGoals": 0,
+   "on": "2026-12-05",
+   "home": "1. FC Union Berlin",
+   "away": "Hamburger SV",
+   "homeGoals": 1,
+   "awayGoals": 2,
    "competition": "Bundesliga",
    "season": "2026/27"
   },
   "providerId": "dfb-union",
-  "contentHash": "a47ffa9657cfecc0224a69775d45bb42a3ebc1c74ad69bca6e8e68ea2efd504f",
-  "runId": "2026-11-22T11-48-10-443Z-54f3c9",
+  "contentHash": "8b8ea17a75fd2e549387715521fe36a4b14544da642a2ad3e0a8edabebe7ce60",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
   "retired": null,
   "sourceIds": [
    "document-9195ea6f38f2f8a40d7f794e"
@@ -32,12 +32,12 @@
  },
  {
   "schemaVersion": 1,
-  "id": "obs:dfb-union:html:/en/clubs/1-fc-union-berlin:dfb:2419401",
+  "id": "obs:dfb-union:html:/en/clubs/1-fc-union-berlin:dfb:2419470",
   "recordType": "match",
   "providerRecordKey": "dfb-union:html:/en/clubs/1-fc-union-berlin",
   "sourceUrl": "https://datencenter.dfb.de/en/clubs/1-fc-union-berlin",
   "parserVersion": "dfb-club-results-v1",
-  "locator": "#match_2419401 · home/away and score link",
+  "locator": "#match_2419470 · home/away and score link",
   "nameAsReported": null,
   "seasonsAsReported": null,
   "seasonAsReported": null,
@@ -45,17 +45,17 @@
   "identityState": "unresolved",
   "status": "candidate",
   "match": {
-   "on": "2026-11-01",
-   "home": "1. FC Union Berlin",
-   "away": "1. FC Köln",
-   "homeGoals": 1,
+   "on": "2026-12-12",
+   "home": "VfB Stuttgart",
+   "away": "1. FC Union Berlin",
+   "homeGoals": 2,
    "awayGoals": 1,
    "competition": "Bundesliga",
    "season": "2026/27"
   },
   "providerId": "dfb-union",
-  "contentHash": "a47ffa9657cfecc0224a69775d45bb42a3ebc1c74ad69bca6e8e68ea2efd504f",
-  "runId": "2026-11-22T11-48-10-443Z-54f3c9",
+  "contentHash": "8b8ea17a75fd2e549387715521fe36a4b14544da642a2ad3e0a8edabebe7ce60",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
   "retired": null,
   "sourceIds": [
    "document-9195ea6f38f2f8a40d7f794e"
@@ -63,12 +63,12 @@
  },
  {
   "schemaVersion": 1,
-  "id": "obs:dfb-union:html:/en/clubs/1-fc-union-berlin:dfb:2419436",
+  "id": "obs:dfb-union:html:/en/clubs/1-fc-union-berlin:dfb:2419496",
   "recordType": "match",
   "providerRecordKey": "dfb-union:html:/en/clubs/1-fc-union-berlin",
   "sourceUrl": "https://datencenter.dfb.de/en/clubs/1-fc-union-berlin",
   "parserVersion": "dfb-club-results-v1",
-  "locator": "#match_2419436 · home/away and score link",
+  "locator": "#match_2419496 · home/away and score link",
   "nameAsReported": null,
   "seasonsAsReported": null,
   "seasonAsReported": null,
@@ -76,20 +76,42 @@
   "identityState": "unresolved",
   "status": "candidate",
   "match": {
-   "on": "2026-11-21",
+   "on": "2026-12-20",
    "home": "1. FC Union Berlin",
-   "away": "RB Leipzig",
+   "away": "TSG Hoffenheim",
    "homeGoals": 1,
    "awayGoals": 5,
    "competition": "Bundesliga",
    "season": "2026/27"
   },
   "providerId": "dfb-union",
-  "contentHash": "a47ffa9657cfecc0224a69775d45bb42a3ebc1c74ad69bca6e8e68ea2efd504f",
-  "runId": "2026-11-22T11-48-10-443Z-54f3c9",
+  "contentHash": "8b8ea17a75fd2e549387715521fe36a4b14544da642a2ad3e0a8edabebe7ce60",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
   "retired": null,
   "sourceIds": [
    "document-9195ea6f38f2f8a40d7f794e"
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "obs:immer-unioner:html:/spieler.php?getid=208:player",
+  "recordType": "player",
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=208",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=208",
+  "parserVersion": "immerunioner-v1",
+  "locator": "title; profile URL",
+  "nameAsReported": "David Bergner",
+  "seasonsAsReported": null,
+  "seasonAsReported": null,
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate",
+  "providerId": "immer-unioner",
+  "contentHash": "9e5f1e50474d5468d38cb160389671a0be9af92ee18a6a836ed7e3832162e24f",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
+  "retired": null,
+  "sourceIds": [
+   "document-7d84718684418a7a7290487f"
   ]
  },
  {
@@ -178,6 +200,28 @@
   "retired": null,
   "sourceIds": [
    "document-3e97b315bbe4000a2b1046e8"
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "obs:immer-unioner:html:/spieler.php?getid=351:player",
+  "recordType": "player",
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=351",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=351",
+  "parserVersion": "immerunioner-v1",
+  "locator": "title; profile URL",
+  "nameAsReported": "Karim Benyamina",
+  "seasonsAsReported": null,
+  "seasonAsReported": null,
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate",
+  "providerId": "immer-unioner",
+  "contentHash": "9f74c8ca62d94ab27048bff4752f3248be27c65fcb10fc693a1b9bb978f25bac",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
+  "retired": null,
+  "sourceIds": [
+   "document-2c58b001e79ae86699ec240b"
   ]
  },
  {
@@ -470,6 +514,28 @@
  },
  {
   "schemaVersion": 1,
+  "id": "obs:immer-unioner:html:/spieler.php?getid=468:player",
+  "recordType": "player",
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=468",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=468",
+  "parserVersion": "immerunioner-v1",
+  "locator": "title; profile URL",
+  "nameAsReported": "Kenny Prince Redondo",
+  "seasonsAsReported": null,
+  "seasonAsReported": null,
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate",
+  "providerId": "immer-unioner",
+  "contentHash": "87ddef3c3963b3cf9777c164de97a140916a9b706e95362bd3d7029df1b81b8c",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
+  "retired": null,
+  "sourceIds": [
+   "document-9a8046c4636b584d3c780795"
+  ]
+ },
+ {
+  "schemaVersion": 1,
   "id": "obs:immer-unioner:html:/spieler.php?getid=531:player",
   "recordType": "player",
   "providerRecordKey": "immer-unioner:html:/spieler.php?getid=531",
@@ -492,6 +558,28 @@
  },
  {
   "schemaVersion": 1,
+  "id": "obs:immer-unioner:html:/spieler.php?getid=544:player",
+  "recordType": "player",
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=544",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=544",
+  "parserVersion": "immerunioner-v1",
+  "locator": "title; profile URL",
+  "nameAsReported": "Sheraldo Becker",
+  "seasonsAsReported": null,
+  "seasonAsReported": null,
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate",
+  "providerId": "immer-unioner",
+  "contentHash": "84e685242710cef194e8bf51a3e7bc8394fbdd4709da707ad05dd5089aca30b8",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
+  "retired": null,
+  "sourceIds": [
+   "document-00398400f46dcd83800a06b0"
+  ]
+ },
+ {
+  "schemaVersion": 1,
   "id": "obs:immer-unioner:html:/spieler.php?getid=574:player",
   "recordType": "player",
   "providerRecordKey": "immer-unioner:html:/spieler.php?getid=574",
@@ -510,6 +598,28 @@
   "retired": null,
   "sourceIds": [
    "document-4537c083c7a5e1c829be3b80"
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "obs:immer-unioner:html:/spieler.php?getid=583:player",
+  "recordType": "player",
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=583",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=583",
+  "parserVersion": "immerunioner-v1",
+  "locator": "title; profile URL",
+  "nameAsReported": "András Schäfer",
+  "seasonsAsReported": null,
+  "seasonAsReported": null,
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate",
+  "providerId": "immer-unioner",
+  "contentHash": "c373f745eed1ffc99627ec3489d67913ba2296948b28a02e81d8ab62dc92b12c",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
+  "retired": null,
+  "sourceIds": [
+   "document-62258c55e9a527164e4dd8aa"
   ]
  },
  {
@@ -939,8 +1049,8 @@
   "identityState": "unresolved",
   "status": "candidate",
   "providerId": "union-official",
-  "contentHash": "5890f72d7f6f6a00d6654170ddac72334e4804db12d42bfb9e3d7d1f29aa1603",
-  "runId": "2026-11-22T11-48-10-443Z-54f3c9",
+  "contentHash": "6654973d7c046c9707eb13a23b5cedce8fe7ddd65878596704ecad8032814f5b",
+  "runId": "2026-12-28T12-34-03-829Z-10d093",
   "retired": null,
   "sourceIds": [
    "document-fe34fcf4f139aab0626afe4c"

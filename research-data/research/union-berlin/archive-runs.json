@@ -2131,5 +2131,39 @@
   ],
   "completeArchiveClaim": false,
   "approvedForProduction": 0
+ },
+ {
+  "schemaVersion": 1,
+  "id": "2026-12-28T12-34-03-829Z-10d093",
+  "clubId": "union-berlin",
+  "startedAt": "2026-12-28T12:34:03.829Z",
+  "finishedAt": "2026-12-28T12:34:27.664Z",
+  "providers": [
+   "immer-unioner",
+   "union-official",
+   "dfb-union",
+   "footballhistory-union"
+  ],
+  "state": "partial_budget",
+  "counts": {
+   "requests": 8,
+   "documentsRead": 8,
+   "newDocuments": 0,
+   "changedDocuments": 3,
+   "unchangedDocuments": 5,
+   "recordsExtracted": 9,
+   "blockedEndpoints": 0,
+   "budgetLeft": 14
+  },
+  "diagnostics": [
+   {
+    "code": "BUDGET_EXHAUSTED",
+    "providerId": "*",
+    "url": null,
+    "message": "Budget used; the next run resumes from the checkpoint."
+   }
+  ],
+  "completeArchiveClaim": false,
+  "approvedForProduction": 0
  }
 ]
