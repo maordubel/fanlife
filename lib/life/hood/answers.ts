@@ -7,7 +7,7 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 import {placed, behind, beside, besideTall, chestOf, facing, handBy, headOf, hush, MAN, tugging} from './stand-turns'
-import {goldIn, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
+import {goldIn, heldOut, holder, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing?: ReturnType<Shot['at']>['thing']}
@@ -115,6 +115,14 @@ const SHOTS = {
   'turn-wire/save-it': done('turn-wire', 2.4, (p, k, g) => { const T = tallOf(g), D = p.other, h0 = wireUp(g, 0, 0.6), near = {x: mix(D.x, g.H.x + g.d.x * 0.68 - g.a.x * 0.1, ease(k / 0.3)), z: mix(D.z, g.H.z + g.d.z * 0.68 - g.a.z * 0.1, ease(k / 0.3))}, q = ease((k - 0.28) / 0.18), his = at3(add(near, dir(near, g.H), 0.2), 1.62), at = carried({x: h0.x, z: h0.z}, h0.y, {x: his.x, z: his.z}, his.y, q, 0.02), go = ease((k - 0.52) / 0.48), him = add(add(g.H, g.a, 0.5 * go), g.d, -0.75 * go)
     return {thing: {id: 'aerial', up: 0, at}, cam: swing(p.cam, atHome(g, 0.3, 1.12, 0.95), k / 0.5), hero: does(p.hero, {mood: 'smile', joy: 0.6, speed: go > 0 && go < 1 ? 1.9 : 0, look: go > 0 ? null : at, handR: k < 0.46 ? at3({x: h0.x, z: h0.z}, h0.y - 0.02) : null, handL: null, speak: k < 0.3 ? 0.8 : 0}, {...him, face: round(p.hero.face, Math.atan2(-g.d.x + 0.6 * g.a.x, -g.d.z + 0.6 * g.a.z), go > 0 ? ease((k - 0.5) / 0.25) : 0)}),
       other: does(D, {speed: k < 0.3 ? 1.4 : 0, mood: 'warm', bend: 0, look: k < 0.5 ? at : at3(him, 0.9 * T), handR: k > 0.12 ? at3({x: at.x, z: at.z}, q > 0 ? at.y : mix(1.1, at.y, ease((k - 0.12) / 0.14))) : null, grip: 1}, {...near, face: faceTo(near, g.H)})} }),
+
+  /* the card he has not got */
+  // whatever the price is: half of what is in his own hand goes over, and the one card comes back
+  'turn-swap/her-price': done('turn-swap', 2.6, (p, k, g) => { const T = tallOf(g), B = holder(g), a = heldOut(g, 0), out = ease((k - 0.05) / 0.25), cross = ease((k - 0.36) / 0.32), mine = at3(add(g.H, g.d, 0.3), 0.76 * T), mid = {x: mix(a.x, mine.x, cross), y: mix(a.y, mine.y, cross) + 0.05 * Math.sin(Math.PI * cross), z: mix(a.z, mine.z, cross)}, pay = at3(add(add(g.H, g.d, mix(0.22, 0.62, out)), g.a, 0.14), mix(0.66, 0.74, out) * T)
+    return {thing: {id: 'card', up: 0, at: mid}, cam: swing(p.cam, over(g, 0.7, 0.75, 0.96, add(g.H, g.d, 0.55), 0.8 * T, g.tall ? 56 : 42), k / 0.5), hero: does(p.hero, {mood: k > 0.66 ? 'smile' : 'worried', look: mid, [handOn(g) ? 'handR' : 'handL']: k < 0.72 ? pay : null, [handOn(g) ? 'handL' : 'handR']: cross > 0.55 ? mid : at3(add(g.H, g.d, 0.26), 0.7 * T), grip: 0.6}), more: put(p, does(who(p, 'boy:4'), {mood: 'laugh', joy: 0.8 * cross, look: k < 0.7 ? pay : at3(g.H, 0.92 * T), handR: cross < 0.55 ? mid : null, handL: k > 0.3 && k < 0.8 ? at3(add({x: pay.x, z: pay.z}, g.d, 0.08), pay.y) : null, grip: 0.7}, B))} }, {cue: 'page'}),
+  // the square stays empty, and it is the other one who is left holding it
+  'turn-swap/leave-it': done('turn-swap', 2.2, (p, k, g) => { const T = tallOf(g), q = ease((k - 0.45) / 0.4), low = ease((k - 0.5) / 0.35), c = heldOut(g, 0), at = {x: c.x, y: c.y - 0.16 * low, z: c.z}
+    return {thing: {id: 'card', up: 0, at}, cam: lean(p.cam, k, 0.06), hero: does(p.hero, {mood: k < 0.4 ? 'neutral' : 'smile', bend: 0, speak: k > 0.12 && k < 0.36 ? 0.7 : 0, look: k < 0.5 ? at3(holder(g), 0.92 * T) : null, gesture: k > 0.4 ? 'shrug' : null}, {face: p.hero.face + 0.9 * q * (handOn(g) ? 1 : -1)}), more: put(p, does(who(p, 'boy:4'), {mood: low > 0.4 ? 'surprised' : 'smile', joy: 0, look: at3(g.H, 0.92 * T), handR: at, speak: 0}))} }),
 
   /* where gold is hidden, and who was there */
   // two hands on one half of a ticket

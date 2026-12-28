@@ -12,6 +12,7 @@ What it means in the code:
 - The scene never answers for him: nothing in it shows how it will end.
 
 - **What the match asks him is seen too.** The question of a held night (`lived.turn`) happens on the step he stands on, beside whoever the night says is with him: the last kick and a friend with his back to it, a word that travels along the step and stops at him, a tall man between Dad and the grass. `lib/life/hood/stand-turns.ts`; one lens from behind them, by the barrier, never across the stand. No face, arm or roar in it tells how it goes. Each answer has its act in `answers.ts` as in the street.
+- **A question that belongs in the ground is asked in the ground.** `her-seat` asked whose place it was while they were still in the street; now it is a night like the others (`lived`), with a match on the grass and the neighbour at his shoulder.
 
 A new turn is a row in `TURN_FILMS` and its shots. People who are not kept by the street are called by name (`stage.ts → summon`).
 
