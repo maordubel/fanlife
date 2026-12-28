@@ -2349,7 +2349,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
-      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', /* thrown in the air, and people on the steps below him (acts/lift.ts) */ flies = af.scene.k === 'lift' || /* a boy in the box of a cycle (acts/papers.ts) */ af.scene.k === 'papers', onSet = arena.floor(af) !== null, put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); /* whoever the act puts on a step of his own stands on it, never on the hero's floor (25.12.2026: they waited for the ball down behind the wall) */ fig.userData.seatY = seats || (lifted && a.y > 0.25) || flies || (onSet && Math.abs(a.y - wa.hero.y) > 0.1) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
+      const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', /* thrown in the air, and people on the steps below him (acts/lift.ts) */ flies = af.scene.k === 'lift' || /* a boy in the box of a cycle (acts/papers.ts), two on the seats of a car (acts/fogged.ts) */ af.scene.k === 'papers' || af.scene.k === 'fogged', onSet = arena.floor(af) !== null, put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); /* whoever the act puts on a step of his own stands on it, never on the hero's floor (25.12.2026: they waited for the ball down behind the wall) */ fig.userData.seatY = seats || (lifted && a.y > 0.25) || flies || (onSet && Math.abs(a.y - wa.hero.y) > 0.1) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
       // he is nobody's: the scarf is off his neck too (it is seen once, in the film, with his hand over it, and then it is inside)
       if (af.plain && !((af.act as string) === 'through-crowd' && af.filmT !== undefined && af.filmT < 2.9)) (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
@@ -2486,7 +2486,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     throwsMesh.instanceMatrix.needsUpdate = true; marks.instanceMatrix.needsUpdate = true
 
     // lights follow him: in an act they stand over the place it is played at (its body, or where he sits when he is not seen), not over the street he left
-    const playedAt = af && arena ? (['toss', 'stall', 'cab', 'ride'].includes(af.scene.k) ? af.anchor : hero.position) : null, lx = playedAt?.x ?? sim.x, lz = playedAt?.z ?? sim.z, ly = playedAt ? hero.position.y : 0
+    const playedAt = af && arena ? (['toss', 'stall', 'cab', 'ride', 'fogged'].includes(af.scene.k) ? af.anchor : hero.position) : null, lx = playedAt?.x ?? sim.x, lz = playedAt?.z ?? sim.z, ly = playedAt ? hero.position.y : 0
     key.position.set(lx - 12, 30 + ly, lz - 40); key.target.position.set(lx, ly, lz)
     if (!night) key.position.set(lx + 20, 40 + ly, lz + 10)
     if (dusk) key.position.set(lx - 10, 16 + ly, lz + 24)
@@ -3011,6 +3011,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       // the yard after dark: the lamp over the goal lights whoever keeps it (he stood there as a shape, 25.12.2026)
       talkLight.distance = 6
       if (af?.scene.k === 'kick' && darkNow) { const g = af.scene.posts?.[0]?.v ?? af.scene.wall?.v ?? 6, p = toWorld(af.anchor, {u: 0.7, v: g - 2.2}); talkLight.position.set(p.x, 3, p.z); talkLight.distance = 8; talkLight.intensity = 16 }
+      // two behind a fogged window: the lamps of the road find their faces, and the one at home stays on them
+      if (af?.scene.k === 'fogged') { const g = af.scene, p = toWorld(af.anchor, {u: 1.5, v: 1.0}), by = Math.abs(((g.road / 6.5) % 1) - 0.5) * 2; talkLight.position.set(p.x, arena!.up(af) + 1.85, p.z); talkLight.distance = 7; talkLight.intensity = g.home > 0 ? 7 + 3 * g.home : 5 + 3 * by * (1 - g.red) }
       // faces in a conversation: a soft warm key from the lens's side and a cool rim from behind, so skin is never flat or grey
       if (troupe && talkFace) { const bx = talkFace.x - cam.position.x, bz = talkFace.z - cam.position.z, bl = Math.hypot(bx, bz) || 1; rimLight.position.set(talkFace.x + bx / bl * 1.1, talkFace.y + 0.55, talkFace.z + bz / bl * 1.1) }
       // it is a line round the back of his head: where he looks away from the lens it would stand in front of his face, and burn it and the wall beside him
@@ -3065,7 +3067,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     else cam.updateProjectionMatrix()
     matchToday = !!view.hood?.matchday
     if (outfits && !film && (wearAt += dtReal) > 0.4) { wearAt = 0; cam.getWorldDirection(viewDir); outfits.tick(f => { const x = f.position.x - cam.position.x, z = f.position.z - cam.position.z, d = Math.hypot(x, z); return !f.visible || d > 60 || d > 3 && (x * viewDir.x + z * viewDir.z) / d < 0.2 }) }
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA || /* (in the car the lens sits between the two of them) */ view.arena?.scene.k === 'fogged' ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
     if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }
     // where he got off, it waits on its stand until he is far from it

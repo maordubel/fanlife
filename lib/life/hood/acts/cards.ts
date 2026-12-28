@@ -14,7 +14,7 @@ import {registerAct} from './registry'
 import {CARD_VARIANTS, type CardActId} from './card-ids'
 
 /** the sounds the cards' acts ask for, beyond the first acts' own (every one a named sound of the game) */
-export type CardCue = Extract<SfxName, 'toss' | 'mat' | 'lid' | 'flap' | 'brakes' | `note-${number}` | 'drum' | 'horn' | 'beep' | 'rocket' | 'roll' | 'dip' | 'gear-slow' | 'gear-fine' | 'gear-fast' | 'knife' | 'flick' | 'brush' | 'sniff' | 'bark' | 'step' | 'stamp' | 'click' | 'phone' | 'step' | 'gauge-up' | 'letter' | 'bell' | 'crowd-murmur' | 'crowd-groan' | 'whistle' | 'clap' | 'page' | 'sticker' | 'coins' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'bounce' | 'tick' | 'kick' | 'gauge-down'>
+export type CardCue = Extract<SfxName, 'squeak' | 'squeak-low' | 'breath' | 'knob' | 'engine-off' | 'toss' | 'mat' | 'lid' | 'flap' | 'brakes' | `note-${number}` | 'drum' | 'horn' | 'beep' | 'rocket' | 'roll' | 'dip' | 'gear-slow' | 'gear-fine' | 'gear-fast' | 'knife' | 'flick' | 'brush' | 'sniff' | 'bark' | 'step' | 'stamp' | 'click' | 'phone' | 'step' | 'gauge-up' | 'letter' | 'bell' | 'crowd-murmur' | 'crowd-groan' | 'whistle' | 'clap' | 'page' | 'sticker' | 'coins' | 'reveal' | 'objective' | 'keep' | 'door' | 'bus' | 'crowd-roar' | 'bounce' | 'tick' | 'kick' | 'gauge-down'>
 type Cue = CardCue
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))

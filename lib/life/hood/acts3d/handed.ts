@@ -15,6 +15,8 @@ const PAST = 0.1, TOUCH = 0.05
 /** do his hands change places? `was`: they already have (a point that sways over the middle does not pass him from hand to hand) */
 export function changes(a: Pick<ArenaActor, 'at' | 'face' | 'pose'>, was = false): boolean {
   const {reachR: r, reachL: l} = a.pose, slack = was ? -0.08 : 0
+  // a finger that draws a line is the finger that began it
+  if (a.pose.tip) return false
   if (r && l) return toHisRight(a, r) - toHisRight(a, l) < -TOUCH - slack
   if (r) return toHisRight(a, r) < -PAST - slack
   return l ? toHisRight(a, l) > PAST + slack : false

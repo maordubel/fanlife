@@ -52,6 +52,8 @@ export type Plug<S extends Act3dState = Act3dState> = {
   mouth?(who: string, s?: S): number
   /** he may have another go as often as he likes, and the flag his best is kept in (`start` is told it) */
   again?: boolean; record?: string
+  /** the game is a way home: when it is over he gets out where his way goes on, and walks none of it again */
+  rides?: true
   /** what is said stands under the picture now, not over a head: the road is up there */
   under?(s: S): boolean
   /** `[verb, touch, detail]`: the Play button, the line under the title, the pause card */

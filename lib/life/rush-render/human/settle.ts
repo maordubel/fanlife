@@ -39,6 +39,15 @@ export function flatHand(r: Rig, s: Side, to: V3, turn: THREE.Quaternion, up = f
   ahead.subVectors(to, r.j[('upperarm_' + s) as 'upperarm_l'].p).setY(0); if (ahead.lengthSq() < 1e-6) ahead.set(0, 0, 1)
   ahead.normalize(); if (up) { ahead.x *= 0.4; ahead.y = 0.12 } else ahead.y = -0.18; handTurn(turn, r.A, s, ahead, under.set(0, up ? 1 : -1, 0))
 }
+/** one finger out: how far its tip is from the middle of the palm, along the hand and to the thumb's side, metres of a 1.75 m body */
+const TIP = {out: 0.105, side: 0.022} as const
+/** a hand that writes on what is before him: the finger goes to it, the others are folded, and `to` (the body's own space, where the TIP has to be) moves back to where the palm is then */
+export function fingerHand(r: Rig, s: Side, to: V3, turn: THREE.Quaternion): void {
+  ahead.subVectors(to, r.j[('upperarm_' + s) as 'upperarm_l'].p); ahead.y *= 0.55; if (ahead.lengthSq() < 1e-6) ahead.set(0, 0, 1)
+  ahead.normalize(); under.set(-signOf(s) * 0.35, -1, 0); handTurn(turn, r.A, s, ahead, under)
+  under.addScaledVector(ahead, -under.dot(ahead)).normalize(); v.crossVectors(ahead, under).multiplyScalar(-signOf(s)) // the side of his thumb
+  to.addScaledVector(ahead, -TIP.out * r.A.k).addScaledVector(v, -TIP.side * r.A.k)
+}
 /** a hand laid on his own thigh where the thigh is now: the wrist, the elbow's way and the hand's turn */
 export function lapAim(r: Rig, s: Side, at: V3, pole: V3, turn: THREE.Quaternion): void {
   const H = r.j[('thigh_' + s) as 'thigh_l'].p, K = r.j[('calf_' + s) as 'calf_l'].p, k = r.A.k, d = signOf(s)
