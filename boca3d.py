@@ -755,15 +755,46 @@ def street_set():
         pass
 
 
-def S_kids(aspect):     # s04: the founders: teenagers kicking a ball in the street
+def kicker(cid, loc, rot_z, contacts, idle_off=0, **kw):
+    """Stands in an idle; each contact frame plays kick_ball so the foot meets the ball on that frame (clip frame 16)."""
+    arm, new = person(cid, loc, rot_z, 'idle', -idle_off, **kw)
+    act = next(a for a in bpy.data.actions if a.name.split('_' + arm.name)[0] == 'kick_ball')
+    tr = arm.animation_data.nla_tracks.new()
+    for c in contacts:
+        st = tr.strips.new(f'k{c}', int(c - 15), act)
+        try: st.action_slot = act.slots[0]
+        except Exception: pass
+        st.action_frame_start = 1; st.action_frame_end = 44
+        st.blend_in = 5; st.blend_out = 8; st.extrapolation = 'NOTHING'
+    return arm
+
+
+def S_kids(aspect):     # s04: the founders: teenagers passing a ball in the street
     sc = reset(fog_density=0.01, fog='#d0c2ad', sun_elev=14, sun_az=60, world=0.85)
     street_set(); n = frames('s04')
-    person('look-fan-teen-80s', (-1.6, -2, 0), math.radians(-80), 'kick_ball', 0, top='#e6dfd0', trim='#4a3a2c')
-    person('teen', (1.4, -0.4, 0), math.radians(60), 'cheer', 8, top='#cfc6b4', trim='#3b2e25', acc=('Acc_cap_flat',))
-    person('teen', (2.6, -3.4, 0), math.radians(40), 'laugh_body', 0, top='#ddd3bf', trim='#2f2a24')
-    person('look-fan-teen-00s', (-3.6, 0.6, 0), math.radians(-60), 'talk_1', 0, top='#d6ccb8', trim='#3a3229')
-    glb('prop_ball.glb', (-0.9, -1.4, 0.0), size=0.22, center='bottom')
-    camera([(0, (-5, -8, 1.4), (0, -1, 1.0)), (n, (-1.5, -6.5, 1.2), (0, -1.2, 1.0))], 40, aspect)
+    y = -1.2; xa, xb = -1.7, 1.7; ca, cb = xa + 0.30, xb - 0.30     # contact points in front of each kicker
+    P, T, W = 80, 18, 22                                             # cycle, pass time, hold at the receiver
+    cs = list(range(12, n + 20, P // 2))
+    kicker('look-fan-teen-80s', (xa, y, 0), math.radians(90), cs[0::2], 0, top='#e6dfd0', trim='#4a3a2c')
+    kicker('teen', (xb, y, 0), math.radians(-90), cs[1::2], 60, top='#cfc6b4', trim='#3b2e25', acc=('Acc_cap_flat',))
+    person('teen', (-0.6, 1.4, 0), math.radians(-15), 'idle_3', 40, top='#ddd3bf', trim='#2f2a24')
+    person('look-fan-teen-00s', (0.7, 1.7, 0), math.radians(-150), 'talk_2', 0, top='#d6ccb8', trim='#3a3229')
+    bn, br = glb('prop_ball.glb', (ca, y, 0.0), size=0.22, center='bottom')
+    C.view_layer.update()
+    offs = [(r, r.location.x - ca, r.rotation_euler.y) for r in br]
+    def bx(f):
+        x = ca
+        for i, c in enumerate(cs):
+            if f < c: break
+            src, dst = (ca, cb) if i % 2 == 0 else (cb, ca)
+            u = min(1.0, (f - c) / T); u = 1 - (1 - u) ** 2.2               # rolls, slowing to the receiver's foot
+            x = src + (dst - src) * u
+        return x
+    for f in range(0, n + 1):
+        x = bx(f)
+        for r, dx, ry in offs:
+            r.location.x = x + dx; r.keyframe_insert('location', index=0, frame=f)
+    camera([(0, (-0.8, -7.4, 1.35), (0, -0.4, 0.85)), (n, (0.7, -6.4, 1.2), (0.2, -0.6, 0.85))], 36, aspect)
     fog_all(sc); return n
 
 
