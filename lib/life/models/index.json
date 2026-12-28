@@ -6186,6 +6186,7 @@
     "lib/life/hood/acts/scenes/plays.ts",
     "lib/life/hood/acts/scenes/tables.ts",
     "lib/life/hood/acts3d/hush.ts",
+    "lib/life/hood/answers.ts",
     "lib/life/hood/ink.ts",
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/places/venue.ts",
