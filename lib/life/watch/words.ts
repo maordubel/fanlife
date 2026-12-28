@@ -1,4 +1,5 @@
 import {tr} from '@/lib/life/hood/lang'
+import {fillLine} from '@/lib/life/hood/i18n/fill'
 /** LIFE · the WATCH LAYER — every word the watch card prints (English; the interface default). No fact lives here. */
 const EN = {
   'watch.kicker': 'From the archive',
@@ -33,5 +34,5 @@ export function watchTitle(title: string, locale?: string | null): string {
   return watchWord('watch.title.local', {language: k in EN ? watchWord(k) : watchWord('watch.lang.other')})
 }
 export function watchWord(key: WatchKey, vars: Record<string, string> = {}): string {
-  return (tr(key) ?? (EN[key] as string)).replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
+  return fillLine(tr(key) ?? (EN[key] as string), k => vars[k])
 }
