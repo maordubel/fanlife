@@ -18,3 +18,6 @@ export function isLifePath(pathname: string): boolean {
   if (/^\/qa\/life-[^/]+/.test(p)) return true
   return false
 }
+
+/** a friend's link keeps his row while LIFE is closed (lib/life/hood/prideTable.ts → LINK_PARAM): only the shape of a code passes, nothing else of the address */
+export const friendQuery = (code: string | null): string => (code && /^[\w-]{20,254}\.[a-z0-9]{1,4}$/.test(code) ? `?f=${code}` : '')

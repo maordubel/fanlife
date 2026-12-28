@@ -1,6 +1,6 @@
 # What the games remember and nobody asks about
 
-Written by `node --import tsx scripts/life/story/flags-unread.ts`. 117 of 162 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
+Written by `node --import tsx scripts/life/story/flags-unread.ts`. 118 of 163 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
 
 | Game file | Keys |
 |---|---|
@@ -40,3 +40,4 @@ Written by `node --import tsx scripts/life/story/flags-unread.ts`. 117 of 162 ke
 | `swap.ts` | `act:swap:wall` |
 | `throng.ts` | `crowd:lost-shoes` |
 | `wake.ts` | `act:derby-eve:hotel` |
+| `wind.ts` | `script:first-noise:scarf` |

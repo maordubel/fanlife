@@ -1,13 +1,10 @@
 'use client'
 /**
- * LIFE · the hood — the things that stand over the street without closing it: U15 THE CONCOURSE strip (the enamel sign, the clock as it is known, Look / Meet / Enter stand) and U16 the
- * local pitch. Leading the stand (U14) is the act `terrace-echo`, in the world, and only the story
+ * LIFE · the hood — what stands over the street without closing it: U15 THE CONCOURSE strip (the enamel sign, the clock as it is known, Look / Meet / Enter stand). Leading the stand (U14) is the act `terrace-echo`, in the world, and only the story
  * hands it to him (story/call.ts). No words in code.
  */
-import {useEffect} from 'react'
 import type {ConcourseView} from '@/lib/life/hood/concourse'
 import {langDir, screenLang} from '@/lib/life/hood/lang'
-import {Key} from './kit/Kit'
 import css from './stand.module.css'
 
 type W = (k: string, v?: Record<string, string>) => string
@@ -29,24 +26,6 @@ export function ConcourseBar({w, view, companion, onMeet, onEnter, looked, onLoo
         <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-concourse-enter" disabled={!view.enter.can} onClick={onEnter}>{w('hood.concourse.enter')}</button>
       </div>
       {view.meet.can !== 'here' && <p className={css.caption}>{w(view.meet.key, {who: companion ?? ''})}</p>}
-    </section>
-  )
-}
-
-/** U16 · the local pitch (to two, courtGame.ts): Pass (a give-and-go, once a chance), Shoot, and the stick that moves him */
-export function PitchBar({w, onPass, onShoot, canPass}: {w: W; canPass: boolean; onPass: () => void; onShoot: () => void}) {
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (!e.repeat && e.key.toLowerCase() === 'q') { e.preventDefault(); onPass() } }
-    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
-  }, [onPass])
-  return (
-    <section className={css.pitch} aria-label={w('hood.pitch.title')} data-life="hood-pitch">
-      <p className={css.move} data-life="hood-pitch-move"><span aria-hidden="true" className={css.stick} />{w('hood.pitch.move')}<small>{w('hood.pitch.move.how')}</small></p>
-      <p className={css.caption} data-life="hood-pitch-first">{w('hood.pitch.first')}</p>
-      <div className={css.acts} data-two="true">
-        <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-pitch-pass" disabled={!canPass} onClick={onPass}><Key>{w('hood.terrace.key.join')}</Key>{w('hood.pitch.pass')}</button>
-        <button type="button" className={css.btn + ' ' + css.main + ' min-h-tap'} data-life="hood-pitch-shoot" onClick={onShoot}><Key>{w('hood.terrace.key.beat')}</Key>{w('hood.pitch.shoot')}</button>
-      </div>
     </section>
   )
 }

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { APPS, appUrl, handoffUrl, type AppId } from '@/ecosystem/sdk'
+import { APPS, appUrl, handoffUrl, momentOf, type AppId } from '@/ecosystem/sdk'
 
 /**
  * `/go/<app>` — the hub's tracked door to a sibling app (ecosystem/contract.json, `shared.handoff`).
@@ -37,6 +37,13 @@ export function goInput(search: URLSearchParams): GoInput {
 type Env = { url?: string; key?: string }
 type Fetch = (input: string, init: RequestInit) => Promise<Response>
 
+/** The funnel reads the moment from the campaign's prefix (`moment` or `moment-…`): the route's own moment goes first. */
+export function momentCampaign(target: GoTarget, campaign: string | null): string | null {
+  const m = momentOf('fanlife', target)
+  if (!m || campaign === m || campaign?.startsWith(`${m}-`)) return campaign
+  return (campaign ? `${m}-${campaign}` : m).slice(0, 60)
+}
+
 /** Where to send the visitor: a tracked handoff URL when the server could create one, else the plain URL. */
 export async function goDestination(target: GoTarget, input: GoInput, env: Env = { url: process.env.NEXT_PUBLIC_SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY }, fetcher: Fetch = fetch): Promise<string> {
   const plain = appUrl(target, input.to)
@@ -45,7 +52,7 @@ export async function goDestination(target: GoTarget, input: GoInput, env: Env =
     const res = await fetcher(`${env.url.replace(/\/+$/, '')}/rest/v1/rpc/handoff_create`, {
       method: 'POST',
       headers: { apikey: env.key, Authorization: `Bearer ${env.key}`, 'Content-Profile': 'shared', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_source: 'fanlife', p_target: target, p_club: input.club, p_campaign: input.campaign }),
+      body: JSON.stringify({ p_source: 'fanlife', p_target: target, p_club: input.club, p_campaign: momentCampaign(target, input.campaign) }),
       cache: 'no-store',
       signal: AbortSignal.timeout(2500),
     })

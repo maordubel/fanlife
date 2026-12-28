@@ -96,7 +96,7 @@ export const SCRIPT_WORDS: Record<string, string> = {
     z: 'After, on the bench. The one you weren’t beside finds you.', zz: {why: 'Tell him why you chose', another: 'Promise him another evening', 'not-today': 'Not solve it all today'},
     after: 'You have a place on the terrace now. Whose idea it was is yours to say.',
     s: {leader: '“Same step as always. Your knees will thank me.”', split: '“Half the game with me, then. Deal.”', crew: '“We saved you a spot. Clap when we clap.”', end: '“I didn’t see you. That’s allowed.”'}}),
-  ...ch('f10-way', {title: 'Nobody who knows the way', offer: '“There’s a coach. One seat left. Nobody knows the way, that’s the fun.”', again: '“The coach leaves from the corner. Don’t make it wait.”', done: '“Smaller than you imagined. Louder.”',
+  ...ch('f10-way', {title: 'Nobody who knows the way', offer: '“There’s a coach. One seat left. I don’t know the way either, that’s the fun.”', again: '“The coach leaves from the corner. Don’t make it wait.”', done: '“Smaller than you imagined. Louder.”',
     a: {'keep-seat': 'Keep the seat for {mate}', add: 'Ask the kiosk to fit one more', stay: 'Stay, and build an evening at home'},
     c: 'At the stop, a fee nobody mentioned. The money is short.', cc: {pay: 'Pay from what is free', loan: 'Ask for a clear loan', change: 'Change the plan before promising more'},
     z: 'Back home, at the kiosk window. What comes back with you?', zz: {buy: 'Buy something small from the road', return: 'Pay back part of the favour', story: 'Bring a story instead'},

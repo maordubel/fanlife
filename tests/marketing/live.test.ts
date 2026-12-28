@@ -51,6 +51,10 @@ describe('live slots (owner, 27.10.2026): real data or quiet', () => {
     expect(out.msg).toContain('2 arenas open today')
     expect(out.msg).not.toMatch(/\bodds\b|\bbet\b|\bwager/i)
     expect(composeOffsides(data(), now)).toHaveProperty('skip')
+    // the club's own name, and a link the funnel can count
+    const jlm = composeOffsides(data({offsides: [{...m('k', 14, 1), away: 'Hapoel Katamon'}]}), now)
+    expect('msg' in jlm && jlm.msg).toContain('v Hapoel Jerusalem')
+    expect('msg' in jlm && jlm.msg).toContain('https://fanlife.dubelteam.com/go/offsides?c=social')
   })
 })
 

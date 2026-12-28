@@ -46,7 +46,7 @@ const EN = {
   'story.offer.main': 'Chapter', 'story.offer.side': 'A small job', 'story.offer.standing': 'This week', 'story.offer.pick': 'How will you do it?', 'story.offer.wait': 'The next chapter is on matchday',
   // the story in the hood: the HUD, the talks, the cards
   'story.next': 'Next: {title}', 'story.next.talk': 'Talk to {who}', 'story.next.life': '{who} is looking for you', 'story.next.kicker': '{stage} · Age {n} · {day}', 'story.active.kicker': '{title} · {n} of {m}',
-  'story.talk.menu': '“Got a minute? There’s something.”', 'story.talk.later': 'Not now.', 'story.talk.carry-on': 'On it.', 'story.talk.drop': 'Leave it for now.', 'story.talk.later.line': '“Whenever you’re ready. I’m not going anywhere.”',
+  'story.talk.menu': '“Got a minute? There’s something.”', 'story.talk.later': 'Not now.', 'story.talk.carry-on': 'On it.', 'story.talk.drop': 'Leave it for now.', 'story.talk.later.line': '“Whenever you’re ready. I’m not going anywhere.”', 'story.talk.sent': '“Somebody was asking for you. Wait here.”',
   'story.end-day.line': '“Get some sleep. Every night brings matchday closer.”',
   'story.idle.dad': '“Have a wander. When it’s time I’ll call you. Don’t make me call twice.”', 'story.idle.mate': '“Same corner as always. So? You coming or not?”', 'story.idle.kiosk': '“Papers, sweets, batteries. Don’t stand about at my counter all day.”', 'story.idle.neighbour': '“Eat something first, you’re all elbows. I’m on the balcony if you want me.”',
   'story.chapter': 'Chapter {n}', 'story.begin': 'It starts here.', 'story.later.1': 'A year later.', 'story.later.n': '{k} years later.',

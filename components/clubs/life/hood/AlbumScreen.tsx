@@ -13,6 +13,7 @@ import {sfx} from '@/lib/life/hood/sfx'
 import {siteAlbum} from '@/lib/life/hood/cloud'
 import css from './hood.module.css'
 import {Icon} from './Icons'
+import {isScarce} from '@/lib/life/hood/packets'
 import {finishes, pageOfCard, stuckOn, type AlbumPage} from '@/lib/life/hood/album'
 import type {StickerWing} from '@/lib/life/hood/things'
 import {LifeSticker} from './LifeSticker'
@@ -28,7 +29,7 @@ const SPREAD = 9
 
 type W = (k: string, v?: Record<string, string>) => string
 
-export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false, onStick, onClose, onTab}: {w: W; onTab: (to: KitTab) => void; pages: AlbumPage[]; /** THE ALBUM's wing: a pasted sticker wears its face */ wing?: StickerWing; crest: string | null; /** found and not stuck in yet, the oldest first (album.ts → handOf) */ hand: readonly string[]; reduced?: boolean; /** where a sticker is to be had this week, a line each */ where: string[]; /** this one is in the album now */ onStick: (id: string) => void; onClose: () => void}) {
+export function AlbumScreen({w, pages, wing, crest, hand, where, onKiosk, reduced = false, onStick, onClose, onTab}: {w: W; onTab: (to: KitTab) => void; /** envelopes wait at the kiosk: the way there, on the street's own arrow */ onKiosk?: () => void; pages: AlbumPage[]; /** THE ALBUM's wing: a pasted sticker wears its face */ wing?: StickerWing; crest: string | null; /** found and not stuck in yet, the oldest first (album.ts → handOf) */ hand: readonly string[]; reduced?: boolean; /** where a sticker is to be had this week, a line each */ where: string[]; /** this one is in the album now */ onStick: (id: string) => void; onClose: () => void}) {
   useHoldLane()
   const nowIx = Math.max(0, pages.findIndex(p => p.now))
   // it opens where the next sticker in his hand belongs, else on the season he is living
@@ -106,6 +107,7 @@ export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false
                     {waits ? <span className={sc.albShade} aria-hidden="true"><LifeSticker card={s.card} wing={wing} /></span> : <svg className={sc.albGhost} viewBox="0 0 40 48" aria-hidden="true"><circle cx="20" cy="15" r="8" /><path d="M5 46c1-12 7-18 15-18s14 6 15 18z" /></svg>}
                     {/* as in a printed album: the frame already carries the man's name */}
                     {!waits && <small dir="auto">{manShown(s.card.name)}</small>}
+                    {!waits && isScarce(s.card.id) && <i className={sc.albRare} role="img" aria-label={w('hood.pack.scarce')} />}
                   </>
                 )}
               </li>
@@ -124,6 +126,7 @@ export function AlbumScreen({w, pages, wing, crest, hand, where, reduced = false
           <aside className={sc.albWhere}>
             <p className={css.lgKicker}>{w('hood.album.where')}</p>
             <ul>{where.map(l => <li key={l}>{l}</li>)}</ul>
+            {onKiosk && <button type="button" className={sc.albWay + ' min-h-tap'} onClick={onKiosk} data-life="hood-album-kiosk">{w('hood.pack.way')}</button>}
             <p className={sc.albSite}>{w('hood.album.site')}</p>
           </aside>
         )}

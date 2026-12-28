@@ -5270,7 +5270,7 @@
 
 3. **Rest, and do one small thing** `rest`
    1. Go to Home (on Shalom Aleichem) — objective: “Back to the front door”
-      - **Mini-game opens here:** “The call” (`phone-call`) — Ring before the coat goes on. How: Tap the digits on the wheel in the order shown. Follow the paper strip. Tap the numbered holes, or turn the dial clockwise to the stop. A wrong digit resets the number. Scene: A wall phone with a dial beside a calendar.
+      - **Mini-game opens here:** “The radio” (`radio-dial`) — Find the station and hold it. How: Slide the dial. Hold the aerial when the signal rises. Drag slowly across the frequency strip. Fine-tune with − and +. Raise the aerial until the crowd sounds clear and keep it steady. Scene: A kitchen radio with an aerial and a dial.
    - **What this way changes:** the life remembers `script:F24:day` = rest
 
 **The turn (told as it happens, after his first step)**
@@ -12412,6 +12412,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.walk-slower`: “Slower. They can’t keep up”
 - `story.act.cue.walk-stop`: “Red. No drum”
 - `story.act.cue.walk-tap`: “Tap: they walk”
+- `story.act.cue.wind-slide`: “Slide toward Dad”
+- `story.act.cue.wind-stop`: “Rest your finger to stop”
 - `story.act.cue.zine-again`: “Tap the same line again to cut”
 - `story.act.cue.zine-cut`: “Cut [n] · keep the source”
 - `story.act.derby-eve.cut.1`: “They are all asleep”
@@ -12473,6 +12475,15 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.head.table.3.0`: “Frame it!”
 - `story.act.head.table.3.1`: “Eagle eye”
 - `story.act.leave`: “Leave”
+- `story.act.longer-than-you.cut.1`: “The whole street, one way”
+- `story.act.longer-than-you.cut.2`: “Longer than you are”
+- `story.act.longer-than-you.detail`: “Dad holds one end. Slide toward him and you turn, and the scarf goes round you. Come in slowly at the end of it: too fast, and it slips out of his hand.”
+- `story.act.longer-than-you.story.clean`: “Twice round, and it stayed on you.”
+- `story.act.longer-than-you.story.dad`: “He held one end and turned you by the shoulder, twice round.”
+- `story.act.longer-than-you.story.giddy`: “You spun yourself out of it, and he wound you back in, laughing.”
+- `story.act.longer-than-you.title`: “Longer than you”
+- `story.act.longer-than-you.touch`: “Slide toward Dad and spin into the scarf. Rest your finger to stop.”
+- `story.act.longer-than-you.verb`: “Spin”
 - `story.act.march-walk.cut.1`: “One drum”
 - `story.act.march-walk.cut.2`: “One street”
 - `story.act.march-walk.cut.2.dad`: “Everybody is so tall”
@@ -12784,6 +12795,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.moves.nobody`: “Nobody there”
 - `story.act3d.call.moves.saved`: “Saved”
 - `story.act3d.call.moves.slow`: “Too slow”
+- `story.act3d.call.moves.two.0-1`: “Us 0 · 1 them”
+- `story.act3d.call.moves.two.0-2`: “Us 0 · 2 them”
+- `story.act3d.call.moves.two.1-0`: “Us 1 · 0 them”
+- `story.act3d.call.moves.two.1-1`: “Us 1 · 1 them”
+- `story.act3d.call.moves.two.1-2`: “Us 1 · 2 them”
+- `story.act3d.call.moves.two.2-0`: “Us 2 · 0 them”
+- `story.act3d.call.moves.two.2-1`: “Us 2 · 1 them”
 - `story.act3d.call.moves.wide`: “Wide”
 - `story.act3d.call.nearest`: “So near”
 - `story.act3d.call.nicked`: “Got it”
@@ -12912,6 +12930,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.wall`: “Into the wall”
 - `story.act3d.call.whole`: “All of it”
 - `story.act3d.call.wind`: “Wind”
+- `story.act3d.call.wind.1`: “Once!”
+- `story.act3d.call.wind.2`: “Twice!”
+- `story.act3d.call.wind.loose`: “Whoa!”
 - `story.act3d.call.with`: “Together!”
 - `story.act3d.call.woke`: “Shhh!”
 - `story.act3d.call.wrongdoor`: “Wrong door”
@@ -12996,6 +13017,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.convoy-ride.market`: “Remember the way he told you”
 - `story.act3d.do.derby-eve`: “Wake the hotel, and be gone”
 - `story.act3d.do.gate-flare`: “Get one flare past the gate”
+- `story.act3d.do.longer-than-you`: “Spin into Dad’s scarf”
 - `story.act3d.do.march-walk`: “Bring the street to the gate”
 - `story.act3d.do.march-walk.dad`: “Clap with the drum”
 - `story.act3d.do.shelter-shift`: “Let the dog choose you”
@@ -13264,6 +13286,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.turn`: “Circle the bolt. Then carry, finger still down”
 - `story.act3d.how.up`: “Slide low to step, touch the pitch to point”
 - `story.act3d.how.wake`: “Let go at three. Then both thumbs”
+- `story.act3d.how.wind`: “Slide toward Dad: you turn. Rest your finger: you stop.”
 - `story.act3d.hush.ans.board.ball`: “Two hands. It’s older than both of us.”
 - `story.act3d.hush.ans.board.gap`: “Go! The noise is on me.”
 - `story.act3d.hush.ans.board.pal`: “Fifth. Fifth on the bench. Come when I’m first.”
@@ -13457,6 +13480,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.moves.say.again`: “Again. Look up first.”
 - `story.act3d.moves.say.back`: “Go!”
 - `story.act3d.moves.say.cut`: “Round him, not at him!”
+- `story.act3d.moves.say.dark`: “Getting dark. Next one wins it.”
 - `story.act3d.moves.say.done`: “You’re with me tomorrow.”
 - `story.act3d.moves.say.goal`: “I saw that before you did!”
 - `story.act3d.moves.say.hello`: “Give it and go. I’ll find you.”
@@ -13464,6 +13488,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.moves.say.next-time`: “Tomorrow. Same jackets.”
 - `story.act3d.moves.say.saved`: “He read you.”
 - `story.act3d.moves.say.three`: “All of them now. Quick feet.”
+- `story.act3d.moves.say.to-two`: “First to two. Lose it and they’re away.”
 - `story.act3d.moves.say.two`: “They’ve put another one back.”
 - `story.act3d.panes.ctl.left`: “Room to the left”
 - `story.act3d.panes.ctl.right`: “Room to the right”
@@ -13673,6 +13698,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.score.panes`: “you came”
 - `story.act3d.score.square`: “steps”
 - `story.act3d.score.throng`: “People passed”
+- `story.act3d.score.wind`: “of the scarf round you”
 - `story.act3d.sneak.ctl.go`: “Now”
 - `story.act3d.sneak.ctl.throw`: “Throw”
 - `story.act3d.sneak.ctl.walk`: “Walk”
@@ -13788,6 +13814,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.mark.goal`: “[n] of [of] stopped. One went in”
 - `story.act3d.stat.mosaic`: “[n]% of the cards were right”
 - `story.act3d.stat.moves`: “Goals: [n] of [of]”
+- `story.act3d.stat.moves.two`: “Us [n] · [of] them”
 - `story.act3d.stat.panes`: “You came [n] times out of [of]”
 - `story.act3d.stat.panes.one`: “You came once out of [of]”
 - `story.act3d.stat.paw`: “Scares: [of]. He came anyway”
@@ -13844,6 +13871,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.up.missed`: “Saw [n] of [of]. The big one was behind a head”
 - `story.act3d.stat.wake`: “[n] of [of] windows awake”
 - `story.act3d.stat.wake.caught`: “One minute too long”
+- `story.act3d.stat.wind.clean`: “Twice round in [n] seconds”
+- `story.act3d.stat.wind.slips`: “Times you spun out of it: [n]”
 - `story.act3d.swap.ctl.next`: “Next card”
 - `story.act3d.swap.ctl.offer`: “Offer this one”
 - `story.act3d.swap.goal.answer`: “Put it down”
@@ -13901,6 +13930,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.turn`: “A quarter turn”
 - `story.act3d.tap.up`: “Show it”
 - `story.act3d.tap.wake`: “Let the others do it”
+- `story.act3d.tap.wind`: “Dad turns you by the shoulder”
 - `story.act3d.throng.ctl.go`: “Through”
 - `story.act3d.throng.ctl.left`: “Left”
 - `story.act3d.throng.ctl.right`: “Right”
@@ -14074,6 +14104,21 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.wake.say.count`: “Three exactly. Not before.”
 - `story.act3d.wake.say.granny`: “Louder! My husband is deaf!”
 - `story.act3d.wake.say.head`: “Now count in your head.”
+- `story.act3d.wind.ctl.left`: “Turn left”
+- `story.act3d.wind.ctl.right`: “Turn right”
+- `story.act3d.wind.ctl.stop`: “Stop”
+- `story.act3d.wind.goal.done`: “It’s on!”
+- `story.act3d.wind.goal.wind`: “Twice round”
+- `story.act3d.wind.hint`: “Come in slowly at the end.”
+- `story.act3d.wind.say.long`: “It’s longer than me!”
+- `story.act3d.wind.say.loose`: “Whoa! You’re a spinning top!”
+- `story.act3d.wind.say.more`: “Go on, there’s more of it.”
+- `story.act3d.wind.say.on`: “Twice. Now it’s yours.”
+- `story.act3d.wind.say.once`: “That’s once. And again!”
+- `story.act3d.wind.say.other`: “This way. Toward me!”
+- `story.act3d.wind.say.slow`: “Slowly now, slowly…”
+- `story.act3d.wind.say.street`: “They’re coming out!”
+- `story.act3d.wind.say.turn`: “I’ve got this end. Now spin!”
 
 ### `story.active`
 
@@ -14264,6 +14309,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.leaflet-ledger.left`: “They go to whoever shouts first.”
 - `story.call.act.leaflet-ledger.no`: “Somebody else”
 - `story.call.act.leaflet-ledger.yes`: “Give me the pile”
+- `story.call.act.longer-than-you.ask`: “It’s yours now. Come here, I’ll hold this end.”
+- `story.call.act.longer-than-you.left`: “Dad hangs it back on the peg by the door, low enough for you to reach.”
+- `story.call.act.longer-than-you.no`: “I’m not cold”
+- `story.call.act.longer-than-you.yes`: “Spin me in”
 - `story.call.act.lost-child.ask`: “A small one’s lost his people. Will you help him?”
 - `story.call.act.lost-child.left`: “A steward takes him. You look back twice.”
 - `story.call.act.lost-child.no`: “Ask a steward”
@@ -14703,7 +14752,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.heist.stub.inside`: “Inside”
 - `story.heist.stub.radio`: “By the radio”
 - `story.heist.stub.witness`: “On shift”
-- `story.heist.table`: “The kitchen table. Dad pushes the paper over. Three questions.”
+- `story.heist.table`: ““Look. We’re in the paper.” It goes from hand to hand. “Three things first.””
 - `story.heist.table.again`: “Saturday. One thing first.”
 - `story.heist.table.as-it-stands`: “As it stands:”
 - `story.heist.table.close`: “Up from the table”
@@ -15088,6 +15137,297 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.map.next`: “The next mission starts here”
 - `story.map.side`: “A small job here”
+
+### `story.match`
+
+- `story.match.echo.dad-d1.a`: “I liked it”
+- `story.match.echo.dad-d1.b`: “Who forgot the salt?”
+- `story.match.echo.dad-d1.ra`: “Then you’re a wiser man than your father.”
+- `story.match.echo.dad-d1.rb`: “Ha. I have a list.”
+- `story.match.echo.dad-d1.say`: “A draw is soup without salt. You eat it. You complain.”
+- `story.match.echo.dad-d2.a`: “Which was the best one?”
+- `story.match.echo.dad-d2.b`: “And still you go”
+- `story.match.echo.dad-d2.ra`: “The one where you fell asleep on my shoulder.”
+- `story.match.echo.dad-d2.rb`: “Somebody has to keep your place.”
+- `story.match.echo.dad-d2.say`: “I’ve lived through more draws than birthdays.”
+- `story.match.echo.dad-h1.a`: “Every word”
+- `story.match.echo.dad-h1.b`: “I was asleep”
+- `story.match.echo.dad-h1.ra`: “Good ears. We’ll take them inside next time.”
+- `story.match.echo.dad-h1.rb`: “Nobody sleeps on a night like that. Not in this house.”
+- `story.match.echo.dad-h1.say`: “You heard it all, didn’t you? I saw the light under your door.”
+- `story.match.echo.dad-l1.a`: “And you?”
+- `story.match.echo.dad-l1.b`: “I’m not sad”
+- `story.match.echo.dad-l1.ra`: “Me? I’ve been breaking it for years.”
+- `story.match.echo.dad-l1.rb`: “No. Only your chin is.”
+- `story.match.echo.dad-l1.say`: “You’re allowed to be sad until supper. That’s the rule.”
+- `story.match.echo.dad-l2.a`: “When do we start?”
+- `story.match.echo.dad-l2.b`: “Can we be quiet a bit?”
+- `story.match.echo.dad-l2.ra`: “Now. Who do you play up front?”
+- `story.match.echo.dad-l2.rb`: “We can. That’s ours as well.”
+- `story.match.echo.dad-l2.say`: “My father walked home like that too. Then he’d start on the next one.”
+- `story.match.echo.dad-l3.a`: “Sorry”
+- `story.match.echo.dad-l3.b`: “They should have”
+- `story.match.echo.dad-l3.ra`: “Don’t be sorry. Fix the hinge.”
+- `story.match.echo.dad-l3.rb`: “Write to them. I did, once. No answer.”
+- `story.match.echo.dad-l3.say`: “You slammed the door. The team didn’t hear it.”
+- `story.match.echo.dad-l4.a`: “When does it?”
+- `story.match.echo.dad-l4.b`: “I’m glad it doesn’t”
+- `story.match.echo.dad-l4.ra`: “I’ll tell you when I get there.”
+- `story.match.echo.dad-l4.rb`: “So am I. Don’t tell your mother.”
+- `story.match.echo.dad-l4.say`: “At your age I also thought it would get easier.”
+- `story.match.echo.dad-w1.a`: “Tell it to me first”
+- `story.match.echo.dad-w1.b`: “Say I was there”
+- `story.match.echo.dad-w1.ra`: “Sit. So. You remember the noise just before?”
+- `story.match.echo.dad-w1.rb`: “You? You’re how the story starts.”
+- `story.match.echo.dad-w1.say`: “Nobody at work needs the paper today. I’ll tell it myself.”
+- `story.match.echo.dad-w2.a`: “Whisper it, then”
+- `story.match.echo.dad-w2.b`: “Sing it anyway”
+- `story.match.echo.dad-w2.ra`: “Best night of the month. Don’t tell her I said so.”
+- `story.match.echo.dad-w2.rb`: “Tomorrow. With honey.”
+- `story.match.echo.dad-w2.say`: “I’ve lost my voice. Your mother is enjoying it.”
+- `story.match.echo.dad-w3.a`: “Sing it your way”
+- `story.match.echo.dad-w3.b`: “We had a bus to catch”
+- `story.match.echo.dad-w3.ra`: “Not in the kitchen. …All right. Quietly.”
+- `story.match.echo.dad-w3.rb`: “Every great song has a bus to catch.”
+- `story.match.echo.dad-w3.say`: “In my day we sang that one slower. You’re always in a hurry.”
+- `story.match.echo.dad-w4.a`: “Who else would I call?”
+- `story.match.echo.dad-w4.b`: “You answered at once”
+- `story.match.echo.dad-w4.ra`: “Nobody. Keep it that way.”
+- `story.match.echo.dad-w4.rb`: “I was sitting on the phone.”
+- `story.match.echo.dad-w4.say`: “You still call me before anybody else.”
+- `story.match.echo.kiosk-d1.a`: “And you?”
+- `story.match.echo.kiosk-d1.b`: “Which half is right?”
+- `story.match.echo.kiosk-d1.ra`: “I sell to both.”
+- `story.match.echo.kiosk-d1.rb`: “Ask me when the season ends.”
+- `story.match.echo.kiosk-d1.say`: “Half my customers are angry. Half are relieved. It’s the same people.”
+- `story.match.echo.kiosk-l1.a`: “Does it help?”
+- `story.match.echo.kiosk-l1.b`: “I’d rather have won”
+- `story.match.echo.kiosk-l1.ra`: “Chew. It keeps the chin from shaking.”
+- `story.match.echo.kiosk-l1.rb`: “Me too. I’d save a fortune on gum.”
+- `story.match.echo.kiosk-l1.say`: “Take a gum. After a night like that it’s on the house.”
+- `story.match.echo.kiosk-l2.a`: “I already know”
+- `story.match.echo.kiosk-l2.b`: “Turn it back”
+- `story.match.echo.kiosk-l2.ra`: “I know you know. It’s for me.”
+- `story.match.echo.kiosk-l2.rb`: “Brave. All right. One minute.”
+- `story.match.echo.kiosk-l2.say`: “I turned the front page to the wall. For the children.”
+- `story.match.echo.kiosk-l3.a`: “Can I stand too?”
+- `story.match.echo.kiosk-l3.b`: “What did they say?”
+- `story.match.echo.kiosk-l3.ra`: “There’s always room for one more.”
+- `story.match.echo.kiosk-l3.rb`: “Nothing. It was a good conversation.”
+- `story.match.echo.kiosk-l3.say`: “A few men stood here this morning. Nobody bought anything. We just stood.”
+- `story.match.echo.kiosk-w1.a`: “Did you keep one?”
+- `story.match.echo.kiosk-w1.b`: “Read me the headline”
+- `story.match.echo.kiosk-w1.ra`: “Under the counter. For you, always.”
+- `story.match.echo.kiosk-w1.rb`: “It says what you know. Only smaller.”
+- `story.match.echo.kiosk-w1.say`: “The papers went early. When we lose, I still have papers at night.”
+- `story.match.echo.kiosk-w2.a`: “Even you”
+- `story.match.echo.kiosk-w2.b`: “Can it always be like this?”
+- `story.match.echo.kiosk-w2.ra`: “Don’t get used to it.”
+- `story.match.echo.kiosk-w2.rb`: “Ask the team. I only sell gum.”
+- `story.match.echo.kiosk-w2.say`: “Look at this street. Everybody is saying good morning.”
+- `story.match.echo.kiosk-w3.a`: “Two coffees, then”
+- `story.match.echo.kiosk-w3.b`: “Save it for a loss”
+- `story.match.echo.kiosk-w3.ra`: “One for you, one for your voice.”
+- `story.match.echo.kiosk-w3.rb`: “Smart. You’ll need it sooner than you think.”
+- `story.match.echo.kiosk-w3.say`: “Today I give credit. Tomorrow I’m a businessman again.”
+- `story.match.echo.kiosk-w4.a`: “One bag for me”
+- `story.match.echo.kiosk-w4.b`: “They’re happy”
+- `story.match.echo.kiosk-w4.ra`: “I kept you the sour ones.”
+- `story.match.echo.kiosk-w4.rb`: “Happy people don’t count the change.”
+- `story.match.echo.kiosk-w4.say`: “Look at them. Grown men, buying sweets before work.”
+- `story.match.echo.mate-d1.a`: “Good. We didn’t lose”
+- `story.match.echo.mate-d1.b`: “Bad. We didn’t win”
+- `story.match.echo.mate-d1.ra`: “Then why did he slam the fridge?”
+- `story.match.echo.mate-d1.rb`: “I knew it. I’m not eating either.”
+- `story.match.echo.mate-d1.say`: “Is a draw good or bad? My dad won’t say.”
+- `story.match.echo.mate-d2.a`: “A point is a point”
+- `story.match.echo.mate-d2.b`: “Move where?”
+- `story.match.echo.mate-d2.ra`: “I’m packing.”
+- `story.match.echo.mate-d2.rb`: “Nowhere. The ground is here.”
+- `story.match.echo.mate-d2.say`: “If one more person says a point is a point, I’m moving out.”
+- `story.match.echo.mate-h1.a`: “Shout louder”
+- `story.match.echo.mate-h1.b`: “Next time I’m coming”
+- `story.match.echo.mate-h1.ra`: “I can’t. I’m also the referee.”
+- `story.match.echo.mate-h1.rb`: “Next time you stand on my left. Promise.”
+- `story.match.echo.mate-h1.say`: “You weren’t there. I’ll show you. This is the gate. You’re the crowd.”
+- `story.match.echo.mate-l1.a`: “Tomorrow I’ll wear mine”
+- `story.match.echo.mate-l1.b`: “Who laughed?”
+- `story.match.echo.mate-l1.ra`: “The two of us. Then let them laugh.”
+- `story.match.echo.mate-l1.rb`: “Never mind who. Stand next to me.”
+- `story.match.echo.mate-l1.say`: “They laughed at me by the school gate. I kept it on.”
+- `story.match.echo.mate-l2.a`: “It wasn’t fair”
+- `story.match.echo.mate-l2.b`: “Next week”
+- `story.match.echo.mate-l2.ra`: “That’s what I told the wall. For an hour.”
+- `story.match.echo.mate-l2.rb`: “You say it like it’s a place we can go.”
+- `story.match.echo.mate-l2.say`: “Let’s not talk about it. All right, let’s talk about it.”
+- `story.match.echo.mate-l3.a`: “Walk with me”
+- `story.match.echo.mate-l3.b`: “One song”
+- `story.match.echo.mate-l3.ra`: “Round the block. Nobody talks.”
+- `story.match.echo.mate-l3.rb`: “One. The slow one.”
+- `story.match.echo.mate-l3.say`: “Don’t put music on. Not today.”
+- `story.match.echo.mate-l4.a`: “You said that last month”
+- `story.match.echo.mate-l4.b`: “See you at the gate”
+- `story.match.echo.mate-l4.ra`: “And last month I was right too.”
+- `story.match.echo.mate-l4.rb`: “Obviously. Same time.”
+- `story.match.echo.mate-l4.say`: “I’m finished with them. Did you hear me? Finished.”
+- `story.match.echo.mate-l5.a`: “Speak for yourself”
+- `story.match.echo.mate-l5.b`: “I hope we never stop”
+- `story.match.echo.mate-l5.ra`: “My knees spoke for both of us.”
+- `story.match.echo.mate-l5.rb`: “Then same place next time.”
+- `story.match.echo.mate-l5.say`: “We’re too old to feel like this about it.”
+- `story.match.echo.mate-w1.a`: “Do the goal again”
+- `story.match.echo.mate-w1.b`: “Did you see my dad jump?”
+- `story.match.echo.mate-w1.ra`: “You be the keeper. Mind the bins.”
+- `story.match.echo.mate-w1.rb`: “See it? He landed on my foot.”
+- `story.match.echo.mate-w1.say`: “My sister heard us from the balcony. She says we woke the baby.”
+- `story.match.echo.mate-w2.a`: “Same here”
+- `story.match.echo.mate-w2.b`: “Which end was it?”
+- `story.match.echo.mate-w2.ra`: “Then we’re both going to fail spelling.”
+- `story.match.echo.mate-w2.rb`: “Ours. In my head it’s always ours.”
+- `story.match.echo.mate-w2.say`: “I didn’t sleep. Every time I shut my eyes, it went in again.”
+- `story.match.echo.mate-w3.a`: “Never”
+- `story.match.echo.mate-w3.b`: “It smells”
+- `story.match.echo.mate-w3.ra`: “Not even for washing. Swear it.”
+- `story.match.echo.mate-w3.rb`: “That’s what winning smells like.”
+- `story.match.echo.mate-w3.say`: “New rule. You never change that scarf.”
+- `story.match.echo.mate-w4.a`: “Write him the song”
+- `story.match.echo.mate-w4.b`: “Point and shrug”
+- `story.match.echo.mate-w4.ra`: “He’s one of ours. He might even pass me.”
+- `story.match.echo.mate-w4.rb`: “That’s how I do maths anyway.”
+- `story.match.echo.mate-w4.say`: “My voice is gone and I have an oral exam.”
+- `story.match.echo.mate-w5.a`: “Show me”
+- `story.match.echo.mate-w5.b`: “You’re disgusting”
+- `story.match.echo.mate-w5.ra`: “Careful. It’s still warm.”
+- `story.match.echo.mate-w5.rb`: “Disgusting, and in great form.”
+- `story.match.echo.mate-w5.say`: “I kept the ticket in my shoe all night. I’m limping, and I’m happy.”
+- `story.match.echo.mate-w6.a`: “Come up. Coffee”
+- `story.match.echo.mate-w6.b`: “Your boss was there too”
+- `story.match.echo.mate-w6.ra`: “And you tell it. You tell it better.”
+- `story.match.echo.mate-w6.rb`: “In front of me. We have an agreement.”
+- `story.match.echo.mate-w6.say`: “I called in sick. I’m not sick. I’m just not finished with it.”
+- `story.match.echo.mum-d1.a`: “Make the happy one”
+- `story.match.echo.mum-d1.b`: “Ask Dad”
+- `story.match.echo.mum-d1.ra`: “Good. We’ll catch up with it by dessert.”
+- `story.match.echo.mum-d1.rb`: “I asked. He sighed at the spoon.”
+- `story.match.echo.mum-d1.say`: “Not happy, not sad. I don’t know what to cook.”
+- `story.match.echo.mum-l1.a`: “I’m not hungry”
+- `story.match.echo.mum-l1.b`: “Do you even care?”
+- `story.match.echo.mum-l1.ra`: “Then sit with me while I am.”
+- `story.match.echo.mum-l1.rb`: “I care who comes home. It’s always you two.”
+- `story.match.echo.mum-l1.say`: “You didn’t touch the plate. Was it that bad?”
+- `story.match.echo.mum-l2.a`: “Ask”
+- `story.match.echo.mum-l2.b`: “Thank you”
+- `story.match.echo.mum-l2.ra`: “Then sit. From the beginning.”
+- `story.match.echo.mum-l2.rb`: “There’s cake. Cake knows nothing about football.”
+- `story.match.echo.mum-l2.say`: “I put the plate on the table, and I’m not asking.”
+- `story.match.echo.mum-l3.a`: “The kitchen is here”
+- `story.match.echo.mum-l3.b`: “You never say you told me so”
+- `story.match.echo.mum-l3.ra`: “Then peel something.”
+- `story.match.echo.mum-l3.rb`: “I told you once. You were small. You cried.”
+- `story.match.echo.mum-l3.say`: “A grown man, and you still come here after a loss.”
+- `story.match.echo.mum-w1.a`: “Everybody was hugging”
+- `story.match.echo.mum-w1.b`: “It’s a lucky hat”
+- `story.match.echo.mum-w1.ra`: “And who is out there now without his hat?”
+- `story.match.echo.mum-w1.rb`: “Lucky hats get washed too.”
+- `story.match.echo.mum-w1.say`: “You came home in somebody else’s hat. Explain.”
+- `story.match.echo.mum-w2.a`: “How do you know?”
+- `story.match.echo.mum-w2.b`: “A grown man cried”
+- `story.match.echo.mum-w2.ra`: “I saw your shoes.”
+- `story.match.echo.mum-w2.rb`: “Good. That one came home a nicer man.”
+- `story.match.echo.mum-w2.say`: “Eat. You jumped more than the players did.”
+- `story.match.echo.mum-w3.a`: “Join in”
+- `story.match.echo.mum-w3.b`: “I’ll stop”
+- `story.match.echo.mum-w3.ra`: “I know the second verse better than you.”
+- `story.match.echo.mum-w3.rb`: “Don’t you dare. Only close the window.”
+- `story.match.echo.mum-w3.say`: “You sing in the shower. The whole building knows the words now.”
+- `story.match.echo.mum-w4.a`: “Then dance”
+- `story.match.echo.mum-w4.b`: “How do you know?”
+- `story.match.echo.mum-w4.ra`: “Mind the pot. …One turn.”
+- `story.match.echo.mum-w4.rb`: “When you lose, you take one stair at a time.”
+- `story.match.echo.mum-w4.say`: “I hear it in your steps. Don’t tell me. I know.”
+- `story.match.echo.neighbour-d1.a`: “We were close”
+- `story.match.echo.neighbour-d1.b`: “Ask me next week”
+- `story.match.echo.neighbour-d1.ra`: “Close is a very long street.”
+- `story.match.echo.neighbour-d1.rb`: “Next week you’ll say it with your feet.”
+- `story.match.echo.neighbour-d1.say`: “Your face says nothing today. Not good, not bad.”
+- `story.match.echo.neighbour-l1.a`: “We lost”
+- `story.match.echo.neighbour-l1.b`: “Next time I’ll sing”
+- `story.match.echo.neighbour-l1.ra`: “I gathered. There’s soup by your door.”
+- `story.match.echo.neighbour-l1.rb`: “Sing when you lose. Then I’ll know you.”
+- `story.match.echo.neighbour-l1.say`: “No singing on the stairs last time. I don’t like it quiet.”
+- `story.match.echo.neighbour-l2.a`: “Did I cry a lot?”
+- `story.match.echo.neighbour-l2.b`: “Sorry about the stairs”
+- `story.match.echo.neighbour-l2.ra`: “Every other week. You had stamina.”
+- `story.match.echo.neighbour-l2.rb`: “They’ve been through worse seasons.”
+- `story.match.echo.neighbour-l2.say`: “You used to cry on these stairs. Now you only kick them.”
+- `story.match.echo.neighbour-l3.a`: “You always know”
+- `story.match.echo.neighbour-l3.b`: “I’m all right”
+- `story.match.echo.neighbour-l3.ra`: “The stairs tell me. You only confirm it.”
+- `story.match.echo.neighbour-l3.rb`: “You will be. You always were by Wednesday.”
+- `story.match.echo.neighbour-l3.say`: “You closed the front door softly. That’s how I know.”
+- `story.match.echo.neighbour-w1.a`: “Sorry”
+- `story.match.echo.neighbour-w1.b`: “We were singing”
+- `story.match.echo.neighbour-w1.ra`: “Sorry? I had the window open for it.”
+- `story.match.echo.neighbour-w1.rb`: “Ah, that was singing. Good to know.”
+- `story.match.echo.neighbour-w1.say`: “I heard you both on the stairs. Very late. Very loud.”
+- `story.match.echo.neighbour-w2.a`: “Did you hear us?”
+- `story.match.echo.neighbour-w2.b`: “Come with us next time”
+- `story.match.echo.neighbour-w2.ra`: “The street heard you. I understood you.”
+- `story.match.echo.neighbour-w2.rb`: “With these knees? Carry me and we’ll see.”
+- `story.match.echo.neighbour-w2.say`: “On match nights I still leave the window open.”
+- `story.match.half.dad-1.a`: “We’ll win”
+- `story.match.half.dad-1.b`: “I can’t look”
+- `story.match.half.dad-1.ra`: “Good. Mine says sandwich.”
+- `story.match.half.dad-1.rb`: “Look through my sleeve. It works.”
+- `story.match.half.dad-1.say`: “So? What does your stomach say?”
+- `story.match.half.dad-2.a`: “They can do it”
+- `story.match.half.dad-2.b`: “My knees are shaking”
+- `story.match.half.dad-2.ra`: “Tell them. From here they hear you.”
+- `story.match.half.dad-2.rb`: “Good. Then you’re really here.”
+- `story.match.half.dad-2.say`: “Half the work is done. Now the hard half.”
+- `story.match.half.dad-3.a`: “I’m saving them for the goal”
+- `story.match.half.dad-3.b`: “I can’t swallow”
+- `story.match.half.dad-3.ra`: “Now you talk like one of us.”
+- `story.match.half.dad-3.rb`: “Me neither. Don’t tell your mother.”
+- `story.match.half.dad-3.say`: “Eat your seeds. Nobody believes on an empty hand.”
+- `story.match.half.dad-4.a`: “And what does it say?”
+- `story.match.half.dad-4.b`: “Don’t look at it”
+- `story.match.half.dad-4.ra`: “That you believe. Poor boy.”
+- `story.match.half.dad-4.rb`: “Too late. Now we’re both worried.”
+- `story.match.half.dad-4.say`: “You used to ask me who’s winning. Now I look at your face.”
+- `story.match.half.dad-5.a`: “Today I’d lift you”
+- `story.match.half.dad-5.b`: “Don’t show me the clock”
+- `story.match.half.dad-5.ra`: “Try. We’ll both end up in the front row.”
+- `story.match.half.dad-5.rb`: “Good. I stopped looking long ago.”
+- `story.match.half.dad-5.say`: “Remember when I had to lift you to see the clock?”
+- `story.match.half.mate-1.a`: “I’m not moving”
+- `story.match.half.mate-1.b`: “I need the toilet”
+- `story.match.half.mate-1.ra`: “Not a centimetre. Not even for the toilet.”
+- `story.match.half.mate-1.rb`: “Hold it. For all of us.”
+- `story.match.half.mate-1.say`: “Change places now, and I’ll never forgive you.”
+- `story.match.half.mate-2.a`: “Hand down. We’ll do it”
+- `story.match.half.mate-2.b`: “Take mine”
+- `story.match.half.mate-2.ra`: “Say it again. Slower.”
+- `story.match.half.mate-2.rb`: “Yours are worse than mine.”
+- `story.match.half.mate-2.say`: “This finger is finished. Which one do I bite next?”
+- `story.match.half.mate-3.a`: “I only thought it”
+- `story.match.half.mate-3.b`: “I’m not saying anything”
+- `story.match.half.mate-3.ra`: “You thought it very loudly.”
+- `story.match.half.mate-3.rb`: “Perfect. Keep not saying it.”
+- `story.match.half.mate-3.say`: “Don’t say it. If you say it, it won’t happen.”
+- `story.match.half.mate-4.a`: “It’ll hold”
+- `story.match.half.mate-4.b`: “So is mine”
+- `story.match.half.mate-4.ra`: “It has to. I’ve already paid for the seat.”
+- `story.match.half.mate-4.rb`: “Then between us we have one good one.”
+- `story.match.half.mate-4.say`: “My heart is too old for this. I said so last season.”
+- `story.match.half.neighbour-1.a`: “And did you?”
+- `story.match.half.neighbour-1.b`: “I heard you shouting”
+- `story.match.half.neighbour-1.ra`: “There’s no air here. There’s only us.”
+- `story.match.half.neighbour-1.rb`: “That wasn’t me. That was the row.”
+- `story.match.half.neighbour-1.say`: “I told everybody I came for the air.”
+- `story.match.vow.scarf`: “The scarf is on, unwashed. As sworn.”
+- `story.match.vow.sing`: “You said you would sing this time. Whatever happens.”
+- `story.match.vow.step`: “The same step as last time. As promised.”
 
 ### `story.md`
 
@@ -15539,6 +15879,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.talk.later.line`: “Whenever you’re ready. I’m not going anywhere.”
 - `story.talk.menu`: “Got a minute? There’s something.”
 - `story.talk.other`: “Something else?”
+- `story.talk.sent`: “Somebody was asking for you. Wait here.”
 
 ### `story.theme`
 

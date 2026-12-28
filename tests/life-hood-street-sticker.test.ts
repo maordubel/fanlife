@@ -5,8 +5,8 @@ import albumClubs from '@/content/generated/album-clubs.json'
 import {loadClub} from '@/lib/clubs/resolver'
 import {lifeThings} from '@/lib/clubs/life/things'
 import {pressMark, stickerCode, type Pressed} from '@/lib/album/view'
-import {afterFind, isDouble, streetFaces} from '@/lib/life/hood/album'
-import {cardFound, cardsHeld, type HoodThings} from '@/lib/life/hood/things'
+import {afterLoose, looseCard, looseOut} from '@/lib/life/hood/packets'
+import {type HoodThings} from '@/lib/life/hood/things'
 import {faceLayout, FACE_H, FACE_W} from '@/lib/life/rush-render/look/stickerFace'
 
 /** look round §2: a street sticker is THE ALBUM's sticker — the same id, the same face, the same code, the same wing */
@@ -30,16 +30,15 @@ describe('LIFE · the street sticker is THE ALBUM\'s sticker', () => {
       expect(typeof c.era).toBe('string')
     }
   })
-  it('deals the street\'s faces in the order the pickup awards them, doubles included', () => {
-    let have: string[] = [], flags: Record<string, string | number | boolean> = {}
-    const year = 1990, faces = streetFaces(things, year, have, flags, 8)
-    expect(faces.length).toBe(8)
-    for (const f of faces) {
-      // what the pickup in HoodHost does, step by step
-      const card = cardFound(things, year, have), held = cardsHeld(things, have)
-      const dbl = (card || held.length) && isDouble({have: held.length, finds: Number(flags['album:finds'] ?? 0), left: card ? 1 : 0})
-      if (dbl) { expect(have).toContain(f.id) } else { expect(f.id).toBe(card!.id); have = [...have, card!.id] }
-      flags = afterFind(flags, !!dbl)
+  it('the loose one of the week is one man of his season, the same until he picks it up, new for the first three', () => {
+    let have: string[] = [], flags: Record<string, string | number | boolean> = {'album:seed': 'a'}
+    for (let week = 1; week <= 8; week++) {
+      const life = {things, born: 1980, age: 10, week, have, flags}, hit = looseCard(life)!
+      expect(looseOut(flags, week)).toBe(true); expect(looseCard(life)).toEqual(hit)
+      expect(hit.card.from).toBeLessThanOrEqual(1990); expect(hit.card.to).toBeGreaterThanOrEqual(1990)
+      expect(hit.double).toBe(have.includes(hit.card.id)); if (week <= 3) expect(hit.double).toBe(false)
+      if (!hit.double) have = [...have, hit.card.id]
+      flags = afterLoose(flags, week); expect(looseOut(flags, week)).toBe(false)
     }
   })
   it('prints the drawn frame in the album\'s proportions (5:7, the plate under the window, the foot at the bottom)', () => {

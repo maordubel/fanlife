@@ -1,0 +1,6416 @@
+{
+ "prints": [
+  {
+   "id": "hapoel-tel-aviv:14@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Gili Landau",
+   "slot": 14,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/14.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1974,
+    "to": 1990
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/14-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:14@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Gili Landau",
+   "slot": 14,
+   "from": 1990,
+   "to": 1990,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/14.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1974,
+    "to": 1990
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "file": "/album/decades/hapoel-tel-aviv/14-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:15@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Kobi Hadadi",
+   "slot": 15,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/15.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1967,
+    "to": 1997
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/15-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:15@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Kobi Hadadi",
+   "slot": 15,
+   "from": 1990,
+   "to": 1997,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/15.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1967,
+    "to": 1997
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/15-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:17@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Moshe Sinai",
+   "slot": 17,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/17.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1979,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/17-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:17@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Moshe Sinai",
+   "slot": 17,
+   "from": 1990,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/17.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1979,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/17-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:18@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Arie Alter",
+   "slot": 18,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/18.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1985,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "file": "/album/decades/hapoel-tel-aviv/18-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:18@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Arie Alter",
+   "slot": 18,
+   "from": 1990,
+   "to": 1994,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/18.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1985,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1992-93-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/18-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:19@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Eyal Abramov",
+   "slot": 19,
+   "from": 1988,
+   "to": 1989,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/19.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1988,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/19-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:19@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Eyal Abramov",
+   "slot": 19,
+   "from": 1990,
+   "to": 1994,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/19.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1988,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1992-93-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/19-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:20@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Yossi Abukasis",
+   "slot": 20,
+   "from": 1987,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/20.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+    "from": 1987,
+    "to": 2007
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/20-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:20@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Yossi Abukasis",
+   "slot": 20,
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/20.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+    "from": 1987,
+    "to": 2007
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg",
+   "file": "/album/decades/hapoel-tel-aviv/20-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:20@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Yossi Abukasis",
+   "slot": 20,
+   "from": 2000,
+   "to": 2007,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/20.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+    "from": 1987,
+    "to": 2007
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg",
+   "file": "/album/decades/hapoel-tel-aviv/20-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:21@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Shavit Elimelech",
+   "slot": 21,
+   "from": 1996,
+   "to": 1999,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/21.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1996,
+    "to": 2007
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/21-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:21@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Shavit Elimelech",
+   "slot": 21,
+   "from": 2000,
+   "to": 2007,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/21.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1996,
+    "to": 2007
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg",
+   "file": "/album/decades/hapoel-tel-aviv/21-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:22@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Kfir Udi",
+   "slot": 22,
+   "from": 1996,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/22.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1996,
+    "to": 2007
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/22-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:22@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Kfir Udi",
+   "slot": 22,
+   "from": 2000,
+   "to": 2007,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/22.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1996,
+    "to": 2007
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg",
+   "file": "/album/decades/hapoel-tel-aviv/22-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:23@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Nir Rahamin",
+   "slot": 23,
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/23.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg",
+    "from": 1998,
+    "to": 2006
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/23-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:23@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Nir Rahamin",
+   "slot": 23,
+   "from": 2000,
+   "to": 2006,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/23.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg",
+    "from": 1998,
+    "to": 2006
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg",
+   "file": "/album/decades/hapoel-tel-aviv/23-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:24@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Salim Toama",
+   "slot": 24,
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/24.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 1998,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/24-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:24@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Salim Toama",
+   "slot": 24,
+   "from": 2000,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/24.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 1998,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg",
+   "file": "/album/decades/hapoel-tel-aviv/24-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:24@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Salim Toama",
+   "slot": 24,
+   "from": 2010,
+   "to": 2014,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/24.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 1998,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg",
+   "file": "/album/decades/hapoel-tel-aviv/24-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:25@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Galil Ben Sha'anan",
+   "slot": 25,
+   "from": 2002,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/25.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 2002,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-03.svg",
+   "file": "/album/decades/hapoel-tel-aviv/25-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:25@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Galil Ben Sha'anan",
+   "slot": 25,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/25.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 2002,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/25-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:26@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Eran Zahavi",
+   "slot": 26,
+   "from": 2006,
+   "to": 2009,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/26.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+    "from": 2006,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg",
+   "file": "/album/decades/hapoel-tel-aviv/26-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:26@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Eran Zahavi",
+   "slot": 26,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "MF",
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/26.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+    "from": 2006,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/26-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:27@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Vincent Enyeama",
+   "slot": 27,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/27.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2007,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+   "file": "/album/decades/hapoel-tel-aviv/27-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:27@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Vincent Enyeama",
+   "slot": 27,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/27.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2007,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/27-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:28@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Boris Kleyman",
+   "slot": 28,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/28.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-08.svg",
+    "from": 2009,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/28-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:28@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Boris Kleyman",
+   "slot": 28,
+   "from": 2010,
+   "to": 2014,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/28.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-08.svg",
+    "from": 2009,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg",
+   "file": "/album/decades/hapoel-tel-aviv/28-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:29@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Arik Yanko",
+   "slot": 29,
+   "from": 2008,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/29.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg",
+    "from": 2008,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+   "file": "/album/decades/hapoel-tel-aviv/29-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:29@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Arik Yanko",
+   "slot": 29,
+   "from": 2010,
+   "to": 2019,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/29.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg",
+    "from": 2008,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg",
+   "file": "/album/decades/hapoel-tel-aviv/29-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:29@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Arik Yanko",
+   "slot": 29,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/29.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg",
+    "from": 2008,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/29-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:30@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Ben Sahar",
+   "slot": 30,
+   "from": 2005,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/30.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg",
+    "from": 2005,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg",
+   "file": "/album/decades/hapoel-tel-aviv/30-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:30@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Ben Sahar",
+   "slot": 30,
+   "from": 2010,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/30.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg",
+    "from": 2005,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg",
+   "file": "/album/decades/hapoel-tel-aviv/30-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:30@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Ben Sahar",
+   "slot": 30,
+   "from": 2020,
+   "to": 2025,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/30.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg",
+    "from": 2005,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/30-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:32@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Anas Mahamid",
+   "slot": 32,
+   "from": 2015,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/32.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2015,
+    "to": 2027
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "file": "/album/decades/hapoel-tel-aviv/32-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:32@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Anas Mahamid",
+   "slot": 32,
+   "from": 2020,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/32.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2015,
+    "to": 2027
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg",
+   "file": "/album/decades/hapoel-tel-aviv/32-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:33@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Omri Altman",
+   "slot": 33,
+   "from": 2015,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/33.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2015,
+    "to": 2027
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "file": "/album/decades/hapoel-tel-aviv/33-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:33@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Omri Altman",
+   "slot": 33,
+   "from": 2020,
+   "to": 2027,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/33.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2015,
+    "to": 2027
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg",
+   "file": "/album/decades/hapoel-tel-aviv/33-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:34@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Rubi Levkovich",
+   "slot": 34,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/34.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2018,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+   "file": "/album/decades/hapoel-tel-aviv/34-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:34@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Rubi Levkovich",
+   "slot": 34,
+   "from": 2020,
+   "to": 2025,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/34.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2018,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/34-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:35@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Roy Baranes",
+   "slot": 35,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/35.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2019,
+    "to": 2024
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+   "file": "/album/decades/hapoel-tel-aviv/35-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:35@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Roy Baranes",
+   "slot": 35,
+   "from": 2020,
+   "to": 2024,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/35.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2019,
+    "to": 2024
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/35-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:36@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Ido Sharon",
+   "slot": 36,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/36.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+    "from": 2019,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/36-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:36@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Ido Sharon",
+   "slot": 36,
+   "from": 2020,
+   "to": 2025,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/hapoel-tel-aviv/36.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+    "from": 2019,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/36-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_e095627750@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Eyal Achuan",
+   "slot": 250,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_e095627750.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1961,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_e095627750-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_e095627750@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Eyal Achuan",
+   "slot": 250,
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_e095627750.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1961,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_e095627750-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_e095627750@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Eyal Achuan",
+   "slot": 250,
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_e095627750.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1961,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_e095627750-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_c324982118@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Yaakov Ekhoiz",
+   "slot": 105,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_005edac39a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1974,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_005edac39a-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_c324982118@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Yaakov Ekhoiz",
+   "slot": 105,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_005edac39a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24631.svg",
+    "from": 1974,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_005edac39a-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_29ba0c2a95@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Eli Cohen",
+   "slot": 107,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_b43985bad2.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1979,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_b43985bad2-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_29ba0c2a95@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Eli Cohen",
+   "slot": 107,
+   "from": 1990,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_b43985bad2.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1979,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_b43985bad2-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_1033757525@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Kobi Segal",
+   "slot": 182,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_5b2a358f38.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg",
+    "from": 1980,
+    "to": 1991
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1984-85-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_5b2a358f38-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_1033757525@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Kobi Segal",
+   "slot": 182,
+   "from": 1990,
+   "to": 1991,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_5b2a358f38.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg",
+    "from": 1980,
+    "to": 1991
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_5b2a358f38-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_75ef40e9c5@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Maurice Jano",
+   "slot": 108,
+   "from": 1981,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_35b4912c11.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1981,
+    "to": 1991
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_35b4912c11-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_75ef40e9c5@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Maurice Jano",
+   "slot": 108,
+   "from": 1990,
+   "to": 1991,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_35b4912c11.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1981,
+    "to": 1991
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_35b4912c11-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d33d2b7eec@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Rafi Shmuel",
+   "slot": 183,
+   "from": 1982,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a586937ee8.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1982,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a586937ee8-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d33d2b7eec@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Rafi Shmuel",
+   "slot": 183,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a586937ee8.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1982,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a586937ee8-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_8cca01eddc@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Rami Arma",
+   "slot": 184,
+   "from": 1982,
+   "to": 1989,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_7e085ebe24.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1982,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1985-86-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_7e085ebe24-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_8cca01eddc@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Rami Arma",
+   "slot": 184,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_7e085ebe24.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1982,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_7e085ebe24-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_a8459249bd@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "David Hershlikovich",
+   "slot": 109,
+   "from": 1983,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_80935c0312.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1983,
+    "to": 1990
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_80935c0312-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_a8459249bd@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "David Hershlikovich",
+   "slot": 109,
+   "from": 1990,
+   "to": 1990,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_80935c0312.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+    "from": 1983,
+    "to": 1990
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_80935c0312-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d41b1a477b@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Yehuda Amar",
+   "slot": 185,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_14ff822058.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1985,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_14ff822058-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d41b1a477b@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Yehuda Amar",
+   "slot": 185,
+   "from": 1990,
+   "to": 1994,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_14ff822058.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1985,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1992-93-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_14ff822058-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d5858e71c4@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Tamir Linhart",
+   "slot": 200,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_3eadfe0fc2.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1985,
+    "to": 1995
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_3eadfe0fc2-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d5858e71c4@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Tamir Linhart",
+   "slot": 200,
+   "from": 1990,
+   "to": 1995,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_3eadfe0fc2.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1985,
+    "to": 1995
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1992-93-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_3eadfe0fc2-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_967d4b240c@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Ahmed Mussa",
+   "slot": 178,
+   "from": 1986,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2e63a1710d.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1986,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2e63a1710d-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_967d4b240c@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Ahmed Mussa",
+   "slot": 178,
+   "from": 1990,
+   "to": 1993,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2e63a1710d.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+    "from": 1986,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2e63a1710d-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_af404e42dc@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Elior Barnes",
+   "slot": 179,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_d4413c4ee5.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+    "from": 1985,
+    "to": 1991
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_d4413c4ee5-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_af404e42dc@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Elior Barnes",
+   "slot": 179,
+   "from": 1990,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_d4413c4ee5.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+    "from": 1985,
+    "to": 1991
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_d4413c4ee5-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_cd5e023a2e@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Ilan Shukron",
+   "slot": 181,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2ade8b62d5.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+    "from": 1985,
+    "to": 1990
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24628.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2ade8b62d5-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_cd5e023a2e@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Ilan Shukron",
+   "slot": 181,
+   "from": 1990,
+   "to": 1990,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2ade8b62d5.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+    "from": 1985,
+    "to": 1990
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2ade8b62d5-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3acb6dedd8@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "G. Herslikovich",
+   "slot": 180,
+   "from": 1987,
+   "to": 1989,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_9492bca5d4.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1987,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_9492bca5d4-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3acb6dedd8@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "G. Herslikovich",
+   "slot": 180,
+   "from": 1990,
+   "to": 1994,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_9492bca5d4.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1987,
+    "to": 1994
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1992-93-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_9492bca5d4-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_cd9d148325@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Yuval Pilus",
+   "slot": 111,
+   "from": 1989,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a8c7365551.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1989,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a8c7365551-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_cd9d148325@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Yuval Pilus",
+   "slot": 111,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a8c7365551.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1989,
+    "to": 1992
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a8c7365551-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_96d00d5348@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Felix Halfon",
+   "slot": 110,
+   "from": 1988,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_0942ce78c9.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg",
+    "from": 1988,
+    "to": 1999
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1988-89-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_0942ce78c9-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_96d00d5348@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Felix Halfon",
+   "slot": 110,
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_0942ce78c9.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1993-94-home.svg",
+    "from": 1988,
+    "to": 1999
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24625.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_0942ce78c9-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_9499858769@1980",
+   "club": "hapoel-tel-aviv",
+   "decade": 1980,
+   "name": "Israel Maya",
+   "slot": 316,
+   "from": 1989,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_9499858769.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1989,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70782.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_9499858769-1980.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_9499858769@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Israel Maya",
+   "slot": 316,
+   "from": 1990,
+   "to": 1993,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_9499858769.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+    "from": 1989,
+    "to": 1993
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-70780.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_9499858769-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_7c9ce04140@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Eyal Ben Ami",
+   "slot": 115,
+   "from": 1993,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_9d066b27d0.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+    "from": 1993,
+    "to": 2004
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231946.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_9d066b27d0-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_7c9ce04140@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Eyal Ben Ami",
+   "slot": 115,
+   "from": 2000,
+   "to": 2004,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_9d066b27d0.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+    "from": 1993,
+    "to": 2004
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_9d066b27d0-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_4d1f536de0@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Sharon Mimer",
+   "slot": 118,
+   "from": 1994,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_32a9e099cc.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg",
+    "from": 1994,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231946.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_32a9e099cc-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_4d1f536de0@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Sharon Mimer",
+   "slot": 118,
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_32a9e099cc.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24624.svg",
+    "from": 1994,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_32a9e099cc-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b5d64bece3@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Shalom Tikva",
+   "slot": 119,
+   "from": 1995,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_11fab2be23.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+    "from": 1995,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_11fab2be23-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b5d64bece3@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Shalom Tikva",
+   "slot": 119,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_11fab2be23.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+    "from": 1995,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_11fab2be23-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_7664d34669@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Shimon Gershon",
+   "slot": 121,
+   "from": 1996,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_0248ffd258.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1996,
+    "to": 2006
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1997-98-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_0248ffd258-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_7664d34669@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Shimon Gershon",
+   "slot": 121,
+   "from": 2000,
+   "to": 2006,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_0248ffd258.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1996,
+    "to": 2006
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_0248ffd258-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_aafc47b09f@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Sebastian Simurotić",
+   "slot": 126,
+   "from": 1997,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_101b01ac2b.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+    "from": 1997,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_101b01ac2b-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_aafc47b09f@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Sebastian Simurotić",
+   "slot": 126,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_101b01ac2b.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+    "from": 1997,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_101b01ac2b-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f519e72f4b@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Davor Rupnik",
+   "slot": 127,
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_3b92af940e.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+    "from": 1998,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_3b92af940e-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f519e72f4b@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Davor Rupnik",
+   "slot": 127,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_3b92af940e.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+    "from": 1998,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_3b92af940e-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_375eedf27f@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Israel Cohen",
+   "slot": 123,
+   "from": 1997,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_62fcf4c2d2.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+    "from": 1997,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_62fcf4c2d2-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_375eedf27f@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Israel Cohen",
+   "slot": 123,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_62fcf4c2d2.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+    "from": 1997,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_62fcf4c2d2-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_ed1610b21e@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Assi Domb",
+   "slot": 122,
+   "from": 1997,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_657b29a2e9.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1997,
+    "to": 2006
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_657b29a2e9-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_ed1610b21e@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Assi Domb",
+   "slot": 122,
+   "from": 2000,
+   "to": 2006,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_657b29a2e9.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1997,
+    "to": 2006
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-01.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_657b29a2e9-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3508fedb99@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Ronen Harazi",
+   "slot": 131,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_72352fe376.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+    "from": 1999,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_72352fe376-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3508fedb99@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Ronen Harazi",
+   "slot": 131,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_72352fe376.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+    "from": 1999,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_72352fe376-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f76834937e@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Pini Balili",
+   "slot": 125,
+   "from": 1997,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_63919f4d1e.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1997,
+    "to": 2003
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_63919f4d1e-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f76834937e@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Pini Balili",
+   "slot": 125,
+   "from": 2000,
+   "to": 2003,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_63919f4d1e.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1997,
+    "to": 2003
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_63919f4d1e-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_6c61f19a2c@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "István Pisont",
+   "slot": 130,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_cdfd364f4d.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1999,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_cdfd364f4d-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_6c61f19a2c@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "István Pisont",
+   "slot": 130,
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_cdfd364f4d.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1999,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_cdfd364f4d-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_34eb87490c@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Ilan Bakhar",
+   "slot": 129,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2c1f942cea.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1999,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2c1f942cea-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_34eb87490c@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Ilan Bakhar",
+   "slot": 129,
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2c1f942cea.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1999,
+    "to": 2002
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2c1f942cea-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3f6380cdd9@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Dean Računica",
+   "slot": 39,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a649128499.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+    "from": 1999,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a649128499-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3f6380cdd9@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Dean Računica",
+   "slot": 39,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a649128499.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+    "from": 1999,
+    "to": 2000
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a649128499-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_46676d770e@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Denis Onishenko",
+   "slot": 128,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_1163419b2c.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1999,
+    "to": 2003
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_1163419b2c-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_46676d770e@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Denis Onishenko",
+   "slot": 128,
+   "from": 2000,
+   "to": 2003,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_1163419b2c.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+    "from": 1999,
+    "to": 2003
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_1163419b2c-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3c34db1727@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Ygal Antebi",
+   "slot": 132,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_481a21ae7b.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 1999,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-1999-00-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_481a21ae7b-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3c34db1727@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Ygal Antebi",
+   "slot": 132,
+   "from": 2000,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_481a21ae7b.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 1999,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24613.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_481a21ae7b-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3c34db1727@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Ygal Antebi",
+   "slot": 132,
+   "from": 2010,
+   "to": 2014,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_481a21ae7b.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 1999,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_481a21ae7b-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b09152b9d6@1990",
+   "club": "hapoel-tel-aviv",
+   "decade": 1990,
+   "name": "Omri Afek",
+   "slot": 274,
+   "from": 1997,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_b09152b9d6.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1997,
+    "to": 2003
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24619.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_b09152b9d6-1990.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b09152b9d6@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Omri Afek",
+   "slot": 274,
+   "from": 2000,
+   "to": 2003,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_b09152b9d6.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24616.svg",
+    "from": 1997,
+    "to": 2003
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-231945.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_b09152b9d6-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3efab145df@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Shay Abutbul",
+   "slot": 42,
+   "from": 2002,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_ceb01c8750.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+    "from": 2002,
+    "to": 2015
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-03.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_ceb01c8750-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3efab145df@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Shay Abutbul",
+   "slot": 42,
+   "from": 2010,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_ceb01c8750.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+    "from": 2002,
+    "to": 2015
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_ceb01c8750-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_56a0e6382c@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Kfir Edri",
+   "slot": 276,
+   "from": 2003,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_56a0e6382c.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg",
+    "from": 2003,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_56a0e6382c-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_56a0e6382c@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Kfir Edri",
+   "slot": 276,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_56a0e6382c.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg",
+    "from": 2003,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_56a0e6382c-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_4ede2d4c2f@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Gil Vermouth",
+   "slot": 46,
+   "from": 2005,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_de02f2a93e.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2005,
+    "to": 2015
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_de02f2a93e-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_4ede2d4c2f@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Gil Vermouth",
+   "slot": 46,
+   "from": 2010,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_de02f2a93e.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2005,
+    "to": 2015
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_de02f2a93e-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f4d9404511@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Bibars Natcho",
+   "slot": 136,
+   "from": 2006,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2b46fc9a5d.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+    "from": 2006,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-24607.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2b46fc9a5d-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f4d9404511@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Bibars Natcho",
+   "slot": 136,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_2b46fc9a5d.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+    "from": 2006,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_2b46fc9a5d-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_6d9974711f@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Omri Kende",
+   "slot": 50,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_0af42cfc53.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_0af42cfc53-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_6d9974711f@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Omri Kende",
+   "slot": 50,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_0af42cfc53.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_0af42cfc53-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b10f839818@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Maharan Al-Lala",
+   "slot": 205,
+   "from": 2008,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a1ff645f07.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2008,
+    "to": 2012
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a1ff645f07-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b10f839818@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Maharan Al-Lala",
+   "slot": 205,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_a1ff645f07.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2008,
+    "to": 2012
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_a1ff645f07-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_dff7d98add@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Douglas da Silva",
+   "slot": 52,
+   "from": 2008,
+   "to": 2009,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_1b1cd54ba4.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2008,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_1b1cd54ba4-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_dff7d98add@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Douglas da Silva",
+   "slot": 52,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "DF",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_1b1cd54ba4.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2008,
+    "to": 2011
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_1b1cd54ba4-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_393f104107@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Samuel Yeboah",
+   "slot": 282,
+   "from": 2008,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_393f104107.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2008,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_393f104107-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_393f104107@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Samuel Yeboah",
+   "slot": 282,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_393f104107.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2008,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_393f104107-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3362416fff@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Idan Srur",
+   "slot": 283,
+   "from": 2002,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_3362416fff.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 2002,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-03.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_3362416fff-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3362416fff@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Idan Srur",
+   "slot": 283,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_3362416fff.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-04.svg",
+    "from": 2002,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_3362416fff-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_0b04f3bfc5@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Itay Shechter",
+   "slot": 56,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_8960058708.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-08.svg",
+    "from": 2009,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_8960058708-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_0b04f3bfc5@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Itay Shechter",
+   "slot": 56,
+   "from": 2010,
+   "to": 2014,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_8960058708.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-08.svg",
+    "from": 2009,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_8960058708-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b150788697@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Dedi Ben Dayan",
+   "slot": 55,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_49d51a1530.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2009,
+    "to": 2012
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_49d51a1530-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_b150788697@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Dedi Ben Dayan",
+   "slot": 55,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_49d51a1530.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2009,
+    "to": 2012
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_49d51a1530-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_71c1c818bd@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Nemanja Vučićević",
+   "slot": 57,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_10165454e5.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2009,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_10165454e5-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_71c1c818bd@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Nemanja Vučićević",
+   "slot": 57,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_10165454e5.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/kit-kit-2009-10-home.svg",
+    "from": 2009,
+    "to": 2010
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_10165454e5-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3bc697d2f3@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Ben Bitton",
+   "slot": 138,
+   "from": 2010,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_508e08ff0a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg",
+    "from": 2010,
+    "to": 2023
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-12.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_508e08ff0a-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_3bc697d2f3@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Ben Bitton",
+   "slot": 138,
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_508e08ff0a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg",
+    "from": 2010,
+    "to": 2023
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_508e08ff0a-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_22f2ce2f73@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Omer Damari",
+   "slot": 284,
+   "from": 2011,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_22f2ce2f73.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg",
+    "from": 2011,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_22f2ce2f73-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_22f2ce2f73@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Omer Damari",
+   "slot": 284,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_22f2ce2f73.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-14.svg",
+    "from": 2011,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_22f2ce2f73-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_9c70058156@2000",
+   "club": "hapoel-tel-aviv",
+   "decade": 2000,
+   "name": "Roei Gordana",
+   "slot": 287,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_9c70058156.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2007,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-06.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_9c70058156-2000.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_9c70058156@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Roei Gordana",
+   "slot": 287,
+   "from": 2010,
+   "to": 2014,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_9c70058156.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-20115.svg",
+    "from": 2007,
+    "to": 2014
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90663.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_9c70058156-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_dd86df8ba8@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Orel Dgani",
+   "slot": 289,
+   "from": 2013,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_dd86df8ba8.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg",
+    "from": 2013,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_dd86df8ba8-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_dd86df8ba8@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Orel Dgani",
+   "slot": 289,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_dd86df8ba8.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-15.svg",
+    "from": 2013,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_dd86df8ba8-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d73bf6d73e@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Moti Barshazky",
+   "slot": 141,
+   "from": 2016,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_aa45240e68.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-19.svg",
+    "from": 2016,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_aa45240e68-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d73bf6d73e@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Moti Barshazky",
+   "slot": 141,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_aa45240e68.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-19.svg",
+    "from": 2016,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_aa45240e68-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f3d90770ef@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Raz Shlomo",
+   "slot": 85,
+   "from": 2016,
+   "to": 2019,
+   "pos": [
+    "MF",
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_99f6a1c34a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-19.svg",
+    "from": 2016,
+    "to": 2021
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_99f6a1c34a-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_f3d90770ef@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Raz Shlomo",
+   "slot": 85,
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "MF",
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_99f6a1c34a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-19.svg",
+    "from": 2016,
+    "to": 2021
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_99f6a1c34a-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_582a5ea57b@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Shahar Hirsh",
+   "slot": 319,
+   "from": 2016,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_582a5ea57b.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+    "from": 2016,
+    "to": 2021
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_582a5ea57b-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_582a5ea57b@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Shahar Hirsh",
+   "slot": 319,
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_582a5ea57b.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+    "from": 2016,
+    "to": 2021
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_582a5ea57b-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_af212b67c4@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Ahmed Abed",
+   "slot": 292,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_af212b67c4.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+    "from": 2018,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_af212b67c4-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_af212b67c4@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Ahmed Abed",
+   "slot": 292,
+   "from": 2020,
+   "to": 2025,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_af212b67c4.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+    "from": 2018,
+    "to": 2025
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_af212b67c4-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_27b971c66a@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Roei Zikri",
+   "slot": 293,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_27b971c66a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+    "from": 2018,
+    "to": 2021
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_27b971c66a-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_27b971c66a@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Roei Zikri",
+   "slot": 293,
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_27b971c66a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+    "from": 2018,
+    "to": 2021
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_27b971c66a-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_5be41085a6@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Cláudemir Pereira",
+   "slot": 294,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_5be41085a6.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+    "from": 2018,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_5be41085a6-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_5be41085a6@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Cláudemir Pereira",
+   "slot": 294,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_5be41085a6.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+    "from": 2018,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_5be41085a6-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_ea3357e961@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Idan Cohen",
+   "slot": 325,
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_ea3357e961.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+    "from": 2017,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_ea3357e961-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_ea3357e961@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Idan Cohen",
+   "slot": 325,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_ea3357e961.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-90662.svg",
+    "from": 2017,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_ea3357e961-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_2b7f0497cc@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Osher Davida",
+   "slot": 87,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "FW",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_22b25fbfa7.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2019,
+    "to": 2023
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_22b25fbfa7-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_2b7f0497cc@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Osher Davida",
+   "slot": 87,
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "FW",
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_22b25fbfa7.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/photo-k-02.svg",
+    "from": 2019,
+    "to": 2023
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_22b25fbfa7-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_07ab67e62d@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Amit Meir",
+   "slot": 142,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_42a31a3d5a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-23.svg",
+    "from": 2019,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-23.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_42a31a3d5a-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_07ab67e62d@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Amit Meir",
+   "slot": 142,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/hapoel-tel-aviv/pl_42a31a3d5a.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-23.svg",
+    "from": 2019,
+    "to": 2020
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-24.svg",
+   "file": "/album/decades/hapoel-tel-aviv/pl_42a31a3d5a-2020.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d7da5a15cf@2010",
+   "club": "hapoel-tel-aviv",
+   "decade": 2010,
+   "name": "Doron Leidner",
+   "slot": 326,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_d7da5a15cf.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+    "from": 2019,
+    "to": 2027
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_d7da5a15cf-2010.webp"
+  },
+  {
+   "id": "hapoel-tel-aviv:p:p_d7da5a15cf@2020",
+   "club": "hapoel-tel-aviv",
+   "decade": 2020,
+   "name": "Doron Leidner",
+   "slot": 326,
+   "from": 2020,
+   "to": 2027,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/hapoel-tel-aviv/p_d7da5a15cf.webp",
+    "kit": "/club-kits/hapoel-tel-aviv/svg/cof-k-27.svg",
+    "from": 2019,
+    "to": 2027
+   },
+   "kit": "/club-kits/hapoel-tel-aviv/svg/hta-fka-274751.svg",
+   "file": "/album/decades/hapoel-tel-aviv/p_d7da5a15cf-2020.webp"
+  },
+  {
+   "id": "panathinaikos:11@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Kostas Antoniou",
+   "slot": 11,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/11.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg",
+    "from": 1977,
+    "to": 1994
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140757.svg",
+   "file": "/album/decades/panathinaikos/11-1980.webp"
+  },
+  {
+   "id": "panathinaikos:11@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Kostas Antoniou",
+   "slot": 11,
+   "from": 1990,
+   "to": 1994,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/11.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg",
+    "from": 1977,
+    "to": 1994
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+   "file": "/album/decades/panathinaikos/11-1990.webp"
+  },
+  {
+   "id": "panathinaikos:12@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Christos Dimopoulos",
+   "slot": 12,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/12.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+    "from": 1985,
+    "to": 1990
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+   "file": "/album/decades/panathinaikos/12-1980.webp"
+  },
+  {
+   "id": "panathinaikos:12@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Christos Dimopoulos",
+   "slot": 12,
+   "from": 1990,
+   "to": 1990,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/12.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+    "from": 1985,
+    "to": 1990
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+   "file": "/album/decades/panathinaikos/12-1990.webp"
+  },
+  {
+   "id": "panathinaikos:13@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Kostas Mavridis",
+   "slot": 13,
+   "from": 1982,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/13.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1982,
+    "to": 1995
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg",
+   "file": "/album/decades/panathinaikos/13-1980.webp"
+  },
+  {
+   "id": "panathinaikos:13@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Kostas Mavridis",
+   "slot": 13,
+   "from": 1990,
+   "to": 1995,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/13.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1982,
+    "to": 1995
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+   "file": "/album/decades/panathinaikos/13-1990.webp"
+  },
+  {
+   "id": "panathinaikos:14@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Louis Christodoulou",
+   "slot": 14,
+   "from": 1987,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/14.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+    "from": 1987,
+    "to": 1997
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+   "file": "/album/decades/panathinaikos/14-1980.webp"
+  },
+  {
+   "id": "panathinaikos:14@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Louis Christodoulou",
+   "slot": 14,
+   "from": 1990,
+   "to": 1997,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/14.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+    "from": 1987,
+    "to": 1997
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55660.svg",
+   "file": "/album/decades/panathinaikos/14-1990.webp"
+  },
+  {
+   "id": "panathinaikos:15@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Giannis Kalitzakis",
+   "slot": 15,
+   "from": 1987,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/15.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+    "from": 1987,
+    "to": 1997
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+   "file": "/album/decades/panathinaikos/15-1980.webp"
+  },
+  {
+   "id": "panathinaikos:15@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Giannis Kalitzakis",
+   "slot": 15,
+   "from": 1990,
+   "to": 1997,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/15.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+    "from": 1987,
+    "to": 1997
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55660.svg",
+   "file": "/album/decades/panathinaikos/15-1990.webp"
+  },
+  {
+   "id": "panathinaikos:16@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Georgios Donis",
+   "slot": 16,
+   "from": 1988,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/16.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+    "from": 1988,
+    "to": 1996
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+   "file": "/album/decades/panathinaikos/16-1980.webp"
+  },
+  {
+   "id": "panathinaikos:16@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Georgios Donis",
+   "slot": 16,
+   "from": 1990,
+   "to": 1996,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/16.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140761.svg",
+    "from": 1988,
+    "to": 1996
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55660.svg",
+   "file": "/album/decades/panathinaikos/16-1990.webp"
+  },
+  {
+   "id": "panathinaikos:17@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Antonis Nikopolidis",
+   "slot": 17,
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/17.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+    "from": 1990,
+    "to": 2004
+   },
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg",
+   "file": "/album/decades/panathinaikos/17-1990.webp"
+  },
+  {
+   "id": "panathinaikos:17@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Antonis Nikopolidis",
+   "slot": 17,
+   "from": 2000,
+   "to": 2004,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/17.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+    "from": 1990,
+    "to": 2004
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+   "file": "/album/decades/panathinaikos/17-2000.webp"
+  },
+  {
+   "id": "panathinaikos:18@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Krzysztof Warzycha",
+   "slot": 18,
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/18.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+    "from": 1990,
+    "to": 2004
+   },
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg",
+   "file": "/album/decades/panathinaikos/18-1990.webp"
+  },
+  {
+   "id": "panathinaikos:18@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Krzysztof Warzycha",
+   "slot": 18,
+   "from": 2000,
+   "to": 2004,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/18.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+    "from": 1990,
+    "to": 2004
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+   "file": "/album/decades/panathinaikos/18-2000.webp"
+  },
+  {
+   "id": "panathinaikos:19@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Georgios Nasiopoulos",
+   "slot": 19,
+   "from": 1996,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/19.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg",
+    "from": 1996,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+   "file": "/album/decades/panathinaikos/19-1990.webp"
+  },
+  {
+   "id": "panathinaikos:19@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Georgios Nasiopoulos",
+   "slot": 19,
+   "from": 2000,
+   "to": 2001,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/19.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg",
+    "from": 1996,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/19-2000.webp"
+  },
+  {
+   "id": "panathinaikos:20@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Angelos Basinas",
+   "slot": 20,
+   "from": 1995,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/20.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1995,
+    "to": 2006
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+   "file": "/album/decades/panathinaikos/20-1990.webp"
+  },
+  {
+   "id": "panathinaikos:20@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Angelos Basinas",
+   "slot": 20,
+   "from": 2000,
+   "to": 2006,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/20.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1995,
+    "to": 2006
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg",
+   "file": "/album/decades/panathinaikos/20-2000.webp"
+  },
+  {
+   "id": "panathinaikos:22@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Giorgos Karagounis",
+   "slot": 22,
+   "from": 1995,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/22.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg",
+    "from": 1995,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+   "file": "/album/decades/panathinaikos/22-1990.webp"
+  },
+  {
+   "id": "panathinaikos:22@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Giorgos Karagounis",
+   "slot": 22,
+   "from": 2000,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/22.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg",
+    "from": 1995,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg",
+   "file": "/album/decades/panathinaikos/22-2000.webp"
+  },
+  {
+   "id": "panathinaikos:22@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Giorgos Karagounis",
+   "slot": 22,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/22.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-06.svg",
+    "from": 1995,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/22-2010.webp"
+  },
+  {
+   "id": "panathinaikos:23@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Mario Galinović",
+   "slot": 23,
+   "from": 2004,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/23.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-14.svg",
+    "from": 2004,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg",
+   "file": "/album/decades/panathinaikos/23-2000.webp"
+  },
+  {
+   "id": "panathinaikos:23@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Mario Galinović",
+   "slot": 23,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/23.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-14.svg",
+    "from": 2004,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/23-2010.webp"
+  },
+  {
+   "id": "panathinaikos:24@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Dimitris Salpingidis",
+   "slot": 24,
+   "from": 2006,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/24.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+    "from": 2006,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/24-2000.webp"
+  },
+  {
+   "id": "panathinaikos:24@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Dimitris Salpingidis",
+   "slot": 24,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/24.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+    "from": 2006,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/24-2010.webp"
+  },
+  {
+   "id": "panathinaikos:27@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Anastasios Chatzigiovanis",
+   "slot": 27,
+   "from": 2016,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/27.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+    "from": 2016,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/27-2010.webp"
+  },
+  {
+   "id": "panathinaikos:27@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Anastasios Chatzigiovanis",
+   "slot": 27,
+   "from": 2020,
+   "to": 2022,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/27.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+    "from": 2016,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+   "file": "/album/decades/panathinaikos/27-2020.webp"
+  },
+  {
+   "id": "panathinaikos:28@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Dimitrios Kourbelis",
+   "slot": 28,
+   "from": 2016,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/28.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2016,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/28-2010.webp"
+  },
+  {
+   "id": "panathinaikos:28@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Dimitrios Kourbelis",
+   "slot": 28,
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/28.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2016,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/28-2020.webp"
+  },
+  {
+   "id": "panathinaikos:29@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Sokratis Dioudis",
+   "slot": 29,
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/29.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2017,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/29-2010.webp"
+  },
+  {
+   "id": "panathinaikos:29@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Sokratis Dioudis",
+   "slot": 29,
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/29.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2017,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/29-2020.webp"
+  },
+  {
+   "id": "panathinaikos:30@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Federico Macheda",
+   "slot": 30,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/30.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2018,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/30-2010.webp"
+  },
+  {
+   "id": "panathinaikos:30@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Federico Macheda",
+   "slot": 30,
+   "from": 2020,
+   "to": 2022,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/30.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2018,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/30-2020.webp"
+  },
+  {
+   "id": "panathinaikos:31@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Andreas Athanasakopoulos",
+   "slot": 31,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/31.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-47.svg",
+    "from": 2019,
+    "to": 2024
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-47.svg",
+   "file": "/album/decades/panathinaikos/31-2010.webp"
+  },
+  {
+   "id": "panathinaikos:31@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Andreas Athanasakopoulos",
+   "slot": 31,
+   "from": 2020,
+   "to": 2024,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/stickers/panathinaikos/31.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-47.svg",
+    "from": 2019,
+    "to": 2024
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/31-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-karelis@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Nikos Karelis",
+   "slot": 223,
+   "from": 1980,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6b1d5c315c.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1980,
+    "to": 2015
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140757.svg",
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-karelis@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Nikos Karelis",
+   "slot": 223,
+   "from": 1990,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6b1d5c315c.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1980,
+    "to": 2015
+   },
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg",
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-karelis@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Nikos Karelis",
+   "slot": 223,
+   "from": 2000,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6b1d5c315c.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1980,
+    "to": 2015
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg",
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-karelis@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Nikos Karelis",
+   "slot": 223,
+   "from": 2010,
+   "to": 2015,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6b1d5c315c.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1980,
+    "to": 2015
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg",
+   "file": "/album/decades/panathinaikos/pl_6b1d5c315c-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:dimitris-saravakos@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Dimitris Saravakos",
+   "slot": 42,
+   "from": 1984,
+   "to": 1989,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_19b679ad8e.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+    "from": 1984,
+    "to": 1998
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140778.svg",
+   "file": "/album/decades/panathinaikos/pl_19b679ad8e-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:dimitris-saravakos@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Dimitris Saravakos",
+   "slot": 42,
+   "from": 1990,
+   "to": 1998,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_19b679ad8e.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+    "from": 1984,
+    "to": 1998
+   },
+   "kit": "/club-kits/panathinaikos/svg/pao-fka-75171.svg",
+   "file": "/album/decades/panathinaikos/pl_19b679ad8e-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-93f2171879@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Nikos Sarganis",
+   "slot": 326,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-93f2171879.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+    "from": 1985,
+    "to": 1990
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+   "file": "/album/decades/panathinaikos/wv-93f2171879-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-93f2171879@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Nikos Sarganis",
+   "slot": 326,
+   "from": 1990,
+   "to": 1990,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-93f2171879.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+    "from": 1985,
+    "to": 1990
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+   "file": "/album/decades/panathinaikos/wv-93f2171879-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-1394773f62@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Lysandros Georgamlis",
+   "slot": 328,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-1394773f62.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1985,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+   "file": "/album/decades/panathinaikos/wv-1394773f62-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-1394773f62@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Lysandros Georgamlis",
+   "slot": 328,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-1394773f62.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1985,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+   "file": "/album/decades/panathinaikos/wv-1394773f62-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-c9fc6a8eeb@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Giorgos Famelis",
+   "slot": 330,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-c9fc6a8eeb.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1985,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+   "file": "/album/decades/panathinaikos/wv-c9fc6a8eeb-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-c9fc6a8eeb@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Giorgos Famelis",
+   "slot": 330,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-c9fc6a8eeb.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1985,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+   "file": "/album/decades/panathinaikos/wv-c9fc6a8eeb-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-e1268735aa@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Hristo Kolev",
+   "slot": 45,
+   "from": 1988,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_3e58cbdac9.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1988,
+    "to": 1990
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+   "file": "/album/decades/panathinaikos/pl_3e58cbdac9-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-e1268735aa@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Hristo Kolev",
+   "slot": 45,
+   "from": 1990,
+   "to": 1990,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_3e58cbdac9.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1988,
+    "to": 1990
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+   "file": "/album/decades/panathinaikos/pl_3e58cbdac9-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-148ec948e6@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Chris Kalantzis",
+   "slot": 332,
+   "from": 1987,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-148ec948e6.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1987,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+   "file": "/album/decades/panathinaikos/wv-148ec948e6-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-148ec948e6@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Chris Kalantzis",
+   "slot": 332,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-148ec948e6.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1987,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+   "file": "/album/decades/panathinaikos/wv-148ec948e6-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-c05c4e62d2@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Nikos Kourbanas",
+   "slot": 333,
+   "from": 1988,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-c05c4e62d2.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1988,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+   "file": "/album/decades/panathinaikos/wv-c05c4e62d2-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-c05c4e62d2@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Nikos Kourbanas",
+   "slot": 333,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-c05c4e62d2.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1988,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+   "file": "/album/decades/panathinaikos/wv-c05c4e62d2-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-98eea958e7@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Vangelis Vlachos",
+   "slot": 334,
+   "from": 1985,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-98eea958e7.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1985,
+    "to": 1991
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140752.svg",
+   "file": "/album/decades/panathinaikos/wv-98eea958e7-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-98eea958e7@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Vangelis Vlachos",
+   "slot": 334,
+   "from": 1990,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-98eea958e7.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-420754.svg",
+    "from": 1985,
+    "to": 1991
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+   "file": "/album/decades/panathinaikos/wv-98eea958e7-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-5bdf18881e@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Giannis Samaras",
+   "slot": 370,
+   "from": 1989,
+   "to": 1989,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-5bdf18881e.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1989,
+    "to": 1991
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+   "file": "/album/decades/panathinaikos/wv-5bdf18881e-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-5bdf18881e@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Giannis Samaras",
+   "slot": 370,
+   "from": 1990,
+   "to": 1991,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-5bdf18881e.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+    "from": 1989,
+    "to": 1991
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+   "file": "/album/decades/panathinaikos/wv-5bdf18881e-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-0bfad15c9a@1980",
+   "club": "panathinaikos",
+   "decade": 1980,
+   "name": "Giorgos Kalpakis",
+   "slot": 335,
+   "from": 1989,
+   "to": 1989,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-0bfad15c9a.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+    "from": 1989,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-140731.svg",
+   "file": "/album/decades/panathinaikos/wv-0bfad15c9a-1980.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-0bfad15c9a@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Giorgos Kalpakis",
+   "slot": 335,
+   "from": 1990,
+   "to": 1992,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-0bfad15c9a.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+    "from": 1989,
+    "to": 1992
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55661.svg",
+   "file": "/album/decades/panathinaikos/wv-0bfad15c9a-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-d5cbd558d7@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Bledar Kola",
+   "slot": 346,
+   "from": 1996,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-d5cbd558d7.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg",
+    "from": 1996,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+   "file": "/album/decades/panathinaikos/wv-d5cbd558d7-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-d5cbd558d7@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Bledar Kola",
+   "slot": 346,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-d5cbd558d7.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg",
+    "from": 1996,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/wv-d5cbd558d7-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-liberopoulos@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Nikos Liberopoulos",
+   "slot": 224,
+   "from": 1996,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_b1f2dbfb67.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1996,
+    "to": 2002
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+   "file": "/album/decades/panathinaikos/pl_b1f2dbfb67-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-liberopoulos@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Nikos Liberopoulos",
+   "slot": 224,
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_b1f2dbfb67.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1996,
+    "to": 2002
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+   "file": "/album/decades/panathinaikos/pl_b1f2dbfb67-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-9dfb56c2f6@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Aljoša Asanović",
+   "slot": 49,
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_5db301c4af.webp",
+    "kit": "/club-kits/panathinaikos/svg/photo-k-02.svg",
+    "from": 1998,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg",
+   "file": "/album/decades/panathinaikos/pl_5db301c4af-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-9dfb56c2f6@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Aljoša Asanović",
+   "slot": 49,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_5db301c4af.webp",
+    "kit": "/club-kits/panathinaikos/svg/photo-k-02.svg",
+    "from": 1998,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/pl_5db301c4af-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:georgios-alexopoulos@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Georgios Alexopoulos",
+   "slot": 186,
+   "from": 1994,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_d5fe4b8fea.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1994,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+   "file": "/album/decades/panathinaikos/pl_d5fe4b8fea-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:georgios-alexopoulos@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Georgios Alexopoulos",
+   "slot": 186,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_d5fe4b8fea.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1994,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/pl_d5fe4b8fea-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:leonidas-vokolos@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Leonidas Vokolos",
+   "slot": 349,
+   "from": 1998,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/leonidas-vokolos.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1998,
+    "to": 2002
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-55653.svg",
+   "file": "/album/decades/panathinaikos/leonidas-vokolos-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:leonidas-vokolos@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Leonidas Vokolos",
+   "slot": 349,
+   "from": 2000,
+   "to": 2002,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/leonidas-vokolos.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1998,
+    "to": 2002
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+   "file": "/album/decades/panathinaikos/leonidas-vokolos-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:karl-heinz-pflipsen@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Karl-Heinz Pflipsen",
+   "slot": 202,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_26dbd6a538.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1999,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "file": "/album/decades/panathinaikos/pl_26dbd6a538-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:karl-heinz-pflipsen@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Karl-Heinz Pflipsen",
+   "slot": 202,
+   "from": 2000,
+   "to": 2000,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_26dbd6a538.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1999,
+    "to": 2000
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/pl_26dbd6a538-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-5ccd7e7781@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Percy Olivares",
+   "slot": 52,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_2485e3303f.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1999,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/pl_2485e3303f-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-5ccd7e7781@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Percy Olivares",
+   "slot": 52,
+   "from": 2000,
+   "to": 2001,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_2485e3303f.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1999,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/pl_2485e3303f-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:rene-henriksen@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "René Henriksen",
+   "slot": 236,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_36220f4ff9.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1999,
+    "to": 2004
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "file": "/album/decades/panathinaikos/pl_36220f4ff9-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:rene-henriksen@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "René Henriksen",
+   "slot": 236,
+   "from": 2000,
+   "to": 2004,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_36220f4ff9.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1999,
+    "to": 2004
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+   "file": "/album/decades/panathinaikos/pl_36220f4ff9-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:takis-fyssas@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Takis Fyssas",
+   "slot": 256,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_018054bbb8.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1999,
+    "to": 2008
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "file": "/album/decades/panathinaikos/pl_018054bbb8-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:takis-fyssas@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Takis Fyssas",
+   "slot": 256,
+   "from": 2000,
+   "to": 2008,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_018054bbb8.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 1999,
+    "to": 2008
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg",
+   "file": "/album/decades/panathinaikos/pl_018054bbb8-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-a2025f06a5@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Marco Villa",
+   "slot": 53,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6c12dd6a9a.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1999,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/pl_6c12dd6a9a-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-a2025f06a5@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Marco Villa",
+   "slot": 53,
+   "from": 2000,
+   "to": 2001,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6c12dd6a9a.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1999,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/pl_6c12dd6a9a-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:fernando-galetto@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Fernando Galetto",
+   "slot": 350,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/fernando-galetto.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1999,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/fernando-galetto-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:fernando-galetto@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Fernando Galetto",
+   "slot": 350,
+   "from": 2000,
+   "to": 2001,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/fernando-galetto.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+    "from": 1999,
+    "to": 2001
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-30950.svg",
+   "file": "/album/decades/panathinaikos/fernando-galetto-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:giourkas-seitaridis@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Giourkas Seitaridis",
+   "slot": 190,
+   "from": 2000,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_f4f10d6e38.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2000,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg",
+   "file": "/album/decades/panathinaikos/pl_f4f10d6e38-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:giourkas-seitaridis@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Giourkas Seitaridis",
+   "slot": 190,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_f4f10d6e38.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2000,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_f4f10d6e38-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:stefanos-kotsolis@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Stefanos Kotsolis",
+   "slot": 352,
+   "from": 1999,
+   "to": 1999,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/stefanos-kotsolis.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+    "from": 1999,
+    "to": 2016
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/stefanos-kotsolis-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:stefanos-kotsolis@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Stefanos Kotsolis",
+   "slot": 352,
+   "from": 2000,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/stefanos-kotsolis.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+    "from": 1999,
+    "to": 2016
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg",
+   "file": "/album/decades/panathinaikos/stefanos-kotsolis-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:stefanos-kotsolis@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Stefanos Kotsolis",
+   "slot": 352,
+   "from": 2010,
+   "to": 2016,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/stefanos-kotsolis.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+    "from": 1999,
+    "to": 2016
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg",
+   "file": "/album/decades/panathinaikos/stefanos-kotsolis-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:giannis-goumas@1990",
+   "club": "panathinaikos",
+   "decade": 1990,
+   "name": "Giannis Goumas",
+   "slot": 353,
+   "from": 1994,
+   "to": 1999,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/giannis-goumas.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+    "from": 1994,
+    "to": 2009
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22905.svg",
+   "file": "/album/decades/panathinaikos/giannis-goumas-1990.webp"
+  },
+  {
+   "id": "panathinaikos:p:giannis-goumas@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Giannis Goumas",
+   "slot": 353,
+   "from": 2000,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/giannis-goumas.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-01.svg",
+    "from": 1994,
+    "to": 2009
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-08.svg",
+   "file": "/album/decades/panathinaikos/giannis-goumas-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:nasief-morris@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Nasief Morris",
+   "slot": 221,
+   "from": 2003,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_f0dff1cdb8.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2003,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg",
+   "file": "/album/decades/panathinaikos/pl_f0dff1cdb8-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:nasief-morris@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Nasief Morris",
+   "slot": 221,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_f0dff1cdb8.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2003,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_f0dff1cdb8-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:loukas-vyntra@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Loukas Vyntra",
+   "slot": 209,
+   "from": 2003,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_1089deadb2.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2003,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg",
+   "file": "/album/decades/panathinaikos/pl_1089deadb2-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:loukas-vyntra@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Loukas Vyntra",
+   "slot": 209,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_1089deadb2.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2003,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_1089deadb2-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:filippos-darlas@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Filippos Darlas",
+   "slot": 181,
+   "from": 2001,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_781a65b651.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2001,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-10.svg",
+   "file": "/album/decades/panathinaikos/pl_781a65b651-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:filippos-darlas@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Filippos Darlas",
+   "slot": 181,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_781a65b651.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2001,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_781a65b651-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:vangelis-mantzios@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Vangelis Mantzios",
+   "slot": 260,
+   "from": 2005,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_16ce76d611.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2005,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-12.svg",
+   "file": "/album/decades/panathinaikos/pl_16ce76d611-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:vangelis-mantzios@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Vangelis Mantzios",
+   "slot": 260,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_16ce76d611.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2005,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_16ce76d611-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:elini-dimoutsos@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Elini Dimoutsos",
+   "slot": 175,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_8749b4fcb2.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_8749b4fcb2-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:elini-dimoutsos@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Elini Dimoutsos",
+   "slot": 175,
+   "from": 2010,
+   "to": 2010,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_8749b4fcb2.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2010
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_8749b4fcb2-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:josu-sarriegi@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Josu Sarriegi",
+   "slot": 201,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_052681c82f.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_052681c82f-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:josu-sarriegi@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Josu Sarriegi",
+   "slot": 201,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_052681c82f.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_052681c82f-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:djibril-cisse@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Djibril Cisse",
+   "slot": 75,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_c116e6ecf8.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+    "from": 2009,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+   "file": "/album/decades/panathinaikos/pl_c116e6ecf8-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:djibril-cisse@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Djibril Cisse",
+   "slot": 75,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_c116e6ecf8.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+    "from": 2009,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_c116e6ecf8-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:kostas-katsouranis@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Kostas Katsouranis",
+   "slot": 204,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_280ecb1dce.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+   "file": "/album/decades/panathinaikos/pl_280ecb1dce-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:kostas-katsouranis@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Kostas Katsouranis",
+   "slot": 204,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_280ecb1dce.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_280ecb1dce-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:sotiris-ninis@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Sotiris Ninis",
+   "slot": 247,
+   "from": 2006,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_b6e0208ca7.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2006,
+    "to": 2015
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_b6e0208ca7-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:sotiris-ninis@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Sotiris Ninis",
+   "slot": 247,
+   "from": 2010,
+   "to": 2015,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_b6e0208ca7.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2006,
+    "to": 2015
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg",
+   "file": "/album/decades/panathinaikos/pl_b6e0208ca7-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:mattias-bjarsmyr@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Mattias Bjärsmyr",
+   "slot": 217,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6bbe2e4774.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+   "file": "/album/decades/panathinaikos/pl_6bbe2e4774-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:mattias-bjarsmyr@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Mattias Bjärsmyr",
+   "slot": 217,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6bbe2e4774.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_6bbe2e4774-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:alexandros-tzorvas@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Alexandros Tzorvas",
+   "slot": 147,
+   "from": 2001,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6acbf491b3.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2001,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-10.svg",
+   "file": "/album/decades/panathinaikos/pl_6acbf491b3-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:alexandros-tzorvas@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Alexandros Tzorvas",
+   "slot": 147,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_6acbf491b3.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2001,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_6acbf491b3-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-99b714e4cc@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Stergos Marinos",
+   "slot": 77,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_877a349f59.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+    "from": 2009,
+    "to": 2013
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+   "file": "/album/decades/panathinaikos/pl_877a349f59-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-99b714e4cc@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Stergos Marinos",
+   "slot": 77,
+   "from": 2010,
+   "to": 2013,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_877a349f59.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+    "from": 2009,
+    "to": 2013
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_877a349f59-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:cedric-kante@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Cédric Kanté",
+   "slot": 165,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_3b416ec325.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+   "file": "/album/decades/panathinaikos/pl_3b416ec325-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:cedric-kante@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Cédric Kanté",
+   "slot": 165,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_3b416ec325.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_3b416ec325-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:gilberto-silva@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Gilberto Silva",
+   "slot": 73,
+   "from": 2008,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_dcdedac222.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+    "from": 2008,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_dcdedac222-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:gilberto-silva@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Gilberto Silva",
+   "slot": 73,
+   "from": 2010,
+   "to": 2011,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_dcdedac222.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+    "from": 2008,
+    "to": 2011
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-20.svg",
+   "file": "/album/decades/panathinaikos/pl_dcdedac222-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:sebastian-leto@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Sebastian Leto",
+   "slot": 242,
+   "from": 2009,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_ce2b6d71bc.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2016
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-18.svg",
+   "file": "/album/decades/panathinaikos/pl_ce2b6d71bc-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:sebastian-leto@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Sebastian Leto",
+   "slot": 242,
+   "from": 2010,
+   "to": 2016,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_ce2b6d71bc.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2009,
+    "to": 2016
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22943.svg",
+   "file": "/album/decades/panathinaikos/pl_ce2b6d71bc-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:antonis-petropoulos@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Antonis Petropoulos",
+   "slot": 154,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_d005ae30a4.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_d005ae30a4-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:antonis-petropoulos@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Antonis Petropoulos",
+   "slot": 154,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_d005ae30a4.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_d005ae30a4-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-spyropoulos@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Nikos Spyropoulos",
+   "slot": 226,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_16048ab20b.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_16048ab20b-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:nikos-spyropoulos@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Nikos Spyropoulos",
+   "slot": 226,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_16048ab20b.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_16048ab20b-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:orestis-karnezis@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Orestis Karnezis",
+   "slot": 229,
+   "from": 2007,
+   "to": 2009,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_458d068be0.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_458d068be0-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:orestis-karnezis@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Orestis Karnezis",
+   "slot": 229,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "GK"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_458d068be0.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2007,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_458d068be0-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:lazaros-christodoulopoulos@2000",
+   "club": "panathinaikos",
+   "decade": 2000,
+   "name": "Lazaros Christodoulopoulos",
+   "slot": 207,
+   "from": 2008,
+   "to": 2009,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_bf5c0d7d79.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2008,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-16.svg",
+   "file": "/album/decades/panathinaikos/pl_bf5c0d7d79-2000.webp"
+  },
+  {
+   "id": "panathinaikos:p:lazaros-christodoulopoulos@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Lazaros Christodoulopoulos",
+   "slot": 207,
+   "from": 2010,
+   "to": 2012,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_bf5c0d7d79.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2008,
+    "to": 2012
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-22937.svg",
+   "file": "/album/decades/panathinaikos/pl_bf5c0d7d79-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-35869b0a47@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Emanuel Insúa",
+   "slot": 106,
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_18aa2b0e29.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+    "from": 2017,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/pl_18aa2b0e29-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-35869b0a47@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Emanuel Insúa",
+   "slot": 106,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_18aa2b0e29.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+    "from": 2017,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+   "file": "/album/decades/panathinaikos/pl_18aa2b0e29-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-7783c9e225@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Achilleas Poungouras",
+   "slot": 110,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_7fdb1384f7.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2018,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/pl_7fdb1384f7-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-7783c9e225@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Achilleas Poungouras",
+   "slot": 110,
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_7fdb1384f7.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2018,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/pl_7fdb1384f7-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:zeca@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Zeca",
+   "slot": 80,
+   "from": 2011,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_4d7ec79fdc.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+    "from": 2011,
+    "to": 2025
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-28.svg",
+   "file": "/album/decades/panathinaikos/pl_4d7ec79fdc-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:zeca@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Zeca",
+   "slot": 80,
+   "from": 2020,
+   "to": 2025,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_4d7ec79fdc.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-37.svg",
+    "from": 2011,
+    "to": 2025
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/pl_4d7ec79fdc-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-39337bea4c@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Giannis Bouzoukis",
+   "slot": 355,
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-39337bea4c.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+    "from": 2017,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/wv-39337bea4c-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-39337bea4c@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Giannis Bouzoukis",
+   "slot": 355,
+   "from": 2020,
+   "to": 2022,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-39337bea4c.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+    "from": 2017,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/wv-39337bea4c-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-43e546f92b@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Dimitrios Emmanouilidis",
+   "slot": 356,
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-43e546f92b.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+    "from": 2017,
+    "to": 2021
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/wv-43e546f92b-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-43e546f92b@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Dimitrios Emmanouilidis",
+   "slot": 356,
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-43e546f92b.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+    "from": 2017,
+    "to": 2021
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/wv-43e546f92b-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-2789f68891@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Argyris Kampetsis",
+   "slot": 357,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-2789f68891.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+    "from": 2018,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/wv-2789f68891-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-2789f68891@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Argyris Kampetsis",
+   "slot": 357,
+   "from": 2020,
+   "to": 2023,
+   "pos": [
+    "FW"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-2789f68891.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+    "from": 2018,
+    "to": 2023
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/wv-2789f68891-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-c344579b89@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Ilias Chatzitheodoridis",
+   "slot": 358,
+   "from": 2018,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-c344579b89.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2018,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "file": "/album/decades/panathinaikos/wv-c344579b89-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-c344579b89@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Ilias Chatzitheodoridis",
+   "slot": 358,
+   "from": 2020,
+   "to": 2022,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-c344579b89.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2018,
+    "to": 2022
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "file": "/album/decades/panathinaikos/wv-c344579b89-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-9dc1a95461@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Mattias Johansson",
+   "slot": 359,
+   "from": 2017,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-9dc1a95461.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+    "from": 2017,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/wv-9dc1a95461-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-9dc1a95461@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Mattias Johansson",
+   "slot": 359,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/life/panathinaikos/wv-9dc1a95461.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+    "from": 2017,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-34.svg",
+   "file": "/album/decades/panathinaikos/wv-9dc1a95461-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-f9d1729857@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Bart Schenkeveld",
+   "slot": 113,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_cb248de605.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-50.svg",
+    "from": 2019,
+    "to": 2025
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-50.svg",
+   "file": "/album/decades/panathinaikos/pl_cb248de605-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-f9d1729857@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Bart Schenkeveld",
+   "slot": 113,
+   "from": 2020,
+   "to": 2025,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_cb248de605.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-50.svg",
+    "from": 2019,
+    "to": 2025
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/pl_cb248de605-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-82df7160d3@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Ghayas Zahid",
+   "slot": 115,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_471dc62b16.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2019,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/pl_471dc62b16-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-82df7160d3@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Ghayas Zahid",
+   "slot": 115,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_471dc62b16.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2019,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/pl_471dc62b16-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:giorgos-vagiannidis@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Giorgos Vagiannidis",
+   "slot": 189,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_58c3aaf9cc.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2019,
+    "to": 2025
+   },
+   "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+   "file": "/album/decades/panathinaikos/pl_58c3aaf9cc-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:giorgos-vagiannidis@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Giorgos Vagiannidis",
+   "slot": 189,
+   "from": 2020,
+   "to": 2025,
+   "pos": [
+    "DF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_58c3aaf9cc.webp",
+    "kit": "/club-kits/panathinaikos/svg/fka-k-208371.svg",
+    "from": 2019,
+    "to": 2025
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-53.svg",
+   "file": "/album/decades/panathinaikos/pl_58c3aaf9cc-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-a6441f4cc6@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Dimitris Kolovos",
+   "slot": 114,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_7350ff4f17.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2019,
+    "to": 2021
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/pl_7350ff4f17-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-a6441f4cc6@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Dimitris Kolovos",
+   "slot": 114,
+   "from": 2020,
+   "to": 2021,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_7350ff4f17.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2019,
+    "to": 2021
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/pl_7350ff4f17-2020.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-ae811f9b5f@2010",
+   "club": "panathinaikos",
+   "decade": 2010,
+   "name": "Dominik Nagy",
+   "slot": 121,
+   "from": 2019,
+   "to": 2019,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_857c5c331b.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2019,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/pl_857c5c331b-2010.webp"
+  },
+  {
+   "id": "panathinaikos:p:wv-ae811f9b5f@2020",
+   "club": "panathinaikos",
+   "decade": 2020,
+   "name": "Dominik Nagy",
+   "slot": 121,
+   "from": 2020,
+   "to": 2020,
+   "pos": [
+    "MF"
+   ],
+   "was": {
+    "file": "/album/roster/panathinaikos/pl_857c5c331b.webp",
+    "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+    "from": 2019,
+    "to": 2020
+   },
+   "kit": "/club-kits/panathinaikos/svg/cof-k-44.svg",
+   "file": "/album/decades/panathinaikos/pl_857c5c331b-2020.webp"
+  }
+ ]
+}

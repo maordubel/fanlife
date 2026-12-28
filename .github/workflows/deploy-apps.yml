@@ -104,7 +104,7 @@ jobs:
         if: steps.changed.outputs.build == 'true' && matrix.kind != 'static'
         working-directory: app
         env:
-          NODE_OPTIONS: --max-old-space-size=6144
+          NODE_OPTIONS: --max-old-space-size=9216
           NEXT_TELEMETRY_DISABLED: '1'
           NEXT_PUBLIC_SUPABASE_URL: ${{ matrix.supabase }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ matrix.anon }}

@@ -31,6 +31,7 @@ import {DRAMA_KEEPS} from './keeps'
 import {TWINS, originalOf, twinAnswer} from './twins'
 import {WORKER_NOTE_WORDS} from './worker'
 import {askFor, askScript} from './ask'
+import {castEntry} from '../../castBook'
 export {DRAMA_KEEPS} from './keeps'
 
 export type {Drama, DChoice, DLine} from './types'
@@ -113,7 +114,8 @@ export function dramaScript(d: Drama, s: S): TalkScript {
     ls.forEach((l, i) => { nodes[`r.${c.id}.${i}`] = node(`r.${c.id}.${i}`, giver, l, l.key ?? replyKey(d.id, c.id, i, short), i < ls.length - 1 ? `r.${c.id}.${i + 1}` : null) })
   }
   // a street person's drama is filmed on him; anybody else's is told on the glass (no two-shot of the wrong body)
-  return {who: giver, start: 'n0', nodes, narration: !isStreet(d.who)}
+  // (unless he stands there himself: `cast` is his own body in the street, filmed when the player is in front of it)
+  return {who: giver, start: 'n0', nodes, narration: !isStreet(d.who), ...(!isStreet(d.who) && castEntry(d.who) ? {cast: d.who} : {})}
 }
 
 /* ─────────── what a choice leaves ─────────── */

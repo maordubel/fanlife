@@ -6,11 +6,11 @@
  * are the men who wore the shirt that season (`CardThing.from`–`to`, THE ALBUM's own wing of the club), each frame
  * numbered, in the order they came to the club. A man found is pasted on EVERY page he played in: one sticker, all his
  * seasons. The page says how many are still out, and the page of the season he is living is the one the street feeds
- * (`things.ts → cardFound` takes this year's men first). A page with every frame filled is whole, and stays whole.
+ * (`packets.ts`: envelopes, the loose one, the swap). A page with every frame filled is whole, and stays whole.
  * Nothing is invented: a season with no man on file has no page; a club with no birth year has one page of them all.
  */
 import type {CardThing, HoodThings, KitThing} from './things'
-import {cardFound, cardsHeld, kitOfYear} from './things'
+import {kitOfYear} from './things'
 
 export const ALBUM_FROM_AGE = 6
 export type AlbumSlot = {no: number; card: CardThing; got: boolean}
@@ -56,39 +56,16 @@ export function madeWhole(things: HoodThings | null | undefined, born: number | 
 }
 
 /* ── doubles (the screenplay's F07: the swap that fills a page) ──────────────────────────────────────────────────────
- * An envelope off the pavement is not always a new man: once he holds three, every fourth is one he already has. A
- * double is not a loss, it is what the swap wall takes: one double for one man he is missing, any day, on top of the
- * week's one kindness. Counted in the story's flags, so it is saved with the life. */
+ * A double comes out of an envelope or off the pavement (packets.ts). It is not a loss, it is what the swap takes: his
+ * doubles for a man he names. Counted in the story's flags, so it is saved with the life. */
 export const DOUBLES_FLAG = 'album:doubles', FINDS_FLAG = 'album:finds'
 const num = (v: unknown): number => typeof v === 'number' && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0
 export const doublesOf = (flags: Readonly<Record<string, unknown>>): number => num(flags[DOUBLES_FLAG])
 export const findsOf = (flags: Readonly<Record<string, unknown>>): number => num(flags[FINDS_FLAG])
-/** is the envelope he has just picked up a man he already has? (told by the count: the same life finds the same doubles) */
-export const isDouble = (o: {have: number; finds: number; left: number}): boolean => o.left === 0 ? o.have > 0 : o.have >= 3 && o.finds % 4 === 3
-/** which man the double is: one he holds, a different one each time */
-export const doubleOf = <T extends {id: string}>(held: readonly T[], finds: number): T | null => held.length ? held[finds % held.length]! : null
 /** the flags after an envelope (`double`: it was one he had) and after a double went over the wall */
 type Flags = Record<string, string | number | boolean>
 export const afterFind = (flags: Readonly<Flags>, double: boolean): Flags => ({...flags, [FINDS_FLAG]: findsOf(flags) + 1, ...(double ? {[DOUBLES_FLAG]: doublesOf(flags) + 1} : {})})
 export const afterSwapDouble = (flags: Readonly<Flags>): Flags => ({...flags, [DOUBLES_FLAG]: Math.max(0, doublesOf(flags) - 1)})
-
-/**
- * The faces the street's stickers wear (look round, 1.12.2026: a sticker on the pavement is THE ALBUM's sticker, face
- * up). The k-th is the man the k-th envelope he picks up from now will be — the same rule the pickup itself follows
- * (`cardFound`, a double by `isDouble`/`doubleOf`) — so the one nearest him, the one he steps on, is the one he gets.
- */
-export function streetFaces(things: HoodThings | null | undefined, year: number | null, have: readonly string[], flags: Readonly<Record<string, unknown>>, n: number): CardThing[] {
-  const out: CardThing[] = [], own = [...have]
-  let finds = findsOf(flags)
-  for (let k = 0; k < n; k++) {
-    const card = cardFound(things, year, own), held = cardsHeld(things, own)
-    if ((card || held.length) && isDouble({have: held.length, finds, left: card ? 1 : 0})) out.push(doubleOf(held, finds)!)
-    else if (card) { out.push(card); own.push(card.id) }
-    else break
-    finds++
-  }
-  return out
-}
 
 /* ── the hand (24.12.2026) ───────────────────────────────────────────────────────────────────────────────────────────
  * A sticker he comes by is his at once (`cards`, what every count of what he owns reads); it waits in his hand until he

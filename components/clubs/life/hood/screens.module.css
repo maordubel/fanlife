@@ -40,6 +40,10 @@
   animation: scSlot 360ms var(--e-out) both; animation-delay: calc(var(--i) * 35ms);
 }
 .albSlot small { font-size: var(--fs-2); letter-spacing: var(--ls-label); color: color-mix(in srgb, var(--ink) 80%, transparent); }
+/* the way to the kiosk's envelopes */
+.albWay { margin-block-start: 10px; min-block-size: 48px; padding: 6px 18px 4px; border: 0; border-radius: var(--r-3); background: var(--lg-hot, var(--lg-accent)); color: var(--lg-on-hot, var(--lg-on-accent)); font: var(--fw-head) var(--fs-4)/var(--lh-2) var(--lg-head); }
+/* a man who is hard to find (packets.ts, isScarce): a foil corner on his frame, before he is stuck in and after */
+.albRare { position: absolute; inset-block-start: 0; inset-inline-end: 0; inline-size: 22px; block-size: 22px; border-end-start-radius: var(--r-2); background: linear-gradient(135deg, var(--lg-flood), var(--lg-paper) 45%, var(--lg-flood) 70%); z-index: 2; pointer-events: none; }
 .albNo { position: absolute; inset-block-start: 4px; inset-inline-start: 7px; font-family: var(--lg-head); font-size: var(--fs-8); line-height: 1; color: color-mix(in srgb, var(--ink) 72%, transparent); }
 .albGhost { inline-size: 46%; fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1.6; stroke-dasharray: 3 3; }
 .albSlot[data-got='true'] { aspect-ratio: auto; align-content: start; border: 0; padding: 0; background: none; transform: rotate(calc((var(--i) - 4) * .5deg)); }

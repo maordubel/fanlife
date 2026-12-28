@@ -190,8 +190,9 @@ export function designLive(t, app, d) {
     { const free = 1170 - (start + rows.length * hh); if (free >= 360) c.plate(t === 'L-RESULTS' ? 'moment-goal' : 'moment-kid', 64, start + rows.length * hh + 10, 952, free - 30, c.P.paper) }
     c.footer({label: d.label || 'FROM THE FAN LIFE CLUBS'})
   } else if (t === 'L-DUBID-ROUND') {
-    brandTop(c, 'dubid', [`ROUND ${d.round}`, 'IS OPEN'], 'PICK YOUR PLAYERS BEFORE THE LOCK')
     const rows = d.leagues || []
+    // leagues run on their own round numbers: one number in the headline only when it is true of all of them
+    brandTop(c, 'dubid', rows.every(r => r.round === rows[0].round) ? [`ROUND ${d.round}`, 'IS OPEN'] : ['NEW ROUNDS', 'ARE OPEN'], 'PICK YOUR PLAYERS BEFORE THE LOCK')
     if (!rows.length || rows.length > 4) throw Error('L-DUBID-ROUND needs 1–4 leagues')
     const hh = Math.min(240, 560 / rows.length)
     rows.forEach((r, i) => {
@@ -234,6 +235,19 @@ export function designLive(t, app, d) {
     rows.forEach((r, i) => {
       const y = top + i * (rh + 16), x = 56, w = W - 112
       c.add(`<rect x="${x}" y="${y}" width="${w}" height="${rh}" rx="22" fill="url(#os-glass)" stroke="${GOLD1}" stroke-opacity=".35" stroke-width="1.6"/>`)
+      if (rh < 170) {
+        // four or five matches: a low card has no room under the crest, so the names stand beside the crests
+        const cs = rh * .56, cy = y + rh / 2, gap = 24 + cs * .62, half = w / 2 - 110 - (gap + cs * .62 + 18)
+        for (const [side, cx, src, name] of [[1, x + gap, r.homeCrest, r.home], [-1, x + w - gap, r.awayCrest, r.away]]) {
+          c.add(`<circle cx="${cx}" cy="${cy}" r="${cs * .62}" fill="${CHALK}" opacity=".96"/>`)
+          if (src) c.image(src, cx - cs / 2, cy - cs / 2, cs, cs, {contain: true, id: 'match-crest'})
+          c.text(name, cx + side * (cs * .62 + 18), cy + 10, 30, 'Weekly Head', CHALK, {anchor: side > 0 ? 'start' : 'end', max: half, min: 16})
+        }
+        if (r.league) c.text(String(r.league), W / 2, y + 30, 18, 'Weekly Caps', CHALK, {anchor: 'middle', max: 210, min: 12})
+        c.text(r.ko || 'VS', W / 2, cy + 16, 40, 'Ultra', '#7CF29A', {anchor: 'middle', max: 200, min: 20})
+        if (r.arenas) c.text(`${r.arenas} ARENA${r.arenas === 1 ? '' : 'S'} OPEN`, W / 2, y + rh - 16, 19, 'Weekly Caps', GOLD1, {anchor: 'middle', max: 210, min: 12})
+        return
+      }
       const cs = Math.min(112, rh * .5), cy = y + rh * .42, lx = x + w * .15, rx = x + w * .85
       for (const [cx, src] of [[lx, r.homeCrest], [rx, r.awayCrest]]) {
         c.add(`<circle cx="${cx}" cy="${cy}" r="${cs * .62}" fill="${CHALK}" opacity=".96"/>`)

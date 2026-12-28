@@ -88,7 +88,7 @@ describe('a film never waits on a screen that refused it', () => {
 describe('a new or continued life starts with empty hands', () => {
   it('freshRun lets go of the act, the drama, the bus, the car, the games and what the street showed once', () => {
     const fr = host.slice(host.indexOf('const freshRun = useCallback'), host.indexOf('const loadSave = useCallback'))
-    for (const s of ['setAct(null)', 'dramaActRef.current = null', 'busRef.current = null', 'setBusView(null)', 'driving: false', 'gameRef.current = null', 'chantRef.current = null', 'breadRef.current = null', 'gateRef.current.clear()', 'sightSeen.current.clear()', 'talksRef.current = {}', 'window.clearTimeout(timers.current.act)', 'window.clearTimeout(timers.current.bridge)', 'filmWait.current = []'])
+    for (const s of ['setAct(null)', 'dramaActRef.current = null', 'busRef.current = null', 'setBusView(null)', 'driving: false', 'twoRef.current = false', 'chantRef.current = null', 'breadRef.current = null', 'gateRef.current.clear()', 'sightSeen.current.clear()', 'talksRef.current = {}', 'window.clearTimeout(timers.current.act)', 'window.clearTimeout(timers.current.bridge)', 'filmWait.current = []'])
       expect(fr, s).toContain(s)
   })
   it("a drama's act and bridge are timed through timers, cleared on the title", () => {

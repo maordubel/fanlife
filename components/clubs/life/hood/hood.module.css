@@ -194,7 +194,6 @@
 
 /* the door: what a club's LIFE address shows while the game's own code arrives (HoodDoor.tsx) */
 .lgDoor { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; align-content: center; gap: 22px; background: var(--life-scene-black); }
-.lgDoor img { inline-size: min(56vw, 240px); block-size: auto; animation: lgFade .6s both; }
 
 /* ───── the club's own things (28.11.2026): the crest beside its name, the edition's mark beside "A FAN LIFE game",
    the season's shirt in the bag, THE ALBUM's stickers found in the street ───── */
@@ -452,7 +451,7 @@
 @keyframes lgSpinTurn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lgSpinSeam { animation: none; } }
 [data-reduced='true'] .lgSpinSeam { animation: none; }
-.lgDoor { color: var(--life-scene-cream); }
+.lgDoor { color: var(--life-scene-cream); --lg-cream: var(--life-scene-cream); --lg-club: var(--life-scene-cream); --lg-safe-t: env(safe-area-inset-top, 0px); --lg-safe-b: env(safe-area-inset-bottom, 0px); }
 
 /* BRIDGES (film.ts): the glass of a transition. The radio dial that becomes the floodlight, the title (a year, an age, the town). */
 .lgDial { position: absolute; inset: 11vh 0; display: grid; place-content: center; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--lg-navy) 62%, transparent), color-mix(in srgb, var(--life-scene-black) 92%, transparent)); animation: lgFade .35s both; }

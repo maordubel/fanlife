@@ -18,7 +18,7 @@ export type TalkGesture = 'open' | 'point' | 'shoulder' | 'ruffle' | 'wave' | 't
 export type Feel = {mood?: TalkMood; gesture?: TalkGesture; /** `close`: the camera goes in on the faces for a line that matters */ shot?: 'two' | 'close'; /** a moment the picture answers (the scarf goes round his neck) */ beat?: 'scarf'; you?: TalkMood}
 export type TalkNode = {id: string; who: PersonId; line: string; choices?: TalkChoice[]; /** the node a tap goes on to (null ends the talk) */ next?: string | null; /** who really says it, when it is not `who` (a drama: a cast book id, `hero`, or `n` for the picture: story/drama) */ speaker?: string} & Feel
 /** `narration`: nobody in the street is speaking (a complication told as it happens); the picture holds no talk shot */
-export type TalkScript = {who: PersonId; start: string; nodes: Record<string, TalkNode>; narration?: boolean}
+export type TalkScript = {who: PersonId; start: string; nodes: Record<string, TalkNode>; narration?: boolean; /** the cast book person who stands in front of him and says it: the picture is filmed on him (rule life-they-come-themselves) */ cast?: string}
 export type TalkCtx = {job: JobState; giver: PersonId; offerKey: string}
 export type TalkStep = {node: TalkNode | null; effect: Effect | null}
 
@@ -81,7 +81,7 @@ const FEEL: Record<string, Feel> = {
   'hood.say.neighbour.idle': {mood: 'worried', gesture: 'shrug', you: 'warm'},
   'hood.say.neighbour.done': {mood: 'laugh', gesture: 'laugh', you: 'smile'},
   // the story's lines that matter: the scarf goes on at the first noise, the box is handed over
-  'story.s.first-noise.dad': {mood: 'proud', gesture: 'scarfOn', shot: 'close', beat: 'scarf', you: 'surprised'},
+  'story.s.first-noise.dad': {mood: 'proud', gesture: 'shoulder', shot: 'close', you: 'laugh'},
   'story.s.first-noise.mate': {mood: 'smile', gesture: 'give', you: 'smile'},
   'story.s.six-short.shirt': {mood: 'proud', gesture: 'ruffle', shot: 'close', you: 'proud'},
   'story.s.the-way-in.dad': {mood: 'warm', gesture: 'shoulder', you: 'warm'},

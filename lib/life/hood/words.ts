@@ -24,6 +24,8 @@ import {REVEAL_WORDS} from './reveal-words'
 import {CITY_WORDS} from './city/city-words'
 import {VENUE_WORDS} from './venue-words'
 import {BREAK_WORDS} from './break-words'
+import {PACKET_WORDS} from './packet-words'
+import {TABLE_WORDS} from './table-words'
 import {CREW_WORDS} from './crew-words'
 import {BOARD_WORDS} from './acts/board-words'
 import {SPEECH_WORDS} from './speech/words'
@@ -244,7 +246,7 @@ const EN = {
   'hood.album.title': 'The Album', 'hood.album.seasons': 'Seasons', 'hood.album.all': 'The squad', 'hood.album.now': 'This season', 'hood.album.then': 'A season you lived',
   'hood.album.count': '{n} / {all}', 'hood.album.left': '{n} of {all} still out there', 'hood.album.left.one': 'One still out there', 'hood.album.whole': 'Every man of that season. The page is whole.', 'hood.album.stamp': 'Page whole', 'hood.album.also': 'You hold him in THE ALBUM too', 'hood.album.site': 'A season made whole here is worth an envelope in THE ALBUM, one a week.',
   'hood.album.no': 'No. {n}', 'hood.album.missing': 'Not found yet', 'hood.album.out': 'Out there', 'hood.album.prev': 'The season before', 'hood.album.next': 'The season after', 'hood.album.page': 'Page {n} of {all}',
-  'hood.album.where': 'Where to look this week', 'hood.album.where.street': '{n} lying about the pavements', 'hood.album.where.street.one': 'One lying about the pavements', 'hood.album.where.street.none': 'The pavements are picked clean until a chapter is done',
+  'hood.album.where': 'Where to look this week',
   'hood.album.double': 'Got him: {who}', 'hood.album.double.sub': 'A double. {n} for the swap wall.', 'hood.album.where.doubles': 'Doubles in your pocket: {n}. The school wall swaps each for a man you miss',
   'hood.album.where.swap': 'One swap at the school wall, in the light', 'hood.album.where.swap.done': 'The swap wall has nothing new until next week', 'hood.album.where.feed': 'The street gives this season’s men first',
   'hood.album.chip': 'The album, {season}: {n} of {all}', 'hood.album.pasted': '{season} · {n} of {all}', 'hood.album.pagewhole': 'A page is whole', 'hood.album.pagewhole.sub': '{season}: every man of that season.', 'hood.album.open': 'Open the album',
@@ -319,7 +321,7 @@ const EN = {
   'hood.dream.traveller': 'The one who gets them there', 'hood.dream.traveller.line': 'Go back for whoever is left at the stop.', 'hood.dream.traveller.count': 'Away days you kept your word on', 'hood.dream.traveller.1': 'Everybody you promised got there.', 'hood.dream.traveller.2': 'They ask you which way, before they look at the list.', 'hood.dream.traveller.3': 'The last one gets on, and this time somebody has kept a seat for you.',
   'hood.scene.the-knock.see': 'Two chairs in front of the set', 'hood.scene.the-knock.kicker': 'At home · the match is on', 'hood.scene.the-knock.title': 'Three chairs', 'hood.scene.the-knock.say': 'Two chairs, and the folded cloth on a third by the wall. Somebody said he would not come out again after the last one.', 'hood.scene.the-knock.third-chair': 'Put the third chair out anyway', 'hood.scene.the-knock.third-chair.after': 'Nobody has said he is coming. At half-time there is a knock, and he sits down without a word.', 'hood.scene.the-knock.get-up': 'Go and stand at the door', 'hood.scene.the-knock.get-up.after': 'A roar from the room behind you. You see it on his face in the doorway before you see it again on the set.', 'hood.scene.the-knock.stay': 'Stay where you are', 'hood.scene.the-knock.stay.after': 'The door is on the latch. Whoever comes will pull a chair across for himself.', 'hood.echo.three-chairs': 'Three chairs', 'hood.echo.three-chairs.sub': 'Three chairs in front of the set, already. Nobody asks any more who the third is for.',
   'hood.told.title': '{who} tells you what you missed', 'hood.told.sub': '{result}. You were not there; now you know.',
-  'hood.court.use': 'Play to two', 'hood.court.shoot': 'Shoot', 'hood.court.start': 'To two', 'hood.court.start.sub': 'They make room for you. Press when the mark is between the posts.', 'hood.court.goal.us': 'Goal!', 'hood.court.goal.them': 'They break. Theirs.', 'hood.court.score': 'You {us} · {them} them',
+  'hood.court.use': 'Play to two',
   'hood.court.won': 'You win it, {us}–{them}', 'hood.court.won.sub': 'Next goal wins, they say. It is getting dark.', 'hood.court.won.first': 'They saw it. Tomorrow they will call your name first.', 'hood.court.lost': 'Theirs, {them}–{us}', 'hood.court.lost.sub': 'Same time tomorrow.', 'hood.court.left': 'You walk off. The game goes on without you.',
   'hood.home.radio': 'The radio', 'hood.home.radio.on': 'The match is on the radio', 'hood.home.radio.goal': 'The radio', 'hood.home.radio.goal.sub': '{line}', 'hood.home.radio.sub': 'Valves warming. The match comes through when there is one.',
   'hood.brand.game': 'A FAN LIFE game', 'hood.resume.keep': 'You still have {thing}.', 'hood.resume.wait': '{who} is waiting.', 'hood.true': 'Based on a true story', 'hood.true.line': 'These things happened, to supporters we know. Retold as a game. The matches are as the archive records them.', 'hood.slate.day.night': 'Night', 'hood.slate.day.dawn': 'First light', 'hood.slate.day.morning': 'Morning', 'hood.slate.day.midday': 'Midday', 'hood.slate.day.afternoon': 'Afternoon', 'hood.slate.day.sunset': 'Sunset', 'hood.slate.day.dusk': 'Dusk', 'hood.slate.day.evening': 'Evening', 'hood.card.found': 'A sticker for the album', 'hood.card.years': '{from}–{to}', 'hood.bag.cards': 'Stickers found · {n} of {all}', 'hood.bag.cards.none': 'Stickers lie about the street. Each one is a man who wore the shirt in your years.', 'hood.bag.album': 'Open THE ALBUM', 'hood.bag.shirt': 'Home shirt · {season}',
@@ -457,8 +459,8 @@ const EN = {
   'hood.terrace.say.join': '“Here we go. Follow the drum.”', 'hood.terrace.say.losing': '“That side! They’re losing the beat!”',
   'hood.terrace.say.on-their-own': '“Hands down. Listen to them.”', 'hood.terrace.say.full': '“The whole end. You heard that.”',
   'hood.terrace.led': 'You led the end. They will remember the boy with the beat.', 'hood.terrace.sang': 'You sang with them. The song went on.',
-  'hood.pitch.title': 'The local pitch', 'hood.pitch.pass': 'Pass', 'hood.pitch.shoot': 'Shoot', 'hood.pitch.move': 'Move', 'hood.pitch.move.how': 'stick, or WASD', 'hood.pitch.first': 'Use Pass to find a teammate, or Shoot to aim at goal.', 'hood.terrace.one': 'The stand as one', 'hood.terrace.first': 'Match the beat shown on screen.',
-  'hood.pitch.passed': 'He gives it back. Take your time.',
+  'hood.terrace.one': 'The stand as one', 'hood.terrace.first': 'Match the beat shown on screen.',
+ 
   // Athens on one plan (rule life-athens-map)
   'city.quarter.ampelokipoi': 'Ampelokipoi',
   'city.quarter.exarchia': 'Exarchia',
@@ -549,7 +551,7 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...MATCH_FILM_WORDS, ...CREW_WORDS, ...FLOOR_WORDS, ...INK_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...MATCH_FILM_WORDS, ...CREW_WORDS, ...FLOOR_WORDS, ...INK_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...TABLE_WORDS, ...PACKET_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }
