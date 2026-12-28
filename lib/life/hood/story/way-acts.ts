@@ -183,7 +183,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   // (ask: his mate is already telling him how it went, so nobody has to be found: they walk up together while he tells it)
   'md07-flag': {shift: ['four-sightlines', 'one-exposure'], ask: ['concourse-walk']},
   'md15-last-stretch': {stay: l('encore-beat', ANSWER, WATCH), help: ['four-sightlines', 'find-my-people'], early: l('platform-run', 'four-journeys', 'phone-call', MOVE)},
-  'md06-run': {track: ['four-sightlines', 'find-my-people', 'programme-hunt'], share: l('find-my-people', ANSWER)},
+  'md06-run': {track: ['four-sightlines', 'find-my-people', 'spot-the-shirt'] /* eyes that follow somebody; a page is not a pitch */, share: l('find-my-people', ANSWER)},
   'md09-argument': {tiles: ['kit-detective', 'programme-hunt', 'touchline-mic', 'ticket-desk'], unsure: l('ticket-desk', RECALL), hear: ['four-sightlines', 'find-my-people']},
   'md10-other-end': {listen: l('terrace-echo', ANSWER), pitch: l('four-sightlines', WATCH)},
   'md13-board': {number: ['ticket-desk'] /* what is written up there, and what the row only says */, sheet: l('programme-hunt', RECALL), unknown: ['four-sightlines', 'find-my-people']},
