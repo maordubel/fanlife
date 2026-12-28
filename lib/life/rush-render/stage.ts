@@ -54,6 +54,7 @@ import {placesLook} from '@/lib/life/hood/places/worker'
 import {createStills} from './stills'
 import {beaconNear, capFor, lightStreet, onPhone, onSmallDesk, pictureCap, sendAt, sendUnder} from './look/diet'
 import {asked, ceilingFor, pictureStream, storeFor} from './look/stream'
+import {BREATH, breathe, layIn, ROUND} from './look/layIn'
 import {coldKeeper, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
@@ -249,7 +250,7 @@ export type Stage = {
   portrait(p: {who: string; yaw?: number; dist?: number; at?: 'face' | 'body'; fov?: number} | null): {cast: string; rank: number; skinned: boolean; height: number; scale: number; m: Record<string, number> | null; mats: Record<string, {e: string; ei: number; c: string; r: number}>; aim: Record<string, unknown> | null; pts: Record<string, number[] | number | null> | null} | null
   /** Before the first playable frame (owner, 6.12.2026: "no loading while walking"): upload every texture in the world
    *  and compile every material's program for both lamp states (the dusk crossing never compiles mid-walk). */
-  warm(onProgress?: (k: number) => void): Promise<WarmReport>
+  warm(onProgress?: (k: number) => void, /** where he stands when the loading card goes */ first?: {sim: Sim; view: View}): Promise<WarmReport>
   /** Before warm (owner's report, 21.12.2026: "the entry flickers"): wait for what is still on its way (the ground's
    *  textures, the facades' pictures), at most `capMs`; the player's and Dad's looks up to HERO_CAP_MS (rule
    *  life-hero-waited-for); never rejects (arrivals.ts). The full city is not waited for: it fades in (look/wideCity.ts) */
@@ -3197,9 +3198,14 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     detail?.update(cam.position) // (after the camera is set: a hard cut drew one frame with the last place's small things)
     districtDress?.view(cam); laneFleet?.update(cam)
+    if (aiming) { laidAt.copy(cam.position); laidTurn.copy(cam.quaternion); laidOnce = true; return }
     if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
     cutPeople()
+    // more for the first time than one frame may send (his first street, a new place, a cut across the town): laid in
+    // portions, and shown when it is whole (look/layIn.ts). The picture before it stays until then
+    if (picCap && warmOn && !warming && (!laidOnce || laidAt.distanceToSquared(cam.position) > 400 || laidTurn.angleTo(cam.quaternion) > 0.7)) { laidOnce = true; laidAt.copy(cam.position); laidTurn.copy(cam.quaternion); if (lay.owed() > BREATH) { void layNow(); return } }
+    else { laidAt.copy(cam.position); laidTurn.copy(cam.quaternion) }
     { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
@@ -3452,11 +3458,18 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** what nobody has looked at for a while leaves the card, and comes back before it is seen (look/cold.ts) */
   const cold: Cold | null = level.hood ? coldKeeper({tight: gpuHurt(), wide: !phone, scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard, send: t => { upload(t) }, ask: (t, w, far, span) => stream.ask(t, asked(w, far, perM(), t.userData?.print ? span * 0.12 : span), far), round: now => stream.plan(now), forget: (t, by) => { uploaded.delete(t); stream.off(t); for (const m of by) uploaded.delete(m) }}) : null
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
+  /** a phone's card is given its work in portions: the next one waits until it has finished the last (look/layIn.ts) */
+  const pause = () => (picCap ? breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) : nextFrame())
+  const lay = layIn({renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
+  let laidOnce = false, warming = false, /** the lens is set where he will stand, and nothing is drawn */ aiming = false
+  const layNow = async (): Promise<void> => { const run = ++restRun; resting = true; await sendStreet(() => run !== restRun); await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; renderer.shadowMap.needsUpdate = true; composer.render() }
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(cold ? ts.filter(t => !cold.isCold(t)) : ts) }
+  /** the pictures of what is in reach that are not up yet, two at a time, before anything that wears them is drawn */
+  const sendStreet = async (stop: () => boolean): Promise<void> => { let n = 0; for (const t of streetPictures()) { if (stop()) return; if (upload(t) && ++n % 2 === 0) await pause() } }
   let resting = false
   /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
   async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
-  const forgetCard = () => { uploaded = new WeakSet(); cold?.reset(); stream.reset() }
+  const forgetCard = () => { uploaded = new WeakSet(); cold?.reset(); stream.reset(); lay.reset() }
   /** everything in reach goes up again, a few a frame, and only then is the street drawn. Only what is in reach: the whole
    *  town in one breath, straight after the phone had taken the card, is what closed the page (reports of 25.12.2026) */
   const sharpen = async (run: number | null): Promise<void> => { const t0 = performance.now(); cold?.look(t0 / 1000)
@@ -3465,16 +3478,22 @@ export function createStage(o: {/** the whole street is too much for this comput
     let n = 0
     cold?.look(performance.now() / 1000)
     // (again until nothing is new: the houses' own pictures may arrive while these go up)
-    for (let more = true; more;) { more = false; for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t)) { more = true; if (++n % 4 === 0) await nextFrame() } } }
+    for (let more = true; more;) { more = false; for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t)) { more = true; if (++n % 2 === 0) await pause() } } }
     await sharpen(run)
+    // a card the phone took away has no programs either: made by the handful and drawn once in portions, never all of it in
+    // the first frame (28.12.2026: 187 of them in one frame closed the page three seconds after the card was given back)
+    if (emptied && run === restRun) { duskDress?.bakeEnv(); applyScale(); await spreadCompile(null, undefined, 6); await lay.lay(o => cold?.near(o, ROUND) ?? false, () => run !== restRun); if (run === restRun) { emptied = false; renderer.shadowMap.needsUpdate = true } }
     if (run === restRun) { applyScale(); resting = false } // the canvas is cleared last, and drawn again at once
   }
   // a card given back starts empty
-  { const again = () => { if (restRun < 0) return; forgetCard(); if (resting && !lightRest) return; lightRest = false; resting = true; void comeBack(++restRun) }; canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => canvas.removeEventListener('webglcontextrestored', again)}) }
+  let emptied = false, /** the card is away: nothing is drawn and nothing is sent until it is back and the street is laid again */ away: Promise<void> | null = null, home = () => {}
+  { const taken = () => { if (restRun < 0) return; emptied = true; if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest) { ++restRun; lightRest = false; resting = lostRest = true } }
+    const again = () => { if (restRun < 0) return; forgetCard(); const done = () => { away = null; home() }; if (resting && !lightRest && !lostRest) { done(); return } lightRest = lostRest = false; resting = true; void comeBack(++restRun).finally(done) }
+    canvas.addEventListener('webglcontextlost', taken); canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => { canvas.removeEventListener('webglcontextlost', taken); canvas.removeEventListener('webglcontextrestored', again); home() }}) }
   /** a film plays over the street in a picture of its own: on a phone the street gives the card back until it ends (owner,
    *  22.12.2026: it falls in the film or in the street after it), then everything goes up again, cut, before it is drawn */
   let restRun = 0
-  let lightRest = false
+  let lightRest = false, /** it stands still because the card was taken, not because a film plays */ lostRest = false
   const rest = (on: boolean, light = false): Promise<void> | null => {
     if (!picCap || (!on && !resting)) return null
     const run = ++restRun
@@ -3496,7 +3515,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let warmBusy = false, warmOn = false, seenGen = -1, warmGap = 0, /** materials compiled off the camera after the boot card (QA) */ lateWarm = 0
   /** content that arrived since the last look (a look, a Flow face, a board): uploaded and compiled while hidden, then shown */
   const warmNew = () => {
-    if (warmBusy || !warmOn) return
+    if (warmBusy || !warmOn || warming) return // (the loading card builds its programs by the handful: never all of them at once here)
     lightKeeper.adopt()
     const fresh: THREE.Object3D[] = [], texs: THREE.Texture[] = [], freshTex: THREE.Texture[] = [], scanned = new Set<THREE.Material>()
     scene.traverse(o => {
@@ -3556,39 +3575,57 @@ export function createStage(o: {/** the whole street is too much for this comput
       let fresh = false; for (const m of Array.isArray(mat) ? mat : [mat]) { const k = m.uuid + how; if (!met.has(k)) { met.add(k); fresh = true } }
       if (fresh) list.push(o) })
     for (let i = 0; i < list.length; i += many) {
-      if (restRun < 0) return
+      if (restRun < 0 || renderer.getContext().isContextLost()) return
       const root = new THREE.Group(); root.children = list.slice(i, i + many) // a view of them, never their parent
       const back = hour?.(), done = compileSafe(root, cam, scene); back?.(); root.children = []
-      await done; onK?.(Math.min(1, (i + many) / list.length)); if (gapMs) await new Promise(r => setTimeout(r, gapMs)); else await nextFrame()
+      await done; onK?.(Math.min(1, (i + many) / list.length)); if (gapMs) await new Promise(r => setTimeout(r, gapMs)); await pause()
     }
   }
   const lateLamps = (lamps: readonly THREE.Light[]) => { if (!lamps.length) return
     const later = setTimeout(() => { const swap = () => { const was = lamps.map(l => l.visible), on = !was.some(Boolean); lamps.forEach(l => { l.visible = on }); return () => lamps.forEach((l, i) => { l.visible = was[i]! }) }
       void spreadCompile(swap, undefined, 10, 700).catch(() => undefined) }, gpuHurt() ? 45_000 : 20_000)
     keep({dispose: () => clearTimeout(later)}) }
-  const warmUp = async (onProgress?: (k: number) => void): Promise<WarmReport> => {
+  const warmUp = async (onProgress?: (k: number) => void, first?: {sim: Sim; view: View}): Promise<WarmReport> => {
     const t0 = performance.now(), texs: THREE.Texture[] = []
-    warmOn = true
+    warmOn = warming = true
     lightKeeper.adopt()
     // (the floodlight of the film into a matchday: made here, hidden, so its first cut compiles nothing)
     if (level.hood?.home && !mast) { mast = keep(floodMast()); mast.root.visible = false; scene.add(mast.root) }
+    // where he will stand when the card goes, so what is laid ahead is what he sees first
+    const aim = (dt: number) => { if (!first || !picCap) return; aiming = true; try { render(first.sim, first.view, dt) } catch { /* the first frame lays it then */ } finally { aiming = false } }
+    aim(0)
     scene.updateMatrixWorld(true)
     scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) if (!warmed.has(m)) { warmed.add(m); settled.add(m); texOf(m, texs) } })
     // on a phone only what is in reach of his eyes goes up now; the rest of the town goes up as he comes to it (look/cold.ts)
     cold?.look(performance.now() / 1000)
     const uniq = [...new Set(texs)].filter(t => !cold?.isCold(t)), scanEnd = performance.now()
     let sliceStart = scanEnd, batch = 0
-    for (let i = 0; i < uniq.length; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.(0.6 * (i + 1) / uniq.length); await nextFrame(); batch = 0; sliceStart = performance.now() } }
+    for (let i = 0; i < uniq.length && !away; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.(0.5 * (i + 1) / uniq.length); await pause(); batch = 0; sliceStart = performance.now() } }
     await sharpen(null); storeFor('play')
     const uploadEnd = performance.now()
-    onProgress?.(0.6)
+    onProgress?.(0.5)
     // both lamp states: the lamps and door lights come on and go off with the hour, and a light count is a program key
     const lamps: THREE.Light[] = [...lampLights, ...doorLights], was = lamps.map(l => l.visible)
     // on a phone the hour's own lamps only, a few things at a time: the whole street sent to the compiler twice in one breath,
     // on top of its pictures, is where a phone lost the card (25.12.2026: 181 programs, two and a half seconds after the
     // pictures). The other hour's programs are made later, while he plays, one handful a second
     const onHand = phone && !!level.hood
-    if (onHand) { await spreadCompile(null, k => onProgress?.(0.6 + 0.4 * k)); lateLamps(lamps) }
+    if (onHand) {
+      await spreadCompile(null, k => onProgress?.(0.5 + 0.3 * k), 6)
+      // and every shape within reach is drawn once here, so his first frame sends nothing new
+      const near = (o: THREE.Mesh) => cold?.near(o, ROUND) ?? false, stop = () => restRun < 0 || !!away
+      if (!away) await lay.lay(near, stop, k => onProgress?.(0.8 + 0.15 * k))
+      // what came to the street while the card was up (a car, a neighbour): it used to be held back, and pop in seconds after
+      // the card had gone. It is made ready and laid here too
+      warming = false; seenGen = -1; warmGap = 0
+      for (let i = 0; first && i < 3 && !stop(); i++) { aim(1 / 60); await nextFrame() }
+      for (const till = performance.now() + 5000; first && warmBusy && !stop() && performance.now() < till;) await nextFrame()
+      if (!stop()) { cold?.look(performance.now() / 1000); await sendStreet(stop) }
+      if (!stop()) await lay.lay(near, stop, k => onProgress?.(0.95 + 0.05 * k))
+      // the phone took the card in the middle of it: the loading card stays until the street is laid again (comeBack above)
+      if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))])
+      lateLamps(lamps)
+    }
     const states = onHand ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
       lamps.forEach(l => { l.visible = states[k]! })
@@ -3597,6 +3634,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       await nextFrame()
     }
     lamps.forEach((l, i) => { l.visible = was[i]! })
+    warming = false
     // from here a look waits for a moment nobody sees (human/swap.ts)
     troupe?.unseen(false)
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
