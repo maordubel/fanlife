@@ -361,7 +361,7 @@ describe('rule life-matchday-day: A, B and C', () => {
     expect(CHALLENGES[`${TITLE_NIGHT}/crowd`]).toEqual({kind: 'carry', knocks: 2})
     expect(CHALLENGES[`${TITLE_NIGHT}/the-steps`]).toBeUndefined()
     for (const a of WAYS) expect(stepsOf(m, a).length - 1, a).toBeLessThanOrEqual(2)
-    for (const t of TRACKS) for (const st of t.stations) { const id = stationId(t, st); if (id !== TITLE_NIGHT) expect(holdsAtBarrier(missionById(id)!), id).toBe(false) }
+    for (const t of TRACKS) for (const st of t.stations) { const id = stationId(t, st); if (id !== TITLE_NIGHT) expect(holdsAtBarrier(missionById(id)!), id).toBe(!!st.lived) }
   })
   it('B · the night\'s own duty before leaving, first on every way: the strap of Dad\'s watch, taped; no other night asks it', () => {
     for (const a of WAYS) expect(stepsOf(m, a)[0], a).toEqual({do: 'collect', at: TITLE_DUTY.at, item: TITLE_DUTY.item, n: 1})

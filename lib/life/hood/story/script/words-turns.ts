@@ -73,6 +73,10 @@ export const TURN_WORDS: Record<string, string> = {
   'story.turn.the-window.work-it-off': '{neighbour} asks, very kindly, whose foot it was. It was not yours.',
   'story.turn.the-window.work-it-off.tell-dad': 'Tell her, and then Dad',
   'story.turn.the-window.work-it-off.keep-quiet': 'Keep it between you and {mate}',
+  'story.turn.hta-sixteen-years.dads-car': 'The last kick. Dad has turned his back on it. He’s waiting for your voice.',
+  'story.turn.hta-sixteen-years.dads-car.tell-it': 'Tell him',
+  'story.turn.hta-sixteen-years.dads-car.let-him-hear': 'Let him hear it',
+  'story.turn.hta-sixteen-years.dads-car.turn-away': 'Turn round with him',
   'story.m.no-ticket.aftermath.with-dad': 'Through the front, his hand on your collar. He paid at the window and never said how much.',
   'story.m.no-ticket.aftermath.radio': 'The print of a crate on the back of your legs. You can still say the whole match by heart.',
 }

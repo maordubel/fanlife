@@ -106,6 +106,8 @@ export type Mission = {
   turnAtEnd?: true
   /** the turn is said at the last whistle: it is asked when the match is over, before the end, and never on the road there */
   turnAtWhistle?: true
+  /** a night of the club that is lived in the stand, from kick-off to the whistle (`story/lived.ts`) */
+  lived?: import('./lived').Lived
   /** the oldest he can be when it is still offered: its words are said to a child (none: it never closes) */
   until?: number
   /** the last word (the screenplay's third scene): asked on the last step, answered before the end; changes people,

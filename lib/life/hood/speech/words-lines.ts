@@ -50,6 +50,7 @@ export const LINE_WORDS: Record<string, string> = {
   'sp.hta-sixteen-years.turn.1': 'The last kick.',
   'sp.hta-sixteen-years.turn.2': 'He swore he wouldn’t look.',
   'sp.hta-sixteen-years.turn.3': 'He’s waiting for your voice.',
+  'sp.hta-sixteen-years.dad.1': 'Dad has turned his back on it.',
   'sp.hta-sixteen-years.far.1': 'The last kick, on a radio kept low.',
   'sp.hta-sixteen-years.far.2': 'Nobody here to hug.',
   'sp.hta-four-days.turn.1': 'So many wrists in the air.',

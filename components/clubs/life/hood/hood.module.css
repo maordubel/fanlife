@@ -410,9 +410,10 @@
 @media (min-width: 900px) { .lgDream { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; } .lgDream > .lgNoteNone, .lgDream > .lgDreamOn { grid-column: 1 / -1; } .lgDreamOn { max-inline-size: 44rem; } }
 
 /* the match's clock on the glass: the minute only, never a score */
-.lgMatchClock { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-end: 12px; padding: 4px 10px; font-family: var(--lg-head); font-size: var(--fs-5); letter-spacing: var(--ls-label); font-variant-numeric: tabular-nums; pointer-events: none; }
+/* (under the bar on its own side: at the other end it lay over the compass and the pause button) */
+.lgMatchClock { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-start: 12px; padding: 4px 10px; font-family: var(--lg-head); font-size: var(--fs-5); letter-spacing: var(--ls-label); font-variant-numeric: tabular-nums; pointer-events: none; }
 .lgMatchClock small { display: block; font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; border-block-start: 1px dashed currentColor; margin-block-start: 2px; padding-block-start: 2px; }
-@media (min-width: 900px) { .lgMatchClock { inset-block-start: 24px; inset-inline-end: 24px; } }
+.lgStandRoute + .lgMatchClock { inset-block-start: calc(96px + var(--lg-safe-t, 0px)); }
 /* the stand he came in by (standRoute.ts): top start, opposite the clock; the end's tag leans on the club's colour */
 .lgStandRoute { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-start: 12px; max-inline-size: 60vw; padding: 4px 10px; font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; pointer-events: none; }
 .lgStandRoute[data-stand='ultras'] { border-inline-start: 3px solid var(--lg-accent, currentColor); }
@@ -429,13 +430,9 @@
 .lgFold > i[data-pane='1'] { background-position: 50% 50%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--e-out) .35s forwards; }
 .lgFold > i[data-pane='2'] { background-position: 50% 100%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--e-out) .85s forwards; }
 @keyframes lgUnfold { to { transform: rotateX(0deg); } }
-/* the scarf unfurls: a strip in the club's two colours, drawn open from one end, the fringe swaying once */
-.lgUnfurl { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); inline-size: min(78vw, 26rem); block-size: 7rem; background: linear-gradient(to inline-end, var(--sc-a) 0 12%, var(--sc-b) 12% 18%, var(--sc-a) 18% 82%, var(--sc-b) 82% 88%, var(--sc-a) 88%); border-block-end: 6px dotted var(--sc-b); clip-path: inset(0 0 0 100%); animation: lgUnfurl 1.2s var(--e-out) .1s forwards, lgFilmShirt 3.4s var(--e-out) both; }
-.lgUnfurl > i { display: none; }
-@keyframes lgUnfurl { to { clip-path: inset(0); } }
-.lgFilmShirt[data-still='true'] .lgFold, .lgFilmShirt[data-still='true'] .lgUnfurl { animation: none; clip-path: none; }
+.lgFilmShirt[data-still='true'] .lgFold { animation: none; clip-path: none; }
 .lgFilmShirt[data-still='true'] .lgFold > i { animation: none; transform: none; }
-@media (prefers-reduced-motion: reduce) { .lgFold, .lgFold > i, .lgUnfurl { animation: none; clip-path: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lgFold, .lgFold > i { animation: none; clip-path: none; transform: none; } }
 
 /* the wardrobe: his own shirts, a grid that wraps (no sideways menu), the real season SVGs */
 .lgWard { grid-column: 1 / -1; display: grid; gap: 10px; }

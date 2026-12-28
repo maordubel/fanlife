@@ -100,6 +100,7 @@ describe('love, money and the life he holds (17.12.2026)', () => {
     expect(loveOf(L({}))).toBe('single'); expect(loveOf(L({'love:status': 'married'}))).toBe('married'); expect(loveOf(L({'love:with': true}))).toBe('together')
     expect(kidsOf(L({'story:parent': true}))).toBe('own'); expect(kidsOf(L({'story:parent': true, 'love:kids': 'godchild'}))).toBe('godchild'); expect(kidsOf(L({}))).toBe('none')
     expect(wealthOf({...L({}), money: 50})).toBe('rich'); expect(wealthOf({...L({'flat:behind': true}), money: 3})).toBe('broke')
+    expect(wealthOf({...L({'home:own': true}), money: 6})).toBe('rich'); expect(wealthOf({...L({'home:own': true, 'flat:behind': true}), money: 6})).toBe('broke')
     expect(wealthOf({...L({}), money: 20})).toBe('comfortable'); expect(wealthOf({...L({}), money: 6})).toBe('getting-by')
     for (const w of WEALTH) expect(STORY_WORDS[`story.end.wealth.${w}`]).toBeTruthy()
     for (const l of LOVE_END) expect(STORY_WORDS[`story.end.love.${l}`]).toBeTruthy()

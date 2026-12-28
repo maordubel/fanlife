@@ -13,9 +13,11 @@ import {isLead, isMonday, isPrep, leaves, nightEffects} from './heist'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {byOf, giverHere, STREET_GIVERS} from './givers'
-import {CORE, expired, heldBy, isCore, isLocal, tooSoon} from './order'
+import {CORE, expired, heldBy, isCore, isLocal, isStation, tooSoon} from './order'
 import {keptFlag, metFlag} from './title-night'
 import {OWED} from './call'
+import {mayPass} from './lived'
+import {witnessOf} from './miss'
 import {MATCHDAY, STAGES, type Approach, type Cond, type Effect, type Mission, type Offer, type StageId, type StoryEvent, type StoryState} from './types'
 export type {StoryEvent, StoryState}
 
@@ -59,9 +61,14 @@ export function ahead(state: StoryState): Mission[] {
   return slot ? slot.map(id => BY_ID.get(id)!) : []
 }
 
-/** the age the life moves on to: the youngest of the next main chapter and the next shared chapter not yet lived (null: nothing ahead) */
+/** every club's own nights, in the order of his years (order.ts → isStation); only his own club's hold their needs */
+const STATIONS: readonly Mission[] = MISSIONS.filter(isStation)
+/** the next night of his own club he has not come to yet, if nothing but the years stands before it */
+const nextStation = (state: StoryState): Mission | undefined => STATIONS.find(m => !state.done.includes(m.id) && holds(state, m.needs) && state.age <= (m.until ?? Infinity))
+
+/** the age the life moves on to: the youngest of the next main chapter, the next shared chapter and the next night of his club not yet lived (null: nothing ahead) */
 export function nextAge(state: StoryState): number | null {
-  const ages = [ahead(state)[0]?.age, CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))?.age].filter((a): a is number => typeof a === 'number')
+  const ages = [ahead(state)[0]?.age, CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))?.age, ahead(state).length ? nextStation(state)?.age : undefined].filter((a): a is number => typeof a === 'number')
   return ages.length ? Math.min(...ages) : null
 }
 
@@ -96,7 +103,7 @@ export function nextMissions(state: StoryState): Offer[] {
   const aheadIds = new Set(ahead(state).map(m => m.id))
   const inFront = (id: string) => SPINE.findIndex(s => s.includes(id)) >= chapter(state)
   const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && state.age <= (m.until ?? Infinity) && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!)) && !tooSoon(m.id, state, inFront)
-  const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) })
+  const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) }, STATIONS)
   // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
   // (at 25 a life still in his parents' flat leaves before the next chapter: grownup.ts)
   const main: Offer[] = waits(state) === 0 && !held && !mustMove(state) ? ahead(state).filter(m => holds(state, m.needs)).map(m => offer(state, m, 'main')) : []
@@ -287,19 +294,21 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
   const skipped = !!m.quiet && state.open.approach === SKIP
   const how = skipped ? {id: SKIP, steps: [], effects: []} : m.approaches.find(a => a.id === state.open!.approach) ?? m.approaches[0]!
   const events: StoryEvent[] = []
-  const picked = skipped || choice === null || ((m.turnAfterGame || m.turnAtWhistle) && !choice) ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
+  const picked = skipped || choice === null || (mayPass(m) && !choice) ? null : m.complication ? m.complication.choices.find(c => c.id === choice) ?? m.complication.choices[0]! : null
   let s = apply({...state, open: null}, how.effects, events)
   if (picked) s = apply(s, picked.effects, events)
   // a big night lands the night he prepared for (heist.ts): the version, and how he knew it
   s = apply(s, [...leaves(s, m), ...nightEffects(s, m.id)], events)
   s.flags[`story:how:${m.id}`] = how.id
+  // (he heard it from outside the wall: he has not been in, whatever the evening left in his pocket)
+  if (witnessOf(s.flags, m.id) === 'heard-outside' && !state.flags['story:been-inside']) delete s.flags['story:been-inside']
   if (picked) s.flags[`story:met:${m.id}`] = picked.id
   // the route he leans into follows the last fork's lean (a lean, not a lock)
   s = {...s, route: routeOf(s)}
   if (m.kind === 'standing') s = {...s, times: {...s.times, [m.id]: (s.times[m.id] ?? 0) + 1}}
   else { s = {...s, done: [...s.done, m.id]}; s.flags[doneFlag(m.id)] = true }
   events.push({k: 'aftermath', mission: m.id, key: `story.m.${m.id}.aftermath`})
-  if (m.kind === 'main' || isCore(m.id)) {
+  if (m.kind === 'main' || isCore(m.id) || isStation(m)) {
     if (m.kind === 'main' && m.template) events.push({k: 'watch', mission: m.id, template: m.template})
     // the life moves on to the age of what comes next: the next main chapter, or a shared chapter written for a younger age (order.ts)
     const next = ahead(s)[0], to = nextAge(s)

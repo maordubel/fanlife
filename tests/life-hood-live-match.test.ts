@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {LEAVE_AFTER, MATCH_SECONDS, afterLeaving, at, chapterEnd, due, fill, minuteAt, goalPlan, liveCue, liveLine, timeline, type LiveEv} from '@/lib/life/hood/liveMatch'
+import {LEAVE_AFTER, MATCH_SECONDS, afterLeaving, at, chapterEnd, due, fill, minuteAt, matchClock, MATCH_OF_DAY, BIG_MATCH_SECONDS, goalPlan, liveCue, liveLine, timeline, type LiveEv} from '@/lib/life/hood/liveMatch'
 import {HOOD_WORDS, hoodWord} from '@/lib/life/hood/words'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
@@ -102,6 +102,14 @@ describe('LIFE · the match is lived at the ground: when the chapter may finish'
     for (const e of rest) { const line = liveLine(e, o('heard')); expect(line).not.toMatch(/\d|Alpha|Bravo|Cairo/); expect(line.length).toBeGreaterThan(5) }
     expect(afterLeaving(t2, t2.events.length)).toEqual([])
     for (const e of afterLeaving(tl, 0)) expect(liveLine(e, o('heard'))).not.toMatch(/\d/)
+  })
+})
+
+describe('LIFE · the hour on the glass and the minute beside it tell one story', () => {
+  it.each([MATCH_SECONDS, BIG_MATCH_SECONDS])('a match of %d seconds takes two halves and a break of the street\'s day, never an evening', n => {
+    let c = 1010; for (let t = 0; t < n; t++) c = matchClock(c, 1, n)
+    expect(c - 1010).toBeCloseTo(MATCH_OF_DAY, 3); expect(MATCH_OF_DAY).toBeGreaterThanOrEqual(105); expect(MATCH_OF_DAY).toBeLessThanOrEqual(115)
+    expect(matchClock(1010, -3, n)).toBe(1010)
   })
 })
 

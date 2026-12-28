@@ -41,6 +41,9 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   'story.s.pao-the-roof.end': [b('neighbour', 'roof.end.1', {mood: 'warm', gesture: 'shoulder'}), b('neighbour', 'roof.end.2', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
   'story.m.pao-the-roof.c': [b('hero', 'roof.mum.1', {as: 'thought', shot: 'close'}), b('hero', 'roof.mum.2', {as: 'thought'})],
 
+  /* ── a big night ahead: the paper goes from his hand to the boy's, the boy reads it, and only then what they need (rule life-what-is-written-happens) ── */
+  'story.heist.table': [b('them', 'table.1', {mood: 'proud', gesture: 'give'}), {who: 'hero', text: '', as: 'thought', still: 1500}, b('hero', 'table.2', {as: 'whisper', mood: 'surprised'}), b('them', 'table.3', {mood: 'smile'})],
+
   /* ── with Dad, on the way to a match (S1E3): two tickets, a hand, a place to meet, and the song that is already on ── */
   'story.m.the-way-in.offer': [b('dad', 'two.1', {mood: 'smile', gesture: 'give', prop: 'ticket'}), b('hero', 'two.2', {}), b('dad', 'two.3', {mood: 'smile', gesture: 'shrug'}), b('hero', 'two.4', {as: 'whisper', shot: 'close'}), b('dad', 'two.5', {mood: 'proud', gesture: 'shoulder', shot: 'two'})],
   'story.s.the-way-in.dad': [b('dad', 'road.1', {mood: 'warm', gesture: 'open'}), b('hero', 'road.2', {shot: 'close'}), b('dad', 'road.3', {mood: 'laugh', gesture: 'shoulder', shot: 'two'}), b('hero', 'road.4', {}), b('dad', 'road.5', {mood: 'neutral', gesture: 'point'}), b('dad', 'road.6', {as: 'shout', mood: 'laugh', gesture: 'cheer'})],

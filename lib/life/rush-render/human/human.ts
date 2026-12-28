@@ -46,6 +46,7 @@ import {clothFloor} from './farBody'
 import {cheerAim, fingers, guardArm, layOne, newArms, palmOf, partHands, remember, type Arms, type ArmWant} from './arms'
 import {handsOf, SHAPES, type Shape, type ShapeName} from './fingers'
 import {layHold, newHold, type HoldIn, type HoldName} from './holds'
+import {newsprint, paintedParts} from './print'
 import {readJoint, readRig, rigOf, type Rig} from './rig'
 import {drape, frontOf, lieOn} from './scarfLie'
 import {CLIP_HOLD, fingerHand, flatHand, handInHand, lapAim, onSkirt} from './settle'
@@ -1067,25 +1068,10 @@ const LIP_Q = new THREE.Quaternion()
 function cigarette(): THREE.BufferGeometry {
   return paintedParts([[new THREE.CylinderGeometry(0.0055, 0.0055, 0.062, 7).translate(0, 0.008, 0), '#f1efe9'], [new THREE.CylinderGeometry(0.0057, 0.0057, 0.026, 7).translate(0, -0.036, 0), '#c98a55'], [new THREE.SphereGeometry(0.0062, 7, 5).translate(0, 0.04, 0), '#ff6a2a']])
 }
-/** a folded newspaper's front page: a masthead, a picture and columns, so that what is in the hands reads as a newspaper and
- *  not as a blank board (owner, 25.12.2026). No words: at this size they would be a smear */
-function newsprint(): THREE.DataTexture {
-  const w = 96, h = 72, px = new Uint8Array(w * h * 4)
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const r = h - 1 - y, i = (y * w + x) * 4, edge = x < 5 || x > w - 6 || r < 4 || r > h - 5
-    const head = r >= 6 && r < 15 && x > 14 && x < 82 && (x * 7 + (r >> 2) * 3) % 11 < 8, rule = r === 18, photo = r >= 22 && r < 46 && x >= 8 && x < 48
-    const col = x < 50 ? r >= 50 : r >= 22, line = col && r % 3 === 0 && (x % 22) > 2 && ((x * 13 + r * 29) % 17 > 2)
-    const v = edge ? 255 : head ? 40 : rule ? 90 : photo ? 105 + ((x * 31 + r * 17) % 60) : line ? 120 : 255
-    px[i] = px[i + 1] = px[i + 2] = v; px[i + 3] = 255 }
-  const t = new THREE.DataTexture(px, w, h); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t
-}
 /** a bottle of SUNNY (lib/life/products.ts) in the fist: brown glass, its blue label, a pale cap; the neck toward +y */
 function beerBottle(): THREE.BufferGeometry {
   const v = (x: number, y: number) => new THREE.Vector2(x, y)
   return paintedParts([[new THREE.LatheGeometry([v(0, -0.09), v(0.029, -0.09), v(0.031, -0.083), v(0.031, 0.03), v(0.026, 0.055), v(0.0135, 0.085), v(0.0125, 0.135), v(0.014, 0.137), v(0.014, 0.143), v(0, 0.143)], 12), '#4a2612'], [new THREE.CylinderGeometry(0.0316, 0.0316, 0.066, 12, 1, true).translate(0, -0.03, 0), '#2f6fb0'], [new THREE.CylinderGeometry(0.0319, 0.0319, 0.02, 12, 1, true).translate(0, -0.026, 0), '#f4efe4']])
-}
-function paintedParts(list: readonly (readonly [THREE.BufferGeometry, string])[]): THREE.BufferGeometry {
-  const gs = list.map(([g, c]) => { const n = g.attributes.position!.count, col = new THREE.Color(c), a = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.toArray(a, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g })
-  const out = mergeGeometries(gs) ?? gs[0]!; for (const g of gs) if (g !== out) g.dispose(); return out
 }
 /** a soft round of breath */
 function puff(): THREE.CanvasTexture {

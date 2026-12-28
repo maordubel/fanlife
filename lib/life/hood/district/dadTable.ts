@@ -29,9 +29,13 @@ export function dadTable(o: {dad: V; door: V; ok: (x: number, z: number) => bool
 }
 
 /** where he stands once he is up: beside his chair on the boy's side, then up to 1.5 m nearer him, never through the table */
-export function upFrom(seat: V & {face: number}, boy: V, reach: number): V {
+export function upFrom(seat: V & {face: number}, boy: V, reach: number, clear?: (x: number, z: number) => boolean): V {
   const at = besideSeat(seat, boy), d = Math.hypot(boy.x - at.x, boy.z - at.z)
   if (d > 3.6 || d < 0.01) return at
+  // a boy who stands right by the chair is not stood upon: he comes to his feet an arm's length off, round the boy, on open ground
+  if (clear && d < reach - 0.12) { const c0 = tableOf(seat), a0 = Math.atan2(at.x - boy.x, at.z - boy.z)
+    for (let k = 0; k <= 7; k++) for (const s of k ? [1, -1] : [1]) { const a = a0 + s * k * 0.25, x = boy.x + Math.sin(a) * reach, z = boy.z + Math.cos(a) * reach
+      if (Math.hypot(x - seat.x, z - seat.z) > 0.55 && Math.hypot(x - c0.x, z - c0.z) > 0.75 && clear(x, z)) return {x, z} } }
   const go = Math.max(0, Math.min(1.5, d - reach)), to = {x: at.x + (boy.x - at.x) / d * go, z: at.z + (boy.z - at.z) / d * go}
   const c = tableOf(seat)
   for (let k = 1; k <= 6; k++) if (Math.hypot(at.x + (to.x - at.x) * k / 6 - c.x, at.z + (to.z - at.z) * k / 6 - c.z) < 0.7) return at

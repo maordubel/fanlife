@@ -43,15 +43,9 @@ export const heldShown = (hold: Held | null | undefined, p: HoldPose): Exclude<H
 type Kit = {flag: THREE.Group; card: THREE.Group}
 const KIT = new WeakMap<THREE.Object3D, Kit>()
 
-/** the colour of his club on the figure (the scarf's or the collar's material), else plain white */
-function clubMaterial(hero: THREE.Object3D): THREE.Material {
-  let m: THREE.Material | null = null, c: THREE.Material | null = null
-  hero.traverse(o => { const r = (o as THREE.Mesh).userData?.role; if (r === 'scarf' && !m) m = (o as THREE.Mesh).material as THREE.Material; if (r === 'collar' && !c) c = (o as THREE.Mesh).material as THREE.Material })
-  return m ?? c ?? new THREE.MeshLambertMaterial({color: '#ffffff'})
-}
-
-function build(hero: THREE.Object3D, hand: THREE.Object3D): Kit {
-  const club = clubMaterial(hero), pole = new THREE.MeshLambertMaterial({color: '#8a8a8a'})
+/** the cloth and the card are his club's own colour (read off the figure they came out white: a man has no part called a scarf until he wears one) */
+function build(hand: THREE.Object3D, colour: string): Kit {
+  const club = new THREE.MeshLambertMaterial({color: colour}), pole = new THREE.MeshLambertMaterial({color: '#8a8a8a'})
   // the flag: a short pole along the forearm, past the fist, and the cloth at its top (the arm is up, so "down the arm" is up)
   const flag = new THREE.Group()
   const p = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.9, 6), pole); p.position.y = -0.4; flag.add(p)
@@ -64,9 +58,9 @@ function build(hero: THREE.Object3D, hand: THREE.Object3D): Kit {
 }
 
 /** show what he holds in his hand now (nothing when `shown` is null) */
-export function showHeld(hero: THREE.Object3D, hand: THREE.Object3D | undefined, shown: Exclude<Held, 'scarf'> | null): void {
+export function showHeld(hero: THREE.Object3D, hand: THREE.Object3D | undefined, shown: Exclude<Held, 'scarf'> | null, colour: string): void {
   if (!hand) return
   let k = KIT.get(hero)
-  if (!k) { if (!shown) return; k = build(hero, hand); KIT.set(hero, k) }
+  if (!k) { if (!shown) return; k = build(hand, colour); KIT.set(hero, k) }
   k.flag.visible = shown === 'flag'; k.card.visible = shown === 'card'
 }

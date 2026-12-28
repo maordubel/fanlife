@@ -63,7 +63,8 @@ export type Wealth = typeof WEALTH[number]
 const PAYS = ['JOB18', 'JOB20', 'JOB23', 'JOB25']
 export function wealthOf(s: Lived & Partial<Pick<StoryState, 'money' | 'done'>>): Wealth {
   const f = s.flags, m = s.money ?? 0, held = (s.done ? pathsOf({done: s.done}) : []).filter(p => p.rank === 'held').map(p => p.code)
-  if (m >= 40 || f['home:own'] || (f['flat:luxury'] && m >= 15) || (f['money:way'] === 'big-job' && m >= 20) || held.some(c => PAYS.includes(c))) return 'rich'
+  // (a door of his own he cannot keep up is not wealth: the debt speaks first)
+  if (m >= 40 || (f['home:own'] && !f['flat:behind'] && m > 0) || (f['flat:luxury'] && m >= 15) || (f['money:way'] === 'big-job' && m >= 20) || held.some(c => PAYS.includes(c))) return 'rich'
   if (f['flat:behind'] || m <= 0 || ((f['money:way'] === 'sold' || f['money:way'] === 'borrowed') && m < 5)) return 'broke'
   return m >= 15 || f['flat:average'] ? 'comfortable' : 'getting-by'
 }

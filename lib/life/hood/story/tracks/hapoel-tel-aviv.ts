@@ -17,6 +17,7 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
   {n: 'how-many', year: 1990, giver: ['amit', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['fanzine-deadline', 'radio-dial'], keep: 'double-board', fail: 'soft',
     // Pilot B (story/knowing.ts): three ways of knowing the other ground — Dad's radio in his ear, another radio two rows down,
     // the board kept from what the terrace passes along — and the news reported, checked or passed on. No television.
+    lived: {turn: 72, end: 'stand'},
     ways: [{id: 'dads-radio', steps: [t('dad'), go('ground')]}, {id: 'board', steps: [get('kiosk', 'paper'), go('ground')], challenge: by('kickoff', 110)}, {id: 'radio', steps: [t('mate'), go('ground')]}], choices: ['pass-it-now', 'at-the-whistle', 'check-it']},
   // 2B (1991): the note signed at home and shown at the hall door, hands for the hall, or the derby through the wall,
   // which is its own ending (spec §7). Three routes, three verbs: show, sweep, listen (canon.ts → CANON_ROUTES).
@@ -31,11 +32,13 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
   // life-stand-gates): two places, two sounds (cinema/gate.ts),
   // and the Double remembers which (feel/voice.ts → CALLBACKS). The gate numbers stay off the glass until the owner says them.
   {n: 'two-gates', year: 1997, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['find-my-people', 'terrace-echo'], keep: null, flags: ['track:hta:two-ends'], fail: 'none',
+    lived: {turn: 'whistle', end: 'home'},
     ways: [{id: 'dads-gate', steps: [t('dad'), go('ground')]}, {id: 'friends-gate', steps: [t('mate'), go('ground')]}], choices: ['stay-your-end', 'cross-at-the-whistle']},
   // 10B (1999): Gate 7 and Gate 5 arrive separately (canon 1999-cup). Ofir's lot in the Gate 5 minibus, in early with the
   // ticket, Dad's car with the Gate 7 men, or the radio somewhere else (the army, a shift): arriving at the penalties and
   // listening elsewhere each close on their own. In the shoot-out he controls breath and looking, never the kicks.
   {n: 'sixteen-years', year: 1999, giver: ['ofir', 'mate'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['penalty-wall', 'four-sightlines'], keep: 'cup-ticket', fail: 'soft',
+    lived: {turn: 121, end: 'stand'},
     ways: [{id: 'stand-with-him', steps: [t('mate'), go('ground')], challenge: careful(2)}, {id: 'early', steps: [t('kiosk'), go('ground')]}, {id: 'dads-car', steps: [t('dad'), go('ground')]}, {id: 'elsewhere', steps: [go('home'), t('neighbour')], stays: true}], choices: ['tell-it', 'let-him-hear', 'turn-away']},
   // 11B-a (2000): a small ground in the Hatikva quarter, where a draw is enough. How and with whom he arrives matters more
   // than the score: Dad's hand among the Gate 7 men, or the away end's steps with the Gate 5 lot. First the night's duty
@@ -49,5 +52,6 @@ export const HAPOEL_TA: Track = {club: 'hapoel-tel-aviv', key: 'hta', born: 1978
   // 11B-b (2000): the cup final four days later, lived (it was a page at home). Which gate he goes in by (Gate 7 with Dad,
   // Gate 5 with the lads); the page of two half-tickets, and where Mum lets it hang, is what the next day keeps. The Double recalls his gates.
   {n: 'the-double', year: 2000, giver: ['kobi', 'dad'], place: 'ground', where: 'stand', day: 'matchday', verbs: ['find-my-people', 'who-was-there'], keep: 'double-page', fail: 'soft',
+    lived: {turn: 'home', end: 'home'},
     ways: [{id: 'gate-7', steps: [t('dad'), go('ground')]}, {id: 'gate-5', steps: [t('mate'), go('ground')], challenge: careful(2)}], choices: ['kitchen-wall', 'his-room']},
 ]}

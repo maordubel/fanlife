@@ -17,7 +17,7 @@ const CLUBS = ['aek-athens', 'olympiacos', 'panathinaikos'] as const
 const LINES: Record<string, string> = {...el, ...speechEl, ...madeEl}
 const cast = Object.entries(el as Record<string, string>).filter(([k]) => CLUBS.some(c => k.startsWith(`hood.cast.club.${c}.`))).map(([, v]) => v)
 /** every man the archive writes in Greek letters: the albums, the talk and the great nights print no other (manShown, nameOf) */
-const people = Object.values(archiveEl as Record<string, string>).filter(v => /^\p{Lu}\p{Ll}+( \p{L}[\p{L}-]+){1,3}$/u.test(v) && !/Κύπελλο|Κυπέλλου|Αστέρας|Τελικός|(Μαδρίτ|Βρέμ|Λιέγ|Βιένν)ης$|(Λισαβόν|Μπρατισλάβ|Πράγ|Βαρσοβί|Σόφι|Μόσχ)ας$/.test(v))
+const people = Object.values(archiveEl as Record<string, string>).filter(v => /^\p{Lu}\p{Ll}+( \p{L}[\p{L}-]+){1,3}$/u.test(v) && !/Κύπελλο|Κυπέλλου|Πρωτάθλημα|Αστέρας|[Ττ]ελικός|(Μαδρίτ|Βρέμ|Λιέγ|Βιένν)ης$|(Λισαβόν|Μπρατισλάβ|Πράγ|Βαρσοβί|Σόφι|Μόσχ)ας$/.test(v))
 
 beforeAll(async () => setScreenLang('el', await loadLang('el')))
 afterAll(() => setScreenLang('en', {}))

@@ -53,6 +53,12 @@ export const FIRST: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.half-a-loaf.offer': [b('dad', 'loaf.1', {mood: 'warm', gesture: 'give', prop: 'coin'}), b('hero', 'loaf.2', {cut: true}), b('dad', 'loaf.3', {over: true, mood: 'neutral', gesture: 'point'}), b('dad', 'loaf.4', {as: 'whisper', mood: 'worried', gesture: 'nod'})],
   'story.s.half-a-loaf.yards': [b('mate', 'loaf.yards.1', {as: 'whisper', mood: 'worried', gesture: 'point', prop: 'ball'}), b('hero', 'loaf.yards.2', {shot: 'close'}), b('mate', 'loaf.yards.3', {as: 'shout', mood: 'laugh', shot: 'two'})],
   'story.s.half-a-loaf.road': [b('mate', 'loaf.road.1', {mood: 'smile', gesture: 'point'}), b('hero', 'loaf.road.2', {shot: 'close'}), b('mate', 'loaf.road.3', {mood: 'laugh', gesture: 'shrug', shot: 'two'})],
+  /* the news (M01), and who has come to hear them; the knot on the stairs (M06) */
+  'story.m.m01-frequency.c': [b('n', 'freq.turn.1', {as: 'aside'}), b('n', 'freq.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.m06-double-knot.c': [b('n', 'knot.turn.1', {as: 'aside'}), b('n', 'knot.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.f02-colour.c': [b('mate', 'chair.turn.1', {mood: 'smile', gesture: 'point', shot: 'close'})],
+  /* the big one again (M02), and a boy who shows him where */
+  'story.m.m02-left-foot.c': [b('n', 'left.turn.1', {as: 'aside'}), b('n', 'left.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.half-a-loaf.c': [b('n', 'loaf.turn.1', {as: 'aside'}), b('n', 'loaf.turn.2', {as: 'aside', shot: 'close'})],
 }
 

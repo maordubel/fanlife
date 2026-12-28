@@ -53,7 +53,7 @@ export function parseStory(v: unknown): StorySave | null {
   const open = isObj(o.open) && typeof o.open.id === 'string' && typeof o.open.approach === 'string' ? {id: o.open.id, approach: o.open.approach} : null
   const state: StoryState = {
     v: 1, age: Math.max(6, Math.min(STAGES[STAGES.length - 1]!.ages[1], Math.floor(num(o.age, base.age)))), week: Math.max(1, Math.floor(num(o.week, 1))), day: Math.max(0, Math.min(6, Math.floor(num(o.day, base.day)))),
-    money: Math.max(0, num(o.money, 0)), rep: num(o.rep, 0), flags, bonds, keeps: strs(o.keeps), done: strs(o.done, 256), times, open,
+    money: Math.max(0, num(o.money, 0)), rep: num(o.rep, 0), flags, bonds, /* (a whole life keeps more than sixty things and lives more than two hundred: a cut here lost the last of them) */ keeps: strs(o.keeps, 1024), done: strs(o.done, 4096), times, open,
     route: ROUTES.includes(o.route as StoryState['route']) ? o.route as StoryState['route'] : 'family',
   }
   return {state, plan: typeof v.plan === 'string' ? v.plan : null, choice: typeof v.choice === 'string' ? v.choice : null}

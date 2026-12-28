@@ -25,13 +25,14 @@ import type {HoodJob, PersonId} from '../types'
 import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, visitNow, walkAway, waits} from './director'
 import {cityStory} from '../district/direction'
 import {routeTo} from '../district'
-import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
+import {climbs, toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
 import {STORY_WORDS} from './words'
 import {FLARE_OUT} from './flare'
-import {turnStep} from './way-acts'
+import {TURN_INSIDE, turnStep} from './way-acts'
+import {livedAs, mayPass, turnInMatch} from './lived'
 import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
@@ -256,7 +257,9 @@ function storyTalkPlain(play: StoryPlay, who: PersonId, here: HereNow): TalkScri
   // its lead (the step the night waits for) is the table person's own offer too, so the night is never only behind a card
   // (what belongs to somebody who is here today is theirs to ask: they come with it themselves, `bringerOf`)
   const offers = nextMissions(play.state).filter(o => !o.mission.prep || isMonday(o.mission) || isLead(o.mission))
-  const mine = offers.filter(o => bringerOf(play, here, o.mission) === who)
+  const his = offers.filter(o => bringerOf(play, here, o.mission) === who), closes = (o: typeof his[number]) => o.why === 'main' ? 0 : o.mission.until ?? Infinity
+  // four are put to him at once: when there are more, what closes with these years is said before what can wait
+  const mine = his.length > 4 ? his.map((o, i) => ({o, i})).sort((a, b) => { const x = closes(a.o), y = closes(b.o); return x === y ? a.i - b.i : x - y }).map(q => q.o) : his
   if (!mine.length && !(who === 'dad' && waits(play.state) > 0) && offers[0]?.mission.giver === who) return sentTalk(who)
   const nodes: Record<string, TalkNode> = {later}
   for (const o of mine) {
@@ -286,7 +289,7 @@ function storyTalkPlain(play: StoryPlay, who: PersonId, here: HereNow): TalkScri
 export const TURN_ELSEWHERE: readonly string[] = ['hta-cup-stall/tv-with-dad', 'hta-sixteen-years/elsewhere']
 /** the ways whose own first line already answered the mission's question: they are asked their own, with the same answers (words: `script/words-turns.ts`) */
 export const TURN_OF_THE_WAY: ReadonlySet<string> = new Set([
-  'aek-other-room/now', 'aek-return-it/tear', 'oly-unfold/corridor', 'stp-ink-runs/skip-letter', 'fen-busy-line/own-up', 'raj-stamp/by-hand', 'raj-after-a-loss/let-dad', 'raj-changed-hand/record', 'zri-through-the-window/ask', 'zri-which-cup/friend-shows', 'home-a-sentence/say-it-now', 'draw-the-window/the-holder', 'intl-scarf/the-shift-lead', 'r-story-s3/ask-someone', 'found-morning/trained-hand', 'first-away/the-crew', 'no-ticket/ask-dad', 'no-ticket/radio', 'the-window/own-up', 'md12-back/seat', 'the-window/work-it-off',
+  'aek-other-room/now', 'aek-return-it/tear', 'oly-unfold/corridor', 'stp-ink-runs/skip-letter', 'fen-busy-line/own-up', 'raj-stamp/by-hand', 'raj-after-a-loss/let-dad', 'raj-changed-hand/record', 'zri-through-the-window/ask', 'zri-which-cup/friend-shows', 'home-a-sentence/say-it-now', 'draw-the-window/the-holder', 'intl-scarf/the-shift-lead', 'r-story-s3/ask-someone', 'found-morning/trained-hand', 'first-away/the-crew', 'no-ticket/ask-dad', 'no-ticket/radio', 'the-window/own-up', 'md12-back/seat', 'the-window/work-it-off', 'hta-sixteen-years/dads-car',
 ])
 /** the words of the turn he is given: the mission's, or his way's own */
 export const turnKey = (m: Mission, plan?: string | null): string => plan && (TURN_ELSEWHERE.includes(plan) || TURN_OF_THE_WAY.has(plan)) ? `story.turn.${plan.replace('/', '.')}` : `story.m.${m.id}.c`
@@ -317,9 +320,13 @@ export function turnNow(owed: Mission | null, o: {place: 'barrier' | 'radio' | n
   return o.place !== 'barrier' || o.end === 'left' ? null : o.end === 'full-time' ? 'ask' : 'match'
 }
 
-/** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version. */
+/** what the whistle asks on a night that ends at home, still unanswered though he lived the night to its end: it is put to him again on his way */
+export const whistleOwed = (m: Mission, play: StoryPlay): boolean =>
+  !!m.complication && !!m.turnAtWhistle && m.lived?.end === 'home' && !play.choice && !play.asked && livedAs(play.state.flags, m.id)?.end === 'full-time'
+
+/** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version; one that happens in the ground (`TURN_INSIDE`, `climbs`) is counted with it, and is asked past the gate. */
 const TURNS = new Map<string, number>()
-const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) { const way = plan.split('/')[1] ?? '', wrote = m.approaches.some(a => a.id === way) ? stepsOf(m, way).length : steps; TURNS.set(k, turnStep(m, way, Math.min(steps, wrote))) } return TURNS.get(k)! }
+const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) { const way = plan.split('/')[1] ?? '', wrote = m.approaches.some(a => a.id === way) ? stepsOf(m, way).length : steps; TURNS.set(k, m.lived?.turn === 'gate' ? Math.max(0, steps - (m.lived.end === 'home' && steps > wrote ? 3 : 2)) : steps > wrote || climbs(m, way) ? (TURN_INSIDE.has(m.id) || climbs(m, way) ? Math.max(0, steps - 2) : turnStep(m, way, wrote)) : turnStep(m, way, steps)) } return TURNS.get(k)! }
 
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */
 export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null {
@@ -327,7 +334,9 @@ export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null
   const m = missionById(play.plan.split('/')[0]!)
   const j = run.level.hood!.jobs[0]
   // (a turn of the last whistle, or of the place he ends at, is the end's: `owesTurn`)
-  if (!m?.complication || !j || m.turnAtWhistle || m.turnAtEnd) return null
+  if (!m?.complication || !j || m.turnAtWhistle || m.turnAtEnd || turnInMatch(m) !== null) return null
+  // (a turn of the home he comes back to waits until he is at its door: story/lived.ts)
+  if (m.lived?.turn === 'home') { const L = run.level.steps?.[j.from + j.steps - 1]; return run.sim.step === j.from + j.steps - 1 && (!L || Math.hypot(L.x - run.sim.x, L.z - run.sim.z) < 9) ? m : null }
   // a turn about the game waits for the game (`act:<mission>`: how it went), and is not put to one who would not play it
   if (m.turnAfterGame) { if (!playedIt(m, play)) return null }
   // every other turn is asked where it is written for: at the end of his way, after his game (way-acts.ts → turnStep)
@@ -451,7 +460,7 @@ export function finishStory(run: HoodRun, sl: StoryLevel, play: StoryPlay): {pla
   // (he was taken out with the flare before the question came: nobody answers it for him)
   const unasked = !play.choice && play.state.flags[FLARE_OUT] === id
   const out = resolve(play.state, play.choice ?? (unasked ? null : undefined))
-  const choice = mission.complication && !unasked && !((mission.turnAfterGame || mission.turnAtWhistle) && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
+  const choice = mission.complication && !unasked && !(mayPass(mission) && !play.choice) ? (mission.complication.choices.find(c => c.id === play.choice) ?? mission.complication.choices[0]!).id : null
   // the matchday card (matchday-card.ts): where he stood, with whom, what he knew; committed once, here, the one story writer
   const next = newPlay(commitMatchday(out.state, mission, approach))
   // (a new week's loose sticker is laid here too: keepOff)

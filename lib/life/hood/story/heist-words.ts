@@ -19,9 +19,9 @@ const NIGHT: Record<string, string> = {
   'story.heist.the-new-gate.word': '“The new ground opens. Nobody knows the way in yet.”',
   'story.heist.nobody-went-home.word': '“If they do it on Saturday, nobody in this street sleeps.”',
   // 2 · the kitchen table: why the one thing the night waits for comes first, night by night (rule life-matchday-day B)
-  'story.heist.the-way-in.first': 'First time in. Who walks you through the gate comes first.',
+  'story.heist.the-way-in.first': 'First time in. Dad has the tickets. Who walks you through the gate comes first.',
   'story.heist.no-ticket.first': 'Not a ticket left in the street. The one who found the gap first.',
-  'story.heist.first-away.first': 'The coach waits for nobody. Know who you’re going with first.',
+  'story.heist.first-away.first': 'Your ticket’s on the coach. It waits for nobody. Know who you’re going with first.',
   'story.heist.too-dear.first': 'The ticket costs more than you’ve ever held. The money first.',
   'story.heist.the-end.first': 'Derby week. The flag is ready before anything else.',
   'story.heist.away-abroad.first': 'In a crowd like that, you hold his ticket and he holds yours. Who you go with first.',
@@ -44,7 +44,7 @@ const NIGHT: Record<string, string> = {
 const SHARED: Record<string, string> = {
   'story.heist.word.ok': 'Tell Dad.',
   // 2 · the kitchen table
-  'story.heist.table': 'The kitchen table. Dad pushes the paper over. Three questions.',
+  'story.heist.table': '“Look. We’re in the paper.” It goes from hand to hand. “Three things first.”',
   'story.heist.table.again': '“Saturday. One thing first.”', 'story.heist.table.open': 'Sit at the table', 'story.heist.table.title': 'The kitchen table', 'story.heist.table.hud': 'The table',
   'story.heist.table.done': 'Done', 'story.heist.table.doing': 'On it', 'story.heist.table.as-it-stands': 'As it stands:', 'story.heist.table.close': 'Up from the table',
   // fast pace (21.12.2026): the one the night waits for, and the two errands

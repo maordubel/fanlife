@@ -30,10 +30,10 @@ export const SET_THINGS: readonly SetThing[] = [
 /** the bible's prop uses, where each is in the set (`places/shop.ts` keeps every id) */
 export const SET_AT: Record<string, readonly [number, number]> = {
   window: [1.2, 1.15], door: [3.3, 0.5], display: [5.4, 1.15], sign: [3.3, 0.9], bench: [1.02, 3.5],
-  rack: [5.0, 2.6], hanger: [5.2, 6.8], table: [2.9, 3.6], scarves: [4.9, 7.8], caps: [5.0, 1.7], mirror: [1.1, 8.4], price: [2.9, 4.8], case: [3.8, 7.6],
+  rack: [5.0, 2.6], hanger: [5.2, 6.8], table: [2.9, 3.6], scarves: [4.9, 7.8], caps: [5.0, 1.7], mirror: [0.95, 8.2], price: [2.9, 4.8], case: [3.8, 7.6],
   'fit-mirror': [5.95, 10.6], hook: [6.3, 10.0], 'fit-bench': [5.9, 10.35], curtain: [5.9, 9.15], return: [5.0, 9.1],
   register: [4.2, 8.85], bag: [3.1, 8.85], terminal: [4.6, 8.85], receipt: [3.6, 8.85], tray: [2.4, 8.85],
-  frame: [0.95, 9.5], tickets: [1.0, 10.1], model: [1.4, 8.85], album: [1.0, 10.45], label: [0.9, 8.6],
+  frame: [0.6, 9.72], tickets: [0.65, 10.2], model: [1.55, 8.75], album: [1.45, 10.2], label: [1.5, 9.35],
 }
 
 export type SetSlot = {id: string; kind: 'hang' | 'dress' | 'fold' | 'shelf' | 'cap' | 'scarf' | 'frame'; x: number; y: number; z: number; face: number; w: number; h: number; stand: {x: number; y: number}; lead?: true; deep?: number}

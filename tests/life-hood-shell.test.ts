@@ -9,7 +9,9 @@ import {hoodLevel, type HoodClub} from '@/lib/life/hood/level'
 import {acceptJob, hoodBot, lineFor, personNear, startHood, stepHood, type HoodRun} from '@/lib/life/hood/run'
 import {missionById, newLife, stepsOf} from '@/lib/life/hood/story/director'
 import {newPlay, storyLevel, wantsComplication} from '@/lib/life/hood/story/play'
-import {turnStep} from '@/lib/life/hood/story/way-acts'
+import {asksInside, turnStep} from '@/lib/life/hood/story/way-acts'
+import {climbs} from '@/lib/life/hood/story/job'
+import {turnInMatch} from '@/lib/life/hood/story/lived'
 import {accentFor, brandAccent, CREAM, LIME, NAVY, cleanName, clockText, contrast, initialShell, reduce, simRuns, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, scriptKeys, talkScript, type TalkCtx} from '@/lib/life/hood/talk'
 import {bagOf, carryOf} from '@/lib/life/hood/bag'
@@ -142,11 +144,13 @@ describe('shell · conversations', {timeout: 60_000}, () => {
     const sl = storyLevel(hoodLevel(await clubOf('hapoel-tel-aviv'), 1)), late: string[] = []; let rails = 0
     for (const [plan, p] of Object.entries(sl.plans)) {
       const [id, way] = plan.split('/') as [string, string], m = missionById(id)
-      if (!p || !m?.complication || m.turnAfterGame || m.turnAtWhistle || !m.approaches.some(a => a.id === way)) continue
+      if (!p || !m?.complication || m.turnAfterGame || m.turnAtWhistle || turnInMatch(m) !== null /* asked by the minute, in the stand: story/lived.ts */ || !m.approaches.some(a => a.id === way)) continue
       const wrote = stepsOf(m, way).length, n = p.job.steps, play = {...newPlay({...newLife(), age: m.age, open: {id, approach: way}}), plan}
       if (n > wrote) rails++
       const due = Array.from({length: n}, (_, s) => s).find(s => wantsComplication({job: 'active', sim: {step: s}, level: {hood: {jobs: [{from: 0, steps: n}]}}} as unknown as HoodRun, play))
-      if (due !== turnStep(m, way, Math.min(wrote, n)) + 1) late.push(`${plan}: ${due}`)
+      // (a turn written for the stand is asked past the gate, and one written for home at its door: his last step ahead of him, way-acts.ts → asksInside)
+      const last = asksInside(m) || climbs(m, way) || m.lived?.turn === 'home'
+      if (due !== (last ? n - (m.lived?.turn === 'gate' && m.lived.end === 'home' ? 2 : 1) : turnStep(m, way, Math.min(wrote, n)) + 1)) late.push(`${plan}: ${due}`)
     }
     expect(rails).toBeGreaterThan(5); expect(late).toEqual([])
   })

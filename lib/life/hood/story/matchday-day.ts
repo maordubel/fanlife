@@ -103,7 +103,7 @@ export const NIGHT_TOLD: ReadonlySet<string> = new Set(['first-away', 'too-dear'
  */
 export const CANON_AWAY: Readonly<Record<string, readonly string[]>> = {}
 
-type NightLike = Pick<Mission, 'id' | 'kind' | 'day' | 'template' | 'converge' | 'approaches'>
+type NightLike = Pick<Mission, 'id' | 'kind' | 'day' | 'template' | 'converge' | 'approaches' | 'lived'>
 const atGround = (s: Mission['converge']): boolean => s.do === 'reach' && s.at === 'ground'
 /** the steps this way really walks: its own, then the converge unless the way stays where it is (`Approach.stays`) */
 const walked = (m: NightLike, approach: string): Mission['converge'][] | null => {
@@ -111,7 +111,7 @@ const walked = (m: NightLike, approach: string): Mission['converge'][] | null =>
   return a ? [...a.steps, ...(a.stays ? [] : [m.converge])] : null
 }
 /** the way ends at the ground, so the night is held at the barrier and lived (job.ts → endsInside) or told */
-const endsAtGround = (m: NightLike, approach: string): boolean => { const w = walked(m, approach); return !!w?.length && atGround(w[w.length - 1]!) }
+const endsAtGround = (m: NightLike, approach: string): boolean => { const w = walked(m, approach); return !!w?.length && (atGround(w[w.length - 1]!) || (!!m.lived && w.some(atGround))) }
 
 /**
  * The day of a big night on one way of it, phase by phase, in the order he lives them. A phase the game does not play on
@@ -120,7 +120,7 @@ const endsAtGround = (m: NightLike, approach: string): boolean => { const w = wa
 export function nightDay(m: NightLike, approach: string): DayBeat[] {
   const out: DayBeat[] = [], w = walked(m, approach)
   // a club station held at the barrier (`title-night.ts → HELD_STATIONS`) is lived as a big night; its night is the track's
-  const held = HELD_STATIONS.has(m.id)
+  const held = HELD_STATIONS.has(m.id) || !!m.lived
   if ((m.kind !== 'main' && !held) || m.day !== 'matchday' || (!m.template && !held) || !w) return out
   // a way that stays away from the ground (no ticket: the kiosk's crate): no gate and no place, the match is on the radio
   // to the whistle, and the paper in the morning (the archive card says "on the radio", HoodHost → story.archive.radio)

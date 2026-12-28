@@ -29,6 +29,15 @@ export const NIGHT_BEFORE: Readonly<Record<string, readonly string[]>> = {'know-
 export const NIGHT_AFTER: Readonly<Record<string, string>> = {'hta-how-many': 'no-ticket'}
 export const tooSoon = (id: string, state: Pick<StoryState, 'done'>, isAhead: (chapter: string) => boolean): boolean => { const c = NIGHT_AFTER[id]; return !!c && !state.done.includes(c) && isAhead(c) }
 
+/**
+ * Rule 4 (28.12.2026): A NIGHT OF THE CLUB IS NEVER PASSED BY. A club's own station stands on a real night. A boy who
+ * followed the story from chapter to chapter turned twenty-two and then twenty-three with the title and the cup still
+ * offered to him in the list, and nobody ever said that they had happened. So the life moves on to a station's own year
+ * (`director.nextAge`), and the next chapter of a later year waits for it: he is there, or hears it, or stays away, by
+ * the way he picks; the night itself is not skipped.
+ */
+export const isStation = (m: Pick<Mission, 'id' | 'kind' | 'aftermath'>): boolean => m.kind === 'side' && m.aftermath.some(e => 'flag' in e && e.flag === `track:${m.id}:where`)
+
 /** (the life also moves on to a shared chapter's own age: `director.nextAge`) */
 const stageIx = (age: number): number => { const i = STAGES.findIndex(s => age >= s.ages[0] && age <= s.ages[1]); return i < 0 ? STAGES.length - 1 : i }
 export const stageAtAge = (age: number): StageId => STAGES[stageIx(age)]!.id
@@ -46,16 +55,20 @@ export const expired = (state: Pick<StoryState, 'age'>, m: Pick<Mission, 'id' | 
   isElective(m) && stageIx(state.age) > stageIx(m.age) + grace(m.id)
 /** a biography's beat stays open one stage longer: the lean that opens it can land on the very chapter that ends its
  *  stage (F10 and F11 lean to the away life at 18 and 19), and a lean with no way left to follow it is a hole (audit, 16.12.2026) */
-const grace = (id: string): number => (id.startsWith('bio-') ? 1 : 0)
+/** (so does an arc of the screenplay: somebody who came over with a thing of his own may be what the last weeks of a stage
+ *  went on, and the arc is still his the year after) */
+const grace = (id: string): number => (id.startsWith('bio-') || id.startsWith('arc-') ? 1 : 0)
 
 /**
  * Rule 1: the shared chapter the next main chapter waits for, or null. `available` says whether a mission could be
  * offered now (its age is reached and its needs hold): a chapter that cannot be offered never holds anything up.
  */
-export function heldBy(state: Pick<StoryState, 'age' | 'done'>, next: Pick<Mission, 'id' | 'age'> | null, available: (id: string) => boolean): string | null {
+export function heldBy(state: Pick<StoryState, 'age' | 'done'>, next: Pick<Mission, 'id' | 'age'> | null, available: (id: string) => boolean, stations: readonly Pick<Mission, 'id' | 'age'>[] = []): string | null {
   if (!next) return null
   const station = state.age === next.age ? NIGHT_BEFORE[next.id]?.find(s => !state.done.includes(s) && available(s)) : undefined
   if (station) return station
+  const night = stations.find(s => s.age < next.age && !state.done.includes(s.id) && available(s.id))
+  if (night) return night.id
   for (const id of CORE) {
     if (state.done.includes(id) || !available(id)) continue
     const c = [...CHAPTERS, ...CHAPTERS_LATE].find(x => x.id === id)!

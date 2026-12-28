@@ -33,6 +33,7 @@ export const LINES: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.hta-sixteen-years.done': [b('them', 'hta-sixteen-years.done.1', {mood: 'neutral'}), b('them', 'hta-sixteen-years.done.2', {mood: 'warm', gesture: 'shoulder', as: 'whisper'})],
   'story.s.hta-sixteen-years.stand-with-him': [b('them', 'hta-sixteen-years.stand-with-him.1', {mood: 'worried', gesture: 'shoulder'}), b('them', 'hta-sixteen-years.stand-with-him.2', {mood: 'warm', as: 'whisper'})],
   'story.m.hta-sixteen-years.c': [b('n', 'hta-sixteen-years.turn.1', {as: 'aside'}), b('n', 'hta-sixteen-years.turn.2', {as: 'aside'}), b('n', 'hta-sixteen-years.turn.3', {as: 'aside', shot: 'close'})],
+  'story.turn.hta-sixteen-years.dads-car': [b('n', 'hta-sixteen-years.turn.1', {as: 'aside'}), b('n', 'hta-sixteen-years.dad.1', {as: 'aside'}), b('n', 'hta-sixteen-years.turn.3', {as: 'aside', shot: 'close'})],
   'story.turn.hta-sixteen-years.elsewhere': [b('n', 'hta-sixteen-years.far.1', {as: 'aside'}), b('n', 'hta-sixteen-years.far.2', {as: 'aside', shot: 'close'})],
   'story.m.hta-four-days.c': [b('n', 'hta-four-days.turn.1', {as: 'aside'}), b('n', 'hta-four-days.turn.2', {as: 'aside'}), b('n', 'hta-four-days.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.hta-the-double.offer': [b('them', 'hta-the-double.offer.1', {mood: 'smile', gesture: 'shrug', as: 'whisper'}), b('them', 'hta-the-double.offer.2', {mood: 'smile', gesture: 'open', as: 'whisper'}), b('them', 'hta-the-double.offer.3', {mood: 'warm', gesture: 'nod', as: 'whisper'})],

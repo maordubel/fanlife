@@ -12,7 +12,9 @@ import {HOOD_WORDS} from './words'
 export const enLine = (key: string | null | undefined): string | null => (key ? STORY_WORDS[key] ?? HOOD_WORDS[key] ?? null : null)
 export type Said = {/** the thing's id in the noun table */ id: string; art: Art}
 /** the first thing an English line names */
-export const thingSaid = (en: string | null | undefined): Said | null => { const f = thingIn(en); return f ? {id: f.thing.id, art: f.thing.art!} : null }
+/** the ball of the other game has no drawing of ours yet: a football beside its name would be a lie */
+const OTHER_BALL = /\borange ball\b/i
+export const thingSaid = (en: string | null | undefined): Said | null => { const f = en && OTHER_BALL.test(en) ? null : thingIn(en); return f ? {id: f.thing.id, art: f.thing.art!} : null }
 
 /** the thing on a small card (the banner lane, a gesture, a miss): the first of these lines that names one */
 export function thingOnCard(year: number | null | undefined, ...keys: (string | null | undefined)[]): {id: string; art: Art; year?: number | null} | undefined {
