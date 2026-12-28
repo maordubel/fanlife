@@ -45,7 +45,7 @@ function uvs(g: T.BufferGeometry, t: T.Texture | null | undefined) {
  *  back as a picture in the mesh's own uv: Blender has the light, the game has the look. */
 const baked = new Map<string, string>()
 function bake(gl: T.WebGLRenderer, m: T.Mesh, size: number): string | null {
-  const src = m.material as T.MeshStandardMaterial, g = m.geometry; if (Array.isArray(m.material) || !g.attributes.uv || !(src.map && src.name) || src.onBeforeCompile.toString().length < 41 || /groom|hair|lashes|mouth|wisp|brows|beard|moustache/i.test(src.name) || !/Standard|Physical/.test(src.type)) return null
+  const src = m.material as T.MeshStandardMaterial, g = m.geometry; if (Array.isArray(m.material) || !g.attributes.uv || !(src.map && src.name) || src.onBeforeCompile.toString().length < 41 || /kit_shirt|kit_collar|groom|hair|lashes|mouth|wisp|brows|beard|moustache/i.test(src.name) || !/Standard|Physical/.test(src.type)) return null
   const t0 = performance.now(), key = src.uuid + g.uuid; if (baked.has(key)) return baked.get(key)!
   const c = src.clone(), old = src.onBeforeCompile, off = {value: new T.Vector2()}, say = src.customProgramCacheKey.bind(src); c.side = T.DoubleSide; c.transparent = false; c.alphaTest = 0; c.depthTest = c.depthWrite = false; c.fog = false; c.toneMapped = false
   c.customProgramCacheKey = () => 'bake|' + say()
@@ -129,4 +129,18 @@ async function dump(o: Ask) {
   gl.dispose()
   return {fps, frames: F, size: at, hands, meshes: out, images: [...images.keys()]}
 }
-Object.assign(window, {__dump: dump, __image: (k: string) => images.get(k), __part: (a: number, b: number) => { const u = (window as unknown as {__bin: Uint8Array}).__bin.subarray(a, b); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s) }, __looks: lookIndex})
+/** the street of the running game, as it stands (its own scene, handed over by the page that plays it) */
+function street(scene: T.Object3D, box?: [number, number, number, number]) {
+  chunks.length = 0; at = 0; images.clear(); const out: Mesh[] = [], v = new T.Vector3(), odd: Record<string, number> = {}
+  for (const m of meshes(scene)) {
+    if ((m as unknown as {isBatchedMesh?: boolean}).isBatchedMesh) odd.batched = (odd.batched ?? 0) + 1
+    if ((m as unknown as T.SkinnedMesh).isSkinnedMesh) continue
+    if (box && !(m as unknown as T.InstancedMesh).isInstancedMesh) { m.geometry.computeBoundingSphere(); v.copy(m.geometry.boundingSphere!.center).applyMatrix4(m.matrixWorld); const r = m.geometry.boundingSphere!.radius * m.matrixWorld.getMaxScaleOnAxis(); if (v.x + r < box[0] || v.x - r > box[1] || v.z + r < box[2] || v.z - r > box[3]) continue }
+    let p: T.Object3D | null = m, path = ''; while (p) { path = `${p.name}/${path}`; p = p.parent }
+    try { out.push({...one(m, 'set', false), path}) } catch (e) { odd[String(e).slice(0, 80)] = (odd[String(e).slice(0, 80)] ?? 0) + 1 }
+  }
+  const all = new Uint8Array(at); let q = 0; for (const x of chunks) { all.set(new Uint8Array(x), q); q += x.byteLength }
+  ;(window as unknown as {__bin: Uint8Array}).__bin = all
+  return {fps: 30, frames: 1, size: at, meshes: out, images: [...images.keys()], odd}
+}
+Object.assign(window, {__street: street, __dump: dump, __image: (k: string) => images.get(k), __part: (a: number, b: number) => { const u = (window as unknown as {__bin: Uint8Array}).__bin.subarray(a, b); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s) }, __looks: lookIndex})

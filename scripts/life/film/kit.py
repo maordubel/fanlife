@@ -22,7 +22,8 @@ def world(color, strength=1.0):
     n = bpy.context.scene.world.node_tree.nodes['Background']; n.inputs[0].default_value = (*color, 1); n.inputs[1].default_value = strength
 
 class Scene:
-    def __init__(self, folder, skip=None, tweak=None):
+    def __init__(self, folder, skip=None, tweak=None, lit=False):
+        self.lit = lit
         self.dir, self.meta = folder, json.load(open(os.path.join(folder, 'geo.json')))
         self.raw = np.memmap(os.path.join(folder, 'geo.bin'), dtype=np.uint8, mode='r'); self.img = {}; self.mats = {}; self.live = []; self.objs = []; self.groups = {}; self.tweak = tweak
         for m in self.meta['meshes']:
@@ -53,7 +54,7 @@ class Scene:
             v = N.new('ShaderNodeVertexColor'); v.layer_name = 'col'; out = mul(v.outputs[0], out if out else [max(0, c) for c in col])
         if a.get('inst'):
             v = N.new('ShaderNodeObjectInfo'); out = mul(v.outputs['Color'], out if out else [max(0, c) for c in col])
-        if a['type'] == 'MeshBasicMaterial':
+        if a['type'] == 'MeshBasicMaterial' and not self.lit:
             if out: L.new(out, p.inputs['Emission Color'])
             else: p.inputs['Emission Color'].default_value = (*col, 1)
             p.inputs['Emission Strength'].default_value = 1; p.inputs['Base Color'].default_value = (0, 0, 0, 1)

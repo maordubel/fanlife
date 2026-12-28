@@ -1,16 +1,16 @@
 /** LIFE · the film kit: `node scripts/life/film/dump.mjs <out folder> [name ...]` writes the scenes of scenes.mjs as geometry for render.py. */
-import {build} from 'esbuild'
 import {chromium} from 'playwright'
 import {createServer} from 'node:http'
 import {existsSync, mkdirSync, openSync, readFileSync, statSync, writeFileSync, writeSync, closeSync} from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {bundle} from './bundle.mjs'
 import {SCENES} from './scenes.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../../..'), pub = path.join(root, 'public')
 const [out, ...want] = process.argv.slice(2); if (!out) { console.error('usage: dump.mjs <out> [scene ...]'); process.exit(2) }
 const all = process.env.SCENES ? JSON.parse(readFileSync(process.env.SCENES, 'utf8')) : SCENES, names = want.length ? want : Object.keys(all)
-const js = (await build({entryPoints: [path.join(here, 'page.ts')], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2022', alias: {'@': root}, nodePaths: [path.join(root, 'node_modules')], logLevel: 'error', tsconfig: path.join(root, 'tsconfig.json'), define: {'process.env.NODE_ENV': '"production"', 'process.env': '{}'}})).outputFiles[0].text
+const js = await bundle()
 const MIME = {webp: 'image/webp', png: 'image/png', json: 'application/json', glb: 'model/gltf-binary', svg: 'image/svg+xml', wasm: 'application/wasm', js: 'text/javascript'}
 const server = createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { r.setHeader('content-type', 'text/html'); return r.end('<!doctype html><meta charset=utf-8><body><script src=/page.js></script>') } if (u === '/page.js') { r.setHeader('content-type', MIME.js); return r.end(js) } const f = path.join(pub, path.normalize(u)); if (!f.startsWith(pub) || !existsSync(f) || !statSync(f).isFile()) { r.statusCode = 404; return r.end() } r.setHeader('content-type', MIME[f.split('.').pop()] ?? 'application/octet-stream'); r.end(readFileSync(f)) })
 await new Promise(r => server.listen(0, '127.0.0.1', r))

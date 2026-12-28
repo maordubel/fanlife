@@ -1,1 +1,7 @@
-{"shots": [{"shot": "h1994", "from": 60, "to": 61}, {"shot": "h2010", "from": 60, "to": 61}, {"shot": "h2026", "from": 60, "to": 61}, {"shot": "s2026", "from": 40, "to": 41}]}
+{"shots": [
+  {"shot": "h1994", "to": 111, "parts": 4, "samples": 26},
+  {"shot": "h2010", "to": 141, "parts": 5, "samples": 26},
+  {"shot": "s2026", "to": 81, "parts": 3, "samples": 26},
+  {"shot": "h2026", "to": 126, "parts": 5, "samples": 26},
+  {"shot": "hall", "to": 195, "parts": 6, "samples": 26}
+]}

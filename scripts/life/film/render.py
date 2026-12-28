@@ -51,10 +51,10 @@ class Crowd:
 def glow(pos, size, color, power, look=None):
     """a lamp that is seen"""
     m = flat('lamp', color, glow=power); x, y, z = pos; w, h = size; box(x - w / 2, x + w / 2, y - h / 2, y + h / 2, z - .1, z + .1, m)
-def mast(x, z, top, power=900, color=(.86, .93, 1), at=(0, 1, 0), lamp=60):
-    st = flat('steel', (.12, .13, .15), .5); box(x - .35, x + .35, -2, top, z - .35, z + .35, st); box(x - 3.4, x + 3.4, top - .3, top + 4.3, z - .5, z - .2, st)
+def mast(x, z, top, power=900, color=(.86, .93, 1), at=(0, 1, 0), lamp=60, s=1.0):
+    st = flat('steel', (.12, .13, .15), .5); box(x - .35 * s, x + .35 * s, -2, top, z - .35, z + .35, st); box(x - 3.4 * s, x + 3.4 * s, top - .3 * s, top + 4.3 * s, z - .5, z - .2, st)
     for i in range(5):
-        for j in range(3): glow((x - 2.7 + i * 1.35, top + .6 + j * 1.4, z), (1.05, 1.05), color, lamp)
+        for j in range(3): glow((x + (i * 1.35 - 2.7) * s, top + (.6 + j * 1.4) * s, z), (.98 * s, .98 * s), color, lamp)
     area((x, top + 2, z + .5), at, 5, power * 100, color, 60)
 
 class Smoke:
@@ -118,11 +118,11 @@ def derby(folder, crowd, tweak, sky, mode):
     for s in (-1, 1) if C else (): # who stands beside them, half out of the frame
         C.put(s * 1.02, 0, -.12, -s * .1, 1 if s > 0 else 4); C.put(s * 1.62, 0, -.3, 0, 8 if s > 0 else 10)
     F = Flares(); K = Smoke(); live.extend([x for x in (Q, C, F, K) if x])
-    mast(-6.5, -17, 9.5, 90, lamp=22); mast(6.8, -17, 9.5, 90, lamp=22)
-    K.card(0, 5.2, -9, 22, 9, (.42, .02, .025), .8, .1, .35); K.card(-3, 4, -5.5, 11, 6, (.6, .035, .03), .5, .14, .35); K.card(3.4, 3.4, -4, 9, 5, (.5, .03, .03), .34, .17, .3)
-    F.put(-2.3, 2.95, -3.2, 75); F.put(2.6, 3.5, -4.6, 95); F.put(-3.4, 4.1, -6.6, 95); F.put(1.1, 4.5, -7.6, 80)
+    mast(-3.7, -19, 9.4, 46, lamp=34, s=.42); mast(4.1, -19, 9.9, 46, lamp=34, s=.42)
+    K.card(0, 5.2, -9, 22, 9, (.5, .022, .022), .95, .1, .5); K.card(-1.2, 6.4, -8, 15, 6, (.62, .03, .03), .8, .12, .55); K.card(-3, 4, -5.5, 11, 6, (.6, .035, .03), .5, .14, .35); K.card(3.4, 3.4, -4, 9, 5, (.5, .03, .03), .34, .17, .3)
+    F.put(-1.55, 3.02, -3.2, 60); F.put(1.75, 3.62, -4.7, 80); F.put(-2.7, 4.5, -6.9, 90); F.put(.55, 4.85, -7.7, 80); F.put(3.1, 5.3, -8.6, 80)
     area((2.1, 3.3, 3.2), (0, 1.4, 0), 1.1, 62, (1, .87, .72)); area((-3.4, 2.4, 1.6), (0, 1.3, 0), 1.6, 26, (1, .25, .15)); area((0, 4.6, -2.3), (0, 1.5, 0), 1.6, 120, (.74, .86, 1))
-    live.append(Flag(-3.6, 4.1, -4.2, 2.9, 1.9, seed=1)); live.append(Flag(2.1, 5.0, -6.2, 3.1, 2.0, seed=3.1, kind='h')); live.append(Confetti(240, ((-2.6, 2.6), (-.2, 4.4), (-2.6, 1.6)), ((.8, .78, .74), (.62, .02, .04))))
+    live.append(Flag(-3.6, 4.1, -4.2, 2.9, 1.9, seed=1)); live.append(Flag(2.1, 5.0, -6.2, 3.1, 2.0, seed=3.1, kind='h')); live.append(Confetti(240, ((-2.6, 2.6), (-.2, 4.4), (-2.6, .7)), ((.8, .78, .74), (.62, .02, .04))))
     if mode == 'pair':
         def cam_(i, n): u = ease(i / n); camera((.16 - .14 * u, 1.3 + .04 * u, 2.95 - .6 * u), (-.05, 1.62 + .02 * u, 0), 41, 2.0, 2.9 - .6 * u)
     elif mode == 'solo':
@@ -130,11 +130,67 @@ def derby(folder, crowd, tweak, sky, mode):
     else:
         def cam_(i, n): u = ease(i / n); camera((.45 - .5 * u, 1.45 + .1 * u, 3.5 - .55 * u), (0, 1.92, 0), 44, 2.0, 3.45 - .55 * u)
     cam = cam_
-if o.shot == 'h1994': derby('h1994', 'crowd90', people, (.012, .018, .045), 'pair')
+def hall():
+    """Ussishkin: the hall full, then its lamps go one after the other over a single bouncing ball, and the hall comes back"""
+    global cam
+    def wood(m, p, a, group):
+        n = (a.get('path') or '')
+    SCREEN = ('hall-turning-ads',)
+    H = Scene.__new__(Scene); src = json.load(open(os.path.join(D('hall'), 'geo.json')))
+    def tweak(m, p, a, group):
+        p.inputs['Roughness'].default_value = .62
+    H.__init__(D('hall'), lit=True, tweak=tweak, skip=lambda m: False)
+    me = src['meshes']; seats = next(m for m in me if m['inst'] and 1000 < m['inst'][1] // 16 < 1900 and m['n'] == 180); I = H.f(seats['inst']).reshape(-1, 4, 4)
+    pads = [(*(float(v) for v in q[3, :3]), math.atan2(float(q[2, 0]), float(q[2, 2]))) for q in I]
+    lamps = next(m for m in me if m['inst'] and m['n'] == 148); L4 = H.f(lamps['inst']).reshape(-1, 4, 4); LC = H.f(lamps['ic']).reshape(-1, 3); at = [tuple(map(float, q[3, :3])) for q, c in zip(L4, LC) if c[0] > .8]
+    floor = [x for x in H.objs if x['path'].endswith('hall-bowl-ussishkin//') and abs(x.dimensions.x - 32) < 1.5]
+    for x in floor:
+        for s in x.data.materials: q = s.node_tree.nodes['Principled BSDF']; q.inputs['Roughness'].default_value = .2; q.inputs['Coat Weight'].default_value = .35; q.inputs['Coat Roughness'].default_value = .09
+    C = Crowd('crowd00'); who = []
+    for x, y, z, turn in pads:
+        if R.random() < .05 or (z > 11.4 and math.hypot(x - 4.2, z - 14.8) < 2.1): continue # (the lens stands among them)
+        who.append(C.put(x + math.sin(turn) * .24, y - .62, z + math.cos(turn) * .24, turn + R.uniform(-.2, .2)))
+    print('seats', len(pads), 'lamps', len(at), 'floor', len(floor), flush=True)
+    spots = []
+    for k, (x, y, z) in enumerate(at):
+        l = bpy.data.lights.new('sp', 'SPOT'); l.spot_size = math.radians(128); l.spot_blend = .7; l.color = (1, .9, .74); l.shadow_soft_size = .16; q = bpy.data.objects.new('sp', l); q.location = b(x, y - .32, z); bpy.context.scene.collection.objects.link(q)
+        m = flat('bulb', (1, .88, .66), glow=30); import bmesh; g = bmesh.new(); bmesh.ops.create_icosphere(g, subdivisions=2, radius=.15); mm = bpy.data.meshes.new('b'); g.to_mesh(mm); mm.materials.append(m); u = bpy.data.objects.new('b', mm); u.location = b(x, y - .26, z); bpy.context.scene.collection.objects.link(u); u.visible_shadow = False
+        spots.append((l, m, (x, y, z)))
+    up = area((0, 4.2, 0), (0, 10, 0), 16, 1, (1, .8, .6), 180); up.visible_glossy = False
+    ball = (0.0, 5.2); order = sorted(range(len(spots)), key=lambda k: -math.hypot(spots[k][2][0] - ball[0], spots[k][2][2] - ball[1])); key = bpy.data.lights.new('key', 'SPOT'); key.spot_size = math.radians(30); key.spot_blend = .8; key.color = (1, .9, .75); key.shadow_soft_size = .1; ko = bpy.data.objects.new('key', key); ko.location = b(ball[0], 8.6, ball[1]); bpy.context.scene.collection.objects.link(ko)
+    import bmesh; g = bmesh.new(); bmesh.ops.create_uvsphere(g, u_segments=48, v_segments=32, radius=.121); mm = bpy.data.meshes.new('ball'); g.to_mesh(mm); mm.polygons.foreach_set('use_smooth', [True] * len(mm.polygons)); m = flat('ball', (.62, .19, .045), .55, noise=.12); mm.materials.append(m); mm.materials.append(flat('seam', (.02, .015, .012), .7)); bo = bpy.data.objects.new('ball', mm); bpy.context.scene.collection.objects.link(bo)
+    for axis in range(3):
+        w = bpy.data.meshes.new('seam'); g = bmesh.new(); N = 72; r0 = .1215
+        vs = [[g.verts.new(tuple(np.roll([ (r0 + .0016 * math.cos(q / 6 * 6.283)) * math.cos(k / N * 6.283), (r0 + .0016 * math.cos(q / 6 * 6.283)) * math.sin(k / N * 6.283), .0026 * math.sin(q / 6 * 6.283)], axis))) for q in range(6)] for k in range(N)]
+        for k in range(N):
+            for q in range(6): g.faces.new((vs[k][q], vs[(k + 1) % N][q], vs[(k + 1) % N][(q + 1) % 6], vs[k][(q + 1) % 6]))
+        g.to_mesh(w); w.materials.append(mm.materials[1]); x = bpy.data.objects.new('seam', w); x.parent = bo; bpy.context.scene.collection.objects.link(x)
+    FULL, OFF, BACK = 60, 135, 195; per = 20 # the ball: a bounce every twenty frames
+    class Show:
+        def frame(self, i):
+            bpy.data.scenes[0].world.node_tree.nodes['Background'].inputs[1].default_value = 1
+            dark = FULL <= i < OFF; t = i - FULL
+            for x in who: x.hide_render = FULL + 34 <= i < OFF
+            for n, k in enumerate(order):
+                l, m, p = spots[k]; on = 1.0
+                if dark: off = 4 + n * 3.1; on = 1.0 if t < off else (.35 if t < off + 1 else 0)
+                if i >= OFF: on = min(1, max(0, (i - OFF - (len(order) - n) * .35 + 1) / 2))
+                l.energy = 5200 * on; m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .03 + 26 * on
+            up.data.energy = 1500 * sum(s[0].energy for s in spots) / (5200 * len(spots))
+            key.energy = 5200 if dark else 0; world((.05, .065, .1), 1.6 if not dark else max(.35, 1.6 - t * .06))
+            u = ((i - FULL) % per) / per; h = 1.15 * 4 * u * (1 - u); bo.location = b(ball[0], .121 + h, ball[1]); bo.rotation_euler = (.5 + i * .11, .3 + i * .04, i * .02); bo.hide_render = i < FULL
+            for x in bo.children: x.hide_render = bo.hide_render
+    live.extend([H, C, Show()])
+    def cam_(i, n):
+        if i < FULL: u = i / FULL; camera((4.6 - .5 * u, 4.55 + .3 * u, 15.3 - .8 * u), (-1.2, 4.3, -3), 27, 5.6, 14)
+        else: u = (i - FULL) / (BACK - FULL); camera((ball[0] + .9 - .25 * u, .62 + .06 * u, ball[1] + 3.3 - .5 * u), (ball[0] - .15, 1.75, ball[1] - 3), 27, 2.8, 3.35 - .5 * u)
+    cam = cam_
+if o.shot == 'hall': hall()
+elif o.shot == 'h1994': derby('h1994', 'crowd90', people, (.012, .018, .045), 'pair')
 elif o.shot == 'h2010': derby('h2010', 'crowd00', older, (.010, .014, .035), 'pair')
 elif o.shot == 's2026': derby('s2026', 'crowd20', grown, (.012, .016, .04), 'solo')
 elif o.shot == 'h2026': derby('h2026', 'crowd20', grown, (.012, .016, .04), 'kid')
-n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81}[o.shot]
+n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195}[o.shot]
 for i in range(o.a, (o.b or n), o.step):
     f = os.path.join(o.out, f'{o.shot}-{i:04d}.png')
     if os.path.exists(f): continue
