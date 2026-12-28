@@ -53,12 +53,12 @@ const lettered = (text: string, h: number, x: number, y: number, slant = 0): Str
   return out
 }
 const off = (s: readonly Stroke[], x: number, y: number) => { let m = 9; for (const [a, b, c, d] of s) { const vx = c - a, vy = d - b, k = Math.min(1, Math.max(0, ((x - a) * vx + (y - b) * vy) / (vx * vx + vy * vy || 1))); m = Math.min(m, Math.hypot(x - a - vx * k, y - b - vy * k)) } return m }
-const LIFE = lettered('LIFE', 0.115, 0, 0.03, 0.28), FAN = lettered('FAN LIFE', 0.11, 0, 0), SIZE = lettered('5', 0.13, 0, 0)
+const LIFE = lettered('LIFE', 0.15, 0, 0.03, 0.28), FAN = lettered('FAN LIFE', 0.125, 0, 0), SIZE = lettered('5', 0.13, 0, 0)
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
 /** the sky in one dark shape: small stars all over it, and two that have rays */
-const SKY = Array.from({length: 26}, (_, i) => { const arm = (i % 3) * Math.PI * 2 / 3 + Math.PI / 3, r = 0.3 * wob(i + 3), a = arm + (wob(i + 71) - 0.5) * 1.5; return {x: Math.sin(a) * r, y: Math.cos(a) * r, r: 0.003 + 0.0055 * wob(i + 29) ** 3} })
+const SKY = Array.from({length: 30}, (_, i) => { const arm = (i % 3) * Math.PI * 2 / 3 + Math.PI / 3, r = 0.3 * wob(i + 3), a = arm + (wob(i + 71) - 0.5) * 1.5; return {x: Math.sin(a) * r, y: Math.cos(a) * r, r: 0.003 + 0.0055 * wob(i + 29) ** 3} })
 /** how far a white round reaches from its middle, radians */
-const ROUND = 0.5
+const ROUND = 0.462
 const SMEAR: readonly {x: number; y: number; a: number; l: number}[] = [{x: -0.012, y: 0.028, a: 0.75, l: 0.06}, {x: 0.055, y: -0.03, a: 0.5, l: 0.05}]
 
 /** the ball's colours and its relief, a long picture round it, first row its foot */
@@ -80,19 +80,20 @@ export function ballPixels(kind: BallKind, w: number): {rgb: Uint8Array<ArrayBuf
       if (kind === 'classic') { ink = edge((five - t1) * 1.4); shade = 0.55 + 0.45 * seam }
       else if (kind === 'star') {
         const r = Math.acos(Math.min(1, f1)), F = ON_FIVE[f]!, T = ON_THREE[t]!, from = r - ROUND
-        // outside the twelve rounds it is dark; two white hairlines run inside its edge, and cross where two arms meet
-        ink = edge(from); if (from > -px && from < 0.1) { const r2 = Math.acos(Math.min(1, f2)) - ROUND; ink = Math.min(ink, 1 - line(from - 0.013, 0.0046), 1 - line(from - 0.031, 0.0046), 1 - line(r2 - 0.013, 0.0046), 1 - line(r2 - 0.031, 0.0046)) }
-        if (from > 0.042) { const X = dot(T.right, at()) / t1, Y = dot(T.up, at()) / t1; let glow = 0
+        // outside the twelve rounds it is dark; each of the twenty shapes stands alone, its three arms cut short of the seam to the next; two white lines run inside its edges to the ends of the arms
+        const seamward = (t1 - t2) / 0.7136
+        ink = Math.min(edge(from), edge(seamward - 0.036)); if (from > -px && from < 0.2) { const r2 = Math.acos(Math.min(1, f2)) - ROUND; ink = Math.min(ink, 1 - line(from - 0.017, 0.0052), 1 - line(from - 0.041, 0.0052), 1 - line(r2 - 0.017, 0.0052), 1 - line(r2 - 0.041, 0.0052)) }
+        if (from > 0.052 && seamward > 0.06) { const X = dot(T.right, at()) / t1, Y = dot(T.up, at()) / t1; let glow = 0
           for (const s of SKY) glow = Math.max(glow, edge(s.r - Math.hypot(X - s.x, Y - s.y)))
           // the sun with its rays and its ring; the thin moon; two smears of far stars
-          { const dx = X, dy = Y + 0.155, q = Math.hypot(dx, dy), ray = Math.abs(((Math.atan2(dy, dx) / Math.PI * 6) % 1 + 1) % 1 - 0.5) * 2; glow = Math.max(glow, edge(0.009 - q), line(q - 0.02, 0.0028), q > 0.022 && q < 0.022 + 0.016 * ray ? 0.9 * ray : 0) }
-          { const q = Math.hypot(X - 0.135, Y - 0.078), k = Math.hypot(X - 0.143, Y - 0.083); glow = Math.max(glow, Math.min(edge(0.019 - q), edge(k - 0.0165))) }
-          for (const s of SMEAR) { const c = Math.cos(s.a), z = Math.sin(s.a), u = (X - s.x) * c + (Y - s.y) * z, v = -(X - s.x) * z + (Y - s.y) * c, k = 1 - (u / s.l) ** 2 - (v / 0.02) ** 2; if (k > 0) { const g = wob(Math.floor((u + 1) * 260) * 7.13 + Math.floor((v + 1) * 260) * 3.7); if (g > 1 - 0.34 * k) glow = Math.max(glow, 0.55 + 0.45 * g) } }
+          { const dx = X, dy = Y + 0.125, q = Math.hypot(dx, dy), ray = Math.abs(((Math.atan2(dy, dx) / Math.PI * 6) % 1 + 1) % 1 - 0.5) * 2; glow = Math.max(glow, edge(0.012 - q), line(q - 0.025, 0.0036), q > 0.028 && q < 0.028 + 0.02 * ray ? 0.9 * ray : 0) }
+          { const q = Math.hypot(X - 0.115, Y - 0.066), k = Math.hypot(X - 0.124, Y - 0.072); glow = Math.max(glow, Math.min(edge(0.019 - q), edge(k - 0.0165))) }
+          for (const s of SMEAR) { const c = Math.cos(s.a), z = Math.sin(s.a), u = (X - s.x) * c + (Y - s.y) * z, v = -(X - s.x) * z + (Y - s.y) * c, k = 1 - (u / s.l) ** 2 - (v / 0.02) ** 2; if (k > 0) { const g = wob(Math.floor((u + 1) * 260) * 7.13 + Math.floor((v + 1) * 260) * 3.7); if (g > 1 - 0.42 * k) glow = Math.max(glow, 0.55 + 0.45 * g) } }
           ink *= 1 - glow }
         // what is printed in the white: our own two words, and the bow under one of them
-        if (f1 > 0.93 && f % 3 < 2) { const X = dot(F.right, at()) / f1, Y = dot(F.up, at()) / f1, d = f % 3 === 0 ? off(LIFE, X, Y) : 9
-          if (f % 3 === 0) { const q = Math.hypot(X + 0.02, Y - 0.16), k = Math.hypot(X + 0.055, Y - 0.2); ink = Math.max(ink, line(d - 0.013, 0.0036), X > -0.2 ? Math.min(edge(0.25 - q), edge(k - 0.272), edge(0.02 - Y)) : 0) }
-          else if (f % 3 === 1) ink = Math.max(ink, edge(0.0125 - off(FAN, X, Y))) }
+        if (f1 > 0.9 && f % 3 < 2) { const X = dot(F.right, at()) / f1, Y = dot(F.up, at()) / f1, d = f % 3 === 0 ? off(LIFE, X, Y) : 9
+          if (f % 3 === 0) { const q = Math.hypot(X + 0.02, Y - 0.19), k = Math.hypot(X + 0.065, Y - 0.235); ink = Math.max(ink, line(d - 0.017, 0.0046), X > -0.26 ? Math.min(edge(0.32 - q), edge(k - 0.345), edge(0 - Y)) : 0) }
+          else if (f % 3 === 1) ink = Math.max(ink, edge(0.016 - off(FAN, X, Y))) }
         shade = 1 - 0.2 * (1 - seam) * (1 - ink)
       } else {
         const tri = t1 / 0.9342, fld = f1 / 0.8507; ink = edge((tri - fld) * 1.15); if (ink > 0.5) up = 1
