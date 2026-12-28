@@ -152,6 +152,7 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
 }
 
 export type PlacesCtx = {
+  /** the city kit's trees stand before the hall already */ planted?: boolean
   scene: THREE.Scene; level: Level; skin: VoxelSkin; look: PlacesLook; lite: boolean; night: boolean
   keep: Keep; banned: (hex: string) => boolean; rnd: () => number
   /** the floor the hall's people stand on (registered like every floor) */ floor: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
@@ -264,7 +265,7 @@ export function dressPlaces(c: PlacesCtx): Places {
     // the walls: the front, open at the doors; the back; the gables
     shellSolid.push([bx(x0, D.x - D.w / 2, 0, E, zf - T, zf), wall], [bx(D.x + D.w / 2, x1, 0, E, zf - T, zf), wall], [bx(D.x - D.w / 2, D.x + D.w / 2, 2.14, E, zf - T, zf), wall], [bx(x0, x1, 0, E, z0, z0 + T), wall])
     shellSolid.push([bx(x0, x0 + T, 0, E, z0, zf), wall], [bx(x1 - T, x1, 0, E, z0, zf), wall])
-    hallStreet(shell, H, shellSolid, shellLights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite, look.hall === 'ussishkin')
+    hallStreet(shell, H, shellSolid, shellLights, keep, ok(c.skin.p,'#413e39'), c.skin.initials, roof, ok('#566540','#666860'), c.night, c.lite, look.hall === 'ussishkin', c.planted)
     // the gable ends: a triangle in each end wall up to the ridge
     const gable = (x: number) => { const s = new THREE.Shape(); s.moveTo(-halfD, 0); s.lineTo(halfD, 0); s.lineTo(0, R - E); s.closePath()
       return new THREE.ExtrudeGeometry(s, {depth: T, bevelEnabled: false}).rotateY(Math.PI / 2).translate(x, E, zc) }

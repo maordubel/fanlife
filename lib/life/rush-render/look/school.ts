@@ -16,7 +16,10 @@ import type {Rect} from '@/lib/life/hood/places/lens'
 import type {SchoolPlan} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
 
+/** the yard's tree, for the city kit's leafy one (district.ts `groves`) */
+export const schoolTrees = (p: SchoolPlan) => p.things.filter(b => b.id === 'tree').map(b => ({x: (b.x0 + b.x1) / 2, z: (b.z0 + b.z1) / 2, k: 1.05}))
 export type SchoolCtx = {
+  /** the city kit's tree stands in the yard already */ planted?: boolean
   pilotCity?: boolean
   scene: THREE.Scene; plan: SchoolPlan; skin: VoxelSkin; lite: boolean; night: boolean
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -81,10 +84,10 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     if (b.id === 'yard-bench') { bx('#6b4a32', b, y + 0.38, y + 0.45); for (const z of [b.z0 + 0.15, b.z1 - 0.25]) bx(iron, {x0: b.x0 + 0.05, x1: b.x1 - 0.05, z0: z, z1: z + 0.08}, y, y + 0.38); at(second, (b.x0 + b.x1) / 2, b.z1 - 0.5, 0.3, 0.34, y + 0.45, y + 0.52, 0.2) }
     if (b.id === 'fountain') { bx(stone, b, y, y + 0.82); bx('#b9b4a6', {x0: b.x0 - 0.05, x1: b.x1 + 0.05, z0: b.z0, z1: b.z1 + 0.05}, y + 0.82, y + 0.9); at('#9aa0a6', (b.x0 + b.x1) / 2, b.z0 + 0.1, 0.04, 0.04, y + 0.9, y + 1.08) }
     if (b.id === 'tree') { const tx = (b.x0 + b.x1) / 2, tz = (b.z0 + b.z1) / 2
-      const trunk = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.24, 3.2, 7)), keep(std('#5a4636', {roughness: 0.95}))); trunk.position.set(tx, y + 1.6, tz); trunk.castShadow = true; scene.add(trunk)
-      const wash = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.25, 0.27, 1.1, 7)), keep(std('#ece8de', {roughness: 0.95}))); wash.position.set(tx, y + 0.55, tz); scene.add(wash)
-      const leaf = keep(std('#4c7a3c', {roughness: 0.95, flatShading: true}))
-      for (const [dx, dy, dz, s] of [[0, 3.9, 0, 1.7], [0.9, 3.4, 0.4, 1.1], [-0.8, 3.5, -0.5, 1.2], [0.2, 4.7, -0.3, 1.0]] as const) { const m = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(s, 1)), leaf); m.position.set(tx + dx, y + dy, tz + dz); m.castShadow = true; scene.add(m) }
+      if (!c.planted) { const trunk = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.24, 3.2, 7)), keep(std('#5a4636', {roughness: 0.95}))); trunk.position.set(tx, y + 1.6, tz); trunk.castShadow = true; scene.add(trunk) }
+      const wash = new THREE.Mesh(keep(c.planted ? new THREE.CylinderGeometry(0.13, 0.16, 1.1, 9) : new THREE.CylinderGeometry(0.25, 0.27, 1.1, 7)), keep(std('#ece8de', {roughness: 0.95}))); wash.position.set(tx, y + 0.55, tz); scene.add(wash)
+      const leaf = c.planted ? null : keep(std('#4c7a3c', {roughness: 0.95, flatShading: true}))
+      if (leaf) for (const [dx, dy, dz, s] of [[0, 3.9, 0, 1.7], [0.9, 3.4, 0.4, 1.1], [-0.8, 3.5, -0.5, 1.2], [0.2, 4.7, -0.3, 1.0]] as const) { const m = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(s, 1)), leaf); m.position.set(tx + dx, y + dy, tz + dz); m.castShadow = true; scene.add(m) }
       for (const [dx, dz, w, d] of [[0, -0.62, 1.4, 0.16], [0, 0.62, 1.4, 0.16], [-0.62, 0, 0.16, 1.4], [0.62, 0, 0.16, 1.4]] as const) at(stone, tx + dx, tz + dz, w, d, y, y + 0.3) }
   }
 

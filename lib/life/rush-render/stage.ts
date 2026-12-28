@@ -40,8 +40,9 @@ import {dressStand, STAND_SEEN} from './look/stand'
 import {dressHome} from './look/home'
 import {dressRoom} from './look/room'
 import {keepProps, type Settled} from './look/props'
-import {dressSchool, type SchoolCut} from './look/school'
+import {dressSchool, schoolTrees, type SchoolCut} from './look/school'
 import {dressCourt} from './look/court'
+import {hallTrees} from './look/hallStreet'
 import {dressPlaces, type Places} from './look/places'
 import {createFleet} from './look/fleet'
 import {createHomeLens} from './look/homeLens'
@@ -704,7 +705,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   if (level.place === 'street' && level.hood?.city) {
     // the real district (look/district.ts): its streets, blocks, green and lamps; the ground's bowl at its gate
     const cityTex = (t: THREE.Texture) => { const c = keep(t.clone()); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(1, 1); c.needsUpdate = true; return c }
-    districtDress = dressDistrict({scene, groves: level.hood.court ? [{...level.hood.court.palm, palm: true}, ...level.hood.court.trees] : undefined, district: level.hood.city.district, lots: level.hood.city.lots, folk: level.hood.people, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
+    districtDress = dressDistrict({scene, groves: [...(level.hood.court ? [{...level.hood.court.palm, palm: true}, ...level.hood.court.trees] : []), ...(level.hood.hall ? hallTrees(level.hood.hall) : []), ...(level.hood.yard ? schoolTrees(level.hood.yard) : [])], district: level.hood.city.district, lots: level.hood.city.lots, folk: level.hood.people, night, lite, keep, rnd: seeded(spec.seed ^ 0xc17),
       roadMat: keep(ground('asphalt', new THREE.MeshStandardMaterial({map: cityTex(asphalt), roughness: wet ? 0.16 : 0.4, metalness: wet ? 0.5 : 0.2, polygonOffset: true, polygonOffsetFactor: -2}))),
       paveMat: keep(ground('slabs', new THREE.MeshStandardMaterial({map: cityTex(tile), roughness: wet ? 0.3 : 0.8}))), facadeTex: noiseTex('#ffffff', 22, [1, 1]), plaster, banned: h => bannedColour(h, skin), year: level.hood.year ?? null, yearNow: () => streetYear(), way: level.hood.stand ? new THREE.Box3(new THREE.Vector3(-level.hood.stand.gate.w / 2, 0.03, level.hood.stand.walkway.z0), new THREE.Vector3(level.hood.stand.gate.w / 2, 3.4, level.hood.stand.wallZ)) : undefined, sendPictures, town: CLUB_TOWN[spec.skin] === 'tlv' ? 'tlv' : CLUB_TOWN[spec.skin] === 'ath' ? 'ath' : 'other', glowTex, seats: level.hood.city.seats, shade: phoneSun, door: level.hood.door, places: Object.values(level.hood.venues ?? {}).filter((v): v is NonNullable<typeof v> => !!v),
       home: level.hood.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, x0: level.hood.home.rooms.living.x0, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : undefined})
@@ -986,6 +987,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   // each part packs its own instances (a cap nobody wears is not a cap scaled to nothing: life-street-weight rule 1)
   const slotOwner = tParts.map(() => new Int16Array(N).fill(-1)), partN = new Int32Array(tParts.length)
   // with the skinned people in, whoever is past FAR_BODY metres is the far body (human/farBody.ts): one draw, ~100 triangles each
+  /** how far a person of the street is still drawn, metres squared: the far body past thirty metres */
+  const PEOPLE_FAR2 = 85 ** 2
   let lensFar2 = 1e9
   // the lens's frustum, taken where the people and the cars are placed each frame: a phone held upright sees a narrow
   // wedge (about 24 degrees across), so 'in front of him' is not 'in the picture'. The spheres are generous (a turn of the
@@ -993,7 +996,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const lensFr = new THREE.Frustum(), lensPv = new THREE.Matrix4(), lensS = new THREE.Sphere()
   const lensNow = () => { cam.updateMatrixWorld(); lensFr.setFromProjectionMatrix(lensPv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)) }
   const inPicture = (x: number, y: number, z: number, r: number) => { lensS.center.set(x, y, z); lensS.radius = r; return lensFr.intersectsSphere(lensS) }
-  const plainFar = troupe && lite ? farBodies(N) : null, plainLook: FarLook[] = [], plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
+  const plainFar = troupe ? farBodies(N) : null, plainLook: FarLook[] = [], plainFarFrom2 = FAR_BODY.lite ** 2, plainTopK = tParts.findIndex(m => m.userData.role === 'top'), plainKit = C(skin.p)
   if (plainFar) { keep(plainFar.mesh.geometry); keep(plainFar.mesh.material as THREE.Material); scene.add(plainFar.mesh) }
   // the height of the ground under each of them (see `standOn`), read again only when he has walked on
   const pGx = new Float32Array(N).fill(1e9), pGz = new Float32Array(N).fill(1e9), pGy = new Float32Array(N)
@@ -1185,7 +1188,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (hp) { try { pets = dressPets({parent: hp, plan: level.hood.home, keep}) } catch { pets = null } } } catch (e) { builtFail('home', e) } }
   // the school behind its gate (look/school.ts): the yard, the corridor and one classroom, in the street's own scene
   let schoolDress: {update(clock: number): void; cut(how: SchoolCut): void} | null = null
-  if (level.hood?.yard) { try { schoolDress = dressSchool({pilotCity, scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch (e) { builtFail('school', e) /* a school that cannot be built leaves the gate a front */ } }
+  if (level.hood?.yard) { try { schoolDress = dressSchool({planted: districtDress?.courtTrees === true, pilotCity, scene, plan: level.hood.yard, skin, lite, night, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 6045697)}); schoolCut = schoolDress.cut } catch (e) { builtFail('school', e) /* a school that cannot be built leaves the gate a front */ } }
   // the two shops on the street nearest the ground (look/shop.ts): walked into off the pavement, no screen
   const shopDress: Partial<Record<ShopId, ShopDress>> = {}
   // ONE interior light for every shop and place of the neighbourhood, moved into the one he is in (dark when he is out):
@@ -1218,7 +1221,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     thresholds = dressThresholds({scene, doors, lite, keep, std, banned: h => bannedColour(h, skin)}) } catch (e) { builtFail('thresholds', e) }
   // THE WORKER's places in 3D (look/places.ts): the ground's street front, Tel Aviv's bus canopy, the club hall
   let placesDress: Places | null = null, seatWait = 0
-  if (level.hood) { try { placesDress = dressPlaces({scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch (e) { builtFail('places', e); placesDress = null } }
+  if (level.hood) { try { placesDress = dressPlaces({planted: districtDress?.courtTrees === true, scene, level, skin, look: placesLook(spec.skin, level.hood.year), lite, night, keep, banned: h => bannedColour(h, skin), rnd: seeded(spec.seed ^ 7368787), floor: m => ground('boards', m)}) } catch (e) { builtFail('places', e); placesDress = null } }
   /** the last picture of an act: how far its lens is turned to keep a face in it, and whose face that may be */
   let faceBy: {dx: number; dy: number; k: number} | null = null; const headP = new THREE.Vector3(), OWN_FACE = /^(hero|dad|mum|mate|kid|neighbour|her|elder|big|boy:0)$/
   // An arena query can precede indoor construction. Collect the completed floors on next use.
@@ -1425,7 +1428,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (!on) { for (const o2 of heldBack) o2.layers.enable(0); heldBack.length = 0; return }
     for (const im of crowd) { im.layers.disable(0); heldBack.push(im) }
     // the far bodies are past FAR_BODY metres: never near enough to show in the wet road
-    if (lite) for (const im of [plainFar?.mesh, troupe?.far]) if (im && im.layers.isEnabled(0)) { im.layers.disable(0); heldBack.push(im) }
+    for (const im of lite ? [plainFar?.mesh, troupe?.far] : [plainFar?.mesh]) if (im && im.layers.isEnabled(0)) { im.layers.disable(0); heldBack.push(im) }
     for (const xf of extras) { if (!xf || !xf.visible) continue; const dx = xf.position.x - sim0.x, dz = xf.position.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) xf.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
     // every skinned person the troupe made, the same way (Dad, the kiosk man, the street's people: 66 draws, 180k triangles)
     if (troupe) for (const r of troupe.roots()) { r.getWorldPosition(mirV); const dx = mirV.x - sim0.x, dz = mirV.z - sim0.z; if (dx * dx + dz * dz > MIRROR_NEAR2) r.traverse(c => { if (c.layers.isEnabled(0)) { c.layers.disable(0); heldBack.push(c) } }) }
@@ -1878,7 +1881,12 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (!speaks && !lensTo && inRoom) { const hx = sim.x - lx0, hz = sim.z - lz0, h2 = hx * hx + hz * hz || 1, u = ((p.x - lx0) * hx + (p.z - lz0) * hz) / h2, ox = p.x - (lx0 + hx * u), oz = p.z - (lz0 + hz * u)
         if (u > -0.1 && u < 1 - 0.35 / Math.sqrt(h2) && ox * ox + oz * oz < 0.17) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (!speaks && lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
-      if (d2 > 900 && p.mode !== 'target') continue
+      if (d2 > 900 && p.mode !== 'target') {
+        // past thirty metres he is the far body on every phone and desk (one draw for all of them): the street ahead was empty of people (28.12.2026)
+        if (plainFar && level.hood && d2 < PEOPLE_FAR2 && !p.sit && !inRoom && !onStand && inPicture(p.x, 0.9, p.z, 2.4)) {
+          if (Math.abs(pGx[i]! - p.x) + Math.abs(pGz[i]! - p.z) > 0.3) { pGx[i] = p.x; pGz[i] = p.z; pGy[i] = groundAt(p.x, p.z) }
+          plainFar.put(i, p.x, pGy[i]!, p.z, p.face, 1.76 * p.look.size * kidK, p.look.kit && p.mode !== 'rival' ? plainKit : pCols[i]![plainTopK] ?? plainKit, plainLook[i] ??= {pants: pantsOf(p.look), skin: SKIN_TONES[p.look.tone % SKIN_TONES.length], hair: hairOf(p.look)}) }
+        continue }
       const cut = p.mode !== 'target' && inLens(cam.position, p.x, level.hood ? pGy[i]! : 0, p.z, 1.75 * p.look.size * kidK, lensR)
       { const xf0 = extras[i]; if (xf0 && !troupe && (cut || lensHidden(xf0))) lensHide(xf0, cut) }
       // he is noticed, or not, once as he comes within three metres: the street's brain decides (seeded: streetBrain.ts)
@@ -1959,7 +1967,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (cut) continue
       // past FAR_BODY metres from the lens a plain person is the far body (one draw for all of them), not the template's
       // seventy instanced parts: the same rule as the crowd's and the troupe's (human/farBody.ts)
-      if (plainFar && p.mode !== 'target') { const fx = p.x - cam.position.x, fz = p.z - cam.position.z, f2 = fx * fx + fz * fz
+      if (plainFar && lite && p.mode !== 'target') { const fx = p.x - cam.position.x, fz = p.z - cam.position.z, f2 = fx * fx + fz * fz
         // nobody behind the lens or past the haze is drawn (rule two): his parts would cost their draws for nothing
         if (f2 > 9 && (f2 > lensFar2 || !inPicture(p.x, 0.9, p.z, 2.4))) continue
         if (f2 > plainFarFrom2 && !p.sit) {
