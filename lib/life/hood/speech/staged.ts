@@ -90,6 +90,8 @@ export const STAND_TALKS: readonly string[] = ['derby:chant']
 
 /** the beats of a line, or null when it has not been rewritten */
 export const stagedBeats = (key: string): readonly Beat[] | null => STAGED[key] ?? null
+/** a caption of a scene that tells a staged line (hood/turns.ts): whose words it is, and in what voice. A voice on the radio is not Dad's, and nobody on the picture says what is only told */
+export const beatSaid = (mission: string, key: string | null | undefined): Beat | null => (key ? STAGED[`story.m.${mission}.c`]?.find(b => b.key === key) : null) ?? null
 /** the same beats, with `them` made the person the script gives this line to */
 export const spokenBy = (beats: readonly Beat[], who: string): readonly Beat[] => beats.map(x => x.who === 'them' ? {...x, who} : x)
 /** is this whole conversation rewritten: every line it can say */
