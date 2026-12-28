@@ -37,10 +37,7 @@ export type KitStudioProps={/** Build the Kit's shared gate number, printed on t
 /** Gate 5 · The Kit Studio — the club's documented shirts as a collection, and a free designer for your own FAN DESIGN. */
 export function KitStudio(props:KitStudioProps){
  const {builderNo=null,club,clubName,locale,contentLocale,copy,monogram,limits,identity,rows,gate4,focusKit,sharedDesign,photos={},slugs={}}=props
- const photoOf=(k:OpenKit)=>{
-  const url=k.referencePhoto??photos[k.id]
-  return url==='/kits/fka-2026-27-away.webp'?undefined:url
- }
+ const photoOf=(k:OpenKit)=>k.referencePhoto??photos[k.id]
  const archiveImage=(k:OpenKit)=>photoOf(k)||k.sourceImage||k.svg
  const say=useCallback((k:string,v?:Record<string,string|number>)=>tr(copy,k,v),[copy])
  const [tab,setTab]=useState<Tab>(focusKit?'collection':'studio')
